@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/silkchime/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -498,12 +498,12 @@ export const FAMILY = defineFamily(
         name: 'Solemnchime',
         types: ['psychic'],
         base: {
-          hp: 76,
-          atk: 79,
-          def: 78,
-          spa: 127,
-          spd: 75,
-          spe: 96,
+          hp: 74,
+          atk: 77,
+          def: 76,
+          spa: 125,
+          spd: 74,
+          spe: 105,
         },
         anatomy: ['wings', 'floating', 'legs', 'tail'],
         captureResistance: 65,
@@ -757,7 +757,7 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   silkchime:
     'A clock-tower moth whose wing eyespots are drawn like dial faces; it hypnotises with slow, even wingbeats and grows pendulum tails that swing in time.',
   swaychime:
-    'Longer, raised wings; the hindwings grow long swinging pendulum tails, each ending in a round gold bob.',
+    'Takes to the air and hovers upright: the forewings rise high over the back, and the hindwings draw out into two long moon-moth tails that hang and swing below, each ending in a gold lens bob.',
   solemnchime:
-    'Broad spread wings with two big dial eyespots (fore and hind wing) and a thick cream fur ruff at the neck. Tower keepers set the city clocks by a Solemnchime’s wingbeat; it has never been a second wrong.',
+    'Glides level with all four wings spread wide and flat: big dial eyespots on fore and hind wing, a thick cream fur ruff at the neck, and the pendulum tails swung back behind it in an arc. Tower keepers set the city clocks by a Solemnchime’s wingbeat; it has never been a second wrong.',
 };

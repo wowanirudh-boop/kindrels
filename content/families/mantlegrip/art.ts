@@ -65,6 +65,7 @@ const hind = (hip: XY, knee: XY, ankle: XY, t: number) =>
 
 const mantlegrip = form({
   id: 'mantlegrip',
+  legacyOffset: true,
   family,
   plan: 'saurian',
   cls: 'xl',

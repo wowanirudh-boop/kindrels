@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/vanacurl/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -32,14 +32,14 @@ export const FAMILY = defineFamily(
         name: 'Vanacurl',
         types: ['metal', 'rock'],
         base: {
-          hp: 47,
-          atk: 52,
-          def: 114,
-          spa: 48,
-          spd: 48,
-          spe: 48,
+          hp: 61,
+          atk: 69,
+          def: 94,
+          spa: 47,
+          spd: 46,
+          spe: 40,
         },
-        anatomy: ['legs', 'shell'],
+        anatomy: ['legs', 'claws', 'jaws'],
         captureResistance: 30,
         xpYield: 0.8,
         talentPaths: ['stormcaller', 'stoneguard', 'bulwark'],
@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'silk-snare',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'spray-shot',
+            moveId: 'mud-fling',
           },
           {
             level: 13,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'current-ram',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -127,19 +127,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'shard-scatter',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'breaker-slam',
-          },
-          {
-            level: 88,
             moveId: 'boulder-roll',
           },
           {
+            level: 88,
+            moveId: 'shard-scatter',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'husk-breaker',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'rain-chant',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'thread-trap',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'abyss-geyser',
+            moveId: 'coilgun-blast',
           },
           {
             level: 373,
-            moveId: 'landslip-barrage',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -207,46 +207,46 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'coilgun-blast',
+            moveId: 'landslip-barrage',
           },
         ],
         movePlan: [
           'pebble-shot',
-          'silk-snare',
+          'dig-in',
           'rivet-tap',
           'stare-down',
-          'spray-shot',
+          'mud-fling',
           'burnish',
           'gear-grind',
           'quick-step',
           'chime-pulse',
-          'current-ram',
+          'cheap-shot',
           'rubble-toss',
           'plate-up',
           'rolling-charge',
-          'shard-scatter',
-          'breaker-slam',
+          'gloom-pulse',
           'boulder-roll',
-          'echo-burst',
+          'shard-scatter',
+          'crushing-hug',
           'crystal-ray',
-          'husk-breaker',
+          'ambush-maul',
           'crag-crash',
           'magnetic-lance',
-          'rain-chant',
+          'goad',
           'bulwark-plating',
           'all-in-rush',
           'monolith-drop',
-          'thread-trap',
+          'dark-scheme',
           'piston-drive',
           'grand-clamour',
           'anvil-drop',
-          'abyss-geyser',
-          'landslip-barrage',
+          'coilgun-blast',
+          'grim-reckoning',
           'sand-call',
           'titan-press',
-          'coilgun-blast',
+          'landslip-barrage',
         ],
-        teachable: ['charge', 'contact', 'guard', 'hazard', 'recoil', 'weather'],
+        teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'weather'],
         evolutions: [
           {
             to: 'vanaguard',
@@ -265,14 +265,14 @@ export const FAMILY = defineFamily(
         name: 'Vanaguard',
         types: ['metal', 'rock'],
         base: {
-          hp: 68,
-          atk: 76,
-          def: 166,
-          spa: 69,
-          spd: 69,
-          spe: 69,
+          hp: 89,
+          atk: 100,
+          def: 136,
+          spa: 67,
+          spd: 67,
+          spe: 58,
         },
-        anatomy: ['legs', 'shell'],
+        anatomy: ['legs', 'claws', 'jaws', 'tail'],
         captureResistance: 65,
         xpYield: 1.25,
         talentPaths: ['stormcaller', 'stoneguard', 'bulwark'],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'silk-snare',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'spray-shot',
+            moveId: 'mud-fling',
           },
           {
             level: 13,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'current-ram',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -360,19 +360,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'shard-scatter',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'breaker-slam',
+            moveId: 'alloy-lash',
           },
           {
             level: 88,
-            moveId: 'boulder-roll',
+            moveId: 'shard-scatter',
           },
           {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'husk-breaker',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'rain-chant',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'thread-trap',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -424,11 +424,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'abyss-geyser',
+            moveId: 'coilgun-blast',
           },
           {
             level: 373,
-            moveId: 'landslip-barrage',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -440,46 +440,46 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'coilgun-blast',
+            moveId: 'landslip-barrage',
           },
         ],
         movePlan: [
           'pebble-shot',
-          'silk-snare',
+          'dig-in',
           'rivet-tap',
           'stare-down',
-          'spray-shot',
+          'mud-fling',
           'burnish',
           'gear-grind',
           'quick-step',
           'chime-pulse',
-          'current-ram',
+          'cheap-shot',
           'rubble-toss',
           'plate-up',
           'rolling-charge',
+          'gloom-pulse',
+          'alloy-lash',
           'shard-scatter',
-          'breaker-slam',
-          'boulder-roll',
-          'echo-burst',
+          'crushing-hug',
           'crystal-ray',
-          'husk-breaker',
+          'ambush-maul',
           'crag-crash',
           'magnetic-lance',
-          'rain-chant',
+          'goad',
           'bulwark-plating',
           'all-in-rush',
           'monolith-drop',
-          'thread-trap',
+          'dark-scheme',
           'piston-drive',
           'grand-clamour',
           'anvil-drop',
-          'abyss-geyser',
-          'landslip-barrage',
+          'coilgun-blast',
+          'grim-reckoning',
           'sand-call',
           'titan-press',
-          'coilgun-blast',
+          'landslip-barrage',
         ],
-        teachable: ['charge', 'contact', 'guard', 'hazard', 'recoil', 'weather'],
+        teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'weather'],
         evolutions: [],
         obtain: ['evolution'],
       },
@@ -487,15 +487,15 @@ export const FAMILY = defineFamily(
     habitats: [
       {
         formId: 'vanacurl',
-        habitats: ['First Wilds fossil cliffs', 'the scree slopes below the cliffs'],
+        habitats: ['First Wilds fossil cliffs and their cave dens', 'the scree slopes below the cliffs'],
         climates: ['plains'],
-        underground: false,
+        underground: true,
       },
       {
         formId: 'vanaguard',
-        habitats: ['First Wilds fossil cliffs', 'the scree slopes below the cliffs'],
+        habitats: ['First Wilds fossil cliffs and their cave dens', 'the scree slopes below the cliffs'],
         climates: ['plains'],
-        underground: false,
+        underground: true,
       },
     ],
   },
@@ -504,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   vanacurl:
-    'An iron pill bug of the fossil cliffs: a round ball of overlapping metal plates with small legs, antennae and a face under the front plate; it grows into a big walking armoured isopod with rock spikes on its plates.',
+    'A crested porcupine of the fossil cliffs whose quills grow as gunmetal needles tipped with pale steel and rust-ore; it dens in the cliff caves, gnaws fossil bone and ore for its minerals, and grows into a guardian that raises its quills into a towering fan and shakes stone rattle quills at its tail.',
   vanaguard:
-    'It unrolls into a long walking isopod with rock spikes on every other plate. Climbers on the fossil cliffs check every round stone before they grab it; some of them have legs.',
+    'It stands up on long legs with the head held low, the quills raised into a towering fan twice its body height, the crest standing tall from the nape and a cluster of big stone rattle quills at the tail. Fossil hunters on the cliffs follow the gnaw marks: a Vanacurl den is always full of old bones, and the best ones are already cleaned.',
 };

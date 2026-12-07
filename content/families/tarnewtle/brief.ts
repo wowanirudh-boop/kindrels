@@ -3,7 +3,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('tarnewtle'),
-  version: 1,
+  version: 2,
   concept:
     'A canal-sludge newt of the Iron Capital: warty plum skin with an oily sheen, lime poison glands along its back and behind its eyes. It grows into a huge loose-skinned hellbender; in the Canal Ward gardens, where plants clean the water, it grows over with moss and ferns instead.',
   inspiration: [
@@ -44,7 +44,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['poison', 'dark'],
-      change: 'base: a small eft with big eyes, a raised head and a short wart ridge on its back',
+      change:
+        'base: a small eft propped up on straight forelegs, head held high, with big eyes, a short wart ridge on its back and the tail tip curled',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
@@ -56,7 +57,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['poison', 'dark'],
       change:
-        'longer, the tail raised in a warning arch; the wart ridge runs from neck to tail and the first skin fold shows on the flank',
+        'long and slinking with the head held low to the ground and the tail raised in a high warning arch over the back; the wart ridge runs from neck to tail and the first skin fold shows on the flank',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
@@ -68,7 +69,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['poison', 'dark'],
       change:
-        'a massive hellbender: loose wrinkled skin folds along the flanks, a broad flat head with a wide mouth and heavy jaws, a higher wart ridge',
+        'a massive hellbender pressed flat to the ground on wide-splayed legs: loose wrinkled skin folds along the flanks, a higher wart ridge, and the broad flat head reared up in a wide gape with a heavy lower jaw',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
@@ -80,7 +81,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['grass'],
       change:
-        'the same giant newt grown over with a moss mantle; the gland crest becomes a crest of fern fronds, sprouts on the head',
+        'the same giant newt high-walking on straightened legs, tail trailing to the ground, grown over with a moss mantle; the gland crest becomes a crest of fern fronds, sprouts on the head',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
       branchNote: 'Iron Capital only (regional branch): evolves while living in the Canal Ward garden water.',
     },

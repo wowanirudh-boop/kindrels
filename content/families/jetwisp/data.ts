@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/jetwisp/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -791,5 +791,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
     'A dust-devil swift that rides desert whirlwinds: scythe-shaped swept crescent wings and a forked tail; the final trails long tail streamers that spiral like a small whirlwind.',
   jetswift: 'A sleek adult: long scythe wings swept far back and a deep tail fork.',
   jetcyclone:
-    'Two long tail streamers curl around each other in a spiral like a small whirlwind. A Jetcyclone that circles a dune long enough leaves a dust devil spinning after it has gone.',
+    'Wings swept fully back in a fast stoop. A Jetcyclone that circles a dune long enough leaves a dust devil spinning after it has gone.',
 };

@@ -22,7 +22,7 @@ export const brief: FamilyBrief = {
     fire: 'cone vents with glowing ember mouths, an ember pool in the caldera',
     poison: 'violet fume clouds and a bulging gel throat sac',
   },
-  hook: 'sulfur-wart vents on the back puffing violet fumes; more and bigger vents each stage, and at the end the back itself rises into a smoking crater mound',
+  hook: 'sulfur-wart vents on the back puffing violet fumes; more and bigger vents each stage, and at the end a tall basalt crater cone rises from the back of a flat sprawling toad',
   anchors: [
     'sulfur-yellow glossy skin with crimson warning spots',
     'wide toad head with raised eye bumps and bar pupils',
@@ -61,7 +61,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['fire', 'poison'],
       change:
-        'a hulking low toad; its back skin rises into a broad volcanic mound with a crimson-lipped crater and ember pool at the summit, wart vents smoking on its flanks',
+        'a big flat toad in a wide sprawl, hind legs kicked straight back and head low; a tall crimson basalt crater cone rises from the middle of its back with an ember pool at the rim, wart vents smoking on its flanks',
       anatomy: ['legs', 'jaws'],
     },
   ],

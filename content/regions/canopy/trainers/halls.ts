@@ -275,7 +275,7 @@ const sinkwardMaster = trainer({
   team: [
     m('fieldbore'),
     m('oozeskip'),
-    m('holsnout'),
+    m('jotquoll'),
     m('loamsnout', { form: 'loamhulk' }),
     m('clodskip', { form: 'clodcrater' }),
     m('mudlid'),
@@ -320,7 +320,7 @@ const sinkwardJuniors = [
     story: 695,
     cls: 'naturalist',
     ai: 'adaptive',
-    team: [m('holsnout'), m('fieldbore'), m('mudlid')],
+    team: [m('jotquoll'), m('fieldbore'), m('mudlid')],
     intro: 'I map every crack. I have mapped yours already.',
     defeat: 'My map needs another line.',
   }),
@@ -341,7 +341,7 @@ const calderaMaster = trainer({
   team: [
     m('hailcub'),
     m('nimbdip', { form: 'nimbstorm' }),
-    m('mittenbud'),
+    m('mittenfold'),
     m('oastchick', { form: 'oastcrown' }),
     m('oakshoot'),
     m('rheokit', { form: 'rheostorm' }),

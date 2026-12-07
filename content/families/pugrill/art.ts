@@ -1,132 +1,118 @@
-import type { FormArtModule } from '../../../src/contracts/art';
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import {
   ca,
-  ci,
   claws,
   el,
-  feathers,
   form,
   jointLeg,
   lf,
   lw,
   motion,
-  pa,
   pc,
   po,
   provenance,
   px,
   sub,
-  tube,
 } from '../../art/plans/kit';
 
 const family = 'pugrill';
-/** Brick-red shell, sand-tan legs and belly, sea-teal clubs and eyes, deep maroon bands. */
+/** Brick-red chitin, sand-tan joints and fingers, sea-teal gill paddles, deep maroon spines. */
 const palette = { base: '#C8453A', second: '#F2D0A4', accent: '#2FA39B', extra: '#6E2236' };
 const shell = { surface: 'chitin' } as const;
-const r1 = (v: number) => Math.round(v * 10) / 10;
+type XY = [number, number];
 type P3 = [number, number, number];
-
-/** A segmented abdomen: a tapering tube with a seam across it at every inner point. */
-function abdomen(pts: P3[]) {
-  const out = [pa('base', tube(pts))];
-  for (let i = 1; i < pts.length - 1; i++) {
-    const a = pts[i - 1] as P3;
-    const b = pts[i + 1] as P3;
-    const [x, y, r] = pts[i] as P3;
-    const len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-    const nx = -(b[1] - a[1]) / len;
-    const ny = (b[0] - a[0]) / len;
-    out.push(
-      lw(
-        `M${r1(x + nx * r * 0.92)} ${r1(y + ny * r * 0.92)}Q${r1(x + 5)} ${r1(y)} ${r1(x - nx * r * 0.92)} ${r1(y - ny * r * 0.92)}`,
-        0.7,
-      ),
-    );
-  }
-  return out;
-}
-
-/** Trapezoid armour plates along the upper edge of an abdomen tube, one per segment. */
-function plates(pts: P3[], fill: 'extra' | 'base' = 'extra', out0 = 1.12, in0 = 0.42) {
-  const nrm = (i: number): [number, number] => {
-    const a = pts[Math.max(0, i - 1)] as P3;
-    const b = pts[Math.min(pts.length - 1, i + 1)] as P3;
-    const len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-    return [-(b[1] - a[1]) / len, (b[0] - a[0]) / len];
-  };
-  const out = [];
-  for (let i = 0; i + 1 < pts.length; i++) {
-    const [x0, y0, ra] = pts[i] as P3;
-    const [x1, y1, rb] = pts[i + 1] as P3;
-    const [ax, ay] = nrm(i);
-    const [bx, by] = nrm(i + 1);
-    const ix = (x1 - x0) * 0.12;
-    const iy = (y1 - y0) * 0.12;
-    out.push(
-      sub(
-        po(
-          fill,
-          r1(x0 + ax * ra * in0 + ix * 0.3),
-          r1(y0 + ay * ra * in0 + iy * 0.3),
-          r1(x0 + ax * ra * out0 + ix),
-          r1(y0 + ay * ra * out0 + iy),
-          r1(x1 + bx * rb * out0 - ix * 1.6),
-          r1(y1 + by * rb * out0 - iy * 1.6),
-          r1(x1 + bx * rb * in0 - ix * 0.6),
-          r1(y1 + by * rb * in0 - iy * 0.6),
-        ),
-        0.45,
-      ),
-    );
-  }
-  return out;
-}
-
-/** The tail fan: a central telson with a ridge, and uropod blades fanning up behind it. */
-function fan(x: number, y: number, len: number, w: number, n: number, a0: number, a1: number) {
-  const mid = ((a0 + a1) / 2) * (Math.PI / 180);
-  const tx = r1(x + Math.cos(mid) * len * 0.9);
-  const ty = r1(y + Math.sin(mid) * len * 0.9);
-  return [
-    ...feathers('base', [x, y], a0, a1, n, len, w, { line: 0.45 }),
-    sub(lf('second', x, y, tx, ty, w * 0.75, 0), 0.45),
-    lw(`M${x} ${y}L${r1(x + (tx - x) * 0.8)} ${r1(y + (ty - y) * 0.8)}`, 0.6),
-  ];
-}
+const r = (v: number) => Math.round(v * 10) / 10;
 
 /**
- * A smashing club folded under the head: the upper arm from the shoulder to the elbow, the fist
- * (the club heel) at the elbow facing forward in teal, and the folded dactyl as a tan hook.
+ * The stick body: one capsule per segment between the listed joints (x, y, radius), each later
+ * segment a sub-part so every joint shows a seam, with a tan joint knob between segments.
  */
-function club(sx: number, sy: number, ex: number, ey: number, s: number, near = true) {
-  const out = [
-    ca('base', sx, sy, ex, ey, s * 0.8, s * 0.72),
-    sub(el('base', ex + s * 0.45, ey + s * 0.15, s * 1.35, s * 1.2, -10), 0.5),
-    sub(el('accent', ex + s * 1.1, ey + s * 0.25, s * 0.78, s * 1.0, -10), 0.45),
-  ];
-  if (near) {
-    out.push(
-      lw(
-        `M${r1(ex + s * 0.1)} ${r1(ey - s * 0.9)}Q${r1(ex - s * 0.2)} ${r1(ey)} ${r1(ex + s * 0.3)} ${r1(ey + s)}`,
-        0.7,
-      ),
-    );
+function stick(pts: P3[]): Prim[] {
+  const out: Prim[] = [];
+  for (let i = 0; i + 1 < pts.length; i++) {
+    const [ax, ay, ar] = pts[i] as P3;
+    const [bx, by, br] = pts[i + 1] as P3;
+    const seg = ca('base', ax, ay, bx, by, ar, br);
+    out.push(i === 0 ? seg : sub(seg, 0.5));
   }
   return out;
 }
 
-/** Two stalked eyes over the head and a pair of antennae with paddle scales. */
-function stalks(hx: number, hy: number, h: number, br: number, t = 6.5) {
+/** Dorsal spines along the back of the segments (towards -x of the body line). */
+const spines = (pts: [XY, number, number][]) =>
+  pts.map(([[x, y], len, ang]) => {
+    const a = (ang * Math.PI) / 180;
+    const tx = r(x + Math.cos(a) * len);
+    const ty = r(y + Math.sin(a) * len);
+    return sub(lf('extra', x, y, tx, ty, Math.max(13, len * 0.55)), 0.45);
+  });
+
+/** A gill paddle: a small teal oval hanging from a segment. */
+const gill = (x: number, y: number, s: number, rot = 0) => sub(el('accent', x, y, r(s * 0.7), s, rot), 0.45);
+
+/**
+ * The great grasping claw (gnathopod): an upper arm from the shoulder to the elbow, a broad palm
+ * from the elbow to the wrist, maroon spines along its grasping edge and a tan hooked finger folded
+ * back along that edge from the wrist (a jack-knife claw, never a club or a pincer).
+ */
+function gnathopod(shoulder: XY, elbow: XY, wrist: XY, armR: number, palm: number, side: 1 | -1 = 1): Prim[] {
+  const [ex, ey] = elbow;
+  const [wx, wy] = wrist;
+  const len = Math.hypot(wx - ex, wy - ey);
+  const ux = (wx - ex) / len;
+  const uy = (wy - ey) / len;
+  // The grasping edge: the side of the palm the finger folds onto.
+  const nx = -uy * side;
+  const ny = ux * side;
+  const edge = (f: number, off: number): XY => [
+    r(ex + ux * len * f + nx * off),
+    r(ey + uy * len * f + ny * off),
+  ];
+  const fingerEnd = edge(0.12, palm * 0.5);
+  const spineAt = [edge(0.36, palm * 0.3), edge(0.6, palm * 0.3)];
+  const spAng = (Math.atan2(ny, nx) * 180) / Math.PI;
   return [
-    ca('second', hx - 4, hy, hx - 10, hy - h, t, t * 0.92),
-    ca('second', hx + 12, hy + 2, hx + 20, hy - h + 4, t, t * 0.92),
-    sub(el('accent', hx - 12, hy - h - br * 0.55, br * 0.95, br * 1.08), 0.5),
-    sub(el('accent', hx + 22, hy - h + 4 - br * 0.55, br * 0.95, br * 1.08), 0.5),
+    ca('base', shoulder[0], shoulder[1], ex, ey, armR, r(armR * 0.9)),
+    sub(lf('base', ex, ey, wx, wy, palm, -side * palm * 0.12), 0.55),
+    ...claws('extra', spineAt, Math.max(11, palm * 0.32), spAng, -0.2 * side),
+    sub(lf('second', wx, wy, fingerEnd[0], fingerEnd[1], Math.max(12, palm * 0.3), side * palm * 0.3), 0.45),
   ];
 }
 
-/** Walking legs: jointed tan legs splayed from under the body to the ground ([hip, knee, foot]). */
-const legs = (ls: [number, number][][], r: number) => ls.flatMap((pts) => jointLeg('second', pts, r));
+/** A small first claw near the mouth: a short arm and a little palm. */
+const smallClaw = (s: XY, e: XY, w: XY, k: number): Prim[] => [
+  ca('second', s[0], s[1], e[0], e[1], r(7 * k), r(6.5 * k)),
+  sub(lf('second', e[0], e[1], w[0], w[1], r(13 * k)), 0.45),
+];
+
+/** Antennae: a long upper pair and a shorter lower pair, each a jointed whip. */
+const antennae = (base: XY, a1: XY[], a2: XY[], k: number): Prim[] => [
+  ...jointLeg('base', [base, ...a1], r(7.5 * k)),
+  ...jointLeg('second', [[base[0] + 4, base[1] + 6], ...a2], r(7 * k)),
+];
+
+/** The perch: a flat sea stone the hind hooks clamp onto. */
+const stone = (cx: number, rx: number, ry: number): Prim[] => [
+  po(
+    'second',
+    r(cx - rx),
+    0,
+    r(cx - rx * 0.92),
+    r(-ry * 0.9),
+    r(cx - rx * 0.5),
+    r(-ry * 1.9),
+    r(cx + rx * 0.2),
+    r(-ry * 2),
+    r(cx + rx * 0.8),
+    r(-ry * 1.4),
+    r(cx + rx),
+    0,
+  ),
+  lw(`M${r(cx - rx * 0.3)} ${r(-ry * 1.6)}L${r(cx - rx * 0.1)} ${r(-ry * 0.7)}`, 0.7),
+];
+
+/** A hooked hind leg gripping the ground: jointed, ending in a maroon hook. */
+const grip = (pts: XY[], rad: number) => jointLeg('base', pts, rad, { hook: 'extra', knees: true });
 
 const pugrill = form({
   id: 'pugrill',
@@ -136,109 +122,98 @@ const pugrill = form({
   palette,
   surface: 'chitin',
   pieces: [
+    px('stone', 'root', 0, { surface: 'stone' }, ...stone(-14, 56, 18)),
     pc(
       'legsF',
       'legBF',
       1,
-      ...legs(
+      ...grip(
         [
-          [
-            [10, -52],
-            [16, -28],
-            [8, -5],
-          ],
+          [-12, -58],
+          [-50, -58],
+          [-62, -30],
         ],
-        7,
+        8,
       ),
     ),
-    pc('clubF', 'armF', 2, ...club(58, -80, 76, -46, 14, false)),
-    pc('fan', 'tail2', 3, ...fan(-96, -62, 46, 26, 3, 196, 258)),
+    pc('clawF', 'armF', 2, ...gnathopod([0, -132], [20, -126], [30, -176], 9, 32)),
     px(
-      'tail',
-      'tail1',
-      4,
-      { ...shell, belly: { fill: 'second', depth: 0.32 } },
-      ...abdomen([
-        [6, -70, 32],
-        [-26, -54, 27],
-        [-54, -46, 23],
-        [-78, -48, 19],
-        [-96, -62, 15],
+      'body',
+      'body',
+      3,
+      shell,
+      ...stick([
+        [-14, -50, 16],
+        [-10, -78, 14],
+        [-6, -104, 13],
+        [0, -128, 14],
+        [8, -150, 13],
       ]),
-      sub(lf('second', -30, -30, -40, -12, 13, 0), 0.45),
-      sub(lf('second', -56, -26, -66, -10, 12, 0), 0.45),
-    ),
-    px(
-      'body',
-      'body',
-      5,
-      {
-        ...shell,
-        belly: { fill: 'second', depth: 0.28 },
-        marking: { kind: 'bands', fill: 'extra', n: 2, size: 0.13 },
-      },
-      el('base', 30, -86, 48, 42, -12),
+      gill(6, -90, 14, -20),
+      gill(10, -116, 14, -20),
+      el('base', 24, -166, 28, 20, -24),
     ),
     pc(
       'legs',
       'legBN',
-      6,
-      ...legs(
+      4,
+      ...grip(
         [
-          [
-            [44, -54],
-            [62, -32],
-            [70, -5],
-          ],
-          [
-            [-2, -50],
-            [-16, -30],
-            [-26, -5],
-          ],
+          [-10, -54],
+          [18, -50],
+          [34, -32],
         ],
-        7,
+        8.5,
+      ),
+      ...grip(
+        [
+          [-16, -66],
+          [-40, -76],
+          [-36, -34],
+        ],
+        8,
       ),
     ),
     px(
       'head',
       'head',
-      7,
+      5,
       shell,
-      ci('base', 78, -108, 30),
-      sub(lf('base', 70, -134, 104, -130, 16, 3), 0.5),
-      ca('second', 100, -116, 124, -136, 6, 5.8),
-      sub(lf('accent', 100, -108, 126, -104, 17, 3), 0.45),
-      ...stalks(76, -130, 18, 17),
+      ...antennae(
+        [40, -178],
+        [
+          [52, -204],
+          [68, -222],
+        ],
+        [
+          [64, -188],
+          [86, -186],
+        ],
+        1,
+      ),
+      ...smallClaw([38, -156], [50, -146], [60, -160], 1),
     ),
-    px('club', 'armN', 8, { ...shell, role: 'hook' }, ...club(74, -92, 90, -70, 16)),
+    px('claw', 'armN', 6, { role: 'hook' }, ...gnathopod([10, -134], [56, -120], [76, -186], 10, 42)),
   ],
   eyes: {
     style: 'round',
     at: [
-      [64, -158],
-      [98, -154],
+      [26, -172],
+      [42, -174],
     ],
-    size: 28,
+    size: 20,
     iris: 'extra',
   },
-  head: [78, -110],
-  mouth: [96, -96],
-  center: [10, -78],
-  k: 0.87,
+  head: [24, -166],
+  mouth: [44, -152],
+  center: [0, -104],
+  k: 1.0,
   dx: 2,
-  motion: motion('bob', 'strike', 0.55, 0.04),
-  anatomy: ['claws', 'legs', 'shell', 'tail'],
-  hook: 'two teal club fists folded under a big-eyed head on stalks',
+  motion: motion('sway', 'strike', 0.5, 0.04),
+  anatomy: ['claws', 'legs', 'shell'],
+  hook: 'a gaunt stick-segmented shrimp standing upright on a stone, a big hinged jack-knife claw raised in guard',
   batch: 'P11',
 });
-
-const strikeTail: P3[] = [
-  [4, -84, 30],
-  [-28, -58, 27],
-  [-58, -44, 24],
-  [-88, -40, 20],
-  [-110, -52, 16],
-];
 
 const pugstrike = form({
   id: 'pugstrike',
@@ -248,109 +223,101 @@ const pugstrike = form({
   palette,
   surface: 'chitin',
   pieces: [
+    px('stone', 'root', 0, { surface: 'stone' }, ...stone(-6, 96, 18)),
     pc(
       'legsF',
       'legBF',
       1,
-      ...legs(
+      ...grip(
         [
-          [
-            [16, -66],
-            [26, -36],
-            [22, -5],
-          ],
+          [-14, -60],
+          [-70, -68],
+          [-100, -32],
         ],
-        7.5,
+        9,
       ),
     ),
-    pc('clubF', 'armF', 2, ...club(48, -122, 74, -96, 17, false)),
-    pc('fan', 'tail2', 3, ...fan(-110, -54, 54, 28, 3, 200, 262)),
-    px(
-      'tail',
-      'tail1',
-      4,
-      { ...shell, belly: { fill: 'second', depth: 0.32 } },
-      ...abdomen(strikeTail),
-      ...plates(strikeTail),
-      sub(lf('second', -30, -34, -40, -14, 14, 0), 0.45),
-      sub(lf('second', -60, -22, -70, -6, 13, 0), 0.45),
-    ),
+    pc('clawF', 'armF', 2, ...gnathopod([4, -178], [-30, -192], [-30, -254], 11, 42, -1)),
     px(
       'body',
       'body',
-      5,
-      { ...shell, belly: { fill: 'second', depth: 0.3 } },
-      el('base', 22, -112, 42, 52, -32),
-      sub(po('extra', -8, -126, 4, -156, 26, -164, 20, -138), 0.45),
-      sub(po('extra', -22, -100, -12, -128, 2, -132, -6, -106), 0.45),
+      3,
+      shell,
+      ...stick([
+        [-14, -52, 17],
+        [-12, -80, 15],
+        [-8, -106, 14],
+        [-4, -130, 14],
+        [0, -154, 15],
+        [6, -178, 14],
+        [14, -198, 13],
+      ]),
+      gill(0, -94, 13, -16),
+      gill(4, -118, 15, -16),
+      gill(8, -142, 15, -16),
+      el('base', 30, -212, 28, 20, -24),
     ),
     pc(
       'legs',
       'legBN',
-      6,
-      ...legs(
+      4,
+      ...grip(
         [
-          [
-            [34, -72],
-            [52, -40],
-            [60, -5],
-          ],
-          [
-            [0, -64],
-            [-10, -34],
-            [-20, -5],
-          ],
+          [-12, -56],
+          [40, -60],
+          [82, -32],
         ],
-        7.5,
+        9.5,
+      ),
+      ...grip(
+        [
+          [-18, -70],
+          [-48, -90],
+          [-58, -34],
+        ],
+        9,
       ),
     ),
     px(
       'head',
       'head',
-      7,
+      5,
       shell,
-      ci('base', 54, -160, 30),
-      sub(lf('base', 40, -186, 78, -188, 16, 3), 0.5),
-      ca('second', 76, -170, 104, -198, 6.5, 6.2),
-      sub(lf('accent', 78, -162, 110, -170, 18, 3), 0.45),
-      ...stalks(52, -184, 20, 16),
+      ...antennae(
+        [46, -224],
+        [
+          [60, -248],
+          [80, -262],
+        ],
+        [
+          [72, -232],
+          [96, -226],
+        ],
+        1.1,
+      ),
+      ...smallClaw([46, -202], [62, -196], [72, -214], 1.1),
     ),
-    px('club', 'armN', 8, { ...shell, role: 'hook' }, ...club(62, -138, 84, -122, 20)),
+    px('claw', 'armN', 6, { role: 'hook' }, ...gnathopod([16, -178], [72, -168], [96, -238], 11, 48)),
   ],
   eyes: {
-    style: 'round',
+    style: 'keen',
     at: [
-      [40, -213],
-      [74, -209],
+      [30, -218],
+      [48, -220],
     ],
-    size: 26,
+    size: 24,
     iris: 'extra',
   },
-  head: [54, -162],
-  mouth: [80, -146],
-  center: [10, -100],
-  k: 0.84,
-  dx: 16,
-  motion: motion('bob', 'strike', 0.5, 0.04),
-  anatomy: ['claws', 'legs', 'shell', 'tail'],
-  hook: 'reared up in a boxing guard with two big teal club fists raised',
+  head: [30, -212],
+  mouth: [52, -198],
+  center: [0, -124],
+  k: 0.82,
+  dx: 4,
+  motion: motion('sway', 'strike', 0.45, 0.04),
+  anatomy: ['claws', 'legs', 'shell'],
+  hook: 'a tall stick-segmented shrimp braced wide on its stone, two big jack-knife claws raised high',
   batch: 'P11',
 });
-
-const maulTail: P3[] = [
-  [0, -92, 40],
-  [-34, -64, 35],
-  [-66, -50, 30],
-  [-94, -48, 25],
-  [-114, -62, 20],
-];
-/** A centre line through the carapace, front to back: its plates make the shoulder ridge. */
-const maulRidge: P3[] = [
-  [60, -140, 40],
-  [32, -130, 52],
-  [2, -116, 50],
-  [-22, -100, 38],
-];
 
 const pugmauler = form({
   id: 'pugmauler',
@@ -360,117 +327,114 @@ const pugmauler = form({
   palette,
   surface: 'chitin',
   pieces: [
+    px('stone', 'root', 0, { surface: 'stone' }, ...stone(-80, 60, 19)),
     pc(
       'legsF',
       'legBF',
       1,
-      ...legs(
+      ...grip(
         [
-          [
-            [14, -72],
-            [28, -38],
-            [24, -9],
-          ],
+          [-80, -70],
+          [-122, -70],
+          [-132, -36],
         ],
-        9,
+        10,
       ),
     ),
-    pc(
-      'clubF',
-      'armF',
-      2,
-      ...club(54, -118, 82, -84, 22, false),
-      ...claws('second', [[116, -78]], 16, 10, 0.2),
-    ),
-    pc('fan', 'tail2', 3, ...fan(-114, -64, 58, 32, 3, 200, 262)),
-    px(
-      'tail',
-      'tail1',
-      4,
-      { ...shell, belly: { fill: 'second', depth: 0.32 } },
-      ...abdomen(maulTail),
-      ...plates(maulTail),
-      sub(lf('second', -36, -32, -46, -10, 16, 0), 0.45),
-      sub(lf('second', -68, -22, -78, -4, 15, 0), 0.45),
-    ),
+    pc('clawF', 'armF', 2, ...gnathopod([20, -144], [58, -152], [96, -204], 13, 50)),
     px(
       'body',
       'body',
-      5,
-      { ...shell, belly: { fill: 'second', depth: 0.3 } },
-      el('base', 22, -120, 56, 58, -24),
-      ...plates(maulRidge, 'extra', 1.14, 0.62),
+      3,
+      shell,
+      ...stick([
+        [-80, -66, 19],
+        [-64, -90, 18],
+        [-44, -110, 17],
+        [-20, -126, 18],
+        [6, -138, 18],
+        [30, -148, 17],
+      ]),
+      ...spines([
+        [[-72, -92], 24, -150],
+        [[-52, -114], 26, -130],
+        [[-28, -132], 26, -115],
+        [[-2, -146], 24, -100],
+      ]),
+      gill(-40, -92, 14, 30),
+      gill(-14, -108, 14, 30),
+      el('base', 54, -160, 30, 22, -6),
     ),
     pc(
       'legs',
       'legBN',
-      6,
-      ...legs(
+      4,
+      ...grip(
         [
-          [
-            [40, -78],
-            [62, -42],
-            [72, -9],
-          ],
-          [
-            [-4, -70],
-            [-18, -38],
-            [-30, -9],
-          ],
+          [-76, -64],
+          [-36, -56],
+          [-24, -34],
         ],
-        9,
+        10.5,
+      ),
+      ...grip(
+        [
+          [-84, -80],
+          [-108, -96],
+          [-104, -36],
+        ],
+        10,
       ),
     ),
     px(
       'head',
       'head',
-      7,
+      5,
       shell,
-      ci('base', 70, -168, 30),
-      sub(lf('base', 52, -192, 92, -194, 18, 3), 0.5),
-      ca('second', 92, -174, 118, -202, 7.2, 7),
-      sub(lf('accent', 94, -168, 124, -176, 18, 3), 0.45),
-      ...stalks(68, -190, 16, 15, 8),
-    ),
-    px(
-      'club',
-      'armN',
-      8,
-      { ...shell, role: 'hook' },
-      ...club(70, -142, 92, -124, 27),
-      ...claws(
-        'second',
+      ...antennae(
+        [76, -172],
         [
-          [132, -136],
-          [136, -112],
+          [96, -194],
+          [120, -204],
         ],
-        18,
-        0,
-        0.2,
+        [
+          [100, -180],
+          [124, -172],
+        ],
+        1.2,
       ),
+      ...smallClaw([76, -148], [92, -140], [104, -154], 1.2),
+    ),
+    px('claw', 'armN', 6, { role: 'hook' }, ...gnathopod([34, -140], [80, -110], [128, -172], 16, 64)),
+    pc(
+      'plates',
+      'body',
+      7,
+      sub(po('extra', 22, -130, 40, -158, 54, -134), 0.45),
+      lw('M-66 -74Q-56 -64 -46 -70', 0.7),
     ),
   ],
   eyes: {
     style: 'stern',
     at: [
-      [56, -214],
-      [90, -210],
+      [46, -168],
+      [66, -170],
     ],
-    size: 26,
+    size: 24,
     iris: 'extra',
   },
-  head: [70, -170],
-  mouth: [96, -152],
-  center: [6, -104],
-  k: 0.74,
-  dx: 6,
-  motion: motion('breathe', 'slam', 0.4, 0.03),
-  anatomy: ['claws', 'legs', 'shell', 'tail'],
-  hook: 'huge teal club fists with spiked heels raised in a brawler’s guard',
+  head: [54, -160],
+  mouth: [80, -146],
+  center: [-20, -110],
+  k: 0.8,
+  dx: 0,
+  motion: motion('sway', 'slam', 0.4, 0.04),
+  anatomy: ['claws', 'legs', 'shell'],
+  hook: 'massive hinged jack-knife forearms on a spiked, armoured stick body crouched in a lunge off its stone',
   batch: 'P11',
 });
 
 export default {
-  provenance: provenance('content/families/pugrill/brief.ts', 'P11', 1),
+  provenance: provenance('content/families/pugrill/brief.ts', 'P11', 2),
   arts: [pugrill, pugstrike, pugmauler],
 } satisfies FormArtModule;

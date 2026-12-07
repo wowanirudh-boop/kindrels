@@ -252,6 +252,7 @@ const oastchick = form({
 
 const oastrunner = form({
   id: 'oastrunner',
+  legacyOffset: true,
   family,
   plan: 'theropod',
   cls: 'm',
@@ -304,6 +305,7 @@ function adult(hx: number, hy: number, crest: Prim[], ry = 56): ArtPiece[] {
 
 const oastcrown = form({
   id: 'oastcrown',
+  legacyOffset: true,
   family,
   plan: 'theropod',
   cls: 'l',
@@ -324,6 +326,7 @@ const oastcrown = form({
 
 const oastvolt = form({
   id: 'oastvolt',
+  legacyOffset: true,
   family,
   plan: 'theropod',
   cls: 'l',

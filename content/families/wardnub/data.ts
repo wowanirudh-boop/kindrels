@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/wardnub/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -265,11 +265,11 @@ export const FAMILY = defineFamily(
         name: 'Wardplate',
         types: ['rock', 'metal'],
         base: {
-          hp: 58,
-          atk: 78,
-          def: 122,
-          spa: 59,
-          spd: 58,
+          hp: 57,
+          atk: 83,
+          def: 120,
+          spa: 58,
+          spd: 57,
           spe: 58,
         },
         anatomy: ['legs', 'tail', 'jaws', 'claws'],
@@ -498,12 +498,12 @@ export const FAMILY = defineFamily(
         name: 'Wardmace',
         types: ['rock', 'metal'],
         base: {
-          hp: 71,
+          hp: 79,
           atk: 96,
-          def: 150,
-          spa: 72,
-          spd: 72,
-          spe: 72,
+          def: 149,
+          spa: 71,
+          spd: 71,
+          spe: 67,
         },
         anatomy: ['legs', 'tail', 'jaws', 'claws'],
         captureResistance: 65,
@@ -744,7 +744,8 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   wardnub:
     'An armoured badlands lizard whose scutes are iron ore: a stubby studded hatchling with a knob tail grows into a broad iron-plated tank swinging a spiked mace tail.',
-  wardplate: 'The scutes multiply into two rows of ore plates and conical side spikes grow along the flank.',
+  wardplate:
+    'Long and low in mid-stride with the head lowered to charge and the club held straight out on a level tail.',
   wardmace:
-    'The back broadens into a high plated dome and the club grows ore spikes into a mace. Old badlands paths are lined with dents where a Wardmace tested the rock before letting anyone pass.',
+    'The back rises into a high plated dome on straight pillar legs, great steel shoulder spikes thrust forward, the head is held low, and the arched tail swings the club, now a spiked mace, up over the back. Old badlands paths are lined with dents where a Wardmace tested the rock before letting anyone pass.',
 };

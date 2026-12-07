@@ -100,6 +100,7 @@ const stalks = (a: XY, b: XY, h: number) => [
 
 const dockpinch = form({
   id: 'dockpinch',
+  legacyOffset: true,
   family,
   plan: 'crustacean',
   cls: 's',
@@ -209,6 +210,7 @@ const bolt = (x: number, y: number, s: number) => [
 
 const dockrivet = form({
   id: 'dockrivet',
+  legacyOffset: true,
   family,
   plan: 'crustacean',
   cls: 'm',

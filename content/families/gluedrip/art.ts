@@ -1,203 +1,328 @@
 import type { FormArtModule } from '../../../src/contracts/art';
-import { ca, ci, el, form, lf, ln, lw, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  el,
+  form,
+  jointLeg,
+  lf,
+  lw,
+  motion,
+  pa,
+  pc,
+  po,
+  provenance,
+  px,
+  sub,
+} from '../../art/plans/kit';
 
 const family = 'gluedrip';
-const palette = { base: '#A3243F', second: '#5E9A3C', accent: '#8E3FC4', extra: '#EEF6F4' };
-type S = 'base' | 'second' | 'accent' | 'extra';
-const r = Math.round;
+/** Crimson body, leaf-green legs and wings, a violet venom drip, amber resin globs. */
+const palette = { base: '#A3243F', second: '#2F5A2E', accent: '#8E3FC4', extra: '#E8B23A' };
+const chitin = { surface: 'chitin' } as const;
+type XY = [number, number];
 
-/** A stalked tentacle-hair from (x, y) at `deg` (0 = right, 90 = up), `len` long, with a dew drop. */
-const hair = (x: number, y: number, deg: number, len: number, drop: number, dew: S) => {
-  const a = (deg * Math.PI) / 180;
-  const tx = r(x + Math.cos(a) * len);
-  const ty = r(y - Math.sin(a) * len);
-  const out = [ca('base', x, y, tx, ty, 7, 6), ci(dew, tx, ty, drop)];
-  if (dew === 'accent') out.push(sub(ci('extra', tx - drop * 0.3, ty - drop * 0.3, 6), 0.4));
-  return out;
+/** A foreleg held up, its foot buried in a glob of amber resin with a hanging drip. */
+const glueLeg = (pts: XY[], r: number, g: number) => {
+  const f = pts[pts.length - 1] as XY;
+  return [
+    ...jointLeg('base', pts, r, { knees: true }),
+    sub(ci('extra', f[0], f[1], g), 0.5),
+    sub(lf('extra', f[0] - g * 0.2, f[1] + g * 0.4, f[0] - g * 0.1, f[1] + g * 2.3, g * 0.9, 1), 0.5),
+  ];
 };
 
-/** A leaf with its midrib (`inner` makes it a sub-part). */
-const leaf = (f: S, x1: number, y1: number, x2: number, y2: number, w: number, bend = 0, inner = 0) => {
-  const p = lf(f, x1, y1, x2, y2, w, bend);
-  const mid = `M${x1} ${y1}Q${r((x1 + x2) / 2 + bend)} ${r((y1 + y2) / 2)} ${r(x1 + (x2 - x1) * 0.8)} ${r(y1 + (y2 - y1) * 0.8)}`;
-  return [inner ? sub(p, inner) : p, lw(mid, 0.6)];
-};
-
-/** The rosette heart: a crimson bud with a leaf-lip mouth fold under the eyes. */
-const heart = (x: number, y: number, rx: number, ry: number) => [
-  el('base', x, y, rx, ry),
-  ...leaf('base', x - rx * 0.9, y + ry * 0.2, x - rx * 0.1, y - ry * 0.95, rx * 0.55, -6, 0.45),
-  sub(lf('base', x - rx * 0.1, y + ry * 0.5, x + rx * 1.05, y + ry * 0.42, ry * 0.5, 6), 0.45),
-  ln(
-    `M${r(x - rx * 0.02)} ${r(y + ry * 0.5)}Q${r(x + rx * 0.45)} ${r(y + ry * 0.72)} ${r(x + rx * 1.0)} ${r(y + ry * 0.4)}`,
+/** A long head with a curved beak (with a violet venom drip at the tip) and a neck. */
+const head = (neck: XY, c: XY, tip: XY, r: number) => [
+  ca('base', neck[0], neck[1], c[0], c[1], r * 0.7, r),
+  sub(
+    pa(
+      'second',
+      `M${c[0]} ${c[1] + r * 0.5}Q${tip[0] + r * 0.2} ${c[1] + r * 0.2} ${tip[0]} ${tip[1]}L${tip[0] - r * 0.7} ${tip[1] - r * 0.3}Q${tip[0] - r * 0.4} ${c[1] + r * 0.9} ${c[0] - r * 0.3} ${c[1] + r * 0.9}Z`,
+    ),
+    0.5,
   ),
+  sub(lf('accent', tip[0] - 2, tip[1] + 2, tip[0] - 1, tip[1] + r * 1.3, r * 0.75, 0), 0.45),
 ];
 
 const gluedrip = form({
   id: 'gluedrip',
   family,
-  plan: 'blob',
+  plan: 'insect',
   cls: 'xs',
   palette,
-  surface: 'glossy',
+  surface: 'chitin',
   pieces: [
     pc(
-      'under',
-      'tail1',
+      'legsF',
+      'legFF',
       1,
-      ...leaf('second', -20, -8, -114, -30, 44, 8),
-      ...leaf('second', 20, -8, 110, -26, 40, -8),
-      ...leaf('second', -6, -40, -14, -136, 40, -6),
+      ...jointLeg(
+        'base',
+        [
+          [0, -60],
+          [26, -98],
+          [52, -8],
+        ],
+        8,
+        { hook: 'second' },
+      ),
+      ...jointLeg(
+        'base',
+        [
+          [-40, -62],
+          [-68, -100],
+          [-104, -8],
+        ],
+        8,
+        { hook: 'second' },
+      ),
+      ...glueLeg(
+        [
+          [40, -84],
+          [74, -128],
+          [112, -130],
+        ],
+        8,
+        15,
+      ),
     ),
     px(
-      'hairsB',
-      'crest',
+      'abdomen',
+      'body',
       2,
-      { role: 'hook' },
-      ...hair(-80, -94, 140, 34, 11, 'extra'),
-      ...hair(-48, -118, 110, 38, 11, 'extra'),
-      ...hair(-12, -128, 88, 34, 11, 'extra'),
-      ...hair(40, -120, 70, 36, 11, 'extra'),
-      ...hair(70, -100, 40, 34, 11, 'extra'),
-      ...hair(-104, -42, 160, 22, 10, 'extra'),
+      { ...chitin, marking: { kind: 'bands', fill: 'second', n: 4, size: 0.12, angle: 0 } },
+      el('base', -54, -78, 72, 50, -6),
     ),
     px(
-      'leaves',
+      'thorax',
       'body',
       3,
-      {},
-      ...leaf('base', -10, -30, -86, -110, 54, 10),
-      ...leaf('base', 12, -30, 64, -116, 52, -10),
-      ...leaf('base', -14, -12, -104, -40, 46, 6),
-      ...leaf('base', 14, -12, 100, -36, 40, -6),
+      chitin,
+      el('base', 18, -90, 34, 30, -10),
+      sub(lf('second', 18, -108, -56, -106, 26, -4), 0.5),
+      lw('M10 -108Q-20 -112 -48 -106', 0.6),
     ),
-    px('heart', 'head', 4, {}, ...heart(14, -58, 56, 50)),
-    px('hairsF', 'crest', 5, { role: 'hook' }, ...hair(94, -50, 20, 26, 10, 'extra')),
     pc(
-      'hands',
-      'armN',
-      6,
-      ...leaf('second', 44, -16, 98, -8, 24, -6),
-      ...leaf('second', -26, -14, -74, -4, 22, 6),
+      'legsN',
+      'legFN',
+      4,
+      ...jointLeg(
+        'base',
+        [
+          [14, -66],
+          [44, -106],
+          [76, -8],
+        ],
+        8,
+        { hook: 'second', knees: true },
+      ),
+      ...jointLeg(
+        'base',
+        [
+          [-30, -60],
+          [-54, -108],
+          [-80, -8],
+        ],
+        8,
+        { hook: 'second', knees: true },
+      ),
+    ),
+    px('head', 'head', 5, chitin, ...head([40, -104], [76, -114], [114, -82], 23)),
+    pc(
+      'antenna',
+      'earN',
+      2,
+      ...jointLeg(
+        'second',
+        [
+          [78, -128],
+          [92, -172],
+          [124, -196],
+        ],
+        7.5,
+      ),
+    ),
+    px(
+      'foreleg',
+      'legFN',
+      7,
+      { role: 'hook' },
+      ...glueLeg(
+        [
+          [46, -76],
+          [90, -96],
+          [132, -66],
+        ],
+        8,
+        18,
+      ),
     ),
   ],
   eyes: {
-    style: 'gentle',
+    style: 'round',
     at: [
-      [14, -70],
-      [48, -70],
+      [78, -120],
+      [92, -122],
     ],
-    size: 30,
-    iris: 'accent',
+    size: 23,
   },
-  head: [14, -58],
-  mouth: [50, -36],
-  center: [0, -50],
-  k: 0.88,
-  motion: motion('pulse', 'slam', 0.5, 0.04),
-  anatomy: ['noLegs', 'hands', 'tentacles'],
-  hook: 'a crimson leaf rosette bristling with stalked tentacle-hairs, each tipped with a sticky dew drop',
+  head: [76, -114],
+  mouth: [112, -84],
+  center: [-30, -80],
+  motion: motion('bob', 'pounce', 0.6, 0.03),
+  anatomy: ['legs', 'jaws'],
+  hook: 'forelegs held out in front, each foot buried in a dripping glob of amber resin',
   batch: 'P05',
+  k: 0.82,
+  dx: -12,
 });
 
-/** A sundew tentacle-leaf: a blade curling inward at the tip, through [x, y, half-width] points. */
-const curl = (pts: [number, number, number][]) => {
-  const m = pts.map(([x, y]) => `${x} ${y}`);
-  return [pa('base', tube(pts)), lw(`M${m[0]}Q${m[1]} ${m[2]}`, 0.6)];
-};
+/** The spined shoulder shield: a crimson plate with two lateral thorns. */
+const shield = (x: number, y: number) => [
+  el('base', x, y, 40, 44, -30),
+  sub(po('base', x - 4, y - 30, x - 38, y - 58, x - 16, y - 20), 0.5),
+  sub(po('base', x + 16, y - 36, x + 6, y - 74, x + 30, y - 30), 0.5),
+  lw(`M${x - 30} ${y + 10}Q${x - 6} ${y - 4} ${x + 20} ${y - 34}`, 0.7),
+];
 
-const gluemire = form({
-  id: 'gluemire',
+const gluelance = form({
+  id: 'gluelance',
   family,
-  plan: 'blob',
+  plan: 'insect',
   cls: 'm',
   palette,
-  surface: 'glossy',
+  surface: 'chitin',
   pieces: [
     pc(
-      'under',
-      'tail1',
+      'legsF',
+      'legFF',
       1,
-      ...leaf('second', -30, -8, -122, -22, 46, 8),
-      ...leaf('second', 30, -8, 118, -18, 42, -8),
+      ...jointLeg(
+        'base',
+        [
+          [-10, -100],
+          [10, -124],
+          [36, -8],
+        ],
+        9,
+        { hook: 'second' },
+      ),
+      ...jointLeg(
+        'base',
+        [
+          [-60, -82],
+          [-86, -112],
+          [-124, -8],
+        ],
+        9,
+        { hook: 'second' },
+      ),
+      ...glueLeg(
+        [
+          [24, -168],
+          [20, -226],
+          [64, -268],
+        ],
+        9,
+        16,
+      ),
     ),
+    px('wingF', 'body', 2, chitin, lf('second', -2, -150, -150, -132, 44, 10)),
     px(
-      'curlB',
-      'tail2',
-      2,
-      { role: 'hook' },
-      ...hair(-104, -100, 170, 22, 11, 'accent'),
-      ...hair(-98, -150, 150, 24, 11, 'accent'),
-      ...hair(-66, -188, 110, 22, 11, 'accent'),
-      ...hair(-24, -194, 60, 22, 11, 'accent'),
-      ...curl([
-        [-40, -50, 24],
-        [-84, -108, 20],
-        [-74, -162, 15],
-        [-44, -182, 11],
-        [-18, -172, 7],
-        [-16, -150, 5],
-      ]),
-    ),
-    px(
-      'hairsB',
-      'crest',
+      'abdomen',
+      'body',
       3,
-      { role: 'hook' },
-      ...hair(8, -104, 96, 30, 11, 'accent'),
-      ...hair(46, -100, 66, 30, 11, 'accent'),
-      ...hair(78, -80, 40, 28, 11, 'accent'),
+      { ...chitin, marking: { kind: 'bands', fill: 'second', n: 4, size: 0.12, angle: 20 } },
+      el('base', -70, -92, 82, 44, 16),
     ),
     px(
-      'leaves',
+      'wing',
       'body',
       4,
-      {},
-      ...leaf('base', 0, -30, -60, -96, 56, 8),
-      ...leaf('base', 16, -30, 70, -98, 52, -10),
-      ...leaf('base', -14, -12, -116, -36, 48, 6),
-      ...leaf('base', 14, -12, 112, -32, 44, -6),
+      chitin,
+      lf('second', 4, -138, -146, -96, 46, -8),
+      lw('M-4 -136Q-70 -118 -132 -100', 0.8),
+      lw('M-50 -124Q-74 -136 -98 -132', 0.6),
+      lw('M-60 -110Q-84 -104 -104 -94', 0.6),
     ),
-    px('heart', 'head', 5, {}, ...heart(18, -54, 58, 46)),
+    pc(
+      'legsN',
+      'legFN',
+      5,
+      ...jointLeg(
+        'base',
+        [
+          [0, -98],
+          [32, -126],
+          [64, -8],
+        ],
+        9,
+        { hook: 'second', knees: true },
+      ),
+      ...jointLeg(
+        'base',
+        [
+          [-40, -84],
+          [-60, -124],
+          [-92, -8],
+        ],
+        9,
+        { hook: 'second', knees: true },
+      ),
+    ),
+    px('thorax', 'body', 6, chitin, ...shield(22, -150)),
+    px('head', 'head', 7, chitin, ...head([40, -180], [66, -214], [104, -176], 24)),
+    pc(
+      'antenna',
+      'earN',
+      2,
+      ...jointLeg(
+        'second',
+        [
+          [62, -228],
+          [60, -276],
+          [24, -300],
+        ],
+        8.5,
+      ),
+    ),
     px(
-      'curlF',
-      'armN',
-      6,
-      { role: 'feature' },
-      ...hair(122, -62, 20, 14, 10, 'accent'),
-      ...hair(126, -100, 50, 14, 10, 'accent'),
-      ...hair(98, -122, 110, 18, 10, 'accent'),
-      ...curl([
-        [76, -30, 15],
-        [114, -54, 12],
-        [120, -96, 9],
-        [100, -112, 6],
-        [90, -96, 5],
-      ]),
+      'foreleg',
+      'legFN',
+      9,
+      { role: 'hook' },
+      ...glueLeg(
+        [
+          [40, -160],
+          [92, -196],
+          [118, -252],
+        ],
+        9,
+        19,
+      ),
     ),
-    pc('hands', 'armF', 7, ...leaf('second', -30, -12, -84, -2, 24, 6)),
   ],
   eyes: {
-    style: 'keen',
+    style: 'round',
     at: [
-      [18, -66],
-      [54, -66],
+      [66, -222],
+      [80, -222],
     ],
-    size: 28,
-    iris: 'accent',
+    size: 26,
   },
-  head: [18, -54],
-  mouth: [54, -34],
-  center: [0, -50],
-  k: 0.84,
-  dy: -4,
-  motion: motion('pulse', 'slam', 0.4, 0.04),
-  anatomy: ['noLegs', 'hands', 'tentacles'],
-  hook: 'a crimson carnivorous mat with curling tentacle-leaves and stalked hairs beaded with toxic violet dew',
+  head: [66, -214],
+  mouth: [100, -178],
+  center: [-40, -100],
+  motion: motion('sway', 'pounce', 0.45, 0.03),
+  anatomy: ['legs', 'jaws', 'wings'],
+  hook: 'both forelegs raised high, each foot a dripping glob of amber resin, over a spined shoulder shield',
   batch: 'P05',
+  k: 0.72,
+  dx: 6,
 });
 
 export default {
-  provenance: provenance('content/families/gluedrip/brief.ts', 'P05', 1),
-  arts: [gluedrip, gluemire],
+  provenance: provenance('content/families/gluedrip/brief.ts', 'P05', 2),
+  arts: [gluedrip, gluelance],
 } satisfies FormArtModule;

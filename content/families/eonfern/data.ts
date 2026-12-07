@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/eonfern/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -1036,9 +1036,10 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   eonfern:
     'A dawn-age feathered runner dinosaur whose feathers are fern fronds and whose back carries mudstone plates from the fossil cliffs; it grows from a crested chick into a heavy fern-maned stomper.',
-  eonsprint: 'A lean sprinter in mid-stride with a long neck, a long frond tail and three plates.',
+  eonsprint:
+    'A level sprinter in full stride: body and stiff frond tail make one horizontal line, the near leg reaches forward while the far leg pushes off, the neck thrusts the head forward and the frond arms sweep back.',
   eonterran:
-    'A massive stomper: barrel body, thick columnar legs, a long heavy-jawed head, a thick dragging tail and four large plates. Eonterran herds leave mudstone flakes on the fossil cliffs; the oldest flakes hold fern prints.',
+    'A front-heavy stomper: the back arches into a high hump of four large plates, the heavy-jawed head hangs low and forward under a ruff of fern fronds like a charging bull, the legs are short wide-set columns and the thick tail drags on the ground. Eonterran herds leave mudstone flakes on the fossil cliffs; the oldest flakes hold fern prints.',
   eoncomet:
     'The fiddlehead unrolls into a long comet streak swept back from the crown, echoed by a streak plume on the tail. Eonterran herds leave mudstone flakes on the fossil cliffs; the oldest flakes hold fern prints.',
 };

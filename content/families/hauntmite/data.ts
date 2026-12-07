@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/hauntmite/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -508,12 +508,12 @@ export const FAMILY = defineFamily(
         name: 'Hauntcandle',
         types: ['ghost', 'light'],
         base: {
-          hp: 77,
-          atk: 70,
-          def: 80,
-          spa: 130,
-          spd: 89,
-          spe: 84,
+          hp: 75,
+          atk: 69,
+          def: 78,
+          spa: 128,
+          spd: 87,
+          spe: 93,
         },
         anatomy: ['wings', 'floating', 'legs'],
         captureResistance: 65,
@@ -997,9 +997,9 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   hauntmite:
     'A pale ghost moth drawn to the observatory lamps: its wings carry big glowing eyespots and their trailing edges fray into wisps of night air.',
-  hauntlamp: 'The eyespot grows a ring of radial star points and glows like a lamp.',
+  hauntlamp: 'It rears upright and raises both forewings in a tall V.',
   hauntcandle:
-    'The hindwings stretch into two long twisting tails like candle smoke. Astronomers on the Starwell range cover their lamps on eclipse nights; it is the only night the Hauntumbra come.',
+    'A long-winged glider: the forewings sweep straight back and the hindwings stretch into two long twisting tails trailing like candle smoke. Astronomers on the Starwell range cover their lamps on eclipse nights; it is the only night the Hauntumbra come.',
   hauntumbra:
-    'Regional branch: near-black wings with hooked crescent tips. Astronomers on the Starwell range cover their lamps on eclipse nights; it is the only night the Hauntumbra come.',
+    'Regional branch: near-black wings wrapped down round the body like a cloak, with hooked crescent tips at the hem. Astronomers on the Starwell range cover their lamps on eclipse nights; it is the only night the Hauntumbra come.',
 };
