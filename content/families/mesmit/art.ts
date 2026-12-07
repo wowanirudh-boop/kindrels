@@ -120,7 +120,7 @@ const streamers = (lines: [number, number, number][][]) =>
     return [
       pa('base', tube(l)),
       sub(lf('accent', ex + 6, ey, ex - 24, ey + 6, 22, 3), 0.5),
-      lw(`M${ex + 2} ${ey + 1}L${ex - 22} ${ey + 5}`, 0.6),
+      lw(`M${ex + 2} ${ey + 1}L${ex - 15} ${ey + 4}`, 0.6),
     ];
   });
 

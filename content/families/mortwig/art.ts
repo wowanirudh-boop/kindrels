@@ -107,7 +107,7 @@ const head = (x: number, y: number, s: number) => [
   po('base', x - s * 0.5, y - s * 0.3, x - s * 0.2, y - s * 1.35, x + s * 0.25, y - s * 0.35),
   sub(po('second', x - s * 0.1, y + s * 0.3, x + s * 0.5, y + s * 0.25, x + s * 0.2, y + s * 0.9), 0.45),
   lw(
-    `M${R(x + s * 0.2)} ${R(y - s * 0.4)}Q${R(x + s * 0.9)} ${R(y - s * 1.4)} ${R(x + s * 1.9)} ${R(y - s * 1.6)}`,
+    `M${R(x + s * 0.2)} ${R(y - s * 0.4)}Q${R(x + s * 0.9)} ${R(y - s * 1.15)} ${R(x + s * 1.7)} ${R(y - s * 1.15)}`,
     0.8,
   ),
 ];

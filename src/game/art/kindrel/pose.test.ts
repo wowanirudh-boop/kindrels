@@ -88,7 +88,7 @@ describe('clips and idle', () => {
         }
       }
     }
-  });
+  }, 120_000); // Scales with the catalog: every form, every clip, every status look.
 
   it('breathes the body by about ±3% at rest', async () => {
     const art = (await pilot()).find((a) => a.motion.idle === 'breathe') as FormArt;

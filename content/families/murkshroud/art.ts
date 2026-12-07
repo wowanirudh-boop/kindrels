@@ -74,7 +74,7 @@ function zig(a: XY, b: XY, n: number, amp: number, w: number) {
 /** A feathery antenna: a comb-edged leaf with three rib lines. */
 const antenna = (x: number, y: number, tx: number, ty: number) => [
   sub(lf('second', x, y, tx, ty, 17, x < tx ? 6 : -6), 0.45),
-  lw(`M${x} ${y}L${tx} ${ty}`, 0.6),
+  lw(`M${x} ${y}L${r1(x + (tx - x) * 0.88)} ${r1(y + (ty - y) * 0.88)}`, 0.6),
   lw(
     `M${r1(x + (tx - x) * 0.3 - 6)} ${r1(y + (ty - y) * 0.3)}L${r1(x + (tx - x) * 0.45)} ${r1(y + (ty - y) * 0.45)}L${r1(x + (tx - x) * 0.3 + 6)} ${r1(y + (ty - y) * 0.3)}`,
     0.6,

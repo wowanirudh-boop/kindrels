@@ -60,7 +60,9 @@ function ribWing(root: XY, a0: number, a1: number, n: number, len: number, spar 
   }
   return [
     pa('second', `${d}Z`),
-    ...tips.map((t) => lw(`M${P(root)}L${P(t)}`, 0.8)),
+    ...tips.map((t) =>
+      lw(`M${P(root)}L${P([root[0] + (t[0] - root[0]) * 0.9, root[1] + (t[1] - root[1]) * 0.9])}`, 0.8),
+    ),
     sub(ci('base', root[0], root[1], spar * 1.6), 0.5),
   ];
 }
@@ -179,8 +181,8 @@ const moxling = form({
   eyes: {
     style: 'keen',
     at: [
-      [58, -126],
-      [76, -127],
+      [58, -124],
+      [76, -125],
     ],
     size: 19,
     iris: 'accent',
