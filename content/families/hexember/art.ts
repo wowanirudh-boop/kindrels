@@ -590,14 +590,14 @@ const hexlace = form({
   hook: 'two pairs of tall veined lace wings with ember spots',
 });
 
-/* ---------------------------------------------------------------- Hexrime (ice/terra) */
+/* ---------------------------------------------------------------- Hexfrost (ice/terra) */
 
 /** A honeycomb of frost plates: [x, y, slot] cells. */
 const comb = (cells: [number, number, PaletteSlot, number][]) =>
   cells.map(([x, y, f, r]) => sub(hex(f, x, y, r), 0.5));
 
-const hexrime = form({
-  id: 'hexrime',
+const hexfrost = form({
+  id: 'hexfrost',
   family,
   plan: 'insect',
   cls: 'm',
@@ -999,5 +999,5 @@ const hexdrake = form({
 
 export default {
   provenance: provenance('content/families/hexember/brief.ts', 'P06', 1),
-  arts: [hexember, hexhorn, hexglow, hexlace, hexrime, hexvolt, hexdrake],
+  arts: [hexember, hexhorn, hexglow, hexlace, hexfrost, hexvolt, hexdrake],
 } satisfies FormArtModule;

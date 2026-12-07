@@ -25,7 +25,7 @@ export const FAMILY = defineFamily(
     forms: [
       {
         id: 'shagling',
-        index: 796,
+        index: 826,
         familyId: 'shagling',
         stage: 1,
         final: false,
@@ -271,7 +271,7 @@ export const FAMILY = defineFamily(
       },
       {
         id: 'ledgehorn',
-        index: 797,
+        index: 827,
         familyId: 'shagling',
         stage: 2,
         final: false,
@@ -517,7 +517,7 @@ export const FAMILY = defineFamily(
       },
       {
         id: 'tierback',
-        index: 798,
+        index: 828,
         familyId: 'shagling',
         stage: 3,
         final: true,

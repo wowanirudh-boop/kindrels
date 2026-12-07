@@ -62,7 +62,7 @@ export const brief: FamilyBrief = {
     'Archetypes avoided: a mischievous dark cat or fox; a long-fingered gremlin or imp; a ghostly hand creature. It stays a furred primate with a muzzle and teeth.',
   ],
   nameNotes:
-    'Mal (ill-omened) + tap (its knock); mal + gloom. Renamed from Malomen: its first syllable clashed with Mazepod.',
+    'Mal (ill-omened) + tap (its knock); mal + gloom. Renamed from Malomen: its first syllable clashed with Mazemite.',
   alternates: ['Mallknock', 'Moonrap', 'Mutterfinger'],
   lore: 'Walkway families leave a fruit by the door at night; if a Maltap knocks and takes it, bad luck has been paid off.',
 };

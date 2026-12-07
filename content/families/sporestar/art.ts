@@ -122,8 +122,8 @@ const lump = (x: number, w: number, h: number): Prim[] => [
   sub(tuft('accent', [x - 2, -h + 4], [x + 2, -h - 12], 3, w * 1.1), 0.4),
 ];
 
-const loamstar = form({
-  id: 'loamstar',
+const sporegrove = form({
+  id: 'sporegrove',
   family,
   plan: 'fungus',
   cls: 's',
@@ -192,5 +192,5 @@ const loamstar = form({
 
 export default {
   provenance: provenance('content/families/sporestar/brief.ts', 'pilot-b', 1),
-  arts: [sporestar, loamstar],
+  arts: [sporestar, sporegrove],
 } satisfies FormArtModule;

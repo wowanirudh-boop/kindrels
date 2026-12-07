@@ -157,8 +157,8 @@ const L2: XY[][] = [
 const R2: XY[][] = L2.map((l) => l.map(([x, y]) => [-x, y] as XY));
 
 /* Stage 2: the carapace grows a crag of stacked rock polygons, a reef of barnacles. */
-const cragclaw = form({
-  id: 'cragclaw',
+const pebtor = form({
+  id: 'pebtor',
   family,
   plan: 'crustacean',
   cls: 'm',
@@ -235,5 +235,5 @@ const cragclaw = form({
 
 export default {
   provenance: provenance('content/families/pebclaw/brief.ts', 'pilot-b', 1),
-  arts: [pebclaw, cragclaw],
+  arts: [pebclaw, pebtor],
 } satisfies FormArtModule;

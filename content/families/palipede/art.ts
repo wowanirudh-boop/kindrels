@@ -142,8 +142,8 @@ const palipede = make({
   hook: 'a pale ringed grub whose tail tapers into a ghostly wisp, teal pores along its side',
 });
 
-const wispipede = make({
-  id: 'wispipede',
+const shroudipede = make({
+  id: 'shroudipede',
   cls: 's',
   spine: [
     -72, -36, 15, -56, -34, 18, -40, -34, 20, -24, -35, 22, -8, -36, 23, 8, -38, 23, 24, -42, 23, 40, -50, 23,
@@ -161,8 +161,8 @@ const wispipede = make({
   hook: 'a longer, lower pale millipede of nine rings whose tail rises into a ghostly wisp',
 });
 
-const hauntipede = make({
-  id: 'hauntipede',
+const phantipede = make({
+  id: 'phantipede',
   cls: 'm',
   spine: [
     -80, -34, 15, -66, -32, 18, -50, -32, 20, -32, -33, 22, -14, -36, 23, 2, -46, 24, 14, -64, 24, 20, -88,
@@ -185,5 +185,5 @@ const hauntipede = make({
 
 export default {
   provenance: provenance('content/families/palipede/brief.ts', 'pilot-b', 1),
-  arts: [palipede, wispipede, hauntipede],
+  arts: [palipede, shroudipede, phantipede],
 } satisfies FormArtModule;

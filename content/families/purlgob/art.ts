@@ -258,8 +258,8 @@ const prop = (x: number, y: number, len: number) => [...fan('accent', [x, y], 50
 
 const T3 = -18;
 const P3: XY = [-110, -20];
-const purlspout = form({
-  id: 'purlspout',
+const purlfount = form({
+  id: 'purlfount',
   family,
   batch: 'P11',
   plan: 'swimmer',
@@ -353,5 +353,5 @@ const purlspout = form({
 
 export default {
   provenance: provenance('content/families/purlgob/brief.ts', 'P11', 1),
-  arts: [purlgob, purlgill, purlspout],
+  arts: [purlgob, purlgill, purlfount],
 } satisfies FormArtModule;

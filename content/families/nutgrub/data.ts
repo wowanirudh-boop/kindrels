@@ -25,7 +25,7 @@ export const FAMILY = defineFamily(
     forms: [
       {
         id: 'nutgrub',
-        index: 786,
+        index: 816,
         familyId: 'nutgrub',
         stage: 1,
         final: false,
@@ -272,7 +272,7 @@ export const FAMILY = defineFamily(
       },
       {
         id: 'seedroller',
-        index: 787,
+        index: 817,
         familyId: 'nutgrub',
         stage: 2,
         final: false,
@@ -530,7 +530,7 @@ export const FAMILY = defineFamily(
       },
       {
         id: 'grovescarab',
-        index: 788,
+        index: 818,
         familyId: 'nutgrub',
         stage: 3,
         final: true,

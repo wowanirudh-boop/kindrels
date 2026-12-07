@@ -48,8 +48,8 @@ export const brief: FamilyBrief = {
       anatomy: ['legs', 'jaws'],
     },
     {
-      formId: formId('revcoil'),
-      name: 'Revcoil',
+      formId: formId('revspool'),
+      name: 'Revspool',
       stage: 2,
       from: formId('revclick'),
       cls: 'm',
@@ -61,7 +61,7 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Danger list: a stag beetle with mandible cannons and a beetle with a battery box on its back. Revcoil has small jaws, and the only device-like part is its own sprung hinge.',
+    'Danger list: a stag beetle with mandible cannons and a beetle with a battery box on its back. Revspool has small jaws, and the only device-like part is its own sprung hinge.',
     'The eye-spots stay on the shield and the real eyes stay small on the head, so the face reads clearly.',
     'Archetypes avoided: a yellow electric bug with a magnet body; a rhinoceros beetle.',
   ],

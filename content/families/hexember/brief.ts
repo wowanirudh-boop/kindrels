@@ -1,4 +1,4 @@
-// Catalog slot: sh-m-03; forms: hexember=sh-m-03-a, hexhorn=sh-m-03-b, hexglow=sh-m-03-c, hexlace=sh-m-03-d, hexrime=sh-m-03-e, hexvolt=sh-m-03-f, hexdrake=sh-m-03-g
+// Catalog slot: sh-m-03; forms: hexember=sh-m-03-a, hexhorn=sh-m-03-b, hexglow=sh-m-03-c, hexlace=sh-m-03-d, hexfrost=sh-m-03-e, hexvolt=sh-m-03-f, hexdrake=sh-m-03-g
 import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
@@ -16,17 +16,17 @@ export const brief: FamilyBrief = {
   habitats: ['Starwell lava fields and warm cinder flats', 'First Wilds volcanic scree'],
   plan: 'insect',
   motion:
-    'Hexember bobs and pounces; Hexhorn breathes and slams; Hexglow, Hexlace and Hexdrake hover and swoop; Hexrime breathes and slams; Hexvolt bobs and strikes',
+    'Hexember bobs and pounces; Hexhorn breathes and slams; Hexglow, Hexlace and Hexdrake hover and swoop; Hexfrost breathes and slams; Hexvolt bobs and strikes',
   typeLogic:
     'Fire: the larva lives in hot cinders and its coal plates glow. Each adult keeps an orange body (the cooled ember) and takes its type from what it became: a horned beetle (bug); a firefly whose lantern shines (light); a lacewing with veined lace wings (bug); a frost-plated burrowing beetle of the cold desert nights (ice, terra); a click beetle that gathers sand static (terra, electric); a horned, plated dragonfly (dragon, air).',
   palette: {
     base: '#EE7A2B',
     second:
-      'branch: #3B2A2E coal (larva, Hexhorn, Hexglow, Hexvolt), #F6E3C0 lace (Hexlace), #CFEFF6 frost (Hexrime), #D8EEF8 wing (Hexdrake)',
+      'branch: #3B2A2E coal (larva, Hexhorn, Hexglow, Hexvolt), #F6E3C0 lace (Hexlace), #CFEFF6 frost (Hexfrost), #D8EEF8 wing (Hexdrake)',
     accent:
-      'branch: #FFD24A ember (larva, Hexhorn, Hexlace), #FFC93A lantern gold (Hexglow), #7FCBE4 ice (Hexrime), #FFE23A spark (Hexvolt), #1E6C78 drake teal (Hexdrake)',
+      'branch: #FFD24A ember (larva, Hexhorn, Hexlace), #FFC93A lantern gold (Hexglow), #7FCBE4 ice (Hexfrost), #FFE23A spark (Hexvolt), #1E6C78 drake teal (Hexdrake)',
     extra:
-      'branch: #FFF4B8 star white (Hexglow), #3B2A2E coal (Hexlace, Hexrime, Hexdrake), #FFD24A ember (Hexvolt)',
+      'branch: #FFF4B8 star white (Hexglow), #3B2A2E coal (Hexlace, Hexfrost, Hexdrake), #FFD24A ember (Hexvolt)',
   },
   typeCueSlot: 'accent',
   shapeCues: {
@@ -42,7 +42,7 @@ export const brief: FamilyBrief = {
   hook: 'black coal plates (or coal-dark wing cases) dotted with glowing ember spots',
   anchors: [
     'ember-orange body',
-    'a row of round ember spots on the back, kept on every adult (ember yellow; coal-dark on the frosted Hexrime, drake teal on Hexdrake)',
+    'a row of round ember spots on the back, kept on every adult (ember yellow; coal-dark on the frosted Hexfrost, drake teal on Hexdrake)',
     'sickle-curved jaws and dark compound eyes',
   ],
   eyes: 'compound (dark, glossy), two; the larva has bead eyes',
@@ -96,8 +96,8 @@ export const brief: FamilyBrief = {
       branchNote: 'Branch 3 of 6. Suggested condition: grows with high friendship.',
     },
     {
-      formId: formId('hexrime'),
-      name: 'Hexrime',
+      formId: formId('hexfrost'),
+      name: 'Hexfrost',
       stage: 2,
       from: formId('hexember'),
       cls: 'm',
@@ -134,8 +134,8 @@ export const brief: FamilyBrief = {
   ],
   lookAlikeWatch: [
     'Nutgrub (pilot): a round green grub hugging a seed. Hexember is flat, orange and coal-plated, with sickle jaws and no seed.',
-    'Grovescarab (pilot): an oval green beetle on long legs with leaf wing cases. Hexhorn is a heavy low dome with a tall curved horn; Hexrime is a flat digger.',
-    'Hexhorn, Hexglow, Hexlace, Hexrime, Hexvolt and Hexdrake must stay distinct from each other: dome and horn; lantern burst; tall lace wings; flat spade digger; long zigzag click beetle with long antennae; long abdomen with two pairs of swept wings.',
+    'Grovescarab (pilot): an oval green beetle on long legs with leaf wing cases. Hexhorn is a heavy low dome with a tall curved horn; Hexfrost is a flat digger.',
+    'Hexhorn, Hexglow, Hexlace, Hexfrost, Hexvolt and Hexdrake must stay distinct from each other: dome and horn; lantern burst; tall lace wings; flat spade digger; long zigzag click beetle with long antennae; long abdomen with two pairs of swept wings.',
     'Archetypes avoided: no flame tail or flaming mane; the fire is in the coal cracks, not on the body. Not a dung beetle rolling a ball.',
   ],
   nameNotes:

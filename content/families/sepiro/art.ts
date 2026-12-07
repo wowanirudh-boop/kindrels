@@ -176,8 +176,8 @@ const sepiro = form({
 });
 
 /* Stage 2: a big cuttlefish; hypnotic rings across the mantle, arms raised in a display fan. */
-const mindsepia = form({
-  id: 'mindsepia',
+const sepiomind = form({
+  id: 'sepiomind',
   family,
   plan: 'tentacled',
   cls: 'l',
@@ -256,5 +256,5 @@ const mindsepia = form({
 
 export default {
   provenance: provenance('content/families/sepiro/brief.ts', 'pilot-b', 1),
-  arts: [sepiro, mindsepia],
+  arts: [sepiro, sepiomind],
 } satisfies FormArtModule;

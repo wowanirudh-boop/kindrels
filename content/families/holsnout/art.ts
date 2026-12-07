@@ -172,8 +172,8 @@ const holsnout = form({
   dx: -10,
 });
 
-const holburrow = form({
-  id: 'holburrow',
+const holdigger = form({
+  id: 'holdigger',
   family,
   plan: 'quadruped',
   cls: 'm',
@@ -341,5 +341,5 @@ const holdelver = form({
 
 export default {
   provenance: provenance('content/families/holsnout/brief.ts', 'P06', 1),
-  arts: [holsnout, holburrow, holdelver],
+  arts: [holsnout, holdigger, holdelver],
 } satisfies FormArtModule;

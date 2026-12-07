@@ -182,8 +182,8 @@ const kirkskate = form({
   hook: 'a pale skate disc with a raised ridge, a pointed snout and soft wisping edges, a thorny whip tail and trailing egg-case tendrils',
 });
 
-const kirkwraith = form({
-  id: 'kirkwraith',
+const kirkhaunt = form({
+  id: 'kirkhaunt',
   family,
   plan: 'ray',
   cls: 'l',
@@ -272,5 +272,5 @@ const kirkwraith = form({
 
 export default {
   provenance: provenance('content/families/kirkskate/brief.ts', 'P07', 1),
-  arts: [kirkskate, kirkwraith],
+  arts: [kirkskate, kirkhaunt],
 } satisfies FormArtModule;

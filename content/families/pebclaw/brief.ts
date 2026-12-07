@@ -42,8 +42,8 @@ export const brief: FamilyBrief = {
       anatomy: ['claws', 'legs', 'shell'],
     },
     {
-      formId: formId('cragclaw'),
-      name: 'Cragclaw',
+      formId: formId('pebtor'),
+      name: 'Pebtor',
       stage: 2,
       from: formId('pebclaw'),
       cls: 'm',

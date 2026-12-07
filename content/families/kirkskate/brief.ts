@@ -17,7 +17,7 @@ export const brief: FamilyBrief = {
   plan: 'ray',
   motion: 'both hover and drift; both swoop to attack',
   typeLogic:
-    'Ghost: a pale, translucent lilac-grey drowned animal whose wing edges fray into tapering wisps and that drifts off the ground; Kirkwraith carries the light of the drowned church windows on its wings.',
+    'Ghost: a pale, translucent lilac-grey drowned animal whose wing edges fray into tapering wisps and that drifts off the ground; Kirkhaunt carries the light of the drowned church windows on its wings.',
   palette: { base: '#B9B2D0', second: '#ECE8F4', accent: '#F0C46A', extra: '#5E5682' },
   typeCueSlot: 'base',
   shapeCues: { ghost: 'wing edges fraying into tapering wisps, no feet, pale lilac-grey' },
@@ -41,8 +41,8 @@ export const brief: FamilyBrief = {
       anatomy: ['fins', 'tail', 'floating'],
     },
     {
-      formId: formId('kirkwraith'),
-      name: 'Kirkwraith',
+      formId: formId('kirkhaunt'),
+      name: 'Kirkhaunt',
       stage: 2,
       from: formId('kirkskate'),
       cls: 'l',

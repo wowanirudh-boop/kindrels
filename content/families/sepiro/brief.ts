@@ -43,8 +43,8 @@ export const brief: FamilyBrief = {
       anatomy: ['tentacles', 'noLegs', 'floating'],
     },
     {
-      formId: formId('mindsepia'),
-      name: 'Mindsepia',
+      formId: formId('sepiomind'),
+      name: 'Sepiomind',
       stage: 2,
       from: formId('sepiro'),
       cls: 'l',

@@ -75,10 +75,10 @@ const MVP_ROWS: { name: string; y: number; h: number }[] = [
 /** Pilot B forms shown beside each MVP row (similar role or anatomy). */
 const MVP_PEERS = [
   'shadivet',
-  'frostheron',
+  'rimeheron',
   'sereblade',
-  'bristat',
-  'wallomaw',
+  'prickstat',
+  'thumpjaw',
   'nocivet',
   'fernokap',
   'lofthop',

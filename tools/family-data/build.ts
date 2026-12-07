@@ -56,6 +56,8 @@ export interface FamilySlot {
   home: RegionId;
   regions: RegionId[];
   forms: SlotForm[];
+  /** The family bound to the slot (set by the creatures integrator), or null while open. */
+  family?: string | null;
 }
 export interface CatalogPlan {
   families: FamilySlot[];
@@ -69,8 +71,9 @@ export function slotIndexes(plan: CatalogPlan): Map<string, number> {
 }
 
 /**
- * The pilot A families have no catalog slot yet (the creatures integrator maps them). Their
- * forms get provisional field indexes from this block, in pilot order, until then.
+ * The pilot families (A and B) hold no catalog slot: every one of the 360 slots is filled by a
+ * production family, and no pilot matched a free slot (planning/art-review/catalog/REVIEW.md).
+ * They stay in the content as extras, with field indexes after the 800 slots, in this order.
  */
 export const PILOT_FAMILIES = [
   'brimbub',
@@ -85,8 +88,29 @@ export const PILOT_FAMILIES = [
   'sandsift',
   'shagling',
   'zapsand',
+  // pilot B
+  'blarecalf',
+  'prickstat',
+  'fernokap',
+  'forgling',
+  'rimestilt',
+  'glacinip',
+  'whirrmoth',
+  'lofthop',
+  'lumoris',
+  'nocivet',
+  'palipede',
+  'pebclaw',
+  'sepiro',
+  'sereclaw',
+  'spindot',
+  'sporestar',
+  'thornash',
+  'thumpot',
+  'whorlip',
+  'zingfish',
 ] as const;
-export const PILOT_INDEX_START = 771;
+export const PILOT_INDEX_START = 801;
 
 /** Brief stage → slot form, matched by stage, parent and types (order of the types ignored). */
 export function matchSlot(brief: FamilyBrief, slot: FamilySlot): Map<FormId, SlotForm> | null {

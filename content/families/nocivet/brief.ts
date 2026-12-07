@@ -13,7 +13,7 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'exclusive', home: 'canopy', regions: ['canopy'] },
   habitats: ['night canopy branches', 'hollow trunks'],
   plan: 'quadruped',
-  motion: 'breathe idle with a tail sway; pounce (Nocivet) and lunge (Shadivet, Gloamivet)',
+  motion: 'breathe idle with a tail sway; pounce (Nocivet) and lunge (Shadivet, Umbrivet)',
   typeLogic:
     'Dark: a nocturnal ambusher with crescent markings and a hooked tail. Psychic joins at the last stage, when the tail closes into a circle and the eyes glow lilac.',
   palette: { base: '#3A3350', second: '#CFC5DC', accent: '#E9C35E', extra: '#A47CC8' },
@@ -53,8 +53,8 @@ export const brief: FamilyBrief = {
       anatomy: ['legs', 'tail', 'jaws'],
     },
     {
-      formId: formId('gloamivet'),
-      name: 'Gloamivet',
+      formId: formId('umbrivet'),
+      name: 'Umbrivet',
       stage: 3,
       from: formId('shadivet'),
       cls: 'l',

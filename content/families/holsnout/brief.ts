@@ -1,4 +1,4 @@
-// Catalog slot: sh-3-12; forms: holsnout=sh-3-12-a, holburrow=sh-3-12-b, holdelver=sh-3-12-c
+// Catalog slot: sh-3-12; forms: holsnout=sh-3-12-a, holdigger=sh-3-12-b, holdelver=sh-3-12-c
 import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
@@ -58,8 +58,8 @@ export const brief: FamilyBrief = {
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
-      formId: formId('holburrow'),
-      name: 'Holburrow',
+      formId: formId('holdigger'),
+      name: 'Holdigger',
       stage: 2,
       from: formId('holsnout'),
       cls: 'm',
@@ -73,7 +73,7 @@ export const brief: FamilyBrief = {
       formId: formId('holdelver'),
       name: 'Holdelver',
       stage: 3,
-      from: formId('holburrow'),
+      from: formId('holdigger'),
       cls: 'l',
       scale: 1,
       types: ['astra', 'terra'],

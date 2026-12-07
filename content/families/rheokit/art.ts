@@ -231,8 +231,8 @@ const rheokit = form({
   hook: 'a sitting hatchling with copper horn nubs and one copper ring on its curled tail',
 });
 
-const rheodrake = form({
-  id: 'rheodrake',
+const rheowyrm = form({
+  id: 'rheowyrm',
   family,
   plan: 'drake',
   cls: 'm',
@@ -583,5 +583,5 @@ const rheoblaze = form({
 
 export default {
   provenance: provenance('content/families/rheokit/brief.ts', 'P12', 1),
-  arts: [rheokit, rheodrake, rheostorm, rheoblaze],
+  arts: [rheokit, rheowyrm, rheostorm, rheoblaze],
 } satisfies FormArtModule;

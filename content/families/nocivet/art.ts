@@ -258,8 +258,8 @@ const loop = (deg: number, rad: number, w: number): T => [
   w,
 ];
 
-const gloamivet = form({
-  id: 'gloamivet',
+const umbrivet = form({
+  id: 'umbrivet',
   family,
   plan: 'quadruped',
   cls: 'l',
@@ -355,5 +355,5 @@ const gloamivet = form({
 
 export default {
   provenance: provenance('content/families/nocivet/brief.ts', 'pilot-b', 1),
-  arts: [nocivet, shadivet, gloamivet],
+  arts: [nocivet, shadivet, umbrivet],
 } satisfies FormArtModule;

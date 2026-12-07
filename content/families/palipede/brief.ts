@@ -13,7 +13,7 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'exclusive', home: 'first-wilds', regions: ['first-wilds'] },
   habitats: ['flooded caves', 'root hollows under the first forests'],
   plan: 'myriapod',
-  motion: 'slither idle, the legs rippling; strike attack (Hauntipede strikes down from its arch)',
+  motion: 'slither idle, the legs rippling; strike attack (Phantipede strikes down from its arch)',
   typeLogic:
     'Ghost: pale lilac body, glowing pores and a tail that tapers into wisps instead of ending; the final looms in an arch. Bug: ringed segments, a leg on every segment, mandibles and antennae.',
   palette: { base: '#CFCBE0', second: '#7E7598', accent: '#4FE0C8', extra: '#4A4262' },
@@ -41,8 +41,8 @@ export const brief: FamilyBrief = {
       anatomy: ['legs', 'jaws', 'tail'],
     },
     {
-      formId: formId('wispipede'),
-      name: 'Wispipede',
+      formId: formId('shroudipede'),
+      name: 'Shroudipede',
       stage: 2,
       from: formId('palipede'),
       cls: 's',
@@ -52,10 +52,10 @@ export const brief: FamilyBrief = {
       anatomy: ['legs', 'jaws', 'tail'],
     },
     {
-      formId: formId('hauntipede'),
-      name: 'Hauntipede',
+      formId: formId('phantipede'),
+      name: 'Phantipede',
       stage: 3,
-      from: formId('wispipede'),
+      from: formId('shroudipede'),
       cls: 'm',
       scale: 1,
       types: ['ghost', 'bug'],
@@ -71,5 +71,5 @@ export const brief: FamilyBrief = {
   ],
   nameNotes: 'Pale + millipede; wisp + millipede; haunt + millipede.',
   alternates: ['Glimmipede', 'Ghostipede'],
-  lore: 'Cave walkers follow the teal pores of a Palipede home; a Hauntipede rears up to see who follows it.',
+  lore: 'Cave walkers follow the teal pores of a Palipede home; a Phantipede rears up to see who follows it.',
 };
