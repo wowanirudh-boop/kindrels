@@ -1,5 +1,5 @@
 /** Helpers for content files and the registry. */
-export { defineArt, defineContent, defineFamily, defineTypeChart, type Raw } from './define';
+export { defineArea, defineArt, defineContent, defineFamily, defineTypeChart, type Raw } from './define';
 export { provenanceProblems } from './provenance';
 export {
   artModuleOf,

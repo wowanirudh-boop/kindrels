@@ -5,6 +5,7 @@
  *
  *   export const MOVES = defineContent('move', PROVENANCE, [{ id: 'tide-lash', ... }]);
  */
+import type { AreaSource } from '../../src/contracts/area';
 import type { FormArt, FormArtModule } from '../../src/contracts/art';
 import {
   type ContentEntryMap,
@@ -60,4 +61,13 @@ export function defineTypeChart(provenance: Provenance, chart: TypeChart): Conte
 /** A family's art (`content/families/<id>/art.ts`). Art loads lazily, outside the registry. */
 export function defineArt(provenance: Provenance, arts: readonly Raw<FormArt>[]): FormArtModule {
   return Object.freeze({ provenance, arts: arts.map((a) => brand<FormArt>(a)) });
+}
+
+/**
+ * One Area (`content/regions/<id>/world/<area>.area.ts` exports `AREA = defineArea({...})`).
+ * Areas are not registry packs: the area compile step (`npm run areas`) finds and checks them,
+ * and the game loads them on demand.
+ */
+export function defineArea(area: AreaSource): AreaSource {
+  return area;
 }

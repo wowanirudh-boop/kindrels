@@ -1,0 +1,304 @@
+/**
+ * The overworld scene (world-regions draft §3.1). It is never restarted for a map change: a
+ * transition swaps the area in place (seams without a fade, doors and gates with a 150 ms
+ * fade), so movement, facing and the held Run key carry straight through. Input comes from
+ * the window-level input service; this scene adds no key listeners of its own.
+ */
+import Phaser from 'phaser';
+import type { AreaId } from '../../contracts/ids';
+import type { InputService } from '../../contracts/input';
+import type { Capability, FlagState } from '../../contracts/world';
+import { type CompiledArea, type Direction, seamShift } from '../../engine/world/format';
+import { createInputScope, getInput } from '../../platform/input';
+import { getViewport, safeSize } from '../../platform/viewport';
+import { AreaView, actorDepth } from './render/areaView';
+import { TILE_PX } from './render/tileset';
+import type { AreaCache } from './sim/areaCache';
+import { type Bounds, DEADZONE_TILES, followCamera, worldZoom } from './sim/camera';
+import { type AreaChangeEvent, type Intent, type StepStartEvent, WorldSim } from './sim/worldSim';
+import { installWorldTestApi } from './testApi';
+
+export const WORLD_SCENE_KEY = 'world';
+
+/** The door and gate fade (world-regions draft §3.1). */
+export const TRANSITION_FADE_MS = 150;
+
+/**
+ * Textures per draw batch while the overworld runs. Phaser compiles one shader variant per
+ * texture count on first use, which stalls a frame on slow drivers; with a small cap, every
+ * variant is compiled in the first frames instead of mid-walk as chunk textures come and go.
+ */
+export const WORLD_TEXTURE_UNITS = 4;
+
+export interface WorldSceneData {
+  cache: AreaCache;
+  start: { areaId: AreaId; x: number; y: number; facing?: Direction };
+  caps?: () => ReadonlySet<Capability>;
+  flags?: () => FlagState;
+}
+
+const DIRS: readonly Direction[] = ['up', 'down', 'left', 'right'];
+
+export class WorldScene extends Phaser.Scene {
+  private areas!: AreaCache;
+  private sim!: WorldSim;
+  private input0!: InputService;
+  private views = new Map<AreaId, AreaView>();
+  private player!: Phaser.GameObjects.Rectangle;
+  private nose!: Phaser.GameObjects.Rectangle;
+  private camCentre = { x: 0, y: 0 };
+  private lastDir: Direction | null = null;
+  private warm: { images: Phaser.GameObjects.Image[]; frame: number } | null = null;
+  readonly steps: StepStartEvent[] = [];
+  readonly changes: AreaChangeEvent[] = [];
+  readonly frameMs: number[] = [];
+  /** Main-thread time of each frame, from the game step to the end of rendering (ms). */
+  readonly cpuMs: number[] = [];
+
+  constructor() {
+    super(WORLD_SCENE_KEY);
+  }
+
+  create(data: WorldSceneData): void {
+    this.areas = data.cache;
+    this.input0 = getInput();
+    // Presses and contexts go through a scope that is undone when the scene shuts down.
+    createInputScope(this.input0, this.events).pushContext('overworld');
+
+    this.sim = new WorldSim({
+      lookup: this.areas.lookup,
+      start: data.start,
+      ...(data.caps ? { caps: data.caps } : {}),
+      ...(data.flags ? { flags: data.flags } : {}),
+      listeners: {
+        stepStart: (e) => {
+          this.steps.push(e);
+          if (this.steps.length > 4000) this.steps.splice(0, 1000);
+        },
+        areaChange: (e) => this.onAreaChange(e),
+      },
+    });
+    this.areas.preloadNeighbours(data.start.areaId);
+
+    this.player = this.add.rectangle(0, 0, 22, 26, 0xf4efe6).setStrokeStyle(2, 0x10141c);
+    this.nose = this.add.rectangle(0, 0, 6, 6, 0xd04030);
+
+    this.startWarmUp();
+    this.applyZoom();
+    const offViewport = getViewport().onChange(() => this.applyZoom());
+    this.scale.on('resize', this.applyZoom, this);
+    const renderer = this.game.renderer;
+    const nodes = renderer instanceof Phaser.Renderer.WebGL.WebGLRenderer ? renderer.renderNodes : null;
+    const unitsBefore = nodes?.maxParallelTextureUnits;
+    nodes?.setMaxParallelTextureUnits(WORLD_TEXTURE_UNITS);
+
+    let frameStart = 0;
+    const pre = () => {
+      frameStart = performance.now();
+    };
+    const post = () => {
+      this.cpuMs.push(performance.now() - frameStart);
+      if (this.cpuMs.length > 1200) this.cpuMs.splice(0, 600);
+    };
+    this.game.events.on('prestep', pre);
+    this.game.events.on('postrender', post);
+    this.events.once('shutdown', () => {
+      offViewport();
+      this.scale.off('resize', this.applyZoom, this);
+      this.game.events.off('prestep', pre);
+      this.game.events.off('postrender', post);
+      if (unitsBefore !== undefined) nodes?.setMaxParallelTextureUnits(unitsBefore);
+    });
+    this.snapCamera();
+    installWorldTestApi(this);
+  }
+
+  /** Current state for tests and debugging. */
+  state() {
+    const p = this.sim.position();
+    return {
+      areaId: this.sim.area.meta.id,
+      x: this.sim.x,
+      y: this.sim.y,
+      z: this.sim.z,
+      px: p.x,
+      py: p.y,
+      facing: this.sim.facing,
+      moving: this.sim.moving,
+      mode: this.sim.mode,
+      simMs: this.sim.timeMs,
+      zoom: this.cameras.main.zoom,
+    };
+  }
+
+  update(_time: number, delta: number): void {
+    if (this.warm) {
+      this.stepWarmUp();
+      return;
+    }
+    this.frameMs.push(delta);
+    if (this.frameMs.length > 1200) this.frameMs.splice(0, 600);
+    // A long stall (tab in background) must not teleport the player across the map.
+    this.sim.update(Math.min(delta, 250), () => this.intent());
+    this.drawPlayer();
+    this.followPlayer();
+  }
+
+  /**
+   * Shader warm-up: for frames 1..WORLD_TEXTURE_UNITS, draw only that many tiny images with
+   * distinct textures, so every texture-count variant of the batch shader is compiled before
+   * the area appears (under the door fade) rather than as a stall mid-walk.
+   */
+  private startWarmUp(): void {
+    const images: Phaser.GameObjects.Image[] = [];
+    for (let i = 0; i < WORLD_TEXTURE_UNITS; i++) {
+      const key = `world-warm:${i}`;
+      if (!this.textures.exists(key)) {
+        const tex = this.textures.createCanvas(key, 2, 2);
+        tex?.getContext().fillRect(0, 0, 2, 2);
+        tex?.refresh();
+      }
+      images.push(this.add.image(0, 0, key).setVisible(false).setAlpha(0.01));
+    }
+    this.player.setVisible(false);
+    this.nose.setVisible(false);
+    this.warm = { images, frame: 0 };
+    this.stepWarmUp();
+  }
+
+  private stepWarmUp(): void {
+    const w = this.warm;
+    if (!w) return;
+    w.frame++;
+    if (w.frame <= w.images.length) {
+      const c = this.cameras.main.midPoint;
+      w.images.forEach((im, i) => {
+        im.setPosition(c.x, c.y).setVisible(i < w.frame);
+      });
+      return;
+    }
+    for (const im of w.images) im.destroy();
+    this.warm = null;
+    this.player.setVisible(true);
+    this.nose.setVisible(true);
+    this.showArea(this.sim.area);
+    this.snapCamera();
+    this.cameras.main.fadeIn(TRANSITION_FADE_MS, 0, 0, 0);
+  }
+
+  private intent(): Intent {
+    const input = this.input0;
+    const run = input.held('run');
+    if (this.lastDir && input.held(this.lastDir)) return { dir: this.lastDir, run };
+    let dir = DIRS.find((d) => input.held(d)) ?? null;
+    if (!dir) {
+      const v = input.stickVector();
+      if (Math.max(Math.abs(v.x), Math.abs(v.y)) > 0.5)
+        dir = Math.abs(v.x) > Math.abs(v.y) ? (v.x > 0 ? 'right' : 'left') : v.y > 0 ? 'down' : 'up';
+    }
+    this.lastDir = dir;
+    return { dir, run };
+  }
+
+  private onAreaChange(e: AreaChangeEvent): void {
+    this.changes.push(e);
+    const area = this.sim.area;
+    this.areas.preloadNeighbours(area.meta.id);
+    if (e.via === 'seam' && e.shift) {
+      // Same world, new frame: move every view and the camera by the shift.
+      for (const v of this.views.values()) v.setOrigin(v.origin.x + e.shift.dx, v.origin.y + e.shift.dy);
+      this.camCentre.x += e.shift.dx * TILE_PX;
+      this.camCentre.y += e.shift.dy * TILE_PX;
+      this.showArea(area);
+      this.cameras.main.centerOn(Math.round(this.camCentre.x), Math.round(this.camCentre.y));
+    } else {
+      this.showArea(area);
+      this.snapCamera();
+      this.cameras.main.fadeIn(TRANSITION_FADE_MS, 0, 0, 0);
+    }
+  }
+
+  /** Shows `area` at the origin plus its seam neighbours; drops every other view. */
+  private showArea(area: CompiledArea): void {
+    const wanted = new Map<AreaId, { x: number; y: number }>([[area.meta.id, { x: 0, y: 0 }]]);
+    for (const s of area.seams) {
+      const next = this.areas.get(s.areaId);
+      if (!next || wanted.has(s.areaId)) continue;
+      const shift = seamShift(area, s, next);
+      wanted.set(s.areaId, { x: -shift.dx, y: -shift.dy });
+    }
+    for (const [id, view] of this.views)
+      if (!wanted.has(id)) {
+        view.destroy();
+        this.views.delete(id);
+      }
+    for (const [id, at] of wanted) {
+      let view = this.views.get(id);
+      if (!view) {
+        const a = this.areas.get(id);
+        if (!a) continue;
+        view = new AreaView(this, a);
+        this.views.set(id, view);
+      }
+      view.setOrigin(at.x, at.y);
+    }
+  }
+
+  private bounds(): Bounds {
+    const b = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+    for (const v of this.views.values()) {
+      b.x0 = Math.min(b.x0, v.origin.x * TILE_PX);
+      b.y0 = Math.min(b.y0, v.origin.y * TILE_PX);
+      b.x1 = Math.max(b.x1, (v.origin.x + v.area.width) * TILE_PX);
+      b.y1 = Math.max(b.y1, (v.origin.y + v.area.height) * TILE_PX);
+    }
+    return b;
+  }
+
+  private playerCentre(): { x: number; y: number } {
+    const p = this.sim.position();
+    return { x: p.x * TILE_PX + TILE_PX / 2, y: p.y * TILE_PX + TILE_PX / 2 };
+  }
+
+  private drawPlayer(): void {
+    const c = this.playerCentre();
+    const z = this.sim.position().z;
+    this.player.setPosition(c.x, c.y - 3).setDepth(actorDepth(c.y + TILE_PX / 2, z));
+    const off = { up: [0, -10], down: [0, 6], left: [-8, -2], right: [8, -2] }[this.sim.facing];
+    this.nose.setPosition(c.x + (off[0] ?? 0), c.y - 3 + (off[1] ?? 0)).setDepth(this.player.depth + 1);
+  }
+
+  private view(): { w: number; h: number } {
+    const cam = this.cameras.main;
+    return { w: cam.width / cam.zoom, h: cam.height / cam.zoom };
+  }
+
+  private followPlayer(): void {
+    const dead = { w: DEADZONE_TILES.w * TILE_PX, h: DEADZONE_TILES.h * TILE_PX };
+    this.camCentre = followCamera(this.camCentre, this.playerCentre(), this.view(), dead, this.bounds());
+    this.cameras.main.centerOn(Math.round(this.camCentre.x), Math.round(this.camCentre.y));
+    this.updateViews();
+  }
+
+  /** Bakes the ground under the camera, with a margin, for every area on screen. */
+  private updateViews(): void {
+    const v = this.view();
+    const rect = { x: this.camCentre.x - v.w / 2, y: this.camCentre.y - v.h / 2, width: v.w, height: v.h };
+    for (const view of this.views.values()) view.updateVisible(rect);
+  }
+
+  private snapCamera(): void {
+    const target = this.playerCentre();
+    this.camCentre = followCamera(target, target, this.view(), { w: 0, h: 0 }, this.bounds());
+    this.cameras.main.centerOn(Math.round(this.camCentre.x), Math.round(this.camCentre.y));
+    this.updateViews();
+  }
+
+  private applyZoom(): void {
+    const { width, height } = this.scale;
+    const safe = safeSize(getViewport().get());
+    this.cameras.main.setSize(width, height);
+    this.cameras.main.setZoom(worldZoom(safe.w || width, safe.h || height));
+    this.snapCamera();
+  }
+}
