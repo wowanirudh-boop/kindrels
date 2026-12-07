@@ -71,7 +71,7 @@ function hand(x: number, y: number, ang: number, r: number, nails?: 'second') {
     );
   }
   const t = ((ang + 150) * Math.PI) / 180;
-  out.push(sub(ca('base', x, y, R(x + Math.cos(t) * r * 2.8), R(y + Math.sin(t) * r * 2.8), r, r * 0.85), 0.45));
+  out.push(sub(ca('base', x, y, R(x + Math.cos(t) * r * 2.8), R(y + Math.sin(t) * r * 2.8), r, r), 0.45));
   if (nails) out.push(...claws(nails, tips.slice(0, 2), r * 1.8, ang + 60, 0.2));
   return out;
 }
@@ -79,7 +79,7 @@ function hand(x: number, y: number, ang: number, r: number, nails?: 'second') {
 /** A long, slow grasping arm: upper arm, forearm and a long-fingered hand pointing `ang` degrees. */
 const arm = (sh: XY, el2: XY, wrist: XY, t: number, ang: number, nails?: 'second') => [
   ...limb({ hip: sh, knee: el2, ankle: wrist, thigh: t, shin: t * 0.72, fill: 'base', foot: 'none' }),
-  ...hand(wrist[0], wrist[1], ang, Math.max(6.5, t * 0.45), nails),
+  ...hand(wrist[0], wrist[1], ang, Math.max(7, t * 0.45), nails),
 ];
 
 /** A hind leg: haunch, shin and a gripping foot with toe seams. */
@@ -269,7 +269,7 @@ const stacklid = form({
   batch: 'P13',
   k: 0.82,
   dx: -8,
-  dy: -6,
+  dy: -10,
 });
 
 export default {
