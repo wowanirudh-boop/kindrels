@@ -75,7 +75,7 @@ const foot = (x: number, top: number): Prim[] => [
   ...claws('extra', [[x + 20, -8]], 10, 30, 0.3),
 ];
 
-/** Round head with the house marks: a white throat and a rufous ear stripe from the bill base to the nape. */
+/** Round head with the house marks: a black crown cap and a black eye stripe from the bill base to the nape. */
 const head = (x: number, y: number, h: number): Prim[] => [
   ci('base', x, y, h),
   mk(el('second', r(x - h * 0.15), r(y - h * 0.8), r(h * 0.95), r(h * 0.52), -8)),
