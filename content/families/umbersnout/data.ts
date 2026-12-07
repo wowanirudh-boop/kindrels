@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/umbersnout/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -32,12 +32,12 @@ export const FAMILY = defineFamily(
         name: 'Umbersnout',
         types: ['terra'],
         base: {
-          hp: 49,
+          hp: 68,
           atk: 86,
-          def: 72,
-          spa: 61,
-          spd: 48,
-          spe: 48,
+          def: 73,
+          spa: 48,
+          spd: 49,
+          spe: 40,
         },
         anatomy: ['legs', 'tail', 'jaws', 'claws'],
         captureResistance: 30,
@@ -79,15 +79,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'shoulder-bump',
+            moveId: 'thorn-flick',
           },
           {
             level: 1,
-            moveId: 'breeze-cut',
+            moveId: 'mud-fling',
           },
           {
             level: 5,
-            moveId: 'mud-fling',
+            moveId: 'shoulder-bump',
           },
           {
             level: 9,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'starshard-toss',
+            moveId: 'swoop',
           },
           {
             level: 35,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'swoop',
+            moveId: 'leaf-dart',
           },
           {
             level: 50,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
+            moveId: 'bramble-swipe',
           },
           {
             level: 88,
@@ -147,19 +147,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bolide-crash',
+            moveId: 'timber-fall',
           },
           {
             level: 142,
-            moveId: 'crushing-hug',
+            moveId: 'canopy-beam',
           },
           {
             level: 158,
-            moveId: 'nebula-ray',
+            moveId: 'crushing-hug',
           },
           {
             level: 175,
-            moveId: 'favouring-wind',
+            moveId: 'drowsy-pollen',
           },
           {
             level: 193,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'singularity-crush',
+            moveId: 'ironbark-ram',
           },
           {
             level: 373,
@@ -199,7 +199,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'jetstream-burst',
+            moveId: 'forest-fury',
           },
           {
             level: 430,
@@ -212,27 +212,27 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'dig-in',
-          'shoulder-bump',
-          'breeze-cut',
+          'thorn-flick',
           'mud-fling',
+          'shoulder-bump',
           'buffeting-wind',
           'stare-down',
           'clod-hurl',
           'dust-spiral',
-          'starshard-toss',
-          'quick-step',
           'swoop',
+          'quick-step',
+          'leaf-dart',
           'furrow-charge',
           'quicksand-trap',
           'rolling-charge',
-          'ecliptic-swing',
+          'bramble-swipe',
           'steady-breath',
           'fault-line',
           'bedrock-pulse',
-          'bolide-crash',
+          'timber-fall',
+          'canopy-beam',
           'crushing-hug',
-          'nebula-ray',
-          'favouring-wind',
+          'drowsy-pollen',
           'jagged-ground',
           'tremor-stomp',
           'all-in-rush',
@@ -240,9 +240,9 @@ export const FAMILY = defineFamily(
           'bracing-stance',
           'tectonic-crush',
           'core-eruption',
-          'singularity-crush',
+          'ironbark-ram',
           'titan-press',
-          'jetstream-burst',
+          'forest-fury',
           'zenith-plunge',
           'grand-clamour',
         ],
@@ -265,12 +265,12 @@ export const FAMILY = defineFamily(
         name: 'Umberdelve',
         types: ['terra'],
         base: {
-          hp: 70,
-          atk: 123,
-          def: 104,
-          spa: 88,
+          hp: 97,
+          atk: 124,
+          def: 105,
+          spa: 70,
           spd: 70,
-          spe: 69,
+          spe: 58,
         },
         anatomy: ['legs', 'tail', 'jaws', 'claws'],
         captureResistance: 65,
@@ -312,15 +312,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'shoulder-bump',
+            moveId: 'thorn-flick',
           },
           {
             level: 1,
-            moveId: 'breeze-cut',
+            moveId: 'mud-fling',
           },
           {
             level: 5,
-            moveId: 'mud-fling',
+            moveId: 'shoulder-bump',
           },
           {
             level: 9,
@@ -340,7 +340,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'starshard-toss',
+            moveId: 'swoop',
           },
           {
             level: 35,
@@ -348,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'swoop',
+            moveId: 'leaf-dart',
           },
           {
             level: 50,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
+            moveId: 'bramble-swipe',
           },
           {
             level: 88,
@@ -380,19 +380,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bolide-crash',
+            moveId: 'timber-fall',
           },
           {
             level: 142,
-            moveId: 'crushing-hug',
+            moveId: 'canopy-beam',
           },
           {
             level: 158,
-            moveId: 'nebula-ray',
+            moveId: 'crushing-hug',
           },
           {
             level: 175,
-            moveId: 'favouring-wind',
+            moveId: 'drowsy-pollen',
           },
           {
             level: 193,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'singularity-crush',
+            moveId: 'ironbark-ram',
           },
           {
             level: 373,
@@ -432,7 +432,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'jetstream-burst',
+            moveId: 'forest-fury',
           },
           {
             level: 430,
@@ -445,27 +445,27 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'dig-in',
-          'shoulder-bump',
-          'breeze-cut',
+          'thorn-flick',
           'mud-fling',
+          'shoulder-bump',
           'buffeting-wind',
           'stare-down',
           'clod-hurl',
           'dust-spiral',
-          'starshard-toss',
-          'quick-step',
           'swoop',
+          'quick-step',
+          'leaf-dart',
           'furrow-charge',
           'quicksand-trap',
           'rolling-charge',
-          'ecliptic-swing',
+          'bramble-swipe',
           'steady-breath',
           'fault-line',
           'bedrock-pulse',
-          'bolide-crash',
+          'timber-fall',
+          'canopy-beam',
           'crushing-hug',
-          'nebula-ray',
-          'favouring-wind',
+          'drowsy-pollen',
           'jagged-ground',
           'tremor-stomp',
           'all-in-rush',
@@ -473,9 +473,9 @@ export const FAMILY = defineFamily(
           'bracing-stance',
           'tectonic-crush',
           'core-eruption',
-          'singularity-crush',
+          'ironbark-ram',
           'titan-press',
-          'jetstream-burst',
+          'forest-fury',
           'zenith-plunge',
           'grand-clamour',
         ],
@@ -504,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   umbersnout:
-    'A star-nosed mole that packs the loose soil on the undersides of the floating islands; it grows into a broad digger whose shoulders carry a mantle of packed earth fringed with hanging rootlets.',
+    'A spiny anteater (echidna) that probes the loose soil on the undersides of the floating islands with a long tubular beak; it grows into a broad, heavy digger that plunges nose-first into the earth with its long spines flared.',
   umberdelve:
-    'Rears up on its haunches with one shovel paw raised to dig. The islands stay afloat, they say, because Umberdelves keep stitching their roots back into the soil from below.',
+    'Braced digging stance: rump raised high on long braced hind legs, front half and beak plunged down into a soil heap, clods spraying back. Island farmers leave the undersoil to the Umberdelves: where one has dug in nose-first, the roots below grow back thicker.',
 };

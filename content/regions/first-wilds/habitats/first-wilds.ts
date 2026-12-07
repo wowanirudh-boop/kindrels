@@ -137,7 +137,7 @@ export const FIRST_WILDS_HABITATS: readonly HabitatDef[] = [
     ['eiderpuff', 20, 'uncommon'],
     ['rungkin', 20],
     ['wynmote', 10, 'uncommon', night()],
-    ['zastrusk', 5, 'rare'],
+    ['zastrino', 5, 'rare'],
   ]),
   habitat('glacier-icefield', 'cold', 'ice field', 'walk', false, L.glacier, [
     ['zirbud', 30],
@@ -150,7 +150,7 @@ export const FIRST_WILDS_HABITATS: readonly HabitatDef[] = [
     ['wobfin', 35],
     ['eiderpuff', 30],
     ['axomere', 15, 'uncommon'],
-    ['zastrusk', 5, 'rare'],
+    ['zastrino', 5, 'rare'],
   ]),
   habitat('mirror-lake-water', 'cold', 'still lake', 'water', false, L.mirrorLake, [
     ['axomere', 35],
@@ -162,7 +162,7 @@ export const FIRST_WILDS_HABITATS: readonly HabitatDef[] = [
   habitat('redrock-scrub', 'arid', 'red scrub', 'walk', false, L.redrock, [
     ['rubbun', 35],
     ['tuskpup', 25],
-    ['lashrill', 20, 'uncommon'],
+    ['lunspur', 20, 'uncommon'],
     ['leadwart', 15, 'uncommon'],
     ['vanacurl', 10, 'uncommon'],
   ]),
@@ -183,7 +183,7 @@ export const FIRST_WILDS_HABITATS: readonly HabitatDef[] = [
   habitat('fossil-dig', 'arid', 'fossil beds', 'dig', false, L.fossil, [
     ['wardnub', 35],
     ['onyxcoil', 30],
-    ['holsnout', 15, 'uncommon'],
+    ['jotquoll', 15, 'uncommon'],
     ['zenibound', 4, 'very-rare'],
   ]),
   // Tidal estuary (coast).
@@ -239,7 +239,7 @@ export const FIRST_WILDS_HABITATS: readonly HabitatDef[] = [
     ['leadwart', 15, 'uncommon'],
   ]),
   habitat('hollow-dig', 'arid', 'hollow dig chamber', 'dig', true, L.hollows, [
-    ['holsnout', 35],
+    ['jotquoll', 35],
     ['wallowmud', 25],
     ['hailcub', 20, 'uncommon'],
     ['ammorbit', 4, 'very-rare'],
@@ -262,7 +262,7 @@ export const FIRST_WILDS_HABITATS: readonly HabitatDef[] = [
     ['eeriefoal', 25],
     ['rivglim', 20, 'uncommon'],
     ['tombcarp', 5, 'rare'],
-    ['zoltspore', 5, 'rare'],
+    ['zoltpillar', 5, 'rare'],
   ]),
   habitat('glowroot-pools', 'forest', 'root-lit pools', 'water', true, L.glowroot, [
     ['orbwade', 30],

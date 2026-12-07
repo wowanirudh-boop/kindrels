@@ -66,6 +66,7 @@ const hindLeg = (pts: XY[], rad: number) => {
 
 const lyngdrone = form({
   id: 'lyngdrone',
+  legacyOffset: true,
   family,
   plan: 'floater',
   cls: 's',

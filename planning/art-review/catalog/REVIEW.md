@@ -20,7 +20,7 @@ Reviewer: the creatures integrator, by looking at the sheets in this folder (one
 | Names (§3.6) | Pass for all 874 names after the renames listed in the PR (only the reported, ungated shared-morpheme rule remains, 27 cases). |
 
 Look-alike fixes (redrawn here):
-- **Twinkcap** (P14): the cap is now a wide, flat parasol instead of a tall dome (IoU against Kizzcap 0.80 → 0.61).
+- **Twinkgeck** (P14): the cap is now a wide, flat parasol instead of a tall dome (IoU against Kizzcap 0.80 → 0.61).
 - **Prickstat** (pilot B): fewer, longer spines (0.81 against Ferrumble → 0.77).
 - **Thumpot** (pilot B): longer barrel body and raised head (0.82 against Cobblecalf → 0.78).
 
@@ -42,10 +42,10 @@ Scale: A at the accepted pilot finish throughout; B mostly at or near the bar wi
 | P10 | shared | B− | Good: Noxfuzz, Nookfern, Noctkit, Obsipede. Nimbdip's four forms are one kingfisher; Oozeskip repeats Clodskip; Nettlepuff a fish head on a jelly. |
 | P11 | Sky Shelf | B− | Good: Pendusk, Peachflit, Prowlasp, Pyrepray. Poxpuff line a mushroom on legs; Pugrill another mantis-shrimp boxer; Pangroll repeats Ferrumble. |
 | P12 | shared | B− | Good: Rheokit, Rakulit, Riftspin, Ruckspur. Umbersnout the fourth star-nosed mole; Rockpika repeats Digbun; Ulucairn a jelly in a cairn. |
-| P13 | Iron Capital | B− | Good: Sparkflue, Smudgelid, Sablespin, Scaldwade. Shockprawn the fifth mantis-shrimp boxer; Sedgejab repeats Dukehop's boxing hare; Seedgaze a sunflower with a face. |
-| P14 | shared | B− | Good: Torchkin, Twigjab, Tizzfly, Thrumbit. Twinkcap (redrawn cap, still a face under a cap); Tickeen the third meerkat; Tuskpup another walrus. |
+| P13 | Iron Capital | B− | Good: Sparkflue, Smudgelid, Sablespin, Scaldwade. Shockfin the fifth mantis-shrimp boxer; Sedgejab repeats Dukehop's boxing hare; Seedgaze a sunflower with a face. |
+| P14 | shared | B− | Good: Torchkin, Twigjab, Tizzfly, Thrumbit. Twinkgeck (redrawn cap, still a face under a cap); Tickeen the third meerkat; Tuskpup another walrus. |
 | P15 | First Wilds | B | Good: Velkit, Veerpip, Wickwing, Wardnub, Yonderwing. Yewcurl a plant with a face; Vanacurl the third metal armadillo. |
-| P16 | shared | B | Good: Axomere branches, Exojab, Zincoil, Eonfern. Zoltspore a mushroom with a face; Asterfist the fifth star-nosed mole; Zastrusk another walrus. |
+| P16 | shared | B | Good: Axomere branches, Exojab, Zincoil, Eonfern. Zoltpillar a mushroom with a face; Asterfist the fifth star-nosed mole; Zastrino another walrus. |
 | Pilots | extras | B | Pilot A fixes landed (Raggard, Hushfang, Sandsift). Sporestar is still a cap on legs. |
 
 ## Concept repeats across batches
@@ -54,24 +54,24 @@ The batches drew in parallel from region lists, so several animal concepts came 
 
 | Concept | Families |
 |---|---|
-| Mantis-shrimp boxer | Brawlkin (P01), Krilljab (P07), Lashrill (P08), Pugrill (P11), Shockprawn (P13) |
+| Mantis-shrimp boxer | Brawlkin (P01), Krilljab (P07), Lashrill (P08), Pugrill (P11), Shockfin (P13) |
 | Star-nosed mole | Chasmole (P02), Holsnout (P06), Loamsnout (P08), Umbersnout (P12), Asterfist (P16) |
-| Walrus or tusked seal | Jutpup (P06), Kragtusk (P07), Slushtusk (P13), Tuskpup (P14), Zastrusk (P16) |
+| Walrus or tusked seal | Jutpup (P06), Kragtusk (P07), Slushtusk (P13), Tuskpup (P14), Zastrino (P16) |
 | Rolling armadillo or pill bug | Ferrumble (P04), Pangroll (P11), Vanacurl (P15), Bindlebug (P01) |
 | Meerkat sentry | Guardkit (P05), Heedkit (P06), Tickeen (P14) |
 | Sail-finned mudskipper | Clodskip (P02), Oozeskip (P10) |
 | Pika | Digbun (P03), Rockpika (P12) |
 | Boxing hare | Dukehop (P03), Sedgejab (P13) |
-| Mushroom with a face | Candlecap (P02), Dormorel (P03), Hobcap (P06), Kizzcap (P07), Mushrime (P09), Poxpuff (P11), Twinkcap (P14), Zoltspore (P16) |
+| Mushroom with a face | Candlecap (P02), Dormorel (P03), Hobcap (P06), Kizzcap (P07), Mushrime (P09), Poxpuff (P11), Twinkgeck (P14), Zoltpillar (P16) |
 
 ## Weakest 20 families
 
 1. **Kizzcap** (P07): a honeycomb hat over a dark stub with a face; an object with a face.
 2. **Meltbead** line (P09): a glass dome holding a flame, on legs; reads as a lantern, not an animal.
 3. **Poxpuff** line (P11): a spotted mushroom ball with a face on stubby legs.
-4. **Twinkcap** (P14): a face under a cap with stick arms; the cap was redrawn here for distinctness only.
+4. **Twinkgeck** (P14): a face under a cap with stick arms; the cap was redrawn here for distinctness only.
 5. **Mushrime** line (P09): a frosted mushroom cap with a face.
-6. **Zoltspore** (P16): a mushroom with a face and lightning drips.
+6. **Zoltpillar** (P16): a mushroom with a face and lightning drips.
 7. **Hobcap** line (P06): a pale mushroom with ghost eyes; little anatomy.
 8. **Digbun** line (P03): a mound with a face (the batch's own weakest).
 9. **Gleamole** line (P05): a yellow round blob; the mole is barely legible.
@@ -81,7 +81,7 @@ The batches drew in parallel from region lists, so several animal concepts came 
 13. **Yewcurl** line (P15): a curled shoot with a face.
 14. **Ulucairn** (P12): a jelly sitting in a stone cairn; object read.
 15. **Gluedrip** line (P05): a red blob with stalks.
-16. **Shockprawn** line (P13): the fifth mantis-shrimp boxer (concept repeat).
+16. **Shockfin** line (P13): the fifth mantis-shrimp boxer (concept repeat).
 17. **Umbersnout** line (P12): the fourth star-nosed mole (concept repeat).
 18. **Pangroll** line (P11): a metal armadillo repeating Ferrumble (P04).
 19. **Oozeskip** line (P10): a sail-finned mudskipper repeating Clodskip (P02).

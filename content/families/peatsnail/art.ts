@@ -184,6 +184,7 @@ const peatsnail = form({
 
 const peatbarrow = form({
   id: 'peatbarrow',
+  legacyOffset: true,
   family,
   plan: 'shelled',
   cls: 'l',

@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/veerpip/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -276,12 +276,12 @@ export const FAMILY = defineFamily(
         name: 'Veercrag',
         types: ['rock', 'air'],
         base: {
-          hp: 53,
-          atk: 68,
-          def: 93,
+          hp: 52,
+          atk: 72,
+          def: 91,
           spa: 54,
           spd: 51,
-          spe: 100,
+          spe: 99,
         },
         anatomy: ['wings', 'jaws', 'floating', 'claws'],
         captureResistance: 50,
@@ -777,7 +777,8 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   veerpip:
     'A fuzzy pterosaur of the fossil cliffs whose skull crest is layered rock: a ground-walking chick with a stub of slate grows into a glider crowned by a tall stone spire.',
-  veercrag: 'Takes to the air on broad membrane wings as its crest gains a third slate plate.',
+  veercrag:
+    'Takes to the air: hangs upright in an updraft on the upstroke, legs dangling with claws open and both broad wings raised high behind it in a deep V.',
   veerspire:
-    'The crest stacks up into a tall spire of slate. Cliff dwellers read the weather from Veerspire crests: when they hum in the wind, a storm is a day away.',
+    'A banking glider: the body is long and level with the legs trailing straight back, the far wing rises behind and the near wing sweeps low into a wide arrowhead span. Cliff dwellers read the weather from Veerspire crests: when they hum in the wind, a storm is a day away.',
 };

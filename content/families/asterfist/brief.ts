@@ -3,13 +3,13 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('asterfist'),
-  version: 1,
+  version: 2,
   concept:
-    'A star-nosed digging mole that stands up to box: a pink many-rayed star nose, huge spade fists with digging claws, and indigo velvet fur flecked with pale star dots.',
+    'A giant anteater that rears up on its hind legs and flag tail to fight, holding its great hooked foreclaws up like folded fists; its indigo coat carries a black shoulder stripe flecked with gold star dots, and its tail is speckled like a night sky.',
   inspiration: [
-    'the star-nosed mole (fleshy ring of nose rays, spade forepaws, velvet fur)',
-    'a bare-knuckle boxer’s stance',
-    'star clusters seen in a night sky',
+    'the giant anteater: a long tube snout, small round ears, a huge flag tail, a black-and-pale shoulder stripe and great foreclaws it walks on folded; it rears on its hind legs and tail to fight',
+    'a boxer holding a high guard',
+    'a band of stars across the night sky',
   ],
   catalog: {
     kind: 'shared',
@@ -26,21 +26,22 @@ export const brief: FamilyBrief = {
     'Iron Capital park lawns',
   ],
   plan: 'biped',
-  motion: 'bobs on its short legs and throws straight digging punches; sniffs with its star',
+  motion: 'sways upright on its hind legs and tail with the claws up; strike attack (a hooking claw swipe)',
   typeLogic:
-    'Fighting: it digs and boxes with two huge spade fists. Astra: its nose is a star of pink rays it reads the dark with, and its indigo fur carries pale dot clusters like a night sky.',
-  palette: { base: '#4A3F7A', second: '#C9BEE8', accent: '#F08CB0', extra: '#F2E6CF' },
+    'Fighting: it rears up and fights with two great hooked foreclaws held up like fists, braced on a wide stance and its tail. Astra: its coat is dusk indigo, its shoulder stripe is a band of night sky with gold star dots, and its tail is speckled with stars.',
+  palette: { base: '#55588E', second: '#DCD6EE', accent: '#F2C94C', extra: '#24213F' },
   typeCueSlot: 'base',
   shapeCues: {
-    fighting: 'two huge spade fists with long cream claws, raised in a guard on a squat upright body',
-    astra: 'a ring of pink rays round the snout (a star) and pale dot clusters on indigo fur',
+    fighting: 'a reared, wide-based stance with two great hooked claw-fists raised in a guard',
+    astra: 'gold star-dot clusters on a night-black shoulder stripe and on an indigo tail',
   },
-  hook: 'a pink star nose: a ring of fleshy rays round the snout tip (22 rays; 11 visible)',
+  hook: 'great gold hooked foreclaws held up like folded fists on a reared anteater',
   anchors: [
-    'huge spade hands turned palm-out, with pink palms and five cream digging claws',
-    'indigo-plum velvet fur with a pale lavender chest and pale star-dot clusters',
+    'a long narrow tube snout dipping forward, with a small round ear',
+    'a black shoulder stripe with pale rims and gold star dots',
+    'a huge flag tail propped on the ground behind',
   ],
-  eyes: 'bead, two, small and dark in the fur (a mole’s eyes); a short mouth line under the snout',
+  eyes: 'bead, two, small and dark high on the snout base (an anteater’s small eyes); no mouth line beyond the snout tip',
   stages: [
     {
       formId: formId('asterfist'),
@@ -49,16 +50,17 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['fighting', 'astra'],
-      change: 'single form: a squat upright mole in a boxing guard',
+      change: 'single form: a reared giant anteater in a high claw guard, propped on its tail',
       anatomy: ['legs', 'hands', 'claws', 'tail'],
     },
   ],
   lookAlikeWatch: [
-    'Roster: Curlguard/Platefist (a scaled pangolin boxer with steel claws); Asterfist is velvet-furred, has no scales and is led by its star nose.',
-    'Archetypes avoided: a brown mole with a pink nose that only digs; a blue fighting jackal with aura spikes; a pink star-shaped sea creature. The star is a fleshy nose on a mole, never a gem or a separate star shape.',
-    'No worn items: the pink palms are bare skin, not gloves.',
+    'Roster: Curlguard/Platefist (a scaled pangolin boxer); Asterfist has no scales, a long tube snout and a flag tail, and is led by its raised claws.',
+    'Archetypes avoided: a blue fighting jackal with aura spikes; a bear in a boxing stance (the long snout and the flag tail make the anteater read). The star dots are markings on fur, never stickers or gems.',
+    'No worn items: the pale forelegs and black wrist bands are its own fur pattern, not gloves or cuffs.',
   ],
-  nameNotes: 'Aster (star) + fist. A single form.',
-  alternates: ['Starmole', 'Rayfist'],
-  lore: 'Miners in the primordial caverns say an Asterfist can feel a cave-in coming through its nose and punches a new tunnel before it lands.',
+  nameNotes:
+    'Aster (star) + fist: its claws fold like fists, and its stripe is a band of stars. A single form. The name is kept from version 1.',
+  alternates: ['Starclaw', 'Astralhook'],
+  lore: 'Ranchers in the old grasslands leave a reared Asterfist alone: it holds its claws up all night, they say, so the stars on its back can find their way home.',
 };

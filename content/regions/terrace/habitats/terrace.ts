@@ -88,7 +88,7 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
       slot('dukehop', 20, L.meadow), // fighting, electric
       slot('folihop', 20, L.meadow), // air, grass
       slot('cablefry', 18, L.meadow), // electric
-      slot('dormorel', 15, L.meadow), // terra, grass
+      slot('drumspade', 15, L.meadow), // terra, grass
       slot('cloakit', 15, L.meadow, night), // ghost
       slot('dimnook', 12, L.meadow, { periods: ['night'] }), // dark, normal
       slot('torchkin', 12, L.meadow), // fire
@@ -214,7 +214,7 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('holsnout', 30, L.dunes), // astra, terra
+      slot('jotquoll', 30, L.dunes), // astra, terra
       slot('lycespin', 20, L.dunes), // bug
       slot('tuffcub', 15, L.dunes), // rock
       slot('hauntmite', 15, L.dunes, night), // ghost, light
@@ -250,7 +250,7 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
       slot('dipotter', 25, L.lakeShore), // water
       slot('fossipinch', 20, L.lakeShore), // rock
       slot('loamsnout', 20, L.lakeShore), // terra
-      slot('digbun', 15, L.lakeShore), // rock, terra
+      slot('dunlurk', 15, L.lakeShore), // rock, terra
       slot('leamling', 15, L.lakeShore), // light
       slot('icequill', 15, L.lakeShore), // poison, ice
       slot('irnscute', 12, L.lakeShore), // metal, dark
@@ -284,7 +284,7 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
     slots: [
       slot('impkin', 30, L.cellars), // normal
       slot('elmsprig', 25, L.cellars), // grass
-      slot('hobcap', 25, L.cellars), // ghost
+      slot('jinxnip', 25, L.cellars), // ghost
       slot('lampip', 15, L.cellars), // light
       slot('asterfist', 5, L.cellars, rare), // fighting, astra
     ],
@@ -326,7 +326,7 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
     underground: true,
     method: 'dig',
     slots: [
-      slot('digbun', 30, L.iceCaves), // rock, terra
+      slot('dunlurk', 30, L.iceCaves), // rock, terra
       slot('loamsnout', 30, L.iceCaves), // terra
       slot('fossipinch', 20, L.iceCaves), // rock
       slot('tuskpup', 15, L.iceCaves), // rock

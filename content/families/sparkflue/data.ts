@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/sparkflue/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -32,17 +32,17 @@ export const FAMILY = defineFamily(
         name: 'Sparkflue',
         types: ['fire'],
         base: {
-          hp: 37,
-          atk: 74,
-          def: 43,
-          spa: 65,
-          spd: 39,
-          spe: 39,
+          hp: 38,
+          atk: 66,
+          def: 44,
+          spa: 67,
+          spd: 41,
+          spe: 41,
         },
         anatomy: ['legs', 'tail', 'jaws', 'claws'],
         captureResistance: 30,
         xpYield: 0.8,
-        talentPaths: ['flamekeeper', 'bruiser', 'predator'],
+        talentPaths: ['flamekeeper', 'arcanist', 'marksman'],
         talentExtras: [
           {
             id: 'sparkflue-family-grit',
@@ -52,7 +52,7 @@ export const FAMILY = defineFamily(
             effects: [
               {
                 kind: 'statBoost',
-                stat: 'atk',
+                stat: 'spa',
                 mul: 1.04,
               },
             ],
@@ -75,23 +75,23 @@ export const FAMILY = defineFamily(
         learnset: [
           {
             level: 1,
-            moveId: 'kindle',
-          },
-          {
-            level: 1,
-            moveId: 'sly-nip',
-          },
-          {
-            level: 1,
             moveId: 'cinder-flick',
           },
           {
-            level: 5,
+            level: 1,
+            moveId: 'battle-cry',
+          },
+          {
+            level: 1,
             moveId: 'shoulder-bump',
           },
           {
+            level: 5,
+            moveId: 'kindle',
+          },
+          {
             level: 9,
-            moveId: 'battle-cry',
+            moveId: 'sly-nip',
           },
           {
             level: 13,
@@ -103,150 +103,150 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'ash-cloud',
-          },
-          {
-            level: 29,
-            moveId: 'cheap-shot',
-          },
-          {
-            level: 35,
-            moveId: 'quick-step',
-          },
-          {
-            level: 42,
             moveId: 'inner-force',
           },
           {
-            level: 50,
-            moveId: 'flare-lash',
+            level: 29,
+            moveId: 'ash-cloud',
           },
           {
-            level: 58,
+            level: 35,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 42,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 50,
             moveId: 'searing-brand',
           },
           {
-            level: 67,
-            moveId: 'rolling-charge',
-          },
-          {
-            level: 77,
+            level: 58,
             moveId: 'gloom-pulse',
           },
           {
+            level: 67,
+            moveId: 'flare-lash',
+          },
+          {
+            level: 77,
+            moveId: 'steady-breath',
+          },
+          {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'rolling-charge',
           },
           {
             level: 100,
-            moveId: 'blaze-rush',
-          },
-          {
-            level: 113,
             moveId: 'furnace-breath',
           },
           {
+            level: 113,
+            moveId: 'umbral-wave',
+          },
+          {
             level: 127,
-            moveId: 'crushing-hug',
+            moveId: 'blaze-rush',
           },
           {
             level: 142,
-            moveId: 'ambush-maul',
-          },
-          {
-            level: 158,
             moveId: 'echo-burst',
           },
           {
-            level: 175,
+            level: 158,
             moveId: 'goad',
           },
           {
-            level: 193,
-            moveId: 'sun-call',
+            level: 175,
+            moveId: 'ambush-maul',
           },
           {
-            level: 212,
+            level: 193,
             moveId: 'magma-surge',
           },
           {
+            level: 212,
+            moveId: 'sun-call',
+          },
+          {
             level: 232,
-            moveId: 'all-in-rush',
-          },
-          {
-            level: 253,
-            moveId: 'eclipse-rend',
-          },
-          {
-            level: 275,
             moveId: 'bracing-stance',
           },
           {
-            level: 298,
-            moveId: 'kiln-crash',
-          },
-          {
-            level: 322,
-            moveId: 'pyre-burst',
-          },
-          {
-            level: 347,
-            moveId: 'grim-reckoning',
-          },
-          {
-            level: 373,
-            moveId: 'titan-press',
-          },
-          {
-            level: 400,
+            level: 253,
             moveId: 'dark-scheme',
           },
           {
+            level: 275,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 298,
+            moveId: 'pyre-burst',
+          },
+          {
+            level: 322,
+            moveId: 'kiln-crash',
+          },
+          {
+            level: 347,
+            moveId: 'midnight-requiem',
+          },
+          {
+            level: 373,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 400,
+            moveId: 'spirit-cannon',
+          },
+          {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'second-wind',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
+          'cinder-flick',
+          'battle-cry',
+          'shoulder-bump',
           'kindle',
           'sly-nip',
-          'cinder-flick',
-          'shoulder-bump',
-          'battle-cry',
           'stare-down',
           'hot-paw',
-          'ash-cloud',
-          'cheap-shot',
-          'quick-step',
           'inner-force',
-          'flare-lash',
+          'ash-cloud',
+          'hold-fast',
+          'cheap-shot',
           'searing-brand',
-          'rolling-charge',
           'gloom-pulse',
-          'rising-knee',
-          'blaze-rush',
+          'flare-lash',
+          'steady-breath',
+          'rolling-charge',
           'furnace-breath',
-          'crushing-hug',
-          'ambush-maul',
+          'umbral-wave',
+          'blaze-rush',
           'echo-burst',
           'goad',
-          'sun-call',
+          'ambush-maul',
           'magma-surge',
-          'all-in-rush',
-          'eclipse-rend',
+          'sun-call',
           'bracing-stance',
-          'kiln-crash',
-          'pyre-burst',
-          'grim-reckoning',
-          'titan-press',
           'dark-scheme',
-          'vanguard-smash',
+          'all-in-rush',
+          'pyre-burst',
+          'kiln-crash',
+          'midnight-requiem',
           'grand-clamour',
+          'spirit-cannon',
+          'second-wind',
+          'titan-press',
         ],
-        teachable: ['bite', 'charge', 'contact', 'guard', 'sound', 'weather'],
+        teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'sound', 'weather'],
         evolutions: [
           {
             to: 'scorchflue',
@@ -266,9 +266,9 @@ export const FAMILY = defineFamily(
         types: ['fire'],
         base: {
           hp: 53,
-          atk: 100,
-          def: 60,
-          spa: 92,
+          atk: 98,
+          def: 61,
+          spa: 93,
           spd: 56,
           spe: 56,
         },
@@ -285,7 +285,7 @@ export const FAMILY = defineFamily(
             effects: [
               {
                 kind: 'statBoost',
-                stat: 'atk',
+                stat: 'spa',
                 mul: 1.04,
               },
             ],
@@ -499,11 +499,11 @@ export const FAMILY = defineFamily(
         types: ['fire'],
         base: {
           hp: 75,
-          atk: 122,
+          atk: 120,
           def: 74,
-          spa: 113,
+          spa: 114,
           spd: 69,
-          spe: 64,
+          spe: 65,
         },
         anatomy: ['legs', 'tail', 'jaws', 'claws'],
         captureResistance: 65,
@@ -518,7 +518,7 @@ export const FAMILY = defineFamily(
             effects: [
               {
                 kind: 'statBoost',
-                stat: 'atk',
+                stat: 'spa',
                 mul: 1.04,
               },
             ],
@@ -756,7 +756,8 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   sparkflue:
     'A forge monitor lizard that lives in the foundry flues: it gulps air into a pleated throat pouch and pumps it like a bellows to fan the banked coals along its back.',
-  scorchflue: 'Longer and leaner with a long tail and a high neck.',
+  scorchflue:
+    'Rears up in the monitor tripod stance on its hind legs and tail, clawed forelegs raised, neck high and the pouch blown up.',
   smeltflue:
-    'Heavy and low; the coals flare into a crest of flame scutes and the throat pouch is huge and glowing. Foundry hands leave a flue cracked open at night; a Sparkflue in it keeps the forge banked till dawn.',
+    'Heavy and hump-shouldered, head lowered to charge on thick bowed legs. Foundry hands leave a flue cracked open at night; a Sparkflue in it keeps the forge banked till dawn.',
 };

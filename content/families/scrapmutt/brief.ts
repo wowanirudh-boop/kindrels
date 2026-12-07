@@ -4,7 +4,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('scrapmutt'),
-  version: 1,
+  version: 2,
   concept:
     'A foundry terrier with a coat of wiry steel-wool curls and a row of brass rivet bosses along its spine that grow into bevelled plates.',
   inspiration: [
@@ -16,7 +16,7 @@ export const brief: FamilyBrief = {
   habitats: ['foundry yards', 'scrap heaps by the canals', 'capital wards back alleys'],
   plan: 'quadruped',
   motion:
-    'Scrapmutt and Stampmutt bob with the tail up and lunge; Sentrymutt breathes heavily and slams with its plated shoulders',
+    'Scrapmutt sits and bobs; Stampmutt bobs in a pointer stance and lunges; Sentrymutt breathes heavily and slams with its plated shoulders',
   typeLogic:
     'Metal for the riveted spine and steel-wool coat; Normal for a plain, loyal working dog with nothing elemental about it.',
   palette: { base: '#7D8DA0', second: '#EFE4CB', accent: '#C9A040', extra: '#3B3F4C' },
@@ -40,7 +40,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['metal', 'normal'],
-      change: 'base: a square little terrier with a big bearded head and three ringed rivet bosses',
+      change:
+        'base: a pup sitting back on its haunches, big round head, big paws and short legs; three ringed rivet bosses climb its sloping back',
       anatomy: ['legs', 'tail', 'jaws'],
     },
     {
@@ -51,7 +52,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['metal', 'normal'],
-      change: 'a lean, long-legged working dog mid-stride; the bosses run from neck to tail; adds wiry brows',
+      change:
+        'a lean, long-legged pointer on watch: neck and head stretched low and forward, one forepaw lifted, tail stiff and high; six bosses run from tail down the lowered neck; adds wiry brows',
       anatomy: ['legs', 'tail', 'jaws'],
     },
     {
@@ -63,7 +65,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['metal', 'normal'],
       change:
-        'a broad, low mastiff with a heavy jowled beard; the bosses have grown into bevelled plates and a plate guards each shoulder',
+        'a towering yard guard: high shoulder hump, head raised above it, heavy jowled beard and a back sloping down to low haunches; the bosses have grown into bevelled plates climbing the spine, a plate guards the shoulder and a brass plate the near forearm',
       anatomy: ['legs', 'tail', 'jaws'],
     },
   ],

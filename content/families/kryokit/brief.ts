@@ -14,7 +14,8 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'exclusive', home: 'fjord', regions: ['fjord'] },
   habitats: ['glacier ice field', 'pine islands in winter'],
   plan: 'quadruped',
-  motion: 'low breathing crouch; pounce attack (Kryofang slams)',
+  motion:
+    'breathing idle (sitting, stalking, rearing by stage); pounce attack (Kryofang slams down from its rear)',
   typeLogic:
     'Ice: it lives on the glacier, its fur is crevasse-blue and its claws are ice; the ice-white claws, band and shard ridge carry the cue.',
   palette: { base: '#A9CFE0', second: '#4E687E', accent: '#EAF7FC', extra: '#26303F' },
@@ -35,7 +36,8 @@ export const brief: FamilyBrief = {
       cls: 'xs',
       scale: 1,
       types: ['ice'],
-      change: 'base: a round masked cub on oversized clawed paws with a bushy tail',
+      change:
+        'base: a round masked cub sitting up on its haunches, oversized clawed paws planted in front, bushy tail on the ground',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
@@ -47,7 +49,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ice'],
       change:
-        'a pale ice stripe runs along its flank under a slate saddle, and frost crusts its guard hairs as it stalks the glacier, long, low and arched; its claws lengthen',
+        'a pale ice stripe runs along its flank under a slate saddle, and frost crusts its guard hairs as it stalks the glacier on all fours, long, low and arched with the head carried below the back; its claws lengthen',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
@@ -58,7 +60,8 @@ export const brief: FamilyBrief = {
       cls: 'l',
       scale: 1,
       types: ['ice'],
-      change: 'big and heavy-shouldered, head carried low; adds a ridge of faceted ice shards along the back',
+      change:
+        'rears up on its hind legs to tower over a rival, tail braced on the ground, huge forepaws raised with ice claws splayed; adds a ridge of faceted ice shards down the arched back',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
   ],

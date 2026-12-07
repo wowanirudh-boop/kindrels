@@ -1,0 +1,75 @@
+/**
+ * The endgame in the running game (track I7): the port the story runtime opens the World Arena
+ * and the endgame hub through (`StoryEndgamePort`, src/game/story/play.ts). Battles from the hub
+ * run on the real battle view while the world sleeps, as the world's own battles do. Each opener
+ * resolves when the player closes the hub, so a script that opened it waits (the world stays
+ * busy meanwhile).
+ */
+import type Phaser from 'phaser';
+import type { BattleResult } from '../../contracts/battle';
+import { BattleView } from '../battle/view';
+import type { PreparedBattle, SliceGame } from '../slice/game';
+import { mountEndgameHub } from './hub';
+
+export interface EndgamePlayOptions {
+  game: Phaser.Game;
+  g: SliceGame;
+  /** The world scene's key (slept during a battle). */
+  worldKey: string;
+  /** Battle animation speed: 1 normal, 0 skips waits (browser tests). */
+  speed?: number;
+  save(): Promise<void>;
+  /** Called with true before a battle and false after it (the slice hides its HUD). */
+  onBattle?(on: boolean): void;
+}
+
+/** Runs one prepared battle on the battle view, the world asleep underneath. */
+export async function viewBattle(o: EndgamePlayOptions, prepared: PreparedBattle): Promise<BattleResult> {
+  o.onBattle?.(true);
+  o.game.scene.sleep(o.worldKey);
+  const view = new BattleView(o.game, {
+    setup: prepared.setup,
+    data: prepared.data,
+    features: prepared.features,
+    foe: prepared.foe,
+    items: prepared.items,
+    nameOfForm: prepared.nameOfForm,
+    trainerName: prepared.trainerName,
+    motion: 'full',
+    speed: o.speed ?? 1,
+    hints: 'learned',
+    confirmCommit: false,
+    endChoices: 'continue',
+  });
+  try {
+    return (await view.run()).result;
+  } finally {
+    view.dispose();
+    o.game.scene.wake(o.worldKey);
+    o.onBattle?.(false);
+  }
+}
+
+/** The story's endgame port: both openers show the endgame hub until the player closes it. */
+export function createEndgamePort(o: EndgamePlayOptions): {
+  worldArena(): Promise<void>;
+  hub(): Promise<void>;
+} {
+  let open: Promise<void> | null = null;
+  const show = (): Promise<void> => {
+    if (open) return open;
+    open = new Promise<void>((resolve) => {
+      const hub = mountEndgameHub(o.g, {
+        runBattle: (p) => viewBattle(o, p),
+        save: () => o.save(),
+        close: () => {
+          hub.dispose();
+          open = null;
+          resolve();
+        },
+      });
+    });
+    return open;
+  };
+  return { worldArena: show, hub: show };
+}
