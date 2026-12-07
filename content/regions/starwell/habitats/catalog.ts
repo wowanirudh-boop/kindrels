@@ -133,7 +133,7 @@ export const STARWELL_CATALOG: RegionCatalog = {
     'zincrampart',
     'jadebud',
     'jadethorn',
-    'jadeleaf',
+    'jadefrond',
     'cablefry',
     'cablebarb',
     'cablemaw',

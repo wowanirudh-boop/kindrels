@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'jadebud',
       root: 'jadebud',
-      forms: ['jadebud', 'jadethorn', 'jadeleaf', 'jadewraith'],
+      forms: ['jadebud', 'jadethorn', 'jadefrond', 'jadewraith'],
       homeRegion: 'starwell',
       branching: true,
     },
@@ -505,7 +505,7 @@ export const FAMILY = defineFamily(
         ],
         evolutions: [
           {
-            to: 'jadeleaf',
+            to: 'jadefrond',
             ep: 450,
             conditions: [],
           },
@@ -523,12 +523,12 @@ export const FAMILY = defineFamily(
         obtain: ['evolution'],
       },
       {
-        id: 'jadeleaf',
+        id: 'jadefrond',
         index: 579,
         familyId: 'jadebud',
         stage: 3,
         final: true,
-        name: 'Jadeleaf',
+        name: 'Jadefrond',
         types: ['light', 'grass'],
         base: {
           hp: 104,
@@ -1003,7 +1003,7 @@ export const FAMILY = defineFamily(
         underground: false,
       },
       {
-        formId: 'jadeleaf',
+        formId: 'jadefrond',
         habitats: ['night dunes with desert shrubs', 'observatory slopes', 'dry washes'],
         climates: ['arid'],
         underground: false,
@@ -1024,8 +1024,8 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
     'A moonlit leaf katydid of the night dunes: a jade nymph that crouches on huge spined jumping legs, grows leaf wings whose veins glow gold, and finally rears up to fan its wings open like a bloom, flashing glowing eyespots; in the salt wind it can dry into a bleached skeleton leaf that hovers.',
   jadethorn:
     'Stands tall on its legs; leaf wings folded like a roof over its back, veins dotted with glowing gold.',
-  jadeleaf:
-    'Rears up on its hind legs with forelegs raised and throws both leaf wings open in a fan, flashing gold-ringed glowing eyespots. Travellers in the Starwell dunes steer by Jadeleaf: on clear nights its glowing eyespots flash open in the shrubs like flowers that bloom only under the stars.',
+  jadefrond:
+    'Rears up on its hind legs with forelegs raised and throws both leaf wings open in a fan, flashing gold-ringed glowing eyespots. Travellers in the Starwell dunes steer by Jadefrond: on clear nights its glowing eyespots flash open in the shrubs like flowers that bloom only under the stars.',
   jadewraith:
-    'Regional branch: dried into a bleached skeleton leaf. Travellers in the Starwell dunes steer by Jadeleaf: on clear nights its glowing eyespots flash open in the shrubs like flowers that bloom only under the stars.',
+    'Regional branch: dried into a bleached skeleton leaf. Travellers in the Starwell dunes steer by Jadefrond: on clear nights its glowing eyespots flash open in the shrubs like flowers that bloom only under the stars.',
 };
