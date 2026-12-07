@@ -25,7 +25,7 @@ export const FAMILY = defineFamily(
     forms: [
       {
         id: 'shagling',
-        index: 796,
+        index: 826,
         familyId: 'shagling',
         stage: 1,
         final: false,
@@ -271,7 +271,7 @@ export const FAMILY = defineFamily(
       },
       {
         id: 'ledgehorn',
-        index: 797,
+        index: 827,
         familyId: 'shagling',
         stage: 2,
         final: false,
@@ -517,7 +517,7 @@ export const FAMILY = defineFamily(
       },
       {
         id: 'tierback',
-        index: 798,
+        index: 828,
         familyId: 'shagling',
         stage: 3,
         final: true,
@@ -782,6 +782,8 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   shagling: 'A shaggy pack-yak whose back wool sets into slate ledges, one more terrace each stage.',
-  ledgehorn: 'Long legs and a raised neck.',
-  tierback: 'Heavy pillar legs. Herders say a Tierback is as old as the number of terraces on its back.',
+  ledgehorn:
+    'Long legs and a raised neck; rears up with one forehoof lifted as if climbing a ledge; adds back-swept cream horns; three steps.',
+  tierback:
+    'Heavy pillar legs; the head drops low behind thick curled ram horns; four steps make the whole back a staircase. Herders say a Tierback is as old as the number of terraces on its back.',
 };
