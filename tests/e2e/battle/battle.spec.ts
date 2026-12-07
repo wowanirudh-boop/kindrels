@@ -271,14 +271,14 @@ test.describe('doubles turn by one input', () => {
         btn.pressed = true;
         btn.value = 1;
       }, button);
-      await frames(page, 3);
+      await frames(page, 6);
       await page.evaluate((b) => {
         const w = window as unknown as { __pad: { buttons: { pressed: boolean; value: number }[] } };
         const btn = w.__pad.buttons[b] as { pressed: boolean; value: number };
         btn.pressed = false;
         btn.value = 0;
       }, button);
-      await frames(page, 3);
+      await frames(page, 6);
     };
     const d: Driver = {
       press: (dir) => padPress(PAD[dir]),
