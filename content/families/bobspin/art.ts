@@ -24,34 +24,26 @@ type XY = [number, number];
 const r1 = (v: number) => Math.round(v * 10) / 10;
 
 /**
- * A flat paddle leg from `root` to `tip`, `w` wide: a leaf blade with a rib and a fringe of
- * swimming hairs along its trailing (lower) edge.
+ * A paddle leg from `root` to `tip`: a short jointed stalk, then a flat oval paddle `w` wide with
+ * a rib, and a fringe of swimming hairs along its lower edge.
  */
-const paddle = (root: XY, tip: XY, w: number, bend: number, hairs = true) => {
+const paddle = (root: XY, tip: XY, w: number, hairs = true) => {
+  const dx = tip[0] - root[0];
+  const dy = tip[1] - root[1];
+  const l = Math.hypot(dx, dy);
+  const ang = r1((Math.atan2(dy, dx) * 180) / Math.PI);
+  const at = (t: number): XY => [r1(root[0] + dx * t), r1(root[1] + dy * t)];
+  const m = at(0.38);
+  const c = at(0.68);
   const out = [
-    lf('second', root[0], root[1], tip[0], tip[1], w, bend),
-    lw(`M${root[0]} ${root[1]}L${r1(root[0] + (tip[0] - root[0]) * 0.8)} ${r1(root[1] + (tip[1] - root[1]) * 0.8)}`, 0.6),
+    ca('second', root[0], root[1], m[0], m[1], 7, 6),
+    sub(el('second', c[0], c[1], r1(l * 0.36), r1(w / 2), ang), 0.5),
+    lw(`M${at(0.42)[0]} ${at(0.42)[1]}L${at(0.92)[0]} ${at(0.92)[1]}`, 0.6),
   ];
   if (hairs) {
-    const mx = root[0] + (tip[0] - root[0]) * 0.62;
-    const my = root[1] + (tip[1] - root[1]) * 0.62;
-    const l = Math.hypot(tip[0] - root[0], tip[1] - root[1]);
-    const nx = (tip[1] - root[1]) / l;
-    const ny = -(tip[0] - root[0]) / l;
-    // Hairs on the side facing away from the body (down and back).
-    const sx = ny > 0 ? 1 : -1;
-    out.push(
-      sub(
-        tuft(
-          'second',
-          [r1(mx - nx * sx * w * 0.2), r1(my - ny * sx * w * 0.2)],
-          [r1(mx - nx * sx * w * 0.75), r1(my - ny * sx * w * 0.75)],
-          4,
-          r1(l * 0.5),
-        ),
-        0.4,
-      ),
-    );
+    // Hairs hang from the lower edge of the paddle.
+    const h = at(0.7);
+    out.push(sub(tuft('second', [h[0], r1(h[1] + w * 0.25)], [h[0], r1(h[1] + w * 0.25 + 12)], 4, r1(l * 0.5)), 0.4));
   }
   return out;
 };
@@ -88,12 +80,12 @@ const bobspin = form({
       'legsF',
       'legBF',
       1,
-      ...paddle([-40, -40], [-96, -12], 24, -4, false),
+      ...paddle([-40, -42], [-100, -26], 24, false),
       ...fore(
         [
-          [54, -60],
-          [80, -36],
-          [102, -12],
+          [50, -54],
+          [76, -66],
+          [100, -40],
         ],
         5.5,
       ),
@@ -119,8 +111,8 @@ const bobspin = form({
       'paddles',
       'legBN',
       4,
-      ...paddle([-24, -40], [-84, -8], 30, -6),
-      ...paddle([18, -38], [-12, -6], 24, -4),
+      ...paddle([-20, -38], [-84, -22], 30),
+      ...paddle([18, -36], [-22, -20], 26),
     ),
     px(
       'head',
@@ -138,9 +130,9 @@ const bobspin = form({
       6,
       ...fore(
         [
-          [62, -58],
-          [94, -38],
-          [120, -12],
+          [62, -46],
+          [92, -58],
+          [116, -30],
         ],
         6,
       ),
@@ -157,6 +149,8 @@ const bobspin = form({
   head: [86, -84],
   mouth: [110, -60],
   center: [-14, -92],
+  dx: -10,
+  dy: 14,
   motion: motion('bob', 'pounce', 0.55, 0.04),
   anatomy: ['legs', 'jaws', 'shell'],
   hook: 'a glossy domed whirligig with split eyes above and below a ridge, on fringed gold paddles',
@@ -186,12 +180,12 @@ const bobwhirl = form({
       'legsF',
       'legBF',
       1,
-      ...paddle([-30, -36], [-96, -10], 26, -4, false),
+      ...paddle([-30, -36], [-98, -22], 26, false),
       ...fore(
         [
-          [58, -52],
-          [86, -32],
-          [108, -12],
+          [56, -48],
+          [82, -58],
+          [104, -34],
         ],
         5.5,
       ),
@@ -217,8 +211,8 @@ const bobwhirl = form({
       'paddles',
       'legBN',
       4,
-      ...paddle([-14, -34], [-90, -6], 34, -6),
-      ...paddle([24, -32], [-14, -4], 28, -4),
+      ...paddle([-12, -32], [-88, -16], 34),
+      ...paddle([24, -30], [-20, -14], 28),
     ),
     px(
       'head',
@@ -236,9 +230,9 @@ const bobwhirl = form({
       6,
       ...fore(
         [
-          [68, -52],
-          [100, -34],
-          [124, -12],
+          [66, -42],
+          [96, -52],
+          [120, -26],
         ],
         6,
       ),

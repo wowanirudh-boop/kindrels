@@ -1,5 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
-import { ca, ci, el, form, lf, lw, mk, motion, pa, pc, provenance, px, sub, tuft } from '../../art/plans/kit';
+import { ca, ci, el, form, lf, lw, mk, motion, pa, pc, provenance, px, sub, tube, tuft } from '../../art/plans/kit';
 
 const family = 'brazflit';
 /** Ember-orange wings, a cream fuzzy collar, a gold lantern glow, coal-dark eye-spots and legs. */
@@ -19,26 +19,43 @@ const veins = (root: XY, tips: XY[]) =>
     lw(`M${root[0]} ${root[1]}Q${r1((root[0] + x) / 2)} ${r1((root[1] + y) / 2 - 6)} ${x} ${y}`, 0.6),
   );
 
-/** A feathery (comb) antenna: a leaf vane with a shaft and barbs. */
-const antenna = (b: XY, t: XY, w: number, bend: number): Prim[] => {
-  const at = (f: number): XY => [b[0] + (t[0] - b[0]) * f, b[1] + (t[1] - b[1]) * f];
-  const [mx, my] = at(0.5);
-  const len = Math.hypot(t[0] - b[0], t[1] - b[1]);
-  const nx = -(t[1] - b[1]) / len;
-  const ny = (t[0] - b[0]) / len;
-  const barbs = [0.32, 0.52, 0.72].map((f) => {
-    const [x, y] = at(f);
-    const [x2, y2] = at(f + 0.12);
-    const h = w * 0.42 * Math.sin(Math.PI * (f + 0.06));
-    return lw(
-      `M${r1(x - nx * h)} ${r1(y - ny * h)}L${r1(x2)} ${r1(y2)}L${r1(x + nx * h)} ${r1(y + ny * h)}`,
-      0.5,
-    );
-  });
+/**
+ * A plume antenna: a slender cream shaft arcing up and back from the head (base, bend, tip), with
+ * a comb fringe of short barbs on both sides drawn as two zigzag lines.
+ */
+const antenna = (b: XY, c: XY, t: XY): Prim[] => {
+  const at = (f: number): XY => {
+    const g = 1 - f;
+    return [g * g * b[0] + 2 * g * f * c[0] + f * f * t[0], g * g * b[1] + 2 * g * f * c[1] + f * f * t[1]];
+  };
+  const comb = (side: 1 | -1) => {
+    let d = '';
+    for (let i = 0; i <= 6; i++) {
+      const f = 0.3 + i * 0.1;
+      const [x, y] = at(f);
+      const [x2, y2] = at(Math.min(1, f + 0.02));
+      const len = Math.hypot(x2 - x, y2 - y) || 1;
+      const nx = (-(y2 - y) / len) * side;
+      const ny = ((x2 - x) / len) * side;
+      const h = 13 * Math.sin(Math.PI * (0.15 + f * 0.75));
+      d += `${i ? 'L' : 'M'}${r1(x + nx * 4)} ${r1(y + ny * 4)}L${r1(x + nx * h + (x2 - x) * 2)} ${r1(y + ny * h + (y2 - y) * 2)}`;
+    }
+    return lw(d, 0.5);
+  };
   return [
-    sub(lf('second', b[0], b[1], t[0], t[1], w, bend), 0.45),
-    lw(`M${b[0]} ${b[1]}Q${r1(mx + bend)} ${r1(my)} ${r1(at(0.9)[0])} ${r1(at(0.9)[1])}`, 0.6),
-    ...barbs,
+    sub(
+      pa(
+        'second',
+        tube([
+          [b[0], b[1], 5.6],
+          [at(0.5)[0], at(0.5)[1], 5.4],
+          [t[0], t[1], 5.4],
+        ]),
+      ),
+      0.45,
+    ),
+    comb(1),
+    comb(-1),
   ];
 };
 
@@ -146,8 +163,8 @@ const brazflit = form({
       'head',
       5,
       { surface: 'fur' },
-      ...antenna([44, -160], [14, -214], 18, -6),
-      ...antenna([62, -162], [100, -206], 18, -6),
+      ...antenna([42, -160], [36, -212], [-4, -228]),
+      ...antenna([60, -164], [78, -214], [44, -236]),
       ci('base', 52, -132, 34),
       mk(el('second', 62, -122, 26, 24)),
       sub(tuft('base', [38, -160], [40, -178], 4, 34), 0.45),
@@ -248,8 +265,8 @@ const brazmoth = form({
       'head',
       6,
       { surface: 'fur' },
-      ...antenna([54, -172], [26, -230], 18, -6),
-      ...antenna([72, -172], [110, -214], 18, -6),
+      ...antenna([54, -170], [50, -222], [10, -238]),
+      ...antenna([70, -172], [92, -224], [56, -246]),
       ci('base', 62, -146, 28),
       mk(el('second', 70, -138, 22, 20)),
       sub(tuft('base', [50, -170], [52, -186], 4, 28), 0.45),
@@ -288,111 +305,99 @@ const brazlantern = form({
       'wingF',
       'wingF',
       1,
-      pa('base', 'M40 -150C46 -204 80 -240 112 -236C120 -204 100 -166 54 -138Z'),
-      ...veins([44, -146], [[100, -228]]),
-    ),
-    px(
-      'abdomen',
-      'tail1',
-      2,
-      {
-        surface: 'gel',
-        role: 'hook',
-        marking: { kind: 'spots', fill: 'base', n: 5, size: 0.14, seed: 3, area: [0.1, 0.15, 0.9, 0.85] },
-      },
-      ...lantern(-4, -76, 32, 52, 28, 4),
-    ),
-    pc(
-      'legs',
-      'legFN',
-      2,
-      ...leg([
-        [38, -110],
-        [62, -92],
-        [60, -66],
-      ]),
-      ...leg([
-        [24, -106],
-        [34, -80],
-        [26, -58],
-      ]),
+      pa('base', 'M44 -146C54 -194 84 -222 110 -216C116 -190 100 -158 60 -136Z'),
+      ...veins([48, -142], [[100, -208]]),
     ),
     px(
       'hindwing',
       'wingN',
-      3,
+      2,
       { role: 'feature' },
       pa(
         'base',
-        'M6 -116C-40 -138 -100 -128 -116 -104L-104 -92L-124 -70L-98 -68L-112 -40L-82 -50L-80 -22L-58 -50C-36 -60 -14 -80 -2 -98Z',
+        'M10 -118C-40 -136 -100 -130 -116 -104L-104 -92L-120 -64L-96 -60L-108 -30L-80 -38L-80 -6L-58 -32L-44 -4L-32 -42C-18 -60 -6 -84 2 -100Z',
       ),
-      sub(lf('accent', -102, -76, -124, -70, 12, 2), 0.4),
-      sub(lf('accent', -96, -54, -112, -40, 12, 2), 0.4),
-      sub(lf('accent', -72, -42, -80, -22, 12, -2), 0.4),
-      ...coal(-76, -98, 14),
-      ...veins(
-        [2, -110],
-        [
-          [-106, -96],
-          [-74, -66],
-        ],
-      ),
+      sub(lf('accent', -100, -72, -120, -64, 12, 2), 0.4),
+      sub(lf('accent', -94, -40, -108, -30, 12, 2), 0.4),
+      sub(lf('accent', -78, -22, -80, -6, 12, -2), 0.4),
+      sub(lf('accent', -50, -20, -44, -4, 12, -2), 0.4),
+      ...coal(-70, -96, 15),
+      ...veins([4, -112], [[-104, -100], [-84, -50], [-50, -30]]),
+    ),
+    px(
+      'abdomen',
+      'tail1',
+      3,
+      {
+        surface: 'gel',
+        role: 'hook',
+        marking: { kind: 'spots', fill: 'base', n: 6, size: 0.13, seed: 3, area: [0.1, 0.15, 0.9, 0.85] },
+      },
+      ...lantern(6, -76, 42, 58, 30, 5),
+      sub(el('second', 2, -82, 16, 26, 30), 0.35),
+    ),
+    pc(
+      'legs',
+      'legFN',
+      4,
+      ...leg([
+        [46, -104],
+        [70, -84],
+        [68, -58],
+      ]),
+      ...leg([
+        [34, -100],
+        [44, -74],
+        [36, -50],
+      ]),
     ),
     px(
       'body',
       'body',
-      4,
+      5,
       { surface: 'fur' },
-      el('base', 26, -126, 30, 36, 22),
-      sub(tuft('second', [44, -152], [64, -126], 5, 46), 0.45),
+      el('base', 34, -124, 34, 38, 22),
+      sub(tuft('second', [50, -156], [80, -120], 6, 62), 0.45),
+      sub(tuft('second', [20, -150], [0, -168], 4, 34), 0.45),
     ),
     px(
       'wing',
       'wingN',
-      5,
+      6,
       {},
-      pa('base', 'M16 -138C0 -206 -58 -250 -112 -232C-126 -190 -104 -144 -36 -120Z'),
-      sub(lf('second', 8, -156, -100, -236, 14, 10), 0.45),
-      mk(ci('extra', -120, -224, 25)),
-      ...coal(-60, -170, 19),
-      ...veins(
-        [14, -134],
-        [
-          [-98, -226],
-          [-114, -178],
-          [-76, -134],
-        ],
-      ),
+      pa('base', 'M20 -140C-6 -196 -64 -224 -116 -206C-124 -170 -98 -130 -36 -112Z'),
+      sub(lf('second', 10, -154, -98, -212, 14, 10), 0.45),
+      mk(ci('extra', -124, -200, 24)),
+      ...coal(-58, -164, 18),
+      ...veins([18, -136], [[-104, -200], [-114, -156], [-70, -118]]),
     ),
     px(
       'head',
       'head',
-      6,
+      7,
       { surface: 'fur' },
-      ...antenna([58, -182], [30, -244], 19, -6),
-      ...antenna([76, -182], [116, -226], 19, -6),
-      ci('base', 66, -156, 27),
-      mk(el('second', 74, -148, 21, 19)),
-      sub(tuft('base', [54, -180], [56, -196], 4, 28), 0.45),
+      ...antenna([62, -170], [56, -218], [18, -236]),
+      ...antenna([78, -170], [98, -216], [64, -238]),
+      ci('base', 72, -148, 25),
+      mk(el('second', 80, -140, 19, 17)),
+      sub(tuft('base', [60, -168], [62, -182], 4, 26), 0.45),
     ),
   ],
   eyes: {
     style: 'round',
     at: [
-      [68, -158],
-      [84, -160],
+      [74, -150],
+      [89, -152],
     ],
-    size: 21,
+    size: 20,
     iris: 'accent',
   },
-  head: [66, -156],
-  mouth: [86, -142],
-  center: [26, -126],
-  k: 0.92,
-  dx: 2,
-  motion: motion('hover', 'swoop', 0.6, 0.04),
+  head: [72, -148],
+  mouth: [92, -134],
+  center: [30, -110],
+  motion: motion('hover', 'swoop', 0.5, 0.04),
   anatomy: ['wings', 'floating', 'legs'],
-  hook: 'a swollen lantern abdomen glowing with ember cells under flame-tailed wings',
+  hook: 'a swollen banded lantern abdomen glowing with ember cells over low flame-edged hindwings',
 });
 
 export default {
