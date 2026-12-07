@@ -5,6 +5,7 @@
  */
 import type Phaser from 'phaser';
 import type { CompiledArea } from '../../../engine/world/format';
+import { isPerson } from './actors/resolve';
 import { BakedLayer } from './bakedLayer';
 import { ensureTileset, frameOf, TILE_PX } from './tileset';
 
@@ -40,6 +41,7 @@ export class AreaView {
     }
 
     for (const o of area.objects) {
+      if (o.kind === 'npc' && isPerson(o.id)) continue; // drawn by the actor stage (track C1)
       const cx = o.x * TILE_PX + TILE_PX / 2;
       const cy = o.y * TILE_PX + TILE_PX / 2;
       const shape =
