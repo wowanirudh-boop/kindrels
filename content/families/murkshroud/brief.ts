@@ -29,10 +29,10 @@ export const brief: FamilyBrief = {
   hook: 'a pair of gold comma eye marks on huge scalloped wings',
   anchors: [
     'plum-black wings with a scalloped margin, mauve zig-zag bands and long hindwing tails',
-    'a mauve fur hood and collar around the head',
+    'a plum hood around the head with a fuzzy mauve thorax collar',
     'feathery mauve antennae',
   ],
-  eyes: 'compound, large and dark with a gold glint',
+  eyes: 'compound, very large and near-black, filling the face under the hood',
   stages: [
     {
       formId: formId('murkshroud'),

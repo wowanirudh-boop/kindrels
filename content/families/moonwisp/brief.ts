@@ -14,7 +14,8 @@ export const brief: FamilyBrief = {
   catalog: { kind: 'exclusive', home: 'canopy', regions: ['canopy'] },
   habitats: ['the ruin pillars of the step-pyramid plaza at night', 'the canopy crown under a full moon'],
   plan: 'hopper',
-  motion: 'hovers crouched on its folded legs, bobbing like mist; pounces in one silent leap',
+  motion:
+    'hovers mid-leap with long legs folded and fingers spread, trailing mist; pounces in one silent leap',
   typeLogic:
     'Ghost: its lower legs and tail dissolve into pale mist tatters, it hovers instead of standing, and its moon eyes glow in the dark.',
   palette: { base: '#A9B4E0', second: '#EEF0FB', accent: '#FFE28A', extra: '#4B4A8E' },
@@ -23,14 +24,14 @@ export const brief: FamilyBrief = {
     ghost:
       'pale mist tatters instead of feet and a tail tip, a hovering crouch, and two huge glowing moon eyes',
   },
-  hook: 'twin enormous glowing moon eyes ringed in moon-white halos',
+  hook: 'twin enormous glowing moon eyes in a huge round moon-white face under giant ears',
   anchors: [
     'pale periwinkle fur with a moon-white face disc',
     'large bat-like ears with indigo insides',
     'long fingers ending in round disc pads',
     'a long thin tail ending in a wisp',
   ],
-  eyes: 'huge glowing moon eyes (dark orbs with a gold glowing core), each ringed by a moon-white halo of face fur',
+  eyes: 'huge glowing moon eyes: dark orbs with a gold glowing core, set in a round moon-white face disc',
   stages: [
     {
       formId: formId('moonwisp'),

@@ -210,8 +210,8 @@ const maltap = form({
   hook: 'a long thin skeletal middle finger reaching out to tap, on a shaggy slate climber with huge black ears',
 });
 
-const malomen = form({
-  id: 'malomen',
+const malgloom = form({
+  id: 'malgloom',
   family,
   plan: 'climber',
   cls: 'm',
@@ -312,5 +312,5 @@ const malomen = form({
 
 export default {
   provenance: provenance('content/families/maltap/brief.ts', 'P09', 1),
-  arts: [maltap, malomen],
+  arts: [maltap, malgloom],
 } satisfies FormArtModule;

@@ -17,7 +17,7 @@ import {
   tuft,
 } from '../../art/plans/kit';
 
-const family = 'mirepad';
+const family = 'muckpad';
 /** River blue-grey hide, pale belly, lily green, red lily rim and pink petal tips. */
 const palette = { base: '#6E9DB0', second: '#DCE8E4', accent: '#5FA347', extra: '#C2456B' };
 const mo = motion('breathe', 'slam', 0.3, 0.025);
@@ -129,8 +129,8 @@ const head = (x: number, y: number, s: number) =>
     ),
   );
 
-const mirepad = form({
-  id: 'mirepad',
+const muckpad = form({
+  id: 'muckpad',
   family,
   plan: 'pinniped',
   cls: 'm',
@@ -206,8 +206,8 @@ function flower(x: number, y: number, s: number): Prim[] {
   return [ca('accent', x, y + 2, x - 4, y + 40, 6, 6), el('second', x, y, s * 0.55, s * 0.3), ...petals];
 }
 
-const mirebloom = form({
-  id: 'mirebloom',
+const muckbloom = form({
+  id: 'muckbloom',
   family,
   plan: 'pinniped',
   cls: 'xl',
@@ -264,6 +264,6 @@ const mirebloom = form({
 });
 
 export default {
-  provenance: provenance('content/families/mirepad/brief.ts', 'P09', 1),
-  arts: [mirepad, mirebloom],
+  provenance: provenance('content/families/muckpad/brief.ts', 'P09', 1),
+  arts: [muckpad, muckbloom],
 } satisfies FormArtModule;

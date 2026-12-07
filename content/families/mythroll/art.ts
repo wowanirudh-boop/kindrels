@@ -245,8 +245,8 @@ const leg = (hip: XY, knee: XY, ankle: XY, dir: 1 | -1 = 1) =>
     dir,
   });
 
-const mythoracle = form({
-  id: 'mythoracle',
+const mythseer = form({
+  id: 'mythseer',
   family,
   plan: 'round',
   cls: 'm',
@@ -311,5 +311,5 @@ const mythoracle = form({
 
 export default {
   provenance: provenance('content/families/mythroll/brief.ts', 'P09', 1),
-  arts: [mythroll, mythoracle],
+  arts: [mythroll, mythseer],
 } satisfies FormArtModule;

@@ -46,8 +46,8 @@ export const brief: FamilyBrief = {
       anatomy: ['legs', 'tail', 'hands', 'jaws', 'claws'],
     },
     {
-      formId: formId('malomen'),
-      name: 'Malomen',
+      formId: formId('malgloom'),
+      name: 'Malgloom',
       stage: 2,
       from: formId('maltap'),
       cls: 'm',
@@ -61,7 +61,8 @@ export const brief: FamilyBrief = {
     'Roster: pilot Echolet and Hushfang (mauve bats with huge ears): Maltap has no wings, a pale face, a bushy tail and long hands; its ears are black and bare.',
     'Archetypes avoided: a mischievous dark cat or fox; a long-fingered gremlin or imp; a ghostly hand creature. It stays a furred primate with a muzzle and teeth.',
   ],
-  nameNotes: 'Mal (ill-omened) + tap (its knock); mal + omen.',
+  nameNotes:
+    'Mal (ill-omened) + tap (its knock); mal + gloom. Renamed from Malomen: its first syllable clashed with Mazepod.',
   alternates: ['Mallknock', 'Moonrap', 'Mutterfinger'],
   lore: 'Walkway families leave a fruit by the door at night; if a Maltap knocks and takes it, bad luck has been paid off.',
 };

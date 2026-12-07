@@ -48,8 +48,8 @@ export const brief: FamilyBrief = {
       anatomy: ['legs', 'shell', 'claws', 'tail'],
     },
     {
-      formId: formId('mythoracle'),
-      name: 'Mythoracle',
+      formId: formId('mythseer'),
+      name: 'Mythseer',
       stage: 2,
       from: formId('mythroll'),
       cls: 'm',
@@ -64,7 +64,8 @@ export const brief: FamilyBrief = {
     'Roster: pilot Curlguard and Platefist (red-brown pangolins with shingled scales): Mythroll has broad carved bands, not overlapping scales, and is mauve.',
     'Archetypes avoided: a yellow sand-rolling ground mammal with spiky back; a rolling boulder with a face; a spiked ball. It keeps a snout, ears, clawed feet and a tail.',
   ],
-  nameNotes: 'Myth (oracle lore) + roll (it rolls into a ball); myth + oracle.',
+  nameNotes:
+    'Myth (oracle lore) + roll (it rolls into a ball); myth + seer. Renamed from Mythoracle (four syllables).',
   alternates: ['Mythball', 'Glyphdillo', 'Mysteroll'],
   lore: 'Pilgrims roll a Mythroll down the pyramid steps; the glyph band that faces up when it stops is read as the year’s omen.',
 };

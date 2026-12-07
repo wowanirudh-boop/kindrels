@@ -5,7 +5,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('mantlegrip'),
   version: 1,
   concept:
-    'A colossal caldera monitor lizard that rears up on its hind legs and tail to wrestle, molten rock glowing in the seams between the basalt plates of its back. It rules the dry season.',
+    'A colossal caldera monitor lizard that sprawls long and low with its front half reared on thick forearms to wrestle, molten rock glowing in the seams between the basalt plates of its back and flanks. It rules the dry season.',
   inspiration: [
     'monitor lizards rearing in upright ritual wrestling bouts',
     'cooling basalt lava crust with glowing cracks',
@@ -21,10 +21,10 @@ export const brief: FamilyBrief = {
   typeCueSlot: 'accent',
   shapeCues: {
     fighting:
-      'a rearing tripod stance on hind legs and tail, wrestler shoulders, raised clawed forearms with knuckle pads',
-    fire: 'lava-orange seams glowing between stepped basalt back plates, an ember eye and a hot yellow core',
+      'a long sprawling body with the front half reared on thick forearms, one forearm raised with clawed fingers spread',
+    fire: 'a honeycomb of lava-orange seams glowing between low hexagonal basalt plates over the back and flanks, a yellow molten core, ember eyes and an ember-lit open mouth',
   },
-  hook: 'stepped basalt plates down the back with molten seams glowing between them',
+  hook: 'molten seams glowing between low stepped basalt plates across the back and flanks',
   anchors: [
     'basalt charcoal hide with ash-grey beaded rosettes',
     'the spiral glyph on the shoulder (shared with Meandrel)',
@@ -48,7 +48,7 @@ export const brief: FamilyBrief = {
     'Generic orange fire lizard with a flame on its tail: the tail here is a heavy ash-banded basalt tail with no flame, and the body is charcoal.',
     'Fire primate, fire fowl and fire boar archetypes: it is a reptile with a long snout, scaled hide and no fur or feathers.',
     'Striped wrestling big cat: no stripes, no mane, no muzzle pad; the monitor head and the plated back carry the read.',
-    'Nearest roster forms: Zapsand (low stone lizard with a glass tube) — Mantlegrip rears upright, is near black and has no crystal.',
+    'Nearest roster forms: Zapsand (low stone lizard with a glass tube) — Mantlegrip is far longer, rears its front half on wrestler forearms, is near black with glowing seams and has no crystal.',
   ],
   nameNotes: 'Mantle (the hot rock under the crust) + grip (the wrestling hold). 10 letters.',
   alternates: ['Magmaul', 'Moltgrapple', 'Mantlewrest'],

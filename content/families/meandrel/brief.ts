@@ -27,11 +27,11 @@ export const brief: FamilyBrief = {
     water:
       'a dolphin body with paddle flippers and a fluke, a teal meander wave along the flank, weed streamers dripping from the flippers',
   },
-  hook: 'a long narrow toothed beak under a bulging melon, and a teal meander wave along the body',
+  hook: 'a long narrow toothed beak under a bulging melon, and a teal meander wave along the whole body',
   anchors: [
     'river-dolphin pink with a pale blush belly',
     'a teal spiral glyph on the flank where the meander wave begins (the same carved spiral as Mantlegrip)',
-    'olive river-weed streamers trailing from the flippers',
+    'olive river-weed streamers trailing from the back of the head and the flippers',
   ],
   eyes: 'gentle and small for its size, with a teal iris, set low behind the beak',
   stages: [

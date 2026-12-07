@@ -5,7 +5,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('mournloom'),
   version: 1,
   concept:
-    "The Loom's sad guardian under the step-pyramid: an ancient giant ground sloth, forced to evolve by the ruin-builders, with astra crystals driven through its shaggy back in a woven warp-and-weft lattice.",
+    "The Loom's sad guardian under the step-pyramid: an ancient giant ground sloth, forced to evolve by the ruin-builders, with astra crystals driven through its shaggy back strung tip to tip with glowing warp-and-weft loom threads.",
   inspiration: [
     'extinct giant ground sloths (massive and hunched, long hooked claws, walking on the sides of their curled hands, a long face)',
     'a weaving loom: warp and weft threads crossing on a frame',
@@ -16,15 +16,15 @@ export const brief: FamilyBrief = {
   plan: 'heavy',
   motion: 'breathes slowly and heavily, head low; slams down with its hooked claws',
   typeLogic:
-    'Astra: the Loom forced star crystals through its back, woven into a pale gold lattice with a star spark. Dark: deep indigo shaggy fur, a hunched mournful bulk that lives in the dark under the pyramid.',
+    'Astra: the Loom forced star crystals through its back, strung with glowing gold threads and a star spark. Dark: deep indigo shaggy fur, a hunched mournful bulk that lives in the dark under the pyramid.',
   palette: { base: '#3E3A70', second: '#A49CCB', accent: '#F4DC8C', extra: '#8F6BE8' },
   typeCueSlot: 'accent',
   shapeCues: {
     astra:
-      'pale star-gold crystal shards along a woven lattice on the back, one carrying a four-point star spark',
+      'large faceted star-gold and violet crystals erupting along the spine, crossed by glowing threads, the tallest carrying a four-point star spark',
     dark: 'a huge hunched indigo bulk with shaggy hanging fur, drooping sad eyes and a low head',
   },
-  hook: 'a woven lattice of star-gold crystal threads across the hunched back, crystal shards standing where they cross',
+  hook: 'a ridge of star-gold crystals erupting through the fur of the hunched back, joined tip to tip by glowing loom threads',
   anchors: [
     'deep indigo shaggy fur with a dusty lilac long face',
     'long hooked claws curled under its knuckles',
@@ -40,14 +40,15 @@ export const brief: FamilyBrief = {
       cls: 'colossal',
       scale: 1,
       types: ['astra', 'dark'],
-      change: 'single legendary form: a hunched giant ground sloth with a crystal loom lattice on its back',
+      change:
+        'single legendary form: a hunched giant ground sloth with a ridge of crystals and loom threads on its back',
       anatomy: ['legs', 'jaws', 'claws', 'tail'],
     },
   ],
   lookAlikeWatch: [
     'Archetypes avoided: a sleeping round-bellied giant, a crystal-backed armoured dinosaur, a gorilla-like dark ape, a lazy sloth hanging from a branch.',
     'It stands on all fours, knuckle-walking on curled claws; no armour plates, the crystals grow from fur along thread lines.',
-    'Nearest roster forms: Ledgehorn and Tierback (stepped back ridge): Mournloom has no steps and no horns, and its back carries a crossing lattice, not a ridge.',
+    'Nearest roster forms: Ledgehorn and Tierback (stepped back ridge): Mournloom has no steps and no horns, and its back carries faceted crystals with glowing threads, not stone steps.',
   ],
   nameNotes: 'Mourn (its sorrow) + loom (the engine it guards). 9 letters.',
   alternates: ['Mournwarp', 'Mosswarden', 'Murkweft'],

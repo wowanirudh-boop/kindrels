@@ -2,7 +2,7 @@ import { familyId, formId } from '../../../src/contracts/ids';
 import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
-  familyId: familyId('mirepad'),
+  familyId: familyId('muckpad'),
   version: 1,
   concept:
     'A slow river manatee of the flooded forest that lets a giant rimmed water lily grow on its back; the old ones carry a whole floating lily garden with a white-to-pink flower.',
@@ -36,8 +36,8 @@ export const brief: FamilyBrief = {
   eyes: 'small, gentle, low-set eyes with slightly heavy lids, as a manatee',
   stages: [
     {
-      formId: formId('mirepad'),
-      name: 'Mirepad',
+      formId: formId('muckpad'),
+      name: 'Muckpad',
       stage: 1,
       cls: 'm',
       scale: 1,
@@ -46,10 +46,10 @@ export const brief: FamilyBrief = {
       anatomy: ['fins', 'jaws', 'tail'],
     },
     {
-      formId: formId('mirebloom'),
-      name: 'Mirebloom',
+      formId: formId('muckbloom'),
+      name: 'Muckbloom',
       stage: 2,
-      from: formId('mirepad'),
+      from: formId('muckpad'),
       cls: 'xl',
       scale: 1,
       types: ['water', 'grass'],
@@ -58,10 +58,11 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Roster: pilot Narwee and Spirewhal (round blue whales with a tusk): Mirepad is low and grey-blue with a blunt snout, a paddle tail and a plant on its back, no tusk.',
+    'Roster: pilot Narwee and Spirewhal (round blue whales with a tusk): Muckpad is low and grey-blue with a blunt snout, a paddle tail and a plant on its back, no tusk.',
     'Archetypes avoided: a turtle or tortoise with a pond or tree on its shell; a blue seal with a ruff; a lily pad with a face (the manatee body, flippers and tail carry the anatomy).',
   ],
-  nameNotes: 'Mire (river mud) + pad (lily pad); mire + bloom.',
+  nameNotes:
+    'Muck (river mud) + pad (lily pad); muck + bloom. Renamed from Mirepad: its first syllable clashed with Micaflit in the canopy catalog.',
   alternates: ['Mirelily', 'Padsea', 'Meadowcalf'],
-  lore: 'Boat children in the walkway towns lay their wishes on a Mirebloom’s pads; if the flower turns pink by morning the wish is kept.',
+  lore: 'Boat children in the walkway towns lay their wishes on a Muckbloom’s pads; if the flower turns pink by morning the wish is kept.',
 };
