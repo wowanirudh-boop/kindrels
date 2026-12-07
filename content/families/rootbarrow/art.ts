@@ -1,0 +1,134 @@
+import type { FormArtModule } from '../../../src/contracts/art';
+import {
+  ci,
+  el,
+  form,
+  limb,
+  ln,
+  lw,
+  motion,
+  muzzle,
+  pa,
+  pc,
+  provenance,
+  px,
+  sub,
+  tube,
+  tuft,
+} from '../../art/plans/kit';
+
+const family = 'rootbarrow';
+/** Moss-green shag, a soil-brown barrow and snout, bright meadow grass, cream roots and claws. */
+const palette = { base: '#6F8F4E', second: '#8A6644', accent: '#C9DE6E', extra: '#E6D2A6' };
+const fur = { surface: 'fur' } as const;
+type XY = [number, number];
+
+/** A short pillar leg: haunch, shin, a broad paw with toe seams and curved cream claws. */
+const leg = (hip: XY, knee: XY, ankle: XY, t: number) =>
+  limb({ hip, knee, ankle, thigh: t, shin: t * 0.66, fill: 'base', foot: 'paw', toes: 3, claws: 'extra', footLen: t * 1.9 });
+
+/** A dangling root: a pale tapering strand with a kink. */
+const root = (x: number, y: number, len: number, sway: number) =>
+  sub(
+    pa(
+      'extra',
+      tube([
+        [x, y, 7.5],
+        [x + sway * 0.3, y + len * 0.5, 6.6],
+        [x + sway, y + len, 6.2],
+      ]),
+    ),
+    0.45,
+  );
+
+/** A root with a side rootlet. */
+const roots = (x: number, y: number, len: number, sway: number) => [
+  root(x, y, len, sway),
+  root(x + sway * 0.2, y + len * 0.45, len * 0.4, -sway * 1.6),
+];
+
+const rootbarrow = form({
+  id: 'rootbarrow',
+  family,
+  plan: 'heavy',
+  batch: 'P12',
+  cls: 'l',
+  palette,
+  surface: 'fur',
+  pieces: [
+    pc('legsF', 'legFF', 1, ...leg([36, -70], [44, -42], [40, -14], 24), ...leg([-84, -70], [-92, -42], [-86, -14], 26)),
+    px(
+      'body',
+      'body',
+      2,
+      fur,
+      pa(
+        'base',
+        'M-118 -82C-120 -124 -84 -150 -30 -152C22 -154 62 -140 84 -112L86 -60C60 -34 0 -28 -60 -32C-96 -36 -116 -54 -118 -82Z',
+      ),
+      sub(tuft('base', [-70, -34], [-72, -12], 4, 46), 0.45),
+      sub(tuft('base', [-10, -32], [-8, -10], 4, 44), 0.45),
+      lw('M-96 -96Q-86 -88 -76 -96', 0.6),
+      lw('M-40 -62Q-30 -54 -20 -62', 0.6),
+      lw('M16 -70Q26 -62 36 -70', 0.6),
+    ),
+    px(
+      'barrow',
+      'body',
+      3,
+      { surface: 'stone', role: 'hook' },
+      pa(
+        'second',
+        'M-102 -126C-100 -160 -90 -180 -66 -184L14 -188C36 -186 48 -168 56 -134Q36 -124 16 -136Q-4 -128 -24 -140Q-48 -130 -68 -138Q-86 -126 -102 -126Z',
+      ),
+      lw('M-86 -166L-40 -168', 0.7),
+      lw('M-24 -170L30 -168', 0.7),
+      sub(ci('extra', -60, -152, 7), 0.4),
+      sub(ci('extra', 22, -154, 6.5), 0.4),
+      sub(tuft('accent', [-74, -182], [-82, -212], 4, 32), 0.45),
+      sub(tuft('accent', [-22, -186], [-20, -222], 5, 42), 0.45),
+      sub(tuft('accent', [28, -184], [38, -208], 3, 24), 0.45),
+      ...roots(-96, -128, 64, -12),
+      ...roots(-46, -136, 52, 12),
+      root(-14, -138, 36, -8),
+      root(44, -136, 44, 10),
+    ),
+    pc('legs', 'legFN', 4, ...leg([54, -76], [64, -44], [60, -14], 27), ...leg([-62, -74], [-72, -42], [-62, -14], 30)),
+    px(
+      'head',
+      'head',
+      5,
+      fur,
+      el('base', 84, -86, 44, 38, 4),
+      sub(tuft('base', [62, -118], [54, -138], 3, 26), 0.45),
+      sub(el('base', 70, -120, 12, 16, -24), 0.5),
+      ...muzzle('base', 122, -66, 40, 30, { rot: -4 }),
+      sub(el('second', 146, -88, 11, 8, -10), 0.45),
+      sub(pa('extra', 'M136 -50L142 -70L150 -52Z'), 0.4),
+      ln('M98 -46Q116 -38 134 -44'),
+    ),
+  ],
+  eyes: {
+    style: 'sleepy',
+    at: [
+      [92, -108],
+      [112, -110],
+    ],
+    size: 25,
+    iris: 'second',
+    lidFill: 'base',
+  },
+  head: [90, -94],
+  mouth: [150, -60],
+  center: [-16, -96],
+  motion: motion('breathe', 'slam', 0.3, 0.025),
+  anatomy: ['legs', 'jaws', 'claws', 'roots'],
+  hook: 'a flat-topped earth barrow for a hump, sprouting meadow grass and dangling roots down the flanks',
+  k: 0.85,
+  dx: -18,
+});
+
+export default {
+  provenance: provenance('content/families/rootbarrow/brief.ts', 'P12', 1),
+  arts: [rootbarrow],
+} satisfies FormArtModule;
