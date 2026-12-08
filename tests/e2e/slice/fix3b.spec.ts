@@ -193,8 +193,10 @@ test('Menu, Party, Esc, Esc: the world walks again', async ({ page }, info) => {
   await page.keyboard.press('Escape');
   await expect(page.locator('.kr-dialog__title')).toHaveText('Menu');
   await page.keyboard.press('Enter');
-  await expect(page.locator('.kr-dialog__title')).toHaveText('Party');
+  // Party opens the Team screen (UX-W1); Esc goes back to the menu.
+  await expect(page.getByRole('region', { name: 'Team' })).toBeVisible();
   await page.keyboard.press('Escape');
+  await expect(page.getByRole('region', { name: 'Team' })).toHaveCount(0);
   await expect(page.locator('.kr-dialog__title')).toHaveText('Menu');
   await page.keyboard.press('Escape');
   await expect(page.locator('.kr-dialog__title')).toHaveCount(0);
