@@ -17,7 +17,8 @@
  *   C capture [method, region, day, realTime, level, form (0 = current), trainer, area, habitat, orb, class],
  *   H history [battles (by BATTLE_KINDS, 0 = absent, else [fought, won, lost]), kosDealt, kosTaken,
  *     regions, championships [region, day, ...], evolutions [from, to, level, region, day][],
- *     formsMet, combosCreated [combo ref, day][], notable [kind, day, region, text, pinned?][]].
+ *     formsMet, combosCreated [combo ref, day][], notable [kind, day, region, text, pinned?][],
+ *     movesMastered [move, day][]? (left out when absent)].
  */
 import { BATTLE_KINDS } from '../../../contracts/battle';
 import type { ExpertisePoints } from '../../../contracts/expertise';
@@ -208,6 +209,7 @@ function encodeHistory(h: History, combos: readonly { id: string }[]): unknown[]
       const t: NotableTuple = [kind < 0 ? n.kind : kind, n.gameDay, regionIndex(n.regionId), n.text];
       return n.pinned === undefined ? t : [...t, n.pinned ? 1 : 0];
     }),
+    ...(h.movesMastered ? [h.movesMastered.map((m) => [m.moveId, m.gameDay])] : []),
   ];
 }
 
@@ -344,6 +346,14 @@ function decodeHistory(t: unknown[], comboIds: readonly string[]): History {
       if (e.length > 4) n.pinned = e[4] === 1;
       return n;
     }),
+    ...(t.length > 9
+      ? {
+          movesMastered: arr(t[9], 'moves mastered').map((x) => {
+            const e = arr(x, 'move mastered');
+            return { moveId: str(e[0], 'move') as MoveId, gameDay: num(e[1], 'day') };
+          }),
+        }
+      : {}),
   };
 }
 

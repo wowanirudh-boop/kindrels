@@ -507,7 +507,7 @@ export class ShellModel {
     const party = preset.uids
       .map((u) => all.find((k) => k.uid === u))
       .filter((k): k is Kindrel => !!k)
-      .slice(0, PARTY_SIZE);
+      .slice(0, this.partySize);
     if (!party.length) return refuse('incompatible', 'None of that preset’s Kindrels are here.');
     const storage = all.filter((k) => !party.includes(k));
     this.update((s) => ({ ...s, party, storage }));

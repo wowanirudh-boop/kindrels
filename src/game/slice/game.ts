@@ -98,6 +98,8 @@ import {
   regionStarters,
 } from '../campaign/regions';
 import { CHAMPIONSHIP_SLICE } from '../competition/championshipSlice';
+import { PRESETS_SLICE } from '../competition/presetsSlice';
+import { careerTrainerDef, recordRivalBattle, withRivalCareer } from '../competition/rivalCareer';
 import { RIVALS_SLICE } from '../competition/rivalsSlice';
 import { createEconomyService, type EconomyService } from '../economy';
 import { WALLET_SLICE } from '../economy/walletSlice';
@@ -201,6 +203,8 @@ export const SLICE_SLICES = [
   CHAMPIONSHIP_SLICE,
   // Track I7's rivals (T19's slice; additive, old saves load with no rivals).
   RIVALS_SLICE,
+  // Track CHAMP: the expedition and championship team presets (§3 v0.49; additive).
+  PRESETS_SLICE,
   // Track NEWGAME: the trainer slice with the player's name, difficulty and play time (additive:
   // an old save loads with the default profile and is offered a name once).
   PLAYER_SLICE,
@@ -584,10 +588,11 @@ export class SliceGame {
     side: SideSetup;
     agent: () => BattleAgent;
   } {
-    const def = this.trainer(id);
+    // A persistent rival fields its career roster and expertise (track CHAMP).
+    const def = careerTrainerDef(this, this.trainer(id));
     const regionId = def.regionId === 'global' ? undefined : def.regionId;
     const band = regionId ? this.world.get().regions[regionId]?.band : undefined;
-    const team = buildNpcTeam(
+    const built = buildNpcTeam(
       def,
       {
         k: this.k(),
@@ -597,6 +602,7 @@ export class SliceGame {
       },
       { db: this.db, ...keepTypeOf(id) },
     );
+    const team = withRivalCareer(this, def, built);
     const side: SideSetup = {
       trainerId: id,
       roster: team.kindrels.map((k) => toBattleKindrel(k, this.db)),
@@ -772,6 +778,8 @@ export class SliceGame {
       trainerId !== undefined && this.isTrainerDefeated(trainerId),
     );
     if (request.kind !== 'wild' && trainerId !== undefined) {
+      // A rival keeps what the battle taught it (track CHAMP; §6 v0.20).
+      recordRivalBattle(this, this.trainer(trainerId), result);
       this.lastSettlement = null;
       this.settled.settle(trainerOutcome(this.trainer(trainerId), out.end === 'won', request.kind));
       const s = this.lastSettlement as Settlement | null;

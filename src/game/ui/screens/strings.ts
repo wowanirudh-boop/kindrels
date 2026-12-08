@@ -230,6 +230,7 @@ export const SCREENS_EN = {
   'record.evolutions': 'Evolutions',
   'record.evoLine': '{from} → {to} at Lv {level}',
   'record.combos': 'Combos created',
+  'record.mastered': 'Moves mastered',
   'record.notable': 'Notable moments',
   'record.none': 'None yet',
 
