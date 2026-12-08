@@ -18,7 +18,7 @@ import {
   trainerId,
 } from '../../../../src/contracts/ids';
 import type { TrainerDef } from '../../../../src/contracts/trainer';
-import { CLASS, trainer } from './common';
+import { CLASS, plan, trainer } from './common';
 
 export const IRON_CAPITAL_COUNCIL_TRAINERS: readonly TrainerDef[] = [
   trainer({
@@ -123,11 +123,21 @@ export const IRON_CAPITAL_CHAMPION: TrainerDef = trainer({
   rel: [930, 930],
   s: 1000,
   cls: CLASS.combat,
-  ai: 'adaptive',
-  team: ['sunpray', 'silkchime', 'sablepinch', 'sheenink', 'sloethorn', 'sparkflue'],
+  ai: 'comboSpecialist',
+  // Plan (LEADERS-iron-capital): combo-driven. Every member carries a recipe (a set-up or
+  // status move with its strike) and a strong pair for a custom combo; Focus and Coordinate are
+  // her class's enhanced Calls.
+  team: [
+    plan('sunpray', ['iron-stance', 'inner-force', 'mountain-breaker', 'radiant-rush'], 'weighted-band'),
+    plan('silkchime', ['calm-focus', 'thought-lance', 'mind-tempest', 'umbral-wave'], 'focus-prism'),
+    plan('sablepinch', ['goad', 'gloom-pulse', 'eclipse-rend', 'forge-hammer'], 'bark-vest'),
+    plan('sheenink', ['dim-thoughts', 'mind-prod', 'deluge-beam', 'pulsar-burst'], 'calm-pendant'),
+    plan('sloethorn', ['drowsy-pollen', 'bramble-swipe', 'elder-gaze', 'skyrend-dive'], 'sight-lens'),
+    plan('sparkflue', ['searing-brand', 'flare-lash', 'kiln-crash', 'cheap-shot'], 'thrift-knot'),
+  ],
   // Integrator ruling P6 (provisional, T25c): the normal 30‰ spread, no top-of-band stacking.
   ladder: 30,
-  archetype: 'balanced',
+  archetype: 'combo-driven',
   intro: 'The records say you have never lost here. Records are only paper. Show me.',
   defeat: 'The title stays with me a while longer, by the rules. The win is yours for good.',
 });

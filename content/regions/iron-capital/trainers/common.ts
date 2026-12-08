@@ -15,6 +15,8 @@ import {
   type FactionId,
   type FamilyId,
   type FormId,
+  type ItemId,
+  type MoveId,
   type RegionId,
   type TrainerId,
   trainerId,
@@ -58,19 +60,33 @@ export type AiProfile =
 /**
  * A team member: a family id, or `family>form` to pin a branch form. A pinned form must be the
  * stage the story position gives (the region test checks it), so a pin only chooses a branch.
+ * The object form also authors the member's plan (track LEADERS-iron-capital): its moves (from
+ * kit tier 2; each must be one the form learns by its level, as the region test checks) and its
+ * held item (from kit tier 3).
  */
-export type MemberSpec = string | { m: string; offset?: number };
+export type MemberSpec = string | { m: string; offset?: number; moves?: readonly string[]; item?: string };
 
 function member(spec: MemberSpec, offset?: number): TeamMemberTemplate {
   const raw = typeof spec === 'string' ? spec : spec.m;
   const [fam, form] = raw.split('>');
   const off = typeof spec === 'string' ? offset : (spec.offset ?? offset);
+  const moves = typeof spec === 'string' ? undefined : spec.moves;
+  const item = typeof spec === 'string' ? undefined : spec.item;
   return {
     familyId: fam as FamilyId,
     ...(form ? { formOverride: form as FormId } : {}),
+    ...(moves && moves.length > 0 ? { moves: moves.map((x) => x as MoveId) } : {}),
+    ...(item ? { heldItem: item as ItemId } : {}),
     ...(off ? { offset: off } : {}),
   };
 }
+
+/** Shorthand for an authored member: family (or `family>form`), its four moves and an item. */
+export const plan = (m: string, moves: readonly string[], item?: string): MemberSpec => ({
+  m,
+  moves,
+  ...(item ? { item } : {}),
+});
 
 /**
  * Offsets that flatten a long team: the engine places member i at 30‰·i below the first

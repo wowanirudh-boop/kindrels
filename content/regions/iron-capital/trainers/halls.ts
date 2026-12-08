@@ -19,7 +19,7 @@ import type { RelLevel } from '../../../../src/contracts/bands';
 import type { BattleFormat } from '../../../../src/contracts/battle';
 import { type AreaId, crestId, hallId, type TrainerId, type TypeId } from '../../../../src/contracts/ids';
 import type { HallDef, TrainerDef } from '../../../../src/contracts/trainer';
-import { CLASS, REGION, spot, type TrainerSpot, trainer } from './common';
+import { CLASS, plan, REGION, spot, type TrainerSpot, trainer } from './common';
 
 /** What a hall adds beyond `HallDef` (the engines have no field for these yet). */
 export interface HallExtra {
@@ -77,8 +77,18 @@ const SPECS: HallSpec[] = [];
       s,
       cls: CLASS.warden,
       ai: 'defensive',
-      team: ['scrapmutt', 'rivglim', 'sablepinch', 'lodestride', 'turrivet'],
+      // Plan (LEADERS-iron-capital): entry hazards. The lead seeds Jagged Ground; the metal walls
+      // raise Defence, raise Barrier and heal, so every switch and every replacement bleeds.
+      // Their special sides are soft.
+      team: [
+        plan('ridgetusk', ['jagged-ground', 'quicksand-trap', 'fault-line', 'steady-breath'], 'sight-lens'),
+        plan('scrapmutt', ['bulwark-plating', 'plate-up', 'steady-breath', 'fault-line'], 'bark-vest'),
+        plan('sablepinch', ['goad', 'crushing-hug', 'magnetic-lance', 'plate-up'], 'thrift-knot'),
+        plan('turrivet', ['plate-up', 'steady-breath', 'crushing-hug', 'permafrost-maul'], 'breath-bead'),
+        plan('lodestride', ['plate-up', 'steady-breath', 'pulsar-burst', 'crystal-ray'], 'focus-prism'),
+      ],
       ladder: true,
+      archetype: 'entry hazards',
       intro: 'Every piece that leaves this forge gets struck first. Step up to the anvil.',
       defeat: 'No cracks. You hold your shape under the hammer. Take the crest.',
       after: 'Canal Ward is south of here. Ilian Voss runs electric types. Bring terra moves.',
@@ -93,7 +103,11 @@ const SPECS: HallSpec[] = [];
         s,
         cls: CLASS.artificer,
         ai: 'defensive',
-        team: ['scrapmutt', 'rivglim'],
+        // Shows the first piece: caltrops, then a wall to make the player switch.
+        team: [
+          plan('ridgetusk', ['jagged-ground', 'fault-line', 'steady-breath', 'breaker-slam']),
+          plan('rivglim', ['plate-up', 'steady-breath', 'magnetic-lance', 'dawn-ray']),
+        ],
         intro: 'I sweep the floor and fight the visitors. Today, mostly the second.',
         defeat: 'Back to the broom, then.',
         after: 'The mistress made me sweep for a year first. It helped.',
@@ -107,7 +121,11 @@ const SPECS: HallSpec[] = [];
         s,
         cls: CLASS.warden,
         ai: 'attrition',
-        team: ['tongpinch', 'sablepinch'],
+        // Walls: Barrier and Plate Up; hit the soft special side.
+        team: [
+          plan('scrapmutt', ['bulwark-plating', 'plate-up', 'steady-breath', 'fault-line']),
+          plan('sablepinch', ['plate-up', 'goad', 'crushing-hug', 'magnetic-lance']),
+        ],
         intro: 'Heat, strike, quench. Let us see which step you skip.',
         defeat: 'Clean work. The mistress will like that.',
         after: 'Metal laughs at grass and ice. Fire makes it sweat.',
@@ -120,8 +138,9 @@ const SPECS: HallSpec[] = [];
         rel: j,
         s,
         cls: CLASS.combat,
-        ai: 'aggressor',
-        team: ['turrivet'],
+        ai: 'defensive',
+        // A single wall that traps (Crushing Hug binds) while the caltrops tick.
+        team: [plan('turrivet', ['crushing-hug', 'plate-up', 'steady-breath', 'permafrost-maul'])],
         intro: 'One rivet, one blow. I only brought one.',
         defeat: 'It held longer than I thought.',
         after: 'A good rivet holds. A good team holds longer.',
@@ -160,8 +179,17 @@ const SPECS: HallSpec[] = [];
       s,
       cls: CLASS.tactician,
       ai: 'opportunist',
-      team: ['tinsbill', 'ohmbarb', 'tanglewisp', 'thrumbit', 'conduray'],
+      // Plan: speed control. Following Wind from the lead, paralysis, Quicksand Trap and priority
+      // Jolt Dash, so his side always acts first.
+      team: [
+        plan('tizzfly', ['favouring-wind', 'hold-fast', 'static-nip', 'gale-slice'], 'breath-bead'),
+        plan('ohmbarb', ['numbing-pulse', 'coil-lash', 'jolt-dash', 'hold-fast'], 'bark-vest'),
+        plan('tanglewisp', ['numbing-pulse', 'jolt-dash', 'phantom-surge', 'umbral-wave'], 'calm-pendant'),
+        plan('thrumbit', ['swarm-signal', 'jolt-dash', 'surge-ram', 'husk-breaker'], 'weighted-band'),
+        plan('conduray', ['quicksand-trap', 'arc-lance', 'jolt-dash', 'bedrock-pulse'], 'focus-prism'),
+      ],
       ladder: true,
+      archetype: 'speed control',
       intro: 'Half the city’s lamps run through this hall. Tonight they run on whoever wins.',
       defeat: 'You found the gaps in the current. Keep the lights on for someone else.',
       after: 'Quarrytown is next, far east past Grainhold. Get Dune Treads at the co-op.',
@@ -176,7 +204,11 @@ const SPECS: HallSpec[] = [];
         s,
         cls: CLASS.combat,
         ai: 'aggressor',
-        team: ['thrumbit', 'ohmbarb'],
+        // Paralysis first, then the Stun Coil recipe.
+        team: [
+          plan('thrumbit', ['numbing-pulse', 'jolt-dash', 'arc-lance', 'husk-breaker']),
+          plan('ohmbarb', ['numbing-pulse', 'coil-lash', 'jolt-dash', 'arc-lance']),
+        ],
         intro: 'I climb poles for a living. This is the restful part of my day.',
         defeat: 'Fuse blown. My fault.',
         after: 'Terra types shrug off a shock. Remember that.',
@@ -190,7 +222,11 @@ const SPECS: HallSpec[] = [];
         s,
         cls: CLASS.naturalist,
         ai: 'opportunist',
-        team: ['tinsbill', 'tizzfly'],
+        // Following Wind: four turns of double Speed.
+        team: [
+          plan('tizzfly', ['favouring-wind', 'gale-slice', 'static-nip', 'hold-fast']),
+          plan('tinsbill', ['numbing-pulse', 'arc-lance', 'dawn-ray', 'quick-step']),
+        ],
         intro: 'Every lamp on the towpath is mine. Mind the glare.',
         defeat: 'You walked straight through the light.',
         after: 'I light the ward lamps at dusk. Come and watch some time.',
@@ -204,7 +240,11 @@ const SPECS: HallSpec[] = [];
         s,
         cls: CLASS.tactician,
         ai: 'counterSpecialist',
-        team: ['shockbarb', 'tanglewisp'],
+        // Priority: Jolt Dash and Quick Step finish what is left.
+        team: [
+          plan('shockbarb', ['jolt-dash', 'quick-step', 'coil-lash', 'sweep-kick']),
+          plan('tanglewisp', ['jolt-dash', 'numbing-pulse', 'phantom-surge', 'umbral-wave']),
+        ],
         intro: 'I log every surge. You will be a short entry.',
         defeat: 'A longer entry than planned.',
         after: 'Entry noted: one challenger, one win. Yours.',
@@ -243,8 +283,18 @@ const SPECS: HallSpec[] = [];
       s,
       cls: CLASS.artificer,
       ai: 'attrition',
-      team: ['nettlepuff', 'zestink', 'tenebrit', 'sumpcrawl', 'spurbrawl', 'tarnewtle'],
+      // Plan: stall and status. Venom, Hold Fast, heals and Goad: the player's stamina and HP
+      // run out while she heals.
+      team: [
+        plan('nettlepuff', ['hold-fast', 'steady-breath', 'blight-pulse', 'buffeting-wind'], 'calm-pendant'),
+        plan('zestink', ['venom-dose', 'hold-fast', 'purge-draught', 'blight-pulse'], 'bark-vest'),
+        plan('tenebrit', ['goad', 'venom-dose', 'foul-mist', 'corroding-claw'], 'thrift-knot'),
+        plan('sumpcrawl', ['venom-dose', 'steady-breath', 'goad', 'corroding-claw'], 'breath-bead'),
+        plan('spurbrawl', ['venom-dose', 'purge-draught', 'iron-stance', 'rot-crush'], 'weighted-band'),
+        plan('tarnewtle', ['venom-dose', 'drowsy-pollen', 'second-wind', 'rot-crush'], 'sight-lens'),
+      ],
       ladder: true,
+      archetype: 'stall and status',
       intro: 'I tell everyone the same thing: it will be slow. Nobody listens. Sit down.',
       defeat: 'You were patient too. That is rarer than courage.',
       after: 'Grainhold is next, back west. Hannes Pflug fights like he ploughs.',
@@ -259,7 +309,11 @@ const SPECS: HallSpec[] = [];
         s,
         cls: CLASS.artificer,
         ai: 'disruptor',
-        team: ['sumpcrawl', 'zestink'],
+        // Venom Dose: damage that grows every turn.
+        team: [
+          plan('sumpcrawl', ['venom-dose', 'corroding-claw', 'steady-breath', 'foul-mist']),
+          plan('zestink', ['venom-dose', 'blight-pulse', 'hold-fast', 'purge-draught']),
+        ],
         intro: 'Gloves on. Not for me. For you.',
         defeat: 'I will write that one down.',
         after: 'Remedy Tonics clear poison. Carry a few.',
@@ -273,7 +327,11 @@ const SPECS: HallSpec[] = [];
         s,
         cls: CLASS.warden,
         ai: 'attrition',
-        team: ['tenebrit', 'nettlepuff'],
+        // Hold Fast and heal: do not attack into a guard twice.
+        team: [
+          plan('nettlepuff', ['hold-fast', 'steady-breath', 'blight-pulse', 'buffeting-wind']),
+          plan('tenebrit', ['venom-dose', 'cheap-shot', 'corroding-claw', 'foul-mist']),
+        ],
         intro: 'Breathe shallow in here. Fight however you like.',
         defeat: 'Fair. Slow, but fair.',
         after: 'Poison does nothing to metal types. Use that.',
@@ -287,7 +345,11 @@ const SPECS: HallSpec[] = [];
         s,
         cls: CLASS.naturalist,
         ai: 'strategist',
-        team: ['tarnewtle', 'spurbrawl'],
+        // Goad: no set-up while she stalls.
+        team: [
+          plan('tarnewtle', ['goad', 'venom-dose', 'ambush-maul', 'second-wind']),
+          plan('spurbrawl', ['venom-dose', 'purge-draught', 'blight-pulse', 'iron-stance']),
+        ],
         intro: 'I grade ore by its weight. Let me grade you.',
         defeat: 'High grade. Annoyingly high.',
         after: 'Assay done. You are high grade.',
@@ -325,9 +387,27 @@ const SPECS: HallSpec[] = [];
       rel,
       s,
       cls: CLASS.beastmaster,
-      ai: 'aggressor',
-      team: ['tongpinch', 'sunpray', 'twigjab', 'impkin>impugil', 'ridgetusk', 'sedgejab'],
+      ai: 'adaptive',
+      // Plan: set-up sweeper. The leads slow and weaken the player; the closers brace with Iron
+      // Stance and Battle Cry and heal with Second Wind, and one boosted sweeper cleans up.
+      team: [
+        plan('ridgetusk', ['quicksand-trap', 'sweep-kick', 'fault-line', 'steady-breath'], 'bark-vest'),
+        plan(
+          'sedgejab',
+          ['drowsy-pollen', 'sweep-kick', 'mountain-breaker', 'steady-breath'],
+          'calm-pendant',
+        ),
+        plan('sunpray', ['iron-stance', 'radiant-mend', 'mountain-breaker', 'radiant-rush'], 'thrift-knot'),
+        plan(
+          'impkin>impugil',
+          ['iron-stance', 'radiant-mend', 'mountain-breaker', 'blaze-rush'],
+          'sight-lens',
+        ),
+        plan('twigjab', ['swarm-signal', 'iron-stance', 'mountain-breaker', 'bolide-crash'], 'breath-bead'),
+        plan('tongpinch', ['iron-stance', 'second-wind', 'mountain-breaker', 'blaze-rush'], 'weighted-band'),
+      ],
       ladder: true,
+      archetype: 'set-up sweeper',
       intro: 'Harvest does not wait for anyone to feel ready. Neither do I.',
       defeat: 'Good honest work. The co-op stands behind you.',
       after: 'The Old Quarter is next, east of Foundry Ward. Sabin Graue keeps the dark hall.',
@@ -342,7 +422,11 @@ const SPECS: HallSpec[] = [];
         s,
         cls: CLASS.combat,
         ai: 'aggressor',
-        team: ['sedgejab', 'tongpinch'],
+        // Battle Cry, then swing.
+        team: [
+          plan('sedgejab', ['battle-cry', 'mountain-breaker', 'sweep-kick', 'steady-breath']),
+          plan('tongpinch', ['battle-cry', 'mountain-breaker', 'blaze-rush', 'steady-breath']),
+        ],
         intro: 'Up at four, fighting by five. You are late.',
         defeat: 'Back to the barn.',
         after: 'Air moves knock fighters flat. I learned that today.',
@@ -356,7 +440,11 @@ const SPECS: HallSpec[] = [];
         s,
         cls: CLASS.beastmaster,
         ai: 'adaptive',
-        team: ['lunspur', 'sunpray'],
+        // Iron Stance stacks Attack and Defence.
+        team: [
+          plan('lunspur', ['iron-stance', 'second-wind', 'talon-dive', 'deluge-beam']),
+          plan('sunpray', ['iron-stance', 'radiant-mend', 'mountain-breaker', 'dawn-ray']),
+        ],
         intro: 'My Kindrels carry milk churns. They can carry a fight.',
         defeat: 'They will want extra feed after that.',
         after: 'Fresh milk at the co-op. Best after a battle.',
@@ -370,7 +458,11 @@ const SPECS: HallSpec[] = [];
         s,
         cls: CLASS.warden,
         ai: 'attrition',
-        team: ['twigjab', 'shockbarb'],
+        // Swarm Signal: +2 Speed, then outrun the player.
+        team: [
+          plan('twigjab', ['swarm-signal', 'iron-stance', 'mountain-breaker', 'bolide-crash']),
+          plan('shockbarb', ['iron-stance', 'mountain-breaker', 'coil-lash', 'jolt-dash']),
+        ],
         intro: 'Long rows, long days, long fights.',
         defeat: 'Shorter than I hoped.',
         after: 'Psychic moves rattle us. Do not tell Pflug I said so.',
@@ -408,15 +500,22 @@ const SPECS: HallSpec[] = [];
       rel,
       s,
       cls: CLASS.tactician,
-      ai: 'strategist',
+      ai: 'counterSpecialist',
+      // Plan: pivoting. He switches (Withdraw is a Tactician's enhanced Call) to whichever of his
+      // team resists the move he expects, and each member carries coverage for the switch-in.
       team: [
-        'cowlwhip',
-        'tenebrit',
-        'twillow>taupillow',
-        'tanglewisp>tanglemurk',
-        'impkin>impshade',
-        'slinkpaw',
+        plan('cowlwhip', ['goad', 'cheap-shot', 'riptide-rush', 'eclipse-rend'], 'thrift-knot'),
+        plan('tenebrit', ['foul-mist', 'cheap-shot', 'corroding-claw', 'eclipse-rend'], 'calm-pendant'),
+        plan(
+          'twillow>taupillow',
+          ['cheap-shot', 'tremor-stomp', 'ambush-maul', 'permafrost-maul'],
+          'sight-lens',
+        ),
+        plan('tanglewisp>tanglemurk', ['sneer', 'umbral-wave', 'arc-lance', 'inner-force'], 'focus-prism'),
+        plan('impkin>impshade', ['cheap-shot', 'grapple-throw', 'eclipse-rend', 'frost-lance'], 'bark-vest'),
+        plan('slinkpaw', ['cheap-shot', 'ambush-maul', 'bolide-crash', 'iron-stance'], 'weighted-band'),
       ],
+      archetype: 'pivoting',
       ladder: 40, // T25c: six Kindrels and a steeper climb (was 7 and 10‰), so the doubles hall can be 6
       intro: 'I have watched you since the gate. You have not watched me. Shall we begin?',
       defeat: 'You learned to look back. Keep doing it; this city is full of watchers.',
@@ -432,7 +531,11 @@ const SPECS: HallSpec[] = [];
         s,
         cls: CLASS.tactician,
         ai: 'opportunist',
-        team: ['slinkpaw', 'cowlwhip'],
+        // Two dark Kindrels with different coverage: watch which one comes in.
+        team: [
+          plan('slinkpaw', ['cheap-shot', 'ambush-maul', 'bolide-crash', 'sneer']),
+          plan('cowlwhip', ['cheap-shot', 'riptide-rush', 'eclipse-rend', 'goad']),
+        ],
         intro: 'I carry letters nobody reads twice. You first.',
         defeat: 'Delivered. To the wrong door.',
         after: 'Fighting moves beat dark types. So does a steady head.',
@@ -445,8 +548,12 @@ const SPECS: HallSpec[] = [];
         rel: j,
         s,
         cls: CLASS.artificer,
-        ai: 'disruptor',
-        team: ['sablepinch', 'tenebrit'],
+        ai: 'counterSpecialist',
+        // Switches to the resist: metal takes poison, poison takes fighting.
+        team: [
+          plan('sablepinch', ['cheap-shot', 'magnetic-lance', 'umbral-wave', 'goad']),
+          plan('tenebrit', ['cheap-shot', 'corroding-claw', 'eclipse-rend', 'foul-mist']),
+        ],
         intro: 'Every plan has a keyhole. Let me find yours.',
         defeat: 'You changed the lock mid-turn. Clever.',
         after: 'Every lock has a trick. Every team does too.',
@@ -460,7 +567,12 @@ const SPECS: HallSpec[] = [];
         s,
         cls: CLASS.tactician,
         ai: 'counterSpecialist',
-        team: ['tanglewisp', 'twillow'],
+        // Three-way pivot with priority finishes.
+        team: [
+          plan('tanglewisp>tanglemurk', ['sneer', 'umbral-wave', 'arc-lance', 'inner-force']),
+          plan('twillow>taupillow', ['cheap-shot', 'tremor-stomp', 'permafrost-maul', 'ambush-maul']),
+          plan('impkin>impshade', ['cheap-shot', 'grapple-throw', 'eclipse-rend', 'frost-lance']),
+        ],
         intro: 'Your moves are a code. I have broken harder.',
         defeat: 'Not this one, it seems.',
         after: 'Psychic moves do nothing to us. Bring something else.',
@@ -501,13 +613,19 @@ const SPECS: HallSpec[] = [];
       cls: CLASS.combat,
       ai: 'comboSpecialist',
       format: 'doubles',
+      // Plan: doubles synergy. One partner guards (Hold Fast) or sets Rain and Following Wind
+      // while the other strikes; spread moves and Coordinate finish the turn.
       team: [
-        'zestink>zestoxin',
-        'nimbdip>nimbstorm',
-        'tuskpup>tuskfloe',
-        'shockbarb',
-        'sheenink',
-        'shoalgill',
+        plan('zestink>zestoxin', ['hold-fast', 'miasma-wave', 'venom-dose', 'rain-chant'], 'bark-vest'),
+        plan(
+          'nimbdip>nimbstorm',
+          ['favouring-wind', 'rain-chant', 'riptide-rush', 'talon-dive'],
+          'breath-bead',
+        ),
+        plan('tuskpup>tuskfloe', ['hold-fast', 'riptide-rush', 'crag-crash', 'cold-snap'], 'calm-pendant'),
+        plan('shockbarb', ['numbing-pulse', 'coil-lash', 'jolt-dash', 'mountain-breaker'], 'weighted-band'),
+        plan('sheenink', ['rain-chant', 'deluge-beam', 'mind-spike', 'calm-focus'], 'focus-prism'),
+        plan('shoalgill', ['hold-fast', 'deluge-beam', 'locust-storm', 'tidal-mend'], 'water-charm'),
       ],
       ladder: 40, // T25c: a steeper climb (was 10‰), retuned to the halls' 55–85% band
       archetype: 'doubles pivot',
@@ -526,7 +644,12 @@ const SPECS: HallSpec[] = [];
         cls: CLASS.warden,
         ai: 'defensive',
         format: 'doubles',
-        team: ['ebbpinch', 'lunspur>lunbrute', 'tuskpup'],
+        // A guard and a striker: one holds fast while the other hits.
+        team: [
+          plan('ebbpinch', ['tide-pull', 'breaker-slam', 'steady-breath', 'quicksand-trap']),
+          plan('lunspur>lunbrute', ['mountain-breaker', 'talon-dive', 'deluge-beam', 'battle-cry']),
+          plan('tuskpup>tuskfloe', ['hold-fast', 'crag-crash', 'riptide-rush', 'frost-armour']),
+        ],
         intro: 'Two crates at once or none at all. Same with Kindrels.',
         defeat: 'Dropped one. Then the other.',
         after: 'Two at once is hard. You lift like a pro.',
@@ -541,7 +664,12 @@ const SPECS: HallSpec[] = [];
         cls: CLASS.naturalist,
         ai: 'comboSpecialist',
         format: 'doubles',
-        team: ['nimbdip', 'orbwade', 'shoalgill'],
+        // A setter and a sweeper: Rain and Following Wind, then water from both sides.
+        team: [
+          plan('nimbdip', ['rain-chant', 'favouring-wind', 'riptide-rush', 'talon-dive']),
+          plan('orbwade', ['nebula-ray', 'gravity-tug', 'star-alignment', 'deluge-beam']),
+          plan('shoalgill', ['hold-fast', 'deluge-beam', 'locust-storm', 'tidal-mend']),
+        ],
         intro: 'I bring ships in two at a time. Watch the channel.',
         defeat: 'Run aground. Fair enough.',
         after: 'Watch both sides of the field. Like steering a ship.',
@@ -556,7 +684,12 @@ const SPECS: HallSpec[] = [];
         cls: CLASS.combat,
         ai: 'aggressor',
         format: 'doubles',
-        team: ['tinsbill', 'shockbarb', 'ohmbarb>ohmgulper'],
+        // Spread and focus: both hit one target, then a spread move.
+        team: [
+          plan('tinsbill', ['numbing-pulse', 'arc-lance', 'dawn-ray', 'quick-step']),
+          plan('shockbarb', ['coil-lash', 'mountain-breaker', 'jolt-dash', 'numbing-pulse']),
+          plan('ohmbarb>ohmgulper', ['miasma-wave', 'arc-lance', 'hold-fast', 'deluge-beam']),
+        ],
         intro: 'Left lever, right lever. Both at once. Ready?',
         defeat: 'You worked the levers better.',
         after: 'Pick one target and lift together. That is doubles.',
@@ -596,16 +729,19 @@ const SPECS: HallSpec[] = [];
       s,
       cls: CLASS.warden,
       ai: 'attrition',
+      // Plan: weather (sun). Sun Call turns fire ×1.5 and water ×0.5; Kindle and burns stack on
+      // top, after four kilns that wear the team down without a heal.
       team: [
-        'scaldwade',
-        'sootflit',
-        'charlug>chartusk',
-        'ignitad>ignaugur',
-        'logcub',
-        'impkin>impcinder',
-        'sparkflue',
-        'torchkin',
+        plan('scaldwade', ['sun-call', 'searing-brand', 'furnace-breath', 'crystal-ray'], 'breath-bead'),
+        plan('sootflit', ['hollowing-gaze', 'searing-brand', 'magma-surge', 'phantom-surge'], 'calm-pendant'),
+        plan('charlug>chartusk', ['kiln-crash', 'blaze-rush', 'furrow-charge', 'ash-cloud'], 'weighted-band'),
+        plan('ignitad>ignaugur', ['calm-focus', 'searing-brand', 'magma-surge', 'mind-spike'], 'thrift-knot'),
+        plan('logcub', ['kiln-crash', 'fault-line', 'blaze-rush', 'steady-breath'], 'bark-vest'),
+        plan('impkin>impcinder', ['sun-call', 'kiln-crash', 'grapple-throw', 'searing-brand'], 'sight-lens'),
+        plan('sparkflue', ['sun-call', 'kiln-crash', 'eclipse-rend', 'rising-knee'], 'damp-moss'),
+        plan('torchkin', ['kindle', 'pyre-burst', 'dawn-ray', 'steady-breath'], 'focus-prism'),
       ],
+      archetype: 'weather: sun',
       ladder: true,
       intro: 'Four kilns, then mine. No water between. Still standing?',
       defeat: 'You kept your fire banked to the end. That is the whole craft.',
@@ -621,7 +757,11 @@ const SPECS: HallSpec[] = [];
         s,
         cls: CLASS.warden,
         ai: 'attrition',
-        team: ['charlug>chartusk', 'logcub'],
+        // The first kiln: plain fire. Note what a heal-less run costs.
+        team: [
+          plan('charlug>chartusk', ['blaze-rush', 'flare-lash', 'furrow-charge', 'ash-cloud']),
+          plan('logcub', ['blaze-rush', 'fault-line', 'steady-breath', 'bramble-swipe']),
+        ],
         intro: 'First kiln. The easy one. Do not get used to it.',
         defeat: 'On to the second. It is hotter.',
         after: 'Each kiln is hotter than the last. Rest when you can.',
@@ -635,7 +775,11 @@ const SPECS: HallSpec[] = [];
         s,
         cls: CLASS.naturalist,
         ai: 'disruptor',
-        team: ['sootflit', 'tektibun'],
+        // Smoke: burns and stamina drain.
+        team: [
+          plan('sootflit', ['searing-brand', 'hollowing-gaze', 'magma-surge', 'phantom-surge']),
+          plan('tektibun>tektiflare', ['searing-brand', 'magma-surge', 'pulsar-burst', 'kindle']),
+        ],
         intro: 'Smoke first, then flame. Hold your breath.',
         defeat: 'Burned clean. Go on.',
         after: 'Water and terra moves put out fires. Rock too.',
@@ -649,7 +793,11 @@ const SPECS: HallSpec[] = [];
         s,
         cls: CLASS.combat,
         ai: 'aggressor',
-        team: ['scaldwade', 'torchkin'],
+        // The sun comes up: Sun Call, then boosted fire.
+        team: [
+          plan('scaldwade', ['sun-call', 'furnace-breath', 'crystal-ray', 'searing-brand']),
+          plan('torchkin', ['kindle', 'magma-surge', 'dawn-ray', 'steady-breath']),
+        ],
         intro: 'More coal! Oh, you are the coal. Hello.',
         defeat: 'Fire is out. One more door.',
         after: 'You did not flinch. The master will notice.',
@@ -663,7 +811,11 @@ const SPECS: HallSpec[] = [];
         s,
         cls: CLASS.warden,
         ai: 'defensive',
-        team: ['ignitad>ignaugur', 'sparkflue'],
+        // Sun and Kindle together, as the master plays it.
+        team: [
+          plan('ignitad>ignaugur', ['calm-focus', 'searing-brand', 'magma-surge', 'mind-spike']),
+          plan('sparkflue', ['sun-call', 'blaze-rush', 'eclipse-rend', 'rising-knee']),
+        ],
         intro: 'Last kiln before the master. Most turn back here.',
         defeat: 'You did not turn back. He is waiting.',
         after: 'He is just ahead. Keep your fire banked.',
