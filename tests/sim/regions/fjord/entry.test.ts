@@ -173,7 +173,7 @@ describe('the Fjord Isles intro', () => {
     const card = FJORD_INTRO_SCRIPT[1];
     expect(card?.cmd).toBe('say');
     expect(card?.speaker).toBeUndefined();
-    expect((card?.lines as string[])[0]).toContain('FJORD ISLES');
+    expect((card?.lines as string[] | undefined)?.[0]).toContain('FJORD ISLES');
     expect(FJORD_INTRO_SCRIPT[2]).toMatchObject({ cmd: 'fade', to: 'in' });
   });
 
@@ -187,7 +187,7 @@ describe('the Fjord Isles intro', () => {
     expect(text).toMatch(/first hall/i); // the first hall and its types
     const goal = says.at(-1);
     expect(goal?.speaker).toBeUndefined();
-    expect((goal?.lines as string[]).join(' ')).toMatch(/^New goal: .*Harrowhaven/);
+    expect(((goal?.lines as string[] | undefined) ?? []).join(' ')).toMatch(/^New goal: .*Harrowhaven/);
   });
 
   it('runs once, on entering Gullwick, through the game’s story triggers', async () => {

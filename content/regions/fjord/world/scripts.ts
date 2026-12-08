@@ -141,6 +141,9 @@ export const FJORD_INTRO_SCRIPT: readonly EventCmd[] = [
   { cmd: 'setFlag', flag: FJORD_INTRO_FLAG },
 ];
 
+// Shorthand `then`, as the story scripts build an `if` (a `then:` key reads as a thenable).
+const then = FJORD_INTRO_SCRIPT;
+
 /** The intro as an enter-area trigger on the gate village (the story triggers carry it). */
 export const FJORD_INTRO_TRIGGER = {
   id: 'fjord-intro',
@@ -148,9 +151,7 @@ export const FJORD_INTRO_TRIGGER = {
   areaId: 'gullwick',
   region: 'fjord' as const,
   when: `!${FJORD_INTRO_FLAG}`,
-  script: [
-    { cmd: 'if', when: `!${FJORD_INTRO_FLAG}`, then: FJORD_INTRO_SCRIPT, else: [] },
-  ] as readonly EventCmd[],
+  script: [{ cmd: 'if', when: `!${FJORD_INTRO_FLAG}`, then, else: [] }] as readonly EventCmd[],
 };
 
 // ---- Town services and townsfolk (track ENTRY-fjord) ------------------------------------------
