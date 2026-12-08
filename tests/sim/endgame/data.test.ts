@@ -43,14 +43,15 @@ describe('legendary sites', () => {
       expect(LEGENDARY_SITES.filter((s) => s.regionId === r)).toHaveLength(LEGENDARIES_PER_REGION);
   });
 
-  it('are endgame-only, at the global band, with stubs the catalog fills', () => {
+  it('are endgame-only, at the global band, each with its legendary form and site area', () => {
     const band = bandFor(8);
     for (const s of LEGENDARY_SITES) {
       expect(s.requires.some((c) => c.kind === 'globalChampionship')).toBe(true);
       expect(s.relLevel).toBeGreaterThanOrEqual(0);
       expect(s.relLevel).toBeLessThanOrEqual(1000);
       expect(s.approachBattles).toBeGreaterThan(0);
-      expect(s.formId).toBeNull();
+      expect(s.formId).not.toBeNull();
+      expect(s.siteArea).not.toBeNull();
     }
     expect(band).toEqual({ lo: 380, hi: 460 });
   });

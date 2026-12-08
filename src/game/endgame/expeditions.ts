@@ -1,24 +1,23 @@
 /**
- * Rare expeditions in the game layer (track I7; engine: T27's `expeditions.ts`). Lists the open
- * legendary sites, starts an expedition, builds each battle as a wild battle (the legendary's
- * with T27's one capture throw and its retry bonus, which the battle layer enforces through
- * `captureThrows` / `captureBonus`), and reports results into the `endgame` save slice.
+ * Rare expeditions in the game layer (track I7; engine: T27's `expeditions.ts`; content: track
+ * LEGENDS). Lists the open legendary sites, starts an expedition, builds each battle as a wild
+ * battle (the legendary's with T27's one capture throw and its retry bonus, which the battle
+ * layer enforces through `captureThrows` / `captureBonus`), and reports results into the
+ * `endgame` save slice.
  *
- * PLACEHOLDERS while the catalog and regions fill the site stubs:
- * - **The legendary.** A site whose `formId` is null meets a legendary form of the game's form
- *   db: the n-th legendary (by catalog index) whose family is at home in the site's region, n
- *   from the slot's number; else one picked by the slot's hash among all legendaries.
- * - **Approach battles.** Sites have no area or habitat yet: each approach battle meets a
- *   non-legendary form at home in the site's region, drawn by the encounter's seed; the area
- *   and habitat ids are `<region>-expedition-site`.
+ * - **The legendary.** Each site names its form (`content/endgame/legendaries.ts`).
+ * - **Approach battles.** Each meets a wild Kindrel of the site area's own habitats
+ *   (`content/endgame/expeditions.ts` `approachHabitats`), drawn by the encounter's seed with
+ *   the habitats' slot weights; legendaries never appear there.
+ * - **Rewards.** The capture grants the expedition's first-capture items to the bag, once.
  */
+import { expeditionOf } from '../../../content/endgame/expeditions';
 import { LEGENDARY_SITES } from '../../../content/endgame/legendaries';
 import type { BattleResult } from '../../contracts/battle';
-import type { LegendarySiteDef } from '../../contracts/endgame';
-import type { FormDef } from '../../contracts/form';
-import type { AreaId, FormId, HabitatId, RegionId } from '../../contracts/ids';
+import type { ExpeditionDef, ExpeditionReward, LegendarySiteDef } from '../../contracts/endgame';
+import type { AreaId, FormId, HabitatId } from '../../contracts/ids';
 import type { Kindrel } from '../../contracts/kindrel';
-import type { WildEncounter } from '../../contracts/world';
+import type { HabitatDef, WildEncounter } from '../../contracts/world';
 import {
   abandonExpedition,
   beginExpeditionBattle,
@@ -33,8 +32,11 @@ import {
   reportLegendaryEnd,
   startExpedition,
 } from '../../engine/endgame';
-import { createRng, fnv1a32 } from '../../engine/rng';
+import { addItem } from '../../engine/progression/items/inventory';
+import { createRng } from '../../engine/rng';
+import { allHabitats } from '../campaign/regions';
 import type { SliceGame } from '../slice/game';
+import { contentAreaSources } from '../world/areas';
 import { applyEndgameBattle, type EndgameAfter, type EndgameBattle, prepareEndgameBattle } from './battles';
 import { ENDGAME_SLICE } from './endgameSlice';
 import { isGlobalChampionshipComplete } from './global';
@@ -84,30 +86,53 @@ export function activeExpeditionSite(g: SliceGame, o: ExpeditionOptions = {}): L
   return a ? (sitesOf(o).find((s) => s.slot === a.slot) ?? null) : null;
 }
 
-const byIndex = (a: FormDef, b: FormDef) => a.index - b.index || (a.id < b.id ? -1 : 1);
-
-/** The legendary a site meets: its own form, else a placeholder from the form db. */
-export function siteLegendaryForm(g: SliceGame, site: LegendarySiteDef): FormId {
-  if (site.formId) return site.formId;
-  const legendaries = [...g.db.forms.values()].filter((f) => f.legendary === true).sort(byIndex);
-  const home = legendaries.filter((f) => g.db.families.get(f.familyId)?.homeRegion === site.regionId);
-  const n = Number(/(\d+)$/.exec(site.slot)?.[1] ?? '1');
-  const pick = home[(n - 1) % Math.max(1, home.length)];
-  if (pick) return pick.id;
-  const any =
-    legendaries.length > 0 ? legendaries : [...g.db.forms.values()].filter((f) => f.final).sort(byIndex);
-  const f = any[fnv1a32(site.slot) % Math.max(1, any.length)];
-  if (!f) throw new Error('the form db has no form for a legendary site');
-  return f.id;
+/** The expedition content of a site; every site has one (checked by the content tests). */
+export function siteExpedition(site: LegendarySiteDef): ExpeditionDef {
+  const e = expeditionOf(site.slot);
+  if (!e) throw new Error(`no expedition content for site ${site.slot}`);
+  return e;
 }
 
-/** The form an approach battle meets (placeholder: a regional non-legendary form by seed). */
-export function approachForm(g: SliceGame, regionId: RegionId, seed: number): FormId {
-  const forms = [...g.db.forms.values()].filter((f) => f.legendary !== true).sort(byIndex);
-  const home = forms.filter((f) => g.db.families.get(f.familyId)?.homeRegion === regionId);
-  const list = home.length > 0 ? home : forms;
-  if (list.length === 0) throw new Error('the form db is empty');
-  return createRng(seed).pick(list).id;
+/** The legendary a site meets. */
+export function siteLegendaryForm(g: SliceGame, site: LegendarySiteDef): FormId {
+  if (!site.formId || !g.db.forms.has(site.formId))
+    throw new Error(`site ${site.slot} has no legendary form`);
+  return site.formId;
+}
+
+/** The site's destination: its area's name (the area id if the area is unknown). */
+export function siteDestination(site: LegendarySiteDef): string {
+  if (!site.siteArea) throw new Error(`site ${site.slot} has no area`);
+  return contentAreaSources().get(site.siteArea)?.name ?? site.siteArea;
+}
+
+/** The approach habitats of a site, as the game's habitat data holds them (catalog forms only). */
+export function siteApproachHabitats(g: SliceGame, site: LegendarySiteDef): HabitatDef[] {
+  const ids = new Set<string>(siteExpedition(site).approachHabitats);
+  return allHabitats(g.db.forms)
+    .filter((h) => ids.has(h.id))
+    .map((h) => ({ ...h, slots: h.slots.filter((x) => g.db.forms.get(x.formId)?.legendary !== true) }))
+    .filter((h) => h.slots.length > 0);
+}
+
+/** What an approach battle meets: a habitat of the site and a form from its slots, by weight. */
+export function approachPick(
+  g: SliceGame,
+  site: LegendarySiteDef,
+  seed: number,
+): { formId: FormId; habitat: HabitatDef } {
+  const habitats = siteApproachHabitats(g, site);
+  if (habitats.length === 0) throw new Error(`site ${site.slot} has no approach habitat`);
+  const rng = createRng(seed);
+  const habitat = rng.pick(habitats);
+  const weight = (w: number) => Math.max(1, Math.round(w));
+  const total = habitat.slots.reduce((n, x) => n + weight(x.weight), 0);
+  let roll = rng.int(1, total);
+  for (const x of habitat.slots) {
+    roll -= weight(x.weight);
+    if (roll <= 0) return { formId: x.formId, habitat };
+  }
+  throw new Error(`site ${site.slot}: the approach draw ran past the habitat's slots`);
 }
 
 /** The wild encounter of an expedition battle. */
@@ -116,17 +141,16 @@ export function expeditionWild(
   enc: ExpeditionEncounter,
   site: LegendarySiteDef,
 ): WildEncounter {
-  const formId =
-    enc.phase === 'legendary'
-      ? (enc.formId ?? siteLegendaryForm(g, site))
-      : approachForm(g, enc.regionId, enc.seed);
+  const approach = enc.phase === 'approach' ? approachPick(g, site, enc.seed) : null;
+  const legendaryHabitat = siteApproachHabitats(g, site)[0];
+  const habitat = approach?.habitat ?? legendaryHabitat;
   return {
-    formId,
+    formId: approach ? approach.formId : (enc.formId ?? siteLegendaryForm(g, site)),
     level: enc.level,
     regionId: enc.regionId,
-    areaId: (site.siteArea ?? `${enc.regionId}-expedition-site`) as AreaId,
-    habitatId: `${enc.regionId}-expedition-site` as HabitatId,
-    climate: g.db.regions.get(enc.regionId)?.signature ?? 'plains',
+    areaId: site.siteArea as AreaId,
+    habitatId: (habitat?.id ?? `${site.slot}-site`) as HabitatId,
+    climate: habitat?.climate ?? g.db.regions.get(enc.regionId)?.signature ?? 'plains',
     weather: 'clear',
     period: 'day',
   };
@@ -175,6 +199,8 @@ export interface ExpeditionReport {
   effects: ExpeditionResult['effect'][];
   /** The captured legendary, if this battle caught it. */
   legendary?: Kindrel;
+  /** The first-capture items added to the bag with the legendary. */
+  rewards?: ExpeditionReward[];
   state: ExpeditionsState;
 }
 
@@ -203,7 +229,10 @@ export function reportExpeditionBattle(
       const r = reportCaptureThrow(s, caught, after.caught?.kindrel.uid);
       s = r.state;
       effects.push(r.effect);
-      if (caught && after.caught) out.legendary = after.caught.kindrel;
+      if (caught && after.caught) {
+        out.legendary = after.caught.kindrel;
+        out.rewards = grantExpeditionReward(g, siteOfSlot(b.sites, b.encounter.slot));
+      }
     }
     if (s.active) {
       const r = reportLegendaryEnd(s);
@@ -213,6 +242,21 @@ export function reportExpeditionBattle(
   }
   setExpeditions(g, s);
   return { after, effects, ...out, state: structuredClone(s) };
+}
+
+function siteOfSlot(sites: readonly LegendarySiteDef[], slot: string): LegendarySiteDef {
+  const site = sites.find((x) => x.slot === slot);
+  if (!site) throw new Error(`no legendary site ${slot}`);
+  return site;
+}
+
+/** Adds a site's first-capture reward to the bag (the capture itself happens once). */
+function grantExpeditionReward(g: SliceGame, site: LegendarySiteDef): ExpeditionReward[] {
+  const reward = siteExpedition(site).reward;
+  let items = g.items();
+  for (const r of reward) items = addItem(items, r.itemId, r.count);
+  g.setItems(items);
+  return reward.map((r) => ({ ...r }));
 }
 
 /** Leaves the site between battles; the expedition ends. */

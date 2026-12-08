@@ -262,6 +262,12 @@ function recordTab(ctx: ScreenCtx, k: Kindrel): HTMLElement {
         st('record.combos'),
         hist.combosCreated.length ? String(hist.combosCreated.length) : st('record.none'),
       ],
+      [
+        st('record.mastered'),
+        hist.movesMastered?.length
+          ? hist.movesMastered.map((m) => db.moves.get(m.moveId)?.name ?? m.moveId).join(' · ')
+          : st('record.none'),
+      ],
     ]),
     subhead(st('record.notable')),
     hist.notable.length

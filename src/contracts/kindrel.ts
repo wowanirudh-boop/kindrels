@@ -66,6 +66,11 @@ export interface History {
   combosCreated: { comboId: ComboId; gameDay: number }[];
   /** Capped; the oldest unpinned entries are dropped first. */
   notable: NotableEntry[];
+  /**
+   * Moves mastered (top mastery rank), in order (design document §23 v0.46: "mastered moves";
+   * track CHAMP). Absent until the first one, so older records keep their shape.
+   */
+  movesMastered?: { moveId: MoveId; gameDay: number }[];
 }
 
 export interface Loadout {

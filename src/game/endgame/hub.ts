@@ -37,6 +37,8 @@ import {
   openExpeditionSites,
   prepareExpeditionBattle,
   reportExpeditionBattle,
+  siteDestination,
+  siteExpedition,
   siteLegendaryForm,
   startSiteExpedition,
 } from './expeditions';
@@ -84,6 +86,9 @@ const tag = (el: HTMLElement, id: string): HTMLElement => {
 
 const line = (text: string, extra: Record<string, string> = {}) =>
   h('p', { style: { margin: '4px 0' }, dataset: extra }, text);
+
+/** An item's display name (its id when the content lacks it). */
+const itemName = (g: SliceGame, id: string): string => g.db.items.get(id as never)?.name ?? id;
 
 const row = (...children: HTMLElement[]) =>
   h('div', { style: { display: 'flex', gap: '8px', 'flex-wrap': 'wrap', margin: '6px 0' } }, ...children);
@@ -220,7 +225,8 @@ export function mountEndgameHub(
     const site = activeExpeditionSite(g);
     const enc = currentExpeditionEncounter(g);
     if (site && enc) {
-      const where = `${regionName(g, site.regionId)}, site ${site.slot}`;
+      const ex = siteExpedition(site);
+      const where = `${ex.title}: ${siteDestination(site)}, ${regionName(g, site.regionId)}`;
       const what =
         enc.phase === 'approach'
           ? `Approach battle ${enc.index + 1} of ${site.approachBattles}`
@@ -234,6 +240,13 @@ export function mountEndgameHub(
             const r = reportExpeditionBattle(g, b, await battle(b));
             say(r.after.lines);
             if (r.legendary) say([`${formName(g.db, r.legendary.formId)} joins you.`], 'success');
+            if (r.rewards?.length)
+              say(
+                [
+                  `Found at the site: ${r.rewards.map((x) => `${itemName(g, x.itemId)} ×${x.count}`).join(', ')}.`,
+                ],
+                'success',
+              );
             else if (r.effects.includes('failed'))
               say(['The expedition is over. You can try again.'], 'warn');
           }),
@@ -248,7 +261,8 @@ export function mountEndgameHub(
       return panel({
         title: 'Rare expeditions',
         body: [
-          line(where),
+          site.siteArea ? line(where, { endgame: 'expedition-site', area: site.siteArea }) : line(where),
+          line(ex.lead),
           line(what, { endgame: 'expedition-phase' }),
           row(tag(go, 'expedition-continue'), tag(leave, 'expedition-leave')),
         ],
@@ -290,7 +304,7 @@ export function mountEndgameHub(
           h(
             'span',
             {},
-            `${regionName(g, s.regionId)}: ${formName(g.db, siteLegendaryForm(g, s))}${rec?.failedMeetings ? ` (met ${rec.failedMeetings}×)` : ''}`,
+            `${regionName(g, s.regionId)}: ${siteExpedition(s).title}${rec?.failedMeetings ? ` (met ${formName(g.db, siteLegendaryForm(g, s))} ${rec.failedMeetings}×)` : ''}`,
           ),
           start,
         );

@@ -10,7 +10,10 @@ import {
   ChampionshipError,
   type ChampionshipState,
   currentBattle,
+  finalCheckpointOf,
+  forfeitStage,
   isChampionshipState,
+  midEnduranceStage,
   PLAYER_ENTRANT,
   progressOf,
   recoveryRules,
@@ -151,7 +154,7 @@ describe('championship machine (TC5)', () => {
     expect(run.state.finalOrder).toEqual(order);
   });
 
-  it('a final-stage loss on its last battle restarts the final stage from its first battle', () => {
+  it('a final-stage loss restarts only the lost battle: every final-stage battle is a checkpoint (v0.51)', () => {
     const toFinal = play(start(8), (b) => (b.stage === 'finalStage' ? undefined : true)).state;
     expect(toFinal.stage).toBe('finalStage');
     const last = toFinal.finalOrder.length - 1;
@@ -159,13 +162,64 @@ describe('championship machine (TC5)', () => {
     expect(run.battles.map((b) => b.index)).toEqual([...Array(last + 1).keys()]);
     expect(run.effects.at(-1)).toBe('stageRestarted');
     expect(run.state.stage).toBe('finalStage');
-    expect(run.state.finalIndex).toBe(0);
+    expect(run.state.finalIndex).toBe(last);
+    expect(finalCheckpointOf(run.state)).toBe(last);
     expect(run.state.finalRestarts).toBe(1);
+    expect(run.state.lockedRoster).toBeNull();
     expect(run.state.councilIndex).toBe(toFinal.councilIndex);
-    expect(currentBattle(run.state)?.trainerId).toBe(toFinal.finalOrder[0]?.trainerId);
-    // The retry pays the same keys: one key per final-stage opponent.
+    expect(currentBattle(run.state)?.trainerId).toBe(toFinal.finalOrder[last]?.trainerId);
+    // The restart is a fresh run: free recovery and reconfiguration before the lost battle.
+    expect(recoveryRules(run.state)).toMatchObject({ freeRecovery: true, reconfigure: true });
     const again = play(run.state, () => true);
+    expect(again.battles.map((b) => b.index)).toEqual([last]);
     expect(again.state.stage).toBe('complete');
+  });
+
+  it('a loss to the rival after the champion never sends the player back to the champion (v0.51)', () => {
+    for (let seed = 1; seed < 400; seed++) {
+      const toFinal = play(start(seed), (b) => (b.stage === 'finalStage' ? undefined : true)).state;
+      const order = toFinal.finalOrder;
+      const ci = order.findIndex((f) => f.role === 'champion');
+      if (ci < 0 || ci === order.length - 1) continue;
+      // Beat everyone up to and including the champion, then lose to the rival after them.
+      const run = play(toFinal, (b, n) => (n <= ci + 1 ? b.index <= ci : undefined));
+      expect(run.effects.at(-1)).toBe('stageRestarted');
+      expect(currentBattle(run.state)?.role).toBe('rival');
+      const rest = play(run.state, () => true);
+      expect(rest.battles.some((b) => b.role === 'champion')).toBe(false);
+      expect(rest.state.stage).toBe('complete');
+      return;
+    }
+    throw new Error('no seed put a rival after the champion');
+  });
+
+  it('leaving an endurance stage between battles forfeits it back to the last checkpoint', () => {
+    const toCouncil = play(start(14), (b) => (b.stage === 'bracket' ? true : undefined)).state;
+    expect(forfeitStage(toCouncil)).toEqual(toCouncil);
+    const mid = play(toCouncil, (_b, n) => (n < 2 ? true : undefined)).state;
+    expect(midEnduranceStage(mid)).toBe(true);
+    const left = forfeitStage(mid);
+    expect(left.councilIndex).toBe(0);
+    expect(left.councilRestarts).toBe(1);
+    expect(left.lockedRoster).toBeNull();
+    expect(recoveryRules(left).freeRecovery).toBe(true);
+    const toFinal = play(left, (b) => (b.stage === 'finalStage' ? undefined : true)).state;
+    const one = play(toFinal, (_b, n) => (n < 1 ? true : undefined)).state;
+    if (one.stage === 'finalStage') {
+      expect(recoveryRules(one).freeRecovery).toBe(false);
+      const out = forfeitStage(one);
+      expect(out.finalIndex).toBe(1);
+      expect(finalCheckpointOf(out)).toBe(1);
+      expect(recoveryRules(out).freeRecovery).toBe(true);
+      expect(isChampionshipState(out)).toBe(true);
+    }
+  });
+
+  it('loads a save written before final-stage checkpoints existed', () => {
+    const toFinal = play(start(15), (b) => (b.stage === 'finalStage' ? undefined : true)).state;
+    const { finalCheckpoint: _gone, ...old } = toFinal;
+    expect(isChampionshipState(old)).toBe(true);
+    expect(finalCheckpointOf(old as ChampionshipState)).toBe(0);
   });
 
   it('allows item healing after every battle, endurance stages included; free recovery and reconfiguration only at a stage start', () => {

@@ -3,7 +3,7 @@
  * conditions, the one capture attempt, retries and the save slice.
  */
 import { describe, expect, it } from 'vitest';
-import { LEGENDARY_SITES } from '../../../content/endgame/legendaries';
+import { LEGENDARY_SITES, STORY_LEGENDARY_FLAGS } from '../../../content/endgame/legendaries';
 import type { LegendarySiteDef } from '../../../src/contracts/endgame';
 import { flagId, type RegionId } from '../../../src/contracts/ids';
 import {
@@ -27,12 +27,14 @@ import {
 } from '../../../src/engine/endgame';
 
 const SITES = LEGENDARY_SITES;
+const STORY_FLAGS: string[] = Object.values(STORY_LEGENDARY_FLAGS);
 const SEED = 77;
 
 function ctx(o: Partial<{ global: boolean; flags: string[]; titles: RegionId[] }> = {}): ExpeditionContext {
   return {
     globalChampionshipComplete: o.global ?? true,
-    hasFlag: (f) => (o.flags ?? []).includes(f),
+    // The story is over by the endgame: its legendaries' battle flags are set unless a test says.
+    hasFlag: (f) => (o.flags ?? STORY_FLAGS).includes(f),
     hasRegionTitle: (r) => (o.titles ?? []).includes(r),
   };
 }
@@ -62,6 +64,16 @@ describe('rare expedition unlocks', () => {
     const open = openSites(SITES, ctx(), initExpeditions());
     expect(open).toHaveLength(32);
     expect(open.some((d) => d.slot.endsWith('-05'))).toBe(false);
+  });
+
+  it('a story legendary’s site also waits for its story battle (track LEGENDS)', () => {
+    const open = openSites(SITES, ctx({ flags: [] }), initExpeditions());
+    expect(open).toHaveLength(28);
+    for (const d of SITES.filter((x) => x.storyFlag)) {
+      expect(open.includes(d), d.slot).toBe(false);
+      const one = openSites(SITES, ctx({ flags: [d.storyFlag as string] }), initExpeditions());
+      expect(one.includes(d), d.slot).toBe(true);
+    }
   });
 
   it("a region's apex opens once its other four legendaries are captured", () => {

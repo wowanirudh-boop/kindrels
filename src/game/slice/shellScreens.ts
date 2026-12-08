@@ -3,9 +3,14 @@
  * over the playable loop on its live save data. A `ShellModel` is filled from the game when a
  * screen opens; every change the screens make (reorder, deposit, withdraw, swap, rename, moves,
  * talents, evolution, items) is written straight back to the game's save slices, so closing the
- * screen or saving keeps it. The loop's party holds `PARTY_MAX` Kindrels and keeps no presets.
+ * screen or saving keeps it. The loop's party holds `PARTY_MAX` Kindrels. Team presets
+ * (expedition and championship, §3 v0.49) live in the `presets` slice (track CHAMP); the
+ * championship context comes from the active region's championship, so a team locked inside an
+ * endurance stage shows its locks.
  */
 import type { RegionId } from '../../contracts/ids';
+import { championshipShellCtx } from '../campaign/championshipRun';
+import { PRESETS_MAX, PRESETS_SLICE } from '../competition/presetsSlice';
 import type { Kit } from '../ui/kit';
 import { openScreenOver } from '../ui/screens/catalog/standalone';
 import type { ShellScreenId } from '../ui/screens/host';
@@ -24,17 +29,24 @@ export type SliceShellScreen = 'team' | 'storage' | 'bag' | 'kindrel';
 export function sliceShellModel(g: SliceGame): ShellModel {
   const world = g.world.get();
   const region = world.activeRegion;
+  const presets = g.system.handle(g.save, PRESETS_SLICE);
   const model = new ShellModel(
     {
       ...emptyState(g.db),
       party: g.party(),
       storage: g.stored(),
+      presets: structuredClone(presets.get()),
       inventory: g.items(),
       wallet: g.wallet.get(),
       gameDay: world.gameDay,
-      ctx: { inBattle: false, championship: null, regionId: (region as RegionId) ?? 'hub', hallRegion: null },
+      ctx: {
+        inBattle: false,
+        championship: championshipShellCtx(g),
+        regionId: (region as RegionId) ?? 'hub',
+        hallRegion: null,
+      },
     },
-    { partySize: PARTY_MAX, presets: false },
+    { partySize: PARTY_MAX, presets: true },
   );
   let last = model.state;
   model.onChange(() => {
@@ -42,6 +54,11 @@ export function sliceShellModel(g: SliceGame): ShellModel {
     if (s.party !== last.party) g.setParty(s.party);
     if (s.storage !== last.storage) g.setStored(s.storage);
     if (s.inventory !== last.inventory) g.setItems(s.inventory);
+    if (s.presets !== last.presets)
+      presets.set({
+        expedition: s.presets.expedition.slice(-PRESETS_MAX),
+        championship: s.presets.championship.slice(-PRESETS_MAX),
+      });
     last = s;
   });
   return model;

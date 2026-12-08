@@ -183,3 +183,35 @@ export function rivalTrainerDefs(region: RegionId): TrainerDef[] {
     }
   return out;
 }
+
+/**
+ * A rival's fixed story battle in an advanced region (track GAP-STORYIDS). Advanced regions have
+ * no rival slots; their scenes battle one rival by name (`<region>-<rival>`). The trainer is built
+ * like a slot trainer, so the rival career (track CHAMP) fields their current roster: the window
+ * sets the band position, the story position and how many of the signature team come out.
+ */
+export function rivalStoryTrainerDef(region: RegionId, rivalId: string, w: RivalSlotWindow): TrainerDef {
+  const r = RIVAL_TEAMS.find((x) => x.rivalId === rivalId);
+  if (!r) throw new Error(`unknown rival "${rivalId}"`);
+  return {
+    id: `${region}-${rivalId}` as TrainerId,
+    name: r.name,
+    title: r.title,
+    role: 'rival',
+    regionId: region,
+    relLevel: w.rel,
+    storyPos: w.story,
+    classId: r.classId,
+    aiProfile: r.ai,
+    team: {
+      members: r.team.slice(0, w.members).map((m) => ({
+        familyId: m.family as FamilyId,
+        ...(m.offset ? { offset: m.offset } : {}),
+      })),
+    },
+    format: 'singles',
+    rivalId: r.rivalId,
+    intro: [r.intro],
+    defeat: [r.defeat],
+  };
+}

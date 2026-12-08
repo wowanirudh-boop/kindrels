@@ -23,6 +23,7 @@ import type { StoryScene } from '../../../../src/contracts/story';
 import {
   battle,
   byTier,
+  championshipMarker,
   choose,
   clearFlag,
   clue,
@@ -67,15 +68,17 @@ export const STARTER_OFFER_EVENT = 'starter-offer';
 export const STARTER_GATE = `${STORY_COUNT} == 0`;
 
 /**
- * Placeholder trainer ids (trainer data is the trainers track's). The championship battle stands
- * in for the 64-trainer bracket until the competition flow exists; its win sets the world's
- * championship flag.
+ * The trainers the scenes battle, by the ids the game's trainer db holds (track GAP-STORYIDS;
+ * every story battle is checked in tests/sim/story-runtime/storyTrainerIds.test.ts). The championship
+ * battle names a marker, not a trainer: the game runs the venue's registrar in its place (the
+ * real bracket, High Council and final stage), whose win sets the world's championship flag.
  */
 export const FJORD_TRAINERS = {
-  copperholdGuard: 'fjord-copperhold-guard',
-  lieutenant: 'fjord-front-lieutenant',
-  hale: 'fjord-hale',
-  championship: 'fjord-championship-final',
+  copperholdGuard: 'fjord-copperhold-brede',
+  lieutenant: 'fjord-front-edda-krag',
+  hale: 'fjord-front-hale',
+  /** The venue's registrar: the game runs the real championship in this battle's place. */
+  championship: championshipMarker(R),
 } as const;
 
 const arrival = scene('fjord-arrival', R, 'true', [

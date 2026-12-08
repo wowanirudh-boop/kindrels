@@ -19,6 +19,8 @@ import { capabilitiesFrom } from '../../engine/world/traversal';
 import { getInput } from '../../platform/input';
 import { gameAudio } from '../audio';
 import { BattleView } from '../battle/view';
+import { forfeitOpenRuns } from '../campaign/championshipRun';
+import { runTestChampionship, type TestChampionshipLog } from '../campaign/championshipTest';
 import { FAST_TRAVEL_REFUSAL_TEXT, fastTravelCheck, mendingHouseStep } from '../campaign/fastTravel';
 import {
   campaignAreaEntered,
@@ -120,6 +122,12 @@ export interface PlayTestApi {
    * browser checks that need a second town without a long walk (track UX-W3).
    */
   place(areaId: string, x: number, y: number): void;
+  /**
+   * Runs a region's championship through the registrar's real dialogue with scripted battle
+   * results (track CHAMP, `../campaign/championshipTest`); `championshipLog` reads the outcome.
+   */
+  championship(region: string, o?: { loseLastFinalOnce?: boolean }): void;
+  championshipLog(): TestChampionshipLog | null;
 }
 
 declare global {
@@ -541,6 +549,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         // Town healers and shops (track STORY1): the generic `heal` and `shop` commands.
         services: {
           heal: async () => {
+            forfeitOpenRuns(g);
             g.healAll();
             gameAudio().heal();
             await host.wait(300);
@@ -581,6 +590,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         ),
       );
       s.scripts.registerCommand(HEAL_COMMAND, async () => {
+        forfeitOpenRuns(g);
         g.healAll();
         gameAudio().heal();
         if ((o.speed ?? 1) > 0) hud?.healGlow();
@@ -673,6 +683,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     else await save();
   };
 
+  let champLog: TestChampionshipLog | null = null;
   if (__TEST_HOOKS__ && typeof window !== 'undefined')
     window.__kindrelsPlay = {
       state: () => ({
@@ -774,6 +785,14 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
           : null;
       },
       place: (areaId, x, y) => hostRef?.place(areaId as AreaId, x, y, 'down'),
+      championship: (region, opts) => {
+        champLog = null;
+        if (uiRef)
+          void runTestChampionship(g, uiRef, region as RegionId, opts).then((r) => {
+            champLog = r;
+          });
+      },
+      championshipLog: () => champLog,
     };
 
   for (const s of game.scene.getScenes(true)) game.scene.stop(s.scene.key);

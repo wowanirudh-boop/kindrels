@@ -22,7 +22,17 @@
  */
 import { rivalId } from '../../../../src/contracts/ids';
 import type { StoryScene } from '../../../../src/contracts/story';
-import { battle, choose, clearFlag, regard, say, scene, setFlag, when } from '../../../story/hub/script';
+import {
+  battle,
+  championshipMarker,
+  choose,
+  clearFlag,
+  regard,
+  say,
+  scene,
+  setFlag,
+  when,
+} from '../../../story/hub/script';
 
 const R = 'sky-shelf';
 
@@ -50,16 +60,19 @@ export const SKY = {
 } as const;
 
 /**
- * Placeholder trainer ids (trainer data is the trainers track's). The championship battle stands
- * in for the 64-trainer bracket until the competition flow exists; its win sets the world's
- * championship flag.
+ * The trainers the scenes battle, by the ids the game's trainer db holds (track GAP-STORYIDS;
+ * every story battle is checked in tests/sim/story-runtime/storyTrainerIds.test.ts). The championship
+ * battle names a marker, not a trainer: the game runs the venue's registrar in its place (the
+ * real bracket, High Council and final stage), whose win sets the world's championship flag.
+ * Cassia and the rig boss exist only for these scenes (trainers/story.ts).
  */
 export const SKY_SHELF_TRAINERS = {
   cassia: 'sky-shelf-cassia',
-  labSupervisor: 'sky-shelf-lab-supervisor',
+  labSupervisor: 'sky-shelf-asc-gate-3',
   rigBoss: 'sky-shelf-rig-boss',
-  strand: 'sky-shelf-strand',
-  championship: 'sky-shelf-championship-final',
+  strand: 'sky-shelf-asc-strand',
+  /** The venue's registrar: the game runs the real championship in this battle's place. */
+  championship: championshipMarker(R),
 } as const;
 
 const THEO = rivalId('theo');
