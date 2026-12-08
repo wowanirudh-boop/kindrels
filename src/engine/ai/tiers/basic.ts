@@ -6,6 +6,7 @@ import type { BattleAction, SlotIndex, SlotRef, TurnCommand, TurnRequest } from 
 import type { ComboId } from '../../../contracts/ids';
 import { legalActionsFromView } from '../../battle/core';
 import { expectedDamage, legalCombosFromView } from '../../battle/view';
+import { basicPlanAction } from '../plan';
 import { type Ctx, findCall } from '../search';
 import { allowed, perSlot } from './common';
 
@@ -40,6 +41,13 @@ export function basicTurn(ctx: Ctx, req: TurnRequest): TurnCommand {
       ...legalActionsFromView(ctx.view, { slot, data: ctx.data }),
       ...legalCombosFromView(ctx.view, slot, ctx.data, ctx.memory.combos, ctx.registry),
     ].filter((a) => allowed(a, again, taken));
+    // A planned trainer opens with its key field move or sets up its win condition (LEADERS-CORE).
+    const planned = again ? null : basicPlanAction(ctx.plan, ctx.view, slot);
+    if (
+      planned &&
+      legal.some((a) => a.kind === 'move' && planned.kind === 'move' && a.moveId === planned.moveId)
+    )
+      return planned;
     // Basic never switches by choice (owner direction v0.64: tiers below Smart).
     let best: BattleAction = { kind: 'rest', slot };
     let bestDmg = 0;

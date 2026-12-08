@@ -29,6 +29,7 @@ export function agentFromSpec(id: string, spec: AiSpec): BattleAgent {
     beliefs,
     ...(spec.profile !== undefined ? { profile: spec.profile } : {}),
     ...(spec.tendencies ? { tendencies: spec.tendencies } : {}),
+    ...(spec.plan ? { plan: spec.plan } : {}),
     ...(spec.bag && spec.itemPolicy
       ? { items: { defs: CONTENT.items, bag: spec.bag, policy: spec.itemPolicy } }
       : {}),
