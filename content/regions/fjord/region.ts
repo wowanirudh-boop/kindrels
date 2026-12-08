@@ -57,10 +57,40 @@ export const FJORD_HALL_BUILDINGS = [
   { hall: 'northsound-hall', town: 'northsound', theme: 'doubles' },
 ] as const;
 
+/**
+ * The towns with a mending house and a store (track WD-fjord, owner direction v0.62): each has a
+ * door on the town map and an interior from `content/_lib/services.ts`.
+ */
+export const FJORD_SERVICE_TOWNS = [
+  'gullwick',
+  'harrowhaven',
+  'pinecrest',
+  'beaconholm',
+  'steamholt',
+  'northsound',
+] as const;
+
+/** The mending house and store interiors, two per town. */
+export const FJORD_SERVICE_AREAS = [
+  'gullwick-mending-house',
+  'gullwick-store',
+  'harrowhaven-mending-house',
+  'harrowhaven-store',
+  'pinecrest-mending-house',
+  'pinecrest-store',
+  'beaconholm-mending-house',
+  'beaconholm-store',
+  'steamholt-mending-house',
+  'steamholt-store',
+  'northsound-mending-house',
+  'northsound-store',
+] as const;
+
 export const FJORD_AREAS = [
   ...FJORD_GATE_AREAS,
   ...FJORD_OUTDOOR_AREAS,
   ...FJORD_HALL_BUILDINGS.map((h) => h.hall),
+  ...FJORD_SERVICE_AREAS,
 ] as const;
 
 export const FJORD_REGION: RegionDef = {
@@ -85,7 +115,7 @@ export const FJORD_REGION: RegionDef = {
     ],
     forest: [area('pinecrest'), area('pine-isles')],
   },
-  /** The gate village the hub's arch opens on (track ENTRY-fjord): no hall, a healer, a shop. */
+  /** The gate village the hub's arch opens on (track ENTRY-fjord): no hall, a mending house, a store. */
   hubArea: area('gullwick'),
   venueArea: area('northsound'),
   /** The hall definitions (trainers, masters) are later tracks'; this track builds the buildings. */

@@ -4,10 +4,10 @@
  * the plaza. A stair behind the boat sheds goes down to the sea caves, and the harbour to the
  * south opens onto Kelp Sound.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { FJORD_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'beaconholm',
   regionId: 'fjord',
   kind: 'town',
@@ -24,7 +24,7 @@ export const AREA = defineArea({
     '#..HHHHH..LLLLLLLLLL..HHHHH...YYYYY....#',
     '#..HHHHH..LLLLLLLLLL..HHHHH...YYYYY....#',
     '#.........LLLLLDLLLL...................#',
-    '#.............._......kkk..............#',
+    '#.............._.......................#',
     '^^^............_.......................#',
     '^^^____________________________________#',
     '^^^____________________________________#',
@@ -50,7 +50,7 @@ export const AREA = defineArea({
     '   rrrrr  rrrrrrrrrr  rrrrr             ',
     '   rrrrr  rrrrrrrrrr  rrrrr             ',
     '   rrrrr  rrrrrrrrrr  rrrrr             ',
-    '   rrrrr  rrrrrrrrrr  rrrrr             ',
+    '          rrrrrrrrrr                    ',
     '                                        ',
     '                                        ',
     '                                        ',
@@ -84,11 +84,8 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'town-sign', x: 2, y: 10, text: 'Beaconholm. The light has never gone out.' },
     { kind: 'sign', id: 'hall-sign', x: 13, y: 10, text: 'Beaconholm Hall: metal.' },
     { kind: 'sign', id: 'stair-sign', x: 9, y: 18, text: 'Sea caves: the stair is below the boat sheds.' },
-    // Town services and townsfolk (track ENTRY-fjord).
-    { kind: 'npc', id: 'beaconholm-healer', x: 29, y: 13, facing: 'down' },
-    { kind: 'sign', id: 'mender-sign', x: 31, y: 13, text: 'Cliff mender: rest and healing.' },
-    { kind: 'npc', id: 'beaconholm-shop-clerk', x: 25, y: 9, facing: 'left' },
-    { kind: 'sign', id: 'shop-sign', x: 26, y: 9, text: 'Lamp store: orbs, salves and charms.' },
+    // Townsfolk (track ENTRY-fjord). The mending house (red roof) and the store (blue roof)
+    // are stamped on below (track WD-fjord).
     { kind: 'npc', id: 'shed-hand', x: 14, y: 17, facing: 'down' },
     { kind: 'npc', id: 'miner-wife', x: 5, y: 9, facing: 'right' },
     { kind: 'npc', id: 'leaflet-reader', x: 18, y: 13, facing: 'up' },
@@ -98,3 +95,6 @@ export const AREA = defineArea({
   ],
   spawn: { x: 3, y: 11, facing: 'right' },
 });
+
+/** The mending house and the store (track WD-fjord, `content/_lib/services.ts`). */
+export const AREA = withServices(TOWN, { care: { x: 22, y: 4 }, store: { x: 3, y: 4 } });
