@@ -70,3 +70,9 @@ Ladder is a `FacilityDef` (`LOAN_LADDER`, content/endgame/rentals.ts) that is **
 - No art or venue change: the Loan Ladder has no door of its own (by design: "not a new facility").
 - The pool is chosen by type and base total, not balance-tested beyond the sims here; a balance track
   may want to tune it (content only).
+
+## Verification (final)
+- `npm run check`: typecheck, lint, layers, purity, namescan pass; 299 test files, 4444 tests passed
+  (1 expected fail, 14 skipped: unchanged from main).
+- `tests/e2e/endgame/frontier.spec.ts`: 6/6 passed (desktop, phone portrait, phone landscape).
+- Existing `tests/e2e/endgame/hub.spec.ts` and `quarter.spec.ts`: 5/5 passed on desktop.
