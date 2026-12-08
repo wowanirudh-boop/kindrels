@@ -26,10 +26,14 @@ Track CLASS closes the gap between GDD §18 (v0.36, v0.38, v0.51, v0.56), §19 (
 ## Numbers
 
 - Rank thresholds are unchanged: 0/25/60/110/… A region's 6 halls and its title give 30 points, so a cleared region reaches rank 2. Underground habitats (about 2–4 per region), evolutions and upsets add a little more. Rank 3, which opens the secondary class, therefore comes during the second region, at about its second or third hall, or after the second title without those extras.
-- Tests:
-  - `npm run check` passes: 260 test files, 4148 tests.
+- Tests, after merging `origin/claude/starters-core` (DONE merge d62db33f) and `origin/main`:
+  - `npm run check` passes: 260 test files, 4102 tests.
   - New sim file `tests/sim/slice/class.test.ts` (13 tests) covers the Calls in battle, the offer, the class lock, battle classes and CP costs, the secondary class at rank 3, capture factors, real battles for capture, hidden habitat, route, hall and evolution, the championship title through the registrar, and battle facts.
-  - New e2e file `tests/e2e/slice/classes.spec.ts` (2 tests) passes on desktop, phone portrait and phone landscape. It covers choosing a class, seeing the enhanced Call marked in battle, ranking up, and unlocking a secondary class.
+  - New e2e file `tests/e2e/slice/classes.spec.ts` (2 tests) passes on desktop, phone portrait and phone landscape (6 of 6). It covers choosing a class, seeing the enhanced Call marked in battle, ranking up, and unlocking a secondary class.
+  - Wider e2e on desktop:
+    - Before the merges, 176 specs across slice, story, world, touch, screens, endgame, campaign, saves and smoke: 143 passed, 31 skipped, 2 failed. The endgame hub failure was caused by this track and is fixed: generated late saves now skip the offer. The other failure is the next item.
+    - After the merges, slice, endgame, story and touch: 37 of 37 passed.
+  - `world.spec.ts` "frame rate on the 120 × 120 area" fails in this container at 51–53 fps against a gate of 58. The base commit 828aa709, built and run the same way, also fails at 53 fps. The test uses `?scene=world-fixture`, which loads none of this track's code. CI does not assert the frame rate itself (only with `KINDRELS_STRICT_FPS`). The gate was not changed.
 
 ## Deferred
 
