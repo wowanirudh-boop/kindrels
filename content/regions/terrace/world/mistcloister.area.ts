@@ -25,7 +25,7 @@ export const AREA = defineArea({
     'U..........._.................T_.......U',
     'U..........._.....T............_.......U',
     'U..........._.T................_.......U',
-    'U..........._.kkkkkk.....T....._.......U',
+    'U..........._..kkkkk.....T....._.......U',
     'U..........._.................._.......U',
     'U_______________________________________',
     'U_______________________________________',
@@ -113,6 +113,23 @@ export const AREA = defineArea({
     },
   ],
   objects: [
+    // Services, townsfolk and travellers (track ENTRY-terrace).
+    { kind: 'npc', id: 'healer', x: 5, y: 24, facing: 'down' },
+    {
+      kind: 'sign',
+      id: 'rest-house-sign',
+      x: 8,
+      y: 24,
+      text: 'Rest house. The healer looks after tired Kindrels, free.',
+    },
+    { kind: 'npc', id: 'shop-clerk', x: 20, y: 12, facing: 'down' },
+    { kind: 'npc', id: 'prayer-novice', x: 8, y: 10, facing: 'down' },
+    { kind: 'npc', id: 'tea-monk', x: 3, y: 12, facing: 'right' },
+    { kind: 'npc', id: 'pilgrim', x: 34, y: 10, facing: 'left' },
+    { kind: 'npc', id: 'bell-ringer', x: 16, y: 18, facing: 'down' },
+    { kind: 'npc', id: 'herbalist', x: 23, y: 26, facing: 'left' },
+    { kind: 'npc', id: 'lamplighter', x: 36, y: 24, facing: 'left' },
+    { kind: 'npc', id: 'wood-carver', x: 10, y: 27, facing: 'up' },
     {
       kind: 'npc',
       id: 'cloister-monk',

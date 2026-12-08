@@ -8,6 +8,7 @@ import { TERRACE_SPEAKERS } from './speakers';
 import { TERRACE_SCENES, TERRACE_TRAINERS } from './spine';
 
 export * from './hooks';
+export * from './intro';
 export { speakerName } from './names';
 export { TERRACE_FLAVOUR } from './rivals';
 export { TERRACE_SPEAKERS } from './speakers';

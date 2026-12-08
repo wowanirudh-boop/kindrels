@@ -66,7 +66,7 @@ export const AREA = defineArea({
   ],
   warps: [
     { id: 'tidewater-arch', x: 35, y: 11, to: { areaId: 'cradlewater', warpId: 'hub-gate' }, exit: 'left' },
-    { id: 'terrace-arch', x: 0, y: 11, to: { areaId: 'stepvale', warpId: 'hub-gate' }, exit: 'right' },
+    { id: 'terrace-arch', x: 0, y: 11, to: { areaId: 'barleygate', warpId: 'hub-gate' }, exit: 'right' },
     { id: 'starwell-arch', x: 0, y: 16, to: { areaId: 'oasis-rest', warpId: 'hub-gate' }, exit: 'right' },
     { id: 'fjord-arch', x: 5, y: 0, to: { areaId: 'harrowhaven', warpId: 'hub-gate' }, exit: 'down' },
     { id: 'canopy-arch', x: 17, y: 21, to: { areaId: 'mossgate', warpId: 'hub-gate' }, exit: 'up' },
@@ -93,7 +93,7 @@ export const AREA = defineArea({
       id: 'terrace-gate',
       x: 0,
       y: 11,
-      to: { areaId: 'stepvale', warpId: 'hub-gate' },
+      to: { areaId: 'barleygate', warpId: 'hub-gate' },
       leadsTo: 'terrace',
       closedText: 'The west gate opens once the travel desk has booked a journey to the Terrace Highlands.',
     },

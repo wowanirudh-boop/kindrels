@@ -39,7 +39,7 @@ export const AREA = defineArea({
     '#sssaaaaaaaaaaaaaaaaaaaaaaaassssaaaaaaaaaasss__ssssssss#',
     '#sssaaaaaaaaaaaaaaaaaaaaaaaassssaaaaaaaaaasss__sssss#ss#',
     '#ss#aaaaaaaaaaaaaaaaaaaaaaaassssaaaaaaaaaasss__ssssssss#',
-    '#sssaaaaaaaaaaaaaaaaaaaaaaaassssaaaaaaaaaasskkkkkkssss##',
+    '#sssaaaaaaaaaaaaaaaaaaaaaaaassssaaaaaaaaaassskkkkkssss##',
     '#sssaaaaaaaaaaaaaaaaaaaaaaaa#sssaaaaaaaaaasssssssssssss#',
     '#sssaaaaaaaaaaaaaaaaaaaaaaaassssaaaaaaaaaasssssssssssss#',
     '#sssaaaaaaaaaaaaaaaaaaaaaaaassssaaaaaaaaaasssssssssssss#',
@@ -58,6 +58,8 @@ export const AREA = defineArea({
     },
   ],
   objects: [
+    // Services, townsfolk and travellers (track ENTRY-terrace).
+    { kind: 'npc', id: 'caravan-scout', x: 20, y: 17, facing: 'down' },
     {
       kind: 'npc',
       id: 'dune-trader',

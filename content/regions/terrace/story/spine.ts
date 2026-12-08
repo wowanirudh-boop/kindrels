@@ -115,15 +115,20 @@ const arrival = scene('terrace-arrival', R, 'true', [
   say(
     'edda-thorne',
     'Snow came late this year and left early.',
-    'The glacier lake above Mirrormere rises a little every week.',
+    'The glacier lake above Mirrormere rises every week.',
   ),
   say(
     'edda-thorne',
-    'And a doctor’s people have a machine in the ice caves. Warm air comes down from them now.',
-    'The keepers at Mistcloister will know more. They know most things, eventually.',
+    'A doctor’s people run a machine in the ice caves.',
+    'Warm air comes down from it now. I don’t like it.',
   ),
   rivalSlot('arrival'),
   ...flavourAfterSlot(),
+  say(
+    'edda-thorne',
+    'Go and ask the keepers at Mistcloister. They know the mountain.',
+    'Get a grapple line from the rope-warden first, for the cliffs.',
+  ),
   setFlag(TR.arrived),
 ]);
 
@@ -161,7 +166,12 @@ const keepers = scene('terrace-keepers', R, TR.arrived, [
   say(
     'varrow',
     'Warm air comes down from the ice caves, and the lake creeps up the valley.',
-    'Would you go and see what the doctor’s people are doing? The monks will lend a lantern.',
+    'Will you go and see what the doctor’s people are doing?',
+  ),
+  say(
+    'varrow',
+    'Take a lantern from the monk by the counter.',
+    'The caves are past the icefall pass, beyond the ridge.',
   ),
   setFlag(TR.keepersMet),
 ]);
@@ -205,6 +215,11 @@ const continuum = scene('terrace-continuum', R, TR.keepersMet, [
     'Come back whenever you like. I’ll show you the readings.',
     'I have nothing to hide. Only a great deal to finish.',
   ),
+  say(
+    'continuum-acolyte',
+    'Doctor, a runner from Ropehang. The bridge warden wants every trainer.',
+    'Something about the gorge. You should go now.',
+  ),
   setFlag(TR.continuumMet),
 ]);
 
@@ -237,6 +252,11 @@ const iceDam = scene('terrace-ice-dam', R, TR.continuumMet, [
       [say('ness', 'Of course. Bandages first. Arguments after.')],
     ],
   ),
+  say(
+    'edda-thorne',
+    'A runner from Mistcloister: Keeper Varrow needs you.',
+    'Go down to the monastery cellars. He’ll meet you there.',
+  ),
   rivalSlot('mid'),
   ...flavourAfterSlot(),
   setFlag(TR.evacuated),
@@ -266,7 +286,11 @@ const elderCrystal = scene('terrace-elder-crystal', R, TR.evacuated, [
   clue(TERRACE_CLUE),
   setFlag(TR.clue),
   say('varrow', 'His acolytes will have restarted the rig by now. They do not like waiting.'),
-  say('varrow', 'Go to the caves. Patience is a virtue. It is not the only one.'),
+  say(
+    'varrow',
+    'Go back to the ice caves and stop the rig.',
+    'Patience is a virtue. It is not the only one.',
+  ),
 ]);
 
 const acolyte = scene('terrace-acolyte', R, TR.clue, [
@@ -349,6 +373,11 @@ const resolution = scene('terrace-resolution', R, TR.nessBeaten, [
     [say('ness', 'Thank you for listening first. Most people argue with the illness, not the man.')],
     [say('ness', 'You were right to stand firm. I needed someone to.')],
   ),
+  say(
+    'varrow',
+    'The championship court at Mirrormere will open for you now.',
+    'Cross the glacier lake by skiff when your team is ready.',
+  ),
   setFlag(TR.storyDone),
 ]);
 
@@ -398,6 +427,7 @@ const handoff = scene('terrace-handoff', R, TR.championship, [
       [say('ness', 'Do. And write to me. Doctors like letters; they’re the only post we enjoy.')],
     ],
   ),
+  say('varrow', 'The gate home is at Barleygate, west of Stepvale.', 'Safe road, traveller.'),
   setFlag(TR.handoffDone),
 ]);
 
@@ -413,6 +443,7 @@ const mistcloister = scene('terrace-mistcloister', R, TR.arrived, [
     'The keepers say the mountain keeps its own time.',
     'Lately it keeps it badly. The snow on the roof melts at night.',
   ),
+  say('novice-keeper', 'Keeper Varrow is by the elder grove sign, in the square.'),
 ]);
 
 const ropehang = scene('terrace-ropehang', R, TR.arrived, [
@@ -422,13 +453,15 @@ const ropehang = scene('terrace-ropehang', R, TR.arrived, [
     [say('ropehang-warden', 'A ranked trainer on my bridge. The wind is not impressed. Mind it.')],
   ),
   say('ropehang-warden', 'Wind picks a side up here. Today it picked the gorge. Hold on.'),
+  say('ropehang-warden', 'The bridge east goes to Cinder Gorge. The hall is just north of here.'),
 ]);
 
 const saltstair = scene('terrace-saltstair', R, TR.arrived, [
   say('saltstair-ferry-hand', 'The lake’s up a hand’s width a week. We moved the quay twice this month.'),
   say(
     'saltstair-ferry-hand',
-    'Good for the ferries. Bad for the houses by the water. Depends where you sleep.',
+    'Good for the ferries. Bad for the houses by the water.',
+    'Want to go out on the lake? The boat-hand lends skiffs.',
   ),
 ]);
 

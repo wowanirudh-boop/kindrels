@@ -60,6 +60,9 @@ export const AREA = defineArea({
     },
   ],
   objects: [
+    // Services, townsfolk and travellers (track ENTRY-terrace).
+    { kind: 'npc', id: 'barley-herder', x: 40, y: 11, facing: 'down' },
+    { kind: 'npc', id: 'route-climber', x: 8, y: 10, facing: 'down' },
     {
       kind: 'sign',
       id: 'route-sign',
