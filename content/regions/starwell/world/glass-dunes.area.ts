@@ -4,6 +4,7 @@
  * and a ring of sun-clock pillars. The tomb door in the north wall leads down into the sun tombs.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { STARWELL_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -98,6 +99,10 @@ export const AREA = defineArea({
     // Travellers with tips (track ENTRY-starwell).
     { kind: 'npc', id: 'dune-hiker', x: 24, y: 10, facing: 'down' },
     { kind: 'npc', id: 'pillar-surveyor', x: 45, y: 20, facing: 'left' },
+    // NPC-REGION: living NPCs (gifts, the quest, pickups).
+    pickup(2, 26, 'field-orb', { qty: 2 }),
+    pickup(54, 1, 'mending-salve', { hidden: true }),
+    pickup(46, 19, 'keen-orb', { hidden: true }),
   ],
   habitats: [
     { habitatId: 'glass-dunes-scrub', rect: [6, 3, 16, 7] },

@@ -4,6 +4,7 @@
  * forest.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { STARWELL_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -95,12 +96,15 @@ const TOWN = defineArea({
       text: 'The Grassreach sun-clock. The lamps are lit by its evening shadow.',
     },
     { kind: 'npc', id: 'pillar-scholar', x: 11, y: 23, facing: 'left' },
-    { kind: 'npc', id: 'goat-herder', x: 26, y: 10, facing: 'down' },
+    { kind: 'npc', id: 'goat-herder', x: 26, y: 10, facing: 'down', wander: { radius: 2 } },
     // More townsfolk (track ENTRY-starwell).
     { kind: 'npc', id: 'grassreach-porter', x: 26, y: 8, facing: 'down' },
-    { kind: 'npc', id: 'steppe-rider', x: 5, y: 10, facing: 'down' },
+    { kind: 'npc', id: 'steppe-rider', x: 5, y: 10, facing: 'down', wander: { radius: 2 } },
     { kind: 'npc', id: 'lantern-maker', x: 14, y: 11, facing: 'down' },
-    { kind: 'npc', id: 'tea-seller', x: 25, y: 20, facing: 'down' },
+    { kind: 'npc', id: 'tea-seller', x: 25, y: 20, facing: 'down', wander: { radius: 1 } },
+    // NPC-REGION: living NPCs (gifts, the quest, pickups).
+    { kind: 'npc', id: 'sundial-keeper', x: 20, y: 10, facing: 'down' },
+    pickup(38, 1, 'field-orb', { qty: 2 }),
   ],
   spawn: { x: 2, y: 14, facing: 'right' },
 });

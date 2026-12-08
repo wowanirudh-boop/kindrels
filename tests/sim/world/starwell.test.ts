@@ -246,8 +246,12 @@ describe('the Starwell areas', () => {
   });
 
   it('keeps the walking order of the items: sand, water, climb, light, dig all come from the region', () => {
-    const items = OWN.flatMap((a) => a.objects.flatMap((o) => (o.kind === 'item' ? [o.itemId] : [])));
-    expect(new Set(items)).toEqual(new Set(STARWELL_REGION.travelItems.map((t) => t.itemId)));
+    const travel = new Set(STARWELL_REGION.travelItems.map((t) => t.itemId as string));
+    // Pickups (track NPC-REGION) are not travel items; every travel item still lies in the region.
+    const items = OWN.flatMap((a) =>
+      a.objects.flatMap((o) => (o.kind === 'item' ? [o.itemId as string] : [])),
+    );
+    expect(new Set(items.filter((i) => travel.has(i)))).toEqual(travel);
   });
 
   it('puts every dig spot on a floor tile the Survey Pick can use', () => {

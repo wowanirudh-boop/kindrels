@@ -22,6 +22,18 @@ export interface Kit {
   dispose(): void;
 }
 
+/**
+ * The player's text size for every kit on the page (UX-W1: the in-world menu's Options): kits
+ * created later start with it, and live kits take it at once. A kit's own `setLook` still wins.
+ */
+let sharedTextScale: KitLook['textScale'] | null = null;
+const liveKits = new Set<(textScale: KitLook['textScale']) => void>();
+
+export function setSharedTextScale(textScale: KitLook['textScale']): void {
+  sharedTextScale = textScale;
+  for (const fn of liveKits) fn(textScale);
+}
+
 export function createKit(root: HTMLElement, input: WindowInput, viewport: ViewportService): Kit {
   ensureKitStyles(root.ownerDocument);
   root.classList.add('kr-root');
@@ -29,7 +41,11 @@ export function createKit(root: HTMLElement, input: WindowInput, viewport: Viewp
   const toasts = h('div', { class: 'kr-toasts', 'aria-live': 'polite', role: 'status' });
   overlay.append(toasts);
   root.append(overlay);
-  let look = { ...DEFAULT_LOOK, motion: prefersReducedMotion(root) ? 'reduced' : 'full' } as KitLook;
+  let look = {
+    ...DEFAULT_LOOK,
+    motion: prefersReducedMotion(root) ? 'reduced' : 'full',
+    ...(sharedTextScale !== null ? { textScale: sharedTextScale } : {}),
+  } as KitLook;
   const apply = (v: Viewport) => {
     applyTokens(root, v.k, look);
     root.dataset.krLayout = v.layout;
@@ -40,6 +56,11 @@ export function createKit(root: HTMLElement, input: WindowInput, viewport: Viewp
   };
   apply(viewport.get());
   const unsub: Unsubscribe = viewport.onChange(apply);
+  const onShared = (textScale: KitLook['textScale']) => {
+    look = { ...look, textScale };
+    apply(viewport.get());
+  };
+  liveKits.add(onShared);
   return {
     root,
     input,
@@ -52,7 +73,10 @@ export function createKit(root: HTMLElement, input: WindowInput, viewport: Viewp
       apply(viewport.get());
     },
     k: () => viewport.get().k,
-    dispose: () => unsub(),
+    dispose: () => {
+      unsub();
+      liveKits.delete(onShared);
+    },
   };
 }
 

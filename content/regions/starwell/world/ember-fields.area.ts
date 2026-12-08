@@ -4,6 +4,7 @@
  * in the rock lead down into the crater core.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { STARWELL_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -106,6 +107,9 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'camp-sign', x: 36, y: 21, text: 'Prospectors: claims staked here.' },
     // Travellers with tips (track ENTRY-starwell).
     { kind: 'npc', id: 'ember-pilgrim', x: 5, y: 14, facing: 'down' },
+    // NPC-REGION: living NPCs (gifts, the quest, pickups).
+    pickup(46, 1, 'deep-salve'),
+    pickup(46, 13, 'damp-moss', { hidden: true }),
   ],
   habitats: [
     { habitatId: 'ember-fields-cinder', rect: [8, 4, 16, 8] },

@@ -18,12 +18,16 @@ import type { Capability } from '../../../contracts/world';
 import {
   type AreaLookup,
   type CompiledArea,
+  DIR_DELTA,
   type Direction,
   elevationAt,
   flagsAt,
+  gateAt,
+  inBounds,
   type StepBlock,
   stepSpeed,
   tryStep,
+  warpAt,
 } from '../../../engine/world/format';
 
 /** How long a scripted actor waits before retrying a step another actor blocks (ms). */
@@ -57,6 +61,66 @@ export function npcStep(
   return { ok: true, x: r.x, y: r.y, z: r.z, tiles: r.tiles, durationMs: (1000 / speed.tilesPerS) * r.tiles };
 }
 
+// ---- Wandering (track NPC-CORE) -------------------------------------------------------------
+
+/** A wanderer's pause between strolls, in ms: from `WANDER_IDLE_MS[0]` up to `[1]`. */
+export const WANDER_IDLE_MS = [1600, 4200] as const;
+const WANDER_DIRS: readonly Direction[] = ['up', 'down', 'left', 'right'];
+
+/**
+ * A deterministic roll (an unsigned 32-bit integer) for the `n`-th decision of NPC `id` in
+ * `areaId`, from the session's `seed`: the same seed walks every wanderer the same way, so tests
+ * can replay it. FNV-1a over the key, then a final avalanche.
+ */
+export function wanderRoll(seed: number, areaId: string, id: string, n: number): number {
+  let h = 0x811c9dc5 ^ (seed >>> 0);
+  const key = `${areaId}/${id}/${n}`;
+  for (let i = 0; i < key.length; i++) h = Math.imul(h ^ key.charCodeAt(i), 0x01000193);
+  h ^= h >>> 16;
+  h = Math.imul(h, 0x85ebca6b);
+  h ^= h >>> 13;
+  h = Math.imul(h, 0xc2b2ae35);
+  h ^= h >>> 16;
+  return h >>> 0;
+}
+
+/**
+ * Tiles a wanderer never steps onto: every warp and gate tile, and the tile in front of each
+ * warp or gate (where an arriving player steps out, and where a player walks to use it). Keyed
+ * `y * width + x`.
+ */
+export function wanderForbidden(area: CompiledArea): Set<number> {
+  const out = new Set<number>();
+  const add = (x: number, y: number) => {
+    if (inBounds(area, x, y)) out.add(y * area.width + x);
+  };
+  const around = (x: number, y: number) => {
+    add(x, y);
+    for (const d of WANDER_DIRS) add(x + DIR_DELTA[d].dx, y + DIR_DELTA[d].dy);
+  };
+  for (const w of area.warps) around(w.x, w.y);
+  for (const g of area.gates) {
+    const [gx, gy, gw, gh] = g.rect;
+    for (let y = gy; y < gy + gh; y++) for (let x = gx; x < gx + gw; x++) around(x, y);
+  }
+  return out;
+}
+
+/** Whether a wanderer with home `home` and `radius` may step onto (x, y) of `area`. */
+export function wanderAllowed(
+  area: CompiledArea,
+  forbidden: ReadonlySet<number>,
+  home: { x: number; y: number },
+  radius: number,
+  x: number,
+  y: number,
+): boolean {
+  if (!inBounds(area, x, y)) return false;
+  if (Math.abs(x - home.x) > radius || Math.abs(y - home.y) > radius) return false;
+  if (forbidden.has(y * area.width + x)) return false;
+  return !warpAt(area, x, y) && !gateAt(area, x, y);
+}
+
 /** How an NPC is drawn: read by the actor stage. */
 export interface NpcPose {
   /** The tile it stands on (the one it is leaving, mid-step). */
@@ -82,6 +146,10 @@ export interface NpcWalkWorld {
   release(area: CompiledArea, x: number, y: number): void;
   /** The NPC's pose changed (the stage redraws it). */
   pose?(areaId: AreaId, id: string, pose: NpcPose): void;
+  /** Wanderers hold still while this holds (a dialogue, a script, a battle). */
+  paused?(): boolean;
+  /** The seed of the wanderers' rolls (default 0). */
+  seed?: number;
 }
 
 interface Walk {
@@ -116,6 +184,8 @@ interface LiveNpc {
   walking: boolean;
   dist: number;
   walk: Walk | null;
+  /** Set for an NPC with `wander`: its home tile, radius and the time to its next stroll. */
+  wander?: { home: { x: number; y: number }; radius: number; idleMs: number; n: number };
 }
 
 /** Safety bound on steps started per NPC in one update. */
@@ -125,8 +195,143 @@ const MAX_STEPS_PER_UPDATE = 8;
 export class NpcWalks {
   private readonly live = new Map<AreaId, Map<string, LiveNpc>>();
   private readonly walking = new Set<LiveNpc>();
+  /** Wandering NPCs of the areas on screen, and each area's forbidden tiles. */
+  private readonly wanderers = new Set<LiveNpc>();
+  private readonly forbidden = new Map<AreaId, Set<number>>();
 
   constructor(private readonly world: NpcWalkWorld) {}
+
+  /**
+   * Starts the wanderers (NPCs with `wander`) of the given areas, the ones on screen; those of
+   * other areas stop (and `retain` sends them home). Safe to call every time the views change.
+   */
+  wanderIn(areaIds: Iterable<AreaId>): void {
+    const keep = new Set(areaIds);
+    for (const n of this.wanderers) if (!keep.has(n.area.meta.id)) this.wanderers.delete(n);
+    for (const areaId of keep) {
+      const area = this.world.lookup(areaId);
+      if (!area) continue;
+      for (const o of area.objects) {
+        if (o.kind !== 'npc' || !o.wander || o.wander.radius < 1) continue;
+        const n = this.npc(areaId, o.id);
+        if (!n || this.wanderers.has(n)) continue;
+        n.wander ??= { home: { x: o.x, y: o.y }, radius: o.wander.radius, idleMs: 0, n: 0 };
+        n.wander.idleMs = this.idleFor(n);
+        this.wanderers.add(n);
+      }
+    }
+  }
+
+  /** Whether NPC `id` of `areaId` wanders (and is wandering now). */
+  isWandering(areaId: AreaId, id: string): boolean {
+    const n = this.live.get(areaId)?.get(id);
+    return !!n && this.wanderers.has(n);
+  }
+
+  /**
+   * The player pushes into a wanderer standing at (x, y) of `areaId` from (fromX, fromY): the
+   * wanderer swaps places with the player, walking to the player's tile over `durationMs` (the
+   * playtest complaint "NPCs block the road"). False, and nothing changes, when no idle
+   * wanderer stands there.
+   */
+  yieldTo(areaId: AreaId, x: number, y: number, fromX: number, fromY: number, durationMs: number): boolean {
+    const n = [...(this.live.get(areaId)?.values() ?? [])].find((m) => m.x === x && m.y === y);
+    if (!n || !this.wanderers.has(n) || n.walk) return false;
+    const dx = fromX - x;
+    const dy = fromY - y;
+    if (Math.abs(dx) + Math.abs(dy) !== 1) return false;
+    const dir = WANDER_DIRS.find((d) => DIR_DELTA[d].dx === dx && DIR_DELTA[d].dy === dy) as Direction;
+    this.world.release(n.area, x, y);
+    this.world.claim(n.area, fromX, fromY);
+    n.facing = dir;
+    n.walking = true;
+    n.walk = {
+      path: [],
+      i: 0,
+      tries: 0,
+      waitMs: 0,
+      step: {
+        fromX: x,
+        fromY: y,
+        toX: fromX,
+        toY: fromY,
+        toZ: elevationAt(n.area, fromX, fromY),
+        tiles: 1,
+        dist0: n.dist,
+      },
+      elapsedMs: 0,
+      durationMs: Math.max(1, durationMs),
+      done: () => undefined,
+    };
+    this.walking.add(n);
+    if (n.wander) n.wander.idleMs = this.idleFor(n);
+    this.world.pose?.(n.area.meta.id, n.id, n);
+    return true;
+  }
+
+  private idleFor(n: LiveNpc): number {
+    const w = n.wander;
+    if (!w) return 0;
+    const r = wanderRoll(this.world.seed ?? 0, n.area.meta.id, n.id, w.n++);
+    return WANDER_IDLE_MS[0] + (r % (WANDER_IDLE_MS[1] - WANDER_IDLE_MS[0]));
+  }
+
+  private forbiddenOf(area: CompiledArea): Set<number> {
+    let f = this.forbidden.get(area.meta.id);
+    if (!f) {
+      f = wanderForbidden(area);
+      this.forbidden.set(area.meta.id, f);
+    }
+    return f;
+  }
+
+  /** One wanderer's idle time passes; at its end it tries one step in a rolled direction. */
+  private stroll(n: LiveNpc, dtMs: number): void {
+    const w = n.wander;
+    if (!w || n.walk) return;
+    w.idleMs -= dtMs;
+    if (w.idleMs > 0) return;
+    const r = wanderRoll(this.world.seed ?? 0, n.area.meta.id, n.id, w.n++);
+    // Strays drift home: past half the radius, half the rolls point back.
+    const off = { dx: n.x - w.home.x, dy: n.y - w.home.y };
+    let dir = WANDER_DIRS[r % 4] as Direction;
+    if ((r >>> 8) % 2 === 0 && Math.max(Math.abs(off.dx), Math.abs(off.dy)) * 2 > w.radius)
+      dir =
+        Math.abs(off.dx) >= Math.abs(off.dy) ? (off.dx > 0 ? 'left' : 'right') : off.dy > 0 ? 'up' : 'down';
+    w.idleMs = this.idleFor(n);
+    const tx = n.x + DIR_DELTA[dir].dx;
+    const ty = n.y + DIR_DELTA[dir].dy;
+    if (!wanderAllowed(n.area, this.forbiddenOf(n.area), w.home, w.radius, tx, ty)) {
+      // A blocked stroll only turns the NPC, as a person looking around.
+      n.facing = dir;
+      this.world.pose?.(n.area.meta.id, n.id, n);
+      return;
+    }
+    if (this.world.occupied(n.area, tx, ty)) return;
+    const s = npcStep(n.area, n.x, n.y, n.z, dir, (x, y) => this.world.occupied(n.area, x, y));
+    if (!s.ok || s.tiles !== 1) {
+      n.facing = dir;
+      this.world.pose?.(n.area.meta.id, n.id, n);
+      return;
+    }
+    n.walk = {
+      path: [dir],
+      i: 0,
+      tries: 0,
+      waitMs: 0,
+      step: null,
+      elapsedMs: 0,
+      durationMs: 0,
+      done: () => undefined,
+    };
+    this.walking.add(n);
+    this.advance(n, 0);
+    // A stroll never waits on a blocked tile: drop the rest if it did not start.
+    if (n.walk && !n.walk.step) {
+      n.walk = null;
+      this.walking.delete(n);
+    }
+  }
 
   /** The live record of an NPC, made from its authored object on first use. */
   private npc(areaId: AreaId, id: string): LiveNpc | undefined {
@@ -209,9 +414,11 @@ export class NpcWalks {
     return o?.kind === 'npc' ? { x: o.x, y: o.y, facing: o.facing ?? 'down' } : undefined;
   }
 
-  /** Advances every walk by `dtMs`. */
+  /** Advances every walk by `dtMs`, and the wanderers' strolls unless paused. */
   update(dtMs: number): void {
     for (const n of this.walking) this.advance(n, dtMs);
+    if (this.wanderers.size === 0 || this.world.paused?.()) return;
+    for (const n of this.wanderers) this.stroll(n, dtMs);
   }
 
   /** Sends every NPC's pose to the world again (the stage rebuilt an area). */
@@ -230,6 +437,7 @@ export class NpcWalks {
       if (keep(areaId)) continue;
       this.live.delete(areaId);
       for (const n of byId.values()) {
+        this.wanderers.delete(n);
         const w = n.walk;
         n.walk = null;
         this.walking.delete(n);

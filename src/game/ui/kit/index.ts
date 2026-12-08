@@ -8,7 +8,7 @@ export * from './focus';
 export * from './focusDom';
 export { ICONS, type IconName } from './icons';
 export { editText, OSK_ROWS, type TextInputOptions, textInput } from './keyboard';
-export { createKit, type Kit } from './kit';
+export { createKit, type Kit, setSharedTextScale } from './kit';
 export * from './layout';
 export * from './overlays';
 export * from './tokens';

@@ -3,6 +3,7 @@
  * dune-grass patches and the shallows (the coast's water habitat, reached with the Reed Skiff).
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { STARWELL_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -81,6 +82,9 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'shallows-sign', x: 25, y: 18, text: 'The shallows: a skiff paddles them safely.' },
     // Travellers with tips (track ENTRY-starwell).
     { kind: 'npc', id: 'coast-walker', x: 24, y: 15, facing: 'down' },
+    // NPC-REGION: living NPCs (gifts, the quest, pickups).
+    pickup(50, 3, 'shore-orb', { qty: 2 }),
+    pickup(1, 19, 'deep-salve', { hidden: true }),
   ],
   habitats: [
     { habitatId: 'fog-coast-dunegrass', rect: [6, 4, 16, 9] },

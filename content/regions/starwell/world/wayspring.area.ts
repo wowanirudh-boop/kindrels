@@ -5,6 +5,7 @@
  * `STARWELL_INTRO` in `./scripts.ts`). No wild grass. The road runs east into Oasis Rest.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { STARWELL_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -100,10 +101,15 @@ const TOWN = defineArea({
     { kind: 'npc', id: 'water-carrier', x: 24, y: 7, facing: 'down' },
     { kind: 'npc', id: 'gate-scout', x: 10, y: 9, facing: 'down' },
     { kind: 'npc', id: 'young-challenger', x: 26, y: 10, facing: 'left' },
-    { kind: 'npc', id: 'fruit-seller', x: 22, y: 16, facing: 'up' },
+    { kind: 'npc', id: 'fruit-seller', x: 22, y: 16, facing: 'up', wander: { radius: 2 } },
     { kind: 'npc', id: 'rug-weaver', x: 14, y: 20, facing: 'down' },
-    { kind: 'npc', id: 'old-drover', x: 25, y: 23, facing: 'down' },
-    { kind: 'npc', id: 'spring-kid', x: 17, y: 24, facing: 'left' },
+    { kind: 'npc', id: 'old-drover', x: 25, y: 23, facing: 'down', wander: { radius: 1 } },
+    { kind: 'npc', id: 'spring-kid', x: 17, y: 24, facing: 'left', wander: { radius: 2 } },
+    // NPC-REGION: living NPCs (gifts, the quest, pickups).
+    { kind: 'npc', id: 'orb-giver', x: 9, y: 24, facing: 'right' },
+    { kind: 'npc', id: 'held-tutor', x: 20, y: 8, facing: 'down' },
+    { kind: 'npc', id: 'draught-giver', x: 27, y: 16, facing: 'down' },
+    pickup(30, 26, 'field-orb', { qty: 2 }),
   ],
   spawn: { x: 1, y: 13, facing: 'right' },
 });

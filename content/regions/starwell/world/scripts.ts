@@ -10,7 +10,8 @@
  */
 import type { EventCmd } from '../../../../src/contracts/story';
 import { storeId } from '../../../_lib/services';
-import { type TownTrigger, townsfolkFor } from '../../../_lib/townsfolk';
+import { sideQuest } from '../../../_lib/sideQuest';
+import { hallWon, react, type TownTrigger, townsfolkFor } from '../../../_lib/townsfolk';
 import type { InteractTrigger } from '../../../hub/world/scripts';
 import { STORE_REGULAR } from './store-regular';
 
@@ -150,6 +151,19 @@ const T = townsfolkFor('starwell');
 /** Story flags the towns react to (`SW` in `../story/spine.ts`). */
 const STORY_DONE = 'starwell-story-done';
 const CLUE_FOUND = 'starwell-clue';
+const CARAVAN_MET = 'starwell-caravan-met';
+const CLAIM_MET = 'starwell-claim-met';
+const OBSERVATORY_MET = 'starwell-observatory-met';
+const GUARDIAN_WOKE = 'starwell-guardian-woke';
+const GUARDIAN_CALMED = 'starwell-guardian-calmed';
+const CHAMPIONSHIP = 'starwell-championship-complete';
+/** The crests (track NPC-REGION): the first is Canyonmouth's, in hall story order. */
+const CREST_CANYON = hallWon('starwell-canyonmouth');
+const CREST_PILLARS = hallWon('starwell-grassreach');
+const CREST_NIGHT = hallWon('starwell-nightwatch');
+const CREST_WHARF = hallWon('starwell-fogwharf');
+const CREST_EMBER = hallWon('starwell-ember');
+const CREST_DOME = hallWon('starwell-starwell');
 
 // ---- The region intro (track ENTRY-starwell) ----------------------------------------------
 
@@ -236,12 +250,25 @@ export const STARWELL_TOWNSFOLK: readonly TownTrigger[] = [
     folk: [
       {
         speaker: 'Caravan driver',
-        lines: [
-          ['Every town out here has a red roof like this one.', 'Rest is free. Rest before every hall.'],
-        ],
+        lines: react(
+          { lines: [['Every town out here has a mending house.', 'Rest is free. Rest before every hall.']] },
+          {
+            flag: CARAVAN_MET,
+            lines: [
+              [
+                'You sat at Hesper’s fire? Then you’ve had the camp tea.',
+                'Strong enough to stand a spoon in.',
+              ],
+            ],
+          },
+          {
+            flag: STORY_DONE,
+            lines: [['My route has water at every stop again.', 'I drive slower now. No need to rush.']],
+          },
+        ),
       },
       {
-        speaker: 'Resident',
+        speaker: 'Neighbour Sami',
         lines: [
           ['The dunes past Oasis Rest drain a team fast.', 'Turn back to rest before your Kindrels tire.'],
         ],
@@ -252,12 +279,12 @@ export const STARWELL_TOWNSFOLK: readonly TownTrigger[] = [
     lines: [['Orbs to catch with, salves for the road.', 'Buy a few orbs before the dunes.']],
     folk: [
       {
-        speaker: 'Shopper',
+        speaker: 'Shopper Dara',
         lines: [['Five orbs and two salves will see you to Canyonmouth.', 'Catch a Grass type on the way.']],
       },
     ],
   }),
-  T.folk(storeId('wayspring'), STORE_REGULAR, 'Regular', [
+  T.folk(storeId('wayspring'), STORE_REGULAR, 'Regular Bo', [
     ['Wear a wild Kindrel down before you throw an orb.', 'Full-strength ones break free.'],
   ]),
   T.folk('wayspring', GATE_WARDEN, 'Gate warden', [
@@ -265,29 +292,100 @@ export const STARWELL_TOWNSFOLK: readonly TownTrigger[] = [
     ['First hall: Canyonmouth, east. It trains Rock types.', 'Bring Grass or Water.'],
     ['Oasis Rest is just east. The oasis keeper is waiting.'],
   ]),
-  T.folk('wayspring', 'spring-tender', 'Spring tender', {
-    flag: STORY_DONE,
-    before: [
-      ['I clean this spring every morning.', 'It runs lower every week. It never did before.'],
-      ['The caravan folk by the salt lake say the same.', 'Ask them, if you pass that way.'],
-    ],
-    after: [['The spring is rising again. Slowly.', 'I knew it would, once the blasting stopped.']],
-  }),
-  T.folk('wayspring', 'water-carrier', 'Water carrier', {
-    flag: STORY_DONE,
-    before: [
-      ['I carry water to Oasis Rest. Their well is low.', 'They say the crater mine shakes the ground.'],
-    ],
-    after: [['Oasis Rest has its own water again.', 'I carry tea now. Much lighter.']],
-  }),
-  T.folk('wayspring', 'gate-scout', 'Scout', [
-    ['Want to catch Kindrels? Go east past Oasis Rest.', 'The low scrub on the Glass Dunes is full of them.'],
-    ['North of Oasis Rest, the Steppe Road has Fighting types.', 'They are good against Rock.'],
-  ]),
-  T.folk('wayspring', 'young-challenger', 'Young challenger', [
-    ['I lost at Canyonmouth Hall. Twice!', 'Their Rock types shrug off everything I have.'],
-    ['Next time I’m bringing a Grass type. Or two.'],
-  ]),
+  T.folk(
+    'wayspring',
+    'spring-tender',
+    'Spring tender',
+    react(
+      {
+        lines: [
+          ['I clean this spring every morning.', 'It runs lower every week. It never did before.'],
+          ['The caravan folk by the salt lake say the same.', 'Ask them, if you pass that way.'],
+        ],
+      },
+      {
+        flag: CARAVAN_MET,
+        lines: [['You met the Duneward caravan?', 'Then you know. It isn’t just my spring.']],
+      },
+      {
+        flag: GUARDIAN_CALMED,
+        emote: '…',
+        lines: [['The ground felt still last night.', 'First time in months. Did you feel it too?']],
+      },
+      {
+        flag: STORY_DONE,
+        emote: '♪',
+        lines: [['The spring is rising again. Slowly.', 'I knew it would, once the blasting stopped.']],
+      },
+    ),
+  ),
+  T.folk(
+    'wayspring',
+    'water-carrier',
+    'Water carrier',
+    react(
+      {
+        lines: [
+          ['I carry water to Oasis Rest. Their well is low.', 'They say the crater mine shakes the ground.'],
+        ],
+      },
+      {
+        flag: CREST_CANYON,
+        emote: '!',
+        lines: [['Is that the canyon crest? Let me see!', 'The carvers in Canyonmouth will be proud.']],
+      },
+      {
+        flag: STORY_DONE,
+        lines: [['Oasis Rest has its own water again.', 'I carry tea now. Much lighter.']],
+      },
+    ),
+  ),
+  T.folk(
+    'wayspring',
+    'gate-scout',
+    'Scout',
+    react(
+      {
+        lines: [
+          [
+            'Want to catch Kindrels? Go east past Oasis Rest.',
+            'The low scrub on the Glass Dunes is full of them.',
+          ],
+          ['North of Oasis Rest, the Steppe Road has Fighting types.', 'They are good against Rock.'],
+        ],
+      },
+      {
+        flag: CREST_CANYON,
+        lines: [['One crest down. Grassreach Hall is next.', 'Take the Steppe Road north of Oasis Rest.']],
+      },
+      {
+        flag: CREST_NIGHT,
+        lines: [['Three crests! The coast is next.', 'Find the skiff at the dune pool first.']],
+      },
+    ),
+  ),
+  T.folk(
+    'wayspring',
+    'young-challenger',
+    'Young challenger',
+    react(
+      {
+        lines: [
+          ['I lost at Canyonmouth Hall. Twice!', 'Their Rock types shrug off everything I have.'],
+          ['Next time I’m bringing a Grass type. Or two.'],
+        ],
+      },
+      {
+        flag: CREST_CANYON,
+        emote: '!',
+        lines: [['You beat the canyon master? Already?', 'Show me how! No, wait. I’ll work it out.']],
+      },
+      {
+        flag: CREST_DOME,
+        lines: [['Six crests. I have one.', 'One is a start. That’s what you said, right?']],
+      },
+    ),
+  ),
   T.folk('wayspring', 'fruit-seller', 'Fruit seller', [
     ['Dates from the spring palms. Sweetest in the desert.', 'Not for sale today. I ate them.'],
   ]),
@@ -297,7 +395,7 @@ export const STARWELL_TOWNSFOLK: readonly TownTrigger[] = [
   T.folk('wayspring', 'old-drover', 'Old drover', [
     ['Walk at dawn or dusk. Noon sand burns paws.', 'Your Kindrels will thank you.'],
   ]),
-  T.folk('wayspring', 'spring-kid', 'Kid', [
+  T.folk('wayspring', 'spring-kid', 'Spring kid', [
     ['The gate warden knows everyone who comes through.', 'She said you’re the first today!'],
   ]),
   // Oasis Rest.
@@ -306,7 +404,7 @@ export const STARWELL_TOWNSFOLK: readonly TownTrigger[] = [
     farewell: ['Rested and ready. The dunes are east.'],
     folk: [
       {
-        speaker: 'Visitor',
+        speaker: 'Visitor Lark',
         lines: [
           [
             'Nightwatch Hall is next door, and it battles in the dark.',
@@ -315,7 +413,7 @@ export const STARWELL_TOWNSFOLK: readonly TownTrigger[] = [
         ],
       },
       {
-        speaker: 'Resident',
+        speaker: 'Old Halim',
         lines: [
           ['Take treads from the trader’s crate before the dunes.', 'Deep sand is slow going without them.'],
         ],
@@ -330,47 +428,142 @@ export const STARWELL_TOWNSFOLK: readonly TownTrigger[] = [
     },
     folk: [
       {
-        speaker: 'Shopper',
+        speaker: 'Shopper Kemi',
         lines: [['The Glass Dunes are long. Carry salves', 'so you can heal between battles.']],
       },
     ],
   }),
-  T.folk(storeId('oasis-rest'), STORE_REGULAR, 'Regular', [
-    ['North of here, the Steppe Road has Fighting types.', 'They hit Rock hard. Good for Canyonmouth.'],
-  ]),
-  T.folk('oasis-rest', 'oasis-keeper', 'Oasis keeper', {
-    flag: STORY_DONE,
-    before: [
-      [
-        'My well dropped again overnight.',
-        'Duneward’s caravan knows more. They camp by the salt lake, south.',
-      ],
-    ],
-    after: [
-      ['The well is rising. Slow and honest.', 'The young ones by the pool sleep through the night again.'],
-    ],
-  }),
-  T.folk('oasis-rest', 'oasis-nomad', 'Duneward rider', {
-    flag: STORY_DONE,
-    before: [['My people packed Duneward onto wagons.', 'They camp by the salt lake now, south of here.']],
-    after: [['Duneward can stay put now. The wells will fill.', 'First time in a year I’ve unpacked a cup.']],
-  }),
-  T.folk('oasis-rest', 'petition-courier', 'Courier', {
-    flag: STORY_DONE,
-    before: [
-      [
-        'I run petitions from the observatory to every town.',
-        'The mine boss signs them all. He never reads them.',
-      ],
-    ],
-    after: [['No more petitions. They wrote a charter instead.', 'I ran that too. Best run of my life.']],
-  }),
-  T.folk('oasis-rest', 'pool-child', 'Child', [
-    ['Young Kindrels sleep by the pool in the heat.', 'Shh. Don’t wake them.'],
-  ]),
-  T.folk('oasis-rest', 'hall-watcher', 'Hall watcher', [
-    ['Nightwatch Hall battles in the dark. It’s tough.', 'Most trainers win at Canyonmouth first.'],
-  ]),
+  T.folk(
+    storeId('oasis-rest'),
+    STORE_REGULAR,
+    'Regular Ama',
+    react(
+      {
+        lines: [
+          ['North of here, the Steppe Road has Fighting types.', 'They hit Rock hard. Good for Canyonmouth.'],
+        ],
+      },
+      {
+        flag: CREST_PILLARS,
+        lines: [['Two crests? Nightwatch Hall is right here.', 'Bring Kindrels that see well in the dark.']],
+      },
+    ),
+  ),
+  T.folk(
+    'oasis-rest',
+    'oasis-keeper',
+    'Oasis keeper',
+    react(
+      {
+        lines: [
+          [
+            'My well dropped again overnight.',
+            'Duneward’s caravan knows more. They camp by the salt lake, south.',
+          ],
+        ],
+      },
+      {
+        flag: CARAVAN_MET,
+        lines: [['Hesper told you about the cracked wells?', 'Then see the crater. Up the slot canyon.']],
+      },
+      {
+        flag: GUARDIAN_CALMED,
+        lines: [['The old ones say the tomb guardian sleeps again.', 'I hope the water heard the news.']],
+      },
+      {
+        flag: STORY_DONE,
+        emote: '♪',
+        lines: [
+          [
+            'The well is rising. Slow and honest.',
+            'The young ones by the pool sleep through the night again.',
+          ],
+        ],
+      },
+    ),
+  ),
+  T.folk(
+    'oasis-rest',
+    'oasis-nomad',
+    'Duneward rider',
+    react(
+      {
+        lines: [['My people packed Duneward onto wagons.', 'They camp by the salt lake now, south of here.']],
+      },
+      {
+        flag: CARAVAN_MET,
+        lines: [['Hesper says you listened. Most people don’t.', 'Come by the fire again. There’s tea.']],
+      },
+      {
+        flag: STORY_DONE,
+        lines: [
+          ['Duneward can stay put now. The wells will fill.', 'First time in a year I’ve unpacked a cup.'],
+        ],
+      },
+    ),
+  ),
+  T.folk(
+    'oasis-rest',
+    'petition-courier',
+    'Courier Jem',
+    react(
+      {
+        lines: [
+          [
+            'I run petitions from the observatory to every town.',
+            'The mine boss signs them all. He never reads them.',
+          ],
+        ],
+      },
+      {
+        flag: CLAIM_MET,
+        lines: [['You met Moreno? Loud, isn’t he?', 'He signed three petitions while I stood there.']],
+      },
+      {
+        flag: STORY_DONE,
+        lines: [['No more petitions. They wrote a charter instead.', 'I ran that too. Best run of my life.']],
+      },
+    ),
+  ),
+  T.folk(
+    'oasis-rest',
+    'pool-child',
+    'Pool child',
+    react(
+      { lines: [['Young Kindrels sleep by the pool in the heat.', 'Shh. Don’t wake them.']] },
+      {
+        flag: CREST_CANYON,
+        emote: '♪',
+        lines: [['A real crest! Can I hold it?', 'Shh. Quietly. They’re still asleep.']],
+      },
+    ),
+  ),
+  T.folk(
+    'oasis-rest',
+    'hall-watcher',
+    'Hall watcher',
+    react(
+      {
+        lines: [
+          ['Nightwatch Hall battles in the dark. It’s tough.', 'Most trainers win at Canyonmouth first.'],
+        ],
+      },
+      {
+        flag: CREST_CANYON,
+        lines: [['The canyon crest! Good start.', 'Win at Grassreach too, then try the dark.']],
+      },
+      {
+        flag: CREST_NIGHT,
+        emote: '!',
+        lines: [
+          [
+            'You won in the dark! I heard it from out here.',
+            'Fogwharf Hall is on the coast. Take the skiff.',
+          ],
+        ],
+      },
+    ),
+  ),
   T.folk('oasis-rest', 'dune-guide', 'Dune guide', [
     [
       'East is the Glass Dunes. Catch in the low scrub.',
@@ -384,12 +577,12 @@ export const STARWELL_TOWNSFOLK: readonly TownTrigger[] = [
     farewell: ['Patched and rested. Good luck in the hall.'],
     folk: [
       {
-        speaker: 'Climber',
+        speaker: 'Climber Juno',
         lines: [['The hall master uses heavy Rock types.', 'Lead with Grass or Water and rest here after.']],
       },
       {
-        speaker: 'Resident',
-        lines: [['The slot canyon has no red roof inside.', 'Come back up here to rest before you go deep.']],
+        speaker: 'Rope maker Tess',
+        lines: [['The slot canyon has no mending house.', 'Come back up here to rest before you go deep.']],
       },
     ],
   }),
@@ -397,38 +590,99 @@ export const STARWELL_TOWNSFOLK: readonly TownTrigger[] = [
     lines: [['Orbs, salves and charms.', 'Grapple lines are the guide’s, by the crate.']],
     folk: [
       {
-        speaker: 'Shopper',
+        speaker: 'Shopper Rafi',
         lines: [['Rock types hit hard but move slow.', 'A salve between rounds keeps you ahead.']],
       },
     ],
   }),
-  T.folk(storeId('canyonmouth'), STORE_REGULAR, 'Regular', [
+  T.folk(storeId('canyonmouth'), STORE_REGULAR, 'Regular Gus', [
     [
       'The guide’s grapple line gets you up the red wall.',
       'Take one from his crate, by the counter outside.',
     ],
   ]),
-  T.folk('canyonmouth', 'boulder-digger', 'Yard digger', {
-    flag: STORY_DONE,
-    before: [
-      ['The crater blasts shake a rock off the red wall every day.', 'We roll them here and stack them.'],
-    ],
-    after: [
-      ['The blasting has stopped. The wall keeps its rocks now.', 'I’ll miss the work. My back won’t.'],
-    ],
+  T.folk(
+    'canyonmouth',
+    'boulder-digger',
+    'Yard digger',
+    react(
+      {
+        lines: [
+          ['The crater blasts shake a rock off the red wall every day.', 'We roll them here and stack them.'],
+        ],
+      },
+      {
+        flag: CREST_CANYON,
+        lines: [['You beat the master? Expect a rematch.', 'Hah. I mean the wall. The wall always does.']],
+      },
+      {
+        flag: CLAIM_MET,
+        lines: [['You talked to the claim boss?', 'Ask him who stacks his falling rocks.']],
+      },
+      {
+        flag: STORY_DONE,
+        lines: [
+          ['The blasting has stopped. The wall keeps its rocks now.', 'I’ll miss the work. My back won’t.'],
+        ],
+      },
+    ),
+  ),
+  T.folk(
+    'canyonmouth',
+    'climber-kid',
+    'Young climber',
+    react(
+      { lines: [['I’m climbing the slot canyon one day.', 'With a grapple line, the guide says.']] },
+      {
+        flag: CREST_CANYON,
+        emote: '!',
+        lines: [['You have the canyon crest!', 'I’m going to win one too. After I learn to climb.']],
+      },
+    ),
+  ),
+  T.folk(
+    'canyonmouth',
+    'hall-porter',
+    'Hall porter Obi',
+    react(
+      {
+        lines: [
+          [
+            'The hall master uses Rock types. Tough, slow, heavy.',
+            'Grass, Water and Fighting moves work best.',
+          ],
+        ],
+      },
+      {
+        flag: CREST_CANYON,
+        emote: '!',
+        lines: [['You cracked our hall! Well fought.', 'Grassreach is next. Up the Steppe Road.']],
+      },
+    ),
+  ),
+  T.gift('canyonmouth', 'rock-carver', 'Rock carver', {
+    before: [['I carve hall crests from canyon stone.', 'Win one here and I’ll know it’s my work.']],
+    item: 'keen-orb',
+    qty: 3,
+    after: [['That’s my crest, all right. Look at the grain.', 'Keen Orbs catch better. Use them well.']],
+    when: CREST_CANYON,
   }),
-  T.folk('canyonmouth', 'climber-kid', 'Young climber', [
-    ['I’m climbing the slot canyon one day.', 'With a grapple line, the guide says.'],
-  ]),
-  T.folk('canyonmouth', 'hall-porter', 'Hall porter', [
-    ['The hall master uses Rock types. Tough, slow, heavy.', 'Grass, Water and Fighting moves work best.'],
-  ]),
-  T.folk('canyonmouth', 'rock-carver', 'Rock carver', [
-    ['I carve hall crests from canyon stone.', 'Win one here and I’ll know it’s my work.'],
-  ]),
-  T.folk('canyonmouth', 'canyon-cook', 'Cook', [
-    ['Bean stew for the climbers. Same pot for ten years.', 'Nobody has asked what’s in it. Good.'],
-  ]),
+  T.folk(
+    'canyonmouth',
+    'canyon-cook',
+    'Cook',
+    react(
+      {
+        lines: [
+          ['Bean stew for the climbers. Same pot for ten years.', 'Nobody has asked what’s in it. Good.'],
+        ],
+      },
+      {
+        flag: CREST_CANYON,
+        lines: [['Crest stew tonight! Same stew. New name.', 'Eat up. Grassreach is a long walk.']],
+      },
+    ),
+  ),
   T.folk('canyonmouth', 'weary-traveller', 'Traveller', [
     [
       'The slot canyon is east. The red wall blocks the way up.',
@@ -441,11 +695,11 @@ export const STARWELL_TOWNSFOLK: readonly TownTrigger[] = [
     farewell: ['On your feet. The steppe wind will do the rest.'],
     folk: [
       {
-        speaker: 'Drover',
+        speaker: 'Drover Ilan',
         lines: [['Grassreach Hall rewards speed.', 'Bring Kindrels that move first, and rest here first.']],
       },
       {
-        speaker: 'Resident',
+        speaker: 'Neighbour Odile',
         lines: [
           ['The sun tombs are dark all the way down.', 'Get a glow lantern from the lamplighter first.'],
         ],
@@ -456,33 +710,88 @@ export const STARWELL_TOWNSFOLK: readonly TownTrigger[] = [
     lines: [['Orbs, salves and charms.', 'Open from sunrise to the sun-clock’s evening shadow.']],
     folk: [
       {
-        speaker: 'Shopper',
+        speaker: 'Shopper Liesl',
         lines: [['The flower meadow on the Steppe Road has Bug types.', 'Bring a few orbs if you want one.']],
       },
     ],
   }),
-  T.folk(storeId('grassreach'), STORE_REGULAR, 'Regular', [
+  T.folk(storeId('grassreach'), STORE_REGULAR, 'Regular Vera', [
     ['The tombs are a long walk from any red roof.', 'Pack salves before you go down.'],
   ]),
-  T.folk('grassreach', 'pillar-scholar', 'Scholar', {
-    flag: STORY_DONE,
-    before: [
-      ['The pillar shadows run three minutes late.', 'The crater blasts shook the ground under them.'],
-    ],
-    after: [['The ground is still now. We are resetting the pillars.', 'A hair’s breadth a day.']],
-  }),
-  T.folk('grassreach', 'goat-herder', 'Herder', [
-    ['My goats graze between the pillars.', 'They know when it’s noon better than I do.'],
-  ]),
-  T.folk('grassreach', 'grassreach-porter', 'Hall porter', [
-    ['Grassreach Hall is about timing. Fast moves, sure moves.', 'Bring Kindrels that move first.'],
-  ]),
+  T.folk(
+    'grassreach',
+    'pillar-scholar',
+    'Scholar',
+    react(
+      {
+        lines: [
+          ['The pillar shadows run three minutes late.', 'The crater blasts shook the ground under them.'],
+        ],
+      },
+      {
+        flag: GUARDIAN_WOKE,
+        emote: '!',
+        lines: [['Something woke in the sun tombs?', 'The pillars jumped a full minute last night.']],
+      },
+      {
+        flag: STORY_DONE,
+        lines: [['The ground is still now. We are resetting the pillars.', 'A hair’s breadth a day.']],
+      },
+    ),
+  ),
+  T.folk(
+    'grassreach',
+    'goat-herder',
+    'Herder',
+    react(
+      { lines: [['My goats graze between the pillars.', 'They know when it’s noon better than I do.']] },
+      {
+        flag: CREST_PILLARS,
+        lines: [['The goats saw you win the pillar crest.', 'They were not impressed. Goats never are.']],
+      },
+    ),
+  ),
+  T.folk(
+    'grassreach',
+    'grassreach-porter',
+    'Pillar porter Lena',
+    react(
+      {
+        lines: [
+          ['Grassreach Hall is about timing. Fast moves, sure moves.', 'Bring Kindrels that move first.'],
+        ],
+      },
+      {
+        flag: CREST_PILLARS,
+        emote: '!',
+        lines: [['Right on time, as the master says.', 'Nightwatch Hall is next, back in Oasis Rest.']],
+      },
+    ),
+  ),
   T.folk('grassreach', 'steppe-rider', 'Steppe rider', [
     ['On the Steppe Road, the tall grass has Fighting types.', 'The flower meadow has Grass and Bug types.'],
   ]),
-  T.folk('grassreach', 'lantern-maker', 'Lantern maker', [
-    ['The sun tombs are pitch dark inside.', 'The lamplighter gives out glow lanterns. Take one.'],
-  ]),
+  T.folk(
+    'grassreach',
+    'lantern-maker',
+    'Lantern maker',
+    react(
+      {
+        lines: [
+          ['The sun tombs are pitch dark inside.', 'The lamplighter gives out glow lanterns. Take one.'],
+        ],
+      },
+      {
+        flag: GUARDIAN_WOKE,
+        lines: [['A guardian, awake down there?', 'Then I’ll make the lanterns brighter.']],
+      },
+      {
+        flag: GUARDIAN_CALMED,
+        emote: '♪',
+        lines: [['You calmed the guardian with a lantern in hand.', 'I’m putting that on my shop sign.']],
+      },
+    ),
+  ),
   T.folk('grassreach', 'tea-seller', 'Tea seller', [
     ['Mint tea, cooled in the shade of the pillars.', 'The forest is east, if you want shade of your own.'],
   ]),
@@ -492,11 +801,11 @@ export const STARWELL_TOWNSFOLK: readonly TownTrigger[] = [
     farewell: ['Warm through. Mind the planks: the fog makes them slick.'],
     folk: [
       {
-        speaker: 'Sailor',
+        speaker: 'Old sailor Nils',
         lines: [['The hall here battles two on two.', 'Rest so your whole team is fresh, not just one.']],
       },
       {
-        speaker: 'Resident',
+        speaker: 'Dock cook Mae',
         lines: [['Water types live in the shallows along the coast.', 'You need a skiff to reach them.']],
       },
     ],
@@ -505,29 +814,71 @@ export const STARWELL_TOWNSFOLK: readonly TownTrigger[] = [
     lines: [['Orbs, salves and charms, dried and wrapped.', 'The fog gets into everything else.']],
     folk: [
       {
-        speaker: 'Shopper',
+        speaker: 'Shopper Oona',
         lines: [['In a two-on-two battle, both your Kindrels get hurt.', 'Carry extra salves.']],
       },
     ],
   }),
-  T.folk(storeId('fogwharf'), STORE_REGULAR, 'Regular', [
+  T.folk(storeId('fogwharf'), STORE_REGULAR, 'Regular Finn', [
     ['I keep my orbs in oilcloth.', 'The salt air here rusts the clasps.'],
   ]),
-  T.folk('fogwharf', 'harbourmaster', 'Harbourmaster', {
-    flag: STORY_DONE,
-    before: [['Ships carry fish and salt. Never star-stone.', 'That goes by airship, right over us.']],
-    after: [['The airship went back empty this week.', 'Still no cargo of mine. I’ll take an empty sky.']],
-  }),
-  T.folk('fogwharf', 'fogwharf-angler', 'Angler', [
-    ['Fog fishing is fair. You can’t see the fish, and they can’t see you.'],
-    ['The hall here battles in pairs. Two Kindrels at once.'],
-  ]),
+  T.folk(
+    'fogwharf',
+    'harbourmaster',
+    'Harbourmaster',
+    react(
+      { lines: [['Ships carry fish and salt. Never star-stone.', 'That goes by airship, right over us.']] },
+      {
+        flag: CLAIM_MET,
+        lines: [
+          ['You’ve seen the crater camp? Then you’ve seen the airship.', 'It never stops here. Not once.'],
+        ],
+      },
+      {
+        flag: STORY_DONE,
+        lines: [
+          ['The airship went back empty this week.', 'Still no cargo of mine. I’ll take an empty sky.'],
+        ],
+      },
+    ),
+  ),
+  T.folk(
+    'fogwharf',
+    'fogwharf-angler',
+    'Angler',
+    react(
+      {
+        lines: [
+          ['Fog fishing is fair. You can’t see the fish, and they can’t see you.'],
+          ['The hall here battles in pairs. Two Kindrels at once.'],
+        ],
+      },
+      {
+        flag: CREST_WHARF,
+        emote: '!',
+        lines: [
+          ['The wharf crest! The fog lifted for you, then.', 'Ember Hall is next. Up the slot canyon, east.'],
+        ],
+      },
+    ),
+  ),
   T.folk('fogwharf', 'wharf-kid', 'Wharf kid', [
     ['I ring the fog bell when the fog comes in.', 'Then again when it goes. Some days I ring all day.'],
   ]),
-  T.folk('fogwharf', 'net-mender', 'Net mender', [
-    ['Water types swim in the shallows along the coast.', 'You need a skiff to reach them.'],
-  ]),
+  T.folk(
+    'fogwharf',
+    'net-mender',
+    'Net mender',
+    react(
+      { lines: [['Water types swim in the shallows along the coast.', 'You need a skiff to reach them.']] },
+      {
+        flag: CREST_WHARF,
+        lines: [
+          ['Marisol lost? I’ll mend the hall nets for free this week.', 'Losing in the fog is no fun.'],
+        ],
+      },
+    ),
+  ),
   T.folk('fogwharf', 'fog-poet', 'Poet', [
     ['I write one line a day about the fog.', 'Today’s line: “Grey.” It was a short day.'],
   ]),
@@ -540,14 +891,14 @@ export const STARWELL_TOWNSFOLK: readonly TownTrigger[] = [
     farewell: ['All rested. The range is colder after dark: keep moving.'],
     folk: [
       {
-        speaker: 'Stargazer',
+        speaker: 'Stargazer Pell',
         lines: [
           ['Starwell Hall uses Astra and Light types.', 'Rest here first. It is the last red roof up here.'],
         ],
       },
       {
-        speaker: 'Resident',
-        lines: [['The range path is long and cold.', 'Turn back to this red roof if your team tires.']],
+        speaker: 'Range guide Otto',
+        lines: [['The range path is long and cold.', 'Turn back here if your team tires.']],
       },
     ],
   }),
@@ -555,47 +906,123 @@ export const STARWELL_TOWNSFOLK: readonly TownTrigger[] = [
     lines: [['Orbs, salves and charms, carried up the range by hand.', 'Hence the prices.']],
     folk: [
       {
-        speaker: 'Shopper',
+        speaker: 'Shopper Teo',
         lines: [['Prices are high up here.', 'Stock up in Fogwharf or Grassreach if you can.']],
       },
     ],
   }),
-  T.folk(storeId('starwell'), STORE_REGULAR, 'Regular', [
+  T.folk(storeId('starwell'), STORE_REGULAR, 'Regular Ysolde', [
     ['The arena opens when the desert’s trouble is settled.', 'Bring plenty of salves for it.'],
   ]),
-  T.folk('starwell', 'dome-apprentice', 'Observatory apprentice', {
-    flag: STORY_DONE,
-    before: [
-      [
-        'The Director is in the dome. She is always in the dome.',
-        'She counts every blast on the seismograph.',
-      ],
-    ],
-    after: [['The seismograph has been quiet for days.', 'The Director checks it anyway.']],
-  }),
-  T.folk('starwell', 'night-sky-scholar', 'Stargazer', {
-    flag: CLUE_FOUND,
-    before: [['The clearest sky in the desert.', 'I bring a blanket and a flask. The stars bring the rest.']],
-    after: [
-      ['The old charts show a star that fell, and pieces that stayed up.', 'I look for them every night.'],
-    ],
-  }),
-  T.folk('starwell', 'chart-courier', 'Courier', [
+  T.folk(
+    'starwell',
+    'dome-apprentice',
+    'Observatory apprentice',
+    react(
+      {
+        lines: [
+          [
+            'The Director is in the dome. She is always in the dome.',
+            'She counts every blast on the seismograph.',
+          ],
+        ],
+      },
+      {
+        flag: OBSERVATORY_MET,
+        lines: [['The Director liked you. I can tell.', 'She looked up from the seismograph. Twice.']],
+      },
+      {
+        flag: STORY_DONE,
+        lines: [['The seismograph has been quiet for days.', 'The Director checks it anyway.']],
+      },
+    ),
+  ),
+  T.folk(
+    'starwell',
+    'night-sky-scholar',
+    'Sky scholar Ezra',
+    react(
+      {
+        lines: [
+          ['The clearest sky in the desert.', 'I bring a blanket and a flask. The stars bring the rest.'],
+        ],
+      },
+      {
+        flag: CLUE_FOUND,
+        emote: '!',
+        lines: [
+          [
+            'The old charts show a star that fell, and pieces that stayed up.',
+            'I look for them every night.',
+          ],
+        ],
+      },
+      {
+        flag: STORY_DONE,
+        lines: [['No blast dust in the air now.', 'I counted three new stars last night. Or old ones.']],
+      },
+    ),
+  ),
+  T.folk('starwell', 'chart-courier', 'Chart runner Pip', [
     ['I run charts from the dome to the arena and back.', 'Uphill both ways.'],
   ]),
   T.folk('starwell', 'lens-polisher', 'Lens polisher', [
     ['One speck of dust and the telescope sees a new star.', 'So I polish. All day.'],
   ]),
-  T.folk('starwell', 'snow-sweeper', 'Sweeper', [
-    ['Snow up here, sand down there. I sweep both.', 'Starwell Hall uses Astra and Light types. Be ready.'],
-  ]),
-  T.folk('starwell', 'arena-fan', 'Arena fan', [
-    ['The championship opens when the desert’s trouble is settled.', 'Then the arena fills every night.'],
-  ]),
+  T.folk(
+    'starwell',
+    'snow-sweeper',
+    'Sweeper',
+    react(
+      {
+        lines: [
+          [
+            'Snow up here, sand down there. I sweep both.',
+            'Starwell Hall uses Astra and Light types. Be ready.',
+          ],
+        ],
+      },
+      { flag: CREST_DOME, lines: [['The dome crest! I swept the hall floor for that.', 'You’re welcome.']] },
+    ),
+  ),
+  T.folk(
+    'starwell',
+    'arena-fan',
+    'Arena fan',
+    react(
+      {
+        lines: [
+          [
+            'The championship opens when the desert’s trouble is settled.',
+            'Then the arena fills every night.',
+          ],
+        ],
+      },
+      {
+        flag: CREST_DOME,
+        emote: '!',
+        lines: [['Six crests! You’re going to the arena, aren’t you?', 'I’ll be in the top row. Wave!']],
+      },
+      { flag: CHAMPIONSHIP, emote: '♪', lines: [['I saw the final! I lost my voice.', 'Worth it.']] },
+    ),
+  ),
   // Travellers on the routes: tips, not battles.
-  T.folk('glass-dunes', 'dune-hiker', 'Hiker', [
-    ['Catch in the low scrub to the north-west.', 'The deep sand south is slow without treads.'],
-  ]),
+  T.folk(
+    'glass-dunes',
+    'dune-hiker',
+    'Hiker Rosa',
+    react(
+      {
+        lines: [['Catch in the low scrub to the north-west.', 'The deep sand south is slow without treads.']],
+      },
+      {
+        flag: CREST_CANYON,
+        lines: [
+          ['Back from Canyonmouth with a crest? Nice.', 'The skiff at the pool goes where feet can’t.'],
+        ],
+      },
+    ),
+  ),
   T.folk('glass-dunes', 'pillar-surveyor', 'Surveyor', [
     [
       'The old door to the north-west leads into the sun tombs.',
@@ -603,29 +1030,174 @@ export const STARWELL_TOWNSFOLK: readonly TownTrigger[] = [
     ],
     ['Canyonmouth is east, at the end of the road.'],
   ]),
-  T.folk('steppe-road', 'steppe-walker', 'Walker', [
-    ['Grassreach is east along this road.', 'It has a hall, and a mending house under a red roof.'],
+  T.folk('steppe-road', 'steppe-walker', 'Walker Fern', [
+    ['Grassreach is east along this road.', 'It has a hall and a mending house.'],
     ['Fighting types hide in the tall grass, west.'],
   ]),
-  T.folk('salt-lake-shore', 'salt-pilgrim', 'Pilgrim', [
-    ['Duneward’s caravan camps here, by the houses.', 'The stair by the rocks goes down into the sun tombs.'],
-  ]),
-  T.folk('slot-canyon', 'canyon-hiker', 'Hiker', [
+  T.folk(
+    'salt-lake-shore',
+    'salt-pilgrim',
+    'Pilgrim Asha',
+    react(
+      {
+        lines: [
+          [
+            'Duneward’s caravan camps here, by the houses.',
+            'The stair by the rocks goes down into the sun tombs.',
+          ],
+        ],
+      },
+      {
+        flag: CARAVAN_MET,
+        lines: [['Hesper doesn’t ask strangers to sit.', 'She asked you. That means something.']],
+      },
+      {
+        flag: STORY_DONE,
+        lines: [['The caravan talks of going home.', 'Back to Duneward, stone walls and all.']],
+      },
+    ),
+  ),
+  T.folk('slot-canyon', 'canyon-hiker', 'Hiker Mateo', [
     ['The red wall needs a grapple line.', 'Up top, north goes to the range. East goes to the lava fields.'],
   ]),
-  T.folk('gallery-forest', 'forest-walker', 'Walker', [
+  T.folk('gallery-forest', 'forest-walker', 'Forest walker Ode', [
     [
       'The river splits the forest. You need a skiff to cross.',
       'The coast and Fogwharf are on the far side.',
     ],
   ]),
-  T.folk('fog-coast', 'coast-walker', 'Walker', [
-    ['Fogwharf is east along the shore.', 'Rest under its red roof before the hall.'],
-  ]),
-  T.folk('ember-fields', 'ember-pilgrim', 'Pilgrim', [
-    ['The prospectors’ camp is east, past the cinders.', 'Ember Hall is the big building to the south.'],
-  ]),
-  T.folk('observatory-range', 'range-hiker', 'Hiker', [
+  T.folk(
+    'fog-coast',
+    'coast-walker',
+    'Walker Cal',
+    react(
+      { lines: [['Fogwharf is east along the shore.', 'Rest in its mending house before the hall.']] },
+      {
+        flag: CREST_WHARF,
+        lines: [['They’re still talking about your win in Fogwharf.', 'The fog bell rang twice for you.']],
+      },
+    ),
+  ),
+  T.folk(
+    'ember-fields',
+    'ember-pilgrim',
+    'Pilgrim Tomas',
+    react(
+      {
+        lines: [
+          [
+            'The prospectors’ camp is east, past the cinders.',
+            'Ember Hall is the big building to the south.',
+          ],
+        ],
+      },
+      {
+        flag: CLAIM_MET,
+        lines: [['You spoke to Moreno and walked away smiling?', 'You’re braver than me.']],
+      },
+      {
+        flag: CREST_EMBER,
+        lines: [['The fire crest! Ignatius never loses twice.', 'Starwell Hall is last, up the range.']],
+      },
+    ),
+  ),
+  T.folk('observatory-range', 'range-hiker', 'Hiker Signe', [
     ['Starwell is at the top of the range, north.', 'The vault door is in the rocks to the west.'],
   ]),
+];
+
+// NPC-REGION: living NPCs ------------------------------------------------------------------
+// Track NPC-REGION (planning/npc-starwell/STATUS.md): gifts, the held-item lesson and the
+// region's side quest. The reacting folk above were converted in place.
+
+/**
+ * The side quest: the well digger in Oasis Rest wants to know how far the salt lake has
+ * dropped. The brine reader on the shore knows; the player carries the answer back.
+ */
+export const WELL_READING_QUEST = sideQuest('starwell', {
+  id: 'well-reading',
+  title: 'The well reading',
+  giver: { area: 'oasis-rest', npc: 'well-digger', speaker: 'Well digger Amsel' },
+  ask: [
+    ['Every well I dig comes up dry. I need to know why.', 'Is the salt lake dropping too?'],
+    ['The brine reader on the salt lake shore keeps count.', 'Ask for this year’s reading, would you?'],
+  ],
+  reminder: [['Any word from the brine reader?', 'The salt lake is south of here.']],
+  find: {
+    kind: 'talk',
+    area: 'salt-lake-shore',
+    npc: 'brine-reader',
+    speaker: 'Brine reader Talia',
+    lines: [
+      ['Amsel sent you? The lake is down a full hand since spring.'],
+      ['The crater blasts crack the lake bed too.', 'Tell Amsel to dig where the old palms stand.'],
+    ],
+    otherwise: [['Salt on my boots, salt in my tea.', 'I read the lake every dawn.']],
+    label: 'Ask the brine reader on the salt lake shore for the reading.',
+  },
+  returnLabel: 'Take the reading back to the well digger in Oasis Rest.',
+  thanks: [
+    ['Down a full hand? Then it’s the blasting, not my digging.'],
+    ['Thank you. Take these. They catch best in dry country.'],
+  ],
+  reward: { item: 'dune-orb', qty: 5 },
+  after: [['I’m digging by the old palms now.', 'Damp sand already. Damp is a start.']],
+});
+export const STARWELL_QUESTS = [WELL_READING_QUEST.quest];
+
+export const STARWELL_NPC_LIFE: readonly TownTrigger[] = [
+  ...WELL_READING_QUEST.triggers,
+  // Wayspring, the first town: the most gifts, and the held-item lesson.
+  T.gift('wayspring', 'orb-giver', 'Wayfarer Kasia', {
+    before: [['First time in the desert? Me too, once.', 'Here. Every catch starts with an orb.']],
+    item: 'field-orb',
+    qty: 5,
+    after: [['Wear a wild Kindrel down before you throw.', 'The scrub past Oasis Rest is full of them.']],
+  }),
+  T.gift('wayspring', 'held-tutor', 'Tamsin', {
+    before: [
+      ['I’m Tamsin. I teach young trainers.', 'Do you know about held items?'],
+      ['A Kindrel can hold one item in battle.', 'It works on its own. No turn needed.'],
+      ['Open your bag and pick the item.', 'Then choose a Kindrel to give it to.'],
+    ],
+    item: 'sight-lens',
+    after: [
+      ['That Sight Lens makes moves hit more often.', 'Give it to a Kindrel that misses a lot.'],
+      ['Held items stay put after battle.', 'Swap them whenever you like.'],
+    ],
+  }),
+  T.gift('wayspring', 'draught-giver', 'Herbalist Noa', {
+    before: [['Long battles tire a Kindrel out.', 'Take these draughts. Use one mid-battle.']],
+    item: 'stamina-draught',
+    qty: 2,
+    after: [['A Stamina Draught only works in battle.', 'Save it for a hall master.']],
+  }),
+  // Oasis Rest.
+  T.gift('oasis-rest', 'oasis-cook', 'Date cook Farah', {
+    before: [['You look thirsty. And your Kindrels look tired.', 'Take these salves for the dunes.']],
+    item: 'mending-salve',
+    qty: 3,
+    after: [['Salves heal on the road.', 'The mending house heals for free.']],
+  }),
+  // Grassreach.
+  T.gift('grassreach', 'sundial-keeper', 'Sundial keeper Oswin', {
+    before: [['The tombs are long, and the halls are longer.', 'Take these. They heal more than a salve.']],
+    item: 'deep-salve',
+    qty: 2,
+    after: [['Use a Deep Salve when a Kindrel is nearly down.', 'A plain salve does for scratches.']],
+  }),
+  // Fogwharf.
+  T.gift('fogwharf', 'lamp-keeper', 'Lamp keeper Rhea', {
+    before: [['You came by skiff? Then you’ll want these.', 'Shore Orbs, for the coast and the shallows.']],
+    item: 'shore-orb',
+    qty: 3,
+    after: [['Shore Orbs catch best near water.', 'Out in the shallows, try one.']],
+  }),
+  // Starwell.
+  T.gift('starwell', 'star-counter', 'Star counter Wren', {
+    before: [['I count stars. You collect crests.', 'Take these. Star Orbs suit Astra and Light types.']],
+    item: 'star-orb',
+    qty: 3,
+    after: [['Astra types come out on clear nights.', 'Up here, every night is clear.']],
+  }),
 ];

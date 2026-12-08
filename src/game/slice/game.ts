@@ -85,13 +85,14 @@ import { RIVALS_SLICE } from '../competition/rivalsSlice';
 import { createEconomyService, type EconomyService } from '../economy';
 import { WALLET_SLICE } from '../economy/walletSlice';
 import { ENDGAME_SLICE } from '../endgame/endgameSlice';
+import { playPrefs } from '../ui/prefs';
 import { FLAGS_SLICE } from '../world/flagsSlice';
 import { WORLD_SLICE } from '../world/worldSlice';
 import { formName, sliceDb } from './catalog';
 import { decodeParty, encodeParty, INVENTORY_SLICE, PARTY_MAX, PARTY_SLICE, STORY_SLICE } from './slices';
 import { SLICE_TRAINERS, STARTER_FLAG } from './world';
 
-/** The slice plays on Normal (the settings screen is T20's). */
+/** The default difficulty; the player's choice is in the menu's Options (UX-W1, `playPrefs`). */
 export const SLICE_DIFFICULTY: Difficulty = 'normal';
 /** The save slot the slice uses (one slot until T20's save screens). */
 export const SLICE_SAVE_SLOT = 1;
@@ -222,7 +223,7 @@ export class SliceGame {
     this.invH = system.handle(save, INVENTORY_SLICE);
     this.storageH = system.handle(save, storageSlice);
     this.storyH = system.handle(save, STORY_SLICE);
-    this.economy = createEconomyService(this.wallet, () => ({ k: this.k(), difficulty: SLICE_DIFFICULTY }));
+    this.economy = createEconomyService(this.wallet, () => ({ k: this.k(), difficulty: this.difficulty() }));
     this.settled.onBattleSettled((o: TrainerBattleOutcome) => {
       this.lastSettlement = this.economy.onBattleSettled(o);
     });
@@ -251,6 +252,16 @@ export class SliceGame {
 
   stored(): Kindrel[] {
     return this.storageH.get().kindrels.map(readStoredKindrel);
+  }
+
+  /** Replaces the stored collection (the menu's Storage screen, UX-W1). */
+  setStored(list: readonly Kindrel[]): void {
+    this.storageH.set({ kindrels: list.map(writeStoredKindrel) });
+  }
+
+  /** The difficulty now (GDD R01: the player's choice, changeable outside battle; UX-W1). */
+  difficulty(): Difficulty {
+    return playPrefs().difficulty;
   }
 
   items(): Inventory {
@@ -460,7 +471,7 @@ export class SliceGame {
     const band = regionId ? this.world.get().regions[regionId]?.band : undefined;
     const team = buildNpcTeam(
       def,
-      { k: this.k(), difficulty: SLICE_DIFFICULTY, saveSeed: this.save.seed, ...(band ? { band } : {}) },
+      { k: this.k(), difficulty: this.difficulty(), saveSeed: this.save.seed, ...(band ? { band } : {}) },
       { db: this.db, ...keepTypeOf(id) },
     );
     const side: SideSetup = {

@@ -40,11 +40,26 @@ export interface RegionTrigger {
   [k: string]: unknown;
 }
 
+/**
+ * A region's side quest as `content/_lib/sideQuest.ts` builds it (track NPC-CORE): the script
+ * engine's quest shape (flag objectives) plus a title, exported from `world/scripts.ts` in an
+ * array named `*_QUESTS`.
+ */
+export interface RegionQuest {
+  id: string;
+  region: RegionId;
+  side?: boolean;
+  title: string;
+  stages: readonly { label: string; objective: { flag: string } }[];
+}
+
 export interface RegionPack {
   id: RegionId;
   def: RegionDef;
   habitats: readonly HabitatDef[];
   triggers: readonly RegionTrigger[];
+  /** The region's side quests (`*_QUESTS` in `world/scripts.ts`). */
+  quests: readonly RegionQuest[];
   /** The region's catalog (wild forms), when the habitats module exports one. */
   catalog?: RegionCatalog;
   trainers: readonly TrainerDef[];
@@ -154,6 +169,10 @@ function startersFor(folder: string, id: RegionId): RegionStarters {
   throw new Error(`region "${id}" has no valid content/regions/${folder}/starters.ts (STARTERS)`);
 }
 
+function isQuest(x: unknown): x is RegionQuest {
+  return isObj(x) && typeof x.id === 'string' && typeof x.title === 'string' && Array.isArray(x.stages);
+}
+
 function isCatalog(x: unknown): x is RegionCatalog {
   return isObj(x) && Array.isArray(x.exclusive) && Array.isArray(x.shared);
 }
@@ -188,6 +207,13 @@ function buildPack(folder: string): RegionPack | null {
     ).filter((t) => t.on === 'interact'),
     (t) => t.id,
   );
+  const quests = uniqueById(
+    arraysOf(
+      modsFor(scriptMods, folder).flatMap((m) => exportsEnding(m, '_QUESTS')),
+      isQuest,
+    ),
+    (q) => q.id,
+  );
   const tm = modsFor(trainerMods, folder)[0] ?? {};
   const t = extractTrainerData(tm, def);
   return {
@@ -195,6 +221,7 @@ function buildPack(folder: string): RegionPack | null {
     def: { ...def, hallIds: t.hallOrder },
     habitats,
     triggers,
+    quests,
     ...(catalog ? { catalog } : {}),
     trainers: t.trainers,
     placements: t.placements,
@@ -277,6 +304,11 @@ export function allHabitats(forms?: Pick<ContentDb['forms'], 'has'>): HabitatDef
       return slots.length === h.slots.length ? h : { ...h, slots };
     })
     .filter((h) => h.slots.length > 0);
+}
+
+/** Every region's side quests (track NPC-CORE). */
+export function allRegionQuests(): RegionQuest[] {
+  return [...regionPacks().values()].flatMap((p) => p.quests);
 }
 
 /** Every region's trainers (region data; the slice's stand-ins are added by the caller). */

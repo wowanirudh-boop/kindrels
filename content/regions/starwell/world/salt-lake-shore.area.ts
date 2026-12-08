@@ -3,6 +3,7 @@
  * lake and its island need the Reed Skiff), a caravan camp and a stair down into the sun tombs.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { STARWELL_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -92,6 +93,10 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'stair-sign', x: 34, y: 13, text: 'A tomb stair, out of the salt wind.' },
     // Travellers with tips (track ENTRY-starwell).
     { kind: 'npc', id: 'salt-pilgrim', x: 24, y: 9, facing: 'down' },
+    // NPC-REGION: living NPCs (gifts, the quest, pickups).
+    { kind: 'npc', id: 'brine-reader', x: 20, y: 8, facing: 'down' },
+    pickup(38, 1, 'field-orb', { qty: 2 }),
+    pickup(38, 28, 'remedy-tonic', { hidden: true }),
   ],
   habitats: [
     { habitatId: 'salt-lake-crust', rect: [4, 6, 12, 8] },

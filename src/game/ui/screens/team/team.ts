@@ -8,7 +8,7 @@
 import { captureRegion } from '../../../../contracts/kindrel';
 import { button, h, screen, tabs } from '../../kit';
 import type { ScreenCtx, ScreenView } from '../host';
-import { PARTY_SIZE, type Presets, partyLock } from '../model';
+import { type Presets, partyLock } from '../model';
 import { st } from '../strings';
 import { emptySlot, kindrelCard, lockBanner } from '../widgets';
 
@@ -20,7 +20,7 @@ export function teamScreen(ctx: ScreenCtx): ScreenView {
   const hall = s.ctx.hallRegion;
 
   const slots: HTMLElement[] = [];
-  for (let i = 0; i < PARTY_SIZE; i++) {
+  for (let i = 0; i < model.partySize; i++) {
     const k = s.party[i];
     if (!k) {
       slots.push(emptySlot(i));
@@ -116,7 +116,7 @@ export function teamScreen(ctx: ScreenCtx): ScreenView {
 
   const grid = h(
     'div',
-    { class: 'kr-team', role: 'list', 'aria-label': st('team.slots', { count: PARTY_SIZE }) },
+    { class: 'kr-team', role: 'list', 'aria-label': st('team.slots', { count: model.partySize }) },
     ...slots,
   );
   const tabEl = tabs({
@@ -127,8 +127,12 @@ export function teamScreen(ctx: ScreenCtx): ScreenView {
     },
     tabs: [
       { id: 'party', label: st('team.tabParty'), render: () => grid },
-      { id: 'expedition', label: st('team.tabExpedition'), render: presetTab('expedition') },
-      { id: 'championship', label: st('team.tabChampionship'), render: presetTab('championship') },
+      ...(model.presets
+        ? [
+            { id: 'expedition', label: st('team.tabExpedition'), render: presetTab('expedition') },
+            { id: 'championship', label: st('team.tabChampionship'), render: presetTab('championship') },
+          ]
+        : []),
     ],
   });
   const storageBtn = button({ label: st('team.storage'), onPress: () => void host.open('storage') });

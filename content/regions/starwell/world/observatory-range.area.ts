@@ -4,6 +4,7 @@
  * ice leads down into the starfall vault.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { STARWELL_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -103,6 +104,9 @@ export const AREA = defineArea({
     },
     // Travellers with tips (track ENTRY-starwell).
     { kind: 'npc', id: 'range-hiker', x: 31, y: 29, facing: 'down' },
+    // NPC-REGION: living NPCs (gifts, the quest, pickups).
+    pickup(46, 32, 'deep-salve'),
+    pickup(1, 1, 'wool-scarf', { hidden: true }),
   ],
   habitats: [
     { habitatId: 'observatory-range-drifts', rect: [8, 20, 14, 9] },

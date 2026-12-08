@@ -4,6 +4,7 @@
  * needs the Reed Skiff.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { STARWELL_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -92,6 +93,9 @@ export const AREA = defineArea({
     },
     // Travellers with tips (track ENTRY-starwell).
     { kind: 'npc', id: 'forest-walker', x: 19, y: 18, facing: 'down' },
+    // NPC-REGION: living NPCs (gifts, the quest, pickups).
+    pickup(1, 28, 'field-orb', { qty: 2 }),
+    pickup(46, 1, 'deep-salve', { hidden: true }),
   ],
   habitats: [
     { habitatId: 'gallery-forest-west', rect: [4, 3, 14, 9] },
