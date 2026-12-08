@@ -108,7 +108,11 @@ export function titleArt(): HTMLElement {
   );
 }
 
-/** "Press [Enter] to begin": the glyph follows the device in use. */
+/** "Press [Enter] to begin" (the glyph follows the device in use), or "Tap to begin" on a touch screen. */
 export function titleCue(kit: Kit): HTMLElement {
-  return h('p', { class: 'kr-title__cue' }, keyHint(kit, 'confirm', 'to begin'));
+  // A touch screen that has not been touched yet still reports the keyboard: say Tap there.
+  const coarse = !!globalThis.matchMedia?.('(pointer: coarse)').matches;
+  if (coarse && kit.input.lastDevice() !== 'gamepad')
+    return h('p', { class: 'kr-title__cue', dataset: { title: 'cue' } }, 'Tap to begin');
+  return h('p', { class: 'kr-title__cue', dataset: { title: 'cue' } }, keyHint(kit, 'confirm', 'to begin'));
 }

@@ -39,6 +39,20 @@ import {
 } from '../ui/kit';
 import { lookCanvas, lookDescription } from './lookPicker';
 
+/** Short names for the look presets (by id; the descriptions in content/art/characters/looks.ts). */
+export const LOOK_NAMES: Readonly<Record<string, string>> = {
+  'player-a': 'Field explorer',
+  'player-b': 'Coastal walker',
+  'player-c': 'Hill rambler',
+  'player-d': 'Workshop tinkerer',
+};
+
+/** A look preset's short name ("Look n" for one without a name). */
+export function lookName(index: number): string {
+  const id = PLAYER_LOOKS[index]?.id ?? '';
+  return LOOK_NAMES[id] ?? `Look ${index + 1}`;
+}
+
 export interface NewGameChoice {
   difficulty: Difficulty;
   name: string;
@@ -431,7 +445,7 @@ export function runNewGameFlow(
     // ---- Step 3: look ----------------------------------------------------------------------
     const lookStep = (): { body: HTMLElement[]; initial: HTMLElement } => {
       const cards = PLAYER_LOOKS.map((look, i) => {
-        const label = `Look ${i + 1}`;
+        const label = lookName(i);
         const card = h(
           'button',
           {
@@ -493,7 +507,7 @@ export function runNewGameFlow(
               { class: 'kr-ng__facts' },
               ...fact('Name', state.name, 'name'),
               ...fact('Difficulty', DIFFICULTY_INFO[state.difficulty].name, 'difficulty'),
-              ...fact('Look', `Look ${state.look + 1}`, 'look'),
+              ...fact('Look', lookName(state.look), 'look'),
             ),
           ),
           hint('Enter start · Esc back'),

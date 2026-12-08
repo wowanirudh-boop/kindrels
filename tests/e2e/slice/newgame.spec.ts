@@ -83,7 +83,7 @@ test('keyboard: type a name, confirm, Change and Esc go back with choices kept, 
   await atStep(page, 'confirm');
   await expect(flow(page).locator('#kr-ng-title')).toHaveText('Begin your journey as Zoë Ray?');
   await expect(flow(page).locator('[data-ng-fact="difficulty"]')).toHaveText('Hard');
-  await expect(flow(page).locator('[data-ng-fact="look"]')).toHaveText('Look 2');
+  await expect(flow(page).locator('[data-ng-fact="look"]')).toHaveText('Coastal walker');
   await page.keyboard.press('Escape');
   await atStep(page, 'look');
   await expect(flow(page).locator('[data-look="1"]')).toHaveAttribute('aria-checked', 'true');
