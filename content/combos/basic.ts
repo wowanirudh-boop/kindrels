@@ -109,4 +109,13 @@ export const BASIC_COMBOS = defineContent('combo', PROVENANCE, [
   c('sleetfall', 'Sleetfall', 'rain-chant', 'rime-dart'),
   c('live-spray', 'Live Spray', 'static-hum', 'spray-shot'),
   c('fanned-embers', 'Fanned Embers', 'favouring-wind', 'cinder-flick'),
+  // Early recipes for the regional starters (owner direction v0.63; track gap-combos v2): every
+  // one of the 24 reaches a basic recipe from moves it has learned by level 12. Support first.
+  c('riptide-spray', 'Riptide Spray', 'tide-pull', 'spray-shot'),
+  c('dug-in-splatter', 'Dug-In Splatter', 'dig-in', 'mud-fling'),
+  c('choking-prick', 'Choking Prick', 'foul-mist', 'venom-prick'),
+  c('granite-volley', 'Granite Volley', 'granite-set', 'pebble-shot'),
+  c('mocking-nip', 'Mocking Nip', 'sneer', 'sly-nip'),
+  c('orbit-flick', 'Orbit Flick', 'orbit-shift', 'stardust-flick'),
+  c('riveting-stare', 'Riveting Stare', 'stare-down', 'rivet-tap'),
 ]);
