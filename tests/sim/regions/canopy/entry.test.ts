@@ -211,24 +211,27 @@ describe('the region intro', () => {
   });
 
   it('opens with a fade to a title card behind its own flag, then the greeter walks up', () => {
-    const body = (arrival?.script[0]?.then as EventCmd[]) ?? [];
+    const body = (arrival?.script[0]?.then as EventCmd[] | undefined) ?? [];
     const intro = body[0];
     expect(intro?.cmd).toBe('if');
     expect(intro?.when).toBe(`!${CANOPY_INTRO_FLAG}`);
-    const cmds = (intro?.then as EventCmd[]).map((c) => c.cmd);
+    const opening = (intro?.then as EventCmd[] | undefined) ?? [];
+    const cmds = opening.map((c) => c.cmd);
     expect(cmds.slice(0, 3)).toEqual(['fade', 'say', 'fade']);
     expect(cmds).toContain('setFlag');
-    const card = (intro?.then as EventCmd[])[1];
+    const card = opening[1];
     expect(card?.speaker).toBe(CANOPY_TITLE_CARD.title);
     expect(card?.lines).toEqual([CANOPY_TITLE_CARD.line]);
     // The greeter stands in Mossgate and walks, over open ground, to the tile beside the arrival point.
     const moss = area('mossgate');
     const fenn = moss.objects.find((o) => o.id === 'ranger-fenn');
     expect(fenn).toBeDefined();
-    const walk = (intro?.then as EventCmd[]).find((c) => c.cmd === 'moveActor');
+    const walk = opening.find((c) => c.cmd === 'moveActor');
     expect(walk?.actor).toBe('ranger-fenn');
     let { x, y } = fenn ?? { x: 0, y: 0 };
-    for (const d of walk?.path as string[]) {
+    const path = (walk?.path as string[] | undefined) ?? [];
+    expect(path.length).toBeGreaterThan(0);
+    for (const d of path) {
       x += d === 'left' ? -1 : d === 'right' ? 1 : 0;
       y += d === 'up' ? -1 : d === 'down' ? 1 : 0;
       expect(moss.flags[y * moss.width + x] ?? 1).toBe(0);

@@ -433,26 +433,7 @@ export const CANOPY_STORY_FOLK: readonly {
     target: 'warden-lodge-keeper',
     region: 'canopy',
     when: 'canopy-council-seen',
-    script: [
-      {
-        cmd: 'if',
-        when: LOOM_STOPPED,
-        then: [
-          {
-            cmd: 'say',
-            speaker: 'Lodge keeper',
-            lines: ['The council is writing you a thank-you. It may take a while.'],
-          },
-        ],
-        else: [
-          {
-            cmd: 'say',
-            speaker: 'Lodge keeper',
-            lines: ['The council asked you to Reefmouth. Take the east deck, along the aqueduct.'],
-          },
-        ],
-      },
-    ],
+    script: lodgeKeeperAfter(),
   },
   {
     id: 'sunspire-venue-gatekeeper-before',
@@ -485,3 +466,17 @@ export const CANOPY_STORY_FOLK: readonly {
     ],
   },
 ];
+
+/** The lodge keeper after the council (an `if` built with a shorthand `then`, as the town lines do). */
+function lodgeKeeperAfter(): EventCmd[] {
+  const say = (line: string): EventCmd => ({ cmd: 'say', speaker: 'Lodge keeper', lines: [line] });
+  const then = [say('The council is writing you a thank-you. It may take a while.')];
+  return [
+    {
+      cmd: 'if',
+      when: LOOM_STOPPED,
+      then,
+      else: [say('The council asked you to Reefmouth. Take the east deck, along the aqueduct.')],
+    },
+  ];
+}
