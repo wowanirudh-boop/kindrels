@@ -33,6 +33,9 @@ Before was measured in a worktree of the base commit with the same script. Mean 
 - Driver (`src/game/battle/driver.test.ts`): an offer in a long trainer battle, with the switch followed by the foe's send-in and the next turn, and no offer in wild battles or doubles. The replay check includes offer answers.
 - E2E (`tests/e2e/battle/offer.spec.ts`, desktop, phone portrait and phone landscape, 9/9 pass): Switch → Back → Switch → pick → new Kindrel in, with only switch-out, offer switch-in and foe send-in before the next prompt; "Keep going"; a 40 ms Enter burst never opens the picker.
 
+- Other tests updated for the new prompt (no timeouts or skips changed): the drivers in `tests/sim/slice/helpers.ts`, `tests/sim/story-runtime/endgame-*.test.ts` and `src/game/battle/turn.test.ts` answer the offer with "Keep going". `endgame-global` accepts `offer` as a prompt kind after 3 decisions. In e2e, `input.spec.ts`'s focus loop stops at the offer as it does at a replacement, and `campaign/regions.spec.ts`'s auto-player picks "Keep going" and attacks when the limits block its walled-lead switch.
+- Results: the full vitest suite passed 4030/4031 on the first run. The one failure was the `endgame-global` prompt-kind check above, which now passes; campaign, curve, difficulty and acceptance sims did not move. typecheck, lint, layers, purity and namescan pass. E2E `tests/e2e/battle` passed 40/40 on desktop and phone portrait, the offer spec 9/9 on three viewports, and the campaign trainer specs 9/9 on desktop. I did not run the whole e2e suite.
+
 ## Screenshots (looked at)
 
 - `offer-desktop.png`, `offer-phone-portrait.png`: the offer. The first capture cut the sentence on the one-line prompt ("Rival Moss is about to send…"). The full sentence now sits above the two choices, with "Switch Kindrels?" on the prompt line.

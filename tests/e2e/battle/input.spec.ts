@@ -30,7 +30,8 @@ test('the keyboard focus is on Fight at the first turn and at every turn after',
     await page.locator('.kb-commands [data-opt="fight"]').click();
     await waitMode(page, ['list']);
     await page.locator('.kb-commands [data-opt^="move:"]:not([aria-disabled="true"])').first().click();
-    await waitMode(page, ['root', 'replace', 'end']);
+    // A foe faint brings the switch offer (v0.64), a replacement or the end: the check stops there.
+    await waitMode(page, ['root', 'replace', 'offer', 'end']);
     if ((await mode(page)) !== 'root') break;
     expect(await focusedOpt(page)).toBe('fight');
   }
