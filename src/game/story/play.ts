@@ -44,8 +44,8 @@ declare global {
 export interface StoryEndgamePort {
   /** Opens the global championship (chapter 9). */
   worldArena(): Promise<void>;
-  /** Opens the endgame hub (after the epilogue). */
-  hub(): Promise<void>;
+  /** Opens the endgame hub (after the epilogue), or one section of it (`facility:<id>`, …). */
+  hub(section?: string): Promise<void>;
 }
 
 export interface StoryPlayOptions {
@@ -141,8 +141,10 @@ export class StoryPlay {
     scripts.registerCommand(OPEN_WORLD_ARENA_COMMAND, async () => {
       await this.o.endgame?.worldArena();
     });
-    scripts.registerCommand(OPEN_ENDGAME_COMMAND, async () => {
-      await this.o.endgame?.hub();
+    // `endgame.hub { section? }`: the Horizon Quarter's people open their own section.
+    scripts.registerCommand(OPEN_ENDGAME_COMMAND, async (c) => {
+      const section = typeof c.section === 'string' ? c.section : undefined;
+      await this.o.endgame?.hub(section);
     });
     this.story.sync();
     if (this.o.openEndgame)

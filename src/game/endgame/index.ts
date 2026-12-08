@@ -6,3 +6,4 @@ export * from './global';
 export * from './hub';
 export * from './lateSave';
 export * from './spire';
+export * from './trials';

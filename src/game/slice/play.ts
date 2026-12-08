@@ -6,6 +6,7 @@
 
 import type Phaser from 'phaser';
 import { CONTENT } from '../../../content';
+import { HORIZON_TRIGGERS } from '../../../content/hub/world/horizonScripts';
 import { HUB_TRIGGERS } from '../../../content/hub/world/scripts';
 import { HUSH_CHARM_ID } from '../../../content/items/traversal';
 import type { BattleRequest, BattleResult } from '../../contracts/battle';
@@ -248,6 +249,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       data: prepared.data,
       features: prepared.features,
       foe: prepared.foe,
+      ...(prepared.ally ? { ally: prepared.ally } : {}),
       items: prepared.items,
       nameOfForm: prepared.nameOfForm,
       trainerName: prepared.trainerName,
@@ -512,6 +514,8 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         habitats: campaign.habitats,
         triggers: [
           ...campaign.hubTriggers(HUB_TRIGGERS),
+          // The endgame hub's people (track ENDGAME).
+          ...HORIZON_TRIGGERS,
           ...campaign.triggers,
           // The region trainers' sight-line challenges (I6), from the areas as laid out.
           ...campaign.sightTriggers((id) => cache.get(id)),

@@ -73,7 +73,7 @@ const own = () => [...AREAS.values()].filter((a) => a.meta.regionId === 'tidewat
 
 describe('the Tidewater areas', () => {
   it('compiles the hub and every area of the region', () => {
-    expect([...AREAS.keys()].sort()).toEqual(['campus', ...TIDEWATER_ALL_AREAS].sort());
+    expect([...AREAS.keys()].sort()).toEqual(['campus', 'horizon-quarter', ...TIDEWATER_ALL_AREAS].sort());
     for (const id of TIDEWATER_ALL_AREAS) expect(area(id).meta.regionId).toBe('tidewater');
     expect(area('campus').meta.regionId).toBe('hub');
   });

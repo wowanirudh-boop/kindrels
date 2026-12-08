@@ -61,6 +61,23 @@ export const battle = (trainer: string, kind: BattleKind, win?: EventCmd[], lose
   ...(lose ? { lose } : {}),
 });
 
+/**
+ * A set-piece battle (§17 v0.35 formats; track ENDGAME): a rules variant (`story-survive`,
+ * `story-guard-ally`) and, in doubles, an optional partner trainer beside the player.
+ */
+export const setPieceBattle = (
+  trainer: string,
+  kind: BattleKind,
+  o: { preset: string; format?: 'singles' | 'doubles'; ally?: string },
+  win?: EventCmd[],
+  lose?: EventCmd[],
+): EventCmd => ({
+  ...battle(trainer, kind, win, lose),
+  preset: o.preset,
+  ...(o.format ? { format: o.format } : {}),
+  ...(o.ally ? { ally: o.ally } : {}),
+});
+
 export const setFlag = (flag: string): EventCmd => ({ cmd: 'setFlag', flag: flagId(flag) });
 export const clearFlag = (flag: string): EventCmd => ({ cmd: 'clearFlag', flag: flagId(flag) });
 

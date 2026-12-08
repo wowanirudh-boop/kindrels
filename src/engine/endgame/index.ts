@@ -2,3 +2,4 @@
 export * from './expeditions';
 export * from './facilities';
 export * from './state';
+export * from './trials';

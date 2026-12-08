@@ -17,7 +17,17 @@ export interface EventRuntime {
   say(speaker: string | undefined, lines: readonly string[]): Promise<void>;
   /** A choice; resolves with the chosen index. */
   choose(speaker: string | undefined, lines: readonly string[], options: readonly string[]): Promise<number>;
-  battle(req: { trainerId: string; kind: BattleKind; format: BattleFormat }): Promise<BattleOutcome>;
+  /**
+   * A trainer battle. `preset` names a rules variant (a set piece's survive or guard objective;
+   * default: the kind's preset); `allyTrainerId` puts a partner beside the player (doubles).
+   */
+  battle(req: {
+    trainerId: string;
+    kind: BattleKind;
+    format: BattleFormat;
+    preset?: string;
+    allyTrainerId?: string;
+  }): Promise<BattleOutcome>;
   wildBattle(req: { formId: string; level?: number; relLevel?: RelLevel }): Promise<WildOutcome>;
   give(itemId: string, count: number): Promise<void> | void;
   /** Takes items; false (and nothing taken) when the player has too few. */

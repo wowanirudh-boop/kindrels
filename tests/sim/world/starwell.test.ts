@@ -72,7 +72,7 @@ const FORMS = new Map<FormId, FormFacts>(
 
 describe('the Starwell areas', () => {
   it('compiles the hub and every region area', () => {
-    expect([...AREAS.keys()].sort()).toEqual(['campus', ...STARWELL_AREAS].sort());
+    expect([...AREAS.keys()].sort()).toEqual(['campus', 'horizon-quarter', ...STARWELL_AREAS].sort());
     for (const id of STARWELL_AREAS) expect(area(id).meta.regionId).toBe('starwell');
   });
 

@@ -8,6 +8,7 @@ export * from './combos';
 export * from './kinds';
 export * from './options';
 export * from './presets';
+export * from './restrictions';
 export * from './rules';
 export * from './runtime';
 export * from './triggers';

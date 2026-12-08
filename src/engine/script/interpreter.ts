@@ -379,7 +379,15 @@ export class ScriptEngine {
         if (!BATTLE_KINDS.includes(kind) || kind === 'wild')
           throw new ScriptError(c, `bad battle kind "${kind}"`);
         if (!BATTLE_FORMATS.includes(format)) throw new ScriptError(c, `bad format "${format}"`);
-        const out = await rt.battle({ trainerId: id(c, 'trainer'), kind, format });
+        const preset = typeof c.preset === 'string' ? c.preset : undefined;
+        const ally = typeof c.ally === 'string' ? c.ally : undefined;
+        const out = await rt.battle({
+          trainerId: id(c, 'trainer'),
+          kind,
+          format,
+          ...(preset ? { preset } : {}),
+          ...(ally ? { allyTrainerId: ally } : {}),
+        });
         if (out === 'won') return this.branch(list(c, 'win'), scope);
         const lose = list(c, 'lose');
         return lose ? this.exec(lose, scope) : 'abort';

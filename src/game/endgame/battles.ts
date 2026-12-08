@@ -24,6 +24,7 @@ import type {
   BattleKindrel,
   BattleRequest,
   BattleResult,
+  BattleRules,
   SideSetup,
 } from '../../contracts/battle';
 import type { FormId, ItemId, KindrelUid, RegionId, RulesPresetId, TrainerId } from '../../contracts/ids';
@@ -35,6 +36,7 @@ import type { WildEncounter } from '../../contracts/world';
 import { createAiAgent } from '../../engine/ai';
 import type { BattleFeatureOptions } from '../../engine/battle/features';
 import { presetIdFor } from '../../engine/battle/features/presets';
+import { restrictSetup } from '../../engine/battle/features/restrictions';
 import { capturedKindrel } from '../../engine/progression/capture/odds';
 import { captureResolver } from '../../engine/progression/items/capture';
 import { addItem, countOf, removeItem } from '../../engine/progression/items/inventory';
@@ -93,6 +95,14 @@ export interface TrainerBattleSpec {
   /** The player's battle copies: these uids, in order, at the level `playerLevel` gives. */
   playerUids?: readonly string[];
   playerLevel?: (ownLevel: number) => number;
+  /** Rule changes on top of the preset (a facility's objective, boss actions, restriction). */
+  rules?: Partial<BattleRules>;
+  /** A second opposing trainer (doubles: one per foe slot). */
+  second?: TrainerDef;
+  /** A partner trainer on the player's side (a cooperative battle; doubles). */
+  ally?: TrainerDef;
+  /** Changes the player's battle copies after they are built (an endurance facility's carry). */
+  adjustPlayer?: (k: BattleKindrel) => BattleKindrel;
 }
 
 /** A wild opponent with optional capture limits. */
@@ -217,7 +227,11 @@ function playerRoster(g: SliceGame, spec: EndgameBattleSpec): BattleKindrel[] {
   return party.map((k) => toBattleKindrel(k, g.db));
 }
 
-function trainerSide(g: SliceGame, spec: TrainerBattleSpec): { side: SideSetup; agent: () => BattleAgent } {
+function trainerSide(
+  g: SliceGame,
+  spec: TrainerBattleSpec,
+  controller = `npc:${spec.trainer.id}`,
+): { side: SideSetup; agent: () => BattleAgent } {
   const def = spec.trainer;
   const regionId = def.regionId === 'global' ? ENDGAME_CAPTURE_REGION : def.regionId;
   const team = buildNpcTeam(
@@ -231,13 +245,13 @@ function trainerSide(g: SliceGame, spec: TrainerBattleSpec): { side: SideSetup; 
   const side: SideSetup = {
     trainerId: def.id,
     roster: kindrels.map((k) => toBattleKindrel(k, g.db)),
-    controllers: [`npc:${def.id}`],
+    controllers: [controller],
     callIds: team.callIds,
     items: team.items,
     ...(team.classId !== undefined ? { classId: team.classId } : {}),
   };
   const agent = () =>
-    createAiAgent(`npc:${def.id}`, { tier: aiTier, data: g.data, profile: def.aiProfile, forms: g.db.forms });
+    createAiAgent(controller, { tier: aiTier, data: g.data, profile: def.aiProfile, forms: g.db.forms });
   return { side, agent };
 }
 
@@ -314,31 +328,49 @@ export function prepareEndgameBattle(g: SliceGame, spec: EndgameBattleSpec): End
     };
   }
   const built = trainerSide(g, spec);
+  const second = spec.second ? trainerSide(g, { ...spec, trainer: spec.second }) : null;
+  const ally = spec.ally ? trainerSide(g, { ...spec, trainer: spec.ally }, `ally:${spec.ally.id}`) : null;
+  const sides = new Map<string, SideSetup>([[spec.trainer.id, built.side]]);
+  if (second && spec.second) sides.set(spec.second.id, second.side);
+  if (ally && spec.ally) sides.set(spec.ally.id, ally.side);
   const request: BattleRequest = {
     kind: spec.battleKind,
     format: spec.format,
-    trainerIds: [spec.trainer.id],
+    trainerIds: spec.second ? [spec.trainer.id, spec.second.id] : [spec.trainer.id],
+    ...(spec.ally ? { allyTrainerId: spec.ally.id } : {}),
     rulesPreset: spec.rulesPreset ?? presetIdFor(spec.battleKind),
     environment: { weather: 'clear' },
   };
+  const adjusted = spec.adjustPlayer ? { ...player, roster: player.roster.map(spec.adjustPlayer) } : player;
   const setup = buildBattleSetup(request, {
     seed: nextSeed(g, spec.seedLabel),
-    player,
-    trainerSide: () => built.side,
+    player: adjusted,
+    trainerSide: (id) => {
+      const side = sides.get(id);
+      if (!side) throw new Error(`no side for trainer ${id}`);
+      return side;
+    },
     wildSide: () => {
       throw new Error('a trainer battle has no wild side');
     },
     classes: g.db.classes,
+    ...(spec.rules ? { rules: spec.rules } : {}),
   });
+  const names = [spec.trainer, spec.second]
+    .filter((t): t is TrainerDef => !!t)
+    .map((t) => `${t.title} ${t.name}`);
+  const allyAgent = ally?.agent;
   return {
     spec,
     request,
-    setup,
+    // A restricted battle shows its sealed moves as gone (the engine applies it again).
+    setup: restrictSetup(setup, g.data),
     data: g.data,
     features: { items: g.db.items },
     foe: built.agent,
+    ...(allyAgent ? { ally: allyAgent } : {}),
     items: g.db.items,
-    trainerName: `${spec.trainer.title} ${spec.trainer.name}`,
+    trainerName: [...new Set(names)].join(' & '),
     nameOfForm: (id: FormId) => formName(g.db, id),
   };
 }
