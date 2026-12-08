@@ -332,3 +332,19 @@ describe('the region loader', () => {
     }
   });
 });
+
+describe('region keepsakes', () => {
+  it('are kept key items with the region prefix, as a content pack', async () => {
+    const { keepsakes } = await import('../../../content/_lib/quests');
+    const { isContentPack } = await import('../../../content/_lib/registry');
+    const pack = keepsakes('tidewater', [
+      { id: 'tidewater-torn-mesh', name: 'Torn Mesh', description: 'Net.' },
+    ]);
+    expect(isContentPack(pack)).toBe(true);
+    expect(pack.kind).toBe('item');
+    expect(pack.entries[0]).toMatchObject({ kind: 'key', consumable: false, effects: [] });
+    expect(() => keepsakes('tidewater', [{ id: 'torn-mesh', name: 'x', description: 'x' }])).toThrow(
+      /start with/,
+    );
+  });
+});

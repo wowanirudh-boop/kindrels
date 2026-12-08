@@ -40,8 +40,10 @@
  * A person in several steps (or the giver in a step) is fine: their trigger holds every branch.
  */
 import type { Direction, Rect } from '../../src/contracts/area';
+import type { ContentPack } from '../../src/contracts/content';
 import type { RegionId } from '../../src/contracts/ids';
 import type { EventCmd, FlagExpr } from '../../src/contracts/story';
+import { defineContent } from './define';
 import { type PickupSource, pickup, pickupTaken } from './pickups';
 import { type Box, type Lines, type TownTrigger, townsfolkFor } from './townsfolk';
 
@@ -443,4 +445,49 @@ export function roadblock(region: RegionId, r: RoadblockSpec): BeatTrigger {
       { cmd: 'moveActor', actor: 'player', path: [r.back] },
     ],
   };
+}
+
+// ---- Quest items ----------------------------------------------------------------------------
+
+/** One keepsake: a key item a quest sends the player to find or deliver. */
+export interface KeepsakeSpec {
+  /** Item id, unique in the whole game: start it with the region's id (`tidewater-torn-mesh`). */
+  id: string;
+  name: string;
+  description: string;
+}
+
+/**
+ * A region's own quest keepsakes (track TOWNLIFE-CORE): key items, kept, never used up, doing
+ * nothing in battle, the quest taking them back. Export the pack from any module in the region's
+ * folder that the content registry reads (e.g. `world/keepsakes.ts`; not `*.area.ts`, not a test)
+ * and the registry picks it up; no edit to `content/items` is needed.
+ *
+ *   export const TIDEWATER_KEEPSAKES = keepsakes('tidewater', [
+ *     { id: 'tidewater-torn-mesh', name: 'Torn Mesh', description: 'A ragged bit of net…' },
+ *   ]);
+ */
+export function keepsakes(region: RegionId, entries: readonly KeepsakeSpec[]): ContentPack<'item'> {
+  for (const e of entries)
+    if (!e.id.startsWith(`${region}-`))
+      throw new Error(`keepsakes: "${e.id}" must start with "${region}-" (item ids are game-wide)`);
+  return defineContent(
+    'item',
+    {
+      method: 'hand-written',
+      author: 'assistant',
+      brief: `planning/townlife-${region}/STATUS.md; content/_lib/quests.ts`,
+      briefVersion: 1,
+      reviewedBatch: 'unreviewed',
+      date: '2026-12-09',
+    },
+    entries.map((e) => ({
+      id: e.id,
+      name: e.name,
+      kind: 'key' as const,
+      description: e.description,
+      effects: [],
+      consumable: false,
+    })),
+  );
 }

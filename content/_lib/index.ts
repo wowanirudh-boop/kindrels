@@ -14,7 +14,9 @@ export {
 export { provenanceProblems } from './provenance';
 export {
   type BeatTrigger,
+  type KeepsakeSpec,
   type KindrelMatch,
+  keepsakes,
   type QuestChain,
   type QuestChainDef,
   type QuestChainSpec,

@@ -11,6 +11,15 @@ Branch `claude/townlife-core`, from `main` at 9e8795e. Owner direction v0.69 (de
   - `enforce.test.ts`: with enforcement off, each check must be no worse than its baseline count (a ceiling, so the problem cannot grow); with enforcement on, no offender is allowed.
   - `config.ts`: the switch `TOWNLIFE_ENFORCE` and the `BASELINE` counts.
 - Baseline: `BASELINE.md` (65 similar town pairs, 35 routes without a beat, 39 towns without a quest giver, 100 towns sharing a service room).
+- Shared support for the region tracks (how to use it: `HOWTO.md`):
+  - `questChain` (`content/_lib/quests.ts`): multi-step quests with `talk`, `find`, `deliver`, `show` (show a Kindrel), `escort` and `flag` steps; a `story` line and the `giver` for the quest log.
+  - `routeBeat` and `roadblock`: route set-pieces and story roadblocks, loaded from `*_BEATS` exports by `src/game/campaign/regions.ts` (`RegionPack.beats`; `allRegionTriggers` includes them).
+  - `townlife.showKindrel` script command (`src/game/campaign/townlife.ts`), registered with the campaign.
+  - NPC `when` (`src/contracts/area.ts`): people and props present only while a flag expression holds (drawn, blocking, talkable); the world checks treat them as gone.
+  - `keepsakes(region, [...])`: region-local quest key items, picked up by the content registry.
+  - Varied service rooms (`content/_lib/interiors.ts`): 5 mending-house and 4 store plans, own plans with furnishing characters, tile, prop and sign dressing; counter rules checked when the area is built. The classic rooms are unchanged.
+  - `sideQuest` definitions now carry their `giver` too.
+- Quest log: Menu → Quests (`src/game/slice/questLog.ts`, `menu.ts`): active quests with giver, story, steps done and the current step; finished quests. E2E: `tests/e2e/screens/quest-log.spec.ts` on desktop, phone portrait and phone landscape.
 
 ## How the integrator turns enforcement on
 
