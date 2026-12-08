@@ -61,6 +61,8 @@ export const IRON_CAPITAL_HOOKS: readonly HookTrigger[] = [
   hook('ironcap-harvest-lane', 'harvest-lane', 'road beat: the draw courier on the farm road'),
   hook('ironcap-tideway-cut', 'tideway-cut', 'road beat: an Iron Fleet tender in the channel'),
   hook('ironcap-frostline-pass', 'frostline-pass', 'road beat: the depot patrol after a deserter'),
+  hook('ironcap-quarry-track', 'quarry-track', 'road beat: the Citadel stone convoy sunk in the sand'),
+  hook('ironcap-sawmill-trail', 'sawmill-trail', 'road beat: the requisition crew netting the ferns'),
 ];
 
 /** Story flags the townsfolk react to (the story's `IC` flags, spine.ts). */

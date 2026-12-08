@@ -116,4 +116,18 @@ export const IRON_CAPITAL_SPEAKERS: readonly SpeakerDef[] = [
     voiceNote:
       'Shouts from the bow of an Iron Fleet tender. Gruff, hurried, under orders not to say what is in the hold.',
   },
+  {
+    id: speakerId('convoy-carter'),
+    name: 'Carter Bohus',
+    portrait: 'portrait/convoy-carter',
+    voiceNote:
+      'Drives Citadel stone from Quarrytown. Patient with oxen, impatient with the Ministry’s paperwork.',
+  },
+  {
+    id: speakerId('requisition-officer'),
+    name: 'Officer Pech',
+    portrait: 'portrait/requisition-officer',
+    voiceNote:
+      'Leads a Ministry requisition crew. Reads quotas off a clipboard and avoids looking at the nets.',
+  },
 ];

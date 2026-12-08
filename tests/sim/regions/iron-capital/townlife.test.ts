@@ -9,7 +9,7 @@ import { CONTENT } from '../../../../content/index';
 import { CREST_MANUALS } from '../../../../content/items/manual-rewards';
 import { IRON_CAPITAL_SCENE_HOOKS } from '../../../../content/regions/iron-capital/story';
 import { IRON_CAPITAL_HOOKS } from '../../../../content/regions/iron-capital/world/scripts';
-import type { QuestId } from '../../../../src/contracts/ids';
+import type { FlagId, QuestId } from '../../../../src/contracts/ids';
 import type { EventCmd } from '../../../../src/contracts/story';
 import type { FlagState } from '../../../../src/contracts/world';
 import {
@@ -163,7 +163,7 @@ describe('the quests play from ask to reward', () => {
     const p = play({}, { battle: 'lost' });
     await p.talk('canal-ward', 'canal-lockkeeper');
     await p.talk('canal-ward', 'canal-inspector');
-    expect(p.flags['iron-capital-quest-lock-nine-found']).toBeUndefined();
+    expect(p.flags['iron-capital-quest-lock-nine-found' as FlagId]).toBeUndefined();
   });
 
   it('the runaway: fleeing keeps it open; catching it finishes it and the farmer says so', async () => {

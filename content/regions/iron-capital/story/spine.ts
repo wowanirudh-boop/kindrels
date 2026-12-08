@@ -576,6 +576,16 @@ const frostPatrol = scene('iron-capital-frost-patrol', R, `${IC.depotSeen} && !$
   ),
 ]);
 
+const stoneConvoy = scene('iron-capital-stone-convoy', R, `${IC.arrived} && !${IC.storyDone}`, [
+  say('convoy-carter', 'Heave! Heave! No good. Sunk to the axles again.'),
+  say('convoy-carter', 'Citadel stone for the Marshal’s new wall. The sand doesn’t care whose wall it is.'),
+]);
+
+const fernNets = scene('iron-capital-fern-nets', R, `${IC.arrived} && !${IC.storyDone}`, [
+  say('requisition-officer', 'Nets along both sides of the trail. Quota is forty by draw night.'),
+  say('requisition-officer', 'Count them, write them down, don’t name them. Names make it harder.'),
+]);
+
 /** Iron Capital's scenes, in the order the stub driver tries them. */
 export const IRON_CAPITAL_SCENES: readonly StoryScene[] = [
   arrival,
@@ -601,4 +611,6 @@ export const IRON_CAPITAL_SCENES: readonly StoryScene[] = [
   drawCourier,
   fleetTender,
   frostPatrol,
+  stoneConvoy,
+  fernNets,
 ];
