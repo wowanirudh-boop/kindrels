@@ -1,0 +1,371 @@
+/**
+ * The naive first-region player (track curve1, after five blind playtests): a scripted player
+ * walks a region's first leg at k = 0 with the game's own rules for XP (`applyBattle`), and the
+ * real trainers and habitats, to see at what level they reach the first hall and whether they
+ * beat it within two tries.
+ *
+ * The player, by the integrator's script:
+ * - always uses its first damaging move it can afford (Rest when none), no items, no Calls;
+ * - catches a wild Kindrel when its HP is under 40%: the first two new species it meets join the
+ *   party at their level (a catch is assumed to succeed; party of at most three);
+ * - fights every placed route trainer of the first leg in story order, meeting
+ *   `NATURAL_WILD` wild Kindrels in the grass before each (the region's first walking habitat for
+ *   the first half of the leg, its second after);
+ * - heals at a healer before each route trainer when `heal` is 'each' (a town or healer between
+ *   them), else only at the start, after a whiteout and at the hall's door;
+ * - in the hall fights the juniors and then the master with no healing in between;
+ * - after any loss (a whiteout: full heal at the healer) grinds `GRIND_STEP` wild battles, from a
+ *   budget of `GRIND_BUDGET` (about 10 minutes of grass), then tries again; a route trainer that
+ *   still wins after the budget is skipped (the player walks past it), the hall gets two tries.
+ */
+import { CONTENT } from '../../content/index';
+import { bandFor, levelAt } from '../../src/contracts/bands';
+import type {
+  BattleAgent,
+  BattleFormat,
+  BattleKindrel,
+  BattleResult,
+  BattleSetup,
+  SideView,
+  SlotIndex,
+  TurnCommand,
+} from '../../src/contracts/battle';
+import type { FormId, KindrelUid, RegionId, TrainerId } from '../../src/contracts/ids';
+import type { Kindrel } from '../../src/contracts/kindrel';
+import type { Difficulty, TrainerDef } from '../../src/contracts/trainer';
+import type { HabitatDef } from '../../src/contracts/world';
+import { presetIdFor, rulesFor } from '../../src/engine/battle/features';
+import { createKindrel, maxHpOf, toBattleKindrel } from '../../src/engine/progression/kindrel/create';
+import { applyBattle } from '../../src/engine/progression/pipeline/applyBattle';
+import { createRng, deriveSeed, fnv1a32 } from '../../src/engine/rng';
+import { buildNpcTeam } from '../../src/engine/trainers';
+import { regionPacks } from '../../src/game/campaign/regions';
+import { STARTER_LEVEL, STARTERS } from './early';
+import { play } from './sims';
+import { agent } from './teams';
+
+/** Wild Kindrels met in the grass before each route trainer. */
+export const NATURAL_WILD = 2;
+/** Wild battles of deliberate grinding allowed in the whole leg (about 10 minutes of grass). */
+export const GRIND_BUDGET = 17;
+/** Wild battles ground after each loss before trying again. */
+export const GRIND_STEP = 4;
+/** Party size the naive player builds to (the starter and two catches). */
+export const NAIVE_PARTY = 3;
+
+export type HealRule = 'each' | 'leg';
+
+/** The integrator's naive player: the first damaging move it can afford, else Rest. */
+export function naiveAgent(id: string): BattleAgent {
+  const pick = (view: SideView, slot: SlotIndex) => {
+    const me = view.own.active[slot];
+    if (!me) return { kind: 'rest' as const, slot };
+    for (const { moveId, cost } of me.moveCosts) {
+      if (cost > me.kindrel.stamina) continue;
+      const m = CONTENT.moves.get(moveId);
+      if (!m || m.category === 'status' || m.power <= 0) continue;
+      const foe = view.foe.active.findIndex((f) => f && f.hpPct > 0);
+      const aims = m.target === 'foe' || m.target === 'anyOther' || m.target === 'randomFoe';
+      return view.format === 'doubles' && aims && foe >= 0
+        ? {
+            kind: 'move' as const,
+            slot,
+            moveId,
+            target: { side: (1 - view.side) as 0 | 1, slot: foe as SlotIndex },
+          }
+        : { kind: 'move' as const, slot, moveId };
+    }
+    return { kind: 'rest' as const, slot };
+  };
+  return {
+    id,
+    chooseTurn: (view, req): TurnCommand => ({ actions: req.slots.map((s) => pick(view, s)) }),
+    chooseReplacements: (view, req) => {
+      const free = view.own.bench.filter((b) => b.kindrel.hp > 0).map((b) => b.rosterIndex);
+      return req.slots.map((_, i) => free[i]).filter((x): x is number => x !== undefined);
+    },
+  };
+}
+
+export interface LegStep {
+  what: string;
+  level: number;
+  won: boolean;
+}
+
+export interface LegRun {
+  regionId: RegionId;
+  starter: FormId;
+  heal: HealRule;
+  seed: number;
+  /** The party's highest level and size at the hall's door. */
+  levelAtHall: number;
+  partyAtHall: number;
+  hallMasterAce: number;
+  routeLosses: number;
+  routeSkipped: number;
+  grindUsed: number;
+  /** 1 or 2 when the hall was won on that try, 0 when not within two. */
+  hallTry: number;
+  steps: LegStep[];
+}
+
+const ableOf = (party: readonly Kindrel[]) => party.filter((k) => k.hp > 0);
+
+function heal(party: Kindrel[]): Kindrel[] {
+  return party.map((k) => {
+    const form = CONTENT.forms.get(k.formId);
+    return form ? { ...k, hp: maxHpOf(form, k.level), status: null } : k;
+  });
+}
+
+function newKindrel(formId: FormId, level: number, uid: string, regionId: RegionId): Kindrel {
+  return createKindrel(
+    {
+      uid: uid as KindrelUid,
+      formId,
+      level,
+      capture: {
+        method: 'beam',
+        regionId,
+        gameDay: 0,
+        realTime: 0,
+        level,
+        formId,
+        originalTrainer: 'player' as TrainerId,
+      },
+    },
+    CONTENT,
+  );
+}
+
+/** The leg: placed route trainers met before the first hall, in story order, then the hall. */
+export function firstLeg(regionId: RegionId): {
+  route: TrainerDef[];
+  hall: TrainerDef[];
+  habitats: HabitatDef[];
+} {
+  const pack = regionPacks().get(regionId);
+  if (!pack) throw new Error(`no region ${regionId}`);
+  const h1 = [...pack.halls].sort((a, b) => a.relLevel[1] - b.relLevel[1] || a.storyPos - b.storyPos)[0];
+  if (!h1) throw new Error(`${regionId}: no hall`);
+  const byId = new Map(pack.trainers.map((t) => [t.id as string, t]));
+  const placed = new Set(pack.placements.map((p) => p.trainerId as string));
+  const inHall = new Set([h1.hallMasterId as string, ...h1.juniorTrainerIds.map((x) => x as string)]);
+  const route = pack.trainers
+    .filter((t) => placed.has(t.id) && !inHall.has(t.id) && t.role === 'route' && t.storyPos <= h1.storyPos)
+    .sort((a, b) => a.storyPos - b.storyPos || a.relLevel[0] - b.relLevel[0] || (a.id < b.id ? -1 : 1));
+  const hall = [...h1.juniorTrainerIds, h1.hallMasterId]
+    .map((id) => byId.get(id))
+    .filter((t): t is TrainerDef => t !== undefined);
+  const habitats = pack.habitats.filter((h) => h.method === 'walk').slice(0, 2);
+  return { route, hall, habitats };
+}
+
+/** One run of a region's first leg by the naive player. */
+export function naiveLeg(
+  regionId: RegionId,
+  starter: FormId,
+  heal_: HealRule,
+  seed: number,
+  difficulty: Difficulty = 'normal',
+  opts: {
+    hallHeal?: boolean;
+    levelFactor?: number;
+    npcTier?: number;
+    noItems?: boolean;
+    noCalls?: boolean;
+  } = {},
+): LegRun {
+  const { route, hall, habitats } = firstLeg(regionId);
+  const rng = createRng(seed);
+  const band = bandFor(0);
+  let party: Kindrel[] = [newKindrel(starter, STARTER_LEVEL, 'p0', regionId)];
+  let n = 0;
+  const out: LegRun = {
+    regionId,
+    starter,
+    heal: heal_,
+    seed,
+    levelAtHall: 0,
+    partyAtHall: 0,
+    hallMasterAce: 0,
+    routeLosses: 0,
+    routeSkipped: 0,
+    grindUsed: 0,
+    hallTry: 0,
+    steps: [],
+  };
+  const top = () => Math.max(...party.map((k) => k.level));
+  const errors: string[] = [];
+
+  const fight = (
+    foe: BattleKindrel[],
+    kind: 'wild' | 'trainer',
+    foeAgent: BattleAgent,
+    format: BattleFormat,
+    extra: Partial<BattleSetup['sides'][1]> = {},
+  ): BattleResult | null => {
+    const able = ableOf(party);
+    if (able.length === 0) return null;
+    const s = deriveSeed(seed, ++n);
+    const roster = able.map((k) => toBattleKindrel(k, CONTENT));
+    const setup = {
+      kind,
+      format,
+      seed: s,
+      sides: [
+        {
+          trainerId: 'player' as never,
+          roster,
+          controllers: format === 'doubles' ? ['a', 'a'] : ['a'],
+          callIds: [],
+        },
+        {
+          trainerId: 'foe' as never,
+          roster: foe,
+          controllers: format === 'doubles' ? ['b', 'b'] : ['b'],
+          callIds: [],
+          ...extra,
+        },
+      ],
+      environment: { weather: 'clear' },
+      rules: rulesFor(presetIdFor(kind)),
+    } as BattleSetup;
+    const sim = play(setup, [naiveAgent('player'), foeAgent], errors);
+    if (!sim) return null;
+    const prog = applyBattle(able, sim.result, CONTENT, { side: 0, regionId, gameDay: 0 });
+    const byUid = new Map(prog.party.map((k) => [k.uid, k]));
+    party = party.map((k) => byUid.get(k.uid) ?? k);
+    return sim.result;
+  };
+
+  const wild = (habitat: HabitatDef | undefined): boolean => {
+    if (!habitat || ableOf(party).length === 0) return false;
+    const total = habitat.slots.reduce((s, x) => s + x.weight, 0);
+    let r = rng.int(1, Math.max(1, total));
+    const slot = habitat.slots.find((x) => (r -= x.weight) <= 0) ?? habitat.slots[0];
+    if (!slot) return false;
+    const level = levelAt(band, rng.int(slot.relLevel[0], slot.relLevel[1]));
+    const w = toBattleKindrel(newKindrel(slot.formId, level, `w${n}`, regionId), CONTENT);
+    const owned = new Set(party.map((k) => k.formId));
+    // The naive catch: a new species, room in the party, knocked under 40% (assumed caught).
+    if (party.length < NAIVE_PARTY && !owned.has(slot.formId)) {
+      const res = fight([w], 'wild', agent(0, 'wild', n), 'singles');
+      if (res && res.winner === 0) party.push(newKindrel(slot.formId, level, `p${party.length}`, regionId));
+      return res?.winner === 0;
+    }
+    const res = fight([w], 'wild', agent(0, 'wild', n), 'singles');
+    return res?.winner === 0;
+  };
+
+  const trainer = (def: TrainerDef): boolean => {
+    const team = buildNpcTeam(
+      def,
+      {
+        k: 0,
+        band,
+        difficulty,
+        saveSeed: seed,
+        ...(opts.levelFactor
+          ? {
+              levelFactors: {
+                casual: opts.levelFactor,
+                normal: opts.levelFactor,
+                hard: opts.levelFactor,
+                master: opts.levelFactor,
+              },
+            }
+          : {}),
+      },
+      { db: CONTENT },
+    );
+    const foe = team.kindrels.map((k, i) => ({
+      ...toBattleKindrel(k, CONTENT),
+      uid: `f${n}-${i}` as KindrelUid,
+    }));
+    const tier = (opts.npcTier ?? team.aiTier) as typeof team.aiTier;
+    const res = fight(foe, 'trainer', agent(tier, 'npc', n, def.aiProfile), def.format, {
+      callIds: opts.noCalls ? [] : team.callIds,
+      items: opts.noItems ? {} : team.items,
+    });
+    const won = res?.winner === 0;
+    out.steps.push({ what: def.id, level: top(), won });
+    return won;
+  };
+
+  const grind = (habitat: HabitatDef | undefined, count: number) => {
+    for (let i = 0; i < count && out.grindUsed < GRIND_BUDGET; i++) {
+      if (ableOf(party).length === 0) party = heal(party);
+      wild(habitat);
+      out.grindUsed++;
+    }
+  };
+
+  // The route.
+  route.forEach((def, i) => {
+    const habitat = habitats[i < route.length / 2 ? 0 : 1] ?? habitats[0];
+    for (let w = 0; w < NATURAL_WILD; w++) {
+      if (ableOf(party).length === 0) party = heal(party);
+      wild(habitat);
+    }
+    if (heal_ === 'each' || ableOf(party).length === 0) party = heal(party);
+    for (;;) {
+      if (trainer(def)) break;
+      out.routeLosses++;
+      party = heal(party);
+      if (out.grindUsed >= GRIND_BUDGET) {
+        out.routeSkipped++;
+        break;
+      }
+      grind(habitat, GRIND_STEP);
+      party = heal(party);
+    }
+  });
+
+  // The hall: juniors then the master, no healing between; two tries.
+  party = heal(party);
+  out.levelAtHall = top();
+  out.partyAtHall = party.length;
+  const master = hall[hall.length - 1];
+  if (master) {
+    const t = buildNpcTeam(master, { k: 0, band, difficulty, saveSeed: seed }, { db: CONTENT });
+    out.hallMasterAce = Math.max(...t.kindrels.map((k) => k.level));
+  }
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    party = heal(party);
+    let ok = true;
+    for (const def of hall) {
+      if (opts.hallHeal) party = heal(party);
+      if (!trainer(def)) {
+        ok = false;
+        break;
+      }
+    }
+    if (ok) {
+      out.hallTry = attempt;
+      break;
+    }
+    party = heal(party);
+    grind(habitats[1] ?? habitats[0], GRIND_STEP);
+  }
+  return out;
+}
+
+/** The standard regions (any can be first). */
+export const FIRST_REGIONS: readonly RegionId[] = [
+  'tidewater',
+  'terrace',
+  'starwell',
+  'fjord',
+  'canopy',
+] as RegionId[];
+
+export function naiveCheck(runs: number, seed: number, heal_: HealRule = 'leg'): LegRun[] {
+  const out: LegRun[] = [];
+  for (const regionId of FIRST_REGIONS)
+    for (const starter of STARTERS)
+      for (let r = 0; r < runs; r++)
+        out.push(naiveLeg(regionId, starter, heal_, deriveSeed(seed, fnv1a32(`${regionId}:${starter}`) + r)));
+  return out;
+}

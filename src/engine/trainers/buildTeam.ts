@@ -36,6 +36,7 @@ import {
   npcExpertisePoints,
   npcMemberLevel,
   npcStage,
+  scaleLevel,
 } from '../scaling';
 import { npcCallIds } from './calls';
 
@@ -161,6 +162,29 @@ function equip(k: Kindrel, moves: readonly MoveId[]): Kindrel {
 }
 
 /**
+ * The first leg of the first region (track curve1, after five blind playtests in which no
+ * first-time player cleared a first hall): at k = 0, trainers up to this story position (every
+ * region's first hall and the routes before it) are eased on Casual and Normal.
+ */
+export const FIRST_LEG_STORY_POS = 200;
+/** The highest AI tier a first-leg trainer plays at (Basic: 1). */
+export const FIRST_LEG_AI_TIER_MAX = 1;
+/** First-leg levels, per mille of the usual level. */
+export const FIRST_LEG_LEVEL_PERMILLE = 900;
+
+/** True when `trainer` is eased as part of the first region's first leg (see above). */
+export function isFirstLeg(
+  trainer: Pick<TrainerDef, 'storyPos'>,
+  ctx: Pick<ScalingCtx, 'k' | 'difficulty'>,
+): boolean {
+  return (
+    ctx.k === 0 &&
+    trainer.storyPos <= FIRST_LEG_STORY_POS &&
+    (ctx.difficulty === 'casual' || ctx.difficulty === 'normal')
+  );
+}
+
+/**
  * Builds a trainer's team for a battle. Throws `NpcTeamError` on bad data, including two
  * members that resolve to the same form.
  */
@@ -169,7 +193,9 @@ export function buildNpcTeam(trainer: TrainerDef, ctx: ScalingCtx, deps: NpcTeam
   const moveset = deps.moveset ?? makeLevelMoveset(db);
   const rng = (deps.createRng ?? createRng)(teamSeed(ctx.saveSeed, trainer.id));
   const band = ctx.band ?? bandFor(ctx.k);
-  const aiTier = aiTierFor(trainer.role, ctx.k, ctx.difficulty);
+  const firstLeg = isFirstLeg(trainer, ctx);
+  const baseTier = aiTierFor(trainer.role, ctx.k, ctx.difficulty);
+  const aiTier = (firstLeg ? Math.min(baseTier, FIRST_LEG_AI_TIER_MAX) : baseTier) as typeof baseTier;
   const kit = kitTierFor(trainer.role, ctx.k, ctx.difficulty);
   const regionId = trainer.regionId === 'global' ? ctx.regionId : trainer.regionId;
   if (regionId === undefined) throw new NpcTeamError(`trainer "${trainer.id}" needs ctx.regionId`);
@@ -190,7 +216,8 @@ export function buildNpcTeam(trainer: TrainerDef, ctx: ScalingCtx, deps: NpcTeam
     if (forms.some((f) => f.id === form.id))
       throw new NpcTeamError(`trainer "${trainer.id}" fields form "${form.id}" twice`);
     forms.push(form);
-    const level = npcMemberLevel(band, acePos, i, m.offset ?? 0, ctx.difficulty, ctx.levelFactors);
+    const usual = npcMemberLevel(band, acePos, i, m.offset ?? 0, ctx.difficulty, ctx.levelFactors);
+    const level = firstLeg ? scaleLevel(usual, FIRST_LEG_LEVEL_PERMILLE) : usual;
     let heldItem: ItemId | undefined;
     if (kit >= KIT_UNLOCK.heldItems && m.heldItem !== undefined && !usedItems.has(m.heldItem)) {
       heldItem = m.heldItem;
