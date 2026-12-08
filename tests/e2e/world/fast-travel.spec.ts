@@ -2,7 +2,7 @@
 // town, open the Map, select Cradlewater, answer "Travel here?" with Yes, and stand outside the
 // Cradlewater mending house. Mouse and keyboard on desktop, taps on the phones.
 import { expect, type Page, test } from '@playwright/test';
-import { frames } from '../helpers';
+import { CHOICE_PAUSE_MS, frames } from '../helpers';
 
 const SLOW = { timeout: 30_000 };
 const HOUSE = 'cradlewater-mending-house';
@@ -17,6 +17,9 @@ async function readAway(page: Page): Promise<void> {
   for (let i = 0; i < 120 && quiet < 6; i++) {
     const busy = await page.evaluate(() => window.__kindrelsPlay?.state().busy);
     const open = (await box.count()) > 0;
+    // A lasting choice holds back a burst of Confirm presses (FIX3b): pause as a reader does.
+    if (open && (await page.locator('.kr-textbox__choices button').count()))
+      await page.waitForTimeout(CHOICE_PAUSE_MS);
     if (open) await page.keyboard.press('Enter');
     quiet = !busy && !open ? quiet + 1 : 0;
     await page.waitForTimeout(150);

@@ -28,7 +28,7 @@ export function frames(page: Page, n = 2): Promise<void> {
 }
 
 /** Longer than the burst gap of src/game/ui/kit/burst.ts (`BURST_GAP_MS`, 350 ms). */
-const CHOICE_PAUSE_MS = 400;
+export const CHOICE_PAUSE_MS = 400;
 
 /**
  * Advances dialogue with Enter (a choice takes its first, focused option) until no dialogue box

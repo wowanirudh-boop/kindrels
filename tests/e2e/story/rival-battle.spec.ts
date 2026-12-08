@@ -5,7 +5,7 @@
  * Desktop only: the dialogue box itself is the UI kit's, checked at every viewport elsewhere.
  */
 import { expect, type Page, test } from '@playwright/test';
-import { fightToEnd, frames, talkUntil, talkUntilBattle } from '../helpers';
+import { CHOICE_PAUSE_MS, fightToEnd, frames, talkUntil, talkUntilBattle } from '../helpers';
 
 const SLOW = { timeout: 30_000 };
 
@@ -59,8 +59,12 @@ test('the first rival battle in a region starts, ends and the rival walks off', 
       shot = true;
       break;
     }
-    if (await page.locator('.kr-textbox').count()) await page.keyboard.press('Enter');
-    else await page.waitForTimeout(50);
+    if (await page.locator('.kr-textbox').count()) {
+      // A lasting choice holds back a burst of Confirm presses (FIX3b): pause as a reader does.
+      if (await page.locator('.kr-textbox__choices button').count())
+        await page.waitForTimeout(CHOICE_PAUSE_MS);
+      await page.keyboard.press('Enter');
+    } else await page.waitForTimeout(50);
   }
   expect(shot).toBe(true);
   expect(await talkUntilBattle(page, arrived)).toBe('battle');
