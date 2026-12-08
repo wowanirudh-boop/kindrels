@@ -92,7 +92,7 @@ const TOWN = defineArea({
     { edge: 'down', areaId: 'canal-ward', offset: 0, range: [18, 25] },
   ],
   objects: [
-    { kind: 'sign', id: 'town-sign', x: 3, y: 13, text: 'Foundry Ward.' },
+    { kind: 'sign', id: 'town-sign', x: 3, y: 13, text: 'Foundry Ward. Foundry Hall: east.' },
     { kind: 'sign', id: 'hall-sign', x: 33, y: 9, text: 'Foundry Hall: metal.' },
     { kind: 'sign', id: 'metro-sign', x: 24, y: 26, text: 'Metro: Foundry stop.' },
     { kind: 'npc', id: 'gate-warden', x: 3, y: 16, facing: 'right' },

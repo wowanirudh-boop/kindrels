@@ -22,9 +22,16 @@ import type { ObjectiveDef } from '../../contracts/story';
 import type { FlagState, WorldState } from '../../contracts/world';
 import { nextObjective } from '../../engine/story/objectives';
 import { championshipFlag, regionStatus } from '../../engine/world/travel/regions';
+import type { Guidance } from '../../engine/world/traversal/route';
 
 /** The flag chapter 0 sets at its end (content/story/hub/chapter0.ts). */
 const CHAPTER_0_DONE = 'hub-chapter-0-done';
+/**
+ * Set when the practice catch is over (src/game/slice/tutorial.ts). The goal moves on to the
+ * travel desk at once, not when the classmates' scene after it ends (FIX3a; playtest
+ * speedrun-g: "Talk to Theo, 2 steps south-east" stayed up through that scene).
+ */
+const PRACTICE_OVER = 'story-practice-over';
 
 export interface Goal {
   /** A stable id for the goal's kind (changes when the goal changes kind). */
@@ -33,8 +40,17 @@ export interface Goal {
   text: string;
   /** The story's own next step, or a helpful detail; may be absent. */
   detail?: string;
-  /** Where to go, when it is a place the HUD can point to (on campus). */
-  target?: Spot;
+  /** Where to go, when it is a place the HUD can point to (a campus spot, a hall, a venue). */
+  target?: Target;
+}
+
+/** A place the goal points to: a tile, or a whole area (a hall with no master placed). */
+export interface Target {
+  areaId: string;
+  x?: number;
+  y?: number;
+  /** Who or what stands at the tile, e.g. "Nell Garrow" (the way line ends "to …"). */
+  label?: string;
 }
 
 /** A tile in an area. */
@@ -66,6 +82,8 @@ export interface GoalData {
   areaName(id: string): string | undefined;
   /** The region's halls in story order, with the area each stands in. */
   halls(id: RegionId, flags: FlagState): readonly { id: string; areaId: string; won: boolean }[];
+  /** Where a hall's master stands (track FIX3a: the goal line points inside the region too). */
+  hallSpot?(hallId: string): Target | undefined;
   venue(id: RegionId): string | undefined;
   objectives(id: RegionId): readonly ObjectiveDef[];
 }
@@ -84,7 +102,7 @@ function completeCount(world: WorldState): number {
 }
 
 /** The goal with its target, when there is one. */
-function at(goal: Goal, target: Spot | undefined): Goal {
+function at(goal: Goal, target: Target | undefined): Goal {
   return target ? { ...goal, target } : goal;
 }
 
@@ -104,8 +122,8 @@ const WORDS = [
  * Which way to walk from `from` to `to` in the same area, as an arrow and words ("↗ 6 steps
  * north-east"), "Right here" when adjacent, or null in another area.
  */
-export function pointer(from: Spot, to: Spot): string | null {
-  if (from.areaId !== to.areaId) return null;
+export function pointer(from: Spot, to: Target): string | null {
+  if (from.areaId !== to.areaId || to.x === undefined || to.y === undefined) return null;
   const dx = to.x - from.x;
   const dy = to.y - from.y;
   const steps = Math.abs(dx) + Math.abs(dy);
@@ -124,7 +142,12 @@ export function currentGoal(s: GoalState, d: GoalData): Goal {
   const active = world.activeRegion;
   if (!active) {
     const done = completeCount(world);
-    if (s.hasPartner && flags[CHAPTER_0_DONE as FlagId] !== true && done === 0)
+    if (
+      s.hasPartner &&
+      flags[CHAPTER_0_DONE as FlagId] !== true &&
+      flags[PRACTICE_OVER as FlagId] !== true &&
+      done === 0
+    )
       return at(
         {
           key: 'practice',
@@ -194,26 +217,82 @@ export function currentGoal(s: GoalState, d: GoalData): Goal {
   if (next) {
     const won = halls.filter((h) => h.won).length;
     const where = d.areaName(next.areaId) ?? 'the next hall';
-    return {
-      key: `hall-${next.id}`,
-      text: `Win the crest at ${where}.`,
-      detail:
-        story ??
-        `Crests: ${won} of ${halls.length}. Halls are taken in order; a hall's master gives its crest, its other trainers are optional.`,
-    };
+    return at(
+      {
+        key: `hall-${next.id}`,
+        text: `Win the crest at ${where}.`,
+        detail:
+          story ??
+          `Crests: ${won} of ${halls.length}. Halls are taken in order; a hall's master gives its crest, its other trainers are optional.`,
+      },
+      d.hallSpot?.(next.id) ?? { areaId: next.areaId },
+    );
   }
   if (flags[championshipFlag(active)] !== true) {
     const venue = d.venue(active);
     const where = venue ? (d.areaName(venue) ?? 'the venue') : 'the venue';
-    return {
-      key: `championship-${active}`,
-      text: `Enter the ${name} championship at ${where}.`,
-      ...(story ? { detail: story } : {}),
-    };
+    return at(
+      {
+        key: `championship-${active}`,
+        text: `Enter the ${name} championship at ${where}.`,
+        ...(story ? { detail: story } : {}),
+      },
+      venue ? { areaId: venue } : undefined,
+    );
   }
   if (step) return { key: `story-${active}`, text: `Finish the story: ${step}` };
   return {
     key: `return-${active}`,
     text: 'Head back to campus. The travel desk books your next trip.',
   };
+}
+
+/** The compass words for the way from `from` to (x, y), or null when it is the same tile. */
+function bearing(from: Spot, x: number, y: number): { arrow: string; word: string } | null {
+  const dx = x - from.x;
+  const dy = y - from.y;
+  if (dx === 0 && dy === 0) return null;
+  const i = (Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) + 8) % 8;
+  return { arrow: ARROWS[i] as string, word: WORDS[i] as string };
+}
+
+/** "↑ 9 steps north" (real steps, the bearing as the crow flies), or "Right here". */
+function leg(from: Spot, x: number, y: number, steps: number): string {
+  const b = bearing(from, x, y);
+  if (steps <= 1 || !b) return 'Right here';
+  return `${b.arrow} ${steps} steps ${b.word}`;
+}
+
+/**
+ * The goal's way line from a walking route (track FIX3a): steps and a compass direction to the
+ * next door or area exit on the way, and what it leads to; or, when a travel item must be
+ * fetched first, the way to that item. `name` gives an area's or an item's display name.
+ */
+export function wayFrom(
+  here: Spot,
+  target: Target,
+  g: Guidance,
+  name: { area(id: string): string | undefined; item(id: string): string },
+): string {
+  const route = g.route;
+  const dest = g.kind === 'item' ? g.at : target;
+  let text: string;
+  if (route.exit) {
+    const e = route.exit;
+    const toName = name.area(e.toAreaId);
+    const into =
+      e.toAreaId === dest.areaId && e.kind === 'door'
+        ? `to the door of ${toName ?? 'it'}`
+        : toName
+          ? `toward ${toName}`
+          : 'to the exit';
+    text = `${leg(here, e.x, e.y, e.steps)}, ${into}`;
+  } else {
+    const x = dest.x ?? route.end.x;
+    const y = dest.y ?? route.end.y;
+    const label = g.kind === 'route' ? target.label : undefined;
+    const l = leg(here, x, y, route.steps);
+    text = label && l !== 'Right here' ? `${l}, to ${label}` : l;
+  }
+  return g.kind === 'item' ? `First take the ${name.item(g.itemId)}: ${text}` : text;
 }

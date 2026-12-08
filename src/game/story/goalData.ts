@@ -6,14 +6,22 @@
 import { AREA as CAMPUS } from '../../../content/hub/world/campus.area';
 import { HUB_GATE_NAMES, HUB_GATE_WHERE, HUB_SPOTS } from '../../../content/hub/world/scripts';
 import type { RegionId } from '../../contracts/ids';
+import type { CompiledArea } from '../../engine/world/format';
 import { hallDef, hallWonFlag } from '../campaign/halls';
 import { regionPack } from '../campaign/regions';
+import { npcOf, placedTrainers, speakerOf } from '../campaign/trainers';
 import type { SliceGame } from '../slice/game';
 import { regionStory } from './data';
 import { currentGoal, type Goal, type GoalData } from './goal';
 
-/** The goal data, with area names from `areaName` (the world's compiled areas). */
-export function gameGoalData(areaName: (id: string) => string | undefined): GoalData {
+/**
+ * The goal data, with area names from `areaName` (the world's compiled areas) and, when `area`
+ * is given, where each hall's master stands in them (track FIX3a).
+ */
+export function gameGoalData(
+  areaName: (id: string) => string | undefined,
+  area?: (id: string) => CompiledArea | undefined,
+): GoalData {
   return {
     regionName: (id) => regionPack(id)?.def.name ?? id,
     gateTo: (id) => HUB_GATE_NAMES[id],
@@ -30,6 +38,16 @@ export function gameGoalData(areaName: (id: string) => string | undefined): Goal
         areaId: String(hallDef(h)?.areaId ?? h),
         won: flags[hallWonFlag(h)] === true,
       })),
+    hallSpot: (hallId) => {
+      const hall = hallDef(hallId);
+      if (!hall) return undefined;
+      const areaId = String(hall.areaId);
+      const placed = placedTrainers().find((t) => t.def.id === hall.hallMasterId);
+      const npc = placed ? npcOf(String(placed.def.id), placed.placement) : String(hall.hallMasterId);
+      const o = area?.(areaId)?.objects.find((x) => x.kind === 'npc' && x.id === npc);
+      if (!o) return { areaId };
+      return { areaId, x: o.x, y: o.y, ...(placed ? { label: speakerOf(placed.def) } : {}) };
+    },
     venue: (id) => regionPack(id)?.def.venueArea,
     objectives: (id) => regionStory(id)?.objectives ?? [],
   };

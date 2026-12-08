@@ -80,7 +80,13 @@ export const AREA = defineArea({
   ],
   objects: [
     { kind: 'item', id: 'moored-skiff', x: 48, y: 9, itemId: 'reed-skiff' },
-    { kind: 'sign', id: 'dunes-sign', x: 3, y: 11, text: 'Glass Dunes. Soft sand ahead: wide soles help.' },
+    {
+      kind: 'sign',
+      id: 'dunes-sign',
+      x: 3,
+      y: 11,
+      text: 'Glass Dunes. Soft sand ahead: wide soles help. East: Canyonmouth and its hall.',
+    },
     {
       kind: 'sign',
       id: 'pillar-sign',

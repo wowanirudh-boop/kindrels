@@ -228,6 +228,7 @@ function regionView(ctx: ScreenCtx, s: MapState, world: MapWorld, region: Region
   };
 
   const counts = visitedCount(layout, world);
+  const hereArea = world.areaId ? layout.nodes.find((n) => n.id === world.areaId)?.area : undefined;
   const regionsBtn = button({
     label: tr('map.world'),
     variant: 'secondary',
@@ -251,6 +252,9 @@ function regionView(ctx: ScreenCtx, s: MapState, world: MapWorld, region: Region
         dataset: { visited: String(counts.visited), total: String(counts.total) },
       },
       tr('map.counts', counts),
+      // Where the player stands, in words too (FIX3a; playtest speedrun-g: "the Map has no
+      // player marker").
+      hereArea ? ` ${tr('map.youAt', { area: hereArea.name })}` : '',
     ),
     layout.nodes.length > 1 ? scroller : h('p', { class: 'kr-note' }, tr('map.noData')),
     h('p', { class: 'kr-muted kr-map-legend' }, tr('map.legend')),
