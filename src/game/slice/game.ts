@@ -649,6 +649,7 @@ export class SliceGame {
         tier: team.aiTier,
         data: this.data,
         profile: def.aiProfile,
+        ...(def.plan ? { plan: def.plan } : {}),
         forms: this.db.forms,
       });
     return { side, agent };
