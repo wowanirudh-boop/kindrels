@@ -171,8 +171,8 @@ describe('the Iron Capital intro', () => {
     expect(fadeOut).toMatchObject({ cmd: 'fade', to: 'out' });
     expect(title).toMatchObject({ cmd: 'say' });
     expect((title as { speaker?: string }).speaker).toBeUndefined();
-    expect((title as { lines: string[] }).lines).toHaveLength(2);
-    expect((title as { lines: string[] }).lines[0]).toBe('IRON CAPITAL');
+    expect((title as unknown as { lines: string[] }).lines).toHaveLength(2);
+    expect((title as unknown as { lines: string[] }).lines[0]).toBe('IRON CAPITAL');
     expect(fadeIn).toMatchObject({ cmd: 'fade', to: 'in' });
   });
 
@@ -199,7 +199,9 @@ describe('the Iron Capital intro', () => {
     const a = area('cinder-gate');
     const o = a.objects.find((n) => n.kind === 'npc' && n.id === IRON_CAPITAL_GREETER.id);
     expect(o).toBeDefined();
-    const move = IRON_CAPITAL_INTRO.script.find((c) => c.cmd === 'moveActor') as { path: Direction[] };
+    const move = IRON_CAPITAL_INTRO.script.find((c) => c.cmd === 'moveActor') as unknown as {
+      path: Direction[];
+    };
     let { x, y } = o as { x: number; y: number };
     for (const d of move.path) {
       x += DIR_DELTA[d].dx;
