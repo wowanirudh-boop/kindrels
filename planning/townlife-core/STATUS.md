@@ -59,3 +59,11 @@ Round 1 (read 2026-12-08 late; branches canopy, fjord, starwell, terrace had nee
 | Other service footprints | starwell, terrace | Yes: `w`, `h` on `withServices` spots |
 | GDD note: battle, catch and story-gated quests | terrace | Yes: §7 v0.69 wording |
 | A real follower escort | terrace (implied) | No: escort uses `stage.enter` on arrival; a follower system is a larger engine change, not asked yet |
+
+## Integrator messages (2026-12-08, 22:34 and 22:35)
+
+Answered by the API table above (DONE head 02b1b96d). A reply by session message failed (the integrator session needs a trusted device), so this section is the reply.
+
+- Trainer post-battle line: already exists, `TrainerDef.after` (track NPC-CORE); rematch lines are the trainers track's.
+- Per-store local stock: not built. It changes what stores sell, which is the economy's ruling (track ECON), and no region has asked for it yet. It can be added on request as an optional `stock` list on `T.store` that the shop command reads.
+- Follower escort: not built (see the needs table).
