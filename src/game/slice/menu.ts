@@ -13,8 +13,7 @@ import { effectiveness } from '../../engine/battle/types';
 import { xpToNext } from '../../engine/progression/xp/xp';
 import { getInput } from '../../platform/input';
 import { getViewport } from '../../platform/viewport';
-import { soundPanel } from '../audio/panel';
-import { crestsOf } from '../campaign/halls';
+import { crestCount, crestsOf } from '../campaign/halls';
 import { regionName } from '../campaign/play';
 import { regionPack } from '../campaign/regions';
 import {
@@ -26,14 +25,13 @@ import {
   type Kit,
   keyHint,
   openDialog,
-  segmented,
   statusChip,
   toast,
 } from '../ui/kit';
 import { type TouchControls, touchControls } from '../ui/kit/touch';
-import { type HintPref, playPrefs, setPlayPrefs, type TextSpeedPref } from '../ui/prefs';
 import { formPortrait } from '../ui/screens/art';
 import { catalogScreen } from '../ui/screens/catalog/catalog';
+import { seenAndCaught } from '../ui/screens/catalog/model';
 import { catalogSource } from '../ui/screens/catalog/source';
 import { openScreenOver } from '../ui/screens/catalog/standalone';
 import { mapScreen } from '../ui/screens/map/map';
@@ -45,6 +43,8 @@ import { formName } from './catalog';
 import type { SliceGame } from './game';
 import { createGuide, type GoalView, type Guide, isTouch as touchInUse } from './guide';
 import { MENU_ICONS, SLICE_MENU_CSS } from './menuStyles';
+import { optionsPanel } from './optionsPanel';
+import { formatPlayTime } from './profile';
 
 export interface MenuDeps {
   game: SliceGame;
@@ -479,46 +479,15 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
     );
   };
 
-  /** Hints, text speed and sound (UX1); the choices are kept per browser (../ui/prefs). */
+  /** Text speed, animations, difficulty, hints and sound (UX1, NEWGAME). */
   const optionsView = () => {
-    const p = playPrefs();
-    const hints = segmented<HintPref>({
-      label: 'Type hints on moves',
-      value: p.hints,
-      options: [
-        { value: 'always', label: 'Always' },
-        { value: 'learned', label: 'Once seen' },
-        { value: 'off', label: 'Never' },
-      ],
-      onChange: (v) => setPlayPrefs({ hints: v }),
-    });
-    hints.dataset.setting = 'hints';
-    const speed = segmented<TextSpeedPref>({
-      label: 'Text speed',
-      value: p.textSpeed,
-      options: [
-        { value: 0, label: 'Slow' },
-        { value: 1, label: 'Normal' },
-        { value: 2, label: 'Fast' },
-        { value: 3, label: 'Instant' },
-      ],
-      onChange: (v) => setPlayPrefs({ textSpeed: v }),
-    });
-    speed.dataset.setting = 'textSpeed';
     show(
       'Options',
-      h(
-        'div',
-        { class: 'kr-slice-list' },
-        hints,
-        h(
-          'p',
-          { class: 'kr-slice-note' },
-          '“Once seen” shows ▲ Strong or ▼ Weak after you have seen that matchup.',
-        ),
-        speed,
-        soundPanel(),
-      ),
+      optionsPanel({
+        difficulty: { value: g.difficulty(), onChange: (d) => g.setDifficulty(d) },
+        difficultyNote: 'Saved with your game. It applies from the next battle.',
+        onAnimations: (a) => kit.setLook({ motion: a }),
+      }),
       mainView,
     );
   };
@@ -621,7 +590,6 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
     const halls = region ? (regionPack(region)?.def.hallIds ?? []) : [];
     const won = region ? new Set(crestsOf(flags, region)) : new Set<string>();
     const done = completedRegionCount(world);
-    const caught = new Set([...party, ...g.stored()].map((k) => k.formId)).size;
     const row = (label: string, value: Node | string) =>
       h(
         'div',
@@ -635,14 +603,24 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
         { class: `kr-card__badges ${cls}`, role: 'img', 'aria-label': `${n} of ${of} ${what}` },
         ...Array.from({ length: of }, (_, i) => h('i', { class: i < n ? 'on' : '' })),
       );
+    const totals = seenAndCaught(g.db, [...party, ...g.stored()]);
     return h(
       'section',
-      { class: 'kr-card', 'aria-label': 'Your expedition' },
-      h('h3', { class: 'kr-card__title' }, region ? regionName(region) : 'University'),
+      { class: 'kr-card', 'aria-label': 'Your expedition', dataset: { slice: 'player-card' } },
+      h(
+        'div',
+        { class: 'kr-card__head' },
+        h('h3', { class: 'kr-card__name', dataset: { slice: 'player-name' } }, g.playerName()),
+        h('span', { class: 'kr-card__where' }, region ? regionName(region) : 'University'),
+      ),
       row('Marks', `${g.marks()}`),
-      halls.length ? row('Crests', hexes(won.size, halls.length, 'kr-card__badges--hex', 'crests')) : null,
+      row('Crests won', `${crestCount(flags)}`),
+      row('Play time', formatPlayTime(g.playSeconds())),
+      row('Caught · Seen', `${totals.caught.size} · ${totals.seen.size}`),
+      halls.length
+        ? row('Crests here', hexes(won.size, halls.length, 'kr-card__badges--hex', 'crests'))
+        : null,
       row('Horizons', hexes(done, 8, 'kr-card__badges--dot', 'regions complete')),
-      row('Caught', `${caught} kinds`),
       h(
         'div',
         { class: 'kr-card__team' },
@@ -683,7 +661,7 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
       ),
       tile('map', 'Map', mapAreaName(area), MENU_ICONS.map, '#c99a1e', () => openScreen('map')),
       tile('types', 'Type chart', 'What beats what', MENU_ICONS.chart, '#8a5cc7', typeChartView),
-      tile('options', 'Options', 'Hints, text speed, sound', MENU_ICONS.options, '#6b7a8c', optionsView),
+      tile('options', 'Options', 'Text speed, difficulty, sound', MENU_ICONS.options, '#6b7a8c', optionsView),
       ...(deps.extras?.() ?? []).map((x) =>
         tile(x.id, x.label, 'Open', MENU_ICONS.star, '#c2367a', () => {
           close();

@@ -32,6 +32,7 @@ import { createEndgamePort } from '../endgame/play';
 import { pointer, type Spot } from '../story/goal';
 import { gameGoal, gameGoalData } from '../story/goalData';
 import { applyStoryTestHooks, readStoryTestHooks, StoryPlay } from '../story/play';
+import { PLAYER_TOKEN, setTextToken } from '../ui/kit/textTokens';
 import { learnedMatchups, playPrefs } from '../ui/prefs';
 import { contentAreaSources } from '../world/areas';
 import { playerLookIndex } from '../world/render/actors/resolve';
@@ -132,6 +133,8 @@ function inventoryOf(g: SliceGame): WorldInventory {
 }
 
 export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}): () => void {
+  // `{player}` in any dialogue line says this game's name (track NEWGAME).
+  setTextToken(PLAYER_TOKEN, () => g.playerName());
   const campaign = campaignWorldInputs(g.db);
   // The story runtime (track I7, src/game/story): every region's scenes, rival slots, chapters.
   const storyStart = storyTestStart(g);

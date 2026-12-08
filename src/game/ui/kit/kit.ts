@@ -57,6 +57,8 @@ export function createKit(root: HTMLElement, input: WindowInput, viewport: Viewp
 }
 
 function prefersReducedMotion(el: HTMLElement): boolean {
+  // The player's Animations option (src/game/ui/prefs.ts marks <html>), or the system setting.
+  if (el.ownerDocument.documentElement.getAttribute('data-kr-anim') === 'reduced') return true;
   const w = el.ownerDocument.defaultView;
   return !!w?.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 }
