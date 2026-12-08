@@ -55,6 +55,7 @@ export const AREA = defineArea({
     { edge: 'right', areaId: 'stonecircle', offset: 0, range: [15, 18] },
   ],
   objects: [
+    { kind: 'npc', id: 'dawnstep-traveller', x: 20, y: 14, facing: 'down' },
     {
       kind: 'sign',
       id: 'steppe-sign',

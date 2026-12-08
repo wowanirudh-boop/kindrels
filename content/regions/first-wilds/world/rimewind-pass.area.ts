@@ -57,6 +57,7 @@ export const AREA = defineArea({
     { edge: 'up', areaId: 'mirror-lake', offset: 0, range: [30, 33] },
   ],
   objects: [
+    { kind: 'npc', id: 'rimewind-climber', x: 27, y: 14, facing: 'up' },
     {
       kind: 'sign',
       id: 'pass-sign',

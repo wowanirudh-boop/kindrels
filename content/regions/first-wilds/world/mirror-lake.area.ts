@@ -92,6 +92,7 @@ export const AREA = defineArea({
     { edge: 'up', areaId: 'glacier-steps', offset: 0, range: [22, 25] },
   ],
   objects: [
+    { kind: 'npc', id: 'mirror-lake-hall-watcher', x: 36, y: 10, facing: 'down' },
     { kind: 'sign', id: 'town-sign', x: 29, y: 31, text: 'Mirror Lake: a lake that holds the sky still.' },
     {
       kind: 'sign',

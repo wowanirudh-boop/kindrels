@@ -30,7 +30,7 @@ const DISTRICTS: Readonly<Record<string, readonly string[]>> = {
     'timberfall',
   ],
   starwell: ['oasis-rest', 'canyonmouth', 'grassreach', 'fogwharf', 'starwell'],
-  'first-wilds': ['emberroot', 'stonecircle', 'mirror-lake', 'reedmouth', 'rootgather'],
+  'first-wilds': ['wayhearth', 'emberroot', 'stonecircle', 'mirror-lake', 'reedmouth', 'rootgather'],
 };
 
 const ALL_CAPS = new Set<Capability>(['water', 'climb', 'light', 'sand', 'dig']);

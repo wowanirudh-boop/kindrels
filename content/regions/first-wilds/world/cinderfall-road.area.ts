@@ -56,6 +56,8 @@ export const AREA = defineArea({
     { edge: 'up', areaId: 'first-nest', offset: -10, range: [28, 31] },
   ],
   objects: [
+    { kind: 'npc', id: 'cinderfall-hiker', x: 8, y: 14, facing: 'down' },
+    { kind: 'npc', id: 'cinderfall-ash-picker', x: 34, y: 13, facing: 'left' },
     {
       kind: 'sign',
       id: 'road-sign',

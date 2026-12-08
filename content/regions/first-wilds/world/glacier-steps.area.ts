@@ -54,6 +54,7 @@ export const AREA = defineArea({
   ],
   seams: [{ edge: 'down', areaId: 'mirror-lake', offset: 0, range: [22, 25] }],
   objects: [
+    { kind: 'npc', id: 'glacier-steps-walker', x: 20, y: 23, facing: 'down' },
     {
       kind: 'sign',
       id: 'steps-sign',

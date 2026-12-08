@@ -113,7 +113,7 @@ describe('the First Wilds areas', () => {
     ).toEqual(['world-arena']);
     expect(FIRST_WILDS_REGION.venueArea).toBe('world-arena');
     expect(own().filter((a) => a.meta.kind === 'underground')).toHaveLength(3);
-    for (const id of ['emberroot', 'stonecircle', 'mirror-lake', 'reedmouth', 'rootgather'])
+    for (const id of ['wayhearth', 'emberroot', 'stonecircle', 'mirror-lake', 'reedmouth', 'rootgather'])
       expect(area(id).meta.kind).toBe('town');
     for (const id of ['first-nest', 'fossil-cliffs', 'origin-tree'])
       expect(AREAS.has(id as AreaId)).toBe(true);
@@ -176,7 +176,14 @@ describe('the First Wilds areas', () => {
     const has = (r: ReturnType<typeof reach>, id: string) => r.has(id as AreaId);
 
     const dry = reach([]);
-    for (const id of ['emberroot', 'cinderfall-road', 'dawnstep-plain', 'stonecircle', 'rimewind-pass'])
+    for (const id of [
+      'wayhearth',
+      'emberroot',
+      'cinderfall-road',
+      'dawnstep-plain',
+      'stonecircle',
+      'rimewind-pass',
+    ])
       expect(has(dry, id), id).toBe(true);
     // Climb walls shut the nest, the lake town, the fossil cliffs and the forest's far side.
     for (const id of ['first-nest', 'mirror-lake', 'fossil-cliffs']) expect(has(dry, id), id).toBe(false);
