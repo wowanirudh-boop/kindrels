@@ -13,7 +13,7 @@ import { getInput } from '../../platform/input';
 import { getViewport } from '../../platform/viewport';
 import { crestCount, crestsOf } from '../campaign/halls';
 import { regionName } from '../campaign/play';
-import { regionPack } from '../campaign/regions';
+import { allRegionQuests, regionPack } from '../campaign/regions';
 import {
   button,
   createKit,
@@ -42,6 +42,7 @@ import { createGuide, type GoalView, type Guide, isTouch as touchInUse } from '.
 import { MENU_ICONS, SLICE_MENU_CSS } from './menuStyles';
 import { optionsPanel } from './optionsPanel';
 import { formatPlayTime } from './profile';
+import { giverLine, type QuestLog, questLog } from './questLog';
 import { openSliceScreen, type SliceShellScreen } from './shellScreens';
 import { className, TRAINER_PANEL_CSS, trainerPanel } from './trainerPanel';
 import { walletWatcher } from './walletToast';
@@ -334,6 +335,67 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
     return b;
   };
 
+  /** The quest log (track TOWNLIFE-CORE, owner direction v0.69): quests, steps and givers. */
+  const currentQuests = (): QuestLog => {
+    const w = g.world.get();
+    return questLog(
+      allRegionQuests(),
+      (w.quests ?? {}) as Record<string, number | undefined>,
+      (id) => deps.areaName?.(id),
+      w.activeRegion ?? undefined,
+    );
+  };
+
+  const questsView = () => {
+    const log = currentQuests();
+    const card = (e: QuestLog['active'][number]) =>
+      h(
+        'section',
+        { class: 'kr-quest', dataset: { quest: e.id }, 'aria-label': e.title },
+        h('h3', { class: 'kr-quest__title' }, e.title),
+        giverLine(e)
+          ? h('p', { class: 'kr-quest__giver', dataset: { slice: 'quest-giver' } }, giverLine(e))
+          : null,
+        e.story ? h('p', { class: 'kr-quest__story' }, e.story) : null,
+        h(
+          'ol',
+          { class: 'kr-quest__steps' },
+          ...e.steps.map((st) =>
+            h(
+              'li',
+              {
+                class: `kr-quest__step kr-quest__step--${st.state}`,
+                dataset: { slice: st.state === 'now' ? 'quest-now' : 'quest-done' },
+              },
+              h('span', { 'aria-hidden': 'true' }, st.state === 'now' ? '▸' : '✓'),
+              h('span', {}, st.state === 'now' ? `Now: ${st.label}` : st.label),
+            ),
+          ),
+        ),
+      );
+    const body = h(
+      'div',
+      { class: 'kr-quests', dataset: { slice: 'quest-log' }, tabindex: '0' },
+      log.active.length
+        ? null
+        : h(
+            'p',
+            { class: 'kr-slice-note', dataset: { slice: 'quest-empty' } },
+            'No quests under way. Talk to people in towns: someone usually needs a hand.',
+          ),
+      ...log.active.map(card),
+      log.done.length ? h('h3', { class: 'kr-quests__head' }, `Done (${log.done.length})`) : null,
+      log.done.length
+        ? h(
+            'ul',
+            { class: 'kr-quests__done', dataset: { slice: 'quest-done-list' } },
+            ...log.done.map((e) => h('li', {}, `✓ ${e.title}`)),
+          )
+        : null,
+    );
+    show('Quests', body, mainView);
+  };
+
   /** The type chart (UX1): attack types down the side, defending types across, as symbols. */
   const typeChartView = () => {
     const types = TYPE_IDS;
@@ -498,6 +560,7 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
         openScreen('catalog'),
       ),
       tile('map', 'Map', mapAreaName(area), MENU_ICONS.map, '#c99a1e', () => openScreen('map')),
+      tile('quests', 'Quests', questsSummary(), MENU_ICONS.quests, '#a0522d', questsView),
       tile('types', 'Type chart', 'What beats what', MENU_ICONS.chart, '#8a5cc7', typeChartView),
       tile(
         'options',
@@ -554,6 +617,13 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
       tiles[0],
     );
     dialog?.el.classList.add('kr-slice-dialog--menu');
+  }
+
+  /** The Quests tile's summary: how many are under way, or the current step of the first. */
+  function questsSummary(): string {
+    const { active } = currentQuests();
+    if (!active.length) return 'None under way';
+    return `${active.length} under way`;
   }
 
   /** The current area's name for the Map tile (its id, tidied, when the name is not known). */
