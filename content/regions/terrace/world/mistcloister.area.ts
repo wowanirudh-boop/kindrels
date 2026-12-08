@@ -3,9 +3,10 @@
  * side; the cellar door lies in its south wall. The monks' counter, where the Glow Lantern is
  * handed over, stands on the road. The road runs east to the bridge village of Ropehang.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { TERRACE_LEGEND } from './legend';
-export const AREA = defineArea({
+
+const TOWN = defineArea({
   id: 'mistcloister',
   regionId: 'terrace',
   kind: 'town',
@@ -33,10 +34,10 @@ export const AREA = defineArea({
     'U_______________________________________',
     'U..................__..................U',
     'U..................__..................U',
-    'U..HHHHHH..........__.....HHHHHHH......U',
-    'U..HHHHHH..........__.....HHHHHHH......U',
-    'U..HHHHHH..........__.....HHHHHHH.....TU',
-    'U..HHHHHHT.........__.....HHHHHHH......U',
+    'U..HHHHH...........__......HHHHH.......U',
+    'U..HHHHH...........__......HHHHH.......U',
+    'U..HHHHH...........__......HHHHH......TU',
+    'U..HHHHH.T.........__......HHHHH.......U',
     'U..................__.........HHHHH....U',
     'U...............T..__.........HHHHH....U',
     'U..................__.........HHHHH....U',
@@ -65,10 +66,10 @@ export const AREA = defineArea({
     '                                        ',
     '                                        ',
     '                                        ',
-    '   rrrrrr                 rrrrrrr       ',
-    '   rrrrrr                 rrrrrrr       ',
-    '   rrrrrr                 rrrrrrr       ',
-    '   rrrrrr                 rrrrrrr       ',
+    '   rrrrr                   rrrrr        ',
+    '   rrrrr                   rrrrr        ',
+    '   rrrrr                   rrrrr        ',
+    '                                        ',
     '                              rrrrr     ',
     '                              rrrrr     ',
     '                              rrrrr     ',
@@ -113,16 +114,8 @@ export const AREA = defineArea({
     },
   ],
   objects: [
-    // Services, townsfolk and travellers (track ENTRY-terrace).
-    { kind: 'npc', id: 'healer', x: 5, y: 24, facing: 'down' },
-    {
-      kind: 'sign',
-      id: 'rest-house-sign',
-      x: 8,
-      y: 24,
-      text: 'Rest house. The healer looks after tired Kindrels, free.',
-    },
-    { kind: 'npc', id: 'shop-clerk', x: 20, y: 12, facing: 'down' },
+    // Townsfolk (track ENTRY-terrace). The mending house (red roof) and the store (blue roof)
+    // are stamped on below (track WD-terrace, `content/_lib/services.ts`).
     { kind: 'npc', id: 'prayer-novice', x: 8, y: 10, facing: 'down' },
     { kind: 'npc', id: 'tea-monk', x: 3, y: 12, facing: 'right' },
     { kind: 'npc', id: 'pilgrim', x: 34, y: 10, facing: 'left' },
@@ -179,4 +172,10 @@ export const AREA = defineArea({
     y: 28,
     facing: 'up',
   },
+});
+
+/** The mending house and the store (track WD-terrace, `content/_lib/services.ts`). */
+export const AREA = withServices(TOWN, {
+  care: { x: 3, y: 20 },
+  store: { x: 27, y: 20, sign: { x: 28, y: 24 } },
 });
