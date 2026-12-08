@@ -177,6 +177,13 @@ describe('the Terrace Highlands areas', () => {
         'stepvale-store',
         'saltstair-mending-house',
         'saltstair-store',
+        // The three open towns' other rooms (track TOWNLIFE-terrace).
+        'barleygate-bakery',
+        'barleygate-granary',
+        'stepvale-mill',
+        'stepvale-elder-house',
+        'saltstair-salt-house',
+        'saltstair-harbour-office',
       ].sort(),
     );
     // The Grapple Line opens the cloud forest, the monastery, the bridge, the gorge and the pass.

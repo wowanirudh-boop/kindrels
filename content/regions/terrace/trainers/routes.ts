@@ -100,6 +100,21 @@ const ROWS: readonly RouteRow[] = [
     defeat: 'We will practise our timing.',
     after: 'Two of us, one goal. We will get it next time.',
   },
+  // Track TOWNLIFE-terrace: the braggart of the Stepvale quest "Fake crests". He sells hall
+  // tips on the terraces and says he beat the hall master; Hall fan Corra wants him beaten.
+  {
+    id: 'te-barley-bastian',
+    name: 'Bastian',
+    title: 'Crest Boaster',
+    area: 'barley-terraces',
+    at: [44, 11, 'down'],
+    rel: [70, 100],
+    team: ['fodderpip', 'furlcoil'],
+    aiProfile: 'aggressor',
+    intro: 'Hall tips, two marks each! I beat Marta myself. Mostly. Want proof?',
+    defeat: 'All right, all right. I never beat Marta. I watched her once.',
+    after: 'No more tips for sale. Corra can stop glaring at me now.',
+  },
   // ---- Broken Aqueduct -------------------------------------------------------------------------
   {
     id: 'te-aqueduct-hamm',
@@ -160,7 +175,7 @@ const ROWS: readonly RouteRow[] = [
     name: 'Wen',
     title: 'Harbour Scholar',
     area: 'saltstair',
-    at: [29, 14, 'down'],
+    at: [40, 16, 'left'],
     rel: [150, 170],
     team: ['aurapuff', 'cowlwhip'],
     aiProfile: 'counterSpecialist',
@@ -460,13 +475,28 @@ const ROWS: readonly RouteRow[] = [
     defeat: 'You can. Good. We may need you.',
     after: 'The cave stair is on the south-east shore.',
   },
+  // Track TOWNLIFE-terrace: the oarsman of the Saltstair quest "Skiffs gone astray". He ferries
+  // the doctor's crates to the cave stair in skiffs borrowed from Saltstair and never returned.
+  {
+    id: 'te-glacier-orrin',
+    name: 'Orrin',
+    title: 'Hired Oarsman',
+    area: 'glacier-lake',
+    at: [40, 33, 'up'],
+    rel: [480, 520],
+    team: ['dipotter', 'ebbpinch', 'icequill'],
+    aiProfile: 'defensive',
+    intro: 'These skiffs carry the doctor’s crates. Borrowed? Paid for. Mostly.',
+    defeat: 'Fine. I will row them back to Saltstair myself. Slowly.',
+    after: 'Lenses, cables, glass. Heavy crates. I never asked what for.',
+  },
   // ---- Mirrormere -----------------------------------------------------------------------------------
   {
     id: 'te-mirrormere-petra',
     name: 'Petra',
     title: 'Court Usher',
     area: 'mirrormere',
-    at: [22, 15, 'down'],
+    at: [22, 9, 'down'],
     rel: [560, 600],
     team: ['inkwisp', 'tuskpup@tuskboulder', 'illumite', 'eonfern@eonterran'],
     aiProfile: 'adaptive',
