@@ -1,13 +1,15 @@
 /**
- * Anchorrest: the meadow-island town of the Lift Wardens (world-regions draft §9). The west path
- * comes in from Tethergreen, the gate village where the university's arch lands (track
- * ENTRY-sky-shelf); Starstone Hall (astra) stands north of the plaza; the east path runs into
- * Meadow Steps. The mending house (red roof) and the store (blue roof) stand
- * north of the plaza. Everything here is open
- * without items.
+ * Anchorrest: the Wardens' town (redrawn by track TOWNLIFE-sky-shelf). A garrison street: one
+ * long, straight road west to east (Tethergreen to Meadow Steps), with the buildings that matter
+ * lined up on its north side and facing it: the mending house, the Wardens' watch-house (it can
+ * be entered: the sink ledger and the map table), a grand stair up the terrace cliff to
+ * Starstone Hall, and the store. South of the road: the fenced drill yard, the sink posts (a row
+ * of gauge posts that show how far the island has dropped; the post keeper's quest starts here)
+ * and two homes on the rim walk.
  */
 import { defineArea, withServices } from '../../../_lib';
 import { pickup } from '../../../_lib/pickups';
+import { homeDoor } from './interiors';
 import { SKY_SHELF_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -20,37 +22,38 @@ const TOWN = defineArea({
   ground: [
     '^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^',
     '^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^',
-    '^^^^^^^^^^^^^^^^^^^^gg^gg^^^^^^^^^^^^^^^^^^^',
-    '^^^^^^^^^^^^^^^^gTgggTggTggg^^g^^^^^^^^^^^^^',
-    '^^^^^^^^^^^gggggggTTggTggggggggggg^^^^^^^^^^',
-    '^^^^^^HHHHHggggggLLLLLLLLLLgggggHHHHH^^^^^^^',
-    '^^^^^^HHHHHTgggggLLLLLLLLLLgTgggHHHHH^^^^^^^',
-    '^^^^^^HHDHHggggggLLLLLLLLLLggTggHHDHH^^^^^^^',
-    '^^^^^ggg.gggggggTLLLLLDLLLLggggggg.gggTg^^^^',
-    '^^^^^ggg.ggggg................gggg.ggggg^^^^',
-    '^^^^gggT.ggTgg................gTTg.ggTggg^^^',
-    '^^^^ggTgggg.gg................gggggg.ggTTT^^',
-    '^^^ggggggggggg................gggggggggggggg',
-    'ggggggggggggggg.............................',
+    '^^^^^^^^^^gggggggggggggggggggggggg^^^^^^^^^^',
+    '^^^^^^^^^gggggggLLLLLLLLLLLLggggggg^^^^^^^^^',
+    '^^^^^^^gggggggggLLLLLLLLLLLLggggggggT^^^^^^^',
+    '^^^^^gggggggggggLLLLLLLLLLLLggggggggggg^^^^^',
+    '^^^^ggggTgggggggLLLLLLDLLLLLgggggggggggg^^^^',
+    '^^^ggggggggggggggg........ggggggggggggggT^^^',
+    '^^gTggCCCCCCCCCCCCCjjjjjjCCCCCCCCCCCCCCggg^^',
+    '^gggggggggggggggggg......gggggggggggggggggg^',
+    '^ggggggggggHHHHHHHg......gggggggggggHHHHHgg^',
+    '^ggggggggggHHHHHHHg......gggggggggggHHHHHgg^',
+    '^ggggggggggHHHDHHHg......gggggggggggHHDHHggg',
+    'g...........................................',
     '............................................',
     '............................................',
     '............................................',
-    'ggggggggggggggg...............gggggggggggggg',
-    '^^^^gggg.ggggg................ggg.gggggggg^^',
-    '^^^ggTgg.ggggTggTgggggTTggTggTggg.TgggggT^^^',
-    '^^^^gggg.TgggggggggTggggggggggggg.ggggTTg^^^',
-    '^^^^ggHHHHHggggTggggggggggggggHHHHHHgggg^^^^',
-    '^^^^^^HHHHHgTgggTgggTggggTggggHHHHHHgTT^^^^^',
-    '^^^^^^HHDHHTgTgggggggggggggTggHHHDHHgg^^^^^^',
-    '^^^^^^^^ggggTggTgggggggggTggggTTgTTg^^^^^^^^',
-    '^^^^^^^^^^ggggTgggggggTgggggggggggg^^^^^^^^^',
-    '^^^^^^^^^^^g^TgTTggTgggggggggggggg^^^^^^^^^^',
-    '^^^^^^^^^^^^^ggggTggggggTTggg^T^^^^^^^^^^^^^',
-    '^^^^^^^^^^^^^^^^^^^ggTgg^^^^^^^^^^^^^^^^^^^^',
+    'gggggggggg..gggggggggggggggg.ggggggggggggggg',
+    '^gggFFFFFF..FFFFFFgggggggggg.gggggggg.ggggg^',
+    '^gggF............Fgggggggggg.gggggggg.ggggg^',
+    '^gggF............FggggPgPgPg.gPgPgPgg.ggggT^',
+    '^gggF............Fggg...............g.ggggg^',
+    '^^TgF............Fggggggggggggggggggg.gggg^^',
+    '^^^gF............FggggHHHHggggHHHHHgg.ggg^^^',
+    '^^^^F............FgTggHHHHggggHHHHHgg.gg^^^^',
+    '^^^^FFFFFFFFFFFFFFggggHDHHggggHHDHHgg.g^^^^^',
+    '^^^^^^^ggggggggggggg...................^^^^^',
+    '^^^^^^^^^TgggggggggggggggggggTggggg^^^^^^^^^',
+    '^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^',
     '^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^',
   ],
   warps: [
-    { id: 'hall-door', x: 22, y: 8, to: { areaId: 'starstone-hall', warpId: 'entrance' }, exit: 'down' },
+    { id: 'hall-door', x: 22, y: 6, to: { areaId: 'starstone-hall', warpId: 'entrance' }, exit: 'down' },
+    homeDoor('anchorrest', 14, 12),
   ],
   seams: [
     { edge: 'left', areaId: 'tethergreen', offset: 0, range: [12, 18] },
@@ -58,22 +61,30 @@ const TOWN = defineArea({
   ],
   objects: [
     // NPC-REGION: living NPCs (gifts, the tutor, the quest, pickups)
-    { kind: 'npc', id: 'warden-armourer', x: 38, y: 12, facing: 'down' },
-    { kind: 'npc', id: 'post-keeper', x: 36, y: 19, facing: 'down' },
-    pickup(4, 20, 'keen-orb', { qty: 2, hidden: true }),
-    { kind: 'sign', id: 'town-sign', x: 3, y: 12, text: 'Anchorrest. Starstone Hall: east.' },
-    { kind: 'sign', id: 'hall-sign', x: 20, y: 9, text: 'Starstone Hall: astra.' },
-    { kind: 'npc', id: 'arrival-warden', x: 4, y: 18, facing: 'up' },
+    { kind: 'npc', id: 'warden-armourer', x: 41, y: 12, facing: 'down' },
+    { kind: 'npc', id: 'post-keeper', x: 20, y: 20, facing: 'right' },
+    pickup(2, 20, 'keen-orb', { qty: 2, hidden: true }),
+    { kind: 'sign', id: 'town-sign', x: 2, y: 12, text: 'Anchorrest. Starstone Hall: up the stair.' },
+    { kind: 'sign', id: 'hall-sign', x: 17, y: 7, text: 'Starstone Hall: astra.' },
+    { kind: 'npc', id: 'arrival-warden', x: 3, y: 12, facing: 'down' },
     { kind: 'sign', id: 'west-sign', x: 2, y: 17, text: 'West: Tethergreen and the university arch.' },
-    { kind: 'npc', id: 'meadow-forager', x: 40, y: 13, facing: 'left' },
-    { kind: 'npc', id: 'hall-student', x: 18, y: 10, facing: 'up', wander: { radius: 1 } },
-    { kind: 'npc', id: 'stonemason', x: 14, y: 19, facing: 'up' },
-    { kind: 'npc', id: 'kite-flyer', x: 26, y: 25, facing: 'up', wander: { radius: 2 } },
-    { kind: 'npc', id: 'gondola-rigger', x: 41, y: 17, facing: 'up' },
-    { kind: 'npc', id: 'orchard-gardener', x: 13, y: 24, facing: 'up', wander: { radius: 2 } },
+    {
+      kind: 'sign',
+      id: 'sink-posts-sign',
+      x: 21,
+      y: 19,
+      text: 'The sink posts. Each was level with the last when it was set.',
+    },
+    { kind: 'sign', id: 'yard-sign', x: 12, y: 17, text: 'Wardens’ drill yard. Challengers welcome.' },
+    { kind: 'npc', id: 'meadow-forager', x: 42, y: 17, facing: 'left' },
+    { kind: 'npc', id: 'hall-student', x: 16, y: 7, facing: 'up', wander: { radius: 1 } },
+    { kind: 'npc', id: 'stonemason', x: 18, y: 9, facing: 'right' },
+    { kind: 'npc', id: 'kite-flyer', x: 26, y: 27, facing: 'up', wander: { radius: 2 } },
+    { kind: 'npc', id: 'gondola-rigger', x: 40, y: 18, facing: 'up' },
+    { kind: 'npc', id: 'orchard-gardener', x: 20, y: 24, facing: 'up', wander: { radius: 2 } },
   ],
   spawn: { x: 2, y: 14, facing: 'right' },
 });
 
-/** The mending house and the store (track WD-sky-shelf, `content/_lib/services.ts`). */
-export const AREA = withServices(TOWN, { care: { x: 6, y: 5 }, store: { x: 32, y: 5 } });
+/** The mending house and the store (`content/_lib/services.ts`). */
+export const AREA = withServices(TOWN, { care: { x: 5, y: 9 }, store: { x: 29, y: 9 } });
