@@ -116,11 +116,11 @@ export const TIDEWATER_CHAMPION: TrainerSpot = trainer({
   // (CHAMP v4, `championSpread`); the ace keeps its position.
   archetype: 'delta-exam',
   team: [
+    'brawlkin@fighting-charm:battle-cry,sweep-kick,current-ram,hold-fast',
     'boughkin@grass-charm:sticky-sap,leaf-dart,sap-sip,battle-cry',
     'bullfry@water-charm:hold-fast,gentle-glow,undertow,current-ram',
     'bowreed@bug-charm:silk-snare,chitter,hold-fast,rivet-tap',
     'brazflit@fire-charm:kindle,chitter,cinder-flick,leaf-dart',
-    'brawlkin@fighting-charm:battle-cry,sweep-kick,hold-fast,inner-force',
     'bellowpip:gentle-glow,stare-down,hold-fast,quick-step',
   ],
   intro: 'Every Kindrel on my team was born somewhere in this delta. So, I hear, was yours.',

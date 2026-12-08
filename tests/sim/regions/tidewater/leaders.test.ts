@@ -113,3 +113,23 @@ describe('Tidewater hall trials', () => {
     }
   });
 });
+
+describe('Tidewater trainer variety (SKILL-AUDIT problem 9)', () => {
+  /** The audit's measure: family Jaccard ≥ 0.5 between two teams of 2+ in the same region. */
+  const jaccard = (a: readonly string[], b: readonly string[]) => {
+    const A = new Set(a);
+    const B = new Set(b);
+    let i = 0;
+    for (const x of A) if (B.has(x)) i++;
+    return i / Math.max(1, A.size + B.size - i);
+  };
+
+  it('no two of the region’s own trainers field near-identical teams (rival careers excluded: LEADERS-CORE)', () => {
+    const own = TIDEWATER_TRAINER_DEFS.filter((t) => t.team.members.length >= 2);
+    const fams = (t: TrainerDef) => t.team.members.map((m) => m.familyId as string);
+    const pairs: string[] = [];
+    for (const [i, a] of own.entries())
+      for (const b of own.slice(i + 1)) if (jaccard(fams(a), fams(b)) >= 0.5) pairs.push(`${a.id} ~ ${b.id}`);
+    expect(pairs).toEqual([]);
+  });
+});

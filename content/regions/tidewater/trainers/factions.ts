@@ -82,7 +82,7 @@ export const TIDEWATER_FACTION_TRAINERS: readonly TrainerSpot[] = [
     story: 350,
     ai: 'disruptor',
     factionId: ORDER,
-    team: ['tarnewtle', 'nettlepuff', 'cowlwhip'],
+    team: ['nettlepuff', 'hazepod', 'tarnewtle'],
     intro: 'Lieutenant says you go. My Kindrels agree.',
     defeat: 'Go on, then. Talk to her.',
   }),

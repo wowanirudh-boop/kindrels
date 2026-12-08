@@ -100,7 +100,7 @@ export const TIDEWATER_LEADER_PLANS = {
   sallow: plan({
     archetype: 'combo',
     lead: 'boughkin',
-    winCondition: ['brawlkin', 'brazflit'],
+    winCondition: ['brawlkin'],
     keyMoves: ['hold-fast', 'gentle-glow', 'battle-cry', 'kindle', 'sticky-sap'],
     setupStages: 2,
     keyCalls: ['brace', 'focus'],

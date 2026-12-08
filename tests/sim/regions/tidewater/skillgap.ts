@@ -91,6 +91,12 @@ export interface GapOptions {
   playerPos?: number;
   /** Party size (GDD §17: eight). */
   partySize?: number;
+  /**
+   * The player's families: `random` (the masher target, integrator ruling) or `counter`, the
+   * eight with the best type matchups against the leader's fielded team (the tier-4 target: a
+   * skilled player prepares).
+   */
+  team?: 'random' | 'counter';
 }
 
 export interface GapResult {
@@ -130,6 +136,30 @@ export function asFielded(def: TrainerDef): TrainerDef {
   );
 }
 
+/**
+ * The families a prepared player brings: each scored by its root form's types against the foe's
+ * fielded forms, +2 per foe it hits super-effectively with an own type, −1 per foe of whose own
+ * types it is weak to; the top `n` (ties by id).
+ */
+export function counterFamilies(
+  pool: readonly FamilyDef[],
+  foeTypes: readonly (readonly string[])[],
+  n: number,
+): FamilyDef[] {
+  const eff = (a: string, d: readonly string[]) =>
+    d.reduce((x, t) => x * matchup(CONTENT.typeChart, a as never, t as never), 1);
+  const score = (f: FamilyDef): number => {
+    const types = CONTENT.forms.get(f.root)?.types ?? [];
+    let s = 0;
+    for (const foe of foeTypes) {
+      if (types.some((t) => eff(t, foe) > 1)) s += 2;
+      if (foe.some((t) => eff(t, types) > 1)) s -= 1;
+    }
+    return s;
+  };
+  return [...pool].sort((a, b) => score(b) - score(a) || (a.id < b.id ? -1 : 1)).slice(0, n);
+}
+
 function pickFamilies(rng: ReturnType<typeof createRng>, pool: readonly FamilyDef[], n: number): FamilyDef[] {
   const left = [...pool];
   const out: FamilyDef[] = [];
@@ -154,7 +184,11 @@ export function skillGap(authored: TrainerDef, player: Player, o: GapOptions): G
         { k: o.k, band: bandFor(o.k), difficulty: o.difficulty ?? 'normal', saveSeed: s },
         { db: CONTENT, ...(keepType ? { keepType } : {}) },
       );
-      const mine = pickFamilies(rng, pool, o.partySize ?? 8);
+      const foeTypes = foe.kindrels.map((x) => CONTENT.forms.get(x.formId)?.types ?? []);
+      const mine =
+        o.team === 'counter'
+          ? counterFamilies(pool, foeTypes, o.partySize ?? 8)
+          : pickFamilies(rng, pool, o.partySize ?? 8);
       const me = npcTeam(
         {
           members: mine.map((f) => ({ family: f.id })),
@@ -177,7 +211,10 @@ export function skillGap(authored: TrainerDef, player: Player, o: GapOptions): G
       const side: SideId = r % 2 === 0 ? 0 : 1;
       const mineAgent =
         player === 'masher' ? masherAgent('player') : agent(PLAYER_TIER[player], 'player', s + 2);
-      const agents: [BattleAgent, BattleAgent] = [mineAgent, agent(foe.aiTier, 'npc', s + 3, def.aiProfile)];
+      const agents: [BattleAgent, BattleAgent] = [
+        mineAgent,
+        agent(foe.aiTier, 'npc', s + 3, def.aiProfile, def.plan),
+      ];
       const playerCalls = player === 'masher' ? [] : me.callIds;
       const setup = balanceSetup(side === 0 ? p : f, side === 0 ? f : p, s, {
         format: def.format,
