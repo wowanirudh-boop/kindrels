@@ -10,7 +10,7 @@
  * (`SliceGame.settleFirstRegion`).
  */
 import { HUB_PRACTICE_COMMAND } from '../../../content/hub/world/scripts';
-import type { AreaId, FormId, HabitatId, RegionId } from '../../contracts/ids';
+import type { AreaId, FlagId, FormId, HabitatId, ItemId, RegionId } from '../../contracts/ids';
 import type { WildEncounter } from '../../contracts/world';
 import type { WorldUi } from '../world/systems/ui';
 import type { WorldSystems } from '../world/systems/WorldSystems';
@@ -22,6 +22,17 @@ export { HUB_PRACTICE_COMMAND as PRACTICE_COMMAND };
 export const PRACTICE_FORMS: readonly FormId[] = ['nutgrub', 'gourdsprout', 'kizzgrub'] as FormId[];
 export const PRACTICE_LEVEL = 2;
 const THEO = 'Theo';
+
+/** The orb the practice catch uses. */
+export const PRACTICE_ORB = 'field-orb' as ItemId;
+/**
+ * Theo's orbs (track FIX3a; playtests speedrun-g and -h): the practice catch never costs the
+ * player's own orbs and never starts with fewer than this many, so a retry cannot dead-end at
+ * 0 orbs, and the starting orbs are still in the bag when the player leaves the campus.
+ */
+export const PRACTICE_ORBS = 5;
+/** Set once the practice is over (caught, stopped or lost): the goal line moves on (FIX3a). */
+export const PRACTICE_OVER_FLAG = 'story-practice-over' as FlagId;
 
 /** The tip shown over the practice battle (UI text, so it may name controls). */
 export const PRACTICE_TIP =
@@ -55,10 +66,29 @@ export function registerPractice(
     const enc = practiceEncounter(g);
     if (!enc) {
       await ui.say(THEO, ['Huh. It wandered off. You’ll find plenty in tall grass out there.']);
+      s.scripts.setFlag(PRACTICE_OVER_FLAG, true);
       return;
     }
-    await ui.say(THEO, ['Weaken it with a move first. Then throw an orb while it’s tired.']);
-    for (;;) {
+    // The player's own orbs are kept aside; the practice uses Theo's.
+    const own = g.items()[PRACTICE_ORB] ?? 0;
+    const setOrbs = (n: number) => g.setItems({ ...g.items(), [PRACTICE_ORB]: n });
+    try {
+      await practice(enc, setOrbs);
+    } finally {
+      setOrbs(own);
+      s.scripts.setFlag(PRACTICE_OVER_FLAG, true);
+    }
+  });
+
+  const practice = async (enc: WildEncounter, setOrbs: (n: number) => void): Promise<void> => {
+    await ui.say(THEO, [
+      'Weaken it with a move first. Then throw an orb while it’s tired.',
+      'Use my orbs for this. Keep yours for the road.',
+    ]);
+    for (let attempt = 0; ; attempt++) {
+      // Every try starts with Theo's full set of orbs and a rested partner, so it never dead-ends.
+      setOrbs(PRACTICE_ORBS);
+      if (attempt > 0) g.healAll();
       tip(PRACTICE_TIP);
       let out: Awaited<ReturnType<WorldSystems['wildBattle']>>;
       try {
@@ -88,6 +118,7 @@ export function registerPractice(
         await ui.say(THEO, ['Fair enough. Wild ones hide in tall grass everywhere.']);
         return;
       }
+      await ui.say(THEO, ['Here, more orbs. And your partner has had a breather.']);
     }
-  });
+  };
 }

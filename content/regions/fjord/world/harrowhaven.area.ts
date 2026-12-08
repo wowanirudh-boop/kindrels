@@ -82,7 +82,13 @@ const TOWN = defineArea({
   objects: [
     { kind: 'npc', id: 'boatwright', x: 5, y: 13, facing: 'right' },
     { kind: 'item', id: 'skiff-rack', x: 7, y: 13, itemId: 'reed-skiff', via: 'npc' },
-    { kind: 'sign', id: 'town-sign', x: 2, y: 13, text: 'Harrowhaven. Harbour of the fjord.' },
+    {
+      kind: 'sign',
+      id: 'town-sign',
+      x: 2,
+      y: 13,
+      text: 'Harrowhaven. Harbour of the fjord. The hall is east along the quay.',
+    },
     { kind: 'sign', id: 'workshop-sign', x: 9, y: 13, text: 'Boatwright: reed skiffs.' },
     { kind: 'sign', id: 'hall-sign', x: 20, y: 10, text: 'Harrowhaven Hall: water and ice weather.' },
     // Townsfolk (track ENTRY-fjord). The mending house (red roof) and the store (blue roof)

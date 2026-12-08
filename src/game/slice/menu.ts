@@ -60,6 +60,11 @@ export interface MenuDeps {
   /** The current goal (track STORY1), read every half second and when the menu opens. */
   goal?(): GoalView | null;
   /**
+   * The area the player stands in now (track FIX3a). The saved position lags behind an arrival
+   * scene, so the Map's "You are here" read the campus after the player had arrived in a region.
+   */
+  here?(): string | undefined;
+  /**
    * Fast travel from the Map (track UX-W3): whether the player may go to a town now (with a
    * line saying why not), and the move itself, run after the Map and the menu have closed.
    */
@@ -531,6 +536,14 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
     );
   };
 
+  /** The Map's world, with the player's live area as "You are here" (FIX3a). */
+  const liveMapWorld = () => {
+    const w = mapWorldFrom(g.world.get());
+    const here = deps.here?.();
+    if (!here) return w;
+    return { ...w, areaId: here, visited: w.visited.includes(here) ? w.visited : [...w.visited, here] };
+  };
+
   /** Opens the Catalog or the Map (track T26) over the world; Back returns to this menu. */
   const openScreen = (id: 'catalog' | 'map') => {
     dialog?.close();
@@ -547,7 +560,7 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
       id === 'catalog'
         ? catalogScreen({ source: () => catalogSource(g.db, [...g.party(), ...g.stored()]) })
         : mapScreen({
-            world: () => mapWorldFrom(g.world.get()),
+            world: () => liveMapWorld(),
             ...(ft
               ? {
                   travel: {
@@ -692,7 +705,7 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
     const party = g.party();
     const items = Object.values(g.items()).reduce<number>((a, n) => a + (n ?? 0), 0);
     const hurt = party.filter((k) => k.hp < g.maxHp(k)).length;
-    const area = g.world.get().position.areaId;
+    const area = deps.here?.() ?? g.world.get().position.areaId;
     const caught = new Set([...party, ...g.stored()].map((k) => k.formId)).size;
     const tiles = [
       tile(

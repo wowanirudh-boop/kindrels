@@ -85,7 +85,10 @@ describe('fast travel', () => {
       if (!spot) continue;
       expect(inBounds(area, spot.x, spot.y), id).toBe(true);
       expect(flagsAt(area, spot.x, spot.y) & (TILE_FLAGS.SOLID | TILE_FLAGS.WATER), id).toBe(0);
-      expect(area.warps.some((x) => x.x === spot.x && x.y === spot.y), id).toBe(false);
+      expect(
+        area.warps.some((x) => x.x === spot.x && x.y === spot.y),
+        id,
+      ).toBe(false);
     }
     expect(towns).toBeGreaterThan(5);
   });

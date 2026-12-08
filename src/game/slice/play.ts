@@ -19,6 +19,7 @@ import { getInput } from '../../platform/input';
 import { gameAudio } from '../audio';
 import { afterBattleAudio } from '../audio/hooks';
 import { BattleView } from '../battle/view';
+import { FAST_TRAVEL_REFUSAL_TEXT, fastTravelCheck, mendingHouseStep } from '../campaign/fastTravel';
 import {
   campaignAreaEntered,
   campaignWake,
@@ -27,10 +28,9 @@ import {
   registerCampaign,
   wakeGreeting,
 } from '../campaign/play';
-import { FAST_TRAVEL_REFUSAL_TEXT, fastTravelCheck, mendingHouseStep } from '../campaign/fastTravel';
 import { runShop } from '../campaign/shop';
 import { createEndgamePort } from '../endgame/play';
-import { pointer, type Spot } from '../story/goal';
+import type { Spot } from '../story/goal';
 import { gameGoal, gameGoalData } from '../story/goalData';
 import { applyStoryTestHooks, readStoryTestHooks, StoryPlay } from '../story/play';
 import { learnedMatchups, playPrefs } from '../ui/prefs';
@@ -42,6 +42,7 @@ import { createKitUi, setChoiceEnhancer, setSpeakerPortrait } from '../world/sys
 import { type WorldHost, type WorldInventory, WorldSystems } from '../world/systems/WorldSystems';
 import { WORLD_SCENE_KEY, WorldScene, type WorldSceneData } from '../world/WorldScene';
 import { type AfterBattle, type SliceGame, STARTER_FORMS } from './game';
+import { goalWay } from './goalWay';
 import { createSliceHud, type SliceHud } from './menu';
 import { castPortrait } from './speakerPortrait';
 import { STARTER_PICKER_CSS, starterPicker } from './starterPicker';
@@ -273,10 +274,15 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
    * Fast travel (track UX-W3): checked again (the Map may have stayed open), then a fade, and the
    * player stands outside the town's mending house. Nothing else moves meanwhile (`waking`).
    */
+  /** The world slice with the area the player stands in now (FIX3a's `standing`). */
+  const liveWorld = () => {
+    const w = g.world.get();
+    return { ...w, position: { ...w.position, areaId: standing().areaId as AreaId } };
+  };
   /** The scene's host, for the test hook's `place`. */
   let hostRef: WorldHost | null = null;
   const fastTravel = async (s: WorldSystems, host: WorldHost, town: string) => {
-    if (fastTravelCheck(g.world.get(), town, s.busy() || inBattle || waking, areaOf)) return;
+    if (fastTravelCheck(liveWorld(), town, s.busy() || inBattle || waking, areaOf)) return;
     const spot = mendingHouseStep(town, areaOf);
     if (!spot) return;
     waking = true;
@@ -298,8 +304,35 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
   let here: Spot = { areaId: start.areaId, x: start.x, y: start.y };
   /** The region of an area ('hub' on campus). */
   const regionOf = (areaId: string) => cache.get(areaId)?.meta.regionId;
-  /** The goal line's data (track STORY1): area names from the compiled areas. */
-  const goalData = gameGoalData((id) => cache.get(id)?.meta.name);
+  /** The goal line's data (track STORY1): area names and hall masters from the compiled areas. */
+  const goalData = gameGoalData(
+    (id) => cache.get(id)?.meta.name,
+    (id) => cache.get(id),
+  );
+  /**
+   * Where the player stands now, read from the scene (track FIX3a: the goal line went stale
+   * after a warp, an arrival scene or a wake-up until the next step, because it read the last
+   * step's tile).
+   */
+  let liveHost: { area(): { meta: { id: string } }; player(): { x: number; y: number } } | null = null;
+  const standing = (): Spot => {
+    if (!liveHost) return here;
+    try {
+      const p = liveHost.player();
+      return { areaId: liveHost.area().meta.id, x: p.x, y: p.y };
+    } catch {
+      return here;
+    }
+  };
+  /** Steps and a direction to the goal's target, around walls and through doors (FIX3a). */
+  const wayTo = goalWay({
+    area: (id) => cache.get(id),
+    caps,
+    travelItems,
+    flags: () => g.flags.get(),
+    itemName: (id) => CONTENT.items.get(id)?.name ?? id,
+    gateOpen: (gate, area) => systems?.gateOpen(gate, area) ?? true,
+  });
 
   /** The controls, taught once when the player first walks free (track STORY1). */
   const teachControls = (s: WorldSystems) => {
@@ -382,6 +415,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     caps,
     flags: () => g.flags.get(),
     systems: (host) => {
+      liveHost = host;
       const ui = createKitUi();
       uiRef = ui;
       hostRef = host;
@@ -456,15 +490,17 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         save: () => saveNow(),
         extras: () => storyPlay.menuExtras(),
         goal: () => {
-          const goal = gameGoal(g, goalData, regionOf(here.areaId));
-          const way = goal.target ? pointer(here, goal.target) : null;
+          const at = standing();
+          const goal = gameGoal(g, goalData, regionOf(at.areaId));
+          const way = goal.target ? wayTo(at, goal.target) : null;
           return way ? { ...goal, way } : goal;
         },
         areaName: (id) => cache.get(id as AreaId)?.meta.name,
+        here: () => standing().areaId,
         // Fast travel from the Map (track UX-W3): to a visited mending house of this region.
         fastTravel: {
           check: (town) => {
-            const why = fastTravelCheck(g.world.get(), town, s.busy() || inBattle || waking, areaOf);
+            const why = fastTravelCheck(liveWorld(), town, s.busy() || inBattle || waking, areaOf);
             return why ? { ok: false, reason: FAST_TRAVEL_REFUSAL_TEXT[why] } : { ok: true };
           },
           go: (town) => void fastTravel(s, host, town),
@@ -498,10 +534,14 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         },
         onBlocked: (e) => s.onBlocked(e),
         interact: () => {
-          if (!hud?.isOpen()) s.interact();
+          // Not while a battle runs or a beaten player is on the way to the healer (FIX3a): in the
+          // moment between a trainer's last line and the whiteout box, Enter re-talked to the
+          // unbeaten trainer and started the battle again.
+          if (!hud?.isOpen() && !waking && !inBattle) s.interact();
         },
         gateOpen: (gate, area) => s.gateOpen(gate, area),
         dispose: () => {
+          liveHost = null;
           hud?.dispose();
           hud = null;
           s.dispose();

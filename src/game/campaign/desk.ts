@@ -19,7 +19,14 @@ import {
   TIDEWATER_BOOKED_FLAG,
 } from '../../../content/hub/world/scripts';
 import { bandFor, completedRegionCount, type LevelBand, levelAt } from '../../contracts/bands';
-import { type FlagId, REGION_IDS, type RegionId } from '../../contracts/ids';
+import {
+  ADVANCED_REGION_IDS,
+  type FlagId,
+  type ItemId,
+  REGION_IDS,
+  type RegionId,
+  STANDARD_REGION_IDS,
+} from '../../contracts/ids';
 import type { WorldState } from '../../contracts/world';
 import { npcLevelAt } from '../../engine/trainers/buildTeam';
 import { regionStatus, startExpedition, startRevisit, TravelError } from '../../engine/world/travel/regions';
@@ -71,6 +78,39 @@ export const DESK_ONE_WAY_LINES = [
 export interface DeskPartner {
   formId: string;
   name: string;
+}
+
+/**
+ * Why the regions not offered are shut, in one line (track FIX3a; playtests speedrun-e, -g and
+ * -h asked for Canopy, Iron Capital or Sky Shelf on the first trip and were not told why they
+ * could not have them). Null when nothing is locked.
+ */
+export function lockedLine(world: WorldState): string | null {
+  const locked = REGION_IDS.filter((id) => regionStatus(world, id) === 'locked');
+  if (locked.length === 0) return null;
+  const names = locked.map((id) => `the ${nameOf(id)}`);
+  const joined = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : (names[0] ?? '');
+  const list = joined.charAt(0).toUpperCase() + joined.slice(1);
+  const standardLeft = STANDARD_REGION_IDS.filter((id) => regionStatus(world, id) !== 'complete').length;
+  if (standardLeft > 0)
+    return `${list} ${locked.length > 1 ? 'open' : 'opens'} only after you finish the ${STANDARD_REGION_IDS.length} regions offered here (${standardLeft} to go).`;
+  const next = ADVANCED_REGION_IDS.find((id) => regionStatus(world, id) === 'available');
+  return next
+    ? `${list} ${locked.length > 1 ? 'open' : 'opens'} one at a time, after the ${nameOf(next)}.`
+    : `${list} ${locked.length > 1 ? 'open' : 'opens'} after the region before it.`;
+}
+
+/** The orb the desk gives on a first trip. */
+export const DEPARTURE_ORB = 'field-orb' as ItemId;
+/**
+ * Every player leaves the campus for a first trip with at least this many Field Orbs (track
+ * FIX3a; playtests speedrun-g and -h left with 0 or 1 after the practice and a first catch).
+ */
+export const DEPARTURE_ORBS = 5;
+
+/** How many orbs the first-trip gift adds to `have` (0 when the bag already holds enough). */
+export function departureGift(have: number): number {
+  return Math.max(0, DEPARTURE_ORBS - have);
 }
 
 /** The standard regions that suit a first partner (`HUB_REGION_INFO`). */
@@ -215,6 +255,10 @@ export function registerDesk(d: CampaignDeps): void {
           `With ${partner.name}, the ${names.join(' or the ')} would make a good first trip.`,
         ]);
     }
+    if (!w.activeRegion) {
+      const locked = lockedLine(w);
+      if (locked) await ui.say(DESK, [locked]);
+    }
     const options = deskOptions(g.world.get(), partner);
     const pick = await ui.choose(
       DESK,
@@ -240,5 +284,20 @@ export function registerDesk(d: CampaignDeps): void {
       s.requestSave();
     }
     if (line) await ui.say(DESK, [line]);
+    // The departure gift: a first trip never starts short of orbs (FIX3a).
+    if (firstTrip && option.action.kind === 'book' && world !== w) {
+      const have = g.items()[DEPARTURE_ORB] ?? 0;
+      const gift = departureGift(have);
+      if (gift > 0) {
+        g.setItems({ ...g.items(), [DEPARTURE_ORB]: have + gift });
+        s.requestSave();
+      }
+      await ui.say(DESK, [
+        gift > 0
+          ? `And a gift from the university for your first trip: ${gift} Field Orb${gift === 1 ? '' : 's'}. You have ${have + gift} now.`
+          : `You have ${have} Field Orbs. That will do for a start.`,
+        'Every town store sells more orbs. Look for the blue roof.',
+      ]);
+    }
   });
 }

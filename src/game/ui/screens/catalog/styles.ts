@@ -73,8 +73,9 @@ export const T26_CSS = `
 .kr-map-node[data-kind="hall"],.kr-map-node[data-kind="venue"]{box-shadow:inset 0 ${dp(5)} 0 var(--kr-accent)}
 .kr-map-node[data-kind="underground"]{background:var(--kr-paper)}
 .kr-map-node[data-visited="0"]{border-style:dashed;background:var(--kr-paper)}
-.kr-map-node[data-here="1"]{outline:${dp(3)} solid var(--kr-accent);outline-offset:${dp(2)}}
-.kr-map-here{font-size:var(--kr-fs-xs);font-weight:800;color:var(--kr-light);background:var(--kr-ink);border-radius:${dp(999)};padding:0 ${dp(8)}}
+.kr-map-node[data-here="1"]{outline:${dp(4)} solid #e0a526;outline-offset:${dp(3)};background:#fff1c4;border-color:#8a5a10;box-shadow:0 0 0 ${dp(9)} rgba(224,165,38,0.28)}
+.kr-map-here{font-size:var(--kr-fs-xs);font-weight:800;color:#1b1712;background:#e0a526;border-radius:${dp(999)};padding:0 ${dp(8)}}
+.kr-map-here::before{content:'▼ '}
 .kr-map-legend{margin:0}
 .kr-map-travel{font-size:var(--kr-fs-xs);font-weight:800;color:var(--kr-accent);border:var(--kr-line-w) solid var(--kr-accent);border-radius:${dp(999)};padding:0 ${dp(8)};background:var(--kr-paper)}
 .kr-map-ask{border:var(--kr-line-w) solid var(--kr-accent);border-radius:${dp(10)};padding:${dp(6)} ${dp(10)};margin-bottom:${dp(8)}}
@@ -87,7 +88,7 @@ export const T26_CSS = `
 .kr-map-region__status{font-size:var(--kr-fs-s)}
 .kr-map-region[aria-disabled="true"]{background:var(--kr-paper-deep);border-style:dashed;cursor:default}
 /* UX1: open region cards read as buttons (the playtester took "Open" for a label). */
-.kr-map-region{position:relative;padding-right:${dp(40)};border-bottom-width:${dp(4)};border-bottom-color:var(--kr-ink)}
+.kr-map-region{position:relative;padding-right:${dp(40)};padding-bottom:${dp(30)};border-bottom-width:${dp(4)};border-bottom-color:var(--kr-ink)}
 .kr-map-region:not([aria-disabled="true"])::after{content:"View map ›";position:absolute;right:${dp(10)};bottom:${dp(8)};font-weight:800;font-size:var(--kr-fs-s);color:var(--kr-accent)}
 .kr-map-region:not([aria-disabled="true"]):hover{background:#fff4dc;transform:translateY(${dp(-1)})}
 .kr-map-region[aria-disabled="true"]{border-bottom-width:var(--kr-line-w)}
