@@ -58,10 +58,11 @@ const onSpawn = (reached: Map<AreaId, Set<number>>, id: string): boolean => {
   const a = area(id);
   return reached.get(id as AreaId)?.has(a.spawn.y * a.width + a.spawn.x) ?? false;
 };
+/** The region gate: the hub arch opens on Cinder Gate (track ENTRY-iron-capital). */
 const gate = () => ({
-  areaId: area('foundry-ward').meta.id,
-  x: area('foundry-ward').spawn.x,
-  y: area('foundry-ward').spawn.y,
+  areaId: area('cinder-gate').meta.id,
+  x: area('cinder-gate').spawn.x,
+  y: area('cinder-gate').spawn.y,
 });
 const inRegion = (a: CompiledArea) => a.meta.regionId === 'iron-capital';
 
@@ -140,6 +141,7 @@ describe('reachability with the region’s own items (rule D3)', () => {
     const dry = reach([]);
     // With nothing: the city, the geothermal routes, the farmland and the depots.
     for (const id of [
+      'cinder-gate',
       'foundry-ward',
       'smelter-road',
       'slagfield',

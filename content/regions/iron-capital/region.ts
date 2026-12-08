@@ -18,6 +18,7 @@ const item = (id: string) => id as ItemId;
 
 /** The region's areas, in the order a first walk meets them. */
 export const IRON_CAPITAL_AREAS = [
+  'cinder-gate',
   'foundry-ward',
   'smelter-road',
   'slagfield',
@@ -69,6 +70,7 @@ export const IRON_CAPITAL_REGION: RegionDef = {
   signature: 'hot',
   climateMap: {
     hot: [
+      area('cinder-gate'),
       area('foundry-ward'),
       area('smelter-road'),
       area('slagfield'),
@@ -81,8 +83,11 @@ export const IRON_CAPITAL_REGION: RegionDef = {
     coast: [area('canal-ward'), area('tideway-cut'), area('portwatch')],
     forest: [area('sawmill-trail'), area('timberfall')],
   },
-  /** The region gate's town: the flood fill for reachability starts at its spawn. */
-  hubArea: area('foundry-ward'),
+  /**
+   * The region gate's town: the flood fill for reachability starts at its spawn. Cinder Gate,
+   * the friendly village before the Foundry Ward and its first hall (track ENTRY-iron-capital).
+   */
+  hubArea: area('cinder-gate'),
   venueArea: area('citadel-arena'),
   /**
    * Empty until the hall track defines the halls, as in the other regions: the registry checks

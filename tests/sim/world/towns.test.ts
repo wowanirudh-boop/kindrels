@@ -21,6 +21,7 @@ import { allAreas } from './allAreas';
 /** The districts this track brought up to Stiltmoor's density, by region. */
 const DISTRICTS: Readonly<Record<string, readonly string[]>> = {
   'iron-capital': [
+    'cinder-gate',
     'foundry-ward',
     'canal-ward',
     'old-quarter',

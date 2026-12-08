@@ -94,6 +94,8 @@ export const AREA = defineArea({
     { kind: 'npc', id: 'quarry-driller', x: 25, y: 11, facing: 'down' },
     { kind: 'npc', id: 'quarry-kid', x: 5, y: 18, facing: 'right' },
     { kind: 'npc', id: 'quarry-miner', x: 36, y: 10, facing: 'left' },
+    { kind: 'npc', id: 'quarry-surveyor', x: 12, y: 16, facing: 'right' },
+    { kind: 'npc', id: 'quarry-cook', x: 33, y: 15, facing: 'left' },
   ],
   spawn: { x: 21, y: 15, facing: 'down' },
 });

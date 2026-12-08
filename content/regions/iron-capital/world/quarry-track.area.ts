@@ -50,7 +50,10 @@ export const AREA = defineArea({
     { edge: 'left', areaId: 'grainhold', offset: 0, range: [13, 18] },
     { edge: 'right', areaId: 'quarrytown', offset: 0, range: [13, 18] },
   ],
-  objects: [{ kind: 'sign', id: 'route-sign', x: 9, y: 12, text: 'Quarry Track. Deep sand behind you.' }],
+  objects: [
+    { kind: 'sign', id: 'route-sign', x: 9, y: 12, text: 'Quarry Track. Deep sand behind you.' },
+    { kind: 'npc', id: 'quarry-hiker', x: 6, y: 12, facing: 'right' },
+  ],
   habitats: [
     { habitatId: 'quarry-scrub', rect: [14, 3, 14, 8] },
     { habitatId: 'quarry-scrub', rect: [30, 20, 16, 8] },

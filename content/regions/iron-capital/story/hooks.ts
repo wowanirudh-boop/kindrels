@@ -11,6 +11,7 @@ import { IC } from './spine';
 
 /** The hook ids this story uses (names from the region track's `IRON_CAPITAL_HOOKS`). */
 export const IRON_CAPITAL_HOOK_IDS = [
+  'ironcap-arrive-cinder-gate',
   'ironcap-arrive-foundry-ward',
   'ironcap-arrive-canal-ward',
   'ironcap-arrive-old-quarter',
@@ -94,7 +95,7 @@ export const IRON_CAPITAL_OBJECTIVES: readonly ObjectiveDef[] = [
 
 /** English text for the objective keys, for the strings table (ui-ux owns the table). */
 export const IRON_CAPITAL_OBJECTIVE_TEXT: Readonly<Record<string, string>> = {
-  'objective.iron-capital.arrive': 'Sign in at the Foundry Ward gate.',
+  'objective.iron-capital.arrive': 'Walk east into Foundry Ward and sign in at its gate.',
   'objective.iron-capital.depot': 'Go with Kasimir to his father’s depot on Depot Row.',
   'objective.iron-capital.metro': 'Meet Nadia’s contact in the metro.',
   'objective.iron-capital.assembly': 'Take the ledger to Speaker Fisk under the clock tower.',

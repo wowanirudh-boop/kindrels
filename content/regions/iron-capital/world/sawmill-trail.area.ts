@@ -54,6 +54,7 @@ export const AREA = defineArea({
   objects: [
     { kind: 'sign', id: 'route-sign', x: 21, y: 5, text: 'Sawmill Trail.' },
     { kind: 'item', id: 'salve-pickup', x: 25, y: 18, itemId: 'deep-salve' },
+    { kind: 'npc', id: 'sawmill-hiker', x: 27, y: 3, facing: 'down' },
   ],
   habitats: [
     { habitatId: 'sawmill-fern', rect: [4, 8, 16, 10] },
