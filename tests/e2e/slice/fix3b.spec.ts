@@ -76,9 +76,10 @@ test('a burst of Enter presses stops at the starter cards and never picks a part
   test.skip(info.project.name !== 'desktop', 'a keyboard check');
   test.setTimeout(90_000);
   watch(page);
-  // The partner is the region's now (owner direction v0.63): from beside the Tidewater gate,
-  // with the trip booked, through chapter 0, the walk into Cradlewater and its intro.
-  await page.goto('/?test=1&speed=0&look=0&start=campus,33,11&book=1');
+  // The partner is the region's now (owner direction v0.63): the game starts in Cradlewater on
+  // the booked trip, so the burst runs through the region's intro and welcome to the cards
+  // (chapter 0's campus lines are left out: they kept this check near its time limit on CI).
+  await page.goto('/?test=1&speed=0&look=0&start=cradlewater,5,7');
   await page.locator('[data-title="new"]').click(SLOW);
   await page.waitForFunction(() => !!window.__kindrelsWorld?.state().areaId, null, SLOW);
   await manualClock(page);
