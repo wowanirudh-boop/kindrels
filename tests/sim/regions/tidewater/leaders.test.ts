@@ -1,0 +1,74 @@
+/**
+ * Tidewater leaders (track LEADERS-tidewater; owner decision 2026-12-09 "1+2"): every hall master,
+ * the Order lieutenant and the champion has a distinct game plan, carried by authored moves that
+ * are legal for the member at the level it is built at (the player's own rule: learned by that
+ * level, or a manual could teach it then), and the plans are built up by the hall trainers.
+ */
+import { describe, expect, it } from 'vitest';
+import { TIDEWATER_HALLS, TIDEWATER_TRAINER_DEFS } from '../../../../content/regions/tidewater/trainers';
+import { bandFor } from '../../../../src/contracts/bands';
+import type { Difficulty, TrainerDef } from '../../../../src/contracts/trainer';
+import { teachProblem } from '../../../../src/engine/progression/items/use';
+import { KIT_UNLOCK, kitTierFor } from '../../../../src/engine/scaling';
+import { buildNpcTeam } from '../../../../src/engine/trainers';
+import { CONTENT } from './fixture';
+
+/** Every authored move a trainer's built team would field that the member could not know. */
+function illegalMoves(def: TrainerDef, k: number, difficulty: Difficulty, seed: number): string[] {
+  if (kitTierFor(def.role, k, difficulty) < KIT_UNLOCK.authoredMoves) return [];
+  const team = buildNpcTeam(
+    def,
+    { k, band: bandFor(k), difficulty, saveSeed: seed },
+    { db: CONTENT, firstLegCut: false },
+  );
+  const out: string[] = [];
+  for (const [i, m] of def.team.members.entries()) {
+    if (!m.moves?.length) continue;
+    const kin = team.kindrels[i];
+    if (!kin) continue;
+    const form = CONTENT.forms.get(kin.formId);
+    if (!form) throw new Error(`no form ${kin.formId}`);
+    for (const id of m.moves) {
+      const move = CONTENT.moves.get(id);
+      if (!move) {
+        out.push(`${def.id}[${i}]: unknown move ${id}`);
+        continue;
+      }
+      const learned = form.learnset.some((l) => l.moveId === id && l.level <= kin.level);
+      if (!learned && teachProblem(form, kin.level, move))
+        out.push(`${def.id}[${i}] ${kin.formId} L${kin.level} (k ${k} ${difficulty}): ${id}`);
+    }
+  }
+  return out;
+}
+
+const AUTHORED = TIDEWATER_TRAINER_DEFS.filter((d) => d.team.members.some((m) => m.moves?.length));
+
+describe('Tidewater leaders: authored moves', () => {
+  it('every hall master, the lieutenant and the champion carry a plan in authored moves', () => {
+    const ids = new Set(AUTHORED.map((d) => d.id as string));
+    for (const h of TIDEWATER_HALLS) expect(ids.has(h.hallMasterId), h.hallMasterId).toBe(true);
+    expect(ids.has('tidewater-teague')).toBe(true);
+    expect(ids.has('tidewater-champion-sallow')).toBe(true);
+  });
+
+  it('every authored move is one the member could know at its built level (k 0, every difficulty, k 1–4)', () => {
+    const problems: string[] = [];
+    for (const def of AUTHORED)
+      for (const seed of [1, 2, 3, 4, 5]) {
+        for (const d of ['casual', 'normal', 'hard', 'master'] as const)
+          problems.push(...illegalMoves(def, 0, d, seed));
+        for (const k of [1, 2, 3, 4]) problems.push(...illegalMoves(def, k, 'normal', seed));
+      }
+    expect([...new Set(problems)]).toEqual([]);
+  });
+
+  it('each leader names a distinct plan (archetype)', () => {
+    const leaders = TIDEWATER_TRAINER_DEFS.filter(
+      (d) => d.role === 'hallMaster' || d.id === 'tidewater-teague' || d.role === 'champion',
+    );
+    const plans = leaders.map((d) => d.team.archetype);
+    expect(plans.every((p) => typeof p === 'string' && p.length > 0)).toBe(true);
+    expect(new Set(plans).size).toBe(plans.length);
+  });
+});
