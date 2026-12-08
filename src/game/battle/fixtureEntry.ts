@@ -7,7 +7,8 @@
  * `motion=full|reduced|minimal`, `speed=<n>` (0 skips waits), `hints=always|learned|off`,
  * `confirm=1` (confirm before commit in singles), `stamina=<n>` (the player's lead starts with n stamina),
  * `trainers=<id>[,<id>]` (the opposing trainers; two in doubles), `ally=<id>` (a partner in
- * doubles), `name=<text>` (the foe trainer's display name). With `?test=1`, `window.__battle` exposes
+ * doubles), `name=<text>` (the foe trainer's display name), `foehp=<n>` (the foe's lead starts with
+ * n HP: a quick faint and the switch offer). With `?test=1`, `window.__battle` exposes
  * state and geometry to the browser checks.
  */
 import type Phaser from 'phaser';
@@ -88,6 +89,7 @@ export async function startBattleFixture(game: Phaser.Game, params: URLSearchPar
   const trainerIds = (params.get('trainers') ?? '').split(',').filter(Boolean);
   const allyId = params.get('ally') ?? undefined;
   const trainerName = params.get('name') ?? FIXTURE_TRAINER_NAME;
+  const foeLeadHp = params.has('foehp') ? Math.max(1, Number(params.get('foehp')) || 1) : undefined;
   let current: BattleView | null = null;
 
   if (testApiEnabled(location.search)) installApi(() => current);
@@ -101,6 +103,7 @@ export async function startBattleFixture(game: Phaser.Game, params: URLSearchPar
         ...(leadStamina !== undefined ? { leadStamina } : {}),
         ...(trainerIds.length > 0 ? { trainerIds } : {}),
         ...(allyId ? { allyId } : {}),
+        ...(foeLeadHp !== undefined ? { foeLeadHp } : {}),
       },
       DATA,
     );

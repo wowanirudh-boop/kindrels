@@ -822,8 +822,10 @@ export class CommandPanel {
       ctx.resolve(pick);
     };
     if (!m.picking) {
-      this.d.hud.prompt(ctx.text);
+      // The prompt line is one line and cuts long text: the full sentence goes above the choices.
+      this.d.hud.prompt(bt('offer.short'));
       return [
+        h('p', { class: 'kb-offer' }, ctx.text),
         this.grid(
           this.btn(bt('offer.switch'), () => this.go({ m: 'offer', picking: true }), { id: 'offer:switch' }),
           this.btn(bt('offer.keep'), () => done(null), { id: 'offer:keep', initial: true }),

@@ -77,9 +77,10 @@ export const BATTLE_EN = {
   },
   'why.switchCap': 'No switches left this battle ({max} of {max})',
   'offer.prompt': '{trainer} is about to send in {name} (Lv {level}, {types}). Switch Kindrels?',
+  'offer.short': 'Switch Kindrels?',
   'offer.switch': 'Switch',
   'offer.keep': 'Keep going',
-  'offer.pick': 'Choose a Kindrel to switch in.',
+  'offer.pick': 'Switch in which Kindrel?',
   'why.noUse': 'Has no use now',
   'why.reaction': 'Plays itself when a foe winds up',
 

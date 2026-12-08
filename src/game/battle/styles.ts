@@ -22,6 +22,7 @@ export const BATTLE_CSS = `
 .kb-commands{padding:${dp(4)} ${dp(10)} ${dp(8)};overflow:auto;display:flex;flex-direction:column;gap:${dp(6)}}
 .kb-frame[data-layout="wide"] .kb-commands>.kb-opts{flex:1 1 auto;grid-auto-rows:minmax(var(--kr-hit),1fr)}
 .kb-commands[data-mode="root"] .kb-opt__label{font-size:var(--kr-fs-l)}
+.kb-offer{margin:0 0 ${dp(6)};line-height:1.3;font-weight:600;flex:0 0 auto}
 .kb-opts{display:grid;gap:${dp(6)};grid-template-columns:repeat(auto-fill,minmax(min(100%,${dp(150)}),1fr));align-content:start}
 .kb-frame[data-layout="phoneLandscape"] .kb-opts{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(${dp(140)},max-content);grid-template-rows:auto;overflow-x:auto;overflow-y:hidden;padding-bottom:${dp(2)}}
 .kb-frame[data-layout="phoneLandscape"] .kb-commands{overflow:hidden}
