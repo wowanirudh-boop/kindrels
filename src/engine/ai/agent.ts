@@ -17,13 +17,14 @@ import type {
 import type { FormDef } from '../../contracts/form';
 import type { FormId } from '../../contracts/ids';
 import type { Rng } from '../../contracts/rng';
-import type { AiTier } from '../../contracts/trainer';
+import type { AiTier, TrainerPlan } from '../../contracts/trainer';
 import { DEFAULT_EFFECTS } from '../battle/effects/kinds';
 import type { EffectRegistry } from '../battle/effects/registry';
 import { makeForecast } from '../battle/view';
 import { createRng } from '../rng';
 import { type Beliefs, makeBeliefs } from './beliefs';
 import { type AgentItems, AgentMemory } from './memory';
+import { planProfile, type ResolvedPlan, resolvePlan } from './plan';
 import { type ProfileWeights, profileFor } from './profiles';
 import { type Ctx, foeOf } from './search';
 import { adaptProfile, type PlayerTendencies } from './tendencies';
@@ -58,6 +59,19 @@ export interface AiAgentOptions {
   tendencies?: PlayerTendencies;
   /** Shares one belief model between agents (it caches guesses). */
   beliefs?: Beliefs;
+  /**
+   * The trainer's game plan (`TrainerDef.plan`, track LEADERS-CORE). Tier 1 opens with it, tiers
+   * 2–4 value it in every payoff and replacement; tier 0 ignores it. Absent: no change.
+   */
+  plan?: TrainerPlan;
+}
+
+/** The plan bound to the agent's data, or undefined (tier 0 and no plan). */
+function boundPlan(
+  o: Pick<AiAgentOptions, 'plan' | 'data' | 'forms'>,
+  tier: AiTier,
+): ResolvedPlan | undefined {
+  return o.plan && tier >= 1 ? resolvePlan(o.plan, o.data.moves, o.forms) : undefined;
 }
 
 /** A tier as a `BattleAgent`. */
@@ -66,7 +80,9 @@ export function createAiAgent(id: string, o: AiAgentOptions): BattleAgent {
   const forecast = makeForecast(o.data, beliefs.priors);
   const memory = new AgentMemory(o.items);
   const registry = o.registry ?? DEFAULT_EFFECTS;
+  const plan = boundPlan(o, o.tier);
   let profile = typeof o.profile === 'object' ? o.profile : profileFor(o.profile);
+  if (plan && o.tier >= 2) profile = planProfile(profile, plan);
   if (o.tier >= 4 && o.tendencies) profile = adaptProfile(profile, o.tendencies);
   const own = o.seed === undefined ? null : createRng(o.seed).fork('ai');
 
@@ -82,6 +98,7 @@ export function createAiAgent(id: string, o: AiAgentOptions): BattleAgent {
       registry,
       me: view.side,
       foe: foeOf(view.side),
+      ...(plan ? { plan } : {}),
     };
   };
   const decisionRng = (rng: Rng, label: string): Rng => (own ?? rng).fork(label);
@@ -133,7 +150,9 @@ export function masterMixedStrategy(
   o: Omit<AiAgentOptions, 'tier' | 'seed'>,
 ): MasterStrategy {
   const beliefs = o.beliefs ?? makeBeliefs(o.data, o.forms);
-  const profile = typeof o.profile === 'object' ? o.profile : profileFor(o.profile);
+  const plan = boundPlan(o, 4);
+  let profile = typeof o.profile === 'object' ? o.profile : profileFor(o.profile);
+  if (plan) profile = planProfile(profile, plan);
   const ctx: Ctx = {
     view,
     data: o.data,
@@ -144,6 +163,7 @@ export function masterMixedStrategy(
     registry: o.registry ?? DEFAULT_EFFECTS,
     me: view.side,
     foe: foeOf(view.side),
+    ...(plan ? { plan } : {}),
   };
   ctx.memory.side = view.side;
   return masterStrategy(ctx, req);

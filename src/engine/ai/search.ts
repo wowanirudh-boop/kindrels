@@ -38,6 +38,7 @@ import { FOLLOWING_WIND_SPEED_MUL, isBattleWeather, isTerrainId, WEATHER_TO_FIEL
 import { expectedDamage, type Fighter, fighterAt, legalCombosFromView, viewSpeed } from '../battle/view';
 import type { Beliefs } from './beliefs';
 import type { AgentMemory } from './memory';
+import { planBonus, type ResolvedPlan } from './plan';
 import type { ProfileWeights } from './profiles';
 import { aiSwitchJustified } from './switchGate';
 
@@ -91,6 +92,8 @@ export interface Ctx {
   registry: EffectRegistry;
   me: SideId;
   foe: SideId;
+  /** The trainer's game plan (track LEADERS-CORE); absent: no plan term anywhere. */
+  plan?: ResolvedPlan;
 }
 
 /** One slot's option: an action, sometimes with the Call it needs (Withdraw). */
@@ -863,7 +866,27 @@ export function payoff(ctx: Ctx, own: TurnCommand, foe: TurnCommand): PairResult
     stamina.push(st);
     value += p.stall * (staminaValue(st) - before);
   }
+  if (ctx.plan)
+    value += planBonus(ctx, v, own, out, { cpValue: PAYOFF.CP_VALUE, renewWorth: renewWorthIn(ctx, v) });
   return { value, view: v, outcome: out, stamina };
+}
+
+/**
+ * A plan's renewal of its weather or terrain (track LEADERS-CORE) is worth what setting it would
+ * be worth if it were down: `lastingWorth` from the view with a clear field, by the setup weight.
+ */
+function renewWorthIn(ctx: Ctx, v: SideView): (slot: SlotIndex, moveId: MoveDef['id']) => number {
+  return (slot, moveId) => {
+    const m = ctx.data.moves.get(moveId);
+    const tRef = firstFoe(v, ctx.foe);
+    if (!m || !tRef) return 0;
+    const down: SideView = { ...v, field: { ...v.field, weather: 'clear', terrain: null } };
+    const user = fighterAt(down, { side: ctx.me, slot }, ctx.beliefs.priors);
+    const target = fighterAt(down, tRef, ctx.beliefs.priors);
+    if (!user || !target) return 0;
+    const after = lastingView(ctx, down, user, m);
+    return after ? lastingWorth(ctx, down, after, user, target) * ctx.profile.setup : 0;
+  };
 }
 
 function firstFoe(v: SideView, foe: SideId): SlotRef | null {
