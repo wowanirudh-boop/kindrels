@@ -30,6 +30,12 @@ export class AgentMemory {
   readonly foeItems: ItemId[] = [];
   /** Command Calls this side has made, by id (its own record; reactions not counted). */
   readonly ownCalls = new Map<CallId, number>();
+  /**
+   * The first turn a set weather or terrain is no longer up (public: the event says how many
+   * turns it lasts; the view does not). Absent: none set, or it has ended.
+   */
+  readonly fieldEnds: { weather?: number; terrain?: number } = {};
+  private turn = 0;
 
   constructor(readonly items?: AgentItems) {
     this.bag = { ...(items?.bag ?? {}) };
@@ -38,6 +44,12 @@ export class AgentMemory {
   observe(events: readonly BattleEvent[]): void {
     this.combos.observe(events);
     for (const e of events) {
+      if (e.kind === 'turnStart') this.turn = e.turn as number;
+      if (e.kind === 'weather' || e.kind === 'terrain') {
+        const turns = e.turns as number | null;
+        if (turns === null) delete this.fieldEnds[e.kind];
+        else this.fieldEnds[e.kind] = this.turn + turns;
+      }
       if (e.kind === 'call' && this.side !== null && e.side !== this.side)
         this.foeCalls.add(e.callId as CallId);
       if (e.kind === 'call' && this.side !== null && e.side === this.side && e.reaction !== true) {

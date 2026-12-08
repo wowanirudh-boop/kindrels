@@ -411,6 +411,7 @@ export function difficultyCurve(o: CurveOptions): CurveRun {
         try {
           let foe: NpcTeam;
           let profile: string | undefined;
+          let plan: TrainerDef['plan'];
           let format: BattleFormat = 'singles';
           let foeRelPos = opp.relPos;
           if (opp.round !== undefined) {
@@ -424,6 +425,7 @@ export function difficultyCurve(o: CurveOptions): CurveRun {
           } else if (opp.def) {
             foe = teamFromDef(opp.def, k, o.difficulty, s);
             profile = opp.def.aiProfile;
+            plan = opp.def.plan;
             format = opp.def.format;
           } else {
             const foeFamilies =
@@ -474,7 +476,7 @@ export function difficultyCurve(o: CurveOptions): CurveRun {
           const side: SideId = r % 2 === 0 ? 0 : 1;
           const agents: [BattleAgent, BattleAgent] = [
             agent(PERSONAS[o.persona], 'player', s + 2),
-            agent(foe.aiTier, 'npc', s + 3, profile),
+            agent(foe.aiTier, 'npc', s + 3, profile, plan),
           ];
           const setup = balanceSetup(side === 0 ? p : f, side === 0 ? f : p, s, {
             format,

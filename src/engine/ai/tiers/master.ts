@@ -17,6 +17,7 @@ import type { KindrelUid } from '../../../contracts/ids';
 import type { Rng } from '../../../contracts/rng';
 import { replacementOptions } from '../../battle/core';
 import { modelFoe } from '../opponent';
+import { planReplacementBonus } from '../plan';
 import {
   biasedMaximin,
   type Ctx,
@@ -27,7 +28,7 @@ import {
   predictFoe,
   regretMatching,
 } from '../search';
-import { matchup, weightedPick } from './common';
+import { candidates, matchup, weightedPick } from './common';
 import { bestRow, buildMatrix, type Matrix } from './expert';
 
 /** Rows and foe columns the lookahead expands (singles; doubles expand fewer to keep the budget). */
@@ -306,7 +307,7 @@ export function replaceWithPlanning(ctx: Ctx, req: ReplacementRequest): number[]
     for (const r of pool) {
       if (out.includes(r)) continue;
       const b = ctx.view.own.bench.find((x) => x.rosterIndex === r) as OwnKindrelView;
-      let s = matchup(ctx, slot, b);
+      let s = matchup(ctx, slot, b) + planReplacementBonus(ctx.plan, ctx.view, b, candidates(ctx, pool, out));
       // Keeping a Kindrel that is the only good answer to a later foe is worth something.
       for (const f of others) {
         const alt = { ...ctx.view, foe: { ...ctx.view.foe, active: [f] } };
