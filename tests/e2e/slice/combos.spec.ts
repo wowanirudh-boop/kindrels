@@ -73,7 +73,7 @@ async function finishBattle(page: Page): Promise<void> {
   throw new Error('the battle did not end');
 }
 
-test('create, name and equip combos at the workshop, use one in battle, and call Coordinate', async ({
+test('create, name and equip combos at the workshop, and use one in battle', async ({
   page,
 }, info) => {
   test.setTimeout(180_000);
@@ -170,9 +170,19 @@ test('create, name and equip combos at the workshop, use one in battle, and call
     .poll(() => page.evaluate(() => window.__kindrelsPlay?.lastCommands().combos), SLOW)
     .toContain(made);
   await settle(page);
+  expect(errors).toEqual([]);
+});
 
-  // 5. Doubles: Coordinate is one of the player's Calls (2 CP).
+// 5. Doubles: Coordinate is one of the player's Calls (2 CP). A test of its own, so each part
+// stays inside the time limit on CI (the two battles together ran close to it).
+test('call Coordinate in a doubles battle', async ({ page }, info) => {
+  test.setTimeout(180_000);
+  const touch = !!info.project.use.hasTouch;
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await newGame(page);
   await page.evaluate(() => {
+    window.__kindrelsPlay?.tune(0, { level: 30 });
     window.__kindrelsPlay?.give('puffwick', 30, 'party');
     window.__kindrelsPlay?.hurt(0, 9999);
     window.__kindrelsPlay?.hurt(1, 9999);
