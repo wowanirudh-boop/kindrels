@@ -58,6 +58,7 @@ Where the request asked for Eurogamer, IGN or Polygon and the search did not ret
 | S-P29 | Destructoid, "Why the series' evil teams rarely take over the whole story". https://destructoid.com/?p=212034 | Minor press | Gen V's plot "one of the most respected". |
 | S-P30 | Siliconera, Gen VIII villains' confrontations feel anticlimactic. https://www.siliconera.com/?p=815228 (as returned by search; I could not confirm this id matches the article) | Minor press | Little involvement with the corporate villain before the climax. |
 | S-P31 | TheGamer, Gen VIII's fan-club antagonists "are awful". URL withheld (slug) | Minor press (opinion) | Toothless, battle padding. |
+| S-P32 | GameSkinny, villain teams ranked worst to best. https://www.gameskinny.com/?p=16902 | Minor press | Ranks the Gen I syndicate first and the Gen V movement second. |
 | S-P12 | EGM, "Hard Mode: How a Webcomic Spawned the series' Most Infamous Challenge". https://egmnow.com/?p=4908 | Press | Origin of the permadeath challenge, 2010. |
 | S-P13 | Destructoid, interview with the permadeath challenge's creator. https://destructoid.com/?p=240861 | Minor press | Creator on later series changes. |
 
