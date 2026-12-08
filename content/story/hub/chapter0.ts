@@ -31,6 +31,8 @@ export const SHOW_KINDREL_EVENT = 'show-kindrel';
 export const HIDE_KINDREL_EVENT = 'hide-kindrel';
 /** The first-partner offer (the event name every region's arrival uses). */
 export const CHAPTER_0_STARTER_EVENT = 'starter-offer';
+/** Asks the game for Ashdown's tip on the chosen partner (what it beats; a first trip that suits it). */
+export const PARTNER_TIP_EVENT = 'partner-tip';
 /** Professor Ashdown's own partner, Pip, shown when she explains Kindrels. */
 export const ASHDOWN_PARTNER_FORM = 'aurapuff';
 
@@ -50,15 +52,17 @@ const enrolment = scene('hub-chapter-0-enrolment', 'hub', 'true', [
   ask(
     'ashdown',
     'Would you like a partner of your own?',
-    ['Yes, please!', 'Right now?'],
+    ['Yes, please!', 'Right now?', 'What kind of partner?'],
     [
       [say('ashdown', 'I hoped you’d say that!')],
       [say('ashdown', 'Right now. They’ve been waiting all morning.')],
+      [say('ashdown', 'A young one, just like you. It will grow as you do.')],
     ],
   ),
   say('ashdown', 'Three young Kindrels live in our garden. Let’s see which one chooses you.'),
   emit(CHAPTER_0_STARTER_EVENT, { region: 'hub' }),
   say('ashdown', 'A perfect match! Look after each other.'),
+  emit(PARTNER_TIP_EVENT),
   say('ashdown', 'Now, some practice. Theo is waiting by the garden. Go and talk to him.'),
 ]);
 

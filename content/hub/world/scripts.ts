@@ -39,16 +39,74 @@ const CHAPTER_0_DONE_FLAG = 'hub-chapter-0-done';
 /** The story runtime's completed-region count (the engine's `STORY_COUNT_VAR`). */
 const COUNT = 'story-count';
 
-/** The campus gate to each region, as the goal line and the desk name it. */
+/**
+ * The campus gate to each region, as the signs, the gates, the goal line and the desk all name
+ * it (track STORY1; the playtest found "south-west gate" on two different gates). Each gate is
+ * named after its region; `HUB_GATE_WHERE` says where on campus it stands.
+ */
 export const HUB_GATE_NAMES: Readonly<Record<RegionId, string>> = {
-  tidewater: 'east gate',
-  terrace: 'west gate',
-  starwell: 'south-west gate',
-  fjord: 'north-west gate',
-  canopy: 'south gate',
-  'sky-shelf': 'north gate',
-  'iron-capital': 'south-east gate',
-  'first-wilds': 'south-west lawn gate',
+  tidewater: 'Tidewater gate',
+  terrace: 'Terrace gate',
+  starwell: 'Starwell gate',
+  fjord: 'Fjord gate',
+  canopy: 'Canopy gate',
+  'sky-shelf': 'Sky Shelf gate',
+  'iron-capital': 'Iron Capital gate',
+  'first-wilds': 'First Wilds gate',
+};
+
+/** Where each gate stands, finishing "The Tidewater gate is …". */
+export const HUB_GATE_WHERE: Readonly<Record<RegionId, string>> = {
+  tidewater: 'at the east end of the main path',
+  terrace: 'at the west end of the main path',
+  starwell: 'on the west side, below the Terrace gate',
+  fjord: 'in the north-west corner, past the fountain',
+  canopy: 'at the south end of the path',
+  'sky-shelf': 'in the north-east corner, past the store',
+  'iron-capital': 'on the east side, below the Tidewater gate',
+  'first-wilds': 'on the south side, left of the Canopy gate',
+};
+
+/** Places on campus the goal line points to (the tile to stand on). */
+export const HUB_SPOTS = {
+  /** In front of the travel clerk. */
+  desk: { x: 21, y: 8 },
+  /** Beside Theo, for the practice catch. */
+  theo: { x: 12, y: 16 },
+  /** In front of Professor Ashdown. */
+  ashdown: { x: 19, y: 15 },
+} as const;
+
+/**
+ * What the travel desk says about each standard region for a first trip: one line of flavour,
+ * and the first partners that suit its early trainers and first hall (the playtest found the
+ * partner decides the first trainer). Brimbub (fire and poison) beats bugs and plants; Dripseed
+ * (grass) beats water and earth; Puffwick (water) beats rock and earth.
+ */
+export const HUB_REGION_INFO: Readonly<
+  Partial<Record<RegionId, { flavour: string; suits: readonly string[] }>>
+> = {
+  tidewater: { flavour: 'river towns on stilts', suits: ['dripseed'] },
+  terrace: { flavour: 'misty mountain farms', suits: ['brimbub'] },
+  starwell: { flavour: 'desert oases and old stone', suits: ['puffwick'] },
+  fjord: { flavour: 'cold sea cliffs and harbours', suits: ['dripseed'] },
+  canopy: { flavour: 'forest ruins full of bugs', suits: ['brimbub'] },
+};
+
+/** Ashdown's tip after the first partner joins, by partner (two boxes); no region is named. */
+export const HUB_PARTNER_TIPS: Readonly<Record<string, readonly [string, string]>> = {
+  brimbub: [
+    'Brimbub is fire and poison. It burns through bugs and plants.',
+    'For a first trip, the highland farms or the forest ruins would suit it.',
+  ],
+  dripseed: [
+    'Dripseed is a grass type. It soaks up water and roots through earth.',
+    'For a first trip, the river towns or the cold sea cliffs would suit it.',
+  ],
+  puffwick: [
+    'Puffwick is a water type. It washes over rock and earth.',
+    'For a first trip, the desert would suit it. Its first hall is built of stone.',
+  ],
 };
 
 /** An `if` command (built with shorthand properties, as the script engine's tests do). */
@@ -241,11 +299,11 @@ export const HUB_TRIGGERS: readonly InteractTrigger[] = [
           [
             ifCmd(
               TIDEWATER_BOOKED_FLAG,
-              [say('Your expedition is booked. The east gate is open.')],
+              [say('Your expedition is booked. The Tidewater gate is open.')],
               [
                 { cmd: 'travel.expedition', region: 'tidewater' },
                 { cmd: 'setFlag', flag: TIDEWATER_BOOKED_FLAG },
-                say('Booked: an expedition to the Tidewater Delta. The east gate is open.'),
+                say('Booked: an expedition to the Tidewater Delta. The Tidewater gate is open.'),
               ],
             ),
           ],
@@ -254,7 +312,7 @@ export const HUB_TRIGGERS: readonly InteractTrigger[] = [
               'tidewater-championship-complete',
               [
                 { cmd: 'travel.revisit', region: 'tidewater' },
-                say('Booked: a revisit. The east gate is open.'),
+                say('Booked: a revisit. The Tidewater gate is open.'),
               ],
               [say('A region opens for revisits once its expedition is complete.')],
             ),

@@ -20,6 +20,8 @@ export interface GoalView {
   key: string;
   text: string;
   detail?: string;
+  /** Which way to walk, e.g. "↗ 6 steps north-east" (track STORY1 round 2). */
+  way?: string;
 }
 
 /** One row of control hints: keyboard keys and the touch control that do the same. */
@@ -59,6 +61,11 @@ export function createGuide(kit: Kit, o: { top: string }): Guide {
     class: 'kr-guide__goal-detail',
     style: { 'font-size': '0.85em', opacity: '0.8', 'margin-top': '2px' },
   });
+  const goalWay = h('div', {
+    class: 'kr-guide__goal-way',
+    dataset: { guide: 'way' },
+    style: { 'font-weight': '700', color: '#8a5a10', 'margin-top': '2px' },
+  });
   const pill = h(
     'button',
     {
@@ -88,6 +95,7 @@ export function createGuide(kit: Kit, o: { top: string }): Guide {
     },
     h('div', {}, goalLabel, goalText),
     goalDetail,
+    goalWay,
   );
   pill.hidden = true;
   let folded = false;
@@ -96,6 +104,8 @@ export function createGuide(kit: Kit, o: { top: string }): Guide {
     goalText.textContent = folded || !current ? '' : current.text;
     goalDetail.textContent = folded || !current?.detail ? '' : current.detail;
     goalDetail.style.display = goalDetail.textContent ? '' : 'none';
+    goalWay.textContent = folded || !current?.way ? '' : current.way;
+    goalWay.style.display = goalWay.textContent ? '' : 'none';
     goalLabel.textContent = folded ? 'Next ▸' : 'Next:';
   };
   pill.addEventListener('click', () => {
@@ -247,7 +257,8 @@ export function createGuide(kit: Kit, o: { top: string }): Guide {
     },
     setGoal(goal, announce) {
       const changed = goal?.key !== current?.key;
-      const textChanged = goal?.text !== current?.text || goal?.detail !== current?.detail;
+      const textChanged =
+        goal?.text !== current?.text || goal?.detail !== current?.detail || goal?.way !== current?.way;
       current = goal;
       pill.hidden = !goal;
       if (!textChanged && !changed) return;
