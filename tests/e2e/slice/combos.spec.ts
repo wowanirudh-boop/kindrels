@@ -73,9 +73,7 @@ async function finishBattle(page: Page): Promise<void> {
   throw new Error('the battle did not end');
 }
 
-test('create, name and equip combos at the workshop, and use one in battle', async ({
-  page,
-}, info) => {
+test('create, name and equip combos at the workshop, and use one in battle', async ({ page }, info) => {
   test.setTimeout(180_000);
   const touch = !!info.project.use.hasTouch;
   const errors: string[] = [];
