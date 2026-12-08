@@ -50,6 +50,7 @@ export {
   SERVICE_NPCS,
   type ServiceKind,
   type ServiceSpots,
+  serviceFolkIds,
   storeArea,
   storeId,
   withServices,

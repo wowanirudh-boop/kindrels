@@ -460,6 +460,13 @@ export const MATERIALS: Readonly<Record<string, MaterialSpec>> = {
   'arena-stand': m('stand'),
   'arena-stands': m('stand'),
   roof: s('roof'),
+  // House roofs a town can mix (track TOWNLIFE-CORE): one colour per key in an area, so a town
+  // with slate, turf and tile roofs keys each one apart.
+  'roof-slate': s('roof'),
+  'roof-turf': s('roof'),
+  'roof-tile': s('roof'),
+  'roof-thatch': s('roof'),
+  'roof-copper': s('roof'),
   // Ways in, out, up and down.
   door: s('door'),
   stair: s('stairs-down'),

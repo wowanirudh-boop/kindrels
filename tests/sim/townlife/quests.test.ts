@@ -12,7 +12,12 @@ import { type EventRuntime, type QuestDef, ScriptEngine, type TriggerDef } from 
 import { partyShows } from '../../../src/game/campaign/townlife';
 import { STAGE_ENTER_COMMAND, STAGE_LEAVE_COMMAND } from '../../../src/game/world/systems/WorldSystems';
 
-function harness(triggers: readonly unknown[], quests: readonly unknown[] = [], party: string[] = []) {
+function harness(
+  triggers: readonly unknown[],
+  quests: readonly unknown[] = [],
+  party: string[] = [],
+  outcomes: { battle?: string[]; wild?: string[] } = {},
+) {
   const log: string[] = [];
   const items = new Map<string, number>();
   const flags: FlagState = {};
@@ -27,6 +32,14 @@ function harness(triggers: readonly unknown[], quests: readonly unknown[] = [], 
       return true;
     },
     moveActor: async (actor, path) => void log.push(`walk ${actor} ${path.join(' ')}`),
+    battle: async (b) => {
+      log.push(`battle ${b.trainerId}`);
+      return (outcomes.battle?.shift() ?? 'won') as never;
+    },
+    wildBattle: async (w) => {
+      log.push(`wild ${w.formId}`);
+      return (outcomes.wild?.shift() ?? 'caught') as never;
+    },
   };
   const runtime = new Proxy(target, {
     get: (t, k) => (t as Record<string, unknown>)[k as string] ?? (async () => undefined),
@@ -346,5 +359,77 @@ describe('region keepsakes', () => {
     expect(() => keepsakes('tidewater', [{ id: 'torn-mesh', name: 'x', description: 'x' }])).toThrow(
       /start with/,
     );
+  });
+});
+
+describe('battle and catch steps', () => {
+  const chain = questChain('terrace', {
+    id: 'runaway',
+    title: 'The runaway',
+    giver: { area: 'ropehang', npc: 'farmer', speaker: 'Farmer' },
+    ask: [['Help!']],
+    reminder: [['Well?']],
+    steps: [
+      {
+        kind: 'battle',
+        area: 'ropehang',
+        npc: 'bully',
+        speaker: 'Bully',
+        trainer: 'terrace-quest-bully',
+        ask: [['Fight me.']],
+        lines: [['Fine, fine.']],
+        label: 'Beat the bully.',
+      },
+      {
+        kind: 'catch',
+        area: 'cloudwood',
+        npc: 'herder',
+        speaker: 'Herder',
+        form: 'fieldbore',
+        level: 9,
+        ask: [['There it goes!']],
+        lines: [['Got it!']],
+        escaped: [['It got away.']],
+        label: 'Catch the runaway.',
+      },
+    ],
+    returnLabel: 'Back to the farmer.',
+    thanks: [['Thanks.']],
+    after: [['Bye.']],
+  });
+
+  it('a lost battle and an escape keep the step open; a win and a catch close it', async () => {
+    const h = harness(chain.triggers, [chain.quest], [], {
+      battle: ['lost', 'won'],
+      wild: ['fled', 'won', 'caught'],
+    });
+    await h.talk('ropehang', 'farmer');
+    expect(await h.talk('ropehang', 'bully')).toEqual([
+      'Bully: Fight me.',
+      'battle terrace-quest-bully',
+      'Bully: Rest up and come back. It will keep.',
+    ]);
+    expect(await h.talk('ropehang', 'bully')).toEqual([
+      'Bully: Fight me.',
+      'battle terrace-quest-bully',
+      'Bully: Fine, fine.',
+    ]);
+    expect(await h.talk('cloudwood', 'herder')).toEqual([
+      'Herder: There it goes!',
+      'wild fieldbore',
+      'Herder: It got away.',
+    ]);
+    // Beaten, not caught, without winCounts: still open.
+    expect(await h.talk('cloudwood', 'herder')).toEqual([
+      'Herder: There it goes!',
+      'wild fieldbore',
+      'Herder: It got away.',
+    ]);
+    expect(await h.talk('cloudwood', 'herder')).toEqual([
+      'Herder: There it goes!',
+      'wild fieldbore',
+      'Herder: Got it!',
+    ]);
+    expect(await h.talk('ropehang', 'farmer')).toEqual(['Farmer: Thanks.', 'Farmer: Bye.']);
   });
 });

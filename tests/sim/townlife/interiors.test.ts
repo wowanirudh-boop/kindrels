@@ -149,3 +149,43 @@ describe('the plan check refuses rooms that break the counter rules', () => {
     expect(bad({ folk: [{ x: 3, y: 4 }] })).toThrow(/blocks the door/);
   });
 });
+
+describe('more of a town in its rooms', () => {
+  it('a plan with more visitor spots gets visitor-3…, and the townsfolk builder speaks for them', async () => {
+    const { serviceFolkIds } = await import('../../../content/_lib/services');
+    const { townsfolkFor } = await import('../../../content/_lib/townsfolk');
+    expect(serviceFolkIds('care', 4)).toEqual(['visitor', 'resident', 'visitor-3', 'visitor-4']);
+    expect(serviceFolkIds('store', 2)).toEqual(['shopper', 'shopper-2']);
+    const plan = {
+      ...CARE_PLANS.classic,
+      folk: [...CARE_PLANS.classic.folk, { x: 3, y: 8, facing: 'up' as const }],
+    };
+    const a = mendingHouseArea({ ...opts, style: { plan } });
+    expect(a.objects?.some((o) => o.id === 'visitor-3')).toBe(true);
+    const lines = [['Hi.']] as const;
+    const ts = townsfolkFor('tidewater').mendingHouse('testtown', {
+      greeting: ['a'],
+      farewell: ['b'],
+      folk: [1, 2, 3].map((i) => ({ speaker: `P${i}`, lines })),
+    });
+    expect(ts.map((t) => t.target)).toContain('visitor-3');
+  });
+});
+
+describe('service buildings of other sizes', () => {
+  it('stamps a 7 × 3 building with its door in the middle of the front row', async () => {
+    const { withServices } = await import('../../../content/_lib/services');
+    const town = {
+      id: 'tt',
+      regionId: 'tidewater' as never,
+      kind: 'town' as const,
+      name: 'T',
+      climate: 'coast' as const,
+      legend: { '.': { tile: 'grass' } },
+      ground: Array.from({ length: 8 }, () => '.'.repeat(12)),
+    };
+    const out = withServices(town, { care: { x: 1, y: 1, w: 7, h: 3 } });
+    expect(out.warps?.find((w) => w.id === 'mending-door')).toMatchObject({ x: 4, y: 3 });
+    expect(() => withServices(town, { care: { x: 1, y: 1, w: 2, h: 3 } })).toThrow(/3 × 2/);
+  });
+});

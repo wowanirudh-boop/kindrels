@@ -14,6 +14,8 @@ A giver in town tells the local story and asks; the steps run in order; the play
 | `show` | Shows someone a Kindrel | `match: { form?, family?, type? }`, every given field must match a party member. Runs the game's `townlife.showKindrel` command. |
 | `escort` | Walks someone to a place | On entering `rect` of `area`, the escorted `actor` walks in (`stage.enter`), says `lines`, and walks off. The step is an `enterTile` beat, so it also counts as a route beat. |
 | `flag` | Waits for a story flag | A won hall (`hallWon(id)`), a beaten trainer (`trainerBeaten(id)`), a cleared roadblock, a scene. |
+| `battle` | Beats a trainer someone points to | Talking to them starts `battle { trainer }`; a loss keeps the step open (`lost` lines). Script-only trainers are fine. |
+| `catch` | Catches a wild Kindrel someone points to | `wildBattle { form, level }`; caught closes it; with `winCounts`, beating it does too; fled or lost keeps it open (`escaped`). |
 
 Exports, in `world/scripts.ts`:
 
@@ -67,7 +69,13 @@ mendingHouseArea({ town, regionId, name, style: {
 - Ready mending-house plans: `classic` (the old room), `long-hall`, `wide-hall`, `garden`, `hearth`. Store plans: `classic`, `aisles`, `market`, `corner`.
 - Furnishing characters for your own plans (`FURNISHING`): `r` rug, `B` bench, `c` crates, `p` pillar, `h` hearth, `t` table, `l` planter, `L` lamp, `d` drape, plus the classic `W f m k Q P S D`.
 - Counter rules (`checkInteriorPlan`, run when the area is built; a broken plan fails to load): one door `D` in the last row; the keeper in a gap of a straight counter, two or more tiles each side, running to a wall or solid fitting at both ends; open floor in front, reachable from the door; nobody can get behind the counter; nobody stands on the door step or the counter front; every person can be walked up to.
+- More people: a plan with more `folk` spots than the fixed ids gets `visitor-3`, `visitor-4`… (store: `shopper-2`…); pass that many `folk` lines to `T.mendingHouse` / `T.store` (`serviceFolkIds`).
 - The ids inside stay the shared ones (`SERVICE_NPCS`, `SERVICE_DOOR`, `SERVICE_ENTRANCE`), so `T.mendingHouse` and `T.store` triggers, the heal, the respawn and the coach work unchanged.
+
+## Service buildings outside: other footprints, other roofs
+
+- `withServices(town, { care: { x, y, w: 7, h: 3 }, store: { x, y, w: 4, h: 5 } })`: any footprint of at least 3 × 2 (default 5 × 4). The door is the middle of the front row (left of middle on an even width); the roof keeps the service colour (red mending house, blue store) so the buildings stay recognisable.
+- House roof keys for the town legend, one colour each: `roof-slate`, `roof-turf`, `roof-tile`, `roof-thatch`, `roof-copper` (`content/art/environment/materials.ts`).
 
 ## The quest log
 
