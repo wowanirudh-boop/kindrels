@@ -4,6 +4,7 @@
  * west to Sinkward and south to Reefmouth. Levels [350, 430].
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { CANOPY_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -48,6 +49,9 @@ export const AREA = defineArea({
     { edge: 'left', areaId: 'sinkward', offset: 0, range: [12, 16] },
   ],
   objects: [
+    // NPC-REGION: living NPCs, pickups.
+    pickup(54, 1, 'dune-orb', { qty: 2 }),
+    pickup(54, 26, 'remedy-tonic', { hidden: true }),
     { kind: 'item', id: 'rack-treads', x: 14, y: 13, itemId: 'dune-treads', via: 'npc' },
     { kind: 'npc', id: 'scrubreach-nomad', x: 14, y: 12, facing: 'down' },
     { kind: 'sign', id: 'route-sign', x: 3, y: 11, text: 'Scrubreach. Water is two days behind you.' },

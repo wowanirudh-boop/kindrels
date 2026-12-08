@@ -19,6 +19,9 @@ import {
 } from '../../../../content/regions/canopy/story';
 import { CANOPY_PLACEMENTS } from '../../../../content/regions/canopy/trainers/placements';
 import {
+  CANOPY_GIFT_FOLK,
+  CANOPY_LESSON_FOLK,
+  CANOPY_QUEST_FOLK,
   CANOPY_STORY_FOLK,
   CANOPY_TOWNSFOLK,
   CANOPY_TRIGGERS,
@@ -70,7 +73,9 @@ const talkable = (a: CompiledArea, reached: Set<number>, x: number, y: number) =
     [0, -1],
   ].some(([dx = 0, dy = 0]) => reached.has((y + dy) * a.width + x + dx));
 
-const townsfolkIn = (id: string) => CANOPY_TOWNSFOLK.filter((t) => t.areaId === id);
+/** Every townsfolk trigger, with the living NPCs of track NPC-REGION. */
+const ALL_FOLK = [...CANOPY_TOWNSFOLK, ...CANOPY_GIFT_FOLK, ...CANOPY_LESSON_FOLK, ...CANOPY_QUEST_FOLK];
+const townsfolkIn = (id: string) => ALL_FOLK.filter((t) => t.areaId === id);
 
 describe('the gate village', () => {
   const moss = area('mossgate');
@@ -215,7 +220,7 @@ describe('Canopy towns', () => {
   });
 
   it('answers each town person once (a story person only when their scene cannot play)', () => {
-    const ids = [...CANOPY_TOWNSFOLK, ...CANOPY_TRIGGERS].map((t) => `${t.areaId}:${t.target}`);
+    const ids = [...ALL_FOLK, ...CANOPY_TRIGGERS].map((t) => `${t.areaId}:${t.target}`);
     expect(new Set(ids).size).toBe(ids.length);
     for (const t of CANOPY_STORY_FOLK) {
       expect(ids).not.toContain(`${t.areaId}:${t.target}`);
@@ -305,14 +310,15 @@ describe('the region intro', () => {
 
 describe('Canopy lines', () => {
   it('keeps every town, route and scene box to two lines and passes the tone lint', () => {
-    for (const t of [...CANOPY_TOWNSFOLK, ...CANOPY_TRIGGERS, ...CANOPY_STORY_FOLK])
+    for (const t of [...ALL_FOLK, ...CANOPY_TRIGGERS, ...CANOPY_STORY_FOLK])
       expect(lintScriptTone(t.script, STRICT), t.id).toEqual([]);
     for (const s of CANOPY_SCENES) expect(lintScriptTone(s.script, STRICT), s.id).toEqual([]);
   });
 
-  it('passes the name scan, and story branches read only the region’s own flags', () => {
+  // A crest (`hall-canopy-<hall>-won`) counts as the region's own flag (NPC-CORE house rules).
+  it('passes the name scan, and story branches read only the region’s own flags and crests', () => {
     const all: { id: string; script: readonly EventCmd[] }[] = [
-      ...CANOPY_TOWNSFOLK,
+      ...ALL_FOLK,
       ...CANOPY_TRIGGERS,
       ...CANOPY_STORY_FOLK,
     ];
@@ -323,7 +329,7 @@ describe('Canopy lines', () => {
         for (const f of String(c.when)
           .split(/[^a-z0-9-]+/)
           .filter(Boolean))
-          expect(f, t.id).toMatch(/^canopy-/);
+          expect(f, t.id).toMatch(/^(canopy-|hall-canopy-[a-z]+-won$)/);
       });
     }
     for (const t of CANOPY_STORY_FOLK)

@@ -4,6 +4,7 @@
  * only way to Sunspire. Levels [520, 600].
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { CANOPY_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -51,6 +52,9 @@ export const AREA = defineArea({
   ],
   seams: [{ edge: 'left', areaId: 'frostcap-ascent', offset: -2, range: [10, 14] }],
   objects: [
+    // NPC-REGION: living NPCs, pickups.
+    pickup(50, 1, 'ember-orb', { qty: 2 }),
+    pickup(3, 27, 'rekindle-spark', { hidden: true }),
     { kind: 'sign', id: 'route-sign', x: 3, y: 9, text: 'Caldera Rim. Stay off the glowing rock.' },
     { kind: 'sign', id: 'hall-sign', x: 23, y: 6, text: 'Caldera Hall: terrain control.' },
     { kind: 'sign', id: 'tube-sign', x: 40, y: 23, text: 'Lava tubes: lamps required.' },

@@ -4,6 +4,7 @@
  * No script yet: the venue hook is named in scripts.ts.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { CANOPY_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -81,16 +82,18 @@ const TOWN = defineArea({
     { id: 'vent-stair', x: 6, y: 24, to: { areaId: 'lava-tubes', warpId: 'sunspire-vent' }, exit: 'up' },
   ],
   objects: [
+    // NPC-REGION: living NPCs, pickups.
+    pickup(41, 27, 'deep-salve', { hidden: true }),
     { kind: 'npc', id: 'venue-gatekeeper', x: 22, y: 15, facing: 'down' },
     { kind: 'sign', id: 'venue-sign', x: 20, y: 15, text: 'Sunspire Arena: the championship.' },
     { kind: 'sign', id: 'town-sign', x: 8, y: 22, text: 'Sunspire.' },
     // Services and townsfolk (track ENTRY-canopy).
     { kind: 'npc', id: 'sunspire-fan', x: 14, y: 17, facing: 'up' },
-    { kind: 'npc', id: 'sunspire-runner', x: 28, y: 17, facing: 'up' },
+    { kind: 'npc', id: 'sunspire-runner', x: 28, y: 17, facing: 'up', wander: { radius: 2 } },
     { kind: 'npc', id: 'sunspire-stoker', x: 15, y: 25, facing: 'up' },
-    { kind: 'npc', id: 'sunspire-singer', x: 26, y: 22, facing: 'down' },
+    { kind: 'npc', id: 'sunspire-singer', x: 26, y: 22, facing: 'down', wander: { radius: 1 } },
     { kind: 'npc', id: 'sunspire-elder', x: 20, y: 24, facing: 'up' },
-    { kind: 'npc', id: 'sunspire-kid', x: 30, y: 26, facing: 'up' },
+    { kind: 'npc', id: 'sunspire-kid', x: 30, y: 26, facing: 'up', wander: { radius: 2 } },
   ],
   spawn: { x: 6, y: 22, facing: 'down' },
 });

@@ -5,6 +5,7 @@
  * (elevation 3) with the electric hall. The east deck at elevation 3 continues into the aqueduct.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { CANOPY_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -130,6 +131,8 @@ const TOWN = defineArea({
     { edge: 'right', areaId: 'aqueduct-run', offset: -5, range: [9, 11] },
   ],
   objects: [
+    // NPC-REGION: living NPCs, pickups.
+    pickup(42, 32, 'deep-salve', { hidden: true }),
     { kind: 'sign', id: 'town-sign', x: 3, y: 18, text: 'Highbough. Ladders on the great trunk.' },
     { kind: 'sign', id: 'hall-sign', x: 20, y: 6, text: 'Highbough Hall: electric.' },
     { kind: 'sign', id: 'lookout-sign', x: 7, y: 15, text: 'Lookout.' },
@@ -139,10 +142,10 @@ const TOWN = defineArea({
     // Townsfolk (track ENTRY-canopy). The mending house and the store are stamped on below.
     { kind: 'npc', id: 'highbough-weaver', x: 12, y: 18, facing: 'down' },
     { kind: 'npc', id: 'highbough-climber', x: 27, y: 18, facing: 'down' },
-    { kind: 'npc', id: 'highbough-elder', x: 40, y: 25, facing: 'left' },
-    { kind: 'npc', id: 'highbough-kid', x: 24, y: 31, facing: 'up' },
+    { kind: 'npc', id: 'highbough-elder', x: 40, y: 25, facing: 'left', wander: { radius: 1 } },
+    { kind: 'npc', id: 'highbough-kid', x: 24, y: 31, facing: 'up', wander: { radius: 2 } },
     { kind: 'npc', id: 'highbough-cook', x: 36, y: 26, facing: 'up' },
-    { kind: 'npc', id: 'highbough-hiker', x: 3, y: 25, facing: 'right' },
+    { kind: 'npc', id: 'highbough-hiker', x: 3, y: 25, facing: 'right', wander: { radius: 1 } },
   ],
   spawn: { x: 2, y: 21, facing: 'right' },
 });

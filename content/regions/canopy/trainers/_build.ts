@@ -59,6 +59,8 @@ export interface TrainerSpec {
   team: TeamMemberTemplate[];
   intro: string;
   defeat: string;
+  /** What the trainer says when talked to again after losing (track NPC-REGION). */
+  after?: string;
   format?: BattleFormat;
   faction?: string;
   archetype?: string;
@@ -80,5 +82,6 @@ export function trainer(s: TrainerSpec): TrainerDef {
     ...(s.faction !== undefined ? { factionId: s.faction as FactionId } : {}),
     intro: [s.intro],
     defeat: [s.defeat],
+    ...(s.after !== undefined ? { after: [s.after] } : {}),
   };
 }
