@@ -18,9 +18,10 @@ import {
   HUB_REGION_INFO,
   TIDEWATER_BOOKED_FLAG,
 } from '../../../content/hub/world/scripts';
-import { bandFor, completedRegionCount, type LevelBand } from '../../contracts/bands';
+import { bandFor, completedRegionCount, type LevelBand, levelAt } from '../../contracts/bands';
 import { type FlagId, REGION_IDS, type RegionId } from '../../contracts/ids';
 import type { WorldState } from '../../contracts/world';
+import { npcLevelAt } from '../../engine/trainers/buildTeam';
 import { regionStatus, startExpedition, startRevisit, TravelError } from '../../engine/world/travel/regions';
 import { formName } from '../slice/catalog';
 import type { CampaignDeps } from './deps';
@@ -82,6 +83,27 @@ export function bookingBand(world: WorldState, id: RegionId): LevelBand {
   return world.regions[id]?.band ?? bandFor(completedRegionCount(world));
 }
 
+/**
+ * Where a booking starts (track curve1; the desk showed every region as "levels 1–40"): the
+ * lowest wild level of the region's first walking habitat up to its first hall master's ace
+ * (eased in the first leg, on Normal), and the band's top. Null when the region has no data.
+ */
+export function startingLevels(
+  world: WorldState,
+  id: RegionId,
+): { lo: number; hall: number; top: number } | null {
+  const pack = regionPack(id);
+  const band = bookingBand(world, id);
+  const k = completedRegionCount(world);
+  const habitat = pack?.habitats.find((h) => h.method === 'walk');
+  const hall = pack ? [...pack.halls].sort((a, b) => a.relLevel[1] - b.relLevel[1])[0] : undefined;
+  const master = hall ? pack?.trainers.find((t) => t.id === hall.hallMasterId) : undefined;
+  if (!habitat || !hall || !master) return null;
+  const lo = Math.min(...habitat.slots.map((s) => levelAt(band, s.relLevel[0])));
+  const hallLevel = npcLevelAt(band, master.relLevel[1], master, { k, difficulty: 'normal' });
+  return { lo, hall: hallLevel, top: band.hi };
+}
+
 /** The desk's options for this world state, in region order, "Not now" last. */
 export function deskOptions(world: WorldState, partner?: DeskPartner): DeskOption[] {
   const out: DeskOption[] = [];
@@ -95,10 +117,12 @@ export function deskOptions(world: WorldState, partner?: DeskPartner): DeskOptio
     for (const id of REGION_IDS) {
       if (regionStatus(world, id) !== 'available') continue;
       const b = bookingBand(world, id);
+      const start = startingLevels(world, id);
+      const levels = start ? `levels ${start.lo}–${start.hall} to the first hall` : `levels ${b.lo}–${b.hi}`;
       const info = HUB_REGION_INFO[id];
       const suits = partner && info?.suits.includes(partner.formId) ? ` · ★ suits ${partner.name}` : '';
       out.push({
-        label: `${nameOf(id)}${info ? `: ${info.flavour}` : ''} (levels ${b.lo}–${b.hi})${suits}`,
+        label: `${nameOf(id)}${info ? `: ${info.flavour}` : ''} (${levels})${suits}`,
         action: { kind: 'book', region: id },
       });
     }

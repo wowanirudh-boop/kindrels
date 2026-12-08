@@ -96,6 +96,8 @@ export interface TeamSpec {
   difficulty?: Difficulty;
   format?: BattleFormat;
   regionId?: RegionId;
+  /** Builds every member even in the first leg (the player's own team). */
+  uncut?: boolean;
 }
 
 /** Builds a catalog team with the NPC team builder. */
@@ -123,7 +125,7 @@ export function npcTeam(spec: TeamSpec, name: string): NpcTeam {
       defeat: [],
     },
     { k: spec.k, band: bandFor(spec.k), difficulty: spec.difficulty ?? 'normal', saveSeed: spec.seed },
-    { db: CONTENT },
+    { db: CONTENT, ...(spec.uncut ? { firstLegCut: false } : {}) },
   );
 }
 

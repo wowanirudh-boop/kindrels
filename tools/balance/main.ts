@@ -7,6 +7,7 @@ import { CONTENT } from '../../content/index';
 import type { FormId } from '../../src/contracts/ids';
 import type { AiTier, Difficulty } from '../../src/contracts/trainer';
 import { PAYOFF } from '../../src/engine/ai';
+import { deriveSeed, fnv1a32 } from '../../src/engine/rng';
 import {
   type CurveRun,
   difficultyCurve,
@@ -15,8 +16,9 @@ import {
   stageSummaries,
   withinTries,
 } from './difficulty';
-import { type EarlyRow, earlyRouteCheck } from './early';
+import { type EarlyRow, earlyRouteCheck, STARTERS } from './early';
 import { economyCurve } from './economy';
+import { FIRST_REGIONS, type LegRun, naiveLeg } from './naive';
 import {
   byRole,
   byStage,
@@ -50,6 +52,8 @@ export interface Scale {
   ks: number[];
   /** Runs per matchup of the early-route check (0: skipped). */
   early: number;
+  /** Runs per region and starter of the naive first-leg check (0: skipped). */
+  naive: number;
 }
 
 export const SCALES: Record<'smoke' | 'full', Scale> = {
@@ -65,6 +69,7 @@ export const SCALES: Record<'smoke' | 'full', Scale> = {
     curves: [{ persona: 'strategist', difficulty: 'normal', runs: 1 }],
     ks: [0],
     early: 2,
+    naive: 1,
   },
   full: {
     name: 'full',
@@ -85,13 +90,14 @@ export const SCALES: Record<'smoke' | 'full', Scale> = {
     ],
     ks: [0, 1, 2, 3, 4, 5, 6, 7],
     early: 40,
+    naive: 20,
   },
 };
 
 export const SEED = 2026_12_07;
 
 /** Report sections a run can be limited to (`run.mjs --only=`): the rest are skipped. */
-export const SECTIONS = ['duels', 'teams', 'calls', 'combos', 'coop', 'curves', 'early'] as const;
+export const SECTIONS = ['duels', 'teams', 'calls', 'combos', 'coop', 'curves', 'early', 'naive'] as const;
 export type Section = (typeof SECTIONS)[number];
 
 /** `scale` with only `only` kept (the economy follows the curves). */
@@ -108,6 +114,7 @@ export function onlySections(scale: Scale, only: readonly Section[]): Scale {
     coop: keep('coop') ? scale.coop : {},
     curves: keep('curves') ? scale.curves : [],
     early: keep('early') ? scale.early : 0,
+    naive: keep('naive') ? scale.naive : 0,
   };
 }
 const COMBO_ARMS: ComboArm[] = [
@@ -127,6 +134,7 @@ export interface BalanceRun {
   coop: CoopRun[];
   curves: CurveRun[];
   early: EarlyRow[];
+  naive: LegRun[];
   errors: number;
 }
 
@@ -167,6 +175,14 @@ export function runBalance(scale: Scale, seed = SEED, log: (s: string) => void =
   });
   if (scale.early > 0) log('early routes');
   const early = scale.early > 0 ? earlyRouteCheck(scale.early, seed) : { rows: [], errors: [] };
+  if (scale.naive > 0) log('naive first legs');
+  const naive: LegRun[] = [];
+  for (const regionId of FIRST_REGIONS)
+    for (const starter of STARTERS)
+      for (let r = 0; r < scale.naive; r++)
+        naive.push(
+          naiveLeg(regionId, starter, 'leg', deriveSeed(seed, fnv1a32(`naive:${regionId}:${starter}`) + r)),
+        );
   const errors =
     duels.errors.length +
     teams.errors.length +
@@ -175,7 +191,7 @@ export function runBalance(scale: Scale, seed = SEED, log: (s: string) => void =
     coop.reduce((s, c) => s + c.errors.length, 0) +
     curves.reduce((s, c) => s + c.errors.length, 0) +
     early.errors.length;
-  return { scale, duels, teams, calls, combos, coop, curves, early: early.rows, errors };
+  return { scale, duels, teams, calls, combos, coop, curves, early: early.rows, naive, errors };
 }
 
 // ---- rendering ------------------------------------------------------------------------------
@@ -586,6 +602,41 @@ export function renderReport(run: BalanceRun): string {
         [...byKey]
           .sort((a, b) => b[1].share - a[1].share || (a[0] < b[0] ? -1 : 1))
           .map(([k, e]) => [k, pct(e.share), e.who.join(', ')]),
+      ),
+    );
+  }
+  if (run.naive.length > 0) {
+    s.push('## 10. The naive first-time player: each region as the first, to its first hall');
+    s.push(
+      "Scripted player (`tools/balance/naive.ts`): always its first affordable damaging move, no items or Calls; catches the first two new wild species it knocks under 40% (assumed caught); fights every placed route trainer of the first leg in story order with 2 wild Kindrels before each; heals only at the start, after a whiteout and at the hall's door; after a loss grinds 4 wild battles (17 in all, about 10 minutes of grass) and tries again (a route trainer is walked past once the budget is spent). In the hall it fights the juniors and then the master (the game heals after each junior). Normal difficulty, k = 0.",
+    );
+    const avg = (xs: LegRun[], f: (x: LegRun) => number) =>
+      (xs.reduce((a, x) => a + f(x), 0) / Math.max(1, xs.length)).toFixed(1);
+    s.push(
+      table(
+        [
+          'Region',
+          'Runs',
+          'Level at the hall',
+          'Hall master ace',
+          'Route losses',
+          'Grind battles',
+          'Hall won on try 1',
+          'Within 2 tries',
+        ],
+        FIRST_REGIONS.map((r) => {
+          const xs = run.naive.filter((x) => x.regionId === r);
+          return [
+            r,
+            xs.length,
+            avg(xs, (x) => x.levelAtHall),
+            avg(xs, (x) => x.hallMasterAce),
+            avg(xs, (x) => x.routeLosses),
+            avg(xs, (x) => x.grindUsed),
+            pct(xs.filter((x) => x.hallTry === 1).length / Math.max(1, xs.length)),
+            pct(xs.filter((x) => x.hallTry >= 1).length / Math.max(1, xs.length)),
+          ];
+        }),
       ),
     );
   }

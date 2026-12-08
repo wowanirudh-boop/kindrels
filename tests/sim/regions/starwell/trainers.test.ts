@@ -4,6 +4,7 @@
  * hall area with a master, placements that keep the region walkable, faction battles and the
  * championship's data.
  */
+
 import { describe, expect, it } from 'vitest';
 import { provenanceProblems } from '../../../../content/_lib/provenance';
 import { CONTENT } from '../../../../content/index';
@@ -34,7 +35,7 @@ import { isArchetype } from '../../../../src/engine/ai/profiles';
 import { CHAMPIONSHIP_STORY_POS, ENTRANT_ROLE } from '../../../../src/engine/competition';
 import { MAX_DOCTRINE_STAGE_BIAS, validateRegionHalls } from '../../../../src/engine/halls';
 import { aiTierFor, KIT_UNLOCK, kitTierFor } from '../../../../src/engine/scaling';
-import { buildNpcTeam } from '../../../../src/engine/trainers';
+import { buildNpcTeam, npcAiTierOf, npcTeamSize } from '../../../../src/engine/trainers';
 import { TILE_FLAGS, warpAt } from '../../../../src/engine/world/format';
 import { checkReachability } from '../../../../src/engine/world/validate';
 import {
@@ -185,9 +186,9 @@ describe('Starwell AI tier and kit by completed regions', () => {
         for (const d of DIFFICULTIES) {
           if (d !== 'normal' && k !== 0 && k !== 7) continue;
           const team = buildNpcTeam(t, ctx(k, d), { db: CONTENT });
-          expect(team.aiTier, `${t.id} k=${k} ${d}`).toBe(aiTierFor(t.role, k, d));
+          expect(team.aiTier, `${t.id} k=${k} ${d}`).toBe(npcAiTierOf(t, { k, difficulty: d }));
           expect(team.kitTier, `${t.id} k=${k} ${d}`).toBe(kitTierFor(t.role, k, d));
-          expect(team.kindrels).toHaveLength(t.team.members.length);
+          expect(team.kindrels).toHaveLength(npcTeamSize(t, { k, difficulty: d }));
         }
   });
 

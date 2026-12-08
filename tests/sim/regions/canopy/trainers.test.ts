@@ -3,6 +3,7 @@
  * kit tiers by completed-region count, every hall area with a master, story and level windows,
  * placements on real tiles, and the faction doctrine.
  */
+
 import { describe, expect, it } from 'vitest';
 import { CONTENT } from '../../../../content/index';
 import { CANOPY_CATALOG } from '../../../../content/regions/canopy/habitats/wild';
@@ -26,8 +27,8 @@ import type { AreaId, FormId, HallId, TrainerId } from '../../../../src/contract
 import type { ScalingCtx, TeamMemberTemplate, TrainerDef } from '../../../../src/contracts/trainer';
 import { CAPABILITIES } from '../../../../src/contracts/world';
 import { doctrineCtx, type FactionDoctrine, validateRegionHalls } from '../../../../src/engine/halls';
-import { aiTierFor, kitTierFor, npcStage } from '../../../../src/engine/scaling';
-import { buildNpcTeam, familyStageCount } from '../../../../src/engine/trainers';
+import { kitTierFor, npcStage } from '../../../../src/engine/scaling';
+import { buildNpcTeam, familyStageCount, npcAiTierOf } from '../../../../src/engine/trainers';
 import { TILE_FLAGS } from '../../../../src/engine/world/format';
 import { floodFill } from '../../../../src/engine/world/validate';
 import { allAreas } from '../../world/allAreas';
@@ -167,7 +168,7 @@ describe('Canopy trainers: AI tier and kit by completed regions', () => {
       let kit = -1;
       for (let k = 0; k <= 7; k++) {
         const team = build(t, ctx(k));
-        expect(team.aiTier, `${t.id} k=${k}`).toBe(aiTierFor(t.role, k, 'normal'));
+        expect(team.aiTier, `${t.id} k=${k}`).toBe(npcAiTierOf(t, { k, difficulty: 'normal' }));
         expect(team.kitTier, `${t.id} k=${k}`).toBe(kitTierFor(t.role, k, 'normal'));
         expect(team.aiTier).toBeGreaterThanOrEqual(ai);
         expect(team.kitTier).toBeGreaterThanOrEqual(kit);

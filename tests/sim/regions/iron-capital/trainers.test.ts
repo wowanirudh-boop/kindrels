@@ -3,6 +3,7 @@
  * and kit by completed-region count, a master for every hall area, placements on walkable and
  * non-blocking tiles, faction battles, and the championship's roster inputs.
  */
+
 import { describe, expect, it } from 'vitest';
 import { IRON_CAPITAL_CATALOG } from '../../../../content/regions/iron-capital/habitats/catalog';
 import {
@@ -41,8 +42,8 @@ import type { TrainerDef } from '../../../../src/contracts/trainer';
 import { createChampionship, generateEntrants, validateRoster } from '../../../../src/engine/competition';
 import { prizeFor } from '../../../../src/engine/economy';
 import { doctrineCtx, expectedHallCount, validateRegionHalls } from '../../../../src/engine/halls';
-import { aiTierFor, KIT_UNLOCK, kitTierFor, npcStage } from '../../../../src/engine/scaling';
-import { buildNpcTeam } from '../../../../src/engine/trainers';
+import { KIT_UNLOCK, kitTierFor, npcStage } from '../../../../src/engine/scaling';
+import { buildNpcTeam, npcAiTierOf } from '../../../../src/engine/trainers';
 import type { CompiledArea } from '../../../../src/engine/world/format';
 import { checkReachability } from '../../../../src/engine/world/validate';
 import { compiledAreas, DB, REGION } from './fixtures';
@@ -193,7 +194,7 @@ describe('Iron Capital trainers: AI tier and kit by completed regions', () => {
     it(`builds every team with the role tables at k = ${k}`, () => {
       for (const t of IRON_CAPITAL_TRAINERS) {
         const team = buildNpcTeam(t, { k, difficulty: 'normal', saveSeed: 3 }, { db: DB });
-        expect(team.aiTier, t.id).toBe(aiTierFor(t.role, k, 'normal'));
+        expect(team.aiTier, t.id).toBe(npcAiTierOf(t, { k, difficulty: 'normal' }));
         expect(team.kitTier, t.id).toBe(kitTierFor(t.role, k, 'normal'));
         expect(team.classId !== undefined, t.id).toBe(team.kitTier >= KIT_UNLOCK.classPerks && !!t.classId);
         expect(team.callIds.length > 0, t.id).toBe(team.kitTier >= KIT_UNLOCK.basicCalls);

@@ -246,7 +246,11 @@ export function describeEvent(e: BattleEvent, ctx: DescribeContext): string[] {
       ];
     case 'capture': {
       const n = target ? ctx.nameOf(target.uid) : '';
-      return [e.caught ? bt('ev.captureYes', { name: n }) : bt('ev.captureNo', { name: n })];
+      if (e.caught) return [bt('ev.captureYes', { name: n })];
+      // The odds of the throw (parts per million), as a hint after a miss (track curve1).
+      const odds = typeof e.odds === 'number' ? e.odds : null;
+      if (odds === null || odds <= 0) return [bt('ev.captureNo', { name: n })];
+      return [bt('ev.captureNoOdds', { name: n, pct: String(Math.max(1, Math.round(odds / 10_000))) })];
     }
     case 'run':
       return [e.escaped ? bt('ev.runYes') : bt('ev.runNo')];

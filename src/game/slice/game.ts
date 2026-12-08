@@ -35,6 +35,7 @@ import type {
   RegionId,
   RivalId,
   TrainerId,
+  TypeId,
 } from '../../contracts/ids';
 import type { Inventory, ItemDef } from '../../contracts/item';
 import type { Kindrel } from '../../contracts/kindrel';
@@ -167,6 +168,12 @@ export interface SliceGameOptions {
   /** Wall-clock milliseconds for capture records (the game layer's clock). */
   now?: () => number;
   db?: ContentDb;
+}
+
+/** A hall trainer's team keeps the hall's type when the first leg cuts it (track curve1). */
+function keepTypeOf(id: TrainerId): { keepType?: TypeId } {
+  const identity = hallOfTrainer(id)?.identity;
+  return identity !== undefined ? { keepType: identity } : {};
 }
 
 export class SliceGame {
@@ -419,7 +426,7 @@ export class SliceGame {
     const team = buildNpcTeam(
       def,
       { k: this.k(), difficulty: SLICE_DIFFICULTY, saveSeed: this.save.seed, ...(band ? { band } : {}) },
-      { db: this.db },
+      { db: this.db, ...keepTypeOf(id) },
     );
     const side: SideSetup = {
       trainerId: id,
@@ -584,6 +591,24 @@ export class SliceGame {
         out.settlement = s;
         if (s.delta > 0) lines.push(`You received ${s.delta} marks.`);
       }
+    } else if (request.kind === 'wild' && out.end === 'won') {
+      // A won wild battle pays a little (integrator ruling curve1, provisional), so a player
+      // out of orbs and marks can earn the next orb.
+      this.lastSettlement = null;
+      const region = this.world.get().activeRegion;
+      this.settled.settle({
+        trainerId: 'wild' as TrainerId,
+        role: 'route',
+        won: true,
+        prizeKey: '',
+        regionId: region ?? 'world',
+        kind: 'wild',
+      });
+      const s = this.lastSettlement as Settlement | null;
+      if (s && s.delta > 0) {
+        out.settlement = s;
+        lines.push(`You found ${s.delta} marks.`);
+      }
     }
     if (out.end === 'lost') {
       this.healAll();
@@ -594,6 +619,14 @@ export class SliceGame {
           ? `You dropped ${lostMarks} marks while getting away, and hurry back to the mending house.`
           : 'You hurry back to the mending house.',
       );
+    } else if (out.end === 'won' && trainerId !== undefined) {
+      // A hall's steward patches the team up after each junior trainer (track curve1: the hall's
+      // trainers were fought back to back with no way to heal, which walled first-time players).
+      const hall = hallOfTrainer(trainerId);
+      if (hall && hall.hallMasterId !== trainerId) {
+        this.healAll();
+        lines.push('The hall steward patches up your team.');
+      }
     }
     return out;
   }

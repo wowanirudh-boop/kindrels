@@ -6,6 +6,7 @@
  * them, the High Council and the champion at the top. Then it generates the 63 championship
  * entrants from the region's data and starts the championship.
  */
+
 import { describe, expect, it } from 'vitest';
 import {
   TIDEWATER_CHAMPION,
@@ -26,7 +27,7 @@ import {
   validateRoster,
 } from '../../../../src/engine/competition';
 import { createRng } from '../../../../src/engine/rng';
-import { buildNpcTeam } from '../../../../src/engine/trainers';
+import { buildNpcTeam, npcLevelAt } from '../../../../src/engine/trainers';
 import { CATALOG_FORMS, CATALOGS, CONTENT, familiesOf, familyForms, TIDEWATER_HABITATS } from './fixture';
 
 const DEFS = TIDEWATER_TRAINER_DEFS;
@@ -57,8 +58,12 @@ for (const k of [0, 7]) {
             expect(l, t.id).toBeLessThanOrEqual(band.hi);
           }
           const top = Math.max(...ls);
-          expect(top, t.id).toBeGreaterThanOrEqual(levelAt(band, t.relLevel[0]));
-          expect(top, t.id).toBeLessThanOrEqual(levelAt(band, t.relLevel[1]));
+          expect(top, t.id).toBeGreaterThanOrEqual(
+            npcLevelAt(band, t.relLevel[0], t, { k, difficulty: 'normal' }),
+          );
+          expect(top, t.id).toBeLessThanOrEqual(
+            npcLevelAt(band, t.relLevel[1], t, { k, difficulty: 'normal' }),
+          );
         }
     });
 

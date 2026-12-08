@@ -6,6 +6,7 @@
  * story position, AI tier and kit by completed-region count, and that every fielded form is
  * a catalog form of the region.
  */
+
 import { describe, expect, it } from 'vitest';
 import { CONTENT } from '../../../../content/index';
 import { FIRST_WILDS_HABITATS } from '../../../../content/regions/first-wilds/habitats/first-wilds';
@@ -25,8 +26,8 @@ import type { NpcTeam } from '../../../../src/contracts/npcTeam';
 import type { ScalingCtx, TrainerDef } from '../../../../src/contracts/trainer';
 import { COUNCIL_BAND_POS, REGIONAL_CHAMPION_BAND_POS } from '../../../../src/engine/competition';
 import { doctrineCtx } from '../../../../src/engine/halls';
-import { aiTierFor, kitTierFor, npcStage } from '../../../../src/engine/scaling';
-import { buildNpcTeam } from '../../../../src/engine/trainers';
+import { kitTierFor, npcStage } from '../../../../src/engine/scaling';
+import { buildNpcTeam, npcAiTierOf, npcLevelAt, npcTeamSize } from '../../../../src/engine/trainers';
 import { CATALOG, compileAreas, form, stageCount } from './region';
 
 const SEEDS = [1, 77];
@@ -61,8 +62,8 @@ for (const k of [0, 7])
       for (const seed of SEEDS)
         for (const t of FIRST_WILDS_TRAINERS) {
           const team = build(t, k, seed);
-          expect(team.kindrels).toHaveLength(t.team.members.length);
-          expect(team.aiTier, t.id).toBe(aiTierFor(t.role, k, 'normal'));
+          expect(team.kindrels).toHaveLength(npcTeamSize(t, { k, difficulty: 'normal' }));
+          expect(team.aiTier, t.id).toBe(npcAiTierOf(t, { k, difficulty: 'normal' }));
           expect(team.kitTier, t.id).toBe(kitTierFor(t.role, k, 'normal'));
           const bias = t.factionId === DOMINION ? DOMINION_DOCTRINE.stageBias : 0;
           for (const [i, x] of team.kindrels.entries()) {
@@ -75,8 +76,10 @@ for (const k of [0, 7])
           }
           // The ace is the first member, at the trainer's band position.
           const [p0, p1] = t.relLevel;
-          expect(ace(team), t.id).toBeGreaterThanOrEqual(levelAt(band, p0));
-          expect(ace(team), t.id).toBeLessThanOrEqual(levelAt(band, p1));
+          expect(ace(team), t.id).toBeGreaterThanOrEqual(
+            npcLevelAt(band, p0, t, { k, difficulty: 'normal' }),
+          );
+          expect(ace(team), t.id).toBeLessThanOrEqual(npcLevelAt(band, p1, t, { k, difficulty: 'normal' }));
         }
     });
 
