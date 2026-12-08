@@ -46,7 +46,9 @@ export type StarwellFieldArea = keyof typeof STARWELL_AREA_PROGRESS;
 
 /** The six halls in story order: interior area, story position and the master's band position. */
 export const STARWELL_HALL_ORDER = [
-  { hall: 'canyonmouth', area: 'canyonmouth-hall', story: 150, band: [240, 260] },
+  // PERFBAL: 240–260 → 200–220, in line with the other regions' first halls. With Starwell's own
+  // starters the naive player won it within 2 tries in 62% of runs (target 87–100%); now 92%.
+  { hall: 'canyonmouth', area: 'canyonmouth-hall', story: 150, band: [200, 220] },
   { hall: 'grassreach', area: 'grassreach-hall', story: 280, band: [330, 350] },
   { hall: 'nightwatch', area: 'nightwatch-hall', story: 420, band: [420, 440] },
   { hall: 'fogwharf', area: 'fogwharf-hall', story: 560, band: [510, 530] },
