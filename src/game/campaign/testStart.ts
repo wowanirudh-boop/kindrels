@@ -56,6 +56,7 @@ import { AreaCache } from '../world/sim/areaCache';
 import { campaignWorldInputs } from './play';
 import { hallOfTrainer, regionPack } from './regions';
 import { campaignSightTriggers, sightLine } from './trainers';
+import { veteranize } from './veteranStart';
 
 /** The party size of a test start. */
 export const TEST_PARTY_SIZE = 3;
@@ -67,6 +68,12 @@ export interface CampaignTestOptions {
   /** Completed regions; clamped by `testK`. Omitted: the smallest k the region allows. */
   k?: number;
   seed: number;
+  /**
+   * A veteran save (test builds only, `&veteran=1`): the completed regions played as a player
+   * would have (story, trainers, halls, mending houses), a full grown party, storage, marks
+   * and a bag. See `./veteranStart`.
+   */
+  veteran?: boolean;
 }
 
 /** A place to stand. */
@@ -160,18 +167,22 @@ export function campaignTestGame(
   if (!pack) throw new Error(`no region pack for "${o.region}"`);
   const g = SliceGame.create(system, o.seed, opts);
 
+  const done = completedFor(o.region, o.k);
+  if (o.veteran) veteranize(g, o.region, done, o.seed, lookup);
+
   const flags = g.flags.get() as Record<string, boolean | number>;
   flags[CHAPTER_0_DONE] = true;
   flags[STARTER_FLAG] = true;
   g.markChapterSeen(0);
 
   let w: WorldState = g.world.get();
-  const done = completedFor(o.region, o.k);
   const regions: Partial<Record<RegionId, RegionState>> = { ...w.regions };
-  done.forEach((r, i) => {
-    regions[r] = { status: 'complete', completedAtEntry: i, band: { ...bandFor(i) }, visitedAreas: [] };
-    flags[championshipFlag(r)] = true;
-  });
+  // A veteran save's regions were completed by play; the plain start marks them complete.
+  if (!o.veteran)
+    done.forEach((r, i) => {
+      regions[r] = { status: 'complete', completedAtEntry: i, band: { ...bandFor(i) }, visitedAreas: [] };
+      flags[championshipFlag(r)] = true;
+    });
   w = startExpedition({ ...w, regions, activeRegion: null }, o.region);
   if (o.region === 'tidewater') flags[TIDEWATER_BOOKED_FLAG] = true;
   g.flags.set(flags as never);
@@ -184,7 +195,7 @@ export function campaignTestGame(
     respawn: hub,
   });
 
-  g.setParty(testParty(g, o.region, done.length, o.seed));
+  if (!o.veteran) g.setParty(testParty(g, o.region, done.length, o.seed));
   return g;
 }
 
