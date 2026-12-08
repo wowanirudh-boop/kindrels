@@ -113,6 +113,11 @@ export interface BuildingSpot {
    */
   w?: number;
   h?: number;
+  /**
+   * The walls in the town's own style (track TOWNLIFE-CORE): `stilt`, `adobe` or `brick`. The
+   * roof and the striped awning keep the service's colour, so the building stays recognisable.
+   */
+  walls?: 'stilt' | 'adobe' | 'brick';
   /** Where the building's sign stands (default: the tile right of the door's front step). */
   sign?: { x: number; y: number };
 }
@@ -169,7 +174,13 @@ export function withServices(town: AreaSource, spots: ServiceSpots): AreaSource 
     for (const g of town.gates ?? [])
       if (inside(g.x, g.y)) throw new Error(`${where}: covers gate "${g.id}"`);
 
-    const wall = charFor(legend, OUTSIDE[kind].wall);
+    const base = OUTSIDE[kind].wall;
+    const wall = charFor(
+      legend,
+      spot.walls
+        ? { ...base, tile: `${kind === 'care' ? 'mending-house' : 'store-house'}-${spot.walls}` }
+        : base,
+    );
     const roof = charFor(legend, OUTSIDE[kind].roof);
     const door = { x: x + Math.floor((bw - 1) / 2), y: y + bh - 1 };
     for (let py = y; py < y + bh; py++)

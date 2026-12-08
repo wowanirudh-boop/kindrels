@@ -6,11 +6,18 @@
 import { describe, expect, it } from 'vitest';
 import {
   cloneCount,
+  GATE_SIMILARITY_MAX,
+  hallsAtTop,
+  hallZone,
   interiorClones,
   LAYOUT_SIMILARITY_MAX,
+  overusedTemplates,
+  roadBand,
   routeLegs,
   routesWithoutBeat,
+  similarGateVillages,
   similarTowns,
+  TEMPLATE_SHARE_MAX,
   towns,
   townsWithoutQuestGiver,
 } from './analysis';
@@ -23,6 +30,32 @@ describe('town-life report (passes; prints offenders)', () => {
     const pairs = similarTowns();
     log(
       `town pairs above ${LAYOUT_SIMILARITY_MAX} of ${towns().length} towns`,
+      pairs.map((p) => `${p.a} ~ ${p.b}: ${p.score.toFixed(2)}`),
+    );
+    expect(Array.isArray(pairs)).toBe(true);
+  });
+
+  it('town templates (hall position and road band) shared by too many towns', () => {
+    const groups = overusedTemplates();
+    log(
+      `towns in a template shared by more than ${TEMPLATE_SHARE_MAX}: ${groups.reduce((n, g) => n + g.towns.length, 0)}; templates`,
+      groups.map((g) => `${g.template} × ${g.towns.length}: ${g.towns.join(', ')}`),
+    );
+    const withHall = towns().filter((t) => hallZone(t) !== 'none').length;
+    log(`towns with the hall in the top third, of ${withHall} with a hall`, hallsAtTop());
+    log(
+      'towns with a full-length road band through the middle',
+      towns()
+        .filter((t) => roadBand(t) !== 'none')
+        .map((t) => `${t.meta.id} (${roadBand(t)})`),
+    );
+    expect(Array.isArray(groups)).toBe(true);
+  });
+
+  it('gate villages more alike than the gate threshold', () => {
+    const pairs = similarGateVillages();
+    log(
+      `gate-village pairs above ${GATE_SIMILARITY_MAX}`,
       pairs.map((p) => `${p.a} ~ ${p.b}: ${p.score.toFixed(2)}`),
     );
     expect(Array.isArray(pairs)).toBe(true);

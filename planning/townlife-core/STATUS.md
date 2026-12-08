@@ -10,7 +10,7 @@ Branch `claude/townlife-core`, from `main` at 9e8795e. Owner direction v0.69 (de
   - `report.test.ts`: prints every offender and passes. `npm run townlife-report` shows the output.
   - `enforce.test.ts`: with enforcement off, each check must be no worse than its baseline count (a ceiling, so the problem cannot grow); with enforcement on, no offender is allowed.
   - `config.ts`: the switch `TOWNLIFE_ENFORCE` and the `BASELINE` counts.
-- Baseline: `BASELINE.md` (65 similar town pairs, 35 routes without a beat, 39 towns without a quest giver, 100 towns sharing a service room).
+- Baseline: `BASELINE.md` (65 similar town pairs, 37 towns in overused plan templates, 36 of 37 halls at the top, 21 similar gate-village pairs, 35 routes without a beat, 39 towns without a quest giver, 100 towns sharing a service room).
 - Shared support for the region tracks (how to use it: `HOWTO.md`):
   - `questChain` (`content/_lib/quests.ts`): multi-step quests with `talk`, `find`, `deliver`, `show` (show a Kindrel), `escort` and `flag` steps; a `story` line and the `giver` for the quest log.
   - `routeBeat` and `roadblock`: route set-pieces and story roadblocks, loaded from `*_BEATS` exports by `src/game/campaign/regions.ts` (`RegionPack.beats`; `allRegionTriggers` includes them).
@@ -20,6 +20,19 @@ Branch `claude/townlife-core`, from `main` at 9e8795e. Owner direction v0.69 (de
   - Varied service rooms (`content/_lib/interiors.ts`): 5 mending-house and 4 store plans, own plans with furnishing characters, tile, prop and sign dressing; counter rules checked when the area is built. The classic rooms are unchanged.
   - `sideQuest` definitions now carry their `giver` too.
 - Quest log: Menu → Quests (`src/game/slice/questLog.ts`, `menu.ts`): active quests with giver, story, steps done and the current step; finished quests. E2E: `tests/e2e/screens/quest-log.spec.ts` on desktop, phone portrait and phone landscape.
+
+## API for the region tracks (details and examples: `HOWTO.md`)
+
+All in `content/_lib` (exported from its index) unless noted; all additive, today's content unchanged.
+
+| Integrator item | API |
+|---|---|
+| (1) Interiors | `mendingHouseArea` / `storeArea` take `style: { plan, floor, wall, mat, props, signs, notice }`. `plan` is a ready plan (`CARE_PLANS`: classic, long-hall, wide-hall, garden, hearth; `STORE_PLANS`: classic, aisles, market, corner) or the town's own `InteriorPlan { ground, keeper, folk, coach?, notice, legend? }` of any size. Extra visitor spots get `visitor-3`… (`serviceFolkIds`). Counter rules checked on build (`checkInteriorPlan`). Default: today's rooms. |
+| (1) Exteriors | `withServices(town, { care: { x, y, w?, h?, walls?, sign? }, store: {…} })`: any footprint ≥ 3 × 2; `walls: 'stilt' \| 'adobe' \| 'brick'` gives the town's wall style while the roof and awning keep the service colour (`src/game/world/render/paint/masses.ts`). House roof keys: `roof-slate`, `roof-turf`, `roof-tile`, `roof-thatch`, `roof-copper`. |
+| (2) Quests | `questChain(region, spec)` with steps `talk`, `find`, `deliver` (bring item), `battle` (defeat a trainer), `show` (`match: { form?, family?, type?, caughtIn? }`, game command `townlife.showKindrel`), `catch` (wild battle; `winCounts` for "tire it out"), `reach` (an area or a tile rectangle), `escort`, `flag` (story flag). Exports: `*_QUESTS` (`chain.quest`), interact triggers (`chain.triggers`), `*_BEATS` (`chain.beats`), area objects (`chain.pickupsIn(area)`). Quest log: Menu → Quests. `keepsakes(region, […])` for quest key items in the region's own folder. |
+| (3) House doors | No shared change needed: a region adds a warp on its town map and a `world/<town>-<room>.area.ts` interior (kind `interior`) whose warp links back; both files are the region's (Iron Capital's branch already does this). |
+| (4) Routes | `routeBeat(region, { id, area, rect?, when?, once?, actor?, lines, sets?, then?, battle? })` (enterTile with `rect`, else enterArea; one-shot; `battle` replays the beat until won), `roadblock(region, { id, area, rect, until, speaker, lines, back })`. Export them in a `*_BEATS` array in `world/scripts.ts`. NPC objects may carry `when` (present only while it holds): roadblock people who step aside, people who arrive. |
+| (5) Layout checks | `tests/sim/townlife`: tile-layout similarity (> 0.55), plan templates (hall zone + road band, ≤ 3 towns each), halls in the top third (≤ half), gate villages (> 0.40), route beats, quest givers, service-room clones. Counts: `BASELINE.md`. |
 
 ## How the integrator turns enforcement on
 

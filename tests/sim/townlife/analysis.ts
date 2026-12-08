@@ -377,3 +377,95 @@ export function interiorClones(): CloneGroup[] {
 /** How many towns share a room with another town. */
 export const cloneCount = (groups: readonly CloneGroup[]): number =>
   groups.reduce((n, g) => n + g.towns.length, 0);
+
+// ---- 1b. Town templates ---------------------------------------------------------------------
+
+/** Where a thing sits in a 3 × 3 grid over the map: `top-centre`, `middle-left`… */
+export function zoneOf(a: CompiledArea, x: number, y: number): string {
+  const col = ['left', 'centre', 'right'][Math.min(2, Math.floor((x * 3) / a.width))];
+  const row = ['top', 'middle', 'bottom'][Math.min(2, Math.floor((y * 3) / a.height))];
+  return `${row}-${col}`;
+}
+
+/** The zone of the town's hall door (a warp into a `hall` area), or `none`. */
+export function hallZone(a: CompiledArea): string {
+  const all = allAreas();
+  const door = a.warps.find((w) => all.get(w.to.areaId as AreaId)?.meta.kind === 'hall');
+  return door ? zoneOf(a, door.x, door.y) : 'none';
+}
+
+/** Share of a line's tiles that must be open ground for it to count as a road band. */
+export const BAND_SHARE = 0.9;
+
+/**
+ * Full-length road bands through the middle half of the map: `h` (a row of open ground across
+ * at least 90% of the width), `v` (a column down the height), `hv` (both) or `none`.
+ */
+export function roadBand(a: CompiledArea): 'h' | 'v' | 'hv' | 'none' {
+  const open = (x: number, y: number) => layoutClass(a, y * a.width + x) === '.';
+  let h = false;
+  for (let y = Math.floor(a.height / 4); y < Math.ceil((a.height * 3) / 4) && !h; y++) {
+    let n = 0;
+    for (let x = 0; x < a.width; x++) if (open(x, y)) n++;
+    h = n >= a.width * BAND_SHARE;
+  }
+  let v = false;
+  for (let x = Math.floor(a.width / 4); x < Math.ceil((a.width * 3) / 4) && !v; x++) {
+    let n = 0;
+    for (let y = 0; y < a.height; y++) if (open(x, y)) n++;
+    v = n >= a.height * BAND_SHARE;
+  }
+  return h && v ? 'hv' : h ? 'h' : v ? 'v' : 'none';
+}
+
+/** A town's plan in two features: where its hall stands and its road band. */
+export const townTemplate = (a: CompiledArea): string => `hall ${hallZone(a)} · road ${roadBand(a)}`;
+
+/** At most this many towns may share one template. */
+export const TEMPLATE_SHARE_MAX = 3;
+
+export interface TemplateGroup {
+  template: string;
+  towns: readonly string[];
+}
+
+/** Every template with its towns, most used first. */
+export function townTemplates(list: readonly CompiledArea[] = towns()): TemplateGroup[] {
+  const by = new Map<string, string[]>();
+  for (const t of list) {
+    const k = townTemplate(t);
+    by.set(k, [...(by.get(k) ?? []), t.meta.id as string]);
+  }
+  return [...by]
+    .map(([template, ts]) => ({ template, towns: ts.sort() }))
+    .sort((x, y) => y.towns.length - x.towns.length);
+}
+
+/** Towns in a template shared by more than `TEMPLATE_SHARE_MAX` towns. */
+export function overusedTemplates(list?: readonly CompiledArea[]): TemplateGroup[] {
+  return townTemplates(list).filter((g) => g.towns.length > TEMPLATE_SHARE_MAX);
+}
+
+/** The regions' gate villages (each region's `hubArea`). */
+export function gateVillages(): CompiledArea[] {
+  const ids = new Set([...regionPacks().values()].map((p) => p.def.hubArea as string));
+  return towns().filter((t) => ids.has(t.meta.id as string));
+}
+
+/**
+ * Gate villages are held to a stricter bar (the regions' first impression; the audit of
+ * 2026-12-09 found the eight built on one template).
+ */
+export const GATE_SIMILARITY_MAX = 0.4;
+
+export function similarGateVillages(): SimilarPair[] {
+  return townPairs(gateVillages()).filter((p) => p.score > GATE_SIMILARITY_MAX);
+}
+
+/** Towns with a hall whose hall door sits in the top third of the map. */
+export function hallsAtTop(list: readonly CompiledArea[] = towns()): string[] {
+  return list
+    .filter((t) => hallZone(t).startsWith('top-'))
+    .map((t) => t.meta.id as string)
+    .sort();
+}

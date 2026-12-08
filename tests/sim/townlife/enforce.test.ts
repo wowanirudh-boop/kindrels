@@ -7,9 +7,14 @@
 import { describe, expect, it } from 'vitest';
 import {
   cloneCount,
+  hallsAtTop,
+  hallZone,
   interiorClones,
+  overusedTemplates,
   routesWithoutBeat,
+  similarGateVillages,
   similarTowns,
+  towns,
   townsWithoutQuestGiver,
 } from './analysis';
 import { BASELINE, TOWNLIFE_ENFORCE } from './config';
@@ -21,6 +26,26 @@ describe(`town-life checks (${mode})`, () => {
   it('no two towns share a layout', () => {
     const pairs = similarTowns().map((p) => `${p.a} ~ ${p.b} (${p.score.toFixed(2)})`);
     expect(pairs.length, pairs.join('; ')).toBeLessThanOrEqual(limit(BASELINE.similarTownPairs));
+  });
+
+  it('no town plan (hall position and road band) is used by more than three towns', () => {
+    const groups = overusedTemplates();
+    const n = groups.reduce((k, g) => k + g.towns.length, 0);
+    const text = groups.map((g) => `${g.template}: ${g.towns.join(', ')}`).join('; ');
+    expect(n, text).toBeLessThanOrEqual(limit(BASELINE.townsInOverusedTemplates));
+  });
+
+  it('no two gate villages share a layout', () => {
+    const pairs = similarGateVillages().map((p) => `${p.a} ~ ${p.b} (${p.score.toFixed(2)})`);
+    expect(pairs.length, pairs.join('; ')).toBeLessThanOrEqual(limit(BASELINE.similarGateVillagePairs));
+  });
+
+  it('halls do not all stand at the top of their town (at most half of them)', () => {
+    const top = hallsAtTop();
+    const max = TOWNLIFE_ENFORCE ? 0 : BASELINE.hallsAtTopOverHalf;
+    const withHall = towns().filter((t) => hallZone(t) !== 'none').length;
+    const over = Math.max(0, top.length - Math.floor(withHall / 2));
+    expect(over, top.join(', ')).toBeLessThanOrEqual(max);
   });
 
   it('every route between two towns has a story trigger or scripted beat', () => {

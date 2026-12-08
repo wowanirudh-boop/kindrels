@@ -433,3 +433,55 @@ describe('battle and catch steps', () => {
     expect(await h.talk('ropehang', 'farmer')).toEqual(['Farmer: Thanks.', 'Farmer: Bye.']);
   });
 });
+
+describe('reach steps, caught-here and battle beats', () => {
+  it('a reach step closes on arrival, only while open', async () => {
+    const c = questChain('fjord', {
+      id: 'lamp',
+      title: 'Lamp',
+      giver: { area: 'pinecrest', npc: 'keeper', speaker: 'Keeper' },
+      ask: [['Go see the lamp.']],
+      reminder: [['Well?']],
+      steps: [
+        {
+          kind: 'reach',
+          area: 'kelp-sound',
+          rect: [3, 3, 2, 2],
+          lines: [['', ['The lamp is lit.']]],
+          label: 'Reach the lamp.',
+        },
+      ],
+      returnLabel: 'Back.',
+      thanks: [['Good.']],
+      after: [['Bye.']],
+    });
+    const h = harness([...c.triggers, ...c.beats], [c.quest]);
+    expect(await h.walk('kelp-sound', 3, 3)).toEqual([]);
+    await h.talk('pinecrest', 'keeper');
+    expect(await h.walk('kelp-sound', 4, 4)).toEqual([': The lamp is lit.']);
+    expect(await h.walk('kelp-sound', 4, 4)).toEqual([]);
+    expect(await h.talk('pinecrest', 'keeper')).toEqual(['Keeper: Good.', 'Keeper: Bye.']);
+  });
+
+  it('a battle beat comes back after a loss and ends with a win', async () => {
+    const b = routeBeat('tidewater', {
+      id: 'rival',
+      area: 'leeward-dunes',
+      lines: [['Rival', ['Again!']]],
+      battle: { trainer: 'rival-1', lost: [['Rival', ['Ha.']]] },
+      sets: ['tidewater-rival-dunes'],
+    });
+    const h = harness([b], [], [], { battle: ['lost', 'won'] });
+    expect(await h.enter('leeward-dunes')).toEqual(['Rival: Again!', 'battle rival-1', 'Rival: Ha.']);
+    expect(await h.enter('leeward-dunes')).toEqual(['Rival: Again!', 'battle rival-1']);
+    expect(h.flags['tidewater-rival-dunes' as FlagId]).toBe(true);
+    expect(await h.enter('leeward-dunes')).toEqual([]);
+  });
+
+  it('shows a Kindrel caught in a region', () => {
+    const db = { get: () => ({ familyId: 'f', types: ['water'] }) } as never;
+    const party = [{ formId: 'x', capture: { regionId: 'fjord' } }];
+    expect(partyShows(party, db, { caughtIn: 'fjord' })).toBe(true);
+    expect(partyShows(party, db, { caughtIn: 'canopy', type: 'water' })).toBe(false);
+  });
+});

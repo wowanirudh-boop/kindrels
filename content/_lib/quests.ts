@@ -14,7 +14,8 @@
  * - `escort`: walk someone to a place: they come along when the player reaches it;
  * - `flag`: wait for a story flag (a won hall, a cleared roadblock, a beaten trainer);
  * - `battle`: beat a trainer someone points to (talking to them starts it);
- * - `catch`: catch a wild Kindrel someone points to (or, with `winCounts`, tire it out).
+ * - `catch`: catch a wild Kindrel someone points to (or, with `winCounts`, tire it out);
+ * - `reach`: get to a place (an area, or a tile rectangle in it).
  *
  *   // world/scripts.ts
  *   export const NETS = questChain('tidewater', {
@@ -64,6 +65,8 @@ export interface KindrelMatch {
   form?: string;
   family?: string;
   type?: string;
+  /** Caught in this region (a region id). */
+  caughtIn?: string;
 }
 
 /** A person to talk to in a step. `otherwise` is what they say when no step of theirs is open. */
@@ -110,6 +113,15 @@ export type QuestStep =
       label: string;
     }
   | { kind: 'flag'; flag: FlagExpr; label: string }
+  | {
+      kind: 'reach';
+      /** The place: the whole area, or a tile rectangle in it. */
+      area: string;
+      rect?: Rect;
+      /** Said on arrival: [speaker, box]; a speaker of '' is the narrator. */
+      lines?: readonly (readonly [string, Box])[];
+      label: string;
+    }
   | (Person & {
       kind: 'battle';
       /** The trainer to beat (a script-only trainer is fine). */
@@ -357,6 +369,20 @@ export function questChain(region: RegionId, q: QuestChainSpec): QuestChain {
         ]);
         break;
       }
+      case 'reach': {
+        const lines = (s.lines ?? []).map(
+          ([sp, box]): EventCmd => (sp ? say(sp, box) : { cmd: 'say', lines: [...box] }),
+        );
+        const common = {
+          id: `${base}-reach-${i}`,
+          areaId: s.area,
+          region,
+          when,
+          script: [...lines, { cmd: 'setFlag', flag }],
+        };
+        beats.push(s.rect ? { ...common, on: 'enterTile', rect: s.rect } : { ...common, on: 'enterArea' });
+        break;
+      }
       case 'find':
       case 'flag':
         break;
@@ -452,8 +478,14 @@ export interface RouteBeatSpec {
   lines: readonly (readonly [string, Box])[];
   /** Flags the beat sets once it has played (e.g. to open a quest or clear a roadblock). */
   sets?: readonly string[];
-  /** Extra commands after the lines (a battle, a `give`, a `quest` start…). */
+  /** Extra commands after the lines (a `give`, a `quest` start…). */
   then?: readonly EventCmd[];
+  /**
+   * A battle after the lines (a rival at a route exit, a faction patrol). The beat plays until it
+   * is won: a loss plays `lost` and the beat comes back on the next visit; `sets` and `then` run
+   * after the win.
+   */
+  battle?: { trainer: string; format?: 'singles' | 'doubles'; lost?: readonly (readonly [string, Box])[] };
 }
 
 /** A story beat on a route: a meeting, an event, something to learn (export it in `*_BEATS`). */
@@ -461,19 +493,39 @@ export function routeBeat(region: RegionId, b: RouteBeatSpec): BeatTrigger {
   const lines = b.lines.map(
     ([speaker, box]): EventCmd => (speaker ? say(speaker, box) : { cmd: 'say', lines: [...box] }),
   );
+  const id = `${region}-beat-${b.id}`;
+  const won = `${id}-won`;
+  const after: EventCmd[] = [
+    ...(b.sets ?? []).map((flag): EventCmd => ({ cmd: 'setFlag', flag })),
+    ...(b.then ?? []),
+  ];
+  const fight: EventCmd[] = b.battle
+    ? [
+        {
+          cmd: 'battle',
+          trainer: b.battle.trainer,
+          format: b.battle.format ?? 'singles',
+          win: [{ cmd: 'setFlag', flag: won }, ...after],
+          lose: (b.battle.lost ?? []).map(
+            ([sp, box]): EventCmd => (sp ? say(sp, box) : { cmd: 'say', lines: [...box] }),
+          ),
+        },
+      ]
+    : after;
   const script: EventCmd[] = [
     ...(b.actor ? [{ cmd: STAGE_ENTER, actor: b.actor.id, from: b.actor.from ?? 'left', steps: 3 }] : []),
     ...lines,
     ...(b.actor ? [{ cmd: STAGE_LEAVE, actor: b.actor.id, steps: 3 }] : []),
-    ...(b.sets ?? []).map((flag): EventCmd => ({ cmd: 'setFlag', flag })),
-    ...(b.then ?? []),
+    ...fight,
   ];
+  const guard = b.battle ? (b.when !== undefined ? `(${b.when}) && !${won}` : `!${won}`) : b.when;
   const common = {
-    id: `${region}-beat-${b.id}`,
+    id,
     areaId: b.area,
     region,
-    ...(b.when !== undefined ? { when: b.when } : {}),
-    once: b.once ?? true,
+    ...(guard !== undefined ? { when: guard } : {}),
+    // A battle beat comes back after a loss; its own won flag ends it.
+    once: b.battle ? false : (b.once ?? true),
     script,
   };
   return b.rect ? { ...common, on: 'enterTile', rect: b.rect } : { ...common, on: 'enterArea' };
