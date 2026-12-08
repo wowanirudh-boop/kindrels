@@ -65,7 +65,7 @@ export const FIRST_WILDS_INTRO_BOXES: readonly (readonly string[])[] = [
     'But we have trouble. Iron Fleet ships landed four days ago.',
     'Their crews marched inland, toward the First Nest.',
   ],
-  ['Tired Kindrels? Our healer is the lamp house,', 'just north of the road. Rest there any time.'],
+  ['Tired Kindrels? Our healer stands by the big house,', 'just north of the road. Rest there any time.'],
   [
     'The first hall is in Emberroot, next door to the east.',
     'It trains Fire. Bring Water, Terra or Rock types.',
@@ -97,10 +97,8 @@ const greet = (lines: readonly string[]): EventCmd => ({
 /** The intro's commands (a shorthand `then` below, as the story scripts build an `if`). */
 const then: EventCmd[] = [
   { cmd: 'fade', to: 'out', ms: 300 },
-  {
-    cmd: 'say',
-    lines: ['THE FIRST WILDS', 'The oldest land in the world, where every Kindrel began.'],
-  },
+  { cmd: 'say', lines: ['THE FIRST WILDS'] },
+  { cmd: 'say', lines: ['The oldest land in the world, where every Kindrel began.'] },
   { cmd: 'fade', to: 'in', ms: 600 },
   { cmd: 'face', actor: 'player', dir: 'right' },
   { cmd: 'emote', actor: FIRST_WILDS_GREETER, emote: 'exclaim' },
@@ -148,7 +146,7 @@ export const FIRST_WILDS_TOWNSFOLK: readonly TownTrigger[] = [
   T.folk('wayhearth', FIRST_WILDS_GREETER, GREETER_NAME, {
     flag: NEST_HELD,
     before: [
-      ['Healer’s the lamp house, north of the road. The shop is the counter by the plaza.'],
+      ['The healer stands by the big house north of the road.', 'The shop is the counter east of the plaza.'],
       ['Emberroot is next door, east. Its hall trains Fire.', 'Water, Terra or Rock types do well there.'],
       [
         'Wild Kindrels live on Cinderfall Road, past Emberroot.',
@@ -160,11 +158,11 @@ export const FIRST_WILDS_TOWNSFOLK: readonly TownTrigger[] = [
         'Word came down: the nest is safe again. Thank you.',
         'The hall in Emberroot still waits, if you haven’t been.',
       ],
-      ['Healer’s the lamp house, north of the road. Rest whenever you need.'],
+      ['The healer is by the big house north of the road. Rest whenever you need.'],
     ],
   }),
   T.folk('wayhearth', 'wayhearth-porter', 'Porter', [
-    ['The healer is in the lamp house, just up from the road.', 'Rest there free, as often as you like.'],
+    ['The healer stands by the big house, just up from the road.', 'Rest there free, as often as you like.'],
     ['If your team falls in battle, you wake at the last town', 'where a healer looked after you.'],
   ]),
   T.folk('wayhearth', 'wayhearth-order-runner', 'Order runner', {

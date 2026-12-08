@@ -161,9 +161,10 @@ describe('the First Wilds region intro', () => {
     const r = run(flags);
     await r.enter();
     expect(r.cmds).toContain('fade');
-    const [title, ...rest] = r.said;
+    const [title, flavour, ...rest] = r.said;
     expect(title?.speaker).toBeUndefined();
-    expect(title?.lines[0]).toBe('THE FIRST WILDS');
+    expect(title?.lines).toEqual(['THE FIRST WILDS']);
+    expect(flavour?.speaker).toBeUndefined();
     expect(rest.length).toBeGreaterThanOrEqual(4);
     expect(rest.length).toBeLessThanOrEqual(7);
     expect(new Set(rest.map((b) => b.speaker)).size).toBe(1);
