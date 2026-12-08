@@ -125,10 +125,10 @@ export const FJORD_OBJECTIVES: readonly ObjectiveDef[] = [
 
 /** English text for the objective keys, for the strings table (ui-ux owns the table). */
 export const FJORD_OBJECTIVE_TEXT: Readonly<Record<string, string>> = {
-  'objective.fjord.arrive': 'Find your feet in Harrowhaven.',
+  'objective.fjord.arrive': 'Walk east to Harrowhaven. Harbourmaster Kett will meet you.',
   'objective.fjord.beacon-dark': 'Ask Keeper Morrow why Beaconholm’s lighthouse went dark.',
-  'objective.fjord.mine': 'Look in the old copper mine under the moor.',
-  'objective.fjord.caves': 'Follow the beacon Kindrels into the sea caves.',
+  'objective.fjord.mine': 'Look in the old copper mine. Its door is on Heather Moor.',
+  'objective.fjord.caves': 'Find the beacon Kindrels in the sea caves under Beaconholm.',
   'objective.fjord.church': 'Find the Front’s boat at the drowned church on Kelp Sound.',
   'objective.fjord.beacon': 'Climb to the lamp room at Beaconholm lighthouse.',
   'objective.fjord.championship': 'Enter the championship at Northsound.',

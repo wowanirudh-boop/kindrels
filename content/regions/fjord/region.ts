@@ -6,8 +6,8 @@
  * - cold: the glacier field (the ice field above Pinecrest);
  * - plains: Heather Moor (heath and moor), with the old copper mine under it;
  * - arid: the Basalt Flats (a black-sand lava desert in the rain shadow);
- * - coast: Harrowhaven, Harrow Strand, Kelp Sound, the Cliff Walk, Beaconholm, Northsound and
- *   the sea caves (fjords, cliffs and kelp forest);
+ * - coast: Gullwick (the gate village), Harrowhaven, Harrow Strand, Kelp Sound, the Cliff
+ *   Walk, Beaconholm, Northsound and the sea caves (fjords, cliffs and kelp forest);
  * - forest: Pinecrest and the Pine Isles.
  *
  * Plain data, not a registry pack: a pack would need the travel items' definitions, which
@@ -22,7 +22,13 @@ import type { RegionDef } from '../../../src/contracts/world';
 const area = (id: string) => id as AreaId;
 const item = (id: string) => id as ItemId;
 
-/** Every outdoor and underground area, in walking order from the region gate. */
+/**
+ * The gate village where the hub's arch comes out (track ENTRY-fjord). It holds no trainers and
+ * no wild grass, so it is not one of the trainer places (`trainers/places.ts`).
+ */
+export const FJORD_GATE_AREAS = ['gullwick'] as const;
+
+/** Every outdoor and underground area with trainers, in walking order from the gate village. */
 export const FJORD_OUTDOOR_AREAS = [
   'harrowhaven',
   'harrow-strand',
@@ -51,7 +57,11 @@ export const FJORD_HALL_BUILDINGS = [
   { hall: 'northsound-hall', town: 'northsound', theme: 'doubles' },
 ] as const;
 
-export const FJORD_AREAS = [...FJORD_OUTDOOR_AREAS, ...FJORD_HALL_BUILDINGS.map((h) => h.hall)] as const;
+export const FJORD_AREAS = [
+  ...FJORD_GATE_AREAS,
+  ...FJORD_OUTDOOR_AREAS,
+  ...FJORD_HALL_BUILDINGS.map((h) => h.hall),
+] as const;
 
 export const FJORD_REGION: RegionDef = {
   id: 'fjord',
@@ -64,6 +74,7 @@ export const FJORD_REGION: RegionDef = {
     plains: [area('heather-moor'), area('copper-mine')],
     arid: [area('basalt-flats')],
     coast: [
+      area('gullwick'),
       area('harrowhaven'),
       area('harrow-strand'),
       area('kelp-sound'),
@@ -74,7 +85,8 @@ export const FJORD_REGION: RegionDef = {
     ],
     forest: [area('pinecrest'), area('pine-isles')],
   },
-  hubArea: area('harrowhaven'),
+  /** The gate village the hub's arch opens on (track ENTRY-fjord): no hall, a healer, a shop. */
+  hubArea: area('gullwick'),
   venueArea: area('northsound'),
   /** The hall definitions (trainers, masters) are later tracks'; this track builds the buildings. */
   hallIds: [] as HallId[],

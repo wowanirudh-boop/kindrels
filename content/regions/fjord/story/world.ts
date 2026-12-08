@@ -9,7 +9,7 @@
  */
 import type { EventCmd, FlagExpr } from '../../../../src/contracts/story';
 import { setFlag, when, withSpeakerNames } from '../../../story/hub/script';
-import { FJORD_STORY_HOOKS } from '../world/scripts';
+import { FJORD_INTRO_TRIGGER, FJORD_STORY_HOOKS } from '../world/scripts';
 import { FJORD_SCENE_HOOKS } from './hooks';
 import { speakerName } from './names';
 import { FJORD_SCENES, STARTER_GATE } from './spine';
@@ -46,7 +46,8 @@ function adjust(script: readonly EventCmd[], o: FjordStoryWorldOptions): EventCm
 }
 
 export function fjordStoryTriggers(o: FjordStoryWorldOptions = {}): FjordStoryWorldTrigger[] {
-  const out: FjordStoryWorldTrigger[] = [];
+  // The region intro at the gate village (track ENTRY-fjord) plays first, once.
+  const out: FjordStoryWorldTrigger[] = [{ ...FJORD_INTRO_TRIGGER, script: [...FJORD_INTRO_TRIGGER.script] }];
   FJORD_SCENES.forEach((s, i) => {
     const hookId = FJORD_SCENE_HOOKS[s.id];
     const hook = FJORD_STORY_HOOKS.find((h) => h.id === hookId);

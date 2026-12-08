@@ -130,6 +130,11 @@ const arrival = scene('fjord-arrival', R, 'true', [
     ],
   ),
   say('harbourmaster-kett', 'Find Keeper Morrow at Beaconholm lighthouse. She’ll tell it straight.'),
+  say(
+    'harbourmaster-kett',
+    'It’s over Heather Moor and up the Cliff Walk.',
+    'Try our hall across the street first. Sigrun will toughen you up.',
+  ),
   rivalSlot('arrival'),
   ...flavourAfterSlot(),
   setFlag(FJ.arrived),
@@ -173,7 +178,11 @@ const darkBeacon = scene('fjord-dark-beacon', R, FJ.arrived, [
     'Pamphlets don’t pay for either.',
   ),
   say('tallow', 'The mine is company land, student. Closed to visitors. Nothing to see but rails.'),
-  say('keeper-morrow', 'Orrin says that a lot lately. I’d go and see the rails.'),
+  say(
+    'keeper-morrow',
+    'Orrin says that a lot lately. I’d go and see the rails.',
+    'The mine door is on Heather Moor, on its north side.',
+  ),
   setFlag(FJ.beaconSeen),
 ]);
 
@@ -217,6 +226,7 @@ const copperMine = scene('fjord-copper-mine', R, FJ.beaconSeen, [
   say(
     'shift-keeper-lusk',
     'Morrow sent word. Her beacon Kindrels were seen in the sea caves under Beaconholm.',
+    'The stair is by the boat sheds. Take a lantern.',
   ),
   setFlag(FJ.mineFound),
 ]);
@@ -276,7 +286,11 @@ const drownedChurch = scene('fjord-drowned-church', R, FJ.clue, [
     ],
   ),
   battle(FJORD_TRAINERS.lieutenant, 'story', [
-    say('lieutenant-sorley', 'Fair. You battle like someone who asked first. She’s on the beacon. Go.'),
+    say(
+      'lieutenant-sorley',
+      'Fair. You battle like someone who asked first.',
+      'She’s on the beacon. Climb to the lamp room at Beaconholm.',
+    ),
   ]),
   setFlag(FJ.lieutenantBeaten),
 ]);
@@ -351,6 +365,11 @@ const resolution = scene('fjord-beacon-resolution', R, FJ.haleBeaten, [
   ),
   say('keeper-morrow', 'Out of the lamp-room window and down a rope. Champions.'),
   say('keeper-morrow', 'I’ll light the lamp tonight. With oil, like the lookout said.'),
+  say(
+    'keeper-morrow',
+    'The isles can cheer again. The championship is at Northsound,',
+    'past Steamholt and the black sands. Go when you’re ready.',
+  ),
   setFlag(FJ.storyDone),
 ]);
 
