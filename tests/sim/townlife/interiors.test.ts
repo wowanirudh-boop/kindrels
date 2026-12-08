@@ -17,6 +17,7 @@ import type { Legend } from '../../../src/contracts/area';
 import { compileArea } from '../../../src/engine/world/format';
 import { roomFingerprint } from './analysis';
 
+const HINTS = { water: false, encounter: false, solid: true, sand: false, climb: false, stairs: false };
 const opts = { town: 'testtown', regionId: 'tidewater' as never, name: 'Testtown' };
 
 describe('ready plans', () => {
@@ -60,7 +61,7 @@ describe('ready plans', () => {
   });
 
   it('every furnishing tile has a material of its own', () => {
-    for (const e of Object.values(FURNISHING)) expect(materialOf(e.tile).fallback, e.tile).toBe(false);
+    for (const e of Object.values(FURNISHING)) expect(materialOf(e.tile, HINTS).fallback, e.tile).toBe(false);
   });
 });
 

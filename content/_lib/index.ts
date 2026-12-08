@@ -13,6 +13,21 @@ export {
 } from './interiors';
 export { provenanceProblems } from './provenance';
 export {
+  type BeatTrigger,
+  type KindrelMatch,
+  type QuestChain,
+  type QuestChainDef,
+  type QuestChainSpec,
+  type QuestStep,
+  questChain,
+  questFindId,
+  type RoadblockSpec,
+  type RouteBeatSpec,
+  roadblock,
+  routeBeat,
+  SHOW_KINDREL_COMMAND,
+} from './quests';
+export {
   artModuleOf,
   buildContentDb,
   type ContentBuild,

@@ -49,9 +49,12 @@ export function allTravelItems(): RegionDef['travelItems'] {
   ];
 }
 
-/** Every region's own world triggers (interact triggers from `world/scripts.ts`). */
+/**
+ * Every region's own world triggers: the interact triggers of `world/scripts.ts`, then its route
+ * beats, set-pieces and roadblocks (`*_BEATS`, track TOWNLIFE-CORE).
+ */
 export function allRegionTriggers() {
-  return [...regionPacks().values()].flatMap((p) => p.triggers);
+  return [...regionPacks().values()].flatMap((p) => [...p.triggers, ...p.beats]);
 }
 
 /** The dig table of a region (Tidewater's when the region has none). */
