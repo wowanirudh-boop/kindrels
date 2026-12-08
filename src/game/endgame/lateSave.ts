@@ -1,6 +1,6 @@
 /**
  * A generated late save for the endgame (track I7): every region complete (in `REGION_IDS`
- * order, k = 0..7), a party of six strong Kindrels of distinct families, orbs and healing items
+ * order, k = 0..7), a full party (`PARTY_MAX`, eight) of strong Kindrels of distinct families, orbs and healing items
  * in the bag. For sim tests and the `&endgame=1` test hook; it is not a real playthrough (no
  * story, no championships played: the global championship fills those from placeholders).
  */

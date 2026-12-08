@@ -1,0 +1,130 @@
+// TEMPORARY measurement (gap-party8, not committed): first-hall and championship win rates with
+// a party of 6 against a party of 8, same seeds, real battles, greedy agent.
+import { writeFileSync } from 'node:fs';
+import { test } from 'vitest';
+import type { BattleFormat, BattleKind } from '../../../src/contracts/battle';
+import type { FormId, RegionId, TrainerId } from '../../../src/contracts/ids';
+import { presetIdFor } from '../../../src/engine/battle/features/presets';
+import { createKindrel } from '../../../src/engine/progression/kindrel';
+import { championshipFlag, trainerDefeatedFlag, tryCompleteRegion } from '../../../src/engine/world/travel';
+import { championshipOf, type RegistrarEnv, talkToRegistrar } from '../../../src/game/campaign/championshipRun';
+import { applyDeskAction, deskOptions } from '../../../src/game/campaign/desk';
+import { hallDef, hallWonFlag } from '../../../src/game/campaign/halls';
+import { regionPack } from '../../../src/game/campaign/regions';
+import { regionForms } from '../../../src/game/campaign/testStart';
+import { createSliceSaveSystem, PLAYER_ID, SliceGame, STARTER_FORMS } from '../../../src/game/slice/game';
+import { createMemoryStorage } from '../../../src/platform/storage';
+import { simulate } from '../slice/helpers';
+
+const SEEDS = Number(process.env.P8_SEEDS ?? 12);
+const OUT = process.env.P8_OUT ?? '/tmp/party8-rates.json';
+const SIZE = Number(process.env.P8_SIZE ?? 8);
+const POS = Number(process.env.P8_POS ?? 1000);
+/** At most this many championship battles per run (a losing run redraws without end). */
+const CHAMP_CAP = 14;
+
+function setFlag(g: SliceGame, flag: string, v: boolean): void {
+  const f = g.flags.get() as Record<string, boolean | number>;
+  f[flag] = v;
+  g.flags.set(f as never);
+}
+
+function battle(g: SliceGame, id: string, kind: BattleKind, format: BattleFormat): boolean {
+  const prepared = g.prepare({
+    kind,
+    format,
+    trainerIds: [id as TrainerId],
+    rulesPreset: presetIdFor(kind),
+    environment: { weather: 'clear' },
+  });
+  const after = g.afterBattle(prepared, simulate(prepared));
+  if (after.end === 'won') setFlag(g, trainerDefeatedFlag(id), true);
+  g.healAll();
+  return after.end === 'won';
+}
+
+function party(g: SliceGame, region: RegionId, size: number, pos: number, seed: number): void {
+  const band = g.world.get().regions[region]?.band;
+  if (!band) throw new Error('not entered');
+  const all = regionForms(region, (id) => g.db.forms.has(id)).filter((id) => g.db.forms.get(id)?.final);
+  // A seed-rotated slice, so the runs differ in team as well as in rolls.
+  const start = (seed * 7) % all.length;
+  const forms = [...all.slice(start), ...all.slice(0, start)].slice(0, size);
+  const level = Math.round(band.lo + ((band.hi - band.lo) * pos) / 1000);
+  g.setParty(
+    forms.map((formId: FormId, i) =>
+      createKindrel(
+        {
+          uid: `p8-${seed}-${i}` as never,
+          formId,
+          level,
+          capture: { method: 'beam', regionId: region, gameDay: 0, realTime: 0, level, formId, originalTrainer: PLAYER_ID },
+        },
+        g.db,
+      ),
+    ),
+  );
+}
+
+interface Tally {
+  wins: number;
+  games: number;
+}
+const add = (t: Tally, w: boolean) => {
+  t.games++;
+  if (w) t.wins++;
+};
+
+function run(size: number, pos: number) {
+  const firstHall: Tally = { wins: 0, games: 0 };
+  const allHalls: Tally = { wins: 0, games: 0 };
+  const champ: Tally = { wins: 0, games: 0 };
+  let champsCompleted = 0;
+  return (async () => {
+    for (let seed = 0; seed < SEEDS; seed++) {
+      const system = createSliceSaveSystem(createMemoryStorage());
+      const g = SliceGame.create(system, 1000 + seed);
+      const book = deskOptions(g.world.get()).find((o) => o.action.kind === 'book' && o.action.region === 'tidewater');
+      g.world.set(applyDeskAction(g.world.get(), book?.action ?? { kind: 'leave' }).world);
+      g.chooseStarter(STARTER_FORMS[0] as FormId);
+      party(g, 'tidewater' as RegionId, size, pos, seed);
+      const ids = regionPack('tidewater')?.def.hallIds ?? [];
+      for (const [i, id] of ids.entries()) {
+        const h = hallDef(id);
+        if (!h) throw new Error(id);
+        // One attempt per hall: the rate is per attempt.
+        const won = battle(g, h.hallMasterId, 'hall', h.format);
+        if (i === 0) add(firstHall, won);
+        add(allHalls, won);
+        // The championship run needs every crest; a hall the agent cannot win is granted.
+        setFlag(g, hallWonFlag(h.id), true);
+      }
+      let end = '';
+      const champStart = champ.games;
+      const env: RegistrarEnv = {
+        game: g,
+        say: async () => {},
+        choose: async () => (champ.games - champStart >= CHAMP_CAP ? 1 : 0),
+        battle: async (id: string, kind: BattleKind, format: BattleFormat) => {
+          const w = battle(g, id, kind, format);
+          add(champ, w);
+          return w ? 'won' : 'lost';
+        },
+        save: () => {},
+        complete: (r: RegionId) => {
+          setFlag(g, championshipFlag(r), true);
+          g.world.set(tryCompleteRegion(g.world.get(), r, g.flags.get(), []));
+        },
+      } as RegistrarEnv;
+      for (let talks = 0; talks < 8 && end !== 'complete' && champ.games - champStart < CHAMP_CAP; talks++)
+        end = await talkToRegistrar(env, 'tidewater' as RegionId);
+      if (championshipOf(g, 'tidewater')?.stage === 'complete') champsCompleted++;
+      console.error(`[p8] size ${size} pos ${pos} seed ${seed}: hall1 ${firstHall.wins}/${firstHall.games} champ ${champ.wins}/${champ.games}`);
+    }
+    return { size, pos, firstHall, allHalls, champ, champsCompleted, seeds: SEEDS };
+  })();
+}
+
+test('party 6 vs 8 rates', async () => {
+  writeFileSync(OUT, JSON.stringify(await run(SIZE, POS)));
+}, 3_600_000);

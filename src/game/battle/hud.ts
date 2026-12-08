@@ -212,6 +212,7 @@ export class BattleHud {
     place(this.playerStrip, l.playerStrip);
     place(this.commands, l.commands);
     place(this.foeStrip, l.foeStrip);
+    this.lift = 0;
     for (const p of this.plates.flat()) p.remove();
     for (const p of this.targets.flat()) p.remove();
     this.plates = [[], []];
@@ -248,6 +249,51 @@ export class BattleHud {
     this.frame.append(this.fx);
     if (this.state) this.render(this.state);
     this.setTargets(this.targeting);
+  }
+
+  /** CSS px the command panel is raised by to show a whole party picker (gap-party8). */
+  private lift = 0;
+
+  /**
+   * A party picker (the Switch list, the replacement after a faint, the switch offer) shows
+   * every Kindrel of a party of eight at once (GDD §17, R10; track gap-party8). Its cards are
+   * compact rows (styles: `[data-picker]`); where they still overflow the command area (phones
+   * in landscape, large text), the panel, its top row and the commands are raised by just the
+   * overflow, up to half the screen above the panel's normal top. Off again for other modes.
+   */
+  fitCommands(picker: boolean): void {
+    const l = this.layout;
+    if (!l) return;
+    if (picker) this.frame.dataset.picker = 'party';
+    else delete this.frame.dataset.picker;
+    if (this.lift) {
+      this.lift = 0;
+      for (const [el, r] of this.lifted(l)) {
+        el.style.top = `calc(var(--kr-dp) * ${r.y})`;
+        el.style.height = `calc(var(--kr-dp) * ${r.h})`;
+      }
+    }
+    if (!picker || l.cls === 'portrait') return;
+    const over = this.commands.scrollHeight - this.commands.clientHeight;
+    if (over <= 1) return;
+    const k = this.kit.viewport.get().k;
+    this.lift = Math.min(Math.ceil(over), Math.floor((l.panel.y * k) / 2));
+    for (const [el, r] of this.lifted(l)) {
+      const grows = el === this.panel || el === this.commands;
+      el.style.top = `calc(var(--kr-dp) * ${r.y} - ${this.lift}px)`;
+      el.style.height = grows
+        ? `calc(var(--kr-dp) * ${r.h} + ${this.lift}px)`
+        : `calc(var(--kr-dp) * ${r.h})`;
+    }
+  }
+
+  private lifted(l: BattleLayout): [HTMLElement, Rect][] {
+    return [
+      [this.panel, l.panel],
+      [this.ticker, l.ticker],
+      [this.playerStrip, l.playerStrip],
+      [this.commands, l.commands],
+    ];
   }
 
   // ---- hit feedback (ux1) ------------------------------------------------------------------

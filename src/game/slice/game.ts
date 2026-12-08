@@ -459,7 +459,7 @@ export class SliceGame {
     const settle = (k: Kindrel): Kindrel =>
       k.capture.regionId === regionId ? k : { ...k, capture: { ...k.capture, regionId } };
     this.setParty(this.party().map(settle));
-    // Only the party: nothing met on campus can be in storage (the party holds six).
+    // Only the party: nothing met on campus can be in storage (the party holds eight).
     this.setFlag(FIRST_REGION_FLAG, true);
   }
 

@@ -11,8 +11,8 @@ import type { SaveSlice } from '../../contracts/save';
 import type { StoryState } from '../../contracts/story';
 import { readStoredKindrel, writeStoredKindrel } from '../../engine/progression/kindrel';
 
-/** Kindrels carried at once (§3). */
-export const PARTY_MAX = 6;
+/** Kindrels carried at once: the party of eight (GDD §17, R10). */
+export const PARTY_MAX = 8;
 
 export interface PartyState {
   /** Compact Kindrel records (JSON text), in party order. */

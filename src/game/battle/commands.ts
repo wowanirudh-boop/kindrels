@@ -355,6 +355,10 @@ export class CommandPanel {
     root.dataset.mode = m.m;
     // The list's group, for the layout of the Bag and Capture cards (FIX3b).
     root.dataset.group = m.m === 'list' ? m.group : '';
+    // A party picker shows all of a party of eight at once (gap-party8).
+    this.d.hud.fitCommands(
+      (m.m === 'list' && m.group === 'switch') || m.m === 'replace' || (m.m === 'offer' && m.picking),
+    );
     this.focusFirst(root);
   }
 
