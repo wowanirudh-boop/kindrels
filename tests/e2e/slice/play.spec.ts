@@ -70,9 +70,15 @@ async function openingToPartner(page: Page, starter: string): Promise<void> {
 
 /** Talks to Theo, standing west of the player, and answers his offer with `answer`. */
 async function talkToTheo(page: Page, answer: RegExp): Promise<void> {
-  await page.keyboard.press('ArrowLeft');
-  await expect.poll(() => page.evaluate(() => window.__kindrelsWorld?.state().moving), SLOW).toBe(false);
-  await page.keyboard.press('Enter');
+  // A tap shorter than a frame may not turn the player, so hold the key, and try again.
+  for (let i = 0; i < 10 && !(await page.locator('.kr-textbox').count()); i++) {
+    await page.keyboard.down('ArrowLeft');
+    await page.waitForTimeout(120);
+    await page.keyboard.up('ArrowLeft');
+    await expect.poll(() => page.evaluate(() => window.__kindrelsWorld?.state().moving), SLOW).toBe(false);
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(400);
+  }
   await answerWhenAsked(page, answer, async () => false);
 }
 

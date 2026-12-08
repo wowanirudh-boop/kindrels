@@ -184,7 +184,7 @@ export function createGuide(kit: Kit, o: { top: string }): Guide {
 
   // ---- Kindrels on screen ----------------------------------------------------------------
   const showcase = h('div', {
-    class: 'kr-guide__kindrels',
+    class: 'kr-guide__showcase',
     dataset: { guide: 'kindrels' },
     style: {
       position: 'absolute',

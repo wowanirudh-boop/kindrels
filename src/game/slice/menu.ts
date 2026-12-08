@@ -121,6 +121,14 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
     touch = touchControls(kit);
     root.append(touch.el);
   }
+  // While a dialogue box is open, the stick's touch area (the whole lower band) lets taps
+  // through to the box's answers (track STORY1: phone players could not tap a choice).
+  const stickOff = () => {
+    const stick = touch?.el.querySelector<HTMLElement>('.kr-touch__move');
+    if (stick) stick.style.pointerEvents = document.querySelector('.kr-textbox') ? 'none' : '';
+  };
+  const boxWatch = touch ? new MutationObserver(stickOff) : null;
+  boxWatch?.observe(document.body, { childList: true, subtree: true });
 
   const close = () => {
     dialog?.close();
@@ -349,6 +357,7 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
       offMenu();
       window.clearInterval(tick);
       close();
+      boxWatch?.disconnect();
       touch?.dispose();
       guide.dispose();
       kit.dispose();

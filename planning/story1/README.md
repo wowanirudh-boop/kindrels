@@ -1,16 +1,18 @@
-# STORY1 screenshots: the new intro
+# STORY1 screenshots: the new intro (v2)
 
-New game on campus, `?test=1&seed=3&look=0`. Desktop at 1280×720 (2× scale); phone is a Pixel 7.
+Every step of a new game, from the title to the end of chapter 0, at desktop (1280×720, 2× scale) and phone portrait (Pixel 7). Files are numbered in play order; each name starts with the box's text.
 
-| File | What it shows |
+It runs with `?test=1&seed=3&look=0&speed=0&start=campus,12,16`. That start puts the player beside Theo, which shortens the walk to him; a real new game starts on the path a few tiles east.
+
+| Steps | What a new player sees |
 |---|---|
-| `*-01-welcome` | Ashdown's first box. The area banner, the goal pill ("Talk to Professor Ashdown.") and the "Next line" key hint. |
-| `*-02` … `*-06` | Who you are, what Kindrels are, the eight regions, halls and crests, then the championship and the High Council. |
-| `*-07`, `*-08` | The five rivals, one line each, then the tone choice. |
-| `*-09` | The news board, optional ("Read them." / "Maybe later."). |
-| `*-10`, `*-11` | The field kit, and where the first partner is. |
-| `*-12` | Free to walk: the goal is now "Book your first trip at the travel desk." and the control hints show (Move, Run, Talk, Menu). |
-| `*-13` | The goal pill on its own. |
-| `*-14` | The menu with the goal at the top. |
+| 00 | Title |
+| 01–03 | Bridge captions: the ferry docks at Meridian; you are its newest student, here to study Kindrels; your guide is waiting. |
+| 04–09 | Professor Margo Ashdown says who she is and what she does. Her Kindrel, Pip, is shown on screen, and she explains Kindrels and partners. "Would you like a partner of your own?" is asked in the same box as its answers. |
+| 10–14 | The three first partners, shown on screen with their types; the player picks one (in about a minute). Ashdown sends the player to Theo. |
+| 15 | Free to walk: "Next: Talk to Theo by the garden for a practice catch", and control hints for keyboard *and* touch. |
+| 16–24 | Theo's practice: one easy level-2 wild Kindrel, with a tip on the battle screen; weaken it, choose Capture and an orb; caught. |
+| 25–40 | The classmates, one line each; then the plan (eight regions; crests, the championship, the High Council) and the first step. |
+| 41–42 | Chapter 0 done: "Next: Book your first trip at the travel desk", and the menu with the same "Next" line. |
 
-On the phone screenshots the hints show key names because the script drove the game with the keyboard. The glyphs follow the last device used, so a touch player sees touch labels.
+The Ministry plot is no longer in the intro. It is on the campus news board, said plainly, for anyone who reads it.

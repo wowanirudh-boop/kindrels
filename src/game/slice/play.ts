@@ -427,10 +427,11 @@ function showBattleTip(text: string): HTMLElement {
   el.textContent = text;
   Object.assign(el.style, {
     position: 'fixed',
-    top: 'calc(var(--kr-safe-top, 0px) + 8px)',
+    top: '28%',
     left: '50%',
     transform: 'translateX(-50%)',
-    maxWidth: 'min(92vw, 560px)',
+    maxWidth: 'min(86vw, 520px)',
+    fontFamily: "Nunito, 'Fredoka', system-ui, sans-serif",
     background: 'rgba(244, 239, 230, 0.95)',
     color: '#1b1712',
     border: '2px solid #c9a24a',
