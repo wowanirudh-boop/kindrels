@@ -1,8 +1,17 @@
 /**
  * Regional champions field eight Kindrels (owner decision v0.67: matching the party of eight,
  * v0.65), keeping the P6 level rule: the ace stays at the regional champion's band position
- * (`REGIONAL_CHAMPION_BAND_POS`, at most two levels above the player's expected ace), and the
- * added members take the usual team spread below it, so no level rises.
+ * (`REGIONAL_CHAMPION_BAND_POS`, at most two levels above the player's expected ace), and no
+ * level rises.
+ *
+ * Balance (track CHAMP v4, integrator ruling: eight members, not a harder championship): eight
+ * against eight dropped the band-top champion win rate from about 0.75 to about 0.23. The
+ * ruling's levers, in order: (a) members 7–8 lower in the spread, then (b) a wider spread of
+ * the whole team below the ace. Lever (a) alone tops out near 0.5 (measured: even at the band
+ * floor two extra Kindrels still absorb hits), so the team below the ace also spreads wider:
+ * member i sits `CHAMPION_EXTRA_SPREAD_PER_MILLE · i` lower than the usual spread, on top of its
+ * authored offset, and members 7–8 a further `CHAMPION_ADDED_OFFSET`. The ace keeps its
+ * position (lever c, the band position, is unused). Numbers: planning/gap-champ/STATUS.md.
  *
  * The authored six keep their order, forms and held items. The added members come from the
  * champion's own region catalog (its roster families), by the champion's type identity:
@@ -19,10 +28,21 @@
 import type { FamilyId, TypeId } from '../../contracts/ids';
 import type { TrainerDef } from '../../contracts/trainer';
 import { fnv1a32 } from '../rng';
+import { TEAM_SPREAD_PER_MILLE } from '../scaling/level';
+import { REGIONAL_CHAMPION_BAND_POS } from './finalStage';
 import type { RosterFamily } from './rosterGen';
 
 /** A regional champion's team size (owner decision v0.67). */
 export const REGIONAL_CHAMPION_TEAM = 8;
+/** Extra band-position spread per team slot below a regional champion's ace (per mille; lever b). */
+export const CHAMPION_EXTRA_SPREAD_PER_MILLE = 250;
+/** Extra band-position offset of members 7–8, the ones added for the eight (per mille; lever a). */
+export const CHAMPION_ADDED_OFFSET = 0;
+/**
+ * The spread pushes no member below this band position (a region's first hall sits near 300),
+ * so a champion never fields a Kindrel weaker than the region's first hall master's ace.
+ */
+export const CHAMPION_SPREAD_FLOOR = 300;
 /** Members sharing a type that make it the champion's identity. */
 export const DOMINANT_TYPE_MIN = 3;
 
@@ -43,7 +63,7 @@ export function championIdentity(types: readonly (readonly TypeId[])[]): TypeId 
 /**
  * The champion with its team filled to `size` from `pool` (see the module note). Unchanged when
  * the team is already that large or the pool has nothing to add. `typesOf` gives a member's
- * types (its family's).
+ * types (its family's). The champion spread (`championSpread`) is applied separately.
  */
 export function championOfEight(
   def: TrainerDef,
@@ -79,4 +99,35 @@ export function championOfEight(
     ...def,
     team: { ...def.team, members: [...members, ...added.map((f) => ({ familyId: f.familyId as FamilyId }))] },
   };
+}
+
+/**
+ * A regional champion's team with the champion spread (see the module note). The ace (the
+ * member at the highest band position: usual spread plus authored offset, the first on ties)
+ * never moves. The other members, ranked by their authored position, sit `extra · rank` per
+ * mille lower (rank 1 is the next strongest), members from index `authored` on (the added ones)
+ * a further `added`, and no one is pushed below `floor` by the spread (an authored position
+ * already under it is kept). Authored offsets are kept and added to.
+ */
+export function championSpread(
+  def: TrainerDef,
+  authored: number,
+  extra = CHAMPION_EXTRA_SPREAD_PER_MILLE,
+  added = CHAMPION_ADDED_OFFSET,
+  floor = CHAMPION_SPREAD_FLOOR,
+): TrainerDef {
+  const pos = def.team.members.map((m, i) => -TEAM_SPREAD_PER_MILLE * i + (m.offset ?? 0));
+  const order = pos.map((p, i) => ({ p, i })).sort((a, b) => b.p - a.p || a.i - b.i);
+  const rank = new Map(order.map((x, r) => [x.i, r]));
+  const members = def.team.members.map((m, i) => {
+    const r = rank.get(i) ?? 0;
+    if (r === 0) return m;
+    const base = (def.relLevel[1] ?? REGIONAL_CHAMPION_BAND_POS) + (pos[i] ?? 0);
+    const wanted = base - extra * r + (i >= authored ? added : 0);
+    const target = Math.max(Math.min(base, floor), wanted);
+    const offset = (m.offset ?? 0) + (target - base);
+    const { offset: _old, ...rest } = m;
+    return offset !== 0 ? { ...rest, offset } : rest;
+  });
+  return { ...def, team: { ...def.team, members } };
 }

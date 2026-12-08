@@ -19,7 +19,7 @@ import type { ContentDb } from '../../contracts/content';
 import { type HabitatId, REGION_IDS, type RegionId, type TrainerId, type TypeId } from '../../contracts/ids';
 import type { HallDef, TrainerDef } from '../../contracts/trainer';
 import type { HabitatDef, RegionCatalog, RegionDef } from '../../contracts/world';
-import { championOfEight } from '../../engine/competition/championTeam';
+import { championOfEight, championSpread } from '../../engine/competition/championTeam';
 import { extractTrainerData } from './extract';
 import type { ReturningEntrant, RosterFamilyLike, TrainerPlacement } from './types';
 
@@ -217,12 +217,14 @@ function championOfRegion(
     const fam = CONTENT.families.get(f as never);
     return fam ? CONTENT.forms.get(fam.root)?.types : undefined;
   };
-  return championOfEight(
+  const eight = championOfEight(
     def,
     pool.map((f) => ({ familyId: f.familyId, types: [...f.types] })),
     typesOf,
     council,
   );
+  // Eight against eight, balanced back (track CHAMP v4): the wider champion spread.
+  return championSpread(eight, def.team.members.length);
 }
 
 /**

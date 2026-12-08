@@ -9,12 +9,17 @@ import { bandFor } from '../../../src/contracts/bands';
 import type { FamilyId, TypeId } from '../../../src/contracts/ids';
 import type { TrainerDef } from '../../../src/contracts/trainer';
 import {
+  CHAMPION_ADDED_OFFSET,
+  CHAMPION_EXTRA_SPREAD_PER_MILLE,
+  CHAMPION_SPREAD_FLOOR,
   championIdentity,
   championOfEight,
+  championSpread,
   REGIONAL_CHAMPION_BAND_POS,
   REGIONAL_CHAMPION_TEAM,
   type RosterFamily,
 } from '../../../src/engine/competition';
+import { memberPosition, npcMemberLevel } from '../../../src/engine/scaling/level';
 import { buildNpcTeam } from '../../../src/engine/trainers';
 import { regionPacks } from '../../../src/game/campaign/regions';
 import { PLACEHOLDER_CHAMPION_TEAM, placeholderStaff } from '../../../src/game/endgame/global';
@@ -92,6 +97,37 @@ describe('championOfEight (engine)', () => {
   });
 });
 
+describe('championSpread (v4 balance)', () => {
+  test('the ace never moves; the others drop extra per rank; the added ones further; a floor holds', () => {
+    const d = def(['a', 'b', 'c', 'd', 'e', 'g', 'h', 'i']);
+    const out = championSpread(d, 6, 90, -60, 300).team.members;
+    // Usual positions 930 − 30·i; the spread puts rank r at 930 − 30·r − 90·r, not below 300.
+    expect(out[0]?.offset).toBeUndefined();
+    expect(out[1]?.offset).toBe(-90);
+    expect(out[4]?.offset).toBe(-360);
+    // Rank 5: 930 − 150 − 450 = 330.
+    expect(out[5]?.offset).toBe(-450);
+    // The added ones would fall below 300: held at the floor (offset = 300 − usual position).
+    expect(out[6]?.offset).toBe(300 - (930 - 180));
+    expect(out[7]?.offset).toBe(300 - (930 - 210));
+  });
+
+  test('an authored ace that is not first keeps its position; ranks follow authored strength', () => {
+    const d = def(['a', 'b', 'c']);
+    d.team.members[2] = { ...d.team.members[2], offset: 100 } as never; // 930 − 60 + 100 = 970: the ace
+    const out = championSpread(d, 3, 90, 0, 300).team.members;
+    expect(out[2]?.offset).toBe(100);
+    expect(out[0]?.offset).toBe(-90); // rank 1
+    expect(out[1]?.offset).toBe(-180); // rank 2
+  });
+
+  test('the shipped values', () => {
+    expect(CHAMPION_ADDED_OFFSET).toBe(0);
+    expect(CHAMPION_SPREAD_FLOOR).toBe(300);
+    expect(CHAMPION_EXTRA_SPREAD_PER_MILLE).toBeGreaterThan(0);
+  });
+});
+
 describe('every regional champion fields eight (v0.67)', () => {
   const packs = [...regionPacks().values()].filter((p) => p.championId);
 
@@ -116,21 +152,32 @@ describe('every regional champion fields eight (v0.67)', () => {
     }
   });
 
-  test('the P6 level rule holds: the ace and the first six keep their levels; members 7–8 sit below the ace', () => {
+  test('the P6 level rule holds: the ace stays at the champion position; every other member is below it', () => {
     for (const p of packs) {
       const champ = p.trainers.find((x) => x.id === p.championId) as TrainerDef;
-      const six = { ...champ, team: { ...champ.team, members: champ.team.members.slice(0, 6) } };
-      for (const k of [0, 4, 7]) {
-        const ctx = { k, band: bandFor(k), difficulty: 'normal' as const, saveSeed: 3 };
-        const eight = buildNpcTeam(champ, ctx, { db: CONTENT });
-        const before = buildNpcTeam(six, ctx, { db: CONTENT });
-        expect(eight.kindrels, `${p.id} k${k}`).toHaveLength(8);
-        const ace = Math.max(...before.kindrels.map((x) => x.level));
-        expect(Math.max(...eight.kindrels.map((x) => x.level)), `${p.id} k${k}`).toBe(ace);
-        expect(eight.kindrels.slice(0, 6).map((x) => x.level)).toEqual(before.kindrels.map((x) => x.level));
-        for (const x of eight.kindrels.slice(6)) expect(x.level).toBeLessThanOrEqual(ace);
-      }
       expect(champ.relLevel).toEqual([REGIONAL_CHAMPION_BAND_POS, REGIONAL_CHAMPION_BAND_POS]);
+      const pos = champ.team.members.map((m, i) =>
+        memberPosition(REGIONAL_CHAMPION_BAND_POS, i, m.offset ?? 0),
+      );
+      const aceIndex = pos.indexOf(Math.max(...pos));
+      for (const k of [0, 4, 7]) {
+        const band = bandFor(k);
+        const ctx = { k, band, difficulty: 'normal' as const, saveSeed: 3 };
+        const eight = buildNpcTeam(champ, ctx, { db: CONTENT });
+        expect(eight.kindrels, `${p.id} k${k}`).toHaveLength(8);
+        const ace = npcMemberLevel(
+          band,
+          REGIONAL_CHAMPION_BAND_POS,
+          aceIndex,
+          champ.team.members[aceIndex]?.offset ?? 0,
+          'normal',
+        );
+        // The ace sits at the regional champion position (P6), as before v0.67.
+        expect(pos[aceIndex], p.id).toBe(REGIONAL_CHAMPION_BAND_POS);
+        expect(Math.max(...eight.kindrels.map((x) => x.level)), `${p.id} k${k}`).toBe(ace);
+        // The floor: no member below the band position a region's first hall uses.
+        for (const x of pos) expect(x, p.id).toBeGreaterThanOrEqual(CHAMPION_SPREAD_FLOOR);
+      }
     }
   });
 
