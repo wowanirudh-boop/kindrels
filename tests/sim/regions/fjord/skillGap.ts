@@ -114,9 +114,11 @@ export function skillGap(o: GapOptions): GapResult {
       if (!sim) continue;
       tally.add(outcome(sim.result, side));
       const foeSide = side === 0 ? 1 : 0;
-      for (const ev of sim.events)
-        if (ev.kind === 'move' && ev.who.side === foeSide)
-          leaderMoves.set(ev.moveId, (leaderMoves.get(ev.moveId) ?? 0) + 1);
+      for (const ev of sim.events) {
+        if (ev.kind !== 'move') continue;
+        const e = ev as unknown as { who: { side: number }; moveId: string };
+        if (e.who.side === foeSide) leaderMoves.set(e.moveId, (leaderMoves.get(e.moveId) ?? 0) + 1);
+      }
     } catch (e) {
       errors.push(`${o.leader.id} run ${r}: ${e instanceof Error ? e.message : String(e)}`);
     }

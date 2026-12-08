@@ -89,21 +89,12 @@ export const FJORD_CHAMPION: TrainerDef = trainer({
   aiProfile: 'comboSpecialist',
   archetype: 'status then combos',
   members: [
-    mk('kizzgrub', {
-      moves: ['numbing-pulse', 'arc-lance', 'canopy-beam', 'steady-breath'],
-      item: 'calm-pendant',
-    }),
+    mk('kizzgrub', { moves: ['numbing-pulse', 'arc-lance', 'canopy-beam', 'steady-breath'] }),
     mk('kerafrill', { moves: ['venom-dose', 'blight-pulse', 'corroding-claw', 'steady-breath'] }),
-    mk('kettoad', {
-      moves: ['searing-brand', 'furnace-breath', 'bedrock-pulse', 'kindle'],
-      item: 'focus-prism',
-    }),
+    mk('kettoad', { moves: ['searing-brand', 'furnace-breath', 'bedrock-pulse', 'kindle'] }),
     mk('knotnymph', { moves: ['drowsy-pollen', 'timber-fall', 'husk-breaker', 'swarm-signal'] }),
-    mk('kolskink', {
-      moves: ['quicksand-trap', 'fault-line', 'crystal-ray', 'steady-breath'],
-      item: 'weighted-band',
-    }),
-    mk('quiddle', { moves: ['crag-crash', 'echo-burst', 'gale-slice', 'steady-breath'] }),
+    mk('kolskink', { moves: ['quicksand-trap', 'fault-line', 'crystal-ray', 'boulder-roll'] }),
+    mk('quiddle', { moves: ['crag-crash', 'echo-burst', 'gale-slice', 'quick-step'] }),
   ],
   intro: ['Every Kindrel on my team was born in these isles.', 'Show me what the isles gave you.'],
   defeat: ['The isles chose well.', 'Champion of the Fjord Isles: it suits you.'],

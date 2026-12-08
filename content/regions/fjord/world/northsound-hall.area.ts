@@ -28,6 +28,10 @@ export const AREA = defineArea({
     '||||||||D|||||||',
   ],
   warps: [{ id: 'entrance', x: 8, y: 13, to: { areaId: 'northsound', warpId: 'hall-door' }, exit: 'up' }],
-  objects: [{ kind: 'sign', id: 'hall-sign', x: 5, y: 11, text: 'Northsound Hall: doubles.' }],
+  objects: [
+    { kind: 'sign', id: 'hall-sign', x: 5, y: 11, text: 'Northsound Hall: doubles.' },
+    // The hall's trial teacher (track LEADERS-fjord, `hall-trials.ts`).
+    { kind: 'npc', id: 'northsound-hall-teacher', x: 10, y: 11, facing: 'left' },
+  ],
   spawn: { x: 8, y: 12, facing: 'up' },
 });

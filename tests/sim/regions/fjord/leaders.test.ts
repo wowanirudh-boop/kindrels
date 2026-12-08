@@ -7,10 +7,31 @@
 import { describe, expect, it } from 'vitest';
 import { CONTENT } from '../../../../content/index';
 import { FJORD_CHAMPION, FJORD_HALLS, FJORD_TRAINERS } from '../../../../content/regions/fjord/trainers';
+import {
+  FJORD_HALL_TRIALS,
+  FJORD_HALL_TRIALS_DATA,
+  HALL_TRIAL_SPOT,
+  hallTrialFlag,
+  hallTrialNpcId,
+} from '../../../../content/regions/fjord/world/hall-trials';
+import { FJORD_TRIGGERS } from '../../../../content/regions/fjord/world/scripts';
+import { STORY_BANNED_WORDS } from '../../../../content/story/tone';
+import type { AreaSource } from '../../../../src/contracts/area';
 import { bandFor } from '../../../../src/contracts/bands';
 import type { TrainerDef } from '../../../../src/contracts/trainer';
+import { lintDialogue } from '../../../../src/engine/story/tone';
 import { buildNpcTeam } from '../../../../src/engine/trainers';
+import { compileArea, flagsAt, TILE_FLAGS } from '../../../../src/engine/world/format';
+import { loadDenylist, scanText } from '../../../../tools/namescan/scan.mjs';
 import { FJORD_K } from './skillGap';
+
+const DENYLIST = loadDenylist();
+const HALL_AREAS = import.meta.glob<{ AREA: AreaSource }>(
+  '../../../../content/regions/fjord/world/*-hall.area.ts',
+  {
+    eager: true,
+  },
+);
 
 const authored = FJORD_TRAINERS.filter((t) => t.team.members.some((x) => x.moves || x.heldItem));
 const byId = new Map(FJORD_TRAINERS.map((t) => [t.id as string, t]));
@@ -100,6 +121,57 @@ describe('Fjord Isles leaders: plans', () => {
         taught.some((mv) => keys.has(mv)),
         h.id,
       ).toBe(true);
+    }
+  });
+});
+
+describe('Fjord Isles hall trials', () => {
+  const halls = FJORD_HALLS.map((h) => h.id as string);
+  const compiled = new Map(
+    Object.values(HALL_AREAS).map((mod) => {
+      const { area } = compileArea(mod.AREA);
+      return [mod.AREA.id as string, area];
+    }),
+  );
+
+  it('give every hall one trial, on a teacher standing on a free floor tile beside the door', () => {
+    expect(FJORD_HALL_TRIALS_DATA.map((t) => t.hall).sort()).toEqual([...halls].sort());
+    for (const t of FJORD_HALL_TRIALS) {
+      const a = compiled.get(t.areaId);
+      expect(a, t.areaId).toBeDefined();
+      if (!a) continue;
+      const npc = a.objects.find((o) => o.id === t.target);
+      expect(npc, t.id).toMatchObject({ kind: 'npc', x: HALL_TRIAL_SPOT.x, y: HALL_TRIAL_SPOT.y });
+      expect(flagsAt(a, HALL_TRIAL_SPOT.x, HALL_TRIAL_SPOT.y) & TILE_FLAGS.SOLID, t.id).toBe(0);
+      expect(t.target).toBe(hallTrialNpcId(t.areaId));
+    }
+    expect(FJORD_TRIGGERS.filter((t) => t.id.startsWith('fjord-trial-'))).toHaveLength(halls.length);
+  });
+
+  it('ask three answers; only the counter sets the trial flag; every answer explains', () => {
+    for (const t of FJORD_HALL_TRIALS) {
+      const choose = t.script.find((c) => c.cmd === 'choose') as unknown as {
+        options: string[];
+        branches: { cmd: string; flag?: string; lines?: string[] }[][];
+      };
+      expect(choose.options, t.id).toHaveLength(3);
+      const setters = choose.branches.map((b) => b.some((c) => c.cmd === 'setFlag'));
+      expect(setters.filter(Boolean), t.id).toHaveLength(1);
+      for (const b of choose.branches)
+        expect(
+          b.some((c) => c.cmd === 'say' && (c.lines?.length ?? 0) > 0),
+          t.id,
+        ).toBe(true);
+      const right = choose.branches[setters.indexOf(true)] ?? [];
+      expect(right.find((c) => c.cmd === 'setFlag')?.flag).toBe(hallTrialFlag(t.areaId));
+    }
+  });
+
+  it('speak within the tone rules, with no league terms', () => {
+    for (const t of FJORD_HALL_TRIALS_DATA) {
+      const boxes = [...t.lesson, [t.question], t.yes, ...t.no.filter((b) => b.length > 0), [...t.options]];
+      expect(lintDialogue(boxes, { banned: STORY_BANNED_WORDS }), t.hall).toEqual([]);
+      for (const line of boxes.flat()) expect(scanText(line, DENYLIST), line).toEqual([]);
     }
   });
 });

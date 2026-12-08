@@ -31,16 +31,13 @@ const harrow = {
     aiProfile: 'strategist',
     archetype: 'rain weather',
     members: [
-      mk('kelpcalf', {
-        moves: ['rain-chant', 'breaker-slam', 'alloy-lash', 'steady-breath'],
-        item: 'bark-vest',
-      }),
+      mk('kelpcalf', { moves: ['rain-chant', 'current-ram', 'undertow', 'tide-pull'], item: 'bark-vest' }),
       mk('kvalfin', {
-        moves: ['rain-chant', 'breaker-slam', 'crushing-hug', 'regal-poise'],
+        moves: ['rain-chant', 'current-ram', 'scale-swipe', 'hold-fast'],
         item: 'weighted-band',
       }),
-      mk('kipscut', { moves: ['rain-chant', 'breaker-slam', 'sweep-kick', 'iron-stance'] }),
-      mk('langlet', { moves: ['rain-chant', 'breaker-slam', 'glacier-glide', 'steady-breath'] }),
+      mk('kipscut', { moves: ['rain-chant', 'current-ram', 'snap-jab', 'battle-cry'] }),
+      mk('langlet', { moves: ['rain-chant', 'current-ram', 'glacier-glide', 'tide-pull'] }),
     ],
     intro: ['The squall turns twice a day in Harrowhaven.', 'Let us see which way it turns for you.'],
     defeat: ['You read the weather better than I called it.', 'Take the Squall Crest.'],
@@ -56,12 +53,12 @@ const harrow = {
       storyPos: 100,
       aiProfile: 'aggressor',
       members: [
-        mk('kelpcalf', { moves: ['rain-chant', 'breaker-slam', 'current-ram', 'tide-pull'] }),
+        mk('kelpcalf', { moves: ['rain-chant', 'current-ram', 'spray-shot', 'tide-pull'] }),
         m('hoarsprig'),
       ],
       intro: ['Rain first, then the master.'],
       defeat: ['Soaked through. Go on, then.'],
-      after: ['Rain makes Water moves stronger. Electric still cuts through.'],
+      after: ['Rain makes Water moves hit harder. Grass and Water Kindrels shrug them off.'],
     }),
     trainer({
       id: 'fjord-hall-harrow-2',
@@ -72,12 +69,12 @@ const harrow = {
       storyPos: 100,
       aiProfile: 'disruptor',
       members: [
-        mk('langlet', { moves: ['rain-chant', 'steady-breath', 'breaker-slam', 'glacier-glide'] }),
+        mk('langlet', { moves: ['rain-chant', 'spray-shot', 'current-ram', 'tide-pull'] }),
         m('crysflit'),
       ],
       intro: ['Sleet slows everything down. Even you.'],
       defeat: ['Not slow enough, it seems.'],
-      after: ['Sleet chips at you each turn. Don’t drag the fight out.'],
+      after: ['Rain or sleet, a squall lasts five turns. Count them.'],
     }),
     trainer({
       id: 'fjord-hall-harrow-3',
@@ -88,12 +85,12 @@ const harrow = {
       storyPos: 100,
       aiProfile: 'opportunist',
       members: [
-        mk('kryokit', { moves: ['snow-song', 'frost-lance', 'frost-armour', 'glacier-glide'] }),
+        mk('kryokit', { moves: ['snow-song', 'frost-nip', 'glacier-glide', 'biting-chill'] }),
         m('eiderpuff'),
       ],
       intro: ['I watch the sky so Sigrun does not have to.'],
       defeat: ['The sky did not warn me about you.'],
-      after: ['Sigrun is waiting at the back. She calls the squall first.'],
+      after: ['Call your own weather and hers is gone. Sigrun calls the squall first.'],
     }),
   ],
 };
@@ -112,13 +109,13 @@ const pinecrest = {
     archetype: 'stall and status',
     members: [
       mk('lurewisp', {
-        moves: ['drowsy-pollen', 'lingering-dread', 'canopy-beam', 'hold-fast'],
+        moves: ['drowsy-pollen', 'lingering-dread', 'canopy-beam', 'sap-sip'],
         item: 'calm-pendant',
       }),
       mk('kirkskate', { moves: ['eerie-whisper', 'soul-siphon', 'wraith-raid', 'steady-breath'] }),
       mk('newtflick', { moves: ['lingering-dread', 'fin-blade', 'eerie-whisper', 'hold-fast'] }),
       mk('limbopus', {
-        moves: ['lingering-dread', 'soul-siphon', 'steady-breath', 'hold-fast'],
+        moves: ['lingering-dread', 'soul-siphon', 'steady-breath', 'wisp-bolt'],
         item: 'bark-vest',
       }),
     ],
@@ -141,7 +138,7 @@ const pinecrest = {
       ],
       intro: ['Mind the candles. They go out when you lose.'],
       defeat: ['Dark already? That was quick.'],
-      after: ['Normal moves pass through my Kindrels. Bring Dark ones.'],
+      after: ['My ghosts heal as they go. Hit harder than they heal: Dark moves bite.'],
     }),
     trainer({
       id: 'fjord-hall-pinecrest-2',
@@ -157,7 +154,7 @@ const pinecrest = {
       ],
       intro: ['I sweep this hall every evening. You are in the way.'],
       defeat: ['Fine. Walk on, then.'],
-      after: ['I ring the small bell. Halvard rings the big one.'],
+      after: ['Confused? Switch out and it clears. Recover wakes a sleeper.'],
     }),
     trainer({
       id: 'fjord-hall-pinecrest-3',
@@ -173,7 +170,7 @@ const pinecrest = {
       ],
       intro: ['You cannot hit what you cannot see.'],
       defeat: ['You saw well enough.'],
-      after: ['The mist hides Ghost Kindrels. Dark moves find them.'],
+      after: ['They drain what they deal. A long fight is Halvard’s fight.'],
     }),
   ],
 };
@@ -223,7 +220,7 @@ const windroost = {
       ],
       intro: ['Up here, the first strike is the only strike.'],
       defeat: ['Then I struck second.'],
-      after: ['Electric and Ice moves knock fliers down fast.'],
+      after: ['Up here, the first strike wins. Priority moves strike first.'],
     }),
     trainer({
       id: 'fjord-hall-windroost-2',
@@ -239,7 +236,7 @@ const windroost = {
       ],
       intro: ['Feel that draught? Brynja keeps the doors open.'],
       defeat: ['Blown clean off the ledge.'],
-      after: ['The updraft is stronger at the top. Hold on to your hat.'],
+      after: ['The wind I call lasts four turns. Guard or switch and it dies down.'],
     }),
     trainer({
       id: 'fjord-hall-windroost-3',
@@ -255,7 +252,7 @@ const windroost = {
       ],
       intro: ['My birds have watched you since the stairs.'],
       defeat: ['They will watch you leave, too.'],
-      after: ['My gulls nest on the ledge. Don’t step on the eggs.'],
+      after: ['Slow them down and the race turns. Brynja chills you before she strikes.'],
     }),
   ],
 };
@@ -305,7 +302,7 @@ const beaconholm = {
       ],
       intro: ['Every dent tells me something. Make one.'],
       defeat: ['That one tells me plenty.'],
-      after: ['Metal shrugs off most things. Fire, though, it does not like.'],
+      after: ['Walls and venom wear you down slowly. Fire melts metal.'],
     }),
     trainer({
       id: 'fjord-hall-beaconholm-2',
@@ -321,7 +318,7 @@ const beaconholm = {
       ],
       intro: ['Hold still. This needs a steady seam.'],
       defeat: ['Seam split. Good hit.'],
-      after: ['A Fighting move cracks a weld. Remember that for Torvald.'],
+      after: ['Plate Up stops physical hits, not special ones. Remember that for Torvald.'],
     }),
     trainer({
       id: 'fjord-hall-beaconholm-3',
@@ -340,7 +337,7 @@ const beaconholm = {
       ],
       intro: ['Heavy loads, heavy hitters. Ready?'],
       defeat: ['Dropped the load. Torvald is up the ramp.'],
-      after: ['Torvald has the heaviest team in the isles. Bring Fire.'],
+      after: ['Shards bite every Kindrel you send in. Switch less; pick your answer once.'],
     }),
   ],
 };
@@ -394,7 +391,7 @@ const steamholt = {
       ],
       intro: ['The water is lovely. The battle is not.'],
       defeat: ['Out you go, then. Mind the steps.'],
-      after: ['Water and Rock moves keep this hall cool.'],
+      after: ['Each Kindle makes the next blast hotter. Hit it before it stacks.'],
     }),
     trainer({
       id: 'fjord-hall-steamholt-2',
@@ -410,7 +407,7 @@ const steamholt = {
       ],
       intro: ['I keep the boilers fed. You look like fuel.'],
       defeat: ['Burnt out. Fair enough.'],
-      after: ['Burns wear you down. A Remedy Tonic clears them.'],
+      after: ['A burn halves your physical hits. Damp Moss keeps it off.'],
     }),
     trainer({
       id: 'fjord-hall-steamholt-3',
@@ -429,7 +426,7 @@ const steamholt = {
       ],
       intro: ['Ottilie smiles. I do not. Let us begin.'],
       defeat: ['All right. I smiled a little.'],
-      after: ['Ottilie hits hard first. Lead with your toughest Kindrel.'],
+      after: ['Ottilie burns your hitters, then Kindles. Never give her a free turn.'],
     }),
   ],
 };
@@ -449,7 +446,7 @@ const northsound = {
     format: 'doubles',
     members: [
       mk('kipscut', {
-        moves: ['fault-line', 'breaker-slam', 'iron-stance', 'hold-fast'],
+        moves: ['fault-line', 'breaker-slam', 'iron-stance', 'guard-breaker'],
         item: 'weighted-band',
       }),
       mk('lomskitter', { moves: ['vortex-lance', 'biting-chill', 'thought-lance', 'hold-fast'] }),
@@ -457,14 +454,14 @@ const northsound = {
         form: 'rheostorm',
         moves: ['numbing-pulse', 'coil-lash', 'ancestral-blast', 'jolt-dash'],
       }),
-      mk('kvalfin', { moves: ['breaker-slam', 'crag-crash', 'regal-poise', 'hold-fast'] }),
+      mk('kvalfin', { moves: ['breaker-slam', 'crag-crash', 'regal-poise', 'ancestral-blast'] }),
       mk('lunspur', {
         form: 'lunswell',
         moves: ['breaker-slam', 'guard-breaker', 'tide-pull', 'quick-step'],
       }),
       mk('lithgaze', {
         form: 'lithglyph',
-        moves: ['miasma-wave', 'crystal-ray', 'calm-focus', 'hold-fast'],
+        moves: ['miasma-wave', 'crystal-ray', 'calm-focus', 'mind-spike'],
         item: 'calm-pendant',
       }),
     ],
@@ -488,7 +485,7 @@ const northsound = {
       ],
       intro: ['Two of us, two of yours. Fair is fair.'],
       defeat: ['Overboard, both of us.'],
-      after: ['In pairs, pick two Kindrels that cover each other.'],
+      after: ['Fault Line shakes everyone but a flier. Stop the shaker first.'],
     }),
     trainer({
       id: 'fjord-hall-northsound-2',
@@ -505,7 +502,7 @@ const northsound = {
       ],
       intro: ['On this deck, everyone pulls together.'],
       defeat: ['You pulled harder.'],
-      after: ['A move that hits both foes saves a whole turn.'],
+      after: ['Hit the one that helps the other. A pair falls apart without its helper.'],
     }),
     trainer({
       id: 'fjord-hall-northsound-3',
@@ -525,7 +522,7 @@ const northsound = {
       ],
       intro: ['I have charted every line you could take.'],
       defeat: ['Except that one. Noted.'],
-      after: ['Protect your partner. A fainted ally leaves you alone.'],
+      after: ['A guarding Kindrel takes nothing this turn. Hit its partner instead.'],
     }),
   ],
 };

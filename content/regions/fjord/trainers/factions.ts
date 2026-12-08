@@ -161,8 +161,12 @@ export const FJORD_FACTION_TRAINERS: readonly (PlacedTrainer & { beat: FjordFact
       mk('leamling', {
         form: 'leamstorm',
         moves: ['coil-lash', 'ancestral-blast', 'numbing-pulse', 'jolt-dash'],
+        item: 'focus-prism',
       }),
-      mk('kvalfin', { moves: ['breaker-slam', 'crag-crash', 'regal-poise', 'hold-fast'] }),
+      mk('kvalfin', {
+        moves: ['breaker-slam', 'crag-crash', 'regal-poise', 'hold-fast'],
+        item: 'weighted-band',
+      }),
       mk('lithgaze', { form: 'lithmurk', moves: ['venom-dose', 'blight-pulse', 'goad', 'crag-crash'] }),
       mk('lampip', {
         moves: ['dawn-ray', 'radiant-mend', 'breaker-slam', 'hold-fast'],
