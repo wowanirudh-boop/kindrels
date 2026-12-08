@@ -4,7 +4,7 @@ Branch `claude/no-grind`, from main 9e8795e. Owner decision 2026-12-09 ("1+2"), 
 
 ## Ruling needed (could not reach the integrator: cross-session messages from this session are refused)
 
-**The 25% XP floor (answer 3) conflicts with the brief's "grinding 2 hours on early routes gives far fewer levels than before".** v0.12's own curve already paid less than 25% against foes below about 56% of the recipient's level, so with the floor, grinding *far* weaker foes is faster than before:
+**The 25% XP floor (the integrator's provisional value after the owner's answer 3 rejected 5%) conflicts with the brief's "grinding 2 hours on early routes gives far fewer levels than before".** v0.12's own curve already paid less than 25% against foes below about 56% of the recipient's level, so with the floor, grinding *far* weaker foes is faster than before:
 
 | 2 h on the first region's early routes (180 wild battles), from level 8 / 10 / 12 | reaches |
 |---|---|
@@ -13,7 +13,7 @@ Branch `claude/no-grind`, from main 9e8795e. Owner decision 2026-12-09 ("1+2"), 
 | stall + 25% floor (built now) | 20–24 |
 
 That brief test is therefore **not** in the suite; it is replaced by "over-levelled grinding is never cheaper than at-level and never costs more than 4× the at-level wins", and the two-hour numbers are printed. Options:
-- **A (built):** floor 25%. Grinding at any gap costs at most 4× the at-level wins (12 instead of 3 per level, ~8 min a level at 40 s a battle).
+- **A (built):** floor 25% (provisional). Grinding at any gap costs at most 4× the at-level wins (12 instead of 3 per level, ~8 min a level at 40 s a battle).
 - **B:** M = min(v0.12, max(25%, stall)): over-levelling is never cheaper than in v0.12. Below 25% for foes under ~56% of your level, so it needs the owner. One line in `relativeXpMicro`.
 - **C:** the floor only within some gap (e.g. four steps), v0.12 beyond. Also below 25% there.
 
@@ -22,7 +22,7 @@ That brief test is therefore **not** in the suite; it is replaced by "over-level
 **(a) XP** (`src/engine/progression/xp/xp.ts`): M = max(F, min(2.5, r^2.4) × G).
 - level step s = max(2, round(own level / 20)), about 5%;
 - stall G = 1 while the foe is at most one step below, then ×1/4 per further step: G = 4^−(d − s)/s;
-- floor F = 25% of the equal-level reward (`OVERLEVEL_XP_FLOOR`; the owner's minimum);
+- floor F = 25% of the equal-level reward (`OVERLEVEL_XP_FLOOR`; the integrator's provisional value after the owner rejected 5% as too low; changing it is the owner's call);
 - foes at or above the recipient's level unaffected; cap 2.5×; bench share 0.3 unchanged and still computed per member.
 
 Wins per level grinding a region's wilds (band position 400; yield 1; at-level = 3):
@@ -105,7 +105,7 @@ Proposal: keep 30% on Normal. The research's Casual 50% / Normal 35% / Hard 25% 
 
 ## Genre research (`planning/research/anti-grind.md`)
 
-Used: rec. 1 (steeper-than-series level-gap curve, with the owner's 25% floor in place of 5%); rec. 3 (arrival-level check, built); rec. 10 (recommended level, built in the hall; Map left open). Not built (owner answers): level guard, permadeath, loaned hall teams. Facilities (set style, one rental battle) go to FRONTIER. Rec. 2 measured above.
+Used: rec. 1 (steeper-than-series level-gap curve, with the integrator's provisional 25% floor in place of the 5% the owner rejected); rec. 3 (arrival-level check, built); rec. 10 (recommended level, built in the hall; Map left open). Not built (owner answers): level guard, permadeath, loaned hall teams. Facilities (set style, one rental battle) go to FRONTIER. Rec. 2 measured above.
 
 ## SKILL-AUDIT
 

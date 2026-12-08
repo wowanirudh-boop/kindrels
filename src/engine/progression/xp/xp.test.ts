@@ -81,7 +81,8 @@ describe('XP rewards (creatures-progression §3.3)', () => {
     expect(overLevelFactor(200, 180)).toBe(0.25);
     expect(overLevelFactor(200, 170)).toBe(0.0625);
     expect(overLevelFactor(200, 260)).toBe(1);
-    // Past about two steps the floor holds: a quarter of the equal-level reward (owner, answer 3).
+    // Past about two steps the floor holds: a quarter of the equal-level reward (the integrator's provisional
+    // floor after the owner's answer 3 rejected 5%).
     // v0.12 gave 70, 246, 562 and 211 for these.
     expect(relativeXp(200, 180)).toBe(OVERLEVEL_XP_FLOOR);
     expect(wild(50, 40)).toBe(30);

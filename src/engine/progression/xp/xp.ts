@@ -19,7 +19,8 @@
  * every band. A foe at or above the recipient's level is unaffected (G = 1), so XP still grows
  * against stronger foes, and the bench share keeps working on each member's own level.
  *
- * Under it all is a floor (owner, v0.70 answer 3): M is never below 25% of the equal-level reward,
+ * Under it all is a floor (v0.70; the integrator's provisional 25% after the owner rejected 5%):
+ * M is never below 25% of the equal-level reward,
  * so grinding weaker foes stays a viable path at about a quarter of the at-level rate.
  */
 import { LEVEL_CAP } from '../stats/stats';
@@ -119,9 +120,9 @@ export function levelStep(level: number): number {
 }
 
 /**
- * The floor under M (owner decision v0.70, answer 3): however weak the foe, a win is worth at least
- * this share of the equal-level reward, so grinding stays a viable, slower path. The owner set 25%
- * as the lowest value; going lower needs the owner.
+ * The floor under M (v0.70): however weak the foe, a win is worth at least this share of the
+ * equal-level reward, so grinding stays a viable, slower path (owner answer 3: 5% is too low).
+ * 25% is the integrator's provisional value; changing it is the owner's call.
  */
 export const OVERLEVEL_XP_FLOOR = 0.25;
 const OVERLEVEL_XP_FLOOR_MICRO = Math.round(OVERLEVEL_XP_FLOOR * 1_000_000);

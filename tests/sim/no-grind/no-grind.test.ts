@@ -7,7 +7,7 @@
  * - Under the v0.12 reward the same natural play over-levelled the later halls of every region;
  *   the stall pulls the arrivals back toward the band.
  * - Over-levelled XP: never cheaper than at-level; past the stall's grace it costs up to four
- *   times the at-level wins, never more (the 25% floor, answer 3).
+ *   times the at-level wins, never more (the 25% floor: the integrator's provisional value after answer 3).
  * - Two hours of grinding on early routes, before and after, printed for the report.
  */
 import { describe, expect, it } from 'vitest';
