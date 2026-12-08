@@ -92,7 +92,13 @@ export const AREA = defineArea({
   ],
   seams: [{ edge: 'down', areaId: 'headwater-pass', offset: -2, range: [22, 28] }],
   objects: [
-    { kind: 'sign', id: 'route-sign', x: 22, y: 31, text: 'Cinderfen. Mind the soft crust. Strong wild Kindrels: the last hall of the delta is here.' },
+    {
+      kind: 'sign',
+      id: 'route-sign',
+      x: 22,
+      y: 31,
+      text: 'Cinderfen. Mind the soft crust. Strong wild Kindrels: the last hall of the delta is here.',
+    },
     { kind: 'sign', id: 'hall-sign', x: 36, y: 10, text: 'Cinderfen Hall: fire.' },
     { kind: 'sign', id: 'vent-sign', x: 7, y: 12, text: 'Steam-vent tubes. Bring a light.' },
     // Track ENTRY-tidewater: a traveller with tips.

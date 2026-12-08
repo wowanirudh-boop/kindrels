@@ -418,7 +418,10 @@ export class WorldSystems {
 
   /** The movement system was blocked; a closed gate says why, once per approach. */
   onBlocked(e: { reason: string; gate?: CompiledGate; dir?: Direction }): void {
-    if (e.reason === 'board') return this.askBoard(e.dir);
+    if (e.reason === 'board') {
+      this.askBoard(e.dir);
+      return;
+    }
     if (e.reason !== 'gate-closed' || !e.gate || this.busy()) return;
     if (this.closedGateShown === e.gate.id) return;
     this.closedGateShown = e.gate.id;
