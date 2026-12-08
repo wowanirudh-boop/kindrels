@@ -56,7 +56,17 @@ Council plans:
 |---|---|---|---|---|---|
 
 
-Next: protecting the win condition in doubles (ally guard), combo set-up turns, and a doubles pass for `doublesSynergy`.
+## Milestone 3 (this head): protecting the win condition
+
+- Brace (any Call with a damage-taken multiplier) aimed at the win condition is worth `BRACE_WINCON` (20) per unit of its knockout chance that turn. Expert and Master consider Brace in their Call variants. Smart's rule-based Calls do not include Brace, so Smart does not brace for the plan.
+- No catalog move carries the ally guard (`guardAlly`), so a doubles plan protects its sweeper through Brace and the win condition's extra knockout weight. A doubles trainer that wants a guard move needs content first.
+
+## Open items and notes for the integrator
+
+- **Overlap with SKILL-AUDIT.** `claude/skill-audit` has its own measurement tools (`tools/skill-audit/`). This track's harness (`tests/sim/balance/skillGap.ts`) is the API the region tracks were told to use. If the two masher definitions differ, merging them is the integrator's call.
+- **Leader targets.** The region tracks own the leader targets. A first-hall master at k 0 is cut to three low-level Kindrels on AI tier 1 (the first-leg easing), so the masher wins there (baseline 1.00). The masher target cannot hold for first halls without changing the approved first-leg easing, which is an owner decision.
+- **Over-levelling target.** For the rivals, the masher's gain from +5 levels is larger with plans (+0.22 against +0.14). The plan lowers the masher's base rate more than its over-levelled rate. Sample: 50 battles per row.
+- Not done: combo set-up turns (the AI already values key combos, but it does not plan a turn ahead to enable one), and a `doublesSynergy` pass beyond Coordinate and key combos.
 
 
 ## API for region tracks
