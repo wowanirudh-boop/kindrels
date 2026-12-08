@@ -8,6 +8,7 @@ import type Phaser from 'phaser';
 import { CONTENT } from '../../../content';
 import { COMBO_WORKSHOP_COMMAND } from '../../../content/_lib/townsfolk';
 import { FACILITIES } from '../../../content/endgame/facilities';
+import { LOAN_LADDER } from '../../../content/endgame/rentals';
 import { HORIZON_TRIGGERS } from '../../../content/hub/world/horizonScripts';
 import { HUB_TRIGGERS } from '../../../content/hub/world/scripts';
 import { HUSH_CHARM_ID } from '../../../content/items/traversal';
@@ -159,6 +160,10 @@ export interface PlayTestApi {
       objective: string;
       /** The foe side gave two actions in some turn (a boss). */
       foeActedTwice: boolean;
+      /** The battle's switch-offer rule (off in facilities: set style). */
+      switchOffer: boolean;
+      /** The player side's Kindrel uids (a Loan Ladder battle fields loaned ones). */
+      playerUids: string[];
       winner: number | 'draw';
       turns: number;
     } | null;
@@ -975,7 +980,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       endgame: () => {
         const e = lastEndgame;
         const facilities: Record<string, { runs: number; totalWins: number; streak: number | null }> = {};
-        for (const def of FACILITIES) {
+        for (const def of [...FACILITIES, LOAN_LADDER]) {
           const r = spireRecord(g, def);
           facilities[def.id] = { runs: r.runs, totalWins: r.totalWins, streak: r.run?.streak ?? null };
         }
@@ -987,6 +992,8 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
                 actionsPerTurn: e.prepared.setup.rules.actionsPerTurn,
                 objective: e.prepared.setup.rules.objective.kind,
                 foeActedTwice: e.result.commandLog.some(([, foe]) => foe.actions.length >= 2),
+                switchOffer: e.prepared.setup.rules.switchOffer !== false,
+                playerUids: e.prepared.setup.sides[0].roster.map((k) => k.uid as string),
                 winner: e.result.winner,
                 turns: e.result.turns,
               }

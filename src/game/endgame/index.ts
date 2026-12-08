@@ -6,6 +6,7 @@ export * from './global';
 export * from './hub';
 export * from './journey';
 export * from './lateSave';
+export * from './loan';
 export * from './spire';
 export * from './tournament';
 export * from './trials';
