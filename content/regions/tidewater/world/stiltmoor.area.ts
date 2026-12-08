@@ -6,6 +6,7 @@
  * drowned catacombs.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { TIDEWATER_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -112,8 +113,13 @@ const TOWN = defineArea({
     { kind: 'npc', id: 'hall-watcher', x: 24, y: 14, facing: 'down' },
     { kind: 'npc', id: 'fish-seller', x: 19, y: 17, facing: 'up' },
     { kind: 'npc', id: 'lamp-lighter', x: 31, y: 17, facing: 'up' },
-    { kind: 'npc', id: 'house-mover', x: 36, y: 16, facing: 'up' },
+    { kind: 'npc', id: 'house-mover', x: 36, y: 16, facing: 'up', wander: { radius: 2 } },
     { kind: 'npc', id: 'flats-guide', x: 41, y: 14, facing: 'down' },
+    // NPC-REGION: living NPCs and pickups (track NPC-REGION).
+    { kind: 'npc', id: 'gatekeeper', x: 2, y: 16, facing: 'right' },
+    { kind: 'npc', id: 'dock-cook', x: 12, y: 16, facing: 'up' },
+    { kind: 'npc', id: 'gull-child', x: 9, y: 15, facing: 'down', wander: { radius: 2 } },
+    pickup(41, 1, 'keen-orb', { hidden: true }),
   ],
   spawn: { x: 2, y: 15, facing: 'right' },
 });

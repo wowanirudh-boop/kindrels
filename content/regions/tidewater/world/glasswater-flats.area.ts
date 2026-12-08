@@ -7,6 +7,7 @@
  * and a water channel in the south edge lead (by water) into Eveningtide Flats.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { TIDEWATER_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -57,6 +58,10 @@ export const AREA = defineArea({
     // Track ENTRY-tidewater: a traveller with tips.
     { kind: 'npc', id: 'tide-hiker', x: 10, y: 22, facing: 'up' },
     { kind: 'npc', id: 'flats-traveller', x: 44, y: 20, facing: 'left' },
+    // NPC-REGION: living NPCs and pickups (track NPC-REGION).
+    { kind: 'npc', id: 'reed-cutter', x: 40, y: 22, facing: 'left' },
+    pickup(57, 7, 'field-orb', { qty: 2 }),
+    pickup(1, 23, 'mending-salve', { hidden: true }),
   ],
   habitats: [
     { habitatId: 'glasswater-saltgrass', rect: [8, 8, 8, 5] },

@@ -4,6 +4,7 @@
  * east exit at rows 10-11.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { TIDEWATER_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -65,6 +66,9 @@ export const AREA = defineArea({
   objects: [
     // Track ENTRY-tidewater: a traveller with tips.
     { kind: 'npc', id: 'maze-traveller', x: 2, y: 23, facing: 'right' },
+    // NPC-REGION: living NPCs and pickups (track NPC-REGION).
+    pickup(44, 1, 'remedy-tonic'),
+    pickup(1, 29, 'lull-orb', { hidden: true }),
   ],
   spawn: { x: 1, y: 22, facing: 'right' },
 });

@@ -4,6 +4,7 @@
  * east into Upriver Mill.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { TIDEWATER_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -53,6 +54,9 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'route-sign', x: 3, y: 13, text: 'Ricegrass Floodplain. Keep to the dikes.' },
     // Track ENTRY-tidewater: a traveller with tips.
     { kind: 'npc', id: 'dike-hiker', x: 10, y: 13, facing: 'down' },
+    // NPC-REGION: living NPCs and pickups (track NPC-REGION).
+    pickup(54, 1, 'mending-salve'),
+    pickup(54, 27, 'shore-orb', { hidden: true }),
   ],
   habitats: [
     { habitatId: 'floodplain-ricegrass', rect: [6, 4, 14, 6] },

@@ -5,6 +5,7 @@
  * from Glasswater Flats is by water (the Reed Skiff).
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { TIDEWATER_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -111,6 +112,9 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'sluice-sign', x: 35, y: 7, text: 'The sluice weir.' },
     // Track ENTRY-tidewater: a traveller with tips.
     { kind: 'npc', id: 'lighthouse-hiker', x: 28, y: 12, facing: 'right' },
+    // NPC-REGION: living NPCs and pickups (track NPC-REGION).
+    pickup(54, 7, 'field-orb', { qty: 3 }),
+    pickup(1, 28, 'stamina-draught', { hidden: true }),
   ],
   habitats: [
     { habitatId: 'eveningtide-saltgrass', rect: [4, 8, 12, 6] },

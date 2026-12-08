@@ -4,6 +4,7 @@
  * north to Delta Crown. Salt pans are open ground without encounters.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { TIDEWATER_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -53,6 +54,9 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'route-sign', x: 3, y: 9, text: 'Leeward Dunes. Soft sand slows the unshod.' },
     // Track ENTRY-tidewater: a traveller with tips.
     { kind: 'npc', id: 'dune-traveller', x: 6, y: 12, facing: 'down' },
+    // NPC-REGION: living NPCs and pickups (track NPC-REGION).
+    pickup(20, 20, 'mending-salve', { qty: 2 }),
+    pickup(58, 1, 'summit-orb', { hidden: true }),
   ],
   habitats: [
     { habitatId: 'leeward-dunes', rect: [3, 2, 36, 7] },
