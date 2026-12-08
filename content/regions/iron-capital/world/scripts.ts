@@ -10,6 +10,7 @@ import type { EventCmd } from '../../../../src/contracts/story';
 import { storeId } from '../../../_lib/services';
 import { sideQuest } from '../../../_lib/sideQuest';
 import { hallWon, react, type TownTrigger, townsfolkFor } from '../../../_lib/townsfolk';
+import { PETITION_SIGNERS, withErrand } from './quests';
 import { STORE_REGULAR } from './services';
 
 export interface HookTrigger {
@@ -332,19 +333,22 @@ export const IRON_CAPITAL_MORE_FOLK: readonly TownTrigger[] = [
     ),
   ),
   // Grainhold: the fighting hall and the co-op.
-  T.folk(
-    'grainhold',
-    'grainhold-miller',
-    'Miller',
-    react(
-      {
-        lines: [
-          ['Our hall trains fighting types. Hannes Pflug runs it like the co-op.'],
-          ['Air, psychic and light moves beat fighting types.'],
-        ],
-      },
-      { flag: FIGHTING_CREST, lines: [['Pflug shook your hand? Then the whole co-op will.']] },
+  withErrand(
+    T.folk(
+      'grainhold',
+      'grainhold-miller',
+      'Miller',
+      react(
+        {
+          lines: [
+            ['Our hall trains fighting types. Hannes Pflug runs it like the co-op.'],
+            ['Air, psychic and light moves beat fighting types.'],
+          ],
+        },
+        { flag: FIGHTING_CREST, lines: [['Pflug shook your hand? Then the whole co-op will.']] },
+      ),
     ),
+    PETITION_SIGNERS.miller,
   ),
   T.folk('grainhold', 'grainhold-beekeeper', 'Beekeeper', [
     ['The co-op keeps a pair of Dune Treads. Deep sand won’t slow you in them.'],
@@ -650,45 +654,28 @@ export const IRON_CAPITAL_TOWNSFOLK: readonly TownTrigger[] = [
   T.folk(storeId('canal-ward'), STORE_REGULAR, 'Regular Luka', [
     ['A Terra Charm makes the holder’s terra moves hit harder.', 'Handy against the grid keeper.'],
   ]),
-  T.folk(
-    'canal-ward',
-    'dockmaster',
-    'Dockmaster',
-    react(
-      {
-        lines: [
-          ['The skiff in that crate is yours. The basin runs out to Tideway Cut and the port.'],
-          ['Barges carry depot crates out to Portwatch at night. Not my cargo. I only count them.'],
-        ],
-      },
-      {
-        flag: STORY_DONE,
-        lines: [
-          ['The skiff in that crate is yours. The basin runs out to Tideway Cut and the port.'],
-          ['The night barges have stopped. I count ducks now. Better company.'],
-        ],
-      },
+  withErrand(
+    T.folk(
+      'canal-ward',
+      'dockmaster',
+      'Dockmaster',
+      react(
+        {
+          lines: [
+            ['The skiff in that crate is yours. The basin runs out to Tideway Cut and the port.'],
+            ['Barges carry depot crates out to Portwatch at night. Not my cargo. I only count them.'],
+          ],
+        },
+        {
+          flag: STORY_DONE,
+          lines: [
+            ['The skiff in that crate is yours. The basin runs out to Tideway Cut and the port.'],
+            ['The night barges have stopped. I count ducks now. Better company.'],
+          ],
+        },
+      ),
     ),
-  ),
-  T.folk(
-    'canal-ward',
-    'canal-lockkeeper',
-    'Lockkeeper',
-    react(
-      {
-        lines: [
-          ['Lock Nine. Water up, water down. Gossip only ever goes up.'],
-          ['Talk is a train leaves the depots every draw night. Nobody says where it goes.'],
-        ],
-      },
-      {
-        flag: STORY_DONE,
-        lines: [
-          ['Lock Nine. Water steady. Gossip still rising, but the cheerful kind.'],
-          ['They say the Speaker read for an hour. My cousin timed it.'],
-        ],
-      },
-    ),
+    PETITION_SIGNERS.dockmaster,
   ),
   T.folk(
     'canal-ward',
@@ -967,26 +954,6 @@ export const IRON_CAPITAL_TOWNSFOLK: readonly TownTrigger[] = [
   ]),
   T.folk(
     'quarrytown',
-    'quarry-foreman',
-    'Foreman',
-    react(
-      {
-        lines: [
-          ['Take the survey pick on the rack. Down in the deep mines, it finds the soft spots.'],
-          ['The Ministry pays on time for our stone. I’ll give them that much.'],
-        ],
-      },
-      {
-        flag: STORY_DONE,
-        lines: [
-          ['Take the survey pick on the rack. Down in the deep mines, it finds the soft spots.'],
-          ['The Ministry still buys our stone. Asks for less of it now. Funny, that.'],
-        ],
-      },
-    ),
-  ),
-  T.folk(
-    'quarrytown',
     'quarry-driller',
     'Driller',
     react(
@@ -1158,30 +1125,29 @@ export const IRON_CAPITAL_TOWNSFOLK: readonly TownTrigger[] = [
       { flag: FIRE_CREST, lines: [['Brand gave you his crest and kept his kilns lit. A good day.']] },
     ),
   ),
-  T.folk(
-    'timberfall',
-    'timberfall-sawyer',
-    'Sawyer',
-    react(
-      {
-        lines: [
-          ['Loud out here? It’s louder in the mill!'],
-          ['My partner sleeps up in the mill loft till draw night’s done. Safer up there. Probably.'],
-        ],
-      },
-      {
-        flag: STORY_DONE,
-        lines: [
-          ['Loud out here? It’s louder in the mill!'],
-          ['My partner’s back down from the loft. No more draw nights!'],
-        ],
-      },
+  withErrand(
+    T.folk(
+      'timberfall',
+      'timberfall-sawyer',
+      'Sawyer',
+      react(
+        {
+          lines: [
+            ['Loud out here? It’s louder in the mill!'],
+            ['My partner sleeps up in the mill loft till draw night’s done. Safer up there. Probably.'],
+          ],
+        },
+        {
+          flag: STORY_DONE,
+          lines: [
+            ['Loud out here? It’s louder in the mill!'],
+            ['My partner’s back down from the loft. No more draw nights!'],
+          ],
+        },
+      ),
     ),
+    PETITION_SIGNERS.sawyer,
   ),
-  T.folk('timberfall', 'timberfall-forester', 'Forester', [
-    ['The logging roads run west to the sawmill trail. Fern thickets either side.'],
-    ['Wild Kindrels nest in the ferns. Walk loud and they’ll mostly let you be.'],
-  ]),
 ];
 
 // NPC-REGION: living NPCs (track NPC-REGION, iron-capital). Gifts, the type-matchup tutor, the
@@ -1232,6 +1198,9 @@ export const BOLT_QUEST = sideQuest('iron-capital', {
   after: [['Bolt waits by the door. So do we.', 'Thank you for asking. Nobody else did.']],
 });
 export const IRON_CAPITAL_QUESTS = [BOLT_QUEST.quest];
+// TOWNLIFE-iron-capital: one quest per town (`quests.ts`); its givers and the people on the roads.
+export { IRON_CAPITAL_QUEST_FOLK, IRON_CAPITAL_TOWN_QUESTS } from './quests';
+export { IRON_CAPITAL_ROAD_FOLK } from './roads';
 
 export const IRON_CAPITAL_NPC_LIFE: readonly TownTrigger[] = [
   ...BOLT_QUEST.triggers,
@@ -1337,3 +1306,13 @@ export const IRON_CAPITAL_NPC_LIFE: readonly TownTrigger[] = [
     after: [['Give the moss to a Kindrel to hold.', 'It can’t be burned while it holds it.']],
   }),
 ];
+
+export { CANAL_WARD_ROOM_FOLK } from './rooms-canal-ward';
+// TOWNLIFE-iron-capital: the people in each town's homes, workshops and landmarks.
+export { CINDER_GATE_ROOM_FOLK } from './rooms-cinder-gate';
+export { FOUNDRY_WARD_ROOM_FOLK } from './rooms-foundry-ward';
+export { GRAINHOLD_ROOM_FOLK } from './rooms-grainhold';
+export { OLD_QUARTER_ROOM_FOLK } from './rooms-old-quarter';
+export { PORTWATCH_ROOM_FOLK } from './rooms-portwatch';
+export { QUARRYTOWN_ROOM_FOLK } from './rooms-quarrytown';
+export { TIMBERFALL_ROOM_FOLK } from './rooms-timberfall';

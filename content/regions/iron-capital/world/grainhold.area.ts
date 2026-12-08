@@ -84,6 +84,7 @@ const TOWN = defineArea({
     { edge: 'right', areaId: 'quarry-track', offset: 0, range: [13, 18] },
   ],
   objects: [
+    { kind: 'npc', id: 'grainhold-ploughwife', x: 17, y: 12, facing: 'down' },
     // NPC-REGION: living NPCs and pickups.
     { kind: 'npc', id: 'grainhold-dairymaid', x: 42, y: 10, facing: 'left' },
     pickup(42, 1, 'meadow-orb', { qty: 2 }),

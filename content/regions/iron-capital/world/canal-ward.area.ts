@@ -85,6 +85,7 @@ const TOWN = defineArea({
     { edge: 'down', areaId: 'tideway-cut', offset: 0, range: [14, 31] },
   ],
   objects: [
+    { kind: 'npc', id: 'canal-inspector', x: 38, y: 23, facing: 'left' },
     // NPC-REGION: living NPCs and pickups.
     { kind: 'npc', id: 'canal-tinker', x: 40, y: 8, facing: 'left' },
     pickup(39, 24, 'deep-salve', { hidden: true }),

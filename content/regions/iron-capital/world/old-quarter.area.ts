@@ -92,6 +92,7 @@ const TOWN = defineArea({
     { edge: 'right', areaId: 'harvest-lane', offset: 0, range: [13, 18] },
   ],
   objects: [
+    { kind: 'npc', id: 'quarter-petitioner', x: 30, y: 12, facing: 'down' },
     // NPC-REGION: living NPCs and pickups.
     { kind: 'npc', id: 'quarter-bookseller', x: 41, y: 20, facing: 'left' },
     pickup(42, 28, 'dusk-orb', { hidden: true }),

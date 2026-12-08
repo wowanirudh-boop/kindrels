@@ -88,6 +88,7 @@ const TOWN = defineArea({
   ],
   seams: [{ edge: 'left', areaId: 'tideway-cut', offset: 0, range: [12, 19] }],
   objects: [
+    { kind: 'npc', id: 'portwatch-netmender', x: 12, y: 9, facing: 'left' },
     // NPC-REGION: living NPCs and pickups.
     { kind: 'npc', id: 'portwatch-fishwife', x: 30, y: 18, facing: 'left' },
     pickup(6, 25, 'deep-salve', { hidden: true }),
