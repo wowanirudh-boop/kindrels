@@ -24,15 +24,27 @@ Track COMBOS (owner direction, 8 Dec 2026: close every gap between the GDD and t
 - Related existing e2e re-run on all three projects after merging `origin/main` (combos, menu-w1, kindrel, slice-menu, slice play, fast-travel, tidewater, battle offer): 82 passed, 0 failed, 14 skipped by the specs' own project filters.
 - Mastery to reach each step at equal level (1.5 points per use): basic ≈ 6 uses of each move, custom ≈ 24, reactive ≈ 38, signature ≈ 54.
 
+## v2 (integrator follow-ups, 8 Dec 2026)
+
+The integrator approved rulings 1–7 below (provisional) and asked for three follow-ups.
+
+1. **Early recipes for the regional starters (v0.63).** Of the 24 regional first partners, 13 already reached a basic recipe from moves learned by level 12; 11 did not (Bullfry, Kelpcalf, Rubbun, Kolskink, Dunlurk, Zestink, Tuskpup, Hailcub, Cowlwhip, Urslow, Cogwhorl). Seven new recipes in `content/combos/basic.ts` (combo content only; learnsets unchanged), each a support move then an attack, mostly on the starter's own type: Riptide Spray (tide-pull + spray-shot), Dug-In Splatter (dig-in + mud-fling), Choking Prick (foul-mist + venom-prick), Granite Volley (granite-set + pebble-shot), Mocking Nip (sneer + sly-nip), Orbit Flick (orbit-shift + stardust-flick), Riveting Stare (stare-down + rivet-tap). Sim test: `tests/sim/combos/starter-recipes.test.ts` (each of the 24 at level 12, rank 1 on its moves, has a recipe).
+2. **Combo mastery effect — provisional integrator ruling, mirroring GDD v0.32 for moves.** A combo earns `masteryPerUse(r)` per use (r = mean level of the foes its user faced / its level: 1 point at equal level, 1.5 at most, negligible against much weaker foes), replacing the flat 1 point. Ranks use the move table (8 / 20 / 36 / 56 / 80 points). Each rank lowers the combo's stamina cost by the stamina track's step, 4% (20% at rank 5), never below combat's floor (×0.8), applied to the summed cost before the holder's combo-cost passives. No power or accuracy bonus and no variants: stamina is the combo's main brake (v0.56), and the combo strength decision (v0.57/v0.60) kept power as is. `engine/progression/library/mastery.ts` (`comboMasteryPoints`, `comboMasteryCostMul`), `engine/battle/features/combos.ts`, `engine/progression/pipeline/applyBattle.ts`.
+3. **Combos tab:** each learned combo shows mastery pips, its rank and the saving ("Mastery rank 2: costs 8% less stamina"); its listed cost includes the saving.
+
 ## Deferred
 
-- Combo mastery training (the PlayerCombo `masteryPts` grows by use in `applyBattle`) has no visible effect yet; no GDD number says what it does.
+- Combo mastery gives only the cost saving (see v2 item 2); a richer effect waits for a GDD number.
 - Longer chains and cooperative combo creation (GDD: open).
 - A dedicated workshop sprite/tile; the coach uses the generic townsfolk look.
-- The starters' early learnsets: checked at levels 5, 12 and 20, Brimbub and Puffwick have no basic recipe at 5 or 12 (their first at 20); Dripseed has one at level 5. Recipes are content (`content/combos/basic.ts`); a content pass could give each starter an early recipe.
+- (Done in v2 for the 24 regional starters, which replace Brimbub, Dripseed and Puffwick under v0.63.)
 - Balance: NPC combo kits change late-game NPC strength (kit ≥4: k ≥ 2 for hall masters on Normal, k = 0 for rivals and champions outside the first leg). No balance target test failed; the balance track should re-measure.
 
-## Integrator ruling needed
+## Integrator rulings
+
+Items 1–7 approved (provisional) by the integrator on 8 Dec 2026; v2 item 2 (combo mastery) is a provisional integrator ruling.
+
+### Asked
 
 1. **Where the facility is.** The GDD says "at facility" without naming one. Chosen: the mending house coach (also ECON's move trainer, at the integrator's suggestion) (closest to "a facility the player visits often"). Alternative: one workshop per region.
 2. **Basic combos anywhere.** Read "early predefined basic combos" as needing no facility (the engine's gate already allowed it). Custom and later steps need the workshop.
