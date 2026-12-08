@@ -37,8 +37,9 @@ Other sims. `npm test` (the whole Vitest suite, including `tests/sim/campaign`, 
 ## Checks
 
 - `npm run typecheck`, `biome check`, `layers`, `purity`, `namescan`: pass. `biome` reports one info-level note in `tools/art-review/bakehash.mjs`. It is on the base and not an error.
-- `npm test`: see above (re-run after the merge, below).
-- e2e on desktop, phone-portrait and phone-landscape: `slice/party8.spec.ts`, `screens/menu-w1.spec.ts`, `screens/slice-menu.spec.ts`, `battle/*`, `slice/*`, `saves.spec.ts`. Results in the last section.
+- After `git merge origin/main` (one merge commit, no file changes): `npm run check` exit 0, with Vitest at 260 files, 4143 passed, 1 expected fail and 14 skipped (all on the base).
+- e2e on desktop, phone-portrait and phone-landscape (`npm run build:e2e`, then `playwright test --trace off`): `battle/*`, `slice/*` (including the new `party8.spec.ts`), `screens/menu-w1`, `screens/slice-menu` and `saves` gave **143 passed, 0 failed**. The 46 skipped are those specs' own per-project `test.skip` conditions, and none is new. `endgame/*` and `screens/championship` gave 15 passed, 0 failed, 9 skipped (per-project). No timeout or fps gate was changed.
+- `battle/offer.spec.ts` rewrites switch-k's review screenshots under `planning/switch-k/` when it runs. I restored them and did not commit them.
 
 ## Deferred
 
