@@ -15,8 +15,16 @@ import { capabilitiesFrom } from '../../engine/world/traversal';
 import { gameAudio } from '../audio';
 import { afterBattleAudio } from '../audio/hooks';
 import { BattleView } from '../battle/view';
-import { campaignAreaEntered, campaignWake, campaignWorldInputs, registerCampaign } from '../campaign/play';
+import {
+  campaignAreaEntered,
+  campaignWake,
+  campaignWorldInputs,
+  regionName,
+  registerCampaign,
+} from '../campaign/play';
+import { runShop } from '../campaign/shop';
 import { createEndgamePort } from '../endgame/play';
+import { gameGoal, gameGoalData } from '../story/goalData';
 import { applyStoryTestHooks, readStoryTestHooks, StoryPlay } from '../story/play';
 import { contentAreaSources } from '../world/areas';
 import { playerLookIndex } from '../world/render/actors/resolve';
@@ -27,7 +35,14 @@ import { type WorldInventory, WorldSystems } from '../world/systems/WorldSystems
 import { WORLD_SCENE_KEY, WorldScene, type WorldSceneData } from '../world/WorldScene';
 import type { AfterBattle, SliceGame } from './game';
 import { createSliceHud, type SliceHud } from './menu';
-import { CHAPTER_0_DONE, CHAPTER_0_SOURCE, chapter0Pending, chapter0Script } from './story';
+import {
+  CHAPTER_0_DONE,
+  CHAPTER_0_SOURCE,
+  CONTROLS_TAUGHT_FLAG,
+  chapter0Pending,
+  chapter0Script,
+  ENSURE_PARTNER_COMMAND,
+} from './story';
 import { HEAL_COMMAND, SLICE_TRIGGERS, withSlicePlacements } from './world';
 
 const HUSH_CHARM = HUSH_CHARM_ID as ItemId;
@@ -203,12 +218,53 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
   };
   let uiRef: ReturnType<typeof createKitUi> | null = null;
 
+  /** The region of an area ('hub' on campus). */
+  const regionOf = (areaId: string) => cache.get(areaId)?.meta.regionId;
+  /** The goal line's data (track STORY1): area names from the compiled areas. */
+  const goalData = gameGoalData((id) => cache.get(id)?.meta.name);
+
+  /** The controls, taught once when the player first walks free (track STORY1). */
+  const teachControls = (s: WorldSystems) => {
+    if (g.flags.get()[CONTROLS_TAUGHT_FLAG as never] === true) return;
+    s.scripts.setFlag(CONTROLS_TAUGHT_FLAG as never, true);
+    hud?.guide.showHints(
+      [
+        { actions: ['up', 'left', 'down', 'right'], label: 'Move' },
+        { actions: ['run'], label: 'Hold to run' },
+        { actions: ['confirm'], label: 'Talk, read signs' },
+        { actions: ['menu'], label: 'Menu: party, bag, map and your goal' },
+      ],
+      12_000,
+    );
+  };
+
   /** Chapter 0 on the first hub entry of a new game (bible §3); once per session at most. */
   let chapter0Started = false;
   const playChapter0 = (s: WorldSystems, areaId: string) => {
-    if (chapter0Started || !chapter0Pending(g) || cache.get(areaId)?.meta.regionId !== 'hub') return;
+    if (chapter0Started || !chapter0Pending(g) || regionOf(areaId) !== 'hub') return;
     chapter0Started = true;
-    void s.scripts.run(chapter0Script(), { region: 'hub', source: CHAPTER_0_SOURCE });
+    hud?.guide.showHints([{ actions: ['confirm'], label: 'Next line' }], 6000);
+    void s.scripts.run(chapter0Script(), { region: 'hub', source: CHAPTER_0_SOURCE }).then((r) => {
+      if (r === 'done' && systems === s) teachControls(s);
+    });
+  };
+
+  /**
+   * The first-partner safety net (planning/decisions/story1.md D1): outside the hub with no
+   * partner, after the area's own scripts (scripts run one after another).
+   */
+  const ensurePartner = (s: WorldSystems, areaId: string) => {
+    const region = regionOf(areaId);
+    if (g.hasStarter() || !region || region === 'hub') return;
+    void s.scripts.run([{ cmd: ENSURE_PARTNER_COMMAND }], { region, source: 'story:ensure-partner' });
+  };
+
+  /** The area banner: the area's name, and the region's below it. */
+  const announceArea = (areaId: string) => {
+    const meta = cache.get(areaId)?.meta;
+    if (!meta) return;
+    const sub = meta.regionId === 'hub' ? 'Meridian University' : regionName(meta.regionId);
+    hud?.guide.showArea(meta.name, sub !== meta.name ? sub : undefined);
   };
 
   const data: WorldSceneData = {
@@ -245,6 +301,15 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         itemName: (id) => CONTENT.items.get(id)?.name ?? id,
         digTable: (areaId) => campaign.digTable(cache.get(areaId)?.meta.regionId),
         save,
+        // Town healers and shops (track STORY1): the generic `heal` and `shop` commands.
+        services: {
+          heal: async () => {
+            g.healAll();
+            gameAudio().heal();
+            await host.wait(300);
+          },
+          shop: () => runShop(g, ui),
+        },
       });
       // Clues and regard go to the story slice; rival slots stay inert (./story).
       storyPlay.register(s.scripts);
@@ -256,16 +321,19 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         await host.wait(300);
       });
       systems = s;
-      playChapter0(s, start.areaId);
-      storyPlay.onArea(cache.get(start.areaId)?.meta.regionId);
-      if (storyStart?.areaId) s.scripts.enterArea(start.areaId);
       hud = createSliceHud({
         game: g,
         busy: () => s.busy() || inBattle,
         save: () => saveNow(),
         extras: () => storyPlay.menuExtras(),
+        goal: () => gameGoal(g, goalData, regionOf(g.world.get().position.areaId)),
         ...(o.quit ? { quit: o.quit } : {}),
       });
+      playChapter0(s, start.areaId);
+      storyPlay.onArea(cache.get(start.areaId)?.meta.regionId);
+      if (storyStart?.areaId) s.scripts.enterArea(start.areaId);
+      announceArea(start.areaId);
+      ensurePartner(s, start.areaId);
       // Autosave on every area change (after the systems record the visit).
       const hook: WorldSystemsHook = {
         busy: () => s.busy() || inBattle || (hud?.isOpen() ?? false),
@@ -275,6 +343,8 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
           campaignAreaEntered(g, e.to);
           playChapter0(s, e.to);
           storyPlay.onArea(cache.get(e.to)?.meta.regionId);
+          announceArea(e.to);
+          ensurePartner(s, e.to);
           s.requestSave();
         },
         onBlocked: (e) => s.onBlocked(e),

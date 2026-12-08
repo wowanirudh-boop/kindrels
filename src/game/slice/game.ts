@@ -338,7 +338,9 @@ export class SliceGame {
         level: STARTER_LEVEL,
         capture: {
           method: 'starter',
-          regionId: 'tidewater' as RegionId,
+          // Counts as caught in the first region entered (owner question m1): the expedition
+          // under way when the partner joins; Tidewater for an old save with none.
+          regionId: this.world.get().activeRegion ?? ('tidewater' as RegionId),
           gameDay: this.world.get().gameDay,
           realTime: this.now(),
           level: STARTER_LEVEL,

@@ -35,12 +35,26 @@ export const STARTER_OFFER_COMMAND = 'slice.starterOffer';
 export const CHAPTER_DONE_COMMAND = 'slice.chapterDone';
 /** The story runtime's commands that stay inert when no story runtime is given. */
 export const INERT_STORY_COMMANDS = ['story.rivalSlot'] as const;
+/** Set once the HUD has shown the control hints (track STORY1). */
+export const CONTROLS_TAUGHT_FLAG = 'hub-controls-taught';
 /** The script source name of chapter 0 (for logs and tests). */
 export const CHAPTER_0_SOURCE = 'story:chapter-0';
 
+/**
+ * The first-partner safety net (planning/decisions/story1.md D1): run on entering an area outside
+ * the hub while the player has no partner, after the area's own scripts. A region's own offer
+ * runs first, so this then does nothing.
+ */
+export const ENSURE_PARTNER_COMMAND = 'story.ensurePartner';
+export const ENSURE_PARTNER_SPEAKER = 'Gate keeper';
+export const ENSURE_PARTNER_LINES = [
+  'Welcome! You must be the new student. You don’t have a partner yet?',
+  'Every new student meets a young Kindrel here. Come and see who chooses you.',
+] as const;
+export const ENSURE_PARTNER_AFTER = 'There. Look after each other out there.';
+
 /** The prompt above the three starters. */
-export const STARTER_PROMPT =
-  'Three young Kindrels edge out from the shade of the boardwalk. Which one comes to you?';
+export const STARTER_PROMPT = 'Three young Kindrels edge closer, curious. Which one comes to you?';
 
 /** True when a game should play chapter 0 on entering the hub. */
 export function chapter0Pending(g: SliceGame): boolean {
@@ -108,13 +122,21 @@ export function registerSliceStory(
   scripts.registerCommand(CHAPTER_DONE_COMMAND, (c) => {
     if (c.chapter === 0) g.markChapterSeen(0);
   });
-  scripts.registerCommand(STARTER_OFFER_COMMAND, async (_c, api) => {
+  const offer = async (rt: Parameters<CommandHandler>[1]['runtime']) => {
     if (g.hasStarter()) return;
     const labels = STARTER_FORMS.map((id) => starterLabel(g, id));
-    const i = await api.runtime.choose(undefined, [STARTER_PROMPT], labels);
+    const i = await rt.choose(undefined, [STARTER_PROMPT], labels);
     const formId = STARTER_FORMS[i] ?? STARTER_FORMS[0];
     if (!formId) return;
     const k = g.chooseStarter(formId);
-    await api.runtime.say(undefined, [`${formName(g.db, k.formId)} joined you as your partner.`]);
+    await rt.say(undefined, [`${formName(g.db, k.formId)} joined you as your partner.`]);
+  };
+  scripts.registerCommand(STARTER_OFFER_COMMAND, (_c, api) => offer(api.runtime));
+  // The safety net (planning/decisions/story1.md D1): a region's first area with no partner yet.
+  scripts.registerCommand(ENSURE_PARTNER_COMMAND, async (_c, api) => {
+    if (g.hasStarter()) return;
+    for (const line of ENSURE_PARTNER_LINES) await api.runtime.say(ENSURE_PARTNER_SPEAKER, [line]);
+    await offer(api.runtime);
+    if (g.hasStarter()) await api.runtime.say(ENSURE_PARTNER_SPEAKER, [ENSURE_PARTNER_AFTER]);
   });
 }

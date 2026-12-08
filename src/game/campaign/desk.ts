@@ -12,7 +12,7 @@
  * Booking runs `startExpedition`, which fixes the band and opens the region's campus gate;
  * a revisit runs `startRevisit`. The option building is pure (`deskOptions`) for tests.
  */
-import { TIDEWATER_BOOKED_FLAG } from '../../../content/hub/world/scripts';
+import { HUB_GATE_NAMES, TIDEWATER_BOOKED_FLAG } from '../../../content/hub/world/scripts';
 import { bandFor, completedRegionCount, type LevelBand } from '../../contracts/bands';
 import { type FlagId, REGION_IDS, type RegionId } from '../../contracts/ids';
 import type { WorldState } from '../../contracts/world';
@@ -42,6 +42,18 @@ export interface DeskOption {
 function nameOf(id: RegionId): string {
   return regionPack(id)?.def.name ?? id;
 }
+
+/** "The east gate is open." (the campus gate to the region; track STORY1). */
+function gateOpen(id: RegionId): string {
+  const gate = HUB_GATE_NAMES[id];
+  return gate ? `The ${gate} is open.` : 'The gate is open.';
+}
+
+/** What the clerk says first to a player with no partner and no trip booked (track STORY1). */
+export const DESK_FIRST_TRIP_LINES = [
+  'First trip? Pick any open region. They all welcome new students.',
+  'A keeper meets you at the region’s gate and helps you find your first partner.',
+] as const;
 
 /** The band a booking would get: the stored band, else the band for the current count k. */
 export function bookingBand(world: WorldState, id: RegionId): LevelBand {
@@ -89,18 +101,18 @@ export function applyDeskAction(
         const next = startExpedition(world, action.region);
         return {
           world: next,
-          line: `Booked: an expedition to the ${nameOf(action.region)}. The gate is open.`,
+          line: `Booked: an expedition to the ${nameOf(action.region)}. ${gateOpen(action.region)}`,
         };
       }
       case 'underway':
         return {
           world,
-          line: `Your expedition to the ${nameOf(action.region)} is under way; the gate is open.`,
+          line: `Your expedition to the ${nameOf(action.region)} is under way. ${gateOpen(action.region)}`,
         };
       case 'revisit':
         return {
           world: startRevisit(world, action.region),
-          line: `Booked: a revisit to the ${nameOf(action.region)}. The gate is open.`,
+          line: `Booked: a revisit to the ${nameOf(action.region)}. ${gateOpen(action.region)}`,
         };
       case 'leave':
         return { world, line: null };
@@ -140,6 +152,8 @@ export function deskTriggers(): {
 export function registerDesk(d: CampaignDeps): void {
   const { game: g, systems: s, ui } = d;
   s.scripts.registerCommand(DESK_COMMAND, async () => {
+    if (!g.hasStarter() && !g.world.get().activeRegion)
+      for (const line of DESK_FIRST_TRIP_LINES) await ui.say(DESK, [line]);
     const options = deskOptions(g.world.get());
     const pick = await ui.choose(
       DESK,

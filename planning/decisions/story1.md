@@ -26,6 +26,14 @@ Track STORY1: the game intro, first-partner clarity, "what next" guidance, campu
 
 If your offer sits deeper in the region, the safety net makes the offer at the region's first area instead, and yours is then skipped.
 
-## D2. More decisions
+## D2. Town services: `heal` and `shop` work (for the ENTRY tracks too)
 
-Recorded below as the track goes.
+The script commands `{ cmd: 'heal' }` and `{ cmd: 'shop', shop: '<id>' }` now do their jobs in the game. Before this, `heal` only waited and `shop` printed a placeholder line. A town healer may use either `heal` or `slice.heal` (the TOWNS kit's `TOWN_HEAL_COMMAND`). Follow it with `{ cmd: 'setRespawn', area: '<area id>' }` so a beaten player wakes there. A shop clerk ends with `shop`; `townsfolkFor(region).shop(...)` already does this. The shop sells the economy's stock for the player's progress (tier `townTierFor(k, 0)`), in the dialogue box, 1 or 5 at a time.
+
+## D3. Intro and controls
+
+Chapter 0 is the intro: who you are, where you are, what Kindrels are, the eight regions in one box, the goal (halls and crests, then the championship and its High Council), the five rivals, an optional news board, and a closing goal. Controls are not taught in dialogue: the tone lint bans tutorial words in characters' mouths, and the keys differ by device. The HUD shows key hints that follow the last device used: "Next line" when chapter 0 starts, then Move, Run, Talk and Menu once the player first walks free (`hub-controls-taught`).
+
+## D4. Goal line
+
+Always on screen: a pill at the top left of the overworld (tap to fold), and the first thing in the menu. It is worked out from the save (`src/game/story/goal.ts`). Its second line is the region story's own next step (`nextObjective` over the region's objectives), phrased from the objective's area because the objective texts are string keys with no string table yet. When a string table exists, put its text there instead.

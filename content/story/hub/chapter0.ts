@@ -1,13 +1,17 @@
 /**
  * Chapter 0, "Enrolment" (bible §3; arc.ts CHAPTERS[0]): count 0, Meridian University.
  *
- * The player meets Professor Ashdown and the five rivals, hears the Atlas Project's question,
- * reads the news board, and leaves with a field kit and no Kindrel: the first partner is met
- * on arrival in whichever region the player picks first (bible §3: no starter from the
- * professor). No line names a standard region, so the chapter reads the same in every order.
+ * The game's intro (track STORY1; planning/guides/dialogue.md). In a few short boxes the player
+ * learns who they are (a new field student), where they are (an island university in the middle
+ * of eight regions), what Kindrels are, and the one big goal: win a region's halls, then its
+ * championship and the High Council at its end. They meet the five rivals, may read the news
+ * board or skip it, and leave with a field kit and no Kindrel. The first partner is met in the
+ * first region, whichever it is (bible §3; planning/decisions/story1.md D1). Controls are taught
+ * by the HUD's hints, not by characters (the tone lint keeps tutorial words out of dialogue).
  *
- * The four scenes play back to back on the first hub entry. Each holds at most six boxes
- * between the player's choices (bible §7).
+ * No line names a standard region, so the chapter reads the same in every order. The four
+ * scenes play back to back on the first hub entry; each holds at most six boxes between the
+ * player's choices (bible §7), and every box has one or two short lines.
  */
 import { rivalId, sceneId } from '../../../src/contracts/ids';
 import type { ChapterDef, StoryScene } from '../../../src/contracts/story';
@@ -20,134 +24,90 @@ const cassia = rivalId('cassia');
 const theo = rivalId('theo');
 const nadia = rivalId('nadia');
 
+/** Who you are, where you are, what Kindrels are, the world and the goal. */
 const enrolment = scene('hub-chapter-0-enrolment', 'hub', 'true', [
-  say('ashdown', 'You found us. Good. Did the crossing leave you seasick, or only thoughtful?'),
+  say('ashdown', 'There you are! Welcome to Meridian University.'),
+  say('ashdown', 'I’m Professor Margo Ashdown. And you are our newest field student.'),
   choose(
-    ['Only thoughtful.', 'A little seasick.', 'Neither. Where do I sign?'],
+    ['Glad to be here.', 'Where is “here”, exactly?', 'Short version, please.'],
     [
-      [say('ashdown', 'Thoughtful is the right way to arrive. Hold on to it.')],
-      [say('ashdown', 'Everyone is, the first time. The island stops swaying in a day or two.')],
-      [say('ashdown', 'Straight to business? Fair. There is very little paperwork, I promise.')],
+      [say('ashdown', 'Good. Hold on to that feeling. You’ll need it.')],
+      [say('ashdown', 'An island in the middle of the world. Every ferry stops here.')],
+      [say('ashdown', 'Short version it is. Keep up!')],
     ],
   ),
-  say('ashdown', "I'm Margo Ashdown. I run the Atlas Project, which mostly means I get muddy for a living."),
+  say('ashdown', 'First, Kindrels. You’ll find them everywhere: in the grass, the sea, the sky.'),
+  say('ashdown', 'Earn one’s trust and it becomes your partner. It battles at your side.'),
   say(
     'ashdown',
-    'Here is the question we ask.',
-    'Why are Kindrels the only living things that change themselves?',
+    'They’re the only living things that change their own shape. Nobody knows why.',
+    'My team, the Atlas Project, is trying to find out.',
   ),
-  say(
-    'ashdown',
-    'Nobody knows. Not properly. So we send people out to look,',
-    'and we ask them to write down what they see before they decide what it means.',
-  ),
-  say('ashdown', 'Would you like to be one of them?'),
+  say('ashdown', 'Eight regions ring this island. Five are open to students. The last three open later.'),
   choose(
-    ['I would.', 'Does it pay?', "That's why I came."],
-    [
-      [say('ashdown', 'Then welcome to the Atlas Project.')],
-      [say('ashdown', 'In field kits, ferry tickets and my undying gratitude. Still interested?')],
-      [say('ashdown', 'I hoped so. Welcome to the Atlas Project.')],
-    ],
+    ['What do I do out there?', 'That sounds huge.'],
+    [[say('ashdown', 'I hoped you’d ask.')], [say('ashdown', 'It is. That’s the fun of it.')]],
   ),
+  say('ashdown', 'Each region has halls. Beat a hall’s master and you win its crest.'),
+  say(
+    'ashdown',
+    'Win every crest and the region’s championship opens.',
+    'The High Council waits at the end of it.',
+  ),
+  say('ashdown', 'Five regions, five championships. Think you can do it?'),
+  choose(['I know I can.', 'I’ll give it everything.'], [[], []]),
 ]);
 
+/** The five rivals, one short line each. */
 const rivals = scene('hub-chapter-0-rivals', 'hub', 'true', [
-  say('ashdown', "You're not the only one enrolling this term. Shall I introduce the others, or let them?"),
+  say('ashdown', 'Now, meet your classmates. They’re also your rivals.'),
+  say('cassia', 'Cassia Reyne. I don’t lose. Remember that, not my name.'),
+  say('theo', 'Theo Brandt. I help the professor. When I’m not lost.'),
+  say('nadia', 'Nadia Solis. Ignore Cassia. We’re glad you’re here.'),
+  say('kasimir', 'Kasimir Volk. Rule one: write down what you see. Memory bends.'),
+  say('rafe', 'Rafe Mallory. Need someone to beat? I’m very available.'),
   choose(
-    ['You introduce them.', 'Let them.'],
-    [[say('ashdown', 'I would, but they never let me finish.')], []],
-  ),
-  say('cassia', 'Cassia Reyne. Unbeaten.', "I'll decide later whether to remember your name."),
-  say(
-    'theo',
-    "Theo Brandt. I'm the professor's assistant about sixty percent of the time.",
-    'The other forty, I am lost on a map.',
-  ),
-  say(
-    'nadia',
-    "Nadia Solis. We're glad you're here.",
-    "We means me and these two. They haven't decided about you yet.",
-  ),
-  say(
-    'kasimir',
-    'Kasimir Volk. Rule one of the Atlas: write down what you see.',
-    'Reason: memory bends. A notebook only gets wet.',
-  ),
-  say(
-    'rafe',
-    'Rafe Mallory. Late scholarship, last name on the list.',
-    "If you need someone to beat, I'm very available.",
-  ),
-  choose(
-    ['Good to meet you all.', 'So which of you is best?', "I'll beat every one of you."],
+    ['Good to meet you all.', 'So who’s the best?', 'I’ll beat every one of you.'],
     [
       [say('nadia', 'We like this one.'), regard(nadia, 1)],
-      [say('theo', 'Statistically? Cassia. For now. My error bars are enormous.'), regard(theo, 1)],
-      [say('cassia', 'Noted.'), say('rafe', "Get in line. It's long. I'm at the back."), regard(cassia, 1)],
+      [say('theo', 'Cassia. For now. My error bars are enormous.'), regard(theo, 1)],
+      [say('cassia', 'Noted.'), regard(cassia, 1)],
     ],
-  ),
-  say(
-    'ashdown',
-    'Six of you who want to be the best in the world. Good. Do you also want to understand it?',
-    'The rankings are the world’s business. The Atlas is ours.',
   ),
 ]);
 
+/** The news board: optional lore, one choice to skip it. */
 const newsBoard = scene('hub-chapter-0-news', 'hub', 'true', [
-  say(
-    'theo',
-    'The news board. Three notices, about one and a half of them cheerful.',
-    'A lighthouse went dark last week. The notice does not say where, or why.',
-  ),
-  say(
-    'nadia',
-    'Protests over the world rankings again.',
-    'We think they have a point. We also want to be ranked. It’s complicated.',
-  ),
-  say(
-    'kasimir',
-    'A Ministry notice. “Voluntary service” for household Kindrels.',
-    'Rule: a notice says who and why. Reason: so people can plan.',
-    'This one says neither.',
-  ),
+  say('theo', 'The news board has three new notices. Want to hear them?'),
   choose(
-    ['Should we worry?', 'None of that is our business.', 'Write it down. All of it.'],
+    ['Read them.', 'Maybe later.'],
     [
-      [say('ashdown', 'Worry is cheap. Would you rather notice?')],
-      [say('ashdown', 'Isn’t it? Kindrels are in every line of that board.')],
-      [say('kasimir', 'Rule one. Fair.'), say('ashdown', 'There. You’re already one of us.')],
+      [
+        say('theo', 'A lighthouse went dark last week. The notice doesn’t say where, or why.'),
+        say('nadia', 'People are protesting the world rankings again. They have a point.'),
+        say('kasimir', 'And the Ministry wants household Kindrels for “voluntary service”. No reason given.'),
+        say('ashdown', 'Odd times. Keep your eyes open out there.'),
+      ],
+      [say('theo', 'Fair enough. It’ll still be there.')],
     ],
   ),
 ]);
 
+/** The field kit, where the first partner comes from, and the first goal. */
 const departure = scene('hub-chapter-0-departure', 'hub', 'true', [
-  say('ashdown', 'Your field kit. A notebook, survey tags, and a dry bag that is not as dry as it claims.'),
-  say('ashdown', 'No Kindrel in it, you’ll notice. Did you expect one?'),
+  say('ashdown', 'Here’s your field kit: a notebook, survey tags and a dry bag.'),
+  say('ashdown', 'No Kindrel in it. Your first partner is waiting in the region you pick.'),
   choose(
-    ['I did, a little.', 'No. I want to meet my own.'],
+    ['How will I find it?', 'I can’t wait.'],
     [
-      [say('ashdown', 'Most people do. But a partner handed over a desk is hardly a partner, is it?')],
-      [say('ashdown', 'Good. So do they, I suspect.')],
+      [say('ashdown', 'A keeper meets every new student at the region’s gate. Let a young one choose you.')],
+      [say('ashdown', 'Neither can they, I suspect.')],
     ],
   ),
-  say(
-    'ashdown',
-    'Wherever you land first, the local keepers will introduce you to a young Kindrel.',
-    'Let it choose you as much as you choose it. Would that be fair?',
-  ),
-  say(
-    'ashdown',
-    'Five regions, any order. Each has its halls, its championship,',
-    'and something none of us understands yet.',
-  ),
+  say('ashdown', 'Book your trip at the travel desk. It’s up the path, under the university.'),
   say('cassia', 'First region. First hall. First place.'),
-  say('rafe', 'I’m going wherever the ferry is cheapest. See you out there. Probably losing.'),
-  say(
-    'ashdown',
-    'The travel desk books the crossings. Where will you start?',
-    'No, don’t tell me. Come back and tell me what you found.',
-  ),
+  say('rafe', 'See you out there. Probably losing.'),
+  say('ashdown', 'If your Kindrels get tired, the healer by the south path will help.'),
   setFlag(CHAPTER_0_DONE),
 ]);
 
