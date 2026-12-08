@@ -55,6 +55,7 @@ export interface Cell {
   decidedAtSum: number;
   decidedGames: number;
   stats: DecisionStats;
+  foeStats: DecisionStats;
   /** Player and foe ace levels (the last run's). */
   levels: [number, number];
   foeTier: number;
@@ -95,6 +96,7 @@ export function emptyCell(opp: Opp, v: Variant, difficulty: Difficulty): Cell {
     decidedAtSum: 0,
     decidedGames: 0,
     stats: emptyStats(),
+    foeStats: emptyStats(),
     levels: [0, 0],
     foeTier: 0,
     errors: 0,
@@ -145,7 +147,6 @@ export function measureOpp(
         playerCalls: p.team.callIds,
         foe: foe.roster.map((x) => ({ ...x })),
         foeCalls: foe.callIds,
-        foeItems: foe.items,
         foeAgent: foeAgent(foe, s),
         seed: s,
         errors,
@@ -167,6 +168,7 @@ export function measureOpp(
         if (out.decidedAt <= 2) cell.decidedBy2++;
       }
       cell.stats = addStats(cell.stats, out.stats);
+      cell.foeStats = addStats(cell.foeStats, out.foeStats);
       cell.levels = [Math.max(...p.roster.map((x) => x.level)), aceLevel(foe.roster)];
       cell.foeTier = foe.aiTier;
     }

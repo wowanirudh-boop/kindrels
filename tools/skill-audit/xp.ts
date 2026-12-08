@@ -11,7 +11,7 @@
  *   in order of progress (the balance harness's assumption: about two per trainer);
  * - the first new species met joins the party while it has room (a catch is assumed);
  * - the party is healed before every trainer (towns and medics are frequent);
- * - the player is the Smart tier (2) with Calls and a heal item: a competent player who neither
+ * - the player is the Smart tier (2) with a heal item (no Calls): a competent player who neither
  *   grinds nor mashes; a lost battle is retried up to twice, then skipped.
  *
  * k = 0 starts with the region's first starter at level 5. A later region starts with six
@@ -264,7 +264,8 @@ export function naturalRun(k: number, seed: number, starterIndex = 0): NaturalRu
         ...toBattleKindrel(x, CONTENT),
         uid: `f${n}-${i}` as KindrelUid,
       }));
-      const res = battle(foe, 'trainer', team.aiTier, def, { callIds: team.callIds, items: team.items });
+      // The foe's agent carries the balance harness's bag (one heal item), so its side does too.
+      const res = battle(foe, 'trainer', team.aiTier, def, { callIds: team.callIds, items: bag() });
       won = res?.winner === 0;
       if (!won) out.losses++;
     }

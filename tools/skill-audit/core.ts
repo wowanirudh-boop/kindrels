@@ -22,7 +22,7 @@ import type {
   SlotIndex,
   TurnCommand,
 } from '../../src/contracts/battle';
-import type { CallId, ItemId, RegionId } from '../../src/contracts/ids';
+import type { CallId, RegionId } from '../../src/contracts/ids';
 import type { AiTier, Difficulty, TrainerDef } from '../../src/contracts/trainer';
 import { presetIdFor, rulesFor } from '../../src/engine/battle/features';
 import { greedyAgent } from '../../src/engine/battle/view';
@@ -309,6 +309,8 @@ export interface BattleOut {
   win: 0 | 0.5 | 1;
   turns: number;
   stats: DecisionStats;
+  /** The foe's decisions (does a boss play its plan?). */
+  foeStats: DecisionStats;
   /** Player Kindrels fainted. */
   faints: number;
   /** Knock-outs on either side, and those that took a single damaging hit. */
@@ -384,7 +386,6 @@ export function fight(o: {
   playerCalls: CallId[];
   foe: BattleKindrel[];
   foeCalls: CallId[];
-  foeItems?: Partial<Record<ItemId, number>>;
   foeAgent: BattleAgent;
   seed: number;
   errors: string[];
@@ -407,7 +408,8 @@ export function fight(o: {
     roster: o.foe,
     controllers: ctl,
     callIds: o.foeCalls,
-    items: o.foeItems ?? bag(),
+    // The foe's agent is built with the balance harness's bag (one heal item), so the side carries it.
+    items: bag(),
   };
   const setup: BattleSetup = {
     kind: o.kind,
@@ -422,12 +424,15 @@ export function fight(o: {
   const sim = play(setup, side === 0 ? [me, o.foeAgent] : [o.foeAgent, me], o.errors);
   if (!sim) return null;
   commandStats(sim.result, side, stats);
+  const foeStats = emptyStats();
+  commandStats(sim.result, (1 - side) as SideId, foeStats);
   const r = sim.result;
   const faints = r.perKindrel.filter((p) => p.side === side && p.fainted).length;
   return {
     win: r.winner === 'draw' ? 0.5 : r.winner === side ? 1 : 0,
     turns: r.turns,
     stats,
+    foeStats,
     faints,
     ...eventMeasures(sim.events, setup, r.winner),
   };
