@@ -22,7 +22,7 @@ export const AREA = defineArea({
     '#..TT.....BBBBBBBBBBBBBBBB.....T...#',
     '#.........BBBBBBBBBBBBBBBB...T.....#',
     '#....fff..BBBBBBBBBBBBBBBB.........#',
-    '#....fff......................kkk..#',
+    'g....fff......................kkk..#',
     '#....fff...........................#',
     '#............ooooookkkkk..FFF......#',
     '#.T..........ooooooooooo..FFF......#',
@@ -79,6 +79,14 @@ export const AREA = defineArea({
       exit: 'left',
     },
     { id: 'first-wilds-arch', x: 8, y: 21, to: { areaId: 'wayhearth', warpId: 'hub-gate' }, exit: 'up' },
+    // The endgame hub (track ENDGAME), open after the epilogue.
+    {
+      id: 'horizon-arch',
+      x: 0,
+      y: 5,
+      to: { areaId: 'horizon-quarter', warpId: 'campus-gate' },
+      exit: 'right',
+    },
   ],
   gates: [
     {
@@ -153,6 +161,15 @@ export const AREA = defineArea({
       closedText:
         'The First Wilds gate opens once the travel desk books a trip to the First Wilds. The desk is at the top of the plaza.',
     },
+    {
+      id: 'horizon-gate',
+      x: 0,
+      y: 5,
+      to: { areaId: 'horizon-quarter', warpId: 'campus-gate' },
+      leadsTo: 'hub',
+      opensWhen: 'hub-epilogue-done',
+      closedText: 'The Horizon gate opens once the world has a number one.',
+    },
   ],
   objects: [
     { kind: 'npc', id: 'travel-clerk', x: 21, y: 7, facing: 'down' },
@@ -191,6 +208,7 @@ export const AREA = defineArea({
       text: 'Meridian University. The lecture halls are shut while students are out on expeditions.',
     },
     { kind: 'sign', id: 'gate-sign', x: 33, y: 10, text: 'Tidewater gate: to the Tidewater Delta.' },
+    { kind: 'sign', id: 'horizon-gate-sign', x: 2, y: 6, text: 'Horizon gate: to the Horizon Quarter.' },
     { kind: 'sign', id: 'terrace-gate-sign', x: 2, y: 10, text: 'Terrace gate: to the Terrace Highlands.' },
     { kind: 'sign', id: 'starwell-gate-sign', x: 2, y: 15, text: 'Starwell gate: to the Starwell Desert.' },
     { kind: 'sign', id: 'fjord-gate-sign', x: 4, y: 1, text: 'Fjord gate: to the Fjord Isles.' },

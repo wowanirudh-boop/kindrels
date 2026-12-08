@@ -18,7 +18,16 @@ import type {
   TypeId,
 } from './ids';
 import type { ItemDef } from './item';
-import type { ComboDef, EffectSpec, EquippedMove, MoveDef, PlayerCombo, Target, TriggerSpec } from './move';
+import type {
+  ComboDef,
+  EffectSpec,
+  EquippedMove,
+  MoveCategory,
+  MoveDef,
+  PlayerCombo,
+  Target,
+  TriggerSpec,
+} from './move';
 import type { Rng } from './rng';
 import type { MajorStatusId, VolatileStatusId } from './statuses';
 import type { TypeChart } from './typechart';
@@ -81,6 +90,26 @@ export interface CpRules {
 
 export type ItemPolicy = { kind: 'unlimited' } | { kind: 'none' } | { kind: 'capped'; perBattle: number };
 
+/**
+ * A restricted battle's move and command limits (§17 v0.35 "restricted battles"; track
+ * ENDGAME). Applied to both sides when the setup is built (`restrictSetup` in the engine):
+ * sealed moves leave the equipped list (a Kindrel always keeps at least its weakest move),
+ * sealed combos and Calls leave the side, and `noItems` turns the item policy off.
+ */
+export interface BattleRestriction {
+  /** A content id, e.g. `low-power`. */
+  id: string;
+  /** Shown to the player, e.g. "Moves of power 80 or less". */
+  label: string;
+  /** Equipped moves above this power are sealed (status moves have power 0 and stay). */
+  maxMovePower?: number;
+  /** Only moves of these categories stay equipped. */
+  categories?: readonly MoveCategory[];
+  noCombos?: boolean;
+  noCalls?: boolean;
+  noItems?: boolean;
+}
+
 export interface BattleRules {
   /** Safety net for the simulator (default 150). */
   turnLimit: number;
@@ -108,6 +137,8 @@ export interface BattleRules {
    * turns them on; a hand-built setup without it switches freely.
    */
   switchLimits?: boolean;
+  /** A restricted battle's limits (§17 v0.35); absent for every other battle. */
+  restriction?: BattleRestriction;
 }
 
 /** Game-level request (C9); `buildBattleSetup` in the game layer turns it into a `BattleSetup`. */

@@ -16,6 +16,7 @@ import {
   type ItemId,
   isRegionId,
   type RegionId,
+  rulesPresetId,
   type TrainerId,
 } from '../../../contracts/ids';
 import type { Rng } from '../../../contracts/rng';
@@ -578,12 +579,19 @@ export class WorldSystems {
   }
 
   /** A trainer battle from a script; a win marks the trainer defeated for good. */
-  trainerBattle(trainerId: string, kind: BattleKind, format: BattleFormat): Promise<'won' | 'lost'> {
+  trainerBattle(
+    trainerId: string,
+    kind: BattleKind,
+    format: BattleFormat,
+    extra: { preset?: string; allyTrainerId?: string } = {},
+  ): Promise<'won' | 'lost'> {
     const req: BattleRequest = {
       kind,
       format,
       trainerIds: [trainerId as TrainerId],
-      rulesPreset: presetIdFor(kind),
+      // A set piece may name a rules variant (survive, guard an ally; §17 v0.35).
+      rulesPreset: extra.preset ? rulesPresetId(extra.preset) : presetIdFor(kind),
+      ...(extra.allyTrainerId ? { allyTrainerId: extra.allyTrainerId as TrainerId } : {}),
       environment: this.environmentHere(),
     };
     return this.during(async () => {
@@ -652,7 +660,11 @@ export class WorldSystems {
     return {
       say: (speaker, lines) => ui.say(speaker, lines),
       choose: (speaker, lines, options) => ui.choose(speaker, lines, options),
-      battle: (r) => this.trainerBattle(r.trainerId, r.kind, r.format),
+      battle: (r) =>
+        this.trainerBattle(r.trainerId, r.kind, r.format, {
+          ...(r.preset ? { preset: r.preset } : {}),
+          ...(r.allyTrainerId ? { allyTrainerId: r.allyTrainerId } : {}),
+        }),
       wildBattle: async (r) => {
         const area = host.area();
         const p = host.player();

@@ -11,7 +11,7 @@ import type { BattleResult } from '../../contracts/battle';
 import { BattleView } from '../battle/view';
 import type { PreparedBattle, SliceGame } from '../slice/game';
 import { learnedMatchups, playPrefs } from '../ui/prefs';
-import { mountEndgameHub } from './hub';
+import { type HubSection, mountEndgameHub } from './hub';
 
 export interface EndgamePlayOptions {
   game: Phaser.Game;
@@ -23,6 +23,8 @@ export interface EndgamePlayOptions {
   save(): Promise<void>;
   /** Called with true before a battle and false after it (the slice hides its HUD). */
   onBattle?(on: boolean): void;
+  /** Called with each finished battle (the test hook reads the last one). */
+  onResult?(prepared: PreparedBattle, result: BattleResult): void;
 }
 
 /** Runs one prepared battle on the battle view, the world asleep underneath. */
@@ -34,6 +36,7 @@ export async function viewBattle(o: EndgamePlayOptions, prepared: PreparedBattle
     data: prepared.data,
     features: prepared.features,
     foe: prepared.foe,
+    ...(prepared.ally ? { ally: prepared.ally } : {}),
     items: prepared.items,
     nameOfForm: prepared.nameOfForm,
     trainerName: prepared.trainerName,
@@ -46,7 +49,9 @@ export async function viewBattle(o: EndgamePlayOptions, prepared: PreparedBattle
     endChoices: 'continue',
   });
   try {
-    return (await view.run()).result;
+    const result = (await view.run()).result;
+    o.onResult?.(prepared, result);
+    return result;
   } finally {
     view.dispose();
     o.game.scene.wake(o.worldKey);
@@ -57,23 +62,31 @@ export async function viewBattle(o: EndgamePlayOptions, prepared: PreparedBattle
 /** The story's endgame port: both openers show the endgame hub until the player closes it. */
 export function createEndgamePort(o: EndgamePlayOptions): {
   worldArena(): Promise<void>;
-  hub(): Promise<void>;
+  /** Opens the board, or one section of it (a Horizon Quarter attendant's). */
+  hub(section?: string): Promise<void>;
 } {
   let open: Promise<void> | null = null;
-  const show = (): Promise<void> => {
+  const show = (section: HubSection = 'all'): Promise<void> => {
     if (open) return open;
     open = new Promise<void>((resolve) => {
-      const hub = mountEndgameHub(o.g, {
-        runBattle: (p) => viewBattle(o, p),
-        save: () => o.save(),
-        close: () => {
-          hub.dispose();
-          open = null;
-          resolve();
+      const hub = mountEndgameHub(
+        o.g,
+        {
+          runBattle: (p) => viewBattle(o, p),
+          save: () => o.save(),
+          close: () => {
+            hub.dispose();
+            open = null;
+            resolve();
+          },
         },
-      });
+        { section },
+      );
     });
     return open;
   };
-  return { worldArena: show, hub: show };
+  return {
+    worldArena: () => show('all'),
+    hub: (section) => show((section as HubSection | undefined) ?? 'all'),
+  };
 }

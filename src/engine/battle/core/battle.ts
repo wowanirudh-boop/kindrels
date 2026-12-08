@@ -44,6 +44,7 @@ import {
 } from '../effects/talents';
 import { classPassive } from '../features/classes';
 import type { BattleFeatureOptions } from '../features/options';
+import { restrictSetup } from '../features/restrictions';
 import { type FeatureEvent, FeatureRuntime, type PlannedTurn } from '../features/runtime';
 import { initField } from '../field/state';
 import { effectiveness } from '../types/effectiveness';
@@ -109,7 +110,8 @@ export function simulateBattle(
   data: BattleData,
   options: SimulateOptions,
 ): Simulation {
-  return new CoreBattle(setup, agents, data, options).run();
+  // A restricted battle's limits apply to both sides before the first turn (§17 v0.35).
+  return new CoreBattle(restrictSetup(setup, data), agents, data, options).run();
 }
 
 /** Binds an RNG implementation to the `RunBattle` contract. */

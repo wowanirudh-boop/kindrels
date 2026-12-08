@@ -4,8 +4,8 @@
  * hold the data; the engine (src/engine/endgame) runs it.
  */
 import type { PerMille } from './bands';
-import type { BattleFormat } from './battle';
-import type { AreaId, FlagId, FormId, HabitatId, ItemId, RegionId } from './ids';
+import type { BattleFormat, BattleRestriction } from './battle';
+import type { AreaId, FlagId, FormId, HabitatId, ItemId, MoveId, RegionId } from './ids';
 import type { AiTier, TrainerRole } from './trainer';
 
 /** One condition that opens a rare expedition site; a site opens when all of its hold. */
@@ -49,6 +49,38 @@ export interface FacilityReward {
   readonly count: number;
 }
 
+/**
+ * The battle style a facility runs (§17 v0.35 formats; track ENDGAME). Absent means a
+ * standard knockout battle.
+ * - `boss`: one opponent whose single active Kindrel acts `actionsPerTurn` times a turn;
+ * - `survive`: the player wins by lasting `turns` turns with a Kindrel standing;
+ * - `guard`: doubles; the entry's second Kindrel (slot 1) is the ward, and its fall loses (the
+ *   opponents may fight below the entry's level: `foeLevelBonus` is then negative);
+ * - `endurance`: HP, status and stamina carry from battle to battle inside a set (item healing
+ *   only), and everything is restored at the set's end;
+ * - `restricted`: a move and command restriction per set (the last one repeats);
+ * - `coop`: doubles beside a partner trainer (one per run, in turn), against two opponents.
+ */
+export type FacilityStyle =
+  | { readonly kind: 'standard' }
+  | { readonly kind: 'boss'; readonly actionsPerTurn: number; readonly foeLevelBonus: number }
+  | { readonly kind: 'survive'; readonly turns: number; readonly foeLevelBonus: number }
+  | { readonly kind: 'guard'; readonly foeLevelBonus: number }
+  | { readonly kind: 'endurance' }
+  | { readonly kind: 'restricted'; readonly bySet: readonly BattleRestriction[] }
+  | { readonly kind: 'coop'; readonly partners: readonly FacilityPartner[] };
+
+/** A co-op facility's partner trainer: a name and title; its team is generated per run. */
+export interface FacilityPartner {
+  readonly name: string;
+  readonly title: string;
+}
+
+/** A roster rule on a facility's entry (restricted rosters, §17). */
+export type FacilityEntryRule =
+  /** Every entrant shares at least one type. */
+  { readonly kind: 'sharedType' };
+
 /** A post-game battle facility: a venue with its own format and rules. */
 export interface FacilityDef {
   /** A content id, e.g. `horizon-spire`. */
@@ -75,6 +107,71 @@ export interface FacilityDef {
   readonly roleBySet: readonly TrainerRole[];
   /** First-time streak rewards, in increasing streak order. */
   readonly rewards: readonly FacilityReward[];
+  /** The battle style (absent: standard knockout). */
+  readonly style?: FacilityStyle;
+  /** A roster rule on the entry (absent: none beyond the fields above). */
+  readonly entryRule?: FacilityEntryRule;
+  /** One line for the hub: what the venue asks of the player. */
+  readonly blurb?: string;
+}
+
+// ---- Grandmaster tactical trials (§23 v0.45) ----------------------------------------------
+
+/** A Kindrel of a trial's set team. Without `moves` it equips the last four it knows. */
+export interface TrialKindrelDef {
+  readonly formId: FormId;
+  readonly level: number;
+  readonly moves?: readonly MoveId[];
+}
+
+/**
+ * How a trial is won, on top of the battle's own end (track ENDGAME):
+ * - `defeatAll`: knock out every foe;
+ * - `survive`: last `turns` turns with a Kindrel standing;
+ * - `guard`: doubles; win while the Kindrel in slot 1 (the ward) never falls.
+ */
+export type TrialObjective =
+  | { readonly kind: 'defeatAll' }
+  | { readonly kind: 'survive'; readonly turns: number }
+  | { readonly kind: 'guard' };
+
+/** Extra conditions a won trial battle must also meet. */
+export interface TrialConditions {
+  /** Win in at most this many turns. */
+  readonly maxTurns?: number;
+  /** None of the player's Kindrels may be knocked out. */
+  readonly noFaints?: boolean;
+}
+
+/**
+ * A grandmaster tactical trial: a hand-authored scenario with set teams on both sides, a fixed
+ * seed and conditions. The player's own Kindrels stay home; the trial lends its team.
+ */
+export interface TrialDef {
+  /** A content id, e.g. `trial-first-light`. */
+  readonly id: string;
+  readonly name: string;
+  /** The scenario as the grandmaster states it (one or two short lines). */
+  readonly brief: string;
+  /** The solving idea, shown after a second failure. */
+  readonly hint: string;
+  readonly format: BattleFormat;
+  readonly player: readonly TrialKindrelDef[];
+  readonly foe: readonly TrialKindrelDef[];
+  readonly foeName: string;
+  readonly foeTitle: string;
+  readonly foeAiTier: AiTier;
+  /** The foe's single active Kindrel acts this many times a turn (a boss scenario). */
+  readonly foeActionsPerTurn?: number;
+  readonly objective: TrialObjective;
+  readonly conditions: TrialConditions;
+  readonly restriction?: BattleRestriction;
+  /** The battle's seed: the same trial always plays out the same way for the same commands. */
+  readonly seed: number;
+  /** A trial cleared before this one opens; null for the first ones. */
+  readonly requires: string | null;
+  /** Granted the first time the trial is cleared. */
+  readonly reward: { readonly itemId: ItemId; readonly count: number };
 }
 
 /** An item a rare expedition grants the first (and only) time its legendary is captured. */

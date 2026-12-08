@@ -35,6 +35,7 @@ import {
   say,
   scene,
   setFlag,
+  setPieceBattle,
   when,
 } from '../../../story/hub/script';
 import { flavourAfterSlot } from './rivals';
@@ -165,7 +166,13 @@ const council = scene('canopy-council', R, CN.arrived, [
   ),
   say('warden-tolley', 'Speaker, if the student goes near the changed ones, they’d best be ready.', 'May I?'),
   say('amaro', 'The council feels that is wise. Gently, warden.'),
-  battle(CANOPY_TRAINERS.councilWarden, 'story', [
+  say(
+    'warden-tolley',
+    'The changed ones do not tire. Stay standing for five exchanges.',
+    'That is all I ask.',
+  ),
+  // A survive set piece (§17 v0.35): last five turns with a Kindrel standing.
+  setPieceBattle(CANOPY_TRAINERS.councilWarden, 'story', { preset: 'story-survive' }, [
     say('warden-tolley', 'Steady hands. The changed ones will need that.'),
   ]),
   say(

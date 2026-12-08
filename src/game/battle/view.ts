@@ -49,6 +49,8 @@ export interface BattleViewOptions {
   features: BattleFeatureOptions;
   /** A fresh foe agent (the driver replays, so it needs a new one each time). */
   foe: () => BattleAgent;
+  /** A cooperative battle's partner agent (side 0's other controller). */
+  ally?: () => BattleAgent;
   items: ReadonlyMap<ItemId, ItemDef>;
   nameOfForm(id: FormId): string;
   trainerName: string;
@@ -116,6 +118,7 @@ export class BattleView {
       createRng,
       features: o.features,
       foe: o.foe,
+      ...(o.ally ? { ally: o.ally } : {}),
       playerId: PLAYER_CONTROLLER,
       switchOffer: o.switchOffer ?? true,
     });

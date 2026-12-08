@@ -182,6 +182,11 @@ export interface PreparedBattle {
   features: BattleFeatureOptions;
   /** A fresh foe agent (the driver replays, so it needs a new one each time). */
   foe: () => BattleAgent;
+  /**
+   * A cooperative battle's partner (§17 v0.35; track ENDGAME): a fresh agent for the side-0
+   * slots its controller owns. Absent in every other battle.
+   */
+  ally?: () => BattleAgent;
   items: ReadonlyMap<ItemId, ItemDef>;
   trainerName: string;
   nameOfForm(id: FormId): string;
@@ -547,7 +552,10 @@ export class SliceGame {
     return t;
   }
 
-  private trainerSide(id: TrainerId): {
+  private trainerSide(
+    id: TrainerId,
+    controller = `npc:${id}`,
+  ): {
     side: SideSetup;
     agent: () => BattleAgent;
   } {
@@ -569,13 +577,13 @@ export class SliceGame {
     const side: SideSetup = {
       trainerId: id,
       roster: team.kindrels.map((k) => toBattleKindrel(k, this.db)),
-      controllers: [`npc:${id}`],
+      controllers: [controller],
       callIds: team.callIds,
       items: team.items,
       ...(team.classId !== undefined ? { classId: team.classId } : {}),
     };
     const agent = () =>
-      createAiAgent(`npc:${id}`, {
+      createAiAgent(controller, {
         tier: team.aiTier,
         data: this.data,
         profile: def.aiProfile,
@@ -590,6 +598,7 @@ export class SliceGame {
     let foe: () => BattleAgent = () =>
       createAiAgent('wild', { tier: 0, data: this.data, forms: this.db.forms });
     let trainerName = '';
+    let ally: (() => BattleAgent) | undefined;
     const setup = buildBattleSetup(request, {
       seed: this.nextBattleSeed(),
       player: {
@@ -599,6 +608,12 @@ export class SliceGame {
         items: this.bag(),
       },
       trainerSide: (id) => {
+        // A cooperative battle's partner (§17 v0.35): its own controller on the player's side.
+        if (id === request.allyTrainerId) {
+          const a = this.trainerSide(id, `ally:${id}`);
+          ally = a.agent;
+          return a.side;
+        }
         const t = this.trainerSide(id);
         foe = t.agent;
         const def = this.trainer(id);
@@ -632,6 +647,7 @@ export class SliceGame {
       data: this.data,
       features,
       foe,
+      ...(ally ? { ally } : {}),
       items: this.db.items,
       trainerName,
       nameOfForm: (id) => formName(this.db, id),
