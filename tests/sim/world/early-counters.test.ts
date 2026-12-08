@@ -10,14 +10,15 @@ import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { REGION_IDS, type RegionId } from '../../../src/contracts/ids';
-import { STARTER_FORMS, STARTER_LEVEL } from '../../../src/game/slice/game';
+import { regionStarters } from '../../../src/game/campaign/regions';
+import { STARTER_LEVEL } from '../../../src/game/slice/game';
 import {
   earlyCounters,
   INTRO_FIRST_HALL,
   type RegionCounters,
   renderCountersMarkdown,
   STARTER_LVL,
-  STARTERS,
+  startersOf,
 } from './earlyCounters';
 
 /**
@@ -38,8 +39,11 @@ if (process.env.WRITE_COUNTERS === '1')
   );
 
 describe('the early-counters table', () => {
-  it('uses the game’s first partners and starting level', () => {
-    expect([...STARTERS]).toEqual([...STARTER_FORMS]);
+  it('uses each region’s own first partners and the starting level', () => {
+    for (const id of REGION_IDS) {
+      expect([...startersOf(id)]).toEqual([...regionStarters(id).choices]);
+      expect(regionStarters(id).level).toBe(STARTER_LVL);
+    }
     expect(STARTER_LVL).toBe(STARTER_LEVEL);
   });
 
@@ -51,7 +55,7 @@ describe('the early-counters table', () => {
       expect(r.walkAreas.length, r.regionId).toBeGreaterThan(0);
       expect(r.walkAreas, r.regionId).not.toContain(r.hall?.areaId);
       expect(Object.keys(INTRO_FIRST_HALL), r.regionId).toContain(r.regionId);
-      if (!r.na) expect(r.starters.map((s) => s.formId)).toEqual([...STARTERS]);
+      if (!r.na) expect(r.starters.map((s) => s.formId)).toEqual([...startersOf(r.regionId)]);
     }
   });
 
