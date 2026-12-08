@@ -76,3 +76,7 @@ BIG CORRECTION (r_d3.jpg): the travel desk's FIRST visit lists FIVE expeditions:
 REPRODUCED (r_sq3.jpg, run 2): Save and quit -> Continue WITHOUT page reload = black world (HUD only). After a real page reload (F5), title shows New game/Continue (Continue focused) and Continue loads the map correctly (r_ct2.jpg). Bug is in the in-page quit->continue path.
 SECOND RUN, Water starter (Puffwick Lv5/20HP): vs Hob: beat Clodskip in 3 turns (Water vs Terra), then lost to Bristlepig Lv5 (ACC -3 from Mud Fling stacking). So starter matters a lot; still a loss with one creature vs 2.
 WHITEOUT #1 in fresh run (w2_*): -120 marks (1000->880), 'You hurry back to the healer.', Hob's 'Better luck next time.' after teleport, then 'Campus medic: Let me look after your Kindrels.' at the ACADEMY, i.e. a named, healer I never saw on the lawn in run 1. Confirms respawn = last healer; first healer is the Campus medic on the lawn.
+SECOND RUN end: Puffwick Lv6 lost to wild Boughkin Lv5 (Grass beats Water) after 3 wild wins; whiteout #2 of run 2 -> academy medic again. Stopped here.
+ACADEMY (ac5.jpg): the dirt path from the plaza leads to the academy's south wall; Up/Enter there does nothing. No entrance found. Map lists it as University hub.
+SOUND (snd1.jpg): Mute toggle works On/Off; sliders do not dim when muted.
+End of session ~07:40 UTC (about 110 min).
