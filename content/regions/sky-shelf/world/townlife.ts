@@ -101,6 +101,7 @@ function stagedQuest(q: StagedSpec): Staged {
       region: R,
       side: true,
       title: q.title,
+      giver: { area: g.area, npc: g.npc, speaker: g.speaker },
       stages: [
         ...q.steps.map((s) => ({ label: s.label, objective: { flag: s.flag } })),
         { label: q.returnLabel, objective: { flag: done } },

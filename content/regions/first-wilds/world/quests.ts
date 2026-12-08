@@ -106,11 +106,17 @@ function stepTrigger(
   };
 }
 
-const quest = (id: string, title: string, stages: SideQuestDef['stages']): SideQuestDef => ({
+const quest = (
+  id: string,
+  title: string,
+  giver: SideQuestDef['giver'],
+  stages: SideQuestDef['stages'],
+): SideQuestDef => ({
   id: `${R}-${id}`,
   region: R,
   side: true,
   title,
+  giver,
   stages,
 });
 
@@ -183,10 +189,18 @@ const PELL = 'emberroot-surveyor-pell';
 const PELL_NAME = 'Surveyor Pell';
 
 export const VENT_QUEST = {
-  quest: quest(VENT, 'The capped vent', [
-    { label: 'Get Surveyor Pell to lift the cap on Emberroot’s east vent.', objective: { flag: VENT_FOUND } },
-    { label: 'Tell the forge-keeper the vent is open.', objective: { flag: questFlag(VENT, 'done') } },
-  ]),
+  quest: quest(
+    VENT,
+    'The capped vent',
+    { area: 'emberroot', npc: 'emberroot-forge-keeper', speaker: 'Forge-keeper Bettina' },
+    [
+      {
+        label: 'Get Surveyor Pell to lift the cap on Emberroot’s east vent.',
+        objective: { flag: VENT_FOUND },
+      },
+      { label: 'Tell the forge-keeper the vent is open.', objective: { flag: questFlag(VENT, 'done') } },
+    ],
+  ),
   triggers: [
     giverTrigger({
       id: VENT,
@@ -268,16 +282,23 @@ const AMBER_PICKUP = pickup(44, 17, 'glow-amber', {
 });
 
 export const AMBER_QUEST = {
-  quest: quest(AMBER, 'A lamp for the Star Watch', [
-    {
-      label: 'Find Glow Amber by the tarn on Glacier Steps.',
-      objective: { flag: `${pickupTaken('glacier-steps', AMBER_PICKUP.id)} || ${questFlag(AMBER, 'done')}` },
-    },
-    {
-      label: 'Bring the amber to the star-keeper in the Star Watch.',
-      objective: { flag: questFlag(AMBER, 'done') },
-    },
-  ]),
+  quest: quest(
+    AMBER,
+    'A lamp for the Star Watch',
+    { area: 'mirror-lake-star-watch', npc: 'mirror-lake-star-keeper', speaker: 'Star-keeper Hedda' },
+    [
+      {
+        label: 'Find Glow Amber by the tarn on Glacier Steps.',
+        objective: {
+          flag: `${pickupTaken('glacier-steps', AMBER_PICKUP.id)} || ${questFlag(AMBER, 'done')}`,
+        },
+      },
+      {
+        label: 'Bring the amber to the star-keeper in the Star Watch.',
+        objective: { flag: questFlag(AMBER, 'done') },
+      },
+    ],
+  ),
   triggers: [
     giverTrigger({
       id: AMBER,
@@ -316,13 +337,18 @@ const NETS_FOUND = questFlag(NETS, 'found');
 const ILSE = 'Netter Ilse';
 
 export const NET_QUEST = {
-  quest: quest(NETS, 'The net-cutter', [
-    {
-      label: 'Calm or catch the Kindrel cutting the nets at the Reedmouth landing.',
-      objective: { flag: NETS_FOUND },
-    },
-    { label: 'Tell the net mender the nets are safe.', objective: { flag: questFlag(NETS, 'done') } },
-  ]),
+  quest: quest(
+    NETS,
+    'The net-cutter',
+    { area: 'reedmouth', npc: 'reedmouth-net-mender', speaker: 'Net mender Gudrun' },
+    [
+      {
+        label: 'Calm or catch the Kindrel cutting the nets at the Reedmouth landing.',
+        objective: { flag: NETS_FOUND },
+      },
+      { label: 'Tell the net mender the nets are safe.', objective: { flag: questFlag(NETS, 'done') } },
+    ],
+  ),
   triggers: [
     giverTrigger({
       id: NETS,
@@ -397,11 +423,16 @@ const STORY_DONE = 'first-wilds-story-done';
 const ORIGIN_KEEPER = 'Origin keeper';
 
 export const ROOTS_QUEST = {
-  quest: quest(ROOTS, 'What the roots heard', [
-    { label: 'Make the Origin Tree safe from the fleet’s dig.', objective: { flag: STORY_DONE } },
-    { label: 'Ask the keeper at the Origin Tree what the roots heard.', objective: { flag: ROOTS_FOUND } },
-    { label: 'Bring the root-singer the keeper’s answer.', objective: { flag: questFlag(ROOTS, 'done') } },
-  ]),
+  quest: quest(
+    ROOTS,
+    'What the roots heard',
+    { area: 'rootgather-root-house', npc: 'rootgather-root-singer', speaker: 'Root-singer Wenna' },
+    [
+      { label: 'Make the Origin Tree safe from the fleet’s dig.', objective: { flag: STORY_DONE } },
+      { label: 'Ask the keeper at the Origin Tree what the roots heard.', objective: { flag: ROOTS_FOUND } },
+      { label: 'Bring the root-singer the keeper’s answer.', objective: { flag: questFlag(ROOTS, 'done') } },
+    ],
+  ),
   triggers: [
     giverTrigger({
       id: ROOTS,
