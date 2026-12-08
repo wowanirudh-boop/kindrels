@@ -101,7 +101,7 @@ The thesis, stated once by Ashdown and shown by the Firstborn: **change can be e
 
 **Chapter 0 — Enrolment** (count 0, hub)
 
-- Meridian University, a neutral island hub. The player meets Professor Ashdown and the five rivals and joins the Atlas Project, which gives field kits. There is no starter from the professor: the starter is given on arrival in the first region.
+- Meridian University, a neutral island hub. The player meets Professor Ashdown and the five rivals and joins the Atlas Project, which gives field kits. The campus gives no Kindrel (design document v0.63): each region offers its own trio of level-5 first partners, a cyclic counter triangle different in every region, in a short welcome in its friendly first town on the first arrival. (`hub/chapter0.ts` still has a campus offer until track STARTERS-CORE merges.)
 - A news board sets the world's mood: a lighthouse gone dark somewhere, protests over the rankings, a Ministry notice about "voluntary service".
 - The player chooses a first region at the travel desk.
 
