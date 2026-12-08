@@ -112,3 +112,10 @@ The GDD text: "Unlimited in wild battles; at most 2 per battle in hall and champ
 3. **No-farming rule for finds.** A per-region marks cap (`FIND_SALES_CAP_BY_K`) is my mechanism. The alternative is lowering refills (for example, a dig spot's finds sell only on its first dig). Please confirm the mechanism and values.
 4. **Training cost and place.** The GDD gives none. I picked a coach in every mending house and 100 / 250 marks.
 5. **Catalysts are sellable.** That is the existing engine rule (`FIND_KINDS` includes `catalyst`). Selling a catalyst gives up an evolution item for 60 marks. Should catalysts stay sellable?
+
+## Checks
+
+- `npm run check` passed: typecheck, lint, layers, purity, namescan, and 262 test files with 4,155 tests (1 expected fail, 14 skipped, as before).
+- `tests/e2e/campaign/econ.spec.ts` passed on desktop, phone-portrait and phone-landscape (9 of 9).
+- The existing specs that touch shops, mending houses and the Bag passed: 38 passed and 22 skipped by design (`world/tidewater`, `world/fast-travel`, `slice/fix3b`, `slice/fix2`, `screens/menu-w1`).
+- `git merge origin/main` left the tree unchanged, because `main` adds only a merge commit whose content was already on the base.
