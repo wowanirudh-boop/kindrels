@@ -1,6 +1,6 @@
 /**
- * Track NPC-CORE in the browser: the Tidewater demo gift NPC (Cradlewater's shell collector,
- * standing at (8, 8)) hands over its salves once; talking again only gets its after line.
+ * Track NPC-CORE in the browser: a Tidewater gift NPC (Cradlewater's Auntie Brae, standing at
+ * (16, 9) since the NPC-REGION pass) hands over her salves once; talking again only gets her after line.
  * Desktop only: the gift is game logic, not layout.
  */
 import { expect, type Page, test } from '@playwright/test';
@@ -28,6 +28,9 @@ const said = (page: Page) => page.evaluate(() => document.querySelector('.kr-tex
 
 /** Talks to whoever the player faces; returns the first box's text once the dialogue has ended. */
 async function talk(page: Page): Promise<string> {
+  // A player pauses before talking again: the Confirm burst guard (FIX3b, BURST_GAP_MS = 350)
+  // holds Enter back right after a dialogue closes.
+  await page.waitForTimeout(500);
   await page.keyboard.press('Enter');
   await page.waitForSelector('.kr-textbox', SLOW);
   const first = await said(page);
@@ -39,8 +42,8 @@ test('the Tidewater demo gift NPC gives its item once', async ({ page }, info) =
   test.skip(info.project.name !== 'desktop', 'runs once, on desktop');
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
-  // Below the shell collector, with a partner (no first-partner offer in the way).
-  await newGame(page, '&seed=7&start=cradlewater,8,9&partner=puffwick');
+  // Below Auntie Brae (the salve gift after the NPC-REGION Tidewater pass), with a partner (no first-partner offer in the way).
+  await newGame(page, '&seed=7&start=cradlewater,16,10&partner=puffwick');
   expect(await page.evaluate(() => window.__kindrelsWorld?.state().areaId)).toBe('cradlewater');
   const before = await salves(page);
 
@@ -51,13 +54,13 @@ test('the Tidewater demo gift NPC gives its item once', async ({ page }, info) =
   await page.waitForFunction(() => window.__kindrelsWorld?.state().facing === 'up');
   expect(
     await page.evaluate(() => [window.__kindrelsWorld?.state().x, window.__kindrelsWorld?.state().y]),
-  ).toEqual([8, 9]);
+  ).toEqual([16, 10]);
 
-  expect(await talk(page)).toContain('Every new student gets a gift from me.');
+  expect(await talk(page)).toContain('Off to the flats? Not without these.');
   expect(await salves(page)).toBe(before + 3);
 
   // Again: the after line only, no second gift.
-  expect(await talk(page)).toContain('Salves heal on the road.');
+  expect(await talk(page)).toContain('A salve heals on the road.');
   expect(await salves(page)).toBe(before + 3);
   expect(errors).toEqual([]);
 });
