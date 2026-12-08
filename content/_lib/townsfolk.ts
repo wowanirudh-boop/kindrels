@@ -19,6 +19,14 @@ export const COACH_GREETING: Box = [
   'I coach moves. A few drills can take a move to mastery rank 2.',
   'Past that, only real battles teach.',
 ];
+/**
+ * The game's combo workshop command (track gap-combos; GDD §15: the player creates and names
+ * combos at a facility): the coach in every mending house opens it.
+ */
+export const COMBO_WORKSHOP_COMMAND = 'slice.comboWorkshop';
+/** The coach asks what to work on: move training (track ECON) or combos (track gap-combos). */
+export const COACH_ASK_LINE = 'What shall we work on?';
+export const COACH_OPTIONS = ['Train moves', 'Build combos', 'Not now'] as const;
 
 /** An `interact` trigger, the shape `content/hub/world/scripts.ts` uses. */
 export interface TownTrigger {
@@ -257,7 +265,17 @@ export function townsfolkFor(region: RegionId) {
         target: SERVICE_NPCS.coach,
         region,
         role: 'coach',
-        script: [say(COACH_SPEAKER, COACH_GREETING), { cmd: TOWN_TRAIN_COMMAND }],
+        // One coach for both services: move training (track ECON), then the combo workshop.
+        script: [
+          say(COACH_SPEAKER, COACH_GREETING),
+          {
+            cmd: 'choose',
+            speaker: COACH_SPEAKER,
+            lines: [COACH_ASK_LINE],
+            options: [...COACH_OPTIONS],
+            branches: [[{ cmd: TOWN_TRAIN_COMMAND }], [{ cmd: COMBO_WORKSHOP_COMMAND }], []],
+          },
+        ],
       };
       return [
         healer,

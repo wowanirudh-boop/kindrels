@@ -40,6 +40,7 @@ import {
   scaleLevel,
 } from '../scaling';
 import { npcCallIds } from './calls';
+import { npcCombos } from './npcCombos';
 
 /** Moved to the contracts (track I2); re-exported for existing callers. */
 export type { NpcTeam } from '../../contracts/npcTeam';
@@ -48,7 +49,9 @@ export type { ScalingCtx } from '../../contracts/trainer';
 export type NpcTeamDb = Pick<
   ContentDb,
   'families' | 'forms' | 'moves' | 'archetypes' | 'calls' | 'typeChart'
->;
+> &
+  // The basic combo recipes NPC kits draw on (track gap-combos); without them only custom ones.
+  Partial<Pick<ContentDb, 'combos'>>;
 
 export interface NpcTeamDeps {
   db: NpcTeamDb;
@@ -334,6 +337,9 @@ export function buildNpcTeam(trainer: TrainerDef, ctx: ScalingCtx, deps: NpcTeam
     );
     k = equip(k, npcMoves(m, form.id, level, kit, moveset));
     k = { ...k, talents: npcTalents(db, form, level, m.talents ?? [], kit) };
+    // Combos by kit tier (track gap-combos: `KIT_UNLOCK.predefinedCombos` and up); the eased
+    // first leg fields none, as the player cannot have made one yet.
+    if (!firstLeg) k = npcCombos(k, form, kit, db);
     built.push(k);
   }
 

@@ -93,8 +93,8 @@ describe('the mending house coach', () => {
     );
     expect(coaches.length).toBe(healers.length);
     expect(coaches.length).toBeGreaterThan(40);
-    for (const t of coaches)
-      expect(t.script.some((c) => (c as { cmd?: unknown }).cmd === TOWN_TRAIN_COMMAND)).toBe(true);
+    // The command may sit in a branch of the coach's choice (one coach also runs the combo workshop).
+    for (const t of coaches) expect(JSON.stringify(t.script)).toContain(`"cmd":"${TOWN_TRAIN_COMMAND}"`);
     expect(COACH_SPOT).toEqual({ x: 10, y: 7, facing: 'left' });
   });
 

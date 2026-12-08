@@ -20,10 +20,17 @@ import type {
 import type { Inventory } from '../../../contracts/item';
 import type { Kindrel, Loadout } from '../../../contracts/kindrel';
 import { LEVEL_CAP } from '../../../contracts/kindrel';
+import type { PlayerCombo } from '../../../contracts/move';
 import type { PartyPreset } from '../../../contracts/save';
 import type { ChampionshipProgress, TrainerState } from '../../../contracts/trainer';
 import type { LockReason, Result, Settings } from '../../../contracts/ui';
 import { newWallet, type WalletState } from '../../../engine/economy/wallet';
+import {
+  type ComboContext,
+  type ComboRequest,
+  createCombo,
+  ownedTalentNodes,
+} from '../../../engine/progression/combos';
 import {
   type EvoContext,
   eligibleEdges,
@@ -270,6 +277,46 @@ export class ShellModel {
     if (!k) return refuse('incompatible', 'That Kindrel is not here.');
     const combos = k.loadout.combos.map((c, i) => (i === slot ? null : c));
     return this.setLoadout(uid, { ...k.loadout, combos });
+  }
+
+  /**
+   * The context the combo gates read (track gap-combos): the loadout lock, whether the screen
+   * was opened at a combo workshop, and the Kindrel's owned talent nodes.
+   */
+  comboCtx(k: Kindrel, atFacility: boolean): ComboContext {
+    return { ...this.libraryCtx(), atFacility, talents: ownedTalentNodes(k, this.db) };
+  }
+
+  /**
+   * Creates a combo (GDD §15 v0.33: basic recipes anywhere outside battle; custom, reactive and
+   * signature combos at a workshop, named by the player), records it in the Kindrel's history
+   * and equips it into the first free combo slot, if any.
+   */
+  createCombo(uid: KindrelUid, req: ComboRequest, atFacility: boolean): Result<Kindrel, LockReason> {
+    const k = this.kindrel(uid);
+    if (!k) return refuse('incompatible', 'That Kindrel is not here.');
+    const r = createCombo(k, req, this.comboCtx(k, atFacility), this.db);
+    if (!r.ok) return r;
+    const made = r.value.combos[r.value.combos.length - 1] as PlayerCombo;
+    let next: Kindrel = {
+      ...r.value,
+      history: {
+        ...r.value.history,
+        combosCreated: [
+          ...r.value.history.combosCreated,
+          { comboId: made.comboId, gameDay: this.state.gameDay },
+        ],
+      },
+    };
+    const slots = [...next.loadout.combos];
+    while (slots.length < LOADOUT_SLOTS.combos) slots.push(null);
+    const free = slots.indexOf(null);
+    if (free >= 0 && free < LOADOUT_SLOTS.combos) {
+      slots[free] = made.comboId;
+      const equipped = equip(next, { ...next.loadout, combos: slots }, this.libraryCtx(), this.db);
+      if (equipped.ok) next = equipped.value;
+    }
+    return this.apply(ok(next));
   }
 
   renameCombo(uid: KindrelUid, comboId: ComboId, name: string): Result<Kindrel, LockReason> {
