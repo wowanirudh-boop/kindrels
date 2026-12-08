@@ -2,10 +2,10 @@
  * Driftmere: the orchard-island town, reached by the gondola from Meadow Steps. The rigger by the plaza
  * hands over the Grapple Line; Updraft Hall (air) stands north. The east path runs into Orchard Rise.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { SKY_SHELF_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'driftmere',
   regionId: 'sky-shelf',
   kind: 'town',
@@ -23,7 +23,7 @@ export const AREA = defineArea({
     '^^^^HHDHHTTgggLLLLLLDLLLLLggTggT.gg^^^^^',
     '^^^^^g.Tgggg................gggggggg^^^^',
     '^^^^ggggTggg................TgTgTgggg^^^',
-    '^^^^ggTgggTT................gggggk.kgg^^',
+    '^^^^ggTgggTT................gggggg.ggg^^',
     '^^^ggggggTgg................ggTggTgTgg^^',
     '^gggggggggggg..............ggggggggggggg',
     '^GGGGgggggggg...........................',
@@ -31,7 +31,7 @@ export const AREA = defineArea({
     '^GGG....................................',
     '^gggggggggggg...........................',
     '^gggggggggggg..............ggggggggggggg',
-    '^^^ggTk.kggg................ggggggTggg^^',
+    '^^^ggTg.gggg................ggggggTggg^^',
     '^^^gggggggggggTggTgggggggTggTgggggTTgg^^',
     '^^^^THHHHHTggTgTTgTTgTgggggTggHHHHHgT^^^',
     '^^^^gHHHHHgggTgggggggTgTgTgTggHHHHHgg^^^',
@@ -61,10 +61,6 @@ export const AREA = defineArea({
     { kind: 'npc', id: 'rigger', x: 22, y: 10, facing: 'down' },
     { kind: 'item', id: 'line-rack', x: 24, y: 10, itemId: 'grapple-line', via: 'npc' },
     { kind: 'npc', id: 'arrival-warden', x: 10, y: 17, facing: 'up' },
-    { kind: 'sign', id: 'healer-sign', x: 36, y: 11, text: 'Healer. Free rest for every Kindrel.' },
-    { kind: 'sign', id: 'shop-sign', x: 9, y: 19, text: 'Shop: orbs, salves and charms.' },
-    { kind: 'npc', id: 'driftmere-healer', x: 34, y: 10, facing: 'down' },
-    { kind: 'npc', id: 'driftmere-shop-clerk', x: 7, y: 18, facing: 'down' },
     { kind: 'npc', id: 'orchard-forager', x: 36, y: 12, facing: 'down' },
     { kind: 'npc', id: 'updraft-glider', x: 24, y: 8, facing: 'up' },
     { kind: 'npc', id: 'gondola-pilot', x: 5, y: 12, facing: 'down' },
@@ -72,4 +68,10 @@ export const AREA = defineArea({
     { kind: 'npc', id: 'island-student', x: 12, y: 19, facing: 'up' },
   ],
   spawn: { x: 5, y: 14, facing: 'right' },
+});
+
+/** The mending house and the store (track WD-sky-shelf, `content/_lib/services.ts`). */
+export const AREA = withServices(TOWN, {
+  care: { x: 30, y: 4 },
+  store: { x: 5, y: 20, sign: { x: 10, y: 23 } },
 });

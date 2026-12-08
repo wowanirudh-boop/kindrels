@@ -4,10 +4,10 @@
  * root of the hollow core. A shingle beach holds the walking habitat and the sea the water habitat; the wind lift
  * to the Shattered Isle stands on an islet across the water (the skiff).
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { SKY_SHELF_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'undershore',
   regionId: 'sky-shelf',
   kind: 'town',
@@ -28,9 +28,9 @@ export const AREA = defineArea({
     '^^^.......................................^^',
     '^^......HHHHH..............................^',
     '^^......HHHHH..............................^',
-    '^^^.k.k.HHDHH.............................^^',
+    '^^^.....HHDHH.............................^^',
     '^^^........................................^',
-    '^^^...........HHHHH.................k.k...^^',
+    '^^^...........HHHHH.......................^^',
     '^^^^..........HHHHH......................^^^',
     '^^^^^.........HHDHH......................^^^',
     '^^^^^..................................^^^^^',
@@ -70,10 +70,6 @@ export const AREA = defineArea({
     { kind: 'npc', id: 'dockmaster', x: 26, y: 12, facing: 'down' },
     { kind: 'item', id: 'skiff-rack', x: 28, y: 12, itemId: 'reed-skiff', via: 'npc' },
     { kind: 'npc', id: 'arrival-warden', x: 14, y: 9, facing: 'down' },
-    { kind: 'sign', id: 'healer-sign', x: 7, y: 14, text: 'Healer. Free rest for every Kindrel.' },
-    { kind: 'sign', id: 'shop-sign', x: 35, y: 16, text: 'Shop: orbs, salves and charms.' },
-    { kind: 'npc', id: 'undershore-healer', x: 5, y: 13, facing: 'down' },
-    { kind: 'npc', id: 'undershore-shop-clerk', x: 37, y: 15, facing: 'down' },
     { kind: 'npc', id: 'beachcomber', x: 10, y: 19, facing: 'down' },
     { kind: 'npc', id: 'net-mender', x: 32, y: 19, facing: 'down' },
     { kind: 'npc', id: 'diver', x: 6, y: 18, facing: 'right' },
@@ -87,3 +83,6 @@ export const AREA = defineArea({
   ],
   spawn: { x: 20, y: 9, facing: 'down' },
 });
+
+/** The mending house and the store (track WD-sky-shelf, `content/_lib/services.ts`). */
+export const AREA = withServices(TOWN, { care: { x: 8, y: 10 }, store: { x: 14, y: 14 } });
