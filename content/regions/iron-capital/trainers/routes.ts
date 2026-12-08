@@ -66,7 +66,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       intro: 'New in the capital? The shift whistle means a battle. That was the whistle.',
       defeat: 'Fine. Clock in, clock out. Welcome to the Ward.',
       after: 'Cinder Gate has a tutor by the notice board. Ask her about Strong and Weak hits.',
-      at: [22, 15, 'left'],
+      at: [32, 18, 'left'],
     },
   ],
   'smelter-road': [
