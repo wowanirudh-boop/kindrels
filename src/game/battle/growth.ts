@@ -43,7 +43,8 @@ export function reducedMotion(kit: Kit): boolean {
   return !!doc.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 }
 
-const statLabel = (s: StatKey) => t(`stat.${s}` as never);
+/** Stat labels: the shared table has the battle stages; HP is the battle view's own. */
+const statLabel = (s: StatKey): string => (s === 'hp' ? bt('grow.hp') : t(`stat.${s}` as never));
 
 /** The stat panel's body: every stat old → new, then moves learned. Exported for the tests. */
 export function growthPanelBody(g: GrowthEntry): HTMLElement {

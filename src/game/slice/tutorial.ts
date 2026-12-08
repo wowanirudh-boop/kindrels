@@ -24,8 +24,7 @@ export const PRACTICE_LEVEL = 2;
 const THEO = 'Theo';
 
 /** The tip shown over the practice battle (UI text, so it may name controls). */
-export const PRACTICE_TIP =
-  'Practice: choose Fight and a move to weaken it. When its HP bar is low, choose Capture, then an orb.';
+export const PRACTICE_TIP = 'Practice: Fight to weaken it, then Capture.';
 
 /** The practice encounter, or null when the catalog has none of the forms. */
 export function practiceEncounter(g: Pick<SliceGame, 'db'>): WildEncounter | null {

@@ -205,7 +205,8 @@ async function playEvolution(
       title: `${fromName} evolved into ${toName}!`,
       body: h(
         'div',
-        { class: 'kr-entry' },
+        { class: 'kr-entry', dataset: { evolved: to.formId } },
+        formPortrait(to.formId, { name: toName, types: toForm?.types ?? [], sizeDp: 140 }),
         h('div', { class: 'kr-entry__types' }, ...(toForm?.types ?? []).map((t) => typeChip(t))),
         h('p', {}, 'Its learned moves stay in its library. New moves may now be within reach.'),
       ),

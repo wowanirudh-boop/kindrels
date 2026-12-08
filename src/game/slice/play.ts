@@ -590,20 +590,20 @@ function showBattleTip(text: string): HTMLElement {
   el.setAttribute('role', 'note');
   el.textContent = text;
   Object.assign(el.style, {
+    // Top right, small (UX-W2): over the centre it covered the foe and the result card.
     position: 'fixed',
-    top: '28%',
-    left: '50%',
-    transform: 'translateX(-50%)',
-    maxWidth: 'min(86vw, 520px)',
+    top: 'calc(var(--kr-safe-top, 0px) + 8px)',
+    right: 'calc(var(--kr-safe-right, 0px) + 8px)',
+    maxWidth: 'min(40vw, 300px)',
     fontFamily: "Nunito, 'Fredoka', system-ui, sans-serif",
     background: 'rgba(244, 239, 230, 0.95)',
     color: '#1b1712',
     border: '2px solid #c9a24a',
     borderRadius: '10px',
-    padding: '6px 12px',
-    fontSize: '15px',
-    lineHeight: '1.35',
-    textAlign: 'center',
+    padding: '4px 10px',
+    fontSize: '13px',
+    lineHeight: '1.3',
+    textAlign: 'left',
     zIndex: '20',
     pointerEvents: 'none',
   });
@@ -612,7 +612,10 @@ function showBattleTip(text: string): HTMLElement {
   if (!document.getElementById('kr-battle-tip-css')) {
     const style = document.createElement('style');
     style.id = 'kr-battle-tip-css';
-    style.textContent = 'body:has(.kb-callout) .kr-battle-tip{visibility:hidden}';
+    // It also steps aside for the result card, the growth card and any dialog (UX-W2).
+    style.textContent =
+      'body:has(.kb-callout) .kr-battle-tip,body:has(.kb-grow) .kr-battle-tip,body:has(.kr-scrim) .kr-battle-tip,' +
+      'body:has(.kb-commands[data-mode="end"]) .kr-battle-tip{visibility:hidden}';
     document.head.append(style);
   }
   document.body.append(el);

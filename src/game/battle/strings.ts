@@ -111,6 +111,7 @@ export const BATTLE_EN = {
   // Growth after the battle (track UX-W2)
   'grow.xpGain': '+{xp} XP',
   'grow.level': 'Lv {level}',
+  'grow.hp': 'HP',
   'grow.levelUp': 'Level up!',
   'grow.title': '{name} grew to level {level}!',
   'grow.stat': '{stat} {from} → {to}',
