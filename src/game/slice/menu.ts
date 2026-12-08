@@ -8,8 +8,9 @@
  */
 import { completedRegionCount } from '../../contracts/bands';
 import { type ItemId, type KindrelUid, TYPE_IDS, type TypeId } from '../../contracts/ids';
-import type { Kindrel } from '../../contracts/kindrel';
+import { type Kindrel, LEVEL_CAP } from '../../contracts/kindrel';
 import { effectiveness } from '../../engine/battle/types';
+import { xpToNext } from '../../engine/progression/xp/xp';
 import { getInput } from '../../platform/input';
 import { getViewport } from '../../platform/viewport';
 import { soundPanel } from '../audio/panel';
@@ -39,6 +40,7 @@ import { mapScreen } from '../ui/screens/map/map';
 import { mapWorldFrom } from '../ui/screens/map/model';
 import { ensureScreenStyles } from '../ui/screens/styles';
 import { typeChip } from '../ui/types/chip';
+import { TYPE_STYLES } from '../ui/types/typeStyle';
 import { formName } from './catalog';
 import type { SliceGame } from './game';
 import { createGuide, type GoalView, type Guide } from './guide';
@@ -236,18 +238,180 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
     dialog.el.classList.add('kr-slice-dialog');
   };
 
-  const partyView = () => {
+  /** XP into the level as a 0–1 fraction (1 at the level cap). */
+  const xpShare = (k: Kindrel) => (k.level >= LEVEL_CAP ? 1 : k.xpInLevel / Math.max(1, xpToNext(k.level)));
+
+  /** The equipped moves as small type-coloured chips (moves at a glance, UX1). */
+  const moveChips = (k: Kindrel) =>
+    h(
+      'div',
+      { class: 'kr-slice-moves' },
+      ...k.loadout.moves
+        .filter((m): m is NonNullable<typeof m> => m !== null)
+        .map((id) => {
+          const m = g.db.moves.get(id);
+          const el = h('span', { class: 'kr-slice-move' }, m?.name ?? id);
+          if (m) el.style.setProperty('--kb-type', TYPE_STYLES[m.type].color);
+          return el;
+        }),
+    );
+
+  /**
+   * The party (UX1, from the blind playtest): each row shows its slot number (two Kindrels of
+   * one kind are told apart), XP and equipped moves, opens the Kindrel's details, and moves up
+   * or down the order (the first Kindrel leads in battle).
+   */
+  const partyView = (focusUid?: string) => {
     const party = g.party();
     const stored = g.stored().length;
+    let initial: HTMLElement | null = null;
+    const rows = party.map((k, i) => {
+      const name = k.nickname ?? formName(g.db, k.formId);
+      const details = button({ label: 'Details', variant: 'primary', onPress: () => kindrelView(k.uid) });
+      details.dataset.slice = `details-${i}`;
+      const swap = (j: number) => {
+        const next = [...party];
+        [next[i], next[j]] = [next[j] as Kindrel, next[i] as Kindrel];
+        g.setParty(next);
+        partyView(k.uid);
+      };
+      const up = button({
+        label: 'Move up',
+        onPress: () => swap(i - 1),
+        disabledReason: i === 0 ? 'Already first' : null,
+      });
+      const down = button({
+        label: 'Move down',
+        onPress: () => swap(i + 1),
+        disabledReason: i === party.length - 1 ? 'Already last' : null,
+      });
+      up.dataset.slice = `up-${i}`;
+      down.dataset.slice = `down-${i}`;
+      if (k.uid === focusUid || (!focusUid && i === 0)) initial = details;
+      const extra = h(
+        'div',
+        { class: 'kr-slice-kindrel__more' },
+        h(
+          'div',
+          { class: 'kr-slice-kindrel__xp' },
+          h('span', { class: 'kr-slice-kindrel__xplabel' }, 'XP'),
+          bar({ kind: 'xp', value: Math.round(xpShare(k) * 100), max: 100 }),
+        ),
+        moveChips(k),
+        h(
+          'div',
+          { class: 'kr-slice-kindrel__actions' },
+          h('span', { class: 'kr-slice-kindrel__slot' }, i === 0 ? `Slot 1 · leads` : `Slot ${i + 1}`),
+          details,
+          up,
+          down,
+        ),
+      );
+      const row = kindrelRow(k, extra);
+      row.setAttribute('aria-label', `Slot ${i + 1}: ${name}, level ${k.level}`);
+      // A tap anywhere on the portrait or name opens the details too.
+      row.querySelector('.kr-portrait')?.addEventListener('click', () => kindrelView(k.uid));
+      row.querySelector('.kr-slice-kindrel__name')?.addEventListener('click', () => kindrelView(k.uid));
+      return row;
+    });
     show(
       'Party',
       h(
         'div',
         { class: 'kr-slice-list' },
-        ...party.map((k) => kindrelRow(k)),
+        party.length
+          ? h('p', { class: 'kr-slice-note' }, 'The Kindrel in slot 1 leads in battle.')
+          : h('p', { class: 'kr-slice-empty' }, 'No Kindrels yet. Your first partner will join you soon.'),
+        ...rows,
         stored ? h('p', { class: 'kr-slice-note' }, `${stored} more in storage.`) : null,
       ),
       mainView,
+      initial,
+    );
+  };
+
+  /** One Kindrel's details: portrait, types, HP, XP, capture and every equipped move explained. */
+  const kindrelView = (uid: string) => {
+    const k = g.party().find((x) => x.uid === uid);
+    if (!k) return partyView();
+    const name = k.nickname ?? formName(g.db, k.formId);
+    const form = g.db.forms.get(k.formId);
+    const types = form?.types ?? [];
+    const max = g.maxHp(k);
+    const next = k.level >= LEVEL_CAP ? null : xpToNext(k.level);
+    const moves = k.loadout.moves
+      .filter((m): m is NonNullable<typeof m> => m !== null)
+      .map((id) => {
+        const m = g.db.moves.get(id);
+        if (!m) return h('div', { class: 'kr-slice-movecard' }, id);
+        const cat = m.category === 'physical' ? 'Physical' : m.category === 'special' ? 'Special' : 'Status';
+        const acc = m.accuracy === null ? 'never misses' : `Accuracy ${m.accuracy}%`;
+        const card = h(
+          'div',
+          { class: 'kr-slice-movecard' },
+          h(
+            'div',
+            { class: 'kr-slice-movecard__head' },
+            h('strong', {}, m.name),
+            typeChip(m.type),
+            h(
+              'span',
+              { class: 'kr-slice-note' },
+              m.power ? `${cat} · Power ${m.power} · ${acc}` : `${cat} · ${acc}`,
+            ),
+          ),
+          m.description ? h('p', { class: 'kr-slice-note' }, m.description) : null,
+        );
+        card.style.setProperty('--kb-type', TYPE_STYLES[m.type].color);
+        return card;
+      });
+    const caught = k.capture;
+    show(
+      name,
+      h(
+        'div',
+        { class: 'kr-slice-list kr-slice-detail' },
+        h(
+          'div',
+          { class: 'kr-slice-detail__top' },
+          formPortrait(k.formId, { name, types, sizeDp: 120 }),
+          h(
+            'div',
+            { class: 'kr-slice-kindrel__body' },
+            h(
+              'div',
+              { class: 'kr-slice-kindrel__head' },
+              h('span', { class: 'kr-slice-kindrel__lv' }, `Lv ${k.level}`),
+              ...types.map((ty) => typeChip(ty, { size: 'full' })),
+              k.status && k.hp > 0 ? statusChip(k.status as Parameters<typeof statusChip>[0]) : null,
+            ),
+            h(
+              'div',
+              { class: 'kr-slice-kindrel__hp' },
+              bar({ kind: 'hp', value: Math.max(0, k.hp), max }),
+              h('span', { class: 'kr-slice-kindrel__hpnum' }, `${Math.max(0, k.hp)}/${max} HP`),
+            ),
+            h(
+              'div',
+              { class: 'kr-slice-kindrel__hp' },
+              bar({ kind: 'xp', value: next ? k.xpInLevel : 1, max: next ?? 1 }),
+              h(
+                'span',
+                { class: 'kr-slice-kindrel__hpnum' },
+                next ? `${k.xpInLevel}/${next} XP to Lv ${k.level + 1}` : 'Top level',
+              ),
+            ),
+            h(
+              'p',
+              { class: 'kr-slice-note' },
+              `${caught.method === 'starter' ? 'Your first partner' : 'Caught'} in ${regionName(caught.regionId)} at Lv ${caught.level}.`,
+            ),
+          ),
+        ),
+        h('h3', { class: 'kr-slice-detail__h' }, 'Moves'),
+        ...(moves.length ? moves : [h('p', { class: 'kr-slice-note' }, 'No moves equipped.')]),
+      ),
+      () => partyView(uid),
     );
   };
 
@@ -372,7 +536,16 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
       id === 'catalog'
         ? catalogScreen({ source: () => catalogSource(g.db, [...g.party(), ...g.stored()]) })
         : mapScreen({ world: () => mapWorldFrom(g.world.get()) });
-    void openScreenOver(kit, { db: g.db, id, factory, regionId: world.activeRegion ?? 'hub' }).then(() => {
+    // The Map opens straight on the expedition's region graph (UX1: from the hub it opened on the
+    // region list, and the playtester found the graph last).
+    const params = id === 'map' && world.activeRegion ? { regionId: world.activeRegion } : undefined;
+    void openScreenOver(kit, {
+      db: g.db,
+      id,
+      factory,
+      regionId: world.activeRegion ?? 'hub',
+      ...(params ? { params } : {}),
+    }).then(() => {
       screenOpen = null;
       bar0.style.visibility = '';
       guide.el.style.visibility = '';

@@ -380,7 +380,28 @@ export class CommandPanel {
         ? h('span', {}, bt('cmd.priority', { p: o.priority > 0 ? `+${o.priority}` : `${o.priority}` }))
         : null,
       o.targets.kind === 'none' && o.targets.note ? h('span', {}, o.targets.note) : null,
+      // Items, orbs, Rest, Strain and Calls explain themselves (UX1); moves use the ticker line.
+      !o.moveId && (o.info ?? this.callInfo(o))
+        ? h('span', { class: 'kb-opt__info' }, (o.info ?? this.callInfo(o)) as string)
+        : null,
     ];
+  }
+
+  /** What a Call does, from its effects (UX1: the Call list had names and costs only). */
+  private callInfo(o: CommandOption): string | null {
+    if (!o.callId) return null;
+    const def = this.d.data.calls.get(o.callId);
+    if (!def) return null;
+    const parts = def.effects.flatMap((e) => {
+      const k = (e as { kind: string }).kind;
+      if (k === 'reveal') return [bt('call.reveal')];
+      if (k === 'skipAccuracy') return [bt('call.skipAccuracy')];
+      if (k === 'restoreStamina')
+        return [bt('call.restoreStamina', { amount: Number((e as { amount?: number }).amount ?? 0) })];
+      if (k === 'waiveSwitchCost') return [bt('call.waiveSwitchCost')];
+      return [];
+    });
+    return parts.length ? parts.join(' ') : null;
   }
 
   /** The foe's types when there is exactly one able foe (for hints before a target is chosen). */
@@ -447,6 +468,7 @@ export class CommandPanel {
         id: 'call',
         cls: 'kb-opt--call',
         meta: [
+          h('span', { class: 'kb-opt__power', title: bt('help.cp') }, bt('call.points')),
           pips({ kind: 'cp', filled: cp, total: Math.max(cp, b.ctx.rules.cp.max) }),
           call ? h('span', {}, bt('cmd.callChosen', { call: call.option.label })) : null,
         ],

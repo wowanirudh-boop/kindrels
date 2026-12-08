@@ -34,11 +34,12 @@ import { contentAreaSources } from '../world/areas';
 import { playerLookIndex } from '../world/render/actors/resolve';
 import { AreaCache } from '../world/sim/areaCache';
 import type { WorldSystemsHook } from '../world/systems/host';
-import { createKitUi } from '../world/systems/kitUi';
+import { createKitUi, setChoiceEnhancer } from '../world/systems/kitUi';
 import { type WorldInventory, WorldSystems } from '../world/systems/WorldSystems';
 import { WORLD_SCENE_KEY, WorldScene, type WorldSceneData } from '../world/WorldScene';
-import type { AfterBattle, SliceGame } from './game';
+import { type AfterBattle, type SliceGame, STARTER_FORMS } from './game';
 import { createSliceHud, type SliceHud } from './menu';
+import { STARTER_PICKER_CSS, starterPicker } from './starterPicker';
 import {
   CHAPTER_0_DONE,
   CHAPTER_0_SOURCE,
@@ -335,9 +336,17 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         battleTip = text;
       });
       // Kindrels on screen during the intro (the professor's partner, the three first partners).
+      // The first-partner offer shows cards in the dialogue box instead (UX1, ./starterPicker),
+      // so the three starters are not shown a second time above it.
+      setChoiceEnhancer(starterPicker(g));
+      ensureStarterPickerCss();
+      const isStarterSet = (shown: readonly { form: string }[]) =>
+        shown.length === STARTER_FORMS.length && shown.every((k, i) => k.form === STARTER_FORMS[i]);
       setKindrelPresenter((shown) =>
         hud?.guide.showKindrels(
-          shown?.map((k) => ({ ...k, types: g.db.forms.get(k.form)?.types ?? [] })) ?? null,
+          shown && !isStarterSet(shown)
+            ? shown.map((k) => ({ ...k, types: g.db.forms.get(k.form)?.types ?? [] }))
+            : null,
         ),
       );
       s.scripts.registerCommand(HEAL_COMMAND, async () => {
@@ -457,4 +466,13 @@ function showBattleTip(text: string): HTMLElement {
   });
   document.body.append(el);
   return el;
+}
+
+/** The starter cards' styles, once per page. */
+function ensureStarterPickerCss(): void {
+  if (document.getElementById('kr-starter-css')) return;
+  const style = document.createElement('style');
+  style.id = 'kr-starter-css';
+  style.textContent = STARTER_PICKER_CSS;
+  document.head.append(style);
 }
