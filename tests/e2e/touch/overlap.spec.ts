@@ -97,14 +97,14 @@ test('a dialogue and its choices are never covered by the touch controls', async
     else await page.waitForTimeout(50);
   }
   await expectControls(page);
-  // In the world, the controls keep clear of the wallet.
-  await expectClear(page, '.kr-slice-bar');
+  // In the world, the controls keep clear of the goal pill (UX-W1: no wallet chip any more).
+  await expectClear(page, '.kr-guide__goal');
 });
 
 test('the pause menu is never covered by the touch controls', async ({ page }) => {
   await newGame(page, '&seed=5&start=campus,16,16&partner=puffwick');
   await expectControls(page);
-  await expectClear(page, '.kr-slice-bar');
+  await expectClear(page, '.kr-guide__goal');
   await page.locator('.kr-touch__menu').tap();
   await page.locator('[data-slice="party"]').waitFor(SLOW);
   await expectClear(page, '.kr-dialog, .kr-dialog button');

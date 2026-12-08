@@ -13,6 +13,14 @@ Branch `claude/ux-w1`, from `main` at b4b5da7.
 | 5 | **Options**: difficulty (Casual–Master, used by trainer teams and the economy), battle speed (1×, 2×, Skip animations), battle animations on or off, text size (100/125/150%), plus the existing hints, text speed and sound. | `ui/prefs.ts`, `menu.ts` `optionsView`, `slice/play.ts`, `slice/game.ts`, `ui/kit/kit.ts` |
 | 6 | Every screen is a `ScreenHost` focus layer: arrows and Enter, mouse, touch; Esc or B goes back one level (Kindrel → Team → menu → world). | |
 
+## Added scope: marks (integrator message, owner-approved)
+
+- The always-on wallet chip is gone from the overworld HUD (as in the MVP). On touch the top bar is not shown at all and the goal pill moves to the top; the desktop Menu button stays.
+- The balance shows in the menu's player card ("Marks"), the Bag ("Money"), and the store ("You have N marks").
+- A toast says each change of the wallet, "+120 marks" or "−40 marks", driven by the balance itself (`src/game/slice/walletToast.ts`), so wins, sales, purchases and loss fees are all covered. It is held while a battle hides the HUD and shows once the world is back; toasts sit at the top, clear of the dialogue box. Unit test: `walletToast.test.ts`.
+- The first store visit (any region; flag `shop-marks-explained`) has the clerk say: "Marks are what we trade in here. You earn them by beating trainers and selling finds." In `src/game/campaign/shop.ts`, not in region scripts.
+- `tests/e2e/touch/overlap.spec.ts` checked the touch controls against the wallet bar; that check now runs against the goal pill (`.kr-guide__goal`). `menu-w1.spec.ts` checks there is no wallet chip and the menu card shows the balance.
+
 ## Tests
 
 `tests/e2e/screens/menu-w1.spec.ts` (desktop, phone portrait, phone landscape): Team and Kindrel (open, keyboard focus, tabs, rename, back level by level); storage swap; a salve used from the Healing pocket (HP up, count down); Catalog default and toggle; Options kept; battle pacing measured. Test drivers added to `__kindrelsPlay` (test builds only): `give`, `wild`, `hurt`, `lastBattleSpeed`. `shell.spec.ts` bag check updated to the new rows.

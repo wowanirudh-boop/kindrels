@@ -43,6 +43,7 @@ import type { SliceGame } from './game';
 import { createGuide, type GoalView, type Guide, isTouch as touchInUse } from './guide';
 import { MENU_ICONS, SLICE_MENU_CSS } from './menuStyles';
 import { openSliceScreen, type SliceShellScreen } from './shellScreens';
+import { walletWatcher } from './walletToast';
 
 export interface MenuDeps {
   game: SliceGame;
@@ -116,7 +117,6 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
   const menuBtn = button({ label: 'Menu', variant: 'secondary', onPress: () => open() });
   menuBtn.dataset.slice = 'menu';
   menuBtn.append(h('span', { class: 'kr-slice-keyhint' }, keyHint(kit, 'menu', '')));
-  const marks = h('span', { class: 'kr-slice-marks', style: { 'font-weight': '700' } });
   const bar0 = h(
     'div',
     {
@@ -135,21 +135,26 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
         'border-radius': '8px',
       },
     },
-    marks,
     menuBtn,
   );
-  root.append(bar0);
   const touchUi = isTouch();
-  // On touch the wallet sits top left, so the goal pill goes below it.
-  const guide = createGuide(kit, {
-    top: touchUi ? 'calc(var(--kr-safe-top, 0px) + 56px)' : 'calc(var(--kr-safe-top, 0px) + 8px)',
-  });
+  // No money counter in the world (UX-W1, as in the MVP): the menu's player card and the store
+  // show the balance, and a toast shows each change. On touch the bar would hold nothing (the
+  // touch controls bring their own Menu button), so it is not shown there.
+  if (!touchUi) root.append(bar0);
+  const guide = createGuide(kit, { top: 'calc(var(--kr-safe-top, 0px) + 8px)' });
   root.append(guide.el);
   let goalSeen = false;
   /** The current goal text for the player card (from STORY1's goal source). */
   let goalText: string | null = null;
+  let shown = true;
+  const wallet = walletWatcher(
+    () => g.marks(),
+    (text, gain) => toast(kit, text, gain ? 'success' : 'warn'),
+  );
   const refreshBar = () => {
-    marks.textContent = `${g.marks()} marks`;
+    // Held while a battle hides the HUD, so the winnings or the loss fee show once it is back.
+    wallet.check(shown);
     if (deps.goal) {
       const gv = deps.goal();
       guide.setGoal(gv, goalSeen);
@@ -162,10 +167,6 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
 
   let touch: TouchControls | null = null;
   if (touchUi) {
-    // The touch controls bring their own Menu button (top right): keep only the wallet, top left.
-    menuBtn.style.display = 'none';
-    bar0.style.right = '';
-    bar0.style.left = 'calc(var(--kr-safe-left, 0px) + 8px)';
     touch = touchControls(kit);
     root.append(touch.el);
   }
@@ -598,6 +599,7 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
       window.setTimeout(() => el.remove(), 2700);
     },
     setVisible(on) {
+      shown = on;
       bar0.style.display = on ? 'flex' : 'none';
       guide.setVisible(on);
       if (touch) touch.el.style.display = on ? '' : 'none';

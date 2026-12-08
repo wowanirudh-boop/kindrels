@@ -45,6 +45,16 @@ async function shot(page: Page, info: TestInfo, name: string): Promise<void> {
   if (dir) await page.screenshot({ path: `${dir}/${name}-${info.project.name}.png` });
 }
 
+test('no money counter in the world; the menu card and the bag show the balance', async ({ page }, info) => {
+  const errors = await start(page);
+  const marks = (await play(page))?.marks ?? -1;
+  await expect(page.locator('.kr-slice-marks')).toHaveCount(0);
+  if (phone(info)) await expect(page.locator('.kr-slice-bar')).toHaveCount(0);
+  await openMenu(page);
+  await expect(page.locator('.kr-card')).toContainText(`Marks${marks}`);
+  expect(errors).toEqual([]);
+});
+
 test('party: the team screen and a Kindrel’s details, rename, and back one level at a time', async ({
   page,
 }, info) => {
