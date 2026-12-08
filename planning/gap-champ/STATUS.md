@@ -18,7 +18,7 @@ Branch `claude/gap-champ`, from `claude/integ-w28`. GDD §3 (v0.49), §5 (v0.8, 
 - Sim tests added: `tests/sim/campaign/championshipChamp.test.ts` (9), `tests/sim/competition/rivalCareerGame.test.ts` (8), `tests/sim/campaign/presetsRecord.test.ts` (7), engine `tests/sim/competition/championship.test.ts` (+3, one rewritten for v0.51).
 - E2E added: `tests/e2e/campaign/championship.spec.ts` (a whole Canopy championship through the real dialogue with a rival checkpoint; presets saved and kept), passing on desktop, phone-portrait and phone-landscape. `menu-w1.spec.ts` now expects the three Team tabs.
 - Re-run e2e: story, endgame, championship screens, Kindrel, shell, slice menu: all pass (skips are the specs' own per-viewport skips).
-- `npm run check`: see the DONE commit (typecheck, lint, layers, purity, namescan, unit tests).
+- `npm run check` after `git merge origin/main` (no incoming changes): exit 0; 262 test files, 4162 passed, 1 expected fail, 14 skipped. (A first run beside parallel e2e timed out once in `tools/budget/budget.test.ts` at 5 s; it passes alone in 4.3 s and in the clean full run. No timeout was changed.)
 
 ## Decisions taken (minor, with rationale)
 
