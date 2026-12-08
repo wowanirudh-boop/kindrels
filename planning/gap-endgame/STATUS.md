@@ -64,6 +64,23 @@ player with the partner's agent through `cooperativeAgent`, the view passes it o
 overwriting the foe's agent). Script `battle` takes `preset` and `ally`
 (`setPieceBattle` helper in `content/story/hub/script.ts`). No triples.
 
+### 5. Rare expeditions as a journey (integrator addition; on track LEGENDS' sites)
+`origin/claude/gap-legends` is merged (one import conflict in `src/contracts/endgame.ts`,
+both sides kept).
+- **Start** on the Atlas board (from the expedition guide or the menu) closes the board and takes
+  the player, with a fade, to the legendary's site area (`LegendarySiteDef.siteArea`, its arrival
+  tile). If the player already stands there (LEGENDS' `&expedition=` test start), the board stays.
+  An expedition under way shows **Travel to the site** when the player is elsewhere.
+- **On the site**, every 5 steps (`EXPEDITION_STEPS`) meet the expedition's next encounter: the
+  approach battles (LEGENDS' site habitats), then the legendary with its one throw. The area's own
+  wild rolls pause on the site while the expedition is under way (a `stepEncounter` hook on
+  `WorldSystems`, asked before the wild roll). Code: `src/game/endgame/journey.ts`; wiring:
+  `src/game/slice/play.ts` (command `endgame.expeditionEncounter`).
+- **Return**: when the expedition ends (caught, failed, lost or fled), the expedition guide
+  offers the ferry back to the Horizon Quarter (beside the ferry pilot) or to stay.
+- The board's Continue still plays the next encounter from the board, as before (LEGENDS' e2e
+  uses it).
+
 ## Numbers
 - Facilities 1 → 8; trials 0 → 7; hub area 0 → 1 (17 people, 2 exits, 2 services).
 - New tests: `tests/sim/endgame/restrictions.test.ts` (11), `tests/sim/endgame/hub-area.test.ts`
@@ -73,14 +90,21 @@ overwriting the foe's agent). Script `battle` takes `preset` and `ally`
   `tests/sim/story/set-pieces.test.ts` (3: boss battles act twice and are winnable, the survive
   set piece is winnable, co-op prepare), one interpreter test; e2e
   `tests/e2e/endgame/quarter.spec.ts` (3 tests × desktop, phone-portrait, phone-landscape: hub
-  area, a Colossus Court boss battle, a trial).
+  area, a Colossus Court boss battle, a trial) and `tests/e2e/endgame/journey.spec.ts` (start an
+  expedition → arrive at the site → an approach encounter there → flee the next → ferry back).
+- Journey sim: `tests/sim/story-runtime/expedition-journey.test.ts` (steps, approach then
+  legendary, ordinary steps after the end). `tests/e2e/endgame/hub.spec.ts` now follows Start's
+  journey (reopens the board from the menu to leave).
 - Trial solvability (fixed seeds, smart AI tier 4 / 3 / greedy): every trial cleared by tier 4
   except The Titans (tier 3 and greedy clear it; tier 4 loses on that seed).
 
 ## Checks run (after merging `origin/main`)
-- `npm run check`: passes (264 test files, 4173 tests, 1 expected fail, 14 skipped).
+- `npm run check` (after the gap-legends merge): passes (267 test files, 4190 tests, 1 expected
+  fail, 14 skipped).
 - e2e, desktop + phone-portrait + phone-landscape: `tests/e2e/{endgame,world,story,slice,screens,touch}`:
   306 passed, 0 failed, 153 skipped (project-specific skips already in those specs).
+- After the gap-legends merge and the journey: e2e `tests/e2e/{endgame,world,story,slice}` on
+  all three viewports: 103 passed, 0 failed, 86 skipped.
 - Shared helper change: `fightToEnd` (tests/e2e/helpers.ts) now answers the switch offer with
   "Keep going" and rests when no move is usable; before, both waited until the test timed out.
 
@@ -102,8 +126,8 @@ overwriting the foe's agent). Script `battle` takes `preset` and `ally`
 ## Integrator ruling needed
 1. **Missing story trainers.** 40+ story `battle` ids are not in `db.trainers` (list from
    `gameStoryData()`; e.g. `iron-capital-kael`, `fjord-hale`, `terrace-ness`, `sky-shelf-strand`,
-   `starwell-tomb-guardian`, `first-wilds-brae`, `first-wilds-firstborn`, every
-   `*-championship-final`). Which track maps them to the region's faction trainers (e.g.
+   `first-wilds-brae`, every `*-championship-final`; GAP-LEGENDS added the tomb guardian,
+   the Elder and the Firstborn). Which track maps them to the region's faction trainers (e.g.
    `ic-dominion-marshal-kael`)? Until then those boss battles cannot run as boss-format battles.
 2. **Facility formats and rewards** are OPEN in §23; the eight venues above are this track's
    reading (one §17 format each). Confirm or adjust.
@@ -113,3 +137,6 @@ overwriting the foe's agent). Script `battle` takes `preset` and `ally`
    Kindrel; boss facilities and trials are therefore singles. Confirm.
 5. **Brief vs code**: the brief said no game path used the boss preset; campaign `boss` battles
    already used it (`presetIdFor('boss')`) where the trainer exists. Now covered by tests.
+6. **Expedition journey placement.** Expeditions start from the Atlas board (the guide in the
+   Horizon Quarter or the menu) and the player travels by a fade; the GDD names no departure
+   point. Confirm, or place a departure NPC per region.

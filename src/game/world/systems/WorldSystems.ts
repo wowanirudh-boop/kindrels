@@ -194,6 +194,12 @@ export interface WorldSystemsOptions {
     heal?(): Promise<void>;
     shop?(shopId: string): Promise<void>;
   };
+  /**
+   * A step's own encounter, asked before the wild roll (track ENDGAME: a rare expedition's
+   * site). `battle`: it started one, so the step ends there; `quiet`: no wild roll on this
+   * step; `none` (or absent): the usual roll.
+   */
+  stepEncounter?(e: { areaId: AreaId; x: number; y: number }): 'none' | 'quiet' | 'battle';
 }
 
 /**
@@ -377,7 +383,9 @@ export class WorldSystems {
     if (item?.kind === 'item' && (item.via ?? 'pickup') === 'pickup')
       void this.pickUp(area, item.id, item.itemId, item.qty ?? 1);
 
-    const ctx = this.encounterContext(area, e.x, e.y);
+    const own = this.o.stepEncounter?.({ areaId: e.areaId, x: e.x, y: e.y }) ?? 'none';
+    if (own === 'battle') return;
+    const ctx = own === 'quiet' ? null : this.encounterContext(area, e.x, e.y);
     const enc = ctx ? this.tracker.step(ctx, this.encounterRng) : null;
     if (enc) {
       void this.wildBattle(enc);

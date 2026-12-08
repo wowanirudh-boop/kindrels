@@ -31,7 +31,14 @@ import {
   wakeGreeting,
 } from '../campaign/play';
 import { runShop } from '../campaign/shop';
-import { createEndgamePort } from '../endgame/play';
+import { activeExpeditionSite, currentExpeditionEncounter } from '../endgame/expeditions';
+import {
+  EXPEDITION_ENCOUNTER_COMMAND,
+  ExpeditionJourney,
+  playExpeditionEncounter,
+  RETURN_SPOT,
+} from '../endgame/journey';
+import { createEndgamePort, type EndgamePlayOptions, viewBattle } from '../endgame/play';
 import { spireRecord } from '../endgame/spire';
 import { trialsRecord } from '../endgame/trials';
 import type { Spot } from '../story/goal';
@@ -137,6 +144,8 @@ export interface PlayTestApi {
     } | null;
     facilities: Record<string, { runs: number; totalWins: number; streak: number | null }>;
     trials: { cleared: string[]; attempts: Record<string, number> };
+    /** The rare expedition under way: its slot, site area and next phase; null when none. */
+    expedition: { slot: string; siteArea: string | null; phase: string; index: number } | null;
   };
 }
 
@@ -188,22 +197,37 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
   const campaign = campaignWorldInputs(g.db);
   // The story runtime (track I7, src/game/story): every region's scenes, rival slots, chapters.
   const storyStart = storyTestStart(g);
+  // The World Arena, the endgame hub and the expeditions' journeys (I7, ENDGAME; src/game/endgame).
+  const endgameOpts: EndgamePlayOptions = {
+    game,
+    g,
+    worldKey: WORLD_SCENE_KEY,
+    ...(o.speed !== undefined ? { speed: o.speed } : {}),
+    save: () => saveNow(),
+    onBattle: (on) => {
+      inBattle = on;
+      hud?.setVisible(!on);
+    },
+    onResult: (p, r) => {
+      lastEndgame = { prepared: p, result: r };
+    },
+    // An expedition's journey: to the site area's arrival tile, with a fade.
+    travel: (areaId) => travelTo(areaId as AreaId),
+    here: () => g.world.get().position.areaId,
+  };
+  /** Counts the steps on an expedition's site (track ENDGAME, ../endgame/journey). */
+  const journey = new ExpeditionJourney(g);
+  const travelTo = async (areaId: AreaId, at?: { x: number; y: number }): Promise<void> => {
+    const host = hostRef;
+    const spawn = at ?? cache.get(areaId)?.spawn;
+    if (!host || !spawn) return;
+    await host.fade('out', 150);
+    host.place(areaId, spawn.x, spawn.y, 'down');
+    await host.fade('in', 150);
+  };
   const storyPlay = new StoryPlay(g, {
     // The World Arena and the endgame hub (I7, src/game/endgame) open from the story.
-    endgame: createEndgamePort({
-      game,
-      g,
-      worldKey: WORLD_SCENE_KEY,
-      ...(o.speed !== undefined ? { speed: o.speed } : {}),
-      save: () => saveNow(),
-      onBattle: (on) => {
-        inBattle = on;
-        hud?.setVisible(!on);
-      },
-      onResult: (p, r) => {
-        lastEndgame = { prepared: p, result: r };
-      },
-    }),
+    endgame: createEndgamePort(endgameOpts),
     openEndgame: storyStart?.endgame === true,
   });
   const cache = new AreaCache(withSlicePlacements(campaign.areaSources(contentAreaSources())));
@@ -565,6 +589,16 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
           },
           shop: () => runShop(g, ui),
         },
+        // A rare expedition's site (track ENDGAME): its own encounters replace the wild rolls.
+        stepEncounter: (e) => {
+          const step = journey.step(e.areaId);
+          if (step !== 'encounter') return step;
+          void systems?.scripts.run([{ cmd: EXPEDITION_ENCOUNTER_COMMAND }], {
+            region: 'hub',
+            source: 'endgame:expedition',
+          });
+          return 'battle';
+        },
       });
       // Clues and regard go to the story slice; rival slots stay inert (./story).
       storyPlay.register(s.scripts);
@@ -592,6 +626,23 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
             : null,
         ),
       );
+      // The expedition's next encounter, met on its site; at its end, the ferry back.
+      s.scripts.registerCommand(EXPEDITION_ENCOUNTER_COMMAND, async () => {
+        const out = await playExpeditionEncounter(
+          g,
+          (p) => viewBattle(endgameOpts, p),
+          (lines) => ui.say(undefined, lines),
+        );
+        await saveNow();
+        if (!out.ended) return;
+        const pick = await ui.choose(
+          'Expedition guide',
+          ['The expedition is over. Ferry back to the Horizon Quarter?'],
+          ['Ferry back', 'Stay here'],
+          1,
+        );
+        if (pick === 0) await travelTo(RETURN_SPOT.areaId, RETURN_SPOT);
+      });
       s.scripts.registerCommand(HEAL_COMMAND, async () => {
         g.healAll();
         gameAudio().heal();
@@ -787,6 +838,13 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
             : null,
           facilities,
           trials: trialsRecord(g),
+          expedition: (() => {
+            const site = activeExpeditionSite(g);
+            const enc = currentExpeditionEncounter(g);
+            return site && enc
+              ? { slot: site.slot, siteArea: site.siteArea, phase: enc.phase, index: enc.index }
+              : null;
+          })(),
         };
       },
     };
