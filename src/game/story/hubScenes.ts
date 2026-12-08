@@ -1,22 +1,24 @@
 /**
- * Story scenes the scene tracks have not written yet, built as placeholders from the bible's
- * data (content/story): hub chapters 1–5 (track S3), the rivals' beats (S7), chapter 9's World
- * Arena and the epilogue (bible §6.2). Each keeps the ids, gates and flags the written scenes
- * will use, so the runtime, the save and the tests do not change when the real scenes land:
+ * The hub's story scenes as the story data takes them (track I7; written scenes by track STORY2):
  *
- * - hub chapter N plays on the first hub entry at count N and sets `hub-chapter-N-done`
- *   (region scenes read 4 and 5: `SKY_SHELF_OPEN` is `hub-chapter-5-done`);
- * - rival beat b of rival R is scene `rival-R-beat-b` (`roaming`), played only through a rival
- *   slot; beat 1 sets `rival-R-met`; each beat moves regard by 1 and may name chapters inside its
- *   window only behind `if hub-chapter-N-done` (bible §5.2);
- * - the World Arena scene sets `hub-chapter-9-done` and opens the global championship; the
- *   epilogue plays once `endgame-global-complete` is set and sets `hub-epilogue-done`.
+ * - hub chapters 1–5 (content/story/hub/chapters.ts): each plays on the first hub entry at
+ *   count N and sets `hub-chapter-N-done` (region scenes read 4 and 5: `SKY_SHELF_OPEN` is
+ *   `hub-chapter-5-done`);
+ * - the opening of the personal thread, Pip (content/story/pip.ts), a hub scene gated on
+ *   chapter 0, played right after it (src/game/story/triggers.ts) or on the next hub entry;
+ * - the rivals' fifteen beats (content/story/rivalBeats.ts): scene `rival-R-beat-b`
+ *   (`roaming`), played only through a rival slot; beat 1 sets `rival-R-met`;
+ * - chapter 9's World Arena scene, which sets `hub-chapter-9-done` and opens the global
+ *   championship, and the epilogue, which plays once `endgame-global-complete` is set and sets
+ *   `hub-epilogue-done` (bible §6.2).
  *
- * Lines are short and kind (bible §7): the cast's own sample and epilogue boxes where the bible
- * has them, a few plain narrator boxes otherwise. No line names a standard region.
+ * Lines are short and kind (bible §7). No line names a standard region.
  */
-import { BEAT_WINDOWS, CHAPTERS } from '../../../content/story/arc';
+import { CHAPTERS } from '../../../content/story/arc';
 import { CAST } from '../../../content/story/cast';
+import { HUB_CHAPTER_SCENES } from '../../../content/story/hub/chapters';
+import { PIP_SCENES } from '../../../content/story/pip';
+import { RIVAL_BEAT_SCENES, RIVAL_BEATS } from '../../../content/story/rivalBeats';
 import { RIVAL_ROSTER } from '../../../content/story/rivals';
 import type { LeaderCast, RegionalLeadCast, RivalCast } from '../../../content/story/types';
 import {
@@ -28,14 +30,7 @@ import {
   type SceneId,
   sceneId,
 } from '../../contracts/ids';
-import type {
-  BeatNo,
-  ChapterDef,
-  EventCmd,
-  GlobalChapter,
-  RivalBeat,
-  StoryScene,
-} from '../../contracts/story';
+import type { ChapterDef, EventCmd, GlobalChapter, RivalBeat, StoryScene } from '../../contracts/story';
 
 /** The narrator's speaker id (the text box shows no name for it). */
 export const NARRATOR = 'narrator';
@@ -110,111 +105,6 @@ const rivalCast = (id: RivalId): RivalCast => {
   return c;
 };
 
-// ---- Hub chapters 1–5 (placeholders for S3) ---------------------------------------------
-
-/** The narrator boxes of each placeholder chapter; then each listed cast member's sample box. */
-const CHAPTER_LINES: Readonly<Record<1 | 2 | 3 | 4 | 5, { boxes: string[][]; cast: [string, number][] }>> = {
-  1: {
-    boxes: [
-      ['The first symposium. Field notes cover every table in the common room.'],
-      ['Theo asks about the withdrawn Ashdown–Strand paper.', 'Ashdown changes the subject.'],
-    ],
-    cast: [
-      ['theo', 0],
-      ['ashdown', 1],
-    ],
-  },
-  2: {
-    boxes: [
-      ['The archive has been broken into. The withdrawn paper is gone.'],
-      ['Pickets stand at the gate with placards against the rankings.', 'Nadia stops to talk with them.'],
-    ],
-    cast: [
-      ['nadia', 0],
-      ['ashdown', 2],
-    ],
-  },
-  3: {
-    boxes: [
-      ['The first world rankings go up on the board.', 'A protest stops the ceremony halfway.'],
-      ['Nadia argues with the protesters in public, then takes her place.'],
-    ],
-    cast: [['nadia', 1]],
-  },
-  4: {
-    boxes: [
-      [
-        'Ashdown tells the paper’s history at last.',
-        'She and Strand once showed the stone could force a change.',
-      ],
-      ['She withdrew the paper. He kept going.'],
-      ['Kasimir’s family writes: the lottery has reached their Kindrels.'],
-    ],
-    cast: [
-      ['ashdown', 0],
-      ['kasimir', 0],
-    ],
-  },
-  5: {
-    boxes: [
-      ['Five clues on the Atlas board, together for the first time.', 'They all point to the sky.'],
-      ['A distress call arrives from the floating islands: they are sinking.'],
-      ['The university charters a crossing.'],
-    ],
-    cast: [['ashdown', 1]],
-  },
-};
-
-function hubChapter(n: 1 | 2 | 3 | 4 | 5): StoryScene {
-  const def = CHAPTER_LINES[n];
-  const title = CHAPTERS.find((c) => c.chapter === n)?.title ?? `Chapter ${n}`;
-  const script: EventCmd[] = [say(NARRATOR, `Chapter ${n}: ${title}.`)];
-  for (const b of def.boxes) script.push(say(NARRATOR, ...b));
-  for (const [id, box] of def.cast) {
-    const c = CAST.find((m) => m.id === id);
-    const lines = c?.sampleLines[box];
-    if (c && lines) script.push(say(c.id, ...lines));
-  }
-  script.push(setFlag(chapterDoneFlag(n)));
-  return scene(`hub-chapter-${n}`, 'hub', 'true', script);
-}
-
-// ---- Rival beats (placeholders for S7) ---------------------------------------------------
-
-/** A beat's scene: the rival's sample box, a line per chapter its window leaves open, regard. */
-function beatScene(rival: RivalCast, beat: BeatNo): StoryScene {
-  const rid = rival.rivalId;
-  const w = BEAT_WINDOWS[beat];
-  const script: EventCmd[] = [say(rival.id, ...(rival.sampleLines[beat - 1] ?? [rival.philosophy]))];
-  for (let ch = w.after + 1; ch < w.before; ch++)
-    script.push(
-      when(chapterDoneFlag(ch), [say(rival.id, 'Since the last symposium, I keep thinking about it.')]),
-    );
-  script.push({ cmd: 'story.regard', rival: rid, delta: 1 });
-  if (beat === 1) script.push(setFlag(`rival-${rid}-met`));
-  const gate = beat === 1 ? 'true' : `rival-${rid}-beat-${beat - 1}`;
-  return scene(`rival-${rid}-beat-${beat}`, 'roaming', gate, script);
-}
-
-export function placeholderRivalBeats(): { scenes: StoryScene[]; beats: RivalBeat[] } {
-  const scenes: StoryScene[] = [];
-  const beats: RivalBeat[] = [];
-  for (const rid of RIVAL_ROSTER) {
-    const rival = rivalCast(rid);
-    for (const beat of [1, 2, 3] as const) {
-      const s = beatScene(rival, beat);
-      scenes.push(s);
-      beats.push({
-        rivalId: rid,
-        beat,
-        sceneId: s.id,
-        champLines: { pre: [...(rival.sampleLines[0] ?? [])], post: [...rival.epilogue.cool] },
-      });
-    }
-  }
-  return { scenes, beats };
-}
-
 // ---- Chapter 9 and the epilogue ----------------------------------------------------------
 
 function worldArena(): StoryScene {
@@ -257,16 +147,23 @@ function epilogue(): StoryScene {
   return scene(EPILOGUE_SCENE, 'hub', GLOBAL_COMPLETE_FLAG, script);
 }
 
-/** Every placeholder hub scene and the chapter defs of chapters 1–5 and 9. */
-export function placeholderHub(): { scenes: StoryScene[]; chapters: ChapterDef[] } {
+/** The rivals' fifteen beats and their scenes. */
+export function storyRivalBeats(): { scenes: StoryScene[]; beats: RivalBeat[] } {
+  return { scenes: [...RIVAL_BEAT_SCENES], beats: RIVAL_BEATS.map((b) => ({ ...b })) };
+}
+
+/** Every hub scene (chapters 1–5 and 9, Pip's opening, the epilogue) and chapters 1–5 and 9. */
+export function storyHub(): { scenes: StoryScene[]; chapters: ChapterDef[] } {
   const scenes: StoryScene[] = [];
   const chapters: ChapterDef[] = [];
   const atCount = (c: GlobalChapter) => CHAPTERS.find((x) => x.chapter === c)?.atCount;
-  for (const n of [1, 2, 3, 4, 5] as const) {
-    const s = hubChapter(n);
+  for (const s of HUB_CHAPTER_SCENES) {
+    const n = Number(/^hub-chapter-(\d)$/.exec(s.id)?.[1]) as GlobalChapter;
     scenes.push(s);
     chapters.push({ chapter: n, atCount: atCount(n) ?? n, sceneIds: [s.id] });
   }
+  // Pip's opening is a hub scene of its own, not a chapter's.
+  scenes.push(...PIP_SCENES.filter((s) => s.regionId === 'hub'));
   const arena = worldArena();
   const epi = epilogue();
   scenes.push(arena, epi);

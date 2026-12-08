@@ -124,3 +124,4 @@ export const TERRACE_ROSTER_FAMILY_IDS: readonly FamilyId[] = (
     'fifecada',
   ] as const
 ).map((id) => id as FamilyId);
+export * from './rivals';

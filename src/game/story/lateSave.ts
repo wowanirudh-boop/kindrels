@@ -21,7 +21,7 @@ import { championshipFlag, startExpedition, tryCompleteRegion } from '../../engi
 import { NEW_GAME_POSITION, PLAYER_ID, type SliceGame, STARTER_FLAG, STARTER_FORMS } from '../slice/game';
 import { STORY_SLICE } from '../slice/slices';
 import { regionStory } from './data';
-import { EPILOGUE_DONE_FLAG, GLOBAL_COMPLETE_FLAG } from './placeholder';
+import { EPILOGUE_DONE_FLAG, GLOBAL_COMPLETE_FLAG } from './hubScenes';
 import { GameStory } from './runtime';
 
 /** The region order a generated save plays when none is given: standard, then advanced. */

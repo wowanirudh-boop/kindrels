@@ -18,8 +18,8 @@ import { startExpedition } from '../../engine/world/travel';
 import type { SliceGame } from '../slice/game';
 import { registerSliceStory } from '../slice/story';
 import { regionStory } from './data';
+import { OPEN_ENDGAME_COMMAND, OPEN_WORLD_ARENA_COMMAND } from './hubScenes';
 import { advanceStory, advanceToEndgame, countForChapter } from './lateSave';
-import { OPEN_ENDGAME_COMMAND, OPEN_WORLD_ARENA_COMMAND } from './placeholder';
 import { CHAPTER_SEEN_COMMAND, GameStory, HUB_STORY_SOURCE } from './runtime';
 import { gameStoryTriggers, regionStoryTriggers } from './triggers';
 

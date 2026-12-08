@@ -32,3 +32,4 @@ export const TIDEWATER_TRAINER_DEFS: readonly TrainerDef[] = TIDEWATER_TRAINER_S
 /** Every trainer who stands in the world, and where (the game lays these over the areas). */
 export const TIDEWATER_TRAINER_PLACEMENTS: readonly TrainerPlacement[] =
   placementsOf(TIDEWATER_TRAINER_SPOTS);
+export * from './rivals';

@@ -25,6 +25,7 @@ import {
   gameStoryTriggers,
   OPEN_ENDGAME_COMMAND,
   OPEN_WORLD_ARENA_COMMAND,
+  registerHeadlessStage,
 } from '../../../src/game/story';
 import { createMemoryStorage } from '../../../src/platform/storage';
 
@@ -70,6 +71,7 @@ function worldFor(g: SliceGame, log: Log): { scripts: ScriptEngine; story: GameS
     triggers: gameStoryTriggers(),
   });
   registerSliceStory(scripts, g, { rivalSlot: (c, api) => story.rivalSlot(c, api) });
+  registerHeadlessStage(scripts);
   scripts.registerCommand(CHAPTER_SEEN_COMMAND, (c) => story.chapterSeen(c));
   for (const name of [OPEN_WORLD_ARENA_COMMAND, OPEN_ENDGAME_COMMAND])
     scripts.registerCommand(name, () => {

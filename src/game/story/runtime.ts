@@ -18,6 +18,7 @@
  */
 import { when } from '../../../content/story/hub/script';
 import { WARM_REGARD } from '../../../content/story/rivals';
+import { rivalTrainerId } from '../../../content/story/rivalTeams';
 import { completedRegionCount } from '../../contracts/bands';
 import type { FlagId, RegionId, RivalId } from '../../contracts/ids';
 import type {
@@ -35,7 +36,7 @@ import { beatsInSlot, rivalBeatFlag, STORY_COUNT_VAR, StoryEngine, sceneSeenFlag
 import type { SliceGame } from '../slice/game';
 import { STORY_SLICE } from '../slice/slices';
 import { gameStoryData, storySpeakerName } from './data';
-import { NARRATOR, warmFlag } from './placeholder';
+import { NARRATOR, warmFlag } from './hubScenes';
 
 /** Marks a global chapter seen in the story slice (the hub script ends each chapter with it). */
 export const CHAPTER_SEEN_COMMAND = 'story.chapterSeen';
@@ -66,6 +67,35 @@ export function forWorld(script: readonly EventCmd[]): EventCmd[] {
     }
     if (Array.isArray(c.branches))
       (out as Record<string, unknown>).branches = (c.branches as EventCmd[][]).map(forWorld);
+    return out;
+  });
+}
+
+/** The prefix of a rival beat's battle marker (`rivalBattleMarker`). */
+const RIVAL_BATTLE_PREFIX = 'rival-battle:';
+
+/**
+ * A rival beat as it plays in one region's slot (track STORY2): every battle against a rival
+ * marker becomes that rival's trainer for this region and slot (content/story/rivalTeams.ts).
+ */
+export function withRivalTrainers(script: readonly EventCmd[], region: string, slot: RivalSlot): EventCmd[] {
+  return script.map((c) => {
+    const out: EventCmd = { ...c };
+    if (c.cmd === 'battle' && typeof c.trainer === 'string' && c.trainer.startsWith(RIVAL_BATTLE_PREFIX))
+      (out as Record<string, unknown>).trainer = rivalTrainerId(
+        region,
+        c.trainer.slice(RIVAL_BATTLE_PREFIX.length),
+        slot,
+      );
+    for (const key of LIST_KEYS) {
+      const v = c[key];
+      if (Array.isArray(v))
+        (out as Record<string, unknown>)[key] = withRivalTrainers(v as EventCmd[], region, slot);
+    }
+    if (Array.isArray(c.branches))
+      (out as Record<string, unknown>).branches = (c.branches as EventCmd[][]).map((b) =>
+        withRivalTrainers(b, region, slot),
+      );
     return out;
   });
 }
@@ -144,6 +174,7 @@ export class GameStory {
     const index = this.index();
     if (index === null) return [];
     const flags = this.g.flags.get();
+    const region = this.g.world.get().activeRegion ?? '';
     return beatsInSlot(this.schedule(), index, slot)
       .filter((b) => flags[rivalBeatFlag(b.rivalId, b.beat)] === undefined)
       .map((b) => {
@@ -153,7 +184,7 @@ export class GameStory {
           rivalId: b.rivalId,
           beat: b.beat,
           flag: rivalBeatFlag(b.rivalId, b.beat),
-          script: sceneScript(this.data, def.sceneId),
+          script: withRivalTrainers(sceneScript(this.data, def.sceneId), region, slot),
         };
       });
   }

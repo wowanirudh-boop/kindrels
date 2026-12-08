@@ -183,6 +183,51 @@ export class NpcWalks {
     });
   }
 
+  /**
+   * Adds a story actor (track STORY2: a rival who walks in) to `areaId` at (x, y): a live NPC
+   * with no authored object, which then walks like any other. It holds its tile until `remove`.
+   */
+  spawn(area: CompiledArea, id: string, x: number, y: number, facing: Direction): void {
+    let byId = this.live.get(area.meta.id);
+    if (!byId) {
+      byId = new Map();
+      this.live.set(area.meta.id, byId);
+    }
+    const old = byId.get(id);
+    if (old) this.remove(area.meta.id, id);
+    const n: LiveNpc = {
+      id,
+      area,
+      x,
+      y,
+      z: elevationAt(area, x, y),
+      px: x,
+      py: y,
+      facing,
+      walking: false,
+      dist: 0,
+      walk: null,
+    };
+    byId.set(id, n);
+    this.world.claim(area, x, y);
+    this.world.pose?.(area.meta.id, id, n);
+  }
+
+  /** Takes a spawned story actor away again (its walk, if any, ends at once). */
+  remove(areaId: AreaId, id: string): boolean {
+    const byId = this.live.get(areaId);
+    const n = byId?.get(id);
+    if (!byId || !n) return false;
+    const w = n.walk;
+    n.walk = null;
+    this.walking.delete(n);
+    if (w?.step) this.world.release(n.area, w.step.toX, w.step.toY);
+    this.world.release(n.area, n.x, n.y);
+    byId.delete(id);
+    w?.done();
+    return true;
+  }
+
   /** Turns NPC `id` of `areaId` (its own facing, kept after talk turns end). */
   face(areaId: AreaId, id: string, dir: Direction): boolean {
     const n = this.npc(areaId, id);
@@ -301,3 +346,75 @@ export class NpcWalks {
     this.world.pose?.(n.area.meta.id, n.id, n);
   }
 }
+
+/** Where a story actor appears and the walk that brings it next to the player (`entryPlan`). */
+export interface EntryPlan {
+  x: number;
+  y: number;
+  /** The way it faces when it appears (towards the player). */
+  facing: Direction;
+  /** Steps towards the player; it ends beside the player, facing them. */
+  path: Direction[];
+  /** The side it comes from (the player turns that way). */
+  from: Direction;
+}
+
+const BACK: Readonly<Record<Direction, Direction>> = { up: 'down', down: 'up', left: 'right', right: 'left' };
+
+/**
+ * Plans a story actor's entrance (track STORY2): it appears up to `steps` tiles from the player
+ * on the side `from` and walks straight to the tile beside the player. When that side is
+ * blocked sooner, the other sides are tried and the longest clear line wins (`from` first on
+ * ties). Never null: with every side blocked it appears beside the player on the `from` side.
+ */
+export function entryPlan(
+  area: CompiledArea,
+  player: { x: number; y: number },
+  from: Direction,
+  steps: number,
+  occupied: (x: number, y: number) => boolean,
+): EntryPlan {
+  const order: Direction[] = [
+    from,
+    ...(['down', 'left', 'right', 'up'] as Direction[]).filter((d) => d !== from),
+  ];
+  let best: { dir: Direction; tiles: { x: number; y: number; z: number }[] } | null = null;
+  for (const dir of order) {
+    const tiles: { x: number; y: number; z: number }[] = [];
+    let x = player.x;
+    let y = player.y;
+    let z = elevationAt(area, x, y);
+    for (let i = 0; i < Math.max(1, steps); i++) {
+      const r = npcStep(area, x, y, z, dir, occupied);
+      // One tile per step only: a ledge hop would make the walk back impossible.
+      if (!r.ok || r.tiles !== 1) break;
+      x = r.x;
+      y = r.y;
+      z = r.z;
+      tiles.push({ x, y, z });
+    }
+    if (!best || tiles.length > best.tiles.length) best = { dir, tiles };
+    if (tiles.length >= Math.max(1, steps)) break;
+  }
+  const dir = best?.dir ?? from;
+  const tiles = best?.tiles ?? [];
+  const last = tiles.at(-1);
+  if (!last) {
+    const d = DIR_STEP[from];
+    return { x: player.x + d.dx, y: player.y + d.dy, facing: BACK[from], path: [], from };
+  }
+  return {
+    x: last.x,
+    y: last.y,
+    facing: BACK[dir],
+    path: Array.from({ length: tiles.length - 1 }, () => BACK[dir]),
+    from: dir,
+  };
+}
+
+const DIR_STEP: Readonly<Record<Direction, { dx: number; dy: number }>> = {
+  up: { dx: 0, dy: -1 },
+  down: { dx: 0, dy: 1 },
+  left: { dx: -1, dy: 0 },
+  right: { dx: 1, dy: 0 },
+};
