@@ -68,6 +68,8 @@ export const AREA = defineArea({
     // NPC-REGION: new people and pickups.
     pickup(33, 3, 'canopy-orb', { qty: 2 }),
     pickup(58, 1, 'remedy-tonic', { hidden: true }),
+    // Track TOWNLIFE-first-wilds: the route event.
+    { kind: 'npc', id: 'greatroot-order-scout', x: 27, y: 12, facing: 'right' },
   ],
   habitats: [
     { habitatId: 'greatroot-ferns', rect: [4, 23, 15, 9] },

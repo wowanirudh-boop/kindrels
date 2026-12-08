@@ -77,4 +77,26 @@ export const FIRST_WILDS_LEGEND: Legend = {
   // The World Arena.
   A: { tile: 'arena-floor', color: 0xd8cfb0 },
   B: { tile: 'arena-stands', flags: ['SOLID'], color: 0x6a5a7a },
+  // Town building kits (track TOWNLIFE-first-wilds): each town builds in its own material and
+  // roofs in its own colour, from keys the shared art kit already paints.
+  U: { tile: 'adobe-house', flags: ['SOLID'], color: 0xd89060 },
+  J: { tile: 'stilt-house', flags: ['SOLID'], color: 0x9a6a40 },
+  '6': { tile: 'brick-building', flags: ['SOLID'], color: 0x8a8478 },
+  t: { tile: 'roof', color: 0xa04a30 },
+  '+': { tile: 'roof', color: 0xc8b070 },
+  '=': { tile: 'roof', color: 0x5a7a40 },
+  '^': { tile: 'roof', color: 0xd8e0e8 },
+  '!': { tile: 'roof', color: 0x6a6a70 },
+  // Town details.
+  w: { tile: 'boardwalk', color: 0x9a7a52 },
+  '[': { tile: 'bridge', color: 0x8a6a42 },
+  Q: { tile: 'fence', flags: ['SOLID'], color: 0x7a5a3a },
+  '&': { tile: 'steam-vent', flags: ['SOLID'], color: 0xd8d0c8 },
+  '7': { tile: 'lighthouse', flags: ['SOLID'], color: 0xe8e0d0 },
+  '8': { tile: 'whale-bone', flags: ['SOLID'], color: 0xe8e0cc },
+  '9': { tile: 'pine', flags: ['SOLID'], color: 0x2a4a3a },
+  '0': { tile: 'flowerbed', flags: ['SOLID'], color: 0x8aa050 },
+  ';': { tile: 'crop-rows', flags: ['SOLID'], color: 0x8a9a40 },
+  '(': { tile: 'ice-pillar', flags: ['SOLID'], color: 0xb8e0f0 },
+  ')': { tile: 'prayer-flags', flags: ['SOLID'], color: 0xc0a070 },
 };
