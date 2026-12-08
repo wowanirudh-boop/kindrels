@@ -103,10 +103,10 @@ const CHAMPION: Row = {
   pos: 930,
   plan: {
     archetype: 'combo',
-    lead: 'flitglow' as FamilyId,
     winCondition: ['dukehop' as FamilyId],
     keyMoves: [
       'iron-stance',
+      'battle-cry',
       'numbing-pulse',
       'favouring-wind',
       'swarm-signal',

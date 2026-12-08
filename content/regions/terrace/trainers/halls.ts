@@ -197,7 +197,6 @@ const SPECS: readonly HallSpec[] = [
       aiProfile: 'strategist',
       plan: {
         archetype: 'setupSweeper',
-        lead: fam('axomere'),
         winCondition: [fam('dukehop')],
         keyMoves: moves('battle-cry', 'iron-stance', 'calm-focus', 'burnish', 'jolt-dash'),
         setupStages: 2,
@@ -292,10 +291,10 @@ const SPECS: readonly HallSpec[] = [
       },
       team: team(
         {
-          id: 'denrime',
+          id: 'tuskpup@tuskboulder',
           item: 'sight-lens',
         },
-        'tuskpup@tuskboulder~-30',
+        'denrime~-30',
         {
           id: 'hoarsprig~-40',
           item: 'bark-vest',
@@ -377,11 +376,11 @@ const SPECS: readonly HallSpec[] = [
           id: 'dreylift',
           item: 'air-charm',
         },
-        'firnfinch~-30',
-        'flitglow~-50',
-        'folihop@foliscythe~-60',
-        'nettlepuff~-80',
-        'draftkite~-100',
+        'firnfinch~-60',
+        'flitglow~-80',
+        'folihop@foliscythe~-100',
+        'nettlepuff~-120',
+        'draftkite~-150',
       ),
       intro: 'Two on the bridge, two against. The wind decides who sways.',
       defeat: 'The wind chose you. I will not argue with it.',
@@ -405,7 +404,11 @@ const SPECS: readonly HallSpec[] = [
         name: 'Joss',
         title: 'Kite Flyer',
         aiProfile: 'opportunist',
-        plan: { archetype: 'speedControl', lead: fam('flitglow'), keyMoves: moves('favouring-wind') },
+        plan: {
+          archetype: 'speedControl',
+          lead: fam('flitglow'),
+          keyMoves: moves('favouring-wind', 'buffeting-wind'),
+        },
         team: team('flitglow', 'dreylift'),
 
         intro: 'Up they go!',
@@ -452,15 +455,12 @@ const SPECS: readonly HallSpec[] = [
           'Water is halved in the heat: lead with rock and terra, change the weather when it pays, and stop the burns.',
       },
       team: team(
-        {
-          id: 'torchkin',
-          item: 'fire-charm',
-        },
-        'dazfume~-30',
-        'charlug@chartusk~-50',
-        'roastork~-70',
-        'fumarax~-90',
-        'ignitad@ignaugur~-90',
+        'torchkin',
+        'dazfume~-50',
+        'charlug@chartusk~-80',
+        'roastork~-100',
+        'fumarax~-120',
+        'ignitad@ignaugur~-140',
       ),
       intro: 'Iron does not hurry. Neither do I. Then it is over.',
       defeat: 'You struck first and true. The forge is yours.',
@@ -528,9 +528,8 @@ const SPECS: readonly HallSpec[] = [
       aiProfile: 'counterSpecialist',
       plan: {
         archetype: 'pivot',
-        lead: fam('dockpinch'),
         winCondition: [fam('clackpip')],
-        keyMoves: moves('quick-step', 'cheap-shot', 'numbing-pulse', 'plate-up'),
+        keyMoves: moves('quick-step', 'cheap-shot', 'numbing-pulse', 'plate-up', 'stare-down'),
         switchRule: 'pivot',
         keyCalls: calls('withdraw', 'analyse'),
         counter:
