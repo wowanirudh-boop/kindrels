@@ -5,6 +5,7 @@
  * so it needs the Reed Skiff.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { FJORD_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -51,7 +52,13 @@ export const AREA = defineArea({
     { edge: 'right', areaId: 'heather-moor', offset: -2, range: [14, 18] },
     { edge: 'up', areaId: 'kelp-sound', offset: 0, range: [20, 29] },
   ],
-  objects: [{ kind: 'sign', id: 'route-sign', x: 3, y: 13, text: 'Harrow Strand. Mind the surf.' }],
+  objects: [
+    { kind: 'sign', id: 'route-sign', x: 3, y: 13, text: 'Harrow Strand. Mind the surf.' },
+    // NPC-REGION: living NPCs and pickups.
+    pickup(56, 7, 'field-orb', { qty: 2 }),
+    pickup(3, 26, 'mending-salve'),
+    pickup(21, 27, 'keen-orb', { hidden: true }),
+  ],
   habitats: [
     { habitatId: 'strand-shore', rect: [6, 8, 12, 6] },
     { habitatId: 'strand-shore', rect: [24, 19, 14, 6] },

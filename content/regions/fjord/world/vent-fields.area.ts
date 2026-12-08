@@ -3,6 +3,7 @@
  * walking habitat and the hot springs the water habitat. The road runs east into Steamholt.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { FJORD_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -48,7 +49,12 @@ export const AREA = defineArea({
     { edge: 'left', areaId: 'glacier-field', offset: 0, range: [12, 16] },
     { edge: 'right', areaId: 'steamholt', offset: -1, range: [12, 16] },
   ],
-  objects: [{ kind: 'sign', id: 'route-sign', x: 3, y: 11, text: 'Vent Fields. Stay off the grates.' }],
+  objects: [
+    { kind: 'sign', id: 'route-sign', x: 3, y: 11, text: 'Vent Fields. Stay off the grates.' },
+    // NPC-REGION: living NPCs and pickups.
+    pickup(4, 26, 'remedy-tonic'),
+    pickup(37, 2, 'deep-salve', { hidden: true }),
+  ],
   habitats: [
     { habitatId: 'vent-grate', rect: [6, 5, 12, 6] },
     { habitatId: 'vent-grate', rect: [24, 19, 14, 7] },
