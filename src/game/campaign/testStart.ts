@@ -186,7 +186,8 @@ export function campaignTestGame(
     });
   w = startExpedition({ ...w, regions, activeRegion: null }, o.region);
   // The regional welcome (owner direction v0.63) is skipped: the test party stands in for it.
-  for (const r of [...done, o.region]) flags[welcomeDoneFlag(r)] = true;
+  // A veteran save set it for the completed regions as played and leaves R's to run on arrival.
+  if (!o.veteran) for (const r of [...done, o.region]) flags[welcomeDoneFlag(r)] = true;
   if (o.region === 'tidewater') flags[TIDEWATER_BOOKED_FLAG] = true;
   g.flags.set(flags as never);
 

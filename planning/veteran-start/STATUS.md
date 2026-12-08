@@ -22,9 +22,10 @@
 | Regions | Completed regions `complete` with their real `completedAtEntry`/band; region R booked by `startExpedition` (k fixed at entry). | `engine/world/travel` |
 | Trainers and halls | Every route/hall/council trainer of a completed region flagged beaten (`trainer-<id>-defeated`) and its prize key marked paid in the wallet; every hall `hall-<id>-won` and `hall-<id>-complete`. Rival trainers are left to the story (their beats played). | `regionPack(r).trainers`, `def.hallIds` |
 | Fast travel | Every town of a completed region that has a mending house, and the house itself, in `visitedAreas` (found by walking the region's warps from its hub area). | `careHouseOf` (`campaign/play.ts`) |
-| First partner | One of `STARTER_FORMS` by seed, caught (`method: 'starter'`) in the first region played (or R at k = 0). `STARTER_FLAG` is set. | `slice/game.ts` |
+| First partner | One of the **first played region's own trio** by seed (owner direction v0.63; R's trio at k = 0), given there (`method: 'starter'`, capture level = the trio's level), in the party for every region since. `STARTER_FLAG` is set. | `regionStarters(r)` (`content/regions/<r>/starters.ts`) |
+| Regional welcome | Every completed region: its starter flag (`<r>-starter-chosen`) and every welcome step (`-welcome-practice-done`, `-welcome-gift-done`, `-welcome-done`) set, so no welcome replays there. Each later completed region's own starter is in storage (one per region; the party was full). **R's welcome is left to run** on arrival (offer, practice, orbs, directions); at k = 0 only R's starter flag is set, because R gave the partner. | `slice/welcome.ts` |
 | Party (6 = `PARTY_MAX`) | Partner + catches from completed regions (newest region first, cycling) + 1–2 caught in R (by seed). At k = 0 there is nothing else to catch, so the partner + 5 from R. | `wildForms(r)`: the region's habitat forms the db holds |
-| Storage | 2 per completed region, at the level they were caught, unevolved. | — |
+| Storage | Each later completed region's starter (k − 1 of them, at the trio's level), then 2 catches per completed region, at the level they were caught, unevolved. | — |
 | Kindrel growth | Talents: `autoAllocation` along the form's first path at its level. EP: budget below; evolution along the first edge `eligibleEdges` allows (empty bag, no habitat), repeated; talents re-allocated after each evolution (refunds as the engine does). Moves: library = everything learned up to the level (missed moves from evolution included), loadout = the latest four usable. Expertise: battle pairs replayed through `accrueExpertise` (the 0–100 cap and taper are the engine's). History: regions visited, championships, evolutions, forms met (the Catalog's "seen"). Full HP. | `engine/progression/*` |
 | Marks | `incomeCurve()[k−1].end` (1000 at k = 0): the economy model's balance after region k−1's championship. | `engine/economy/income.ts` |
 | Bag | New-game bag + ⅓ (rounded up) of region k−1's expected consumable kit + every held item in the kits of regions 0..k−1; held items are then worn, one per party member in order. | `content/economy/expected.ts` `KIT_BY_K` |
@@ -42,18 +43,18 @@
 | `VETERAN_PAIRS_PER_REGION` | 30 (15 in the capture region) | Equal-level pairs, first meeting doubled, as the expertise formula defines. 20 equal-level pairs give 64 points against one type (N8); spread over a region's types this lands at about 40–85 by k = 4 and reaches the 100 cap in a few types by k = 6. |
 | `VETERAN_KIT_LEFT` | ⅓ | The income sim assumes each kit is bought and used during its region; a third left over at the start of the next is an assumption. |
 
-Measured (seed 3; levels in party order, partner first):
+Measured (v2, seed 3; levels in party order, partner first; storage includes the later regions' starters):
 
 | Region | k | Party levels | Stages | Stored | Marks | Bag items | Held worn | Max expertise |
 |---|---|---|---|---|---|---|---|---|
 | fjord | 0 | 19, 7, 7, 7, 7, 7 | 1,1,1,1,1,1 | 0 | 1 000 | 9 | 0 | 0 |
-| fjord | 1 | 50, 48, 48, 48, 48, 37 | 2,2,2,2,2,1 | 2 | 20 510 | 27 | 0 | 43 |
-| fjord | 2 | 88, 85, 84, 85, 84, 73 | 2,2,2,1,1,1 | 4 | 45 750 | 32 | 0 | 51 |
-| fjord | 3 | 127, 124, 122, 120, 124, 109 | 3,2,3,3,2,1 | 6 | 74 000 | 29 | 2 | 70 |
-| fjord | 4 | 174, 171, 169, 167, 155, 155 | 2,2,2,1,1,1 | 8 | 111 640 | 35 | 5 | 85 |
-| sky-shelf | 5 | 227, 223, 221, 219, 217, 206 | 3,2,3,2,1,1 | 10 | 163 380 | 32 | 6 | 96 |
-| iron-capital | 6 | 284, 280, 278, 276, 273, 261 | 2,2,1,3,3,1 | 12 | 215 901 | 39 | 6 | 100 |
-| first-wilds | 7 | 346, 342, 340, 337, 335, 322 | 2,2,2,3,3,1 | 14 | 291 182 | 50 | 6 | 100 |
+| fjord | 1 | 50, 48, 48, 48, 48, 37 | 3,2,2,2,2,1 | 2 | 20 510 | 27 | 0 | 43 |
+| fjord | 2 | 88, 85, 84, 85, 84, 73 | 2,2,2,1,1,1 | 5 | 45 750 | 32 | 0 | 51 |
+| fjord | 3 | 127, 124, 122, 120, 124, 109 | 3,2,3,3,2,1 | 8 | 74 000 | 29 | 2 | 70 |
+| fjord | 4 | 174, 171, 169, 167, 155, 155 | 2,2,2,1,1,1 | 11 | 111 640 | 35 | 5 | 85 |
+| sky-shelf | 5 | 227, 223, 221, 219, 217, 206 | 3,2,3,2,1,1 | 14 | 163 380 | 32 | 6 | 96 |
+| iron-capital | 6 | 284, 280, 278, 276, 273, 261 | 3,2,1,3,3,1 | 17 | 215 901 | 39 | 6 | 100 |
+| first-wilds | 7 | 346, 342, 340, 337, 335, 322 | 2,2,2,3,3,1 | 20 | 291 182 | 50 | 6 | 100 |
 
 ## Checks
 
@@ -65,9 +66,13 @@ Measured (seed 3; levels in party order, partner first):
   hall flag naming an unknown trainer or hall; hall crests exactly for completed regions;
   visited areas belong to their region; each completed region's story done
   (`isRegionStoryDone`); marks equal to the income curve; no zero counts in the bag.
-- `tests/e2e/campaign/veteran.spec.ts`: `?test=1&region=iron-capital&veteran=1&seed=3` reaches
-  the free world at Cinder Gate with a party of 6, no page errors, on desktop, phone-portrait
-  and phone-landscape.
+- `tests/e2e/campaign/veteran.spec.ts`: `?test=1&region=iron-capital&veteran=1&seed=3` plays
+  Iron Capital's welcome (its starter goes to storage; the practice catch is declined) and any
+  arrival battle, then stands free at Cinder Gate with a full party (`PARTY_MAX`) and no page
+  errors, on desktop, phone-portrait and phone-landscape.
+- The sim test also checks the welcome: every completed region's starter and welcome flags
+  set, R's welcome flags unset (its starter flag only at k = 0), the partner from the first
+  region's trio, one stored starter per later completed region.
 
 ## Known differences from a real save
 
@@ -94,7 +99,16 @@ Measured (seed 3; levels in party order, partner first):
 - **Side quests, digs and pickups** of completed regions are not marked done (the story
   generator does not play them); NPC gift flags are unset.
 - **Play time, game day** stay at a new game's values.
-- **Region starters (owner direction v0.63).** `claude/starters-core` was not merged into
-  `claude/integ-w28` when this was built, so it is not merged here; the partner comes from the
-  current `STARTER_FORMS` and `STARTER_FLAG` is set, which is the flag starters-core also
-  reads. When starters-core lands, the partner could come from the first region's trio.
+- **Regional starters in storage** stay at the trio's level (5); a player who trained them
+  would have them higher.
+- **Welcome orbs** (5 Field Orbs per completed region) are not added to the bag: they are
+  treated as used along with that region's kit.
+- **Party size** reads `PARTY_MAX` everywhere (builder, sim test, e2e), so track GAP-PARTY8's
+  change to 8 needs no edit here; the measured table above is for 6.
+
+## History
+
+- v1 (`fc4c3c07`, on `claude/integ-w28`): the partner came from the old campus trio.
+- v2: merged `claude/integ-w29` (main + starters-core + docfix). The partner comes from the
+  first region's trio, the completed regions' welcomes are done with their starters stored,
+  and R's welcome runs on arrival (the e2e takes Iron Capital's starter through it).

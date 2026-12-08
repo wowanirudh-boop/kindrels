@@ -1,12 +1,15 @@
 /**
  * The veteran test start (track veteran-start; test builds only) in the browser: Iron Capital
  * at k = 6 from a veteran save (`&veteran=1`): the title's New game drops the player at the
- * region's hub with a full grown party, storage, marks and a bag; any arrival dialogue is
- * pressed through and the player is left free in the world, with no page errors. All three
+ * region's hub with a full grown party, storage, marks and a bag. Iron Capital is a fresh
+ * region, so its regional welcome (owner direction v0.63) runs: its starter is taken (the full
+ * party sends it to storage) and the practice catch declined, any arrival battle is fought,
+ * and the player is left free in the world, with no page errors. All three
  * projects: the phone layouts open the same save.
  */
 import { expect, type Page, test } from '@playwright/test';
-import { dismissMoments, frames } from '../helpers';
+import { PARTY_MAX } from '../../../src/game/slice/slices';
+import { frames, talkThrough } from '../helpers';
 
 const SLOW = { timeout: 30_000 };
 
@@ -25,19 +28,18 @@ test('a veteran start in Iron Capital reaches the free world', async ({ page }) 
   );
   await frames(page, 10);
 
-  // Press through any arrival dialogue until the player is free.
-  for (let i = 0; i < 80; i++) {
+  const stored0 = (await play(page))?.stored ?? 0;
+  // Through the arrival and the welcome until the player is free.
+  await talkThrough(page, async () => {
     const s = await play(page);
-    if (s && !s.busy && !s.inBattle) break;
-    if (await dismissMoments(page)) continue;
-    await page.keyboard.press('Enter');
-    await page.waitForTimeout(200);
-  }
+    return !!s && !s.busy && !s.inBattle;
+  });
   const s = await play(page);
   expect(s?.busy).toBe(false);
   expect(s?.inBattle).toBe(false);
-  expect(s?.party).toHaveLength(6);
-  expect(s?.stored).toBeGreaterThan(0);
+  expect(s?.party).toHaveLength(PARTY_MAX);
+  // Iron Capital's welcome gave its starter, which went to storage.
+  expect(s?.stored).toBe(stored0 + 1);
   expect(s?.marks).toBeGreaterThan(1000);
   expect(Math.min(...(s?.party ?? []).map((m) => m.level))).toBeGreaterThan(200);
   expect(await page.evaluate(() => window.__kindrelsTestStart?.k)).toBe(6);

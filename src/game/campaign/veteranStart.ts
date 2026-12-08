@@ -58,11 +58,12 @@ import { combine32, createRng, fnv1a32 } from '../../engine/rng';
 import { mintKindrelUid } from '../../engine/save';
 import type { CompiledArea } from '../../engine/world/format';
 import { hallCompleteFlag, trainerDefeatedFlag } from '../../engine/world/travel';
-import { PLAYER_ID, type SliceGame, STARTER_FLAG, STARTER_FORMS, STARTER_LEVEL } from '../slice/game';
+import { PLAYER_ID, regionStarterFlag, type SliceGame, STARTER_FLAG } from '../slice/game';
 import { PARTY_MAX } from '../slice/slices';
+import { giftDoneFlag, practiceDoneFlag, welcomeDoneFlag } from '../slice/welcome';
 import { advanceStory } from '../story/lateSave';
 import { careHouseOf } from './play';
-import { regionPack } from './regions';
+import { regionPack, regionStarters } from './regions';
 import { hallWonFlag } from './trainers';
 
 // ---- The numbers (planning/veteran-start/STATUS.md) ---------------------------------------
@@ -250,6 +251,13 @@ export function veteranize(
     throw new Error(`veteran start: played ${order.join()} but expected ${done.join()}`);
   const flags = g.flags.get() as Record<string, boolean | number>;
   flags[STARTER_FLAG] = true;
+  // The regional welcome (owner direction v0.63) played in every completed region: its starter
+  // taken and every step done, so none replays there. R's welcome is left to run on arrival
+  // (at k = 0 only its starter flag is set: the partner is R's own).
+  for (const r of done)
+    for (const f of [regionStarterFlag(r), practiceDoneFlag(r), giftDoneFlag(r), welcomeDoneFlag(r)])
+      flags[f] = true;
+  if (done.length === 0) flags[regionStarterFlag(region)] = true;
 
   // 2. The world of the completed regions: trainers beaten, halls won, mending houses visited.
   const paid = new Set(g.wallet.get().paid);
@@ -335,9 +343,16 @@ export function veteranize(
   const db = g.db;
   const won = (from: number) => done.slice(from);
 
-  // The first partner: caught (given) in the first region played, there for every region since.
+  // The first partner: the first region played's own trio (owner direction v0.63), given there
+  // with the starter method and in the party for every region since.
   const first = done[0] ?? region;
-  const partnerForm = STARTER_FORMS[rng.int(0, STARTER_FORMS.length - 1)] as FormId;
+  const starterOf = (r: RegionId) => {
+    const offer = regionStarters(r);
+    const choices = offer.choices.filter((id) => db.forms.has(id as FormId));
+    return { formId: choices[rng.int(0, choices.length - 1)] as FormId, level: offer.level };
+  };
+  const firstOffer = starterOf(first);
+  const partnerForm = firstOffer.formId;
   let partner = createKindrel(
     {
       uid: uid(),
@@ -348,7 +363,7 @@ export function veteranize(
         regionId: first,
         gameDay: day,
         realTime: 0,
-        level: STARTER_LEVEL,
+        level: firstOffer.level,
         formId: partnerForm,
         originalTrainer: PLAYER_ID,
       },
@@ -410,8 +425,17 @@ export function veteranize(
     else delete bag[id];
   });
 
-  // Storage: a collector's extra catches, at the level they were caught at.
+  // Storage: each later completed region's own starter (one per region, v0.63; the party was
+  // full, so it went to storage at the trio's level), then a collector's extra catches at the
+  // level they were caught at.
   const stored: Kindrel[] = [];
+  for (const r of done.slice(1)) {
+    const offer = starterOf(r);
+    used.add(offer.formId);
+    let m = catchOf(r, offer.level, offer.formId, 'starter');
+    m = grow(m, 0, db, { regionId: r, gameDay: day });
+    stored.push(withHistory(m, [r], [], day));
+  }
   done.forEach((r, j) => {
     for (let n = 0; n < VETERAN_STORED_PER_REGION; n++) {
       const f = pick(r);

@@ -20,11 +20,17 @@ import { incomeCurve } from '../../../src/engine/economy';
 import { canUseMove, formOf } from '../../../src/engine/progression/kindrel';
 import { allocationProblems } from '../../../src/engine/progression/talents/rules';
 import { championshipFlag } from '../../../src/engine/world/travel';
-import { allHalls, allRegionTrainers } from '../../../src/game/campaign/regions';
+import { allHalls, allRegionTrainers, regionStarters } from '../../../src/game/campaign/regions';
 import { campaignTestGame, completedFor, kRange, testAreas } from '../../../src/game/campaign/testStart';
 import { VETERAN_STORED_PER_REGION } from '../../../src/game/campaign/veteranStart';
-import { createSliceSaveSystem, SliceGame, STARTER_FLAG } from '../../../src/game/slice/game';
+import {
+  createSliceSaveSystem,
+  regionStarterFlag,
+  SliceGame,
+  STARTER_FLAG,
+} from '../../../src/game/slice/game';
 import { PARTY_MAX } from '../../../src/game/slice/slices';
+import { giftDoneFlag, practiceDoneFlag, welcomeDoneFlag } from '../../../src/game/slice/welcome';
 import { GameStory } from '../../../src/game/story/runtime';
 import { createMemoryStorage } from '../../../src/platform/storage';
 
@@ -66,6 +72,15 @@ describe('veteran test start', () => {
     expect(w.position.areaId).toBe(areas.lookup(w.position.areaId)?.meta.id);
     expect(flags[STARTER_FLAG]).toBe(true);
 
+    // The regional welcome (v0.63): done in every completed region; R's still to run on arrival
+    // (at k = 0 R gave the partner, so only its starter flag is set).
+    for (const r of done)
+      for (const f of [regionStarterFlag(r), practiceDoneFlag(r), giftDoneFlag(r), welcomeDoneFlag(r)])
+        expect(flags[f], f).toBe(true);
+    for (const f of [practiceDoneFlag(region), giftDoneFlag(region), welcomeDoneFlag(region)])
+      expect(flags[f], f).toBeUndefined();
+    expect(flags[regionStarterFlag(region)] === true, 'R starter').toBe(k === 0);
+
     // No dangling flags.
     for (const [id, v] of Object.entries(flags)) {
       const trainer = /^trainer-(.+)-defeated$/.exec(id)?.[1];
@@ -96,7 +111,18 @@ describe('veteran test start', () => {
     const fromHere = party.filter((m) => m.capture.regionId === region).length;
     if (k > 0) expect(fromHere).toBeGreaterThanOrEqual(1);
     if (k > 0) expect(fromHere).toBeLessThanOrEqual(2);
-    expect(g.stored()).toHaveLength(done.length * VETERAN_STORED_PER_REGION);
+    // Storage: each later completed region's starter, then the collector's catches.
+    expect(g.stored()).toHaveLength(Math.max(0, done.length - 1) + done.length * VETERAN_STORED_PER_REGION);
+    // The partner is the first region played's own starter; each later region's is stored.
+    const first = done[0] ?? region;
+    expect(party[0]?.capture.method).toBe('starter');
+    expect(party[0]?.capture.regionId).toBe(first);
+    expect(regionStarters(first).choices).toContain(party[0]?.capture.formId);
+    for (const r of done.slice(1))
+      expect(
+        g.stored().filter((m) => m.capture.method === 'starter' && m.capture.regionId === r),
+        `${r} starter`,
+      ).toHaveLength(1);
     const uids = new Set<string>();
     for (const m of [...party, ...g.stored()]) {
       const form = formOf(g.db, m.formId);
