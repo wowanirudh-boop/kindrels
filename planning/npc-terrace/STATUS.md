@@ -57,4 +57,11 @@ the tutor and the quest folk). Healers, clerks and the four traversal-item count
 
 ## Verification
 
-See the DONE commit message for the run results.
+- `npx vitest run tests/sim tests/content`: 152 files, 2661 passed, 14 skipped.
+- `npm run check` (typecheck, lint, layers, purity, namescan, all tests): 246 files, 3907 passed,
+  1 expected fail, 14 skipped; exit 0.
+- `npm run build:e2e`: built. `tests/e2e/world/terrace.spec.ts` and `terrace-entry.spec.ts`:
+  2 passed on desktop (phone projects skip these by design).
+- Screenshots (`?test=1`, Barleygate): `barleygate-1.png`, `barleygate-2.png`, 6 s apart. The
+  farmer and goat herder have moved between them (wanderers); Seed keeper Alma (gift) stands
+  above the road and Herbalist Maud (status tutor) below it. No page errors.
