@@ -612,7 +612,7 @@ const SPECS: HallSpec[] = [];
       // for any player (planning/leaders-iron-capital/STATUS.md), so the back four keep their
       // usual strongest moves.
       team: [
-        plan('zestink>zestoxin', ['hold-fast', 'rain-chant', 'rot-crush', 'riptide-rush']),
+        plan('zestink>zestoxin', ['hold-fast', 'rain-chant', 'blight-pulse', 'riptide-rush']),
         plan('nimbdip>nimbstorm', ['favouring-wind', 'riptide-rush', 'talon-dive', 'piston-drive']),
         plan('tuskpup>tuskfloe', ['riptide-rush', 'frost-lance', 'all-in-rush', 'bulwark-plating']),
         plan('shockbarb', ['surge-ram', 'mountain-breaker', 'all-in-rush', 'storm-call']),
