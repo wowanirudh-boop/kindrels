@@ -9,6 +9,7 @@
  *   few the player holds; the player's own orbs are untouched, plus the welcome's 5.
  */
 import { expect, type Page, test } from '@playwright/test';
+import { fightToEnd } from '../helpers';
 
 const SLOW = { timeout: 30_000 };
 
@@ -33,6 +34,11 @@ async function start(page: Page, query: string): Promise<string[]> {
 async function through(page: Page, pick?: RegExp, n = 200): Promise<string[]> {
   const seen: string[] = [];
   for (let i = 0; i < n; i++) {
+    // The Tidewater arrival (STORY2) ends in the rival's battle: fight it out, win or lose.
+    if (await page.locator('.kb-commands [data-opt="fight"]').count()) {
+      await fightToEnd(page);
+      continue;
+    }
     const box = await page.locator('.kr-textbox').count();
     if (!box) {
       await page.waitForTimeout(250);
