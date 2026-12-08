@@ -23,6 +23,7 @@ import { regionPacks } from '../../../src/game/campaign/regions';
 import { allAreas } from './allAreas';
 
 /** Regions whose towns still have outdoor healers and shops (rule a). Remove a region once converted. */
+const SERVICES_NOT_YET: readonly string[] = [];
 
 /** Regions whose hub-arch town still has a hall (rule c). Remove a region once fixed. */
 const HALL_IN_FIRST_TOWN: readonly string[] = [];
