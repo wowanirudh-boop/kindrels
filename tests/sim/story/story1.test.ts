@@ -307,8 +307,8 @@ describe('the town shop', () => {
     expect(orb?.price).toBeGreaterThan(0);
     const marks = g.marks();
     const before = g.items()['field-orb' as never] ?? 0;
-    // Pick the orb, then "5", then "Done".
-    const picks = [lines.indexOf(orb as never), 1, lines.length];
+    // Pick the orb, then "5", then "Done" (after "Sell finds").
+    const picks = [lines.indexOf(orb as never), 1, lines.length + 1];
     const said: string[] = [];
     const asked: string[] = [];
     const toasts: string[] = [];

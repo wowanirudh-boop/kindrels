@@ -6,10 +6,28 @@
  * Stock and prices are the economy's (content/economy, src/engine/economy): a shop sells every
  * item of its town tier and below, and the tier comes from the completed-region count k
  * (`townTierFor(k, 0)`), so the stock grows as the player does. Buying is the engine's `buy`.
+ *
+ * Selling (track ECON; design document §19 v0.56): "Sell finds" lists the bag's sellable finds
+ * (minerals, catalysts, fossils with no revival use) at the engine's `sellValue`; key items,
+ * manuals and shop goods never appear. The player picks a find, how many and confirms. Under
+ * the no-farming rule a store buys finds only up to the region's allowance
+ * (`findSalesCap`), counted in the flag `findsSoldFlag(k)`.
  */
 import type { ItemId } from '../../contracts/ids';
-import { buy, priceOf, shopStock, townTierFor } from '../../engine/economy';
+import type { ItemDef } from '../../contracts/item';
+import {
+  buy,
+  findSalesLeft,
+  isSellable,
+  maxSellable,
+  priceOf,
+  sellCapped,
+  sellValue,
+  shopStock,
+  townTierFor,
+} from '../../engine/economy';
 import type { SliceGame } from '../slice/game';
+import { walletDeltaText } from '../slice/walletToast';
 import type { WorldUi } from '../world/systems/ui';
 
 /** The shop's speaker in the dialogue box. */
@@ -34,6 +52,136 @@ export function shopLines(g: Pick<SliceGame, 'db' | 'k'>): ShopLine[] {
     if (def && price !== undefined) out.push({ id, name: def.name, price });
   }
   return out;
+}
+
+/** The shop list's option that opens selling (before "Done"). */
+export const SELL_OPTION = 'Sell finds';
+
+/** Marks earned from selling finds while the completed-region count is k (no-farming rule). */
+export const findsSoldFlag = (k: number): string => `econ-finds-sold-k${k}`;
+
+export interface SellLine {
+  id: ItemId;
+  name: string;
+  /** How many the bag holds. */
+  held: number;
+  /** Marks for one. */
+  each: number;
+}
+
+/** The bag's sellable finds, with what each sells for, in bag order. */
+export function sellLines(g: Pick<SliceGame, 'db' | 'items'>): SellLine[] {
+  const out: SellLine[] = [];
+  for (const [id, n] of Object.entries(g.items())) {
+    const def = g.db.items.get(id as ItemId);
+    if (!def || !n || n <= 0 || !isSellable(def)) continue;
+    const each = sellValue(def);
+    if (each > 0) out.push({ id: def.id, name: def.name, held: n, each });
+  }
+  return out;
+}
+
+/** "You sold 3 Raw Quartz." */
+export function soldLine(count: number, name: string): string {
+  return `You sold ${count} ${name}.`;
+}
+
+const kNow = (g: Pick<SliceGame, 'k'>) => Math.min(8, Math.max(0, g.k()));
+
+/** Marks already earned from finds in this region. */
+export function findsSold(g: Pick<SliceGame, 'flags' | 'k'>): number {
+  const v = (g.flags.get() as Record<string, unknown>)[findsSoldFlag(kNow(g))];
+  return typeof v === 'number' ? v : 0;
+}
+
+/**
+ * Sells `count` of a find under the region's allowance: the engine's `sellCapped`, then the
+ * wallet, the bag and the sold-marks flag. Returns the engine's result.
+ */
+export function sellFind(g: SliceGame, def: ItemDef, count: number) {
+  const k = kNow(g);
+  const r = sellCapped(g.wallet.get(), g.items(), def, count, k, findsSold(g));
+  if (!r.ok) return r;
+  g.wallet.set(r.wallet);
+  g.setItems(r.inventory);
+  // The flags object is shared with the script engine, so it is set in place.
+  const flags = g.flags.get() as Record<string, boolean | number>;
+  flags[findsSoldFlag(k)] = findsSold(g) + r.marks;
+  g.flags.set(flags as never);
+  return r;
+}
+
+/** Runs selling in the dialogue box until the player goes back to the shop list. */
+async function runSell(g: SliceGame, ui: Pick<WorldUi, 'say' | 'choose' | 'toast'>): Promise<''> {
+  let note = '';
+  let last: number | undefined;
+  for (;;) {
+    const lines = sellLines(g);
+    if (!lines.length) {
+      await ui.say(SHOP_SPEAKER, [
+        `${note}You have no finds to sell. I buy minerals, catalysts and spare fossils; key items and manuals stay with you.`,
+      ]);
+      return '';
+    }
+    const left = findSalesLeft(kNow(g), findsSold(g));
+    if (left <= 0) {
+      await ui.say(SHOP_SPEAKER, [
+        `${note}I've bought all the finds I can use from this region. Bring me more once you've moved on to a new one.`,
+      ]);
+      return '';
+    }
+    const pick = await ui.choose(
+      SHOP_SPEAKER,
+      [`${note}Which find would you like to sell?`],
+      [...lines.map((l) => `${l.name} ×${l.held} · ${l.each} marks each`), 'Back'],
+      lines.length, // Cancel (Esc) is Back
+      { initial: last !== undefined && last < lines.length ? last : 0, instant: true },
+    );
+    note = '';
+    const line = lines[pick];
+    if (!line) return '';
+    last = pick;
+    const def = g.db.items.get(line.id);
+    if (!def) continue;
+    const most = maxSellable(g.items(), def, left);
+    if (most <= 0) {
+      note = `I can only pay ${left} more marks for finds in this region. `;
+      continue;
+    }
+    const amounts = [...new Set([1, Math.min(5, most), most])].filter((a) => a >= 1 && a <= most);
+    const n = await ui.choose(
+      SHOP_SPEAKER,
+      [`${line.name}. How many?`],
+      [
+        ...amounts.map((a) => (a === most && a > 1 ? `All ${a}` : `${a}`) + ` for ${a * line.each} marks`),
+        'Back',
+      ],
+      amounts.length, // Cancel (Esc) is Back
+      { instant: true },
+    );
+    const count = amounts[n];
+    if (count === undefined) continue;
+    const ok = await ui.choose(
+      SHOP_SPEAKER,
+      [`Sell ${count} ${line.name} for ${count * line.each} marks?`],
+      ['Sell', 'Back'],
+      1,
+      { instant: true },
+    );
+    if (ok !== 0) continue;
+    const before = g.marks();
+    const r = sellFind(g, def, count);
+    if (!r.ok) {
+      note =
+        r.reason === 'overAllowance'
+          ? 'That would be more than I can pay this region. '
+          : 'I can’t buy that. ';
+      continue;
+    }
+    const sold = soldLine(count, line.name);
+    ui.toast(walletDeltaText(before, g.marks()) ?? sold);
+    note = `${sold} `;
+  }
 }
 
 /** Set once the clerk has explained marks (the first store visit, in any region). */
@@ -69,11 +217,16 @@ export async function runShop(g: SliceGame, ui: Pick<WorldUi, 'say' | 'choose' |
     const pick = await ui.choose(
       SHOP_SPEAKER,
       [`${note}You have ${g.marks()} marks. What would you like?`],
-      [...lines.map((l) => `${l.name} · ${l.price} marks`), 'Done'],
-      lines.length, // Cancel (Esc) is Done (FIX2)
+      [...lines.map((l) => `${l.name} · ${l.price} marks`), SELL_OPTION, 'Done'],
+      lines.length + 1, // Cancel (Esc) is Done (FIX2)
       last === undefined ? undefined : { initial: last, instant: true },
     );
     note = '';
+    if (pick === lines.length) {
+      note = await runSell(g, ui);
+      last = lines.length;
+      continue;
+    }
     const line = lines[pick];
     if (!line) {
       await ui.say(SHOP_SPEAKER, ['Thanks! Come back any time.']);

@@ -102,3 +102,26 @@ export const FIND_VALUES: Readonly<Record<string, number>> = Object.freeze({
   'trilobe-cast': 150,
   'glider-imprint': 150,
 });
+
+/**
+ * The no-farming rule for finds (design document §19 v0.56: "money cannot be farmed"; track
+ * ECON). Dig spots refill as the player walks, so selling would otherwise be an endless
+ * income. Stores buy finds only up to this many marks while the player's completed-region
+ * count is k (index = k); the allowance starts again in the next region. Each value is above
+ * what ordinary play sells there (the expected digs, `EXPECTED_DIGS_PER_REGION`) and at most
+ * 10 % of the region's expected net income, so farming can never earn more than a side income
+ * (both checked by tests/sim/economy/selling.test.ts).
+ */
+export const FIND_SALES_CAP_BY_K: readonly number[] = Object.freeze([
+  2500, 3500, 4500, 5500, 6500, 7500, 9000, 9000, 5000,
+]);
+
+/**
+ * Mastery training fees (design document §14 v0.32: mastery grows "through meaningful combat use
+ * and training"; track ECON). A mending house coach trains a learned move one rank at a time,
+ * up to `TRAINING_MAX_RANK` (src/engine/progression/library/mastery.ts); higher ranks come only
+ * from battle. Index = the rank reached; the GDD gives no cost, so this is the assistant's
+ * pick (logged in planning/gap-econ/STATUS.md). A full party's equipped moves (8 × 4) to
+ * rank 2 costs 11,200 marks, under half of the first region's expected net.
+ */
+export const TRAINING_FEE_BY_RANK: readonly number[] = Object.freeze([0, 100, 250]);

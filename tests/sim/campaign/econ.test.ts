@@ -1,0 +1,117 @@
+/**
+ * Track ECON in the game: the store's "Sell finds", the mending house coach, and the people
+ * and objects the coach needs in every mending house.
+ */
+import { describe, expect, it } from 'vitest';
+import { COACH_SPOT, SERVICE_NPCS } from '../../../content/_lib/services';
+import { TOWN_TRAIN_COMMAND } from '../../../content/_lib/townsfolk';
+import { FIND_SALES_CAP_BY_K, TRAINING_FEE_BY_RANK } from '../../../content/economy/prices';
+import type { ItemId } from '../../../src/contracts/ids';
+import { masteryRank } from '../../../src/engine/progression/library';
+import { findsSold, runShop, SELL_OPTION, sellLines, shopLines } from '../../../src/game/campaign/shop';
+import { runTraining } from '../../../src/game/campaign/training';
+import { allRegionTriggers } from '../../../src/game/campaign/world';
+import { createSliceSaveSystem, SliceGame, STARTER_FORMS } from '../../../src/game/slice/game';
+import { createMemoryStorage } from '../../../src/platform/storage';
+
+function newGame(): SliceGame {
+  const g = SliceGame.create(createSliceSaveSystem(createMemoryStorage()), 11, {
+    now: () => 1_700_000_000_000,
+  });
+  g.flags.set({ ...g.flags.get(), 'hub-chapter-0-done': true, 'shop-marks-explained': true } as never);
+  return g;
+}
+
+function scripted(picks: number[]) {
+  const asked: string[][] = [];
+  const said: string[] = [];
+  const toasts: string[] = [];
+  return {
+    asked,
+    said,
+    toasts,
+    ui: {
+      say: async (_s: string | undefined, l: readonly string[]) => void said.push(l.join(' ')),
+      choose: async (_s: string | undefined, l: readonly string[], options: readonly string[]) => {
+        asked.push([l.join(' '), ...options]);
+        const p = picks.shift();
+        return p === undefined ? options.length - 1 : p;
+      },
+      toast: (text: string) => void toasts.push(text),
+    },
+  };
+}
+
+describe('the store sells finds', () => {
+  it('lists "Sell finds" before "Done", sells at the engine price, and shows the +N marks toast', async () => {
+    const g = newGame();
+    g.setItems({ ...g.items(), ['raw-quartz' as ItemId]: 7, ['iron-nodule' as ItemId]: 1 });
+    const lines = shopLines(g);
+    const sell = sellLines(g);
+    const quartz = sell.findIndex((l) => l.id === 'raw-quartz');
+    expect(sell.map((l) => l.id).sort()).toEqual(['iron-nodule', 'raw-quartz']);
+    const marks = g.marks();
+    // Sell finds → Raw Quartz → "5" → Sell → Back → Done.
+    const s = scripted([lines.length, quartz, 1, 0, sell.length, lines.length + 1]);
+    await runShop(g, s.ui);
+    expect(s.asked[0]?.slice(-2)).toEqual([SELL_OPTION, 'Done']);
+    expect(s.asked[2]?.slice(1)).toEqual(['1 for 10 marks', '5 for 50 marks', 'All 7 for 70 marks', 'Back']);
+    expect(s.asked[3]?.[0]).toBe('Sell 5 Raw Quartz for 50 marks?');
+    expect(g.marks()).toBe(marks + 50);
+    expect(g.items()['raw-quartz' as ItemId]).toBe(2);
+    expect(s.toasts).toEqual(['+50 marks']);
+    expect(findsSold(g)).toBe(50);
+  });
+
+  it('never lists key items, manuals or shop goods', () => {
+    const g = newGame();
+    g.setItems({ ['manual-hold-fast' as ItemId]: 1, ['field-orb' as ItemId]: 3 });
+    expect(sellLines(g)).toEqual([]);
+  });
+
+  it('stops buying at the region’s allowance (no farming)', async () => {
+    const g = newGame();
+    g.setItems({ ['glow-amber' as ItemId]: 500 });
+    const flags = g.flags.get() as Record<string, number | boolean>;
+    flags[`econ-finds-sold-k${g.k()}`] = (FIND_SALES_CAP_BY_K[g.k()] ?? 0) - 80;
+    const marks = g.marks();
+    const lines = shopLines(g);
+    // Sell finds → Glow Amber → the most it offers → Sell → (allowance spent) → Done.
+    const s = scripted([lines.length, 0, 1, 0, lines.length + 1]);
+    await runShop(g, s.ui);
+    expect(s.asked[2]?.slice(1)).toEqual(['1 for 40 marks', 'All 2 for 80 marks', 'Back']);
+    expect(g.marks()).toBe(marks + 80);
+    expect(s.said.some((l) => l.includes('bought all the finds I can use'))).toBe(true);
+  });
+});
+
+describe('the mending house coach', () => {
+  it('stands in every mending house, with a trigger that opens training', () => {
+    const coaches = allRegionTriggers().filter((t) => t.target === SERVICE_NPCS.coach);
+    const healers = allRegionTriggers().filter(
+      (t) => t.target === SERVICE_NPCS.healer && String(t.areaId).endsWith('-mending-house'),
+    );
+    expect(coaches.length).toBe(healers.length);
+    expect(coaches.length).toBeGreaterThan(40);
+    for (const t of coaches)
+      expect(t.script.some((c) => (c as { cmd?: unknown }).cmd === TOWN_TRAIN_COMMAND)).toBe(true);
+    expect(COACH_SPOT).toEqual({ x: 10, y: 7, facing: 'left' });
+  });
+
+  it('trains a move to rank 1 then 2 for the fee, and no further', async () => {
+    const g = newGame();
+    const k = g.chooseStarter(STARTER_FORMS[0] as never);
+    const first = k.library[0];
+    expect(first).toBeDefined();
+    const marks = g.marks();
+    // Kindrel 0 → move 0 (rank 0 → 1), Kindrel 0 → move 0 (rank 1 → 2), Done.
+    const s = scripted([0, 0, 0, 0, 1]);
+    await runTraining(g, s.ui);
+    const after = g.party()[0]?.library.find((e) => e.moveId === first?.moveId);
+    expect(masteryRank(after?.masteryPts ?? 0)).toBe(2);
+    expect(g.marks()).toBe(marks - (TRAINING_FEE_BY_RANK[1] ?? 0) - (TRAINING_FEE_BY_RANK[2] ?? 0));
+    expect(s.toasts).toEqual([`−${TRAINING_FEE_BY_RANK[1]} marks`, `−${TRAINING_FEE_BY_RANK[2]} marks`]);
+    expect(s.asked[1]?.[1]).toMatch(/rank 0 → 1 · 100 marks$/);
+    expect(s.asked[3]?.[1]).toMatch(/rank 1 → 2 · 250 marks$/);
+  });
+});

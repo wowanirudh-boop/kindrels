@@ -12,6 +12,7 @@
  * - **Faction doctrines** bias the evolution stage (`stageBias`) and the AI profile; faction
  *   identities and lore are the story's.
  */
+import { CREST_MANUAL_EVERY, CREST_MANUALS } from '../../../content/items/manual-rewards';
 import type { BattleEnvironment, BattleRequest } from '../../contracts/battle';
 import type { CallId, HallId, KindrelUid, RegionId } from '../../contracts/ids';
 import type { Kindrel } from '../../contracts/kindrel';
@@ -198,4 +199,18 @@ export function doctrineCtx(ctx: ScalingCtx, doctrine: FactionDoctrine): Scaling
   if (!Number.isInteger(doctrine.stageBias) || Math.abs(doctrine.stageBias) > MAX_DOCTRINE_STAGE_BIAS)
     throw new RangeError(`doctrine stage bias must be an integer in ±${MAX_DOCTRINE_STAGE_BIAS}`);
   return { ...ctx, stageBias: (ctx.stageBias ?? 0) + doctrine.stageBias };
+}
+
+/**
+ * The manuals due for holding `crests` crests (track ECON; content/items/manual-rewards.ts):
+ * one for every `every`-th crest, in list order. A caller gives the ones the bag lacks, so a
+ * save from before the rewards catches up on its next crest.
+ */
+export function manualsDueForCrests(
+  crests: number,
+  manuals: readonly string[] = CREST_MANUALS,
+  every: number = CREST_MANUAL_EVERY,
+): string[] {
+  if (!Number.isFinite(crests) || crests <= 0 || every <= 0) return [];
+  return manuals.slice(0, Math.floor(crests / every));
 }
