@@ -156,6 +156,10 @@ both sides kept).
   `npm run check` passes (268 files, 4197 tests, 1 expected fail, 14 skipped); e2e
   `tests/e2e/{endgame,world,story,slice,battle}` on all three viewports: 166 passed, 0 failed,
   86 skipped.
+- v2 final (reward fix; `origin/main` with integ-w29 merged, two import conflicts resolved):
+  `npm run check` passes (268 files, 4152 tests, 1 expected fail, 14 skipped); e2e
+  `tests/e2e/{endgame,world,story,slice,battle}` on all three viewports: 171 passed, 0 failed,
+  84 skipped.
 - Shared helper change: `fightToEnd` (tests/e2e/helpers.ts) now answers the switch offer with
   "Keep going" and rests when no move is usable; before, both waited until the test timed out.
 
