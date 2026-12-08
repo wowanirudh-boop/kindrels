@@ -1,9 +1,9 @@
 /**
  * Every region's story scenes as world triggers (track I7), the way Tidewater's are wired in
  * the slice: each fires at its hook in its own region's areas once its gate holds, so the whole
- * list can be registered at once and only the region the player is in ever fires. In every
- * standard region the arrival's first-partner offer becomes the game's offer command (the
- * first region played may be any of the five), and is skipped once a partner is chosen.
+ * list can be registered at once and only the region the player is in ever fires. The standard
+ * regions' arrivals lose their own first-partner block: since owner direction v0.63 every
+ * region's three partners come from the regional welcome (src/game/slice/welcome.ts).
  */
 import { canopyStoryTriggers } from '../../../content/regions/canopy/story';
 import { firstWildsStoryTriggers } from '../../../content/regions/first-wilds/story';
@@ -15,13 +15,13 @@ import { terraceStoryTriggers } from '../../../content/regions/terrace/story';
 import type { RegionId } from '../../contracts/ids';
 import type { TriggerDef } from '../../engine/script';
 import { STARTER_FLAG } from '../slice/game';
-import { sliceStoryTriggers, withStarterOffer } from '../slice/story';
+import { sliceStoryTriggers, withoutStarterOffer } from '../slice/story';
 
 /** One region's story triggers, as the game runs them. */
 export function regionStoryTriggers(regionId: RegionId | string): TriggerDef[] {
   const o = { starterChosenFlag: STARTER_FLAG };
   const offer = <T extends { script: readonly unknown[] }>(ts: readonly T[]): TriggerDef[] =>
-    ts.map((t) => ({ ...t, script: withStarterOffer(t.script as never) })) as unknown as TriggerDef[];
+    ts.map((t) => ({ ...t, script: withoutStarterOffer(t.script as never) })) as unknown as TriggerDef[];
   switch (regionId) {
     case 'tidewater':
       return sliceStoryTriggers() as unknown as TriggerDef[];

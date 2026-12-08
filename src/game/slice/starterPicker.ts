@@ -54,14 +54,24 @@ export function setStarterPersonality(lines: Partial<Record<string, string>>): v
   personality = lines;
 }
 
-/** The enhancer for the first-partner offer; it matches only the three starter labels. */
-export function starterPicker(g: SliceGame): ChoiceEnhancer {
-  const labels = STARTER_FORMS.map((id) => starterLabel(g, id));
+/**
+ * The enhancer for a first-partner offer; it matches only the three labels of the trio on offer
+ * (`offered`: the region's own three since owner direction v0.63; the old trio by default).
+ */
+export function starterPicker(
+  g: SliceGame,
+  offered: () => readonly FormId[] = () => STARTER_FORMS,
+): ChoiceEnhancer {
+  let forms: readonly FormId[] = offered();
   return {
-    match: (options) => options.length === labels.length && options.every((o, i) => o === labels[i]),
+    match: (options) => {
+      forms = offered();
+      const labels = forms.map((id) => starterLabel(g, id));
+      return options.length === labels.length && options.every((o, i) => o === labels[i]);
+    },
     choicesClass: 'kr-textbox--cards',
     decorate(button, index) {
-      const id = STARTER_FORMS[index] as FormId | undefined;
+      const id = forms[index] as FormId | undefined;
       const form = id ? g.db.forms.get(id) : undefined;
       if (!id || !form) return;
       const name = formName(g.db, id);
@@ -101,7 +111,7 @@ export function starterPicker(g: SliceGame): ChoiceEnhancer {
         );
     },
     confirm(index) {
-      const id = STARTER_FORMS[index];
+      const id = forms[index];
       if (!id) return null;
       const name = formName(g.db, id);
       return { text: `Bring ${name} along as your partner?`, yes: `Yes, ${name}`, no: 'Look again' };

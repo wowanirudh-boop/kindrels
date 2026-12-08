@@ -9,7 +9,7 @@ import { CONTENT } from '../../../content';
 import { HUB_TRIGGERS } from '../../../content/hub/world/scripts';
 import { HUSH_CHARM_ID } from '../../../content/items/traversal';
 import type { BattleRequest, BattleResult } from '../../contracts/battle';
-import type { AreaId, ItemId } from '../../contracts/ids';
+import type { AreaId, FormId, ItemId } from '../../contracts/ids';
 import { LEVEL_CAP } from '../../contracts/kindrel';
 import type { StoryState } from '../../contracts/story';
 import { xpToNext } from '../../engine/progression/xp/xp';
@@ -40,7 +40,7 @@ import type { WorldSystemsHook } from '../world/systems/host';
 import { createKitUi, setChoiceEnhancer, setSpeakerPortrait } from '../world/systems/kitUi';
 import { type WorldInventory, WorldSystems } from '../world/systems/WorldSystems';
 import { WORLD_SCENE_KEY, WorldScene, type WorldSceneData } from '../world/WorldScene';
-import { type AfterBattle, type SliceGame, STARTER_FORMS } from './game';
+import type { AfterBattle, SliceGame } from './game';
 import { createSliceHud, type SliceHud } from './menu';
 import { castPortrait } from './speakerPortrait';
 import { STARTER_PICKER_CSS, starterPicker } from './starterPicker';
@@ -50,10 +50,9 @@ import {
   CONTROLS_TAUGHT_FLAG,
   chapter0Pending,
   chapter0Script,
-  ENSURE_PARTNER_COMMAND,
   setKindrelPresenter,
 } from './story';
-import { registerPractice } from './tutorial';
+import { registerWelcome, WELCOME_COMMAND, welcomePending } from './welcome';
 import { HEAL_COMMAND, SLICE_TRIGGERS, withSlicePlacements } from './world';
 
 const HUSH_CHARM = HUSH_CHARM_ID as ItemId;
@@ -262,7 +261,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     return result;
   };
   let uiRef: ReturnType<typeof createKitUi> | null = null;
-  /** A tip shown over the next battle (the practice catch), or null. */
+  /** A tip shown over the next battle (a region's practice catch), or null. */
   let battleTip: string | null = null;
 
   /** Where the player stands, for the goal's pointer (updated on every step). */
@@ -329,13 +328,19 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
   };
 
   /**
-   * The first-partner safety net (planning/decisions/story1.md D1): outside the hub with no
-   * partner, after the area's own scripts (scripts run one after another).
+   * The regional welcome (owner direction v0.63, ./welcome): the first arrival in a region's
+   * first town, after the area's own scripts (the region intro), offers the region's three
+   * partners, a practice catch, orbs and the first goal. Once per session per region at most;
+   * the welcome's own flags carry it across sessions.
    */
-  const ensurePartner = (s: WorldSystems, areaId: string) => {
+  const welcomed = new Set<string>();
+  const welcome = (s: WorldSystems, areaId: string) => {
     const region = regionOf(areaId);
-    if (g.hasStarter() || !region || region === 'hub') return;
-    void s.scripts.run([{ cmd: ENSURE_PARTNER_COMMAND }], { region, source: 'story:ensure-partner' });
+    if (!region || welcomed.has(region) || !welcomePending(g, region, areaId)) return;
+    welcomed.add(region);
+    void s.scripts
+      .run([{ cmd: WELCOME_COMMAND, region }], { region, source: 'story:region-welcome' })
+      .finally(() => welcomed.delete(region));
   };
 
   /** The area banner: the area's name, and the region's below it. */
@@ -394,23 +399,29 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       storyPlay.register(s.scripts);
       // Halls, the championship and the travel desk (track I6, ../campaign).
       registerCampaign({ game: g, systems: s, host, ui });
-      // The intro's practice catch with Theo (track STORY1), with its tip over the battle.
-      registerPractice(s, g, ui, (text) => {
-        battleTip = text;
+      // The regional welcome (owner direction v0.63): the region's partners as cards in the
+      // dialogue box (UX1, ./starterPicker), the practice catch with its tip over the battle.
+      let offered: readonly FormId[] = [];
+      registerWelcome({
+        systems: s,
+        game: g,
+        ui,
+        tip: (text) => {
+          battleTip = text;
+        },
+        offer: (forms) => {
+          offered = forms ?? [];
+        },
+        areaName: (id) => cache.get(id as AreaId)?.meta.name,
+        here: () => here.areaId,
       });
-      // Kindrels on screen during the intro (the professor's partner, the three first partners).
-      // The first-partner offer shows cards in the dialogue box instead (UX1, ./starterPicker),
-      // so the three starters are not shown a second time above it.
-      setChoiceEnhancer(starterPicker(g));
+      setChoiceEnhancer(starterPicker(g, () => offered));
       setSpeakerPortrait(castPortrait);
       ensureStarterPickerCss();
-      const isStarterSet = (shown: readonly { form: string }[]) =>
-        shown.length === STARTER_FORMS.length && shown.every((k, i) => k.form === STARTER_FORMS[i]);
+      // Kindrels on screen during the intro (the professor's partner).
       setKindrelPresenter((shown) =>
         hud?.guide.showKindrels(
-          shown && !isStarterSet(shown)
-            ? shown.map((k) => ({ ...k, types: g.db.forms.get(k.form)?.types ?? [] }))
-            : null,
+          shown ? shown.map((k) => ({ ...k, types: g.db.forms.get(k.form)?.types ?? [] })) : null,
         ),
       );
       s.scripts.registerCommand(HEAL_COMMAND, async () => {
@@ -437,7 +448,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       storyPlay.onArea(cache.get(start.areaId)?.meta.regionId);
       if (storyStart?.areaId) s.scripts.enterArea(start.areaId);
       announceArea(start.areaId);
-      ensurePartner(s, start.areaId);
+      welcome(s, start.areaId);
       // Autosave on every area change (after the systems record the visit).
       const hook: WorldSystemsHook = {
         busy: () => s.busy() || inBattle || waking || (hud?.isOpen() ?? false),
@@ -455,7 +466,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
           playChapter0(s, e.to);
           storyPlay.onArea(cache.get(e.to)?.meta.regionId);
           announceArea(e.to);
-          ensurePartner(s, e.to);
+          welcome(s, e.to);
           s.requestSave();
         },
         onBlocked: (e) => s.onBlocked(e),

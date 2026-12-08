@@ -133,7 +133,7 @@ export function advanceStory(g: SliceGame, o: LateSaveOptions): LateSaveReport {
   };
 
   // Chapter 0 and the first partner, as a new game plays them.
-  // At count 0 the first region's arrival still offers the partner.
+  // At count 0 the first region's welcome gives the partner (owner direction v0.63).
   flags[CHAPTER_0_DONE] = true;
   if (o.count > 0 && !g.hasStarter()) flags[STARTER_FLAG] = true;
   engine.enterHub(ctx, host);

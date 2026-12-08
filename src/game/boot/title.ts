@@ -33,10 +33,12 @@ import { getInput } from '../../platform/input';
 import { createLocalStorage, createMemoryStorage } from '../../platform/storage';
 import { getViewport } from '../../platform/viewport';
 import { gameAudio } from '../audio';
+import { allRegionStarterForms } from '../campaign/regions';
 import type { RegionTestInfo } from '../campaign/testStart';
 import { createSliceSaveSystem, SLICE_SAVE_SLOT, SliceGame, STARTER_FORMS } from '../slice/game';
 import { startPlay } from '../slice/play';
 import { CHAPTER_0_DONE } from '../slice/story';
+import { welcomeDoneFlag } from '../slice/welcome';
 import { button, confirmDialog, createKit, domLayer, h, toast } from '../ui/kit';
 import { playerLook } from '../world/render/actors/resolve';
 import { pickPlayerLook } from './lookPicker';
@@ -138,11 +140,15 @@ export function mountTitle(
       }
       g.setItems(items);
     }
+    // `&partner=<form>`: a partner from the start, as if the region's welcome had played (the
+    // expedition's region, else Tidewater; owner direction v0.63 gives partners in regions).
     const partner = test ? (params.get('partner') as FormId | null) : null;
-    if (partner && STARTER_FORMS.includes(partner)) {
+    if (partner && (STARTER_FORMS.includes(partner) || allRegionStarterForms().includes(partner))) {
+      const region = g.world.get().activeRegion ?? ('tidewater' as RegionId);
       const f = g.flags.get() as Record<string, boolean | number>;
       f[CHAPTER_0_DONE] = true;
-      g.chooseStarter(partner);
+      f[welcomeDoneFlag(region)] = true;
+      g.chooseStarter(partner, region);
     }
     g.setPlayerLook(look);
     await g.saveTo();
