@@ -62,6 +62,17 @@ export const SERVICE_NPCS = {
   coach: 'coach',
 } as const;
 
+/**
+ * The ids of the first `n` visitors of a mending house (`care`) or store (track TOWNLIFE-CORE):
+ * the fixed ids first, then `visitor-3`, `visitor-4`… or `shopper-2`…, for a plan with more
+ * visitor spots (`./interiors.ts`). `T.mendingHouse` and `T.store` give folk lines in this order.
+ */
+export function serviceFolkIds(kind: ServiceKind, n: number): string[] {
+  const fixed: readonly string[] = kind === 'care' ? SERVICE_NPCS.careFolk : SERVICE_NPCS.storeFolk;
+  const stem = kind === 'care' ? 'visitor' : 'shopper';
+  return Array.from({ length: n }, (_, i) => fixed[i] ?? `${stem}-${i + 1}`);
+}
+
 /** Where the coach stands in the mending house: by the mat, facing the room. */
 export const COACH_SPOT = { x: 10, y: 7, facing: 'left' as const };
 
@@ -92,9 +103,16 @@ const DOOR: LegendEntry = { tile: 'service-door', color: 0x5a3a28 };
 const SPARE_CHARS = [...'¤¢£¥§©®°±µ¶¿ÆÐØÞßæðøþ'];
 
 export interface BuildingSpot {
-  /** Top-left tile of the 5 × 4 footprint. */
+  /** Top-left tile of the footprint (default 5 × 4). */
   x: number;
   y: number;
+  /**
+   * The footprint's width and height (track TOWNLIFE-CORE: towns vary their buildings). At least
+   * 3 × 2; the door is the middle of the bottom row (left of middle on an even width), and the
+   * roof covers every row above it, in the service's own colour, so it stays recognisable.
+   */
+  w?: number;
+  h?: number;
   /** Where the building's sign stands (default: the tile right of the door's front step). */
   sign?: { x: number; y: number };
 }
@@ -139,10 +157,13 @@ export function withServices(town: AreaSource, spots: ServiceSpots): AreaSource 
     if (!spot) continue;
     const where = `${town.id} ${kind} building at (${spot.x}, ${spot.y})`;
     const { x, y } = spot;
-    if (x < 0 || y < 0 || x + BUILDING_W > width || y + BUILDING_H + 1 > height)
+    const bw = spot.w ?? BUILDING_W;
+    const bh = spot.h ?? BUILDING_H;
+    if (!Number.isInteger(bw) || !Number.isInteger(bh) || bw < 3 || bh < 2)
+      throw new Error(`${where}: the footprint must be at least 3 × 2 whole tiles`);
+    if (x < 0 || y < 0 || x + bw > width || y + bh + 1 > height)
       throw new Error(`${where}: footprint and front step must fit on the map`);
-    const inside = (px: number, py: number) =>
-      px >= x && px < x + BUILDING_W && py >= y && py < y + BUILDING_H;
+    const inside = (px: number, py: number) => px >= x && px < x + bw && py >= y && py < y + bh;
     for (const o of objects) if (inside(o.x, o.y)) throw new Error(`${where}: covers object "${o.id}"`);
     for (const w of warps) if (inside(w.x, w.y)) throw new Error(`${where}: covers warp "${w.id}"`);
     for (const g of town.gates ?? [])
@@ -150,9 +171,9 @@ export function withServices(town: AreaSource, spots: ServiceSpots): AreaSource 
 
     const wall = charFor(legend, OUTSIDE[kind].wall);
     const roof = charFor(legend, OUTSIDE[kind].roof);
-    const door = { x: x + 2, y: y + BUILDING_H - 1 };
-    for (let py = y; py < y + BUILDING_H; py++)
-      for (let px = x; px < x + BUILDING_W; px++) {
+    const door = { x: x + Math.floor((bw - 1) / 2), y: y + bh - 1 };
+    for (let py = y; py < y + bh; py++)
+      for (let px = x; px < x + bw; px++) {
         setChar(ground, px, py, px === door.x && py === door.y ? doorCh : wall);
         // The roof covers every row but the front one, so the facade and its door show.
         if (py < door.y) setChar(overhead, px, py, roof);
@@ -249,9 +270,10 @@ function interior(kind: ServiceKind, o: InteriorOptions): AreaSource {
   const props = st.props ?? [];
   const signs = st.signs ?? [];
   const { door } = checkInteriorPlan(plan, areaLegend, `${id} interior`, [...props, ...signs]);
-  const folk = careHouse ? SERVICE_NPCS.careFolk : SERVICE_NPCS.storeFolk;
-  if (plan.folk.length < folk.length)
-    throw new Error(`${id} interior: the plan places ${plan.folk.length} visitors; ${folk.length} needed`);
+  const fixed = careHouse ? SERVICE_NPCS.careFolk : SERVICE_NPCS.storeFolk;
+  if (plan.folk.length < fixed.length)
+    throw new Error(`${id} interior: the plan places ${plan.folk.length} visitors; ${fixed.length} needed`);
+  const folk = serviceFolkIds(kind, plan.folk.length);
   if (careHouse && !plan.coach) throw new Error(`${id} interior: a mending-house plan needs a coach spot`);
   return {
     id,

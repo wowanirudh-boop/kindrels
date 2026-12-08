@@ -32,4 +32,17 @@ Until then, a region track that fixes offenders may lower the matching `BASELINE
 
 ## Region needs (from planning/townlife-*/STATUS.md "Needs from CORE")
 
-None read yet.
+Round 1 (read 2026-12-08 late; branches canopy, fjord, starwell, terrace had needs; first-wilds, sky-shelf, tidewater had none yet; iron-capital a placeholder):
+
+| Need | From | Done |
+|---|---|---|
+| NPC `when` (roadblock people, people who arrive or leave) | canopy, fjord, starwell, terrace | Yes: `src/contracts/area.ts`, world sim, NPC walks, actor stage |
+| Party check ("show a Kindrel") | canopy, fjord, starwell, terrace | Yes: `townlife.showKindrel`, `show` step |
+| Quest key items | canopy, fjord, starwell, terrace | Yes: `keepsakes(region, …)` in the region's own folder |
+| Non-interact triggers from `world/scripts.ts` | fjord (terrace: route events) | Yes: `*_BEATS`, `routeBeat`, `roadblock` |
+| Multi-step quests; battle, catch and story-flag steps | terrace | Yes: `questChain` with `battle`, `catch`, `flag` steps |
+| More visitors per service room | canopy | Yes: `visitor-3`…, `serviceFolkIds` |
+| Roof colour per building | fjord | Yes: five roof keys |
+| Other service footprints | starwell, terrace | Yes: `w`, `h` on `withServices` spots |
+| GDD note: battle, catch and story-gated quests | terrace | Yes: §7 v0.69 wording |
+| A real follower escort | terrace (implied) | No: escort uses `stage.enter` on arrival; a follower system is a larger engine change, not asked yet |

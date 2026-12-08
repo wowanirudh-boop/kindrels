@@ -12,7 +12,9 @@
  * - `deliver`: hand an item over (the giver's `carry` item, or one found in an earlier step);
  * - `show`: show someone a Kindrel of a form, family or type from the party;
  * - `escort`: walk someone to a place: they come along when the player reaches it;
- * - `flag`: wait for a story flag (a won hall, a cleared roadblock, a beaten trainer).
+ * - `flag`: wait for a story flag (a won hall, a cleared roadblock, a beaten trainer);
+ * - `battle`: beat a trainer someone points to (talking to them starts it);
+ * - `catch`: catch a wild Kindrel someone points to (or, with `winCounts`, tire it out).
  *
  *   // world/scripts.ts
  *   export const NETS = questChain('tidewater', {
@@ -107,7 +109,35 @@ export type QuestStep =
       lines: readonly Box[];
       label: string;
     }
-  | { kind: 'flag'; flag: FlagExpr; label: string };
+  | { kind: 'flag'; flag: FlagExpr; label: string }
+  | (Person & {
+      kind: 'battle';
+      /** The trainer to beat (a script-only trainer is fine). */
+      trainer: string;
+      /** Said before the battle. */
+      ask: readonly Box[];
+      /** Said after a win. */
+      lines: readonly Box[];
+      /** Said after a loss (the step stays open). */
+      lost?: readonly Box[];
+      format?: 'singles' | 'doubles';
+      label: string;
+    })
+  | (Person & {
+      kind: 'catch';
+      /** The wild Kindrel the person sends the player after. */
+      form: string;
+      level?: number;
+      /** Said before the battle. */
+      ask: readonly Box[];
+      /** Said once it is caught (or beaten, with `winCounts`). */
+      lines: readonly Box[];
+      /** Said when it got away (fled, beaten without `winCounts`, or a loss): the step stays open. */
+      escaped: readonly Box[];
+      /** Beating it also closes the step ("tire it out or catch it"). */
+      winCounts?: boolean;
+      label: string;
+    });
 
 export interface QuestChainSpec {
   /** Short id, unique in the region; the quest id becomes `<region>-<id>`. */
@@ -290,6 +320,43 @@ export function questChain(region: RegionId, q: QuestChainSpec): QuestChain {
           ],
         });
         break;
+      case 'battle': {
+        const lost = sayAll(s.speaker, s.lost ?? [['Rest up and come back. It will keep.']]);
+        person(s).branches.push([
+          when,
+          [
+            ...sayAll(s.speaker, s.ask),
+            {
+              cmd: 'battle',
+              trainer: s.trainer,
+              format: s.format ?? 'singles',
+              win: [...sayAll(s.speaker, s.lines), { cmd: 'setFlag', flag }],
+              lose: lost,
+            },
+          ],
+        ]);
+        break;
+      }
+      case 'catch': {
+        const got = [...sayAll(s.speaker, s.lines), { cmd: 'setFlag', flag }];
+        const away = sayAll(s.speaker, s.escaped);
+        person(s).branches.push([
+          when,
+          [
+            ...sayAll(s.speaker, s.ask),
+            {
+              cmd: 'wildBattle',
+              form: s.form,
+              ...(s.level !== undefined ? { level: s.level } : {}),
+              caught: got,
+              win: s.winCounts ? got : away,
+              fled: away,
+              lose: away,
+            },
+          ],
+        ]);
+        break;
+      }
       case 'find':
       case 'flag':
         break;
