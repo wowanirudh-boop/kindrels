@@ -63,6 +63,14 @@ export interface MenuDeps {
    * scene, so the Map's "You are here" read the campus after the player had arrived in a region.
    */
   here?(): string | undefined;
+  /**
+   * Fast travel from the Map (track UX-W3): whether the player may go to a town now (with a
+   * line saying why not), and the move itself, run after the Map and the menu have closed.
+   */
+  fastTravel?: {
+    check(town: string): { ok: true } | { ok: false; reason: string | null };
+    go(town: string): void;
+  };
 }
 
 export interface SliceHud {
@@ -335,6 +343,9 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
     guide.el.style.visibility = 'hidden';
     if (touch) touch.el.style.visibility = 'hidden';
     const world = g.world.get();
+    /** The town the Map's "Travel here?" chose, travelled to once the Map has closed (UX-W3). */
+    let travelTo: string | null = null;
+    const ft = deps.fastTravel;
     // The Map opens straight on the expedition's region graph (UX1: from the hub it opened on the
     // region list, and the playtester found the graph last).
     const params = id === 'map' && world.activeRegion ? { regionId: world.activeRegion } : undefined;
@@ -349,7 +360,19 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
                     source: () => catalogSource(g.db, [...g.party(), ...g.stored()]),
                     status: 'known',
                   })
-                : mapScreen({ world: () => liveMapWorld() }),
+                : mapScreen({
+                    world: () => liveMapWorld(),
+                    ...(ft
+                      ? {
+                          travel: {
+                            check: (town) => ft.check(town),
+                            go: (town) => {
+                              travelTo = town;
+                            },
+                          },
+                        }
+                      : {}),
+                  }),
             regionId: world.activeRegion ?? 'hub',
             ...(params ? { params } : {}),
           })
@@ -359,7 +382,10 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
       bar0.style.visibility = '';
       guide.el.style.visibility = '';
       if (touch) touch.el.style.visibility = '';
-      mainView();
+      if (travelTo && ft) {
+        close();
+        ft.go(travelTo);
+      } else mainView();
     });
   };
 

@@ -19,6 +19,7 @@ import { capabilitiesFrom } from '../../engine/world/traversal';
 import { getInput } from '../../platform/input';
 import { gameAudio } from '../audio';
 import { BattleView } from '../battle/view';
+import { FAST_TRAVEL_REFUSAL_TEXT, fastTravelCheck, mendingHouseStep } from '../campaign/fastTravel';
 import {
   campaignAreaEntered,
   campaignWake,
@@ -38,7 +39,7 @@ import { playerLookIndex } from '../world/render/actors/resolve';
 import { AreaCache } from '../world/sim/areaCache';
 import type { WorldSystemsHook } from '../world/systems/host';
 import { createKitUi, setChoiceEnhancer, setSpeakerPortrait } from '../world/systems/kitUi';
-import { type WorldInventory, WorldSystems } from '../world/systems/WorldSystems';
+import { type WorldHost, type WorldInventory, WorldSystems } from '../world/systems/WorldSystems';
 import { WORLD_SCENE_KEY, WorldScene, type WorldSceneData } from '../world/WorldScene';
 import { type AfterBattle, PLAYER_ID, type SliceGame, STARTER_FORMS } from './game';
 import { goalWay } from './goalWay';
@@ -106,6 +107,11 @@ export interface PlayTestApi {
   kindrel(
     i: number,
   ): { formId: string; nickname?: string; level: number; ep: number; moves: (string | null)[] } | null;
+  /**
+   * Puts the player on a tile as a door or a script warp would (recording the visit); for the
+   * browser checks that need a second town without a long walk (track UX-W3).
+   */
+  place(areaId: string, x: number, y: number): void;
 }
 
 declare global {
@@ -301,6 +307,35 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     }
     for (const uid of evolutionOffers(after.growth)) await offerEvolution(g, uid, { speed });
   };
+
+  const areaOf = (id: string) => cache.get(id);
+
+  /**
+   * Fast travel (track UX-W3): checked again (the Map may have stayed open), then a fade, and the
+   * player stands outside the town's mending house. Nothing else moves meanwhile (`waking`).
+   */
+  /** The world slice with the area the player stands in now (FIX3a's `standing`). */
+  const liveWorld = () => {
+    const w = g.world.get();
+    return { ...w, position: { ...w.position, areaId: standing().areaId as AreaId } };
+  };
+  /** The scene's host, for the test hook's `place`. */
+  let hostRef: WorldHost | null = null;
+  const fastTravel = async (s: WorldSystems, host: WorldHost, town: string) => {
+    if (fastTravelCheck(liveWorld(), town, s.busy() || inBattle || waking, areaOf)) return;
+    const spot = mendingHouseStep(town, areaOf);
+    if (!spot) return;
+    waking = true;
+    try {
+      await host.fade('out', 200);
+      host.place(spot.areaId, spot.x, spot.y, spot.facing);
+      await host.fade('in', 200);
+      s.requestSave();
+    } finally {
+      waking = false;
+    }
+  };
+
   let uiRef: ReturnType<typeof createKitUi> | null = null;
   /** A tip shown over the next battle (the practice catch), or null. */
   let battleTip: string | null = null;
@@ -424,6 +459,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       liveHost = host;
       const ui = createKitUi();
       uiRef = ui;
+      hostRef = host;
       const s = new WorldSystems({
         host,
         ui,
@@ -504,6 +540,14 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         },
         areaName: (id) => cache.get(id as AreaId)?.meta.name,
         here: () => standing().areaId,
+        // Fast travel from the Map (track UX-W3): to a visited mending house of this region.
+        fastTravel: {
+          check: (town) => {
+            const why = fastTravelCheck(liveWorld(), town, s.busy() || inBattle || waking, areaOf);
+            return why ? { ok: false, reason: FAST_TRAVEL_REFUSAL_TEXT[why] } : { ok: true };
+          },
+          go: (town) => void fastTravel(s, host, town),
+        },
         ...(o.quit ? { quit: o.quit } : {}),
       });
       playChapter0(s, start.areaId);
@@ -642,6 +686,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
             }
           : null;
       },
+      place: (areaId, x, y) => hostRef?.place(areaId as AreaId, x, y, 'down'),
     };
 
   for (const s of game.scene.getScenes(true)) game.scene.stop(s.scene.key);
