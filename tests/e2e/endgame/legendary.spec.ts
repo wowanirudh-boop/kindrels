@@ -75,7 +75,7 @@ async function flee(page: Page): Promise<void> {
 async function restoreParty(page: Page): Promise<void> {
   await page.evaluate(() => {
     const p = window.__kindrelsPlay;
-    p?.state().party.forEach((k, i) => p.hurt(i, k.maxHp));
+    for (const [i, k] of (p?.state().party ?? []).entries()) p?.hurt(i, k.maxHp);
   });
 }
 
