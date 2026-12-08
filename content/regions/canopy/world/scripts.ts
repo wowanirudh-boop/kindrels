@@ -933,3 +933,4 @@ export const BIRD_COUNT_QUEST = sideQuest('canopy', {
 });
 export const CANOPY_QUESTS = [BIRD_COUNT_QUEST.quest];
 export const CANOPY_QUEST_FOLK = [...BIRD_COUNT_QUEST.triggers];
+export { CANOPY_TRIAL_TRIGGERS } from './hall-trials';

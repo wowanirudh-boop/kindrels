@@ -10,7 +10,10 @@ import type {
   FactionId,
   FamilyId,
   FormId,
+  ItemId,
+  MoveId,
   RegionId,
+  TalentId,
   TrainerId,
 } from '../../../../src/contracts/ids';
 import type { TeamMemberTemplate, TrainerDef, TrainerRole } from '../../../../src/contracts/trainer';
@@ -39,11 +42,17 @@ export type CanopyProfile =
   | 'disruptor';
 
 /** A team member: a family, optionally a pinned form (for a branch outside the catalog) and an offset. */
-export function m(family: string, opts: { form?: string; offset?: number } = {}): TeamMemberTemplate {
+export function m(
+  family: string,
+  opts: { form?: string; offset?: number; moves?: string[]; item?: string; talents?: string[] } = {},
+): TeamMemberTemplate {
   return {
     familyId: family as FamilyId,
     ...(opts.form !== undefined ? { formOverride: opts.form as FormId } : {}),
     ...(opts.offset !== undefined ? { offset: opts.offset } : {}),
+    ...(opts.moves !== undefined ? { moves: opts.moves as MoveId[] } : {}),
+    ...(opts.item !== undefined ? { heldItem: opts.item as ItemId } : {}),
+    ...(opts.talents !== undefined ? { talents: opts.talents as TalentId[] } : {}),
   };
 }
 
