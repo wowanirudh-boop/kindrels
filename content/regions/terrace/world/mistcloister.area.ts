@@ -5,8 +5,8 @@
  * of it the cloister is a walled square: its south gate opens onto a paved walk around the moss
  * court, where the elder grove's cloud trees ring the Patience Stone cairn and the Elder sleeps.
  * In the west wing the cellar stair goes down to the monastery cellars; in the north-east wing
- * is the scriptorium. Outside the walls, north-east, stands the hall (fighting and psychic),
- * reached from the east road to Ropehang. The bell tower stands west, at the forest's edge.
+ * is the scriptorium. Outside the walls, north-east, the store (blue roof) stands up a lane
+ * from the east road to Ropehang. The bell tower stands west, at the forest's edge.
  */
 import type { AreaSource } from '../../../../src/contracts/area';
 import { defineArea } from '../../../_lib';
@@ -17,29 +17,29 @@ import { TERRACE_LEGEND } from './legend';
 const GROUND = [
   'UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU',
   'U......................................U',
-  'U..U...........................LLLLLLL.U',
-  'U.....NNNNNNNNNNNNNNNNNNNNNNNN.LLLLLLL.U',
-  'U.....NNNNNNNNNNNNNNNNNNNNNNNN.LLLLLLL.U',
-  'U.NN..NN}_____________NNNNN}NN.LLLLLLL.U',
-  'U.NN..NN_NNNN_________NNDNN_NN.LLLDLLL.U',
-  'U.....NN_NNNN_______________NN...._....U',
-  'U.....NN_NDNN_[U[U[[[[U[U[__NN...._....U',
-  'U.....NN______U[[[[[[[[[[U__NN...._....U',
-  'U.....NN______[[[[[88[[[[[__NN...._.U..U',
-  'U.....NN______[[[[[88[[[[[__NN...._....U',
-  'U.U...NN______U[[[[[[[[[[U__NN...._....U',
-  'U.....NNkk_kk_[U[[[[[[[[U[__NN...._....U',
+  'U..U...................................U',
+  'U.....NNNNNNNNNNNNNNNNNNNNNNNN.EEEEE...U',
+  'U.....NNNNNNNNNNNNNNNNNNNNNNNN.EEEEE...U',
+  'U.NN..NN}_____________NNNNN}NN.EE!EE...U',
+  'U.NN..NN_NNNN_________NNDNN_NN..._.....U',
+  'U.....NN_NNNN_______________NN..._.....U',
+  'U.....NN_NDNN_[U[U[[[[U[U[__NN..._.....U',
+  'U.....NN______U[[[[[[[[[[U__NN..._.....U',
+  'U.....NN______[[[[[88[[[[[__NN..._..U..U',
+  'U.....NN______[[[[[88[[[[[__NN..._.....U',
+  'U.U...NN______U[[[[[[[[[[U__NN..._.....U',
+  'U.....NNkk_kk_[U[[[[[[[[U[__NN..._.....U',
   'U.....NN____________________NN__________',
   'U.....NN}__________________}NN__________',
   'U...U.NNNNNNNNNNNN____NNNNNNNN__________',
   'U.....NNNNNNNNNNNN____NNNNNNNN__________',
   'U.............................__.......U',
   'U.........______________________.......U',
-  'U.RRRRRRR.______________________.......U',
-  'U.RRRRRRR.........____.......EEEEE.....U',
-  'U.RRR!RRR...}...}.____.}...}.EEEEE.....U',
-  'U.................____.......EE!EE.....U',
-  'U............U....____.................U',
+  'U.RRRRRRR.______________________LLLLLLLU',
+  'U.RRRRRRR.........____..........LLLLLLLU',
+  'U.RRR!RRR...}...}.____.}...}....LLLLLLLU',
+  'U.................____..........LLLLLLLU',
+  'U............U....____..........LLLDLLLU',
   'U.................____...............U.U',
   'U........U........uuuu.................U',
   'U..U..............____...U........U....U',
@@ -47,11 +47,7 @@ const GROUND = [
   'UUUUUUUUUUUUUUUUUU____UUUUUUUUUUUUUUUUUU',
 ];
 
-const services = serviceDoors(
-  { id: 'mistcloister', name: 'Mistcloister' },
-  { x: 5, y: 22 },
-  { x: 31, y: 23 },
-);
+const services = serviceDoors({ id: 'mistcloister', name: 'Mistcloister' }, { x: 5, y: 22 }, { x: 33, y: 5 });
 
 const TOWN: AreaSource = {
   id: 'mistcloister',
@@ -63,7 +59,7 @@ const TOWN: AreaSource = {
   ground: GROUND,
   overhead: roofsOver(GROUND),
   warps: [
-    { id: 'hall-door', x: 34, y: 6, to: { areaId: 'mistcloister-hall', warpId: 'entrance' }, exit: 'down' },
+    { id: 'hall-door', x: 35, y: 24, to: { areaId: 'mistcloister-hall', warpId: 'entrance' }, exit: 'down' },
     {
       id: 'cellar-door',
       x: 10,
@@ -95,7 +91,7 @@ const TOWN: AreaSource = {
     { kind: 'npc', id: 'cloister-monk', x: 10, y: 13, facing: 'down' },
     { kind: 'item', id: 'lantern-shelf', x: 12, y: 13, itemId: 'glow-lantern', via: 'npc' },
     { kind: 'sign', id: 'town-sign', x: 17, y: 27, text: 'Mistcloister. The cloister gate is up the stair.' },
-    { kind: 'sign', id: 'hall-sign', x: 33, y: 7, text: 'Mistcloister Hall: fighting and psychic.' },
+    { kind: 'sign', id: 'hall-sign', x: 33, y: 25, text: 'Mistcloister Hall: fighting and psychic.' },
     { kind: 'sign', id: 'cellar-sign', x: 9, y: 9, text: 'Monastery cellars.' },
     { kind: 'sign', id: 'elder-grove', x: 19, y: 12, text: 'The elder grove.' },
     { kind: 'sign', id: 'bell-tower', x: 1, y: 6, text: 'The bell tower. One bell, rung at dawn.' },

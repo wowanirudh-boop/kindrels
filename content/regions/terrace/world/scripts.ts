@@ -1130,29 +1130,37 @@ export const SKIFF_QUEST = localQuest({
 });
 
 /**
- * Mirrormere, a story step: the tea brewer's brother hauls crates for the doctor's people in the
- * ice caves and has stopped writing. Offered once the player knows of the doctor's work.
+ * Mirrormere, a story step: the doctor's porters drink at the tea house every night and never
+ * say what they haul. Once the player knows of the doctor's work, the tea brewer asks them to
+ * find out from Ivar, a porter in the ice caves; he admits the crates hold the lenses that warm
+ * the caves, and Mirrormere starts watching its lake.
  */
 export const PORTER_QUEST = localQuest({
-  id: 'quiet-porter',
-  title: 'The porter who went quiet',
+  id: 'crate-secret',
+  title: 'What the crates hold',
   giver: { area: 'mirrormere-tea-house', npc: 'tea-brewer', speaker: 'Tea brewer Solveig' },
   opensWhen: KEEPERS,
   notYet: [['Butter tea. It tastes odd, and it keeps you warm.']],
   ask: [
-    ['My brother Ivar hauls crates for the doctor’s people,', 'down in the ice caves. He wrote every week.'],
-    ['Nothing for a month. If you go down there,', 'will you look for him? Tell him to write.'],
+    ['The doctor’s porters drink here every night.', 'They never say what they carry to the caves.'],
+    [
+      'One of them, Ivar, looks worse every week.',
+      'Find him in the ice caves. Ask him what’s in the crates.',
+    ],
   ],
-  reminder: [['Ivar works in the ice caves, off the glacier lake.', 'Tall, grumpy, always cold.']],
-  findLabel: 'Find Solveig’s brother Ivar in the ice caves.',
+  reminder: [['Ivar hauls crates in the ice caves, off the glacier lake.', 'Tall, grumpy, always cold.']],
+  findLabel: 'Ask the porter Ivar in the ice caves what the crates hold.',
   find: {
     area: 'ice-caves',
     target: 'cave-porter',
     script: (f) => [
       ...sayAll('Porter Ivar', [
-        ['Solveig sent you? I stopped writing.', 'I didn’t know what to say.'],
-        ['The doctor is kind. But the caves are melting,', 'and I carry the glass that does it.'],
-        ['Tell her I’ll come home when the rig stops.', 'Or sooner. Tell her sooner.'],
+        ['Solveig sent you? She notices everything.'],
+        [
+          'Glass. Lenses, packed in straw. The doctor’s rig',
+          'points them at the deep ice, and the ice weeps.',
+        ],
+        ['I carry the glass that melts the caves.', 'Tell her. Somebody should know.'],
       ]),
       { cmd: 'setFlag', flag: f.found },
     ],
@@ -1160,19 +1168,19 @@ export const PORTER_QUEST = localQuest({
       ifCmd(
         STORY_DONE,
         sayAll('Porter Ivar', [
-          ['The rig is off. I’m going home to Mirrormere.', 'Solveig will make me drink smoke tea.'],
+          ['The rig is off. No more glass to carry.', 'I’ll take tea at Solveig’s tonight.'],
         ]),
         sayAll('Porter Ivar', [['Crates, crates, crates. Mind the cables.']]),
       ),
     ],
   },
-  returnLabel: 'Tell Solveig in the Mirrormere tea house.',
+  returnLabel: 'Tell Solveig in the Mirrormere tea house what Ivar said.',
   thanks: [
-    ['He’s well? And ashamed? Good. He’ll come home.'],
-    ['Take this. Our mother’s remedy, in a bottle.'],
+    ['Lenses that melt ice. Above our lake.', 'I’ll tell the glacier guides. We’ll watch the water.'],
+    ['Take this. A remedy for the cold, and for the rest.'],
   ],
   reward: { item: 'remedy-tonic' },
-  after: [['Butter tea. It tastes odd, and it keeps you warm.']],
+  after: [['The guides measure the lake every morning now.', 'Butter tea for anyone who brings a reading.']],
 });
 
 const TOWN_QUESTS = [
