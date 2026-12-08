@@ -252,6 +252,8 @@ interface CatalogState {
   scrollTop?: number;
   /** Set when returning from the detail page: the list takes the focus again. */
   focusList?: boolean;
+  /** The player's region (the scope button's regional view), or null. */
+  home?: RegionId | null;
 }
 
 function resolveSource(ctx: ScreenCtx, deps: CatalogDeps): CatalogSource {
@@ -271,6 +273,19 @@ export interface CatalogDeps {
   source?: (ctx: ScreenCtx) => CatalogSource;
   /** The status filter the list opens with (UX-W1: the in-world menu opens on seen or caught). */
   status?: StatusFilter;
+  /**
+   * The region the player is in (track CATALOG): the list opens on that region's catalog, and a
+   * scope button switches between it and the national catalog. Left out (the hub), the list opens
+   * on the national catalog.
+   */
+  region?: (ctx: ScreenCtx) => RegionId | null | undefined;
+}
+
+/** The region the list opens on: the player's region when the Catalog lists it. */
+function homeRegion(ctx: ScreenCtx, deps: CatalogDeps, src: CatalogSource): RegionId | null {
+  const p = (ctx.params ?? {}) as CatalogParams;
+  const r = deps.region?.(ctx) ?? (p.query?.catalogRegion as RegionId | undefined) ?? null;
+  return r && src.regions.includes(r) ? r : null;
 }
 
 export function catalogScreen(deps: CatalogDeps = {}): ScreenFactory {
@@ -279,7 +294,12 @@ export function catalogScreen(deps: CatalogDeps = {}): ScreenFactory {
     const s = ctx.state as CatalogState;
     s.source ??= resolveSource(ctx, deps);
     s.all ??= formsInOrder(s.source.db);
-    s.filter ??= { ...NO_FILTER, ...(deps.status ? { status: deps.status } : {}) };
+    s.home ??= homeRegion(ctx, deps, s.source);
+    s.filter ??= {
+      ...NO_FILTER,
+      ...(deps.status ? { status: deps.status } : {}),
+      ...(s.home ? { region: s.home } : {}),
+    };
     const src = s.source;
     const list = filterForms(src, s.filter, s.all);
     if (s.detail) {
@@ -309,13 +329,23 @@ function listView(ctx: ScreenCtx, src: CatalogSource, list: FormDef[]): ScreenVi
     b.classList.add('kr-cat-filter');
     return b;
   };
-  const regionLabel = f.region === 'all' ? tr('cat.all') : regionName(f.region);
+  const regionLabel = f.region === 'all' ? tr('cat.national') : regionName(f.region);
+  const home = s.home;
+  // The scope button (track CATALOG): the player's regional catalog or the national one.
+  const scope = home
+    ? filterButton(
+        'scope',
+        f.region === 'all' ? tr('cat.scope.region', { region: regionName(home) }) : tr('cat.scope.national'),
+        () => setFilter({ region: f.region === 'all' ? home : 'all' }),
+      )
+    : null;
   const typeLabel = f.type === 'all' ? tr('cat.all') : t(`type.${f.type}`);
   const stageLabel = f.stage === 'all' ? tr('cat.all') : tr('cat.stageN', { n: f.stage });
   const statusLabel = tr(`cat.status.${f.status}`);
   const filters = h(
     'div',
     { class: 'kr-cat-filters' },
+    scope,
     filterButton('region', tr('cat.filter.region', { value: regionLabel }), () => {
       const opts: PickOption<RegionId | 'all'>[] = [
         {
@@ -458,6 +488,7 @@ function listView(ctx: ScreenCtx, src: CatalogSource, list: FormDef[]): ScreenVi
   });
   el.classList.add('kr-cat');
   el.dataset.view = 'list';
+  el.dataset.scope = f.region === 'all' ? 'national' : f.region;
   const win = ctx.kit.root.ownerDocument.defaultView;
   let raf = 0;
   if (vl && win)
