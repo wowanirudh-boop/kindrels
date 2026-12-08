@@ -126,7 +126,10 @@ both sides kept).
   set piece is winnable, co-op prepare), one interpreter test; e2e
   `tests/e2e/endgame/quarter.spec.ts` (3 tests × desktop, phone-portrait, phone-landscape: hub
   area, a Colossus Court boss battle, a trial) and `tests/e2e/endgame/journey.spec.ts` (start an
-  expedition → arrive at the site → an approach encounter there → flee the next → ferry back).
+  expedition → arrive at the site → an approach encounter there → flee the next → ferry back);
+  v2 adds a Crown Circuit e2e (steward → enter → first round) on all three viewports and
+  `tests/sim/story-runtime/endgame-tournament.test.ts` (4), plus co-op owner and cover-rule sims
+  in `endgame-facilities.test.ts`.
 - Journey sim: `tests/sim/story-runtime/expedition-journey.test.ts` (steps, approach then
   legendary, ordinary steps after the end). `tests/e2e/endgame/hub.spec.ts` now follows Start's
   journey (reopens the board from the menu to leave).
@@ -140,6 +143,10 @@ both sides kept).
   306 passed, 0 failed, 153 skipped (project-specific skips already in those specs).
 - After the gap-legends merge and the journey: e2e `tests/e2e/{endgame,world,story,slice}` on
   all three viewports: 103 passed, 0 failed, 86 skipped.
+- v2 (tournament, co-op owners, cover rule; `origin/main` merged, already up to date):
+  `npm run check` passes (268 files, 4197 tests, 1 expected fail, 14 skipped); e2e
+  `tests/e2e/{endgame,world,story,slice,battle}` on all three viewports: 166 passed, 0 failed,
+  86 skipped.
 - Shared helper change: `fightToEnd` (tests/e2e/helpers.ts) now answers the switch offer with
   "Keep going" and rests when no move is usable; before, both waited until the test timed out.
 
