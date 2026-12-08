@@ -1,16 +1,17 @@
 /**
- * Tidewater leaders against the "bigger numbers" player (track LEADERS-tidewater): a CI-sized pin
- * of the masher's win rate (`./skillgap.ts`) against the leaders whose plans meet the brief's
- * target (masher at most 25% at band level). The full measurement, with the expert and the
- * tier-4 smart player, is in planning/leaders-tidewater/STATUS.md; the smart player is too slow
- * for CI at a useful sample size. Deterministic: the harness is seeded.
+ * Tidewater leaders against a prepared player (track LEADERS-tidewater). Integrator ruling
+ * 2026-12-09: the hall masher target is structural (a random party of eight beats masters of
+ * four to six at equal level whatever the plan) and is reported, not chased with numbers; the
+ * binding target is the tier-4 player with a counter-picked team, at least 70%. This CI pin plays
+ * that target with this track's harness (`./skillgap.ts`) on a small deterministic sample; the
+ * full measurement, masher figures included, is in planning/leaders-tidewater/STATUS.md.
  */
 import { describe, expect, it } from 'vitest';
 import { TIDEWATER_TRAINER_DEFS } from '../../../../content/regions/tidewater/trainers';
 import type { TrainerDef } from '../../../../src/contracts/trainer';
 import { skillGap } from './skillgap';
 
-const RUNS = 30;
+const RUNS = 10;
 const SEED = 20261209;
 const def = (id: string): TrainerDef => {
   const d = TIDEWATER_TRAINER_DEFS.find((t) => t.id === id);
@@ -18,14 +19,25 @@ const def = (id: string): TrainerDef => {
   return d;
 };
 
-/** Leaders whose plan holds the masher to the brief's 25% (full runs: STATUS.md). */
-const MEETS = ['tidewater-master-vane', 'tidewater-master-kerrow', 'tidewater-teague'] as const;
+/** The leaders of halls 2–6 and the Order lieutenant (hall 1 is measured off the eased first leg). */
+const LEADERS = [
+  'tidewater-master-vane',
+  'tidewater-master-pask',
+  'tidewater-master-quayle',
+  'tidewater-master-kerrow',
+  'tidewater-master-wickett',
+  'tidewater-teague',
+] as const;
 
-describe('Tidewater leaders against the masher (k 0, Normal, band level)', () => {
-  it.each(MEETS)('%s holds the masher to at most 25%%', (id) => {
-    const r = skillGap(def(id), 'masher', { k: 0, runs: RUNS, seed: SEED });
-    expect(r.errors).toEqual([]);
-    expect(r.games).toBe(RUNS);
-    expect(r.rate).toBeLessThanOrEqual(0.25);
-  });
+describe('Tidewater leaders against a prepared tier-4 player (k 0, Normal, band level)', () => {
+  it.each(LEADERS)(
+    '%s is beaten at least 70%% of the time with a counter-picked team',
+    (id) => {
+      const r = skillGap(def(id), 'smart', { k: 0, runs: RUNS, seed: SEED, team: 'counter' });
+      expect(r.errors).toEqual([]);
+      expect(r.games).toBe(RUNS);
+      expect(r.rate).toBeGreaterThanOrEqual(0.7);
+    },
+    120_000,
+  );
 });
