@@ -100,6 +100,11 @@ export const AREA = defineArea({
     },
     { kind: 'npc', id: 'pillar-scholar', x: 11, y: 23, facing: 'left' },
     { kind: 'npc', id: 'goat-herder', x: 26, y: 10, facing: 'down' },
+    // More townsfolk (track ENTRY-starwell).
+    { kind: 'npc', id: 'grassreach-porter', x: 26, y: 8, facing: 'down' },
+    { kind: 'npc', id: 'steppe-rider', x: 5, y: 10, facing: 'down' },
+    { kind: 'npc', id: 'lantern-maker', x: 14, y: 11, facing: 'down' },
+    { kind: 'npc', id: 'tea-seller', x: 25, y: 20, facing: 'down' },
   ],
   spawn: { x: 2, y: 14, facing: 'right' },
 });

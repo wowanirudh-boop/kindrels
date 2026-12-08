@@ -99,6 +99,11 @@ export const AREA = defineArea({
     },
     { kind: 'npc', id: 'boulder-digger', x: 10, y: 24, facing: 'up' },
     { kind: 'npc', id: 'climber-kid', x: 16, y: 16, facing: 'left' },
+    // More townsfolk (track ENTRY-starwell).
+    { kind: 'npc', id: 'hall-porter', x: 25, y: 8, facing: 'down' },
+    { kind: 'npc', id: 'rock-carver', x: 5, y: 9, facing: 'down' },
+    { kind: 'npc', id: 'canyon-cook', x: 26, y: 18, facing: 'down' },
+    { kind: 'npc', id: 'weary-traveller', x: 34, y: 9, facing: 'left' },
   ],
   spawn: { x: 2, y: 13, facing: 'right' },
 });

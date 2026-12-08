@@ -90,6 +90,8 @@ export const AREA = defineArea({
       text: 'Salt Lake Shore. The brine is cold and very salty.',
     },
     { kind: 'sign', id: 'stair-sign', x: 34, y: 13, text: 'A tomb stair, out of the salt wind.' },
+    // Travellers with tips (track ENTRY-starwell).
+    { kind: 'npc', id: 'salt-pilgrim', x: 24, y: 9, facing: 'down' },
   ],
   habitats: [
     { habitatId: 'salt-lake-crust', rect: [4, 6, 12, 8] },

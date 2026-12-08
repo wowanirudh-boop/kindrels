@@ -90,6 +90,8 @@ export const AREA = defineArea({
       y: 12,
       text: 'The mountain-fed river. Paddle across; the fog coast is beyond.',
     },
+    // Travellers with tips (track ENTRY-starwell).
+    { kind: 'npc', id: 'forest-walker', x: 19, y: 18, facing: 'down' },
   ],
   habitats: [
     { habitatId: 'gallery-forest-west', rect: [4, 3, 14, 9] },
