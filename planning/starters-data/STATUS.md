@@ -231,4 +231,4 @@ All others are 5.6% or less.
 - **Hub lines.** The campus travel desk names a suiting global starter per region (`content/hub/world/scripts.ts`, `suits`). That text is STARTERS-CORE's, and it no longer fits once the starter is given in the region.
 - **Type-based rules only.** As in WD-COUNTERS, these checks look at types, not at stats or status moves.
 
-`npm run check` passes (see the DONE commit).
+`npm run check` passes on this branch: typecheck, lint, layers, purity and name scan clean; 245 test files, 3976 tests passed, 1 expected fail, 14 skipped (none of them in this track's files).
