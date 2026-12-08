@@ -17,7 +17,7 @@
  * regional factions forces evolution, so stages follow the story position).
  */
 import { type AreaId, factionId } from '../../../../src/contracts/ids';
-import { m, type PlacedTrainer, placed, trainer } from './define';
+import { m, mk, type PlacedTrainer, placed, trainer } from './define';
 
 /** The story beats faction battles sit at: an area and a story position. */
 export const FJORD_FACTION_BEATS = {
@@ -151,14 +151,23 @@ export const FJORD_FACTION_TRAINERS: readonly (PlacedTrainer & { beat: FjordFact
     role: 'factionLeader',
     relLevel: [620, 640],
     classId: 'tactician',
-    aiProfile: 'adaptive',
+    aiProfile: 'counterSpecialist',
+    archetype: 'pivoting',
     members: [
-      m('leamling'),
-      m('lindhelm'),
-      m('kvalfin'),
-      m('firnfinch', 'firnlammer'),
-      m('lithgaze'),
-      m('lampip'),
+      mk('lindhelm', {
+        moves: ['forge-hammer', 'ancestral-blast', 'plate-up', 'crushing-hug'],
+        item: 'bark-vest',
+      }),
+      mk('leamling', {
+        form: 'leamstorm',
+        moves: ['coil-lash', 'ancestral-blast', 'numbing-pulse', 'jolt-dash'],
+      }),
+      mk('kvalfin', { moves: ['breaker-slam', 'crag-crash', 'regal-poise', 'hold-fast'] }),
+      mk('lithgaze', { form: 'lithmurk', moves: ['venom-dose', 'blight-pulse', 'goad', 'crag-crash'] }),
+      mk('lampip', {
+        moves: ['dawn-ray', 'radiant-mend', 'breaker-slam', 'hold-fast'],
+        item: 'calm-pendant',
+      }),
     ],
     intro: ['I held the title at Northsound once. I gave it back.', 'Show me why you still want it.'],
     defeat: ['You fight like they chose you.', 'Maybe they did.'],

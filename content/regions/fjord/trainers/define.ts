@@ -1,7 +1,16 @@
 /** Small builders for the Fjord Isles' trainer data (track T24). */
 import type { RelLevel } from '../../../../src/contracts/bands';
 import type { BattleFormat } from '../../../../src/contracts/battle';
-import type { AreaId, ClassId, FactionId, FamilyId, FormId, TrainerId } from '../../../../src/contracts/ids';
+import type {
+  AreaId,
+  ClassId,
+  FactionId,
+  FamilyId,
+  FormId,
+  ItemId,
+  MoveId,
+  TrainerId,
+} from '../../../../src/contracts/ids';
 import type { Provenance } from '../../../../src/contracts/provenance';
 import type { TeamMemberTemplate, TrainerDef, TrainerRole } from '../../../../src/contracts/trainer';
 
@@ -21,6 +30,21 @@ export const FJORD_TRAINERS_PROVENANCE: Provenance = {
 export const m = (familyId: string, formOverride?: string): TeamMemberTemplate => ({
   familyId: familyId as FamilyId,
   ...(formOverride ? { formOverride: formOverride as FormId } : {}),
+});
+
+/**
+ * A team member with an authored kit (track LEADERS-fjord): its moves, in the order the plan
+ * uses them, and a held item. NPCs use authored moves from kit tier 2 and held items from kit
+ * tier 3 (`KIT_UNLOCK`); below that the level moveset applies. Every authored move is one the
+ * form learns by the member's level at the region's curve slot (the trainer tests check it).
+ */
+export const mk = (
+  familyId: string,
+  kit: { moves: string[]; item?: string; form?: string },
+): TeamMemberTemplate => ({
+  ...m(familyId, kit.form),
+  moves: kit.moves as MoveId[],
+  ...(kit.item ? { heldItem: kit.item as ItemId } : {}),
 });
 
 export interface TrainerSpec {

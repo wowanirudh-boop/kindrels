@@ -10,7 +10,7 @@
  */
 import type { TrainerId } from '../../../../src/contracts/ids';
 import type { TrainerDef } from '../../../../src/contracts/trainer';
-import { m, trainer } from './define';
+import { m, mk, trainer } from './define';
 
 /** Story position of the championship: after the sixth hall. */
 export const FJORD_CHAMPIONSHIP_STORY_POS = 900;
@@ -86,9 +86,25 @@ export const FJORD_CHAMPION: TrainerDef = trainer({
   relLevel: [930, 930],
   storyPos: FJORD_CHAMPIONSHIP_STORY_POS,
   classId: 'beastmaster',
-  aiProfile: 'adaptive',
-  archetype: 'balanced',
-  members: [m('quiddle'), m('kettoad'), m('knotnymph'), m('kolskink'), m('kizzgrub'), m('kerafrill')],
+  aiProfile: 'comboSpecialist',
+  archetype: 'status then combos',
+  members: [
+    mk('kizzgrub', {
+      moves: ['numbing-pulse', 'arc-lance', 'canopy-beam', 'steady-breath'],
+      item: 'calm-pendant',
+    }),
+    mk('kerafrill', { moves: ['venom-dose', 'blight-pulse', 'corroding-claw', 'steady-breath'] }),
+    mk('kettoad', {
+      moves: ['searing-brand', 'furnace-breath', 'bedrock-pulse', 'kindle'],
+      item: 'focus-prism',
+    }),
+    mk('knotnymph', { moves: ['drowsy-pollen', 'timber-fall', 'husk-breaker', 'swarm-signal'] }),
+    mk('kolskink', {
+      moves: ['quicksand-trap', 'fault-line', 'crystal-ray', 'steady-breath'],
+      item: 'weighted-band',
+    }),
+    mk('quiddle', { moves: ['crag-crash', 'echo-burst', 'gale-slice', 'steady-breath'] }),
+  ],
   intro: ['Every Kindrel on my team was born in these isles.', 'Show me what the isles gave you.'],
   defeat: ['The isles chose well.', 'Champion of the Fjord Isles: it suits you.'],
 });
