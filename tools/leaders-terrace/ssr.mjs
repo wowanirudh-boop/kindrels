@@ -1,4 +1,5 @@
-// node ssr.mjs <module path relative to repo> : runs default export main()
+// node tools/leaders-terrace/ssr.mjs </path/to/module.ts>[#fn] [args]: loads the module through Vite (the content registry
+// uses import.meta.glob) and calls its `main` (or `fn`) with the remaining arguments.
 import { createServer } from 'vite';
 
 const server = await createServer({

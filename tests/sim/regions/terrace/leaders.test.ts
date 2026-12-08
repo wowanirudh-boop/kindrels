@@ -31,9 +31,9 @@ import type { TrainerDef } from '../../../../src/contracts/trainer';
 import { lintScriptTone } from '../../../../src/engine/story/tone';
 import { buildNpcTeam } from '../../../../src/engine/trainers';
 import { regionPacks } from '../../../../src/game/campaign/regions';
-import { leaders, terraceSkillGap } from '../../../../tools/leaders-terrace/skillgap';
 import { rateOf, SKILL_GAP_TARGETS } from '../../balance/skillGap';
 import { allAreas } from '../../world/allAreas';
+import { leaders, terraceSkillGap } from './skillGapTerrace';
 
 const MASTERS = TERRACE_HALL_TRAINERS.map((h) => h.master);
 const NESS = TERRACE_FACTION_TRAINERS.find((t) => t.role === 'factionLeader') as TrainerDef;

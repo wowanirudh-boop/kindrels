@@ -5,18 +5,21 @@
  * (`TERRACE_HALL_WEATHER`), as the game fights them. For a trainer outside a weather hall the
  * battles are the same as LEADERS-CORE's.
  *
- * Run: node tools/leaders-terrace/ssr.mjs /tools/leaders-terrace/skillgap.ts [runs] [k] [only] [noplan]
+ * Run: node tools/leaders-terrace/ssr.mjs /tests/sim/regions/terrace/skillGapTerrace.ts [runs] [k] [only] [noplan]
  */
-import { CONTENT } from '../../content/index';
-import { TERRACE_HALL_WEATHER } from '../../content/regions/terrace/world/hall-trials';
-import { bandFor } from '../../src/contracts/bands';
-import type { BattleAgent, SideId } from '../../src/contracts/battle';
-import type { FamilyDef } from '../../src/contracts/form';
-import type { RegionId } from '../../src/contracts/ids';
-import type { AiTier, TrainerDef } from '../../src/contracts/trainer';
-import { combine32, createRng, deriveSeed, fnv1a32 } from '../../src/engine/rng';
-import { buildNpcTeam } from '../../src/engine/trainers';
-import { hallOfTrainer, regionPacks } from '../../src/game/campaign/regions';
+import { CONTENT } from '../../../../content/index';
+import { TERRACE_HALL_WEATHER } from '../../../../content/regions/terrace/world/hall-trials';
+import { bandFor } from '../../../../src/contracts/bands';
+import type { BattleAgent, SideId } from '../../../../src/contracts/battle';
+import type { FamilyDef } from '../../../../src/contracts/form';
+import type { RegionId } from '../../../../src/contracts/ids';
+import type { AiTier, TrainerDef } from '../../../../src/contracts/trainer';
+import { combine32, createRng, deriveSeed, fnv1a32 } from '../../../../src/engine/rng';
+import { buildNpcTeam } from '../../../../src/engine/trainers';
+import { hallOfTrainer, regionPacks } from '../../../../src/game/campaign/regions';
+import { REGION_BY_K, regionFamilies } from '../../../../tools/balance/difficulty';
+import { outcome, play, Tally } from '../../../../tools/balance/sims';
+import { agent, balanceSetup, battleRoster, npcTeam } from '../../../../tools/balance/teams';
 import {
   masherAgent,
   overLevelled,
@@ -24,10 +27,7 @@ import {
   type SkillGapPlayer,
   type SkillGapResult,
   type SkillGapRow,
-} from '../../tests/sim/balance/skillGap';
-import { REGION_BY_K, regionFamilies } from '../balance/difficulty';
-import { outcome, play, Tally } from '../balance/sims';
-import { agent, balanceSetup, battleRoster, npcTeam } from '../balance/teams';
+} from '../../balance/skillGap';
 
 /** The Terrace leaders: the six hall masters in hall order, Halvard Ness and the champion. */
 export function leaders(): TrainerDef[] {
