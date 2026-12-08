@@ -57,6 +57,15 @@ const DIRS: readonly Dir[] = ['up', 'down', 'left', 'right'];
 
 const CAPTURE = { capture: true } as const;
 
+/** One touch-stick gesture: finger down to finger up. */
+export interface TouchGesture {
+  id: number;
+  since: number;
+  endedAt: number | null;
+  /** The strongest deflection seen (after the dead zone), in the unit circle. */
+  peak: Vec2;
+}
+
 export class WindowInput implements InputService {
   private table: BindingTable;
   private bound: Record<InputAction, string[]>;
@@ -70,6 +79,8 @@ export class WindowInput implements InputService {
   private readonly padSeen = new Map<string, boolean>();
   private padStick: Vec2 = { x: 0, y: 0 };
   private touchStick: Vec2 = { x: 0, y: 0 };
+  /** The touch stick's current or last gesture (see `touchGesture`). */
+  private gesture: TouchGesture | null = null;
   private readonly touchDirs = new Set<Dir>();
   /** Set by `releaseAll`: the next poll adopts the pads' physical state without presses. */
   private padResync = false;
@@ -192,6 +203,7 @@ export class WindowInput implements InputService {
     this.padStick = { x: 0, y: 0 };
     this.touchStick = { x: 0, y: 0 };
     this.touchDirs.clear();
+    this.trackGesture(null);
   }
 
   /** Reads the gamepads; call once per frame (`getInput()` does this for you). */
@@ -260,6 +272,7 @@ export class WindowInput implements InputService {
   /** The touch stick's direction (from `FloatingStick.vector()`), or null when released. */
   setTouchStick(v: Vec2 | null): void {
     this.touchStick = v ? { x: v.x, y: v.y } : { x: 0, y: 0 };
+    this.trackGesture(v);
     if (v) this.setDevice('touch');
     const batch: InputAction[] = [];
     for (const d of DIRS) {
@@ -275,6 +288,29 @@ export class WindowInput implements InputService {
       }
     }
     this.deliver(batch);
+  }
+
+  /**
+   * The touch stick's current gesture, or the last one once released (FIX3b): when it began and
+   * ended (`performance.now()` ms) and its strongest deflection. The world uses it to turn a short
+   * drag into exactly one tile.
+   */
+  touchGesture(): Readonly<TouchGesture> | null {
+    return this.gesture;
+  }
+
+  private trackGesture(v: Vec2 | null): void {
+    const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    const g = this.gesture;
+    if (!v) {
+      if (g && g.endedAt === null) g.endedAt = now;
+      return;
+    }
+    if (!g || g.endedAt !== null) {
+      this.gesture = { id: (g?.id ?? 0) + 1, since: now, endedAt: null, peak: { x: v.x, y: v.y } };
+      return;
+    }
+    if (Math.hypot(v.x, v.y) > Math.hypot(g.peak.x, g.peak.y)) g.peak = { x: v.x, y: v.y };
   }
 
   /** Removes every window and document listener. Tests and hot reload only. */

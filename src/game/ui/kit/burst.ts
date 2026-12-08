@@ -13,7 +13,19 @@ export const BURST_ARM_MS = 1000;
 /** The pause that ends a burst (ms): Confirm works again once no press came for this long. */
 export const BURST_GAP_MS = 350;
 
-const clock = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+const realNow = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+let source: () => number = realNow;
+/** Every guard reads this clock, so browser tests can drive it (`setBurstClock`). */
+const clock = () => source();
+
+/**
+ * Test builds only (`window.__kindrels.burstClock`): replaces the guards' clock, or restores the
+ * real one with null. A browser test's presses arrive at the mercy of the runner's speed; with a
+ * clock it advances itself, "a press every 90 ms" stays exactly that on a slow machine.
+ */
+export function setBurstClock(fn: (() => number) | null): void {
+  source = fn ?? realNow;
+}
 
 export class ConfirmBurst {
   private until = Number.NEGATIVE_INFINITY;
