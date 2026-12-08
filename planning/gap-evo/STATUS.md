@@ -84,6 +84,8 @@ from a discovery.").
 
 ### Tests
 
+Results on this branch after merging `origin/main`: `npm run check` passes (262 test files, 4154 tests). Full e2e before the merge: 419 passed, 0 failed (223 skipped by per-project skips); after the merge, the new spec, `fix3a` (the merged change) and `growth` re-run on all three projects: 15 passed.
+
 - `tests/sim/evolution/reachability.test.ts`: walks every edge; the world's own places and the
   engine's `conditionMet` prove each habitat and weather condition somewhere the family lives;
   catalysts are dug everywhere and found in the family's region; the versatile families.
