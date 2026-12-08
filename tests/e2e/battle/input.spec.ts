@@ -40,22 +40,62 @@ test('the keyboard focus is on Fight at the first turn and at every turn after',
 test('Confirm during the battle text opens no Log and picks no command', async ({ page }) => {
   // Normal speed, so the opening lines take long enough to press Confirm through them.
   await openGame(page, battle({ speed: '1' }));
-  let pressedIdle = 0;
-  for (let i = 0; i < 400 && (await mode(page)) !== 'root'; i++) {
-    if ((await mode(page)) === 'idle') {
-      await page.keyboard.press('Enter');
-      pressedIdle++;
-    }
-    await page.waitForTimeout(40);
-  }
-  // The next press in the same burst lands on the fresh commands: held back.
-  await page.keyboard.press('Enter');
-  expect(pressedIdle).toBeGreaterThan(0);
+  await page.locator('.kb-commands').waitFor({ state: 'attached', timeout: 30_000 });
+  // The burst is pressed from inside the page, so a loaded runner cannot stretch it (FIX2b; the
+  // test was flaky on CI when round trips put the last press past the guard): Enter every 40 ms
+  // while the text plays, and once more in the same task as the commands appear, which is where
+  // a player's burst lands first. The key events go through the game's own window listeners.
+  const burst = await page.evaluate(
+    () =>
+      new Promise<{
+        idle: number;
+        mode: string;
+        guarded: boolean;
+        at: number;
+        window: { from: number; until: number };
+      }>((resolve) => {
+        const api = window.__battle;
+        const root = document.querySelector<HTMLElement>('.kb-commands');
+        if (!api || !root) throw new Error('no battle');
+        const key = (type: string) =>
+          window.dispatchEvent(new KeyboardEvent(type, { code: 'Enter', key: 'Enter', bubbles: true }));
+        const press = () => {
+          key('keydown');
+          key('keyup');
+        };
+        let idle = 0;
+        const timer = window.setInterval(() => {
+          if (api.mode() === 'idle') {
+            press();
+            idle++;
+          }
+        }, 40);
+        const seen = new MutationObserver(() => {
+          if (root.dataset.mode !== 'root') return;
+          seen.disconnect();
+          window.clearInterval(timer);
+          const at = performance.now();
+          const guarded = api.guarded();
+          press();
+          resolve({ idle, mode: api.mode(), guarded, at, window: api.guardWindow() });
+        });
+        seen.observe(root, { attributes: true, attributeFilter: ['data-mode'] });
+      }),
+  );
+  expect(burst.idle).toBeGreaterThan(0);
+  // The press in the same burst landed on the fresh commands while they were guarded: held back.
+  expect(burst.guarded).toBe(true);
+  expect(burst.mode).toBe('root');
   expect(await mode(page)).toBe('root');
   expect(await logOpen(page)).toBe(0);
   expect(await focusedOpt(page)).toBe('fight');
-  // A moment later, Confirm picks the focused command.
-  await page.waitForTimeout(GUARD_MS + 100);
+  // The guard, on its own clock: armed by this burst as the commands came up (at or before they
+  // rendered), and held for GUARD_MS.
+  expect(burst.window.until - burst.window.from).toBeCloseTo(GUARD_MS, 6);
+  expect(burst.window.from).toBeLessThanOrEqual(burst.at);
+  expect(burst.window.until).toBeGreaterThan(burst.at);
+  // Once it is over, Confirm picks the focused command.
+  await page.waitForFunction(() => window.__battle?.guarded() === false);
   await page.keyboard.press('Enter');
   await waitMode(page, ['list']);
   expect(pageErrors(page)).toEqual([]);
