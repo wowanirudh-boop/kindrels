@@ -17,6 +17,7 @@ import type { RelLevel } from '../../../../src/contracts/bands';
 import type { FormId, HabitatId, RegionId } from '../../../../src/contracts/ids';
 import type { Provenance } from '../../../../src/contracts/provenance';
 import type { HabitatDef, HabitatSlot, RegionCatalog } from '../../../../src/contracts/world';
+import { regionCatalog } from '../../../catalog/regions';
 
 /** Level placement per habitat (per mille of the band). */
 export const TIDEWATER_LEVELS = {
@@ -272,12 +273,7 @@ export const TIDEWATER_WILD_FORMS: readonly FormId[] = [
 ];
 
 /**
- * The spawned forms as a catalog, for the world validators that need one (tests/sim/world). The
- * whole region catalog is creature-design's (`content/catalog/plan.json`); every form here is in
- * it, which tests/sim/regions/tidewater checks.
+ * The region's catalog: the registered regional catalog (`CONTENT.catalogs`, built in
+ * `content/catalog/regions.ts`; track CATALOG), which holds every spawned form.
  */
-export const TIDEWATER_STAND_IN_CATALOG: RegionCatalog = {
-  regionId: region,
-  exclusive: [],
-  shared: [...TIDEWATER_WILD_FORMS],
-};
+export const TIDEWATER_STAND_IN_CATALOG: RegionCatalog = regionCatalog(region);

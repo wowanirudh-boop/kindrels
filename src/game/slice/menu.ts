@@ -275,6 +275,8 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
                 ? catalogScreen({
                     source: () => catalogSource(g.db, [...g.party(), ...g.stored()]),
                     status: 'known',
+                    // Track CATALOG: inside a region the Catalog opens on that region's catalog.
+                    region: () => world.activeRegion,
                   })
                 : mapScreen({
                     world: () => liveMapWorld(),

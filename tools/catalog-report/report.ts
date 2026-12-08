@@ -5,6 +5,7 @@
  */
 import { BAND_TABLE } from '../../src/contracts/bands';
 import type { FormDef } from '../../src/contracts/form';
+import type { FormId } from '../../src/contracts/ids';
 import { countInBand, LEARN_LEVELS, MIN_LEARN_SLOTS_PER_BAND } from '../../src/engine/progression/bands';
 import { baseTotal } from '../../src/engine/progression/stats';
 import {
@@ -26,6 +27,8 @@ export interface CatalogReportInput {
   title?: string;
   /** Notes printed under the title, e.g. how the sources were assembled. */
   notes?: readonly string[];
+  /** Forms outside the catalog by design (pilot extras): not counted in the totals. */
+  outside?: ReadonlySet<FormId>;
   /** The most issues listed one per line (default 200); the count is always complete. */
   maxIssues?: number;
 }
@@ -46,7 +49,12 @@ export function buildCatalogReport(input: CatalogReportInput): string {
   for (const note of input.notes ?? []) out.push(`- ${note}`);
   if (input.notes?.length) out.push('');
 
-  const issues: CatalogIssue[] = validateCatalog(db, { rules, sources: input.sources ?? [] });
+  const outside = input.outside ?? new Set<FormId>();
+  const issues: CatalogIssue[] = validateCatalog(db, {
+    rules,
+    sources: input.sources ?? [],
+    ...(input.outside ? { outside: input.outside } : {}),
+  });
   const membership = catalogMembership(db);
   let exclusive = 0;
   let shared = 0;
@@ -62,7 +70,8 @@ export function buildCatalogReport(input: CatalogReportInput): string {
 
   out.push('## Totals', '', ...header(['Count', 'Actual', 'Target', 'Status']));
   for (const [what, actual, target] of [
-    ['Distinct forms', db.forms.size, rules.totalForms],
+    ['Distinct forms', db.forms.size - outside.size, rules.totalForms],
+    ['Outside the catalog', outside.size, '—'],
     ['Families', db.families.size, '—'],
     ['Exclusive forms', exclusive, rules.totalExclusive],
     ['Shared forms', shared, rules.totalShared],
