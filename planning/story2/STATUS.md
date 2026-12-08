@@ -104,10 +104,23 @@ The e2e spec writes both on every run (`tests/e2e/story/rival-battle.spec.ts`).
 
 ## Checks
 
-- `npm run check`: passed on the first commit: 244 files, 3,883 tests, 1 expected failure, 14 skipped. Re-run before DONE: see the DONE commit.
-- `npm run build:e2e`, then on desktop:
-  - `tests/e2e/story`: 5 of 5 passed, including the first rival battle starting and ending in the Terrace, and chapter 1's pans;
-  - world, slice and campaign specs: re-run before DONE.
+- `npm run check`: passed on the final code: 245 files, 3,908 tests, 1 expected failure, 14 skipped.
+- `npm run build:e2e`, then the whole Playwright suite on desktop: 152 passed, 28 skipped, 1 failed.
+  - The failure is `world.spec.ts`, "runs a loop at 60 fps", which measured 52–57 fps against a minimum of 58.
+  - It fails on `main` (b4b5da7) in this container too. Three alternating runs each: `main` 54.9 / 56.3 / 56.5 fps, this branch 54.2 / 55.2 / 57.3 fps.
+  - The container renders without a GPU, and the spec asserts the frame rate only off CI.
+- The story specs:
+  - `tests/e2e/story/rival-battle.spec.ts`: the first rival battle in the Terrace starts and ends; hub chapter 1 pans to the professor and back.
+  - `tests/e2e/story/region-story.spec.ts`;
+  - `tests/e2e/world/*-entry.spec.ts`;
+  - `tests/e2e/slice/*.spec.ts`;
+  - all of them pass.
+- `tests/sim/story/story2.test.ts`, 25 tests:
+  - no placeholder markers;
+  - every beat, chapter and Pip scene is played in all 120 orders × 3 seeds, and with rival battles lost;
+  - all 75 rival trainers build valid teams at k = 0–4;
+  - staging, lines and the any-order rules;
+  - the Pip cues and the arrival rival battle on the world interpreter.
 
 ## The `{player}` token (track NEWGAME)
 
