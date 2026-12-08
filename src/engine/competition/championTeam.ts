@@ -11,8 +11,10 @@
  * 0.5, because even at the band floor two more Kindrels still absorb hits, and it put members
  * 7–8 at level 1 in the first region. So the shipped balance is (b), `championSpread`. The ace
  * keeps its position. The others, by authored strength, sit `CHAMPION_EXTRA_SPREAD_PER_MILLE`
- * per rank lower, never below `CHAMPION_SPREAD_FLOOR`, the band position of a region's first
- * hall. Lever (c) is unused. Numbers: planning/gap-champ/STATUS.md.
+ * per rank lower, never below `CHAMPION_SPREAD_FLOOR`, just under the band position of a
+ * region's first hall. Lever (c) is unused. v4.1 retuned it on the combined gap tracks, where NPC
+ * combo kits (two combos per champion Kindrel) and class perks made the champion stronger:
+ * 250 → 550 per rank, floor 300 → 250. Numbers: planning/gap-champ/STATUS.md.
  *
  * The authored six keep their order, forms and held items. The added members come from the
  * champion's own region catalog (its roster families), by the champion's type identity:
@@ -36,14 +38,14 @@ import type { RosterFamily } from './rosterGen';
 /** A regional champion's team size (owner decision v0.67). */
 export const REGIONAL_CHAMPION_TEAM = 8;
 /** Extra band-position spread per team slot below a regional champion's ace (per mille; lever b). */
-export const CHAMPION_EXTRA_SPREAD_PER_MILLE = 250;
+export const CHAMPION_EXTRA_SPREAD_PER_MILLE = 550;
 /** Extra band-position offset of members 7–8, the ones added for the eight (per mille; lever a). */
 export const CHAMPION_ADDED_OFFSET = 0;
 /**
- * The spread pushes no member below this band position (a region's first hall sits near 300),
- * so a champion never fields a Kindrel weaker than the region's first hall master's ace.
+ * The spread pushes no member below this band position, just under a region's first hall (near
+ * 300), so a champion's back line is never far below the region's first hall master.
  */
-export const CHAMPION_SPREAD_FLOOR = 300;
+export const CHAMPION_SPREAD_FLOOR = 250;
 /** Members sharing a type that make it the champion's identity. */
 export const DOMINANT_TYPE_MIN = 3;
 
