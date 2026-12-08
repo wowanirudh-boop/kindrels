@@ -1,5 +1,33 @@
 # Track NO-GRIND: status
 
+## Latest: the owner's 50% floor fails the arrival-level check — held, not built
+
+Owner decision (relayed 2026-12-09, about 05:10 IST): XP floor 50% of the equal-level reward. Set `OVERLEVEL_XP_FLOOR = 0.5` and re-ran the sims. As instructed, no test was loosened. Six tests fail, so the code stays at 25% (the last state that passes `npm run check`), and the decision is recorded in GDD v0.70 as owner-decided but not built.
+
+Failing at 50%:
+- **Arrival-level check:** `brings the hall team to every hall at or over the ace, within four level steps` (Lantern Market: 11 over against a limit of 8) and `pulls the over-levelled arrivals of v0.12 back toward the band` (mean 20.7%, limit 10%).
+- **Over-levelled grinding:** `is never cheaper than at-level, and never costs more than 4× the at-level wins` fails its k0 check (at +5 the cost is 6 wins a level, the test wants more than twice v0.12's 5.6).
+- **Two-hour grind:** reaches 32–36 against the ≤ 25 bound.
+- **XP unit tests:** two pin the 25% values (rewards at the floor; 12 wins a level). These would be rewritten for the new value, not loosened; that was not done while the targets above fail.
+
+| Natural play (XP-flow model, 47 halls) | v0.12 | floor 25% (built) | floor 50% |
+|---|---|---|---|
+| Mean arrival over the master's ace | 20.1% | 9.1% | 20.7% |
+| Worst | +53% | +29% (2 levels) | +96% (Headwater: 49 vs 25) |
+| Masterful / Solid / Overpowered | 17 / 14 / 16 | 38 / 9 / 0 | 27 / 7 / 13 |
+
+At 50%, Overpowered under natural play: all of Tidewater after hall 2, all of Terrace after hall 1, Starwell halls 4–6, Fjord's last hall. Later regions (k ≥ 4) stay Masterful or Solid: there the 5% grace covers most route foes.
+
+Grinding far-weaker foes against v0.12 (the "known conflict"):
+
+| | v0.12 | floor 25% | floor 50% |
+|---|---|---|---|
+| 2 h early routes (k0), from level 8–12, reaches | 13–17 | 20–24 | 32–36 |
+| Wins per level far over the wilds (at-level 3) | grows with the gap (k0 +20: 18.8) | ≤ 12 | ≤ 6 |
+
+At 50% over-levelled grinding costs at most twice the at-level rate at any gap, and far-weaker foes pay up to three times what v0.12 paid. What would restore the arrival target at 50% is the integrator's call: e.g. the hall-grade margins, or XP-budget changes in the early regions' content. Nothing was changed.
+
+
 Branch `claude/no-grind`, from main 9e8795e. Owner decision 2026-12-09 ("1+2"), plus the owner's answers to the genre research (relayed by the integrator the same day). Recorded as **v0.70** in `design/GDD.md` (§9, §21, §28).
 
 ## Ruling needed (could not reach the integrator: cross-session messages from this session are refused)
