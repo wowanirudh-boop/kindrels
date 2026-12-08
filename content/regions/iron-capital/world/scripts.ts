@@ -268,7 +268,7 @@ export const IRON_CAPITAL_MORE_FOLK: readonly TownTrigger[] = [
     react(
       {
         lines: [
-          ['Lost? Foundry Hall is the big block to the north-east.'],
+          ['Lost? Foundry Hall is round the ring road, south-east.'],
           ['Smelter Road is north, the Old Quarter east, the Canal Ward south.'],
         ],
       },
@@ -363,8 +363,8 @@ export const IRON_CAPITAL_MORE_FOLK: readonly TownTrigger[] = [
   ]),
   // Quarrytown: the poison hall and the mines.
   T.folk('quarrytown', 'quarry-surveyor', 'Surveyor', [
-    ['There’s a Survey Pick on the rack by the shop. It digs up buried finds.'],
-    ['The mine door is on the north-east side of town.'],
+    ['There’s a Survey Pick on the rack by the foreman’s shed. It digs up buried finds.'],
+    ['The mine door is cut into the quarry face, up the benches.'],
   ]),
   T.folk(
     'quarrytown',
@@ -505,8 +505,8 @@ export const IRON_CAPITAL_TOWNSFOLK: readonly TownTrigger[] = [
       {
         speaker: 'Hall junior',
         lines: [
-          ['I train in the hall next door. Lost twice to the leader this week.'],
-          ['Rest here between tries. It’s free, and it’s right next door.'],
+          ['I train in Foundry Hall, round the ring. Lost twice to the leader this week.'],
+          ['Rest here between tries. It’s free, and the ring brings you straight back.'],
         ],
       },
     ],
