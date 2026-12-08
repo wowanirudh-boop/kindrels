@@ -55,17 +55,20 @@ export function setStarterPersonality(lines: Partial<Record<string, string>>): v
 }
 
 /**
- * The enhancer for a first-partner offer; it matches only the three labels of the trio on offer
- * (`offered`: the region's own three since owner direction v0.63; the old trio by default).
+ * The enhancer for a first-partner offer; it matches only the labels of the trio on offer (default
+ * the campus trio). Nothing here is tied to the campus: any set of species gets the cards and the
+ * guarded "Bring … along?" confirm (FIX3b). `offered` may be a getter, read at each match: the
+ * regional welcome sets the region's own three before it asks (owner direction v0.63).
  */
 export function starterPicker(
   g: SliceGame,
-  offered: () => readonly FormId[] = () => STARTER_FORMS,
+  offered: readonly FormId[] | (() => readonly FormId[]) = STARTER_FORMS,
 ): ChoiceEnhancer {
-  let forms: readonly FormId[] = offered();
+  const read = typeof offered === 'function' ? offered : () => offered;
+  let forms: readonly FormId[] = read();
   return {
     match: (options) => {
-      forms = offered();
+      forms = read();
       const labels = forms.map((id) => starterLabel(g, id));
       return options.length === labels.length && options.every((o, i) => o === labels[i]);
     },

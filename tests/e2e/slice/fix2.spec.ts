@@ -50,6 +50,9 @@ test('the starter cards: Right moves to the next card and Enter picks it', async
   const cards = page.locator('.kr-textbox__choices .kr-btn');
   await page.keyboard.press('ArrowRight');
   await expect(cards.nth(1)).toBeFocused();
+  // The cards hold back the Enter burst that brought them up (FIX3b, src/game/ui/kit/burst.ts):
+  // the player pauses on them before choosing.
+  await page.waitForTimeout(400);
   await page.keyboard.press('Enter');
   await expect(page.locator('.kr-textbox__text')).toContainText(/Bring \w+ along/);
   expect(errors).toEqual([]);

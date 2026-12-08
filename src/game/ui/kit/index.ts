@@ -1,4 +1,5 @@
 /** The UI kit: tokens, focus, controls, layout, display, overlays and touch. */
+export * from './burst';
 export * from './color';
 export * from './controls';
 export * from './display';

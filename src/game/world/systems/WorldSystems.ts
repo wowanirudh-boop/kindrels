@@ -70,6 +70,7 @@ import {
   type TransportLine,
   type TravelItemRef,
 } from '../../../engine/world/traversal';
+import { afterDialogue } from '../../ui/kit/burst';
 import { type BattleLauncherPort, WILD_RULES_PRESET } from './launcher';
 import { pickupFlag } from './pickupFlag';
 import type { WorldUi } from './ui';
@@ -244,6 +245,9 @@ export class WorldSystems {
 
   // ---- State -----------------------------------------------------------------------------
 
+  /** The object whose dialogue Confirm opened last (`area/object`). */
+  private lastTalk: string | null = null;
+
   busy(): boolean {
     return this.busyCount > 0 || this.scripts.running;
   }
@@ -409,8 +413,16 @@ export class WorldSystems {
         : area.objects.find((o) => o.x === fx && o.y === fy && o.kind !== 'npc');
     const under = area.objects.find((o) => o.x === p.x && o.y === p.y && o.kind === 'dig');
     const obj = ahead ?? under;
-    if (obj && this.scripts.interact(area.meta.id, obj.id) > 0) return;
+    // The Confirm burst that closed this object's dialogue does not open it again (FIX3b: Enter on
+    // the healer's last line started the speech over); a pause, or another object, does.
+    const key = obj ? `${area.meta.id}/${obj.id}` : null;
+    if (key !== null && key === this.lastTalk && !afterDialogue.pass()) return;
+    if (obj && this.scripts.interact(area.meta.id, obj.id) > 0) {
+      this.lastTalk = key;
+      return;
+    }
     if (obj?.kind === 'sign') {
+      this.lastTalk = key;
       void this.during(() => this.o.ui.say(undefined, [obj.text]));
       return;
     }

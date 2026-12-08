@@ -27,6 +27,9 @@ export function frames(page: Page, n = 2): Promise<void> {
   );
 }
 
+/** Longer than the burst gap of src/game/ui/kit/burst.ts (`BURST_GAP_MS`, 350 ms). */
+const CHOICE_PAUSE_MS = 400;
+
 /**
  * Advances dialogue with Enter (a choice takes its first, focused option) until no dialogue box
  * is open, nothing runs (`window.__kindrelsPlay` reports `busy` false) and `done` holds;
@@ -56,6 +59,9 @@ export async function talkUntil(
       continue;
     }
     if (v.choices && (await onChoice())) continue;
+    // A lasting choice (the first partner, a booking) holds back Confirm while a burst of presses
+    // goes on (FIX3b, src/game/ui/kit/burst.ts): pause before answering, as a reading player does.
+    if (v.choices) await page.waitForTimeout(CHOICE_PAUSE_MS);
     await page.keyboard.press('Enter');
   }
   throw new Error('the dialogue did not end');

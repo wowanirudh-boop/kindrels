@@ -310,13 +310,22 @@ describe('the town shop', () => {
     // Pick the orb, then "5", then "Done".
     const picks = [lines.indexOf(orb as never), 1, lines.length];
     const said: string[] = [];
+    const asked: string[] = [];
+    const toasts: string[] = [];
     await runShop(g, {
       say: async (_s, l) => void said.push(l.join(' ')),
-      choose: async () => picks.shift() ?? 0,
+      choose: async (_s, l) => {
+        asked.push(l.join(' '));
+        return picks.shift() ?? 0;
+      },
+      toast: (text) => void toasts.push(text),
     });
     expect(g.marks()).toBe(marks - 5 * (orb?.price ?? 0));
     expect(g.items()['field-orb' as never]).toBe(before + 5);
-    expect(said).toContain('You bought 5 Field Orbs.');
+    // FIX3b: no box of its own; a notice, and the list comes back saying so with the new balance.
+    expect(toasts).toEqual(['You bought 5 Field Orbs.']);
+    expect(said).not.toContain('You bought 5 Field Orbs.');
+    expect(asked[2]).toBe(`You bought 5 Field Orbs. You have ${g.marks()} marks. What would you like?`);
   });
 });
 
