@@ -89,6 +89,27 @@ export const SLICE_MENU_CSS = `
 .kr-slice-kindrel__hp{display:flex;align-items:center;gap:${dp(8)}}
 .kr-slice-kindrel__hp .kr-bar{flex:1}
 .kr-slice-kindrel__hpnum{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:var(--kr-fs-s)}
+.kr-slice-kindrel__more{display:flex;flex-direction:column;gap:${dp(6)};margin-top:${dp(2)}}
+.kr-slice-kindrel__xp{display:flex;align-items:center;gap:${dp(8)}}
+.kr-slice-kindrel__xp .kr-bar{flex:1}
+.kr-slice-kindrel__xp .kr-bar__track{height:${dp(6)}}
+.kr-slice-kindrel__xplabel{font-size:var(--kr-fs-xs);font-weight:800;color:#2f6fae}
+.kr-slice-kindrel__actions{display:flex;flex-wrap:wrap;gap:${dp(6)};align-items:center}
+.kr-slice-kindrel__actions .kr-btn{min-height:${dp(38)};padding:${dp(2)} ${dp(12)};font-size:var(--kr-fs-s)}
+.kr-slice-kindrel__slot{font-weight:800;font-size:var(--kr-fs-s);color:var(--kr-ink-soft);margin-right:auto}
+.kr-slice-kindrel .kr-portrait,.kr-slice-kindrel__name{cursor:pointer}
+.kr-slice-kindrel{align-items:flex-start}
+.kr-slice-moves{display:flex;flex-wrap:wrap;gap:${dp(4)}}
+.kr-slice-move{font-size:var(--kr-fs-xs);font-weight:800;padding:${dp(1)} ${dp(8)};border-radius:${dp(999)};
+  border-left:${dp(5)} solid var(--kb-type,var(--kr-line));background:color-mix(in srgb,var(--kb-type,#ccc) 15%,var(--kr-card))}
+.kr-slice-empty{margin:0;padding:${dp(16)};text-align:center;font-weight:700;border:var(--kr-line-w) dashed var(--kr-line);border-radius:${dp(12)}}
+.kr-slice-detail__top{display:flex;gap:${dp(14)};align-items:center}
+.kr-slice-detail__top .kr-slice-kindrel__body{gap:${dp(8)}}
+.kr-slice-detail__h{margin:${dp(4)} 0 0;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:var(--kr-fs-l)}
+.kr-slice-movecard{padding:${dp(8)} ${dp(12)};border-radius:${dp(10)};border:var(--kr-line-w) solid var(--kr-line);
+  border-left:${dp(7)} solid var(--kb-type,var(--kr-line));background:color-mix(in srgb,var(--kb-type,#ccc) 10%,var(--kr-card))}
+.kr-slice-movecard__head{display:flex;flex-wrap:wrap;gap:${dp(8)};align-items:center}
+.kr-slice-movecard p{margin:${dp(4)} 0 0}
 .kr-slice-fainted{background:var(--kr-ink);color:var(--kr-paper)}
 .kr-slice-item{display:flex;align-items:center;gap:${dp(12)};padding:${dp(8)} ${dp(10)};border-radius:${dp(12)};
   background:var(--kr-card);border:var(--kr-line-w) solid var(--kr-line)}

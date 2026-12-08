@@ -108,7 +108,7 @@ export const T26_EN = {
   'map.locked': 'After the five expeditions',
   'map.lockedOrder': 'After the advanced region before it',
   'map.status.locked': 'Not open yet',
-  'map.status.available': 'Open',
+  'map.status.available': 'Open to explore',
   'map.status.active': 'Current expedition',
   'map.status.complete': 'Completed',
   'map.regionCard': '{region}: {status}',

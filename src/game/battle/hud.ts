@@ -56,7 +56,12 @@ export function badgesOf(d: SlotDisplay): Badge[] {
       n: Math.round(d.expertise * 100),
       types: d.expertiseTypes.map((ty) => t(`type.${ty}`)).join('/'),
     });
-    out.push({ el: h('span', { class: 'kr-chip kr-expertise kb-badge' }, text), text });
+    const help = bt('help.expertise', {
+      sign: '+',
+      n: Math.round(d.expertise * 100),
+      types: d.expertiseTypes.map((ty) => t(`type.${ty}`)).join('/'),
+    });
+    out.push({ el: h('span', { class: 'kr-chip kr-expertise kb-badge', title: help }, text), text: help });
   }
   return out;
 }
@@ -86,6 +91,11 @@ export function plateContent(
     ...(ghost !== undefined ? { ghost } : {}),
   });
   stamina.classList.add('kb-plate__stamina');
+  stamina.title = bt('help.stamina');
+  // A short label in front of the bar (UX1: the playtester could not tell what the blue bar was).
+  stamina.prepend(
+    h('span', { class: 'kb-plate__barlabel', 'aria-hidden': 'true' }, bt('plate.staminaLabel')),
+  );
   if (!own) stamina.removeAttribute('aria-valuenow');
   const badges = badgesOf(d);
   const shown = badges.length > MAX_BADGES ? badges.slice(0, MAX_BADGES) : badges;
@@ -400,7 +410,7 @@ export class BattleHud {
         },
         ...s.party.map((p) => h('i', { class: `kb-party__pip kb-party__pip--${p}` })),
       ),
-      h('span', { class: 'kb-strip__label' }, bt('strip.cp')),
+      h('span', { class: 'kb-strip__label', title: bt('help.cp') }, bt('strip.cp')),
       pips({ kind: 'cp', filled: s.cp, total: Math.max(s.cp, 5) }),
     );
   }

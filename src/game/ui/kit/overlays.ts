@@ -204,6 +204,10 @@ export interface TextBoxOptions {
   lines: DialogueLine[];
   /** Settings.textSpeed. */
   speed?: 0 | 1 | 2 | 3;
+  /** Adds content to a choice button after its label (UX1: the starter cards). */
+  decorate?: (button: HTMLButtonElement, index: number) => void;
+  /** A class on the box while it shows choices (for a card layout). */
+  choicesClass?: string;
 }
 
 /**
@@ -253,16 +257,19 @@ export function textBox(kit: Kit, o: TextBoxOptions): Promise<number | null> {
     const line = o.lines[i];
     if (!line?.choices?.length) return;
     choices.replaceChildren(
-      ...line.choices.map((c, ci) =>
-        button({
+      ...line.choices.map((c, ci) => {
+        const b = button({
           label: c,
           onPress: () => {
             close();
             resolveFn(ci);
           },
-        }),
-      ),
+        });
+        o.decorate?.(b, ci);
+        return b;
+      }),
     );
+    if (o.choicesClass) box.classList.add(o.choicesClass);
     const first = choices.firstElementChild && focusId(choices.firstElementChild);
     if (first) layer.focus(first, kit.input.lastDevice() !== 'touch');
   };
