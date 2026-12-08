@@ -531,7 +531,7 @@ export const FAMILY = defineFamily(
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'recoil', 'sound'],
         evolutions: [],
-        obtain: ['evolution'],
+        obtain: ['evolution', 'wild'],
       },
       {
         id: 'hexglow',

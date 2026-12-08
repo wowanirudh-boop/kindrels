@@ -99,6 +99,8 @@ export const AREA = defineArea({
     { kind: 'npc', id: 'vent-hiker', x: 21, y: 30, facing: 'right' },
     // NPC-REGION: living NPCs and pickups (track NPC-REGION).
     pickup(48, 1, 'remedy-tonic'),
+    // A catalyst find (track EVO): brine-pearl for a catalyst evolution of a family living here.
+    pickup(47, 1, 'brine-pearl'),
     pickup(1, 32, 'damp-moss', { hidden: true }),
   ],
   habitats: [

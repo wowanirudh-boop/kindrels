@@ -491,7 +491,7 @@ export const FAMILY = defineFamily(
         ],
         teachable: ['contact', 'drain', 'guard', 'hazard', 'heal', 'powder', 'weather'],
         evolutions: [],
-        obtain: ['evolution'],
+        obtain: ['evolution', 'wild'],
       },
       {
         id: 'zestplate',
@@ -718,7 +718,7 @@ export const FAMILY = defineFamily(
         ],
         teachable: ['contact', 'guard', 'hazard', 'heal', 'recoil', 'weather'],
         evolutions: [],
-        obtain: ['evolution'],
+        obtain: ['evolution', 'wild'],
       },
     ],
     habitats: [

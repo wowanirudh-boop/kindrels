@@ -11,8 +11,10 @@
 
 import type { SaveSlice } from '../../contracts/save';
 import { DIFFICULTIES, type Difficulty, type TrainerState } from '../../contracts/trainer';
+import type { WalkTracker } from '../../engine/progression/ep/ep';
 import { emptyLedger } from '../../engine/trainers/ledger';
 import { isTrainerState, TRAINER_SLICE } from '../trainer/trainerSlice';
+import { isWalkTracker } from './exploreEp';
 
 /** A player name is at most this many characters. */
 export const NAME_MAX = 12;
@@ -30,7 +32,11 @@ export interface PlayerProfile {
   playSeconds: number;
 }
 
-export type TrainerWithPlayer = TrainerState & { profile?: PlayerProfile };
+/**
+ * The trainer slice as the game keeps it: T19's ledger, the player's profile (track NEWGAME) and
+ * the walking-EP tracker of the current region visit (track EVO; absent in older saves).
+ */
+export type TrainerWithPlayer = TrainerState & { profile?: PlayerProfile; explore?: WalkTracker };
 
 export const DEFAULT_PROFILE: Readonly<PlayerProfile> = Object.freeze({
   name: DEFAULT_PLAYER_NAME,
@@ -68,7 +74,8 @@ export const PLAYER_SLICE: SaveSlice<TrainerWithPlayer> = {
   init: () => ({ ledger: emptyLedger(), profile: { ...DEFAULT_PROFILE } }),
   validate: (x: unknown): x is TrainerWithPlayer =>
     isTrainerState(x) &&
-    ((x as TrainerWithPlayer).profile === undefined || isPlayerProfile((x as TrainerWithPlayer).profile)),
+    ((x as TrainerWithPlayer).profile === undefined || isPlayerProfile((x as TrainerWithPlayer).profile)) &&
+    ((x as TrainerWithPlayer).explore === undefined || isWalkTracker((x as TrainerWithPlayer).explore)),
 };
 
 // ---- Names --------------------------------------------------------------------------------

@@ -491,7 +491,7 @@ export const FAMILY = defineFamily(
         ],
         teachable: ['beam', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'terrain'],
         evolutions: [],
-        obtain: ['evolution'],
+        obtain: ['evolution', 'wild'],
       },
       {
         id: 'chasmspade',

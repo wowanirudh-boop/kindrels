@@ -120,6 +120,7 @@ export const BATTLE_EN = {
   'plate.xpLabel': 'XP',
   // Growth after the battle (track UX-W2)
   'grow.xpGain': '+{xp} XP',
+  'grow.epGain': '+{ep} EP toward evolution',
   'grow.level': 'Lv {level}',
   'grow.hp': 'HP',
   'grow.levelUp': 'Level up!',

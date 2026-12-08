@@ -9,6 +9,7 @@ import { CONTENT } from '../../../../content/index';
 import { CANOPY_CATALOG, CANOPY_HABITATS } from '../../../../content/regions/canopy/habitats/wild';
 import type { FormDef } from '../../../../src/contracts/form';
 import type { FormId } from '../../../../src/contracts/ids';
+import { regionPack } from '../../../../src/game/campaign/regions';
 import { planCatalogs, slotForms } from '../../../../tools/family-data/catalog';
 import { loadBriefs, loadPlan } from '../../../../tools/family-data/main';
 
@@ -18,7 +19,14 @@ const form = (id: FormId): FormDef => {
   if (!f) throw new Error(`unknown form ${id}`);
   return f;
 };
-const WILD = new Set(CANOPY_HABITATS.flatMap((h) => h.slots.map((s) => s.formId)));
+/**
+ * The game's Canopy tables: the authored first-stage slots plus the rare evolved layer (track
+ * EVO; integrator ruling: region tests read the region pack).
+ */
+const PACK_HABITATS = regionPack('canopy')?.habitats ?? CANOPY_HABITATS;
+const WILD = new Set(PACK_HABITATS.flatMap((h) => h.slots.map((s) => s.formId)));
+/** Obtained only wild (a first stage): it must spawn in Canopy itself. */
+const onlyWild = (id: FormId) => form(id).obtain.includes('wild') && !form(id).obtain.includes('evolution');
 
 /** Forms a catalog form evolves from (its ancestors). */
 function ancestors(id: FormId): FormId[] {
@@ -43,7 +51,7 @@ describe('the Canopy catalog binding', () => {
 
 describe('Canopy wild tables', () => {
   it('spawn only catalog forms whose obtain says wild', () => {
-    for (const h of CANOPY_HABITATS)
+    for (const h of PACK_HABITATS)
       for (const s of h.slots) {
         expect(CATALOG.has(s.formId), `${h.id}: ${s.formId}`).toBe(true);
         expect(form(s.formId).obtain, `${h.id}: ${s.formId}`).toContain('wild');
@@ -51,7 +59,7 @@ describe('Canopy wild tables', () => {
   });
 
   it('spawn every wild-obtained catalog form somewhere', () => {
-    const missing = [...CATALOG].filter((id) => form(id).obtain.includes('wild') && !WILD.has(id));
+    const missing = [...CATALOG].filter((id) => onlyWild(id) && !WILD.has(id));
     expect(missing).toEqual([]);
   });
 
@@ -59,7 +67,7 @@ describe('Canopy wild tables', () => {
     const report = { wild: 0, evolution: 0, legendary: [] as string[], other: [] as string[] };
     for (const id of CATALOG) {
       const f = form(id);
-      if (f.obtain.includes('wild')) report.wild++;
+      if (f.obtain.includes('wild') && WILD.has(id)) report.wild++;
       else if (f.obtain.includes('evolution')) {
         // An ancestor that spawns wild in Canopy.
         expect(

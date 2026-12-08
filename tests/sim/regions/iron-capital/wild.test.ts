@@ -12,11 +12,23 @@ import {
 } from '../../../../content/regions/iron-capital/habitats/habitats';
 import type { FormId } from '../../../../src/contracts/ids';
 import { validateRegion } from '../../../../src/engine/world/validate';
+import { regionPack } from '../../../../src/game/campaign/regions';
 import { compiledAreas, DB, FORM_CLIMATES, planCatalog, REGION } from './fixtures';
 
 const catalog = [...IRON_CAPITAL_CATALOG.exclusive, ...IRON_CAPITAL_CATALOG.shared];
 const inCatalog = new Set<FormId>(catalog);
-const wildForms = new Set(IRON_CAPITAL_HABITATS.flatMap((h) => h.slots.map((s) => s.formId)));
+/**
+ * The game's Iron Capital tables: the authored first-stage slots plus the rare evolved layer
+ * (track EVO; integrator ruling: region tests read the region pack).
+ */
+const PACK_HABITATS = regionPack('iron-capital')?.habitats ?? IRON_CAPITAL_HABITATS;
+const wildForms = new Set(PACK_HABITATS.flatMap((h) => h.slots.map((s) => s.formId)));
+const authoredForms = new Set(IRON_CAPITAL_HABITATS.flatMap((h) => h.slots.map((s) => s.formId)));
+/** Obtained only wild (a first stage): it must spawn in the region itself. */
+const onlyWild = (id: FormId) => {
+  const o = DB.forms.get(id)?.obtain ?? [];
+  return o.includes('wild') && !o.includes('evolution');
+};
 
 /** Each catalog form's pre-evolution, from the evolution edges of the registered forms. */
 const parentOf = new Map<FormId, FormId>();
@@ -33,7 +45,7 @@ describe('Iron Capital catalog', () => {
 
 describe('Iron Capital wild tables', () => {
   it('spawn only catalog forms, each in a climate its brief lists', () => {
-    for (const h of IRON_CAPITAL_HABITATS)
+    for (const h of PACK_HABITATS)
       for (const s of h.slots) {
         expect(inCatalog.has(s.formId), `${h.id}: ${s.formId}`).toBe(true);
         expect(DB.forms.get(s.formId)?.obtain, `${h.id}: ${s.formId}`).toContain('wild');
@@ -96,18 +108,24 @@ describe('Iron Capital wild tables', () => {
     const missing = catalog.filter((id) => !obtainable(id));
     expect(missing).toEqual([]);
     // Wild-obtained forms all spawn in a habitat.
-    const wildObtain = catalog.filter((id) => DB.forms.get(id)?.obtain.includes('wild'));
+    const wildObtain = catalog.filter(onlyWild);
     expect(wildObtain.filter((id) => !wildForms.has(id))).toEqual([]);
   });
 
   it('reports the coverage', () => {
     const by = (m: string) => catalog.filter((id) => DB.forms.get(id)?.obtain.includes(m as never)).length;
     expect(catalog.length).toBe(200);
-    expect({ wild: by('wild'), evolution: by('evolution'), legendary: by('legendary') }).toEqual({
+    expect({
+      wild: catalog.filter(onlyWild).length,
+      evolution: by('evolution'),
+      legendary: by('legendary'),
+    }).toEqual({
       wild: 84,
       evolution: 111,
       legendary: 5,
     });
-    expect(wildForms.size).toBe(84);
+    expect(authoredForms.size).toBe(84);
+    // The rare evolved layer adds evolved forms on top.
+    expect(wildForms.size).toBeGreaterThan(84);
   });
 });

@@ -68,6 +68,8 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'far-sign', x: 54, y: 14, text: 'Reedmouth, east.' },
     // NPC-REGION: new people and pickups.
     pickup(8, 24, 'shore-orb', { qty: 2 }),
+    // A catalyst find (track EVO): echo-shell for a catalyst evolution of a family living here.
+    pickup(9, 24, 'echo-shell'),
     pickup(58, 2, 'rekindle-spark', { hidden: true }),
   ],
   habitats: [

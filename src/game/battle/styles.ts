@@ -80,7 +80,7 @@ export const BATTLE_CSS = `
 .kb-grow__label{font-weight:800;font-size:var(--kr-fs-s);color:#1f5fa8}
 .kb-grow__track{flex:1;height:${dp(10)};border-radius:${dp(5)};background:var(--kr-paper-deep);border:${dp(2)} solid #1b1712;overflow:hidden}
 .kb-grow__fill{display:block;height:100%;width:0;background:linear-gradient(90deg,#3f8fd8,#7cc4ff)}
-.kb-grow__gain{font-weight:800;font-size:var(--kr-fs-s);white-space:nowrap}
+.kb-grow__gain{font-weight:800;font-size:var(--kr-fs-s);white-space:nowrap}.kb-grow__ep{font-weight:700;font-size:var(--kr-fs-s);margin-top:${dp(4)};overflow-wrap:anywhere}
 .kb-grow__burst{position:absolute;left:50%;top:100%;transform:translate(-50%,-30%);pointer-events:none}
 .kb-grow__burstText{display:inline-block;font-family:Fredoka,Nunito,sans-serif;font-weight:700;font-size:var(--kr-fs-xxl);white-space:nowrap;
   padding:${dp(4)} ${dp(22)};border-radius:${dp(999)};border:${dp(3)} solid #1b1712;background:#ffd23f;box-shadow:0 ${dp(4)} 0 #1b1712,0 0 ${dp(24)} #ffe98a}

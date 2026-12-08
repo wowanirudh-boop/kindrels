@@ -51,7 +51,9 @@ import { createBattleSettledHub, trainerOutcome } from '../../engine/competition
 import type { Settlement } from '../../engine/economy/settle';
 import type { WalletState } from '../../engine/economy/wallet';
 import { capturedKindrel } from '../../engine/progression/capture/odds';
-import type { EvoContext } from '../../engine/progression/evolution';
+import { addEp, newFormsEp, newWalkTracker, type WalkTracker } from '../../engine/progression/ep/ep';
+import { type EvoContext, eligibleEdges } from '../../engine/progression/evolution';
+import { hasMetForm } from '../../engine/progression/history/history';
 import { captureResolver } from '../../engine/progression/items/capture';
 import { addItem, countOf, removeItem } from '../../engine/progression/items/inventory';
 import { useHealingItem } from '../../engine/progression/items/use';
@@ -73,6 +75,7 @@ import {
   type SaveSystem,
 } from '../../engine/save';
 import { buildNpcTeam } from '../../engine/trainers';
+import type { EvoPlace } from '../../engine/world/encounters';
 import { initialWorldState, isTrainerDefeated, playerLookOf, regionBand } from '../../engine/world/travel';
 import { battleDataFrom, buildBattleSetup } from '../battle/launcher';
 import { hallDef, hallParty } from '../campaign/halls';
@@ -204,6 +207,11 @@ export interface AfterBattle {
   settlement?: Settlement;
   /** Lines for the player, in order. */
   lines: string[];
+  /**
+   * A wild form seen for the first time (track EVO, design document §12 v0.51): exploration EP
+   * (`EXPLORATION_EP.newForm`) went to every party Kindrel.
+   */
+  firstSighting?: { formId: FormId; ep: number; readyNow: KindrelUid[] };
 }
 
 export interface SliceGameOptions {
@@ -236,6 +244,8 @@ export class SliceGame {
   readonly economy: EconomyService;
   /** T19's settle hub; the economy subscribes to it. */
   readonly settled = createBattleSettledHub();
+  /** The walking-EP tracker (track EVO), kept in the trainer slice's `explore` field. */
+  readonly walk: { get(): WalkTracker; set(t: WalkTracker): void };
   private readonly now: () => number;
   private readonly partyH;
   private readonly invH;
@@ -263,6 +273,10 @@ export class SliceGame {
     this.storageH = system.handle(save, storageSlice);
     this.storyH = system.handle(save, STORY_SLICE);
     this.playerH = system.handle(save, PLAYER_SLICE);
+    this.walk = {
+      get: () => this.playerH.get().explore ?? newWalkTracker(),
+      set: (t) => this.playerH.set({ ...this.playerH.get(), explore: t }),
+    };
     this.sessionStart = this.now();
     this.economy = createEconomyService(this.wallet, () => ({
       k: this.k(),
@@ -699,6 +713,11 @@ export class SliceGame {
       this.world.get().activeRegion ??
       ('tidewater' as RegionId)) as RegionId;
     const before = this.party();
+    // A wild form no Kindrel of the player's has met, caught or been before (the Catalog's "seen").
+    const sighted =
+      request.kind === 'wild' && request.wild && !this.hasSeenForm(request.wild.formId)
+        ? request.wild.formId
+        : null;
     const progress = applyBattle(before, result, this.db, {
       side: 0,
       regionId,
@@ -746,6 +765,11 @@ export class SliceGame {
       );
     } else if (result.endReason === 'run') out.end = 'fled';
     else out.end = result.winner === 0 ? 'won' : 'lost';
+
+    if (sighted && this.hasStarter()) {
+      const ep = newFormsEp(1);
+      out.firstSighting = { formId: sighted, ep, readyNow: this.gainExplorationEp(ep) };
+    }
 
     const trainerId = request.trainerIds?.[0];
     if (request.kind !== 'wild' && trainerId !== undefined) {
@@ -805,7 +829,58 @@ export class SliceGame {
    * same context, so an offer after a battle is always one the screen can take.
    */
   evoContext(): EvoContext {
-    return { inventory: this.items() };
+    const place = this.placeOf?.() ?? null;
+    return { ...(place ?? {}), inventory: this.items() };
+  }
+
+  /** Where the player stands (track EVO): the world sets it once its systems exist. */
+  private placeOf: (() => EvoPlace | null) | null = null;
+
+  /** Tells the game where the player stands, so habitat and weather evolutions can trigger. */
+  setPlace(f: (() => EvoPlace | null) | null): void {
+    this.placeOf = f;
+  }
+
+  /** The party's uids that may evolve here and now (EP and every condition). */
+  evolvableNow(): KindrelUid[] {
+    const ctx = this.evoContext();
+    return this.party()
+      .filter((k) => eligibleEdges(k, this.db, ctx).length > 0)
+      .map((k) => k.uid);
+  }
+
+  /**
+   * Exploration EP (design document §12 v0.51; track EVO): every party Kindrel gains `ep`.
+   * Returns the Kindrels that could not evolve here before the gain and can now.
+   */
+  gainExplorationEp(ep: number): KindrelUid[] {
+    if (!(ep > 0)) return [];
+    const party = this.party();
+    if (party.length === 0) return [];
+    const before = new Set(this.evolvableNow());
+    this.setParty(party.map((k) => ({ ...k, ep: addEp(k.ep, ep) })));
+    return this.evolvableNow().filter((uid) => !before.has(uid));
+  }
+
+  /**
+   * Whether the player has seen a form: a Kindrel of theirs is it, was caught as it, evolved
+   * through it, or met it in battle (the Catalog's "seen", `formsMet`).
+   */
+  hasSeenForm(id: FormId): boolean {
+    const index = this.db.forms.get(id)?.index;
+    return [...this.party(), ...this.stored()].some(
+      (k) =>
+        k.formId === id ||
+        k.capture.formId === id ||
+        k.history.evolutions.some((e) => e.from === id || e.to === id) ||
+        (index !== undefined && hasMetForm(k.history, index)),
+    );
+  }
+
+  /** A night's rest (a mending house): the in-game day moves on, and with it the weather. */
+  restOvernight(): void {
+    const w = this.world.get();
+    this.world.set({ ...w, gameDay: w.gameDay + 1 });
   }
 
   /** Gives a Kindrel a nickname (empty or blank clears it); false when it is not owned. */

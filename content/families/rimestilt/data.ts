@@ -251,7 +251,7 @@ export const FAMILY = defineFamily(
           {
             to: 'rimeheron',
             ep: 160,
-            conditions: [],
+            conditions: [{ kind: 'catalyst', itemId: 'rime-crystal' }],
           },
         ],
         obtain: ['wild'],
