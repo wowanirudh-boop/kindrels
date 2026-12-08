@@ -3,10 +3,12 @@
  * and WorldSystems over every region's areas, triggers, quests and travel items, as the play
  * loop wires them, with a recording UI. Battles are won at once by the fake launcher.
  */
+import { CONTENT } from '../../../content';
 import type { AreaId } from '../../../src/contracts/ids';
 import type { FlagState, WorldState } from '../../../src/contracts/world';
 import { createRng } from '../../../src/engine/rng';
 import { initialWorldState, startExpedition } from '../../../src/engine/world/travel';
+import { capabilitiesFrom } from '../../../src/engine/world/traversal';
 import { campaignWorldInputs } from '../../../src/game/campaign/play';
 import { SLICE_TRIGGERS, withSlicePlacements } from '../../../src/game/slice/world';
 import { contentAreaSources } from '../../../src/game/world/areas';
@@ -17,7 +19,6 @@ import { createFakeLauncher } from '../../../src/game/world/systems/launcher';
 import { memoryHandle, memoryInventory } from '../../../src/game/world/systems/memory';
 import type { WorldUi } from '../../../src/game/world/systems/ui';
 import { WorldSystems } from '../../../src/game/world/systems/WorldSystems';
-import { capabilitiesFrom } from '../../../src/engine/world/traversal';
 
 export const CAMPAIGN = campaignWorldInputs();
 export const CACHE = new AreaCache(withSlicePlacements(CAMPAIGN.areaSources(contentAreaSources())));
@@ -54,9 +55,14 @@ export function overworld(
     },
   });
   const launcher = createFakeLauncher(async () => undefined);
-  const world = memoryHandle<WorldState>(
-    startExpedition(initialWorldState({ areaId: start.areaId as AreaId, x: start.x, y: start.y }), region as never),
-  );
+  const world0 = initialWorldState({ areaId: start.areaId as AreaId, x: start.x, y: start.y });
+  let booked = world0;
+  try {
+    booked = startExpedition(world0, region as never);
+  } catch {
+    // An advanced region cannot be booked from a fresh save; moving inside it needs no booking.
+  }
+  const world = memoryHandle<WorldState>(booked);
   const flags = memoryHandle<FlagState>({ ...o.flags });
   const walks = new NpcWalks({
     lookup: CACHE.lookup,
@@ -92,6 +98,7 @@ export function overworld(
     triggers: [...CAMPAIGN.triggers, ...(SLICE_TRIGGERS as never[])],
     quests: CAMPAIGN.quests,
     travelItems: CAMPAIGN.travelItems,
+    itemName: (id) => CONTENT.items.get(id)?.name ?? id,
   });
   const settle = async () => {
     for (let i = 0; i < 20; i++) await new Promise((r) => setTimeout(r, 0));

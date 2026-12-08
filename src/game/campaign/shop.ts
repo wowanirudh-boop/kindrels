@@ -169,7 +169,7 @@ async function runSell(g: SliceGame, ui: Pick<WorldUi, 'say' | 'choose' | 'toast
       SHOP_SPEAKER,
       [`${line.name}. How many?`],
       [
-        ...amounts.map((a) => (a === most && a > 1 ? `All ${a}` : `${a}`) + ` for ${a * line.each} marks`),
+        ...amounts.map((a) => `${a === most && a > 1 ? `All ${a}` : `${a}`} for ${a * line.each} marks`),
         'Back',
       ],
       amounts.length, // Cancel (Esc) is Back

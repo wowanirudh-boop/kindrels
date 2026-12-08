@@ -143,7 +143,7 @@ describe('the way line as the player walks (goalWay)', () => {
     const first = way(start, target);
     const next = way({ ...start, x: start.x + 1 }, target);
     const n = (s: string | null) => Number(/(\d+) steps/.exec(s ?? '')?.[1]);
-    expect(first).toMatch(/^First take the Reed Skiff: → \d+ steps east, toward Stiltmoor$/);
+    expect(first).toMatch(/^First take the Reed Skiff in Stiltmoor: → \d+ steps east, toward Stiltmoor$/);
     expect(n(next)).toBe(n(first) - 1);
   });
 });

@@ -87,21 +87,31 @@ export function goalWay(d: GoalWayDeps): (here: Spot, target: Target) => string 
     const lookup = (id: AreaId) => d.area(id);
     const exit = g.route.exit;
     let route = g.route;
+    let total: number | undefined;
     if (exit) {
       // To the exit tile itself; an edge takes one more step to cross.
       const r = findRoute(here, (a, x, y) => a === start && x === exit.x && y === exit.y, lookup, local);
       if (r) {
         const steps = r.steps + (exit.kind === 'edge' ? 1 : 0);
         route = { ...g.route, exit: { ...exit, steps } };
+        // The steps left to the destination: to this exit now, then the plan's way beyond it,
+        // so the count falls across area changes instead of starting again per area.
+        total = steps + Math.max(0, g.route.steps - exit.steps);
       }
     } else {
       const dest = g.kind === 'item' ? g.at : target;
       const r = findRoute(here, reaches(dest), lookup, local);
       if (r) route = r;
     }
-    return wayFrom(here, target, { ...g, route } as Guidance, {
-      area: (id) => d.area(id)?.meta.name,
-      item: (id) => d.itemName(id as ItemId),
-    });
+    return wayFrom(
+      here,
+      target,
+      { ...g, route } as Guidance,
+      {
+        area: (id) => d.area(id)?.meta.name,
+        item: (id) => d.itemName(id as ItemId),
+      },
+      total,
+    );
   }
 }
