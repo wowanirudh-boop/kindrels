@@ -11,6 +11,7 @@ import type {
 import type { Rng } from '../../../contracts/rng';
 import { replacementOptions } from '../../battle/core';
 import { expectedDamage } from '../../battle/view';
+import { planReplacementBonus } from '../plan';
 import { type Ctx, foeOf, withOwnActive } from '../search';
 
 /** One action per requested slot; a slot asked twice (a boss) gets no second switch or combo. */
@@ -92,7 +93,8 @@ export function replaceByMatchup(ctx: Ctx, req: ReplacementRequest): number[] {
     for (const r of pool) {
       if (out.includes(r)) continue;
       const b = ctx.view.own.bench.find((x) => x.rosterIndex === r) as OwnKindrelView;
-      const s = matchup(ctx, slot, b);
+      const s =
+        matchup(ctx, slot, b) + planReplacementBonus(ctx.plan, ctx.view, b, candidates(ctx, pool, out));
       if (s > bestScore) {
         bestScore = s;
         best = r;
@@ -101,6 +103,11 @@ export function replaceByMatchup(ctx: Ctx, req: ReplacementRequest): number[] {
     if (best >= 0) out.push(best);
   }
   return out;
+}
+
+/** The bench members still to choose from (for the plan's replacement term). */
+export function candidates(ctx: Ctx, pool: readonly number[], taken: readonly number[]): OwnKindrelView[] {
+  return ctx.view.own.bench.filter((x) => pool.includes(x.rosterIndex) && !taken.includes(x.rosterIndex));
 }
 
 /** First able bench members (the MVP rule). */
