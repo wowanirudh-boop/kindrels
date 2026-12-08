@@ -100,6 +100,7 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'route-sign', x: 3, y: 15, text: 'Depot Row.' },
     { kind: 'sign', id: 'depot-sign', x: 9, y: 11, text: 'Conscription depot.' },
     { kind: 'sign', id: 'climb-sign', x: 20, y: 5, text: 'Cliff: a line is needed.' },
+    { kind: 'npc', id: 'depot-traveller', x: 6, y: 13, facing: 'right' },
   ],
   habitats: [
     { habitatId: 'depot-snowbank', rect: [26, 4, 14, 6] },

@@ -5,6 +5,7 @@
  */
 import type { InputAction, Unsubscribe } from '../../../contracts/input';
 import type { Settings } from '../../../contracts/ui';
+import { ROOT_CONTEXT } from '../../../platform/input/service';
 import { FloatingStick, STICK_RADIUS_DP } from '../../../platform/input/stick';
 import { t } from '../strings';
 import { h, svgIcon } from './dom';
@@ -69,11 +70,29 @@ export function longPress(
   };
 }
 
+/**
+ * The input contexts under which the touch controls show: nothing modal is open. Any other
+ * context on top (a dialogue box, a choice, a menu, a shop, a battle's commands: every kit
+ * focus layer pushes one) hides them all, so they never cover an overlay (track TOUCH1).
+ */
+export const TOUCH_FREE_CONTEXTS: readonly string[] = [ROOT_CONTEXT, 'overworld'];
+
+/** How long after a control's release its trailing click is still swallowed (ms). */
+export const CLICK_GUARD_MS = 400;
+
+/** Set on <html> while full-screen touch controls show, so other layers can keep clear. */
+export const TOUCH_SHOWN_ATTR = 'data-kr-touch';
+
 export interface TouchControlsOptions {
   layout?: Settings['touchLayout'];
   leftHanded?: boolean;
   /** Render inside this element instead of over the whole screen (the gallery does). */
   inline?: boolean;
+  /**
+   * Hide while a modal input context is on top (see TOUCH_FREE_CONTEXTS). Default: on, except
+   * inline.
+   */
+  autoHide?: boolean;
 }
 
 export interface TouchControls {
@@ -99,6 +118,8 @@ function holdKey(kit: Kit, a: InputAction, label: string, cls: string, content: 
 export function touchControls(kit: Kit, o: TouchControlsOptions = {}): TouchControls {
   const layout = o.layout ?? 'stick';
   const cleanups: Array<() => void> = [];
+  /** Drops whatever the controls hold (the stick, a pressed button); Run stays latched. */
+  const releases: Array<() => void> = [];
   let move: HTMLElement;
   if (layout === 'stick') {
     const base = h('span', { class: 'kr-stick__base', hidden: true });
@@ -137,6 +158,10 @@ export function touchControls(kit: Kit, o: TouchControlsOptions = {}): TouchCont
     };
     move.addEventListener('pointerup', end);
     move.addEventListener('pointercancel', end);
+    releases.push(() => {
+      stick.cancel();
+      draw();
+    });
     // The input service drops the stick on blur; the drawing follows.
     const onBlur = () => {
       stick.cancel();
@@ -190,11 +215,71 @@ export function touchControls(kit: Kit, o: TouchControlsOptions = {}): TouchCont
     actions,
     menu,
   );
+  const release = () => {
+    for (const r of releases) r();
+    kit.input.setTouchStick(null);
+    for (const a of ['confirm', 'cancel', 'menu', 'up', 'down', 'left', 'right'] as const)
+      kit.input.touchRelease(a);
+  };
+  // A press on a control can open an overlay under the finger (Menu opens the menu, A starts a
+  // dialogue). The browser's click that follows the release would then land on that overlay (the
+  // scrim closes the menu, the box skips a line), so the click that ends a control press is
+  // swallowed. pointerdown's preventDefault does not stop that click.
+  let armed = false;
+  let disarm = 0;
+  el.addEventListener(
+    'pointerdown',
+    () => {
+      armed = true;
+      win.clearTimeout(disarm);
+    },
+    true,
+  );
+  const onUp = () => {
+    if (!armed) return;
+    win.clearTimeout(disarm);
+    disarm = win.setTimeout(() => {
+      armed = false;
+    }, CLICK_GUARD_MS);
+  };
+  const onClick = (e: Event) => {
+    if (!armed) return;
+    armed = false;
+    win.clearTimeout(disarm);
+    e.preventDefault();
+    e.stopPropagation();
+  };
+  win.addEventListener('pointerup', onUp, true);
+  win.addEventListener('pointercancel', onUp, true);
+  win.addEventListener('click', onClick, true);
+  cleanups.push(() => {
+    win.clearTimeout(disarm);
+    win.removeEventListener('pointerup', onUp, true);
+    win.removeEventListener('pointercancel', onUp, true);
+    win.removeEventListener('click', onClick, true);
+  });
+  const html = kit.root.ownerDocument.documentElement;
+  if (!o.inline && (o.autoHide ?? true)) {
+    const sync = (top: string) => {
+      const show = TOUCH_FREE_CONTEXTS.includes(top);
+      if (show === !el.hidden) return;
+      el.hidden = !show;
+      if (show) html.setAttribute(TOUCH_SHOWN_ATTR, 'shown');
+      else {
+        html.removeAttribute(TOUCH_SHOWN_ATTR);
+        release();
+      }
+    };
+    el.hidden = true;
+    sync(kit.input.topContext());
+    cleanups.push(kit.input.onContextChange(sync));
+  }
   return {
     el,
     dispose: () => {
       for (const c of cleanups) c();
-      kit.input.setTouchStick(null);
+      release();
+      if (!o.inline) html.removeAttribute(TOUCH_SHOWN_ATTR);
       el.remove();
     },
   };

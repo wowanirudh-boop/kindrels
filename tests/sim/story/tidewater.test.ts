@@ -12,6 +12,7 @@ import {
   TIDEWATER_CLUE,
   TIDEWATER_FLAVOUR,
   TIDEWATER_HOOK_IDS,
+  TIDEWATER_INTRO,
   TIDEWATER_OBJECTIVE_TEXT,
   TIDEWATER_OBJECTIVES,
   TIDEWATER_SCENE_HOOKS,
@@ -384,7 +385,9 @@ describe('Tidewater’s scenes as world triggers (the playable slice)', () => {
     const { flags, said } = await walk(false);
     for (const f of [TW.storyDone, TW.championship, TW.handoffDone]) expect(flags[f as FlagId], f).toBe(true);
     for (const id of SPINE) expect(flags[`${id}-seen` as FlagId], id).toBe(true);
-    expect(said[0]).toMatch(/^Wren Alder: /);
+    // The region intro's title box comes first, then Wren Alder greets the player.
+    expect(said[0]).toBe(`${TIDEWATER_INTRO.title.name}: ${TIDEWATER_INTRO.title.line}`);
+    expect(said[1]).toMatch(/^Wren Alder: /);
     expect(said.join('\n')).toContain('It chose you back');
   });
 

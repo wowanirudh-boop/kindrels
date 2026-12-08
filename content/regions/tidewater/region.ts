@@ -2,7 +2,7 @@
  * The Tidewater Delta (world-regions draft §9; tracks T21 and R1). Signature landscape: the
  * mangrove delta.
  *
- * The whole region: five towns (Stiltmoor, Lantern Market, Saltreach, Upriver Mill, Delta
+ * The whole region: the gate village Cradlewater (the hub arch opens there), five towns (Stiltmoor, Lantern Market, Saltreach, Upriver Mill, Delta
  * Crown), eight routes across all six climates, three underground areas, two landmark
  * interiors and six hall buildings. Delta Crown arena, the championship venue, is a `venue`
  * area off Delta Crown.
@@ -18,6 +18,11 @@ const item = (id: string) => id as ItemId;
 
 /** Every Tidewater area id: towns, routes, underground, landmark interiors, halls and the venue. */
 export const TIDEWATER_AREAS = {
+  /**
+   * The gate village the hub's east arch opens into (track ENTRY-tidewater): a friendly first
+   * stop with a healer and a store and no hall. Kept apart from the sketch's five towns.
+   */
+  gate: ['cradlewater'],
   towns: ['stiltmoor', 'lantern-market', 'saltreach', 'upriver-mill', 'delta-crown'],
   routes: [
     'glasswater-flats',
@@ -79,6 +84,7 @@ export const TIDEWATER_REGION: RegionDef = {
     arid: [area('leeward-dunes'), area('saltreach')],
     // Delta mouth and tidal flats.
     coast: [
+      area('cradlewater'),
       area('stiltmoor'),
       area('glasswater-flats'),
       area('eveningtide-flats'),
@@ -90,7 +96,7 @@ export const TIDEWATER_REGION: RegionDef = {
     // Mangrove and riverine forest (the signature landscape).
     forest: [area('rootwater-mangrove'), area('fogreed-maze')],
   },
-  hubArea: area('stiltmoor'),
+  hubArea: area('cradlewater'),
   venueArea: area('delta-crown-arena'),
   /** The hall definitions (trainers, master) are track T24's; see `TIDEWATER_HALL_BUILDINGS`. */
   hallIds: [] as HallId[],

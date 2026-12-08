@@ -2,10 +2,11 @@
  * The Terrace Highlands (world-regions draft §9; track R2). Signature landscape: the terraced
  * valley and its mountain walls.
  *
- * The whole region's world: five towns (Stepvale with the gate, Mistcloister, Ropehang,
- * Saltstair, Mirrormere), eight routes, two underground areas (the monastery cellars and the ice
- * caves), the six hall buildings and the championship venue. Every climate has an area and a
- * habitat, so the full `validateRegion` passes with no skipped codes.
+ * The whole region's world: six towns (Barleygate, the gate village where the arch from the hub
+ * opens; Stepvale with the first hall; Mistcloister, Ropehang, Saltstair, Mirrormere), eight
+ * routes, two underground areas (the monastery cellars and the ice caves), the six hall
+ * buildings and the championship venue. Every climate has an area and a habitat, so the full
+ * `validateRegion` passes with no skipped codes.
  *
  * Plain data, not a registry pack: a pack would need the travel items' definitions, which
  * belong to the items track. The game and the tests read this module directly.
@@ -19,6 +20,7 @@ const item = (id: string) => id as ItemId;
 
 /** Every area, in the order a first visit meets them (towns, routes, underground, halls, venue). */
 export const TERRACE_AREAS = [
+  'barleygate',
   'stepvale',
   'barley-terraces',
   'prayer-flag-ridge',
@@ -67,12 +69,19 @@ export const TERRACE_REGION: RegionDef = {
       area('mirrormere-court'),
       area('ice-caves'),
     ],
-    plains: [area('stepvale'), area('barley-terraces'), area('prayer-flag-ridge'), area('ropehang')],
+    plains: [
+      area('barleygate'),
+      area('stepvale'),
+      area('barley-terraces'),
+      area('prayer-flag-ridge'),
+      area('ropehang'),
+    ],
     arid: [area('dustwind-plateau')],
     coast: [area('broken-aqueduct'), area('saltstair')],
     forest: [area('cloudwood'), area('mistcloister'), area('monastery-cellars')],
   },
-  hubArea: area('stepvale'),
+  /** The arrival town: the gate village, a friendly town with no hall (track ENTRY-terrace). */
+  hubArea: area('barleygate'),
   venueArea: area('mirrormere-court'),
   /** The six halls in story order (track T24, `./trainers/halls.ts`); R2 built the buildings. */
   hallIds: [...TERRACE_HALL_IDS],

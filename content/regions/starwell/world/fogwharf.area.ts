@@ -107,6 +107,10 @@ export const AREA = defineArea({
     },
     { kind: 'npc', id: 'fogwharf-angler', x: 26, y: 17, facing: 'down' },
     { kind: 'npc', id: 'wharf-kid', x: 8, y: 11, facing: 'right' },
+    // More townsfolk (track ENTRY-starwell).
+    { kind: 'npc', id: 'net-mender', x: 27, y: 10, facing: 'down' },
+    { kind: 'npc', id: 'fog-poet', x: 33, y: 8, facing: 'down' },
+    { kind: 'npc', id: 'salt-trader', x: 25, y: 20, facing: 'down' },
   ],
   spawn: { x: 2, y: 14, facing: 'right' },
 });

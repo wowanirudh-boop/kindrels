@@ -149,6 +149,8 @@ export const AREA = defineArea({
     },
   ],
   objects: [
+    // Services, townsfolk and travellers (track ENTRY-terrace).
+    { kind: 'npc', id: 'ice-climber', x: 25, y: 20, facing: 'left' },
     {
       kind: 'sign',
       id: 'route-sign',

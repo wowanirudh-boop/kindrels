@@ -59,6 +59,7 @@ export const AREA = defineArea({
     { edge: 'down', areaId: 'fossil-cliffs', offset: 0, range: [30, 33] },
   ],
   objects: [
+    { kind: 'npc', id: 'redrock-prospector', x: 26, y: 22, facing: 'down' },
     {
       kind: 'sign',
       id: 'mesa-sign',

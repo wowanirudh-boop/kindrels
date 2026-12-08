@@ -89,6 +89,9 @@ export const AREA = defineArea({
       text: 'Sun-clock pillars: the shadows still keep the hours.',
     },
     { kind: 'sign', id: 'tomb-sign', x: 31, y: 6, text: 'Old tombs. The inner galleries are dark.' },
+    // Travellers with tips (track ENTRY-starwell).
+    { kind: 'npc', id: 'dune-hiker', x: 24, y: 10, facing: 'down' },
+    { kind: 'npc', id: 'pillar-surveyor', x: 45, y: 20, facing: 'left' },
   ],
   habitats: [
     { habitatId: 'glass-dunes-scrub', rect: [6, 3, 16, 7] },

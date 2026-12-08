@@ -51,6 +51,8 @@ export const AREA = defineArea({
     { kind: 'item', id: 'rack-treads', x: 14, y: 13, itemId: 'dune-treads', via: 'npc' },
     { kind: 'npc', id: 'scrubreach-nomad', x: 14, y: 12, facing: 'down' },
     { kind: 'sign', id: 'route-sign', x: 3, y: 11, text: 'Scrubreach. Water is two days behind you.' },
+    // A traveller with tips (track ENTRY-canopy).
+    { kind: 'npc', id: 'scrubreach-traveller', x: 38, y: 10, facing: 'down' },
   ],
   habitats: [
     { habitatId: 'scrubreach-thorns', rect: [6, 3, 12, 6] },

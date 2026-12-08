@@ -50,6 +50,7 @@ export const AREA = defineArea({
     { id: 'core-mouth', x: 50, y: 15, to: { areaId: 'hollow-core-upper', warpId: 'mouth' }, exit: 'left' },
   ],
   objects: [
+    { kind: 'npc', id: 'survey-hiker', x: 7, y: 16, facing: 'up' },
     { kind: 'item', id: 'survey-pick', x: 14, y: 19, itemId: 'survey-pick' },
     { kind: 'sign', id: 'route-sign', x: 9, y: 11, text: 'Kiln Atoll.' },
     { kind: 'sign', id: 'wall-sign', x: 33, y: 13, text: 'Beyond the wall: the core.' },

@@ -97,6 +97,8 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'lock-sign', x: 38, y: 24, text: 'Lock Nine: the basin lock. Mind the step.' },
     { kind: 'npc', id: 'canal-lineman', x: 24, y: 7, facing: 'down' },
     { kind: 'npc', id: 'canal-kid', x: 8, y: 13, facing: 'left' },
+    { kind: 'npc', id: 'canal-ferry-hand', x: 20, y: 10, facing: 'down' },
+    { kind: 'npc', id: 'canal-angler', x: 35, y: 20, facing: 'down' },
   ],
   habitats: [{ habitatId: 'canal-basin', rect: [1, 22, 42, 7] }],
   spawn: { x: 21, y: 10, facing: 'down' },

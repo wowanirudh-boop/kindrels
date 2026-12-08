@@ -55,6 +55,7 @@ export const AREA = defineArea({
     { edge: 'right', areaId: 'rootgather', offset: 0, range: [15, 18] },
   ],
   objects: [
+    { kind: 'npc', id: 'greatroot-hiker', x: 26, y: 14, facing: 'right' },
     {
       kind: 'sign',
       id: 'fringe-sign',

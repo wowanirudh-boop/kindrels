@@ -12,7 +12,7 @@ export const CANOPY_SPEAKERS: readonly SpeakerDef[] = [
     name: 'Ranger Oriel Fenn',
     portrait: 'portrait/ranger-fenn',
     voiceNote:
-      'Rootfall’s gate ranger, who also hands out the Grapple Line. Brisk, outdoorsy, fond of warnings about roots and heads. Greets by reputation tier.',
+      'The gate ranger at Mossgate, the village where travellers from the hub arrive. Meets every newcomer, says where things are. Brisk, outdoorsy, fond of warnings about roots and heads. Greets by reputation tier.',
   },
   {
     id: speakerId('runner-pia'),

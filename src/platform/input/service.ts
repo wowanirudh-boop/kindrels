@@ -65,6 +65,7 @@ export class WindowInput implements InputService {
   private readonly stack: Context[] = [{ id: ROOT_CONTEXT, subs: new Map() }];
   private device: InputDevice = 'keyboard';
   private readonly deviceListeners = new Set<(d: InputDevice) => void>();
+  private readonly contextListeners = new Set<(top: string) => void>();
   /** Last seen gamepad button and stick-direction states, for edge detection. */
   private readonly padSeen = new Map<string, boolean>();
   private padStick: Vec2 = { x: 0, y: 0 };
@@ -132,9 +133,13 @@ export class WindowInput implements InputService {
   pushContext(id: string): Unsubscribe {
     const ctx: Context = { id, subs: new Map() };
     this.stack.push(ctx);
+    this.contextChanged();
     return () => {
       const i = this.stack.indexOf(ctx);
-      if (i > 0) this.stack.splice(i, 1);
+      if (i > 0) {
+        this.stack.splice(i, 1);
+        this.contextChanged();
+      }
       ctx.subs.clear();
     };
   }
@@ -144,6 +149,17 @@ export class WindowInput implements InputService {
   /** The id of the context that receives presses now. */
   topContext(): string {
     return this.top().id;
+  }
+
+  /**
+   * Calls `cb` with the top context's id whenever a context is pushed or popped (the touch
+   * controls hide while a modal context, such as a dialogue or a menu, is on top).
+   */
+  onContextChange(cb: (top: string) => void): Unsubscribe {
+    this.contextListeners.add(cb);
+    return () => {
+      this.contextListeners.delete(cb);
+    };
   }
 
   onDeviceChange(cb: (d: InputDevice) => void): Unsubscribe {
@@ -273,6 +289,11 @@ export class WindowInput implements InputService {
   private listen(t: Listenable, type: string, fn: Listener): void {
     t.addEventListener(type, fn, CAPTURE);
     this.listeners.push([t, type, fn]);
+  }
+
+  private contextChanged(): void {
+    const id = this.top().id;
+    for (const cb of [...this.contextListeners]) cb(id);
   }
 
   private top(): Context {

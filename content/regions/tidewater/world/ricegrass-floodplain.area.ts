@@ -51,6 +51,8 @@ export const AREA = defineArea({
   ],
   objects: [
     { kind: 'sign', id: 'route-sign', x: 3, y: 13, text: 'Ricegrass Floodplain. Keep to the dikes.' },
+    // Track ENTRY-tidewater: a traveller with tips.
+    { kind: 'npc', id: 'dike-hiker', x: 10, y: 13, facing: 'down' },
   ],
   habitats: [
     { habitatId: 'floodplain-ricegrass', rect: [6, 4, 14, 6] },

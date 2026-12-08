@@ -11,6 +11,8 @@ import { SW } from './spine';
 
 /** The hook ids this story uses (names from the region track's `STARWELL_STORY_HOOKS`). */
 export const STARWELL_HOOK_IDS = [
+  // Wayspring's arrival is the region intro, a world trigger (`STARWELL_INTRO`); no scene binds it.
+  'starwell-arrive-wayspring',
   'starwell-arrive-oasis-rest',
   'starwell-arrive-canyonmouth',
   'starwell-arrive-grassreach',
@@ -137,12 +139,12 @@ export const STARWELL_OBJECTIVES: readonly ObjectiveDef[] = [
 
 /** English text for the objective keys, for the strings table (ui-ux owns the table). */
 export const STARWELL_OBJECTIVE_TEXT: Readonly<Record<string, string>> = {
-  'objective.starwell.arrive': 'Find your feet in Oasis Rest.',
-  'objective.starwell.caravan': 'Visit Duneward’s caravan camp by the salt lake.',
-  'objective.starwell.claim': 'See the crater claim in the Ember Fields.',
-  'objective.starwell.observatory': 'Hear the observatory out in Starwell.',
-  'objective.starwell.tombs': 'Check the seals in the sun tombs.',
-  'objective.starwell.vault': 'Read the old charts in the starfall vault.',
+  'objective.starwell.arrive': 'Meet the oasis keeper in Oasis Rest, east of Wayspring.',
+  'objective.starwell.caravan': 'Visit Duneward’s caravan camp by the salt lake, south of Oasis Rest.',
+  'objective.starwell.claim': 'See the crater claim in the Ember Fields, up the slot canyon.',
+  'objective.starwell.observatory': 'Hear the observatory out in Starwell, north up the range.',
+  'objective.starwell.tombs': 'Check the seals in the sun tombs. Bring a glow lantern.',
+  'objective.starwell.vault': 'Read the old charts in the starfall vault on the range.',
   'objective.starwell.dais': 'Meet Quell at the guardian’s dais in the sun tombs.',
   'objective.starwell.championship': 'Enter the championship at the observatory arena.',
   'objective.starwell.handoff': 'Say your goodbyes at the observatory arena.',

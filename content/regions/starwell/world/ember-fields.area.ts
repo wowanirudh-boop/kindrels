@@ -104,6 +104,8 @@ export const AREA = defineArea({
     },
     { kind: 'sign', id: 'hall-sign', x: 21, y: 22, text: 'Ember Hall: fire.' },
     { kind: 'sign', id: 'camp-sign', x: 36, y: 21, text: 'Prospectors: claims staked here.' },
+    // Travellers with tips (track ENTRY-starwell).
+    { kind: 'npc', id: 'ember-pilgrim', x: 5, y: 14, facing: 'down' },
   ],
   habitats: [
     { habitatId: 'ember-fields-cinder', rect: [8, 4, 16, 8] },

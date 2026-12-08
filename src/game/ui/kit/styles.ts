@@ -137,11 +137,23 @@ export const KIT_CSS = `
 .kr-toast{background:var(--kr-ink);color:var(--kr-paper);padding:${dp(8)} ${dp(16)};border-radius:${dp(8)};border-left:${dp(6)} solid var(--kr-focus);transition:opacity var(--kr-dur-base)}
 .kr-toast--success{border-left-color:var(--kr-hp-good)}.kr-toast--warn{border-left-color:var(--kr-hp-low)}
 .kr-toast--out{opacity:0}
-.kr-textbox{position:absolute;left:max(var(--kr-safe-left),${dp(12)});right:max(var(--kr-safe-right),${dp(12)});bottom:max(var(--kr-safe-bottom),${dp(12)});background:var(--kr-paper);border:${dp(3)} solid var(--kr-ink);border-radius:${dp(14)};padding:${dp(12)} ${dp(16)};min-height:${dp(120)}}
+/* --kr-touch-gutter-*: space reserved for on-screen touch controls (set by the touch track; 0 by default). */
+.kr-textbox{position:absolute;left:calc(max(var(--kr-safe-left),${dp(12)}) + var(--kr-touch-gutter-left,0px));right:calc(max(var(--kr-safe-right),${dp(12)}) + var(--kr-touch-gutter-right,0px));bottom:calc(max(var(--kr-safe-bottom),${dp(12)}) + var(--kr-touch-gutter-bottom,0px));background:var(--kr-paper);border:${dp(3)} solid var(--kr-ink);border-radius:${dp(14)};padding:${dp(14)} ${dp(18)} ${dp(12)};min-height:${dp(120)};box-shadow:0 ${dp(5)} 0 rgba(27,23,18,.55);animation:kr-textbox-in var(--kr-dur-fast) ease-out}
+.kr-textbox--speaker{margin-top:${dp(18)};padding-top:${dp(20)}}
 .kr-textbox__advance{position:absolute;inset:0;background:none;border:0;border-radius:inherit;cursor:pointer}
-.kr-textbox__speaker{font-family:Fredoka,sans-serif;font-weight:600;color:var(--kr-accent)}
-.kr-textbox__text{margin:${dp(4)} 0;font-size:var(--kr-fs-l);position:relative;pointer-events:none}
-.kr-textbox__more{position:absolute;right:${dp(16)};bottom:${dp(8)}}
+.kr-root .kr-textbox__advance[data-kr-ring],.kr-root .kr-textbox__advance:focus-visible{box-shadow:none}
+.kr-textbox__speaker{position:absolute;top:${dp(-17)};left:${dp(18)};max-width:calc(100% - ${dp(36)});overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-family:Fredoka,sans-serif;font-weight:600;font-size:var(--kr-fs-m);color:var(--kr-accent-ink);background:var(--kr-accent);
+  border:${dp(3)} solid var(--kr-ink);border-radius:${dp(10)};padding:${dp(1)} ${dp(14)};pointer-events:none}
+.kr-textbox__text{margin:${dp(4)} 0;font-size:var(--kr-fs-l);line-height:1.4;position:relative;pointer-events:none}
+.kr-textbox__more{position:absolute;right:${dp(14)};bottom:${dp(8)};display:inline-flex;align-items:center;gap:${dp(6)};pointer-events:none;font-weight:800}
+.kr-textbox__more[hidden]{display:none}
+.kr-textbox__more .kr-keyhint__glyph{font-size:var(--kr-fs-xs)}
+.kr-textbox__arrow{display:inline-block;color:var(--kr-accent);animation:kr-bob 900ms ease-in-out infinite}
+@keyframes kr-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(${dp(4)})}}
+@keyframes kr-textbox-in{from{opacity:0;transform:translateY(${dp(10)})}to{opacity:1;transform:none}}
+.kr-root[data-kr-motion="minimal"] .kr-textbox__arrow,.kr-root[data-kr-motion="minimal"] .kr-textbox{animation:none}
+@media (prefers-reduced-motion:reduce){.kr-textbox__arrow{animation:none}}
 .kr-textbox__choices{position:relative;display:flex;flex-wrap:wrap;gap:${dp(8)}}
 
 /* Text editor and on-screen keyboard */
@@ -159,6 +171,8 @@ export const KIT_CSS = `
 .kr-touch{position:fixed;inset:0;pointer-events:none;z-index:var(--kr-z-touch);display:grid;
   padding:var(--kr-safe-top) max(var(--kr-safe-right),${dp(12)}) max(var(--kr-safe-bottom),${dp(12)}) max(var(--kr-safe-left),${dp(12)});
   grid-template:"menu menu" auto ". ." 1fr "move act" auto / 1fr 1fr}
+.kr-touch[hidden]{display:none}
+:root[data-kr-touch="shown"] .kr-toasts{top:calc(var(--kr-safe-top) + max(44px, ${dp(64)}) + ${dp(12)})}
 .kr-touch--inline{position:relative;inset:auto;height:${dp(260)};border:var(--kr-line-w) dashed var(--kr-line);border-radius:${dp(14)}}
 .kr-touch--left{grid-template:"menu menu" auto ". ." 1fr "act move" auto / 1fr 1fr}
 .kr-root[data-kr-layout="portrait"] .kr-touch:not(.kr-touch--inline){grid-template-rows:auto 1fr ${dp(196)}}

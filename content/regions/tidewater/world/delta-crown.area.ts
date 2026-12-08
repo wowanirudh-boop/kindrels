@@ -35,7 +35,7 @@ export const AREA = defineArea({
     'TPPPPPPPPPPPHHHHHHPPPPPPPPPPPPPP===PPPHHHHHHPPPT',
     'TPPPPPPPPPPPHHHHHHPPPPPPPPPPPPPP===PPPHHHHHHPPPT',
     'TPPPPPPPPPPPHHHHHHPPPPPPPPPPPPPP===PPPPPPPPPPPPT',
-    'TPPPPPPPPPPPPPPPPPPPPPPPPPHHHHPP===PPPPPPPPPPPPT',
+    'TPPPPPPPPPPPPkkPkkPPPPPPPPHHHHPP===PPPPPPPPPPPPT',
     'TPPPPPPPPPPPPPPPPPPPPPPPPPHHHHPP===PPPPPPPPPPPPT',
     'TPPP~~~~~~~PPPPPPPPPPPPPPPHHHHPP===PPPPPPPPPPPPT',
     'TPPP~~~~~~~PPPPPPPPPPPPPPPHHHHPP===PPPPPPPPPPPPT',
@@ -90,6 +90,17 @@ export const AREA = defineArea({
   objects: [
     { kind: 'sign', id: 'town-sign', x: 3, y: 13, text: 'Delta Crown.' },
     { kind: 'sign', id: 'arena-sign', x: 22, y: 7, text: 'The championship arena.' },
+    // Track ENTRY-tidewater: services, townsfolk and travellers.
+    { kind: 'npc', id: 'crown-healer', x: 40, y: 21, facing: 'down' },
+    { kind: 'sign', id: 'healer-sign', x: 37, y: 21, text: 'Healer: rest before the arena. Free.' },
+    { kind: 'npc', id: 'crown-shop-clerk', x: 15, y: 22, facing: 'down' },
+    { kind: 'sign', id: 'shop-sign', x: 11, y: 22, text: 'Arena store: orbs, salves and charms.' },
+    { kind: 'npc', id: 'arena-porter', x: 20, y: 9, facing: 'down' },
+    { kind: 'npc', id: 'ship-spotter', x: 37, y: 10, facing: 'right' },
+    { kind: 'npc', id: 'crown-gardener', x: 6, y: 19, facing: 'down' },
+    { kind: 'npc', id: 'ticket-seller', x: 28, y: 12, facing: 'down' },
+    { kind: 'npc', id: 'retired-trainer', x: 44, y: 25, facing: 'left' },
+    { kind: 'npc', id: 'channel-fisher', x: 11, y: 26, facing: 'left' },
   ],
   spawn: { x: 2, y: 14, facing: 'right' },
 });

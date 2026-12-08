@@ -53,6 +53,7 @@ export const AREA = defineArea({
   ],
   objects: [
     { kind: 'sign', id: 'route-sign', x: 21, y: 30, text: 'Slagfield. The smokestacks run day and night.' },
+    { kind: 'npc', id: 'slag-traveller', x: 24, y: 30, facing: 'up' },
   ],
   habitats: [
     { habitatId: 'slagfield-ash', rect: [4, 6, 14, 10] },

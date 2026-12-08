@@ -114,6 +114,8 @@ export const AREA = defineArea({
     },
     { kind: 'sign', id: 'hall-sign', x: 35, y: 21, text: 'Headwater Hall: ice.' },
     { kind: 'sign', id: 'cliff-sign', x: 19, y: 11, text: 'The shelf above needs a hooked line.' },
+    // Track ENTRY-tidewater: a traveller with tips.
+    { kind: 'npc', id: 'pass-hiker', x: 14, y: 37, facing: 'right' },
   ],
   habitats: [
     { habitatId: 'headwater-snowfield', rect: [4, 30, 10, 6] },

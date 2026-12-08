@@ -103,7 +103,11 @@ const arrival = scene('iron-capital-arrival', R, SKY_SHELF_HANDOFF, [
     [say('kasimir', 'Fair. Clean. You have not been listening to rumours. Good.')],
     [say('kasimir', 'Fair. Clean. You will win the next one; I can tell. Good.')],
   ),
-  say('kasimir', 'Depot Row is north, past the smokestacks. My father runs the depot there.'),
+  say(
+    'kasimir',
+    'My father runs the depot on Depot Row. Meet me there.',
+    'Go north up Smelter Road, then east past the smokestacks.',
+  ),
   setFlag(IC.arrived),
 ]);
 
@@ -132,7 +136,11 @@ const depot = scene('iron-capital-depot', R, IC.arrived, [
   say('kasimir', 'Fourteen names on this sheet. I know nine of them from the championship boards.'),
   say('kasimir', 'That is not blind. Rule: a draw is blind. Reason: …I don’t have the reason any more.'),
   say('nadia', 'Kasimir! There you are. We need you both. Somewhere quiet.'),
-  say('nadia', 'The metro, under the city. Someone wants to meet you.', 'Please don’t bring the adjutant.'),
+  say(
+    'nadia',
+    'Someone wants to meet you in the metro. Please don’t bring the adjutant.',
+    'The stair is on the south side of the Foundry Ward.',
+  ),
   setFlag(IC.depotSeen),
 ]);
 
@@ -156,7 +164,11 @@ const metro = scene('iron-capital-metro', R, IC.depotSeen, [
   ),
   say('kasimir', 'The Speaker. Lenora Fisk. The Marshal answers to the Assembly, on paper.'),
   say('nadia', 'Then we put it on paper. The ledger, and proof the lottery isn’t blind. Out loud.'),
-  say('hale', 'You have until draw night. Then we open the doors.'),
+  say(
+    'hale',
+    'You have until draw night. Then we open the doors.',
+    'Your Speaker sits under the clock tower, in the Old Quarter. Go.',
+  ),
   setFlag(IC.frontMet),
 ]);
 
@@ -184,8 +196,8 @@ const assembly = scene('iron-capital-assembly', R, IC.frontMet, [
   say('fisk', 'I need the other half: the Ministry’s own weighting. Its copied championship records.'),
   say(
     'clock-keeper',
-    'The Ministry files its copies in the old bunker vault, past Depot Row.',
-    'Cold keeps paper.',
+    'The Ministry files its copies in the old bunker vault. Cold keeps paper.',
+    'The bunker door is on Depot Row.',
   ),
   say(
     'fisk',
@@ -247,7 +259,11 @@ const archive = scene('iron-capital-archive', R, IC.planMade, [
       [say('mira-stoll', 'Then report it to the Assembly. I’m sure it will note it.')],
     ],
   ),
-  say('kasimir', 'We have the records. That is what the Speaker asked for.', 'The paper we come back for.'),
+  say(
+    'kasimir',
+    'We have the records. The paper we come back for.',
+    'First, the metro. Hale must hear this before draw night.',
+  ),
   setFlag(IC.recordsFound),
 ]);
 
@@ -271,7 +287,11 @@ const frontBreak = scene('iron-capital-front-break', R, IC.recordsFound, [
   say('hale', 'One night, then. If your Speaker loses her nerve, we open the doors at dawn.'),
   say('hale', 'Nadia. You were the best of us at the pickets. Don’t let them make you a mascot.'),
   say('nadia', 'Then we’ll keep arguing. We’re still not quitting.'),
-  say('front-runner', 'The line’s power runs through our junction. We’ll put it back. Trains by morning.'),
+  say(
+    'front-runner',
+    'We’ll put the line’s power back. Trains by morning.',
+    'Draw night is now. Get to Depot Row and hold the trains.',
+  ),
   setFlag(IC.frontHeld),
   setFlag(IC.metroRestored),
 ]);
@@ -309,7 +329,11 @@ const depots = scene('iron-capital-depots', R, IC.frontHeld, [
   ),
   say('depot-sergeant', 'The east depot didn’t get the word. They’re loading.'),
   battle(IRON_CAPITAL_TRAINERS.depotGuard, 'story', [
-    say('officer-volk', 'Go on. I’ll ring the other depots myself. Officer to officer.'),
+    say(
+      'officer-volk',
+      'Go on, to the clock tower. The Speaker needs that stair clear.',
+      'I’ll ring the other depots myself. Officer to officer.',
+    ),
   ]),
   setFlag(IC.depotsHeld),
 ]);
@@ -333,7 +357,11 @@ const stoll = scene('iron-capital-stoll', R, IC.depotsHeld, [
       'Procedure is satisfied.',
       'The Marshal asks to see you at the Citadel. Before the Speaker reads.',
     ),
-    say('fisk', 'Go. I’ll be at the horn. I have waited twenty years; I can wait an hour.'),
+    say(
+      'fisk',
+      'Go. The Citadel door is at the north-east of this square.',
+      'I’ll be at the horn. I have waited twenty years; I can wait an hour.',
+    ),
     setFlag(IC.stollBeaten),
   ]),
 ]);
@@ -368,7 +396,11 @@ const kael = scene('iron-capital-kael', R, IC.stollBeaten, [
   ),
   battle(IRON_CAPITAL_TRAINERS.kael, 'boss', [
     say('kael', 'You fought well. I note it. I note everything.'),
-    say('kael', 'I planned for this. The Speaker will read; the Assembly will vote. Let them.'),
+    say(
+      'kael',
+      'I planned for this. The Speaker will read; the Assembly will vote. Let them.',
+      'Go back to the clock tower. You will want to hear it.',
+    ),
     setFlag(IC.kaelBeaten),
   ]),
 ]);
@@ -400,7 +432,11 @@ const resolution = scene('iron-capital-resolution', R, IC.kaelBeaten, [
     'With conscripts aboard. The changed ones from the smokestack yard.',
     'And the sealed case from the vault: the paper, and a copy of the Loom’s inscription.',
   ),
-  say('kasimir', 'He planned for losing. He told us so.'),
+  say(
+    'kasimir',
+    'He planned for losing. He told us so.',
+    'The championship still opens at the Citadel. Enter it. I will.',
+  ),
   when(
     IC.heard,
     [say('fisk', 'You let him make his case. The Assembly will make its own, in the record.')],
@@ -426,7 +462,11 @@ const handoff = scene('iron-capital-handoff', R, IC.championship, [
   say('kasimir', 'One more thing. The harbour office keeps a copy of every course a ship files.'),
   say('kasimir', 'The Iron Fleet filed its course. Rule: every ship files. Reason: so it can be found.'),
   say('kasimir', 'Here. The fleet’s charts. They end at the one place nobody has a map of.'),
-  say('fisk', 'The Assembly cannot follow the Marshal there. The Assembly notes that you can.'),
+  say(
+    'fisk',
+    'The Assembly cannot follow the Marshal there. The Assembly notes that you can.',
+    'Take the charts to the travel desk at the university.',
+  ),
   choose(
     ['We’ll find him.', 'Come with us, Kasimir.'],
     [

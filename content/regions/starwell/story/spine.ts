@@ -106,12 +106,17 @@ const arrival = scene('starwell-arrival', R, 'true', [
     emit(STARTER_OFFER_EVENT, { region: R }),
     say('oasis-keeper', 'It came to you on its own. Good. Out here, that matters.'),
   ]),
+  say('oasis-keeper', 'My well has dropped a hand’s width this month.', 'Never in my life has it done that.'),
   say(
     'oasis-keeper',
-    'My well has dropped a hand’s width this month. Never in my life.',
-    'Ever since they found star-stone in the crater, the ground hums at night.',
+    'They found star-stone in the crater, and now they blast for it.',
+    'The ground hums at night.',
   ),
-  say('oasis-keeper', 'Duneward’s caravan is camped by the salt lake. They’ll tell it better.'),
+  say(
+    'oasis-keeper',
+    'Duneward’s caravan camps by the salt lake, south of town.',
+    'Go and hear them out. They’ll tell it better.',
+  ),
   rivalSlot('arrival'),
   ...flavourAfterSlot(),
   setFlag(SW.arrived),
@@ -123,11 +128,8 @@ const caravan = scene('starwell-caravan', R, SW.arrived, [
     [say('caravan-lead', 'Hesper Vale, Duneward. I know your name. Sit, there’s tea.')],
     [say('caravan-lead', 'A ranked trainer at our fire. Hesper Vale. Duneward is honoured.')],
   ),
-  say(
-    'caravan-lead',
-    'Duneward was a town of stone for three hundred years. Now it’s a town of wagons.',
-    'The old wells cracked. The salt came up. We packed what we could carry.',
-  ),
+  say('caravan-lead', 'Duneward was a stone town for three hundred years.', 'Now it’s a town of wagons.'),
+  say('caravan-lead', 'The old wells cracked. The salt came up.', 'We packed what we could carry.'),
   say('caravan-lead', 'The prospectors blast at the crater every morning. The wells crack every evening.'),
   choose(
     ['Who started the digging?', 'Can the wells be fixed?', 'Where will you go?'],
@@ -137,7 +139,16 @@ const caravan = scene('starwell-caravan', R, SW.arrived, [
       [say('caravan-lead', 'Where the water is. Wherever that turns out to be.')],
     ],
   ),
-  say('caravan-lead', 'Go up to the crater and look for yourself. Moreno talks to anyone.'),
+  say(
+    'caravan-lead',
+    'See the crater for yourself. It’s in the Ember Fields,',
+    'up the slot canyon east of Canyonmouth. Moreno talks to anyone.',
+  ),
+  say(
+    'caravan-lead',
+    'You’ll need a grapple line for the canyon wall.',
+    'The guide in Canyonmouth has them.',
+  ),
   setFlag(SW.caravanMet),
 ]);
 
@@ -147,11 +158,8 @@ const claim = scene('starwell-claim', R, SW.caravanMet, [
     [say('moreno', 'Friend! I’ve read about you. Come see the richest hole in the desert.')],
     [say('moreno', 'A ranked trainer at my claim! Friend, this is the best day of my week.')],
   ),
-  say(
-    'moreno',
-    'Astra stone. Star-stone. A whole seam of it, right there in the crater.',
-    'Two years ago these towns were dying. Now the diggers eat meat on weekdays.',
-  ),
+  say('moreno', 'Star-stone. A whole seam of it, right there in the crater.'),
+  say('moreno', 'Two years ago these towns were dying.', 'Now the diggers eat meat on weekdays.'),
   say('claim-foreman', 'Crates nine to fourteen sealed, boss. Same label as always.'),
   say('moreno', 'One buyer takes all of it, by air. Pays in full, on time. Signs only “S.”'),
   choose(
@@ -171,9 +179,10 @@ const claim = scene('starwell-claim', R, SW.caravanMet, [
   ]),
   say(
     'moreno',
-    'The observatory folk say we’re cracking their tombs. Go up and hear them.',
-    'Then come back and tell me who’s right. I’m paying for lunch either way.',
+    'The observatory folk say we’re cracking their tombs.',
+    'Their town is Starwell, north up the range. Go and hear them.',
   ),
+  say('moreno', 'Then come back and tell me who’s right.', 'I’m paying for lunch either way.'),
   setFlag(SW.claimMet),
 ]);
 
@@ -183,11 +192,8 @@ const observatory = scene('starwell-observatory', R, SW.claimMet, [
     [say('quell', 'Director Quell. You have a few regions behind you. Good. You’ll listen faster.')],
     [say('quell', 'Director Quell. The ranked student. I hope the rankings taught you patience.')],
   ),
-  say(
-    'quell',
-    'Every blast at the crater shakes the sun tombs. Our seismograph counts them.',
-    'Forty-one this month. Thirty-nine. I recounted.',
-  ),
+  say('quell', 'Every blast at the crater shakes the sun tombs.', 'Our seismograph counts them.'),
+  say('quell', 'Forty-one this month. Thirty-nine. I recounted.'),
   say('quell', 'The tombs hold the old wells. You can dig a tomb once. After that it’s a hole.'),
   say('quell', 'I’ve petitioned the towns. Moreno signs everything I send him, unread.'),
   choose(
@@ -198,10 +204,11 @@ const observatory = scene('starwell-observatory', R, SW.claimMet, [
       [say('quell', 'Water channels, sun-clocks, and a dais the builders kept clear for something.')],
     ],
   ),
+  say('quell', 'The tomb-builders wrote of a keeper under the dais. A sleeper.'),
   say(
     'quell',
-    'The tomb-builders wrote of a keeper under the dais. A sleeper.',
-    'Go and check the tomb seals for me. Take a light. Wake nothing.',
+    'Check the tomb seals for me. The stair is by the salt lake.',
+    'Take a glow lantern from Grassreach. Wake nothing.',
   ),
   setFlag(SW.observatoryMet),
 ]);
@@ -209,11 +216,8 @@ const observatory = scene('starwell-observatory', R, SW.claimMet, [
 const guardianWakes = scene('starwell-guardian-wakes', R, SW.observatoryMet, [
   say('digger', 'Atlas! Down here! The blast broke our tunnel into the galleries!'),
   say('digger', 'There’s something under the dais. Something big. And it’s angry.'),
-  say(
-    'digger',
-    'It’s standing up! Sand pouring off its back, and the whole gallery shaking!',
-    'Four of my crew are cut off past the dais. They’re frightened stiff.',
-  ),
+  say('digger', 'It’s standing up! The whole gallery is shaking!'),
+  say('digger', 'Four of my crew are cut off past the dais.', 'They’re frightened stiff.'),
   choose(
     ['Draw its eye. Let the diggers run.', 'Lead them out through the water channels.'],
     [
@@ -234,11 +238,8 @@ const guardianWakes = scene('starwell-guardian-wakes', R, SW.observatoryMet, [
   ),
   rivalSlot('mid'),
   ...flavourAfterSlot(),
-  say(
-    'moreno',
-    'Quell keeps old charts in a vault under the range. If anyone wrote down how to calm',
-    'that thing, it’s her tomb-builders. Go. I’ll keep my crews out.',
-  ),
+  say('moreno', 'Quell keeps old charts in the starfall vault,', 'in the rocks on the Observatory Range.'),
+  say('moreno', 'If anyone wrote down how to calm that thing, it’s them.', 'Go. I’ll keep my crews out.'),
   setFlag(SW.guardianWoke),
 ]);
 
@@ -246,10 +247,14 @@ const starChart = scene('starwell-star-chart', R, SW.guardianWoke, [
   say('quell', 'You woke it. No, the blasting woke it. You got everyone out. I heard.'),
   say(
     'quell',
-    'These charts are three hundred years old. Some of those stars have moved.',
-    'This one hasn’t. Look: a line across the sky, falling. The Starfall.',
+    'These charts are three hundred years old.',
+    'Look: a line across the sky, falling. The Starfall.',
   ),
-  say('quell', 'And here, pieces breaking off. Most come down. These ones the builders marked as staying.'),
+  say(
+    'quell',
+    'And here, pieces breaking off. Most came down.',
+    'These ones, the builders marked as staying.',
+  ),
   say('quell', 'The Starfall came from there. And some of it never came down.'),
   choose(
     ['Copy the falling star.', 'Copy the pieces that stayed.'],
@@ -262,16 +267,21 @@ const starChart = scene('starwell-star-chart', R, SW.guardianWoke, [
   setFlag(SW.clue),
   say(
     'quell',
-    'The margin note, here: “The keeper rests while the wells are quiet. Do not dig the wells.”',
-    'Simple. They wrote it for us, I think.',
+    'The note in the margin: “The keeper rests while the wells',
+    'are quiet. Do not dig the wells.”',
   ),
-  say('quell', 'Moreno’s crews mean to seal the guardian in. Meet me at the dais before they do.'),
+  say('quell', 'Simple. They wrote it for us, I think.'),
+  say(
+    'quell',
+    'Moreno’s crews mean to seal the guardian in.',
+    'Meet me at the guardian’s dais in the sun tombs, before they do.',
+  ),
 ]);
 
 const confrontation = scene('starwell-confrontation', R, SW.clue, [
-  say('moreno', 'Friend. Director. The crews have charges set. We wall it in and we go back to work.'),
-  say('quell', 'Wall it in and you crack every well under Duneward. The builders’ note says so.'),
-  say('moreno', 'Two years ago this desert was dying. I can’t send three hundred diggers home on a note.'),
+  say('moreno', 'Friend. Director. The charges are set.', 'We wall it in and go back to work.'),
+  say('quell', 'Wall it in and you crack every well under Duneward.', 'The builders’ note says so.'),
+  say('moreno', 'This desert was dying two years ago.', 'I can’t send three hundred diggers home on a note.'),
   choose(
     ['Hear him out.', 'Stand firm.'],
     [
@@ -309,14 +319,22 @@ const resolution = scene('starwell-resolution', R, SW.guardianCalmed, [
       [say('quell', 'The charts again. I like this student. Moreno, sign under the well line.')],
     ],
   ),
-  say('moreno', 'Signed. Grumbling, but signed. Write that down: grumbling.'),
   say('claim-foreman', 'Boss. The airship’s here for crates fifteen to twenty. Same label.'),
-  say('moreno', 'Send it back empty. Tell “S.” the desert has a charter now. Last shipment’s cancelled.'),
+  say(
+    'moreno',
+    'Signed, grumbling. And send that airship back empty.',
+    'Tell “S.” the desert has a charter now. Last shipment’s cancelled.',
+  ),
   say('caravan-lead', 'The wells will fill again, given time. Duneward can stop where it stands.'),
   when(
     SW.heard,
     [say('moreno', 'You listened to me first. Not many do, friend. I won’t forget it.')],
     [say('moreno', 'You stood your ground against me. Fair. My grandmother would have liked you.')],
+  ),
+  say(
+    'quell',
+    'The desert’s business is settled. The observatory arena in Starwell',
+    'will open its bracket to you now. Go when you’re ready.',
   ),
   setFlag(SW.storyDone),
 ]);
@@ -362,10 +380,11 @@ const canyonmouth = scene('starwell-canyonmouth', R, SW.arrived, [
     [say('canyon-guide', 'The travelling student. Heard of you. The canyon hasn’t. Welcome.')],
     [say('canyon-guide', 'A ranked trainer in Canyonmouth. The walls are still taller than you.')],
   ),
+  say('canyon-guide', 'Since the blasting started, the red wall sheds a rock a day.'),
   say(
     'canyon-guide',
-    'Since the blasting started, the red wall sheds a rock a day.',
-    'Good for the climbing trade. Bad for the climbers.',
+    'The hall here trains Rock types.',
+    'Grapple lines for the slot canyon are in my crate.',
   ),
 ]);
 
@@ -373,23 +392,20 @@ const grassreach = scene('starwell-grassreach', R, SW.arrived, [
   say('grassreach-lamplighter', 'The sun-clock pillars run three minutes slow since the crater shook.'),
   say(
     'grassreach-lamplighter',
-    'The diggers say three minutes is nothing. The observatory says it’s everything.',
-    'I light the lamps at the same time either way.',
+    'The diggers say three minutes is nothing.',
+    'The observatory says it’s everything.',
   ),
+  say('grassreach-lamplighter', 'Going into the sun tombs? Take a glow lantern from my crate.'),
 ]);
 
 const fogwharf = scene('starwell-fogwharf', R, SW.arrived, [
   say('harbourmaster', 'No ship has carried star-stone through this harbour. Not one crate.'),
-  say(
-    'harbourmaster',
-    'It all goes by air, inland, over the fog. Whoever buys it doesn’t like harbours.',
-    'Or harbourmasters. Can’t think why.',
-  ),
+  say('harbourmaster', 'It all goes by air, inland, over the fog.', 'Whoever buys it doesn’t like harbours.'),
 ]);
 
 const starwellTown = scene('starwell-dome-city', R, SW.arrived, [
   say('dome-apprentice', 'Welcome to Starwell. The Director is in the dome. She is always in the dome.'),
-  say('dome-apprentice', 'Visitors by arrangement. If you have no arrangement, look busy and follow me.'),
+  say('dome-apprentice', 'Visitors by arrangement.', 'No arrangement? Look busy and follow me to the dome.'),
 ]);
 
 const venue = scene('starwell-venue', R, SW.arrived, [

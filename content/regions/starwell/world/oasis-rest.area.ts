@@ -1,6 +1,6 @@
 /**
- * Oasis Rest (track R3; world-regions draft §9): the caravan town at the spring, where the
- * region gate from the hub opens on the west end of the main road. The trader's counter hands over
+ * Oasis Rest (track R3; world-regions draft §9): the caravan town at the spring. The main road
+ * comes in from Wayspring, the gate village to the west (track ENTRY-starwell). The trader's counter hands over
  * the Dune Treads. The road runs east into Glass Dunes, north onto the steppe and south to the salt
  * lake; Nightwatch Hall (the night battlefield) stands in the north-east.
  */
@@ -27,9 +27,9 @@ export const AREA = defineArea({
     '#...Y........Y....____.....HHHHH..HHHH.#',
     '#.......Y.........____.....HHHHH..HHHH.#',
     '#.................____..................',
-    '#_______________________________________',
-    'yy______________________________________',
-    '#_______________________________________',
+    '________________________________________',
+    '________________________________________',
+    '________________________________________',
     '#........_........____..................',
     '#........_........____..................',
     '#..HHHHHH_.kkkkkkk____......HHHHHH.....#',
@@ -75,15 +75,15 @@ export const AREA = defineArea({
     '                                        ',
   ],
   warps: [
-    { id: 'hub-gate', x: 0, y: 13, to: { areaId: 'campus', warpId: 'starwell-arch' }, exit: 'right' },
     { id: 'hall-door', x: 31, y: 6, to: { areaId: 'nightwatch-hall', warpId: 'entrance' }, exit: 'down' },
   ],
   seams: [
+    // West: Wayspring, the gate village, and the hub arch beyond it (track ENTRY-starwell).
+    { edge: 'left', areaId: 'wayspring', offset: 0, range: [12, 15] },
     { edge: 'right', areaId: 'glass-dunes', offset: 0, range: [11, 17] },
     { edge: 'up', areaId: 'steppe-road', offset: 0, range: [14, 26] },
     { edge: 'down', areaId: 'salt-lake-shore', offset: 0, range: [14, 26] },
   ],
-  gates: [{ id: 'to-hub', x: 0, y: 13, to: { areaId: 'campus', warpId: 'starwell-arch' }, leadsTo: 'hub' }],
   objects: [
     { kind: 'item', id: 'treads-crate', x: 16, y: 18, itemId: 'dune-treads', via: 'npc' },
     { kind: 'npc', id: 'trader', x: 14, y: 18, facing: 'up' },
@@ -105,6 +105,10 @@ export const AREA = defineArea({
     },
     { kind: 'npc', id: 'oasis-nomad', x: 24, y: 10, facing: 'left' },
     { kind: 'npc', id: 'petition-courier', x: 25, y: 16, facing: 'left' },
+    // More townsfolk (track ENTRY-starwell).
+    { kind: 'npc', id: 'pool-child', x: 14, y: 5, facing: 'left' },
+    { kind: 'npc', id: 'hall-watcher', x: 36, y: 7, facing: 'left' },
+    { kind: 'npc', id: 'dune-guide', x: 35, y: 16, facing: 'left' },
   ],
   spawn: { x: 2, y: 13, facing: 'right' },
 });

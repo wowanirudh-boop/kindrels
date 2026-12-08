@@ -31,11 +31,11 @@ export const SCREEN_CSS = `
 .kr-pager{justify-content:center}
 
 /* Region mark */
-.kr-region-mark{display:inline-flex;align-items:center;justify-content:center;min-width:${dp(30)};height:${dp(24)};padding:0 ${dp(6)};
-  border-radius:${dp(4)};font-weight:800;font-size:var(--kr-fs-xs);letter-spacing:.04em;clip-path:polygon(0 0,100% 0,100% 70%,50% 100%,0 70%);padding-bottom:${dp(4)}}
+.kr-region-mark{display:inline-flex;align-items:center;justify-content:center;min-width:${dp(30)};height:${dp(22)};padding:0 ${dp(8)};
+  border-radius:${dp(999)};font-weight:800;font-size:var(--kr-fs-xs);white-space:nowrap}
 
 /* Team */
-.kr-team{display:grid;gap:${dp(10)};grid-template-columns:repeat(4,minmax(0,1fr))}
+.kr-team{display:grid;gap:${dp(10)};grid-template-columns:repeat(3,minmax(0,1fr))}
 .kr-root[data-kr-layout="phoneLandscape"] .kr-team{grid-template-columns:repeat(2,minmax(0,1fr))}
 .kr-root[data-kr-layout="portrait"] .kr-team{grid-template-columns:1fr}
 .kr-tcard{display:flex;flex-direction:column;gap:${dp(6)};padding:${dp(8)};border:var(--kr-line-w) solid var(--kr-line);border-radius:${dp(12)};background:var(--kr-card);min-width:0}
@@ -48,6 +48,7 @@ export const SCREEN_CSS = `
 .kr-tcard__types{display:flex;gap:${dp(4)};flex-wrap:wrap}
 .kr-tcard__meta{display:flex;align-items:center;gap:${dp(6)};flex-wrap:wrap}
 .kr-tcard__meta .kr-bar{flex:1 1 ${dp(120)};min-width:${dp(100)}}
+.kr-tcard .kr-btn{white-space:nowrap;padding-left:${dp(10)};padding-right:${dp(10)}}
 .kr-tcard__extra{display:flex;gap:${dp(6)};flex-wrap:wrap}
 .kr-tcard__extra .kr-btn{flex:1}
 .kr-ready-dot{display:inline-flex;align-items:center;padding:0 ${dp(6)};border-radius:${dp(999)};background:var(--kr-ep);color:var(--kr-light);font-size:var(--kr-fs-xs)}

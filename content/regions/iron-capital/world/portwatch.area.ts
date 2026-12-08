@@ -100,6 +100,9 @@ export const AREA = defineArea({
     { kind: 'npc', id: 'harbour-pilot', x: 10, y: 6, facing: 'left' },
     { kind: 'npc', id: 'portwatch-dockhand', x: 11, y: 26, facing: 'left' },
     { kind: 'npc', id: 'portwatch-kid', x: 24, y: 24, facing: 'down' },
+    { kind: 'npc', id: 'portwatch-net-mender', x: 12, y: 15, facing: 'right' },
+    { kind: 'npc', id: 'portwatch-lamp-keeper', x: 28, y: 13, facing: 'down' },
+    { kind: 'npc', id: 'portwatch-sailor', x: 40, y: 24, facing: 'left' },
   ],
   spawn: { x: 21, y: 15, facing: 'down' },
 });

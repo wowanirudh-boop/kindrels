@@ -29,7 +29,7 @@ export const AREA = defineArea({
     '#nnnnnnnnnnnnnnnnnnn____nnnnnnnnnnnnnnnnnnn#',
     '#nnnniiiiiiiiiinnnnn____niiiiiinnnnnnnnnnnn#',
     '#nnnnnnnnnnnnnnnnnnn____nnnnnnnnnnnnnnnnnnn#',
-    '#nnnnnnnnnnnnnnnnnnn____nnnnnnnnnnnnnnnnnnn#',
+    '#nnnnnnnnnnnnnnnnnnn____nnnnnnnnnkkknnnnnnn#',
     '#nnnHHHHHHHnnnnnnnnn____nnnnnnnnHHHHHHHnnnn#',
     '#nnnHHHHHHHnnnnnnnnn____nnnn#nnnHHHHHHHnnnn#',
     '#nnnHHHHHHHnnnnnnnnn____nnnnnnnnHHHHHHHnnnn#',
@@ -96,6 +96,24 @@ export const AREA = defineArea({
     },
   ],
   objects: [
+    // Services, townsfolk and travellers (track ENTRY-terrace).
+    { kind: 'npc', id: 'healer', x: 6, y: 22, facing: 'down' },
+    {
+      kind: 'sign',
+      id: 'rest-house-sign',
+      x: 9,
+      y: 22,
+      text: 'Rest house. The healer looks after tired Kindrels, free.',
+    },
+    { kind: 'npc', id: 'shop-clerk', x: 36, y: 17, facing: 'down' },
+    { kind: 'sign', id: 'shop-sign', x: 37, y: 16, text: 'Mirrormere stores: last shop before the court.' },
+    { kind: 'sign', id: 'lake-sign', x: 24, y: 16, text: 'South: the glacier lake and the ice caves.' },
+    { kind: 'npc', id: 'ice-fisher', x: 5, y: 9, facing: 'down' },
+    { kind: 'npc', id: 'skater', x: 38, y: 8, facing: 'down' },
+    { kind: 'npc', id: 'snow-sweeper', x: 5, y: 13, facing: 'right' },
+    { kind: 'npc', id: 'court-fan', x: 27, y: 9, facing: 'up' },
+    { kind: 'npc', id: 'glacier-guide', x: 40, y: 13, facing: 'left' },
+    { kind: 'npc', id: 'tea-brewer', x: 17, y: 27, facing: 'up' },
     {
       kind: 'sign',
       id: 'town-sign',

@@ -67,7 +67,7 @@ const FORMS = new Map<FormId, FormFacts>(
 
 /** The region's flood fill from the gate, picking up each travel item in turn. */
 function reachWithItems() {
-  const gate = area('harrowhaven');
+  const gate = area(FJORD_REGION.hubArea);
   const from = { areaId: gate.meta.id as AreaId, x: gate.spawn.x, y: gate.spawn.y };
   const everywhere = (a: CompiledArea) => a.meta.regionId === 'fjord';
   const capOf = new Map(FJORD_REGION.travelItems.map((t) => [t.itemId as string, t.capability]));
@@ -99,12 +99,14 @@ function reachWithItems() {
 }
 
 describe('the Fjord Isles areas', () => {
-  it('compiles the hub and every Fjord area, with six climates, five towns, eight routes and six halls', () => {
+  it('compiles the hub and every Fjord area, with six climates, a gate village, five towns, eight routes and six halls', () => {
     expect([...AREAS.keys()].sort()).toEqual(['campus', ...FJORD_AREAS].sort());
     for (const id of FJORD_AREAS) expect(area(id).meta.regionId).toBe('fjord');
     const kinds = (k: string) => own().filter((a) => a.meta.kind === k);
     expect(kinds('route')).toHaveLength(8);
-    expect(kinds('town')).toHaveLength(4);
+    // Four towns plus Gullwick, the gate village (track ENTRY-fjord).
+    expect(kinds('town')).toHaveLength(5);
+    expect(area('gullwick').meta.kind).toBe('town');
     expect(kinds('venue')).toHaveLength(1);
     expect(kinds('underground').length).toBeGreaterThanOrEqual(2);
     expect(kinds('underground').length).toBeLessThanOrEqual(4);
@@ -181,7 +183,7 @@ describe('the Fjord Isles areas', () => {
   it('gates the region by its own items: nothing past the strand and moor needs another region', () => {
     const { from, everywhere } = reachWithItems();
     const dry = floodFill(from, AREAS, new Set(), everywhere);
-    for (const id of ['harrowhaven', 'harrow-strand', 'heather-moor', 'pinecrest'])
+    for (const id of ['gullwick', 'harrowhaven', 'harrow-strand', 'heather-moor', 'pinecrest'])
       expect(dry.has(id as AreaId), id).toBe(true);
     // Water, climbing, light and diving each close something.
     for (const id of ['kelp-sound', 'cliff-walk', 'beaconholm', 'glacier-field', 'northsound', 'sea-caves'])

@@ -4,7 +4,7 @@
  * Signature landscape: the giant-tree forest, with the Origin Tree at its heart.
  *
  * Six climates, as every region has (design document v0.55):
- *  - hot: the volcanic badlands (Emberroot, Cinderfall Road, the First Nest);
+ *  - hot: the volcanic badlands (Wayhearth, Emberroot, Cinderfall Road, the First Nest);
  *  - cold: the primeval glacier (Rimewind Pass, Mirror Lake, Glacier Steps);
  *  - plains: the ancient grassland (Dawnstep Plain, Stonecircle, the World Arena);
  *  - arid: the red-rock desert (Redrock Mesa, the Fossil Cliffs);
@@ -23,6 +23,7 @@ const item = (id: string) => id as ItemId;
 
 /** Every outdoor and underground area, in walking order from the region gate. */
 export const FIRST_WILDS_AREAS = [
+  'wayhearth',
   'emberroot',
   'cinderfall-road',
   'first-nest',
@@ -54,7 +55,7 @@ export const FIRST_WILDS_HALL_AREAS = [
   { area: 'rootgather-hall', town: 'rootgather', theme: 'grass' },
 ] as const;
 
-/** All 25 areas: the outdoor and underground ones, then the halls. */
+/** All 26 areas: the outdoor and underground ones, then the halls. */
 export const FIRST_WILDS_ALL_AREAS: readonly string[] = [
   ...FIRST_WILDS_AREAS,
   ...FIRST_WILDS_HALL_AREAS.map((h) => h.area),
@@ -67,7 +68,13 @@ export const FIRST_WILDS_REGION: RegionDef = {
   name: 'First Wilds',
   signature: 'forest',
   climateMap: {
-    hot: [area('emberroot'), area('cinderfall-road'), area('first-nest'), area('cavern-magma')],
+    hot: [
+      area('wayhearth'),
+      area('emberroot'),
+      area('cinderfall-road'),
+      area('first-nest'),
+      area('cavern-magma'),
+    ],
     cold: [area('rimewind-pass'), area('mirror-lake'), area('glacier-steps')],
     plains: [area('dawnstep-plain'), area('stonecircle'), area('world-arena')],
     arid: [area('redrock-mesa'), area('fossil-cliffs'), area('cavern-hollows')],
@@ -80,7 +87,7 @@ export const FIRST_WILDS_REGION: RegionDef = {
       area('cavern-glowroot'),
     ],
   },
-  hubArea: area('emberroot'),
+  hubArea: area('wayhearth'),
   venueArea: area('world-arena'),
   /** The hall definitions (trainers, masters) are later tracks'; the buildings are built here. */
   hallIds: [] as HallId[],

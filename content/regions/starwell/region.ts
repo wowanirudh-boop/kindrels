@@ -1,11 +1,13 @@
 /**
  * The Starwell Desert (world-regions draft §9; track R3). Signature landscape: the dune sea and
- * slot canyons (arid). The whole region's world: five towns, eight routes, three underground
- * areas, six hall interiors and the championship venue, with all six climates.
+ * slot canyons (arid). The whole region's world: six towns (the first is Wayspring, the gate
+ * village), eight routes, three underground areas, six hall interiors and the championship venue,
+ * with all six climates.
  *
  * | climate | areas                                                                     |
  * | ------- | ------------------------------------------------------------------------- |
- * | arid    | Oasis Rest, Glass Dunes, Canyonmouth, Slot Canyon, Salt Lake Shore, tombs |
+ * | arid    | Wayspring, Oasis Rest, Glass Dunes, Canyonmouth, Slot Canyon, Salt Lake,  |
+ * |         | the sun tombs                                                             |
  * | hot     | Ember Fields, Crater core                                                 |
  * | cold    | Observatory Range, Starwell, the arena, Starfall vault                    |
  * | plains  | Steppe Road, Grassreach                                                   |
@@ -24,6 +26,7 @@ const item = (id: string) => id as ItemId;
 
 /** Every Starwell area, towns first, then routes, underground areas, the venue and the halls. */
 export const STARWELL_AREAS = [
+  'wayspring',
   'oasis-rest',
   'canyonmouth',
   'grassreach',
@@ -69,6 +72,7 @@ export const STARWELL_REGION: RegionDef = {
     cold: [area('observatory-range'), area('starwell'), area('observatory-arena'), area('starfall-vault')],
     plains: [area('steppe-road'), area('grassreach')],
     arid: [
+      area('wayspring'),
       area('oasis-rest'),
       area('glass-dunes'),
       area('canyonmouth'),
@@ -79,7 +83,8 @@ export const STARWELL_REGION: RegionDef = {
     coast: [area('fog-coast'), area('fogwharf')],
     forest: [area('gallery-forest')],
   },
-  hubArea: area('oasis-rest'),
+  /** The gate village the hub's arch opens into (track ENTRY-starwell). */
+  hubArea: area('wayspring'),
   venueArea: area('observatory-arena'),
   /** The hall definitions (trainers, master) are track T24's; R3 builds the buildings. */
   hallIds: [] as HallId[],

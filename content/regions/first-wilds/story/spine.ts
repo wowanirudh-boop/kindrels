@@ -128,9 +128,8 @@ const arrival = scene('first-wilds-arrival', R, FW.cause, [
         clearFlag(FW.opposed),
         say(
           'brae',
-          'The Order was never only a cell in a delta.',
-          'Every steward since the first has kept the Wilds. We turned roads back elsewhere,',
-          'so that no road would ever reach here.',
+          'Every steward since the first has kept the Wilds.',
+          'We made sure no road ever reached here.',
         ),
         say('brae', 'Then the Marshal came by sea. We had no answer for ships.', 'Show me you are one.'),
       ],
@@ -153,10 +152,11 @@ const arrival = scene('first-wilds-arrival', R, FW.cause, [
       ),
     ],
   ),
+  say('brae', 'The fleet is at the First Nest, where the young hatch.', 'They are digging under the shells.'),
   say(
     'brae',
-    'The fleet is at the First Nest, up the cliff road. That is where the young hatch.',
-    'They are digging under the shells. Come, if you are coming.',
+    'Take Cinderfall Road east. A cairn there holds a grapple line.',
+    'Climb the rope-holds north of the road to the nest. Come, if you are coming.',
   ),
   setFlag(FW.arrived),
 ]);
@@ -183,11 +183,8 @@ const firstNest = scene('first-wilds-first-nest', R, FW.arrived, [
     say('commander-vell', 'Noted. The cores already sent east will have to do.'),
   ]),
   say('nest-warden', 'East? To the great tree? The Steward must hear that.'),
-  say(
-    'kasimir',
-    'The charts mark a camp site at Stonecircle. The others should be there by now.',
-    'We regroup there. Then we follow the cores.',
-  ),
+  say('kasimir', 'The charts mark a camp at Stonecircle. The others should be there.'),
+  say('kasimir', 'Back down to the road, then east across Dawnstep Plain.', 'We regroup at Stonecircle.'),
   setFlag(FW.nestHeld),
 ]);
 
@@ -238,7 +235,7 @@ const camp = scene('first-wilds-camp', R, FW.nestHeld, [
     'and the great tree in the east, past the estuary.',
   ),
   say('theo', 'The cores all go east. But the cliffs come first on the charts. About eighty percent sure.'),
-  say('cassia', 'Less talk. Cliffs first. Then the tree.'),
+  say('cassia', 'Less talk. Cliffs first: south through Redrock Mesa, then climb.', 'Then the tree.'),
   setFlag(FW.alliance),
 ]);
 
@@ -271,6 +268,11 @@ const fossilCliffs = scene('first-wilds-fossil-cliffs', R, FW.alliance, [
     say('commander-hask', 'Rootstock runs with these cores or without them. The Marshal plans for losses.'),
   ]),
   say('ashdown', 'Rootstock. Then it’s at the tree.', 'Shall we go and see what he has built?'),
+  say(
+    'kasimir',
+    'The tree is far east: cross the estuary by skiff, then the forest.',
+    'The Origin Tree stands north of Heartwood.',
+  ),
   setFlag(FW.fossilsRead),
 ]);
 
@@ -383,6 +385,7 @@ const resolution = scene('first-wilds-resolution', R, FW.pulseFailed, [
     [say('brae', 'You stood firm at the gate. So did I. We are both still here.')],
   ),
   say('rafe', 'Camp’s breaking up. Last soup. Nobody complained, which is a first.'),
+  say('rafe', 'The World Arena is east of Heartwood. There’s a championship!', 'See you in the bracket.'),
   setFlag(FW.firstborn),
   setFlag(FW.storyDone),
 ]);

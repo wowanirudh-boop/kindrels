@@ -6,11 +6,12 @@ in `shots/`: `<area>.png` is an in-game shot at desktop size (1280 × 720, `?sce
 `<area>-map.png` is a whole-area overview at 12 px per tile (yellow dots items, blue people, white
 signs, orange dig spots, red squares warps and gates).
 
-## Areas (22)
+## Areas (23)
 
 | Area                                 | Kind, climate       | Size         | Role                                                                                                                                                                                                                                              |
 | ------------------------------------ | ------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `rootfall`                           | town, forest        | 44 × 30      | Region gate from the hub (west end of the main street). Ranger's rack: Grapple Line. Bug/grass hall door at the north end.                                                                                                                        |
+| `mossgate`                           | town, forest        | 34 × 24      | Gate village from the hub (track ENTRY-canopy): no hall, no wild grass. Gate ranger (region intro), rest house with the healer, shop, village folk. The trail runs east into Rootfall.                                                            |
+| `rootfall`                           | town, forest        | 44 × 30      | First hall town, west end of the main street joins Mossgate. Ranger's rack: Grapple Line. Bug/grass hall door at the north end.                                                                                                                   |
 | `fernroot-trail`                     | route, forest       | 56 × 26      | First route, [40, 100]. Three fern-undergrowth patches.                                                                                                                                                                                           |
 | `broadgrass-savanna`                 | route, plains       | 60 × 28      | [60, 120]. Three tall-grass patches.                                                                                                                                                                                                              |
 | `lianaway`                           | route, forest       | 56 × 32      | [100, 170]. Step-pyramid landmark with the ruin dragon hall door; two ruin thickets, two groves.                                                                                                                                                  |
@@ -28,20 +29,20 @@ signs, orange dig spots, red squares warps and gates).
 | `lava-tubes`                         | underground, hot    | 44 × 26      | Lit mouth chamber, dark rubble gallery, dig chamber (4 spots), vent stair up into Sunspire. [560, 640].                                                                                                                                           |
 | `rootfall-hall` … `caldera-hall` (6) | hall                | 16 × 14 each | Interiors and doors only: bug/grass (Rootfall), ruin dragon (Pyramid, in Lianaway), electric (Highbough), stealth/status (Reefmouth), terra (Sinkward), terrain control (Caldera Rim). The dais at the north end is where each master will stand. |
 
-Counts: 5 towns (Sunspire is kind `venue`), 8 routes, 3 underground areas, 6 halls. Forest is the
+Counts: 6 towns (Sunspire is kind `venue`), 8 routes, 3 underground areas, 6 halls. Forest is the
 signature climate and has the most tiles. All six climates have an area (hot: caldera, Sunspire, tubes;
 cold: Frostcap; plains: savanna, Sinkward; arid: Scrubreach; coast: Reefmouth, reef, river caves).
 
 ## Route and gating
 
 ```
-hub ─ Rootfall ─ Fernroot ─ Savanna ─ Lianaway ─ Highbough ═(deck, climb)═ Aqueduct ─ Reefmouth ─ Reef Shallows ⇢ river caves (skiff)
+hub ─ Mossgate ─ Rootfall ─ Fernroot ─ Savanna ─ Lianaway ─ Highbough ═(deck, climb)═ Aqueduct ─ Reefmouth ─ Reef Shallows ⇢ river caves (skiff)
                                                                                          │
                                                                                     Scrubreach ─ Sinkward ─ Frostcap (rope slopes) ─ Caldera Rim ⇢ lava tubes (lantern) ─ Sunspire
                                                                                                     └ great sinkhole (lantern) ⇢ river caves
 ```
 
-- Before any item: Rootfall, Fernroot, the savanna, Lianaway, Highbough's ground level and the
+- Before any item: Mossgate, Rootfall, Fernroot, the savanna, Lianaway, Highbough's ground level and the
   Rootfall and Pyramid hall buildings (forest and plains habitats: the early set for diversity rule 3).
 - **Climb** (Grapple Line, Rootfall): Highbough's canopy and east deck (the only way to the aqueduct),
   and the rope slopes on Frostcap.
@@ -98,3 +99,13 @@ functional line each, as in the Tidewater slice.
 - The travel desk lists only Tidewater (`content/hub/world/scripts.ts` is the hub's); the slice enters
   Canopy by `&area=<id>`, which books the expedition.
 - Weather and climate zone overrides (each area uses its climate's defaults).
+
+## Towns and people (track ENTRY-canopy)
+
+Every town (Mossgate, Rootfall, Highbough, Reefmouth, Sinkward, and Sunspire the venue) has a healer
+(`<town>-healer`, heals and sets the respawn), a shop clerk at a counter (`<town>-shop-clerk`) and at
+least six townsfolk; every route has one traveller with tips. The lines are `CANOPY_TOWNSFOLK` in
+`world/scripts.ts`; people who are story hooks (the lodge keeper, the venue gatekeeper) speak through
+`CANOPY_STORY_FOLK` whenever their scene cannot play. The region intro (title card, the gate ranger
+walking up, the arrival as the greeting) plays on the first entry to Mossgate (`story/world.ts`).
+Shots: `planning/regions/canopy/entry-2026-12-08*.png`.

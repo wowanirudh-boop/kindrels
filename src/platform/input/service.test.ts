@@ -125,6 +125,19 @@ describe('contexts', () => {
     expect(input.topContext()).toBe('root');
   });
 
+  it('reports the top context on every push and pop, once per real change', () => {
+    const seen: string[] = [];
+    const off = input.onContextChange((top) => seen.push(top));
+    const popA = input.pushContext('a');
+    const popB = input.pushContext('b');
+    popA();
+    popB();
+    popB();
+    off();
+    input.pushContext('c');
+    expect(seen).toEqual(['a', 'b', 'b', 'root']);
+  });
+
   it('unsubscribes one registration at a time', () => {
     const cb = vi.fn();
     const off1 = input.onPress('info', cb);

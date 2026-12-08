@@ -2,7 +2,9 @@
  * The university hub (track T21): the campus green, the travel desk under the university's
  * south front (the clerk stands at the counter, (21, 7)) and one gate per region (tracks R1–R8),
  * each closed until the desk books an expedition there (world-regions draft §3.6). Tidewater
- * keeps the east arch; the regions integration placed the other seven.
+ * keeps the east arch; the regions integration placed the other seven. Track STORY1 added the
+ * campus people (Professor Ashdown, the store at the north-east stall, students), their signs
+ * and the welcome sign; their lines are in ./scripts.ts.
  */
 import { defineArea } from '../../_lib';
 import { HUB_LEGEND } from './legend';
@@ -20,7 +22,7 @@ export const AREA = defineArea({
     '#..TT.....BBBBBBBBBBBBBBBB.....T...#',
     '#.........BBBBBBBBBBBBBBBB...T.....#',
     '#....fff..BBBBBBBBBBBBBBBB.........#',
-    '#....fff........._.................#',
+    '#....fff........._............kkk..#',
     '#....fff........._.................#',
     '#............ooooookkkkk..FFF......#',
     '#.T..........ooooooooooo..FFF......#',
@@ -63,27 +65,27 @@ export const AREA = defineArea({
     '                                    ',
   ],
   warps: [
-    { id: 'tidewater-arch', x: 35, y: 11, to: { areaId: 'stiltmoor', warpId: 'hub-gate' }, exit: 'left' },
-    { id: 'terrace-arch', x: 0, y: 11, to: { areaId: 'stepvale', warpId: 'hub-gate' }, exit: 'right' },
-    { id: 'starwell-arch', x: 0, y: 16, to: { areaId: 'oasis-rest', warpId: 'hub-gate' }, exit: 'right' },
-    { id: 'fjord-arch', x: 5, y: 0, to: { areaId: 'harrowhaven', warpId: 'hub-gate' }, exit: 'down' },
-    { id: 'canopy-arch', x: 17, y: 21, to: { areaId: 'rootfall', warpId: 'hub-gate' }, exit: 'up' },
-    { id: 'sky-shelf-arch', x: 30, y: 0, to: { areaId: 'anchorrest', warpId: 'hub-gate' }, exit: 'down' },
+    { id: 'tidewater-arch', x: 35, y: 11, to: { areaId: 'cradlewater', warpId: 'hub-gate' }, exit: 'left' },
+    { id: 'terrace-arch', x: 0, y: 11, to: { areaId: 'barleygate', warpId: 'hub-gate' }, exit: 'right' },
+    { id: 'starwell-arch', x: 0, y: 16, to: { areaId: 'wayspring', warpId: 'hub-gate' }, exit: 'right' },
+    { id: 'fjord-arch', x: 5, y: 0, to: { areaId: 'gullwick', warpId: 'hub-gate' }, exit: 'down' },
+    { id: 'canopy-arch', x: 17, y: 21, to: { areaId: 'mossgate', warpId: 'hub-gate' }, exit: 'up' },
+    { id: 'sky-shelf-arch', x: 30, y: 0, to: { areaId: 'tethergreen', warpId: 'hub-gate' }, exit: 'down' },
     {
       id: 'iron-capital-arch',
       x: 35,
       y: 17,
-      to: { areaId: 'foundry-ward', warpId: 'hub-gate' },
+      to: { areaId: 'cinder-gate', warpId: 'hub-gate' },
       exit: 'left',
     },
-    { id: 'first-wilds-arch', x: 8, y: 21, to: { areaId: 'emberroot', warpId: 'hub-gate' }, exit: 'up' },
+    { id: 'first-wilds-arch', x: 8, y: 21, to: { areaId: 'wayhearth', warpId: 'hub-gate' }, exit: 'up' },
   ],
   gates: [
     {
       id: 'tidewater-gate',
       x: 35,
       y: 11,
-      to: { areaId: 'stiltmoor', warpId: 'hub-gate' },
+      to: { areaId: 'cradlewater', warpId: 'hub-gate' },
       leadsTo: 'tidewater',
       closedText: 'The east gate opens once the travel desk has booked a journey to the Tidewater Delta.',
     },
@@ -91,7 +93,7 @@ export const AREA = defineArea({
       id: 'terrace-gate',
       x: 0,
       y: 11,
-      to: { areaId: 'stepvale', warpId: 'hub-gate' },
+      to: { areaId: 'barleygate', warpId: 'hub-gate' },
       leadsTo: 'terrace',
       closedText: 'The west gate opens once the travel desk has booked a journey to the Terrace Highlands.',
     },
@@ -99,7 +101,7 @@ export const AREA = defineArea({
       id: 'starwell-gate',
       x: 0,
       y: 16,
-      to: { areaId: 'oasis-rest', warpId: 'hub-gate' },
+      to: { areaId: 'wayspring', warpId: 'hub-gate' },
       leadsTo: 'starwell',
       closedText:
         'The south-west gate opens once the travel desk has booked a journey to the Starwell Desert.',
@@ -108,7 +110,7 @@ export const AREA = defineArea({
       id: 'fjord-gate',
       x: 5,
       y: 0,
-      to: { areaId: 'harrowhaven', warpId: 'hub-gate' },
+      to: { areaId: 'gullwick', warpId: 'hub-gate' },
       leadsTo: 'fjord',
       closedText: 'The north-west gate opens once the travel desk has booked a journey to the Fjord Isles.',
     },
@@ -116,7 +118,7 @@ export const AREA = defineArea({
       id: 'canopy-gate',
       x: 17,
       y: 21,
-      to: { areaId: 'rootfall', warpId: 'hub-gate' },
+      to: { areaId: 'mossgate', warpId: 'hub-gate' },
       leadsTo: 'canopy',
       closedText: 'The south gate opens once the travel desk has booked a journey to the Canopy Ruins.',
     },
@@ -124,7 +126,7 @@ export const AREA = defineArea({
       id: 'sky-shelf-gate',
       x: 30,
       y: 0,
-      to: { areaId: 'anchorrest', warpId: 'hub-gate' },
+      to: { areaId: 'tethergreen', warpId: 'hub-gate' },
       leadsTo: 'sky-shelf',
       closedText: 'The north gate opens once the travel desk has booked a journey to the Sky Shelf.',
     },
@@ -132,7 +134,7 @@ export const AREA = defineArea({
       id: 'iron-capital-gate',
       x: 35,
       y: 17,
-      to: { areaId: 'foundry-ward', warpId: 'hub-gate' },
+      to: { areaId: 'cinder-gate', warpId: 'hub-gate' },
       leadsTo: 'iron-capital',
       closedText: 'The south-east gate opens once the travel desk has booked a journey to the Iron Capital.',
     },
@@ -140,7 +142,7 @@ export const AREA = defineArea({
       id: 'first-wilds-gate',
       x: 8,
       y: 21,
-      to: { areaId: 'emberroot', warpId: 'hub-gate' },
+      to: { areaId: 'wayhearth', warpId: 'hub-gate' },
       leadsTo: 'first-wilds',
       closedText:
         'The south-west lawn gate opens once the travel desk has booked a journey to the First Wilds.',
@@ -148,6 +150,25 @@ export const AREA = defineArea({
   ],
   objects: [
     { kind: 'npc', id: 'travel-clerk', x: 21, y: 7, facing: 'down' },
+    // Campus life (track STORY1): the professor, the store, and students with a tip each.
+    { kind: 'npc', id: 'campus-ashdown', x: 19, y: 14, facing: 'down' },
+    { kind: 'npc', id: 'campus-theo', x: 11, y: 16, facing: 'right' },
+    { kind: 'npc', id: 'campus-news-board', x: 23, y: 15, facing: 'down' },
+    { kind: 'npc', id: 'campus-shop-clerk', x: 31, y: 6, facing: 'down' },
+    { kind: 'sign', id: 'shop-sign', x: 33, y: 6, text: 'Campus store: orbs and healing.' },
+    { kind: 'sign', id: 'healer-sign', x: 14, y: 17, text: 'Campus healer: free rest for tired Kindrels.' },
+    { kind: 'npc', id: 'campus-student-ines', x: 15, y: 12, facing: 'down' },
+    { kind: 'npc', id: 'campus-groundskeeper-oswin', x: 5, y: 13, facing: 'right' },
+    { kind: 'npc', id: 'campus-student-dario', x: 30, y: 12, facing: 'left' },
+    { kind: 'npc', id: 'campus-student-mae', x: 26, y: 9, facing: 'down' },
+    { kind: 'npc', id: 'campus-archivist-ruth', x: 9, y: 5, facing: 'down' },
+    {
+      kind: 'sign',
+      id: 'welcome-sign',
+      x: 18,
+      y: 17,
+      text: 'Meridian University. Travel desk up the path; healer to the left; store to the north-east.',
+    },
     { kind: 'sign', id: 'desk-sign', x: 24, y: 8, text: 'Travel desk: expeditions and revisits.' },
     { kind: 'sign', id: 'gate-sign', x: 33, y: 10, text: 'East gate: The Tidewater Delta.' },
     { kind: 'sign', id: 'terrace-gate-sign', x: 2, y: 10, text: 'West gate: The Terrace Highlands.' },

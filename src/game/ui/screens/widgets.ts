@@ -9,7 +9,10 @@ import { formPortrait } from './art';
 import { kindrelName } from './model';
 import { type StringKey, st } from './strings';
 
-/** A region's mark: its accent, a two-letter code and the name for assistive tech. */
+/**
+ * A region's mark: its accent and the region's short name ("Tidewater", "Sky Shelf"); UX1
+ * replaced the two-letter code, which players read as jargon.
+ */
 export function regionMark(regionId: string): HTMLElement {
   const a = regionAccent(regionId);
   const name = st(`region.${regionId}` as StringKey);
@@ -21,7 +24,7 @@ export function regionMark(regionId: string): HTMLElement {
       title: st('region.caughtIn', { region: name }),
       dataset: { region: regionId },
     },
-    h('span', { 'aria-hidden': 'true' }, st(`region.${regionId}.code` as StringKey)),
+    h('span', { 'aria-hidden': 'true' }, name.replace(/ (Delta|Highlands|Desert|Isles|Ruins)$/, '')),
     h('span', { class: 'kr-sr' }, st('region.caughtIn', { region: name })),
   );
 }

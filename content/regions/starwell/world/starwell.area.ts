@@ -103,6 +103,10 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'lookout-sign', x: 2, y: 6, text: 'Lookout: the clearest sky in the desert.' },
     { kind: 'npc', id: 'night-sky-scholar', x: 6, y: 5, facing: 'down' },
     { kind: 'npc', id: 'chart-courier', x: 30, y: 18, facing: 'up' },
+    // More townsfolk (track ENTRY-starwell).
+    { kind: 'npc', id: 'lens-polisher', x: 40, y: 8, facing: 'down' },
+    { kind: 'npc', id: 'snow-sweeper', x: 12, y: 19, facing: 'down' },
+    { kind: 'npc', id: 'arena-fan', x: 8, y: 9, facing: 'down' },
   ],
   spawn: { x: 23, y: 26, facing: 'up' },
 });

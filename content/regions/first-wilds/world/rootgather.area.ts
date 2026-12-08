@@ -83,6 +83,8 @@ export const AREA = defineArea({
     { edge: 'right', areaId: 'heartwood', offset: 0, range: [15, 18] },
   ],
   objects: [
+    { kind: 'npc', id: 'rootgather-hall-watcher', x: 26, y: 10, facing: 'down' },
+    { kind: 'npc', id: 'rootgather-traveller', x: 40, y: 13, facing: 'left' },
     {
       kind: 'sign',
       id: 'town-sign',

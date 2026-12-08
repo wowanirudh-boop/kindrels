@@ -12,7 +12,7 @@ export const TIDEWATER_SPEAKERS: readonly SpeakerDef[] = [
     name: 'Wren Alder',
     portrait: 'portrait/wren-alder',
     voiceNote:
-      'Keeper of the Stiltmoor nursery under the boardwalk. Soft-spoken and practical; talks to hatchlings and people in the same voice. Greets by reputation tier.',
+      'Keeper of the Cradlewater nursery shallows, at the region gate. Soft-spoken and practical; talks to hatchlings and people in the same voice. Greets by reputation tier.',
   },
   {
     id: speakerId('surveyor-hollin'),

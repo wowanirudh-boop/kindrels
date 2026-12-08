@@ -54,6 +54,7 @@ export const AREA = defineArea({
   objects: [
     { kind: 'sign', id: 'route-sign', x: 19, y: 31, text: 'Smelter Road. Steam vents: keep to the track.' },
     { kind: 'item', id: 'salve-pickup', x: 22, y: 6, itemId: 'mending-salve' },
+    { kind: 'npc', id: 'smelter-hiker', x: 22, y: 30, facing: 'up' },
   ],
   habitats: [
     { habitatId: 'smelter-ash', rect: [6, 4, 10, 6] },

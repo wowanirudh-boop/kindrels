@@ -21,6 +21,7 @@ import { allAreas } from './allAreas';
 /** The districts this track brought up to Stiltmoor's density, by region. */
 const DISTRICTS: Readonly<Record<string, readonly string[]>> = {
   'iron-capital': [
+    'cinder-gate',
     'foundry-ward',
     'canal-ward',
     'old-quarter',
@@ -30,7 +31,7 @@ const DISTRICTS: Readonly<Record<string, readonly string[]>> = {
     'timberfall',
   ],
   starwell: ['oasis-rest', 'canyonmouth', 'grassreach', 'fogwharf', 'starwell'],
-  'first-wilds': ['emberroot', 'stonecircle', 'mirror-lake', 'reedmouth', 'rootgather'],
+  'first-wilds': ['wayhearth', 'emberroot', 'stonecircle', 'mirror-lake', 'reedmouth', 'rootgather'],
 };
 
 const ALL_CAPS = new Set<Capability>(['water', 'climb', 'light', 'sand', 'dig']);

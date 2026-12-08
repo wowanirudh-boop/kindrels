@@ -51,6 +51,8 @@ export const AREA = defineArea({
   ],
   objects: [
     { kind: 'sign', id: 'route-sign', x: 3, y: 9, text: 'Leeward Dunes. Soft sand slows the unshod.' },
+    // Track ENTRY-tidewater: a traveller with tips.
+    { kind: 'npc', id: 'dune-traveller', x: 6, y: 12, facing: 'down' },
   ],
   habitats: [
     { habitatId: 'leeward-dunes', rect: [3, 2, 36, 7] },

@@ -7,11 +7,12 @@ from the ASCII sources with the legend's placeholder colours: yellow dots are it
 dots dig spots, red squares warps and gates, magenta outlines habitat zones. All colours are placeholders until the
 environment art follows the creature style (owner gate M2).
 
-## Areas (23)
+## Areas (24)
 
 | Area                | Kind, climate     | Size    | Role                                                                                                                                                                                   |
 | ------------------- | ----------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `oasis-rest`        | town, arid        | 40 × 28 | Region gate (west), Dune Treads at the trader, Nightwatch Hall door; roads north, east and south.                                                                                      |
+| `wayspring`         | town, arid        | 32 × 28 | Region gate (west) and the intro (track ENTRY-starwell): healer, store, gate warden; no hall, no grass.                                                                                |
+| `oasis-rest`        | town, arid        | 40 × 28 | Road west to Wayspring, Dune Treads at the trader, Nightwatch Hall door; roads north, east and south.                                                                                  |
 | `glass-dunes`       | route, arid       | 56 × 28 | First route, levels 3–6 on a first visit. Scrub, deep sand, an oasis pool with the moored Reed Skiff, sun-clock pillars, the tomb door.                                                |
 | `canyonmouth`       | town, arid        | 40 × 28 | Grapple Line at the guide, Canyonmouth Hall (rock and terra).                                                                                                                          |
 | `slot-canyon`       | route, arid       | 48 × 28 | Two-tile climb wall splits floor and rim; the rim forks to the range (north) and the lava fields (east).                                                                               |
