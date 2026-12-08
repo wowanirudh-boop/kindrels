@@ -28,6 +28,16 @@ export const AREA = defineArea({
     '||||||||D|||||||',
   ],
   warps: [{ id: 'entrance', x: 8, y: 13, to: { areaId: 'canyonmouth', warpId: 'hall-door' }, exit: 'up' }],
-  objects: [{ kind: 'sign', id: 'hall-sign', x: 7, y: 11, text: 'Canyonmouth Hall: rock and terra.' }],
+  objects: [
+    {
+      kind: 'sign',
+      id: 'hall-sign',
+      x: 7,
+      y: 11,
+      text: 'Canyonmouth Hall: rock and terra. The walls heal; break them fast.',
+    },
+    // The trial keeper (track LEADERS-starwell, `hall-trials.ts`): teaches the counter to the master's plan.
+    { kind: 'npc', id: 'trial-keeper', x: 11, y: 12, facing: 'left' },
+  ],
   spawn: { x: 8, y: 12, facing: 'up' },
 });

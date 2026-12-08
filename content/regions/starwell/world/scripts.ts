@@ -1209,3 +1209,6 @@ export const STARWELL_NPC_LIFE: readonly TownTrigger[] = [
     after: [['Astra types come out on clear nights.', 'Up here, every night is clear.']],
   }),
 ];
+
+// The hall trials (track LEADERS-starwell): their own file, picked up here by the region loader.
+export { STARWELL_HALL_TRIALS } from './hall-trials';

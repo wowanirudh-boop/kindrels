@@ -28,6 +28,16 @@ export const AREA = defineArea({
     '||||||||D|||||||',
   ],
   warps: [{ id: 'entrance', x: 8, y: 13, to: { areaId: 'grassreach', warpId: 'hall-door' }, exit: 'up' }],
-  objects: [{ kind: 'sign', id: 'hall-sign', x: 7, y: 11, text: 'Grassreach Hall: precision.' }],
+  objects: [
+    {
+      kind: 'sign',
+      id: 'hall-sign',
+      x: 7,
+      y: 11,
+      text: 'Grassreach Hall: precision. Whoever moves first sets the beat.',
+    },
+    // The trial keeper (track LEADERS-starwell, `hall-trials.ts`): teaches the counter to the master's plan.
+    { kind: 'npc', id: 'trial-keeper', x: 11, y: 12, facing: 'left' },
+  ],
   spawn: { x: 8, y: 12, facing: 'up' },
 });
