@@ -58,7 +58,7 @@ Not changed: habitats, trainer teams or levels, hall order, species, other regio
 | Command | Result |
 | --- | --- |
 | `npx vitest run tests/sim/world tests/sim/campaign/whiteout.test.ts` | 19 files passed; 628 passed, 6 expected-fail (the other regions' `it.fails` in services.test) |
-| `npm run check` | RESULT_CHECK |
+| `npm run check` | exit 0: typecheck, lint (1 info in a tools script, not mine), layers, purity, namescan; 242 files passed, 3708 tests passed, 7 expected-fail, 14 skipped (skips already in the suite) |
 | `npm run build:e2e` | built |
 | `npx playwright test tests/e2e/world/starwell.spec.ts tests/e2e/world/starwell-entry.spec.ts --trace off` | 2 passed (desktop), 4 skipped (phone projects skip by design). The 36-area tour ran in about 33 s against its unchanged 120 s limit. |
 
