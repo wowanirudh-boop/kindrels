@@ -50,8 +50,9 @@ import { createBattleSettledHub, trainerOutcome } from '../../engine/competition
 import type { Settlement } from '../../engine/economy/settle';
 import type { WalletState } from '../../engine/economy/wallet';
 import { capturedKindrel } from '../../engine/progression/capture/odds';
-import { addEp } from '../../engine/progression/ep/ep';
+import { addEp, newFormsEp, newWalkTracker, type WalkTracker } from '../../engine/progression/ep/ep';
 import { type EvoContext, eligibleEdges } from '../../engine/progression/evolution';
+import { hasMetForm } from '../../engine/progression/history/history';
 import { captureResolver } from '../../engine/progression/items/capture';
 import { addItem, countOf, removeItem } from '../../engine/progression/items/inventory';
 import { useHealingItem } from '../../engine/progression/items/use';
@@ -187,6 +188,11 @@ export interface AfterBattle {
   settlement?: Settlement;
   /** Lines for the player, in order. */
   lines: string[];
+  /**
+   * A wild form seen for the first time (track EVO, design document §12 v0.51): exploration EP
+   * (`EXPLORATION_EP.newForm`) went to every party Kindrel.
+   */
+  firstSighting?: { formId: FormId; ep: number; readyNow: KindrelUid[] };
 }
 
 export interface SliceGameOptions {
@@ -210,6 +216,8 @@ export class SliceGame {
   readonly economy: EconomyService;
   /** T19's settle hub; the economy subscribes to it. */
   readonly settled = createBattleSettledHub();
+  /** The walking-EP tracker (track EVO), kept in the trainer slice's `explore` field. */
+  readonly walk: { get(): WalkTracker; set(t: WalkTracker): void };
   private readonly now: () => number;
   private readonly partyH;
   private readonly invH;
@@ -237,6 +245,10 @@ export class SliceGame {
     this.storageH = system.handle(save, storageSlice);
     this.storyH = system.handle(save, STORY_SLICE);
     this.playerH = system.handle(save, PLAYER_SLICE);
+    this.walk = {
+      get: () => this.playerH.get().explore ?? newWalkTracker(),
+      set: (t) => this.playerH.set({ ...this.playerH.get(), explore: t }),
+    };
     this.sessionStart = this.now();
     this.economy = createEconomyService(this.wallet, () => ({
       k: this.k(),
@@ -639,6 +651,11 @@ export class SliceGame {
       this.world.get().activeRegion ??
       ('tidewater' as RegionId)) as RegionId;
     const before = this.party();
+    // A wild form no Kindrel of the player's has met, caught or been before (the Catalog's "seen").
+    const sighted =
+      request.kind === 'wild' && request.wild && !this.hasSeenForm(request.wild.formId)
+        ? request.wild.formId
+        : null;
     const progress = applyBattle(before, result, this.db, {
       side: 0,
       regionId,
@@ -686,6 +703,11 @@ export class SliceGame {
       );
     } else if (result.endReason === 'run') out.end = 'fled';
     else out.end = result.winner === 0 ? 'won' : 'lost';
+
+    if (sighted && this.hasStarter()) {
+      const ep = newFormsEp(1);
+      out.firstSighting = { formId: sighted, ep, readyNow: this.gainExplorationEp(ep) };
+    }
 
     const trainerId = request.trainerIds?.[0];
     if (request.kind !== 'wild' && trainerId !== undefined) {
@@ -774,6 +796,21 @@ export class SliceGame {
     const before = new Set(this.evolvableNow());
     this.setParty(party.map((k) => ({ ...k, ep: addEp(k.ep, ep) })));
     return this.evolvableNow().filter((uid) => !before.has(uid));
+  }
+
+  /**
+   * Whether the player has seen a form: a Kindrel of theirs is it, was caught as it, evolved
+   * through it, or met it in battle (the Catalog's "seen", `formsMet`).
+   */
+  hasSeenForm(id: FormId): boolean {
+    const index = this.db.forms.get(id)?.index;
+    return [...this.party(), ...this.stored()].some(
+      (k) =>
+        k.formId === id ||
+        k.capture.formId === id ||
+        k.history.evolutions.some((e) => e.from === id || e.to === id) ||
+        (index !== undefined && hasMetForm(k.history, index)),
+    );
   }
 
   /** A night's rest (a mending house): the in-game day moves on, and with it the weather. */

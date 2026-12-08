@@ -7,7 +7,8 @@
  * - exploration EP (design document §12 v0.51) uses the engine's amounts: 1 EP per 300 steps,
  *   at most 10 per area per region visit, 4 for a new area, 12 for a hidden habitat, 2 for a
  *   first dig; every party Kindrel gains it, a region visit resets the walking cap, nothing is
- *   given before the first partner, and a gain that readies an evolution says so.
+ *   given before the first partner, and a gain that readies an evolution says so; the walking
+ *   cap survives a save and reload; a wild form seen for the first time gives 1 EP, once.
  */
 import { describe, expect, it } from 'vitest';
 import type { AreaId, FormId, KindrelUid } from '../../../src/contracts/ids';
@@ -18,6 +19,7 @@ import { explorationEp, explorationEpText } from '../../../src/game/slice/explor
 import { createSliceSaveSystem, SliceGame, STARTER_FORMS } from '../../../src/game/slice/game';
 import { sliceShellModel } from '../../../src/game/slice/shellScreens';
 import { createMemoryStorage } from '../../../src/platform/storage';
+import { play, wild, wildRequest } from '../slice/helpers';
 
 function newGame(starter = true): SliceGame {
   const g = SliceGame.create(createSliceSaveSystem(createMemoryStorage()), 7, { now: () => 0 });
@@ -133,5 +135,47 @@ describe('exploration EP', () => {
     const { gains, sink } = run(g);
     sink.discover({ kind: 'dig', id: 'd' });
     expect(gains[0]?.readyNow).toContain(uid);
+  });
+
+  it('keeps the walking cap across a save and a reload', async () => {
+    const storage = createMemoryStorage();
+    const g = SliceGame.create(createSliceSaveSystem(storage), 7, { now: () => 0 });
+    g.chooseStarter(STARTER_FORMS[0] as FormId);
+    const a = run(g);
+    for (let i = 0; i < 12; i++) a.sink.step({ areaId: area, distance: 300 });
+    expect(a.gains.reduce((n, x) => n + x.ep, 0)).toBe(EXPLORATION_EP.walkCapPerArea);
+    await g.saveTo();
+    const back = await SliceGame.load(createSliceSaveSystem(storage));
+    expect(back).not.toBeNull();
+    if (!back) return;
+    const b = run(back);
+    for (let i = 0; i < 12; i++) b.sink.step({ areaId: area, distance: 300 });
+    expect(b.gains).toEqual([]);
+    b.sink.enterRegion({ regionId: 'terrace', first: false });
+    b.sink.step({ areaId: area, distance: 300 });
+    expect(b.gains.map((x) => x.ep)).toEqual([1]);
+  });
+});
+
+describe('a wild form seen for the first time', () => {
+  it('gives every party Kindrel the new-form EP once, and not for a form already seen', () => {
+    const g = newGame();
+    const before = g.party()[0]?.ep ?? 0;
+    expect(g.hasSeenForm('dripseed' as FormId)).toBe(false);
+    const p1 = g.prepare(wildRequest(wild('dripseed', 3)));
+    const a1 = g.afterBattle(p1, play(p1));
+    expect(a1.firstSighting).toMatchObject({ formId: 'dripseed', ep: EXPLORATION_EP.newForm });
+    expect(g.hasSeenForm('dripseed' as FormId)).toBe(true);
+    g.healAll();
+    const p2 = g.prepare(wildRequest(wild('dripseed', 3)));
+    const a2 = g.afterBattle(p2, play(p2));
+    expect(a2.firstSighting).toBeUndefined();
+    const battleEp = [a1, a2].reduce((n, a) => n + (a.growth[0]?.ep ?? 0), 0);
+    expect(g.party()[0]?.ep).toBeCloseTo(before + battleEp + EXPLORATION_EP.newForm, 5);
+  });
+
+  it('counts the partner’s own form as seen', () => {
+    const g = newGame();
+    expect(g.hasSeenForm(STARTER_FORMS[0] as FormId)).toBe(true);
   });
 });

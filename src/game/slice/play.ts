@@ -319,6 +319,11 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
   /** After a won battle or a catch (UX-W2): a new catalog entry, a nickname, evolution offers. */
   const growthMoments = async (after: AfterBattle) => {
     const speed = o.speed ?? 1;
+    // A first sighting is a discovery (track EVO): its EP shows like the other exploration EP.
+    if (after.firstSighting) {
+      uiRef?.toast(explorationEpText({ ep: after.firstSighting.ep, source: 'discovery' }));
+      if (after.firstSighting.readyNow.length > 0) announceEvolvable();
+    }
     if (after.caught) {
       if (after.caught.first) await newCatalogEntry(g, after.caught.kindrel, { speed });
       await offerNickname(g, after.caught.kindrel);
