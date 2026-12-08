@@ -159,6 +159,8 @@ export const KIT_CSS = `
 .kr-touch{position:fixed;inset:0;pointer-events:none;z-index:var(--kr-z-touch);display:grid;
   padding:var(--kr-safe-top) max(var(--kr-safe-right),${dp(12)}) max(var(--kr-safe-bottom),${dp(12)}) max(var(--kr-safe-left),${dp(12)});
   grid-template:"menu menu" auto ". ." 1fr "move act" auto / 1fr 1fr}
+.kr-touch[hidden]{display:none}
+:root[data-kr-touch="shown"] .kr-toasts{top:calc(var(--kr-safe-top) + max(44px, ${dp(64)}) + ${dp(12)})}
 .kr-touch--inline{position:relative;inset:auto;height:${dp(260)};border:var(--kr-line-w) dashed var(--kr-line);border-radius:${dp(14)}}
 .kr-touch--left{grid-template:"menu menu" auto ". ." 1fr "act move" auto / 1fr 1fr}
 .kr-root[data-kr-layout="portrait"] .kr-touch:not(.kr-touch--inline){grid-template-rows:auto 1fr ${dp(196)}}
