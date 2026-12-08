@@ -42,5 +42,10 @@ Before this track (this track's harness, 40 runs): masher 100, 50, 40, 80, 55, 7
 
 ## Checks
 
-- `npm run check`: see the last commit.
-- E2E: see below.
+- `npm run check` on the merged branch: exit 0, 302 files, 4,840 tests passed, 1 expected fail, 14 skipped. Includes `champion8`, the Tidewater region tests, LEADERS-CORE's plan-content validator, and this track's leader, trial and skill-gap tests.
+- E2E after `npm run build:e2e` (stale `vite preview` killed): `tests/e2e/world/tidewater.spec.ts` and `tests/e2e/campaign/regions.spec.ts` on desktop, phone-portrait and phone-landscape: 26 passed, 40 skipped (per-viewport skips in the specs), 0 failed.
+
+## Not done
+
+- Final tuning to the skill-gap targets: waiting on the yardstick ruling (open question 1). A message to the integrator session could not be sent from this session (it needs a trusted device).
+- Hall trainers' teams are unchanged except their lines: they are route-role trainers with kit 0 at k 0, so authored moves do not apply to them; each one's lines now name a piece of its master's counter.
