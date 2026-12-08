@@ -122,3 +122,8 @@ These specs were re-run on desktop and pass:
 
 - **First Wilds story vs. trainer data.** The story's commanders (Vell, Hask, Orlo) and the trainer data's Iron Fleet commanders (Holt, Ferrow, Marr, placed at the origin tree) are different people. Both exist now. Merging them would be a story-direction call.
 - **Doubles allies are not fielded.** The First Wilds commander battles are doubles with a rival `ally`. The world interpreter still ignores `ally`, so the player fights alone in doubles, as before.
+
+## Checks
+
+- `git fetch origin && git merge origin/main`: already up to date.
+- `npm run check` exit 0: typecheck, lint, layers, purity, namescan and the full vitest run (265 files; 4195 passed, 1 expected fail, 14 skipped, all pre-existing).
