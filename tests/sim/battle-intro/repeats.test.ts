@@ -17,7 +17,7 @@ import { battleOpening, titledName } from '../../../src/game/battle/describe';
 import { bt } from '../../../src/game/battle/strings';
 import { championshipTriggers } from '../../../src/game/campaign/championship';
 import { allRegionTrainers } from '../../../src/game/campaign/regions';
-import { campaignTrainerTriggers } from '../../../src/game/campaign/trainers';
+import { campaignTrainerTriggers, challengeLines } from '../../../src/game/campaign/trainers';
 import { allRegionTriggers } from '../../../src/game/campaign/world';
 import { CHALLENGE_LINE } from '../../../src/game/slice/world';
 import { gameStoryData } from '../../../src/game/story/data';
@@ -51,7 +51,7 @@ describe('a trainer’s lines and the battle’s own lines (BATTLE-INTRO)', () =
     const bad: string[] = [];
     for (const t of trainers) {
       const open = opening(t);
-      const box = [CHALLENGE_LINE, t.intro.join(' ')].join(' ');
+      const box = challengeLines(t).join(' ');
       if (t.intro.some((l) => lineKey(l) === lineKey(open)) || repeatsSaid(open, [box, ...t.intro]))
         bad.push(`${t.id}: ${t.intro.join(' ')}`);
     }
@@ -72,11 +72,14 @@ describe('a trainer’s lines and the battle’s own lines (BATTLE-INTRO)', () =
     expect(bad).toEqual([]);
   });
 
-  it('the challenge box never says one sentence twice', () => {
+  it('the challenge box is one beat and never says one sentence twice', () => {
     const bad: string[] = [];
     for (const t of trainers) {
-      const keys = sentences([CHALLENGE_LINE, ...t.intro].join(' ')).map(lineKey);
+      const keys = sentences(challengeLines(t).join(' ')).map(lineKey);
       if (new Set(keys).size !== keys.length) bad.push(String(t.id));
+      // One challenge beat: the generic battle line only stands in for a missing intro.
+      if (t.intro.join('').trim() && repeatsSaid(CHALLENGE_LINE, challengeLines(t)))
+        bad.push(`${t.id}: shout and intro`);
     }
     expect(bad).toEqual([]);
   });

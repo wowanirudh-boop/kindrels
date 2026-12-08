@@ -141,11 +141,13 @@ function checkOnce(r: Awaited<ReturnType<typeof battleOnce>>, pre: Box) {
 test('a trainer battle: the challenge is said once, and the battle frames it', async ({ page }) => {
   test.setTimeout(180_000);
   const r = await battleOnce(page, 'trainer');
-  const pre = [...r.before].reverse().find((b) => b.text.startsWith('Hey, you!'));
-  expect(pre, JSON.stringify(r.before)).toBeTruthy();
+  const target = r.opening[0]?.replace(/ wants to battle\.$/, '') ?? '';
+  const pre = [...r.before].reverse().find((b) => b.speaker === target);
+  expect(pre, JSON.stringify({ before: r.before, opening: r.opening })).toBeTruthy();
   if (!pre) return;
-  // The challenge box carries the trainer's own line after "Hey, you! Let’s battle!".
-  expect(pre.text.length).toBeGreaterThan('Hey, you! Let’s battle!'.length);
+  // One challenge beat: the trainer's own line, without the generic "Hey, you! Let’s battle!".
+  expect(pre.text).not.toContain('Let’s battle!');
+  expect(r.before.filter((b) => b.speaker === target)).toHaveLength(1);
   checkOnce(r, pre);
 });
 

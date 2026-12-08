@@ -20,6 +20,7 @@ See `AUDIT.md`. On `main` the exact owner problem does not occur. The battle scr
 
 ## Changes
 
+- **One challenge beat (integrator ruling, after the audit):** a trainer's challenge box is now just its own intro. The generic "Hey, you! Let’s battle!" only stands in for a trainer with no intro (`challengeLines` in `src/game/campaign/trainers.ts`; the slice's copy in `src/game/slice/world.ts`). Before, every fight announced the challenge twice: "Let’s battle!" in the world, then "… wants to battle." in the battle. FIX3a's warning still holds, because a box is always said before the battle. Its sim (`tests/sim/campaign/fix3a.test.ts`) now asserts the exact box, which is a stricter check than the old first-line check.
 - **Opening line in one place:** `battleOpening()` in `src/game/battle/describe.ts`. It returns the framing line, or nothing for a wild battle. It also returns nothing when the world has just said that sentence.
 - **What the world just said:** `src/game/ui/spoken.ts`. The world's text box (`kitUi.ts`) notes each box it shows (the last 4). A `BattleView` takes and clears those notes when it is created, or uses `BattleViewOptions.said` when given. This covers all three battle launchers: the play loop, the endgame and the fixture.
 - **Names:** `titledName()` gives "<Title> <Name>", leaving the title out when the name already says it. Used for the battle's trainer name (`slice/game.ts`, `endgame/battles.ts`), the World Arena's "Next:" line, and world speaker labels (`speakerOf`).
@@ -53,9 +54,22 @@ See `AUDIT.md`. On `main` the exact owner problem does not occur. The battle scr
   6 of 6 passed locally.
 - `npm run check` passed before the push.
 
+## Decided against: moving the defeat line onto the battle screen
+
+The integrator's genre note puts the defeat line on the battle screen. It stays in the world (one place, as the brief allows) because:
+- Story and faction scenes author their own `win` lines, and these often equal the trainer definition's `defeat` (for example `tidewater-confrontation` and `first-wilds-*`; see `AUDIT.md` path 7). Showing `defeat` in battle would say those lines twice.
+- Telling a scripted story battle from a trainer-trigger battle needs a field on `BattleRequest`, which is a contract change, so it needs a `contract:` pull request.
+
+If wanted, the follow-up is:
+1. A `contract:` pull request adding `BattleRequest.foeLines?: { defeat?: string[] }`.
+2. The trainer triggers, the hall master and the championship set it and drop their world `defeat` say.
+3. The battle view shows it once before "You won.".
+
+Not built either: mid-battle lines (last Kindrel, low health; these need content) and rematch lines (rematches are deferred to New Game Plus, design document §10, §23).
+
 ## For the integrator (not changed here: `content/regions/*` is being edited by TOWNLIFE tracks)
 
 1. **Championship near-duplicates, not verbatim.** Each region's championship scene (`content/regions/*/story/spine.ts`) has the herald describe the 64-trainer bracket; the registrar's first-visit welcome (`championshipRun.ts:307-310`) then says much the same. The herald's title announcement also follows the registrar's. Suggest trimming the herald's lines in the spines, or dropping the registrar's second welcome line when the scene has just played.
 2. **Two trainer `after` lines also used by signpost NPCs:** "The cave stair is on the south-east shore." (Terrace) and "Up top, north goes to the range. East goes to the lava fields." (Starwell). Different speakers, different visits; reword one of each pair if wanted.
-3. **Defeat line again on a second visit.** A beaten trainer with no `after` line repeats its defeat line when talked to again (NPC-CORE's rule). Region data could add `after` lines where this reads badly.
+3. **Defeat line again on a second visit** (also raised by the integrator's after-line rule). A beaten trainer with no `after` line repeats its defeat line when talked to again (NPC-CORE's rule). Region data could add `after` lines where this reads badly.
 4. **Empty story hook on the same NPC as a trainer:** `starwell-hook-prospector-camp` and `claim-boss-moreno` share the NPC `prospector-boss`. Harmless (the hook's script is empty).

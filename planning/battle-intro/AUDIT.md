@@ -43,6 +43,10 @@ How it was checked:
 - **Defeat line on a second visit:** see path 3.
 - **Two trainer `after` lines reused by signpost NPCs** ("The cave stair is on the south-east shore." in Terrace, "Up top, north goes to the range. East goes to the lava fields." in Starwell). These are separate people giving the same directions on separate visits, not a battle repeat. They live in `content/regions/*` and are left alone (see STATUS).
 
+## Change after the audit: one challenge beat
+
+The integrator pointed out that every trainer fight announced itself twice: "Hey, you! Let’s battle!" in the world, then "<Title> <Name> wants to battle." in the battle. These are not word for word, but they are the same beat. The challenge box is now the trainer's own intro; the generic line is used only for a trainer with no intro (paths 1, 2 and 4).
+
 ## Conclusion
 
 On `main` the owner's exact problem (the pre-battle line shown again when the battle screen opens) does not occur on any path. The battle screen's only trainer line is its framing line. The verbatim repeats that did exist were around endgame battles ("Victory." twice, a doubled title, a Crown Circuit sentence, the expedition's "appears!"). All are fixed. The rule is now held by a runtime guard and by tests, so a future change cannot bring the problem back unnoticed.

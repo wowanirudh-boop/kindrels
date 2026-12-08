@@ -48,7 +48,7 @@ describe('an expedition as a journey (ENDGAME)', () => {
       const out = await playExpeditionEncounter(g, run, async (l) => {
         said.push(...l);
       });
-      phases.push(out.intro.includes('appears') ? 'legendary' : 'approach');
+      phases.push(out.intro.includes('One throw, no more.') ? 'legendary' : 'approach');
       // Every wild Kindrel met belongs to the site's area.
       expect(out.report.after.end).not.toBe('fled');
       if (out.ended) break;
