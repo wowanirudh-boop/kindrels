@@ -17,7 +17,8 @@ Track COMBOS (owner direction, 8 Dec 2026: close every gap between the GDD and t
 
 ## Numbers
 
-- `npm run check`: 260 test files, 4151 passed, 1 expected fail, 14 skipped.
+- `npm run check` (after merging `origin/main` and `origin/claude/gap-econ`): 263 test files, 4171 passed, 1 expected fail, 14 skipped.
+- After the gap-econ merge: the combos, ECON (sell, train with the coach, manuals) and Tidewater e2e specs on all three projects: 19 passed, 2 skipped by their own project filters.
 - New sim tests: `tests/sim/combos/gap-combos.test.ts`, 16 tests (progression ×4, model ×3, battle ×2, Coordinate, reactive refund, NPC kits ×4, workshop placement).
 - New e2e: `tests/e2e/slice/combos.spec.ts` (talk to the coach, learn a basic combo, create and name a custom one, both equipped, use it in battle, locked next turn, Coordinate in a doubles trainer battle). Passes on desktop, phone-portrait and phone-landscape (about 1.1–1.5 min each).
 - Related existing e2e re-run on all three projects after merging `origin/main` (combos, menu-w1, kindrel, slice-menu, slice play, fast-travel, tidewater, battle offer): 82 passed, 0 failed, 14 skipped by the specs' own project filters.
