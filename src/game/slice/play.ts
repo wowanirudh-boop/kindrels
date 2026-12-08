@@ -10,7 +10,9 @@ import { HUB_TRIGGERS } from '../../../content/hub/world/scripts';
 import { HUSH_CHARM_ID } from '../../../content/items/traversal';
 import type { BattleRequest, BattleResult } from '../../contracts/battle';
 import type { AreaId, ItemId } from '../../contracts/ids';
+import { LEVEL_CAP } from '../../contracts/kindrel';
 import type { StoryState } from '../../contracts/story';
+import { xpToNext } from '../../engine/progression/xp/xp';
 import { createRng } from '../../engine/rng';
 import { capabilitiesFrom } from '../../engine/world/traversal';
 import { gameAudio } from '../audio';
@@ -184,6 +186,9 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       speed: o.speed ?? 1,
       hints: playPrefs().hints,
       learned: learnedMatchups,
+      xp: new Map(
+        g.party().map((k) => [k.uid as string, k.level >= LEVEL_CAP ? 1 : k.xpInLevel / xpToNext(k.level)]),
+      ),
       confirmCommit: false,
       endChoices: 'continue',
     });

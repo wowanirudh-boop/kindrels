@@ -55,6 +55,8 @@ export interface BattleViewOptions {
   hints: HintSetting;
   /** Matchups already learned before this battle (shared and added to), for `learned` hints. */
   learned?: Set<string>;
+  /** XP into the current level (0–1) of the player's Kindrels, by uid (the plates' XP bar). */
+  xp?: ReadonlyMap<string, number>;
   confirmCommit: boolean;
   /** The end panel's choices (default: the fixture's replay choices). */
   endChoices?: 'fixture' | 'continue';
@@ -111,6 +113,10 @@ export class BattleView {
       moveName: (id) => this.moveName(id),
     });
     this.hud.trainerBattle = o.setup.sides[1].trainerId !== undefined;
+    if (o.xp) {
+      const xp = o.xp;
+      this.hud.xpOf = (uid) => xp.get(uid);
+    }
     this.panel = new CommandPanel({
       kit: this.kit,
       hud: this.hud,

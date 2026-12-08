@@ -1,7 +1,8 @@
 /**
  * Play preferences for screens without the shell's Settings (track UX1): the in-world menu's
- * Options. Effectiveness hints follow owner decision m12 (shown once learned, with a setting
- * for always or never); text speed follows the kit's `TEXT_CPS` (3 is instant).
+ * Options. Effectiveness hints: the setting m12 asked for (always, once learned, never), with
+ * "always" as the default since GDD v0.61 (the UI is measured against the MVP's, which always
+ * shows them); text speed follows the kit's `TEXT_CPS` (3 is instant).
  *
  * Kept per browser in localStorage under one key; any storage failure falls back to the
  * defaults, so a private window still plays. `learnedMatchups` is the matchups the player has
@@ -16,7 +17,8 @@ export interface PlayPrefs {
   textSpeed: TextSpeedPref;
 }
 
-export const DEFAULT_PREFS: PlayPrefs = { hints: 'learned', textSpeed: 1 };
+/** Hints default to always (UX1, GDD v0.61: the UI is measured against the MVP, which shows them). */
+export const DEFAULT_PREFS: PlayPrefs = { hints: 'always', textSpeed: 1 };
 
 const KEY = 'kindrels.prefs.v1';
 

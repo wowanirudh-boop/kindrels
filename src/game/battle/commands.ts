@@ -27,6 +27,7 @@ import type { FocusLayer } from '../ui/kit/focus';
 import { domLayer, focusable, focusId } from '../ui/kit/focusDom';
 import type { Kit } from '../ui/kit/kit';
 import { typeChip } from '../ui/types/chip';
+import { TYPE_STYLES } from '../ui/types/typeStyle';
 import type { BattleHud } from './hud';
 import { type CommandOption, slotLabel, type TargetChoice } from './options';
 import type { BattleScene } from './scene';
@@ -340,14 +341,27 @@ export class CommandPanel {
   private hint(
     type: TypeId | undefined,
     def: readonly TypeId[] | undefined,
-  ): { text: string; kind: 'strong' | 'weak' | 'none' } | null {
+  ): { text: string; kind: 'strong' | 'weak' | 'none' | 'even' } | null {
     if (!type || !def || this.d.hints === 'off') return null;
     if (this.d.hints === 'learned' && !this.d.learned.has(matchupKey(type, def))) return null;
     const m = effectiveness(this.d.data.typeChart, type, def);
     if (m === 0) return { text: bt('hint.none'), kind: 'none' };
     if (m > 1) return { text: bt('hint.strong'), kind: 'strong' };
     if (m < 1) return { text: bt('hint.weak'), kind: 'weak' };
-    return null;
+    return { text: bt('hint.even'), kind: 'even' };
+  }
+
+  /** The focused move's line in the ticker: category, power, accuracy and what it does. */
+  private moveLine(o: CommandOption): string | null {
+    const move = o.moveId ? this.d.data.moves.get(o.moveId) : undefined;
+    if (!move) return null;
+    const category = bt(`move.${move.category}` as 'move.physical');
+    const accuracy = move.accuracy === null ? bt('move.sure') : `${move.accuracy}%`;
+    const head =
+      move.category === 'status' || !move.power
+        ? bt('move.lineStatus', { category, accuracy })
+        : bt('move.line', { category, power: move.power, accuracy });
+    return move.description ? `${head}: ${move.description}` : head;
   }
 
   private optionMeta(o: CommandOption, foeTypes?: readonly TypeId[]): (Node | null)[] {
@@ -453,14 +467,30 @@ export class CommandPanel {
     const chosen = b.entry(m.i)?.option.id;
     const foeTypes = this.soleFoeTypes();
     const slot = b.slotOf(m.i);
-    const make = (o: CommandOption) =>
-      this.btn(o.label, () => this.pickOption(m.i, o, m), {
+    const prompt = this.d.hud.currentPrompt();
+    const make = (o: CommandOption) => {
+      const line = this.moveLine(o);
+      const el = this.btn(o.label, () => this.pickOption(m.i, o, m), {
         id: o.id,
         meta: this.optionMeta(o, foeTypes),
         ...(o.disabledReason ? { reason: o.disabledReason } : {}),
         chosen: o.id === chosen,
-        ...(o.cost !== undefined ? { onFocus: () => this.d.hud.previewCost(0, slot, o.cost as number) } : {}),
+        ...(o.cost !== undefined || line
+          ? {
+              onFocus: () => {
+                if (o.cost !== undefined) this.d.hud.previewCost(0, slot, o.cost);
+                this.d.hud.prompt(line ?? prompt);
+              },
+            }
+          : {}),
       });
+      // Moves and combos wear their type's colour (UX1), as well as the chip.
+      if (o.type && (o.group === 'move' || o.group === 'combo')) {
+        el.classList.add('kb-opt--typed');
+        el.style.setProperty('--kb-type', TYPE_STYLES[o.type].color);
+      }
+      return el;
+    };
     const moves = options.filter((o) => o.group === 'move');
     const combos = options.filter((o) => o.group === 'combo');
     const rest = options.filter((o) => o.group !== 'move' && o.group !== 'combo');

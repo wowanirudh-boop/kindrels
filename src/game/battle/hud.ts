@@ -62,7 +62,12 @@ export function badgesOf(d: SlotDisplay): Badge[] {
 }
 
 /** Renders a plate's content. Exported for the tests. */
-export function plateContent(d: SlotDisplay, own: boolean, ghostCost: number | null): HTMLElement[] {
+export function plateContent(
+  d: SlotDisplay,
+  own: boolean,
+  ghostCost: number | null,
+  xp?: number,
+): HTMLElement[] {
   const head = h(
     'div',
     { class: 'kb-plate__head' },
@@ -91,7 +96,22 @@ export function plateContent(d: SlotDisplay, own: boolean, ghostCost: number | n
     ...shown.map((b) => b.el),
     more > 0 ? h('span', { class: 'kr-chip kb-badge kb-badge--more' }, bt('plate.more', { n: more })) : null,
   );
-  return [head, hp, stamina, row];
+  // The XP bar (UX1): a thin strip along the plate's bottom edge, outside the plate's rows.
+  const xpBar =
+    own && xp !== undefined
+      ? h(
+          'div',
+          {
+            class: 'kb-plate__xp',
+            role: 'progressbar',
+            'aria-label': bt('plate.xp'),
+            'aria-valuenow': String(Math.round(xp * 100)),
+            'aria-valuemax': '100',
+          },
+          h('span', { style: { width: `${Math.round(Math.min(1, Math.max(0, xp)) * 100)}%` } }),
+        )
+      : null;
+  return xpBar ? [head, hp, stamina, row, xpBar] : [head, hp, stamina, row];
 }
 
 export interface HudHandlers {
@@ -123,6 +143,8 @@ export class BattleHud {
   private ghost: { side: SideId; slot: number; cost: number } | null = null;
   private state: DisplayState | null = null;
   private targeting: SlotRef[] = [];
+  /** XP into the current level (0–1) by Kindrel uid, for the player's plates (UX1). */
+  xpOf: (uid: string) => number | undefined = () => undefined;
   /** Whether the foe has a trainer (the foe strip shows its party). */
   trainerBattle = true;
   /** Hit numbers, callouts and the capture orb (ux1): over the field, never interactive. */
@@ -348,7 +370,7 @@ export class BattleHud {
     el.classList.toggle('kb-plate--fainted', d.fainted);
     const g = this.ghost && this.ghost.side === side && this.ghost.slot === slot ? this.ghost.cost : null;
     // Keep the bars' elements so their widths can transition.
-    const fresh = plateContent(d, side === 0, g);
+    const fresh = plateContent(d, side === 0, g, side === 0 ? this.xpOf(d.uid) : undefined);
     const old = el.children;
     if (old.length === fresh.length && el.dataset.uid === d.uid) {
       fresh.forEach((n, i) => {
@@ -421,6 +443,11 @@ export class BattleHud {
   /** A prompt in the ticker (not logged). */
   prompt(line: string): void {
     this.tickerText.textContent = line;
+  }
+
+  /** The ticker's text now (a move's line replaces it while focused, then it comes back). */
+  currentPrompt(): string {
+    return this.tickerText.textContent ?? '';
   }
 
   logLines(): string[] {
