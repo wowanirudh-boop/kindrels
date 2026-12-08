@@ -65,7 +65,7 @@ export const AREA = defineArea({
   warps: [
     { id: 'tidewater-arch', x: 35, y: 11, to: { areaId: 'stiltmoor', warpId: 'hub-gate' }, exit: 'left' },
     { id: 'terrace-arch', x: 0, y: 11, to: { areaId: 'stepvale', warpId: 'hub-gate' }, exit: 'right' },
-    { id: 'starwell-arch', x: 0, y: 16, to: { areaId: 'oasis-rest', warpId: 'hub-gate' }, exit: 'right' },
+    { id: 'starwell-arch', x: 0, y: 16, to: { areaId: 'wayspring', warpId: 'hub-gate' }, exit: 'right' },
     { id: 'fjord-arch', x: 5, y: 0, to: { areaId: 'harrowhaven', warpId: 'hub-gate' }, exit: 'down' },
     { id: 'canopy-arch', x: 17, y: 21, to: { areaId: 'rootfall', warpId: 'hub-gate' }, exit: 'up' },
     { id: 'sky-shelf-arch', x: 30, y: 0, to: { areaId: 'anchorrest', warpId: 'hub-gate' }, exit: 'down' },
@@ -99,7 +99,7 @@ export const AREA = defineArea({
       id: 'starwell-gate',
       x: 0,
       y: 16,
-      to: { areaId: 'oasis-rest', warpId: 'hub-gate' },
+      to: { areaId: 'wayspring', warpId: 'hub-gate' },
       leadsTo: 'starwell',
       closedText:
         'The south-west gate opens once the travel desk has booked a journey to the Starwell Desert.',

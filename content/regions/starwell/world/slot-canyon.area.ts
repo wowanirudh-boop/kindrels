@@ -93,6 +93,8 @@ export const AREA = defineArea({
       y: 6,
       text: 'North: the observatory range. East: the lava fields.',
     },
+    // Travellers with tips (track ENTRY-starwell).
+    { kind: 'npc', id: 'canyon-hiker', x: 8, y: 8, facing: 'down' },
   ],
   habitats: [
     { habitatId: 'slot-canyon-floor', rect: [3, 9, 12, 9] },

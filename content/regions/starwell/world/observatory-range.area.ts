@@ -101,6 +101,8 @@ export const AREA = defineArea({
       y: 12,
       text: 'A sealed vault under the snow: the old star charts.',
     },
+    // Travellers with tips (track ENTRY-starwell).
+    { kind: 'npc', id: 'range-hiker', x: 31, y: 29, facing: 'down' },
   ],
   habitats: [
     { habitatId: 'observatory-range-drifts', rect: [8, 20, 14, 9] },

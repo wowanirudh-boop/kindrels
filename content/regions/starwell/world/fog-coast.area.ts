@@ -79,6 +79,8 @@ export const AREA = defineArea({
   objects: [
     { kind: 'sign', id: 'coast-sign', x: 3, y: 11, text: 'Fog Coast. Where the desert meets the sea.' },
     { kind: 'sign', id: 'shallows-sign', x: 25, y: 18, text: 'The shallows: a skiff paddles them safely.' },
+    // Travellers with tips (track ENTRY-starwell).
+    { kind: 'npc', id: 'coast-walker', x: 24, y: 15, facing: 'down' },
   ],
   habitats: [
     { habitatId: 'fog-coast-dunegrass', rect: [6, 4, 16, 9] },

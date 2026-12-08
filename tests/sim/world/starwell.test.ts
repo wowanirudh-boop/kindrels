@@ -76,7 +76,7 @@ describe('the Starwell areas', () => {
     for (const id of STARWELL_AREAS) expect(area(id).meta.regionId).toBe('starwell');
   });
 
-  it('has five towns, eight routes, three underground areas, six halls and the venue', () => {
+  it('has six towns, eight routes, three underground areas, six halls and the venue', () => {
     const count = (k: string) => OWN.filter((a) => a.meta.kind === k).length;
     expect({
       town: count('town'),
@@ -84,14 +84,18 @@ describe('the Starwell areas', () => {
       underground: count('underground'),
       hall: count('hall'),
       venue: count('venue'),
-    }).toEqual({ town: 5, route: 8, underground: 3, hall: 6, venue: 1 });
+    }).toEqual({ town: 6, route: 8, underground: 3, hall: 6, venue: 1 });
     expect(STARWELL_REGION.venueArea).toBe('observatory-arena');
-    expect(STARWELL_REGION.hubArea).toBe('oasis-rest');
+    // The hub's arch opens into Wayspring, the gate village (track ENTRY-starwell).
+    expect(STARWELL_REGION.hubArea).toBe('wayspring');
   });
 
   it('links every warp, seam and gate both ways', () => {
     expect(checkLinks('hub' as never, [area('campus')], allAreas())).toEqual([]);
-    expect(area('campus').warps.some((w) => w.to.areaId === 'oasis-rest')).toBe(true);
+    expect(area('campus').warps.some((w) => w.to.areaId === 'wayspring')).toBe(true);
+    // Wayspring and Oasis Rest share a seamless road.
+    expect(area('wayspring').seams.some((m) => m.areaId === 'oasis-rest')).toBe(true);
+    expect(area('oasis-rest').seams.some((m) => m.areaId === 'wayspring')).toBe(true);
     expect(checkLinks('starwell', OWN, AREAS)).toEqual([]);
     expect(OWN.flatMap((a) => a.warps.filter((w) => w.oneWay))).toEqual([]);
   });
@@ -157,6 +161,7 @@ describe('the Starwell areas', () => {
     const reachedNone = new Set(none.keys());
     // Open on foot from the gate: the towns and routes of the first ring, and the antechamber.
     for (const id of [
+      'wayspring',
       'oasis-rest',
       'glass-dunes',
       'canyonmouth',
@@ -219,10 +224,10 @@ describe('the Starwell areas', () => {
     const campus = area('campus');
     const from = { areaId: campus.meta.id, x: campus.spawn.x, y: campus.spawn.y };
     const reached = floodFill(from, AREAS, new Set(), () => true);
-    // The hub's west gate leads into Oasis Rest.
-    const gate = campus.gates.find((g) => g.to.areaId === 'oasis-rest');
+    // The hub's south-west gate leads into Wayspring, the gate village.
+    const gate = campus.gates.find((g) => g.to.areaId === 'wayspring');
     expect(gate?.leadsTo).toBe('starwell');
-    expect(reached.has('oasis-rest' as AreaId)).toBe(true);
+    expect(reached.has('wayspring' as AreaId)).toBe(true);
     // Every item is on a tile the region's fill reaches (or beside one).
     const r = checkReachability(STARWELL_REGION, AREAS);
     for (const a of OWN)

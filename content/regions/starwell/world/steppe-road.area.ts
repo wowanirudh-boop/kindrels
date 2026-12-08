@@ -83,6 +83,8 @@ export const AREA = defineArea({
   objects: [
     { kind: 'sign', id: 'steppe-sign', x: 20, y: 27, text: 'Steppe Road. Grassreach lies east.' },
     { kind: 'sign', id: 'pillar-sign', x: 29, y: 6, text: 'Sun-clock pillars: one shadow for each hour.' },
+    // Travellers with tips (track ENTRY-starwell).
+    { kind: 'npc', id: 'steppe-walker', x: 22, y: 11, facing: 'down' },
   ],
   habitats: [
     { habitatId: 'steppe-road-tallgrass', rect: [4, 4, 14, 9] },
