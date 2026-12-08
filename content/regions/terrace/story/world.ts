@@ -5,12 +5,14 @@
  * when it plays to the end, so a scene left by a lost battle fires again. A scene that shares its
  * hook with the scene before it also fires as soon as its gate turns true, so the acolyte runs
  * straight into the confrontation and the resolution, and the championship into the handoff.
- * Wiring these into the playable slice is not this track's (planning/tracks/S5.md).
+ * Wiring these into the playable slice is not this track's (planning/tracks/S5.md). The list
+ * opens with the region intro, which plays once on the first entry to Barleygate.
  */
 import type { EventCmd, FlagExpr } from '../../../../src/contracts/story';
 import { setFlag, when, withSpeakerNames } from '../../../story/hub/script';
 import { TERRACE_HOOKS } from '../world/scripts';
 import { TERRACE_SCENE_HOOKS } from './hooks';
+import { terraceIntroTrigger } from './intro';
 import { speakerName } from './names';
 import { STARTER_GATE, TERRACE_SCENES } from './spine';
 
@@ -46,7 +48,8 @@ function adjust(script: readonly EventCmd[], o: StoryWorldOptions): EventCmd[] {
 }
 
 export function terraceStoryTriggers(o: StoryWorldOptions = {}): StoryWorldTrigger[] {
-  const out: StoryWorldTrigger[] = [];
+  // The region intro in the gate village comes first (track ENTRY-terrace; `./intro.ts`).
+  const out: StoryWorldTrigger[] = [terraceIntroTrigger()];
   TERRACE_SCENES.forEach((s, i) => {
     const hookId = TERRACE_SCENE_HOOKS[s.id];
     const hook = TERRACE_HOOKS.find((h) => h.id === hookId);

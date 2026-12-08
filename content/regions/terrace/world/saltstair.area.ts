@@ -26,7 +26,7 @@ export const AREA = defineArea({
     '#..HHHHH...__.....____...HHHHHH..HHHHHH....#',
     '#..HHHHH...__.....____...HHHHHH..HHHHHH#...#',
     '#..HHHHH...__.....____.....................#',
-    '#..........__.....____..kkkkkkk.....#......#',
+    '#..........__.....____..k.kkkkk.....#......#',
     '#__________________________________________#',
     '#__________________________________________#',
     '#qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq#',
@@ -93,6 +93,23 @@ export const AREA = defineArea({
     },
   ],
   objects: [
+    // Services, townsfolk and travellers (track ENTRY-terrace).
+    { kind: 'npc', id: 'healer', x: 5, y: 13, facing: 'down' },
+    {
+      kind: 'sign',
+      id: 'rest-house-sign',
+      x: 8,
+      y: 13,
+      text: 'Rest house. The healer looks after tired Kindrels, free.',
+    },
+    { kind: 'npc', id: 'shop-clerk', x: 31, y: 13, facing: 'down' },
+    { kind: 'sign', id: 'shop-sign', x: 32, y: 12, text: 'Saltstair stores: Orbs, salves and dried fish.' },
+    { kind: 'npc', id: 'net-mender', x: 8, y: 16, facing: 'down' },
+    { kind: 'npc', id: 'pier-fisher', x: 40, y: 16, facing: 'down' },
+    { kind: 'npc', id: 'salt-raker', x: 40, y: 4, facing: 'left' },
+    { kind: 'npc', id: 'youngster', x: 14, y: 8, facing: 'down' },
+    { kind: 'npc', id: 'ferry-captain', x: 39, y: 13, facing: 'down' },
+    { kind: 'npc', id: 'lake-watcher', x: 2, y: 2, facing: 'down' },
     {
       kind: 'npc',
       id: 'boat-hand',

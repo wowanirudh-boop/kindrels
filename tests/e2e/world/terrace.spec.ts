@@ -6,14 +6,14 @@
  */
 import { expect, test } from '@playwright/test';
 import { TERRACE_AREAS } from '../../../content/regions/terrace/region';
-import { AREA as STEPVALE } from '../../../content/regions/terrace/world/stepvale.area';
+import { AREA as BARLEYGATE } from '../../../content/regions/terrace/world/barleygate.area';
 
 test('every Terrace area renders with no page errors', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'the teleport tour runs once, on desktop');
   test.setTimeout(240_000);
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
-  expect(TERRACE_AREAS[0]).toBe(STEPVALE.id);
+  expect(TERRACE_AREAS[0]).toBe(BARLEYGATE.id);
 
   for (const id of TERRACE_AREAS) {
     await page.goto(`/?scene=slice&quiet=1&area=${id}`);

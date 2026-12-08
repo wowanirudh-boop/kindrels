@@ -68,10 +68,10 @@ const FORMS = new Map<FormId, FormFacts>(
 );
 
 describe('the Terrace Highlands areas', () => {
-  it('compiles every area: 5 towns, 8 routes, 2 underground, 6 halls and the venue', () => {
+  it('compiles every area: 6 towns, 8 routes, 2 underground, 6 halls and the venue', () => {
     expect(own.map((a) => a.meta.id).sort()).toEqual([...TERRACE_AREAS].sort());
     const kinds = (k: string) => own.filter((a) => a.meta.kind === k).length;
-    expect(kinds('town')).toBe(5);
+    expect(kinds('town')).toBe(6);
     expect(kinds('route')).toBe(8);
     expect(kinds('underground')).toBe(2);
     expect(kinds('hall')).toBe(6);
@@ -79,6 +79,9 @@ describe('the Terrace Highlands areas', () => {
     expect(TERRACE_HALL_BUILDINGS).toHaveLength(6);
     expect(TERRACE_REGION.venueArea).toBe('mirrormere-court');
     expect(area(TERRACE_REGION.hubArea).meta.kind).toBe('town');
+    // The arrival town is the gate village, with no hall door (track ENTRY-terrace).
+    expect(TERRACE_REGION.hubArea).toBe('barleygate');
+    expect(area('barleygate').warps.filter((w) => w.to.areaId.endsWith('-hall'))).toEqual([]);
   });
 
   it('links every warp, seam and gate both ways', () => {
@@ -121,12 +124,14 @@ describe('the Terrace Highlands areas', () => {
   });
 
   it('reaches every hall door, the venue and every dig spot from the region gate', () => {
-    const stepvale = area('stepvale');
-    // The region gate is the hub-gate warp on the west edge: arrivals step out one tile to the east.
-    const gate = stepvale.warps.find((w) => w.id === 'hub-gate');
+    const village = area('barleygate');
+    // The region gate is Barleygate's hub-gate warp on the west edge: arrivals step out one tile
+    // to the east. No other Terrace area has a gate.
+    const gate = village.warps.find((w) => w.id === 'hub-gate');
     if (!gate) throw new Error('no gate');
-    expect(stepvale.gates.map((g) => g.leadsTo)).toEqual(['hub']);
-    const from = { areaId: stepvale.meta.id as AreaId, x: gate.x + 1, y: gate.y };
+    expect(village.gates.map((g) => g.leadsTo)).toEqual(['hub']);
+    expect(own.filter((a) => a.gates.length > 0).map((a) => a.meta.id)).toEqual(['barleygate']);
+    const from = { areaId: village.meta.id as AreaId, x: gate.x + 1, y: gate.y };
     const r = checkReachability(TERRACE_REGION, AREAS, from);
     expect(r.issues).toEqual([]);
     for (const a of own) {
@@ -150,13 +155,14 @@ describe('the Terrace Highlands areas', () => {
   });
 
   it('gates the tiers by item: without them only the lower valley, the escarpment and the harbour are open', () => {
-    const stepvale = area('stepvale');
-    const from = { areaId: stepvale.meta.id as AreaId, x: stepvale.spawn.x, y: stepvale.spawn.y };
+    const village = area('barleygate');
+    const from = { areaId: village.meta.id as AreaId, x: village.spawn.x, y: village.spawn.y };
     const open = (caps: Capability[]) =>
       new Set(floodFill(from, AREAS, new Set(caps), (a) => a.meta.regionId === 'terrace').keys());
     const dry = open([]);
     expect([...dry].sort()).toEqual(
       [
+        'barleygate',
         'barley-terraces',
         'broken-aqueduct',
         'prayer-flag-ridge',
@@ -326,7 +332,7 @@ describe('Terrace scripts and story hooks', () => {
     expect(TERRACE_HOOKS.every((h) => h.script.length === 0)).toBe(true);
     const ids = TERRACE_HOOKS.map((h) => h.id);
     expect(new Set(ids).size).toBe(ids.length);
-    for (const town of ['stepvale', 'mistcloister', 'ropehang', 'saltstair', 'mirrormere'])
+    for (const town of ['barleygate', 'stepvale', 'mistcloister', 'ropehang', 'saltstair', 'mirrormere'])
       expect(ids).toContain(`terrace-arrive-${town}`);
     expect(ids).toContain('terrace-clue-site');
     expect(ids).toContain('terrace-venue-enter');

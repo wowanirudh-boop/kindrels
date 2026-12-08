@@ -126,10 +126,10 @@ export const TERRACE_OBJECTIVES: readonly ObjectiveDef[] = [
 
 /** English text for the objective keys, for the strings table (ui-ux owns the table). */
 export const TERRACE_OBJECTIVE_TEXT: Readonly<Record<string, string>> = {
-  'objective.terrace.arrive': 'Find your feet in Stepvale.',
-  'objective.terrace.keepers': 'Visit the keepers at the elder grove in Mistcloister.',
-  'objective.terrace.caves': 'See what the doctor’s people are doing in the ice caves.',
-  'objective.terrace.evacuate': 'Help Ropehang and Stepvale get clear of the meltwater.',
+  'objective.terrace.arrive': 'Head east from Barleygate to Stepvale.',
+  'objective.terrace.keepers': 'Get a grapple line, then visit the keepers in Mistcloister.',
+  'objective.terrace.caves': 'Take a lantern and visit the ice caves, past the icefall pass.',
+  'objective.terrace.evacuate': 'Go to the Ropehang bridge and help clear the gorge.',
   'objective.terrace.elder': 'Follow Keeper Varrow down to the monastery cellars.',
   'objective.terrace.rig': 'Stop the rig in the ice caves.',
   'objective.terrace.championship': 'Enter the championship at the Mirrormere court.',

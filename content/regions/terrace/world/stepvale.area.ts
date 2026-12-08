@@ -1,9 +1,10 @@
 /**
- * Stepvale (track R2; world-regions draft §9): the valley town on the lowest terrace and the
- * region's hub area. The region gate from the hub opens on its west edge. The rope-warden's counter,
- * where the Grapple Line is handed over, stands south-east of the crossroads; the first hall
- * (endurance) lies north. The east road runs into Barley Terraces, the south road down the
- * escarpment.
+ * Stepvale (track R2; world-regions draft §9): the valley town on the lowest terrace, with the
+ * first hall. Its west road comes in from Barleygate, the gate village where the region gate from
+ * the hub opens (track ENTRY-terrace); the healer's rest house stands north-west of the square.
+ * The rope-warden's counter, where the Grapple Line is handed over, stands south-east of the
+ * crossroads; the first hall (endurance) lies north. The east road runs into Barley Terraces,
+ * the south road down the escarpment.
  */
 import { defineArea } from '../../../_lib';
 import { TERRACE_LEGEND } from './legend';
@@ -28,11 +29,11 @@ export const AREA = defineArea({
     '#.......T............__.................T..#',
     '#....................__....................#',
     '#.......Y..Y..Y......__......Y...Y.T......__',
-    'g___________________________________________',
-    '#___________________________________________',
+    '____________________________________________',
+    '____________________________________________',
     '#........T........____....................__',
     '#.................____...........T.........#',
-    '#.................____..kkkkkkk.........T..#',
+    '#.................____..k.kkkkk.........T..#',
     '#...HHHHHH..T.....____T.HHHHHHH.T..........#',
     '#...HHHHHH..HHHH..____..HHHHHHH..HHHHHHH...#',
     '#...HHHHHH..HHHH..____..HHHHHHH..HHHHHHH.T.#',
@@ -85,30 +86,10 @@ export const AREA = defineArea({
       },
       exit: 'down',
     },
-    {
-      id: 'hub-gate',
-      x: 0,
-      y: 13,
-      to: {
-        areaId: 'campus',
-        warpId: 'terrace-arch',
-      },
-      exit: 'right',
-    },
-  ],
-  gates: [
-    {
-      id: 'to-hub',
-      x: 0,
-      y: 13,
-      to: {
-        areaId: 'campus',
-        warpId: 'terrace-arch',
-      },
-      leadsTo: 'hub',
-    },
   ],
   seams: [
+    // The west road from Barleygate, the gate village (track ENTRY-terrace).
+    { edge: 'left', areaId: 'barleygate', offset: -3, range: [13, 15] },
     {
       edge: 'right',
       areaId: 'barley-terraces',
@@ -123,6 +104,24 @@ export const AREA = defineArea({
     },
   ],
   objects: [
+    // Services, townsfolk and travellers (track ENTRY-terrace).
+    { kind: 'npc', id: 'healer', x: 7, y: 7, facing: 'down' },
+    {
+      kind: 'sign',
+      id: 'rest-house-sign',
+      x: 10,
+      y: 6,
+      text: 'Rest house. The healer looks after tired Kindrels, free.',
+    },
+    { kind: 'npc', id: 'shop-clerk', x: 31, y: 17, facing: 'down' },
+    { kind: 'sign', id: 'stores-sign', x: 32, y: 16, text: 'Stepvale stores: Field Orbs and salves.' },
+    { kind: 'npc', id: 'barley-farmer', x: 11, y: 11, facing: 'down' },
+    { kind: 'npc', id: 'flag-weaver', x: 17, y: 11, facing: 'down' },
+    { kind: 'npc', id: 'old-climber', x: 38, y: 10, facing: 'left' },
+    { kind: 'npc', id: 'youngster', x: 28, y: 8, facing: 'down' },
+    { kind: 'npc', id: 'hall-watcher', x: 24, y: 7, facing: 'up' },
+    { kind: 'npc', id: 'miller', x: 8, y: 23, facing: 'right' },
+    { kind: 'npc', id: 'granny-oda', x: 37, y: 24, facing: 'left' },
     {
       kind: 'npc',
       id: 'rope-warden',

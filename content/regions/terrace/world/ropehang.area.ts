@@ -30,7 +30,7 @@ export const AREA = defineArea({
     '______________________________bbbbbbbbbbbb__',
     '______________________________XXXXXXXXXXXX.#',
     '#.............................XXXXXXXXXXXX.#',
-    '#......................T......XXXXXXXXXXXX.#',
+    '#......................Tkkk...XXXXXXXXXXXX.#',
     '#..HHHHHH...........HHHHHHH...XXXXXXXXXXXX.#',
     '#..HHHHHH..HHHHH....HHHHHHH...XXXXXXXXXXXX.#',
     '#..HHHHHH..HHHHH....HHHHHHH...XXXXXXXXXXXX.#',
@@ -95,6 +95,24 @@ export const AREA = defineArea({
     },
   ],
   objects: [
+    // Services, townsfolk and travellers (track ENTRY-terrace).
+    { kind: 'npc', id: 'healer', x: 23, y: 9, facing: 'down' },
+    {
+      kind: 'sign',
+      id: 'rest-house-sign',
+      x: 20,
+      y: 9,
+      text: 'Rest house. The healer looks after tired Kindrels, free.',
+    },
+    { kind: 'npc', id: 'shop-clerk', x: 27, y: 17, facing: 'down' },
+    { kind: 'sign', id: 'shop-sign', x: 28, y: 16, text: 'Ropehang stores: last shop before the gorge.' },
+    { kind: 'npc', id: 'rope-maker', x: 5, y: 10, facing: 'down' },
+    { kind: 'npc', id: 'bridge-runner', x: 18, y: 10, facing: 'down' },
+    { kind: 'npc', id: 'goat-herder', x: 9, y: 16, facing: 'right' },
+    { kind: 'npc', id: 'wind-reader', x: 28, y: 9, facing: 'right' },
+    { kind: 'npc', id: 'spring-keeper', x: 27, y: 10, facing: 'left' },
+    { kind: 'npc', id: 'basket-weaver', x: 28, y: 23, facing: 'left' },
+    { kind: 'npc', id: 'retired-warden', x: 10, y: 23, facing: 'up' },
     {
       kind: 'sign',
       id: 'town-sign',
