@@ -11,7 +11,7 @@ Measured from the loaded region pack (`regionPacks().get('fjord')`) and the comp
 | Placed trainers with an `after` line | 0 / 71 | 71 / 71 |
 | Gifts (`T.gift`) | 0 | 8 (Gullwick 2, Harrowhaven 2, one in each other town) |
 | Reacting townsfolk (`react(...)` or the old two-state shape, on story flags or crests) | 11 / 64 | 27 / 75 (36%), all with 2–4 steps |
-| Townsfolk reacting to the first crest (Squall Crest, `hall-harrow-hall-won`) | 0 | 9 (7 lines plus Skipper Dorte's gated gift and the trail warden) |
+| Townsfolk reacting to the first crest (Squall Crest, `hall-harrow-hall-won`) | 0 | 9 (8 townsfolk plus Skipper Dorte's gift, held for that crest) |
 | Wandering NPCs | 0 | 18 (3–4 per town) |
 | Pickups (items lying in the world) | 5 (travel items only) | 32: 27 new, 15 of them hidden |
 | Side quests | 0 | 1 ("A word for Eirik") |
