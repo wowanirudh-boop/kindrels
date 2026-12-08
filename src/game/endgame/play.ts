@@ -23,6 +23,8 @@ export interface EndgamePlayOptions {
   save(): Promise<void>;
   /** Called with true before a battle and false after it (the slice hides its HUD). */
   onBattle?(on: boolean): void;
+  /** Called with each finished battle (the test hook reads the last one). */
+  onResult?(prepared: PreparedBattle, result: BattleResult): void;
 }
 
 /** Runs one prepared battle on the battle view, the world asleep underneath. */
@@ -47,7 +49,9 @@ export async function viewBattle(o: EndgamePlayOptions, prepared: PreparedBattle
     endChoices: 'continue',
   });
   try {
-    return (await view.run()).result;
+    const result = (await view.run()).result;
+    o.onResult?.(prepared, result);
+    return result;
   } finally {
     view.dispose();
     o.game.scene.wake(o.worldKey);

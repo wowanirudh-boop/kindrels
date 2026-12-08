@@ -6,6 +6,7 @@
 
 import type Phaser from 'phaser';
 import { CONTENT } from '../../../content';
+import { FACILITIES } from '../../../content/endgame/facilities';
 import { HORIZON_TRIGGERS } from '../../../content/hub/world/horizonScripts';
 import { HUB_TRIGGERS } from '../../../content/hub/world/scripts';
 import { HUSH_CHARM_ID } from '../../../content/items/traversal';
@@ -31,6 +32,8 @@ import {
 } from '../campaign/play';
 import { runShop } from '../campaign/shop';
 import { createEndgamePort } from '../endgame/play';
+import { spireRecord } from '../endgame/spire';
+import { trialsRecord } from '../endgame/trials';
 import type { Spot } from '../story/goal';
 import { gameGoal, gameGoalData } from '../story/goalData';
 import { applyStoryTestHooks, readStoryTestHooks, StoryPlay } from '../story/play';
@@ -43,7 +46,7 @@ import type { WorldSystemsHook } from '../world/systems/host';
 import { createKitUi, setChoiceEnhancer, setSpeakerPortrait } from '../world/systems/kitUi';
 import { type WorldHost, type WorldInventory, WorldSystems } from '../world/systems/WorldSystems';
 import { WORLD_SCENE_KEY, WorldScene, type WorldSceneData } from '../world/WorldScene';
-import { type AfterBattle, PLAYER_ID, type SliceGame, STARTER_FORMS } from './game';
+import { type AfterBattle, PLAYER_ID, type PreparedBattle, type SliceGame, STARTER_FORMS } from './game';
 import { goalWay } from './goalWay';
 import { evolutionOffers } from './growth';
 import { createSliceHud, type SliceHud } from './menu';
@@ -117,6 +120,24 @@ export interface PlayTestApi {
    * browser checks that need a second town without a long walk (track UX-W3).
    */
   place(areaId: string, x: number, y: number): void;
+  /**
+   * The endgame (track ENDGAME): the last battle the Atlas board ran (its format and how it
+   * went) and the endgame save's facility records and trials.
+   */
+  endgame(): {
+    last: {
+      kind: string;
+      format: string;
+      actionsPerTurn: number;
+      objective: string;
+      /** The foe side gave two actions in some turn (a boss). */
+      foeActedTwice: boolean;
+      winner: number | 'draw';
+      turns: number;
+    } | null;
+    facilities: Record<string, { runs: number; totalWins: number; streak: number | null }>;
+    trials: { cleared: string[]; attempts: Record<string, number> };
+  };
 }
 
 declare global {
@@ -179,6 +200,9 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         inBattle = on;
         hud?.setVisible(!on);
       },
+      onResult: (p, r) => {
+        lastEndgame = { prepared: p, result: r };
+      },
     }),
     openEndgame: storyStart?.endgame === true,
   });
@@ -212,6 +236,8 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
   /** A beaten player is on the way to the healer: the world takes no input until they arrive. */
   let waking = false;
   let last: AfterBattle | null = null;
+  /** The last battle the Atlas board ran (the endgame test hook reads it). */
+  let lastEndgame: { prepared: PreparedBattle; result: BattleResult } | null = null;
   let battles = 0;
   /** The speed the last battle ran at (UX-W1's pacing check reads it). */
   let lastBattleSpeed = 0;
@@ -740,6 +766,29 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
           : null;
       },
       place: (areaId, x, y) => hostRef?.place(areaId as AreaId, x, y, 'down'),
+      endgame: () => {
+        const e = lastEndgame;
+        const facilities: Record<string, { runs: number; totalWins: number; streak: number | null }> = {};
+        for (const def of FACILITIES) {
+          const r = spireRecord(g, def);
+          facilities[def.id] = { runs: r.runs, totalWins: r.totalWins, streak: r.run?.streak ?? null };
+        }
+        return {
+          last: e
+            ? {
+                kind: e.prepared.setup.kind,
+                format: e.prepared.setup.format,
+                actionsPerTurn: e.prepared.setup.rules.actionsPerTurn,
+                objective: e.prepared.setup.rules.objective.kind,
+                foeActedTwice: e.result.commandLog.some(([, foe]) => foe.actions.length >= 2),
+                winner: e.result.winner,
+                turns: e.result.turns,
+              }
+            : null,
+          facilities,
+          trials: trialsRecord(g),
+        };
+      },
     };
 
   for (const s of game.scene.getScenes(true)) game.scene.stop(s.scene.key);
