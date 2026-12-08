@@ -49,14 +49,14 @@ interface Row {
 }
 
 const ROWS: readonly Row[] = [
-  // Mistcloister: an acolyte watching the Elder's courtyard.
+  // Mistcloister: an acolyte watching the Elder's courtyard, at the edge of the moss court.
   {
     id: 'te-continuum-dena',
     name: 'Dena',
     title: 'Continuum Acolyte',
     role: 'factionGrunt',
     area: 'mistcloister',
-    at: [27, 15, 'down'],
+    at: [24, 10, 'left'],
     rel: [250, 270],
     team: ['impkin', 'lampip'],
     aiProfile: 'attrition',

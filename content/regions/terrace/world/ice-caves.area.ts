@@ -65,6 +65,8 @@ export const AREA = defineArea({
     },
   ],
   objects: [
+    // Track TOWNLIFE-terrace: Solveig's brother, a porter for the doctor's people (a quest find).
+    { kind: 'npc', id: 'cave-porter', x: 3, y: 15, facing: 'right' },
     {
       kind: 'sign',
       id: 'antechamber-sign',

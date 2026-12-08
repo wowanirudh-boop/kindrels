@@ -5,6 +5,7 @@
 import { defineArea } from '../../../_lib';
 import { pickup } from '../../../_lib/pickups';
 import { TERRACE_LEGEND } from './legend';
+import { HERB_CACHE_PICKUP } from './scripts';
 export const AREA = defineArea({
   id: 'cloudwood',
   regionId: 'terrace',
@@ -86,6 +87,8 @@ export const AREA = defineArea({
     pickup(1, 38, 'clearwater-drops', { hidden: true }),
     // Services, townsfolk and travellers (track ENTRY-terrace).
     { kind: 'npc', id: 'forager', x: 27, y: 24, facing: 'down' },
+    // Track TOWNLIFE-terrace: the herbalist's pouch, under the fern by the hatch (a quest find).
+    HERB_CACHE_PICKUP,
     {
       kind: 'sign',
       id: 'route-sign',

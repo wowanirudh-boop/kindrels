@@ -64,6 +64,8 @@ export const AREA = defineArea({
     pickup(1, 33, 'dune-orb', { hidden: true }),
     // Services, townsfolk and travellers (track ENTRY-terrace).
     { kind: 'npc', id: 'caravan-scout', x: 20, y: 17, facing: 'down' },
+    // Track TOWNLIFE-terrace: the Continuum's supply carter, hauling crates to the ice caves.
+    { kind: 'npc', id: 'crate-carter', x: 44, y: 20, facing: 'down' },
     {
       kind: 'npc',
       id: 'dune-trader',
