@@ -29,6 +29,24 @@ colours are placeholders until environment art follows the creature style (owner
 | `lattice-works`                                                                      | interior                        | 30 × 24      | A forced-evolution laboratory (story dungeon): shell, door and hooks only.                                                                                                                                                            |
 | `hollow-core-upper`, `hollow-core-heart`, `hollow-core-root`                         | underground, hot / cold / coast | 40 × 28 each | The stone's hollow core: lit antechamber, DARK galleries, a rubble gallery (walking habitat), a dig chamber (four dig spots each; dig habitat). Upper opens from Kiln Atoll; the root opens to Undershore.                            |
 
+## Town life (track TOWNLIFE-sky-shelf)
+
+Each town has its own plan and landmark; the overview maps in `shots/<town>-map.png` were redrawn
+(12 px per tile, legend colours; red = mending house, blue = store, red outline = door or warp).
+
+| Town          | Plan                                                  | Landmark                                           | Extra building (enterable) | Quest                                           |
+| ------------- | ----------------------------------------------------- | -------------------------------------------------- | -------------------------- | ----------------------------------------------- |
+| `tethergreen` | Ring village round a green                            | The First Tether (standing stone), the kite field  | Kite loft                  | Lio's kite (catch)                              |
+| `anchorrest`  | Garrison street with a terrace and a grand stair      | The sink posts, the drill yard                     | Wardens' watch-house       | The sink posts (find a person)                  |
+| `driftmere`   | One winding lane through apple rows                   | The mist pond and its updraft spout                | Cider press                | The pickers' word (battle)                      |
+| `lattice`     | Street grid, brick blocks                             | The Works' yard: crane, ore heaps, smokestacks     | Haulers' bunkhouse         | Too big, too quiet (story step, then fetch)     |
+| `undershore`  | Waterfront in three bands: ledge, sea wall, boardwalk | Engine house over the root door, piers, lighthouse | Net loft                   | Down the root door (find a person, underground) |
+| `halo-spire`  | Radial: avenue and colonnade plaza                    | The spire, the academy's observatory domes         | Academy lecture hall       | The slow way (battle)                           |
+
+Every mending house and store is hand-drawn (`world/interiors.ts`, one area file each): its own
+size, tint, décor and a local sign; the counter always runs across the room facing the door. Every
+route has a person who shows the plot there (`world/townlife.ts`, `ROUTE_BEATS`).
+
 ## Progression and rule D3
 
 Everything is reachable with items found in the region (`checkReachability`, and the sim test from

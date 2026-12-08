@@ -66,6 +66,8 @@ export const AREA = defineArea({
   seams: [{ edge: 'right', areaId: 'lattice', offset: 0, range: [12, 18] }],
   objects: [
     // NPC-REGION: living NPCs (gifts, the tutor, the quest, pickups)
+    // TOWNLIFE: the route's story beat (content/regions/sky-shelf/world/townlife.ts).
+    { kind: 'npc', id: 'stone-hauler', x: 46, y: 11, facing: 'down' },
     pickup(52, 11, 'deep-salve'),
     pickup(14, 4, 'rekindle-spark', { hidden: true }),
     { kind: 'npc', id: 'frost-hiker', x: 40, y: 16, facing: 'left' },

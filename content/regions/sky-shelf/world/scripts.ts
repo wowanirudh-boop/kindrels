@@ -13,6 +13,7 @@ import type { EventCmd } from '../../../../src/contracts/story';
 import { sideQuest } from '../../../_lib/sideQuest';
 import { hallWon, react, type TownTrigger, townsfolkFor } from '../../../_lib/townsfolk';
 import { STORE_REGULAR } from './services';
+import { TOWNLIFE_QUESTS, TOWNLIFE_TRIGGERS } from './townlife';
 
 interface HookBase {
   id: string;
@@ -185,10 +186,6 @@ export const SKY_SHELF_TOWNSFOLK: readonly TownTrigger[] = [
       ['The arch home opens again once your work up here is done.'],
     ],
   }),
-  T.folk('tethergreen', 'kite-kid', 'Kite kid Lio', [
-    ['I fly my kite off the edge every day. The string gets shorter.'],
-    ['Gran says it’s the island sinking, not the string.'],
-  ]),
   T.folk('tethergreen', 'meadow-forager', 'Forager Wynn', [
     ['Want to catch Kindrels? Go east through Anchorrest to Meadow Steps.'],
     ['The tall meadow on both sides of the path is full of them.', 'Bug and Grass types, mostly.'],
@@ -494,9 +491,6 @@ export const SKY_SHELF_TOWNSFOLK: readonly TownTrigger[] = [
     ['The gondola back to Meadow Steps leaves from this platform.'],
     ['Never lost a passenger. Lost a hat or two.'],
   ]),
-  T.folk('driftmere', 'grove-gardener', 'Gardener Sol', [
-    ['Driftmere grows the Shelf’s apples. The groves love the updraft mist.'],
-  ]),
   T.folk(
     'driftmere',
     'island-student',
@@ -763,10 +757,6 @@ export const SKY_SHELF_TOWNSFOLK: readonly TownTrigger[] = [
       },
     ),
   ),
-  T.folk('undershore', 'diver', 'Diver Rhys', [
-    ['The root door by the engine house leads under the island.'],
-    ['It’s dark down there. Bring a lantern.'],
-  ]),
   T.folk('undershore', 'harbour-kid', 'Harbour kid Tad', [
     ['I counted the waves today. Four hundred and twelve.'],
     ['Tomorrow I’ll count clouds. They hold still.'],
@@ -853,30 +843,6 @@ export const SKY_SHELF_TOWNSFOLK: readonly TownTrigger[] = [
         lines: [
           ['The championship gate is at the spire door. Talk to it when ready.'],
           ['Rest first. Sixty-four trainers is a lot of battles.'],
-        ],
-      },
-    ),
-  ),
-  T.folk(
-    'halo-spire',
-    'spire-scholar',
-    'Scholar Iven',
-    react(
-      {
-        lines: [
-          ['The academy paid for my books. I owe Dr Strand a lot.'],
-          ['I just wish I knew what the scholarships cost.'],
-        ],
-      },
-      {
-        flag: CORE_SEEN,
-        lines: [['People say odd things about the Works. I don’t want to believe them.']],
-      },
-      {
-        flag: STORY_DONE,
-        lines: [
-          ['The mines are closing. Dr Strand told us himself.'],
-          ['I’m staying on to study. The slow way.'],
         ],
       },
     ),
@@ -1008,10 +974,12 @@ export const SINK_POST_QUEST = sideQuest('sky-shelf', {
   reward: { item: 'summit-orb', qty: 3 },
   after: [['Tam is safe, and the chief has the readings. That’s a start.']],
 });
-export const SKY_SHELF_QUESTS = [SINK_POST_QUEST.quest];
+export const SKY_SHELF_QUESTS = [SINK_POST_QUEST.quest, ...TOWNLIFE_QUESTS];
 
 export const SKY_SHELF_NPC_LIFE: readonly TownTrigger[] = [
   ...SINK_POST_QUEST.triggers,
+  // Track TOWNLIFE-sky-shelf: a quest from every town, a beat on every route, the residents.
+  ...TOWNLIFE_TRIGGERS,
 
   // Tethergreen (the first town): the evolution tutor and two welcome gifts.
   T.folk(
