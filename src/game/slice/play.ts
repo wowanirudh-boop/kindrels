@@ -158,6 +158,8 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
   let systems: WorldSystems | null = null;
   let hud: SliceHud | null = null;
   let inBattle = false;
+  /** A beaten player is on the way to the healer: the world takes no input until they arrive. */
+  let waking = false;
   let last: AfterBattle | null = null;
   let battles = 0;
 
@@ -219,13 +221,30 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     last = after;
     battles++;
     const ui = uiRef;
-    for (const line of after.lines) await ui?.say(undefined, [line]);
     if (after.end === 'lost') {
-      const wake = campaignWake(g.world.get().respawn, (id) => cache.get(id)?.spawn);
-      await host.fade('out', 200);
-      host.place(wake.areaId, wake.x, wake.y, wake.facing);
-      await host.fade('in', 200);
+      // The whiteout (track FIX1): the script that started the battle finishes first, so a
+      // trainer's own line plays beside the trainer; then one box says what the loss cost, and
+      // the player wakes at the healer. Nothing moves in between (`waking`).
+      waking = true;
+      const s = systems;
+      void (async () => {
+        try {
+          while (s && systems === s && s.busy()) await host.wait(50);
+          if (systems !== s) return;
+          await ui?.say(undefined, after.lines);
+          const w = g.world.get();
+          const wake = campaignWake(w, (id) => cache.get(id));
+          await host.fade('out', 200);
+          host.place(wake.areaId, wake.x, wake.y, wake.facing);
+          await host.fade('in', 200);
+          systems?.requestSave();
+        } finally {
+          waking = false;
+        }
+      })();
+      return result;
     }
+    for (const line of after.lines) await ui?.say(undefined, [line]);
     systems?.requestSave();
     return result;
   };
@@ -349,7 +368,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       systems = s;
       hud = createSliceHud({
         game: g,
-        busy: () => s.busy() || inBattle,
+        busy: () => s.busy() || inBattle || waking,
         save: () => saveNow(),
         extras: () => storyPlay.menuExtras(),
         goal: () => gameGoal(g, goalData, regionOf(g.world.get().position.areaId)),
@@ -363,7 +382,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       ensurePartner(s, start.areaId);
       // Autosave on every area change (after the systems record the visit).
       const hook: WorldSystemsHook = {
-        busy: () => s.busy() || inBattle || (hud?.isOpen() ?? false),
+        busy: () => s.busy() || inBattle || waking || (hud?.isOpen() ?? false),
         onStepEnd: (e) => s.onStepEnd(e),
         onAreaChange: (e) => {
           s.onAreaChange(e);
@@ -405,7 +424,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         items: { ...g.items() } as Record<string, number>,
         marks: g.marks(),
         areaId: g.world.get().position.areaId,
-        busy: systems?.busy() ?? false,
+        busy: (systems?.busy() ?? false) || waking,
         inBattle,
         battles,
         chapter0Done: g.flags.get()[CHAPTER_0_DONE as never] === true,

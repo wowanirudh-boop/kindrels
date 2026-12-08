@@ -100,7 +100,15 @@ export interface WorldHost {
   walkPlayer(path: readonly Direction[]): Promise<void>;
   /** Turns the player. */
   facePlayer(dir: Direction): void;
+  /**
+   * Shows `emote` (such as "!") over the NPC `id` of the current area for `ms`; resolves when it
+   * is gone. Hosts without it only wait.
+   */
+  emote?(id: string, emote: string, ms: number): Promise<void>;
 }
+
+/** How long an emote stays up: a trainer's "!" is also the pause before its challenge (FIX1). */
+export const EMOTE_MS = 800;
 
 /** The actor id scripts use for the player (`moveActor { actor: 'player' }`). */
 export const PLAYER_ACTOR = 'player';
@@ -595,14 +603,14 @@ export class WorldSystems {
       },
       give: (id, n) => this.o.inventory.add(id as ItemId, n),
       take: (id, n) => this.o.inventory.remove(id as ItemId, n),
-      // Actors walk and turn (track C1); `emote` has no art yet and only takes its time.
+      // Actors walk and turn (track C1); an emote shows over its NPC (FIX1) and takes its time.
       moveActor: (actor, path) =>
         actor === PLAYER_ACTOR ? this.walkPlayer(path) : host.moveNpc(actor, path),
       face: (actor, dir) => (actor === PLAYER_ACTOR ? host.facePlayer(dir) : host.faceNpc(actor, dir)),
       camera: (c) => host.wait(c.ms),
       fade: (to, ms) => host.fade(to, ms),
       wait: (ms) => host.wait(ms),
-      emote: () => host.wait(400),
+      emote: (actor, emote) => (host.emote ? host.emote(actor, emote, EMOTE_MS) : host.wait(EMOTE_MS)),
       music: () => undefined,
       sfx: () => undefined,
       warp: async (to) => {

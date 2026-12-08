@@ -16,10 +16,10 @@ import { worldAudio } from '../audio/hooks';
 import { ActorSprite, PLAYER_MOTIONS } from './render/actors/ActorSprite';
 import { playerLook } from './render/actors/resolve';
 import { ActorStage } from './render/actors/stage';
-import { AreaView, actorDepth } from './render/areaView';
+import { AreaView, actorDepth, OVERHEAD_DEPTH } from './render/areaView';
 import { TILE_PX } from './render/tileset';
 import type { AreaCache } from './sim/areaCache';
-import { type Bounds, DEADZONE_TILES, followCamera, worldZoom } from './sim/camera';
+import { avoidVoid, type Bounds, DEADZONE_TILES, easeJump, followCamera, worldZoom } from './sim/camera';
 import { NpcWalks } from './sim/npcWalk';
 import { type AreaChangeEvent, type Intent, type StepStartEvent, WorldSim } from './sim/worldSim';
 import type { WorldSystemsFactory, WorldSystemsHook } from './systems/host';
@@ -38,6 +38,9 @@ export const TRANSITION_FADE_MS = 150;
  * variant is compiled in the first frames instead of mid-walk as chunk textures come and go.
  */
 export const WORLD_TEXTURE_UNITS = 4;
+
+/** A camera move longer than this in one frame is eased (the void clamp letting go; FIX1). */
+const CAMERA_JUMP_PX = 3 * TILE_PX;
 
 export interface WorldSceneData {
   cache: AreaCache;
@@ -85,6 +88,8 @@ export class WorldScene extends Phaser.Scene {
   private systems: WorldSystemsHook | null = null;
   readonly steps: StepStartEvent[] = [];
   readonly changes: AreaChangeEvent[] = [];
+  /** Emotes shown over NPCs (tests): the NPC, the mark and the scene time it appeared. */
+  readonly emotes: { id: string; emote: string; at: number }[] = [];
   readonly frameMs: number[] = [];
   /** Main-thread time of each frame, from the game step to the end of rendering (ms). */
   readonly cpuMs: number[] = [];
@@ -94,6 +99,19 @@ export class WorldScene extends Phaser.Scene {
   }
 
   create(data: WorldSceneData): void {
+    // Phaser keeps the scene instance across a stop and a start (Save and quit, then Continue),
+    // and shutting down destroys every game object: start each run from fresh per-run state.
+    this.views = new Map();
+    this.warm = null;
+    this.systems = null;
+    this.lastDir = null;
+    this.stride = { dist: 0, x: 0, y: 0, movedAt: -1e9 };
+    this.camCentre = { x: 0, y: 0 };
+    this.events.once('shutdown', () => {
+      for (const v of this.views.values()) v.destroy();
+      this.views.clear();
+      this.warm = null;
+    });
     this.areas = data.cache;
     this.flagsNow = data.flags;
     this.input0 = getInput();
@@ -193,6 +211,7 @@ export class WorldScene extends Phaser.Scene {
       npcAt: (x, y) => this.walks.at(this.sim.area.meta.id, x, y),
       npcPlace: (id) => this.walks.place(this.sim.area.meta.id, id),
       walkPlayer: (path) => new Promise((resolve) => this.sim.walkPath(path, resolve)),
+      emote: (id, emote, ms) => this.emote(id, emote, ms),
       facePlayer: (dir) => this.sim.turn(dir),
       wait: (ms) => new Promise((resolve) => void this.time.delayedCall(ms, resolve)),
       fade: (to, ms) =>
@@ -219,6 +238,41 @@ export class WorldScene extends Phaser.Scene {
     });
   }
 
+  /**
+   * A mark in a speech bubble over the NPC `id` of the current area (a trainer's "!" when it
+   * spots the player; track FIX1), held for `ms`. Resolves when it is gone.
+   */
+  private emote(id: string, emote: string, ms: number): Promise<void> {
+    const at = this.walks.place(this.sim.area.meta.id, id);
+    if (!at) return new Promise((resolve) => void this.time.delayedCall(ms, resolve));
+    this.emotes.push({ id, emote, at: this.time.now });
+    if (this.emotes.length > 50) this.emotes.splice(0, 25);
+    const x = at.x * TILE_PX + TILE_PX / 2;
+    const y = at.y * TILE_PX - TILE_PX * 0.55;
+    const r = TILE_PX * 0.32;
+    const bubble = this.add.graphics();
+    bubble.fillStyle(0xfffaf0, 1).lineStyle(2, 0x2a2118, 1);
+    bubble.fillRoundedRect(-r, -r, r * 2, r * 2, r * 0.5).strokeRoundedRect(-r, -r, r * 2, r * 2, r * 0.5);
+    bubble.fillTriangle(-r * 0.3, r - 1, r * 0.3, r - 1, 0, r * 1.45);
+    bubble.lineBetween(-r * 0.3, r, 0, r * 1.45).lineBetween(r * 0.3, r, 0, r * 1.45);
+    const mark = this.add
+      .text(0, 0, emote, {
+        fontFamily: 'Fredoka, sans-serif',
+        fontSize: `${Math.round(r * 1.5)}px`,
+        color: '#c2361f',
+        fontStyle: 'bold',
+      })
+      .setOrigin(0.5, 0.55);
+    const box = this.add.container(x, y, [bubble, mark]).setDepth(OVERHEAD_DEPTH + 1);
+    return new Promise((resolve) => {
+      const done = () => {
+        box.destroy();
+        resolve();
+      };
+      this.time.delayedCall(ms, done);
+    });
+  }
+
   /** Current state for tests and debugging. */
   state() {
     const p = this.sim.position();
@@ -236,6 +290,8 @@ export class WorldScene extends Phaser.Scene {
       zoom: this.cameras.main.zoom,
       /** The player preset id the player is drawn with. */
       look: this.look.id,
+      /** The warm-up is over and the player's area has a live view (it is being drawn). */
+      drawn: this.warm === null && this.views.has(this.sim.area.meta.id),
     };
   }
 
@@ -391,13 +447,36 @@ export class WorldScene extends Phaser.Scene {
 
   private bounds(): Bounds {
     const b = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
-    for (const v of this.views.values()) {
-      b.x0 = Math.min(b.x0, v.origin.x * TILE_PX);
-      b.y0 = Math.min(b.y0, v.origin.y * TILE_PX);
-      b.x1 = Math.max(b.x1, (v.origin.x + v.area.width) * TILE_PX);
-      b.y1 = Math.max(b.y1, (v.origin.y + v.area.height) * TILE_PX);
+    for (const r of this.areaRects()) {
+      b.x0 = Math.min(b.x0, r.x0);
+      b.y0 = Math.min(b.y0, r.y0);
+      b.x1 = Math.max(b.x1, r.x1);
+      b.y1 = Math.max(b.y1, r.y1);
     }
     return b;
+  }
+
+  /** Every area on screen as a pixel rect in the current frame. */
+  private areaRects(): Bounds[] {
+    return [...this.views.values()].map((v) => ({
+      x0: v.origin.x * TILE_PX,
+      y0: v.origin.y * TILE_PX,
+      x1: (v.origin.x + v.area.width) * TILE_PX,
+      y1: (v.origin.y + v.area.height) * TILE_PX,
+    }));
+  }
+
+  /** The camera centre for `c`, kept from showing space outside every area (FIX1). */
+  private noVoid(c: { x: number; y: number }): { x: number; y: number } {
+    const cur = this.views.get(this.sim.area.meta.id);
+    if (!cur) return c;
+    const area = {
+      x0: cur.origin.x * TILE_PX,
+      y0: cur.origin.y * TILE_PX,
+      x1: (cur.origin.x + cur.area.width) * TILE_PX,
+      y1: (cur.origin.y + cur.area.height) * TILE_PX,
+    };
+    return avoidVoid(c, this.view(), area, this.areaRects(), TILE_PX);
   }
 
   private playerCentre(): { x: number; y: number } {
@@ -433,7 +512,10 @@ export class WorldScene extends Phaser.Scene {
 
   private followPlayer(): void {
     const dead = { w: DEADZONE_TILES.w * TILE_PX, h: DEADZONE_TILES.h * TILE_PX };
-    this.camCentre = followCamera(this.camCentre, this.playerCentre(), this.view(), dead, this.bounds());
+    const next = this.noVoid(
+      followCamera(this.camCentre, this.playerCentre(), this.view(), dead, this.bounds()),
+    );
+    this.camCentre = easeJump(this.camCentre, next, CAMERA_JUMP_PX);
     this.cameras.main.centerOn(Math.round(this.camCentre.x), Math.round(this.camCentre.y));
     this.updateViews();
   }
@@ -447,7 +529,7 @@ export class WorldScene extends Phaser.Scene {
 
   private snapCamera(): void {
     const target = this.playerCentre();
-    this.camCentre = followCamera(target, target, this.view(), { w: 0, h: 0 }, this.bounds());
+    this.camCentre = this.noVoid(followCamera(target, target, this.view(), { w: 0, h: 0 }, this.bounds()));
     this.cameras.main.centerOn(Math.round(this.camCentre.x), Math.round(this.camCentre.y));
     this.updateViews();
   }

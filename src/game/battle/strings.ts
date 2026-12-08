@@ -10,6 +10,7 @@ export const BATTLE_EN = {
   // Command panel
   'cmd.prompt': 'What will {name} do?',
   'cmd.promptReplace': 'Send in a Kindrel for {slot}.',
+  'cmd.promptReplaceOne': 'Choose a Kindrel to send in.',
   'cmd.fight': 'Fight',
   'cmd.switch': 'Switch',
   'cmd.bag': 'Bag',
@@ -89,6 +90,7 @@ export const BATTLE_EN = {
   'log.title': 'Battle log',
   'log.open': 'Log',
   'log.turn': 'Turn {turn}',
+  'log.start': 'Start of battle',
 
   // Effectiveness hints (shape and text, never colour alone)
   'hint.strong': '▲ Strong',
@@ -213,6 +215,7 @@ export const BATTLE_EN = {
   'ev.runNo': 'Could not get away.',
   'ev.brace': '{name} braced itself.',
   'ev.reveal': '{name}’s Moves were revealed.',
+  'ev.revealMoves': '{name}’s Moves were revealed: {moves}.',
   'ev.surcharge': '{name}’s Moves cost more now.',
   'side.you': 'Your',
   'side.foe': 'The foe’s',
