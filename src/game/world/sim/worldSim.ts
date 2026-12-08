@@ -11,6 +11,7 @@
 import { TILE_FLAGS } from '../../../contracts/area';
 import type { AreaId } from '../../../contracts/ids';
 import type { Capability, FlagState } from '../../../contracts/world';
+import { evalScriptExpr } from '../../../engine/script/expr';
 import {
   type AreaLookup,
   type CompiledArea,
@@ -186,10 +187,30 @@ export class WorldSim {
     this.blockers = this.blockersOf(area);
   }
 
+  /** Whether an NPC with a `when` is present now (track TOWNLIFE-CORE). */
+  private present(area: CompiledArea, o: CompiledArea['objects'][number]): boolean {
+    if (o.kind !== 'npc' || o.when === undefined) return true;
+    return evalScriptExpr(o.when, this.opts.flags?.() ?? {}, area.meta.regionId);
+  }
+
+  /**
+   * Re-reads the NPCs with a `when` (track TOWNLIFE-CORE): one that has stepped aside frees its
+   * tile, one that has arrived takes it. The scene calls this a few times a second.
+   */
+  refreshPresence(): void {
+    for (const { area, tiles } of this.blockerSets.values())
+      for (const o of area.objects) {
+        if (o.kind !== 'npc' || o.when === undefined) continue;
+        const i = o.y * area.width + o.x;
+        if (this.present(area, o)) tiles.add(i);
+        else tiles.delete(i);
+      }
+  }
+
   private blockersOf(area: CompiledArea): Set<number> {
     const e = this.blockerSets.get(area.meta.id);
     if (e && e.area === area) return e.tiles;
-    const tiles = blockingObjects(area);
+    const tiles = blockingObjects(area, (o) => this.present(area, o));
     this.blockerSets.set(area.meta.id, { area, tiles });
     return tiles;
   }

@@ -1,0 +1,48 @@
+# TOWNLIFE-CORE status
+
+Branch `claude/townlife-core`, from `main` at 9e8795e. Owner direction v0.69 (design/GDD.md sections 4, 7, 16 and the change log).
+
+## Done
+
+- GDD v0.69: owner direction in sections 4 (towns, routes, interiors), 7 (local stories and quests), 16 (pre-fight line once) and a change-log row dated 2026-12-09.
+- Anti-sameness checks, `tests/sim/townlife/`:
+  - `analysis.ts`: the four measures (town layout similarity, route beats, quest givers, service-room clones).
+  - `report.test.ts`: prints every offender and passes. `npm run townlife-report` shows the output.
+  - `enforce.test.ts`: with enforcement off, each check must be no worse than its baseline count (a ceiling, so the problem cannot grow); with enforcement on, no offender is allowed.
+  - `config.ts`: the switch `TOWNLIFE_ENFORCE` and the `BASELINE` counts.
+- Baseline: `BASELINE.md` (65 similar town pairs, 35 routes without a beat, 39 towns without a quest giver, 100 towns sharing a service room).
+- Shared support for the region tracks (how to use it: `HOWTO.md`):
+  - `questChain` (`content/_lib/quests.ts`): multi-step quests with `talk`, `find`, `deliver`, `show` (show a Kindrel), `escort` and `flag` steps; a `story` line and the `giver` for the quest log.
+  - `routeBeat` and `roadblock`: route set-pieces and story roadblocks, loaded from `*_BEATS` exports by `src/game/campaign/regions.ts` (`RegionPack.beats`; `allRegionTriggers` includes them).
+  - `townlife.showKindrel` script command (`src/game/campaign/townlife.ts`), registered with the campaign.
+  - NPC `when` (`src/contracts/area.ts`): people and props present only while a flag expression holds (drawn, blocking, talkable); the world checks treat them as gone.
+  - `keepsakes(region, [...])`: region-local quest key items, picked up by the content registry.
+  - Varied service rooms (`content/_lib/interiors.ts`): 5 mending-house and 4 store plans, own plans with furnishing characters, tile, prop and sign dressing; counter rules checked when the area is built. The classic rooms are unchanged.
+  - `sideQuest` definitions now carry their `giver` too.
+- Quest log: Menu → Quests (`src/game/slice/questLog.ts`, `menu.ts`): active quests with giver, story, steps done and the current step; finished quests. E2E: `tests/e2e/screens/quest-log.spec.ts` on desktop, phone portrait and phone landscape.
+
+## How the integrator turns enforcement on
+
+1. Merge the eight TOWNLIFE-<region> pull requests.
+2. Run `npm run townlife-report`; every list should be empty.
+3. Set `TOWNLIFE_ENFORCE` to `true` in `tests/sim/townlife/config.ts` (the line `export const TOWNLIFE_ENFORCE: boolean = false || ...`), and run `npm run check`.
+4. To try it before that edit: `TOWNLIFE_ENFORCE=1 npx vitest run tests/sim/townlife`.
+
+Until then, a region track that fixes offenders may lower the matching `BASELINE` count in the same pull request; nobody raises it.
+
+## Region needs (from planning/townlife-*/STATUS.md "Needs from CORE")
+
+Round 1 (read 2026-12-08 late; branches canopy, fjord, starwell, terrace had needs; first-wilds, sky-shelf, tidewater had none yet; iron-capital a placeholder):
+
+| Need | From | Done |
+|---|---|---|
+| NPC `when` (roadblock people, people who arrive or leave) | canopy, fjord, starwell, terrace | Yes: `src/contracts/area.ts`, world sim, NPC walks, actor stage |
+| Party check ("show a Kindrel") | canopy, fjord, starwell, terrace | Yes: `townlife.showKindrel`, `show` step |
+| Quest key items | canopy, fjord, starwell, terrace | Yes: `keepsakes(region, …)` in the region's own folder |
+| Non-interact triggers from `world/scripts.ts` | fjord (terrace: route events) | Yes: `*_BEATS`, `routeBeat`, `roadblock` |
+| Multi-step quests; battle, catch and story-flag steps | terrace | Yes: `questChain` with `battle`, `catch`, `flag` steps |
+| More visitors per service room | canopy | Yes: `visitor-3`…, `serviceFolkIds` |
+| Roof colour per building | fjord | Yes: five roof keys |
+| Other service footprints | starwell, terrace | Yes: `w`, `h` on `withServices` spots |
+| GDD note: battle, catch and story-gated quests | terrace | Yes: §7 v0.69 wording |
+| A real follower escort | terrace (implied) | No: escort uses `stage.enter` on arrival; a follower system is a larger engine change, not asked yet |
