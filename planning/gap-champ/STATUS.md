@@ -13,6 +13,66 @@ Branch `claude/gap-champ`, from `claude/integ-w28`. GDD §3 (v0.49), §5 (v0.8, 
 | 5 | Lifetime records (§23 v0.46) | A won title is written with `recordChampionship` into every Kindrel of the winning (locked) team, once per title. New optional `History.movesMastered` (contract, codec position 9, left out when absent so older records round-trip), filled by `applyBattle` when a move reaches mastery rank 5; shown on the Kindrel record page ("Moves mastered"). |
 | 6 | Team presets (§3 v0.49) | New `presets` save slice (additive, `PRESETS_MAX` 8 per kind); the menu's Team screen shows the expedition and championship preset tabs and writes back to the save. `loadPreset` caps at the host's party size, not the design constant. Locked inside an endurance stage (existing `partyLock`). |
 
+## v3 (owner decision v0.67: regional champions field eight)
+
+| # | Item | What changed |
+|---|---|---|
+| 1 | Champions field 8 | `engine/competition/championTeam.ts` (`championOfEight`) fills each regional champion's authored six to eight when the region packs are built (`game/campaign/regions.ts`). Members 7 and 8 come from the region's own roster families (its catalog), by the champion's type identity: a dominant type (3+ members share it) adds that type; a mixed, whole-region team adds the types it does not cover yet. High Council families are skipped while others remain. Authored members, forms, held items and order are unchanged. **P6 level rule kept:** the ace stays at `REGIONAL_CHAMPION_BAND_POS` (930), and members 7–8 take the usual team spread below it. A test builds every champion at k 0, 4 and 7: the ace and the first six levels are identical before and after. No stat, learnset or anatomy changes. Added families per region: Tidewater beamwhelk, clackpip; Terrace icequill, jotquoll; Starwell lodestride, irnscute; Fjord cogwhorl, asterfist; Canopy mittenfold, nebulmoth; Sky Shelf irnscute, pyrepray; Iron Capital ohmbarb, nivisnout; First Wilds asterfist, nivisnout. |
+| 2 | World Arena | The world number one and the World Council are built from the regional champions' definitions (`globalStaffDef`), and the other champions enter its bracket with their own teams, so all of them field eight. The placeholder champion used for a region without a saved one now fields eight (`PLACEHOLDER_CHAMPION_TEAM`); placeholder councillors keep six. **Rival finals do not use this builder:** a rival fields its career roster (five signature Kindrels plus one per region entered and per championship, up to `RIVAL_TEAM_MAX` 8), so a rival reaches eight after about its second region. Not changed; reported as asked. |
+| 3 | GDD | Not edited on this branch: the UNRESOLVED marker and the v0.65/v0.66 rows exist only on `claude/integ-w29` / `claude/docfix`, so editing here would conflict with DOCFIX. The two exact edits (the §5 sentence and the §28 v0.67 row) are in `planning/gap-champ/GDD-v0.67.md`, with line numbers against `integ-w29`. |
+| 4 | Win rates | Below. No gate was loosened and nothing was retuned. |
+
+### Champion win rates, before (six) and after (eight)
+
+The measurement uses the T25 balance harness (`tools/balance/difficulty.ts`) against the authored champion only. The new option `playerChampionshipPos` places the player's party ace at band middle (500) or band top (1000); the harness default is 900. The player fields eight. Normal difficulty, seed 20261208, 30 battles per cell. Battles are singles with the harness AI standing in for the player: expert is AI tier 3, strategist tier 2.
+
+| Party position | Persona | k | Region | Champion win rate, 6 → 8 | Levels (player ace / champion ace) |
+|---|---|---|---|---|---|
+| middle (500) | expert | 0 | tidewater | 0.00 → 0.00 | 21/37 → 21/37 |
+| middle (500) | expert | 1 | terrace | 0.00 → 0.00 | 53/72 → 53/72 |
+| middle (500) | expert | 2 | starwell | 0.00 → 0.00 | 90/112 → 90/112 |
+| middle (500) | expert | 3 | fjord | 0.00 → 0.00 | 130/156 → 130/156 |
+| middle (500) | expert | 4 | canopy | 0.00 → 0.00 | 178/205 → 178/205 |
+| middle (500) | expert | 5 | sky-shelf | 0.17 → 0.00 | 230/260 → 230/260 |
+| middle (500) | expert | 6 | iron-capital | 0.40 → 0.00 | 288/309 → 288/309 |
+| middle (500) | expert | 7 | first-wilds | 0.67 → 0.17 | 350/384 → 350/384 |
+| middle (500) | strategist | 0 | tidewater | 0.00 → 0.00 | 21/37 → 21/37 |
+| middle (500) | strategist | 1 | terrace | 0.00 → 0.00 | 53/72 → 53/72 |
+| middle (500) | strategist | 2 | starwell | 0.00 → 0.00 | 90/112 → 90/112 |
+| middle (500) | strategist | 3 | fjord | 0.00 → 0.00 | 130/156 → 130/156 |
+| middle (500) | strategist | 4 | canopy | 0.00 → 0.00 | 178/205 → 178/205 |
+| middle (500) | strategist | 5 | sky-shelf | 0.10 → 0.00 | 230/260 → 230/260 |
+| middle (500) | strategist | 6 | iron-capital | 0.03 → 0.00 | 288/309 → 288/309 |
+| middle (500) | strategist | 7 | first-wilds | 0.43 → 0.03 | 350/384 → 350/384 |
+| top (1000) | expert | 0 | tidewater | 0.97 → 0.27 | 40/37 → 40/37 |
+| top (1000) | expert | 1 | terrace | 0.50 → 0.17 | 75/72 → 75/72 |
+| top (1000) | expert | 2 | starwell | 0.93 → 0.53 | 115/112 → 115/112 |
+| top (1000) | expert | 3 | fjord | 0.83 → 0.20 | 160/156 → 160/156 |
+| top (1000) | expert | 4 | canopy | 0.57 → 0.00 | 210/205 → 210/205 |
+| top (1000) | expert | 5 | sky-shelf | 0.73 → 0.17 | 265/260 → 265/260 |
+| top (1000) | expert | 6 | iron-capital | 0.83 → 0.20 | 325/309 → 325/309 |
+| top (1000) | expert | 7 | first-wilds | 0.83 → 0.45 | 390/384 → 390/384 |
+| top (1000) | strategist | 0 | tidewater | 0.97 → 0.43 | 40/37 → 40/37 |
+| top (1000) | strategist | 1 | terrace | 0.60 → 0.17 | 75/72 → 75/72 |
+| top (1000) | strategist | 2 | starwell | 0.90 → 0.33 | 115/112 → 115/112 |
+| top (1000) | strategist | 3 | fjord | 0.80 → 0.17 | 160/156 → 160/156 |
+| top (1000) | strategist | 4 | canopy | 0.60 → 0.03 | 210/205 → 210/205 |
+| top (1000) | strategist | 5 | sky-shelf | 0.70 → 0.17 | 265/260 → 265/260 |
+| top (1000) | strategist | 6 | iron-capital | 0.57 → 0.13 | 325/309 → 325/309 |
+| top (1000) | strategist | 7 | first-wilds | 0.68 → 0.23 | 390/384 → 390/384 |
+
+Means:
+- middle (500), expert: 0.15 → 0.02
+- middle (500), strategist: 0.07 → 0.00
+- top (1000), expert: 0.78 → 0.25
+- top (1000), strategist: 0.73 → 0.21
+
+**Reading:** levels do not change, so the whole drop comes from going from 8 against 6 to 8 against 8. At band top, the champion battle goes from about 3 wins in 4 to about 1 in 4. At band middle, the player's ace was already 16 to 34 levels below the champion's, and the player now almost never wins. The P6 target ("championship stages within three tries 12/24 for the expert") was not met before this change (7/24) and will be further from it now, because the champion is one battle of the final stage.
+
+**Checks (v3):** `npm run check` exit 0 (264 files, 4175 passed, 1 expected fail, 14 skipped); e2e championship, endgame, championship screens and rival battle on all three viewports: 23 passed, 13 per-viewport skips. Merged `origin/main` (already up to date). New test: `tests/sim/competition/championTeam.test.ts` (6).
+
+**Gate:** no CI gate fails (`npm run check` passes, including the balance smoke tests). This is a balance finding, not a gate failure. **Integrator ruling needed:** whether to rebalance, for example by lowering `REGIONAL_CHAMPION_BAND_POS` or the added members' offsets. I did not retune, as instructed.
+
 ## Numbers
 
 - Sim tests added: `tests/sim/campaign/championshipChamp.test.ts` (9), `tests/sim/competition/rivalCareerGame.test.ts` (8), `tests/sim/campaign/presetsRecord.test.ts` (7), engine `tests/sim/competition/championship.test.ts` (+3, one rewritten for v0.51).
