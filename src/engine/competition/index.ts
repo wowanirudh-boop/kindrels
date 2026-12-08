@@ -7,3 +7,4 @@ export * from './global';
 export * from './rosterGen';
 export * from './seeding';
 export * from './settle';
+export * from './championTeam';

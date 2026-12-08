@@ -331,6 +331,8 @@ export interface CurveOptions {
   opponents?: OpponentSource;
   /** Only the opponents this keeps (e.g. one hall, measured with many runs). */
   filter?: (o: Opponent) => boolean;
+  /** The player's band position in the championship (default `PLAYER_CHAMPIONSHIP_POS`; track CHAMP v3). */
+  playerChampionshipPos?: number;
 }
 
 export interface CurveRow {
@@ -447,7 +449,8 @@ export function difficultyCurve(o: CurveOptions): CurveRun {
             );
           }
           const mine = pickFamilies(rng, playerPool, PLAYER_TEAM_SIZE);
-          const playerPos = opp.stage === 'halls' ? foeRelPos : PLAYER_CHAMPIONSHIP_POS;
+          const playerPos =
+            opp.stage === 'halls' ? foeRelPos : (o.playerChampionshipPos ?? PLAYER_CHAMPIONSHIP_POS);
           // The player's team is built like a story trainer's (kit and talents by k) at the player's position.
           const player = npcTeam(
             {

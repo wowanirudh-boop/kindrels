@@ -46,6 +46,7 @@ import {
   globalBand,
   globalStaffDef,
   globalStandings,
+  REGIONAL_CHAMPION_TEAM,
   type RecoveryRules,
   type RegionalRecord,
   type ReportResult,
@@ -72,8 +73,10 @@ import {
 
 /** Set once the global championship is complete (flags slice). */
 export const GLOBAL_COMPLETE_FLAG = 'endgame-global-complete';
-/** Team size of a placeholder champion or councillor. */
+/** Team size of a placeholder councillor. */
 export const PLACEHOLDER_STAFF_TEAM = 6;
+/** Team size of a placeholder champion: eight, as every regional champion (owner decision v0.67). */
+export const PLACEHOLDER_CHAMPION_TEAM = REGIONAL_CHAMPION_TEAM;
 /** High Council size of a placeholder region. */
 export const PLACEHOLDER_COUNCIL_SIZE = 4;
 /** Starting families of a placeholder rival. */
@@ -143,7 +146,7 @@ export function placeholderStaff(
     team: {
       members: drawFamilies(
         familiesOf(g, regionId).home,
-        PLACEHOLDER_STAFF_TEAM,
+        role === 'champion' ? PLACEHOLDER_CHAMPION_TEAM : PLACEHOLDER_STAFF_TEAM,
         fnv1a32(`${g.save.seed}:${id}`),
       ).map((familyId) => ({ familyId })),
     },

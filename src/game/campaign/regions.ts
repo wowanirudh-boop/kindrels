@@ -13,10 +13,13 @@
  *   (`HallDef`s), `*_COUNCIL_IDS`, `*_CHAMPION_ID`, `*_ENTRANT_NAMES`, `*_RETURNING` and the
  *   roster-family function (`<region>RosterFamilies(db)`), all optional.
  */
+
+import { CONTENT } from '../../../content/index';
 import type { ContentDb } from '../../contracts/content';
 import { type HabitatId, REGION_IDS, type RegionId, type TrainerId, type TypeId } from '../../contracts/ids';
 import type { HallDef, TrainerDef } from '../../contracts/trainer';
 import type { HabitatDef, RegionCatalog, RegionDef } from '../../contracts/world';
+import { championOfEight } from '../../engine/competition/championTeam';
 import { extractTrainerData } from './extract';
 import type { ReturningEntrant, RosterFamilyLike, TrainerPlacement } from './types';
 
@@ -163,6 +166,12 @@ function buildPack(folder: string): RegionPack | null {
   );
   const tm = modsFor(trainerMods, folder)[0] ?? {};
   const t = extractTrainerData(tm, def);
+  const rosterFamilies =
+    t.rosterFamilies ??
+    (catalog ? (db: Pick<ContentDb, 'families' | 'forms'>) => catalogRosterFamilies(catalog, db) : undefined);
+  const trainers = t.championId
+    ? t.trainers.map((x) => (x.id === t.championId ? championOfRegion(x, t, rosterFamilies) : x))
+    : t.trainers;
   return {
     id: def.id,
     def: { ...def, hallIds: t.hallOrder },
@@ -170,7 +179,7 @@ function buildPack(folder: string): RegionPack | null {
     triggers,
     quests,
     ...(catalog ? { catalog } : {}),
-    trainers: t.trainers,
+    trainers,
     placements: t.placements,
     halls: t.halls,
     councilIds: t.councilIds,
@@ -185,6 +194,35 @@ function buildPack(folder: string): RegionPack | null {
           }
         : {}),
   };
+}
+
+/**
+ * A regional champion with eight Kindrels (owner decision v0.67; track CHAMP v3): the authored
+ * six, then two from the region's own roster families by the champion's type identity, never
+ * repeating a High Council family while others remain (`championOfEight`). Levels follow the
+ * P6 rule unchanged: the ace keeps its band position, the added members sit below it.
+ */
+function championOfRegion(
+  def: TrainerDef,
+  t: { trainers: readonly TrainerDef[]; councilIds: readonly string[] },
+  rosterFamilies: ((db: Pick<ContentDb, 'families' | 'forms'>) => RosterFamilyLike[]) | undefined,
+): TrainerDef {
+  const pool = rosterFamilies?.(CONTENT) ?? [];
+  const council = new Set(
+    t.trainers
+      .filter((x) => t.councilIds.includes(x.id))
+      .flatMap((x) => x.team.members.map((m) => m.familyId)),
+  );
+  const typesOf = (f: string) => {
+    const fam = CONTENT.families.get(f as never);
+    return fam ? CONTENT.forms.get(fam.root)?.types : undefined;
+  };
+  return championOfEight(
+    def,
+    pool.map((f) => ({ familyId: f.familyId, types: [...f.types] })),
+    typesOf,
+    council,
+  );
 }
 
 /**
