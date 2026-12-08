@@ -20,7 +20,7 @@ import type { FlagId, RegionId } from '../../contracts/ids';
 import type { TrainerDef } from '../../contracts/trainer';
 import { type CompiledArea, DIR_DELTA, flagsAt, inBounds, TILE_FLAGS } from '../../engine/world/format';
 import { trainerDefeatedFlag } from '../../engine/world/travel';
-import { STARTER_FLAG } from '../slice/world';
+import { CHALLENGE_LINE, STARTER_FLAG } from '../slice/world';
 import { hallOfTrainer, regionPacks, type TrainerPlacement } from './regions';
 
 /** The command a hall master's trigger runs (registered by `registerHallCommands`). */
@@ -57,6 +57,17 @@ export const speakerOf = (t: Pick<TrainerDef, 'title' | 'name'>): string =>
 
 const NO_PARTNER = 'No partner yet? Come back once a Kindrel has chosen you.';
 
+/**
+ * A trainer's challenge (track FIX3a; playtest speedrun-f: talking to Angler Merle started a
+ * battle with no warning). The first line says a battle is coming, then the trainer's own intro
+ * plays, then the battle starts.
+ */
+export { CHALLENGE_LINE };
+
+function challenge(speaker: string, def: TrainerDef): Cmd {
+  return { cmd: 'say', speaker, lines: [CHALLENGE_LINE, def.intro.join(' ')] };
+}
+
 function trainerTrigger(def: TrainerDef, p: TrainerPlacement, region: RegionId): CampaignTrigger {
   const speaker = speakerOf(def);
   const hall = hallOfTrainer(def.id);
@@ -65,7 +76,7 @@ function trainerTrigger(def: TrainerDef, p: TrainerPlacement, region: RegionId):
   const fight: Cmd[] = master
     ? [{ cmd: HALL_COMMAND, hall: hall?.id }]
     : [
-        say(speaker, def.intro.join(' ')),
+        challenge(speaker, def),
         {
           cmd: 'battle',
           trainer: def.id,
@@ -200,7 +211,7 @@ export function campaignSightTriggers(lookup: (areaId: string) => CompiledArea |
       when: `!${trainerDefeatedFlag(def.id)} && ${STARTER_FLAG}`,
       script: [
         { cmd: 'emote', actor, emote: '!' },
-        say(speaker, def.intro.join(' ')),
+        challenge(speaker, def),
         {
           cmd: 'battle',
           trainer: def.id,

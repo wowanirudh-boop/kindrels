@@ -97,7 +97,13 @@ const TOWN = defineArea({
   objects: [
     { kind: 'item', id: 'skiff-rack', x: 10, y: 18, itemId: 'reed-skiff', via: 'npc' },
     { kind: 'npc', id: 'boatwright', x: 8, y: 18, facing: 'up' },
-    { kind: 'sign', id: 'town-sign', x: 4, y: 13, text: 'Stiltmoor.' },
+    {
+      kind: 'sign',
+      id: 'town-sign',
+      x: 4,
+      y: 13,
+      text: 'Stiltmoor. The hall stands across the water, north-east. Take a skiff from the boatwright’s rack, just south-east of here.',
+    },
     { kind: 'sign', id: 'workshop-sign', x: 6, y: 17, text: 'Boatwright: reed skiffs.' },
     { kind: 'sign', id: 'hall-sign', x: 20, y: 6, text: 'Stiltmoor Hall: water and grass.' },
     // Track ENTRY-tidewater: a store front and the people of the boardwalk.
