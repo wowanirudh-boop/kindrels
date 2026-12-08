@@ -315,6 +315,12 @@ export interface SideView {
     rosterSize: number;
     cp: number;
     actionsPerTurn?: number;
+    /**
+     * The foe's voluntary switch limits (v0.64), as anyone watching can count them: switches it has
+     * made of `max`, and turns each active foe slot must still stay in since it came out (0: free).
+     * Public information, so the AI may use it (GDD §20 fair AI; track PERFBAL).
+     */
+    switchLimit?: { left: number; max: number; settling: number[] };
   };
   field: FieldView;
   knowledge?: ScoutKnowledge;

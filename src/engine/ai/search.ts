@@ -267,9 +267,20 @@ export function foeOptions(ctx: Ctx, slot: SlotIndex, switches: boolean): Battle
     else out.push({ kind: 'move', slot, moveId: id });
   }
   if (out.length === 0 || f.staminaPct < 20) out.push({ kind: 'rest', slot });
-  if (switches && !f.volatiles.includes('bound'))
+  if (switches && !f.volatiles.includes('bound') && foeMaySwitch(view, slot))
     for (const b of view.foe.revealedBench) if (b.hpPct > 0) out.push(foeSwitch(slot, b.uid));
   return out;
+}
+
+/**
+ * Whether the foe in `slot` may switch by choice now (v0.64 limits), from what the field shows:
+ * its switches used and the turns since that Kindrel came out (PERFBAL, from SWITCH-K: the
+ * prediction used to expect switches the rules forbid). No limit data: it may.
+ */
+export function foeMaySwitch(view: SideView, slot: SlotIndex): boolean {
+  const lim = view.foe.switchLimit;
+  if (!lim) return true;
+  return lim.left > 0 && (lim.settling[slot] ?? 0) <= 0;
 }
 
 /** A predicted foe switch to the revealed bench member `uid` (see `foeIncoming`). */

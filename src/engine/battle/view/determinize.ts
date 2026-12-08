@@ -199,7 +199,22 @@ export function determinize(
     if (k.moves.length === 0) k.moves = foeKindrel(model, rng, data, priors).moves;
     foeRoster.push(state(foe, foeRoster.length, k, null, rng));
   }
-  sides[foe] = { side: foe, roster: foeRoster, active, switches: 0, cp: view.foe.cp };
+  // The foe's switch limits as the view counts them (PERFBAL): a sampled world where a settling or
+  // capped foe still switches would mislead the search.
+  const foeLim = view.foe.switchLimit;
+  sides[foe] = {
+    side: foe,
+    roster: foeRoster,
+    active,
+    switches: foeLim ? foeLim.max - foeLim.left : 0,
+    cp: view.foe.cp,
+  };
+  view.foe.active.forEach((v, slot) => {
+    const left = foeLim?.settling[slot] ?? 0;
+    const idx = active[slot];
+    const ks = v && idx !== null && idx !== undefined ? foeRoster[idx] : undefined;
+    if (ks && left > 0) ks.enteredTurn = view.field.turn - 1 - (SWITCH_RULES.SETTLE_TURNS - left);
+  });
   setups[foe] = {
     roster: foeRoster.map((ks) => structuredClone(ks.k)),
     controllers: ['foe'],
