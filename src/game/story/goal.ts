@@ -105,7 +105,7 @@ export interface SideQuestInfo {
 /** The current stage of the region's first open side quest, as a line, or undefined. */
 export function sideQuestStep(s: GoalState, d: GoalData, region: RegionId): string | undefined {
   for (const q of d.sideQuests?.(region) ?? []) {
-    const stage = (s.world.quests as Record<string, number | undefined>)[q.id];
+    const stage = ((s.world.quests ?? {}) as Record<string, number | undefined>)[q.id];
     if (stage === undefined || stage >= q.stages.length) continue;
     const label = q.stages[stage]?.label;
     if (label) return label;
