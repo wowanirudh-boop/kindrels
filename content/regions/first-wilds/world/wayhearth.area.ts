@@ -19,7 +19,7 @@ const TOWN = defineArea({
     'lllbblbbblbbbblbbbbbbblbbblbbbblbbbblbll',
     'lbbbbbbbbbbHHHHHHHbbbbbbbbbbbbHHHHHbbbll',
     'llbbbbbbbbbHHHHHHHbbbbbbbbbbbbHHHHHbbbbl',
-    'lbbHHHHHbbbHHHHHHHbbbbbbTbbbbbHHHHHbbbbl',
+    'lbbbbbbbbbbHHHHHHHbbbbbbTbbbbbHHHHHbbbbl',
     'lbbHHHHHbbbHHHHHHHbbbbbbbbbbbbHHHHHbbbll',
     'lbbHHHHHbbbHHHHHHHbPPPPPPPPbbbbbbbbbbbbl',
     'llbHHHHHbbbHHHHHHHbPPPPPPPPbbbbbbbbbbbbl',
@@ -47,7 +47,7 @@ const TOWN = defineArea({
     '                                        ',
     '           rrrrrrr            rrrrr     ',
     '           rrrrrrr            rrrrr     ',
-    '   rrrrr   rrrrrrr            rrrrr     ',
+    '           rrrrrrr            rrrrr     ',
     '   rrrrr   rrrrrrr                      ',
     '   rrrrr   rrrrrrr                      ',
     '                                        ',
@@ -113,4 +113,4 @@ const TOWN = defineArea({
 });
 
 /** The mending house and the store (track WD-first-wilds, `content/_lib/services.ts`). */
-export const AREA = withServices(TOWN, { care: { x: 3, y: 4 }, store: { x: 30, y: 2 } });
+export const AREA = withServices(TOWN, { care: { x: 3, y: 5 }, store: { x: 30, y: 2 } });
