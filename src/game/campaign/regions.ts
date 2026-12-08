@@ -13,7 +13,7 @@
  *   (`HallDef`s), `*_COUNCIL_IDS`, `*_CHAMPION_ID`, `*_ENTRANT_NAMES`, `*_RETURNING` and the
  *   roster-family function (`<region>RosterFamilies(db)`), all optional;
  * - `starters.ts`: `STARTERS`, the region's own three first partners (owner direction v0.63,
- *   track STARTERS-CORE); a region without the file uses `FALLBACK_STARTERS` for now.
+ *   track STARTERS-CORE; species by track STARTERS-DATA). Every region must have one.
  */
 import type { ContentDb } from '../../contracts/content';
 import {
@@ -55,7 +55,7 @@ export interface RegionPack {
   entrantNames: readonly string[];
   returning: readonly ReturningEntrant[];
   rosterFamilies?: (db: Pick<ContentDb, 'families' | 'forms'>) => RosterFamilyLike[];
-  /** The region's three first partners (`content/regions/<r>/starters.ts`, or the fallback). */
+  /** The region's three first partners (`content/regions/<r>/starters.ts`). */
   starters: RegionStarters;
 }
 
@@ -67,19 +67,8 @@ export interface RegionStarters {
   regionId: RegionId;
   level: number;
   choices: readonly [FormId, FormId, FormId];
-  /** True while the region has no `starters.ts` and uses `FALLBACK_STARTERS`. */
-  fallback?: boolean;
 }
 
-/**
- * TEMPORARY (track STARTERS-CORE): the old campus trio, for any region whose `starters.ts` has
- * not landed yet (track STARTERS-DATA writes them). Delete once all eight files are merged.
- */
-export const FALLBACK_STARTERS: readonly [FormId, FormId, FormId] = ['brimbub', 'dripseed', 'puffwick'] as [
-  FormId,
-  FormId,
-  FormId,
-];
 /** The level every regional first partner joins at (owner direction v0.63). */
 export const REGION_STARTER_LEVEL = 5;
 
@@ -151,7 +140,7 @@ function isStarters(x: unknown): x is { regionId: string; level: number; choices
   );
 }
 
-/** The region's `STARTERS`, or the fallback trio while its file has not landed. */
+/** The region's `STARTERS`; a region without a valid file is a content error. */
 function startersFor(folder: string, id: RegionId): RegionStarters {
   const found = modsFor(starterMods, folder)
     .map((m) => m.STARTERS)
@@ -162,7 +151,7 @@ function startersFor(folder: string, id: RegionId): RegionStarters {
       level: found.level,
       choices: [...found.choices] as unknown as RegionStarters['choices'],
     };
-  return { regionId: id, level: REGION_STARTER_LEVEL, choices: FALLBACK_STARTERS, fallback: true };
+  throw new Error(`region "${id}" has no valid content/regions/${folder}/starters.ts (STARTERS)`);
 }
 
 function isCatalog(x: unknown): x is RegionCatalog {
@@ -312,14 +301,9 @@ export function hasRegionTrainers(id: RegionId | string): boolean {
 
 /** A region's three first partners (owner direction v0.63). */
 export function regionStarters(id: RegionId | string): RegionStarters {
-  return (
-    regionPack(id)?.starters ?? {
-      regionId: id as RegionId,
-      level: REGION_STARTER_LEVEL,
-      choices: FALLBACK_STARTERS,
-      fallback: true,
-    }
-  );
+  const pack = regionPack(id);
+  if (!pack) throw new Error(`no region pack for "${id}"`);
+  return pack.starters;
 }
 
 /** Every form any region offers as a first partner, in region order, without repeats. */

@@ -76,7 +76,6 @@ import { hallDef, hallParty } from '../campaign/halls';
 import {
   allRegionStarterForms,
   allRegionTrainers,
-  FALLBACK_STARTERS,
   hallOfTrainer,
   REGION_STARTER_LEVEL,
   regionStarters,
@@ -102,10 +101,10 @@ export const SLICE_GAME_VERSION = '0.0.1-slice';
 export const NEW_GAME_POSITION = { areaId: 'campus' as AreaId, x: 17, y: 16, facing: 'up' as const };
 /**
  * The old campus trio (stage-1 stand-ins of three types). Since owner direction v0.63 each
- * region offers its own three (`regionStarters`); this trio stays for old saves, test starts
- * and regions whose `starters.ts` has not landed (`FALLBACK_STARTERS`).
+ * region offers its own three (`regionStarters`); this trio stays only for old saves (their
+ * campus partner), test starts (`&partner=`) and the title art.
  */
-export const STARTER_FORMS: readonly FormId[] = FALLBACK_STARTERS;
+export const STARTER_FORMS: readonly FormId[] = ['brimbub', 'dripseed', 'puffwick'] as FormId[];
 export const STARTER_LEVEL = REGION_STARTER_LEVEL;
 /** Set once a region's first partner is chosen (owner direction v0.63). */
 export function regionStarterFlag(regionId: RegionId | string): string {
