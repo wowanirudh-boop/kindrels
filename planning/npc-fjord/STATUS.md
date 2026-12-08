@@ -48,7 +48,7 @@ Measured from the loaded region pack (`regionPacks().get('fjord')`) and the comp
 ## Checks
 
 - `npx vitest run tests/sim tests/content`: 152 files, 2661 passed, 14 skipped.
-- `npm run check`: see the final commit.
+- `npm run check`: passed (typecheck, lint, layers, purity, namescan; 246 test files, 3907 passed, 1 expected fail, 14 skipped).
 - `npm run build:e2e`, then `tests/e2e/world/fjord.spec.ts` (desktop): passed.
 - Browser run (`?test=1&region=fjord`, a new game): walked to Gran Hilde in Gullwick and talked
   to her: "You received Field Orb ×5." The baker moved between the two screenshots.
