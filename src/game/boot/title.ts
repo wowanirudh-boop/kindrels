@@ -76,6 +76,8 @@ export function mountTitle(
   gameAudio().title();
   const kit = createKit(root, getInput(), getViewport());
   root.prepend(titleArt());
+  // Browser checks (`?test=1`, test-hook builds only) need a still title: no ambient motion.
+  if (__TEST_HOOKS__ && params.has('test')) root.classList.add('kr-title--still');
   const { storage, persistent } = openStorage();
   const system = createSliceSaveSystem(storage);
   const test = __TEST_HOOKS__;

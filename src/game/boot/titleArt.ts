@@ -71,6 +71,7 @@ export const TITLE_CSS = `
 @keyframes kr-title-in{from{opacity:0;transform:translate(-50%,-24px)}to{opacity:1;transform:translate(-50%,0)}}
 @keyframes kr-title-hop{0%,70%,100%{transform:translateY(0)}78%{transform:translateY(-14px)}86%{transform:translateY(0)}92%{transform:translateY(-5px)}}
 @keyframes kr-title-blink{0%,100%{opacity:1}50%{opacity:.45}}
+.kr-title--still *,.kr-title--still *::before,.kr-title--still *::after{animation:none!important}
 @media (max-height:520px){.kr-title-art__crew{display:none}}
 @media (prefers-reduced-motion:reduce){.kr-title-art__head,.kr-title-art__crew>*,.kr-title__cue{animation:none}}
 `;
