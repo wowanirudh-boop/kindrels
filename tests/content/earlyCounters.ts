@@ -20,7 +20,9 @@
  *   main type at 1× or better; and the starter can hurt that form (a damaging move it knows at
  *   `STARTER_LEVEL` that hits it at 1× or better), so it can be weakened and caught.
  * - Wall: a pre-hall slot against which every damaging move the starter knows at
- *   `STARTER_LEVEL` hits at ½× or less.
+ *   `STARTER_LEVEL` hits at ½× or less. A bad wall also hits the starter at 2× or more with a
+ *   same-type damaging move it knows at the slot's top level. No bad wall may reach
+ *   `MIN_SHARE` of its habitat, and one habitat's bad walls together stay under `MAX_WALL_TOTAL`.
  */
 import { CONTENT } from '../../content';
 import { bandFor, levelAt } from '../../src/contracts/bands';
@@ -39,6 +41,8 @@ import { allAreas } from '../sim/world/allAreas';
 export const MIN_SHARE = 0.15;
 /** Levels past the slot's top level within which the answer's move must be learned. */
 export const LEARN_SLACK = 2;
+/** The most a first-leg habitat's bad walls for one starter may add up to (daytime, clear). */
+export const MAX_WALL_TOTAL = 0.3;
 
 export interface EarlySlot {
   areaId: AreaId;

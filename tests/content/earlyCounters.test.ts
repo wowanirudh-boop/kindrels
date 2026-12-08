@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import { REGION_IDS } from '../../src/contracts/ids';
 import { STARTER_FORMS } from '../../src/game/slice/game';
-import { earlyCounterReports } from './earlyCounters';
+import { earlyCounterReports, MAX_WALL_TOTAL, MIN_SHARE } from './earlyCounters';
 
 const reports = earlyCounterReports();
 
@@ -22,6 +22,14 @@ describe('early counters', () => {
           const best = s.answers[0];
           expect(best, `no answer for ${s.starter} in ${r.areas.join(', ')}`).toBeDefined();
           expect(best?.mult, `${best?.formId}'s ${best?.moveId}`).toBeGreaterThanOrEqual(2);
+        });
+
+        it(`${s.starter} meets no common species that resists it and hits it hard`, () => {
+          const common = s.badWalls.filter((w) => w.share >= MIN_SHARE);
+          expect(common.map((w) => `${w.formId}@${w.habitatId} ${Math.round(w.share * 100)}%`)).toEqual([]);
+          const total = new Map<string, number>();
+          for (const w of s.badWalls) total.set(w.habitatId, (total.get(w.habitatId) ?? 0) + w.share);
+          for (const [habitatId, share] of total) expect(share, habitatId).toBeLessThan(MAX_WALL_TOTAL);
         });
       }
     });
