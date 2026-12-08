@@ -13,6 +13,64 @@ Branch `claude/gap-champ`, from `claude/integ-w28`. GDD §3 (v0.49), §5 (v0.8, 
 | 5 | Lifetime records (§23 v0.46) | A won title is written with `recordChampionship` into every Kindrel of the winning (locked) team, once per title. New optional `History.movesMastered` (contract, codec position 9, left out when absent so older records round-trip), filled by `applyBattle` when a move reaches mastery rank 5; shown on the Kindrel record page ("Moves mastered"). |
 | 6 | Team presets (§3 v0.49) | New `presets` save slice (additive, `PRESETS_MAX` 8 per kind); the menu's Team screen shows the expedition and championship preset tabs and writes back to the save. `loadPreset` caps at the host's party size, not the design constant. Locked inside an endurance stage (existing `partyLock`). |
 
+## v4.1 (retuned on `claude/integ-w31`, all gap tracks combined)
+
+On `integ-w31` the pin test failed with a mean of 0.667. **What moved it:** every regional champion Kindrel now carries two combos (track COMBOS: NPC combo kits from `KIT_UNLOCK.predefinedCombos`, and champions are at kit tier 9; at v4 they had none). Champions also field their class perks (CLASS v3). I checked this by building the champions on the merged code (canopy k4: `combos=2` on all eight Kindrels, class beastmaster, kit 9). I did not isolate the two causes from each other. On the combined code the v4 values (250 per rank, floor 300) gave a band-top expert mean of 0.71, strategist 0.64 and band-middle expert 0.075.
+
+**Retune (same levers, same targets, test not widened):** (a) members 7–8 were already held at the floor, so a lower offset changes nothing while the floor holds. (b) The spread went from 250 to **550 per rank** and the floor from 300 to **250**. Tried at 30 battles: 500/250 gave strategist 0.696, just short; 600/250 and 500/200 met the targets; 550/250 is the middle choice. (c) is unused. The CI pin passes at 550/250 (its 24-battle sample read 0.83 at 600/250, so 600 was not shipped).
+
+**What the champions look like now** (canopy, every region alike): k0 37, 17, 11, 11, 11, 11, 11, 11; k4 205, 171, 161 and then 161 for the rest; k7 384, 342, 330 and then 330. The ace is unchanged (P6). The rest drop further than in v4, and the integrator's ruling on this trade-off (v4 note) still applies.
+
+| Party position | Persona | Six, v4 base (before) | v4 values on integ-w31 | v4.1 (shipped) |
+|---|---|---|---|---|
+| middle (500) | expert | 0.15 | 0.07 | 0.11 |
+| middle (500) | strategist | 0.07 | 0.06 | 0.07 |
+| top (1000) | expert | 0.78 | 0.71 | 0.76 |
+| top (1000) | strategist | 0.73 | 0.64 | 0.73 |
+
+Per region (30 battles per cell):
+
+| Party position | Persona | k | Region | v4 values on integ-w31 | v4.1 | Levels v4.1: player ace / champion ace |
+|---|---|---|---|---|---|---|
+| middle (500) | expert | 0 | tidewater | 0.00 | 0.03 | 21/37 |
+| middle (500) | expert | 1 | terrace | 0.00 | 0.00 | 53/72 |
+| middle (500) | expert | 2 | starwell | 0.03 | 0.07 | 90/112 |
+| middle (500) | expert | 3 | fjord | 0.00 | 0.03 | 130/156 |
+| middle (500) | expert | 4 | canopy | 0.00 | 0.00 | 178/205 |
+| middle (500) | expert | 5 | sky-shelf | 0.03 | 0.07 | 230/260 |
+| middle (500) | expert | 6 | iron-capital | 0.13 | 0.27 | 288/269 |
+| middle (500) | expert | 7 | first-wilds | 0.40 | 0.40 | 350/384 |
+| middle (500) | strategist | 0 | tidewater | 0.00 | 0.03 | 21/37 |
+| middle (500) | strategist | 1 | terrace | 0.00 | 0.00 | 53/72 |
+| middle (500) | strategist | 2 | starwell | 0.00 | 0.03 | 90/112 |
+| middle (500) | strategist | 3 | fjord | 0.00 | 0.00 | 130/156 |
+| middle (500) | strategist | 4 | canopy | 0.00 | 0.00 | 178/205 |
+| middle (500) | strategist | 5 | sky-shelf | 0.13 | 0.07 | 230/260 |
+| middle (500) | strategist | 6 | iron-capital | 0.10 | 0.13 | 288/269 |
+| middle (500) | strategist | 7 | first-wilds | 0.23 | 0.27 | 350/384 |
+| top (1000) | expert | 0 | tidewater | 1.00 | 1.00 | 40/37 |
+| top (1000) | expert | 1 | terrace | 0.90 | 1.00 | 75/72 |
+| top (1000) | expert | 2 | starwell | 1.00 | 1.00 | 115/112 |
+| top (1000) | expert | 3 | fjord | 0.97 | 1.00 | 160/156 |
+| top (1000) | expert | 4 | canopy | 0.30 | 0.40 | 210/205 |
+| top (1000) | expert | 5 | sky-shelf | 0.60 | 0.67 | 265/260 |
+| top (1000) | expert | 6 | iron-capital | 0.40 | 0.50 | 325/269 |
+| top (1000) | expert | 7 | first-wilds | 0.50 | 0.53 | 390/384 |
+| top (1000) | strategist | 0 | tidewater | 1.00 | 1.00 | 40/37 |
+| top (1000) | strategist | 1 | terrace | 0.87 | 1.00 | 75/72 |
+| top (1000) | strategist | 2 | starwell | 1.00 | 1.00 | 115/112 |
+| top (1000) | strategist | 3 | fjord | 0.93 | 1.00 | 160/156 |
+| top (1000) | strategist | 4 | canopy | 0.13 | 0.27 | 210/205 |
+| top (1000) | strategist | 5 | sky-shelf | 0.40 | 0.50 | 265/260 |
+| top (1000) | strategist | 6 | iron-capital | 0.37 | 0.53 | 325/269 |
+| top (1000) | strategist | 7 | first-wilds | 0.45 | 0.53 | 390/384 |
+
+**Checks (v4.1), after merging `origin/claude/integ-w31`:**
+- **`npm run check`:** typecheck, lint, layers, purity and namescan pass. Tests: 296 files passed, 4422 tests passed, **1 failed**, 1 expected fail, 14 skipped.
+- **The failure is not caused by this track:** `tests/sim/story-runtime/endgame-tournament.test.ts` › "a smart player can win a cup with real battles" (Crown Circuit). It fails identically on a clean `origin/claude/integ-w31` (5bdae4bf), with the same 24 finishes `9,5,2,9,4,5,2,9,2,2,2,9,2,2,9,9,9,9,3,4,5,5,9,9`, so it predates this change. It needs the ENDGAME or integrator side.
+- **Pin tests:** `tests/sim/balance/champion8.test.ts` and `championTeam.test.ts` pass.
+- **E2E:** championship (with the rival checkpoint) and championship screens pass on all three viewports: 20 passed, 7 per-viewport skips.
+
 ## v4 (integrator ruling: rebalance the eight)
 
 **Targets (Normal):** band-top champion win rate 0.70–0.80 for expert and strategist; band middle no worse than before (about 0.10–0.15 for the expert). **Met:** expert 0.78 and strategist 0.70 at band top; expert 0.10 at band middle. All are at 30 battles per cell, AI tier unchanged, no stat, learnset or anatomy change.

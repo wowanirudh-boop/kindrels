@@ -123,7 +123,7 @@ describe('championSpread (v4 balance)', () => {
 
   test('the shipped values', () => {
     expect(CHAMPION_ADDED_OFFSET).toBe(0);
-    expect(CHAMPION_SPREAD_FLOOR).toBe(300);
+    expect(CHAMPION_SPREAD_FLOOR).toBe(250);
     expect(CHAMPION_EXTRA_SPREAD_PER_MILLE).toBeGreaterThan(0);
   });
 });
