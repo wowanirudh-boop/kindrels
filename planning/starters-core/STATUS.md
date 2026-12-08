@@ -126,3 +126,16 @@ Results after the merge:
   - `story/rival-battle.spec.ts` failed because of the `storyRegion` start above. It is fixed, and the story, entry and slice specs now pass: 61 passed.
   - `world/fast-travel.spec.ts` fails on all 3 projects. It **also fails on a pure `origin/claude/integ-w28` build**, at the same assertion (`readAway`, line 92: a trainer battle starts in Cradlewater after the fast travel back). It is not caused by this merge, and it is reported to the integrator.
   - Of the frame-rate checks, `audio/perf.spec.ts` and the catalog fling on both phone projects pass when re-run with one worker. `world.spec.ts` "60 fps" still fails at 55.3 fps against a floor of 58. It failed on `main` `b4b5da7` in this container too, because the CPU is shared. Nothing was loosened.
+
+## Verification of `claude/integ-w29` (`e90bd2ca`)
+
+The integrator's local run reported 17 failures. Most of them were in this track's flow specs: `slice/play`, `slice/fix2` and `slice/fix3a`. None of them reproduce on a fresh build (`npm run build:e2e`) of `e90bd2ca`. **No code or test change was needed.** The likeliest cause is a stale `dist/` from before the merge, which still ran the campus starter flow.
+
+- `npm run check`: green, with 259 files and 4089 tests.
+- Slice and story specs on all three projects (`--workers 6`): **58 passed, 0 failed.**
+- Full Playwright suite (`--workers 6`): **414 passed, 7 failed.**
+  - Four are the frame-rate checks the integrator assigned to GAP-PERFBAL: `world.spec` 60 fps, the catalog fling on both phone projects, and audio "frame budget".
+  - Three are timing checks that fail only under load: audio "scheduler", battle "motion minimal" and smoke "still screen". With one worker, those spec files pass: **18 passed**.
+- `world/fast-travel.spec.ts` now passes on all three projects; the integ-w28 commit 790d4466 fixed it.
+
+To re-run: `npm run build:e2e`, then `npx playwright test tests/e2e/slice tests/e2e/story --trace off`.
