@@ -237,7 +237,7 @@ Branch `claude/<id>`; at most 6 concurrent tracks. **Gate** = cannot finish (or 
 ### Major (5)
 
 **M1. Core battle rules.**
-- (a) Equipped slots (creatures-progression Q1): 6 + 2 / 4 + 1 / 5 + 2. **Recommend 6 + 2**: with stamina replacing PP, per-turn choice carries the build.
+- (a) Equipped slots (creatures-progression Q1): 6 + 2 / 4 + 1 / 5 + 2. **Recommend 6 + 2**: with stamina replacing per-move use counts, per-turn choice carries the build.
 - (b) Combo resolution (combat Q2): one action with a visible windup, components at ×0.7 / two-turn chain / full power at very high cost. **Recommend the windup** (bounded at 1.4×, counterable).
 - (c) Items in battle (combat Q3; §5 leaves in-battle healing open): capped / none in halls and championships / unrestricted. **Recommend capped**: unlimited wild, 2 per hall or championship battle, using the action.
 - (d) Retrying a lost final-stage battle (trainers-competition Q1; v0.10 vs v0.51): that battle only, with full recovery / that battle, depleted (soft-lock risk) / recovery between all battles. **Recommend the first.**
