@@ -8,8 +8,9 @@ area lists had to name the new rooms (see "Tests changed"). Audit: `AUDIT.md`.
 
 Every town map was redrawn by hand (`content/regions/canopy/world/<town>.area.ts`). Map sizes,
 seams, the hub gate and the hall doors' targets are unchanged, so the links to the routes still
-hold. Houses now come in any footprint (`withRoofs` in `world/townkit.ts` roofs them), and each
-town has its own house style and roof colour (`townLegend`).
+hold. Houses now come in any footprint, and each town has its own house style and roof colour
+(`townLegend` in `world/townkit.ts`). Plain houses have no overhead roof layer: the ground layer
+already paints their roofs, and the extra baked layer cost frame rate (see "Frame rate").
 
 | Town | Idea and layout shape | Landmarks | Houses (style, roof) | Rooms you can enter |
 | --- | --- | --- | --- | --- |
@@ -54,7 +55,13 @@ tiers round a hub (Highbough), waterfront strip with piers (Reefmouth), crescent
 | Frostcap Ascent | A hidden hollow in the east rocks (one gap in a cliff ring) with Snow-watcher Ilka, who shelters the changed Kindrels that fled uphill, and a hidden Remedy Tonic |
 | Caldera Rim | Apprentice Suna at the ash nests (catch quest) |
 
-Trainer lines that now refer to local events: see the list in `trainers/route.ts` changes below.
+Route trainers whose lines now refer to local events (`trainers/route.ts`): the Fernroot
+scholar (the missing birds), the savanna herder (the herd turns back), the Lianaway stonecutter
+(the loom carving), the reef diver (something bumping the skiffs), the scrub stargazer (the
+Ministry stakes), the Frostcap hermit (the lowland Kindrels hiding uphill), the caldera
+geologist (the vent-keeper's apprentice). The Rootfall ranger's directions follow the new map.
+Trainer spots moved with the maps: Rootfall ranger (6, 11), Reefmouth boatwright (35, 16),
+Sinkward lamplighter (33, 14).
 
 ## Quests
 
@@ -98,6 +105,49 @@ takes it back, so the quest adds none to the economy.
   `CANOPY_HOME_AREAS`: the interior count is services + homes, and the area tour opens the homes
   too. No assertion was loosened.
 
+## Frame rate
+
+Headless Chromium (software GL), 1280 × 720, frames counted over 3 s, three runs each, `main`
+(9e8795e) and this branch served side by side from e2e builds:
+
+| View | main | this branch |
+| --- | --- | --- |
+| Mossgate (12, 12) | 52–53 | 56–59 |
+| Rootfall (20, 6) | 49–58 | 57–58 |
+| Highbough market (22, 22) | 52–54 | 58–59 |
+| Highbough west (5, 22) | 47–49 | 55–56 |
+| Reefmouth (20, 12) | 56–57 | 59 |
+| Sinkward (20, 13) | 47–55 | 59–60 |
+| Sunspire (22, 20) | 50–53 | 56–58 |
+
+A first version with an overhead roof over every house measured 36–44 fps at the Highbough
+market; removing that layer fixed it. These are relative numbers from one machine, not a device
+benchmark.
+
+## Tests changed or added
+
+- `tests/sim/world/canopy.test.ts`, `tests/e2e/world/canopy.spec.ts`: also list
+  `CANOPY_HOME_AREAS` (see above).
+- `tests/sim/regions/canopy/quests.test.ts` (new): every town has a quest started there; every
+  quest person stands in its area; rewards are shop goods and never a crest manual; and each
+  quest kind runs through the real script engine (stages advance, the reward is paid once; a
+  fled battle does not settle the capsizer; a fainted Oasthatch does not count for the catch).
+
 ## Tests run
 
-(Filled in at DONE.)
+- `npm run check` (types, lint, layers, purity, name scan, all unit tests): pass, 298 files,
+  4442 passed, 1 expected fail, 14 skipped (as on the base).
+- `npm run build:e2e`, then on desktop, phone-portrait and phone-landscape:
+  `tests/e2e/world/canopy.spec.ts`, `canopy-entry.spec.ts`, `tests/e2e/campaign/regions.spec.ts`
+  (the region test starts, `?test=1&region=canopy…`), `tests/e2e/world/fast-travel.spec.ts`,
+  `tests/e2e/campaign/championship.spec.ts`, `tests/e2e/screens/catalog-map.spec.ts`: 63 passed,
+  42 skipped (specs that skip the phone projects by design), 0 failed.
+- Screenshots of each town and some rooms (not committed): no page errors.
+
+## Limits
+
+- The quest flows are proved in the script engine, not played through in the browser; the
+  wild-battle and catch outcomes there come from the game's battle, which this track did not
+  change.
+- The story walkthrough (`tests/sim/story/canopy.test.ts`) is unchanged and passes; no story
+  scene was added, so every route beat is a person or a place, not a cutscene.
