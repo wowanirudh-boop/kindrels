@@ -6,7 +6,7 @@
  * dialogue box itself is the UI kit's, checked at every viewport elsewhere.
  */
 import { expect, type Page, test } from '@playwright/test';
-import { frames, talkUntil } from '../helpers';
+import { frames, talkThrough } from '../helpers';
 
 const SLOW = { timeout: 30_000 };
 
@@ -38,7 +38,7 @@ test('the Terrace intro plays once in Barleygate, with a title card and the gate
 
   await walkInto(page, 'ArrowRight', 'stepvale');
   // Stepvale's own arrival scene may play here; finish it before walking back.
-  await talkUntil(page, async () => true);
+  await talkThrough(page, async () => true);
   await walkInto(page, 'ArrowLeft', 'barleygate');
 
   await expect(page.locator('.kr-textbox__text')).toContainText('The Terrace Highlands', SLOW);
@@ -48,7 +48,7 @@ test('the Terrace intro plays once in Barleygate, with a title card and the gate
     await page.waitForTimeout(150);
   }
   await expect(speaker).toHaveText('Gatewarden Pell', SLOW);
-  await talkUntil(page, async () => (await flags(page))['terrace-intro-seen'] === true);
+  await talkThrough(page, async () => (await flags(page))['terrace-intro-seen'] === true);
   expect(await areaId(page)).toBe('barleygate');
 
   // Once only: out to Stepvale and back again, and no box opens.

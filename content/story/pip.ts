@@ -44,11 +44,17 @@ export const PIP_OPENING_ID = 'hub-pip-opening';
 export const PIP_OPENING_SEEN = `${PIP_OPENING_ID}-seen`;
 /** Set by the opening itself (the hook's goal: look for star stone out there). */
 export const PIP_HOOK_FLAG = 'hub-pip-hook';
+/** Set when chapter 0's last scene has played in the world. */
+export const CHAPTER_0_PLAYED = 'hub-chapter-0-departure-seen';
 /** The campus NPC the opening turns to. */
 const ASHDOWN_NPC = 'campus-ashdown';
 
 /** The opening: after chapter 0, before the first trip (≈10 boxes). */
-const opening = scene(PIP_OPENING_ID, 'hub', 'hub-chapter-0-done', [
+/**
+ * Gated on chapter 0's last scene having played, not only on its flag: test starts and
+ * generated saves that skip chapter 0 set `hub-chapter-0-done` alone, and skip this too.
+ */
+const opening = scene(PIP_OPENING_ID, 'hub', `hub-chapter-0-done && ${CHAPTER_0_PLAYED}`, [
   emote('player', '!'),
   enter('nadia', 'down', 5),
   say('nadia', 'There you are! Come quick. It’s the professor’s Pip.'),

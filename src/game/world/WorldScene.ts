@@ -238,9 +238,20 @@ export class WorldScene extends Phaser.Scene {
             to === 'out'
               ? Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE
               : Phaser.Cameras.Scene2D.Events.FADE_IN_COMPLETE;
-          cam().once(done, () => resolve());
-          if (to === 'out') cam().fadeOut(ms, 0, 0, 0);
-          else cam().fadeIn(ms, 0, 0, 0);
+          let over = false;
+          const finish = () => {
+            if (over) return;
+            over = true;
+            cam().off(done, finish);
+            resolve();
+          };
+          cam().once(done, finish);
+          // Forced: a script's fade may start while the scene's own entry fade still runs, which
+          // an unforced fade would ignore (and its complete event would never come). A timer
+          // backs the event up, so a script never waits on a fade forever (track STORY2).
+          if (to === 'out') cam().fade(ms, 0, 0, 0, true);
+          else cam().fadeFrom(ms, 0, 0, 0, true);
+          this.time.delayedCall(ms + 250, finish);
         }),
     };
     let disposed = false;

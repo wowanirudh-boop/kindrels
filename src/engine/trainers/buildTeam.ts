@@ -191,7 +191,10 @@ export const FIRST_LEG_LEVEL_PERMILLE = 900;
 export const FIRST_LEG_TEAM_MAX = 3;
 /** First-leg route trainers ramp up to the hall: at most this many Kindrels... */
 export const FIRST_LEG_ROUTE_TEAM_MAX = 2;
-/** ...and one Kindrel up to this story position, met before the player can have caught anything. */
+/**
+ * ...and one Kindrel up to this story position, met before the player can have caught anything
+ * (route trainers and rivals).
+ */
 export const FIRST_LEG_OPENING_POS = 60;
 
 /** True when `trainer` is eased as part of the first region's first leg (see above). */
@@ -233,7 +236,9 @@ export function npcTeamSize(
 ): number {
   const n = trainer.team.members.length;
   if (!isFirstLeg(trainer, ctx)) return n;
-  if (trainer.role !== 'route') return Math.min(n, FIRST_LEG_TEAM_MAX);
+  // A rival's first meeting can come before the player has caught anything (track STORY2), so
+  // rivals ramp up like route trainers do.
+  if (trainer.role !== 'route' && trainer.role !== 'rival') return Math.min(n, FIRST_LEG_TEAM_MAX);
   return Math.min(n, trainer.storyPos <= FIRST_LEG_OPENING_POS ? 1 : FIRST_LEG_ROUTE_TEAM_MAX);
 }
 

@@ -78,8 +78,24 @@ const RIVAL_BATTLE_PREFIX = 'rival-battle:';
  * A rival beat as it plays in one region's slot (track STORY2): every battle against a rival
  * marker becomes that rival's trainer for this region and slot (content/story/rivalTeams.ts).
  */
-export function withRivalTrainers(script: readonly EventCmd[], region: string, slot: RivalSlot): EventCmd[] {
-  return script.map((c) => {
+export function withRivalTrainers(
+  script: readonly EventCmd[],
+  region: string,
+  slot: RivalSlot,
+  canBattle = true,
+): EventCmd[] {
+  return script.flatMap((c): EventCmd[] => {
+    if (
+      !canBattle &&
+      c.cmd === 'battle' &&
+      typeof c.trainer === 'string' &&
+      c.trainer.startsWith(RIVAL_BATTLE_PREFIX)
+    ) {
+      // No partner yet (the first region's arrival can come before the guide's offer): the
+      // rival puts the battle off, and the beat still plays.
+      const rival = c.trainer.slice(RIVAL_BATTLE_PREFIX.length);
+      return [{ cmd: 'say', speaker: storySpeakerName(rival), lines: [...NO_PARTNER_LINE] }];
+    }
     const out: EventCmd = { ...c };
     if (c.cmd === 'battle' && typeof c.trainer === 'string' && c.trainer.startsWith(RIVAL_BATTLE_PREFIX))
       (out as Record<string, unknown>).trainer = rivalTrainerId(
@@ -90,15 +106,18 @@ export function withRivalTrainers(script: readonly EventCmd[], region: string, s
     for (const key of LIST_KEYS) {
       const v = c[key];
       if (Array.isArray(v))
-        (out as Record<string, unknown>)[key] = withRivalTrainers(v as EventCmd[], region, slot);
+        (out as Record<string, unknown>)[key] = withRivalTrainers(v as EventCmd[], region, slot, canBattle);
     }
     if (Array.isArray(c.branches))
       (out as Record<string, unknown>).branches = (c.branches as EventCmd[][]).map((b) =>
-        withRivalTrainers(b, region, slot),
+        withRivalTrainers(b, region, slot, canBattle),
       );
-    return out;
+    return [out];
   });
 }
+
+/** What a rival says when the player has no Kindrel to battle with yet. */
+export const NO_PARTNER_LINE = ['No partner yet? Then we battle next time. Go and meet one.'] as const;
 
 /** A scene as one world script: plays only if its gate holds and it is unseen, then marks it. */
 function sceneScript(data: StoryData, id: string): EventCmd[] {
@@ -175,6 +194,7 @@ export class GameStory {
     if (index === null) return [];
     const flags = this.g.flags.get();
     const region = this.g.world.get().activeRegion ?? '';
+    const canBattle = this.g.party().some((k) => k.hp > 0);
     return beatsInSlot(this.schedule(), index, slot)
       .filter((b) => flags[rivalBeatFlag(b.rivalId, b.beat)] === undefined)
       .map((b) => {
@@ -184,7 +204,7 @@ export class GameStory {
           rivalId: b.rivalId,
           beat: b.beat,
           flag: rivalBeatFlag(b.rivalId, b.beat),
-          script: withRivalTrainers(sceneScript(this.data, def.sceneId), region, slot),
+          script: withRivalTrainers(sceneScript(this.data, def.sceneId), region, slot, canBattle),
         };
       });
   }

@@ -11,8 +11,10 @@
  * position, and the first leg of the first region is eased (`src/engine/trainers/buildTeam.ts`:
  * 90% levels, at most three Kindrels). The windows below follow the regions' own pacing plans:
  *
- * - `arrival`: the first town, before the first hall: the band position of the first leg's
- *   route trainers and just under the first hall master's (about 190 per mille);
+ * - `arrival`: the first town, before the first hall: the band position of the first town's
+ *   first route trainers (20–60 per mille, well under the first hall master's ~190), and a story position
+ *   before any catch, so the first region's first rival fields one Kindrel (the engine's opening
+ *   rule for route trainers and rivals);
  * - `mid`: the middle of the story, around the third hall;
  * - `preChampionship`: after the last hall, just under the championship.
  *
@@ -34,7 +36,7 @@ export interface RivalSlotWindow {
 
 /** The slot windows shared by the five standard regions (see the file comment). */
 export const RIVAL_SLOT_WINDOWS: Readonly<Record<RivalSlot, RivalSlotWindow>> = {
-  arrival: { rel: [120, 170], story: 80, members: 3 },
+  arrival: { rel: [20, 60], story: 50, members: 2 },
   mid: { rel: [420, 480], story: 420, members: 4 },
   preChampionship: { rel: [740, 790], story: 800, members: 5 },
 };
