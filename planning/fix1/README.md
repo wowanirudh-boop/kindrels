@@ -18,3 +18,11 @@ Base: `claude/integ-w20` (PR #114). Each playtest bug was first checked on the w
 | 7 | Nadia's "We means" | No: chapter 0 rewritten (STORY1) | None | — |
 
 Decisions are recorded in `planning/DECISIONS.md` (rows marked FIX1).
+
+## Test results (this container, 2026-12-08)
+
+- `npm run check`: passes (240 files, 3653 tests). Under parallel load the art-budget test once hit its 5 s timeout; alone it passes.
+- `npm run build:e2e`, then the whole e2e suite: 336 passed, 177 skipped, 3 failed. None of the 3 is caused by this branch; each fails the same way on the w20 base:
+  - `world/world.spec.ts` "runs a loop at 60 fps" (desktop): this container renders 48–55 fps on this branch and 50–53 fps on the w20 base, with the same main-thread time (about 0.6 ms a frame, p95 under 1 ms). CI asserts only the main-thread budget. The gate was not loosened.
+  - `touch/overlap.spec.ts` "a dialogue and its choices are never covered by the touch controls" (both phone projects): the test expects 3 buttons at chapter 0's first choice; w20's chapter 0 offers 2. It fails identically on the w20 base. For the integrator or the touch/story owner; not changed here.
+- New tests: `tests/e2e/slice/saveQuit.spec.ts`, `tests/e2e/battle/input.spec.ts`, `tests/e2e/campaign/sightCue.spec.ts`, `tests/sim/campaign/whiteout.test.ts`, `src/game/battle/describe.test.ts`, `src/game/world/sim/camera.test.ts`.
