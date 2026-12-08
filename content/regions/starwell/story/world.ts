@@ -5,11 +5,12 @@
  * in it) once its gate holds, and marks itself seen only when it plays to the end, so a scene
  * left by a lost battle fires again. A scene that shares its hook with the scene before it also
  * fires as soon as its gate turns true, so the confrontation runs straight into the resolution,
- * and the championship into the handoff.
+ * and the championship into the handoff. The list starts with the region intro (`STARWELL_INTRO`),
+ * which plays once on the first entry to Wayspring, the gate village.
  */
 import type { EventCmd, FlagExpr } from '../../../../src/contracts/story';
 import { setFlag, when, withSpeakerNames } from '../../../story/hub/script';
-import { STARWELL_STORY_HOOKS } from '../world/scripts';
+import { STARWELL_INTRO, STARWELL_STORY_HOOKS } from '../world/scripts';
 import { STARWELL_SCENE_HOOKS } from './hooks';
 import { speakerName } from './names';
 import { STARTER_GATE, STARWELL_SCENES } from './spine';
@@ -46,7 +47,9 @@ function adjust(script: readonly EventCmd[], o: StoryWorldOptions): EventCmd[] {
 }
 
 export function starwellStoryTriggers(o: StoryWorldOptions = {}): StoryWorldTrigger[] {
-  const out: StoryWorldTrigger[] = [];
+  // The region intro at the gate village (track ENTRY-starwell) rides with the story's world
+  // triggers: the region loader keeps only the region's `interact` triggers.
+  const out: StoryWorldTrigger[] = [...STARWELL_INTRO];
   STARWELL_SCENES.forEach((s, i) => {
     const hookId = STARWELL_SCENE_HOOKS[s.id];
     const hook = STARWELL_STORY_HOOKS.find((h) => h.id === hookId);

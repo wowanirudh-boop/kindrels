@@ -28,6 +28,7 @@ import {
   tryStep,
 } from '../../../src/engine/world/format';
 import { floodFill } from '../../../src/engine/world/validate/reach';
+import { gameStoryTriggers } from '../../../src/game/story/triggers';
 import { allAreas } from './allAreas';
 
 const areas = allAreas();
@@ -101,11 +102,14 @@ describe('the Starwell intro', () => {
     expect(intro?.script.at(-1)).toEqual({ cmd: 'setFlag', flag: STARWELL_INTRO_FLAG });
   });
 
+  it('reaches the game: the world triggers the game runs include it', () => {
+    expect(gameStoryTriggers().filter((t) => t.id === 'starwell-intro')).toHaveLength(1);
+  });
+
   it('opens with a fade and a title card: the region’s name and one line of flavour', () => {
     const s = intro?.script ?? [];
     expect(s[0]).toMatchObject({ cmd: 'fade', to: 'out' });
-    expect(s[1]).toMatchObject({ cmd: 'say', lines: ['THE STARWELL DESERT', expect.any(String)] });
-    expect(s[1]?.speaker).toBeUndefined();
+    expect(s[1]).toMatchObject({ cmd: 'say', speaker: 'The Starwell Desert', lines: [expect.any(String)] });
     expect(s[2]).toMatchObject({ cmd: 'fade', to: 'in' });
   });
 
@@ -177,7 +181,7 @@ describe('the Starwell intro', () => {
     expect(e.enterArea('wayspring')).toBe(1);
     await e.idle();
     expect(flags[STARWELL_INTRO_FLAG as never]).toBe(true);
-    expect(said[0]).toMatch(/^THE STARWELL DESERT/);
+    expect(said[0]).toMatch(/^Dunes by day/);
     expect(e.enterArea('wayspring')).toBe(0);
   });
 });

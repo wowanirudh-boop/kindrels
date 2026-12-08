@@ -186,9 +186,11 @@ export const STARWELL_INTRO: readonly EnterAreaTrigger[] = [
     once: true,
     script: [
       { cmd: 'fade', to: 'out', ms: 300 },
+      // The title card: the region's name as the box's heading, one line of flavour under it.
       {
         cmd: 'say',
-        lines: ['THE STARWELL DESERT', 'Dunes by day. The clearest stars in the world by night.'],
+        speaker: 'The Starwell Desert',
+        lines: ['Dunes by day. The clearest stars in the world by night.'],
       },
       { cmd: 'fade', to: 'in', ms: 500 },
       { cmd: 'moveActor', actor: GATE_WARDEN, path: ['left', 'down'] },
