@@ -40,6 +40,12 @@ export const BATTLE_CSS = `
 .kb-opt__catch--good{color:#14622c;background:#dff3e3}
 .kb-opt__power{color:var(--kr-ink-soft)}
 .kb-opt__info{flex-basis:100%;font-weight:600;color:var(--kr-ink-soft);font-size:var(--kr-fs-xs);line-height:1.25}
+.kb-commands[data-group="capture"] .kb-opts,.kb-commands[data-group="bag"] .kb-opts{grid-template-columns:${dp(110)} repeat(auto-fill,minmax(min(100%,${dp(280)}),1fr))}
+.kb-commands[data-group="capture"] .kb-opt__info,.kb-commands[data-group="bag"] .kb-opt__info{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kb-frame[data-layout="phoneLandscape"] .kb-commands[data-group="capture"] .kb-opts,.kb-frame[data-layout="phoneLandscape"] .kb-commands[data-group="bag"] .kb-opts{grid-template-columns:none}
+.kb-frame[data-layout="phoneLandscape"] .kb-commands[data-group="capture"] .kb-opt__info,.kb-frame[data-layout="phoneLandscape"] .kb-commands[data-group="bag"] .kb-opt__info{display:none}
+.kb-frame[data-layout="portrait"] .kb-commands[data-group="capture"] .kb-opt__info,.kb-frame[data-layout="portrait"] .kb-commands[data-group="bag"] .kb-opt__info{display:block}
+.kb-frame[data-layout="portrait"] .kb-commands[data-group="capture"] .kb-opts,.kb-frame[data-layout="portrait"] .kb-commands[data-group="bag"] .kb-opts{grid-template-columns:repeat(auto-fill,minmax(min(100%,${dp(150)}),1fr))}
 .kb-plate__barlabel{font-size:var(--kr-fs-xs);font-weight:800;color:#1f6f9f;flex:none;line-height:1}
 .kb-opt--typed{border-left:${dp(7)} solid var(--kb-type);background:color-mix(in srgb,var(--kb-type) 16%,var(--kr-card))}
 .kb-opt--typed[aria-disabled="true"]{background:var(--kr-paper-deep)}
