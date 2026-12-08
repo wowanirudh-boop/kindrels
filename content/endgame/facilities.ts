@@ -147,7 +147,8 @@ export const WARDEN_RING: FacilityDef = Object.freeze({
     { streak: 20, itemId: itemId('manual-rain-chant'), count: 1 },
   ]),
   style: Object.freeze({ kind: 'guard', foeLevelBonus: -30 }),
-  blurb: 'Guard an ally: doubles against a team 30 levels below you. Your second Kindrel is the ward; if it falls, you lose.',
+  blurb:
+    'Guard an ally: doubles against a team 30 levels below you. Your second Kindrel is the ward; if it falls, you lose.',
 }) as FacilityDef;
 
 /** The Long Road: endurance. HP, status and stamina carry through a set; item healing only. */

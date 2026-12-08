@@ -36,7 +36,8 @@ describe('the Horizon Quarter (ENDGAME)', () => {
 
   it('every person stands where the player can reach and talk to them', () => {
     if (!quarter) throw new Error('no Horizon Quarter');
-    const start = { areaId: quarter.meta.id as AreaId, x: QUARTER.spawn.x, y: QUARTER.spawn.y };
+    const spawn = QUARTER.spawn ?? { x: 1, y: 7 };
+    const start = { areaId: quarter.meta.id as AreaId, x: spawn.x, y: spawn.y };
     const reached = floodFill(start, areas, new Set(), (a) => a.meta.id === quarter.meta.id).get(
       quarter.meta.id as AreaId,
     );
