@@ -20,6 +20,7 @@ Track COMBOS (owner direction, 8 Dec 2026: close every gap between the GDD and t
 - `npm run check`: 260 test files, 4151 passed, 1 expected fail, 14 skipped.
 - New sim tests: `tests/sim/combos/gap-combos.test.ts`, 16 tests (progression ×4, model ×3, battle ×2, Coordinate, reactive refund, NPC kits ×4, workshop placement).
 - New e2e: `tests/e2e/slice/combos.spec.ts` (talk to the coach, learn a basic combo, create and name a custom one, both equipped, use it in battle, locked next turn, Coordinate in a doubles trainer battle). Passes on desktop, phone-portrait and phone-landscape (about 1.1–1.5 min each).
+- Related existing e2e re-run on all three projects after merging `origin/main` (combos, menu-w1, kindrel, slice-menu, slice play, fast-travel, tidewater, battle offer): 82 passed, 0 failed, 14 skipped by the specs' own project filters.
 - Mastery to reach each step at equal level (1.5 points per use): basic ≈ 6 uses of each move, custom ≈ 24, reactive ≈ 38, signature ≈ 54.
 
 ## Deferred
