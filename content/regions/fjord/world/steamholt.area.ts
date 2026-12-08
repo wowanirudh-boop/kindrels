@@ -1,59 +1,69 @@
 /**
- * Steamholt (track R4): the hot-spring spa town on the vents. Bath pools fill the south side.
- * The fire hall stands on the plaza. Dune Treads, for the black-sand flats to the east, are
- * handed out by the spa.
+ * Steamholt (track R4; laid out again by track TOWNLIFE-fjord): the spa town. The whole town is
+ * built round the Great Steam, one round hot spring with a boardwalk ring; the vent road comes in
+ * from the west and leaves east for the Basalt Flats, the fire hall stands at the head of the north
+ * spoke, and the bathhouse (sand treads at its door) at the foot of the south one. Houses ring the
+ * pool; steam vents and foot pools fill the gaps.
  */
-import { defineArea, withServices } from '../../../_lib';
+import { defineArea } from '../../../_lib';
 import { pickup } from '../../../_lib/pickups';
-import { FJORD_LEGEND } from './legend';
+import { fjordTownLegend } from './legend';
 
-const TOWN = defineArea({
+const door = (id: string, x: number, y: number, areaId: string) => ({
+  id,
+  x,
+  y,
+  to: { areaId, warpId: 'entrance' },
+  exit: 'down' as const,
+});
+
+export const AREA = defineArea({
   id: 'steamholt',
   regionId: 'fjord',
   kind: 'town',
   name: 'Steamholt',
   climate: 'hot',
-  legend: FJORD_LEGEND,
+  // Ochre roofs, sun-baked by the vents.
+  legend: fjordTownLegend(0xc8a050),
   ground: [
     'RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR',
-    'RvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvR',
-    'RvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvR',
-    'RvvvvvvvvvvvvvvLLLLLLLLLLvvvvvvvvvvvvvvR',
-    'RvvHHHHHvHHHHvvLLLLLLLLLLvvvHHHHHvHHHHvR',
-    'RvvHHHHHvHHHHvvLLLLLLLLLLvvvHHHHHvHHHHvR',
-    'RvvHHHHHvHHHHvvLLLLLLLLLLvvvHHHHHvHHHHvR',
-    'RvvHHHHHvHHHHvvLLLLLLLLLLvvvHHHHHvHHHHvR',
-    'RvvvvvvvvvvvvvvLLLLLDLLLLvvvvvvvvvvvvvvR',
-    'RvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvR',
-    'RvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvR',
-    'vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv',
-    'vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv',
-    'vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv',
-    'vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv',
-    'RvRvvvvvvvvvvvvvvvvvvvRvvvvvvvvvvvRvvvvR',
-    'RvvvvvssssssvvvvvRvvvvvvvvvsssssssvvvvvR',
-    'RvvvssssssssssRvvvvvRvvvvssssssssssvvvvR',
-    'RvvvsssssssssssRvvvvvvvvssssssssssssvvvR',
-    'RvvssssssssssssvvvvRvvvvssssssssssssvvvR',
-    'RvvssssssssssssvvvvvvvvvssssssssssssvvvR',
-    'RvvssssssssssssRvvvvvvvvvssssssssssvvvvR',
-    'RvvvssssssssssvvvvRvvvvvvvvssssssvvvvvvR',
-    'RvvvvvvssssssvvvvvvvvvvvvvvvvvvvvvvvvvvR',
-    'RvvvvvvRvRvvvvvvvvvvRvvvRvvvvvvvvvvvRRvR',
+    'RRvvvvvvvvvvvvvLLLLLLLLLLvvHHHHvvvvvvvRR',
+    'RvvvvvvvvHHHHv$LLLLLLLLLL$vHHHHvvvvvvvvR',
+    'RvvvvvvvvHHHHvvLLLLLLLLLLvvHHHHvvvvvvvvR',
+    'Rvv111111HHHHvvLLLLDLLLLLvvvvvvvvvvvvvvR',
+    'Rvv111111vvvvvvvvv____vvvvvvvvv33333vvvR',
+    'Rvv111111vvvvvvvvv____vvvvvvvvv33333vvvR',
+    'Rvv111111vvv$vvvvvvvvvvvvvv$vvv33333vvvR',
+    'Rvv115111vvvvvvv--------vvvvvvv33533vvvR',
+    'R$vvv_vvvvvvvv----ssss----vvvvvvv_vvv$vR',
+    'Rvvvv_vvvvvvv--ssssssssss--vvvvvv_vvvvvR',
+    '___________v--ssssssssssss--v___________',
+    '___________--ssssssssssssss--___________',
+    '___________--ssssssssssssss--___________',
+    '___________--ssssssssssssss--___________',
+    'Rvvvvvvvvvv--ssssssssssssss--vvvvvvvvvvR',
+    'Rvvvvvvv$vvv--ssssssssssss--vvv$vvvvvvvR',
+    'RvvHHHHHvvvvv--ssssssssss--vvvvvHHHHHvvR',
+    'RvvHHHHHvvvvvv----ssss----vvvvvvHHHHHvvR',
+    'RvvHHDHHvvvvv$vv--------vv$vvvvvHHHHHvvR',
+    'Rvvvvvvvvvvvvv__vHHHHHHHHvvvvvvvvvvvvvvR',
+    'Rvvvvvvvvvvvvv__vHHHHHHHHvvvvvvvvvvvvvvR',
+    'RvssssvvvHHHHv__vHHHHHHHHvvHHHHvvvsssvvR',
+    'RvssssvvvHHHHv__vHHHDHHHHvvHHHHvvvsssvvR',
+    'RvssssvvvHHHHv____________$HHHHvvvsssvvR',
+    'Rvvvvvvvvvvvvv____________vvvvvvvvvvvvvR',
+    'RRvvvvvvvvvvvvRvRvvvvvvvvRvvvvvvvvvvvvRR',
     'RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR',
   ],
   overhead: [
     '                                        ',
-    '                                        ',
-    '                                        ',
-    '               rrrrrrrrrr               ',
-    '   rrrrr rrrr  rrrrrrrrrr   rrrrr rrrr  ',
-    '   rrrrr rrrr  rrrrrrrrrr   rrrrr rrrr  ',
-    '   rrrrr rrrr  rrrrrrrrrr   rrrrr rrrr  ',
-    '         rrrr  rrrrrrrrrr         rrrr  ',
-    '                                        ',
-    '                                        ',
-    '                                        ',
+    '                           rrrr         ',
+    '         rrrr              rrrr         ',
+    '         rrrr                           ',
+    '   222222                               ',
+    '   222222                      44444    ',
+    '   222222                      44444    ',
+    '   222222                      44444    ',
     '                                        ',
     '                                        ',
     '                                        ',
@@ -63,39 +73,58 @@ const TOWN = defineArea({
     '                                        ',
     '                                        ',
     '                                        ',
+    '   rrrrr                        rrrrr   ',
+    '   rrrrr                        rrrrr   ',
     '                                        ',
-    '                                        ',
+    '                 rrrrrrrr               ',
+    '                 rrrrrrrr               ',
+    '         rrrr    rrrrrrrr  rrrr         ',
+    '         rrrr              rrrr         ',
     '                                        ',
     '                                        ',
     '                                        ',
     '                                        ',
   ],
   warps: [
-    { id: 'hall-door', x: 20, y: 8, to: { areaId: 'steamholt-hall', warpId: 'entrance' }, exit: 'down' },
+    { id: 'hall-door', x: 19, y: 4, to: { areaId: 'steamholt-hall', warpId: 'entrance' }, exit: 'down' },
+    door('mending-door', 5, 8, 'steamholt-mending-house'),
+    door('store-door', 33, 8, 'steamholt-store'),
+    door('spa-door', 20, 23, 'steamholt-spa'),
+    door('torun-door', 5, 19, 'steamholt-torun'),
   ],
   seams: [
     { edge: 'left', areaId: 'vent-fields', offset: 1, range: [11, 15] },
     { edge: 'right', areaId: 'basalt-flats', offset: 1, range: [11, 15] },
   ],
   objects: [
-    { kind: 'item', id: 'treads-pickup', x: 18, y: 16, itemId: 'dune-treads' },
+    { kind: 'item', id: 'treads-pickup', x: 16, y: 21, itemId: 'dune-treads' },
     { kind: 'sign', id: 'town-sign', x: 2, y: 10, text: 'Steamholt. Please wash before bathing.' },
-    { kind: 'sign', id: 'hall-sign', x: 18, y: 9, text: 'Steamholt Hall: fire.' },
-    { kind: 'sign', id: 'spa-sign', x: 19, y: 18, text: 'Spa: sand treads for the black dunes.' },
-    // Townsfolk (track ENTRY-fjord). The mending house (red roof) and the store (blue roof)
-    // are stamped on below (track WD-fjord).
-    { kind: 'npc', id: 'bather', x: 10, y: 15, facing: 'down', wander: { radius: 2 } },
-    { kind: 'npc', id: 'spa-cook', x: 33, y: 9, facing: 'down', wander: { radius: 1 } },
+    { kind: 'sign', id: 'hall-sign', x: 22, y: 5, text: 'Steamholt Hall: fire.' },
+    { kind: 'sign', id: 'spa-sign', x: 16, y: 23, text: 'Bathhouse: sand treads for the black dunes.' },
+    {
+      kind: 'sign',
+      id: 'pool-sign',
+      x: 10,
+      y: 11,
+      text: 'The Great Steam. Hot enough to boil an egg in six minutes.',
+    },
+    {
+      kind: 'sign',
+      id: 'mending-house-sign',
+      x: 6,
+      y: 9,
+      text: 'Steamholt mending house. Free rest for every Kindrel.',
+    },
+    { kind: 'sign', id: 'store-house-sign', x: 34, y: 9, text: 'Steamholt store. Orbs, salves and charms.' },
+    { kind: 'npc', id: 'bather', x: 12, y: 13, facing: 'down', wander: { radius: 1 } },
+    { kind: 'npc', id: 'spa-cook', x: 27, y: 10, facing: 'down' },
     { kind: 'npc', id: 'vent-tender', x: 36, y: 10, facing: 'left' },
-    { kind: 'npc', id: 'resting-miner', x: 16, y: 20, facing: 'up' },
-    { kind: 'npc', id: 'towel-runner', x: 22, y: 16, facing: 'left' },
-    { kind: 'npc', id: 'dune-walker', x: 37, y: 9, facing: 'down', wander: { radius: 1 } },
+    { kind: 'npc', id: 'resting-miner', x: 8, y: 21, facing: 'up' },
+    { kind: 'npc', id: 'towel-runner', x: 17, y: 19, facing: 'left' },
+    { kind: 'npc', id: 'dune-walker', x: 37, y: 15, facing: 'down', wander: { radius: 1 } },
     // NPC-REGION: living NPCs and pickups.
-    { kind: 'npc', id: 'old-torun', x: 28, y: 13, facing: 'down' },
-    pickup(38, 24, 'mending-salve', { qty: 2, hidden: true }),
+    { kind: 'npc', id: 'old-torun', x: 7, y: 20, facing: 'down' },
+    pickup(37, 25, 'mending-salve', { qty: 2, hidden: true }),
   ],
-  spawn: { x: 2, y: 12, facing: 'right' },
+  spawn: { x: 1, y: 12, facing: 'right' },
 });
-
-/** The mending house and the store (track WD-fjord, `content/_lib/services.ts`). */
-export const AREA = withServices(TOWN, { care: { x: 3, y: 4 }, store: { x: 28, y: 4 } });

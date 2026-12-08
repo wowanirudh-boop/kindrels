@@ -12,6 +12,7 @@ import { setFlag, when, withSpeakerNames } from '../../../story/hub/script';
 import { FJORD_INTRO_TRIGGER, FJORD_STORY_HOOKS } from '../world/scripts';
 import { FJORD_SCENE_HOOKS } from './hooks';
 import { speakerName } from './names';
+import { FJORD_ROUTE_TRIGGERS } from './routes';
 import { FJORD_SCENES, STARTER_GATE } from './spine';
 
 /** A world trigger, in the shape of the script engine's `TriggerDef`. */
@@ -24,6 +25,7 @@ export type FjordStoryWorldTrigger = {
   | { on: 'enterArea'; areaId: string }
   | { on: 'interact'; areaId: string; target: string }
   | { on: 'flag'; expr: FlagExpr }
+  | { on: 'enterTile'; areaId: string; rect: readonly [number, number, number, number] }
 );
 
 export interface FjordStoryWorldOptions {
@@ -65,5 +67,7 @@ export function fjordStoryTriggers(o: FjordStoryWorldOptions = {}): FjordStoryWo
     if (prev && FJORD_SCENE_HOOKS[prev.id] === hookId)
       out.push({ ...base, id: `story-${s.id}-follow`, on: 'flag', expr: gate });
   });
+  // Story on the way (track TOWNLIFE-fjord): a scene on every route, and the church roadblock.
+  for (const t of FJORD_ROUTE_TRIGGERS) out.push({ ...t, script: [...t.script] });
   return out;
 }
