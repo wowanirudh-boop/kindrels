@@ -170,7 +170,10 @@ function equip(k: Kindrel, moves: readonly MoveId[]): Kindrel {
 export const FIRST_LEG_STORY_POS = 200;
 /** The highest AI tier a first-leg trainer plays at (Basic: 1). */
 export const FIRST_LEG_AI_TIER_MAX = 1;
-/** First-leg levels, per mille of the usual level. */
+/**
+ * First-leg levels, per mille of the usual level. A deeper cut for route trainers (800) was
+ * tried: fewer route losses, but less XP, and fewer first-hall wins in the naive-player check.
+ */
 export const FIRST_LEG_LEVEL_PERMILLE = 900;
 
 /** True when `trainer` is eased as part of the first region's first leg (see above). */

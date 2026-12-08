@@ -584,6 +584,24 @@ export class SliceGame {
         out.settlement = s;
         if (s.delta > 0) lines.push(`You received ${s.delta} marks.`);
       }
+    } else if (request.kind === 'wild' && out.end === 'won') {
+      // A won wild battle pays a little (integrator ruling curve1, provisional), so a player
+      // out of orbs and marks can earn the next orb.
+      this.lastSettlement = null;
+      const region = this.world.get().activeRegion;
+      this.settled.settle({
+        trainerId: 'wild' as TrainerId,
+        role: 'route',
+        won: true,
+        prizeKey: '',
+        regionId: region ?? 'world',
+        kind: 'wild',
+      });
+      const s = this.lastSettlement as Settlement | null;
+      if (s && s.delta > 0) {
+        out.settlement = s;
+        lines.push(`You found ${s.delta} marks.`);
+      }
     }
     if (out.end === 'lost') {
       this.healAll();
