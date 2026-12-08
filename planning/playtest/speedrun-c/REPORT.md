@@ -1,4 +1,4 @@
-# Speedrun C playtest report (INTERIM 1)
+# Speedrun C playtest report (INTERIM 2)
 
 Runner c, first region Terrace (offered 2nd at the travel desk; taken). Build: origin/main e43980ef, `speed=8`. Text speed set to Instant in Options (only change). Keyboard + clicks only.
 
@@ -39,3 +39,13 @@ Runner c, first region Terrace (offered 2nd at the travel desk; taken). Build: o
 1. Tutorial capture is hard to complete.
 2. Travel desk location unclear.
 3. Battle menu focus.
+
+## Update at ~1h20m (interim 2)
+- Reached Stepvale Hall. Pim (trainer 1: Ryefawn L6, Fieldbore L4) beaten on the 2nd try with Brimbub L6 + Nutgrub L4 (Brimbub fainted mid-fight, Nutgrub finished). First try lost (-120 marks).
+- Trainer 2 (Dawnsprig L6 Grass/Water + 1 more) follows immediately with NO heal between fights; lost with a lone Nutgrub L6 (3 turns). A defeat sends you to the Barleygate rest house, 2 maps away from the hall (~4 min walk with Shift-run). Hall difficulty for a 2-Kindrel L6-7 team is a wall; needs grinding + catching first, and nothing tells you that.
+- Area map (Menu > Map > shows a node graph with "You are here") is good, and was the first thing that told me Stepvale Hall hangs off Stepvale, not Barley Terraces. Menu "Map" line shows the current area name.
+- Shop: Escape does not close the shop; Back/Done must be clicked. Quantity picker shows no focus ring; Enter on it did not buy. Clicking works.
+- Battle focus bug confirmed: after enemy turn/dialogue, keyboard focus lands on "Log" or on the player's info panel; blind Enter spam opens the Battle log / Brimbub info modal and the fight stalls with no visible hint. My bot lost 10 minutes to this (three 40-turn stalls).
+- NPCs block the only 2-wide road in Barleygate and Stepvale; no push/swap, so Shift-run stops dead on a wandering monk.
+- Out of Field Orbs after the tutorial orb: wild battles show "Capture: Needs an orb" in grey; good message. Orbs 100 each / 5 for 500.
+- Gleaner Tamo and Barley Farmer Gudrun give optional trainer fights in the grass: +120 marks each. Money is fine early (870 -> 990 after one hall win).
