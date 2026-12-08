@@ -27,7 +27,7 @@ Area: **ui-ux**. Draft for the integrator. Confidence labels: **high** = follows
 | R01, §20 v0.2 | Four difficulties, chosen before starting and changeable at any time outside active battle | New Game picker; Options entry is disabled in battle and gives the reason |
 | §20 v0.2 | Fair AI: no access to the player's uncommitted commands | The UI shows nothing about the foe's pending choice; there is no "AI is thinking" tell |
 | §16 v0.34 | Simultaneous hidden commitment; switching has a cost | An explicit Commit step in doubles; switching shown as a command with its cost |
-| §16 v0.31 | Shared stamina replaces PP | Stamina bar per Kindrel; every Move and Combo shows its cost; no per-move counters anywhere |
+| §16 v0.31 | Shared stamina replaces per-move use counts | Stamina bar per Kindrel; every Move and Combo shows its cost; no per-move counters anywhere |
 | §16 v0.51/v0.53 | 19 types, Terra naming, Astra | 19 type styles; never colour alone |
 | §17 R10, v0.35, v0.54 | Party of 8; singles and doubles; no triples | Team grid of 8; battle layouts for 1 and 2 active per Side only |
 | §18 v0.36, v0.38, v0.51 | TrainerClass; Calls cost CP, separate from stamina | Separate Call button and CP pips on the trainer strip |
@@ -42,7 +42,7 @@ Area: **ui-ux**. Draft for the integrator. Confidence labels: **high** = follows
 | §4 v0.50 | 800 Forms; 200 per Region catalogue | Catalog with per-Region counts; virtualised lists |
 | §9 v0.11 | Levels up to 1000 | Every level field fits 4 digits |
 | §22 v0.40 | Capture uses an orb-emitted beam, not a throw | The command label is "Capture"; no throw animation or wording |
-| §26, CLAUDE.md | Original interface and no franchise terms; no IV/EV | Own vocabulary (Catalog, Storage, Crests); no hidden-stat displays |
+| §26, CLAUDE.md | Original interface and no franchise terms; no individual-value or effort-value stats | Own vocabulary (Catalog, Storage, Crests); no hidden-stat displays |
 | §4 v0.54 | All art is code-drawn vector, made by the assistant | UI art is vector or SVG too; Kindrel portraits rendered from the same art functions |
 
 ## 3. Design

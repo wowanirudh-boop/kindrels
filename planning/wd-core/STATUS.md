@@ -1,6 +1,6 @@
 # WD-CORE status
 
-Track WD-CORE carries out owner direction v0.62 (`design/GDD.md` section 15, "towns and early balance"). Branch `claude/wd-core`, based on main `eaf449b`. Decisions are in `planning/decisions/wd-core.md`. Region tracks should follow `HOWTO.md`.
+Track WD-CORE carries out owner direction v0.62 (`design/GDD.md` section 4, "towns and early balance"; the whiteout ruling is in section 19). Branch `claude/wd-core`, based on main `eaf449b`. Decisions are in `planning/decisions/wd-core.md`. Region tracks should follow `HOWTO.md`.
 
 ## What changed
 

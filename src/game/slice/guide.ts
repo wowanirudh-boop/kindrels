@@ -40,6 +40,8 @@ export interface Guide {
   showArea(name: string, sub?: string): void;
   /** A hint panel: each row shows the keyboard keys, the touch control, and a label. */
   showHints(rows: readonly HintRow[], ms?: number): void;
+  /** Hides the hints now (a starter pick must not sit under them; track STARTERS-CORE). */
+  hideHints(): void;
   /** Kindrels on screen beside the dialogue (`null` hides them). */
   showKindrels(shown: readonly { form: FormId; name: string; types: readonly TypeId[] }[] | null): void;
   setVisible(on: boolean): void;
@@ -324,6 +326,10 @@ export function createGuide(kit: Kit, o: { top: string }): Guide {
       hintTimer = window.setTimeout(() => {
         hints.style.opacity = '0';
       }, ms);
+    },
+    hideHints() {
+      window.clearTimeout(hintTimer);
+      hints.style.opacity = '0';
     },
     setVisible(on) {
       el.style.display = on ? '' : 'none';

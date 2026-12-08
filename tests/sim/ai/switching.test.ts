@@ -103,10 +103,14 @@ describe('AI switch gate', () => {
     expect(s.max).toBe(0);
   });
 
-  it('seeded AI-vs-AI battles stay within the cap (regression; STATUS has the before/after table)', () => {
-    const s = switchStats(3, 8, { first: 7000 });
-    expect(s.max).toBeLessThanOrEqual(SWITCH_RULES.MAX_VOLUNTARY);
-    // Before v0.64 the same seeds averaged 8.8 voluntary switches per side per battle (max 15).
-    expect(s.mean).toBeLessThan(2.5);
-  });
+  // The 8 seeded battles (7000-7007) in two cases of 4 so each stays well inside the default time.
+  it.each([7000, 7004])(
+    'seeded AI-vs-AI battles stay within the cap (regression; STATUS has the before/after table; seeds from %i)',
+    (first) => {
+      const s = switchStats(3, 4, { first });
+      expect(s.max).toBeLessThanOrEqual(SWITCH_RULES.MAX_VOLUNTARY);
+      // Before v0.64 the same seeds averaged 8.8 voluntary switches per side per battle (max 15).
+      expect(s.mean).toBeLessThan(2.5);
+    },
+  );
 });
