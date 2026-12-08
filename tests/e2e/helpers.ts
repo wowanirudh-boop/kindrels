@@ -97,6 +97,7 @@ export async function talkUntilBattle(page: Page, done: () => Promise<boolean>):
       inBattle: window.__kindrelsPlay?.state().inBattle ?? false,
       busy: window.__kindrelsPlay?.state().busy ?? false,
       box: document.querySelector('.kr-textbox') !== null,
+      choices: document.querySelectorAll('.kr-textbox__choices button').length,
     }));
     if (v.inBattle) return 'battle';
     if (!v.box) {
@@ -105,6 +106,8 @@ export async function talkUntilBattle(page: Page, done: () => Promise<boolean>):
       await page.waitForTimeout(50);
       continue;
     }
+    // As `talkUntil`: a lasting choice holds back a burst of Confirm presses (FIX3b).
+    if (v.choices) await page.waitForTimeout(CHOICE_PAUSE_MS);
     await page.keyboard.press('Enter');
   }
   throw new Error('neither a battle nor the end');
