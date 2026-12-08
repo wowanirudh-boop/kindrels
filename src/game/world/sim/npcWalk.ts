@@ -235,9 +235,7 @@ export class NpcWalks {
    * wanderer stands there.
    */
   yieldTo(areaId: AreaId, x: number, y: number, fromX: number, fromY: number, durationMs: number): boolean {
-    const n = this.live.get(areaId)
-      ? [...(this.live.get(areaId)?.values() ?? [])].find((m) => m.x === x && m.y === y)
-      : undefined;
+    const n = [...(this.live.get(areaId)?.values() ?? [])].find((m) => m.x === x && m.y === y);
     if (!n || !this.wanderers.has(n) || n.walk) return false;
     const dx = fromX - x;
     const dy = fromY - y;

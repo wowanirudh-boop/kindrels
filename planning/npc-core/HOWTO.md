@@ -3,9 +3,11 @@
 For region content authors. Every builder below is in `content/_lib` (content may import only
 contracts and `_lib`). People's scripts go in the region's `world/scripts.ts`; objects go in the
 area files. The region loader picks up every exported array of `interact` triggers from
-`world/scripts.ts`, and every array named `*_QUESTS`. Tidewater gets one working demo of each
-(`content/regions/tidewater/world/scripts.ts`, `TIDEWATER_NPC_LIFE`; it lands with the track's
-DONE commit).
+`world/scripts.ts`, and every array named `*_QUESTS`. Tidewater has one working demo of each:
+`TIDEWATER_NPC_LIFE` in `content/regions/tidewater/world/scripts.ts` (the Cradlewater shell
+collector's gift, the harbour gossip's reactions, the float fisher's quest, the Glasswater Flats
+camp medic), `world/quests.ts` (the quest), the skipping child's `wander` and the pickups on
+Glasswater Flats, and `after` lines on the Flats trainers and Nell Garrow.
 
 ```ts
 import { emote, hallWon, react, townsfolkFor, walk } from '../../../_lib/townsfolk';
@@ -30,8 +32,8 @@ The generic "You beat me fair" line is gone.
   after: ['The flats get deeper east. Bring a skiff before the mangrove.'] }
 ```
 
-`tests/sim/npc-core/builders.test.ts` prints a warning listing every placed trainer that still
-has no `after`. Aim: every trainer gets one that is a tip, a hint or a bit of character.
+`tests/sim/npc-core/builders.test.ts` prints a warning listing, per region, every placed
+trainer that still has no `after` (`npx vitest run tests/sim/npc-core --reporter=verbose`). Aim: every trainer gets one that is a tip, a hint or a bit of character.
 
 ## 2. Gift NPCs (`T.gift`) and heal folk (`T.healFolk`)
 
@@ -91,7 +93,9 @@ export const TIDEWATER_QUEST_FOLK = [...FLOAT_QUEST.triggers];
 
 For a delivery use `find: { kind: 'talk', area, npc, speaker, lines, otherwise, deliver: itemId,
 label }`: the giver hands `deliver` over, the person on the route takes it, and says `otherwise`
-when no errand is open. The find item should be a `key` item, so it is kept, not used up.
+when no errand is open. The find item should be a `key` item, so it is kept, not used up; add
+it to `content/items/keepsakes.ts`. Keep the quest in its own `world/quests.ts` so the area
+file can import its `pickup` without importing the scripts.
 
 ## 5. Wandering NPCs (`wander` on an NPC object)
 
