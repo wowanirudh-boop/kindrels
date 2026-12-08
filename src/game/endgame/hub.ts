@@ -70,6 +70,13 @@ export interface EndgameHubCallbacks {
   runBattle(prepared: PreparedBattle): Promise<BattleResult>;
   save(): Promise<void>;
   close(): void;
+  /**
+   * The journey (track ENDGAME): closes the board and takes the player to an expedition's site
+   * area. Absent (headless use): expeditions play from the board only.
+   */
+  goTo?(areaId: string): void;
+  /** The area the player stands in (the board offers the journey only away from the site). */
+  here?(): string;
 }
 
 export interface EndgameHub {
@@ -291,7 +298,25 @@ export function mountEndgameHub(
           site.siteArea ? line(where, { endgame: 'expedition-site', area: site.siteArea }) : line(where),
           line(ex.lead),
           line(what, { endgame: 'expedition-phase' }),
-          row(tag(go, 'expedition-continue'), tag(leave, 'expedition-leave')),
+          row(
+            ...(cb.goTo && site.siteArea && cb.here?.() !== site.siteArea
+              ? [
+                  tag(
+                    button({
+                      label: 'Travel to the site',
+                      variant: 'primary',
+                      onPress: () => {
+                        const to = site.siteArea;
+                        if (to && !busy) cb.goTo?.(to);
+                      },
+                    }),
+                    'expedition-travel',
+                  ),
+                ]
+              : []),
+            tag(go, 'expedition-continue'),
+            tag(leave, 'expedition-leave'),
+          ),
         ],
       });
     }
@@ -311,8 +336,13 @@ export function mountEndgameHub(
           button({
             label: 'Start',
             onPress: () =>
-              void act(() => {
+              void act(async () => {
                 startSiteExpedition(g, s.slot);
+                // The journey: off to the site, unless the player already stands there.
+                if (cb.goTo && s.siteArea && cb.here?.() !== s.siteArea) {
+                  await cb.save();
+                  cb.goTo(s.siteArea);
+                }
               }),
           }),
           'expedition-start',

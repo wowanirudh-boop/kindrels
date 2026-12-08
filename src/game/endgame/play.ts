@@ -23,6 +23,10 @@ export interface EndgamePlayOptions {
   save(): Promise<void>;
   /** Called with true before a battle and false after it (the slice hides its HUD). */
   onBattle?(on: boolean): void;
+  /** Takes the player to an area (an expedition's site; track ENDGAME). */
+  travel?(areaId: string): Promise<void>;
+  /** The area the player stands in. */
+  here?(): string;
   /** Called with each finished battle (the test hook reads the last one). */
   onResult?(prepared: PreparedBattle, result: BattleResult): void;
 }
@@ -79,6 +83,17 @@ export function createEndgamePort(o: EndgamePlayOptions): {
             open = null;
             resolve();
           },
+          ...(o.travel
+            ? {
+                // The board closes first; the opener resolves once the player has arrived.
+                goTo: (areaId: string) => {
+                  hub.dispose();
+                  open = null;
+                  void (o.travel as (a: string) => Promise<void>)(areaId).finally(resolve);
+                },
+              }
+            : {}),
+          ...(o.here ? { here: o.here } : {}),
         },
         { section },
       );
