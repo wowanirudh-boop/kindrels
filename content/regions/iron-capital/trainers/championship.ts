@@ -136,7 +136,7 @@ export const IRON_CAPITAL_CHAMPION: TrainerDef = trainer({
     plan('sparkflue', ['searing-brand', 'flare-lash', 'kiln-crash', 'cheap-shot'], 'thrift-knot'),
   ],
   // Integrator ruling P6 (provisional, T25c): the normal 30‰ spread, no top-of-band stacking.
-  ladder: 30,
+  ladder: 60,
   archetype: 'combo-driven',
   intro: 'The records say you have never lost here. Records are only paper. Show me.',
   defeat: 'The title stays with me a while longer, by the rules. The win is yours for good.',

@@ -81,7 +81,7 @@ const SPECS: HallSpec[] = [];
       // raise Defence, raise Barrier and heal, so every switch and every replacement bleeds.
       // Their special sides are soft.
       team: [
-        plan('ridgetusk', ['jagged-ground', 'quicksand-trap', 'fault-line', 'steady-breath'], 'sight-lens'),
+        plan('fieldbore', ['jagged-ground', 'quicksand-trap', 'fault-line', 'steady-breath'], 'sight-lens'),
         plan('scrapmutt', ['bulwark-plating', 'plate-up', 'steady-breath', 'fault-line'], 'bark-vest'),
         plan('sablepinch', ['goad', 'crushing-hug', 'magnetic-lance', 'plate-up'], 'thrift-knot'),
         plan('turrivet', ['plate-up', 'steady-breath', 'crushing-hug', 'permafrost-maul'], 'breath-bead'),
@@ -105,7 +105,7 @@ const SPECS: HallSpec[] = [];
         ai: 'defensive',
         // Shows the first piece: caltrops, then a wall to make the player switch.
         team: [
-          plan('ridgetusk', ['jagged-ground', 'fault-line', 'steady-breath', 'breaker-slam']),
+          plan('fieldbore', ['jagged-ground', 'fault-line', 'steady-breath', 'frost-lance']),
           plan('rivglim', ['plate-up', 'steady-breath', 'magnetic-lance', 'dawn-ray']),
         ],
         intro: 'I sweep the floor and fight the visitors. Today, mostly the second.',
@@ -188,7 +188,7 @@ const SPECS: HallSpec[] = [];
         plan('thrumbit', ['swarm-signal', 'jolt-dash', 'surge-ram', 'husk-breaker'], 'weighted-band'),
         plan('conduray', ['quicksand-trap', 'arc-lance', 'jolt-dash', 'bedrock-pulse'], 'focus-prism'),
       ],
-      ladder: true,
+      ladder: 60,
       archetype: 'speed control',
       intro: 'Half the city’s lamps run through this hall. Tonight they run on whoever wins.',
       defeat: 'You found the gaps in the current. Keep the lights on for someone else.',
@@ -286,14 +286,14 @@ const SPECS: HallSpec[] = [];
       // Plan: stall and status. Venom, Hold Fast, heals and Goad: the player's stamina and HP
       // run out while she heals.
       team: [
-        plan('nettlepuff', ['hold-fast', 'steady-breath', 'blight-pulse', 'buffeting-wind'], 'calm-pendant'),
-        plan('zestink', ['venom-dose', 'hold-fast', 'purge-draught', 'blight-pulse'], 'bark-vest'),
-        plan('tenebrit', ['goad', 'venom-dose', 'foul-mist', 'corroding-claw'], 'thrift-knot'),
-        plan('sumpcrawl', ['venom-dose', 'steady-breath', 'goad', 'corroding-claw'], 'breath-bead'),
+        plan('nettlepuff', ['hold-fast', 'steady-breath', 'blight-pulse', 'vortex-lance'], 'calm-pendant'),
+        plan('zestink', ['venom-dose', 'hold-fast', 'purge-draught', 'rot-crush'], 'bark-vest'),
+        plan('tenebrit', ['goad', 'venom-dose', 'eclipse-rend', 'rot-crush'], 'thrift-knot'),
+        plan('sumpcrawl', ['venom-dose', 'steady-breath', 'rot-crush', 'eclipse-rend'], 'breath-bead'),
         plan('spurbrawl', ['venom-dose', 'purge-draught', 'iron-stance', 'rot-crush'], 'weighted-band'),
         plan('tarnewtle', ['venom-dose', 'drowsy-pollen', 'second-wind', 'rot-crush'], 'sight-lens'),
       ],
-      ladder: true,
+      ladder: 1,
       archetype: 'stall and status',
       intro: 'I tell everyone the same thing: it will be slow. Nobody listens. Sit down.',
       defeat: 'You were patient too. That is rarer than courage.',
@@ -391,22 +391,14 @@ const SPECS: HallSpec[] = [];
       // Plan: set-up sweeper. The leads slow and weaken the player; the closers brace with Iron
       // Stance and Battle Cry and heal with Second Wind, and one boosted sweeper cleans up.
       team: [
-        plan('ridgetusk', ['quicksand-trap', 'sweep-kick', 'fault-line', 'steady-breath'], 'bark-vest'),
-        plan(
-          'sedgejab',
-          ['drowsy-pollen', 'sweep-kick', 'mountain-breaker', 'steady-breath'],
-          'calm-pendant',
-        ),
-        plan('sunpray', ['iron-stance', 'radiant-mend', 'mountain-breaker', 'radiant-rush'], 'thrift-knot'),
-        plan(
-          'impkin>impugil',
-          ['iron-stance', 'radiant-mend', 'mountain-breaker', 'blaze-rush'],
-          'sight-lens',
-        ),
+        plan('eonfern', ['drowsy-pollen', 'jagged-ground', 'tremor-stomp', 'steady-breath'], 'bark-vest'),
+        plan('sedgejab', ['sweep-kick', 'stare-down', 'mountain-breaker', 'steady-breath'], 'calm-pendant'),
+        plan('rushpip', ['favouring-wind', 'iron-stance', 'skyfall-strike', 'guard-breaker'], 'thrift-knot'),
+        plan('tuffcub', ['granite-set', 'plate-up', 'monolith-drop', 'steady-breath'], 'sight-lens'),
         plan('twigjab', ['swarm-signal', 'iron-stance', 'mountain-breaker', 'bolide-crash'], 'breath-bead'),
         plan('tongpinch', ['iron-stance', 'second-wind', 'mountain-breaker', 'blaze-rush'], 'weighted-band'),
       ],
-      ladder: true,
+      ladder: 60,
       archetype: 'set-up sweeper',
       intro: 'Harvest does not wait for anyone to feel ready. Neither do I.',
       defeat: 'Good honest work. The co-op stands behind you.',
@@ -500,23 +492,23 @@ const SPECS: HallSpec[] = [];
       rel,
       s,
       cls: CLASS.tactician,
-      ai: 'counterSpecialist',
+      ai: 'strategist',
       // Plan: pivoting. He switches (Withdraw is a Tactician's enhanced Call) to whichever of his
       // team resists the move he expects, and each member carries coverage for the switch-in.
       team: [
-        plan('cowlwhip', ['goad', 'cheap-shot', 'riptide-rush', 'eclipse-rend'], 'thrift-knot'),
+        plan('tarnewtle', ['goad', 'cheap-shot', 'guard-breaker', 'eclipse-rend'], 'thrift-knot'),
         plan('tenebrit', ['foul-mist', 'cheap-shot', 'corroding-claw', 'eclipse-rend'], 'calm-pendant'),
         plan(
           'twillow>taupillow',
-          ['cheap-shot', 'tremor-stomp', 'ambush-maul', 'permafrost-maul'],
+          ['cheap-shot', 'bedrock-pulse', 'ambush-maul', 'permafrost-maul'],
           'sight-lens',
         ),
-        plan('tanglewisp>tanglemurk', ['sneer', 'umbral-wave', 'arc-lance', 'inner-force'], 'focus-prism'),
+        plan('sablepinch', ['cheap-shot', 'magnetic-lance', 'umbral-wave', 'goad'], 'focus-prism'),
         plan('impkin>impshade', ['cheap-shot', 'grapple-throw', 'eclipse-rend', 'frost-lance'], 'bark-vest'),
         plan('slinkpaw', ['cheap-shot', 'ambush-maul', 'bolide-crash', 'iron-stance'], 'weighted-band'),
       ],
       archetype: 'pivoting',
-      ladder: 40, // T25c: six Kindrels and a steeper climb (was 7 and 10‰), so the doubles hall can be 6
+      ladder: 90,
       intro: 'I have watched you since the gate. You have not watched me. Shall we begin?',
       defeat: 'You learned to look back. Keep doing it; this city is full of watchers.',
       after: 'Portwatch is next. Take your skiff down Tideway Cut. The Marrows fight in pairs.',
@@ -616,18 +608,14 @@ const SPECS: HallSpec[] = [];
       // Plan: doubles synergy. One partner guards (Hold Fast) or sets Rain and Following Wind
       // while the other strikes; spread moves and Coordinate finish the turn.
       team: [
-        plan('zestink>zestoxin', ['hold-fast', 'miasma-wave', 'venom-dose', 'rain-chant'], 'bark-vest'),
-        plan(
-          'nimbdip>nimbstorm',
-          ['favouring-wind', 'rain-chant', 'riptide-rush', 'talon-dive'],
-          'breath-bead',
-        ),
-        plan('tuskpup>tuskfloe', ['hold-fast', 'riptide-rush', 'crag-crash', 'cold-snap'], 'calm-pendant'),
-        plan('shockbarb', ['numbing-pulse', 'coil-lash', 'jolt-dash', 'mountain-breaker'], 'weighted-band'),
-        plan('sheenink', ['rain-chant', 'deluge-beam', 'mind-spike', 'calm-focus'], 'focus-prism'),
-        plan('shoalgill', ['hold-fast', 'deluge-beam', 'locust-storm', 'tidal-mend'], 'water-charm'),
+        plan('zestink>zestoxin', ['hold-fast', 'miasma-wave', 'venom-dose', 'blight-pulse'], 'bark-vest'),
+        plan('nimbdip>nimbstorm', ['rain-chant', 'riptide-rush', 'talon-dive', 'hold-fast'], 'breath-bead'),
+        plan('tuskpup>tuskfloe', ['hold-fast', 'riptide-rush', 'crag-crash', 'frost-armour'], 'calm-pendant'),
+        plan('shockbarb', ['numbing-pulse', 'coil-lash', 'jolt-dash', 'mountain-breaker']),
+        plan('sheenink', ['calm-focus', 'deluge-beam', 'mind-spike', 'rolling-charge']),
+        plan('shoalgill', ['hold-fast', 'deluge-beam', 'locust-storm', 'tidal-mend']),
       ],
-      ladder: 40, // T25c: a steeper climb (was 10‰), retuned to the halls' 55–85% band
+      ladder: 100,
       archetype: 'doubles pivot',
       intro: 'Two hulls, one wake. Bring two of yours and keep up.',
       defeat: 'You steered both at once. Come aboard any time.',
@@ -734,15 +722,15 @@ const SPECS: HallSpec[] = [];
       team: [
         plan('scaldwade', ['sun-call', 'searing-brand', 'furnace-breath', 'crystal-ray'], 'breath-bead'),
         plan('sootflit', ['hollowing-gaze', 'searing-brand', 'magma-surge', 'phantom-surge'], 'calm-pendant'),
-        plan('charlug>chartusk', ['kiln-crash', 'blaze-rush', 'furrow-charge', 'ash-cloud'], 'weighted-band'),
+        plan('charlug>chartusk', ['blaze-rush', 'flare-lash', 'furrow-charge', 'ash-cloud'], 'weighted-band'),
         plan('ignitad>ignaugur', ['calm-focus', 'searing-brand', 'magma-surge', 'mind-spike'], 'thrift-knot'),
-        plan('logcub', ['kiln-crash', 'fault-line', 'blaze-rush', 'steady-breath'], 'bark-vest'),
+        plan('logcub', ['blaze-rush', 'fault-line', 'bramble-swipe', 'steady-breath'], 'bark-vest'),
         plan('impkin>impcinder', ['sun-call', 'kiln-crash', 'grapple-throw', 'searing-brand'], 'sight-lens'),
         plan('sparkflue', ['sun-call', 'kiln-crash', 'eclipse-rend', 'rising-knee'], 'damp-moss'),
         plan('torchkin', ['kindle', 'pyre-burst', 'dawn-ray', 'steady-breath'], 'focus-prism'),
       ],
       archetype: 'weather: sun',
-      ladder: true,
+      ladder: 20,
       intro: 'Four kilns, then mine. No water between. Still standing?',
       defeat: 'You kept your fire banked to the end. That is the whole craft.',
       after: 'That is all seven crests. The Citadel in the Old Quarter is waiting.',
