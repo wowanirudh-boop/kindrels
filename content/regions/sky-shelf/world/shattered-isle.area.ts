@@ -4,6 +4,7 @@
  * to Halo Spire stands on the north-east fragment. Two shard fields hold the habitat.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { SKY_SHELF_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -59,6 +60,9 @@ export const AREA = defineArea({
     { id: 'lift-halo', x: 47, y: 4, to: { areaId: 'halo-spire', warpId: 'lift-shatter' }, exit: 'down' },
   ],
   objects: [
+    // NPC-REGION: living NPCs (gifts, the tutor, the quest, pickups)
+    pickup(20, 16, 'deep-salve'),
+    pickup(6, 31, 'bright-rekindle', { hidden: true }),
     { kind: 'npc', id: 'isle-traveller', x: 40, y: 8, facing: 'down' },
     { kind: 'sign', id: 'route-sign', x: 9, y: 24, text: 'Shattered Isle.' },
     { kind: 'sign', id: 'hall-sign', x: 27, y: 9, text: 'Wyrmrest Hall: dragon.' },

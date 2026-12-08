@@ -27,7 +27,11 @@ import {
   skyShelfStoryTriggers,
 } from '../../../content/regions/sky-shelf/story';
 import { SKY_SHELF_TRAINER_PLACEMENTS } from '../../../content/regions/sky-shelf/trainers';
-import { SKY_SHELF_HOOKS, SKY_SHELF_TOWNSFOLK } from '../../../content/regions/sky-shelf/world/scripts';
+import {
+  SKY_SHELF_HOOKS,
+  SKY_SHELF_NPC_LIFE,
+  SKY_SHELF_TOWNSFOLK as TOWNSFOLK_ONLY,
+} from '../../../content/regions/sky-shelf/world/scripts';
 import { STORY_BANNED_WORDS } from '../../../content/story/tone';
 import type { AreaId, FlagId } from '../../../src/contracts/ids';
 import type { EventCmd } from '../../../src/contracts/story';
@@ -45,6 +49,9 @@ const area = (id: string): CompiledArea => {
   if (!a) throw new Error(`no area ${id}`);
   return a;
 };
+
+/** Every person's trigger: the townsfolk and the living NPCs of track NPC-REGION. */
+const SKY_SHELF_TOWNSFOLK = [...TOWNSFOLK_ONLY, ...SKY_SHELF_NPC_LIFE];
 
 const TOWNS: readonly string[] = [SKY_SHELF_GATE_VILLAGE, ...SKY_SHELF_TOWNS];
 const ALL_CAPS = new Set<Capability>(['water', 'climb', 'light', 'sand', 'dig']);
@@ -226,7 +233,7 @@ describe('Sky Shelf people', () => {
     expect(routes.length).toBeGreaterThanOrEqual(5);
   });
 
-  it('speaks in short, plain boxes that pass the tone lint, switching only on Sky Shelf flags', () => {
+  it('speaks in short, plain boxes that pass the tone lint, switching only on Sky Shelf flags and crests', () => {
     for (const t of SKY_SHELF_TOWNSFOLK) {
       expect(lintScriptTone(t.script, { banned: STORY_BANNED_WORDS }), t.id).toEqual([]);
       for (const box of sayBoxes(t.script)) {
@@ -234,7 +241,8 @@ describe('Sky Shelf people', () => {
         expect(box.length, t.id).toBeLessThanOrEqual(2);
         for (const line of box) expect(line.length, `${t.id}: ${line}`).toBeLessThanOrEqual(72);
       }
-      for (const c of t.script) if (c.cmd === 'if') expect(String(c.when), t.id).toMatch(/^sky-shelf-/);
+      for (const c of t.script)
+        if (c.cmd === 'if') expect(String(c.when), t.id).toMatch(/^(sky-shelf-|hall-[a-z-]+-won$)/);
     }
   });
 });

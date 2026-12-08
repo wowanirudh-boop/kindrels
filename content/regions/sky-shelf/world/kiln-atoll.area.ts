@@ -4,6 +4,7 @@
  * Grapple Line) leads to the east islet and the mouth of the hollow core.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { SKY_SHELF_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -50,6 +51,9 @@ export const AREA = defineArea({
     { id: 'core-mouth', x: 50, y: 15, to: { areaId: 'hollow-core-upper', warpId: 'mouth' }, exit: 'left' },
   ],
   objects: [
+    // NPC-REGION: living NPCs (gifts, the tutor, the quest, pickups)
+    pickup(18, 3, 'deep-salve'),
+    pickup(48, 7, 'whole-tonic', { hidden: true }),
     { kind: 'npc', id: 'survey-hiker', x: 7, y: 16, facing: 'up' },
     { kind: 'item', id: 'survey-pick', x: 14, y: 19, itemId: 'survey-pick' },
     { kind: 'sign', id: 'route-sign', x: 9, y: 11, text: 'Kiln Atoll.' },

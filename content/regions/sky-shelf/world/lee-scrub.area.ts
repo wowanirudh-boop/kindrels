@@ -4,6 +4,7 @@
  * by them). Scrub and dune patches hold the arid habitats.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { SKY_SHELF_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -55,6 +56,9 @@ export const AREA = defineArea({
     },
   ],
   objects: [
+    // NPC-REGION: living NPCs (gifts, the tutor, the quest, pickups)
+    pickup(17, 4, 'deep-salve'),
+    pickup(30, 3, 'keen-orb', { qty: 2, hidden: true }),
     { kind: 'npc', id: 'scrub-traveller', x: 10, y: 16, facing: 'up' },
     { kind: 'npc', id: 'sand-walker', x: 12, y: 18, facing: 'right' },
     { kind: 'item', id: 'treads-bundle', x: 14, y: 18, itemId: 'dune-treads', via: 'npc' },
