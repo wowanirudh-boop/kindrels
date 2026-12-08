@@ -72,6 +72,7 @@ export const STARWELL_AREAS = [
   'canyonmouth-rope-hall',
   'grassreach-lamp-workshop',
   'fogwharf-lighthouse',
+  'starwell-chart-room',
 ] as const;
 
 /**
