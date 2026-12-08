@@ -31,7 +31,7 @@ import type { TrainerDef } from '../../../../src/contracts/trainer';
 import { lintScriptTone } from '../../../../src/engine/story/tone';
 import { buildNpcTeam } from '../../../../src/engine/trainers';
 import { regionPacks } from '../../../../src/game/campaign/regions';
-import { rateOf, SKILL_GAP_TARGETS } from '../../balance/skillGap';
+import { rateOf, SKILL_GAP_TARGETS, SKILL_GAP_TARGETS_HALL1 } from '../../balance/skillGap';
 import { allAreas } from '../../world/allAreas';
 import { leaders, terraceSkillGap } from './skillGapTerrace';
 
@@ -216,26 +216,34 @@ describe('Terrace halls: the trials', () => {
 
 /**
  * A CI-sized skill-gap sample (the full measurement is in planning/leaders-terrace/STATUS.md):
- * LEADERS-CORE's harness with each hall's standing weather, k = 1 (the band the balance harness
- * plays this region at), 8 paired battles per leader and persona.
+ * LEADERS-CORE's harness convention (party of 8; the masher on a random team, tier 4 on a
+ * counter-picked team; hall 1's own pair of targets) with each hall's standing weather, k = 1
+ * (the band the balance harness plays this region at), 8 paired battles per row.
  *
- * The owner's targets (masher at most 25%, tier 4 at least 70%) are met in this sample only by
- * the leaders in `MEETS`. The others are pinned as expected failures, not loosened: STATUS.md
- * reports them as open, and a change that meets one turns its case red until it moves to `MEETS`.
+ * Leaders that miss a target in this sample are pinned as expected failures, not loosened:
+ * STATUS.md reports them as open, and a change that meets one turns its case red until it
+ * moves to `MEETS`.
  */
-const MEETS = new Set(['te-hall-ropehang-master']);
+const MEETS = new Set<string>([
+  'te-hall-mistcloister-master',
+  'te-hall-icefall-master',
+  'te-hall-ropehang-master',
+  'te-hall-cinder-master',
+  'te-continuum-ness',
+]);
 
 function meetsTargets(def: TrainerDef): void {
   const r = terraceSkillGap({ def, k: 1, runs: 8, seed: 20261209, players: ['masher', 'master'] });
   expect(r.errors).toEqual([]);
-  expect(rateOf(r, 'masher')).toBeLessThanOrEqual(SKILL_GAP_TARGETS.masherMax);
-  expect(rateOf(r, 'master')).toBeGreaterThanOrEqual(SKILL_GAP_TARGETS.masterMin);
+  const t = def.id === 'te-hall-stepvale-master' ? SKILL_GAP_TARGETS_HALL1 : SKILL_GAP_TARGETS;
+  expect(rateOf(r, 'masher')).toBeLessThanOrEqual(t.masherMax);
+  expect(rateOf(r, 'master@counter')).toBeGreaterThanOrEqual(t.masterMin);
 }
 
 describe('Terrace leaders: skill over numbers (CI sample)', () => {
   // The game's own leaders: the champion as the region pack fields it (eight, spread).
   for (const def of leaders()) {
-    const name = `${def.id}: the masher wins at most 25% and the tier-4 player at least 70%`;
+    const name = `${def.id}: the masher (random team) and tier 4 (counter team) meet the targets`;
     if (MEETS.has(def.id)) it(name, () => meetsTargets(def), 120_000);
     else it.fails(`${name} (open, STATUS.md)`, () => meetsTargets(def), 120_000);
   }

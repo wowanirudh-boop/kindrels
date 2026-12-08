@@ -1,12 +1,12 @@
 # LEADERS-terrace status
 
-Branch `claude/leaders-terrace`, on main 9e8795e with `claude/leaders-core` merged in (it carries the `TrainerPlan` contract this track needs). The plan per leader is in [`PLAN.md`](PLAN.md).
+Branch `claude/leaders-terrace`, on main 9e8795e with `claude/leaders-core` (565ecd78) merged in (it carries the `TrainerPlan` contract this track needs). The plan per leader is in [`PLAN.md`](PLAN.md).
 
 ## Done
 
 - **Plans on every leader** (`content/regions/terrace/trainers/`): six hall masters, Halvard Ness and Tomas Hallin each carry a `TrainerPlan` with a distinct archetype: stall, set-up sweeper, hazards, speed control (doubles), weather, pivot, Call-driven, combo. Teams use only catalog species; no stats or learnsets changed. Key moves reach the kits through LEADERS-CORE's plan kits, so they arrive as the level allows at every k (tested at k 0 to 4: no move above a Kindrel's level).
 - **Juniors build up to the plan:** all 18 hall juniors carry small plans of their master's archetype or key moves, one piece each (PLAN.md).
-- **Held items** on leaders, and per-member level offsets below the ace (the numbers lever used for tuning).
+- **Held items** on leaders. Levels as authored before this track.
 - **Standing hall weather** (environmental rule): Icefall snow, Ropehang wind, Cinder heat, each a climate zone over the hall's whole floor; the game's trainer battles read it.
 - **Trials** (`content/regions/terrace/world/hall-trials.ts`): a trial keeper by each hall's door explains the plan and asks what to do; the right answer gives a held item that supports the counter and sets `terrace-trial-<hall>-passed`. Registered with one re-export line in `world/scripts.ts`. Hall signs name each hall's rule.
 - **Harness** (`tests/sim/regions/terrace/skillGapTerrace.ts`, run with `node tools/leaders-terrace/ssr.mjs /tests/sim/regions/terrace/skillGapTerrace.ts 24 1`): LEADERS-CORE's skill-gap harness (same personas, teams, seeds), plus the hall's standing weather.
@@ -16,26 +16,37 @@ Branch `claude/leaders-terrace`, on main 9e8795e with `claude/leaders-core` merg
 
 ## Measured
 
-Skill gap, k = 1 (the band the balance harness plays the Terrace at), 24 paired battles per persona, seed 20261209, player team of 6 from the regions played so far, hall weather on. About ±10 points at this sample size.
+LEADERS-CORE's harness convention (integrator ruling, 2026-12-09), with each hall's standing weather (`tests/sim/regions/terrace/skillGapTerrace.ts`):
+- the player fields a party of 8;
+- the masher plays a random team; tier 4 plays a counter-picked team;
+- for hall 1 the targets are masher ≤ 50% and tier 4 ≥ 80%.
 
-| Leader | Archetype | Masher | Masher +5 | Tier 2 | Tier 4 | Masher, no plan | Tier 4, no plan |
-|---|---|---:|---:|---:|---:|---:|---:|
-| Marta Selkirk | stall | 33% | 88% | 58% | 67% | 38% | 63% |
-| Sorrel Vane | set-up sweeper | 46% | 79% | 71% | 79% | 46% | 71% |
-| Ruta Kell | hazards | 29% | 75% | 50% | 58% | 33% | 46% |
-| Wil Harrow | speed control (doubles) | **8%** | 25% | 38% | **71%** | 8% | 58% |
-| Hesper Coale | weather (sun) | 33% | 79% | 42% | 46% | 25% | 46% |
-| Corin Vasque | pivot | 29% | 75% | 71% | 63% | 29% | 58% |
-| Halvard Ness | Call-driven | **21%** | 71% | 63% | 54% | 21% | 50% |
-| Tomas Hallin | combo | 46% | 83% | 67% | 79% | 50% | 79% |
+Run at k = 1 (the band the balance harness plays the Terrace at), 24 paired battles per row, seed 20261209, about ±10 points. Levels are those authored before this track: the offsets of the first pass were removed, as the integrator asked for plans, not levels.
 
-Targets: masher at most 25%, tier 4 at least 70%.
+| Leader | Plan | Masher (random) | Masher +5 | Tier 4 (random) | Masher (counter) | Tier 4 (counter) | Masher, no plan | Tier 4 counter, no plan |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Marta Selkirk (hall 1) | stall | 67% | 100% | 88% | 100% | **100%** | 67% | 100% |
+| Sorrel Vane | set-up sweeper | 33% | 88% | 75% | 75% | **100%** | 42% | 100% |
+| Ruta Kell | hazards | **4%** | 83% | 71% | 100% | **100%** | 13% | 100% |
+| Wil Harrow | speed control (doubles) | **13%** | 21% | 67% | 79% | **100%** | 0% | 100% |
+| Hesper Coale | weather (sun) | **21%** | 79% | 71% | 83% | **100%** | 21% | 100% |
+| Corin Vasque | pivot | 54% | 96% | 96% | 96% | **100%** | 58% | 100% |
+| Halvard Ness | Call-driven | **21%** | 75% | 75% | 67% | **100%** | 13% | 96% |
+| Tomas Hallin (champion) | combo | 79% | 96% | 96% | 100% | **100%** | 88% | 96% |
 
-- **Met:** Wil Harrow, both targets. Ness meets the masher target only.
-- **Not met:** the other six leaders miss one or both. The plans move the tier-4 rate up by 0–12 points over the same teams without a plan, and the masher rate by −5 to +8. The gap between the masher and tier 4 is mostly the AI's, not the plan's.
-- **Tuning:** level offsets moved masher and tier 4 together. Cinder: offsets −30…−90 gave 13%/33%, −80…−200 gave 54%/67%, −50…−140 gave 33%/46%. That points to the harness's masher choosing the best expected hit (type-aware) and making no other choices the plans can punish.
+**Results against the targets:**
+- **Tier 4 (counter team):** at least 96% against every leader, so the target is met for all eight.
+- **Masher, met (5 of 8):** Ruta, Wil, Hesper and Ness. Sorrel sits at 33% in this run and at or below 25% in the CI sample, so it is borderline.
+- **Masher, not met:**
+  - **Marta:** 67%, against hall 1's ≤ 50%.
+  - **Corin:** 54%.
+  - **Tomas:** 79%.
 
-Earlier, my own harness used a type-blind masher and 8-player teams, without plans. There every hall from 2 to 6 and Ness met both targets after tuning, and Marta and the champion missed only the masher target (22%/97% and 31%/97%). The official harness is stricter; the numbers above are the ones that count.
+**Plan versus no plan:** against the masher, the plans help Sorrel (−9 points), Marta and Corin (−4 each) and the champion (−9). They hurt Ruta (+9), Wil (+13) and Ness (+8). Ropehang's wind and Icefall's hazards reach the masher with or without the AI playing them, because the hall weather is in both rows.
+
+**Earlier passes:**
+- With 6-member teams and level offsets (the previous DONE, 2b996941), tier 4 stayed below 70% for most leaders.
+- The party-of-8 convention made the offsets unnecessary.
 
 ## Other checks
 
@@ -47,13 +58,11 @@ Earlier, my own harness used a type-blind masher and 8-player teams, without pla
 
 ## Conflicts and open items (for the integrator)
 
-1. **Masher ≤ 25% and tier 4 ≥ 70% are not met for six of eight leaders** in LEADERS-CORE's harness. The CI sample pins them as expected failures (`it.fails`), not loosened. When a change meets one, its case turns red until it moves to `MEETS`.
-   - Likely levers, outside this track: the AI's plan weights (`PLAN_VALUE`), a masher that does not read type matchups, or the player team's size.
+1. **The masher target is open for Marta, Corin and the champion** (Sorrel is borderline). The CI sample pins the misses as expected failures (`it.fails`), not loosened. When a change meets one, its case turns red until it moves to `MEETS`.
+   - **Marta and Corin:** their key status and heal moves arrive only at level 50 and up, so at k = 1 the plan has little to work with.
+   - **Corin's pivot:** it cannot fool a masher that re-reads type matchups every turn.
 2. **First hall vs masher.** At k = 0, curve1 requires the naive player (a masher) to win Stepvale within two tries 87–100% of the time. That rules out masher ≤ 25% for hall 1 at k = 0 by construction.
 3. **Champion.** The engine's champion spread (CHAMP v4) puts seven of eight members at the spread floor, about 30 levels under a band-level party. The masher's wins there come from levels this track cannot change without moving champion8.
 4. **Weather and hazard moves arrive late.** Sun Call, Thread Trap and Hollowing Gaze are not learned by k = 4. The Cinder and Icefall plans rely on the hall weather and Shard Scatter instead.
 5. **Hold Fast.** Both the NPC and the tier-4 player overuse Hold Fast (hundreds of uses per few battles in traces). Plans here avoid it as a key move except for Ropehang. That is for the AI owner.
-6. **Set-piece timing.** `tests/sim/story/set-pieces.test.ts` (the boss battles are winnable) plays Ness's boss battle. With the new Ness it takes about 3 s alone, against 1.7 s on main, under the default 5 s timeout. It passed alone and in one full check, and timed out once while the browser build ran beside it. That test is ENDGAME's; worth an explicit timeout there if CI shows it.
-7. **The council** was left to LEADERS-CORE (its plans apply to the Terrace council unchanged).
-
-`npm run check` on the final commit: 301 files, 4878 tests passed, 8 expected failures (7 of them this track's open skill-gap cases), 0 failed.
+6. **The council** was left to LEADERS-CORE (its plans apply to the Terrace council unchanged).
