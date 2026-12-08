@@ -36,6 +36,24 @@ export const TIDEWATER_AREAS = {
   ],
   underground: ['drowned-catacombs', 'customs-cellars', 'steamvent-tubes'],
   landmarks: ['tidal-lighthouse'],
+  /**
+   * The mending house and the store of every town (track WD-CORE, owner direction v0.62):
+   * interiors from `content/_lib/services.ts`, entered through a door on the town map.
+   */
+  services: [
+    'cradlewater-mending-house',
+    'cradlewater-store',
+    'stiltmoor-mending-house',
+    'stiltmoor-store',
+    'lantern-market-mending-house',
+    'lantern-market-store',
+    'saltreach-mending-house',
+    'saltreach-store',
+    'upriver-mill-mending-house',
+    'upriver-mill-store',
+    'delta-crown-mending-house',
+    'delta-crown-store',
+  ],
   halls: [
     'stiltmoor-hall',
     'lantern-market-hall',

@@ -25,6 +25,7 @@ import {
   campaignWorldInputs,
   regionName,
   registerCampaign,
+  wakeGreeting,
 } from '../campaign/play';
 import { runShop } from '../campaign/shop';
 import { createEndgamePort } from '../endgame/play';
@@ -72,6 +73,8 @@ export interface PlayTestApi {
     items: Record<string, number>;
     marks: number;
     areaId: string;
+    /** Where a beaten player wakes (the last mending house reached). */
+    respawn: string;
     busy: boolean;
     inBattle: boolean;
     battles: number;
@@ -244,6 +247,9 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
           await host.fade('out', 200);
           host.place(wake.areaId, wake.x, wake.y, wake.facing);
           await host.fade('in', 200);
+          // The mending house healer says where the player is (track WD-CORE, v0.62).
+          const greet = wakeGreeting(wake.areaId);
+          if (greet) await ui?.say(greet.speaker, [...greet.lines]);
           systems?.requestSave();
         } finally {
           waking = false;
@@ -482,6 +488,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         items: { ...g.items() } as Record<string, number>,
         marks: g.marks(),
         areaId: g.world.get().position.areaId,
+        respawn: g.world.get().respawn,
         busy: (systems?.busy() ?? false) || waking,
         inBattle,
         battles,

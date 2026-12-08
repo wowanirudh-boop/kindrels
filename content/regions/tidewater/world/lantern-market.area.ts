@@ -3,10 +3,10 @@
  * placeholder: the by-period rearrangement (draft §9) is a later scripted change. The electric hall stands
  * on the north-east barge. Reached only by water, from Rootwater Mangrove through the Fogreed Maze.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { TIDEWATER_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'lantern-market',
   regionId: 'tidewater',
   kind: 'town',
@@ -33,8 +33,8 @@ export const AREA = defineArea({
     'T~~~~~~~==~~~~~~~~~~~==~~~~~~~~~~~~==~~~~~~T',
     'T~~~~~~~==~~~~~~~~~~~==~~~~~~~~~~~~==~~~~~~T',
     'T~~~BBBB==BBBB~~~~~~~==~~~~~~~BBBBB==BBBBB~T',
-    'T~~~BBkkBkkBBB~~~~BBB==BBB~~~~BBkkBkkkBBBB~T',
-    'T~~~BBkkkkkBBB~~~~BHHHHHHB~~~~BBkkkkkkBBBB~T',
+    'T~~~BBBBBBBBBB~~~~BBB==BBB~~~~BBBBBBBBBBBB~T',
+    'T~~~BBBBBBBBBB~~~~BHHHHHHB~~~~BBBBBBBBBBBB~T',
     'T~~~BBBBBBBBBB~~~~BHHHHHHB~~~~BBBBBBBBBBBB~T',
     'T~~~BBBBBBBBBB~~~~BHHHHHHB~~~~BBBBBBBBBBBB~T',
     'T~~~BBBBBBBBBB~~~~BBBBBBBB~~~~BBBBBBBBBBBB~T',
@@ -85,9 +85,6 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'hall-sign', x: 38, y: 7, text: 'Lantern Market Hall: electric.' },
     { kind: 'sign', id: 'guild-sign', x: 20, y: 19, text: 'The market guild.' },
     // Track ENTRY-tidewater: services, townsfolk and travellers.
-    { kind: 'npc', id: 'lantern-shop-clerk', x: 8, y: 19, facing: 'up' },
-    { kind: 'npc', id: 'lantern-healer', x: 34, y: 19, facing: 'up' },
-    { kind: 'sign', id: 'healer-sign', x: 31, y: 18, text: 'Healer: rest for tired Kindrels. Free.' },
     { kind: 'npc', id: 'barge-cook', x: 10, y: 8, facing: 'down' },
     { kind: 'npc', id: 'lantern-seller', x: 17, y: 7, facing: 'down' },
     { kind: 'npc', id: 'guild-runner', x: 24, y: 8, facing: 'down' },
@@ -98,3 +95,6 @@ export const AREA = defineArea({
   ],
   spawn: { x: 2, y: 12, facing: 'right' },
 });
+
+/** The mending house and the store (track WD-CORE, `content/_lib/services.ts`). */
+export const AREA = withServices(TOWN, { care: { x: 32, y: 19 }, store: { x: 6, y: 19 } });

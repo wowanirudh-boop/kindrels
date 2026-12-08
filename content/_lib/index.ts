@@ -10,3 +10,19 @@ export {
   isFormArtModule,
   packsOf,
 } from './registry';
+export {
+  BUILDING_H,
+  BUILDING_W,
+  type BuildingSpot,
+  mendingHouseArea,
+  mendingHouseId,
+  SERVICE_DOOR,
+  SERVICE_ENTRANCE,
+  SERVICE_NAMES,
+  SERVICE_NPCS,
+  type ServiceKind,
+  type ServiceSpots,
+  storeArea,
+  storeId,
+  withServices,
+} from './services';

@@ -591,8 +591,8 @@ export class SliceGame {
       const lostMarks = Math.max(0, -(out.settlement?.delta ?? 0));
       lines.push(
         lostMarks > 0
-          ? `You dropped ${lostMarks} marks while getting away, and hurry back to the healer.`
-          : 'You hurry back to the healer.',
+          ? `You dropped ${lostMarks} marks while getting away, and hurry back to the mending house.`
+          : 'You hurry back to the mending house.',
       );
     }
     return out;
