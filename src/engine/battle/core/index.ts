@@ -39,3 +39,11 @@ export {
   type StaminaCounters,
   tierCost,
 } from './stamina';
+export {
+  SWITCH_RULES,
+  type SwitchBlock,
+  settleLeft,
+  switchBlock,
+  switchBlockFromView,
+  switchesLeft,
+} from './switching';

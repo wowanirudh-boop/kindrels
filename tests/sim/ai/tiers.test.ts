@@ -31,7 +31,7 @@ describe('tier 0, Wild', () => {
 });
 
 describe('tier 1, Basic', () => {
-  it('switches when every attack it has is blocked by immunity', () => {
+  it('never switches by choice, even when every attack it has is blocked by immunity (v0.64)', () => {
     const [att, def] = immunity();
     const other = TYPES.find(
       (t) => t !== att && effectiveness(DATA.typeChart, t, [def]) > 0 && attacks(t).length > 0,
@@ -46,7 +46,7 @@ describe('tier 1, Basic', () => {
     const bench = kindrelOf('n', [other], [attacks(other)[0]?.id as string]);
     const foe = kindrelOf('f', [def], [attacks(def)[0]?.id as string]);
     const { cmd } = spot(tierAgent(1, 'b', 1), [me, bench], [foe]);
-    expect(cmd.actions[0]).toMatchObject({ kind: 'switch', rosterIndex: 1 });
+    expect(cmd.actions[0]?.kind).not.toBe('switch');
   });
 
   it('attacks with its best expected damage otherwise, and calls Rally at low stamina', () => {

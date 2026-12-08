@@ -40,6 +40,7 @@ export async function viewBattle(o: EndgamePlayOptions, prepared: PreparedBattle
     motion: 'full',
     speed: o.speed ?? 1,
     hints: playPrefs().hints,
+    switchOffer: playPrefs().switchOffer,
     learned: learnedMatchups,
     confirmCommit: false,
     endChoices: 'continue',

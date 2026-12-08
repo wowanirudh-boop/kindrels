@@ -244,7 +244,13 @@ export function spot(
   agent: BattleAgent,
   a: BattleKindrel[],
   b: BattleKindrel[],
-  o: { calls?: CallId[]; items?: boolean; carryStamina?: boolean; format?: BattleFormat } = {},
+  o: {
+    calls?: CallId[];
+    items?: boolean;
+    carryStamina?: boolean;
+    format?: BattleFormat;
+    rules?: Partial<BattleSetup['rules']>;
+  } = {},
 ): {
   view: import('../../../src/contracts/battle').SideView;
   cmd: import('../../../src/contracts/battle').TurnCommand;
@@ -266,7 +272,7 @@ export function spot(
       { trainerId: 'b' as never, roster: b, controllers: ctl, callIds: [] },
     ],
     environment: { weather: 'clear' },
-    rules: { ...rulesFor(presetIdFor('trainer')), carryStamina: o.carryStamina ?? false },
+    rules: { ...rulesFor(presetIdFor('trainer')), carryStamina: o.carryStamina ?? false, ...o.rules },
   };
   let got: ReturnType<typeof spot> | null = null;
   const probe: BattleAgent = {

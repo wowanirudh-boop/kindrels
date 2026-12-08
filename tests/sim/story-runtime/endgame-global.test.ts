@@ -99,7 +99,9 @@ describe('the global championship in the game (I7)', () => {
       step =
         pr.kind === 'replace'
           ? driver.answerReplace(greedy.chooseReplacements(pr.view, pr.req, rng))
-          : driver.answerTurn(greedy.chooseTurn(pr.view, pr.req, rng));
+          : pr.kind === 'offer'
+            ? driver.answerOffer(null)
+            : driver.answerTurn(greedy.chooseTurn(pr.view, pr.req, rng));
       events += step.events.length;
     }
     expect(decisions).toBe(3);

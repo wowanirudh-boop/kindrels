@@ -33,6 +33,7 @@ import {
 import { WEATHER_TO_FIELD } from '../field/weather';
 import { expertiseAgainst } from './damage';
 import { type BattleState, foeOf, isAble, type KindrelState, maxHp, STAGE_STATS } from './state';
+import { SWITCH_RULES, settleLeft, switchesLeft } from './switching';
 
 /** An integer per cent, 0 only when the value is 0. */
 function pct(value: number, max: number): number {
@@ -193,6 +194,18 @@ export function buildSideView(
       ...(setup.itemsLeft ? { itemsLeft: { ...setup.itemsLeft } } : {}),
       ...(setup.itemUsesLeft !== undefined ? { itemUsesLeft: setup.itemUsesLeft } : {}),
       ...(setup.actionsPerTurn ? { actionsPerTurn: setup.actionsPerTurn[side] } : {}),
+      ...(state.switchLimits
+        ? {
+            switchLimit: {
+              left: switchesLeft(state, side),
+              max: SWITCH_RULES.MAX_VOLUNTARY,
+              settling: own.active.map((i) => {
+                const ks = i === null ? undefined : own.roster[i];
+                return ks ? settleLeft(state, ks) : 0;
+              }),
+            },
+          }
+        : {}),
       ...(setup.trainerClass ? { trainerClass: clonePlain(setup.trainerClass) } : {}),
       ...(setup.secondaryClass ? { secondaryClass: clonePlain(setup.secondaryClass) } : {}),
     },

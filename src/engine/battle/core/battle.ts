@@ -175,6 +175,7 @@ class CoreBattle {
       sides: [initSide(setup, 0, this.activePerSide), initSide(setup, 1, this.activePerSide)],
       end: null,
       field: initField(setup.environment),
+      ...(setup.rules.switchLimits ? { switchLimits: true } : {}),
     };
     const self = this;
     this.effects = new EffectRuntime(
@@ -722,6 +723,11 @@ class CoreBattle {
         if (!ok) throw new IllegalCommandError(`side ${s}: illegal replacement ${JSON.stringify(chosen)}`);
         picks[s] = chosen;
       }
+      // The switch offer (v0.64): the other side may switch for free before the newcomer lands.
+      for (const s of needing) {
+        const o = foeOf(s);
+        if (!needing.includes(o)) this.switchOffer(o, s, (picks[s] as number[])[0] as number);
+      }
       for (const s of needing)
         (requests[s] as SlotIndex[]).forEach((slot, i) => {
           const rosterIndex = (picks[s] as number[])[i] as number;
@@ -732,12 +738,56 @@ class CoreBattle {
     }
   }
 
+  /**
+   * Asks `side` whether it switches for free before the foe sends in `incomingIndex`
+   * (v0.64): singles battles against a trainer, with the offer on, an able Kindrel on the
+   * field and another on the bench, and an agent that answers offers. No turn passes; the
+   * switch is not voluntary (no cap, no lock) and sets off no reactions.
+   */
+  private switchOffer(side: SideId, foe: SideId, incomingIndex: number): void {
+    const { state, setup } = this;
+    const agent = this.agents[side];
+    if (!setup.rules.switchOffer || setup.format !== 'singles' || setup.kind === 'wild') return;
+    if (!agent.chooseSwitchOffer || state.end !== null) return;
+    const ks = activeAt(state, side, 0);
+    const own = state.sides[side];
+    if (!ks || !isAble(ks)) return;
+    if (!own.roster.some((b) => isAble(b) && !own.active.includes(b.rosterIndex))) return;
+    const incoming = state.sides[foe].roster[incomingIndex] as KindrelState;
+    const pick = agent.chooseSwitchOffer(
+      this.view(side),
+      {
+        side,
+        slot: 0,
+        incoming: {
+          uid: incoming.k.uid,
+          formId: incoming.k.formId,
+          level: incoming.k.level,
+          types: [...incoming.k.types],
+        },
+      },
+      this.aiRng[side],
+    );
+    if (pick === null) return;
+    const to = own.roster[pick];
+    if (!to || !isAble(to) || own.active.includes(pick))
+      throw new IllegalCommandError(`side ${side}: illegal switch offer pick ${JSON.stringify(pick)}`);
+    ks.guardChain = 0;
+    ks.stages = zeroStages();
+    this.emit({ kind: 'switchOut', who: this.who(ks) });
+    this.effects.onLeave(ks);
+    this.sendIn(side, 0, pick, 'offer');
+  }
+
   // ---- helpers ------------------------------------------------------------------------
 
   private sendIn(side: SideId, slot: SlotIndex, rosterIndex: number, reason: SwitchReason): void {
     const ks = this.state.sides[side].roster[rosterIndex] as KindrelState;
     this.state.sides[side].active[slot] = rosterIndex;
     ks.revealed = true;
+    // The settle lock starts on every send-in but one from the switch offer (v0.64).
+    if (reason === 'offer') delete ks.enteredTurn;
+    else ks.enteredTurn = this.state.turn;
     if (reason === 'switch') {
       ks.switchedInTurn = this.state.turn;
       this.markActive(ks);

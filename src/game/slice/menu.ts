@@ -510,6 +510,16 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
       onChange: (v) => setPlayPrefs({ textSpeed: v }),
     });
     speed.dataset.setting = 'textSpeed';
+    const offer = segmented<'on' | 'off'>({
+      label: 'Switch offer',
+      value: p.switchOffer ? 'on' : 'off',
+      options: [
+        { value: 'on', label: 'On' },
+        { value: 'off', label: 'Off' },
+      ],
+      onChange: (v) => setPlayPrefs({ switchOffer: v === 'on' }),
+    });
+    offer.dataset.setting = 'switchOffer';
     show(
       'Options',
       h(
@@ -522,6 +532,12 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
           '“Once seen” shows ▲ Strong or ▼ Weak after you have seen that matchup.',
         ),
         speed,
+        offer,
+        h(
+          'p',
+          { class: 'kr-slice-note' },
+          'When a trainer is about to send in its next Kindrel, offer a free switch.',
+        ),
         soundPanel(),
       ),
       mainView,

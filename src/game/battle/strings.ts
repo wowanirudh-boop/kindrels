@@ -71,6 +71,15 @@ export const BATTLE_EN = {
   'why.noRun': 'Cannot run from this battle',
   'why.noOrbs': 'Needs an orb',
   'why.noBench': 'No one to switch in',
+  'why.settling': {
+    one: '{name} is settling in: {count} more turn',
+    other: '{name} is settling in: {count} more turns',
+  },
+  'why.switchCap': 'No switches left this battle ({max} of {max})',
+  'offer.prompt': '{trainer} is about to send in {name} (Lv {level}, {types}). Switch Kindrels?',
+  'offer.switch': 'Switch',
+  'offer.keep': 'Keep going',
+  'offer.pick': 'Choose a Kindrel to switch in.',
   'why.noUse': 'Has no use now',
   'why.reaction': 'Plays itself when a foe winds up',
 

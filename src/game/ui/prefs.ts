@@ -15,10 +15,12 @@ export type TextSpeedPref = 0 | 1 | 2 | 3;
 export interface PlayPrefs {
   hints: HintPref;
   textSpeed: TextSpeedPref;
+  /** The switch offer in trainer battles (owner direction v0.64; on by default). */
+  switchOffer: boolean;
 }
 
 /** Hints default to always (UX1, GDD v0.61: the UI is measured against the MVP, which shows them). */
-export const DEFAULT_PREFS: PlayPrefs = { hints: 'always', textSpeed: 1 };
+export const DEFAULT_PREFS: PlayPrefs = { hints: 'always', textSpeed: 1, switchOffer: true };
 
 const KEY = 'kindrels.prefs.v1';
 
@@ -43,6 +45,7 @@ export function playPrefs(): PlayPrefs {
       s.textSpeed === 0 || s.textSpeed === 1 || s.textSpeed === 2 || s.textSpeed === 3
         ? s.textSpeed
         : DEFAULT_PREFS.textSpeed,
+    switchOffer: typeof s.switchOffer === 'boolean' ? s.switchOffer : DEFAULT_PREFS.switchOffer,
   };
   return cache;
 }
