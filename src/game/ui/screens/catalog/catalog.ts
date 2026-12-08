@@ -14,7 +14,7 @@
 import { BRIEF_LOADERS } from '../../../../../content';
 import type { EvoCondition, FormDef, FormStage } from '../../../../contracts/form';
 import { STAT_KEYS } from '../../../../contracts/form';
-import { type FormId, type RegionId, TYPE_IDS, type TypeId } from '../../../../contracts/ids';
+import { type FamilyId, type FormId, type RegionId, TYPE_IDS, type TypeId } from '../../../../contracts/ids';
 import { button, h, type Kit, openDialog, screen } from '../../kit';
 import { t } from '../../strings';
 import { typeChip } from '../../types';
@@ -30,8 +30,11 @@ import {
   filterForms,
   formsInOrder,
   habitatsOf,
+  knownFamilies,
   NO_FILTER,
+  nationalForms,
   overallTally,
+  regionForms,
   regionTally,
   STATUS_FILTERS,
   type StatusFilter,
@@ -200,6 +203,15 @@ interface PickOption<V> {
   key: string;
 }
 
+/** The Family filter's label: the family's first known form (never an unseen form's name). */
+function familyName(src: CatalogSource, id: FamilyId): string {
+  const forms = (src.db.families.get(id)?.forms ?? [])
+    .map((x) => src.db.forms.get(x))
+    .filter((x): x is FormDef => !!x && (src.seen.has(x.id) || src.caught.has(x.id)))
+    .sort((a, b) => a.index - b.index);
+  return forms[0]?.name ?? tr('cat.unknown');
+}
+
 /** A filter choice: a dialog of option buttons. */
 function pick<V>(
   kit: Kit,
@@ -340,6 +352,7 @@ function listView(ctx: ScreenCtx, src: CatalogSource, list: FormDef[]): ScreenVi
       )
     : null;
   const typeLabel = f.type === 'all' ? tr('cat.all') : t(`type.${f.type}`);
+  const familyLabel = f.family === 'all' ? tr('cat.all') : familyName(src, f.family);
   const stageLabel = f.stage === 'all' ? tr('cat.all') : tr('cat.stageN', { n: f.stage });
   const statusLabel = tr(`cat.status.${f.status}`);
   const filters = h(
@@ -371,6 +384,23 @@ function listView(ctx: ScreenCtx, src: CatalogSource, list: FormDef[]): ScreenVi
       void pick(ctx.kit, tr('cat.filter.regionTitle'), opts, f.region).then((v) => {
         if (v !== null) setFilter({ region: v });
       });
+    }),
+    filterButton('family', tr('cat.filter.family', { value: familyLabel }), () => {
+      // Only families the player has met, within the current scope (track CATALOG).
+      const within = f.region === 'all' ? nationalForms(src) : regionForms(src, f.region);
+      const opts: PickOption<FamilyId | 'all'>[] = [
+        { value: 'all', key: 'all', label: tr('cat.allFamilies') },
+        ...knownFamilies(src, within).map((k) => ({
+          value: k.familyId,
+          key: k.familyId,
+          label: tr('cat.familyOption', { name: k.name, known: k.known }),
+        })),
+      ];
+      void pick(ctx.kit, tr('cat.filter.familyTitle'), opts, f.family, tr('cat.filter.familyNote')).then(
+        (v) => {
+          if (v !== null) setFilter({ family: v });
+        },
+      );
     }),
     filterButton('type', tr('cat.filter.type', { value: typeLabel }), () => {
       const opts: PickOption<TypeId | 'all'>[] = [
@@ -489,6 +519,7 @@ function listView(ctx: ScreenCtx, src: CatalogSource, list: FormDef[]): ScreenVi
   el.classList.add('kr-cat');
   el.dataset.view = 'list';
   el.dataset.scope = f.region === 'all' ? 'national' : f.region;
+  el.dataset.family = f.family;
   const win = ctx.kit.root.ownerDocument.defaultView;
   let raf = 0;
   if (vl && win)
@@ -692,7 +723,23 @@ function detailView(
       ),
     );
   }
-  sections.push(h('div', { class: 'kr-row kr-cat-detail__nav' }, prev, next));
+  // Track CATALOG: a known form opens its family in the list (the Family filter).
+  const family = known
+    ? button({
+        label: tr('cat.detail.showFamily'),
+        variant: 'secondary',
+        onPress: () => {
+          s.filter = { ...s.filter, family: form.familyId };
+          s.detail = null;
+          s.selected = 0;
+          s.scrollTop = 0;
+          s.focusList = true;
+          ctx.redraw();
+        },
+      })
+    : null;
+  if (family) family.dataset.key = 'show-family';
+  sections.push(h('div', { class: 'kr-row kr-cat-detail__nav' }, prev, next, family));
 
   const el = screen({
     title: known ? form.name : tr('cat.no', { n: numberOf(form) }),

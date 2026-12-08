@@ -150,6 +150,10 @@ const RESOLVED = resolveCatalogs(
 
 /** The eight regional catalogs, in real form ids. */
 export const REGION_CATALOGS: readonly RegionCatalog[] = RESOLVED.catalogs;
+/** One region's catalog (empty lists for a region the plan does not cover). */
+export function regionCatalog(regionId: RegionId): RegionCatalog {
+  return REGION_CATALOGS.find((c) => c.regionId === regionId) ?? { regionId, exclusive: [], shared: [] };
+}
 /** Families outside the catalog (bound to no plan slot); their forms are not counted in the 800. */
 export const CATALOG_EXTRA_FAMILIES: readonly FamilyId[] = RESOLVED.extraFamilies;
 /** Plan slots that could not be resolved; a content test requires none. */

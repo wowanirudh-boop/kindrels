@@ -84,3 +84,58 @@ test('catalog: on campus, outside every region, opens on the national view', asy
   await expect(page.locator('.kr-cat-totals')).toHaveAttribute('data-caught', /^[1-9]/);
   expect(errors).toEqual([]);
 });
+
+// The Family filter (ui-ux §3.5): it offers only families the player has met, shows a chosen
+// family whole, and a known form's detail page opens its family. On the 800-form fixture.
+test('catalog: the Family filter lists met families and shows one family', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  await page.goto('/?test=1&scene=shell&screen=catalog');
+  await page.locator('.kr-cat-list').waitFor();
+  await frames(page, 3);
+  const all = Number(await count(page).getAttribute('data-count'));
+
+  await page.locator('[data-key="filter-family"]').click();
+  const opts = page.locator('.kr-dialog .kr-cat-pick__opts [data-key^="opt-"]');
+  await expect(opts.first()).toHaveAttribute('data-key', 'opt-all');
+  expect(await opts.count()).toBeGreaterThan(1);
+  const choice = opts.nth(1);
+  const name = ((await choice.textContent()) ?? '').split(' family')[0]?.trim() ?? '';
+  expect(name.length).toBeGreaterThan(0);
+  await choice.click();
+  await expect(cat(page)).not.toHaveAttribute('data-family', 'all');
+  await expect(page.locator('[data-key="filter-family"]')).toContainText(name);
+  const n = Number(await count(page).getAttribute('data-count'));
+  expect(n).toBeGreaterThanOrEqual(1);
+  expect(n).toBeLessThanOrEqual(3);
+  await expect(page.locator('.kr-cat-row__body', { hasText: name }).first()).toBeVisible();
+
+  // Back to every family.
+  await page.locator('[data-key="filter-family"]').click();
+  await page.locator('.kr-dialog [data-key="opt-all"]').click();
+  await expect(cat(page)).toHaveAttribute('data-family', 'all');
+  await expect(count(page)).toHaveAttribute('data-count', String(all));
+
+  // A caught form's detail page opens its family.
+  await page.locator('.kr-cat-row__body[data-status="caught"]').first().click();
+  await expect(page.locator('.kr-cat-detail')).toBeVisible();
+  await page.locator('[data-key="show-family"]').click();
+  await expect(page.locator('.kr-cat-list')).toBeVisible();
+  await expect(cat(page)).not.toHaveAttribute('data-family', 'all');
+  const m = Number(await count(page).getAttribute('data-count'));
+  expect(m).toBeGreaterThanOrEqual(1);
+  expect(m).toBeLessThanOrEqual(3);
+  expect(errors).toEqual([]);
+});
+
+test('catalog: in the game, the Family filter offers the partner and shows its line', async ({ page }) => {
+  const errors = await start(page, '&start=campus,16,16&partner=puffwick');
+  await openCatalog(page);
+  await page.locator('[data-key="filter-family"]').click();
+  await expect(page.locator('.kr-dialog [data-key="opt-puffwick"]')).toContainText('Puffwick');
+  await page.locator('.kr-dialog [data-key="opt-puffwick"]').click();
+  await expect(cat(page)).toHaveAttribute('data-family', 'puffwick');
+  await expect(page.locator('.kr-cat-row__body', { hasText: 'Puffwick' }).first()).toBeVisible();
+  expect(errors).toEqual([]);
+});

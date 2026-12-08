@@ -38,13 +38,23 @@ Branch `claude/gap-catalog`, based on `claude/integ-w28`, with `origin/main` mer
 - Browser test: `tests/e2e/screens/catalog-regional.spec.ts`, two tests on desktop, phone-portrait and phone-landscape. With the existing catalog-map, slice-menu and menu-w1 specs: 61 passed, 2 skipped (the existing "battle speed (measured)" skip).
 - `npm run check` passes: typecheck, lint, layers, purity, namescan, and 261 test files (4,151 tests).
 
+## v2 (after the integrator's provisional rulings: 1 = option (a), 2 = keep, 3 = show)
+
+- **Tidewater and First Wilds catalogs:** `TIDEWATER_STAND_IN_CATALOG` and `FIRST_WILDS_WILD_CATALOG` now are the registered regional catalogs (`regionCatalog(region)`, the same data as `CONTENT.catalogs`; content cannot import `content/index`). Their roster families now come from the full 200-form catalog. Region and world sims still pass. GAP-EVO was told to make the same change, so the second branch to land resolves a trivial conflict.
+- **Family filter** (ui-ux §3.5):
+  - `filter-family` offers only families with a seen or caught form in the current scope, each named after its first known form;
+  - a chosen family shows whole, across regions, and the other filters still apply;
+  - "Show its family" on a known form's detail page sets the filter.
+  - Tests: `tests/sim/catalog/screen.test.ts` (filter and offer rules) and two new tests in `tests/e2e/screens/catalog-regional.spec.ts` (fixture and in-game). With the other catalog and menu specs, all 67 pass on desktop, phone-portrait and phone-landscape (2 existing skips).
+  - Screenshots at phone sizes: the filters fit two rows in landscape and three in portrait.
+
 ## Deferred
 
-- The region packs' own `*_CATALOG` exports are left as they are, because the region tracks own those files. Tidewater's and First Wilds' versions list spawns only and feed `catalogRosterFamilies`. Switching them to `CONTENT.catalogs` is a one-line change per region, for the region tracks or the integrator.
 - Regional catalog numbers (1–200 within a region): not in the design document or ui-ux. Rows keep the national field number.
-- The ui-ux "Family" filter of the Catalog is outside this track.
 
 ## Integrator ruling needed
+
+Provisional rulings received for all three (option (a); keep the per-form spread; show seen outside forms). Kept here until they are final.
 
 1. **Seven pilot forms are obtainable but outside the 800.** The old campus trio and its evolutions are Brimbub → Brimboil, Dripseed → Stiltsprout → Mangrovern, and Puffwick → Beaconbill. They reach players through:
    - `STARTER_FORMS`: old saves' campus partner, `&partner=` test starts and the title art;

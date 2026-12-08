@@ -11,6 +11,7 @@ import { REGION_IDS } from '../../../src/contracts/ids';
 import { withBits } from '../../../src/engine/progression/history';
 import {
   filterForms,
+  knownFamilies,
   NO_FILTER,
   nationalForms,
   overallTally,
@@ -50,5 +51,28 @@ describe('catalog screen data over the regional catalogs', () => {
     expect(filterForms(seen, NO_FILTER).some((f) => f.id === extra)).toBe(true);
     for (const r of REGION_IDS)
       expect(filterForms(seen, { ...NO_FILTER, region: r }).some((f) => f.id === extra)).toBe(false);
+  });
+
+  it('offers only families the player has met, named by a known form', () => {
+    expect(knownFamilies(src, nationalForms(src))).toEqual([]);
+    // A family split across regions: a form some catalog lists without its whole family.
+    const split = [...CONTENT.families.values()].find((fam) => {
+      const cat = CONTENT.catalogs.get('fjord');
+      const ids = new Set([...(cat?.exclusive ?? []), ...(cat?.shared ?? [])]);
+      return fam.forms.length > 1 && fam.forms.some((x) => ids.has(x)) && fam.forms.some((x) => !ids.has(x));
+    });
+    if (!split) throw new Error('no split family');
+    const forms = split.forms.map((x) => CONTENT.forms.get(x)).filter((x) => x !== undefined);
+    const last = forms.reduce((a, b) => (b.index > a.index ? b : a));
+    const seen = catalogSource(CONTENT, [], { seen: withBits('', [last.index]), caught: '' });
+    const offered = knownFamilies(seen, nationalForms(seen));
+    expect(offered).toEqual([{ familyId: split.id, name: last.name, known: 1, total: forms.length }]);
+    // A family shows whole, even with a region chosen that lists only part of it.
+    const listed = filterForms(seen, { ...NO_FILTER, region: 'fjord', family: split.id });
+    expect(listed.map((f) => f.id).sort()).toEqual([...split.forms].sort());
+    // The other filters still apply.
+    expect(filterForms(seen, { ...NO_FILTER, family: split.id, status: 'known' }).map((f) => f.id)).toEqual([
+      last.id,
+    ]);
   });
 });
