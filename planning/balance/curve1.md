@@ -96,9 +96,15 @@ T25's curve put the simulated player at each hall's own level, with a full team 
 
 ## The harness rerun
 
-The difficulty curves, early routes and naive check are rerun in [`curve1-results.md`](curve1-results.md) (full scale, 2,151 s, 0 errors). The first-leg ease only touches k = 0 trainers up to story position 200, so only the k = 0 first-hall rows move:
+The difficulty curves, early routes and naive check are rerun in [`curve1-results.md`](curve1-results.md): full scale, 0 errors, with curves and naive after the team caps. The first-leg ease only touches k = 0 trainers up to story position 200, so only the k = 0 first-hall rows move.
 
-- **Tidewater hall 1, from P6 to now:** foe AI tier 2 → 1, levels 10/10 → 8/8. The sim player's win rate stays at 92–100% (it already arrived at the hall's level).
+- **Tidewater hall 1, from P6 to now:**
+  - foe AI tier: 2 → 1;
+  - levels: 10/10 → 8/8;
+  - the master fields 3.
+  
+  The sim player (fielding eight, at the hall's level) wins it 92–100% on Normal and Casual. On Master, which is not eased, it wins 33%.
+- **The harness player is not cut.** It is built with the NPC team builder, so it is passed `firstLegCut: false`. One rerun without that cut the player to 3 as well and showed hall 1 at 50–58%.
 - **The TC9 summary is identical to P6's** ([`p6-results.md`](p6-results.md)):
   - Normal, strategist: halls 3 of 8, championship 0 of 24.
   - Normal, expert: halls 6 of 8, championship 7 of 24.
