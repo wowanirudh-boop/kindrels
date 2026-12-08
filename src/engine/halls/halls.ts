@@ -12,6 +12,7 @@
  * - **Faction doctrines** bias the evolution stage (`stageBias`) and the AI profile; faction
  *   identities and lore are the story's.
  */
+import { HALL_GRADE_BONUS_PCT } from '../../../content/economy/prizes';
 import { CREST_MANUAL_EVERY, CREST_MANUALS } from '../../../content/items/manual-rewards';
 import type { BattleEnvironment, BattleRequest } from '../../contracts/battle';
 import type { CallId, HallId, KindrelUid, RegionId } from '../../contracts/ids';
@@ -20,6 +21,7 @@ import type { HallDef, ScalingCtx, TrainerDef } from '../../contracts/trainer';
 import type { RegionDef } from '../../contracts/world';
 import { presetIdFor } from '../battle/features/presets';
 import { isHallEligible } from '../progression/capture/eligibility';
+import { levelStep } from '../progression/xp/xp';
 
 export { isHallEligible };
 
@@ -213,4 +215,48 @@ export function manualsDueForCrests(
 ): string[] {
   if (!Number.isFinite(crests) || crests <= 0 || every <= 0) return [];
   return manuals.slice(0, Math.floor(crests / every));
+}
+
+// ---- The hall grade (owner decision v0.70, "1+2") ----
+
+/**
+ * How a hall was won, by the hall team's highest level against the master's ace (design document
+ * §21 v0.70): 3 within two grade steps above the ace (or below it), 2 within four steps, 1 beyond.
+ * A grade step is the XP level step of the ace, max(3, round(ace / 20)), about 5% of the ace, so
+ * the margin grows with the band. Over-levelled entry is allowed; it only earns a lesser grade.
+ */
+export type HallGrade = 1 | 2 | 3;
+
+/**
+ * The grade step at a master's ace: the XP stall's level step (`levelStep`, max(3, round(ace / 20))),
+ * so the grade measures over-levelling on the same scale as the XP it stalls.
+ */
+export function hallGradeStep(masterAce: number): number {
+  return levelStep(masterAce);
+}
+
+/** Grade 3 reaches this many level steps above the master's ace... */
+export const HALL_GRADE_TOP_STEPS = 2;
+/** ...and grade 2 this many. */
+export const HALL_GRADE_SOLID_STEPS = 4;
+
+/** The grade for a win with a hall team topped at `teamTop` against a master whose ace is `masterAce`. */
+export function hallGrade(teamTop: number, masterAce: number): HallGrade {
+  const step = hallGradeStep(masterAce);
+  const over = teamTop - masterAce;
+  if (over <= HALL_GRADE_TOP_STEPS * step) return 3;
+  if (over <= HALL_GRADE_SOLID_STEPS * step) return 2;
+  return 1;
+}
+
+/** The grade's name on the crest record and the hall result. */
+export const HALL_GRADE_NAMES: Readonly<Record<HallGrade, string>> = Object.freeze({
+  3: 'Masterful',
+  2: 'Solid',
+  1: 'Overpowered',
+});
+
+/** Marks paid on top of the prize for a win of `grade`: only grade 3 earns a bonus (`HALL_GRADE_BONUS_PCT`). */
+export function hallGradeBonus(grade: HallGrade, masterPrize: number): number {
+  return grade === 3 ? Math.floor((masterPrize * HALL_GRADE_BONUS_PCT) / 100) : 0;
 }

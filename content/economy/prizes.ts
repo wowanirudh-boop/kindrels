@@ -37,3 +37,9 @@ export const REGION_PRIZE_SCALE_PCT: readonly number[] = Object.freeze([
 
 /** Prizes are rounded down to this many marks. */
 export const PRIZE_ROUNDING = 10;
+
+/**
+ * The bonus for a Masterful hall win (owner decision v0.70; `hallGradeBonus` in src/engine/halls),
+ * per cent of the hall master's prize. Solid and Overpowered wins pay none.
+ */
+export const HALL_GRADE_BONUS_PCT = 10;
