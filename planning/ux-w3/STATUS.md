@@ -1,6 +1,6 @@
 # UX-W3: fast travel and map fixes — status
 
-**Done.** Branch `claude/ux-w3` (base `main` at b4b5da7, with `claude/fix3a` merged in after it pushed DONE).
+**Done.** Branch `claude/ux-w3` (base `main` at b4b5da7, with `claude/fix3a` and then `claude/integ-w26` (2cf03ed: FIX3a + FIX3b) merged in; checks rerun after the second merge: 249 test files, the same Playwright specs 42 passed).
 
 ## What the player gets
 - **Fast travel within the current region.** In the Map, a town of the player's region whose mending house they have entered shows a "⇢ Travel" pill. Selecting it opens the area sheet with "Travel here? You will arrive outside the <town> mending house." and Yes / No. Yes closes the Map and the menu, the screen fades, and the player stands on the step outside that mending house, facing away from the door.
