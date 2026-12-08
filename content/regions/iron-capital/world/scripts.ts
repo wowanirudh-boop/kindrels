@@ -8,7 +8,8 @@
 import type { RegionId } from '../../../../src/contracts/ids';
 import type { EventCmd } from '../../../../src/contracts/story';
 import { storeId } from '../../../_lib/services';
-import { type TownTrigger, townsfolkFor } from '../../../_lib/townsfolk';
+import { sideQuest } from '../../../_lib/sideQuest';
+import { hallWon, react, type TownTrigger, townsfolkFor } from '../../../_lib/townsfolk';
 import { STORE_REGULAR } from './services';
 
 export interface HookTrigger {
@@ -60,6 +61,15 @@ export const IRON_CAPITAL_HOOKS: readonly HookTrigger[] = [
 const METRO_RESTORED = 'iron-capital-metro-restored';
 const STORY_DONE = 'iron-capital-story-done';
 
+// NPC-REGION: the region's crests, for the reacting townsfolk (first: Foundry Ward, metal).
+const METAL_CREST = hallWon('iron-capital-metal');
+const ELECTRIC_CREST = hallWon('iron-capital-electric');
+const POISON_CREST = hallWon('iron-capital-poison');
+const FIGHTING_CREST = hallWon('iron-capital-fighting');
+const DARK_CREST = hallWon('iron-capital-dark');
+const DOUBLES_CREST = hallWon('iron-capital-doubles');
+const FIRE_CREST = hallWon('iron-capital-fire');
+
 const T = townsfolkFor('iron-capital');
 
 /**
@@ -73,17 +83,20 @@ export const CINDER_GATE_TOWNSFOLK: readonly TownTrigger[] = [
     farewell: ['All rested. Come back any time. It’s always free.'],
     folk: [
       {
-        speaker: 'Traveller',
+        speaker: 'Traveller Ottla',
         lines: [
           ['Rest here costs nothing. Salves cost marks.'],
           ['When the walk back is short, walk back.', 'Keep your salves for the long roads.'],
         ],
       },
       {
-        speaker: 'Neighbour',
+        speaker: 'Neighbour Jarmil',
         lines: [
           ['Lose a battle and you wake up in the last mending house you stepped into.'],
-          ['So pop into the red roof in each new town.', 'Then you never wake up far from where you were.'],
+          [
+            'So rest at the mending house in each new town.',
+            'Then you never wake up far from where you were.',
+          ],
         ],
       },
     ],
@@ -96,7 +109,7 @@ export const CINDER_GATE_TOWNSFOLK: readonly TownTrigger[] = [
     },
     folk: [
       {
-        speaker: 'Shopper',
+        speaker: 'Shopper Sefa',
         lines: [
           ['Ember Orbs work better on Kindrels from hot places.'],
           ['The ash flats on Smelter Road are hot. I always bring a few.'],
@@ -104,59 +117,134 @@ export const CINDER_GATE_TOWNSFOLK: readonly TownTrigger[] = [
       },
     ],
   }),
-  T.folk(storeId('cinder-gate'), STORE_REGULAR, 'Regular', [
+  T.folk(storeId('cinder-gate'), STORE_REGULAR, 'Regular Brann', [
     ['Foundry Ward’s hall uses metal types.', 'A Fire Charm makes the holder’s fire moves hit harder.'],
   ]),
-  T.folk('cinder-gate', 'gate-greeter', 'Greeter Wren', {
-    flag: STORY_DONE,
-    before: [
-      ['The mending house is the red roof just north of here.', 'The store has the blue roof.'],
-      ['Foundry Ward is east. Its hall uses metal types.', 'Fire, fighting and terra moves hit them hard.'],
-    ],
-    after: [
-      ['The lottery is over! I get to greet people with good news now.'],
-      ['The mending house is the red roof, just north. Foundry Ward is east.'],
-    ],
-  }),
+  T.folk(
+    'cinder-gate',
+    'gate-greeter',
+    'Greeter Wren',
+    react(
+      {
+        lines: [
+          ['The mending house is the red roof just north of here.', 'The store has the blue roof.'],
+          [
+            'Foundry Ward is east. Its hall uses metal types.',
+            'Fire, fighting and terra moves hit them hard.',
+          ],
+        ],
+      },
+      {
+        flag: STORY_DONE,
+        lines: [
+          ['The lottery is over! I get to greet people with good news now.'],
+          ['The mending house is the red roof, just north. Foundry Ward is east.'],
+        ],
+      },
+    ),
+  ),
   T.folk('cinder-gate', 'cinder-porter', 'Porter', [
     ['I carry bags off the lift. Yours look light. Good.'],
-    ['Team tired? The red-roofed mending house up the street rests them for free.'],
+    ['Team tired? The mending house up the street rests them for free.'],
   ]),
-  T.folk('cinder-gate', 'cinder-notice-reader', 'Neighbour', {
-    flag: STORY_DONE,
-    before: [
-      ['That notice says draw night is coming. The Ministry picks names.'],
-      ['The Kindrels it picks go to the depots on Depot Row.', 'Nobody says for how long.'],
-    ],
-    after: [
-      ['The notice is down. The Speaker ended the lottery on the tower horn.'],
-      ['I heard it from my kitchen. I cried into the soup.'],
-    ],
-  }),
-  T.folk('cinder-gate', 'cinder-scout', 'Young trainer', [
-    ['Want to catch Kindrels? Not here. The village has no wild grass.'],
-    ['Go east to Foundry Ward, then north up Smelter Road.', 'The ash flats there are full of them.'],
-  ]),
-  T.folk('cinder-gate', 'cinder-hall-fan', 'Hall fan', [
-    ['The first hall is in Foundry Ward, just east. Marta Kessel runs it.'],
-    ['Her team is all metal types.', 'Fire, fighting and terra moves crack them.'],
-  ]),
+  T.folk(
+    'cinder-gate',
+    'cinder-notice-reader',
+    'Neighbour Mila',
+    react(
+      {
+        lines: [
+          ['That notice says draw night is coming. The Ministry picks names.'],
+          ['The Kindrels it picks go to the depots on Depot Row.', 'Nobody says for how long.'],
+        ],
+      },
+      {
+        flag: STORY_DONE,
+        lines: [
+          ['The notice is down. The Speaker ended the lottery on the tower horn.'],
+          ['I heard it from my kitchen. I cried into the soup.'],
+        ],
+      },
+    ),
+  ),
+  T.folk(
+    'cinder-gate',
+    'cinder-scout',
+    'Young trainer',
+    react(
+      {
+        lines: [
+          ['Want to catch Kindrels? Not here. The village has no wild grass.'],
+          ['Go east to Foundry Ward, then north up Smelter Road.', 'The ash flats there are full of them.'],
+        ],
+      },
+      {
+        flag: METAL_CREST,
+        lines: [
+          ['You have a crest now. Catching more Kindrels pays off.', 'Different types for different halls.'],
+        ],
+      },
+    ),
+  ),
+  T.folk(
+    'cinder-gate',
+    'cinder-hall-fan',
+    'Hall fan',
+    react(
+      {
+        lines: [
+          ['The first hall is in Foundry Ward, just east. Marta Kessel runs it.'],
+          ['Her team is all metal types.', 'Fire, fighting and terra moves crack them.'],
+        ],
+      },
+      {
+        flag: METAL_CREST,
+        emote: '!',
+        lines: [
+          ['Marta Kessel’s crest! On your first try?'],
+          ['Canal Ward is next, south of Foundry Ward.', 'Electric types. Terra moves shut them down.'],
+        ],
+      },
+    ),
+  ),
   T.folk('cinder-gate', 'cinder-baker', 'Baker', [
     ['I bake bread on the steam vents. No oven needed in this city.'],
     ['The forges never go out, so my bread is always warm.'],
   ]),
-  T.folk('cinder-gate', 'cinder-trainspotter', 'Trainspotter', {
-    flag: METRO_RESTORED,
-    before: [
-      ['The trains here are never late. I’ve checked. For years.'],
-      ['The metro under the city is shut, though. Power trouble.'],
-    ],
-    after: [['The metro runs again!', 'Four stops: Foundry Ward, Old Quarter, Canal Ward and Portwatch.']],
-  }),
-  T.folk('cinder-gate', 'cinder-gran', 'Grandmother', [
-    ['When I was young, the only lottery here was for coal carts.'],
-    ['Look after your Kindrels. And say hello to the healer. She keeps the kettle on.'],
-  ]),
+  T.folk(
+    'cinder-gate',
+    'cinder-trainspotter',
+    'Trainspotter',
+    react(
+      {
+        lines: [
+          ['The trains here are never late. I’ve checked. For years.'],
+          ['The metro under the city is shut, though. Power trouble.'],
+        ],
+      },
+      {
+        flag: METRO_RESTORED,
+        lines: [
+          ['The metro runs again!', 'Four stops: Foundry Ward, Old Quarter, Canal Ward and Portwatch.'],
+        ],
+      },
+    ),
+  ),
+  T.folk(
+    'cinder-gate',
+    'cinder-gran',
+    'Grandmother',
+    react(
+      {
+        lines: [
+          ['When I was young, the only lottery here was for coal carts.'],
+          ['Look after your Kindrels. And say hello to the healer. She keeps the kettle on.'],
+        ],
+      },
+      { flag: METAL_CREST, lines: [['A crest already! Your Kindrels look proud.', 'So should you.']] },
+      { flag: STORY_DONE, emote: '♪', lines: [['No more lottery. I’m baking a cake for the whole street.']] },
+    ),
+  ),
 ];
 
 /**
@@ -165,19 +253,61 @@ export const CINDER_GATE_TOWNSFOLK: readonly TownTrigger[] = [
  */
 export const IRON_CAPITAL_MORE_FOLK: readonly TownTrigger[] = [
   // Foundry Ward: the first hall (metal).
-  T.folk('foundry-ward', 'foundry-courier', 'Courier', [
-    ['Lost? Foundry Hall is the big block to the north-east.'],
-    ['Smelter Road is north, the Old Quarter east, the Canal Ward south.'],
-  ]),
-  T.folk('foundry-ward', 'foundry-smith', 'Smith', [
-    ['Marta Kessel’s hall is right behind me. Her Kindrels are hard as anvils.'],
-    ['Soften them up with fire. Fighting and terra moves work too.'],
-  ]),
+  T.folk(
+    'foundry-ward',
+    'foundry-courier',
+    'Courier',
+    react(
+      {
+        lines: [
+          ['Lost? Foundry Hall is the big block to the north-east.'],
+          ['Smelter Road is north, the Old Quarter east, the Canal Ward south.'],
+        ],
+      },
+      {
+        flag: METAL_CREST,
+        lines: [
+          ['A crest already? Canal Ward is south down the avenue.', 'Ilian Voss is next. Electric types.'],
+        ],
+      },
+    ),
+  ),
+  T.folk(
+    'foundry-ward',
+    'foundry-smith',
+    'Smith',
+    react(
+      {
+        lines: [
+          ['Marta Kessel’s hall is right behind me. Her Kindrels are hard as anvils.'],
+          ['Soften them up with fire. Fighting and terra moves work too.'],
+        ],
+      },
+      {
+        flag: METAL_CREST,
+        emote: '!',
+        lines: [
+          ['You cracked Marta’s team! She’ll be at the anvil all night.'],
+          ['Proud of you, I’d say. Don’t tell her I said so.'],
+        ],
+      },
+    ),
+  ),
   // Canal Ward: the second hall (electric).
-  T.folk('canal-ward', 'canal-ferry-hand', 'Ferry hand', [
-    ['Our hall trains electric types. Ilian Voss keeps the grid.'],
-    ['Terra moves ground them out. Keep your water types back.'],
-  ]),
+  T.folk(
+    'canal-ward',
+    'canal-ferry-hand',
+    'Ferry hand',
+    react(
+      {
+        lines: [
+          ['Our hall trains electric types. Ilian Voss keeps the grid.'],
+          ['Terra moves ground them out. Keep your water types back.'],
+        ],
+      },
+      { flag: ELECTRIC_CREST, lines: [['Voss’s crest! Quarrytown is next, far east past Grainhold.']] },
+    ),
+  ),
   T.folk('canal-ward', 'canal-angler', 'Angler', [
     ['The basin runs south to Tideway Cut. It’s all water out there.'],
     ['There’s a Reed Skiff on the quay. With it you can cross to Portwatch.'],
@@ -187,15 +317,35 @@ export const IRON_CAPITAL_MORE_FOLK: readonly TownTrigger[] = [
     ['The clock tower belongs to the Assembly. The Speaker works under it.'],
     ['The Citadel door is north-east. The championship is held there.'],
   ]),
-  T.folk('old-quarter', 'quarter-board-player', 'Board player', [
-    ['Our hall trains dark types. Sabin Graue listens more than he talks.'],
-    ['Fighting moves beat dark types. So does patience.'],
-  ]),
+  T.folk(
+    'old-quarter',
+    'quarter-board-player',
+    'Board player',
+    react(
+      {
+        lines: [
+          ['Our hall trains dark types. Sabin Graue listens more than he talks.'],
+          ['Fighting moves beat dark types. So does patience.'],
+        ],
+      },
+      { flag: DARK_CREST, lines: [['You beat Sabin Graue. He’ll replay that match all week.']] },
+    ),
+  ),
   // Grainhold: the fighting hall and the co-op.
-  T.folk('grainhold', 'grainhold-miller', 'Miller', [
-    ['Our hall trains fighting types. Hannes Pflug runs it like the co-op.'],
-    ['Air, psychic and light moves beat fighting types.'],
-  ]),
+  T.folk(
+    'grainhold',
+    'grainhold-miller',
+    'Miller',
+    react(
+      {
+        lines: [
+          ['Our hall trains fighting types. Hannes Pflug runs it like the co-op.'],
+          ['Air, psychic and light moves beat fighting types.'],
+        ],
+      },
+      { flag: FIGHTING_CREST, lines: [['Pflug shook your hand? Then the whole co-op will.']] },
+    ),
+  ),
   T.folk('grainhold', 'grainhold-beekeeper', 'Beekeeper', [
     ['The co-op keeps a pair of Dune Treads. Deep sand won’t slow you in them.'],
     ['You’ll want them on the Quarry Track, east of here.'],
@@ -205,66 +355,116 @@ export const IRON_CAPITAL_MORE_FOLK: readonly TownTrigger[] = [
     ['There’s a Survey Pick on the rack by the shop. It digs up buried finds.'],
     ['The mine door is on the north-east side of town.'],
   ]),
-  T.folk('quarrytown', 'quarry-cook', 'Cook', [
-    ['Dorota Fenk’s hall trains poison types. Bring terra or psychic moves.'],
-    ['And eat first. Nobody wins on an empty stomach.'],
-  ]),
+  T.folk(
+    'quarrytown',
+    'quarry-cook',
+    'Cook',
+    react(
+      {
+        lines: [
+          ['Dorota Fenk’s hall trains poison types. Bring terra or psychic moves.'],
+          ['And eat first. Nobody wins on an empty stomach.'],
+        ],
+      },
+      { flag: POISON_CREST, lines: [['Fenk’s crest! Sit down and eat. You earned it.']] },
+    ),
+  ),
   // Portwatch: the doubles hall and the lighthouse.
-  T.folk('portwatch', 'portwatch-net-mender', 'Net mender', [
-    ['The Marrows run our hall. Two captains, two Kindrels each turn.'],
-    ['It’s double battles, mostly water types. Bring electric or grass moves.'],
-  ]),
+  T.folk(
+    'portwatch',
+    'portwatch-net-mender',
+    'Net mender',
+    react(
+      {
+        lines: [
+          ['The Marrows run our hall. Two captains, two Kindrels each turn.'],
+          ['It’s double battles, mostly water types. Bring electric or grass moves.'],
+        ],
+      },
+      { flag: DOUBLES_CREST, lines: [['The Marrows lost? Both at once? I must mend my ears.']] },
+    ),
+  ),
   T.folk('portwatch', 'portwatch-lamp-keeper', 'Lamp keeper', [
     ['The lighthouse keeps a Glow Lantern. It lights up dark tunnels.'],
     ['The mines and the metro both have dark stretches.'],
   ]),
-  T.folk('portwatch', 'portwatch-sailor', 'Sailor', {
-    flag: STORY_DONE,
-    before: [
-      ['Those grey ships are the Iron Fleet. Nobody gets close.'],
-      ['They sail when the Marshal says. Not before.'],
-    ],
-    after: [['The Iron Fleet sailed on the tide. The harbour feels bigger now.']],
-  }),
+  T.folk(
+    'portwatch',
+    'portwatch-sailor',
+    'Sailor Hedy',
+    react(
+      {
+        lines: [
+          ['Those grey ships are the Iron Fleet. Nobody gets close.'],
+          ['They sail when the Marshal says. Not before.'],
+        ],
+      },
+      { flag: STORY_DONE, lines: [['The Iron Fleet sailed on the tide. The harbour feels bigger now.']] },
+    ),
+  ),
   // Timberfall: the fire endurance hall.
-  T.folk('timberfall', 'timberfall-charcoal-burner', 'Charcoal burner', [
-    ['Aurel Brand’s hall is the region’s last. Fire types, one after another.'],
-    ['Bring water, terra or rock moves, and plenty of salves.'],
-  ]),
+  T.folk(
+    'timberfall',
+    'timberfall-charcoal-burner',
+    'Charcoal burner',
+    react(
+      {
+        lines: [
+          ['Aurel Brand’s hall is the region’s last. Fire types, one after another.'],
+          ['Bring water, terra or rock moves, and plenty of salves.'],
+        ],
+      },
+      { flag: FIRE_CREST, emote: '!', lines: [['All seven crests! The Citadel in the Old Quarter waits.']] },
+    ),
+  ),
   T.folk('timberfall', 'timberfall-ranger', 'Ranger', [
     ['The ravine wall on the Sawmill Trail needs a Grapple Line to climb.'],
     ['There’s one at the foot of the clock tower in the Old Quarter.'],
   ]),
-  T.folk('timberfall', 'timberfall-woodcarver', 'Woodcarver', [
-    ['I carve little Kindrels from pine offcuts. Want one?'],
-    ['No? Fair. They do look a bit like potatoes.'],
-  ]),
+  T.folk(
+    'timberfall',
+    'timberfall-woodcarver',
+    'Woodcarver',
+    react(
+      {
+        lines: [
+          ['I carve little Kindrels from pine offcuts. Want one?'],
+          ['No? Fair. They do look a bit like potatoes.'],
+        ],
+      },
+      {
+        flag: FIRE_CREST,
+        emote: '♪',
+        lines: [['I carved a little you. It looks like a potato with a crest.']],
+      },
+    ),
+  ),
   // Travellers on the routes.
-  T.folk('smelter-road', 'smelter-hiker', 'Hiker', [
+  T.folk('smelter-road', 'smelter-hiker', 'Hiker Pavo', [
     ['Wild Kindrels hide in the ash flats. Walk through them to find some.'],
     ['Keep off the steam vents. Not that anyone can stand on them.'],
   ]),
-  T.folk('slagfield', 'slag-traveller', 'Traveller', [
+  T.folk('slagfield', 'slag-traveller', 'Traveller Rosa', [
     ['The great smokestacks are just ahead. The Ministry yard is behind them.'],
     ['Depot Row is east of here. It gets cold fast, so keep moving.'],
   ]),
-  T.folk('depot-row', 'depot-traveller', 'Traveller', [
+  T.folk('depot-row', 'depot-traveller', 'Traveller Emmerich', [
     ['The cliffs north lead up to Frostline Pass. You need a Grapple Line.'],
     ['The bunker door here leads down to the old vaults. It’s dark down there.'],
   ]),
-  T.folk('frostline-pass', 'frost-hiker', 'Hiker', [
+  T.folk('frostline-pass', 'frost-hiker', 'Hiker Liba', [
     ['The tarn up here only freezes at the edges. Water Kindrels live in it.'],
     ['There’s a hatch on the pass that drops into the old bunkers.'],
   ]),
-  T.folk('harvest-lane', 'harvest-traveller', 'Traveller', [
+  T.folk('harvest-lane', 'harvest-traveller', 'Traveller Gus', [
     ['East is Grainhold, the farm town. Its hall trains fighting types.'],
     ['The branch road south goes to the forest. You need a Grapple Line there.'],
   ]),
-  T.folk('quarry-track', 'quarry-hiker', 'Hiker', [
+  T.folk('quarry-track', 'quarry-hiker', 'Hiker Jindra', [
     ['Deep sand ahead. It slows you down unless you wear Dune Treads.'],
     ['Quarrytown is at the far east end. Its hall trains poison types.'],
   ]),
-  T.folk('sawmill-trail', 'sawmill-hiker', 'Hiker', [
+  T.folk('sawmill-trail', 'sawmill-hiker', 'Hiker Karel', [
     ['Timberfall is east along this trail. Its hall is the region’s last.'],
     ['Fire types, back to back. Stock up on salves first.'],
   ]),
@@ -312,55 +512,100 @@ export const IRON_CAPITAL_TOWNSFOLK: readonly TownTrigger[] = [
     },
     folk: [
       {
-        speaker: 'Shopper',
+        speaker: 'Shopper Vilma',
         lines: [['Buying five at a time saves trips. The clerk lets you pick one or five.']],
       },
     ],
   }),
-  T.folk(storeId('foundry-ward'), STORE_REGULAR, 'Regular', [
+  T.folk(storeId('foundry-ward'), STORE_REGULAR, 'Regular Bohdan', [
     ['Metal moves hit ice and rock types hard.', 'Leave those on the bench for the hall.'],
   ]),
-  T.folk('foundry-ward', 'gate-warden', 'Gate warden', {
-    flag: STORY_DONE,
-    before: [
-      ['Sign in, sign out. The Ministry likes its lists.'],
-      ['Draw-night notices go up on this gate. I pin them. I don’t read them twice.'],
-    ],
-    after: [
-      ['Sign in, sign out. Same as ever.', 'The draw-night notices came down, though. I kept the pins.'],
-    ],
-  }),
-  T.folk('foundry-ward', 'foundry-stoker', 'Stoker', {
-    flag: STORY_DONE,
-    before: [
-      ['The great smokestacks never go cold. Neither do we.'],
-      ['Smelter Road runs north past them, if you want a look. Ministry yard behind the stacks.'],
-    ],
-    after: [
-      ['The great smokestacks never go cold. Neither do we.'],
-      ['The Ministry yard behind them stands empty now. What trained there sailed with the fleet.'],
-    ],
-  }),
-  T.folk('foundry-ward', 'foundry-kid', 'Kid', {
-    flag: STORY_DONE,
-    before: [
-      ['My sister’s Kindrel is called Bolt. Bolt’s name is on a list.', 'Mum says lists are only paper.'],
-    ],
-    after: [
-      ['Bolt came home! The depot sent her back with a ribbon on.', 'Mum keeps the ribbon on the mantel.'],
-    ],
-  }),
-  T.folk('foundry-ward', 'foundry-welder', 'Welder', {
-    flag: STORY_DONE,
-    before: [
-      ['Funny thing about the draw. The best battlers on our shift all got letters.'],
-      ['Luck, the Ministry says. Lucky us.'],
-    ],
-    after: [
-      ['The Speaker read it out: the draw was weighted by our results on the public boards.'],
-      ['Still posting my wins, mind. The boards were honest. The Ministry wasn’t.'],
-    ],
-  }),
+  T.folk(
+    'foundry-ward',
+    'gate-warden',
+    'Gate warden',
+    react(
+      {
+        lines: [
+          ['Sign in, sign out. The Ministry likes its lists.'],
+          ['Draw-night notices go up on this gate. I pin them. I don’t read them twice.'],
+        ],
+      },
+      { flag: METAL_CREST, lines: [['Hall winner, eh? I’ll write that down.', 'I write everything down.']] },
+      {
+        flag: STORY_DONE,
+        lines: [
+          ['Sign in, sign out. Same as ever.', 'The draw-night notices came down, though. I kept the pins.'],
+        ],
+      },
+    ),
+  ),
+  T.folk(
+    'foundry-ward',
+    'foundry-stoker',
+    'Stoker',
+    react(
+      {
+        lines: [
+          ['The great smokestacks never go cold. Neither do we.'],
+          ['Smelter Road runs north past them, if you want a look. Ministry yard behind the stacks.'],
+        ],
+      },
+      {
+        flag: STORY_DONE,
+        lines: [
+          ['The great smokestacks never go cold. Neither do we.'],
+          ['The Ministry yard behind them stands empty now. What trained there sailed with the fleet.'],
+        ],
+      },
+    ),
+  ),
+  T.folk(
+    'foundry-ward',
+    'foundry-kid',
+    'Kid Irma',
+    react(
+      {
+        lines: [
+          ['My sister’s Kindrel is called Bolt. Bolt’s name is on a list.', 'Mum says lists are only paper.'],
+        ],
+      },
+      { flag: METAL_CREST, emote: '!', lines: [['You beat the forge mistress! Bolt would have cheered.']] },
+      {
+        flag: STORY_DONE,
+        lines: [
+          [
+            'Bolt came home! The depot sent her back with a ribbon on.',
+            'Mum keeps the ribbon on the mantel.',
+          ],
+        ],
+      },
+    ),
+  ),
+  T.folk(
+    'foundry-ward',
+    'foundry-welder',
+    'Welder',
+    react(
+      {
+        lines: [
+          ['Funny thing about the draw. The best battlers on our shift all got letters.'],
+          ['Luck, the Ministry says. Lucky us.'],
+        ],
+      },
+      {
+        flag: METAL_CREST,
+        lines: [['Saw you leave the hall with a crest.', 'Post your win on the board. Everyone does.']],
+      },
+      {
+        flag: STORY_DONE,
+        lines: [
+          ['The Speaker read it out: the draw was weighted by our results on the public boards.'],
+          ['Still posting my wins, mind. The boards were honest. The Ministry wasn’t.'],
+        ],
+      },
+    ),
+  ),
 
   // Canal Ward: the basin, the locks and the power lines.
   ...T.mendingHouse('canal-ward', {
@@ -372,7 +617,7 @@ export const IRON_CAPITAL_TOWNSFOLK: readonly TownTrigger[] = [
         lines: [['Our hall trains electric types.', 'Terra Kindrels don’t feel electric moves at all.']],
       },
       {
-        speaker: 'Neighbour',
+        speaker: 'Neighbour Stepan',
         lines: [
           ['Water and air types get hit hard by electric moves.'],
           ['Leave them on the bench for the hall, if you can.'],
@@ -394,7 +639,7 @@ export const IRON_CAPITAL_TOWNSFOLK: readonly TownTrigger[] = [
     },
     folk: [
       {
-        speaker: 'Shopper',
+        speaker: 'Shopper Dita',
         lines: [
           ['Shore Orbs work better on Kindrels from the coast.'],
           ['Tideway Cut is all coast. Bring a few.'],
@@ -402,46 +647,87 @@ export const IRON_CAPITAL_TOWNSFOLK: readonly TownTrigger[] = [
       },
     ],
   }),
-  T.folk(storeId('canal-ward'), STORE_REGULAR, 'Regular', [
+  T.folk(storeId('canal-ward'), STORE_REGULAR, 'Regular Luka', [
     ['A Terra Charm makes the holder’s terra moves hit harder.', 'Handy against the grid keeper.'],
   ]),
-  T.folk('canal-ward', 'dockmaster', 'Dockmaster', {
-    flag: STORY_DONE,
-    before: [
-      ['The skiff in that crate is yours. The basin runs out to Tideway Cut and the port.'],
-      ['Barges carry depot crates out to Portwatch at night. Not my cargo. I only count them.'],
-    ],
-    after: [
-      ['The skiff in that crate is yours. The basin runs out to Tideway Cut and the port.'],
-      ['The night barges have stopped. I count ducks now. Better company.'],
-    ],
-  }),
-  T.folk('canal-ward', 'canal-lockkeeper', 'Lockkeeper', {
-    flag: STORY_DONE,
-    before: [
-      ['Lock Nine. Water up, water down. Gossip only ever goes up.'],
-      ['Talk is a train leaves the depots every draw night. Nobody says where it goes.'],
-    ],
-    after: [
-      ['Lock Nine. Water steady. Gossip still rising, but the cheerful kind.'],
-      ['They say the Speaker read for an hour. My cousin timed it.'],
-    ],
-  }),
-  T.folk('canal-ward', 'canal-lineman', 'Lineman', {
-    flag: METRO_RESTORED,
-    before: [
-      ['The metro line is dark. A fault at a junction under the city, the office says.'],
-      ['I’ve walked every cable down there. Nothing’s broken. Somebody switched it off.'],
-    ],
-    after: [
-      ['Power’s back on the metro. Trains between every stop, as it should be.'],
-      ['Whoever had that junction put it back neatly. I’d hire them.'],
-    ],
-  }),
-  T.folk('canal-ward', 'canal-kid', 'Kid', [
-    ['I’m counting barges. Eleven today.'],
-    ['Ilian Voss keeps the whole ward lit from the hall. One day I’ll battle the grid keeper.'],
-  ]),
+  T.folk(
+    'canal-ward',
+    'dockmaster',
+    'Dockmaster',
+    react(
+      {
+        lines: [
+          ['The skiff in that crate is yours. The basin runs out to Tideway Cut and the port.'],
+          ['Barges carry depot crates out to Portwatch at night. Not my cargo. I only count them.'],
+        ],
+      },
+      {
+        flag: STORY_DONE,
+        lines: [
+          ['The skiff in that crate is yours. The basin runs out to Tideway Cut and the port.'],
+          ['The night barges have stopped. I count ducks now. Better company.'],
+        ],
+      },
+    ),
+  ),
+  T.folk(
+    'canal-ward',
+    'canal-lockkeeper',
+    'Lockkeeper',
+    react(
+      {
+        lines: [
+          ['Lock Nine. Water up, water down. Gossip only ever goes up.'],
+          ['Talk is a train leaves the depots every draw night. Nobody says where it goes.'],
+        ],
+      },
+      {
+        flag: STORY_DONE,
+        lines: [
+          ['Lock Nine. Water steady. Gossip still rising, but the cheerful kind.'],
+          ['They say the Speaker read for an hour. My cousin timed it.'],
+        ],
+      },
+    ),
+  ),
+  T.folk(
+    'canal-ward',
+    'canal-lineman',
+    'Lineman',
+    react(
+      {
+        lines: [
+          ['The metro line is dark. A fault at a junction under the city, the office says.'],
+          ['I’ve walked every cable down there. Nothing’s broken. Somebody switched it off.'],
+        ],
+      },
+      {
+        flag: METRO_RESTORED,
+        lines: [
+          ['Power’s back on the metro. Trains between every stop, as it should be.'],
+          ['Whoever had that junction put it back neatly. I’d hire them.'],
+        ],
+      },
+    ),
+  ),
+  T.folk(
+    'canal-ward',
+    'canal-kid',
+    'Kid Marek',
+    react(
+      {
+        lines: [
+          ['I’m counting barges. Eleven today.'],
+          ['Ilian Voss keeps the whole ward lit from the hall. One day I’ll battle the grid keeper.'],
+        ],
+      },
+      {
+        flag: ELECTRIC_CREST,
+        emote: '!',
+        lines: [['You beat the grid keeper! The lamps flickered when you won.']],
+      },
+    ),
+  ),
 
   // The Old Quarter: the clock tower, the Assembly and the Citadel.
   ...T.mendingHouse('old-quarter', {
@@ -449,7 +735,7 @@ export const IRON_CAPITAL_TOWNSFOLK: readonly TownTrigger[] = [
     farewell: ['Rested and ready.', 'The Quarter’s walls are old. Its mending house is not.'],
     folk: [
       {
-        speaker: 'Visitor',
+        speaker: 'Visitor Anka',
         lines: [['The hall here trains dark types.', 'Fighting, bug and light moves hit them hard.']],
       },
       {
@@ -468,7 +754,7 @@ export const IRON_CAPITAL_TOWNSFOLK: readonly TownTrigger[] = [
     ],
     folk: [
       {
-        speaker: 'Shopper',
+        speaker: 'Shopper Vit',
         lines: [
           ['Gloaming Orbs work better in the evening and at night.'],
           ['I hunt late, after the clock strikes. Fewer people about.'],
@@ -476,40 +762,79 @@ export const IRON_CAPITAL_TOWNSFOLK: readonly TownTrigger[] = [
       },
     ],
   }),
-  T.folk(storeId('old-quarter'), STORE_REGULAR, 'Regular', [
+  T.folk(storeId('old-quarter'), STORE_REGULAR, 'Regular Zdena', [
     ['The Citadel crowds empty these shelves on big days.', 'Stock up while it’s quiet.'],
   ]),
-  T.folk('old-quarter', 'clock-keeper', 'Clock keeper', {
-    flag: STORY_DONE,
-    before: [
-      ['I wind the tower and oil the broadcast horn. Every week, these forty years.'],
-      ['Nobody has called on the horn since the old Assembly days. It will be ready if they do.'],
-    ],
-    after: [
-      ['The horn spoke! Every district at once. I had oiled it that very morning.'],
-      ['Now I oil it from pride, not habit.'],
-    ],
-  }),
-  T.folk('old-quarter', 'assembly-scribe', 'Assembly scribe', {
-    flag: STORY_DONE,
-    before: [
-      ['The Assembly sits under the clock. The Speaker debates, and I write it all down.'],
-      ['Twenty years of debate on defence. I have every volume. Nobody borrows them.'],
-    ],
-    after: [
-      ['The motion to censure the Marshal carried. I wrote it down twice, to be sure.'],
-      ['Speaker Fisk asked for a fresh volume. First time in twenty years.'],
-    ],
-  }),
-  T.folk('old-quarter', 'quarter-elder', 'Elder', [
-    ['The Old Quarter was the whole city once. Then came the forges, then the Citadel.'],
-    ['Sabin Graue keeps the hall here. An old listener. Hears everything, says little.'],
-  ]),
-  T.folk('old-quarter', 'metro-sentry', 'Sentry', {
-    flag: METRO_RESTORED,
-    before: [['The stair is open, but no trains run. A fault on the line, they say.']],
-    after: [['Trains are running again: Foundry, Canal Ward, the Old Quarter and Portwatch.']],
-  }),
+  T.folk(
+    'old-quarter',
+    'clock-keeper',
+    'Clock keeper',
+    react(
+      {
+        lines: [
+          ['I wind the tower and oil the broadcast horn. Every week, these forty years.'],
+          ['Nobody has called on the horn since the old Assembly days. It will be ready if they do.'],
+        ],
+      },
+      {
+        flag: STORY_DONE,
+        lines: [
+          ['The horn spoke! Every district at once. I had oiled it that very morning.'],
+          ['Now I oil it from pride, not habit.'],
+        ],
+      },
+    ),
+  ),
+  T.folk(
+    'old-quarter',
+    'assembly-scribe',
+    'Assembly scribe',
+    react(
+      {
+        lines: [
+          ['The Assembly sits under the clock. The Speaker debates, and I write it all down.'],
+          ['Twenty years of debate on defence. I have every volume. Nobody borrows them.'],
+        ],
+      },
+      {
+        flag: STORY_DONE,
+        lines: [
+          ['The motion to censure the Marshal carried. I wrote it down twice, to be sure.'],
+          ['Speaker Fisk asked for a fresh volume. First time in twenty years.'],
+        ],
+      },
+    ),
+  ),
+  T.folk(
+    'old-quarter',
+    'quarter-elder',
+    'Elder',
+    react(
+      {
+        lines: [
+          ['The Old Quarter was the whole city once. Then came the forges, then the Citadel.'],
+          ['Sabin Graue keeps the hall here. An old listener. Hears everything, says little.'],
+        ],
+      },
+      { flag: DARK_CREST, lines: [['Graue gave you his crest? He hasn’t smiled like that in years.']] },
+      {
+        flag: STORY_DONE,
+        lines: [['The Quarter sounds like itself again.', 'Bells, carts and people laughing.']],
+      },
+    ),
+  ),
+  T.folk(
+    'old-quarter',
+    'metro-sentry',
+    'Sentry',
+    react(
+      { lines: [['The stair is open, but no trains run. A fault on the line, they say.']] },
+      {
+        flag: METRO_RESTORED,
+        lines: [['Trains are running again: Foundry, Canal Ward, the Old Quarter and Portwatch.']],
+      },
+    ),
+  ),
 
   // Grainhold: the farm town and its co-op.
   ...T.mendingHouse('grainhold', {
@@ -536,7 +861,7 @@ export const IRON_CAPITAL_TOWNSFOLK: readonly TownTrigger[] = [
     ],
     folk: [
       {
-        speaker: 'Shopper',
+        speaker: 'Shopper Rudi',
         lines: [
           ['Meadow Orbs work better on Kindrels from the plains.'],
           ['The fields on Harvest Lane are plains. Bring a few.'],
@@ -544,38 +869,66 @@ export const IRON_CAPITAL_TOWNSFOLK: readonly TownTrigger[] = [
       },
     ],
   }),
-  T.folk(storeId('grainhold'), STORE_REGULAR, 'Regular', [
+  T.folk(storeId('grainhold'), STORE_REGULAR, 'Regular Hanka', [
     ['Quarrytown is east, past deep sand.', 'Stock up on salves here. It’s a long walk.'],
   ]),
   T.folk('grainhold', 'co-op-clerk', 'Co-op clerk', [
     ['Those are the co-op’s sand soles in the crate. Take a pair for the quarry road.'],
     ['The deep sand east of here slows anyone without them.'],
   ]),
-  T.folk('grainhold', 'grainhold-farmer', 'Farmer', {
-    flag: STORY_DONE,
-    before: [
-      ['Still ploughing. Slower by hand, but the field doesn’t mind.'],
-      ['The co-op lends me a puller on Tuesdays. Kind of them.'],
-    ],
-    after: [
-      ['They sent her home. My plough-puller, thinner and very pleased with herself.'],
-      ['First furrow this morning, straight as a rail.'],
-    ],
-  }),
-  T.folk('grainhold', 'grainhold-kid', 'Kid', [
-    ['I’m practising for the harvest fair. Bale throwing!'],
-    ['Grandad says the fair hall gave out rosettes once. Now the results go up on boards.'],
-  ]),
-  T.folk('grainhold', 'grainhold-herder', 'Herder', {
-    flag: STORY_DONE,
-    before: [
-      ['The fair ground’s quiet this year.', 'Folk would rather keep their heads down till draw night.'],
-    ],
-    after: [
-      ['The fair’s back on. Everyone’s entered, and nobody’s nervous about winning.'],
-      ['Strange thing to be grateful for.'],
-    ],
-  }),
+  T.folk(
+    'grainhold',
+    'grainhold-farmer',
+    'Farmer',
+    react(
+      {
+        lines: [
+          ['Still ploughing. Slower by hand, but the field doesn’t mind.'],
+          ['The co-op lends me a puller on Tuesdays. Kind of them.'],
+        ],
+      },
+      {
+        flag: STORY_DONE,
+        lines: [
+          ['They sent her home. My plough-puller, thinner and very pleased with herself.'],
+          ['First furrow this morning, straight as a rail.'],
+        ],
+      },
+    ),
+  ),
+  T.folk(
+    'grainhold',
+    'grainhold-kid',
+    'Kid Bruno',
+    react(
+      {
+        lines: [
+          ['I’m practising for the harvest fair. Bale throwing!'],
+          ['Grandad says the fair hall gave out rosettes once. Now the results go up on boards.'],
+        ],
+      },
+      { flag: FIGHTING_CREST, emote: '!', lines: [['You beat Hannes! Can you throw bales too?']] },
+    ),
+  ),
+  T.folk(
+    'grainhold',
+    'grainhold-herder',
+    'Herder',
+    react(
+      {
+        lines: [
+          ['The fair ground’s quiet this year.', 'Folk would rather keep their heads down till draw night.'],
+        ],
+      },
+      {
+        flag: STORY_DONE,
+        lines: [
+          ['The fair’s back on. Everyone’s entered, and nobody’s nervous about winning.'],
+          ['Strange thing to be grateful for.'],
+        ],
+      },
+    ),
+  ),
 
   // Quarrytown: the cut, the mines and the dust.
   ...T.mendingHouse('quarrytown', {
@@ -583,11 +936,11 @@ export const IRON_CAPITAL_TOWNSFOLK: readonly TownTrigger[] = [
     farewell: ['All clear.', 'Keep them out of the dust when the blasting starts.'],
     folk: [
       {
-        speaker: 'Miner',
+        speaker: 'Miner Ema',
         lines: [['The hall here trains poison types.', 'Terra and psychic moves hit them hard.']],
       },
       {
-        speaker: 'Visitor',
+        speaker: 'Visitor Kaspar',
         lines: [
           ['Poison moves do nothing to metal types.', 'A metal Kindrel makes a good shield in that hall.'],
         ],
@@ -601,7 +954,7 @@ export const IRON_CAPITAL_TOWNSFOLK: readonly TownTrigger[] = [
     ],
     folk: [
       {
-        speaker: 'Shopper',
+        speaker: 'Shopper Tereza',
         lines: [
           ['Dune Orbs work better on Kindrels from dry country.'],
           ['The scrub on the Quarry Track is dry country.'],
@@ -609,36 +962,64 @@ export const IRON_CAPITAL_TOWNSFOLK: readonly TownTrigger[] = [
       },
     ],
   }),
-  T.folk(storeId('quarrytown'), STORE_REGULAR, 'Regular', [
+  T.folk(storeId('quarrytown'), STORE_REGULAR, 'Regular Olda', [
     ['Remedy Tonics heal and clear a status at once.', 'Good against a slow, poisoning hall.'],
   ]),
-  T.folk('quarrytown', 'quarry-foreman', 'Foreman', {
-    flag: STORY_DONE,
-    before: [
-      ['Take the survey pick on the rack. Down in the deep mines, it finds the soft spots.'],
-      ['The Ministry pays on time for our stone. I’ll give them that much.'],
-    ],
-    after: [
-      ['Take the survey pick on the rack. Down in the deep mines, it finds the soft spots.'],
-      ['The Ministry still buys our stone. Asks for less of it now. Funny, that.'],
-    ],
-  }),
-  T.folk('quarrytown', 'quarry-driller', 'Driller', {
-    flag: STORY_DONE,
-    before: [
-      ['My Kindrel sleeps through the blasting. I don’t.'],
-      ['Two of the crew lost their Kindrels to the spring draw. We cover their shifts.'],
-    ],
-    after: [
-      ['My Kindrel sleeps through the blasting. I don’t.'],
-      ['The crew’s Kindrels came home on the morning train. Shift’s full again.'],
-    ],
-  }),
-  T.folk('quarrytown', 'quarry-kid', 'Kid', [
-    ['Don’t climb the ore heaps! That’s the rule. I’m only looking at them.'],
-    ['The miners say the deep mines are dark as a cupboard. Bring a lantern.'],
-  ]),
-  T.folk('quarrytown', 'quarry-miner', 'Miner', [
+  T.folk(
+    'quarrytown',
+    'quarry-foreman',
+    'Foreman',
+    react(
+      {
+        lines: [
+          ['Take the survey pick on the rack. Down in the deep mines, it finds the soft spots.'],
+          ['The Ministry pays on time for our stone. I’ll give them that much.'],
+        ],
+      },
+      {
+        flag: STORY_DONE,
+        lines: [
+          ['Take the survey pick on the rack. Down in the deep mines, it finds the soft spots.'],
+          ['The Ministry still buys our stone. Asks for less of it now. Funny, that.'],
+        ],
+      },
+    ),
+  ),
+  T.folk(
+    'quarrytown',
+    'quarry-driller',
+    'Driller',
+    react(
+      {
+        lines: [
+          ['My Kindrel sleeps through the blasting. I don’t.'],
+          ['Two of the crew lost their Kindrels to the spring draw. We cover their shifts.'],
+        ],
+      },
+      {
+        flag: STORY_DONE,
+        lines: [
+          ['My Kindrel sleeps through the blasting. I don’t.'],
+          ['The crew’s Kindrels came home on the morning train. Shift’s full again.'],
+        ],
+      },
+    ),
+  ),
+  T.folk(
+    'quarrytown',
+    'quarry-kid',
+    'Kid Nina',
+    react(
+      {
+        lines: [
+          ['Don’t climb the ore heaps! That’s the rule. I’m only looking at them.'],
+          ['The miners say the deep mines are dark as a cupboard. Bring a lantern.'],
+        ],
+      },
+      { flag: POISON_CREST, emote: '!', lines: [['You beat the chemist! Did her Kindrels smell funny?']] },
+    ),
+  ),
+  T.folk('quarrytown', 'quarry-miner', 'Miner Fritz', [
     ['The deep mines go down past the old seams. Dark as a closed eye.'],
     ['Portwatch’s lighthouse keeps a lantern. Without one, you’ll be feeling your way.'],
   ]),
@@ -649,7 +1030,7 @@ export const IRON_CAPITAL_TOWNSFOLK: readonly TownTrigger[] = [
     farewell: ['Shipshape.', 'Salt air does them good, between battles.'],
     folk: [
       {
-        speaker: 'Sailor',
+        speaker: 'Sailor Dagmar',
         lines: [['The hall here fights two against two.', 'Bring a full, rested team, not one star.']],
       },
       {
@@ -665,7 +1046,7 @@ export const IRON_CAPITAL_TOWNSFOLK: readonly TownTrigger[] = [
     ],
     folk: [
       {
-        speaker: 'Shopper',
+        speaker: 'Shopper Ivo',
         lines: [
           ['Shore Orbs work better on Kindrels from the coast.'],
           ['Portwatch is all coast. Bring a few.'],
@@ -673,32 +1054,57 @@ export const IRON_CAPITAL_TOWNSFOLK: readonly TownTrigger[] = [
       },
     ],
   }),
-  T.folk(storeId('portwatch'), STORE_REGULAR, 'Regular', [
+  T.folk(storeId('portwatch'), STORE_REGULAR, 'Regular Lida', [
     ['In doubles, one salve per Kindrel goes fast.', 'Buy them five at a time.'],
   ]),
-  T.folk('portwatch', 'harbour-pilot', 'Harbour pilot', {
-    flag: STORY_DONE,
-    before: [
-      ['I take ships in and out. I see what I see.'],
-      ['Every ship files its course with the harbour office. Grey hulls too. Rules are rules.'],
-    ],
-    after: [
-      ['Empty berths. The Iron Fleet went out on the turn of the tide.'],
-      ['Grey hulls, sealed holds, gone. The harbour looks bigger without them.'],
-    ],
-  }),
-  T.folk('portwatch', 'portwatch-dockhand', 'Dockhand', {
-    flag: STORY_DONE,
-    before: [
-      ['Night loading on the fleet pier. Ministry crates, Ministry crew.'],
-      ['We’re told to stand back and not ask. I stand back. I wonder, though.'],
-    ],
-    after: [['No night loading now. The fleet pier is all gulls and rope.']],
-  }),
-  T.folk('portwatch', 'portwatch-kid', 'Kid', [
-    ['The lighthouse keeper lets me polish the brass. The lamp is taller than my dad.'],
-    ['There’s a lantern in a crate by the door. Grown-ups take it down the mines.'],
-  ]),
+  T.folk(
+    'portwatch',
+    'harbour-pilot',
+    'Harbour pilot',
+    react(
+      {
+        lines: [
+          ['I take ships in and out. I see what I see.'],
+          ['Every ship files its course with the harbour office. Grey hulls too. Rules are rules.'],
+        ],
+      },
+      {
+        flag: STORY_DONE,
+        lines: [
+          ['Empty berths. The Iron Fleet went out on the turn of the tide.'],
+          ['Grey hulls, sealed holds, gone. The harbour looks bigger without them.'],
+        ],
+      },
+    ),
+  ),
+  T.folk(
+    'portwatch',
+    'portwatch-dockhand',
+    'Dockhand',
+    react(
+      {
+        lines: [
+          ['Night loading on the fleet pier. Ministry crates, Ministry crew.'],
+          ['We’re told to stand back and not ask. I stand back. I wonder, though.'],
+        ],
+      },
+      { flag: STORY_DONE, lines: [['No night loading now. The fleet pier is all gulls and rope.']] },
+    ),
+  ),
+  T.folk(
+    'portwatch',
+    'portwatch-kid',
+    'Kid Max',
+    react(
+      {
+        lines: [
+          ['The lighthouse keeper lets me polish the brass. The lamp is taller than my dad.'],
+          ['There’s a lantern in a crate by the door. Grown-ups take it down the mines.'],
+        ],
+      },
+      { flag: DOUBLES_CREST, emote: '!', lines: [['You beat both captains! I polished the brass for you.']] },
+    ),
+  ),
 
   // Timberfall: the sawmill and the charcoal kilns.
   ...T.mendingHouse('timberfall', {
@@ -712,7 +1118,7 @@ export const IRON_CAPITAL_TOWNSFOLK: readonly TownTrigger[] = [
         ],
       },
       {
-        speaker: 'Visitor',
+        speaker: 'Visitor Rita',
         lines: [
           ['Fire moves burn through grass, bug, ice and metal types.'],
           ['Leave those on the bench for the last hall.'],
@@ -727,7 +1133,7 @@ export const IRON_CAPITAL_TOWNSFOLK: readonly TownTrigger[] = [
     ],
     folk: [
       {
-        speaker: 'Shopper',
+        speaker: 'Shopper Erwin',
         lines: [
           ['Canopy Orbs work better on Kindrels from the forest.'],
           ['The ferns on the Sawmill Trail are forest. Bring a few.'],
@@ -735,26 +1141,199 @@ export const IRON_CAPITAL_TOWNSFOLK: readonly TownTrigger[] = [
       },
     ],
   }),
-  T.folk(storeId('timberfall'), STORE_REGULAR, 'Regular', [
+  T.folk(storeId('timberfall'), STORE_REGULAR, 'Regular Saskia', [
     ['A Water Charm makes the holder’s water moves hit harder.', 'Good for the fire hall.'],
   ]),
-  T.folk('timberfall', 'kiln-stoker', 'Kiln stoker', [
-    ['The charcoal kilns feed the hall’s fires, and half the forges in the city.'],
-    ['Aurel Brand checks them every dawn. Never lets one go cold.'],
-  ]),
-  T.folk('timberfall', 'timberfall-sawyer', 'Sawyer', {
-    flag: STORY_DONE,
-    before: [
-      ['Loud out here? It’s louder in the mill!'],
-      ['My partner sleeps up in the mill loft till draw night’s done. Safer up there. Probably.'],
-    ],
-    after: [
-      ['Loud out here? It’s louder in the mill!'],
-      ['My partner’s back down from the loft. No more draw nights!'],
-    ],
-  }),
+  T.folk(
+    'timberfall',
+    'kiln-stoker',
+    'Kiln stoker',
+    react(
+      {
+        lines: [
+          ['The charcoal kilns feed the hall’s fires, and half the forges in the city.'],
+          ['Aurel Brand checks them every dawn. Never lets one go cold.'],
+        ],
+      },
+      { flag: FIRE_CREST, lines: [['Brand gave you his crest and kept his kilns lit. A good day.']] },
+    ),
+  ),
+  T.folk(
+    'timberfall',
+    'timberfall-sawyer',
+    'Sawyer',
+    react(
+      {
+        lines: [
+          ['Loud out here? It’s louder in the mill!'],
+          ['My partner sleeps up in the mill loft till draw night’s done. Safer up there. Probably.'],
+        ],
+      },
+      {
+        flag: STORY_DONE,
+        lines: [
+          ['Loud out here? It’s louder in the mill!'],
+          ['My partner’s back down from the loft. No more draw nights!'],
+        ],
+      },
+    ),
+  ),
   T.folk('timberfall', 'timberfall-forester', 'Forester', [
     ['The logging roads run west to the sawmill trail. Fern thickets either side.'],
     ['Wild Kindrels nest in the ferns. Walk loud and they’ll mostly let you be.'],
   ]),
+];
+
+// NPC-REGION: living NPCs (track NPC-REGION, iron-capital). Gifts, the type-matchup tutor, the
+// region's side quest and the crest flags the reacting townsfolk read. Objects for the new people
+// are in the area files; the reacting folk above were converted in place.
+
+/** Bolt's errand: Hela in Foundry Ward asks after her daughter's Kindrel at the depots. */
+export const BOLT_QUEST = sideQuest('iron-capital', {
+  id: 'word-from-bolt',
+  title: 'Word from Bolt',
+  giver: {
+    area: 'foundry-ward',
+    npc: 'foundry-mother',
+    speaker: 'Hela, Bolt’s family',
+  },
+  ask: [
+    ['My girl’s Kindrel, Bolt, was sent to the depots on Depot Row.'],
+    ['Nobody tells us anything.', 'Could you ask the kennel keeper how she is?'],
+  ],
+  reminder: [['Any word of Bolt?', 'The kennel keeper stands by the depot on Depot Row.']],
+  find: {
+    kind: 'talk',
+    area: 'depot-row',
+    npc: 'depot-keeper',
+    speaker: 'Kennel keeper Ansel',
+    lines: [
+      ['Bolt? The little spark with the bent ear?'],
+      ['She eats well and sleeps by my stove.', 'Tell her family she waits by the door.'],
+    ],
+    otherwise: react(
+      {
+        lines: [['I feed the depot Kindrels. Someone has to be kind to them.']],
+      },
+      {
+        flag: STORY_DONE,
+        emote: '♪',
+        lines: [['The kennels are empty. Every one went home.', 'Best day of my life.']],
+      },
+    ),
+    label: 'Ask the kennel keeper on Depot Row about Bolt.',
+  },
+  returnLabel: 'Tell Hela in Foundry Ward how Bolt is.',
+  thanks: [
+    ['She waits by the door. Oh, that’s her all over.'],
+    ['Take this. It was hers. Bolt wore it in races.'],
+  ],
+  reward: { item: 'breath-bead' },
+  after: [['Bolt waits by the door. So do we.', 'Thank you for asking. Nobody else did.']],
+});
+export const IRON_CAPITAL_QUESTS = [BOLT_QUEST.quest];
+
+export const IRON_CAPITAL_NPC_LIFE: readonly TownTrigger[] = [
+  ...BOLT_QUEST.triggers,
+  // Cinder Gate: the first town. The tutor teaches type matchups.
+  T.folk(
+    'cinder-gate',
+    'cinder-tutor',
+    'Tutor Ilka',
+    react(
+      {
+        lines: [
+          ['I teach new trainers. Want the one thing that matters most?'],
+          ['When you pick a move, a word shows beside it.', 'Strong, Even or Weak.'],
+          ['Strong hits do extra harm. Weak ones barely scratch.', 'Even is plain.'],
+          [
+            'Not sure what beats what? Look beside your Bag and Map.',
+            'The Type chart there shows every match.',
+          ],
+        ],
+      },
+      {
+        flag: METAL_CREST,
+        emote: '!',
+        lines: [
+          ['You beat Marta’s metal team! Fire moves showed Strong, didn’t they?'],
+          ['Check the Type chart before each hall.', 'Canal Ward is electric. Terra shows Strong there.'],
+        ],
+      },
+      {
+        flag: ELECTRIC_CREST,
+        lines: [
+          ['Two crests! You read the chart well now.', 'Keep an eye out for Weak. Swap before it costs you.'],
+        ],
+      },
+    ),
+  ),
+  T.gift('cinder-gate', 'cinder-lift-keeper', 'Lift keeper Oda', {
+    before: [['Off the lift and straight into the city. Here.', 'Every new face gets a few orbs from me.']],
+    item: 'keen-orb',
+    qty: 5,
+    after: [['Keen Orbs hold better than plain ones.', 'Wild Kindrels live north of Foundry Ward.']],
+  }),
+  T.gift('cinder-gate', 'cinder-apothecary', 'Apothecary Bren', {
+    before: [['You look like you walk a lot. Take these salves.']],
+    item: 'deep-salve',
+    qty: 3,
+    after: [['Deep Salves heal half a Kindrel’s health.', 'Save them for long roads.']],
+  }),
+  T.gift('cinder-gate', 'cinder-old-smith', 'Old smith Vena', {
+    before: [
+      ['I forged for forty years. I give my band to trainers who earn a crest.'],
+      ['Beat Marta Kessel in Foundry Ward. Then come back.'],
+    ],
+    item: 'weighted-band',
+    after: [['Marta’s crest! You earned my old band.', 'Its holder hits harder with physical moves.']],
+    when: METAL_CREST,
+  }),
+  // Foundry Ward.
+  T.gift('foundry-ward', 'foundry-apprentice', 'Apprentice Tomek', {
+    before: [['The forge burns hot. Its wild Kindrels run hot too.', 'Take these orbs for them.']],
+    item: 'ember-orb',
+    qty: 3,
+    after: [['Ember Orbs work best in hot places.', 'Smelter Road is north. The ash flats are hot.']],
+  }),
+  // Canal Ward.
+  T.gift('canal-ward', 'canal-tinker', 'Tinker Ruzha', {
+    before: [['Off to fight Ilian Voss? Then you need this charm.']],
+    item: 'terra-charm',
+    after: [['A Terra Charm makes terra moves hit harder.', 'Electric moves can’t touch terra types.']],
+  }),
+  // Old Quarter.
+  T.gift('old-quarter', 'quarter-bookseller', 'Bookseller Anselm', {
+    before: [['The best Kindrels come out after dark. Like my best readers.']],
+    item: 'dusk-orb',
+    qty: 3,
+    after: [['Gloaming Orbs work best in the evening and at night.']],
+  }),
+  // Grainhold.
+  T.gift('grainhold', 'grainhold-dairymaid', 'Dairymaid Lenka', {
+    before: [['Long fights tire a team out. Have some of our draughts.']],
+    item: 'stamina-draught',
+    qty: 3,
+    after: [['A Stamina Draught gives back stamina mid-battle.', 'Pflug’s fighters wear you down.']],
+  }),
+  // Quarrytown.
+  T.gift('quarrytown', 'quarry-medic', 'Medic Zora', {
+    before: [['Poison is our hall’s whole game. Take these tonics.']],
+    item: 'remedy-tonic',
+    qty: 3,
+    after: [['Remedy Tonics heal and cure poison at once.']],
+  }),
+  // Portwatch.
+  T.gift('portwatch', 'portwatch-fishwife', 'Fishwife Marit', {
+    before: [['Two Kindrels fall twice as fast. Take these sparks.']],
+    item: 'rekindle-spark',
+    qty: 2,
+    after: [['A Rekindle Spark brings back a fainted Kindrel.', 'You’ll want them in doubles.']],
+  }),
+  // Timberfall.
+  T.gift('timberfall', 'timberfall-kiln-hand', 'Kiln hand Bozena', {
+    before: [['The last hall burns. This damp moss stops burns.']],
+    item: 'damp-moss',
+    after: [['Give the moss to a Kindrel to hold.', 'It can’t be burned while it holds it.']],
+  }),
 ];

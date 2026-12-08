@@ -2,6 +2,7 @@
  * Quarry Track (track R7): the desert road from Grainhold to Quarrytown. The dune belt at the west end is deep sand (slow going without the Dune Treads from Grainhold, but never a wall); scrub patches hold the walking habitat. An adit stair at the north-east leads down into the deep mines.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { IRON_CAPITAL_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -51,6 +52,9 @@ export const AREA = defineArea({
     { edge: 'right', areaId: 'quarrytown', offset: 0, range: [13, 18] },
   ],
   objects: [
+    // NPC-REGION: living NPCs and pickups.
+    pickup(54, 1, 'dune-orb', { qty: 2 }),
+    pickup(54, 23, 'remedy-tonic', { hidden: true }),
     { kind: 'sign', id: 'route-sign', x: 9, y: 12, text: 'Quarry Track. Deep sand behind you.' },
     { kind: 'npc', id: 'quarry-hiker', x: 6, y: 12, facing: 'right' },
   ],

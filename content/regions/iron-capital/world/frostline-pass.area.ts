@@ -2,6 +2,7 @@
  * Frostline Pass (track R7): the northern mountains, reached by the cliff above Depot Row. Snow drifts hold the walking habitat, the frozen tarn the cold water habitat; a bunker hatch at the north-east corner drops underground.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { IRON_CAPITAL_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -64,6 +65,9 @@ export const AREA = defineArea({
   ],
   seams: [{ edge: 'down', areaId: 'depot-row', offset: 0, range: [20, 25] }],
   objects: [
+    // NPC-REGION: living NPCs and pickups.
+    pickup(1, 38, 'deep-salve'),
+    pickup(42, 1, 'whole-tonic', { hidden: true }),
     { kind: 'sign', id: 'route-sign', x: 21, y: 38, text: 'Frostline Pass.' },
     { kind: 'item', id: 'spark-pickup', x: 38, y: 11, itemId: 'rekindle-spark' },
     { kind: 'npc', id: 'frost-hiker', x: 24, y: 36, facing: 'up' },

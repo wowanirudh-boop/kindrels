@@ -2,6 +2,7 @@
  * The bunker complex (track R7; world-regions draft §9): the old depot bunkers under Depot Row. The entry room is lit; the halls are dark (Glow Lantern). The barracks hold the walking habitat, the vault five dig spots. A hatch stair at the top climbs to Frostline Pass.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { IRON_CAPITAL_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -54,6 +55,9 @@ export const AREA = defineArea({
     },
   ],
   objects: [
+    // NPC-REGION: living NPCs and pickups.
+    pickup(33, 4, 'stamina-draught'),
+    pickup(3, 26, 'bright-rekindle', { hidden: true }),
     { kind: 'dig', id: 'dig-1', x: 6, y: 10 },
     { kind: 'dig', id: 'dig-2', x: 9, y: 12 },
     { kind: 'dig', id: 'dig-3', x: 12, y: 14 },
