@@ -19,7 +19,7 @@ import { starterLabel } from './story';
 
 export const STARTER_PICKER_CSS = `
 .kr-textbox--cards .kr-textbox__choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(var(--kr-dp) * 220)),1fr));gap:calc(var(--kr-dp) * 10)}
-.kr-textbox--cards .kr-textbox__choices .kr-btn{display:grid;grid-template-columns:auto 1fr;grid-auto-rows:auto;align-items:center;justify-items:start;
+.kr-textbox--cards .kr-textbox__choices .kr-btn{display:grid;grid-template-columns:auto minmax(0,1fr);grid-auto-rows:auto;align-items:center;justify-items:start;
   text-align:left;column-gap:calc(var(--kr-dp) * 10);row-gap:calc(var(--kr-dp) * 2);padding:calc(var(--kr-dp) * 8) calc(var(--kr-dp) * 12)}
 .kr-starter__art{grid-row:1/7;grid-column:1}
 .kr-starter__art .kr-portrait{background:var(--kr-paper-deep)}
@@ -30,7 +30,11 @@ export const STARTER_PICKER_CSS = `
 .kr-starter__vs--strong{color:#14622c}
 .kr-starter__vs--weak{color:#8a1c1c}
 .kr-starter__move{grid-column:2;font-size:var(--kr-fs-s);font-weight:700}
+.kr-textbox--cards .kr-textbox__choices .kr-btn > *{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.kr-starter__types{flex-wrap:wrap}
 .kr-root[data-kr-layout="portrait"] .kr-starter__lore{display:none}
+.kr-root[data-kr-layout="portrait"] .kr-textbox--cards .kr-textbox__choices{grid-template-columns:minmax(0,1fr)}
+.kr-root[data-kr-layout="portrait"] .kr-textbox--cards .kr-textbox__choices .kr-btn{grid-template-columns:auto minmax(0,1fr)}
 `;
 
 /** Types an attack of `types` hits for more, and attack types that hit `types` for more. */

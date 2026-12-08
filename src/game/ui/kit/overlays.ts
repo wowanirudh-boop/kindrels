@@ -270,6 +270,9 @@ export function textBox(kit: Kit, o: TextBoxOptions): Promise<number | null> {
       }),
     );
     if (o.choicesClass) box.classList.add(o.choicesClass);
+    // While choices wait, the box-wide advance control is no focus stop (FIX2: arrow keys moved
+    // focus onto it, so the ring vanished and Enter did nothing).
+    advance.hidden = true;
     const first = choices.firstElementChild && focusId(choices.firstElementChild);
     if (first) layer.focus(first, kit.input.lastDevice() !== 'touch');
   };
@@ -295,6 +298,7 @@ export function textBox(kit: Kit, o: TextBoxOptions): Promise<number | null> {
     speaker.hidden = !line.speaker;
     box.classList.toggle('kr-textbox--speaker', !!line.speaker);
     choices.replaceChildren();
+    advance.hidden = false;
     more.hidden = true;
     full = line.text;
     live.textContent = line.speaker
