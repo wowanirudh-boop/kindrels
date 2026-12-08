@@ -106,11 +106,12 @@ function stepTrigger(
   };
 }
 
-const quest = (id: string, title: string, stages: SideQuestDef['stages']): SideQuestDef => ({
+const quest = (id: string, title: string, giver: Giver, stages: SideQuestDef['stages']): SideQuestDef => ({
   id: `${R}-${id}`,
   region: R,
   side: true,
   title,
+  giver,
   stages,
 });
 
@@ -176,6 +177,11 @@ export const SPRING_QUEST = sideQuest(R, {
 
 // ---- Emberroot: the capped vent (battle) ----------------------------------------------------
 
+const VENT_GIVER: Giver = {
+  area: 'emberroot',
+  npc: 'emberroot-forge-keeper',
+  speaker: 'Forge-keeper Bettina',
+};
 const VENT = 'capped-vent';
 const VENT_STARTED = questFlag(VENT, 'started');
 const VENT_FOUND = questFlag(VENT, 'found');
@@ -183,7 +189,7 @@ const PELL = 'emberroot-surveyor-pell';
 const PELL_NAME = 'Surveyor Pell';
 
 export const VENT_QUEST = {
-  quest: quest(VENT, 'The capped vent', [
+  quest: quest(VENT, 'The capped vent', VENT_GIVER, [
     { label: 'Get Surveyor Pell to lift the cap on Emberroot’s east vent.', objective: { flag: VENT_FOUND } },
     { label: 'Tell the forge-keeper the vent is open.', objective: { flag: questFlag(VENT, 'done') } },
   ]),
@@ -191,7 +197,7 @@ export const VENT_QUEST = {
     giverTrigger({
       id: VENT,
       title: 'The capped vent',
-      giver: { area: 'emberroot', npc: 'emberroot-forge-keeper', speaker: 'Forge-keeper Bettina' },
+      giver: VENT_GIVER,
       ask: [
         [
           'My kilns draw heat from the east vent field.',
@@ -261,6 +267,11 @@ export const VENT_QUEST = {
 
 // ---- Mirror Lake: a lamp for the Star Watch (fetch) -----------------------------------------
 
+const AMBER_GIVER: Giver = {
+  area: 'mirror-lake-star-watch',
+  npc: 'mirror-lake-star-keeper',
+  speaker: 'Star-keeper Hedda',
+};
 const AMBER = 'star-amber';
 const AMBER_PICKUP = pickup(44, 17, 'glow-amber', {
   id: `quest-${AMBER}`,
@@ -268,7 +279,7 @@ const AMBER_PICKUP = pickup(44, 17, 'glow-amber', {
 });
 
 export const AMBER_QUEST = {
-  quest: quest(AMBER, 'A lamp for the Star Watch', [
+  quest: quest(AMBER, 'A lamp for the Star Watch', AMBER_GIVER, [
     {
       label: 'Find Glow Amber by the tarn on Glacier Steps.',
       objective: { flag: `${pickupTaken('glacier-steps', AMBER_PICKUP.id)} || ${questFlag(AMBER, 'done')}` },
@@ -282,7 +293,7 @@ export const AMBER_QUEST = {
     giverTrigger({
       id: AMBER,
       title: 'A lamp for the Star Watch',
-      giver: { area: 'mirror-lake-star-watch', npc: 'mirror-lake-star-keeper', speaker: 'Star-keeper Hedda' },
+      giver: AMBER_GIVER,
       ask: [
         [
           'The Watch lamp cracked in the cold snap. Without it',
@@ -310,13 +321,14 @@ export const AMBER_QUEST = {
 
 // ---- Reedmouth: the net-cutter (calm or catch) ----------------------------------------------
 
+const NETS_GIVER: Giver = { area: 'reedmouth', npc: 'reedmouth-net-mender', speaker: 'Net mender Gudrun' };
 const NETS = 'net-cutter';
 const NETS_STARTED = questFlag(NETS, 'started');
 const NETS_FOUND = questFlag(NETS, 'found');
 const ILSE = 'Netter Ilse';
 
 export const NET_QUEST = {
-  quest: quest(NETS, 'The net-cutter', [
+  quest: quest(NETS, 'The net-cutter', NETS_GIVER, [
     {
       label: 'Calm or catch the Kindrel cutting the nets at the Reedmouth landing.',
       objective: { flag: NETS_FOUND },
@@ -327,7 +339,7 @@ export const NET_QUEST = {
     giverTrigger({
       id: NETS,
       title: 'The net-cutter',
-      giver: { area: 'reedmouth', npc: 'reedmouth-net-mender', speaker: 'Net mender Gudrun' },
+      giver: NETS_GIVER,
       ask: [
         [
           'The fleet took our boats, so we fish with nets off the landing.',
@@ -390,6 +402,11 @@ export const NET_QUEST = {
 
 // ---- Rootgather: what the roots heard (story step) ------------------------------------------
 
+const ROOTS_GIVER: Giver = {
+  area: 'rootgather-root-house',
+  npc: 'rootgather-root-singer',
+  speaker: 'Root-singer Wenna',
+};
 const ROOTS = 'roots-heard';
 const ROOTS_STARTED = questFlag(ROOTS, 'started');
 const ROOTS_FOUND = questFlag(ROOTS, 'found');
@@ -397,7 +414,7 @@ const STORY_DONE = 'first-wilds-story-done';
 const ORIGIN_KEEPER = 'Origin keeper';
 
 export const ROOTS_QUEST = {
-  quest: quest(ROOTS, 'What the roots heard', [
+  quest: quest(ROOTS, 'What the roots heard', ROOTS_GIVER, [
     { label: 'Make the Origin Tree safe from the fleet’s dig.', objective: { flag: STORY_DONE } },
     { label: 'Ask the keeper at the Origin Tree what the roots heard.', objective: { flag: ROOTS_FOUND } },
     { label: 'Bring the root-singer the keeper’s answer.', objective: { flag: questFlag(ROOTS, 'done') } },
@@ -406,7 +423,7 @@ export const ROOTS_QUEST = {
     giverTrigger({
       id: ROOTS,
       title: 'What the roots heard',
-      giver: { area: 'rootgather-root-house', npc: 'rootgather-root-singer', speaker: 'Root-singer Wenna' },
+      giver: ROOTS_GIVER,
       ask: [
         [
           'The Listening Root went quiet when the fleet came to the great tree.',

@@ -8,7 +8,7 @@ and this folder.
 
 | Town | Theme and landmark | Layout shape (before → after) |
 |---|---|---|
-| Wayhearth | Hot-spring gate village; the spring with steam vents, the new bathhouse | Kept its own shape (gate road along the top third, spring south). Daub (adobe) houses, steam vents, a garden fence, an enterable bathhouse. |
+| Wayhearth | Hot-spring gate village; a hot stream running from the north rocks under the road's bridge into terraced pools | Was close to the other regions' gate villages (layout check 0.56–0.60 against four of them). Now: a gate square by the arch, one lane east over the stream's bridge (row 12 stays straight for the intro walk), daub houses scattered up the slope, the bathhouse by the pools, an enterable bathhouse. |
 | Emberroot | Forge town on a cooled lava flow; the **Old Hearth**, a sunken crater with fire bowls round the vent | Was the shared template (hall top-centre, straight road, centre plaza). Now: west causeway over a lava channel, road bending south round the crater, the hall on a basalt shelf to the north-east, smithy row on the lava bank, the fleet's fenced vent field in the south-east. Clay-red roofs. |
 | Stonecircle | The old meeting place; a real **ring of standing stones** round the green and the Speaking Stone | Was a straight cross of roads through a plaza with scattered stones. Now: four roads stop at the ring's four gates; an oval track runs round the green inside; drystone houses with slate roofs outside the ring; terra hall north-west; fenced fields south-east; the lore house south-west. |
 | Mirror Lake | Glacier lake; the **Star Watch** hut and a fishing pier | Kept its own shape (the lake fills the west half). Snow roofs, pines, ice pillars flanking the hall, a pier out over the lake, an enterable Star Watch. |
@@ -50,7 +50,7 @@ in front (the wake tile), the clerk in the gap of the store counter.
 | Glacier Steps | The Glow Amber by the tarn (Mirror Lake quest's fetch). |
 | Redrock Mesa | A fleet survey cart sunk in the dunes and its drover (the deep-sand gimmick in the world); he goes home once the dig is stopped. |
 | Brackwater Estuary | Ferry keeper Annick at the empty mooring: the fleet took the Reedmouth ferry (why only a skiff crosses); one-time beat; the ferry returns after the story. |
-| Greatroot Fringe | An Order scout watching the fleet picket from the ferns. |
+| Greatroot Fringe | An Order scout watching the fleet picket from the ferns; one-time beat (the scout hushes the player; uniforms beyond the root wall). |
 | Heartwood | A straggler from the drill column, sitting with a Kindrel that would not march; one-time beat (drums under the trees). |
 
 Route and town trainers' intros were rewritten (22 of them) to talk about local events: the
@@ -76,7 +76,24 @@ Economy: healing items and one held item each; no crest manual, no catalyst, no 
 (`trainers/quests.ts`), unplaced, battled from the quest NPC's script, band [100, 140] at
 story 60 like Cinderfall Road's trainers.
 
-## Needs from CORE
+## TOWNLIFE-CORE merged
+
+`claude/townlife-core` (625082d) is merged in. Every quest definition carries its `giver`; the
+route beats are exported as `FIRST_WILDS_BEATS` (the loader reads `*_BEATS`). Correction: in the
+first DONE commit (7db6e62) they were not wired in at all (an edit to `story/index.ts` silently
+missed), so the five arrival beats did not play there; they play now, and the core's route
+check, which reads the game's own trigger list, confirms every First Wilds route has a beat. With `TOWNLIFE_ENFORCE=1`, First Wilds has no offender left in any of the
+four checks (similar towns, bare routes, towns without a quest giver, cloned rooms). `BASELINE`
+in `tests/sim/townlife/config.ts` lowered to the counts with this branch: similar town pairs
+65 → 58, routes without a beat 35 → 30, towns without a quest giver 39 → 34, cloned rooms
+100 → 88.
+
+Not yet moved onto the core API (works as is; a follow-up could adopt it): the quests use this
+region's own builder (`world/quests.ts`) rather than `questChain`; the rooms use
+`world/interiors.ts` rather than the `style` option; people do not yet use NPC `when` (a
+returning Lorcan, a picket that steps aside); the services keep the 5 × 4 footprint.
+
+## Needs from CORE (written before TOWNLIFE-CORE landed; 1–4 are now provided by it)
 
 1. **NPC visibility on a flag** (`when` on `npc` objects, as items have). Without it a missing
    person cannot come home, a roadblock person cannot step aside, and escort quests cannot be
@@ -111,7 +128,8 @@ story 60 like Cinderfall Road's trainers.
 ## Tests run
 
 - `npm run check` (typecheck, lint, layers, purity, namescan, every unit test): green on the
-  final tree, 297 files, 4435 passed, 1 expected fail, 14 skipped. (dependency-cruiser prints a
+  final tree (with TOWNLIFE-CORE merged), 303 files, 4484 passed, 1 expected fail, 14 skipped;
+  `tests/sim/townlife` included, and green with `TOWNLIFE_ENFORCE=1` for every First Wilds town and route. (dependency-cruiser prints a
   TypeScript-version warning on `main` too.)
 - Quests end to end on the real region triggers (a throwaway engine test, not committed since
   `tests/` is not this track's): each of the six quests runs ask → step → hand-in, its stages
