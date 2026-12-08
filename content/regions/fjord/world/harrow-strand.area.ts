@@ -55,6 +55,15 @@ export const AREA = defineArea({
   objects: [
     { kind: 'sign', id: 'route-sign', x: 3, y: 13, text: 'Harrow Strand. Mind the surf.' },
     // NPC-REGION: living NPCs and pickups.
+    // TOWNLIFE: a ferry passenger camping by the road; Skerry's perch (the gull post's catch quest).
+    { kind: 'npc', id: 'passenger-ruth', x: 5, y: 13, facing: 'right' },
+    {
+      kind: 'sign',
+      id: 'gull-perch',
+      x: 47,
+      y: 7,
+      text: 'A tall post on the sand, white with gull feathers.',
+    },
     pickup(56, 7, 'field-orb', { qty: 2 }),
     pickup(3, 26, 'mending-salve'),
     pickup(21, 27, 'keen-orb', { hidden: true }),

@@ -10,7 +10,7 @@ export const AREA = defineArea(
     name: 'Gull loft',
     ground: ['WWWWWWWWW', 'WWWWWWWWW', 'WFpFpFpFW', 'WpppppppW', 'WSppppppW', 'WSppppppW', 'WWWWDWWWW'],
     objects: [
-      { kind: 'npc', id: 'gull-keeper-inga', x: 5, y: 3, facing: 'down' },
+      { kind: 'npc', id: 'gull-keeper-torhild', x: 5, y: 3, facing: 'down' },
       {
         kind: 'sign',
         id: 'notice',

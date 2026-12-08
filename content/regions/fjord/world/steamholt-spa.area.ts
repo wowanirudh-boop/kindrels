@@ -18,7 +18,7 @@ export const AREA = defineArea(
       'WWWWWWDWWWWWW',
     ],
     objects: [
-      { kind: 'npc', id: 'bath-keeper-hedda', x: 5, y: 4, facing: 'down' },
+      { kind: 'npc', id: 'bath-keeper-gunhild', x: 5, y: 4, facing: 'down' },
       { kind: 'npc', id: 'soaking-miner', x: 11, y: 4, facing: 'left' },
       {
         kind: 'sign',

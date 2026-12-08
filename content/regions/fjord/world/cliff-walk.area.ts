@@ -96,6 +96,8 @@ export const AREA = defineArea({
     },
     { kind: 'sign', id: 'hall-sign', x: 19, y: 13, text: 'Wind Roost Hall: air.' },
     // NPC-REGION: living NPCs and pickups.
+    // TOWNLIFE: a Front lookout hands out leaflets by the whale-bone arch.
+    { kind: 'npc', id: 'front-lookout-freya', x: 39, y: 11, facing: 'down' },
     pickup(2, 27, 'mending-salve', { qty: 2 }),
     pickup(57, 5, 'keen-orb', { hidden: true }),
   ],
