@@ -1,11 +1,13 @@
 /**
  * Town density (track TOWNS): every district of the Iron Capital, the Starwell Desert and the
- * First Wilds has at least what Tidewater's Stiltmoor offers — a healer, a shop at a counter,
+ * First Wilds has at least what Tidewater's Stiltmoor offers — a healer, a shop at a counter
+ * (indoors, in a mending house and a store, once a town is converted),
  * townsfolk with lines, signs — and every person standing in it can be talked to. Lines pass
  * the story's tone lint, story branches read only the region's own flags, and the healer runs
  * the game's heal command.
  */
 import { describe, expect, it } from 'vitest';
+import { mendingHouseId, SERVICE_DOOR, storeId } from '../../../content/_lib/services';
 import { TOWN_HEAL_COMMAND, type TownTrigger } from '../../../content/_lib/townsfolk';
 import { STORY_BANNED_WORDS } from '../../../content/story/tone';
 import type { AreaId, RegionId } from '../../../src/contracts/ids';
@@ -97,21 +99,32 @@ for (const [region, towns] of Object.entries(DISTRICTS)) {
           expect(a.objects.filter((o) => o.kind === 'sign').length).toBeGreaterThanOrEqual(3);
         });
 
+        // A town converted by its WD track keeps the healer and the clerk indoors, in its
+        // mending house and store (`content/_lib/services.ts`, owner direction v0.62).
+        const indoors = a.warps.some((w) => w.id === SERVICE_DOOR.care);
+        const careArea = indoors ? mendingHouseId(id) : id;
+        const storeArea = indoors ? storeId(id) : id;
+        const inArea = (areaId: string) =>
+          triggers.filter((t) => t.areaId === areaId).filter(isTown) as unknown as TownTrigger[];
+
         it('has a healer who heals and sets the respawn here', () => {
-          const healers = town.filter((t) => t.role === 'healer');
+          const healers = inArea(careArea).filter((t) => t.role === 'healer');
           expect(healers.length).toBeGreaterThanOrEqual(1);
+          if (indoors) expect(town.filter((t) => t.role === 'healer')).toEqual([]);
           for (const h of healers) {
             expect(h.script.some((c) => c.cmd === TOWN_HEAL_COMMAND)).toBe(true);
-            expect(h.script.some((c) => c.cmd === 'setRespawn' && c.area === id)).toBe(true);
+            expect(h.script.some((c) => c.cmd === 'setRespawn' && c.area === careArea)).toBe(true);
           }
         });
 
         it('has a shop clerk at a counter', () => {
-          const shops = town.filter((t) => t.role === 'shop');
+          const shops = inArea(storeArea).filter((t) => t.role === 'shop');
           expect(shops.length).toBeGreaterThanOrEqual(1);
+          if (indoors) expect(town.filter((t) => t.role === 'shop')).toEqual([]);
+          const shopArea = area(storeArea);
           for (const s of shops) {
             expect(s.script.some((c) => c.cmd === 'shop' && c.shop === id)).toBe(true);
-            const o = npcs.find((n) => n.id === s.target);
+            const o = shopArea.objects.find((n) => n.kind === 'npc' && n.id === s.target);
             expect(o, s.target).toBeDefined();
             if (!o) continue;
             const nearCounter = [
@@ -121,7 +134,8 @@ for (const [region, towns] of Object.entries(DISTRICTS)) {
               [0, -1],
             ].some(
               ([dx = 0, dy = 0]) =>
-                a.tiles[a.ground[(o.y + dy) * a.width + o.x + dx] ?? -1]?.key === 'counter',
+                shopArea.tiles[shopArea.ground[(o.y + dy) * shopArea.width + o.x + dx] ?? -1]?.key ===
+                'counter',
             );
             expect(nearCounter, `${s.target} stands at a counter`).toBe(true);
           }

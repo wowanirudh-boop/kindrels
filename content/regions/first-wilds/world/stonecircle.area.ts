@@ -3,10 +3,10 @@
  * and the Dune Treads are handed over here; roads lead north (cold), south (arid) and east
  * (coast).
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { FIRST_WILDS_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'stonecircle',
   regionId: 'first-wilds',
   kind: 'town',
@@ -23,9 +23,9 @@ export const AREA = defineArea({
     '#,,,LLLLLLLLLLLLL,,,,,___,,,,,HHHHHHH,,,,,,,,,##',
     '#,#,LLLLLLLLLLLLL,,,,,___,,,,,HHHHHHH,,,,,,,,,##',
     '#,,,LLLLLLDLLLLLL,,,,,___,,,,,,,,,,,,,,,,,,,,,##',
-    '##,,,,,,,___,,,,,,,,,,___,,,,,HHHHHH,,HHHHH,,,##',
-    '##,,,,,,,___,,,,,,,,,,___,,,,,HHHHHH,,HHHHH,,,,#',
-    '#,,,,,,,,___,,,,,,,,z,___,,z,,kk,kkk,,HHHHH,,,,#',
+    '##,,,,,,,___,,,,,,,,,,___,,,,,HHHHH,,,HHHHH,,,##',
+    '##,,,,,,,___,,,,,,,,,,___,,,,,HHHHH,,,HHHHH,,,,#',
+    '#,,,,,,,,___,,,,,,,,z,___,,z,,kk,kk,,,HHHHH,,,,#',
     '#,,,,,,,,___,,,,,zPPPPPPPPPPPPz,,,,,,,,,,,,,,,##',
     '#,#,,,,,,___,,,,,PPPPPPPPPPPPP,,,,,,,,,,,,,,,,##',
     '#,#,,,,,,___,,,,,PPPPPPPPPPPPP,,,,,,,,,,,,,,,,,#',
@@ -59,7 +59,7 @@ export const AREA = defineArea({
     '    rrrrrrrrrrrrr             rrrrrrr           ',
     '    rrrrrrrrrrrrr             rrrrrrr           ',
     '                                                ',
-    '                              rrrrrr  rrrrr     ',
+    '                              rrrrr   rrrrr     ',
     '                                      rrrrr     ',
     '                                                ',
     '                                                ',
@@ -114,15 +114,6 @@ export const AREA = defineArea({
     { kind: 'item', id: 'skiff-rack', x: 37, y: 14, itemId: 'reed-skiff', via: 'npc' },
     { kind: 'npc', id: 'sand-trader', x: 40, y: 18, facing: 'up' },
     { kind: 'item', id: 'tread-crate', x: 41, y: 18, itemId: 'dune-treads', via: 'npc' },
-    { kind: 'npc', id: 'stonecircle-healer', x: 40, y: 12, facing: 'down' },
-    { kind: 'npc', id: 'stonecircle-shop-clerk', x: 32, y: 11, facing: 'down' },
-    {
-      kind: 'sign',
-      id: 'shop-sign',
-      x: 36,
-      y: 11,
-      text: 'Shop: orbs, salves and charms, carried in by cart.',
-    },
     { kind: 'npc', id: 'stonecircle-camp-forager', x: 5, y: 20, facing: 'right' },
     {
       kind: 'sign',
@@ -143,3 +134,6 @@ export const AREA = defineArea({
   ],
   spawn: { x: 2, y: 16, facing: 'right' },
 });
+
+/** The mending house and the store (track WD-first-wilds, `content/_lib/services.ts`). */
+export const AREA = withServices(TOWN, { care: { x: 38, y: 8 }, store: { x: 30, y: 8 } });

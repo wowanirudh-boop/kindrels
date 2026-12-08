@@ -1,11 +1,13 @@
 /**
  * The First Wilds entry (track ENTRY-first-wilds): the hub's arch opens into Wayhearth, a
- * friendly gate village with a healer, a shop and people with lines, no hall and no wild
- * grass; every town in the region has a healer, a shop and at least six townsfolk; every route
+ * friendly gate village with a mending house by the gate, a store and people with lines, no hall
+ * and no wild grass; every town in the region has a mending house with a healer inside, a store
+ * with a clerk inside (track WD-first-wilds) and at least six townsfolk; every route
  * has a traveller with tips; nobody stands on water or a wall; and the region intro (a title
  * card, then the gate warden's short boxes and the first goal) plays once on first entry.
  */
 import { describe, expect, it } from 'vitest';
+import { mendingHouseId, SERVICE_DOOR, storeId } from '../../../content/_lib/services';
 import type { TownTrigger } from '../../../content/_lib/townsfolk';
 import { FIRST_WILDS_REGION } from '../../../content/regions/first-wilds/region';
 import { firstWildsStoryTriggers } from '../../../content/regions/first-wilds/story';
@@ -71,15 +73,29 @@ describe('the First Wilds gate village', () => {
     expect(a.seams.map((s) => s.areaId)).toEqual(['emberroot']);
   });
 
-  it('has a healer, a shop and at least six townsfolk', () => {
-    expect(folkIn(GATE, 'healer')).toHaveLength(1);
-    expect(folkIn(GATE, 'shop')).toHaveLength(1);
+  it('has a mending house, a store and at least six townsfolk', () => {
+    expect(folkIn(GATE, 'healer')).toEqual([]);
+    expect(folkIn(GATE, 'shop')).toEqual([]);
+    expect(folkIn(mendingHouseId(GATE), 'healer')).toHaveLength(1);
+    expect(folkIn(storeId(GATE), 'shop')).toHaveLength(1);
     expect(folkIn(GATE, 'townsfolk').length).toBeGreaterThanOrEqual(6);
   });
 
-  it('has townsfolk who say where the healer, the wild Kindrels and the first hall are', () => {
+  it('puts the mending house door a short walk from the arch, with its sign in front', () => {
+    const a = area(GATE);
+    const door = a.warps.find((w) => w.id === SERVICE_DOOR.care);
+    expect(door?.to.areaId).toBe(mendingHouseId(GATE));
+    if (!door) return;
+    // Within a dozen steps of where the arch drops the player, in the same screen.
+    expect(Math.abs(door.x - a.spawn.x) + Math.abs(door.y + 1 - a.spawn.y)).toBeLessThanOrEqual(12);
+    const sign = a.objects.find((o) => o.kind === 'sign' && o.id === 'mending-house-sign');
+    expect(sign && Math.abs(sign.x - door.x) + Math.abs(sign.y - door.y)).toBeLessThanOrEqual(2);
+  });
+
+  it('has townsfolk who say where the mending house, the wild Kindrels and the first hall are', () => {
     const text = JSON.stringify(folkIn(GATE, 'townsfolk').map((t) => t.script)).toLowerCase();
-    expect(text).toContain('healer');
+    expect(text).toContain('mending house');
+    expect(text).toContain('red roof');
     expect(text).toContain('cinderfall road');
     expect(text).toContain('emberroot');
     expect(text).toContain('fire');
@@ -89,9 +105,10 @@ describe('the First Wilds gate village', () => {
 
 describe('every First Wilds town and route', () => {
   for (const id of TOWNS)
-    it(`${id} has a healer, a shop and six or more townsfolk`, () => {
-      expect(folkIn(id, 'healer').length, id).toBeGreaterThanOrEqual(1);
-      expect(folkIn(id, 'shop').length, id).toBeGreaterThanOrEqual(1);
+    it(`${id} has a mending house, a store and six or more townsfolk`, () => {
+      expect(folkIn(mendingHouseId(id), 'healer').length, id).toBe(1);
+      expect(folkIn(storeId(id), 'shop').length, id).toBe(1);
+      expect(folkIn(mendingHouseId(id), 'townsfolk').length, id).toBe(2);
       expect(folkIn(id, 'townsfolk').length, id).toBeGreaterThanOrEqual(6);
     });
 
@@ -191,11 +208,12 @@ describe('the First Wilds region intro', () => {
     expect(lintScriptTone(FIRST_WILDS_INTRO.script, { banned: STORY_BANNED_WORDS })).toEqual([]);
   });
 
-  it('covers the region, its trouble, the healer and the first hall, then names a goal', () => {
+  it('covers the region, its trouble, the mending house and the first hall, then names a goal', () => {
     const text = FIRST_WILDS_INTRO_BOXES.map((b) => b.join(' ')).join('\n');
     expect(text).toMatch(/Kindrels began here/);
     expect(text).toMatch(/Iron Fleet/);
-    expect(text).toMatch(/healer/);
+    expect(text).toMatch(/mending house/);
+    expect(text).toMatch(/red roof by the gate/);
     expect(text).toMatch(/hall is in Emberroot/);
     expect(text).toMatch(/Fire/);
     expect(FIRST_WILDS_FIRST_GOAL.join(' ')).toMatch(/^Head east to Emberroot/);
