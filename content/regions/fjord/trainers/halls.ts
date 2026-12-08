@@ -33,6 +33,7 @@ const harrow = {
     members: [m('kelpcalf'), m('eiderpuff'), m('langlet'), m('kryokit')],
     intro: ['The squall turns twice a day in Harrowhaven.', 'Let us see which way it turns for you.'],
     defeat: ['You read the weather better than I called it.', 'Take the Squall Crest.'],
+    after: ['The next hall is in Pinecrest, past Heather Moor. Ghost type.'],
   }),
   juniors: [
     trainer({
@@ -46,6 +47,7 @@ const harrow = {
       members: [m('kelpcalf'), m('hoarsprig')],
       intro: ['Rain first, then the master.'],
       defeat: ['Soaked through. Go on, then.'],
+      after: ['Rain makes Water moves stronger. Electric still cuts through.'],
     }),
     trainer({
       id: 'fjord-hall-harrow-2',
@@ -58,6 +60,7 @@ const harrow = {
       members: [m('langlet'), m('crysflit')],
       intro: ['Sleet slows everything down. Even you.'],
       defeat: ['Not slow enough, it seems.'],
+      after: ['Sleet chips at you each turn. Don’t drag the fight out.'],
     }),
     trainer({
       id: 'fjord-hall-harrow-3',
@@ -70,6 +73,7 @@ const harrow = {
       members: [m('kryokit'), m('eiderpuff')],
       intro: ['I watch the sky so Sigrun does not have to.'],
       defeat: ['The sky did not warn me about you.'],
+      after: ['Sigrun is waiting at the back. She calls the squall first.'],
     }),
   ],
 };
@@ -89,6 +93,7 @@ const pinecrest = {
     members: [m('kirkskate'), m('lurewisp'), m('newtflick'), m('threnwhelp')],
     intro: ['Sit a while. The bell rings when it is ready.', 'So do my Kindrels.'],
     defeat: ['Patience answered patience.', 'The Hush Crest is yours.'],
+    after: ['Windroost Hall is next, on the Cliff Walk. Air Kindrels.'],
   }),
   juniors: [
     trainer({
@@ -102,6 +107,7 @@ const pinecrest = {
       members: [m('inkwisp'), m('jinxnip')],
       intro: ['Mind the candles. They go out when you lose.'],
       defeat: ['Dark already? That was quick.'],
+      after: ['Normal moves pass through my Kindrels. Bring Dark ones.'],
     }),
     trainer({
       id: 'fjord-hall-pinecrest-2',
@@ -114,6 +120,7 @@ const pinecrest = {
       members: [m('kirkskate'), m('lurewisp')],
       intro: ['I sweep this hall every evening. You are in the way.'],
       defeat: ['Fine. Walk on, then.'],
+      after: ['I ring the small bell. Halvard rings the big one.'],
     }),
     trainer({
       id: 'fjord-hall-pinecrest-3',
@@ -126,6 +133,7 @@ const pinecrest = {
       members: [m('limbopus'), m('newtflick')],
       intro: ['You cannot hit what you cannot see.'],
       defeat: ['You saw well enough.'],
+      after: ['The mist hides Ghost Kindrels. Dark moves find them.'],
     }),
   ],
 };
@@ -145,6 +153,7 @@ const windroost = {
     members: [m('leewing'), m('lomskitter'), m('firnfinch'), m('nettlepuff'), m('twillow', 'typhillow')],
     intro: ['The wind off these cliffs never waits.', 'Neither will I.'],
     defeat: ['You kept your feet in my gale.', 'The Gale Crest, with my respect.'],
+    after: ['Beaconholm is at the top of the walk. Its hall is Metal.'],
   }),
   juniors: [
     trainer({
@@ -158,6 +167,7 @@ const windroost = {
       members: [m('leewing'), m('nettlepuff')],
       intro: ['Up here, the first strike is the only strike.'],
       defeat: ['Then I struck second.'],
+      after: ['Electric and Ice moves knock fliers down fast.'],
     }),
     trainer({
       id: 'fjord-hall-windroost-2',
@@ -170,6 +180,7 @@ const windroost = {
       members: [m('lomskitter'), m('tizzfly')],
       intro: ['Feel that draught? Brynja keeps the doors open.'],
       defeat: ['Blown clean off the ledge.'],
+      after: ['The updraft is stronger at the top. Hold on to your hat.'],
     }),
     trainer({
       id: 'fjord-hall-windroost-3',
@@ -182,6 +193,7 @@ const windroost = {
       members: [m('firnfinch'), m('eiderpuff')],
       intro: ['My birds have watched you since the stairs.'],
       defeat: ['They will watch you leave, too.'],
+      after: ['My gulls nest on the ledge. Don’t step on the eggs.'],
     }),
   ],
 };
@@ -201,6 +213,7 @@ const beaconholm = {
     members: [m('lockantler'), m('lindhelm'), m('leadwart'), m('zincoil'), m('lodestride')],
     intro: ['Miners built this hall, stone by stone.', 'Hit it as hard as you like.'],
     defeat: ['Honest work, that. The Anvil Crest is yours.'],
+    after: ['Go on to Steamholt, past the glacier and the vents. Fire hall.'],
   }),
   juniors: [
     trainer({
@@ -214,6 +227,7 @@ const beaconholm = {
       members: [m('zincoil'), m('leadwart')],
       intro: ['Every dent tells me something. Make one.'],
       defeat: ['That one tells me plenty.'],
+      after: ['Metal shrugs off most things. Fire, though, it does not like.'],
     }),
     trainer({
       id: 'fjord-hall-beaconholm-2',
@@ -226,6 +240,7 @@ const beaconholm = {
       members: [m('lockantler'), m('cogwhorl')],
       intro: ['Hold still. This needs a steady seam.'],
       defeat: ['Seam split. Good hit.'],
+      after: ['A Fighting move cracks a weld. Remember that for Torvald.'],
     }),
     trainer({
       id: 'fjord-hall-beaconholm-3',
@@ -238,6 +253,7 @@ const beaconholm = {
       members: [m('jagscale', 'jagbastion'), m('clackpip')],
       intro: ['Heavy loads, heavy hitters. Ready?'],
       defeat: ['Dropped the load. Torvald is up the ramp.'],
+      after: ['Torvald has the heaviest team in the isles. Bring Fire.'],
     }),
   ],
 };
@@ -264,6 +280,7 @@ const steamholt = {
     ],
     intro: ['Welcome, welcome! Towels by the door.', 'Now then. Let us turn up the heat.'],
     defeat: ['Ha! You kept your head in the steam.', 'The Ember Crest. Come back for a bath.'],
+    after: ['Last hall is Northsound, over the Basalt Flats. Two on two.'],
   }),
   juniors: [
     trainer({
@@ -277,6 +294,7 @@ const steamholt = {
       members: [m('kettoad'), m('quagback')],
       intro: ['The water is lovely. The battle is not.'],
       defeat: ['Out you go, then. Mind the steps.'],
+      after: ['Water and Rock moves keep this hall cool.'],
     }),
     trainer({
       id: 'fjord-hall-steamholt-2',
@@ -289,6 +307,7 @@ const steamholt = {
       members: [m('logcub'), m('kolskink')],
       intro: ['I keep the boilers fed. You look like fuel.'],
       defeat: ['Burnt out. Fair enough.'],
+      after: ['Burns wear you down. A Remedy Tonic clears them.'],
     }),
     trainer({
       id: 'fjord-hall-steamholt-3',
@@ -301,6 +320,7 @@ const steamholt = {
       members: [m('charlug', 'chartusk'), m('oasthatch', 'oastcrown')],
       intro: ['Ottilie smiles. I do not. Let us begin.'],
       defeat: ['All right. I smiled a little.'],
+      after: ['Ottilie hits hard first. Lead with your toughest Kindrel.'],
     }),
   ],
 };
@@ -328,6 +348,7 @@ const northsound = {
     ],
     intro: ['Two pilots, one crew.', 'You steer, we answer. Ready to cast off?'],
     defeat: ['Clean crossing. The Tide Crest is yours.', 'Northsound will remember this.'],
+    after: ['Six crests. The arena gate is in the yard here. Go win it.'],
   }),
   juniors: [
     trainer({
@@ -342,6 +363,7 @@ const northsound = {
       members: [m('kipscut'), m('lunspur')],
       intro: ['Two of us, two of yours. Fair is fair.'],
       defeat: ['Overboard, both of us.'],
+      after: ['In pairs, pick two Kindrels that cover each other.'],
     }),
     trainer({
       id: 'fjord-hall-northsound-2',
@@ -355,6 +377,7 @@ const northsound = {
       members: [m('kvalfin'), m('quiddle')],
       intro: ['On this deck, everyone pulls together.'],
       defeat: ['You pulled harder.'],
+      after: ['A move that hits both foes saves a whole turn.'],
     }),
     trainer({
       id: 'fjord-hall-northsound-3',
@@ -368,6 +391,7 @@ const northsound = {
       members: [m('lithgaze'), m('crysflit')],
       intro: ['I have charted every line you could take.'],
       defeat: ['Except that one. Noted.'],
+      after: ['Protect your partner. A fainted ally leaves you alone.'],
     }),
   ],
 };
