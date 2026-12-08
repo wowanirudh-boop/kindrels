@@ -14,7 +14,8 @@ export const FIRST_OPPONENT_TIERS: readonly EntrantTier[] = Object.freeze(['D', 
 /**
  * S entrants may not meet the player before this round (integrator ruling P6, provisional, track
  * T25c): no S entrant in the player's block of 2^(round − 1) slots. Applied when the bracket has
- * more rounds than that, so smaller brackets keep their S entrants.
+ * more rounds than that and more such blocks than S entrants, so smaller brackets keep their S
+ * entrants.
  */
 export const S_FROM_ROUND = 4;
 /** The strongest entrant in the player's opposite half must be at least this tier. */
@@ -91,7 +92,9 @@ export function checkDraw(
   if (!first || !FIRST_OPPONENT_TIERS.includes(first.tier))
     return { ok: false, reason: `first opponent is tier ${first?.tier ?? '?'}` };
   const block = 2 ** (S_FROM_ROUND - 1);
-  if (roundCount(size) > S_FROM_ROUND - 1 && size > block) {
+  // Only where an S-free block can exist: with S entrants in separate quarters, a 32-slot
+  // bracket's blocks of 8 are its quarters, so every block holds one.
+  if (roundCount(size) > S_FROM_ROUND - 1 && size > block && size / block > sCount) {
     const start = p - (p % block);
     if (slots.slice(start, start + block).some((id) => id !== player && byId.get(id)?.tier === 'S'))
       return { ok: false, reason: `an S entrant could meet the player before round ${S_FROM_ROUND}` };
