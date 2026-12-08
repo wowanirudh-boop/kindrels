@@ -131,6 +131,8 @@ export function townsfolkFor(region: RegionId) {
     ): TownTrigger[] {
       const areaId = mendingHouseId(town);
       const speaker = o.healer ?? 'Healer';
+      // Shorthand `then` (a `then:` key reads as a thenable): nothing once the region's healer is met.
+      const then: EventCmd[] = [];
       const healer: TownTrigger = {
         id: `${areaId}-${SERVICE_NPCS.healer}`,
         on: 'interact',
@@ -142,7 +144,7 @@ export function townsfolkFor(region: RegionId) {
           {
             cmd: 'if',
             when: healerMetFlag(region),
-            then: [],
+            then,
             else: [say(speaker, FIRST_HEALER_BOX), { cmd: 'setFlag', flag: healerMetFlag(region) }],
           },
           say(speaker, o.greeting),

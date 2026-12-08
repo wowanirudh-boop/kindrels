@@ -117,7 +117,9 @@ test('keyboard: type a name, confirm, Change and Esc go back with choices kept, 
   expect(errors).toEqual([]);
 });
 
-test('a burst of Enter stays on step 1; Esc there returns to the title without a game', async ({ page }, info) => {
+test('a burst of Enter stays on step 1; Esc there returns to the title without a game', async ({
+  page,
+}, info) => {
   test.skip(info.project.name !== 'desktop', 'a keyboard check');
   const errors = watchErrors(page);
   await page.goto('/?test=1&speed=0&seed=3');
