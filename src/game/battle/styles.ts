@@ -34,6 +34,10 @@ export const BATTLE_CSS = `
 .kb-opt__hint--weak{color:#7a4a00;background:#fbecd2}
 .kb-opt__hint--none{color:#8a1c1c;background:#f8dede}
 .kb-opt__hint--even{color:#3c3a36;background:#efebe3}
+.kb-opt__catch{font-weight:800;padding:0 ${dp(5)};border-radius:${dp(6)}}
+.kb-opt__catch--low{color:#8a1c1c;background:#f8dede}
+.kb-opt__catch--fair{color:#7a4a00;background:#fbecd2}
+.kb-opt__catch--good{color:#14622c;background:#dff3e3}
 .kb-opt__power{color:var(--kr-ink-soft)}
 .kb-opt__info{flex-basis:100%;font-weight:600;color:var(--kr-ink-soft);font-size:var(--kr-fs-xs);line-height:1.25}
 .kb-plate__barlabel{font-size:var(--kr-fs-xs);font-weight:800;color:#1f6f9f;flex:none;line-height:1}

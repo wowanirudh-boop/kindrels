@@ -433,11 +433,35 @@ export class CommandPanel {
         ? h('span', {}, bt('cmd.priority', { p: o.priority > 0 ? `+${o.priority}` : `${o.priority}` }))
         : null,
       o.targets.kind === 'none' && o.targets.note ? h('span', {}, o.targets.note) : null,
+      o.group === 'capture' ? this.catchHint() : null,
       // Items, orbs, Rest, Strain and Calls explain themselves (UX1); moves use the ticker line.
       !o.moveId && (o.info ?? this.callInfo(o))
         ? h('span', { class: 'kb-opt__info' }, (o.info ?? this.callInfo(o)) as string)
         : null,
     ];
+  }
+
+  /**
+   * How likely an orb is to hold, from what the player sees (FIX2; playtests: orbs failed at
+   * full HP with no feedback): the foe's HP and status, the terms of the capture odds
+   * (src/engine/progression/capture/odds.ts) the screen shows. Null with no single live foe.
+   */
+  private catchHint(): HTMLElement | null {
+    const foes = this.builder?.view.foe.active.filter((f) => f && f.hpPct > 0) ?? [];
+    const foe = foes.length === 1 ? foes[0] : undefined;
+    if (!foe) return null;
+    const statusBonus = foe.status !== null;
+    const kind =
+      foe.hpPct <= 30 || (statusBonus && foe.hpPct <= 60)
+        ? 'good'
+        : foe.hpPct <= 60 || statusBonus
+          ? 'fair'
+          : 'low';
+    return h(
+      'span',
+      { class: `kb-opt__catch kb-opt__catch--${kind}`, dataset: { catch: kind } },
+      bt(`catch.${kind}`),
+    );
   }
 
   /** What a Call does, from its effects (UX1: the Call list had names and costs only). */
@@ -510,7 +534,9 @@ export class CommandPanel {
       capture.length
         ? this.btn(bt('cmd.capture'), () => this.go({ m: 'list', i, group: 'capture', from: self }), {
             id: 'capture',
-            ...(capture.every((o) => o.disabledReason) ? { reason: bt('why.noOrbs') } : {}),
+            ...(capture.every((o) => o.disabledReason)
+              ? { reason: bt('why.noOrbs') }
+              : { meta: [this.catchHint()] }),
             chosen: kind === 'capture',
           })
         : null,

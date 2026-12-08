@@ -70,7 +70,7 @@ const enrolment = scene('hub-chapter-0-enrolment', 'hub', 'true', [
 const rivals = scene('hub-chapter-0-rivals', 'hub', 'true', [
   ask(
     'ashdown',
-    'Well done! Ready to meet your classmates? They’re new this term too.',
+    'There you are! Ready to meet your classmates? They’re new this term too.',
     ['Sure!', 'Are they nice?'],
     [[], [say('theo', 'Mostly. Cassia takes some getting used to.')]],
   ),

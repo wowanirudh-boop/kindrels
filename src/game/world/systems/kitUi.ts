@@ -25,6 +25,13 @@ export function setChoiceEnhancer(e: ChoiceEnhancer | null): void {
   enhancer = e;
 }
 
+let portrait: ((speaker: string) => HTMLElement | null) | null = null;
+/** Sets (or clears) who has a picture above the dialogue box; the play loop sets the cast's. */
+export function setSpeakerPortrait(fn: ((speaker: string) => HTMLElement | null) | null): void {
+  portrait = fn;
+}
+const withPortrait = () => (portrait ? { portrait } : {});
+
 export function createKitUi(doc: Document = document): WorldUi {
   const root = h('div', {
     class: 'kr-world-ui',
@@ -46,6 +53,7 @@ export function createKitUi(doc: Document = document): WorldUi {
       await textBox(kit, {
         lines: [{ ...(speaker ? { speaker } : {}), text: one(lines) }],
         speed: playPrefs().textSpeed,
+        ...withPortrait(),
       });
     },
     async choose(speaker, lines, options) {
@@ -61,6 +69,7 @@ export function createKitUi(doc: Document = document): WorldUi {
           lines: [{ ...prompt, choices: [...options] }],
           // A line repeated from the box before (or after "look again") is shown at once.
           speed: repeated || round > 0 ? 3 : playPrefs().textSpeed,
+          ...withPortrait(),
           ...(e
             ? {
                 decorate: (b, ci) => e.decorate(b, ci),

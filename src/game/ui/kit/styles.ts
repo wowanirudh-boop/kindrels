@@ -142,6 +142,8 @@ export const KIT_CSS = `
 .kr-textbox--speaker{margin-top:${dp(18)};padding-top:${dp(20)}}
 .kr-textbox__advance{position:absolute;inset:0;background:none;border:0;border-radius:inherit;cursor:pointer}
 .kr-root .kr-textbox__advance[data-kr-ring],.kr-root .kr-textbox__advance:focus-visible{box-shadow:none}
+.kr-textbox__portrait{position:absolute;right:${dp(18)};bottom:calc(100% + ${dp(3)});width:${dp(72)};height:${dp(84)};background:var(--kr-paper);border:${dp(3)} solid var(--kr-ink);border-radius:${dp(12)} ${dp(12)} 0 0;border-bottom:0;overflow:hidden;pointer-events:none}
+.kr-textbox__portrait img{width:100%;height:100%;display:block;object-fit:contain}
 .kr-textbox__speaker{position:absolute;top:${dp(-17)};left:${dp(18)};max-width:calc(100% - ${dp(36)});overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
   font-family:Fredoka,sans-serif;font-weight:600;font-size:var(--kr-fs-m);color:var(--kr-accent-ink);background:var(--kr-accent);
   border:${dp(3)} solid var(--kr-ink);border-radius:${dp(10)};padding:${dp(1)} ${dp(14)};pointer-events:none}

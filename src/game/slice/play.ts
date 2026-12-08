@@ -35,11 +35,12 @@ import { contentAreaSources } from '../world/areas';
 import { playerLookIndex } from '../world/render/actors/resolve';
 import { AreaCache } from '../world/sim/areaCache';
 import type { WorldSystemsHook } from '../world/systems/host';
-import { createKitUi, setChoiceEnhancer } from '../world/systems/kitUi';
+import { createKitUi, setChoiceEnhancer, setSpeakerPortrait } from '../world/systems/kitUi';
 import { type WorldInventory, WorldSystems } from '../world/systems/WorldSystems';
 import { WORLD_SCENE_KEY, WorldScene, type WorldSceneData } from '../world/WorldScene';
 import { type AfterBattle, type SliceGame, STARTER_FORMS } from './game';
 import { createSliceHud, type SliceHud } from './menu';
+import { castPortrait } from './speakerPortrait';
 import { STARTER_PICKER_CSS, starterPicker } from './starterPicker';
 import {
   CHAPTER_0_DONE,
@@ -361,6 +362,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       // The first-partner offer shows cards in the dialogue box instead (UX1, ./starterPicker),
       // so the three starters are not shown a second time above it.
       setChoiceEnhancer(starterPicker(g));
+      setSpeakerPortrait(castPortrait);
       ensureStarterPickerCss();
       const isStarterSet = (shown: readonly { form: string }[]) =>
         shown.length === STARTER_FORMS.length && shown.every((k, i) => k.form === STARTER_FORMS[i]);
@@ -495,6 +497,14 @@ function showBattleTip(text: string): HTMLElement {
     zIndex: '20',
     pointerEvents: 'none',
   });
+  // The battle's banners ("Broke free!", "Captured!") show over the field where the tip sits:
+  // the tip steps aside while one plays (FIX2; playtest hplay-2 048/050).
+  if (!document.getElementById('kr-battle-tip-css')) {
+    const style = document.createElement('style');
+    style.id = 'kr-battle-tip-css';
+    style.textContent = 'body:has(.kb-callout) .kr-battle-tip{visibility:hidden}';
+    document.head.append(style);
+  }
   document.body.append(el);
   return el;
 }

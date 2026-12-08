@@ -208,6 +208,11 @@ export interface TextBoxOptions {
   decorate?: (button: HTMLButtonElement, index: number) => void;
   /** A class on the box while it shows choices (for a card layout). */
   choicesClass?: string;
+  /**
+   * A picture of the speaker above the box (FIX2: classmates spoke as bare name tags), or null
+   * for none. Asked once per line that has a speaker.
+   */
+  portrait?: (speaker: string) => HTMLElement | null;
 }
 
 /**
@@ -296,6 +301,13 @@ export function textBox(kit: Kit, o: TextBoxOptions): Promise<number | null> {
     }
     speaker.textContent = line.speaker ?? '';
     speaker.hidden = !line.speaker;
+    box.querySelector(':scope > .kr-textbox__portrait')?.remove();
+    const face = line.speaker && o.portrait ? o.portrait(line.speaker) : null;
+    if (face) {
+      face.classList.add('kr-textbox__portrait');
+      face.setAttribute('aria-hidden', 'true');
+      box.append(face);
+    }
     box.classList.toggle('kr-textbox--speaker', !!line.speaker);
     choices.replaceChildren();
     advance.hidden = false;
