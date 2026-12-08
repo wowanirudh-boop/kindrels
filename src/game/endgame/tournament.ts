@@ -115,6 +115,13 @@ export function roundName(label: string): string {
   return names[label] ?? `Round of ${label.slice(1)}`;
 }
 
+/** The entrants' level in a round (the third-place match counts as the semi-finals' round). */
+export function foeLevelOf(def: TournamentDef, round: number): number {
+  const list = def.foeLevelByRound;
+  if (!list || list.length === 0) return def.level;
+  return list[Math.min(round, list.length - 1)] ?? def.level;
+}
+
 export interface TournamentBattle extends EndgameBattle {
   def: TournamentDef;
   label: string;
@@ -142,7 +149,7 @@ export function prepareTournamentBattle(g: SliceGame, def = CROWN_CIRCUIT): Tour
     format: def.format,
     seedLabel: `tournament:${def.id}:${r.cup.number}:${m.match.id}`,
     aiTier: tier,
-    foeLevel: def.level,
+    foeLevel: foeLevelOf(def, m.match.round),
     playerUids: r.cup.entry,
     playerLevel: () => def.level,
   });

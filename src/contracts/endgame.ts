@@ -130,8 +130,13 @@ export interface TournamentDef {
   readonly format: BattleFormat;
   /** Kindrels the player enters with, locked for the cup. */
   readonly entrySize: number;
-  /** Everyone fights at this level (battle copies). */
+  /** The player's Kindrels fight at this level (battle copies). */
   readonly level: number;
+  /**
+   * The entrants' level by round (from the first round; the last repeats): the field grows
+   * stronger as the cup goes on. Absent: `level`.
+   */
+  readonly foeLevelByRound?: readonly number[];
   /** Entrants' AI tier by round (from the first round; the last repeats). */
   readonly aiTierByRound: readonly AiTier[];
   /** Names the generated entrants draw from. */

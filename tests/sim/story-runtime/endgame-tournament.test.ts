@@ -35,7 +35,7 @@ const entryOf = (g: SliceGame) =>
     .map((k) => k.uid as string);
 
 describe('the Crown Circuit (ENDGAME)', () => {
-  it('draws a sixteen-trainer bracket and plays the first round at level 420', () => {
+  it('draws a sixteen-trainer bracket and plays the first round (player at 420, entrants at 330)', () => {
     const g = fresh();
     expect(tournamentEntryIssue(g, entryOf(g).slice(0, 2))).toMatch(/takes 3/);
     const party0 = g.party();
@@ -48,7 +48,9 @@ describe('the Crown Circuit (ENDGAME)', () => {
     const b = prepareTournamentBattle(g);
     expect(b.setup.kind).toBe('facility');
     expect(b.setup.sides[0].roster.every((k) => k.level === 420)).toBe(true);
-    expect(b.setup.sides[1].roster.every((k) => k.level === 420)).toBe(true);
+    // The field grows stronger by round: 330 in the round of 16, 420 in the final.
+    expect(b.setup.sides[1].roster.every((k) => k.level === CROWN_CIRCUIT.foeLevelByRound?.[0])).toBe(true);
+    expect(CROWN_CIRCUIT.foeLevelByRound?.at(-1)).toBe(CROWN_CIRCUIT.level);
     const player = createAiAgent('player', { tier: 4, data: b.data, forms: g.db.forms });
     const res = simulateBattle(b.setup, [player, b.foe()], b.data, {
       createRng,
@@ -104,42 +106,59 @@ describe('the Crown Circuit (ENDGAME)', () => {
     enterTournament(h, entryOf(h));
     expect(tournamentRecord(h).cup?.number).toBe(2);
   });
+});
 
-  it('a smart player can win a cup with real battles', () => {
-    const total = (f: { base: Record<string, number> }) => Object.values(f.base).reduce((a, b) => a + b, 0);
-    const finishes: number[] = [];
-    for (let seed = 11; seed < 35; seed++) {
-      const g = fresh(seed);
-      // A strong party: the highest base-total finals, one per family (as the facility sims).
-      const finals = [...g.db.forms.values()]
-        .filter((f) => f.final && !f.legendary && f.learnset.length > 0)
-        .sort((a, b) => total(b) - total(a) || (a.id < b.id ? -1 : 1));
-      const seen = new Set<string>();
-      const picked = finals.filter((f) => !seen.has(f.familyId) && seen.add(f.familyId));
-      g.setParty(
-        g.party().map((k, i) => {
-          const f = picked[i];
-          return f
-            ? createKindrel(
-                { uid: k.uid, formId: f.id, level: k.level, capture: { ...k.capture, formId: f.id } },
-                g.db,
-              )
-            : k;
-        }),
-      );
-      enterTournament(g, entryOf(g));
-      for (let round = 0; round < 6 && tournamentRecord(g).cup; round++) {
-        const b = prepareTournamentBattle(g);
-        const player = createAiAgent('player', { tier: 4, data: b.data, forms: g.db.forms });
-        const res = simulateBattle(b.setup, [player, b.foe()], b.data, {
-          createRng,
-          features: b.features,
-        }).result;
-        reportTournamentBattle(g, b, res);
-      }
-      if (tournamentRecord(g).titles === 1) return;
-      finishes.push(tournamentRecord(g).bestFinish ?? -1);
+/**
+ * A smart player can win a cup with real battles: 24 saves, each a full cup played to its end
+ * (every save is played; nothing stops at the first title), in six slices of four so each case
+ * stays inside the default test time, then one check over all of them. Deterministic: every
+ * save, party, draw and battle is fixed by its seed.
+ */
+describe('the Crown Circuit is winnable (ENDGAME)', () => {
+  const total = (f: { base: Record<string, number> }) => Object.values(f.base).reduce((a, b) => a + b, 0);
+  /** Each save's finish (1 = the cup won), in save order. */
+  const finishes: number[] = [];
+
+  function playCup(seed: number): number {
+    const g = fresh(seed);
+    // A strong party: the highest base-total finals, one per family (as the facility sims).
+    const finals = [...g.db.forms.values()]
+      .filter((f) => f.final && !f.legendary && f.learnset.length > 0)
+      .sort((a, b) => total(b) - total(a) || (a.id < b.id ? -1 : 1));
+    const seen = new Set<string>();
+    const picked = finals.filter((f) => !seen.has(f.familyId) && seen.add(f.familyId));
+    g.setParty(
+      g.party().map((k, i) => {
+        const f = picked[i];
+        return f
+          ? createKindrel(
+              { uid: k.uid, formId: f.id, level: k.level, capture: { ...k.capture, formId: f.id } },
+              g.db,
+            )
+          : k;
+      }),
+    );
+    enterTournament(g, entryOf(g));
+    for (let round = 0; round < 6 && tournamentRecord(g).cup; round++) {
+      const b = prepareTournamentBattle(g);
+      const player = createAiAgent('player', { tier: 4, data: b.data, forms: g.db.forms });
+      const res = simulateBattle(b.setup, [player, b.foe()], b.data, {
+        createRng,
+        features: b.features,
+      }).result;
+      reportTournamentBattle(g, b, res);
     }
-    throw new Error(`no cup won in 24 saves: ${finishes.join(',')}`);
+    expect(tournamentRecord(g).cup).toBeNull();
+    return tournamentRecord(g).bestFinish ?? -1;
+  }
+
+  for (const from of [11, 15, 19, 23, 27, 31])
+    it(`plays saves ${from}–${from + 3} to the end of their cup`, () => {
+      for (let seed = from; seed < from + 4; seed++) finishes.push(playCup(seed));
+    });
+
+  it('at least one of the 24 cups is won', () => {
+    expect(finishes).toHaveLength(24);
+    expect(finishes.filter((f) => f === 1).length, `finishes: ${finishes.join(',')}`).toBeGreaterThan(0);
   });
 });
