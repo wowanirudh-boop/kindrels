@@ -207,7 +207,20 @@ export const FIRST_WILDS_FACTION_TRAINERS: readonly PlacedTrainer[] = [
     ai: 'strategist',
     format: 'singles',
     faction: 'dominion',
-    team: ['wardnub', 'vanacurl', ['rivglim', 'rivlantern'], 'oakshoot', 'cymbolt', 'zincoil'],
+    // The global finale's test (owner decision 2026-12-09): every hall's lesson in one team.
+    plan: 'layered-doctrine',
+    team: [
+      { f: 'wardnub', moves: ['shard-scatter', 'anvil-drop', 'monolith-drop', 'second-wind'] },
+      { f: 'vanacurl', moves: ['bulwark-plating', 'goad', 'anvil-drop', 'crag-crash'] },
+      {
+        f: 'rivglim',
+        form: 'rivlantern',
+        moves: ['lumen-ward', 'calm-focus', 'coilgun-blast', 'radiant-mend'],
+      },
+      { f: 'oakshoot', moves: ['drowsy-pollen', 'ironbark-ram', 'anvil-drop', 'steady-breath'] },
+      { f: 'cymbolt', moves: ['storm-call', 'regal-poise', 'overload-crash', 'skyrend-dive'] },
+      { f: 'zincoil', moves: ['swarm-signal', 'jagged-ground', 'anvil-drop', 'locust-storm'] },
+    ],
     intro: 'Here, where it began. I planned for this battle, and for losing it.',
     defeat: 'You fought well. I note it. The order stands down.',
     at: ['first-nest', 33, 14, 'left'],
