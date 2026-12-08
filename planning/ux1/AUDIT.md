@@ -53,6 +53,10 @@ Status: **Fixed** (in this branch), **Partly fixed** or **Open** (with the owner
 
 [`after/`](after/) holds the same views after the fixes: title, dialogue, menu, party, bag, options, battle commands and moves, a turn sequence with damage numbers and callouts, the capture sequence, phone portrait battle (14), the encounter transition (16) and the area banner (17).
 
+## Touch controls over dialogue (TOUCH1)
+
+The owner found, on a phone, that the stick and the A, B and Run buttons cover the dialogue box and its choices. TOUCH1 owns the fix, and UX1 does not change the touch controls. To make the restyled box compatible, its left, right and bottom insets now add three optional CSS variables, `--kr-touch-gutter-left`, `--kr-touch-gutter-right` and `--kr-touch-gutter-bottom` (default 0). TOUCH1 can reserve a gutter by setting them on the kit root, or hide the controls while a box is up; either works. The speaker tab and the advance cue sit inside the box, so they move with it. The goal line (top right, under the wallet) and the area banner (top centre) may also need a check against the touch Menu button.
+
 ## Hooks requested from other tracks
 
 - **STORY1:** call `hud.setGoal(text)` (in `src/game/slice/menu.ts`, `SliceHud`) with the current goal, or `null` to hide it. The box sits at the top right under the wallet. STORY1 owns the wording.

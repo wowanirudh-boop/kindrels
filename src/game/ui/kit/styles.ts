@@ -137,7 +137,8 @@ export const KIT_CSS = `
 .kr-toast{background:var(--kr-ink);color:var(--kr-paper);padding:${dp(8)} ${dp(16)};border-radius:${dp(8)};border-left:${dp(6)} solid var(--kr-focus);transition:opacity var(--kr-dur-base)}
 .kr-toast--success{border-left-color:var(--kr-hp-good)}.kr-toast--warn{border-left-color:var(--kr-hp-low)}
 .kr-toast--out{opacity:0}
-.kr-textbox{position:absolute;left:max(var(--kr-safe-left),${dp(12)});right:max(var(--kr-safe-right),${dp(12)});bottom:max(var(--kr-safe-bottom),${dp(12)});background:var(--kr-paper);border:${dp(3)} solid var(--kr-ink);border-radius:${dp(14)};padding:${dp(14)} ${dp(18)} ${dp(12)};min-height:${dp(120)};box-shadow:0 ${dp(5)} 0 rgba(27,23,18,.55);animation:kr-textbox-in var(--kr-dur-fast) ease-out}
+/* --kr-touch-gutter-*: space reserved for on-screen touch controls (set by the touch track; 0 by default). */
+.kr-textbox{position:absolute;left:calc(max(var(--kr-safe-left),${dp(12)}) + var(--kr-touch-gutter-left,0px));right:calc(max(var(--kr-safe-right),${dp(12)}) + var(--kr-touch-gutter-right,0px));bottom:calc(max(var(--kr-safe-bottom),${dp(12)}) + var(--kr-touch-gutter-bottom,0px));background:var(--kr-paper);border:${dp(3)} solid var(--kr-ink);border-radius:${dp(14)};padding:${dp(14)} ${dp(18)} ${dp(12)};min-height:${dp(120)};box-shadow:0 ${dp(5)} 0 rgba(27,23,18,.55);animation:kr-textbox-in var(--kr-dur-fast) ease-out}
 .kr-textbox--speaker{margin-top:${dp(18)};padding-top:${dp(20)}}
 .kr-textbox__advance{position:absolute;inset:0;background:none;border:0;border-radius:inherit;cursor:pointer}
 .kr-root .kr-textbox__advance[data-kr-ring],.kr-root .kr-textbox__advance:focus-visible{box-shadow:none}
