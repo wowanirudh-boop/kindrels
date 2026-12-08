@@ -20,6 +20,8 @@ import {
   terraceStoryTriggers,
 } from '../../../content/regions/terrace/story';
 import {
+  TERRACE_NPC_LIFE,
+  TERRACE_QUEST_FOLK,
   TERRACE_TOWNSFOLK,
   TERRACE_TRAVELLERS,
   TERRACE_TRIGGERS,
@@ -44,7 +46,11 @@ const area = (id: string): CompiledArea => {
 const own = [...areas.values()].filter((a) => a.meta.regionId === 'terrace');
 const towns = own.filter((a) => a.meta.kind === 'town');
 const routes = own.filter((a) => a.meta.kind === 'route');
-const PEOPLE: readonly TownTrigger[] = [...TERRACE_TOWNSFOLK, ...TERRACE_TRAVELLERS];
+/** Track NPC-REGION's gift givers, tutor and quest folk live in their own block. */
+const LIVING: readonly TownTrigger[] = [...TERRACE_NPC_LIFE, ...TERRACE_QUEST_FOLK];
+const PEOPLE: readonly TownTrigger[] = [...TERRACE_TOWNSFOLK, ...TERRACE_TRAVELLERS, ...LIVING];
+/** Flags people may read: the region's own, a Terrace crest (`hall-terrace-<id>-won`). */
+const ownFlag = (f: string): boolean => f.startsWith('terrace-') || /^hall-terrace-[a-z]+-won$/.test(f);
 const trainerIds = new Set(
   (regionPacks().get('terrace')?.placements ?? []).map((p) => p.trainerId as string),
 );
@@ -138,7 +144,7 @@ describe('Terrace towns', () => {
   for (const t of towns) {
     describe(t.meta.id, () => {
       const id = t.meta.id;
-      const here = TERRACE_TOWNSFOLK.filter((p) => p.areaId === id);
+      const here = [...TERRACE_TOWNSFOLK, ...LIVING].filter((p) => p.areaId === id);
       const npcs = t.objects.filter((o) => o.kind === 'npc');
 
       it('has a mending house with a healer inside who heals and sets the respawn there', () => {
@@ -241,7 +247,7 @@ describe('Terrace people', () => {
           for (const f of String(c.when)
             .split(/[^a-z0-9-]+/)
             .filter(Boolean))
-            expect(f.startsWith('terrace-'), `${p.id} reads ${f}`).toBe(true);
+            expect(ownFlag(f), `${p.id} reads ${f}`).toBe(true);
     }
     expect(new Set(PEOPLE.map((p) => p.id)).size).toBe(PEOPLE.length);
   });

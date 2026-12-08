@@ -33,6 +33,8 @@ interface Person {
   team: TrainerDef['team'];
   intro: string;
   defeat: string;
+  /** Said when talked to again after the battle (track NPC-REGION). */
+  after?: string;
 }
 
 function def(
@@ -56,6 +58,7 @@ function def(
     format,
     intro: [p.intro],
     defeat: [p.defeat],
+    ...(p.after ? { after: [p.after] } : {}),
   };
 }
 
@@ -84,6 +87,7 @@ const SPECS: readonly HallSpec[] = [
       team: team('furlcoil', 'fodderpip', 'fenstilt', 'drumspade'),
       intro: 'A terrace takes a lifetime to build. Let us see how long you last.',
       defeat: 'You kept your footing all season. Take the crest.',
+      after: 'North to Mistcloister next. Climb the ridge, then the cloud forest.',
     },
     juniors: [
       {
@@ -94,6 +98,7 @@ const SPECS: readonly HallSpec[] = [
         team: team('ryefawn', 'fieldbore'),
         intro: 'Ten laps before breakfast. Ready?',
         defeat: 'I ran out of breath first.',
+        after: 'Swap a tired Kindrel out early. It comes back fresher.',
       },
       {
         id: 'te-hall-stepvale-2',
@@ -103,6 +108,7 @@ const SPECS: readonly HallSpec[] = [
         team: team('dawnsprig', 'fenstilt'),
         intro: 'Slow and steady fills the barn.',
         defeat: 'Not steady enough, it seems.',
+        after: 'I bring the harvest in each autumn. Slow and steady, always.',
       },
       {
         id: 'te-hall-stepvale-3',
@@ -112,6 +118,7 @@ const SPECS: readonly HallSpec[] = [
         team: team('eonfern', 'dingwhelk'),
         intro: 'The master is through that door. Through me first.',
         defeat: 'Go on, then. Mind your stamina.',
+        after: 'The master starts slow. Hit hard before she settles in.',
       },
     ],
   },
@@ -130,6 +137,7 @@ const SPECS: readonly HallSpec[] = [
       team: team('dukehop', 'ignitad', 'axomere', 'humdrom', 'dashember'),
       intro: 'Breathe in. The bout starts when you are ready, not before.',
       defeat: 'Your mind was quieter than mine. That is rare.',
+      after: 'The icefall hall waits past the icefall pass. Dress warm.',
     },
     juniors: [
       {
@@ -140,6 +148,7 @@ const SPECS: readonly HallSpec[] = [
         team: team('asterfist', 'humdrom'),
         intro: 'I am still learning the Patient Way. Learn with me.',
         defeat: 'Patience. I will remember that word.',
+        after: 'I sit still an hour each dawn. Today I lasted ten minutes.',
       },
       {
         id: 'te-hall-mistcloister-2',
@@ -149,6 +158,7 @@ const SPECS: readonly HallSpec[] = [
         team: team('dukehop', 'impkin'),
         intro: 'One strike, one note. Listen!',
         defeat: 'The bell rings for you today.',
+        after: 'Our master reads your team first. Show her something odd.',
       },
       {
         id: 'te-hall-mistcloister-3',
@@ -158,6 +168,7 @@ const SPECS: readonly HallSpec[] = [
         team: team('axomere', 'dashember'),
         intro: 'Show me your stance.',
         defeat: 'Good stance. Better timing.',
+        after: 'Psychic moves cut through our fighters. You knew that, though.',
       },
     ],
   },
@@ -176,6 +187,7 @@ const SPECS: readonly HallSpec[] = [
       team: team('denrime', 'loamsnout', 'hoarsprig', 'dunlurk', 'frostbur'),
       intro: 'Snow looks soft. Ask anyone who has fallen on it.',
       defeat: 'You found firm ground where I left none. Well climbed.',
+      after: 'Ropehang is next, the bridge village over the gorge. Hold the ropes.',
     },
     juniors: [
       {
@@ -186,6 +198,7 @@ const SPECS: readonly HallSpec[] = [
         team: team('hoarsprig', 'chillcurl'),
         intro: 'Careful, the floor bites.',
         defeat: 'Cut clean. Nicely done.',
+        after: 'Hail chips at both teams. Ice types shrug it off.',
       },
       {
         id: 'te-hall-icefall-2',
@@ -195,6 +208,7 @@ const SPECS: readonly HallSpec[] = [
         team: team('loamsnout', 'fieldbore'),
         intro: 'Every slope has a weak layer. Let me find yours.',
         defeat: 'No weak layer after all.',
+        after: 'Clear the field when it helps them, not you.',
       },
       {
         id: 'te-hall-icefall-3',
@@ -204,6 +218,7 @@ const SPECS: readonly HallSpec[] = [
         team: team('delfkid', 'denrime'),
         intro: 'I watch for the slide. Here it comes.',
         defeat: 'You held. The slope did not.',
+        after: 'I slipped twice on the way in today. Mind the floor.',
       },
     ],
   },
@@ -222,6 +237,7 @@ const SPECS: readonly HallSpec[] = [
       team: team('dreylift', 'firnfinch', 'flitglow', 'folihop@foliscythe', 'nettlepuff', 'draftkite'),
       intro: 'Two on the bridge, two against. The wind decides who sways.',
       defeat: 'The wind chose you. I will not argue with it.',
+      after: 'Cross the bridge to Cinder Gorge. The fire hall burns hot.',
     },
     juniors: [
       {
@@ -232,6 +248,7 @@ const SPECS: readonly HallSpec[] = [
         team: team('dreylift', 'nettlepuff'),
         intro: 'Two lines hold better than one. Watch.',
         defeat: 'You found the slack in both.',
+        after: 'In pairs, guard the weak one. The strong one can take a hit.',
       },
       {
         id: 'te-hall-ropehang-2',
@@ -241,6 +258,7 @@ const SPECS: readonly HallSpec[] = [
         team: team('flitglow', 'folihop'),
         intro: 'Up they go!',
         defeat: 'And down they come.',
+        after: 'Hit both foes at once when you can. It adds up.',
       },
       {
         id: 'te-hall-ropehang-3',
@@ -250,6 +268,7 @@ const SPECS: readonly HallSpec[] = [
         team: team('firnfinch', 'threnwhelp'),
         intro: 'East wind today. Bad for you.',
         defeat: 'I misread it. Or you did not care.',
+        after: 'The wind turns every few turns here. Count them.',
       },
     ],
   },
@@ -268,6 +287,7 @@ const SPECS: readonly HallSpec[] = [
       team: team('torchkin', 'dazfume', 'charlug@chartusk', 'roastork', 'fumarax', 'ignitad@ignaugur'),
       intro: 'Iron does not hurry. Neither do I. Then it is over.',
       defeat: 'You struck first and true. The forge is yours.',
+      after: 'Last hall is Saltstair, down by the lake. Bring a Grass type.',
     },
     juniors: [
       {
@@ -278,6 +298,7 @@ const SPECS: readonly HallSpec[] = [
         team: team('torchkin', 'roastork'),
         intro: 'Feel that heat? I have barely started pumping.',
         defeat: 'Out of air. Fair enough.',
+        after: 'Burns hurt every turn. Carry a burn salve in here.',
       },
       {
         id: 'te-hall-cinder-2',
@@ -287,6 +308,7 @@ const SPECS: readonly HallSpec[] = [
         team: team('dazfume', 'lycespin'),
         intro: 'Mind the fumes.',
         defeat: 'You kept a clear head.',
+        after: 'Strike before they finish building up. That is all.',
       },
       {
         id: 'te-hall-cinder-3',
@@ -296,6 +318,7 @@ const SPECS: readonly HallSpec[] = [
         team: team('charlug', 'dashember'),
         intro: 'Master Coale says I strike too early. Let us find out.',
         defeat: 'Too early again.',
+        after: 'I always charge too soon. Wait one more turn than me.',
       },
     ],
   },
@@ -321,6 +344,7 @@ const SPECS: readonly HallSpec[] = [
       ),
       intro: 'I watched you win the other five. I took notes.',
       defeat: 'You changed the plan I copied. That is the lesson.',
+      after: 'You hold six crests. Go north to Mirrormere and the court.',
     },
     juniors: [
       {
@@ -331,6 +355,7 @@ const SPECS: readonly HallSpec[] = [
         team: team('ebbpinch', 'cobblecalf@cobblebrute'),
         intro: 'Every tide is different. So is every battle.',
         defeat: 'You steered that well.',
+        after: 'I row across the lake each morning. Good for the arms.',
       },
       {
         id: 'te-hall-saltstair-2',
@@ -340,6 +365,7 @@ const SPECS: readonly HallSpec[] = [
         team: team('tinsbill', 'tarnewtle@tarwarden'),
         intro: 'I mend what you tear. Go on, tear.',
         defeat: 'Too many holes to mend.',
+        after: 'The master copies you. So surprise her once in a while.',
       },
       {
         id: 'te-hall-saltstair-3',
@@ -349,6 +375,7 @@ const SPECS: readonly HallSpec[] = [
         team: team('axomere@axoglow', 'cowlwhip'),
         intro: 'I log every battle the master fights. Yours is next.',
         defeat: 'I will write that one down twice.',
+        after: 'My notebook is full of you now. Thanks for the lesson.',
       },
     ],
   },

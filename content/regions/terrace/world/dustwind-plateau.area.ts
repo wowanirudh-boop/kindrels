@@ -3,6 +3,7 @@
  * deep-sand field and mesas. The Dune Treads are on a trader's counter in the south-east.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { TERRACE_LEGEND } from './legend';
 export const AREA = defineArea({
   id: 'dustwind-plateau',
@@ -58,6 +59,9 @@ export const AREA = defineArea({
     },
   ],
   objects: [
+    // Track NPC-REGION: pickups.
+    pickup(54, 1, 'mending-salve', { qty: 2 }),
+    pickup(1, 33, 'dune-orb', { hidden: true }),
     // Services, townsfolk and travellers (track ENTRY-terrace).
     { kind: 'npc', id: 'caravan-scout', x: 20, y: 17, facing: 'down' },
     {

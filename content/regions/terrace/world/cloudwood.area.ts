@@ -3,6 +3,7 @@
  * path winds up to Mistcloister. A hatch off the path leads down into the monastery cellars.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { TERRACE_LEGEND } from './legend';
 export const AREA = defineArea({
   id: 'cloudwood',
@@ -80,6 +81,9 @@ export const AREA = defineArea({
     },
   ],
   objects: [
+    // Track NPC-REGION: pickups.
+    pickup(46, 1, 'deep-salve'),
+    pickup(1, 38, 'clearwater-drops', { hidden: true }),
     // Services, townsfolk and travellers (track ENTRY-terrace).
     { kind: 'npc', id: 'forager', x: 27, y: 24, facing: 'down' },
     {

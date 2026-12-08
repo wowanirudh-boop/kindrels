@@ -4,6 +4,7 @@
  * handed over, stands on the road. The road runs east to the bridge village of Ropehang.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { TERRACE_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -114,15 +115,18 @@ const TOWN = defineArea({
     },
   ],
   objects: [
+    // Track NPC-REGION: a gift and a hidden find in the corner.
+    { kind: 'npc', id: 'incense-keeper', x: 36, y: 18, facing: 'down' },
+    pickup(38, 1, 'clearwater-drops', { hidden: true }),
     // Townsfolk (track ENTRY-terrace). The mending house (red roof) and the store (blue roof)
     // are stamped on below (track WD-terrace, `content/_lib/services.ts`).
     { kind: 'npc', id: 'prayer-novice', x: 8, y: 10, facing: 'down' },
     { kind: 'npc', id: 'tea-monk', x: 3, y: 12, facing: 'right' },
-    { kind: 'npc', id: 'pilgrim', x: 34, y: 10, facing: 'left' },
+    { kind: 'npc', id: 'pilgrim', x: 34, y: 10, facing: 'left', wander: { radius: 2 } },
     { kind: 'npc', id: 'bell-ringer', x: 16, y: 18, facing: 'down' },
-    { kind: 'npc', id: 'herbalist', x: 23, y: 26, facing: 'left' },
-    { kind: 'npc', id: 'lamplighter', x: 36, y: 24, facing: 'left' },
-    { kind: 'npc', id: 'wood-carver', x: 10, y: 27, facing: 'up' },
+    { kind: 'npc', id: 'herbalist', x: 23, y: 26, facing: 'left', wander: { radius: 2 } },
+    { kind: 'npc', id: 'lamplighter', x: 36, y: 24, facing: 'left', wander: { radius: 1 } },
+    { kind: 'npc', id: 'wood-carver', x: 10, y: 27, facing: 'up', wander: { radius: 2 } },
     {
       kind: 'npc',
       id: 'cloister-monk',

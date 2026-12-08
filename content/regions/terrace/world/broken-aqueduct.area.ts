@@ -4,6 +4,7 @@
  * habitat. It runs from Stepvale in the north to Saltstair in the south.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { TERRACE_LEGEND } from './legend';
 export const AREA = defineArea({
   id: 'broken-aqueduct',
@@ -69,6 +70,9 @@ export const AREA = defineArea({
     },
   ],
   objects: [
+    // Track NPC-REGION: pickups (the bead is one of the region's two rare finds).
+    pickup(1, 28, 'field-orb', { qty: 2 }),
+    pickup(38, 37, 'breath-bead', { hidden: true }),
     // Services, townsfolk and travellers (track ENTRY-terrace).
     { kind: 'npc', id: 'stonemason', x: 22, y: 12, facing: 'left' },
     {
