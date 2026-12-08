@@ -13,6 +13,77 @@ Branch `claude/gap-champ`, from `claude/integ-w28`. GDD §3 (v0.49), §5 (v0.8, 
 | 5 | Lifetime records (§23 v0.46) | A won title is written with `recordChampionship` into every Kindrel of the winning (locked) team, once per title. New optional `History.movesMastered` (contract, codec position 9, left out when absent so older records round-trip), filled by `applyBattle` when a move reaches mastery rank 5; shown on the Kindrel record page ("Moves mastered"). |
 | 6 | Team presets (§3 v0.49) | New `presets` save slice (additive, `PRESETS_MAX` 8 per kind); the menu's Team screen shows the expedition and championship preset tabs and writes back to the save. `loadPreset` caps at the host's party size, not the design constant. Locked inside an endurance stage (existing `partyLock`). |
 
+## v4 (integrator ruling: rebalance the eight)
+
+**Targets (Normal):** band-top champion win rate 0.70–0.80 for expert and strategist; band middle no worse than before (about 0.10–0.15 for the expert). **Met:** expert 0.78 and strategist 0.70 at band top; expert 0.10 at band middle. All are at 30 battles per cell, AI tier unchanged, no stat, learnset or anatomy change.
+
+| Lever | Result |
+|---|---|
+| a. Members 7–8 lower | Tried offsets −300, −600 and −930 (band floor) at 16 battles: band-top expert 0.48, 0.50, 0.52. It cannot reach 0.70: two extra Kindrels absorb hits even at level 1, and at −930 they *are* level 1 in the first region. Not shipped (`CHAMPION_ADDED_OFFSET` = 0). |
+| b. Wider spread below the ace | **Shipped.** `championSpread`: the ace (highest authored position; Iron Capital's ace is its last member) never moves. Each other member, ranked by authored strength, sits `CHAMPION_EXTRA_SPREAD_PER_MILLE` = 250 per rank lower than the usual 30-per-rank spread, never below `CHAMPION_SPREAD_FLOOR` = 300, the band position of a region's first hall. Tried 90, 130, 170 and 250 per rank. With the floor, 130 gave expert 0.70 and strategist 0.67 at band top and 0.07 at band middle (30 battles); 250 meets all three targets. |
+| c. `REGIONAL_CHAMPION_BAND_POS` | Unused (930, P6). |
+
+**What the champions now look like** (every region; levels at k 0 / 4 / 7, band 1–40 / 145–210 / 310–390). Ace, then ranks 1–7:
+- k0: 37, 26, 15, 13, 13, 13, 13, 13
+- k4: 205, 187, 169, 165, 165, 165, 165, 165
+- k7: 384, 362, 340, 334, 334, 334, 334, 334
+
+Before v0.67 the six spread evenly from 37 down to about 33 (k0). So eight against eight is kept by making the champion an ace with two lieutenants and five members at the first hall's strength. **Integrator ruling needed:** this is the cheapest lever that meets the numbers. If the owner prefers a stronger-looking back line, the alternatives are a higher floor plus lever (c), lowering the ace position, which the ruling ranks last.
+
+**P6 three-tries target (≥ 12/24 for the expert):** not measured. It needs the whole championship (bracket, High Council, champion, rival) at about 30 battles per opponent per region, roughly an hour on this machine. The final-stage share of it should be back near its six-member level, since the champion battle is.
+
+**Checks (v4, after merging origin/main with PR #122):** `npm run check` exit 0 (265 files, 4141 passed, 1 expected fail, 14 skipped). E2E for championship, endgame, championship screens, rival battle and menu on all three viewports: 42 passed, 15 per-viewport skips.
+
+**CI pin:** `tests/sim/balance/champion8.test.ts`. The harness's own champion battles at band top for the expert, 3 per region, one region per case (0.3–2.3 s each), then a case that checks the mean is 0.70–0.80. No timeout raised.
+
+**GDD:** origin/main now holds DOCFIX (PR #122), so after merging it I applied the v0.67 edits to `design/GDD.md`: the §5 sentence and the §28 row. `planning/gap-champ/GDD-v0.67.md` is kept as the record.
+
+### Before / after (champion battle; party ace at band middle 500 or top 1000; Normal; seed 20261208)
+
+| Party position | Persona | Six (before) | Eight, v3 | Eight, v4 (shipped) |
+|---|---|---|---|---|
+| middle (500) | expert | 0.15 | 0.02 | 0.10 |
+| middle (500) | strategist | 0.07 | 0.00 | 0.06 |
+| top (1000) | expert | 0.78 | 0.25 | 0.78 |
+| top (1000) | strategist | 0.73 | 0.21 | 0.70 |
+
+Per region (30 battles per cell):
+
+| Party position | Persona | k | Region | Six (before) | Eight, v3 | Eight, v4 | Levels v4: player ace / champion ace |
+|---|---|---|---|---|---|---|---|
+| middle (500) | expert | 0 | tidewater | 0.00 | 0.00 | 0.00 | 21/37 |
+| middle (500) | expert | 1 | terrace | 0.00 | 0.00 | 0.00 | 53/72 |
+| middle (500) | expert | 2 | starwell | 0.00 | 0.00 | 0.07 | 90/112 |
+| middle (500) | expert | 3 | fjord | 0.00 | 0.00 | 0.03 | 130/156 |
+| middle (500) | expert | 4 | canopy | 0.00 | 0.00 | 0.03 | 178/205 |
+| middle (500) | expert | 5 | sky-shelf | 0.17 | 0.00 | 0.00 | 230/260 |
+| middle (500) | expert | 6 | iron-capital | 0.40 | 0.00 | 0.20 | 288/273 |
+| middle (500) | expert | 7 | first-wilds | 0.67 | 0.17 | 0.45 | 350/384 |
+| middle (500) | strategist | 0 | tidewater | 0.00 | 0.00 | 0.00 | 21/37 |
+| middle (500) | strategist | 1 | terrace | 0.00 | 0.00 | 0.00 | 53/72 |
+| middle (500) | strategist | 2 | starwell | 0.00 | 0.00 | 0.03 | 90/112 |
+| middle (500) | strategist | 3 | fjord | 0.00 | 0.00 | 0.00 | 130/156 |
+| middle (500) | strategist | 4 | canopy | 0.00 | 0.00 | 0.00 | 178/205 |
+| middle (500) | strategist | 5 | sky-shelf | 0.10 | 0.00 | 0.03 | 230/260 |
+| middle (500) | strategist | 6 | iron-capital | 0.03 | 0.00 | 0.07 | 288/273 |
+| middle (500) | strategist | 7 | first-wilds | 0.43 | 0.03 | 0.33 | 350/384 |
+| top (1000) | expert | 0 | tidewater | 0.97 | 0.27 | 1.00 | 40/37 |
+| top (1000) | expert | 1 | terrace | 0.50 | 0.17 | 1.00 | 75/72 |
+| top (1000) | expert | 2 | starwell | 0.93 | 0.53 | 1.00 | 115/112 |
+| top (1000) | expert | 3 | fjord | 0.83 | 0.20 | 1.00 | 160/156 |
+| top (1000) | expert | 4 | canopy | 0.57 | 0.00 | 0.50 | 210/205 |
+| top (1000) | expert | 5 | sky-shelf | 0.73 | 0.17 | 0.53 | 265/260 |
+| top (1000) | expert | 6 | iron-capital | 0.83 | 0.20 | 0.55 | 325/273 |
+| top (1000) | expert | 7 | first-wilds | 0.83 | 0.45 | 0.67 | 390/384 |
+| top (1000) | strategist | 0 | tidewater | 0.97 | 0.43 | 1.00 | 40/37 |
+| top (1000) | strategist | 1 | terrace | 0.60 | 0.17 | 1.00 | 75/72 |
+| top (1000) | strategist | 2 | starwell | 0.90 | 0.33 | 1.00 | 115/112 |
+| top (1000) | strategist | 3 | fjord | 0.80 | 0.17 | 0.93 | 160/156 |
+| top (1000) | strategist | 4 | canopy | 0.60 | 0.03 | 0.40 | 210/205 |
+| top (1000) | strategist | 5 | sky-shelf | 0.70 | 0.17 | 0.40 | 265/260 |
+| top (1000) | strategist | 6 | iron-capital | 0.57 | 0.13 | 0.27 | 325/273 |
+| top (1000) | strategist | 7 | first-wilds | 0.68 | 0.23 | 0.57 | 390/384 |
+
 ## v3 (owner decision v0.67: regional champions field eight)
 
 | # | Item | What changed |

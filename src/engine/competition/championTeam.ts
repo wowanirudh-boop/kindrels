@@ -6,12 +6,13 @@
  *
  * Balance (track CHAMP v4, integrator ruling: eight members, not a harder championship): eight
  * against eight dropped the band-top champion win rate from about 0.75 to about 0.23. The
- * ruling's levers, in order: (a) members 7–8 lower in the spread, then (b) a wider spread of
- * the whole team below the ace. Lever (a) alone tops out near 0.5 (measured: even at the band
- * floor two extra Kindrels still absorb hits), so the team below the ace also spreads wider:
- * member i sits `CHAMPION_EXTRA_SPREAD_PER_MILLE · i` lower than the usual spread, on top of its
- * authored offset, and members 7–8 a further `CHAMPION_ADDED_OFFSET`. The ace keeps its
- * position (lever c, the band position, is unused). Numbers: planning/gap-champ/STATUS.md.
+ * ruling's levers, in order: (a) members 7–8 lower in the spread; (b) a wider spread of the whole
+ * team below the ace; (c) the band position, only if needed. Measured: (a) alone tops out near
+ * 0.5, because even at the band floor two more Kindrels still absorb hits, and it put members
+ * 7–8 at level 1 in the first region. So the shipped balance is (b), `championSpread`. The ace
+ * keeps its position. The others, by authored strength, sit `CHAMPION_EXTRA_SPREAD_PER_MILLE`
+ * per rank lower, never below `CHAMPION_SPREAD_FLOOR`, the band position of a region's first
+ * hall. Lever (c) is unused. Numbers: planning/gap-champ/STATUS.md.
  *
  * The authored six keep their order, forms and held items. The added members come from the
  * champion's own region catalog (its roster families), by the champion's type identity:
