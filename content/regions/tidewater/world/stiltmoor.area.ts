@@ -5,10 +5,10 @@
  * Glasswater Flats. Across the water to the north stand the hall and the stair down to the
  * drowned catacombs.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { TIDEWATER_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'stiltmoor',
   regionId: 'tidewater',
   kind: 'town',
@@ -101,15 +101,19 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'workshop-sign', x: 6, y: 17, text: 'Boatwright: reed skiffs.' },
     { kind: 'sign', id: 'hall-sign', x: 20, y: 6, text: 'Stiltmoor Hall: water and grass.' },
     // Track ENTRY-tidewater: a store front and the people of the boardwalk.
-    { kind: 'npc', id: 'stiltmoor-shop-clerk', x: 14, y: 13, facing: 'down' },
-    { kind: 'sign', id: 'shop-sign', x: 17, y: 14, text: 'Stiltmoor store: orbs, salves and charms.' },
     { kind: 'npc', id: 'stilt-carpenter', x: 7, y: 13, facing: 'down' },
     { kind: 'npc', id: 'dock-crier', x: 22, y: 14, facing: 'down' },
-    { kind: 'npc', id: 'hall-watcher', x: 26, y: 13, facing: 'down' },
+    { kind: 'npc', id: 'hall-watcher', x: 24, y: 14, facing: 'down' },
     { kind: 'npc', id: 'fish-seller', x: 19, y: 17, facing: 'up' },
     { kind: 'npc', id: 'lamp-lighter', x: 31, y: 17, facing: 'up' },
     { kind: 'npc', id: 'house-mover', x: 36, y: 16, facing: 'up' },
     { kind: 'npc', id: 'flats-guide', x: 41, y: 14, facing: 'down' },
   ],
   spawn: { x: 2, y: 15, facing: 'right' },
+});
+
+/** The mending house and the store (track WD-CORE, `content/_lib/services.ts`). */
+export const AREA = withServices(TOWN, {
+  care: { x: 24, y: 9, sign: { x: 27, y: 14 } },
+  store: { x: 12, y: 10 },
 });

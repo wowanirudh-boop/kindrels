@@ -419,6 +419,13 @@ export const MATERIALS: Readonly<Record<string, MaterialSpec>> = {
   'adobe-house': m('building', 'adobe'),
   'brick-building': m('building', 'brick'),
   'church-ruin': m('building', 'ruin'),
+  // Town service buildings (track WD-CORE): a bright roof and an awning band each.
+  'mending-house': m('building', 'care'),
+  'mending-roof': s('roof', 'care'),
+  'store-house': m('building', 'store'),
+  'store-roof': s('roof', 'store'),
+  // Their doors stand on a plank threshold, so a house on stilts never shows water in its door.
+  'service-door': { ...s('door'), under: 'planks' },
   lighthouse: p('lighthouse'),
   'observatory-dome': p('dome'),
   smokestack: p('chimney'),

@@ -1,5 +1,5 @@
 /**
- * What the playable slice adds to the T21 areas (track I4): two healers and two route
+ * What the playable slice adds to the T21 areas (track I4): the campus healer and two route
  * trainers, with their scripts. The region lanes own `content/regions/` and the trainer track
  * owns real trainers, so these placements live here and are laid over the compiled area
  * sources at load time (`withSlicePlacements`). PLACEHOLDER: names, lines and teams are
@@ -33,6 +33,10 @@ export interface HealerSpot {
   wake: { x: number; y: number; facing: Direction };
 }
 
+/**
+ * The campus medic. Stiltmoor's healer, who stood on the boardwalk, moved into Stiltmoor's
+ * mending house with the other region healers (track WD-CORE, owner direction v0.62).
+ */
 export const SLICE_HEALERS: readonly HealerSpot[] = [
   {
     id: 'slice-campus-medic',
@@ -42,15 +46,6 @@ export const SLICE_HEALERS: readonly HealerSpot[] = [
     facing: 'right',
     name: 'Campus healer',
     wake: { x: 16, y: 16, facing: 'left' },
-  },
-  {
-    id: 'slice-stiltmoor-healer',
-    areaId: 'stiltmoor' as AreaId,
-    x: 12,
-    y: 16,
-    facing: 'up',
-    name: 'Stiltmoor healer',
-    wake: { x: 12, y: 15, facing: 'down' },
   },
 ];
 

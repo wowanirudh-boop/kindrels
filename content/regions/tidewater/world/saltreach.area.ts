@@ -3,10 +3,10 @@
  * (a counter pickup). The bug and poison hall stands on the north side; the road east leads into Leeward
  * Dunes.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { TIDEWATER_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'saltreach',
   regionId: 'tidewater',
   kind: 'town',
@@ -21,12 +21,12 @@ export const AREA = defineArea({
     '#bbbbbbbbbbbLLLLLLLLLbbbbbbbbbbbbbbbbbb#',
     '#bbbbbbbbbbbLLLLLLDLLbbbbbbbbbbbbbbbbbb#',
     '#bbbHHHHHHbbbbbbbb___bbbbbbbbbbbbbbbbbb#',
-    '#bbbHHHHHHbbbbbbbb___bbbbbHHHHHHbbbbbbb#',
-    '#bbbHHHHHHbbbbbbbb___bbbbbHHHHHHbbbbbbb#',
-    '#bbbHHHHHHbbbbbbbb___bbbbbHHHHHHbbbbbbb#',
-    '#bbbbbbbbbbbbbbbbb___bbbbbHHHHHHbbbbbbb#',
+    '#bbbHHHHHHbbbbbbbb___bbbbbHHHHHbbbbbbbb#',
+    '#bbbHHHHHHbbbbbbbb___bbbbbHHHHHbbbbbbbb#',
+    '#bbbHHHHHHbbbbbbbb___bbbbbHHHHHbbbbbbbb#',
+    '#bbbbbbbbbbbbbbbbb___bbbbbHHHHHbbbbbbbb#',
     '#bbbbbbbbbbbbbbbbb___bbbbbbbbbbbbbbbbbb#',
-    '#bbbbbbbbbbbbbPPPP___PPPbbbbbbkkkkbbbbb#',
+    '#bbbbbbbbbbbbbPPPP___PPPbbbbbbbbbbbbbbb#',
     '#bbbbbbbbbbbbbPPPP___PPPbbbbbbbbbbbbbbb#',
     '________________________________________',
     '________________________________________',
@@ -53,10 +53,10 @@ export const AREA = defineArea({
     '            rrrrrrrrr                   ',
     '                                        ',
     '    rrrrrr                              ',
-    '    rrrrrr                rrrrrr        ',
-    '    rrrrrr                rrrrrr        ',
-    '    rrrrrr                rrrrrr        ',
-    '                          rrrrrr        ',
+    '    rrrrrr                rrrrr         ',
+    '    rrrrrr                rrrrr         ',
+    '    rrrrrr                rrrrr         ',
+    '                          rrrrr         ',
     '                                        ',
     '                                        ',
     '                                        ',
@@ -91,10 +91,6 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'hall-sign', x: 16, y: 7, text: 'Saltreach Hall: bug and poison.' },
     { kind: 'sign', id: 'trader-sign', x: 29, y: 11, text: 'Salt trader: wide soles for the dunes.' },
     // Track ENTRY-tidewater: services, townsfolk and travellers.
-    { kind: 'npc', id: 'saltreach-healer', x: 28, y: 11, facing: 'down' },
-    { kind: 'sign', id: 'healer-sign', x: 27, y: 11, text: 'Healer: shade, water and rest. Free.' },
-    { kind: 'npc', id: 'saltreach-shop-clerk', x: 7, y: 21, facing: 'down' },
-    { kind: 'sign', id: 'shop-sign', x: 10, y: 21, text: 'Saltreach store: orbs, salves and charms.' },
     { kind: 'npc', id: 'pan-raker', x: 4, y: 24, facing: 'up' },
     { kind: 'npc', id: 'salt-carter', x: 24, y: 13, facing: 'down' },
     { kind: 'npc', id: 'hall-buzz', x: 15, y: 8, facing: 'down' },
@@ -103,4 +99,10 @@ export const AREA = defineArea({
     { kind: 'npc', id: 'pan-child', x: 30, y: 24, facing: 'up' },
   ],
   spawn: { x: 2, y: 15, facing: 'right' },
+});
+
+/** The mending house and the store (track WD-CORE, `content/_lib/services.ts`). */
+export const AREA = withServices(TOWN, {
+  care: { x: 26, y: 7, sign: { x: 27, y: 11 } },
+  store: { x: 5, y: 18 },
 });

@@ -7,6 +7,7 @@
  */
 import type { RegionId } from '../../src/contracts/ids';
 import type { EventCmd, FlagExpr } from '../../src/contracts/story';
+import { mendingHouseId, SERVICE_NPCS, storeId } from './services';
 
 /** The game's heal command (registered by the playable game): full HP, no status, whole party. */
 export const TOWN_HEAL_COMMAND = 'slice.heal';
@@ -23,6 +24,18 @@ export interface TownTrigger {
   role: 'healer' | 'shop' | 'townsfolk';
   script: readonly EventCmd[];
 }
+
+/**
+ * What every mending house healer says after a heal (owner direction v0.62; the earlier game's
+ * nurse said the same): the player learns where a lost battle leaves them.
+ */
+export const WAKE_HERE_BOX: Box = ['If a battle ever goes badly,', 'you will wake up here, rested.'];
+
+/** What the healer says to a player who wakes up in the mending house after a lost battle. */
+export const WOKE_HERE_BOX: Box = [
+  'There you are. Your team is rested.',
+  'You can always wake up safe here.',
+];
 
 /** One dialogue box: 1–3 lines. */
 export type Box = readonly string[];
@@ -54,6 +67,15 @@ function linesScript(speaker: string, lines: Lines): EventCmd[] {
 
 /** Builds a region's town triggers. */
 export function townsfolkFor(region: RegionId) {
+  const folkTrigger = (areaId: string, target: string, speaker: string, lines: Lines): TownTrigger => ({
+    id: `${areaId}-${target}`,
+    on: 'interact',
+    areaId,
+    target,
+    region,
+    role: 'townsfolk',
+    script: linesScript(speaker, lines),
+  });
   return {
     /** The district's healer: a greeting, a full heal, and the district becomes the respawn point. */
     healer(areaId: string, target: string, speaker: string, greeting: Box, farewell: Box): TownTrigger {
@@ -84,17 +106,68 @@ export function townsfolkFor(region: RegionId) {
         script: [...linesScript(speaker, lines), { cmd: 'shop', shop: areaId }],
       };
     },
-    /** Someone who lives or works here, with lines that fit the region's story. */
-    folk(areaId: string, target: string, speaker: string, lines: Lines): TownTrigger {
-      return {
-        id: `${areaId}-${target}`,
+    /**
+     * The people inside a town's mending house (`content/_lib/services.ts`): the healer at the
+     * counter, who rests the team and makes this house the respawn point, and up to two
+     * visitors with tips. Speakers default to "Healer" and "Visitor" / "Resident".
+     */
+    mendingHouse(
+      town: string,
+      o: {
+        greeting: Box;
+        farewell: Box;
+        healer?: string;
+        folk?: readonly { speaker: string; lines: Lines }[];
+      },
+    ): TownTrigger[] {
+      const areaId = mendingHouseId(town);
+      const speaker = o.healer ?? 'Healer';
+      const healer: TownTrigger = {
+        id: `${areaId}-${SERVICE_NPCS.healer}`,
         on: 'interact',
         areaId,
-        target,
+        target: SERVICE_NPCS.healer,
         region,
-        role: 'townsfolk',
-        script: linesScript(speaker, lines),
+        role: 'healer',
+        script: [
+          say(speaker, o.greeting),
+          { cmd: TOWN_HEAL_COMMAND },
+          { cmd: 'setRespawn', area: areaId },
+          say(speaker, o.farewell),
+          say(speaker, WAKE_HERE_BOX),
+        ],
       };
+      const folk = (o.folk ?? []).slice(0, SERVICE_NPCS.careFolk.length);
+      return [
+        healer,
+        ...folk.map((f, i) => folkTrigger(areaId, SERVICE_NPCS.careFolk[i] as string, f.speaker, f.lines)),
+      ];
     },
+    /**
+     * The people inside a town's store: the clerk at the counter (the shop id stays the town's
+     * area id) and up to one shopper with a tip.
+     */
+    store(
+      town: string,
+      o: { lines: Lines; clerk?: string; folk?: readonly { speaker: string; lines: Lines }[] },
+    ): TownTrigger[] {
+      const areaId = storeId(town);
+      const clerk: TownTrigger = {
+        id: `${areaId}-${SERVICE_NPCS.clerk}`,
+        on: 'interact',
+        areaId,
+        target: SERVICE_NPCS.clerk,
+        region,
+        role: 'shop',
+        script: [...linesScript(o.clerk ?? 'Shopkeeper', o.lines), { cmd: 'shop', shop: town }],
+      };
+      const folk = (o.folk ?? []).slice(0, SERVICE_NPCS.storeFolk.length);
+      return [
+        clerk,
+        ...folk.map((f, i) => folkTrigger(areaId, SERVICE_NPCS.storeFolk[i] as string, f.speaker, f.lines)),
+      ];
+    },
+    /** Someone who lives or works here, with lines that fit the region's story. */
+    folk: folkTrigger,
   };
 }

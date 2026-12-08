@@ -1,12 +1,19 @@
 /**
- * Where a beaten player wakes (track FIX1; playtest human-1, issue 10): beside the healer of the
- * last healer town reached, the region's arrival town before any; never the campus lawn while
- * an expedition is under way. And the loss says what it cost, in one line.
+ * Where a beaten player wakes (track FIX1; playtest human-1, issue 10; track WD-CORE): beside the
+ * healer inside the last mending house reached, the region's arrival town's before any; never the
+ * campus lawn while an expedition is under way. The healer then says where the player is.
  */
 import { describe, expect, test } from 'vitest';
+import { mendingHouseId } from '../../../content/_lib/services';
 import type { AreaId, RegionId } from '../../../src/contracts/ids';
 import { flagsAt, inBounds, TILE_FLAGS } from '../../../src/engine/world/format';
-import { campaignAreaEntered, campaignWake, hasHealer } from '../../../src/game/campaign/play';
+import {
+  campaignAreaEntered,
+  campaignWake,
+  careHouseOf,
+  hasHealer,
+  wakeGreeting,
+} from '../../../src/game/campaign/play';
 import { regionPack } from '../../../src/game/campaign/regions';
 import { withCampaignPlacements } from '../../../src/game/campaign/world';
 import { createSliceSaveSystem, SliceGame } from '../../../src/game/slice/game';
@@ -31,48 +38,58 @@ function besideAHealer(w: { areaId: AreaId; x: number; y: number; facing: string
 }
 
 describe('whiteout respawn', () => {
-  test('the arrival town has a healer', () => {
+  const house = (town: string) => mendingHouseId(town);
+
+  test('the arrival town has a mending house with a healer', () => {
     expect(arrival).toBeDefined();
-    expect(hasHealer(arrival)).toBe(true);
+    expect(hasHealer(arrival)).toBe(false);
+    expect(careHouseOf(arrival, areaOf)).toBe(house(arrival));
+    expect(hasHealer(house(arrival))).toBe(true);
   });
 
-  test('mid-expedition, a campus respawn wakes the player at the arrival town healer instead', () => {
+  test('mid-expedition, a campus respawn wakes the player in the arrival town’s mending house', () => {
     const w = campaignWake({ respawn: 'campus' as AreaId, activeRegion: TIDEWATER }, areaOf);
-    expect(w.areaId).toBe(arrival);
+    expect(w.areaId).toBe(house(arrival));
     expect(besideAHealer(w)).toBe(true);
   });
 
-  test('a reached town healer in the region is where the player wakes', () => {
-    const stiltmoor = SLICE_HEALERS.find((h) => h.areaId === 'stiltmoor');
-    const w = campaignWake({ respawn: 'stiltmoor' as AreaId, activeRegion: TIDEWATER }, areaOf);
-    expect({ areaId: w.areaId, x: w.x, y: w.y }).toEqual({
-      areaId: 'stiltmoor',
-      x: stiltmoor?.wake.x,
-      y: stiltmoor?.wake.y,
-    });
-    for (const town of ['lantern-market', 'saltreach', 'delta-crown']) {
-      if (!areaOf(town)) continue;
-      expect(hasHealer(town)).toBe(true);
-      const t = campaignWake({ respawn: town as AreaId, activeRegion: TIDEWATER }, areaOf);
-      expect(t.areaId).toBe(town);
-      expect(besideAHealer(t)).toBe(true);
+  test('the last mending house reached is where the player wakes, beside its healer', () => {
+    for (const town of ['stiltmoor', 'lantern-market', 'saltreach', 'upriver-mill', 'delta-crown']) {
+      expect(hasHealer(house(town)), town).toBe(true);
+      const t = campaignWake({ respawn: house(town) as AreaId, activeRegion: TIDEWATER }, areaOf);
+      expect(t.areaId).toBe(house(town));
+      expect(besideAHealer(t), town).toBe(true);
+      // A respawn saved as the town itself (older saves) also wakes the player inside.
+      expect(campaignWake({ respawn: town as AreaId, activeRegion: TIDEWATER }, areaOf).areaId).toBe(
+        house(town),
+      );
     }
+  });
+
+  test('the healer greets a player who wakes in a mending house', () => {
+    const g = wakeGreeting(house('stiltmoor'));
+    expect(g?.speaker).toBe('Healer');
+    expect(g?.lines.join(' ')).toMatch(/wake up safe here/);
+    expect(wakeGreeting('campus')).toBeNull();
   });
 
   test('with no expedition, the campus medic', () => {
     const w = campaignWake({ respawn: 'campus' as AreaId, activeRegion: null }, areaOf);
     expect(w.areaId).toBe('campus');
+    expect(SLICE_HEALERS.map((h) => h.areaId)).toEqual(['campus']);
   });
 
-  test('entering a healer town or the arrival town makes it the respawn; other areas do not', () => {
+  test('entering a mending house or the arrival town makes it the respawn; other areas do not', () => {
     const g = SliceGame.create(createSliceSaveSystem(createMemoryStorage()), 1, { now: () => 0 });
     g.world.set({ ...g.world.get(), respawn: 'campus' as AreaId, activeRegion: TIDEWATER });
     campaignAreaEntered(g, arrival);
     expect(g.world.get().respawn).toBe(arrival);
+    campaignAreaEntered(g, house('stiltmoor'));
+    expect(g.world.get().respawn).toBe(house('stiltmoor'));
+    // Walking through a town, or onto a route, keeps the last mending house.
     campaignAreaEntered(g, 'stiltmoor');
-    expect(g.world.get().respawn).toBe('stiltmoor');
     campaignAreaEntered(g, 'glasswater-flats');
     expect(hasHealer('glasswater-flats')).toBe(false);
-    expect(g.world.get().respawn).toBe('stiltmoor');
+    expect(g.world.get().respawn).toBe(house('stiltmoor'));
   });
 });

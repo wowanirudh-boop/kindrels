@@ -132,20 +132,35 @@ const STORY_DONE = 'tidewater-story-done';
  */
 export const TIDEWATER_TOWNSFOLK: readonly TownTrigger[] = [
   // --- Cradlewater, the gate village ---
-  T.healer(
-    'cradlewater',
-    'cradlewater-healer',
-    'Healer',
-    ['Welcome to the mending house. Let me see them.'],
-    ['All rested. Come back any time; it’s free.'],
-  ),
-  T.shop('cradlewater', 'cradlewater-shop-clerk', 'Shopkeeper', [
-    ['Orbs to catch with, salves for scrapes, charms for luck.', 'Stock up before the flats.'],
-  ]),
+  ...T.mendingHouse('cradlewater', {
+    greeting: ['Welcome to the mending house. Let me see them.'],
+    farewell: ['All rested. Come back any time; it’s free.'],
+    folk: [
+      {
+        speaker: 'Visitor',
+        lines: [
+          [
+            'Fire partners find Stiltmoor’s water hall hard going.',
+            'Catch a second Kindrel on the flats first.',
+          ],
+        ],
+      },
+      {
+        speaker: 'Resident',
+        lines: [['Every town has a mending house. Look for the red roof.', 'The store has the blue one.']],
+      },
+    ],
+  }),
+  ...T.store('cradlewater', {
+    lines: [['Orbs to catch with, salves for scrapes, charms for luck.', 'Stock up before the flats.']],
+    folk: [
+      { speaker: 'Shopper', lines: [['Field Orbs are cheapest. Wear a Kindrel down first,', 'then throw.']] },
+    ],
+  }),
   T.folk('cradlewater', 'wren-alder', 'Wren Alder', {
     flag: STORY_DONE,
     before: [
-      ['Healer up the bank, Stiltmoor straight on east.', 'Saltgrass on Glasswater Flats, past Stiltmoor.'],
+      ['The mending house has the red roof, up the bank.', 'Stiltmoor is straight on east, then the flats.'],
       ['Come back and see the hatchlings any time.'],
     ],
     after: [['The new gates let the silt through.', 'The shallows are full of hatchlings again. Thank you.']],
@@ -189,15 +204,43 @@ export const TIDEWATER_TOWNSFOLK: readonly TownTrigger[] = [
     ],
   ]),
 
-  // --- Stiltmoor (its healer is the slice's, on the boardwalk by the store) ---
-  T.shop('stiltmoor', 'stiltmoor-shop-clerk', 'Shopkeeper', [
-    ['Orbs, salves and charms. Same stock as Cradlewater, better view.'],
-  ]),
+  // --- Stiltmoor ---
+  ...T.mendingHouse('stiltmoor', {
+    greeting: ['Hello! Tired Kindrels? Let me look after them.'],
+    farewell: ['All better. Good luck at the hall.'],
+    folk: [
+      {
+        speaker: 'Visitor',
+        lines: [
+          [
+            'Nell’s hall is across the water. Take a skiff from the boatwright.',
+            'Rest here before you go, and after.',
+          ],
+        ],
+      },
+      {
+        speaker: 'Resident',
+        lines: [
+          [
+            'The red roof is the mending house in every town.',
+            'Lose a battle and you wake up in the last one you visited.',
+          ],
+        ],
+      },
+    ],
+  }),
+  ...T.store('stiltmoor', {
+    lines: [['Orbs, salves and charms. Same stock as Cradlewater, better view.']],
+    folk: [{ speaker: 'Shopper', lines: [['Salves heal on the way. The mending house heals for free.']] }],
+  }),
   T.folk('stiltmoor', 'stilt-carpenter', 'Carpenter', [
     ['I put houses back on new stilts after every flood.', 'Busy year. Too busy.'],
   ]),
   T.folk('stiltmoor', 'dock-crier', 'Dock crier', [
-    ['The healer stands on the boardwalk, west of the store.'],
+    [
+      'The mending house is the red roof on the north pier.',
+      'The store has the blue roof, by the boardwalk.',
+    ],
     ['The hall is across the water, north.', 'The boatwright on the south pier has skiffs.'],
   ]),
   T.folk('stiltmoor', 'hall-watcher', 'Hall fan', [
@@ -222,16 +265,26 @@ export const TIDEWATER_TOWNSFOLK: readonly TownTrigger[] = [
   ]),
 
   // --- Lantern Market ---
-  T.healer(
-    'lantern-market',
-    'lantern-healer',
-    'Healer',
-    ['Rest a moment. The barges rock, but Kindrels don’t mind.'],
-    ['All better. Mind the gaps between barges.'],
-  ),
-  T.shop('lantern-market', 'lantern-shop-clerk', 'Shopkeeper', [
-    ['Orbs, salves and charms. The best stock in the delta, and it floats.'],
-  ]),
+  ...T.mendingHouse('lantern-market', {
+    greeting: ['Rest a moment. The barges rock, but Kindrels don’t mind.'],
+    farewell: ['All better. Mind the gaps between barges.'],
+    folk: [
+      { speaker: 'Visitor', lines: [['Jory’s hall fights with sparks.', 'Terra Kindrels shrug them off.']] },
+      {
+        speaker: 'Resident',
+        lines: [['The barges drift, but this house is tied fast.', 'It always ends up in the same spot.']],
+      },
+    ],
+  }),
+  ...T.store('lantern-market', {
+    lines: [['Orbs, salves and charms. The best stock in the delta, and it floats.']],
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [['Shore Orbs work best on water Kindrels.', 'Field Orbs on everything else.']],
+      },
+    ],
+  }),
   T.folk('lantern-market', 'barge-cook', 'Barge cook', [
     ['Fish stew, all day, every day.', 'Marsh pays the guild crews in fish. Nobody complains.'],
   ]),
@@ -267,16 +320,23 @@ export const TIDEWATER_TOWNSFOLK: readonly TownTrigger[] = [
   ]),
 
   // --- Saltreach ---
-  T.healer(
-    'saltreach',
-    'saltreach-healer',
-    'Healer',
-    ['Out of the sun, all of you. Water first.'],
-    ['Rested and cool. The dunes will feel easier now.'],
-  ),
-  T.shop('saltreach', 'saltreach-shop-clerk', 'Shopkeeper', [
-    ['Salves keep. Orbs keep. Salt keeps everything.'],
-  ]),
+  ...T.mendingHouse('saltreach', {
+    greeting: ['Out of the sun, all of you. Water first.'],
+    farewell: ['Rested and cool. The dunes will feel easier now.'],
+    folk: [
+      {
+        speaker: 'Visitor',
+        lines: [['Hesper’s bugs and poisons hurt.', 'Fire burns bugs; Terra shrugs off poison.']],
+      },
+      { speaker: 'Resident', lines: [['Drink before the dunes. Your Kindrels too.']] },
+    ],
+  }),
+  ...T.store('saltreach', {
+    lines: [['Salves keep. Orbs keep. Salt keeps everything.']],
+    folk: [
+      { speaker: 'Shopper', lines: [['Wide soles for the dunes come from the salt trader, not here.']] },
+    ],
+  }),
   T.folk('saltreach', 'pan-raker', 'Pan raker', {
     flag: STORY_DONE,
     before: [
@@ -302,16 +362,18 @@ export const TIDEWATER_TOWNSFOLK: readonly TownTrigger[] = [
   ]),
 
   // --- Upriver Mill ---
-  T.healer(
-    'upriver-mill',
-    'mill-healer',
-    'Healer',
-    ['Sit by the stove a while. Let me see them.'],
-    ['There. Fit for the floodplain or the pass.'],
-  ),
-  T.shop('upriver-mill', 'mill-shop-clerk', 'Shopkeeper', [
-    ['Orbs, salves and charms. Climbers buy the lot.'],
-  ]),
+  ...T.mendingHouse('upriver-mill', {
+    greeting: ['Sit by the stove a while. Let me see them.'],
+    farewell: ['There. Fit for the floodplain or the pass.'],
+    folk: [
+      { speaker: 'Visitor', lines: [['The mill hall battles in pairs.', 'Rest here between tries.']] },
+      { speaker: 'Resident', lines: [['Headwater Pass is cold. Rest here before the climb.']] },
+    ],
+  }),
+  ...T.store('upriver-mill', {
+    lines: [['Orbs, salves and charms. Climbers buy the lot.']],
+    folk: [{ speaker: 'Shopper', lines: [['Buy salves before the pass. Nobody sells them up there.']] }],
+  }),
   T.folk('upriver-mill', 'miller-apprentice', 'Miller’s apprentice', [
     ['The wheel grinds rice from the floodplain. Two tons a week.', 'When it floods, none. Then I bail.'],
   ]),
@@ -335,16 +397,18 @@ export const TIDEWATER_TOWNSFOLK: readonly TownTrigger[] = [
   ]),
 
   // --- Delta Crown ---
-  T.healer(
-    'delta-crown',
-    'crown-healer',
-    'Healer',
-    ['Big day at the arena? Let me look at them first.'],
-    ['Ready. Go and give the crowd a show.'],
-  ),
-  T.shop('delta-crown', 'crown-shop-clerk', 'Shopkeeper', [
-    ['Orbs, salves and charms. Arena prices, sorry.'],
-  ]),
+  ...T.mendingHouse('delta-crown', {
+    greeting: ['Big day at the arena? Let me look at them first.'],
+    farewell: ['Ready. Go and give the crowd a show.'],
+    folk: [
+      { speaker: 'Visitor', lines: [['The bracket is long. Rest between rounds.']] },
+      { speaker: 'Resident', lines: [['Lose in the arena and you wake up here, not out on the dunes.']] },
+    ],
+  }),
+  ...T.store('delta-crown', {
+    lines: [['Orbs, salves and charms. Arena prices, sorry.']],
+    folk: [{ speaker: 'Shopper', lines: [['Arena prices. I come anyway.']] }],
+  }),
   T.folk('delta-crown', 'arena-porter', 'Arena porter', {
     flag: STORY_DONE,
     before: [['The championship opens once the delta’s trouble is settled.', 'Nobody argues with Marsh.']],
