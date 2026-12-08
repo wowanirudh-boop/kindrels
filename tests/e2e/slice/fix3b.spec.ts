@@ -1,6 +1,6 @@
 /**
  * Input and UI fixes from the blind playtests speedrun-e…h (track FIX3b):
- * - a burst of Enter presses cannot pick the first partner: the cards and "Bring … along?" hold
+ * - a burst of Enter presses cannot pick the first partner (the region's welcome since v0.63): the cards and "Bring … along?" hold
  *   keyboard Confirm back until the player pauses (`ConfirmBurst`);
  * - Enter on a look in the look picker starts the game (covered in look.spec.ts);
  * - the Enter that closes an NPC's last line does not open the NPC again while the burst goes on;
@@ -76,15 +76,32 @@ test('a burst of Enter presses stops at the starter cards and never picks a part
   test.skip(info.project.name !== 'desktop', 'a keyboard check');
   test.setTimeout(90_000);
   watch(page);
-  await page.goto('/?test=1&speed=0&look=0&start=campus,12,16');
+  // The partner is the region's now (owner direction v0.63): from beside the Tidewater gate,
+  // with the trip booked, through chapter 0, the walk into Cradlewater and its intro.
+  await page.goto('/?test=1&speed=0&look=0&start=campus,33,11&book=1');
   await page.locator('[data-title="new"]').click(SLOW);
   await page.waitForFunction(() => !!window.__kindrelsWorld?.state().areaId, null, SLOW);
   await manualClock(page);
-  // One unbroken burst through chapter 0's lines, on past the cards for 3 more seconds.
+  // One unbroken burst through chapter 0's lines and the region intro, on past the cards for 3
+  // more seconds; on campus between boxes the player steps east towards the gate (walking does
+  // not move the guard's clock, so the burst stays unbroken).
   let cardsAt = -1;
-  for (let i = 0; i < 400; i++) {
+  for (let i = 0; i < 1200; i++) {
     if (cardsAt < 0 && (await page.locator('.kr-textbox--cards').count())) cardsAt = i;
     if (cardsAt >= 0 && i - cardsAt > 3000 / BURST_EVERY_MS) break;
+    const walkOn = await page.evaluate(
+      () =>
+        window.__kindrelsWorld?.state().areaId === 'campus' &&
+        !!window.__kindrelsPlay?.state().chapter0Done &&
+        !window.__kindrelsPlay?.state().busy &&
+        document.querySelector('.kr-textbox') === null,
+    );
+    if (walkOn) {
+      await page.keyboard.down('ArrowRight');
+      await page.waitForTimeout(200);
+      await page.keyboard.up('ArrowRight');
+      continue;
+    }
     await burstPress(page);
   }
   expect(cardsAt).toBeGreaterThan(0);

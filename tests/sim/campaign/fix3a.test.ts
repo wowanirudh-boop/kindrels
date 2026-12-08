@@ -7,7 +7,7 @@ import { bandFor } from '../../../src/contracts/bands';
 import { type AreaId, type RegionId, STANDARD_REGION_IDS } from '../../../src/contracts/ids';
 import type { WorldState } from '../../../src/contracts/world';
 import { initialWorldState } from '../../../src/engine/world/travel/worldState';
-import { DEPARTURE_ORBS, departureGift, lockedLine } from '../../../src/game/campaign/desk';
+import { lockedLine } from '../../../src/game/campaign/desk';
 import {
   CHALLENGE_LINE,
   campaignSightTriggers,
@@ -50,13 +50,6 @@ describe('the travel desk says why regions are locked (FIX3a)', () => {
     expect(
       lockedLine(complete(fresh(), [...STANDARD_REGION_IDS, 'sky-shelf', 'iron-capital', 'first-wilds'])),
     ).toBeNull();
-  });
-});
-
-describe('the first-trip orb gift (FIX3a)', () => {
-  it('tops the bag up to 5 Field Orbs and never takes any away', () => {
-    expect(DEPARTURE_ORBS).toBe(5);
-    expect([0, 1, 4, 5, 9].map((n) => n + departureGift(n))).toEqual([5, 5, 5, 5, 9]);
   });
 });
 
@@ -108,8 +101,7 @@ describe('the goal line moves on once the practice is over (FIX3a)', () => {
     here: 'hub' as const,
   });
 
-  it('practice pending: talk to Theo; practice over: book a trip', () => {
-    expect(currentGoal(state({}), data).key).toBe('practice');
-    expect(currentGoal(state({ 'story-practice-over': true }), data).key).toBe('first-trip');
+  it('no campus practice since v0.63: a player with a partner and no trip books one', () => {
+    expect(currentGoal(state({}), data).key).toBe('first-trip');
   });
 });

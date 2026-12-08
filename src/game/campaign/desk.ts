@@ -22,7 +22,6 @@ import { bandFor, completedRegionCount, type LevelBand, levelAt } from '../../co
 import {
   ADVANCED_REGION_IDS,
   type FlagId,
-  type ItemId,
   REGION_IDS,
   type RegionId,
   STANDARD_REGION_IDS,
@@ -98,19 +97,6 @@ export function lockedLine(world: WorldState): string | null {
   return next
     ? `${list} ${locked.length > 1 ? 'open' : 'opens'} one at a time, after the ${nameOf(next)}.`
     : `${list} ${locked.length > 1 ? 'open' : 'opens'} after the region before it.`;
-}
-
-/** The orb the desk gives on a first trip. */
-export const DEPARTURE_ORB = 'field-orb' as ItemId;
-/**
- * Every player leaves the campus for a first trip with at least this many Field Orbs (track
- * FIX3a; playtests speedrun-g and -h left with 0 or 1 after the practice and a first catch).
- */
-export const DEPARTURE_ORBS = 5;
-
-/** How many orbs the first-trip gift adds to `have` (0 when the bag already holds enough). */
-export function departureGift(have: number): number {
-  return Math.max(0, DEPARTURE_ORBS - have);
 }
 
 /** The standard regions that suit a first partner (`HUB_REGION_INFO`). */
@@ -288,20 +274,6 @@ export function registerDesk(d: CampaignDeps): void {
       s.requestSave();
     }
     if (line) await ui.say(DESK, [line]);
-    // The departure gift: a first trip never starts short of orbs (FIX3a).
-    if (firstTrip && option.action.kind === 'book' && world !== w) {
-      const have = g.items()[DEPARTURE_ORB] ?? 0;
-      const gift = departureGift(have);
-      if (gift > 0) {
-        g.setItems({ ...g.items(), [DEPARTURE_ORB]: have + gift });
-        s.requestSave();
-      }
-      await ui.say(DESK, [
-        gift > 0
-          ? `And a gift from the university for your first trip: ${gift} Field Orb${gift === 1 ? '' : 's'}. You have ${have + gift} now.`
-          : `You have ${have} Field Orbs. That will do for a start.`,
-        'Every town store sells more orbs. Look for the blue roof.',
-      ]);
-    }
+    // No orb gift here: the region's welcome gives five Field Orbs (owner direction v0.63).
   });
 }

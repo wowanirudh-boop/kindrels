@@ -55,14 +55,23 @@ export function setStarterPersonality(lines: Partial<Record<string, string>>): v
 }
 
 /**
- * The enhancer for a first-partner offer; it matches only the labels of `forms` (default the
- * campus trio). Nothing here is tied to the campus: any set of species gets the cards and the
- * guarded "Bring … along?" confirm (FIX3b; the regional trios of track STARTERS-CORE reuse it).
+ * The enhancer for a first-partner offer; it matches only the labels of the trio on offer (default
+ * the campus trio). Nothing here is tied to the campus: any set of species gets the cards and the
+ * guarded "Bring … along?" confirm (FIX3b). `offered` may be a getter, read at each match: the
+ * regional welcome sets the region's own three before it asks (owner direction v0.63).
  */
-export function starterPicker(g: SliceGame, forms: readonly FormId[] = STARTER_FORMS): ChoiceEnhancer {
-  const labels = forms.map((id) => starterLabel(g, id));
+export function starterPicker(
+  g: SliceGame,
+  offered: readonly FormId[] | (() => readonly FormId[]) = STARTER_FORMS,
+): ChoiceEnhancer {
+  const read = typeof offered === 'function' ? offered : () => offered;
+  let forms: readonly FormId[] = read();
   return {
-    match: (options) => options.length === labels.length && options.every((o, i) => o === labels[i]),
+    match: (options) => {
+      forms = read();
+      const labels = forms.map((id) => starterLabel(g, id));
+      return options.length === labels.length && options.every((o, i) => o === labels[i]);
+    },
     choicesClass: 'kr-textbox--cards',
     decorate(button, index) {
       const id = forms[index] as FormId | undefined;

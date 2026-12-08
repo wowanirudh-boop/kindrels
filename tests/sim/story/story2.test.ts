@@ -27,7 +27,7 @@ import {
 import { HIDE_KINDREL, SHOW_KINDREL, STAGE_ENTER, STAGE_LEAVE } from '../../../content/story/stage';
 import { STORY_BANNED_WORDS } from '../../../content/story/tone';
 import { bandFor } from '../../../src/contracts/bands';
-import { type RegionId, STANDARD_REGION_IDS } from '../../../src/contracts/ids';
+import { type FormId, type RegionId, STANDARD_REGION_IDS } from '../../../src/contracts/ids';
 import type { EventCmd, StoryScene } from '../../../src/contracts/story';
 import { type EventRuntime, ScriptEngine } from '../../../src/engine/script';
 import {
@@ -42,7 +42,7 @@ import {
 } from '../../../src/engine/story';
 import { buildNpcTeam } from '../../../src/engine/trainers/buildTeam';
 import { startExpedition } from '../../../src/engine/world/travel';
-import { allRegionTrainers } from '../../../src/game/campaign/regions';
+import { allRegionTrainers, regionStarters } from '../../../src/game/campaign/regions';
 import { createSliceSaveSystem, SliceGame } from '../../../src/game/slice/game';
 import {
   HIDE_KINDREL_COMMAND,
@@ -432,6 +432,9 @@ describe('on the world’s interpreter', () => {
       const { g, log, story, scripts } = world(5, outcome);
       advanceStory(g, { count: 0 });
       g.world.set(startExpedition(g.world.get(), 'terrace' as RegionId));
+      // A partner already (owner direction v0.63 gives it in the region's welcome, which plays
+      // after the arrival; the case with no partner is below).
+      g.chooseStarter(regionStarters('terrace').choices[0] as FormId, 'terrace' as RegionId);
       const first = story.schedule().beats.find((b) => b.index === 1 && b.slot === 'arrival');
       expect(first).toBeDefined();
       if (!first) return;
@@ -442,6 +445,19 @@ describe('on the world’s interpreter', () => {
       expect(flag(g, `rival-${first.rivalId}-beat-1`)).toBe(1);
     },
   );
+
+  it('the first region’s arrival comes before its welcome: the rival puts the battle off', async () => {
+    const { g, log, story, scripts } = world(5, 'won');
+    advanceStory(g, { count: 0 });
+    g.world.set(startExpedition(g.world.get(), 'terrace' as RegionId));
+    const first = story.schedule().beats.find((b) => b.index === 1 && b.slot === 'arrival');
+    if (!first) throw new Error('no arrival beat');
+    scripts.enterArea('stepvale');
+    await scripts.idle();
+    expect(g.party()).toHaveLength(0);
+    expect(log.battles).not.toContain(rivalTrainerId('terrace', first.rivalId, 'arrival'));
+    expect(log.said.some((l) => l.includes(NO_PARTNER_LINE[0]))).toBe(true);
+  });
 });
 
 describe('no partner yet', () => {
