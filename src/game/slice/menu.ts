@@ -7,10 +7,9 @@
  * touch controls (stick, A, B, Run, Menu).
  */
 import { completedRegionCount } from '../../contracts/bands';
-import { type ItemId, type KindrelUid, TYPE_IDS, type TypeId } from '../../contracts/ids';
-import { type Kindrel, LEVEL_CAP } from '../../contracts/kindrel';
+import { TYPE_IDS, type TypeId } from '../../contracts/ids';
+import { DIFFICULTIES, type Difficulty } from '../../contracts/trainer';
 import { effectiveness } from '../../engine/battle/types';
-import { xpToNext } from '../../engine/progression/xp/xp';
 import { getInput } from '../../platform/input';
 import { getViewport } from '../../platform/viewport';
 import { soundPanel } from '../audio/panel';
@@ -18,7 +17,6 @@ import { crestsOf } from '../campaign/halls';
 import { regionName } from '../campaign/play';
 import { regionPack } from '../campaign/regions';
 import {
-  bar,
   button,
   createKit,
   type DialogHandle,
@@ -27,11 +25,11 @@ import {
   keyHint,
   openDialog,
   segmented,
-  statusChip,
+  setSharedTextScale,
   toast,
 } from '../ui/kit';
 import { type TouchControls, touchControls } from '../ui/kit/touch';
-import { type HintPref, playPrefs, setPlayPrefs, type TextSpeedPref } from '../ui/prefs';
+import { type HintPref, playPrefs, setPlayPrefs, type TextScalePref, type TextSpeedPref } from '../ui/prefs';
 import { formPortrait } from '../ui/screens/art';
 import { catalogScreen } from '../ui/screens/catalog/catalog';
 import { catalogSource } from '../ui/screens/catalog/source';
@@ -40,11 +38,11 @@ import { mapScreen } from '../ui/screens/map/map';
 import { mapWorldFrom } from '../ui/screens/map/model';
 import { ensureScreenStyles } from '../ui/screens/styles';
 import { typeChip } from '../ui/types/chip';
-import { TYPE_STYLES } from '../ui/types/typeStyle';
 import { formName } from './catalog';
 import type { SliceGame } from './game';
 import { createGuide, type GoalView, type Guide, isTouch as touchInUse } from './guide';
 import { MENU_ICONS, SLICE_MENU_CSS } from './menuStyles';
+import { openSliceScreen, type SliceShellScreen } from './shellScreens';
 
 export interface MenuDeps {
   game: SliceGame;
@@ -84,13 +82,11 @@ export interface SliceHud {
   dispose(): void;
 }
 
-const STATUS_TEXT: Record<string, string> = {
-  burn: 'burned',
-  frostbite: 'frostbitten',
-  poison: 'poisoned',
-  venom: 'badly poisoned',
-  paralysis: 'paralysed',
-  sleep: 'asleep',
+const DIFFICULTY_LABEL: Record<Difficulty, string> = {
+  casual: 'Casual',
+  normal: 'Normal',
+  hard: 'Hard',
+  master: 'Master',
 };
 
 function isTouch(): boolean {
@@ -103,6 +99,8 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
     style: { position: 'fixed', inset: '0', 'pointer-events': 'none', 'z-index': '6' },
   });
   document.body.append(root);
+  // The player's text size (UX-W1) for this kit and every kit made after it (dialogue, battle).
+  setSharedTextScale(playPrefs().textScale);
   const kit = createKit(root, getInput(), getViewport());
   ensureScreenStyles(document);
   if (!document.getElementById('kr-slice-menu-css')) {
@@ -112,8 +110,8 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
   }
   const g = deps.game;
   let dialog: DialogHandle | null = null;
-  /** The Catalog or the Map (track T26) while it is open over the world. */
-  let screenOpen: 'catalog' | 'map' | null = null;
+  /** The screen open over the world (Catalog, Map, Team, Storage or Bag), if any. */
+  let screenOpen: string | null = null;
 
   const menuBtn = button({ label: 'Menu', variant: 'secondary', onPress: () => open() });
   menuBtn.dataset.slice = 'menu';
@@ -186,46 +184,6 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
     refreshBar();
   };
 
-  const kindrelRow = (k: Kindrel, extra?: HTMLElement) => {
-    const max = g.maxHp(k);
-    const name = k.nickname ?? formName(g.db, k.formId);
-    const types = g.db.forms.get(k.formId)?.types ?? [];
-    const fainted = k.hp <= 0;
-    const status = fainted ? 'fainted' : k.status ? (STATUS_TEXT[k.status] ?? k.status) : '';
-    return h(
-      'div',
-      {
-        class: `kr-slice-kindrel${fainted ? ' kr-slice-kindrel--fainted' : ''}`,
-        dataset: { uid: k.uid },
-      },
-      formPortrait(k.formId, { name, types, sizeDp: 56 }),
-      h(
-        'div',
-        { class: 'kr-slice-kindrel__body' },
-        h(
-          'div',
-          { class: 'kr-slice-kindrel__head' },
-          h('strong', { class: 'kr-slice-kindrel__name' }, name),
-          h('span', { class: 'kr-slice-kindrel__lv' }, `Lv ${k.level}`),
-          ...types.map((ty) => typeChip(ty)),
-          k.status && !fainted ? statusChip(k.status as Parameters<typeof statusChip>[0]) : null,
-          fainted ? h('span', { class: 'kr-chip kr-slice-fainted' }, 'Fainted') : null,
-        ),
-        h(
-          'div',
-          { class: 'kr-slice-kindrel__hp' },
-          bar({ kind: 'hp', value: Math.max(0, k.hp), max }),
-          h(
-            'span',
-            { class: 'kr-slice-kindrel__hpnum' },
-            `${Math.max(0, k.hp)}/${max} HP${status ? ` · ${status}` : ''}`,
-          ),
-        ),
-        extra ?? null,
-      ),
-    );
-  };
-
   const show = (title: string, body: Node, back: (() => void) | null, initial?: HTMLElement | null) => {
     dialog?.close();
     dialog = openDialog(kit, {
@@ -238,278 +196,103 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
     dialog.el.classList.add('kr-slice-dialog');
   };
 
-  /** XP into the level as a 0–1 fraction (1 at the level cap). */
-  const xpShare = (k: Kindrel) => (k.level >= LEVEL_CAP ? 1 : k.xpInLevel / Math.max(1, xpToNext(k.level)));
-
-  /** The equipped moves as small type-coloured chips (moves at a glance, UX1). */
-  const moveChips = (k: Kindrel) =>
-    h(
-      'div',
-      { class: 'kr-slice-moves' },
-      ...k.loadout.moves
-        .filter((m): m is NonNullable<typeof m> => m !== null)
-        .map((id) => {
-          const m = g.db.moves.get(id);
-          const el = h('span', { class: 'kr-slice-move' }, m?.name ?? id);
-          if (m) el.style.setProperty('--kb-type', TYPE_STYLES[m.type].color);
-          return el;
-        }),
-    );
-
   /**
-   * The party (UX1, from the blind playtest): each row shows its slot number (two Kindrels of
-   * one kind are told apart), XP and equipped moves, opens the Kindrel's details, and moves up
-   * or down the order (the first Kindrel leads in battle).
+   * Options (UX1; UX-W1 adds difficulty, battle speed, battle animations and text size): kept
+   * per browser (../ui/prefs). The shell's Options screen has the same controls; this keeps the
+   * menu's dialog because the shell's also holds settings the playable loop does not use yet.
    */
-  const partyView = (focusUid?: string) => {
-    const party = g.party();
-    const stored = g.stored().length;
-    let initial: HTMLElement | null = null;
-    const rows = party.map((k, i) => {
-      const name = k.nickname ?? formName(g.db, k.formId);
-      const details = button({ label: 'Details', variant: 'primary', onPress: () => kindrelView(k.uid) });
-      details.dataset.slice = `details-${i}`;
-      const swap = (j: number) => {
-        const next = [...party];
-        [next[i], next[j]] = [next[j] as Kindrel, next[i] as Kindrel];
-        g.setParty(next);
-        partyView(k.uid);
-      };
-      const up = button({
-        label: 'Move up',
-        onPress: () => swap(i - 1),
-        disabledReason: i === 0 ? 'Already first' : null,
-      });
-      const down = button({
-        label: 'Move down',
-        onPress: () => swap(i + 1),
-        disabledReason: i === party.length - 1 ? 'Already last' : null,
-      });
-      up.dataset.slice = `up-${i}`;
-      down.dataset.slice = `down-${i}`;
-      if (k.uid === focusUid || (!focusUid && i === 0)) initial = details;
-      const extra = h(
-        'div',
-        { class: 'kr-slice-kindrel__more' },
-        h(
-          'div',
-          { class: 'kr-slice-kindrel__xp' },
-          h('span', { class: 'kr-slice-kindrel__xplabel' }, 'XP'),
-          bar({ kind: 'xp', value: Math.round(xpShare(k) * 100), max: 100 }),
-        ),
-        moveChips(k),
-        h(
-          'div',
-          { class: 'kr-slice-kindrel__actions' },
-          h('span', { class: 'kr-slice-kindrel__slot' }, i === 0 ? `Slot 1 · leads` : `Slot ${i + 1}`),
-          details,
-          up,
-          down,
-        ),
-      );
-      const row = kindrelRow(k, extra);
-      row.setAttribute('aria-label', `Slot ${i + 1}: ${name}, level ${k.level}`);
-      // A tap anywhere on the portrait or name opens the details too.
-      row.querySelector('.kr-portrait')?.addEventListener('click', () => kindrelView(k.uid));
-      row.querySelector('.kr-slice-kindrel__name')?.addEventListener('click', () => kindrelView(k.uid));
-      return row;
-    });
-    show(
-      'Party',
-      h(
-        'div',
-        { class: 'kr-slice-list' },
-        party.length
-          ? h('p', { class: 'kr-slice-note' }, 'The Kindrel in slot 1 leads in battle.')
-          : h('p', { class: 'kr-slice-empty' }, 'No Kindrels yet. Your first partner will join you soon.'),
-        ...rows,
-        stored ? h('p', { class: 'kr-slice-note' }, `${stored} more in storage.`) : null,
-      ),
-      mainView,
-      initial,
-    );
-  };
-
-  /** One Kindrel's details: portrait, types, HP, XP, capture and every equipped move explained. */
-  const kindrelView = (uid: string) => {
-    const k = g.party().find((x) => x.uid === uid);
-    if (!k) return partyView();
-    const name = k.nickname ?? formName(g.db, k.formId);
-    const form = g.db.forms.get(k.formId);
-    const types = form?.types ?? [];
-    const max = g.maxHp(k);
-    const next = k.level >= LEVEL_CAP ? null : xpToNext(k.level);
-    const moves = k.loadout.moves
-      .filter((m): m is NonNullable<typeof m> => m !== null)
-      .map((id) => {
-        const m = g.db.moves.get(id);
-        if (!m) return h('div', { class: 'kr-slice-movecard' }, id);
-        const cat = m.category === 'physical' ? 'Physical' : m.category === 'special' ? 'Special' : 'Status';
-        const acc = m.accuracy === null ? 'never misses' : `Accuracy ${m.accuracy}%`;
-        const card = h(
-          'div',
-          { class: 'kr-slice-movecard' },
-          h(
-            'div',
-            { class: 'kr-slice-movecard__head' },
-            h('strong', {}, m.name),
-            typeChip(m.type),
-            h(
-              'span',
-              { class: 'kr-slice-note' },
-              m.power ? `${cat} · Power ${m.power} · ${acc}` : `${cat} · ${acc}`,
-            ),
-          ),
-          m.description ? h('p', { class: 'kr-slice-note' }, m.description) : null,
-        );
-        card.style.setProperty('--kb-type', TYPE_STYLES[m.type].color);
-        return card;
-      });
-    const caught = k.capture;
-    show(
-      name,
-      h(
-        'div',
-        { class: 'kr-slice-list kr-slice-detail' },
-        h(
-          'div',
-          { class: 'kr-slice-detail__top' },
-          formPortrait(k.formId, { name, types, sizeDp: 120 }),
-          h(
-            'div',
-            { class: 'kr-slice-kindrel__body' },
-            h(
-              'div',
-              { class: 'kr-slice-kindrel__head' },
-              h('span', { class: 'kr-slice-kindrel__lv' }, `Lv ${k.level}`),
-              ...types.map((ty) => typeChip(ty, { size: 'full' })),
-              k.status && k.hp > 0 ? statusChip(k.status as Parameters<typeof statusChip>[0]) : null,
-            ),
-            h(
-              'div',
-              { class: 'kr-slice-kindrel__hp' },
-              bar({ kind: 'hp', value: Math.max(0, k.hp), max }),
-              h('span', { class: 'kr-slice-kindrel__hpnum' }, `${Math.max(0, k.hp)}/${max} HP`),
-            ),
-            h(
-              'div',
-              { class: 'kr-slice-kindrel__hp' },
-              bar({ kind: 'xp', value: next ? k.xpInLevel : 1, max: next ?? 1 }),
-              h(
-                'span',
-                { class: 'kr-slice-kindrel__hpnum' },
-                next ? `${k.xpInLevel}/${next} XP to Lv ${k.level + 1}` : 'Top level',
-              ),
-            ),
-            h(
-              'p',
-              { class: 'kr-slice-note' },
-              `${caught.method === 'starter' ? 'Your first partner' : 'Caught'} in ${regionName(caught.regionId)} at Lv ${caught.level}.`,
-            ),
-          ),
-        ),
-        h('h3', { class: 'kr-slice-detail__h' }, 'Moves'),
-        ...(moves.length ? moves : [h('p', { class: 'kr-slice-note' }, 'No moves equipped.')]),
-      ),
-      () => partyView(uid),
-    );
-  };
-
-  const useOn = (itemId: ItemId) => {
-    const def = g.db.items.get(itemId);
-    const rows = g.party().map((k) =>
-      kindrelRow(
-        k,
-        button({
-          label: `Use on ${k.nickname ?? formName(g.db, k.formId)}`,
-          variant: 'primary',
-          onPress: () => {
-            const r = g.useItem(k.uid as KindrelUid, itemId);
-            if (r.ok) toast(kit, `Used ${def?.name ?? itemId}.`, 'success');
-            else toast(kit, r.reason, 'warn');
-            if ((g.items()[itemId] ?? 0) > 0) useOn(itemId);
-            else bagView();
-          },
-        }),
-      ),
-    );
-    show(
-      def?.name ?? itemId,
-      h(
-        'div',
-        { class: 'kr-slice-list' },
-        h('p', { class: 'kr-slice-note' }, def?.description ?? ''),
-        ...rows,
-      ),
-      bagView,
-    );
-  };
-
-  const bagView = () => {
-    const entries = (Object.entries(g.items()) as [ItemId, number][]).filter(([, n]) => n > 0);
-    const rows = entries.map(([id, n]) => {
-      const def = g.db.items.get(id);
-      const healing = def?.kind === 'healing' && def.effects.some((e) => e.kind !== 'restoreStamina');
-      return h(
-        'div',
-        { class: 'kr-slice-item', dataset: { item: id } },
-        h(
-          'div',
-          { class: 'kr-slice-item__text' },
-          h(
-            'div',
-            { class: 'kr-slice-item__head' },
-            h('strong', {}, def?.name ?? id),
-            h('span', { class: 'kr-slice-item__count' }, `×${n}`),
-          ),
-          def?.description ? h('span', { class: 'kr-slice-item__desc' }, def.description) : null,
-        ),
-        healing ? button({ label: 'Use', variant: 'primary', onPress: () => useOn(id) }) : null,
-      );
-    });
-    show(
-      'Bag',
-      h(
-        'div',
-        { class: 'kr-slice-list' },
-        h('p', { class: 'kr-slice-wallet' }, `Wallet: ${g.marks()} marks`),
-        ...(rows.length ? rows : [h('p', {}, 'Empty.')]),
-      ),
-      mainView,
-    );
-  };
-
-  /** Hints, text speed and sound (UX1); the choices are kept per browser (../ui/prefs). */
   const optionsView = () => {
     const p = playPrefs();
-    const hints = segmented<HintPref>({
-      label: 'Type hints on moves',
-      value: p.hints,
-      options: [
+    const setting = <V extends string | number>(
+      key: string,
+      label: string,
+      value: V,
+      options: { value: V; label: string }[],
+      onChange: (v: V) => void,
+      disabledReason: string | null = null,
+    ) => {
+      const el = segmented<V>({ label, value, options, onChange, disabledReason });
+      el.dataset.setting = key;
+      return el;
+    };
+    const hints = setting<HintPref>(
+      'hints',
+      'Type hints on moves',
+      p.hints,
+      [
         { value: 'always', label: 'Always' },
         { value: 'learned', label: 'Once seen' },
         { value: 'off', label: 'Never' },
       ],
-      onChange: (v) => setPlayPrefs({ hints: v }),
-    });
-    hints.dataset.setting = 'hints';
-    const speed = segmented<TextSpeedPref>({
-      label: 'Text speed',
-      value: p.textSpeed,
-      options: [
+      (v) => setPlayPrefs({ hints: v }),
+    );
+    const speed = setting<TextSpeedPref>(
+      'textSpeed',
+      'Text speed',
+      p.textSpeed,
+      [
         { value: 0, label: 'Slow' },
         { value: 1, label: 'Normal' },
         { value: 2, label: 'Fast' },
         { value: 3, label: 'Instant' },
       ],
-      onChange: (v) => setPlayPrefs({ textSpeed: v }),
-    });
-    speed.dataset.setting = 'textSpeed';
+      (v) => setPlayPrefs({ textSpeed: v }),
+    );
+    // GDD R01: changeable any time outside a battle (the menu never opens in one).
+    const difficulty = setting<Difficulty>(
+      'difficulty',
+      'Difficulty',
+      p.difficulty,
+      DIFFICULTIES.map((d) => ({ value: d, label: DIFFICULTY_LABEL[d] })),
+      (v) => setPlayPrefs({ difficulty: v }),
+      deps.busy() ? 'Difficulty cannot change now.' : null,
+    );
+    const battleSpeed = setting<string>(
+      'battleSpeed',
+      'Battle speed',
+      String(p.battleSpeed),
+      [
+        { value: '1', label: '1×' },
+        { value: '2', label: '2×' },
+        { value: 'skip', label: 'Skip animations' },
+      ],
+      (v) => setPlayPrefs({ battleSpeed: v === 'skip' ? 'skip' : (Number(v) as 1 | 2) }),
+    );
+    const anims = setting<string>(
+      'battleAnims',
+      'Battle animations',
+      p.battleAnims ? 'on' : 'off',
+      [
+        { value: 'on', label: 'On' },
+        { value: 'off', label: 'Off' },
+      ],
+      (v) => setPlayPrefs({ battleAnims: v === 'on' }),
+    );
+    const textSize = setting<TextScalePref>(
+      'textScale',
+      'Text size',
+      p.textScale,
+      [
+        { value: 1, label: '100%' },
+        { value: 1.25, label: '125%' },
+        { value: 1.5, label: '150%' },
+      ],
+      (v) => {
+        setPlayPrefs({ textScale: v });
+        setSharedTextScale(v);
+      },
+    );
     show(
       'Options',
       h(
         'div',
         { class: 'kr-slice-list' },
+        difficulty,
+        h(
+          'p',
+          { class: 'kr-slice-note' },
+          'Higher difficulties field stronger trainers and pay more. Change it any time outside a battle.',
+        ),
         hints,
         h(
           'p',
@@ -517,14 +300,20 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
           '“Once seen” shows ▲ Strong or ▼ Weak after you have seen that matchup.',
         ),
         speed,
+        battleSpeed,
+        anims,
+        textSize,
         soundPanel(),
       ),
       mainView,
     );
   };
 
-  /** Opens the Catalog or the Map (track T26) over the world; Back returns to this menu. */
-  const openScreen = (id: 'catalog' | 'map') => {
+  /**
+   * Opens a screen over the world: the Catalog or the Map (track T26), or the Team, Storage or
+   * Bag (T20's screens on live data, UX-W1: ./shellScreens). Back returns to this menu.
+   */
+  const openScreen = (id: 'catalog' | 'map' | SliceShellScreen) => {
     dialog?.close();
     dialog = null;
     screenOpen = id;
@@ -532,20 +321,26 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
     guide.el.style.visibility = 'hidden';
     if (touch) touch.el.style.visibility = 'hidden';
     const world = g.world.get();
-    const factory =
-      id === 'catalog'
-        ? catalogScreen({ source: () => catalogSource(g.db, [...g.party(), ...g.stored()]) })
-        : mapScreen({ world: () => mapWorldFrom(g.world.get()) });
     // The Map opens straight on the expedition's region graph (UX1: from the hub it opened on the
     // region list, and the playtester found the graph last).
     const params = id === 'map' && world.activeRegion ? { regionId: world.activeRegion } : undefined;
-    void openScreenOver(kit, {
-      db: g.db,
-      id,
-      factory,
-      regionId: world.activeRegion ?? 'hub',
-      ...(params ? { params } : {}),
-    }).then(() => {
+    const opened =
+      id === 'catalog' || id === 'map'
+        ? openScreenOver(kit, {
+            db: g.db,
+            id,
+            factory:
+              id === 'catalog'
+                ? catalogScreen({
+                    source: () => catalogSource(g.db, [...g.party(), ...g.stored()]),
+                    status: 'known',
+                  })
+                : mapScreen({ world: () => mapWorldFrom(g.world.get()) }),
+            regionId: world.activeRegion ?? 'hub',
+            ...(params ? { params } : {}),
+          })
+        : openSliceScreen(kit, g, id);
+    void opened.then(() => {
       screenOpen = null;
       bar0.style.visibility = '';
       guide.el.style.visibility = '';
@@ -642,7 +437,7 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
       row('Marks', `${g.marks()}`),
       halls.length ? row('Crests', hexes(won.size, halls.length, 'kr-card__badges--hex', 'crests')) : null,
       row('Horizons', hexes(done, 8, 'kr-card__badges--dot', 'regions complete')),
-      row('Caught', `${caught} kinds`),
+      row('Caught', `${caught} kind${caught === 1 ? '' : 's'}`),
       h(
         'div',
         { class: 'kr-card__team' },
@@ -667,7 +462,9 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
     const items = Object.values(g.items()).reduce<number>((a, n) => a + (n ?? 0), 0);
     const hurt = party.filter((k) => k.hp < g.maxHp(k)).length;
     const area = g.world.get().position.areaId;
-    const caught = new Set([...party, ...g.stored()].map((k) => k.formId)).size;
+    const storedList = g.stored();
+    const stored = storedList.length;
+    const caught = new Set([...party, ...storedList].map((k) => k.formId)).size;
     const tiles = [
       tile(
         'party',
@@ -675,15 +472,32 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
         `${party.length} Kindrel${party.length === 1 ? '' : 's'}${hurt ? ` · ${hurt} hurt` : ''}`,
         MENU_ICONS.party,
         '#d9653b',
-        partyView,
+        () => openScreen('team'),
       ),
-      tile('bag', 'Bag', `${items} item${items === 1 ? '' : 's'}`, MENU_ICONS.bag, '#3f8fd8', bagView),
+      tile(
+        'storage',
+        'Storage',
+        stored ? `${stored} Kindrel${stored === 1 ? '' : 's'} stored` : 'Nothing stored yet',
+        MENU_ICONS.party,
+        '#b4563a',
+        () => openScreen('storage'),
+      ),
+      tile('bag', 'Bag', `${items} item${items === 1 ? '' : 's'}`, MENU_ICONS.bag, '#3f8fd8', () =>
+        openScreen('bag'),
+      ),
       tile('catalog', 'Catalog', `${caught} caught`, MENU_ICONS.catalog, '#3aa56b', () =>
         openScreen('catalog'),
       ),
       tile('map', 'Map', mapAreaName(area), MENU_ICONS.map, '#c99a1e', () => openScreen('map')),
       tile('types', 'Type chart', 'What beats what', MENU_ICONS.chart, '#8a5cc7', typeChartView),
-      tile('options', 'Options', 'Hints, text speed, sound', MENU_ICONS.options, '#6b7a8c', optionsView),
+      tile(
+        'options',
+        'Options',
+        'Difficulty, speed, text, sound',
+        MENU_ICONS.options,
+        '#6b7a8c',
+        optionsView,
+      ),
       ...(deps.extras?.() ?? []).map((x) =>
         tile(x.id, x.label, 'Open', MENU_ICONS.star, '#c2367a', () => {
           close();

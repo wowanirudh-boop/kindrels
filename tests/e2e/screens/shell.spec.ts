@@ -161,7 +161,8 @@ test('pause: the catalog and map are enabled (T26); Bag shows the money', async 
   const marks = await page.evaluate(() => window.__kindrelsShell?.state().wallet.marks);
   await expect(money).toHaveAttribute('data-marks', String(marks));
   await expect(money).toContainText(/mark/);
-  expect(await page.locator('.kr-list__row[data-item]').count()).toBeGreaterThan(0);
+  expect(await page.locator('.kr-bag__row[data-item]').count()).toBeGreaterThan(0);
+  await expect(page.locator('.kr-bag__detail')).toBeVisible();
   expect(errors).toEqual([]);
 });
 

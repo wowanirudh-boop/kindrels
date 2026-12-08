@@ -26,6 +26,13 @@ export const SCREEN_CSS = `
 .kr-list__row{display:flex;flex-wrap:wrap;align-items:center;gap:${dp(6)} ${dp(12)};padding:${dp(8)};border:var(--kr-line-w) solid var(--kr-line);border-radius:${dp(8)};background:var(--kr-card)}
 .kr-list__label{font-weight:800;flex:1 1 ${dp(120)}}
 .kr-list__desc{flex-basis:100%}
+.kr-bag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:${dp(12)};align-items:start}
+.kr-bag__list .kr-btn{width:100%;justify-content:flex-start;text-align:left}
+.kr-bag__row{list-style:none}
+.kr-bag__detail{display:flex;flex-direction:column;align-items:flex-start;gap:${dp(6)};padding:${dp(12)};border:var(--kr-line-w) solid var(--kr-line);border-radius:${dp(8)};background:var(--kr-card);position:sticky;top:0}
+.kr-bag__name{font-size:calc(1.15em)}
+.kr-bag__desc{margin:0}
+@media (max-width:560px){.kr-bag{grid-template-columns:1fr}.kr-bag__detail{position:static}}
 .kr-filters{display:flex;flex-direction:column;gap:${dp(8)}}
 .kr-filters .kr-seg,.kr-shell .kr-seg{flex-wrap:wrap;max-width:100%}
 .kr-pager{justify-content:center}
@@ -46,6 +53,8 @@ export const SCREEN_CSS = `
 .kr-tcard__text{display:flex;flex-direction:column;gap:${dp(2)};min-width:0}
 .kr-tcard__name{font-weight:800;display:flex;gap:${dp(6)};align-items:center;overflow:hidden;text-overflow:ellipsis}
 .kr-tcard__types{display:flex;gap:${dp(4)};flex-wrap:wrap}
+.kr-tcard .kr-btn{height:auto;min-height:var(--kr-touch-min,44px)}
+.kr-tcard .kr-reason{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2}
 .kr-tcard__meta{display:flex;align-items:center;gap:${dp(6)};flex-wrap:wrap}
 .kr-tcard__meta .kr-bar{flex:1 1 ${dp(120)};min-width:${dp(100)}}
 .kr-tcard .kr-btn{white-space:nowrap;padding-left:${dp(10)};padding-right:${dp(10)}}

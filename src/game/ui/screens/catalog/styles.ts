@@ -22,6 +22,7 @@ export const T26_CSS = `
 .kr-cat-row__no{font-variant-numeric:tabular-nums;font-weight:800;color:var(--kr-ink-soft);min-width:${dp(36)}}
 .kr-cat-row__name{font-weight:800;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .kr-cat-row__body[data-status="unseen"] .kr-cat-row__name{color:var(--kr-ink-soft)}
+.kr-cat-row__body[data-status="seen"] .kr-portrait :is(svg,img,canvas),.kr-cat-detail[data-status="seen"] .kr-cat-detail__head :is(svg,img,canvas){filter:brightness(0) opacity(.6)}
 .kr-cat-row__types{display:flex;gap:${dp(4)};flex:none}
 .kr-root[data-kr-layout="portrait"] .kr-cat-row__types{display:none}
 .kr-cat-row__mark{flex:none;font-size:var(--kr-fs-xs);font-weight:800;min-width:${dp(52)};text-align:right;margin:0}
