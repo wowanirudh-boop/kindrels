@@ -113,6 +113,8 @@ export const AREA = defineArea({
     { kind: 'npc', id: 'assembly-scribe', x: 27, y: 12, facing: 'down' },
     { kind: 'npc', id: 'quarter-elder', x: 12, y: 18, facing: 'right' },
     { kind: 'npc', id: 'metro-sentry', x: 10, y: 25, facing: 'left' },
+    { kind: 'npc', id: 'quarter-guide', x: 6, y: 19, facing: 'right' },
+    { kind: 'npc', id: 'quarter-board-player', x: 40, y: 12, facing: 'left' },
   ],
   spawn: { x: 22, y: 15, facing: 'down' },
 });

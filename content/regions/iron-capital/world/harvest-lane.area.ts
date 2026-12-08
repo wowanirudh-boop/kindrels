@@ -51,6 +51,7 @@ export const AREA = defineArea({
   objects: [
     { kind: 'sign', id: 'route-sign', x: 3, y: 12, text: 'Harvest Lane.' },
     { kind: 'item', id: 'orb-pickup', x: 41, y: 11, itemId: 'field-orb' },
+    { kind: 'npc', id: 'harvest-traveller', x: 6, y: 12, facing: 'right' },
   ],
   habitats: [
     { habitatId: 'harvest-meadow', rect: [4, 4, 14, 6] },

@@ -96,6 +96,8 @@ export const AREA = defineArea({
     { kind: 'npc', id: 'grainhold-farmer', x: 16, y: 10, facing: 'down' },
     { kind: 'npc', id: 'grainhold-kid', x: 18, y: 19, facing: 'right' },
     { kind: 'npc', id: 'grainhold-herder', x: 40, y: 19, facing: 'down' },
+    { kind: 'npc', id: 'grainhold-miller', x: 12, y: 12, facing: 'down' },
+    { kind: 'npc', id: 'grainhold-beekeeper', x: 38, y: 12, facing: 'left' },
   ],
   spawn: { x: 21, y: 15, facing: 'down' },
 });

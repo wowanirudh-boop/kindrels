@@ -31,7 +31,12 @@ const hook = (id: string, areaId: string, purpose: string): HookTrigger => ({
 
 export const IRON_CAPITAL_HOOKS: readonly HookTrigger[] = [
   // Town arrival: one per town.
-  hook('ironcap-arrive-foundry-ward', 'foundry-ward', 'town arrival; the region gate (first entry)'),
+  hook(
+    'ironcap-arrive-cinder-gate',
+    'cinder-gate',
+    'village arrival; the region gate (first entry): the region intro plays here',
+  ),
+  hook('ironcap-arrive-foundry-ward', 'foundry-ward', 'town arrival; the first hall’s town'),
   hook('ironcap-arrive-canal-ward', 'canal-ward', 'town arrival'),
   hook('ironcap-arrive-old-quarter', 'old-quarter', 'town arrival'),
   hook('ironcap-arrive-grainhold', 'grainhold', 'town arrival'),
@@ -54,6 +59,187 @@ const METRO_RESTORED = 'iron-capital-metro-restored';
 const STORY_DONE = 'iron-capital-story-done';
 
 const T = townsfolkFor('iron-capital');
+
+/**
+ * Cinder Gate (track ENTRY-iron-capital): the friendly village the hub arch opens on. Its people
+ * tell a newcomer where to heal, where to catch Kindrels, where the first hall is and what it
+ * uses, and what the city's trouble is.
+ */
+export const CINDER_GATE_TOWNSFOLK: readonly TownTrigger[] = [
+  T.healer(
+    'cinder-gate',
+    'cinder-healer',
+    'Healer',
+    ['Welcome to the Cinder Gate clinic. Let me see your team.'],
+    ['All rested. Come back any time. It’s always free.'],
+  ),
+  T.shop('cinder-gate', 'cinder-shop-clerk', 'Shopkeeper', {
+    flag: STORY_DONE,
+    before: [['Orbs, salves and charms.', 'Stock up before you take on the Foundry Ward hall.']],
+    after: [['Orbs, salves and charms.', 'Business is good since the lottery ended.']],
+  }),
+  T.folk('cinder-gate', 'gate-greeter', 'Greeter Wren', {
+    flag: STORY_DONE,
+    before: [
+      ['The healer is just north of here. The shop is across the street.'],
+      ['Foundry Ward is east. Its hall uses metal types.', 'Fire, fighting and terra moves hit them hard.'],
+    ],
+    after: [
+      ['The lottery is over! I get to greet people with good news now.'],
+      ['The healer is just north of here. Foundry Ward is east.'],
+    ],
+  }),
+  T.folk('cinder-gate', 'cinder-porter', 'Porter', [
+    ['I carry bags off the lift. Yours look light. Good.'],
+    ['Team tired? The clinic up the street heals them for free.'],
+  ]),
+  T.folk('cinder-gate', 'cinder-notice-reader', 'Neighbour', {
+    flag: STORY_DONE,
+    before: [
+      ['That notice says draw night is coming. The Ministry picks names.'],
+      ['The Kindrels it picks go to the depots on Depot Row.', 'Nobody says for how long.'],
+    ],
+    after: [
+      ['The notice is down. The Speaker ended the lottery on the tower horn.'],
+      ['I heard it from my kitchen. I cried into the soup.'],
+    ],
+  }),
+  T.folk('cinder-gate', 'cinder-scout', 'Young trainer', [
+    ['Want to catch Kindrels? Not here. The village has no wild grass.'],
+    ['Go east to Foundry Ward, then north up Smelter Road.', 'The ash flats there are full of them.'],
+  ]),
+  T.folk('cinder-gate', 'cinder-hall-fan', 'Hall fan', [
+    ['The first hall is in Foundry Ward, just east. Marta Kessel runs it.'],
+    ['Her team is all metal types.', 'Fire, fighting and terra moves crack them.'],
+  ]),
+  T.folk('cinder-gate', 'cinder-baker', 'Baker', [
+    ['I bake bread on the steam vents. No oven needed in this city.'],
+    ['The forges never go out, so my bread is always warm.'],
+  ]),
+  T.folk('cinder-gate', 'cinder-trainspotter', 'Trainspotter', {
+    flag: METRO_RESTORED,
+    before: [
+      ['The trains here are never late. I’ve checked. For years.'],
+      ['The metro under the city is shut, though. Power trouble.'],
+    ],
+    after: [['The metro runs again!', 'Four stops: Foundry Ward, Old Quarter, Canal Ward and Portwatch.']],
+  }),
+  T.folk('cinder-gate', 'cinder-gran', 'Grandmother', [
+    ['When I was young, the only lottery here was for coal carts.'],
+    ['Look after your Kindrels. And say hello to the healer. She keeps the kettle on.'],
+  ]),
+];
+
+/**
+ * More people for the districts and travellers on the routes (track ENTRY-iron-capital): every
+ * district has at least six townsfolk, and the main routes have someone with a tip.
+ */
+export const IRON_CAPITAL_MORE_FOLK: readonly TownTrigger[] = [
+  // Foundry Ward: the first hall (metal).
+  T.folk('foundry-ward', 'foundry-courier', 'Courier', [
+    ['Lost? Foundry Hall is the big block to the north-east.'],
+    ['Smelter Road is north, the Old Quarter east, the Canal Ward south.'],
+  ]),
+  T.folk('foundry-ward', 'foundry-smith', 'Smith', [
+    ['Marta Kessel’s hall is right behind me. Her Kindrels are hard as anvils.'],
+    ['Soften them up with fire. Fighting and terra moves work too.'],
+  ]),
+  // Canal Ward: the second hall (electric).
+  T.folk('canal-ward', 'canal-ferry-hand', 'Ferry hand', [
+    ['Our hall trains electric types. Ilian Voss keeps the grid.'],
+    ['Terra moves ground them out. Keep your water types back.'],
+  ]),
+  T.folk('canal-ward', 'canal-angler', 'Angler', [
+    ['The basin runs south to Tideway Cut. It’s all water out there.'],
+    ['There’s a Reed Skiff on the quay. With it you can cross to Portwatch.'],
+  ]),
+  // Old Quarter: the dark hall, the clock tower and the Citadel.
+  T.folk('old-quarter', 'quarter-guide', 'Guide', [
+    ['The clock tower belongs to the Assembly. The Speaker works under it.'],
+    ['The Citadel door is north-east. The championship is held there.'],
+  ]),
+  T.folk('old-quarter', 'quarter-board-player', 'Board player', [
+    ['Our hall trains dark types. Sabin Graue listens more than he talks.'],
+    ['Fighting moves beat dark types. So does patience.'],
+  ]),
+  // Grainhold: the fighting hall and the co-op.
+  T.folk('grainhold', 'grainhold-miller', 'Miller', [
+    ['Our hall trains fighting types. Hannes Pflug runs it like the co-op.'],
+    ['Air, psychic and light moves beat fighting types.'],
+  ]),
+  T.folk('grainhold', 'grainhold-beekeeper', 'Beekeeper', [
+    ['The co-op keeps a pair of Dune Treads. Deep sand won’t slow you in them.'],
+    ['You’ll want them on the Quarry Track, east of here.'],
+  ]),
+  // Quarrytown: the poison hall and the mines.
+  T.folk('quarrytown', 'quarry-surveyor', 'Surveyor', [
+    ['There’s a Survey Pick on the rack by the shop. It digs up buried finds.'],
+    ['The mine door is on the north-east side of town.'],
+  ]),
+  T.folk('quarrytown', 'quarry-cook', 'Cook', [
+    ['Dorota Fenk’s hall trains poison types. Bring terra or psychic moves.'],
+    ['And eat first. Nobody wins on an empty stomach.'],
+  ]),
+  // Portwatch: the doubles hall and the lighthouse.
+  T.folk('portwatch', 'portwatch-net-mender', 'Net mender', [
+    ['The Marrows run our hall. Two captains, two Kindrels each turn.'],
+    ['It’s double battles, mostly water types. Bring electric or grass moves.'],
+  ]),
+  T.folk('portwatch', 'portwatch-lamp-keeper', 'Lamp keeper', [
+    ['The lighthouse keeps a Glow Lantern. It lights up dark tunnels.'],
+    ['The mines and the metro both have dark stretches.'],
+  ]),
+  T.folk('portwatch', 'portwatch-sailor', 'Sailor', {
+    flag: STORY_DONE,
+    before: [
+      ['Those grey ships are the Iron Fleet. Nobody gets close.'],
+      ['They sail when the Marshal says. Not before.'],
+    ],
+    after: [['The Iron Fleet sailed on the tide. The harbour feels bigger now.']],
+  }),
+  // Timberfall: the fire endurance hall.
+  T.folk('timberfall', 'timberfall-charcoal-burner', 'Charcoal burner', [
+    ['Aurel Brand’s hall is the region’s last. Fire types, one after another.'],
+    ['Bring water, terra or rock moves, and plenty of salves.'],
+  ]),
+  T.folk('timberfall', 'timberfall-ranger', 'Ranger', [
+    ['The ravine wall on the Sawmill Trail needs a Grapple Line to climb.'],
+    ['There’s one at the foot of the clock tower in the Old Quarter.'],
+  ]),
+  T.folk('timberfall', 'timberfall-woodcarver', 'Woodcarver', [
+    ['I carve little Kindrels from pine offcuts. Want one?'],
+    ['No? Fair. They do look a bit like potatoes.'],
+  ]),
+  // Travellers on the routes.
+  T.folk('smelter-road', 'smelter-hiker', 'Hiker', [
+    ['Wild Kindrels hide in the ash flats. Walk through them to find some.'],
+    ['Keep off the steam vents. Not that anyone can stand on them.'],
+  ]),
+  T.folk('slagfield', 'slag-traveller', 'Traveller', [
+    ['The great smokestacks are just ahead. The Ministry yard is behind them.'],
+    ['Depot Row is east of here. It gets cold fast, so keep moving.'],
+  ]),
+  T.folk('depot-row', 'depot-traveller', 'Traveller', [
+    ['The cliffs north lead up to Frostline Pass. You need a Grapple Line.'],
+    ['The bunker door here leads down to the old vaults. It’s dark down there.'],
+  ]),
+  T.folk('frostline-pass', 'frost-hiker', 'Hiker', [
+    ['The tarn up here only freezes at the edges. Water Kindrels live in it.'],
+    ['There’s a hatch on the pass that drops into the old bunkers.'],
+  ]),
+  T.folk('harvest-lane', 'harvest-traveller', 'Traveller', [
+    ['East is Grainhold, the farm town. Its hall trains fighting types.'],
+    ['The branch road south goes to the forest. You need a Grapple Line there.'],
+  ]),
+  T.folk('quarry-track', 'quarry-hiker', 'Hiker', [
+    ['Deep sand ahead. It slows you down unless you wear Dune Treads.'],
+    ['Quarrytown is at the far east end. Its hall trains poison types.'],
+  ]),
+  T.folk('sawmill-trail', 'sawmill-hiker', 'Hiker', [
+    ['Timberfall is east along this trail. Its hall is the region’s last.'],
+    ['Fire types, back to back. Stock up on salves first.'],
+  ]),
+];
 
 /**
  * The districts' healers, shops and townsfolk (track TOWNS). Lines that touch the lottery switch

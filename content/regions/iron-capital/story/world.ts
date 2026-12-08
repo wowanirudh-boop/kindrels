@@ -10,6 +10,7 @@ import type { EventCmd, FlagExpr } from '../../../../src/contracts/story';
 import { setFlag, when, withSpeakerNames } from '../../../story/hub/script';
 import { IRON_CAPITAL_HOOKS } from '../world/scripts';
 import { IRON_CAPITAL_SCENE_HOOKS } from './hooks';
+import { IRON_CAPITAL_INTRO, type IronCapitalIntroTrigger } from './intro';
 import { speakerName } from './names';
 import { IRON_CAPITAL_SCENES } from './spine';
 
@@ -24,8 +25,12 @@ export type IronCapitalWorldTrigger = {
 /** The flag a scene sets when it has played to its end (the story runtime's `<id>-seen`). */
 const seenFlag = (id: string) => `${id}-seen`;
 
-export function ironCapitalStoryTriggers(): IronCapitalWorldTrigger[] {
-  const out: IronCapitalWorldTrigger[] = [];
+/**
+ * The region's world triggers: the region intro first (Cinder Gate, once), then every scene at
+ * its hook.
+ */
+export function ironCapitalStoryTriggers(): (IronCapitalWorldTrigger | IronCapitalIntroTrigger)[] {
+  const out: (IronCapitalWorldTrigger | IronCapitalIntroTrigger)[] = [IRON_CAPITAL_INTRO];
   IRON_CAPITAL_SCENES.forEach((s, i) => {
     const hookId = IRON_CAPITAL_SCENE_HOOKS[s.id];
     const hook = IRON_CAPITAL_HOOKS.find((h) => h.id === hookId);

@@ -66,6 +66,7 @@ export const AREA = defineArea({
   objects: [
     { kind: 'sign', id: 'route-sign', x: 21, y: 38, text: 'Frostline Pass.' },
     { kind: 'item', id: 'spark-pickup', x: 38, y: 11, itemId: 'rekindle-spark' },
+    { kind: 'npc', id: 'frost-hiker', x: 24, y: 36, facing: 'up' },
   ],
   habitats: [
     { habitatId: 'frostline-drift', rect: [3, 6, 14, 10] },

@@ -89,8 +89,11 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'kiln-sign', x: 38, y: 6, text: 'Charcoal kilns: the hall fires start here.' },
     { kind: 'sign', id: 'sawmill-sign', x: 11, y: 23, text: 'Sawmill: logs in, planks out.' },
     { kind: 'npc', id: 'kiln-stoker', x: 39, y: 6, facing: 'down' },
-    { kind: 'npc', id: 'timberfall-sawyer', x: 18, y: 23, facing: 'left' },
+    { kind: 'npc', id: 'timberfall-sawyer', x: 19, y: 23, facing: 'left' },
     { kind: 'npc', id: 'timberfall-forester', x: 31, y: 17, facing: 'down' },
+    { kind: 'npc', id: 'timberfall-charcoal-burner', x: 6, y: 17, facing: 'right' },
+    { kind: 'npc', id: 'timberfall-ranger', x: 38, y: 15, facing: 'left' },
+    { kind: 'npc', id: 'timberfall-woodcarver', x: 28, y: 26, facing: 'up' },
   ],
   spawn: { x: 21, y: 15, facing: 'down' },
 });

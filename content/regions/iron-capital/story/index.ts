@@ -13,6 +13,7 @@ import { IRON_CAPITAL_SPEAKERS } from './speakers';
 import { IRON_CAPITAL_SCENES, IRON_CAPITAL_TRAINERS } from './spine';
 
 export * from './hooks';
+export * from './intro';
 export { speakerName } from './names';
 export { IRON_CAPITAL_RIVALS } from './rivals';
 export { IRON_CAPITAL_SPEAKERS } from './speakers';

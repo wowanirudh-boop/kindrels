@@ -1,5 +1,5 @@
 /**
- * Foundry Ward (world-regions draft §9): the capital's forge district over the geothermal field, and the region gate. The metal hall stands on the north-east block, the metro stair on the south side; the avenues lead north to the geothermal routes, east to the Old Quarter and south to the Canal Ward. The gate's link is a stand-in until the hub gets a Foundry arch (see NOTES.md).
+ * Foundry Ward (world-regions draft §9): the capital's forge district over the geothermal field, once the region gate. Since track ENTRY-iron-capital the hub arch opens on Cinder Gate, the village to the west. The metal hall (the region's first) stands on the north-east block, the metro stair on the south side; the avenues lead north to the geothermal routes, east to the Old Quarter and south to the Canal Ward.
  */
 import { defineArea } from '../../../_lib';
 import { IRON_CAPITAL_LEGEND } from './legend';
@@ -25,11 +25,11 @@ export const AREA = defineArea({
     '#...................___...iii..............#',
     '#.......ii..........___...iii.......ii.....#',
     '#.......ii........=======...........ii.....#',
-    '#.................=======.................._',
-    '#_________________=======___________________',
-    'G_________________=======___________________',
-    '#_________________=======___________________',
-    '#.................=======.................._',
+    '_.................=======.................._',
+    '__________________=======___________________',
+    '__________________=======___________________',
+    '__________________=======___________________',
+    '_.................=======.................._',
     '#.................=======..................#',
     '#..BBBBBBBBBB.......___.......BBBBBBBBBB...#',
     '#..BBBBBBBBBB.......___.......BBBBBBBBBB...#',
@@ -84,28 +84,12 @@ export const AREA = defineArea({
       exit: 'down',
       to: { areaId: 'metro-concourse', warpId: 'foundry-stair' },
     },
-    {
-      id: 'hub-gate',
-      x: 0,
-      y: 15,
-      exit: 'right',
-      to: { areaId: 'campus', warpId: 'iron-capital-arch' },
-    },
   ],
   seams: [
+    { edge: 'left', areaId: 'cinder-gate', offset: -3, range: [13, 18] },
     { edge: 'up', areaId: 'smelter-road', offset: 0, range: [18, 25] },
     { edge: 'right', areaId: 'old-quarter', offset: 0, range: [13, 18] },
     { edge: 'down', areaId: 'canal-ward', offset: 0, range: [18, 25] },
-  ],
-  gates: [
-    {
-      id: 'to-hub',
-      x: 0,
-      y: 15,
-      to: { areaId: 'campus', warpId: 'iron-capital-arch' },
-      leadsTo: 'hub',
-      closedText: 'The gate opens once the travel desk has booked a journey to the Iron Capital.',
-    },
   ],
   objects: [
     { kind: 'sign', id: 'town-sign', x: 3, y: 13, text: 'Foundry Ward.' },
@@ -127,6 +111,8 @@ export const AREA = defineArea({
     { kind: 'npc', id: 'foundry-stoker', x: 12, y: 2, facing: 'down' },
     { kind: 'npc', id: 'foundry-kid', x: 16, y: 17, facing: 'right' },
     { kind: 'npc', id: 'foundry-welder', x: 38, y: 26, facing: 'left' },
+    { kind: 'npc', id: 'foundry-courier', x: 20, y: 10, facing: 'down' },
+    { kind: 'npc', id: 'foundry-smith', x: 38, y: 10, facing: 'left' },
   ],
   spawn: { x: 2, y: 15, facing: 'right' },
 });
