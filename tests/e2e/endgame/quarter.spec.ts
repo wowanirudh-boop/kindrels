@@ -126,3 +126,25 @@ test('a grandmaster trial is played on the battle view and recorded', async ({ p
   // The lent team fought: the saved party is untouched (no XP from a trial).
   expect(errors).toEqual([]);
 });
+
+test('the Crown Circuit: a cup entered from its steward, the first round played', async ({ page }) => {
+  const errors: string[] = [];
+  await startEndgame(page, errors);
+  await enterQuarter(page);
+  // The steward stands at (27, 7) on the plaza's east side: talk from below.
+  await talkToBoard(page, 27, 8, 'ArrowUp');
+  await expect(page.locator('[data-endgame="tournament"]')).toBeVisible();
+  await pick(page, 3);
+  await page.locator('[data-endgame="tournament-enter"]').click();
+  await expect(page.locator('[data-endgame="tournament-round"]')).toContainText('Round of 16');
+  await page.locator('[data-endgame="tournament-battle"]').click();
+  await fightToEnd(page);
+  await expect(page.locator('[data-endgame="tournament"]')).toBeVisible(SLOW);
+  const e = await page.evaluate(() => window.__kindrelsPlay?.endgame());
+  expect(e?.tournament.cups).toBe(1);
+  expect(e?.last?.kind).toBe('facility');
+  // Won: the quarter-final waits; lost: the cup is over with a finish of 9th.
+  if (e?.last?.winner === 0) expect(e.tournament.round).toBe('qf');
+  else expect(e?.tournament.finish).toBe(9);
+  expect(errors).toEqual([]);
+});

@@ -110,6 +110,12 @@ function publicView(
   return view;
 }
 
+/** A cooperative side's view names each Kindrel's trainer (`SideSetup.owners`). */
+function withOwner(v: OwnKindrelView, owners: readonly number[] | undefined): OwnKindrelView {
+  const o = owners?.[v.rosterIndex];
+  return o === undefined ? v : { ...v, owner: o };
+}
+
 function ownView(
   ks: KindrelState,
   opposingTypes: readonly TypeId[],
@@ -183,11 +189,11 @@ export function buildSideView(
     own: {
       active: own.active.map((i) => {
         const ks = i === null ? undefined : own.roster[i];
-        return ks ? ownView(ks, foeTypes, data, registry, ownExtras) : null;
+        return ks ? withOwner(ownView(ks, foeTypes, data, registry, ownExtras), own.owners) : null;
       }),
       bench: own.roster
         .filter((ks) => !own.active.includes(ks.rosterIndex))
-        .map((ks) => ownView(ks, foeTypes, data, registry, ownExtras)),
+        .map((ks) => withOwner(ownView(ks, foeTypes, data, registry, ownExtras), own.owners)),
       cp: own.cp,
       callIds: [...(setup.callIds ?? [])],
       ...(setup.callCosts ? { callCosts: setup.callCosts.map((c) => ({ ...c })) } : {}),

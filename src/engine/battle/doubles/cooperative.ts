@@ -4,7 +4,7 @@
  * this composes the controllers' agents into it. Each controller sees the side's view and is
  * asked only for its own slots; each draws from its own stream forked from the side's.
  */
-import type { BattleAgent, ControllerId, SlotIndex, TurnCommand } from '../../../contracts/battle';
+import type { BattleAgent, ControllerId, SideView, SlotIndex, TurnCommand } from '../../../contracts/battle';
 import type { Rng } from '../../../contracts/rng';
 
 export class ControllerError extends Error {
@@ -45,12 +45,21 @@ export function cooperativeAgent(
     return r;
   };
   const agentFor = (c: ControllerId) => byId.get(c) as BattleAgent;
+  /**
+   * The view a controller sees: on a side with roster owners, its bench holds only its own
+   * Kindrels, so it can only switch in or replace with them (the engine checks it too).
+   */
+  const viewFor = (view: SideView, c: ControllerId): SideView => {
+    const owner = controllers.indexOf(c);
+    if (!view.own.bench.some((b) => b.owner !== undefined)) return view;
+    return { ...view, own: { ...view.own, bench: view.own.bench.filter((b) => b.owner === owner) } };
+  };
   return {
     id,
     chooseTurn(view, req, rng) {
       const out: TurnCommand = { actions: [] };
       for (const [c, slots] of bySlotOwner(req.slots, controllers)) {
-        const cmd = agentFor(c).chooseTurn(view, { ...req, slots }, streamFor(c, rng));
+        const cmd = agentFor(c).chooseTurn(viewFor(view, c), { ...req, slots }, streamFor(c, rng));
         out.actions.push(...cmd.actions);
         if (cmd.call && !out.call) out.call = cmd.call;
       }
@@ -59,7 +68,7 @@ export function cooperativeAgent(
     chooseReplacements(view, req, rng) {
       const picks = new Map<SlotIndex, number>();
       for (const [c, slots] of bySlotOwner(req.slots, controllers)) {
-        const chosen = agentFor(c).chooseReplacements(view, { ...req, slots }, streamFor(c, rng));
+        const chosen = agentFor(c).chooseReplacements(viewFor(view, c), { ...req, slots }, streamFor(c, rng));
         slots.forEach((slot, i) => {
           picks.set(slot, chosen[i] as number);
         });

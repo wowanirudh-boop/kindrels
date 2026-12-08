@@ -196,6 +196,8 @@ export class FeatureRuntime implements FeatureHost {
   /** The cooperative combo the move now resolving completes, if any. */
   private coopActive: ComboId | null = null;
   private ward: KindrelUid | null = null;
+  /** The turn an opponent's single-target hit last landed on the ward (the cover rule). */
+  private wardHitTurn = -1;
   private captured: BattleResult['captured'];
   /** Capture throws made so far, per side (for `captureThrows`). */
   private readonly throwsMade: [number, number] = [0, 0];
@@ -1220,6 +1222,28 @@ export class FeatureRuntime implements FeatureHost {
       const side = o.side ?? SURVIVE_SIDE;
       if (state.sides[side].roster.some(isAble)) state.end = { winner: side, reason: 'objective' };
     }
+  }
+
+  /**
+   * The guard objective's cover rule: the partner that takes a single-target hit aimed at the
+   * ward by an opponent when one already landed on the ward this turn or last turn; null
+   * otherwise. So opponents can focus the ward with at most one such hit every other turn.
+   */
+  wardCover(user: KindrelState, aimed: KindrelState): KindrelState | null {
+    const o = this.rules.objective;
+    if (o.kind !== 'guardAlly' || !o.cover || aimed.k.uid !== this.ward || user.side === o.side) return null;
+    // At most one single-target hit on the ward every other turn (this turn or the last).
+    const t = this.state.turn;
+    if (this.wardHitTurn !== t && this.wardHitTurn !== t - 1) return null;
+    const partner = activeAt(this.state, o.side, o.slot === 0 ? 1 : 0);
+    return partner && isAble(partner) ? partner : null;
+  }
+
+  /** Records an opponent's single-target hit landing on the ward (the cover rule). */
+  wardHit(user: KindrelState, target: KindrelState): void {
+    const o = this.rules.objective;
+    if (o.kind === 'guardAlly' && target.k.uid === this.ward && user.side !== o.side)
+      this.wardHitTurn = this.state.turn;
   }
 
   /** The guard-an-ally loss: the protected Kindrel fainted. */

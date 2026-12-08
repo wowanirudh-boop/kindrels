@@ -45,6 +45,7 @@ import {
 } from '../endgame/journey';
 import { createEndgamePort, type EndgamePlayOptions, viewBattle } from '../endgame/play';
 import { spireRecord } from '../endgame/spire';
+import { tournamentMatch, tournamentRecord } from '../endgame/tournament';
 import { trialsRecord } from '../endgame/trials';
 import type { Spot } from '../story/goal';
 import { gameGoal, gameGoalData } from '../story/goalData';
@@ -163,6 +164,8 @@ export interface PlayTestApi {
     } | null;
     facilities: Record<string, { runs: number; totalWins: number; streak: number | null }>;
     trials: { cleared: string[]; attempts: Record<string, number> };
+    /** The Crown Circuit: cups, titles, and the match waiting (its round label), if any. */
+    tournament: { cups: number; titles: number; round: string | null; finish: number | null };
     /** The rare expedition under way: its slot, site area and next phase; null when none. */
     expedition: { slot: string; siteArea: string | null; phase: string; index: number } | null;
   };
@@ -990,6 +993,15 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
             : null,
           facilities,
           trials: trialsRecord(g),
+          tournament: (() => {
+            const r = tournamentRecord(g);
+            return {
+              cups: r.cups,
+              titles: r.titles,
+              round: tournamentMatch(g)?.label ?? null,
+              finish: r.bestFinish,
+            };
+          })(),
           expedition: (() => {
             const site = activeExpeditionSite(g);
             const enc = currentExpeditionEncounter(g);

@@ -138,7 +138,9 @@ describe('every facility carries its format (ENDGAME)', () => {
     enterSpire(g, entry, WARDEN_RING);
     const b = prepareSpireBattle(g, WARDEN_RING);
     expect(b.setup.format).toBe('doubles');
-    expect(b.setup.rules.objective).toEqual({ kind: 'guardAlly', side: 0, slot: 1 });
+    // Cover (integrator ruling 3): the ward cannot be focused two turns running.
+    expect(b.setup.rules.objective).toEqual({ kind: 'guardAlly', side: 0, slot: 1, cover: true });
+    expect(b.setup.sides[1].roster.every((k) => k.level === 420)).toBe(true);
     expect(b.setup.sides[0].roster[1]?.uid).toBe(entry[1]);
   });
 
@@ -200,8 +202,9 @@ describe('every facility carries its format (ENDGAME)', () => {
 describe('every facility is winnable (ENDGAME)', () => {
   for (const def of FACILITIES)
     it(`${def.name} (${def.style?.kind ?? 'standard'})`, () => {
-      // Eight saves, with the strong party and with the late save's own.
-      for (const [seed, strong] of [31, 32, 33, 34, 35, 36, 37, 38].flatMap((x) => [
+      // Up to thirty saves, with the strong party and with the late save's own (the Warden
+      // Ring is the hardest venue: about one smart win in fifteen at equal levels).
+      for (const [seed, strong] of Array.from({ length: 30 }, (_, i) => 31 + i).flatMap((x) => [
         [x, true] as const,
         [x, false] as const,
       ])) {
@@ -216,6 +219,85 @@ describe('every facility is winnable (ENDGAME)', () => {
           return;
         }
       }
-      throw new Error(`${def.name}: no battle won in sixteen tries`);
+      throw new Error(`${def.name}: no battle won in sixty tries`);
     });
+});
+
+describe('co-op replacements (ENDGAME)', () => {
+  it('each trainer of the player’s side replaces only with its own Kindrels', () => {
+    let replaced = 0;
+    for (const seed of [51, 52, 53, 54, 55, 56]) {
+      const { g, entry } = saveFor(KINDRED_BRIDGE, seed, false);
+      enterSpire(g, entry, KINDRED_BRIDGE);
+      const b = prepareSpireBattle(g, KINDRED_BRIDGE);
+      const owners = b.setup.sides[0].owners as number[];
+      expect(owners).toEqual([0, 1, 0, 1]);
+      const r = playSmart(g, b);
+      for (const x of r.replacementLog.filter((e) => e.side === 0)) {
+        expect(owners[x.rosterIndex]).toBe(x.slot);
+        replaced++;
+      }
+    }
+    expect(replaced).toBeGreaterThan(0);
+  });
+
+  it('refuses a replacement with the partner’s Kindrel, and shows each trainer only its own bench', () => {
+    const { g, entry } = saveFor(KINDRED_BRIDGE, 51, false);
+    enterSpire(g, entry, KINDRED_BRIDGE);
+    const b = prepareSpireBattle(g, KINDRED_BRIDGE);
+    const seen: number[][] = [];
+    const smart = createAiAgent('player', { tier: 4, data: b.data, forms: g.db.forms });
+    // A player who always names the partner's first Kindrel (roster index 3) as a replacement.
+    const greedyThief = {
+      ...smart,
+      id: 'player',
+      chooseTurn: smart.chooseTurn.bind(smart),
+      observe: smart.observe?.bind(smart),
+      chooseReplacements: (view: Parameters<typeof smart.chooseReplacements>[0]) => {
+        seen.push(view.own.bench.map((x) => x.owner ?? -1));
+        return [3];
+      },
+    };
+    const side0 = cooperativeAgent('player', b.setup.sides[0].controllers, [
+      greedyThief,
+      (b.ally as () => never)(),
+    ]);
+    let error: unknown = null;
+    try {
+      simulateBattle(b.setup, [side0, b.foe()], b.data, { createRng, features: b.features });
+    } catch (e) {
+      error = e;
+    }
+    expect(seen.length).toBeGreaterThan(0);
+    // The player's view of the bench holds only its own Kindrels (owner 0).
+    for (const bench of seen) expect(bench.every((o) => o === 0)).toBe(true);
+    expect(String(error)).toMatch(/illegal replacement/);
+  });
+});
+
+describe('the Warden Ring’s cover rule (ENDGAME, integrator ruling 3)', () => {
+  it('turns a second focus on the ward to its partner; without cover nothing is turned', () => {
+    let covered = 0;
+    let uncovered = 0;
+    for (const seed of [61, 62, 63, 64]) {
+      for (const cover of [true, false]) {
+        const def = { ...WARDEN_RING, style: { kind: 'guard', foeLevelBonus: 0, cover } } as FacilityDef;
+        const { g, entry } = saveFor(def, seed, false);
+        enterSpire(g, entry, def);
+        const b = prepareSpireBattle(g, def);
+        const ward = b.setup.sides[0].roster[1]?.uid;
+        const player = createAiAgent('player', { tier: 4, data: b.data, forms: g.db.forms });
+        const sim = simulateBattle(b.setup, [player, b.foe()], b.data, { createRng, features: b.features });
+        type Redirect = { kind: string; from?: { uid: string }; who?: { side: number }; cause?: string };
+        const turned = (sim.events as Redirect[]).filter(
+          (e) =>
+            e.kind === 'redirect' && e.from?.uid === ward && e.who?.side === 1 && e.cause === 'guardAlly',
+        ).length;
+        if (cover) covered += turned;
+        else uncovered += turned;
+      }
+    }
+    expect(covered).toBeGreaterThan(0);
+    expect(uncovered).toBe(0);
+  });
 });

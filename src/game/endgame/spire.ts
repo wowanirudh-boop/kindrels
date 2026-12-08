@@ -108,7 +108,8 @@ export function facilityRules(def: FacilityDef, opponent: FacilityOpponent): Par
   const out: Partial<BattleRules> = {};
   if (st?.kind === 'boss') out.actionsPerTurn = st.actionsPerTurn;
   if (st?.kind === 'survive') out.objective = { kind: 'survive', turns: st.turns, side: 0 };
-  if (st?.kind === 'guard') out.objective = { kind: 'guardAlly', side: 0, slot: 1 };
+  if (st?.kind === 'guard')
+    out.objective = { kind: 'guardAlly', side: 0, slot: 1, ...(st.cover ? { cover: true } : {}) };
   if (st?.kind === 'endurance') out.carryStamina = true;
   if (opponent.restriction) out.restriction = opponent.restriction;
   return out;

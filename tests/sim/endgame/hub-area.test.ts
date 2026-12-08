@@ -6,6 +6,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { FACILITIES } from '../../../content/endgame/facilities';
+import { TOURNAMENTS } from '../../../content/endgame/tournaments';
 import { AREA as CAMPUS } from '../../../content/hub/world/campus.area';
 import { AREA as QUARTER } from '../../../content/hub/world/horizon-quarter.area';
 import {
@@ -16,7 +17,7 @@ import {
 import type { AreaId } from '../../../src/contracts/ids';
 import type { EventCmd } from '../../../src/contracts/story';
 import { checkLinks, floodFill } from '../../../src/engine/world/validate';
-import { sectionFacility } from '../../../src/game/endgame/hub';
+import { sectionFacility, sectionTournament } from '../../../src/game/endgame/hub';
 import { EPILOGUE_DONE_FLAG, OPEN_ENDGAME_COMMAND } from '../../../src/game/story/hubScenes';
 import { allAreas } from '../world/allAreas';
 
@@ -60,6 +61,7 @@ describe('the Horizon Quarter (ENDGAME)', () => {
       expect(npcs.has(t.target), t.target).toBe(true);
     }
     for (const f of FACILITIES) expect(HORIZON_TRIGGERS.some((t) => t.target === `hq-${f.id}`)).toBe(true);
+    for (const t of TOURNAMENTS) expect(HORIZON_TRIGGERS.some((x) => x.target === `hq-${t.id}`)).toBe(true);
     expect(new Set(HORIZON_TRIGGERS.map((t) => t.target))).toEqual(npcs);
   });
 
@@ -71,6 +73,9 @@ describe('the Horizon Quarter (ENDGAME)', () => {
       .map((c) => c.section as string | undefined);
     for (const s of sections.filter((x): x is string => !!x && x.startsWith('facility:')))
       expect(sectionFacility(s), s).not.toBeNull();
+    for (const s of sections.filter((x): x is string => !!x && x.startsWith('tournament:')))
+      expect(sectionTournament(s), s).not.toBeNull();
+    expect(sections.some((x) => x?.startsWith('tournament:'))).toBe(true);
     expect(sections).toContain('trials');
     expect(sections).toContain('expeditions');
     expect(sections).toContain(undefined);
