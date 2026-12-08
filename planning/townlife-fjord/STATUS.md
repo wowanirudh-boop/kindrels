@@ -108,7 +108,37 @@ engine (a catch quest that is only won does not finish; story-step quests wait f
   the quest givers in rooms (gull loft, hut, lamp room, bathhouse, bracket office) count as
   "town NPCs"; new NPC names avoid every Fjord trainer's name.
 - `FJORD_AREAS` grows by 11 rooms (`FJORD_ROOM_AREAS`); the area-tour e2e reads the list.
+- One new test file outside the region folder: `tests/sim/regions/fjord/townlife.test.ts` (the
+  layer rule forbids content tests importing the engine). It is Fjord-only and touches no shared
+  test.
+- The service interiors are self-contained (`world/rooms.ts`) and do not use `withServices` or
+  `mendingHouseArea`; when TOWNLIFE-CORE's per-town interior API lands, these rooms can move onto
+  it unchanged (same warp ids `mending-door`/`store-door`/`entrance`, same NPC ids). The quests
+  use the existing flag-stage shape and can be re-expressed with CORE's multi-step quest kinds.
+- Against the integrator's notes (2026-12-08): no Fjord town keeps the full-width road band; the
+  hall is no longer always top-third (Pinecrest's sits inside the grove, Steamholt's on a spoke,
+  Northsound's on the east terrace); Gullwick no longer matches the other gate villages; quests
+  are not all "check on a relative". Not done here: rival beats on routes (rival slots belong to
+  the story spine and the scheduler), and a region-wide route gimmick beyond what the tiles
+  already give (the fjord's water, cliffs, dark caves, deep sand).
 
 ## Tests run
 
-See the end of this file (updated before DONE).
+- `npm run check` (typecheck, lint, layers, purity, namescan, all unit tests): passed,
+  298 files, 4455 passed, 1 expected fail, 14 skipped.
+- Fjord sims inside it: `tests/sim/world/fjord.test.ts` (links, reachability with items, venue
+  floor, hall doors), `tests/sim/regions/fjord/*` (entry, walk, trainers, wild, the new
+  townlife test), `tests/sim/story/fjord.test.ts`, `tests/sim/world/services.test.ts`,
+  `tests/sim/world/towns.test.ts`, `tests/sim/world/fast-travel.test.ts`,
+  `src/game/world/render/materials.test.ts` (every new tile key has art).
+- e2e after `npm run build:e2e` (stale previews killed), projects desktop, phone-portrait and
+  phone-landscape: `tests/e2e/world/fjord.spec.ts` (every Fjord area, the 11 new rooms included,
+  renders with no page errors: passed on desktop; the spec skips the phone projects by design),
+  `tests/e2e/campaign/regions.spec.ts --grep fjord` (test start, wild battle, trainer battle:
+  passed on desktop; desktop-only by design), `tests/e2e/screens/catalog-regional.spec.ts`
+  "opens on the current region" (`&region=fjord`): passed on all three.
+- Browser look: screenshots of the six towns and several rooms, no page errors
+  (`content/regions/fjord/shots/`).
+- Not verified in a real play-through: the scripted wild battles of the catch and battle quests
+  in the browser (covered in the script engine by the townlife test), and the church-porch warp
+  while sailing.
