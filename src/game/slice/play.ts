@@ -27,6 +27,7 @@ import {
 } from '../campaign/play';
 import { runShop } from '../campaign/shop';
 import { createEndgamePort } from '../endgame/play';
+import { pointer, type Spot } from '../story/goal';
 import { gameGoal, gameGoalData } from '../story/goalData';
 import { applyStoryTestHooks, readStoryTestHooks, StoryPlay } from '../story/play';
 import { learnedMatchups, playPrefs } from '../ui/prefs';
@@ -253,6 +254,8 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
   /** A tip shown over the next battle (the practice catch), or null. */
   let battleTip: string | null = null;
 
+  /** Where the player stands, for the goal's pointer (updated on every step). */
+  let here: Spot = { areaId: start.areaId, x: start.x, y: start.y };
   /** The region of an area ('hub' on campus). */
   const regionOf = (areaId: string) => cache.get(areaId)?.meta.regionId;
   /** The goal line's data (track STORY1): area names from the compiled areas. */
@@ -380,7 +383,11 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         busy: () => s.busy() || inBattle || waking,
         save: () => saveNow(),
         extras: () => storyPlay.menuExtras(),
-        goal: () => gameGoal(g, goalData, regionOf(g.world.get().position.areaId)),
+        goal: () => {
+          const goal = gameGoal(g, goalData, regionOf(here.areaId));
+          const way = goal.target ? pointer(here, goal.target) : null;
+          return way ? { ...goal, way } : goal;
+        },
         areaName: (id) => cache.get(id as AreaId)?.meta.name,
         ...(o.quit ? { quit: o.quit } : {}),
       });
@@ -392,9 +399,14 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       // Autosave on every area change (after the systems record the visit).
       const hook: WorldSystemsHook = {
         busy: () => s.busy() || inBattle || waking || (hud?.isOpen() ?? false),
-        onStepEnd: (e) => s.onStepEnd(e),
+        onStepEnd: (e) => {
+          here = { areaId: e.areaId, x: e.x, y: e.y };
+          s.onStepEnd(e);
+        },
         onAreaChange: (e) => {
           s.onAreaChange(e);
+          const pos = g.world.get().position;
+          if (pos.areaId === e.to) here = { areaId: pos.areaId, x: pos.x, y: pos.y };
           // The area banner is STORY1's (announceArea → guide.showArea), not hud.areaBanner.
           campaignAreaEntered(g, e.to);
           playChapter0(s, e.to);

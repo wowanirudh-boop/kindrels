@@ -3,7 +3,8 @@
  * packs, halls in story order with their crests, the campus gate names and the regions' story
  * objectives. `./goal.ts` stays pure; this file binds it to the content.
  */
-import { HUB_GATE_NAMES } from '../../../content/hub/world/scripts';
+import { AREA as CAMPUS } from '../../../content/hub/world/campus.area';
+import { HUB_GATE_NAMES, HUB_GATE_WHERE, HUB_SPOTS } from '../../../content/hub/world/scripts';
 import type { RegionId } from '../../contracts/ids';
 import { hallDef, hallWonFlag } from '../campaign/halls';
 import { regionPack } from '../campaign/regions';
@@ -16,6 +17,12 @@ export function gameGoalData(areaName: (id: string) => string | undefined): Goal
   return {
     regionName: (id) => regionPack(id)?.def.name ?? id,
     gateTo: (id) => HUB_GATE_NAMES[id],
+    gateWhere: (id) => HUB_GATE_WHERE[id],
+    gateSpot: (id) => {
+      const gate = CAMPUS.gates?.find((x) => x.leadsTo === id);
+      return gate ? { areaId: 'campus', x: gate.x, y: gate.y } : undefined;
+    },
+    spot: (name) => ({ areaId: 'campus', ...HUB_SPOTS[name] }),
     areaName,
     halls: (id, flags) =>
       (regionPack(id)?.def.hallIds ?? []).map((h) => ({

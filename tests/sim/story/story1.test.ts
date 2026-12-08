@@ -7,6 +7,7 @@ import { AREA as CAMPUS } from '../../../content/hub/world/campus.area';
 import {
   CAMPUS_PEOPLE_TRIGGERS,
   HUB_GATE_NAMES,
+  HUB_PARTNER_TIPS,
   HUB_STARTER_FLAG,
   HUB_TRIGGERS,
 } from '../../../content/hub/world/scripts';
@@ -19,7 +20,7 @@ import { type EventRuntime, ScriptEngine } from '../../../src/engine/script';
 import { STORY_COUNT_VAR, sayBoxes } from '../../../src/engine/story';
 import { startExpedition } from '../../../src/engine/world/travel/regions';
 import { initialWorldState } from '../../../src/engine/world/travel/worldState';
-import { DESK_FIRST_TRIP_LINES } from '../../../src/game/campaign/desk';
+import { DESK_ONE_WAY_LINES, deskOptions, regionsSuiting } from '../../../src/game/campaign/desk';
 import { runShop, shopLines } from '../../../src/game/campaign/shop';
 import { createSliceSaveSystem, SliceGame, STARTER_FLAG, STARTER_FORMS } from '../../../src/game/slice/game';
 import {
@@ -30,7 +31,7 @@ import {
   sliceStoryTriggers,
 } from '../../../src/game/slice/story';
 import { PRACTICE_LEVEL, practiceEncounter } from '../../../src/game/slice/tutorial';
-import { currentGoal, type GoalData, type GoalState } from '../../../src/game/story/goal';
+import { currentGoal, type GoalData, type GoalState, pointer } from '../../../src/game/story/goal';
 import { createMemoryStorage } from '../../../src/platform/storage';
 
 // ---- The goal line ------------------------------------------------------------------------
@@ -77,7 +78,7 @@ describe('the goal line', () => {
 
     const booked = startExpedition(world0(), 'canopy' as RegionId);
     expect(currentGoal(state({ world: booked }), DATA).text).toBe(
-      'Go through the south gate to the Region canopy.',
+      'Go through the Canopy gate to the Region canopy.',
     );
     expect(currentGoal(state({ world: booked, here: 'canopy' }), DATA).key).toBe('partner-canopy');
 
@@ -105,7 +106,30 @@ describe('the goal line', () => {
     expect(practice.text).toContain('Theo');
     const first = currentGoal(state({ hasPartner: true }), DATA);
     expect(first.key).toBe('first-trip');
-    expect(first.detail).toContain('up the path');
+    expect(first.detail).toContain('top of the plaza');
+  });
+
+  it('points the way on campus, and stops pointing in another area', () => {
+    const data: GoalData = {
+      ...DATA,
+      spot: () => ({ areaId: 'campus', x: 21, y: 8 }),
+      gateSpot: () => ({ areaId: 'campus', x: 35, y: 11 }),
+    };
+    const g = currentGoal(state({ hasPartner: true }), data);
+    expect(g.target).toEqual({ areaId: 'campus', x: 21, y: 8 });
+    expect(pointer({ areaId: 'campus', x: 17, y: 16 }, { areaId: 'campus', x: 21, y: 8 })).toBe(
+      '↗ 12 steps north-east',
+    );
+    expect(pointer({ areaId: 'campus', x: 21, y: 16 }, { areaId: 'campus', x: 21, y: 8 })).toBe(
+      '↑ 8 steps north',
+    );
+    expect(pointer({ areaId: 'campus', x: 30, y: 12 }, { areaId: 'campus', x: 35, y: 11 })).toBe(
+      '→ 6 steps east',
+    );
+    expect(pointer({ areaId: 'campus', x: 21, y: 9 }, { areaId: 'campus', x: 21, y: 8 })).toBe('Right here');
+    expect(pointer({ areaId: 'cradlewater', x: 1, y: 1 }, { areaId: 'campus', x: 21, y: 8 })).toBeNull();
+    const booked = startExpedition(world0(), 'tidewater' as RegionId);
+    expect(currentGoal(state({ world: booked, hasPartner: true }), data).target?.x).toBe(35);
   });
 
   it('every goal is one short sentence', () => {
@@ -208,6 +232,24 @@ describe('the first-partner safety net', () => {
 
 // ---- The practice catch -------------------------------------------------------------------
 
+describe('first trips and partners', () => {
+  it('suggests a standard region for every first partner, and says it in the intro', () => {
+    for (const f of STARTER_FORMS) {
+      expect(regionsSuiting(f).length, f).toBeGreaterThan(0);
+      expect(HUB_PARTNER_TIPS[f], f).toBeDefined();
+    }
+  });
+
+  it('labels each desk option with its flavour, its levels and whether it suits the partner', () => {
+    const opts = deskOptions(world0(), { formId: 'brimbub', name: 'Brimbub' });
+    const canopy = opts.find((o) => o.action.kind === 'book' && o.action.region === 'canopy');
+    expect(canopy?.label).toContain('forest ruins');
+    expect(canopy?.label).toContain('★ suits Brimbub');
+    const tide = opts.find((o) => o.action.kind === 'book' && o.action.region === 'tidewater');
+    expect(tide?.label).not.toContain('★');
+  });
+});
+
 describe('the practice catch', () => {
   it('meets an easy level-2 Kindrel the catalog has', () => {
     const enc = practiceEncounter(newGame());
@@ -277,7 +319,12 @@ describe('hub dialogue and data (the dialogue standard)', () => {
     for (const id of REGION_IDS) {
       const gate = CAMPUS.gates?.find((x) => x.leadsTo === id);
       expect(gate, id).toBeDefined();
-      expect(gate?.closedText?.toLowerCase(), id).toContain(HUB_GATE_NAMES[id]);
+      expect(gate?.closedText, id).toContain(`The ${HUB_GATE_NAMES[id]} opens`);
+      // The gate's sign names the same gate (the playtest found two "south-west" gates).
+      const sign = (CAMPUS.objects ?? []).find(
+        (o) => o.kind === 'sign' && 'text' in o && String(o.text).startsWith(`${HUB_GATE_NAMES[id]}:`),
+      );
+      expect(sign, id).toBeDefined();
     }
   });
 
@@ -292,7 +339,7 @@ describe('hub dialogue and data (the dialogue standard)', () => {
     const all = [
       ...HUB_TRIGGERS.flatMap((t) => boxes(t.script)),
       ...CHAPTER_0_SCENES.flatMap((s) => sayBoxes(s.script).map((b) => b.lines)),
-      ...DESK_FIRST_TRIP_LINES.map((l) => [l]),
+      ...DESK_ONE_WAY_LINES.map((l) => [l]),
       ...ENSURE_PARTNER_LINES.map((l) => [l]),
     ];
     expect(all.length).toBeGreaterThan(20);

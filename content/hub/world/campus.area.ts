@@ -22,8 +22,8 @@ export const AREA = defineArea({
     '#..TT.....BBBBBBBBBBBBBBBB.....T...#',
     '#.........BBBBBBBBBBBBBBBB...T.....#',
     '#....fff..BBBBBBBBBBBBBBBB.........#',
-    '#....fff........._............kkk..#',
-    '#....fff........._.................#',
+    '#....fff......................kkk..#',
+    '#....fff...........................#',
     '#............ooooookkkkk..FFF......#',
     '#.T..........ooooooooooo..FFF......#',
     '#............ooooooooooo...........#',
@@ -87,7 +87,8 @@ export const AREA = defineArea({
       y: 11,
       to: { areaId: 'cradlewater', warpId: 'hub-gate' },
       leadsTo: 'tidewater',
-      closedText: 'The east gate opens once the travel desk has booked a journey to the Tidewater Delta.',
+      closedText:
+        'The Tidewater gate opens once the travel desk books a trip to the Tidewater Delta. The desk is at the top of the plaza.',
     },
     {
       id: 'terrace-gate',
@@ -95,7 +96,8 @@ export const AREA = defineArea({
       y: 11,
       to: { areaId: 'barleygate', warpId: 'hub-gate' },
       leadsTo: 'terrace',
-      closedText: 'The west gate opens once the travel desk has booked a journey to the Terrace Highlands.',
+      closedText:
+        'The Terrace gate opens once the travel desk books a trip to the Terrace Highlands. The desk is at the top of the plaza.',
     },
     {
       id: 'starwell-gate',
@@ -104,7 +106,7 @@ export const AREA = defineArea({
       to: { areaId: 'wayspring', warpId: 'hub-gate' },
       leadsTo: 'starwell',
       closedText:
-        'The south-west gate opens once the travel desk has booked a journey to the Starwell Desert.',
+        'The Starwell gate opens once the travel desk books a trip to the Starwell Desert. The desk is at the top of the plaza.',
     },
     {
       id: 'fjord-gate',
@@ -112,7 +114,8 @@ export const AREA = defineArea({
       y: 0,
       to: { areaId: 'gullwick', warpId: 'hub-gate' },
       leadsTo: 'fjord',
-      closedText: 'The north-west gate opens once the travel desk has booked a journey to the Fjord Isles.',
+      closedText:
+        'The Fjord gate opens once the travel desk books a trip to the Fjord Isles. The desk is at the top of the plaza.',
     },
     {
       id: 'canopy-gate',
@@ -120,7 +123,8 @@ export const AREA = defineArea({
       y: 21,
       to: { areaId: 'mossgate', warpId: 'hub-gate' },
       leadsTo: 'canopy',
-      closedText: 'The south gate opens once the travel desk has booked a journey to the Canopy Ruins.',
+      closedText:
+        'The Canopy gate opens once the travel desk books a trip to the Canopy Ruins. The desk is at the top of the plaza.',
     },
     {
       id: 'sky-shelf-gate',
@@ -128,7 +132,8 @@ export const AREA = defineArea({
       y: 0,
       to: { areaId: 'tethergreen', warpId: 'hub-gate' },
       leadsTo: 'sky-shelf',
-      closedText: 'The north gate opens once the travel desk has booked a journey to the Sky Shelf.',
+      closedText:
+        'The Sky Shelf gate opens once the travel desk books a trip to the Sky Shelf. The desk is at the top of the plaza.',
     },
     {
       id: 'iron-capital-gate',
@@ -136,7 +141,8 @@ export const AREA = defineArea({
       y: 17,
       to: { areaId: 'cinder-gate', warpId: 'hub-gate' },
       leadsTo: 'iron-capital',
-      closedText: 'The south-east gate opens once the travel desk has booked a journey to the Iron Capital.',
+      closedText:
+        'The Iron Capital gate opens once the travel desk books a trip to the Iron Capital. The desk is at the top of the plaza.',
     },
     {
       id: 'first-wilds-gate',
@@ -145,7 +151,7 @@ export const AREA = defineArea({
       to: { areaId: 'wayhearth', warpId: 'hub-gate' },
       leadsTo: 'first-wilds',
       closedText:
-        'The south-west lawn gate opens once the travel desk has booked a journey to the First Wilds.',
+        'The First Wilds gate opens once the travel desk books a trip to the First Wilds. The desk is at the top of the plaza.',
     },
   ],
   objects: [
@@ -167,17 +173,37 @@ export const AREA = defineArea({
       id: 'welcome-sign',
       x: 18,
       y: 17,
-      text: 'Meridian University. Travel desk up the path; healer to the left; store to the north-east.',
+      text: 'Meridian University. Travel desk: north, top of the plaza. Healer: just left. Store: north-east.',
     },
-    { kind: 'sign', id: 'desk-sign', x: 24, y: 8, text: 'Travel desk: expeditions and revisits.' },
-    { kind: 'sign', id: 'gate-sign', x: 33, y: 10, text: 'East gate: The Tidewater Delta.' },
-    { kind: 'sign', id: 'terrace-gate-sign', x: 2, y: 10, text: 'West gate: The Terrace Highlands.' },
-    { kind: 'sign', id: 'starwell-gate-sign', x: 2, y: 15, text: 'South-west gate: The Starwell Desert.' },
-    { kind: 'sign', id: 'fjord-gate-sign', x: 4, y: 1, text: 'North-west gate: The Fjord Isles.' },
-    { kind: 'sign', id: 'canopy-gate-sign', x: 15, y: 20, text: 'South gate: The Canopy Ruins.' },
-    { kind: 'sign', id: 'north-gate-sign', x: 31, y: 1, text: 'North gate: The Sky Shelf.' },
-    { kind: 'sign', id: 'iron-capital-gate-sign', x: 33, y: 16, text: 'South-east gate: The Iron Capital.' },
-    { kind: 'sign', id: 'south-gate-sign', x: 10, y: 20, text: 'South-west lawn gate: The First Wilds.' },
+    { kind: 'sign', id: 'desk-sign', x: 24, y: 8, text: 'TRAVEL DESK: book your trip to a region here.' },
+    {
+      kind: 'sign',
+      id: 'plaza-sign',
+      x: 16,
+      y: 14,
+      text: 'Travel desk: straight ahead, at the top of the plaza. Every trip starts there.',
+    },
+    {
+      kind: 'sign',
+      id: 'university-sign',
+      x: 17,
+      y: 5,
+      text: 'Meridian University. The lecture halls are shut while students are out on expeditions.',
+    },
+    { kind: 'sign', id: 'gate-sign', x: 33, y: 10, text: 'Tidewater gate: to the Tidewater Delta.' },
+    { kind: 'sign', id: 'terrace-gate-sign', x: 2, y: 10, text: 'Terrace gate: to the Terrace Highlands.' },
+    { kind: 'sign', id: 'starwell-gate-sign', x: 2, y: 15, text: 'Starwell gate: to the Starwell Desert.' },
+    { kind: 'sign', id: 'fjord-gate-sign', x: 4, y: 1, text: 'Fjord gate: to the Fjord Isles.' },
+    { kind: 'sign', id: 'canopy-gate-sign', x: 15, y: 20, text: 'Canopy gate: to the Canopy Ruins.' },
+    { kind: 'sign', id: 'north-gate-sign', x: 31, y: 1, text: 'Sky Shelf gate: to the Sky Shelf.' },
+    {
+      kind: 'sign',
+      id: 'iron-capital-gate-sign',
+      x: 33,
+      y: 16,
+      text: 'Iron Capital gate: to the Iron Capital.',
+    },
+    { kind: 'sign', id: 'south-gate-sign', x: 10, y: 20, text: 'First Wilds gate: to the First Wilds.' },
   ],
   spawn: { x: 17, y: 16, facing: 'up' },
 });

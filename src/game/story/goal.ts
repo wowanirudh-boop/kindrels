@@ -33,6 +33,15 @@ export interface Goal {
   text: string;
   /** The story's own next step, or a helpful detail; may be absent. */
   detail?: string;
+  /** Where to go, when it is a place the HUD can point to (on campus). */
+  target?: Spot;
+}
+
+/** A tile in an area. */
+export interface Spot {
+  areaId: string;
+  x: number;
+  y: number;
 }
 
 export interface GoalState {
@@ -46,8 +55,14 @@ export interface GoalState {
 /** What the goal reads from the game's data; injected so the goal stays pure. */
 export interface GoalData {
   regionName(id: RegionId): string;
-  /** The campus gate to a region, e.g. "east gate"; undefined when unknown. */
+  /** The campus gate to a region, e.g. "Tidewater gate"; undefined when unknown. */
   gateTo(id: RegionId): string | undefined;
+  /** Where that gate stands, e.g. "at the east end of the main path". */
+  gateWhere?(id: RegionId): string | undefined;
+  /** The gate's tile, for the HUD's pointer. */
+  gateSpot?(id: RegionId): Spot | undefined;
+  /** A campus place's tile: the travel desk, Theo, Professor Ashdown. */
+  spot?(name: 'desk' | 'theo' | 'ashdown'): Spot | undefined;
   areaName(id: string): string | undefined;
   /** The region's halls in story order, with the area each stands in. */
   halls(id: RegionId, flags: FlagState): readonly { id: string; areaId: string; won: boolean }[];
@@ -68,50 +83,100 @@ function completeCount(world: WorldState): number {
   return REGION_IDS.filter((id) => regionStatus(world, id) === 'complete').length;
 }
 
+/** The goal with its target, when there is one. */
+function at(goal: Goal, target: Spot | undefined): Goal {
+  return target ? { ...goal, target } : goal;
+}
+
+const ARROWS = ['→', '↘', '↓', '↙', '←', '↖', '↑', '↗'] as const;
+const WORDS = [
+  'east',
+  'south-east',
+  'south',
+  'south-west',
+  'west',
+  'north-west',
+  'north',
+  'north-east',
+] as const;
+
+/**
+ * Which way to walk from `from` to `to` in the same area, as an arrow and words ("↗ 6 steps
+ * north-east"), "Right here" when adjacent, or null in another area.
+ */
+export function pointer(from: Spot, to: Spot): string | null {
+  if (from.areaId !== to.areaId) return null;
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  const steps = Math.abs(dx) + Math.abs(dy);
+  if (steps <= 1) return 'Right here';
+  // Screen y grows downwards; 0 = east, counting clockwise in eighths.
+  const i = (Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) + 8) % 8;
+  return `${ARROWS[i]} ${steps} steps ${WORDS[i]}`;
+}
+
 /** The goal for this save. */
 export function currentGoal(s: GoalState, d: GoalData): Goal {
   const { flags, world } = s;
   if (flags[CHAPTER_0_DONE as FlagId] !== true && !s.hasPartner)
-    return { key: 'intro', text: 'Talk to Professor Ashdown.' };
+    return at({ key: 'intro', text: 'Talk to Professor Ashdown.' }, d.spot?.('ashdown'));
 
   const active = world.activeRegion;
   if (!active) {
     const done = completeCount(world);
     if (s.hasPartner && flags[CHAPTER_0_DONE as FlagId] !== true && done === 0)
-      return {
-        key: 'practice',
-        text: 'Talk to Theo by the garden for a practice catch.',
-        detail: 'He stands west of the path, near the flowerbeds.',
-      };
+      return at(
+        {
+          key: 'practice',
+          text: 'Talk to Theo by the garden for a practice catch.',
+          detail: 'He stands west of the path, near the flowerbeds.',
+        },
+        d.spot?.('theo'),
+      );
     if (done === 0)
-      return {
-        key: 'first-trip',
-        text: 'Book your first trip at the travel desk.',
-        detail: s.hasPartner
-          ? 'The desk is up the path, under the university.'
-          : 'Your first Kindrel partner waits in the region you pick.',
-      };
+      return at(
+        {
+          key: 'first-trip',
+          text: 'Book your first trip at the travel desk.',
+          detail: s.hasPartner
+            ? 'The desk is at the top of the plaza, north of the green.'
+            : 'Your first Kindrel partner waits in the region you pick.',
+        },
+        d.spot?.('desk'),
+      );
     if (done >= REGION_IDS.length)
       return { key: 'all-done', text: 'Every region is complete. The Atlas board has more.' };
     const standardLeft = STANDARD_REGION_IDS.filter((id) => regionStatus(world, id) !== 'complete').length;
-    return {
-      key: `next-trip-${done}`,
-      text: 'Book your next trip at the travel desk.',
-      detail:
-        standardLeft > 0
-          ? `${done} of ${STANDARD_REGION_IDS.length} open regions complete.`
-          : `${done} of ${REGION_IDS.length} regions complete.`,
-    };
+    return at(
+      {
+        key: `next-trip-${done}`,
+        text: 'Book your next trip at the travel desk.',
+        detail:
+          standardLeft > 0
+            ? `${done} of ${STANDARD_REGION_IDS.length} open regions complete.`
+            : `${done} of ${REGION_IDS.length} regions complete.`,
+      },
+      d.spot?.('desk'),
+    );
   }
 
   const name = d.regionName(active);
   if (s.here === 'hub' || s.here === undefined) {
     const gate = d.gateTo(active);
-    return {
-      key: `go-${active}`,
-      text: gate ? `Go through the ${gate} to the ${name}.` : `Travel to the ${name}.`,
-      ...(s.hasPartner ? {} : { detail: 'Your first Kindrel partner waits there.' }),
-    };
+    const where = d.gateWhere?.(active);
+    const detail = s.hasPartner
+      ? gate && where
+        ? `The ${gate} is ${where}.`
+        : undefined
+      : 'Your first Kindrel partner waits there.';
+    return at(
+      {
+        key: `go-${active}`,
+        text: gate ? `Go through the ${gate} to the ${name}.` : `Travel to the ${name}.`,
+        ...(detail ? { detail } : {}),
+      },
+      d.gateSpot?.(active),
+    );
   }
 
   if (!s.hasPartner)
