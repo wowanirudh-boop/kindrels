@@ -6,36 +6,37 @@ from the compiled areas at 12 px per tile: yellow dots items, blue dots people, 
 orange dots dig spots, red squares warps and gates, white outlines habitat zones). All colours
 are flat placeholders from the legend until environment art follows the creature style (M2).
 
-## Areas (24)
+## Areas (25)
 
-| Area                   | Kind, climate      | Size    | Role                                                                                                                           |
-| ---------------------- | ------------------ | ------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `stiltmoor`            | town, coast        | 44 × 30 | Region gate, Reed Skiff (boatwright), hall 1 door, catacomb stair. Hub of the region.                                          |
-| `glasswater-flats`     | route 1, coast     | 60 × 28 | First route [40, 120]. East edge continues on foot to the floodplain; the south channel (by water) leads to Eveningtide Flats. |
-| `rootwater-mangrove`   | route 2, forest    | 48 × 36 | Signature landscape. Glow Lantern; door to the catacombs; east edge into the Fogreed Maze.                                     |
-| `fogreed-maze`         | route 3, forest    | 46 × 31 | Foggy reed maze (seeded perfect maze, fog as the zone weather). Leads to Lantern Market.                                       |
-| `eveningtide-flats`    | route 4, coast     | 56 × 30 | Evening-flooded flats and lagoon. Sluice weir, the tidal lighthouse, the sunken customs house. By water from the flats.        |
-| `ricegrass-floodplain` | route 5, plains    | 56 × 30 | Rice paddies and flooded plots, on foot from the flats.                                                                        |
-| `headwater-pass`       | route 6, cold      | 44 × 40 | Snowfields, a meltwater tarn, the ice hall, and a cliff band (CLIMB) before Cinderfen.                                         |
-| `cinderfen`            | route 7, hot       | 50 × 34 | Mud volcanoes and hot springs; the fire hall; a stair into the steam-vent tubes.                                               |
-| `leeward-dunes`        | route 8, arid      | 60 × 30 | Deep sand (DEEP_SAND) behind the ridge, packed-sand track to Delta Crown.                                                      |
-| `upriver-mill`         | town, plains       | 40 × 28 | Millwright (Grapple Line), doubles hall, road north to the pass.                                                               |
-| `lantern-market`       | town, coast        | 44 × 28 | Floating market on barges tied to a boardwalk; electric hall.                                                                  |
-| `saltreach`            | town, arid         | 40 × 30 | Salt-pan town; salt trader (Dune Treads); bug and poison hall.                                                                 |
-| `delta-crown`          | town, coast        | 48 × 32 | The delta-mouth city; arena entrance.                                                                                          |
-| `delta-crown-arena`    | venue, coast       | 24 × 20 | The championship venue (the room only; the flow is later work).                                                                |
-| `drowned-catacombs`    | underground, coast | 40 × 24 | T21's catacombs; R1 adds the mosaic wall (the clue site).                                                                      |
-| `customs-cellars`      | underground, coast | 40 × 24 | Under the customs house: lit antechamber, dark gallery, flooded stretch, dig chamber, the lit room beyond.                     |
-| `steamvent-tubes`      | underground, hot   | 40 × 24 | Lava tubes under Cinderfen: dark vent chamber, flooded stretch, dig room.                                                      |
-| `tidal-lighthouse`     | interior, none     | 14 × 16 | Landmark: one room, the great lamp.                                                                                            |
-| `stiltmoor-hall`       | hall               | 16 × 14 | Water/grass (T21).                                                                                                             |
-| `lantern-market-hall`  | hall               | 16 × 14 | Electric barges.                                                                                                               |
-| `saltreach-hall`       | hall               | 16 × 14 | Bug/poison.                                                                                                                    |
-| `upriver-mill-hall`    | hall               | 16 × 14 | Doubles.                                                                                                                       |
-| `headwater-hall`       | hall               | 16 × 14 | Ice.                                                                                                                           |
-| `cinderfen-hall`       | hall               | 16 × 14 | Fire.                                                                                                                          |
+| Area                   | Kind, climate      | Size    | Role                                                                                                                            |
+| ---------------------- | ------------------ | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `cradlewater`          | town, coast        | 30 × 22 | Region gate (track ENTRY-tidewater): gate village, healer, store, nursery, Wren Alder; region intro and first partner. No hall. |
+| `stiltmoor`            | town, coast        | 44 × 30 | Reed Skiff (boatwright), hall 1 door, catacomb stair. East of Cradlewater.                                                      |
+| `glasswater-flats`     | route 1, coast     | 60 × 28 | First route [40, 120]. East edge continues on foot to the floodplain; the south channel (by water) leads to Eveningtide Flats.  |
+| `rootwater-mangrove`   | route 2, forest    | 48 × 36 | Signature landscape. Glow Lantern; door to the catacombs; east edge into the Fogreed Maze.                                      |
+| `fogreed-maze`         | route 3, forest    | 46 × 31 | Foggy reed maze (seeded perfect maze, fog as the zone weather). Leads to Lantern Market.                                        |
+| `eveningtide-flats`    | route 4, coast     | 56 × 30 | Evening-flooded flats and lagoon. Sluice weir, the tidal lighthouse, the sunken customs house. By water from the flats.         |
+| `ricegrass-floodplain` | route 5, plains    | 56 × 30 | Rice paddies and flooded plots, on foot from the flats.                                                                         |
+| `headwater-pass`       | route 6, cold      | 44 × 40 | Snowfields, a meltwater tarn, the ice hall, and a cliff band (CLIMB) before Cinderfen.                                          |
+| `cinderfen`            | route 7, hot       | 50 × 34 | Mud volcanoes and hot springs; the fire hall; a stair into the steam-vent tubes.                                                |
+| `leeward-dunes`        | route 8, arid      | 60 × 30 | Deep sand (DEEP_SAND) behind the ridge, packed-sand track to Delta Crown.                                                       |
+| `upriver-mill`         | town, plains       | 40 × 28 | Millwright (Grapple Line), doubles hall, road north to the pass.                                                                |
+| `lantern-market`       | town, coast        | 44 × 28 | Floating market on barges tied to a boardwalk; electric hall.                                                                   |
+| `saltreach`            | town, arid         | 40 × 30 | Salt-pan town; salt trader (Dune Treads); bug and poison hall.                                                                  |
+| `delta-crown`          | town, coast        | 48 × 32 | The delta-mouth city; arena entrance.                                                                                           |
+| `delta-crown-arena`    | venue, coast       | 24 × 20 | The championship venue (the room only; the flow is later work).                                                                 |
+| `drowned-catacombs`    | underground, coast | 40 × 24 | T21's catacombs; R1 adds the mosaic wall (the clue site).                                                                       |
+| `customs-cellars`      | underground, coast | 40 × 24 | Under the customs house: lit antechamber, dark gallery, flooded stretch, dig chamber, the lit room beyond.                      |
+| `steamvent-tubes`      | underground, hot   | 40 × 24 | Lava tubes under Cinderfen: dark vent chamber, flooded stretch, dig room.                                                       |
+| `tidal-lighthouse`     | interior, none     | 14 × 16 | Landmark: one room, the great lamp.                                                                                             |
+| `stiltmoor-hall`       | hall               | 16 × 14 | Water/grass (T21).                                                                                                              |
+| `lantern-market-hall`  | hall               | 16 × 14 | Electric barges.                                                                                                                |
+| `saltreach-hall`       | hall               | 16 × 14 | Bug/poison.                                                                                                                     |
+| `upriver-mill-hall`    | hall               | 16 × 14 | Doubles.                                                                                                                        |
+| `headwater-hall`       | hall               | 16 × 14 | Ice.                                                                                                                            |
+| `cinderfen-hall`       | hall               | 16 × 14 | Fire.                                                                                                                           |
 
-Counts: 5 towns, 8 routes, 3 underground areas, 6 hall buildings, 1 venue, 1 landmark interior.
+Counts: 1 gate village, 5 towns, 8 routes, 3 underground areas, 6 hall buildings, 1 venue, 1 landmark interior.
 
 ## Climates
 
