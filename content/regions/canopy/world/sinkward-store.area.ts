@@ -1,5 +1,5 @@
-/** Sinkward's store (track WD-CANOPY): the shared interior, with a regular by the west shelves. */
+/** Sinkward's store (track TOWNLIFE-canopy): the town's own room, planned in `./rooms.ts`. */
 import { defineArea } from '../../../_lib';
-import { canopyStore } from './store-regular';
+import { SINKWARD_STORE } from './rooms';
 
-export const AREA = defineArea(canopyStore('sinkward', 'Sinkward'));
+export const AREA = defineArea(SINKWARD_STORE);

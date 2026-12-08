@@ -1,12 +1,42 @@
 /**
- * Mossgate (track ENTRY-canopy): the small gate village where the hub's south arch opens, west of
- * Rootfall. A friendly first stop with no hall and no wild grass: the gate ranger, the mending
- * house (red roof, the healer inside) a few steps from the arch, the store (blue roof) and village
- * folk who point the way. The trail runs east into Rootfall's main street.
+ * Mossgate (track ENTRY-canopy; layout track TOWNLIFE-canopy): the gate village where the hub's
+ * south arch opens, west of Rootfall. Its idea: a village green around the moss pond. The trail
+ * comes through two fallen gate stones from the builders' time, meets a lane that rings the pond,
+ * and leaves east for Rootfall; the cottages face the pond, with the weavers' longhouse north of
+ * the ring and the bird-watch platform beside it (empty this year: the migration is late). A
+ * friendly first stop with no hall and no wild grass. The mending house stands right by the arch;
+ * the store looks over the pond from the east lane.
  */
 import { defineArea, withServices } from '../../../_lib';
 import { pickup } from '../../../_lib/pickups';
-import { CANOPY_LEGEND } from './legend';
+import { townLegend, withRoofs } from './townkit';
+
+const GROUND = [
+  'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  'T..T....T....HHHHHH...+++....T...T',
+  'T............HHHHHH...+++........T',
+  'T....T.......HHHHHH....+...T.....T',
+  'T........_________________...T...T',
+  'T........_...............HHH.....T',
+  'T........_...T......T....HHH.....T',
+  'T........_...~~~~~~~~~..._.......T',
+  'T........_..~~~~~~~~~~~.._.......T',
+  'T........_..~~~~~~~~~~~.._...T...T',
+  'TU......._.~~~~~~U~~~~~~._.......T',
+  'Tuu......_.~~~~~~~~~~~~~._......__',
+  'g_________.~~~~~~~~~~~~~._________',
+  'Tuu......_.~~~~~~~~~~~~~._......__',
+  'TU......._..~~~~~~~~~~~.._.......T',
+  'T........_..~~~~~~~~~~~.._.......T',
+  'T.HHHH..._...~~~~~~~~~..._.......T',
+  'T.HHHH..._...U.......U..._.......T',
+  'T.HHHH..._..............._.......T',
+  'T........_________________.......T',
+  'T....T.........T.........T.....T.T',
+  'T..........HHHH....HHHHH.........T',
+  'T.T........HHHH....HHHHH......T..T',
+  'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+];
 
 const TOWN = defineArea({
   id: 'mossgate',
@@ -14,99 +44,63 @@ const TOWN = defineArea({
   kind: 'town',
   name: 'Mossgate',
   climate: 'forest',
-  legend: CANOPY_LEGEND,
-  ground: [
-    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
-    'T....T...........T...............T',
-    'T..........T...........T...~~~~..T',
-    'T..........................~~~~..T',
-    'T.T......T.........T.......~~~~..T',
-    'T................................T',
-    'T...HHHHH...T........HHHHHH......T',
-    'T...HHHHH............HHHHHH....T.T',
-    'T...HHHHH............HHHHHH......T',
-    'T....................kk.kkk......T',
-    'T......................_.........T',
-    'T_________________________________',
-    'g_________________________________',
-    'T_________________________________',
-    'T..................._............T',
-    'T.........T........._..........T.T',
-    'T..HHHHH....HHHHH.......HHHHH....T',
-    'T..HHHHH....HHHHH.......HHHHH....T',
-    'T..HHHHH....HHHHH.......HHHHH....T',
-    'T.................T...........T..T',
-    'T.T......T.......................T',
-    'T.............T......T...........T',
-    'T................................T',
-    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
-  ],
-  overhead: [
-    '                                  ',
-    '                                  ',
-    '                                  ',
-    '                                  ',
-    '                                  ',
-    '                                  ',
-    '    rrrrr            rrrrr        ',
-    '    rrrrr            rrrrr        ',
-    '    rrrrr            rrrrr        ',
-    '                                  ',
-    '                                  ',
-    '                                  ',
-    '                                  ',
-    '                                  ',
-    '                                  ',
-    '                                  ',
-    '   rrrrr    rrrrr       rrrrr     ',
-    '   rrrrr    rrrrr       rrrrr     ',
-    '   rrrrr    rrrrr       rrrrr     ',
-    '                                  ',
-    '                                  ',
-    '                                  ',
-    '                                  ',
-    '                                  ',
-  ],
+  // Moss-green leaf roofs over pale wattle walls.
+  legend: townLegend({ house: 'house', houseColor: 0xc8b890, roofColor: 0x5a8a3a }),
+  ground: GROUND,
+  overhead: withRoofs(GROUND),
   warps: [{ id: 'hub-gate', x: 0, y: 12, to: { areaId: 'campus', warpId: 'canopy-arch' }, exit: 'right' }],
   seams: [{ edge: 'right', areaId: 'rootfall', offset: 3, range: [11, 14] }],
   gates: [{ id: 'to-hub', x: 0, y: 12, to: { areaId: 'campus', warpId: 'canopy-arch' }, leadsTo: 'hub' }],
   objects: [
     // NPC-REGION: living NPCs, pickups.
-    { kind: 'npc', id: 'mossgate-herbalist', x: 6, y: 20, facing: 'up' },
-    { kind: 'npc', id: 'mossgate-orbmaker', x: 27, y: 19, facing: 'up' },
-    { kind: 'npc', id: 'mossgate-tinker', x: 16, y: 10, facing: 'down' },
-    { kind: 'npc', id: 'mossgate-coach', x: 22, y: 14, facing: 'down' },
+    { kind: 'npc', id: 'mossgate-herbalist', x: 11, y: 17, facing: 'up' },
+    { kind: 'npc', id: 'mossgate-orbmaker', x: 28, y: 20, facing: 'up' },
+    { kind: 'npc', id: 'mossgate-tinker', x: 16, y: 5, facing: 'down' },
+    { kind: 'npc', id: 'mossgate-coach', x: 7, y: 15, facing: 'right' },
     pickup(32, 1, 'clearwater-drops', { hidden: true }),
     // The gate ranger: meets the player on the first visit (the region intro), then keeps watch.
     { kind: 'npc', id: 'ranger-fenn', x: 3, y: 10, facing: 'down' },
     { kind: 'sign', id: 'town-sign', x: 2, y: 14, text: 'Mossgate: the gate of the Canopy Ruins.' },
-    // Services: the mending house (red roof, right by the arch) and the store (blue roof) are
-    // stamped on below.
+    {
+      kind: 'sign',
+      id: 'gate-stones-sign',
+      x: 2,
+      y: 9,
+      text: 'The gate stones. The builders set them here before the trees grew.',
+    },
     {
       kind: 'sign',
       id: 'east-sign',
-      x: 31,
+      x: 30,
       y: 10,
       text: 'East: Rootfall. Its hall uses Bug and Grass types.',
     },
-    { kind: 'sign', id: 'pond-sign', x: 29, y: 5, text: 'Moss pond. The frogs sing at dusk.' },
+    { kind: 'sign', id: 'pond-sign', x: 12, y: 18, text: 'Moss pond. The frogs sing at dusk.' },
+    {
+      kind: 'sign',
+      id: 'watch-sign',
+      x: 21,
+      y: 3,
+      text: 'Bird-watch platform. Count posted daily. Today: none.',
+    },
     // Village folk.
-    { kind: 'npc', id: 'mossgate-courier', x: 12, y: 10, facing: 'down' },
-    { kind: 'npc', id: 'mossgate-kid', x: 14, y: 5, facing: 'down', wander: { radius: 2 } },
-    { kind: 'npc', id: 'mossgate-fisher', x: 26, y: 3, facing: 'right' },
-    { kind: 'npc', id: 'mossgate-weaver', x: 8, y: 14, facing: 'up', wander: { radius: 1 } },
-    { kind: 'npc', id: 'mossgate-elder', x: 17, y: 15, facing: 'up' },
-    { kind: 'npc', id: 'mossgate-hiker', x: 29, y: 14, facing: 'left' },
-    { kind: 'npc', id: 'mossgate-gardener', x: 21, y: 19, facing: 'up', wander: { radius: 2 } },
+    { kind: 'npc', id: 'mossgate-courier', x: 8, y: 11, facing: 'right' },
+    { kind: 'npc', id: 'mossgate-kid', x: 23, y: 2, facing: 'down', wander: { radius: 1 } },
+    { kind: 'npc', id: 'mossgate-fisher', x: 11, y: 15, facing: 'right' },
+    { kind: 'npc', id: 'mossgate-weaver', x: 15, y: 4, facing: 'up', wander: { radius: 1 } },
+    { kind: 'npc', id: 'mossgate-elder', x: 18, y: 18, facing: 'up' },
+    { kind: 'npc', id: 'mossgate-hiker', x: 28, y: 9, facing: 'left' },
+    { kind: 'npc', id: 'mossgate-gardener', x: 21, y: 20, facing: 'up', wander: { radius: 2 } },
   ],
   spawn: { x: 1, y: 12, facing: 'right' },
 });
 
 /**
- * The mending house and the store (track WD-CANOPY, `content/_lib/services.ts`). The mending
- * house is the first building past the arch: six steps from the gate, its sign by the trail.
+ * The mending house and the store (`content/_lib/services.ts`). The mending house is the first
+ * building past the gate stones, its door four steps from the arch; the store stands on the east
+ * lane, looking over the pond.
  */
 export const AREA = withServices(TOWN, {
-  care: { x: 4, y: 6, sign: { x: 8, y: 10 } },
-  store: { x: 21, y: 6 },
+  care: { x: 2, y: 5 },
+  store: { x: 27, y: 14 },
 });

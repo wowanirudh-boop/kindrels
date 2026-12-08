@@ -38,7 +38,7 @@ function hall(name: string, middle: readonly [number, number] = [7, 6]): Trainer
 
 export const CANOPY_PLACEMENTS: readonly TrainerPlacement[] = [
   at('canopy-rootfall-gatehand', 'rootfall', 13, 16),
-  at('canopy-rootfall-ranger', 'rootfall', 26, 19),
+  at('canopy-rootfall-ranger', 'rootfall', 6, 11),
   at('canopy-fernroot-beetler', 'fernroot-trail', 9, 16),
   at('canopy-fernroot-forager', 'fernroot-trail', 21, 12),
   at('canopy-fernroot-nightwalker', 'fernroot-trail', 37, 13),
@@ -56,7 +56,7 @@ export const CANOPY_PLACEMENTS: readonly TrainerPlacement[] = [
   at('canopy-aqueduct-skiffer', 'aqueduct-run', 16, 22),
   at('canopy-aqueduct-mason', 'aqueduct-run', 33, 23),
   at('canopy-aqueduct-birder', 'aqueduct-run', 44, 3),
-  at('canopy-reefmouth-boatwright', 'reefmouth', 23, 8),
+  at('canopy-reefmouth-boatwright', 'reefmouth', 35, 16),
   at('canopy-reef-diver', 'reef-shallows', 14, 15),
   at('canopy-reef-beachcomber', 'reef-shallows', 29, 6),
   at('canopy-reef-mangrove', 'reef-shallows', 41, 13),
@@ -65,7 +65,7 @@ export const CANOPY_PLACEMENTS: readonly TrainerPlacement[] = [
   at('canopy-scrub-nomad', 'scrubreach', 10, 17),
   at('canopy-scrub-stargazer', 'scrubreach', 27, 11),
   at('canopy-scrub-canyoneer', 'scrubreach', 44, 12),
-  at('canopy-sinkward-lamplighter', 'sinkward', 21, 15),
+  at('canopy-sinkward-lamplighter', 'sinkward', 33, 14),
   at('canopy-sinkhole-digger', 'great-sinkhole', 15, 15),
   at('canopy-frostcap-climber', 'frostcap-ascent', 18, 16),
   at('canopy-frostcap-hermit', 'frostcap-ascent', 28, 24),
