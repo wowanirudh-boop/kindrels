@@ -196,7 +196,8 @@ describe('the first-partner safety net', () => {
     g.world.set(startExpedition(g.world.get(), 'tidewater' as RegionId));
     const log: Log = { said: [], prompts: [] };
     const scripts = engineFor(g, log);
-    scripts.enterArea('stiltmoor');
+    // Tidewater's own arrival (and its offer) plays in its gate village, Cradlewater (ENTRY-tidewater).
+    scripts.enterArea('cradlewater');
     void scripts.run([{ cmd: ENSURE_PARTNER_COMMAND }], { region: 'tidewater' });
     await scripts.idle();
     expect(log.prompts.filter((p) => p === STARTER_PROMPT)).toHaveLength(1);
