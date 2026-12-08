@@ -115,3 +115,17 @@ export async function pickRegionStarter(page: Page, index: number): Promise<stri
   await yes.click();
   return label;
 }
+
+/**
+ * A `talkUntil` choice handler for tests about something else: answers the regional welcome's
+ * practice offer with "I know how already" (owner direction v0.63), so no practice battle starts.
+ */
+export function skipWelcomePractice(page: Page): () => Promise<boolean> {
+  return async () => {
+    const skip = page.locator('.kr-textbox__choices button', { hasText: /^I know how/ });
+    if (!(await skip.count())) return false;
+    await page.waitForTimeout(400);
+    await skip.click();
+    return true;
+  };
+}
