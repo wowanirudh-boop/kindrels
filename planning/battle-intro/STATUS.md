@@ -52,7 +52,10 @@ See `AUDIT.md`. On `main` the exact owner problem does not occur. The battle scr
   - no box is said twice;
   - no post-battle sentence is in the battle log.
   6 of 6 passed locally.
-- `npm run check` passed before the push.
+- `npm run check` passed before the push: 299 test files, 0 failed.
+- Browser runs, local:
+  - `tests/e2e/endgame`, `tests/e2e/campaign` and `tests/e2e/battle`: 127 passed, 44 skipped by their own viewport rules. This was before the challenge-box change.
+  - After the change: `battle/intro`, `campaign/sightCue`, `campaign/regions`, `slice/fix3a` and `slice/play`: 42 passed.
 
 ## Decided against: moving the defeat line onto the battle screen
 
