@@ -85,4 +85,4 @@ Remaining bad walls, all under 15% each and under 30% per habitat: the highest a
 - `tests/content/earlyCounters.test.ts`: 50 passed.
 - Region tests (`tests/sim/regions`, `tests/sim/world`): 975 passed after the changes.
 - Campaign simulation and slice tests (`tests/sim/campaign`, `tests/sim/slice`): 61 passed on main `eaf449b` and 61 passed on this branch. No change. These simulations model hall battles from trainer teams and do not read the wild tables, so no change was expected.
-- `npm run check`: see the DONE commit message.
+- `npm run check` (typecheck, lint, layers, purity, namescan, tests): exit 0. 241 test files passed: 3709 tests passed, 1 expected fail and 14 skipped. None of the skips is in this track's files; the counts are from the existing suite.
