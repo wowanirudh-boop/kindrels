@@ -18,17 +18,31 @@ export function createKitUi(doc: Document = document): WorldUi {
   const kit = createKit(root, getInput(), getViewport());
   /** A box shows its lines as one paragraph. */
   const one = (lines: readonly string[]) => lines.join(' ');
+  /**
+   * The last line said (UX1): a choice that brings no text of its own (scripts often ask the
+   * question in the `say` before the `choose`) shows it again above the buttons, so the player
+   * always sees what they are answering.
+   */
+  let last: { speaker?: string; text: string } | null = null;
   return {
     async say(speaker, lines) {
+      last = { ...(speaker ? { speaker } : {}), text: one(lines) };
       await textBox(kit, {
         lines: [{ ...(speaker ? { speaker } : {}), text: one(lines) }],
         speed: playPrefs().textSpeed,
       });
     },
     async choose(speaker, lines, options) {
+      const own = one(lines).trim();
+      const prompt = own
+        ? { ...(speaker ? { speaker } : {}), text: own }
+        : (last ?? { ...(speaker ? { speaker } : {}), text: '' });
+      const repeated = !own && last !== null;
+      last = null;
       const i = await textBox(kit, {
-        lines: [{ ...(speaker ? { speaker } : {}), text: one(lines), choices: [...options] }],
-        speed: playPrefs().textSpeed,
+        lines: [{ ...prompt, choices: [...options] }],
+        // A line repeated from the box before is shown at once, not typed again.
+        speed: repeated ? 3 : playPrefs().textSpeed,
       });
       return i ?? 0;
     },
