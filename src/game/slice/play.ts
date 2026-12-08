@@ -613,9 +613,12 @@ function showBattleTip(text: string): HTMLElement {
     const style = document.createElement('style');
     style.id = 'kr-battle-tip-css';
     // It also steps aside for the result card, the growth card and any dialog (UX-W2).
-    style.textContent =
-      'body:has(.kb-callout) .kr-battle-tip,body:has(.kb-grow) .kr-battle-tip,body:has(.kr-scrim) .kr-battle-tip,' +
-      'body:has(.kb-commands[data-mode="end"]) .kr-battle-tip{visibility:hidden}';
+    style.textContent = [
+      'body:has(.kb-callout) .kr-battle-tip',
+      'body:has(.kb-grow) .kr-battle-tip',
+      'body:has(.kr-scrim) .kr-battle-tip',
+      'body:has(.kb-commands[data-mode="end"]) .kr-battle-tip{visibility:hidden}',
+    ].join(',');
     document.head.append(style);
   }
   document.body.append(el);
