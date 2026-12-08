@@ -133,6 +133,7 @@ export function localQuest(q: LocalQuestSpec): LocalQuest {
       region,
       side: true,
       title: q.title,
+      giver: { area: q.giver.area, npc: q.giver.npc, speaker: q.giver.speaker },
       stages: [
         { label: q.findLabel, objective: { flag: `${own.started} && (${found})` } },
         { label: q.returnLabel, objective: { flag: own.done } },

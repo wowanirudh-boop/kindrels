@@ -174,6 +174,7 @@ function wildQuest(q: WildQuestSpec): { quest: SideQuestDef; triggers: TownTrigg
       region: R,
       side: true,
       title: q.title,
+      giver: { area: q.giver.area, npc: q.giver.npc, speaker: q.giver.speaker },
       stages: [
         { label: fd.label, objective: { flag: f.found } },
         { label: q.returnLabel, objective: { flag: f.done } },
@@ -227,6 +228,7 @@ function stepQuest(q: StepQuestSpec): { quest: SideQuestDef; triggers: TownTrigg
       region: R,
       side: true,
       title: q.title,
+      giver: { area: q.giver.area, npc: q.giver.npc, speaker: q.giver.speaker },
       stages: [
         ...q.steps.map((s) => ({ label: s.label, objective: { flag: s.flag } })),
         { label: q.returnLabel, objective: { flag: f.done } },

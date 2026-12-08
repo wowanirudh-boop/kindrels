@@ -132,6 +132,7 @@ function errand(q: ErrandSpec): { quest: SideQuestDef; triggers: TownTrigger[] }
       region: R,
       side: true,
       title: q.title,
+      giver: { area: q.giver.area, npc: q.giver.npc, speaker: q.giver.speaker },
       stages: [
         ...q.stops.map((s, i) => ({ label: s.label, objective: { flag: f.stop(i) } })),
         { label: q.returnLabel, objective: { flag: f.done } },
