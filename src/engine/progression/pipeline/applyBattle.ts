@@ -25,6 +25,7 @@ import {
   meetForms,
   recordBattle,
   recordKos,
+  recordMoveMastered,
   visitRegion,
 } from '../history/history';
 import { formOf, learnsetUpTo, maxHpOf } from '../kindrel/create';
@@ -209,6 +210,8 @@ export function applyBattle(
     }
     if (rep) history = recordKos(history, rep.kos, rep.fainted ? 1 : 0);
     history = visitRegion(history, ctx.regionId);
+    for (const r of masteryRanks)
+      if (r.to === 5) history = recordMoveMastered(history, r.moveId, ctx.gameDay);
     for (const r of masteryRanks)
       if (r.to === 5)
         notable.push({
