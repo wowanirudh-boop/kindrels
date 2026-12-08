@@ -1,0 +1,64 @@
+T+0 title: plain dark screen, single New game button; Enter did not seem to start (clicked). Look picker only, no name entry. Intro starts directly with Professor Margo Ashdown outside a big building.
+Intro ~60 Enter presses (each line needs 2: finish typewriter, advance). Intro intros 5 rivals/friends via dialogue, none visible on map afterward. After intro: no objective text, no hint on controls. Path leads into blank stone wall (no door visible).
+Menu: Party screen empty with no explanatory text when 0 Kindrels (shots/m02.jpg). Menu dialog title clipped near top edge; two highlights (Party filled + Close ring).
+Menu tour done: Bag(Orb x5, Salve x3, Spark x1), Catalog 874 forms, Map = static list of 8 regions with 'Open' labels (unclear whether clickable; no way to travel from it), Sound sliders OK. Escape = back works.
+STUCK 1 (shots/w4b.jpg): after intro nothing says where travel desk is. South gate: 'opens once the travel desk has booked a journey'. Margo said 'The travel desk books the crossings' but no desk visible; building has no door visible.
+Confusion: the big grey-tan block at start is a walkable plaza but reads as a blank building wall (shots/w1.jpg vs e2.jpg).
+Travel desk found N of plaza (counter+clerk, no sign/marker; academy building behind). My Enter-mashing booked Tidewater Delta without me seeing a choice prompt (my driver skipped it) - desk auto-picked; a real player would likely see a choice; could not verify. Gate walk back S is ~25 tiles with no waypoint.
+Travel desk choice list (shots/w5b.jpg): ONLY 'Tidewater Delta: expedition under way' + 'Not now'. Map menu lists 5 regions as 'Open', Margo said 'Five regions, any order' - but desk offers one. Label 'expedition under way' is confusing (am I already on it?).
+UX: Escape does not close the travel desk choice; ArrowDown does not move selection (horizontal list needs Right).
+CONFUSION: desk booked Tidewater Delta but does not say which gate; I walked to the Canopy gate first (shots/g6.jpg). Two gates side by side marked only by signs.
+CONFUSION: 3 gates found so far (Canopy S, First Wilds SW, ?) - each sign names region but desk never says where Tidewater gate is. Dialogue box covers the player sprite when standing near bottom (g11.jpg).
+Gate naming inconsistent: the west gate (<<) says 'south-west gate ... Starwell Desert' while another sign says 'South-west lawn gate: First Wilds' (g18.jpg).
+Gates so far: S=Canopy, SW-lawn sign=First Wilds, W lower=Starwell, W upper=Terrace. Still hunting for Tidewater gate after ~12 min of walking (g22.jpg).
+Fjord Isles gate = NW. 5 gates found (S, SW, W, W-upper, NW): Tidewater not yet found (g30.jpg). Trees/signs block a 1-tile-wide approach to gates (needed detour).
+T+~25min: Finally in Stiltmoor (Tidewater Delta, g45.jpg). Gate hunt: ~13 gates/signs checked; East gate with road = Tidewater. No hint in game which gate. Charming pier art.
+STARTER CHOICE (n6.jpg): 3 text buttons only 'Brimbub · Fire / Poison', 'Dripseed · Grass', 'Puffwick · Water'. No sprites, no stats, no description, no confirm. My Enter-mashing picked #1 by default (driver artifact), but a new player gets no info to choose. Wren: 'It chose you back.'
+No partner Kindrel visible following player in overworld (n30.jpg). Wren NPC not visibly distinguishable: NPC sprite near player looks like Margo's teal/white-hair sprite but speakers vary.
+Party screen (p2/p3.jpg): only name/Lv5/HP bar; rows not clickable; no moves, stats, type, XP, portrait. Brimbub's moves unknown until battle. HP bar has odd tick marks.
+Market-stall-looking NPC under the pier is a 'Boatwright', not a shop (s1.jpg): 'Take a skiff from the rack. Stand up, paddle slow...' - no rack visible, no prompt.
+Dead-end plank to a house roof (h3.jpg): looks like a door path but nothing happens, no interaction, no feedback. Houses seem to have no usable entrances.
+First trainer encounter on the beach road (f5.jpg): Mudlark Hob initiates battle on sight; no warning '!' noticed.
+BATTLE UI (b3.jpg): beautiful creature art; but unlabeled blue bar under HP, 'Team ●● CP ●●○○○' unexplained, 'Call ●●○○○' unexplained, default keyboard focus is the 'Log' button not Fight, enemy shows no HP numbers. Fight/Switch/Bag/Call menu.
+CONFIRMED (b4.jpg): pressing Enter on battle command menu opens Battle log (default focus), not Fight. Log dialog has duplicated 'Battle log' heading.
+Moves (b5.jpg): Cinder Flick/Battle Cry/Venom Prick/Stare Down/Rest, each costs '10 stamina' (blue bar presumably stamina - unlabeled). No power, accuracy, or effectiveness hints.
+FIRST BATTLE (b6-b9): trainer's Clodskip Mud Fling = 'Strong hit' took Brimbub 20->2 HP in one hit on turn 1 AND dropped my ACC so my Cinder Flick missed. In a first fight, with no switch option and no warning about type matchup. At speed=4 the damage/effect messages scroll past; had to open Log to learn what happened.
+BUG (bg4.jpg): battle log line 'You used Mending Salve on .' - target name missing. Salve healed less than the hit that followed (2->5 HP after salve + Shoulder Bump), losing exchange. Salve amount never stated.
+T+~45min: LOST first battle in 3 turns, enemy never took damage (bh3.jpg). Level 5 starter vs Lv6 trainer on the very first road.
+DEFEAT CONSEQUENCE (d2,d6.jpg): 'You paid 120 marks.' then 'You hurry back to the healer.' -> teleported ALL the way back to the academy lawn (home region) next to Margo; then Mudlark Hob's line 'Better luck next time.' plays while I'm far from him (speaker not on screen). 'Healer' never identified; walk back to Tidewater gate is ~25 tiles.
+Stiltmoor sign just says 'Stiltmoor.' (q4). Town so far: 1 greeter NPC (blocks pier), boatwright, signs. No Healer/shop/Lantern Market located yet.
+Houses on Stiltmoor have planks leading to blank walls; no doors/interiors enterable (q10, h3). Looks like entrances but dead ends.
+Black void rectangle visible at top-left of Glasswater Flats beside the pier (gw3.jpg) - unrendered/out-of-map area visible.
+T+~20min real: First wild fight (wd1.jpg) appeared with no transition/warning. Enemy HP bar turns amber+hatched under 50% (nice, colorblind-safe). Capture (cap2.jpg): Field Orb x5, no throw animation seen, no shake suspense, result card just says 'Captured / After 3 turns'; no 'Flitglow was caught' line, no nickname prompt.
+Victory card (v1): 'Victory After 2 turns' then straight back to map. No XP gained / marks / level-up text shown on victory card.
+GRIND (6 cycles, wd/g*): 4 wild wins, then whiteout #2 vs Lv4 Boughkin with both team members. Party still Lv4/Lv5 after ~5 wins: no visible XP/level progress. Battle chips like '+0% vs Grass', '+1% vs Air' appear on my creature - cryptic. Whiteout again teleports home to academy (long walk back).
+Escape on the map opens the menu (acts as toggle), M also opens it; easy to desync with dialogs.
+HEALER FOUND (wr2): the teal/white-haired NPC standing mid-pier, no sign/marker, free full heal, reuses the Margo-like sprite. 'Stiltmoor healer: All rested.' Healing: free. Players could easily miss her.
+REMATCH w/ Hob (hb4*): Clodskip Mud Fling 'Strong hit' ONE-SHOTS full-HP Brimbub (20->0) on turn 1 before I act. Starter picked blindly (Fire/Poison) is hard-countered by the first trainer: no way to know.
+CALL menu (call1.jpg): Analyse 1 CP / Focus 2 CP / Rally 2 CP / Withdraw 1 CP - NO descriptions; 'CP' never spelled out. Battle Cry on Flitglow = self ATK +1 (no description, no damage).
+Analyse (an3): log says 'Clodskip's Moves were revealed' but no UI anywhere shows the revealed moves. Feedback gap.
+WHITEOUT #3 (Hob rematch with Flitglow): -120 marks again (760). Wiping costs money AND a ~50-tile walk each time. Marks only decrease: no way seen to earn them yet.
+CORRECTION: after whiteout #3 I respawned in Stiltmoor at the healer (not the academy) - respawn = last healer visited. The first two wipes sent me to the academy because I hadn't yet met the Stiltmoor healer. Never explained to player.
+LOCK-IN (gt2.jpg): west gate says 'The way back stays shut until this expedition is complete.' So the first region cannot be left. Message appears only if you walk back; never stated up front. Intro said 'Five regions, any order' - but you can't leave until you finish one.
+LEVEL-UP (c2a/b): 'Brimbub grew to level 6.' appears AFTER the victory card, as two separate dialogue boxes (also Flitglow to 5) - first level-ups arrive after ~6 wild wins at Lv3-5. XP never shown numerically anywhere.
+FEE INCONSISTENT: whiteouts #1-3 charged 120 marks ('You paid 120 marks.'), whiteout #4 (c7) showed no fee line at all. Rule never explained.
+HOB REMATCH #2 (hob3*): Hob has TWO creatures (Clodskip Lv6, Bristlepig Lv5). With Flitglow Lv6 I beat Clodskip (took ~4 dmg/turn) but lost to Bristlepig; then Brimbub (7/22) fainted. Whiteout #5. Hob re-challenges every time I pass in sight, even if I just want to walk by (hit me at 7 HP while heading to healer).
+CORRECTION: whiteout fee is 120 marks every time (1000 -> 640 after 4 wipes); the one I thought free was just a missed line.
+Post-whiteout flow: 'You hurry back to the healer' (at the battle spot) -> teleport -> Hob line 'Better luck next time.' plays from a speaker who is no longer there -> healer auto-heals. 4+ Enter presses in a row. Sequence order is confusing.
+Noted: unmarked NPC trainers (red-haired woman) appear further north on the beach road. Overshoot of my scripted walk revealed rock slab + second grass patch.
+TRAINER #2 (Angler Merle, lagoon, m1/mer*): 3-creature team (Bullfry Lv6, Bobspin Lv5+). Flitglow Lv6 beat Bullfry, lost to Bobspin; whiteout #6. Merle engaged as soon as I pressed Enter next to him - fine - but no 'this is a trainer, you can't run' warning; Run isn't even offered in trainer fights.
+T+~55min wall: BEAT Hob (first trainer) at Brimbub Lv8/Flitglow Lv7 after 7 wipes/rematches total. Brimbub's burn (Cinder Flick) + Flitglow Breeze Cut did it.
+Menu item use (us2.jpg): GOOD - Mending Salve screen has description 'Restores a third of a Kindrel's HP.' and per-creature buttons, fainted state. (In-battle bag lacks descriptions.)
+Save works with toast 'Saved.' (sv1.jpg). Autosave behavior unknown.
+Black void area visible again beside the north-west stone wall (nw2.jpg). Map edge not masked.
+Exit east found via a gap in the stone wall (sd9.jpg) after ~15 min wandering; no signpost/hint on the beach pointing to it.
+Rekindle Spark screen (rk2.jpg): 'Use on Flitglow' is enabled/identically styled though Flitglow isn't fainted; buttons not disabled for invalid targets. Descriptions here are good.
+TRAINER #3 (Rice farmer Yusuf, meadow east of beach wall): 3 creatures Bowreed Lv8, Bilgewig Lv7, Cablefry Lv6 vs my 2 (Lv8/Lv7, both damaged because no heal available). Lost on 3rd mon; whiteout #7. Trainer teams outnumber my party; only 3 Salves/1 Spark and no shop found in ~50 min. Farmer said 'The paddies feed the whole delta. They also toughen my Kindrels.'
+Capture failure feedback: only 'Flitglow broke free.' in the log; no shake animation I could notice, no catch-chance hint. Caught 2nd Flitglow Lv3 on 3rd orb (Field Orb x4 -> x1?).
+Party (pp1.jpg): two 'Flitglow' rows differing only by level, no nicknames; rows not interactive, no reorder.
+BEAT Yusuf (3 creatures) with Brimbub Lv9 alone from 29/29 -> 13/29. Level 9 vs levels 6-8 = comfortable; confirms difficulty is a level wall at Lv5-8. Required grind ~40 fights + 7 wipes.
+MILL STALL (vd2.jpg): 2nd market-stall-looking counter is a 'Millwright' not a shop: 'Take a hooked line from the counter. The headwater cliffs are a short climb with one.' No visible pickup action; unclear whether I received the item. Stalls look like shops but never are (2/2).
+BAG now (bag2.jpg): Field Orb x1, Mending Salve x1. No hooked line / key item shown anywhere. Consumables are nearly gone and no shop yet after ~75 min.
+TRAINER #4 (Millwright's apprentice Bertil, at mill junction): triggered by walking past; Beamwhelk Lv10 (Light/Rock) took 12 HP/turn from Flitglow Lv9; lost, whiteout #8. Also pressing Enter repeatedly in a trainer-intro auto-selected moves (Enter is both advance and select) - I lost Brimbub turns accidentally.
+CATALOG (cat1-4.jpg): good - filters Region/Type/Stage/Show, detail has base stats, evolution line with 'EP' thresholds (EP never defined), habitats by region/route, 'Where it was caught'. Weak: list opens at 001 with 5 empty rows; 874 forms - scroll heavy; 'Not seen yet' placeholders in evo line. Dex says Caught 2 (species count).
+CORRECTION/MAJOR: Map menu (mp2.jpg) - clicking a region card ('Open') shows a node-graph of the region: University hub, Stiltmoor (You are here), Glasswater Flats, Ricegrass Floodplain, 'Unexplored hall' linked to Stiltmoor, 'Visited 4 of 24 areas'. I first mislabeled it a static list because 'Open' does not look clickable. This is the best navigation aid in the game and the one I found last (after ~85 min).
