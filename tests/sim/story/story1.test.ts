@@ -16,7 +16,7 @@ import { type FormId, REGION_IDS, type RegionId } from '../../../src/contracts/i
 import type { EventCmd } from '../../../src/contracts/story';
 import type { WorldState } from '../../../src/contracts/world';
 import { type EventRuntime, ScriptEngine } from '../../../src/engine/script';
-import { sayBoxes, STORY_COUNT_VAR } from '../../../src/engine/story';
+import { STORY_COUNT_VAR, sayBoxes } from '../../../src/engine/story';
 import { startExpedition } from '../../../src/engine/world/travel/regions';
 import { initialWorldState } from '../../../src/engine/world/travel/worldState';
 import { DESK_FIRST_TRIP_LINES } from '../../../src/game/campaign/desk';
@@ -44,14 +44,27 @@ const DATA: GoalData = {
   ],
   venue: () => 'venue',
   objectives: (id) => [
-    { id: 'o1', scope: id, when: 'true', done: 'story-o1', text: `objective.${id}.arrive`, at: 'town' as never },
+    {
+      id: 'o1',
+      scope: id,
+      when: 'true',
+      done: 'story-o1',
+      text: `objective.${id}.arrive`,
+      at: 'town' as never,
+    },
   ],
 };
 
 const world0 = (): WorldState => initialWorldState({ areaId: 'campus', x: 17, y: 16, facing: 'up' } as never);
 
 function state(o: Partial<GoalState> = {}): GoalState {
-  return { flags: { 'hub-chapter-0-done': true } as never, world: world0(), hasPartner: false, here: 'hub', ...o };
+  return {
+    flags: { 'hub-chapter-0-done': true } as never,
+    world: world0(),
+    hasPartner: false,
+    here: 'hub',
+    ...o,
+  };
 }
 
 describe('the goal line', () => {
@@ -73,7 +86,9 @@ describe('the goal line', () => {
     expect(hall.detail).toBe('Story: arrive in Town.');
 
     const flags = { 'hub-chapter-0-done': true, 'story-o1': true, 'hall-a-won': true } as never;
-    expect(currentGoal(state({ ...inRegion, flags }), DATA).detail).toBe('Crests: 1 of 2. Halls are taken in order.');
+    expect(currentGoal(state({ ...inRegion, flags }), DATA).detail).toBe(
+      'Crests: 1 of 2. Halls are taken in order.',
+    );
     const allHalls = { ...(flags as object), 'hall-b-won': true } as never;
     expect(currentGoal(state({ ...inRegion, flags: allHalls }), DATA).text).toBe(
       'Enter the Region canopy championship at The Venue.',
@@ -128,7 +143,9 @@ function runtime(log: Log): EventRuntime {
 }
 
 function newGame(): SliceGame {
-  const g = SliceGame.create(createSliceSaveSystem(createMemoryStorage()), 11, { now: () => 1_700_000_000_000 });
+  const g = SliceGame.create(createSliceSaveSystem(createMemoryStorage()), 11, {
+    now: () => 1_700_000_000_000,
+  });
   g.flags.set({ ...g.flags.get(), 'hub-chapter-0-done': true } as never);
   return g;
 }
@@ -209,7 +226,8 @@ function boxes(script: readonly EventCmd[]): string[][] {
     for (const c of l) {
       if ((c.cmd === 'say' || c.cmd === 'choose') && Array.isArray(c.lines) && c.lines.length)
         out.push(c.lines as string[]);
-      for (const k of ['then', 'else', 'win', 'lose'] as const) if (Array.isArray(c[k])) visit(c[k] as EventCmd[]);
+      for (const k of ['then', 'else', 'win', 'lose'] as const)
+        if (Array.isArray(c[k])) visit(c[k] as EventCmd[]);
       if (Array.isArray(c.branches)) for (const b of c.branches as EventCmd[][]) visit(b);
     }
   };
@@ -227,7 +245,7 @@ describe('hub dialogue and data (the dialogue standard)', () => {
     for (const id of REGION_IDS) {
       const gate = CAMPUS.gates?.find((x) => x.leadsTo === id);
       expect(gate, id).toBeDefined();
-      expect(gate?.closedText.toLowerCase(), id).toContain(HUB_GATE_NAMES[id]);
+      expect(gate?.closedText?.toLowerCase(), id).toContain(HUB_GATE_NAMES[id]);
     }
   });
 
