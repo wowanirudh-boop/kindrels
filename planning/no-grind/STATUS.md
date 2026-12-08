@@ -116,3 +116,7 @@ Its report has not landed (branch `claude/skill-audit` at e692b21 holds interim 
 - The arrival model is an XP-flow model; it does not play battles, catches or losses.
 - Wild-battle time (40 s) is an assumption.
 - With the floor, grinding is uncapped (by design of answer 3): a determined grinder can still reach an Overpowered grade, which then pays no bonus.
+
+## Checks
+
+`npm run check` on the final tree: typecheck, lint, layers, purity, namescan, 299 test files (4,440 tests) all pass. e2e `tests/e2e/campaign/nogrind.spec.ts` (hall record line, grade, player card): passes on desktop, phone-portrait and phone-landscape.
