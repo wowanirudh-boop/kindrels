@@ -5,6 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { CONTENT } from '../../../../content/index';
+import { STARWELL_HALL_DEFS } from '../../../../content/regions/starwell/trainers';
 import { AREA as CANYONMOUTH } from '../../../../content/regions/starwell/world/canyonmouth-hall.area';
 import { AREA as EMBER } from '../../../../content/regions/starwell/world/ember-hall.area';
 import { AREA as FOGWHARF } from '../../../../content/regions/starwell/world/fogwharf-hall.area';
@@ -17,9 +18,8 @@ import {
 import { AREA as NIGHTWATCH } from '../../../../content/regions/starwell/world/nightwatch-hall.area';
 import * as SCRIPTS from '../../../../content/regions/starwell/world/scripts';
 import { AREA as DOME } from '../../../../content/regions/starwell/world/starwell-hall.area';
-import { STARWELL_HALL_DEFS } from '../../../../content/regions/starwell/trainers';
-import type { EventCmd } from '../../../../src/contracts/story';
 import type { ItemId } from '../../../../src/contracts/ids';
+import type { EventCmd } from '../../../../src/contracts/story';
 
 const AREAS = [CANYONMOUTH, GRASSREACH, NIGHTWATCH, FOGWHARF, EMBER, DOME];
 /** The dialogue box: at most two lines (the region entry checks use the same limits). */
@@ -57,7 +57,7 @@ describe('Starwell hall trials', () => {
     for (const h of STARWELL_HALL_DEFS) {
       const area = AREAS.find((a) => a.id === h.areaId);
       expect(area, h.areaId).toBeDefined();
-      const keeper = area?.objects.find((o) => o.kind === 'npc' && o.id === TRIAL_KEEPER);
+      const keeper = area?.objects?.find((o) => o.kind === 'npc' && o.id === TRIAL_KEEPER);
       expect(keeper, `${h.areaId} keeper`).toBeDefined();
       const trigger = triggers?.find((t) => t.areaId === h.areaId && t.target === TRIAL_KEEPER);
       expect(trigger, `${h.areaId} trigger`).toBeDefined();
@@ -76,7 +76,10 @@ describe('Starwell hall trials', () => {
       const choose = all.find((c) => c.cmd === 'choose') as { branches: EventCmd[][] } | undefined;
       expect(choose, t.hall).toBeDefined();
       const gives = choose?.branches.map((b) => cmds(b).filter((c) => c.cmd === 'give').length) ?? [];
-      expect(gives.filter((n) => n > 0), t.hall).toHaveLength(1);
+      expect(
+        gives.filter((n) => n > 0),
+        t.hall,
+      ).toHaveLength(1);
       expect(gives[t.right], t.hall).toBe(1);
       const sets = choose?.branches[t.right]?.some(
         (c) => c.cmd === 'setFlag' && (c as { flag?: string }).flag === trialFlag(t.hall),
