@@ -27,6 +27,10 @@ export const AREA = defineArea({
     '|||||||||D||||||||',
   ],
   warps: [{ id: 'entrance', x: 9, y: 13, exit: 'up', to: { areaId: 'canal-ward', warpId: 'hall-door' } }],
-  objects: [{ kind: 'sign', id: 'hall-sign', x: 7, y: 11, text: 'Canal Hall.' }],
+  objects: [
+    { kind: 'sign', id: 'hall-sign', x: 7, y: 11, text: 'Canal Hall.' },
+    // The hall trial's steward (LEADERS-iron-capital, `hall-trials.ts`).
+    { kind: 'npc', id: 'trial-steward', x: 12, y: 12, facing: 'left' },
+  ],
   spawn: { x: 9, y: 12, facing: 'up' },
 });

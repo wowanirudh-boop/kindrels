@@ -128,14 +128,15 @@ export const IRON_CAPITAL_CHAMPION: TrainerDef = trainer({
   // status move with its strike) and a strong pair for a custom combo; Focus and Coordinate are
   // her class's enhanced Calls.
   team: [
-    plan('sunpray', ['iron-stance', 'inner-force', 'mountain-breaker', 'radiant-rush'], 'weighted-band'),
-    plan('silkchime', ['calm-focus', 'thought-lance', 'mind-tempest', 'umbral-wave'], 'focus-prism'),
-    plan('sablepinch', ['goad', 'gloom-pulse', 'eclipse-rend', 'forge-hammer'], 'bark-vest'),
-    plan('sheenink', ['dim-thoughts', 'mind-prod', 'deluge-beam', 'pulsar-burst'], 'calm-pendant'),
-    plan('sloethorn', ['drowsy-pollen', 'bramble-swipe', 'elder-gaze', 'skyrend-dive'], 'sight-lens'),
-    plan('sparkflue', ['searing-brand', 'flare-lash', 'kiln-crash', 'cheap-shot'], 'thrift-knot'),
+    plan('sunpray', ['iron-stance', 'inner-force', 'mountain-breaker', 'radiant-rush']),
+    plan('silkchime', ['calm-focus', 'thought-lance', 'mind-spike', 'dim-thoughts']),
+    plan('sablepinch', ['goad', 'gloom-pulse', 'stare-down', 'forge-hammer']),
+    plan('sheenink', ['dim-thoughts', 'mind-prod', 'deluge-beam', 'pulsar-burst']),
+    plan('sloethorn', ['drowsy-pollen', 'bramble-swipe', 'elder-gaze', 'skyrend-dive']),
+    plan('sparkflue', ['searing-brand', 'flare-lash', 'blaze-rush', 'cheap-shot']),
   ],
-  // Integrator ruling P6 (provisional, T25c): the normal 30‰ spread, no top-of-band stacking.
+  // Integrator ruling P6 (provisional, T25c) set the normal 30‰ spread; LEADERS-iron-capital
+  // steepens it to 60‰ so the combo holders before the ace sit lower (measured, STATUS.md).
   ladder: 60,
   archetype: 'combo-driven',
   intro: 'The records say you have never lost here. Records are only paper. Show me.',

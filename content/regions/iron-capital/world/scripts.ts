@@ -1337,3 +1337,6 @@ export const IRON_CAPITAL_NPC_LIFE: readonly TownTrigger[] = [
     after: [['Give the moss to a Kindrel to hold.', 'It can’t be burned while it holds it.']],
   }),
 ];
+
+// LEADERS-iron-capital: the hall trials' stewards (picked up as an exported trigger array).
+export { IRON_CAPITAL_TRIAL_STEWARDS } from './hall-trials';
