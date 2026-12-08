@@ -65,7 +65,7 @@ export type FacilityStyle =
   | { readonly kind: 'standard' }
   | { readonly kind: 'boss'; readonly actionsPerTurn: number; readonly foeLevelBonus: number }
   | { readonly kind: 'survive'; readonly turns: number; readonly foeLevelBonus: number }
-  | { readonly kind: 'guard'; readonly foeLevelBonus: number }
+  | { readonly kind: 'guard'; readonly foeLevelBonus: number; readonly cover?: boolean }
   | { readonly kind: 'endurance' }
   | { readonly kind: 'restricted'; readonly bySet: readonly BattleRestriction[] }
   | { readonly kind: 'coop'; readonly partners: readonly FacilityPartner[] };

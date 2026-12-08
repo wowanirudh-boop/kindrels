@@ -11,7 +11,9 @@
  * - side 1 is the wild Kindrel, or the trainers named by the request (two trainers in doubles
  *   share side 1, one per slot);
  * - a two-trainer side interleaves the rosters (first lead, second lead, then the rest of each)
- *   so each trainer's lead takes its own slot, and keeps the first trainer's class and Calls.
+ *   so each trainer's lead takes its own slot, and keeps the first trainer's class and Calls;
+ *   on the player's cooperative side `owners` records whose each Kindrel is, so each trainer
+ *   replaces only with its own.
  *
  * Classes (track T13b): a side's `classId` is looked up in `deps.classes` and becomes its
  * `trainerClass` (the passive's effect modifiers and the Call changes); the player's secondary
@@ -105,12 +107,24 @@ function controllerOf(side: SideSetup, fallback: ControllerId): ControllerId {
   return side.controllers[0] ?? fallback;
 }
 
-function mergeSides(a: SideSetup, b: SideSetup, fallbackB: ControllerId): SideSetup {
+/** Who owns each entry of `interleave(a, b)`: 0 for the first trainer, 1 for the second. */
+function interleavedOwners(a: number, b: number): number[] {
+  const out: number[] = [];
+  if (a > 0) out.push(0);
+  if (b > 0) out.push(1);
+  return [...out, ...Array<number>(Math.max(0, a - 1)).fill(0), ...Array<number>(Math.max(0, b - 1)).fill(1)];
+}
+
+function mergeSides(a: SideSetup, b: SideSetup, fallbackB: ControllerId, owned = false): SideSetup {
   const out: SideSetup = {
     roster: interleave(a.roster, b.roster),
     controllers: [controllerOf(a, 'ally'), controllerOf(b, fallbackB)],
     callIds: [...a.callIds],
   };
+  // A cooperative side (the player and a partner, each with its own agent): each trainer
+  // switches in and replaces only its own Kindrels (track ENDGAME). Two opposing trainers share
+  // one AI agent, so their side stays unowned.
+  if (owned) out.owners = interleavedOwners(a.roster.length, b.roster.length);
   if (a.trainerId !== undefined) out.trainerId = a.trainerId;
   if (a.classId !== undefined) out.classId = a.classId;
   if (a.items !== undefined) out.items = { ...a.items };
@@ -152,7 +166,7 @@ export function buildBattleSetup(request: BattleRequest, deps: LaunchDeps): Batt
   if (request.allyTrainerId !== undefined) {
     if (request.format !== 'doubles') fail('a cooperative battle needs the doubles format');
     const ally = withClass(deps.trainerSide(request.allyTrainerId, request), deps.classes, fail);
-    side0 = mergeSides(side0, ally, `ally:${request.allyTrainerId}`);
+    side0 = mergeSides(side0, ally, `ally:${request.allyTrainerId}`, true);
   }
 
   let side1: SideSetup;

@@ -73,7 +73,13 @@ export interface BattleEnvironment {
 /** How a battle is won (§17 formats: standard, guard an ally, survive, boss). */
 export type BattleObjective =
   | { kind: 'defeatAll' }
-  | { kind: 'guardAlly'; side: SideId; slot: SlotIndex }
+  /**
+   * Keep the Kindrel in `slot` standing. With `cover` (track ENDGAME), the ward cannot be
+   * focused: once an opponent's single-target hit lands on it, further opponents'
+   * single-target hits aimed at it that turn and the next strike its partner instead (spread
+   * hits still reach it).
+   */
+  | { kind: 'guardAlly'; side: SideId; slot: SlotIndex; cover?: boolean }
   /** `side` lasts `turns` turns with a Kindrel standing (default side 0). */
   | { kind: 'survive'; turns: number; side?: SideId };
 
@@ -211,6 +217,12 @@ export interface SideSetup {
   secondaryClass?: BattleClass;
   /** Actions per turn for this side's single active Kindrel; overrides `BattleRules.actionsPerTurn`. */
   actionsPerTurn?: number;
+  /**
+   * A cooperative side (two trainers): per roster index, the index in `controllers` of the
+   * trainer who owns that Kindrel. Each trainer switches in and replaces only its own Kindrels
+   * (§17 v0.35; track ENDGAME). Absent: one trainer owns the whole roster.
+   */
+  owners?: number[];
 }
 
 export interface BattleSetup {
@@ -288,6 +300,8 @@ export interface OwnKindrelView extends PublicKindrelView {
   kindrel: BattleKindrel;
   /** The roster index a switch or replacement names. */
   rosterIndex: number;
+  /** A cooperative side: the index in the side's controllers of the trainer who owns it. */
+  owner?: number;
   /** Each equipped move's current stamina cost, escalation included. */
   moveCosts: { moveId: MoveId; cost: number }[];
   /** Each equipped combo's current stamina cost: both moves summed (talents and class included). */

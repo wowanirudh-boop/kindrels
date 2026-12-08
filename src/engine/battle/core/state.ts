@@ -84,6 +84,19 @@ export interface SideState {
   /** Voluntary switches made (plain or Withdraw); the cap counts these (v0.64). */
   switches: number;
   cp: number;
+  /** A cooperative side: the owning controller per roster index (`SideSetup.owners`). */
+  owners?: number[];
+}
+
+/** The controller index that commands a slot (a cooperative side: one trainer per slot). */
+export function slotOwner(side: SideState, slot: number): number | null {
+  return side.owners ? slot : null;
+}
+
+/** True when the slot's trainer may send in this roster member (always, off a cooperative side). */
+export function ownsForSlot(side: SideState, slot: number, rosterIndex: number): boolean {
+  const o = slotOwner(side, slot);
+  return o === null || side.owners?.[rosterIndex] === o;
 }
 
 export interface BattleState {

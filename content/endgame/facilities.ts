@@ -8,8 +8,8 @@
  * | Twin Span        | doubles knockout        | 4 entrants, level 420, full heal                   |
  * | Colossus Court   | boss                    | one titan acting twice a turn, 20 levels above     |
  * | Hourglass Keep   | survive                 | last 6 turns against a team 30 levels above        |
- * | Warden Ring      | guard an ally           | doubles; the second entrant must never fall; foes  |
- *                                                 | 30 levels below                                    |
+ * | Warden Ring      | guard an ally           | doubles; the ward must never fall; foes cannot     |
+ *                                                 | focus it two turns running (cover)                 |
  * | Long Road        | endurance               | HP, status, stamina carry through a set; items only|
  * | Lantern Archive  | restricted              | entrants share a type; a move rule per set         |
  * | Kindred Bridge   | cooperative             | doubles beside a rival, against two trainers       |
@@ -146,9 +146,9 @@ export const WARDEN_RING: FacilityDef = Object.freeze({
     { streak: 10, itemId: itemId('manual-whistling-wind'), count: 1 },
     { streak: 20, itemId: itemId('manual-rain-chant'), count: 1 },
   ]),
-  style: Object.freeze({ kind: 'guard', foeLevelBonus: -30 }),
+  style: Object.freeze({ kind: 'guard', foeLevelBonus: 0, cover: true }),
   blurb:
-    'Guard an ally: doubles against a team 30 levels below you. Your second Kindrel is the ward; if it falls, you lose.',
+    'Guard an ally: doubles; your second Kindrel is the ward. Foes cannot focus it two turns running; if it falls, you lose.',
 }) as FacilityDef;
 
 /** The Long Road: endurance. HP, status and stamina carry through a set; item healing only. */
