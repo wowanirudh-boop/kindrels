@@ -259,7 +259,8 @@ FIX3a's "every challenge opens with the battle line" check now reads the trainer
 ## v2 checks
 
 - `npm run check` is green: 267 files, 4123 passed, 1 expected fail, 14 skipped.
-- Full E2E: see the results below.
+- Full E2E on desktop, phone-portrait and phone-landscape (`--trace off`): **431 passed, 0 failed**, 223 skipped (the skips are by project), in 21.5 min. The 60 fps gate measured 59.8 fps inside the full parallel run.
+- `origin/main` is still edda4559 (fetched just before the push). Nothing new to merge.
 
 ## Integrator ruling needed (v2)
 
