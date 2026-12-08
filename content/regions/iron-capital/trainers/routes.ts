@@ -336,7 +336,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       intro: 'Grind slow, grind fine. Let us see how fine you are.',
       defeat: 'Fine flour. Very fine.',
       after: 'Flour on the floor, battles on the mat. That is Grainhold.',
-      at: [31, 10, 'left'],
+      at: [40, 28, 'left'],
     },
   ],
   'old-quarter': [
