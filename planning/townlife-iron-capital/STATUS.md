@@ -122,7 +122,7 @@ script-only Dominion trainers (`IRON_CAPITAL_QUEST_TRAINERS`, `trainers/story.ts
   tests/e2e/campaign/regions.spec.ts tests/e2e/campaign/veteran.spec.ts
   tests/e2e/story/story-trainer-ids.spec.ts --trace off` on desktop, phone-portrait and
   phone-landscape: 28 passed, 41 skipped (the specs skip phone projects by design); exit 0.
-  The area tour visits all 66 Iron Capital areas (16 new rooms).
+  The area tour visits all 57 Iron Capital areas (14 new rooms).
 - New `tests/sim/regions/iron-capital/townlife.test.ts` (9 tests): a quest per town started in
   town, mixed kinds, economy-safe rewards, a beat on every road, and the battle (won and lost),
   catch (fled then caught), petition and talk quests played through the script engine.
