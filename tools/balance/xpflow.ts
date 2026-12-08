@@ -86,11 +86,17 @@ interface Foe {
 const yieldOf = (formId: string) => CONTENT.forms.get(formId as never)?.xpYield ?? 1;
 
 /** XP from one won battle to the whole team (participants and bench), under `rule`. */
-function award(team: Member[], foes: readonly Foe[], trainer: boolean, rule: XpRule): Member[] {
+function award(
+  team: Member[],
+  foes: readonly Foe[],
+  trainer: boolean,
+  rule: XpRule,
+  bench: number = BENCH_XP_SHARE,
+): Member[] {
   const order = [...team].sort((a, b) => b.level - a.level || (a.id < b.id ? -1 : 1));
   const active = new Set(order.slice(0, foes.length >= 2 ? 2 : 1).map((m) => m.id));
   return team.map((m) => {
-    const share = active.has(m.id) ? ACTIVE_XP_SHARE : BENCH_XP_SHARE;
+    const share = active.has(m.id) ? ACTIVE_XP_SHARE : bench;
     let xp = 0;
     for (const f of foes) xp += rewardUnder(rule, m.level, f.level, f.yield, trainer, share);
     const p = addXp(m, xp);
@@ -151,6 +157,8 @@ export interface HallArrival {
   bandHi: number;
   /** The grade a win at this level earns. */
   grade: HallGrade;
+  /** The hall team's mean level at the door. */
+  mean: number;
 }
 
 /** One natural run through region k under `rule`: the hall team's level at every hall door. */
@@ -159,6 +167,7 @@ export function naturalRegion(
   rule: XpRule,
   seed: number,
   difficulty: Difficulty = 'normal',
+  bench: number = BENCH_XP_SHARE,
 ): HallArrival[] {
   const regionId = REGION_BY_K[k] as RegionId;
   const pack = regionPacks().get(regionId);
@@ -191,11 +200,11 @@ export function naturalRegion(
       if (team.length < FLOW_TEAM_MAX)
         team.push({ id: `c${team.length}`, level: levelAt(band, lowOf(h)), xpInLevel: 0 });
     }
-    for (let i = 0; i < NATURAL_WILD; i++) team = award(team, [wildFoe(h, k, rng)], false, rule);
+    for (let i = 0; i < NATURAL_WILD; i++) team = award(team, [wildFoe(h, k, rng)], false, rule, bench);
   };
   const fight = (def: TrainerDef) => {
     wilds(def.relLevel[0]);
-    team = award(team, trainerFoes(def, k, seed, difficulty), true, rule);
+    team = award(team, trainerFoes(def, k, seed, difficulty), true, rule, bench);
   };
 
   const out: HallArrival[] = [];
@@ -221,15 +230,16 @@ export function naturalRegion(
       bandLo: levelAt(band, master.relLevel[0]),
       bandHi: levelAt(band, master.relLevel[1]),
       grade: hallGrade(t, ace),
+      mean: team.reduce((x, m) => x + m.level, 0) / team.length,
     });
-    team = award(team, trainerFoes(master, k, seed, difficulty), true, rule);
+    team = award(team, trainerFoes(master, k, seed, difficulty), true, rule, bench);
   }
   return out;
 }
 
 /** Natural arrivals for every region at its k, under `rule`. */
-export function naturalCampaign(rule: XpRule, seed: number): HallArrival[] {
-  return REGION_BY_K.flatMap((_, k) => naturalRegion(k, rule, seed));
+export function naturalCampaign(rule: XpRule, seed: number, bench: number = BENCH_XP_SHARE): HallArrival[] {
+  return REGION_BY_K.flatMap((_, k) => naturalRegion(k, rule, seed, 'normal', bench));
 }
 
 export interface GrindRun {

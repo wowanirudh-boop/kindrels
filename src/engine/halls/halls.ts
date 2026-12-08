@@ -222,13 +222,13 @@ export function manualsDueForCrests(
 /**
  * How a hall was won, by the hall team's highest level against the master's ace (design document
  * §21 v0.70): 3 within two grade steps above the ace (or below it), 2 within four steps, 1 beyond.
- * A grade step is the XP level step of the ace, max(3, round(ace / 20)), about 5% of the ace, so
+ * A grade step is the XP level step of the ace, max(2, round(ace / 20)), about 5% of the ace, so
  * the margin grows with the band. Over-levelled entry is allowed; it only earns a lesser grade.
  */
 export type HallGrade = 1 | 2 | 3;
 
 /**
- * The grade step at a master's ace: the XP stall's level step (`levelStep`, max(3, round(ace / 20))),
+ * The grade step at a master's ace: the XP stall's level step (`levelStep`, max(2, round(ace / 20))),
  * so the grade measures over-levelling on the same scale as the XP it stalls.
  */
 export function hallGradeStep(masterAce: number): number {

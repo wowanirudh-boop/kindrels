@@ -1,11 +1,20 @@
-// Track NO-GRIND (owner decision v0.70): a won hall is graded by the hall team's top level against
-// the master's ace. The grade shows after the crest is given, and the pause menu's player card
+// Track NO-GRIND (owner decision v0.70): the hall says its recommended level before the master's
+// challenge; a won hall is graded by the hall team's top level against the master's ace. The grade shows after the crest is given, and the pause menu's player card
 // keeps it as the crest record, on every project.
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Page, type TestInfo, test } from '@playwright/test';
 import { TIDEWATER_HALLS } from '../../../content/regions/tidewater/trainers/halls';
 import { CHOICE_PAUSE_MS, fightToEnd, frames } from '../helpers';
 
 const SLOW = { timeout: 30_000 };
+
+/** Attaches a screenshot; with `NOGRIND_SHOTS=1` also keeps it in planning/no-grind/shots for review. */
+async function shot(page: Page, info: TestInfo, name: string): Promise<void> {
+  const file = `${name}-${info.project.name}.png`;
+  const body = await page.screenshot(
+    process.env.NOGRIND_SHOTS === '1' ? { path: `planning/no-grind/shots/${file}` } : {},
+  );
+  await info.attach(file, { body, contentType: 'image/png' });
+}
 const GRADES = /Masterful|Solid|Overpowered/;
 
 function watch(page: Page): string[] {
@@ -96,15 +105,18 @@ test('a won hall shows its crest grade, and the player card keeps the crest reco
   await page.keyboard.up('ArrowUp');
   await page.waitForTimeout(250);
   await page.keyboard.press('Enter');
+  // Before the challenge: the hall's recommended level (owner, v0.70 answer 5).
+  const rec = await readUntil(page, 'Hall record:');
+  expect(rec).toMatch(
+    /the master leads with a level \d+ Kindrel\. Win with your strongest at level \d+ or under for a Masterful crest\./,
+  );
+  await shot(page, info, 'nogrind-record');
   // The hall result: the grade, with the two levels it compares.
   const line = await readUntil(page, 'Crest grade:');
   const grade = line.match(GRADES)?.[0];
   expect(grade, line).toBeTruthy();
   expect(line).toMatch(/Your strongest Kindrel was level \d+; the master's ace was level \d+\./);
-  await info.attach(`nogrind-result-${info.project.name}.png`, {
-    body: await page.screenshot(),
-    contentType: 'image/png',
-  });
+  await shot(page, info, 'nogrind-result');
   await readAway(page);
 
   // The crest record on the player card.
@@ -112,9 +124,6 @@ test('a won hall shows its crest grade, and the player card keeps the crest reco
   const record = page.locator('[data-slice="crest-grades"]');
   await expect(record).toHaveText(`1 ${grade}`, SLOW);
   await expect(page.locator('[data-slice="player-card"]')).toContainText('Crest grades');
-  await info.attach(`nogrind-card-${info.project.name}.png`, {
-    body: await page.screenshot(),
-    contentType: 'image/png',
-  });
+  await shot(page, info, 'nogrind-card');
   expect(errors).toEqual([]);
 });

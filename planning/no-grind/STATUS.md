@@ -1,0 +1,118 @@
+# Track NO-GRIND: status
+
+Branch `claude/no-grind`, from main 9e8795e. Owner decision 2026-12-09 ("1+2"), plus the owner's answers to the genre research (relayed by the integrator the same day). Recorded as **v0.70** in `design/GDD.md` (§9, §21, §28).
+
+## Ruling needed (could not reach the integrator: cross-session messages from this session are refused)
+
+**The 25% XP floor (answer 3) conflicts with the brief's "grinding 2 hours on early routes gives far fewer levels than before".** v0.12's own curve already paid less than 25% against foes below about 56% of the recipient's level, so with the floor, grinding *far* weaker foes is faster than before:
+
+| 2 h on the first region's early routes (180 wild battles), from level 8 / 10 / 12 | reaches |
+|---|---|
+| v0.12 | 13–17 |
+| stall, no floor (this track's first version, commit 28078fd) | 11–13 |
+| stall + 25% floor (built now) | 20–24 |
+
+That brief test is therefore **not** in the suite; it is replaced by "over-levelled grinding is never cheaper than at-level and never costs more than 4× the at-level wins", and the two-hour numbers are printed. Options:
+- **A (built):** floor 25%. Grinding at any gap costs at most 4× the at-level wins (12 instead of 3 per level, ~8 min a level at 40 s a battle).
+- **B:** M = min(v0.12, max(25%, stall)): over-levelling is never cheaper than in v0.12. Below 25% for foes under ~56% of your level, so it needs the owner. One line in `relativeXpMicro`.
+- **C:** the floor only within some gap (e.g. four steps), v0.12 beyond. Also below 25% there.
+
+## What was built
+
+**(a) XP** (`src/engine/progression/xp/xp.ts`): M = max(F, min(2.5, r^2.4) × G).
+- level step s = max(2, round(own level / 20)), about 5%;
+- stall G = 1 while the foe is at most one step below, then ×1/4 per further step: G = 4^−(d − s)/s;
+- floor F = 25% of the equal-level reward (`OVERLEVEL_XP_FLOOR`; the owner's minimum);
+- foes at or above the recipient's level unaffected; cap 2.5×; bench share 0.3 unchanged and still computed per member.
+
+Wins per level grinding a region's wilds (band position 400; yield 1; at-level = 3):
+
+| k (wilds) | +5: v0.12 → now | +10 | +20 |
+|---|---|---|---|
+| 0 (17) | 5.6 → 12.0 | 9.3 → 11.7 | 18.8 → 11.8 |
+| 1 (48) | 3.8 → 9.7 | 4.7 → 12.0 | 6.9 → 12.0 |
+| 3 (124) | 3.3 → 3.3 | 3.6 → 6.5 | 4.3 → 12.0 |
+| 5–7 (223–342) | 3.1–3.2, unchanged | 3.2–3.3, unchanged | 3.4–3.7 → 4.0–9.3 |
+
+At high levels +5 and +10 are inside the 5% grace: the rule bites on large relative gaps only.
+
+**(b) Hall grade** (`hallGrade` in `src/engine/halls`; `src/game/campaign/hallGrade.ts`, `play.ts`, `slice/menu.ts`). By the hall team's top level at the battle's start against the master's ace as this save fields it (difficulty included), in level steps of the ace:
+
+| Grade | Team top level | Reward |
+|---|---|---|
+| Masterful (3) | ≤ ace + 2 steps (≈ +10%; +4 levels at first halls) | +10% of the master's prize |
+| Solid (2) | ≤ ace + 4 steps | none |
+| Overpowered (1) | beyond | none |
+
+Over-levelled entry is allowed. Stored as flag `hall-<id>-grade`. Shown: before the challenge, the recommended level ("Hall record: the master leads with a level 7 Kindrel. Win with your strongest at level 11 or under for a Masterful crest."); after the crest, the grade with both levels (+ bonus toast); on the pause menu's player card, "Crest grades: 1 Masterful · …" (older crests "ungraded"). e2e `tests/e2e/campaign/nogrind.spec.ts` passes on desktop, phone-portrait and phone-landscape; screenshots reviewed (`NOGRIND_SHOTS=1` writes them to planning/no-grind/shots, not committed).
+
+**Not built:** the recommended level on the **Map** (answer 5): the map model (`src/game/ui/screens/map/model.ts`) has no access to built trainer teams; it needs a hall-level field passed in from the game. Left for the integrator to place.
+
+## Simulations
+
+### Arrival-level check (answer 4): natural route XP, before → after
+
+`tools/balance/xpflow.ts`, `tests/sim/no-grind/no-grind.test.ts`. XP-flow model (no battles played): each region at its k; hall team = regional starter (level 5) + one catch per walking habitat (≤ 8); every placed trainer in story order with two wild battles before each; every battle won; no grinding; the top member fights every battle (a second joins against teams of two+), the rest take the bench share. A focused single-ace player; a rotating player arrives lower.
+
+| | v0.12 | v0.70 |
+|---|---|---|
+| Mean over the master's ace | 20.1% | 9.1% |
+| Worst | +53% (Saltstair 92 vs 60) | +29% (Stiltmoor 9 vs 7: 2 levels); +20% (Saltstair 72 vs 60) |
+| Below the ace | never | never |
+| Masterful / Solid / Overpowered | 17 / 14 / 16 | 38 / 9 / 0 |
+
+Per hall, team top level before → after (master's ace):
+
+| k | Region | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|---|
+| 0 | tidewater | 9→9 (7) | 17→16 (14) | 25→21 (18) | 31→27 (22) | 38→32 (26) | 43→35 (29) | |
+| 1 | terrace | 45→42 (38) | 57→48 (43) | 66→54 (48) | 70→57 (51) | 79→62 (55) | 91→72 (60) | |
+| 2 | starwell | 83→80 (75) | 99→88 (82) | 109→94 (87) | 119→99 (91) | 132→107 (95) | 141→112 (101) | |
+| 3 | fjord | 111→111 (111) | 122→122 (118) | 140→133 (125) | 152→139 (131) | 181→154 (142) | 190→159 (147) | |
+| 4 | canopy | 158→158 (153) | 174→169 (159) | 181→174 (165) | 194→180 (170) | 213→189 (178) | 232→201 (190) | |
+| 5 | sky-shelf | 207→207 (206) | 223→223 (216) | 243→240 (228) | 272→258 (240) | 291→269 (249) | | |
+| 6 | iron-capital | 281→280 (269) | 297→292 (275) | 308→298 (282) | 319→304 (286) | 330→309 (292) | 345→316 (297) | 352→320 (304) |
+| 7 | first-wilds | 333→333 (326) | 353→352 (335) | 378→369 (345) | 399→381 (352) | 418→391 (363) | | |
+
+(The sim test prints the same table at its own seed; values differ by ±1 in places.) The research's target window (−2 to +1 of the ace) is stricter than this: reaching it would need a smaller grace or XP-budget changes in Tidewater, Terrace and Starwell content — proposed to BALANCE.
+
+### curve1's naive first-time player (first halls, k = 0; 60 runs per region, seed 2026)
+
+| Region | Within 2 tries: main → branch | Level at hall | Route losses |
+|---|---|---|---|
+| tidewater | 98.3% → 98.3% | 7.75 → 7.75 | 2.78 → 2.78 |
+| terrace | 100% → 100% | 9.03 → 8.95 | 3.90 → 3.92 |
+| starwell | 93.3% → 90.0% | 9.08 → 9.08 | 3.87 → 3.77 |
+| fjord | 98.3% → 98.3% | 6.78 → 6.80 | 3.25 → 3.25 |
+| canopy | 98.3% → 98.3% | 6.63 → 6.67 | 1.10 → 1.10 |
+
+All within curve1's 87–100% (`starwell-first-hall.test.ts` passes, no test changed). History: without the floor, Starwell fell to 81.7% (fixed then by min step 3 plus easing two Canyonmouth route trainers, commit 28078fd); with the floor neither change is needed, and both are reverted.
+
+### Campaign curve, champion pins, economy
+
+- **Hall curves** (`tools/balance/difficulty.ts`) put the player's ace at the hall's own position and apply no XP, so the expert persona's 87–100% hall rates cannot move with this change; the full curve run (~30 min) was **not** re-run. The champion pins (`champion8.test.ts`) pass in `npm run check`.
+- **Income curve** with the Masterful bonus at every hall (upper bound), kit share of pre-championship earnings k0–k7, main → branch: 0.48→0.46, 0.61→0.59, 0.80→0.77, 0.80→0.76, 0.74→0.71, 0.89→0.86, 0.80→0.76, 0.90→0.87 (target 0.40–1.00). All economy tests pass.
+
+### Bench share by difficulty (research rec. 2; proposal for the owner)
+
+The bench share does not move the ace (the top level is always active), only the rest of the team. Mean gap between the hall team's mean and its top, over 47 halls:
+
+| Bench share | 50% | 35% | 30% (now) | 25% | 15% |
+|---|---|---|---|---|---|
+| Team mean behind the ace | 12.2% | 14.8% | 15.9% | 17.2% | 20.5% |
+
+Proposal: keep 30% on Normal. The research's Casual 50% / Normal 35% / Hard 25% / Master 15% would spread the team by about ±4 points around today's value — a modest lever; it does not touch over-levelling of the ace, which is what the halls grade.
+
+## Genre research (`planning/research/anti-grind.md`)
+
+Used: rec. 1 (steeper-than-series level-gap curve, with the owner's 25% floor in place of 5%); rec. 3 (arrival-level check, built); rec. 10 (recommended level, built in the hall; Map left open). Not built (owner answers): level guard, permadeath, loaned hall teams. Facilities (set style, one rental battle) go to FRONTIER. Rec. 2 measured above.
+
+## SKILL-AUDIT
+
+Its report has not landed (branch `claude/skill-audit` at e692b21 holds interim tools only). Its "levels of over-levelling a button-masher needs" sweep sets the player's level directly (no XP) and covers hall masters, rivals, faction leaders and champions, none of which this track changes, so the measure should not move; to be re-run when the report lands. Its natural-route section uses `applyBattle` and will move; it is an independent check of the arrival table above.
+
+## Known limits
+
+- The arrival model is an XP-flow model; it does not play battles, catches or losses.
+- Wild-battle time (40 s) is an assumption.
+- With the floor, grinding is uncapped (by design of answer 3): a determined grinder can still reach an Overpowered grade, which then pays no bonus.

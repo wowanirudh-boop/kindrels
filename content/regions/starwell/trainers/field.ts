@@ -119,16 +119,13 @@ export const STARWELL_ROUTE_TRAINERS: readonly TrainerDef[] = [
     defeat: 'Noon already? You were quick.',
   }),
   // ---- Canyonmouth (town)
-  // NO-GRIND (owner decision v0.70): the rope hand 140–180 → 130–160 and the mason 150–190 →
-  // 140–170, still inside the town's 120–190 window. With the XP stall, grinding after a loss
-  // buys less, and the naive player's first-hall wins fell from 93% to 87%; with this ease, 93%.
   trainer({
     id: 'canyonmouth-rope-hand',
     after: 'Grip the grapple line with both hands. One hand is how I learned that.',
     name: 'Tiago',
     title: 'Rope Hand',
     role: 'route',
-    rel: [130, 160],
+    rel: [140, 180],
     story: 120,
     ai: 'aggressor',
     team: ['outcrag', 'gritfluff'],
@@ -141,7 +138,7 @@ export const STARWELL_ROUTE_TRAINERS: readonly TrainerDef[] = [
     name: 'Hadi',
     title: 'Stonemason',
     role: 'route',
-    rel: [140, 170],
+    rel: [150, 190],
     story: 140,
     ai: 'defensive',
     team: ['fossipinch', 'hailcub', 'jagscale'],

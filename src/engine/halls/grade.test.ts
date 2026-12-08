@@ -3,17 +3,17 @@ import { HALL_GRADE_NAMES, hallGrade, hallGradeBonus, hallGradeStep } from './ha
 
 describe('the hall grade (owner decision v0.70)', () => {
   it('gives the top grade to a win at, under or up to two level steps over the master’s ace', () => {
-    // Ace 8: the step is 3 levels, so up to 14 is grade 3, up to 20 grade 2.
+    // Ace 8: the step is 2 levels, so up to 12 is grade 3, up to 16 grade 2.
     expect(hallGrade(3, 8)).toBe(3);
     expect(hallGrade(8, 8)).toBe(3);
-    expect(hallGrade(14, 8)).toBe(3);
-    expect(hallGrade(15, 8)).toBe(2);
-    expect(hallGrade(20, 8)).toBe(2);
-    expect(hallGrade(21, 8)).toBe(1);
+    expect(hallGrade(12, 8)).toBe(3);
+    expect(hallGrade(13, 8)).toBe(2);
+    expect(hallGrade(16, 8)).toBe(2);
+    expect(hallGrade(17, 8)).toBe(1);
   });
 
   it('scales the margin with the band: 10% and 20% over the ace at high levels', () => {
-    expect(hallGradeStep(8)).toBe(3);
+    expect(hallGradeStep(8)).toBe(2);
     expect(hallGradeStep(300)).toBe(15);
     expect(hallGrade(330, 300)).toBe(3);
     expect(hallGrade(331, 300)).toBe(2);

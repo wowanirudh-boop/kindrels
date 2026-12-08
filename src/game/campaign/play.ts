@@ -29,7 +29,7 @@ export type { CampaignDeps } from './deps';
 import { registerTrainers } from '../world/render/actors/stage';
 import { trainerInfo } from '../world/render/actors/trainerIndex';
 import { deskTriggers, registerDesk } from './desk';
-import { gradeHallWin, gradeLines, hallGradeFlag, hallTeamTop } from './hallGrade';
+import { gradeHallWin, gradeLines, hallGradeFlag, hallTeamTop, recommendedLine } from './hallGrade';
 import { crestCount, crestName, hallDef, hallRefusal, hallsComplete, hallWonFlag } from './halls';
 import { allHabitats, allRegionQuests, hallOfTrainer as hallOf, regionPack, regionPacks } from './regions';
 import {
@@ -132,10 +132,12 @@ export function registerHallCommand(d: CampaignDeps): void {
       await ui.say(speaker, [refusal]);
       return;
     }
-    await ui.say(speaker, master.intro);
-    // The hall grade (owner decision v0.70): the hall team and the master's ace as the battle starts.
-    const teamTop = hallTeamTop(hall, g.party());
+    // The hall grade (owner decision v0.70): the master's ace, the recommended level, and the hall
+    // team's top level as the battle starts.
     const masterAce = g.trainerTeamTop(hall.hallMasterId);
+    await ui.say(undefined, [recommendedLine(masterAce)]);
+    await ui.say(speaker, master.intro);
+    const teamTop = hallTeamTop(hall, g.party());
     const r = await s.trainerBattle(hall.hallMasterId, 'hall', hall.format);
     if (r !== 'won') {
       await ui.say(speaker, ['Train and come back. The hall will be here.']);

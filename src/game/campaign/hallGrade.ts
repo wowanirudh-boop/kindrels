@@ -13,7 +13,14 @@ import type { Kindrel } from '../../contracts/kindrel';
 import type { HallDef } from '../../contracts/trainer';
 import type { FlagState } from '../../contracts/world';
 import { prizeFor } from '../../engine/economy/prizes';
-import { HALL_GRADE_NAMES, type HallGrade, hallGrade, hallGradeBonus } from '../../engine/halls';
+import {
+  HALL_GRADE_NAMES,
+  HALL_GRADE_TOP_STEPS,
+  type HallGrade,
+  hallGrade,
+  hallGradeBonus,
+  hallGradeStep,
+} from '../../engine/halls';
 import { hallParty } from './halls';
 import { regionPack } from './regions';
 
@@ -51,6 +58,19 @@ export function gradeHallWin(
 ): HallGradeResult {
   const grade = hallGrade(teamTop, masterAce);
   return { grade, teamTop, masterAce, bonus: hallGradeBonus(grade, prizeFor(master, { k })) };
+}
+
+/** The highest team level that still wins Masterful against a master whose ace is `masterAce`. */
+export function masterfulUpTo(masterAce: number): number {
+  return masterAce + HALL_GRADE_TOP_STEPS * hallGradeStep(masterAce);
+}
+
+/**
+ * The hall's recommended level (owner, v0.70 answer 5), said before the master's challenge: the
+ * master's ace and the top level that still earns the Masterful grade.
+ */
+export function recommendedLine(masterAce: number): string {
+  return `Hall record: the master leads with a level ${masterAce} Kindrel. Win with your strongest at level ${masterfulUpTo(masterAce)} or under for a Masterful crest.`;
 }
 
 /** The hall result's lines: the grade with the levels it compares, and the bonus if any. */
