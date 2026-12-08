@@ -31,12 +31,14 @@ export const CANOPY_HALL_IDS = [
 
 // ---- 1. Rootfall Hall: bug and grass ----
 
+// PERFBAL: master 130–150 → 110–130, juniors → 75–105 (and the trail's top two route trainers
+// → 80–105, so the master still tops them): naive first-hall wins 80% → 90%.
 const rootfallMaster = trainer({
   id: 'canopy-hall-rootfall-master',
   name: 'Briony Marrow',
   title: 'Hive keeper',
   role: 'hallMaster',
-  rel: [130, 150],
+  rel: [110, 130],
   story: 100,
   cls: 'beastmaster',
   ai: 'aggressor',
@@ -52,7 +54,7 @@ const rootfallJuniors = [
     name: 'Tobin',
     title: 'Hive tender',
     role: 'route',
-    rel: [80, 110],
+    rel: [75, 105],
     story: 90,
     cls: 'beastmaster',
     ai: 'aggressor',
@@ -66,7 +68,7 @@ const rootfallJuniors = [
     name: 'Wren Adair',
     title: 'Fern grower',
     role: 'route',
-    rel: [90, 120],
+    rel: [75, 105],
     story: 95,
     cls: 'naturalist',
     ai: 'adaptive',
@@ -80,7 +82,7 @@ const rootfallJuniors = [
     name: 'Kesi',
     title: 'Silk spinner',
     role: 'route',
-    rel: [100, 130],
+    rel: [75, 105],
     story: 100,
     cls: 'tactician',
     ai: 'attrition',
