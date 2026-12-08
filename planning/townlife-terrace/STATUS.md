@@ -121,6 +121,22 @@ rival beats), a region-wide route gimmick needing engine work (wind, fog).
   wild battles count a win as "cleared" for the escort quest but only a catch for the catch
   quest; quest givers moved indoors keep their lines.
 
-## Tests run
+## Tests
 
-See the bottom of this file (updated before DONE).
+Test edits (coverage only, nothing loosened or skipped):
+- `tests/sim/world/terrace.test.ts`: the item-free reach list now names the six new rooms in
+  the three open towns (bakery, granary, mill, elder's house, salt house, harbour office).
+- `tests/sim/world/terrace-entry.test.ts`: the people checks (lines, tone lint, own flags,
+  reachability, one trigger each) now also cover `TERRACE_TOWNLIFE_FOLK`, `TERRACE_ROOM_FOLK`
+  and `TERRACE_ROUTE_EVENTS`.
+
+Runs on the final code:
+- `npm run check` (typecheck, lint, layers, purity, namescan, all unit tests): exit 0;
+  297 files, 4440 passed, 1 expected fail, 14 skipped (the same skips as `main`).
+- `npm run build:e2e`, then `npx playwright test` on desktop, phone-portrait and
+  phone-landscape for `tests/e2e/world/terrace.spec.ts`, `world/terrace-entry.spec.ts`,
+  `world/fast-travel.spec.ts`, `campaign/regions.spec.ts`, `story/region-story.spec.ts` and
+  `story/rival-battle.spec.ts`: 28 passed, 50 skipped (desktop-only specs skip on phones by
+  design), 0 failed.
+- Browser look (`?scene=slice&area=…`, all six towns and two rooms): every area draws, no page
+  errors.
