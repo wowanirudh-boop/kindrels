@@ -4,6 +4,7 @@
  * observatory range and east to the lava fields.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { STARWELL_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -95,6 +96,9 @@ export const AREA = defineArea({
     },
     // Travellers with tips (track ENTRY-starwell).
     { kind: 'npc', id: 'canyon-hiker', x: 8, y: 8, facing: 'down' },
+    // NPC-REGION: living NPCs (gifts, the quest, pickups).
+    pickup(1, 19, 'mending-salve'),
+    pickup(46, 22, 'stamina-draught', { hidden: true }),
   ],
   habitats: [
     { habitatId: 'slot-canyon-floor', rect: [3, 9, 12, 9] },

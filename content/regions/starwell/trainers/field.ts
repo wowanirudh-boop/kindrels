@@ -14,6 +14,7 @@ export const STARWELL_ROUTE_TRAINERS: readonly TrainerDef[] = [
   // ---- Oasis Rest (the region gate)
   trainer({
     id: 'oasis-caravan-kid',
+    after: 'New rule: you have to visit the pool kids. They nap by the water.',
     name: 'Pim',
     title: 'Caravan Kid',
     role: 'route',
@@ -26,6 +27,7 @@ export const STARWELL_ROUTE_TRAINERS: readonly TrainerDef[] = [
   }),
   trainer({
     id: 'oasis-well-tender',
+    after: 'Dig a little hole by any palm and you hit damp sand. Not water, though. Not this year.',
     name: 'Oren',
     title: 'Well Tender',
     role: 'route',
@@ -39,6 +41,7 @@ export const STARWELL_ROUTE_TRAINERS: readonly TrainerDef[] = [
   // ---- Glass Dunes (first route)
   trainer({
     id: 'dunes-runner',
+    after: 'Run the dune ridges, not the hollows. The sand is firmer up top.',
     name: 'Sefa',
     title: 'Dune Runner',
     role: 'route',
@@ -51,6 +54,7 @@ export const STARWELL_ROUTE_TRAINERS: readonly TrainerDef[] = [
   }),
   trainer({
     id: 'dunes-sand-skier',
+    after: 'The low scrub up north-west hides the best catches. I wipe out there a lot.',
     name: 'Joss',
     title: 'Sand Skier',
     role: 'route',
@@ -63,6 +67,7 @@ export const STARWELL_ROUTE_TRAINERS: readonly TrainerDef[] = [
   }),
   trainer({
     id: 'dunes-oasis-angler',
+    after: 'There is a skiff moored at this pool. It can take you over the forest river.',
     name: 'Mira',
     title: 'Oasis Angler',
     role: 'route',
@@ -76,6 +81,7 @@ export const STARWELL_ROUTE_TRAINERS: readonly TrainerDef[] = [
   // ---- Steppe Road
   trainer({
     id: 'steppe-herder',
+    after: 'Fighting types live in the tall grass. They hit Rock types hard.',
     name: 'Bram',
     title: 'Herder',
     role: 'route',
@@ -88,6 +94,7 @@ export const STARWELL_ROUTE_TRAINERS: readonly TrainerDef[] = [
   }),
   trainer({
     id: 'steppe-kite-flier',
+    after: 'From up high you can see Grassreach to the east. My kite told me.',
     name: 'Lio',
     title: 'Kite Flier',
     role: 'route',
@@ -100,6 +107,7 @@ export const STARWELL_ROUTE_TRAINERS: readonly TrainerDef[] = [
   }),
   trainer({
     id: 'steppe-meadow-walker',
+    after: 'The flower meadow has Bug types. They come out when the sun is high.',
     name: 'Ada',
     title: 'Meadow Walker',
     role: 'route',
@@ -113,6 +121,7 @@ export const STARWELL_ROUTE_TRAINERS: readonly TrainerDef[] = [
   // ---- Canyonmouth (town)
   trainer({
     id: 'canyonmouth-rope-hand',
+    after: 'Grip the grapple line with both hands. One hand is how I learned that.',
     name: 'Tiago',
     title: 'Rope Hand',
     role: 'route',
@@ -125,6 +134,7 @@ export const STARWELL_ROUTE_TRAINERS: readonly TrainerDef[] = [
   }),
   trainer({
     id: 'canyonmouth-mason',
+    after: 'The hall walls are canyon stone. Grass and Water moves crack them best.',
     name: 'Hadi',
     title: 'Stonemason',
     role: 'route',
@@ -138,6 +148,7 @@ export const STARWELL_ROUTE_TRAINERS: readonly TrainerDef[] = [
   // ---- Salt Lake Shore
   trainer({
     id: 'salt-raker',
+    after: 'Rake the crust at dawn and the salt comes up white. Noon salt is grey.',
     name: 'Uma',
     title: 'Salt Raker',
     role: 'route',
@@ -150,6 +161,7 @@ export const STARWELL_ROUTE_TRAINERS: readonly TrainerDef[] = [
   }),
   trainer({
     id: 'salt-caravan-guard',
+    after: 'Hesper leads the camp. If you want to help Duneward, talk to Hesper.',
     name: 'Kesh',
     title: 'Caravan Guard',
     role: 'route',
@@ -162,6 +174,7 @@ export const STARWELL_ROUTE_TRAINERS: readonly TrainerDef[] = [
   }),
   trainer({
     id: 'salt-brine-diver',
+    after: 'The island in the lake has something shiny. You need a skiff to reach it.',
     name: 'Noor',
     title: 'Brine Diver',
     role: 'route',
@@ -175,6 +188,7 @@ export const STARWELL_ROUTE_TRAINERS: readonly TrainerDef[] = [
   // ---- Grassreach (town)
   trainer({
     id: 'grassreach-lamp-apprentice',
+    after: 'A lantern lasts all day if you trim the wick. The tombs eat lanterns.',
     name: 'Rue',
     title: 'Lamp Apprentice',
     role: 'route',
@@ -187,6 +201,7 @@ export const STARWELL_ROUTE_TRAINERS: readonly TrainerDef[] = [
   }),
   trainer({
     id: 'grassreach-drover',
+    after: 'The hall here likes fast Kindrels. Mine are slow but stubborn.',
     name: 'Cato',
     title: 'Drover',
     role: 'route',
@@ -200,6 +215,7 @@ export const STARWELL_ROUTE_TRAINERS: readonly TrainerDef[] = [
   // ---- Gallery Forest
   trainer({
     id: 'forest-bark-reader',
+    after: 'The bark says rain is coming. It says that every day.',
     name: 'Wen',
     title: 'Bark Reader',
     role: 'route',
@@ -212,6 +228,7 @@ export const STARWELL_ROUTE_TRAINERS: readonly TrainerDef[] = [
   }),
   trainer({
     id: 'forest-ranger',
+    after: 'The river splits the forest. Take the skiff to reach the coast.',
     name: 'Sol',
     title: 'Ranger',
     role: 'route',
@@ -224,6 +241,7 @@ export const STARWELL_ROUTE_TRAINERS: readonly TrainerDef[] = [
   }),
   trainer({
     id: 'forest-river-poler',
+    after: 'Water types swim on the far bank. Bring orbs when you cross.',
     name: 'Dax',
     title: 'River Poler',
     role: 'route',
@@ -237,6 +255,7 @@ export const STARWELL_ROUTE_TRAINERS: readonly TrainerDef[] = [
   // ---- Slot Canyon
   trainer({
     id: 'canyon-ledge-runner',
+    after: 'Up top, north goes to the range. East goes to the lava fields.',
     name: 'Zia',
     title: 'Ledge Runner',
     role: 'route',
@@ -249,6 +268,7 @@ export const STARWELL_ROUTE_TRAINERS: readonly TrainerDef[] = [
   }),
   trainer({
     id: 'canyon-hermit',
+    after: 'The wall drops a stone each time they blast. I count them. Too many.',
     name: 'Abel',
     title: 'Canyon Hermit',
     role: 'route',
@@ -262,6 +282,7 @@ export const STARWELL_ROUTE_TRAINERS: readonly TrainerDef[] = [
   // ---- Sun Tombs
   trainer({
     id: 'tombs-lantern-bearer',
+    after: 'Keep your lantern high in the dark galleries. Low light hides the steps.',
     name: 'Kip',
     title: 'Lantern Bearer',
     role: 'route',
@@ -275,6 +296,7 @@ export const STARWELL_ROUTE_TRAINERS: readonly TrainerDef[] = [
   // ---- Fog Coast
   trainer({
     id: 'coast-shore-fisher',
+    after: 'Fogwharf is east along the shore. Its hall battles two on two.',
     name: 'Ines',
     title: 'Shore Fisher',
     role: 'route',
@@ -287,6 +309,7 @@ export const STARWELL_ROUTE_TRAINERS: readonly TrainerDef[] = [
   }),
   trainer({
     id: 'coast-beachcomber',
+    after: 'The fog hides things on the sand. Look twice at every rock.',
     name: 'Tal',
     title: 'Beachcomber',
     role: 'route',
@@ -299,6 +322,7 @@ export const STARWELL_ROUTE_TRAINERS: readonly TrainerDef[] = [
   }),
   trainer({
     id: 'coast-reed-cutter',
+    after: 'Reeds grow back in a week. I could teach the crater a thing or two.',
     name: 'Maro',
     title: 'Reed Cutter',
     role: 'route',
@@ -312,6 +336,7 @@ export const STARWELL_ROUTE_TRAINERS: readonly TrainerDef[] = [
   // ---- Fogwharf (town)
   trainer({
     id: 'fogwharf-dockhand',
+    after: 'Ships go out at dawn when the fog is thin. Nobody sails at noon.',
     name: 'Bea',
     title: 'Dockhand',
     role: 'route',
@@ -324,6 +349,7 @@ export const STARWELL_ROUTE_TRAINERS: readonly TrainerDef[] = [
   }),
   trainer({
     id: 'fogwharf-sailor',
+    after: 'In a two-on-two, hit the stronger one first. Learned that at sea.',
     name: 'Griff',
     title: 'Sailor',
     role: 'route',
@@ -337,6 +363,7 @@ export const STARWELL_ROUTE_TRAINERS: readonly TrainerDef[] = [
   // ---- Ember Fields
   trainer({
     id: 'ember-kiln-worker',
+    after: 'Fire types sleep in the warm cinders. Bring Water moves.',
     name: 'Fen',
     title: 'Kiln Worker',
     role: 'route',
@@ -349,6 +376,7 @@ export const STARWELL_ROUTE_TRAINERS: readonly TrainerDef[] = [
   }),
   trainer({
     id: 'ember-ash-walker',
+    after: 'Walk the dark ash, not the red. The red is still hot.',
     name: 'Ro',
     title: 'Ash Walker',
     role: 'route',
@@ -362,6 +390,7 @@ export const STARWELL_ROUTE_TRAINERS: readonly TrainerDef[] = [
   // ---- Observatory Range
   trainer({
     id: 'range-snow-walker',
+    after: 'Starwell is at the top of the range. Keep walking and keep warm.',
     name: 'Yana',
     title: 'Snow Walker',
     role: 'route',
@@ -374,6 +403,7 @@ export const STARWELL_ROUTE_TRAINERS: readonly TrainerDef[] = [
   }),
   trainer({
     id: 'range-ridge-climber',
+    after: 'The vault door is in the rocks to the west. Nobody goes in. Yet.',
     name: 'Ash',
     title: 'Ridge Climber',
     role: 'route',
@@ -387,6 +417,7 @@ export const STARWELL_ROUTE_TRAINERS: readonly TrainerDef[] = [
   // ---- Starwell (town)
   trainer({
     id: 'starwell-telescope-tech',
+    after: 'Cold nights are clear nights. Clear nights are long repairs.',
     name: 'Aris',
     title: 'Telescope Tech',
     role: 'route',
@@ -403,6 +434,7 @@ export const STARWELL_ROUTE_TRAINERS: readonly TrainerDef[] = [
 export const STARWELL_OBSERVATORY_TRAINERS: readonly TrainerDef[] = [
   trainer({
     id: 'observatory-tomb-recorder',
+    after: 'The Survey Pick lies in the lit room. Dig gently. These are graves.',
     name: 'Vesna',
     title: 'Tomb Recorder',
     role: 'story',
@@ -416,6 +448,7 @@ export const STARWELL_OBSERVATORY_TRAINERS: readonly TrainerDef[] = [
   }),
   trainer({
     id: 'observatory-astronomer',
+    after: 'The Director is in the dome. She counts every blast from the crater.',
     name: 'Lune',
     title: 'Observatory Astronomer',
     role: 'story',
@@ -429,6 +462,7 @@ export const STARWELL_OBSERVATORY_TRAINERS: readonly TrainerDef[] = [
   }),
   trainer({
     id: 'observatory-archivist',
+    after: 'Old star charts sleep here. Some tell of a star that fell.',
     name: 'Sel',
     title: 'Archivist',
     role: 'story',

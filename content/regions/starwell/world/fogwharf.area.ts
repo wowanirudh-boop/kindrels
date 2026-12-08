@@ -3,6 +3,7 @@
  * Fogwharf Hall (coastal water) stands on the north quay.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { STARWELL_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -96,11 +97,14 @@ const TOWN = defineArea({
       text: 'The fog bell. Rung when the fog comes in, and again when it lifts.',
     },
     { kind: 'npc', id: 'fogwharf-angler', x: 26, y: 17, facing: 'down' },
-    { kind: 'npc', id: 'wharf-kid', x: 8, y: 11, facing: 'right' },
+    { kind: 'npc', id: 'wharf-kid', x: 8, y: 11, facing: 'right', wander: { radius: 2 } },
     // More townsfolk (track ENTRY-starwell).
     { kind: 'npc', id: 'net-mender', x: 27, y: 10, facing: 'down' },
-    { kind: 'npc', id: 'fog-poet', x: 33, y: 8, facing: 'down' },
-    { kind: 'npc', id: 'salt-trader', x: 25, y: 20, facing: 'down' },
+    { kind: 'npc', id: 'fog-poet', x: 33, y: 8, facing: 'down', wander: { radius: 2 } },
+    { kind: 'npc', id: 'salt-trader', x: 25, y: 20, facing: 'down', wander: { radius: 1 } },
+    // NPC-REGION: living NPCs (gifts, the quest, pickups).
+    { kind: 'npc', id: 'lamp-keeper', x: 14, y: 14, facing: 'down' },
+    pickup(38, 1, 'mending-salve', { qty: 2 }),
   ],
   spawn: { x: 2, y: 14, facing: 'right' },
 });

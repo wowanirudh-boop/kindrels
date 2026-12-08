@@ -54,6 +54,7 @@ export const STARWELL_FACTION_TRAINERS: readonly TrainerDef[] = [
   // ---- Salt Lake Shore: the diggers crowd the caravan camp
   trainer({
     id: 'claim-digger-hosk',
+    after: 'I just want to dig and go home. The boss is in the Ember Fields.',
     name: 'Hosk',
     title: 'Claim Digger',
     role: 'factionGrunt',
@@ -67,6 +68,7 @@ export const STARWELL_FACTION_TRAINERS: readonly TrainerDef[] = [
   }),
   trainer({
     id: 'claim-digger-petra',
+    after: 'The stair by the rocks goes into the tombs. My crew went down there.',
     name: 'Petra',
     title: 'Claim Digger',
     role: 'factionGrunt',
@@ -82,6 +84,7 @@ export const STARWELL_FACTION_TRAINERS: readonly TrainerDef[] = [
   // ---- Slot Canyon
   trainer({
     id: 'claim-runner-vik',
+    after: 'These papers go to Moreno in the Ember Fields. He signs without reading.',
     name: 'Vik',
     title: 'Claim Runner',
     role: 'factionGrunt',
@@ -96,6 +99,7 @@ export const STARWELL_FACTION_TRAINERS: readonly TrainerDef[] = [
   // ---- Sun Tombs: digging where they should not
   trainer({
     id: 'claim-digger-lusk',
+    after: 'Strange marks on the walls down here. They look like stars.',
     name: 'Lusk',
     title: 'Claim Digger',
     role: 'factionGrunt',
@@ -109,6 +113,7 @@ export const STARWELL_FACTION_TRAINERS: readonly TrainerDef[] = [
   }),
   trainer({
     id: 'claim-surveyor-brin',
+    after: 'My chart shows dig spots all over the tombs. Bring a pick.',
     name: 'Brin',
     title: 'Claim Surveyor',
     role: 'factionGrunt',
@@ -123,6 +128,7 @@ export const STARWELL_FACTION_TRAINERS: readonly TrainerDef[] = [
   }),
   trainer({
     id: 'claim-foreman-rusk',
+    after: 'The old wall stays. Tell Moreno that. He might listen to you.',
     name: 'Rusk',
     title: 'Claim Foreman',
     role: 'factionAdmin',
@@ -137,6 +143,7 @@ export const STARWELL_FACTION_TRAINERS: readonly TrainerDef[] = [
   // ---- Ember Fields: the prospectors' camp
   trainer({
     id: 'claim-digger-mabb',
+    after: 'The crater gets hotter every week. The boss says that means good stone.',
     name: 'Mabb',
     title: 'Claim Digger',
     role: 'factionGrunt',
@@ -150,6 +157,7 @@ export const STARWELL_FACTION_TRAINERS: readonly TrainerDef[] = [
   }),
   trainer({
     id: 'claim-digger-corrie',
+    after: 'The boss camps to the east. He talks to anyone. He talks a lot.',
     name: 'Corrie',
     title: 'Claim Digger',
     role: 'factionGrunt',
@@ -164,6 +172,7 @@ export const STARWELL_FACTION_TRAINERS: readonly TrainerDef[] = [
   }),
   trainer({
     id: 'claim-hauler-tib',
+    after: 'Star-stone crates go up by airship. I just carry them to the hook.',
     name: 'Tib',
     title: 'Claim Hauler',
     role: 'factionGrunt',
@@ -177,6 +186,7 @@ export const STARWELL_FACTION_TRAINERS: readonly TrainerDef[] = [
   }),
   trainer({
     id: 'claim-boss-moreno',
+    after: 'A charter, then. Slower digging. I can live with slower.',
     name: 'Dez Moreno',
     title: 'Claim Boss',
     role: 'factionLeader',
@@ -193,6 +203,7 @@ export const STARWELL_FACTION_TRAINERS: readonly TrainerDef[] = [
   // ---- Crater Core: the deep claim
   trainer({
     id: 'claim-digger-haska',
+    after: 'The core hums at night. I tell myself it is the drills.',
     name: 'Haska',
     title: 'Claim Digger',
     role: 'factionGrunt',
@@ -206,6 +217,7 @@ export const STARWELL_FACTION_TRAINERS: readonly TrainerDef[] = [
   }),
   trainer({
     id: 'claim-digger-venna',
+    after: 'Go back up and rest. The core is no place to faint.',
     name: 'Venna',
     title: 'Claim Digger',
     role: 'factionGrunt',
@@ -219,6 +231,7 @@ export const STARWELL_FACTION_TRAINERS: readonly TrainerDef[] = [
   }),
   trainer({
     id: 'claim-foreman-dace',
+    after: 'Slower digging, fewer cracks. Write that on the charter for me.',
     name: 'Dace',
     title: 'Claim Foreman',
     role: 'factionAdmin',
