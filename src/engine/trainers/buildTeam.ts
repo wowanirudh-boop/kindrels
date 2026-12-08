@@ -58,6 +58,11 @@ export interface NpcTeamDeps {
   healItemId?: ItemId;
   /** Defaults to the engine's sfc32. */
   createRng?: CreateRng;
+  /**
+   * The type a cut first-leg team keeps (a hall's identity). When omitted, the team's most common
+   * type is kept.
+   */
+  keepType?: TypeId;
 }
 
 export class NpcTeamError extends Error {
@@ -175,6 +180,17 @@ export const FIRST_LEG_AI_TIER_MAX = 1;
  * tried: fewer route losses, but less XP, and fewer first-hall wins in the naive-player check.
  */
 export const FIRST_LEG_LEVEL_PERMILLE = 900;
+/**
+ * The most Kindrels a first-leg trainer fields (owner, via the integrator, after the blind
+ * playtests: a first hall a new player beats with the starter and one or two catches). The
+ * authored team keeps its 4 or more for Hard and Master and later counts; the first leg fields
+ * its first members, the ace among them.
+ */
+export const FIRST_LEG_TEAM_MAX = 3;
+/** First-leg route trainers ramp up to the hall: at most this many Kindrels... */
+export const FIRST_LEG_ROUTE_TEAM_MAX = 2;
+/** ...and one Kindrel up to this story position, met before the player can have caught anything. */
+export const FIRST_LEG_OPENING_POS = 60;
 
 /** True when `trainer` is eased as part of the first region's first leg (see above). */
 export function isFirstLeg(
@@ -206,6 +222,48 @@ export function npcLevelAt(
 ): number {
   const l = levelAt(band, pos);
   return isFirstLeg(trainer, ctx) ? scaleLevel(l, FIRST_LEG_LEVEL_PERMILLE) : l;
+}
+
+/** How many Kindrels a trainer fields: the authored count, capped in the first leg. */
+export function npcTeamSize(
+  trainer: Pick<TrainerDef, 'storyPos' | 'team' | 'role'>,
+  ctx: Pick<ScalingCtx, 'k' | 'difficulty'>,
+): number {
+  const n = trainer.team.members.length;
+  if (!isFirstLeg(trainer, ctx)) return n;
+  if (trainer.role !== 'route') return Math.min(n, FIRST_LEG_TEAM_MAX);
+  return Math.min(n, trainer.storyPos <= FIRST_LEG_OPENING_POS ? 1 : FIRST_LEG_ROUTE_TEAM_MAX);
+}
+
+/**
+ * The members kept when a team is cut to `size`, as indexes in team order: the ace (highest
+ * level, first on ties), then members of `keepType` (a hall's identity; else the team's most
+ * common type, ties going to the type more non-ace members share), then the rest in team order.
+ */
+export function keptMembers(
+  forms: readonly Pick<FormDef, 'types'>[],
+  levels: readonly number[],
+  size: number,
+  keepType?: TypeId,
+): number[] {
+  const all = forms.map((_, i) => i);
+  if (size >= all.length) return all;
+  const ace = all.reduce((a, i) => ((levels[i] ?? 0) > (levels[a] ?? 0) ? i : a), 0);
+  let identity = keepType;
+  if (identity === undefined) {
+    const score = new Map<TypeId, number>();
+    for (const [i, f] of forms.entries())
+      for (const t of f.types) score.set(t, (score.get(t) ?? 0) + (i === ace ? 2 : 3));
+    const top = Math.max(...score.values());
+    identity = TYPE_IDS.find((t) => score.get(t) === top);
+  }
+  const typed = (i: number) => identity !== undefined && (forms[i]?.types.includes(identity) ?? false);
+  const order = [
+    ace,
+    ...all.filter((i) => i !== ace && typed(i)),
+    ...all.filter((i) => i !== ace && !typed(i)),
+  ];
+  return order.slice(0, size).sort((a, b) => a - b);
 }
 
 /**
@@ -272,12 +330,21 @@ export function buildNpcTeam(trainer: TrainerDef, ctx: ScalingCtx, deps: NpcTeam
     built.push(k);
   }
 
-  const threats = threatsTo(forms, db.typeChart);
+  const keep = keptMembers(
+    forms,
+    built.map((k) => k.level),
+    npcTeamSize(trainer, ctx),
+    deps.keepType,
+  );
+  const fielded = keep.map((i) => built[i] as Kindrel);
+  const fieldedForms = keep.map((i) => forms[i] as FormDef);
+
+  const threats = threatsTo(fieldedForms, db.typeChart);
   const expertisePoints = npcExpertisePoints(trainer.role, ctx.k);
   const kindrels =
     expertisePoints > 0 && threats.length > 0
-      ? built.map((k) => seedNpcExpertise(k, threats, expertisePoints))
-      : built;
+      ? fielded.map((k) => seedNpcExpertise(k, threats, expertisePoints))
+      : fielded;
 
   const items: Partial<Record<ItemId, number>> = {};
   if (kit >= KIT_UNLOCK.healItem && deps.healItemId !== undefined) items[deps.healItemId] = NPC_HEAL_ITEMS;

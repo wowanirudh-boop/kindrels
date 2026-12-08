@@ -31,7 +31,7 @@ import type {
   SlotIndex,
   TurnCommand,
 } from '../../src/contracts/battle';
-import type { FormId, KindrelUid, RegionId, TrainerId } from '../../src/contracts/ids';
+import type { FormId, KindrelUid, RegionId, TrainerId, TypeId } from '../../src/contracts/ids';
 import type { Kindrel } from '../../src/contracts/kindrel';
 import type { Difficulty, TrainerDef } from '../../src/contracts/trainer';
 import type { HabitatDef } from '../../src/contracts/world';
@@ -40,7 +40,7 @@ import { createKindrel, maxHpOf, toBattleKindrel } from '../../src/engine/progre
 import { applyBattle } from '../../src/engine/progression/pipeline/applyBattle';
 import { createRng, deriveSeed, fnv1a32 } from '../../src/engine/rng';
 import { buildNpcTeam } from '../../src/engine/trainers';
-import { regionPacks } from '../../src/game/campaign/regions';
+import { hallOfTrainer, regionPacks } from '../../src/game/campaign/regions';
 import { STARTER_LEVEL, STARTERS } from './early';
 import { play } from './sims';
 import { agent } from './teams';
@@ -161,6 +161,12 @@ export function firstLeg(regionId: RegionId): {
     .filter((t): t is TrainerDef => t !== undefined);
   const habitats = pack.habitats.filter((h) => h.method === 'walk').slice(0, 2);
   return { route, hall, habitats };
+}
+
+/** A hall trainer's team keeps the hall's type when the first leg cuts it, as in the game. */
+function keepTypeOf(id: string): { keepType?: TypeId } {
+  const identity = hallOfTrainer(id)?.identity;
+  return identity !== undefined ? { keepType: identity } : {};
 }
 
 /** One run of a region's first leg by the naive player. */
@@ -284,7 +290,7 @@ export function naiveLeg(
             }
           : {}),
       },
-      { db: CONTENT },
+      { db: CONTENT, ...keepTypeOf(def.id) },
     );
     const foe = team.kindrels.map((k, i) => ({
       ...toBattleKindrel(k, CONTENT),
@@ -335,7 +341,11 @@ export function naiveLeg(
   out.partyAtHall = party.length;
   const master = hall[hall.length - 1];
   if (master) {
-    const t = buildNpcTeam(master, { k: 0, band, difficulty, saveSeed: seed }, { db: CONTENT });
+    const t = buildNpcTeam(
+      master,
+      { k: 0, band, difficulty, saveSeed: seed },
+      { db: CONTENT, ...keepTypeOf(master.id) },
+    );
     out.hallMasterAce = Math.max(...t.kindrels.map((k) => k.level));
   }
   for (let attempt = 1; attempt <= 2; attempt++) {

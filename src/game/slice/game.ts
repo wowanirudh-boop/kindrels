@@ -35,6 +35,7 @@ import type {
   RegionId,
   RivalId,
   TrainerId,
+  TypeId,
 } from '../../contracts/ids';
 import type { Inventory, ItemDef } from '../../contracts/item';
 import type { Kindrel } from '../../contracts/kindrel';
@@ -167,6 +168,12 @@ export interface SliceGameOptions {
   /** Wall-clock milliseconds for capture records (the game layer's clock). */
   now?: () => number;
   db?: ContentDb;
+}
+
+/** A hall trainer's team keeps the hall's type when the first leg cuts it (track curve1). */
+function keepTypeOf(id: TrainerId): { keepType?: TypeId } {
+  const identity = hallOfTrainer(id)?.identity;
+  return identity !== undefined ? { keepType: identity } : {};
 }
 
 export class SliceGame {
@@ -419,7 +426,7 @@ export class SliceGame {
     const team = buildNpcTeam(
       def,
       { k: this.k(), difficulty: SLICE_DIFFICULTY, saveSeed: this.save.seed, ...(band ? { band } : {}) },
-      { db: this.db },
+      { db: this.db, ...keepTypeOf(id) },
     );
     const side: SideSetup = {
       trainerId: id,

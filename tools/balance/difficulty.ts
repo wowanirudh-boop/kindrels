@@ -46,7 +46,7 @@ import {
 } from '../../src/engine/competition';
 import { combine32, createRng, deriveSeed, fnv1a32 } from '../../src/engine/rng';
 import { buildNpcTeam } from '../../src/engine/trainers';
-import { type RegionPack, regionPacks } from '../../src/game/campaign/regions';
+import { hallOfTrainer, type RegionPack, regionPacks } from '../../src/game/campaign/regions';
 import { outcome, play, Tally } from './sims';
 import { agent, balanceSetup, battleRoster, npcTeam } from './teams';
 
@@ -350,7 +350,12 @@ export interface CurveRow {
 }
 
 function teamFromDef(def: TrainerDef, k: number, difficulty: Difficulty, seed: number): NpcTeam {
-  return buildNpcTeam(def, { k, band: bandFor(k), difficulty, saveSeed: seed }, { db: CONTENT });
+  const keepType = hallOfTrainer(def.id)?.identity;
+  return buildNpcTeam(
+    def,
+    { k, band: bandFor(k), difficulty, saveSeed: seed },
+    { db: CONTENT, ...(keepType ? { keepType } : {}) },
+  );
 }
 
 function modeRole(tiers: Partial<Record<string, number>>): TrainerRole {

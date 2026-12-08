@@ -27,7 +27,7 @@ import type { ScalingCtx, TrainerDef } from '../../../../src/contracts/trainer';
 import { COUNCIL_BAND_POS, REGIONAL_CHAMPION_BAND_POS } from '../../../../src/engine/competition';
 import { doctrineCtx } from '../../../../src/engine/halls';
 import { kitTierFor, npcStage } from '../../../../src/engine/scaling';
-import { buildNpcTeam, npcAiTierOf, npcLevelAt } from '../../../../src/engine/trainers';
+import { buildNpcTeam, npcAiTierOf, npcLevelAt, npcTeamSize } from '../../../../src/engine/trainers';
 import { CATALOG, compileAreas, form, stageCount } from './region';
 
 const SEEDS = [1, 77];
@@ -62,7 +62,7 @@ for (const k of [0, 7])
       for (const seed of SEEDS)
         for (const t of FIRST_WILDS_TRAINERS) {
           const team = build(t, k, seed);
-          expect(team.kindrels).toHaveLength(t.team.members.length);
+          expect(team.kindrels).toHaveLength(npcTeamSize(t, { k, difficulty: 'normal' }));
           expect(team.aiTier, t.id).toBe(npcAiTierOf(t, { k, difficulty: 'normal' }));
           expect(team.kitTier, t.id).toBe(kitTierFor(t.role, k, 'normal'));
           const bias = t.factionId === DOMINION ? DOMINION_DOCTRINE.stageBias : 0;
