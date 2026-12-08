@@ -3,10 +3,10 @@
  * rim goes down into the sinkhole; the lamplighter's rack hands over the Glow Lantern. The terra hall
  * stands in the north-east. Scrubreach's road comes in from the east; the mountain path leaves north.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { CANOPY_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'sinkward',
   regionId: 'canopy',
   kind: 'town',
@@ -94,11 +94,7 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'hall-sign', x: 28, y: 7, text: 'Sinkward Hall: terra.' },
     { kind: 'sign', id: 'stair-sign', x: 16, y: 12, text: 'Cellar stair: lamps required below.' },
     { kind: 'sign', id: 'lamp-sign', x: 6, y: 17, text: 'Lamplighter.' },
-    // Services and townsfolk (track ENTRY-canopy).
-    { kind: 'npc', id: 'sinkward-healer', x: 26, y: 18, facing: 'up' },
-    { kind: 'sign', id: 'rest-house-sign', x: 29, y: 18, text: 'Rest house: the healer.' },
-    { kind: 'npc', id: 'sinkward-shop-clerk', x: 33, y: 18, facing: 'up' },
-    { kind: 'sign', id: 'shop-sign', x: 36, y: 18, text: 'Sinkward store: orbs and salves.' },
+    // Townsfolk (track ENTRY-canopy). The mending house and the store are stamped on below.
     { kind: 'npc', id: 'sinkward-watcher', x: 8, y: 9, facing: 'right' },
     { kind: 'npc', id: 'sinkward-digger', x: 13, y: 2, facing: 'down' },
     { kind: 'npc', id: 'sinkward-student', x: 22, y: 9, facing: 'left' },
@@ -108,3 +104,6 @@ export const AREA = defineArea({
   ],
   spawn: { x: 36, y: 14, facing: 'left' },
 });
+
+/** The mending house (red roof) and the store (blue roof), south of the main street (track WD-CANOPY). */
+export const AREA = withServices(TOWN, { care: { x: 24, y: 18 }, store: { x: 32, y: 18 } });

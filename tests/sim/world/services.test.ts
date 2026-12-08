@@ -24,7 +24,6 @@ import { allAreas } from './allAreas';
 
 /** Regions whose towns still have outdoor healers and shops (rule a). Remove a region once converted. */
 const SERVICES_NOT_YET: readonly string[] = [
-  'canopy',
   'first-wilds',
   'fjord',
   'iron-capital',

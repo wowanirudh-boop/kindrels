@@ -1,13 +1,13 @@
 /**
  * Highbough (track R5): the canopy town. The ground level (elevation 0) holds the trail from Lianaway,
- * the shops and a vine-ladder column at x = 22. Climbing it (Grapple Line) reaches the lower walkway
+ * the mending house, the store and a vine-ladder column at x = 22. Climbing it (Grapple Line) reaches the lower walkway
  * (elevation 2: a lookout to the west and the warden lodge to the east) and the canopy plaza
  * (elevation 3) with the electric hall. The east deck at elevation 3 continues into the aqueduct.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { CANOPY_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'highbough',
   regionId: 'canopy',
   kind: 'town',
@@ -136,11 +136,7 @@ export const AREA = defineArea({
     { kind: 'npc', id: 'warden-lodge-keeper', x: 38, y: 15, facing: 'left' },
     { kind: 'sign', id: 'lodge-sign', x: 37, y: 14, text: 'Warden lodge.' },
     { kind: 'sign', id: 'ladder-sign', x: 20, y: 18, text: 'Ladders: bring a line.' },
-    // Services and townsfolk (track ENTRY-canopy).
-    { kind: 'npc', id: 'highbough-healer', x: 5, y: 26, facing: 'up' },
-    { kind: 'sign', id: 'rest-house-sign', x: 8, y: 26, text: 'Rest house: the healer.' },
-    { kind: 'npc', id: 'highbough-shop-clerk', x: 12, y: 26, facing: 'up' },
-    { kind: 'sign', id: 'shop-sign', x: 15, y: 26, text: 'Highbough store: orbs and salves.' },
+    // Townsfolk (track ENTRY-canopy). The mending house and the store are stamped on below.
     { kind: 'npc', id: 'highbough-weaver', x: 12, y: 18, facing: 'down' },
     { kind: 'npc', id: 'highbough-climber', x: 27, y: 18, facing: 'down' },
     { kind: 'npc', id: 'highbough-elder', x: 40, y: 25, facing: 'left' },
@@ -150,3 +146,6 @@ export const AREA = defineArea({
   ],
   spawn: { x: 2, y: 21, facing: 'right' },
 });
+
+/** The mending house (red roof) and the store (blue roof), side by side south of the trail (track WD-CANOPY). */
+export const AREA = withServices(TOWN, { care: { x: 3, y: 26 }, store: { x: 10, y: 26 } });

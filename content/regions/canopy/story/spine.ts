@@ -112,7 +112,7 @@ const arrival = scene('canopy-arrival', R, 'true', [
   ),
   say(
     'ranger-fenn',
-    'Tired team? The rest house by this gate looks after them for free.',
+    'Tired team? The red roof by this gate is the mending house. Rest is free.',
     'Every town here has one.',
   ),
   say(
