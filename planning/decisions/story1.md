@@ -37,3 +37,15 @@ Chapter 0 is the intro: who you are, where you are, what Kindrels are, the eight
 ## D4. Goal line
 
 Always on screen: a pill at the top left of the overworld (tap to fold), and the first thing in the menu. It is worked out from the save (`src/game/story/goal.ts`). Its second line is the region story's own next step (`nextObjective` over the region's objectives), phrased from the objective's area because the objective texts are string keys with no string table yet. When a string table exists, put its text there instead.
+
+## D5. The goal interface, for UX1 (and any screen that shows the goal)
+
+STORY1 owns the goal's text and where it comes from: story flags, hall crests, the expedition, and whether the player has a partner. A screen only displays it.
+
+- **Call:** `gameGoal(g, gameGoalData(areaName), here)` in `src/game/story/goalData.ts`. It returns `Goal` from `src/game/story/goal.ts`: `{ key: string; text: string; detail?: string }`.
+  - `text`: one sentence, at most 70 characters (a test checks this). Show it after a "Next:" or "Goal:" label.
+  - `detail`: an optional second line, smaller: the region story's step or the crest count.
+  - `key`: stable for a kind of goal. When it changes, the goal is new; that is when to highlight it.
+- **Arguments:** `areaName(id)` gives an area's display name (the play loop passes `cache.get(id)?.meta.name`). `here` is the player's current region, or `'hub'` on campus.
+- **How the slice wires it today:** `startPlay` passes `goal: () => gameGoal(...)` into the HUD (`MenuDeps.goal` in `src/game/slice/menu.ts`). The HUD reads it every half second for the goal box and when the menu opens. A new menu (UX1) should take the same `goal()` callback and show `text` and `detail` on the player card. The old menu block (`data-slice="goal"`) can then go.
+- **Wording changes:** a new phrasing goes in `src/game/story/goal.ts` (STORY1's file), not in the screen.
