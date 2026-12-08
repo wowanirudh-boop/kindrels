@@ -3,10 +3,10 @@
  * stands at the north; Starwell Hall (astra and light) is on the east side and the door to the
  * Observatory Arena, the region's championship venue, on the west.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { STARWELL_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'starwell',
   regionId: 'starwell',
   kind: 'town',
@@ -34,10 +34,10 @@ export const AREA = defineArea({
     'In____________________________________________nI',
     'Innnnnnnnnnnnnnnnnnnnn____nnnnnnnnnnnnnnnnnnnnnI',
     'Innnnnnnnnnnnnnnnnnnnn____nnnnnnnnnnnnnnnnnnnnnI',
-    'InnnnnHHHHHHnnHHHHHHnn____nnHHHHHHnnnnnnnnnnnnnI',
-    'InnnnnHHHHHHnnHHHHHHnn____nnHHHHHHnnHHHHHHnnnnnI',
-    'InnnnnHHHHHHnnHHHHHHnn____nnHHHHHHnnHHHHHHnnnnnI',
-    'InnnnnHHHHHHnnkknkkknn____nnnnnnnnnnHHHHHHnnnnnI',
+    'InnnnnHHHHHnnnHHHHHnnn____nnHHHHHHnnnnnnnnnnnnnI',
+    'InnnnnHHHHHnnnHHHHHnnn____nnHHHHHHnnHHHHHHnnnnnI',
+    'InnnnnHHHHHnnnHHHHHnnn____nnHHHHHHnnHHHHHHnnnnnI',
+    'InnnnnHHHHHnnnkknkknnn____nnnnnnnnnnHHHHHHnnnnnI',
     'Innnnnnnnnnnnnnnnnnnnn____nnnnnnnnnnHHHHHHnnnnnI',
     'Innnnnnnnnnnnnnnnnnnnn____nnnnnnnnnnnnnnnnnnnnnI',
     'Innnnnnnnnnnnnnnnnnnnn____nnnnnnnnnnnnnnnnnnnnnI',
@@ -66,10 +66,10 @@ export const AREA = defineArea({
     '                                                ',
     '                                                ',
     '                                                ',
-    '      RRRRRR  RRRRRR        RRRRRR              ',
-    '      RRRRRR  RRRRRR        RRRRRR  RRRRRR      ',
-    '      RRRRRR                        RRRRRR      ',
-    '      RRRRRR                        RRRRRR      ',
+    '                            RRRRRR              ',
+    '                            RRRRRR  RRRRRR      ',
+    '                                    RRRRRR      ',
+    '                                    RRRRRR      ',
     '                                    RRRRRR      ',
     '                                                ',
     '                                                ',
@@ -94,12 +94,8 @@ export const AREA = defineArea({
       y: 15,
       text: 'Observatory Arena: the championship of the Starwell Desert.',
     },
-    // Town services and townsfolk (track TOWNS).
+    // Townsfolk (track TOWNS). The healer and clerk work indoors (see `withServices` below).
     { kind: 'npc', id: 'dome-apprentice', x: 21, y: 8, facing: 'down' },
-    { kind: 'npc', id: 'starwell-healer', x: 8, y: 24, facing: 'down' },
-    { kind: 'sign', id: 'healer-sign', x: 11, y: 24, text: 'Healer: warm rooms above the snowline.' },
-    { kind: 'npc', id: 'starwell-shop-clerk', x: 16, y: 23, facing: 'down' },
-    { kind: 'sign', id: 'shop-sign', x: 20, y: 24, text: 'Observatory store: orbs, salves and charms.' },
     { kind: 'sign', id: 'lookout-sign', x: 2, y: 6, text: 'Lookout: the clearest sky in the desert.' },
     { kind: 'npc', id: 'night-sky-scholar', x: 6, y: 5, facing: 'down' },
     { kind: 'npc', id: 'chart-courier', x: 30, y: 18, facing: 'up' },
@@ -110,3 +106,6 @@ export const AREA = defineArea({
   ],
   spawn: { x: 23, y: 26, facing: 'up' },
 });
+
+/** The mending house and the store (track WD-starwell, owner direction v0.62). */
+export const AREA = withServices(TOWN, { care: { x: 6, y: 20 }, store: { x: 14, y: 20 } });

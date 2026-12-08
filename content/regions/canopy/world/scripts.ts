@@ -9,7 +9,9 @@
  */
 import type { RegionId } from '../../../../src/contracts/ids';
 import type { EventCmd } from '../../../../src/contracts/story';
+import { storeId } from '../../../_lib/services';
 import { type TownTrigger, townsfolkFor } from '../../../_lib/townsfolk';
+import { STORE_REGULAR } from './store-regular';
 
 export type StoryHook = {
   /** Stable hook id, `canopy-<what>`. */
@@ -148,7 +150,8 @@ const LOOM_STOPPED = 'canopy-loom-stopped';
 const STORY_DONE = 'canopy-story-done';
 
 /**
- * Town services and townsfolk (track ENTRY-canopy): a healer and a shop in every town, and at
+ * Town services and townsfolk (track ENTRY-canopy; track WD-CANOPY moved the healer and the clerk
+ * indoors): a mending house and a store in every town, each with two people inside, and at
  * least six people per town whose lines say where things are, what to do next and what is going
  * on ("The Loom", bible §4.6). Lines that change switch on the region's own story flags.
  */
@@ -162,22 +165,44 @@ export const CANOPY_TOWNSFOLK: readonly TownTrigger[] = [
     ],
     after: [['The council asked for you? Then Reefmouth, down the river. Go well.']],
   }),
-  T.healer(
-    'mossgate',
-    'mossgate-healer',
-    'Healer',
-    ['Welcome to the rest house. Let me look after your team.'],
-    ['All better. If you ever faint out there, you will wake up here.'],
-  ),
-  T.shop('mossgate', 'mossgate-shop-clerk', 'Clerk', [
-    ['Field Orbs to catch with, Mending Salve for scrapes.', 'Stock up before the trail.'],
+  ...T.mendingHouse('mossgate', {
+    greeting: ['Welcome in. First day in the canopy? Let me see your team.'],
+    farewell: ['All rested. It’s free, every time you come back.'],
+    folk: [
+      {
+        speaker: 'Visitor',
+        lines: [
+          ['Rootfall’s hall is just east. Bug and Grass types.', 'A Fire or Air move makes it much easier.'],
+          ['No such move yet? Catch a partner on Fernroot Trail, past Rootfall.'],
+        ],
+      },
+      {
+        speaker: 'Resident',
+        lines: [
+          ['Every town in the canopy has a mending house like this one.', 'Look for the red roof.'],
+          ['The blue roof along the trail is the store.'],
+        ],
+      },
+    ],
+  }),
+  ...T.store('mossgate', {
+    lines: [['Field Orbs to catch with, Mending Salve for scrapes.', 'Stock up before the trail.']],
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [['Wear a wild one down first, then throw the orb.', 'At full health they break free.']],
+      },
+    ],
+  }),
+  T.folk(storeId('mossgate'), STORE_REGULAR, 'Regular', [
+    ['Carry two or three salves.', 'The wild ones on Fernroot Trail bite back.'],
   ]),
   T.folk('mossgate', 'mossgate-courier', 'Courier', [
     [
-      'The rest house is the one by the gate, with the sign.',
-      'The healer there will look after your team for free.',
+      'The mending house is the red roof right by the gate.',
+      'The healer inside looks after your team for free.',
     ],
-    ['Rootfall has its own rest house too, in the east houses.'],
+    ['Rootfall has a red roof too, in the east houses, south of the street.'],
   ]),
   T.folk('mossgate', 'mossgate-kid', 'Kid', {
     flag: LOOM_STOPPED,
@@ -213,15 +238,33 @@ export const CANOPY_TOWNSFOLK: readonly TownTrigger[] = [
   ]),
 
   // ---- Rootfall: the first hall town.
-  T.healer(
-    'rootfall',
-    'rootfall-healer',
-    'Healer',
-    ['Rest house of Rootfall. Bring them in.'],
-    ['Good as new. Good luck in the hall.'],
-  ),
-  T.shop('rootfall', 'rootfall-shop-clerk', 'Clerk', [
-    ['Orbs and salves. Take a few spares before the hall.'],
+  ...T.mendingHouse('rootfall', {
+    greeting: ['Mending house of Rootfall. Bring them in.'],
+    farewell: ['Good as new. Good luck in the hall.'],
+    folk: [
+      {
+        speaker: 'Visitor',
+        lines: [['The hall master’s Bug and Grass types hate fire.', 'Fire and Air moves hit them hard.']],
+      },
+      {
+        speaker: 'Resident',
+        lines: [
+          ['The ranger south of the street gives out grapple lines.', 'You need one to climb at Highbough.'],
+        ],
+      },
+    ],
+  }),
+  ...T.store('rootfall', {
+    lines: [['Orbs and salves. Take a few spares before the hall.']],
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [['Clearwater Drops clear poison and sleep.', 'Bug and Grass types love both. Carry some.']],
+      },
+    ],
+  }),
+  T.folk(storeId('rootfall'), STORE_REGULAR, 'Regular', [
+    ['Lose a battle and you wake in the last mending house you entered.', 'So step inside each new one.'],
   ]),
   T.folk('rootfall', 'rootfall-elder', 'Elder', [
     [
@@ -254,15 +297,33 @@ export const CANOPY_TOWNSFOLK: readonly TownTrigger[] = [
   ]),
 
   // ---- Highbough: the canopy town and its council.
-  T.healer(
-    'highbough',
-    'highbough-healer',
-    'Healer',
-    ['High up and still tired? Let me help.'],
-    ['There. Rested and ready.'],
-  ),
-  T.shop('highbough', 'highbough-shop-clerk', 'Clerk', [
-    ['Canopy Orbs work best in the forest. Salves too.'],
+  ...T.mendingHouse('highbough', {
+    greeting: ['High up and still tired? Let me help.'],
+    farewell: ['There. Rested and ready.'],
+    folk: [
+      {
+        speaker: 'Visitor',
+        lines: [['The hall up on the plaza uses Electric types.', 'Terra types shrug off Electric moves.']],
+      },
+      {
+        speaker: 'Resident',
+        lines: [
+          ['The council meets at the warden lodge.', 'Climb the vine ladder, then walk east on the walkway.'],
+        ],
+      },
+    ],
+  }),
+  ...T.store('highbough', {
+    lines: [['Canopy Orbs work best in the forest. Salves too.']],
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [['Electric types love to paralyse.', 'Clearwater Drops fix that. Take a few up the ladder.']],
+      },
+    ],
+  }),
+  T.folk(storeId('highbough'), STORE_REGULAR, 'Regular', [
+    ['Air types are weak to Electric moves.', 'Leave them out of the hall fight.'],
   ]),
   T.folk('highbough', 'highbough-weaver', 'Weaver', {
     flag: COUNCIL_MET,
@@ -290,14 +351,39 @@ export const CANOPY_TOWNSFOLK: readonly TownTrigger[] = [
   ]),
 
   // ---- Reefmouth: the harbour.
-  T.healer(
-    'reefmouth',
-    'reefmouth-healer',
-    'Healer',
-    ['Salt air, warm beds. Let me see your team.'],
-    ['All rested. The river can wait a minute.'],
-  ),
-  T.shop('reefmouth', 'reefmouth-shop-clerk', 'Clerk', [['Shore Orbs for the reef. Salves for the bumps.']]),
+  ...T.mendingHouse('reefmouth', {
+    greeting: ['Salt air, warm beds. Let me see your team.'],
+    farewell: ['All rested. The river can wait a minute.'],
+    folk: [
+      {
+        speaker: 'Visitor',
+        lines: [
+          ['The hall master fights with tricks and bad status.', 'Bring Remedy Tonics or Clearwater Drops.'],
+        ],
+      },
+      {
+        speaker: 'Resident',
+        lines: [
+          ['The boatwright by the water hands out skiffs.', 'The reef east of town is full of Water types.'],
+        ],
+      },
+    ],
+  }),
+  ...T.store('reefmouth', {
+    lines: [['Shore Orbs for the reef. Salves for the bumps.']],
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [['Shore Orbs work best on coasts and in the shallows.', 'Save Canopy Orbs for the forest.']],
+      },
+    ],
+  }),
+  T.folk(storeId('reefmouth'), STORE_REGULAR, 'Regular', [
+    [
+      'The road north runs through the scrub to Sinkward.',
+      'Deep sand there. The nomad by the road has treads.',
+    ],
+  ]),
   T.folk('reefmouth', 'reefmouth-fisher', 'Fisher', {
     flag: HELP_ASKED,
     before: [['Hear that hum under the harbour? It started with the sinkhole.']],
@@ -320,14 +406,34 @@ export const CANOPY_TOWNSFOLK: readonly TownTrigger[] = [
   ]),
 
   // ---- Sinkward: the town on the rim.
-  T.healer(
-    'sinkward',
-    'sinkward-healer',
-    'Healer',
-    ['Back from the rim? Sit, both of you. All of you.'],
-    ['Done. Mind the edge on your way out.'],
-  ),
-  T.shop('sinkward', 'sinkward-shop-clerk', 'Clerk', [['Orbs, salves and tonics for the dark below.']]),
+  ...T.mendingHouse('sinkward', {
+    greeting: ['Back from the rim? Sit, all of you.'],
+    farewell: ['Done. Mind the edge on your way out.'],
+    folk: [
+      {
+        speaker: 'Visitor',
+        lines: [['The hall east of the square uses Terra types.', 'Water and Grass moves wash them out.']],
+      },
+      {
+        speaker: 'Resident',
+        lines: [
+          ['Below the rim it is pitch dark.', 'Get a lantern from the lamplighter before the cellar stair.'],
+        ],
+      },
+    ],
+  }),
+  ...T.store('sinkward', {
+    lines: [['Orbs, salves and tonics for the dark below.']],
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [['Electric moves do nothing to Terra types.', 'Pick other partners for the hall.']],
+      },
+    ],
+  }),
+  T.folk(storeId('sinkward'), STORE_REGULAR, 'Regular', [
+    ['Frostcap is cold and the caldera is hot.', 'Rest here before the road north.'],
+  ]),
   T.folk('sinkward', 'sinkward-watcher', 'Watcher', [
     ['The ground fell in one night. Half the square went with it.', 'Don’t lean over the edge.'],
   ]),
@@ -350,15 +456,38 @@ export const CANOPY_TOWNSFOLK: readonly TownTrigger[] = [
   }),
 
   // ---- Sunspire: the championship venue.
-  T.healer(
-    'sunspire',
-    'sunspire-healer',
-    'Healer',
-    ['Big battles ahead. Let me look after them first.'],
-    ['Ready. Go and win it.'],
-  ),
-  T.shop('sunspire', 'sunspire-shop-clerk', 'Clerk', [
-    ['Everything a challenger needs: orbs, tonics and charms.'],
+  ...T.mendingHouse('sunspire', {
+    greeting: ['Big battles ahead. Let me look after them first.'],
+    farewell: ['Ready. Go and win it.'],
+    folk: [
+      {
+        speaker: 'Visitor',
+        lines: [['The arena court is north, up the plaza.', 'The gatekeeper there signs challengers up.']],
+      },
+      {
+        speaker: 'Resident',
+        lines: [
+          ['The lava tubes run under the plaza.', 'The vent stair in the south-west goes down to them.'],
+        ],
+      },
+    ],
+  }),
+  ...T.store('sunspire', {
+    lines: [['Everything a challenger needs: orbs, tonics and charms.']],
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [
+          [
+            'A charm makes one type of move hit a little harder.',
+            'Give it to the partner who uses that type.',
+          ],
+        ],
+      },
+    ],
+  }),
+  T.folk(storeId('sunspire'), STORE_REGULAR, 'Regular', [
+    ['Carry a Rekindle Spark or two.', 'It gets a fainted partner back on its feet.'],
   ]),
   T.folk('sunspire', 'sunspire-fan', 'Fan', {
     flag: STORY_DONE,

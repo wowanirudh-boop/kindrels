@@ -6,6 +6,8 @@
 import { describe, expect, test } from 'vitest';
 import type { FormId, ItemId } from '../../../src/contracts/ids';
 import { prizeFor } from '../../../src/engine/economy/prizes';
+import { lossFeeCap } from '../../../src/engine/economy/settle';
+import { newWallet } from '../../../src/engine/economy/wallet';
 import { regionPack } from '../../../src/game/campaign/regions';
 import { standinCatalog } from '../../../src/game/slice/catalog';
 import { createSliceSaveSystem, SliceGame, STARTER_FORMS } from '../../../src/game/slice/game';
@@ -80,7 +82,8 @@ describe('the slice loop', () => {
     const a3 = game.afterBattle(p3, r3);
     expect(a3.settlement).toBeDefined();
     if (a3.end === 'won') expect(game.marks()).toBe(before + prize);
-    else expect(game.marks()).toBe(Math.max(0, before - prize));
+    // A loss costs the prize, capped (owner direction v0.62: a gentle whiteout).
+    else expect(game.marks()).toBe(before - Math.min(prize, lossFeeCap(newWallet(before))));
 
     // Heal: everyone at full HP.
     game.healAll();
@@ -97,7 +100,7 @@ describe('the slice loop', () => {
     expect(loaded?.flags.get()).toEqual(game.flags.get());
   });
 
-  test('losing a trainer battle costs the prize, never below 0, and restores the party', () => {
+  test('losing a trainer battle costs a small capped fee, never below 0, and restores the party', () => {
     const system = createSliceSaveSystem(createMemoryStorage());
     const game = SliceGame.create(system, 3);
     game.chooseStarter(STARTER_FORMS[1] as FormId);
@@ -115,7 +118,9 @@ describe('the slice loop', () => {
     const r = play(p, () => ({ actions: [{ kind: 'rest', slot: 0 }] }));
     const a = game.afterBattle(p, r);
     expect(a.end).toBe('lost');
-    expect(game.marks()).toBe(0);
+    // A tenth of a 10-mark wallet is 1 mark (v0.62); never below 0.
+    expect(game.marks()).toBe(9);
+    expect(a.lines.at(-1)).toMatch(/mending house/);
     for (const k of game.party()) expect(k.hp).toBe(game.maxHp(k));
   });
 });

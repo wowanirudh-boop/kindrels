@@ -7,10 +7,10 @@
  * shop at a counter, villagers with tips, and the pier. No wild grass: the first wild
  * Kindrels are on Harrow Strand, east of Harrowhaven.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { FJORD_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'gullwick',
   regionId: 'fjord',
   kind: 'town',
@@ -20,12 +20,12 @@ export const AREA = defineArea({
   ground: [
     '################################',
     '#..............................#',
-    '#..HHHHH....HHHHHH....HHHHH....#',
-    '#..HHHHH....HHHHHH....HHHHH....#',
+    '#...........HHHHHH....HHHHH....#',
+    '#...........HHHHHH....HHHHH....#',
     '#..HHHHH....HHHHHH....HHHHH....#',
     '#..HHHHH....HHHHHH....HHHHH....#',
     '#..............................#',
-    '#...kkkk.......................#',
+    '#..............................#',
     '#..............................#',
     '#..............................#',
     'g_______________________________',
@@ -42,10 +42,10 @@ export const AREA = defineArea({
   overhead: [
     '                                ',
     '                                ',
-    '   rrrrr    rrrrrr    rrrrr     ',
-    '   rrrrr    rrrrrr    rrrrr     ',
-    '   rrrrr    rrrrrr    rrrrr     ',
-    '   rrrrr    rrrrrr    rrrrr     ',
+    '            rrrrrr    rrrrr     ',
+    '            rrrrrr    rrrrr     ',
+    '            rrrrrr    rrrrr     ',
+    '            rrrrrr              ',
     '                                ',
     '                                ',
     '                                ',
@@ -75,11 +75,7 @@ export const AREA = defineArea({
       y: 9,
       text: 'East: Harrowhaven, the harbour town. The first hall is there.',
     },
-    // Services.
-    { kind: 'npc', id: 'gullwick-healer', x: 14, y: 6, facing: 'down' },
-    { kind: 'sign', id: 'mender-sign', x: 17, y: 6, text: 'Mender’s house: rest and healing, free.' },
-    { kind: 'npc', id: 'gullwick-shop-clerk', x: 3, y: 7, facing: 'right' },
-    { kind: 'sign', id: 'shop-sign', x: 8, y: 7, text: 'Net shed shop: orbs, salves and charms.' },
+    // Services: the mending house (red roof) and the store (blue roof) are stamped on below.
     // Villagers.
     { kind: 'npc', id: 'net-mender', x: 9, y: 16, facing: 'up' },
     { kind: 'npc', id: 'ferry-runner', x: 20, y: 8, facing: 'down' },
@@ -91,3 +87,6 @@ export const AREA = defineArea({
   ],
   spawn: { x: 1, y: 10, facing: 'right' },
 });
+
+/** The mending house and the store (track WD-fjord, `content/_lib/services.ts`). */
+export const AREA = withServices(TOWN, { care: { x: 3, y: 4 }, store: { x: 22, y: 2 } });

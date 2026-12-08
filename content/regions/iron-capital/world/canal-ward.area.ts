@@ -1,10 +1,10 @@
 /**
  * Canal Ward (world-regions draft §9): the capital's canal district. The quay along the basin holds the dockmaster's crate with the Reed Skiff; the open basin south of the quay leads out to Tideway Cut and the port. The electric hall stands on the north-east block and a metro stair on the north-west.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { IRON_CAPITAL_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'canal-ward',
   regionId: 'iron-capital',
   kind: 'town',
@@ -26,11 +26,11 @@ export const AREA = defineArea({
     '#__________________________________________#',
     '#wwwwww.............___....................#',
     '#wwwwww.............___....................#',
-    '#wwwwww...BBBBBBBB..___BBB..BBBBBBBBBB.....#',
-    '#wwwwww...BBBBBBBB..___BBB..BBBBBBBBBB.....#',
-    '#wwwwww...BBBBBBBB..___BBB..BBBBBBBBBB.....#',
-    '#wwwwww...BBBBBBBB..___BBB..BBBBBBBBBB.....#',
-    '#wwwwww....kk.kk....___.....BBBBBBBBBB.....#',
+    '#wwwwww....BBBBB....___BBB..BBBBBBBBBB.....#',
+    '#wwwwww....BBBBB....___BBB..BBBBBBBBBB.....#',
+    '#wwwwww....BBBBB....___BBB..BBBBBBBBBB.....#',
+    '#wwwwww....BBBBB....___BBB..BBBBBBBBBB.....#',
+    '#wwwwww.............___.....BBBBBBBBBB.....#',
     '#wwwwww.............___....................#',
     '#...................___....................#',
     '#qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq#',
@@ -58,9 +58,9 @@ export const AREA = defineArea({
     '                                            ',
     '                                            ',
     '                                            ',
-    '          rrrrrrrr     rrr  rrrrrrrrrr      ',
-    '          rrrrrrrr     rrr  rrrrrrrrrr      ',
-    '          rrrrrrrr     rrr  rrrrrrrrrr      ',
+    '           rrrrr       rrr  rrrrrrrrrr      ',
+    '           rrrrr       rrr  rrrrrrrrrr      ',
+    '           rrrrr       rrr  rrrrrrrrrr      ',
     '                            rrrrrrrrrr      ',
     '                                            ',
     '                                            ',
@@ -89,10 +89,6 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'dock-sign', x: 16, y: 20, text: 'Dock: skiffs for the basin.' },
     { kind: 'item', id: 'skiff-crate', x: 15, y: 20, itemId: 'reed-skiff' },
     { kind: 'npc', id: 'dockmaster', x: 14, y: 20, facing: 'right' },
-    { kind: 'npc', id: 'canal-shop-clerk', x: 13, y: 18, facing: 'down' },
-    { kind: 'sign', id: 'shop-sign', x: 17, y: 18, text: 'Shop: orbs, salves and charms.' },
-    { kind: 'npc', id: 'canal-healer', x: 14, y: 4, facing: 'down' },
-    { kind: 'sign', id: 'clinic-sign', x: 16, y: 4, text: 'Canal clinic: the healer is in.' },
     { kind: 'npc', id: 'canal-lockkeeper', x: 39, y: 22, facing: 'left' },
     { kind: 'sign', id: 'lock-sign', x: 38, y: 24, text: 'Lock Nine: the basin lock. Mind the step.' },
     { kind: 'npc', id: 'canal-lineman', x: 24, y: 7, facing: 'down' },
@@ -103,3 +99,6 @@ export const AREA = defineArea({
   habitats: [{ habitatId: 'canal-basin', rect: [1, 22, 42, 7] }],
   spawn: { x: 21, y: 10, facing: 'down' },
 });
+
+/** The mending house (red roof) and the store (blue roof): track WD-iron-capital, `content/_lib/services.ts`. */
+export const AREA = withServices(TOWN, { care: { x: 12, y: 1 }, store: { x: 11, y: 14 } });

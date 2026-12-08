@@ -1,11 +1,13 @@
 /**
  * Sky Shelf entry (track ENTRY-sky-shelf): the university's arch leads into Tethergreen, a small
  * gate village with no hall and no wild ground, and from there into Anchorrest (Starstone Hall).
- * Every town has a healer, a shop at a counter and at least six townsfolk; the routes have
+ * Every town has a mending house (the healer inside) and a store (a clerk at a counter inside),
+ * each with two people giving tips, and at least six townsfolk; the routes have
  * travellers with tips; every person stands on open, reachable ground, out of trainers' sight;
  * boxes are short; and the region intro plays once, on the first step into the village.
  */
 import { describe, expect, it } from 'vitest';
+import { mendingHouseId, SERVICE_DOOR, storeId } from '../../../content/_lib/services';
 import { TOWN_HEAL_COMMAND } from '../../../content/_lib/townsfolk';
 import {
   SKY_SHELF_AREAS,
@@ -110,27 +112,45 @@ describe('every Sky Shelf town', () => {
       const a = area(id);
       const here = byArea(id);
 
-      it('has a healer who heals and makes this the respawn point', () => {
-        const healers = here.filter((t) => t.role === 'healer');
+      it('has a mending house with a healer inside who heals and sets the respawn there', () => {
+        const inside = mendingHouseId(id);
+        expect(a.warps.find((w) => w.id === SERVICE_DOOR.care)?.to.areaId).toBe(inside);
+        expect(here.filter((t) => t.role === 'healer')).toEqual([]);
+        const healers = byArea(inside).filter((t) => t.role === 'healer');
         expect(healers).toHaveLength(1);
         for (const h of healers) {
           expect(h.script.some((c) => c.cmd === TOWN_HEAL_COMMAND)).toBe(true);
-          expect(h.script.some((c) => c.cmd === 'setRespawn' && c.area === id)).toBe(true);
+          expect(h.script.some((c) => c.cmd === 'setRespawn' && c.area === inside)).toBe(true);
         }
       });
 
-      it('has a healer and a shop clerk, each standing at a counter', () => {
-        const services = here.filter((t) => t.role === 'healer' || t.role === 'shop');
-        expect(services.filter((t) => t.role === 'shop')).toHaveLength(1);
-        for (const s of services) {
-          if (s.role === 'shop') expect(s.script.some((c) => c.cmd === 'shop' && c.shop === id)).toBe(true);
-          const o = npcsIn(a).find((n) => n.id === s.target);
+      it('has a store with a clerk at a counter inside', () => {
+        const inside = storeId(id);
+        expect(a.warps.find((w) => w.id === SERVICE_DOOR.store)?.to.areaId).toBe(inside);
+        expect(here.filter((t) => t.role === 'shop')).toEqual([]);
+        const shops = byArea(inside).filter((t) => t.role === 'shop');
+        expect(shops).toHaveLength(1);
+        const store = area(inside);
+        for (const s of shops) {
+          expect(s.script.some((c) => c.cmd === 'shop' && c.shop === id)).toBe(true);
+          const o = npcsIn(store).find((n) => n.id === s.target);
           expect(o, s.target).toBeDefined();
           if (!o) continue;
           expect(
-            NEAR.some(([dx, dy]) => tileKey(a, o.x + dx, o.y + dy) === 'counter'),
+            NEAR.some(([dx, dy]) => tileKey(store, o.x + dx, o.y + dy) === 'counter'),
             `${s.target} at a counter`,
           ).toBe(true);
+        }
+      });
+
+      it('has two people with tips in each of its mending house and store', () => {
+        for (const inside of [mendingHouseId(id), storeId(id)]) {
+          expect(byArea(inside).filter((t) => t.role === 'townsfolk').length, inside).toBe(2);
+          for (const n of npcsIn(area(inside)))
+            expect(
+              byArea(inside).some((t) => t.target === n.id),
+              `${inside}#${n.id} has no lines`,
+            ).toBe(true);
         }
       });
 

@@ -1,10 +1,12 @@
 /**
  * The Starwell Desert's way in (track ENTRY-starwell): the hub's arch opens into Wayspring, a
- * friendly gate village with no hall; the region intro plays once there; every town has a healer,
- * a shop and at least six townsfolk; every route has a traveller with tips; and every person
+ * friendly gate village with no hall; the region intro plays once there; every town has an
+ * enterable mending house and store with the healer and clerk inside (owner direction v0.62),
+ * and at least six townsfolk; Wayspring's mending house is a short walk from the arch; every route has a traveller with tips; and every person
  * stands on a floor tile the player can reach and talk to.
  */
 import { describe, expect, it } from 'vitest';
+import { mendingHouseId, SERVICE_DOOR, SERVICE_NPCS, storeId } from '../../../content/_lib/services';
 import { TOWN_HEAL_COMMAND, type TownTrigger } from '../../../content/_lib/townsfolk';
 import { STARWELL_REGION } from '../../../content/regions/starwell/region';
 import { STARWELL_PLACEMENTS } from '../../../content/regions/starwell/trainers/placements';
@@ -69,20 +71,43 @@ describe('Wayspring, the gate village', () => {
     expect(STARWELL_PLACEMENTS.filter((p) => p.area === 'wayspring')).toEqual([]);
   });
 
-  it('has a healer, a shop and at least six townsfolk', () => {
-    expect(ofRole('wayspring', 'healer')).toHaveLength(1);
-    const healer = ofRole('wayspring', 'healer')[0];
+  it('has a mending house and a store with the healer and clerk inside, and six townsfolk', () => {
+    const house = mendingHouseId('wayspring');
+    expect(ofRole('wayspring', 'healer')).toEqual([]);
+    expect(ofRole('wayspring', 'shop')).toEqual([]);
+    expect(ofRole(house, 'healer')).toHaveLength(1);
+    const healer = ofRole(house, 'healer')[0];
     expect(healer?.script.some((c) => c.cmd === TOWN_HEAL_COMMAND)).toBe(true);
-    expect(healer?.script.some((c) => c.cmd === 'setRespawn' && c.area === 'wayspring')).toBe(true);
-    expect(ofRole('wayspring', 'shop')).toHaveLength(1);
+    expect(healer?.script.some((c) => c.cmd === 'setRespawn' && c.area === house)).toBe(true);
+    expect(ofRole(storeId('wayspring'), 'shop')).toHaveLength(1);
     expect(ofRole('wayspring', 'townsfolk').length).toBeGreaterThanOrEqual(6);
+  });
+
+  it('puts the mending house a short walk from the arch, with a sign by its door', () => {
+    const door = w.warps.find((x) => x.id === SERVICE_DOOR.care);
+    expect(door?.to.areaId).toBe(mendingHouseId('wayspring'));
+    if (!door) return;
+    // The player arrives at the spawn by the arch; the door is a short walk away, with no detour.
+    const steps = Math.abs(door.x - w.spawn.x) + Math.abs(door.y + 1 - w.spawn.y);
+    expect(steps).toBeLessThanOrEqual(12);
+    const reached = floodFill(
+      { areaId: 'wayspring' as AreaId, x: w.spawn.x, y: w.spawn.y },
+      areas,
+      new Set(),
+      (a) => a.meta.id === 'wayspring',
+    ).get('wayspring' as AreaId);
+    expect(reached?.has((door.y + 1) * w.width + door.x)).toBe(true);
+    const sign = w.objects.find((o) => o.kind === 'sign' && o.id === 'mending-house-sign');
+    expect(sign).toBeDefined();
+    if (sign) expect(Math.abs(sign.x - door.x) + Math.abs(sign.y - door.y)).toBeLessThanOrEqual(2);
   });
 
   it('has townsfolk who say where to rest, where to catch, where the first hall is, and the trouble', () => {
     const text = byArea('wayspring')
       .flatMap((t) => sayBoxes(t.script).map((b) => b.lines.join(' ')))
       .join('\n');
-    expect(text).toMatch(/rest house/i);
+    expect(text).toMatch(/mending house/i);
+    expect(text).toMatch(/red roof/i);
     expect(text).toMatch(/catch/i);
     expect(text).toMatch(/Canyonmouth/);
     expect(text).toMatch(/Rock/);
@@ -124,7 +149,7 @@ describe('the Starwell intro', () => {
     const said = boxes.map((b) => b.lines.join(' ')).join('\n');
     expect(said).toMatch(/Starwell Desert/); // what the region is like
     expect(said).toMatch(/wells/); // the trouble now (the "Stone Rush" hook)
-    expect(said).toMatch(/rest house/); // where to rest
+    expect(said).toMatch(/mending house is the red roof/); // where to rest
     expect(said).toMatch(/first hall is in Canyonmouth/); // where the first hall is
     expect(said).toMatch(/Rock types/); // what to train for
     // The last box is the goal, in the narrator's voice.
@@ -187,14 +212,28 @@ describe('the Starwell intro', () => {
 });
 
 describe('Starwell towns and routes', () => {
-  it('has a healer and a shop in every town, and six or more townsfolk', () => {
+  it('has a mending house and a store in every town, two folk in each, and six or more townsfolk', () => {
     expect(TOWNS.map((a) => a.meta.id).sort()).toEqual(
       ['canyonmouth', 'fogwharf', 'grassreach', 'oasis-rest', 'starwell', 'wayspring'].sort(),
     );
     for (const t of TOWNS) {
       const id = t.meta.id as string;
-      expect(ofRole(id, 'healer').length, id).toBeGreaterThanOrEqual(1);
-      expect(ofRole(id, 'shop').length, id).toBeGreaterThanOrEqual(1);
+      expect(ofRole(id, 'healer'), id).toEqual([]);
+      expect(ofRole(id, 'shop'), id).toEqual([]);
+      expect(ofRole(mendingHouseId(id), 'healer').length, id).toBe(1);
+      expect(ofRole(storeId(id), 'shop').length, id).toBe(1);
+      // Two folk with tips in each building, each standing in the room.
+      for (const inside of [mendingHouseId(id), storeId(id)]) {
+        const folk = ofRole(inside, 'townsfolk');
+        expect(folk.length, inside).toBe(2);
+        const room = area(inside);
+        for (const f of folk)
+          expect(
+            room.objects.some((o) => o.kind === 'npc' && o.id === f.target),
+            f.id,
+          ).toBe(true);
+      }
+      expect(area(mendingHouseId(id)).objects.some((o) => o.id === SERVICE_NPCS.healer)).toBe(true);
       expect(ofRole(id, 'townsfolk').length, id).toBeGreaterThanOrEqual(6);
     }
   });

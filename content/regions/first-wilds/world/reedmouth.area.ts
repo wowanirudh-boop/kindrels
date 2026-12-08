@@ -2,10 +2,10 @@
  * Reedmouth: the estuary town, where the river becomes the sea. The water hall stands on the
  * north side.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { FIRST_WILDS_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'reedmouth',
   regionId: 'first-wilds',
   kind: 'town',
@@ -25,9 +25,9 @@ export const AREA = defineArea({
     '#hhhHHHHHHHhhhhhhhhhh___hhhhhhhhhhHHHHHHHhh#',
     '##hhhhhhTThhhhhhhhhhh___hhhhhhhhhhHHHHHHHh##',
     '#hhhhhhhhhhhhhhhhhhhh___hhhhhhhhhhhhhhhhhhh#',
-    '#h#hhhhhhhhhhhhhhqqqqqqqqqqqhHHHHhhhHHHHHHh#',
-    '##hhhhhhhhhhhhhhhqqqqqqqqqqqhHHHHhhhHHHHHHh#',
-    '##hhhhhhhhhhhhhhhqqqqqqqqqqqhhhhhhhhkkhkkk##',
+    '#h#hhhhhhhhhhhhhhqqqqqqqqqqqhHHHHhhhHHHHHhh#',
+    '##hhhhhhhhhhhhhhhqqqqqqqqqqqhHHHHhhhHHHHHhh#',
+    '##hhhhhhhhhhhhhhhqqqqqqqqqqqhhhhhhhhkkhkkh##',
     '____________________________________________',
     '____________________________________________',
     '____________________________________________',
@@ -57,7 +57,7 @@ export const AREA = defineArea({
     '    rrrrrrr                       rrrrrrr   ',
     '                                  rrrrrrr   ',
     '                                            ',
-    '                             rrrr   rrrrrr  ',
+    '                             rrrr   rrrrr   ',
     '                                            ',
     '                                            ',
     '                                            ',
@@ -101,15 +101,6 @@ export const AREA = defineArea({
       text: 'Reedmouth Hall: water, and the philosophy of patience.',
     },
     { kind: 'npc', id: 'reedmouth-keeper', x: 19, y: 15, facing: 'right' },
-    { kind: 'npc', id: 'reedmouth-healer', x: 30, y: 14, facing: 'down' },
-    { kind: 'npc', id: 'reedmouth-shop-clerk', x: 38, y: 14, facing: 'down' },
-    {
-      kind: 'sign',
-      id: 'shop-sign',
-      x: 35,
-      y: 14,
-      text: 'Shop: orbs, salves and charms. Paid in coin, not in boats.',
-    },
     { kind: 'npc', id: 'reedmouth-mudlark', x: 5, y: 26, facing: 'right' },
     {
       kind: 'sign',
@@ -122,4 +113,10 @@ export const AREA = defineArea({
     { kind: 'npc', id: 'reedmouth-order-warden', x: 14, y: 8, facing: 'down' },
   ],
   spawn: { x: 2, y: 16, facing: 'right' },
+});
+
+/** The mending house and the store (track WD-first-wilds, `content/_lib/services.ts`). */
+export const AREA = withServices(TOWN, {
+  care: { x: 28, y: 11, sign: { x: 33, y: 14 } },
+  store: { x: 36, y: 11, sign: { x: 41, y: 14 } },
 });

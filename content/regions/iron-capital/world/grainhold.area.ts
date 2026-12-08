@@ -1,10 +1,10 @@
 /**
  * Grainhold (world-regions draft §9): the farm town on the plains. The co-op shed holds the Dune Treads (for the deep sand on the quarry road east: slow without them); the fighting hall stands on the north-east block.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { IRON_CAPITAL_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'grainhold',
   regionId: 'iron-capital',
   kind: 'town',
@@ -27,10 +27,10 @@ export const AREA = defineArea({
     '#....BBBBB..........___....................#',
     '____________________________________________',
     '____________________________________________',
-    '______________________________BBBBBB________',
-    '____BBBBBBBB__________________BBBBBB________',
-    '____BBBBBBBB__________________BBBBBB________',
-    '#...BBBBBBBB........___.BBBB...kk.kk======.#',
+    '______________________________BBBBB_________',
+    '____BBBBBBBB__________________BBBBB_________',
+    '____BBBBBBBB__________________BBBBB_________',
+    '#...BBBBBBBB........___.BBBB...kk.k.======.#',
     '#...................___.BBBB........======.#',
     '#...................___.BBBB........======.#',
     '#.jjjjjjjjjjjjjj....___.....jjjjjjjjjjjjjj.#',
@@ -59,8 +59,8 @@ export const AREA = defineArea({
     '                                            ',
     '                                            ',
     '                                            ',
-    '                              rrrrrr        ',
-    '    rrrrrrrr                  rrrrrr        ',
+    '                              rrrrr         ',
+    '    rrrrrrrr                  rrrrr         ',
     '    rrrrrrrr                                ',
     '                        rrrr                ',
     '                        rrrr                ',
@@ -88,10 +88,6 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'co-op-sign', x: 7, y: 20, text: 'Co-op: sand soles for the quarry road.' },
     { kind: 'item', id: 'treads-crate', x: 9, y: 20, itemId: 'dune-treads' },
     { kind: 'npc', id: 'co-op-clerk', x: 8, y: 20, facing: 'up' },
-    { kind: 'npc', id: 'grainhold-shop-clerk', x: 33, y: 18, facing: 'down' },
-    { kind: 'sign', id: 'shop-sign', x: 29, y: 18, text: 'Shop: orbs, salves and charms.' },
-    { kind: 'npc', id: 'grainhold-healer', x: 39, y: 7, facing: 'down' },
-    { kind: 'sign', id: 'clinic-sign', x: 41, y: 7, text: 'Co-op clinic: the healer is in.' },
     { kind: 'sign', id: 'fair-sign', x: 36, y: 18, text: 'Harvest-fair ground.' },
     { kind: 'npc', id: 'grainhold-farmer', x: 16, y: 10, facing: 'down' },
     { kind: 'npc', id: 'grainhold-kid', x: 18, y: 19, facing: 'right' },
@@ -101,3 +97,6 @@ export const AREA = defineArea({
   ],
   spawn: { x: 21, y: 15, facing: 'down' },
 });
+
+/** The mending house (red roof) and the store (blue roof): track WD-iron-capital, `content/_lib/services.ts`. */
+export const AREA = withServices(TOWN, { care: { x: 37, y: 3 }, store: { x: 30, y: 15 } });

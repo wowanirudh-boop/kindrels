@@ -3,10 +3,10 @@
  * walled yard at the north; its gate faces the main street. The doubles hall stands to the west.
  * The harbour to the south is closed to boats.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { FJORD_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'northsound',
   regionId: 'fjord',
   kind: 'venue',
@@ -30,7 +30,7 @@ export const AREA = defineArea({
     '____________________________________________',
     '____________________________________________',
     '____________________________________________',
-    '##...........kkk..........................##',
+    '##........................................##',
     '##..HHHHH...HHHHH.................HHHHH...##',
     '##..HHHHH...HHHHH.................HHHHH...##',
     '##..HHHHH...HHHHH.................HHHHH...##',
@@ -51,7 +51,7 @@ export const AREA = defineArea({
     '   rrrrrrrrr                     rrrrr      ',
     '   rrrrrrrrr                     rrrrr      ',
     '   rrrrrrrrr                     rrrrr      ',
-    '   rrrrrrrrr                     rrrrr      ',
+    '   rrrrrrrrr                                ',
     '   rrrrrrrrr                                ',
     '                                            ',
     '                                            ',
@@ -63,7 +63,7 @@ export const AREA = defineArea({
     '                                            ',
     '    rrrrr   rrrrr                 rrrrr     ',
     '    rrrrr   rrrrr                 rrrrr     ',
-    '    rrrrr   rrrrr                 rrrrr     ',
+    '    rrrrr                         rrrrr     ',
     '                                            ',
     '                                            ',
     '                                            ',
@@ -81,11 +81,8 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'town-sign', x: 2, y: 11, text: 'Northsound. Head of the fjord.' },
     { kind: 'sign', id: 'arena-sign', x: 19, y: 11, text: 'Northsound Arena: the championship.' },
     { kind: 'sign', id: 'hall-sign', x: 9, y: 10, text: 'Northsound Hall: doubles.' },
-    // Town services and townsfolk (track ENTRY-fjord).
-    { kind: 'npc', id: 'northsound-healer', x: 35, y: 8, facing: 'down' },
-    { kind: 'sign', id: 'mender-sign', x: 37, y: 8, text: 'Arena mender: rest and healing.' },
-    { kind: 'npc', id: 'northsound-shop-clerk', x: 16, y: 16, facing: 'left' },
-    { kind: 'sign', id: 'shop-sign', x: 11, y: 16, text: 'Arena store: orbs, salves and charms.' },
+    // Townsfolk (track ENTRY-fjord). The mending house (red roof) and the store (blue roof)
+    // are stamped on below (track WD-fjord).
     { kind: 'npc', id: 'ferry-pilot', x: 19, y: 21, facing: 'up' },
     { kind: 'npc', id: 'arena-fan', x: 25, y: 11, facing: 'left' },
     { kind: 'npc', id: 'herring-seller', x: 8, y: 20, facing: 'up' },
@@ -95,3 +92,6 @@ export const AREA = defineArea({
   ],
   spawn: { x: 3, y: 12, facing: 'right' },
 });
+
+/** The mending house and the store (track WD-fjord, `content/_lib/services.ts`). */
+export const AREA = withServices(TOWN, { care: { x: 33, y: 4 }, store: { x: 12, y: 16 } });

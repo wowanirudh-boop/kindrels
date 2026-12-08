@@ -6,6 +6,7 @@
  * three plain pointers and the first goal) plays once, at the gate village.
  */
 import { describe, expect, it } from 'vitest';
+import { mendingHouseId, SERVICE_DOOR, storeId } from '../../../content/_lib/services';
 import { TOWN_HEAL_COMMAND } from '../../../content/_lib/townsfolk';
 import { AREA as CAMPUS } from '../../../content/hub/world/campus.area';
 import { TIDEWATER_AREAS, TIDEWATER_REGION } from '../../../content/regions/tidewater/region';
@@ -24,7 +25,6 @@ import { lintScriptTone } from '../../../src/engine/story/tone';
 import { type CompiledArea, TILE_FLAGS } from '../../../src/engine/world/format';
 import { floodFill } from '../../../src/engine/world/validate/reach';
 import { regionPacks } from '../../../src/game/campaign/regions';
-import { SLICE_HEALERS } from '../../../src/game/slice/world';
 import { allAreas } from './allAreas';
 
 const GATE = 'cradlewater';
@@ -91,7 +91,13 @@ describe('the hub arch opens into the gate village', () => {
   it('is a town with no hall, no wild grass, and Stiltmoor straight on to the east', () => {
     const a = area(GATE);
     expect(a.meta.kind).toBe('town');
-    expect(a.warps.filter((w) => w.to.areaId !== 'campus')).toEqual([]);
+    // Its only doors lead into its own mending house and store (track WD-CORE).
+    expect(
+      a.warps
+        .filter((w) => w.to.areaId !== 'campus')
+        .map((w) => w.to.areaId)
+        .sort(),
+    ).toEqual([mendingHouseId(GATE), storeId(GATE)]);
     expect(a.flags.some((f) => (f & TILE_FLAGS.ENCOUNTER) !== 0)).toBe(false);
     expect(a.seams.some((s) => s.areaId === 'stiltmoor')).toBe(true);
     // Stiltmoor keeps its hall, and has no way to the hub of its own any more.
@@ -132,28 +138,30 @@ describe('Tidewater towns', () => {
       const talkable = (x: number, y: number) =>
         NEAR.some(([dx, dy]) => reached.has((y + dy) * a.width + x + dx));
 
-      it('has a healer who heals and sets the respawn here', () => {
-        const healers = here.filter((t) => t.role === 'healer');
-        if (SLICE_HEALERS.some((h) => h.areaId === id)) {
-          // Stiltmoor's healer is the slice's (left alone); no second one.
-          expect(healers).toEqual([]);
-          return;
-        }
+      it('has a mending house with a healer inside who heals and sets the respawn there', () => {
+        const inside = mendingHouseId(id);
+        expect(a.warps.find((w) => w.id === SERVICE_DOOR.care)?.to.areaId).toBe(inside);
+        expect(here.filter((t) => t.role === 'healer')).toEqual([]);
+        const healers = TIDEWATER_TOWNSFOLK.filter((t) => t.areaId === inside && t.role === 'healer');
         expect(healers.length).toBe(1);
         for (const h of healers) {
           expect(h.script.some((c) => c.cmd === TOWN_HEAL_COMMAND)).toBe(true);
-          expect(h.script.some((c) => c.cmd === 'setRespawn' && c.area === id)).toBe(true);
+          expect(h.script.some((c) => c.cmd === 'setRespawn' && c.area === inside)).toBe(true);
         }
       });
 
-      it('has a store clerk at a counter', () => {
-        const shops = here.filter((t) => t.role === 'shop');
+      it('has a store with a clerk at a counter inside', () => {
+        const inside = storeId(id);
+        expect(a.warps.find((w) => w.id === SERVICE_DOOR.store)?.to.areaId).toBe(inside);
+        expect(here.filter((t) => t.role === 'shop')).toEqual([]);
+        const shops = TIDEWATER_TOWNSFOLK.filter((t) => t.areaId === inside && t.role === 'shop');
         expect(shops.length).toBe(1);
+        const store = area(inside);
         for (const s of shops) {
           expect(s.script.some((c) => c.cmd === 'shop' && c.shop === id)).toBe(true);
-          const o = npcs.find((n) => n.id === s.target);
+          const o = store.objects.find((n) => n.kind === 'npc' && n.id === s.target);
           if (!o) throw new Error(`no clerk ${s.target}`);
-          expect(NEAR.some(([dx, dy]) => tileKey(a, o.x + dx, o.y + dy) === 'counter')).toBe(true);
+          expect(NEAR.some(([dx, dy]) => tileKey(store, o.x + dx, o.y + dy) === 'counter')).toBe(true);
         }
       });
 

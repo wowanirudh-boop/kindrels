@@ -3,9 +3,10 @@
  * rope bridge (needs the Grapple Line) spans it to the east ledge and the geothermal gorge. The
  * air hall stands north of the main road.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { TERRACE_LEGEND } from './legend';
-export const AREA = defineArea({
+
+const TOWN = defineArea({
   id: 'ropehang',
   regionId: 'terrace',
   kind: 'town',
@@ -18,10 +19,10 @@ export const AREA = defineArea({
     '#.............................XXXXXXXXXXXX.#',
     '#.......LLLLLLLLLL............XXXXXXXXXXXX.#',
     '#.......LLLLLLLLLL............XXXXXXXXXXXX.#',
-    '#..HHHH.LLLLLLLLLL...HHHHHH...XXXXXXXXXXXX.#',
-    '#..HHHH.LLLLLDLLLL...HHHHHH...XXXXXXXXXXXX.#',
-    '#..HHHHT.....__......HHHHHHT..XXXXXXXXXXXX.#',
-    '#..HHHH......__....T.HHHHHH...XXXXXXXXXXXX.#',
+    '#..HHHH.LLLLLLLLLL...HHHHH....XXXXXXXXXXXX.#',
+    '#..HHHH.LLLLLDLLLL...HHHHH....XXXXXXXXXXXX.#',
+    '#..HHHHT.....__......HHHHH.T..XXXXXXXXXXXX.#',
+    '#..HHHH......__....T.HHHHH....XXXXXXXXXXXX.#',
     '#............__...............XXXXXXXXXXXX.#',
     '#............__.........MMM...XXXXXXXXXXXX.#',
     '#............__.........MMM...XXXXXXXXXXXX.#',
@@ -30,11 +31,11 @@ export const AREA = defineArea({
     '______________________________bbbbbbbbbbbb__',
     '______________________________XXXXXXXXXXXX.#',
     '#.............................XXXXXXXXXXXX.#',
-    '#......................Tkkk...XXXXXXXXXXXX.#',
-    '#..HHHHHH...........HHHHHHH...XXXXXXXXXXXX.#',
-    '#..HHHHHH..HHHHH....HHHHHHH...XXXXXXXXXXXX.#',
-    '#..HHHHHH..HHHHH....HHHHHHH...XXXXXXXXXXXX.#',
-    '#..HHHHHH..HHHHH....HHHHHHH...XXXXXXXXXXXX.#',
+    '#......................T......XXXXXXXXXXXX.#',
+    '#..HHHHHH...........HHHHH.....XXXXXXXXXXXX.#',
+    '#..HHHHHH..HHHHH....HHHHH.....XXXXXXXXXXXX.#',
+    '#..HHHHHH..HHHHH....HHHHH.....XXXXXXXXXXXX.#',
+    '#..HHHHHH..HHHHH....HHHHH.....XXXXXXXXXXXX.#',
     '#..........HHHHH...T...T......XXXXXXXXXXXX.#',
     '#......T................T.....XXXXXXXXXXXX.#',
     '#.............................XXXXXXXXXXXX.#',
@@ -46,10 +47,10 @@ export const AREA = defineArea({
     '                                            ',
     '        rrrrrrrrrr                          ',
     '        rrrrrrrrrr                          ',
-    '   rrrr rrrrrrrrrr   rrrrrr                 ',
-    '   rrrr rrrrrrrrrr   rrrrrr                 ',
-    '   rrrr              rrrrrr                 ',
-    '   rrrr              rrrrrr                 ',
+    '   rrrr rrrrrrrrrr   rrrrr                  ',
+    '   rrrr rrrrrrrrrr   rrrrr                  ',
+    '   rrrr              rrrrr                  ',
+    '   rrrr                                     ',
     '                                            ',
     '                                            ',
     '                                            ',
@@ -59,10 +60,10 @@ export const AREA = defineArea({
     '                                            ',
     '                                            ',
     '                                            ',
-    '   rrrrrr           rrrrrrr                 ',
-    '   rrrrrr  rrrrr    rrrrrrr                 ',
-    '   rrrrrr  rrrrr    rrrrrrr                 ',
-    '   rrrrrr  rrrrr    rrrrrrr                 ',
+    '   rrrrrr           rrrrr                   ',
+    '   rrrrrr  rrrrr    rrrrr                   ',
+    '   rrrrrr  rrrrr    rrrrr                   ',
+    '   rrrrrr  rrrrr                            ',
     '           rrrrr                            ',
     '                                            ',
     '                                            ',
@@ -95,17 +96,8 @@ export const AREA = defineArea({
     },
   ],
   objects: [
-    // Services, townsfolk and travellers (track ENTRY-terrace).
-    { kind: 'npc', id: 'healer', x: 23, y: 9, facing: 'down' },
-    {
-      kind: 'sign',
-      id: 'rest-house-sign',
-      x: 20,
-      y: 9,
-      text: 'Rest house. The healer looks after tired Kindrels, free.',
-    },
-    { kind: 'npc', id: 'shop-clerk', x: 27, y: 17, facing: 'down' },
-    { kind: 'sign', id: 'shop-sign', x: 28, y: 16, text: 'Ropehang stores: last shop before the gorge.' },
+    // Townsfolk (track ENTRY-terrace). The mending house (red roof) and the store (blue roof)
+    // are stamped on below (track WD-terrace, `content/_lib/services.ts`).
     { kind: 'npc', id: 'rope-maker', x: 5, y: 10, facing: 'down' },
     { kind: 'npc', id: 'bridge-runner', x: 18, y: 10, facing: 'down' },
     { kind: 'npc', id: 'goat-herder', x: 9, y: 16, facing: 'right' },
@@ -140,4 +132,10 @@ export const AREA = defineArea({
     y: 13,
     facing: 'right',
   },
+});
+
+/** The mending house and the store (track WD-terrace, `content/_lib/services.ts`). */
+export const AREA = withServices(TOWN, {
+  care: { x: 21, y: 5 },
+  store: { x: 20, y: 18, sign: { x: 21, y: 22 } },
 });

@@ -2,13 +2,14 @@
  * Anchorrest: the meadow-island town of the Lift Wardens (world-regions draft §9). The west path
  * comes in from Tethergreen, the gate village where the university's arch lands (track
  * ENTRY-sky-shelf); Starstone Hall (astra) stands north of the plaza; the east path runs into
- * Meadow Steps. A healer's stall and a shop stand by the north houses. Everything here is open
+ * Meadow Steps. The mending house (red roof) and the store (blue roof) stand
+ * north of the plaza. Everything here is open
  * without items.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { SKY_SHELF_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'anchorrest',
   regionId: 'sky-shelf',
   kind: 'town',
@@ -27,7 +28,7 @@ export const AREA = defineArea({
     '^^^^^ggg.gggggggTLLLLLDLLLLggggggg.gggTg^^^^',
     '^^^^^ggg.ggggg................gggg.ggggg^^^^',
     '^^^^gggT.ggTgg................gTTg.ggTggg^^^',
-    '^^^^ggTgggk.kg................gggggk.kgTTT^^',
+    '^^^^ggTgggg.gg................gggggg.ggTTT^^',
     '^^^ggggggggggg................gggggggggggggg',
     'ggggggggggggggg.............................',
     '............................................',
@@ -58,11 +59,7 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'town-sign', x: 3, y: 12, text: 'Anchorrest.' },
     { kind: 'sign', id: 'hall-sign', x: 20, y: 9, text: 'Starstone Hall: astra.' },
     { kind: 'npc', id: 'arrival-warden', x: 4, y: 18, facing: 'up' },
-    { kind: 'sign', id: 'healer-sign', x: 13, y: 12, text: 'Healer. Free rest for every Kindrel.' },
-    { kind: 'sign', id: 'shop-sign', x: 38, y: 12, text: 'Shop: orbs, salves and charms.' },
     { kind: 'sign', id: 'west-sign', x: 2, y: 17, text: 'West: Tethergreen and the university arch.' },
-    { kind: 'npc', id: 'anchorrest-healer', x: 11, y: 11, facing: 'down' },
-    { kind: 'npc', id: 'anchorrest-shop-clerk', x: 36, y: 11, facing: 'down' },
     { kind: 'npc', id: 'meadow-forager', x: 40, y: 13, facing: 'left' },
     { kind: 'npc', id: 'hall-student', x: 18, y: 10, facing: 'up' },
     { kind: 'npc', id: 'stonemason', x: 14, y: 19, facing: 'up' },
@@ -72,3 +69,6 @@ export const AREA = defineArea({
   ],
   spawn: { x: 2, y: 14, facing: 'right' },
 });
+
+/** The mending house and the store (track WD-sky-shelf, `content/_lib/services.ts`). */
+export const AREA = withServices(TOWN, { care: { x: 6, y: 5 }, store: { x: 32, y: 5 } });

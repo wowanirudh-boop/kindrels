@@ -1,12 +1,14 @@
 /**
  * Barleygate (track ENTRY-terrace): the gate village where the arch from the university opens.
- * It holds no hall and no wild grass: a rest house with the healer by the gate, a shop, a few
- * houses and the steam pool on the square. The greeter meets first-time arrivals (the region
- * intro, `../story/intro.ts`); the road runs east into Stepvale, where the first hall stands.
+ * It holds no hall and no wild grass: the mending house (red roof, the healer inside) a few
+ * steps from the gate, the store (blue roof), a few houses and the steam pool on the square. The
+ * greeter meets first-time arrivals (the region intro, `../story/intro.ts`); the road runs east
+ * into Stepvale, where the first hall stands.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { TERRACE_LEGEND } from './legend';
-export const AREA = defineArea({
+
+const TOWN = defineArea({
   id: 'barleygate',
   regionId: 'terrace',
   kind: 'town',
@@ -16,11 +18,11 @@ export const AREA = defineArea({
   ground: [
     'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
     'T...........T................T.....T',
-    'T..HHHHHH.....HHHHHHH....HHHHH.....T',
-    'T..HHHHHH.....HHHHHHH....HHHHH..T..T',
-    'T..HHHHHH.....HHHHHHH....HHHHH.....T',
-    'T..HHHHHH.....HHHHHHH....HHHHH.....T',
-    'T.................kkk..............T',
+    'T..HHHHH.......HHHHH.....HHHHH.....T',
+    'T..HHHHH.......HHHHH.....HHHHH..T..T',
+    'T..HHHHH.......HHHHH.....HHHHH.....T',
+    'T..HHHHH.......HHHHH.....HHHHH.....T',
+    'T..................................T',
     'T..........................Y..Y..Y.T',
     'T..............MM..................T',
     'T..............MM..................T',
@@ -37,10 +39,10 @@ export const AREA = defineArea({
   overhead: [
     '                                    ',
     '                                    ',
-    '   rrrrrr     rrrrrrr    rrrrr      ',
-    '   rrrrrr     rrrrrrr    rrrrr      ',
-    '   rrrrrr     rrrrrrr    rrrrr      ',
-    '   rrrrrr     rrrrrrr    rrrrr      ',
+    '   rrrrr       rrrrr     rrrrr      ',
+    '   rrrrr       rrrrr     rrrrr      ',
+    '   rrrrr       rrrrr     rrrrr      ',
+    '                         rrrrr      ',
     '                                    ',
     '                                    ',
     '                                    ',
@@ -59,9 +61,8 @@ export const AREA = defineArea({
   gates: [{ id: 'to-hub', x: 0, y: 10, to: { areaId: 'campus', warpId: 'terrace-arch' }, leadsTo: 'hub' }],
   seams: [{ edge: 'right', areaId: 'stepvale', offset: 3, range: [10, 12] }],
   objects: [
-    // The services: the rest house's healer (north-west) and the shop counter (north).
-    { kind: 'npc', id: 'healer', x: 6, y: 6, facing: 'down' },
-    { kind: 'npc', id: 'shop-clerk', x: 17, y: 6, facing: 'down' },
+    // The services: the mending house (north-west, by the gate) and the store (north) are
+    // stamped on below.
     // The greeter, a step from the gate.
     { kind: 'npc', id: 'gate-greeter', x: 4, y: 9, facing: 'left' },
     // Townsfolk.
@@ -76,20 +77,6 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'town-sign', x: 2, y: 9, text: 'Barleygate. Gate to the Terrace Highlands.' },
     {
       kind: 'sign',
-      id: 'rest-house-sign',
-      x: 9,
-      y: 6,
-      text: 'Rest house. The healer looks after tired Kindrels, free.',
-    },
-    {
-      kind: 'sign',
-      id: 'shop-sign',
-      x: 13,
-      y: 6,
-      text: 'Barleygate stores: Field Orbs, salves and supplies.',
-    },
-    {
-      kind: 'sign',
       id: 'road-sign',
       x: 33,
       y: 9,
@@ -97,4 +84,10 @@ export const AREA = defineArea({
     },
   ],
   spawn: { x: 1, y: 10, facing: 'right' },
+});
+
+/** The mending house and the store (track WD-terrace, `content/_lib/services.ts`). */
+export const AREA = withServices(TOWN, {
+  care: { x: 3, y: 2 },
+  store: { x: 15, y: 2 },
 });

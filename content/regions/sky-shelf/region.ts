@@ -2,11 +2,12 @@
  * Sky Shelf (world-regions draft §9; track R6). The first advanced region: islands floating on
  * Astra stone at different altitudes and latitudes, linked by gondolas and wind lifts.
  *
- * Twenty-two areas: the gate village Tethergreen, where the university's arch lands (track
+ * Thirty-four areas: the gate village Tethergreen, where the university's arch lands (track
  * ENTRY-sky-shelf), five towns (Anchorrest, Driftmere, Lattice, Undershore and the venue,
  * Halo Spire), seven routes, five hall buildings (interiors and doors only; the hall
  * definitions, trainers and masters are track T24's), the Lattice Works laboratory (a story
- * dungeon: shell and hooks only) and three underground areas, the hollow core.
+ * dungeon: shell and hooks only), three underground areas, the hollow core, and a mending house
+ * and a store behind a door in each of the six towns (track WD-sky-shelf).
  *
  * Plain data, not a registry pack, as in the Tidewater slice: the game and the tests read this
  * module directly. The full `validateRegion` runs on it with no skipped codes.
@@ -50,9 +51,20 @@ export const SKY_SHELF_UNDERGROUND_AREAS = [
   'hollow-core-root',
 ] as const;
 
+/**
+ * The mending house and the store of every town, the gate village included (track WD-sky-shelf,
+ * owner direction v0.62): interiors from `content/_lib/services.ts`, entered through a door on
+ * the town map.
+ */
+export const SKY_SHELF_SERVICE_AREAS = [SKY_SHELF_GATE_VILLAGE, ...SKY_SHELF_TOWNS].flatMap((t) => [
+  `${t}-mending-house` as const,
+  `${t}-store` as const,
+]);
+
 export const SKY_SHELF_AREAS = [
   SKY_SHELF_GATE_VILLAGE,
   ...SKY_SHELF_TOWNS,
+  ...SKY_SHELF_SERVICE_AREAS,
   ...SKY_SHELF_ROUTES,
   ...SKY_SHELF_HALL_AREAS,
   ...SKY_SHELF_LAB_AREAS,

@@ -1,10 +1,10 @@
 /**
  * Foundry Ward (world-regions draft §9): the capital's forge district over the geothermal field, once the region gate. Since track ENTRY-iron-capital the hub arch opens on Cinder Gate, the village to the west. The metal hall (the region's first) stands on the north-east block, the metro stair on the south side; the avenues lead north to the geothermal routes, east to the Old Quarter and south to the Canal Ward.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { IRON_CAPITAL_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'foundry-ward',
   regionId: 'iron-capital',
   kind: 'town',
@@ -15,12 +15,12 @@ export const AREA = defineArea({
     '##################_______###################',
     '#...................___....................#',
     '#...L..L..L...L.....___....................#',
-    '#..BBBBBBBB..BBBB...___.......BBBBBBBBBB...#',
-    '#..BBBBBBBB..BBBB...___.......BBBBBBBBBB...#',
-    '#..BBBBBBBB..BBBB...___.......BBBBBBBBBB...#',
-    '#..BBBBBBBB..BBBB...___.......BBBBBBBBBB...#',
-    '#..BBBBBBBB..BBBB...___.......BBBBBBBBBB...#',
-    '#...kk.kk...........___.......BBBBBDBBBB...#',
+    '#...................___.......BBBBBBBBBB...#',
+    '#...................___.......BBBBBBBBBB...#',
+    '#...................___.......BBBBBBBBBB...#',
+    '#...................___.......BBBBBBBBBB...#',
+    '#...................___.......BBBBBBBBBB...#',
+    '#...................___.......BBBBBDBBBB...#',
     '#...................___....................#',
     '#...................___...iii..............#',
     '#.......ii..........___...iii.......ii.....#',
@@ -47,10 +47,10 @@ export const AREA = defineArea({
     '                                            ',
     '                                            ',
     '                                            ',
-    '   rrrrrrrr  rrrr             rrrrrrrrrr    ',
-    '   rrrrrrrr  rrrr             rrrrrrrrrr    ',
-    '   rrrrrrrr  rrrr             rrrrrrrrrr    ',
-    '   rrrrrrrr  rrrr             rrrrrrrrrr    ',
+    '                              rrrrrrrrrr    ',
+    '                              rrrrrrrrrr    ',
+    '                              rrrrrrrrrr    ',
+    '                              rrrrrrrrrr    ',
     '                              rrrrrrrrrr    ',
     '                                            ',
     '                                            ',
@@ -96,10 +96,6 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'hall-sign', x: 33, y: 9, text: 'Foundry Hall: metal.' },
     { kind: 'sign', id: 'metro-sign', x: 24, y: 26, text: 'Metro: Foundry stop.' },
     { kind: 'npc', id: 'gate-warden', x: 3, y: 16, facing: 'right' },
-    { kind: 'npc', id: 'foundry-shop-clerk', x: 6, y: 8, facing: 'down' },
-    { kind: 'sign', id: 'shop-sign', x: 10, y: 8, text: 'Shop: orbs, salves and charms.' },
-    { kind: 'npc', id: 'foundry-healer', x: 14, y: 8, facing: 'down' },
-    { kind: 'sign', id: 'clinic-sign', x: 16, y: 8, text: 'Forge clinic: the healer is in.' },
     {
       kind: 'sign',
       id: 'road-sign',
@@ -116,3 +112,6 @@ export const AREA = defineArea({
   ],
   spawn: { x: 2, y: 15, facing: 'right' },
 });
+
+/** The mending house (red roof) and the store (blue roof): track WD-iron-capital, `content/_lib/services.ts`. */
+export const AREA = withServices(TOWN, { care: { x: 12, y: 4 }, store: { x: 4, y: 4 } });

@@ -38,7 +38,7 @@ export const TERRACE_INTRO_BOXES: readonly (readonly string[])[] = [
   ],
   ['Odd year, though. The glacier lake keeps rising,', 'and warm air drifts down from the ice caves.'],
   ['The keepers at Mistcloister may know why.', 'That’s a climb for later.'],
-  ['Tired Kindrels? The healer is in the rest house,', 'right here by the gate. It’s free.'],
+  ['Tired Kindrels? The healer is in the mending house,', 'the red roof right by the gate. Rest is free.'],
   ['Wild Kindrels live in the barley fields past Stepvale.', 'Catch a Fire or Fighting type there.'],
   ['First goal: head east to Stepvale. Its hall tests stamina', 'against Grass and Normal types. Good luck!'],
 ];

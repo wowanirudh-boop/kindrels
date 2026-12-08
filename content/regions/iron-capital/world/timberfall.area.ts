@@ -1,10 +1,10 @@
 /**
  * Timberfall (world-regions draft §9): the logging town at the forest edge. The fire endurance hall stands on the north block, by the charcoal kilns; the sawmill road comes in from the west.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { IRON_CAPITAL_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'timberfall',
   regionId: 'iron-capital',
   kind: 'town',
@@ -15,11 +15,11 @@ export const AREA = defineArea({
     'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
     'Tppppppppppppppppppp___ppppppppppppppppppppT',
     'TpTTTTTTpppppppppppp___ppppppppppppppppppppT',
-    'TpTTTTTTppBBBBBBBBpp___ppBBBBBBBBBBppppppppT',
-    'TpTTTTTTppBBBBBBBBpp___ppBBBBBBBBBBppLppLppT',
-    'TpTTTTTTppBBBBBBBBpp___ppBBBBBBBBBBppppppppT',
-    'TpTTTTTTppBBBBBBBBpp___ppBBBBBBBBBBppppppppT',
-    'TpTTTTTTppBBBBBBBBpp___ppBBBBBBBBBBppppppppT',
+    'TpTTTTTTpppppppppppp___ppBBBBBBBBBBppppppppT',
+    'TpTTTTTTpppppppppppp___ppBBBBBBBBBBppLppLppT',
+    'TpTTTTTTpppppppppppp___ppBBBBBBBBBBppppppppT',
+    'TpTTTTTTpppppppppppp___ppBBBBBBBBBBppppppppT',
+    'TpTTTTTTpppppppppppp___ppBBBBBBBBBBppppppppT',
     'TpTTTTTTpppppppppppp___ppBBBBBDBBBBppppppppT',
     'TpTTTTTTpppppppppppp___pppppppppppppBBBBBBpT',
     'TpTTTTTTpppppppppppp___pppppppppppppBBBBBBpT',
@@ -34,7 +34,7 @@ export const AREA = defineArea({
     'Tppppppppppppppppppp___pBBBBBppppppppppppppT',
     'TpTTTTTTTTppOOOOOOpp___pBBBBBpppppTTTTTTTTpT',
     'TpTTTTTTTTppOOOOOOpp___pBBBBBpppppTTTTTTTTpT',
-    'TpTTTTTTTTppOOOOOOpp___pkkpkkpppppTTTTTTTTpT',
+    'TpTTTTTTTTppOOOOOOpp___pppppppppppTTTTTTTTpT',
     'TpTTTTTTTTpppppppppp___pppppppppppTTTTTTTTpT',
     'TpTTTTTTTTppBBBBBBpp___pppppppppppTTTTTTTTpT',
     'TpTTTTTTTTppBBBBBBpp___pppppppppppTTTTTTTTpT',
@@ -47,10 +47,10 @@ export const AREA = defineArea({
     '                                            ',
     '                                            ',
     '                                            ',
-    '          rrrrrrrr       rrrrrrrrrr         ',
-    '          rrrrrrrr       rrrrrrrrrr         ',
-    '          rrrrrrrr       rrrrrrrrrr         ',
-    '          rrrrrrrr       rrrrrrrrrr         ',
+    '                         rrrrrrrrrr         ',
+    '                         rrrrrrrrrr         ',
+    '                         rrrrrrrrrr         ',
+    '                         rrrrrrrrrr         ',
     '                         rrrrrrrrrr         ',
     '                                            ',
     '                                    rrrrrr  ',
@@ -82,10 +82,6 @@ export const AREA = defineArea({
   objects: [
     { kind: 'sign', id: 'town-sign', x: 3, y: 14, text: 'Timberfall.' },
     { kind: 'sign', id: 'hall-sign', x: 28, y: 10, text: 'Timberfall Hall: fire endurance.' },
-    { kind: 'npc', id: 'timberfall-shop-clerk', x: 26, y: 22, facing: 'down' },
-    { kind: 'sign', id: 'shop-sign', x: 29, y: 22, text: 'Shop: orbs, salves and charms.' },
-    { kind: 'npc', id: 'timberfall-healer', x: 11, y: 8, facing: 'down' },
-    { kind: 'sign', id: 'clinic-sign', x: 9, y: 8, text: 'Mill clinic: the healer is in.' },
     { kind: 'sign', id: 'kiln-sign', x: 38, y: 6, text: 'Charcoal kilns: the hall fires start here.' },
     { kind: 'sign', id: 'sawmill-sign', x: 11, y: 23, text: 'Sawmill: logs in, planks out.' },
     { kind: 'npc', id: 'kiln-stoker', x: 39, y: 6, facing: 'down' },
@@ -97,3 +93,6 @@ export const AREA = defineArea({
   ],
   spawn: { x: 21, y: 15, facing: 'down' },
 });
+
+/** The mending house (red roof) and the store (blue roof): track WD-iron-capital, `content/_lib/services.ts`. */
+export const AREA = withServices(TOWN, { care: { x: 11, y: 4 }, store: { x: 24, y: 19 } });

@@ -3,10 +3,10 @@
  * arena court fills its north half; the vent stair from the lava tubes comes up in the south-west.
  * No script yet: the venue hook is named in scripts.ts.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { CANOPY_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'sunspire',
   regionId: 'canopy',
   kind: 'venue',
@@ -35,7 +35,7 @@ export const AREA = defineArea({
     '#VppHHHHHppppppppppppppppppppppppppHHHHHppV#',
     '#VppHHHHHppppppppppppppppppppppppppHHHHHppV#',
     '##ppHHHHHppppppppppppppppppppppppppHHHHHppV#',
-    '#Vpppppppppppppppppppppppppppppppppkk.kkppV#',
+    '#VppppppppppppppppppppppppppppppppppppppppV#',
     '#VppppppppppppppppppppppppppppppppppppppppV#',
     '#VppppppppppppppppppppppppppppppppppppppppV#',
     '#VppppDpppppppppppppppppppppppppppppppppppV#',
@@ -85,10 +85,6 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'venue-sign', x: 20, y: 15, text: 'Sunspire Arena: the championship.' },
     { kind: 'sign', id: 'town-sign', x: 8, y: 22, text: 'Sunspire.' },
     // Services and townsfolk (track ENTRY-canopy).
-    { kind: 'npc', id: 'sunspire-healer', x: 6, y: 21, facing: 'down' },
-    { kind: 'sign', id: 'rest-house-sign', x: 4, y: 21, text: 'Rest house: the healer.' },
-    { kind: 'npc', id: 'sunspire-shop-clerk', x: 37, y: 21, facing: 'down' },
-    { kind: 'sign', id: 'shop-sign', x: 40, y: 21, text: 'Sunspire store: orbs, salves and charms.' },
     { kind: 'npc', id: 'sunspire-fan', x: 14, y: 17, facing: 'up' },
     { kind: 'npc', id: 'sunspire-runner', x: 28, y: 17, facing: 'up' },
     { kind: 'npc', id: 'sunspire-stoker', x: 15, y: 25, facing: 'up' },
@@ -97,4 +93,10 @@ export const AREA = defineArea({
     { kind: 'npc', id: 'sunspire-kid', x: 30, y: 26, facing: 'up' },
   ],
   spawn: { x: 6, y: 22, facing: 'down' },
+});
+
+/** The mending house (red roof, west) and the store (blue roof, east) either side of the plaza (track WD-CANOPY). */
+export const AREA = withServices(TOWN, {
+  care: { x: 4, y: 17, sign: { x: 5, y: 21 } },
+  store: { x: 35, y: 17 },
 });

@@ -3,10 +3,10 @@
  * village (track ENTRY-first-wilds moved the hub gate there). The first hall stands on the
  * north side; the road runs west to Wayhearth and east into Cinderfall Road.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { FIRST_WILDS_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'emberroot',
   regionId: 'first-wilds',
   kind: 'town',
@@ -25,9 +25,9 @@ export const AREA = defineArea({
     'llbbbHHHHHHHbbbbbbbbbbb___bbbbbbbbHHHHHHHbHHHHll',
     'lbbbbHHHHHHHbbbbbbbbbbb___bbbbbbbbHHHHHHHbHHHHll',
     'llbbbbbbbbbbbbbbbvbbbbb___bbbbbvbbbbbbbbbbbbbbbl',
-    'llbbbbbbbbbbbHHHHHbPPPPPPPPPPPbbbbbbbHHHHHHbbbll',
-    'lbbbbbbbbbbbvHHHHHbPPPPPPPPPPPbbbbbbvHHHHHHbbbbl',
-    'llbbbbbbbbbbbHHHHHbPPPPPPPPPPPbbbbbbbkkbkkkbbbll',
+    'llbbbbbbbbbbbHHHHHbPPPPPPPPPPPbbbbbbbHHHHHbbbbll',
+    'lbbbbbbbbbbbvHHHHHbPPPPPPPPPPPbbbbbbvHHHHHbbbbbl',
+    'llbbbbbbbbbbbHHHHHbPPPPPPPPPPPbbbbbbbkkbkkbbbbll',
     'llbbbbbbbbbbbbbbbbbPPPPPPPPPPPbbbbbbbbbbbbbbbbbl',
     '___________________PPPPPPPPPPP__________________',
     '___________________PPPPPPPPPPP__________________',
@@ -59,7 +59,7 @@ export const AREA = defineArea({
     '     rrrrrrr                      rrrrrrr rrrr  ',
     '     rrrrrrr                      rrrrrrr       ',
     '                                                ',
-    '             rrrrr                   rrrrrr     ',
+    '             rrrrr                   rrrrr      ',
     '             rrrrr                              ',
     '                                                ',
     '                                                ',
@@ -106,22 +106,6 @@ export const AREA = defineArea({
     },
     { kind: 'npc', id: 'emberroot-keeper', x: 21, y: 13, facing: 'down' },
     { kind: 'npc', id: 'ember-wayfarer', x: 33, y: 14, facing: 'left' },
-    { kind: 'npc', id: 'emberroot-healer', x: 15, y: 14, facing: 'down' },
-    {
-      kind: 'sign',
-      id: 'healer-sign',
-      x: 17,
-      y: 14,
-      text: 'Healer: rest for weary Kindrels, warm as the vents.',
-    },
-    { kind: 'npc', id: 'emberroot-shop-clerk', x: 39, y: 13, facing: 'down' },
-    {
-      kind: 'sign',
-      id: 'shop-sign',
-      x: 36,
-      y: 14,
-      text: 'Shop: orbs, salves and charms. Ash brushed off at the counter.',
-    },
     { kind: 'npc', id: 'emberroot-order-warden', x: 27, y: 10, facing: 'left' },
     { kind: 'npc', id: 'emberroot-ash-kid', x: 12, y: 19, facing: 'down' },
     { kind: 'npc', id: 'emberroot-vent-forager', x: 32, y: 26, facing: 'left' },
@@ -136,3 +120,6 @@ export const AREA = defineArea({
   ],
   spawn: { x: 2, y: 16, facing: 'right' },
 });
+
+/** The mending house and the store (track WD-first-wilds, `content/_lib/services.ts`). */
+export const AREA = withServices(TOWN, { care: { x: 13, y: 10 }, store: { x: 37, y: 10 } });

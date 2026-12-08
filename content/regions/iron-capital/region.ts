@@ -45,6 +45,24 @@ export const IRON_CAPITAL_AREAS = [
   'quarry-hall',
   'portwatch-hall',
   'timberfall-hall',
+  // The mending house and the store of every town (track WD-iron-capital, owner direction
+  // v0.62): interiors from `content/_lib/services.ts`, entered through a door on the town map.
+  'cinder-gate-mending-house',
+  'cinder-gate-store',
+  'foundry-ward-mending-house',
+  'foundry-ward-store',
+  'canal-ward-mending-house',
+  'canal-ward-store',
+  'old-quarter-mending-house',
+  'old-quarter-store',
+  'grainhold-mending-house',
+  'grainhold-store',
+  'quarrytown-mending-house',
+  'quarrytown-store',
+  'portwatch-mending-house',
+  'portwatch-store',
+  'timberfall-mending-house',
+  'timberfall-store',
 ] as const;
 
 /**

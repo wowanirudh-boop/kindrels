@@ -2,7 +2,7 @@
  * The Canopy Ruins (world-regions draft §9; track R5 builds the whole region world). Signature
  * landscape: the rainforest canopy and ruins.
  *
- * Twenty-three areas: six towns (Mossgate, the gate village from the hub; Rootfall, Highbough,
+ * Twenty-three areas (plus twelve service interiors, `CANOPY_SERVICE_AREAS`): six towns (Mossgate, the gate village from the hub; Rootfall, Highbough,
  * Sinkward, Reefmouth; Sunspire the venue), eight routes in six climates, three underground areas and six hall buildings
  * (interiors and doors only; hall trainers and masters are other tracks'). The venue is Sunspire.
  * The hall definitions (`hallIds`) are track T24's (`trainers/halls.ts`), in story order.
@@ -35,6 +35,26 @@ export const CANOPY_AREAS = [
   'great-sinkhole',
   'river-caves',
   'lava-tubes',
+] as const;
+
+/**
+ * The mending house and the store of every town, in walking order (track WD-CANOPY, owner
+ * direction v0.62): interiors from `content/_lib/services.ts`, entered through a door on the
+ * town map.
+ */
+export const CANOPY_SERVICE_AREAS = [
+  'mossgate-mending-house',
+  'mossgate-store',
+  'rootfall-mending-house',
+  'rootfall-store',
+  'highbough-mending-house',
+  'highbough-store',
+  'reefmouth-mending-house',
+  'reefmouth-store',
+  'sinkward-mending-house',
+  'sinkward-store',
+  'sunspire-mending-house',
+  'sunspire-store',
 ] as const;
 
 /** The six hall buildings, in the story order of the sketch: bug/grass, ruin dragon, electric, stealth/status, terra, terrain control. */

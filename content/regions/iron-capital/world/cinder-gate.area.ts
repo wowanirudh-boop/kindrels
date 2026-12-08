@@ -1,14 +1,15 @@
 /**
  * Cinder Gate (track ENTRY-iron-capital): the small, friendly village between the hub's Iron
  * Capital arch and the Foundry Ward. Foundry Ward holds the region's first hall (metal), so the
- * player now arrives here first: a healer's clinic counter (north-west), a shop counter
- * (north-east), a notice board and the people who meet travellers off the lift. No wild grass and
- * no trainers. The road runs east into the Foundry Ward.
+ * player now arrives here first: the mending house (red roof, north-west, a short walk up from
+ * the gate, with the healer inside), the store (blue roof, north-east), a notice board and the
+ * people who meet travellers off the lift. No wild grass and no trainers. The road runs east
+ * into the Foundry Ward.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { IRON_CAPITAL_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'cinder-gate',
   regionId: 'iron-capital',
   kind: 'town',
@@ -18,11 +19,11 @@ export const AREA = defineArea({
   ground: [
     '################################',
     '#..............................#',
-    '#..BBBBBB....L.....BBBBBBBB....#',
-    '#..BBBBBB..........BBBBBBBB....#',
-    '#..BBBBBB..........BBBBBBBB....#',
-    '#..BBBBBB..........BBBBBBBB....#',
-    '#...kk.kk..........kk.kk.......#',
+    '#............L.....BBBBB.......#',
+    '#..................BBBBB.......#',
+    '#..................BBBBB.......#',
+    '#..BBBBB...........BBBBB.......#',
+    '#..............................#',
     '#..............................#',
     '#..........ii..................#',
     '#..............................#',
@@ -44,9 +45,9 @@ export const AREA = defineArea({
   overhead: [
     '                                ',
     '                                ',
-    '   rrrrrr          rrrrrrrr     ',
-    '   rrrrrr          rrrrrrrr     ',
-    '   rrrrrr          rrrrrrrr     ',
+    '                   rrrrr        ',
+    '                   rrrrr        ',
+    '                   rrrrr        ',
     '                                ',
     '                                ',
     '                                ',
@@ -88,15 +89,13 @@ export const AREA = defineArea({
     },
   ],
   objects: [
-    { kind: 'sign', id: 'town-sign', x: 2, y: 10, text: 'Cinder Gate. Welcome to the Iron Capital.' },
     {
       kind: 'sign',
-      id: 'clinic-sign',
-      x: 9,
-      y: 6,
-      text: 'Clinic: the healer is in. Free care for every team.',
+      id: 'town-sign',
+      x: 2,
+      y: 10,
+      text: 'Cinder Gate. Mending house: the red roof just north. Store: the blue roof.',
     },
-    { kind: 'sign', id: 'shop-sign', x: 25, y: 6, text: 'Shop: orbs, salves and charms.' },
     {
       kind: 'sign',
       id: 'notice-board',
@@ -111,8 +110,6 @@ export const AREA = defineArea({
       y: 10,
       text: 'East: Foundry Ward. First hall (metal). Smelter Road and wild Kindrels to its north.',
     },
-    { kind: 'npc', id: 'cinder-healer', x: 6, y: 6, facing: 'down' },
-    { kind: 'npc', id: 'cinder-shop-clerk', x: 21, y: 6, facing: 'down' },
     { kind: 'npc', id: 'gate-greeter', x: 4, y: 9, facing: 'down' },
     { kind: 'npc', id: 'cinder-porter', x: 10, y: 9, facing: 'down' },
     { kind: 'npc', id: 'cinder-notice-reader', x: 16, y: 9, facing: 'up' },
@@ -124,3 +121,6 @@ export const AREA = defineArea({
   ],
   spawn: { x: 2, y: 12, facing: 'right' },
 });
+
+/** The mending house (red roof) and the store (blue roof): track WD-iron-capital, `content/_lib/services.ts`. */
+export const AREA = withServices(TOWN, { care: { x: 3, y: 5 }, store: { x: 19, y: 2 } });

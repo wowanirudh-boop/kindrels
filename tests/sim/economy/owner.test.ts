@@ -1,7 +1,8 @@
 /**
- * The owner's economy rules (M6, 2026-12-07): one currency; no income from wild battles; a
- * lost trainer battle costs exactly the prize it would have paid; money never goes below 0;
- * defeated trainers pay once.
+ * The owner's economy rules (M6, 2026-12-07): one currency; no income from wild battles; money
+ * never goes below 0; defeated trainers pay once. A lost trainer battle costs the prize it would
+ * have paid, capped since owner direction v0.62 (a gentle whiteout): at most `LOSS_FEE_SHARE_PCT`
+ * per cent of the wallet and at most `LOSS_FEE_CAP` marks.
  */
 import { describe, expect, it } from 'vitest';
 import { ROLE_PRIZE_BASE } from '../../../content/economy/prizes';
@@ -12,7 +13,10 @@ import {
   type BattleSettledOutcome,
   credit,
   debit,
+  LOSS_FEE_CAP,
+  LOSS_FEE_SHARE_PCT,
   LOSS_FLOOR,
+  lossFeeCap,
   lossPenalty,
   MAX_MARKS,
   newWallet,
@@ -63,12 +67,12 @@ describe('economy owner rules (M6)', () => {
           const p = prizeFor({ role }, { k, difficulty });
           expect(Number.isInteger(p) && p > 0, `${role} k${k}`).toBe(true);
           expect(lossPenalty({ role }, { k, difficulty })).toBe(p);
-          // A loss with enough money costs exactly the prize a win would have paid.
+          // A loss costs the prize a win would have paid, but never more than the cap (v0.62).
           const rich = newWallet(MAX_MARKS);
           const win = settleBattle(rich, outcome(role, true), { k, difficulty });
           const loss = settleBattle(rich, outcome(role, false), { k, difficulty });
           expect(win.delta).toBe(p);
-          expect(loss.delta).toBe(-p);
+          expect(loss.delta).toBe(-Math.min(p, lossFeeCap(rich)));
           expect(loss.atStake).toBe(win.atStake);
         }
     }
@@ -92,16 +96,31 @@ describe('economy owner rules (M6)', () => {
     expect(at('councillor')).toBeGreaterThan(at('entrantS'));
   });
 
+  it('keeps a whiteout gentle: a small share of the wallet, capped (owner direction v0.62)', () => {
+    expect(LOSS_FEE_CAP).toBe(200);
+    expect(LOSS_FEE_SHARE_PCT).toBe(10);
+    // The champion's prize is in the thousands; a loss costs at most the cap.
+    const rich = settleBattle(newWallet(50_000), outcome('champion', false), { k: 8 });
+    expect(rich.delta).toBe(-200);
+    // A starting wallet (1000 marks) loses at most a tenth of it.
+    expect(settleBattle(newWallet(1000), outcome('hallMaster', false), { k: 0 }).delta).toBe(-100);
+    // A route loss never costs more than the route's prize.
+    const route = prizeFor({ role: 'route' }, { k: 0 });
+    expect(settleBattle(newWallet(MAX_MARKS), outcome('route', false), { k: 0 }).delta).toBe(
+      -Math.min(route, 200),
+    );
+  });
+
   it('never takes money below 0', () => {
     expect(LOSS_FLOOR).toBe(0);
     const poor = newWallet(50);
     const s = settleBattle(poor, outcome('champion', false), { k: 8 });
-    expect(s.wallet.marks).toBe(0);
-    expect(s.delta).toBe(-50);
+    expect(s.wallet.marks).toBe(45);
+    expect(s.delta).toBe(-5);
     expect(s.atStake).toBe(prizeFor({ role: 'champion' }, { k: 8 }));
-    const again = settleBattle(s.wallet, outcome('champion', false), { k: 8 });
-    expect(again.wallet.marks).toBe(0);
-    expect(again.delta).toBe(0);
+    const broke = settleBattle(newWallet(0), outcome('champion', false), { k: 8 });
+    expect(broke.wallet.marks).toBe(0);
+    expect(broke.delta).toBe(0);
     expect(debit(newWallet(0), 10)).toEqual({ wallet: newWallet(0), taken: 0 });
     expect(spend(newWallet(99), 100)).toBeNull();
     expect(() => credit(newWallet(0), -1)).toThrow(RangeError);
@@ -139,17 +158,19 @@ describe('economy owner rules (M6)', () => {
         prizeKey: `tidewater-council-${i}`,
       });
     const p = prizeFor({ role: 'councillor' }, ctx);
+    // Each loss costs the capped fee (v0.62), not the prize.
+    const fee = Math.min(p, LOSS_FEE_CAP ?? p);
     let w = newWallet(30_000);
     w = settleBattle(w, council(0, true), ctx).wallet;
     w = settleBattle(w, council(1, true), ctx).wallet;
     w = settleBattle(w, council(2, false), ctx).wallet;
-    expect(w.marks).toBe(30_000 + p);
+    expect(w.marks).toBe(30_000 + 2 * p - fee);
     for (let round = 0; round < 5; round++) {
       w = settleBattle(w, council(0, true), ctx).wallet;
       w = settleBattle(w, council(1, true), ctx).wallet;
       w = settleBattle(w, council(2, false), ctx).wallet;
     }
-    expect(w.marks).toBe(30_000 + p - 5 * p);
+    expect(w.marks).toBe(30_000 + 2 * p - 6 * fee);
     // Losing a battle already paid costs what a win would pay now: nothing.
     const replayLoss = settleBattle(w, council(0, false), ctx);
     expect(replayLoss).toMatchObject({ delta: 0, atStake: 0 });

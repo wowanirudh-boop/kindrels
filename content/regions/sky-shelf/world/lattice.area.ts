@@ -3,10 +3,10 @@
  * the Lattice Works (a story dungeon, hooks only); Mindforge Hall (psychic and metal) stands north of the plaza.
  * The engineer by the west path hands over the Glow Lantern.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { SKY_SHELF_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'lattice',
   regionId: 'sky-shelf',
   kind: 'town',
@@ -33,7 +33,7 @@ export const AREA = defineArea({
     '............................ooooooooooo^',
     'oooooooooooooo..............#o#oooooooo^',
     '^^^ooooooooo................oooooooooo^^',
-    '^^^ok.koooooooo#oooooooooooooook.ko#oo^^',
+    '^^^oo.ooooooooo#oooooooooooooooo.oo#oo^^',
     '^^^^ooooooooooo#ooo#ooooooooooo#ooooo^^^',
     '^^^^oHHHHH#o#oooooooooooooooooHHHHHoo^^^',
     '^^^^^HHHHHooooooooo#ooo#ooooooHHHHHo^^^^',
@@ -57,10 +57,6 @@ export const AREA = defineArea({
     { kind: 'npc', id: 'engineer', x: 8, y: 15, facing: 'right' },
     { kind: 'item', id: 'lamp-crate', x: 10, y: 15, itemId: 'glow-lantern', via: 'npc' },
     { kind: 'npc', id: 'arrival-warden', x: 3, y: 18, facing: 'up' },
-    { kind: 'sign', id: 'healer-sign', x: 7, y: 18, text: 'Healer. Free rest for every Kindrel.' },
-    { kind: 'sign', id: 'shop-sign', x: 30, y: 18, text: 'Shop: orbs, salves and charms.' },
-    { kind: 'npc', id: 'lattice-healer', x: 5, y: 19, facing: 'down' },
-    { kind: 'npc', id: 'lattice-shop-clerk', x: 32, y: 19, facing: 'down' },
     { kind: 'npc', id: 'cable-lineman', x: 24, y: 10, facing: 'up' },
     { kind: 'npc', id: 'snow-skier', x: 35, y: 14, facing: 'left' },
     { kind: 'npc', id: 'works-porter', x: 30, y: 12, facing: 'up' },
@@ -68,4 +64,10 @@ export const AREA = defineArea({
     { kind: 'npc', id: 'lattice-kid', x: 14, y: 21, facing: 'down' },
   ],
   spawn: { x: 2, y: 14, facing: 'right' },
+});
+
+/** The mending house and the store (track WD-sky-shelf, `content/_lib/services.ts`). */
+export const AREA = withServices(TOWN, {
+  care: { x: 5, y: 20, sign: { x: 10, y: 23 } },
+  store: { x: 30, y: 20 },
 });

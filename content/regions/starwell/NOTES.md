@@ -11,7 +11,7 @@ environment art follows the creature style (owner gate M2).
 
 | Area                | Kind, climate     | Size    | Role                                                                                                                                                                                   |
 | ------------------- | ----------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `wayspring`         | town, arid        | 32 × 28 | Region gate (west) and the intro (track ENTRY-starwell): healer, store, gate warden; no hall, no grass.                                                                                |
+| `wayspring`         | town, arid        | 32 × 28 | Region gate (west) and the intro (track ENTRY-starwell): mending house by the arch, store, gate warden; no hall, no grass.                                                             |
 | `oasis-rest`        | town, arid        | 40 × 28 | Road west to Wayspring, Dune Treads at the trader, Nightwatch Hall door; roads north, east and south.                                                                                  |
 | `glass-dunes`       | route, arid       | 56 × 28 | First route, levels 3–6 on a first visit. Scrub, deep sand, an oasis pool with the moored Reed Skiff, sun-clock pillars, the tomb door.                                                |
 | `canyonmouth`       | town, arid        | 40 × 28 | Grapple Line at the guide, Canyonmouth Hall (rock and terra).                                                                                                                          |

@@ -2,9 +2,10 @@
  * Mirrormere (track R2): the lakeside town on the north shore of the glacier lake, below the
  * championship venue. The venue's great door opens on the north side of the square.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { TERRACE_LEGEND } from './legend';
-export const AREA = defineArea({
+
+const TOWN = defineArea({
   id: 'mirrormere',
   regionId: 'terrace',
   kind: 'town',
@@ -29,11 +30,11 @@ export const AREA = defineArea({
     '#nnnnnnnnnnnnnnnnnnn____nnnnnnnnnnnnnnnnnnn#',
     '#nnnniiiiiiiiiinnnnn____niiiiiinnnnnnnnnnnn#',
     '#nnnnnnnnnnnnnnnnnnn____nnnnnnnnnnnnnnnnnnn#',
-    '#nnnnnnnnnnnnnnnnnnn____nnnnnnnnnkkknnnnnnn#',
-    '#nnnHHHHHHHnnnnnnnnn____nnnnnnnnHHHHHHHnnnn#',
-    '#nnnHHHHHHHnnnnnnnnn____nnnn#nnnHHHHHHHnnnn#',
-    '#nnnHHHHHHHnnnnnnnnn____nnnnnnnnHHHHHHHnnnn#',
-    '#nnnHHHHHHHnnnnnnnnn____nnnnnnnnHHHHHHHnnnn#',
+    '#nnnnnnnnnnnnnnnnnnn____nnnnnnnnnnnnnnnnnnn#',
+    '#nnnHHHHHnnnnnnnnnnn____nnnnnnnnnHHHHHnnnnn#',
+    '#nnnHHHHHnnnnnnnnnnn____nnnn#nnnnHHHHHnnnnn#',
+    '#nnnHHHHHnnnnnnnnnnn____nnnnnnnnnHHHHHnnnnn#',
+    '#nnnHHHHHnnnnnnnnnnn____nnnnnnnnnHHHHHnnnnn#',
     '#nnnnnnn#nnnnHHHHHnn____nnHHHHHnnnnnnnnnnnn#',
     '#nn#nnnnnnnnnHHHHHnn____nnHHHHHnnnnnnnnnnnn#',
     '#nnnnnnnnnnnnHHHHHnn____nnHHHHHnnnnnnnnnnnn#',
@@ -62,10 +63,10 @@ export const AREA = defineArea({
     '                                            ',
     '                                            ',
     '                                            ',
-    '    rrrrrrr                     rrrrrrr     ',
-    '    rrrrrrr                     rrrrrrr     ',
-    '    rrrrrrr                     rrrrrrr     ',
-    '    rrrrrrr                     rrrrrrr     ',
+    '    rrrrr                        rrrrr      ',
+    '    rrrrr                        rrrrr      ',
+    '    rrrrr                        rrrrr      ',
+    '                                            ',
     '             rrrrr        rrrrr             ',
     '             rrrrr        rrrrr             ',
     '             rrrrr        rrrrr             ',
@@ -96,17 +97,8 @@ export const AREA = defineArea({
     },
   ],
   objects: [
-    // Services, townsfolk and travellers (track ENTRY-terrace).
-    { kind: 'npc', id: 'healer', x: 6, y: 22, facing: 'down' },
-    {
-      kind: 'sign',
-      id: 'rest-house-sign',
-      x: 9,
-      y: 22,
-      text: 'Rest house. The healer looks after tired Kindrels, free.',
-    },
-    { kind: 'npc', id: 'shop-clerk', x: 36, y: 17, facing: 'down' },
-    { kind: 'sign', id: 'shop-sign', x: 37, y: 16, text: 'Mirrormere stores: last shop before the court.' },
+    // Townsfolk (track ENTRY-terrace). The mending house (red roof) and the store (blue roof)
+    // are stamped on below (track WD-terrace, `content/_lib/services.ts`).
     { kind: 'sign', id: 'lake-sign', x: 24, y: 16, text: 'South: the glacier lake and the ice caves.' },
     { kind: 'npc', id: 'ice-fisher', x: 5, y: 9, facing: 'down' },
     { kind: 'npc', id: 'skater', x: 38, y: 8, facing: 'down' },
@@ -134,4 +126,10 @@ export const AREA = defineArea({
     y: 28,
     facing: 'up',
   },
+});
+
+/** The mending house and the store (track WD-terrace, `content/_lib/services.ts`). */
+export const AREA = withServices(TOWN, {
+  care: { x: 4, y: 18 },
+  store: { x: 33, y: 18 },
 });

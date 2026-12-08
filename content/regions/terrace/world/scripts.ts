@@ -126,23 +126,42 @@ const STORY_DONE = 'terrace-story-done';
 /**
  * Town services and townsfolk (track ENTRY-terrace): a healer and a shop in every town, and at
  * least six people in each, with short lines that say where things are and what to do next.
- * Lines that change switch on the region's own story flags.
+ * Track WD-terrace moved each healer into a mending house (red roof) and each clerk into a
+ * store (blue roof), with tip givers inside. Lines that change switch on the region's own
+ * story flags.
  */
 export const TERRACE_TOWNSFOLK: readonly TownTrigger[] = [
   // Barleygate: the gate village.
-  T.healer(
-    'barleygate',
-    'healer',
-    'Healer',
-    ['Welcome to the rest house. Let me see your team.'],
-    ['All rested. If you faint out there, you’ll wake up here.'],
-  ),
-  T.shop('barleygate', 'shop-clerk', 'Shopkeeper', [
-    ['Field Orbs for catching, salves for scrapes.', 'Stock up before the barley fields.'],
-  ]),
+  ...T.mendingHouse('barleygate', {
+    greeting: ['Welcome to the mending house. Let me see your team.'],
+    farewell: ['All rested. Rest here is always free.'],
+    folk: [
+      {
+        speaker: 'Visitor',
+        lines: [
+          ['The Stepvale hall master waits you out.', 'Bring more than one Kindrel.'],
+          ['Fire and Fighting types do well there.', 'Look for them in the barley past Stepvale.'],
+        ],
+      },
+      {
+        speaker: 'Resident',
+        lines: [['Stepvale has a mending house too, west of its hall.', 'Rest there before you go in.']],
+      },
+    ],
+  }),
+  ...T.store('barleygate', {
+    lines: [['Field Orbs for catching, salves for scrapes.', 'Stock up before the barley fields.']],
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [['Wear a wild Kindrel down before you throw.', 'A tired one is far easier to catch.']],
+      },
+    ],
+  }),
   T.folk('barleygate', 'gate-greeter', 'Gatewarden Pell', {
     flag: STORY_DONE,
     before: [
+      ['The red roof right by the gate is the mending house.', 'Rest there free, any time.'],
       ['Stepvale is just east. Its hall is the first in the Highlands.'],
       ['Long battles there. Bring a full team and a Fire or Fighting type.'],
     ],
@@ -182,16 +201,37 @@ export const TERRACE_TOWNSFOLK: readonly TownTrigger[] = [
   ]),
 
   // Stepvale: the valley town and the first hall.
-  T.healer(
-    'stepvale',
-    'healer',
-    'Healer',
-    ['Hall bruises? Sit down. I’ll see to your team.'],
-    ['Good as new. The hall is just across the square.'],
-  ),
-  T.shop('stepvale', 'shop-clerk', 'Shopkeeper', [
-    ['Orbs and salves here. Grapple lines are next door, at the rope-warden’s.'],
-  ]),
+  ...T.mendingHouse('stepvale', {
+    greeting: ['Hall bruises? Sit down. I’ll see to your team.'],
+    farewell: ['Good as new. The hall is just across the square.'],
+    folk: [
+      {
+        speaker: 'Visitor',
+        lines: [
+          ['I lost to the hall master twice.', 'Her Kindrels outlast a tired team.'],
+          ['Swap in a fresh Kindrel before yours tire.', 'Then come back here and rest. It’s free.'],
+        ],
+      },
+      {
+        speaker: 'Resident',
+        lines: [
+          [
+            'North to Mistcloister means climbing cliffs.',
+            'The rope-warden on the square has grapple lines.',
+          ],
+        ],
+      },
+    ],
+  }),
+  ...T.store('stepvale', {
+    lines: [['Orbs and salves here.', 'Grapple lines are at the rope-warden’s counter.']],
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [['Salves for the long hall fights, I say.', 'Two or three, and use them early.']],
+      },
+    ],
+  }),
   T.folk('stepvale', 'barley-farmer', 'Farmer', {
     flag: EVACUATED,
     before: [['The barley fields start just east of town.', 'Kindrels nest between the terrace walls.']],
@@ -205,7 +245,7 @@ export const TERRACE_TOWNSFOLK: readonly TownTrigger[] = [
   ]),
   T.folk('stepvale', 'old-climber', 'Rope climber', [
     ['Cliff bands block the way north. You climb them with a grapple line.'],
-    ['Ask the rope-warden by the shop. South of the square.'],
+    ['Ask the rope-warden at the counter, south of the square.'],
   ]),
   T.folk('stepvale', 'youngster', 'Youngster', [
     ['Did you see the hall master? She never hurries.'],
@@ -227,16 +267,33 @@ export const TERRACE_TOWNSFOLK: readonly TownTrigger[] = [
   }),
 
   // Mistcloister: the monastery in the cloud forest.
-  T.healer(
-    'mistcloister',
-    'healer',
-    'Healer',
-    ['Rest a while. The keepers say every journey needs one.'],
-    ['Rested. Walk on slowly; the mist is thick today.'],
-  ),
-  T.shop('mistcloister', 'shop-clerk', 'Shopkeeper', [
-    ['Lanterns are free from the monk. Orbs and salves cost a little.'],
-  ]),
+  ...T.mendingHouse('mistcloister', {
+    greeting: ['Rest a while. The keepers say every journey needs one.'],
+    farewell: ['Rested. Walk on slowly; the mist is thick today.'],
+    folk: [
+      {
+        speaker: 'Visitor',
+        lines: [
+          ['The cellars under the monastery are pitch dark.', 'The monk at the counter gives out lanterns.'],
+        ],
+      },
+      {
+        speaker: 'Resident',
+        lines: [['The hall here trains Fighting types.', 'Psychic and Air types answer them well.']],
+      },
+    ],
+  }),
+  ...T.store('mistcloister', {
+    lines: [['Lanterns are free from the monk. Orbs and salves cost a little.']],
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [
+          ['Cloud ferns south of here hide wild Kindrels.', 'Some only come out at night. Look twice.'],
+        ],
+      },
+    ],
+  }),
   T.folk('mistcloister', 'prayer-novice', 'Novice', {
     flag: KEEPERS_MET,
     before: [['Keeper Varrow sits by the elder grove sign, in the square.', 'Speak to him.']],
@@ -272,14 +329,36 @@ export const TERRACE_TOWNSFOLK: readonly TownTrigger[] = [
   ]),
 
   // Ropehang: the bridge village over the gorge.
-  T.healer(
-    'ropehang',
-    'healer',
-    'Healer',
-    ['Windburn? I’ll look after them.'],
-    ['Done. Keep your scarf on, and your team close.'],
-  ),
-  T.shop('ropehang', 'shop-clerk', 'Shopkeeper', [['Last shop before the gorge. Salves sell fast here.']]),
+  ...T.mendingHouse('ropehang', {
+    greeting: ['Windburn? I’ll look after them.'],
+    farewell: ['Done. Keep your scarf on, and your team close.'],
+    folk: [
+      {
+        speaker: 'Visitor',
+        lines: [
+          ['The hall here fights two against two.', 'Train a pair that cover each other.'],
+          ['Electric and Rock types hit the Air Kindrels hard.'],
+        ],
+      },
+      {
+        speaker: 'Resident',
+        lines: [
+          ['Over the bridge, Cinder Gorge is hot as an oven.', 'Rest here first; the next bed is far.'],
+        ],
+      },
+    ],
+  }),
+  ...T.store('ropehang', {
+    lines: [['Last shop before the gorge. Salves sell fast here.']],
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [
+          ['Water Kindrels make short work of the fire hall.', 'Catch one before you cross the bridge.'],
+        ],
+      },
+    ],
+  }),
   T.folk('ropehang', 'rope-maker', 'Rope maker', {
     flag: EVACUATED,
     before: [['I make the bridge ropes. Every strand checked twice.']],
@@ -313,19 +392,34 @@ export const TERRACE_TOWNSFOLK: readonly TownTrigger[] = [
   }),
 
   // Saltstair: the lake harbour.
-  T.healer(
-    'saltstair',
-    'healer',
-    'Healer',
-    ['Off the boat? Let your team rest here.'],
-    ['All better. Mind the slippery steps by the quay.'],
-  ),
-  T.shop('saltstair', 'shop-clerk', 'Shopkeeper', [
-    ['Orbs, salves and dried fish. The fish is for you, not the Kindrels.'],
-  ]),
+  ...T.mendingHouse('saltstair', {
+    greeting: ['Off the boat? Let your team rest here.'],
+    farewell: ['All better. Mind the slippery steps by the quay.'],
+    folk: [
+      {
+        speaker: 'Visitor',
+        lines: [['The hall master here copies your last plan.', 'Change it every turn to stay ahead.']],
+      },
+      {
+        speaker: 'Resident',
+        lines: [
+          ['The boat-hand at the quay counter lends skiffs.', 'Water Kindrels swim just off the steps.'],
+        ],
+      },
+    ],
+  }),
+  ...T.store('saltstair', {
+    lines: [['Orbs, salves and dried fish. The fish is for you, not the Kindrels.']],
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [['North, up the old aqueduct, is Stepvale.', 'Metal and Rock Kindrels live in the shingle.']],
+      },
+    ],
+  }),
   T.folk('saltstair', 'net-mender', 'Net mender', [
     ['Water Kindrels swim off the quay. You need a skiff to reach them.'],
-    ['The boat-hand by the counter lends skiffs.'],
+    ['The boat-hand at the quay counter lends skiffs.'],
   ]),
   T.folk('saltstair', 'pier-fisher', 'Fisher', {
     flag: STORY_DONE,
@@ -348,16 +442,29 @@ export const TERRACE_TOWNSFOLK: readonly TownTrigger[] = [
   ]),
 
   // Mirrormere: the snow town by the championship court.
-  T.healer(
-    'mirrormere',
-    'healer',
-    'Healer',
-    ['Cold paws? Come in by the stove.'],
-    ['Warm and ready. Good luck at the court.'],
-  ),
-  T.shop('mirrormere', 'shop-clerk', 'Shopkeeper', [
-    ['Last shop before the court. Stock up; the bracket is long.'],
-  ]),
+  ...T.mendingHouse('mirrormere', {
+    greeting: ['Cold paws? Come in by the stove.'],
+    farewell: ['Warm and ready. Good luck at the court.'],
+    folk: [
+      {
+        speaker: 'Visitor',
+        lines: [['The court bracket is long.', 'Bring a full team and plenty of salves.']],
+      },
+      {
+        speaker: 'Resident',
+        lines: [['The ice caves off the glacier lake are dark.', 'Take a lantern, and rest here after.']],
+      },
+    ],
+  }),
+  ...T.store('mirrormere', {
+    lines: [['Last shop before the court. Stock up; the bracket is long.']],
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [['The ice hall is east of the icefall pass.', 'Fire and Fighting types melt through it.']],
+      },
+    ],
+  }),
   T.folk('mirrormere', 'ice-fisher', 'Ice fisher', [
     ['I fish through a hole in the ice. Ice Kindrels watch me do it.'],
   ]),

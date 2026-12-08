@@ -1,14 +1,15 @@
 /**
  * Stepvale (track R2; world-regions draft §9): the valley town on the lowest terrace, with the
  * first hall. Its west road comes in from Barleygate, the gate village where the region gate from
- * the hub opens (track ENTRY-terrace); the healer's rest house stands north-west of the square.
- * The rope-warden's counter, where the Grapple Line is handed over, stands south-east of the
- * crossroads; the first hall (endurance) lies north. The east road runs into Barley Terraces,
- * the south road down the escarpment.
+ * the hub opens (track ENTRY-terrace); the mending house (red roof) stands north-west of the
+ * square, the store (blue roof) south-east. The rope-warden's counter, where the Grapple Line is
+ * handed over, stands south-east of the crossroads; the first hall (endurance) lies north. The
+ * east road runs into Barley Terraces, the south road down the escarpment.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { TERRACE_LEGEND } from './legend';
-export const AREA = defineArea({
+
+const TOWN = defineArea({
   id: 'stepvale',
   regionId: 'terrace',
   kind: 'town',
@@ -19,10 +20,10 @@ export const AREA = defineArea({
     '############################################',
     '#.....................T....................#',
     '#.............LLLLLLLLLLLLLL..........T....#',
-    '#T..HHHHHH....LLLLLLLLLLLLLL....HHHHHH.....#',
-    '#..THHHHHH..T.LLLLLLLLLLLLLL.T..HHHHHH.....#',
-    '#...HHHHHH....LLLLLLLDLLLLLL....HHHHHH.....#',
-    '#...HHHHHH...........__.........HHHHHH.....#',
+    '#T..HHHHH.....LLLLLLLLLLLLLL....HHHHHH.....#',
+    '#..THHHHH...T.LLLLLLLLLLLLLL.T..HHHHHH.....#',
+    '#...HHHHH.....LLLLLLLDLLLLLL....HHHHHH.....#',
+    '#...HHHHH............__.........HHHHHH.....#',
     '#....................__..............T.....#',
     '#.T..................__....................#',
     '#..............T.....__....................#',
@@ -35,10 +36,10 @@ export const AREA = defineArea({
     '#.................____...........T.........#',
     '#.................____..k.kkkkk.........T..#',
     '#...HHHHHH..T.....____T.HHHHHHH.T..........#',
-    '#...HHHHHH..HHHH..____..HHHHHHH..HHHHHHH...#',
-    '#...HHHHHH..HHHH..____..HHHHHHH..HHHHHHH.T.#',
-    '#...HHHHHH..HHHH..____.....T.....HHHHHHH...#',
-    '#...........HHHH..____...........HHHHHHH...#',
+    '#...HHHHHH..HHHH..____..HHHHHHH...HHHHH....#',
+    '#...HHHHHH..HHHH..____..HHHHHHH...HHHHH..T.#',
+    '#...HHHHHH..HHHH..____.....T......HHHHH....#',
+    '#...........HHHH..____............HHHHH....#',
     '#........T........____.....................#',
     '#.................____..........T......T..T#',
     '#.................____.....................#',
@@ -49,10 +50,10 @@ export const AREA = defineArea({
     '                                            ',
     '                                            ',
     '              rrrrrrrrrrrrrr                ',
-    '    rrrrrr    rrrrrrrrrrrrrr    rrrrrr      ',
-    '    rrrrrr    rrrrrrrrrrrrrr    rrrrrr      ',
-    '    rrrrrr    rrrrrrrrrrrrrr    rrrrrr      ',
-    '    rrrrrr                      rrrrrr      ',
+    '    rrrrr     rrrrrrrrrrrrrr    rrrrrr      ',
+    '    rrrrr     rrrrrrrrrrrrrr    rrrrrr      ',
+    '    rrrrr     rrrrrrrrrrrrrr    rrrrrr      ',
+    '                                rrrrrr      ',
     '                                            ',
     '                                            ',
     '                                            ',
@@ -65,10 +66,10 @@ export const AREA = defineArea({
     '                                            ',
     '                                            ',
     '    rrrrrr              rrrrrrr             ',
-    '    rrrrrr  rrrr        rrrrrrr  rrrrrrr    ',
-    '    rrrrrr  rrrr        rrrrrrr  rrrrrrr    ',
-    '    rrrrrr  rrrr                 rrrrrrr    ',
-    '            rrrr                 rrrrrrr    ',
+    '    rrrrrr  rrrr        rrrrrrr   rrrrr     ',
+    '    rrrrrr  rrrr        rrrrrrr   rrrrr     ',
+    '    rrrrrr  rrrr                  rrrrr     ',
+    '            rrrr                            ',
     '                                            ',
     '                                            ',
     '                                            ',
@@ -104,17 +105,8 @@ export const AREA = defineArea({
     },
   ],
   objects: [
-    // Services, townsfolk and travellers (track ENTRY-terrace).
-    { kind: 'npc', id: 'healer', x: 7, y: 7, facing: 'down' },
-    {
-      kind: 'sign',
-      id: 'rest-house-sign',
-      x: 10,
-      y: 6,
-      text: 'Rest house. The healer looks after tired Kindrels, free.',
-    },
-    { kind: 'npc', id: 'shop-clerk', x: 31, y: 17, facing: 'down' },
-    { kind: 'sign', id: 'stores-sign', x: 32, y: 16, text: 'Stepvale stores: Field Orbs and salves.' },
+    // Townsfolk (track ENTRY-terrace). The mending house (red roof) and the store (blue roof)
+    // are stamped on below (track WD-terrace, `content/_lib/services.ts`).
     { kind: 'npc', id: 'barley-farmer', x: 11, y: 11, facing: 'down' },
     { kind: 'npc', id: 'flag-weaver', x: 17, y: 11, facing: 'down' },
     { kind: 'npc', id: 'old-climber', x: 38, y: 10, facing: 'left' },
@@ -164,4 +156,10 @@ export const AREA = defineArea({
     y: 13,
     facing: 'right',
   },
+});
+
+/** The mending house and the store (track WD-terrace, `content/_lib/services.ts`). */
+export const AREA = withServices(TOWN, {
+  care: { x: 4, y: 3 },
+  store: { x: 34, y: 19 },
 });

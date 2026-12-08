@@ -2,10 +2,10 @@
  * Delta Crown (track R1): the delta-mouth city and the championship venue. Reached from Lantern Market in the west and
  * from Leeward Dunes in the south. The arena entrance stands on the north side of the plaza.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { TIDEWATER_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'delta-crown',
   regionId: 'tidewater',
   kind: 'town',
@@ -30,11 +30,11 @@ export const AREA = defineArea({
     '================================================',
     '================================================',
     'TPPPPPPPPPPPPPPPPPPPPPPP===PPPPP===PPPPPPPPPPPPT',
-    'TPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP===PPPHHHHHHPPPT',
-    'TPPPPPPPPPPPHHHHHHPPPPPPPPPPPPPP===PPPHHHHHHPPPT',
-    'TPPPPPPPPPPPHHHHHHPPPPPPPPPPPPPP===PPPHHHHHHPPPT',
-    'TPPPPPPPPPPPHHHHHHPPPPPPPPPPPPPP===PPPHHHHHHPPPT',
-    'TPPPPPPPPPPPHHHHHHPPPPPPPPPPPPPP===PPPPPPPPPPPPT',
+    'TPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP===PPPHHHHHPPPPT',
+    'TPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP===PPPHHHHHPPPPT',
+    'TPPPPPPPPPPPPHHHHHPPPPPPPPPPPPPP===PPPHHHHHPPPPT',
+    'TPPPPPPPPPPPPHHHHHPPPPPPPPPPPPPP===PPPHHHHHPPPPT',
+    'TPPPPPPPPPPPPHHHHHPPPPPPPPPPPPPP===PPPPPPPPPPPPT',
     'TPPPPPPPPPPPPkkPkkPPPPPPPPHHHHPP===PPPPPPPPPPPPT',
     'TPPPPPPPPPPPPPPPPPPPPPPPPPHHHHPP===PPPPPPPPPPPPT',
     'TPPP~~~~~~~PPPPPPPPPPPPPPPHHHHPP===PPPPPPPPPPPPT',
@@ -64,11 +64,11 @@ export const AREA = defineArea({
     '                                                ',
     '                                                ',
     '                                                ',
-    '                                      rrrrrr    ',
-    '            rrrrrr                    rrrrrr    ',
-    '            rrrrrr                    rrrrrr    ',
-    '            rrrrrr                    rrrrrr    ',
-    '            rrrrrr                              ',
+    '                                      rrrrr     ',
+    '                                      rrrrr     ',
+    '             rrrrr                    rrrrr     ',
+    '             rrrrr                    rrrrr     ',
+    '             rrrrr                              ',
     '                          rrrr                  ',
     '                          rrrr                  ',
     '                          rrrr                  ',
@@ -91,10 +91,6 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'town-sign', x: 3, y: 13, text: 'Delta Crown.' },
     { kind: 'sign', id: 'arena-sign', x: 22, y: 7, text: 'The championship arena.' },
     // Track ENTRY-tidewater: services, townsfolk and travellers.
-    { kind: 'npc', id: 'crown-healer', x: 40, y: 21, facing: 'down' },
-    { kind: 'sign', id: 'healer-sign', x: 37, y: 21, text: 'Healer: rest before the arena. Free.' },
-    { kind: 'npc', id: 'crown-shop-clerk', x: 15, y: 22, facing: 'down' },
-    { kind: 'sign', id: 'shop-sign', x: 11, y: 22, text: 'Arena store: orbs, salves and charms.' },
     { kind: 'npc', id: 'arena-porter', x: 20, y: 9, facing: 'down' },
     { kind: 'npc', id: 'ship-spotter', x: 37, y: 10, facing: 'right' },
     { kind: 'npc', id: 'crown-gardener', x: 6, y: 19, facing: 'down' },
@@ -104,3 +100,6 @@ export const AREA = defineArea({
   ],
   spawn: { x: 2, y: 14, facing: 'right' },
 });
+
+/** The mending house and the store (track WD-CORE, `content/_lib/services.ts`). */
+export const AREA = withServices(TOWN, { care: { x: 38, y: 17 }, store: { x: 13, y: 19 } });

@@ -1,13 +1,13 @@
 /**
  * Wayhearth (track ENTRY-first-wilds): the gate village where the hub's First Wilds arch opens.
- * A small, friendly badlands village with no hall and no wild grass: the healer, a shop, a
- * hot spring and people who say where to go. The road runs east into Emberroot, the first hall
+ * A small, friendly badlands village with no hall and no wild grass: a mending house (red roof)
+ * a few steps from the gate, a store (blue roof), a hot spring and people who say where to go. The road runs east into Emberroot, the first hall
  * town. The region intro plays here once, on first entry (`world/scripts.ts`).
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { FIRST_WILDS_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'wayhearth',
   regionId: 'first-wilds',
   kind: 'town',
@@ -17,12 +17,12 @@ export const AREA = defineArea({
   ground: [
     'llllllllllllllllllllllllllllllllllllllll',
     'lllbblbbblbbbblbbbbbbblbbblbbbblbbbblbll',
-    'lbbbbbbbbbbHHHHHHHbbbbbbbbbbbHHHHHHHbbll',
-    'llbHHHHHbbbHHHHHHHbbbbbbbbbbbHHHHHHHbbbl',
-    'lbbHHHHHbbbHHHHHHHbbbbbbTbbbbHHHHHHHbbbl',
-    'lbbHHHHHbbbHHHHHHHbbbbbbbbbbbHHHHHHHbbll',
+    'lbbbbbbbbbbHHHHHHHbbbbbbbbbbbbHHHHHbbbll',
+    'llbbbbbbbbbHHHHHHHbbbbbbbbbbbbHHHHHbbbbl',
+    'lbbbbbbbbbbHHHHHHHbbbbbbTbbbbbHHHHHbbbbl',
+    'lbbHHHHHbbbHHHHHHHbbbbbbbbbbbbHHHHHbbbll',
     'lbbHHHHHbbbHHHHHHHbPPPPPPPPbbbbbbbbbbbbl',
-    'llbHHHHHbbbHHHHHHHbPPPPPPPPbbkkkbkkkbbbl',
+    'llbHHHHHbbbHHHHHHHbPPPPPPPPbbbbbbbbbbbbl',
     'lbbbbbbbbbbbbbbbbbbPPPvPPPPbbbbbbbbbbbll',
     'lbzbbbbbbbbbbbbbbbbPPPPPPPPbbbbbbbbbTbbl',
     'lbbbbbbbbbbbbbbbbbbPPPPPPPPbbbbbbbbbbbbl',
@@ -45,9 +45,9 @@ export const AREA = defineArea({
   overhead: [
     '                                        ',
     '                                        ',
-    '           rrrrrrr           rrrrrrr    ',
-    '   rrrrr   rrrrrrr           rrrrrrr    ',
-    '   rrrrr   rrrrrrr           rrrrrrr    ',
+    '           rrrrrrr            rrrrr     ',
+    '           rrrrrrr            rrrrr     ',
+    '           rrrrrrr            rrrrr     ',
     '   rrrrr   rrrrrrr                      ',
     '   rrrrr   rrrrrrr                      ',
     '                                        ',
@@ -85,8 +85,6 @@ export const AREA = defineArea({
       y: 10,
       text: 'Wayhearth, gate of the First Wilds. Emberroot is east along the road.',
     },
-    { kind: 'sign', id: 'healer-sign', x: 11, y: 8, text: 'Healer. Free rest for tired Kindrels, any time.' },
-    { kind: 'sign', id: 'shop-sign', x: 28, y: 8, text: 'Shop: orbs, salves and travel goods.' },
     {
       kind: 'sign',
       id: 'road-sign',
@@ -102,8 +100,6 @@ export const AREA = defineArea({
       text: 'The Wayhearth spring. Warm all year. Please don’t wash socks in it.',
     },
     { kind: 'npc', id: 'wayhearth-gate-warden', x: 4, y: 9, facing: 'down' },
-    { kind: 'npc', id: 'wayhearth-healer', x: 14, y: 8, facing: 'down' },
-    { kind: 'npc', id: 'wayhearth-shop-clerk', x: 32, y: 7, facing: 'down' },
     { kind: 'npc', id: 'wayhearth-porter', x: 9, y: 10, facing: 'down' },
     { kind: 'npc', id: 'wayhearth-order-runner', x: 17, y: 10, facing: 'down' },
     { kind: 'npc', id: 'wayhearth-kid', x: 24, y: 9, facing: 'left' },
@@ -115,3 +111,6 @@ export const AREA = defineArea({
   ],
   spawn: { x: 1, y: 12, facing: 'right' },
 });
+
+/** The mending house and the store (track WD-first-wilds, `content/_lib/services.ts`). */
+export const AREA = withServices(TOWN, { care: { x: 3, y: 5 }, store: { x: 30, y: 2 } });

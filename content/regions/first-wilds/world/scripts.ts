@@ -45,7 +45,7 @@ export const FIRST_WILDS_HOOKS: readonly EnterAreaHook[] = [
 /*
  * The region intro (track ENTRY-first-wilds): on the first entry into Wayhearth, the gate
  * village, a short title card, then the gate warden walks up and says, in five short boxes,
- * what the Wilds are like, the trouble now, where the healer is, where the first hall is and
+ * what the Wilds are like, the trouble now, where the mending house is, where the first hall is and
  * what to bring, and the first goal. It runs once: `first-wilds-intro-seen` is set at its end.
  * It reads no story flag, so it plays however the player got here. The story track's region
  * arrival (Steward Brae, at Emberroot) plays next door, as before.
@@ -65,7 +65,10 @@ export const FIRST_WILDS_INTRO_BOXES: readonly (readonly string[])[] = [
     'But we have trouble. Iron Fleet ships landed four days ago.',
     'Their crews marched inland, toward the First Nest.',
   ],
-  ['Tired Kindrels? Our healer stands by the big house,', 'just north of the road. Rest there any time.'],
+  [
+    'Tired Kindrels? The red roof by the gate is our mending house.',
+    'The healer inside rests them free, any time.',
+  ],
   [
     'The first hall is in Emberroot, next door to the east.',
     'It trains Fire. Bring Water, Terra or Rock types.',
@@ -122,7 +125,8 @@ export const FIRST_WILDS_INTRO: IntroTrigger = {
 
 /*
  * Town services and townsfolk (track TOWNS): each district's healer, shop clerk and the people
- * who live and work there, as `interact` triggers. Lines that change with the story read only
+ * who live and work there, as `interact` triggers. The healer and the clerk work inside the
+ * town's mending house (red roof) and store (blue roof) (track WD-first-wilds). Lines that change with the story read only
  * First Wilds' own flags (`story/spine.ts`, `FW`), and never name what the player has not seen.
  */
 const T = townsfolkFor('first-wilds');
@@ -133,20 +137,48 @@ const STORY_DONE = 'first-wilds-story-done';
 
 export const FIRST_WILDS_TOWNSFOLK: readonly TownTrigger[] = [
   // Wayhearth: the gate village (track ENTRY-first-wilds). No hall; every line points somewhere.
-  T.healer(
-    'wayhearth',
-    'wayhearth-healer',
-    'Healer',
-    ['Welcome in! Long trip from the gate? Let me see your Kindrels.'],
-    ['All rested. Come back whenever they’re tired. It’s free.'],
-  ),
-  T.shop('wayhearth', 'wayhearth-shop-clerk', 'Shopkeeper', [
-    ['Orbs, salves and charms. Stock up here.', 'Emberroot sells the same, but my prices are friendlier.'],
-  ]),
+  ...T.mendingHouse('wayhearth', {
+    greeting: ['Welcome in! Long trip from the gate?', 'Let me see your Kindrels.'],
+    farewell: ['All rested. Come back whenever they’re tired. It’s free.'],
+    folk: [
+      {
+        speaker: 'Visitor',
+        lines: [
+          [
+            'Emberroot Hall trains Fire, and its team burns you slowly.',
+            'A Remedy Tonic heals and clears a burn.',
+          ],
+        ],
+      },
+      {
+        speaker: 'Resident',
+        lines: [
+          ['Every town in the Wilds has a red roof like this one.', 'The blue roof is always the store.'],
+        ],
+      },
+    ],
+  }),
+  ...T.store('wayhearth', {
+    lines: [
+      ['Orbs, salves and charms. Stock up here.', 'Emberroot sells the same, but my prices are friendlier.'],
+      ['Ember Orbs catch better in hot country like ours.', 'Take a few for Cinderfall Road.'],
+    ],
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [
+          ['Wear a wild Kindrel down before you throw.', 'A Lull Orb works best once it’s asleep or burned.'],
+        ],
+      },
+    ],
+  }),
   T.folk('wayhearth', FIRST_WILDS_GREETER, GREETER_NAME, {
     flag: NEST_HELD,
     before: [
-      ['The healer stands by the big house north of the road.', 'The shop is the counter east of the plaza.'],
+      [
+        'The red roof right by the gate is the mending house.',
+        'The blue roof north-east of the plaza is the store.',
+      ],
       ['Emberroot is next door, east. Its hall trains Fire.', 'Water, Terra or Rock types do well there.'],
       [
         'Wild Kindrels live on Cinderfall Road, past Emberroot.',
@@ -158,12 +190,12 @@ export const FIRST_WILDS_TOWNSFOLK: readonly TownTrigger[] = [
         'Word came down: the nest is safe again. Thank you.',
         'The hall in Emberroot still waits, if you haven’t been.',
       ],
-      ['The healer is by the big house north of the road. Rest whenever you need.'],
+      ['The mending house is the red roof by the gate. Rest whenever you need.'],
     ],
   }),
   T.folk('wayhearth', 'wayhearth-porter', 'Porter', [
-    ['The healer stands by the big house, just up from the road.', 'Rest there free, as often as you like.'],
-    ['If your team falls in battle, you wake at the last town', 'where a healer looked after you.'],
+    ['See the red roof just up from the road? The mending house.', 'Rest there free, as often as you like.'],
+    ['If your team falls in battle, you wake up', 'in the last mending house you visited.'],
   ]),
   T.folk('wayhearth', 'wayhearth-order-runner', 'Order runner', {
     flag: STORY_DONE,
@@ -228,26 +260,50 @@ export const FIRST_WILDS_TOWNSFOLK: readonly TownTrigger[] = [
   ]),
 
   // Emberroot: the gate town on the badlands.
-  T.healer(
-    'emberroot',
-    'emberroot-healer',
-    'Healer',
-    ['Ash in the lungs, ash in the fur. Let me see your Kindrels.'],
-    ['There. Warm through, like a stone left by the vent.', 'Come back here if the Wilds wear you down.'],
-  ),
-  T.shop('emberroot', 'emberroot-shop-clerk', 'Shopkeeper', {
-    flag: STORY_DONE,
-    before: [
-      [
-        'Orbs, salves, charms. The fleet bought half my stock and paid in good coin.',
-        'I kept the half they didn’t understand.',
-      ],
+  ...T.mendingHouse('emberroot', {
+    greeting: ['Ash in the lungs, ash in the fur.', 'Let me see your Kindrels.'],
+    farewell: ['There. Warm through, like a stone left by the vent.'],
+    folk: [
+      {
+        speaker: 'Visitor',
+        lines: [
+          [
+            'I lost to Elder Imre twice. Burns, every time.',
+            'Next time: Water, Terra or Rock, and Remedy Tonics.',
+          ],
+        ],
+      },
+      {
+        speaker: 'Resident',
+        lines: [
+          [
+            'Cinderfall Road is east. Check the cairn by the road.',
+            'The grapple line in it opens the climbs north.',
+          ],
+        ],
+      },
     ],
-    after: [
-      [
-        'University folk keep asking for field notebooks. I sell orbs.',
-        'I sell notebooks now too. Don’t tell the Steward.',
+  }),
+  ...T.store('emberroot', {
+    lines: {
+      flag: STORY_DONE,
+      before: [
+        ['Orbs, salves, charms. The fleet bought half my stock.', 'I kept the half they didn’t understand.'],
+        ['Remedy Tonics sell fastest here. The hall burns.'],
       ],
+      after: [
+        [
+          'University folk want field notebooks. I sell orbs.',
+          'I sell notebooks now too. Don’t tell the Steward.',
+        ],
+        ['Remedy Tonics still sell fastest. The hall still burns.'],
+      ],
+    },
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [['Ember Orbs are tuned for hot lands.', 'Out on the ash road they beat a plain orb.']],
+      },
     ],
   }),
   T.folk('emberroot', 'emberroot-keeper', 'Emberroot keeper', {
@@ -314,22 +370,53 @@ export const FIRST_WILDS_TOWNSFOLK: readonly TownTrigger[] = [
   ]),
 
   // Stonecircle: the crossroads of the plains, and the alliance's camp.
-  T.healer(
-    'stonecircle',
-    'stonecircle-healer',
-    'Healer',
-    ['Every road in the Wilds crosses here, and every traveller limps in tired.', 'Let me see them.'],
-    ['Rested and ready. The stones will still be standing when you come back.'],
-  ),
-  T.shop('stonecircle', 'stonecircle-shop-clerk', 'Shopkeeper', {
-    flag: ALLIANCE,
-    before: [
-      [
-        'Orbs, salves, charms. The carts come in from all four roads.',
-        'Lately the fleet buys more than the carts can bring.',
-      ],
+  ...T.mendingHouse('stonecircle', {
+    greeting: [
+      'Every road in the Wilds crosses here,',
+      'and every traveller limps in tired. Let me see them.',
     ],
-    after: [['Business is good since the camp went up.', 'The soup is bad, but business is good.']],
+    farewell: ['Rested and ready. The stones will wait for you.'],
+    folk: [
+      {
+        speaker: 'Visitor',
+        lines: [
+          ['Elder Halma Grist trains Terra in the circle hall.', 'Water, Grass and Ice types do well there.'],
+        ],
+      },
+      {
+        speaker: 'Resident',
+        lines: [
+          [
+            'The ferrywright outside has a reed skiff for the water.',
+            'The sand trader has dune treads for the desert.',
+          ],
+        ],
+      },
+    ],
+  }),
+  ...T.store('stonecircle', {
+    lines: {
+      flag: ALLIANCE,
+      before: [
+        [
+          'Orbs, salves, charms. The carts come in from all four roads.',
+          'Lately the fleet buys more than they bring.',
+        ],
+        ['Meadow Orbs suit the open grass around here.'],
+      ],
+      after: [
+        ['Business is good since the camp went up.', 'The soup is bad, but business is good.'],
+        ['Meadow Orbs suit the open grass around here.'],
+      ],
+    },
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [
+          ['Going south to the red desert? Dune Orbs catch best', 'in dry country. I always carry a few.'],
+        ],
+      },
+    ],
   }),
   T.folk('stonecircle', 'stonecircle-keeper', 'Stonecircle keeper', {
     flag: ALLIANCE,
@@ -395,16 +482,37 @@ export const FIRST_WILDS_TOWNSFOLK: readonly TownTrigger[] = [
   ]),
 
   // Mirror Lake: the glacier-lake town.
-  T.healer(
-    'mirror-lake',
-    'mirror-lake-healer',
-    'Healer',
-    ['Cold hands, warm Kindrels. That’s the rule by the lake.', 'Let me see to them.'],
-    ['All well. The lake will show you looking much better already.'],
-  ),
-  T.shop('mirror-lake', 'mirror-lake-shop-clerk', 'Shopkeeper', [
-    ['Orbs, salves, charms. Everything kept dry, which is harder than it sounds up here.'],
-  ]),
+  ...T.mendingHouse('mirror-lake', {
+    greeting: ['Cold hands, warm Kindrels. That’s the rule by the lake.', 'Let me see to them.'],
+    farewell: ['All well. The lake will show you looking better already.'],
+    folk: [
+      {
+        speaker: 'Visitor',
+        lines: [
+          [
+            'Elder Ylva Morrow trains Ice. Bring Fire, Fighting,',
+            'Rock or Metal. Grass and Air types freeze fast.',
+          ],
+        ],
+      },
+      {
+        speaker: 'Resident',
+        lines: [['The lampwright outside has a glow lantern.', 'Take it before you go into any dark cave.']],
+      },
+    ],
+  }),
+  ...T.store('mirror-lake', {
+    lines: [
+      ['Orbs, salves, charms. Everything kept dry,', 'which is harder than it sounds up here.'],
+      ['Frost Orbs are tuned for cold lands. Use them up here.'],
+    ],
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [['Snowdrifts hide the cold Kindrels.', 'Go in with a rested team. It’s a long walk back.']],
+      },
+    ],
+  }),
   T.folk('mirror-lake', 'mirror-lake-keeper', 'Lake keeper', {
     flag: STORY_DONE,
     before: [
@@ -453,21 +561,44 @@ export const FIRST_WILDS_TOWNSFOLK: readonly TownTrigger[] = [
   ]),
 
   // Reedmouth: the estuary town.
-  T.healer(
-    'reedmouth',
-    'reedmouth-healer',
-    'Healer',
-    ['Salt in the wounds, they say. Here it’s only salt. Let me rinse them off.'],
-    ['Rested. The tide’s turning, too. A good time to travel.'],
-  ),
-  T.shop('reedmouth', 'reedmouth-shop-clerk', 'Shopkeeper', {
-    flag: STORY_DONE,
-    before: [['Orbs, salves, charms. I won’t sell you a boat. Nobody here can, this week.']],
-    after: [
-      [
-        'The fleet stood down, and its crews rowed our boats back down the estuary.',
-        'Orbs, salves, charms. Business as usual, with boats.',
+  ...T.mendingHouse('reedmouth', {
+    greeting: ['Salt in the wounds, they say. Here it’s only salt.', 'Let me rinse them off.'],
+    farewell: ['Rested. The tide’s turning, too. A good time to travel.'],
+    folk: [
+      {
+        speaker: 'Visitor',
+        lines: [['Elder Oswin Tarrant trains Water.', 'Grass and Electric do well. Fire and Terra sink.']],
+      },
+      {
+        speaker: 'Resident',
+        lines: [
+          ['Rootgather is east, past the big forest’s edge.', 'The root wall there needs a grapple line.'],
+        ],
+      },
+    ],
+  }),
+  ...T.store('reedmouth', {
+    lines: {
+      flag: STORY_DONE,
+      before: [
+        ['Orbs, salves, charms. I won’t sell you a boat.', 'Nobody here can, this week.'],
+        ['Shore Orbs suit the reedbeds and the mudflats.'],
       ],
+      after: [
+        [
+          'The fleet stood down and rowed our boats back.',
+          'Orbs, salves, charms. Business as usual, with boats.',
+        ],
+        ['Shore Orbs suit the reedbeds and the mudflats.'],
+      ],
+    },
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [
+          ['Wild Kindrels hide in the estuary reedbeds.', 'Walk through the reeds slowly to meet them.'],
+        ],
+      },
     ],
   }),
   T.folk('reedmouth', 'reedmouth-keeper', 'Reedmouth keeper', {
@@ -506,16 +637,44 @@ export const FIRST_WILDS_TOWNSFOLK: readonly TownTrigger[] = [
   }),
 
   // Rootgather: the village between the roots.
-  T.healer(
-    'rootgather',
-    'rootgather-healer',
-    'Healer',
-    ['The roots keep the village warm and the Kindrels calm. Sit, let them rest.'],
-    ['Rested and rooted. Go gently under the big trees.'],
-  ),
-  T.shop('rootgather', 'rootgather-shop-clerk', 'Shopkeeper', [
-    ['Orbs, salves, charms. The salves are moss-pressed. They smell odd and work well.'],
-  ]),
+  ...T.mendingHouse('rootgather', {
+    greeting: ['The roots keep the village warm and the Kindrels calm.', 'Sit, let them rest.'],
+    farewell: ['Rested and rooted. Go gently under the big trees.'],
+    folk: [
+      {
+        speaker: 'Visitor',
+        lines: [
+          [
+            'Elder Maelis Thorne trains Grass. Fire, Ice, Air,',
+            'Poison and Bug do well. Water and Terra get tangled.',
+          ],
+        ],
+      },
+      {
+        speaker: 'Resident',
+        lines: [
+          [
+            'This is the last mending house before the great tree',
+            'and the World Arena. Rest here before you go on.',
+          ],
+        ],
+      },
+    ],
+  }),
+  ...T.store('rootgather', {
+    lines: [
+      ['Orbs, salves, charms. The salves are moss-pressed.', 'They smell odd and work well.'],
+      ['Canopy Orbs are tuned for forests. Bring some into the ferns.'],
+    ],
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [
+          ['Whole Tonics cost more, but they heal everything.', 'Worth carrying before the World Arena.'],
+        ],
+      },
+    ],
+  }),
   T.folk('rootgather', 'rootgather-keeper', 'Rootgather keeper', {
     flag: STORY_DONE,
     before: [
@@ -600,7 +759,7 @@ export const FIRST_WILDS_TOWNSFOLK: readonly TownTrigger[] = [
   ]),
   T.folk('cinderfall-road', 'cinderfall-ash-picker', 'Ash picker', [
     ['Wild Kindrels hide in the dark ash scrub. Walk through it slowly.'],
-    ['Emberroot’s healer is just west if you need a rest.'],
+    ['Emberroot is just west. Its mending house has the red roof.'],
   ]),
   T.folk('dawnstep-plain', 'dawnstep-traveller', 'Traveller', [
     ['Tall grass and flower meadows: the plain is full of wild Kindrels.'],
@@ -616,7 +775,7 @@ export const FIRST_WILDS_TOWNSFOLK: readonly TownTrigger[] = [
   ]),
   T.folk('brackwater-estuary', 'brackwater-wader', 'Wader', [
     ['Nobody wades the channel. Get a reed skiff from the ferrywright in Stonecircle.'],
-    ['Reedmouth is on the far bank, and it has a healer.'],
+    ['Reedmouth is on the far bank. Look for its red roof to rest.'],
   ]),
   T.folk('greatroot-fringe', 'greatroot-hiker', 'Hiker', [
     ['That wall of roots needs a grapple line. Rootgather is past it.'],
@@ -631,6 +790,6 @@ export const FIRST_WILDS_TOWNSFOLK: readonly TownTrigger[] = [
   ]),
   T.folk('glacier-steps', 'glacier-steps-walker', 'Ice walker', [
     ['The Steps go nowhere, but the Kindrels up here are strong.', 'Good place to train.'],
-    ['Mirror Lake’s healer is back down the path, south.'],
+    ['Mirror Lake is back down the path, south.', 'Rest at the red roof on the east side of town.'],
   ]),
 ];

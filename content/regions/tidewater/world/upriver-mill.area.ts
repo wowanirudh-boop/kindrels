@@ -3,10 +3,10 @@
  * hands over the Grapple Line, which the headwater cliffs need. The doubles hall stands on the north-east
  * bank; the road north climbs into Headwater Pass.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { TIDEWATER_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'upriver-mill',
   regionId: 'tidewater',
   kind: 'town',
@@ -31,11 +31,11 @@ export const AREA = defineArea({
     'Y__________________PPPPPPP______________',
     'YGGGGGGGGGGGGGGGPPPPPPPPPPGGGGGGGGGGGGGY',
     'YGGGGGGGGGGGGGGGGGGGGGUUUGGGGGGGGGGGGGGY',
-    'YGGGHHHHHHGGGGGGGGGGGGUUUGGGGGGGGGGGGGGY',
-    'YGGGHHHHHHGGGGGGGGGGGG~~GGGGGGHHHHHHGGGY',
-    'YGGGHHHHHHGGGGGGGGGGGG~~GGGGGGHHHHHHGGGY',
-    'YGGGHHHHHHGGHHHHHHGGGG~~GGGGGGHHHHHHGGGY',
-    'YGGGkkGkkGGGHHHHHHGGGG~~GGGGGGHHHHHHGGGY',
+    'YGGGGGGGGGGGGGGGGGGGGGUUUGGGGGGGGGGGGGGY',
+    'YGGGHHHHHGGGGGGGGGGGGG~~GGGGGGHHHHHGGGGY',
+    'YGGGHHHHHGGGGGGGGGGGGG~~GGGGGGHHHHHGGGGY',
+    'YGGGHHHHHGGGHHHHHHGGGG~~GGGGGGHHHHHGGGGY',
+    'YGGGkkGkkGGGHHHHHHGGGG~~GGGGGGHHHHHGGGGY',
     'YGGGGGGGGGGGHHHHHHGGGG~~GGGGGGGGGGGGGGGY',
     'YGGGGGGGGGGGHHHHHHGGGG~~GGGGGGGGGGGGGGGY',
     'YGGGGGGGGGGGGGGGGGGGGG~~GGGGGGGGGGGGGGGY',
@@ -61,11 +61,11 @@ export const AREA = defineArea({
     '                                        ',
     '                                        ',
     '                                        ',
-    '    rrrrrr                              ',
-    '    rrrrrr                    rrrrrr    ',
-    '    rrrrrr                    rrrrrr    ',
-    '    rrrrrr  rrrrrr            rrrrrr    ',
-    '            rrrrrr            rrrrrr    ',
+    '                                        ',
+    '    rrrrr                     rrrrr     ',
+    '    rrrrr                     rrrrr     ',
+    '    rrrrr   rrrrrr            rrrrr     ',
+    '            rrrrrr            rrrrr     ',
     '            rrrrrr                      ',
     '            rrrrrr                      ',
     '                                        ',
@@ -93,10 +93,6 @@ export const AREA = defineArea({
       text: 'Millwright: ropes and hooks for the headwater cliffs.',
     },
     // Track ENTRY-tidewater: services, townsfolk and travellers.
-    { kind: 'npc', id: 'mill-healer', x: 32, y: 22, facing: 'down' },
-    { kind: 'sign', id: 'healer-sign', x: 29, y: 22, text: 'Healer: a warm stove and rest. Free.' },
-    { kind: 'npc', id: 'mill-shop-clerk', x: 6, y: 21, facing: 'down' },
-    { kind: 'sign', id: 'shop-sign', x: 10, y: 21, text: 'Mill store: orbs, salves and charms.' },
     { kind: 'npc', id: 'miller-apprentice', x: 14, y: 9, facing: 'down' },
     { kind: 'npc', id: 'twin-fan', x: 25, y: 10, facing: 'down' },
     { kind: 'npc', id: 'pass-climber', x: 36, y: 12, facing: 'left' },
@@ -106,3 +102,6 @@ export const AREA = defineArea({
   ],
   spawn: { x: 2, y: 12, facing: 'right' },
 });
+
+/** The mending house and the store (track WD-CORE, `content/_lib/services.ts`). */
+export const AREA = withServices(TOWN, { care: { x: 30, y: 18 }, store: { x: 4, y: 18 } });

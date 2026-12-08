@@ -1,12 +1,14 @@
 /**
  * The Canopy Ruins' entry (track ENTRY-canopy): the hub's south arch opens into Mossgate, a
- * friendly gate village with no hall and no wild grass; every Canopy town has a healer, a shop
- * at a counter and at least six townsfolk; every route has a traveller with tips; the region
+ * friendly gate village with no hall and no wild grass, its mending house a few steps from the arch;
+ * every Canopy town has a mending house (the healer inside) and a store (the clerk at a counter
+ * inside), two people with tips in each, and at least six townsfolk; every route has a traveller with tips; the region
  * intro (title card, greeter, first goal) plays once on the first entry; and every line in the
  * region's towns and scenes keeps to short boxes (at most two lines) that pass the tone lint and
  * the name scan.
  */
 import { describe, expect, it } from 'vitest';
+import { mendingHouseId, SERVICE_DOOR, storeId } from '../../../../content/_lib/services';
 import { TOWN_HEAL_COMMAND, type TownTrigger } from '../../../../content/_lib/townsfolk';
 import { CANOPY_AREAS, CANOPY_REGION } from '../../../../content/regions/canopy/region';
 import {
@@ -93,6 +95,24 @@ describe('the gate village', () => {
     expect(area('rootfall').seams.map((s) => s.areaId)).toContain('mossgate');
   });
 
+  it('puts its mending house a few steps from the arch, with a sign by the door', () => {
+    const door = moss.warps.find((w) => w.id === SERVICE_DOOR.care);
+    const arrive = moss.warps.find((w) => w.id === 'hub-gate');
+    if (!door || !arrive) throw new Error('no mending door or hub gate');
+    // The front step is at most ten steps from where the player arrives.
+    expect(Math.abs(door.x - moss.spawn.x) + Math.abs(door.y + 1 - moss.spawn.y)).toBeLessThanOrEqual(10);
+    const sign = moss.objects.find((o) => o.kind === 'sign' && o.id === 'mending-house-sign');
+    expect(sign).toBeDefined();
+    expect(Math.abs((sign?.x ?? 99) - door.x) + Math.abs((sign?.y ?? 99) - door.y)).toBeLessThanOrEqual(3);
+    // The only doors past the arch lead into its own mending house and store.
+    expect(
+      moss.warps
+        .filter((w) => w.to.areaId !== 'campus')
+        .map((w) => w.to.areaId)
+        .sort(),
+    ).toEqual([mendingHouseId('mossgate'), storeId('mossgate')]);
+  });
+
   it('keeps the halls where they were (hall order is another track’s)', () => {
     expect(area('rootfall').warps.some((w) => w.to.areaId === 'rootfall-hall')).toBe(true);
     expect(CANOPY_REGION.hallIds[0]).toBe('canopy-rootfall');
@@ -107,31 +127,57 @@ describe('Canopy towns', () => {
       const reached = reachedIn(id);
       const npcs = a.objects.filter((o) => o.kind === 'npc');
 
-      it('has a healer who heals and sets the respawn here', () => {
-        const healers = here.filter((t) => t.role === 'healer');
-        expect(healers.length).toBeGreaterThanOrEqual(1);
+      it('has a mending house with the healer inside, who heals and sets the respawn there', () => {
+        const inside = mendingHouseId(id);
+        expect(a.warps.find((w) => w.id === SERVICE_DOOR.care)?.to.areaId).toBe(inside);
+        expect(here.filter((t) => t.role === 'healer')).toEqual([]);
+        expect(
+          npcs.some((n) => /-healer$/.test(n.id)),
+          'no healer outdoors',
+        ).toBe(false);
+        const healers = CANOPY_TOWNSFOLK.filter((t) => t.areaId === inside && t.role === 'healer');
+        expect(healers.length).toBe(1);
         for (const h of healers) {
           expect(h.script.some((c) => c.cmd === TOWN_HEAL_COMMAND)).toBe(true);
-          expect(h.script.some((c) => c.cmd === 'setRespawn' && c.area === id)).toBe(true);
-          expect(h.target).toMatch(/-healer$/);
+          expect(h.script.some((c) => c.cmd === 'setRespawn' && c.area === inside)).toBe(true);
         }
+        expect(a.objects.some((o) => o.kind === 'sign' && o.id === 'mending-house-sign')).toBe(true);
       });
 
-      it('has a shop clerk at a counter', () => {
-        const shops = here.filter((t) => t.role === 'shop');
-        expect(shops.length).toBeGreaterThanOrEqual(1);
+      it('has a store with the clerk at a counter inside', () => {
+        const inside = storeId(id);
+        expect(a.warps.find((w) => w.id === SERVICE_DOOR.store)?.to.areaId).toBe(inside);
+        expect(here.filter((t) => t.role === 'shop')).toEqual([]);
+        const shops = CANOPY_TOWNSFOLK.filter((t) => t.areaId === inside && t.role === 'shop');
+        expect(shops.length).toBe(1);
+        const store = area(inside);
         for (const s of shops) {
           expect(s.script.some((c) => c.cmd === 'shop' && c.shop === id)).toBe(true);
-          const o = npcs.find((n) => n.id === s.target);
-          expect(o, s.target).toBeDefined();
-          if (!o) continue;
+          const o = store.objects.find((n) => n.kind === 'npc' && n.id === s.target);
+          if (!o) throw new Error(`no clerk ${s.target}`);
           const counter = [
             [1, 0],
             [-1, 0],
+            [0, 1],
+            [0, -1],
           ].some(
-            ([dx = 0, dy = 0]) => a.tiles[a.ground[(o.y + dy) * a.width + o.x + dx] ?? -1]?.key === 'counter',
+            ([dx = 0, dy = 0]) =>
+              store.tiles[store.ground[(o.y + dy) * store.width + o.x + dx] ?? -1]?.key === 'counter',
           );
           expect(counter, `${s.target} stands at a counter`).toBe(true);
+        }
+      });
+
+      it('has two people with tips in its mending house and two in its store', () => {
+        for (const inside of [mendingHouseId(id), storeId(id)]) {
+          const room = area(inside);
+          const folk = CANOPY_TOWNSFOLK.filter((t) => t.areaId === inside && t.role === 'townsfolk');
+          expect(folk.length, inside).toBe(2);
+          for (const t of folk)
+            expect(
+              room.objects.some((o) => o.kind === 'npc' && o.id === t.target),
+              t.id,
+            ).toBe(true);
         }
       });
 
@@ -249,7 +295,8 @@ describe('the region intro', () => {
     const text = top.map((c) => (c.lines as string[]).join(' ')).join('\n');
     expect(text).toMatch(/ruin/i);
     expect(text).toMatch(/migration/);
-    expect(text).toMatch(/rest house/);
+    expect(text).toMatch(/red roof/);
+    expect(text).toMatch(/mending house/);
     expect(text).toMatch(/Rootfall/);
     expect(text).toMatch(/Bug and Grass/);
     expect(top.at(-1)?.lines?.toString()).toMatch(/^So: head east to Rootfall/);

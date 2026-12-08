@@ -3,10 +3,10 @@
  * and east onto the reef; a road north climbs into the scrub desert. The boatwright's rack hands over
  * the Reed Skiff. The stealth and status hall stands north of the street.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { CANOPY_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'reefmouth',
   regionId: 'canopy',
   kind: 'town',
@@ -77,7 +77,7 @@ export const AREA = defineArea({
     '                                            ',
     '                                            ',
     '                                            ',
-    '                            rrrr   rrrr     ',
+    '                                            ',
     '  rrrr                      rrrr   rrrr     ',
     '  rrrr                      rrrr   rrrr     ',
     '  rrrr                                      ',
@@ -117,11 +117,7 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'town-sign', x: 3, y: 12, text: 'Reefmouth.' },
     { kind: 'sign', id: 'hall-sign', x: 19, y: 7, text: 'Reefmouth Hall: stealth and status.' },
     { kind: 'sign', id: 'boat-sign', x: 7, y: 16, text: 'Boatwright: skiffs for the river and the reef.' },
-    // Services and townsfolk (track ENTRY-canopy).
-    { kind: 'npc', id: 'reefmouth-healer', x: 30, y: 7, facing: 'down' },
-    { kind: 'sign', id: 'rest-house-sign', x: 31, y: 7, text: 'Rest house: the healer.' },
-    { kind: 'npc', id: 'reefmouth-shop-clerk', x: 36, y: 7, facing: 'down' },
-    { kind: 'sign', id: 'shop-sign', x: 39, y: 7, text: 'Reefmouth store: orbs and salves.' },
+    // Townsfolk (track ENTRY-canopy). The mending house and the store are stamped on below.
     { kind: 'npc', id: 'reefmouth-fisher', x: 14, y: 4, facing: 'down' },
     { kind: 'npc', id: 'reefmouth-netmender', x: 8, y: 9, facing: 'down' },
     { kind: 'npc', id: 'reefmouth-cook', x: 15, y: 8, facing: 'down' },
@@ -131,3 +127,6 @@ export const AREA = defineArea({
   ],
   spawn: { x: 2, y: 11, facing: 'right' },
 });
+
+/** The mending house (red roof) and the store (blue roof), north of the main street, east of the hall (track WD-CANOPY). */
+export const AREA = withServices(TOWN, { care: { x: 28, y: 4 }, store: { x: 35, y: 4 } });

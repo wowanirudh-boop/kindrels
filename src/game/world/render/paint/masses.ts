@@ -266,8 +266,19 @@ const wall: MassFn = (ctx, a) => {
 
 // ---- Buildings ---------------------------------------------------------------------------
 
+/**
+ * Town service buildings (track WD-CORE): the mending house and the store wear a bright roof
+ * and a striped awning band over the facade, so a player spots them from across the town.
+ */
+const SERVICE_COLOURS: Readonly<Record<string, { roof: number; band: number; wall: number }>> = {
+  care: { roof: 0xd0524a, band: 0xd0524a, wall: 0xf3e6cc },
+  store: { roof: 0x3a74c0, band: 0x3a74c0, wall: 0xeee6d6 },
+};
+
 function wallTone(a: MassArgs): number {
   const v = a.variant;
+  const service = v ? SERVICE_COLOURS[v] : undefined;
+  if (service) return mix(a.color, service.wall, 0.7);
   if (v === 'stilt') return mix(a.color, 0xa9784c, 0.3);
   if (v === 'adobe') return mix(a.color, 0xd8a872, 0.3);
   if (v === 'brick') return mix(a.color, 0x8a4a3a, 0.3);
@@ -431,6 +442,16 @@ function facade(ctx: Ctx, a: MassArgs): void {
       if (!(a.conn & W)) ctx.fillRect(0, y, 4, 2);
       if (!(a.conn & E)) ctx.fillRect(T - 4, y, 4, 2);
     }
+  }
+  const service = a.variant ? SERVICE_COLOURS[a.variant] : undefined;
+  if (service) {
+    // A striped awning band along the top of the facade.
+    for (let x = 0; x < T; x += 8) {
+      ctx.fillStyle = css((x / 8) % 2 ? 0xfaf6ee : service.band);
+      ctx.fillRect(x, 0, 8, 6);
+    }
+    ctx.fillStyle = css(INK, 0.85);
+    ctx.fillRect(0, 6, T, 1);
   }
   // Plinth and shading.
   const grad = ctx.createLinearGradient(0, 0, 0, T);
@@ -798,6 +819,12 @@ const building: MassFn = (ctx, a) => {
   }
   // Rows above the facade are roof (usually hidden under the overhead roof layer).
   const roofConn = (a.conn & (N | E | W)) | S;
+  const service = a.variant ? SERVICE_COLOURS[a.variant] : undefined;
+  if (service) {
+    paintRoof(ctx, service.roof, a.style, a.rng, roofConn, 'tile', a.feature);
+    if (a.below === 1) paintRoofEave(ctx, service.roof);
+    return;
+  }
   const st = buildingStyle(a);
   const roof: RegionArtStyle['roof'] =
     st === 'adobe' ? 'tile' : st === 'brick' ? 'iron' : st === 'stilt' ? 'thatch' : a.style.roof;
@@ -1223,7 +1250,17 @@ export function paintSpecial(ctx: Ctx, painter: SpecialPainter, a: SpecialArgs):
       climbFace(ctx, a);
       return;
     case 'roof':
-      if (a.variant === 'hall')
+      if (a.variant && SERVICE_COLOURS[a.variant])
+        paintRoof(
+          ctx,
+          SERVICE_COLOURS[a.variant]?.roof ?? a.color,
+          a.style,
+          a.rng,
+          a.conn,
+          'tile',
+          a.feature,
+        );
+      else if (a.variant === 'hall')
         paintRoof(
           ctx,
           mix(darken(a.style.accent, 0.35), a.color, 0.25),

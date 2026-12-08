@@ -7,7 +7,9 @@
  */
 import type { RegionId } from '../../../../src/contracts/ids';
 import type { EventCmd } from '../../../../src/contracts/story';
+import { storeId } from '../../../_lib/services';
 import { type TownTrigger, townsfolkFor } from '../../../_lib/townsfolk';
+import { STORE_REGULAR } from './services';
 
 export interface HookTrigger {
   id: string;
@@ -66,32 +68,59 @@ const T = townsfolkFor('iron-capital');
  * uses, and what the city's trouble is.
  */
 export const CINDER_GATE_TOWNSFOLK: readonly TownTrigger[] = [
-  T.healer(
-    'cinder-gate',
-    'cinder-healer',
-    'Healer',
-    ['Welcome to the Cinder Gate clinic. Let me see your team.'],
-    ['All rested. Come back any time. It’s always free.'],
-  ),
-  T.shop('cinder-gate', 'cinder-shop-clerk', 'Shopkeeper', {
-    flag: STORY_DONE,
-    before: [['Orbs, salves and charms.', 'Stock up before you take on the Foundry Ward hall.']],
-    after: [['Orbs, salves and charms.', 'Business is good since the lottery ended.']],
+  ...T.mendingHouse('cinder-gate', {
+    greeting: ['Welcome to the Cinder Gate mending house. Let me see your team.'],
+    farewell: ['All rested. Come back any time. It’s always free.'],
+    folk: [
+      {
+        speaker: 'Traveller',
+        lines: [
+          ['Rest here costs nothing. Salves cost marks.'],
+          ['When the walk back is short, walk back.', 'Keep your salves for the long roads.'],
+        ],
+      },
+      {
+        speaker: 'Neighbour',
+        lines: [
+          ['Lose a battle and you wake up in the last mending house you stepped into.'],
+          ['So pop into the red roof in each new town.', 'Then you never wake up far from where you were.'],
+        ],
+      },
+    ],
   }),
+  ...T.store('cinder-gate', {
+    lines: {
+      flag: STORY_DONE,
+      before: [['Orbs, salves and charms.', 'Stock up before you take on the Foundry Ward hall.']],
+      after: [['Orbs, salves and charms.', 'Business is good since the lottery ended.']],
+    },
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [
+          ['Ember Orbs work better on Kindrels from hot places.'],
+          ['The ash flats on Smelter Road are hot. I always bring a few.'],
+        ],
+      },
+    ],
+  }),
+  T.folk(storeId('cinder-gate'), STORE_REGULAR, 'Regular', [
+    ['Foundry Ward’s hall uses metal types.', 'A Fire Charm makes the holder’s fire moves hit harder.'],
+  ]),
   T.folk('cinder-gate', 'gate-greeter', 'Greeter Wren', {
     flag: STORY_DONE,
     before: [
-      ['The healer is just north of here. The shop is across the street.'],
+      ['The mending house is the red roof just north of here.', 'The store has the blue roof.'],
       ['Foundry Ward is east. Its hall uses metal types.', 'Fire, fighting and terra moves hit them hard.'],
     ],
     after: [
       ['The lottery is over! I get to greet people with good news now.'],
-      ['The healer is just north of here. Foundry Ward is east.'],
+      ['The mending house is the red roof, just north. Foundry Ward is east.'],
     ],
   }),
   T.folk('cinder-gate', 'cinder-porter', 'Porter', [
     ['I carry bags off the lift. Yours look light. Good.'],
-    ['Team tired? The clinic up the street heals them for free.'],
+    ['Team tired? The red-roofed mending house up the street rests them for free.'],
   ]),
   T.folk('cinder-gate', 'cinder-notice-reader', 'Neighbour', {
     flag: STORY_DONE,
@@ -248,20 +277,49 @@ export const IRON_CAPITAL_MORE_FOLK: readonly TownTrigger[] = [
  */
 export const IRON_CAPITAL_TOWNSFOLK: readonly TownTrigger[] = [
   // Foundry Ward: the forges, the region gate, the stacks to the north.
-  T.healer(
-    'foundry-ward',
-    'foundry-healer',
-    'Healer',
-    ['Forge clinic. Hot hands, cool water. Let me see your team.'],
-    ['There. Rested and cooled down.', 'The forge district’s own Kindrels come in hotter than yours.'],
-  ),
-  T.shop('foundry-ward', 'foundry-shop-clerk', 'Shopkeeper', {
-    flag: STORY_DONE,
-    before: [
-      ['Orbs, salves, charms. Ministry prices, I’m afraid.', 'Half my stock goes north to the depots.'],
+  ...T.mendingHouse('foundry-ward', {
+    greeting: ['Forge mending house. Hot hands, cool water. Let me see your team.'],
+    farewell: [
+      'There. Rested and cooled down.',
+      'The forge district’s own Kindrels come in hotter than yours.',
     ],
-    after: [['Orbs, salves, charms. Nothing goes north to the depots now.', 'Look at all this shelf space.']],
+    folk: [
+      {
+        speaker: 'Forge hand',
+        lines: [
+          ['Metal types shrug off grass, bug and ice moves.'],
+          ['Fire, fighting and terra moves are what dent them.'],
+        ],
+      },
+      {
+        speaker: 'Hall junior',
+        lines: [
+          ['I train in the hall next door. Lost twice to the leader this week.'],
+          ['Rest here between tries. It’s free, and it’s right next door.'],
+        ],
+      },
+    ],
   }),
+  ...T.store('foundry-ward', {
+    lines: {
+      flag: STORY_DONE,
+      before: [
+        ['Orbs, salves, charms. Ministry prices, I’m afraid.', 'Half my stock goes north to the depots.'],
+      ],
+      after: [
+        ['Orbs, salves, charms. Nothing goes north to the depots now.', 'Look at all this shelf space.'],
+      ],
+    },
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [['Buying five at a time saves trips. The clerk lets you pick one or five.']],
+      },
+    ],
+  }),
+  T.folk(storeId('foundry-ward'), STORE_REGULAR, 'Regular', [
+    ['Metal moves hit ice and rock types hard.', 'Leave those on the bench for the hall.'],
+  ]),
   T.folk('foundry-ward', 'gate-warden', 'Gate warden', {
     flag: STORY_DONE,
     before: [
@@ -305,24 +363,48 @@ export const IRON_CAPITAL_TOWNSFOLK: readonly TownTrigger[] = [
   }),
 
   // Canal Ward: the basin, the locks and the power lines.
-  T.healer(
-    'canal-ward',
-    'canal-healer',
-    'Healer',
-    ['Canal clinic. Damp, but warm. Let me look at your team.'],
-    ['All rested.', 'Keep them out of the basin in the cold months.'],
-  ),
-  T.shop('canal-ward', 'canal-shop-clerk', 'Shopkeeper', {
-    flag: STORY_DONE,
-    before: [
-      ['Orbs, salves, charms. Mind the puddles.'],
-      ['The depots buy salves by the crate before draw night. I keep a few back for neighbours.'],
-    ],
-    after: [
-      ['Orbs, salves, charms. Mind the puddles.'],
-      ['No crates to the depots this month. I hardly know myself.'],
+  ...T.mendingHouse('canal-ward', {
+    greeting: ['Canal mending house. Damp, but warm. Let me look at your team.'],
+    farewell: ['All rested.', 'Keep them out of the basin in the cold months.'],
+    folk: [
+      {
+        speaker: 'Lock hand',
+        lines: [['Our hall trains electric types.', 'Terra Kindrels don’t feel electric moves at all.']],
+      },
+      {
+        speaker: 'Neighbour',
+        lines: [
+          ['Water and air types get hit hard by electric moves.'],
+          ['Leave them on the bench for the hall, if you can.'],
+        ],
+      },
     ],
   }),
+  ...T.store('canal-ward', {
+    lines: {
+      flag: STORY_DONE,
+      before: [
+        ['Orbs, salves, charms. Mind the puddles.'],
+        ['The depots buy salves by the crate before draw night. I keep a few back for neighbours.'],
+      ],
+      after: [
+        ['Orbs, salves, charms. Mind the puddles.'],
+        ['No crates to the depots this month. I hardly know myself.'],
+      ],
+    },
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [
+          ['Shore Orbs work better on Kindrels from the coast.'],
+          ['Tideway Cut is all coast. Bring a few.'],
+        ],
+      },
+    ],
+  }),
+  T.folk(storeId('canal-ward'), STORE_REGULAR, 'Regular', [
+    ['A Terra Charm makes the holder’s terra moves hit harder.', 'Handy against the grid keeper.'],
+  ]),
   T.folk('canal-ward', 'dockmaster', 'Dockmaster', {
     flag: STORY_DONE,
     before: [
@@ -362,16 +444,40 @@ export const IRON_CAPITAL_TOWNSFOLK: readonly TownTrigger[] = [
   ]),
 
   // The Old Quarter: the clock tower, the Assembly and the Citadel.
-  T.healer(
-    'old-quarter',
-    'quarter-healer',
-    'Healer',
-    ['Quarter clinic. Old walls, new bandages. Let me see them.'],
-    ['Rested and ready.', 'The Quarter’s walls are old. Its clinic is not.'],
-  ),
-  T.shop('old-quarter', 'quarter-shop-clerk', 'Shopkeeper', [
-    ['Orbs, salves, charms. The Citadel crowds clear me out every championship.'],
-    ['Stock up while the streets are quiet.'],
+  ...T.mendingHouse('old-quarter', {
+    greeting: ['Quarter mending house. Old walls, new bandages. Let me see them.'],
+    farewell: ['Rested and ready.', 'The Quarter’s walls are old. Its mending house is not.'],
+    folk: [
+      {
+        speaker: 'Visitor',
+        lines: [['The hall here trains dark types.', 'Fighting, bug and light moves hit them hard.']],
+      },
+      {
+        speaker: 'Clock-tower hand',
+        lines: [
+          ['Psychic moves do nothing to dark types.'],
+          ['Don’t waste a turn finding that out in the hall.'],
+        ],
+      },
+    ],
+  }),
+  ...T.store('old-quarter', {
+    lines: [
+      ['Orbs, salves, charms. The Citadel crowds clear me out every championship.'],
+      ['Stock up while the streets are quiet.'],
+    ],
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [
+          ['Gloaming Orbs work better in the evening and at night.'],
+          ['I hunt late, after the clock strikes. Fewer people about.'],
+        ],
+      },
+    ],
+  }),
+  T.folk(storeId('old-quarter'), STORE_REGULAR, 'Regular', [
+    ['The Citadel crowds empty these shelves on big days.', 'Stock up while it’s quiet.'],
   ]),
   T.folk('old-quarter', 'clock-keeper', 'Clock keeper', {
     flag: STORY_DONE,
@@ -406,16 +512,40 @@ export const IRON_CAPITAL_TOWNSFOLK: readonly TownTrigger[] = [
   }),
 
   // Grainhold: the farm town and its co-op.
-  T.healer(
-    'grainhold',
-    'grainhold-healer',
-    'Healer',
-    ['Co-op clinic. We patch up farmhands and Kindrels alike.'],
-    ['Good as new.', 'The co-op pays for this clinic. Thank a farmer.'],
-  ),
-  T.shop('grainhold', 'grainhold-shop-clerk', 'Shopkeeper', [
-    ['Orbs, salves, charms. Seed too, but you won’t want seed.'],
-    ['Hannes Pflug buys my strongest salves. Fights the way the co-op ploughs: all day.'],
+  ...T.mendingHouse('grainhold', {
+    greeting: ['Co-op mending house. We patch up farmhands and Kindrels alike.'],
+    farewell: ['Good as new.', 'The co-op pays for this place. Thank a farmer.'],
+    folk: [
+      {
+        speaker: 'Farmhand',
+        lines: [['The hall here trains fighting types.', 'Air, psychic and light moves beat them.']],
+      },
+      {
+        speaker: 'Co-op member',
+        lines: [
+          ['Fighting moves hit normal, rock, metal, ice and dark types hard.'],
+          ['Keep those on the bench for this hall.'],
+        ],
+      },
+    ],
+  }),
+  ...T.store('grainhold', {
+    lines: [
+      ['Orbs, salves, charms. Seed too, but you won’t want seed.'],
+      ['Hannes Pflug buys my strongest salves. Fights the way the co-op ploughs: all day.'],
+    ],
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [
+          ['Meadow Orbs work better on Kindrels from the plains.'],
+          ['The fields on Harvest Lane are plains. Bring a few.'],
+        ],
+      },
+    ],
+  }),
+  T.folk(storeId('grainhold'), STORE_REGULAR, 'Regular', [
+    ['Quarrytown is east, past deep sand.', 'Stock up on salves here. It’s a long walk.'],
   ]),
   T.folk('grainhold', 'co-op-clerk', 'Co-op clerk', [
     ['Those are the co-op’s sand soles in the crate. Take a pair for the quarry road.'],
@@ -448,16 +578,39 @@ export const IRON_CAPITAL_TOWNSFOLK: readonly TownTrigger[] = [
   }),
 
   // Quarrytown: the cut, the mines and the dust.
-  T.healer(
-    'quarrytown',
-    'quarry-healer',
-    'Healer',
-    ['Quarry clinic. Dust out of eyes, mostly. Let me see your team.'],
-    ['All clear.', 'Keep them out of the dust when the blasting starts.'],
-  ),
-  T.shop('quarrytown', 'quarry-shop-clerk', 'Shopkeeper', [
-    ['Orbs, salves, charms. Dust masks are free.'],
-    ['Dorota Fenk’s hall is slow and patient. Bring more salves than you think.'],
+  ...T.mendingHouse('quarrytown', {
+    greeting: ['Quarry mending house. Dust out of eyes, mostly. Let me see your team.'],
+    farewell: ['All clear.', 'Keep them out of the dust when the blasting starts.'],
+    folk: [
+      {
+        speaker: 'Miner',
+        lines: [['The hall here trains poison types.', 'Terra and psychic moves hit them hard.']],
+      },
+      {
+        speaker: 'Visitor',
+        lines: [
+          ['Poison moves do nothing to metal types.', 'A metal Kindrel makes a good shield in that hall.'],
+        ],
+      },
+    ],
+  }),
+  ...T.store('quarrytown', {
+    lines: [
+      ['Orbs, salves, charms. Dust masks are free.'],
+      ['Dorota Fenk’s hall is slow and patient. Bring more salves than you think.'],
+    ],
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [
+          ['Dune Orbs work better on Kindrels from dry country.'],
+          ['The scrub on the Quarry Track is dry country.'],
+        ],
+      },
+    ],
+  }),
+  T.folk(storeId('quarrytown'), STORE_REGULAR, 'Regular', [
+    ['Remedy Tonics heal and clear a status at once.', 'Good against a slow, poisoning hall.'],
   ]),
   T.folk('quarrytown', 'quarry-foreman', 'Foreman', {
     flag: STORY_DONE,
@@ -491,16 +644,37 @@ export const IRON_CAPITAL_TOWNSFOLK: readonly TownTrigger[] = [
   ]),
 
   // Portwatch: the port, the lighthouse and the fleet pier.
-  T.healer(
-    'portwatch',
-    'portwatch-healer',
-    'Healer',
-    ['Harbour clinic. Salt air does wonders. I do the rest.'],
-    ['Shipshape.', 'Salt air does them good, between battles.'],
-  ),
-  T.shop('portwatch', 'portwatch-shop-clerk', 'Shopkeeper', [
-    ['Orbs, salves, charms. Sailors buy salves by the case.'],
-    ['Odile and Breck from the hall buy their orbs in pairs. Of course they do.'],
+  ...T.mendingHouse('portwatch', {
+    greeting: ['Harbour mending house. Salt air does wonders. I do the rest.'],
+    farewell: ['Shipshape.', 'Salt air does them good, between battles.'],
+    folk: [
+      {
+        speaker: 'Sailor',
+        lines: [['The hall here fights two against two.', 'Bring a full, rested team, not one star.']],
+      },
+      {
+        speaker: 'Harbour hand',
+        lines: [['Their Kindrels are mostly water types.', 'Electric and grass moves hit them hard.']],
+      },
+    ],
+  }),
+  ...T.store('portwatch', {
+    lines: [
+      ['Orbs, salves, charms. Sailors buy salves by the case.'],
+      ['Odile and Breck from the hall buy their orbs in pairs. Of course they do.'],
+    ],
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [
+          ['Shore Orbs work better on Kindrels from the coast.'],
+          ['Portwatch is all coast. Bring a few.'],
+        ],
+      },
+    ],
+  }),
+  T.folk(storeId('portwatch'), STORE_REGULAR, 'Regular', [
+    ['In doubles, one salve per Kindrel goes fast.', 'Buy them five at a time.'],
   ]),
   T.folk('portwatch', 'harbour-pilot', 'Harbour pilot', {
     flag: STORY_DONE,
@@ -527,16 +701,42 @@ export const IRON_CAPITAL_TOWNSFOLK: readonly TownTrigger[] = [
   ]),
 
   // Timberfall: the sawmill and the charcoal kilns.
-  T.healer(
-    'timberfall',
-    'timberfall-healer',
-    'Healer',
-    ['Mill clinic. Splinters, smoke and sore paws. Let me see.'],
-    ['All mended.', 'Breathe through the kiln smoke. It clears by noon.'],
-  ),
-  T.shop('timberfall', 'timberfall-shop-clerk', 'Shopkeeper', [
-    ['Orbs, salves, charms. Mind the sawdust.'],
-    ['Aurel Brand’s hall runs hot, battle after battle. Buy two of everything.'],
+  ...T.mendingHouse('timberfall', {
+    greeting: ['Mill mending house. Splinters, smoke and sore paws. Let me see.'],
+    farewell: ['All mended.', 'Breathe through the kiln smoke. It clears by noon.'],
+    folk: [
+      {
+        speaker: 'Logger',
+        lines: [
+          ['The hall here trains fire types, one after another.', 'Water, terra and rock moves beat them.'],
+        ],
+      },
+      {
+        speaker: 'Visitor',
+        lines: [
+          ['Fire moves burn through grass, bug, ice and metal types.'],
+          ['Leave those on the bench for the last hall.'],
+        ],
+      },
+    ],
+  }),
+  ...T.store('timberfall', {
+    lines: [
+      ['Orbs, salves, charms. Mind the sawdust.'],
+      ['Aurel Brand’s hall runs hot, battle after battle. Buy two of everything.'],
+    ],
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [
+          ['Canopy Orbs work better on Kindrels from the forest.'],
+          ['The ferns on the Sawmill Trail are forest. Bring a few.'],
+        ],
+      },
+    ],
+  }),
+  T.folk(storeId('timberfall'), STORE_REGULAR, 'Regular', [
+    ['A Water Charm makes the holder’s water moves hit harder.', 'Good for the fire hall.'],
   ]),
   T.folk('timberfall', 'kiln-stoker', 'Kiln stoker', [
     ['The charcoal kilns feed the hall’s fires, and half the forges in the city.'],

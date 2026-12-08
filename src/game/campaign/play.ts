@@ -8,6 +8,7 @@
  * - `registerCampaign(...)`: the script commands for halls, the travel desk and the
  *   championship.
  */
+import { WOKE_HERE_BOX } from '../../../content/_lib/townsfolk';
 import type { ContentDb } from '../../contracts/content';
 import type { AreaId, RegionId } from '../../contracts/ids';
 import type { HabitatDef, RegionDef, WorldState } from '../../contracts/world';
@@ -116,21 +117,53 @@ export function registerHallCommand(d: CampaignDeps): void {
 }
 
 /**
- * The NPC id of each region town's healer, by area: an interact trigger whose script sets the
- * respawn (`content/_lib/townsfolk.ts`). The slice's own healers are `SLICE_HEALERS`.
+ * Each region town's healer, by area: an interact trigger whose script sets the respawn
+ * (`content/_lib/townsfolk.ts`), with the speaker of its first line. The slice's own healers
+ * are `SLICE_HEALERS`. Since owner direction v0.62 the healers stand inside mending houses
+ * (`content/_lib/services.ts`), so the area is the mending house's interior.
  */
-let townHealers: ReadonlyMap<string, string> | null = null;
-function townHealerOf(areaId: string): string | undefined {
+let townHealers: ReadonlyMap<string, { npc: string; speaker: string }> | null = null;
+function townHealer(areaId: string): { npc: string; speaker: string } | undefined {
   if (!townHealers) {
-    const m = new Map<string, string>();
+    const m = new Map<string, { npc: string; speaker: string }>();
     for (const t of allRegionTriggers()) {
       const sets = t.script.some((c) => (c as { cmd?: unknown }).cmd === 'setRespawn');
-      if (t.on === 'interact' && sets && typeof t.areaId === 'string' && typeof t.target === 'string')
-        m.set(t.areaId, t.target);
+      if (t.on === 'interact' && sets && typeof t.areaId === 'string' && typeof t.target === 'string') {
+        const first = t.script.find((c) => (c as { cmd?: unknown }).cmd === 'say') as
+          | { speaker?: unknown }
+          | undefined;
+        m.set(t.areaId, {
+          npc: t.target,
+          speaker: typeof first?.speaker === 'string' ? first.speaker : 'Healer',
+        });
+      }
     }
     townHealers = m;
   }
   return townHealers.get(areaId);
+}
+const townHealerOf = (areaId: string): string | undefined => townHealer(areaId)?.npc;
+
+/**
+ * The mending house of a town (the area one of its warps leads into whose healer sets the
+ * respawn), or undefined. A respawn saved as the town itself (the region's arrival town, or a
+ * save from before v0.62) wakes the player inside it.
+ */
+export function careHouseOf(
+  areaId: string,
+  areaOf: (areaId: string) => CompiledArea | undefined,
+): string | undefined {
+  if (townHealerOf(areaId)) return undefined;
+  return areaOf(areaId)?.warps.find((w) => townHealerOf(w.to.areaId) !== undefined)?.to.areaId;
+}
+
+/**
+ * What the healer says to a player who wakes beside them after a lost battle, or null where no
+ * region healer stands (the campus medic, an area's spawn).
+ */
+export function wakeGreeting(areaId: string): { speaker: string; lines: readonly string[] } | null {
+  const h = townHealer(areaId);
+  return h ? { speaker: h.speaker, lines: WOKE_HERE_BOX } : null;
 }
 
 /** Whether an area has a healer (the slice's or a region town's). */
@@ -162,7 +195,8 @@ function besideNpc(area: CompiledArea, npcId: string): { x: number; y: number; f
 
 /**
  * Where a beaten player wakes (track FIX1): beside the healer of the respawn area, which is the
- * last healer town or region arrival town the player reached (`campaignAreaEntered`), else at
+ * last mending house or region arrival town the player reached (`campaignAreaEntered`); a town
+ * respawn wakes the player inside the town's mending house (track WD-CORE); else at
  * that area's spawn. During an expedition the player never wakes outside its region (the
  * campus lawn): a respawn elsewhere falls back to the region's arrival town.
  */
@@ -178,6 +212,7 @@ export function campaignWake(
   }
   const healer = SLICE_HEALERS.find((h) => h.areaId === respawn);
   if (healer) return { areaId: healer.areaId, ...healer.wake };
+  respawn = careHouseOf(respawn, areaOf) ?? respawn;
   const area = areaOf(respawn);
   const npc = townHealerOf(respawn);
   const beside = area && npc ? besideNpc(area, npc) : undefined;
@@ -188,8 +223,9 @@ export function campaignWake(
 }
 
 /**
- * On entering an area: a town with a healer, or a region's arrival town, becomes the respawn
- * point, so a beaten player goes back to the last one reached (talking to a healer also sets it).
+ * On entering an area: an area with a healer (a mending house), or a region's arrival town,
+ * becomes the respawn point, so a beaten player goes back to the last one reached (talking to a
+ * healer also sets it).
  */
 export function campaignAreaEntered(g: SliceGame, areaId: string): void {
   const w = g.world.get();

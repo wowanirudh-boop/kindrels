@@ -1,13 +1,13 @@
 /**
  * Mossgate (track ENTRY-canopy): the small gate village where the hub's south arch opens, west of
- * Rootfall. A friendly first stop with no hall and no wild grass: the gate ranger, a rest house
- * with the healer, a shop at a counter and village folk who point the way. The trail runs east
- * into Rootfall's main street.
+ * Rootfall. A friendly first stop with no hall and no wild grass: the gate ranger, the mending
+ * house (red roof, the healer inside) a few steps from the arch, the store (blue roof) and village
+ * folk who point the way. The trail runs east into Rootfall's main street.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { CANOPY_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'mossgate',
   regionId: 'canopy',
   kind: 'town',
@@ -47,9 +47,9 @@ export const AREA = defineArea({
     '                                  ',
     '                                  ',
     '                                  ',
-    '    rrrrr            rrrrrr       ',
-    '    rrrrr            rrrrrr       ',
-    '    rrrrr            rrrrrr       ',
+    '    rrrrr            rrrrr        ',
+    '    rrrrr            rrrrr        ',
+    '    rrrrr            rrrrr        ',
     '                                  ',
     '                                  ',
     '                                  ',
@@ -72,12 +72,9 @@ export const AREA = defineArea({
   objects: [
     // The gate ranger: meets the player on the first visit (the region intro), then keeps watch.
     { kind: 'npc', id: 'ranger-fenn', x: 3, y: 10, facing: 'down' },
-    { kind: 'sign', id: 'town-sign', x: 5, y: 10, text: 'Mossgate: the gate of the Canopy Ruins.' },
-    // Services.
-    { kind: 'npc', id: 'mossgate-healer', x: 6, y: 9, facing: 'down' },
-    { kind: 'sign', id: 'rest-house-sign', x: 9, y: 9, text: 'Rest house: the healer. Free, any time.' },
-    { kind: 'npc', id: 'mossgate-shop-clerk', x: 23, y: 9, facing: 'down' },
-    { kind: 'sign', id: 'shop-sign', x: 27, y: 9, text: 'Mossgate store: orbs and salves.' },
+    { kind: 'sign', id: 'town-sign', x: 2, y: 14, text: 'Mossgate: the gate of the Canopy Ruins.' },
+    // Services: the mending house (red roof, right by the arch) and the store (blue roof) are
+    // stamped on below.
     {
       kind: 'sign',
       id: 'east-sign',
@@ -96,4 +93,13 @@ export const AREA = defineArea({
     { kind: 'npc', id: 'mossgate-gardener', x: 21, y: 19, facing: 'up' },
   ],
   spawn: { x: 1, y: 12, facing: 'right' },
+});
+
+/**
+ * The mending house and the store (track WD-CANOPY, `content/_lib/services.ts`). The mending
+ * house is the first building past the arch: six steps from the gate, its sign by the trail.
+ */
+export const AREA = withServices(TOWN, {
+  care: { x: 4, y: 6, sign: { x: 8, y: 10 } },
+  store: { x: 21, y: 6 },
 });

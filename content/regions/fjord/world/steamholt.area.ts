@@ -3,10 +3,10 @@
  * The fire hall stands on the plaza. Dune Treads, for the black-sand flats to the east, are
  * handed out by the spa.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { FJORD_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'steamholt',
   regionId: 'fjord',
   kind: 'town',
@@ -22,7 +22,7 @@ export const AREA = defineArea({
     'RvvHHHHHvHHHHvvLLLLLLLLLLvvvHHHHHvHHHHvR',
     'RvvHHHHHvHHHHvvLLLLLLLLLLvvvHHHHHvHHHHvR',
     'RvvHHHHHvHHHHvvLLLLLLLLLLvvvHHHHHvHHHHvR',
-    'RvvvvvvvvvkkkvvLLLLLDLLLLvvvvvvvvvvvvvvR',
+    'RvvvvvvvvvvvvvvLLLLLDLLLLvvvvvvvvvvvvvvR',
     'RvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvR',
     'RvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvR',
     'vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv',
@@ -49,7 +49,7 @@ export const AREA = defineArea({
     '   rrrrr rrrr  rrrrrrrrrr   rrrrr rrrr  ',
     '   rrrrr rrrr  rrrrrrrrrr   rrrrr rrrr  ',
     '   rrrrr rrrr  rrrrrrrrrr   rrrrr rrrr  ',
-    '   rrrrr rrrr  rrrrrrrrrr   rrrrr rrrr  ',
+    '         rrrr  rrrrrrrrrr         rrrr  ',
     '                                        ',
     '                                        ',
     '                                        ',
@@ -81,13 +81,10 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'town-sign', x: 2, y: 10, text: 'Steamholt. Please wash before bathing.' },
     { kind: 'sign', id: 'hall-sign', x: 18, y: 9, text: 'Steamholt Hall: fire.' },
     { kind: 'sign', id: 'spa-sign', x: 19, y: 18, text: 'Spa: sand treads for the black dunes.' },
-    // Town services and townsfolk (track ENTRY-fjord).
-    { kind: 'npc', id: 'steamholt-healer', x: 5, y: 8, facing: 'down' },
-    { kind: 'sign', id: 'mender-sign', x: 7, y: 8, text: 'Spa mender: rest and healing.' },
-    { kind: 'npc', id: 'steamholt-shop-clerk', x: 13, y: 8, facing: 'left' },
-    { kind: 'sign', id: 'shop-sign', x: 9, y: 9, text: 'Spa store: orbs, salves and charms.' },
+    // Townsfolk (track ENTRY-fjord). The mending house (red roof) and the store (blue roof)
+    // are stamped on below (track WD-fjord).
     { kind: 'npc', id: 'bather', x: 10, y: 15, facing: 'down' },
-    { kind: 'npc', id: 'spa-cook', x: 30, y: 9, facing: 'down' },
+    { kind: 'npc', id: 'spa-cook', x: 33, y: 9, facing: 'down' },
     { kind: 'npc', id: 'vent-tender', x: 36, y: 10, facing: 'left' },
     { kind: 'npc', id: 'resting-miner', x: 16, y: 20, facing: 'up' },
     { kind: 'npc', id: 'towel-runner', x: 22, y: 16, facing: 'left' },
@@ -95,3 +92,6 @@ export const AREA = defineArea({
   ],
   spawn: { x: 2, y: 12, facing: 'right' },
 });
+
+/** The mending house and the store (track WD-fjord, `content/_lib/services.ts`). */
+export const AREA = withServices(TOWN, { care: { x: 3, y: 4 }, store: { x: 28, y: 4 } });
