@@ -51,8 +51,29 @@ Merged into the branch: `origin/claude/gap-econ` (88fbe18f), `origin/claude/gap-
    - A field perk belongs to the primary class only.
 7. **Knowledge** now uses a real seen-list: every Kindrel's lifetime record of forms met in battle (`history.formsMet`). 2 = caught before; 1 = met in battle by any owned Kindrel; 0 = new. This replaces the family stand-in. gap-evo's "seen in the wild" event has not landed on its DONE commit; when it does, it can feed the same check.
 
+## v3 (owner decision v0.68, option A)
+
+Crafting and field hazards are not added. The two field perks use systems that already exist, and the content text says what they do. Field perks belong to the primary class.
+
+1. **Artificer** ("stores sell orbs 15% cheaper, and dig spots turn up catalysts more often").
+   - Stores price every orb at 85% (rounded): a Field Orb costs 85 instead of 100. Stores sell no catalysts, so only orbs change. Orbs are not sellable finds, so they can't be resold at a profit, and GAP-ECON's per-region sale cap is untouched.
+   - The Artificer's dig spots weigh catalysts 1.5 times as heavily (`classDigTable`, wired where the world reads the region's dig table). Dig spots still have their refill steps, and sales stay capped, so nothing can be farmed.
+   - The world's fixed item pickups are placed items, not random finds, so they are unchanged.
+2. **Warden** ("in battle, the team takes no damage from entry hazards or sandstorm").
+   - The battle has hazards: shards and caltrops (entry hazards) and the sandstorm's chip damage. A new class effect, `hazardGuard`, skips all three for the guarded side.
+   - The effect comes from the new optional `TrainerClassDef.fieldPerkEffects`. The launcher adds it to the primary class only, never to a secondary grant. NPC Wardens get it too: same rules for both sides.
+3. **Content text** now matches the behaviour: `content/classes/artificer.ts`, `warden.ts`, and the class summaries in the Trainer panel and the class offer. The recipes file's comment says crafting was replaced.
+4. **GDD:** §18 gains the v0.68 OWNER DECISION, and §28 a v0.68 row. No branch has used v0.65–v0.67 yet.
+5. **`itemCrafted`:** kept as a ledger kind (removing it would break the contract and old saves), but nothing shows or earns it. The Artificer's mastery rule `itemCrafted` is replaced by `capture` (1 point: capture technology). The rank text never mentioned crafting.
+6. **Tests:**
+   - New `tests/sim/battles/hazardGuard.test.ts` (3 tests): primary versus secondary, entry hazards, sandstorm.
+   - 3 more tests in `tests/sim/slice/class.test.ts`: the orb discount, including a real purchase and the no-resale check; the catalyst weight; and no class text naming crafting.
+
 ## Numbers
 
+- **v3 checks:**
+  - `npm run check` passes: 271 test files, 4198 tests.
+  - classes, econ and battle browser specs: 75 of 75 on desktop, phone portrait and phone landscape.
 - **v2 checks:**
   - `npm run check` passes: 270 test files, 4192 tests. `tests/sim/slice/class.test.ts` now has 21 tests.
   - classes, econ, championship and combos browser specs: 24 of 24 on desktop, phone portrait and phone landscape.
@@ -73,7 +94,6 @@ Merged into the branch: `origin/claude/gap-econ` (88fbe18f), `origin/claude/gap-
 - `comboCreated`, `itemCrafted` and `trainingSession` are never recorded: the game has no combo creation (COMBOS), crafting or training facility yet.
 - `trainingSession` and `comboCreated` are now recorded; `itemCrafted` waits for a crafting design (v2 item 3).
 - `championshipPlacing` is never recorded: the player always goes on to the title (a bracket loss resets the bracket), so a top-three finish without the title never ends a run.
-- Warden field-hazard immunity: there are no field hazards in the world yet.
 - NPC class use is unchanged (T10's kit tiers).
 
 ## Integrator ruling needed

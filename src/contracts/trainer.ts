@@ -112,6 +112,11 @@ export interface TrainerClassDef {
   callMods: Partial<Record<CallId, EffectSpec[]>>;
   fieldPerk: string;
   /**
+   * The field perk's battle effects (owner decision v0.68: the Warden's perk guards against
+   * battle hazards). They act for the primary class only, never for a secondary class.
+   */
+  fieldPerkEffects?: EffectSpec[];
+  /**
    * The class-relevant accomplishments that earn mastery points. Absent: the engine's
    * default rules for the class id, if any.
    */

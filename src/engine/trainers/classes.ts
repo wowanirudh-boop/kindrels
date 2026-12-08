@@ -5,6 +5,7 @@
 import type { CallId, ClassId } from '../../contracts/ids';
 import type { EffectSpec } from '../../contracts/move';
 import type { ChampionshipProgress, ClassModifier, TrainerClassDef } from '../../contracts/trainer';
+import type { DigTable } from '../../contracts/world';
 
 /**
  * Where the player is when asking to change class. In a championship, `battlesInStage` is
@@ -187,4 +188,36 @@ export function extraTier4Of(
       if (m.kind === 'extraTier4') n += half ? halfAmount(m.count) : m.count;
   }
   return n;
+}
+
+// ---- The Artificer's field perk (owner decision v0.68) -------------------------------------
+
+/** Stores sell orbs this share cheaper to an Artificer (primary class). */
+export const ARTIFICER_ORB_DISCOUNT = 0.15;
+/** An Artificer's dig spots turn up catalysts this many times as often (weight multiplier). */
+export const ARTIFICER_CATALYST_DIG_MUL = 1.5;
+
+/**
+ * The shop's price table for the player's primary class: an Artificer pays
+ * `ARTIFICER_ORB_DISCOUNT` less for orbs (rounded to the nearest mark). Catalysts are not shop
+ * goods, so only orbs change. Other classes: the table unchanged.
+ */
+export function classShopPrices(
+  primary: ClassId | null,
+  prices: Readonly<Record<string, number>>,
+  isOrb: (id: string) => boolean,
+): Readonly<Record<string, number>> {
+  if (primary !== 'artificer') return prices;
+  const out: Record<string, number> = { ...prices };
+  for (const [id, p] of Object.entries(prices))
+    if (isOrb(id)) out[id] = Math.max(1, Math.round(p * (1 - ARTIFICER_ORB_DISCOUNT)));
+  return out;
+}
+
+/** A dig table for the player's primary class: an Artificer's catalyst weight × the bump. */
+export function classDigTable(primary: ClassId | null, table: DigTable): DigTable {
+  if (primary !== 'artificer') return table;
+  return table.map((e) =>
+    e.kind === 'catalyst' ? { ...e, weight: Math.round(e.weight * ARTIFICER_CATALYST_DIG_MUL) } : e,
+  );
 }

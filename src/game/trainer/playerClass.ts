@@ -66,8 +66,10 @@ export const CLASS_BLURBS: Readonly<Record<string, string>> = Object.freeze({
   beastmaster: 'Raises strong Kindrels: Rally restores more stamina, and evolutions earn mastery.',
   'combat-specialist': 'Builds combos: combos cost less stamina, and Focus also powers up the move.',
   naturalist: 'Knows the wild: weather and terrain last longer, and captures succeed more often.',
-  artificer: 'Works with gear: one more item use per battle, cheaper Disrupt, a stronger Recover.',
-  warden: 'Protects the team: defensive moves cost less stamina, and Brace guards both actives.',
+  artificer:
+    'Works with gear: one more item use per battle, cheaper Disrupt and orbs, a stronger Recover, more catalysts from digging.',
+  warden:
+    'Protects the team: defensive moves cost less stamina, Brace guards both actives, and battle hazards do no harm.',
 });
 
 export class PlayerClassError extends Error {

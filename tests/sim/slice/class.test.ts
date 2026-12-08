@@ -8,28 +8,37 @@ import type { BattleFormat, BattleKind } from '../../../src/contracts/battle';
 import type { CallId, FormId, HabitatId, ItemId, RegionId, TrainerId } from '../../../src/contracts/ids';
 import { TALENT_ALLOWANCE } from '../../../src/contracts/talent';
 import { presetIdFor } from '../../../src/engine/battle/features/presets';
+import { isSellable } from '../../../src/engine/economy';
 import { comboStepLock } from '../../../src/engine/progression/combos/workshop';
 import { createKindrel } from '../../../src/engine/progression/kindrel';
 import { withTrainingBonus } from '../../../src/engine/progression/library';
 import { createRng } from '../../../src/engine/rng';
 import {
+  ARTIFICER_CATALYST_DIG_MUL,
+  ARTIFICER_ORB_DISCOUNT,
   BEASTMASTER_TRAINING_SHARE,
   CAPTURE_LEVELS_PER_RANK,
   CLASS_CAPTURE_BONUS,
   captureCapability,
   captureClassBonus,
+  classDigTable,
   comboTierEarly,
   extraTier4Of,
   SECONDARY_CLASS_MIN_RANK,
   trainingBonusShare,
 } from '../../../src/engine/trainers/classes';
-import { TRAINER_RANK_THRESHOLDS, TRAINER_RANK_WEIGHTS } from '../../../src/engine/trainers/ledger';
+import {
+  masteryRulesOf,
+  TRAINER_RANK_THRESHOLDS,
+  TRAINER_RANK_WEIGHTS,
+} from '../../../src/engine/trainers/ledger';
 import { championshipFlag, trainerDefeatedFlag, tryCompleteRegion } from '../../../src/engine/world/travel';
 import { BattleDriver } from '../../../src/game/battle/driver';
 import { championshipOf, scoutLine, talkToRegistrar } from '../../../src/game/campaign/championshipRun';
 import { applyDeskAction, deskOptions } from '../../../src/game/campaign/desk';
 import { hallWonFlag } from '../../../src/game/campaign/halls';
 import { regionPack } from '../../../src/game/campaign/regions';
+import { runShop, shopLines } from '../../../src/game/campaign/shop';
 import { regionForms } from '../../../src/game/campaign/testStart';
 import { runTraining } from '../../../src/game/campaign/training';
 import { habitatFoundFlag } from '../../../src/game/slice/accomplish';
@@ -545,5 +554,56 @@ describe('class perks and records, v2 (track CLASS)', () => {
     const p = g.prepare(wildRequest(wild('nutgrub', 2)));
     g.afterBattle(p, play(p));
     expect(g.captureTrainer().knowledgeOf({ formId: 'nutgrub' as FormId })).toBe(1);
+  });
+});
+
+describe('the Artificer and Warden field perks (owner decision v0.68)', () => {
+  test('an Artificer pays 15% less for orbs, and only orbs', async () => {
+    const g = tidewaterGame();
+    const base = new Map(shopLines(g).map((l) => [l.id, l.price]));
+    g.setPrimaryClass('artificer');
+    const lines = shopLines(g);
+    for (const l of lines) {
+      const was = base.get(l.id) ?? 0;
+      const orb = g.db.items.get(l.id)?.kind === 'orb';
+      expect(l.price, l.id).toBe(orb ? Math.round(was * (1 - ARTIFICER_ORB_DISCOUNT)) : was);
+    }
+    expect(lines.find((l) => l.id === 'field-orb')?.price).toBe(85);
+    // Buying charges the discounted price; orbs are not finds, so the no-farming sale cap and
+    // selling are untouched.
+    g.wallet.set({ ...g.wallet.get(), marks: 1000 });
+    const orbs = g.items()['field-orb' as ItemId] ?? 0;
+    await runShop(g, {
+      say: async () => {},
+      toast: () => {},
+      choose: (() => {
+        const a = [lines.findIndex((l) => l.id === 'field-orb'), 0, 99];
+        return async () => a.shift() ?? 99;
+      })(),
+    });
+    expect(g.marks()).toBe(1000 - 85);
+    expect(g.items()['field-orb' as ItemId]).toBe(orbs + 1);
+    const orb = g.db.items.get('field-orb' as ItemId);
+    if (!orb) throw new Error('no orb');
+    expect(isSellable(orb)).toBe(false);
+    g.setPrimaryClass('warden');
+    expect(shopLines(g).find((l) => l.id === 'field-orb')?.price).toBe(100);
+  });
+
+  test("an Artificer's dig spots weigh catalysts 1.5 times", () => {
+    const table = [
+      { kind: 'mineral' as const, weight: 50, itemIds: [] },
+      { kind: 'catalyst' as const, weight: 10, itemIds: [] },
+    ];
+    expect(classDigTable('artificer' as never, table)[1]?.weight).toBe(15);
+    expect(classDigTable('artificer' as never, table)[0]?.weight).toBe(50);
+    expect(classDigTable('warden' as never, table)).toBe(table);
+    expect(ARTIFICER_CATALYST_DIG_MUL).toBe(1.5);
+  });
+
+  test('the class text says what the perks do; nothing names crafting', () => {
+    for (const c of tidewaterGame().db.classes.values())
+      expect(c.fieldPerk).not.toMatch(/craft|field-hazard/i);
+    expect(masteryRulesOf({ id: 'artificer' as never }).map((r) => r.kind)).not.toContain('itemCrafted');
   });
 });

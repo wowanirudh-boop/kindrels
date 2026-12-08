@@ -17,6 +17,7 @@ import type { AccomplishmentKind } from '../../contracts/trainer';
 import { createKindrel } from '../../engine/progression/kindrel';
 import { xpToNext } from '../../engine/progression/xp/xp';
 import { createRng } from '../../engine/rng';
+import { classDigTable } from '../../engine/trainers/classes';
 import { capabilitiesFrom } from '../../engine/world/traversal';
 import { getInput } from '../../platform/input';
 import { gameAudio } from '../audio';
@@ -590,7 +591,9 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         travelItems,
         hushCharmId: HUSH_CHARM,
         itemName: (id) => CONTENT.items.get(id)?.name ?? id,
-        digTable: (areaId) => campaign.digTable(cache.get(areaId)?.meta.regionId),
+        // Owner decision v0.68: an Artificer's dig spots turn up catalysts more often.
+        digTable: (areaId) =>
+          classDigTable(g.classes().primary, campaign.digTable(cache.get(areaId)?.meta.regionId)),
         save,
         // Exploration EP (track EVO, design document §12 v0.51): walking and first discoveries.
         events: {

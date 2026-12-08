@@ -72,7 +72,8 @@ function passiveEffects(mods: readonly ClassModifier[]) {
 export function battleClassOf(def: TrainerClassDef): BattleClass {
   return {
     classId: def.id,
-    passive: passiveEffects(def.passive),
+    // The field perk's battle effects act for the primary class only (owner decision v0.68).
+    passive: [...passiveEffects(def.passive), ...structuredClone(def.fieldPerkEffects ?? [])],
     callMods: structuredClone(def.callMods),
     enhancedCalls: [...def.enhancedCalls],
   };

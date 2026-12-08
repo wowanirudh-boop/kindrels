@@ -129,7 +129,8 @@ export const CLASS_MASTERY_RULES: Readonly<Record<string, readonly Accomplishmen
   ],
   'combat-specialist': [rule('comboCreated', 2), rule('hallWin', 4, { min: { combos: 5 } })],
   naturalist: [rule('habitatDiscovered', 2), rule('capture', 1, { min: { hiddenHabitat: 1 } })],
-  artificer: [rule('itemCrafted', 1), rule('hallWin', 4, { min: { disrupts: 3 } })],
+  // Owner decision v0.68: no crafting; the Artificer's capture technology earns mastery instead.
+  artificer: [rule('capture', 1), rule('hallWin', 4, { min: { disrupts: 3 } })],
   warden: [rule('hallWin', 5, { max: { fainted: 0 } }), rule('battleWin', 1, { min: { braces: 3 } })],
 });
 
