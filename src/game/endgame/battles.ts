@@ -51,6 +51,7 @@ import { combine32, createRng, fnv1a32 } from '../../engine/rng';
 import { mintKindrelUid } from '../../engine/save';
 import { buildNpcTeam } from '../../engine/trainers';
 import { buildBattleSetup } from '../battle/launcher';
+import { careerTrainerDef, recordRivalBattle, withRivalCareer } from '../competition/rivalCareer';
 import { formName } from '../slice/catalog';
 import {
   PLAYER_CALLS,
@@ -218,12 +219,17 @@ function playerRoster(g: SliceGame, spec: EndgameBattleSpec): BattleKindrel[] {
 }
 
 function trainerSide(g: SliceGame, spec: TrainerBattleSpec): { side: SideSetup; agent: () => BattleAgent } {
-  const def = spec.trainer;
+  // A persistent rival fields its career roster, talents and expertise (track CHAMP v2).
+  const def = careerTrainerDef(g, spec.trainer);
   const regionId = def.regionId === 'global' ? ENDGAME_CAPTURE_REGION : def.regionId;
-  const team = buildNpcTeam(
+  const team = withRivalCareer(
+    g,
     def,
-    { k: spec.k, band: spec.band, difficulty: g.difficulty(), saveSeed: g.save.seed, regionId },
-    { db: g.db },
+    buildNpcTeam(
+      def,
+      { k: spec.k, band: spec.band, difficulty: g.difficulty(), saveSeed: g.save.seed, regionId },
+      { db: g.db },
+    ),
   );
   const level = spec.foeLevel;
   const kindrels = level === undefined ? team.kindrels : team.kindrels.map((k) => atLevel(g, k, level));
@@ -353,6 +359,7 @@ export function applyEndgameBattle(g: SliceGame, b: EndgameBattle, result: Battl
   const lines: string[] = [];
   spendItems(g, result);
   const facility = b.spec.kind === 'trainer' && b.spec.origin === 'facility';
+  if (b.spec.kind === 'trainer' && !facility) recordRivalBattle(g, b.spec.trainer, result);
   if (!facility) {
     const regionId =
       b.spec.kind === 'wild'

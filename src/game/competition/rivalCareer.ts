@@ -21,6 +21,7 @@
  * without an import cycle.
  */
 
+import { rivalChampionshipLines } from '../../../content/story/rivalChampionshipLines';
 import { RIVAL_TEAMS } from '../../../content/story/rivalTeams';
 import { bandFor, type LevelBand } from '../../contracts/bands';
 import type { BattleResult, SideId } from '../../contracts/battle';
@@ -43,6 +44,7 @@ import type { ChampionshipState } from '../../engine/competition/championship';
 import { CHAMPIONSHIP_STORY_POS, type EntrantSpec } from '../../engine/competition/entrant';
 import type { RosterFamily } from '../../engine/competition/rosterGen';
 import { accrueExpertise } from '../../engine/progression/expertise/expertise';
+import { autoAllocation } from '../../engine/progression/talents/allocate';
 import {
   advanceRivalCareer,
   applyPlayerBattle,
@@ -201,8 +203,35 @@ export function syncRivalCareers(g: RivalGame): RivalState[] {
       changed = true;
       return m.kind === 'crest' ? accrueJourney(next, journeyTypes(g, r, m)) : next;
     });
+  rivals = rivals.map((r) => {
+    const next = allocateRivalTalents(g.db, r);
+    if (next !== r) changed = true;
+    return next;
+  });
   if (changed) handle(g).set({ rivals });
   return rivals;
+}
+
+/**
+ * Rivals spend their talent points as they level (track CHAMP v2; §6 v0.8 "talents"), by the
+ * engine's own `autoAllocation` that NPC team building uses: along the family root form's first
+ * path, keeping what each Kindrel already owns. In battle, `buildNpcTeam` still applies the
+ * role's kit gate (`npcTalents`), so a rival shows talents only where its band allows them.
+ * Returns the same object when nothing changes.
+ */
+export function allocateRivalTalents(db: ContentDb, r: RivalState): RivalState {
+  let changed = false;
+  const members = r.members.map((m) => {
+    const fam = db.families.get(m.familyId as FamilyId);
+    const form = fam ? db.forms.get(fam.root) : undefined;
+    const primary = form?.talentPaths[0];
+    if (!form || !primary) return m;
+    const talents = autoAllocation(form, m.level, m.talents, primary, db);
+    if (talents.length === m.talents.length && talents.every((t, i) => t === m.talents[i])) return m;
+    changed = true;
+    return { ...m, talents };
+  });
+  return changed ? { ...r, members } : r;
 }
 
 /** The rivals as championship entrants for a region at `k` (§5 v0.9: rivals enter the bracket). */
@@ -238,8 +267,23 @@ export function careerTrainerDef(g: RivalGame, def: TrainerDef): TrainerDef {
   if (def.role !== 'rival' || def.rivalId === undefined) return def;
   syncRivalCareers(g);
   const r = rivalOf(g, def);
-  if (!r || r.members.length === 0 || def.storyPos === CHAMPIONSHIP_STORY_POS) return def;
-  if (def.id === r.trainerId) return def;
+  if (!r || r.members.length === 0) return def;
+  if (def.storyPos === CHAMPIONSHIP_STORY_POS || def.id === r.trainerId) {
+    // A championship or World Arena entrant already carries the career roster: add its talents.
+    const used = new Set<string>();
+    return {
+      ...def,
+      team: {
+        ...def.team,
+        members: def.team.members.map((x) => {
+          const m = r.members.find((c) => c.familyId === x.familyId && !used.has(c.uid));
+          if (!m) return x;
+          used.add(m.uid);
+          return m.talents.length > 0 ? { ...x, talents: [...m.talents] } : x;
+        }),
+      },
+    };
+  }
   const authored = def.team.members;
   const picked = careerLineup(r.members, authored.length);
   return {
@@ -283,6 +327,17 @@ export function withRivalCareer(g: RivalGame, def: TrainerDef, team: NpcTeam): N
     };
   });
   return { ...team, kindrels };
+}
+
+/**
+ * A rival entrant's championship lines (track CHAMP v2; `content/story/rivalChampionshipLines.ts`):
+ * its intro and defeat boxes for this region's championship, or the World Arena's (`world`).
+ * Any other trainer is returned unchanged.
+ */
+export function withRivalLines(def: TrainerDef, where: RegionId | 'world' | 'global'): TrainerDef {
+  if (def.role !== 'rival' || def.rivalId === undefined) return def;
+  const lines = rivalChampionshipLines(def.rivalId, where === 'global' ? 'world' : where);
+  return lines ? { ...def, intro: [...lines.intro], defeat: [...lines.defeat] } : def;
 }
 
 /** After a battle with a rival: the rival keeps its new expertise and its record (v0.20). */
