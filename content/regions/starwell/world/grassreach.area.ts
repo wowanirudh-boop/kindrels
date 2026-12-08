@@ -119,6 +119,8 @@ const TOWN = defineArea({
     // NPC-REGION: living NPCs (gifts, the quest, pickups).
     { kind: 'npc', id: 'sundial-keeper', x: 15, y: 12, facing: 'down' },
     pickup(38, 1, 'field-orb', { qty: 2 }),
+    // TOWNLIFE-starwell: the herd mother's quest (`./quests.ts`).
+    { kind: 'npc', id: 'herd-mother', x: 14, y: 24, facing: 'left' },
   ],
   spawn: { x: 2, y: 14, facing: 'right' },
 });

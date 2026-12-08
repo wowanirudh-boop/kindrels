@@ -126,6 +126,8 @@ const TOWN = defineArea({
     { kind: 'npc', id: 'held-tutor', x: 20, y: 8, facing: 'down' },
     { kind: 'npc', id: 'draught-giver', x: 27, y: 16, facing: 'down' },
     pickup(30, 26, 'field-orb', { qty: 2 }),
+    // TOWNLIFE-starwell: the spring keeper's quest (`./quests.ts`).
+    { kind: 'npc', id: 'spring-keeper', x: 19, y: 8, facing: 'left' },
   ],
   spawn: { x: 1, y: 13, facing: 'right' },
 });

@@ -119,6 +119,8 @@ const TOWN = defineArea({
     // NPC-REGION: living NPCs (gifts, the quest, pickups).
     { kind: 'npc', id: 'lamp-keeper', x: 18, y: 15, facing: 'down' },
     pickup(38, 1, 'mending-salve', { qty: 2 }),
+    // TOWNLIFE-starwell: the fisher's quest (`./quests.ts`).
+    { kind: 'npc', id: 'fisher-bram', x: 7, y: 13, facing: 'left', wander: { radius: 1 } },
   ],
   spawn: { x: 2, y: 14, facing: 'right' },
 });

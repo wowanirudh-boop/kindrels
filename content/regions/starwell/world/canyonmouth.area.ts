@@ -123,6 +123,8 @@ const TOWN = defineArea({
     { kind: 'npc', id: 'weary-traveller', x: 34, y: 9, facing: 'left', wander: { radius: 2 } },
     // NPC-REGION: living NPCs (gifts, the quest, pickups).
     pickup(4, 7, 'stamina-draught', { hidden: true }),
+    // TOWNLIFE-starwell: the yard boss's quest (`./quests.ts`).
+    { kind: 'npc', id: 'yard-boss', x: 33, y: 22, facing: 'down' },
   ],
   spawn: { x: 2, y: 13, facing: 'right' },
 });

@@ -99,6 +99,9 @@ export const AREA = defineArea({
     // NPC-REGION: living NPCs (gifts, the quest, pickups).
     pickup(1, 19, 'mending-salve'),
     pickup(46, 22, 'stamina-draught', { hidden: true }),
+    // TOWNLIFE-starwell: the stone-shover's watcher and the stone pocket's find (`./events.ts`).
+    { kind: 'npc', id: 'rope-hand-rook', x: 26, y: 22, facing: 'left' },
+    pickup(19, 22, 'deep-salve', { hidden: true }),
   ],
   habitats: [
     { habitatId: 'slot-canyon-floor', rect: [3, 9, 12, 9] },
