@@ -140,7 +140,7 @@ const pyramidJuniors = [
     cls: 'combat-specialist',
     ai: 'aggressor',
     team: [m('jaspling'), m('marblenip')],
-    intro: 'Dragons nest in the top chamber. You will have to get past me.',
+    intro: 'Dragons nest in the top chamber. Warm up on me first.',
     defeat: 'Past me, then. Good luck with the keeper.',
   }),
 ];

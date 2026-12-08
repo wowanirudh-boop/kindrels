@@ -191,6 +191,7 @@ export const KIT_CSS = `
 .kr-stick__base,.kr-stick__knob{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none}
 .kr-stick__base{width:${dp(112)};height:${dp(112)};margin:${dp(-56)} 0 0 ${dp(-56)};border:${dp(3)} solid var(--kr-ink);opacity:.5}
 .kr-stick__knob{width:${dp(48)};height:${dp(48)};margin:${dp(-24)} 0 0 ${dp(-24)};background:var(--kr-ink);opacity:.7}
+.kr-stick--rest .kr-stick__base,.kr-stick--rest .kr-stick__knob{left:50%;top:50%;opacity:.28}
 .kr-dpad{display:grid;grid-template:". u ." auto "l . r" auto ". d ." auto / auto auto auto;gap:${dp(4)};width:auto;height:auto}
 .kr-dpad .kr-touch__btn{border-radius:${dp(12)}}
 .kr-dpad__up{grid-area:u;transform:rotate(90deg)}.kr-dpad__down{grid-area:d;transform:rotate(-90deg)}

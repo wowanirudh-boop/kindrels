@@ -43,7 +43,7 @@ import { typeChip } from '../ui/types/chip';
 import { TYPE_STYLES } from '../ui/types/typeStyle';
 import { formName } from './catalog';
 import type { SliceGame } from './game';
-import { createGuide, type GoalView, type Guide } from './guide';
+import { createGuide, type GoalView, type Guide, isTouch as touchInUse } from './guide';
 import { MENU_ICONS, SLICE_MENU_CSS } from './menuStyles';
 
 export interface MenuDeps {
@@ -709,7 +709,8 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
     const controls = h(
       'div',
       { class: 'kr-slice-controls' },
-      h('span', {}, 'Arrows move'),
+      // On touch, no keyboard words (FIX2; playtest hplay-2 P023).
+      touchInUse(kit) ? null : h('span', {}, 'Arrows move'),
       keyHint(kit, 'confirm', 'Select'),
       keyHint(kit, 'cancel', 'Close'),
     );

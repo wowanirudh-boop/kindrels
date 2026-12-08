@@ -4,7 +4,13 @@
  */
 export interface WorldUi {
   say(speaker: string | undefined, lines: readonly string[]): Promise<void>;
-  choose(speaker: string | undefined, lines: readonly string[], options: readonly string[]): Promise<number>;
+  /** `cancel`: the option Cancel (Esc, B) picks, e.g. a "Done" or "Back"; without it Cancel does nothing. */
+  choose(
+    speaker: string | undefined,
+    lines: readonly string[],
+    options: readonly string[],
+    cancel?: number,
+  ): Promise<number>;
   toast(text: string): void;
   dispose?(): void;
 }

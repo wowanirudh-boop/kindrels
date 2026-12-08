@@ -663,17 +663,30 @@ export class CommandPanel {
     const choices = m.option.targets.kind === 'one' ? m.option.targets.choices : [];
     const move = m.option.moveId ? this.d.data.moves.get(m.option.moveId) : undefined;
     const damaging = move ? move.category !== 'status' : m.option.group === 'combo';
+    const rows = choices.map((c) => {
+      const ref = typeof c.ref === 'number' ? null : c.ref;
+      const foe = ref ? (ref.side === b.view.side ? undefined : b.view.foe.active[ref.slot]) : undefined;
+      const hint = damaging && foe ? this.hint(m.option.type, foe.types) : null;
+      return { c, hint };
+    });
+    // A damaging Move's pick starts on the foe its visible hint rates best (FIX2: fewer presses
+    // in doubles); ties keep the first.
+    const rank = { strong: 3, even: 2, weak: 1, none: 0 } as const;
+    const best = damaging
+      ? rows.reduce<(typeof rows)[number] | undefined>(
+          (a, r) => (r.hint && (!a?.hint || rank[r.hint.kind] > rank[a.hint.kind]) ? r : a),
+          undefined,
+        )
+      : undefined;
     const nodes = [
       this.backBtn(),
-      ...choices.map((c) => {
-        const ref = typeof c.ref === 'number' ? null : c.ref;
-        const foe = ref ? (ref.side === b.view.side ? undefined : b.view.foe.active[ref.slot]) : undefined;
-        const hint = damaging && foe ? this.hint(m.option.type, foe.types) : null;
-        return this.btn(c.label, () => this.chooseTarget(m, c), {
+      ...rows.map(({ c, hint }) =>
+        this.btn(c.label, () => this.chooseTarget(m, c), {
           id: `target:${c.key}`,
+          initial: best?.c === c,
           meta: [hint ? h('span', { class: `kb-opt__hint kb-opt__hint--${hint.kind}` }, hint.text) : null],
-        });
-      }),
+        }),
+      ),
     ];
     return [this.grid(...nodes)];
   }

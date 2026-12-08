@@ -45,6 +45,17 @@ export interface Guide {
   dispose(): void;
 }
 
+/** Whether to name touch controls only: the last input was touch, or the device's pointer is coarse. */
+export function isTouch(kit: Kit): boolean {
+  if (kit.input.lastDevice() === 'touch') return true;
+  if (kit.input.lastDevice() === 'gamepad') return false;
+  try {
+    return window.matchMedia?.('(pointer: coarse)').matches === true;
+  } catch {
+    return false;
+  }
+}
+
 const PAPER = 'rgba(244, 239, 230, 0.94)';
 const INK = '#1b1712';
 
@@ -284,22 +295,28 @@ export function createGuide(kit: Kit, o: { top: string }): Guide {
       }, 2500);
     },
     showHints(rows, ms = 9000) {
+      // On a touch screen only the touch controls are named (FIX2; playtest hplay-2 P006/P007:
+      // a panel of Shift, Enter and Esc over the playfield on a phone).
+      const touch = isTouch(kit);
       hints.replaceChildren(
         ...rows.map((r) =>
           h(
             'div',
             { style: { display: 'flex', 'align-items': 'center', gap: '8px', 'flex-wrap': 'wrap' } },
-            h(
-              'span',
-              { style: { 'white-space': 'nowrap' } },
-              ...r.actions.map(glyph),
-              h('span', { style: { margin: '0 4px', opacity: '0.7' } }, 'or'),
-              keyCap(r.touch),
-            ),
+            touch
+              ? h('span', { style: { 'white-space': 'nowrap' } }, keyCap(r.touch))
+              : h(
+                  'span',
+                  { style: { 'white-space': 'nowrap' } },
+                  ...r.actions.map(glyph),
+                  h('span', { style: { margin: '0 4px', opacity: '0.7' } }, 'or'),
+                  keyCap(r.touch),
+                ),
             h('span', {}, r.label),
           ),
         ),
       );
+      hints.dataset.device = touch ? 'touch' : 'keyboard';
       hints.style.opacity = '1';
       window.clearTimeout(hintTimer);
       hintTimer = window.setTimeout(() => {

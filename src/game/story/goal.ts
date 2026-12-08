@@ -76,7 +76,7 @@ export function storyStep(s: GoalState, d: GoalData, region: RegionId): string |
   if (!o || /\.(championship|handoff)$/.test(o.text)) return undefined;
   const where = o.at ? d.areaName(o.at) : undefined;
   if (!where) return undefined;
-  return /\.arrive$/.test(o.text) ? `Story: arrive in ${where}.` : `Story: head to ${where}.`;
+  return /\.arrive$/.test(o.text) ? `arrive in ${where}.` : `head to ${where}.`;
 }
 
 function completeCount(world: WorldState): number {
@@ -185,7 +185,10 @@ export function currentGoal(s: GoalState, d: GoalData): Goal {
       text: 'Meet the keeper at the region’s gate. Your partner waits.',
     };
 
-  const story = storyStep(s, d, active);
+  // The hall or championship is the main goal; the story's next step rides along as a labelled
+  // side goal (FIX2; playtests: "Story: head to …" read as a second, contradicting goal).
+  const step = storyStep(s, d, active);
+  const story = step ? `Side goal (story): ${step}` : undefined;
   const halls = d.halls(active, flags);
   const next = halls.find((h) => !h.won);
   if (next) {
@@ -194,7 +197,9 @@ export function currentGoal(s: GoalState, d: GoalData): Goal {
     return {
       key: `hall-${next.id}`,
       text: `Win the crest at ${where}.`,
-      detail: story ?? `Crests: ${won} of ${halls.length}. Halls are taken in order.`,
+      detail:
+        story ??
+        `Crests: ${won} of ${halls.length}. Halls are taken in order; a hall's master gives its crest, its other trainers are optional.`,
     };
   }
   if (flags[championshipFlag(active)] !== true) {
@@ -206,7 +211,7 @@ export function currentGoal(s: GoalState, d: GoalData): Goal {
       ...(story ? { detail: story } : {}),
     };
   }
-  if (story) return { key: `story-${active}`, text: story.replace(/^Story: /, 'Finish the story: ') };
+  if (step) return { key: `story-${active}`, text: `Finish the story: ${step}` };
   return {
     key: `return-${active}`,
     text: 'Head back to campus. The travel desk books your next trip.',

@@ -85,11 +85,11 @@ describe('the goal line', () => {
     const inRegion = { world: booked, here: 'canopy' as const, hasPartner: true };
     const hall = currentGoal(state(inRegion), DATA);
     expect(hall.text).toBe('Win the crest at A Hall.');
-    expect(hall.detail).toBe('Story: arrive in Town.');
+    expect(hall.detail).toBe('Side goal (story): arrive in Town.');
 
     const flags = { 'hub-chapter-0-done': true, 'story-o1': true, 'hall-a-won': true } as never;
     expect(currentGoal(state({ ...inRegion, flags }), DATA).detail).toBe(
-      'Crests: 1 of 2. Halls are taken in order.',
+      "Crests: 1 of 2. Halls are taken in order; a hall's master gives its crest, its other trainers are optional.",
     );
     const allHalls = { ...(flags as object), 'hall-b-won': true } as never;
     expect(currentGoal(state({ ...inRegion, flags: allHalls }), DATA).text).toBe(

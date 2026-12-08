@@ -15,6 +15,7 @@ import type { StoryState } from '../../contracts/story';
 import { xpToNext } from '../../engine/progression/xp/xp';
 import { createRng } from '../../engine/rng';
 import { capabilitiesFrom } from '../../engine/world/traversal';
+import { getInput } from '../../platform/input';
 import { gameAudio } from '../audio';
 import { afterBattleAudio } from '../audio/hooks';
 import { BattleView } from '../battle/view';
@@ -90,6 +91,9 @@ declare global {
     __kindrelsPlay?: PlayTestApi;
   }
 }
+
+/** Steps walked without running before the run reminder (FIX2). */
+export const RUN_REMINDER_STEPS = 60;
 
 /** What the world hears from a battle that did not start: the player stepped away. */
 function blockedResult(req: BattleRequest): BattleResult {
@@ -277,6 +281,29 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     );
   };
 
+  /**
+   * Running (FIX2; no playtest runner found Shift): the controls panel names it once, so a
+   * player who has walked a long stretch without ever running is reminded, at most twice a
+   * session, and never again once they have run.
+   */
+  let walked = 0;
+  let reminders = 0;
+  let hasRun = false;
+  const runReminder = () => {
+    if (hasRun || reminders >= 2) return;
+    if (getInput().held('run')) {
+      hasRun = true;
+      return;
+    }
+    if (++walked < RUN_REMINDER_STEPS || !g.hasStarter()) return;
+    walked = 0;
+    reminders++;
+    hud?.guide.showHints(
+      [{ actions: ['run'], touch: 'Run', label: 'Hold to run and cover ground faster' }],
+      6000,
+    );
+  };
+
   /** Chapter 0 on the first hub entry of a new game (bible §3); once per session at most. */
   let chapter0Started = false;
   const playChapter0 = (s: WorldSystems, areaId: string) => {
@@ -404,6 +431,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         onStepEnd: (e) => {
           here = { areaId: e.areaId, x: e.x, y: e.y };
           s.onStepEnd(e);
+          runReminder();
         },
         onAreaChange: (e) => {
           s.onAreaChange(e);

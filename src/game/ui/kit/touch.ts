@@ -122,18 +122,28 @@ export function touchControls(kit: Kit, o: TouchControlsOptions = {}): TouchCont
   const releases: Array<() => void> = [];
   let move: HTMLElement;
   if (layout === 'stick') {
-    const base = h('span', { class: 'kr-stick__base', hidden: true });
-    const knob = h('span', { class: 'kr-stick__knob', hidden: true });
+    // At rest the stick is drawn faintly in the middle of its zone (FIX2; playtest hplay-2 P006:
+    // "no visible stick"), so the player sees where to drag; a touch moves it under the thumb.
+    const base = h('span', { class: 'kr-stick__base' });
+    const knob = h('span', { class: 'kr-stick__knob' });
     move = h(
       'div',
-      { class: 'kr-touch__move kr-stick', 'aria-label': t('touch.stick'), role: 'application' },
+      {
+        class: 'kr-touch__move kr-stick kr-stick--rest',
+        'aria-label': t('touch.stick'),
+        role: 'application',
+      },
       base,
       knob,
     );
     let stick = new FloatingStick(STICK_RADIUS_DP * kit.k());
     const draw = () => {
       const r = move.getBoundingClientRect();
-      base.hidden = knob.hidden = !stick.active;
+      move.classList.toggle('kr-stick--rest', !stick.active);
+      if (!stick.active) {
+        base.style.transform = knob.style.transform = '';
+        return;
+      }
       const oPt = stick.origin;
       const k = stick.knob;
       base.style.transform = `translate(${oPt.x - r.left}px, ${oPt.y - r.top}px)`;

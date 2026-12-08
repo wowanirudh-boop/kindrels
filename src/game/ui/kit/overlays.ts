@@ -213,6 +213,8 @@ export interface TextBoxOptions {
    * for none. Asked once per line that has a speaker.
    */
   portrait?: (speaker: string) => HTMLElement | null;
+  /** The choice Cancel (Esc, B) picks while choices wait (a "Done" or "Back"); none: Cancel waits. */
+  cancelIndex?: number;
 }
 
 /**
@@ -245,7 +247,19 @@ export function textBox(kit: Kit, o: TextBoxOptions): Promise<number | null> {
   kit.overlay.append(box);
   const win = kit.root.ownerDocument.defaultView as Window;
   let resolveFn: (v: number | null) => void = () => undefined;
-  const layer = domLayer(kit.focus, box, { name: 'dialogue', onCancel: () => next() });
+  const layer = domLayer(kit.focus, box, {
+    name: 'dialogue',
+    onCancel: () => {
+      const line = o.lines[i];
+      const ci = o.cancelIndex;
+      if (!typing() && line?.choices?.length && ci !== undefined && ci >= 0 && ci < line.choices.length) {
+        close();
+        resolveFn(ci);
+        return;
+      }
+      next();
+    },
+  });
   let i = -1;
   let shown = 0;
   let full = '';
