@@ -4,7 +4,7 @@
  * `relLevel`, the stage from `storyPos`, the kit from the kit tier, and every Kindrel from the
  * Kindrel pipeline. The result is deterministic for a save seed and trainer.
  */
-import { bandFor, type LevelBand, levelAt } from '../../contracts/bands';
+import { bandFor } from '../../contracts/bands';
 import type { ContentDb } from '../../contracts/content';
 import type { FormDef } from '../../contracts/form';
 import {
@@ -32,15 +32,12 @@ import {
   kitTierFor,
   movesetKitTier,
   NPC_HEAL_ITEMS,
-  type NpcAiTier,
   type NpcKitTier,
   npcExpertisePoints,
   npcMemberLevel,
   npcStage,
-  scaleLevel,
 } from '../scaling';
 import { npcCallIds } from './calls';
-import { npcCombos } from './npcCombos';
 
 /** Moved to the contracts (track I2); re-exported for existing callers. */
 export type { NpcTeam } from '../../contracts/npcTeam';
@@ -49,9 +46,7 @@ export type { ScalingCtx } from '../../contracts/trainer';
 export type NpcTeamDb = Pick<
   ContentDb,
   'families' | 'forms' | 'moves' | 'archetypes' | 'calls' | 'typeChart'
-> &
-  // The basic combo recipes NPC kits draw on (track gap-combos); without them only custom ones.
-  Partial<Pick<ContentDb, 'combos'>>;
+>;
 
 export interface NpcTeamDeps {
   db: NpcTeamDb;
@@ -61,13 +56,6 @@ export interface NpcTeamDeps {
   healItemId?: ItemId;
   /** Defaults to the engine's sfc32. */
   createRng?: CreateRng;
-  /**
-   * The type a cut first-leg team keeps (a hall's identity). When omitted, the team's most common
-   * type is kept.
-   */
-  keepType?: TypeId;
-  /** False builds the whole authored team even in the first leg (the balance harness's player). */
-  firstLegCut?: boolean;
 }
 
 export class NpcTeamError extends Error {
@@ -149,32 +137,16 @@ export function npcTalents(
   return out;
 }
 
-/**
- * The equipped moves: authored from `KIT_UNLOCK.authoredMoves`, else the provider's (4 at kit 0).
- *
- * Authored moves are a priority list (track LEADERS-terrace): one trainer meets the player at
- * any completed-region count, so its level spans several bands. A move the form learns only
- * above its current level is left out (`form`, when given, holds the learnset), and the slots
- * it leaves are filled from the level moveset. A list with nothing left out equips as before.
- */
+/** The equipped moves: authored from `KIT_UNLOCK.authoredMoves`, else the provider's (4 at kit 0). */
 export function npcMoves(
   m: TeamMemberTemplate,
   formId: FormId,
   level: number,
   kit: NpcKitTier,
   moveset: LevelMoveset,
-  form?: Pick<FormDef, 'learnset'>,
 ): MoveId[] {
-  if (kit >= KIT_UNLOCK.authoredMoves && m.moves && m.moves.length > 0) {
-    const authored = [...new Set(m.moves)];
-    const learnedAt = (id: MoveId) => form?.learnset.find((e) => e.moveId === id)?.level;
-    const kept = authored.filter((id) => (learnedAt(id) ?? 0) <= level);
-    if (kept.length === authored.length) return authored.slice(0, LOADOUT_MOVE_SLOTS);
-    const out = kept.slice(0, LOADOUT_MOVE_SLOTS);
-    for (const id of moveset(formId, level, movesetKitTier(kit)))
-      if (out.length < LOADOUT_MOVE_SLOTS && !out.includes(id)) out.push(id);
-    return out;
-  }
+  if (kit >= KIT_UNLOCK.authoredMoves && m.moves && m.moves.length > 0)
+    return [...new Set(m.moves)].slice(0, LOADOUT_MOVE_SLOTS);
   const moves = [...new Set(moveset(formId, level, movesetKitTier(kit)))];
   return moves.slice(0, kit >= KIT_UNLOCK.authoredMoves ? LOADOUT_MOVE_SLOTS : KIT0_MOVE_COUNT);
 }
@@ -189,110 +161,6 @@ function equip(k: Kindrel, moves: readonly MoveId[]): Kindrel {
 }
 
 /**
- * The first leg of the first region (track curve1, after five blind playtests in which no
- * first-time player cleared a first hall): at k = 0, trainers up to this story position (every
- * region's first hall and the routes before it) are eased on Casual and Normal.
- */
-export const FIRST_LEG_STORY_POS = 200;
-/** The highest AI tier a first-leg trainer plays at (Basic: 1). */
-export const FIRST_LEG_AI_TIER_MAX = 1;
-/**
- * First-leg levels, per mille of the usual level. A deeper cut for route trainers (800) was
- * tried: fewer route losses, but less XP, and fewer first-hall wins in the naive-player check.
- */
-export const FIRST_LEG_LEVEL_PERMILLE = 900;
-/**
- * The most Kindrels a first-leg trainer fields (owner, via the integrator, after the blind
- * playtests: a first hall a new player beats with the starter and one or two catches). The
- * authored team keeps its 4 or more for Hard and Master and later counts; the first leg fields
- * its first members, the ace among them.
- */
-export const FIRST_LEG_TEAM_MAX = 3;
-/** First-leg route trainers ramp up to the hall: at most this many Kindrels... */
-export const FIRST_LEG_ROUTE_TEAM_MAX = 2;
-/**
- * ...and one Kindrel up to this story position, met before the player can have caught anything
- * (route trainers and rivals).
- */
-export const FIRST_LEG_OPENING_POS = 60;
-
-/** True when `trainer` is eased as part of the first region's first leg (see above). */
-export function isFirstLeg(
-  trainer: Pick<TrainerDef, 'storyPos'>,
-  ctx: Pick<ScalingCtx, 'k' | 'difficulty'>,
-): boolean {
-  return (
-    ctx.k === 0 &&
-    trainer.storyPos <= FIRST_LEG_STORY_POS &&
-    (ctx.difficulty === 'casual' || ctx.difficulty === 'normal')
-  );
-}
-
-/** The AI tier a trainer's built team gets: the scaling table's, capped in the first leg. */
-export function npcAiTierOf(
-  trainer: Pick<TrainerDef, 'role' | 'storyPos'>,
-  ctx: Pick<ScalingCtx, 'k' | 'difficulty'>,
-): NpcAiTier {
-  const t = aiTierFor(trainer.role, ctx.k, ctx.difficulty);
-  return (isFirstLeg(trainer, ctx) ? Math.min(t, FIRST_LEG_AI_TIER_MAX) : t) as NpcAiTier;
-}
-
-/** The level at band position `pos` for this trainer (eased in the first leg), as members get it. */
-export function npcLevelAt(
-  band: LevelBand,
-  pos: number,
-  trainer: Pick<TrainerDef, 'storyPos'>,
-  ctx: Pick<ScalingCtx, 'k' | 'difficulty'>,
-): number {
-  const l = levelAt(band, pos);
-  return isFirstLeg(trainer, ctx) ? scaleLevel(l, FIRST_LEG_LEVEL_PERMILLE) : l;
-}
-
-/** How many Kindrels a trainer fields: the authored count, capped in the first leg. */
-export function npcTeamSize(
-  trainer: Pick<TrainerDef, 'storyPos' | 'team' | 'role'>,
-  ctx: Pick<ScalingCtx, 'k' | 'difficulty'>,
-): number {
-  const n = trainer.team.members.length;
-  if (!isFirstLeg(trainer, ctx)) return n;
-  // A rival's first meeting can come before the player has caught anything (track STORY2), so
-  // rivals ramp up like route trainers do.
-  if (trainer.role !== 'route' && trainer.role !== 'rival') return Math.min(n, FIRST_LEG_TEAM_MAX);
-  return Math.min(n, trainer.storyPos <= FIRST_LEG_OPENING_POS ? 1 : FIRST_LEG_ROUTE_TEAM_MAX);
-}
-
-/**
- * The members kept when a team is cut to `size`, as indexes in team order: the ace (highest
- * level, first on ties), then members of `keepType` (a hall's identity; else the team's most
- * common type, ties going to the type more non-ace members share), then the rest in team order.
- */
-export function keptMembers(
-  forms: readonly Pick<FormDef, 'types'>[],
-  levels: readonly number[],
-  size: number,
-  keepType?: TypeId,
-): number[] {
-  const all = forms.map((_, i) => i);
-  if (size >= all.length) return all;
-  const ace = all.reduce((a, i) => ((levels[i] ?? 0) > (levels[a] ?? 0) ? i : a), 0);
-  let identity = keepType;
-  if (identity === undefined) {
-    const score = new Map<TypeId, number>();
-    for (const [i, f] of forms.entries())
-      for (const t of f.types) score.set(t, (score.get(t) ?? 0) + (i === ace ? 2 : 3));
-    const top = Math.max(...score.values());
-    identity = TYPE_IDS.find((t) => score.get(t) === top);
-  }
-  const typed = (i: number) => identity !== undefined && (forms[i]?.types.includes(identity) ?? false);
-  const order = [
-    ace,
-    ...all.filter((i) => i !== ace && typed(i)),
-    ...all.filter((i) => i !== ace && !typed(i)),
-  ];
-  return order.slice(0, size).sort((a, b) => a - b);
-}
-
-/**
  * Builds a trainer's team for a battle. Throws `NpcTeamError` on bad data, including two
  * members that resolve to the same form.
  */
@@ -301,8 +169,7 @@ export function buildNpcTeam(trainer: TrainerDef, ctx: ScalingCtx, deps: NpcTeam
   const moveset = deps.moveset ?? makeLevelMoveset(db);
   const rng = (deps.createRng ?? createRng)(teamSeed(ctx.saveSeed, trainer.id));
   const band = ctx.band ?? bandFor(ctx.k);
-  const firstLeg = isFirstLeg(trainer, ctx);
-  const aiTier = npcAiTierOf(trainer, ctx);
+  const aiTier = aiTierFor(trainer.role, ctx.k, ctx.difficulty);
   const kit = kitTierFor(trainer.role, ctx.k, ctx.difficulty);
   const regionId = trainer.regionId === 'global' ? ctx.regionId : trainer.regionId;
   if (regionId === undefined) throw new NpcTeamError(`trainer "${trainer.id}" needs ctx.regionId`);
@@ -323,8 +190,7 @@ export function buildNpcTeam(trainer: TrainerDef, ctx: ScalingCtx, deps: NpcTeam
     if (forms.some((f) => f.id === form.id))
       throw new NpcTeamError(`trainer "${trainer.id}" fields form "${form.id}" twice`);
     forms.push(form);
-    const usual = npcMemberLevel(band, acePos, i, m.offset ?? 0, ctx.difficulty, ctx.levelFactors);
-    const level = firstLeg ? scaleLevel(usual, FIRST_LEG_LEVEL_PERMILLE) : usual;
+    const level = npcMemberLevel(band, acePos, i, m.offset ?? 0, ctx.difficulty, ctx.levelFactors);
     let heldItem: ItemId | undefined;
     if (kit >= KIT_UNLOCK.heldItems && m.heldItem !== undefined && !usedItems.has(m.heldItem)) {
       heldItem = m.heldItem;
@@ -351,29 +217,17 @@ export function buildNpcTeam(trainer: TrainerDef, ctx: ScalingCtx, deps: NpcTeam
       },
       db,
     );
-    k = equip(k, npcMoves(m, form.id, level, kit, moveset, form));
+    k = equip(k, npcMoves(m, form.id, level, kit, moveset));
     k = { ...k, talents: npcTalents(db, form, level, m.talents ?? [], kit) };
-    // Combos by kit tier (track gap-combos: `KIT_UNLOCK.predefinedCombos` and up); the eased
-    // first leg fields none, as the player cannot have made one yet.
-    if (!firstLeg) k = npcCombos(k, form, kit, db);
     built.push(k);
   }
 
-  const keep = keptMembers(
-    forms,
-    built.map((k) => k.level),
-    deps.firstLegCut === false ? trainer.team.members.length : npcTeamSize(trainer, ctx),
-    deps.keepType,
-  );
-  const fielded = keep.map((i) => built[i] as Kindrel);
-  const fieldedForms = keep.map((i) => forms[i] as FormDef);
-
-  const threats = threatsTo(fieldedForms, db.typeChart);
+  const threats = threatsTo(forms, db.typeChart);
   const expertisePoints = npcExpertisePoints(trainer.role, ctx.k);
   const kindrels =
     expertisePoints > 0 && threats.length > 0
-      ? fielded.map((k) => seedNpcExpertise(k, threats, expertisePoints))
-      : fielded;
+      ? built.map((k) => seedNpcExpertise(k, threats, expertisePoints))
+      : built;
 
   const items: Partial<Record<ItemId, number>> = {};
   if (kit >= KIT_UNLOCK.healItem && deps.healItemId !== undefined) items[deps.healItemId] = NPC_HEAL_ITEMS;
