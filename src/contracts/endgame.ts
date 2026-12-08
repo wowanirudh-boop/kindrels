@@ -5,7 +5,7 @@
  */
 import type { PerMille } from './bands';
 import type { BattleFormat } from './battle';
-import type { AreaId, FlagId, FormId, ItemId, RegionId } from './ids';
+import type { AreaId, FlagId, FormId, HabitatId, ItemId, RegionId } from './ids';
 import type { AiTier, TrainerRole } from './trainer';
 
 /** One condition that opens a rare expedition site; a site opens when all of its hold. */
@@ -75,4 +75,27 @@ export interface FacilityDef {
   readonly roleBySet: readonly TrainerRole[];
   /** First-time streak rewards, in increasing streak order. */
   readonly rewards: readonly FacilityReward[];
+}
+
+/** An item a rare expedition grants the first (and only) time its legendary is captured. */
+export interface ExpeditionReward {
+  readonly itemId: ItemId;
+  readonly count: number;
+}
+
+/**
+ * A rare expedition's content (track LEGENDS): where it goes, what the board says about it, the
+ * wildlife met on the way in, and what the capture brings besides the legendary.
+ */
+export interface ExpeditionDef {
+  /** The legendary site's slot (`LegendarySiteDef.slot`). */
+  readonly slot: string;
+  /** The board's name for the expedition. */
+  readonly title: string;
+  /** One line on the destination and the legendary's sign there (no form name: spoiler-free). */
+  readonly lead: string;
+  /** The site area's habitats the approach battles draw from (never its dig spots). */
+  readonly approachHabitats: readonly HabitatId[];
+  /** Granted on the capture, once (a captured site never reopens). */
+  readonly reward: readonly ExpeditionReward[];
 }

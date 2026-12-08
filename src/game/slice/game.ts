@@ -14,6 +14,7 @@
  *   on a loss, never below 0;
  * - healing (a healer, or items from the bag at any time outside battle; owner rule M1d).
  */
+import { STORY_LEGENDARY_TRAINER_DEFS } from '../../../content/endgame/storyLegendaries';
 import type {
   BattleAgent,
   BattleData,
@@ -224,7 +225,7 @@ export class SliceGame {
     readonly system: SaveSystem,
     o: SliceGameOptions = {},
   ) {
-    this.db = o.db ?? sliceDb([...SLICE_TRAINERS, ...allRegionTrainers()]);
+    this.db = o.db ?? sliceDb([...SLICE_TRAINERS, ...allRegionTrainers(), ...STORY_LEGENDARY_TRAINER_DEFS]);
     this.data = battleDataFrom(this.db);
     this.now = o.now ?? (() => 0);
     this.world = system.handle(save, WORLD_SLICE);
