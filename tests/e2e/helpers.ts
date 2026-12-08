@@ -86,3 +86,71 @@ export async function dismissMoments(page: Page): Promise<boolean> {
   await b.click({ timeout: 5_000 }).catch(() => undefined);
   return true;
 }
+
+/**
+ * Advances dialogue (Enter; a choice takes its first option) until a battle starts or `done`
+ * holds between boxes (track STORY2: rival beats end in a battle).
+ */
+export async function talkUntilBattle(page: Page, done: () => Promise<boolean>): Promise<'battle' | 'done'> {
+  for (let i = 0; i < 600; i++) {
+    const v = await page.evaluate(() => ({
+      inBattle: window.__kindrelsPlay?.state().inBattle ?? false,
+      busy: window.__kindrelsPlay?.state().busy ?? false,
+      box: document.querySelector('.kr-textbox') !== null,
+    }));
+    if (v.inBattle) return 'battle';
+    if (!v.box) {
+      if (await dismissMoments(page)) continue;
+      if (!v.busy && (await done())) return 'done';
+      await page.waitForTimeout(50);
+      continue;
+    }
+    await page.keyboard.press('Enter');
+  }
+  throw new Error('neither a battle nor the end');
+}
+
+/**
+ * Plays a battle to its end, then continues: each turn takes the move the Fight list focuses
+ * (the strongest damaging move by its visible hint, FIX2), and a fainted Kindrel is replaced by
+ * the first one able to battle.
+ */
+export async function fightToEnd(page: Page): Promise<void> {
+  const any = page.locator(
+    '.kb-commands [data-opt="fight"], .kb-commands [data-opt="continue"], .kb-commands [data-opt^="bench:"]',
+  );
+  for (let t = 0; t < 120; t++) {
+    // UX-W2's growth moments (level-up panel, new entry, evolution offer) can stand in the way.
+    if (await dismissMoments(page)) continue;
+    await any.first().waitFor({ timeout: 30_000 });
+    const cont = page.locator('.kb-commands [data-opt="continue"]');
+    if (await cont.count()) {
+      await cont.click();
+      return;
+    }
+    const bench = page.locator('.kb-commands [data-opt^="bench:"]:not([aria-disabled="true"])');
+    if (await bench.count()) {
+      await bench.first().click();
+      continue;
+    }
+    await page.locator('.kb-commands [data-opt="fight"]').click();
+    await page.locator('.kb-commands [data-opt^="move:"]').first().waitFor({ timeout: 30_000 });
+    const focused = page.locator('.kb-commands [data-opt^="move:"]:focus');
+    if (await focused.count()) await focused.click();
+    else await page.locator('.kb-commands [data-opt^="move:"]:not([aria-disabled="true"])').first().click();
+    await page.waitForTimeout(100);
+  }
+  throw new Error('the battle did not end');
+}
+
+/**
+ * `talkUntil`, fighting any battle the story starts on the way (a region arrival's rival beat,
+ * track STORY2) with `fightToEnd`, win or lose.
+ */
+export async function talkThrough(page: Page, done: () => Promise<boolean>): Promise<void> {
+  for (let round = 0; round < 6; round++) {
+    if ((await talkUntilBattle(page, done)) === 'done') return;
+    await fightToEnd(page);
+  }
+  throw new Error('too many battles');
+}

@@ -5,7 +5,7 @@
  * Desktop only: a walk across the village.
  */
 import { expect, type Page, test } from '@playwright/test';
-import { talkUntil } from '../helpers';
+import { talkThrough } from '../helpers';
 
 const SLOW = { timeout: 30_000 };
 const world = (page: Page) => page.evaluate(() => window.__kindrelsWorld?.state());
@@ -37,16 +37,16 @@ test('the Starwell intro plays once, on entering Wayspring', async ({ page }, in
 
   // East into Oasis Rest (its arrival scene plays), then back west into Wayspring.
   await walkInto(page, 'ArrowRight', 'oasis-rest');
-  await talkUntil(page, () => idle(page));
+  await talkThrough(page, () => idle(page));
   await walkInto(page, 'ArrowLeft', 'wayspring');
   await expect.poll(() => box(page), SLOW).toContain('The Starwell Desert');
-  await talkUntil(page, () => idle(page));
+  await talkThrough(page, () => idle(page));
   const flags = await page.evaluate(() => window.__kindrelsStory?.state().flags ?? {});
   expect(flags['starwell-intro-seen']).toBe(true);
 
   // Out and back in again: no intro.
   await walkInto(page, 'ArrowRight', 'oasis-rest');
-  await talkUntil(page, () => idle(page));
+  await talkThrough(page, () => idle(page));
   await walkInto(page, 'ArrowLeft', 'wayspring');
   await page.waitForTimeout(800);
   expect(await box(page)).toBeNull();

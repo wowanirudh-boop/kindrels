@@ -5,7 +5,7 @@
  * the dialogue box itself is the UI kit's, checked at every viewport elsewhere.
  */
 import { expect, type Page, test } from '@playwright/test';
-import { frames, talkUntil } from '../helpers';
+import { fightToEnd, frames, talkUntil, talkUntilBattle } from '../helpers';
 
 const SLOW = { timeout: 30_000 };
 
@@ -30,7 +30,11 @@ test('the Terrace arrival plays in Stepvale with its rival slot', async ({ page 
   await expect(page.locator('.kr-textbox__speaker')).toHaveText('Edda Thorne', SLOW);
   const s = await story(page);
   expect(s?.index).toBe(1);
-  await talkUntil(page, async () => (await story(page))?.flags['terrace-arrival-seen'] === true);
+  // The arrival slot's rival beat ends in a battle (track STORY2): fight it, then talk on.
+  const arrived = async () => (await story(page))?.flags['terrace-arrival-seen'] === true;
+  for (let round = 0; round < 3; round++)
+    if ((await talkUntilBattle(page, arrived)) === 'battle') await fightToEnd(page);
+    else break;
   const after = await story(page);
   // The first partner joined here, and the arrival slot played its scheduled rival beat.
   expect((await play(page))?.party.length).toBe(1);

@@ -1,7 +1,7 @@
 /**
  * The game's assembled story data (track I7): every region's written scenes, gates and
- * objectives (tracks S4/S5/S6), chapter 0 (I5), and the placeholders for what is not written yet
- * (./placeholder: hub chapters 1–5, the rivals' beats, chapter 9 and the epilogue). This is the
+ * objectives (tracks S4/S5/S6), chapter 0 (I5), and the hub's and rivals' scenes
+ * (./hubScenes: hub chapters 1–5, Pip's thread, the rivals' beats, chapter 9 and the epilogue). This is the
  * `StoryData` the engine's `StoryEngine` reads, so `story.rivalSlot` can fill slots from the
  * rival schedule.
  */
@@ -15,6 +15,7 @@ import { TERRACE_STORY } from '../../../content/regions/terrace/story';
 import { TIDEWATER_STORY } from '../../../content/regions/tidewater/story';
 import { CAST } from '../../../content/story/cast';
 import { CHAPTER_0, CHAPTER_0_SCENES } from '../../../content/story/hub/chapter0';
+import { PIP_SCENES } from '../../../content/story/pip';
 import { RIVAL_CONSTRAINTS, RIVAL_ROSTER, RIVAL_SLOTS } from '../../../content/story/rivals';
 import { ADVANCED_REGION_IDS, type RegionId, STANDARD_REGION_IDS, sceneId } from '../../contracts/ids';
 import type {
@@ -26,7 +27,7 @@ import type {
   StoryData,
   StoryScene,
 } from '../../contracts/story';
-import { EPILOGUE_SCENE_ID, NARRATOR, placeholderHub, placeholderRivalBeats } from './placeholder';
+import { EPILOGUE_SCENE_ID, NARRATOR, storyHub, storyRivalBeats } from './hubScenes';
 
 /** One region's story as its track exports it (`<REGION>_STORY`). */
 export interface RegionStory {
@@ -68,8 +69,8 @@ let cached: StoryData | null = null;
 /** The whole game's story data (built once). */
 export function gameStoryData(): StoryData {
   if (cached) return cached;
-  const hub = placeholderHub();
-  const beats = placeholderRivalBeats();
+  const hub = storyHub();
+  const beats = storyRivalBeats();
   const chapters: ChapterDef[] = [
     { ...CHAPTER_0, sceneIds: [...CHAPTER_0.sceneIds] },
     ...hub.chapters.filter((c) => c.chapter <= 5),
@@ -82,7 +83,14 @@ export function gameStoryData(): StoryData {
     regions: REGION_STORIES.map((r) => r.gate),
     rivals: RIVAL_ROSTER,
     rivalSlots: RIVAL_SLOTS,
-    scenes: [...CHAPTER_0_SCENES, ...hub.scenes, ...REGION_STORIES.flatMap((r) => r.scenes), ...beats.scenes],
+    scenes: [
+      ...CHAPTER_0_SCENES,
+      ...hub.scenes,
+      ...REGION_STORIES.flatMap((r) => r.scenes),
+      // Pip's beat in each region (track STORY2), after the region's own scenes.
+      ...PIP_SCENES.filter((s) => s.regionId !== 'hub'),
+      ...beats.scenes,
+    ],
     rivalBeats: beats.beats,
     chapters,
     constraints: RIVAL_CONSTRAINTS,

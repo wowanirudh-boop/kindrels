@@ -125,6 +125,41 @@ class AreaActors {
     }
   }
 
+  /** Adds a story actor (track STORY2) at (x, y), dressed by its id; replaces one with that id. */
+  add(scene: Phaser.Scene, id: string, x: number, y: number, facing: Direction): boolean {
+    const look = npcLook(id, this.area.meta.regionId);
+    if (!look) return false;
+    this.drop(id);
+    const sprite = new ActorSprite(scene, null).show(facing, 'idle', 0);
+    const n: Npc = {
+      id,
+      sprite,
+      x,
+      y,
+      z: this.area.elevation[y * this.area.width + x] ?? 0,
+      facing,
+      phase: hashStr(id) % BREATH_MS,
+      pending: look,
+      look,
+      px: x,
+      py: y,
+      walking: false,
+      dist: 0,
+    };
+    this.npcs.set(id, n);
+    this.bakeSome();
+    if (!Number.isNaN(this.ox)) this.placeNpc(n);
+    return true;
+  }
+
+  /** Takes an actor away. */
+  drop(id: string): void {
+    const n = this.npcs.get(id);
+    if (!n) return;
+    n.sprite.destroy();
+    this.npcs.delete(id);
+  }
+
   setOrigin(ox: number, oy: number): void {
     this.ox = ox;
     this.oy = oy;
@@ -280,6 +315,17 @@ export class ActorStage {
   /** Poses an NPC a script walks or turns (`NpcWalks`); ignored when its area is not on screen. */
   poseNpc(areaId: AreaId, id: string, pose: NpcPose): void {
     this.areas.get(areaId)?.pose(id, pose);
+  }
+
+  /** Draws a story actor that a script brings in (track STORY2); false when its area is off screen. */
+  spawn(areaId: AreaId, id: string, x: number, y: number, facing: Direction): boolean {
+    const a = this.areas.get(areaId);
+    return a ? a.add(this.scene, id, x, y, facing) : false;
+  }
+
+  /** Stops drawing a story actor. */
+  despawn(areaId: AreaId, id: string): void {
+    this.areas.get(areaId)?.drop(id);
   }
 
   /** The facing an NPC is shown with (for tests). */

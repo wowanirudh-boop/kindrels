@@ -112,7 +112,24 @@ export interface WorldHost {
    * is gone. Hosts without it only wait.
    */
   emote?(id: string, emote: string, ms: number): Promise<void>;
+  /**
+   * Pans the camera (track STORY2): to the NPC or player `actor`, or to the tile (x, y), over
+   * `ms`, and holds it there; `reset` pans back and follows the player again. Hosts without it
+   * only wait.
+   */
+  camera?(c: { actor?: string; x?: number; y?: number; reset?: boolean; ms: number }): Promise<void>;
+  /**
+   * Brings a story actor in (track STORY2): it appears up to `steps` tiles away on the `from`
+   * side of the player and walks up beside them; both turn to face each other.
+   */
+  enterActor?(id: string, from: Direction, steps: number): Promise<void>;
+  /** Walks a story actor `steps` tiles away (towards `dir`, else back the way it came) and removes it. */
+  leaveActor?(id: string, steps: number, dir?: Direction): Promise<void>;
 }
+
+/** The story's staging commands (track STORY2): a story actor walks in, or walks off. */
+export const STAGE_ENTER_COMMAND = 'stage.enter';
+export const STAGE_LEAVE_COMMAND = 'stage.leave';
 
 /** How long an emote stays up: a trainer's "!" is also the pause before its challenge (FIX1). */
 export const EMOTE_MS = 800;
@@ -598,6 +615,25 @@ export class WorldSystems {
       if (typeof v !== 'string' || !isRegionId(v)) throw new Error(`not a region: ${String(v)}`);
       return v;
     };
+    // The story's staging (track STORY2): `stage.enter { actor, from?, steps? }` and
+    // `stage.leave { actor, steps?, dir? }`. Hosts without actors only take the walk's time.
+    const dirArg = (v: unknown): Direction | undefined =>
+      v === 'up' || v === 'down' || v === 'left' || v === 'right' ? v : undefined;
+    this.scripts.registerCommand(STAGE_ENTER_COMMAND, async (c) => {
+      const steps = typeof c.steps === 'number' ? Math.max(1, Math.min(8, Math.floor(c.steps))) : 4;
+      const actor = String(c.actor);
+      const host = this.o.host;
+      await (host.enterActor
+        ? host.enterActor(actor, dirArg(c.from) ?? 'left', steps)
+        : host.wait(steps * 250));
+    });
+    this.scripts.registerCommand(STAGE_LEAVE_COMMAND, async (c) => {
+      const steps = typeof c.steps === 'number' ? Math.max(1, Math.min(8, Math.floor(c.steps))) : 4;
+      const host = this.o.host;
+      await (host.leaveActor
+        ? host.leaveActor(String(c.actor), steps, dirArg(c.dir))
+        : host.wait(steps * 250));
+    });
     // The travel desk: `travel.expedition { region }` and `travel.revisit { region }`.
     this.scripts.registerCommand('travel.expedition', (c) => {
       const id = regionArg(c.region);
@@ -655,7 +691,7 @@ export class WorldSystems {
       moveActor: (actor, path) =>
         actor === PLAYER_ACTOR ? this.walkPlayer(path) : host.moveNpc(actor, path),
       face: (actor, dir) => (actor === PLAYER_ACTOR ? host.facePlayer(dir) : host.faceNpc(actor, dir)),
-      camera: (c) => host.wait(c.ms),
+      camera: (c) => (host.camera ? host.camera(c) : host.wait(c.ms)),
       fade: (to, ms) => host.fade(to, ms),
       wait: (ms) => host.wait(ms),
       emote: (actor, emote) => (host.emote ? host.emote(actor, emote, EMOTE_MS) : host.wait(EMOTE_MS)),

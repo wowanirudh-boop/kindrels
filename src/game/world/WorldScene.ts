@@ -21,7 +21,7 @@ import { AreaView, actorDepth, OVERHEAD_DEPTH } from './render/areaView';
 import { TILE_PX } from './render/tileset';
 import type { AreaCache } from './sim/areaCache';
 import { avoidVoid, type Bounds, DEADZONE_TILES, easeJump, followCamera, worldZoom } from './sim/camera';
-import { NpcWalks } from './sim/npcWalk';
+import { entryPlan, NpcWalks } from './sim/npcWalk';
 import { type AreaChangeEvent, type Intent, type StepStartEvent, WorldSim } from './sim/worldSim';
 import { StickGate } from './stickGate';
 import type { WorldSystemsFactory, WorldSystemsHook } from './systems/host';
@@ -86,6 +86,19 @@ export class WorldScene extends Phaser.Scene {
   /** Distance walked in tiles, for the walk cycle; and when the player last moved. */
   private stride = { dist: 0, x: 0, y: 0, movedAt: -1e9 };
   private camCentre = { x: 0, y: 0 };
+  /**
+   * A script's camera pan (track STORY2): from, to (pixel centres), start time and length; it
+   * holds at `to` until a reset pan (`follow`) hands the camera back to the player.
+   */
+  private camPan: {
+    from: { x: number; y: number };
+    to: { x: number; y: number } | null;
+    t0: number;
+    ms: number;
+    done: (() => void) | null;
+  } | null = null;
+  /** Camera pans run (tests): where to, and when. */
+  readonly pans: { to: string; at: number }[] = [];
   private lastDir: Direction | null = null;
   /** Time since the area objects were last refreshed (ms). */
   private objectsMs = 0;
@@ -114,6 +127,7 @@ export class WorldScene extends Phaser.Scene {
     this.objectsMs = 0;
     this.stride = { dist: 0, x: 0, y: 0, movedAt: -1e9 };
     this.camCentre = { x: 0, y: 0 };
+    this.camPan = null;
     this.events.once('shutdown', () => {
       for (const v of this.views.values()) v.destroy();
       this.views.clear();
@@ -225,6 +239,9 @@ export class WorldScene extends Phaser.Scene {
       npcPlace: (id) => this.walks.place(this.sim.area.meta.id, id),
       walkPlayer: (path) => new Promise((resolve) => this.sim.walkPath(path, resolve)),
       emote: (id, emote, ms) => this.emote(id, emote, ms),
+      camera: (c) => this.panCamera(c),
+      enterActor: (id, from, steps) => this.enterActor(id, from, steps),
+      leaveActor: (id, steps, dir) => this.leaveActor(id, steps, dir),
       facePlayer: (dir) => this.sim.turn(dir),
       wait: (ms) => new Promise((resolve) => void this.time.delayedCall(ms, resolve)),
       fade: (to, ms) =>
@@ -234,9 +251,20 @@ export class WorldScene extends Phaser.Scene {
             to === 'out'
               ? Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE
               : Phaser.Cameras.Scene2D.Events.FADE_IN_COMPLETE;
-          cam().once(done, () => resolve());
-          if (to === 'out') cam().fadeOut(ms, 0, 0, 0);
-          else cam().fadeIn(ms, 0, 0, 0);
+          let over = false;
+          const finish = () => {
+            if (over) return;
+            over = true;
+            cam().off(done, finish);
+            resolve();
+          };
+          cam().once(done, finish);
+          // Forced: a script's fade may start while the scene's own entry fade still runs, which
+          // an unforced fade would ignore (and its complete event would never come). A timer
+          // backs the event up, so a script never waits on a fade forever (track STORY2).
+          if (to === 'out') cam().fade(ms, 0, 0, 0, true);
+          else cam().fadeFrom(ms, 0, 0, 0, true);
+          this.time.delayedCall(ms + 250, finish);
         }),
     };
     let disposed = false;
@@ -256,7 +284,8 @@ export class WorldScene extends Phaser.Scene {
    * spots the player; track FIX1), held for `ms`. Resolves when it is gone.
    */
   private emote(id: string, emote: string, ms: number): Promise<void> {
-    const at = this.walks.place(this.sim.area.meta.id, id);
+    const at =
+      id === 'player' ? { x: this.sim.x, y: this.sim.y } : this.walks.place(this.sim.area.meta.id, id);
     if (!at) return new Promise((resolve) => void this.time.delayedCall(ms, resolve));
     this.emotes.push({ id, emote, at: this.time.now });
     if (this.emotes.length > 50) this.emotes.splice(0, 25);
@@ -284,6 +313,112 @@ export class WorldScene extends Phaser.Scene {
       };
       this.time.delayedCall(ms, done);
     });
+  }
+
+  /** A script's camera pan (see `camPan`); resolves when the pan is over. */
+  private panCamera(c: {
+    actor?: string;
+    x?: number;
+    y?: number;
+    reset?: boolean;
+    ms: number;
+  }): Promise<void> {
+    const ms = Math.max(0, c.ms);
+    let to: { x: number; y: number } | null = null;
+    if (!c.reset) {
+      const tile =
+        c.actor === 'player'
+          ? { x: this.sim.x, y: this.sim.y }
+          : c.actor !== undefined
+            ? this.walks.place(this.sim.area.meta.id, c.actor)
+            : c.x !== undefined && c.y !== undefined
+              ? { x: c.x, y: c.y }
+              : undefined;
+      if (!tile) return new Promise((resolve) => void this.time.delayedCall(ms, resolve));
+      to = this.noVoid({ x: tile.x * TILE_PX + TILE_PX / 2, y: tile.y * TILE_PX + TILE_PX / 2 });
+    } else if (!this.camPan) return Promise.resolve();
+    this.pans.push({ to: c.reset ? 'reset' : (c.actor ?? `${c.x},${c.y}`), at: this.time.now });
+    if (this.pans.length > 50) this.pans.splice(0, 25);
+    this.camPan?.done?.();
+    return new Promise((resolve) => {
+      this.camPan = { from: { ...this.camCentre }, to, t0: this.time.now, ms, done: resolve };
+    });
+  }
+
+  /** Moves the camera along a pan; true while the pan holds the camera. */
+  private stepPan(): boolean {
+    let p = this.camPan;
+    if (!p) return false;
+    // A pan left holding when no script runs any more goes back to the player.
+    if (p.to && p.done === null && !this.systems?.busy()) {
+      p = { from: { ...this.camCentre }, to: null, t0: this.time.now, ms: 300, done: null };
+      this.camPan = p;
+    }
+    const t = p.ms <= 0 ? 1 : Math.min(1, (this.time.now - p.t0) / p.ms);
+    const e = t * t * (3 - 2 * t);
+    const target = p.to ?? this.followTarget();
+    this.camCentre = { x: p.from.x + (target.x - p.from.x) * e, y: p.from.y + (target.y - p.from.y) * e };
+    this.cameras.main.centerOn(Math.round(this.camCentre.x), Math.round(this.camCentre.y));
+    this.updateViews();
+    if (t >= 1) {
+      const done = p.done;
+      p.done = null;
+      done?.();
+      // A reset hands the camera back to the player; a pan holds until reset.
+      if (!p.to) this.camPan = null;
+    }
+    return this.camPan !== null;
+  }
+
+  /** Where the camera rests on the player. */
+  private followTarget(): { x: number; y: number } {
+    const c = this.playerCentre();
+    return this.noVoid(followCamera(c, c, this.view(), { w: 0, h: 0 }, this.bounds()));
+  }
+
+  /** A story actor walks in beside the player (track STORY2). */
+  private async enterActor(id: string, from: Direction, steps: number): Promise<void> {
+    const area = this.sim.area;
+    const plan = entryPlan(
+      area,
+      { x: this.sim.x, y: this.sim.y },
+      from,
+      steps,
+      (x, y) => this.sim.blockedAt(area, x, y) || this.sim.occupies(area.meta.id, x, y),
+    );
+    this.walks.spawn(area, id, plan.x, plan.y, plan.facing);
+    this.actors.spawn(area.meta.id, id, plan.x, plan.y, plan.facing);
+    this.sim.turn(plan.from);
+    if (plan.path.length > 0) await (this.walks.move(area.meta.id, id, plan.path) ?? Promise.resolve());
+    this.walks.face(area.meta.id, id, plan.facing);
+  }
+
+  /** A story actor walks off and is gone (track STORY2). */
+  private async leaveActor(id: string, steps: number, dir?: Direction): Promise<void> {
+    const areaId = this.sim.area.meta.id;
+    const at = this.walks.place(areaId, id);
+    if (!at) return;
+    const away: Direction =
+      dir ??
+      (Math.abs(at.x - this.sim.x) >= Math.abs(at.y - this.sim.y)
+        ? at.x >= this.sim.x
+          ? 'right'
+          : 'left'
+        : at.y >= this.sim.y
+          ? 'down'
+          : 'up');
+    await (this.walks.move(
+      areaId,
+      id,
+      Array.from({ length: steps }, () => away),
+    ) ?? Promise.resolve());
+    this.removeActor(areaId, id);
+  }
+
+  /** Removes a story actor. */
+  private removeActor(areaId: AreaId, id: string): void {
+    this.walks.remove(areaId, id);
+    this.actors.despawn(areaId, id);
   }
 
   /** Current state for tests and debugging. */
@@ -338,7 +473,7 @@ export class WorldScene extends Phaser.Scene {
     this.drawPlayer();
     if (!this.systems?.busy()) this.actors.release(this.time.now);
     this.actors.update(this.time.now);
-    this.followPlayer();
+    if (!this.stepPan()) this.followPlayer();
   }
 
   /**
@@ -418,6 +553,8 @@ export class WorldScene extends Phaser.Scene {
       this.showArea(area);
       this.cameras.main.centerOn(Math.round(this.camCentre.x), Math.round(this.camCentre.y));
     } else {
+      this.camPan?.done?.();
+      this.camPan = null;
       this.showArea(area);
       this.snapCamera();
       this.cameras.main.fadeIn(TRANSITION_FADE_MS, 0, 0, 0);

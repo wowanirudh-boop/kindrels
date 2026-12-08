@@ -24,3 +24,4 @@ export const CANOPY_TRAINERS: readonly TrainerDef[] = [
   ...CANOPY_STORY_TRAINERS,
   ...CANOPY_CHAMPIONSHIP_STAFF,
 ];
+export * from './rivals';
