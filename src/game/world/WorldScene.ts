@@ -11,6 +11,7 @@ import type { InputService } from '../../contracts/input';
 import type { Capability, FlagState } from '../../contracts/world';
 import { evalScriptExpr } from '../../engine/script';
 import { type CompiledArea, DIR_DELTA, type Direction, seamShift } from '../../engine/world/format';
+import { trainerDefeatedFlag } from '../../engine/world/travel';
 import { createInputScope, getInput } from '../../platform/input';
 import { getViewport, safeSize } from '../../platform/viewport';
 import { worldAudio } from '../audio/hooks';
@@ -182,6 +183,8 @@ export class WorldScene extends Phaser.Scene {
       pose: (areaId, id, pose) => this.actors?.poseNpc(areaId, id, pose),
       // Wanderers hold still while anything runs (a dialogue, a script, a battle) or mid-warp.
       paused: () => this.systems?.busy() === true || this.warm !== null,
+      // A beaten trainer steps aside like a wanderer (PERFBAL; speedrun-g: one stood on a 1-tile path).
+      mayYield: (_area, id) => Boolean(this.flagsNow?.()[trainerDefeatedFlag(id)]),
       seed: data.wanderSeed ?? 0,
     });
     this.attachSystems(data.systems ?? fixtureSystemsFromUrl());
