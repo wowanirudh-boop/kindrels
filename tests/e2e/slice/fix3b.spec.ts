@@ -198,10 +198,12 @@ test('Menu, Party, Esc, Esc: the world walks again', async ({ page }, info) => {
   await expect(page.locator('.kr-dialog__title')).toHaveText('Menu');
   await page.keyboard.press('Escape');
   await expect(page.locator('.kr-dialog__title')).toHaveCount(0);
-  const y = await page.evaluate(() => window.__kindrelsWorld?.state().y);
+  const y = (await page.evaluate(() => window.__kindrelsWorld?.state().y)) as number;
   await page.keyboard.down('ArrowDown');
   await page.waitForTimeout(400);
   await page.keyboard.up('ArrowDown');
-  await expect.poll(() => page.evaluate(() => window.__kindrelsWorld?.state().y)).toBeGreaterThan(y ?? 0);
+  await expect
+    .poll(async () => (await page.evaluate(() => window.__kindrelsWorld?.state().y)) as number)
+    .toBeGreaterThan(y);
   expect(pageErrors(page)).toEqual([]);
 });
