@@ -72,6 +72,9 @@ describe('the growth report after a battle', () => {
     expect(e).toBeDefined();
     if (!e || !before) return;
     expect(e.xp).toBeGreaterThan(0);
+    // The EP the battle gave shows beside the XP (track EVO), and matches what the Kindrel holds.
+    expect(e.ep).toBeGreaterThan(0);
+    expect(g.party()[0]?.ep).toBeCloseTo(before.ep + e.ep, 5);
     expect(e.fromLevel).toBe(before.level);
     expect(e.toLevel).toBeGreaterThan(before.level);
     expect(e.segments[0]?.levelUp).toBe(true);
