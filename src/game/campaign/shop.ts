@@ -1,0 +1,76 @@
+/**
+ * The town shop (track STORY1) behind the script command `shop { shop }`: the campus store and
+ * every region's shop clerks (content/_lib/townsfolk.ts) run it. It works in the dialogue box,
+ * so it needs no screen of its own: pick an item, pick how many, pay in marks.
+ *
+ * Stock and prices are the economy's (content/economy, src/engine/economy): a shop sells every
+ * item of its town tier and below, and the tier comes from the completed-region count k
+ * (`townTierFor(k, 0)`), so the stock grows as the player does. Buying is the engine's `buy`.
+ */
+import type { ItemId } from '../../contracts/ids';
+import { buy, priceOf, shopStock, townTierFor } from '../../engine/economy';
+import type { SliceGame } from '../slice/game';
+import type { WorldUi } from '../world/systems/ui';
+
+/** The shop's speaker in the dialogue box. */
+export const SHOP_SPEAKER = 'Shop';
+
+/** How many of an item one pick buys. */
+const AMOUNTS = [1, 5] as const;
+
+export interface ShopLine {
+  id: ItemId;
+  name: string;
+  price: number;
+}
+
+/** What a shop sells at this k, with names and prices; items the game lacks are left out. */
+export function shopLines(g: Pick<SliceGame, 'db' | 'k'>): ShopLine[] {
+  const tier = townTierFor(Math.min(8, Math.max(0, g.k())), 0);
+  const out: ShopLine[] = [];
+  for (const id of shopStock(tier)) {
+    const def = g.db.items.get(id);
+    const price = def ? priceOf(def) : undefined;
+    if (def && price !== undefined) out.push({ id, name: def.name, price });
+  }
+  return out;
+}
+
+/** Runs the shop in the dialogue box until the player is done. */
+export async function runShop(g: SliceGame, ui: Pick<WorldUi, 'say' | 'choose'>): Promise<void> {
+  const lines = shopLines(g);
+  const tier = townTierFor(Math.min(8, Math.max(0, g.k())), 0);
+  for (;;) {
+    const pick = await ui.choose(
+      SHOP_SPEAKER,
+      [`You have ${g.marks()} marks. What would you like?`],
+      [...lines.map((l) => `${l.name} · ${l.price} marks`), 'Done'],
+    );
+    const line = lines[pick];
+    if (!line) {
+      await ui.say(SHOP_SPEAKER, ['Thanks! Come back any time.']);
+      return;
+    }
+    const n = await ui.choose(
+      SHOP_SPEAKER,
+      [`${line.name}. How many?`],
+      [...AMOUNTS.map((a) => `${a} for ${a * line.price} marks`), 'Back'],
+    );
+    const count = AMOUNTS[n];
+    if (count === undefined) continue;
+    const def = g.db.items.get(line.id);
+    if (!def) continue;
+    const r = buy(g.wallet.get(), g.items(), def, count, tier);
+    if (!r.ok) {
+      await ui.say(SHOP_SPEAKER, [
+        r.reason === 'cannotAfford' ? 'You don’t have enough marks for that.' : 'Sorry, that’s not for sale.',
+      ]);
+      continue;
+    }
+    g.wallet.set(r.wallet);
+    g.setItems(r.inventory);
+    await ui.say(SHOP_SPEAKER, [
+      `You bought ${count} ${line.name}${count > 1 && !line.name.endsWith('s') ? 's' : ''}.`,
+    ]);
+  }
+}

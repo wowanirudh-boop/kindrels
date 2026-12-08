@@ -85,6 +85,11 @@ These answers override `design/GDD.md` wherever they differ (notably GDD v0.33's
 - **Answer:** keep the combo rules as they are and judge in playtest. T25 re-measures with combos on both sides; a per-battle combo cap is built as a switch, off by default.
 - Context: with two combos per creature, combos-on beat combos-off 83–90% (target ≤ 65%).
 
+### First partner on campus (asked 2026-12-08, STORY1)
+- **Question:** confirm that the first partner is given on campus during the intro (within about two minutes), instead of on arrival in the first region (story bible §3). The integrator ruled this after your feedback that the intro was not intuitive; STORY1 built it. The partner still counts as caught in the first region you book (m1).
+- **Recommended:** confirm. New players get the thing they are waiting for straight away, and the practice catch teaches battles and catching before any region.
+- **Alternative:** go back to the bible's version (partner on arrival in the first region). The campus intro would then end without a partner, and the practice catch would move to the first region.
+
 ## Owner actions (not decisions)
 
 - **Deployment.** Create a Cloudflare Workers project for this repository, linked to `main`, as for the prototype. Not needed until there is something playable (vertical slice, wave 4).

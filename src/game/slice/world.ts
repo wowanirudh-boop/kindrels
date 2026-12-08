@@ -40,7 +40,7 @@ export const SLICE_HEALERS: readonly HealerSpot[] = [
     x: 15,
     y: 16,
     facing: 'right',
-    name: 'Campus medic',
+    name: 'Campus healer',
     wake: { x: 16, y: 16, facing: 'left' },
   },
   {
@@ -195,10 +195,10 @@ function healerTrigger(h: HealerSpot): SliceTrigger {
     target: h.id,
     region: h.areaId === 'campus' ? 'hub' : region,
     script: [
-      say(h.name, 'Let me look after your Kindrels.'),
+      say(h.name, 'Hello! Tired Kindrels? Let me look after them.'),
       { cmd: HEAL_COMMAND },
       { cmd: 'setRespawn', area: h.areaId },
-      say(h.name, 'All rested. Come back any time.'),
+      say(h.name, 'All better! If a battle goes badly, you’ll wake up here.'),
     ],
   };
 }

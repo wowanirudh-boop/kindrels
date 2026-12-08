@@ -152,6 +152,15 @@ export interface WorldSystemsOptions {
   coreFlags?: Partial<Record<RegionId, readonly FlagId[]>>;
   save?: () => void | Promise<void>;
   events?: WorldEventSink;
+  /**
+   * The town services behind the script commands `heal {}` and `shop { shop }` (track STORY1):
+   * the game heals the party and runs its shop. Without them `heal` only waits and `shop` says
+   * a line, as before.
+   */
+  services?: {
+    heal?(): Promise<void>;
+    shop?(shopId: string): Promise<void>;
+  };
 }
 
 /**
@@ -602,8 +611,9 @@ export class WorldSystems {
         await host.fade('in', 150);
       },
       setRespawn: (areaId) => this.updateWorld((w) => ({ ...w, respawn: areaId as AreaId })),
-      heal: () => host.wait(300),
-      shop: () => ui.say(undefined, ['The shop opens with the shop screens.']),
+      heal: () => this.o.services?.heal?.() ?? host.wait(300),
+      shop: (id) =>
+        this.o.services?.shop?.(id) ?? ui.say(undefined, ['The shop opens with the shop screens.']),
       cutscene: () => host.wait(0),
     };
   }

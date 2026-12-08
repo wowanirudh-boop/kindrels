@@ -30,6 +30,18 @@ export const say = (speaker: string, ...lines: string[]): EventCmd => ({
   lines,
 });
 
+/**
+ * A question and its answers in one box: the speaker's line stays on screen above the options,
+ * so each option reads as the answer to it (track STORY1; planning/guides/dialogue.md).
+ */
+export const ask = (speaker: string, line: string, options: string[], branches: EventCmd[][]): EventCmd => ({
+  cmd: 'choose',
+  speaker: speakerId(speaker),
+  lines: [line],
+  options,
+  branches,
+});
+
 /** A tone choice: 2–3 options, one command list per option. */
 export const choose = (options: string[], branches: EventCmd[][]): EventCmd => ({
   cmd: 'choose',
@@ -117,7 +129,8 @@ export function withSpeakerNames(
   nameOf: (speaker: string) => string,
 ): EventCmd[] {
   return script.map((c) => {
-    const out: EventCmd = c.cmd === 'say' ? { ...c, speaker: nameOf(String(c.speaker)) } : { ...c };
+    const named = (c.cmd === 'say' || c.cmd === 'choose') && typeof c.speaker === 'string';
+    const out: EventCmd = named ? { ...c, speaker: nameOf(String(c.speaker)) } : { ...c };
     for (const key of ['win', 'lose', 'then', 'else'] as const) {
       const v = c[key];
       if (Array.isArray(v)) (out as Record<string, unknown>)[key] = withSpeakerNames(v as EventCmd[], nameOf);

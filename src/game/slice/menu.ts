@@ -18,6 +18,7 @@ import { mapScreen } from '../ui/screens/map/map';
 import { mapWorldFrom } from '../ui/screens/map/model';
 import { formName } from './catalog';
 import type { SliceGame } from './game';
+import { createGuide, type GoalView, type Guide } from './guide';
 
 export interface MenuDeps {
   game: SliceGame;
@@ -28,6 +29,8 @@ export interface MenuDeps {
   quit?(): void;
   /** Extra entries (track I7: the endgame hub once it is open); read each time the menu opens. */
   extras?(): readonly { label: string; id: string; onPress(): void }[];
+  /** The current goal (track STORY1), read every half second and when the menu opens. */
+  goal?(): GoalView | null;
 }
 
 export interface SliceHud {
@@ -37,6 +40,8 @@ export interface SliceHud {
   isOpen(): boolean;
   /** Hides the HUD buttons and touch controls (during battles). */
   setVisible(on: boolean): void;
+  /** The goal pill, the area banner and the control hints (track STORY1). */
+  guide: Guide;
   dispose(): void;
 }
 
@@ -90,14 +95,25 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
     menuBtn,
   );
   root.append(bar0);
+  const touchUi = isTouch();
+  // On touch the wallet sits top left, so the goal pill goes below it.
+  const guide = createGuide(kit, {
+    top: touchUi ? 'calc(var(--kr-safe-top, 0px) + 56px)' : 'calc(var(--kr-safe-top, 0px) + 8px)',
+  });
+  root.append(guide.el);
+  let goalSeen = false;
   const refreshBar = () => {
     marks.textContent = `${g.marks()} marks`;
+    if (deps.goal) {
+      guide.setGoal(deps.goal(), goalSeen);
+      goalSeen = true;
+    }
   };
   refreshBar();
   const tick = window.setInterval(refreshBar, 500);
 
   let touch: TouchControls | null = null;
-  if (isTouch()) {
+  if (touchUi) {
     // The touch controls bring their own Menu button (top right): keep only the wallet, top left.
     menuBtn.style.display = 'none';
     bar0.style.right = '';
@@ -105,6 +121,14 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
     touch = touchControls(kit);
     root.append(touch.el);
   }
+  // While a dialogue box is open, the stick's touch area (the whole lower band) lets taps
+  // through to the box's answers (track STORY1: phone players could not tap a choice).
+  const stickOff = () => {
+    const stick = touch?.el.querySelector<HTMLElement>('.kr-touch__move');
+    if (stick) stick.style.pointerEvents = document.querySelector('.kr-textbox') ? 'none' : '';
+  };
+  const boxWatch = touch ? new MutationObserver(stickOff) : null;
+  boxWatch?.observe(document.body, { childList: true, subtree: true });
 
   const close = () => {
     dialog?.close();
@@ -224,6 +248,7 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
     dialog = null;
     screenOpen = id;
     bar0.style.visibility = 'hidden';
+    guide.el.style.visibility = 'hidden';
     if (touch) touch.el.style.visibility = 'hidden';
     const world = g.world.get();
     const factory =
@@ -233,6 +258,7 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
     void openScreenOver(kit, { db: g.db, id, factory, regionId: world.activeRegion ?? 'hub' }).then(() => {
       screenOpen = null;
       bar0.style.visibility = '';
+      guide.el.style.visibility = '';
       if (touch) touch.el.style.visibility = '';
       mainView();
     });
@@ -279,11 +305,30 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
         : null,
     ];
     for (const a of actions) if (a) a.dataset.slice = a.textContent?.toLowerCase().replace(/\s+/g, '-') ?? '';
+    const goal = deps.goal?.() ?? null;
     show(
       'Menu',
       h(
         'div',
         { style: { display: 'grid', gap: '8px' } },
+        goal
+          ? h(
+              'div',
+              {
+                class: 'kr-slice-goal',
+                dataset: { slice: 'goal' },
+                style: {
+                  padding: '6px 8px',
+                  border: '2px solid #c9a24a',
+                  'border-radius': '8px',
+                  background: 'rgba(201, 162, 74, 0.12)',
+                },
+              },
+              h('strong', {}, 'Next: '),
+              h('span', {}, goal.text),
+              goal.detail ? h('div', { style: { 'font-size': '0.9em', opacity: '0.8' } }, goal.detail) : null,
+            )
+          : null,
         h('p', {}, `${g.party().length} Kindrel${g.party().length === 1 ? '' : 's'} · ${g.marks()} marks`),
         ...actions.filter((a): a is HTMLButtonElement => a !== null),
       ),
@@ -302,15 +347,19 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
     kit,
     open,
     isOpen: () => dialog !== null || screenOpen !== null,
+    guide,
     setVisible(on) {
       bar0.style.display = on ? 'flex' : 'none';
+      guide.setVisible(on);
       if (touch) touch.el.style.display = on ? '' : 'none';
     },
     dispose() {
       offMenu();
       window.clearInterval(tick);
       close();
+      boxWatch?.disconnect();
       touch?.dispose();
+      guide.dispose();
       kit.dispose();
       root.remove();
     },

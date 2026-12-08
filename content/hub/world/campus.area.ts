@@ -2,7 +2,9 @@
  * The university hub (track T21): the campus green, the travel desk under the university's
  * south front (the clerk stands at the counter, (21, 7)) and one gate per region (tracks R1–R8),
  * each closed until the desk books an expedition there (world-regions draft §3.6). Tidewater
- * keeps the east arch; the regions integration placed the other seven.
+ * keeps the east arch; the regions integration placed the other seven. Track STORY1 added the
+ * campus people (Professor Ashdown, the store at the north-east stall, students), their signs
+ * and the welcome sign; their lines are in ./scripts.ts.
  */
 import { defineArea } from '../../_lib';
 import { HUB_LEGEND } from './legend';
@@ -20,7 +22,7 @@ export const AREA = defineArea({
     '#..TT.....BBBBBBBBBBBBBBBB.....T...#',
     '#.........BBBBBBBBBBBBBBBB...T.....#',
     '#....fff..BBBBBBBBBBBBBBBB.........#',
-    '#....fff........._.................#',
+    '#....fff........._............kkk..#',
     '#....fff........._.................#',
     '#............ooooookkkkk..FFF......#',
     '#.T..........ooooooooooo..FFF......#',
@@ -148,6 +150,25 @@ export const AREA = defineArea({
   ],
   objects: [
     { kind: 'npc', id: 'travel-clerk', x: 21, y: 7, facing: 'down' },
+    // Campus life (track STORY1): the professor, the store, and students with a tip each.
+    { kind: 'npc', id: 'campus-ashdown', x: 19, y: 14, facing: 'down' },
+    { kind: 'npc', id: 'campus-theo', x: 11, y: 16, facing: 'right' },
+    { kind: 'npc', id: 'campus-news-board', x: 23, y: 15, facing: 'down' },
+    { kind: 'npc', id: 'campus-shop-clerk', x: 31, y: 6, facing: 'down' },
+    { kind: 'sign', id: 'shop-sign', x: 33, y: 6, text: 'Campus store: orbs and healing.' },
+    { kind: 'sign', id: 'healer-sign', x: 14, y: 17, text: 'Campus healer: free rest for tired Kindrels.' },
+    { kind: 'npc', id: 'campus-student-ines', x: 15, y: 12, facing: 'down' },
+    { kind: 'npc', id: 'campus-groundskeeper-oswin', x: 5, y: 13, facing: 'right' },
+    { kind: 'npc', id: 'campus-student-dario', x: 30, y: 12, facing: 'left' },
+    { kind: 'npc', id: 'campus-student-mae', x: 26, y: 9, facing: 'down' },
+    { kind: 'npc', id: 'campus-archivist-ruth', x: 9, y: 5, facing: 'down' },
+    {
+      kind: 'sign',
+      id: 'welcome-sign',
+      x: 18,
+      y: 17,
+      text: 'Meridian University. Travel desk up the path; healer to the left; store to the north-east.',
+    },
     { kind: 'sign', id: 'desk-sign', x: 24, y: 8, text: 'Travel desk: expeditions and revisits.' },
     { kind: 'sign', id: 'gate-sign', x: 33, y: 10, text: 'East gate: The Tidewater Delta.' },
     { kind: 'sign', id: 'terrace-gate-sign', x: 2, y: 10, text: 'West gate: The Terrace Highlands.' },
