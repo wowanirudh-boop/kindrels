@@ -141,7 +141,7 @@ export const SKY_SHELF_TOWNSFOLK: readonly TownTrigger[] = [
     ],
     after: [
       ['The chief says you ask good questions. Keep asking.'],
-      ['The arch home is right behind me, any time you need it.'],
+      ['The arch home opens again once your work up here is done.'],
     ],
   }),
   T.folk('tethergreen', 'kite-kid', 'Kite kid', [

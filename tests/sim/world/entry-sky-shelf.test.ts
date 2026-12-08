@@ -253,7 +253,7 @@ describe('the Sky Shelf intro', () => {
     engine.enterArea(SKY_SHELF_INTRO_AREA);
     await engine.idle();
     expect(log[0]).toBe('fade out');
-    expect(log[1]).toBe(`say : ${SKY_SHELF_TITLE_CARD.join(' | ')}`);
+    expect(log[1]).toBe(`say ${SKY_SHELF_TITLE_CARD.title}: ${SKY_SHELF_TITLE_CARD.line}`);
     expect(log[2]).toBe('fade in');
     expect(log[3]).toMatch(new RegExp(`^move ${SKY_SHELF_GREETER.id} `));
     const greet = log.filter((l) => l.startsWith(`say ${SKY_SHELF_GREETER.name}:`));
@@ -273,7 +273,7 @@ describe('the Sky Shelf intro', () => {
     expect(text).toMatch(/Starstone Hall/);
     expect(text).toMatch(/Astra/);
     expect(SKY_SHELF_GREETING.at(-1)?.join(' ')).toMatch(/^Head east to Anchorrest/);
-    for (const box of [SKY_SHELF_TITLE_CARD, ...SKY_SHELF_GREETING]) {
+    for (const box of [[SKY_SHELF_TITLE_CARD.line], ...SKY_SHELF_GREETING]) {
       expect(box.length).toBeLessThanOrEqual(2);
       for (const line of box) expect(line.length).toBeLessThanOrEqual(64);
     }

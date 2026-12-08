@@ -17,11 +17,14 @@ export const SKY_SHELF_INTRO_AREA = 'tethergreen';
 /** The greeter: the gate warden standing by the arch (an NPC of the village). */
 export const SKY_SHELF_GREETER = { id: 'gate-warden', name: 'Warden Bryn' } as const;
 
-/** The title card: the region's name and one line of flavour. */
-export const SKY_SHELF_TITLE_CARD = [
-  'Sky Shelf',
-  'Meadow islands, held up in the sky by old Astra stone.',
-] as const;
+/**
+ * The title card: the region's name and one line of flavour. The name goes in the box's name
+ * slot, so it reads as a heading over the line (the box runs a box's lines together).
+ */
+export const SKY_SHELF_TITLE_CARD = {
+  title: 'Sky Shelf',
+  line: 'Meadow islands, held up in the sky by old Astra stone.',
+} as const;
 
 /** The greeter's boxes, in order (at most two short lines each). */
 export const SKY_SHELF_GREETING: readonly (readonly string[])[] = [
@@ -48,7 +51,7 @@ export const SKY_SHELF_GREETING: readonly (readonly string[])[] = [
 export function skyShelfIntroScript(): EventCmd[] {
   return [
     { cmd: 'fade', to: 'out', ms: 300 },
-    { cmd: 'say', lines: [...SKY_SHELF_TITLE_CARD] },
+    { cmd: 'say', speaker: SKY_SHELF_TITLE_CARD.title, lines: [SKY_SHELF_TITLE_CARD.line] },
     { cmd: 'fade', to: 'in', ms: 500 },
     // The warden walks from her post to the arch and faces the newcomer.
     { cmd: 'moveActor', actor: SKY_SHELF_GREETER.id, path: ['down', 'down', 'left', 'left'] },
