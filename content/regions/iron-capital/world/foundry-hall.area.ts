@@ -1,5 +1,6 @@
 /**
  * Foundry Hall (track R7): the metal hall (T24), interior and door only. Its trainers and hall master are track T24's; the dais at the north end is where the master will stand. The door opens on foundry-ward.
+ * Layout (track TOWNLIFE-iron-capital): cranes and ore at the dais, girder pillars and two mat lanes like a casting floor.
  */
 import { defineArea } from '../../../_lib';
 import { ironHallLegend } from './legend';
@@ -12,17 +13,17 @@ export const AREA = defineArea({
   legend: ironHallLegend('metal'),
   ground: [
     '||||||||||||||||||',
-    '|oooooovvvvoooooo|',
-    '|oooooovvvvoooooo|',
+    '|COoovvvvvvvvooOC|',
+    '|oooovvvvvvvvoooo|',
+    '|llooooooooooooll|',
+    '|ooooOOooooOOoooo|',
     '|oooooooooooooooo|',
-    '|ommmmmmmmmmmmmmo|',
+    '|llmmmmmmmmmmmmll|',
     '|oooooooooooooooo|',
-    '|oloooooooooooolo|',
-    '|ommmmmmmmmmmmmmo|',
     '|oooooooooooooooo|',
-    '|oloooooooooooolo|',
-    '|ommmmmmmmmmmmmmo|',
+    '|OOoooollllooooOO|',
     '|oooooooooooooooo|',
+    '|ommmmmmooommmmmo|',
     '|oooooooooooooooo|',
     '|||||||||D||||||||',
   ],

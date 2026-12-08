@@ -53,6 +53,15 @@ export const AREA = defineArea({
     { edge: 'up', areaId: 'slagfield', offset: 0, range: [20, 27] },
   ],
   objects: [
+    // TOWNLIFE: Matyas (Cinder Gate's letter quest) and the draw notice on the road.
+    { kind: 'npc', id: 'smelter-ventman', x: 17, y: 13, facing: 'up' },
+    {
+      kind: 'sign',
+      id: 'draw-notice',
+      x: 23,
+      y: 18,
+      text: 'Draw notice. Every household Kindrel is entered. The draw is read at the depots at month’s turn.',
+    },
     // NPC-REGION: living NPCs and pickups.
     pickup(40, 2, 'ember-orb', { qty: 2 }),
     pickup(1, 1, 'deep-salve', { hidden: true }),

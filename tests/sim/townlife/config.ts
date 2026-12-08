@@ -17,13 +17,13 @@ export const TOWNLIFE_ENFORCE: boolean = false || env?.TOWNLIFE_ENFORCE === '1';
 /** The offender counts on 2026-12-09 (main at 9e8795e). Lower them as offenders are fixed. */
 export const BASELINE = {
   /** Town pairs whose layouts are more alike than `LAYOUT_SIMILARITY_MAX`. */
-  similarTownPairs: 65,
+  similarTownPairs: 45,
   /** Towns whose plan (hall zone and road band) is shared by more than three towns. */
-  townsInOverusedTemplates: 37,
+  townsInOverusedTemplates: 29,
   /** Gate-village pairs with layout similarity above `GATE_SIMILARITY_MAX`. */
-  similarGateVillagePairs: 21,
+  similarGateVillagePairs: 20,
   /** Towns with the hall in the top third beyond half the towns with a hall. */
-  hallsAtTopOverHalf: 18,
+  hallsAtTopOverHalf: 11,
   /** Routes between two towns with no story trigger or scripted beat. */
   routesWithoutBeat: 31,
   /** Towns with no quest giver. */

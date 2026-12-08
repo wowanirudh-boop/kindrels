@@ -25,6 +25,12 @@ export const IRON_CAPITAL_HOOK_IDS = [
   'ironcap-metro-line',
   'ironcap-clue-site',
   'ironcap-championship-venue',
+  'ironcap-smelter-road',
+  'ironcap-harvest-lane',
+  'ironcap-tideway-cut',
+  'ironcap-frostline-pass',
+  'ironcap-quarry-track',
+  'ironcap-sawmill-trail',
 ] as const;
 export type IronCapitalHookId = (typeof IRON_CAPITAL_HOOK_IDS)[number];
 
@@ -52,6 +58,12 @@ export const IRON_CAPITAL_SCENE_HOOKS: Readonly<Record<string, IronCapitalHookId
   'iron-capital-portwatch': 'ironcap-arrive-portwatch',
   'iron-capital-timberfall': 'ironcap-arrive-timberfall',
   'iron-capital-smokestacks': 'ironcap-smokestacks',
+  'iron-capital-draw-notice': 'ironcap-smelter-road',
+  'iron-capital-draw-courier': 'ironcap-harvest-lane',
+  'iron-capital-fleet-tender': 'ironcap-tideway-cut',
+  'iron-capital-frost-patrol': 'ironcap-frostline-pass',
+  'iron-capital-stone-convoy': 'ironcap-quarry-track',
+  'iron-capital-fern-nets': 'ironcap-sawmill-trail',
 };
 
 /** Iron Capital's core story is done, championship included (the travel desk reads this). */
