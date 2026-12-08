@@ -102,6 +102,8 @@ Results on this branch after merging `origin/main`: `npm run check` passes (262 
 
 ## v2 (integrator rulings of 8 Dec 2026)
 
+Results: `npm run check` passes (264 test files, 4175 tests); full e2e on all three projects: 428 passed, 0 failed (223 skipped by per-project skips).
+
 Rulings 1, 2, 4 and 5 confirmed the v1 choices. Done since:
 
 - **Ruling 3, `obtain`:** the 128 evolved forms the layer spawns list `['evolution', 'wild']`
