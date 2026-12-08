@@ -1,5 +1,5 @@
 /**
- * Quarry Hall (track R7): the metal hall, interior and door only. Its trainers and hall master are track T24's; the dais at the north end is where the master will stand. The door opens on quarrytown.
+ * Quarry Hall (track R7): the poison hall (T24), interior and door only. Its trainers and hall master are track T24's; the dais at the north end is where the master will stand. The door opens on quarrytown.
  */
 import { defineArea } from '../../../_lib';
 import { ironHallLegend } from './legend';
@@ -9,7 +9,7 @@ export const AREA = defineArea({
   regionId: 'iron-capital',
   kind: 'hall',
   name: 'Quarry Hall',
-  legend: ironHallLegend('metal'),
+  legend: ironHallLegend('poison'),
   ground: [
     '||||||||||||||||||',
     '|oooooovvvvoooooo|',

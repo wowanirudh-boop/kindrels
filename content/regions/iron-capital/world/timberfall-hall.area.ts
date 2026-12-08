@@ -1,5 +1,5 @@
 /**
- * Timberfall Hall (track R7): the poison hall, interior and door only. Its trainers and hall master are track T24's; the dais at the north end is where the master will stand. The door opens on timberfall.
+ * Timberfall Hall (track R7): the fire endurance hall (T24, the charcoal kilns), interior and door only. Its trainers and hall master are track T24's; the dais at the north end is where the master will stand. The door opens on timberfall.
  */
 import { defineArea } from '../../../_lib';
 import { ironHallLegend } from './legend';
@@ -9,7 +9,7 @@ export const AREA = defineArea({
   regionId: 'iron-capital',
   kind: 'hall',
   name: 'Timberfall Hall',
-  legend: ironHallLegend('poison'),
+  legend: ironHallLegend('fire'),
   ground: [
     '||||||||||||||||||',
     '|oooooovvvvoooooo|',
