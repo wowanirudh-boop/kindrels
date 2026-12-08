@@ -6,6 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { CONTENT } from '../../../content';
 import { FACILITIES, LANTERN_ARCHIVE, LONG_ROAD } from '../../../content/endgame/facilities';
+import { TOURNAMENTS } from '../../../content/endgame/tournaments';
 import { TRIALS } from '../../../content/endgame/trials';
 import type { BattleResult, BattleSetup, KindrelBattleReport } from '../../../src/contracts/battle';
 import type { FamilyId, KindrelUid, MoveId, TypeId } from '../../../src/contracts/ids';
@@ -132,6 +133,21 @@ describe('facility rules (engine)', () => {
     legendary: false,
     level: 400,
     types: types as TypeId[],
+  });
+
+  it('rewards never re-award a campaign manual (integrator ruling, ECON): only endgame-only manuals', () => {
+    const rewards = [
+      ...FACILITIES.flatMap((f) => f.rewards.map((r) => r.itemId as string)),
+      ...TRIALS.map((t) => t.reward.itemId as string),
+      ...TOURNAMENTS.flatMap((t) => t.rewards.map((r) => r.itemId as string)),
+    ];
+    const manuals = new Set(rewards.filter((id) => id.startsWith('manual-')));
+    expect([...manuals].sort()).toEqual([
+      'manual-canopy-beam',
+      'manual-radiant-mend',
+      'manual-wildwood-rite',
+    ]);
+    for (const id of rewards) expect(CONTENT.items.has(id as never), id).toBe(true);
   });
 
   it('the Lantern Archive takes only entrants that share a type', () => {

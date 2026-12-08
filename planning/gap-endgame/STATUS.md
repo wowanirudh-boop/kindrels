@@ -116,6 +116,15 @@ both sides kept).
   Cover alone makes it winnable, so no level handicap is used (as ruled). It stays the hardest
   venue; the winnable sim tries up to 60 saves. A tougher ward (a held item) was not needed.
 
+- **Rewards (integrator ruling with ECON, mirrors integ-w30 `61a1d184`):** no facility, trial
+  or tournament reward re-awards a campaign manual (ECON's `CREST_MANUALS`; manuals are not used
+  up, so a second copy is worthless). The 18 such reward slots (17 facility and trial, 1
+  tournament) now give the non-shop held items Sight Lens, Whetstone Chip, Breath Bead, Thrift
+  Knot and Kite Feather; the endgame-only manuals (Wildwood Rite, Radiant Mend, Canopy Beam) are
+  unchanged. A sim guards it (`tests/sim/endgame/restrictions.test.ts`). Proposal for richer
+  postgame rewards: new endgame-only manuals (one per venue) once the moves track can add moves;
+  not done here.
+
 ## Numbers
 - Facilities 1 → 8; trials 0 → 7; hub area 0 → 1 (17 people, 2 exits, 2 services).
 - New tests: `tests/sim/endgame/restrictions.test.ts` (11), `tests/sim/endgame/hub-area.test.ts`

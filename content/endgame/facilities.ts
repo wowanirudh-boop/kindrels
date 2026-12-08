@@ -71,8 +71,8 @@ export const TWIN_SPAN: FacilityDef = Object.freeze({
   rewards: Object.freeze([
     { streak: 7, itemId: itemId('bark-vest'), count: 1 },
     { streak: 14, itemId: itemId('calm-pendant'), count: 1 },
-    { streak: 21, itemId: itemId('manual-charged-field'), count: 1 },
-    { streak: 35, itemId: itemId('manual-thread-trap'), count: 1 },
+    { streak: 21, itemId: itemId('sight-lens'), count: 1 },
+    { streak: 35, itemId: itemId('whetstone-chip'), count: 1 },
   ]),
   style: Object.freeze({ kind: 'standard' }),
   blurb: 'Doubles, four Kindrels at level 420, two on the field at once. Sets of seven.',
@@ -97,8 +97,8 @@ export const COLOSSUS_COURT: FacilityDef = Object.freeze({
   roleBySet: Object.freeze(['entrantB', 'entrantA', 'entrantS']),
   rewards: Object.freeze([
     { streak: 5, itemId: itemId('whetstone-chip'), count: 1 },
-    { streak: 10, itemId: itemId('manual-hold-fast'), count: 1 },
-    { streak: 20, itemId: itemId('manual-storm-call'), count: 1 },
+    { streak: 10, itemId: itemId('breath-bead'), count: 1 },
+    { streak: 20, itemId: itemId('thrift-knot'), count: 1 },
   ]),
   style: Object.freeze({ kind: 'boss', actionsPerTurn: 2, foeLevelBonus: 20 }),
   blurb: 'Boss battles: two titans, 20 levels above you, each acting twice a turn. Sets of five.',
@@ -120,8 +120,8 @@ export const HOURGLASS_KEEP: FacilityDef = Object.freeze({
   roleBySet: Object.freeze(['entrantB', 'entrantA', 'entrantS']),
   rewards: Object.freeze([
     { streak: 5, itemId: itemId('breath-bead'), count: 1 },
-    { streak: 10, itemId: itemId('manual-steady-breath'), count: 1 },
-    { streak: 20, itemId: itemId('manual-snow-song'), count: 1 },
+    { streak: 10, itemId: itemId('kite-feather'), count: 1 },
+    { streak: 20, itemId: itemId('sight-lens'), count: 1 },
   ]),
   style: Object.freeze({ kind: 'survive', turns: 6, foeLevelBonus: 30 }),
   blurb: 'Survival: keep a Kindrel standing for six turns against a team 30 levels above you.',
@@ -143,8 +143,8 @@ export const WARDEN_RING: FacilityDef = Object.freeze({
   roleBySet: Object.freeze(['entrantB', 'entrantA', 'entrantS']),
   rewards: Object.freeze([
     { streak: 5, itemId: itemId('sight-lens'), count: 1 },
-    { streak: 10, itemId: itemId('manual-whistling-wind'), count: 1 },
-    { streak: 20, itemId: itemId('manual-rain-chant'), count: 1 },
+    { streak: 10, itemId: itemId('whetstone-chip'), count: 1 },
+    { streak: 20, itemId: itemId('breath-bead'), count: 1 },
   ]),
   style: Object.freeze({ kind: 'guard', foeLevelBonus: 0, cover: true }),
   blurb:
@@ -167,8 +167,8 @@ export const LONG_ROAD: FacilityDef = Object.freeze({
   roleBySet: Object.freeze(['entrantC', 'entrantB', 'entrantA', 'entrantS']),
   rewards: Object.freeze([
     { streak: 5, itemId: itemId('thrift-knot'), count: 1 },
-    { streak: 10, itemId: itemId('manual-echo-burst'), count: 1 },
-    { streak: 20, itemId: itemId('manual-sun-call'), count: 1 },
+    { streak: 10, itemId: itemId('thrift-knot'), count: 1 },
+    { streak: 20, itemId: itemId('kite-feather'), count: 1 },
   ]),
   style: Object.freeze({ kind: 'endurance' }),
   blurb: 'Endurance: HP, status and stamina carry from battle to battle; heal only with items. Sets of five.',
@@ -210,8 +210,8 @@ export const LANTERN_ARCHIVE: FacilityDef = Object.freeze({
   roleBySet: Object.freeze(['entrantC', 'entrantB', 'entrantA', 'entrantS']),
   rewards: Object.freeze([
     { streak: 7, itemId: itemId('kite-feather'), count: 1 },
-    { streak: 14, itemId: itemId('manual-sand-call'), count: 1 },
-    { streak: 28, itemId: itemId('manual-drowsy-pollen'), count: 1 },
+    { streak: 14, itemId: itemId('sight-lens'), count: 1 },
+    { streak: 28, itemId: itemId('whetstone-chip'), count: 1 },
   ]),
   style: Object.freeze({ kind: 'restricted', bySet: ARCHIVE_RULES }),
   entryRule: Object.freeze({ kind: 'sharedType' }),
@@ -237,7 +237,7 @@ export const KINDRED_BRIDGE: FacilityDef = Object.freeze({
   roleBySet: Object.freeze(['entrantB', 'entrantA', 'entrantS']),
   rewards: Object.freeze([
     { streak: 5, itemId: itemId('wool-scarf'), count: 1 },
-    { streak: 10, itemId: itemId('manual-shard-scatter'), count: 1 },
+    { streak: 10, itemId: itemId('breath-bead'), count: 1 },
     { streak: 20, itemId: itemId('bell-earring'), count: 1 },
   ]),
   style: Object.freeze({
