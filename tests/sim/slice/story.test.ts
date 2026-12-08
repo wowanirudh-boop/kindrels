@@ -22,8 +22,10 @@ import {
 } from '../../../src/game/slice/game';
 import { STORY_SLICE } from '../../../src/game/slice/slices';
 import {
+  BRIDGE_CAPTIONS,
   CHAPTER_0_DONE,
   chapter0Pending,
+  chapter0RestScript,
   chapter0Script,
   registerSliceStory,
   STARTER_PROMPT,
@@ -98,17 +100,6 @@ describe('chapter 0 and the first partner', () => {
         : 0,
     );
 
-    // Chapter 0: four scenes, back to back; the field kit and no Kindrel.
-    expect(chapter0Pending(g)).toBe(true);
-    expect(await scripts.run(chapter0Script(), { region: 'hub' })).toBe('done');
-    expect(flag(g, CHAPTER_0_DONE)).toBe(true);
-    for (const s of CHAPTER_0_SCENES) expect(flag(g, `${s.id}-seen`), s.id).toBe(true);
-    expect(g.story().chaptersSeen).toEqual([0]);
-    // The rivals scene's last choice (option 0) raises Nadia's regard.
-    expect(g.story().rivalRegard).toEqual({ nadia: 1 });
-    expect(g.party()).toEqual([]);
-    expect(chapter0Pending(g)).toBe(false);
-
     // No battle before a partner: wild grass and trainers leave the player be.
     expect(g.battleBlocked()).toBe(NO_PARTNER_LINE);
     expect(() => g.prepare(wildRequest(wild('stiltsprout', 3)))).toThrow();
@@ -120,22 +111,39 @@ describe('chapter 0 and the first partner', () => {
     expect(log.battles).toEqual([]);
     expect(log.said.at(-1)).toContain('No partner yet');
 
-    // Tidewater: the arrival offers the three starters.
-    scripts.enterArea('stiltmoor');
-    await scripts.idle();
+    // Chapter 0's opening (track STORY1): the bridge captions, the professor, and the first
+    // partner, chosen early, on campus.
+    expect(chapter0Pending(g)).toBe(true);
+    expect(await scripts.run(chapter0Script(), { region: 'hub' })).toBe('done');
+    expect(log.said.some((l) => l.includes(BRIDGE_CAPTIONS[0]))).toBe(true);
     expect(log.prompts).toContain(STARTER_PROMPT);
     expect(g.party().map((k) => k.formId)).toEqual([dripseed]);
     expect(g.party()[0]?.level).toBe(5);
     expect(g.party()[0]?.capture.method).toBe('starter');
     expect(flag(g, STARTER_FLAG)).toBe(true);
-    expect(flag(g, 'tidewater-arrived')).toBe(true);
     expect(g.battleBlocked()).toBeNull();
+    expect(chapter0Pending(g)).toBe(false);
+    expect(flag(g, CHAPTER_0_DONE)).not.toBe(true);
 
-    // The arrival does not play again, and no second offer comes.
+    // After the practice catch (Theo runs the rest): the classmates and the plan.
+    expect(await scripts.run(chapter0RestScript(), { region: 'hub' })).toBe('done');
+    expect(flag(g, CHAPTER_0_DONE)).toBe(true);
+    for (const s of CHAPTER_0_SCENES) expect(flag(g, `${s.id}-seen`), s.id).toBe(true);
+    expect(g.story().chaptersSeen).toEqual([0]);
+    // The rivals scene's last choice (option 0) raises Nadia's regard.
+    expect(g.story().rivalRegard).toEqual({ nadia: 1 });
+
+    // The first booking records the region the partner counts as caught in (owner question m1).
+    g.settleFirstRegion('tidewater' as never);
+    expect(g.party()[0]?.capture.regionId).toBe('tidewater');
+
+    // Tidewater: the arrival plays, and no second offer comes.
     const prompts = log.prompts.length;
     scripts.enterArea('stiltmoor');
     await scripts.idle();
     expect(log.prompts).toHaveLength(prompts);
+    expect(flag(g, 'tidewater-arrived')).toBe(true);
+    expect(g.party()).toHaveLength(1);
 
     // The trainer now battles, and a wild battle runs.
     scripts.interact(routeTrainer.placement.areaId, routeTrainer.def.id);
@@ -158,11 +166,16 @@ describe('chapter 0 and the first partner', () => {
     const [first, second] = CHAPTER_0_SCENES;
     if (!first || !second) throw new Error('chapter 0 has scenes');
     f[`${first.id}-seen`] = true;
+    f[`${second.id}-seen`] = true;
     const log: Log = { said: [], battles: [], prompts: [] };
-    await scriptsFor(g, log).run(chapter0Script(), { region: 'hub' });
-    // The enrolment's opening line is not heard again; the rivals' scene is.
-    expect(log.said.some((l) => l.includes('You found us'))).toBe(false);
-    expect(log.said.some((l) => l.includes('Cassia Reyne'))).toBe(true);
+    const scripts = scriptsFor(g, log);
+    await scripts.run(chapter0Script(), { region: 'hub' });
+    await scripts.run(chapter0RestScript(), { region: 'hub' });
+    // The opening and the classmates are not heard again; the plan is.
+    expect(log.said.some((l) => l.includes(BRIDGE_CAPTIONS[0]))).toBe(false);
+    expect(log.said.some((l) => l.includes('Margo Ashdown. I teach'))).toBe(false);
+    expect(log.said.some((l) => l.includes('I don’t lose'))).toBe(false);
+    expect(log.said.some((l) => l.includes('travel desk'))).toBe(true);
     expect(flag(g, CHAPTER_0_DONE)).toBe(true);
   });
 

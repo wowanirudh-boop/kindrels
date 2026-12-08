@@ -49,10 +49,10 @@ function gateOpen(id: RegionId): string {
   return gate ? `The ${gate} is open.` : 'The gate is open.';
 }
 
-/** What the clerk says first to a player with no partner and no trip booked (track STORY1). */
+/** What the clerk says first before the first trip (track STORY1). */
 export const DESK_FIRST_TRIP_LINES = [
   'First trip? Pick any open region. They all welcome new students.',
-  'A keeper meets you at the region’s gate and helps you find your first partner.',
+  'Your partner counts as caught in your first region, so it may battle in its halls.',
 ] as const;
 
 /** The band a booking would get: the stored band, else the band for the current count k. */
@@ -152,7 +152,8 @@ export function deskTriggers(): {
 export function registerDesk(d: CampaignDeps): void {
   const { game: g, systems: s, ui } = d;
   s.scripts.registerCommand(DESK_COMMAND, async () => {
-    if (!g.hasStarter() && !g.world.get().activeRegion)
+    const w = g.world.get();
+    if (!w.activeRegion && !Object.values(w.regions).some((r) => r?.status === 'complete'))
       for (const line of DESK_FIRST_TRIP_LINES) await ui.say(DESK, [line]);
     const options = deskOptions(g.world.get());
     const pick = await ui.choose(
@@ -165,6 +166,7 @@ export function registerDesk(d: CampaignDeps): void {
     const { world, line } = applyDeskAction(g.world.get(), option.action);
     if (world !== g.world.get()) {
       g.world.set(world);
+      if (option.action.kind === 'book') g.settleFirstRegion(option.action.region);
       if (option.action.kind === 'book' && option.action.region === 'tidewater')
         s.scripts.setFlag(TIDEWATER_BOOKED_FLAG as FlagId, true);
       s.requestSave();

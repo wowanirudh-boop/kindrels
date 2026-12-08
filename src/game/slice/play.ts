@@ -42,7 +42,9 @@ import {
   chapter0Pending,
   chapter0Script,
   ENSURE_PARTNER_COMMAND,
+  setKindrelPresenter,
 } from './story';
+import { registerPractice } from './tutorial';
 import { HEAL_COMMAND, SLICE_TRIGGERS, withSlicePlacements } from './world';
 
 const HUSH_CHARM = HUSH_CHARM_ID as ItemId;
@@ -193,9 +195,11 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       endChoices: 'continue',
     });
     let result: BattleResult;
+    const tip = battleTip ? showBattleTip(battleTip) : null;
     try {
       result = (await view.run()).result;
     } finally {
+      tip?.remove();
       view.dispose();
       game.scene.wake(WORLD_SCENE_KEY);
       hud?.setVisible(true);
@@ -217,6 +221,8 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     return result;
   };
   let uiRef: ReturnType<typeof createKitUi> | null = null;
+  /** A tip shown over the next battle (the practice catch), or null. */
+  let battleTip: string | null = null;
 
   /** The region of an area ('hub' on campus). */
   const regionOf = (areaId: string) => cache.get(areaId)?.meta.regionId;
@@ -229,10 +235,10 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     s.scripts.setFlag(CONTROLS_TAUGHT_FLAG as never, true);
     hud?.guide.showHints(
       [
-        { actions: ['up', 'left', 'down', 'right'], label: 'Move' },
-        { actions: ['run'], label: 'Hold to run' },
-        { actions: ['confirm'], label: 'Talk, read signs' },
-        { actions: ['menu'], label: 'Menu: party, bag, map and your goal' },
+        { actions: ['up', 'left', 'down', 'right'], touch: 'Stick', label: 'Move' },
+        { actions: ['run'], touch: 'Run', label: 'Hold to run' },
+        { actions: ['confirm'], touch: 'A', label: 'Talk, read signs' },
+        { actions: ['menu'], touch: '☰', label: 'Menu: party, bag, map and what’s next' },
       ],
       12_000,
     );
@@ -243,7 +249,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
   const playChapter0 = (s: WorldSystems, areaId: string) => {
     if (chapter0Started || !chapter0Pending(g) || regionOf(areaId) !== 'hub') return;
     chapter0Started = true;
-    hud?.guide.showHints([{ actions: ['confirm'], label: 'Next line' }], 6000);
+    hud?.guide.showHints([{ actions: ['confirm'], touch: 'Tap', label: 'Next line' }], 8000);
     void s.scripts.run(chapter0Script(), { region: 'hub', source: CHAPTER_0_SOURCE }).then((r) => {
       if (r === 'done' && systems === s) teachControls(s);
     });
@@ -315,6 +321,16 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       storyPlay.register(s.scripts);
       // Halls, the championship and the travel desk (track I6, ../campaign).
       registerCampaign({ game: g, systems: s, host, ui });
+      // The intro's practice catch with Theo (track STORY1), with its tip over the battle.
+      registerPractice(s, g, ui, (text) => {
+        battleTip = text;
+      });
+      // Kindrels on screen during the intro (the professor's partner, the three first partners).
+      setKindrelPresenter((shown) =>
+        hud?.guide.showKindrels(
+          shown?.map((k) => ({ ...k, types: g.db.forms.get(k.form)?.types ?? [] })) ?? null,
+        ),
+      );
       s.scripts.registerCommand(HEAL_COMMAND, async () => {
         g.healAll();
         gameAudio().heal();
@@ -400,4 +416,32 @@ function storyTestStart(g: SliceGame): { areaId?: string; endgame?: boolean } | 
   if (!__TEST_HOOKS__ || typeof location === 'undefined' || storyHooksApplied) return null;
   storyHooksApplied = true;
   return applyStoryTestHooks(g, readStoryTestHooks(location.search));
+}
+
+/** A tip over the battle screen (the practice catch): never takes input. */
+function showBattleTip(text: string): HTMLElement {
+  const el = document.createElement('div');
+  el.className = 'kr-battle-tip';
+  el.dataset.guide = 'battle-tip';
+  el.setAttribute('role', 'note');
+  el.textContent = text;
+  Object.assign(el.style, {
+    position: 'fixed',
+    top: 'calc(var(--kr-safe-top, 0px) + 8px)',
+    left: '50%',
+    transform: 'translateX(-50%)',
+    maxWidth: 'min(92vw, 560px)',
+    background: 'rgba(244, 239, 230, 0.95)',
+    color: '#1b1712',
+    border: '2px solid #c9a24a',
+    borderRadius: '10px',
+    padding: '6px 12px',
+    fontSize: '15px',
+    lineHeight: '1.35',
+    textAlign: 'center',
+    zIndex: '20',
+    pointerEvents: 'none',
+  });
+  document.body.append(el);
+  return el;
 }

@@ -108,6 +108,9 @@ export const SLICE_TRAINER_CAPABILITY = 1000;
 /** The flag holding the battle counter (seeds every battle). */
 const BATTLE_COUNTER = 'slice-battles';
 
+/** Set once `settleFirstRegion` has recorded the first region booked (track STORY1). */
+export const FIRST_REGION_FLAG = 'story-first-region-settled';
+
 /** Set once the first partner is chosen (defined with the slice's trainer scripts, which read it). */
 export { STARTER_FLAG } from './world';
 /** What the player hears when a battle would start before a partner has chosen them. */
@@ -353,6 +356,20 @@ export class SliceGame {
     this.setParty([...this.party(), k]);
     this.setFlag(STARTER_FLAG, true);
     return k;
+  }
+
+  /**
+   * Records the first region booked as the region every Kindrel met on campus was caught in
+   * (owner question m1: the starter counts as caught in the first region entered; track STORY1
+   * gives the partner on campus, before any region). Runs once, on the first booking.
+   */
+  settleFirstRegion(regionId: RegionId): void {
+    if (this.flags.get()[FIRST_REGION_FLAG as never] === true) return;
+    const settle = (k: Kindrel): Kindrel =>
+      k.capture.regionId === regionId ? k : { ...k, capture: { ...k.capture, regionId } };
+    this.setParty(this.party().map(settle));
+    // Only the party: nothing met on campus can be in storage (the party holds six).
+    this.setFlag(FIRST_REGION_FLAG, true);
   }
 
   // ---- Battles -----------------------------------------------------------------------------

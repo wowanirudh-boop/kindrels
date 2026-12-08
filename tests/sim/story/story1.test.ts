@@ -29,6 +29,7 @@ import {
   STARTER_PROMPT,
   sliceStoryTriggers,
 } from '../../../src/game/slice/story';
+import { PRACTICE_LEVEL, practiceEncounter } from '../../../src/game/slice/tutorial';
 import { currentGoal, type GoalData, type GoalState } from '../../../src/game/story/goal';
 import { createMemoryStorage } from '../../../src/platform/storage';
 
@@ -95,6 +96,16 @@ describe('the goal line', () => {
     );
     const champ = { ...(allHalls as object), 'canopy-championship-complete': true } as never;
     expect(currentGoal(state({ ...inRegion, flags: champ }), DATA).key).toBe('return-canopy');
+  });
+
+  it('sends a player with a partner to the practice catch, then to the desk', () => {
+    const flags0 = {} as never;
+    const practice = currentGoal(state({ flags: flags0, hasPartner: true }), DATA);
+    expect(practice.key).toBe('practice');
+    expect(practice.text).toContain('Theo');
+    const first = currentGoal(state({ hasPartner: true }), DATA);
+    expect(first.key).toBe('first-trip');
+    expect(first.detail).toContain('up the path');
   });
 
   it('every goal is one short sentence', () => {
@@ -191,6 +202,26 @@ describe('the first-partner safety net', () => {
     expect(log.prompts.filter((p) => p === STARTER_PROMPT)).toHaveLength(1);
     expect(log.said.some((l) => l.includes(ENSURE_PARTNER_LINES[0]))).toBe(false);
     expect(g.party()[0]?.capture.regionId).toBe('tidewater');
+  });
+});
+
+// ---- The practice catch -------------------------------------------------------------------
+
+describe('the practice catch', () => {
+  it('meets an easy level-2 Kindrel the catalog has', () => {
+    const enc = practiceEncounter(newGame());
+    expect(enc).not.toBeNull();
+    expect(enc?.level).toBe(PRACTICE_LEVEL);
+    expect(enc?.level).toBeLessThan(5);
+  });
+
+  it('settles the first region once, for every Kindrel met on campus', () => {
+    const g = newGame();
+    g.chooseStarter(STARTER_FORMS[0] as FormId);
+    g.settleFirstRegion('canopy' as RegionId);
+    expect(g.party()[0]?.capture.regionId).toBe('canopy');
+    g.settleFirstRegion('fjord' as RegionId);
+    expect(g.party()[0]?.capture.regionId).toBe('canopy');
   });
 });
 

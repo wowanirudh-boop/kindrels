@@ -5,12 +5,16 @@
  * - The goal pill (top left): the current goal in one line, from `../story/goal.ts`. A tap or
  *   click folds it to "Goal" and back. When the goal changes it pulses and a toast says so.
  * - The area banner: the area's name (and its region's) for a few seconds on entering it.
- * - Control hints: a small panel of key glyphs for the actions just taught ("Move", "Talk"…).
- *   The glyphs follow the last device used (the UI kit's `hintGlyph`). The panel never takes
- *   pointer or key input, so it cannot block play; it fades on its own.
+ * - Control hints: a small panel for the actions just taught ("Move", "Talk"…), each with its
+ *   keyboard (or gamepad) keys and its touch control. The panel never takes pointer or key
+ *   input, so it cannot block play; it fades on its own.
+ * - Kindrels on screen: portraits beside the dialogue (the professor's partner, the three
+ *   first partners while the player chooses).
  */
+import type { FormId, TypeId } from '../../contracts/ids';
 import type { InputAction } from '../../contracts/input';
 import { h, hintGlyph, type Kit, toast } from '../ui/kit';
+import { formPortrait } from '../ui/screens/art';
 
 export interface GoalView {
   key: string;
@@ -18,13 +22,22 @@ export interface GoalView {
   detail?: string;
 }
 
+/** One row of control hints: keyboard keys and the touch control that do the same. */
+export interface HintRow {
+  actions: readonly InputAction[];
+  touch: string;
+  label: string;
+}
+
 export interface Guide {
   /** Shows this goal; a new key pulses the pill and toasts "New goal". */
   setGoal(goal: GoalView | null, announce: boolean): void;
   /** The area's name banner. */
   showArea(name: string, sub?: string): void;
-  /** A hint panel: each row is the actions' glyphs and a label. */
-  showHints(rows: readonly { actions: readonly InputAction[]; label: string }[], ms?: number): void;
+  /** A hint panel: each row shows the keyboard keys, the touch control, and a label. */
+  showHints(rows: readonly HintRow[], ms?: number): void;
+  /** Kindrels on screen beside the dialogue (`null` hides them). */
+  showKindrels(shown: readonly { form: FormId; name: string; types: readonly TypeId[] }[] | null): void;
   setVisible(on: boolean): void;
   el: HTMLElement;
   dispose(): void;
@@ -40,7 +53,7 @@ export function createGuide(kit: Kit, o: { top: string }): Guide {
   });
 
   // ---- Goal pill -------------------------------------------------------------------------
-  const goalLabel = h('span', { style: { 'font-weight': '700', 'margin-right': '6px' } }, 'Goal');
+  const goalLabel = h('span', { style: { 'font-weight': '700', 'margin-right': '6px' } }, 'Next:');
   const goalText = h('span', { class: 'kr-guide__goal-text' });
   const goalDetail = h('div', {
     class: 'kr-guide__goal-detail',
@@ -52,7 +65,7 @@ export function createGuide(kit: Kit, o: { top: string }): Guide {
       class: 'kr-guide__goal',
       type: 'button',
       dataset: { guide: 'goal' },
-      'aria-label': 'Current goal',
+      'aria-label': 'Next goal',
       style: {
         position: 'absolute',
         top: o.top,
@@ -83,7 +96,7 @@ export function createGuide(kit: Kit, o: { top: string }): Guide {
     goalText.textContent = folded || !current ? '' : current.text;
     goalDetail.textContent = folded || !current?.detail ? '' : current.detail;
     goalDetail.style.display = goalDetail.textContent ? '' : 'none';
-    goalLabel.textContent = folded ? 'Goal ▸' : 'Goal';
+    goalLabel.textContent = folded ? 'Next ▸' : 'Next:';
   };
   pill.addEventListener('click', () => {
     folded = !folded;
@@ -166,11 +179,72 @@ export function createGuide(kit: Kit, o: { top: string }): Guide {
           'font-weight': '700',
         },
       },
-      hintGlyph(kit, a, kit.input.lastDevice()),
+      hintGlyph(kit, a, kit.input.lastDevice() === 'gamepad' ? 'gamepad' : 'keyboard'),
+    );
+
+  // ---- Kindrels on screen ----------------------------------------------------------------
+  const showcase = h('div', {
+    class: 'kr-guide__kindrels',
+    dataset: { guide: 'kindrels' },
+    style: {
+      position: 'absolute',
+      left: '50%',
+      top: '14%',
+      transform: 'translateX(-50%)',
+      display: 'none',
+      gap: '14px',
+      background: PAPER,
+      color: INK,
+      padding: '10px 14px',
+      'border-radius': '14px',
+      border: '2px solid #c9a24a',
+      'box-shadow': '0 2px 8px rgba(0,0,0,0.3)',
+    },
+  });
+  el.append(showcase);
+
+  const keyCap = (text: string) =>
+    h(
+      'kbd',
+      {
+        style: {
+          display: 'inline-block',
+          'min-width': '1.6em',
+          padding: '1px 6px',
+          'margin-right': '3px',
+          border: '1px solid rgba(0,0,0,0.35)',
+          'border-bottom-width': '3px',
+          'border-radius': '6px',
+          background: '#fff',
+          'text-align': 'center',
+          'font-family': 'inherit',
+          'font-weight': '700',
+        },
+      },
+      text,
     );
 
   return {
     el,
+    showKindrels(shown) {
+      if (!shown || shown.length === 0) {
+        showcase.style.display = 'none';
+        showcase.replaceChildren();
+        return;
+      }
+      const size = shown.length > 1 ? 72 : 104;
+      showcase.replaceChildren(
+        ...shown.map((k) =>
+          h(
+            'div',
+            { dataset: { form: k.form }, style: { display: 'grid', 'justify-items': 'center', gap: '4px' } },
+            formPortrait(k.form, { name: k.name, types: k.types, sizeDp: size }),
+            h('strong', { style: { 'font-size': '14px' } }, k.name),
+          ),
+        ),
+      );
+      showcase.style.display = 'flex';
+    },
     setGoal(goal, announce) {
       const changed = goal?.key !== current?.key;
       const textChanged = goal?.text !== current?.text || goal?.detail !== current?.detail;
@@ -203,8 +277,14 @@ export function createGuide(kit: Kit, o: { top: string }): Guide {
         ...rows.map((r) =>
           h(
             'div',
-            { style: { display: 'flex', 'align-items': 'center', gap: '8px' } },
-            h('span', { style: { 'white-space': 'nowrap' } }, ...r.actions.map(glyph)),
+            { style: { display: 'flex', 'align-items': 'center', gap: '8px', 'flex-wrap': 'wrap' } },
+            h(
+              'span',
+              { style: { 'white-space': 'nowrap' } },
+              ...r.actions.map(glyph),
+              h('span', { style: { margin: '0 4px', opacity: '0.7' } }, 'or'),
+              keyCap(r.touch),
+            ),
             h('span', {}, r.label),
           ),
         ),

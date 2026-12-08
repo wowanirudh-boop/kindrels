@@ -152,6 +152,8 @@ export const AREA = defineArea({
     { kind: 'npc', id: 'travel-clerk', x: 21, y: 7, facing: 'down' },
     // Campus life (track STORY1): the professor, the store, and students with a tip each.
     { kind: 'npc', id: 'campus-ashdown', x: 19, y: 14, facing: 'down' },
+    { kind: 'npc', id: 'campus-theo', x: 11, y: 16, facing: 'right' },
+    { kind: 'npc', id: 'campus-news-board', x: 23, y: 15, facing: 'down' },
     { kind: 'npc', id: 'campus-shop-clerk', x: 31, y: 6, facing: 'down' },
     { kind: 'sign', id: 'shop-sign', x: 33, y: 6, text: 'Campus store: orbs and healing.' },
     { kind: 'sign', id: 'healer-sign', x: 14, y: 17, text: 'Campus healer: free rest for tired Kindrels.' },

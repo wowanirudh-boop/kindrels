@@ -2,7 +2,16 @@
 
 Track STORY1: the game intro, first-partner clarity, "what next" guidance, campus life and the dialogue standard. Minor decisions, with their rationale. Each is also listed in `planning/DECISIONS.md`.
 
-## D1. First partner: offered in the first region, with a game-level safety net (written first, for the ENTRY tracks)
+## D0. Superseded 2026-12-08: the first partner now comes on campus, early (integrator ruling on owner feedback)
+
+The owner played the intro and said it "is extremely poor and not intuitive. A new player will not figure out what to do." The integrator then ruled that the player gets the first partner within the first two minutes, on campus, followed by a guided practice battle and catch. This reverses D1 below and the story bible §3 ("no starter from the professor"). The owner should confirm it (planning/OWNER-QUESTIONS.md).
+
+- **Chapter 0** (content/story/hub/chapter0.ts) gives the partner: Ashdown shows her own Kindrel, explains Kindrels, and three young ones from the campus garden come forward. The player picks one in the dialogue box, with their portraits on screen.
+- **Practice:** Theo, west of the path near the flowerbeds, offers one easy wild battle (level 2) and a catch. A tip on the battle screen teaches it. The player may skip it, and the rest of chapter 0 follows either way.
+- **Owner question m1** (the starter counts as caught in the first region entered): every Kindrel met on campus is recorded as caught in the first region the player books (`SliceGame.settleFirstRegion`, called by the travel desk).
+- **For the ENTRY tracks:** every region's arrival offer (`starter-offer`, gated `story-count == 0 && !slice-starter-chosen`) is now skipped in a new game, because the partner is already chosen. It still fires for an old save that has no partner, and so does the D1 safety net. ENTRY-tidewater's gate-village offer is therefore a fallback only. A region's arrival should greet the player *and their partner*.
+
+## D1. (Superseded by D0) First partner: offered in the first region, with a game-level safety net
 
 **Problem.** A new player leaves campus with no Kindrel. Today every standard region's arrival scene offers the partner (`starter-offer` event, gated `story-count == 0 && !slice-starter-chosen`), but only when the player enters that region's hub town. The ENTRY-<region> tracks are adding entry towns in front of the hub towns, so a player could walk through a region's first areas with no partner and no idea how to get one.
 

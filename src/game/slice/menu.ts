@@ -316,7 +316,7 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
                   background: 'rgba(201, 162, 74, 0.12)',
                 },
               },
-              h('strong', {}, 'Goal: '),
+              h('strong', {}, 'Next: '),
               h('span', {}, goal.text),
               goal.detail ? h('div', { style: { 'font-size': '0.9em', opacity: '0.8' } }, goal.detail) : null,
             )

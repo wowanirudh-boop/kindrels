@@ -5,13 +5,14 @@
  *
  * The goal follows the game's spine, first match wins:
  *
- * 1. chapter 0 not played: talk to Professor Ashdown;
- * 2. no expedition under way: book a trip at the travel desk (the first one finds the partner);
- * 3. an expedition, the player still on campus: go through that region's gate;
- * 4. in the region with no partner yet: meet the keeper at the region's gate;
- * 5. a hall not yet won: win the next hall's crest (halls are taken in order);
- * 6. every crest won: enter the championship at the region's venue;
- * 7. the championship won: finish the region's story, else head back to campus.
+ * 1. chapter 0's opening not played: talk to Professor Ashdown (she gives the first partner);
+ * 2. a partner but chapter 0 not over: the practice catch with Theo;
+ * 3. no expedition under way: book a trip at the travel desk;
+ * 4. an expedition, the player still on campus: go through that region's gate;
+ * 5. in the region with no partner yet (an old save): meet the keeper at the region's gate;
+ * 6. a hall not yet won: win the next hall's crest (halls are taken in order);
+ * 7. every crest won: enter the championship at the region's venue;
+ * 8. the championship won: finish the region's story, else head back to campus.
  *
  * The region's story objective (the story's own "next" table, `nextObjective`) rides along as a
  * second line, so the story and the halls can both be followed.
@@ -75,13 +76,21 @@ export function currentGoal(s: GoalState, d: GoalData): Goal {
 
   const active = world.activeRegion;
   if (!active) {
-    if (!s.hasPartner)
+    const done = completeCount(world);
+    if (s.hasPartner && flags[CHAPTER_0_DONE as FlagId] !== true && done === 0)
+      return {
+        key: 'practice',
+        text: 'Talk to Theo by the garden for a practice catch.',
+        detail: 'He stands west of the path, near the flowerbeds.',
+      };
+    if (done === 0)
       return {
         key: 'first-trip',
         text: 'Book your first trip at the travel desk.',
-        detail: 'Your first Kindrel partner waits in the region you pick.',
+        detail: s.hasPartner
+          ? 'The desk is up the path, under the university.'
+          : 'Your first Kindrel partner waits in the region you pick.',
       };
-    const done = completeCount(world);
     if (done >= REGION_IDS.length)
       return { key: 'all-done', text: 'Every region is complete. The Atlas board has more.' };
     const standardLeft = STANDARD_REGION_IDS.filter((id) => regionStatus(world, id) !== 'complete').length;

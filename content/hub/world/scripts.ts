@@ -34,6 +34,8 @@ const DESK = 'Travel desk';
 
 /** The game's first-partner flag (src/game/slice/game.ts `STARTER_FLAG`; a test keeps them equal). */
 export const HUB_STARTER_FLAG = 'slice-starter-chosen';
+/** Chapter 0's end flag (content/story/hub/chapter0.ts `CHAPTER_0_DONE`). */
+const CHAPTER_0_DONE_FLAG = 'hub-chapter-0-done';
 /** The story runtime's completed-region count (the engine's `STORY_COUNT_VAR`). */
 const COUNT = 'story-count';
 
@@ -105,14 +107,20 @@ const ashdown = talk('campus-ashdown', [
   ifCmd(
     `!${HUB_STARTER_FLAG}`,
     [
-      by(ASHDOWN, 'Your first partner is waiting out in the regions.'),
-      by(ASHDOWN, 'Book a trip at the travel desk, up the path. A keeper will meet you at the gate.'),
+      by(ASHDOWN, 'Welcome back! Your first partner is still waiting for you.'),
+      by(ASHDOWN, 'A keeper meets new students at every region’s gate, too.'),
     ],
     [
       ifCmd(
         `${COUNT} >= 1`,
         [by(ASHDOWN, 'Back again! Every region you finish teaches us something new.')],
-        [by(ASHDOWN, 'A partner! You two look good together. Now go and win some crests.')],
+        [
+          ifCmd(
+            CHAPTER_0_DONE_FLAG,
+            [by(ASHDOWN, 'Book a trip at the travel desk, up the path. Then go and win some crests!')],
+            [by(ASHDOWN, 'You two look good together! Theo is by the garden for some practice.')],
+          ),
+        ],
       ),
     ],
   ),
@@ -137,8 +145,8 @@ const students: InteractTrigger[] = [
         by('Ines', 'A tired one is much easier to catch!'),
       ],
       [
-        by('Ines', 'New here? Me too, last term. The travel desk is up this path.'),
-        by('Ines', 'Book any open region. A keeper there helps you find your first partner.'),
+        by('Ines', 'New here? Me too, last term. Professor Ashdown is on the green.'),
+        by('Ines', 'She’ll help you find your first partner.'),
       ],
     ),
   ]),
@@ -160,8 +168,61 @@ const students: InteractTrigger[] = [
   ]),
 ];
 
+/** The game's command for the practice catch (src/game/slice/tutorial.ts; a test keeps them equal). */
+export const HUB_PRACTICE_COMMAND = 'slice.practiceCatch';
+/** The game's command that plays the rest of chapter 0 (src/game/slice/story.ts). */
+export const HUB_CHAPTER_0_REST_COMMAND = 'slice.chapter0Rest';
+
+const THEO = 'Theo';
+
+/**
+ * Theo and the practice catch (the intro's guided first step): with a partner and chapter 0 not
+ * yet over, he offers one easy wild battle to catch; the rest of chapter 0 follows either way.
+ */
+const theo = talk('campus-theo', [
+  ifCmd(
+    `${HUB_STARTER_FLAG} && !${CHAPTER_0_DONE_FLAG}`,
+    [
+      by(THEO, 'Hi! I’m Theo, the professor’s assistant. A wild Kindrel is napping in the garden.'),
+      choice(
+        THEO,
+        'Want to try catching it? It’s good practice.',
+        ['Let’s do it!', 'Maybe later.'],
+        [
+          [{ cmd: HUB_PRACTICE_COMMAND }],
+          [by(THEO, 'No problem. You’ll find plenty of wild ones in tall grass out there.')],
+        ],
+      ),
+      { cmd: HUB_CHAPTER_0_REST_COMMAND },
+    ],
+    [
+      ifCmd(
+        HUB_STARTER_FLAG,
+        [by(THEO, 'Good luck out there! Write down what you see. Kasimir will ask.')],
+        [by(THEO, 'Hi! The professor is looking for you. She’s on the green.')],
+      ),
+    ],
+  ),
+]);
+
+/**
+ * The news board: the world's troubles, said plainly, for those who want them. Not part of the
+ * intro (owner feedback: the political plot comes later and plainly).
+ */
+const newsBoard = talk('campus-news-board', [
+  by('News board', 'A lighthouse on the coast has gone dark. Nobody knows why.'),
+  by('News board', 'Crowds are protesting the world rankings. They say the rankings are unfair.'),
+  by('News board', 'The Ministry asks people to lend it their Kindrels. It doesn’t say what for.'),
+]);
+
 /** Everyone on campus but the desk. */
-export const CAMPUS_PEOPLE_TRIGGERS: readonly InteractTrigger[] = [ashdown, shop, ...students];
+export const CAMPUS_PEOPLE_TRIGGERS: readonly InteractTrigger[] = [
+  ashdown,
+  theo,
+  shop,
+  newsBoard,
+  ...students,
+];
 
 export const HUB_TRIGGERS: readonly InteractTrigger[] = [
   {
