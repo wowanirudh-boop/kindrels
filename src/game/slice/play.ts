@@ -27,6 +27,7 @@ import {
 } from '../campaign/play';
 import { runShop } from '../campaign/shop';
 import { createEndgamePort } from '../endgame/play';
+import { pointer, type Spot } from '../story/goal';
 import { gameGoal, gameGoalData } from '../story/goalData';
 import { applyStoryTestHooks, readStoryTestHooks, StoryPlay } from '../story/play';
 import { learnedMatchups, playPrefs } from '../ui/prefs';
@@ -34,11 +35,12 @@ import { contentAreaSources } from '../world/areas';
 import { playerLookIndex } from '../world/render/actors/resolve';
 import { AreaCache } from '../world/sim/areaCache';
 import type { WorldSystemsHook } from '../world/systems/host';
-import { createKitUi } from '../world/systems/kitUi';
+import { createKitUi, setChoiceEnhancer } from '../world/systems/kitUi';
 import { type WorldInventory, WorldSystems } from '../world/systems/WorldSystems';
 import { WORLD_SCENE_KEY, WorldScene, type WorldSceneData } from '../world/WorldScene';
-import type { AfterBattle, SliceGame } from './game';
+import { type AfterBattle, type SliceGame, STARTER_FORMS } from './game';
 import { createSliceHud, type SliceHud } from './menu';
+import { STARTER_PICKER_CSS, starterPicker } from './starterPicker';
 import {
   CHAPTER_0_DONE,
   CHAPTER_0_SOURCE,
@@ -158,6 +160,8 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
   let systems: WorldSystems | null = null;
   let hud: SliceHud | null = null;
   let inBattle = false;
+  /** A beaten player is on the way to the healer: the world takes no input until they arrive. */
+  let waking = false;
   let last: AfterBattle | null = null;
   let battles = 0;
 
@@ -219,13 +223,30 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     last = after;
     battles++;
     const ui = uiRef;
-    for (const line of after.lines) await ui?.say(undefined, [line]);
     if (after.end === 'lost') {
-      const wake = campaignWake(g.world.get().respawn, (id) => cache.get(id)?.spawn);
-      await host.fade('out', 200);
-      host.place(wake.areaId, wake.x, wake.y, wake.facing);
-      await host.fade('in', 200);
+      // The whiteout (track FIX1): the script that started the battle finishes first, so a
+      // trainer's own line plays beside the trainer; then one box says what the loss cost, and
+      // the player wakes at the healer. Nothing moves in between (`waking`).
+      waking = true;
+      const s = systems;
+      void (async () => {
+        try {
+          while (s && systems === s && s.busy()) await host.wait(50);
+          if (systems !== s) return;
+          await ui?.say(undefined, after.lines);
+          const w = g.world.get();
+          const wake = campaignWake(w, (id) => cache.get(id));
+          await host.fade('out', 200);
+          host.place(wake.areaId, wake.x, wake.y, wake.facing);
+          await host.fade('in', 200);
+          systems?.requestSave();
+        } finally {
+          waking = false;
+        }
+      })();
+      return result;
     }
+    for (const line of after.lines) await ui?.say(undefined, [line]);
     systems?.requestSave();
     return result;
   };
@@ -233,6 +254,8 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
   /** A tip shown over the next battle (the practice catch), or null. */
   let battleTip: string | null = null;
 
+  /** Where the player stands, for the goal's pointer (updated on every step). */
+  let here: Spot = { areaId: start.areaId, x: start.x, y: start.y };
   /** The region of an area ('hub' on campus). */
   const regionOf = (areaId: string) => cache.get(areaId)?.meta.regionId;
   /** The goal line's data (track STORY1): area names from the compiled areas. */
@@ -335,9 +358,17 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         battleTip = text;
       });
       // Kindrels on screen during the intro (the professor's partner, the three first partners).
+      // The first-partner offer shows cards in the dialogue box instead (UX1, ./starterPicker),
+      // so the three starters are not shown a second time above it.
+      setChoiceEnhancer(starterPicker(g));
+      ensureStarterPickerCss();
+      const isStarterSet = (shown: readonly { form: string }[]) =>
+        shown.length === STARTER_FORMS.length && shown.every((k, i) => k.form === STARTER_FORMS[i]);
       setKindrelPresenter((shown) =>
         hud?.guide.showKindrels(
-          shown?.map((k) => ({ ...k, types: g.db.forms.get(k.form)?.types ?? [] })) ?? null,
+          shown && !isStarterSet(shown)
+            ? shown.map((k) => ({ ...k, types: g.db.forms.get(k.form)?.types ?? [] }))
+            : null,
         ),
       );
       s.scripts.registerCommand(HEAL_COMMAND, async () => {
@@ -349,10 +380,14 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       systems = s;
       hud = createSliceHud({
         game: g,
-        busy: () => s.busy() || inBattle,
+        busy: () => s.busy() || inBattle || waking,
         save: () => saveNow(),
         extras: () => storyPlay.menuExtras(),
-        goal: () => gameGoal(g, goalData, regionOf(g.world.get().position.areaId)),
+        goal: () => {
+          const goal = gameGoal(g, goalData, regionOf(here.areaId));
+          const way = goal.target ? pointer(here, goal.target) : null;
+          return way ? { ...goal, way } : goal;
+        },
         areaName: (id) => cache.get(id as AreaId)?.meta.name,
         ...(o.quit ? { quit: o.quit } : {}),
       });
@@ -363,10 +398,15 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       ensurePartner(s, start.areaId);
       // Autosave on every area change (after the systems record the visit).
       const hook: WorldSystemsHook = {
-        busy: () => s.busy() || inBattle || (hud?.isOpen() ?? false),
-        onStepEnd: (e) => s.onStepEnd(e),
+        busy: () => s.busy() || inBattle || waking || (hud?.isOpen() ?? false),
+        onStepEnd: (e) => {
+          here = { areaId: e.areaId, x: e.x, y: e.y };
+          s.onStepEnd(e);
+        },
         onAreaChange: (e) => {
           s.onAreaChange(e);
+          const pos = g.world.get().position;
+          if (pos.areaId === e.to) here = { areaId: pos.areaId, x: pos.x, y: pos.y };
           // The area banner is STORY1's (announceArea → guide.showArea), not hud.areaBanner.
           campaignAreaEntered(g, e.to);
           playChapter0(s, e.to);
@@ -405,7 +445,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         items: { ...g.items() } as Record<string, number>,
         marks: g.marks(),
         areaId: g.world.get().position.areaId,
-        busy: systems?.busy() ?? false,
+        busy: (systems?.busy() ?? false) || waking,
         inBattle,
         battles,
         chapter0Done: g.flags.get()[CHAPTER_0_DONE as never] === true,
@@ -457,4 +497,13 @@ function showBattleTip(text: string): HTMLElement {
   });
   document.body.append(el);
   return el;
+}
+
+/** The starter cards' styles, once per page. */
+function ensureStarterPickerCss(): void {
+  if (document.getElementById('kr-starter-css')) return;
+  const style = document.createElement('style');
+  style.id = 'kr-starter-css';
+  style.textContent = STARTER_PICKER_CSS;
+  document.head.append(style);
 }

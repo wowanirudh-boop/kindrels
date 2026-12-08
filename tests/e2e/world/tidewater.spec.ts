@@ -265,9 +265,9 @@ test('the east gate opens once the travel desk books the expedition', async ({ p
   // Closed at first: walking into it shows why.
   await walkTo(page, 32, 11);
   await page.keyboard.down('ArrowRight');
-  await expect(box(page)).toHaveText(/east gate opens once the travel desk/, SLOW);
+  await expect(box(page)).toHaveText(/Tidewater gate opens once the travel desk/, SLOW);
   await page.keyboard.up('ArrowRight');
-  await readDialogue(page, /east gate/);
+  await readDialogue(page, /Tidewater gate/);
   expect(await pos(page)).toMatchObject({ areaId: 'campus', x: 34, y: 11 });
 
   await bookExpedition(page);

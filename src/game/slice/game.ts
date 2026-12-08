@@ -583,12 +583,17 @@ export class SliceGame {
       if (s) {
         out.settlement = s;
         if (s.delta > 0) lines.push(`You received ${s.delta} marks.`);
-        else if (s.delta < 0) lines.push(`You paid ${-s.delta} marks.`);
       }
     }
     if (out.end === 'lost') {
       this.healAll();
-      lines.push('You hurry back to the healer.');
+      // One line says what the loss cost and where the player goes (track FIX1).
+      const lostMarks = Math.max(0, -(out.settlement?.delta ?? 0));
+      lines.push(
+        lostMarks > 0
+          ? `You dropped ${lostMarks} marks while getting away, and hurry back to the healer.`
+          : 'You hurry back to the healer.',
+      );
     } else if (out.end === 'won' && trainerId !== undefined) {
       // A hall's steward patches the team up after each junior trainer (track curve1: the hall's
       // trainers were fought back to back with no way to heal, which walled first-time players).

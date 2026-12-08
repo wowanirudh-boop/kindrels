@@ -1,6 +1,6 @@
-# Overworld characters: review (tracks C1, C1b)
+# Overworld characters: review (tracks C1, C1b, C1c)
 
-All images were rendered from the code on `claude/C1b` (re-rendered for C1b), with E1's environment art (claude/E1)
+All images were rendered from the code on `claude/C1c` (look sheets, faces and the campus shots re-rendered for C1c; the other world shots are from C1b), with E1's environment art (claude/E1)
 merged in, so the world shots show the characters on E1's tiles. The 1× look sheets are the 2×
 renders downsampled, which is how the camera shows the 2× bake at zoom 1; their labels are
 only legible on the 2× sheets.
@@ -15,6 +15,7 @@ only legible on the 2× sheets.
 | `faces-1x.png`, `faces-1x-enlarged-6x.png` | The player and three NPCs (Fjord harbourmaster, Starwell sand trader, Tidewater boatwright) at zoom 1, as the camera shows the 2× bake. The second file enlarges that 6× with nearest-neighbour, to check that the eyes survive as two dark pixels. |
 | `player-motion-{1x,2x}.png` | Every frame of the default player, one row per facing: 2 idle, 4 walk, 4 run. |
 | `look-picker-{desktop,phone}.png` | The new-game look picker (track C1b) at 1280 × 720 and 390 × 844: the four player presets, front and side. The look sheets show the same four presets. |
+| `world-hub-campus-professor-medic.png`, `world-hub-campus-shop-clerk.png` | C1c, after the blind playtest. The campus at 1280 × 720 in the real new-game intro: Professor Ashdown (wide hat, olive field coat) and the campus medic in the healer uniform; the shop clerk in the shopkeeper uniform at the counter and the travel-desk clerk in the clerk look. |
 | `world-prop-*-2x.png` | Interaction points authored as NPCs, now drawn as props (C1b): the Sky Shelf lab core and venue gate, the Canopy loom inscription and survey tent. |
 | `battle-portrait-{desktop,phone}.png` | The battle intro's trainer bust (C1b): a Starwell hall master on desktop, a councillor on phone portrait, both from the overworld look data with the rank cape. |
 | `world-*-{1x,2x}.png` | In-game shots at zoom 1 (480 × 270) and zoom 2 (960 × 540): the Tidewater Stiltmoor hall (water master, hall trainers), Terrace ice caves (Continuum members), Sky Shelf lattice works (Ascendancy), Starwell oasis (a keeper; the Starwell trainer placements were not laid for the final shots), and Stiltmoor town (the boatwright). |
@@ -52,6 +53,18 @@ The 2× look sheets are quantised to 256 colours to stay under 1 MB; the world s
   carved stone, a tent and four more kinds. They sit naturally on E1's tiles.
 - **Battle intro busts** (C1b) use the same look data as the overworld sprite, rank cape
   included, so a trainer is recognisable between the two.
+
+- **Service roles are unmistakable** (C1c). Every healer wears one uniform: an ankle-length teal
+  gown, a white apron, a coral belt and no headwear. Every shopkeeper wears another: a mustard
+  shirt, a blue-and-white striped apron with a pocket, and a blue visor. Build, skin and hair vary
+  per person, the uniform never does. Neither resembles Professor Ashdown, and unit tests check
+  all three. The playtest's "three roles, one person" came from the old healer's white kerchief
+  reading as white hair; it is gone.
+- **Townsfolk vary** (C1c). Outside uniforms, each NPC swaps its trade's headwear and prop for one
+  from its region's culture (or none) by a hash of its id. Of the 52 areas with three or more
+  NPCs, 40 now have a distinct outfit, headwear and prop for every resident; in the rest, two
+  residents share one, but still differ in colour, hair and build.
+- **Faces have brows** (C1c), in the hair colour darkened, for expression at zoom 2.
 
 **Weaknesses (honest)**
 - **Masters of one region share their region's mark.** Within a region, type outfit and colour

@@ -16,6 +16,8 @@ export interface WorldTestApi {
   npcFacing(id: string): string | undefined;
   /** Where an NPC of the current area stands now (track C1). */
   npcPosition(id: string): { x: number; y: number } | undefined;
+  /** Emotes shown over NPCs, oldest first (track FIX1). */
+  emotes(): readonly { id: string; emote: string; at: number }[];
 }
 
 interface WorldSceneLike {
@@ -26,6 +28,7 @@ interface WorldSceneLike {
   readonly cpuMs: number[];
   npcFacing(id: string): string | undefined;
   npcPosition(id: string): { x: number; y: number } | undefined;
+  readonly emotes: { id: string; emote: string; at: number }[];
 }
 
 declare global {
@@ -44,5 +47,6 @@ export function installWorldTestApi(scene: WorldSceneLike): void {
     cpuMs: () => [...scene.cpuMs],
     npcFacing: (id) => scene.npcFacing(id),
     npcPosition: (id) => scene.npcPosition(id),
+    emotes: () => [...scene.emotes],
   };
 }

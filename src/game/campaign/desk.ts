@@ -12,11 +12,17 @@
  * Booking runs `startExpedition`, which fixes the band and opens the region's campus gate;
  * a revisit runs `startRevisit`. The option building is pure (`deskOptions`) for tests.
  */
-import { HUB_GATE_NAMES, TIDEWATER_BOOKED_FLAG } from '../../../content/hub/world/scripts';
+import {
+  HUB_GATE_NAMES,
+  HUB_GATE_WHERE,
+  HUB_REGION_INFO,
+  TIDEWATER_BOOKED_FLAG,
+} from '../../../content/hub/world/scripts';
 import { bandFor, completedRegionCount, type LevelBand } from '../../contracts/bands';
 import { type FlagId, REGION_IDS, type RegionId } from '../../contracts/ids';
 import type { WorldState } from '../../contracts/world';
 import { regionStatus, startExpedition, startRevisit, TravelError } from '../../engine/world/travel/regions';
+import { formName } from '../slice/catalog';
 import type { CampaignDeps } from './deps';
 import { regionPack } from './regions';
 
@@ -43,17 +49,33 @@ function nameOf(id: RegionId): string {
   return regionPack(id)?.def.name ?? id;
 }
 
-/** "The east gate is open." (the campus gate to the region; track STORY1). */
+/** "The Tidewater gate is open. It's at the east end of the main path." (track STORY1). */
 function gateOpen(id: RegionId): string {
   const gate = HUB_GATE_NAMES[id];
-  return gate ? `The ${gate} is open.` : 'The gate is open.';
+  const where = HUB_GATE_WHERE[id];
+  if (!gate) return 'The gate is open.';
+  return where ? `The ${gate} is open. It’s ${where}.` : `The ${gate} is open.`;
 }
 
-/** What the clerk says first before the first trip (track STORY1). */
-export const DESK_FIRST_TRIP_LINES = [
-  'First trip? Pick any open region. They all welcome new students.',
-  'Your partner counts as caught in your first region, so it may battle in its halls.',
+/**
+ * What the clerk says before any trip with no expedition under way (track STORY1; the
+ * playtest found the one-way rule only at the gate): a trip is one way until the region is done.
+ */
+export const DESK_ONE_WAY_LINES = [
+  'Each trip is one way. The gate home stays shut until you finish that region.',
+  'Finishing means winning its championship and seeing its story through.',
 ] as const;
+
+/** The first partner's id among the party's Kindrels: the starter, if any. */
+export interface DeskPartner {
+  formId: string;
+  name: string;
+}
+
+/** The standard regions that suit a first partner (`HUB_REGION_INFO`). */
+export function regionsSuiting(formId: string): RegionId[] {
+  return REGION_IDS.filter((id) => HUB_REGION_INFO[id]?.suits.includes(formId));
+}
 
 /** The band a booking would get: the stored band, else the band for the current count k. */
 export function bookingBand(world: WorldState, id: RegionId): LevelBand {
@@ -61,7 +83,7 @@ export function bookingBand(world: WorldState, id: RegionId): LevelBand {
 }
 
 /** The desk's options for this world state, in region order, "Not now" last. */
-export function deskOptions(world: WorldState): DeskOption[] {
+export function deskOptions(world: WorldState, partner?: DeskPartner): DeskOption[] {
   const out: DeskOption[] = [];
   const active = world.activeRegion;
   if (active) {
@@ -73,8 +95,10 @@ export function deskOptions(world: WorldState): DeskOption[] {
     for (const id of REGION_IDS) {
       if (regionStatus(world, id) !== 'available') continue;
       const b = bookingBand(world, id);
+      const info = HUB_REGION_INFO[id];
+      const suits = partner && info?.suits.includes(partner.formId) ? ` · ★ suits ${partner.name}` : '';
       out.push({
-        label: `${nameOf(id)} expedition (levels ${b.lo}–${b.hi})`,
+        label: `${nameOf(id)}${info ? `: ${info.flavour}` : ''} (levels ${b.lo}–${b.hi})${suits}`,
         action: { kind: 'book', region: id },
       });
     }
@@ -153,9 +177,21 @@ export function registerDesk(d: CampaignDeps): void {
   const { game: g, systems: s, ui } = d;
   s.scripts.registerCommand(DESK_COMMAND, async () => {
     const w = g.world.get();
-    if (!w.activeRegion && !Object.values(w.regions).some((r) => r?.status === 'complete'))
-      for (const line of DESK_FIRST_TRIP_LINES) await ui.say(DESK, [line]);
-    const options = deskOptions(g.world.get());
+    const firstTrip = !w.activeRegion && !Object.values(w.regions).some((r) => r?.status === 'complete');
+    if (!w.activeRegion) for (const line of DESK_ONE_WAY_LINES) await ui.say(DESK, [line]);
+    // A first trip suggests the regions that suit the first partner (track STORY1).
+    const starter = [...g.party(), ...g.stored()].find((k) => k.capture.method === 'starter');
+    const partner = starter
+      ? { formId: String(starter.formId), name: formName(g.db, starter.formId) }
+      : undefined;
+    if (firstTrip && partner) {
+      const names = regionsSuiting(partner.formId).map(nameOf);
+      if (names.length)
+        await ui.say(DESK, [
+          `With ${partner.name}, the ${names.join(' or the ')} would make a good first trip.`,
+        ]);
+    }
+    const options = deskOptions(g.world.get(), partner);
     const pick = await ui.choose(
       DESK,
       ['Where would you like to go?'],
@@ -163,6 +199,14 @@ export function registerDesk(d: CampaignDeps): void {
     );
     const option = options[pick];
     if (!option) return;
+    if (option.action.kind === 'book') {
+      const ok = await ui.choose(
+        DESK,
+        [`Book the ${nameOf(option.action.region)}? You can’t come back until it’s done.`],
+        ['Book it', 'Not yet'],
+      );
+      if (ok !== 0) return;
+    }
     const { world, line } = applyDeskAction(g.world.get(), option.action);
     if (world !== g.world.get()) {
       g.world.set(world);

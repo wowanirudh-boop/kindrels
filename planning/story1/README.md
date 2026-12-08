@@ -16,3 +16,15 @@ It runs with `?test=1&seed=3&look=0&speed=0&start=campus,12,16`. That start puts
 | 41–42 | Chapter 0 done: "Next: Book your first trip at the travel desk", and the menu with the same "Next" line. |
 
 The Ministry plot is no longer in the intro. It is on the campus news board, said plainly, for anyone who reads it.
+
+## Round 2: leaving campus (`r2-*`)
+
+| File | What it shows |
+|---|---|
+| `r2-desktop-01` | Right after the intro: "Next: Book your first trip at the travel desk", with a pointer. |
+| `r2-desktop-02`–`05` | At the desk: the one-way rule, said up front, and which regions suit the partner. |
+| `r2-desktop-06` | The options: flavour, levels, ★ for the regions that suit Brimbub. |
+| `r2-desktop-07`–`08` | The confirmation, then "The Canopy gate is open. It's at the south end of the path." |
+| `r2-desktop-09`–`10` | The goal pill names the booked gate and points to it ("↓ 17 steps south"). |
+
+The phone run of this round stopped after a few shots: the script's keyboard walking does not move the player under touch emulation. The phone layout of the intro is in the `phone-*` files above.

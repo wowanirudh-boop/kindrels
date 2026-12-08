@@ -9,6 +9,22 @@ import { createKit, h, textBox, toast } from '../../ui/kit';
 import { playPrefs } from '../../ui/prefs';
 import type { WorldUi } from './ui';
 
+/**
+ * A richer look for one particular choice (UX1): `match` recognises the options, `decorate`
+ * fills each button, and `confirm` (optional) asks again before the answer is final.
+ */
+export interface ChoiceEnhancer {
+  match(options: readonly string[]): boolean;
+  decorate(button: HTMLButtonElement, index: number): void;
+  choicesClass?: string;
+  confirm?(index: number): { text: string; yes: string; no: string } | null;
+}
+let enhancer: ChoiceEnhancer | null = null;
+/** Sets (or clears) the enhancer; the play loop sets the starter picker's. */
+export function setChoiceEnhancer(e: ChoiceEnhancer | null): void {
+  enhancer = e;
+}
+
 export function createKitUi(doc: Document = document): WorldUi {
   const root = h('div', {
     class: 'kr-world-ui',
@@ -39,12 +55,33 @@ export function createKitUi(doc: Document = document): WorldUi {
         : (last ?? { ...(speaker ? { speaker } : {}), text: '' });
       const repeated = !own && last !== null;
       last = null;
-      const i = await textBox(kit, {
-        lines: [{ ...prompt, choices: [...options] }],
-        // A line repeated from the box before is shown at once, not typed again.
-        speed: repeated ? 3 : playPrefs().textSpeed,
-      });
-      return i ?? 0;
+      const e = enhancer?.match(options) ? enhancer : null;
+      for (let round = 0; ; round++) {
+        const i = await textBox(kit, {
+          lines: [{ ...prompt, choices: [...options] }],
+          // A line repeated from the box before (or after "look again") is shown at once.
+          speed: repeated || round > 0 ? 3 : playPrefs().textSpeed,
+          ...(e
+            ? {
+                decorate: (b, ci) => e.decorate(b, ci),
+                ...(e.choicesClass ? { choicesClass: e.choicesClass } : {}),
+              }
+            : {}),
+        });
+        const ask = e && i !== null ? e.confirm?.(i) : null;
+        if (!ask) return i ?? 0;
+        const yes = await textBox(kit, {
+          lines: [
+            {
+              ...(prompt.speaker ? { speaker: prompt.speaker } : {}),
+              text: ask.text,
+              choices: [ask.yes, ask.no],
+            },
+          ],
+          speed: playPrefs().textSpeed,
+        });
+        if (yes === 0) return i ?? 0;
+      }
     },
     toast: (text) => void toast(kit, text, 'info'),
     dispose() {
