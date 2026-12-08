@@ -88,6 +88,7 @@ export const T26_EN = {
   'map.worldTitle': 'The eight regions',
   'map.region': '{region}',
   'map.you': 'You are here',
+  'map.youAt': '· You are here: {area}',
   'map.visited': 'Visited',
   'map.unvisited': 'Not visited',
   'map.unexplored': 'Unexplored {kind}',

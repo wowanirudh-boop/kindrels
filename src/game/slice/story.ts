@@ -34,6 +34,7 @@ import type { EventCmd } from '../../contracts/story';
 import type { CommandHandler, ScriptEngine } from '../../engine/script';
 import { formName } from './catalog';
 import { type SliceGame, STARTER_FLAG, STARTER_FORMS } from './game';
+import { PRACTICE_OVER_FLAG } from './tutorial';
 
 export { CHAPTER_0_DONE };
 
@@ -212,6 +213,8 @@ export function registerSliceStory(
   // The rest of chapter 0, run by Theo once the practice catch is over (content/hub/world/scripts.ts).
   scripts.registerCommand(HUB_CHAPTER_0_REST_COMMAND, async (_c, api) => {
     if (g.flags.get()[CHAPTER_0_DONE as never] === true) return;
+    // The practice is over, caught or skipped: the goal line moves on now (FIX3a).
+    scripts.setFlag(PRACTICE_OVER_FLAG, true);
     await api.run(chapter0RestScript());
   });
   // The safety net (planning/decisions/story1.md D1): a region's first area with no partner yet.

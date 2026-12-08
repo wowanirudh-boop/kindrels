@@ -56,7 +56,7 @@ const TOWN = defineArea({
     { edge: 'right', areaId: 'meadow-steps', offset: 0, range: [12, 18] },
   ],
   objects: [
-    { kind: 'sign', id: 'town-sign', x: 3, y: 12, text: 'Anchorrest.' },
+    { kind: 'sign', id: 'town-sign', x: 3, y: 12, text: 'Anchorrest. Starstone Hall: east.' },
     { kind: 'sign', id: 'hall-sign', x: 20, y: 9, text: 'Starstone Hall: astra.' },
     { kind: 'npc', id: 'arrival-warden', x: 4, y: 18, facing: 'up' },
     { kind: 'sign', id: 'west-sign', x: 2, y: 17, text: 'West: Tethergreen and the university arch.' },

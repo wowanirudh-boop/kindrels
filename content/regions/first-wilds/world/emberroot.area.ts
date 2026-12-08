@@ -95,7 +95,7 @@ const TOWN = defineArea({
       id: 'town-sign',
       x: 4,
       y: 14,
-      text: 'Emberroot: where the old fire still warms the roots.',
+      text: 'Emberroot: where the old fire still warms the roots. The hall is east.',
     },
     {
       kind: 'sign',

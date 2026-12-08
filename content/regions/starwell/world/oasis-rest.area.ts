@@ -88,7 +88,13 @@ const TOWN = defineArea({
     { kind: 'item', id: 'treads-crate', x: 16, y: 18, itemId: 'dune-treads', via: 'npc' },
     { kind: 'npc', id: 'trader', x: 14, y: 18, facing: 'up' },
     { kind: 'npc', id: 'oasis-keeper', x: 10, y: 11, facing: 'down' },
-    { kind: 'sign', id: 'town-sign', x: 3, y: 11, text: 'Oasis Rest.' },
+    {
+      kind: 'sign',
+      id: 'town-sign',
+      x: 3,
+      y: 11,
+      text: 'Oasis Rest. The first hall is Canyonmouth Hall: east, over the Glass Dunes.',
+    },
     { kind: 'sign', id: 'trader-sign', x: 12, y: 16, text: 'Trader: wide-soled dune treads.' },
     { kind: 'sign', id: 'hall-sign', x: 29, y: 7, text: 'Nightwatch Hall: the night battlefield.' },
     // Townsfolk (track TOWNS). The healer and clerk work indoors (see `withServices` below).
