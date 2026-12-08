@@ -103,3 +103,26 @@ With the old trio, the same harness gave 90 / 100 / 87 / 98 / 93% (curve1). Thre
 3. **Weak first moves.** In the browser, a wild Lv5 Boughkin beat a Lv5 Boilcalf whose player used the first listed attack (Shoulder Bump, Normal) and threw orbs early. A first-move order that puts the starter's own type first would help naive players. The browser test player now picks its strongest move.
 4. **Starter card heading.** The cards list "Strong against" for every type, while the trio's triangle (each beats the next) is not stated. A one-line hint such as "Boilcalf beats Elmsprig" could teach the triangle.
 5. **Old-trio leftovers.** `HUB_REGION_INFO.suits` and the desk's "suits your partner" label still name the old campus trio. They only matter for old saves.
+
+## Merge of `claude/integ-w28` (NEWGAME, STORY2, UX-W2, UX-W3, SWITCH-K, NPC passes)
+
+The merge resolved 11 conflicts as the integrator asked:
+- NEWGAME owns the title, new game, name and difficulty;
+- the starter is still given in each region's first town (v0.63);
+- STORY2's beats, its hub chapters and Pip all play;
+- both GDD rows are kept, v0.63 and then v0.64.
+
+The e2e helpers keep `dismissMoments`, `talkUntilBattle`, `fightToEnd` and `CHOICE_PAUSE_MS`. `talkUntilBattle` declines the welcome's practice, because those loops test the story.
+
+How the two flows meet:
+- **The first region's arrival comes before its welcome** in Tidewater and Canopy, where the arrival plays in the first town. There the rival beat follows STORY2's own no-partner rule: "No partner yet? Then we battle next time." With a partner (from the second region on), or where the arrival is past the first town (Terrace, Starwell and Fjord), the arrival battle plays. Both cases are tested in `tests/sim/story/story2.test.ts`.
+- **Follow-up (owner's call):** a first-region arrival battle in Tidewater and Canopy would need the welcome to run before the arrival's rival slot.
+- **The `&storyRegion=` test start**, when it lands past the first town, now gives that region's first starter as the welcome would have.
+
+Results after the merge:
+- `npm run check`: green, with 259 files and 4079 tests.
+- `npm run build:e2e`: builds.
+- Full Playwright suite (`--workers 6`): 413 passed and 8 failed. The 8 resolve as follows:
+  - `story/rival-battle.spec.ts` failed because of the `storyRegion` start above. It is fixed, and the story, entry and slice specs now pass: 61 passed.
+  - `world/fast-travel.spec.ts` fails on all 3 projects. It **also fails on a pure `origin/claude/integ-w28` build**, at the same assertion (`readAway`, line 92: a trainer battle starts in Cradlewater after the fast travel back). It is not caused by this merge, and it is reported to the integrator.
+  - Of the frame-rate checks, `audio/perf.spec.ts` and the catalog fling on both phone projects pass when re-run with one worker. `world.spec.ts` "60 fps" still fails at 55.3 fps against a floor of 58. It failed on `main` `b4b5da7` in this container too, because the CPU is shared. Nothing was loosened.
