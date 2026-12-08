@@ -90,6 +90,8 @@ export class CommandPanel {
   private idleConfirmAt = Number.NEGATIVE_INFINITY;
   /** Keyboard and gamepad Confirm is ignored until this time (see `GUARD_MS`). */
   private guardUntil = 0;
+  /** When the guard last started (tests read it with `guardUntil`). */
+  private guardFrom = 0;
   private offConfirm: (() => void) | null = null;
   private readonly now: () => number;
 
@@ -100,6 +102,11 @@ export class CommandPanel {
   /** Whether keyboard and gamepad Confirm is held back right now (tests). */
   guarded(): boolean {
     return this.now() < this.guardUntil;
+  }
+
+  /** The last guard's start and end, on the panel's clock (tests). */
+  guardWindow(): { from: number; until: number } {
+    return { from: this.guardFrom, until: this.guardUntil };
   }
 
   /** The current mode's name (tests). */
@@ -174,8 +181,10 @@ export class CommandPanel {
     const now = this.now();
     // The turn's commands and a replacement pick are guarded; the end panel is not.
     const guarded = mode.m === 'root' || mode.m === 'replace';
-    if (this.mode.m === 'idle' && guarded && now - this.idleConfirmAt < GUARD_ARM_MS)
+    if (this.mode.m === 'idle' && guarded && now - this.idleConfirmAt < GUARD_ARM_MS) {
+      this.guardFrom = now;
       this.guardUntil = now + GUARD_MS;
+    }
     this.mode = mode;
     const targets =
       mode.m === 'target' && mode.option.targets.kind === 'one' ? mode.option.targets.choices : [];
