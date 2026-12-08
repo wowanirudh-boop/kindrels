@@ -5,6 +5,7 @@
  * The water and ice weather hall faces the plaza. The street runs east onto Harrow Strand.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { FJORD_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -101,12 +102,17 @@ const TOWN = defineArea({
       text: 'East: Harrow Strand. Wild Kindrels in the thrift.',
     },
     { kind: 'npc', id: 'fish-seller', x: 12, y: 13, facing: 'down' },
-    { kind: 'npc', id: 'hall-fan', x: 27, y: 10, facing: 'left' },
+    { kind: 'npc', id: 'hall-fan', x: 27, y: 10, facing: 'left', wander: { radius: 1 } },
     { kind: 'npc', id: 'ferry-clerk', x: 27, y: 16, facing: 'left' },
-    { kind: 'npc', id: 'rope-maker', x: 12, y: 16, facing: 'up' },
+    { kind: 'npc', id: 'rope-maker', x: 12, y: 16, facing: 'up', wander: { radius: 2 } },
     { kind: 'npc', id: 'pier-angler', x: 27, y: 21, facing: 'down' },
     { kind: 'npc', id: 'harbour-gossip', x: 8, y: 8, facing: 'down' },
-    { kind: 'npc', id: 'weather-watcher', x: 40, y: 8, facing: 'up' },
+    { kind: 'npc', id: 'weather-watcher', x: 40, y: 8, facing: 'up', wander: { radius: 1 } },
+    // NPC-REGION: living NPCs and pickups.
+    { kind: 'npc', id: 'dockhand-pell', x: 16, y: 10, facing: 'down' },
+    { kind: 'npc', id: 'skipper-dorte', x: 36, y: 12, facing: 'down' },
+    { kind: 'npc', id: 'old-maren', x: 10, y: 10, facing: 'down' },
+    pickup(27, 25, 'field-orb', { qty: 2, hidden: true }),
   ],
   spawn: { x: 2, y: 14, facing: 'right' },
 });

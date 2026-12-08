@@ -2,7 +2,9 @@
  * The Origin Tree (landmark, forest): the great tree whose roots shelter the oldest creatures.
  * Story hook: the global factions’ reveal site.
  */
+
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { FIRST_WILDS_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -54,6 +56,9 @@ export const AREA = defineArea({
       text: 'The Origin Tree. Every creature’s oldest memory begins in these roots.',
     },
     { kind: 'npc', id: 'origin-keeper', x: 21, y: 15, facing: 'down' },
+    // NPC-REGION: new people and pickups.
+    pickup(23, 6, 'whole-tonic'),
+    pickup(1, 24, 'sight-lens', { hidden: true }),
   ],
   habitats: [
     { habitatId: 'origintree-roots', rect: [6, 21, 8, 7] },

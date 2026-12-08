@@ -80,6 +80,7 @@ interface Grunt {
   ai?: AiProfile;
   intro: string;
   defeat: string;
+  after?: string;
 }
 
 const dominion = (g: Grunt): TrainerDef =>
@@ -103,6 +104,7 @@ const DEPOT: TrainerDef[] = [
     team: ['scrapmutt', 'twillow'],
     intro: 'Your name is not on today’s list. Step away from the depot.',
     defeat: 'Noted. Your name will be on tomorrow’s.',
+    after: 'The list is the list. I only read it out.',
   }),
   dominion({
     id: 'ic-dominion-depot-officer-b',
@@ -115,6 +117,7 @@ const DEPOT: TrainerDef[] = [
     team: ['scrapmutt', 'loamsnout'],
     intro: 'The lottery is fair. Interfering with it is not.',
     defeat: 'Fall back. Report it.',
+    after: 'Report filed. Go on, then. I will not stop you twice.',
   }),
   dominion({
     id: 'ic-dominion-depot-officer-c',
@@ -127,6 +130,7 @@ const DEPOT: TrainerDef[] = [
     team: ['scrapmutt', 'tizzfly', 'logcub'],
     intro: 'Two down. You will not make it three.',
     defeat: 'Three. The Marshal will hear of you.',
+    after: 'Three wins. The depot gate stays open for you.',
   }),
 ];
 
@@ -143,6 +147,7 @@ const STACKS: TrainerDef[] = [
     team: ['scrapmutt', 'tektibun'],
     intro: 'Drill two! On my left!',
     defeat: 'Drill failed. Again from the top.',
+    after: 'Left, right, lost. Drill is over.',
   }),
   dominion({
     id: 'ic-dominion-drill-b',
@@ -155,6 +160,7 @@ const STACKS: TrainerDef[] = [
     team: ['scrapmutt', 'impkin'],
     intro: 'On your right! Together!',
     defeat: 'We stayed together. We still lost.',
+    after: 'We drill every day. You do not seem to need it.',
   }),
 ];
 

@@ -2,6 +2,7 @@
  * Smelter Road (track R7): the first route, from the Foundry Ward north across the geothermal field. Ash flats hold the walking habitat; steam vents and slag outcrops edge the road. Levels at the band's first placement.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { IRON_CAPITAL_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -52,6 +53,9 @@ export const AREA = defineArea({
     { edge: 'up', areaId: 'slagfield', offset: 0, range: [20, 27] },
   ],
   objects: [
+    // NPC-REGION: living NPCs and pickups.
+    pickup(40, 2, 'ember-orb', { qty: 2 }),
+    pickup(1, 1, 'deep-salve', { hidden: true }),
     { kind: 'sign', id: 'route-sign', x: 19, y: 31, text: 'Smelter Road. Steam vents: keep to the track.' },
     { kind: 'item', id: 'salve-pickup', x: 22, y: 6, itemId: 'mending-salve' },
     { kind: 'npc', id: 'smelter-hiker', x: 22, y: 30, facing: 'up' },

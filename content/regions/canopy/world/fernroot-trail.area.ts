@@ -3,6 +3,7 @@
  * patches (walk habitat) beside a winding trail. Levels [40, 110].
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { CANOPY_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -45,6 +46,11 @@ export const AREA = defineArea({
     { edge: 'right', areaId: 'broadgrass-savanna', offset: 1, range: [12, 16] },
   ],
   objects: [
+    // NPC-REGION: living NPCs, pickups.
+    { kind: 'npc', id: 'fernroot-counter', x: 30, y: 23, facing: 'up' },
+    pickup(52, 2, 'mending-salve'),
+    pickup(1, 23, 'field-orb', { qty: 2 }),
+    pickup(54, 24, 'clearwater-drops', { hidden: true }),
     { kind: 'sign', id: 'route-sign', x: 3, y: 10, text: 'Fernroot Trail: Rootfall to the savanna.' },
     // A traveller with tips (track ENTRY-canopy).
     { kind: 'npc', id: 'fernroot-hiker', x: 24, y: 10, facing: 'down' },

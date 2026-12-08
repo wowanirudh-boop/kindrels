@@ -2,6 +2,7 @@
  * The Old Quarter (world-regions draft §9): the capital's oldest streets under the clock tower, where the Grapple Line lies at the tower's foot. The dark tactical hall is on the west block; the Citadel's door, onto the championship arena, on the north-east; a metro stair on the south-west. Seams join the Foundry Ward and the farmland.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { IRON_CAPITAL_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -91,6 +92,9 @@ const TOWN = defineArea({
     { edge: 'right', areaId: 'harvest-lane', offset: 0, range: [13, 18] },
   ],
   objects: [
+    // NPC-REGION: living NPCs and pickups.
+    { kind: 'npc', id: 'quarter-bookseller', x: 41, y: 20, facing: 'left' },
+    pickup(42, 28, 'dusk-orb', { hidden: true }),
     { kind: 'sign', id: 'town-sign', x: 18, y: 12, text: 'Old Quarter.' },
     { kind: 'sign', id: 'hall-sign', x: 8, y: 10, text: 'Old Quarter Hall: dark tactical.' },
     { kind: 'sign', id: 'citadel-sign', x: 33, y: 9, text: 'The Citadel: arena of the High Council.' },
@@ -107,10 +111,10 @@ const TOWN = defineArea({
     { kind: 'sign', id: 'tower-yard-sign', x: 21, y: 1, text: 'Tower yard. The broadcast horn hangs above.' },
     { kind: 'npc', id: 'clock-keeper', x: 25, y: 8, facing: 'down' },
     { kind: 'npc', id: 'assembly-scribe', x: 27, y: 12, facing: 'down' },
-    { kind: 'npc', id: 'quarter-elder', x: 12, y: 18, facing: 'right' },
+    { kind: 'npc', id: 'quarter-elder', x: 12, y: 18, facing: 'right', wander: { radius: 2 } },
     { kind: 'npc', id: 'metro-sentry', x: 10, y: 25, facing: 'left' },
-    { kind: 'npc', id: 'quarter-guide', x: 6, y: 19, facing: 'right' },
-    { kind: 'npc', id: 'quarter-board-player', x: 40, y: 12, facing: 'left' },
+    { kind: 'npc', id: 'quarter-guide', x: 6, y: 19, facing: 'right', wander: { radius: 2 } },
+    { kind: 'npc', id: 'quarter-board-player', x: 40, y: 12, facing: 'left', wander: { radius: 1 } },
   ],
   spawn: { x: 22, y: 15, facing: 'down' },
 });

@@ -69,6 +69,10 @@ function playLegendary(b: ExpeditionBattle): { result: BattleResult; refused: bo
   for (let i = 0; i < 400; i++) {
     const pr = step.prompt;
     if (pr.kind === 'end') return { result: pr.result, refused };
+    if (pr.kind === 'offer') {
+      step = driver.answerOffer(null);
+      continue;
+    }
     if (pr.kind === 'replace') {
       step = driver.answerReplace(greedy.chooseReplacements(pr.view, pr.req, rng));
       continue;

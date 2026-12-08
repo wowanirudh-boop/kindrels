@@ -99,13 +99,15 @@ describe('the global championship in the game (I7)', () => {
       step =
         pr.kind === 'replace'
           ? driver.answerReplace(greedy.chooseReplacements(pr.view, pr.req, rng))
-          : driver.answerTurn(greedy.chooseTurn(pr.view, pr.req, rng));
+          : pr.kind === 'offer'
+            ? driver.answerOffer(null)
+            : driver.answerTurn(greedy.chooseTurn(pr.view, pr.req, rng));
       events += step.events.length;
     }
     expect(decisions).toBe(3);
     expect(driver.log()).toHaveLength(3);
     expect(events).toBeGreaterThan(0);
-    expect(['turn', 'replace', 'end']).toContain(step.prompt.kind);
+    expect(['turn', 'replace', 'offer', 'end']).toContain(step.prompt.kind);
   });
 
   it('plays to completion through the game API, then ranks the world', () => {

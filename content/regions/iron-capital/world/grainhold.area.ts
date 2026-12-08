@@ -2,6 +2,7 @@
  * Grainhold (world-regions draft §9): the farm town on the plains. The co-op shed holds the Dune Treads (for the deep sand on the quarry road east: slow without them); the fighting hall stands on the north-east block.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { IRON_CAPITAL_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -83,17 +84,20 @@ const TOWN = defineArea({
     { edge: 'right', areaId: 'quarry-track', offset: 0, range: [13, 18] },
   ],
   objects: [
+    // NPC-REGION: living NPCs and pickups.
+    { kind: 'npc', id: 'grainhold-dairymaid', x: 42, y: 10, facing: 'left' },
+    pickup(42, 1, 'meadow-orb', { qty: 2 }),
     { kind: 'sign', id: 'town-sign', x: 3, y: 14, text: 'Grainhold.' },
     { kind: 'sign', id: 'hall-sign', x: 29, y: 10, text: 'Grainhold Hall: fighting.' },
     { kind: 'sign', id: 'co-op-sign', x: 7, y: 20, text: 'Co-op: sand soles for the quarry road.' },
     { kind: 'item', id: 'treads-crate', x: 9, y: 20, itemId: 'dune-treads' },
     { kind: 'npc', id: 'co-op-clerk', x: 8, y: 20, facing: 'up' },
     { kind: 'sign', id: 'fair-sign', x: 36, y: 18, text: 'Harvest-fair ground.' },
-    { kind: 'npc', id: 'grainhold-farmer', x: 16, y: 10, facing: 'down' },
-    { kind: 'npc', id: 'grainhold-kid', x: 18, y: 19, facing: 'right' },
+    { kind: 'npc', id: 'grainhold-farmer', x: 16, y: 10, facing: 'down', wander: { radius: 2 } },
+    { kind: 'npc', id: 'grainhold-kid', x: 18, y: 19, facing: 'right', wander: { radius: 2 } },
     { kind: 'npc', id: 'grainhold-herder', x: 40, y: 19, facing: 'down' },
     { kind: 'npc', id: 'grainhold-miller', x: 12, y: 12, facing: 'down' },
-    { kind: 'npc', id: 'grainhold-beekeeper', x: 38, y: 12, facing: 'left' },
+    { kind: 'npc', id: 'grainhold-beekeeper', x: 38, y: 12, facing: 'left', wander: { radius: 2 } },
   ],
   spawn: { x: 21, y: 15, facing: 'down' },
 });

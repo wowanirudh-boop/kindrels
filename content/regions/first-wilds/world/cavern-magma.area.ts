@@ -1,7 +1,9 @@
 /**
  * Magma Gallery (underground, hot): the middle caverns, warm and lit by lava seams.
  */
+
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { FIRST_WILDS_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -59,6 +61,8 @@ export const AREA = defineArea({
     { kind: 'dig', id: 'dig-2', x: 31, y: 23 },
     { kind: 'dig', id: 'dig-3', x: 27, y: 25 },
     { kind: 'dig', id: 'dig-4', x: 34, y: 25 },
+    // NPC-REGION: new people and pickups.
+    pickup(35, 21, 'clearwater-drops', { qty: 2 }),
   ],
   habitats: [
     { habitatId: 'magma-gallery', rect: [23, 3, 14, 12] },

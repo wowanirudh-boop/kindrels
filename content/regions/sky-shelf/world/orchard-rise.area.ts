@@ -4,6 +4,7 @@
  * wind lift in the north climbs to Frostcap Reach behind a climb wall (the Grapple Line).
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { SKY_SHELF_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -53,6 +54,9 @@ export const AREA = defineArea({
   ],
   seams: [{ edge: 'left', areaId: 'driftmere', offset: 0, range: [12, 18] }],
   objects: [
+    // NPC-REGION: living NPCs (gifts, the tutor, the quest, pickups)
+    pickup(20, 4, 'rekindle-spark'),
+    pickup(3, 21, 'deep-salve', { hidden: true }),
     { kind: 'npc', id: 'trail-hiker', x: 5, y: 13, facing: 'down' },
     { kind: 'npc', id: 'wall-climber', x: 24, y: 9, facing: 'right' },
     { kind: 'sign', id: 'route-sign', x: 2, y: 11, text: 'Orchard Rise.' },

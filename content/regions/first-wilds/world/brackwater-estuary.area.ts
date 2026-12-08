@@ -2,7 +2,9 @@
  * Brackwater Estuary, the sixth route (coast, tidal estuary): a deep channel splits it; only
  * the Reed Skiff crosses to Reedmouth.
  */
+
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { FIRST_WILDS_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -64,6 +66,9 @@ export const AREA = defineArea({
       text: 'Brackwater Estuary. The channel is deep; only a skiff crosses.',
     },
     { kind: 'sign', id: 'far-sign', x: 54, y: 14, text: 'Reedmouth, east.' },
+    // NPC-REGION: new people and pickups.
+    pickup(8, 24, 'shore-orb', { qty: 2 }),
+    pickup(58, 2, 'rekindle-spark', { hidden: true }),
   ],
   habitats: [
     { habitatId: 'brackwater-channel', rect: [28, 1, 5, 34] },

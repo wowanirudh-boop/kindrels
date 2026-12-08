@@ -2,6 +2,7 @@
  * Canal Ward (world-regions draft §9): the capital's canal district. The quay along the basin holds the dockmaster's crate with the Reed Skiff; the open basin south of the quay leads out to Tideway Cut and the port. The electric hall stands on the north-east block and a metro stair on the north-west.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { IRON_CAPITAL_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -84,6 +85,9 @@ const TOWN = defineArea({
     { edge: 'down', areaId: 'tideway-cut', offset: 0, range: [14, 31] },
   ],
   objects: [
+    // NPC-REGION: living NPCs and pickups.
+    { kind: 'npc', id: 'canal-tinker', x: 40, y: 8, facing: 'left' },
+    pickup(39, 24, 'deep-salve', { hidden: true }),
     { kind: 'sign', id: 'town-sign', x: 18, y: 8, text: 'Canal Ward.' },
     { kind: 'sign', id: 'hall-sign', x: 31, y: 8, text: 'Canal Hall: electric.' },
     { kind: 'sign', id: 'dock-sign', x: 16, y: 20, text: 'Dock: skiffs for the basin.' },
@@ -91,10 +95,10 @@ const TOWN = defineArea({
     { kind: 'npc', id: 'dockmaster', x: 14, y: 20, facing: 'right' },
     { kind: 'npc', id: 'canal-lockkeeper', x: 39, y: 22, facing: 'left' },
     { kind: 'sign', id: 'lock-sign', x: 38, y: 24, text: 'Lock Nine: the basin lock. Mind the step.' },
-    { kind: 'npc', id: 'canal-lineman', x: 24, y: 7, facing: 'down' },
-    { kind: 'npc', id: 'canal-kid', x: 8, y: 13, facing: 'left' },
+    { kind: 'npc', id: 'canal-lineman', x: 24, y: 7, facing: 'down', wander: { radius: 2 } },
+    { kind: 'npc', id: 'canal-kid', x: 8, y: 13, facing: 'left', wander: { radius: 2 } },
     { kind: 'npc', id: 'canal-ferry-hand', x: 20, y: 10, facing: 'down' },
-    { kind: 'npc', id: 'canal-angler', x: 35, y: 20, facing: 'down' },
+    { kind: 'npc', id: 'canal-angler', x: 35, y: 20, facing: 'down', wander: { radius: 2 } },
   ],
   habitats: [{ habitatId: 'canal-basin', rect: [1, 22, 42, 7] }],
   spawn: { x: 21, y: 10, facing: 'down' },

@@ -5,6 +5,7 @@
  * the Cliff Walk, so they need the Grapple Line.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { FJORD_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -94,6 +95,10 @@ export const AREA = defineArea({
       y: 10,
       text: 'The cliffs north lead to the Cliff Walk. Bring a line.',
     },
+    // NPC-REGION: living NPCs and pickups.
+    { kind: 'npc', id: 'shepherd-eirik', x: 52, y: 9, facing: 'left' },
+    pickup(56, 3, 'mending-salve', { qty: 2 }),
+    pickup(32, 27, 'field-orb', { qty: 2, hidden: true }),
   ],
   habitats: [
     { habitatId: 'moor-heath', rect: [6, 3, 12, 6] },

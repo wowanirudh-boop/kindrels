@@ -8,12 +8,10 @@
  */
 import { completedRegionCount } from '../../contracts/bands';
 import { TYPE_IDS, type TypeId } from '../../contracts/ids';
-import { DIFFICULTIES, type Difficulty } from '../../contracts/trainer';
 import { effectiveness } from '../../engine/battle/types';
 import { getInput } from '../../platform/input';
 import { getViewport } from '../../platform/viewport';
-import { soundPanel } from '../audio/panel';
-import { crestsOf } from '../campaign/halls';
+import { crestCount, crestsOf } from '../campaign/halls';
 import { regionName } from '../campaign/play';
 import { regionPack } from '../campaign/regions';
 import {
@@ -24,14 +22,14 @@ import {
   type Kit,
   keyHint,
   openDialog,
-  segmented,
   setSharedTextScale,
   toast,
 } from '../ui/kit';
 import { type TouchControls, touchControls } from '../ui/kit/touch';
-import { type HintPref, playPrefs, setPlayPrefs, type TextScalePref, type TextSpeedPref } from '../ui/prefs';
+import { playPrefs } from '../ui/prefs';
 import { formPortrait } from '../ui/screens/art';
 import { catalogScreen } from '../ui/screens/catalog/catalog';
+import { seenAndCaught } from '../ui/screens/catalog/model';
 import { catalogSource } from '../ui/screens/catalog/source';
 import { openScreenOver } from '../ui/screens/catalog/standalone';
 import { mapScreen } from '../ui/screens/map/map';
@@ -42,6 +40,8 @@ import { formName } from './catalog';
 import type { SliceGame } from './game';
 import { createGuide, type GoalView, type Guide, isTouch as touchInUse } from './guide';
 import { MENU_ICONS, SLICE_MENU_CSS } from './menuStyles';
+import { optionsPanel } from './optionsPanel';
+import { formatPlayTime } from './profile';
 import { openSliceScreen, type SliceShellScreen } from './shellScreens';
 import { walletWatcher } from './walletToast';
 
@@ -63,6 +63,14 @@ export interface MenuDeps {
    * scene, so the Map's "You are here" read the campus after the player had arrived in a region.
    */
   here?(): string | undefined;
+  /**
+   * Fast travel from the Map (track UX-W3): whether the player may go to a town now (with a
+   * line saying why not), and the move itself, run after the Map and the menu have closed.
+   */
+  fastTravel?: {
+    check(town: string): { ok: true } | { ok: false; reason: string | null };
+    go(town: string): void;
+  };
 }
 
 export interface SliceHud {
@@ -88,13 +96,6 @@ export interface SliceHud {
   dispose(): void;
 }
 
-const DIFFICULTY_LABEL: Record<Difficulty, string> = {
-  casual: 'Casual',
-  normal: 'Normal',
-  hard: 'Hard',
-  master: 'Master',
-};
-
 function isTouch(): boolean {
   return typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
 }
@@ -102,7 +103,12 @@ function isTouch(): boolean {
 export function createSliceHud(deps: MenuDeps): SliceHud {
   const root = h('div', {
     class: 'kr-slice-ui',
-    style: { position: 'fixed', inset: '0', 'pointer-events': 'none', 'z-index': '6' },
+    style: {
+      position: 'fixed',
+      inset: '0',
+      'pointer-events': 'none',
+      'z-index': '6',
+    },
   });
   document.body.append(root);
   // The player's text size (UX-W1) for this kit and every kit made after it (dialogue, battle).
@@ -119,7 +125,11 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
   /** The screen open over the world (Catalog, Map, Team, Storage or Bag), if any. */
   let screenOpen: string | null = null;
 
-  const menuBtn = button({ label: 'Menu', variant: 'secondary', onPress: () => open() });
+  const menuBtn = button({
+    label: 'Menu',
+    variant: 'secondary',
+    onPress: () => open(),
+  });
   menuBtn.dataset.slice = 'menu';
   menuBtn.append(h('span', { class: 'kr-slice-keyhint' }, keyHint(kit, 'menu', '')));
   const bar0 = h(
@@ -147,7 +157,9 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
   // show the balance, and a toast shows each change. On touch the bar would hold nothing (the
   // touch controls bring their own Menu button), so it is not shown there.
   if (!touchUi) root.append(bar0);
-  const guide = createGuide(kit, { top: 'calc(var(--kr-safe-top, 0px) + 8px)' });
+  const guide = createGuide(kit, {
+    top: 'calc(var(--kr-safe-top, 0px) + 8px)',
+  });
   root.append(guide.el);
   let goalSeen = false;
   /** The current goal text for the player card (from STORY1's goal source). */
@@ -203,114 +215,22 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
   };
 
   /**
-   * Options (UX1; UX-W1 adds difficulty, battle speed, battle animations and text size): kept
-   * per browser (../ui/prefs). The shell's Options screen has the same controls; this keeps the
-   * menu's dialog because the shell's also holds settings the playable loop does not use yet.
+   * Options: the shared panel (MERGE-NG: one component for the title and the menu). The
+   * difficulty is the save's (GDD R01: changeable any time outside a battle); the rest is kept
+   * per browser (../ui/prefs).
    */
   const optionsView = () => {
-    const p = playPrefs();
-    const setting = <V extends string | number>(
-      key: string,
-      label: string,
-      value: V,
-      options: { value: V; label: string }[],
-      onChange: (v: V) => void,
-      disabledReason: string | null = null,
-    ) => {
-      const el = segmented<V>({ label, value, options, onChange, disabledReason });
-      el.dataset.setting = key;
-      return el;
-    };
-    const hints = setting<HintPref>(
-      'hints',
-      'Type hints on moves',
-      p.hints,
-      [
-        { value: 'always', label: 'Always' },
-        { value: 'learned', label: 'Once seen' },
-        { value: 'off', label: 'Never' },
-      ],
-      (v) => setPlayPrefs({ hints: v }),
-    );
-    const speed = setting<TextSpeedPref>(
-      'textSpeed',
-      'Text speed',
-      p.textSpeed,
-      [
-        { value: 0, label: 'Slow' },
-        { value: 1, label: 'Normal' },
-        { value: 2, label: 'Fast' },
-        { value: 3, label: 'Instant' },
-      ],
-      (v) => setPlayPrefs({ textSpeed: v }),
-    );
-    // GDD R01: changeable any time outside a battle (the menu never opens in one).
-    const difficulty = setting<Difficulty>(
-      'difficulty',
-      'Difficulty',
-      p.difficulty,
-      DIFFICULTIES.map((d) => ({ value: d, label: DIFFICULTY_LABEL[d] })),
-      (v) => setPlayPrefs({ difficulty: v }),
-      deps.busy() ? 'Difficulty cannot change now.' : null,
-    );
-    const battleSpeed = setting<string>(
-      'battleSpeed',
-      'Battle speed',
-      String(p.battleSpeed),
-      [
-        { value: '1', label: '1×' },
-        { value: '2', label: '2×' },
-        { value: 'skip', label: 'Skip animations' },
-      ],
-      (v) => setPlayPrefs({ battleSpeed: v === 'skip' ? 'skip' : (Number(v) as 1 | 2) }),
-    );
-    const anims = setting<string>(
-      'battleAnims',
-      'Battle animations',
-      p.battleAnims ? 'on' : 'off',
-      [
-        { value: 'on', label: 'On' },
-        { value: 'off', label: 'Off' },
-      ],
-      (v) => setPlayPrefs({ battleAnims: v === 'on' }),
-    );
-    const textSize = setting<TextScalePref>(
-      'textScale',
-      'Text size',
-      p.textScale,
-      [
-        { value: 1, label: '100%' },
-        { value: 1.25, label: '125%' },
-        { value: 1.5, label: '150%' },
-      ],
-      (v) => {
-        setPlayPrefs({ textScale: v });
-        setSharedTextScale(v);
-      },
-    );
     show(
       'Options',
-      h(
-        'div',
-        { class: 'kr-slice-list' },
-        difficulty,
-        h(
-          'p',
-          { class: 'kr-slice-note' },
-          'Higher difficulties field stronger trainers and pay more. Change it any time outside a battle.',
-        ),
-        hints,
-        h(
-          'p',
-          { class: 'kr-slice-note' },
-          '“Once seen” shows ▲ Strong or ▼ Weak after you have seen that matchup.',
-        ),
-        speed,
-        battleSpeed,
-        anims,
-        textSize,
-        soundPanel(),
-      ),
+      optionsPanel({
+        difficulty: {
+          value: g.difficulty(),
+          onChange: (d) => g.setDifficulty(d),
+        },
+        difficultyLocked: deps.busy() ? 'Difficulty cannot change now.' : null,
+        difficultyNote: 'Saved with your game. It applies from the next battle.',
+        onAnimations: (a) => kit.setLook({ motion: a }),
+      }),
       mainView,
     );
   };
@@ -320,7 +240,11 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
     const w = mapWorldFrom(g.world.get());
     const here = deps.here?.();
     if (!here) return w;
-    return { ...w, areaId: here, visited: w.visited.includes(here) ? w.visited : [...w.visited, here] };
+    return {
+      ...w,
+      areaId: here,
+      visited: w.visited.includes(here) ? w.visited : [...w.visited, here],
+    };
   };
 
   /**
@@ -335,6 +259,9 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
     guide.el.style.visibility = 'hidden';
     if (touch) touch.el.style.visibility = 'hidden';
     const world = g.world.get();
+    /** The town the Map's "Travel here?" chose, travelled to once the Map has closed (UX-W3). */
+    let travelTo: string | null = null;
+    const ft = deps.fastTravel;
     // The Map opens straight on the expedition's region graph (UX1: from the hub it opened on the
     // region list, and the playtester found the graph last).
     const params = id === 'map' && world.activeRegion ? { regionId: world.activeRegion } : undefined;
@@ -349,7 +276,19 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
                     source: () => catalogSource(g.db, [...g.party(), ...g.stored()]),
                     status: 'known',
                   })
-                : mapScreen({ world: () => liveMapWorld() }),
+                : mapScreen({
+                    world: () => liveMapWorld(),
+                    ...(ft
+                      ? {
+                          travel: {
+                            check: (town) => ft.check(town),
+                            go: (town) => {
+                              travelTo = town;
+                            },
+                          },
+                        }
+                      : {}),
+                  }),
             regionId: world.activeRegion ?? 'hub',
             ...(params ? { params } : {}),
           })
@@ -359,7 +298,10 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
       bar0.style.visibility = '';
       guide.el.style.visibility = '';
       if (touch) touch.el.style.visibility = '';
-      mainView();
+      if (travelTo && ft) {
+        close();
+        ft.go(travelTo);
+      } else mainView();
     });
   };
 
@@ -389,7 +331,10 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
               : ['', 'even', 'even'];
       return h(
         'td',
-        { class: `kr-chart__cell kr-chart__cell--${cls}`, title: `${atk} → ${def}: ${label}` },
+        {
+          class: `kr-chart__cell kr-chart__cell--${cls}`,
+          title: `${atk} → ${def}: ${label}`,
+        },
         sym,
       );
     };
@@ -430,7 +375,6 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
     const halls = region ? (regionPack(region)?.def.hallIds ?? []) : [];
     const won = region ? new Set(crestsOf(flags, region)) : new Set<string>();
     const done = completedRegionCount(world);
-    const caught = new Set([...party, ...g.stored()].map((k) => k.formId)).size;
     const row = (label: string, value: Node | string) =>
       h(
         'div',
@@ -441,23 +385,45 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
     const hexes = (n: number, of: number, cls: string, what: string) =>
       h(
         'span',
-        { class: `kr-card__badges ${cls}`, role: 'img', 'aria-label': `${n} of ${of} ${what}` },
+        {
+          class: `kr-card__badges ${cls}`,
+          role: 'img',
+          'aria-label': `${n} of ${of} ${what}`,
+        },
         ...Array.from({ length: of }, (_, i) => h('i', { class: i < n ? 'on' : '' })),
       );
+    const totals = seenAndCaught(g.db, [...party, ...g.stored()]);
     return h(
       'section',
-      { class: 'kr-card', 'aria-label': 'Your expedition' },
-      h('h3', { class: 'kr-card__title' }, region ? regionName(region) : 'University'),
+      {
+        class: 'kr-card',
+        'aria-label': 'Your expedition',
+        dataset: { slice: 'player-card' },
+      },
+      h(
+        'div',
+        { class: 'kr-card__head' },
+        h('h3', { class: 'kr-card__name', dataset: { slice: 'player-name' } }, g.playerName()),
+        h('span', { class: 'kr-card__where' }, region ? regionName(region) : 'University'),
+      ),
       row('Marks', `${g.marks()}`),
-      halls.length ? row('Crests', hexes(won.size, halls.length, 'kr-card__badges--hex', 'crests')) : null,
+      row('Crests won', `${crestCount(flags)}`),
+      row('Play time', formatPlayTime(g.playSeconds())),
+      row('Caught · Seen', `${totals.caught.size} · ${totals.seen.size}`),
+      halls.length
+        ? row('Crests here', hexes(won.size, halls.length, 'kr-card__badges--hex', 'crests'))
+        : null,
       row('Horizons', hexes(done, 8, 'kr-card__badges--dot', 'regions complete')),
-      row('Caught', `${caught} kind${caught === 1 ? '' : 's'}`),
       h(
         'div',
         { class: 'kr-card__team' },
         ...party.map((k) => {
           const name = k.nickname ?? formName(g.db, k.formId);
-          return formPortrait(k.formId, { name, types: g.db.forms.get(k.formId)?.types ?? [], sizeDp: 44 });
+          return formPortrait(k.formId, {
+            name,
+            types: g.db.forms.get(k.formId)?.types ?? [],
+            sizeDp: 44,
+          });
         }),
       ),
       goalText
@@ -582,7 +548,9 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
       if (speed <= 0) return Promise.resolve();
       const reduced =
         kit.look().motion !== 'full' || matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-      const el = h('div', { class: `kr-encounter${reduced ? ' kr-encounter--reduced' : ''}` });
+      const el = h('div', {
+        class: `kr-encounter${reduced ? ' kr-encounter--reduced' : ''}`,
+      });
       root.append(el);
       const cover = (reduced ? 220 : 620) / speed;
       // Uncover once the battle has had time to draw under it, then remove.

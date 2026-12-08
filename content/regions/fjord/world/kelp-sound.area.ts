@@ -5,6 +5,7 @@
  * south-east islet.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { FJORD_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -60,6 +61,9 @@ export const AREA = defineArea({
       text: 'The drowned church. Its bell still rings at low tide.',
     },
     { kind: 'sign', id: 'whirl-sign', x: 22, y: 14, text: 'Whirlpool. Give it room.' },
+    // NPC-REGION: living NPCs and pickups.
+    pickup(47, 25, 'mending-salve', { qty: 2 }),
+    pickup(50, 3, 'keen-orb', { hidden: true }),
   ],
   habitats: [
     { habitatId: 'kelp-dive', rect: [6, 6, 12, 7] },

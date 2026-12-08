@@ -23,6 +23,7 @@ import { createRng } from '../../engine/rng';
 import { getInput } from '../../platform/input';
 import { getViewport } from '../../platform/viewport';
 import { gameAudio } from '../audio';
+import type { GrowthEntry } from '../slice/growth';
 import { h } from '../ui/kit/dom';
 import { createKit, type Kit } from '../ui/kit/kit';
 import { toast } from '../ui/kit/overlays';
@@ -30,6 +31,7 @@ import { Animator } from './anim';
 import { CommandPanel, type EndChoice, type HintSetting, matchupKey } from './commands';
 import type { DescribeContext } from './describe';
 import { BattleDriver, type Step } from './driver';
+import { playGrowth } from './growth';
 import { BattleHud } from './hud';
 import { PLAYER_CONTROLLER } from './launcher';
 import { type BattleLayout, battleLayout } from './layout';
@@ -38,6 +40,7 @@ import { portraitTrainers } from './portrait';
 import { TrainerPortraits } from './portraitArt';
 import { BATTLE_SCENE_KEY, BattleScene, type Motion } from './scene';
 import { BattleDisplay, Roster } from './state';
+import { bt } from './strings';
 import { TurnBuilder } from './turn';
 
 export interface BattleViewOptions {
@@ -60,6 +63,13 @@ export interface BattleViewOptions {
   confirmCommit: boolean;
   /** The end panel's choices (default: the fixture's replay choices). */
   endChoices?: 'fixture' | 'continue';
+  /**
+   * Growth to show when the battle ends, before the result card (track UX-W2): the XP bar
+   * filling, level-ups and moves learned. Called once with the result.
+   */
+  growth?: (result: BattleResult) => readonly GrowthEntry[];
+  /** Ask the switch offer when the foe trainer sends in its next Kindrel (v0.64; default on). */
+  switchOffer?: boolean;
 }
 
 export interface BattleOutcome {
@@ -107,6 +117,7 @@ export class BattleView {
       features: o.features,
       foe: o.foe,
       playerId: PLAYER_CONTROLLER,
+      switchOffer: o.switchOffer ?? true,
     });
     this.hud = new BattleHud(this.kit, {
       pickTarget: (ref) => this.panel.pickTarget(ref),
@@ -244,6 +255,9 @@ export class BattleView {
         this.portraits?.clear();
         this.result = p.result;
         gameAudio().battleEnd(p.result.winner === 0, p.result.kind);
+        const growth = this.o.growth?.(p.result) ?? [];
+        if (growth.length)
+          await playGrowth({ kit: this.kit, frame: this.hud.frame, speed: this.o.speed }, growth);
         const choice = await this.panel.askEnd(p.result);
         return { result: p.result, choice };
       }
@@ -252,6 +266,18 @@ export class BattleView {
       if (p.kind === 'replace') {
         const picks = await this.panel.askReplace(p.view, p.req);
         step = this.answer(() => this.driver.answerReplace(picks)) ?? { events: [], prompt: p };
+        continue;
+      }
+      if (p.kind === 'offer') {
+        const inc = p.req.incoming;
+        const text = bt('offer.prompt', {
+          trainer: this.o.trainerName || bt('side.foeName'),
+          name: this.roster.name(inc.uid),
+          level: inc.level,
+          types: inc.types.map((t) => t.charAt(0).toUpperCase() + t.slice(1)).join('/'),
+        });
+        const pick = await this.panel.askOffer(p.view, text);
+        step = this.answer(() => this.driver.answerOffer(pick)) ?? { events: [], prompt: p };
         continue;
       }
       const builder = new TurnBuilder(p.view, p.req, this.optionContext());

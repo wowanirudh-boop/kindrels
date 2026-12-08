@@ -25,6 +25,7 @@ import type {
   BattleSetup,
   ReplacementRequest,
   SideView,
+  SwitchOfferRequest,
   TurnCommand,
   TurnRequest,
 } from '../../contracts/battle';
@@ -35,6 +36,8 @@ import type { BattleFeatureOptions } from '../../engine/battle/features';
 export type Prompt =
   | { kind: 'turn'; view: SideView; req: TurnRequest }
   | { kind: 'replace'; view: SideView; req: ReplacementRequest }
+  /** The switch offer (v0.64): switch for free before the foe's next Kindrel lands? */
+  | { kind: 'offer'; view: SideView; req: SwitchOfferRequest }
   | { kind: 'end'; result: BattleResult };
 
 export interface Step {
@@ -43,7 +46,10 @@ export interface Step {
   prompt: Prompt;
 }
 
-type Answer = { kind: 'turn'; cmd: TurnCommand } | { kind: 'replace'; picks: number[] };
+type Answer =
+  | { kind: 'turn'; cmd: TurnCommand }
+  | { kind: 'replace'; picks: number[] }
+  | { kind: 'offer'; pick: number | null };
 
 export interface DriverOptions {
   createRng: CreateRng;
@@ -52,6 +58,8 @@ export interface DriverOptions {
   foe: () => BattleAgent;
   /** The player's agent id (the setup's controller). */
   playerId?: string;
+  /** Ask the switch offer (default true); off, the driver keeps going without asking. */
+  switchOffer?: boolean;
 }
 
 class Suspend {
@@ -99,6 +107,11 @@ export class BattleDriver {
     return this.answer({ kind: 'replace', picks });
   }
 
+  /** The switch offer's answer: a roster index, or null to keep going. */
+  answerOffer(pick: number | null): Step {
+    return this.answer({ kind: 'offer', pick });
+  }
+
   private answer(a: Answer): Step {
     const p = this.current?.prompt;
     if (!p || p.kind !== a.kind) throw new Error(`the battle is not waiting for a ${a.kind} answer`);
@@ -126,6 +139,14 @@ export class BattleDriver {
         const events = this.sharedPrefix(opts, n);
         return this.deliver(events, out.prompt);
       }
+      if (out.prompt.kind === 'offer') {
+        // Asked mid-turn, like a replacement: the events before it are those that keeping
+        // going and switching share.
+        const first = replacementOptions(out.prompt.view)[0] as number;
+        const a = this.run([...this.answers, { kind: 'offer', pick: null }], 'probe');
+        const b = this.run([...this.answers, { kind: 'offer', pick: first }], 'probe');
+        return this.deliver(commonPrefix(a.events, b.events), out.prompt);
+      }
       return this.deliver(out.events, out.prompt);
     }
   }
@@ -141,10 +162,7 @@ export class BattleDriver {
   private sharedPrefix(opts: number[], n: number): BattleEvent[] {
     const a = this.run([...this.answers, { kind: 'replace', picks: opts.slice(0, n) }], 'probe');
     const b = this.run([...this.answers, { kind: 'replace', picks: opts.slice(1, n + 1) }], 'probe');
-    const len = Math.min(a.events.length, b.events.length);
-    let i = 0;
-    while (i < len && JSON.stringify(a.events[i]) === JSON.stringify(b.events[i])) i++;
-    return a.events.slice(0, i);
+    return commonPrefix(a.events, b.events);
   }
 
   /**
@@ -179,6 +197,13 @@ export class BattleDriver {
         seen.push(...events);
       },
     };
+    if (this.o.switchOffer !== false)
+      player.chooseSwitchOffer = (view, req) => {
+        const a = take('offer');
+        if (a) return a.pick;
+        if (mode === 'probe') return null;
+        throw new Suspend({ kind: 'offer', view, req });
+      };
     try {
       const sim = simulateBattle(this.setup, [player, this.o.foe()], this.data, {
         createRng: this.o.createRng,
@@ -191,4 +216,11 @@ export class BattleDriver {
       throw e;
     }
   }
+}
+
+function commonPrefix(a: readonly BattleEvent[], b: readonly BattleEvent[]): BattleEvent[] {
+  const len = Math.min(a.length, b.length);
+  let i = 0;
+  while (i < len && JSON.stringify(a[i]) === JSON.stringify(b[i])) i++;
+  return a.slice(0, i);
 }

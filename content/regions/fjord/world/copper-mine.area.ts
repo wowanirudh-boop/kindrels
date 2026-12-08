@@ -4,6 +4,7 @@
  * Lantern) and a dig chamber with five dig spots. One entrance only, the mine head on the moor.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { FJORD_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -57,6 +58,9 @@ export const AREA = defineArea({
     { kind: 'dig', id: 'dig-3', x: 38, y: 8 },
     { kind: 'dig', id: 'dig-4', x: 31, y: 8 },
     { kind: 'dig', id: 'dig-5', x: 35, y: 9 },
+    // NPC-REGION: living NPCs and pickups.
+    pickup(13, 3, 'deep-salve'),
+    pickup(2, 21, 'keen-orb', { qty: 2, hidden: true }),
   ],
   habitats: [
     { habitatId: 'copper-mine-galleries', rect: [16, 6, 10, 5] },

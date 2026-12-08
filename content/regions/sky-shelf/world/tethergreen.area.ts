@@ -5,6 +5,7 @@
  * path, in view from the arch), a store (blue roof) and a handful of villagers. No wild ground. The path runs east into Anchorrest (Starstone Hall).
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { SKY_SHELF_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -50,6 +51,11 @@ const TOWN = defineArea({
   gates: [{ id: 'to-hub', x: 0, y: 14, to: { areaId: 'campus', warpId: 'sky-shelf-arch' }, leadsTo: 'hub' }],
   seams: [{ edge: 'right', areaId: 'anchorrest', offset: 0, range: [12, 18] }],
   objects: [
+    // NPC-REGION: living NPCs (gifts, the tutor, the quest, pickups)
+    { kind: 'npc', id: 'evo-tutor', x: 12, y: 18, facing: 'down' },
+    { kind: 'npc', id: 'warden-quartermaster', x: 6, y: 10, facing: 'down' },
+    { kind: 'npc', id: 'old-catcher', x: 25, y: 10, facing: 'down' },
+    pickup(5, 23, 'deep-salve', { hidden: true }),
     { kind: 'sign', id: 'arch-sign', x: 1, y: 12, text: 'West: the university arch.' },
     { kind: 'sign', id: 'village-sign', x: 3, y: 11, text: 'Tethergreen. Gate of the Sky Shelf.' },
     { kind: 'sign', id: 'east-sign', x: 28, y: 13, text: 'East: Anchorrest and Starstone Hall (astra).' },
@@ -62,12 +68,12 @@ const TOWN = defineArea({
     },
     // The gate warden meets the player on the first visit (the region intro walks her to the arch).
     { kind: 'npc', id: 'gate-warden', x: 5, y: 12, facing: 'down' },
-    { kind: 'npc', id: 'kite-kid', x: 16, y: 12, facing: 'down' },
-    { kind: 'npc', id: 'meadow-forager', x: 26, y: 13, facing: 'left' },
+    { kind: 'npc', id: 'kite-kid', x: 16, y: 12, facing: 'down', wander: { radius: 2 } },
+    { kind: 'npc', id: 'meadow-forager', x: 26, y: 13, facing: 'left', wander: { radius: 1 } },
     { kind: 'npc', id: 'hall-student', x: 24, y: 18, facing: 'up' },
     { kind: 'npc', id: 'tether-elder', x: 17, y: 19, facing: 'left' },
     { kind: 'npc', id: 'lift-lineman', x: 10, y: 17, facing: 'up' },
-    { kind: 'npc', id: 'post-courier', x: 9, y: 23, facing: 'up' },
+    { kind: 'npc', id: 'post-courier', x: 9, y: 23, facing: 'up', wander: { radius: 2 } },
   ],
   spawn: { x: 2, y: 14, facing: 'right' },
 });

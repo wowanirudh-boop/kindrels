@@ -68,3 +68,28 @@ export function lowHpAudio(slots: readonly ({ hp: number; maxHp: number } | null
 export function afterBattleAudio(after: { lines: readonly string[] }): void {
   if (after.lines.some((l) => / grew to level \d+/.test(l))) gameAudio().sfx('levelUp');
 }
+
+// ---- growth (track UX-W2) -----------------------------------------------------------------
+
+/** Minimum gap between two XP ticks, ms (a fast fill stays a patter, not a buzz). */
+export const XP_TICK_GAP_MS = 45;
+let lastTick = Number.NEGATIVE_INFINITY;
+
+/** The growth moments' sounds: the XP bar's tick, the level-up and the evolution swell. */
+export const growthAudio = {
+  tick(nowMs: number = performance.now()): void {
+    if (nowMs - lastTick < XP_TICK_GAP_MS) return;
+    lastTick = nowMs;
+    gameAudio().sfx('menuMove');
+  },
+  levelUp(): void {
+    gameAudio().sfx('levelUp');
+  },
+  evolution(): void {
+    gameAudio().sfx('evolution');
+  },
+  /** A new catalog entry: the capture chime. */
+  newEntry(): void {
+    gameAudio().sfx('captureSuccess');
+  },
+};

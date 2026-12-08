@@ -81,6 +81,7 @@ const SPECS: HallSpec[] = [];
       ladder: true,
       intro: 'Every piece that leaves this forge gets struck first. Step up to the anvil.',
       defeat: 'No cracks. You hold your shape under the hammer. Take the crest.',
+      after: 'Canal Ward is south of here. Ilian Voss runs electric types. Bring terra moves.',
     }),
     juniors: [
       trainer({
@@ -95,6 +96,7 @@ const SPECS: HallSpec[] = [];
         team: ['scrapmutt', 'rivglim'],
         intro: 'I sweep the floor and fight the visitors. Today, mostly the second.',
         defeat: 'Back to the broom, then.',
+        after: 'The mistress made me sweep for a year first. It helped.',
       }),
       trainer({
         id: 'ic-hall-metal-hanne',
@@ -108,6 +110,7 @@ const SPECS: HallSpec[] = [];
         team: ['tongpinch', 'sablepinch'],
         intro: 'Heat, strike, quench. Let us see which step you skip.',
         defeat: 'Clean work. The mistress will like that.',
+        after: 'Metal laughs at grass and ice. Fire makes it sweat.',
       }),
       trainer({
         id: 'ic-hall-metal-joska',
@@ -121,6 +124,7 @@ const SPECS: HallSpec[] = [];
         team: ['turrivet'],
         intro: 'One rivet, one blow. I only brought one.',
         defeat: 'It held longer than I thought.',
+        after: 'A good rivet holds. A good team holds longer.',
       }),
     ],
     spots: [
@@ -160,6 +164,7 @@ const SPECS: HallSpec[] = [];
       ladder: true,
       intro: 'Half the city’s lamps run through this hall. Tonight they run on whoever wins.',
       defeat: 'You found the gaps in the current. Keep the lights on for someone else.',
+      after: 'Quarrytown is next, far east past Grainhold. Get Dune Treads at the co-op.',
     }),
     juniors: [
       trainer({
@@ -174,6 +179,7 @@ const SPECS: HallSpec[] = [];
         team: ['thrumbit', 'ohmbarb'],
         intro: 'I climb poles for a living. This is the restful part of my day.',
         defeat: 'Fuse blown. My fault.',
+        after: 'Terra types shrug off a shock. Remember that.',
       }),
       trainer({
         id: 'ic-hall-electric-ysolde',
@@ -187,6 +193,7 @@ const SPECS: HallSpec[] = [];
         team: ['tinsbill', 'tizzfly'],
         intro: 'Every lamp on the towpath is mine. Mind the glare.',
         defeat: 'You walked straight through the light.',
+        after: 'I light the ward lamps at dusk. Come and watch some time.',
       }),
       trainer({
         id: 'ic-hall-electric-arno',
@@ -200,6 +207,7 @@ const SPECS: HallSpec[] = [];
         team: ['shockbarb', 'tanglewisp'],
         intro: 'I log every surge. You will be a short entry.',
         defeat: 'A longer entry than planned.',
+        after: 'Entry noted: one challenger, one win. Yours.',
       }),
     ],
     spots: [
@@ -239,6 +247,7 @@ const SPECS: HallSpec[] = [];
       ladder: true,
       intro: 'I tell everyone the same thing: it will be slow. Nobody listens. Sit down.',
       defeat: 'You were patient too. That is rarer than courage.',
+      after: 'Grainhold is next, back west. Hannes Pflug fights like he ploughs.',
     }),
     juniors: [
       trainer({
@@ -253,6 +262,7 @@ const SPECS: HallSpec[] = [];
         team: ['sumpcrawl', 'zestink'],
         intro: 'Gloves on. Not for me. For you.',
         defeat: 'I will write that one down.',
+        after: 'Remedy Tonics clear poison. Carry a few.',
       }),
       trainer({
         id: 'ic-hall-poison-radomir',
@@ -266,6 +276,7 @@ const SPECS: HallSpec[] = [];
         team: ['tenebrit', 'nettlepuff'],
         intro: 'Breathe shallow in here. Fight however you like.',
         defeat: 'Fair. Slow, but fair.',
+        after: 'Poison does nothing to metal types. Use that.',
       }),
       trainer({
         id: 'ic-hall-poison-bettina',
@@ -279,6 +290,7 @@ const SPECS: HallSpec[] = [];
         team: ['tarnewtle', 'spurbrawl'],
         intro: 'I grade ore by its weight. Let me grade you.',
         defeat: 'High grade. Annoyingly high.',
+        after: 'Assay done. You are high grade.',
       }),
     ],
     spots: [
@@ -318,6 +330,7 @@ const SPECS: HallSpec[] = [];
       ladder: true,
       intro: 'Harvest does not wait for anyone to feel ready. Neither do I.',
       defeat: 'Good honest work. The co-op stands behind you.',
+      after: 'The Old Quarter is next, east of Foundry Ward. Sabin Graue keeps the dark hall.',
     }),
     juniors: [
       trainer({
@@ -332,6 +345,7 @@ const SPECS: HallSpec[] = [];
         team: ['sedgejab', 'tongpinch'],
         intro: 'Up at four, fighting by five. You are late.',
         defeat: 'Back to the barn.',
+        after: 'Air moves knock fighters flat. I learned that today.',
       }),
       trainer({
         id: 'ic-hall-fighting-agnes',
@@ -345,6 +359,7 @@ const SPECS: HallSpec[] = [];
         team: ['lunspur', 'sunpray'],
         intro: 'My Kindrels carry milk churns. They can carry a fight.',
         defeat: 'They will want extra feed after that.',
+        after: 'Fresh milk at the co-op. Best after a battle.',
       }),
       trainer({
         id: 'ic-hall-fighting-bogdan',
@@ -358,6 +373,7 @@ const SPECS: HallSpec[] = [];
         team: ['twigjab', 'shockbarb'],
         intro: 'Long rows, long days, long fights.',
         defeat: 'Shorter than I hoped.',
+        after: 'Psychic moves rattle us. Do not tell Pflug I said so.',
       }),
     ],
     spots: [
@@ -404,6 +420,7 @@ const SPECS: HallSpec[] = [];
       ladder: 40, // T25c: six Kindrels and a steeper climb (was 7 and 10‰), so the doubles hall can be 6
       intro: 'I have watched you since the gate. You have not watched me. Shall we begin?',
       defeat: 'You learned to look back. Keep doing it; this city is full of watchers.',
+      after: 'Portwatch is next. Take your skiff down Tideway Cut. The Marrows fight in pairs.',
     }),
     juniors: [
       trainer({
@@ -418,6 +435,7 @@ const SPECS: HallSpec[] = [];
         team: ['slinkpaw', 'cowlwhip'],
         intro: 'I carry letters nobody reads twice. You first.',
         defeat: 'Delivered. To the wrong door.',
+        after: 'Fighting moves beat dark types. So does a steady head.',
       }),
       trainer({
         id: 'ic-hall-dark-oskar',
@@ -431,6 +449,7 @@ const SPECS: HallSpec[] = [];
         team: ['sablepinch', 'tenebrit'],
         intro: 'Every plan has a keyhole. Let me find yours.',
         defeat: 'You changed the lock mid-turn. Clever.',
+        after: 'Every lock has a trick. Every team does too.',
       }),
       trainer({
         id: 'ic-hall-dark-petra',
@@ -444,6 +463,7 @@ const SPECS: HallSpec[] = [];
         team: ['tanglewisp', 'twillow'],
         intro: 'Your moves are a code. I have broken harder.',
         defeat: 'Not this one, it seems.',
+        after: 'Psychic moves do nothing to us. Bring something else.',
       }),
     ],
     spots: [
@@ -493,6 +513,7 @@ const SPECS: HallSpec[] = [];
       archetype: 'doubles pivot',
       intro: 'Two hulls, one wake. Bring two of yours and keep up.',
       defeat: 'You steered both at once. Come aboard any time.',
+      after: 'One hall left: Timberfall, east on the Sawmill Trail. Bring water and salves.',
     }),
     juniors: [
       trainer({
@@ -508,6 +529,7 @@ const SPECS: HallSpec[] = [];
         team: ['ebbpinch', 'lunspur>lunbrute', 'tuskpup'],
         intro: 'Two crates at once or none at all. Same with Kindrels.',
         defeat: 'Dropped one. Then the other.',
+        after: 'Two at once is hard. You lift like a pro.',
       }),
       trainer({
         id: 'ic-hall-doubles-hedda',
@@ -522,6 +544,7 @@ const SPECS: HallSpec[] = [];
         team: ['nimbdip', 'orbwade', 'shoalgill'],
         intro: 'I bring ships in two at a time. Watch the channel.',
         defeat: 'Run aground. Fair enough.',
+        after: 'Watch both sides of the field. Like steering a ship.',
       }),
       trainer({
         id: 'ic-hall-doubles-lenz',
@@ -536,6 +559,7 @@ const SPECS: HallSpec[] = [];
         team: ['tinsbill', 'shockbarb', 'ohmbarb>ohmgulper'],
         intro: 'Left lever, right lever. Both at once. Ready?',
         defeat: 'You worked the levers better.',
+        after: 'Pick one target and lift together. That is doubles.',
       }),
     ],
     spots: [
@@ -585,6 +609,7 @@ const SPECS: HallSpec[] = [];
       ladder: true,
       intro: 'Four kilns, then mine. No water between. Still standing?',
       defeat: 'You kept your fire banked to the end. That is the whole craft.',
+      after: 'That is all seven crests. The Citadel in the Old Quarter is waiting.',
     }),
     juniors: [
       trainer({
@@ -599,6 +624,7 @@ const SPECS: HallSpec[] = [];
         team: ['charlug>chartusk', 'logcub'],
         intro: 'First kiln. The easy one. Do not get used to it.',
         defeat: 'On to the second. It is hotter.',
+        after: 'Each kiln is hotter than the last. Rest when you can.',
       }),
       trainer({
         id: 'ic-hall-fire-elsbeth',
@@ -612,6 +638,7 @@ const SPECS: HallSpec[] = [];
         team: ['sootflit', 'tektibun'],
         intro: 'Smoke first, then flame. Hold your breath.',
         defeat: 'Burned clean. Go on.',
+        after: 'Water and terra moves put out fires. Rock too.',
       }),
       trainer({
         id: 'ic-hall-fire-mateusz',
@@ -625,6 +652,7 @@ const SPECS: HallSpec[] = [];
         team: ['scaldwade', 'torchkin'],
         intro: 'More coal! Oh, you are the coal. Hello.',
         defeat: 'Fire is out. One more door.',
+        after: 'You did not flinch. The master will notice.',
       }),
       trainer({
         id: 'ic-hall-fire-ida',
@@ -638,6 +666,7 @@ const SPECS: HallSpec[] = [];
         team: ['ignitad>ignaugur', 'sparkflue'],
         intro: 'Last kiln before the master. Most turn back here.',
         defeat: 'You did not turn back. He is waiting.',
+        after: 'He is just ahead. Keep your fire banked.',
       }),
     ],
     spots: [

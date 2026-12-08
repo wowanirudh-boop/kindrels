@@ -4,7 +4,7 @@
  * battle from the overworld and a catch; then save, reload and continue.
  */
 import { expect, type Page, test } from '@playwright/test';
-import { frames, talkUntil } from '../helpers';
+import { dismissMoments, frames, talkThrough, talkUntil } from '../helpers';
 
 const SLOW = { timeout: 30_000 };
 
@@ -123,9 +123,10 @@ async function battle(page: Page, settle = true): Promise<void> {
   const cmd = (opt: string) => page.locator(`.kb-commands [data-opt${opt}]`);
   for (let t = 0; t < 60; t++) {
     await page
-      .locator('.kb-commands [data-opt="fight"], .kb-commands [data-opt="continue"]')
+      .locator('.kb-commands [data-opt="fight"], .kb-commands [data-opt="continue"], .kb-grow__panel')
       .first()
       .waitFor(SLOW);
+    if (await dismissMoments(page)) continue;
     if (await cmd('="continue"').count()) break;
     const foe = await page.evaluate(() => {
       const el = document.querySelector('.kb-plate--foe .kr-bar--hp');
@@ -143,6 +144,7 @@ async function battle(page: Page, settle = true): Promise<void> {
   if (!settle) return;
   // Dismiss the lines after the battle (levels, the catch).
   for (let i = 0; i < 20 && (await play(page))?.busy; i++) {
+    if (await dismissMoments(page)) continue;
     await page.keyboard.press('Enter');
     await page.waitForTimeout(200);
   }
@@ -202,11 +204,13 @@ test('new game → partner → a real wild battle in the flats → a catch', asy
   expect((await play(page))?.party).toHaveLength(1);
   // Through the east gate into Cradlewater (the gate village): its region intro and arrival.
   await walk(page, 'ArrowRight', async () => (await world(page))?.areaId === 'cradlewater');
-  await talkUntil(page, async () => true);
+  await talkThrough(page, async () => true);
   // East through Stiltmoor and along the boardwalk into Glasswater Flats, then up into the saltgrass.
   await walk(page, 'ArrowRight', async () => (await world(page))?.areaId === 'stiltmoor');
-  await talkUntil(page, async () => true);
+  await talkThrough(page, async () => true);
   await walk(page, 'ArrowRight', async () => (await world(page))?.areaId === 'glasswater-flats');
+  // The arrival's rival battle (track STORY2) may have paid a prize; wild battles pay nothing.
+  const marks = (await play(page))?.marks;
   await walk(page, 'ArrowRight', async () => Number((await world(page))?.x ?? 0) >= 33, 60);
   await walk(
     page,
@@ -224,7 +228,7 @@ test('new game → partner → a real wild battle in the flats → a catch', asy
   const s = await play(page);
   expect(s?.party.length).toBe(2);
   expect(s?.items['field-orb']).toBeLessThan(30);
-  expect(s?.marks).toBe(1000); // wild battles never pay (M6)
+  expect(s?.marks).toBe(marks); // wild battles never pay (M6)
   expect(errors).toEqual([]);
 });
 

@@ -3,6 +3,7 @@
  * plains habitats. A gondola in the east leaves for Driftmere; a wind lift in the south drops to Kiln Atoll.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { SKY_SHELF_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -56,6 +57,10 @@ export const AREA = defineArea({
   ],
   seams: [{ edge: 'left', areaId: 'anchorrest', offset: 0, range: [12, 18] }],
   objects: [
+    // NPC-REGION: living NPCs (gifts, the tutor, the quest, pickups)
+    { kind: 'npc', id: 'sink-surveyor', x: 50, y: 17, facing: 'left' },
+    pickup(41, 4, 'deep-salve'),
+    pickup(14, 4, 'keen-orb', { hidden: true }),
     { kind: 'npc', id: 'meadow-hiker', x: 6, y: 13, facing: 'down' },
     { kind: 'npc', id: 'lift-traveller', x: 24, y: 23, facing: 'right' },
     { kind: 'sign', id: 'route-sign', x: 2, y: 11, text: 'Meadow Steps.' },

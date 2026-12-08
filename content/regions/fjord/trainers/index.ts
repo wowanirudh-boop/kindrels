@@ -39,3 +39,4 @@ export const FJORD_TRAINERS_BY_ID: ReadonlyMap<TrainerId, TrainerDef> = new Map(
 
 /** The region's `hallIds`, for when the region is registered. */
 export const FJORD_REGION_HALL_IDS: readonly HallId[] = FJORD_HALL_IDS;
+export * from './rivals';

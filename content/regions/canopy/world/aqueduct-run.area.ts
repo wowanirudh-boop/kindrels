@@ -4,6 +4,7 @@
  * below (Reed Skiff) holds a water habitat and a south bank of undergrowth. Levels [190, 270].
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { CANOPY_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -108,6 +109,9 @@ export const AREA = defineArea({
     { edge: 'right', areaId: 'reefmouth', offset: 7, range: [3, 7] },
   ],
   objects: [
+    // NPC-REGION: living NPCs, pickups.
+    pickup(58, 2, 'canopy-orb', { qty: 2 }),
+    pickup(1, 26, 'deep-salve', { hidden: true }),
     { kind: 'npc', id: 'survey-tent', x: 46, y: 3, facing: 'down' },
     { kind: 'sign', id: 'survey-sign', x: 47, y: 3, text: 'Survey party: keep clear.' },
     { kind: 'sign', id: 'route-sign', x: 19, y: 3, text: 'Aqueduct Run.' },

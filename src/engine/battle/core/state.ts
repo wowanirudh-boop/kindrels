@@ -40,6 +40,11 @@ export interface KindrelState extends StaminaCounters {
   revealedMoves: MoveId[];
   /** Has been on the field (revealed to the other side). */
   revealed: boolean;
+  /**
+   * The turn it last came onto the field, for the settle lock (v0.64); left out when it came
+   * in from the switch offer, which starts no lock.
+   */
+  enteredTurn?: number;
   /** The turn it last switched in, for "no regeneration on the turn it came in". */
   switchedInTurn: number;
   /** The turn it last rested. */
@@ -76,6 +81,7 @@ export interface SideState {
   roster: KindrelState[];
   /** Roster index per active slot; null while a slot is empty. */
   active: (number | null)[];
+  /** Voluntary switches made (plain or Withdraw); the cap counts these (v0.64). */
   switches: number;
   cp: number;
 }
@@ -85,6 +91,8 @@ export interface BattleState {
   sides: [SideState, SideState];
   field: FieldState;
   end: { winner: SideId | 'draw'; reason: EndReason } | null;
+  /** The voluntary switch limits apply (v0.64; `BattleRules.switchLimits`). */
+  switchLimits?: boolean;
 }
 
 export function zeroStages(): Record<StageStat, number> {

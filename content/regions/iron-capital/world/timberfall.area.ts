@@ -2,6 +2,7 @@
  * Timberfall (world-regions draft §9): the logging town at the forest edge. The fire endurance hall stands on the north block, by the charcoal kilns; the sawmill road comes in from the west.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { IRON_CAPITAL_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -80,16 +81,19 @@ const TOWN = defineArea({
   ],
   seams: [{ edge: 'left', areaId: 'sawmill-trail', offset: 8, range: [12, 19] }],
   objects: [
+    // NPC-REGION: living NPCs and pickups.
+    { kind: 'npc', id: 'timberfall-kiln-hand', x: 41, y: 8, facing: 'left' },
+    pickup(42, 28, 'canopy-orb', { qty: 2 }),
     { kind: 'sign', id: 'town-sign', x: 3, y: 14, text: 'Timberfall.' },
     { kind: 'sign', id: 'hall-sign', x: 28, y: 10, text: 'Timberfall Hall: fire endurance.' },
     { kind: 'sign', id: 'kiln-sign', x: 38, y: 6, text: 'Charcoal kilns: the hall fires start here.' },
     { kind: 'sign', id: 'sawmill-sign', x: 11, y: 23, text: 'Sawmill: logs in, planks out.' },
     { kind: 'npc', id: 'kiln-stoker', x: 39, y: 6, facing: 'down' },
     { kind: 'npc', id: 'timberfall-sawyer', x: 19, y: 23, facing: 'left' },
-    { kind: 'npc', id: 'timberfall-forester', x: 31, y: 17, facing: 'down' },
-    { kind: 'npc', id: 'timberfall-charcoal-burner', x: 6, y: 17, facing: 'right' },
+    { kind: 'npc', id: 'timberfall-forester', x: 31, y: 17, facing: 'down', wander: { radius: 2 } },
+    { kind: 'npc', id: 'timberfall-charcoal-burner', x: 6, y: 17, facing: 'right', wander: { radius: 2 } },
     { kind: 'npc', id: 'timberfall-ranger', x: 38, y: 15, facing: 'left' },
-    { kind: 'npc', id: 'timberfall-woodcarver', x: 28, y: 26, facing: 'up' },
+    { kind: 'npc', id: 'timberfall-woodcarver', x: 28, y: 26, facing: 'up', wander: { radius: 2 } },
   ],
   spawn: { x: 21, y: 15, facing: 'down' },
 });

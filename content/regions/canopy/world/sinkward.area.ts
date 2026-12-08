@@ -4,6 +4,7 @@
  * stands in the north-east. Scrubreach's road comes in from the east; the mountain path leaves north.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { CANOPY_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -88,6 +89,8 @@ const TOWN = defineArea({
     { edge: 'right', areaId: 'scrubreach', offset: 0, range: [12, 16] },
   ],
   objects: [
+    // NPC-REGION: living NPCs, pickups.
+    pickup(38, 26, 'remedy-tonic', { hidden: true }),
     { kind: 'item', id: 'rack-lantern', x: 10, y: 17, itemId: 'glow-lantern', via: 'npc' },
     { kind: 'npc', id: 'sinkward-lamplighter', x: 8, y: 17, facing: 'right' },
     { kind: 'sign', id: 'town-sign', x: 3, y: 13, text: 'Sinkward. Do not lean over the edge.' },
@@ -97,10 +100,10 @@ const TOWN = defineArea({
     // Townsfolk (track ENTRY-canopy). The mending house and the store are stamped on below.
     { kind: 'npc', id: 'sinkward-watcher', x: 8, y: 9, facing: 'right' },
     { kind: 'npc', id: 'sinkward-digger', x: 13, y: 2, facing: 'down' },
-    { kind: 'npc', id: 'sinkward-student', x: 22, y: 9, facing: 'left' },
+    { kind: 'npc', id: 'sinkward-student', x: 22, y: 9, facing: 'left', wander: { radius: 1 } },
     { kind: 'npc', id: 'sinkward-elder', x: 35, y: 10, facing: 'down' },
-    { kind: 'npc', id: 'sinkward-kid', x: 12, y: 22, facing: 'up' },
-    { kind: 'npc', id: 'sinkward-herder', x: 30, y: 25, facing: 'up' },
+    { kind: 'npc', id: 'sinkward-kid', x: 12, y: 22, facing: 'up', wander: { radius: 2 } },
+    { kind: 'npc', id: 'sinkward-herder', x: 30, y: 25, facing: 'up', wander: { radius: 2 } },
   ],
   spawn: { x: 36, y: 14, facing: 'left' },
 });

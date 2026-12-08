@@ -4,6 +4,7 @@
  * and the road runs south to the rain-shadow plateau.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { TERRACE_LEGEND } from './legend';
 export const AREA = defineArea({
   id: 'cinder-gorge',
@@ -123,6 +124,9 @@ export const AREA = defineArea({
     },
   ],
   objects: [
+    // Track NPC-REGION: pickups.
+    pickup(46, 1, 'clearwater-drops'),
+    pickup(1, 38, 'ember-orb', { hidden: true }),
     // Services, townsfolk and travellers (track ENTRY-terrace).
     { kind: 'npc', id: 'ember-trader', x: 40, y: 14, facing: 'left' },
     {

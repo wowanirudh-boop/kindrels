@@ -21,6 +21,7 @@ import type {
 import type { KindrelUid, TypeId } from '../../contracts/ids';
 import type { Settings } from '../../contracts/ui';
 import { effectiveness } from '../../engine/battle/types';
+import { ConfirmBurst } from '../ui/kit/burst';
 import { pips } from '../ui/kit/display';
 import { h } from '../ui/kit/dom';
 import type { FocusLayer } from '../ui/kit/focus';
@@ -29,7 +30,7 @@ import type { Kit } from '../ui/kit/kit';
 import { typeChip } from '../ui/types/chip';
 import { TYPE_STYLES } from '../ui/types/typeStyle';
 import type { BattleHud } from './hud';
-import { type CommandOption, slotLabel, type TargetChoice } from './options';
+import { type CommandOption, slotLabel, switchLimitReason, type TargetChoice } from './options';
 import type { BattleScene } from './scene';
 import { bt } from './strings';
 import type { MenuGroup, TurnBuilder } from './turn';
@@ -58,6 +59,8 @@ type Mode =
   | { m: 'target'; i: number; option: CommandOption; call: boolean; from: Mode }
   | { m: 'summary' }
   | { m: 'replace'; picks: number[] }
+  /** The switch offer (v0.64): two choices, or the party picker after "Switch". */
+  | { m: 'offer'; picking: boolean }
   | { m: 'end' };
 
 export type EndChoice = 'again' | 'format' | 'continue';
@@ -84,6 +87,13 @@ export class CommandPanel {
   private replaceCtx: { view: SideView; req: ReplacementRequest; resolve: (p: number[]) => void } | null =
     null;
   private endResolve: ((c: EndChoice) => void) | null = null;
+  private offerCtx: { view: SideView; text: string; resolve: (pick: number | null) => void } | null = null;
+  /**
+   * The switch offer's Confirm burst guard (FIX3b's `ConfirmBurst`): a burst of Confirm presses
+   * that hurried the battle text is held back until the player pauses, and the default choice is
+   * "Keep going", so Enter-spam never opens the party picker.
+   */
+  private readonly offerBurst: ConfirmBurst;
   /** The command committed last (tests read it). */
   lastCommand: TurnCommand | null = null;
   /** When Confirm was last pressed while the panel was idle (the battle text playing). */
@@ -97,6 +107,7 @@ export class CommandPanel {
 
   constructor(private readonly d: PanelDeps & { now?: () => number }) {
     this.now = d.now ?? (() => performance.now());
+    this.offerBurst = new ConfirmBurst(this.now);
   }
 
   /** Whether keyboard and gamepad Confirm is held back right now (tests). */
@@ -150,6 +161,14 @@ export class CommandPanel {
     });
   }
 
+  /** The switch offer: resolves with the roster index to switch to, or null to keep going. */
+  askOffer(view: SideView, text: string): Promise<number | null> {
+    return new Promise((resolve) => {
+      this.offerCtx = { view, text, resolve };
+      this.go({ m: 'offer', picking: false });
+    });
+  }
+
   idle(): void {
     this.go({ m: 'idle' });
   }
@@ -180,10 +199,11 @@ export class CommandPanel {
   private go(mode: Mode): void {
     const now = this.now();
     // The turn's commands and a replacement pick are guarded; the end panel is not.
-    const guarded = mode.m === 'root' || mode.m === 'replace';
+    const guarded = mode.m === 'root' || mode.m === 'replace' || mode.m === 'offer';
     if (this.mode.m === 'idle' && guarded && now - this.idleConfirmAt < GUARD_ARM_MS) {
       this.guardFrom = now;
       this.guardUntil = now + GUARD_MS;
+      if (mode.m === 'offer') this.offerBurst.hold();
     }
     this.mode = mode;
     const targets =
@@ -214,6 +234,9 @@ export class CommandPanel {
       }
       case 'replace':
         if (m.picks.length) this.go({ m: 'replace', picks: m.picks.slice(0, -1) });
+        return;
+      case 'offer':
+        if (m.picking) this.go({ m: 'offer', picking: false });
         return;
       default:
         return;
@@ -321,6 +344,9 @@ export class CommandPanel {
       case 'replace':
         nodes = this.renderReplace(m);
         break;
+      case 'offer':
+        nodes = this.renderOffer(m);
+        break;
       case 'end':
         nodes = this.renderEnd();
         break;
@@ -398,7 +424,9 @@ export class CommandPanel {
     // Keyboard and gamepad Confirm reaches a control through `activate`; pointers click it.
     return focusable(el, {
       activate: () => {
-        if (!this.guarded()) el.click();
+        if (this.guarded()) return;
+        if (this.mode.m === 'offer' && !this.offerBurst.pass()) return;
+        el.click();
       },
     });
   }
@@ -520,9 +548,14 @@ export class CommandPanel {
     const self: Mode = { m: 'root', i };
     const entry = b.entry(i);
     const switches = b.options(i, 'switch');
+    // A bond, a charge or a switch limit (v0.64) names the reason; else no one is left to switch in.
+    const limit = switchLimitReason(b.view, b.slotOf(i), b.ctx);
     const switchReason =
       switches.length === 0 || switches.every((o) => o.disabledReason)
-        ? (switches.find((o) => o.disabledReason === bt('why.bound'))?.disabledReason ?? bt('why.noBench'))
+        ? (switches.find(
+            (o) => o.disabledReason === bt('why.bound') || o.disabledReason === bt('why.charging'),
+          )?.disabledReason ??
+          (limit && switches.some((o) => o.disabledReason === limit) ? limit : bt('why.noBench')))
         : undefined;
     const items = b.options(i, 'bag');
     const bagReason =
@@ -778,6 +811,40 @@ export class CommandPanel {
       }),
     ];
     return [this.grid(...nodes)];
+  }
+
+  private renderOffer(m: Extract<Mode, { m: 'offer' }>): HTMLElement[] {
+    const ctx = this.offerCtx;
+    if (!ctx) return [];
+    const done = (pick: number | null) => {
+      this.offerCtx = null;
+      this.go({ m: 'idle' });
+      ctx.resolve(pick);
+    };
+    if (!m.picking) {
+      // The prompt line is one line and cuts long text: the full sentence goes above the choices.
+      this.d.hud.prompt(bt('offer.short'));
+      return [
+        h('p', { class: 'kb-offer' }, ctx.text),
+        this.grid(
+          this.btn(bt('offer.switch'), () => this.go({ m: 'offer', picking: true }), { id: 'offer:switch' }),
+          this.btn(bt('offer.keep'), () => done(null), { id: 'offer:keep', initial: true }),
+        ),
+      ];
+    }
+    this.d.hud.prompt(bt('offer.pick'));
+    // The offer is free: no settle lock or cap applies, only fainted members are out.
+    const bench = ctx.view.own.bench.map((k) =>
+      this.btn(this.d.nameOf(k.uid, k.formId), () => done(k.rosterIndex), {
+        id: `bench:${k.rosterIndex}`,
+        meta: [
+          h('span', {}, bt('plate.level', { level: k.level })),
+          h('span', {}, `${k.kindrel.hp}/${k.kindrel.stats.hp}`),
+        ],
+        ...(k.kindrel.hp <= 0 ? { reason: bt('why.fainted') } : {}),
+      }),
+    );
+    return [this.grid(this.backBtn(), ...bench)];
   }
 
   private renderEnd(): HTMLElement[] {

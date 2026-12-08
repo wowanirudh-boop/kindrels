@@ -4,6 +4,7 @@
  * adaptive hall stands north-west of the road.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { TERRACE_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -94,14 +95,16 @@ const TOWN = defineArea({
     },
   ],
   objects: [
+    // Track NPC-REGION: a hidden find in the corner.
+    pickup(42, 2, 'shore-orb', { hidden: true }),
     // Townsfolk (track ENTRY-terrace). The mending house (red roof) and the store (blue roof)
     // are stamped on below (track WD-terrace, `content/_lib/services.ts`).
     { kind: 'npc', id: 'net-mender', x: 8, y: 16, facing: 'down' },
     { kind: 'npc', id: 'pier-fisher', x: 40, y: 16, facing: 'down' },
-    { kind: 'npc', id: 'salt-raker', x: 40, y: 4, facing: 'left' },
-    { kind: 'npc', id: 'youngster', x: 14, y: 8, facing: 'down' },
-    { kind: 'npc', id: 'ferry-captain', x: 39, y: 13, facing: 'down' },
-    { kind: 'npc', id: 'lake-watcher', x: 2, y: 2, facing: 'down' },
+    { kind: 'npc', id: 'salt-raker', x: 40, y: 4, facing: 'left', wander: { radius: 2 } },
+    { kind: 'npc', id: 'youngster', x: 14, y: 8, facing: 'down', wander: { radius: 2 } },
+    { kind: 'npc', id: 'ferry-captain', x: 39, y: 13, facing: 'down', wander: { radius: 1 } },
+    { kind: 'npc', id: 'lake-watcher', x: 2, y: 2, facing: 'down', wander: { radius: 1 } },
     {
       kind: 'npc',
       id: 'boat-hand',

@@ -5,6 +5,7 @@
  * prayer-flag ridge.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { TERRACE_LEGEND } from './legend';
 export const AREA = defineArea({
   id: 'barley-terraces',
@@ -60,6 +61,10 @@ export const AREA = defineArea({
     },
   ],
   objects: [
+    // Track NPC-REGION: pickups.
+    pickup(1, 9, 'mending-salve'),
+    pickup(40, 22, 'field-orb', { qty: 2 }),
+    pickup(54, 1, 'field-orb', { hidden: true }),
     // Services, townsfolk and travellers (track ENTRY-terrace).
     { kind: 'npc', id: 'barley-herder', x: 40, y: 11, facing: 'down' },
     { kind: 'npc', id: 'route-climber', x: 8, y: 10, facing: 'down' },

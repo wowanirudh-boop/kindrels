@@ -59,8 +59,9 @@ export const T26_CSS = `
 .kr-map .kr-screen__body{display:flex;flex-direction:column;gap:${dp(8)}}
 .kr-map-bar{display:flex;gap:${dp(8)};align-items:center;flex-wrap:wrap}
 .kr-map-bar__name{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:var(--kr-fs-l);margin:0;flex:1 1 auto}
-.kr-map-scroll{position:relative;overflow:auto;border:var(--kr-line-w) solid var(--kr-line);border-radius:${dp(10)};background:var(--kr-paper-deep);padding:${dp(12)}}
-.kr-map-grid{position:relative;display:grid;gap:${dp(28)} ${dp(36)};grid-auto-columns:${dp(150)};grid-auto-rows:minmax(${dp(64)},auto);width:max-content}
+/* The padding sits on the grid, not the scroller: a scroller's own padding is not part of its scroll width, so the last column's outline and pills were cut off (UX-W3). */
+.kr-map-scroll{position:relative;overflow:auto;overscroll-behavior:contain;border:var(--kr-line-w) solid var(--kr-line);border-radius:${dp(10)};background:var(--kr-paper-deep);padding:0;min-height:0}
+.kr-map-grid{position:relative;box-sizing:content-box;padding:${dp(14)};display:grid;gap:${dp(28)} ${dp(36)};grid-auto-columns:${dp(150)};grid-auto-rows:minmax(${dp(64)},auto);width:max-content}
 .kr-map-lines{position:absolute;inset:0;pointer-events:none;overflow:visible}
 .kr-map-lines line{stroke:var(--kr-line);stroke-width:${dp(3)};stroke-linecap:round}
 .kr-map-lines line[data-known="0"]{stroke-dasharray:${dp(6)} ${dp(6)}}
@@ -77,6 +78,10 @@ export const T26_CSS = `
 .kr-map-here{font-size:var(--kr-fs-xs);font-weight:800;color:#1b1712;background:#e0a526;border-radius:${dp(999)};padding:0 ${dp(8)}}
 .kr-map-here::before{content:'▼ '}
 .kr-map-legend{margin:0}
+.kr-map-travel{font-size:var(--kr-fs-xs);font-weight:800;color:var(--kr-accent);border:var(--kr-line-w) solid var(--kr-accent);border-radius:${dp(999)};padding:0 ${dp(8)};background:var(--kr-paper)}
+.kr-map-ask{border:var(--kr-line-w) solid var(--kr-accent);border-radius:${dp(10)};padding:${dp(6)} ${dp(10)};margin-bottom:${dp(8)}}
+.kr-map-ask p{margin:0}
+.kr-map-ask__q{font-weight:800;font-size:var(--kr-fs-l)}
 .kr-map-regions{display:grid;grid-template-columns:repeat(auto-fill,minmax(${dp(220)},1fr));gap:${dp(10)}}
 .kr-map-region{display:flex;flex-direction:column;align-items:flex-start;gap:${dp(4)};padding:${dp(10)} ${dp(12)};min-height:var(--kr-hit);
   border:var(--kr-line-w) solid var(--kr-line);border-left:${dp(8)} solid var(--kr-region, var(--kr-accent));border-radius:${dp(10)};background:var(--kr-card);color:var(--kr-ink);text-align:left;font:inherit;cursor:pointer}
@@ -84,7 +89,7 @@ export const T26_CSS = `
 .kr-map-region__status{font-size:var(--kr-fs-s)}
 .kr-map-region[aria-disabled="true"]{background:var(--kr-paper-deep);border-style:dashed;cursor:default}
 /* UX1: open region cards read as buttons (the playtester took "Open" for a label). */
-.kr-map-region{position:relative;padding-right:${dp(40)};border-bottom-width:${dp(4)};border-bottom-color:var(--kr-ink)}
+.kr-map-region{position:relative;padding-right:${dp(40)};padding-bottom:${dp(30)};border-bottom-width:${dp(4)};border-bottom-color:var(--kr-ink)}
 .kr-map-region:not([aria-disabled="true"])::after{content:"View map ›";position:absolute;right:${dp(10)};bottom:${dp(8)};font-weight:800;font-size:var(--kr-fs-s);color:var(--kr-accent)}
 .kr-map-region:not([aria-disabled="true"]):hover{background:#fff4dc;transform:translateY(${dp(-1)})}
 .kr-map-region[aria-disabled="true"]{border-bottom-width:var(--kr-line-w)}
