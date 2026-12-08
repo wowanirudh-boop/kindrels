@@ -1,5 +1,16 @@
 /** Helpers for content files and the registry. */
 export { defineArea, defineArt, defineContent, defineFamily, defineTypeChart, type Raw } from './define';
+export {
+  CARE_PLANS,
+  type CarePlanName,
+  checkInteriorPlan,
+  FURNISHING,
+  type InteriorPlan,
+  type InteriorProp,
+  type InteriorStyle,
+  STORE_PLANS,
+  type StorePlanName,
+} from './interiors';
 export { provenanceProblems } from './provenance';
 export {
   artModuleOf,
