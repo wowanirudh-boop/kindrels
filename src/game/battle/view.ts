@@ -23,6 +23,7 @@ import { createRng } from '../../engine/rng';
 import { getInput } from '../../platform/input';
 import { getViewport } from '../../platform/viewport';
 import { gameAudio } from '../audio';
+import type { GrowthEntry } from '../slice/growth';
 import { h } from '../ui/kit/dom';
 import { createKit, type Kit } from '../ui/kit/kit';
 import { toast } from '../ui/kit/overlays';
@@ -30,6 +31,7 @@ import { Animator } from './anim';
 import { CommandPanel, type EndChoice, type HintSetting, matchupKey } from './commands';
 import type { DescribeContext } from './describe';
 import { BattleDriver, type Step } from './driver';
+import { playGrowth } from './growth';
 import { BattleHud } from './hud';
 import { PLAYER_CONTROLLER } from './launcher';
 import { type BattleLayout, battleLayout } from './layout';
@@ -60,6 +62,11 @@ export interface BattleViewOptions {
   confirmCommit: boolean;
   /** The end panel's choices (default: the fixture's replay choices). */
   endChoices?: 'fixture' | 'continue';
+  /**
+   * Growth to show when the battle ends, before the result card (track UX-W2): the XP bar
+   * filling, level-ups and moves learned. Called once with the result.
+   */
+  growth?: (result: BattleResult) => readonly GrowthEntry[];
 }
 
 export interface BattleOutcome {
@@ -243,6 +250,9 @@ export class BattleView {
         this.portraits?.clear();
         this.result = p.result;
         gameAudio().battleEnd(p.result.winner === 0, p.result.kind);
+        const growth = this.o.growth?.(p.result) ?? [];
+        if (growth.length)
+          await playGrowth({ kit: this.kit, frame: this.hud.frame, speed: this.o.speed }, growth);
         const choice = await this.panel.askEnd(p.result);
         return { result: p.result, choice };
       }

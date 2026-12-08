@@ -32,6 +32,7 @@ import type {
   FormId,
   ItemId,
   KindrelUid,
+  MoveId,
   RegionId,
   RivalId,
   TrainerId,
@@ -49,6 +50,7 @@ import { createBattleSettledHub, trainerOutcome } from '../../engine/competition
 import type { Settlement } from '../../engine/economy/settle';
 import type { WalletState } from '../../engine/economy/wallet';
 import { capturedKindrel } from '../../engine/progression/capture/odds';
+import type { EvoContext } from '../../engine/progression/evolution';
 import { captureResolver } from '../../engine/progression/items/capture';
 import { addItem, countOf, removeItem } from '../../engine/progression/items/inventory';
 import { useHealingItem } from '../../engine/progression/items/use';
@@ -82,6 +84,7 @@ import { ENDGAME_SLICE } from '../endgame/endgameSlice';
 import { FLAGS_SLICE } from '../world/flagsSlice';
 import { WORLD_SLICE } from '../world/worldSlice';
 import { formName, sliceDb } from './catalog';
+import { equipLearned, type GrowthEntry, growthReport } from './growth';
 import { decodeParty, encodeParty, INVENTORY_SLICE, PARTY_MAX, PARTY_SLICE, STORY_SLICE } from './slices';
 import { SLICE_TRAINERS, STARTER_FLAG } from './world';
 
@@ -106,6 +109,8 @@ export const STARTING_ITEMS: Readonly<Record<string, number>> = {
 export const PLAYER_CALLS: readonly CallId[] = ['analyse', 'focus', 'rally', 'withdraw'] as CallId[];
 /** The capture level ceiling before trainer progression supplies one (no penalty). */
 export const SLICE_TRAINER_CAPABILITY = 1000;
+/** The longest nickname (characters). */
+export const NICKNAME_MAX = 12;
 /** The flag holding the battle counter (seeds every battle). */
 const BATTLE_COUNTER = 'slice-battles';
 
@@ -156,8 +161,10 @@ export type BattleEnd = 'won' | 'lost' | 'caught' | 'fled';
 
 export interface AfterBattle {
   end: BattleEnd;
-  /** The caught Kindrel, and where it went. */
-  caught?: { kindrel: Kindrel; to: 'party' | 'storage' };
+  /** The caught Kindrel, where it went, and whether it is the first of its form (a new catalog entry). */
+  caught?: { kindrel: Kindrel; to: 'party' | 'storage'; first: boolean };
+  /** XP, levels, moves and evolution readiness per party Kindrel (track UX-W2), for the battle view. */
+  growth: GrowthEntry[];
   /** Set for trainer battles: what the economy did. */
   settlement?: Settlement;
   /** Lines for the player, in order. */
@@ -544,19 +551,26 @@ export class SliceGame {
     const regionId = (request.wild?.regionId ??
       this.world.get().activeRegion ??
       ('tidewater' as RegionId)) as RegionId;
-    const progress = applyBattle(this.party(), result, this.db, {
+    const before = this.party();
+    const progress = applyBattle(before, result, this.db, {
       side: 0,
       regionId,
       gameDay: this.world.get().gameDay,
+      evo: this.evoContext(),
     });
-    this.setParty(progress.party);
-    for (const r of progress.report)
-      if (r.levelsGained > 0) {
-        const k = progress.party.find((p) => p.uid === r.uid);
-        if (k) lines.push(`${formName(this.db, k.formId)} grew to level ${r.level}.`);
-      }
+    // Level-up moves join the library; one the Kindrel can use fills a free slot (UX-W2 D2).
+    const equipped = new Map<KindrelUid, Set<MoveId>>();
+    const party = progress.party.map((k) => {
+      const learned = progress.report.find((r) => r.uid === k.uid)?.movesLearned ?? [];
+      const e = equipLearned(k, learned, this.db);
+      equipped.set(k.uid, e.equipped);
+      return e.kindrel;
+    });
+    this.setParty(party);
+    // Levels, stats and moves show in the battle view (UX-W2), not as lines after it.
+    const growth = growthReport(before, party, progress.report, this.db, equipped);
 
-    const out: AfterBattle = { end: 'won', lines };
+    const out: AfterBattle = { end: 'won', lines, growth };
     if (result.captured && request.wild) {
       const enc = request.wild;
       const k = capturedKindrel(
@@ -571,11 +585,12 @@ export class SliceGame {
         this.db,
       );
       const party = this.party();
+      const first = ![...party, ...this.stored()].some((o) => o.formId === k.formId);
       const to = party.length < PARTY_MAX ? 'party' : 'storage';
       if (to === 'party') this.setParty([...party, k]);
       else this.storageH.set({ kindrels: [...this.storageH.get().kindrels, writeStoredKindrel(k)] });
       out.end = 'caught';
-      out.caught = { kindrel: k, to };
+      out.caught = { kindrel: k, to, first };
       lines.unshift(
         `Caught ${formName(this.db, k.formId)}!${to === 'storage' ? ' Your party is full, so it went to storage.' : ''}`,
       );
@@ -629,6 +644,45 @@ export class SliceGame {
       }
     }
     return out;
+  }
+
+  // ---- Growth and evolution (track UX-W2) -----------------------------------------------------
+
+  /**
+   * Where evolution is checked: the bag (catalysts). The evolution screen's model checks the
+   * same context, so an offer after a battle is always one the screen can take.
+   */
+  evoContext(): EvoContext {
+    return { inventory: this.items() };
+  }
+
+  /** Gives a Kindrel a nickname (empty or blank clears it); false when it is not owned. */
+  setNickname(uid: KindrelUid, name: string): boolean {
+    const nickname = name.trim().slice(0, NICKNAME_MAX);
+    const named = (k: Kindrel): Kindrel => {
+      const { nickname: _old, ...rest } = k;
+      return nickname ? { ...rest, nickname } : rest;
+    };
+    const party = this.party();
+    if (party.some((k) => k.uid === uid)) {
+      this.setParty(party.map((k) => (k.uid === uid ? named(k) : k)));
+      return true;
+    }
+    const stored = this.storageH.get().kindrels.map(readStoredKindrel);
+    if (!stored.some((k) => k.uid === uid)) return false;
+    this.storageH.set({
+      kindrels: stored.map((k) => writeStoredKindrel(k.uid === uid ? named(k) : k)),
+    });
+    return true;
+  }
+
+  /** Replaces owned Kindrels by uid (party or storage), e.g. after the evolution screen. */
+  replaceKindrels(changed: readonly Kindrel[]): void {
+    const by = new Map(changed.map((k) => [k.uid, k] as const));
+    this.setParty(this.party().map((k) => by.get(k.uid) ?? k));
+    const stored = this.storageH.get().kindrels.map(readStoredKindrel);
+    if (stored.some((k) => by.has(k.uid)))
+      this.storageH.set({ kindrels: stored.map((k) => writeStoredKindrel(by.get(k.uid) ?? k)) });
   }
 
   isTrainerDefeated(id: TrainerId | string): boolean {

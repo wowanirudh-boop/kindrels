@@ -106,7 +106,7 @@ export function plateContent(
     ...shown.map((b) => b.el),
     more > 0 ? h('span', { class: 'kr-chip kb-badge kb-badge--more' }, bt('plate.more', { n: more })) : null,
   );
-  // The XP bar (UX1): a thin strip along the plate's bottom edge, outside the plate's rows.
+  // The XP bar (UX1): a thin labelled strip along the plate's bottom edge, outside the plate's rows.
   const xpBar =
     own && xp !== undefined
       ? h(
@@ -118,7 +118,13 @@ export function plateContent(
             'aria-valuenow': String(Math.round(xp * 100)),
             'aria-valuemax': '100',
           },
-          h('span', { style: { width: `${Math.round(Math.min(1, Math.max(0, xp)) * 100)}%` } }),
+          // Labelled (UX-W2): the playtest could not tell what the thin strip was.
+          h('b', { class: 'kb-plate__xplabel', 'aria-hidden': 'true' }, bt('plate.xpLabel')),
+          h(
+            'span',
+            { class: 'kb-plate__xptrack' },
+            h('span', { style: { width: `${Math.round(Math.min(1, Math.max(0, xp)) * 100)}%` } }),
+          ),
         )
       : null;
   return xpBar ? [head, hp, stamina, row, xpBar] : [head, hp, stamina, row];
