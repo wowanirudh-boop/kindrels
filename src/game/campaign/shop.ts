@@ -36,27 +36,43 @@ export function shopLines(g: Pick<SliceGame, 'db' | 'k'>): ShopLine[] {
   return out;
 }
 
-/** Runs the shop in the dialogue box until the player is done. */
-export async function runShop(g: SliceGame, ui: Pick<WorldUi, 'say' | 'choose'>): Promise<void> {
+/** "You bought 5 Field Orbs." */
+export function boughtLine(count: number, name: string): string {
+  return `You bought ${count} ${name}${count > 1 && !name.endsWith('s') ? 's' : ''}.`;
+}
+
+/**
+ * Runs the shop in the dialogue box until the player is done. A purchase is acknowledged without
+ * a box of its own (FIX3b: six items took about 21 presses): a notice, and the list comes back
+ * at once with the new balance and the focus on the item just bought, so one more purchase of it
+ * is Confirm, Confirm.
+ */
+export async function runShop(g: SliceGame, ui: Pick<WorldUi, 'say' | 'choose' | 'toast'>): Promise<void> {
   const lines = shopLines(g);
   const tier = townTierFor(Math.min(8, Math.max(0, g.k())), 0);
+  let note = '';
+  let last: number | undefined;
   for (;;) {
     const pick = await ui.choose(
       SHOP_SPEAKER,
-      [`You have ${g.marks()} marks. What would you like?`],
+      [`${note}You have ${g.marks()} marks. What would you like?`],
       [...lines.map((l) => `${l.name} · ${l.price} marks`), 'Done'],
       lines.length, // Cancel (Esc) is Done (FIX2)
+      last === undefined ? undefined : { initial: last, instant: true },
     );
+    note = '';
     const line = lines[pick];
     if (!line) {
       await ui.say(SHOP_SPEAKER, ['Thanks! Come back any time.']);
       return;
     }
+    last = pick;
     const n = await ui.choose(
       SHOP_SPEAKER,
       [`${line.name}. How many?`],
       [...AMOUNTS.map((a) => `${a} for ${a * line.price} marks`), 'Back'],
       AMOUNTS.length, // Cancel (Esc) is Back
+      { instant: true },
     );
     const count = AMOUNTS[n];
     if (count === undefined) continue;
@@ -64,15 +80,16 @@ export async function runShop(g: SliceGame, ui: Pick<WorldUi, 'say' | 'choose'>)
     if (!def) continue;
     const r = buy(g.wallet.get(), g.items(), def, count, tier);
     if (!r.ok) {
-      await ui.say(SHOP_SPEAKER, [
-        r.reason === 'cannotAfford' ? 'You don’t have enough marks for that.' : 'Sorry, that’s not for sale.',
-      ]);
+      note =
+        r.reason === 'cannotAfford'
+          ? 'You don’t have enough marks for that. '
+          : 'Sorry, that’s not for sale. ';
       continue;
     }
     g.wallet.set(r.wallet);
     g.setItems(r.inventory);
-    await ui.say(SHOP_SPEAKER, [
-      `You bought ${count} ${line.name}${count > 1 && !line.name.endsWith('s') ? 's' : ''}.`,
-    ]);
+    const bought = boughtLine(count, line.name);
+    ui.toast(bought);
+    note = `${bought} `;
   }
 }

@@ -2,8 +2,8 @@
  * The new-game look picker (track C1): the player chooses one of the presets (`PLAYER_LOOKS`)
  * before the game starts. Each preset is drawn by the overworld painter, front and side, at
  * three times the world's scale. A dialog of the UI kit: arrow keys, the D-pad or a tap move
- * between the cards, activating a card chooses it, and Start confirms; Back (Esc, B) returns
- * to the title.
+ * between the cards and choose the one focused, Confirm on a card starts with it (FIX3b), a tap
+ * chooses a card and Start confirms; Back (Esc, B) returns to the title.
  */
 import { PLAYER_LOOKS } from '../../../content/art/characters/looks';
 import type { CharacterLook } from '../../../content/art/characters/types';
@@ -89,7 +89,15 @@ export function pickPlayerLook(kit: Kit, initial = 0): Promise<number | null> {
         h('span', { class: 'kr-kcard__name' }, label),
       );
       card.addEventListener('click', () => choose(i));
-      return focusable(card);
+      // A radio group: moving the keyboard focus chooses the card, and Confirm on it starts the
+      // game (FIX3b: Enter on the highlighted look did nothing; the player had to click Start).
+      card.addEventListener('focus', () => choose(i));
+      return focusable(card, {
+        activate: () => {
+          choose(i);
+          done(i);
+        },
+      });
     });
     const render = () =>
       cards.forEach((c, i) => {
