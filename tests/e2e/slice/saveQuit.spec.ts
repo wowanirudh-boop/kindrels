@@ -76,6 +76,9 @@ test('save and quit on water, then Continue, draws the world afloat', async ({ p
     await page.keyboard.up('ArrowDown');
     await page.waitForTimeout(200);
   }
+  // Settled on a tile (a phone's frame can catch the player mid-step).
+  await expect.poll(() => page.evaluate(() => window.__kindrelsWorld?.state().moving), SLOW).toBe(false);
+  await page.waitForTimeout(300);
   const afloat = await page.evaluate(() => window.__kindrelsWorld?.state());
   expect(afloat?.y).toBeGreaterThanOrEqual(18);
   await saveAndQuit(page);

@@ -32,6 +32,10 @@ Out of scope and untouched: difficulty, levels, economy, whiteout cost, trainer 
 - After "Maybe later" with Theo, the Next pill still reads "Talk to Theo … for a practice catch" while the classmates scene plays (it changes once chapter 0 ends). Left alone: the goal has no flag for "practice declined".
 - On a narrow phone the capture list's orb card can run below the panel (pre-existing layout; seen in `05-catch-hint-after.png` at 1280×720 as a cut description line).
 
-## Test results
+## Test results (this container, 2026-12-08)
 
-See the last section of the final commit's STATUS (below).
+- `npm run check`: passes (240 files; 3659 passed, 1 expected fail, 14 skipped).
+- `npm run build:e2e`, then the whole e2e suite (`playwright test --trace off`): 346 passed, 185 skipped, 3 failed on the first run.
+  - 2 failures were the new water save test on the phone projects. The test read the position while the player was still mid-step. The test now waits for the step to finish (no assertion loosened). Rerun: it passes on all three projects, together with `fix2.spec.ts`, `battle/input.spec.ts` and `touch/` (28 passed).
+  - 1 failure: `campaign/regions.spec.ts` "first-wilds: a trainer battle with a placed trainer" (desktop) timed out waiting for `busy` after a long level-339 battle under full parallel load. Alone it passes (twice, `--repeat-each 2`). Read as load timing, not this branch; not changed.
+- New tests: `tests/e2e/slice/fix2.spec.ts` (title Enter, starter keys, phone-portrait card overflow, shop Esc); the water case in `tests/e2e/slice/saveQuit.spec.ts`; the Fight-list focus in `tests/e2e/battle/input.spec.ts`.
