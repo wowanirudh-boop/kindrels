@@ -148,11 +148,14 @@ describe('every beat is reachable', () => {
     ).toEqual([]);
   });
 
-  it.each([1, 42, 20261207])(
-    'plays every beat, chapter and Pip scene in all 120 orders (seed %i)',
-    (seed) => {
+  // All 120 orders per seed, in four slices of 30 so each case stays well inside the default time.
+  const slices = [0, 1, 2, 3].map((q) => [q * 30, q * 30 + 30] as const);
+  it.each([1, 42, 20261207].flatMap((seed) => slices.map(([from, to]) => [seed, from, to] as const)))(
+    'plays every beat, chapter and Pip scene in all 120 orders (seed %i, orders %i to %i)',
+    (seed, from, to) => {
+      expect(orders).toHaveLength(120);
       const engine = StoryEngine.create(data, testRng(seed));
-      for (const order of orders) {
+      for (const order of orders.slice(from, to)) {
         const label = `${seed}: ${order.join(' ')}`;
         const ctx = walk(engine, order, 'won');
         const unseen = ids.filter((id) => !engine.isSeen(ctx, id as never));
