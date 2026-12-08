@@ -2,7 +2,7 @@
  * Kindrel › Combos: creating combos (GDD §15 v0.33; track gap-combos). The four steps of the
  * progression (`COMBO_STEPS`): a basic recipe is learned anywhere outside battle once both its
  * moves reach mastery rank 1; custom, reactive and signature combos are created at a combo
- * workshop (the combo coach in every mending house), where the player picks the two moves, a
+ * workshop (the coach in every mending house), where the player picks the two moves, a
  * trigger for a reactive combo, and names it. Every gate is the engine's (`comboGate`); a closed
  * step shows its reason (`comboStepLock`).
  */

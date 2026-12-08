@@ -1,5 +1,5 @@
 // Track gap-combos in the browser (GDD §15 v0.33, v0.56, v0.59), on all three projects: the
-// combo coach in a mending house opens the workshop; the player learns a basic combo, creates a
+// mending house coach's "Build combos" opens the workshop; the player learns a basic combo, creates a
 // custom one and names it; both sit in the 2 combo slots; in battle the combo is one action with
 // its summed cost and is locked the next turn; and in a doubles battle the player calls Coordinate.
 // The world moves by keyboard everywhere; the screens and the battle menu by click or tap.
@@ -97,12 +97,14 @@ test('create, name and equip combos at the workshop, use one in battle, and call
   await page.waitForTimeout(500);
   await page.keyboard.press('Enter');
   await page.waitForSelector('.kr-textbox', SLOW);
-  await expect(page.locator('.kr-textbox')).toContainText('combo');
-  // Read on; the choice of Kindrel takes the first (the partner).
+  await expect(page.locator('.kr-textbox')).toContainText('coach');
+  // Read on; the coach asks what to work on (Build combos), then which Kindrel (the first: the partner).
   const workshop = page.locator('.kr-combo-create[data-workshop="1"]');
+  const build = page.locator('.kr-textbox__choices button', { hasText: 'Build combos' });
   for (let i = 0; i < 40 && !(await workshop.count()); i++) {
     if (await page.locator('.kr-textbox__choices button').count()) await page.waitForTimeout(CHOICE_PAUSE_MS);
-    if (await page.locator('.kr-textbox').count()) await page.keyboard.press('Enter');
+    if (await build.count()) await press(page, touch, '.kr-textbox__choices button:has-text("Build combos")');
+    else if (await page.locator('.kr-textbox').count()) await page.keyboard.press('Enter');
     await page.waitForTimeout(150);
   }
   await expect(workshop).toBeVisible(SLOW);

@@ -42,11 +42,17 @@ export const SERVICE_ENTRANCE = 'entrance';
 export const SERVICE_NPCS = {
   healer: 'healer',
   careFolk: ['visitor', 'resident'],
-  /** The combo coach (track gap-combos), by the spring side of the waiting room. */
-  coach: 'combo-coach',
   clerk: 'shop-clerk',
   storeFolk: ['shopper'],
+  /**
+   * The mending house's coach: trains move mastery up to the training cap (track ECON) and
+   * runs the combo workshop (track gap-combos).
+   */
+  coach: 'coach',
 } as const;
+
+/** Where the coach stands in the mending house: by the mat, facing the room. */
+export const COACH_SPOT = { x: 10, y: 7, facing: 'left' as const };
 
 /** The footprint of a service building on the town map: 5 tiles wide, 4 tall. */
 export const BUILDING_W = 5;
@@ -224,8 +230,6 @@ const STORE_GROUND = [
 
 const DOOR_AT = { x: 6, y: 9 } as const;
 const COUNTER_GAP = { x: 6, y: 4 } as const;
-/** The combo coach's tile in the mending house (right of the mats, off the door-to-counter path). */
-export const COACH_AT = { x: 10, y: 7, facing: 'left' as const };
 
 export interface InteriorOptions {
   /** The town's area id. */
@@ -269,7 +273,7 @@ function interior(kind: ServiceKind, o: InteriorOptions): AreaSource {
         facing: 'down',
       },
       ...folk.map((id, i) => ({ kind: 'npc' as const, id, ...(folkSpots[i] as (typeof folkSpots)[number]) })),
-      ...(careHouse ? [{ kind: 'npc' as const, id: SERVICE_NPCS.coach, ...COACH_AT }] : []),
+      ...(careHouse ? [{ kind: 'npc' as const, id: SERVICE_NPCS.coach, ...COACH_SPOT }] : []),
       {
         kind: 'sign',
         id: 'notice',

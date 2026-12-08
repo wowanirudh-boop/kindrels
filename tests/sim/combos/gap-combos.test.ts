@@ -406,7 +406,7 @@ describe('NPC combo kits by kit tier (KIT_UNLOCK)', () => {
 });
 
 describe('the combo workshop is in every mending house', () => {
-  it('each mending house holds the combo coach, whose script opens the workshop', async () => {
+  it('each mending house holds the coach, whose choice opens the workshop', async () => {
     const { allRegionTriggers } = await import('../../../src/game/campaign/world');
     const triggers = allRegionTriggers() as unknown as TownTrigger[];
     const houses = new Set(
@@ -418,7 +418,8 @@ describe('the combo workshop is in every mending house', () => {
     for (const area of houses) {
       const coach = triggers.find((t) => t.areaId === area && t.target === SERVICE_NPCS.coach);
       expect(coach, String(area)).toBeDefined();
-      expect(coach?.script.some((c) => (c as { cmd: string }).cmd === COMBO_WORKSHOP_COMMAND)).toBe(true);
+      // The coach's choice: training (track ECON) or the combo workshop.
+      expect(JSON.stringify(coach?.script)).toContain(`"cmd":"${COMBO_WORKSHOP_COMMAND}"`);
     }
     expect(mendingHouseId('x')).toBe('x-mending-house');
     expect(COMBO_WORKSHOP_COMMAND).toBe('slice.comboWorkshop');

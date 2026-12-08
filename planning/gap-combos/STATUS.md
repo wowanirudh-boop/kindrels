@@ -7,7 +7,7 @@ Track COMBOS (owner direction, 8 Dec 2026: close every gap between the GDD and t
 | GDD rule | Before | Now |
 |---|---|---|
 | v0.33 progression: basic → custom → reactive/conditional → signature | `createCombo` / `availableBasicCombos` had no game caller; every Kindrel had `combos: []` | `engine/progression/combos/workshop.ts`: `comboCandidates` and `comboStepLock` per step, all gates still `comboGate`. Basic recipes are learned anywhere outside battle (both moves at mastery rank 1); custom (rank 3), reactive/conditional (rank 4 + a `comboReactive` talent) and signature (final form, rank 5, capstone, one at a time) at the workshop |
-| v0.33 "player creates/names combo at facility" | Combos tab: "No combos learned yet." | A **combo coach** NPC in every mending house (shared interior `content/_lib/services.ts`, trigger in `townsfolk.mendingHouse`) runs `slice.comboWorkshop`: choose a Kindrel, its Combos tab opens in workshop mode: pick first move, second move, a trigger (reactive), then type a name |
+| v0.33 "player creates/names combo at facility" | Combos tab: "No combos learned yet." | The **coach** in every mending house (one NPC shared with track ECON's move training, merged from `origin/claude/gap-econ`; shared interior `content/_lib/services.ts`, trigger in `townsfolk.mendingHouse`) asks "Train moves / Build combos / Not now"; Build combos runs `slice.comboWorkshop` (workshop mode, `atFacility: true`): choose a Kindrel, its Combos tab opens in workshop mode: pick first move, second move, a trigger (reactive), then type a name |
 | v0.56 slots: 4 moves + 2 combos, outside battle | Equip/unequip existed, nothing to equip | `ShellModel.createCombo` records `history.combosCreated` and equips into the first free of the 2 slots; only equipped combos enter battle (`toBattleKindrel`, unchanged) |
 | v0.56 battle: one action, summed cost, higher priority, pairing limits, no back-to-back repeat | Engine and move menu supported it; never reachable | Reachable. The move menu shows the combo with its summed cost and priority; locked the next turn with the reason (tested in sim and e2e) |
 | v0.59 Coordinate (2 CP) | Not among the player's Calls | Added `coordinate` to `PLAYER_CALLS` (one-line edit; CLASS adds its Calls separately). Doubles only; shown disabled with the reason in singles |
@@ -33,7 +33,7 @@ Track COMBOS (owner direction, 8 Dec 2026: close every gap between the GDD and t
 
 ## Integrator ruling needed
 
-1. **Where the facility is.** The GDD says "at facility" without naming one. Chosen: a combo coach in every mending house (closest to "a facility the player visits often"). Alternative: one workshop per region.
+1. **Where the facility is.** The GDD says "at facility" without naming one. Chosen: the mending house coach (also ECON's move trainer, at the integrator's suggestion) (closest to "a facility the player visits often"). Alternative: one workshop per region.
 2. **Basic combos anywhere.** Read "early predefined basic combos" as needing no facility (the engine's gate already allowed it). Custom and later steps need the workshop.
 3. **Auto-equip on creation.** A new combo goes into a free combo slot if there is one; with both slots full it waits in the library.
 4. **NPC kits skip the mastery and talent gates**, like NPC talents, and the first leg fields no combos (the player cannot have one yet).

@@ -11,16 +11,22 @@ import { mendingHouseId, SERVICE_NPCS, storeId } from './services';
 
 /** The game's heal command (registered by the playable game): full HP, no status, whole party. */
 export const TOWN_HEAL_COMMAND = 'slice.heal';
+/** The mending house coach's training (track ECON): `src/game/campaign/training.ts`. */
+export const TOWN_TRAIN_COMMAND = 'campaign.train';
+/** The coach's speaker name and greeting. */
+export const COACH_SPEAKER = 'Coach';
+export const COACH_GREETING: Box = [
+  'I coach moves. A few drills can take a move to mastery rank 2.',
+  'Past that, only real battles teach.',
+];
 /**
  * The game's combo workshop command (track gap-combos; GDD §15: the player creates and names
- * combos at a facility): the combo coach in every mending house opens it.
+ * combos at a facility): the coach in every mending house opens it.
  */
 export const COMBO_WORKSHOP_COMMAND = 'slice.comboWorkshop';
-/** What the combo coach says before the workshop opens. */
-export const COMBO_COACH_LINES: readonly string[] = [
-  'I coach combos: two moves in one action, both at full power.',
-  'Bring a Kindrel with practised moves; we can build and name a combo.',
-];
+/** The coach asks what to work on: move training (track ECON) or combos (track gap-combos). */
+export const COACH_ASK_LINE = 'What shall we work on?';
+export const COACH_OPTIONS = ['Train moves', 'Build combos', 'Not now'] as const;
 
 /** An `interact` trigger, the shape `content/hub/world/scripts.ts` uses. */
 export interface TownTrigger {
@@ -31,7 +37,7 @@ export interface TownTrigger {
   target: string;
   region: RegionId;
   /** What the NPC is, so checks can find the services. */
-  role: 'healer' | 'shop' | 'townsfolk' | 'comboCoach';
+  role: 'healer' | 'shop' | 'townsfolk' | 'coach';
   script: readonly EventCmd[];
 }
 
@@ -252,15 +258,24 @@ export function townsfolkFor(region: RegionId) {
         ],
       };
       const folk = (o.folk ?? []).slice(0, SERVICE_NPCS.careFolk.length);
-      // The combo coach (track gap-combos): every mending house is a combo workshop.
       const coach: TownTrigger = {
         id: `${areaId}-${SERVICE_NPCS.coach}`,
         on: 'interact',
         areaId,
         target: SERVICE_NPCS.coach,
         region,
-        role: 'comboCoach',
-        script: [say('Combo coach', COMBO_COACH_LINES), { cmd: COMBO_WORKSHOP_COMMAND }],
+        role: 'coach',
+        // One coach for both services: move training (track ECON), then the combo workshop.
+        script: [
+          say(COACH_SPEAKER, COACH_GREETING),
+          {
+            cmd: 'choose',
+            speaker: COACH_SPEAKER,
+            lines: [COACH_ASK_LINE],
+            options: [...COACH_OPTIONS],
+            branches: [[{ cmd: TOWN_TRAIN_COMMAND }], [{ cmd: COMBO_WORKSHOP_COMMAND }], []],
+          },
+        ],
       };
       return [
         healer,

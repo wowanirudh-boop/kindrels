@@ -148,8 +148,7 @@ export const SCREENS_EN = {
   'combos.renameBattle': 'Locked during a battle',
   'combos.renamed': 'Renamed to {name}.',
   'combos.none': 'No combos learned yet.',
-  'combos.workshop':
-    'Custom, reactive and signature combos are created with the combo coach in any mending house.',
+  'combos.workshop': 'Custom, reactive and signature combos are created with the coach in any mending house.',
   'combos.basicTitle': 'Basic combos to learn',
   'combos.noRecipe': 'No basic combo is ready to learn.',
   'combos.learn': 'Learn',
@@ -339,6 +338,8 @@ export const SCREENS_EN = {
   'bag.orbHint': 'Used in a wild battle',
   'bag.noUse': 'Not used from the bag',
   'bag.money': 'Money',
+  'bag.sellsFor': 'Sells for {n} marks each at a store',
+  'bag.notSold': 'Can’t be sold',
 
   // Options
   'options.title': 'Options',
