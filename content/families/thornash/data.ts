@@ -251,7 +251,7 @@ export const FAMILY = defineFamily(
           {
             to: 'kilnthorn',
             ep: 160,
-            conditions: [],
+            conditions: [{ kind: 'catalyst', itemId: 'kindling-core' }],
           },
         ],
         obtain: ['wild'],

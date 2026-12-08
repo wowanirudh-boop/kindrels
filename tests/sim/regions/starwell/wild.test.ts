@@ -37,11 +37,10 @@ const BRIEF = new Map<string, FamilyHabitatBrief>(
 const SLOT_FORMS = new Set(STARWELL_HABITATS.flatMap((h) => h.slots.map((s) => s.formId)));
 
 /**
- * Catalog forms the region cannot yet give: both evolve only in starfall weather, and no
- * Starwell climate or zone rolls starfall (`CLIMATE_WEATHER`; R3's areas set no zone weather).
- * The fix is a starfall weather zone in Starwell's world (R3's files), reported in the PR.
+ * Catalog forms the region cannot yet give. Both starfall evolutions (hauntumbra, trancillow)
+ * were gaps until track EVO gave the Observatory Range summit a starfall weather zone.
  */
-const KNOWN_GAPS = ['hauntumbra', 'trancillow'];
+const KNOWN_GAPS: string[] = [];
 
 /** Weathers the region's climates and zones can roll. */
 function regionWeathers(): Set<FieldWeather> {
@@ -97,7 +96,7 @@ describe('Starwell wild tables', () => {
     expect(wild).toHaveLength(82);
   });
 
-  it('lets the player obtain every catalog form as its obtain says (two named gaps)', () => {
+  it('lets the player obtain every catalog form as its obtain says (no gaps)', () => {
     const weathers = regionWeathers();
     const climates = new Set<Climate>(CLIMATES.filter((c) => STARWELL_REGION.climateMap[c].length > 0));
     const hasUnderground = STARWELL_HABITATS.some((h) => h.underground);

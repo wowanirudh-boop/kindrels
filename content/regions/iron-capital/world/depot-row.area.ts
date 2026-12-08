@@ -101,6 +101,8 @@ export const AREA = defineArea({
     // NPC-REGION: living NPCs and pickups.
     { kind: 'npc', id: 'depot-keeper', x: 13, y: 11, facing: 'up' },
     pickup(41, 5, 'frost-orb', { qty: 2 }),
+    // A catalyst find (track EVO): wyrmhide-flake for a catalyst evolution of a family living here.
+    pickup(42, 5, 'wyrmhide-flake'),
     pickup(1, 32, 'rekindle-spark', { hidden: true }),
     { kind: 'sign', id: 'route-sign', x: 3, y: 15, text: 'Depot Row.' },
     { kind: 'sign', id: 'depot-sign', x: 9, y: 11, text: 'Conscription depot.' },

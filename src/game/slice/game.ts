@@ -50,7 +50,8 @@ import { createBattleSettledHub, trainerOutcome } from '../../engine/competition
 import type { Settlement } from '../../engine/economy/settle';
 import type { WalletState } from '../../engine/economy/wallet';
 import { capturedKindrel } from '../../engine/progression/capture/odds';
-import type { EvoContext } from '../../engine/progression/evolution';
+import { addEp } from '../../engine/progression/ep/ep';
+import { type EvoContext, eligibleEdges } from '../../engine/progression/evolution';
 import { captureResolver } from '../../engine/progression/items/capture';
 import { addItem, countOf, removeItem } from '../../engine/progression/items/inventory';
 import { useHealingItem } from '../../engine/progression/items/use';
@@ -72,6 +73,7 @@ import {
   type SaveSystem,
 } from '../../engine/save';
 import { buildNpcTeam } from '../../engine/trainers';
+import type { EvoPlace } from '../../engine/world/encounters';
 import { initialWorldState, isTrainerDefeated, playerLookOf, regionBand } from '../../engine/world/travel';
 import { battleDataFrom, buildBattleSetup } from '../battle/launcher';
 import { hallDef, hallParty } from '../campaign/halls';
@@ -741,7 +743,43 @@ export class SliceGame {
    * same context, so an offer after a battle is always one the screen can take.
    */
   evoContext(): EvoContext {
-    return { inventory: this.items() };
+    const place = this.placeOf?.() ?? null;
+    return { ...(place ?? {}), inventory: this.items() };
+  }
+
+  /** Where the player stands (track EVO): the world sets it once its systems exist. */
+  private placeOf: (() => EvoPlace | null) | null = null;
+
+  /** Tells the game where the player stands, so habitat and weather evolutions can trigger. */
+  setPlace(f: (() => EvoPlace | null) | null): void {
+    this.placeOf = f;
+  }
+
+  /** The party's uids that may evolve here and now (EP and every condition). */
+  evolvableNow(): KindrelUid[] {
+    const ctx = this.evoContext();
+    return this.party()
+      .filter((k) => eligibleEdges(k, this.db, ctx).length > 0)
+      .map((k) => k.uid);
+  }
+
+  /**
+   * Exploration EP (design document §12 v0.51; track EVO): every party Kindrel gains `ep`.
+   * Returns the Kindrels that could not evolve here before the gain and can now.
+   */
+  gainExplorationEp(ep: number): KindrelUid[] {
+    if (!(ep > 0)) return [];
+    const party = this.party();
+    if (party.length === 0) return [];
+    const before = new Set(this.evolvableNow());
+    this.setParty(party.map((k) => ({ ...k, ep: addEp(k.ep, ep) })));
+    return this.evolvableNow().filter((uid) => !before.has(uid));
+  }
+
+  /** A night's rest (a mending house): the in-game day moves on, and with it the weather. */
+  restOvernight(): void {
+    const w = this.world.get();
+    this.world.set({ ...w, gameDay: w.gameDay + 1 });
   }
 
   /** Gives a Kindrel a nickname (empty or blank clears it); false when it is not owned. */

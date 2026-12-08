@@ -508,7 +508,7 @@ export const FAMILY = defineFamily(
           {
             to: 'starcoil',
             ep: 450,
-            conditions: [],
+            conditions: [{ kind: 'catalyst', itemId: 'starfall-shard' }],
           },
         ],
         obtain: ['evolution'],

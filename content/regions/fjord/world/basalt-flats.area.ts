@@ -54,6 +54,8 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'route-sign', x: 3, y: 11, text: 'Basalt Flats. The mountains keep the rain off.' },
     // NPC-REGION: living NPCs and pickups.
     pickup(2, 2, 'keen-orb', { qty: 2 }),
+    // A catalyst find (track EVO): halo-prism for a catalyst evolution of a family living here.
+    pickup(2, 3, 'halo-prism'),
     pickup(54, 25, 'whole-tonic', { hidden: true }),
   ],
   habitats: [

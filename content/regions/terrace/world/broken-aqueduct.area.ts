@@ -72,6 +72,8 @@ export const AREA = defineArea({
   objects: [
     // Track NPC-REGION: pickups (the bead is one of the region's two rare finds).
     pickup(1, 28, 'field-orb', { qty: 2 }),
+    // A catalyst find (track EVO): gloam-feather for a catalyst evolution of a family living here.
+    pickup(2, 28, 'gloam-feather'),
     pickup(38, 37, 'breath-bead', { hidden: true }),
     // Services, townsfolk and travellers (track ENTRY-terrace).
     { kind: 'npc', id: 'stonemason', x: 22, y: 12, facing: 'left' },

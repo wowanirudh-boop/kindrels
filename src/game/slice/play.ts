@@ -42,6 +42,8 @@ import type { WorldSystemsHook } from '../world/systems/host';
 import { createKitUi, setChoiceEnhancer, setSpeakerPortrait } from '../world/systems/kitUi';
 import { type WorldHost, type WorldInventory, WorldSystems } from '../world/systems/WorldSystems';
 import { WORLD_SCENE_KEY, WorldScene, type WorldSceneData } from '../world/WorldScene';
+import { formName } from './catalog';
+import { explorationEp, explorationEpText } from './exploreEp';
 import { type AfterBattle, PLAYER_ID, type SliceGame, STARTER_FORMS } from './game';
 import { goalWay } from './goalWay';
 import { evolutionOffers } from './growth';
@@ -483,6 +485,28 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     hud?.guide.showArea(meta.name, sub !== meta.name ? sub : undefined);
   };
 
+  /** The party Kindrels that could evolve where the player last stood (track EVO). */
+  let evolvable = new Set<string>();
+  /** Says which Kindrels can now evolve here (a habitat, climate or weather met, or new EP). */
+  const announceEvolvable = () => {
+    if (!g.hasStarter()) return;
+    const now = new Set<string>(g.evolvableNow());
+    const fresh = [...now].filter((uid) => !evolvable.has(uid));
+    evolvable = now;
+    for (const uid of fresh) {
+      const k = g.party().find((p) => p.uid === uid);
+      if (k)
+        uiRef?.toast(
+          `${k.nickname ?? formName(g.db, k.formId)} can evolve here! Open its details to evolve.`,
+        );
+    }
+  };
+  /** Exploration EP (track EVO): each gain is shown, and a Kindrel it readies is named. */
+  const exploring = explorationEp(g, (gain) => {
+    uiRef?.toast(explorationEpText(gain));
+    if (gain.readyNow.length > 0) announceEvolvable();
+  });
+
   const data: WorldSceneData = {
     cache,
     start,
@@ -526,6 +550,12 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         itemName: (id) => CONTENT.items.get(id)?.name ?? id,
         digTable: (areaId) => campaign.digTable(cache.get(areaId)?.meta.regionId),
         save,
+        // Exploration EP (track EVO, design document §12 v0.51): walking and first discoveries.
+        events: {
+          step: (e) => exploring.step(e),
+          discover: (e) => exploring.discover(e),
+          enterRegion: (e) => exploring.enterRegion(e),
+        },
         // Town healers and shops (track STORY1): the generic `heal` and `shop` commands.
         services: {
           heal: async () => {
@@ -562,7 +592,11 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
             : null,
         ),
       );
+      // Habitat, climate and weather evolutions read where the player stands (track EVO).
+      g.setPlace(() => s.evoPlace());
       s.scripts.registerCommand(HEAL_COMMAND, async () => {
+        // A rest at the mending house: the day moves on, and the weather with it (track EVO).
+        g.restOvernight();
         g.healAll();
         gameAudio().heal();
         if ((o.speed ?? 1) > 0) hud?.healGlow();
@@ -604,6 +638,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
           here = { areaId: e.areaId, x: e.x, y: e.y };
           s.onStepEnd(e);
           runReminder();
+          announceEvolvable();
         },
         onAreaChange: (e) => {
           s.onAreaChange(e);

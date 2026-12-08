@@ -13,6 +13,20 @@ export const AREA = defineArea({
   kind: 'route',
   name: 'Observatory Range',
   climate: 'cold',
+  // The summit under the observatory sees starfall some days (track EVO: the starfall
+  // evolutions of the families that live in the Starwell Desert need a place to happen).
+  climateZones: [
+    {
+      rect: [1, 1, 46, 12],
+      climate: 'cold',
+      weather: [
+        { weather: 'clear', weight: 45 },
+        { weather: 'snow', weight: 25 },
+        { weather: 'starfall', weight: 20 },
+        { weather: 'fog', weight: 10 },
+      ],
+    },
+  ],
   legend: STARWELL_LEGEND,
   ground: [
     'IIIIIIIIIIIIIIIIIIIInnnnnnnnIIIIIIIIIIIIIIIIIIII',
