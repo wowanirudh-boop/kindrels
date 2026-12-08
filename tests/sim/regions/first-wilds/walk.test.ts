@@ -23,7 +23,7 @@ import { bandFor, levelAt } from '../../../../src/contracts/bands';
 import type { AreaId } from '../../../../src/contracts/ids';
 import type { NpcTeam } from '../../../../src/contracts/npcTeam';
 import type { ScalingCtx, TrainerDef } from '../../../../src/contracts/trainer';
-import { CHAMPION_BAND_POS, COUNCIL_BAND_POS } from '../../../../src/engine/competition';
+import { COUNCIL_BAND_POS, REGIONAL_CHAMPION_BAND_POS } from '../../../../src/engine/competition';
 import { doctrineCtx } from '../../../../src/engine/halls';
 import { aiTierFor, kitTierFor, npcStage } from '../../../../src/engine/scaling';
 import { buildNpcTeam } from '../../../../src/engine/trainers';
@@ -105,9 +105,14 @@ for (const k of [0, 7])
         return ace(build(c.def, k, 1));
       });
       expect([...council].sort((a, b) => a - b)).toEqual(council);
-      expect(FIRST_WILDS_CHAMPION.def.relLevel).toEqual([CHAMPION_BAND_POS, CHAMPION_BAND_POS]);
+      // Champion (integrator ruling P6, provisional): ace at most 2 levels above band position 900.
+      expect(FIRST_WILDS_CHAMPION.def.relLevel).toEqual([
+        REGIONAL_CHAMPION_BAND_POS,
+        REGIONAL_CHAMPION_BAND_POS,
+      ]);
       const champion = ace(build(FIRST_WILDS_CHAMPION.def, k, 1));
-      expect(champion).toBe(band.hi);
+      expect(champion).toBe(levelAt(band, REGIONAL_CHAMPION_BAND_POS));
+      expect(champion - levelAt(band, 900)).toBeLessThanOrEqual(2);
       // Nobody else in the region reaches the High Council's first member.
       const placed = new Set(FIRST_WILDS_TRAINER_SPOTS.map((s) => s.trainerId));
       for (const t of FIRST_WILDS_TRAINERS.filter((x) => placed.has(x.id)))

@@ -399,10 +399,9 @@ const SPECS: HallSpec[] = [];
         'twillow>taupillow',
         'tanglewisp>tanglemurk',
         'impkin>impshade',
-        'sablepinch',
         'slinkpaw',
       ],
-      ladder: true,
+      ladder: 40, // T25c: six Kindrels and a steeper climb (was 7 and 10‰), so the doubles hall can be 6
       intro: 'I have watched you since the gate. You have not watched me. Shall we begin?',
       defeat: 'You learned to look back. Keep doing it; this city is full of watchers.',
     }),
@@ -483,7 +482,6 @@ const SPECS: HallSpec[] = [];
       ai: 'comboSpecialist',
       format: 'doubles',
       team: [
-        'tinsbill',
         'zestink>zestoxin',
         'nimbdip>nimbstorm',
         'tuskpup>tuskfloe',
@@ -491,7 +489,7 @@ const SPECS: HallSpec[] = [];
         'sheenink',
         'shoalgill',
       ],
-      ladder: true,
+      ladder: 40, // T25c: a steeper climb (was 10‰), retuned to the halls' 55–85% band
       archetype: 'doubles pivot',
       intro: 'Two hulls, one wake. Bring two of yours and keep up.',
       defeat: 'You steered both at once. Come aboard any time.',

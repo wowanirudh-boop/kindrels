@@ -386,7 +386,7 @@ describe('Iron Capital championship', () => {
     for (const id of IRON_CAPITAL_COUNCIL_IDS) expect(byId.get(id)?.role).toBe('councillor');
     expect(byId.get(IRON_CAPITAL_CHAMPION_ID)?.role).toBe('champion');
     expect(IRON_CAPITAL_COUNCIL_TRAINERS.map((t) => t.relLevel[0])).toEqual([960, 970, 980, 990]);
-    expect(IRON_CAPITAL_CHAMPION.relLevel).toEqual([1000, 1000]);
+    expect(IRON_CAPITAL_CHAMPION.relLevel).toEqual([930, 930]); // ruling P6 (T25c)
   });
 
   it('lists every non-legendary catalog family with types its forms carry', () => {

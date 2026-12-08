@@ -94,8 +94,11 @@ export interface TrainerSpec {
   format?: BattleFormat;
   /** Members in battle order; the last is the ace. */
   team: MemberSpec[];
-  /** Climb the team with `ladderOffsets` (hall masters, the High Council, the champion). */
-  ladder?: boolean;
+  /**
+   * Climb the team with `ladderOffsets` (hall masters, the High Council, the champion); a number
+   * sets the climb per member in per mille (default 10; track T25c tunes some with a larger one).
+   */
+  ladder?: boolean | number;
   archetype?: string;
   faction?: FactionId;
   intro: string;
@@ -103,7 +106,9 @@ export interface TrainerSpec {
 }
 
 export function trainer(t: TrainerSpec): TrainerDef {
-  const offsets = t.ladder ? ladderOffsets(t.team.length) : [];
+  const offsets = t.ladder
+    ? ladderOffsets(t.team.length, typeof t.ladder === 'number' ? t.ladder : undefined)
+    : [];
   return {
     id: trainerId(t.id),
     name: t.name,

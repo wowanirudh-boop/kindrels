@@ -203,10 +203,9 @@ const MINDFORGE = hall({
     archetype: 'psychic-metal-setup',
     members: [
       member('humdrom', 'humseer'),
-      member('pangroll'),
-      member('ponderlet'),
-      member('rivglim', 'rivlantern'),
-      member('jagscale', 'jagbastion'),
+      member('pangroll', undefined, -60),
+      member('ponderlet', undefined, -60),
+      member('rivglim', 'rivlantern', -90),
     ],
     intro: 'I have calculated this battle three ways. You lose in all of them. Prove me careless.',
     defeat: 'A fourth way. I will write it down. The Mindforge crest, as promised.',

@@ -1,5 +1,5 @@
 /**
- * Canal Hall (track R7): the doubles hall, interior and door only. Its trainers and hall master are track T24's; the dais at the north end is where the master will stand. The door opens on canal-ward.
+ * Canal Hall (track R7): the electric hall (T24), interior and door only. Its trainers and hall master are track T24's; the dais at the north end is where the master will stand. The door opens on canal-ward.
  */
 import { defineArea } from '../../../_lib';
 import { ironHallLegend } from './legend';
@@ -9,7 +9,7 @@ export const AREA = defineArea({
   regionId: 'iron-capital',
   kind: 'hall',
   name: 'Canal Hall',
-  legend: ironHallLegend('doubles'),
+  legend: ironHallLegend('electric'),
   ground: [
     '||||||||||||||||||',
     '|oovvvvoooovvvvoo|',

@@ -79,9 +79,14 @@ export interface TrainerRow {
 
 export const trainerIdOf = (slug: string) => `first-wilds-${slug}` as TrainerId;
 
+/** A `~-60` suffix on the family adds a level offset in per mille of the band (track T25c). */
 function memberOf(m: Member): TeamMemberTemplate {
-  if (typeof m === 'string') return { familyId: m as FamilyId };
-  return { familyId: m[0] as FamilyId, formOverride: m[1] as FormId };
+  const [family = '', off] = (typeof m === 'string' ? m : m[0]).split('~');
+  return {
+    familyId: family as FamilyId,
+    ...(typeof m === 'string' ? {} : { formOverride: m[1] as FormId }),
+    ...(off ? { offset: Number(off) } : {}),
+  };
 }
 
 /** Builds a trainer and its spot from one authored row. */
