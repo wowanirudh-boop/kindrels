@@ -6,6 +6,7 @@
  * into Stepvale, where the first hall stands.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { TERRACE_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -61,18 +62,24 @@ const TOWN = defineArea({
   gates: [{ id: 'to-hub', x: 0, y: 10, to: { areaId: 'campus', warpId: 'terrace-arch' }, leadsTo: 'hub' }],
   seams: [{ edge: 'right', areaId: 'stepvale', offset: 3, range: [10, 12] }],
   objects: [
+    // Track NPC-REGION: gift givers, the status tutor and a hidden find in the corner.
+    { kind: 'npc', id: 'seed-keeper', x: 8, y: 7, facing: 'down' },
+    { kind: 'npc', id: 'salve-aunt', x: 22, y: 16, facing: 'up' },
+    { kind: 'npc', id: 'runner', x: 34, y: 6, facing: 'left' },
+    { kind: 'npc', id: 'herbalist', x: 8, y: 12, facing: 'up' },
+    pickup(34, 1, 'mending-salve', { hidden: true }),
     // The services: the mending house (north-west, by the gate) and the store (north) are
     // stamped on below.
     // The greeter, a step from the gate.
     { kind: 'npc', id: 'gate-greeter', x: 4, y: 9, facing: 'left' },
     // Townsfolk.
-    { kind: 'npc', id: 'barley-farmer', x: 12, y: 8, facing: 'down' },
+    { kind: 'npc', id: 'barley-farmer', x: 12, y: 8, facing: 'down', wander: { radius: 2 } },
     { kind: 'npc', id: 'flag-weaver', x: 30, y: 8, facing: 'up' },
-    { kind: 'npc', id: 'youngster', x: 20, y: 12, facing: 'down' },
-    { kind: 'npc', id: 'goat-herder', x: 10, y: 16, facing: 'right' },
+    { kind: 'npc', id: 'youngster', x: 20, y: 12, facing: 'down', wander: { radius: 2 } },
+    { kind: 'npc', id: 'goat-herder', x: 10, y: 16, facing: 'right', wander: { radius: 2 } },
     { kind: 'npc', id: 'pilgrim', x: 24, y: 7, facing: 'down' },
     { kind: 'npc', id: 'old-climber', x: 31, y: 16, facing: 'left' },
-    { kind: 'npc', id: 'baker', x: 17, y: 16, facing: 'up' },
+    { kind: 'npc', id: 'baker', x: 17, y: 16, facing: 'up', wander: { radius: 1 } },
     // Signs.
     { kind: 'sign', id: 'town-sign', x: 2, y: 9, text: 'Barleygate. Gate to the Terrace Highlands.' },
     {

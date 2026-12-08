@@ -4,6 +4,7 @@
  * the east side and the ice caves open on the west side.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { TERRACE_LEGEND } from './legend';
 export const AREA = defineArea({
   id: 'icefall-pass',
@@ -149,6 +150,9 @@ export const AREA = defineArea({
     },
   ],
   objects: [
+    // Track NPC-REGION: pickups (the tonic is one of the region's two rare finds).
+    pickup(38, 40, 'deep-salve'),
+    pickup(1, 46, 'whole-tonic', { hidden: true }),
     // Services, townsfolk and travellers (track ENTRY-terrace).
     { kind: 'npc', id: 'ice-climber', x: 25, y: 20, facing: 'left' },
     {

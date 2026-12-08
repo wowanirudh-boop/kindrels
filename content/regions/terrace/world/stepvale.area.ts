@@ -7,6 +7,7 @@
  * east road runs into Barley Terraces, the south road down the escarpment.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { TERRACE_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -105,14 +106,17 @@ const TOWN = defineArea({
     },
   ],
   objects: [
+    // Track NPC-REGION: the crest gift and a hidden find in the corner.
+    { kind: 'npc', id: 'harvest-elder', x: 30, y: 10, facing: 'down' },
+    pickup(42, 1, 'field-orb', { qty: 2, hidden: true }),
     // Townsfolk (track ENTRY-terrace). The mending house (red roof) and the store (blue roof)
     // are stamped on below (track WD-terrace, `content/_lib/services.ts`).
     { kind: 'npc', id: 'barley-farmer', x: 11, y: 11, facing: 'down' },
-    { kind: 'npc', id: 'flag-weaver', x: 17, y: 11, facing: 'down' },
-    { kind: 'npc', id: 'old-climber', x: 38, y: 10, facing: 'left' },
-    { kind: 'npc', id: 'youngster', x: 28, y: 8, facing: 'down' },
+    { kind: 'npc', id: 'flag-weaver', x: 17, y: 11, facing: 'down', wander: { radius: 2 } },
+    { kind: 'npc', id: 'old-climber', x: 38, y: 10, facing: 'left', wander: { radius: 2 } },
+    { kind: 'npc', id: 'youngster', x: 28, y: 8, facing: 'down', wander: { radius: 2 } },
     { kind: 'npc', id: 'hall-watcher', x: 24, y: 7, facing: 'up' },
-    { kind: 'npc', id: 'miller', x: 8, y: 23, facing: 'right' },
+    { kind: 'npc', id: 'miller', x: 8, y: 23, facing: 'right', wander: { radius: 2 } },
     { kind: 'npc', id: 'granny-oda', x: 37, y: 24, facing: 'left' },
     {
       kind: 'npc',

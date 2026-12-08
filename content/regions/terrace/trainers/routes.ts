@@ -27,6 +27,8 @@ interface RouteRow {
   doubles?: true;
   intro: string;
   defeat: string;
+  /** Said when talked to again after the battle (track NPC-REGION). */
+  after?: string;
 }
 
 const ROWS: readonly RouteRow[] = [
@@ -42,6 +44,7 @@ const ROWS: readonly RouteRow[] = [
     aiProfile: 'aggressor',
     intro: 'New here? Everyone new has to battle me. That is the rule. My rule.',
     defeat: 'Fine, you can stay.',
+    after: 'The rule stands. You just passed it.',
   },
   // ---- Barley Terraces -------------------------------------------------------------------------
   {
@@ -55,6 +58,7 @@ const ROWS: readonly RouteRow[] = [
     aiProfile: 'defensive',
     intro: 'Off the seedlings! Well, since you are here, a quick battle.',
     defeat: 'Mind the seedlings on your way out.',
+    after: 'The ledges only drop one way. Use the stairs to come back.',
   },
   {
     id: 'te-barley-tamo',
@@ -67,6 +71,7 @@ const ROWS: readonly RouteRow[] = [
     aiProfile: 'opportunist',
     intro: 'I pick up what others leave behind. Battles too.',
     defeat: 'Nothing left to glean.',
+    after: 'Gleaners find things in the stubble. Look at the field ends.',
   },
   {
     id: 'te-barley-ilo',
@@ -79,6 +84,7 @@ const ROWS: readonly RouteRow[] = [
     aiProfile: 'disruptor',
     intro: 'The crows fear my scarecrow. Do you?',
     defeat: 'Not even a little, I see.',
+    after: 'My Kindrel dozes in the sun. Sleep wears off, or a jolt wakes it.',
   },
   {
     id: 'te-barley-ada-bea',
@@ -92,6 +98,7 @@ const ROWS: readonly RouteRow[] = [
     doubles: true,
     intro: 'Two of us, two of them. Keep up!',
     defeat: 'We will practise our timing.',
+    after: 'Two of us, one goal. We will get it next time.',
   },
   // ---- Broken Aqueduct -------------------------------------------------------------------------
   {
@@ -105,6 +112,7 @@ const ROWS: readonly RouteRow[] = [
     aiProfile: 'defensive',
     intro: 'Three hundred steps, every day. My legs are stone, and so is my team.',
     defeat: 'Up or down, you go first.',
+    after: 'Saltstair is down at the bottom. Its hall is the last one.',
   },
   {
     id: 'te-aqueduct-liesl',
@@ -117,6 +125,7 @@ const ROWS: readonly RouteRow[] = [
     aiProfile: 'opportunist',
     intro: 'The shingle always gives something. Today it gave me you.',
     defeat: 'Back to combing.',
+    after: 'The shingle hides Metal types. Comb it slowly.',
   },
   {
     id: 'te-aqueduct-ferro',
@@ -130,6 +139,7 @@ const ROWS: readonly RouteRow[] = [
     classId: 'warden',
     intro: 'This aqueduct stood a thousand years. Let us see how you stand.',
     defeat: 'Cracked, but not broken. Like the stones.',
+    after: 'These stones are older than the monastery.',
   },
   // ---- Saltstair ----------------------------------------------------------------------------------
   {
@@ -143,6 +153,7 @@ const ROWS: readonly RouteRow[] = [
     aiProfile: 'aggressor',
     intro: 'Shore leave, and a battle. Perfect day.',
     defeat: 'Back to the ropes, then.',
+    after: 'Skiffs from the boat-hand. The lake is too wide to swim.',
   },
   {
     id: 'te-saltstair-wen',
@@ -156,6 +167,7 @@ const ROWS: readonly RouteRow[] = [
     classId: 'naturalist',
     intro: 'I study what washes in. You washed in.',
     defeat: 'Noted, filed, and beaten.',
+    after: 'I keep a record of every trainer. You are page forty.',
   },
   // ---- Prayer-flag Ridge ---------------------------------------------------------------------------
   {
@@ -169,6 +181,7 @@ const ROWS: readonly RouteRow[] = [
     aiProfile: 'adaptive',
     intro: 'Every flag carries a wish. Mine is a good battle.',
     defeat: 'Wish granted, if not the way I hoped.',
+    after: 'Tie a flag on the ridge. They say it brings fair weather.',
   },
   {
     id: 'te-ridge-oden',
@@ -181,6 +194,7 @@ const ROWS: readonly RouteRow[] = [
     aiProfile: 'attrition',
     intro: 'I walk to Mistcloister. Walk a while with me, in battle.',
     defeat: 'The road is long. Thank you for the company.',
+    after: 'Mistcloister is close now. Ring the bell when you get there.',
   },
   {
     id: 'te-ridge-kasha',
@@ -194,6 +208,7 @@ const ROWS: readonly RouteRow[] = [
     classId: 'combat-specialist',
     intro: 'The ridge in under an hour. A battle in under a minute.',
     defeat: 'Slower than I thought. Me, I mean.',
+    after: 'Dragon types ride the wind here. Hard to catch, worth it.',
   },
   // ---- Cloudwood --------------------------------------------------------------------------------------
   {
@@ -207,6 +222,7 @@ const ROWS: readonly RouteRow[] = [
     aiProfile: 'defensive',
     intro: 'Shh. The ferns are listening.',
     defeat: 'They liked you better.',
+    after: 'The ferns hide shy Kindrels. Some only come out at night.',
   },
   {
     id: 'te-cloudwood-anouk',
@@ -219,6 +235,7 @@ const ROWS: readonly RouteRow[] = [
     aiProfile: 'opportunist',
     intro: 'You scared off a very rare one. You owe me a battle.',
     defeat: 'Debt paid.',
+    after: 'The hatch here goes to the cellars. Bring a lantern.',
   },
   {
     id: 'te-cloudwood-teodor',
@@ -232,6 +249,7 @@ const ROWS: readonly RouteRow[] = [
     classId: 'naturalist',
     intro: 'Mist feeds the moss, and the moss feeds everything. A lesson, in battle form.',
     defeat: 'You were the better student.',
+    after: 'I study at the monastery. Today I learned a lot.',
   },
   {
     id: 'te-cloudwood-gert',
@@ -245,6 +263,7 @@ const ROWS: readonly RouteRow[] = [
     doubles: true,
     intro: 'My two pull the carts. Today they pull a battle.',
     defeat: 'Back to the kiln.',
+    after: 'My kiln fires the monastery bowls. Hot work.',
   },
   // ---- Mistcloister and its cellars --------------------------------------------------------------------
   {
@@ -258,6 +277,7 @@ const ROWS: readonly RouteRow[] = [
     aiProfile: 'defensive',
     intro: 'Visitors are welcome. Visitors who battle are more welcome.',
     defeat: 'The keepers would say I hurried.',
+    after: 'Talk to the keepers. They know the mountain best.',
   },
   {
     id: 'te-cellars-bel',
@@ -271,6 +291,7 @@ const ROWS: readonly RouteRow[] = [
     classId: 'artificer',
     intro: 'Quietly, please. These scrolls are older than the hall.',
     defeat: 'Not a scroll was harmed. Thank you.',
+    after: 'Some scrolls mention the lake. Old ones. Strange ones.',
   },
   // ---- Icefall Pass -----------------------------------------------------------------------------------
   {
@@ -284,6 +305,7 @@ const ROWS: readonly RouteRow[] = [
     aiProfile: 'aggressor',
     intro: 'The frozen fall is mine to climb today. Earn it.',
     defeat: 'Climb on. I will wait for the next thaw.',
+    after: 'The ice caves are west. The ice hall is east.',
   },
   {
     id: 'te-icefall-alba',
@@ -297,6 +319,7 @@ const ROWS: readonly RouteRow[] = [
     classId: 'warden',
     intro: 'No one crosses my pass without proving they can.',
     defeat: 'You can. Go safely.',
+    after: 'A burn heater warms frozen paws. Ice thaws in a few turns anyway.',
   },
   {
     id: 'te-icefall-vasil',
@@ -309,6 +332,7 @@ const ROWS: readonly RouteRow[] = [
     aiProfile: 'opportunist',
     intro: 'Tracks in the snow, and now yours.',
     defeat: 'Lost the trail. Lost the battle.',
+    after: 'I tracked warm air to the caves. Odd, is it not?',
   },
   // ---- Ropehang -----------------------------------------------------------------------------------------
   {
@@ -322,6 +346,7 @@ const ROWS: readonly RouteRow[] = [
     aiProfile: 'comboSpecialist',
     intro: 'Every rope on that bridge, I twisted. Test one.',
     defeat: 'Strong rope. Stronger you.',
+    after: 'Every rope on that bridge is checked twice. Cross easy.',
   },
   // ---- Cinder Gorge -----------------------------------------------------------------------------------
   {
@@ -335,6 +360,7 @@ const ROWS: readonly RouteRow[] = [
     aiProfile: 'attrition',
     intro: 'I came for the hot springs. I stayed for the battles.',
     defeat: 'Back into the water, I think.',
+    after: 'Water types shine here. The fire hall dreads them.',
   },
   {
     id: 'te-cinder-rhea',
@@ -347,6 +373,7 @@ const ROWS: readonly RouteRow[] = [
     aiProfile: 'disruptor',
     intro: 'Ash makes good soil. Defeat makes good trainers.',
     defeat: 'Then I am a better trainer now.',
+    after: 'Rest at Ropehang before the fire hall. It is a long way.',
   },
   {
     id: 'te-cinder-brin',
@@ -361,6 +388,7 @@ const ROWS: readonly RouteRow[] = [
     doubles: true,
     intro: 'Pressure is building. Two at once!',
     defeat: 'Valve released.',
+    after: 'Steam vents blow every few seconds. Time your steps.',
   },
   // ---- Dustwind Plateau -----------------------------------------------------------------------------
   {
@@ -374,6 +402,7 @@ const ROWS: readonly RouteRow[] = [
     aiProfile: 'aggressor',
     intro: 'Sand in your boots yet? It will be.',
     defeat: 'You skimmed right over me.',
+    after: 'Without treads you sink. The trader on the plateau has them.',
   },
   {
     id: 'te-dustwind-caspar',
@@ -387,6 +416,7 @@ const ROWS: readonly RouteRow[] = [
     classId: 'tactician',
     intro: 'Few climb up here. Fewer climb down winning.',
     defeat: 'One more who did.',
+    after: 'Caravans cross here once a month. I wait for them.',
   },
   {
     id: 'te-dustwind-leif',
@@ -400,6 +430,7 @@ const ROWS: readonly RouteRow[] = [
     classId: 'warden',
     intro: 'The caravan passes when I say it passes.',
     defeat: 'It passes.',
+    after: 'Sandstorms pass. So does losing.',
   },
   // ---- Glacier Lake -----------------------------------------------------------------------------------
   {
@@ -413,6 +444,7 @@ const ROWS: readonly RouteRow[] = [
     aiProfile: 'opportunist',
     intro: 'The ice is thin this year. Battle fast.',
     defeat: 'Fast enough. Off the ice now.',
+    after: 'The lake is warmer than it was. I do not like it.',
   },
   {
     id: 'te-glacier-haakon',
@@ -426,6 +458,7 @@ const ROWS: readonly RouteRow[] = [
     classId: 'naturalist',
     intro: 'The lake is rising. I need to know you can handle trouble.',
     defeat: 'You can. Good. We may need you.',
+    after: 'The cave stair is on the south-east shore.',
   },
   // ---- Mirrormere -----------------------------------------------------------------------------------
   {
@@ -440,6 +473,7 @@ const ROWS: readonly RouteRow[] = [
     classId: 'tactician',
     intro: 'The championship opens soon. I show the way only to those who can find it.',
     defeat: 'The venue is up the steps. Good luck in there.',
+    after: 'Rest and stock up first. The bracket is long.',
   },
 ];
 
@@ -457,6 +491,7 @@ export const TERRACE_ROUTE_TRAINERS: readonly TrainerDef[] = ROWS.map((r) => ({
   format: r.doubles ? 'doubles' : 'singles',
   intro: [r.intro],
   defeat: [r.defeat],
+  ...(r.after ? { after: [r.after] } : {}),
 }));
 
 export const TERRACE_ROUTE_PLACEMENTS: readonly TrainerPlacement[] = ROWS.map((r) => ({

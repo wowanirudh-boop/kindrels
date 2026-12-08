@@ -4,6 +4,7 @@
  * air hall stands north of the main road.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { TERRACE_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -96,14 +97,17 @@ const TOWN = defineArea({
     },
   ],
   objects: [
+    // Track NPC-REGION: a gift and a hidden find in the corner.
+    { kind: 'npc', id: 'charm-seller', x: 15, y: 16, facing: 'down' },
+    pickup(1, 24, 'deep-salve', { hidden: true }),
     // Townsfolk (track ENTRY-terrace). The mending house (red roof) and the store (blue roof)
     // are stamped on below (track WD-terrace, `content/_lib/services.ts`).
     { kind: 'npc', id: 'rope-maker', x: 5, y: 10, facing: 'down' },
-    { kind: 'npc', id: 'bridge-runner', x: 18, y: 10, facing: 'down' },
-    { kind: 'npc', id: 'goat-herder', x: 9, y: 16, facing: 'right' },
+    { kind: 'npc', id: 'bridge-runner', x: 18, y: 10, facing: 'down', wander: { radius: 2 } },
+    { kind: 'npc', id: 'goat-herder', x: 9, y: 16, facing: 'right', wander: { radius: 2 } },
     { kind: 'npc', id: 'wind-reader', x: 28, y: 9, facing: 'right' },
     { kind: 'npc', id: 'spring-keeper', x: 27, y: 10, facing: 'left' },
-    { kind: 'npc', id: 'basket-weaver', x: 28, y: 23, facing: 'left' },
+    { kind: 'npc', id: 'basket-weaver', x: 28, y: 23, facing: 'left', wander: { radius: 1 } },
     { kind: 'npc', id: 'retired-warden', x: 10, y: 23, facing: 'up' },
     {
       kind: 'sign',
