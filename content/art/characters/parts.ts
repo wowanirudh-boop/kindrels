@@ -193,22 +193,24 @@ export const OUTFITS = {
     belt: true,
   },
   // --- roles ---
+  // The healer's uniform: an ankle-length gown with a high collar, a white apron and a belt.
   'healer-gown': {
-    hem: 'knee',
+    hem: 'ankle',
     flare: 1,
     sleeves: 'long',
     legs: 'trousers',
-    collar: 'round',
+    collar: 'high',
     panel: 'apron',
-    belt: false,
+    belt: true,
   },
+  // The shopkeeper's uniform: a shirt under a striped apron with a pocket.
   'shop-apron': {
     hem: 'hip',
     flare: 0,
-    sleeves: 'long',
+    sleeves: 'short',
     legs: 'trousers',
     collar: 'v',
-    panel: 'apron',
+    panel: 'striped-apron',
     belt: false,
   },
   uniform: {

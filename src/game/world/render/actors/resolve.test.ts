@@ -93,7 +93,8 @@ describe('character looks', () => {
     expect(isPerson('venue-gate')).toBe(false);
     expect(isPerson('gate-warden')).toBe(true);
     expect(lookFor('slice-stiltmoor-healer')?.outfit).toBe('healer-gown');
-    expect(lookFor('travel-clerk')?.outfit).toBe('shop-apron');
+    expect(lookFor('travel-clerk')?.outfit).not.toBe('shop-apron');
+    expect(lookFor('ferry-clerk')?.outfit).not.toBe('shop-apron');
   });
 
   it('dress every authored trainer, with hall masters distinct', () => {
@@ -134,5 +135,40 @@ describe('character looks', () => {
       expect(propKindOf(id), id).not.toBeNull();
     }
     expect(propKindOf('gate-warden')).toBeNull();
+  });
+
+  it('give healers, shopkeepers and the professor distinct, recognisable looks', () => {
+    const margo = lookFor('campus-ashdown', { regionId: 'hub' });
+    const healers = ['slice-campus-medic', 'stiltmoor-healer', 'healer', 'oasis-healer', 'canal-healer'].map(
+      (id) => lookFor(id, { regionId: 'tidewater' }),
+    );
+    const shops = ['campus-shop-clerk', 'co-op-clerk', 'shop-clerk', 'lantern-shop-clerk'].map((id) =>
+      lookFor(id, { regionId: 'terrace' }),
+    );
+    for (const h of healers) {
+      expect(h?.outfit).toBe('healer-gown');
+      expect(h?.palette.main).toBe(healers[0]?.palette.main);
+      expect(h?.headwear).toBe('none');
+      expect(h?.outfit).not.toBe(margo?.outfit);
+      expect(h?.palette.main).not.toBe(margo?.palette.main);
+    }
+    for (const s of shops) {
+      expect(s?.outfit).toBe('shop-apron');
+      expect(s?.palette.accent).toBe(shops[0]?.palette.accent);
+    }
+    expect(lookFor('nursery-hand', { regionId: 'tidewater' })?.outfit).not.toBe('healer-gown');
+    expect(lookFor('quarry-kid', { regionId: 'iron-capital' })?.body).toBe('youth');
+    expect(lookFor('grainhold-farmer', { regionId: 'iron-capital' })?.outfit).toBe('overalls');
+  });
+
+  it('vary townsfolk of one trade in one town', () => {
+    for (const region of ['tidewater', 'fjord', 'terrace']) {
+      const sils = new Set(
+        Array.from({ length: 12 }, (_, i) => lookFor(`net-mender-${i}`, { regionId: region })).map(
+          (l) => `${l?.headwear}/${l?.accessory}/${l?.hair}`,
+        ),
+      );
+      expect(sils.size, region).toBeGreaterThanOrEqual(6);
+    }
   });
 });

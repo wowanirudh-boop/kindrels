@@ -76,7 +76,17 @@ export interface OutfitDef {
   legs: 'trousers' | 'shorts' | 'wraps' | 'boots';
   collar: 'none' | 'round' | 'v' | 'high' | 'hood' | 'cowl';
   /** A front detail in `accent` or `second`. */
-  panel: 'none' | 'apron' | 'vest' | 'stripe' | 'buttons' | 'zip' | 'cross' | 'bib' | 'hem-band';
+  panel:
+    | 'none'
+    | 'apron'
+    | 'striped-apron'
+    | 'vest'
+    | 'stripe'
+    | 'buttons'
+    | 'zip'
+    | 'cross'
+    | 'bib'
+    | 'hem-band';
   /** A belt or sash line at the waist, in `trim`. */
   belt: boolean;
   /** Shoulder pieces (uniforms), in `trim`. */
