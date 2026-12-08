@@ -1,0 +1,62 @@
+/**
+ * Save and quit, then back in (track FIX1; playtest human-1, issue 16). Leaving to the title and
+ * pressing Continue or New game must draw the world again: the world scene is stopped and
+ * started on the same scene instance, so nothing from the first run may survive into the next.
+ */
+import { expect, type Page, test } from '@playwright/test';
+import { frames } from '../helpers';
+
+const SLOW = { timeout: 30_000 };
+
+async function inWorld(page: Page): Promise<void> {
+  await page.waitForFunction(
+    () => !!window.__kindrelsPlay && window.__kindrelsWorld?.state().drawn === true,
+    null,
+    SLOW,
+  );
+  await frames(page, 10);
+}
+
+async function saveAndQuit(page: Page): Promise<void> {
+  await page.keyboard.press('KeyM');
+  await page.locator('[data-slice="save-and-quit"]').click();
+  await page.locator('[data-title="continue"]').waitFor(SLOW);
+  // The world stopped with the title: no scene but the boot card, and no game HUD left over.
+  await expect.poll(() => page.evaluate(() => window.__kindrels?.scenes())).toEqual(['boot']);
+  await expect(page.locator('[data-slice="menu"]')).toHaveCount(0);
+}
+
+/** The world is drawn and the player can walk. */
+async function walks(page: Page): Promise<void> {
+  const before = await page.evaluate(() => window.__kindrelsWorld?.state());
+  expect(before?.drawn).toBe(true);
+  for (let i = 0; i < 10; i++) {
+    await page.keyboard.down('ArrowDown');
+    await page.waitForTimeout(250);
+    await page.keyboard.up('ArrowDown');
+    const now = await page.evaluate(() => window.__kindrelsWorld?.state());
+    if (now?.y !== before?.y) return;
+  }
+  throw new Error('the player did not move');
+}
+
+test('save and quit, then Continue and New game, draw the world again', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  await page.goto('/?test=1&speed=0&seed=5&start=campus,16,16&partner=puffwick');
+  await page.locator('[data-title="new"]').click();
+  await inWorld(page);
+
+  await saveAndQuit(page);
+  await page.locator('[data-title="continue"]').click();
+  await inWorld(page);
+  await walks(page);
+
+  await saveAndQuit(page);
+  await page.locator('[data-title="new"]').click();
+  await page.getByRole('dialog').getByRole('button', { name: 'New game' }).click(); // replace the save
+  await inWorld(page);
+  await walks(page);
+  expect(errors).toEqual([]);
+});

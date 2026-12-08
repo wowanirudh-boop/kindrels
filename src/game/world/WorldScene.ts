@@ -94,6 +94,19 @@ export class WorldScene extends Phaser.Scene {
   }
 
   create(data: WorldSceneData): void {
+    // Phaser keeps the scene instance across a stop and a start (Save and quit, then Continue),
+    // and shutting down destroys every game object: start each run from fresh per-run state.
+    this.views = new Map();
+    this.warm = null;
+    this.systems = null;
+    this.lastDir = null;
+    this.stride = { dist: 0, x: 0, y: 0, movedAt: -1e9 };
+    this.camCentre = { x: 0, y: 0 };
+    this.events.once('shutdown', () => {
+      for (const v of this.views.values()) v.destroy();
+      this.views.clear();
+      this.warm = null;
+    });
     this.areas = data.cache;
     this.flagsNow = data.flags;
     this.input0 = getInput();
@@ -236,6 +249,8 @@ export class WorldScene extends Phaser.Scene {
       zoom: this.cameras.main.zoom,
       /** The player preset id the player is drawn with. */
       look: this.look.id,
+      /** The warm-up is over and the player's area has a live view (it is being drawn). */
+      drawn: this.warm === null && this.views.has(this.sim.area.meta.id),
     };
   }
 
