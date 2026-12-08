@@ -27,7 +27,36 @@ Track CLASS closes the gap between GDD §18 (v0.36, v0.38, v0.51, v0.56), §19 (
    - The Beastmaster's field perk ("training facilities give extra mastery progress"): each coach drill also adds 25% of the points between the move's new rank and the next. The bonus never reaches the next rank, so training still stops at rank 2 and only battle use goes past it. A Beastmaster secondary class gives half (12.5%). Example: a drill to rank 2 leaves 24 points instead of 20.
    - A coach visit with at least one drill writes one `trainingSession` to the ledger, with `{ drills: n }` and the active class. It is one entry per visit, not per drill, so the Beastmaster's mastery point cannot be repeated cheaply. A visit with no drill writes nothing.
 
+## v2 (integrator's list of 8 Dec)
+
+Merged into the branch: `origin/claude/gap-econ` (88fbe18f), `origin/claude/gap-combos` (DONE ec550566), `origin/claude/gap-evo` (DONE 682e099c), and gap-champ's DONE commit 177cb939. Its later "v2" head is not DONE and was not merged. Conflicts were in imports, the Call list (all eight Calls now) and the world-systems setup; both sides were kept every time.
+
+1. **`trainingSession` and the Beastmaster's training perk:** done (item 8 above).
+2. **`comboCreated` and the Combat Specialist's perk.**
+   - `comboCreated` is recorded, with the combo's tier, whenever an owned Kindrel's `combosCreated` history grows. This is the same watch as for evolutions, so the workshop needs no extra call.
+   - Perk ("the combo facility unlocks one tier earlier"): with a Combat Specialist primary, the workshop lets the player create tier-3 (conditional and reactive) combos without the unlocking talent. `ComboContext.earlyTier` is read by `comboGate` and `comboStepLock`, and the menu's shell model sets it from the class.
+   - The mastery-rank gates are not changed: a combo made with lower ranks could not be equipped, because equipping checks ranks and knows no class.
+3. **Crafting / `itemCrafted`:** the GDD does not describe crafting. "Craft" appears nowhere in it. §18 lists the Artificer's focus (equipment, capture technology, catalysts, consumables) only as a class concept. Only the content's field-perk text says "crafts catalysts and capture orbs". Not built.
+4. **`championshipPlacing`:** with gap-champ's rules (the DONE commit, and the v2 head checked too), no run ends with a top-three finish short of the title.
+   - Regional: a loss or forfeit goes back to a checkpoint, and a run ends only at the title.
+   - Global: `globalStandings` places the player first on completion.
+   - So no placing can be recorded yet. The ledger kind is ready for when a rule ends a run at second or third.
+5. **The Beastmaster's `extraTier4`:** the player designates one Kindrel (Menu → Trainer, Beastmaster only). Its tier-4 talent allowance is the default plus the class's count: 1 as primary, 1 as secondary (half of 1, rounded up). The talent screen's header, its node locks and `allocate` all read it.
+   - The designation cannot move while the designated Kindrel owns more tier-4 nodes than the default; it must respec first.
+   - Switching away from the Beastmaster leaves nodes already owned in place. A respec trims them, as before.
+6. **Field perks.**
+   - Warden (no field-hazard damage): the world has no field hazards (no hazard in `src/engine/world`, `src/game/world` or the region content; the one hit is a paint file), so there is nothing to apply.
+   - Tactician ("scouting shows bracket opponents' last-used leads"): before each bracket battle the registrar adds "Scouting: they lead with <form>." This is the lead of the opponent's built team; NPC entrants have no match history, so their lead is their last-used lead.
+   - Combat Specialist: item 2.
+   - A field perk belongs to the primary class only.
+7. **Knowledge** now uses a real seen-list: every Kindrel's lifetime record of forms met in battle (`history.formsMet`). 2 = caught before; 1 = met in battle by any owned Kindrel; 0 = new. This replaces the family stand-in. gap-evo's "seen in the wild" event has not landed on its DONE commit; when it does, it can feed the same check.
+
 ## Numbers
+
+- **v2 checks:**
+  - `npm run check` passes: 270 test files, 4192 tests. `tests/sim/slice/class.test.ts` now has 21 tests.
+  - classes, econ, championship and combos browser specs: 24 of 24 on desktop, phone portrait and phone landscape.
+  - Desktop sweep of slice, screens, story, endgame, touch and campaign: 127 passed, 31 skipped, 0 failed.
 
 - Rank thresholds are unchanged: 0/25/60/110/… A region's 6 halls and its title give 30 points, so a cleared region reaches rank 2. Underground habitats (about 2–4 per region), evolutions and upsets add a little more. Rank 3, which opens the secondary class, therefore comes during the second region, at about its second or third hall, or after the second title without those extras.
 - Tests, after merging `origin/claude/starters-core` (DONE merge d62db33f) and `origin/main`:
@@ -42,11 +71,9 @@ Track CLASS closes the gap between GDD §18 (v0.36, v0.38, v0.51, v0.56), §19 (
 ## Deferred
 
 - `comboCreated`, `itemCrafted` and `trainingSession` are never recorded: the game has no combo creation (COMBOS), crafting or training facility yet.
-- `trainingSession` is now recorded (by the coach); `comboCreated` and `itemCrafted` are still not.
+- `trainingSession` and `comboCreated` are now recorded; `itemCrafted` waits for a crafting design (v2 item 3).
 - `championshipPlacing` is never recorded: the player always goes on to the title (a bracket loss resets the bracket), so a top-three finish without the title never ends a run.
-- The Beastmaster's `extraTier4` passive acts on talents outside battle; the talent screens do not read the class yet.
-- The class field perks (Warden hazard immunity, Combat Specialist combo-facility tier, scouting) have no matching game systems yet.
-- The secondary list offers Combat Specialist · Coordinate, which has no effect until COMBOS adds Coordinate to the player's Calls.
+- Warden field-hazard immunity: there are no field hazards in the world yet.
 - NPC class use is unchanged (T10's kit tiers).
 
 ## Integrator ruling needed
@@ -56,4 +83,6 @@ Track CLASS closes the gap between GDD §18 (v0.36, v0.38, v0.51, v0.56), §19 (
 3. **New ledger kind `evolution`** (contract `ACCOMPLISHMENT_KINDS`, additive), weight 1 toward rank. GDD §19 lists "training and evolution" among the deeds.
 4. **Capture numbers.** Naturalist +15% and Artificer +10%, half for a secondary class; capability is band top plus 5 levels per rank; knowledge uses the family as a stand-in for "seen", because no seen-list exists.
 5. **Test starts and `&partner` starts skip the automatic offer** (flag `class-offer-later`; `&classOffer=1` brings it back). The menu still sets a class. Every existing browser check that starts with `&partner` or `&region` behaves as before.
+7. **Combat Specialist's perk** read as "tier-3 combos without the unlocking talent" (v2 item 2). **Beastmaster designation** is chosen in Menu → Trainer and locked while it holds extra tier-4 nodes (v2 item 5). **Field perks belong to the primary class only.**
+8. **Crafting** is not in the GDD, so the Artificer's "crafts catalysts and capture orbs" perk has no system to apply to. Owner question: should crafting be designed?
 6. **Beastmaster coach bonus:** 25% of the way to the next rank per drill (half for a secondary class), with one `trainingSession` per visit.

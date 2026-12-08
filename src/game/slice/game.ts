@@ -43,6 +43,7 @@ import type { Inventory, ItemDef } from '../../contracts/item';
 import type { Kindrel } from '../../contracts/kindrel';
 import type { SliceHandle } from '../../contracts/save';
 import type { GlobalChapter, StoryState } from '../../contracts/story';
+import { TALENT_ALLOWANCE } from '../../contracts/talent';
 import type {
   AccomplishmentKind,
   AccomplishmentLedger,
@@ -58,6 +59,7 @@ import type { WalletState } from '../../engine/economy/wallet';
 import { type CaptureKnowledge, capturedKindrel } from '../../engine/progression/capture/odds';
 import { addEp } from '../../engine/progression/ep/ep';
 import { type EvoContext, eligibleEdges } from '../../engine/progression/evolution';
+import { hasMetForm } from '../../engine/progression/history/history';
 import { captureResolver } from '../../engine/progression/items/capture';
 import { addItem, countOf, removeItem } from '../../engine/progression/items/inventory';
 import { useHealingItem } from '../../engine/progression/items/use';
@@ -83,6 +85,7 @@ import {
   type ClassSwitchMoment,
   captureCapability,
   captureClassBonus,
+  extraTier4Of,
   type SecondaryGrant,
 } from '../../engine/trainers/classes';
 import { recordAccomplishment, trainerRank } from '../../engine/trainers/ledger';
@@ -113,6 +116,7 @@ import {
   type PlayerClasses,
   secondaryGrantOf,
   switchMoment,
+  tier4Owned,
   withPrimary,
   withSecondary,
 } from '../trainer/playerClass';
@@ -1049,7 +1053,7 @@ export class SliceGame {
   /**
    * The trainer's part of the capture odds (GDD §22 v0.40): the class bonus, the capture
    * capability (the current band's top plus rank), and how well the player knows the form
-   * (2: caught it before; 1: owns its family; 0: new).
+   * (2: caught it before; 1: seen, met in battle by an owned Kindrel; 0: new).
    */
   captureTrainer(): {
     classBonus: number;
@@ -1060,32 +1064,72 @@ export class SliceGame {
     const band = this.band();
     const owned = [...this.party(), ...this.stored()];
     const forms = new Set<string>();
-    const families = new Set<string>();
     for (const k of owned)
-      for (const f of [k.capture.formId, k.formId, ...k.history.evolutions.flatMap((e) => [e.from, e.to])]) {
+      for (const f of [k.capture.formId, k.formId, ...k.history.evolutions.flatMap((e) => [e.from, e.to])])
         forms.add(f);
-        const fam = this.db.forms.get(f)?.familyId;
-        if (fam) families.add(fam);
-      }
+    // Seen: met in battle by any owned Kindrel (the lifetime record's forms-met list).
+    const seen = (formId: FormId) => {
+      const index = this.db.forms.get(formId)?.index;
+      return index !== undefined && owned.some((k) => hasMetForm(k.history, index));
+    };
     return {
       classBonus: captureClassBonus(c.primary, c.secondary),
       trainerCapability: band ? captureCapability(band.hi, this.trainerRank()) : SLICE_TRAINER_CAPABILITY,
-      knowledgeOf: (t) =>
-        forms.has(t.formId) ? 2 : families.has(this.db.forms.get(t.formId)?.familyId ?? '') ? 1 : 0,
+      knowledgeOf: (t) => (forms.has(t.formId) ? 2 : seen(t.formId) ? 1 : 0),
     };
   }
 
-  /** Records an evolution for every owned Kindrel whose evolution history grew. */
+  /**
+   * Records an evolution, and a created combo, for every owned Kindrel whose evolution or
+   * combo history grew (the evolution screen and the combo workshop write Kindrels back).
+   */
   private noteEvolutions(before: readonly Kindrel[], after: readonly Kindrel[]): void {
-    const was = new Map(before.map((k) => [k.uid, k.history.evolutions.length] as const));
+    const was = new Map(before.map((k) => [k.uid, k.history] as const));
     for (const k of after) {
-      const n = was.get(k.uid);
-      if (n === undefined) continue;
-      for (let i = n; i < k.history.evolutions.length; i++)
-        this.recordAccomplishment('evolution', {
-          ...(k.capture.regionId ? { regionId: k.capture.regionId } : {}),
-        });
+      const h = was.get(k.uid);
+      if (h === undefined) continue;
+      const at = k.capture.regionId ? { regionId: k.capture.regionId } : {};
+      for (let i = h.evolutions.length; i < k.history.evolutions.length; i++)
+        this.recordAccomplishment('evolution', at);
+      for (let i = h.combosCreated.length; i < k.history.combosCreated.length; i++) {
+        const id = k.history.combosCreated[i]?.comboId;
+        const tier = k.combos.find((c) => c.comboId === id)?.tier ?? 0;
+        this.recordAccomplishment('comboCreated', { ...at, stats: { tier } });
+      }
     }
+  }
+
+  /** The form an NPC trainer leads with (its built team's first Kindrel), or null. */
+  npcLead(id: TrainerId | string): FormId | null {
+    try {
+      return this.trainerSide(id as TrainerId).side.roster[0]?.formId ?? null;
+    } catch {
+      return null;
+    }
+  }
+
+  /** The Beastmaster's designated Kindrel (its uid), if any. */
+  designatedKindrel(): string | null {
+    return this.classes().designated ?? null;
+  }
+
+  /**
+   * Designates the Kindrel the Beastmaster's extra tier-4 talent allowance applies to. Refused
+   * without a Beastmaster class, and while the Kindrel designated now owns more tier-4 nodes
+   * than the default allowance (it must respec first).
+   */
+  setDesignated(uid: KindrelUid | string): void {
+    const c = this.classes();
+    if (extraTier4Of(this.db.classes, c.primary, c.secondary) === 0)
+      throw new PlayerClassError('Only a Beastmaster designates a Kindrel.');
+    const owned = [...this.party(), ...this.stored()];
+    if (!owned.some((k) => k.uid === uid)) throw new PlayerClassError('That Kindrel is not yours.');
+    const cur = owned.find((k) => k.uid === c.designated);
+    if (cur && cur.uid !== uid && tier4Owned(cur, this.db) > TALENT_ALLOWANCE.tier4)
+      throw new PlayerClassError(
+        `${cur.nickname ?? formName(this.db, cur.formId)} owns extra tier-4 talents; respec them first.`,
+      );
+    this.setClasses({ ...c, designated: uid });
   }
 
   // ---- Saving ------------------------------------------------------------------------------

@@ -8,7 +8,7 @@
  * championship context comes from the active region's championship, so a team locked inside an
  * endurance stage shows its locks.
  */
-import type { RegionId } from '../../contracts/ids';
+import type { KindrelUid, RegionId } from '../../contracts/ids';
 import type { EvoContext } from '../../engine/progression/evolution';
 import { championshipShellCtx } from '../campaign/championshipRun';
 import { PRESETS_MAX, PRESETS_SLICE } from '../competition/presetsSlice';
@@ -46,6 +46,13 @@ export function sliceShellModel(g: SliceGame): ShellModel {
       inventory: g.items(),
       wallet: g.wallet.get(),
       gameDay: world.gameDay,
+      // Track CLASS: the classes the talent and combo screens read.
+      profile: {
+        ...emptyState(g.db).profile,
+        primaryClass: g.classes().primary,
+        secondaryClass: g.classes().secondary,
+        designated: (g.designatedKindrel() as KindrelUid | null) ?? null,
+      },
       ...placeOf(g),
       ctx: {
         inBattle: false,

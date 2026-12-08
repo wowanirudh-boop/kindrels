@@ -127,7 +127,7 @@ export function comboStepLock(k: Kindrel, step: ComboStep, ctx: ComboContext, db
   const form = db.forms.get(k.formId);
   const has = (kind: string, minTier = 1) =>
     ctx.talents.some((t) => t.tier >= minTier && t.effects.some((e) => e.kind === kind));
-  if (step === 'reactive' && !has(COMBO_REACTIVE_TALENT_KIND))
+  if (step === 'reactive' && !ctx.earlyTier && !has(COMBO_REACTIVE_TALENT_KIND))
     return no('insufficient', 'Needs a talent that unlocks conditional and reactive combos.');
   if (step === 'signature') {
     if (!form?.final) return no('insufficient', 'Signature combos need a final form.');

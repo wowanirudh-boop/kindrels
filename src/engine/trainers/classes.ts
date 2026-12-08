@@ -154,3 +154,37 @@ export function trainingBonusShare(primary: ClassId | null, secondary: ClassId |
   if (secondary === 'beastmaster') return BEASTMASTER_TRAINING_SHARE / 2;
   return 0;
 }
+
+// ---- Field perks (track CLASS) -------------------------------------------------------------
+
+/**
+ * The Combat Specialist's field perk, "the combo facility unlocks one tier earlier": at the
+ * combo workshop, tier-3 (conditional and reactive) combos need no unlocking talent. A field
+ * perk is the primary class's only (a secondary class grants its passive and one Call).
+ */
+export function comboTierEarly(primary: ClassId | null): boolean {
+  return primary === 'combat-specialist';
+}
+
+/** The Tactician's field perk: scouting bracket opponents' leads (primary class only). */
+export function scoutsBracket(primary: ClassId | null): boolean {
+  return primary === 'tactician';
+}
+
+/** The Beastmaster's field perk applies to its tier-4 talent allowance (`extraTier4`). */
+export function extraTier4Of(
+  classes: ReadonlyMap<ClassId, { passive: readonly ClassModifier[] }>,
+  primary: ClassId | null,
+  secondary: ClassId | null,
+): number {
+  let n = 0;
+  for (const [id, half] of [
+    [primary, false],
+    [secondary, true],
+  ] as const) {
+    if (!id) continue;
+    for (const m of classes.get(id)?.passive ?? [])
+      if (m.kind === 'extraTier4') n += half ? halfAmount(m.count) : m.count;
+  }
+  return n;
+}

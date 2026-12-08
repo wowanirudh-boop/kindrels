@@ -5,7 +5,7 @@
  * its enhanced Calls. Mastery is shown per class and kept when switching.
  */
 import type { CallId, ClassId } from '../../contracts/ids';
-import { SECONDARY_CLASS_MIN_RANK } from '../../engine/trainers/classes';
+import { extraTier4Of, SECONDARY_CLASS_MIN_RANK } from '../../engine/trainers/classes';
 import {
   classMastery,
   masteryRulesOf,
@@ -113,6 +113,40 @@ export function trainerPanel(
         ),
     );
 
+  // The Beastmaster's designated Kindrel (extra tier-4 talent allowance), from the party.
+  const extra = extraTier4Of(g.db.classes, c.primary, c.secondary);
+  const designated = g.designatedKindrel();
+  const designate = extra
+    ? h(
+        'section',
+        { dataset: { slice: 'designate' } },
+        h('h3', {}, 'Designated Kindrel'),
+        h(
+          'p',
+          { class: 'kr-muted' },
+          `Beastmaster: one Kindrel may own ${extra} more tier-4 talent${extra === 1 ? '' : 's'}.`,
+        ),
+        h(
+          'ul',
+          { class: 'kr-list' },
+          ...g.party().map((k) =>
+            h(
+              'li',
+              { class: 'kr-trainer__option', dataset: { designate: k.uid } },
+              h('span', {}, k.nickname ?? g.db.forms.get(k.formId)?.name ?? k.formId),
+              designated === k.uid
+                ? h('span', { class: 'kr-trainer__badge' }, 'Designated')
+                : button({
+                    label: 'Designate',
+                    ...(lock ? { disabledReason: lock } : {}),
+                    onPress: attempt(() => g.setDesignated(k.uid)),
+                  }),
+            ),
+          ),
+        ),
+      )
+    : null;
+
   return h(
     'div',
     { class: 'kr-trainer', dataset: { slice: 'trainer-panel' } },
@@ -146,6 +180,7 @@ export function trainerPanel(
           onPress: attempt(() => g.clearSecondaryClass()),
         })
       : null,
+    designate,
   );
 }
 

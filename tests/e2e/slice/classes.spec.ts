@@ -108,6 +108,10 @@ test('Menu → Trainer: rank on the card, a class change, the secondary class at
   await expect(page.locator('[data-slice="secondary-locked"]')).toBeVisible();
   await page.locator('[data-class="tactician"] button').click();
   await expect(page.locator('[data-slice="primary"]')).toHaveText('Tactician');
+  // A Beastmaster designates a Kindrel for its extra tier-4 talent.
+  await page.locator('[data-class="beastmaster"] button').click();
+  await page.locator('[data-slice="designate"] [data-designate] button').first().click();
+  await expect(page.locator('[data-slice="designate"]')).toContainText('Designated');
   // Switching keeps going outside battle.
   await page.locator('[data-class="naturalist"] button').click();
   await expect(page.locator('[data-slice="primary"]')).toHaveText('Naturalist');

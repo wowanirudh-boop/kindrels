@@ -9,7 +9,7 @@ import type { ContentDb } from '../../../../contracts/content';
 import type { KindrelUid, TalentId } from '../../../../contracts/ids';
 import type { Kindrel } from '../../../../contracts/kindrel';
 import type { TalentNodeDef } from '../../../../contracts/talent';
-import { TALENT_ALLOWANCE } from '../../../../contracts/talent';
+import { TALENT_ALLOWANCE, type TalentAllowance } from '../../../../contracts/talent';
 import { formOf } from '../../../../engine/progression/kindrel';
 import {
   allocationProblems,
@@ -209,7 +209,11 @@ const effectText = (n: TalentNodeDef): string =>
     : st('talents.effectNone');
 
 /** The graph view of a Kindrel's offered nodes, with the engine deciding each node's state. */
-export function kindrelGraph(k: Kindrel, db: ContentDb): GraphView {
+export function kindrelGraph(
+  k: Kindrel,
+  db: ContentDb,
+  allowance: TalentAllowance = TALENT_ALLOWANCE,
+): GraphView {
   const form = formOf(db, k.formId);
   const offered = offeredNodes(db, form);
   const columns = [
@@ -222,7 +226,7 @@ export function kindrelGraph(k: Kindrel, db: ContentDb): GraphView {
     let state: NodeState = owned ? 'owned' : 'available';
     let reason: string | undefined;
     if (!owned) {
-      const problems = allocationProblems([...k.talents, id as TalentId], form, k.level, db);
+      const problems = allocationProblems([...k.talents, id as TalentId], form, k.level, db, allowance);
       if (problems.length) {
         state = 'locked';
         reason = problems.map(describeTalentProblem).join('; ');
@@ -273,7 +277,7 @@ function nodeDialog(kit: Kit, n: GraphNode, buy: (() => void) | null, why: strin
 export function talentsTab(ctx: ScreenCtx, k: Kindrel): HTMLElement {
   const { model, host, kit } = ctx;
   const db = model.db;
-  const view = kindrelGraph(k, db);
+  const view = kindrelGraph(k, db, model.talentAllowance(k));
   const form = formOf(db, k.formId);
   const budget = talentBudget(k, offeredNodes(db, form));
   const lock = model.editLock();
@@ -318,7 +322,8 @@ export function talentsTab(ctx: ScreenCtx, k: Kindrel): HTMLElement {
         caps: capOwned,
         capMax: TALENT_ALLOWANCE.capstones,
         t4: t4Owned,
-        t4Max: TALENT_ALLOWANCE.tier4,
+        // Track CLASS: the Beastmaster's designated Kindrel has a larger tier-4 allowance.
+        t4Max: model.talentAllowance(k).tier4,
       }),
     ),
     h(

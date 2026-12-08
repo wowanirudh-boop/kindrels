@@ -6,7 +6,9 @@
 import { describe, expect, test } from 'vitest';
 import type { BattleFormat, BattleKind } from '../../../src/contracts/battle';
 import type { CallId, FormId, HabitatId, ItemId, RegionId, TrainerId } from '../../../src/contracts/ids';
+import { TALENT_ALLOWANCE } from '../../../src/contracts/talent';
 import { presetIdFor } from '../../../src/engine/battle/features/presets';
+import { comboStepLock } from '../../../src/engine/progression/combos/workshop';
 import { createKindrel } from '../../../src/engine/progression/kindrel';
 import { withTrainingBonus } from '../../../src/engine/progression/library';
 import { createRng } from '../../../src/engine/rng';
@@ -16,13 +18,15 @@ import {
   CLASS_CAPTURE_BONUS,
   captureCapability,
   captureClassBonus,
+  comboTierEarly,
+  extraTier4Of,
   SECONDARY_CLASS_MIN_RANK,
   trainingBonusShare,
 } from '../../../src/engine/trainers/classes';
 import { TRAINER_RANK_THRESHOLDS, TRAINER_RANK_WEIGHTS } from '../../../src/engine/trainers/ledger';
 import { championshipFlag, trainerDefeatedFlag, tryCompleteRegion } from '../../../src/engine/world/travel';
 import { BattleDriver } from '../../../src/game/battle/driver';
-import { championshipOf, talkToRegistrar } from '../../../src/game/campaign/championshipRun';
+import { championshipOf, scoutLine, talkToRegistrar } from '../../../src/game/campaign/championshipRun';
 import { applyDeskAction, deskOptions } from '../../../src/game/campaign/desk';
 import { hallWonFlag } from '../../../src/game/campaign/halls';
 import { regionPack } from '../../../src/game/campaign/regions';
@@ -37,6 +41,7 @@ import {
   SliceGame,
   STARTER_FORMS,
 } from '../../../src/game/slice/game';
+import { sliceShellModel } from '../../../src/game/slice/shellScreens';
 import { battleFacts, PlayerClassError, switchMoment } from '../../../src/game/trainer/playerClass';
 import { createMemoryStorage } from '../../../src/platform/storage';
 import { play, simulate, throwOrb, wild, wildRequest } from './helpers';
@@ -467,5 +472,78 @@ describe('the mending house coach and classes (track CLASS, with GAP-ECON)', () 
     const g = tidewaterGame();
     await runTraining(g, coachUi([1]));
     expect(kinds(g)).not.toContain('trainingSession');
+  });
+});
+
+describe('class perks and records, v2 (track CLASS)', () => {
+  test('a created combo is recorded (the workshop writes the Kindrel back)', () => {
+    const g = tidewaterGame();
+    g.setPrimaryClass('combat-specialist');
+    const k = g.party()[0];
+    const comboId = [...g.db.combos.keys()][0];
+    if (!k || !comboId) throw new Error('no combo');
+    g.replaceKindrels([
+      {
+        ...k,
+        history: { ...k.history, combosCreated: [...k.history.combosCreated, { comboId, gameDay: 0 }] },
+      },
+    ]);
+    const e = g.ledger().entries.find((x) => x.kind === 'comboCreated');
+    expect(e?.classId).toBe('combat-specialist');
+  });
+
+  test("the Combat Specialist's workshop opens conditional and reactive combos without the talent", () => {
+    const g = tidewaterGame();
+    strengthen(g, 'tidewater' as RegionId);
+    const k0 = g.party()[0];
+    if (!k0) throw new Error('no party');
+    const k = { ...k0, library: k0.library.map((e) => ({ ...e, masteryPts: 80 })) };
+    const ctx = { inBattle: false, stageLocked: false, atFacility: true, talents: [] };
+    expect(comboStepLock(k, 'reactive', ctx, g.db)?.text).toMatch(/talent/);
+    expect(comboStepLock(k, 'reactive', { ...ctx, earlyTier: true }, g.db)?.text ?? '').not.toMatch(/talent/);
+    expect(comboTierEarly('combat-specialist' as never)).toBe(true);
+    expect(comboTierEarly('warden' as never)).toBe(false);
+    // The shell model the menu opens reads the class.
+    g.setPrimaryClass('combat-specialist');
+    expect(sliceShellModel(g).comboCtx(k, true).earlyTier).toBe(true);
+    g.setPrimaryClass('warden');
+    expect(sliceShellModel(g).comboCtx(k, true).earlyTier).toBeUndefined();
+  });
+
+  test("the Beastmaster's designated Kindrel has one more tier-4 talent", () => {
+    const g = tidewaterGame();
+    const [a] = g.party();
+    if (!a) throw new Error('no party');
+    expect(() => g.setDesignated(a.uid)).toThrow(/Beastmaster/);
+    g.setPrimaryClass('beastmaster');
+    g.setDesignated(a.uid);
+    expect(g.designatedKindrel()).toBe(a.uid);
+    const model = sliceShellModel(g);
+    expect(model.talentAllowance(a).tier4).toBe(TALENT_ALLOWANCE.tier4 + 1);
+    expect(model.talentAllowance({ uid: 'other' as never }).tier4).toBe(TALENT_ALLOWANCE.tier4);
+    expect(extraTier4Of(g.db.classes, 'warden' as never, 'beastmaster' as never)).toBe(1);
+    expect(extraTier4Of(g.db.classes, 'warden' as never, null)).toBe(0);
+    expect(() => g.setDesignated('nobody')).toThrow(/not yours/);
+  });
+
+  test("the Tactician scouts a bracket opponent's lead", () => {
+    const g = tidewaterGame();
+    const pack = regionPack('tidewater');
+    const route = (pack?.trainers ?? []).find((t) => t.role === 'route');
+    if (!route) throw new Error('no trainer');
+    expect(scoutLine(g, route.id, 'bracket')).toEqual([]);
+    g.setPrimaryClass('tactician');
+    const lead = g.npcLead(route.id);
+    expect(lead).not.toBeNull();
+    expect(scoutLine(g, route.id, 'bracket')[0]).toMatch(/^Scouting: they lead with /);
+    expect(scoutLine(g, route.id, 'council')).toEqual([]);
+  });
+
+  test('knowledge 1 once an owned Kindrel has met the form in battle', () => {
+    const g = tidewaterGame();
+    expect(g.captureTrainer().knowledgeOf({ formId: 'nutgrub' as FormId })).toBe(0);
+    const p = g.prepare(wildRequest(wild('nutgrub', 2)));
+    g.afterBattle(p, play(p));
+    expect(g.captureTrainer().knowledgeOf({ formId: 'nutgrub' as FormId })).toBe(1);
   });
 });

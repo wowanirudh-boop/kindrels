@@ -10,9 +10,12 @@
  * - The secondary class needs trainer rank `SECONDARY_CLASS_MIN_RANK`.
  */
 import type { BattleResult, SideId } from '../../contracts/battle';
+import type { ContentDb } from '../../contracts/content';
 import { type CallId, type ClassId, CONTENT_ID_PATTERN } from '../../contracts/ids';
+import type { Kindrel } from '../../contracts/kindrel';
 import type { AccomplishmentLedger, TrainerClassDef } from '../../contracts/trainer';
 import type { ChampionshipState } from '../../engine/competition/championship';
+import { offeredNodes } from '../../engine/progression/talents/rules';
 import {
   type ClassSwitchMoment,
   classSwitchAllowed,
@@ -28,6 +31,11 @@ export interface PlayerClasses {
   secondary: ClassId | null;
   /** The secondary class's one enhanced Call the player took (with the secondary). */
   secondaryCall: CallId | null;
+  /**
+   * The Kindrel the Beastmaster's extra tier-4 talent allowance applies to (GDD C25: "one
+   * designated Kindrel"); absent in saves written before it.
+   */
+  designated?: string | null;
 }
 
 export const NO_CLASSES: Readonly<PlayerClasses> = Object.freeze({
@@ -47,7 +55,8 @@ export function isPlayerClasses(x: unknown): x is PlayerClasses {
     idOrNull(c.secondary) &&
     idOrNull(c.secondaryCall) &&
     (c.secondary === null) === (c.secondaryCall === null) &&
-    (c.secondary === null || c.secondary !== c.primary)
+    (c.secondary === null || c.secondary !== c.primary) &&
+    (c.designated === undefined || c.designated === null || typeof c.designated === 'string')
   );
 }
 
@@ -159,4 +168,15 @@ export function battleFacts(result: BattleResult, side: SideId = 0): Record<stri
     combos,
     fainted,
   };
+}
+
+/** How many tier-4 talent nodes a Kindrel owns (the Beastmaster's allowance counts them). */
+export function tier4Owned(
+  k: Pick<Kindrel, 'formId' | 'talents'>,
+  db: Pick<ContentDb, 'forms' | 'archetypes'>,
+): number {
+  const form = db.forms.get(k.formId);
+  if (!form) return 0;
+  const offered = offeredNodes(db, form);
+  return k.talents.filter((id) => offered.get(id)?.node.tier === 4).length;
 }
