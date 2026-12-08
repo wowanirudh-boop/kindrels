@@ -8,6 +8,7 @@
  */
 import type { EventCmd } from '../../../src/contracts/story';
 import { FACILITIES } from '../../endgame/facilities';
+import { TOURNAMENTS } from '../../endgame/tournaments';
 import { GRANDMASTER } from '../../endgame/trials';
 import type { InteractTrigger } from './scripts';
 
@@ -58,9 +59,17 @@ const attendants = FACILITIES.map((f) => {
   return talk(`hq-${f.id}`, [say(`${f.name} attendant`, a, b), board(`facility:${f.id}`)]);
 });
 
+const stewards = TOURNAMENTS.map((t) =>
+  talk(`hq-${t.id}`, [
+    say(`${t.name} steward`, 'Sixteen trainers, one cup.', 'Lose once and you are out. Ready?'),
+    board(`tournament:${t.id}`),
+  ]),
+);
+
 /** Every Horizon Quarter trigger. */
 export const HORIZON_TRIGGERS: readonly InteractTrigger[] = [
   ...attendants,
+  ...stewards,
   talk('hq-grandmaster', [
     say(
       `${GRANDMASTER.title} ${GRANDMASTER.name}`,

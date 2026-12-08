@@ -2,7 +2,8 @@
  * The Horizon Quarter (track ENDGAME; design document §23 v0.45): the endgame hub, west of the
  * campus through the Horizon gate, which opens after the epilogue (`hub-epilogue-done`). Eight
  * venues line the plaza, two rows of four, each with its attendant at the door (the facilities
- * of content/endgame/facilities.ts); the grandmaster sets the trials at the south-east corner.
+ * of content/endgame/facilities.ts); the grandmaster sets the trials at the south-east corner, and the Crown Circuit's steward
+ * (the tournament) stands on the plaza's east side.
  * Along the south walk: the Quarter's mending house healer, a store, the Atlas board (World
  * Arena and expeditions) and the expedition guide. Exits: the Horizon gate back to the campus,
  * and the ferry to the World Arena. The people's lines are in ./horizonScripts.ts.
@@ -59,6 +60,8 @@ export const AREA = defineArea({
     { kind: 'npc', id: 'hq-rival-cassia', x: 12, y: 5, facing: 'down', wander: { radius: 2 } },
     { kind: 'npc', id: 'hq-rival-nadia', x: 19, y: 9, facing: 'up', wander: { radius: 2 } },
     { kind: 'npc', id: 'hq-ferry', x: 27, y: 3, facing: 'down' },
+    // The tournament venue's steward (track ENDGAME: §23's tournaments).
+    { kind: 'npc', id: 'hq-crown-circuit', x: 27, y: 7, facing: 'left' },
     {
       kind: 'sign',
       id: 'hq-sign',

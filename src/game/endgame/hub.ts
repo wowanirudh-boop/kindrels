@@ -16,8 +16,9 @@
  * buttons carry `data-endgame="…"` for e2e tests (the Horizon Spire keeps its `spire-*` names).
  */
 import { FACILITIES, facilityById, HORIZON_SPIRE } from '../../../content/endgame/facilities';
+import { TOURNAMENTS, tournamentById } from '../../../content/endgame/tournaments';
 import type { BattleResult } from '../../contracts/battle';
-import type { FacilityDef } from '../../contracts/endgame';
+import type { FacilityDef, TournamentDef } from '../../contracts/endgame';
 import { facilityPartner, facilityRestriction, setIndexOf } from '../../engine/endgame';
 import { getInput } from '../../platform/input';
 import { getViewport } from '../../platform/viewport';
@@ -59,6 +60,16 @@ import {
   spireOpponent,
   spireRecord,
 } from './spire';
+import {
+  enterTournament,
+  leaveTournament,
+  prepareTournamentBattle,
+  reportTournamentBattle,
+  roundName,
+  tournamentEntryIssue,
+  tournamentMatch,
+  tournamentRecord,
+} from './tournament';
 import { prepareTrialBattle, reportTrialBattle, trialBoard } from './trials';
 
 export const ENDGAME_HUB_TITLE = 'Atlas board — endgame';
@@ -90,7 +101,13 @@ export interface EndgameHub {
  * What the board shows: everything (`all`), or one section: `arena`, `expeditions`,
  * `trials`, or `facility:<id>`.
  */
-export type HubSection = 'all' | 'arena' | 'expeditions' | 'trials' | `facility:${string}`;
+export type HubSection =
+  | 'all'
+  | 'arena'
+  | 'expeditions'
+  | 'trials'
+  | `facility:${string}`
+  | `tournament:${string}`;
 
 export interface EndgameHubOptions {
   /** Where the overlay mounts; defaults to `document.body`. */
@@ -99,6 +116,13 @@ export interface EndgameHubOptions {
   kit?: Kit;
   /** The section to open (default `all`). */
   section?: HubSection;
+}
+
+/** The tournament venue a section names, or null. */
+export function sectionTournament(section: string): TournamentDef | null {
+  return section.startsWith('tournament:')
+    ? (tournamentById(section.slice('tournament:'.length)) ?? null)
+    : null;
 }
 
 /** The facility a section names, or null. */
@@ -505,6 +529,102 @@ export function mountEndgameHub(
       }),
     });
 
+  // ---- Tournaments ---------------------------------------------------------------------------
+
+  const tournament = (def: TournamentDef): HTMLElement => {
+    const rec = tournamentRecord(g, def);
+    const body: HTMLElement[] = [
+      line(def.blurb),
+      line(
+        `Cups ${rec.cups} · titles ${rec.titles}${rec.bestFinish !== null ? ` · best finish ${rec.bestFinish}` : ''}`,
+        { endgame: 'tournament-record' },
+      ),
+    ];
+    if (rec.cup) {
+      const m = tournamentMatch(g, def);
+      if (m) body.push(line(`${roundName(m.label)}: ${m.foe}`, { endgame: 'tournament-round' }));
+      const go = button({
+        label: 'Battle',
+        variant: 'primary',
+        onPress: () =>
+          void act(async () => {
+            const b = prepareTournamentBattle(g, def);
+            const r = reportTournamentBattle(g, b, await battle(b));
+            say(r.lines, r.report.finish === 1 ? 'success' : 'info');
+          }),
+      });
+      const leave = button({
+        label: 'Leave (forfeits the cup)',
+        onPress: () =>
+          void act(() => {
+            say(leaveTournament(g, def).lines);
+          }),
+      });
+      body.push(row(tag(go, 'tournament-battle'), tag(leave, 'tournament-leave')));
+      return tag(panel({ title: def.name, body }), 'tournament');
+    }
+    body.push(line(`Pick ${def.entrySize} Kindrels. They fight at level ${def.level}; no legendaries.`));
+    const party = g.party();
+    for (const u of [...picked]) if (!party.some((k) => k.uid === u)) picked.delete(u);
+    for (const k of party)
+      body.push(
+        toggle({
+          label: `${k.nickname ?? formName(g.db, k.formId)} Lv ${k.level}`,
+          value: picked.has(k.uid),
+          onChange: (v) => {
+            if (v) picked.add(k.uid);
+            else picked.delete(k.uid);
+            render();
+          },
+        }),
+      );
+    const uids = party.map((k) => k.uid as string).filter((u) => picked.has(u));
+    const enter = button({
+      label: 'Enter the cup',
+      variant: 'primary',
+      disabledReason: tournamentEntryIssue(g, uids, def),
+      onPress: () =>
+        void act(() => {
+          enterTournament(g, uids, def);
+          picked.clear();
+        }),
+    });
+    body.push(row(tag(enter, 'tournament-enter')));
+    return tag(panel({ title: def.name, body }), 'tournament');
+  };
+
+  const tournamentList = (): HTMLElement =>
+    panel({
+      title: 'Tournaments',
+      body: TOURNAMENTS.map((def) => {
+        const rec = tournamentRecord(g, def);
+        const open = tag(
+          button({
+            label: 'Open',
+            onPress: () => {
+              picked.clear();
+              view = `tournament:${def.id}`;
+              render();
+            },
+          }),
+          'tournament-open',
+        );
+        return h(
+          'div',
+          {
+            style: {
+              display: 'flex',
+              'justify-content': 'space-between',
+              gap: '8px',
+              'align-items': 'center',
+            },
+          },
+          h('span', {}, `${def.name}: titles ${rec.titles}${rec.cup ? ' · cup under way' : ''}`),
+          open,
+        );
+      }),
+    });
+
   // ---- Grandmaster trials ------------------------------------------------------------------
 
   const trials = (): HTMLElement => {
@@ -588,10 +708,16 @@ export function mountEndgameHub(
 
   function render(): void {
     const fac = sectionFacility(view);
+    const cup = sectionTournament(view);
     if (fac)
       body.replaceChildren(
         ...back(),
         section(() => facility(fac)),
+      );
+    else if (cup)
+      body.replaceChildren(
+        ...back(),
+        section(() => tournament(cup)),
       );
     else if (view === 'arena') body.replaceChildren(section(arena));
     else if (view === 'expeditions') body.replaceChildren(section(expeditions));
@@ -602,6 +728,7 @@ export function mountEndgameHub(
         section(expeditions),
         section(() => facility(HORIZON_SPIRE)),
         section(facilityList),
+        section(tournamentList),
         section(trialsSummary),
       );
   }

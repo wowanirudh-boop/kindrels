@@ -115,6 +115,32 @@ export interface FacilityDef {
   readonly blurb?: string;
 }
 
+// ---- Tournaments (§23 v0.45 "facilities and tournaments") ---------------------------------
+
+/**
+ * A bracket tournament venue (track ENDGAME): single elimination on the World Arena's bracket
+ * engine, the player against `size − 1` generated entrants, semi-final losers playing for third.
+ */
+export interface TournamentDef {
+  /** A content id, e.g. `crown-circuit`. */
+  readonly id: string;
+  readonly name: string;
+  /** Bracket size, a power of two (the player included). */
+  readonly size: number;
+  readonly format: BattleFormat;
+  /** Kindrels the player enters with, locked for the cup. */
+  readonly entrySize: number;
+  /** Everyone fights at this level (battle copies). */
+  readonly level: number;
+  /** Entrants' AI tier by round (from the first round; the last repeats). */
+  readonly aiTierByRound: readonly AiTier[];
+  /** Names the generated entrants draw from. */
+  readonly names: readonly string[];
+  /** First-time rewards by finish: granted once, the first time the player finishes this high. */
+  readonly rewards: readonly { readonly finish: number; readonly itemId: ItemId; readonly count: number }[];
+  readonly blurb: string;
+}
+
 // ---- Grandmaster tactical trials (§23 v0.45) ----------------------------------------------
 
 /** A Kindrel of a trial's set team. Without `moves` it equips the last four it knows. */
