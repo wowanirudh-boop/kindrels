@@ -17,8 +17,10 @@
  * it. The words are content (content/story/welcome.ts).
  */
 import { REGION_GUIDES, WELCOME, WELCOME_ORBS } from '../../../content/story/welcome';
-import type { AreaId, FormId, HabitatId, ItemId, RegionId } from '../../contracts/ids';
+import type { AreaId, FormId, HabitatId, ItemId, RegionId, TypeId } from '../../contracts/ids';
 import type { Climate, WildEncounter } from '../../contracts/world';
+import { effectiveness } from '../../engine/battle/types';
+import { learnsetUpTo } from '../../engine/progression/kindrel/create';
 import { hallDef } from '../campaign/halls';
 import { regionPack, regionStarters } from '../campaign/regions';
 import type { WorldUi } from '../world/systems/ui';
@@ -69,18 +71,53 @@ export function welcomePending(g: SliceGame, r: RegionId | string | undefined, a
   return regionPack(r)?.def.hubArea === areaId || g.party().length === 0;
 }
 
+/** The best multiplier of `attacker`'s damaging moves (learned by `level`) against `types`. */
+function bestHit(db: SliceGame['db'], attacker: FormId, level: number, types: readonly TypeId[]): number {
+  const form = db.forms.get(attacker);
+  if (!form) return 0;
+  let best = 0;
+  for (const id of learnsetUpTo(form, level)) {
+    const m = db.moves.get(id);
+    if (m && m.category !== 'status' && m.power > 0)
+      best = Math.max(best, effectiveness(db.typeChart, m.type, types));
+  }
+  return best;
+}
+
 /**
- * The practice encounter: a local wild Kindrel (the most common slot of the region's first
- * habitat that holds a catalog form and needs no special time or weather), else a fallback.
+ * True when every starter on offer can hurt `formId` at 1× or better, and `formId` hits none of
+ * them at 2× or more: a practice any pick can win (a Grass starter met a Grass practice Kindrel
+ * it could barely scratch, and lost).
+ */
+export function fairPractice(
+  g: Pick<SliceGame, 'db'>,
+  formId: FormId,
+  starters: readonly FormId[],
+  level: number,
+): boolean {
+  const f = g.db.forms.get(formId);
+  if (!f) return false;
+  return starters.every((s) => {
+    const sf = g.db.forms.get(s);
+    if (!sf) return false;
+    return bestHit(g.db, s, level, f.types) >= 1 && bestHit(g.db, formId, PRACTICE_LEVEL, sf.types) < 2;
+  });
+}
+
+/**
+ * The practice encounter: a local wild Kindrel (the most common stage-1 slot of the region's
+ * habitats, in order, that needs no special time or weather and that every starter on offer can
+ * beat: `fairPractice`), else a fair fallback, else the first local candidate.
  */
 export function practiceEncounter(
   g: Pick<SliceGame, 'db'>,
   r: RegionId,
   areaId: string,
 ): WildEncounter | null {
-  const pack = regionPack(r);
-  let pick: { formId: FormId; habitatId: HabitatId; climate: Climate } | null = null;
-  for (const h of pack?.habitats ?? []) {
+  const offer = regionStarters(r);
+  const fair = (id: FormId) => fairPractice(g, id, offer.choices, offer.level);
+  const candidates: { formId: FormId; habitatId: HabitatId; climate: Climate }[] = [];
+  for (const h of regionPack(r)?.habitats ?? []) {
     const slots = h.slots
       .filter((s) => !s.periods?.length && !s.weather?.length && s.rarity === 'common')
       .filter((s) => {
@@ -88,17 +125,19 @@ export function practiceEncounter(
         return f && !f.legendary && f.stage === 1;
       })
       .sort((a, b) => b.weight - a.weight);
-    const s = slots[0];
-    if (s) {
-      pick = { formId: s.formId, habitatId: h.id, climate: h.climate };
-      break;
-    }
+    for (const s of slots) candidates.push({ formId: s.formId, habitatId: h.id, climate: h.climate });
   }
-  if (!pick) {
-    const formId = PRACTICE_FALLBACK_FORMS.find((f) => g.db.forms.has(f));
-    if (!formId) return null;
-    pick = { formId, habitatId: `${r}-practice` as HabitatId, climate: 'plains' };
-  }
+  const fallback = PRACTICE_FALLBACK_FORMS.filter((f) => g.db.forms.has(f)).map((formId) => ({
+    formId,
+    habitatId: `${r}-practice` as HabitatId,
+    climate: 'plains' as Climate,
+  }));
+  const pick =
+    candidates.find((c) => fair(c.formId)) ??
+    fallback.find((c) => fair(c.formId)) ??
+    candidates[0] ??
+    fallback[0];
+  if (!pick) return null;
   return {
     formId: pick.formId,
     level: PRACTICE_LEVEL,

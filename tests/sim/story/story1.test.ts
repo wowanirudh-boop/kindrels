@@ -22,11 +22,16 @@ import { STORY_COUNT_VAR, sayBoxes } from '../../../src/engine/story';
 import { startExpedition } from '../../../src/engine/world/travel/regions';
 import { initialWorldState } from '../../../src/engine/world/travel/worldState';
 import { DESK_ONE_WAY_LINES, deskOptions, regionsSuiting } from '../../../src/game/campaign/desk';
-import { regionPack } from '../../../src/game/campaign/regions';
+import { regionPack, regionStarters } from '../../../src/game/campaign/regions';
 import { runShop, shopLines } from '../../../src/game/campaign/shop';
 import { createSliceSaveSystem, SliceGame, STARTER_FLAG, STARTER_FORMS } from '../../../src/game/slice/game';
 import { registerSliceStory, sliceStoryTriggers } from '../../../src/game/slice/story';
-import { PRACTICE_LEVEL, practiceEncounter, welcomePending } from '../../../src/game/slice/welcome';
+import {
+  fairPractice,
+  PRACTICE_LEVEL,
+  practiceEncounter,
+  welcomePending,
+} from '../../../src/game/slice/welcome';
 import { currentGoal, type GoalData, type GoalState, pointer } from '../../../src/game/story/goal';
 import { regionStoryTriggers } from '../../../src/game/story/triggers';
 import { createMemoryStorage } from '../../../src/platform/storage';
@@ -248,6 +253,11 @@ describe('the practice catch', () => {
       expect(enc?.level).toBeLessThan(5);
       expect(enc?.regionId).toBe(r);
       expect(g.db.forms.has(enc?.formId as FormId), `${r}: ${enc?.formId}`).toBe(true);
+      // Every starter on offer can win it: it hurts the Kindrel at 1× or more, and is not hit at 2×.
+      const offer = regionStarters(r);
+      expect(fairPractice(g, enc?.formId as FormId, offer.choices, offer.level), `${r}: ${enc?.formId}`).toBe(
+        true,
+      );
     }
   });
 

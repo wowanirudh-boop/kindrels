@@ -6,6 +6,7 @@
  * - Esc leaves the shop.
  */
 import { expect, type Page, test } from '@playwright/test';
+import { toRegionStarterCards } from '../helpers';
 
 const SLOW = { timeout: 30_000 };
 
@@ -20,14 +21,14 @@ async function title(page: Page, query: string): Promise<string[]> {
   return errors;
 }
 
-/** New game, then Enter through chapter 0's lines until the starter cards show. */
+/**
+ * New game, then chapter 0 and the walk into Cradlewater until the region's welcome shows its
+ * starter cards (owner direction v0.63: no partner on campus).
+ */
 async function toStarterCards(page: Page): Promise<void> {
   await page.locator('[data-title="new"]').click();
   await page.waitForFunction(() => !!window.__kindrelsWorld?.state().areaId, null, SLOW);
-  for (let i = 0; i < 400 && !(await page.locator('.kr-textbox--cards').count()); i++) {
-    if (await page.locator('.kr-textbox').count()) await page.keyboard.press('Enter');
-    else await page.waitForTimeout(50);
-  }
+  await toRegionStarterCards(page);
   await expect(page.locator('.kr-textbox--cards .kr-textbox__choices .kr-btn')).toHaveCount(3);
 }
 
@@ -44,7 +45,7 @@ test('Enter on the title starts a new game with no click first', async ({ page }
 test('the starter cards: Right moves to the next card and Enter picks it', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'a keyboard check');
   test.setTimeout(90_000);
-  const errors = await title(page, '&look=0&start=campus,12,16');
+  const errors = await title(page, '&look=0&start=campus,33,11&book=1');
   await toStarterCards(page);
   const cards = page.locator('.kr-textbox__choices .kr-btn');
   await page.keyboard.press('ArrowRight');
@@ -57,7 +58,7 @@ test('the starter cards: Right moves to the next card and Enter picks it', async
 test('the starter cards: no text overflows its card on a phone in portrait', async ({ page }, info) => {
   test.skip(info.project.name !== 'phone-portrait', 'the narrow layout');
   test.setTimeout(90_000);
-  const errors = await title(page, '&look=0&start=campus,12,16');
+  const errors = await title(page, '&look=0&start=campus,33,11&book=1');
   await toStarterCards(page);
   const overflow = await page.evaluate(() => {
     const out: string[] = [];

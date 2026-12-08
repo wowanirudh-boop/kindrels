@@ -67,7 +67,8 @@ export interface PlayOptions {
 /** What the browser checks read (`?test=1` builds only). */
 export interface PlayTestApi {
   state(): {
-    party: { formId: string; level: number; hp: number; maxHp: number }[];
+    /** `region`: where each was caught (GDD §3; a regional starter counts as caught there). */
+    party: { formId: string; level: number; hp: number; maxHp: number; region: string }[];
     stored: number;
     items: Record<string, number>;
     marks: number;
@@ -215,6 +216,9 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       endChoices: 'continue',
     });
     let result: BattleResult;
+    // A region's practice catch (./welcome) shows a tip; losing it is no whiteout: the guide
+    // rests the partner and offers another try where the player stands.
+    const practice = battleTip !== null;
     const tip = battleTip ? showBattleTip(battleTip) : null;
     try {
       result = (await view.run()).result;
@@ -230,7 +234,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     last = after;
     battles++;
     const ui = uiRef;
-    if (after.end === 'lost') {
+    if (after.end === 'lost' && !practice) {
       // The whiteout (track FIX1): the script that started the battle finishes first, so a
       // trainer's own line plays beside the trainer; then one box says what the loss cost, and
       // the player wakes at the healer. Nothing moves in between (`waking`).
@@ -411,6 +415,8 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         },
         offer: (forms) => {
           offered = forms ?? [];
+          // The controls panel would cover the cards.
+          if (forms) hud?.guide.hideHints();
         },
         areaName: (id) => cache.get(id as AreaId)?.meta.name,
         here: () => here.areaId,
@@ -494,7 +500,13 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
   if (__TEST_HOOKS__ && typeof window !== 'undefined')
     window.__kindrelsPlay = {
       state: () => ({
-        party: g.party().map((k) => ({ formId: k.formId, level: k.level, hp: k.hp, maxHp: g.maxHp(k) })),
+        party: g.party().map((k) => ({
+          formId: k.formId,
+          level: k.level,
+          hp: k.hp,
+          maxHp: g.maxHp(k),
+          region: k.capture.regionId,
+        })),
         stored: g.stored().length,
         items: { ...g.items() } as Record<string, number>,
         marks: g.marks(),

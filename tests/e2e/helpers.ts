@@ -60,3 +60,52 @@ export async function talkUntil(
   }
   throw new Error('the dialogue did not end');
 }
+
+/**
+ * The new opening (owner direction v0.63; track STARTERS-CORE): from a new game started beside
+ * the Tidewater gate (`&start=campus,33,11&book=1`), Enter through chapter 0 (no Kindrel on
+ * campus), walk east into Cradlewater and Enter through the region intro until the regional
+ * welcome shows its three starter cards. Pauses on the cards, as a player would, so a Confirm
+ * guard armed by the last Enter has run out.
+ */
+export async function toRegionStarterCards(page: Page): Promise<void> {
+  const st = () =>
+    page.evaluate(() => ({
+      areaId: window.__kindrelsWorld?.state().areaId,
+      moving: window.__kindrelsWorld?.state().moving,
+      box: document.querySelector('.kr-textbox') !== null,
+      cards: document.querySelectorAll('.kr-textbox--cards .kr-textbox__choices .kr-btn').length,
+      busy: window.__kindrelsPlay?.state().busy ?? false,
+      chapter0Done: window.__kindrelsPlay?.state().chapter0Done ?? false,
+      party: window.__kindrelsPlay?.state().party.length ?? 0,
+    }));
+  // Chapter 0 plays to its end with an empty party.
+  await talkUntil(page, async () => (await st()).chapter0Done);
+  if ((await st()).party !== 0) throw new Error('the campus gave a Kindrel');
+  for (let i = 0; i < 600; i++) {
+    const s = await st();
+    if (s.cards === 3) break;
+    if (s.box) await page.keyboard.press('Enter');
+    else if (s.areaId === 'campus' && !s.busy) {
+      await page.keyboard.down('ArrowRight');
+      await page.waitForTimeout(250);
+      await page.keyboard.up('ArrowRight');
+    } else await page.waitForTimeout(80);
+  }
+  if ((await st()).cards !== 3) throw new Error('no starter cards in Cradlewater');
+  await page.waitForTimeout(1200);
+}
+
+/**
+ * Picks card `index` on the regional welcome's starter cards and confirms it; returns the
+ * card's label (the Kindrel's name first).
+ */
+export async function pickRegionStarter(page: Page, index: number): Promise<string> {
+  const card = page.locator('.kr-textbox--cards .kr-textbox__choices .kr-btn').nth(index);
+  const label = (await card.locator('.kr-btn__label').textContent()) ?? '';
+  await card.click();
+  const yes = page.locator('.kr-textbox__choices button', { hasText: /^Yes, / });
+  await yes.waitFor({ timeout: 30_000 });
+  await yes.click();
+  return label;
+}

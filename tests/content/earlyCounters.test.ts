@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { REGION_IDS } from '../../src/contracts/ids';
-import { STARTER_FORMS } from '../../src/game/slice/game';
+import { regionStarters } from '../../src/game/campaign/regions';
 import { earlyCounterReports, MAX_WALL_TOTAL, MIN_SHARE } from './earlyCounters';
 
 const reports = earlyCounterReports();
@@ -34,7 +34,8 @@ describe('early counters', () => {
       }
     });
 
-  it('checks all three starters', () => {
-    for (const r of reports) expect(r.starters.map((s) => s.starter)).toEqual([...STARTER_FORMS]);
+  it('checks each region’s own three starters', () => {
+    for (const r of reports)
+      expect(r.starters.map((s) => s.starter)).toEqual([...regionStarters(r.regionId).choices]);
   });
 });

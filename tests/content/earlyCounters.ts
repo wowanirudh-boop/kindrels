@@ -1,7 +1,7 @@
 /**
  * Early counters (track WD-COUNTERS; owner direction 2026-12-08): every region can be the
  * first one played, so each region's first leg is a starting area. For each of the three
- * starters, some wild species catchable before the region's first hall must hit that hall's
+ * starters (each region's own three, owner direction v0.63), some wild species catchable before the region's first hall must hit that hall's
  * main type at least neutrally with a same-type damaging move it can use, and the first leg
  * must hold no species that walls a starter.
  *
@@ -33,8 +33,8 @@ import { effectiveness } from '../../src/engine/battle/types/effectiveness';
 import { canUseMove } from '../../src/engine/progression/kindrel/create';
 import { slotOdds, stepRolls } from '../../src/engine/world/encounters/encounter';
 import { floodFill } from '../../src/engine/world/validate/reach';
-import { regionPacks } from '../../src/game/campaign/regions';
-import { STARTER_FORMS, STARTER_LEVEL } from '../../src/game/slice/game';
+import { regionPacks, regionStarters } from '../../src/game/campaign/regions';
+import { STARTER_LEVEL } from '../../src/game/slice/game';
 import { allAreas } from '../sim/world/allAreas';
 
 /** The least share of encounters an answer must have in its habitat (daytime, clear weather). */
@@ -195,7 +195,8 @@ export function earlyCounterReports(): RegionReport[] {
         }
       }
     }
-    const starters: StarterReport[] = STARTER_FORMS.map((starter) => {
+    // Each region's own three first partners (owner direction v0.63).
+    const starters: StarterReport[] = regionStarters(pack.id).choices.map((starter) => {
       const answers: Answer[] = [];
       const walls: EarlySlot[] = [];
       const badWalls: StarterReport['badWalls'] = [];

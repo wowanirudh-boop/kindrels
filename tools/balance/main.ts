@@ -16,7 +16,7 @@ import {
   stageSummaries,
   withinTries,
 } from './difficulty';
-import { type EarlyRow, earlyRouteCheck, STARTERS } from './early';
+import { type EarlyRow, earlyRouteCheck, starterTrio } from './early';
 import { economyCurve } from './economy';
 import { FIRST_REGIONS, type LegRun, naiveLeg } from './naive';
 import {
@@ -178,7 +178,7 @@ export function runBalance(scale: Scale, seed = SEED, log: (s: string) => void =
   if (scale.naive > 0) log('naive first legs');
   const naive: LegRun[] = [];
   for (const regionId of FIRST_REGIONS)
-    for (const starter of STARTERS)
+    for (const starter of starterTrio(regionId))
       for (let r = 0; r < scale.naive; r++)
         naive.push(
           naiveLeg(regionId, starter, 'leg', deriveSeed(seed, fnv1a32(`naive:${regionId}:${starter}`) + r)),
