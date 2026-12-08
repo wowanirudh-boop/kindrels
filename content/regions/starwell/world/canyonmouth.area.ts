@@ -2,10 +2,10 @@
  * Canyonmouth (track R3): the town where the dunes end and the slot canyon begins. The guide's
  * counter hands over the Grapple Line. Canyonmouth Hall (rock and terra) stands on the north side.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { STARWELL_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'canyonmouth',
   regionId: 'starwell',
   kind: 'town',
@@ -31,10 +31,10 @@ export const AREA = defineArea({
     '........................................',
     '........................................',
     '#..HHHHHH.kkkkkk.......................#',
-    '#..HHHHHH.........HHHHHH......HHHHHH...#',
-    '#..HHHHHH.........HHHHHH......HHHHHH...#',
-    '#..HHHHHH.........HHHHHH......HHHHHH...#',
-    '#.................kk.kkk......HHHHHH...#',
+    '#..HHHHHH.........HHHHH.......HHHHH....#',
+    '#..HHHHHH.........HHHHH.......HHHHH....#',
+    '#..HHHHHH.........HHHHH.......HHHHH....#',
+    '#.................kk.kk.......HHHHH....#',
     '#..##..................................#',
     '#..#..__________.......................#',
     '#....._.....##.........................#',
@@ -61,10 +61,10 @@ export const AREA = defineArea({
     '                                        ',
     '                                        ',
     '   RRRRRR                               ',
-    '   RRRRRR         RRRRRR      RRRRRR    ',
-    '   RRRRRR         RRRRRR      RRRRRR    ',
-    '   RRRRRR                     RRRRRR    ',
-    '                              RRRRRR    ',
+    '   RRRRRR                               ',
+    '   RRRRRR                               ',
+    '   RRRRRR                               ',
+    '                                        ',
     '                                        ',
     '                                        ',
     '                                        ',
@@ -85,11 +85,7 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'town-sign', x: 3, y: 11, text: 'Canyonmouth.' },
     { kind: 'sign', id: 'guide-sign', x: 11, y: 16, text: 'Guide: grapple lines for the slot canyon.' },
     { kind: 'sign', id: 'hall-sign', x: 21, y: 7, text: 'Canyonmouth Hall: rock and terra.' },
-    // Town services and townsfolk (track TOWNS).
-    { kind: 'npc', id: 'canyon-healer', x: 32, y: 22, facing: 'down' },
-    { kind: 'sign', id: 'healer-sign', x: 29, y: 22, text: 'Healer: climbers patched, Kindrels rested.' },
-    { kind: 'npc', id: 'canyon-shop-clerk', x: 20, y: 21, facing: 'down' },
-    { kind: 'sign', id: 'shop-sign', x: 24, y: 21, text: 'Canyon store: orbs, salves and charms.' },
+    // Townsfolk (track TOWNS). The healer and clerk work indoors (see `withServices` below).
     {
       kind: 'sign',
       id: 'yard-sign',
@@ -107,3 +103,6 @@ export const AREA = defineArea({
   ],
   spawn: { x: 2, y: 13, facing: 'right' },
 });
+
+/** The mending house and the store (track WD-starwell, owner direction v0.62). */
+export const AREA = withServices(TOWN, { care: { x: 30, y: 18 }, store: { x: 18, y: 18 } });

@@ -2,10 +2,10 @@
  * Fogwharf (track R3; world-regions draft §9): the fog harbour at the end of the coast road.
  * Fogwharf Hall (coastal water) stands on the north quay.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { STARWELL_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'fogwharf',
   regionId: 'starwell',
   kind: 'town',
@@ -18,10 +18,10 @@ export const AREA = defineArea({
     '#bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb#',
     '#bbbbbbbbbbbbbbbbbbbbbWWWWWWWWbbHHHHHHb#',
     '#bbbbbbbbbbbbbbbbbbbbbWWWWWWWWbbHHHHHHb#',
-    '#bbbHHHHHHbHHHHHHbbbbbWWWWWWWWbbHHHHHHb#',
-    '#bbbHHHHHHbHHHHHHbbbbbWWWWWWWWbbbbbbbbb#',
-    '#bbbHHHHHHbHHHHHHbbbbbWWWDWWWWbbbbbbbbb#',
-    '#bbbHHHHHHbbbbbbbbbbbbbbbbbbbbbbbbbbbbb#',
+    '#bbbHHHHHbbHHHHHHbbbbbWWWWWWWWbbHHHHHHb#',
+    '#bbbHHHHHbbHHHHHHbbbbbWWWWWWWWbbbbbbbbb#',
+    '#bbbHHHHHbbHHHHHHbbbbbWWWDWWWWbbbbbbbbb#',
+    '#bbbHHHHHbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb#',
     '#bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb#',
     '#bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb#',
     '#bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb#',
@@ -30,7 +30,7 @@ export const AREA = defineArea({
     'b======================================#',
     'b======================================#',
     'b======================================#',
-    'bbbbbbbbbbbkkbkkkb====bbbbbbbbbbbbbbbbb#',
+    'bbbbbbbbbbbbkbkkkb====bbbbbbbbbbbbbbbbb#',
     '#bbbbbbbbbbbHHHHHb====bbbbbbbbHHHHHHbbb#',
     '#bbbbbbbbbbbHHHHHb====bbbbbbbbHHHHHHbbb#',
     '#bbbbbbbbbbbHHHHHb====bbbbbbbbHHHHHHbbb#',
@@ -48,10 +48,8 @@ export const AREA = defineArea({
     '                                        ',
     '                      RRRRRRRR  RRRRRR  ',
     '                      RRRRRRRR  RRRRRR  ',
-    '    RRRRRR RRRRRR     RRRRRRRR          ',
-    '    RRRRRR RRRRRR     RRRRRRRR          ',
-    '    RRRRRR                              ',
-    '    RRRRRR                              ',
+    '           RRRRRR     RRRRRRRR          ',
+    '           RRRRRR     RRRRRRRR          ',
     '                                        ',
     '                                        ',
     '                                        ',
@@ -61,9 +59,11 @@ export const AREA = defineArea({
     '                                        ',
     '                                        ',
     '                                        ',
-    '            RRRRR             RRRRRR    ',
-    '            RRRRR             RRRRRR    ',
-    '            RRRRR             RRRRRR    ',
+    '                                        ',
+    '                                        ',
+    '                              RRRRRR    ',
+    '                              RRRRRR    ',
+    '                              RRRRRR    ',
     '                                        ',
     '                                        ',
     '                                        ',
@@ -80,17 +80,7 @@ export const AREA = defineArea({
     { kind: 'npc', id: 'harbourmaster', x: 20, y: 18, facing: 'down' },
     { kind: 'sign', id: 'town-sign', x: 3, y: 12, text: 'Fogwharf.' },
     { kind: 'sign', id: 'hall-sign', x: 23, y: 8, text: 'Fogwharf Hall: coastal water.' },
-    // Town services and townsfolk (track TOWNS).
-    { kind: 'npc', id: 'fogwharf-healer', x: 5, y: 9, facing: 'down' },
-    {
-      kind: 'sign',
-      id: 'healer-sign',
-      x: 8,
-      y: 9,
-      text: 'Healer: dry blankets, warm broth, rested Kindrels.',
-    },
-    { kind: 'npc', id: 'fogwharf-shop-clerk', x: 13, y: 17, facing: 'up' },
-    { kind: 'sign', id: 'shop-sign', x: 10, y: 17, text: 'Wharf store: orbs, salves and charms.' },
+    // Townsfolk (track TOWNS). The healer and clerk work indoors (see `withServices` below).
     {
       kind: 'sign',
       id: 'harbour-sign',
@@ -114,3 +104,6 @@ export const AREA = defineArea({
   ],
   spawn: { x: 2, y: 14, facing: 'right' },
 });
+
+/** The mending house and the store (track WD-starwell, owner direction v0.62). */
+export const AREA = withServices(TOWN, { care: { x: 4, y: 5 }, store: { x: 12, y: 17 } });

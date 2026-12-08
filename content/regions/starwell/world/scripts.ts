@@ -9,8 +9,10 @@
  * (`interact` and `enterArea` triggers); the game passes them to the engine as they are.
  */
 import type { EventCmd } from '../../../../src/contracts/story';
+import { storeId } from '../../../_lib/services';
 import { type TownTrigger, townsfolkFor } from '../../../_lib/townsfolk';
 import type { InteractTrigger } from '../../../hub/world/scripts';
+import { STORE_REGULAR } from './store-regular';
 
 export const STARWELL_TRIGGERS: readonly InteractTrigger[] = [
   {
@@ -201,7 +203,10 @@ export const STARWELL_INTRO: readonly EnterAreaTrigger[] = [
         'There is trouble, though. The wells are drying up.',
         'Folk blame the blasting at the crater mine.',
       ),
-      warden('Tired Kindrels? The rest house is right here,', 'north of the road. Every town has one.'),
+      warden(
+        'Tired Kindrels? The mending house is the red roof,',
+        'right here, north of the road. Every town has one.',
+      ),
       warden(
         'The first hall is in Canyonmouth, east past the Glass Dunes.',
         'It trains Rock types. Grass and Water moves hit them hard.',
@@ -217,28 +222,47 @@ export const STARWELL_INTRO: readonly EnterAreaTrigger[] = [
 ];
 
 /**
- * Town services and townsfolk (tracks TOWNS and ENTRY-starwell): a healer and a shop in every
- * town, at least six people in each, and a traveller or two on every route. Lines are short and
+ * Town services and townsfolk (tracks TOWNS, ENTRY-starwell and WD-starwell): in every town a
+ * mending house (red roof: the healer at a counter, the respawn point) and a store (blue roof:
+ * the clerk at a counter), each with two folk inside who give tips; at least six people in each town, and a traveller or two on every route. Lines are short and
  * useful (where to rest, where to catch, where the halls are) and follow "Stone Rush" (bible
  * §4.4). Lines that change switch on the region's own flags.
  */
 export const STARWELL_TOWNSFOLK: readonly TownTrigger[] = [
   // Wayspring, the gate village.
-  T.healer(
-    'wayspring',
-    'wayspring-healer',
-    'Healer',
-    ['Come in out of the sun. Let me see your Kindrels.'],
-    ['All rested. Come back any time. It costs nothing.'],
-  ),
-  T.shop('wayspring', 'wayspring-shop-clerk', 'Shopkeeper', [
-    ['Orbs to catch with, salves for the road.', 'Buy a few orbs before the dunes.'],
+  ...T.mendingHouse('wayspring', {
+    greeting: ['Come in out of the sun. Let me see your Kindrels.'],
+    farewell: ['All rested. Come back any time. It costs nothing.'],
+    folk: [
+      {
+        speaker: 'Caravan driver',
+        lines: [
+          ['Every town out here has a red roof like this one.', 'Rest is free. Rest before every hall.'],
+        ],
+      },
+      {
+        speaker: 'Resident',
+        lines: [
+          ['The dunes past Oasis Rest drain a team fast.', 'Turn back to rest before your Kindrels tire.'],
+        ],
+      },
+    ],
+  }),
+  ...T.store('wayspring', {
+    lines: [['Orbs to catch with, salves for the road.', 'Buy a few orbs before the dunes.']],
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [['Five orbs and two salves will see you to Canyonmouth.', 'Catch a Grass type on the way.']],
+      },
+    ],
+  }),
+  T.folk(storeId('wayspring'), STORE_REGULAR, 'Regular', [
+    ['Wear a wild Kindrel down before you throw an orb.', 'Full-strength ones break free.'],
   ]),
   T.folk('wayspring', GATE_WARDEN, 'Gate warden', [
-    [
-      'Rest house: north of the road. First hall: Canyonmouth, east.',
-      'It trains Rock types. Bring Grass or Water.',
-    ],
+    ['Mending house: the red roof, just north of the road.', 'Rest there free, as often as you like.'],
+    ['First hall: Canyonmouth, east. It trains Rock types.', 'Bring Grass or Water.'],
     ['Oasis Rest is just east. The oasis keeper is waiting.'],
   ]),
   T.folk('wayspring', 'spring-tender', 'Spring tender', {
@@ -277,18 +301,43 @@ export const STARWELL_TOWNSFOLK: readonly TownTrigger[] = [
     ['The gate warden knows everyone who comes through.', 'She said you’re the first today!'],
   ]),
   // Oasis Rest.
-  T.healer(
-    'oasis-rest',
-    'oasis-healer',
-    'Healer',
-    ['Sit in the shade a moment. Water for you, rest for them.'],
-    ['Rested and ready. The dunes are east.'],
-  ),
-  T.shop('oasis-rest', 'oasis-shop-clerk', 'Shopkeeper', {
-    flag: STORY_DONE,
-    before: [['Orbs, salves and charms.', 'Prices are up: the diggers buy everything twice.']],
-    after: [['Orbs, salves and charms.', 'Prices are down again, now the charter is signed.']],
+  ...T.mendingHouse('oasis-rest', {
+    greeting: ['Sit in the shade a moment. Water for you, rest for them.'],
+    farewell: ['Rested and ready. The dunes are east.'],
+    folk: [
+      {
+        speaker: 'Visitor',
+        lines: [
+          [
+            'Nightwatch Hall is next door, and it battles in the dark.',
+            'Most trainers beat Canyonmouth first.',
+          ],
+        ],
+      },
+      {
+        speaker: 'Resident',
+        lines: [
+          ['Take treads from the trader’s crate before the dunes.', 'Deep sand is slow going without them.'],
+        ],
+      },
+    ],
   }),
+  ...T.store('oasis-rest', {
+    lines: {
+      flag: STORY_DONE,
+      before: [['Orbs, salves and charms.', 'Prices are up: the diggers buy everything twice.']],
+      after: [['Orbs, salves and charms.', 'Prices are down again, now the charter is signed.']],
+    },
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [['The Glass Dunes are long. Carry salves', 'so you can heal between battles.']],
+      },
+    ],
+  }),
+  T.folk(storeId('oasis-rest'), STORE_REGULAR, 'Regular', [
+    ['North of here, the Steppe Road has Fighting types.', 'They hit Rock hard. Good for Canyonmouth.'],
+  ]),
   T.folk('oasis-rest', 'oasis-keeper', 'Oasis keeper', {
     flag: STORY_DONE,
     before: [
@@ -330,15 +379,34 @@ export const STARWELL_TOWNSFOLK: readonly TownTrigger[] = [
     ['Canyonmouth and its hall are past the dunes.'],
   ]),
   // Canyonmouth.
-  T.healer(
-    'canyonmouth',
-    'canyon-healer',
-    'Healer',
-    ['Climbing scrapes or battle scrapes? Same salve. Sit still.'],
-    ['Patched and rested. Good luck in the hall.'],
-  ),
-  T.shop('canyonmouth', 'canyon-shop-clerk', 'Shopkeeper', [
-    ['Orbs, salves and charms.', 'Grapple lines are the guide’s, by the crate.'],
+  ...T.mendingHouse('canyonmouth', {
+    greeting: ['Climbing scrapes or battle scrapes? Same salve. Sit still.'],
+    farewell: ['Patched and rested. Good luck in the hall.'],
+    folk: [
+      {
+        speaker: 'Climber',
+        lines: [['The hall master uses heavy Rock types.', 'Lead with Grass or Water and rest here after.']],
+      },
+      {
+        speaker: 'Resident',
+        lines: [['The slot canyon has no red roof inside.', 'Come back up here to rest before you go deep.']],
+      },
+    ],
+  }),
+  ...T.store('canyonmouth', {
+    lines: [['Orbs, salves and charms.', 'Grapple lines are the guide’s, by the crate.']],
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [['Rock types hit hard but move slow.', 'A salve between rounds keeps you ahead.']],
+      },
+    ],
+  }),
+  T.folk(storeId('canyonmouth'), STORE_REGULAR, 'Regular', [
+    [
+      'The guide’s grapple line gets you up the red wall.',
+      'Take one from his crate, by the counter outside.',
+    ],
   ]),
   T.folk('canyonmouth', 'boulder-digger', 'Yard digger', {
     flag: STORY_DONE,
@@ -368,15 +436,33 @@ export const STARWELL_TOWNSFOLK: readonly TownTrigger[] = [
     ],
   ]),
   // Grassreach.
-  T.healer(
-    'grassreach',
-    'grassreach-healer',
-    'Healer',
-    ['Drovers, herders, challengers: everyone rests the same. Lie down.'],
-    ['On your feet. The steppe wind will do the rest.'],
-  ),
-  T.shop('grassreach', 'grassreach-shop-clerk', 'Shopkeeper', [
-    ['Orbs, salves and charms.', 'Open from sunrise to the sun-clock’s evening shadow.'],
+  ...T.mendingHouse('grassreach', {
+    greeting: ['Drovers, herders, challengers: everyone rests the same. Lie down.'],
+    farewell: ['On your feet. The steppe wind will do the rest.'],
+    folk: [
+      {
+        speaker: 'Drover',
+        lines: [['Grassreach Hall rewards speed.', 'Bring Kindrels that move first, and rest here first.']],
+      },
+      {
+        speaker: 'Resident',
+        lines: [
+          ['The sun tombs are dark all the way down.', 'Get a glow lantern from the lamplighter first.'],
+        ],
+      },
+    ],
+  }),
+  ...T.store('grassreach', {
+    lines: [['Orbs, salves and charms.', 'Open from sunrise to the sun-clock’s evening shadow.']],
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [['The flower meadow on the Steppe Road has Bug types.', 'Bring a few orbs if you want one.']],
+      },
+    ],
+  }),
+  T.folk(storeId('grassreach'), STORE_REGULAR, 'Regular', [
+    ['The tombs are a long walk from any red roof.', 'Pack salves before you go down.'],
   ]),
   T.folk('grassreach', 'pillar-scholar', 'Scholar', {
     flag: STORY_DONE,
@@ -401,15 +487,31 @@ export const STARWELL_TOWNSFOLK: readonly TownTrigger[] = [
     ['Mint tea, cooled in the shade of the pillars.', 'The forest is east, if you want shade of your own.'],
   ]),
   // Fogwharf.
-  T.healer(
-    'fogwharf',
-    'fogwharf-healer',
-    'Healer',
-    ['Out of the fog and in by the stove. Your Kindrels first.'],
-    ['Warm through. Mind the planks: the fog makes them slick.'],
-  ),
-  T.shop('fogwharf', 'fogwharf-shop-clerk', 'Shopkeeper', [
-    ['Orbs, salves and charms, dried and wrapped.', 'The fog gets into everything else.'],
+  ...T.mendingHouse('fogwharf', {
+    greeting: ['Out of the fog and in by the stove. Your Kindrels first.'],
+    farewell: ['Warm through. Mind the planks: the fog makes them slick.'],
+    folk: [
+      {
+        speaker: 'Sailor',
+        lines: [['The hall here battles two on two.', 'Rest so your whole team is fresh, not just one.']],
+      },
+      {
+        speaker: 'Resident',
+        lines: [['Water types live in the shallows along the coast.', 'You need a skiff to reach them.']],
+      },
+    ],
+  }),
+  ...T.store('fogwharf', {
+    lines: [['Orbs, salves and charms, dried and wrapped.', 'The fog gets into everything else.']],
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [['In a two-on-two battle, both your Kindrels get hurt.', 'Carry extra salves.']],
+      },
+    ],
+  }),
+  T.folk(storeId('fogwharf'), STORE_REGULAR, 'Regular', [
+    ['I keep my orbs in oilcloth.', 'The salt air here rusts the clasps.'],
   ]),
   T.folk('fogwharf', 'harbourmaster', 'Harbourmaster', {
     flag: STORY_DONE,
@@ -433,15 +535,33 @@ export const STARWELL_TOWNSFOLK: readonly TownTrigger[] = [
     ['Salt from the lake, out by ship. Fish back in.', 'Simple trade. The fog keeps it honest.'],
   ]),
   // Starwell.
-  T.healer(
-    'starwell',
-    'starwell-healer',
-    'Healer',
-    ['Cold hands, warm rooms. Let me see your Kindrels.'],
-    ['All rested. The range is colder after dark: keep moving.'],
-  ),
-  T.shop('starwell', 'starwell-shop-clerk', 'Shopkeeper', [
-    ['Orbs, salves and charms, carried up the range by hand.', 'Hence the prices.'],
+  ...T.mendingHouse('starwell', {
+    greeting: ['Cold hands, warm rooms. Let me see your Kindrels.'],
+    farewell: ['All rested. The range is colder after dark: keep moving.'],
+    folk: [
+      {
+        speaker: 'Stargazer',
+        lines: [
+          ['Starwell Hall uses Astra and Light types.', 'Rest here first. It is the last red roof up here.'],
+        ],
+      },
+      {
+        speaker: 'Resident',
+        lines: [['The range path is long and cold.', 'Turn back to this red roof if your team tires.']],
+      },
+    ],
+  }),
+  ...T.store('starwell', {
+    lines: [['Orbs, salves and charms, carried up the range by hand.', 'Hence the prices.']],
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [['Prices are high up here.', 'Stock up in Fogwharf or Grassreach if you can.']],
+      },
+    ],
+  }),
+  T.folk(storeId('starwell'), STORE_REGULAR, 'Regular', [
+    ['The arena opens when the desert’s trouble is settled.', 'Bring plenty of salves for it.'],
   ]),
   T.folk('starwell', 'dome-apprentice', 'Observatory apprentice', {
     flag: STORY_DONE,
@@ -484,10 +604,8 @@ export const STARWELL_TOWNSFOLK: readonly TownTrigger[] = [
     ['Canyonmouth is east, at the end of the road.'],
   ]),
   T.folk('steppe-road', 'steppe-walker', 'Walker', [
-    [
-      'Grassreach is east along this road. It has a hall and a healer.',
-      'Fighting types hide in the tall grass, west.',
-    ],
+    ['Grassreach is east along this road.', 'It has a hall, and a mending house under a red roof.'],
+    ['Fighting types hide in the tall grass, west.'],
   ]),
   T.folk('salt-lake-shore', 'salt-pilgrim', 'Pilgrim', [
     ['Duneward’s caravan camps here, by the houses.', 'The stair by the rocks goes down into the sun tombs.'],
@@ -502,7 +620,7 @@ export const STARWELL_TOWNSFOLK: readonly TownTrigger[] = [
     ],
   ]),
   T.folk('fog-coast', 'coast-walker', 'Walker', [
-    ['Fogwharf is east along the shore.', 'It has a healer, a shop and a hall.'],
+    ['Fogwharf is east along the shore.', 'Rest under its red roof before the hall.'],
   ]),
   T.folk('ember-fields', 'ember-pilgrim', 'Pilgrim', [
     ['The prospectors’ camp is east, past the cinders.', 'Ember Hall is the big building to the south.'],
