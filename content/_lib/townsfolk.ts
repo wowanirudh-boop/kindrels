@@ -7,7 +7,7 @@
  */
 import type { RegionId } from '../../src/contracts/ids';
 import type { EventCmd, FlagExpr } from '../../src/contracts/story';
-import { mendingHouseId, SERVICE_NPCS, storeId } from './services';
+import { mendingHouseId, SERVICE_NPCS, serviceFolkIds, storeId } from './services';
 
 /** The game's heal command (registered by the playable game): full HP, no status, whole party. */
 export const TOWN_HEAL_COMMAND = 'slice.heal';
@@ -257,7 +257,10 @@ export function townsfolkFor(region: RegionId) {
           say(speaker, WAKE_HERE_BOX),
         ],
       };
-      const folk = (o.folk ?? []).slice(0, SERVICE_NPCS.careFolk.length);
+      // One trigger per visitor line; past the two fixed ids they are `visitor-3`… (a plan with
+      // that many visitor spots, `content/_lib/interiors.ts`).
+      const folk = o.folk ?? [];
+      const careIds = serviceFolkIds('care', folk.length);
       const coach: TownTrigger = {
         id: `${areaId}-${SERVICE_NPCS.coach}`,
         on: 'interact',
@@ -279,7 +282,7 @@ export function townsfolkFor(region: RegionId) {
       };
       return [
         healer,
-        ...folk.map((f, i) => folkTrigger(areaId, SERVICE_NPCS.careFolk[i] as string, f.speaker, f.lines)),
+        ...folk.map((f, i) => folkTrigger(areaId, careIds[i] as string, f.speaker, f.lines)),
         coach,
       ];
     },
@@ -301,11 +304,9 @@ export function townsfolkFor(region: RegionId) {
         role: 'shop',
         script: [...linesScript(o.clerk ?? 'Shopkeeper', o.lines), { cmd: 'shop', shop: town }],
       };
-      const folk = (o.folk ?? []).slice(0, SERVICE_NPCS.storeFolk.length);
-      return [
-        clerk,
-        ...folk.map((f, i) => folkTrigger(areaId, SERVICE_NPCS.storeFolk[i] as string, f.speaker, f.lines)),
-      ];
+      const folk = o.folk ?? [];
+      const storeIds = serviceFolkIds('store', folk.length);
+      return [clerk, ...folk.map((f, i) => folkTrigger(areaId, storeIds[i] as string, f.speaker, f.lines))];
     },
     /** Someone who lives or works here, with lines that fit the region's story. */
     folk: folkTrigger,

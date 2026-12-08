@@ -9,9 +9,11 @@
  */
 import type { RegionId } from '../../../../src/contracts/ids';
 import type { EventCmd } from '../../../../src/contracts/story';
+import { pickup, pickupTaken } from '../../../_lib/pickups';
 import { sideQuest } from '../../../_lib/sideQuest';
-import { hallWon, react, type TownTrigger, townsfolkFor } from '../../../_lib/townsfolk';
+import { hallWon, react, type TownTrigger, townsfolkFor, trainerBeaten } from '../../../_lib/townsfolk';
 import type { InteractTrigger } from '../../../hub/world/scripts';
+import { ifCmd, localQuest, sayAll } from './quests';
 
 const region: RegionId = 'terrace';
 
@@ -267,7 +269,7 @@ export const TERRACE_TOWNSFOLK: readonly TownTrigger[] = [
     ),
   ),
   T.folk(
-    'barleygate',
+    'barleygate-bakery',
     'baker',
     'Baker Rue',
     react(
@@ -381,27 +383,7 @@ export const TERRACE_TOWNSFOLK: readonly TownTrigger[] = [
     ),
   ),
   T.folk(
-    'stepvale',
-    'hall-watcher',
-    'Hall fan Corra',
-    react(
-      { lines: [['After the hall, go north to Mistcloister.', 'The keepers there know the mountain best.']] },
-      {
-        flag: CREST_STEPVALE,
-        lines: [
-          ['One crest down! The Mistcloister hall is next.', 'North, up the ridge and through the clouds.'],
-        ],
-      },
-      {
-        flag: KEEPERS_MET,
-        lines: [
-          ['You met the keepers? Then you know more than me.', 'The ice caves are past the icefall pass.'],
-        ],
-      },
-    ),
-  ),
-  T.folk(
-    'stepvale',
+    'stepvale-mill',
     'miller',
     'Miller Aldo',
     react(
@@ -512,12 +494,6 @@ export const TERRACE_TOWNSFOLK: readonly TownTrigger[] = [
       { flag: STORY_DONE, emote: '♪', lines: [['The Elder sleeps soundly again. So do the bells.']] },
     ),
   ),
-  T.folk('mistcloister', 'herbalist', 'Herbalist Juno', [
-    [
-      'Cloud ferns grow in the forest south of here.',
-      'Wild Kindrels hide in them. Some only come out at night.',
-    ],
-  ]),
   T.folk('mistcloister', 'lamplighter', 'Lamplighter Bex', [
     ['East is Ropehang, the bridge village.', 'Its rope bridge crosses the gorge. Hold on tight.'],
   ]),
@@ -615,19 +591,6 @@ export const TERRACE_TOWNSFOLK: readonly TownTrigger[] = [
     ['The hot spring is for soaking, not for Kindrels to swim in.'],
     ['Well. Mostly not.'],
   ]),
-  T.folk('ropehang', 'basket-weaver', 'Basket weaver Rook', [
-    ['I weave the bridge baskets. They carry goats, grain and grannies.'],
-  ]),
-  T.folk(
-    'ropehang',
-    'retired-warden',
-    'Retired warden Holt',
-    react(
-      { lines: [['The ice dam above Mirrormere is old. I don’t trust it.']] },
-      { flag: EVACUATED, lines: [['I said it. I said that dam was old.', 'I take no joy in it.']] },
-      { flag: STORY_DONE, lines: [['They drained the lake slow and careful. Good work.']] },
-    ),
-  ),
 
   // Saltstair: the lake harbour.
   ...T.mendingHouse('saltstair', {
@@ -681,10 +644,6 @@ export const TERRACE_TOWNSFOLK: readonly TownTrigger[] = [
   ),
   T.folk('saltstair', 'youngster', 'Young Sela', [
     ['North, up the aqueduct, is Stepvale. That’s where most start.'],
-  ]),
-  T.folk('saltstair', 'ferry-captain', 'Captain Rask', [
-    ['No ferry to Mirrormere this season. The glacier lake is too wild.'],
-    ['You’ll have to go the long way, over the icefall pass.'],
   ]),
   T.folk(
     'saltstair',
@@ -764,9 +723,6 @@ export const TERRACE_TOWNSFOLK: readonly TownTrigger[] = [
     ['The ice caves open off the glacier lake, to the south.'],
     ['Bring a lantern and warm clothes.'],
   ]),
-  T.folk('mirrormere', 'tea-brewer', 'Tea brewer Solveig', [
-    ['Butter tea. It tastes odd, and it keeps you warm.'],
-  ]),
 ];
 
 /** Travellers on the routes: a tip each, not a battle. */
@@ -798,10 +754,31 @@ export const TERRACE_TRAVELLERS: readonly TownTrigger[] = [
   T.folk('prayer-flag-ridge', 'kite-flyer', 'Kite flyer Ren', [
     ['Dragon Kindrels ride the wind on this ridge. Look in the flag grass.'],
   ]),
-  T.folk('broken-aqueduct', 'stonemason', 'Stonemason Grete', [
-    ['This aqueduct carried water to Stepvale long ago.'],
-    ['Metal and Rock Kindrels live in the shingle now.'],
-  ]),
+  T.folk(
+    'broken-aqueduct',
+    'stonemason',
+    'Stonemason Grete',
+    react(
+      {
+        lines: [
+          ['This aqueduct carried water to Stepvale long ago.'],
+          ['Metal and Rock Kindrels live in the shingle now.'],
+        ],
+      },
+      {
+        flag: EVACUATED,
+        emote: '!',
+        lines: [
+          ['The flood came down this way and took a pier.', 'Stepvale folk walked up past me all night.'],
+          ['I’m shoring it up. Stone remembers water.'],
+        ],
+      },
+      {
+        flag: STORY_DONE,
+        lines: [['The pier is up again. Better than before.', 'Tell Stepvale the road is safe.']],
+      },
+    ),
+  ),
   T.folk('cloudwood', 'forager', 'Forager Lark', [
     ['The monastery is north. The hatch here leads to its cellars.'],
     ['Dark down there. Get a lantern from the monks first.'],
@@ -854,11 +831,6 @@ export const FLAG_TENDER_QUEST = sideQuest(region, {
   reward: { item: 'wool-scarf', qty: 1 },
   after: [['A scarf keeps frostbite off its holder.', 'You’ll want it up in the snow.']],
 });
-
-/** The region's side quests (the region loader reads `*_QUESTS`). */
-export const TERRACE_QUESTS = [FLAG_TENDER_QUEST.quest];
-/** The quest giver and the person on the ridge. */
-export const TERRACE_QUEST_FOLK: readonly TownTrigger[] = [...FLAG_TENDER_QUEST.triggers];
 
 /** Gifts, the status tutor and folk whose whole script is a gift. */
 export const TERRACE_NPC_LIFE: readonly TownTrigger[] = [
@@ -940,4 +912,471 @@ export const TERRACE_NPC_LIFE: readonly TownTrigger[] = [
     qty: 3,
     after: [['Frost Orbs hold cold-land Kindrels best.', 'Try one on the glacier lake.']],
   }),
+];
+
+// TOWNLIFE-terrace: town stories, rooms and route events ----------------------------------------
+// Track TOWNLIFE-terrace (planning/townlife-terrace/STATUS.md): every town has a local problem
+// that leads to a quest, every room its people, every route a story beat.
+
+const KEEPERS = KEEPERS_MET;
+const CONTINUUM_MET = 'terrace-continuum-met';
+const CLUE = 'terrace-clue';
+const narrate = (box: readonly string[]): EventCmd => ({ cmd: 'say', lines: [...box] });
+
+/**
+ * Barleygate: something eats the barley every night (the warm winters keep the night Kindrels
+ * awake). The granary keeper asks the player to catch the nibbler in the granary's back bins.
+ */
+export const GRANARY_QUEST = localQuest({
+  id: 'granary-nibbler',
+  title: 'The granary nibbler',
+  giver: { area: 'barleygate-granary', npc: 'granary-keeper', speaker: 'Granary keeper Wim' },
+  ask: [
+    ['Something gets into the barley every night.', 'Bins chewed, sacks open, crumbs everywhere.'],
+    ['Winters are too warm. Nothing sleeps any more.', 'It hides in the back bins. Catch it for me?'],
+  ],
+  reminder: [['The nibbler hides in the back bins, far right.', 'Bring an orb, and be quick.']],
+  findLabel: 'Catch the nibbler in the Barleygate granary’s back bins.',
+  find: {
+    area: 'barleygate-granary',
+    target: 'back-bins',
+    script: (f) => [
+      narrate(['Something small stirs in the stubble.', 'Two bright eyes, and a mouth full of barley.']),
+      {
+        cmd: 'wildBattle',
+        form: 'dimnook',
+        relLevel: [60, 100],
+        caught: [{ cmd: 'setFlag', flag: f.found }, narrate(['The nibbler is caught. The barley is safe.'])],
+        win: [narrate(['It bolts into the barley. It will be back tonight.'])],
+        fled: [narrate(['It slips away between the stalks.'])],
+      },
+    ],
+    otherwise: [narrate(['The back bins. Chewed lids, and crumbs.'])],
+  },
+  returnLabel: 'Tell Wim in the granary that the nibbler is caught.',
+  thanks: [
+    ['Caught? That little thing did all this?'],
+    ['Keep it. It eats like a goat, but it is loyal.', 'And take these, for open fields.'],
+  ],
+  reward: { item: 'meadow-orb', qty: 3 },
+  after: [['Not a crumb out of place since. Thank you.']],
+});
+
+/**
+ * Stepvale: a boaster on the terraces sells "hall tips" and claims he beat the hall master.
+ * Hall fan Corra wants him beaten (a trainer added for this, `../trainers/routes.ts`).
+ */
+export const BOASTER_QUEST = localQuest({
+  id: 'fake-crests',
+  title: 'Fake crests',
+  giver: { area: 'stepvale', npc: 'hall-watcher', speaker: 'Hall fan Corra' },
+  ask: [
+    ['A man on the terraces sells hall tips. Two marks each.', 'He says he beat Marta. He did not.'],
+    ['Children buy his tips and lose in the hall.', 'Beat him, east of town, up by the road. Please.'],
+  ],
+  reminder: [['Bastian, the boaster. East on Barley Terraces,', 'north of the road. Shut him up for me.']],
+  findLabel: 'Beat Bastian the boaster on Barley Terraces.',
+  foundFlag: trainerBeaten('te-barley-bastian'),
+  returnLabel: 'Tell Corra in Stepvale that Bastian is beaten.',
+  thanks: [
+    ['He admitted it? In front of people? Wonderful.'],
+    ['Marta gave me these for cheering. You earned them.'],
+  ],
+  reward: { item: 'stamina-draught', qty: 2 },
+  after: [['After the hall, go north to Mistcloister.', 'The keepers there know the mountain best.']],
+});
+
+/** Mistcloister: the herbalist's pouch of drops, left in Cloudwood by the cellar hatch. */
+const HERB_CACHE = 'quest-herb-cache';
+export const HERB_CACHE_PICKUP = pickup(37, 9, 'clearwater-drops', {
+  id: HERB_CACHE,
+  hidden: true,
+  when: 'terrace-quest-herb-cache-started',
+});
+export const HERB_QUEST = localQuest({
+  id: 'herb-cache',
+  title: 'The herbalist’s pouch',
+  giver: { area: 'mistcloister', npc: 'herbalist', speaker: 'Herbalist Juno' },
+  ask: [
+    ['The warm air keeps the pilgrims up all night.', 'I brew them a sleeping draught, when I have drops.'],
+    ['I left a pouch of drops in Cloudwood, under the fern', 'by the cellar hatch. Would you fetch it?'],
+  ],
+  reminder: [['My pouch is in Cloudwood, by the cellar hatch.', 'Under the old fern. Look closely.']],
+  findLabel: 'Fetch Juno’s pouch from Cloudwood, by the cellar hatch.',
+  foundFlag: pickupTaken('cloudwood', HERB_CACHE),
+  returnLabel: 'Take the drops back to Juno in Mistcloister.',
+  takeBack: { item: 'clearwater-drops' },
+  thanks: [
+    ['My drops! The pilgrims will sleep tonight.'],
+    ['Take this earring. Its bell keeps a Kindrel awake.', 'An odd gift from a sleep brewer, I know.'],
+  ],
+  reward: { item: 'bell-earring' },
+  after: [['Cloud ferns south of here hide wild Kindrels.', 'Some only come out at night. Look twice.']],
+});
+
+/**
+ * Ropehang: the basket weaver's apprentice went down the Cinder Gorge for fire-hardened reed,
+ * and a wild Kindrel sits on her path back.
+ */
+export const APPRENTICE_QUEST = localQuest({
+  id: 'gorge-apprentice',
+  title: 'Down the gorge',
+  giver: { area: 'ropehang', npc: 'basket-weaver', speaker: 'Basket weaver Rook' },
+  ask: [
+    ['My apprentice Linnea went down the Cinder Gorge', 'for fire-hardened reed. That was this morning.'],
+    ['The baskets need that reed. Will you find her?', 'Over the bridge, then south along the gorge.'],
+  ],
+  reminder: [['Linnea went down the Cinder Gorge, by the hot vents.', 'Red scarf. Hard to miss.']],
+  findLabel: 'Find Rook’s apprentice Linnea in the Cinder Gorge.',
+  find: {
+    area: 'cinder-gorge',
+    target: 'reed-apprentice',
+    script: (f) => [
+      ...sayAll('Apprentice Linnea', [
+        ['Rook sent you? Oh, thank goodness.', 'A wild one sits on my path back, by the vents.'],
+        ['It snaps every time I pass. Could you move it on?'],
+      ]),
+      {
+        cmd: 'wildBattle',
+        form: 'roastork',
+        relLevel: [340, 420],
+        win: [
+          { cmd: 'setFlag', flag: f.found },
+          ...sayAll('Apprentice Linnea', [['It’s gone! I have my reed. Tell Rook I’m on my way.']]),
+        ],
+        caught: [
+          { cmd: 'setFlag', flag: f.found },
+          ...sayAll('Apprentice Linnea', [['You caught it! Now I can go home. Tell Rook, please.']]),
+        ],
+        fled: sayAll('Apprentice Linnea', [['It is still there. Could you try again?']]),
+      },
+    ],
+    otherwise: [
+      ifCmd(
+        'terrace-quest-gorge-apprentice-found',
+        sayAll('Apprentice Linnea', [['One more bundle of reed, and I’m off home.']]),
+        sayAll('Apprentice Linnea', [
+          ['Fire-hardened reed grows only by the hot vents.', 'A basket of it lasts a hundred crossings.'],
+        ]),
+      ),
+    ],
+  },
+  returnLabel: 'Tell Rook in Ropehang that Linnea is safe.',
+  thanks: [
+    ['She’s safe, and she has the reed? Good.'],
+    ['Here. Damp moss, from the spring. No burns for you.'],
+  ],
+  reward: { item: 'damp-moss' },
+  after: [['I weave the bridge baskets. They carry goats,', 'grain and grannies. And reed, now.']],
+});
+
+/**
+ * Ropehang, a story step: the old bridge warden distrusts the ice dam. Once the player has met
+ * the doctor's people, he asks them to read his marker stake on the icefall pass, which shows
+ * the ice moving: the warning before the dam cracks.
+ */
+export const DAM_QUEST = localQuest({
+  id: 'dam-marker',
+  title: 'The warden’s marker',
+  giver: { area: 'ropehang-warden-house', npc: 'retired-warden', speaker: 'Retired warden Holt' },
+  opensWhen: CONTINUUM_MET,
+  notYet: [['The ice dam above Mirrormere is old.', 'I don’t trust it. Forty years I’ve watched it.']],
+  ask: [
+    ['You’ve been in the caves. Warm air, they say.', 'Then the dam above the lake is warming too.'],
+    ['My marker stake is up on the icefall pass.', 'Read it for me? My knees won’t take the climb.'],
+  ],
+  reminder: [['The marker is on the icefall pass, near the top,', 'by the lake road. Red paint on a stake.']],
+  findLabel: 'Read Holt’s marker stake on the icefall pass.',
+  find: {
+    area: 'icefall-pass',
+    target: 'dam-marker',
+    script: (f) => [
+      narrate(['A stake in the ice, ringed with red paint.', 'The ice has crept a hand past the last ring.']),
+      { cmd: 'setFlag', flag: f.found },
+    ],
+    otherwise: [narrate(['A stake in the ice, ringed with red paint.'])],
+  },
+  returnLabel: 'Tell Holt in Ropehang what the marker says.',
+  thanks: [
+    ['A hand past the ring? Then the ice is moving fast.'],
+    ['I’ll send word to the bridge warden tonight.', 'Take these drops. You climbed for an old man.'],
+  ],
+  reward: { item: 'clearwater-drops', qty: 3 },
+  after: [['I said it. I said that dam was old.', 'I take no joy in being right.']],
+});
+
+/**
+ * Saltstair: the doctor's people hired skiffs to ferry crates across the glacier lake and
+ * never brought them back. Captain Rask asks the player to deal with the oarsman.
+ */
+export const SKIFF_QUEST = localQuest({
+  id: 'skiffs-astray',
+  title: 'Skiffs gone astray',
+  giver: { area: 'saltstair-harbour-office', npc: 'ferry-captain', speaker: 'Captain Rask' },
+  ask: [
+    ['Three of my skiffs went north with a hired oarsman.', 'The doctor’s people paid for a week.'],
+    ['It has been a month. He works the glacier lake,', 'by the cave stair. Make him bring them back.'],
+  ],
+  reminder: [['The oarsman works the glacier lake, by the cave stair.', 'You’ll need a skiff of your own.']],
+  findLabel: 'Beat the oarsman Orrin on the glacier lake.',
+  foundFlag: trainerBeaten('te-glacier-orrin'),
+  returnLabel: 'Tell Captain Rask in Saltstair the skiffs are coming.',
+  thanks: [['He’s rowing them back? Ha! Slowly, I bet.'], ['Take these salves. A captain pays debts.']],
+  reward: { item: 'deep-salve', qty: 2 },
+  after: [
+    ['No ferry to Mirrormere this season. The glacier lake is wild.'],
+    ['You’ll have to go the long way, over the icefall pass.'],
+  ],
+});
+
+/**
+ * Mirrormere, a story step: the doctor's porters drink at the tea house every night and never
+ * say what they haul. Once the player knows of the doctor's work, the tea brewer asks them to
+ * find out from Ivar, a porter in the ice caves; he admits the crates hold the lenses that warm
+ * the caves, and Mirrormere starts watching its lake.
+ */
+export const PORTER_QUEST = localQuest({
+  id: 'crate-secret',
+  title: 'What the crates hold',
+  giver: { area: 'mirrormere-tea-house', npc: 'tea-brewer', speaker: 'Tea brewer Solveig' },
+  opensWhen: KEEPERS,
+  notYet: [['Butter tea. It tastes odd, and it keeps you warm.']],
+  ask: [
+    ['The doctor’s porters drink here every night.', 'They never say what they carry to the caves.'],
+    [
+      'One of them, Ivar, looks worse every week.',
+      'Find him in the ice caves. Ask him what’s in the crates.',
+    ],
+  ],
+  reminder: [['Ivar hauls crates in the ice caves, off the glacier lake.', 'Tall, grumpy, always cold.']],
+  findLabel: 'Ask the porter Ivar in the ice caves what the crates hold.',
+  find: {
+    area: 'ice-caves',
+    target: 'cave-porter',
+    script: (f) => [
+      ...sayAll('Porter Ivar', [
+        ['Solveig sent you? She notices everything.'],
+        [
+          'Glass. Lenses, packed in straw. The doctor’s rig',
+          'points them at the deep ice, and the ice weeps.',
+        ],
+        ['I carry the glass that melts the caves.', 'Tell her. Somebody should know.'],
+      ]),
+      { cmd: 'setFlag', flag: f.found },
+    ],
+    otherwise: [
+      ifCmd(
+        STORY_DONE,
+        sayAll('Porter Ivar', [
+          ['The rig is off. No more glass to carry.', 'I’ll take tea at Solveig’s tonight.'],
+        ]),
+        sayAll('Porter Ivar', [['Crates, crates, crates. Mind the cables.']]),
+      ),
+    ],
+  },
+  returnLabel: 'Tell Solveig in the Mirrormere tea house what Ivar said.',
+  thanks: [
+    ['Lenses that melt ice. Above our lake.', 'I’ll tell the glacier guides. We’ll watch the water.'],
+    ['Take this. A remedy for the cold, and for the rest.'],
+  ],
+  reward: { item: 'remedy-tonic' },
+  after: [['The guides measure the lake every morning now.', 'Butter tea for anyone who brings a reading.']],
+});
+
+const TOWN_QUESTS = [
+  GRANARY_QUEST,
+  BOASTER_QUEST,
+  HERB_QUEST,
+  APPRENTICE_QUEST,
+  DAM_QUEST,
+  SKIFF_QUEST,
+  PORTER_QUEST,
+];
+
+/** The region's side quests (the region loader reads `*_QUESTS`). */
+export const TERRACE_QUESTS = [FLAG_TENDER_QUEST.quest, ...TOWN_QUESTS.map((q) => q.quest)];
+/** The quest givers and the quests' finds (people and objects). */
+export const TERRACE_QUEST_FOLK: readonly TownTrigger[] = [
+  ...FLAG_TENDER_QUEST.triggers,
+  ...TOWN_QUESTS.flatMap((q) => q.triggers),
+];
+
+/** People in the towns' other rooms (homes, workshops, landmarks: `./rooms.ts`). */
+export const TERRACE_ROOM_FOLK: readonly TownTrigger[] = [
+  T.folk(
+    'stepvale-elder-house',
+    'elder-hilde',
+    'Hilde',
+    react(
+      {
+        lines: [
+          [
+            'Marta is our granddaughter. She farms the top terrace,',
+            'and runs the hall when the barley lets her.',
+          ],
+        ],
+      },
+      {
+        flag: CREST_STEPVALE,
+        emote: '!',
+        lines: [['You beat Marta? She came home and ate three loaves.', 'Then she went back to train.']],
+      },
+      { flag: EVACUATED, lines: [['We carried the crests up first. Then the bread.', 'Priorities.']] },
+    ),
+  ),
+  T.folk(
+    'mistcloister-scriptorium',
+    'archivist',
+    'Brother Anselm',
+    react(
+      { lines: [['I keep the Elder’s chronicle. One page a day,', 'for four hundred winters.']] },
+      {
+        flag: KEEPERS,
+        lines: [
+          ['The doctor reads our chronicle every evening.', 'He takes notes on the Elder’s breathing.'],
+        ],
+      },
+      {
+        flag: CLUE,
+        emote: '…',
+        lines: [['The Patience Stone. We wrote of it every day,', 'and never once asked what it was.']],
+      },
+      {
+        flag: STORY_DONE,
+        lines: [
+          ['Today’s page: the Elder sleeps. Nothing else.', 'I have never been so glad to write nothing.'],
+        ],
+      },
+    ),
+  ),
+  T.folk('mistcloister-scriptorium', 'copyist', 'Copyist Brin', [
+    ['I copy the chronicle for the other houses.', 'My hand cramps around winter three hundred.'],
+  ]),
+  T.folk(
+    'ropehang-rope-works',
+    'rope-spinner',
+    'Spinner Nell',
+    react(
+      { lines: [['I twist the strands; Dunn checks them.', 'He checks mine three times. I let him.']] },
+      {
+        flag: EVACUATED,
+        lines: [['We spun all night after the flood.', 'New guide ropes for every basket.']],
+      },
+    ),
+  ),
+  T.folk(
+    'saltstair-salt-house',
+    'salt-boiler',
+    'Boiler Hedda',
+    react(
+      { lines: [['Lake water in, salt cakes out.', 'The lake is fresher this year. The salt comes thin.']] },
+      { flag: STORY_DONE, emote: '♪', lines: [['The lake is going down. The salt comes thick again.']] },
+    ),
+  ),
+  T.folk(
+    'mirrormere-tea-house',
+    'tea-guest',
+    'Tea drinker Oskar',
+    react(
+      {
+        lines: [['Every challenger drinks here before the court.', 'They all order the smoke tea. Nerves.']],
+      },
+      {
+        flag: STORY_DONE,
+        lines: [
+          [
+            'The court is open! I have the seat by the stove.',
+            'Best view of the snow, worst of the bracket.',
+          ],
+        ],
+      },
+    ),
+  ),
+  T.folk(
+    'mirrormere-fishing-hut',
+    'net-knitter',
+    'Knitter Grim',
+    react(
+      { lines: [['I mend Aud’s nets. Ice holes freeze in an hour.', 'Most years.']] },
+      {
+        flag: CONTINUUM_MET,
+        lines: [['The holes stay open all day now. Warm water.', 'The fish don’t mind. I do.']],
+      },
+      { flag: STORY_DONE, emote: '♪', lines: [['The holes freeze in an hour again. Good.']] },
+    ),
+  ),
+];
+
+/** New townsfolk outdoors (track TOWNLIFE-terrace): Saltstair's dockhand, Mirrormere's brazier keeper. */
+export const TERRACE_TOWNLIFE_FOLK: readonly TownTrigger[] = [
+  T.folk(
+    'saltstair',
+    'dockhand',
+    'Dockhand Ivo',
+    react(
+      { lines: [['Three skiffs gone this month.', 'The captain blames the wind. I blame people.']] },
+      {
+        flag: 'terrace-quest-skiffs-astray-done',
+        emote: '!',
+        lines: [['The skiffs are back! The oarsman rowed them in.']],
+      },
+    ),
+  ),
+  T.folk(
+    'mirrormere',
+    'brazier-keeper',
+    'Brazier keeper Tove',
+    react(
+      {
+        lines: [
+          ['I keep the court braziers lit. Twelve of them.', 'They burn day and night through the bracket.'],
+        ],
+      },
+      { flag: STORY_DONE, emote: '♪', lines: [['The court is open. I lit every brazier twice.']] },
+    ),
+  ),
+];
+
+/**
+ * Route events (track TOWNLIFE-terrace): a story beat on the routes that had none. The visiting
+ * scholars on the ridge (the doctor's lens makers), the Continuum's supply carter on the
+ * plateau, and the stonemason, who reacts to the flood.
+ */
+export const TERRACE_ROUTE_EVENTS: readonly TownTrigger[] = [
+  T.folk(
+    'prayer-flag-ridge',
+    'lens-scholar',
+    'Visiting scholar',
+    react(
+      {
+        lines: [['Wind, flag angle, light. All very interesting.', 'Scholars are curious. Good day to you.']],
+      },
+      {
+        flag: KEEPERS,
+        lines: [['You met the keepers? Then you saw our lenses.', 'A very old idea, newly cut. Excuse me.']],
+      },
+      { flag: CLUE, emote: '…', lines: [['Leaving already? So are we.', 'The light here is used up.']] },
+      {
+        flag: STORY_DONE,
+        lines: [['The doctor may keep the lenses.', 'We have others. Good day.']],
+      },
+    ),
+  ),
+  T.folk(
+    'dustwind-plateau',
+    'crate-carter',
+    'Carter Bodil',
+    react(
+      { lines: [['Crates for the doctor in the ice caves.', 'Glass and copper. My pack Kindrels hate it.']] },
+      {
+        flag: EVACUATED,
+        emote: '!',
+        lines: [['The doctor sent word: no more crates.', 'Not after the flood.']],
+      },
+      {
+        flag: STORY_DONE,
+        lines: [['No more crates for the caves. Now I haul soup', 'to the cloister. Much lighter.']],
+      },
+    ),
+  ),
 ];

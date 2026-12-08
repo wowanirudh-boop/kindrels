@@ -129,6 +129,8 @@ export const AREA = defineArea({
     pickup(1, 38, 'ember-orb', { hidden: true }),
     // Services, townsfolk and travellers (track ENTRY-terrace).
     { kind: 'npc', id: 'ember-trader', x: 40, y: 14, facing: 'left' },
+    // Track TOWNLIFE-terrace: the basket weaver's apprentice, cut off by a wild Kindrel (a quest).
+    { kind: 'npc', id: 'reed-apprentice', x: 43, y: 26, facing: 'left' },
     {
       kind: 'sign',
       id: 'route-sign',

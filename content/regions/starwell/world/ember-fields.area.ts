@@ -112,6 +112,9 @@ export const AREA = defineArea({
     // A catalyst find (track EVO): starfall-shard for a catalyst evolution of a family living here.
     pickup(45, 1, 'starfall-shard'),
     pickup(46, 13, 'damp-moss', { hidden: true }),
+    // TOWNLIFE-starwell: the claim's lookout and clerk (`./events.ts`, `./quests.ts`).
+    { kind: 'npc', id: 'blast-lookout', x: 7, y: 10, facing: 'down' },
+    { kind: 'npc', id: 'claim-clerk', x: 42, y: 18, facing: 'left' },
   ],
   habitats: [
     { habitatId: 'ember-fields-cinder', rect: [8, 4, 16, 8] },

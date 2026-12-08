@@ -2,6 +2,7 @@
 export * from './agent';
 export * from './beliefs';
 export * from './memory';
+export * from './plan';
 export * from './profiles';
 export {
   biasedMaximin,

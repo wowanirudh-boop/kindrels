@@ -10,6 +10,9 @@ import { sideQuest } from '../../../_lib/sideQuest';
 import { hallWon, react, type TownTrigger, townsfolkFor } from '../../../_lib/townsfolk';
 import type { InteractTrigger } from '../../../hub/world/scripts';
 import { FJORD_STORE_BUYER } from './store-buyer';
+import { FJORD_TOWNLIFE_QUEST_FOLK, FJORD_TOWNLIFE_QUESTS } from './townlife';
+
+export * from './townlife';
 
 export const FJORD_TRIGGERS: readonly InteractTrigger[] = [
   {
@@ -192,7 +195,7 @@ const CREST = {
  */
 export const FJORD_TOWNSFOLK: readonly TownTrigger[] = [
   // ---- Gullwick, the gate village.
-  // The mending house (red roof, by the gate) and the store (blue roof), track WD-fjord.
+  // The mending house (red roof, by the gate) and the store (blue roof, above the cove), track WD-fjord.
   ...T.mendingHouse('gullwick', {
     healer: 'Mender Ailsa',
     greeting: ['Come in out of the wind. Let me see them.'],
@@ -229,7 +232,12 @@ export const FJORD_TOWNSFOLK: readonly TownTrigger[] = [
   ]),
   T.folk('gullwick', 'gate-greeter', GREETER, {
     flag: ARRIVED,
-    before: [['Harrowhaven is straight east along the street.', 'Kett will meet you at the harbour.']],
+    before: [
+      [
+        'Harrowhaven is east: up the cliff stair, along the cliff road.',
+        'Kett will meet you at the harbour.',
+      ],
+    ],
     after: [
       [
         'Back again? The mender is under the red roof, just up there.',
@@ -376,9 +384,7 @@ export const FJORD_TOWNSFOLK: readonly TownTrigger[] = [
       },
       {
         speaker: 'Deckhand',
-        lines: [
-          ['Harrow Strand is east, past the end of the street.', 'Wild Kindrels hide in the pink thrift.'],
-        ],
+        lines: [['Harrow Strand is east, at the end of the quay.', 'Wild Kindrels hide in the pink thrift.']],
       },
     ],
   }),
@@ -392,7 +398,12 @@ export const FJORD_TOWNSFOLK: readonly TownTrigger[] = [
     folk: [
       {
         speaker: 'Sailor',
-        lines: [['The boatwright by the town sign has reed skiffs.', 'With one, you can cross the water.']],
+        lines: [
+          [
+            'The boatwright’s shed is at the west end of the quay.',
+            'A reed skiff from there, and you can cross the water.',
+          ],
+        ],
       },
     ],
   }),
@@ -533,7 +544,12 @@ export const FJORD_TOWNSFOLK: readonly TownTrigger[] = [
     folk: [
       {
         speaker: 'Climber',
-        lines: [['The free grapple line is by the climbers’ hut.', 'Down the street, on the south side.']],
+        lines: [
+          [
+            'The free grapple line hangs at the climbers’ hut,',
+            'up by the glacier trail, north of the ring road.',
+          ],
+        ],
       },
     ],
   }),
@@ -636,7 +652,9 @@ export const FJORD_TOWNSFOLK: readonly TownTrigger[] = [
       },
       {
         speaker: 'Lamp boy',
-        lines: [['The hall next door is Metal type.', 'Fire, Terra and Fighting moves dent them best.']],
+        lines: [
+          ['The hall up on the terrace is Metal type.', 'Fire, Terra and Fighting moves dent them best.'],
+        ],
       },
     ],
   }),
@@ -744,7 +762,7 @@ export const FJORD_TOWNSFOLK: readonly TownTrigger[] = [
   ]),
 
   // ---- Steamholt: the spa town and the fire hall.
-  // The mending house (red roof, west end) and the store (blue roof, east end), track WD-fjord.
+  // The mending house (red roof, west of the Great Steam) and the store (blue roof, east), track WD-fjord.
   ...T.mendingHouse('steamholt', {
     healer: 'Spa mender',
     greeting: ['A warm soak fixes most things. Let them in.'],
@@ -848,7 +866,7 @@ export const FJORD_TOWNSFOLK: readonly TownTrigger[] = [
       {
         speaker: 'Retired champion',
         lines: [
-          ['Rest before the hall and before the arena.', 'It’s free, and the door is just up the street.'],
+          ['Rest before the hall and before the arena.', 'It’s free, and the plaza is only a short walk.'],
         ],
       },
     ],
@@ -971,8 +989,11 @@ export const FJORD_SON_QUEST = sideQuest('fjord', {
   after: [['Eirik ate three bowls. Three!', 'That lens helps a Kindrel aim true.']],
 });
 
-export const FJORD_QUESTS = [FJORD_SON_QUEST.quest];
-export const FJORD_QUEST_FOLK: readonly TownTrigger[] = [...FJORD_SON_QUEST.triggers];
+export const FJORD_QUESTS = [FJORD_SON_QUEST.quest, ...FJORD_TOWNLIFE_QUESTS];
+export const FJORD_QUEST_FOLK: readonly TownTrigger[] = [
+  ...FJORD_SON_QUEST.triggers,
+  ...FJORD_TOWNLIFE_QUEST_FOLK,
+];
 
 export const FJORD_NPC_LIFE: readonly TownTrigger[] = [
   // ---- Gullwick, the first town: two gifts and the doubles tutor.

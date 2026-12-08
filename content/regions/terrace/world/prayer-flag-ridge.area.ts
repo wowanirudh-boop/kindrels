@@ -75,6 +75,8 @@ export const AREA = defineArea({
     // Services, townsfolk and travellers (track ENTRY-terrace).
     { kind: 'npc', id: 'pilgrim', x: 10, y: 19, facing: 'down' },
     { kind: 'npc', id: 'kite-flyer', x: 36, y: 21, facing: 'left' },
+    // Track TOWNLIFE-terrace: a visiting scholar measuring the wind (the doctor's lens makers).
+    { kind: 'npc', id: 'lens-scholar', x: 48, y: 12, facing: 'left' },
     {
       kind: 'sign',
       id: 'route-sign',

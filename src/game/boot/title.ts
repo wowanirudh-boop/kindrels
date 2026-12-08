@@ -249,6 +249,7 @@ export function mountTitle(
       grass: t.grassSpot(id, areas.ids, areas.lookup, (f) => g.db.forms.has(f)),
       trainer: t.trainerSpot(id, areas.ids, areas.lookup, g.db.trainers),
       sight: t.sightSpot(id, areas.ids, areas.lookup, g.db.trainers),
+      hall: t.hallSpot(id, areas.ids, areas.lookup),
     };
     window.__kindrelsTestStart = info;
     const spot = params.get('spot');
@@ -259,7 +260,9 @@ export function mountTitle(
           ? info.trainer
           : spot === 'sight'
             ? info.sight
-            : null;
+            : spot === 'hall'
+              ? info.hall
+              : null;
     if (at)
       g.world.set({
         ...g.world.get(),

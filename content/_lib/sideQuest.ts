@@ -42,6 +42,8 @@ export interface SideQuestDef {
   side: true;
   title: string;
   stages: readonly SideQuestStage[];
+  /** Who gave it, for the quest log (track TOWNLIFE-CORE). */
+  giver: { area: string; npc: string; speaker: string };
 }
 
 export type SideQuestFind =
@@ -169,6 +171,7 @@ export function sideQuest(region: RegionId, q: SideQuestSpec): SideQuest {
       region,
       side: true,
       title: q.title,
+      giver: { ...q.giver },
       stages: [
         { label: f.label, objective: { flag: found } },
         { label: q.returnLabel, objective: { flag: done } },

@@ -69,23 +69,38 @@ describe('a trainer says a battle is coming before it starts (FIX3a)', () => {
           .find((c) => c.cmd === 'say' && (c as { speaker?: string }).speaker !== undefined);
   };
 
-  it('every talk-to challenge opens with the battle line', () => {
+  /**
+   * The challenge box (BATTLE-INTRO, integrator ruling): exactly one box, the trainer's own
+   * intro, or the generic battle line for a trainer with none; never both, since the battle
+   * opens with its own "<Title> <Name> wants to battle.".
+   */
+  const defs = new Map(placedTrainers().map((p) => [String(p.def.id), p.def]));
+  const expected = (id: string): string[] => {
+    const def = defs.get(id);
+    if (!def) throw new Error(`no trainer ${id}`);
+    const own = def.intro.join(' ').trim();
+    return [own || CHALLENGE_LINE];
+  };
+
+  it('every talk-to challenge says, before the battle, the trainer’s intro (or the battle line without one)', () => {
     let checked = 0;
     for (const t of campaignTrainerTriggers()) {
       const say = firstSayBeforeBattle(t.script as Cmd[]);
       if (!say) continue; // a hall master: its own command
       checked++;
-      expect(say.lines?.[0], t.id).toBe(CHALLENGE_LINE);
+      expect(say.lines, t.id).toEqual(expected(t.id.replace(/^campaign-trainer-/, '')));
     }
     expect(checked).toBeGreaterThan(50);
   });
 
-  it('every sight challenge opens with the battle line', () => {
+  it('every sight challenge says, before the battle, the trainer’s intro (or the battle line without one)', () => {
     const cache = new AreaCache(withCampaignPlacements(contentAreaSources()));
     const sight = campaignSightTriggers((id) => cache.get(id));
     expect(sight.length).toBeGreaterThan(0);
     for (const t of sight)
-      expect(firstSayBeforeBattle(t.script as Cmd[])?.lines?.[0], t.id).toBe(CHALLENGE_LINE);
+      expect(firstSayBeforeBattle(t.script as Cmd[])?.lines, t.id).toEqual(
+        expected(t.id.replace(/^campaign-sight-/, '')),
+      );
     expect(placedTrainers().length).toBeGreaterThan(0);
   });
 });

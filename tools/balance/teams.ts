@@ -24,7 +24,7 @@ import {
   trainerId,
 } from '../../src/contracts/ids';
 import type { ItemDef } from '../../src/contracts/item';
-import type { AiTier, Difficulty, TrainerRole } from '../../src/contracts/trainer';
+import type { AiTier, Difficulty, TrainerPlan, TrainerRole } from '../../src/contracts/trainer';
 import { type AgentItems, type Beliefs, createAiAgent, makeBeliefs } from '../../src/engine/ai';
 import { presetIdFor, rulesFor } from '../../src/engine/battle/features';
 import { toBattleKindrel } from '../../src/engine/progression/kindrel';
@@ -174,7 +174,13 @@ const ITEMS = (): AgentItems => ({
 });
 
 /** A fresh AI agent (agents remember a battle, so make one per battle). */
-export function agent(tier: AiTier, id: string, seed: number, profile?: string): BattleAgent {
+export function agent(
+  tier: AiTier,
+  id: string,
+  seed: number,
+  profile?: string,
+  plan?: TrainerPlan,
+): BattleAgent {
   return createAiAgent(id, {
     tier,
     data: BALANCE_DATA,
@@ -183,5 +189,6 @@ export function agent(tier: AiTier, id: string, seed: number, profile?: string):
     beliefs: beliefs(),
     forms: CONTENT.forms,
     ...(profile ? { profile } : {}),
+    ...(plan ? { plan } : {}),
   });
 }

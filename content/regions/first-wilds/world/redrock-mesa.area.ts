@@ -73,6 +73,15 @@ export const AREA = defineArea({
     // NPC-REGION: new people and pickups.
     pickup(41, 8, 'dune-orb', { qty: 2 }),
     pickup(54, 5, 'remedy-tonic', { hidden: true }),
+    // Track TOWNLIFE-first-wilds: the route event.
+    { kind: 'npc', id: 'redrock-drover', x: 14, y: 17, facing: 'up' },
+    {
+      kind: 'sign',
+      id: 'cart-sign',
+      x: 12,
+      y: 18,
+      text: 'A fleet survey cart, sunk to its axle in the dunes.',
+    },
   ],
   habitats: [
     { habitatId: 'redrock-dunes', rect: [3, 7, 17, 11] },

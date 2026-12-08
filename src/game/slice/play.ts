@@ -35,6 +35,7 @@ import {
   registerCampaign,
   wakeGreeting,
 } from '../campaign/play';
+import { allRegionQuests } from '../campaign/regions';
 import { runShop } from '../campaign/shop';
 import { activeExpeditionSite, currentExpeditionEncounter } from '../endgame/expeditions';
 import {
@@ -130,6 +131,10 @@ export interface PlayTestApi {
   tune(i: number, patch: { level?: number; xpFill?: number; ep?: number; epToEvolve?: number }): void;
   /** Sets a story flag (track ECON's e2e: crests already won). */
   setFlag(name: string, value: boolean | number): void;
+  /** Every region quest's id (track TOWNLIFE-CORE's e2e). */
+  questIds(): string[];
+  /** Puts a quest at a stage through the script engine's `quest` command, as a giver would. */
+  quest(id: string, stage: number): Promise<void>;
   /** The mastery points of party member `i`'s learned moves, by move id. */
   mastery(i: number): Record<string, number>;
   /** Party Kindrel `i` as the save holds it. */
@@ -183,6 +188,8 @@ export interface PlayTestApi {
   trainerBattle(id: string, format: 'singles' | 'doubles'): Promise<string>;
   /** The Calls and combos the player chose in the last battle, turn by turn (track gap-combos). */
   lastCommands(): { calls: string[]; combos: string[] };
+  /** The battle log of the battle on screen, else of the last one (track BATTLE-INTRO). */
+  battleLog(): string[];
 }
 
 declare global {
@@ -303,6 +310,9 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
   let lastBattleSpeed = 0;
   /** The player's commands in the last battle (a test hook reads the Calls and combos used). */
   let lastCommands: TurnCommand[] = [];
+  /** The battle on screen, and the last battle's log (the `battleLog` test hook). */
+  let shownBattle: BattleView | null = null;
+  let lastBattleLog: string[] = [];
 
   let pending: Promise<void> = Promise.resolve();
   const save = (): Promise<void> => {
@@ -364,10 +374,13 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     // rests the partner and offers another try where the player stands.
     const practice = battleTip !== null;
     const tip = battleTip ? showBattleTip(battleTip) : null;
+    shownBattle = view;
     try {
       result = (await view.run()).result;
       lastCommands = result.commandLog.map(([own]) => own);
     } finally {
+      lastBattleLog = view.hud.logLines();
+      shownBattle = null;
       tip?.remove();
       view.dispose();
       game.scene.wake(WORLD_SCENE_KEY);
@@ -934,6 +947,13 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         flags[name] = value;
         g.flags.set(flags as never);
       },
+      questIds: () => allRegionQuests().map((q) => q.id),
+      quest: async (id, stage) => {
+        await systems?.scripts.run([{ cmd: 'quest', quest: id, stage }], {
+          region: 'hub',
+          source: 'test:quest',
+        });
+      },
       mastery: (i) => Object.fromEntries((g.party()[i]?.library ?? []).map((e) => [e.moveId, e.masteryPts])),
       tune: (i, patch) => {
         const party = g.party();
@@ -1036,6 +1056,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       }),
       trainerBattle: (id, format) =>
         systems ? systems.trainerBattle(id, 'trainer', format) : Promise.resolve('no world'),
+      battleLog: () => shownBattle?.hud.logLines() ?? [...lastBattleLog],
     };
 
   for (const s of game.scene.getScenes(true)) game.scene.stop(s.scene.key);

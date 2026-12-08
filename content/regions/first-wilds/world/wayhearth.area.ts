@@ -3,6 +3,8 @@
  * A small, friendly badlands village with no hall and no wild grass: a mending house (red roof)
  * a few steps from the gate, a store (blue roof), a hot spring and people who say where to go. The road runs east into Emberroot, the first hall
  * town. The region intro plays here once, on first entry (`world/scripts.ts`).
+ * Track TOWNLIFE-first-wilds: daub houses, steam vents round the spring, and the bathhouse south
+ * of the road, which can be entered; the spring keeper's quest starts here (`world/quests.ts`).
  */
 
 import { defineArea, withServices } from '../../../_lib';
@@ -19,12 +21,12 @@ const TOWN = defineArea({
   ground: [
     'llllllllllllllllllllllllllllllllllllllll',
     'lllbblbbblbbbblbbbbbbblbbblbbbblbbbblbll',
-    'lbbbbbbbbbbHHHHHHHbbbbbbbbbbbbHHHHHbbbll',
-    'llbbbbbbbbbHHHHHHHbbbbbbbbbbbbHHHHHbbbbl',
-    'lbbbbbbbbbbHHHHHHHbbbbbbTbbbbbHHHHHbbbbl',
-    'lbbHHHHHbbbHHHHHHHbbbbbbbbbbbbHHHHHbbbll',
-    'lbbHHHHHbbbHHHHHHHbPPPPPPPPbbbbbbbbbbbbl',
-    'llbHHHHHbbbHHHHHHHbPPPPPPPPbbbbbbbbbbbbl',
+    'lbbbbbbbbbbUUUUUUUbbbbbbbbbbbbUUUUUbbbll',
+    'llbbbbbbbbbUUUUUUUbbbbbbbbbbbbUUUUUbbbbl',
+    'lbbbbbbbbbbUUUUUUUbbbbbbTbbbbbUUUUUbbbbl',
+    'lbbUUUUUbbbUUUUUUUbbbbbbbbbbbbUUUUUbbbll',
+    'lbbUUUUUbbbUUUUUUUbPPPPPPPPbbbbbbbbbbbbl',
+    'llbUUUUUbbbUUUUUUUbPPPPPPPPbbbbbbbbbbbbl',
     'lbbbbbbbbbbbbbbbbbbPPPvPPPPbbbbbbbbbbbll',
     'lbzbbbbbbbbbbbbbbbbPPPPPPPPbbbbbbbbbTbbl',
     'lbbbbbbbbbbbbbbbbbbPPPPPPPPbbbbbbbbbbbbl',
@@ -33,13 +35,13 @@ const TOWN = defineArea({
     'l_______________________________________',
     'lbbbbbbbbbbbbbbbbbbbbb_bbbbbbbbbbbbbbbbl',
     'lbzbbbbbbbbbbbbbbbbbbb_bbbbbbbbbbbbbbbbl',
-    'lbbHHHHHHbbbbbbbbbbb~~~~~bbbHHHHHHbbbbbl',
-    'llbHHHHHHbbbHHHHHHbb~~~~~bbbHHHHHHbbbbbl',
-    'lbbHHHHHHbbbHHHHHHbb~~~~~bbbHHHHHHbbbbll',
-    'lbbHHHHHHbbbHHHHHHbbbbbbbbbbHHHHHHbbbbbl',
-    'lbbHHHHHHbbbHHHHHHbbbbbbbbbbHHHHHHMMMMbl',
+    'lbbUUUUUUbbbbbbbbbb&~~~~~&bbUUUUUUbbbbbl',
+    'llbUUUUUUbbbUUUUUUbb~~~~~bbbUUUUUUbbbbbl',
+    'lbbUUUUUUbbbUUUUUUbb~~~~~&bbUUUUUUbbbbll',
+    'lbbUUUUUUbbbUUUUUUbbbbbbbbbbUUUUUUbbbbbl',
+    'lbbUUUUUUbbbUUDUUUbbbbbbbbbbUUUUUUMMMMbl',
     'llbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbMMMMbl',
-    'lbbbbbbbbbvbbbbbbbbbbbbbbbbbbbbbbbMMMMll',
+    'lbbbbbbbbbvbbbbbbbbbbbbbbbbbbQQQQQMMMMll',
     'lbbbbbbbbbbbbbbbbbbbbbbbbvbbbbbbbbbbbbbl',
     'llbblbbblbbblbbbblbbblbbbbblbblbbbblbbll',
     'llllllllllllllllllllllllllllllllllllllll',
@@ -74,6 +76,13 @@ const TOWN = defineArea({
   ],
   warps: [
     { id: 'hub-gate', x: 0, y: 12, to: { areaId: 'campus', warpId: 'first-wilds-arch' }, exit: 'right' },
+    {
+      id: 'bath-door',
+      x: 14,
+      y: 20,
+      to: { areaId: 'wayhearth-bathhouse', warpId: 'entrance' },
+      exit: 'down',
+    },
   ],
   seams: [{ edge: 'right', areaId: 'emberroot', offset: 4, range: [11, 14] }],
   gates: [

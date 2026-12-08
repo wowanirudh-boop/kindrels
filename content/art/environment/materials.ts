@@ -424,6 +424,13 @@ export const MATERIALS: Readonly<Record<string, MaterialSpec>> = {
   'mending-roof': s('roof', 'care'),
   'store-house': m('building', 'store'),
   'store-roof': s('roof', 'store'),
+  // Service buildings in the town's own walls (track TOWNLIFE-CORE); roof and awning unchanged.
+  'mending-house-stilt': m('building', 'care:stilt'),
+  'mending-house-adobe': m('building', 'care:adobe'),
+  'mending-house-brick': m('building', 'care:brick'),
+  'store-house-stilt': m('building', 'store:stilt'),
+  'store-house-adobe': m('building', 'store:adobe'),
+  'store-house-brick': m('building', 'store:brick'),
   // Their doors stand on a plank threshold, so a house on stilts never shows water in its door.
   'service-door': { ...s('door'), under: 'planks' },
   lighthouse: p('lighthouse'),
@@ -435,6 +442,20 @@ export const MATERIALS: Readonly<Record<string, MaterialSpec>> = {
   'sluice-weir': p('weir', 'water'),
   'aqueduct-pier': p('pillar', undefined, 'aqueduct'),
   counter: p('counter'),
+  // Service-room furnishing (track TOWNLIFE-CORE, content/_lib/interiors.ts).
+  'interior-planks': g('planks'),
+  'interior-tiles': g('tiles'),
+  'interior-stone': g('paving'),
+  'interior-carpet': g('carpet'),
+  bench: p('fence'),
+  'crate-stack': p('boulder', undefined, 'block'),
+  'interior-pillar': p('pillar'),
+  hearth: p('brazier'),
+  table: p('counter', undefined, 'desk'),
+  shelf: p('counter', undefined, 'desk'),
+  planter: p('flowerbed'),
+  lamp: p('brazier', undefined, 'lamp'),
+  drape: p('curtain'),
   desk: p('counter', undefined, 'desk'),
   fence: p('fence'),
   'prayer-flags': p('flags'),
@@ -446,6 +467,13 @@ export const MATERIALS: Readonly<Record<string, MaterialSpec>> = {
   'arena-stand': m('stand'),
   'arena-stands': m('stand'),
   roof: s('roof'),
+  // House roofs a town can mix (track TOWNLIFE-CORE): one colour per key in an area, so a town
+  // with slate, turf and tile roofs keys each one apart.
+  'roof-slate': s('roof'),
+  'roof-turf': s('roof'),
+  'roof-tile': s('roof'),
+  'roof-thatch': s('roof'),
+  'roof-copper': s('roof'),
   // Ways in, out, up and down.
   door: s('door'),
   stair: s('stairs-down'),

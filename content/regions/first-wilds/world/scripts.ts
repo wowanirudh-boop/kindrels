@@ -11,6 +11,7 @@ import type { RegionId } from '../../../../src/contracts/ids';
 import type { EventCmd } from '../../../../src/contracts/story';
 import { sideQuest } from '../../../_lib/sideQuest';
 import { hallWon, react, type TownTrigger, townsfolkFor } from '../../../_lib/townsfolk';
+import { TOWNLIFE_QUEST_FOLK, TOWNLIFE_QUESTS } from './quests';
 
 export interface EnterAreaHook {
   id: string;
@@ -149,6 +150,7 @@ const CREST = {
 export const FIRST_WILDS_TOWNSFOLK: readonly TownTrigger[] = [
   // Wayhearth: the gate village (track ENTRY-first-wilds). No hall; every line points somewhere.
   ...T.mendingHouse('wayhearth', {
+    healer: 'Healer Agnes',
     greeting: ['Welcome in! Long trip from the gate?', 'Let me see your Kindrels.'],
     farewell: ['All rested. Come back whenever they’re tired. It’s free.'],
     folk: [
@@ -386,23 +388,6 @@ export const FIRST_WILDS_TOWNSFOLK: readonly TownTrigger[] = [
   ),
   T.folk(
     'wayhearth',
-    'wayhearth-spring-keeper',
-    'Spring keeper',
-    react(
-      {
-        lines: [
-          ['The spring is warm all year. Badland Kindrels come to soak at dusk.'],
-          ['Look, but don’t swim. It’s their bath, not ours.'],
-        ],
-      },
-      {
-        flag: NEST_HELD,
-        lines: [['A mother and two hatchlings came to soak last night.', 'First time since the fleet came.']],
-      },
-    ),
-  ),
-  T.folk(
-    'wayhearth',
     'wayhearth-traveller',
     'Traveller Sol',
     react(
@@ -427,6 +412,7 @@ export const FIRST_WILDS_TOWNSFOLK: readonly TownTrigger[] = [
 
   // Emberroot: the gate town on the badlands.
   ...T.mendingHouse('emberroot', {
+    healer: 'Healer Brannoch',
     greeting: ['Ash in the lungs, ash in the fur.', 'Let me see your Kindrels.'],
     farewell: ['There. Warm through, like a stone left by the vent.'],
     folk: [
@@ -602,6 +588,7 @@ export const FIRST_WILDS_TOWNSFOLK: readonly TownTrigger[] = [
 
   // Stonecircle: the crossroads of the plains, and the alliance's camp.
   ...T.mendingHouse('stonecircle', {
+    healer: 'Healer Maud',
     greeting: [
       'Every road in the Wilds crosses here,',
       'and every traveller limps in tired. Let me see them.',
@@ -767,6 +754,7 @@ export const FIRST_WILDS_TOWNSFOLK: readonly TownTrigger[] = [
 
   // Mirror Lake: the glacier-lake town.
   ...T.mendingHouse('mirror-lake', {
+    healer: 'Healer Sigrid',
     greeting: ['Cold hands, warm Kindrels. That’s the rule by the lake.', 'Let me see to them.'],
     farewell: ['All well. The lake will show you looking better already.'],
     folk: [
@@ -878,6 +866,7 @@ export const FIRST_WILDS_TOWNSFOLK: readonly TownTrigger[] = [
 
   // Reedmouth: the estuary town.
   ...T.mendingHouse('reedmouth', {
+    healer: 'Healer Tove',
     greeting: ['Salt in the wounds, they say. Here it’s only salt.', 'Let me rinse them off.'],
     farewell: ['Rested. The tide’s turning, too. A good time to travel.'],
     folk: [
@@ -917,6 +906,26 @@ export const FIRST_WILDS_TOWNSFOLK: readonly TownTrigger[] = [
       },
     ],
   }),
+  T.folk(
+    'reedmouth',
+    'reedmouth-beacon-keeper',
+    'Beacon keeper Osk',
+    react(
+      {
+        lines: [
+          [
+            'I light the old beacon every dusk. Have for forty years.',
+            'Fleet ships steer by it now. I light it anyway.',
+          ],
+          ['A light doesn’t choose who it helps. That’s the point of a light.'],
+        ],
+      },
+      {
+        flag: 'first-wilds-story-done',
+        lines: [['The fleet’s ships are leaving by my light.', 'Same light. Better use.']],
+      },
+    ),
+  ),
   T.folk(
     'reedmouth',
     'reedmouth-keeper',
@@ -1007,6 +1016,7 @@ export const FIRST_WILDS_TOWNSFOLK: readonly TownTrigger[] = [
 
   // Rootgather: the village between the roots.
   ...T.mendingHouse('rootgather', {
+    healer: 'Healer Elowen',
     greeting: ['The roots keep the village warm and the Kindrels calm.', 'Sit, let them rest.'],
     farewell: ['Rested and rooted. Go gently under the big trees.'],
     folk: [
@@ -1202,13 +1212,6 @@ export const FIRST_WILDS_TOWNSFOLK: readonly TownTrigger[] = [
       },
     ),
   ),
-  T.folk('reedmouth', 'reedmouth-net-mender', 'Net mender', [
-    ['Reedmouth eats fish, sells fish and talks about fish.', 'We’re very proud of the fish.'],
-    [
-      'Rootgather is east, past the edge of the big forest.',
-      'Bring the grapple line. The roots there are tall.',
-    ],
-  ]),
   T.folk(
     'rootgather',
     'rootgather-hall-watcher',
@@ -1336,7 +1339,7 @@ export const FIRST_WILDS_NPC_LIFE: readonly TownTrigger[] = [
   ]),
 
   // One gift in every other town, fit for the Wilds' level band.
-  T.gift('emberroot', 'emberroot-kiln-smith', 'Kiln-smith Doro', {
+  T.gift('emberroot-forge', 'emberroot-kiln-smith', 'Kiln-smith Doro', {
     before: [['Ember Orbs from my own kiln. Tuned for hot lands.', 'Take a few for Cinderfall Road.']],
     item: 'ember-orb',
     qty: 4,
@@ -1373,7 +1376,7 @@ export const FIRST_WILDS_NPC_LIFE: readonly TownTrigger[] = [
 export const APPRENTICE_QUEST = sideQuest('first-wilds', {
   id: 'quiet-apprentice',
   title: 'The quiet apprentice',
-  giver: { area: 'stonecircle', npc: 'stonecircle-tale-keeper', speaker: 'Tale-keeper Orsolya' },
+  giver: { area: 'stonecircle-lore-house', npc: 'stonecircle-tale-keeper', speaker: 'Tale-keeper Orsolya' },
   ask: [
     ['My apprentice went to copy the old bones', 'at the Fossil Cliffs. He promised a letter.'],
     ['Nothing for weeks. Could you see that he’s well?', 'The cliffs are south, past Redrock Mesa.'],
@@ -1398,5 +1401,321 @@ export const APPRENTICE_QUEST = sideQuest('first-wilds', {
   reward: { item: 'bright-rekindle', qty: 2 },
   after: [['Older than my stories, he says. Cheeky boy.', 'I’ll have to write new ones.']],
 });
-export const FIRST_WILDS_QUESTS = [APPRENTICE_QUEST.quest];
-export const FIRST_WILDS_QUEST_FOLK: readonly TownTrigger[] = [...APPRENTICE_QUEST.triggers];
+export const FIRST_WILDS_QUESTS = [APPRENTICE_QUEST.quest, ...TOWNLIFE_QUESTS];
+export const FIRST_WILDS_QUEST_FOLK: readonly TownTrigger[] = [
+  ...APPRENTICE_QUEST.triggers,
+  ...TOWNLIFE_QUEST_FOLK,
+];
+
+// TOWNLIFE-first-wilds: the people of the new rooms and the route events. Quest givers and the
+// people of a quest's middle step get their scripts from `./quests` (`TOWNLIFE_QUEST_FOLK`).
+const FW_ARRIVED = 'first-wilds-arrived';
+export const FIRST_WILDS_TOWNLIFE_FOLK: readonly TownTrigger[] = [
+  // Wayhearth: the bathhouse and the store's porter.
+  T.folk('wayhearth-bathhouse', 'wayhearth-bath-attendant', 'Bath attendant Rui', [
+    [
+      'The spring feeds this pool before it reaches the village.',
+      'Kindrels first, then people. Spring rule.',
+    ],
+    ['If the water’s cool today, blame the fleet’s ash.', 'Ottilie by the spring is trying to fix it.'],
+  ]),
+  T.folk(
+    'wayhearth-bathhouse',
+    'wayhearth-soaker',
+    'Soaking hiker',
+    react(
+      { lines: [['Two weeks on the fleet’s ship, then this.', 'I may never leave the water again.']] },
+      {
+        flag: 'first-wilds-quest-spring-brother-done',
+        lines: [['Warm again! Whoever fixed the channel,', 'I owe them a very long, very wet hug.']],
+      },
+    ),
+  ),
+  T.folk('wayhearth-store', 'wayhearth-store-porter', 'Porter’s boy', [
+    [
+      'Those crates are the quartermaster’s spare orbs.',
+      'She says every traveller gets a pouch. Ask her outside.',
+    ],
+  ]),
+
+  // Emberroot: the forge and the store.
+  T.folk(
+    'emberroot-forge',
+    'emberroot-forge-apprentice',
+    'Forge apprentice',
+    react(
+      {
+        lines: [
+          ['Master Doro fires orbs in the north kiln.', 'The south one’s for tools. Never mix them up.'],
+          ['Since the fleet capped the east vent, both kilns run cold.', 'Bettina outside is furious.'],
+        ],
+      },
+      {
+        flag: 'first-wilds-quest-capped-vent-found',
+        emote: '♪',
+        lines: [['The kilns are roaring again! Feel that heat!', 'Bettina says you beat the surveyor flat.']],
+      },
+    ),
+  ),
+  T.folk('emberroot-store', 'emberroot-orb-tester', 'Orb tester', [
+    ['I test every orb from Doro’s kiln by hand.', 'This one’s fine. So is this one. And this one.'],
+    ['Ember Orbs work best in hot country.', 'Out on the plain, buy Summit Orbs instead.'],
+  ]),
+
+  // Stonecircle: the lore house and the store.
+  T.folk(
+    'stonecircle-lore-house',
+    'stonecircle-lore-listener',
+    'Lore listener',
+    react(
+      {
+        lines: [
+          [
+            'Orsolya says the circle was raised round the Speaking Stone',
+            'by people who knew the Kindrels first.',
+          ],
+        ],
+      },
+      {
+        flag: 'first-wilds-alliance',
+        lines: [
+          [
+            'A whole camp round the Speaking Stone again!',
+            'Orsolya says this is a story she’ll tell for years.',
+          ],
+        ],
+      },
+    ),
+  ),
+  T.folk('stonecircle-store', 'stonecircle-supply-runner', 'Supply runner', [
+    ['I carry salves out to the camp by the stone.', 'Rafe hands them out faster than I can run.'],
+  ]),
+
+  // Mirror Lake: the store.
+  T.folk(
+    'mirror-lake-store',
+    'mirror-lake-lamp-buyer',
+    'Lamp buyer',
+    react(
+      {
+        lines: [
+          [
+            'The Star Watch lamp went out. Nobody sells Glow Amber.',
+            'Hedda’s asking travellers to look by the tarn.',
+          ],
+        ],
+      },
+      {
+        flag: 'first-wilds-quest-star-amber-done',
+        lines: [
+          ['The Watch is lit again. I saw it from the ice last night.', 'Like a second moon on the lake.'],
+        ],
+      },
+    ),
+  ),
+
+  // Reedmouth: the boat shed and the store.
+  T.folk(
+    'reedmouth-boat-shed',
+    'reedmouth-boat-builder',
+    'Boat-builder Sten',
+    react(
+      {
+        lines: [
+          [
+            'The fleet took every boat in Reedmouth. Every one.',
+            'So I build a new one. One plank at a time.',
+          ],
+          [
+            'When she floats, she’s for the whole town.',
+            'Nobody requisitions a boat that belongs to everyone.',
+          ],
+        ],
+      },
+      {
+        flag: 'first-wilds-story-done',
+        emote: '♪',
+        lines: [
+          [
+            'The fleet is sending our boats back! All of them!',
+            'I’m finishing this one anyway. She deserves the water.',
+          ],
+        ],
+      },
+    ),
+  ),
+  T.folk('reedmouth-boat-shed', 'reedmouth-builder-kid', 'Builder’s kid', [
+    ['I hold the nails. That’s my job. It’s an important job.'],
+  ]),
+  T.folk('reedmouth-store', 'reedmouth-rope-seller', 'Rope seller', [
+    ['Rope sells well since the fleet came. Everyone’s tying things down.'],
+    ['Shore Orbs catch best by the water. The reeds hide the strong ones.'],
+  ]),
+
+  // Rootgather: the root-singer's house and the store.
+  T.folk('rootgather-root-house', 'rootgather-singer-grandson', 'Wenna’s grandson', [
+    ['Gran hears the roots. I hear Gran. That’s how it works.'],
+    ['She hasn’t sung since the fleet went to the great tree.', 'The house is too quiet.'],
+  ]),
+  T.folk('rootgather-store', 'rootgather-seed-sorter', 'Seed sorter', [
+    ['Moss seed, fern seed, and seed nobody can name.', 'The last kind grows the best.'],
+    ['Canopy Orbs catch best under the big trees.'],
+  ]),
+
+  // Route events: people the region's trouble has put on the road.
+  T.folk(
+    'dawnstep-plain',
+    'dawnstep-runaway',
+    'Runaway conscript',
+    react(
+      {
+        lines: [
+          [
+            'Don’t tell the fleet you saw me. Please.',
+            'They drafted my Kindrel and me together. I walked away.',
+          ],
+          ['The Order camp is at Stonecircle, east. I’m afraid to go.', 'What if they send me back?'],
+        ],
+      },
+      {
+        flag: FW_ARRIVED,
+        lines: [
+          [
+            'You met the Steward? Is she as hard as they say?',
+            'Maybe I’ll go to Stonecircle. Maybe tomorrow.',
+          ],
+        ],
+      },
+      {
+        flag: 'first-wilds-alliance',
+        emote: '!',
+        lines: [
+          [
+            'Rafe at the camp said I could stay. Just like that.',
+            'I’m going. My Kindrel is already halfway there.',
+          ],
+        ],
+      },
+    ),
+  ),
+  T.folk(
+    'rimewind-pass',
+    'rimewind-rope-warden',
+    'Order rope warden',
+    react(
+      {
+        lines: [
+          [
+            'The fleet cut the old ropes on this cliff to slow us down.',
+            'Only a grapple line gets you up now.',
+          ],
+          ['There’s one in the cairn on Cinderfall Road.', 'The Order leaves it there for travellers.'],
+        ],
+      },
+      {
+        flag: 'first-wilds-alliance',
+        lines: [
+          ['The alliance sent rope. I’ll have new holds up by spring.', 'Until then, the grapple line.'],
+        ],
+      },
+    ),
+  ),
+  T.folk(
+    'redrock-mesa',
+    'redrock-drover',
+    'Survey drover',
+    react(
+      {
+        lines: [
+          [
+            'My cart’s axle-deep in the dunes. Fleet survey cart.',
+            'Full of stakes for the Fossil Cliffs dig.',
+          ],
+          ['Dune treads would have saved me. Stonecircle’s trader has them.'],
+        ],
+      },
+      {
+        flag: 'first-wilds-fossils-read',
+        lines: [
+          [
+            'The dig’s called off. My cart can stay in the sand.',
+            'I’m a drover, not a soldier. I’m going home.',
+          ],
+        ],
+      },
+    ),
+  ),
+  T.folk(
+    'brackwater-estuary',
+    'brackwater-ferry-keeper',
+    'Ferry keeper Annick',
+    react(
+      {
+        lines: [
+          ['This was the Reedmouth ferry landing. The fleet took the ferry.', 'Cut the rope clean through.'],
+          [
+            'You want across? A reed skiff from Stonecircle’s ferrywright',
+            'will carry you. That’s all that crosses now.',
+          ],
+        ],
+      },
+      {
+        flag: 'first-wilds-story-done',
+        emote: '♪',
+        lines: [
+          [
+            'The ferry’s coming back! The fleet’s returning the boats.',
+            'I’ve kept the rope waiting for her.',
+          ],
+        ],
+      },
+    ),
+  ),
+  T.folk(
+    'greatroot-fringe',
+    'greatroot-order-scout',
+    'Order scout',
+    react(
+      {
+        lines: [
+          [
+            'Keep your voice down. A fleet picket holds the far path.',
+            'Past the root wall, by the forest road east.',
+          ],
+          ['They let no one through to Rootgather without a fight.', 'I’m counting how many there are.'],
+        ],
+      },
+      {
+        flag: 'first-wilds-story-done',
+        lines: [
+          ['The picket packed up this morning. Not a word.', 'I counted them out. Same number as came in.'],
+        ],
+      },
+    ),
+  ),
+  T.folk(
+    'heartwood',
+    'heartwood-straggler',
+    'Fleet straggler',
+    react(
+      {
+        lines: [
+          [
+            'I fell out of the drill column. My Kindrel wouldn’t march.',
+            'It sat down by these pools and wouldn’t move.',
+          ],
+          ['I’ve sat down with it. I don’t think I’m going back.'],
+        ],
+      },
+      {
+        flag: 'first-wilds-story-done',
+        lines: [
+          [
+            'The Marshal surrendered, they say. I didn’t see it.',
+            'I was here, by the pools, where my Kindrel wanted to be.',
+          ],
+        ],
+      },
+    ),
+  ),
+];

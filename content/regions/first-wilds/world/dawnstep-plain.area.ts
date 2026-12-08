@@ -68,6 +68,8 @@ export const AREA = defineArea({
     // NPC-REGION: new people and pickups.
     pickup(43, 5, 'meadow-orb', { qty: 2 }),
     pickup(58, 21, 'whole-tonic', { hidden: true }),
+    // Track TOWNLIFE-first-wilds: the route event.
+    { kind: 'npc', id: 'dawnstep-runaway', x: 38, y: 12, facing: 'left' },
   ],
   habitats: [
     { habitatId: 'dawnstep-longgrass', rect: [3, 19, 10, 9] },

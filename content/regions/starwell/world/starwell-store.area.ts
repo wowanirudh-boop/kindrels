@@ -1,7 +1,28 @@
-/** Starwell's store (track WD-starwell): the shared interior from `content/_lib/services.ts`. */
-import { defineArea, storeArea } from '../../../_lib';
-import { withStoreRegular } from './store-regular';
+/**
+ * Starwell's store (track TOWNLIFE-starwell): instrument shelves and astra crystals, the corners
+ * cut round like the dome's.
+ */
+import { defineArea } from '../../../_lib';
+import { storeRoom } from './interiors';
 
 export const AREA = defineArea(
-  withStoreRegular(storeArea({ town: 'starwell', regionId: 'starwell', name: 'Starwell' })),
+  storeRoom('starwell', {
+    ground: [
+      '#############',
+      '##SSS...SSS##',
+      '#...........#',
+      '#kkkkk.kkkkk#',
+      '#...........#',
+      '#X..S...S..X#',
+      '#...S...S...#',
+      '#...........#',
+      '##.........##',
+      '######D######',
+    ],
+    clerk: { x: 6, y: 3 },
+    shopper: { x: 9, y: 7, facing: 'up' },
+    regular: { x: 2, y: 7, facing: 'right' },
+    notice: { x: 1, y: 4 },
+    local: { x: 10, y: 8, text: 'Spare lens caps, star charts (copies), orbs. Ask before touching.' },
+  }),
 );

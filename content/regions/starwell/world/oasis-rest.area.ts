@@ -1,8 +1,13 @@
 /**
  * Oasis Rest (track R3; world-regions draft §9): the caravan town at the spring. The main road
- * comes in from Wayspring, the gate village to the west (track ENTRY-starwell). The trader's counter hands over
- * the Dune Treads. The road runs east into Glass Dunes, north onto the steppe and south to the salt
- * lake; Nightwatch Hall (the night battlefield) stands in the north-east.
+ * comes in from Wayspring, the gate village to the west (track ENTRY-starwell). The trader's stall
+ * hands over the Dune Treads. Roads run east into Glass Dunes, north onto the steppe and south to
+ * the salt lake; Nightwatch Hall (the night battlefield) stands in the north-east.
+ *
+ * Layout (track TOWNLIFE-starwell): a ring. A ring road circles the broad shade pool and its palm
+ * island, and the four roads leave it like spokes. Each quarter is its own place: the keeper's
+ * well house and the mending house (north-west), the hall between its lamps (north-east), the
+ * caravan market and the store (south-east), the date grove and the trader (south-west).
  */
 import { defineArea, withServices } from '../../../_lib';
 import { pickup } from '../../../_lib/pickups';
@@ -18,65 +23,73 @@ const TOWN = defineArea({
   ground: [
     '##############....____....##############',
     '#.................____.................#',
-    '#.................____......WWWWWWWW...#',
-    '#...Y........Y....____......WWWWWWWW...#',
-    '#....~~~~~~~~.....____......WWWWWWWW...#',
-    '#....~~~~~~~~.....____......WWWWWWWW...#',
-    '#....~~~~~~~~.....____......WWWDWWWW...#',
-    '#....~~~~~~~~.....____.................#',
-    '#....~~~~~~~~.....____.....HHHHH..HHHH.#',
-    '#...Y........Y....____.....HHHHH..HHHH.#',
-    '#.......Y.........____.....HHHHH..HHHH.#',
-    '#.................____..................',
-    '________________________________________',
-    '________________________________________',
-    '________________________________________',
-    '#........_........____..................',
-    '#........_........____..................',
-    '#..HHHHHH_.kkkkkkk____.................#',
-    '#..HHHHHH_........____......HHHHH......#',
-    '#..HHHHHH_........____......HHHHH......#',
-    '#..HHHHHH_........____......HHHHH......#',
-    '#..Y....._....Y...____......kk.kk......#',
-    '#..HHHHH._HHHH....____.................#',
-    '#..HHHHH._HHHH....____.................#',
-    '#..HHHHH._HHHH....____.................#',
-    '#........_........____.................#',
+    '#.......HHHH......____.......WWWWWWWW..#',
+    '#.......HHHH......____.......WWWWWWWW..#',
+    '#.......HDHH......____.......WWWWWWWW..#',
+    '#.................____.......WWWWWWWW..#',
+    '#.................____......KWWWDWWWWK.#',
+    '#...........________________...........#',
+    '#.....Z....._.............._...........#',
+    '#..........._.Y.~~~~~~~~.Y._...........#',
+    '#..........._..~~~~~~~~~~.._...........#',
+    '#..........._Y.~~~~~~~~~~.._............',
+    '_____________..~~~~~~~~~~.._............',
+    '_____________..~~~~YY~~~~.._____________',
+    '_____________..~~~~YY~~~~.._____________',
+    '#..........._..~~~~~~~~~~.._............',
+    '#..........._..~~~~~~~~~~.Y_............',
+    '#...kk......_..~~~~~~~~~~.._...........#',
+    '#..........._.Y.~~~~~~~~.Y._...........#',
+    '#..........._.............._...........#',
+    '#...........________________...........#',
+    '#.Y..Y..Y.........____.................#',
+    '#.................____.................#',
+    '#.................____.................#',
+    '#.Y..Y..Y..Y......____......!kkk..kkk!.#',
+    '#.................____.................#',
     '#.................____.................#',
     '##############....____....##############',
   ],
   overhead: [
     '                                        ',
     '                                        ',
-    '                            RRRRRRRR    ',
-    '                            RRRRRRRR    ',
-    '                            RRRRRRRR    ',
-    '                            RRRRRRRR    ',
-    '                                        ',
-    '                                        ',
-    '                           RRRRR  RRRR  ',
-    '                           RRRRR  RRRR  ',
-    '                           RRRRR        ',
+    '        RRRR                 RRRRRRRR   ',
+    '        RRRR                 RRRRRRRR   ',
+    '                             RRRRRRRR   ',
+    '                             RRRRRRRR   ',
     '                                        ',
     '                                        ',
     '                                        ',
     '                                        ',
     '                                        ',
     '                                        ',
-    '   RRRRRR                               ',
-    '   RRRRRR                               ',
-    '   RRRRRR                               ',
-    '   RRRRRR                               ',
     '                                        ',
-    '          RRRR                          ',
-    '          RRRR                          ',
+    '                                        ',
+    '                                        ',
+    '                                        ',
+    '                                        ',
+    '                                        ',
+    '                                        ',
+    '                                        ',
+    '                                        ',
+    '                                        ',
+    '                                        ',
+    '                                        ',
     '                                        ',
     '                                        ',
     '                                        ',
     '                                        ',
   ],
   warps: [
-    { id: 'hall-door', x: 31, y: 6, to: { areaId: 'nightwatch-hall', warpId: 'entrance' }, exit: 'down' },
+    { id: 'hall-door', x: 32, y: 6, to: { areaId: 'nightwatch-hall', warpId: 'entrance' }, exit: 'down' },
+    // The keeper's well house over the town well (track TOWNLIFE-starwell).
+    {
+      id: 'well-house-door',
+      x: 9,
+      y: 4,
+      to: { areaId: 'oasis-rest-well-house', warpId: 'entrance' },
+      exit: 'down',
+    },
   ],
   seams: [
     // West: Wayspring, the gate village, and the hub arch beyond it (track ENTRY-starwell).
@@ -86,9 +99,9 @@ const TOWN = defineArea({
     { edge: 'down', areaId: 'salt-lake-shore', offset: 0, range: [14, 26] },
   ],
   objects: [
-    { kind: 'item', id: 'treads-crate', x: 16, y: 18, itemId: 'dune-treads', via: 'npc' },
-    { kind: 'npc', id: 'trader', x: 14, y: 18, facing: 'up' },
-    { kind: 'npc', id: 'oasis-keeper', x: 10, y: 11, facing: 'down' },
+    { kind: 'item', id: 'treads-crate', x: 8, y: 17, itemId: 'dune-treads', via: 'npc' },
+    { kind: 'npc', id: 'trader', x: 6, y: 17, facing: 'down' },
+    { kind: 'npc', id: 'oasis-keeper', x: 7, y: 8, facing: 'down' },
     {
       kind: 'sign',
       id: 'town-sign',
@@ -96,29 +109,29 @@ const TOWN = defineArea({
       y: 11,
       text: 'Oasis Rest. The first hall is Canyonmouth Hall: east, over the Glass Dunes.',
     },
-    { kind: 'sign', id: 'trader-sign', x: 12, y: 16, text: 'Trader: wide-soled dune treads.' },
-    { kind: 'sign', id: 'hall-sign', x: 29, y: 7, text: 'Nightwatch Hall: the night battlefield.' },
+    { kind: 'sign', id: 'trader-sign', x: 3, y: 18, text: 'Trader: wide-soled dune treads.' },
+    { kind: 'sign', id: 'hall-sign', x: 30, y: 7, text: 'Nightwatch Hall: the night battlefield.' },
     // Townsfolk (track TOWNS). The healer and clerk work indoors (see `withServices` below).
     {
       kind: 'sign',
       id: 'pool-sign',
-      x: 13,
-      y: 6,
+      x: 14,
+      y: 8,
       text: 'The shade pool. Young Kindrels sleep here: walk softly.',
     },
-    { kind: 'npc', id: 'oasis-nomad', x: 24, y: 10, facing: 'left', wander: { radius: 2 } },
-    { kind: 'npc', id: 'petition-courier', x: 25, y: 16, facing: 'left', wander: { radius: 2 } },
+    { kind: 'npc', id: 'oasis-nomad', x: 26, y: 11, facing: 'left', wander: { radius: 2 } },
+    { kind: 'npc', id: 'petition-courier', x: 24, y: 22, facing: 'left', wander: { radius: 2 } },
     // More townsfolk (track ENTRY-starwell).
-    { kind: 'npc', id: 'pool-child', x: 14, y: 5, facing: 'left', wander: { radius: 1 } },
-    { kind: 'npc', id: 'hall-watcher', x: 36, y: 7, facing: 'left' },
-    { kind: 'npc', id: 'dune-guide', x: 35, y: 16, facing: 'left' },
+    { kind: 'npc', id: 'pool-child', x: 13, y: 15, facing: 'left', wander: { radius: 1 } },
+    { kind: 'npc', id: 'hall-watcher', x: 35, y: 8, facing: 'left' },
+    { kind: 'npc', id: 'dune-guide', x: 36, y: 12, facing: 'left' },
     // NPC-REGION: living NPCs (gifts, the quest, pickups).
-    { kind: 'npc', id: 'oasis-cook', x: 20, y: 16, facing: 'down' },
-    { kind: 'npc', id: 'well-digger', x: 22, y: 4, facing: 'down' },
+    { kind: 'npc', id: 'oasis-cook', x: 15, y: 22, facing: 'down' },
+    { kind: 'npc', id: 'well-digger', x: 14, y: 4, facing: 'down' },
     pickup(1, 26, 'keen-orb', { hidden: true }),
   ],
   spawn: { x: 2, y: 13, facing: 'right' },
 });
 
 /** The mending house and the store (track WD-starwell, owner direction v0.62). */
-export const AREA = withServices(TOWN, { care: { x: 3, y: 21 }, store: { x: 28, y: 18 } });
+export const AREA = withServices(TOWN, { care: { x: 2, y: 2 }, store: { x: 30, y: 17 } });
