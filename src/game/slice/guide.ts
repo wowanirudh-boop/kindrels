@@ -29,6 +29,8 @@ export interface HintRow {
   actions: readonly InputAction[];
   touch: string;
   label: string;
+  /** The label on a touch screen, when it differs (Run is a toggle there). */
+  touchLabel?: string;
 }
 
 export interface Guide {
@@ -312,7 +314,7 @@ export function createGuide(kit: Kit, o: { top: string }): Guide {
                   h('span', { style: { margin: '0 4px', opacity: '0.7' } }, 'or'),
                   keyCap(r.touch),
                 ),
-            h('span', {}, r.label),
+            h('span', {}, touch ? (r.touchLabel ?? r.label) : r.label),
           ),
         ),
       );

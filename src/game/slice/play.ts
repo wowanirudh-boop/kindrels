@@ -273,7 +273,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     hud?.guide.showHints(
       [
         { actions: ['up', 'left', 'down', 'right'], touch: 'Stick', label: 'Move' },
-        { actions: ['run'], touch: 'Run', label: 'Hold to run' },
+        { actions: ['run'], touch: 'Run', label: 'Hold to run', touchLabel: 'Tap to run, tap again to walk' },
         { actions: ['confirm'], touch: 'A', label: 'Talk, read signs' },
         { actions: ['menu'], touch: '☰', label: 'Menu: party, bag, map and what’s next' },
       ],
@@ -299,7 +299,14 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     walked = 0;
     reminders++;
     hud?.guide.showHints(
-      [{ actions: ['run'], touch: 'Run', label: 'Hold to run and cover ground faster' }],
+      [
+        {
+          actions: ['run'],
+          touch: 'Run',
+          label: 'Hold to run and cover ground faster',
+          touchLabel: 'Tap Run to cover ground faster',
+        },
+      ],
       6000,
     );
   };
