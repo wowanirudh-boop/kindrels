@@ -346,7 +346,7 @@ describe('Sky Shelf faction battles', () => {
 });
 
 describe('Sky Shelf championship', () => {
-  it('has a High Council of four and a champion at the top of the band', () => {
+  it('has a High Council of four and a champion at its ruled position', () => {
     expect(SKY_SHELF_COUNCIL).toHaveLength(4);
     for (const c of SKY_SHELF_COUNCIL) {
       expect(c.role).toBe('councillor');
@@ -357,8 +357,9 @@ describe('Sky Shelf championship', () => {
       expect(c.team.members.length).toBeLessThanOrEqual(8);
     }
     expect(SKY_SHELF_CHAMPION.role).toBe('champion');
-    expect(SKY_SHELF_CHAMPION.relLevel).toEqual([1000, 1000]);
-    expect(SKY_SHELF_CHAMPION.team.members).toHaveLength(8);
+    // Integrator ruling P6 (provisional, T25c): six Kindrels, below the top of the band.
+    expect(SKY_SHELF_CHAMPION.relLevel).toEqual([930, 930]);
+    expect(SKY_SHELF_CHAMPION.team.members).toHaveLength(6);
   });
 
   it('brings back about twelve authored trainers whose teams stay catalog-only at championship stage', () => {

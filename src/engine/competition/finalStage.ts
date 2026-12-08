@@ -24,6 +24,12 @@ export interface FinalBattle {
 export const COUNCIL_BAND_POS: readonly number[] = Object.freeze([960, 970, 980, 990]);
 /** The champion's band position. */
 export const CHAMPION_BAND_POS = 1000;
+/**
+ * A regional champion's band position (integrator ruling P6, provisional, track T25c): the ace
+ * sits at most 2 levels above the player's expected ace (band position 900) at every k, so no
+ * longer at the top of the band. The global championship keeps `CHAMPION_BAND_POS`.
+ */
+export const REGIONAL_CHAMPION_BAND_POS = 930;
 /** Rating tier index of the High Council and the champion: above an S entrant's 4. */
 export const STAFF_TIER_INDEX: Readonly<Record<'councillor' | 'champion', number>> = Object.freeze({
   councillor: 5,
