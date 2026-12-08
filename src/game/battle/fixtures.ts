@@ -240,6 +240,8 @@ export interface FixtureOptions {
   trainerIds?: readonly string[];
   /** A cooperative partner on the player's side (doubles only; ignored in singles). */
   allyId?: string;
+  /** The foe's lead starts with this much HP (to reach a faint and the switch offer fast). */
+  foeLeadHp?: number;
 }
 
 export const FIXTURE_TRAINER = trainerId('fixture-rival');
@@ -311,6 +313,8 @@ export function fixtureBattle(
     }),
   };
   const setup = buildBattleSetup(request, deps);
+  const foeLead = setup.sides[1].roster[0];
+  if (o.foeLeadHp !== undefined && foeLead) foeLead.hp = Math.max(1, Math.min(foeLead.stats.hp, o.foeLeadHp));
   // A tired lead only stays tired if the rules carry stamina into the battle.
   if (o.leadStamina !== undefined)
     return { request, setup: { ...setup, rules: { ...setup.rules, carryStamina: true } } };

@@ -47,6 +47,10 @@ describe('TurnBuilder', () => {
     let edits = 0;
     for (let guard = 0; guard < 300 && step.prompt.kind !== 'end'; guard++) {
       const p = step.prompt;
+      if (p.kind === 'offer') {
+        step = driver.answerOffer(null);
+        continue;
+      }
       if (p.kind === 'replace') {
         step = driver.answerReplace(replacementOptions(p.view).slice(-p.req.slots.length));
         continue;

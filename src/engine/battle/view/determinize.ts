@@ -24,6 +24,7 @@ import { isMajorStatusId, VOLATILE_STATUS_IDS, type VolatileStatusId } from '../
 import { LOADOUT_SLOTS } from '../../progression/library/loadout';
 import { STAGE_LIMIT, STAMINA_POOL } from '../core/constants';
 import { type BattleState, type KindrelState, type SideState, STAGE_STATS, zeroStages } from '../core/state';
+import { SWITCH_RULES } from '../core/switching';
 import { SLEEP_TURNS } from '../effects/statuses';
 import { presetIdFor, rulesFor } from '../features/presets';
 import { SIDE_CONDITIONS, type SideConditionId } from '../field/sideConditions';
@@ -147,6 +148,7 @@ export function determinize(
   const own = [...view.own.active.filter((v) => v !== null), ...view.own.bench].sort(
     (a, b) => (a?.rosterIndex ?? 0) - (b?.rosterIndex ?? 0),
   );
+  const lim = view.own.switchLimit;
   const ownRoster = own.map((v) =>
     state(me, v?.rosterIndex ?? 0, structuredClone(v?.kindrel) as BattleKindrel, v, rng),
   );
@@ -154,9 +156,15 @@ export function determinize(
     side: me,
     roster: ownRoster,
     active: view.own.active.map((v) => (v ? v.rosterIndex : null)),
-    switches: 0,
+    // The voluntary switch limits as the view shows them (v0.64).
+    switches: lim ? lim.max - lim.left : 0,
     cp: view.own.cp,
   };
+  view.own.active.forEach((v, slot) => {
+    const left = lim?.settling[slot] ?? 0;
+    const ks = v ? ownRoster.find((r) => r.rosterIndex === v.rosterIndex) : undefined;
+    if (ks && left > 0) ks.enteredTurn = view.field.turn - 1 - (SWITCH_RULES.SETTLE_TURNS - left);
+  });
   setups[me] = {
     roster: ownRoster.map((ks) => structuredClone(ks.k)),
     controllers: ['self'],
@@ -229,6 +237,7 @@ export function determinize(
     sides: sides as [SideState, SideState],
     field,
     end: null,
+    ...(lim ? { switchLimits: true } : {}),
   };
   const setup: BattleSetup = {
     kind: view.kind,

@@ -137,6 +137,16 @@ export function optionsPanel(o: OptionsPanelOptions = {}): HTMLElement {
     ],
     (v) => setPlayPrefs({ battleAnims: v === 'on' }),
   );
+  const offer = setting<string>(
+    'switchOffer',
+    'Switch offer',
+    p.switchOffer ? 'on' : 'off',
+    [
+      { value: 'on', label: 'On' },
+      { value: 'off', label: 'Off' },
+    ],
+    (v) => setPlayPrefs({ switchOffer: v === 'on' }),
+  );
   const anim = setting<AnimationPref>(
     'animations',
     'Menu animations',
@@ -167,6 +177,12 @@ export function optionsPanel(o: OptionsPanelOptions = {}): HTMLElement {
     ),
     battleSpeed,
     battleAnims,
+    offer,
+    h(
+      'p',
+      { class: 'kr-slice-note' },
+      'When a trainer is about to send in its next Kindrel, offer a free switch.',
+    ),
     anim,
     soundPanel(),
   );

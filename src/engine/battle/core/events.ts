@@ -42,7 +42,8 @@ export type CoreEvent =
   | { kind: 'turnEnd'; turn: number }
   | { kind: 'battleEnd'; winner: SideId | 'draw'; reason: EndReason; turns: number };
 
-export type SwitchReason = 'lead' | 'switch' | 'replacement';
+/** 'offer': taken from the switch offer (v0.64), free and not voluntary. */
+export type SwitchReason = 'lead' | 'switch' | 'replacement' | 'offer';
 
 /** FNV-1a (32-bit) over the JSON of each event, as 8 hex digits. */
 export function hashEvents(events: readonly BattleEvent[]): string {

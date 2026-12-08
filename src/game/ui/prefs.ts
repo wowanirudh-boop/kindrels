@@ -26,6 +26,8 @@ export interface PlayPrefs {
   battleAnims: boolean;
   textScale: TextScalePref;
   animations: AnimationPref;
+  /** The switch offer in trainer battles (owner direction v0.64; on by default). */
+  switchOffer: boolean;
 }
 
 /**
@@ -39,6 +41,7 @@ export const DEFAULT_PREFS: PlayPrefs = {
   battleAnims: true,
   textScale: 1,
   animations: 'full',
+  switchOffer: true,
 };
 
 /** The battle's speed multiplier for a pacing preference (skip runs the lines at 4×). */
@@ -84,6 +87,7 @@ export function playPrefs(): PlayPrefs {
         ? s.textScale
         : DEFAULT_PREFS.textScale,
     animations: s.animations === 'reduced' ? 'reduced' : DEFAULT_PREFS.animations,
+    switchOffer: typeof s.switchOffer === 'boolean' ? s.switchOffer : DEFAULT_PREFS.switchOffer,
   };
   applyAnimations(cache.animations);
   return cache;

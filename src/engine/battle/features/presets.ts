@@ -36,6 +36,9 @@ const base: BattleRules = Object.freeze({
   actionsPerTurn: 1,
   objective: Object.freeze({ kind: 'defeatAll' }),
   carryStamina: false,
+  // Owner direction v0.64: every game battle limits voluntary switches and offers a switch.
+  switchLimits: true,
+  switchOffer: true,
 }) as BattleRules;
 
 const rules = (more: Partial<BattleRules>): BattleRules => Object.freeze({ ...base, ...more }) as BattleRules;

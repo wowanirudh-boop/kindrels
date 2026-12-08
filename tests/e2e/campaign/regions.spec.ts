@@ -71,16 +71,21 @@ const options = (page: Page): Promise<Opt[]> =>
  * Plays the battle on screen to its end: `prefer` names the option tried first each turn
  * (`run` for wild battles); otherwise replacements, targets and Moves, rotating through the
  * usable Moves (a "Strong" one first, never one marked "No effect"), and switching out when
- * every Move of the lead has no effect; with no Move affordable it Rests (or Strains).
+ * every Move of the lead has no effect (attacking anyway when the switch limits block it, and
+ * keeping going at the switch offer); with no Move affordable it Rests (or Strains).
  */
 async function finishBattle(page: Page, prefer: string | null): Promise<void> {
   let turn = 0;
   let wantSwitch = false;
+  // Switching was blocked (settle lock or cap, v0.64): attack with what there is.
+  let cannotSwitch = false;
   const usable = (o: Opt[], p: string) => o.filter((x) => x.id.startsWith(p) && !x.off);
   const order = (o: Opt[]): Opt | undefined => {
     const simple =
       o.find((x) => x.id === 'continue') ??
       o.find((x) => x.id === 'commit') ??
+      // The switch offer (v0.64): keep going.
+      o.find((x) => x.id === 'offer:keep') ??
       (prefer ? o.find((x) => x.id === prefer && !x.off) : undefined) ??
       usable(o, 'bench:')[0] ??
       usable(o, 'target:')[0];
@@ -88,9 +93,13 @@ async function finishBattle(page: Page, prefer: string | null): Promise<void> {
     const moves = usable(o, 'move:');
     if (moves.length) {
       const live = moves.filter((m) => !m.text.includes('No effect'));
-      if (!live.length) {
+      if (!live.length && !cannotSwitch) {
         wantSwitch = true;
         return o.find((x) => x.id === 'back');
+      }
+      if (!live.length) {
+        cannotSwitch = false;
+        return moves[0];
       }
       turn++;
       return live.find((m) => m.text.includes('Strong')) ?? live[turn % live.length];
@@ -102,6 +111,10 @@ async function finishBattle(page: Page, prefer: string | null): Promise<void> {
     if (wantSwitch && sw) {
       wantSwitch = false;
       return sw;
+    }
+    if (wantSwitch && !sw) {
+      wantSwitch = false;
+      cannotSwitch = true;
     }
     // A switch list with no usable bench: back to the root.
     if (

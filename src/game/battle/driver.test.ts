@@ -14,7 +14,7 @@ const DATA: BattleData = {
   typeChart: CONTENT.typeChart,
 };
 
-function play(format: BattleFormat, kind: 'trainer' | 'wild', seed: number) {
+function play(format: BattleFormat, kind: 'trainer' | 'wild', seed: number, offerPick?: 'first') {
   const { setup } = fixtureBattle({ format, kind, seed }, DATA);
   const driver = new BattleDriver(setup, DATA, {
     createRng,
@@ -24,10 +24,16 @@ function play(format: BattleFormat, kind: 'trainer' | 'wild', seed: number) {
   const shown: BattleEvent[] = [];
   let step = driver.start();
   let replacePrompts = 0;
+  let offerPrompts = 0;
   for (let guard = 0; guard < 400; guard++) {
     shown.push(...step.events);
     const p = step.prompt;
-    if (p.kind === 'end') return { driver, shown, result: p.result, replacePrompts, setup };
+    if (p.kind === 'end') return { driver, shown, result: p.result, replacePrompts, offerPrompts, setup };
+    if (p.kind === 'offer') {
+      offerPrompts++;
+      step = driver.answerOffer(offerPick ? (replacementOptions(p.view)[0] as number) : null);
+      continue;
+    }
     if (p.kind === 'replace') {
       replacePrompts++;
       // The fainted Kindrel's faint is shown before the player chooses.
@@ -65,6 +71,7 @@ describe('BattleDriver', () => {
           id: 'player',
           chooseTurn: () => (answers[i++] as { cmd: TurnCommand }).cmd,
           chooseReplacements: () => (answers[i++] as { picks: number[] }).picks,
+          chooseSwitchOffer: () => (answers[i++] as { pick: number | null }).pick,
         },
         greedyAgent('npc', DATA),
       ],
@@ -73,6 +80,21 @@ describe('BattleDriver', () => {
     );
     expect(shown).toEqual(replay.events);
     expect(shown.at(-1)?.kind).toBe('battleEnd');
+  });
+
+  it('offers a switch when the foe trainer sends in its next Kindrel; switching is free (v0.64)', () => {
+    const runs = [5, 6, 7, 8].map((seed) => play('singles', 'trainer', seed, 'first'));
+    const r = runs.find((x) => x.offerPrompts > 0);
+    expect(r).toBeDefined();
+    const ev = (r as NonNullable<typeof r>).shown;
+    const at = ev.findIndex((e) => e.kind === 'switchIn' && (e as { reason?: string }).reason === 'offer');
+    expect(at).toBeGreaterThan(0);
+    // The offer's switch is followed by the foe's send-in and the next turn: no foe action between.
+    expect(ev[at - 1]?.kind).toBe('switchOut');
+    expect(ev.slice(at + 1, at + 3).map((e) => e.kind)).toEqual(['switchIn', 'turnStart']);
+    // No offers in wild battles or doubles.
+    expect(play('singles', 'wild', 3).offerPrompts).toBe(0);
+    expect(play('doubles', 'trainer', 2).offerPrompts).toBe(0);
   });
 
   it('asks for replacements in a long trainer battle', () => {

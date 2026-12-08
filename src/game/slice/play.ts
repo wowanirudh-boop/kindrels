@@ -254,6 +254,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       motion: battleMotion(prefs),
       speed,
       hints: prefs.hints,
+      switchOffer: prefs.switchOffer,
       learned: learnedMatchups,
       xp: new Map(
         g.party().map((k) => [k.uid as string, k.level >= LEVEL_CAP ? 1 : k.xpInLevel / xpToNext(k.level)]),
