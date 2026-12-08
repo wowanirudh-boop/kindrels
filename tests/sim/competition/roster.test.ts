@@ -13,6 +13,7 @@ import {
   placings,
   RosterError,
   recordWinner,
+  S_FROM_ROUND,
   simulateMatch,
   standardSeedOrder,
   TIER_COUNTS_63,
@@ -110,6 +111,26 @@ describe('the draw (TC6)', () => {
       expect(['D', 'C']).toContain(first?.tier);
     }
   }, 60_000);
+
+  it('keeps S entrants away from the player before round 4 (P6, provisional)', () => {
+    expect(S_FROM_ROUND).toBe(4);
+    const npcs = roster(7);
+    const byId = new Map(npcs.map((e) => [e.id as string, e]));
+    for (let seed = 0; seed < 300; seed++) {
+      const slots = drawBracket(npcs, PLAYER_ENTRANT, createRng(seed));
+      const p = slots.indexOf(PLAYER_ENTRANT);
+      const block = slots.slice(p - (p % 8), p - (p % 8) + 8);
+      expect(block.filter((id) => byId.get(id)?.tier === 'S')).toEqual([]);
+    }
+    // A hand-made draw with an S entrant in the player's round-3 block is rejected.
+    const slots = drawBracket(npcs, PLAYER_ENTRANT, createRng(1));
+    const p = slots.indexOf(PLAYER_ENTRANT);
+    const s = slots.findIndex((id) => byId.get(id)?.tier === 'S');
+    const near = p - (p % 8) + (((p % 8) + 2) % 8);
+    const bad = [...slots];
+    [bad[near], bad[s]] = [bad[s] as string, bad[near] as string];
+    expect(checkDraw(bad, PLAYER_ENTRANT, byId)).toMatchObject({ ok: false });
+  });
 
   it('works for a 32-entrant field', () => {
     const npcs = roster(4, { npcCount: 31 });

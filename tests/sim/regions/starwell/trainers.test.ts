@@ -166,7 +166,7 @@ describe('Starwell teams use catalog forms at their story stage', () => {
       expect(c.storyPos).toBe(STARWELL_CHAMPIONSHIP_STORY);
     }
     expect(STARWELL_CHAMPION.role).toBe('champion');
-    expect(STARWELL_CHAMPION.relLevel).toEqual([1000, 1000]);
+    expect(STARWELL_CHAMPION.relLevel).toEqual([930, 930]); // ruling P6 (T25c)
     const last = masters[masters.length - 1] as TrainerDef;
     expect(last.relLevel[1]).toBeLessThan(800); // below the bracket's D entrants (0.80)
   });
@@ -356,6 +356,6 @@ describe('Starwell championship data', () => {
   it('has a four-member High Council and a champion with full teams', () => {
     expect(STARWELL_COUNCIL).toHaveLength(4);
     for (const c of STARWELL_COUNCIL) expect(c.team.members.length).toBeGreaterThanOrEqual(6);
-    expect(STARWELL_CHAMPION.team.members).toHaveLength(8);
+    expect(STARWELL_CHAMPION.team.members).toHaveLength(6); // ruling P6 (T25c)
   });
 });

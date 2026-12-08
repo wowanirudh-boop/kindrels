@@ -112,7 +112,7 @@ describe('the First Wilds championship', () => {
     }
     expect(FIRST_WILDS_CHAMPION.def.role).toBe('champion');
     expect(FIRST_WILDS_CHAMPION_ID).toBe(FIRST_WILDS_CHAMPION.def.id);
-    expect(FIRST_WILDS_CHAMPION.def.team.members).toHaveLength(8);
+    expect(FIRST_WILDS_CHAMPION.def.team.members).toHaveLength(6); // ruling P6 (T25c)
   });
 
   it('names about twelve returning trainers, all authored in the region, and enough names', () => {

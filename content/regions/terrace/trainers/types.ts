@@ -70,14 +70,19 @@ export interface HallTrainers {
   juniors: TrainerDef[];
 }
 
-/** Team shorthand: family ids, ace first. A `name@form` entry pins that form. */
+/**
+ * Team shorthand: family ids, ace first. A `name@form` entry pins that form; a `~-60` suffix
+ * adds a level offset in per mille of the band (track T25c).
+ */
 export function team(...ids: string[]): { members: TeamMemberTemplate[] } {
   return {
     members: ids.map((id) => {
-      const [familyId, form] = id.split('@');
+      const [body = '', off] = id.split('~');
+      const [familyId, form] = body.split('@');
       return {
         familyId: familyId as TeamMemberTemplate['familyId'],
         ...(form ? { formOverride: form as NonNullable<TeamMemberTemplate['formOverride']> } : {}),
+        ...(off ? { offset: Number(off) } : {}),
       };
     }),
   };

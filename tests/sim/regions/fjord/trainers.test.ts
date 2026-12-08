@@ -35,10 +35,10 @@ import { CONTENT_ID_PATTERN, type FamilyId, TYPE_IDS, type TypeId } from '../../
 import { DIFFICULTIES, type TrainerDef } from '../../../../src/contracts/trainer';
 import { isArchetype } from '../../../../src/engine/ai/profiles';
 import {
-  CHAMPION_BAND_POS,
   COUNCIL_BAND_POS,
   defaultArchetypes,
   generateEntrants,
+  REGIONAL_CHAMPION_BAND_POS,
   validateRoster,
 } from '../../../../src/engine/competition';
 import { prizeFor } from '../../../../src/engine/economy';
@@ -257,7 +257,7 @@ describe('Fjord Isles faction battles', () => {
 });
 
 describe('Fjord Isles championship', () => {
-  it('has a High Council of four at the council band positions and a champion at the top', () => {
+  it('has a High Council of four at the council band positions and the champion at its ruled position', () => {
     expect(FJORD_COUNCIL).toHaveLength(4);
     FJORD_COUNCIL.forEach((t, i) => {
       expect(t.role).toBe('councillor');
@@ -266,7 +266,7 @@ describe('Fjord Isles championship', () => {
       expect(t.team.members.length).toBeGreaterThanOrEqual(6);
     });
     expect(FJORD_CHAMPION.role).toBe('champion');
-    expect(FJORD_CHAMPION.relLevel).toEqual([CHAMPION_BAND_POS, CHAMPION_BAND_POS]);
+    expect(FJORD_CHAMPION.relLevel).toEqual([REGIONAL_CHAMPION_BAND_POS, REGIONAL_CHAMPION_BAND_POS]);
     expect(FJORD_CHAMPION.team.members.length).toBeGreaterThanOrEqual(6);
     // Every placed trainer stands below the council.
     for (const p of FJORD_PLACED_TRAINERS)

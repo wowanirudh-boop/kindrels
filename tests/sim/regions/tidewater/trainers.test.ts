@@ -365,7 +365,7 @@ describe('Tidewater championship data', () => {
       expect(s.def.team.members.length).toBeGreaterThanOrEqual(6);
     });
     expect(TIDEWATER_CHAMPION.def.role).toBe('champion');
-    expect(TIDEWATER_CHAMPION.def.relLevel).toEqual([1000, 1000]);
+    expect(TIDEWATER_CHAMPION.def.relLevel).toEqual([930, 930]); // ruling P6 (T25c)
   });
 
   it('names about twelve returning trainers who exist, and enough culture names', () => {

@@ -26,6 +26,7 @@ import {
   ENTRANT_BAND_POS,
   entrantTrainerDef,
   generateEntrants,
+  REGIONAL_CHAMPION_BAND_POS,
   type RosterFamily,
   validateRoster,
 } from '../../../../src/engine/competition';
@@ -116,8 +117,9 @@ for (const k of [0, 7])
         expect(lv, c.id).toBeGreaterThan(field);
       }
       const champ = build(STARWELL_CHAMPION, k, band);
-      expect(ace(champ)).toBe(band.hi);
-      expect(ace(champ)).toBeGreaterThanOrEqual(Math.max(...council));
+      // Champion (integrator ruling P6, provisional): ace at most 2 levels above band position 900.
+      expect(ace(champ)).toBe(levelAt(band, REGIONAL_CHAMPION_BAND_POS));
+      expect(ace(champ) - levelAt(band, 900)).toBeLessThanOrEqual(2);
       for (const x of champ.kindrels) expect(CATALOG_FORMS.has(x.formId), x.formId).toBe(true);
     });
 

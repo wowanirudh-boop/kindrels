@@ -1,5 +1,5 @@
 /**
- * Portwatch Hall (track R7): the electric hall, interior and door only. Its trainers and hall master are track T24's; the dais at the north end is where the master will stand. The door opens on portwatch.
+ * Portwatch Hall (track R7): the doubles hall (T24), interior and door only. Its trainers and hall master are track T24's; the dais at the north end is where the master will stand. The door opens on portwatch.
  */
 import { defineArea } from '../../../_lib';
 import { ironHallLegend } from './legend';
@@ -9,7 +9,7 @@ export const AREA = defineArea({
   regionId: 'iron-capital',
   kind: 'hall',
   name: 'Portwatch Hall',
-  legend: ironHallLegend('electric'),
+  legend: ironHallLegend('doubles'),
   ground: [
     '||||||||||||||||||',
     '|oooooovvvvoooooo|',

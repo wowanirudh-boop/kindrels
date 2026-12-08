@@ -45,7 +45,7 @@ import type { TrainerDef } from '../../../../src/contracts/trainer';
 import { type Capability, CLIMATES } from '../../../../src/contracts/world';
 import { ARCHETYPES } from '../../../../src/engine/ai/profiles';
 import { CHAMPIONSHIP_STORY_POS } from '../../../../src/engine/competition/entrant';
-import { CHAMPION_BAND_POS, COUNCIL_BAND_POS } from '../../../../src/engine/competition/finalStage';
+import { COUNCIL_BAND_POS, REGIONAL_CHAMPION_BAND_POS } from '../../../../src/engine/competition/finalStage';
 import { doctrineCtx, type FactionDoctrine, validateRegionHalls } from '../../../../src/engine/halls';
 import { TILE_FLAGS } from '../../../../src/engine/world/format';
 import { floodFill, validateRegion } from '../../../../src/engine/world/validate';
@@ -366,7 +366,7 @@ describe('Terrace championship', () => {
     ]);
     expect(TERRACE_COUNCIL.map((t) => t.relLevel[0])).toEqual([...COUNCIL_BAND_POS]);
     expect(TERRACE_CHAMPION.role).toBe('champion');
-    expect(TERRACE_CHAMPION.relLevel).toEqual([CHAMPION_BAND_POS, CHAMPION_BAND_POS]);
+    expect(TERRACE_CHAMPION.relLevel).toEqual([REGIONAL_CHAMPION_BAND_POS, REGIONAL_CHAMPION_BAND_POS]);
     for (const t of [...TERRACE_COUNCIL, TERRACE_CHAMPION]) {
       expect(t.team.members.length, t.id).toBeGreaterThanOrEqual(6);
       expect(t.team.members.length, t.id).toBeLessThanOrEqual(8);

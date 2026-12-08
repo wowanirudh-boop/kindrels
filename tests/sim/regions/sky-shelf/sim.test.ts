@@ -5,6 +5,7 @@
  * band: aces where their band position puts them, halls climbing, nobody before a hall out-
  * levelling its master, and the champion at the top.
  */
+
 import { describe, expect, it } from 'vitest';
 import { CONTENT } from '../../../../content/index';
 import { SKY_SHELF_HABITATS } from '../../../../content/regions/sky-shelf/habitats/sky-shelf';
@@ -19,6 +20,7 @@ import {
 } from '../../../../content/regions/sky-shelf/trainers';
 import { bandFor, levelAt } from '../../../../src/contracts/bands';
 import type { TrainerDef } from '../../../../src/contracts/trainer';
+import { REGIONAL_CHAMPION_BAND_POS } from '../../../../src/engine/competition';
 import { doctrineCtx } from '../../../../src/engine/halls';
 import { aiTierFor, kitTierFor } from '../../../../src/engine/scaling';
 import { buildNpcTeam, type ScalingCtx } from '../../../../src/engine/trainers';
@@ -81,13 +83,13 @@ for (const k of [0, 5, 7])
       }
     });
 
-    it('ends with the High Council above every hall and the champion at the top of the band', () => {
+    it('ends with the High Council above every hall and the champion at its ruled position', () => {
       const lastMaster = Math.max(...SKY_SHELF_HALLS.map((h) => levelAt(band, h.relLevel[1])));
       for (const seed of SEEDS) {
         const council = SKY_SHELF_COUNCIL.map((c) => ace(c, k, seed));
         for (const c of council) expect(c).toBeGreaterThanOrEqual(lastMaster);
         expect([...council].sort((a, b) => a - b)).toEqual(council);
-        expect(ace(SKY_SHELF_CHAMPION, k, seed)).toBe(band.hi);
+        expect(ace(SKY_SHELF_CHAMPION, k, seed)).toBe(levelAt(band, REGIONAL_CHAMPION_BAND_POS)); // ruling P6 (T25c)
       }
     });
 

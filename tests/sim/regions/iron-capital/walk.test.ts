@@ -5,6 +5,7 @@
  * the halls climbing, and no hall master weaker than a trainer met before them. The wild
  * tables roll inside the band too.
  */
+
 import { describe, expect, it } from 'vitest';
 import { IRON_CAPITAL_HABITATS } from '../../../../content/regions/iron-capital/habitats/habitats';
 import {
@@ -17,6 +18,7 @@ import {
 import { bandFor, levelAt, rollLevel } from '../../../../src/contracts/bands';
 import type { TrainerId } from '../../../../src/contracts/ids';
 import type { TrainerDef } from '../../../../src/contracts/trainer';
+import { REGIONAL_CHAMPION_BAND_POS } from '../../../../src/engine/competition';
 import { createRng } from '../../../../src/engine/rng';
 import { buildNpcTeam } from '../../../../src/engine/trainers';
 import { DB } from './fixtures';
@@ -82,22 +84,23 @@ describe('walking the Iron Capital', () => {
           }
         }
 
-        // The High Council climbs to the champion, who tops the band.
+        // The High Council climbs; the champion's ace sits at most 2 levels above band position 900
+        // (integrator ruling P6, provisional), so the council now out-levels it.
         const council = IRON_CAPITAL_COUNCIL_TRAINERS.map(
           (t) => (fought.find((f) => f.trainer.id === t.id) as Fought).ace,
         );
         expect(council).toEqual([...council].sort((a, b) => a - b));
         const champ = fought.find((f) => f.trainer.id === IRON_CAPITAL_CHAMPION.id) as Fought;
-        expect(champ.ace).toBe(band.hi);
-        for (const f of fought) expect(f.ace, f.trainer.id).toBeLessThanOrEqual(champ.ace);
+        expect(champ.ace).toBe(levelAt(band, REGIONAL_CHAMPION_BAND_POS));
+        expect(champ.ace - levelAt(band, 900)).toBeLessThanOrEqual(2);
       });
 
-  it('reaches the advanced levels at the first visit (k = 6): first route near 255, champion 325', () => {
+  it('reaches the advanced levels at the first visit (k = 6): first route near 255, champion 320', () => {
     const fought = walk(6, 5);
     const first = fought[0] as Fought;
     expect(first.ace).toBeGreaterThanOrEqual(255);
     expect(first.ace).toBeLessThan(270);
-    expect(fought.find((f) => f.trainer.id === IRON_CAPITAL_CHAMPION.id)?.ace).toBe(325);
+    expect(fought.find((f) => f.trainer.id === IRON_CAPITAL_CHAMPION.id)?.ace).toBe(320);
   });
 
   it('builds the same teams for the same save seed', () => {

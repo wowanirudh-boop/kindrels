@@ -54,24 +54,36 @@ export interface MemberSpec {
   /** Pins the form; needed where story position lands on a branch with a form outside the catalog. */
   form?: string;
   item?: string;
+  /** Level offset in per mille of the band (`TeamMemberTemplate.offset`). */
+  offset?: number;
 }
 
-/** Member shorthand: `'boughkin'`, or `'tarnewtle>tarwarden'` to pin the form, `@item` for a held item. */
+/**
+ * Member shorthand: `'boughkin'`, or `'tarnewtle>tarwarden'` to pin the form, `@item` for a held
+ * item, `~-60` for a level offset in per mille of the band (track T25c).
+ */
 export type Member = string | MemberSpec;
 
 function member(m: Member): TeamMemberTemplate {
   const spec: MemberSpec =
     typeof m === 'string'
       ? (() => {
-          const [head = '', item] = m.split('@');
+          const [body = '', off] = m.split('~');
+          const [head = '', item] = body.split('@');
           const [family = '', form] = head.split('>');
-          return { family, ...(form ? { form } : {}), ...(item ? { item } : {}) };
+          return {
+            family,
+            ...(form ? { form } : {}),
+            ...(item ? { item } : {}),
+            ...(off ? { offset: Number(off) } : {}),
+          };
         })()
       : m;
   return {
     familyId: spec.family as FamilyId,
     ...(spec.form ? { formOverride: spec.form as FormId } : {}),
     ...(spec.item ? { heldItem: spec.item as ItemId } : {}),
+    ...(spec.offset ? { offset: spec.offset } : {}),
   };
 }
 
