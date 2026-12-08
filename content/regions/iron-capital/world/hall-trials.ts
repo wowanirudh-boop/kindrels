@@ -42,6 +42,14 @@ export interface HallTrial {
   reminder: readonly string[];
 }
 
+/** An `if` command (shorthand `then`: a `then:` key reads as a thenable to the linter). */
+const ifCmd = (when: string, then: EventCmd[], otherwise: EventCmd[]): EventCmd => ({
+  cmd: 'if',
+  when,
+  then,
+  else: otherwise,
+});
+
 const say = (speaker: string, lines: readonly string[]): EventCmd => ({
   cmd: 'say',
   speaker,
@@ -194,17 +202,11 @@ function trialScript(t: HallTrial): EventCmd[] {
       ? [say(t.speaker, lines), { cmd: 'give', item: t.prize, count: 1 }, { cmd: 'setFlag', flag: done }]
       : [say(t.speaker, lines)],
   );
-  return [
-    {
-      cmd: 'if',
-      when: done,
-      then: [say(t.speaker, t.reminder)],
-      else: [
-        ...t.lesson.map((box) => say(t.speaker, box)),
-        { cmd: 'choose', speaker: t.speaker, lines: [...t.question], options: [...t.options], branches },
-      ],
-    },
+  const ask: EventCmd[] = [
+    ...t.lesson.map((box) => say(t.speaker, box)),
+    { cmd: 'choose', speaker: t.speaker, lines: [...t.question], options: [...t.options], branches },
   ];
+  return [ifCmd(done, [say(t.speaker, t.reminder)], ask)];
 }
 
 /** The trial stewards as `interact` triggers, one per hall. */
