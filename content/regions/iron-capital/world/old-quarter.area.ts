@@ -1,10 +1,10 @@
 /**
  * The Old Quarter (world-regions draft §9): the capital's oldest streets under the clock tower, where the Grapple Line lies at the tower's foot. The dark tactical hall is on the west block; the Citadel's door, onto the championship arena, on the north-east; a metro stair on the south-west. Seams join the Foundry Ward and the farmland.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { IRON_CAPITAL_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'old-quarter',
   regionId: 'iron-capital',
   kind: 'town',
@@ -32,12 +32,12 @@ export const AREA = defineArea({
     '________________============________________',
     '#...............============...............#',
     '#...............============...............#',
-    '#.jj..........................BBBBBBBB.....#',
-    '#.jj.BBBBB....BBBBBB..BBBBB...BBBBBBBB.....#',
-    '#.jj.BBBBB....BBBBBB..BBBBB...BBBBBBBB.....#',
-    '#.jj.BBBBB....BBBBBB..BBBBB...BBBBBBBB.....#',
-    '#.jj.BBuBB....BBBBBB..........BBBBBBBB.....#',
-    '#.jj..........BBBBBB...........kk.kk..BBBBB#',
+    '#.jj.......................................#',
+    '#.jj.BBBBB............BBBBB....BBBBB.......#',
+    '#.jj.BBBBB....BBBBB...BBBBB....BBBBB.......#',
+    '#.jj.BBBBB....BBBBB...BBBBB....BBBBB.......#',
+    '#.jj.BBuBB....BBBBB............BBBBB.......#',
+    '#.jj..........BBBBB...................BBBBB#',
     '#.jj..................................BBBBB#',
     '#.....................................BBBBB#',
     '#..........................................#',
@@ -64,11 +64,11 @@ export const AREA = defineArea({
     '                                            ',
     '                                            ',
     '                                            ',
-    '                              rrrrrrrr      ',
-    '     rrrrr    rrrrrr  rrrrr   rrrrrrrr      ',
-    '     rrrrr    rrrrrr  rrrrr   rrrrrrrr      ',
-    '     rrrrr    rrrrrr          rrrrrrrr      ',
-    '              rrrrrr                        ',
+    '                                            ',
+    '     rrrrr            rrrrr    rrrrr        ',
+    '     rrrrr    rrrrr   rrrrr    rrrrr        ',
+    '     rrrrr    rrrrr            rrrrr        ',
+    '              rrrrr                         ',
     '                                      rrrrr ',
     '                                      rrrrr ',
     '                                            ',
@@ -97,10 +97,6 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'clock-sign', x: 24, y: 10, text: 'Clock tower.' },
     { kind: 'item', id: 'grapple-crate', x: 22, y: 9, itemId: 'grapple-line' },
     { kind: 'sign', id: 'metro-sign', x: 8, y: 26, text: 'Metro: Old Quarter stop.' },
-    { kind: 'npc', id: 'quarter-shop-clerk', x: 33, y: 25, facing: 'down' },
-    { kind: 'sign', id: 'shop-sign', x: 36, y: 25, text: 'Shop: orbs, salves and charms.' },
-    { kind: 'npc', id: 'quarter-healer', x: 16, y: 26, facing: 'down' },
-    { kind: 'sign', id: 'clinic-sign', x: 18, y: 26, text: 'Quarter clinic: the healer is in.' },
     {
       kind: 'sign',
       id: 'assembly-sign',
@@ -118,3 +114,6 @@ export const AREA = defineArea({
   ],
   spawn: { x: 22, y: 15, facing: 'down' },
 });
+
+/** The mending house (red roof) and the store (blue roof): track WD-iron-capital, `content/_lib/services.ts`. */
+export const AREA = withServices(TOWN, { care: { x: 14, y: 22 }, store: { x: 31, y: 21 } });

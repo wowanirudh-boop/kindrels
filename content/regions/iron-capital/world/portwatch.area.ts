@@ -1,10 +1,10 @@
 /**
  * Portwatch (world-regions draft §9): the port town. The bay on the west side is open water (the skiff comes in from Tideway Cut); the lighthouse holds the Glow Lantern. The doubles hall stands on the north block and a metro stair on the south-west.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { IRON_CAPITAL_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'portwatch',
   regionId: 'iron-capital',
   kind: 'town',
@@ -18,7 +18,7 @@ export const AREA = defineArea({
     '#wwwwwwwwqqq.BBBBB..___.BBBBBBBBBB...BBBBB.#',
     '#wwwwwwwwqCq.BBBBB..___.BBBBBBBBBB...BBBBB.#',
     '#wwwwwwwwqqq.BBBBB..___.BBBBBBBBBB...BBBBB.#',
-    '#wwwwwwwwqqq.kk.kk..___.BBBBBBBBBB...BBBBB.#',
+    '#wwwwwwwwqqq........___.BBBBBBBBBB...BBBBB.#',
     '#wwwwwwwwqqq........___.BBBBBBBBBB.........#',
     '#wwwwwwwwqqq........___.BBBBBDBBBB.........#',
     '#wwwwwwwwqCq........___....................#',
@@ -92,10 +92,6 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'lighthouse-sign', x: 33, y: 22, text: 'Lighthouse.' },
     { kind: 'item', id: 'lantern-crate', x: 36, y: 22, itemId: 'glow-lantern' },
     { kind: 'sign', id: 'metro-sign', x: 19, y: 25, text: 'Metro: Portwatch stop.' },
-    { kind: 'npc', id: 'portwatch-shop-clerk', x: 15, y: 6, facing: 'down' },
-    { kind: 'sign', id: 'shop-sign', x: 18, y: 6, text: 'Shop: orbs, salves and charms.' },
-    { kind: 'npc', id: 'portwatch-healer', x: 39, y: 7, facing: 'down' },
-    { kind: 'sign', id: 'clinic-sign', x: 41, y: 7, text: 'Harbour clinic: the healer is in.' },
     { kind: 'sign', id: 'pier-sign', x: 5, y: 25, text: 'Fleet pier.' },
     { kind: 'npc', id: 'harbour-pilot', x: 10, y: 6, facing: 'left' },
     { kind: 'npc', id: 'portwatch-dockhand', x: 11, y: 26, facing: 'left' },
@@ -106,3 +102,6 @@ export const AREA = defineArea({
   ],
   spawn: { x: 21, y: 15, facing: 'down' },
 });
+
+/** The mending house (red roof) and the store (blue roof): track WD-iron-capital, `content/_lib/services.ts`. */
+export const AREA = withServices(TOWN, { care: { x: 37, y: 3 }, store: { x: 13, y: 2 } });
