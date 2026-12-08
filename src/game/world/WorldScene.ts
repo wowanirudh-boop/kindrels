@@ -22,6 +22,7 @@ import type { AreaCache } from './sim/areaCache';
 import { avoidVoid, type Bounds, DEADZONE_TILES, easeJump, followCamera, worldZoom } from './sim/camera';
 import { NpcWalks } from './sim/npcWalk';
 import { type AreaChangeEvent, type Intent, type StepStartEvent, WorldSim } from './sim/worldSim';
+import { StickGate } from './stickGate';
 import type { WorldSystemsFactory, WorldSystemsHook } from './systems/host';
 import { pickupFlag } from './systems/pickupFlag';
 import type { WorldHost } from './systems/WorldSystems';
@@ -362,6 +363,8 @@ export class WorldScene extends Phaser.Scene {
     this.cameras.main.fadeIn(TRANSITION_FADE_MS, 0, 0, 0);
   }
 
+  private readonly stickGate = new StickGate();
+
   private intent(): Intent {
     const input = this.input0;
     const run = input.held('run');
@@ -370,13 +373,17 @@ export class WorldScene extends Phaser.Scene {
       this.lastDir = null;
       return { dir: null, run };
     }
-    if (this.lastDir && input.held(this.lastDir)) return { dir: this.lastDir, run };
-    let dir = DIRS.find((d) => input.held(d)) ?? null;
+    let dir: Direction | null =
+      this.lastDir && input.held(this.lastDir) ? this.lastDir : (DIRS.find((d) => input.held(d)) ?? null);
     if (!dir) {
       const v = input.stickVector();
       if (Math.max(Math.abs(v.x), Math.abs(v.y)) > 0.5)
         dir = Math.abs(v.x) > Math.abs(v.y) ? (v.x > 0 ? 'right' : 'left') : v.y > 0 ? 'down' : 'up';
     }
+    // The touch stick walks one tile per short drag, and on only once held (FIX3b, ./stickGate).
+    const gesture = getInput().touchGesture();
+    const fromStick = gesture?.endedAt === null && input.lastDevice() === 'touch';
+    dir = this.stickGate.filter(gesture, performance.now(), dir, fromStick);
     this.lastDir = dir;
     return { dir, run };
   }

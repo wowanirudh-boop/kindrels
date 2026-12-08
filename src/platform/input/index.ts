@@ -6,7 +6,7 @@ import { type InputHost, WindowInput } from './service';
 
 export { DEFAULT_BINDINGS, PAD, resolveBindings } from './bindings';
 export { createInputScope, type InputScope, type ShutdownEmitter } from './scope';
-export { type InputHost, ROOT_CONTEXT, WindowInput } from './service';
+export { type InputHost, ROOT_CONTEXT, type TouchGesture, WindowInput } from './service';
 export { FloatingStick, radialDeadzone, STICK_RADIUS_DP, type Vec2 } from './stick';
 
 let shared: WindowInput | undefined;

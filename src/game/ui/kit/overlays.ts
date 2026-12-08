@@ -198,6 +198,10 @@ export function toast(kit: Kit, text: string, kind: 'info' | 'success' | 'warn' 
   return el;
 }
 
+/** A press and release within this time and distance is a tap (the dialogue's tap anywhere). */
+const TAP_MS = 500;
+const TAP_SLOP_PX = 16;
+
 /** Characters per second for text speeds 0–2; speed 3 is instant. */
 export const TEXT_CPS = [30, 60, 120] as const;
 
@@ -319,6 +323,8 @@ export function textBox(kit: Kit, o: TextBoxOptions): Promise<number | null> {
   };
   const close = () => {
     win.clearInterval(timer);
+    win.document.removeEventListener('pointerdown', tapDown, true);
+    win.document.removeEventListener('pointerup', tapUp, true);
     layer.pop();
     box.remove();
     afterDialogue.hold();
@@ -369,6 +375,36 @@ export function textBox(kit: Kit, o: TextBoxOptions): Promise<number | null> {
       Math.round(1000 / cps),
     );
   };
+  // A tap anywhere on the screen advances the line too (FIX3b; playtest speedrun-h: a 3–4 line
+  // monologue took about 8 taps aimed at the box), unless it lands on a control of its own or the
+  // line waits for a choice. Pointer events, not click: the world's canvas cancels the touch's
+  // click. A tap is a press and release close together, both after the box opened.
+  const openedAt = win.performance.now();
+  let down: { id: number; x: number; y: number; at: number } | null = null;
+  const onControl = (t: EventTarget | null) => {
+    const el = t instanceof Element ? t : null;
+    return (
+      !el ||
+      box.contains(el) ||
+      !!el.closest('button, a, input, select, textarea, [role="button"], [data-kr-f], .kr-touch, .kr-scrim')
+    );
+  };
+  const tapDown = (e: PointerEvent) => {
+    down =
+      e.timeStamp > openedAt && !onControl(e.target)
+        ? { id: e.pointerId, x: e.clientX, y: e.clientY, at: e.timeStamp }
+        : null;
+  };
+  const tapUp = (e: PointerEvent) => {
+    const d = down;
+    down = null;
+    if (!d || d.id !== e.pointerId || e.timeStamp - d.at > TAP_MS) return;
+    if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > TAP_SLOP_PX) return;
+    if (o.lines[i]?.choices?.length && !typing()) return;
+    next();
+  };
+  win.document.addEventListener('pointerdown', tapDown, true);
+  win.document.addEventListener('pointerup', tapUp, true);
   return new Promise((resolve) => {
     resolveFn = resolve;
     next();
