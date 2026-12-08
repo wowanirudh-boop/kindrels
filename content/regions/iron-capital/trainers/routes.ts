@@ -284,7 +284,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       intro: 'Half the capital is built from this pit. Test the foundations.',
       defeat: 'Solid work. Yours, not mine.',
       after: 'Every stone in this town was cut by hand. Mine are the straight ones.',
-      at: [29, 7, 'down'],
+      at: [29, 7, 'left'],
     },
   ],
   'metro-concourse': [
@@ -454,7 +454,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       intro: 'The kiln hall up the hill burns my charcoal. Warm up with me first.',
       defeat: 'You are warm enough. Go up.',
       after: 'Charcoal from these kilns heats half the city. Bring water moves.',
-      at: [14, 9, 'right'],
+      at: [13, 8, 'right'],
     },
   ],
   'deep-mines': [
