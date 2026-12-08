@@ -2,7 +2,8 @@
  * Sky Shelf (world-regions draft §9; track R6). The first advanced region: islands floating on
  * Astra stone at different altitudes and latitudes, linked by gondolas and wind lifts.
  *
- * Twenty-one areas: five towns (Anchorrest, Driftmere, Lattice, Undershore and the venue,
+ * Twenty-two areas: the gate village Tethergreen, where the university's arch lands (track
+ * ENTRY-sky-shelf), five towns (Anchorrest, Driftmere, Lattice, Undershore and the venue,
  * Halo Spire), seven routes, five hall buildings (interiors and doors only; the hall
  * definitions, trainers and masters are track T24's), the Lattice Works laboratory (a story
  * dungeon: shell and hooks only) and three underground areas, the hollow core.
@@ -16,6 +17,11 @@ import type { RegionDef } from '../../../src/contracts/world';
 const area = (id: string) => id as AreaId;
 const item = (id: string) => id as ItemId;
 
+/**
+ * The gate village: a small, friendly town with no hall between the university's arch and
+ * Anchorrest (track ENTRY-sky-shelf). It is the region's arrival area (`hubArea`).
+ */
+export const SKY_SHELF_GATE_VILLAGE = 'tethergreen' as const;
 /** The towns, in play order. */
 export const SKY_SHELF_TOWNS = ['anchorrest', 'driftmere', 'lattice', 'undershore', 'halo-spire'] as const;
 /** The seven routes (the gravity waterfall and the shattered island are two of them). */
@@ -45,6 +51,7 @@ export const SKY_SHELF_UNDERGROUND_AREAS = [
 ] as const;
 
 export const SKY_SHELF_AREAS = [
+  SKY_SHELF_GATE_VILLAGE,
   ...SKY_SHELF_TOWNS,
   ...SKY_SHELF_ROUTES,
   ...SKY_SHELF_HALL_AREAS,
@@ -68,12 +75,13 @@ export const SKY_SHELF_REGION: RegionDef = {
       area('halo-spire'),
       area('hollow-core-heart'),
     ],
-    plains: [area('anchorrest'), area('meadow-steps')],
+    plains: [area('tethergreen'), area('anchorrest'), area('meadow-steps')],
     arid: [area('lee-scrub')],
     coast: [area('undershore'), area('gravity-falls'), area('hollow-core-root')],
     forest: [area('driftmere'), area('orchard-rise')],
   },
-  hubArea: area('anchorrest'),
+  /** The arrival area: the gate village the university's arch leads into. */
+  hubArea: area(SKY_SHELF_GATE_VILLAGE),
   venueArea: area('halo-spire'),
   /** The hall definitions (trainers, master) are track T24's; this track builds the buildings. */
   hallIds: [] as HallId[],

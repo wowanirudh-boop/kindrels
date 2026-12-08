@@ -14,6 +14,7 @@ import { SKY_SHELF_SPEAKERS } from './speakers';
 import { SKY, SKY_SHELF_SCENES, SKY_SHELF_TRAINERS } from './spine';
 
 export * from './hooks';
+export * from './intro';
 export { speakerName } from './names';
 export { SKY_SHELF_SPEAKERS } from './speakers';
 export * from './spine';

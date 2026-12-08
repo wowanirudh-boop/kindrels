@@ -57,6 +57,7 @@ export const AREA = defineArea({
   ],
   seams: [{ edge: 'down', areaId: 'undershore', offset: 0, range: [10, 31] }],
   objects: [
+    { kind: 'npc', id: 'falls-hiker', x: 11, y: 5, facing: 'down' },
     { kind: 'sign', id: 'route-sign', x: 17, y: 4, text: 'Gravity Falls.' },
     { kind: 'sign', id: 'clue-stone', x: 12, y: 12, text: 'A weathered marker.' },
   ],

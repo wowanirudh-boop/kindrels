@@ -68,7 +68,7 @@ export const AREA = defineArea({
     { id: 'starwell-arch', x: 0, y: 16, to: { areaId: 'oasis-rest', warpId: 'hub-gate' }, exit: 'right' },
     { id: 'fjord-arch', x: 5, y: 0, to: { areaId: 'harrowhaven', warpId: 'hub-gate' }, exit: 'down' },
     { id: 'canopy-arch', x: 17, y: 21, to: { areaId: 'rootfall', warpId: 'hub-gate' }, exit: 'up' },
-    { id: 'sky-shelf-arch', x: 30, y: 0, to: { areaId: 'anchorrest', warpId: 'hub-gate' }, exit: 'down' },
+    { id: 'sky-shelf-arch', x: 30, y: 0, to: { areaId: 'tethergreen', warpId: 'hub-gate' }, exit: 'down' },
     {
       id: 'iron-capital-arch',
       x: 35,
@@ -124,7 +124,7 @@ export const AREA = defineArea({
       id: 'sky-shelf-gate',
       x: 30,
       y: 0,
-      to: { areaId: 'anchorrest', warpId: 'hub-gate' },
+      to: { areaId: 'tethergreen', warpId: 'hub-gate' },
       leadsTo: 'sky-shelf',
       closedText: 'The north gate opens once the travel desk has booked a journey to the Sky Shelf.',
     },

@@ -73,7 +73,7 @@ const arrival = scene('sky-shelf-arrival', R, SKY_SHELF_OPEN, [
   ),
   say('corrigan', 'Five regions behind you, they said. Up here that buys you a cup of tea. Strong tea.'),
   say('corrigan', "The islands drop a hand's width a month. Faster since spring."),
-  say('corrigan', 'The academy on Halo Spire says it’s weather. The academy says a lot of things.'),
+  say('corrigan', 'The academy on Halo Spire says it’s the weather.', 'The academy says a lot of things.'),
   choose(
     ['Why are they sinking?', 'Who runs the academy?', 'What can I do?'],
     [
@@ -93,7 +93,11 @@ const arrival = scene('sky-shelf-arrival', R, SKY_SHELF_OPEN, [
     'One more thing. The lift engines aren’t ours this season.',
     'Grey coats run them now. Ministry of Supply, they say.',
   ),
-  say('corrigan', 'Driftmere’s next, over the gondola. Mind the gap. It’s a long one.'),
+  say(
+    'corrigan',
+    'Starstone Hall is up the steps here, when you’re ready for it.',
+    'Then Driftmere: the gondola leaves from the east end of Meadow Steps.',
+  ),
   setFlag(SKY.arrived),
 ]);
 
@@ -120,6 +124,11 @@ const academy = scene('sky-shelf-academy', R, SKY.arrived, [
     ],
   ),
   say('academy-recruiter', 'A friend of yours? Splendid! The academy welcomes curious minds.'),
+  say(
+    'theo',
+    'See you in Lattice. It’s past Orchard Rise, up the cliff wall.',
+    'The rigger here has grapple lines for the climb.',
+  ),
   setFlag(SKY.academyMet),
 ]);
 
@@ -146,8 +155,8 @@ const lattice = scene('sky-shelf-lattice', R, SKY.academyMet, [
   ),
   say(
     'ida-fenn',
-    'The labs are in the Works, behind the big door. They don’t take visitors.',
-    'They took Pip, though.',
+    'The labs are in the Works, behind the big door on the east side.',
+    'They don’t take visitors. They took Pip, though.',
   ),
   setFlag(SKY.latticeMet),
 ]);
@@ -165,6 +174,7 @@ const lab = scene('sky-shelf-lab', R, SKY.latticeMet, [
   battle(SKY_SHELF_TRAINERS.labSupervisor, 'story', [
     say('lab-supervisor', 'Earned strength. How quaint. The core can explain itself, then.'),
   ]),
+  say('theo', 'The core is at the back of the Works. Come and look. Quietly.'),
   setFlag(SKY.labEntered),
 ]);
 
@@ -187,9 +197,13 @@ const labCore = scene('sky-shelf-lab-core', R, SKY.labEntered, [
   say(
     'theo',
     'I’ll stay inside. They trust their assistants. Mostly.',
-    'You find out why the islands are sinking. The Wardens keep a marker stone by the falls.',
+    'You find out why the islands sink. Try the Wardens’ marker stone at the gravity falls.',
   ),
-  say('theo', 'If I’m not back in time, I’m about ninety percent fine.'),
+  say(
+    'theo',
+    'The falls are below Frostcap Reach, down the north rim.',
+    'If I’m not back in time, I’m about ninety percent fine.',
+  ),
   setFlag(SKY.labCoreSeen),
 ]);
 
@@ -207,7 +221,11 @@ const marker = scene('sky-shelf-falls', R, SKY.labCoreSeen, [
       ],
     ],
   ),
-  say('corrigan', 'The rigs haul out through the root door at Undershore. Let’s go and ask them to stop.'),
+  say(
+    'corrigan',
+    'The rigs haul out through the root door at Undershore, south of here.',
+    'Let’s go and ask them to stop.',
+  ),
   setFlag(SKY.markerRead),
 ]);
 
@@ -225,7 +243,11 @@ const rootDoor = scene('sky-shelf-root-door', R, SKY.markerRead, [
   ),
   battle(SKY_SHELF_TRAINERS.rigBoss, 'story', [
     say('rig-boss', '…All right. Carts stay put. Take it up with the spire, not me.'),
-    say('corrigan', 'We will. Halo Spire’s past the Shattered Isle. The dockmaster has a skiff.'),
+    say(
+      'corrigan',
+      'We will. Halo Spire is past the Shattered Isle.',
+      'Get a skiff from the dockmaster, then ride the wind lift on the islet.',
+    ),
   ]),
   setFlag(SKY.rigsStopped),
 ]);
@@ -286,6 +308,7 @@ const resolution = scene('sky-shelf-resolution', R, SKY.strandBeaten, [
     [say('strand', 'You listened. Margo and I stopped doing that, at the end.')],
     [say('strand', 'You stood firm. Someone had to. I wish it had been me.')],
   ),
+  say('corrigan', 'The championship is open. Talk to the gate at the spire door when you’re ready.'),
   setFlag(SKY.storyDone),
 ]);
 
@@ -322,6 +345,7 @@ const handoff = scene('sky-shelf-handoff', R, SKY.championship, [
       [say('corrigan', 'We will. Go on. The islands will still be here. That’s the point now.')],
     ],
   ),
+  say('corrigan', 'The arch home is back in Tethergreen. The professor is waiting.'),
   setFlag(SKY.handoffDone),
 ]);
 
