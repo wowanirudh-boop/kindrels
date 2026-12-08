@@ -41,7 +41,7 @@ import { applyBattle } from '../../src/engine/progression/pipeline/applyBattle';
 import { createRng, deriveSeed, fnv1a32 } from '../../src/engine/rng';
 import { buildNpcTeam } from '../../src/engine/trainers';
 import { hallOfTrainer, regionPacks } from '../../src/game/campaign/regions';
-import { STARTER_LEVEL, STARTERS } from './early';
+import { STARTER_LEVEL, starterTrio } from './early';
 import { play } from './sims';
 import { agent } from './teams';
 
@@ -382,7 +382,7 @@ export const FIRST_REGIONS: readonly RegionId[] = [
 export function naiveCheck(runs: number, seed: number, heal_: HealRule = 'leg'): LegRun[] {
   const out: LegRun[] = [];
   for (const regionId of FIRST_REGIONS)
-    for (const starter of STARTERS)
+    for (const starter of starterTrio(regionId))
       for (let r = 0; r < runs; r++)
         out.push(naiveLeg(regionId, starter, heal_, deriveSeed(seed, fnv1a32(`${regionId}:${starter}`) + r)));
   return out;

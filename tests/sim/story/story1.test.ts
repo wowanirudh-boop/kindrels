@@ -1,18 +1,19 @@
 /**
- * Track STORY1: the goal line, the first-partner safety net, the town shop, and the hub's
- * dialogue against the dialogue standard (planning/guides/dialogue.md).
+ * Track STORY1: the goal line, the regional welcome's hooks (owner direction v0.63, track
+ * STARTERS-CORE), the town shop, and the hub's dialogue against the dialogue standard
+ * (planning/guides/dialogue.md).
  */
 import { describe, expect, it } from 'vitest';
 import { AREA as CAMPUS } from '../../../content/hub/world/campus.area';
 import {
   CAMPUS_PEOPLE_TRIGGERS,
   HUB_GATE_NAMES,
-  HUB_PARTNER_TIPS,
   HUB_STARTER_FLAG,
   HUB_TRIGGERS,
 } from '../../../content/hub/world/scripts';
 import { CHAPTER_0_SCENES } from '../../../content/story/hub/chapter0';
 import { STORY_BANNED_WORDS } from '../../../content/story/tone';
+import { REGION_GUIDES, WELCOME } from '../../../content/story/welcome';
 import { type FormId, REGION_IDS, type RegionId } from '../../../src/contracts/ids';
 import type { EventCmd } from '../../../src/contracts/story';
 import type { WorldState } from '../../../src/contracts/world';
@@ -21,17 +22,18 @@ import { STORY_COUNT_VAR, sayBoxes } from '../../../src/engine/story';
 import { startExpedition } from '../../../src/engine/world/travel/regions';
 import { initialWorldState } from '../../../src/engine/world/travel/worldState';
 import { DESK_ONE_WAY_LINES, deskOptions, regionsSuiting } from '../../../src/game/campaign/desk';
+import { regionPack, regionStarters } from '../../../src/game/campaign/regions';
 import { runShop, shopLines } from '../../../src/game/campaign/shop';
 import { createSliceSaveSystem, SliceGame, STARTER_FLAG, STARTER_FORMS } from '../../../src/game/slice/game';
+import { registerSliceStory, sliceStoryTriggers } from '../../../src/game/slice/story';
 import {
-  ENSURE_PARTNER_COMMAND,
-  ENSURE_PARTNER_LINES,
-  registerSliceStory,
-  STARTER_PROMPT,
-  sliceStoryTriggers,
-} from '../../../src/game/slice/story';
-import { PRACTICE_LEVEL, practiceEncounter } from '../../../src/game/slice/tutorial';
+  fairPractice,
+  PRACTICE_LEVEL,
+  practiceEncounter,
+  welcomePending,
+} from '../../../src/game/slice/welcome';
 import { currentGoal, type GoalData, type GoalState, pointer } from '../../../src/game/story/goal';
+import { regionStoryTriggers } from '../../../src/game/story/triggers';
 import { createMemoryStorage } from '../../../src/platform/storage';
 
 // ---- The goal line ------------------------------------------------------------------------
@@ -99,11 +101,13 @@ describe('the goal line', () => {
     expect(currentGoal(state({ ...inRegion, flags: champ }), DATA).key).toBe('return-canopy');
   });
 
-  it('sends a player with a partner to the practice catch, then to the desk', () => {
-    const flags0 = {} as never;
-    const practice = currentGoal(state({ flags: flags0, hasPartner: true }), DATA);
-    expect(practice.key).toBe('practice');
-    expect(practice.text).toContain('Theo');
+  it('sends a new player with no partner to the desk; the partner waits in the region', () => {
+    const fresh = currentGoal(state(), DATA);
+    expect(fresh.key).toBe('first-trip');
+    expect(fresh.detail).toContain('waits in the region you pick');
+    const booked = startExpedition(world0(), 'fjord' as RegionId);
+    expect(currentGoal(state({ world: booked }), DATA).detail).toContain('partner waits there');
+    expect(currentGoal(state({ world: booked, here: 'fjord' }), DATA).text).toContain('guide');
     const first = currentGoal(state({ hasPartner: true }), DATA);
     expect(first.key).toBe('first-trip');
     expect(first.detail).toContain('top of the plaza');
@@ -196,48 +200,37 @@ function engineFor(g: SliceGame, log: Log): ScriptEngine {
   return scripts;
 }
 
-describe('the first-partner safety net', () => {
-  it('offers the partner in any region’s first area, caught in that region', async () => {
+describe('the regional welcome replaces the old offers', () => {
+  it('no region’s story offers a partner of its own; the welcome waits in its first town', () => {
     const g = newGame();
-    g.world.set(startExpedition(g.world.get(), 'canopy' as RegionId));
-    const log: Log = { said: [], prompts: [] };
-    const scripts = engineFor(g, log);
-    expect(await scripts.run([{ cmd: ENSURE_PARTNER_COMMAND }], { region: 'canopy' })).toBe('done');
-    expect(log.said[0]).toContain(ENSURE_PARTNER_LINES[0]);
-    expect(log.prompts).toEqual([STARTER_PROMPT]);
-    expect(g.party()).toHaveLength(1);
-    expect(g.party()[0]?.formId).toBe(STARTER_FORMS[STARTER_FORMS.length - 1] as FormId);
-    // Owner question m1: the starter counts as caught in the first region entered.
-    expect(g.party()[0]?.capture.regionId).toBe('canopy');
-    expect(g.flags.get()[STARTER_FLAG as never]).toBe(true);
-    // A second run does nothing.
-    await scripts.run([{ cmd: ENSURE_PARTNER_COMMAND }], { region: 'canopy' });
-    expect(log.prompts).toHaveLength(1);
+    for (const r of REGION_IDS) {
+      const text = JSON.stringify(regionStoryTriggers(r));
+      expect(text, r).not.toContain('starter-offer');
+      expect(text, r).not.toContain('slice.starterOffer');
+      const hub = String(regionPack(r)?.def.hubArea);
+      expect(welcomePending(g, r, hub), r).toBe(true);
+      expect(REGION_GUIDES[r], r).toBeTruthy();
+    }
   });
 
-  it('stays silent after a region’s own offer (scripts run in order)', async () => {
+  it('the arrival’s own lines still play, minus the partner block', async () => {
     const g = newGame();
     g.world.set(startExpedition(g.world.get(), 'tidewater' as RegionId));
     const log: Log = { said: [], prompts: [] };
     const scripts = engineFor(g, log);
-    // Tidewater's own arrival (and its offer) plays in its gate village, Cradlewater (ENTRY-tidewater).
     scripts.enterArea('cradlewater');
-    void scripts.run([{ cmd: ENSURE_PARTNER_COMMAND }], { region: 'tidewater' });
     await scripts.idle();
-    expect(log.prompts.filter((p) => p === STARTER_PROMPT)).toHaveLength(1);
-    expect(log.said.some((l) => l.includes(ENSURE_PARTNER_LINES[0]))).toBe(false);
-    expect(g.party()[0]?.capture.regionId).toBe('tidewater');
+    expect(log.said.some((l) => l.includes('Welcome to Cradlewater'))).toBe(true);
+    expect(log.said.some((l) => l.includes('nursery has three'))).toBe(false);
+    expect(g.party()).toHaveLength(0);
   });
 });
 
 // ---- The practice catch -------------------------------------------------------------------
 
 describe('first trips and partners', () => {
-  it('suggests a standard region for every first partner, and says it in the intro', () => {
-    for (const f of STARTER_FORMS) {
-      expect(regionsSuiting(f).length, f).toBeGreaterThan(0);
-      expect(HUB_PARTNER_TIPS[f], f).toBeDefined();
-    }
+  it('suggests a standard region for every old campus partner (old saves)', () => {
+    for (const f of STARTER_FORMS) expect(regionsSuiting(f).length, f).toBeGreaterThan(0);
   });
 
   it('labels each desk option with its flavour, its levels and whether it suits the partner', () => {
@@ -251,22 +244,58 @@ describe('first trips and partners', () => {
 });
 
 describe('the practice catch', () => {
-  it('meets an easy level-2 Kindrel the catalog has', () => {
-    const enc = practiceEncounter(newGame());
-    expect(enc).not.toBeNull();
-    expect(enc?.level).toBe(PRACTICE_LEVEL);
-    expect(enc?.level).toBeLessThan(5);
+  it('meets an easy level-2 Kindrel the catalog has, caught in that region', () => {
+    const g = newGame();
+    for (const r of REGION_IDS) {
+      const enc = practiceEncounter(g, r, 'town');
+      expect(enc, r).not.toBeNull();
+      expect(enc?.level).toBe(PRACTICE_LEVEL);
+      expect(enc?.level).toBeLessThan(5);
+      expect(enc?.regionId).toBe(r);
+      expect(g.db.forms.has(enc?.formId as FormId), `${r}: ${enc?.formId}`).toBe(true);
+      // Every starter on offer can win it: it hurts the Kindrel at 1× or more, and is not hit at 2×.
+      const offer = regionStarters(r);
+      expect(fairPractice(g, enc?.formId as FormId, offer.choices, offer.level), `${r}: ${enc?.formId}`).toBe(
+        true,
+      );
+    }
   });
 
-  it('settles the first region once, for every Kindrel met on campus', () => {
+  it('settles the first region once, for an old save’s campus partner', () => {
     const g = newGame();
-    g.chooseStarter(STARTER_FORMS[0] as FormId);
+    g.chooseStarter(STARTER_FORMS[0] as FormId, 'tidewater' as RegionId);
     g.settleFirstRegion('canopy' as RegionId);
     expect(g.party()[0]?.capture.regionId).toBe('canopy');
     g.settleFirstRegion('fjord' as RegionId);
     expect(g.party()[0]?.capture.regionId).toBe('canopy');
   });
 });
+
+/** Every box the regional welcome can show, filled in for every region. */
+function welcomeBoxes(): (readonly string[])[] {
+  const out: (readonly string[])[] = [];
+  for (const r of REGION_IDS) {
+    const region = regionPack(r)?.def.name ?? r;
+    out.push(WELCOME.offerAgain(region), WELCOME.joined('Abcdefghijk', region));
+  }
+  out.push(
+    WELCOME.offerFirst,
+    [WELCOME.prompt],
+    WELCOME.stored('Abcdefghijk'),
+    [WELCOME.practiceAsk],
+    WELCOME.practiceHow,
+    WELCOME.practiceCaught,
+    [WELCOME.practiceRetry],
+    WELCOME.practiceLost,
+    WELCOME.practiceSkip,
+    WELCOME.practiceGone,
+    WELCOME.gift(5),
+    WELCOME.mending,
+    WELCOME.goal('Lantern Market Hall', 'Electric'),
+    WELCOME.goalNoHall,
+  );
+  return out;
+}
 
 // ---- The town shop -------------------------------------------------------------------------
 
@@ -349,7 +378,7 @@ describe('hub dialogue and data (the dialogue standard)', () => {
       ...HUB_TRIGGERS.flatMap((t) => boxes(t.script)),
       ...CHAPTER_0_SCENES.flatMap((s) => sayBoxes(s.script).map((b) => b.lines)),
       ...DESK_ONE_WAY_LINES.map((l) => [l]),
-      ...ENSURE_PARTNER_LINES.map((l) => [l]),
+      ...welcomeBoxes(),
     ];
     expect(all.length).toBeGreaterThan(20);
     for (const b of all) {

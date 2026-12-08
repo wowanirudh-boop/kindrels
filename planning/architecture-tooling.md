@@ -272,7 +272,7 @@ The budgets below are measured by CI or nightly jobs. The numbers are starting t
 | `creatures/puppet.ts` (animation runtime) | **Port after review** | creature-design decides. |
 | The 20 body templates (`creatures/*.ts`, `batches/`) | **Rewrite** | The owner rejected the look (§4 v0.53). New art follows the style guide. |
 | `audio/` (synth, sequencer, sfx) | **Port** | Engine only; the tracks are new. |
-| `battle/engine.ts`, `rules.ts`, `ai.ts`, `sim.ts` | **Rewrite** | Singles only, PP-based, 18 types. The full game needs stamina, doubles, Calls, combos and simultaneous commitment. AI tier and prediction ideas are reused. |
+| `battle/engine.ts`, `rules.ts`, `ai.ts`, `sim.ts` | **Rewrite** | Singles only, per-move use counts, 18 types. The full game needs stamina, doubles, Calls, combos and simultaneous commitment. AI tier and prediction ideas are reused. |
 | `battle/expertise.ts` | **Rewrite** | The rule is reused; the data model is new. |
 | `game/state.ts` (localStorage, `version: 1`) | **Rewrite** | Replaced by the slices, IndexedDB and migrations. |
 | The `import.meta.glob` registries | **Reuse the pattern** | |
