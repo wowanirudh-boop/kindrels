@@ -23,6 +23,13 @@ export const CAPTURE_MIN_ODDS = 1_000;
 export const CAPTURE_HP_WEIGHT = 2 / 3;
 /** At full stamina the stamina factor is 1 − this; an exhausted creature resists less. */
 export const CAPTURE_STAMINA_WEIGHT = 1 / 4;
+/**
+ * A creature at or below this share of its HP is easier to hold (track curve1: first-time
+ * players threw orbs and failed; the low-HP reward is now clearer).
+ */
+export const CAPTURE_LOW_HP_SHARE = 0.25;
+/** The multiplier at or below `CAPTURE_LOW_HP_SHARE`. */
+export const CAPTURE_LOW_HP_MUL = 1.3;
 /** Major-status multipliers: immobilising statuses help most. */
 export const CAPTURE_STATUS_MUL: Readonly<Record<MajorStatusId, number>> = Object.freeze({
   sleep: 2,
@@ -78,7 +85,8 @@ export function captureOdds(f: CaptureFactors): number {
   check(f.classBonus >= 0, 'class bonus must be at least 0');
   check(f.foeLevel >= 1 && f.trainerCapability >= 1, 'levels must be at least 1');
   const resistanceTerm = (101 - f.resistance) / 100;
-  const hpTerm = 1 - CAPTURE_HP_WEIGHT * (f.hp / f.maxHp);
+  const hpTerm =
+    (1 - CAPTURE_HP_WEIGHT * (f.hp / f.maxHp)) * (f.hp / f.maxHp <= CAPTURE_LOW_HP_SHARE ? CAPTURE_LOW_HP_MUL : 1);
   const staminaTerm = 1 - CAPTURE_STAMINA_WEIGHT * (f.stamina / f.staminaMax);
   const statusTerm = f.status === null ? 1 : CAPTURE_STATUS_MUL[f.status];
   const orbTerm = f.orbQuality * (f.orbSpecialtyFits ? CAPTURE_SPECIALTY_MUL : 1);
