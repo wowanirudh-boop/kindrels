@@ -4,6 +4,7 @@
  * 2–4 hall trainers, faction battles per the story bible, the championship staff and roster
  * inputs, AI tier and kit by completed-region count, prizes and dialogue.
  */
+
 import { describe, expect, it } from 'vitest';
 import { CONTENT } from '../../../../content/index';
 import { FJORD_HABITATS } from '../../../../content/regions/fjord/habitats/habitats';
@@ -47,9 +48,9 @@ import {
   HALL_LEADER_TEAM_MIN,
   validateRegionHalls,
 } from '../../../../src/engine/halls';
-import { aiTierFor, kitTierFor } from '../../../../src/engine/scaling';
+import { kitTierFor } from '../../../../src/engine/scaling';
 import { lintDialogue } from '../../../../src/engine/story/tone';
-import { buildNpcTeam } from '../../../../src/engine/trainers';
+import { buildNpcTeam, npcAiTierOf } from '../../../../src/engine/trainers';
 import { loadDenylist, scanText } from '../../../../tools/namescan/scan.mjs';
 import { CATALOG_FORMS, familyForms, memberStage, possibleForms } from './fixtures';
 
@@ -341,20 +342,20 @@ describe('Fjord Isles trainers: AI tier and kit by completed regions', () => {
       for (const k of [0, 3, 7])
         for (const difficulty of DIFFICULTIES) {
           const team = buildNpcTeam(t, { k, difficulty, saveSeed: 99 }, { db: CONTENT });
-          expect(team.aiTier, `${t.id} k ${k} ${difficulty}`).toBe(aiTierFor(t.role, k, difficulty));
+          expect(team.aiTier, `${t.id} k ${k} ${difficulty}`).toBe(npcAiTierOf(t, { k, difficulty }));
           expect(team.kitTier, `${t.id} k ${k} ${difficulty}`).toBe(kitTierFor(t.role, k, difficulty));
           for (const kd of team.kindrels)
             expect(CATALOG_FORMS.has(kd.formId), `${t.id}: ${kd.formId}`).toBe(true);
         }
   });
 
-  it('gives the expected sophistication at the ends: route k0 (1, 0), hall master k0 (2, 2), champion k7 (4, 9)', () => {
+  it('gives the expected sophistication at the ends: route k0 (1, 0), hall master k0 (1, 2: the eased first leg, curve1), champion k7 (4, 9)', () => {
     const route = FJORD_ROUTE_TRAINERS[0]?.trainer as TrainerDef;
     const master = FJORD_TRAINERS_BY_ID.get(FJORD_HALLS[0]?.hallMasterId as never) as TrainerDef;
     const at = (t: TrainerDef, k: number) =>
       buildNpcTeam(t, { k, difficulty: 'normal', saveSeed: 5 }, { db: CONTENT });
     expect([at(route, 0).aiTier, at(route, 0).kitTier]).toEqual([1, 0]);
-    expect([at(master, 0).aiTier, at(master, 0).kitTier]).toEqual([2, 2]);
+    expect([at(master, 0).aiTier, at(master, 0).kitTier]).toEqual([1, 2]);
     expect([at(FJORD_CHAMPION, 7).aiTier, at(FJORD_CHAMPION, 7).kitTier]).toEqual([4, 9]);
     // Kit 0 carries no class; class perks arrive with kit 2.
     expect(at(route, 0).classId).toBeUndefined();

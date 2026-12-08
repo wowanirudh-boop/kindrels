@@ -18,7 +18,7 @@ import {
 import { bandFor, levelAt } from '../../../../src/contracts/bands';
 import type { TrainerDef } from '../../../../src/contracts/trainer';
 import { REGIONAL_CHAMPION_BAND_POS } from '../../../../src/engine/competition';
-import { buildNpcTeam } from '../../../../src/engine/trainers';
+import { buildNpcTeam, npcLevelAt } from '../../../../src/engine/trainers';
 import { CATALOG_FORMS } from './fixtures';
 
 const SEEDS = [1, 77, 4242];
@@ -71,8 +71,12 @@ for (const k of [0, 7])
             expect(lv, x.trainer.id).toBeLessThanOrEqual(band.hi);
           }
           // The ace sits where the trainer's band positions put it.
-          expect(x.ace, x.trainer.id).toBeGreaterThanOrEqual(levelAt(band, x.trainer.relLevel[0]));
-          expect(x.ace, x.trainer.id).toBeLessThanOrEqual(levelAt(band, x.trainer.relLevel[1]));
+          expect(x.ace, x.trainer.id).toBeGreaterThanOrEqual(
+            npcLevelAt(band, x.trainer.relLevel[0], x.trainer, { k, difficulty: 'normal' }),
+          );
+          expect(x.ace, x.trainer.id).toBeLessThanOrEqual(
+            npcLevelAt(band, x.trainer.relLevel[1], x.trainer, { k, difficulty: 'normal' }),
+          );
         }
         const team = (t: TrainerDef) =>
           buildNpcTeam(t, { k, difficulty: 'normal', saveSeed: seed }, { db: CONTENT }).kindrels;
@@ -109,7 +113,9 @@ for (const k of [0, 7])
       const master = [...FJORD_PLACED_TRAINERS].find((p) => p.trainer.id === first?.hallMasterId)?.trainer;
       expect(master).toBeDefined();
       const ace = meet(master as TrainerDef, k, 1).ace;
-      expect(ace).toBe(levelAt(band, first?.relLevel[0] ?? 0));
+      expect(ace).toBe(
+        npcLevelAt(band, first?.relLevel[0] ?? 0, master as TrainerDef, { k, difficulty: 'normal' }),
+      );
       if (k === 0) expect(ace).toBeLessThanOrEqual(10);
     });
   });

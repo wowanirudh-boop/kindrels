@@ -9,7 +9,13 @@ import {
 import type { WorldState } from '../../../src/contracts/world';
 import { startExpedition } from '../../../src/engine/world/travel/regions';
 import { initialWorldState } from '../../../src/engine/world/travel/worldState';
-import { applyDeskAction, type DeskAction, deskOptions, deskTriggers } from '../../../src/game/campaign/desk';
+import {
+  applyDeskAction,
+  type DeskAction,
+  deskOptions,
+  deskTriggers,
+  startingLevels,
+} from '../../../src/game/campaign/desk';
 
 const fresh = (): WorldState => initialWorldState({ areaId: 'campus' as AreaId, x: 0, y: 0 });
 
@@ -38,7 +44,11 @@ describe('the campus travel desk', () => {
     const opts = deskOptions(w);
     expect(opts.at(-1)).toEqual({ label: 'Not now', action: { kind: 'leave' } });
     expect(opts[0]?.label).toContain('Tidewater Delta');
-    expect(opts[0]?.label).toContain(`${bandFor(0).lo}–${bandFor(0).hi}`);
+    // The region's real start (track curve1), not the whole band: first habitat to first hall.
+    const start = startingLevels(w, 'tidewater' as RegionId);
+    expect(start).not.toBeNull();
+    expect(opts[0]?.label).toContain(`levels ${start?.lo}–${start?.hall} to the first hall`);
+    expect(start?.hall).toBeLessThan(bandFor(0).hi);
   });
 
   it('booking one makes it active and closes every other booking', () => {
@@ -54,7 +64,9 @@ describe('the campus travel desk', () => {
   it('opens the first advanced region once all five standard regions are complete', () => {
     const four = complete(fresh(), STANDARD_REGION_IDS.slice(0, 4));
     expect(kinds(four, 'book')).toEqual([STANDARD_REGION_IDS[4]]);
-    expect(deskOptions(four)[0]?.label).toContain(`${bandFor(4).lo}–${bandFor(4).hi}`);
+    const s4 = startingLevels(four, 'canopy' as RegionId);
+    expect(deskOptions(four)[0]?.label).toContain(`levels ${s4?.lo}–${s4?.hall} to the first hall`);
+    expect(s4?.lo).toBeGreaterThanOrEqual(bandFor(4).lo);
     const five = complete(fresh(), STANDARD_REGION_IDS);
     expect(kinds(five, 'book')).toEqual([ADVANCED_REGION_IDS[0]]);
   });

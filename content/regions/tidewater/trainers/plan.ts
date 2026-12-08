@@ -21,7 +21,7 @@ export interface AreaPlan {
 
 /** The six halls in story order: hall id, building area, story position, master band position. */
 export const TIDEWATER_HALL_ORDER = [
-  { hallId: 'tidewater-hall-stiltmoor', areaId: 'stiltmoor-hall', story: 100, master: [220, 240] },
+  { hallId: 'tidewater-hall-stiltmoor', areaId: 'stiltmoor-hall', story: 100, master: [190, 200] },
   { hallId: 'tidewater-hall-upriver-mill', areaId: 'upriver-mill-hall', story: 250, master: [320, 340] },
   { hallId: 'tidewater-hall-lantern-market', areaId: 'lantern-market-hall', story: 400, master: [420, 440] },
   { hallId: 'tidewater-hall-saltreach', areaId: 'saltreach-hall', story: 550, master: [520, 540] },
@@ -33,7 +33,7 @@ export const TIDEWATER_HALL_ORDER = [
 export const TIDEWATER_AREA_PLAN: Readonly<Record<string, AreaPlan>> = {
   stiltmoor: { story: [0, 150], level: [60, 140] },
   'glasswater-flats': { story: [0, 150], level: [60, 160] },
-  'stiltmoor-hall': { story: [100, 100], level: [150, 240] },
+  'stiltmoor-hall': { story: [100, 100], level: [130, 200] },
   'ricegrass-floodplain': { story: [100, 300], level: [150, 260] },
   'rootwater-mangrove': { story: [100, 300], level: [150, 260] },
   'upriver-mill': { story: [150, 300], level: [200, 280] },

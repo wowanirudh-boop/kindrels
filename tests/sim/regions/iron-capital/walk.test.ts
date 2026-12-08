@@ -20,7 +20,7 @@ import type { TrainerId } from '../../../../src/contracts/ids';
 import type { TrainerDef } from '../../../../src/contracts/trainer';
 import { REGIONAL_CHAMPION_BAND_POS } from '../../../../src/engine/competition';
 import { createRng } from '../../../../src/engine/rng';
-import { buildNpcTeam } from '../../../../src/engine/trainers';
+import { buildNpcTeam, npcLevelAt } from '../../../../src/engine/trainers';
 import { DB } from './fixtures';
 
 const byId = new Map<TrainerId, TrainerDef>(IRON_CAPITAL_TRAINERS.map((t) => [t.id, t]));
@@ -63,8 +63,12 @@ describe('walking the Iron Capital', () => {
             expect(l, f.trainer.id).toBeGreaterThanOrEqual(band.lo);
             expect(l, f.trainer.id).toBeLessThanOrEqual(band.hi);
           }
-          expect(f.ace, `${f.trainer.id} ace`).toBeGreaterThanOrEqual(levelAt(band, p0));
-          expect(f.ace, `${f.trainer.id} ace`).toBeLessThanOrEqual(levelAt(band, p1));
+          expect(f.ace, `${f.trainer.id} ace`).toBeGreaterThanOrEqual(
+            npcLevelAt(band, p0, f.trainer, { k, difficulty: 'normal' }),
+          );
+          expect(f.ace, `${f.trainer.id} ace`).toBeLessThanOrEqual(
+            npcLevelAt(band, p1, f.trainer, { k, difficulty: 'normal' }),
+          );
         }
 
         // The halls climb, and no master is weaker than anyone met before their hall.

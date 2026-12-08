@@ -22,8 +22,8 @@ import { bandFor, levelAt } from '../../../../src/contracts/bands';
 import type { TrainerDef } from '../../../../src/contracts/trainer';
 import { REGIONAL_CHAMPION_BAND_POS } from '../../../../src/engine/competition';
 import { doctrineCtx } from '../../../../src/engine/halls';
-import { aiTierFor, kitTierFor } from '../../../../src/engine/scaling';
-import { buildNpcTeam, type ScalingCtx } from '../../../../src/engine/trainers';
+import { kitTierFor } from '../../../../src/engine/scaling';
+import { buildNpcTeam, npcAiTierOf, npcLevelAt, type ScalingCtx } from '../../../../src/engine/trainers';
 
 const BY_ID = new Map<string, TrainerDef>(SKY_SHELF_TRAINERS.map((t) => [t.id, t]));
 const FACTION = new Map(SKY_SHELF_FACTION_TRAINERS.map((t) => [t.id as string, t.factionId as string]));
@@ -59,9 +59,13 @@ for (const k of [0, 5, 7])
             expect(kin.level, t.id).toBeLessThanOrEqual(band.hi);
           }
           const a = Math.max(...team.kindrels.map((x) => x.level));
-          expect(a, t.id).toBeGreaterThanOrEqual(levelAt(band, t.relLevel[0]));
-          expect(a, t.id).toBeLessThanOrEqual(levelAt(band, t.relLevel[1]));
-          expect(team.aiTier).toBe(aiTierFor(t.role, k, 'normal'));
+          expect(a, t.id).toBeGreaterThanOrEqual(
+            npcLevelAt(band, t.relLevel[0], t, { k, difficulty: 'normal' }),
+          );
+          expect(a, t.id).toBeLessThanOrEqual(
+            npcLevelAt(band, t.relLevel[1], t, { k, difficulty: 'normal' }),
+          );
+          expect(team.aiTier).toBe(npcAiTierOf(t, { k, difficulty: 'normal' }));
           expect(team.kitTier).toBe(kitTierFor(t.role, k, 'normal'));
         }
     });
@@ -78,7 +82,9 @@ for (const k of [0, 5, 7])
             expect(levelAt(band, t.relLevel[1]), `${t.id} before ${m.id}`).toBeLessThanOrEqual(
               levelAt(band, m.relLevel[0]),
             );
-          expect(aces[i]).toBeGreaterThanOrEqual(levelAt(band, m.relLevel[0]));
+          expect(aces[i]).toBeGreaterThanOrEqual(
+            npcLevelAt(band, m.relLevel[0], m, { k, difficulty: 'normal' }),
+          );
         });
       }
     });
