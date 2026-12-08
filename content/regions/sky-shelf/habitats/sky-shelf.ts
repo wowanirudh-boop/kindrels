@@ -127,7 +127,12 @@ export const SKY_SHELF_HABITATS: readonly HabitatDef[] = [
       slot('fifecada', L.orchard),
       slot('elmsprig', L.orchard, uncommon),
       slot('ridgetusk', L.orchard, uncommon),
-      slot('charlug', L.orchard),
+      // Track WD-COUNTERS: Charlug (normal/fire) walls the grass starter, and Sky Shelf has no
+      // later forest or plains habitat to move it to, so it is uncommon here. Leerpine
+      // (normal/dark), which already lives in the deep wood by night, forages the groves by day:
+      // a dark answer to the astra hall that every starter can hurt.
+      slot('charlug', L.orchard, uncommon),
+      slot('leerpine', L.orchard),
     ],
   },
   {
