@@ -3,6 +3,7 @@
  * dry grass, a few lone trees. Levels [60, 130].
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { CANOPY_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -47,6 +48,9 @@ export const AREA = defineArea({
     { edge: 'right', areaId: 'lianaway', offset: 2, range: [12, 16] },
   ],
   objects: [
+    // NPC-REGION: living NPCs, pickups.
+    pickup(2, 25, 'mending-salve'),
+    pickup(58, 1, 'meadow-orb', { qty: 2, hidden: true }),
     { kind: 'sign', id: 'route-sign', x: 3, y: 12, text: 'Broadgrass Savanna. Keep to the trail at dusk.' },
     // A traveller with tips (track ENTRY-canopy).
     { kind: 'npc', id: 'savanna-traveller', x: 30, y: 12, facing: 'down' },

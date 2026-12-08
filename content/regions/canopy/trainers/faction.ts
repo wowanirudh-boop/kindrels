@@ -45,6 +45,7 @@ export const CANOPY_FACTION_TRAINERS: readonly TrainerDef[] = [
     faction: DOMINION,
     team: crew(),
     intro: 'Ministry of Works. The tripods are delicate; please step around. Or step up.',
+    after: 'We are only mapping. The ministry likes maps.',
     defeat: 'Very good. Please do not touch the equipment.',
   }),
   trainer({
@@ -60,6 +61,7 @@ export const CANOPY_FACTION_TRAINERS: readonly TrainerDef[] = [
     faction: DOMINION,
     team: crew(),
     intro: 'This line is being measured. You are standing on it.',
+    after: 'The chief went ahead to Sinkward. Something about old stones.',
     defeat: 'Noted. Moving on.',
   }),
   trainer({
@@ -75,6 +77,7 @@ export const CANOPY_FACTION_TRAINERS: readonly TrainerDef[] = [
     faction: DOMINION,
     team: crew(),
     intro: 'The lower chamber is closed for survey. By order of the Ministry.',
+    after: 'The chamber past here is off limits. For your safety, of course.',
     defeat: 'The order stands. I just cannot enforce it.',
   }),
   trainer({
@@ -90,6 +93,7 @@ export const CANOPY_FACTION_TRAINERS: readonly TrainerDef[] = [
     faction: DOMINION,
     team: crew(),
     intro: 'We have counted every stone in this chamber. Twice.',
+    after: 'I follow orders. I don’t always like them.',
     defeat: 'Three times, then.',
   }),
   trainer({
@@ -105,6 +109,7 @@ export const CANOPY_FACTION_TRAINERS: readonly TrainerDef[] = [
     faction: DOMINION,
     team: [m('riftspin'), m('onyxcoil'), m('micaflit'), m('lodestride')],
     intro: 'The Ministry likes to know where things are. Including challengers.',
+    after: 'The ministry will finish this survey. With or without you.',
     defeat: 'Thorough. We will remember the name.',
   }),
 ];

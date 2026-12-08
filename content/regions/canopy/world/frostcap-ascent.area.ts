@@ -4,6 +4,7 @@
  * beyond has two more patches and the pass east to the caldera. Levels [430, 520].
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { CANOPY_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -56,6 +57,9 @@ export const AREA = defineArea({
     { edge: 'right', areaId: 'caldera-rim', offset: 2, range: [8, 12] },
   ],
   objects: [
+    // NPC-REGION: living NPCs, pickups.
+    pickup(41, 3, 'frost-orb', { qty: 2 }),
+    pickup(1, 34, 'deep-salve', { hidden: true }),
     { kind: 'sign', id: 'route-sign', x: 19, y: 33, text: 'Frostcap Ascent. Ropes ahead.' },
     { kind: 'sign', id: 'rope-sign', x: 22, y: 21, text: 'Rope slopes: a grapple line is needed.' },
     // A traveller with tips (track ENTRY-canopy).

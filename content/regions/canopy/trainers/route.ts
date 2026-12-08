@@ -21,6 +21,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     ai: 'adaptive',
     team: [m('nubhowl')],
     intro: 'Fresh off the travel desk? Everyone gets one practice match at the gate.',
+    after: 'Swap a tired partner out before it faints. The fresh one takes the hit.',
     defeat: 'You will do fine out there. Watch the vines.',
   }),
   trainer({
@@ -34,6 +35,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     ai: 'adaptive',
     team: [m('nookfern'), m('mulchip')],
     intro: 'Rangers test every newcomer. It is tradition, not suspicion.',
+    after: 'The ranger rack south of the street has grapple lines. Take one before you go east.',
     defeat: 'Tradition satisfied. Go and see the hall.',
   }),
 
@@ -49,6 +51,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     ai: 'aggressor',
     team: [m('mulchip'), m('exojab')],
     intro: 'Found it under a fern. It is mine, and it wants to fight.',
+    after: 'Beetles hide under the big ferns at the trail’s west end. Look low.',
     defeat: 'Back under the fern we go.',
   }),
   trainer({
@@ -62,6 +65,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     ai: 'adaptive',
     team: [m('nookfern'), m('oakshoot')],
     intro: 'Mushrooms, berries, battles. I collect all three.',
+    after: 'I leave spare salves in the ferns for folks like you. Keep your eyes open.',
     defeat: 'One for your basket.',
   }),
   trainer({
@@ -75,6 +79,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     ai: 'opportunist',
     team: [m('mortwig'), m('nubhowl')],
     intro: 'Out after dark? So am I.',
+    after: 'Some Kindrels only come out at night here. Come back after dark.',
     defeat: 'Go home before the canopy wakes.',
   }),
   trainer({
@@ -88,6 +93,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     ai: 'counterSpecialist',
     team: [m('oakshoot'), m('mulchip'), m('nookfern')],
     intro: 'I am writing about canopy Kindrels. You may be a footnote.',
+    after: 'The savanna is east. Rock types there shrug off a lot of Grass moves.',
     defeat: 'A whole chapter, actually.',
   }),
 
@@ -103,6 +109,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     ai: 'aggressor',
     team: [m('moxidart'), m('loamsnout')],
     intro: 'My herd does not like strangers. Prove you are not one.',
+    after: 'My herd grazes in the south grass. Walk soft and they won’t charge.',
     defeat: 'Now you are a friend of the herd.',
   }),
   trainer({
@@ -116,6 +123,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     ai: 'opportunist',
     team: [m('heedkit'), m('maulbruin')],
     intro: 'The wind is good today. So is my team.',
+    after: 'Air types ride the wind out here. Rock moves knock them down.',
     defeat: 'My kite came down too.',
   }),
   trainer({
@@ -129,6 +137,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     ai: 'aggressor',
     team: [m('mindstomp'), m('maulbruin')],
     intro: 'We train in the long grass. Mind your footing.',
+    after: 'Strong arms help, but a full team helps more. Catch a few here.',
     defeat: 'Pinned! Good form.',
   }),
   trainer({
@@ -142,6 +151,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     ai: 'defensive',
     team: [m('charlug'), m('fieldbore'), m('moxidart')],
     intro: 'I burn the firebreaks so the grass does not burn us.',
+    after: 'We burn breaks so the big fires stop. The grass grows back greener.',
     defeat: 'Doused. Fair win.',
   }),
 
@@ -157,6 +167,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     ai: 'aggressor',
     team: [m('mesmit'), m('mossnip')],
     intro: 'Race you to the pyramid. Battle first.',
+    after: 'The pyramid steps are north of the road. The hall is inside.',
     defeat: 'You win the race too, then.',
   }),
   trainer({
@@ -170,6 +181,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     ai: 'defensive',
     team: [m('onyxcoil'), m('marblenip')],
     intro: 'I mend the ruin steps. These two help.',
+    after: 'These stones were cut before any town here. Nobody knows by whom.',
     defeat: 'Chipped, not broken.',
   }),
   trainer({
@@ -183,6 +195,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     ai: 'attrition',
     team: [m('noxfuzz'), m('folihop'), m('tickeen')],
     intro: 'Orchids bite here. So do my Kindrels.',
+    after: 'Orchids need shade and patience. So do Dragon types, I hear.',
     defeat: 'Pruned, politely.',
   }),
   trainer({
@@ -196,6 +209,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     ai: 'counterSpecialist',
     team: [m('mythroll'), m('maltap'), m('outcrag')],
     intro: 'Every relic here has a guard. Today I am the guard.',
+    after: 'Highbough is east. Climb with a grapple line, and look up.',
     defeat: 'Take the path. Leave the relics.',
   }),
 
@@ -211,6 +225,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     ai: 'opportunist',
     team: [m('tickeen'), m('micaflit')],
     intro: 'From up here I saw you coming for an hour.',
+    after: 'From up here I can see the aqueduct. Reefmouth is past its far end.',
     defeat: 'Did not see that coming, though.',
   }),
   trainer({
@@ -224,6 +239,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     ai: 'aggressor',
     team: [m('mizzlet'), m('mesmit')],
     intro: 'The walkway sways. Real canopy folk battle on it anyway.',
+    after: 'Don’t look down on the walkways. Look at the next plank.',
     defeat: 'You kept your footing. Impressive.',
   }),
 
@@ -239,6 +255,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     ai: 'adaptive',
     team: [m('nectwade'), m('muckdrift')],
     intro: 'The river under the aqueduct is mine on weekdays.',
+    after: 'With a skiff you can reach the south bank. The Reefmouth boatwright has them.',
     defeat: 'It is yours on this one.',
   }),
   trainer({
@@ -252,6 +269,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     ai: 'defensive',
     team: [m('riftspin'), m('oozeskip'), m('nacrab')],
     intro: 'Two thousand years old and still holding water. Like me.',
+    after: 'This aqueduct carried water to the pyramid once. I keep it standing.',
     defeat: 'A crack in the mortar. I will fix it.',
   }),
   trainer({
@@ -265,6 +283,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     ai: 'opportunist',
     team: [m('jetwisp'), m('nimbdip'), m('noctkit')],
     intro: 'Hush. Something rare is in the vines. Battle quietly.',
+    after: 'No migration this year. I keep watching anyway.',
     defeat: 'You scared it off. Worth it.',
   }),
 
@@ -280,6 +299,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     ai: 'defensive',
     team: [m('nacrab'), m('ebbpinch'), m('tumbhare')],
     intro: 'Every skiff in this harbour, I built. Every battle, I win. Mostly.',
+    after: 'Paddle along the shore first. The reef gets rough out past the islet.',
     defeat: 'Mostly.',
   }),
 
@@ -295,6 +315,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     ai: 'adaptive',
     team: [m('langlet'), m('orbwade')],
     intro: 'Holding my breath for this one.',
+    after: 'Pearls sit in the deep water. Water Kindrels guard them.',
     defeat: 'Out of breath, out of Kindrels.',
   }),
   trainer({
@@ -308,6 +329,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     ai: 'aggressor',
     team: [m('clodskip'), m('tuskpup', { form: 'tuskboulder' }), m('cirrip')],
     intro: 'Found three Kindrels on this beach. Found a battle too.',
+    after: 'The tide leaves things on the sand. Walk the beach after a storm.',
     defeat: 'The tide took that one.',
   }),
   trainer({
@@ -321,6 +343,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     ai: 'counterSpecialist',
     team: [m('lunspur', { form: 'lunbrute' }), m('cowlwhip'), m('tinsbill')],
     intro: 'Stay on the roots. The mud keeps what it catches.',
+    after: 'The islet cave goes under the hills to the river caves.',
     defeat: 'You know the roots now.',
   }),
 
@@ -336,6 +359,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     ai: 'opportunist',
     team: [m('mazemite'), m('chasmole', { form: 'chasmseer' }), m('illumite')],
     intro: 'This passage is not on my map. Neither are you.',
+    after: 'Past the dark gallery the passage runs up to the great sinkhole.',
     defeat: 'I will add you in pencil.',
   }),
   trainer({
@@ -349,6 +373,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     ai: 'attrition',
     team: [m('newtflick'), m('ohmbarb'), m('icequill')],
     intro: 'Something in this pool changed overnight. I am keeping watch.',
+    after: 'The pool is deeper than it looks. Water types nest at the bottom.',
     defeat: 'Watch with me, then.',
   }),
 
@@ -364,6 +389,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     ai: 'defensive',
     team: [m('heedkit'), m('hailcub'), m('charlug')],
     intro: 'Thorns, sand, and no shade. Sit down and battle.',
+    after: 'Sinkward is west. Drink before the road, not after.',
     defeat: 'Share my water. You earned it.',
   }),
   trainer({
@@ -377,6 +403,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     ai: 'strategist',
     team: [m('jadebud'), m('heedkit'), m('jetwisp')],
     intro: 'Clear nights out here. Clear battles too.',
+    after: 'The stars here are bright enough to read by. Stay a night.',
     defeat: 'The stars saw that coming. I did not.',
   }),
   trainer({
@@ -390,6 +417,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     ai: 'aggressor',
     team: [m('jaspling', { form: 'jaspermaw' }), m('hailcub'), m('outcrag')],
     intro: 'Dragons nest on the canyon ledges. I raised one.',
+    after: 'Deep sand slows you down. Treads make it easy.',
     defeat: 'Back to the ledges for more practice.',
   }),
 
@@ -405,6 +433,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     ai: 'adaptive',
     team: [m('lampip'), m('illumite'), m('mudlid')],
     intro: 'I light the lamps on the sinkhole rim. Mind the edge.',
+    after: 'Take a lantern before the cellar stair. Below the rim it is black.',
     defeat: 'You kept clear of the edge. Good.',
   }),
 
@@ -420,6 +449,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     ai: 'attrition',
     team: [m('jotquoll'), m('mudlid'), m('meltbead')],
     intro: 'Dr Achterberg needs volunteers. Volunteers need practice.',
+    after: 'Dig spots look like loose soil. You need a Survey Pick.',
     defeat: 'Back to the trowel.',
   }),
 
@@ -435,6 +465,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     ai: 'defensive',
     team: [m('impkin', { form: 'imprime' }), m('icequill'), m('logcub')],
     intro: 'Clip in. The slope does not forgive.',
+    after: 'The rope slopes go up the gorge. Your grapple line holds fine.',
     defeat: 'Neither do I, but well done.',
   }),
   trainer({
@@ -448,6 +479,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     ai: 'strategist',
     team: [m('mimleaf'), m('mittenfold'), m('lampip')],
     intro: 'Thirty winters on this summit. You are my first visitor this year.',
+    after: 'Snow hides the path, not the cold. Keep your team warm.',
     defeat: 'Come back next winter.',
   }),
   trainer({
@@ -465,6 +497,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
       m('rivglim', { form: 'rivlantern' }),
     ],
     intro: 'Storms gather on the summit before they reach the caldera. So do I.',
+    after: 'The pass east drops to the caldera. Hot after cold. Bring salves.',
     defeat: 'Blown off the summit. Lovely.',
   }),
 
@@ -480,6 +513,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     ai: 'defensive',
     team: [m('charlug', { form: 'chartusk' }), m('outcrag'), m('hailcub')],
     intro: 'The ash is warm. The battle will be warmer.',
+    after: 'Stay on the grey ash. The orange rock bites.',
     defeat: 'Cooled off. Fine.',
   }),
   trainer({
@@ -493,6 +527,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     ai: 'counterSpecialist',
     team: [m('onyxcoil'), m('oasthatch', { form: 'oastvolt' }), m('micaflit')],
     intro: 'The caldera breathes every forty minutes. We have thirty-nine.',
+    after: 'The tube mouth leads under to Sunspire. Bring a lantern.',
     defeat: 'Thirty-eight now. Off you go.',
   }),
   trainer({
@@ -506,6 +541,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     ai: 'aggressor',
     team: [m('oasthatch', { form: 'oastcrown' }), m('meltbead'), m('logcub')],
     intro: 'Dance with me on the ash. Mind the pools.',
+    after: 'The hall here fights in pairs. Think about which two go first.',
     defeat: 'You have the steps. Well done.',
   }),
 
@@ -521,6 +557,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
     ai: 'adaptive',
     team: [m('meltbead'), m('noxfuzz', { form: 'noxcinder' }), m('clodskip', { form: 'clodcrater' })],
     intro: 'The tubes lead up to Sunspire. The hot way.',
+    after: 'The vent stair at the far end goes up into Sunspire.',
     defeat: 'Take the vent stair. It is cooler.',
   }),
   trainer({
@@ -539,6 +576,7 @@ export const CANOPY_ROUTE_TRAINERS: readonly TrainerDef[] = [
       m('oasthatch', { form: 'oastcrown' }),
     ],
     intro: 'Every challenger passes me on the way to Sunspire. Not all of them pass.',
+    after: 'I lost at Sunspire twice. Rest before the arena. Every time.',
     defeat: 'You will do well up there. Go.',
   }),
 ];

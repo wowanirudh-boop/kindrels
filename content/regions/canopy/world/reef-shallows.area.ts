@@ -4,6 +4,7 @@
  * river-cave mouth. Levels [270, 350].
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { CANOPY_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -50,6 +51,9 @@ export const AREA = defineArea({
   ],
   seams: [{ edge: 'left', areaId: 'reefmouth', offset: -2, range: [12, 16] }],
   objects: [
+    // NPC-REGION: living NPCs, pickups.
+    pickup(51, 15, 'shore-orb'),
+    pickup(30, 23, 'sight-lens', { hidden: true }),
     { kind: 'sign', id: 'route-sign', x: 3, y: 11, text: 'Reef Shallows. Mind the tide.' },
     // A traveller with tips (track ENTRY-canopy).
     { kind: 'npc', id: 'reef-beachcomber', x: 20, y: 13, facing: 'down' },

@@ -4,6 +4,7 @@
  * the Reed Skiff. The stealth and status hall stands north of the street.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { CANOPY_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -112,6 +113,8 @@ const TOWN = defineArea({
     { edge: 'up', areaId: 'scrubreach', offset: 32, range: [8, 12] },
   ],
   objects: [
+    // NPC-REGION: living NPCs, pickups.
+    pickup(42, 1, 'shore-orb', { qty: 2, hidden: true }),
     { kind: 'item', id: 'rack-skiff', x: 11, y: 16, itemId: 'reed-skiff', via: 'npc' },
     { kind: 'npc', id: 'reefmouth-boatwright', x: 10, y: 16, facing: 'right' },
     { kind: 'sign', id: 'town-sign', x: 3, y: 12, text: 'Reefmouth.' },
@@ -121,9 +124,9 @@ const TOWN = defineArea({
     { kind: 'npc', id: 'reefmouth-fisher', x: 14, y: 4, facing: 'down' },
     { kind: 'npc', id: 'reefmouth-netmender', x: 8, y: 9, facing: 'down' },
     { kind: 'npc', id: 'reefmouth-cook', x: 15, y: 8, facing: 'down' },
-    { kind: 'npc', id: 'reefmouth-kid', x: 26, y: 16, facing: 'up' },
-    { kind: 'npc', id: 'reefmouth-sailor', x: 40, y: 16, facing: 'up' },
-    { kind: 'npc', id: 'reefmouth-elder', x: 41, y: 3, facing: 'down' },
+    { kind: 'npc', id: 'reefmouth-kid', x: 26, y: 16, facing: 'up', wander: { radius: 2 } },
+    { kind: 'npc', id: 'reefmouth-sailor', x: 40, y: 16, facing: 'up', wander: { radius: 1 } },
+    { kind: 'npc', id: 'reefmouth-elder', x: 41, y: 3, facing: 'down', wander: { radius: 1 } },
   ],
   spawn: { x: 2, y: 11, facing: 'right' },
 });

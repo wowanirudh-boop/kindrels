@@ -7,6 +7,7 @@
  * The trail runs east into Fernroot Trail.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { CANOPY_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -88,6 +89,9 @@ const TOWN = defineArea({
     { edge: 'right', areaId: 'fernroot-trail', offset: -2, range: [13, 17] },
   ],
   objects: [
+    // NPC-REGION: living NPCs, pickups.
+    { kind: 'npc', id: 'rootfall-birder', x: 16, y: 24, facing: 'up' },
+    pickup(42, 1, 'field-orb', { qty: 2, hidden: true }),
     { kind: 'item', id: 'rack-grapple', x: 20, y: 19, itemId: 'grapple-line', via: 'npc' },
     { kind: 'npc', id: 'rootfall-ranger', x: 22, y: 19, facing: 'up' },
     { kind: 'sign', id: 'town-sign', x: 3, y: 13, text: 'Rootfall.' },
@@ -97,9 +101,9 @@ const TOWN = defineArea({
     // Townsfolk.
     { kind: 'npc', id: 'rootfall-elder', x: 10, y: 12, facing: 'down' },
     { kind: 'npc', id: 'rootfall-hiker', x: 27, y: 12, facing: 'down' },
-    { kind: 'npc', id: 'rootfall-student', x: 38, y: 11, facing: 'left' },
-    { kind: 'npc', id: 'rootfall-kid', x: 8, y: 23, facing: 'up' },
-    { kind: 'npc', id: 'rootfall-gardener', x: 22, y: 24, facing: 'up' },
+    { kind: 'npc', id: 'rootfall-student', x: 38, y: 11, facing: 'left', wander: { radius: 2 } },
+    { kind: 'npc', id: 'rootfall-kid', x: 8, y: 23, facing: 'up', wander: { radius: 2 } },
+    { kind: 'npc', id: 'rootfall-gardener', x: 22, y: 24, facing: 'up', wander: { radius: 2 } },
     { kind: 'npc', id: 'rootfall-beekeeper', x: 36, y: 24, facing: 'left' },
   ],
   spawn: { x: 2, y: 15, facing: 'right' },

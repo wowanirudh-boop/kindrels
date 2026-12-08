@@ -42,6 +42,7 @@ const rootfallMaster = trainer({
   ai: 'aggressor',
   team: [m('oakshoot'), m('nookfern'), m('noxfuzz'), m('mulchip')],
   intro: 'Every leaf in this hall has a tenant. Let us see how you handle a crowd.',
+  after: 'Next, the Pyramid Hall on Lianaway, past the savanna. Old Dragon types.',
   defeat: 'The swarm parts for you. Take the Hive Crest.',
 });
 
@@ -57,6 +58,7 @@ const rootfallJuniors = [
     ai: 'aggressor',
     team: [m('exojab')],
     intro: 'Mind the moss mats. Mind my Kindrel more.',
+    after: 'The keeper taught me to swap when a matchup turns bad. It works.',
     defeat: 'Fair. Juno will not go so easy.',
   }),
   trainer({
@@ -70,6 +72,7 @@ const rootfallJuniors = [
     ai: 'adaptive',
     team: [m('nookfern'), m('mulchip')],
     intro: 'Grass and bugs share this hall. So do we.',
+    after: 'Fire and Air moves still scare my ferns. Bring them next time too.',
     defeat: 'You found the gaps in the leaves.',
   }),
   trainer({
@@ -83,6 +86,7 @@ const rootfallJuniors = [
     ai: 'attrition',
     team: [m('mossnip'), m('noxfuzz')],
     intro: 'A web is patient. I am trying to be.',
+    after: 'My silk catches slow Kindrels. Fast ones tear right through.',
     defeat: 'Torn through. Go on up.',
   }),
 ];
@@ -100,6 +104,7 @@ const pyramidMaster = trainer({
   ai: 'strategist',
   team: [m('marblenip'), m('threnwhelp'), m('jaspling'), m('mossnip'), m('moxidart')],
   intro: 'The builders carved dragons on every step. They were not decoration.',
+  after: 'Highbough is next, east through the trees. Its hall sits up on the canopy plaza.',
   defeat: 'The old stones approve. The Step Crest is yours.',
 });
 
@@ -115,6 +120,7 @@ const pyramidJuniors = [
     ai: 'defensive',
     team: [m('onyxcoil'), m('moxidart')],
     intro: 'I sweep these steps every morning. Today I sweep you.',
+    after: 'I sweep these steps every day. They never stay clean.',
     defeat: 'Swept aside. Fair enough.',
   }),
   trainer({
@@ -128,6 +134,7 @@ const pyramidJuniors = [
     ai: 'counterSpecialist',
     team: [m('mythroll'), m('threnwhelp')],
     intro: 'The glyphs say a challenger falls here. They are often wrong.',
+    after: 'The glyphs say to wait, I think. Ice moves help, I know that.',
     defeat: 'Wrong again. I will note it.',
   }),
   trainer({
@@ -141,6 +148,7 @@ const pyramidJuniors = [
     ai: 'aggressor',
     team: [m('jaspling'), m('marblenip')],
     intro: 'Dragons nest in the top chamber. Warm up on me first.',
+    after: 'Dragon types hit hard. Save stamina for the big swings.',
     defeat: 'Past me, then. Good luck with the keeper.',
   }),
 ];
@@ -158,6 +166,7 @@ const highboughMaster = trainer({
   ai: 'opportunist',
   team: [m('tinsbill'), m('riftspin'), m('thrumbit'), m('noctkit'), m('mesmit')],
   intro: 'The best storms break right over this plaza. I built the hall here on purpose.',
+  after: 'Take the east deck to the aqueduct. Reefmouth is at the river mouth.',
   defeat: 'What a crack of thunder that was! The Storm Crest, with my thanks.',
 });
 
@@ -173,6 +182,7 @@ const highboughJuniors = [
     ai: 'aggressor',
     team: [m('mesmit'), m('ohmbarb')],
     intro: 'Hair standing up? That is the hall saying hello.',
+    after: 'Terra types laugh at Electric moves. Smart pick.',
     defeat: 'Grounded. Fine.',
   }),
   trainer({
@@ -186,6 +196,7 @@ const highboughJuniors = [
     ai: 'opportunist',
     team: [m('thrumbit'), m('tanglewisp', { form: 'tanglewisp' })],
     intro: 'I keep the lamps lit up here. My Kindrels do the hard part.',
+    after: 'I run the lamps on the walkways. Storms keep me busy.',
     defeat: 'Lights out for me. Go on.',
   }),
   trainer({
@@ -199,6 +210,7 @@ const highboughJuniors = [
     ai: 'adaptive',
     team: [m('noctkit'), m('riftspin')],
     intro: 'I count the seconds between flash and boom. Shall we count yours?',
+    after: 'Fast Kindrels move first. Count speed, not just power.',
     defeat: 'Too quick to count.',
   }),
 ];
@@ -216,6 +228,7 @@ const reefmouthMaster = trainer({
   ai: 'disruptor',
   team: [m('icequill'), m('eeriefoal'), m('cowlwhip'), m('mortwig'), m('chasmole', { form: 'chasmseer' })],
   intro: 'You walked past three of my Kindrels on the way in. Did you notice?',
+  after: 'North through Scrubreach lies Sinkward. Its hall is Terra.',
   defeat: 'You saw through it all. The Shade Crest is yours.',
 });
 
@@ -231,6 +244,7 @@ const reefmouthJuniors = [
     ai: 'disruptor',
     team: [m('maltap'), m('newtflick')],
     intro: 'Quiet now. The tide is listening.',
+    after: 'Clearwater Drops fix most bad status. Carry a few, always.',
     defeat: 'Caught in my own net.',
   }),
   trainer({
@@ -244,6 +258,7 @@ const reefmouthJuniors = [
     ai: 'attrition',
     team: [m('noxfuzz'), m('cowlwhip')],
     intro: 'Poison is slow. I am in no hurry.',
+    after: 'Fog hides moves, not Kindrels. Watch what they do.',
     defeat: 'You were faster than the fog.',
   }),
   trainer({
@@ -257,6 +272,7 @@ const reefmouthJuniors = [
     ai: 'opportunist',
     team: [m('nettlepuff'), m('eeriefoal')],
     intro: 'I only borrow lanterns. And victories.',
+    after: 'I stole a lantern once. Gave it back. Mostly.',
     defeat: 'Returned with interest.',
   }),
 ];
@@ -281,6 +297,7 @@ const sinkwardMaster = trainer({
     m('mudlid'),
   ],
   intro: 'The ground opened under this town and we are still here. Try to move us.',
+  after: 'Up the north road: Frostcap, then the caldera. Its hall fights in pairs.',
   defeat: 'Moved, at last. The Bedrock Crest is yours.',
 });
 
@@ -296,6 +313,7 @@ const sinkwardJuniors = [
     ai: 'defensive',
     team: [m('loamsnout', { form: 'loamhulk' }), m('onyxcoil')],
     intro: 'Every wall down here I propped up myself.',
+    after: 'Terra walls fall to Water and Grass. Keep hitting.',
     defeat: 'That one I did not prop up well.',
   }),
   trainer({
@@ -309,6 +327,7 @@ const sinkwardJuniors = [
     ai: 'attrition',
     team: [m('clodskip', { form: 'clodcrater' }), m('tuskpup', { form: 'tuskboulder' })],
     intro: 'Mud in the boots, mud in the battle. Welcome.',
+    after: 'Mud in my boots, mud in my lunch. I love it here.',
     defeat: 'Clean win. Rare, down here.',
   }),
   trainer({
@@ -322,6 +341,7 @@ const sinkwardJuniors = [
     ai: 'adaptive',
     team: [m('jotquoll'), m('fieldbore'), m('mudlid')],
     intro: 'I map every crack. I have mapped yours already.',
+    after: 'My map of the dig grows every week. So does the hole.',
     defeat: 'My map needs another line.',
   }),
 ];
@@ -347,6 +367,7 @@ const calderaMaster = trainer({
     m('rheokit', { form: 'rheostorm' }),
   ],
   intro: 'Ash, rain, frost or vines: this floor becomes whatever I need. Two at a time.',
+  after: 'Only Sunspire is left. Go through the lava tubes, then up the vent stair.',
   defeat: 'You changed with the field. The Caldera Crest is yours.',
 });
 
@@ -363,6 +384,7 @@ const calderaJuniors = [
     format: 'doubles',
     team: [m('oasthatch', { form: 'oastvolt' }), m('meltbead')],
     intro: 'Two fires burn hotter than one. Let me show you.',
+    after: 'Fire on fire does little. Pick partners that cover each other.',
     defeat: 'Burned out. Well played.',
   }),
   trainer({
@@ -377,6 +399,7 @@ const calderaJuniors = [
     format: 'doubles',
     team: [m('nimbdip', { form: 'nimbburrow' }), m('mizzlet')],
     intro: 'It only rains in here when I ask. I am asking.',
+    after: 'When the field changes, change your plan. Don’t wait.',
     defeat: 'The rain stopped for you.',
   }),
   trainer({
@@ -391,6 +414,7 @@ const calderaJuniors = [
     format: 'doubles',
     team: [m('hailcub'), m('micaflit'), m('outcrag')],
     intro: 'I lay the stones; Mireille moves them. Today I hold them.',
+    after: 'Pairs win when they help each other. Keep that for Sunspire.',
     defeat: 'The stones shifted. Go on through.',
   }),
 ];
