@@ -7,7 +7,9 @@
  * and a water channel in the south edge lead (by water) into Eveningtide Flats.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { TIDEWATER_LEGEND } from './legend';
+import { FLOAT_QUEST_PICKUP } from './quests';
 
 export const AREA = defineArea({
   id: 'glasswater-flats',
@@ -57,6 +59,12 @@ export const AREA = defineArea({
     // Track ENTRY-tidewater: a traveller with tips.
     { kind: 'npc', id: 'tide-hiker', x: 10, y: 22, facing: 'up' },
     { kind: 'npc', id: 'flats-traveller', x: 44, y: 20, facing: 'left' },
+    // Track NPC-CORE's demos: a camp medic who rests the team, a pickup in plain sight, one
+    // hidden at the foot of a rock, and the Cradlewater fisher's float (there once asked).
+    { kind: 'npc', id: 'flats-medic', x: 6, y: 18, facing: 'down' },
+    pickup(40, 7, 'mending-salve'),
+    pickup(12, 17, 'field-orb', { qty: 2, hidden: true }),
+    FLOAT_QUEST_PICKUP,
   ],
   habitats: [
     { habitatId: 'glasswater-saltgrass', rect: [8, 8, 8, 5] },

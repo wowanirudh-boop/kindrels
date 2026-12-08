@@ -3,8 +3,9 @@
  * trainers are track T24's), plus the named, empty story hooks the story track fills (track
  * S4 and later). Hooks carry no dialogue; their scripts are empty lists.
  */
-import { type TownTrigger, townsfolkFor } from '../../../_lib/townsfolk';
+import { hallWon, react, type TownTrigger, townsfolkFor } from '../../../_lib/townsfolk';
 import type { InteractTrigger } from '../../../hub/world/scripts';
+import { FLOAT_QUEST } from './quests';
 
 export const TIDEWATER_TRIGGERS: readonly InteractTrigger[] = [
   {
@@ -461,4 +462,48 @@ export const TIDEWATER_TOWNSFOLK: readonly TownTrigger[] = [
   T.folk('leeward-dunes', 'dune-traveller', 'Traveller', [
     ['Delta Crown is north, up the packed track.', 'Saltreach is back west.'],
   ]),
+];
+
+/** Tidewater's side quests (track NPC-CORE; the region loader reads `*_QUESTS`). */
+export const TIDEWATER_QUESTS = [FLOAT_QUEST.quest];
+
+/**
+ * Track NPC-CORE's demos, one per feature (`planning/npc-core/HOWTO.md`): a gift, a person who
+ * reacts to the story and the first crest in order, the side quest's fisher, and a camp medic on
+ * Glasswater Flats. Kept apart from `TIDEWATER_TOWNSFOLK`, whose people read only story flags.
+ */
+export const TIDEWATER_NPC_LIFE: readonly TownTrigger[] = [
+  T.gift('cradlewater', 'shell-collector', 'Shell collector', {
+    before: [['You’re new! Every new student gets a gift from me.']],
+    item: 'mending-salve',
+    qty: 3,
+    after: [['Salves heal on the road.', 'The mending house up the bank heals for free.']],
+  }),
+  T.folk(
+    'cradlewater',
+    'harbour-gossip',
+    'Gossip',
+    react(
+      { lines: [['New face! Nell’s hall in Stiltmoor is across the water.', 'You’ll need a skiff.']] },
+      { flag: GUILD_MET, lines: [['You met Guildmistress Marsh? She pays her crews in fish.']] },
+      {
+        flag: hallWon('tidewater-hall-stiltmoor'),
+        emote: '!',
+        lines: [['Is that Nell’s Tide Crest? Already!', 'The Vanes at Upriver Mill are next, I hear.']],
+      },
+      {
+        flag: STORY_DONE,
+        emote: '♪',
+        lines: [['The gates held this spring. Everyone says it was you.']],
+      },
+    ),
+  ),
+  ...FLOAT_QUEST.triggers,
+  T.healFolk(
+    'glasswater-flats',
+    'flats-medic',
+    'Camp medic',
+    ['Long walk from Stiltmoor? Let me see your team.'],
+    ['All rested. Mind the mud, and the tide.'],
+  ),
 ];

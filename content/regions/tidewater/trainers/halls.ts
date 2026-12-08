@@ -47,6 +47,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = [
     team: ['bullfry@water-charm', 'boughkin', 'bobspin', 'nookfern'],
     intro: 'The tide turns twice a day here. Let us see if you can turn with it.',
     defeat: 'You read the water better than I did today. Take the Tide Crest.',
+    after: 'Next is the Vanes’ hall at Upriver Mill, past the floodplain. They battle two at a time.',
     at: [H1.areaId, ...DAIS, 'down'],
   }),
   trainer({

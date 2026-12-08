@@ -98,6 +98,8 @@ export interface TrainerSpec {
   team: readonly Member[];
   intro: string;
   defeat: string;
+  /** What it says when talked to after the player has beaten it (track NPC-CORE). */
+  after?: string;
   format?: BattleFormat;
   classId?: string;
   archetype?: string;
@@ -122,6 +124,7 @@ export function trainer(s: TrainerSpec): TrainerSpot {
     ...(s.factionId ? { factionId: s.factionId as FactionId } : {}),
     intro: [s.intro],
     defeat: [s.defeat],
+    ...(s.after ? { after: [s.after] } : {}),
   };
   if (!s.at) return { def };
   const [area, x, y, facing] = s.at;

@@ -242,14 +242,21 @@ describe('beaten trainers', () => {
   });
 
   it('validator: lists the placed trainers with no after line of their own (a warning)', () => {
-    const missing = placedTrainers()
-      .filter((t) => !t.def.after || t.def.after.length === 0)
-      .map((t) => `${t.region}/${t.def.id}`);
-    if (missing.length > 0)
+    const missing = new Map<string, string[]>();
+    for (const t of placedTrainers())
+      if (!t.def.after || t.def.after.length === 0)
+        missing.set(t.region, [...(missing.get(t.region) ?? []), String(t.def.id)]);
+    const total = [...missing.values()].reduce((n, l) => n + l.length, 0);
+    if (total > 0)
       console.warn(
-        `[npc-core] ${missing.length} placed trainers have no \`after\` line (they repeat their defeat line):\n  ${missing.join('\n  ')}`,
+        `[npc-core] ${total} placed trainers have no \`after\` line (they repeat their defeat line):\n${[
+          ...missing,
+        ]
+          .map(([r, ids]) => `  ${r} (${ids.length}): ${ids.join(', ')}`)
+          .join('\n')}`,
       );
-    expect(Array.isArray(missing)).toBe(true);
+    // A warning only: every trainer still says its own defeat line (checked above).
+    expect(total).toBeGreaterThanOrEqual(0);
   });
 });
 

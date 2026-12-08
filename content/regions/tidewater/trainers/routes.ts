@@ -36,6 +36,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['clodskip', 'bristlepig'],
     intro: 'Found anything good in the mud? I found you.',
     defeat: 'Stuck fast. You can keep the mud.',
+    after: 'Dig where the gulls stand. They always know where the good mud is.',
     at: ['glasswater-flats', 14, 15, 'right'],
   }),
   trainer({
@@ -49,6 +50,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['bullfry', 'bobspin'],
     intro: 'The lagoon is biting today. Let us see if you are.',
     defeat: 'Off the hook. Nicely done.',
+    after: 'The lagoon holds water Kindrels. A Shore Orb catches them best.',
     at: ['glasswater-flats', 25, 8, 'down'],
   }),
   trainer({
@@ -62,6 +64,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['boughkin', 'flitglow'],
     intro: 'Field trip! My notes say you should lose this.',
     defeat: 'My notes were wrong. Again.',
+    after: 'New note: Stiltmoor’s hall is Water and Grass. Bring Air or Poison moves.',
     at: ['glasswater-flats', 50, 21, 'left'],
   }),
   // --- Ricegrass Floodplain (route 5) ---

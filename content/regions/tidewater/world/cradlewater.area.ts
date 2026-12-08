@@ -86,8 +86,13 @@ const TOWN = defineArea({
     { kind: 'npc', id: 'net-mender', x: 19, y: 8, facing: 'left' },
     { kind: 'npc', id: 'tide-watcher', x: 26, y: 13, facing: 'up' },
     { kind: 'npc', id: 'basket-weaver', x: 17, y: 16, facing: 'left' },
-    { kind: 'npc', id: 'skipping-child', x: 12, y: 20, facing: 'up' },
+    // The child skips up and down the bottom path (track NPC-CORE: a wanderer).
+    { kind: 'npc', id: 'skipping-child', x: 12, y: 20, facing: 'up', wander: { radius: 2 } },
     { kind: 'npc', id: 'old-pilot', x: 25, y: 19, facing: 'up' },
+    // Track NPC-CORE's demos: a gift, a person who reacts to the story and crests, a side quest.
+    { kind: 'npc', id: 'shell-collector', x: 8, y: 8, facing: 'down' },
+    { kind: 'npc', id: 'harbour-gossip', x: 16, y: 9, facing: 'down' },
+    { kind: 'npc', id: 'float-fisher', x: 20, y: 20, facing: 'up' },
   ],
   spawn: { x: 1, y: 11, facing: 'right' },
 });
