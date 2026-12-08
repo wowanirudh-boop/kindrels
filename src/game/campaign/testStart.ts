@@ -48,6 +48,7 @@ import {
   tryStep,
 } from '../../engine/world/format';
 import { championshipFlag, startExpedition } from '../../engine/world/travel';
+import { CLASS_OFFER_LATER_FLAG } from '../slice/classOffer';
 import { PLAYER_ID, SliceGame, type SliceGameOptions, STARTER_FLAG } from '../slice/game';
 import { CHAPTER_0_DONE } from '../slice/story';
 import { welcomeDoneFlag } from '../slice/welcome';
@@ -174,6 +175,8 @@ export function campaignTestGame(
   const flags = g.flags.get() as Record<string, boolean | number>;
   flags[CHAPTER_0_DONE] = true;
   flags[STARTER_FLAG] = true;
+  // Track CLASS: no class offer interrupts a test start (Menu → Trainer still chooses one).
+  flags[CLASS_OFFER_LATER_FLAG] = true;
   g.markChapterSeen(0);
 
   let w: WorldState = g.world.get();

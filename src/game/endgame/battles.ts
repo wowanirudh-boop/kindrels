@@ -55,13 +55,7 @@ import { buildNpcTeam } from '../../engine/trainers';
 import { buildBattleSetup } from '../battle/launcher';
 import { careerTrainerDef, recordRivalBattle, withRivalCareer } from '../competition/rivalCareer';
 import { formName } from '../slice/catalog';
-import {
-  PLAYER_CALLS,
-  PLAYER_ID,
-  type PreparedBattle,
-  SLICE_TRAINER_CAPABILITY,
-  type SliceGame,
-} from '../slice/game';
+import { PLAYER_CALLS, PLAYER_ID, type PreparedBattle, type SliceGame } from '../slice/game';
 import { PARTY_MAX } from '../slice/slices';
 
 /** The flag counting endgame battles (it varies the seed of a retried battle). */
@@ -285,7 +279,14 @@ function wildKindrel(g: SliceGame, enc: WildEncounter, seed: number): Kindrel {
 /** Builds an endgame battle for the view or a headless driver. Changes nothing but the seed counter. */
 export function prepareEndgameBattle(g: SliceGame, spec: EndgameBattleSpec): EndgameBattle {
   const roster = playerRoster(g, spec);
-  const player = { trainerId: PLAYER_ID, roster, callIds: [...PLAYER_CALLS], items: bagFor(g) };
+  const player = {
+    trainerId: PLAYER_ID,
+    roster,
+    callIds: [...PLAYER_CALLS],
+    items: bagFor(g),
+    // Track CLASS: the player's classes act here too.
+    ...g.battleClasses(),
+  };
   if (spec.kind === 'wild') {
     const enc = spec.encounter;
     const request: BattleRequest = {
@@ -312,9 +313,8 @@ export function prepareEndgameBattle(g: SliceGame, spec: EndgameBattleSpec): End
       items: g.db.items,
       capture: captureResolver(g.db.items, enc, {
         resistanceOf: (t) => g.db.forms.get(t.formId)?.captureResistance ?? 50,
-        classBonus: 0,
-        trainerCapability: SLICE_TRAINER_CAPABILITY,
-        knowledgeOf: () => 0,
+        // Track CLASS: the class bonus, capability and knowledge (GDD §22 v0.40).
+        ...g.captureTrainer(),
       }),
       ...(spec.captureThrows !== undefined && spec.captureThrows !== null
         ? { captureThrows: spec.captureThrows }

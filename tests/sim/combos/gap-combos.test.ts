@@ -325,7 +325,17 @@ describe('combos in battle (GDD v0.56)', () => {
 
 describe('Coordinate (GDD v0.59)', () => {
   it('is one of the player’s Calls, costs 2 CP and works in doubles only', () => {
-    expect(PLAYER_CALLS).toEqual(['analyse', 'focus', 'rally', 'withdraw', 'coordinate']);
+    // All eight (GDD §18): track CLASS added Brace, Disrupt and Recover.
+    expect(PLAYER_CALLS).toEqual([
+      'analyse',
+      'focus',
+      'rally',
+      'withdraw',
+      'brace',
+      'disrupt',
+      'recover',
+      'coordinate',
+    ]);
     const def = db.calls.get('coordinate' as never);
     expect(def?.cpCost).toBe(2);
     expect(def?.formats).toEqual(['doubles']);

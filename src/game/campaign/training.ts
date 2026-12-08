@@ -5,7 +5,13 @@
  * The rule and the fees are the engine's (`trainMove`, `TRAINING_FEE_BY_RANK`).
  */
 import { COACH_SPEAKER, TOWN_TRAIN_COMMAND } from '../../../content/_lib/townsfolk';
-import { TRAINING_MAX_RANK, trainableMoves, trainMove } from '../../engine/progression/library';
+import {
+  TRAINING_MAX_RANK,
+  trainableMoves,
+  trainMove,
+  withTrainingBonus,
+} from '../../engine/progression/library';
+import { trainingBonusShare } from '../../engine/trainers/classes';
 import type { SliceGame } from '../slice/game';
 import { walletDeltaText } from '../slice/walletToast';
 import type { WorldUi } from '../world/systems/ui';
@@ -27,10 +33,19 @@ export async function runTraining(
   ui: Pick<WorldUi, 'say' | 'choose' | 'toast'>,
 ): Promise<void> {
   let note = '';
+  /** Drills paid this visit (track CLASS: one `trainingSession` per visit that drilled). */
+  let drills = 0;
+  const finish = () => {
+    if (drills > 0) {
+      const regionId = g.world.get().activeRegion;
+      g.recordAccomplishment('trainingSession', { ...(regionId ? { regionId } : {}), stats: { drills } });
+    }
+  };
   for (;;) {
     const party = g.party();
     if (!party.length) {
       await ui.say(COACH_SPEAKER, ['Come back with a Kindrel and we can drill its moves.']);
+      finish();
       return;
     }
     const who = await ui.choose(
@@ -50,6 +65,7 @@ export async function runTraining(
     const k = party[who];
     if (!k) {
       await ui.say(COACH_SPEAKER, ['Good work. Use those moves in real battles to go further.']);
+      finish();
       return;
     }
     const moves = trainableMoves(k);
@@ -76,8 +92,12 @@ export async function runTraining(
       continue;
     }
     g.wallet.set(r.wallet);
-    g.replaceKindrels([r.kindrel]);
-    const done = `${kindrelName(g, k)}'s ${moveName(g, m.moveId)} reached mastery rank ${r.rank}.`;
+    // Track CLASS: the Beastmaster's field perk adds extra mastery progress to each drill.
+    const c = g.classes();
+    const share = trainingBonusShare(c.primary, c.secondary);
+    g.replaceKindrels([withTrainingBonus(r.kindrel, m.moveId, share)]);
+    drills++;
+    const done = `${kindrelName(g, k)}'s ${moveName(g, m.moveId)} reached mastery rank ${r.rank}.${share > 0 ? ' Your Beastmaster training adds a little extra.' : ''}`;
     ui.toast(walletDeltaText(before, g.marks()) ?? done);
     note = `${done} `;
   }

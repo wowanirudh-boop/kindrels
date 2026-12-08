@@ -24,9 +24,11 @@ describe('class passives and Call changes', () => {
       'staminaCostAdd',
       'damageTakenMul',
       'restoreStamina',
+      // Owner decision v0.68: the Warden's field perk.
+      'hazardGuard',
     ])
       expect(DEFAULT_EFFECTS.has(kind), kind).toBe(true);
-    expect(CLASS_EFFECT_KINDS).toHaveLength(7);
+    expect(CLASS_EFFECT_KINDS).toHaveLength(8);
   });
 
   it('every class has a live passive and its Call changes in place; nothing is pending', () => {

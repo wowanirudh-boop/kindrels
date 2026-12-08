@@ -22,6 +22,7 @@ import type { Kindrel, Loadout } from '../../../contracts/kindrel';
 import { LEVEL_CAP } from '../../../contracts/kindrel';
 import type { PlayerCombo } from '../../../contracts/move';
 import type { PartyPreset } from '../../../contracts/save';
+import { TALENT_ALLOWANCE, type TalentAllowance } from '../../../contracts/talent';
 import type { ChampionshipProgress, TrainerState } from '../../../contracts/trainer';
 import type { LockReason, Result, Settings } from '../../../contracts/ui';
 import { newWallet, type WalletState } from '../../../engine/economy/wallet';
@@ -49,6 +50,7 @@ import {
   loadoutLock,
 } from '../../../engine/progression/library';
 import { allocate, respec } from '../../../engine/progression/talents';
+import { comboTierEarly, extraTier4Of } from '../../../engine/trainers/classes';
 import { emptyLedger } from '../../../engine/trainers/ledger';
 
 /** Longest nickname, in characters. */
@@ -63,6 +65,8 @@ export interface Profile {
   look: number;
   primaryClass: ClassId | null;
   secondaryClass: ClassId | null;
+  /** The Beastmaster's designated Kindrel (track CLASS), if any. */
+  designated?: KindrelUid | null;
   /** Play time in minutes. */
   playMinutes: number;
   crests: number;
@@ -284,7 +288,13 @@ export class ShellModel {
    * was opened at a combo workshop, and the Kindrel's owned talent nodes.
    */
   comboCtx(k: Kindrel, atFacility: boolean): ComboContext {
-    return { ...this.libraryCtx(), atFacility, talents: ownedTalentNodes(k, this.db) };
+    return {
+      ...this.libraryCtx(),
+      atFacility,
+      talents: ownedTalentNodes(k, this.db),
+      // Track CLASS: the Combat Specialist's field perk.
+      ...(comboTierEarly(this.state.profile.primaryClass) ? { earlyTier: true } : {}),
+    };
   }
 
   /**
@@ -350,7 +360,20 @@ export class ShellModel {
   allocateTalent(uid: KindrelUid, id: TalentId): Result<Kindrel, LockReason> {
     const k = this.kindrel(uid);
     if (!k) return refuse('incompatible', 'That Kindrel is not here.');
-    return this.apply(allocate(k, id, this.db, this.libraryCtx()));
+    return this.apply(allocate(k, id, this.db, this.libraryCtx(), this.talentAllowance(k)));
+  }
+
+  /**
+   * The Kindrel's talent allowance (track CLASS): the default, plus the Beastmaster's extra
+   * tier-4 nodes on the designated Kindrel (half, rounded up, for a secondary Beastmaster).
+   */
+  talentAllowance(k: Pick<Kindrel, 'uid'>): TalentAllowance {
+    const p = this.state.profile;
+    const extra =
+      p.designated && p.designated === k.uid
+        ? extraTier4Of(this.db.classes, p.primaryClass, p.secondaryClass)
+        : 0;
+    return { ...TALENT_ALLOWANCE, tier4: TALENT_ALLOWANCE.tier4 + extra };
   }
 
   respecTalents(uid: KindrelUid): Result<Kindrel, LockReason> {

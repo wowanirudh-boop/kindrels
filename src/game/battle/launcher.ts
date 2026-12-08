@@ -70,7 +70,13 @@ function passiveEffects(mods: readonly ClassModifier[]) {
 
 /** A class as the battle applies it: its passive and its Call changes. */
 export function battleClassOf(def: TrainerClassDef): BattleClass {
-  return { classId: def.id, passive: passiveEffects(def.passive), callMods: structuredClone(def.callMods) };
+  return {
+    classId: def.id,
+    // The field perk's battle effects act for the primary class only (owner decision v0.68).
+    passive: [...passiveEffects(def.passive), ...structuredClone(def.fieldPerkEffects ?? [])],
+    callMods: structuredClone(def.callMods),
+    enhancedCalls: [...def.enhancedCalls],
+  };
 }
 
 /** A secondary class as the battle applies it: the half-strength passive and one Call's changes. */
@@ -79,6 +85,7 @@ export function battleClassOfGrant(grant: SecondaryGrant): BattleClass {
     classId: grant.classId,
     passive: passiveEffects(grant.passive),
     callMods: grant.callMods.length > 0 ? { [grant.enhancedCall]: structuredClone(grant.callMods) } : {},
+    enhancedCalls: [grant.enhancedCall],
   };
 }
 

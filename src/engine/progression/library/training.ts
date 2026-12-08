@@ -66,3 +66,26 @@ export function trainMove(
   const library = k.library.map((e, j) => (j === i ? trained : e));
   return { ok: true, kindrel: { ...k, library }, wallet: after, rank: next, fee };
 }
+
+/**
+ * Extra mastery from a drill (track CLASS: the Beastmaster's field perk, "training facilities
+ * give extra mastery progress"): `share` of the points between the move's rank and the next is
+ * added, rounded down to a whole point, and always kept below the next rank's threshold. Training
+ * still never raises a rank past `TRAINING_MAX_RANK`; only battle use does.
+ */
+export function withTrainingBonus(k: Kindrel, moveId: MoveId, share: number): Kindrel {
+  if (!(share > 0)) return k;
+  const i = k.library.findIndex((e) => e.moveId === moveId);
+  const entry = k.library[i];
+  if (!entry) return k;
+  const rank = masteryRank(entry.masteryPts);
+  if (rank >= 5) return k;
+  const lo = pointsForRank(rank);
+  const hi = pointsForRank((rank + 1) as MasteryRank);
+  const bonus = Math.floor(share * (hi - lo));
+  if (bonus <= 0) return k;
+  const pts = Math.min(hi - 1, entry.masteryPts + bonus);
+  if (pts <= entry.masteryPts) return k;
+  const library = k.library.map((e, j) => (j === i ? { ...e, masteryPts: pts } : e));
+  return { ...k, library };
+}

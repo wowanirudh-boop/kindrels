@@ -40,6 +40,7 @@ export const BATTLE_CSS = `
 .kb-opt__catch--fair{color:#7a4a00;background:#fbecd2}
 .kb-opt__catch--good{color:#14622c;background:#dff3e3}
 .kb-opt__power{color:var(--kr-ink-soft)}
+.kb-opt__class{font-weight:800;color:#5a2d82;background:#efe4f8;padding:0 ${dp(5)};border-radius:${dp(6)}}
 .kb-opt__info{flex-basis:100%;font-weight:600;color:var(--kr-ink-soft);font-size:var(--kr-fs-xs);line-height:1.25}
 /* Party pickers (gap-party8): a party of eight shows at once, as compact one-line cards in rows */
 .kb-frame[data-picker] .kb-panel,.kb-frame[data-picker] .kb-ticker,.kb-frame[data-picker] .kb-strip--player,.kb-frame[data-picker] .kb-commands{z-index:2}

@@ -13,6 +13,7 @@ export const CLASS = defineContent('class', CLASS_PROVENANCE, [
     passive: [{ kind: 'effect', effects: [{ kind: 'staminaCostAdd', staminaTier: 'defensive', add: -5 }] }],
     enhancedCalls: ['brace', 'rally'],
     callMods: { brace: [{ kind: 'damageTakenMul', mul: 0.6, bothActives: true }] },
-    fieldPerk: 'the party takes no field-hazard damage',
+    fieldPerk: 'in battle, the team takes no damage from entry hazards or sandstorm',
+    fieldPerkEffects: [{ kind: 'hazardGuard' }],
   },
 ]);

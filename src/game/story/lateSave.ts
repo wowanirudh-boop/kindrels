@@ -18,6 +18,7 @@ import { combine32, createRng, fnv1a32 } from '../../engine/rng';
 import { mintKindrelUid } from '../../engine/save';
 import { type StoryContext, type StoryHost, sceneSeenFlag } from '../../engine/story';
 import { championshipFlag, startExpedition, tryCompleteRegion } from '../../engine/world/travel';
+import { CLASS_OFFER_LATER_FLAG } from '../slice/classOffer';
 import { NEW_GAME_POSITION, PLAYER_ID, type SliceGame, STARTER_FLAG, STARTER_FORMS } from '../slice/game';
 import { STORY_SLICE } from '../slice/slices';
 import { regionStory } from './data';
@@ -136,6 +137,8 @@ export function advanceStory(g: SliceGame, o: LateSaveOptions): LateSaveReport {
   // At count 0 the first region's welcome gives the partner (owner direction v0.63).
   flags[CHAPTER_0_DONE] = true;
   if (o.count > 0 && !g.hasStarter()) flags[STARTER_FLAG] = true;
+  // Track CLASS: a generated save is not interrupted by the first-class offer (Menu → Trainer).
+  flags[CLASS_OFFER_LATER_FLAG] = true;
   engine.enterHub(ctx, host);
 
   const hubAt = (last: boolean) => {

@@ -44,9 +44,11 @@ import {
 import { type EntrantSpec, entrantTrainerDef } from '../../engine/competition/entrant';
 import { generateEntrants, REGIONAL_NPC_COUNT, RosterError } from '../../engine/competition/rosterGen';
 import { recordChampionship } from '../../engine/progression/history/history';
+import { scoutsBracket } from '../../engine/trainers/classes';
 import { regionBand } from '../../engine/world/travel';
 import { CHAMPIONSHIP_SLICE } from '../competition/championshipSlice';
 import { rivalEntrantsFor, withRivalLines } from '../competition/rivalCareer';
+import { formName } from '../slice/catalog';
 import type { SliceGame } from '../slice/game';
 import { hallsComplete } from './halls';
 import { regionPack, regionPacks } from './regions';
@@ -339,6 +341,8 @@ export async function talkToRegistrar(env: RegistrarEnv, regionId: RegionId): Pr
     if (rules.freeRecovery) g.healAll();
     await env.say(REGISTRAR, [
       `Next: ${roundName(b)} against ${foeName(g, id)}.${rules.freeRecovery ? ' Your Kindrels are rested.' : ''}`,
+      // Track CLASS: the Tactician's field perk scouts a bracket opponent's lead.
+      ...scoutLine(g, id, b.stage),
     ]);
     try {
       s = beginBattle(
@@ -364,6 +368,8 @@ export async function talkToRegistrar(env: RegistrarEnv, regionId: RegionId): Pr
     env.save();
     switch (r.effect) {
       case 'complete':
+        // Track CLASS: the title joins the trainer's ledger (GDD §19: championships).
+        g.recordAccomplishment('championshipTitle', { regionId });
         recordTitle(g, regionId, s.lockedRoster ?? g.party().map((k) => k.uid));
         env.save();
         env.complete(regionId);
@@ -434,4 +440,14 @@ export async function talkToRegistrar(env: RegistrarEnv, regionId: RegionId): Pr
       return 'left';
     }
   }
+}
+
+/**
+ * The Tactician's field perk, "scouting shows bracket opponents' last-used leads" (track CLASS):
+ * before a bracket battle, the Kindrel the opponent leads with. Other classes and stages: none.
+ */
+export function scoutLine(g: SliceGame, trainerId: string, stage: string): string[] {
+  if (stage !== 'bracket' || !scoutsBracket(g.classes().primary)) return [];
+  const lead = g.npcLead(trainerId);
+  return lead ? [`Scouting: they lead with ${formName(g.db, lead)}.`] : [];
 }

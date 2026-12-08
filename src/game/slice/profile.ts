@@ -13,6 +13,7 @@ import type { SaveSlice } from '../../contracts/save';
 import { DIFFICULTIES, type Difficulty, type TrainerState } from '../../contracts/trainer';
 import type { WalkTracker } from '../../engine/progression/ep/ep';
 import { emptyLedger } from '../../engine/trainers/ledger';
+import { isPlayerClasses, type PlayerClasses } from '../trainer/playerClass';
 import { isTrainerState, TRAINER_SLICE } from '../trainer/trainerSlice';
 import { isWalkTracker } from './exploreEp';
 
@@ -36,7 +37,12 @@ export interface PlayerProfile {
  * The trainer slice as the game keeps it: T19's ledger, the player's profile (track NEWGAME) and
  * the walking-EP tracker of the current region visit (track EVO; absent in older saves).
  */
-export type TrainerWithPlayer = TrainerState & { profile?: PlayerProfile; explore?: WalkTracker };
+export type TrainerWithPlayer = TrainerState & {
+  profile?: PlayerProfile;
+  explore?: WalkTracker;
+  /** Track CLASS: the player's class choices. */
+  classes?: PlayerClasses;
+};
 
 export const DEFAULT_PROFILE: Readonly<PlayerProfile> = Object.freeze({
   name: DEFAULT_PLAYER_NAME,
@@ -75,7 +81,8 @@ export const PLAYER_SLICE: SaveSlice<TrainerWithPlayer> = {
   validate: (x: unknown): x is TrainerWithPlayer =>
     isTrainerState(x) &&
     ((x as TrainerWithPlayer).profile === undefined || isPlayerProfile((x as TrainerWithPlayer).profile)) &&
-    ((x as TrainerWithPlayer).explore === undefined || isWalkTracker((x as TrainerWithPlayer).explore)),
+    ((x as TrainerWithPlayer).explore === undefined || isWalkTracker((x as TrainerWithPlayer).explore)) &&
+    ((x as TrainerWithPlayer).classes === undefined || isPlayerClasses((x as TrainerWithPlayer).classes)),
 };
 
 // ---- Names --------------------------------------------------------------------------------

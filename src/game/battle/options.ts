@@ -78,6 +78,8 @@ export interface CommandOption {
   itemId?: ItemId;
   callId?: CallId;
   rosterIndex?: number;
+  /** A Call one of the side's classes enhances (track CLASS). */
+  enhanced?: boolean;
 }
 
 /** Everything the options need besides the view. */
@@ -91,6 +93,8 @@ export interface OptionContext {
   itemsUsed: number;
   comboMemory: ComboMemory;
   nameOf(uid: KindrelUid, formId: string): string;
+  /** The Calls the side's classes enhance (track CLASS), marked in the Call list. */
+  enhancedCalls?: readonly CallId[];
 }
 
 /** Choices made by other slots this turn that limit this slot's options. */
@@ -441,10 +445,12 @@ export function callOptions(
         build: () => null,
       };
     let reason: string | undefined;
+    // What the Call costs this side now (a class may change it, track CLASS).
+    const cpCost = view.own.callCosts?.find((c) => c.callId === id)?.cp ?? def.cpCost;
     if (ctx.rules.cp.maxCallsPerTurn < 1) reason = bt('why.noUse');
     else if (!def.formats.includes(view.format))
       reason = bt('why.notFormat', { format: bt(`format.${view.format}`) });
-    else if (def.cpCost > view.own.cp) reason = bt('why.cp', { cost: def.cpCost });
+    else if (cpCost > view.own.cp) reason = bt('why.cp', { cost: cpCost });
     let targets: TargetRule = { kind: 'none' };
     if (def.timing === 'reaction') targets = { kind: 'none', note: bt('why.reaction') };
     else if (isWithdraw(def)) {
@@ -481,8 +487,9 @@ export function callOptions(
       id: `call:${id}`,
       group: 'call' as const,
       label: def.name,
-      cpCost: def.cpCost,
+      cpCost,
       callId: id,
+      ...(ctx.enhancedCalls?.includes(id) ? { enhanced: true } : {}),
       ...(reason ? { disabledReason: reason } : {}),
       targets,
       build: () => null,

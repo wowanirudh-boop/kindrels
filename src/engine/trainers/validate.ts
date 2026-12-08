@@ -50,6 +50,9 @@ export function validateClass(
         out.push(`${at}: passive[${i}] extraTier4 count must be in 1..${TALENT_ALLOWANCE.tier4}`);
     } else out.push(...effects.validateAll(p.effects, CLASS_PASSIVE_SOURCE, `${at} passive[${i}]`));
   }
+  out.push(
+    ...effects.validateAll(cls.fieldPerkEffects ?? [], CLASS_PASSIVE_SOURCE, `${at} fieldPerkEffects`),
+  );
   if (cls.enhancedCalls.length !== CLASS_ENHANCED_CALLS)
     out.push(`${at}: needs exactly ${CLASS_ENHANCED_CALLS} enhanced Calls`);
   if (new Set(cls.enhancedCalls).size !== cls.enhancedCalls.length) out.push(`${at}: repeated enhanced Call`);

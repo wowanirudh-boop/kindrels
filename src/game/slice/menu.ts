@@ -43,6 +43,7 @@ import { MENU_ICONS, SLICE_MENU_CSS } from './menuStyles';
 import { optionsPanel } from './optionsPanel';
 import { formatPlayTime } from './profile';
 import { openSliceScreen, type SliceShellScreen } from './shellScreens';
+import { className, TRAINER_PANEL_CSS, trainerPanel } from './trainerPanel';
 import { walletWatcher } from './walletToast';
 
 export interface MenuDeps {
@@ -117,7 +118,7 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
   ensureScreenStyles(document);
   if (!document.getElementById('kr-slice-menu-css')) {
     const style = h('style', { id: 'kr-slice-menu-css' });
-    style.textContent = SLICE_MENU_CSS;
+    style.textContent = SLICE_MENU_CSS + TRAINER_PANEL_CSS;
     document.head.append(style);
   }
   const g = deps.game;
@@ -233,6 +234,21 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
       }),
       mainView,
     );
+  };
+
+  /** Trainer (track CLASS): rank and classes, changed here outside battle. */
+  const trainerView = () => {
+    const draw = () =>
+      show(
+        'Trainer',
+        trainerPanel(g, {
+          busy: deps.busy(),
+          refresh: draw,
+          onError: (text) => toast(kit, text, 'warn'),
+        }),
+        mainView,
+      );
+    draw();
   };
 
   /** The Map's world, with the player's live area as "You are here" (FIX3a). */
@@ -409,6 +425,9 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
         h('span', { class: 'kr-card__where' }, region ? regionName(region) : 'University'),
       ),
       row('Marks', `${g.marks()}`),
+      // Track CLASS: the trainer rank and class on the card.
+      row('Rank', h('span', { dataset: { slice: 'card-rank' } }, `${g.trainerRank()}`)),
+      row('Class', h('span', { dataset: { slice: 'card-class' } }, className(g, g.classes().primary))),
       row('Crests won', `${crestCount(flags)}`),
       row('Play time', formatPlayTime(g.playSeconds())),
       row('Caught · Seen', `${totals.caught.size} · ${totals.seen.size}`),
@@ -466,6 +485,14 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
       ),
       tile('bag', 'Bag', `${items} item${items === 1 ? '' : 's'}`, MENU_ICONS.bag, '#3f8fd8', () =>
         openScreen('bag'),
+      ),
+      tile(
+        'trainer',
+        'Trainer',
+        `Rank ${g.trainerRank()} · ${className(g, g.classes().primary)}`,
+        MENU_ICONS.star,
+        '#5a2d82',
+        trainerView,
       ),
       tile('catalog', 'Catalog', `${caught} caught`, MENU_ICONS.catalog, '#3aa56b', () =>
         openScreen('catalog'),

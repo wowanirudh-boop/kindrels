@@ -15,9 +15,11 @@ import type { BattleRequest, BattleResult, TurnCommand } from '../../contracts/b
 import type { AreaId, FormId, ItemId, RegionId } from '../../contracts/ids';
 import { LEVEL_CAP } from '../../contracts/kindrel';
 import type { StoryState } from '../../contracts/story';
+import type { AccomplishmentKind } from '../../contracts/trainer';
 import { createKindrel } from '../../engine/progression/kindrel';
 import { xpToNext } from '../../engine/progression/xp/xp';
 import { createRng } from '../../engine/rng';
+import { classDigTable } from '../../engine/trainers/classes';
 import { capabilitiesFrom } from '../../engine/world/traversal';
 import { getInput } from '../../platform/input';
 import { gameAudio } from '../audio';
@@ -57,6 +59,7 @@ import { createKitUi, setChoiceEnhancer, setSpeakerPortrait } from '../world/sys
 import { type WorldHost, type WorldInventory, WorldSystems } from '../world/systems/WorldSystems';
 import { WORLD_SCENE_KEY, WorldScene, type WorldSceneData } from '../world/WorldScene';
 import { formName } from './catalog';
+import { CLASS_OFFER_COMMAND, classOfferPending, runClassOffer } from './classOffer';
 import { runComboWorkshop } from './comboWorkshop';
 import { explorationEp, explorationEpText } from './exploreEp';
 import { type AfterBattle, PLAYER_ID, type PreparedBattle, type SliceGame } from './game';
@@ -163,6 +166,10 @@ export interface PlayTestApi {
     /** The rare expedition under way: its slot, site area and next phase; null when none. */
     expedition: { slot: string; siteArea: string | null; phase: string; index: number } | null;
   };
+  /** Track CLASS: the player's classes, trainer rank and ledger kinds. */
+  trainer(): { primary: string | null; secondary: string | null; rank: number; ledger: string[] };
+  /** Track CLASS: adds `n` accomplishments of `kind` (a check's shortcut to a rank). */
+  accomplish(kind: string, n: number): void;
   /** Sets every library move of party Kindrel `i` to this many mastery points (track gap-combos). */
   master(i: number, points: number): void;
   /** Party Kindrel `i`'s combos and its equipped combo slots (track gap-combos). */
@@ -643,7 +650,9 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         travelItems,
         hushCharmId: HUSH_CHARM,
         itemName: (id) => CONTENT.items.get(id)?.name ?? id,
-        digTable: (areaId) => campaign.digTable(cache.get(areaId)?.meta.regionId),
+        // Owner decision v0.68: an Artificer's dig spots turn up catalysts more often.
+        digTable: (areaId) =>
+          classDigTable(g.classes().primary, campaign.digTable(cache.get(areaId)?.meta.regionId)),
         save,
         // Exploration EP (track EVO, design document §12 v0.51): walking and first discoveries.
         events: {
@@ -723,6 +732,22 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       });
       // Habitat, climate and weather evolutions read where the player stands (track EVO).
       g.setPlace(() => s.evoPlace());
+      // Track CLASS: the first trainer-class choice once a partner has joined (./classOffer). It
+      // is queued behind the running script (the one that gave the partner), so nothing runs
+      // in between; the check repeats while the world is up.
+      s.scripts.registerCommand(CLASS_OFFER_COMMAND, async () => {
+        await runClassOffer(g, ui);
+        classOfferQueued = false;
+      });
+      let classOfferQueued = false;
+      const classOfferTick = window.setInterval(() => {
+        if (classOfferQueued || inBattle || waking || hud?.isOpen() || !classOfferPending(g)) return;
+        classOfferQueued = true;
+        const region = regionOf(g.world.get().position.areaId) ?? 'hub';
+        void s.scripts.run([{ cmd: CLASS_OFFER_COMMAND }], { region, source: 'class:offer' }).finally(() => {
+          classOfferQueued = false;
+        });
+      }, 200);
       // The mending house coach's "Build combos" opens the combo workshop (track gap-combos).
       s.scripts.registerCommand(COMBO_WORKSHOP_COMMAND, async (_c, api) => {
         if (hud) await runComboWorkshop(g, api.runtime, hud.kit);
@@ -795,6 +820,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         },
         gateOpen: (gate, area) => s.gateOpen(gate, area),
         dispose: () => {
+          window.clearInterval(classOfferTick);
           liveHost = null;
           hud?.dispose();
           hud = null;
@@ -851,6 +877,15 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       }),
       lastBattle: () => last,
       menuOpen: () => hud?.isOpen() ?? false,
+      trainer: () => ({
+        primary: g.classes().primary,
+        secondary: g.classes().secondary,
+        rank: g.trainerRank(),
+        ledger: g.ledger().entries.map((e) => e.kind),
+      }),
+      accomplish: (kind, n) => {
+        for (let i = 0; i < n; i++) g.recordAccomplishment(kind as AccomplishmentKind);
+      },
       give: (formId, level, where) => {
         const w = g.world.get();
         const k = createKindrel(

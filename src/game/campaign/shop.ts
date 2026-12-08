@@ -13,6 +13,8 @@
  * the no-farming rule a store buys finds only up to the region's allowance
  * (`findSalesCap`), counted in the flag `findsSoldFlag(k)`.
  */
+
+import { SHOP_PRICES } from '../../../content/economy/prices';
 import type { ItemId } from '../../contracts/ids';
 import type { ItemDef } from '../../contracts/item';
 import {
@@ -26,6 +28,7 @@ import {
   shopStock,
   townTierFor,
 } from '../../engine/economy';
+import { classShopPrices } from '../../engine/trainers/classes';
 import type { SliceGame } from '../slice/game';
 import { walletDeltaText } from '../slice/walletToast';
 import type { WorldUi } from '../world/systems/ui';
@@ -42,13 +45,26 @@ export interface ShopLine {
   price: number;
 }
 
+/**
+ * The prices this player pays (owner decision v0.68): an Artificer's orbs are cheaper
+ * (`classShopPrices`); everyone else pays the economy's table.
+ */
+export function shopPrices(g: Pick<SliceGame, 'db'> & Partial<Pick<SliceGame, 'classes'>>) {
+  return classShopPrices(
+    g.classes?.().primary ?? null,
+    SHOP_PRICES,
+    (id) => g.db.items.get(id as ItemId)?.kind === 'orb',
+  );
+}
+
 /** What a shop sells at this k, with names and prices; items the game lacks are left out. */
-export function shopLines(g: Pick<SliceGame, 'db' | 'k'>): ShopLine[] {
+export function shopLines(g: Pick<SliceGame, 'db' | 'k'> & Partial<Pick<SliceGame, 'classes'>>): ShopLine[] {
   const tier = townTierFor(Math.min(8, Math.max(0, g.k())), 0);
+  const prices = shopPrices(g);
   const out: ShopLine[] = [];
   for (const id of shopStock(tier)) {
     const def = g.db.items.get(id);
-    const price = def ? priceOf(def) : undefined;
+    const price = def ? priceOf(def, prices) : undefined;
     if (def && price !== undefined) out.push({ id, name: def.name, price });
   }
   return out;
@@ -244,7 +260,7 @@ export async function runShop(g: SliceGame, ui: Pick<WorldUi, 'say' | 'choose' |
     if (count === undefined) continue;
     const def = g.db.items.get(line.id);
     if (!def) continue;
-    const r = buy(g.wallet.get(), g.items(), def, count, tier);
+    const r = buy(g.wallet.get(), g.items(), def, count, tier, shopPrices(g));
     if (!r.ok) {
       note =
         r.reason === 'cannotAfford'

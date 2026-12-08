@@ -13,6 +13,7 @@ export const CLASS = defineContent('class', CLASS_PROVENANCE, [
     passive: [{ kind: 'effect', effects: [{ kind: 'itemUsesAdd', uses: 1 }] }],
     enhancedCalls: ['recover', 'disrupt'],
     callMods: { recover: [{ kind: 'cureVolatiles' }], disrupt: [{ kind: 'cpCostSet', cp: 1 }] },
-    fieldPerk: 'crafts catalysts and capture orbs',
+    // Owner decision v0.68: existing systems, not crafting.
+    fieldPerk: 'stores sell orbs 15% cheaper, and dig spots turn up catalysts more often',
   },
 ]);
