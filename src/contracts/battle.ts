@@ -164,6 +164,8 @@ export interface BattleClass {
    * `amount` adds to it instead); other kinds are added; `cpCostSet` sets the Call's cost.
    */
   callMods: Partial<Record<CallId, EffectSpec[]>>;
+  /** The Calls the class enhances, for display (track CLASS); absent: the `callMods` keys. */
+  enhancedCalls?: CallId[];
 }
 
 export interface SideSetup {

@@ -26,6 +26,7 @@ export const BATTLE_EN = {
   'cmd.combos': 'Combos',
   'cmd.cost': '{cost} stamina',
   'cmd.cpCost': '{cost} CP',
+  'cmd.classCall': 'Class',
   'cmd.count': '× {count}',
   'cmd.priority': 'Priority {p}',
   'cmd.chooseTarget': 'Choose a target',

@@ -12,6 +12,7 @@ import type { BattleRequest, BattleResult } from '../../contracts/battle';
 import type { AreaId, FormId, ItemId, RegionId } from '../../contracts/ids';
 import { LEVEL_CAP } from '../../contracts/kindrel';
 import type { StoryState } from '../../contracts/story';
+import type { AccomplishmentKind } from '../../contracts/trainer';
 import { createKindrel } from '../../engine/progression/kindrel';
 import { xpToNext } from '../../engine/progression/xp/xp';
 import { createRng } from '../../engine/rng';
@@ -42,6 +43,7 @@ import type { WorldSystemsHook } from '../world/systems/host';
 import { createKitUi, setChoiceEnhancer, setSpeakerPortrait } from '../world/systems/kitUi';
 import { type WorldHost, type WorldInventory, WorldSystems } from '../world/systems/WorldSystems';
 import { WORLD_SCENE_KEY, WorldScene, type WorldSceneData } from '../world/WorldScene';
+import { CLASS_OFFER_COMMAND, classOfferPending, runClassOffer } from './classOffer';
 import { type AfterBattle, PLAYER_ID, type SliceGame, STARTER_FORMS } from './game';
 import { goalWay } from './goalWay';
 import { evolutionOffers } from './growth';
@@ -116,6 +118,10 @@ export interface PlayTestApi {
    * browser checks that need a second town without a long walk (track UX-W3).
    */
   place(areaId: string, x: number, y: number): void;
+  /** Track CLASS: the player's classes, trainer rank and ledger kinds. */
+  trainer(): { primary: string | null; secondary: string | null; rank: number; ledger: string[] };
+  /** Track CLASS: adds `n` accomplishments of `kind` (a check's shortcut to a rank). */
+  accomplish(kind: string, n: number): void;
 }
 
 declare global {
@@ -562,6 +568,22 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
             : null,
         ),
       );
+      // Track CLASS: the first trainer-class choice once a partner has joined (./classOffer). It
+      // is queued behind the running script (the one that gave the partner), so nothing runs
+      // in between; the check repeats while the world is up.
+      s.scripts.registerCommand(CLASS_OFFER_COMMAND, async () => {
+        await runClassOffer(g, ui);
+        classOfferQueued = false;
+      });
+      let classOfferQueued = false;
+      const classOfferTick = window.setInterval(() => {
+        if (classOfferQueued || inBattle || waking || hud?.isOpen() || !classOfferPending(g)) return;
+        classOfferQueued = true;
+        const region = regionOf(g.world.get().position.areaId) ?? 'hub';
+        void s.scripts.run([{ cmd: CLASS_OFFER_COMMAND }], { region, source: 'class:offer' }).finally(() => {
+          classOfferQueued = false;
+        });
+      }, 200);
       s.scripts.registerCommand(HEAL_COMMAND, async () => {
         g.healAll();
         gameAudio().heal();
@@ -626,6 +648,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         },
         gateOpen: (gate, area) => s.gateOpen(gate, area),
         dispose: () => {
+          window.clearInterval(classOfferTick);
           liveHost = null;
           hud?.dispose();
           hud = null;
@@ -668,6 +691,15 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       }),
       lastBattle: () => last,
       menuOpen: () => hud?.isOpen() ?? false,
+      trainer: () => ({
+        primary: g.classes().primary,
+        secondary: g.classes().secondary,
+        rank: g.trainerRank(),
+        ledger: g.ledger().entries.map((e) => e.kind),
+      }),
+      accomplish: (kind, n) => {
+        for (let i = 0; i < n; i++) g.recordAccomplishment(kind as AccomplishmentKind);
+      },
       give: (formId, level, where) => {
         const w = g.world.get();
         const k = createKindrel(

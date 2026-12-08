@@ -36,6 +36,7 @@ import { getViewport } from '../../platform/viewport';
 import { gameAudio } from '../audio';
 import { crestCount } from '../campaign/halls';
 import type { RegionTestInfo } from '../campaign/testStart';
+import { CLASS_OFFER_LATER_FLAG } from '../slice/classOffer';
 import { createSliceSaveSystem, SLICE_SAVE_SLOT, SliceGame, STARTER_FORMS } from '../slice/game';
 import { optionsPanel } from '../slice/optionsPanel';
 import { startPlay } from '../slice/play';
@@ -178,6 +179,10 @@ export function mountTitle(
     g.setPlayerLook(playerLook(setup.look).id);
     g.setPlayerName(setup.name);
     g.setDifficulty(setup.difficulty);
+    // Track CLASS: `&partner` skips the first-class offer too (the class is chosen in Menu →
+    // Trainer), unless `&classOffer=1` asks for it.
+    if (test && params.has('partner') && params.get('classOffer') !== '1')
+      (g.flags.get() as Record<string, boolean | number>)[CLASS_OFFER_LATER_FLAG] = true;
     await g.saveTo();
     play(g);
   };

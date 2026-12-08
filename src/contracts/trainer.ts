@@ -193,6 +193,8 @@ export const ACCOMPLISHMENT_KINDS = [
   'itemCrafted',
   /** A session at a training facility. */
   'trainingSession',
+  /** A Kindrel evolved (training and evolution, design document §19 v0.37; track CLASS). */
+  'evolution',
 ] as const;
 export type AccomplishmentKind = (typeof ACCOMPLISHMENT_KINDS)[number];
 

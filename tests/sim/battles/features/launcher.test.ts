@@ -163,17 +163,20 @@ describe('classes and items (track T13b)', () => {
       classId: 'combat-specialist',
       passive: [{ kind: 'comboStaminaMul', mul: 0.8 }],
       callMods: { focus: [{ kind: 'powerMul', mul: 1.1 }] },
+      enhancedCalls: ['focus', 'coordinate'],
     });
     expect(s.sides[0].secondaryClass).toEqual({
       classId: 'warden',
       passive: [{ kind: 'staminaCostAdd', staminaTier: 'defensive', add: -3 }],
       callMods: { brace: [{ kind: 'damageTakenMul', mul: 0.6, bothActives: true }] },
+      enhancedCalls: ['brace'],
     });
     // The Beastmaster's passive acts outside battle.
     expect(s.sides[1].trainerClass).toEqual({
       classId: 'beastmaster',
       passive: [],
       callMods: { rally: [{ kind: 'restoreStamina', amount: 15 }] },
+      enhancedCalls: ['rally', 'recover'],
     });
     expect(validateSetupEffects(s, DEFAULT_EFFECTS)).toEqual([]);
     // Without the catalog no class acts; an unknown class is refused.

@@ -398,6 +398,9 @@ export class GlobalChampionshipRun {
     const complete = r.state.stage === 'complete';
     let standings: GlobalStanding[] | null = null;
     if (complete) {
+      // Track CLASS: the world title joins the trainer's ledger once (GDD §19: championships).
+      if (this.g.flags.get()[GLOBAL_COMPLETE_FLAG as never] !== true)
+        this.g.recordAccomplishment('championshipTitle', { regionId: 'world' });
       setFlagInPlace(this.g, GLOBAL_COMPLETE_FLAG, true);
       standings = globalStandings(r.state);
       const rivals = this.g.system.handle(this.g.save, RIVALS_SLICE);

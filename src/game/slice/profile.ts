@@ -12,6 +12,7 @@
 import type { SaveSlice } from '../../contracts/save';
 import { DIFFICULTIES, type Difficulty, type TrainerState } from '../../contracts/trainer';
 import { emptyLedger } from '../../engine/trainers/ledger';
+import { isPlayerClasses, type PlayerClasses } from '../trainer/playerClass';
 import { isTrainerState, TRAINER_SLICE } from '../trainer/trainerSlice';
 
 /** A player name is at most this many characters. */
@@ -30,7 +31,8 @@ export interface PlayerProfile {
   playSeconds: number;
 }
 
-export type TrainerWithPlayer = TrainerState & { profile?: PlayerProfile };
+/** The trainer slice with the profile and (track CLASS) the player's class choices. */
+export type TrainerWithPlayer = TrainerState & { profile?: PlayerProfile; classes?: PlayerClasses };
 
 export const DEFAULT_PROFILE: Readonly<PlayerProfile> = Object.freeze({
   name: DEFAULT_PLAYER_NAME,
@@ -68,7 +70,8 @@ export const PLAYER_SLICE: SaveSlice<TrainerWithPlayer> = {
   init: () => ({ ledger: emptyLedger(), profile: { ...DEFAULT_PROFILE } }),
   validate: (x: unknown): x is TrainerWithPlayer =>
     isTrainerState(x) &&
-    ((x as TrainerWithPlayer).profile === undefined || isPlayerProfile((x as TrainerWithPlayer).profile)),
+    ((x as TrainerWithPlayer).profile === undefined || isPlayerProfile((x as TrainerWithPlayer).profile)) &&
+    ((x as TrainerWithPlayer).classes === undefined || isPlayerClasses((x as TrainerWithPlayer).classes)),
 };
 
 // ---- Names --------------------------------------------------------------------------------

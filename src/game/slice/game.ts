@@ -28,6 +28,7 @@ import type { ContentDb } from '../../contracts/content';
 import type {
   AreaId,
   CallId,
+  ClassId,
   ClueId,
   FormId,
   ItemId,
@@ -42,14 +43,19 @@ import type { Inventory, ItemDef } from '../../contracts/item';
 import type { Kindrel } from '../../contracts/kindrel';
 import type { SliceHandle } from '../../contracts/save';
 import type { GlobalChapter, StoryState } from '../../contracts/story';
-import type { Difficulty, TrainerDef } from '../../contracts/trainer';
+import type {
+  AccomplishmentKind,
+  AccomplishmentLedger,
+  Difficulty,
+  TrainerDef,
+} from '../../contracts/trainer';
 import type { FlagState, WildEncounter, WorldState } from '../../contracts/world';
 import { createAiAgent } from '../../engine/ai';
 import type { BattleFeatureOptions } from '../../engine/battle/features';
 import { createBattleSettledHub, trainerOutcome } from '../../engine/competition/settle';
 import type { Settlement } from '../../engine/economy/settle';
 import type { WalletState } from '../../engine/economy/wallet';
-import { capturedKindrel } from '../../engine/progression/capture/odds';
+import { type CaptureKnowledge, capturedKindrel } from '../../engine/progression/capture/odds';
 import type { EvoContext } from '../../engine/progression/evolution';
 import { captureResolver } from '../../engine/progression/items/capture';
 import { addItem, countOf, removeItem } from '../../engine/progression/items/inventory';
@@ -72,6 +78,13 @@ import {
   type SaveSystem,
 } from '../../engine/save';
 import { buildNpcTeam } from '../../engine/trainers';
+import {
+  type ClassSwitchMoment,
+  captureCapability,
+  captureClassBonus,
+  type SecondaryGrant,
+} from '../../engine/trainers/classes';
+import { recordAccomplishment, trainerRank } from '../../engine/trainers/ledger';
 import { initialWorldState, isTrainerDefeated, playerLookOf, regionBand } from '../../engine/world/travel';
 import { battleDataFrom, buildBattleSetup } from '../battle/launcher';
 import { hallDef, hallParty } from '../campaign/halls';
@@ -81,8 +94,21 @@ import { RIVALS_SLICE } from '../competition/rivalsSlice';
 import { createEconomyService, type EconomyService } from '../economy';
 import { WALLET_SLICE } from '../economy/walletSlice';
 import { ENDGAME_SLICE } from '../endgame/endgameSlice';
+import {
+  classLockReason,
+  enhancedCallsOf,
+  isPlayerClasses,
+  NO_CLASSES,
+  PlayerClassError,
+  type PlayerClasses,
+  secondaryGrantOf,
+  switchMoment,
+  withPrimary,
+  withSecondary,
+} from '../trainer/playerClass';
 import { FLAGS_SLICE } from '../world/flagsSlice';
 import { WORLD_SLICE } from '../world/worldSlice';
+import { recordBattleAccomplishments } from './accomplish';
 import { formName, sliceDb } from './catalog';
 import { equipLearned, type GrowthEntry, growthReport } from './growth';
 import { PLAYER_SLICE, type PlayerProfile, profileOf } from './profile';
@@ -114,9 +140,21 @@ export const STARTING_ITEMS: Readonly<Record<string, number>> = {
   'mending-salve': 3,
   'rekindle-spark': 1,
 };
-/** The player's Calls before class progression exists: the basic set. */
-export const PLAYER_CALLS: readonly CallId[] = ['analyse', 'focus', 'rally', 'withdraw'] as CallId[];
-/** The capture level ceiling before trainer progression supplies one (no penalty). */
+/** The player's Calls (GDD §18: all eight; track CLASS added Brace, Disrupt and Recover). */
+export const PLAYER_CALLS: readonly CallId[] = [
+  'analyse',
+  'focus',
+  'rally',
+  'withdraw',
+  // Track CLASS.
+  'brace',
+  'disrupt',
+  'recover',
+] as CallId[];
+/**
+ * The capture level ceiling where no level band applies (no penalty); otherwise trainer
+ * progression supplies it (`SliceGame.captureTrainer`, track CLASS).
+ */
 export const SLICE_TRAINER_CAPABILITY = 1000;
 /** The longest nickname (characters). */
 export const NICKNAME_MAX = 12;
@@ -266,6 +304,7 @@ export class SliceGame {
   }
 
   setParty(party: readonly Kindrel[]): void {
+    this.noteEvolutions(this.party(), party);
     this.partyH.set(encodeParty(party.slice(0, PARTY_MAX)));
   }
 
@@ -275,6 +314,7 @@ export class SliceGame {
 
   /** Replaces the stored collection (the menu's Storage screen, UX-W1). */
   setStored(list: readonly Kindrel[]): void {
+    this.noteEvolutions(this.stored(), list);
     this.storageH.set({ kindrels: list.map(writeStoredKindrel) });
   }
 
@@ -551,6 +591,8 @@ export class SliceGame {
         roster: this.roster(request),
         callIds: [...PLAYER_CALLS],
         items: this.bag(),
+        // Track CLASS: the player's classes act in battle (passives and enhanced Calls).
+        ...this.battleClasses(),
       },
       trainerSide: (id) => {
         const t = this.trainerSide(id);
@@ -573,9 +615,7 @@ export class SliceGame {
         ? {
             capture: captureResolver(this.db.items, enc, {
               resistanceOf: (t) => this.db.forms.get(t.formId)?.captureResistance ?? 50,
-              classBonus: 0,
-              trainerCapability: SLICE_TRAINER_CAPABILITY,
-              knowledgeOf: () => 0,
+              ...this.captureTrainer(),
             }),
           }
         : {}),
@@ -686,6 +726,14 @@ export class SliceGame {
     else out.end = result.winner === 0 ? 'won' : 'lost';
 
     const trainerId = request.trainerIds?.[0];
+    // Track CLASS: halls, wins, upsets, captures and hidden habitats join the ledger.
+    recordBattleAccomplishments(
+      this,
+      prepared,
+      result,
+      out,
+      trainerId !== undefined && this.isTrainerDefeated(trainerId),
+    );
     if (request.kind !== 'wild' && trainerId !== undefined) {
       this.lastSettlement = null;
       this.settled.settle(trainerOutcome(this.trainer(trainerId), out.end === 'won', request.kind));
@@ -769,8 +817,7 @@ export class SliceGame {
     const by = new Map(changed.map((k) => [k.uid, k] as const));
     this.setParty(this.party().map((k) => by.get(k.uid) ?? k));
     const stored = this.storageH.get().kindrels.map(readStoredKindrel);
-    if (stored.some((k) => by.has(k.uid)))
-      this.storageH.set({ kindrels: stored.map((k) => writeStoredKindrel(by.get(k.uid) ?? k)) });
+    if (stored.some((k) => by.has(k.uid))) this.setStored(stored.map((k) => by.get(k.uid) ?? k));
   }
 
   isTrainerDefeated(id: TrainerId | string): boolean {
@@ -815,6 +862,149 @@ export class SliceGame {
   maxHp(k: Kindrel): number {
     const form = this.db.forms.get(k.formId);
     return form ? maxHpOf(form, k.level) : k.hp;
+  }
+
+  // ---- Trainer class and rank (track CLASS) --------------------------------------------------
+
+  /** The accomplishment ledger (rank and class mastery are derived from it). */
+  ledger(): AccomplishmentLedger {
+    return this.playerH.get().ledger;
+  }
+
+  /** The trainer rank (GDD §19), derived from the ledger. */
+  trainerRank(): number {
+    return trainerRank(this.ledger());
+  }
+
+  /** Appends one accomplishment, earned with the current primary class. */
+  recordAccomplishment(
+    kind: AccomplishmentKind,
+    o: { regionId?: RegionId | 'world'; stats?: Record<string, number> } = {},
+  ): void {
+    const t = this.playerH.get();
+    const primary = this.classes().primary;
+    const stats = o.stats && Object.keys(o.stats).length > 0 ? { stats: { ...o.stats } } : {};
+    this.playerH.set({
+      ...t,
+      ledger: recordAccomplishment(t.ledger, {
+        kind,
+        gameDay: this.world.get().gameDay,
+        ...(o.regionId !== undefined ? { regionId: o.regionId } : {}),
+        ...(primary ? { classId: primary } : {}),
+        ...stats,
+      }),
+    });
+  }
+
+  /** Sets a flag (public for the accomplishment recorder, ./accomplish). */
+  setFlagValue(id: string, v: boolean | number): void {
+    this.setFlag(id, v);
+  }
+
+  /** The player's class choices (none chosen on a new game or an old save). */
+  classes(): PlayerClasses {
+    const c = this.playerH.get().classes;
+    return c && isPlayerClasses(c) ? { ...c } : { ...NO_CLASSES };
+  }
+
+  private setClasses(c: PlayerClasses): void {
+    this.playerH.set({ ...this.playerH.get(), classes: { ...c } });
+  }
+
+  /** Where the player stands for a class change (the active region's championship locks it). */
+  classMoment(inBattle = false): ClassSwitchMoment {
+    const r = this.world.get().activeRegion;
+    const champ = r ? this.system.handle(this.save, CHAMPIONSHIP_SLICE).get().byRegion[r] : undefined;
+    return switchMoment(inBattle, champ);
+  }
+
+  /** Why the class cannot change now, or null. */
+  classLock(inBattle = false): string | null {
+    return classLockReason(this.classMoment(inBattle));
+  }
+
+  private classDef(id: ClassId | string) {
+    const def = this.db.classes.get(id as ClassId);
+    if (!def) throw new PlayerClassError(`unknown class "${id}"`);
+    return def;
+  }
+
+  /** Chooses (or changes) the primary class; throws when locked or unknown. */
+  setPrimaryClass(id: ClassId | string): void {
+    const def = this.classDef(id);
+    const lock = this.classLock();
+    if (lock) throw new PlayerClassError(lock);
+    this.setClasses(withPrimary(this.classes(), def.id));
+  }
+
+  /** Chooses (or changes) the secondary class and its Call; throws when the rules refuse it. */
+  setSecondaryClass(id: ClassId | string, call: CallId | string): void {
+    const def = this.classDef(id);
+    const lock = this.classLock();
+    if (lock) throw new PlayerClassError(lock);
+    this.setClasses(withSecondary(this.classes(), def, call as CallId, this.ledger()));
+  }
+
+  /** Drops the secondary class (outside the championship lock). */
+  clearSecondaryClass(): void {
+    const lock = this.classLock();
+    if (lock) throw new PlayerClassError(lock);
+    this.setClasses({ ...this.classes(), secondary: null, secondaryCall: null });
+  }
+
+  /** The Calls the player's classes enhance. */
+  enhancedCalls(): CallId[] {
+    return enhancedCallsOf(this.classes(), this.db.classes);
+  }
+
+  /** The player side's class fields for the launcher (public for the endgame's battles). */
+  battleClasses(): { classId?: ClassId; secondary?: SecondaryGrant } {
+    const c = this.classes();
+    if (!c.primary || !this.db.classes.has(c.primary)) return {};
+    const secondary = secondaryGrantOf(c, this.db.classes, this.ledger());
+    return { classId: c.primary, ...(secondary ? { secondary } : {}) };
+  }
+
+  /**
+   * The trainer's part of the capture odds (GDD §22 v0.40): the class bonus, the capture
+   * capability (the current band's top plus rank), and how well the player knows the form
+   * (2: caught it before; 1: owns its family; 0: new).
+   */
+  captureTrainer(): {
+    classBonus: number;
+    trainerCapability: number;
+    knowledgeOf(t: { formId: FormId }): CaptureKnowledge;
+  } {
+    const c = this.classes();
+    const band = this.band();
+    const owned = [...this.party(), ...this.stored()];
+    const forms = new Set<string>();
+    const families = new Set<string>();
+    for (const k of owned)
+      for (const f of [k.capture.formId, k.formId, ...k.history.evolutions.flatMap((e) => [e.from, e.to])]) {
+        forms.add(f);
+        const fam = this.db.forms.get(f)?.familyId;
+        if (fam) families.add(fam);
+      }
+    return {
+      classBonus: captureClassBonus(c.primary, c.secondary),
+      trainerCapability: band ? captureCapability(band.hi, this.trainerRank()) : SLICE_TRAINER_CAPABILITY,
+      knowledgeOf: (t) =>
+        forms.has(t.formId) ? 2 : families.has(this.db.forms.get(t.formId)?.familyId ?? '') ? 1 : 0,
+    };
+  }
+
+  /** Records an evolution for every owned Kindrel whose evolution history grew. */
+  private noteEvolutions(before: readonly Kindrel[], after: readonly Kindrel[]): void {
+    const was = new Map(before.map((k) => [k.uid, k.history.evolutions.length] as const));
+    for (const k of after) {
+      const n = was.get(k.uid);
+      if (n === undefined) continue;
+      for (let i = n; i < k.history.evolutions.length; i++)
+        this.recordAccomplishment('evolution', {
+          ...(k.capture.regionId ? { regionId: k.capture.regionId } : {}),
+        });
+    }
   }
 
   // ---- Saving ------------------------------------------------------------------------------

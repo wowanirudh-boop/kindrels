@@ -44,6 +44,8 @@ export const TRAINER_RANK_WEIGHTS: Readonly<Record<AccomplishmentKind, number>> 
   comboCreated: 0,
   itemCrafted: 0,
   trainingSession: 0,
+  // Evolution is voluntary and once per stage, so it cannot be farmed (track CLASS).
+  evolution: 1,
 });
 
 /**
@@ -120,7 +122,11 @@ export const CLASS_MASTERY_RULES: Readonly<Record<string, readonly Accomplishmen
     rule('upsetWin', 2),
     rule('battleWin', 1, { min: { withdraws: 3 } }),
   ],
-  beastmaster: [rule('trainingSession', 1), rule('hallWin', 4, { min: { rallies: 3 } })],
+  beastmaster: [
+    rule('trainingSession', 1),
+    rule('evolution', 2),
+    rule('hallWin', 4, { min: { rallies: 3 } }),
+  ],
   'combat-specialist': [rule('comboCreated', 2), rule('hallWin', 4, { min: { combos: 5 } })],
   naturalist: [rule('habitatDiscovered', 2), rule('capture', 1, { min: { hiddenHabitat: 1 } })],
   artificer: [rule('itemCrafted', 1), rule('hallWin', 4, { min: { disrupts: 3 } })],

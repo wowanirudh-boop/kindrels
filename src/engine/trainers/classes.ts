@@ -109,3 +109,36 @@ export function secondaryGrant(
     callMods: structuredClone(secondary.callMods[call] ?? []),
   };
 }
+
+// ---- Capture (design document §22 v0.40: "trainer abilities and class specialization") ----
+
+/**
+ * The capture odds' class bonus by class id (track CLASS): the Naturalist's field perk is a
+ * capture success bonus; the Artificer works with capture technology (§18 proposal). Other
+ * classes add nothing. A secondary class adds half its bonus, like its passive.
+ */
+export const CLASS_CAPTURE_BONUS: Readonly<Record<string, number>> = Object.freeze({
+  naturalist: 0.15,
+  artificer: 0.1,
+});
+
+/** The class bonus for the capture odds: the primary's, plus half the secondary's. */
+export function captureClassBonus(primary: ClassId | null, secondary: ClassId | null): number {
+  const of = (id: ClassId | null) => (id ? (CLASS_CAPTURE_BONUS[id] ?? 0) : 0);
+  return of(primary) + of(secondary) / 2;
+}
+
+/** Levels of capture capability each trainer rank above 1 adds. */
+export const CAPTURE_LEVELS_PER_RANK = 5;
+
+/**
+ * The trainer's capture capability (§22: "creature level relative to trainer capture
+ * capabilities"): the top of the current level band, plus `CAPTURE_LEVELS_PER_RANK` per rank
+ * above 1. Wild Kindrels of the band are never penalised; one above it (an event or endgame
+ * Kindrel met early) is, until the trainer's rank has grown.
+ */
+export function captureCapability(bandHi: number, trainerRank: number): number {
+  if (!Number.isFinite(bandHi) || bandHi < 1)
+    throw new RangeError(`band top must be at least 1, got ${bandHi}`);
+  return Math.floor(bandHi) + CAPTURE_LEVELS_PER_RANK * Math.max(0, Math.floor(trainerRank) - 1);
+}

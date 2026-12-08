@@ -235,6 +235,8 @@ export async function talkToRegistrar(env: RegistrarEnv, regionId: RegionId): Pr
     env.save();
     switch (r.effect) {
       case 'complete':
+        // Track CLASS: the title joins the trainer's ledger (GDD §19: championships).
+        g.recordAccomplishment('championshipTitle', { regionId });
         env.complete(regionId);
         await env.say(REGISTRAR, [
           `The final stage is won. You are the champion of the ${name}!`,

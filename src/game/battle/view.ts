@@ -12,8 +12,9 @@ import type {
   BattleResult,
   BattleSetup,
   SideId,
+  SideSetup,
 } from '../../contracts/battle';
-import type { FormId, ItemId, KindrelUid, MoveId, TypeId } from '../../contracts/ids';
+import type { CallId, FormId, ItemId, KindrelUid, MoveId, TypeId } from '../../contracts/ids';
 import type { Unsubscribe } from '../../contracts/input';
 import type { ItemDef } from '../../contracts/item';
 import type { Viewport } from '../../contracts/ui';
@@ -238,6 +239,7 @@ export class BattleView {
       itemsUsed: this.itemsUsed,
       comboMemory: this.comboMemory,
       nameOf: (uid) => this.roster.name(uid),
+      enhancedCalls: playerEnhancedCalls(this.o.setup.sides[0]),
     };
   }
 
@@ -312,4 +314,13 @@ export class BattleView {
     this.root.remove();
     this.game.scene.stop(BATTLE_SCENE_KEY);
   }
+}
+
+/** The Calls the player side's classes enhance (track CLASS): each class's list, else its changes. */
+function playerEnhancedCalls(side: SideSetup): CallId[] {
+  const out: CallId[] = [];
+  for (const c of [side.trainerClass, side.secondaryClass])
+    for (const id of c ? (c.enhancedCalls ?? (Object.keys(c.callMods) as CallId[])) : [])
+      if (!out.includes(id)) out.push(id);
+  return out;
 }

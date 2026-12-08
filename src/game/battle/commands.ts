@@ -477,6 +477,10 @@ export class CommandPanel {
       power ? h('span', { class: 'kb-opt__power' }, bt('hint.power', { power })) : null,
       o.cost !== undefined ? h('span', {}, bt('cmd.cost', { cost: o.cost })) : null,
       o.cpCost !== undefined ? h('span', {}, bt('cmd.cpCost', { cost: o.cpCost })) : null,
+      // Track CLASS: a Call the player's class enhances says so.
+      o.enhanced
+        ? h('span', { class: 'kb-opt__class', dataset: { enhanced: '1' } }, bt('cmd.classCall'))
+        : null,
       o.count !== undefined ? h('span', {}, bt('cmd.count', { count: o.count })) : null,
       o.priority !== undefined
         ? h('span', {}, bt('cmd.priority', { p: o.priority > 0 ? `+${o.priority}` : `${o.priority}` }))
