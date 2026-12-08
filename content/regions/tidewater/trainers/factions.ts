@@ -54,6 +54,7 @@ export const TIDEWATER_FACTION_TRAINERS: readonly TrainerSpot[] = [
     team: ['cowlwhip', 'tarnewtle'],
     intro: 'You did not see me by the sluice. Understood?',
     defeat: 'Fine. You saw me. The mangroves still need their silt.',
+    after: 'The mangroves need their silt. Remember that.',
     at: ['rootwater-mangrove', 42, 17, 'left'],
   }),
   trainer({
@@ -68,6 +69,7 @@ export const TIDEWATER_FACTION_TRAINERS: readonly TrainerSpot[] = [
     team: ['bitternook', 'cowlwhip'],
     intro: 'The cellars are closed. Order business.',
     defeat: 'The lieutenant will hear about this.',
+    after: 'Don’t tell the lieutenant I let you by.',
     at: ['customs-cellars', 27, 13, 'right'],
   }),
   trainer({
@@ -95,6 +97,7 @@ export const TIDEWATER_FACTION_TRAINERS: readonly TrainerSpot[] = [
     team: ['bobspin', 'hazepod'],
     intro: 'Nobody was meant to be down here when it flooded. Turn back.',
     defeat: 'Go on. Get them out. I will hold the stair.',
+    after: 'Hurry, if they’re still down there. The water won’t wait.',
     at: ['drowned-catacombs', 6, 12, 'right'],
   }),
   trainer({
@@ -109,6 +112,7 @@ export const TIDEWATER_FACTION_TRAINERS: readonly TrainerSpot[] = [
     team: ['tarnewtle', 'brookskip'],
     intro: 'This was not the plan. None of this was the plan.',
     defeat: 'The workers are past the gallery. Hurry.',
+    after: 'The stair is clear. I made sure.',
     at: ['drowned-catacombs', 14, 17, 'up'],
   }),
   trainer({
@@ -124,6 +128,7 @@ export const TIDEWATER_FACTION_TRAINERS: readonly TrainerSpot[] = [
     team: ['tarnewtle', 'nimbdip'],
     intro: 'Two of us, one of you. The weir stays open.',
     defeat: 'The lieutenant is at the sluice. She will not fold like us.',
+    after: 'The lieutenant meant well. We all did, I think.',
     at: ['eveningtide-flats', 44, 26, 'up'],
   }),
   trainer({
@@ -139,6 +144,7 @@ export const TIDEWATER_FACTION_TRAINERS: readonly TrainerSpot[] = [
     team: ['coronip', 'langlet'],
     intro: 'Reed takes the left. I take whatever is left of you.',
     defeat: 'Nothing left. Fair.',
+    after: 'Nothing left to jam. Just reeds now.',
     at: ['eveningtide-flats', 46, 26, 'up'],
   }),
   trainer({

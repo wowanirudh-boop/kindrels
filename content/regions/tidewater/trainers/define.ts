@@ -98,6 +98,8 @@ export interface TrainerSpec {
   team: readonly Member[];
   intro: string;
   defeat: string;
+  /** What the beaten trainer says when talked to again (track NPC-REGION): a tip, a hint or a bit of character. */
+  after?: string;
   format?: BattleFormat;
   classId?: string;
   archetype?: string;
@@ -117,11 +119,15 @@ export function trainer(s: TrainerSpec): TrainerSpot {
     storyPos: s.story,
     ...(s.classId ? { classId: s.classId as ClassId } : {}),
     aiProfile: s.ai,
-    team: { members: s.team.map(member), ...(s.archetype ? { archetype: s.archetype } : {}) },
+    team: {
+      members: s.team.map(member),
+      ...(s.archetype ? { archetype: s.archetype } : {}),
+    },
     format: s.format ?? 'singles',
     ...(s.factionId ? { factionId: s.factionId as FactionId } : {}),
     intro: [s.intro],
     defeat: [s.defeat],
+    ...(s.after ? { after: [s.after] } : {}),
   };
   if (!s.at) return { def };
   const [area, x, y, facing] = s.at;

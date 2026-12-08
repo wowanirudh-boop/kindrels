@@ -4,6 +4,7 @@
  * north-east; a stair in the north-west drops into the steam-vent tubes.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { TIDEWATER_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -96,6 +97,9 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'vent-sign', x: 7, y: 12, text: 'Steam-vent tubes. Bring a light.' },
     // Track ENTRY-tidewater: a traveller with tips.
     { kind: 'npc', id: 'vent-hiker', x: 21, y: 30, facing: 'right' },
+    // NPC-REGION: living NPCs and pickups (track NPC-REGION).
+    pickup(48, 1, 'remedy-tonic'),
+    pickup(1, 32, 'damp-moss', { hidden: true }),
   ],
   habitats: [
     { habitatId: 'cinderfen-hotmud', rect: [6, 20, 12, 8] },

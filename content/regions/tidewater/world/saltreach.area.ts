@@ -4,6 +4,7 @@
  * Dunes.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { TIDEWATER_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -96,7 +97,11 @@ const TOWN = defineArea({
     { kind: 'npc', id: 'hall-buzz', x: 15, y: 8, facing: 'down' },
     { kind: 'npc', id: 'dune-scout', x: 37, y: 13, facing: 'left' },
     { kind: 'npc', id: 'tea-seller', x: 10, y: 12, facing: 'down' },
-    { kind: 'npc', id: 'pan-child', x: 30, y: 24, facing: 'up' },
+    { kind: 'npc', id: 'pan-child', x: 30, y: 24, facing: 'up', wander: { radius: 2 } },
+    // NPC-REGION: living NPCs and pickups (track NPC-REGION).
+    { kind: 'npc', id: 'brine-healer', x: 35, y: 25, facing: 'up' },
+    { kind: 'npc', id: 'gull-watcher', x: 20, y: 27, facing: 'up', wander: { radius: 3 } },
+    pickup(38, 1, 'remedy-tonic', { hidden: true }),
   ],
   spawn: { x: 2, y: 15, facing: 'right' },
 });

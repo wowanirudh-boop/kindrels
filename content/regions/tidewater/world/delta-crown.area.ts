@@ -3,6 +3,7 @@
  * from Leeward Dunes in the south. The arena entrance stands on the north side of the plaza.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { TIDEWATER_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -93,10 +94,14 @@ const TOWN = defineArea({
     // Track ENTRY-tidewater: services, townsfolk and travellers.
     { kind: 'npc', id: 'arena-porter', x: 20, y: 9, facing: 'down' },
     { kind: 'npc', id: 'ship-spotter', x: 37, y: 10, facing: 'right' },
-    { kind: 'npc', id: 'crown-gardener', x: 6, y: 19, facing: 'down' },
+    { kind: 'npc', id: 'crown-gardener', x: 6, y: 19, facing: 'down', wander: { radius: 2 } },
     { kind: 'npc', id: 'ticket-seller', x: 28, y: 12, facing: 'down' },
     { kind: 'npc', id: 'retired-trainer', x: 44, y: 25, facing: 'left' },
     { kind: 'npc', id: 'channel-fisher', x: 11, y: 26, facing: 'left' },
+    // NPC-REGION: living NPCs and pickups (track NPC-REGION).
+    { kind: 'npc', id: 'arena-steward', x: 30, y: 29, facing: 'up' },
+    { kind: 'npc', id: 'arena-fan', x: 24, y: 16, facing: 'down', wander: { radius: 3 } },
+    pickup(46, 1, 'deep-salve', { hidden: true }),
   ],
   spawn: { x: 2, y: 14, facing: 'right' },
 });

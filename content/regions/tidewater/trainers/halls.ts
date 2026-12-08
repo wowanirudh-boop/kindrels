@@ -47,6 +47,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = [
     team: ['bullfry@water-charm', 'boughkin', 'bobspin', 'nookfern'],
     intro: 'The tide turns twice a day here. Let us see if you can turn with it.',
     defeat: 'You read the water better than I did today. Take the Tide Crest.',
+    after: 'Next is Upriver Mill, past the floodplain. The Vane twins battle in pairs.',
     at: [H1.areaId, ...DAIS, 'down'],
   }),
   trainer({
@@ -60,6 +61,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = [
     team: ['bobspin', 'elmsprig'],
     intro: 'Every ferry crossing starts with a push off the bank. Here is mine.',
     defeat: 'Swamped. Garrow will not go so easy on you.',
+    after: 'Garrow reads the water. Air and Poison moves cut her grass.',
     at: [H1.areaId, ...LEFT, 'right'],
   }),
   trainer({
@@ -73,6 +75,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = [
     team: ['nookfern', 'langlet'],
     intro: 'Reeds bend, reeds grow back. So do my Kindrels.',
     defeat: 'Cut clean. Well done.',
+    after: 'I cut reeds for the guild. Someone keeps stuffing them in the gates.',
     at: [H1.areaId, ...RIGHT, 'left'],
   }),
   trainer({
@@ -86,6 +89,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = [
     team: ['folihop', 'bullfry'],
     intro: 'I log every tide in this hall. You are not on the chart yet.',
     defeat: 'Noted. High water, your favour.',
+    after: 'High water today. Garrow likes high water.',
     at: [H1.areaId, ...NEAR, 'left'],
   }),
 
@@ -104,6 +108,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = [
     team: ['charlug@fire-charm', 'bullfry@water-charm', 'cirrip', 'bilgewig'],
     intro: 'We disagree about everything. Except this battle.',
     defeat: 'You split us. Nobody manages that. Take the Millrace Crest.',
+    after: 'Next is Jory Pask in Lantern Market. Take a skiff past the mangrove.',
     at: [H2.areaId, ...DAIS, 'down'],
   }),
   trainer({
@@ -118,6 +123,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = [
     team: ['bowreed', 'cablefry'],
     intro: 'Two at once. Like millstones.',
     defeat: 'Ground down. Fair enough.',
+    after: 'The twins share one plan. Break one and the plan breaks.',
     at: [H2.areaId, ...LEFT, 'right'],
   }),
   trainer({
@@ -132,6 +138,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = [
     team: ['bladedart', 'folihop'],
     intro: 'The sisters taught me one thing: cover your partner.',
     defeat: 'I forgot my own lesson.',
+    after: 'My lesson, again: knock out the healer first.',
     at: [H2.areaId, ...RIGHT, 'left'],
   }),
   trainer({
@@ -146,6 +153,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = [
     team: ['bristlepig', 'usnipede', 'cloakit'],
     intro: 'A wheel turns on two sides. Let us see yours.',
     defeat: 'Off the axle. You are ready.',
+    after: 'Two wheels, one axle. Same with the Vanes.',
     at: [H2.areaId, ...NEAR, 'left'],
   }),
 
@@ -169,6 +177,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = [
     ],
     intro: 'The barges move between rounds. So do my Kindrels. Keep up.',
     defeat: 'You kept your footing on a moving deck. The Lantern Crest is yours.',
+    after: 'Next is Hesper Quayle in Saltreach, east of Eveningtide Flats.',
     at: [H3.areaId, ...DAIS, 'down'],
   }),
   trainer({
@@ -182,6 +191,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = [
     team: ['cablefry', 'tinsbill'],
     intro: 'I light the market every dusk. Tonight I light you up.',
     defeat: 'Fuse blown.',
+    after: 'Jory’s sparks fizzle on Terra Kindrels.',
     at: [H3.areaId, ...LEFT, 'right'],
   }),
   trainer({
@@ -195,6 +205,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = [
     team: ['crysflit', 'bitternook'],
     intro: 'Pask moves the barges. I move the Kindrels. Ready?',
     defeat: 'Run aground. Nicely steered.',
+    after: 'The deck moves. Watch your feet, not the crowd.',
     at: [H3.areaId, ...RIGHT, 'left'],
   }),
   trainer({
@@ -208,6 +219,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = [
     team: ['revclick', 'lampip'],
     intro: 'Everything at my stall has a price. This battle costs you nerve.',
     defeat: 'Sold out. Go on through.',
+    after: 'Sold out of luck. Jory waits on the far barge.',
     at: [H3.areaId, ...NEAR, 'left'],
   }),
 
@@ -225,6 +237,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = [
     team: ['bowreed@bug-charm', 'chimarrow', 'coronip', 'brookskip', 'nettlepuff'],
     intro: 'Salt takes a season to dry. I am just as patient.',
     defeat: 'You outwaited the pans. The Salt Crest, then.',
+    after: 'Next is Tobin Kerrow, up Headwater Pass, north of Upriver Mill.',
     at: [H4.areaId, ...DAIS, 'down'],
   }),
   trainer({
@@ -238,6 +251,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = [
     team: ['icequill', 'usnipede'],
     intro: 'A little sting at a time. That is the Saltreach way.',
     defeat: 'Raked over. Quayle is waiting.',
+    after: 'Quayle waits past the pans. Fire burns her bugs.',
     at: [H4.areaId, ...LEFT, 'right'],
   }),
   trainer({
@@ -251,6 +265,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = [
     team: ['bilgewig', 'spurbrawl'],
     intro: 'You will be itching before the second turn.',
     defeat: 'All right, I am the one itching.',
+    after: 'Poisoned? A Remedy Tonic clears it. Keep one handy.',
     at: [H4.areaId, ...RIGHT, 'left'],
   }),
   trainer({
@@ -264,6 +279,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = [
     team: ['tarnewtle', 'chillcurl'],
     intro: 'I test the brine by taste. I test challengers the same way.',
     defeat: 'Too salty for me.',
+    after: 'Brine test: too salty. Your team: just right.',
     at: [H4.areaId, ...NEAR, 'left'],
   }),
 
@@ -281,6 +297,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = [
     team: ['jamkit@ice-charm', 'firnfinch>firnlammer', 'cindrime', 'crysflit', 'chillcurl', 'icequill'],
     intro: 'Every winter I stop the river at the weir. Today I stop you.',
     defeat: 'The thaw came early. The Weir Crest is yours.',
+    after: 'Last is Sable Wickett in Cinderfen, over the cliff band.',
     at: [H5.areaId, ...DAIS, 'down'],
   }),
   trainer({
@@ -294,6 +311,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = [
     team: ['loamsnout>loamhulk', 'cragpup'],
     intro: 'I cut blocks from the tarn all winter. Your team looks softer.',
     defeat: 'Cracked through.',
+    after: 'Kerrow’s ice cracks under fire and rock.',
     at: [H5.areaId, ...LEFT, 'right'],
   }),
   trainer({
@@ -307,6 +325,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = [
     team: ['nivisnout', 'jamkit'],
     intro: 'Rope, crampons, Kindrels. Never climb without all three.',
     defeat: 'Belay that. You win.',
+    after: 'Rope tip: climb slow, battle fast.',
     at: [H5.areaId, ...RIGHT, 'left'],
   }),
   trainer({
@@ -320,6 +339,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = [
     team: ['lockantler', 'firnfinch>firnlammer'],
     intro: 'The weir holds because we hold. Show me you can hold.',
     defeat: 'The ice gave. Kerrow will not.',
+    after: 'The weir freezes in winter. Kerrow likes it that way.',
     at: [H5.areaId, ...NEAR, 'left'],
   }),
 
@@ -344,6 +364,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = [
     ],
     intro: 'Mud springs never boil over at once. They wear you down, round after round.',
     defeat: 'You kept your heads in the steam. Take the Ember Crest.',
+    after: 'That’s all six crests. The championship waits at Delta Crown’s arena.',
     at: [H6.areaId, ...DAIS, 'down'],
   }),
   trainer({
@@ -357,6 +378,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = [
     team: ['charlug>chartusk', 'tektibun>tektiflare'],
     intro: 'Keep the springs hot, Wickett says. I keep them very hot.',
     defeat: 'Banked. For now.',
+    after: 'Water moves cool Wickett’s springs right down.',
     at: [H6.areaId, ...LEFT, 'right'],
   }),
   trainer({
@@ -370,6 +392,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = [
     team: ['roastork', 'brazflit'],
     intro: 'The springs are lovely. Losing in them is not.',
     defeat: 'Out of the water I go.',
+    after: 'The springs are lovely. Come soak once you’ve won.',
     at: [H6.areaId, ...RIGHT, 'left'],
   }),
   trainer({
@@ -383,6 +406,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = [
     team: ['hailcub', 'clodskip>clodcrater'],
     intro: 'I guide people around the vents. You walked straight into one.',
     defeat: 'Mind the steam on your way in.',
+    after: 'Mind the steam. Wickett waits on the far ledge.',
     at: [H6.areaId, ...NEAR, 'left'],
   }),
 ];

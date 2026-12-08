@@ -5,6 +5,7 @@
  * catacombs. R1 addition: the east edge (rows 27-28) leads into the Fogreed Maze.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { TIDEWATER_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -77,6 +78,9 @@ export const AREA = defineArea({
     },
     // Track ENTRY-tidewater: a traveller with tips.
     { kind: 'npc', id: 'mangrove-traveller', x: 16, y: 26, facing: 'left' },
+    // NPC-REGION: living NPCs and pickups (track NPC-REGION).
+    pickup(8, 7, 'mending-salve'),
+    pickup(44, 26, 'keen-orb', { hidden: true }),
   ],
   habitats: [
     { habitatId: 'rootwater-reeds', rect: [5, 18, 8, 7] },
