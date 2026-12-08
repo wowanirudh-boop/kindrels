@@ -12,6 +12,7 @@ import { CN } from './spine';
 
 /** The hook ids this story uses (every hook in the region track's `CANOPY_STORY_HOOKS`). */
 export const CANOPY_HOOK_IDS = [
+  'canopy-arrive-mossgate',
   'canopy-arrive-rootfall',
   'canopy-arrive-highbough',
   'canopy-arrive-reefmouth',
@@ -26,7 +27,7 @@ export type CanopyHookId = (typeof CANOPY_HOOK_IDS)[number];
 
 /** Scene id → the hook it plays at. Several scenes may share a hook; they play in data order. */
 export const CANOPY_SCENE_HOOKS: Readonly<Record<string, CanopyHookId>> = {
-  'canopy-arrival': 'canopy-arrive-rootfall',
+  'canopy-arrival': 'canopy-arrive-mossgate',
   'canopy-council': 'canopy-faction-warden-lodge',
   'canopy-river': 'canopy-arrive-reefmouth',
   'canopy-dig': 'canopy-arrive-sinkward',
@@ -62,7 +63,7 @@ export const CANOPY_OBJECTIVES: readonly ObjectiveDef[] = [
     when: 'true',
     done: CN.arrived,
     text: 'objective.canopy.arrive',
-    at: at('rootfall'),
+    at: at('mossgate'),
   },
   {
     id: 'canopy-council',
@@ -132,12 +133,12 @@ export const CANOPY_OBJECTIVES: readonly ObjectiveDef[] = [
 
 /** English text for the objective keys, for the strings table (ui-ux owns the table). */
 export const CANOPY_OBJECTIVE_TEXT: Readonly<Record<string, string>> = {
-  'objective.canopy.arrive': 'Find your feet in Rootfall.',
-  'objective.canopy.council': 'Hear the Canopy Council at the warden lodge in Highbough.',
-  'objective.canopy.river': 'Ask the boatwrights at Reefmouth what the river is doing.',
-  'objective.canopy.dig': 'Find the university dig at Sinkward.',
-  'objective.canopy.loom': 'Read the inscription in the loom chamber under Sinkward.',
-  'objective.canopy.guardian': 'Stop the Loom.',
+  'objective.canopy.arrive': 'Meet the gate ranger in Mossgate.',
+  'objective.canopy.council': 'Go east to Highbough and meet the council at the warden lodge.',
+  'objective.canopy.river': 'Follow the aqueduct east to Reefmouth and talk to the boatwrights.',
+  'objective.canopy.dig': 'Take the north road through Scrubreach to the dig at Sinkward.',
+  'objective.canopy.loom': 'Take a lantern down the cellar stair to the loom chamber.',
+  'objective.canopy.guardian': 'Stop the Loom in the chamber under Sinkward.',
   'objective.canopy.migration': 'Climb back up to the Sinkward rim.',
   'objective.canopy.championship': 'Enter the championship at Sunspire.',
   'objective.canopy.handoff': 'Say your goodbyes at Sunspire.',

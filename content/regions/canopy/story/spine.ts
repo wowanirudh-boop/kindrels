@@ -81,40 +81,49 @@ const arrival = scene('canopy-arrival', R, 'true', [
     [
       say(
         'ranger-fenn',
-        'Welcome to Rootfall. Watch your head; the roots grow at eye level here.',
+        'Welcome to Mossgate, the gate of the Canopy Ruins.',
         'You’ll be the Atlas student.',
       ),
     ],
     [
       say(
         'ranger-fenn',
-        'An Atlas student with a few regions in their boots. Word climbs fast in the canopy.',
-        'Welcome to Rootfall.',
+        'An Atlas student with a few regions behind them. Word climbs fast in the canopy.',
+        'Welcome to Mossgate.',
       ),
     ],
-    [
-      say(
-        'ranger-fenn',
-        'The trainer from the rankings, at our gate! Welcome to Rootfall.',
-        'Mind the roots anyway.',
-      ),
-    ],
+    [say('ranger-fenn', 'The trainer from the rankings, at our gate! Welcome to Mossgate.')],
   ),
   when(CANOPY_STARTER_GATE, [
     say('ranger-fenn', 'The professor wrote ahead. Every Atlas student meets someone young on day one.'),
-    say('ranger-fenn', 'The fern nursery is just past the gate. Kneel down. Let them sniff your sleeve.'),
+    say('ranger-fenn', 'The fern nursery is right behind me. Kneel down. Let them sniff your sleeve.'),
     emit(CANOPY_STARTER_OFFER_EVENT, { region: R }),
     say('ranger-fenn', 'There. It picked you as much as you picked it. Good start.'),
   ]),
   say(
     'ranger-fenn',
-    'Bad timing, though. The great migration should have reached us a week ago.',
-    'The canopy is far too quiet.',
+    'This is ruin country: old stone under giant trees.',
+    'Watch your head. The roots grow at eye level.',
   ),
   say(
     'ranger-fenn',
-    'Since the sinkhole fell in at Sinkward, the wild ones act strange. Some look different.',
-    'The council at Highbough is talking it over. They talk a lot.',
+    'Bad timing, though. The great migration is a week late, and the canopy is too quiet.',
+    'Since the sinkhole fell in at Sinkward, the wild ones act strange.',
+  ),
+  say(
+    'ranger-fenn',
+    'Tired team? The rest house by this gate looks after them for free.',
+    'Every town here has one.',
+  ),
+  say(
+    'ranger-fenn',
+    'The first hall is in Rootfall, just east. Its master uses Bug and Grass types.',
+    'Fire and Air moves hit both hard.',
+  ),
+  say(
+    'ranger-fenn',
+    'So: head east to Rootfall and try the hall. Fernroot Trail, past it, is full of wild ones.',
+    'Then the council at Highbough wants to talk about the quiet.',
   ),
   rivalSlot('arrival'),
   ...flavourAfterSlot(),
@@ -159,6 +168,7 @@ const council = scene('canopy-council', R, CN.arrived, [
     'The boatwrights at Reefmouth watch the river. If the change is spreading, they’ll know.',
     'Would you ask them? The council will still be here. Talking.',
   ),
+  say('warden-tolley', 'Take the east deck from the canopy plaza. The aqueduct runs straight to Reefmouth.'),
   setFlag(CN.councilMet),
 ]);
 
@@ -189,8 +199,8 @@ const river = scene('canopy-river', R, CN.councilMet, [
   say('amaro', 'The council has talked for nine days. We agree: please help.'),
   say(
     'amaro',
-    'Dr Achterberg runs the university dig at Sinkward. Take the scrub road.',
-    'Whatever woke, she found it first.',
+    'Dr Achterberg runs the university dig at Sinkward. Whatever woke, she found it first.',
+    'Take the north road out of town, through the scrub, then west.',
   ),
   rivalSlot('mid'),
   ...flavourAfterSlot(),
@@ -198,11 +208,7 @@ const river = scene('canopy-river', R, CN.councilMet, [
 ]);
 
 const dig = scene('canopy-dig', R, CN.helpAsked, [
-  say(
-    'achterberg',
-    'You’re the Atlas student? Margo sent you? Professor Ashdown, I mean.',
-    'Sorry. Old habit.',
-  ),
+  say('achterberg', 'You’re the Atlas student? Margo sent you? Professor Ashdown, I mean. Sorry.'),
   say(
     'achterberg',
     'Dr Imani Achterberg. This is the find of the century and it’s eating the forest.',
@@ -224,8 +230,8 @@ const dig = scene('canopy-dig', R, CN.helpAsked, [
   say('achterberg', 'The Ministry surveyors went down this morning. Very polite. Very many notebooks.'),
   say(
     'achterberg',
-    'Take a lantern from the lamplighter. Below the rim the dark is total.',
-    'I’ll meet you in the loom chamber.',
+    'Get a lantern from the lamplighter, then take the cellar stair by the hole.',
+    'I’ll meet you in the loom chamber, at the bottom.',
   ),
   setFlag(CN.digMet),
 ]);
@@ -275,7 +281,7 @@ const guardian = scene('canopy-guardian', R, CN.clue, [
     say(
       'achterberg',
       'Leave the guardian be. It isn’t ours to take.',
-      'Let it sleep where it has always slept.',
+      'Come on. Back up the stair to the rim. You’ll want to see this.',
     ),
     setFlag(CN.loomStopped),
   ]),
@@ -295,6 +301,11 @@ const migration = scene('canopy-migration', R, CN.loomStopped, [
   say('surveyor-vell', 'Speaker. Doctor. The Ministry thanks you both. We have what we came for.'),
   say('achterberg', 'They copied every line of that inscription. I’d like to know who reads it.'),
   say('amaro', 'Then ask. The canopy remembers who helped. Go well, Atlas student.'),
+  say(
+    'amaro',
+    'Sunspire’s championship can open now. Go north over Frostcap and the caldera.',
+    'The lava tubes come up right under the arena.',
+  ),
   setFlag(CN.storyDone),
 ]);
 
@@ -350,8 +361,8 @@ const highbough = scene('canopy-highbough', R, CN.arrived, [
   ),
   say(
     'runner-pia',
-    'The council sits at the warden lodge. I run their messages.',
-    'Today’s message is: still talking.',
+    'The council sits at the warden lodge, on the east walkway. I run their messages.',
+    'Today’s message is: still talking. Climb up with a line and see for yourself.',
   ),
 ]);
 

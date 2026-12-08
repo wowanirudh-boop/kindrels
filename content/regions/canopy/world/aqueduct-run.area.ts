@@ -111,6 +111,8 @@ export const AREA = defineArea({
     { kind: 'npc', id: 'survey-tent', x: 46, y: 3, facing: 'down' },
     { kind: 'sign', id: 'survey-sign', x: 47, y: 3, text: 'Survey party: keep clear.' },
     { kind: 'sign', id: 'route-sign', x: 19, y: 3, text: 'Aqueduct Run.' },
+    // A traveller with tips (track ENTRY-canopy).
+    { kind: 'npc', id: 'aqueduct-traveller', x: 38, y: 7, facing: 'up' },
   ],
   habitats: [
     { habitatId: 'aqueduct-undergrowth', rect: [20, 6, 12, 4] },

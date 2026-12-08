@@ -57,6 +57,8 @@ export const AREA = defineArea({
   objects: [
     { kind: 'sign', id: 'route-sign', x: 3, y: 13, text: 'Lianaway. The builders left their steps.' },
     { kind: 'sign', id: 'hall-sign', x: 26, y: 12, text: 'Pyramid Hall: ruin dragons.' },
+    // A traveller with tips (track ENTRY-canopy).
+    { kind: 'npc', id: 'lianaway-hiker', x: 19, y: 13, facing: 'down' },
   ],
   habitats: [
     { habitatId: 'lianaway-ruins', rect: [4, 4, 13, 8] },
