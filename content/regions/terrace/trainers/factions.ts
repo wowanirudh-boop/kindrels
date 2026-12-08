@@ -244,17 +244,17 @@ const ROWS: readonly Row[] = [
     team: [
       {
         id: 'cuspecter',
-        moves: ['hollowing-gaze', 'lingering-dread', 'fade-out', 'wraith-raid'],
+        moves: ['lingering-dread', 'fade-out', 'wraith-raid', 'forge-hammer'],
         item: 'breath-bead',
       },
-      { id: 'jinxnip', moves: ['hollowing-gaze', 'lingering-dread', 'eerie-whisper', 'wraith-raid'] },
-      { id: 'inkwisp', moves: ['hollowing-gaze', 'hold-fast', 'lingering-dread', 'soul-siphon'] },
+      { id: 'jinxnip~-40', moves: ['lingering-dread', 'eerie-whisper', 'wraith-raid', 'fault-line'] },
+      { id: 'inkwisp~-60', moves: ['hold-fast', 'lingering-dread', 'soul-siphon', 'frost-lance'] },
       {
-        id: 'lampip',
+        id: 'lampip~-60',
         moves: ['hold-fast', 'radiant-mend', 'dawn-ray', 'furnace-breath'],
         item: 'thrift-knot',
       },
-      { id: 'fellstride', moves: ['hold-fast', 'steady-breath', 'crushing-hug', 'guard-breaker'] },
+      { id: 'fellstride~-80', moves: ['hold-fast', 'steady-breath', 'crushing-hug', 'guard-breaker'] },
     ],
     aiProfile: 'disruptor',
     classId: 'beastmaster',

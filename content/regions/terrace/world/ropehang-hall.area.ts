@@ -46,8 +46,9 @@ export const AREA = defineArea({
       id: 'hall-sign',
       x: 5,
       y: 11,
-      text: 'Ropehang Hall: air.',
+      text: 'Ropehang Hall: the bridge. The wind never drops in here.',
     },
+    { kind: 'npc', id: 'trial-keeper', x: 10, y: 11, facing: 'left' },
   ],
   spawn: {
     x: 8,

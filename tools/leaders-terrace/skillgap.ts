@@ -104,6 +104,9 @@ export function skillGap(o: {
     const weather = (hall ? TERRACE_HALL_WEATHER[hall.id as string] : undefined) ?? 'clear';
     const format: BattleFormat = def.format;
     const wins = { masher: 0, smart: 0, expert: 0 };
+    const personas = (['masher', 'smart', 'expert'] as const).filter(
+      (p) => p === 'masher' || !o.tiers || o.tiers.includes(p === 'smart' ? 4 : 3),
+    );
     let games = 0;
     for (let r = 0; r < o.runs; r++) {
       const s = deriveSeed(base, j * 10_000 + r);
@@ -131,7 +134,7 @@ export function skillGap(o: {
         `ltp-${s}`,
       );
       games++;
-      for (const who of ['masher', 'smart', 'expert'] as const) {
+      for (const who of personas) {
         const p = battleRoster(player, 'p');
         const f = battleRoster(foe, 'f');
         const side = r % 2 === 0 ? 0 : 1;

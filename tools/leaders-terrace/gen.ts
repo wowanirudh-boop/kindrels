@@ -3,6 +3,7 @@
  * the attacks the level moveset picks at k = 4 (the highest band a standard region is met at).
  */
 import { CONTENT } from '../../content/index';
+import { TERRACE_HALL_TRAINERS } from '../../content/regions/terrace/trainers/halls';
 import { bandFor } from '../../src/contracts/bands';
 import { buildNpcTeam } from '../../src/engine/trainers';
 import { hallOfTrainer } from '../../src/game/campaign/regions';
@@ -36,7 +37,8 @@ export function main(args: string[]) {
 /** The full priority lists as `{ trainer id: [[form, moves]] }` (for patching the data). */
 export function lists(k = 4): Record<string, string[][]> {
   const out: Record<string, string[][]> = {};
-  for (const def of leaders()) {
+  const juniors = TERRACE_HALL_TRAINERS.flatMap((h) => h.juniors);
+  for (const def of [...leaders(), ...juniors]) {
     const hall = hallOfTrainer(def.id);
     const bare = { ...def, team: { members: def.team.members.map(({ moves, ...m }) => m) } };
     const t = buildNpcTeam(

@@ -13,6 +13,9 @@ import { sideQuest } from '../../../_lib/sideQuest';
 import { hallWon, react, type TownTrigger, townsfolkFor } from '../../../_lib/townsfolk';
 import type { InteractTrigger } from '../../../hub/world/scripts';
 
+/** The hall trials (track LEADERS-terrace), re-exported so the region loader picks them up. */
+export { TERRACE_HALL_TRIALS } from './hall-trials';
+
 const region: RegionId = 'terrace';
 
 export interface AreaTrigger {

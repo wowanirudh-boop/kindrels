@@ -46,8 +46,9 @@ export const AREA = defineArea({
       id: 'hall-sign',
       x: 5,
       y: 11,
-      text: 'Cinder Hall: fire.',
+      text: 'Cinder Hall: the forge. The heat never leaves these walls.',
     },
+    { kind: 'npc', id: 'trial-keeper', x: 10, y: 11, facing: 'left' },
   ],
   spawn: {
     x: 8,
