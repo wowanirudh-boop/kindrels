@@ -32,7 +32,7 @@ export const STARWELL_PLACEMENTS: readonly TrainerPlacement[] = [
   { trainer: 'steppe-kite-flier', area: 'steppe-road', x: 2, y: 21, facing: 'down' },
   { trainer: 'steppe-meadow-walker', area: 'steppe-road', x: 37, y: 22, facing: 'down' },
   { trainer: 'canyonmouth-rope-hand', area: 'canyonmouth', x: 37, y: 25, facing: 'down' },
-  { trainer: 'canyonmouth-mason', area: 'canyonmouth', x: 37, y: 2, facing: 'down' },
+  { trainer: 'canyonmouth-mason', area: 'canyonmouth', x: 33, y: 4, facing: 'down' },
   { trainer: 'salt-raker', area: 'salt-lake-shore', x: 2, y: 27, facing: 'down' },
   { trainer: 'salt-caravan-guard', area: 'salt-lake-shore', x: 21, y: 27, facing: 'down' },
   { trainer: 'salt-brine-diver', area: 'salt-lake-shore', x: 2, y: 8, facing: 'down' },
