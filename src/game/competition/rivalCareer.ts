@@ -22,7 +22,7 @@
  */
 
 import { rivalChampionshipLines } from '../../../content/story/rivalChampionshipLines';
-import { RIVAL_TEAMS } from '../../../content/story/rivalTeams';
+import { RIVAL_TEAMS, rivalPlan } from '../../../content/story/rivalTeams';
 import { bandFor, type LevelBand } from '../../contracts/bands';
 import type { BattleResult, SideId } from '../../contracts/battle';
 import type { ContentDb } from '../../contracts/content';
@@ -269,10 +269,13 @@ export function careerTrainerDef(g: RivalGame, def: TrainerDef): TrainerDef {
   const r = rivalOf(g, def);
   if (!r || r.members.length === 0) return def;
   if (def.storyPos === CHAMPIONSHIP_STORY_POS || def.id === r.trainerId) {
-    // A championship or World Arena entrant already carries the career roster: add its talents.
+    // A championship or World Arena entrant already carries the career roster: add its talents,
+    // and its championship plan (track LEADERS-CORE) unless the def has one.
     const used = new Set<string>();
+    const plan = def.plan ?? rivalPlan(def.rivalId, 'championship');
     return {
       ...def,
+      ...(plan ? { plan } : {}),
       team: {
         ...def.team,
         members: def.team.members.map((x) => {

@@ -11,7 +11,7 @@ import type {
   TurnRequest,
 } from '../../contracts/battle';
 import type { ItemId } from '../../contracts/ids';
-import type { AiTier } from '../../contracts/trainer';
+import type { AiTier, TrainerPlan } from '../../contracts/trainer';
 import type { PlayerTendencies } from '../../engine/ai';
 
 /** What the worker needs to build an agent (no functions, no Maps). */
@@ -19,6 +19,8 @@ export interface AiSpec {
   tier: AiTier;
   /** An archetype id (`TrainerDef.aiProfile`). */
   profile?: string;
+  /** The trainer's game plan (`TrainerDef.plan`; plain data). */
+  plan?: TrainerPlan;
   /** The agent's own stream seed (required: the worker has no engine stream). */
   seed: number;
   bag?: Partial<Record<ItemId, number>>;
