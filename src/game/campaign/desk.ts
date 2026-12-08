@@ -264,6 +264,8 @@ export function registerDesk(d: CampaignDeps): void {
       DESK,
       ['Where would you like to go?'],
       options.map((o) => o.label),
+      undefined,
+      { guard: true },
     );
     const option = options[pick];
     if (!option) return;
@@ -272,6 +274,8 @@ export function registerDesk(d: CampaignDeps): void {
         DESK,
         [`Book the ${nameOf(option.action.region)}? You can’t come back until it’s done.`],
         ['Book it', 'Not yet'],
+        undefined,
+        { guard: true },
       );
       if (ok !== 0) return;
     }

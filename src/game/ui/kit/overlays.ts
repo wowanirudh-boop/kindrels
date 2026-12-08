@@ -5,6 +5,7 @@
  */
 import type { DialogueLine } from '../../../contracts/ui';
 import { t } from '../strings';
+import { afterDialogue, ConfirmBurst, confirmedRecently, noteDialogueConfirm } from './burst';
 import { button, holdButton, iconButton } from './controls';
 import { keyHint } from './display';
 import { h, uid } from './dom';
@@ -215,6 +216,13 @@ export interface TextBoxOptions {
   portrait?: (speaker: string) => HTMLElement | null;
   /** The choice Cancel (Esc, B) picks while choices wait (a "Done" or "Back"); none: Cancel waits. */
   cancelIndex?: number;
+  /**
+   * A lasting choice (FIX3b: the first partner, a region's booking): keyboard and gamepad Confirm
+   * cannot answer it with the burst of presses that hurried the lines before it (`ConfirmBurst`).
+   */
+  guardChoices?: boolean;
+  /** The choice the focus starts on (default the first). */
+  initialChoice?: number;
 }
 
 /**
@@ -239,9 +247,14 @@ export function textBox(kit: Kit, o: TextBoxOptions): Promise<number | null> {
   const advance = focusable(
     h('button', { type: 'button', class: 'kr-textbox__advance', 'aria-label': t('kit.next') }),
     {
-      activate: () => next(),
+      activate: () => {
+        noteDialogueConfirm();
+        next();
+      },
     },
   );
+  /** Holds back keyboard Confirm on the choices of a guarded box (`guardChoices`). */
+  const burst = new ConfirmBurst();
   advance.addEventListener('click', () => next());
   box.prepend(advance);
   kit.overlay.append(box);
@@ -284,21 +297,31 @@ export function textBox(kit: Kit, o: TextBoxOptions): Promise<number | null> {
             resolveFn(ci);
           },
         });
+        // Keyboard and gamepad Confirm; a pointer or a tap clicks the button and is never held back.
+        focusable(b, {
+          activate: () => {
+            noteDialogueConfirm();
+            if (!o.guardChoices || burst.pass()) b.click();
+          },
+        });
         o.decorate?.(b, ci);
         return b;
       }),
     );
+    if (o.guardChoices && (confirmedRecently() || kit.input.held('confirm'))) burst.hold();
     if (o.choicesClass) box.classList.add(o.choicesClass);
     // While choices wait, the box-wide advance control is no focus stop (FIX2: arrow keys moved
     // focus onto it, so the ring vanished and Enter did nothing).
     advance.hidden = true;
-    const first = choices.firstElementChild && focusId(choices.firstElementChild);
+    const start = choices.children[o.initialChoice ?? 0] ?? choices.firstElementChild;
+    const first = start && focusId(start);
     if (first) layer.focus(first, kit.input.lastDevice() !== 'touch');
   };
   const close = () => {
     win.clearInterval(timer);
     layer.pop();
     box.remove();
+    afterDialogue.hold();
   };
   const next = () => {
     if (typing()) {

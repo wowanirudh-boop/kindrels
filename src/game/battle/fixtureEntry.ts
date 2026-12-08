@@ -48,6 +48,10 @@ export interface BattleTestApi {
   view(): BattleView | null;
   /** The panel's mode: idle (playing events), root, list, calls, target, summary, replace, end. */
   mode(): string;
+  /** Whether keyboard and gamepad Confirm is held back right now (the input guard). */
+  guarded(): boolean;
+  /** The last guard's start and end (`performance.now()` time). */
+  guardWindow(): { from: number; until: number };
   ended(): boolean;
   winner(): SideId | 'draw' | null;
   lastCommand(): unknown;
@@ -125,6 +129,8 @@ function installApi(get: () => BattleView | null): void {
   const api: BattleTestApi = {
     view: get,
     mode: () => get()?.panel.modeName() ?? 'none',
+    guarded: () => get()?.panel.guarded() ?? false,
+    guardWindow: () => get()?.panel.guardWindow() ?? { from: 0, until: 0 },
     ended: () => get()?.result != null,
     winner: () => get()?.result?.winner ?? null,
     lastCommand: () => get()?.panel.lastCommand ?? null,

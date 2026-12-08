@@ -44,21 +44,28 @@ test('the look chosen at new game is saved, drawn and restored', async ({ page }
   expect(await cards.count()).toBeGreaterThanOrEqual(3);
   await expect(cards.nth(0)).toHaveAttribute('aria-checked', 'true');
   if (info.project.name === 'desktop') {
-    // Keyboard: focus starts on the chosen card; arrows move, Enter chooses.
+    // Keyboard: focus starts on the chosen card; arrows move and choose (a radio group), and
+    // Enter on the card starts the game (FIX3b: Enter used to need a click on Start).
     await expect(cards.nth(0)).toBeFocused();
     await page.keyboard.press('ArrowRight');
     await page.keyboard.press('ArrowRight');
+    await expect(cards.nth(2)).toHaveAttribute('aria-checked', 'true');
+    await expect(cards.nth(0)).toHaveAttribute('aria-checked', 'false');
+    await info.attach(`look-picker-${info.project.name}.png`, {
+      body: await page.screenshot(),
+      contentType: 'image/png',
+    });
     await page.keyboard.press('Enter');
   } else {
     await cards.nth(2).click();
+    await expect(cards.nth(2)).toHaveAttribute('aria-checked', 'true');
+    await expect(cards.nth(0)).toHaveAttribute('aria-checked', 'false');
+    await info.attach(`look-picker-${info.project.name}.png`, {
+      body: await page.screenshot(),
+      contentType: 'image/png',
+    });
+    await picker.locator('[data-look="start"]').click();
   }
-  await expect(cards.nth(2)).toHaveAttribute('aria-checked', 'true');
-  await expect(cards.nth(0)).toHaveAttribute('aria-checked', 'false');
-  await info.attach(`look-picker-${info.project.name}.png`, {
-    body: await page.screenshot(),
-    contentType: 'image/png',
-  });
-  await picker.locator('[data-look="start"]').click();
   await waitForWorld(page);
   await frames(page, 5);
   expect(await page.evaluate(() => window.__kindrelsWorld?.state().look)).toBe('player-c');
