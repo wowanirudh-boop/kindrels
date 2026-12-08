@@ -6,6 +6,7 @@
  * drowned catacombs.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { TIDEWATER_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -97,7 +98,13 @@ const TOWN = defineArea({
   objects: [
     { kind: 'item', id: 'skiff-rack', x: 10, y: 18, itemId: 'reed-skiff', via: 'npc' },
     { kind: 'npc', id: 'boatwright', x: 8, y: 18, facing: 'up' },
-    { kind: 'sign', id: 'town-sign', x: 4, y: 13, text: 'Stiltmoor.' },
+    {
+      kind: 'sign',
+      id: 'town-sign',
+      x: 4,
+      y: 13,
+      text: 'Stiltmoor. The hall stands across the water, north-east. Take a skiff from the boatwright’s rack, just south-east of here.',
+    },
     { kind: 'sign', id: 'workshop-sign', x: 6, y: 17, text: 'Boatwright: reed skiffs.' },
     { kind: 'sign', id: 'hall-sign', x: 20, y: 6, text: 'Stiltmoor Hall: water and grass.' },
     // Track ENTRY-tidewater: a store front and the people of the boardwalk.
@@ -106,8 +113,13 @@ const TOWN = defineArea({
     { kind: 'npc', id: 'hall-watcher', x: 24, y: 14, facing: 'down' },
     { kind: 'npc', id: 'fish-seller', x: 19, y: 17, facing: 'up' },
     { kind: 'npc', id: 'lamp-lighter', x: 31, y: 17, facing: 'up' },
-    { kind: 'npc', id: 'house-mover', x: 36, y: 16, facing: 'up' },
+    { kind: 'npc', id: 'house-mover', x: 36, y: 16, facing: 'up', wander: { radius: 2 } },
     { kind: 'npc', id: 'flats-guide', x: 41, y: 14, facing: 'down' },
+    // NPC-REGION: living NPCs and pickups (track NPC-REGION).
+    { kind: 'npc', id: 'gatekeeper', x: 2, y: 16, facing: 'right' },
+    { kind: 'npc', id: 'dock-cook', x: 12, y: 16, facing: 'up' },
+    { kind: 'npc', id: 'gull-child', x: 9, y: 15, facing: 'down', wander: { radius: 2 } },
+    pickup(41, 1, 'keen-orb', { hidden: true }),
   ],
   spawn: { x: 2, y: 15, facing: 'right' },
 });

@@ -6,6 +6,7 @@ import { REGION_IDS, type RegionId, TYPE_IDS, type TypeId } from '../../../../co
 import { formOf } from '../../../../engine/progression/kindrel';
 import { button, h, screen, segmented } from '../../kit';
 import type { ScreenCtx, ScreenView } from '../host';
+import { kindrelName } from '../model';
 import { st } from '../strings';
 import { kindrelCard } from '../widgets';
 
@@ -13,6 +14,11 @@ import { kindrelCard } from '../widgets';
 export const STORAGE_PAGE = 12;
 /** Level bands of the storage filter (upper bounds; the last is open). */
 export const LEVEL_BANDS = [10, 25, 50, 100, 1000] as const;
+
+const keyed = (el: HTMLElement, key: string): HTMLElement => {
+  el.dataset.key = key;
+  return el;
+};
 
 export function storageScreen(ctx: ScreenCtx): ScreenView {
   const { model, host } = ctx;
@@ -34,6 +40,7 @@ export function storageScreen(ctx: ScreenCtx): ScreenView {
   const pages = Math.max(1, Math.ceil(list.length / STORAGE_PAGE));
   const page = Math.min(st0.page ?? 0, pages - 1);
   const problem = model.withdrawProblem();
+  const swapProblem = model.swapProblem();
   const set = (patch: Partial<typeof st0>) => {
     Object.assign(st0, patch, 'page' in patch ? {} : { page: 0 });
     ctx.redraw();
@@ -86,6 +93,28 @@ export function storageScreen(ctx: ScreenCtx): ScreenView {
             host.toast(r.ok ? st('storage.withdrawn') : r.error.text, r.ok ? 'success' : 'warn');
           },
         }),
+        keyed(
+          button({
+            label: st('storage.swap'),
+            disabledReason: swapProblem,
+            onPress: () => {
+              void host.pickKindrel({ title: st('storage.swapPick') }).then((out) => {
+                if (!out) return;
+                const leaving = model.kindrel(out);
+                const r = model.swapWithStored(out, k.uid);
+                host.toast(
+                  r.ok && leaving
+                    ? st('storage.swapped', { in: kindrelName(k, db), out: kindrelName(leaving, db) })
+                    : r.ok
+                      ? st('storage.withdrawn')
+                      : r.error.text,
+                  r.ok ? 'success' : 'warn',
+                );
+              });
+            },
+          }),
+          `swap-${k.uid}`,
+        ),
       ],
     }),
   );

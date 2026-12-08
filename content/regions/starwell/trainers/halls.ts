@@ -31,6 +31,7 @@ const junior = (hall: Parameters<typeof order>[0], drop: number) => {
 const canyonmouth = order('canyonmouth');
 export const CANYONMOUTH_MASTER: TrainerDef = trainer({
   id: 'canyonmouth-master',
+  after: 'Next, try Grassreach Hall. Take the Steppe Road north of Oasis Rest.',
   name: 'Basalt Oyelaran',
   title: 'Hall Master',
   role: 'hallMaster',
@@ -47,6 +48,7 @@ export const CANYONMOUTH_MASTER: TrainerDef = trainer({
 const CANYONMOUTH_JUNIORS: TrainerDef[] = [
   trainer({
     id: 'canyonmouth-climber',
+    after: 'Hold the wall with your feet, not your hands. Hands get tired first.',
     name: 'Kelan',
     title: 'Wall Climber',
     role: 'route',
@@ -58,6 +60,7 @@ const CANYONMOUTH_JUNIORS: TrainerDef[] = [
   }),
   trainer({
     id: 'canyonmouth-rockhound',
+    after: 'The master leads with the heaviest one. Hit it with Grass or Water.',
     name: 'Imre',
     title: 'Rockhound',
     role: 'route',
@@ -69,6 +72,7 @@ const CANYONMOUTH_JUNIORS: TrainerDef[] = [
   }),
   trainer({
     id: 'canyonmouth-wallguard',
+    after: 'Rest under the red roof before the master. Everyone does.',
     name: 'Saba',
     title: 'Wall Guard',
     role: 'route',
@@ -85,6 +89,7 @@ const CANYONMOUTH_JUNIORS: TrainerDef[] = [
 const grassreach = order('grassreach');
 export const GRASSREACH_MASTER: TrainerDef = trainer({
   id: 'grassreach-master',
+  after: 'Nightwatch Hall is next, back in Oasis Rest. It battles in the dark.',
   name: 'Horatio Dunmore',
   title: 'Hall Master',
   role: 'hallMaster',
@@ -101,6 +106,7 @@ export const GRASSREACH_MASTER: TrainerDef = trainer({
 const GRASSREACH_JUNIORS: TrainerDef[] = [
   trainer({
     id: 'grassreach-timekeeper',
+    after: 'Speed wins here. The Kindrel that moves first sets the beat.',
     name: 'Lisette',
     title: 'Timekeeper',
     role: 'route',
@@ -112,6 +118,7 @@ const GRASSREACH_JUNIORS: TrainerDef[] = [
   }),
   trainer({
     id: 'grassreach-sundial',
+    after: 'Shadows say noon. My stomach agrees.',
     name: 'Abram',
     title: 'Sundial Scholar',
     role: 'route',
@@ -123,6 +130,7 @@ const GRASSREACH_JUNIORS: TrainerDef[] = [
   }),
   trainer({
     id: 'grassreach-pacer',
+    after: 'Pace yourself. The master never rushes, and never runs late.',
     name: 'Tove',
     title: 'Pacer',
     role: 'route',
@@ -139,6 +147,7 @@ const GRASSREACH_JUNIORS: TrainerDef[] = [
 const nightwatch = order('nightwatch');
 export const NIGHTWATCH_MASTER: TrainerDef = trainer({
   id: 'nightwatch-master',
+  after: 'Next, Fogwharf Hall on the coast. Take the skiff across the forest river.',
   name: 'Zahra Nightingale',
   title: 'Hall Master',
   role: 'hallMaster',
@@ -155,6 +164,7 @@ export const NIGHTWATCH_MASTER: TrainerDef = trainer({
 const NIGHTWATCH_JUNIORS: TrainerDef[] = [
   trainer({
     id: 'nightwatch-watcher',
+    after: 'Your eyes get used to the dark. Give them a minute.',
     name: 'Corvin',
     title: 'Night Watcher',
     role: 'route',
@@ -166,6 +176,7 @@ const NIGHTWATCH_JUNIORS: TrainerDef[] = [
   }),
   trainer({
     id: 'nightwatch-snuffer',
+    after: 'I put out lamps for a living. Mostly I trip over things.',
     name: 'Della',
     title: 'Lamp Snuffer',
     role: 'route',
@@ -177,6 +188,7 @@ const NIGHTWATCH_JUNIORS: TrainerDef[] = [
   }),
   trainer({
     id: 'nightwatch-sentry',
+    after: 'The master can see in the dark. You will have to listen.',
     name: 'Ruslan',
     title: 'Dusk Sentry',
     role: 'route',
@@ -193,6 +205,7 @@ const NIGHTWATCH_JUNIORS: TrainerDef[] = [
 const fogwharf = order('fogwharf');
 export const FOGWHARF_MASTER: TrainerDef = trainer({
   id: 'fogwharf-master',
+  after: 'Ember Hall is next, in the lava fields. Climb the slot canyon wall and go east.',
   name: 'Marisol Kettering',
   title: 'Hall Master',
   role: 'hallMaster',
@@ -217,6 +230,7 @@ export const FOGWHARF_MASTER: TrainerDef = trainer({
 const FOGWHARF_JUNIORS: TrainerDef[] = [
   trainer({
     id: 'fogwharf-fisher',
+    after: 'Two on two means two plans. Bring a Kindrel that guards its friend.',
     name: 'Anouk',
     title: 'Fog Fisher',
     role: 'route',
@@ -229,6 +243,7 @@ const FOGWHARF_JUNIORS: TrainerDef[] = [
   }),
   trainer({
     id: 'fogwharf-netmender',
+    after: 'A torn net still holds one fish. Keep fighting with what you have.',
     name: 'Ewan',
     title: 'Net Mender',
     role: 'route',
@@ -240,6 +255,7 @@ const FOGWHARF_JUNIORS: TrainerDef[] = [
   }),
   trainer({
     id: 'fogwharf-pilot',
+    after: 'The master starts strong. Save a fresh Kindrel for the end.',
     name: 'Ilka',
     title: 'Harbour Pilot',
     role: 'route',
@@ -256,6 +272,7 @@ const FOGWHARF_JUNIORS: TrainerDef[] = [
 const ember = order('ember');
 export const EMBER_MASTER: TrainerDef = trainer({
   id: 'ember-master',
+  after: 'Last is Starwell Hall, up the Observatory Range. Dress warm.',
   name: 'Ignatius Salo',
   title: 'Hall Master',
   role: 'hallMaster',
@@ -279,6 +296,7 @@ export const EMBER_MASTER: TrainerDef = trainer({
 const EMBER_JUNIORS: TrainerDef[] = [
   trainer({
     id: 'ember-kilnhand',
+    after: 'Water moves cool this hall down fast. Bring plenty.',
     name: 'Brann',
     title: 'Kiln Hand',
     role: 'route',
@@ -290,6 +308,7 @@ const EMBER_JUNIORS: TrainerDef[] = [
   }),
   trainer({
     id: 'ember-cinderrunner',
+    after: 'Burns heal with a salve. Carry a few in here.',
     name: 'Faye',
     title: 'Cinder Runner',
     role: 'route',
@@ -301,6 +320,7 @@ const EMBER_JUNIORS: TrainerDef[] = [
   }),
   trainer({
     id: 'ember-ashwalker',
+    after: 'The master’s fire never goes out. Wear it down slowly.',
     name: 'Dorian',
     title: 'Ash Walker',
     role: 'route',
@@ -317,6 +337,7 @@ const EMBER_JUNIORS: TrainerDef[] = [
 const starwell = order('starwell');
 export const STARWELL_MASTER: TrainerDef = trainer({
   id: 'starwell-master',
+  after: 'That was the last hall. The arena opens once the desert’s trouble is settled.',
   name: 'Celestine Aubry',
   title: 'Hall Master',
   role: 'hallMaster',
@@ -340,6 +361,7 @@ export const STARWELL_MASTER: TrainerDef = trainer({
 const STARWELL_JUNIORS: TrainerDef[] = [
   trainer({
     id: 'starwell-stargazer',
+    after: 'I count stars when I can’t sleep. I lost count again tonight.',
     name: 'Orla',
     title: 'Stargazer',
     role: 'route',
@@ -351,6 +373,7 @@ const STARWELL_JUNIORS: TrainerDef[] = [
   }),
   trainer({
     id: 'starwell-lensgrinder',
+    after: 'Light types shine bright. Hit them before they get going.',
     name: 'Piet',
     title: 'Lens Grinder',
     role: 'route',
@@ -362,6 +385,7 @@ const STARWELL_JUNIORS: TrainerDef[] = [
   }),
   trainer({
     id: 'starwell-domekeeper',
+    after: 'The dome opens at night. The master likes to battle under the stars.',
     name: 'Halima',
     title: 'Dome Keeper',
     role: 'route',

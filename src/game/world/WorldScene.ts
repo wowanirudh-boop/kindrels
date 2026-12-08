@@ -9,6 +9,7 @@ import type { CharacterLook } from '../../../content/art/characters/types';
 import type { AreaId } from '../../contracts/ids';
 import type { InputService } from '../../contracts/input';
 import type { Capability, FlagState } from '../../contracts/world';
+import { evalScriptExpr } from '../../engine/script';
 import { type CompiledArea, DIR_DELTA, type Direction, seamShift } from '../../engine/world/format';
 import { createInputScope, getInput } from '../../platform/input';
 import { getViewport, safeSize } from '../../platform/viewport';
@@ -22,6 +23,7 @@ import type { AreaCache } from './sim/areaCache';
 import { avoidVoid, type Bounds, DEADZONE_TILES, easeJump, followCamera, worldZoom } from './sim/camera';
 import { NpcWalks } from './sim/npcWalk';
 import { type AreaChangeEvent, type Intent, type StepStartEvent, WorldSim } from './sim/worldSim';
+import { StickGate } from './stickGate';
 import type { WorldSystemsFactory, WorldSystemsHook } from './systems/host';
 import { pickupFlag } from './systems/pickupFlag';
 import type { WorldHost } from './systems/WorldSystems';
@@ -51,6 +53,8 @@ export interface WorldSceneData {
   systems?: WorldSystemsFactory;
   /** The player's look: an index into the player presets (`PLAYER_LOOKS`); 0 when absent. */
   playerLook?: number;
+  /** The seed of the wandering NPCs' strolls (track NPC-CORE); 0 when absent. */
+  wanderSeed?: number;
 }
 
 /**
@@ -83,6 +87,8 @@ export class WorldScene extends Phaser.Scene {
   private stride = { dist: 0, x: 0, y: 0, movedAt: -1e9 };
   private camCentre = { x: 0, y: 0 };
   private lastDir: Direction | null = null;
+  /** Time since the area objects were last refreshed (ms). */
+  private objectsMs = 0;
   private warm: { images: Phaser.GameObjects.Image[]; frame: number } | null = null;
   /** The world systems (T16), once attached. */
   private systems: WorldSystemsHook | null = null;
@@ -105,6 +111,7 @@ export class WorldScene extends Phaser.Scene {
     this.warm = null;
     this.systems = null;
     this.lastDir = null;
+    this.objectsMs = 0;
     this.stride = { dist: 0, x: 0, y: 0, movedAt: -1e9 };
     this.camCentre = { x: 0, y: 0 };
     this.events.once('shutdown', () => {
@@ -130,6 +137,9 @@ export class WorldScene extends Phaser.Scene {
         this.systems
           ? this.systems.gateOpen(g, this.sim.area)
           : !g.opensWhen || Boolean(data.flags?.()[g.opensWhen]),
+      // A wandering NPC in the way swaps places with the player (track NPC-CORE).
+      yieldTile: (area, x, y, from, ms) =>
+        !this.systems?.busy() && this.walks.yieldTo(area.meta.id, x, y, from.x, from.y, ms),
       listeners: {
         stepStart: (e) => {
           this.steps.push(e);
@@ -154,6 +164,9 @@ export class WorldScene extends Phaser.Scene {
       claim: (area, x, y) => this.sim.claimTile(area, x, y),
       release: (area, x, y) => this.sim.releaseTile(area, x, y),
       pose: (areaId, id, pose) => this.actors?.poseNpc(areaId, id, pose),
+      // Wanderers hold still while anything runs (a dialogue, a script, a battle) or mid-warp.
+      paused: () => this.systems?.busy() === true || this.warm !== null,
+      seed: data.wanderSeed ?? 0,
     });
     this.attachSystems(data.systems ?? fixtureSystemsFromUrl());
     worldAudio.area(this.sim.area.meta);
@@ -316,6 +329,12 @@ export class WorldScene extends Phaser.Scene {
     // A long stall (tab in background) must not teleport the player across the map.
     this.sim.update(Math.min(delta, 250), () => this.intent());
     this.walks.update(Math.min(delta, 250));
+    // Items that appear with a flag (a side quest's find) are looked at a few times a second.
+    this.objectsMs += delta;
+    if (this.objectsMs >= 250) {
+      this.objectsMs = 0;
+      for (const v of this.views.values()) v.refreshObjects();
+    }
     this.drawPlayer();
     if (!this.systems?.busy()) this.actors.release(this.time.now);
     this.actors.update(this.time.now);
@@ -362,6 +381,8 @@ export class WorldScene extends Phaser.Scene {
     this.cameras.main.fadeIn(TRANSITION_FADE_MS, 0, 0, 0);
   }
 
+  private readonly stickGate = new StickGate();
+
   private intent(): Intent {
     const input = this.input0;
     const run = input.held('run');
@@ -370,13 +391,17 @@ export class WorldScene extends Phaser.Scene {
       this.lastDir = null;
       return { dir: null, run };
     }
-    if (this.lastDir && input.held(this.lastDir)) return { dir: this.lastDir, run };
-    let dir = DIRS.find((d) => input.held(d)) ?? null;
+    let dir: Direction | null =
+      this.lastDir && input.held(this.lastDir) ? this.lastDir : (DIRS.find((d) => input.held(d)) ?? null);
     if (!dir) {
       const v = input.stickVector();
       if (Math.max(Math.abs(v.x), Math.abs(v.y)) > 0.5)
         dir = Math.abs(v.x) > Math.abs(v.y) ? (v.x > 0 ? 'right' : 'left') : v.y > 0 ? 'down' : 'up';
     }
+    // The touch stick walks one tile per short drag, and on only once held (FIX3b, ./stickGate).
+    const gesture = getInput().touchGesture();
+    const fromStick = gesture?.endedAt === null && input.lastDevice() === 'touch';
+    dir = this.stickGate.filter(gesture, performance.now(), dir, fromStick);
     this.lastDir = dir;
     return { dir, run };
   }
@@ -418,7 +443,7 @@ export class WorldScene extends Phaser.Scene {
       if (!view) {
         const a = this.areas.get(id);
         if (!a) continue;
-        view = new AreaView(this, a, (objectId) => Boolean(this.flagsNow?.()[pickupFlag(id, objectId)]));
+        view = new AreaView(this, a, (objectId) => this.objectHidden(a, objectId));
         this.views.set(id, view);
       }
       view.setOrigin(at.x, at.y);
@@ -428,7 +453,19 @@ export class WorldScene extends Phaser.Scene {
     const onScreen = (id: AreaId) => this.views.has(id);
     this.walks.retain(onScreen);
     this.sim.retainBlockers(onScreen);
+    this.walks.wanderIn(this.views.keys());
     this.walks.repose();
+  }
+
+  /**
+   * Whether an area object is not drawn: an item taken, or one whose `when` does not hold (a
+   * side quest's find, track NPC-CORE).
+   */
+  private objectHidden(area: CompiledArea, objectId: string): boolean {
+    const flags = this.flagsNow?.() ?? {};
+    if (flags[pickupFlag(area.meta.id, objectId)]) return true;
+    const o = area.objects.find((x) => x.id === objectId);
+    return o?.kind === 'item' && o.when !== undefined && !evalScriptExpr(o.when, flags, area.meta.regionId);
   }
 
   /** Confirm: an NPC in front turns to face the player, then the systems handle the interaction. */

@@ -3,6 +3,7 @@
  * Tall grass, a flower meadow and a second ring of sun-clock pillars, on the way to Grassreach.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { STARWELL_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -85,6 +86,9 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'pillar-sign', x: 29, y: 6, text: 'Sun-clock pillars: one shadow for each hour.' },
     // Travellers with tips (track ENTRY-starwell).
     { kind: 'npc', id: 'steppe-walker', x: 22, y: 11, facing: 'down' },
+    // NPC-REGION: living NPCs (gifts, the quest, pickups).
+    pickup(38, 1, 'mending-salve'),
+    pickup(1, 28, 'field-orb', { hidden: true }),
   ],
   habitats: [
     { habitatId: 'steppe-road-tallgrass', rect: [4, 4, 14, 9] },

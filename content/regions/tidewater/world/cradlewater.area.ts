@@ -6,6 +6,7 @@
  * Stiltmoor.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { TIDEWATER_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -83,11 +84,17 @@ const TOWN = defineArea({
     // Townsfolk.
     { kind: 'npc', id: 'nursery-hand', x: 9, y: 13, facing: 'down' },
     { kind: 'npc', id: 'ferry-porter', x: 24, y: 9, facing: 'down' },
-    { kind: 'npc', id: 'net-mender', x: 19, y: 8, facing: 'left' },
+    { kind: 'npc', id: 'net-mender', x: 19, y: 8, facing: 'left', wander: { radius: 2 } },
     { kind: 'npc', id: 'tide-watcher', x: 26, y: 13, facing: 'up' },
     { kind: 'npc', id: 'basket-weaver', x: 17, y: 16, facing: 'left' },
-    { kind: 'npc', id: 'skipping-child', x: 12, y: 20, facing: 'up' },
-    { kind: 'npc', id: 'old-pilot', x: 25, y: 19, facing: 'up' },
+    { kind: 'npc', id: 'skipping-child', x: 12, y: 20, facing: 'up', wander: { radius: 2 } },
+    { kind: 'npc', id: 'old-pilot', x: 25, y: 19, facing: 'up', wander: { radius: 1 } },
+    // NPC-REGION: living NPCs and pickups (track NPC-REGION).
+    { kind: 'npc', id: 'orb-giver', x: 8, y: 9, facing: 'down' },
+    { kind: 'npc', id: 'catch-tutor', x: 12, y: 8, facing: 'down' },
+    { kind: 'npc', id: 'salve-aunt', x: 16, y: 9, facing: 'down' },
+    { kind: 'npc', id: 'old-captain', x: 3, y: 19, facing: 'up' },
+    pickup(28, 15, 'field-orb', { qty: 2, hidden: true }),
   ],
   spawn: { x: 1, y: 11, facing: 'right' },
 });

@@ -12,11 +12,11 @@ import { expertiseBonus } from '../../../../engine/progression/expertise';
 import { formOf } from '../../../../engine/progression/kindrel';
 import { statsAt } from '../../../../engine/progression/stats';
 import { xpToNext } from '../../../../engine/progression/xp';
-import { bar, button, h, screen, segmented, tabs } from '../../kit';
+import { bar, button, editText, h, screen, segmented, tabs } from '../../kit';
 import { typeChip } from '../../types';
 import { formStage } from '../art';
 import type { ScreenCtx, ScreenView } from '../host';
-import { kindrelName } from '../model';
+import { kindrelName, NICKNAME_MAX } from '../model';
 import { st } from '../strings';
 import { facts, regionMark, subhead } from '../widgets';
 import { edgeChecks } from './common';
@@ -270,6 +270,29 @@ function recordTab(ctx: ScreenCtx, k: Kindrel): HTMLElement {
   );
 }
 
+/** Rename (UX-W1): a nickname through the kit's text box; empty goes back to the kind's name. */
+function renameButton(ctx: ScreenCtx, k: Kindrel, name: string): HTMLElement {
+  const b = button({
+    label: st('kindrel.rename'),
+    disabledReason: ctx.model.state.ctx.inBattle ? st('combos.renameBattle') : null,
+    onPress: () => {
+      void editText(ctx.kit, {
+        title: st('kindrel.renameLabel'),
+        value: k.nickname ?? name,
+        maxLength: NICKNAME_MAX,
+      }).then((next) => {
+        if (next === null) return;
+        const r = ctx.model.renameKindrel(k.uid, next);
+        if (r.ok)
+          ctx.host.toast(st('kindrel.renamed', { name: kindrelName(r.value, ctx.model.db) }), 'success');
+        else ctx.host.toast(r.error.text, 'warn');
+      });
+    },
+  });
+  b.dataset.key = 'rename';
+  return b;
+}
+
 export function kindrelScreen(ctx: ScreenCtx): ScreenView {
   const p = ctx.params as KindrelParams;
   const k = ctx.model.kindrel(p.uid);
@@ -296,6 +319,7 @@ export function kindrelScreen(ctx: ScreenCtx): ScreenView {
         regionMark(k.capture.regionId),
       ),
       bar({ kind: 'hp', value: Math.max(0, k.hp), max: statsAt(form.base, k.level).hp, numbers: true }),
+      renameButton(ctx, k, name),
     ),
   );
   const tab = (ctx.state.tab as string) ?? p.tab ?? 'overview';

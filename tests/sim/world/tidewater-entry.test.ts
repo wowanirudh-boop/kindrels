@@ -193,9 +193,10 @@ describe('Tidewater towns', () => {
     expect(new Set(keys).size).toBe(keys.length);
     for (const t of TIDEWATER_TOWNSFOLK) {
       expect(lintScriptTone(t.script, { banned: STORY_BANNED_WORDS, maxBoxLines: 2 }), t.id).toEqual([]);
+      // The region's own flags, or one of its crests (`hallWon`, track NPC-CORE's house rule).
       for (const w of conditions(t.script))
         for (const flag of w.split(/[^a-z0-9-]+/).filter(Boolean))
-          expect(flag.startsWith('tidewater-'), `${t.id} reads ${flag}`).toBe(true);
+          expect(/^(tidewater-|hall-tidewater-)/.test(flag), `${t.id} reads ${flag}`).toBe(true);
     }
   });
 });

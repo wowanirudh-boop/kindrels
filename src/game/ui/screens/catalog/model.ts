@@ -44,7 +44,8 @@ export interface CatalogSource {
 }
 
 export type CatalogStatus = 'unseen' | 'seen' | 'caught';
-export const STATUS_FILTERS = ['all', 'caught', 'seen', 'unseen'] as const;
+/** `known`: seen or caught (the in-world menu's default, UX-W1: unseen rows read as an empty list). */
+export const STATUS_FILTERS = ['all', 'known', 'caught', 'seen', 'unseen'] as const;
 export type StatusFilter = (typeof STATUS_FILTERS)[number];
 
 export interface CatalogFilter {
@@ -141,7 +142,7 @@ export function filterForms(src: CatalogSource, f: CatalogFilter, all = formsInO
     if (inRegion && !inRegion.has(form.id)) return false;
     if (f.stage !== 'all' && form.stage !== f.stage) return false;
     const st = statusOf(src, form.id);
-    if (f.status !== 'all' && st !== f.status) return false;
+    if (f.status === 'known' ? st === 'unseen' : f.status !== 'all' && st !== f.status) return false;
     // Types are only known once caught (ui-ux §3.5): filtering by type never reveals the unknown.
     if (f.type !== 'all' && (st !== 'caught' || !form.types.includes(f.type))) return false;
     return true;

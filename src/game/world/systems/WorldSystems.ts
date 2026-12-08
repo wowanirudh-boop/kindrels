@@ -22,7 +22,13 @@ import type { Rng } from '../../../contracts/rng';
 import type { SliceHandle } from '../../../contracts/save';
 import type { FlagState, HabitatDef, WildEncounter, WorldEvents, WorldState } from '../../../contracts/world';
 import { presetIdFor } from '../../../engine/battle/features/presets';
-import { type EventRuntime, type QuestDef, ScriptEngine, type TriggerDef } from '../../../engine/script';
+import {
+  type EventRuntime,
+  evalScriptExpr,
+  type QuestDef,
+  ScriptEngine,
+  type TriggerDef,
+} from '../../../engine/script';
 import {
   type EncounterContext,
   EncounterTracker,
@@ -70,6 +76,7 @@ import {
   type TransportLine,
   type TravelItemRef,
 } from '../../../engine/world/traversal';
+import { afterDialogue } from '../../ui/kit/burst';
 import { type BattleLauncherPort, WILD_RULES_PRESET } from './launcher';
 import { pickupFlag } from './pickupFlag';
 import type { WorldUi } from './ui';
@@ -185,6 +192,11 @@ export const WORLD_TEXT = {
   gateNotOpen: 'The travel desk at the university arranges journeys from here.',
   gateFlag: 'The way is closed for now.',
   found: (itemName: string) => `Found ${itemName}.`,
+  foundMany: (itemName: string, n: number) => `Found ${itemName} ×${n}.`,
+  received: (itemName: string, n: number) =>
+    n > 1 ? `You received ${itemName} ×${n}.` : `You received ${itemName}.`,
+  /** A hidden item, found by inspecting its tile. */
+  sparkle: 'Something sparkles here…',
   digNeedsPick: 'The ground looks soft. A digging tool would help.',
   digNotReady: 'This spot has been dug recently.',
   dug: (what: string) => `Dug up ${what}.`,
@@ -243,6 +255,9 @@ export class WorldSystems {
   }
 
   // ---- State -----------------------------------------------------------------------------
+
+  /** The object whose dialogue Confirm opened last (`area/object`). */
+  private lastTalk: string | null = null;
 
   busy(): boolean {
     return this.busyCount > 0 || this.scripts.running;
@@ -337,9 +352,12 @@ export class WorldSystems {
     if (this.scriptedWalks > 0) return;
     const area = this.o.host.area();
     if (area.meta.id !== e.areaId) return; // a warp moved the player on; the next area's turn
-    const item = area.objects.find((o) => o.kind === 'item' && o.x === e.x && o.y === e.y);
+    // Visible items are picked up by walking onto them; hidden ones only by inspecting.
+    const item = area.objects.find(
+      (o) => o.kind === 'item' && o.x === e.x && o.y === e.y && !o.hidden && this.present(area, o),
+    );
     if (item?.kind === 'item' && (item.via ?? 'pickup') === 'pickup')
-      void this.pickUp(area, item.id, item.itemId);
+      void this.pickUp(area, item.id, item.itemId, item.qty ?? 1);
 
     const ctx = this.encounterContext(area, e.x, e.y);
     const enc = ctx ? this.tracker.step(ctx, this.encounterRng) : null;
@@ -406,16 +424,24 @@ export class WorldSystems {
     const ahead =
       npcId !== undefined
         ? area.objects.find((o) => o.kind === 'npc' && o.id === npcId)
-        : area.objects.find((o) => o.x === fx && o.y === fy && o.kind !== 'npc');
+        : area.objects.find((o) => o.x === fx && o.y === fy && o.kind !== 'npc' && this.present(area, o));
     const under = area.objects.find((o) => o.x === p.x && o.y === p.y && o.kind === 'dig');
     const obj = ahead ?? under;
-    if (obj && this.scripts.interact(area.meta.id, obj.id) > 0) return;
+    // The Confirm burst that closed this object's dialogue does not open it again (FIX3b: Enter on
+    // the healer's last line started the speech over); a pause, or another object, does.
+    const key = obj ? `${area.meta.id}/${obj.id}` : null;
+    if (key !== null && key === this.lastTalk && !afterDialogue.pass()) return;
+    if (obj && this.scripts.interact(area.meta.id, obj.id) > 0) {
+      this.lastTalk = key;
+      return;
+    }
     if (obj?.kind === 'sign') {
+      this.lastTalk = key;
       void this.during(() => this.o.ui.say(undefined, [obj.text]));
       return;
     }
     if (obj?.kind === 'item') {
-      void this.pickUp(area, obj.id, obj.itemId);
+      void this.pickUp(area, obj.id, obj.itemId, obj.qty ?? 1, obj.hidden === true);
       return;
     }
     if (obj?.kind === 'dig') {
@@ -426,14 +452,31 @@ export class WorldSystems {
     if (stop) void this.ride(stop.line, stop.stop.id);
   }
 
-  private async pickUp(area: CompiledArea, objectId: string, itemId: string): Promise<void> {
+  /**
+   * Whether an object is in the world now: an item with a `when` (a side quest's find) only
+   * while its expression holds (track NPC-CORE). Taken items stay listed; `pickUp` checks them.
+   */
+  private present(area: CompiledArea, o: CompiledArea['objects'][number]): boolean {
+    if (o.kind !== 'item' || o.when === undefined) return true;
+    return evalScriptExpr(o.when, this.flags, area.meta.regionId);
+  }
+
+  private async pickUp(
+    area: CompiledArea,
+    objectId: string,
+    itemId: string,
+    qty = 1,
+    hidden = false,
+  ): Promise<void> {
     const flag = pickupFlag(area.meta.id, objectId);
     if (this.flags[flag]) return;
-    this.scripts.setFlag(flag, true);
-    this.o.inventory.add(itemId as ItemId, 1);
+    this.o.inventory.add(itemId as ItemId, qty);
     this.o.host.hideObject(area.meta.id as AreaId, objectId);
+    // The flag after the item is in the bag: a quest stage it completes sees the item there.
+    this.scripts.setFlag(flag, true);
     const name = this.o.itemName?.(itemId as ItemId) ?? itemId;
-    await this.during(() => this.o.ui.say(undefined, [WORLD_TEXT.found(name)]));
+    const found = qty > 1 ? WORLD_TEXT.foundMany(name, qty) : WORLD_TEXT.found(name);
+    await this.during(() => this.o.ui.say(undefined, hidden ? [WORLD_TEXT.sparkle, found] : [found]));
   }
 
   private async dig(area: CompiledArea, objectId: string): Promise<void> {
@@ -601,7 +644,12 @@ export class WorldSystems {
         if (!enc) return 'fled';
         return this.wildBattle(r.level !== undefined ? { ...enc, level: r.level } : enc);
       },
-      give: (id, n) => this.o.inventory.add(id as ItemId, n),
+      // A gift or a reward says what the player received (track NPC-CORE).
+      give: async (id, n) => {
+        this.o.inventory.add(id as ItemId, n);
+        const name = this.o.itemName?.(id as ItemId) ?? id;
+        await ui.say(undefined, [WORLD_TEXT.received(name, n)]);
+      },
       take: (id, n) => this.o.inventory.remove(id as ItemId, n),
       // Actors walk and turn (track C1); an emote shows over its NPC (FIX1) and takes its time.
       moveActor: (actor, path) =>

@@ -107,10 +107,38 @@ export interface GateSource {
 }
 
 export type AreaObjectSource =
-  /** An item on the ground or handed over by a fixed NPC; `itemId` may be a travel item. */
-  | { kind: 'item'; id: string; x: number; y: number; itemId: string; via?: 'pickup' | 'npc' }
+  /**
+   * An item on the ground or handed over by a fixed NPC; `itemId` may be a travel item. Picked
+   * up once (`item-<area>-<id>-taken`). Track NPC-CORE adds: `qty` (default 1); `hidden`, an
+   * item not drawn and found only by inspecting its tile (a sparkle); `when`, a flag expression
+   * the item is there only while it holds (a side quest's find).
+   */
+  | {
+      kind: 'item';
+      id: string;
+      x: number;
+      y: number;
+      itemId: string;
+      via?: 'pickup' | 'npc';
+      qty?: number;
+      hidden?: boolean;
+      when?: string;
+    }
   | { kind: 'sign'; id: string; x: number; y: number; text: string }
-  | { kind: 'npc'; id: string; x: number; y: number; facing?: Direction; sprite?: string }
+  | {
+      kind: 'npc';
+      id: string;
+      x: number;
+      y: number;
+      facing?: Direction;
+      sprite?: string;
+      /**
+       * Idle walking (track NPC-CORE): the NPC strolls within `radius` tiles (each axis) of its
+       * authored tile, never onto a warp, a gate or the tile in front of one. The player may
+       * swap places with a wandering NPC that stands in the way.
+       */
+      wander?: { radius: number };
+    }
   | { kind: 'dig'; id: string; x: number; y: number };
 
 /** A rectangle [x, y, w, h] in tiles. */

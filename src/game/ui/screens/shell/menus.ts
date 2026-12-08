@@ -80,6 +80,10 @@ export const POCKET_OF: Readonly<Record<ItemKind, Pocket>> = {
   key: 'key',
 } as Record<ItemKind, Pocket>;
 
+/** The pockets as the Bag shows them: healing first (the most used), then orbs and battle items. */
+const BAG_ORDER: readonly Pocket[] = ['recovery', 'orbs', 'held', 'key', 'catalysts', 'manuals', 'finds'];
+const BAG_CORE: readonly Pocket[] = ['recovery', 'orbs', 'held', 'key'];
+
 export function bagScreen(ctx: ScreenCtx): ScreenView {
   const { model, host } = ctx;
   const db = model.db;
@@ -112,26 +116,52 @@ export function bagScreen(ctx: ScreenCtx): ScreenView {
       host.toast(r.ok ? st('bag.used', { item: def.name }) : r.error.text, r.ok ? 'success' : 'warn');
     });
   };
+  /** The pocket's list, and a detail pane for the chosen item with its Use button (UX-W1). */
   const pocketView = (p: Pocket) => () => {
     const items = held.filter((x) => POCKET_OF[x.def.kind] === p);
     if (!items.length) return h('p', { class: 'kr-muted' }, st('bag.empty'));
-    return h(
+    const chosenId = ctx.state[`sel-${p}`] as string | undefined;
+    const chosen = items.find((x) => x.def.id === chosenId) ?? (items[0] as { def: ItemDef; n: number });
+    const list = h(
       'ul',
-      { class: 'kr-list', dataset: { pocket: p } },
+      { class: 'kr-list kr-bag__list', dataset: { pocket: p } },
       ...items.map(({ def, n }) => {
-        const b = button({ label: st('bag.use'), disabledReason: useReason(def), onPress: () => use(def) });
-        b.dataset.key = `use-${def.id}`;
-        return h(
-          'li',
-          { class: 'kr-list__row', dataset: { item: def.id } },
-          h('span', { class: 'kr-list__label' }, def.name),
-          h('span', { class: 'kr-list__meta' }, st('bag.count', { n })),
-          h('span', { class: 'kr-muted kr-list__desc' }, def.description),
-          b,
-        );
+        const pick = button({
+          label: `${def.name}  ${st('bag.count', { n })}`,
+          variant: def === chosen.def ? 'primary' : 'secondary',
+          onPress: () => {
+            ctx.state[`sel-${p}`] = def.id;
+            ctx.redraw();
+          },
+        });
+        pick.dataset.key = `item-${def.id}`;
+        pick.setAttribute('aria-pressed', def === chosen.def ? 'true' : 'false');
+        return h('li', { class: 'kr-bag__row', dataset: { item: def.id } }, pick);
       }),
     );
+    const reason = useReason(chosen.def);
+    const b = button({
+      label: st('bag.use'),
+      variant: 'primary',
+      disabledReason: reason,
+      onPress: () => use(chosen.def),
+    });
+    b.dataset.key = `use-${chosen.def.id}`;
+    const detail = h(
+      'div',
+      { class: 'kr-bag__detail', role: 'region', 'aria-live': 'polite', dataset: { item: chosen.def.id } },
+      h('strong', { class: 'kr-bag__name' }, chosen.def.name),
+      h('span', { class: 'kr-list__meta' }, st('bag.count', { n: chosen.n })),
+      h('p', { class: 'kr-bag__desc' }, chosen.def.description),
+      b,
+      reason ? h('p', { class: 'kr-muted' }, reason) : null,
+    );
+    return h('div', { class: 'kr-bag' }, list, detail);
   };
+  // Healing, orbs, battle items and key items always show; the rest only when they hold items.
+  const shown = BAG_ORDER.filter(
+    (p) => BAG_CORE.includes(p) || held.some((x) => POCKET_OF[x.def.kind] === p),
+  );
   const wallet = walletView(ctx.model.state.wallet);
   const money = h(
     'div',
@@ -150,11 +180,11 @@ export function bagScreen(ctx: ScreenCtx): ScreenView {
       money,
       tabs({
         label: st('bag.pockets'),
-        value: (ctx.state.pocket as string) ?? 'orbs',
+        value: (ctx.state.pocket as string) ?? 'recovery',
         onChange: (id) => {
           ctx.state.pocket = id;
         },
-        tabs: POCKETS.map((p) => ({ id: p, label: st(`bag.pocket.${p}`), render: pocketView(p) })),
+        tabs: shown.map((p) => ({ id: p, label: st(`bag.pocket.${p}`), render: pocketView(p) })),
       }),
     ],
   });

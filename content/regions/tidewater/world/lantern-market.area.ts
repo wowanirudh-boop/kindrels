@@ -4,6 +4,7 @@
  * on the north-east barge. Reached only by water, from Rootwater Mangrove through the Fogreed Maze.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { TIDEWATER_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -86,12 +87,16 @@ const TOWN = defineArea({
     { kind: 'sign', id: 'guild-sign', x: 20, y: 19, text: 'The market guild.' },
     // Track ENTRY-tidewater: services, townsfolk and travellers.
     { kind: 'npc', id: 'barge-cook', x: 10, y: 8, facing: 'down' },
-    { kind: 'npc', id: 'lantern-seller', x: 17, y: 7, facing: 'down' },
+    { kind: 'npc', id: 'lantern-seller', x: 17, y: 7, facing: 'down', wander: { radius: 2 } },
     { kind: 'npc', id: 'guild-runner', x: 24, y: 8, facing: 'down' },
     { kind: 'npc', id: 'hall-sparker', x: 40, y: 8, facing: 'left' },
     { kind: 'npc', id: 'net-trader', x: 25, y: 19, facing: 'left' },
     { kind: 'npc', id: 'old-bargee', x: 5, y: 23, facing: 'up' },
-    { kind: 'npc', id: 'courier', x: 40, y: 23, facing: 'up' },
+    { kind: 'npc', id: 'courier', x: 40, y: 23, facing: 'up', wander: { radius: 1 } },
+    // NPC-REGION: living NPCs and pickups (track NPC-REGION).
+    { kind: 'npc', id: 'barge-netter', x: 12, y: 19, facing: 'up' },
+    { kind: 'npc', id: 'deckhand', x: 28, y: 14, facing: 'down', wander: { radius: 3 } },
+    pickup(41, 2, 'mending-salve', { qty: 2, hidden: true }),
   ],
   spawn: { x: 2, y: 12, facing: 'right' },
 });

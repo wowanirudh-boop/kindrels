@@ -9,9 +9,10 @@ import { CONTENT } from '../../../content';
 import { HUB_TRIGGERS } from '../../../content/hub/world/scripts';
 import { HUSH_CHARM_ID } from '../../../content/items/traversal';
 import type { BattleRequest, BattleResult } from '../../contracts/battle';
-import type { AreaId, ItemId } from '../../contracts/ids';
+import type { AreaId, FormId, ItemId, RegionId } from '../../contracts/ids';
 import { LEVEL_CAP } from '../../contracts/kindrel';
 import type { StoryState } from '../../contracts/story';
+import { createKindrel } from '../../engine/progression/kindrel';
 import { xpToNext } from '../../engine/progression/xp/xp';
 import { createRng } from '../../engine/rng';
 import { capabilitiesFrom } from '../../engine/world/traversal';
@@ -29,10 +30,10 @@ import {
 } from '../campaign/play';
 import { runShop } from '../campaign/shop';
 import { createEndgamePort } from '../endgame/play';
-import { pointer, type Spot } from '../story/goal';
+import type { Spot } from '../story/goal';
 import { gameGoal, gameGoalData } from '../story/goalData';
 import { applyStoryTestHooks, readStoryTestHooks, StoryPlay } from '../story/play';
-import { learnedMatchups, playPrefs } from '../ui/prefs';
+import { battleMotion, battleSpeedFactor, learnedMatchups, playPrefs } from '../ui/prefs';
 import { contentAreaSources } from '../world/areas';
 import { playerLookIndex } from '../world/render/actors/resolve';
 import { AreaCache } from '../world/sim/areaCache';
@@ -40,7 +41,8 @@ import type { WorldSystemsHook } from '../world/systems/host';
 import { createKitUi, setChoiceEnhancer, setSpeakerPortrait } from '../world/systems/kitUi';
 import { type WorldInventory, WorldSystems } from '../world/systems/WorldSystems';
 import { WORLD_SCENE_KEY, WorldScene, type WorldSceneData } from '../world/WorldScene';
-import { type AfterBattle, type SliceGame, STARTER_FORMS } from './game';
+import { type AfterBattle, PLAYER_ID, type SliceGame, STARTER_FORMS } from './game';
+import { goalWay } from './goalWay';
 import { createSliceHud, type SliceHud } from './menu';
 import { castPortrait } from './speakerPortrait';
 import { STARTER_PICKER_CSS, starterPicker } from './starterPicker';
@@ -87,6 +89,13 @@ export interface PlayTestApi {
   };
   lastBattle(): AfterBattle | null;
   menuOpen(): boolean;
+  /** Test drivers (UX-W1): a Kindrel straight into the party or storage, and a wild battle. */
+  give(formId: string, level: number, where: 'party' | 'storage'): void;
+  wild(formId: string, level: number): Promise<string>;
+  /** Sets a party Kindrel's HP (UX-W1's bag check heals it). */
+  hurt(index: number, hp: number): void;
+  /** The speed multiplier the last battle ran at (1 normal; UX-W1's pacing check). */
+  lastBattleSpeed(): number;
 }
 
 declare global {
@@ -172,6 +181,8 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
   let waking = false;
   let last: AfterBattle | null = null;
   let battles = 0;
+  /** The speed the last battle ran at (UX-W1's pacing check reads it). */
+  let lastBattleSpeed = 0;
 
   let pending: Promise<void> = Promise.resolve();
   const save = (): Promise<void> => {
@@ -191,10 +202,14 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     }
     const prepared = g.prepare(req);
     inBattle = true;
+    // The menu's battle speed and animations (UX-W1); the test speed 0 still skips every wait.
+    const prefs = playPrefs();
+    const speed = (o.speed ?? 1) * battleSpeedFactor(prefs.battleSpeed);
+    lastBattleSpeed = speed;
     // Encounters fire inside the world scene's update; Phaser queues scene changes made there,
     // so leave the update before the battle scene is added and started.
     await new Promise((r) => setTimeout(r, 0));
-    await hud?.encounter(o.speed ?? 1);
+    await hud?.encounter(speed);
     hud?.setVisible(false);
     game.scene.sleep(WORLD_SCENE_KEY);
     const view = new BattleView(game, {
@@ -205,9 +220,9 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       items: prepared.items,
       nameOfForm: prepared.nameOfForm,
       trainerName: prepared.trainerName,
-      motion: 'full',
-      speed: o.speed ?? 1,
-      hints: playPrefs().hints,
+      motion: battleMotion(prefs),
+      speed,
+      hints: prefs.hints,
       learned: learnedMatchups,
       xp: new Map(
         g.party().map((k) => [k.uid as string, k.level >= LEVEL_CAP ? 1 : k.xpInLevel / xpToNext(k.level)]),
@@ -269,8 +284,35 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
   let here: Spot = { areaId: start.areaId, x: start.x, y: start.y };
   /** The region of an area ('hub' on campus). */
   const regionOf = (areaId: string) => cache.get(areaId)?.meta.regionId;
-  /** The goal line's data (track STORY1): area names from the compiled areas. */
-  const goalData = gameGoalData((id) => cache.get(id)?.meta.name);
+  /** The goal line's data (track STORY1): area names and hall masters from the compiled areas. */
+  const goalData = gameGoalData(
+    (id) => cache.get(id)?.meta.name,
+    (id) => cache.get(id),
+  );
+  /**
+   * Where the player stands now, read from the scene (track FIX3a: the goal line went stale
+   * after a warp, an arrival scene or a wake-up until the next step, because it read the last
+   * step's tile).
+   */
+  let liveHost: { area(): { meta: { id: string } }; player(): { x: number; y: number } } | null = null;
+  const standing = (): Spot => {
+    if (!liveHost) return here;
+    try {
+      const p = liveHost.player();
+      return { areaId: liveHost.area().meta.id, x: p.x, y: p.y };
+    } catch {
+      return here;
+    }
+  };
+  /** Steps and a direction to the goal's target, around walls and through doors (FIX3a). */
+  const wayTo = goalWay({
+    area: (id) => cache.get(id),
+    caps,
+    travelItems,
+    flags: () => g.flags.get(),
+    itemName: (id) => CONTENT.items.get(id)?.name ?? id,
+    gateOpen: (gate, area) => systems?.gateOpen(gate, area) ?? true,
+  });
 
   /** The controls, taught once when the player first walks free (track STORY1). */
   const teachControls = (s: WorldSystems) => {
@@ -350,9 +392,11 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     cache,
     start,
     playerLook: playerLookIndex(g.playerLook()),
+    wanderSeed: g.save.seed,
     caps,
     flags: () => g.flags.get(),
     systems: (host) => {
+      liveHost = host;
       const ui = createKitUi();
       uiRef = ui;
       const s = new WorldSystems({
@@ -375,6 +419,8 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
           // Every region's story scenes at their hooks (I7); an arrival offers the partner (I5).
           ...storyPlay.triggers(),
         ],
+        // Every region's side quests (track NPC-CORE).
+        quests: campaign.quests,
         travelItems,
         hushCharmId: HUSH_CHARM,
         itemName: (id) => CONTENT.items.get(id)?.name ?? id,
@@ -426,11 +472,13 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         save: () => saveNow(),
         extras: () => storyPlay.menuExtras(),
         goal: () => {
-          const goal = gameGoal(g, goalData, regionOf(here.areaId));
-          const way = goal.target ? pointer(here, goal.target) : null;
+          const at = standing();
+          const goal = gameGoal(g, goalData, regionOf(at.areaId));
+          const way = goal.target ? wayTo(at, goal.target) : null;
           return way ? { ...goal, way } : goal;
         },
         areaName: (id) => cache.get(id as AreaId)?.meta.name,
+        here: () => standing().areaId,
         ...(o.quit ? { quit: o.quit } : {}),
       });
       playChapter0(s, start.areaId);
@@ -460,10 +508,14 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         },
         onBlocked: (e) => s.onBlocked(e),
         interact: () => {
-          if (!hud?.isOpen()) s.interact();
+          // Not while a battle runs or a beaten player is on the way to the healer (FIX3a): in the
+          // moment between a trainer's last line and the whiteout box, Enter re-talked to the
+          // unbeaten trainer and started the battle again.
+          if (!hud?.isOpen() && !waking && !inBattle) s.interact();
         },
         gateOpen: (gate, area) => s.gateOpen(gate, area),
         dispose: () => {
+          liveHost = null;
           hud?.dispose();
           hud = null;
           s.dispose();
@@ -498,6 +550,45 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       }),
       lastBattle: () => last,
       menuOpen: () => hud?.isOpen() ?? false,
+      give: (formId, level, where) => {
+        const w = g.world.get();
+        const k = createKindrel(
+          {
+            uid: g.mintUid(`test:${formId}:${g.party().length + g.stored().length}`),
+            formId: formId as FormId,
+            level,
+            capture: {
+              method: 'beam',
+              regionId: (w.activeRegion ?? 'tidewater') as RegionId,
+              gameDay: w.gameDay,
+              realTime: 0,
+              level,
+              formId: formId as FormId,
+              originalTrainer: PLAYER_ID,
+            },
+          },
+          g.db,
+        );
+        if (where === 'party') g.setParty([...g.party(), k]);
+        else g.setStored([...g.stored(), k]);
+      },
+      wild: (formId, level) => {
+        const s = systems;
+        if (!s) return Promise.resolve('no world');
+        const w = g.world.get();
+        return s.wildBattle({
+          formId: formId as FormId,
+          level,
+          regionId: (w.activeRegion ?? 'tidewater') as RegionId,
+          areaId: w.position.areaId as AreaId,
+          habitatId: 'test' as never,
+          climate: 'temperate' as never,
+          weather: 'clear',
+          period: 'day' as never,
+        });
+      },
+      hurt: (index, hp) => g.setParty(g.party().map((k, i) => (i === index ? { ...k, hp } : k))),
+      lastBattleSpeed: () => lastBattleSpeed,
     };
 
   for (const s of game.scene.getScenes(true)) game.scene.stop(s.scene.key);

@@ -42,6 +42,14 @@ export type Box = readonly string[];
 
 const say = (speaker: string, box: Box): EventCmd => ({ cmd: 'say', speaker, lines: [...box] });
 
+/** An `if` command (shorthand `then`: a `then:` key reads as a thenable to the linter). */
+const ifCmd = (when: FlagExpr, then: EventCmd[], otherwise: EventCmd[]): EventCmd => ({
+  cmd: 'if',
+  when,
+  then,
+  else: otherwise,
+});
+
 /** Says the boxes in order. */
 const sayAll = (speaker: string, boxes: readonly Box[]): EventCmd[] => boxes.map((b) => say(speaker, b));
 
@@ -55,15 +63,94 @@ export interface StoryLine {
   after: readonly Box[];
 }
 
-type Lines = readonly Box[] | StoryLine;
+/**
+ * One step of a reacting NPC (track NPC-CORE): the boxes it says once `flag` holds. A step with
+ * no `flag` is the default and comes first. `emote` shows a mark over the NPC (such as "!")
+ * before it speaks; `act` runs staged commands (`walk`, `face`, `emote`) before the boxes.
+ */
+export interface ReactStep {
+  flag?: FlagExpr;
+  lines: readonly Box[];
+  emote?: string;
+  act?: readonly EventCmd[];
+}
 
-function linesScript(speaker: string, lines: Lines): EventCmd[] {
+/**
+ * An ordered list of steps: the LAST step whose flag holds wins, so list them in story order
+ * (default first, then e.g. a story flag, a crest flag `hallWon(id)`, a quest flag). Built
+ * with `react(...)`.
+ */
+export interface Reacting {
+  readonly react: readonly ReactStep[];
+}
+
+/** Ordered reactions (the last matching step wins); the first step is the default. */
+export function react(...steps: readonly ReactStep[]): Reacting {
+  if (steps.length === 0) throw new Error('react: give at least one step');
+  steps.slice(1).forEach((st, i) => {
+    if (st.flag === undefined)
+      throw new Error(`react: step ${i + 2} needs a flag (only the first is the default)`);
+  });
+  return { react: steps };
+}
+
+/** What a person says: boxes, a two-state `StoryLine`, or ordered `react(...)` steps. */
+export type Lines = readonly Box[] | StoryLine | Reacting;
+
+/** The flag a won hall sets (`hall-<id>-won`, as the game's `hallWonFlag`). */
+export const hallWon = (hallId: string): FlagExpr => `hall-${hallId}-won`;
+/** The flag a beaten trainer sets (`trainer-<id>-defeated`, as the game's travel system). */
+export const trainerBeaten = (trainerId: string): FlagExpr => `trainer-${trainerId}-defeated`;
+
+/** Staged moments for folk scripts: an emote over an actor ("!", "?", "…", "♪"). */
+export const emote = (actor: string, mark = '!'): EventCmd => ({ cmd: 'emote', actor, emote: mark });
+/** Walks an actor (an NPC id, or 'player') along a path of directions. */
+export const walk = (actor: string, path: readonly Direction[]): EventCmd => ({
+  cmd: 'moveActor',
+  actor,
+  path: [...path],
+});
+/** Turns an actor. */
+export const face = (actor: string, dir: Direction): EventCmd => ({ cmd: 'face', actor, dir });
+
+type Direction = 'up' | 'down' | 'left' | 'right';
+
+function stepScript(speaker: string, actor: string, st: ReactStep): EventCmd[] {
+  return [...(st.emote ? [emote(actor, st.emote)] : []), ...(st.act ?? []), ...sayAll(speaker, st.lines)];
+}
+
+function linesScript(speaker: string, lines: Lines, actor = ''): EventCmd[] {
   if (Array.isArray(lines)) return sayAll(speaker, lines as readonly Box[]);
+  if ('react' in lines) {
+    const steps = (lines as Reacting).react;
+    const [first, ...rest] = steps as [ReactStep, ...ReactStep[]];
+    // The last step that holds wins: test the last first, each `else` falling back a step.
+    let out = stepScript(speaker, actor, first);
+    for (const st of rest) out = [ifCmd(st.flag as FlagExpr, stepScript(speaker, actor, st), out)];
+    return out;
+  }
   const s = lines as StoryLine;
   // Shorthand `then`, as the story scripts build an `if` (a `then:` key reads as a thenable).
   const then = sayAll(speaker, s.after);
   return [{ cmd: 'if', when: s.flag, then, else: sayAll(speaker, s.before) }];
 }
+
+/** A gift (track NPC-CORE): what the NPC says before and after it hands the item over once. */
+export interface GiftSpec {
+  before: Lines;
+  item: string;
+  qty?: number;
+  /** Said right after the gift, and every time after. */
+  after: Lines;
+  /** The flag that marks the gift given; default `<region>-gift-<area>-<npc>`. */
+  flag?: string;
+  /** Only gives while this holds (e.g. a crest); otherwise says `before` alone. */
+  when?: FlagExpr;
+}
+
+/** The flag a gift NPC sets once it has given its item. */
+export const giftFlag = (region: RegionId, areaId: string, target: string): string =>
+  `${region}-gift-${areaId}-${target}`;
 
 /** Builds a region's town triggers. */
 export function townsfolkFor(region: RegionId) {
@@ -74,7 +161,7 @@ export function townsfolkFor(region: RegionId) {
     target,
     region,
     role: 'townsfolk',
-    script: linesScript(speaker, lines),
+    script: linesScript(speaker, lines, target),
   });
   return {
     /** The district's healer: a greeting, a full heal, and the district becomes the respawn point. */
@@ -169,5 +256,43 @@ export function townsfolkFor(region: RegionId) {
     },
     /** Someone who lives or works here, with lines that fit the region's story. */
     folk: folkTrigger,
+    /**
+     * Someone who gives an item once (track NPC-CORE): `before`, then the item and its count,
+     * then `after`; every later talk says `after` only. Gated by a flag (`giftFlag`).
+     */
+    gift(areaId: string, target: string, speaker: string, g: GiftSpec): TownTrigger {
+      const flag = g.flag ?? giftFlag(region, areaId, target);
+      const give: EventCmd[] = [
+        ...linesScript(speaker, g.before, target),
+        { cmd: 'give', item: g.item, count: g.qty ?? 1 },
+        { cmd: 'setFlag', flag },
+        ...linesScript(speaker, g.after, target),
+      ];
+      const ready = g.when ? [ifCmd(g.when, give, linesScript(speaker, g.before, target))] : give;
+      return {
+        id: `${areaId}-${target}`,
+        on: 'interact',
+        areaId,
+        target,
+        region,
+        role: 'townsfolk',
+        script: [ifCmd(flag, linesScript(speaker, g.after, target), ready)],
+      };
+    },
+    /**
+     * Someone outside a mending house who rests the team (a camp medic on a route): a greeting,
+     * a full heal, a farewell. It does not move the respawn point (only mending houses do).
+     */
+    healFolk(areaId: string, target: string, speaker: string, greeting: Box, farewell: Box): TownTrigger {
+      return {
+        id: `${areaId}-${target}`,
+        on: 'interact',
+        areaId,
+        target,
+        region,
+        role: 'townsfolk',
+        script: [say(speaker, greeting), { cmd: TOWN_HEAL_COMMAND }, say(speaker, farewell)],
+      };
+    },
   };
 }

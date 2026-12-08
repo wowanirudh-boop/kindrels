@@ -4,6 +4,7 @@
  * bank; the road north climbs into Headwater Pass.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { TIDEWATER_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -97,8 +98,12 @@ const TOWN = defineArea({
     { kind: 'npc', id: 'twin-fan', x: 25, y: 10, facing: 'down' },
     { kind: 'npc', id: 'pass-climber', x: 36, y: 12, facing: 'left' },
     { kind: 'npc', id: 'race-watcher', x: 21, y: 18, facing: 'right' },
-    { kind: 'npc', id: 'rice-farmer', x: 15, y: 25, facing: 'up' },
-    { kind: 'npc', id: 'herder', x: 28, y: 25, facing: 'up' },
+    { kind: 'npc', id: 'rice-farmer', x: 15, y: 25, facing: 'up', wander: { radius: 1 } },
+    { kind: 'npc', id: 'herder', x: 28, y: 25, facing: 'up', wander: { radius: 2 } },
+    // NPC-REGION: living NPCs and pickups (track NPC-REGION).
+    { kind: 'npc', id: 'old-miller', x: 5, y: 8, facing: 'down' },
+    { kind: 'npc', id: 'flour-child', x: 12, y: 14, facing: 'down', wander: { radius: 2 } },
+    pickup(38, 26, 'rekindle-spark', { hidden: true }),
   ],
   spawn: { x: 2, y: 12, facing: 'right' },
 });

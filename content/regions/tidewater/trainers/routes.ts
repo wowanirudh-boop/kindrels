@@ -22,6 +22,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['bellowpip', 'cirrip'],
     intro: 'New in town? The planks are wobbly, and so am I. Battle?',
     defeat: 'Into the water I go. Welcome to Stiltmoor.',
+    after: 'The hall is across the water. Grab a skiff from the boatwright first.',
     at: ['stiltmoor', 39, 24, 'left'],
   }),
   // --- Glasswater Flats (route 1) ---
@@ -36,6 +37,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['clodskip', 'bristlepig'],
     intro: 'Found anything good in the mud? I found you.',
     defeat: 'Stuck fast. You can keep the mud.',
+    after: 'The mud hides things. Poke around the dead ends of the flats.',
     at: ['glasswater-flats', 14, 15, 'right'],
   }),
   trainer({
@@ -49,6 +51,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['bullfry', 'bobspin'],
     intro: 'The lagoon is biting today. Let us see if you are.',
     defeat: 'Off the hook. Nicely done.',
+    after: 'Water Kindrels bite at the lagoon edge. Shore Orbs suit them.',
     at: ['glasswater-flats', 25, 8, 'down'],
   }),
   trainer({
@@ -62,6 +65,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['boughkin', 'flitglow'],
     intro: 'Field trip! My notes say you should lose this.',
     defeat: 'My notes were wrong. Again.',
+    after: 'My notes say: wear them down, then throw. That part is right.',
     at: ['glasswater-flats', 50, 21, 'left'],
   }),
   // --- Ricegrass Floodplain (route 5) ---
@@ -76,6 +80,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['bowreed', 'bilgewig', 'cablefry'],
     intro: 'The paddies feed the whole delta. They also toughen my Kindrels.',
     defeat: 'A poor harvest for me today.',
+    after: 'Upriver Mill is east, at the end of the dike road.',
     at: ['ricegrass-floodplain', 20, 15, 'down'],
   }),
   trainer({
@@ -89,6 +94,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['bladedart', 'folihop'],
     intro: 'My scarecrows keep the birds off. My Kindrels keep you off.',
     defeat: 'Scattered like sparrows.',
+    after: 'My scarecrows don’t scare Kindrels. They scare me, at night.',
     at: ['ricegrass-floodplain', 44, 2, 'down'],
   }),
   trainer({
@@ -102,6 +108,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['tarnewtle', 'coronip'],
     intro: 'Careful round the drains. Some of what lives there stings.',
     defeat: 'Stung by my own pond. That is a first.',
+    after: 'Put a pond Kindrel to sleep, then throw. It can’t wriggle out.',
     at: ['ricegrass-floodplain', 30, 27, 'up'],
   }),
   // --- Upriver Mill (town) ---
@@ -116,6 +123,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['beamwhelk', 'usnipede'],
     intro: 'The wheel never stops, and neither do I. Want to try me?',
     defeat: 'Jammed the gears. Sorry, wheel.',
+    after: 'The Vane twins are inside. Bring two that cover each other.',
     at: ['upriver-mill', 18, 9, 'down'],
   }),
   // --- Rootwater Mangrove (route 2) ---
@@ -130,6 +138,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['nookfern', 'urslow'],
     intro: 'I live up in the roots. Came down just for you.',
     defeat: 'Back up the roots I go.',
+    after: 'The roots lead north to the catacomb door. Bring a light.',
     at: ['rootwater-mangrove', 16, 9, 'down'],
   }),
   trainer({
@@ -144,6 +153,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['oasthatch', 'lampip', 'tanglewisp'],
     intro: 'Every root here shelters a nest. Battle quietly, please.',
     defeat: 'Quietly beaten. Thank you for minding the nests.',
+    after: 'Nests everywhere here. Walk soft and the mothers won’t mind.',
     at: ['rootwater-mangrove', 20, 26, 'up'],
   }),
   trainer({
@@ -157,6 +167,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['nimbdip', 'bullfry'],
     intro: 'Paddled all the way from the market. Let me stretch my legs.',
     defeat: 'Capsized. I will paddle home slowly.',
+    after: 'Lantern Market is past the fog maze. Paddle slow in there.',
     at: ['rootwater-mangrove', 38, 13, 'left'],
   }),
   // --- Drowned catacombs ---
@@ -171,6 +182,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['brawlkin', 'hazepod', 'brookskip'],
     intro: 'Mind the mosaics. And mind my Kindrels.',
     defeat: 'You may pass. Do not touch the walls.',
+    after: 'The water rises down here at spring tide. Don’t linger.',
     at: ['drowned-catacombs', 31, 9, 'down'],
   }),
   // --- Eveningtide Flats (route 4) ---
@@ -185,6 +197,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['lomskitter', 'eeriefoal'],
     intro: 'I trim the lighthouse wicks. Let me trim your team.',
     defeat: 'Snuffed out.',
+    after: 'I light the lamps at dusk. The customs house is south-west.',
     at: ['eveningtide-flats', 20, 10, 'down'],
   }),
   trainer({
@@ -198,6 +211,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['bitternook', 'zodiweb', 'nimbdip'],
     intro: 'The flats flood at dusk. That is when the good ones come out.',
     defeat: 'Nothing on the line tonight.',
+    after: 'Night Kindrels come out at dusk. Gloaming Orbs suit them.',
     at: ['eveningtide-flats', 40, 15, 'left'],
   }),
   trainer({
@@ -211,6 +225,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['rheokit', 'cirrip'],
     intro: 'Storm season! Best time of the year for a battle.',
     defeat: 'Blown off course.',
+    after: 'Rough weather brings odd Kindrels. Squall Orbs help then.',
     at: ['eveningtide-flats', 10, 27, 'up'],
   }),
   // --- Fogreed Maze (route 3) ---
@@ -225,6 +240,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['elmsprig', 'nettlepuff'],
     intro: 'Lost? Me neither. Battle while we work it out.',
     defeat: 'Left, left, right. Or was it right?',
+    after: 'The way out is east. Keep the mangrove at your back.',
     at: ['fogreed-maze', 8, 7, 'down'],
   }),
   trainer({
@@ -238,6 +254,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['bonfox', 'charlug', 'langlet'],
     intro: 'The fog keeps my herbs damp and my Kindrels sharp.',
     defeat: 'Here, a sprig of fogreed. For luck.',
+    after: 'Fogreed soothes burns, they say. A Remedy Tonic works better.',
     at: ['fogreed-maze', 31, 13, 'left'],
   }),
   // --- Lantern Market (town) ---
@@ -252,6 +269,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['bellowpip', 'coronip'],
     intro: 'A battle for a bargain? You first.',
     defeat: 'No sale. Come back tomorrow.',
+    after: 'Buy low, battle high. Come back when my stall restocks.',
     at: ['lantern-market', 6, 6, 'down'],
   }),
   trainer({
@@ -266,6 +284,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['brazflit', 'cosmoflare'],
     intro: 'The guild says every apprentice must win one battle a day. Today is you.',
     defeat: 'Tomorrow, then.',
+    after: 'Marsh works us hard. The gates won’t build themselves.',
     at: ['lantern-market', 21, 5, 'down'],
   }),
   // --- Sunken customs cellars ---
@@ -280,6 +299,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['cowlwhip', 'bogwhelp', 'tinsbill'],
     intro: 'Half the old customs house is under water. The other half is mine.',
     defeat: 'Fine. Salvage what you like.',
+    after: 'Old customs crates down here. Most are empty. Most.',
     at: ['customs-cellars', 5, 18, 'right'],
   }),
   // --- Leeward Dunes (route 8) ---
@@ -294,6 +314,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['hailcub', 'jotquoll'],
     intro: 'Sand in your boots yet? It will be.',
     defeat: 'Buried. Good battle.',
+    after: 'Stay on the packed track. Delta Crown is north.',
     at: ['leeward-dunes', 15, 12, 'down'],
   }),
   trainer({
@@ -307,6 +328,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['cogwhorl', 'jagscale>jagbastion', 'hauntmite'],
     intro: 'The dunes are full of shells. Some of them still bite.',
     defeat: 'Another fossil for the collection: my pride.',
+    after: 'Shells and bones in every dune. Look close at the dead ends.',
     at: ['leeward-dunes', 35, 11, 'down'],
   }),
   trainer({
@@ -321,6 +343,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['revclick', 'firnfinch', 'thrasaur'],
     intro: 'Nobody crosses the dune belt without passing me.',
     defeat: 'Pass, then. Safe travels.',
+    after: 'Delta Crown is just north. Rest up before the arena.',
     at: ['leeward-dunes', 48, 22, 'left'],
   }),
   // --- Saltreach (town) ---
@@ -335,6 +358,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['icequill', 'spurbrawl'],
     intro: 'Every grain of salt is counted. So is every battle.',
     defeat: 'One loss, entered in the ledger.',
+    after: 'Ledger note: Quayle uses bugs and poison. Bring fire.',
     at: ['saltreach', 20, 22, 'up'],
   }),
   // --- Headwater Pass (route 6) ---
@@ -349,6 +373,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['crysflit', 'cragpup'],
     intro: 'Thin air up here. Thinner hopes for you.',
     defeat: 'Avalanche. Of my own making.',
+    after: 'Short of breath? Upriver Mill’s mending house is back south.',
     at: ['headwater-pass', 28, 13, 'down'],
   }),
   trainer({
@@ -362,6 +387,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['langlet', 'icequill', 'jamkit'],
     intro: 'I fish through the ice. Patience is my whole trade.',
     defeat: 'The ice cracked under me.',
+    after: 'Ice fishing and catching are alike. Wear them down, then wait.',
     at: ['headwater-pass', 30, 27, 'left'],
   }),
   trainer({
@@ -376,6 +402,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['loamsnout>loamhulk', 'lockantler', 'chillcurl'],
     intro: 'I came up here to be left alone. You did not leave me alone.',
     defeat: 'Fine. Now leave me alone.',
+    after: 'Kerrow’s ice hall is east, below the cliffs. Now leave me alone.',
     at: ['headwater-pass', 8, 37, 'up'],
   }),
   // --- Cinderfen (route 7) ---
@@ -390,6 +417,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['brewdash', 'ignitad>ignaugur'],
     intro: 'Ah, the springs. Nothing a battle cannot improve.',
     defeat: 'Too hot for me.',
+    after: 'The fire hall is north-east. Water moves keep you cool there.',
     at: ['cinderfen', 20, 17, 'down'],
   }),
   trainer({
@@ -403,6 +431,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['boilcalf', 'ruckspur>ruckblaze', 'clodskip>clodcrater'],
     intro: 'Each vent has a temper. So does each of my Kindrels.',
     defeat: 'Vented. Fair play.',
+    after: 'Burned Kindrels lose their bite. A Remedy Tonic clears it.',
     at: ['cinderfen', 45, 3, 'down'],
   }),
   trainer({
@@ -416,6 +445,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['tektibun>tektiflare', 'roastork', 'charlug>chartusk'],
     intro: 'The kilns run on mud-volcano heat. So does my team.',
     defeat: 'Cooled off.',
+    after: 'My kilns fire pots for the whole delta. Hot work, good work.',
     at: ['cinderfen', 26, 31, 'up'],
   }),
   // --- Steam-vent tubes ---
@@ -430,6 +460,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['oasthatch>oastcrown', 'hailcub'],
     intro: 'Lava tubes, my favourite. Do not touch the walls.',
     defeat: 'I touched the walls.',
+    after: 'The tubes loop back. Keep one hand on the right wall.',
     at: ['steamvent-tubes', 6, 17, 'right'],
   }),
   trainer({
@@ -443,6 +474,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['cindrime', 'tektibun>tektiflare', 'clackpip>clacknova'],
     intro: 'Rock samples, check. Battle, check.',
     defeat: 'Sample taken: one defeat.',
+    after: 'Sample note: warm rocks, warm Kindrels, short tempers.',
     at: ['steamvent-tubes', 30, 18, 'left'],
   }),
   // --- Delta Crown (the championship city) ---
@@ -458,6 +490,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['crestwyrm', 'bogwhelp', 'lithgaze>lithglyph'],
     intro: 'I reached the High Council once. Show me you can too.',
     defeat: 'You will do. Register at the arena.',
+    after: 'The arena is up the main road. Rest before every round.',
     at: ['delta-crown', 40, 8, 'down'],
   }),
   trainer({
@@ -472,6 +505,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['axomere', 'cobblecalf', 'chasmole', 'nacrab>nacrestone'],
     intro: 'Sixty-four trainers in the bracket. I mean to finish first.',
     defeat: 'Then I will see you in the bracket.',
+    after: 'See you in the bracket. I’ll be the one cheering loudest.',
     at: ['delta-crown', 14, 27, 'up'],
   }),
 ];

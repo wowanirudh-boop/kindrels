@@ -18,6 +18,12 @@ type AreaSourceLike = { objects?: readonly AreaObjectSource[] };
 /** Set once the first partner is chosen (the Tidewater arrival's offer). */
 export const STARTER_FLAG = 'slice-starter-chosen';
 
+/**
+ * The first line of every trainer's challenge (track FIX3a; playtest speedrun-f: talking to a
+ * route trainer started a battle with no warning). The trainer's own intro follows it.
+ */
+export const CHALLENGE_LINE = 'Hey, you! Let’s battle!';
+
 /** The script command a healer runs (registered by the slice on the script engine). */
 export const HEAL_COMMAND = 'slice.heal';
 
@@ -164,7 +170,7 @@ function trainerTrigger(t: TrainerSpot): SliceTrigger {
           ifCmd(
             STARTER_FLAG,
             [
-              say(speaker, t.def.intro.join(' ')),
+              { cmd: 'say', speaker, lines: [CHALLENGE_LINE, t.def.intro.join(' ')] },
               {
                 cmd: 'battle',
                 trainer: t.def.id,

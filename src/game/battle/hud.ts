@@ -128,6 +128,11 @@ export interface HudHandlers {
   /** A plate or sprite was picked while targeting; returns true if it was a valid target. */
   pickTarget(ref: SlotRef): boolean;
   moveName(id: MoveId): string;
+  /**
+   * A sheet the HUD opened (the Log, a plate's details) has closed: the commands take the focus
+   * back (FIX3b), so the next Confirm acts on them and does not open the sheet again.
+   */
+  sheetClosed?(): void;
 }
 
 const css = (r: Rect): Partial<Record<string, string>> => ({
@@ -353,7 +358,7 @@ export class BattleHud {
       return;
     }
     const d = this.state?.sides[side].slots[slot];
-    if (d) void this.openDetails(d, side === 0);
+    if (d) void this.openDetails(d, side === 0).then(() => this.handlers.sheetClosed?.());
   }
 
   /** Redraws every plate and strip. */
@@ -477,7 +482,7 @@ export class BattleHud {
         ),
       ),
     );
-    void infoSheet(this.kit, { title: bt('log.title'), body });
+    void infoSheet(this.kit, { title: bt('log.title'), body }).then(() => this.handlers.sheetClosed?.());
   }
 
   private openDetails(d: SlotDisplay, own: boolean): Promise<void> {

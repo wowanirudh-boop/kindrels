@@ -53,6 +53,8 @@ export interface TrainerSpec {
   team: readonly MemberSpec[];
   intro: string;
   defeat: string;
+  /** Said when talked to again after the player has won (track NPC-CORE). */
+  after?: string;
   ai: string;
   format?: BattleFormat;
   classId?: string;
@@ -81,5 +83,6 @@ export function trainer(s: TrainerSpec): TrainerDef {
     ...(s.factionId !== undefined ? { factionId: s.factionId as FactionId } : {}),
     intro: [s.intro],
     defeat: [s.defeat],
+    ...(s.after !== undefined ? { after: [s.after] } : {}),
   };
 }

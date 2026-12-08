@@ -4,6 +4,7 @@
  * continues north into Cinderfen. Headwater Hall (ice) stands on the east side.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { TIDEWATER_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -116,6 +117,9 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'cliff-sign', x: 19, y: 11, text: 'The shelf above needs a hooked line.' },
     // Track ENTRY-tidewater: a traveller with tips.
     { kind: 'npc', id: 'pass-hiker', x: 14, y: 37, facing: 'right' },
+    // NPC-REGION: living NPCs and pickups (track NPC-REGION).
+    pickup(2, 29, 'deep-salve'),
+    pickup(42, 17, 'remedy-tonic', { hidden: true }),
   ],
   habitats: [
     { habitatId: 'headwater-snowfield', rect: [4, 30, 10, 6] },

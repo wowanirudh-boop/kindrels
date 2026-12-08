@@ -90,6 +90,8 @@ export class CommandPanel {
   private idleConfirmAt = Number.NEGATIVE_INFINITY;
   /** Keyboard and gamepad Confirm is ignored until this time (see `GUARD_MS`). */
   private guardUntil = 0;
+  /** When the guard last started (tests read it with `guardUntil`). */
+  private guardFrom = 0;
   private offConfirm: (() => void) | null = null;
   private readonly now: () => number;
 
@@ -100,6 +102,11 @@ export class CommandPanel {
   /** Whether keyboard and gamepad Confirm is held back right now (tests). */
   guarded(): boolean {
     return this.now() < this.guardUntil;
+  }
+
+  /** The last guard's start and end, on the panel's clock (tests). */
+  guardWindow(): { from: number; until: number } {
+    return { from: this.guardFrom, until: this.guardUntil };
   }
 
   /** The current mode's name (tests). */
@@ -174,8 +181,10 @@ export class CommandPanel {
     const now = this.now();
     // The turn's commands and a replacement pick are guarded; the end panel is not.
     const guarded = mode.m === 'root' || mode.m === 'replace';
-    if (this.mode.m === 'idle' && guarded && now - this.idleConfirmAt < GUARD_ARM_MS)
+    if (this.mode.m === 'idle' && guarded && now - this.idleConfirmAt < GUARD_ARM_MS) {
+      this.guardFrom = now;
       this.guardUntil = now + GUARD_MS;
+    }
     this.mode = mode;
     const targets =
       mode.m === 'target' && mode.option.targets.kind === 'one' ? mode.option.targets.choices : [];
@@ -318,7 +327,19 @@ export class CommandPanel {
     }
     root.replaceChildren(...nodes);
     root.dataset.mode = m.m;
+    // The list's group, for the layout of the Bag and Capture cards (FIX3b).
+    root.dataset.group = m.m === 'list' ? m.group : '';
     this.focusFirst(root);
+  }
+
+  /**
+   * Gives the focus back to the commands after a sheet over the battle closed (FIX3b; playtests:
+   * Enter on the result panel opened the foe's details, the Log reopened, focus sat on a plate):
+   * the mode's first choice (Fight, Continue), or nothing while the battle text plays.
+   */
+  refocus(): void {
+    if (this.layer && this.d.kit.focus.topLayer()?.name === this.layer.name)
+      this.focusFirst(this.d.hud.commands);
   }
 
   private focusFirst(root: HTMLElement): void {
@@ -570,7 +591,9 @@ export class CommandPanel {
     const slot = b.slotOf(m.i);
     const prompt = this.d.hud.currentPrompt();
     const make = (o: CommandOption) => {
-      const line = this.moveLine(o);
+      // Moves explain themselves in the ticker; items and orbs too (FIX3b), so their card may clamp
+      // its description where the panel is short and nothing is lost.
+      const line = this.moveLine(o) ?? (o.moveId ? null : (o.info ?? null));
       const el = this.btn(o.label, () => this.pickOption(m.i, o, m), {
         id: o.id,
         meta: this.optionMeta(o, foeTypes),

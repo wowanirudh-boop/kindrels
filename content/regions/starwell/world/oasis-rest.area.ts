@@ -5,6 +5,7 @@
  * lake; Nightwatch Hall (the night battlefield) stands in the north-east.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { STARWELL_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -88,7 +89,13 @@ const TOWN = defineArea({
     { kind: 'item', id: 'treads-crate', x: 16, y: 18, itemId: 'dune-treads', via: 'npc' },
     { kind: 'npc', id: 'trader', x: 14, y: 18, facing: 'up' },
     { kind: 'npc', id: 'oasis-keeper', x: 10, y: 11, facing: 'down' },
-    { kind: 'sign', id: 'town-sign', x: 3, y: 11, text: 'Oasis Rest.' },
+    {
+      kind: 'sign',
+      id: 'town-sign',
+      x: 3,
+      y: 11,
+      text: 'Oasis Rest. The first hall is Canyonmouth Hall: east, over the Glass Dunes.',
+    },
     { kind: 'sign', id: 'trader-sign', x: 12, y: 16, text: 'Trader: wide-soled dune treads.' },
     { kind: 'sign', id: 'hall-sign', x: 29, y: 7, text: 'Nightwatch Hall: the night battlefield.' },
     // Townsfolk (track TOWNS). The healer and clerk work indoors (see `withServices` below).
@@ -99,12 +106,16 @@ const TOWN = defineArea({
       y: 6,
       text: 'The shade pool. Young Kindrels sleep here: walk softly.',
     },
-    { kind: 'npc', id: 'oasis-nomad', x: 24, y: 10, facing: 'left' },
-    { kind: 'npc', id: 'petition-courier', x: 25, y: 16, facing: 'left' },
+    { kind: 'npc', id: 'oasis-nomad', x: 24, y: 10, facing: 'left', wander: { radius: 2 } },
+    { kind: 'npc', id: 'petition-courier', x: 25, y: 16, facing: 'left', wander: { radius: 2 } },
     // More townsfolk (track ENTRY-starwell).
-    { kind: 'npc', id: 'pool-child', x: 14, y: 5, facing: 'left' },
+    { kind: 'npc', id: 'pool-child', x: 14, y: 5, facing: 'left', wander: { radius: 1 } },
     { kind: 'npc', id: 'hall-watcher', x: 36, y: 7, facing: 'left' },
     { kind: 'npc', id: 'dune-guide', x: 35, y: 16, facing: 'left' },
+    // NPC-REGION: living NPCs (gifts, the quest, pickups).
+    { kind: 'npc', id: 'oasis-cook', x: 20, y: 16, facing: 'down' },
+    { kind: 'npc', id: 'well-digger', x: 22, y: 4, facing: 'down' },
+    pickup(1, 26, 'keen-orb', { hidden: true }),
   ],
   spawn: { x: 2, y: 13, facing: 'right' },
 });

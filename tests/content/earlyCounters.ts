@@ -23,6 +23,10 @@
  *   `STARTER_LEVEL` hits at ½× or less. A bad wall also hits the starter at 2× or more with a
  *   same-type damaging move it knows at the slot's top level. No bad wall may reach
  *   `MIN_SHARE` of its habitat, and one habitat's bad walls together stay under `MAX_WALL_TOTAL`.
+ *
+ * Starters: `earlyCounterReports()` checks the three global starters (`STARTER_FORMS` at
+ * `STARTER_LEVEL`) in every region; `regionalEarlyCounterReports()` checks each region's own trio
+ * from `content/regions/<r>/starters.ts` at its level (owner direction v0.63, track STARTERS-DATA).
  */
 import { CONTENT } from '../../content';
 import { bandFor, levelAt } from '../../src/contracts/bands';
@@ -36,6 +40,7 @@ import { floodFill } from '../../src/engine/world/validate/reach';
 import { regionPacks } from '../../src/game/campaign/regions';
 import { STARTER_FORMS, STARTER_LEVEL } from '../../src/game/slice/game';
 import { allAreas } from '../sim/world/allAreas';
+import { REGION_STARTERS } from './regionStarterData';
 
 /** The least share of encounters an answer must have in its habitat (daytime, clear weather). */
 export const MIN_SHARE = 0.15;
@@ -77,6 +82,9 @@ export interface StarterReport {
 
 export interface RegionReport {
   regionId: RegionId;
+  /** The starters checked here, in order, and the level they are checked at. */
+  starterForms: readonly FormId[];
+  starterLevel: number;
   hallId: string;
   hallArea: string;
   mainType: TypeId;
@@ -93,7 +101,7 @@ const form = (id: string): FormDef => {
 };
 
 /** Damaging moves a form knows at `level` and can use. */
-function damagingMoves(f: FormDef, level: number): { moveId: MoveId; type: TypeId; level: number }[] {
+export function damagingMoves(f: FormDef, level: number): { moveId: MoveId; type: TypeId; level: number }[] {
   const learned = new Map<string, number>();
   for (const e of [...f.learnset].sort((a, b) => a.level - b.level))
     if (e.level <= level && !learned.has(e.moveId)) learned.set(e.moveId, e.level);
@@ -106,9 +114,9 @@ function damagingMoves(f: FormDef, level: number): { moveId: MoveId; type: TypeI
   return out;
 }
 
-/** The best multiplier of the starter's moves at `STARTER_LEVEL` against these types. */
-export function starterBest(starter: FormId, types: readonly TypeId[]): number {
-  const moves = damagingMoves(form(starter), STARTER_LEVEL);
+/** The best multiplier of the starter's moves at `level` against these types. */
+export function starterBest(starter: FormId, types: readonly TypeId[], level = STARTER_LEVEL): number {
+  const moves = damagingMoves(form(starter), level);
   return Math.max(0, ...moves.map((m) => effectiveness(CONTENT.typeChart, m.type, types)));
 }
 
@@ -138,11 +146,34 @@ function mainTypeOf(regionId: RegionId, hallId: string): TypeId {
   return best;
 }
 
-let cache: RegionReport[] | undefined;
+/** The starters to check in one region, and their level. */
+export type StarterSet = (regionId: RegionId) => { forms: readonly FormId[]; level: number };
 
-/** The early-counter report for every region, in the canonical region order. */
+const GLOBAL_STARTERS: StarterSet = () => ({ forms: STARTER_FORMS, level: STARTER_LEVEL });
+
+const REGIONAL_STARTERS: StarterSet = (regionId) => {
+  const s = REGION_STARTERS.get(regionId);
+  if (!s) throw new Error(`${regionId}: no content/regions/${regionId}/starters.ts`);
+  return { forms: s.choices, level: s.level };
+};
+
+let cache: RegionReport[] | undefined;
+let regionalCache: RegionReport[] | undefined;
+
+/** The early-counter report for every region with the global starters, in the canonical region order. */
 export function earlyCounterReports(): RegionReport[] {
-  if (cache) return cache;
+  cache ??= buildReports(GLOBAL_STARTERS);
+  return cache;
+}
+
+/** The early-counter report for every region with that region's own starter trio. */
+export function regionalEarlyCounterReports(): RegionReport[] {
+  regionalCache ??= buildReports(REGIONAL_STARTERS);
+  return regionalCache;
+}
+
+/** The early-counter report for every region with any starter set (uncached). */
+export function buildReports(startersOf: StarterSet): RegionReport[] {
   const areas = allAreas();
   const band = bandFor(0);
   const out: RegionReport[] = [];
@@ -195,13 +226,14 @@ export function earlyCounterReports(): RegionReport[] {
         }
       }
     }
-    const starters: StarterReport[] = STARTER_FORMS.map((starter) => {
+    const { forms: starterForms, level: starterLevel } = startersOf(pack.id);
+    const starters: StarterReport[] = starterForms.map((starter) => {
       const answers: Answer[] = [];
       const walls: EarlySlot[] = [];
       const badWalls: StarterReport['badWalls'] = [];
       const starterTypes = form(starter).types;
       for (const s of slots) {
-        const canHurt = starterBest(starter, s.types);
+        const canHurt = starterBest(starter, s.types, starterLevel);
         if (canHurt <= 0.5) {
           walls.push(s);
           const f = form(s.formId);
@@ -228,6 +260,8 @@ export function earlyCounterReports(): RegionReport[] {
     });
     out.push({
       regionId: pack.id,
+      starterForms,
+      starterLevel,
       hallId,
       hallArea: hall.areaId,
       mainType,
@@ -237,6 +271,5 @@ export function earlyCounterReports(): RegionReport[] {
       starters,
     });
   }
-  cache = out;
   return out;
 }
