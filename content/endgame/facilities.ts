@@ -144,7 +144,7 @@ export const WARDEN_RING: FacilityDef = Object.freeze({
   rewards: Object.freeze([
     { streak: 5, itemId: itemId('sight-lens'), count: 1 },
     { streak: 10, itemId: itemId('whetstone-chip'), count: 1 },
-    { streak: 20, itemId: itemId('thrift-knot'), count: 1 },
+    { streak: 20, itemId: itemId('breath-bead'), count: 1 },
   ]),
   style: Object.freeze({ kind: 'guard', foeLevelBonus: 0, cover: true }),
   blurb:
@@ -167,8 +167,8 @@ export const LONG_ROAD: FacilityDef = Object.freeze({
   roleBySet: Object.freeze(['entrantC', 'entrantB', 'entrantA', 'entrantS']),
   rewards: Object.freeze([
     { streak: 5, itemId: itemId('thrift-knot'), count: 1 },
-    { streak: 10, itemId: itemId('kite-feather'), count: 1 },
-    { streak: 20, itemId: itemId('breath-bead'), count: 1 },
+    { streak: 10, itemId: itemId('thrift-knot'), count: 1 },
+    { streak: 20, itemId: itemId('kite-feather'), count: 1 },
   ]),
   style: Object.freeze({ kind: 'endurance' }),
   blurb: 'Endurance: HP, status and stamina carry from battle to battle; heal only with items. Sets of five.',
@@ -211,7 +211,7 @@ export const LANTERN_ARCHIVE: FacilityDef = Object.freeze({
   rewards: Object.freeze([
     { streak: 7, itemId: itemId('kite-feather'), count: 1 },
     { streak: 14, itemId: itemId('sight-lens'), count: 1 },
-    { streak: 28, itemId: itemId('thrift-knot'), count: 1 },
+    { streak: 28, itemId: itemId('whetstone-chip'), count: 1 },
   ]),
   style: Object.freeze({ kind: 'restricted', bySet: ARCHIVE_RULES }),
   entryRule: Object.freeze({ kind: 'sharedType' }),
@@ -237,7 +237,7 @@ export const KINDRED_BRIDGE: FacilityDef = Object.freeze({
   roleBySet: Object.freeze(['entrantB', 'entrantA', 'entrantS']),
   rewards: Object.freeze([
     { streak: 5, itemId: itemId('wool-scarf'), count: 1 },
-    { streak: 10, itemId: itemId('kite-feather'), count: 1 },
+    { streak: 10, itemId: itemId('breath-bead'), count: 1 },
     { streak: 20, itemId: itemId('bell-earring'), count: 1 },
   ]),
   style: Object.freeze({
