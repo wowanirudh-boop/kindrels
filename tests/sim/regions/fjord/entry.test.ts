@@ -1,12 +1,13 @@
 /**
  * The Fjord Isles' way in (track ENTRY-fjord): the hub's arch opens on Gullwick, a friendly gate
- * village with no hall and no wild grass; every Fjord town has a healer, a shop at a counter and
- * at least six townsfolk, each standing on a walkable, reachable tile; and the region intro
+ * village with no hall and no wild grass; every Fjord town has a mending house (the healer inside)
+ * and a store (the clerk at a counter inside), track WD-fjord, and at least six townsfolk, each standing on a walkable, reachable tile; and the region intro
  * plays once, on the first walk in: a title card, the gatekeeper's 4–6 short boxes and a goal.
  */
 import { describe, expect, it } from 'vitest';
+import { mendingHouseId, SERVICE_DOOR, storeId } from '../../../../content/_lib/services';
 import { TOWN_HEAL_COMMAND, type TownTrigger } from '../../../../content/_lib/townsfolk';
-import { FJORD_REGION } from '../../../../content/regions/fjord/region';
+import { FJORD_REGION, FJORD_SERVICE_TOWNS } from '../../../../content/regions/fjord/region';
 import { fjordStoryTriggers } from '../../../../content/regions/fjord/story';
 import {
   FJORD_INTRO_FLAG,
@@ -26,7 +27,7 @@ import { regionPacks } from '../../../../src/game/campaign/regions';
 import { allAreas } from '../../world/allAreas';
 
 const GATE = 'gullwick';
-const TOWNS = [GATE, 'harrowhaven', 'pinecrest', 'beaconholm', 'steamholt', 'northsound'] as const;
+const TOWNS = FJORD_SERVICE_TOWNS;
 const ALL_CAPS = new Set<Capability>(['water', 'climb', 'light', 'dive', 'dig', 'sand']);
 /** New lines are held to two lines a box (the tone lint allows three). */
 const BOX = { banned: STORY_BANNED_WORDS, maxBoxLines: 2 };
@@ -101,21 +102,30 @@ describe('Fjord towns', () => {
           [0, -1],
         ].some(([dx = 0, dy = 0]) => reached.has((y + dy) * a.width + x + dx));
 
-      it('has a healer who heals and makes this town the respawn point', () => {
-        const healers = town.filter((t) => t.role === 'healer');
+      it('has a mending house with the healer inside, who heals and sets the respawn there', () => {
+        const inside = mendingHouseId(id);
+        expect(a.warps.find((w) => w.id === SERVICE_DOOR.care)?.to.areaId).toBe(inside);
+        expect(here.filter((t) => t.role === 'healer')).toEqual([]);
+        const healers = FJORD_TOWNSFOLK.filter((t) => t.areaId === inside && t.role === 'healer');
         expect(healers.length).toBe(1);
         for (const h of healers) {
           expect(h.script.some((c) => c.cmd === TOWN_HEAL_COMMAND)).toBe(true);
-          expect(h.script.some((c) => c.cmd === 'setRespawn' && c.area === id)).toBe(true);
+          expect(h.script.some((c) => c.cmd === 'setRespawn' && c.area === inside)).toBe(true);
         }
+        // Two visitors with tips (owner direction v0.62).
+        expect(FJORD_TOWNSFOLK.filter((t) => t.areaId === inside && t.role === 'townsfolk').length).toBe(2);
       });
 
-      it('has a shop clerk standing at a counter', () => {
-        const shops = town.filter((t) => t.role === 'shop');
+      it('has a store with the clerk at a counter inside, and two customers with tips', () => {
+        const inside = storeId(id);
+        expect(a.warps.find((w) => w.id === SERVICE_DOOR.store)?.to.areaId).toBe(inside);
+        expect(here.filter((t) => t.role === 'shop')).toEqual([]);
+        const shops = FJORD_TOWNSFOLK.filter((t) => t.areaId === inside && t.role === 'shop');
         expect(shops.length).toBe(1);
+        const store = area(inside);
         for (const s of shops) {
           expect(s.script.some((c) => c.cmd === 'shop' && c.shop === id)).toBe(true);
-          const o = npcs.find((n) => n.id === s.target);
+          const o = store.objects.find((n) => n.kind === 'npc' && n.id === s.target);
           expect(o, s.target).toBeDefined();
           if (!o) continue;
           const atCounter = [
@@ -124,10 +134,18 @@ describe('Fjord towns', () => {
             [0, 1],
             [0, -1],
           ].some(
-            ([dx = 0, dy = 0]) => a.tiles[a.ground[(o.y + dy) * a.width + o.x + dx] ?? -1]?.key === 'counter',
+            ([dx = 0, dy = 0]) =>
+              store.tiles[store.ground[(o.y + dy) * store.width + o.x + dx] ?? -1]?.key === 'counter',
           );
           expect(atCounter, `${s.target} at a counter`).toBe(true);
         }
+        const folk = FJORD_TOWNSFOLK.filter((t) => t.areaId === inside && t.role === 'townsfolk');
+        expect(folk.length).toBe(2);
+        for (const f of folk)
+          expect(
+            store.objects.some((n) => n.kind === 'npc' && n.id === f.target),
+            f.target,
+          ).toBe(true);
       });
 
       it('has at least six townsfolk and three signs', () => {
@@ -162,6 +180,54 @@ describe('Fjord towns', () => {
         }
       });
     });
+});
+
+describe('Fjord mending houses and stores (track WD-fjord)', () => {
+  for (const id of TOWNS)
+    for (const inside of [mendingHouseId(id), storeId(id)])
+      it(`${inside}: everyone inside stands on the floor, can be reached and speaks in short boxes`, () => {
+        const room = area(inside);
+        expect(room.meta.kind).toBe('interior');
+        const reached =
+          floodFill(
+            { areaId: inside as AreaId, x: room.spawn.x, y: room.spawn.y },
+            areas,
+            ALL_CAPS,
+            (x) => x.meta.id === inside,
+          ).get(inside as AreaId) ?? new Set<number>();
+        const people = FJORD_TOWNSFOLK.filter((t) => t.areaId === inside);
+        const npcs = room.objects.filter((o) => o.kind === 'npc');
+        expect(new Set(npcs.map((n) => n.id))).toEqual(new Set(people.map((t) => t.target)));
+        for (const n of npcs) {
+          expect(tileHas(room, n.x, n.y, TILE_FLAGS.SOLID), `${n.id} in a wall`).toBe(false);
+          const near = [
+            [1, 0],
+            [-1, 0],
+            [0, 1],
+            [0, -1],
+          ].some(([dx = 0, dy = 0]) => reached.has((n.y + dy) * room.width + n.x + dx));
+          expect(near, `${n.id} cannot be reached`).toBe(true);
+        }
+        for (const t of people) expect(lintScriptTone(t.script, BOX), t.id).toEqual([]);
+        const tiles = room.objects.map((o) => `${o.x},${o.y}`);
+        expect(new Set(tiles).size, 'two objects share a tile').toBe(tiles.length);
+      });
+
+  it('puts Gullwick’s mending house a short walk from the arch, with its sign by the door', () => {
+    const g = area(GATE);
+    const door = g.warps.find((w) => w.id === SERVICE_DOOR.care);
+    if (!door) throw new Error('no mending house door in Gullwick');
+    // At most 12 steps (straight-line, in tiles) from where the arch puts the player.
+    expect(Math.abs(door.x - g.spawn.x) + Math.abs(door.y - g.spawn.y)).toBeLessThanOrEqual(12);
+    const sign = g.objects.find((o) => o.kind === 'sign' && o.id === 'mending-house-sign');
+    expect(sign).toBeDefined();
+    if (sign) expect(Math.abs(sign.x - door.x) + Math.abs(sign.y - door.y)).toBeLessThanOrEqual(2);
+    // The intro tells the player where it is.
+    const said = FJORD_INTRO_SCRIPT.filter((c) => c.cmd === 'say')
+      .map((c) => (c.lines as string[]).join(' '))
+      .join(' ');
+    expect(said).toMatch(/red-roofed house/);
+  });
 });
 
 describe('the Fjord Isles intro', () => {

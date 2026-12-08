@@ -1,11 +1,14 @@
 /**
  * Fjord Isles scripts: the travel-item hand-overs, the named story hooks the story track binds
  * its scenes to (`FJORD_STORY_HOOKS`), and (track ENTRY-fjord) the region intro at the gate
- * village, plus a healer, a shop and townsfolk in every town (`FJORD_TOWNSFOLK`).
+ * village, plus townsfolk in every town and the people inside each town's mending house and
+ * store (`FJORD_TOWNSFOLK`; track WD-fjord, owner direction v0.62).
  */
 import type { EventCmd } from '../../../../src/contracts/story';
+import { storeId } from '../../../_lib/services';
 import { type TownTrigger, townsfolkFor } from '../../../_lib/townsfolk';
 import type { InteractTrigger } from '../../../hub/world/scripts';
+import { FJORD_STORE_BUYER } from './store-buyer';
 
 export const FJORD_TRIGGERS: readonly InteractTrigger[] = [
   {
@@ -127,7 +130,11 @@ export const FJORD_INTRO_SCRIPT: readonly EventCmd[] = [
     'Bad week to come, though. The Beaconholm lighthouse went dark.',
     'The evening ferry hit the rocks. Folk blame the Liberation Front.',
   ),
-  sayBox(GREETER, 'Kindrels worn out? Our mender is in the big house', 'up the street. Healing is free.'),
+  sayBox(
+    GREETER,
+    'Kindrels worn out? Our mender is in the red-roofed house,',
+    'just up from this gate. Healing is free.',
+  ),
   sayBox(
     GREETER,
     'The first hall is in Harrowhaven, just east. It uses Water and Ice.',
@@ -164,27 +171,58 @@ const MINE_FOUND = 'fjord-mine-found';
 const STORY_DONE = 'fjord-story-done';
 
 /**
- * A healer, a shop and at least six townsfolk in every Fjord town, the gate village first. Lines
- * are short and point somewhere: the mender, where the wild Kindrels are, the next hall and its
+ * At least six townsfolk in every Fjord town, the gate village first, and inside each town's
+ * mending house (the healer, two visitors) and store (the clerk, two customers). Lines are short
+ * and point somewhere: the mender, where the wild Kindrels are, the next hall and its
  * type, and the region's trouble (the dark lighthouse). Lines that change switch on the region's
  * own story flags.
  */
 export const FJORD_TOWNSFOLK: readonly TownTrigger[] = [
   // ---- Gullwick, the gate village.
-  T.healer(
-    'gullwick',
-    'gullwick-healer',
-    'Mender Ailsa',
-    ['Come in out of the wind. Let me see them.'],
-    ['All rested. If you faint out there, you’ll wake up here.'],
-  ),
-  T.shop('gullwick', 'gullwick-shop-clerk', 'Net shed keeper', [
-    ['Orbs to catch with, salves to heal with.', 'Stock up before the strand.'],
+  // The mending house (red roof, by the gate) and the store (blue roof), track WD-fjord.
+  ...T.mendingHouse('gullwick', {
+    healer: 'Mender Ailsa',
+    greeting: ['Come in out of the wind. Let me see them.'],
+    farewell: ['All rested. Warm paws, every one.'],
+    folk: [
+      {
+        speaker: 'Ferry passenger',
+        lines: [
+          ['Rest here before you go east.', 'The Harrowhaven hall uses Water and Ice.'],
+          ['Electric moves hit Water Kindrels hard.', 'Catch one first, if you can.'],
+        ],
+      },
+      {
+        speaker: 'Gull keeper',
+        lines: [
+          ['A Kindrel that fainted still comes with you.', 'One rest here and it’s back on its feet.'],
+          ['Lose a battle and it costs a few marks.', 'Never more than 200. Then you wake up here.'],
+        ],
+      },
+    ],
+  }),
+  ...T.store('gullwick', {
+    clerk: 'Net shed keeper',
+    lines: [['Orbs to catch with, salves to heal with.', 'Stock up before the strand.']],
+    folk: [
+      {
+        speaker: 'Fisher',
+        lines: [['Wear a wild Kindrel down before you throw.', 'A tired one stays in the orb.']],
+      },
+    ],
+  }),
+  T.folk(storeId('gullwick'), FJORD_STORE_BUYER, 'Pier cook', [
+    ['Five salves cost less trouble than one long walk back.', 'I always carry a handful.'],
   ]),
   T.folk('gullwick', 'gate-greeter', GREETER, {
     flag: ARRIVED,
     before: [['Harrowhaven is straight east along the street.', 'Kett will meet you at the harbour.']],
-    after: [['Back again? The mender is up the street.', 'The arch home is right behind me, west.']],
+    after: [
+      [
+        'Back again? The mender is under the red roof, just up there.',
+        'The arch home is right behind me, west.',
+      ],
+    ],
   }),
   T.folk('gullwick', 'trail-warden', 'Trail warden', [
     ['Wild Kindrels? Not in Gullwick. We keep the grass short.'],
@@ -222,18 +260,44 @@ export const FJORD_TOWNSFOLK: readonly TownTrigger[] = [
   ]),
 
   // ---- Harrowhaven: the harbour town and the first hall.
-  T.healer(
-    'harrowhaven',
-    'harrowhaven-healer',
-    'Harbour mender',
-    ['Salt spray and hall battles. Sit, and let them rest.'],
-    ['All better. The hall is across the street when you’re ready.'],
-  ),
-  T.shop('harrowhaven', 'harrowhaven-shop-clerk', 'Chandler', {
-    flag: STORY_DONE,
-    before: [['Orbs, salves and charms. Rope too, if you want it.', 'Ferry’s down, so prices are up.']],
-    after: [['Orbs, salves and charms. Prices are back down.', 'The ferry’s running again.']],
+  // The mending house (red roof, next to the hall) and the store (blue roof), track WD-fjord.
+  ...T.mendingHouse('harrowhaven', {
+    healer: 'Harbour mender',
+    greeting: ['Salt spray and hall battles. Sit, and let them rest.'],
+    farewell: ['All better. The hall is next door when you’re ready.'],
+    folk: [
+      {
+        speaker: 'Hall challenger',
+        lines: [
+          ['Sigrun’s Water Kindrels hate Electric moves.', 'Her Ice ones give way to Fire.'],
+          ['I lost twice. Walk out, rest here, walk back in.', 'It’s only a few steps.'],
+        ],
+      },
+      {
+        speaker: 'Deckhand',
+        lines: [
+          ['Harrow Strand is east, past the end of the street.', 'Wild Kindrels hide in the pink thrift.'],
+        ],
+      },
+    ],
   }),
+  ...T.store('harrowhaven', {
+    clerk: 'Chandler',
+    lines: {
+      flag: STORY_DONE,
+      before: [['Orbs, salves and charms. Rope too, if you want it.', 'Ferry’s down, so prices are up.']],
+      after: [['Orbs, salves and charms. Prices are back down.', 'The ferry’s running again.']],
+    },
+    folk: [
+      {
+        speaker: 'Sailor',
+        lines: [['The boatwright by the town sign has reed skiffs.', 'With one, you can cross the water.']],
+      },
+    ],
+  }),
+  T.folk(storeId('harrowhaven'), FJORD_STORE_BUYER, 'Harbour cook', [
+    ['Buy salves before the hall, not after.', 'You can’t shop in the middle of a battle.'],
+  ]),
   T.folk('harrowhaven', 'fish-seller', 'Fish seller', {
     flag: BEACON_SEEN,
     before: [['No ferry, no buyers. My fish just sit here.', 'Somebody fix that lighthouse.']],
@@ -271,15 +335,36 @@ export const FJORD_TOWNSFOLK: readonly TownTrigger[] = [
   ]),
 
   // ---- Pinecrest: the forest town and the ghost hall.
-  T.healer(
-    'pinecrest',
-    'pinecrest-healer',
-    'Hut mender',
-    ['Cold hands? Cold Kindrels? Sit by the stove.'],
-    ['Warm and rested. The ghost hall won’t scare them now.'],
-  ),
-  T.shop('pinecrest', 'pinecrest-shop-clerk', 'Pine store keeper', [
-    ['Orbs, salves and charms. Grapple lines are at the climbers’ hut.'],
+  // The mending house (red roof) and the store (blue roof), west of the trail, track WD-fjord.
+  ...T.mendingHouse('pinecrest', {
+    healer: 'Hut mender',
+    greeting: ['Cold hands? Cold Kindrels? Sit by the stove.'],
+    farewell: ['Warm and rested. The ghost hall won’t scare them now.'],
+    folk: [
+      {
+        speaker: 'Snowed-in hiker',
+        lines: [
+          ['The glacier trail is north, past the town.', 'Rest here first. Nobody heals you on the ice.'],
+        ],
+      },
+      {
+        speaker: 'Night walker',
+        lines: [['Ghost Kindrels shrug off Normal moves.', 'Bring a Dark or Ghost move to the hall.']],
+      },
+    ],
+  }),
+  ...T.store('pinecrest', {
+    clerk: 'Pine store keeper',
+    lines: [['Orbs, salves and charms. Grapple lines are at the climbers’ hut.']],
+    folk: [
+      {
+        speaker: 'Climber',
+        lines: [['The free grapple line is by the climbers’ hut.', 'Down the street, on the south side.']],
+      },
+    ],
+  }),
+  T.folk(storeId('pinecrest'), FJORD_STORE_BUYER, 'Forager', [
+    ['The Pine Isles are east of town.', 'Forest Kindrels sleep in the needle litter.'],
   ]),
   T.folk('pinecrest', 'climber', 'Climber', [
     ['Take a grapple line from the hut. It gets you up the cliff walls.'],
@@ -308,18 +393,44 @@ export const FJORD_TOWNSFOLK: readonly TownTrigger[] = [
   ]),
 
   // ---- Beaconholm: the lighthouse town and the metal hall.
-  T.healer(
-    'beaconholm',
-    'beaconholm-healer',
-    'Cliff mender',
-    ['Long climb up here. Let them rest a while.'],
-    ['Rested. Don’t go down to the sea caves without a lantern.'],
-  ),
-  T.shop('beaconholm', 'beaconholm-shop-clerk', 'Lamp store keeper', {
-    flag: STORY_DONE,
-    before: [['Orbs, salves and charms. Lamp oil’s sold out.', 'Everyone wants their own light now.']],
-    after: [['Orbs, salves and charms. Lamp oil back in stock.']],
+  // The mending house (red roof, by the lighthouse) and the store (blue roof), track WD-fjord.
+  ...T.mendingHouse('beaconholm', {
+    healer: 'Cliff mender',
+    greeting: ['Long climb up here. Let them rest a while.'],
+    farewell: ['Rested. Don’t go down to the sea caves without a lantern.'],
+    folk: [
+      {
+        speaker: 'Caver',
+        lines: [
+          ['The sea caves are pitch dark.', 'Keeper Morrow by the lighthouse has a lantern for you.'],
+          ['There’s a Tide Lung down there somewhere.', 'With it, you can dive in the kelp.'],
+        ],
+      },
+      {
+        speaker: 'Lamp boy',
+        lines: [['The hall next door is Metal type.', 'Fire, Terra and Fighting moves dent them best.']],
+      },
+    ],
   }),
+  ...T.store('beaconholm', {
+    clerk: 'Lamp store keeper',
+    lines: {
+      flag: STORY_DONE,
+      before: [['Orbs, salves and charms. Lamp oil’s sold out.', 'Everyone wants their own light now.']],
+      after: [['Orbs, salves and charms. Lamp oil back in stock.']],
+    },
+    folk: [
+      {
+        speaker: 'Cave guide',
+        lines: [
+          ['The cave stair is below the boat sheds, south-west.', 'Stock up here. There’s no shop below.'],
+        ],
+      },
+    ],
+  }),
+  T.folk(storeId('beaconholm'), FJORD_STORE_BUYER, 'Kelp diver', [
+    ['A Rekindle Spark wakes a fainted Kindrel.', 'Handy far from a mending house.'],
+  ]),
   T.folk('beaconholm', 'smith', 'Smith', [
     ['The hall next door is Metal type. Tough as anvils.', 'Fire, Terra and Fighting moves dent them best.'],
   ]),
@@ -352,15 +463,39 @@ export const FJORD_TOWNSFOLK: readonly TownTrigger[] = [
   ]),
 
   // ---- Steamholt: the spa town and the fire hall.
-  T.healer(
-    'steamholt',
-    'steamholt-healer',
-    'Spa mender',
-    ['A warm soak fixes most things. Let them in.'],
-    ['Soaked and rested. Mind the hot rocks outside.'],
-  ),
-  T.shop('steamholt', 'steamholt-shop-clerk', 'Spa store keeper', [
-    ['Orbs, salves and charms. Burn salve is on the top shelf.'],
+  // The mending house (red roof, west end) and the store (blue roof, east end), track WD-fjord.
+  ...T.mendingHouse('steamholt', {
+    healer: 'Spa mender',
+    greeting: ['A warm soak fixes most things. Let them in.'],
+    farewell: ['Soaked and rested. Mind the hot rocks outside.'],
+    folk: [
+      {
+        speaker: 'Burned trainer',
+        lines: [['Fire moves can leave a Kindrel burned.', 'A rest here clears burns too, not just HP.']],
+      },
+      {
+        speaker: 'Dune runner',
+        lines: [
+          [
+            'Get the sand treads at the spa before the flats.',
+            'You can’t cross the deep black sand without them.',
+          ],
+        ],
+      },
+    ],
+  }),
+  ...T.store('steamholt', {
+    clerk: 'Spa store keeper',
+    lines: [['Orbs, salves and charms. A Remedy Tonic clears a burn.']],
+    folk: [
+      {
+        speaker: 'Bath attendant',
+        lines: [['Water and Rock moves cool the fire hall down.', 'Bring one of each if you can.']],
+      },
+    ],
+  }),
+  T.folk(storeId('steamholt'), FJORD_STORE_BUYER, 'Vent guide', [
+    ['Fire Kindrels nest by the steam grates, west of town.', 'Catch one before you face the hall.'],
   ]),
   T.folk('steamholt', 'bather', 'Bather', [
     ['The hall here is Fire type. Hot temper, warm welcome.'],
@@ -385,15 +520,36 @@ export const FJORD_TOWNSFOLK: readonly TownTrigger[] = [
   ]),
 
   // ---- Northsound: the championship town and the doubles hall.
-  T.healer(
-    'northsound',
-    'northsound-healer',
-    'Arena mender',
-    ['Big day ahead? Let me get them ready.'],
-    ['Fit to fight. Good luck in there.'],
-  ),
-  T.shop('northsound', 'northsound-shop-clerk', 'Arena store keeper', [
-    ['Orbs, salves and charms. Buy salves. Lots of salves.'],
+  // The mending house (red roof, east of the arena) and the store (blue roof), track WD-fjord.
+  ...T.mendingHouse('northsound', {
+    healer: 'Arena mender',
+    greeting: ['Big day ahead? Let me get them ready.'],
+    farewell: ['Fit to fight. Good luck in there.'],
+    folk: [
+      {
+        speaker: 'Doubles player',
+        lines: [['The hall here sends out two at once.', 'A move that hits both of them saves turns.']],
+      },
+      {
+        speaker: 'Retired champion',
+        lines: [
+          ['Rest before the hall and before the arena.', 'It’s free, and the door is just up the street.'],
+        ],
+      },
+    ],
+  }),
+  ...T.store('northsound', {
+    clerk: 'Arena store keeper',
+    lines: [['Orbs, salves and charms. Buy salves. Lots of salves.']],
+    folk: [
+      {
+        speaker: 'Bracket hopeful',
+        lines: [['A Whole Tonic heals all of a Kindrel’s HP.', 'Dear, but worth it for the last fights.']],
+      },
+    ],
+  }),
+  T.folk(storeId('northsound'), FJORD_STORE_BUYER, 'Herring buyer', [
+    ['A Remedy Tonic heals half and clears a status.', 'Good when sleep or a burn won’t go.'],
   ]),
   T.folk('northsound', 'arena-fan', 'Arena fan', {
     flag: STORY_DONE,

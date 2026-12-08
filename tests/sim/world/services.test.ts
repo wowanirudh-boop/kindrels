@@ -26,7 +26,6 @@ import { allAreas } from './allAreas';
 const SERVICES_NOT_YET: readonly string[] = [
   'canopy',
   'first-wilds',
-  'fjord',
   'iron-capital',
   'sky-shelf',
   'starwell',

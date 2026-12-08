@@ -4,10 +4,10 @@
  * street. A trail north climbs a cliff wall onto the glacier field; the east dock reaches the
  * pine islands.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { FJORD_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'pinecrest',
   regionId: 'fjord',
   kind: 'town',
@@ -23,7 +23,7 @@ export const AREA = defineArea({
     'TnTHHHHHTnHHHHHnnn_____nLLLLLLLLLLTnnTnT',
     'TnnHHHHHTnHHHHHnTn_____nLLLLLLLLLLnnTnTT',
     'TnnHHHHHnnHHHHHnnn_____nLLLLLLLLLLnnTTTT',
-    'TTnnnnnnnnkkTnTnnn_____nLLLLLDLLLLnTnnnT',
+    'TTnnnnnnnnnnnnTnnn_____nLLLLLDLLLLnTnnnT',
     'TnnnTnnnnnnTnnnTnn_____TnnTnn_nnnnnnnnnT',
     'TnnnnnnnnnTnnTnnnn_____Tnnnnn_nnnnnnTnnT',
     '___nnnnnnnnTTnTnTT_____TnTTnn_nTTnTnn___',
@@ -50,7 +50,7 @@ export const AREA = defineArea({
     '   rrrrr  rrrrr         rrrrrrrrrr      ',
     '   rrrrr  rrrrr         rrrrrrrrrr      ',
     '   rrrrr  rrrrr         rrrrrrrrrr      ',
-    '   rrrrr  rrrrr         rrrrrrrrrr      ',
+    '                        rrrrrrrrrr      ',
     '                                        ',
     '                                        ',
     '                                        ',
@@ -84,11 +84,8 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'hut-sign', x: 20, y: 16, text: 'Climbers hut: grapple lines for the cliffs.' },
     { kind: 'sign', id: 'hall-sign', x: 27, y: 10, text: 'Pinecrest Hall: ghost.' },
     { kind: 'sign', id: 'trail-sign', x: 17, y: 10, text: 'North: the glacier field. Bring a line.' },
-    // Town services and townsfolk (track ENTRY-fjord).
-    { kind: 'npc', id: 'pinecrest-healer', x: 5, y: 8, facing: 'down' },
-    { kind: 'sign', id: 'mender-sign', x: 7, y: 8, text: 'Hut mender: rest and healing.' },
-    { kind: 'npc', id: 'pinecrest-shop-clerk', x: 9, y: 8, facing: 'right' },
-    { kind: 'sign', id: 'shop-sign', x: 12, y: 9, text: 'Pine store: orbs, salves and charms.' },
+    // Townsfolk (track ENTRY-fjord). The mending house (red roof) and the store (blue roof)
+    // are stamped on below (track WD-fjord).
     { kind: 'npc', id: 'climber', x: 22, y: 16, facing: 'left' },
     { kind: 'npc', id: 'woodcutter', x: 2, y: 15, facing: 'right' },
     { kind: 'npc', id: 'lantern-kid', x: 31, y: 9, facing: 'left' },
@@ -99,3 +96,6 @@ export const AREA = defineArea({
   ],
   spawn: { x: 2, y: 12, facing: 'right' },
 });
+
+/** The mending house and the store (track WD-fjord, `content/_lib/services.ts`). */
+export const AREA = withServices(TOWN, { care: { x: 3, y: 4 }, store: { x: 10, y: 4 } });

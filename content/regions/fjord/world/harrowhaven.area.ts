@@ -4,10 +4,10 @@
  * comes out (track ENTRY-fjord); the boatwright's rack, where the Reed Skiff is handed over, stands just north of it.
  * The water and ice weather hall faces the plaza. The street runs east onto Harrow Strand.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { FJORD_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'harrowhaven',
   regionId: 'fjord',
   kind: 'town',
@@ -27,11 +27,11 @@ export const AREA = defineArea({
     '#..HHHHH.............._.......HHHHH..HHHHH.#',
     '#..HHHHH.............._.......HHHHH..HHHHH.#',
     '#..HHHHH.........__________...HHHHH..HHHHH.#',
-    '#...kkkkk........__________..............___',
+    '#................__________..............___',
     '#................__________..............___',
     '____________________________________________',
     '____________________________________________',
-    '#................__________.........kkk....#',
+    '#................__________................#',
     '#.............HHHHH.............HHHHHHHHHH.#',
     '#.............HHHHH.............HHHHHHHHHH.#',
     '#.......===...HHHHH.......===...HHHHHHHHHH.#',
@@ -52,7 +52,7 @@ export const AREA = defineArea({
     '   rrrrr  rrrrr  rrrrrrrrrr   rrrrr  rrrrr  ',
     '   rrrrr  rrrrr  rrrrrrrrrr   rrrrr  rrrrr  ',
     '   rrrrr  rrrrr  rrrrrrrrrr   rrrrr  rrrrr  ',
-    '   rrrrr  rrrrr  rrrrrrrrrr   rrrrr  rrrrr  ',
+    '                 rrrrrrrrrr   rrrrr  rrrrr  ',
     '                                            ',
     '   rrrrr                      rrrrr  rrrrr  ',
     '   rrrrr                      rrrrr  rrrrr  ',
@@ -85,11 +85,8 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'town-sign', x: 2, y: 13, text: 'Harrowhaven. Harbour of the fjord.' },
     { kind: 'sign', id: 'workshop-sign', x: 9, y: 13, text: 'Boatwright: reed skiffs.' },
     { kind: 'sign', id: 'hall-sign', x: 20, y: 10, text: 'Harrowhaven Hall: water and ice weather.' },
-    // Town services and townsfolk (track ENTRY-fjord).
-    { kind: 'npc', id: 'harrowhaven-healer', x: 33, y: 12, facing: 'down' },
-    { kind: 'sign', id: 'mender-sign', x: 35, y: 12, text: 'Harbour mender: rest and healing.' },
-    { kind: 'npc', id: 'harrowhaven-shop-clerk', x: 39, y: 16, facing: 'left' },
-    { kind: 'sign', id: 'shop-sign', x: 34, y: 16, text: 'Chandlery: orbs, salves and charms.' },
+    // Townsfolk (track ENTRY-fjord). The mending house (red roof) and the store (blue roof)
+    // are stamped on below (track WD-fjord).
     {
       kind: 'sign',
       id: 'strand-sign',
@@ -102,8 +99,11 @@ export const AREA = defineArea({
     { kind: 'npc', id: 'ferry-clerk', x: 27, y: 16, facing: 'left' },
     { kind: 'npc', id: 'rope-maker', x: 12, y: 16, facing: 'up' },
     { kind: 'npc', id: 'pier-angler', x: 27, y: 21, facing: 'down' },
-    { kind: 'npc', id: 'harbour-gossip', x: 5, y: 8, facing: 'down' },
+    { kind: 'npc', id: 'harbour-gossip', x: 8, y: 8, facing: 'down' },
     { kind: 'npc', id: 'weather-watcher', x: 40, y: 8, facing: 'up' },
   ],
   spawn: { x: 2, y: 14, facing: 'right' },
 });
+
+/** The mending house and the store (track WD-fjord, `content/_lib/services.ts`). */
+export const AREA = withServices(TOWN, { care: { x: 10, y: 4 }, store: { x: 3, y: 4 } });
