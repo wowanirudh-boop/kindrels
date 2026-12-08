@@ -323,10 +323,10 @@ From the tier-4 player at par (Normal). **Obvious** = the tier-4 choice equals t
 
 | Category | Battles | Tier 4 | No switches | No status moves | No Calls | No items | No combos |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Hall leader | 188 | 56% | 53% (-4) | 51% (-6) | 43% (-14) | 75% (+18) | 50% (-6) |
-| Rival | 68 | 34% | 32% (-1) | 37% (+3) | 26% (-7) | 52% (+18) | 31% (-3) |
-| Faction leader | 24 | 46% | 46% (+0) | 33% (-12) | 13% (-33) | 70% (+24) | 38% (-8) |
-| Regional champion | 32 | 53% | 53% (+0) | 47% (-6) | 41% (-12) | 56% (+2) | 53% (+0) |
+| Hall leader | 188 | 56% | 53% (-4) | 51% (-6) | 43% (-14) | 53% (-3) | 50% (-6) |
+| Rival | 68 | 34% | 32% (-1) | 37% (+3) | 26% (-7) | 31% (-3) | 31% (-3) |
+| Faction leader | 24 | 46% | 46% (+0) | 33% (-12) | 13% (-33) | 38% (-8) | 38% (-8) |
+| Regional champion | 32 | 53% | 53% (+0) | 47% (-6) | 41% (-12) | 50% (-3) | 53% (+0) |
 
 Battles whose result changed (lower bound: the per-opponent difference in wins over paired seeds):
 
@@ -335,7 +335,7 @@ Battles whose result changed (lower bound: the per-opponent difference in wins o
 | t4/noSwitch | 312 | 8 | 3% |
 | t4/noStatus | 312 | 30 | 10% |
 | t4/noCalls | 312 | 46.5 | 15% |
-| t4/noItems | 312 | 55 | 18% |
+| t4/noItems | 312 | 17 | 5% |
 | t4/noCombos | 312 | 20 | 6% |
 
 ## 4. Repetition
