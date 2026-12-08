@@ -14,6 +14,7 @@ import {
   IRON_CAPITAL_GREETER_BOXES,
   IRON_CAPITAL_INTRO,
   IRON_CAPITAL_INTRO_FLAG,
+  IRON_CAPITAL_TITLE,
   ironCapitalStoryTriggers,
 } from '../../../content/regions/iron-capital/story';
 import { IRON_CAPITAL_TRAINER_SPOTS } from '../../../content/regions/iron-capital/trainers';
@@ -161,18 +162,20 @@ describe('the Iron Capital intro', () => {
     expect(ironCapitalStoryTriggers()[0]).toBe(IRON_CAPITAL_INTRO);
     expect(IRON_CAPITAL_INTRO.on).toBe('enterArea');
     expect(IRON_CAPITAL_INTRO.areaId).toBe('cinder-gate');
-    expect(IRON_CAPITAL_INTRO.when).toBe(`!${IRON_CAPITAL_INTRO_FLAG}`);
+    expect(IRON_CAPITAL_INTRO.when).toBe(`!${IRON_CAPITAL_INTRO_FLAG} && !iron-capital-arrived`);
     expect(IRON_CAPITAL_INTRO.script.at(-1)).toEqual({ cmd: 'setFlag', flag: IRON_CAPITAL_INTRO_FLAG });
     expect(IRON_CAPITAL_INTRO_FLAG.startsWith('iron-capital-')).toBe(true);
   });
 
-  it('opens on a title card: a fade, the region’s name and one line of flavour', () => {
+  it('opens on a title card: a fade, the region’s name as the heading and one line of flavour', () => {
     const [fadeOut, title, fadeIn] = IRON_CAPITAL_INTRO.script;
     expect(fadeOut).toMatchObject({ cmd: 'fade', to: 'out' });
-    expect(title).toMatchObject({ cmd: 'say' });
-    expect((title as { speaker?: string }).speaker).toBeUndefined();
-    expect((title as unknown as { lines: string[] }).lines).toHaveLength(2);
-    expect((title as unknown as { lines: string[] }).lines[0]).toBe('IRON CAPITAL');
+    expect(title).toEqual({
+      cmd: 'say',
+      speaker: IRON_CAPITAL_TITLE,
+      lines: ['Forges that never go out, and trains that are never late.'],
+    });
+    expect(IRON_CAPITAL_TITLE).toContain('Iron Capital');
     expect(fadeIn).toMatchObject({ cmd: 'fade', to: 'in' });
   });
 
