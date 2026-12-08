@@ -396,6 +396,58 @@ function section2(data: Data): string {
       '',
     );
   }
+  if (xp && sweep.length) {
+    out.push(
+      '### The masher at the level the natural route delivers',
+      '',
+      'For each boss of the sweep, the mean natural-route gap at its door (party ace − boss ace, rounded down) and the masher’s win rate at the largest swept offset not above it. “≥ 80%” = the sweep stopped earlier because the masher already won 80%.',
+      '',
+    );
+    const rows: (string | number)[][] = [];
+    for (const cat of ['hallLeader', 'champion'] as const) {
+      let n = 0;
+      let at50 = 0;
+      let at80 = 0;
+      const gaps: number[] = [];
+      for (const sw of sweep.filter((x) => x.cat === cat)) {
+        const id = sw.opp.slice(sw.opp.indexOf(':') + 1);
+        const cps = xp.flatMap((r) => r.checkpoints.filter((c) => c.what === id));
+        if (!cps.length) continue;
+        const gap = Math.floor(cps.reduce((a, c) => a + c.partyAce - c.foeAce, 0) / cps.length);
+        gaps.push(gap);
+        const reached = sw.curve.filter(([d]) => d <= gap);
+        const last = reached[reached.length - 1];
+        const stoppedEarly =
+          sw.curve.length > 0 && (sw.curve[sw.curve.length - 1] as [number, number])[1] >= 0.8;
+        const r = last ? last[1] : 0;
+        const beyond = stoppedEarly && last === sw.curve[sw.curve.length - 1];
+        n++;
+        if (r >= 0.5 || beyond) at50++;
+        if (r >= 0.8 || beyond) at80++;
+      }
+      gaps.sort((a, b) => a - b);
+      rows.push([
+        CATEGORY_LABEL[cat],
+        n,
+        gaps.length ? (gaps[Math.floor((gaps.length - 1) / 2)] as number) : '–',
+        `${at50} (${pct(at50 / Math.max(1, n))})`,
+        `${at80} (${pct(at80 / Math.max(1, n))})`,
+      ]);
+    }
+    out.push(
+      table(
+        [
+          'Category',
+          'Battles',
+          'Median natural gap (levels)',
+          'Masher ≥ 50% at that level',
+          'Masher ≥ 80% at that level',
+        ],
+        rows,
+      ),
+      '',
+    );
+  }
   const st = data.static?.data as { grass: RouteGrass[] } | undefined;
   if (st) {
     out.push('### Wild battles a route forces', '');

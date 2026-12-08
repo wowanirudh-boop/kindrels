@@ -24,6 +24,7 @@ import type {
 } from '../../src/contracts/battle';
 import type { CallId, RegionId } from '../../src/contracts/ids';
 import type { AiTier, Difficulty, TrainerDef } from '../../src/contracts/trainer';
+import { createAiAgent } from '../../src/engine/ai';
 import { presetIdFor, rulesFor } from '../../src/engine/battle/features';
 import { greedyAgent } from '../../src/engine/battle/view';
 import { statsAt } from '../../src/engine/progression/stats/stats';
@@ -224,10 +225,13 @@ export function ablatedAgent(inner: BattleAgent, ablate: Ablation): BattleAgent 
 }
 
 /** The arm's agent. */
-export function armAgent(arm: Arm, seed: number, stats?: DecisionStats): BattleAgent {
+export function armAgent(arm: Arm, seed: number, stats?: DecisionStats, noItems = false): BattleAgent {
   if (arm === 'masher') return masherAgent('player', 'strongest');
   if (arm === 'first') return masherAgent('player', 'first');
-  const a = agent(SMART_TIER[arm], 'player', seed);
+  // Without items the agent must not believe it carries the heal item.
+  const a = noItems
+    ? createAiAgent('player', { tier: SMART_TIER[arm], data: BALANCE_DATA, seed, forms: CONTENT.forms })
+    : agent(SMART_TIER[arm], 'player', seed);
   return stats ? comparingAgent(a, stats) : a;
 }
 
@@ -419,7 +423,7 @@ export function fight(o: {
     environment: { weather: 'clear' },
     rules: rulesFor(presetIdFor(o.kind)),
   } as BattleSetup;
-  const base = armAgent(o.arm, o.seed + 2, stats);
+  const base = armAgent(o.arm, o.seed + 2, stats, ab === 'noItems');
   const me = ab ? ablatedAgent(base, ab) : base;
   const sim = play(setup, side === 0 ? [me, o.foeAgent] : [o.foeAgent, me], o.errors);
   if (!sim) return null;
