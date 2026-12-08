@@ -7,7 +7,28 @@ owner problems in scope were real here). Scope kept to `content/regions/iron-cap
 
 ## Towns
 
-<!-- TOWNS -->
+Every town now has a hand-authored layout with its own shape, a landmark and its own roof
+palette (a town legend extending `IRON_CAPITAL_LEGEND` with existing tile names). No hall sits
+in the top third on a straight path down, and no town has a full-width east–west road band. Map
+sizes, seam openings, warp ids and destinations, and every object id are unchanged; positions
+moved. Shots: `shots/<town>.png` (desktop, `?scene=slice&quiet=1`).
+
+| Town | Shape and landmark | Enterable rooms beyond the services |
+| --- | --- | --- |
+| Cinder Gate | Village round the steaming cinder spring; the road comes in by the lift gantry, bends north round the spring and leaves south-east. Clay roofs, L-shaped bakery, the old smith's forge. | — (first town; services only) |
+| Foundry Ward | Oval ring road round the Great Foundry (stacks, vents, casting yard with crane and ore); tenement rows and alleys outside; ore yard NE; hall SE off a brazier forecourt. | `foundry-ward-casting-floor` (molten channel, Foreman Brandt, Pourer Agata, shift board with names crossed out); `foundry-ward-tenement` (Hela's family, Bolt's tin draw tag by the door) |
+| Canal Ward | Three canals cut four islands joined by four quay bridges; Lock Nine's gates across the East Cut with the inspector on the lower-gate walkway; a harbour between the bonded wharf (W) and the Ministry mole (E). | `canal-ward-lock-house` (levers, tide board, the Ministry seal on a lever); `canal-ward-boat-shed` (the boatwright who built the skiff, hulls "taken for the Iron Fleet") |
+| Old Quarter | Crooked stone lanes; walled Clock Tower Square with four offset gates and the tower in the middle; the Citadel's steps NE; hall SW behind the row houses. | `old-quarter-clock-tower` (gears, the silent broadcast horn); `old-quarter-assembly-rooms` (benches, petitions board, Clerk Matej on the three-district rule) |
+| Grainhold | One winding lane past the mill pond, through the orchard to the harvest-fair ground; farmsteads set back behind fences and hedges; the hall a red barn SE. | `grainhold-farmhouse` (Jana's: hearth, harness, fair rosettes, Grandad Vojta); `grainhold-mill` (water race, millstones, sacks chalked for the depot) |
+| Quarrytown | Crescent under the quarry face: three benches with ramps, the mine door on the middle bench; adobe rows with flat roofs on the outer curve, a dry wash, the water tank and hall on the west horn. | `quarrytown-foremans-shed` (survey maps, the shift board with a name struck out and pencilled back); `quarrytown-canteen` (long tables, the Ministry's forty-wagon stone order) |
+| Portwatch | Harbour crescent: breakwater to the lighthouse, the netmender's pier, a landing stage, the fenced Iron Fleet berth with three grey hulls; warehouses on the quay; streets climb east; hall on an east terrace. | `portwatch-lighthouse` (logbook of fleet arrivals, Keeper Arne); `portwatch-harbour-office` ("Every ship files its course", Clerk Wenna: sets up the handoff's charts) |
+| Timberfall | Clearing town on a meandering river with three crossings; sawmill with mill race, weir and wheel on the west bank; timber houses among pines; the fire hall SE by three charcoal kilns. | `timberfall-sawmill` (saw benches, the loft ladder "Knock first."); `timberfall-lodge` (trail map with the net pins, ringed-Kindrel ledger) |
+
+Measured with TOWNLIFE-CORE's checker (`tests/sim/townlife/analysis.ts` on
+`claude/townlife-core`, run locally, not committed here): Iron Capital towns in pairs above 0.55
+similarity went from 19 to 0; Iron Capital routes between towns without a beat from 2 (by its
+definition) to 0; every Iron Capital mending house and store is now its own room.
+
 
 ## Interiors
 
@@ -63,12 +84,47 @@ script-only Dominion trainers (`IRON_CAPITAL_QUEST_TRAINERS`, `trainers/story.ts
 
 ## Needs from CORE
 
-<!-- NEEDS -->
+- **Shared interiors API.** `world/interiors.ts` builds the service rooms in the region because
+  `content/_lib/services.ts` has one hard-coded room. When CORE's per-town interior and exterior
+  API for `withServices` lands, these rooms can move onto it; the ASCII and spots are ready.
+  The service exteriors are still the shared 5 × 4 red- and blue-roofed boxes.
+- **Store second tip giver.** As before (`world/services.ts`, `STORE_REGULAR`): a second store
+  slot in `T.store` would remove the region workaround.
+- **Quest step kinds.** Battles, the catch and the petition are built in `world/quests.ts` on the
+  existing flag-stage quest shape. When CORE's multi-step quests (defeat a trainer, catch, show a
+  Kindrel, bring an item) land, these can be rewritten on them. "Show a Kindrel" and new
+  keepsake items (`content/items/keepsakes.ts`) were not possible without CORE, so no quest uses
+  them.
+- **Checker gap.** `allCmds` in CORE's `analysis.ts` walks `then`/`else`/`script` but not a
+  `battle`'s `win`/`lose` or a `wildBattle`'s `caught`/`fled`, so a quest step that sets its flag
+  after a battle does not count as a beat. Iron Capital no longer depends on it (each such road
+  also has a scene), but other regions may.
 
 ## Rulings for the integrator
 
-<!-- RULINGS -->
+1. **A region test file outside the region folder.** `tests/sim/regions/iron-capital/townlife.test.ts`
+   is new (the existing region tests live in that folder). No existing test was changed,
+   loosened or skipped.
+2. **Decisions log.** CLAUDE.md asks for minor decisions in `planning/DECISIONS.md`; the track
+   brief limits this track to its own folders, so they are in
+   `planning/townlife-iron-capital/DECISIONS.md` for the integrator to fold in.
+3. **Hall and service positions moved** in most towns (hall doors, metro stairs, mending houses,
+   stores, four town trainers). No test pinned them; e2e and sim tests pass.
+4. **Cinder Gate's quest** is a road-scouting errand, not a "relative hasn't written" one, after
+   the integrator's audit noted that shape in five regions.
 
 ## Tests run
 
-<!-- TESTS -->
+- `npm run check` (typecheck, lint, layers, purity, namescan, all unit tests): exit 0; 298 files,
+  4458 passed, 1 expected fail, 14 skipped.
+- `npm run build:e2e`, then (stale `vite preview` killed first) `npx playwright test
+  tests/e2e/world/iron-capital.spec.ts tests/e2e/world/fast-travel.spec.ts
+  tests/e2e/campaign/regions.spec.ts tests/e2e/campaign/veteran.spec.ts
+  tests/e2e/story/story-trainer-ids.spec.ts --trace off` on desktop, phone-portrait and
+  phone-landscape: 28 passed, 41 skipped (the specs skip phone projects by design); exit 0.
+  The area tour visits all 66 Iron Capital areas (16 new rooms).
+- New `tests/sim/regions/iron-capital/townlife.test.ts` (9 tests): a quest per town started in
+  town, mixed kinds, economy-safe rewards, a beat on every road, and the battle (won and lost),
+  catch (fled then caught), petition and talk quests played through the script engine.
+- Once, under parallel load, `endgame-tournament.test.ts` hit its 5 s timeout; it passes alone
+  and in the full `npm run check`.
