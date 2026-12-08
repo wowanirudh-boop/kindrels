@@ -30,7 +30,6 @@ const SERVICES_NOT_YET: readonly string[] = [
   'iron-capital',
   'sky-shelf',
   'starwell',
-  'terrace',
 ];
 
 /** Regions whose hub-arch town still has a hall (rule c). Remove a region once fixed. */

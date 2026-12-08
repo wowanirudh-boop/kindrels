@@ -18,7 +18,10 @@ import { TERRACE_HALL_IDS } from './trainers/halls';
 const area = (id: string) => id as AreaId;
 const item = (id: string) => id as ItemId;
 
-/** Every area, in the order a first visit meets them (towns, routes, underground, halls, venue). */
+/**
+ * Every area, in the order a first visit meets them (towns, routes, underground, halls, venue),
+ * then the towns' mending houses and stores.
+ */
 export const TERRACE_AREAS = [
   'barleygate',
   'stepvale',
@@ -43,6 +46,20 @@ export const TERRACE_AREAS = [
   'ropehang-hall',
   'cinder-hall',
   'saltstair-hall',
+  // The mending house and the store of every town (track WD-terrace, owner direction v0.62):
+  // interiors from `content/_lib/services.ts`, entered through a door on the town map.
+  'barleygate-mending-house',
+  'barleygate-store',
+  'stepvale-mending-house',
+  'stepvale-store',
+  'mistcloister-mending-house',
+  'mistcloister-store',
+  'ropehang-mending-house',
+  'ropehang-store',
+  'saltstair-mending-house',
+  'saltstair-store',
+  'mirrormere-mending-house',
+  'mirrormere-store',
 ] as const;
 
 /** The six hall buildings, with their themes (the hall definitions: `./trainers/halls.ts`). */

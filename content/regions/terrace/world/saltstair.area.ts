@@ -3,9 +3,10 @@
  * the Reed Skiff is handed over, stands on the quay; the harbour water holds the water habitat. The
  * adaptive hall stands north-west of the road.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { TERRACE_LEGEND } from './legend';
-export const AREA = defineArea({
+
+const TOWN = defineArea({
   id: 'saltstair',
   regionId: 'terrace',
   kind: 'town',
@@ -21,10 +22,10 @@ export const AREA = defineArea({
     '#.....LLLLLLLLLLLL____....HHHHHH...........#',
     '#.....LLLLLDLLLLLL____....HHHHHH...#.......#',
     '#..........__.....____.....................#',
-    '#..........__.....____......#....HHHHHH....#',
-    '#..HHHHH...__.....____...HHHHHH..HHHHHH..#.#',
-    '#..HHHHH...__.....____...HHHHHH..HHHHHH....#',
-    '#..HHHHH...__.....____...HHHHHH..HHHHHH#...#',
+    '#..........__.....____......#....HHHHH.....#',
+    '#..HHHHH...__.....____...HHHHHH..HHHHH...#.#',
+    '#..HHHHH...__.....____...HHHHHH..HHHHH.....#',
+    '#..HHHHH...__.....____...HHHHHH..HHHHH.#...#',
     '#..HHHHH...__.....____.....................#',
     '#..........__.....____..k.kkkkk.....#......#',
     '#__________________________________________#',
@@ -51,11 +52,11 @@ export const AREA = defineArea({
     '      rrrrrrrrrrrr        rrrrrr            ',
     '      rrrrrrrrrrrr        rrrrrr            ',
     '                                            ',
-    '                                 rrrrrr     ',
-    '   rrrrr                 rrrrrr  rrrrrr     ',
-    '   rrrrr                 rrrrrr  rrrrrr     ',
-    '   rrrrr                 rrrrrr  rrrrrr     ',
-    '   rrrrr                                    ',
+    '                                 rrrrr      ',
+    '   rrrrr                 rrrrrr  rrrrr      ',
+    '   rrrrr                 rrrrrr  rrrrr      ',
+    '   rrrrr                 rrrrrr             ',
+    '                                            ',
     '                                            ',
     '                                            ',
     '                                            ',
@@ -93,17 +94,8 @@ export const AREA = defineArea({
     },
   ],
   objects: [
-    // Services, townsfolk and travellers (track ENTRY-terrace).
-    { kind: 'npc', id: 'healer', x: 5, y: 13, facing: 'down' },
-    {
-      kind: 'sign',
-      id: 'rest-house-sign',
-      x: 8,
-      y: 13,
-      text: 'Rest house. The healer looks after tired Kindrels, free.',
-    },
-    { kind: 'npc', id: 'shop-clerk', x: 31, y: 13, facing: 'down' },
-    { kind: 'sign', id: 'shop-sign', x: 32, y: 12, text: 'Saltstair stores: Orbs, salves and dried fish.' },
+    // Townsfolk (track ENTRY-terrace). The mending house (red roof) and the store (blue roof)
+    // are stamped on below (track WD-terrace, `content/_lib/services.ts`).
     { kind: 'npc', id: 'net-mender', x: 8, y: 16, facing: 'down' },
     { kind: 'npc', id: 'pier-fisher', x: 40, y: 16, facing: 'down' },
     { kind: 'npc', id: 'salt-raker', x: 40, y: 4, facing: 'left' },
@@ -158,4 +150,10 @@ export const AREA = defineArea({
     y: 2,
     facing: 'down',
   },
+});
+
+/** The mending house and the store (track WD-terrace, `content/_lib/services.ts`). */
+export const AREA = withServices(TOWN, {
+  care: { x: 3, y: 9 },
+  store: { x: 33, y: 8 },
 });

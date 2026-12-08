@@ -1,12 +1,13 @@
 /**
  * The Terrace Highlands' entry and towns (track ENTRY-terrace): the arch from the university
  * opens into Barleygate, a friendly gate village with no hall and no wild grass; every Terrace
- * town has a healer, a shop at a counter and at least six townsfolk; everyone stands on a
- * walkable, dry tile that the player can reach and talk to; every route has a traveller with a
- * tip; lines are short (two lines a box at most) and read only Terrace flags; and the region
+ * town has a mending house with the healer inside, a store with the clerk at a counter inside
+ * (track WD-terrace) and at least six townsfolk; everyone stands on a walkable, dry tile that
+ * the player can reach and talk to; every route has a traveller with a tip; lines are short (two lines a box at most) and read only Terrace flags; and the region
  * intro plays once, with a title card and four to six greeter boxes.
  */
 import { describe, expect, it } from 'vitest';
+import { mendingHouseId, SERVICE_DOOR, storeId } from '../../../content/_lib/services';
 import { TOWN_HEAL_COMMAND, type TownTrigger } from '../../../content/_lib/townsfolk';
 import { AREA as CAMPUS } from '../../../content/hub/world/campus.area';
 import { TERRACE_REGION } from '../../../content/regions/terrace/region';
@@ -93,6 +94,38 @@ describe('the entry to the Terrace Highlands', () => {
     expect(v.seams.map((s) => s.areaId)).toEqual(['stepvale']);
     expect(v.objects.filter((o) => o.kind === 'sign').length).toBeGreaterThanOrEqual(3);
   });
+
+  it('puts Barleygate’s mending house a short walk from the arch, with a sign at its door', () => {
+    const v = area('barleygate');
+    const door = v.warps.find((w) => w.id === SERVICE_DOOR.care);
+    const gate = v.warps.find((w) => w.to.areaId === 'campus');
+    if (!door || !gate) throw new Error('no mending house door or no arch');
+    // Shortest walk from the step inside the arch to the step in front of the door.
+    const open = (x: number, y: number) =>
+      x >= 0 &&
+      y >= 0 &&
+      x < v.width &&
+      y < v.height &&
+      ((v.flags[y * v.width + x] ?? 0) & (TILE_FLAGS.SOLID | TILE_FLAGS.WATER)) === 0;
+    const goal = (door.y + 1) * v.width + door.x;
+    const dist = new Map<number, number>([[gate.y * v.width + gate.x + 1, 0]]);
+    const queue = [...dist.keys()];
+    while (queue.length > 0 && !dist.has(goal)) {
+      const at = queue.shift() as number;
+      const [x, y] = [at % v.width, Math.floor(at / v.width)];
+      for (const [dx, dy] of SIDES) {
+        const next = (y + dy) * v.width + x + dx;
+        if (open(x + dx, y + dy) && !dist.has(next)) {
+          dist.set(next, (dist.get(at) ?? 0) + 1);
+          queue.push(next);
+        }
+      }
+    }
+    expect(dist.get(goal)).toBeLessThanOrEqual(12);
+    const sign = v.objects.find((o) => o.kind === 'sign' && o.id === 'mending-house-sign');
+    expect(sign).toBeDefined();
+    if (sign) expect(Math.abs(sign.x - door.x) + Math.abs(sign.y - door.y)).toBeLessThanOrEqual(2);
+  });
 });
 
 describe('Terrace towns', () => {
@@ -108,25 +141,37 @@ describe('Terrace towns', () => {
       const here = TERRACE_TOWNSFOLK.filter((p) => p.areaId === id);
       const npcs = t.objects.filter((o) => o.kind === 'npc');
 
-      it('has a healer who heals and sets the respawn here', () => {
-        const healers = here.filter((p) => p.role === 'healer');
+      it('has a mending house with a healer inside who heals and sets the respawn there', () => {
+        const inside = mendingHouseId(id);
+        expect(t.warps.find((w) => w.id === SERVICE_DOOR.care)?.to.areaId).toBe(inside);
+        expect(here.filter((p) => p.role === 'healer')).toEqual([]);
+        const healers = TERRACE_TOWNSFOLK.filter((p) => p.areaId === inside && p.role === 'healer');
         expect(healers).toHaveLength(1);
         for (const h of healers) {
           expect(h.script.some((c) => c.cmd === TOWN_HEAL_COMMAND)).toBe(true);
-          expect(h.script.some((c) => c.cmd === 'setRespawn' && c.area === id)).toBe(true);
+          expect(h.script.some((c) => c.cmd === 'setRespawn' && c.area === inside)).toBe(true);
         }
+        // Two people with tips wait inside.
+        expect(TERRACE_TOWNSFOLK.filter((p) => p.areaId === inside && p.role === 'townsfolk')).toHaveLength(
+          2,
+        );
       });
 
-      it('has a shop clerk standing at a counter', () => {
-        const shops = here.filter((p) => p.role === 'shop');
+      it('has a store with a clerk standing at a counter inside', () => {
+        const inside = storeId(id);
+        expect(t.warps.find((w) => w.id === SERVICE_DOOR.store)?.to.areaId).toBe(inside);
+        expect(here.filter((p) => p.role === 'shop')).toEqual([]);
+        const shops = TERRACE_TOWNSFOLK.filter((p) => p.areaId === inside && p.role === 'shop');
         expect(shops).toHaveLength(1);
+        const store = area(inside);
         for (const s of shops) {
           expect(s.script.some((c) => c.cmd === 'shop' && c.shop === id)).toBe(true);
-          const o = npcs.find((n) => n.id === s.target);
+          const o = store.objects.find((n) => n.kind === 'npc' && n.id === s.target);
           expect(o, s.target).toBeDefined();
           if (!o) continue;
           const nearCounter = SIDES.some(
-            ([dx, dy]) => t.tiles[t.ground[(o.y + dy) * t.width + o.x + dx] ?? -1]?.key === 'counter',
+            ([dx, dy]) =>
+              store.tiles[store.ground[(o.y + dy) * store.width + o.x + dx] ?? -1]?.key === 'counter',
           );
           expect(nearCounter, `${s.target} stands at a counter`).toBe(true);
         }
@@ -267,7 +312,15 @@ describe('the Terrace intro', () => {
       ).toEqual([]);
     }
     const text = TERRACE_INTRO_BOXES.map((b) => b.join(' ')).join('\n');
-    for (const want of ['Terrace Highlands', 'glacier lake', 'ice caves', 'healer', 'rest house', 'hall'])
+    for (const want of [
+      'Terrace Highlands',
+      'glacier lake',
+      'ice caves',
+      'healer',
+      'mending house',
+      'red roof',
+      'hall',
+    ])
       expect(text).toContain(want);
     expect(TERRACE_INTRO_BOXES.at(-1)?.join(' ')).toMatch(/^First goal: head east to Stepvale/);
     // The greeter stands in Barleygate.

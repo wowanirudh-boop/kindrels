@@ -170,6 +170,13 @@ describe('the Terrace Highlands areas', () => {
         'saltstair-hall',
         'stepvale',
         'stepvale-hall',
+        // The three open towns' mending houses and stores (track WD-terrace).
+        'barleygate-mending-house',
+        'barleygate-store',
+        'stepvale-mending-house',
+        'stepvale-store',
+        'saltstair-mending-house',
+        'saltstair-store',
       ].sort(),
     );
     // The Grapple Line opens the cloud forest, the monastery, the bridge, the gorge and the pass.
