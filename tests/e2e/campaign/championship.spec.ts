@@ -57,6 +57,9 @@ test('a championship with rivals: a loss to the last final-stage battle keeps th
   expect(finals[lost + 1]?.id).toBe(finals[lost]?.id);
   expect(finals).toHaveLength(lost + 2);
   expect(log.titles).toEqual(['canopy']);
+  // The rivals met in the final stage speak (track CHAMP v2: championship lines).
+  const rivalNames = ['Cassia Reyne', 'Theo Brandt', 'Nadia Solis', 'Kasimir Volk', 'Rafe Mallory'];
+  expect(log.speakers.some((s) => rivalNames.includes(s))).toBe(true);
   expect(errors).toEqual([]);
 });
 

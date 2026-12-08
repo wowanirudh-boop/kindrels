@@ -30,6 +30,8 @@ export interface TestChampionshipLog {
   rivalEntrants: string[];
   /** Championships in the lifetime record of the first party Kindrel. */
   titles: string[];
+  /** Every speaker who had a box, in order (the registrar and the trainers with lines). */
+  speakers: string[];
 }
 
 /**
@@ -50,11 +52,15 @@ export async function runTestChampionship(
   for (const id of pack.def.hallIds) f[hallWonFlag(id)] = true;
   g.flags.set(f as FlagState);
   const battles: TestChampionshipBattle[] = [];
+  const speakers: string[] = [];
   let lostOnce = false;
   const end = await talkToRegistrar(
     {
       game: g,
-      say: (s, lines) => ui.say(s, lines),
+      say: (s, lines) => {
+        speakers.push(s ?? '');
+        return ui.say(s, lines);
+      },
       choose: (s, lines, options) => ui.choose(s, lines, options),
       battle: async (id, kind) => {
         g.trainer(id);
@@ -78,5 +84,6 @@ export async function runTestChampionship(
     battles,
     rivalEntrants: (s?.entrants ?? []).filter((e) => e.source === 'rival').map((e) => e.id),
     titles: (g.party()[0]?.history.championships ?? []).map((c) => c.regionId),
+    speakers,
   };
 }

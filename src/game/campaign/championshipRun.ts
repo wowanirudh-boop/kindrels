@@ -28,6 +28,7 @@ import type { BattleFormat, BattleKind } from '../../contracts/battle';
 import type { ItemId, RegionId, TrainerId } from '../../contracts/ids';
 import type { Kindrel } from '../../contracts/kindrel';
 import {
+  addRivalEntrants,
   beginBattle,
   type ChampionshipBattle,
   ChampionshipError,
@@ -45,7 +46,7 @@ import { generateEntrants, REGIONAL_NPC_COUNT, RosterError } from '../../engine/
 import { recordChampionship } from '../../engine/progression/history/history';
 import { regionBand } from '../../engine/world/travel';
 import { CHAMPIONSHIP_SLICE } from '../competition/championshipSlice';
-import { rivalEntrantsFor } from '../competition/rivalCareer';
+import { rivalEntrantsFor, withRivalLines } from '../competition/rivalCareer';
 import type { SliceGame } from '../slice/game';
 import { hallsComplete } from './halls';
 import { regionPack, regionPacks } from './regions';
@@ -81,7 +82,7 @@ function store(g: SliceGame, s: ChampionshipState): void {
 export function registerEntrants(g: SliceGame, s: ChampionshipState): void {
   const region = s.regionId === 'world' ? 'global' : s.regionId;
   for (const e of s.entrants) {
-    const def = entrantTrainerDef(e, region);
+    const def = withRivalLines(entrantTrainerDef(e, region), s.regionId);
     g.registerTrainer({ ...def, id: entrantBattleId(e) as TrainerId });
   }
 }
@@ -245,6 +246,21 @@ export function forfeitOpenRuns(g: SliceGame): boolean {
   return any;
 }
 
+/**
+ * A championship created before track CHAMP has no rivals. They are added before the player's
+ * first match of a draw (right after registering or after a bracket reset; `addRivalEntrants`),
+ * never later: past that point the bracket holds the player's results, and the High Council and
+ * final stage are built from it. Returns the stored new state, or null when nothing changed.
+ */
+export function addRivalsToOldChampionship(g: SliceGame, s: ChampionshipState): ChampionshipState | null {
+  if (s.regionId === 'world' || s.entrants.some((e) => e.source === 'rival')) return null;
+  const next = addRivalEntrants(s, rivalEntrantsFor(g, s.band, s.k));
+  if (!next) return null;
+  store(g, next);
+  registerEntrants(g, next);
+  return next;
+}
+
 /** How the registrar's talk ended. */
 export type RegistrarEnd = 'refused' | 'notReady' | 'left' | 'complete' | 'locked';
 
@@ -308,6 +324,13 @@ export async function talkToRegistrar(env: RegistrarEnv, regionId: RegionId): Pr
   }
 
   for (;;) {
+    // A championship saved before the rivals existed takes them at its next safe point.
+    const upgraded = addRivalsToOldChampionship(g, s);
+    if (upgraded) {
+      s = upgraded;
+      env.save();
+      await env.say(REGISTRAR, ['The persistent rivals have joined the field. The bracket is drawn again.']);
+    }
     const b = currentBattle(s);
     if (!b) return 'complete';
     const entrant = s.entrants.find((e) => e.id === b.trainerId);
@@ -330,8 +353,11 @@ export async function talkToRegistrar(env: RegistrarEnv, regionId: RegionId): Pr
       return 'locked';
     }
     store(g, s);
-    const format = g.trainer(id).format;
-    const result = await env.battle(id, b.kind, format);
+    const foe = g.trainer(id);
+    // A trainer with lines (a rival, track CHAMP v2) speaks before the battle and after a win.
+    if (foe.intro.length > 0) await env.say(foe.name, foe.intro);
+    const result = await env.battle(id, b.kind, foe.format);
+    if (result === 'won' && foe.defeat.length > 0) await env.say(foe.name, foe.defeat);
     const r = reportBattle(s, result === 'won');
     s = r.state;
     store(g, s);
@@ -346,11 +372,20 @@ export async function talkToRegistrar(env: RegistrarEnv, regionId: RegionId): Pr
           'Your name goes into the hall of records. The region is yours to leave with pride.',
         ]);
         return 'complete';
-      case 'bracketReset':
+      case 'bracketReset': {
         await env.say(REGISTRAR, [
           'Out of the bracket. The rules give you another try: the same field, a new draw.',
         ]);
+        const upgraded = addRivalsToOldChampionship(g, s);
+        if (upgraded) {
+          s = upgraded;
+          env.save();
+          await env.say(REGISTRAR, [
+            'The persistent rivals have joined the field. The bracket is drawn again.',
+          ]);
+        }
         break;
+      }
       case 'stageRestarted':
         await env.say(REGISTRAR, [
           s.stage === 'council'

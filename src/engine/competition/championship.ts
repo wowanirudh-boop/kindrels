@@ -437,6 +437,41 @@ export function reportBattle(
   return { ...r, outcome };
 }
 
+/**
+ * Adds the persistent rivals to a championship created without them (a save from before track
+ * CHAMP), where that is safe: only before the player's first match of the current draw (just
+ * registered, or right after a bracket reset), when the bracket can be drawn again without
+ * taking anything from the player. Each rival takes the place of the lowest-rated generated
+ * entrant of its own tier (else of any tier), so the field keeps 63 NPCs and its tier counts as
+ * far as possible; the bracket is then drawn again for the same attempt. Null when it is not
+ * safe (the player has played in this draw, or a later stage) or not needed.
+ */
+export function addRivalEntrants(
+  s: ChampionshipState,
+  rivals: readonly EntrantSpec[],
+): ChampionshipState | null {
+  if (rivals.length === 0 || s.inBattle) return null;
+  if (s.entrants.some((e) => e.source === 'rival')) return null;
+  if (s.stage !== 'bracket' || !s.bracket) return null;
+  const m = openMatchOf(s.bracket, PLAYER_ENTRANT);
+  if (m?.round !== 0) return null;
+  const entrants = [...s.entrants];
+  const taken = new Set<number>();
+  for (const r of rivals) {
+    if (entrants.some((e) => e.id === r.id)) return null;
+    const pick = (sameTier: boolean) =>
+      entrants
+        .map((e, i) => ({ e, i }))
+        .filter(({ e, i }) => e.source === 'generated' && !taken.has(i) && (!sameTier || e.tier === r.tier))
+        .sort((a, b) => a.e.rating - b.e.rating || (a.e.id < b.e.id ? -1 : 1))[0];
+    const slot = pick(true) ?? pick(false);
+    if (!slot) return null;
+    taken.add(slot.i);
+    entrants[slot.i] = structuredClone(r);
+  }
+  return newDraw({ ...s, entrants, attempt: s.attempt - 1 });
+}
+
 /** True between two battles of an endurance stage's run (leaving here forfeits the run). */
 export function midEnduranceStage(s: ChampionshipState): boolean {
   return isEndurance(s.stage) && battlesInStage(s) > 0;

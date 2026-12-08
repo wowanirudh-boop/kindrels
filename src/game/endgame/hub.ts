@@ -186,6 +186,8 @@ export function mountEndgameHub(
     if (info) {
       body.push(line(`Round: ${info.label}`, { endgame: 'global-round' }));
       body.push(line(`Next: ${info.trainer.title} ${info.trainer.name}`, { endgame: 'global-opponent' }));
+      // A rival's lines (track CHAMP v2).
+      if (info.trainer.intro.length > 0) body.push(line(`“${info.trainer.intro.join(' ')}”`));
       if (s.attempt > 1) body.push(line(`Bracket attempt ${s.attempt}`));
     }
     const battleBtn = button({
@@ -195,7 +197,10 @@ export function mountEndgameHub(
       onPress: () =>
         void act(async () => {
           const prepared = global.prepare();
+          const foe = info?.trainer;
           const r = global.reportResult(prepared, await battle(prepared));
+          if (r.after.end === 'won' && foe && foe.defeat.length > 0)
+            say([`${foe.name}: ${foe.defeat.join(' ')}`]);
           say(r.after.lines);
           say([r.after.end === 'won' ? 'Victory.' : 'Defeat: the stage starts over.']);
           if (r.complete) say(['The World Arena is yours.'], 'success');
