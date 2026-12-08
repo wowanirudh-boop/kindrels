@@ -59,14 +59,15 @@ export const TIDEWATER_LEADER_PLANS = {
     archetype: 'pivot',
     lead: 'cymbolt',
     keyMoves: ['static-hum', 'hold-fast'],
-    switchRule: 'threatened',
+    switchRule: 'pivot',
     counter: 'Do not stand in front of the sparks: pivot to a Kindrel they cannot hurt, then hit back.',
   }),
   /** Hall 4, Saltreach: salt takes a season. */
   quayle: plan({
     archetype: 'stall',
     lead: 'spurbrawl',
-    keyMoves: ['venom-prick', 'hold-fast', 'bile-spit', 'silk-snare'],
+    keyMoves: ['venom-prick', 'bile-spit', 'hold-fast', 'silk-snare'],
+    switchRule: 'stay',
     counter: 'Recover clears the poison; a small move into the guard, the big one after.',
   }),
   /** Hall 5, Headwater: the weir holds, on Rally and Recover. */
