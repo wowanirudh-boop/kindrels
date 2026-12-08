@@ -26,15 +26,24 @@ import type { HabitatDef } from '../../src/contracts/world';
 import { presetIdFor, rulesFor } from '../../src/engine/battle/features';
 import { createKindrel, toBattleKindrel } from '../../src/engine/progression/kindrel/create';
 import { combine32, deriveSeed, fnv1a32 } from '../../src/engine/rng';
-import { regionPacks } from '../../src/game/campaign/regions';
+import { regionPacks, regionStarters } from '../../src/game/campaign/regions';
 import { REGION_BY_K } from './difficulty';
 import { outcome, play, Tally } from './sims';
 import { agent, bag } from './teams';
 
 /** The level a starter is given (`STARTER_LEVEL` in the slice game). */
 export const STARTER_LEVEL = 5;
-/** The three starters (`STARTER_FORMS` in the slice game). */
+/**
+ * The old campus trio (`STARTER_FORMS` in the slice game). Since owner direction v0.63 a first
+ * trip starts with the region's own three (`starterTrio`); the advanced regions' early check
+ * still uses this trio's final forms as a stand-in for a veteran's team.
+ */
 export const STARTERS: readonly FormId[] = ['brimbub', 'dripseed', 'puffwick'] as FormId[];
+
+/** A region's own three first partners (`content/regions/<r>/starters.ts`, track STARTERS-CORE). */
+export function starterTrio(regionId: RegionId): readonly FormId[] {
+  return regionStarters(regionId).choices;
+}
 
 export interface EarlyRow {
   regionId: RegionId;
@@ -104,7 +113,7 @@ export function earlyRouteCheck(runs: number, seed: number): { rows: EarlyRow[];
   REGION_BY_K.forEach((regionId, regionK) => {
     const advanced = (ADVANCED_REGION_IDS as readonly string[]).includes(regionId);
     const k = advanced ? regionK : 0;
-    const starters = advanced ? STARTERS.map(finalForm) : STARTERS;
+    const starters = advanced ? STARTERS.map(finalForm) : starterTrio(regionId);
     for (const h of firstHabitats(regionId)) {
       const seen = new Set<string>();
       const total = h.slots.reduce((n, x) => n + x.weight, 0);

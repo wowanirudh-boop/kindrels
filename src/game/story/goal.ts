@@ -5,11 +5,11 @@
  *
  * The goal follows the game's spine, first match wins:
  *
- * 1. chapter 0's opening not played: talk to Professor Ashdown (she gives the first partner);
- * 2. a partner but chapter 0 not over: the practice catch with Theo;
- * 3. no expedition under way: book a trip at the travel desk;
- * 4. an expedition, the player still on campus: go through that region's gate;
- * 5. in the region with no partner yet (an old save): meet the keeper at the region's gate;
+ * 1. chapter 0's opening not played: talk to Professor Ashdown;
+ * 2. no expedition under way: book a trip at the travel desk;
+ * 3. an expedition, the player still on campus: go through that region's gate;
+ * 4. in the region with no partner yet: the region's guide in its first town offers three
+ *    (owner direction v0.63: the campus gives no Kindrel);
  * 6. a hall not yet won: win the next hall's crest (halls are taken in order);
  * 7. every crest won: enter the championship at the region's venue;
  * 8. the championship won: finish the region's story, else head back to campus.
@@ -26,12 +26,6 @@ import type { Guidance } from '../../engine/world/traversal/route';
 
 /** The flag chapter 0 sets at its end (content/story/hub/chapter0.ts). */
 const CHAPTER_0_DONE = 'hub-chapter-0-done';
-/**
- * Set when the practice catch is over (src/game/slice/tutorial.ts). The goal moves on to the
- * travel desk at once, not when the classmates' scene after it ends (FIX3a; playtest
- * speedrun-g: "Talk to Theo, 2 steps south-east" stayed up through that scene).
- */
-const PRACTICE_OVER = 'story-practice-over';
 
 export interface Goal {
   /** A stable id for the goal's kind (changes when the goal changes kind). */
@@ -79,8 +73,8 @@ export interface GoalData {
   gateWhere?(id: RegionId): string | undefined;
   /** The gate's tile, for the HUD's pointer. */
   gateSpot?(id: RegionId): Spot | undefined;
-  /** A campus place's tile: the travel desk, Theo, Professor Ashdown. */
-  spot?(name: 'desk' | 'theo' | 'ashdown'): Spot | undefined;
+  /** A campus place's tile: the travel desk, Professor Ashdown. */
+  spot?(name: 'desk' | 'ashdown'): Spot | undefined;
   areaName(id: string): string | undefined;
   /** The region's halls in story order, with the area each stands in. */
   halls(id: RegionId, flags: FlagState): readonly { id: string; areaId: string; won: boolean }[];
@@ -167,20 +161,6 @@ export function currentGoal(s: GoalState, d: GoalData): Goal {
   const active = world.activeRegion;
   if (!active) {
     const done = completeCount(world);
-    if (
-      s.hasPartner &&
-      flags[CHAPTER_0_DONE as FlagId] !== true &&
-      flags[PRACTICE_OVER as FlagId] !== true &&
-      done === 0
-    )
-      return at(
-        {
-          key: 'practice',
-          text: 'Talk to Theo by the garden for a practice catch.',
-          detail: 'He stands west of the path, near the flowerbeds.',
-        },
-        d.spot?.('theo'),
-      );
     if (done === 0)
       return at(
         {
@@ -230,7 +210,7 @@ export function currentGoal(s: GoalState, d: GoalData): Goal {
   if (!s.hasPartner)
     return {
       key: `partner-${active}`,
-      text: 'Meet the keeper at the region’s gate. Your partner waits.',
+      text: 'Meet the guide in the region’s first town. Your partner waits.',
     };
 
   // The hall or championship is the main goal; the story's next step rides along as a labelled

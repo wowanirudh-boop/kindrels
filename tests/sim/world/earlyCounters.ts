@@ -43,14 +43,17 @@ import { learnsetUpTo } from '../../../src/engine/progression/kindrel/create';
 import { npcMemberLevel } from '../../../src/engine/scaling/level';
 import { type CompiledArea, inRect } from '../../../src/engine/world/format';
 import { floodFill, type Reached } from '../../../src/engine/world/validate/reach';
-import { type RegionPack, regionPacks } from '../../../src/game/campaign/regions';
+import { type RegionPack, regionPacks, regionStarters } from '../../../src/game/campaign/regions';
 import { allAreas } from './allAreas';
 
 /**
  * The first partners and their level, as `src/game/slice/game.ts` sets them (`STARTER_FORMS`,
  * `STARTER_LEVEL`); the test pins these equal to the game's constants.
  */
-export const STARTERS: readonly FormId[] = ['brimbub', 'dripseed', 'puffwick'] as FormId[];
+/** A region's own three first partners (owner direction v0.63; `content/regions/<r>/starters.ts`). */
+export function startersOf(region: RegionId | string): readonly FormId[] {
+  return regionStarters(region).choices;
+}
 export const STARTER_LVL = 5;
 
 /** The k the table is evaluated at: the region visited first. */
@@ -357,7 +360,7 @@ export function regionCounters(pack: RegionPack, k = EVAL_K): RegionCounters {
       `The first hall's identity is not a type (format ${first.format}, "${first.philosophy}"): N/A, counted as a pass.`,
     );
     for (const t of intro?.types ?? []) {
-      const rows = starterRows(countersVs(catchable, t, ace), t, ace);
+      const rows = starterRows(pack.id, countersVs(catchable, t, ace), t, ace);
       notes.push(
         `Disagreement: the intro names ${typeName(t)} types for this hall. Informational, against ${typeName(t)}: ${rows
           .map((r) => `${r.formName} → ${r.best ? `${r.best.formName} (${r.best.grade})` : 'MISSING'}`)
@@ -368,7 +371,7 @@ export function regionCounters(pack: RegionPack, k = EVAL_K): RegionCounters {
   }
   base.na = false;
   base.counters = countersVs(catchable, H, ace);
-  base.starters = starterRows(base.counters, H, ace);
+  base.starters = starterRows(pack.id, base.counters, H, ace);
   base.pass = base.starters.every((s) => s.best !== null);
   return base;
 }
@@ -447,8 +450,8 @@ function countersVs(catchable: readonly Catchable[], H: TypeId, ace: number): Co
   return [...best.values()].sort((x, y) => better(x, y, []));
 }
 
-function starterRows(counters: readonly Counter[], H: TypeId, ace: number): StarterRow[] {
-  return STARTERS.map((id) => {
+function starterRows(region: RegionId, counters: readonly Counter[], H: TypeId, ace: number): StarterRow[] {
+  return startersOf(region).map((id) => {
     const f = formOf(id);
     const own = stabMoves(f, Math.max(STARTER_LVL, ace), H)[0];
     const pick = [...counters].sort((x, y) => better(x, y, f.types))[0] ?? null;
@@ -493,13 +496,15 @@ export function renderCountersMarkdown(rows: readonly RegionCounters[], command:
   out.push('');
   out.push('## Summary');
   out.push('');
-  out.push(`| Region | First hall type | ${STARTERS.map((s) => formOf(s).name).join(' | ')} | Result |`);
-  out.push(`|---|---|${STARTERS.map(() => '---').join('|')}|---|`);
+  out.push('| Region | First hall type | Partner 1 | Partner 2 | Partner 3 | Result |');
+  out.push('|---|---|---|---|---|---|');
   for (const r of rows) {
     const t = r.hall?.identity ? typeName(r.hall.identity) : 'none (N/A)';
     const cells = r.na
-      ? STARTERS.map(() => 'N/A')
-      : r.starters.map((s) => (s.best ? `${s.best.formName} (${s.best.grade})` : '**MISSING**'));
+      ? startersOf(r.regionId).map((id) => `${formOf(id).name}: N/A`)
+      : r.starters.map(
+          (s) => `${s.formName}: ${s.best ? `${s.best.formName} (${s.best.grade})` : '**MISSING**'}`,
+        );
     out.push(
       `| ${r.regionName} | ${t} | ${cells.join(' | ')} | ${r.na ? 'N/A (pass)' : r.pass ? 'pass' : '**fail**'} |`,
     );
