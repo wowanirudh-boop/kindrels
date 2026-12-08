@@ -9,6 +9,8 @@ export const AREA = defineArea({
   regionId: 'terrace',
   kind: 'hall',
   name: 'Ropehang Hall',
+  /** The hall's standing weather (track LEADERS-terrace): every battle inside is fought in it. */
+  climateZones: [{ rect: [0, 0, 16, 14], climate: 'plains', weather: [{ weather: 'wind', weight: 1 }] }],
   legend: TERRACE_LEGEND,
   ground: [
     '||||||||||||||||',

@@ -18,7 +18,13 @@ import type { Direction } from '../../../../src/contracts/area';
 import type { AreaId, CallId, FactionId, RegionId, TrainerId } from '../../../../src/contracts/ids';
 import type { TrainerDef, TrainerRole } from '../../../../src/contracts/trainer';
 import { type StoryArea, TERRACE_AREA_STORY } from './story';
-import { type DoctrineData, type FactionBattleDef, type TrainerPlacement, team } from './types';
+import {
+  type DoctrineData,
+  type FactionBattleDef,
+  type PlannedMember,
+  type TrainerPlacement,
+  team,
+} from './types';
 
 const region: RegionId = 'terrace';
 export const CONTINUUM = 'continuum' as FactionId;
@@ -38,7 +44,7 @@ interface Row {
   area: StoryArea;
   at: [number, number, Direction];
   rel: readonly [number, number];
-  team: string[];
+  team: (string | PlannedMember)[];
   aiProfile: string;
   classId?: string;
   doubles?: true;
@@ -235,8 +241,22 @@ const ROWS: readonly Row[] = [
     area: 'glacier-lake',
     at: [40, 8, 'down'],
     rel: [600, 600],
-    team: ['lampip', 'oldbrowse', 'delfkid', 'jinxnip', 'fellstride', 'cuspecter'],
-    aiProfile: 'attrition',
+    team: [
+      {
+        id: 'cuspecter',
+        moves: ['hollowing-gaze', 'lingering-dread', 'fade-out', 'wraith-raid'],
+        item: 'breath-bead',
+      },
+      { id: 'jinxnip', moves: ['hollowing-gaze', 'lingering-dread', 'eerie-whisper', 'wraith-raid'] },
+      { id: 'inkwisp', moves: ['hollowing-gaze', 'hold-fast', 'lingering-dread', 'soul-siphon'] },
+      {
+        id: 'lampip',
+        moves: ['hold-fast', 'radiant-mend', 'dawn-ray', 'furnace-breath'],
+        item: 'thrift-knot',
+      },
+      { id: 'fellstride', moves: ['hold-fast', 'steady-breath', 'crushing-hug', 'guard-breaker'] },
+    ],
+    aiProfile: 'disruptor',
     classId: 'beastmaster',
     intro: 'Forgive me. I need to see this through, and I would rather you stopped me than the lake.',
     defeat: 'I saw what my rig did to the ice. I stopped. I have not stopped hoping.',

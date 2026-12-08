@@ -149,16 +149,32 @@ export function npcTalents(
   return out;
 }
 
-/** The equipped moves: authored from `KIT_UNLOCK.authoredMoves`, else the provider's (4 at kit 0). */
+/**
+ * The equipped moves: authored from `KIT_UNLOCK.authoredMoves`, else the provider's (4 at kit 0).
+ *
+ * Authored moves are a priority list (track LEADERS-terrace): one trainer meets the player at
+ * any completed-region count, so its level spans several bands. A move the form learns only
+ * above its current level is left out (`form`, when given, holds the learnset), and the slots
+ * it leaves are filled from the level moveset. A list with nothing left out equips as before.
+ */
 export function npcMoves(
   m: TeamMemberTemplate,
   formId: FormId,
   level: number,
   kit: NpcKitTier,
   moveset: LevelMoveset,
+  form?: Pick<FormDef, 'learnset'>,
 ): MoveId[] {
-  if (kit >= KIT_UNLOCK.authoredMoves && m.moves && m.moves.length > 0)
-    return [...new Set(m.moves)].slice(0, LOADOUT_MOVE_SLOTS);
+  if (kit >= KIT_UNLOCK.authoredMoves && m.moves && m.moves.length > 0) {
+    const authored = [...new Set(m.moves)];
+    const learnedAt = (id: MoveId) => form?.learnset.find((e) => e.moveId === id)?.level;
+    const kept = authored.filter((id) => (learnedAt(id) ?? 0) <= level);
+    if (kept.length === authored.length) return authored.slice(0, LOADOUT_MOVE_SLOTS);
+    const out = kept.slice(0, LOADOUT_MOVE_SLOTS);
+    for (const id of moveset(formId, level, movesetKitTier(kit)))
+      if (out.length < LOADOUT_MOVE_SLOTS && !out.includes(id)) out.push(id);
+    return out;
+  }
   const moves = [...new Set(moveset(formId, level, movesetKitTier(kit)))];
   return moves.slice(0, kit >= KIT_UNLOCK.authoredMoves ? LOADOUT_MOVE_SLOTS : KIT0_MOVE_COUNT);
 }
@@ -335,7 +351,7 @@ export function buildNpcTeam(trainer: TrainerDef, ctx: ScalingCtx, deps: NpcTeam
       },
       db,
     );
-    k = equip(k, npcMoves(m, form.id, level, kit, moveset));
+    k = equip(k, npcMoves(m, form.id, level, kit, moveset, form));
     k = { ...k, talents: npcTalents(db, form, level, m.talents ?? [], kit) };
     // Combos by kit tier (track gap-combos: `KIT_UNLOCK.predefinedCombos` and up); the eased
     // first leg fields none, as the player cannot have made one yet.

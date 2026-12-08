@@ -14,7 +14,7 @@
  */
 import type { RegionId, TrainerId } from '../../../../src/contracts/ids';
 import type { TrainerDef, TrainerRole } from '../../../../src/contracts/trainer';
-import { type ReturningEntrant, team } from './types';
+import { type PlannedMember, type ReturningEntrant, team } from './types';
 
 const region: RegionId = 'terrace';
 /** The engine's `CHAMPIONSHIP_STORY_POS` (src/engine/competition/entrant.ts). */
@@ -26,7 +26,7 @@ interface Row {
   title: string;
   role: Extract<TrainerRole, 'councillor' | 'champion'>;
   pos: number;
-  team: string[];
+  team: (string | PlannedMember)[];
   aiProfile: string;
   classId: string;
   intro: string;
@@ -99,8 +99,19 @@ const CHAMPION: Row = {
   title: 'Champion of the Highlands',
   role: 'champion',
   pos: 930,
-  team: ['dukehop', 'dingwhelk', 'dartmite', 'furlcoil@furlspring', 'flitglow', 'impkin@impugil'],
-  aiProfile: 'adaptive',
+  team: [
+    {
+      id: 'dukehop',
+      moves: ['numbing-pulse', 'iron-stance', 'grapple-throw', 'arc-lance'],
+      item: 'weighted-band',
+    },
+    { id: 'dingwhelk', moves: ['plate-up', 'burnish', 'forge-hammer', 'crushing-hug'] },
+    { id: 'dartmite', moves: ['swarm-signal', 'burnish', 'husk-breaker', 'forge-hammer'] },
+    { id: 'furlcoil@furlspring', moves: ['plate-up', 'drowsy-pollen', 'forge-hammer', 'fault-line'] },
+    { id: 'flitglow', moves: ['favouring-wind', 'radiant-mend', 'vortex-lance', 'dawn-ray'] },
+    { id: 'impkin@impugil', moves: ['iron-stance', 'radiant-mend', 'grapple-throw', 'gleam-lance'] },
+  ],
+  aiProfile: 'comboSpecialist',
   classId: 'beastmaster',
   intro: 'I climbed every terrace in this valley before I held this title. Show me your climb.',
   defeat: 'A good climb. The view from here is yours today.',
