@@ -1,4 +1,4 @@
-# Speedrun B playtest report (INTERIM 1)
+# Speedrun B playtest report (INTERIM 2)
 
 Runner b. First region requested: Canopy. Build: `origin/main` e43980ef, `npm run build:e2e`, `?test=1&speed=8` (only test param). Chromium 1280x720, keyboard + mouse clicks on visible UI only.
 Screenshots: `shots/` (JPEG, 1280x720).
@@ -30,3 +30,12 @@ State at interim: 1 crest, 3 Kindrels (Brimbub L7 Fire/Poison, Nutgrub L6 Bug, M
 - Healer (Mossgate rest house) is far from the Rootfall Hall (about a minute each way). Whiteout heals + teleports for 120 marks, so losing is the cheapest heal.
 - Move cards show Strong / Even / No effect, power and stamina: very good.
 - Call menu (Analyse / Focus / Rally / Withdraw) shows only CP costs, no descriptions.
+
+### Interim 2 additions (~0:55 real time)
+- ~0:25 Rootfall Hall cleared (3 trainers + leader Briony Marrow, Grass/Bug/Metal team, Brimbub L7 Fire/Poison carried it; Fire = "Strong" vs Grass/Metal). Reward 1200 marks + crest 1.
+- ~0:30 to 0:50: Fernroot Trail east to Pyramid Hall (Rock/Psychic/Dark/Dragon/Ghost trainers L3-L9, every ~10 tiles; every trainer line-of-sight triggers). Caught Fieldbore (Terrain) and Rushpip (Air) in yellow grass, 2/2 captures on first Capture, one Capture also tried and the wild Kindrel "Escaped" once.
+- ~0:50 Pyramid Hall: trainer Anouk L7-9 beaten with a full team, leader (Rock, 5 Kindrels L10+, Marblenip/Mossnip...) wiped my team: Brimbub (Fire/Poison) is "Weak" with both moves vs Rock, only Fieldbore's Mud Fling hit "Strong".
+- WHITEOUT COST: first loss cost 120 marks, second loss cost 1200 marks (2920 -> 1720). Whiteout fee looks proportional to total money and is large; no warning shown before the fight.
+- Level curve: Hall 1 was beatable at L7-9. Hall 2 leader fields L10 x5 vs my L8-10; this is a real wall, grinding needed. Wild grass spawns are L3-5 (Fieldbore 4-5, Rushpip 3), too weak to level a L8 team.
+- UI note: tapping enemy card in battle opens an info drawer with known moves/type bonus (revealed by Analyse). Good. But in the Switch submenu Up/Left can land focus on the enemy card, and Enter opens the drawer.
+- Whiteout teleport + heal puts you at the Mossgate healer, a ~1.5 min run from Pyramid Hall.
