@@ -12,6 +12,7 @@ import type { RegionState, WorldState } from '../../contracts/world';
 import { addItem } from '../../engine/progression/items/inventory';
 import { createKindrel } from '../../engine/progression/kindrel';
 import type { SaveSystem } from '../../engine/save';
+import { CLASS_OFFER_LATER_FLAG } from '../slice/classOffer';
 import { PLAYER_ID, SliceGame, type SliceGameOptions } from '../slice/game';
 import { PARTY_MAX } from '../slice/slices';
 import { STARTER_FLAG } from '../slice/world';
@@ -82,5 +83,7 @@ export function createLateSave(system: SaveSystem, seed: number, o: SliceGameOpt
   for (const [id, n] of Object.entries(LATE_SAVE_ITEMS)) items = addItem(items, id as ItemId, n);
   g.setItems(items);
   setFlagInPlace(g, STARTER_FLAG, true);
+  // Track CLASS: a generated save is not interrupted by the first-class offer (Menu → Trainer).
+  setFlagInPlace(g, CLASS_OFFER_LATER_FLAG, true);
   return g;
 }

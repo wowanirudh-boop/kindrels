@@ -51,6 +51,7 @@ import { championshipFlag, startExpedition } from '../../engine/world/travel';
 import { CLASS_OFFER_LATER_FLAG } from '../slice/classOffer';
 import { PLAYER_ID, SliceGame, type SliceGameOptions, STARTER_FLAG } from '../slice/game';
 import { CHAPTER_0_DONE } from '../slice/story';
+import { welcomeDoneFlag } from '../slice/welcome';
 import { withSlicePlacements } from '../slice/world';
 import { contentAreaSources } from '../world/areas';
 import { AreaCache } from '../world/sim/areaCache';
@@ -176,6 +177,8 @@ export function campaignTestGame(
     flags[championshipFlag(r)] = true;
   });
   w = startExpedition({ ...w, regions, activeRegion: null }, o.region);
+  // The regional welcome (owner direction v0.63) is skipped: the test party stands in for it.
+  for (const r of [...done, o.region]) flags[welcomeDoneFlag(r)] = true;
   if (o.region === 'tidewater') flags[TIDEWATER_BOOKED_FLAG] = true;
   g.flags.set(flags as never);
 
