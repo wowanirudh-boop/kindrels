@@ -57,13 +57,13 @@ const TOWN = defineArea({
     '#.......HHHDHH.ww............qqwwqq.BBBDBBB#',
     '#..............ww............qqqqqq..=====.#',
     '#qqqqqqqqqqqqqqwwqqqqqqqqqqqqqqwwqqqqqqqqqq#',
-    '#wwwwwwwwqqwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww#',
-    '#wwwwwwwwqqwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww#',
-    '#wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww#',
-    '#wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww#',
-    '#wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww#',
-    '#wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww#',
-    '#wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww#',
+    '#qqqqqqqqqqwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwqq#',
+    '#.BBBBBB..qwwwwwwwwwwwwwwwwwwwwwwwwqqqqqqqq#',
+    '#.BBBBBB..qwwwwwwwwwwwwwwwwwwwwwwwwqBBBB..q#',
+    '#.BBBBBB..qwwwwwwwwwwwwwwwwwwwwwwwwqBBBB..q#',
+    '#.........qwwwwwwwwwwwwwwwwwwwwwwwwq....OOq#',
+    '#..OO.C...qwwwwwwwwwwwwwwwwwwwwwwwwq......q#',
+    '#qqqqqqqqqqwwwwwwwwwwwwwwwwwwwwwwwwqqqqqqqq#',
     '##############wwwwwwwwwwwwwwwww#############',
   ],
   overhead: [
@@ -121,6 +121,14 @@ const TOWN = defineArea({
     { edge: 'down', areaId: 'tideway-cut', offset: 0, range: [14, 31] },
   ],
   objects: [
+    {
+      kind: 'sign',
+      id: 'wharf-sign',
+      x: 8,
+      y: 26,
+      text: 'Bonded wharf. Night barges load here for Portwatch.',
+    },
+    { kind: 'sign', id: 'mole-sign', x: 37, y: 27, text: 'East mole. Ministry stores. No mooring.' },
     { kind: 'npc', id: 'canal-inspector', x: 31, y: 20, facing: 'left' },
     // NPC-REGION: living NPCs and pickups.
     { kind: 'npc', id: 'canal-tinker', x: 40, y: 8, facing: 'left' },
@@ -143,7 +151,7 @@ const TOWN = defineArea({
     { kind: 'npc', id: 'canal-ferry-hand', x: 23, y: 11, facing: 'left' },
     { kind: 'npc', id: 'canal-angler', x: 24, y: 21, facing: 'down', wander: { radius: 2 } },
   ],
-  habitats: [{ habitatId: 'canal-basin', rect: [1, 22, 42, 7] }],
+  habitats: [{ habitatId: 'canal-basin', rect: [11, 22, 24, 7] }],
   spawn: { x: 21, y: 10, facing: 'down' },
 });
 
