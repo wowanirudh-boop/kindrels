@@ -11,7 +11,7 @@
  */
 import type { CrestId, HallId, RegionId, TypeId } from '../../../../src/contracts/ids';
 import type { HallDef, TrainerDef } from '../../../../src/contracts/trainer';
-import { area, type Facing, member, type TrainerPlacement, tid, trainer } from './common';
+import { area, type Facing, kitted, member, type TrainerPlacement, tid, trainer } from './common';
 
 const region: RegionId = 'sky-shelf';
 
@@ -69,7 +69,17 @@ const STARSTONE = hall({
     classId: 'warden',
     aiProfile: 'defensive',
     archetype: 'astra-wall',
-    members: [member('hailcub'), member('jotquoll'), member('pebblume'), member('rusefist')],
+    members: [
+      kitted('tektibun', ['starfall-rite', 'nebula-ray', 'magnetic-lance', 'quick-step'], {
+        item: 'astra-charm',
+      }),
+      kitted('asterfist', ['bolide-crash', 'nebula-ray', 'crushing-hug', 'iron-stance'], {
+        item: 'weighted-band',
+      }),
+      kitted('hailcub', ['bolide-crash', 'crystal-ray', 'fault-line', 'hold-fast']),
+      kitted('heedkit', ['nebula-ray', 'umbral-wave', 'bolide-crash', 'quick-step']),
+      kitted('rusefist', ['bolide-crash', 'nebula-ray', 'guard-breaker', 'quick-step']),
+    ],
     intro: 'This island has floated longer than anyone remembers. Let us see if you can move it.',
     defeat: 'You moved it. Take the Starstone crest, and keep your feet.',
   }),

@@ -3,8 +3,10 @@ export * from './championship';
 export * from './common';
 export * from './factions';
 export * from './halls';
+export * from './plans';
 export * from './routes';
 export * from './story';
+export * from './trials';
 
 import type { TrainerDef } from '../../../../src/contracts/trainer';
 import { SKY_SHELF_CHAMPION, SKY_SHELF_COUNCIL } from './championship';

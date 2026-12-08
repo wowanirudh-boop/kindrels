@@ -14,6 +14,9 @@ import { sideQuest } from '../../../_lib/sideQuest';
 import { hallWon, react, type TownTrigger, townsfolkFor } from '../../../_lib/townsfolk';
 import { STORE_REGULAR } from './services';
 
+/** The hall trials' guides (track LEADERS-sky-shelf), collected with the region's other triggers. */
+export { SKY_SHELF_HALL_TRIALS } from './hall-trials';
+
 interface HookBase {
   id: string;
   region: 'sky-shelf';
