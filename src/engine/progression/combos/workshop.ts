@@ -120,7 +120,7 @@ export function comboStepLock(k: Kindrel, step: ComboStep, ctx: ComboContext, db
   if (step === 'basic')
     return no(
       'insufficient',
-      `Use moves in battle: a basic combo opens when both its moves reach mastery rank ${rank}.`,
+      `No new basic combo yet: one opens when both moves of a recipe reach mastery rank ${rank} in battle.`,
     );
   if (!ctx.atFacility)
     return no('insufficient', 'Custom combos are created at a combo workshop (in a mending house).');
