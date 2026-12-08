@@ -90,6 +90,11 @@ export interface TrainerDef {
   rivalId?: RivalId;
   intro: string[];
   defeat: string[];
+  /**
+   * What the trainer says when talked to after the player has beaten it (track NPC-CORE). Absent:
+   * its `defeat` line again; a hall master without one points the player to the next hall.
+   */
+  after?: string[];
   setFlags?: FlagId[];
 }
 

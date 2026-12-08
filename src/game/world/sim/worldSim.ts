@@ -14,6 +14,7 @@ import {
   type AreaLookup,
   type CompiledArea,
   type CompiledGate,
+  DIR_DELTA,
   type Direction,
   elevationAt,
   flagsAt,
@@ -77,8 +78,26 @@ export interface WorldSimOptions {
   gateOpen?: (gate: CompiledGate) => boolean;
   /** Skate mode when running and the `skate` capability is held. */
   skates?: () => boolean;
+  /**
+   * The player has pushed into an NPC at (x, y) of `area` for `YIELD_AFTER_MS` (track NPC-CORE):
+   * a wandering NPC may swap places, walking to the player's tile over `durationMs`. True when
+   * it did (the tile is free now).
+   */
+  yieldTile?: (
+    area: CompiledArea,
+    x: number,
+    y: number,
+    from: { x: number; y: number },
+    durationMs: number,
+  ) => boolean;
   listeners?: WorldSimListeners;
 }
+
+/**
+ * How long the player pushes into a wandering NPC before it swaps places (ms): long enough that
+ * a tap only turns the player to face it (to talk), short enough that a road is never blocked.
+ */
+export const YIELD_AFTER_MS = 300;
 
 interface Step {
   fromX: number;
@@ -126,6 +145,8 @@ export class WorldSim {
   private blockers: Set<number>;
   private scripted: ScriptedWalk | null = null;
   private lastBlock: StepBlock | 'gate-closed' = 'solid';
+  /** The NPC tile the player is pushing into, and since when (sim ms). */
+  private pushing: { areaId: AreaId; x: number; y: number; sinceMs: number } | null = null;
   private readonly opts: WorldSimOptions;
 
   constructor(opts: WorldSimOptions) {
@@ -317,11 +338,23 @@ export class WorldSim {
       fy = crossing.y;
     }
     const blockers = area === this.area ? this.blockers : this.blockersOf(area);
-    const r = tryStep(area, fx, fy, this.z, dir, {
-      caps,
-      occupied: (ox, oy) => blockers.has(oy * area.width + ox),
-    });
+    const occupied = (ox: number, oy: number) => blockers.has(oy * area.width + ox);
+    let r = tryStep(area, fx, fy, this.z, dir, { caps, occupied });
     const listeners = this.opts.listeners;
+    if (!r.ok && r.reason === 'occupied' && this.opts.yieldTile && !crossing && this.scripted === null) {
+      const tx = fx + DIR_DELTA[dir].dx;
+      const ty = fy + DIR_DELTA[dir].dy;
+      const p = this.pushing;
+      if (!p || p.areaId !== area.meta.id || p.x !== tx || p.y !== ty)
+        this.pushing = { areaId: area.meta.id, x: tx, y: ty, sinceMs: this.clockMs };
+      else if (this.clockMs - p.sinceMs >= YIELD_AFTER_MS) {
+        const walkMs = 1000 / stepSpeed('walk', flagsAt(area, fx, fy), flagsAt(area, tx, ty), caps).tilesPerS;
+        if (this.opts.yieldTile(area, tx, ty, { x: fx, y: fy }, walkMs)) {
+          this.pushing = null;
+          r = tryStep(area, fx, fy, this.z, dir, { caps, occupied });
+        }
+      }
+    }
     if (!r.ok) {
       this.lastBlock = r.reason;
       listeners?.blocked?.({ dir, reason: r.reason });
@@ -348,6 +381,7 @@ export class WorldSim {
       });
     }
 
+    this.pushing = null;
     const wanted: MoveMode = run ? (this.opts.skates?.() ? 'skate' : 'run') : 'walk';
     const speed = stepSpeed(wanted, flagsAt(area, this.x, this.y), flagsAt(area, r.x, r.y), caps);
     const durationMs = (1000 / speed.tilesPerS) * r.tiles;

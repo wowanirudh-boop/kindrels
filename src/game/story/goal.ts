@@ -33,6 +33,8 @@ export interface Goal {
   text: string;
   /** The story's own next step, or a helpful detail; may be absent. */
   detail?: string;
+  /** An open side quest's current step (track NPC-CORE); may be absent. */
+  side?: string;
   /** Where to go, when it is a place the HUD can point to (on campus). */
   target?: Spot;
 }
@@ -68,6 +70,29 @@ export interface GoalData {
   halls(id: RegionId, flags: FlagState): readonly { id: string; areaId: string; won: boolean }[];
   venue(id: RegionId): string | undefined;
   objectives(id: RegionId): readonly ObjectiveDef[];
+  /**
+   * The region's side quests (track NPC-CORE): the quest log's stages. A started, unfinished one
+   * shows its current stage as a side goal. Optional: no side goals without it.
+   */
+  sideQuests?(id: RegionId): readonly SideQuestInfo[];
+}
+
+/** A side quest as the goal reads it: its id (the `world.quests` key), title and stage labels. */
+export interface SideQuestInfo {
+  id: string;
+  title: string;
+  stages: readonly { label: string }[];
+}
+
+/** The current stage of the region's first open side quest, as a line, or undefined. */
+export function sideQuestStep(s: GoalState, d: GoalData, region: RegionId): string | undefined {
+  for (const q of d.sideQuests?.(region) ?? []) {
+    const stage = (s.world.quests as Record<string, number | undefined>)[q.id];
+    if (stage === undefined || stage >= q.stages.length) continue;
+    const label = q.stages[stage]?.label;
+    if (label) return label;
+  }
+  return undefined;
 }
 
 /** A region's story objective as a short line, or undefined. */
@@ -188,32 +213,42 @@ export function currentGoal(s: GoalState, d: GoalData): Goal {
   // The hall or championship is the main goal; the story's next step rides along as a labelled
   // side goal (FIX2; playtests: "Story: head to …" read as a second, contradicting goal).
   const step = storyStep(s, d, active);
-  const story = step ? `Side goal (story): ${step}` : undefined;
+  // A side quest rides along where the story has nothing to add (track NPC-CORE).
+  const quest = sideQuestStep(s, d, active);
+  const side = quest ? `Side goal (quest): ${quest}` : undefined;
+  const story = step ? `Side goal (story): ${step}` : side;
+  const withSide = (g: Goal): Goal => (side ? { ...g, side } : g);
   const halls = d.halls(active, flags);
   const next = halls.find((h) => !h.won);
   if (next) {
     const won = halls.filter((h) => h.won).length;
     const where = d.areaName(next.areaId) ?? 'the next hall';
-    return {
+    return withSide({
       key: `hall-${next.id}`,
       text: `Win the crest at ${where}.`,
       detail:
         story ??
         `Crests: ${won} of ${halls.length}. Halls are taken in order; a hall's master gives its crest, its other trainers are optional.`,
-    };
+    });
   }
   if (flags[championshipFlag(active)] !== true) {
     const venue = d.venue(active);
     const where = venue ? (d.areaName(venue) ?? 'the venue') : 'the venue';
-    return {
+    return withSide({
       key: `championship-${active}`,
       text: `Enter the ${name} championship at ${where}.`,
       ...(story ? { detail: story } : {}),
-    };
+    });
   }
-  if (step) return { key: `story-${active}`, text: `Finish the story: ${step}` };
-  return {
+  if (step)
+    return withSide({
+      key: `story-${active}`,
+      text: `Finish the story: ${step}`,
+      ...(side ? { detail: side } : {}),
+    });
+  return withSide({
     key: `return-${active}`,
     text: 'Head back to campus. The travel desk books your next trip.',
-  };
+    ...(side ? { detail: side } : {}),
+  });
 }

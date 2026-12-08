@@ -83,7 +83,7 @@ export class AreaView {
     scene: Phaser.Scene,
     readonly area: CompiledArea,
     /** Objects already taken when the view is built (a picked-up item stays hidden). */
-    isHidden: (objectId: string) => boolean = () => false,
+    private readonly isHidden: (objectId: string) => boolean = () => false,
   ) {
     const art = environmentArtOf(area);
     const ground = {
@@ -112,6 +112,8 @@ export class AreaView {
 
     for (const o of area.objects) {
       if (o.kind === 'npc') continue; // people and props are drawn by the actor stage (track C1)
+      // A hidden item is never drawn: the player finds it by inspecting its tile (NPC-CORE).
+      if (o.kind === 'item' && o.hidden) continue;
       const cx = o.x * TILE_PX + TILE_PX / 2;
       const cy = o.y * TILE_PX + TILE_PX / 2;
       const shape =
@@ -140,6 +142,15 @@ export class AreaView {
       s.setPosition(base.x + ox * TILE_PX, base.y + oy * TILE_PX);
       s.setDepth(actorDepth(base.y + oy * TILE_PX + TILE_PX / 2, base.z));
     }
+  }
+
+  /**
+   * Asks again which objects are hidden (an item that appears with a side quest, NPC-CORE).
+   * Only objects with a `when` can come back; the rest stay as they are.
+   */
+  refreshObjects(): void {
+    for (const o of this.area.objects)
+      if (o.kind === 'item' && o.when !== undefined) this.byId.get(o.id)?.setVisible(!this.isHidden(o.id));
   }
 
   /** Stops drawing one object (a picked-up item). */
