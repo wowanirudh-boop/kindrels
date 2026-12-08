@@ -7,6 +7,7 @@ import { getInput } from '../../../platform/input';
 import { getViewport } from '../../../platform/viewport';
 import { createKit, h, textBox, toast } from '../../ui/kit';
 import { playPrefs } from '../../ui/prefs';
+import { noteSpoken } from '../../ui/spoken';
 import type { WorldUi } from './ui';
 
 /**
@@ -50,6 +51,8 @@ export function createKitUi(doc: Document = document): WorldUi {
   return {
     async say(speaker, lines) {
       last = { ...(speaker ? { speaker } : {}), text: one(lines) };
+      // A battle that starts next leaves out an opening line the player has just read here.
+      noteSpoken(one(lines));
       await textBox(kit, {
         lines: [{ ...(speaker ? { speaker } : {}), text: one(lines) }],
         speed: playPrefs().textSpeed,
@@ -63,6 +66,7 @@ export function createKitUi(doc: Document = document): WorldUi {
         : (last ?? { ...(speaker ? { speaker } : {}), text: '' });
       const repeated = !own && last !== null;
       last = null;
+      if (own) noteSpoken(own);
       const e = enhancer?.match(options) ? enhancer : null;
       // The enhanced choice (the first partner) and its "are you sure?" are lasting (FIX3b).
       const guardChoices = !!(how?.guard || e);

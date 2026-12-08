@@ -7,6 +7,7 @@
 import type { BattleEvent, SideId } from '../../contracts/battle';
 import type { ItemId, KindrelUid, MoveId } from '../../contracts/ids';
 import type { MajorStatusId } from '../../contracts/statuses';
+import { repeatsSaid } from '../ui/spoken';
 import { t } from '../ui/strings';
 import { bt } from './strings';
 
@@ -21,6 +22,37 @@ export interface DescribeContext {
   /** The wild battle's foe has no trainer. */
   wild: boolean;
   trainerName: string;
+  /**
+   * What the world said just before this battle (the trainer's challenge, a cutscene's last
+   * lines; track BATTLE-INTRO). The opening line is left out when it would repeat one of them.
+   */
+  said?: readonly string[];
+}
+
+/**
+ * A trainer as the battle names it: "<Title> <Name>", the title left out when there is none or
+ * when the name already says it ("Champion of the Delta", not "Champion Champion of the Delta";
+ * track BATTLE-INTRO).
+ */
+export function titledName(t: { title?: string; name: string }): string {
+  const title = (t.title ?? '').trim();
+  const name = t.name.trim();
+  if (!title) return name;
+  const word = title.split(/\s+/).at(-1)?.toLowerCase() ?? '';
+  const first = name.split(/\s+/)[0]?.toLowerCase() ?? '';
+  return first === word || name.toLowerCase().startsWith(title.toLowerCase()) ? name : `${title} ${name}`;
+}
+
+/**
+ * The battle screen's own opening line (track BATTLE-INTRO): a short framing line, "<Title>
+ * <Name> wants to battle.", never the trainer's own words (those belong to the world's
+ * dialogue, which says them once before the battle). None for a wild battle (its first
+ * send-in says "A wild … appeared."), and none when the world has just said that sentence.
+ */
+export function battleOpening(ctx: Pick<DescribeContext, 'wild' | 'trainerName' | 'said'>): string[] {
+  if (ctx.wild) return [];
+  const line = bt('ev.battleStart.trainer', { trainer: ctx.trainerName || bt('side.foeName') });
+  return repeatsSaid(line, ctx.said ?? []) ? [] : [line];
 }
 
 type W = { side: SideId; slot: number; uid: KindrelUid };
@@ -98,7 +130,7 @@ export function describeEvent(e: BattleEvent, ctx: DescribeContext): string[] {
   const sideName = (s: SideId) => (s === 0 ? bt('side.youName') : bt('side.foeName'));
   switch (e.kind) {
     case 'battleStart':
-      return ctx.wild ? [] : [bt('ev.battleStart.trainer', { trainer: ctx.trainerName })];
+      return battleOpening(ctx);
     case 'switchIn':
       if (!who) return [];
       if (who.side === 0) return [bt('ev.sendInYou', { name })];

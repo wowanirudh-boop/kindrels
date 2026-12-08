@@ -79,7 +79,8 @@ export async function playExpeditionEncounter(
   if (!site || !enc) throw new Error('no expedition is under way');
   const intro =
     enc.phase === 'legendary'
-      ? `${formName(g.db, siteLegendaryForm(g, site))} appears! One throw, no more.`
+      ? // Not "… appears!": the battle opens with "A wild … appeared." (BATTLE-INTRO).
+        `${formName(g.db, siteLegendaryForm(g, site))} blocks the trail. One throw, no more.`
       : 'Something stirs on the trail.';
   await say([intro]);
   const b = prepareExpeditionBattle(g);

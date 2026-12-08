@@ -56,7 +56,7 @@ import { withSlicePlacements } from '../slice/world';
 import { contentAreaSources } from '../world/areas';
 import { AreaCache } from '../world/sim/areaCache';
 import { campaignWorldInputs } from './play';
-import { hallOfTrainer, regionPack } from './regions';
+import { allHalls, hallOfTrainer, regionPack } from './regions';
 import { campaignSightTriggers, sightLine } from './trainers';
 import { veteranize } from './veteranStart';
 
@@ -102,6 +102,8 @@ export interface RegionTestInfo {
    * the line and the trainer challenges. Null when no trainer has such a tile.
    */
   sight: TestSpot | null;
+  /** Beside the master of the region's first hall (`hallSpot`); null without a hall. */
+  hall: TestSpot | null;
 }
 
 declare global {
@@ -121,7 +123,7 @@ export function testAreas(): { ids: string[]; lookup: AreaLookup } {
 }
 
 /** The spot kinds a test start may begin at. */
-export const TEST_SPOTS = ['hub', 'grass', 'trainer', 'sight'] as const;
+export const TEST_SPOTS = ['hub', 'grass', 'trainer', 'sight', 'hall'] as const;
 export type TestSpotKind = (typeof TEST_SPOTS)[number];
 
 const isStandard = (id: RegionId) => (STANDARD_REGION_IDS as readonly string[]).includes(id);
@@ -329,11 +331,34 @@ export function trainerSpot(
   lookup: AreaLookup,
   trainers: ReadonlyMap<TrainerId, TrainerDef>,
 ): TestSpot | null {
-  const rank = (id: string): number | null => {
+  return spotBeside(region, areaIds, lookup, (id) => {
     const def = trainers.get(id as TrainerId);
     if (!def || hallOfTrainer(id)?.hallMasterId === id) return null;
     return def.role === 'route' ? 0 : 1;
-  };
+  });
+}
+
+/**
+ * A free tile next to the master of the region's first hall in story order, facing them (track
+ * BATTLE-INTRO: a hall battle in the browser). The test party is hall-eligible there and no
+ * crest comes first, so talking starts the hall battle. Null when the region has no hall.
+ */
+export function hallSpot(region: RegionId, areaIds: Iterable<string>, lookup: AreaLookup): TestSpot | null {
+  const first = regionPack(region)?.def.hallIds[0];
+  const master = first ? allHallsOf(region).find((h) => h.id === first)?.hallMasterId : undefined;
+  if (!master) return null;
+  return spotBeside(region, areaIds, lookup, (id) => (id === master ? 0 : null));
+}
+
+const allHallsOf = (region: RegionId) => allHalls().filter((h) => h.regionId === region);
+
+/** The best-ranked NPC's free neighbouring tile (lower rank first; null rank: never). */
+function spotBeside(
+  region: RegionId,
+  areaIds: Iterable<string>,
+  lookup: AreaLookup,
+  rank: (id: string) => number | null,
+): TestSpot | null {
   let best: { spot: TestSpot; r: number } | null = null;
   for (const area of regionAreas(region, areaIds, lookup)) {
     const occupied = occupiedBy(area);

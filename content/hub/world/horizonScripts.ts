@@ -61,7 +61,7 @@ const attendants = FACILITIES.map((f) => {
 
 const stewards = TOURNAMENTS.map((t) =>
   talk(`hq-${t.id}`, [
-    say(`${t.name} steward`, 'Sixteen trainers, one cup.', 'Lose once and you are out. Ready?'),
+    say(`${t.name} steward`, 'Sixteen trainers, one cup.', 'The board has the rules. Ready?'),
     board(`tournament:${t.id}`),
   ]),
 );

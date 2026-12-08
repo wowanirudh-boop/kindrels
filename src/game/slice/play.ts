@@ -188,6 +188,8 @@ export interface PlayTestApi {
   trainerBattle(id: string, format: 'singles' | 'doubles'): Promise<string>;
   /** The Calls and combos the player chose in the last battle, turn by turn (track gap-combos). */
   lastCommands(): { calls: string[]; combos: string[] };
+  /** The battle log of the battle on screen, else of the last one (track BATTLE-INTRO). */
+  battleLog(): string[];
 }
 
 declare global {
@@ -308,6 +310,9 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
   let lastBattleSpeed = 0;
   /** The player's commands in the last battle (a test hook reads the Calls and combos used). */
   let lastCommands: TurnCommand[] = [];
+  /** The battle on screen, and the last battle's log (the `battleLog` test hook). */
+  let shownBattle: BattleView | null = null;
+  let lastBattleLog: string[] = [];
 
   let pending: Promise<void> = Promise.resolve();
   const save = (): Promise<void> => {
@@ -369,10 +374,13 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     // rests the partner and offers another try where the player stands.
     const practice = battleTip !== null;
     const tip = battleTip ? showBattleTip(battleTip) : null;
+    shownBattle = view;
     try {
       result = (await view.run()).result;
       lastCommands = result.commandLog.map(([own]) => own);
     } finally {
+      lastBattleLog = view.hud.logLines();
+      shownBattle = null;
       tip?.remove();
       view.dispose();
       game.scene.wake(WORLD_SCENE_KEY);
@@ -1048,6 +1056,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       }),
       trainerBattle: (id, format) =>
         systems ? systems.trainerBattle(id, 'trainer', format) : Promise.resolve('no world'),
+      battleLog: () => shownBattle?.hud.logLines() ?? [...lastBattleLog],
     };
 
   for (const s of game.scene.getScenes(true)) game.scene.stop(s.scene.key);
