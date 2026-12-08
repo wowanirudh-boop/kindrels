@@ -10,3 +10,14 @@ NOTES (running):
 - Classmates intro: 4 names, none visible on screen, 'Ignore Cassia' (Cassia never introduced). "Theo Brandt. You've met me." odd (Theo said assistant earlier; now classmate?) 
 - Travel desk: 5 regions all "levels 1-40" no differentiation (087). "Your partner counts as caught in your first region, so it may battle in its halls" unclear (086).
 - Entering Cradlewater seamless (090).
+- Shop: clear flow (qty menu 1/5), but no item descriptions in shop; "Clearwater Drops" unknown (115).
+- Bag use-on-target UI is good (123-124). Party screen: no stats/moves; clicking member does nothing (099b). Catalog top rows empty (100). Map = node graph, names hidden until visited (146-map2) - helpful; shows hall branching from Stiltmoor.
+- Glasswater Flats: Mudlark Hob trainer talks when you approach, no warning, forced battle. Lost 1st (Lv5 starter vs 2 creatures): lost 120 marks, "You hurry back to the healer" then Mudlark Hob speaks in Cradlewater (speaker not present) (143). Blackout heals whole party free; no visible healer NPC found.
+- Boatwright: "Take a skiff from the rack beside me": rack = unlabeled yellow dot on stall; Enter did nothing until I stood exactly above it facing down (150 vs 155). Got Reed Skiff. No "Next:" update. Stepping onto water auto-uses skiff w/o any message or visual change (158).
+- Sandbar trainer Ada (Bellowpip/Cirrip) beat me: 2nd loss, -120 marks. Marks 1000 -> 260 in ~25 min after 500 spent on orbs.
+- Battle: Call menu (Analyse/Focus/Rally/Withdraw, CP cost) has NO descriptions; Right-arrow can land on foe info card: Enter opens detail panel (Known Moves) 178. Battle log informative (183b). "+1% vs Normal" badge unexplained. Damage numbers + "Strong hit!" banner feel good (171). Frostbite status shown FRB. 
+- 4th move slot changes meaning per creature ("Rest" on Nutgrub) - blind click selected Rest.
+- !!BLOCKER: Menu>Title screen>Continue (same session, no reload) => black screen forever, console: "Cannot read properties of undefined (reading 'x')" (211,212). After browser reload, Continue works and restores position (214). Saved while on water (skiff) - maybe related.
+- Title screen: HUD (Next banner, marks, Menu) still drawn over title after quitting (207-210). Enter on title never activates Continue/New game even when focused (210).
+- Stiltmoor Hall is directly north of the town boardwalk (teal banners); sign: "Stiltmoor Hall: water and grass." Hall door is on south face, easy to walk past (I did). 3 trainers visible inside before leader. No healer found in ~25 min. Lamplighter hint: "catacomb stair up north, across the water ... glow lantern by the catacomb door in the mangrove."
+- Walk speed/NPCs: wandering NPCs block 1-wide planks/paths.
