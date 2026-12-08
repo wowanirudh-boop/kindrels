@@ -460,6 +460,7 @@ export function difficultyCurve(o: CurveOptions): CurveRun {
               difficulty: 'normal',
               regionId: region,
               format,
+              uncut: true,
             },
             `player-${s}`,
           );

@@ -63,6 +63,8 @@ export interface NpcTeamDeps {
    * type is kept.
    */
   keepType?: TypeId;
+  /** False builds the whole authored team even in the first leg (the balance harness's player). */
+  firstLegCut?: boolean;
 }
 
 export class NpcTeamError extends Error {
@@ -333,7 +335,7 @@ export function buildNpcTeam(trainer: TrainerDef, ctx: ScalingCtx, deps: NpcTeam
   const keep = keptMembers(
     forms,
     built.map((k) => k.level),
-    npcTeamSize(trainer, ctx),
+    deps.firstLegCut === false ? trainer.team.members.length : npcTeamSize(trainer, ctx),
     deps.keepType,
   );
   const fielded = keep.map((i) => built[i] as Kindrel);
