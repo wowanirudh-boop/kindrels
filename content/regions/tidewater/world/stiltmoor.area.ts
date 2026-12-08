@@ -1,6 +1,6 @@
 /**
- * Stiltmoor (track T21; world-regions draft §9): the stilt town at the delta mouth. The region
- * gate from the hub opens on the west end of the main boardwalk; the boatwright's counter,
+ * Stiltmoor (track T21; world-regions draft §9): the stilt town at the delta mouth. The main
+ * boardwalk comes in from Cradlewater, the gate village, on the west (track ENTRY-tidewater); the boatwright's counter,
  * where the Reed Skiff is handed over, lies just south of it. The boardwalk runs east into
  * Glasswater Flats. Across the water to the north stand the hall and the stair down to the
  * drowned catacombs.
@@ -27,12 +27,12 @@ export const AREA = defineArea({
     'T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T',
     'T~~~~~HHHH~~~~~~~~~~~~~~~HHHH~~~~~~~~~~~~~~T',
     'T~~~~~HHHH~~~~~~~~~~~~~~~HHHH~~~~~~~~~~~~~~T',
-    'T~HH~~HHHH~~~~~~~~~~~~~~~HHHH~~~~~~~~~~~~~~T',
-    'T~HH~~~=~~~~~~~~~~~~~~~~~~=~~~~~~~~~~~~~~~~T',
-    'TTHH=~~=~~~~~~~~~~~~~~~~~~=~~~~~~~~~~~~~~~~T',
-    'T===========================================',
-    'g===========================================',
-    'T===========================================',
+    'T~HH~~HHHH~~HHHHH~~~~~~~~HHHH~~~~~~~~~~~~~~T',
+    'T~HH~~~=~~~~HHHHH~~~~~~~~~=~~~~~~~~~~~~~~~~T',
+    'TTHH=~~=~~~~kk=kk~~~~~~~~~=~~~~~~~~~~~~~~~~T',
+    '============================================',
+    '============================================',
+    '============================================',
     'TT~~~~=========~~~~=~~~~~~~~~~~=~~~~~~~~~~~T',
     'T~~~~~~kkkkkkk~~~~HHHH~~~~~~~~HHHH~~~~~~~~~T',
     'T~~~~~~HHHHHHH~~~~HHHH~~~~~~~~HHHH~~~~~~~~~T',
@@ -59,7 +59,7 @@ export const AREA = defineArea({
     '                                            ',
     '      rrrr               rrrr               ',
     '      rrrr               rrrr               ',
-    '  rr                                        ',
+    '  rr        rrrrr                           ',
     '  rr                                        ',
     '                                            ',
     '                                            ',
@@ -80,7 +80,6 @@ export const AREA = defineArea({
     '                                            ',
   ],
   warps: [
-    { id: 'hub-gate', x: 0, y: 15, to: { areaId: 'campus', warpId: 'tidewater-arch' }, exit: 'right' },
     { id: 'hall-door', x: 22, y: 5, to: { areaId: 'stiltmoor-hall', warpId: 'entrance' }, exit: 'down' },
     {
       id: 'catacomb-stair',
@@ -90,14 +89,27 @@ export const AREA = defineArea({
       exit: 'down',
     },
   ],
-  gates: [{ id: 'to-hub', x: 0, y: 15, to: { areaId: 'campus', warpId: 'tidewater-arch' }, leadsTo: 'hub' }],
-  seams: [{ edge: 'right', areaId: 'glasswater-flats', offset: 6, range: [14, 17] }],
+  seams: [
+    { edge: 'right', areaId: 'glasswater-flats', offset: 6, range: [14, 17] },
+    // The gate village (Cradlewater) lies west; the hub's east arch opens there.
+    { edge: 'left', areaId: 'cradlewater', offset: -4, range: [14, 17] },
+  ],
   objects: [
     { kind: 'item', id: 'skiff-rack', x: 10, y: 18, itemId: 'reed-skiff', via: 'npc' },
     { kind: 'npc', id: 'boatwright', x: 8, y: 18, facing: 'up' },
     { kind: 'sign', id: 'town-sign', x: 4, y: 13, text: 'Stiltmoor.' },
     { kind: 'sign', id: 'workshop-sign', x: 6, y: 17, text: 'Boatwright: reed skiffs.' },
     { kind: 'sign', id: 'hall-sign', x: 20, y: 6, text: 'Stiltmoor Hall: water and grass.' },
+    // Track ENTRY-tidewater: a store front and the people of the boardwalk.
+    { kind: 'npc', id: 'stiltmoor-shop-clerk', x: 14, y: 13, facing: 'down' },
+    { kind: 'sign', id: 'shop-sign', x: 17, y: 14, text: 'Stiltmoor store: orbs, salves and charms.' },
+    { kind: 'npc', id: 'stilt-carpenter', x: 7, y: 13, facing: 'down' },
+    { kind: 'npc', id: 'dock-crier', x: 22, y: 14, facing: 'down' },
+    { kind: 'npc', id: 'hall-watcher', x: 26, y: 13, facing: 'down' },
+    { kind: 'npc', id: 'fish-seller', x: 19, y: 17, facing: 'up' },
+    { kind: 'npc', id: 'lamp-lighter', x: 31, y: 17, facing: 'up' },
+    { kind: 'npc', id: 'house-mover', x: 36, y: 16, facing: 'up' },
+    { kind: 'npc', id: 'flats-guide', x: 41, y: 14, facing: 'down' },
   ],
   spawn: { x: 2, y: 15, facing: 'right' },
 });

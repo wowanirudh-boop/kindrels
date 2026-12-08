@@ -75,6 +75,8 @@ export const AREA = defineArea({
       y: 7,
       text: 'The old catacombs. No light reaches the galleries.',
     },
+    // Track ENTRY-tidewater: a traveller with tips.
+    { kind: 'npc', id: 'mangrove-traveller', x: 16, y: 26, facing: 'left' },
   ],
   habitats: [
     { habitatId: 'rootwater-reeds', rect: [5, 18, 8, 7] },

@@ -200,10 +200,12 @@ test('new game → partner → a real wild battle in the flats → a catch', asy
   const errors = await open(page, '&seed=1&start=campus,33,11&book=1&items=field-orb:30');
   await openingToPartner(page, 'brimbub');
   expect((await play(page))?.party).toHaveLength(1);
-  // Through the east gate into Stiltmoor, past the arrival.
+  // Through the east gate into Cradlewater (the gate village): its region intro and arrival.
+  await walk(page, 'ArrowRight', async () => (await world(page))?.areaId === 'cradlewater');
+  await talkUntil(page, async () => true);
+  // East through Stiltmoor and along the boardwalk into Glasswater Flats, then up into the saltgrass.
   await walk(page, 'ArrowRight', async () => (await world(page))?.areaId === 'stiltmoor');
   await talkUntil(page, async () => true);
-  // East along the boardwalk into Glasswater Flats, then up into the saltgrass.
   await walk(page, 'ArrowRight', async () => (await world(page))?.areaId === 'glasswater-flats');
   await walk(page, 'ArrowRight', async () => Number((await world(page))?.x ?? 0) >= 33, 60);
   await walk(

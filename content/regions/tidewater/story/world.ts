@@ -15,6 +15,76 @@ import { TIDEWATER_SCENE_HOOKS } from './hooks';
 import { speakerName } from './names';
 import { STARTER_GATE, TIDEWATER_SCENES } from './spine';
 
+/**
+ * The region intro (track ENTRY-tidewater), wrapped around the arrival scene at the gate
+ * village: a short fade and a title box with the region's name, then Wren Alder walks over
+ * from her post and greets the player (the arrival scene, with the first partner when this is
+ * the first region), then three plain pointers: the healer, the first hall and where to train,
+ * and the first goal. Each part runs once, behind its own flag. The pointers live here, not in the
+ * scene, because the story engine's scenes carry no stage directions (`moveActor`, `fade`).
+ */
+export const TIDEWATER_INTRO = {
+  /** Set once the title box has shown. */
+  titleFlag: 'tidewater-intro-title',
+  /** Set once Wren's pointers have played to the end. */
+  seenFlag: 'tidewater-intro-seen',
+  /** The gate village, where the intro plays. */
+  areaId: 'cradlewater',
+  /** The title box: the region's name and one line of flavour. */
+  title: {
+    name: 'Tidewater Delta',
+    line: 'Stilt towns, mangrove channels, and a tide that runs everything.',
+  },
+  /** The greeter's NPC id in Cradlewater, and the path she walks to meet the player at the gate. */
+  greeter: {
+    id: 'wren-alder',
+    name: 'Wren Alder',
+    walk: ['down', 'down'] as const,
+    back: ['up', 'up'] as const,
+  },
+  /** Wren's pointers after the welcome: at most two short lines a box. */
+  pointers: [
+    ['Tired Kindrels? The healer in the mending house, just up there,', 'looks after them for free.'],
+    [
+      'The first hall is in Stiltmoor, next door east: Water and Grass types.',
+      'Catch a friend on Glasswater Flats and train a little first.',
+    ],
+    ['Your first goal: walk east to Stiltmoor.', 'Get a skiff from the boatwright, then try the hall.'],
+  ] as readonly (readonly string[])[],
+} as const;
+
+const I = TIDEWATER_INTRO;
+
+/** The fade and title box, once. */
+function introTitle(): EventCmd[] {
+  return [
+    when(`!${I.titleFlag}`, [
+      { cmd: 'fade', to: 'out', ms: 300 },
+      { cmd: 'fade', to: 'in', ms: 500 },
+      { cmd: 'say', speaker: I.title.name, lines: [I.title.line] },
+      setFlag(I.titleFlag),
+    ]),
+    // Wren walks over from her post beside the gate (C1b's walking NPCs).
+    when(`!${I.seenFlag}`, [
+      { cmd: 'moveActor', actor: I.greeter.id, path: [...I.greeter.walk] },
+      { cmd: 'face', actor: I.greeter.id, dir: 'left' },
+      { cmd: 'face', actor: 'player', dir: 'right' },
+    ]),
+  ];
+}
+
+/** Wren's pointers and her walk back to her post, once. */
+function introPointers(): EventCmd[] {
+  return [
+    when(`!${I.seenFlag}`, [
+      ...I.pointers.map((lines): EventCmd => ({ cmd: 'say', speaker: I.greeter.name, lines: [...lines] })),
+      setFlag(I.seenFlag),
+      { cmd: 'moveActor', actor: I.greeter.id, path: [...I.greeter.back] },
+      { cmd: 'face', actor: I.greeter.id, dir: 'down' },
+    ]),
+  ];
+}
+
 /** A world trigger, in the shape of the script engine's `TriggerDef`. */
 export type StoryWorldTrigger = {
   id: string;
@@ -54,7 +124,12 @@ export function tidewaterStoryTriggers(o: StoryWorldOptions = {}): StoryWorldTri
     if (!hook) throw new Error(`scene "${s.id}" names an unknown hook "${hookId}"`);
     const seen = seenFlag(s.id);
     const gate = `(${s.when}) && !${seen}`;
-    const script = [when(gate, [...withSpeakerNames(adjust(s.script, o), speakerName), setFlag(seen)])];
+    const body = [...withSpeakerNames(adjust(s.script, o), speakerName), setFlag(seen)];
+    // The arrival at the gate village is the region intro's centre.
+    const script =
+      s.id === 'tidewater-arrival'
+        ? [when(gate, [...introTitle(), ...body, ...introPointers()])]
+        : [when(gate, body)];
     const base = { id: `story-${s.id}`, region: 'tidewater' as const, when: gate, script };
     out.push(
       hook.where === 'area'

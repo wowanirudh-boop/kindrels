@@ -2,7 +2,7 @@
  * Tidewater Delta, "The Sluice" (bible §4.2): the five-beat spine, the championship lead-in
  * and the handoff.
  *
- *   Arrival       tidewater-arrival          Stiltmoor; the first region's partner; arrival slot
+ *   Arrival       tidewater-arrival          Cradlewater (the gate village); first partner; arrival slot
  *   Problem       tidewater-guild            Marsh, the sluices, the Ministry's offer (Dominion, in part)
  *                 tidewater-order-cell       Teague's cell in the customs cellars
  *   Escalation    tidewater-catacomb-flood   the flood and the rescue; mid slot
@@ -79,34 +79,40 @@ const arrival = scene('tidewater-arrival', R, 'true', [
     [
       say(
         'wren-alder',
-        'Mind the planks, they bounce. Welcome to Stiltmoor.',
+        'Mind the planks, they bounce. Welcome to Cradlewater!',
         'You must be the Atlas student.',
       ),
     ],
     [
       say(
         'wren-alder',
-        'An Atlas student with a few regions behind you. Word travels by boat here.',
-        'Welcome to Stiltmoor.',
+        'A student with a few regions behind you. Word travels by boat here.',
+        'Welcome to Cradlewater.',
       ),
     ],
-    [say('wren-alder', 'You’re the one from the rankings! Welcome to Stiltmoor.', 'Mind the planks anyway.')],
+    [
+      say(
+        'wren-alder',
+        'You’re the one from the rankings! Welcome to Cradlewater.',
+        'Mind the planks anyway.',
+      ),
+    ],
   ),
   when(STARTER_GATE, [
-    say('wren-alder', 'The professor wrote ahead. Every Atlas student is introduced to someone young.'),
-    say('wren-alder', 'Our nursery is under the boardwalk. Go slowly. Let them come to you.'),
+    say('wren-alder', 'The professor wrote ahead. You need a partner, and our nursery has three.'),
+    say('wren-alder', 'They live in the shallows behind me. Go slowly. Let them come to you.'),
     emit(STARTER_OFFER_EVENT, { region: R }),
     say('wren-alder', 'There. It chose you back. That’s how it should be.'),
   ]),
   say(
     'wren-alder',
-    'Our hatchlings grow up in the mangrove silt. Every spring tide brings more of it,',
-    'and every spring tide takes a few houses too.',
+    'This is the delta: stilt towns, mangroves and channels.',
+    'Most roads here are boardwalks or water.',
   ),
   say(
     'wren-alder',
-    'The guild is building sluice gates to stop the floods. Someone keeps jamming them.',
-    'Ask at the Lantern Market if you want the long version.',
+    'Spring tides flood our houses. The guild is building gates to stop it.',
+    'Someone keeps jamming them. Marsh, at Lantern Market, wants help. Take a skiff.',
   ),
   rivalSlot('arrival'),
   ...flavourAfterSlot(),
@@ -137,6 +143,11 @@ const guild = scene('tidewater-guild', R, TW.arrived, [
     'Our watch saw reed-packers going into the old customs cellars at night.',
     'Would you take a look? I pay in fish. Good fish.',
   ),
+  say(
+    'marsh',
+    'The cellars are under the old customs house, on Eveningtide Flats.',
+    'Take your skiff south from Glasswater.',
+  ),
   setFlag(TW.guildMet),
 ]);
 
@@ -161,6 +172,7 @@ const orderCell = scene('tidewater-order-cell', R, TW.guildMet, [
     say('teague', 'You battle like the tide. Doesn’t make you right.'),
   ]),
   say('teague', 'Go home, Atlas student. The gates won’t hold. I’ll see to that.'),
+  say('teague', 'Start with the old sluice by the Stiltmoor catacomb stair. It’s weak already.'),
   setFlag(TW.orderMet),
 ]);
 
@@ -193,6 +205,7 @@ const flood = scene('tidewater-catacomb-flood', R, TW.orderMet, [
   ),
   rivalSlot('mid'),
   ...flavourAfterSlot(),
+  say('foreman-dace', 'The water’s dropping fast. Have a look at the far east wall before you go.'),
   setFlag(TW.rescueDone),
 ]);
 
@@ -269,8 +282,20 @@ const resolution = scene('tidewater-resolution', R, TW.teagueBeaten, [
   choose(
     ['Good deal.', 'Twice as much?'],
     [
-      [say('marsh', 'Best I’ve made. Don’t tell anyone.')],
-      [say('marsh', 'Floods cost more. I did the sums. Twice.')],
+      [
+        say(
+          'marsh',
+          'Best I’ve made. Don’t tell anyone.',
+          'Now go win the championship at the Delta Crown arena.',
+        ),
+      ],
+      [
+        say(
+          'marsh',
+          'Floods cost more. I did the sums. Twice.',
+          'Now go win the championship at the Delta Crown arena.',
+        ),
+      ],
     ],
   ),
   say('surveyor-hollin', 'As you like. The Ministry is patient.'),
@@ -334,10 +359,11 @@ const mill = scene('tidewater-upriver-mill', R, TW.arrived, [
     [say('mill-keeper', 'The travelling student. Heard of you. Mind the wheel anyway.')],
     [say('mill-keeper', 'Well. A ranked trainer at my mill. The wheel’s still not impressed.')],
   ),
+  say('mill-keeper', 'Floods reach us second. The wheel turns in mud for a month after.'),
   say(
     'mill-keeper',
-    'Floods reach us second. The wheel turns in mud for a month after.',
-    'Gates downstream would suit me. So would the silt, for the fields. Weather’s never simple.',
+    'Gates downstream would suit me. So would the silt, for my fields.',
+    'Weather’s never simple.',
   ),
 ]);
 

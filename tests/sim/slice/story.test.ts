@@ -139,7 +139,7 @@ describe('chapter 0 and the first partner', () => {
 
     // Tidewater: the arrival plays, and no second offer comes.
     const prompts = log.prompts.length;
-    scripts.enterArea('stiltmoor');
+    scripts.enterArea('cradlewater');
     await scripts.idle();
     expect(log.prompts).toHaveLength(prompts);
     expect(flag(g, 'tidewater-arrived')).toBe(true);
@@ -198,7 +198,7 @@ describe('chapter 0 and the first partner', () => {
 
     const log: Log = { said: [], battles: [], prompts: [] };
     const scripts = scriptsFor(g, log);
-    scripts.enterArea('stiltmoor');
+    scripts.enterArea('cradlewater');
     await scripts.idle();
     expect(log.prompts).not.toContain(STARTER_PROMPT);
     expect(g.party()).toHaveLength(1);

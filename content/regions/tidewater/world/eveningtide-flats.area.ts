@@ -109,6 +109,8 @@ export const AREA = defineArea({
     },
     { kind: 'sign', id: 'lighthouse-sign', x: 47, y: 11, text: 'The tidal lighthouse.' },
     { kind: 'sign', id: 'sluice-sign', x: 35, y: 7, text: 'The sluice weir.' },
+    // Track ENTRY-tidewater: a traveller with tips.
+    { kind: 'npc', id: 'lighthouse-hiker', x: 28, y: 12, facing: 'right' },
   ],
   habitats: [
     { habitatId: 'eveningtide-saltgrass', rect: [4, 8, 12, 6] },
