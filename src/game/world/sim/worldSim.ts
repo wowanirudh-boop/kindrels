@@ -81,7 +81,8 @@ export interface WorldSimListeners {
   /** A finished step (the `step` world event: distance in tiles). */
   stepEnd?(e: { areaId: AreaId; x: number; y: number; distance: number }): void;
   areaChange?(e: AreaChangeEvent): void;
-  blocked?(e: { dir: Direction; reason: WorldBlock; gate?: CompiledGate }): void;
+  /** `capability`: the travel capability a `capability` block needs (FIX-PROGRESS: the block says why). */
+  blocked?(e: { dir: Direction; reason: WorldBlock; gate?: CompiledGate; capability?: Capability }): void;
 }
 
 export interface WorldSimOptions {
@@ -412,7 +413,9 @@ export class WorldSim {
     }
     if (!r.ok) {
       this.lastBlock = r.reason;
-      listeners?.blocked?.({ dir, reason: r.reason });
+      listeners?.blocked?.(
+        r.capability ? { dir, reason: r.reason, capability: r.capability } : { dir, reason: r.reason },
+      );
       return false;
     }
     const gate = gateAt(area, r.x, r.y);
