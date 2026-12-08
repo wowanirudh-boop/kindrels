@@ -103,7 +103,7 @@ export function showGrowthPanel(kit: Kit, g: GrowthEntry): Promise<void> {
   });
 }
 
-/** One card over the field: name, level, types, the labelled XP bar and the XP gained. */
+/** One card over the field: name, level, types, the labelled XP bar, the XP and the EP gained. */
 function card(g: GrowthEntry): {
   el: HTMLElement;
   fill: HTMLElement;
@@ -141,6 +141,10 @@ function card(g: GrowthEntry): {
       track,
       h('span', { class: 'kb-grow__gain' }, bt('grow.xpGain', { xp: g.xp })),
     ),
+    // EP gained beside the XP (track EVO): EP is what evolution spends.
+    g.ep > 0
+      ? h('div', { class: 'kb-grow__ep', dataset: { ep: String(g.ep) } }, bt('grow.epGain', { ep: g.ep }))
+      : null,
     burst,
   );
   return { el, fill, level, burst };

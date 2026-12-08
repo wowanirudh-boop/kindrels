@@ -15,12 +15,14 @@ import type { PlacedTrainer, TrainerSpot } from './defs';
 import { FIRST_WILDS_FACTION_TRAINERS } from './factions';
 import { FIRST_WILDS_HALL_IDS, FIRST_WILDS_HALLS } from './halls';
 import { FIRST_WILDS_ROUTE_TRAINERS } from './routes';
+import { FIRST_WILDS_STORY_TRAINER_DEFS } from './story';
 
 export * from './championship';
 export * from './defs';
 export * from './factions';
 export * from './halls';
 export * from './routes';
+export * from './story';
 
 /** Every placed trainer: routes and towns, halls (master first), the faction, the staff. */
 export const FIRST_WILDS_PLACED: readonly PlacedTrainer[] = [
@@ -31,7 +33,11 @@ export const FIRST_WILDS_PLACED: readonly PlacedTrainer[] = [
   FIRST_WILDS_CHAMPION,
 ];
 
-export const FIRST_WILDS_TRAINERS: readonly TrainerDef[] = FIRST_WILDS_PLACED.map((p) => p.def);
+/** Every First Wilds trainer: the placed ones, then those only story scenes battle (./story). */
+export const FIRST_WILDS_TRAINERS: readonly TrainerDef[] = [
+  ...FIRST_WILDS_PLACED.map((p) => p.def),
+  ...FIRST_WILDS_STORY_TRAINER_DEFS,
+];
 
 export const FIRST_WILDS_TRAINER_MAP: ReadonlyMap<TrainerId, TrainerDef> = new Map(
   FIRST_WILDS_TRAINERS.map((t) => [t.id, t]),

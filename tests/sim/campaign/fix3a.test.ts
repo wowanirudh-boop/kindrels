@@ -61,7 +61,12 @@ describe('a trainer says a battle is coming before it starts (FIX3a)', () => {
   const firstSayBeforeBattle = (script: readonly Cmd[]): Cmd | undefined => {
     const all = flat(script);
     const b = all.findIndex((c) => c.cmd === 'battle');
-    return b < 0 ? undefined : [...all.slice(0, b)].reverse().find((c) => c.cmd === 'say');
+    // The trainer's own last line (a narrator's line, such as PERFBAL's doubles explanation, has no speaker).
+    return b < 0
+      ? undefined
+      : [...all.slice(0, b)]
+          .reverse()
+          .find((c) => c.cmd === 'say' && (c as { speaker?: string }).speaker !== undefined);
   };
 
   it('every talk-to challenge opens with the battle line', () => {

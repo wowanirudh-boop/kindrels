@@ -6,7 +6,7 @@
  *   Problem       terrace-keepers          Varrow and the Elder; the visiting scholars (Ascendancy, in part)
  *                 terrace-continuum        Ness and his rig in the ice caves
  *   Escalation    terrace-ice-dam          the dam cracks; Ropehang and Stepvale evacuate; mid slot
- *   (clue)        terrace-elder-crystal    the Elder's crystal: `elder-resonance`
+ *   (clue)        terrace-elder-crystal    the Elder's crystal: `elder-resonance`; the Elder, roused, is fought
  *   Confrontation terrace-acolyte          Ness's lead acolyte, in the ice caves
  *                 terrace-confrontation    Ness himself; stance choice
  *   Resolution    terrace-resolution       the rig off, the lake drained; dinner, not the machine; story done
@@ -22,6 +22,7 @@ import type { StoryScene } from '../../../../src/contracts/story';
 import {
   battle,
   byTier,
+  championshipMarker,
   choose,
   clearFlag,
   clue,
@@ -44,6 +45,8 @@ export const TR = {
   continuumMet: 'terrace-continuum-met',
   evacuated: 'terrace-evacuated',
   clue: 'terrace-clue',
+  /** The Elder, roused by the rig's hum, is calmed in a story battle (bible §1 rule 6). */
+  elderCalmed: 'terrace-elder-calmed',
   acolyteBeaten: 'terrace-acolyte-beaten',
   heard: 'terrace-stance-heard',
   opposed: 'terrace-stance-opposed',
@@ -67,15 +70,20 @@ export const STARTER_OFFER_EVENT = 'starter-offer';
 export const STARTER_GATE = `${STORY_COUNT} == 0`;
 
 /**
- * Placeholder trainer ids (trainer data is the trainers track's). The championship battle stands
- * in for the 64-trainer bracket until the competition flow exists; its win sets the world's
- * championship flag.
+ * The trainers the scenes battle, by the ids the game's trainer db holds (track GAP-STORYIDS;
+ * every story battle is checked in tests/sim/story-runtime/storyTrainerIds.test.ts). The championship
+ * battle names a marker, not a trainer: the game runs the venue's registrar in its place (the
+ * real bracket, High Council and final stage), whose win sets the world's championship flag.
+ * The acolyte, the lead acolyte and Ness are the Continuum's own trainers (trainers/factions.ts).
  */
 export const TERRACE_TRAINERS = {
-  acolyte: 'terrace-continuum-acolyte',
-  leadAcolyte: 'terrace-lead-acolyte',
-  ness: 'terrace-ness',
-  championship: 'terrace-championship-final',
+  acolyte: 'te-continuum-dena',
+  leadAcolyte: 'te-continuum-maren',
+  ness: 'te-continuum-ness',
+  /** The Elder (track LEGENDS: content/endgame/storyLegendaries.ts). */
+  elder: 'terrace-elder',
+  /** The venue's registrar: the game runs the real championship in this battle's place. */
+  championship: championshipMarker(R),
 } as const;
 
 const arrival = scene('terrace-arrival', R, 'true', [
@@ -267,7 +275,7 @@ const elderCrystal = scene('terrace-elder-crystal', R, TR.evacuated, [
   say('varrow', 'Come. Quietly. You should see what we have never shown a guest.'),
   say(
     'varrow',
-    'Look at its shoulders, where the scales part.',
+    'Look at its shoulders, where the moss parts.',
     'Crystal, grown into it, the way a tree grows round a nail.',
   ),
   say(
@@ -276,6 +284,15 @@ const elderCrystal = scene('terrace-elder-crystal', R, TR.evacuated, [
     'The scholars called it Astra crystal, when they thought I wasn’t listening.',
   ),
   say('varrow', 'Listen. It hums. And it hums in time with the doctor’s machine.'),
+  say('varrow', 'It is waking. It does not know you. Hold it, gently, until the hum lets go of it.'),
+  battle(TERRACE_TRAINERS.elder, 'boss', [
+    say(
+      'varrow',
+      'There. It knows itself again.',
+      'Four centuries, and that is the first time it has fought.',
+    ),
+    setFlag(TR.elderCalmed),
+  ]),
   choose(
     ['Sketch the crystal.', 'Ask what it means.'],
     [

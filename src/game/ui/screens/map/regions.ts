@@ -5,9 +5,11 @@
  * game's area registration does (`import.meta.glob`), picking exports by shape. The areas come
  * from `contentAreaSources()`.
  */
+
 import { REGION_IDS, type RegionId } from '../../../../contracts/ids';
 import type { AreaKind, Climate, HabitatDef, RegionDef } from '../../../../contracts/world';
 import type { AreaSource } from '../../../../engine/world/format';
+import { allHabitats } from '../../../campaign/regions';
 import { contentAreaSources } from '../../../world/areas';
 
 /** Play order on the world view: the five standard regions, then the three advanced ones. */
@@ -70,7 +72,7 @@ export function mapAreas(sources: ReadonlyMap<string, AreaSource>): Map<string, 
 
 let cached: WorldData | null = null;
 
-/** The regions, areas and habitats authored under content/ (collected once). */
+/** The regions and areas authored under content/, and the game's habitats (collected once). */
 export function worldData(): WorldData {
   if (cached) return cached;
   const regions = new Map<RegionId, RegionDef>();
@@ -79,11 +81,9 @@ export function worldData(): WorldData {
   for (const path of Object.keys(regionMods).sort())
     for (const v of Object.values(regionMods[path] as Record<string, unknown>))
       if (isRegionDef(v)) regions.set(v.id, v);
-  const habitatMods = import.meta.glob('../../../../../content/regions/*/habitats/*.ts', { eager: true });
-  for (const path of Object.keys(habitatMods).sort())
-    for (const v of Object.values(habitatMods[path] as Record<string, unknown>))
-      if (Array.isArray(v))
-        for (const x of v) if (isHabitatDef(x) && !habitats.has(x.id)) habitats.set(x.id, x);
+  // The game's wild tables (the region packs): the authored first-stage slots plus the rare
+  // evolved layer (track EVO), so the Catalog and the Map list where evolved forms live too.
+  for (const x of allHabitats()) if (isHabitatDef(x) && !habitats.has(x.id)) habitats.set(x.id, x);
   cached = { regions, areas: mapAreas(contentAreaSources()), habitats };
   return cached;
 }

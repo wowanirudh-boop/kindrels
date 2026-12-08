@@ -44,6 +44,7 @@ import {
 } from '../effects/talents';
 import { classPassive } from '../features/classes';
 import type { BattleFeatureOptions } from '../features/options';
+import { restrictSetup } from '../features/restrictions';
 import { type FeatureEvent, FeatureRuntime, type PlannedTurn } from '../features/runtime';
 import { initField } from '../field/state';
 import { effectiveness } from '../types/effectiveness';
@@ -69,6 +70,7 @@ import {
   isAble,
   type KindrelState,
   maxHp,
+  ownsForSlot,
   type SideState,
   slotOf,
   zeroStages,
@@ -109,7 +111,8 @@ export function simulateBattle(
   data: BattleData,
   options: SimulateOptions,
 ): Simulation {
-  return new CoreBattle(setup, agents, data, options).run();
+  // A restricted battle's limits apply to both sides before the first turn (§17 v0.35).
+  return new CoreBattle(restrictSetup(setup, data), agents, data, options).run();
 }
 
 /** Binds an RNG implementation to the `RunBattle` contract. */
@@ -525,7 +528,20 @@ class CoreBattle {
       target = guardian;
       guard = GUARD_ALLY_MUL;
     }
+    // The guard objective's cover rule: the ward cannot be focused two turns running.
+    const cover = guardian || spread ? null : this.features.wardCover(user, aimed);
+    if (cover) {
+      this.emit({
+        kind: 'redirect',
+        who: this.who(user),
+        from: this.who(aimed),
+        to: this.who(cover),
+        cause: 'guardAlly',
+      });
+      target = cover;
+    }
     const damage = this.hit(user, target, { ...spec, spread: spread ? SPREAD_MUL : 1, guard });
+    if (damage !== null && !spread) this.features.wardHit(user, target);
     return damage === null ? null : { target, damage };
   }
 
@@ -686,6 +702,13 @@ class CoreBattle {
     const empty: SlotIndex[] = [];
     for (let slot = 0; slot < this.activePerSide; slot++)
       if (s.active[slot] === null) empty.push(slot as SlotIndex);
+    // A cooperative side: a slot is refilled only from its own trainer's able bench.
+    if (s.owners)
+      return empty.filter((slot) =>
+        s.roster.some(
+          (ks) => isAble(ks) && !s.active.includes(ks.rosterIndex) && ownsForSlot(s, slot, ks.rosterIndex),
+        ),
+      );
     return empty.slice(0, bench);
   }
 
@@ -716,9 +739,11 @@ class CoreBattle {
         const ok =
           chosen.length === slots.length &&
           new Set(chosen).size === chosen.length &&
-          chosen.every((i) => {
+          chosen.every((i, n) => {
             const ks = side.roster[i];
-            return ks !== undefined && isAble(ks) && !side.active.includes(i);
+            // A cooperative side: each trainer replaces only with its own Kindrels.
+            const mine = ownsForSlot(side, slots[n] as number, i);
+            return ks !== undefined && isAble(ks) && !side.active.includes(i) && mine;
           });
         if (!ok) throw new IllegalCommandError(`side ${s}: illegal replacement ${JSON.stringify(chosen)}`);
         picks[s] = chosen;
@@ -999,6 +1024,7 @@ function initSide(setup: BattleSetup, side: SideId, activePerSide: number): Side
     active: Array.from({ length: activePerSide }, () => null),
     switches: 0,
     cp: setup.rules.cp.start,
+    ...(setup.sides[side].owners ? { owners: [...(setup.sides[side].owners as number[])] } : {}),
     roster: setup.sides[side].roster.map((bk, rosterIndex) => {
       const k = structuredClone(bk);
       k.hp = Math.max(0, Math.min(k.stats.hp, k.hp));

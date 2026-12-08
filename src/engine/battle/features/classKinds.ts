@@ -23,6 +23,7 @@
 import type { VolatileStatusId } from '../../../contracts/statuses';
 import { type Check, checks, intIn, known } from '../effects/checks';
 import type { EffectKindDef } from '../effects/registry';
+import { HAZARD_GUARD_KIND } from '../effects/runtime';
 
 const mulIn =
   (lo: number, hi: number): Check =>
@@ -44,6 +45,8 @@ export const WITHDRAW_FOLLOW_UP_KIND = 'withdrawFollowUp';
 export const FIELD_TURNS_ADD_KIND = 'fieldTurnsAdd';
 export const ITEM_USES_ADD_KIND = 'itemUsesAdd';
 export const CP_COST_SET_KIND = 'cpCostSet';
+/** The Warden's field perk: no damage from battle hazards (entry hazards, sandstorm chip). */
+export { HAZARD_GUARD_KIND } from '../effects/runtime';
 
 export const CLASS_EFFECT_KINDS: readonly EffectKindDef[] = [
   {
@@ -85,6 +88,14 @@ export const CLASS_EFFECT_KINDS: readonly EffectKindDef[] = [
     apply(ctx, spec) {
       if (ctx.target) ctx.host.features.powerBoost?.(ctx.target, spec.mul as number);
     },
+  },
+  {
+    // Owner decision v0.68: the Warden's field perk. The side's Kindrels take no damage from
+    // entry hazards (shards, caltrops) or sandstorm chip; read by the effect runtime.
+    kind: HAZARD_GUARD_KIND,
+    sources: ['talent', 'class'],
+    order: 87,
+    validate: checks(known()),
   },
   {
     kind: 'cureVolatiles',

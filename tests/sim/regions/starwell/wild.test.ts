@@ -20,6 +20,7 @@ import type { FormId } from '../../../../src/contracts/ids';
 import { CLIMATES, type Climate, type FieldWeather } from '../../../../src/contracts/world';
 import { CLIMATE_WEATHER } from '../../../../src/engine/world/encounters/weather';
 import { validateRegion } from '../../../../src/engine/world/validate';
+import { regionPack } from '../../../../src/game/campaign/regions';
 import { planCatalogs, slotForms } from '../../../../tools/family-data/catalog';
 import { loadBriefs, loadPlan } from '../../../../tools/family-data/main';
 import { CATALOG_FORMS, compileAll, form, SOURCES } from './_region';
@@ -34,14 +35,20 @@ const BRIEF = new Map<string, FamilyHabitatBrief>(
   ),
 );
 
-const SLOT_FORMS = new Set(STARWELL_HABITATS.flatMap((h) => h.slots.map((s) => s.formId)));
+/**
+ * The game's Starwell tables: the authored first-stage slots plus the rare evolved layer (track
+ * EVO; integrator ruling: region tests read the region pack).
+ */
+const PACK_HABITATS = regionPack('starwell')?.habitats ?? STARWELL_HABITATS;
+const SLOT_FORMS = new Set(PACK_HABITATS.flatMap((h) => h.slots.map((s) => s.formId)));
+/** Obtained only wild (a first stage): it must spawn in Starwell itself. */
+const onlyWild = (id: FormId) => form(id).obtain.includes('wild') && !form(id).obtain.includes('evolution');
 
 /**
- * Catalog forms the region cannot yet give: both evolve only in starfall weather, and no
- * Starwell climate or zone rolls starfall (`CLIMATE_WEATHER`; R3's areas set no zone weather).
- * The fix is a starfall weather zone in Starwell's world (R3's files), reported in the PR.
+ * Catalog forms the region cannot yet give. Both starfall evolutions (hauntumbra, trancillow)
+ * were gaps until track EVO gave the Observatory Range summit a starfall weather zone.
  */
-const KNOWN_GAPS = ['hauntumbra', 'trancillow'];
+const KNOWN_GAPS: string[] = [];
 
 /** Weathers the region's climates and zones can roll. */
 function regionWeathers(): Set<FieldWeather> {
@@ -76,7 +83,7 @@ describe('Starwell wild tables', () => {
 
   it('spawns only catalog forms that may be caught wild, in a climate their brief lives in', () => {
     const problems: string[] = [];
-    for (const h of STARWELL_HABITATS)
+    for (const h of PACK_HABITATS)
       for (const s of h.slots) {
         const f = form(s.formId);
         if (!CATALOG_FORMS.has(s.formId)) problems.push(`${h.id}: ${s.formId} is not in the catalog`);
@@ -92,12 +99,12 @@ describe('Starwell wild tables', () => {
   });
 
   it('places every wild catalog form somewhere', () => {
-    const wild = [...CATALOG_FORMS].filter((id) => form(id).obtain.includes('wild'));
+    const wild = [...CATALOG_FORMS].filter(onlyWild);
     expect(wild.filter((id) => !SLOT_FORMS.has(id))).toEqual([]);
     expect(wild).toHaveLength(82);
   });
 
-  it('lets the player obtain every catalog form as its obtain says (two named gaps)', () => {
+  it('lets the player obtain every catalog form as its obtain says (no gaps)', () => {
     const weathers = regionWeathers();
     const climates = new Set<Climate>(CLIMATES.filter((c) => STARWELL_REGION.climateMap[c].length > 0));
     const hasUnderground = STARWELL_HABITATS.some((h) => h.underground);

@@ -76,7 +76,21 @@ function count(
     });
 }
 
-export function validateCatalogCounts(db: CatalogView, rules: CatalogRules): CatalogIssue[] {
+/**
+ * Forms the design document's count leaves out (track CATALOG): content that exists but is in no
+ * catalog by design, such as the pilot families kept as extras. They are not counted in the
+ * totals, are not reported as uncatalogued, and are reported if a catalog lists them.
+ */
+export interface CatalogCountOptions {
+  outside?: ReadonlySet<FormId>;
+}
+
+export function validateCatalogCounts(
+  db: CatalogView,
+  rules: CatalogRules,
+  options: CatalogCountOptions = {},
+): CatalogIssue[] {
+  const outside = options.outside ?? new Set<FormId>();
   const issues: CatalogIssue[] = [];
   for (const regionId of rules.regions)
     if (!db.catalogs.has(regionId))
@@ -104,6 +118,13 @@ export function validateCatalogCounts(db: CatalogView, rules: CatalogRules): Cat
           regionId: r,
           formId: id,
           message: `${r} lists unknown form ${id}`,
+        });
+      if (outside.has(id))
+        issues.push({
+          code: 'outside-form-in-catalog',
+          regionId: r,
+          formId: id,
+          message: `${r} lists ${id}, a form declared outside the catalog`,
         });
     }
     count(issues, 'region-size', `${r} catalog size`, seen.size, rules.formsPerRegion, r);
@@ -143,11 +164,15 @@ export function validateCatalogCounts(db: CatalogView, rules: CatalogRules): Cat
         });
     }
   }
-  for (const id of db.forms.keys())
+  let counted = 0;
+  for (const id of db.forms.keys()) {
+    if (outside.has(id)) continue;
+    counted++;
     if (!membership.has(id))
       issues.push({ code: 'uncatalogued-form', formId: id, message: `${id} is in no catalog` });
+  }
 
-  count(issues, 'total-forms', 'distinct forms', db.forms.size, rules.totalForms);
+  count(issues, 'total-forms', 'distinct forms', counted, rules.totalForms);
   count(issues, 'total-exclusive', 'exclusive forms', exclusive, rules.totalExclusive);
   count(issues, 'total-shared', 'shared forms', shared, rules.totalShared);
   count(issues, 'shared-entries', 'shared entries', sharedEntries, rules.sharedEntries);

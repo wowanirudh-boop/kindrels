@@ -1,5 +1,5 @@
 /**
- * Crafting recipes (the Artificer's field perk: "crafts catalysts and capture orbs"; design
+ * Crafting recipes (formerly the Artificer's field perk; owner decision v0.68 replaced crafting with store prices and catalyst finds, so no game screen uses these; design
  * document §20). Minerals from excavation go in, orbs or catalysts come out. `craft` in
  * src/engine/progression/items applies one. Only the Artificer crafts (`CRAFTING_CLASS`), as
  * primary or secondary class.

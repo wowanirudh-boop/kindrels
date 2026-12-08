@@ -109,6 +109,8 @@ export const AREA = defineArea({
     { kind: 'npc', id: 'ember-pilgrim', x: 5, y: 14, facing: 'down' },
     // NPC-REGION: living NPCs (gifts, the quest, pickups).
     pickup(46, 1, 'deep-salve'),
+    // A catalyst find (track EVO): starfall-shard for a catalyst evolution of a family living here.
+    pickup(45, 1, 'starfall-shard'),
     pickup(46, 13, 'damp-moss', { hidden: true }),
   ],
   habitats: [

@@ -15,6 +15,7 @@
  * (five standard regions and two advanced ones completed). The first route sits low in the
  * band and the later routes, the landmarks and the caverns climb towards its top.
  */
+
 import type { RelLevel } from '../../../../src/contracts/bands';
 import type { FormId, HabitatId, RegionId } from '../../../../src/contracts/ids';
 import type { Provenance } from '../../../../src/contracts/provenance';
@@ -26,6 +27,7 @@ import type {
   Rarity,
   RegionCatalog,
 } from '../../../../src/contracts/world';
+import { regionCatalog } from '../../../catalog/regions';
 
 /** Regions completed before First Wilds is entered: five standard and two advanced. */
 export const FIRST_WILDS_COMPLETED = 7;
@@ -286,15 +288,10 @@ export const FIRST_WILDS_HABITATS: readonly HabitatDef[] = [
 ];
 
 /**
- * The forms the region spawns, as a catalog for the world validators. The full region catalog
- * (wild, evolved and legendary forms) is the catalog plan's; tests/sim/regions/first-wilds
- * checks that every slot here is in it and that every catalog form is obtainable.
+ * The region's catalog: the registered regional catalog (`CONTENT.catalogs`, built in
+ * `content/catalog/regions.ts`; track CATALOG), which holds every spawned form.
  */
-export const FIRST_WILDS_WILD_CATALOG: RegionCatalog = {
-  regionId: region,
-  exclusive: [],
-  shared: [...new Set(FIRST_WILDS_HABITATS.flatMap((h) => h.slots.map((s) => s.formId)))],
-};
+export const FIRST_WILDS_WILD_CATALOG: RegionCatalog = regionCatalog(region);
 
 /** The R8 name of the same catalog, kept for existing imports. */
 export const FIRST_WILDS_STAND_IN_CATALOG: RegionCatalog = FIRST_WILDS_WILD_CATALOG;

@@ -18,7 +18,16 @@ import type {
   TypeId,
 } from './ids';
 import type { ItemDef } from './item';
-import type { ComboDef, EffectSpec, EquippedMove, MoveDef, PlayerCombo, Target, TriggerSpec } from './move';
+import type {
+  ComboDef,
+  EffectSpec,
+  EquippedMove,
+  MoveCategory,
+  MoveDef,
+  PlayerCombo,
+  Target,
+  TriggerSpec,
+} from './move';
 import type { Rng } from './rng';
 import type { MajorStatusId, VolatileStatusId } from './statuses';
 import type { TypeChart } from './typechart';
@@ -64,7 +73,13 @@ export interface BattleEnvironment {
 /** How a battle is won (§17 formats: standard, guard an ally, survive, boss). */
 export type BattleObjective =
   | { kind: 'defeatAll' }
-  | { kind: 'guardAlly'; side: SideId; slot: SlotIndex }
+  /**
+   * Keep the Kindrel in `slot` standing. With `cover` (track ENDGAME), the ward cannot be
+   * focused: once an opponent's single-target hit lands on it, further opponents'
+   * single-target hits aimed at it that turn and the next strike its partner instead (spread
+   * hits still reach it).
+   */
+  | { kind: 'guardAlly'; side: SideId; slot: SlotIndex; cover?: boolean }
   /** `side` lasts `turns` turns with a Kindrel standing (default side 0). */
   | { kind: 'survive'; turns: number; side?: SideId };
 
@@ -80,6 +95,26 @@ export interface CpRules {
 }
 
 export type ItemPolicy = { kind: 'unlimited' } | { kind: 'none' } | { kind: 'capped'; perBattle: number };
+
+/**
+ * A restricted battle's move and command limits (§17 v0.35 "restricted battles"; track
+ * ENDGAME). Applied to both sides when the setup is built (`restrictSetup` in the engine):
+ * sealed moves leave the equipped list (a Kindrel always keeps at least its weakest move),
+ * sealed combos and Calls leave the side, and `noItems` turns the item policy off.
+ */
+export interface BattleRestriction {
+  /** A content id, e.g. `low-power`. */
+  id: string;
+  /** Shown to the player, e.g. "Moves of power 80 or less". */
+  label: string;
+  /** Equipped moves above this power are sealed (status moves have power 0 and stay). */
+  maxMovePower?: number;
+  /** Only moves of these categories stay equipped. */
+  categories?: readonly MoveCategory[];
+  noCombos?: boolean;
+  noCalls?: boolean;
+  noItems?: boolean;
+}
 
 export interface BattleRules {
   /** Safety net for the simulator (default 150). */
@@ -108,6 +143,8 @@ export interface BattleRules {
    * turns them on; a hand-built setup without it switches freely.
    */
   switchLimits?: boolean;
+  /** A restricted battle's limits (§17 v0.35); absent for every other battle. */
+  restriction?: BattleRestriction;
 }
 
 /** Game-level request (C9); `buildBattleSetup` in the game layer turns it into a `BattleSetup`. */
@@ -164,6 +201,8 @@ export interface BattleClass {
    * `amount` adds to it instead); other kinds are added; `cpCostSet` sets the Call's cost.
    */
   callMods: Partial<Record<CallId, EffectSpec[]>>;
+  /** The Calls the class enhances, for display (track CLASS); absent: the `callMods` keys. */
+  enhancedCalls?: CallId[];
 }
 
 export interface SideSetup {
@@ -180,6 +219,12 @@ export interface SideSetup {
   secondaryClass?: BattleClass;
   /** Actions per turn for this side's single active Kindrel; overrides `BattleRules.actionsPerTurn`. */
   actionsPerTurn?: number;
+  /**
+   * A cooperative side (two trainers): per roster index, the index in `controllers` of the
+   * trainer who owns that Kindrel. Each trainer switches in and replaces only its own Kindrels
+   * (§17 v0.35; track ENDGAME). Absent: one trainer owns the whole roster.
+   */
+  owners?: number[];
 }
 
 export interface BattleSetup {
@@ -257,6 +302,8 @@ export interface OwnKindrelView extends PublicKindrelView {
   kindrel: BattleKindrel;
   /** The roster index a switch or replacement names. */
   rosterIndex: number;
+  /** A cooperative side: the index in the side's controllers of the trainer who owns it. */
+  owner?: number;
   /** Each equipped move's current stamina cost, escalation included. */
   moveCosts: { moveId: MoveId; cost: number }[];
   /** Each equipped combo's current stamina cost: both moves summed (talents and class included). */
@@ -315,6 +362,12 @@ export interface SideView {
     rosterSize: number;
     cp: number;
     actionsPerTurn?: number;
+    /**
+     * The foe's voluntary switch limits (v0.64), as anyone watching can count them: switches it has
+     * made of `max`, and turns each active foe slot must still stay in since it came out (0: free).
+     * Public information, so the AI may use it (GDD §20 fair AI; track PERFBAL).
+     */
+    switchLimit?: { left: number; max: number; settling: number[] };
   };
   field: FieldView;
   knowledge?: ScoutKnowledge;

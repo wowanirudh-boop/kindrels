@@ -31,6 +31,7 @@ import type {
 } from '../../contracts/battle';
 import type { CreateRng } from '../../contracts/rng';
 import { replacementOptions, simulateBattle } from '../../engine/battle/core';
+import { cooperativeAgent } from '../../engine/battle/doubles';
 import type { BattleFeatureOptions } from '../../engine/battle/features';
 
 export type Prompt =
@@ -56,6 +57,11 @@ export interface DriverOptions {
   features?: BattleFeatureOptions;
   /** The foe's agent; a fresh one per replay (agents keep memory). */
   foe: () => BattleAgent;
+  /**
+   * A cooperative battle's partner on side 0 (track ENDGAME): a fresh agent per replay. The
+   * player is then asked only for the slots its controller owns (`SideSetup.controllers`).
+   */
+  ally?: () => BattleAgent;
   /** The player's agent id (the setup's controller). */
   playerId?: string;
   /** Ask the switch offer (default true); off, the driver keeps going without asking. */
@@ -205,7 +211,10 @@ export class BattleDriver {
         throw new Suspend({ kind: 'offer', view, req });
       };
     try {
-      const sim = simulateBattle(this.setup, [player, this.o.foe()], this.data, {
+      const side0 = this.o.ally
+        ? cooperativeAgent(player.id, this.setup.sides[0].controllers, [player, this.o.ally()])
+        : player;
+      const sim = simulateBattle(this.setup, [side0, this.o.foe()], this.data, {
         createRng: this.o.createRng,
         ...(this.o.features ? { features: this.o.features } : {}),
       });

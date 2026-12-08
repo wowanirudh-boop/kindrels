@@ -3,7 +3,7 @@
  * never feeds evolution or stats. Every function returns a new record.
  */
 import type { BattleKind } from '../../../contracts/battle';
-import type { ComboId, RegionId } from '../../../contracts/ids';
+import type { ComboId, MoveId, RegionId } from '../../../contracts/ids';
 import type { History, NotableEntry } from '../../../contracts/kindrel';
 
 /** Notable entries kept per Kindrel (REVIEW.md N12); the oldest unpinned go first. */
@@ -57,6 +57,12 @@ export function visitRegion(h: History, regionId: RegionId): History {
 
 export function recordChampionship(h: History, regionId: RegionId | 'world', gameDay: number): History {
   return { ...h, championships: [...h.championships, { regionId, gameDay }] };
+}
+
+/** A move reaches the top mastery rank (§23 v0.46); once per move. */
+export function recordMoveMastered(h: History, moveId: MoveId, gameDay: number): History {
+  if (h.movesMastered?.some((m) => m.moveId === moveId)) return h;
+  return { ...h, movesMastered: [...(h.movesMastered ?? []), { moveId, gameDay }] };
 }
 
 export function recordEvolution(h: History, e: History['evolutions'][number]): History {

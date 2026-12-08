@@ -32,18 +32,25 @@ describe('rules presets', () => {
     expect(() => rulesFor(rulesPresetId('nowhere'))).toThrow(UnknownPresetError);
   });
 
-  it('item caps per preset (gate M1c, recommended option A)', () => {
+  it('item caps per preset (GDD §17 v0.56: capped in hall and championship battles only)', () => {
     const caps = Object.fromEntries(BATTLE_KINDS.map((kind) => [kind, KIND_RULES[kind].itemPolicy]));
     expect(caps).toEqual({
       wild: { kind: 'unlimited' },
-      trainer: { kind: 'capped', perBattle: ITEM_CAP_PER_BATTLE },
+      trainer: { kind: 'unlimited' },
       hall: { kind: 'capped', perBattle: ITEM_CAP_PER_BATTLE },
       championship: { kind: 'capped', perBattle: ITEM_CAP_PER_BATTLE },
-      rival: { kind: 'capped', perBattle: ITEM_CAP_PER_BATTLE },
-      story: { kind: 'capped', perBattle: ITEM_CAP_PER_BATTLE },
-      boss: { kind: 'capped', perBattle: ITEM_CAP_PER_BATTLE },
-      facility: { kind: 'capped', perBattle: ITEM_CAP_PER_BATTLE },
+      rival: { kind: 'unlimited' },
+      story: { kind: 'unlimited' },
+      boss: { kind: 'unlimited' },
+      facility: { kind: 'unlimited' },
     });
+    // The championship's endurance stages are championship battles too.
+    expect(rulesFor(rulesPresetId('championship-endurance')).itemPolicy).toEqual({
+      kind: 'capped',
+      perBattle: ITEM_CAP_PER_BATTLE,
+    });
+    for (const id of ['story-guard-ally', 'story-survive'])
+      expect(rulesFor(rulesPresetId(id)).itemPolicy).toEqual({ kind: 'unlimited' });
     expect(ITEM_CAP_PER_BATTLE).toBe(2);
     expect(DEFAULT_CP).toBe(CP_RULES);
     expect(KIND_RULES.wild.canRun && KIND_RULES.wild.canCapture).toBe(true);
@@ -64,11 +71,19 @@ describe('items in battle', () => {
       [script('a', Array(turns).fill(tonic())), resting('w')],
     );
 
-  it('a capped preset allows ITEM_CAP_PER_BATTLE uses, then refuses', () => {
-    const capped = rulesFor(presetIdFor('trainer'));
-    expect(ofKind(run(capped, 2).events, 'item')).toHaveLength(2);
-    expect(() => run(capped, 3)).toThrow(/item/);
+  it('hall and championship presets allow ITEM_CAP_PER_BATTLE uses, then refuse', () => {
+    for (const kind of ['hall', 'championship'] as const) {
+      const capped = rulesFor(presetIdFor(kind));
+      expect(ofKind(run(capped, 2).events, 'item')).toHaveLength(2);
+      expect(() => run(capped, 3)).toThrow(/item/);
+    }
     expect(() => run({ itemPolicy: { kind: 'none' } }, 1)).toThrow(IllegalCommandError);
+  });
+
+  it('a trainer battle is not capped: items are bounded only by the bag, and each takes the action', () => {
+    const { events } = run(rulesFor(presetIdFor('trainer')), 5);
+    expect(ofKind(events, 'item')).toHaveLength(5);
+    expect(ofKind(events, 'move').filter((e) => (e.who as { uid: string }).uid === 'a')).toHaveLength(0);
   });
 
   it('unlimited in wild battles (bounded by the bag), and an item takes the action', () => {

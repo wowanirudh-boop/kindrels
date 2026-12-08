@@ -1,4 +1,5 @@
 /** The battle launcher (REVIEW C9, C10; track T13): request → setup for every battle kind. */
+
 import { describe, expect, it } from 'vitest';
 import { CONTENT } from '../../../../content/index';
 import {
@@ -11,6 +12,7 @@ import { classId, formId, type TrainerId } from '../../../../src/contracts/ids';
 import type { TrainerClassDef } from '../../../../src/contracts/trainer';
 import type { WildEncounter } from '../../../../src/contracts/world';
 import { simulateBattle } from '../../../../src/engine/battle/core';
+import { cooperativeAgent } from '../../../../src/engine/battle/doubles';
 import { DEFAULT_EFFECTS, validateSetupEffects } from '../../../../src/engine/battle/effects';
 import { KIND_RULES, presetIdFor } from '../../../../src/engine/battle/features';
 import { randomAgent } from '../../../../src/engine/battle/view';
@@ -114,7 +116,15 @@ describe('buildBattleSetup', () => {
     expect(s.sides[0].callIds).toEqual([cid('rally')]);
     expect(s.sides[1].controllers).toEqual(['npc:a', 'npc:b']);
     expect(s.sides[1].roster.map((x) => x.uid)).toEqual(['a-1', 'b-1', 'a-2', 'b-2']);
-    simulateBattle(s, [randomAgent('x', F_DATA), randomAgent('y', F_DATA)], F_DATA, {
+    // Each trainer of the player's side owns its own Kindrels (track ENDGAME); the foe pair
+    // shares one AI agent, so its side has no owners.
+    expect(s.sides[0].owners).toEqual([0, 1, 0, 0, 1]);
+    expect(s.sides[1].owners).toBeUndefined();
+    const side0 = cooperativeAgent('x', s.sides[0].controllers, [
+      randomAgent(PLAYER_CONTROLLER, F_DATA),
+      randomAgent('npc:pal', F_DATA),
+    ]);
+    simulateBattle(s, [side0, randomAgent('y', F_DATA)], F_DATA, {
       createRng: createTestRng,
       features: FEATURES,
     });
@@ -163,17 +173,20 @@ describe('classes and items (track T13b)', () => {
       classId: 'combat-specialist',
       passive: [{ kind: 'comboStaminaMul', mul: 0.8 }],
       callMods: { focus: [{ kind: 'powerMul', mul: 1.1 }] },
+      enhancedCalls: ['focus', 'coordinate'],
     });
     expect(s.sides[0].secondaryClass).toEqual({
       classId: 'warden',
       passive: [{ kind: 'staminaCostAdd', staminaTier: 'defensive', add: -3 }],
       callMods: { brace: [{ kind: 'damageTakenMul', mul: 0.6, bothActives: true }] },
+      enhancedCalls: ['brace'],
     });
     // The Beastmaster's passive acts outside battle.
     expect(s.sides[1].trainerClass).toEqual({
       classId: 'beastmaster',
       passive: [],
       callMods: { rally: [{ kind: 'restoreStamina', amount: 15 }] },
+      enhancedCalls: ['rally', 'recover'],
     });
     expect(validateSetupEffects(s, DEFAULT_EFFECTS)).toEqual([]);
     // Without the catalog no class acts; an unknown class is refused.

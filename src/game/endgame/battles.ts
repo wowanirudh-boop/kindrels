@@ -24,6 +24,7 @@ import type {
   BattleKindrel,
   BattleRequest,
   BattleResult,
+  BattleRules,
   SideSetup,
 } from '../../contracts/battle';
 import type { FormId, ItemId, KindrelUid, RegionId, RulesPresetId, TrainerId } from '../../contracts/ids';
@@ -35,6 +36,7 @@ import type { WildEncounter } from '../../contracts/world';
 import { createAiAgent } from '../../engine/ai';
 import type { BattleFeatureOptions } from '../../engine/battle/features';
 import { presetIdFor } from '../../engine/battle/features/presets';
+import { restrictSetup } from '../../engine/battle/features/restrictions';
 import { capturedKindrel } from '../../engine/progression/capture/odds';
 import { captureResolver } from '../../engine/progression/items/capture';
 import { addItem, countOf, removeItem } from '../../engine/progression/items/inventory';
@@ -51,14 +53,9 @@ import { combine32, createRng, fnv1a32 } from '../../engine/rng';
 import { mintKindrelUid } from '../../engine/save';
 import { buildNpcTeam } from '../../engine/trainers';
 import { buildBattleSetup } from '../battle/launcher';
+import { careerTrainerDef, recordRivalBattle, withRivalCareer } from '../competition/rivalCareer';
 import { formName } from '../slice/catalog';
-import {
-  PLAYER_CALLS,
-  PLAYER_ID,
-  type PreparedBattle,
-  SLICE_TRAINER_CAPABILITY,
-  type SliceGame,
-} from '../slice/game';
+import { PLAYER_CALLS, PLAYER_ID, type PreparedBattle, type SliceGame } from '../slice/game';
 import { PARTY_MAX } from '../slice/slices';
 
 /** The flag counting endgame battles (it varies the seed of a retried battle). */
@@ -93,6 +90,14 @@ export interface TrainerBattleSpec {
   /** The player's battle copies: these uids, in order, at the level `playerLevel` gives. */
   playerUids?: readonly string[];
   playerLevel?: (ownLevel: number) => number;
+  /** Rule changes on top of the preset (a facility's objective, boss actions, restriction). */
+  rules?: Partial<BattleRules>;
+  /** A second opposing trainer (doubles: one per foe slot). */
+  second?: TrainerDef;
+  /** A partner trainer on the player's side (a cooperative battle; doubles). */
+  ally?: TrainerDef;
+  /** Changes the player's battle copies after they are built (an endurance facility's carry). */
+  adjustPlayer?: (k: BattleKindrel) => BattleKindrel;
 }
 
 /** A wild opponent with optional capture limits. */
@@ -217,13 +222,22 @@ function playerRoster(g: SliceGame, spec: EndgameBattleSpec): BattleKindrel[] {
   return party.map((k) => toBattleKindrel(k, g.db));
 }
 
-function trainerSide(g: SliceGame, spec: TrainerBattleSpec): { side: SideSetup; agent: () => BattleAgent } {
-  const def = spec.trainer;
+function trainerSide(
+  g: SliceGame,
+  spec: TrainerBattleSpec,
+  controller = `npc:${spec.trainer.id}`,
+): { side: SideSetup; agent: () => BattleAgent } {
+  // A persistent rival fields its career roster, talents and expertise (track CHAMP v2).
+  const def = careerTrainerDef(g, spec.trainer);
   const regionId = def.regionId === 'global' ? ENDGAME_CAPTURE_REGION : def.regionId;
-  const team = buildNpcTeam(
+  const team = withRivalCareer(
+    g,
     def,
-    { k: spec.k, band: spec.band, difficulty: g.difficulty(), saveSeed: g.save.seed, regionId },
-    { db: g.db },
+    buildNpcTeam(
+      def,
+      { k: spec.k, band: spec.band, difficulty: g.difficulty(), saveSeed: g.save.seed, regionId },
+      { db: g.db },
+    ),
   );
   const level = spec.foeLevel;
   const kindrels = level === undefined ? team.kindrels : team.kindrels.map((k) => atLevel(g, k, level));
@@ -231,13 +245,13 @@ function trainerSide(g: SliceGame, spec: TrainerBattleSpec): { side: SideSetup; 
   const side: SideSetup = {
     trainerId: def.id,
     roster: kindrels.map((k) => toBattleKindrel(k, g.db)),
-    controllers: [`npc:${def.id}`],
+    controllers: [controller],
     callIds: team.callIds,
     items: team.items,
     ...(team.classId !== undefined ? { classId: team.classId } : {}),
   };
   const agent = () =>
-    createAiAgent(`npc:${def.id}`, { tier: aiTier, data: g.data, profile: def.aiProfile, forms: g.db.forms });
+    createAiAgent(controller, { tier: aiTier, data: g.data, profile: def.aiProfile, forms: g.db.forms });
   return { side, agent };
 }
 
@@ -265,7 +279,14 @@ function wildKindrel(g: SliceGame, enc: WildEncounter, seed: number): Kindrel {
 /** Builds an endgame battle for the view or a headless driver. Changes nothing but the seed counter. */
 export function prepareEndgameBattle(g: SliceGame, spec: EndgameBattleSpec): EndgameBattle {
   const roster = playerRoster(g, spec);
-  const player = { trainerId: PLAYER_ID, roster, callIds: [...PLAYER_CALLS], items: bagFor(g) };
+  const player = {
+    trainerId: PLAYER_ID,
+    roster,
+    callIds: [...PLAYER_CALLS],
+    items: bagFor(g),
+    // Track CLASS: the player's classes act here too.
+    ...g.battleClasses(),
+  };
   if (spec.kind === 'wild') {
     const enc = spec.encounter;
     const request: BattleRequest = {
@@ -292,9 +313,8 @@ export function prepareEndgameBattle(g: SliceGame, spec: EndgameBattleSpec): End
       items: g.db.items,
       capture: captureResolver(g.db.items, enc, {
         resistanceOf: (t) => g.db.forms.get(t.formId)?.captureResistance ?? 50,
-        classBonus: 0,
-        trainerCapability: SLICE_TRAINER_CAPABILITY,
-        knowledgeOf: () => 0,
+        // Track CLASS: the class bonus, capability and knowledge (GDD §22 v0.40).
+        ...g.captureTrainer(),
       }),
       ...(spec.captureThrows !== undefined && spec.captureThrows !== null
         ? { captureThrows: spec.captureThrows }
@@ -314,31 +334,49 @@ export function prepareEndgameBattle(g: SliceGame, spec: EndgameBattleSpec): End
     };
   }
   const built = trainerSide(g, spec);
+  const second = spec.second ? trainerSide(g, { ...spec, trainer: spec.second }) : null;
+  const ally = spec.ally ? trainerSide(g, { ...spec, trainer: spec.ally }, `ally:${spec.ally.id}`) : null;
+  const sides = new Map<string, SideSetup>([[spec.trainer.id, built.side]]);
+  if (second && spec.second) sides.set(spec.second.id, second.side);
+  if (ally && spec.ally) sides.set(spec.ally.id, ally.side);
   const request: BattleRequest = {
     kind: spec.battleKind,
     format: spec.format,
-    trainerIds: [spec.trainer.id],
+    trainerIds: spec.second ? [spec.trainer.id, spec.second.id] : [spec.trainer.id],
+    ...(spec.ally ? { allyTrainerId: spec.ally.id } : {}),
     rulesPreset: spec.rulesPreset ?? presetIdFor(spec.battleKind),
     environment: { weather: 'clear' },
   };
+  const adjusted = spec.adjustPlayer ? { ...player, roster: player.roster.map(spec.adjustPlayer) } : player;
   const setup = buildBattleSetup(request, {
     seed: nextSeed(g, spec.seedLabel),
-    player,
-    trainerSide: () => built.side,
+    player: adjusted,
+    trainerSide: (id) => {
+      const side = sides.get(id);
+      if (!side) throw new Error(`no side for trainer ${id}`);
+      return side;
+    },
     wildSide: () => {
       throw new Error('a trainer battle has no wild side');
     },
     classes: g.db.classes,
+    ...(spec.rules ? { rules: spec.rules } : {}),
   });
+  const names = [spec.trainer, spec.second]
+    .filter((t): t is TrainerDef => !!t)
+    .map((t) => `${t.title} ${t.name}`);
+  const allyAgent = ally?.agent;
   return {
     spec,
     request,
-    setup,
+    // A restricted battle shows its sealed moves as gone (the engine applies it again).
+    setup: restrictSetup(setup, g.data),
     data: g.data,
     features: { items: g.db.items },
     foe: built.agent,
+    ...(allyAgent ? { ally: allyAgent } : {}),
     items: g.db.items,
-    trainerName: `${spec.trainer.title} ${spec.trainer.name}`,
+    trainerName: [...new Set(names)].join(' & '),
     nameOfForm: (id: FormId) => formName(g.db, id),
   };
 }
@@ -353,6 +391,7 @@ export function applyEndgameBattle(g: SliceGame, b: EndgameBattle, result: Battl
   const lines: string[] = [];
   spendItems(g, result);
   const facility = b.spec.kind === 'trainer' && b.spec.origin === 'facility';
+  if (b.spec.kind === 'trainer' && !facility) recordRivalBattle(g, b.spec.trainer, result);
   if (!facility) {
     const regionId =
       b.spec.kind === 'wild'

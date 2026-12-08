@@ -55,6 +55,11 @@ export interface ComboContext extends LibraryContext {
   atFacility: boolean;
   /** The Kindrel's owned talent nodes, resolved from its talent ids. */
   talents: readonly TalentNodeDef[];
+  /**
+   * The trainer's class opens the workshop's next tier early (track CLASS: the Combat
+   * Specialist's field perk): conditional and reactive combos need no unlocking talent.
+   */
+  earlyTier?: boolean;
 }
 
 type Db = Pick<ContentDb, 'forms' | 'moves' | 'combos'>;
@@ -103,7 +108,7 @@ export function comboGate(k: Kindrel, req: ComboRequest, ctx: ComboContext, db: 
   if (name === '' || name.length > COMBO_NAME_MAX)
     return no('incompatible', `Give the combo a name of 1–${COMBO_NAME_MAX} characters.`);
   if (req.tier === 3) {
-    if (!hasTalentEffect(ctx.talents, COMBO_REACTIVE_TALENT_KIND))
+    if (!ctx.earlyTier && !hasTalentEffect(ctx.talents, COMBO_REACTIVE_TALENT_KIND))
       return no('insufficient', 'Needs a talent that unlocks conditional and reactive combos.');
     if (!req.trigger) return no('incompatible', 'A conditional or reactive combo needs a trigger.');
     const res = req.resolution ?? 'conditional';

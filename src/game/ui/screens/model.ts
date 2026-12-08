@@ -20,10 +20,18 @@ import type {
 import type { Inventory } from '../../../contracts/item';
 import type { Kindrel, Loadout } from '../../../contracts/kindrel';
 import { LEVEL_CAP } from '../../../contracts/kindrel';
+import type { PlayerCombo } from '../../../contracts/move';
 import type { PartyPreset } from '../../../contracts/save';
+import { TALENT_ALLOWANCE, type TalentAllowance } from '../../../contracts/talent';
 import type { ChampionshipProgress, TrainerState } from '../../../contracts/trainer';
 import type { LockReason, Result, Settings } from '../../../contracts/ui';
 import { newWallet, type WalletState } from '../../../engine/economy/wallet';
+import {
+  type ComboContext,
+  type ComboRequest,
+  createCombo,
+  ownedTalentNodes,
+} from '../../../engine/progression/combos';
 import {
   type EvoContext,
   eligibleEdges,
@@ -42,6 +50,7 @@ import {
   loadoutLock,
 } from '../../../engine/progression/library';
 import { allocate, respec } from '../../../engine/progression/talents';
+import { comboTierEarly, extraTier4Of } from '../../../engine/trainers/classes';
 import { emptyLedger } from '../../../engine/trainers/ledger';
 
 /** Longest nickname, in characters. */
@@ -56,6 +65,8 @@ export interface Profile {
   look: number;
   primaryClass: ClassId | null;
   secondaryClass: ClassId | null;
+  /** The Beastmaster's designated Kindrel (track CLASS), if any. */
+  designated?: KindrelUid | null;
   /** Play time in minutes. */
   playMinutes: number;
   crests: number;
@@ -89,6 +100,11 @@ export interface ShellState {
   gameDay: number;
   /** The wallet (T28's slice); the Bag shows its balance. */
   wallet: WalletState;
+  /**
+   * Where the player stands (track EVO): habitat, climate, underground and weather, for
+   * conditional evolution. Absent outside the world (fixtures, the gallery).
+   */
+  place?: Omit<EvoContext, 'inventory'>;
 }
 
 export const DEFAULT_SETTINGS: Settings = Object.freeze({
@@ -267,6 +283,52 @@ export class ShellModel {
     return this.setLoadout(uid, { ...k.loadout, combos });
   }
 
+  /**
+   * The context the combo gates read (track gap-combos): the loadout lock, whether the screen
+   * was opened at a combo workshop, and the Kindrel's owned talent nodes.
+   */
+  comboCtx(k: Kindrel, atFacility: boolean): ComboContext {
+    return {
+      ...this.libraryCtx(),
+      atFacility,
+      talents: ownedTalentNodes(k, this.db),
+      // Track CLASS: the Combat Specialist's field perk.
+      ...(comboTierEarly(this.state.profile.primaryClass) ? { earlyTier: true } : {}),
+    };
+  }
+
+  /**
+   * Creates a combo (GDD §15 v0.33: basic recipes anywhere outside battle; custom, reactive and
+   * signature combos at a workshop, named by the player), records it in the Kindrel's history
+   * and equips it into the first free combo slot, if any.
+   */
+  createCombo(uid: KindrelUid, req: ComboRequest, atFacility: boolean): Result<Kindrel, LockReason> {
+    const k = this.kindrel(uid);
+    if (!k) return refuse('incompatible', 'That Kindrel is not here.');
+    const r = createCombo(k, req, this.comboCtx(k, atFacility), this.db);
+    if (!r.ok) return r;
+    const made = r.value.combos[r.value.combos.length - 1] as PlayerCombo;
+    let next: Kindrel = {
+      ...r.value,
+      history: {
+        ...r.value.history,
+        combosCreated: [
+          ...r.value.history.combosCreated,
+          { comboId: made.comboId, gameDay: this.state.gameDay },
+        ],
+      },
+    };
+    const slots = [...next.loadout.combos];
+    while (slots.length < LOADOUT_SLOTS.combos) slots.push(null);
+    const free = slots.indexOf(null);
+    if (free >= 0 && free < LOADOUT_SLOTS.combos) {
+      slots[free] = made.comboId;
+      const equipped = equip(next, { ...next.loadout, combos: slots }, this.libraryCtx(), this.db);
+      if (equipped.ok) next = equipped.value;
+    }
+    return this.apply(ok(next));
+  }
+
   renameCombo(uid: KindrelUid, comboId: ComboId, name: string): Result<Kindrel, LockReason> {
     const k = this.kindrel(uid);
     if (!k) return refuse('incompatible', 'That Kindrel is not here.');
@@ -298,7 +360,20 @@ export class ShellModel {
   allocateTalent(uid: KindrelUid, id: TalentId): Result<Kindrel, LockReason> {
     const k = this.kindrel(uid);
     if (!k) return refuse('incompatible', 'That Kindrel is not here.');
-    return this.apply(allocate(k, id, this.db, this.libraryCtx()));
+    return this.apply(allocate(k, id, this.db, this.libraryCtx(), this.talentAllowance(k)));
+  }
+
+  /**
+   * The Kindrel's talent allowance (track CLASS): the default, plus the Beastmaster's extra
+   * tier-4 nodes on the designated Kindrel (half, rounded up, for a secondary Beastmaster).
+   */
+  talentAllowance(k: Pick<Kindrel, 'uid'>): TalentAllowance {
+    const p = this.state.profile;
+    const extra =
+      p.designated && p.designated === k.uid
+        ? extraTier4Of(this.db.classes, p.primaryClass, p.secondaryClass)
+        : 0;
+    return { ...TALENT_ALLOWANCE, tier4: TALENT_ALLOWANCE.tier4 + extra };
   }
 
   respecTalents(uid: KindrelUid): Result<Kindrel, LockReason> {
@@ -310,7 +385,7 @@ export class ShellModel {
   // ---- evolution ------------------------------------------------------------------------
 
   evoContext(): EvoContext {
-    return { inventory: this.state.inventory };
+    return { ...(this.state.place ?? {}), inventory: this.state.inventory };
   }
 
   /** Why the Kindrel cannot take the edge to `to` now (EP, conditions, locks), or null. */
@@ -455,7 +530,7 @@ export class ShellModel {
     const party = preset.uids
       .map((u) => all.find((k) => k.uid === u))
       .filter((k): k is Kindrel => !!k)
-      .slice(0, PARTY_SIZE);
+      .slice(0, this.partySize);
     if (!party.length) return refuse('incompatible', 'None of that preset’s Kindrels are here.');
     const storage = all.filter((k) => !party.includes(k));
     this.update((s) => ({ ...s, party, storage }));

@@ -3,9 +3,12 @@
  * variants (endurance, guard an ally, survive). A `BattleRequest` names a preset; the
  * launcher copies it into the `BattleSetup`.
  *
- * Gate M1c, items in battle (recommended default, combat Q3 option A): unlimited in wild
- * battles, `ITEM_CAP_PER_BATTLE` per battle elsewhere, and using one takes the action. The
- * owner's answer changes only the `ItemPolicy` values below.
+ * Items in battle (owner answer M1c; design document §17 v0.56): "Unlimited in wild battles;
+ * at most 2 per battle in hall and championship battles; using an item takes the creature's
+ * action." The cap is read as written: it applies to hall and championship battles (the
+ * championship's endurance stages included) and to nothing else, so trainer, rival, story,
+ * boss and facility battles are unlimited like wild ones (track ECON; logged for an
+ * integrator ruling in planning/gap-econ/STATUS.md). Using an item always takes the action.
  */
 import type { BattleKind, BattleRules, CpRules, ItemPolicy } from '../../../contracts/battle';
 import { BATTLE_KINDS } from '../../../contracts/battle';
@@ -13,8 +16,9 @@ import { type RulesPresetId, rulesPresetId } from '../../../contracts/ids';
 import { CP_RULES } from '../../trainers/calls';
 import { DEFAULT_TURN_LIMIT } from '../core/constants';
 
-/** Gate M1c: items per battle outside wild battles. */
+/** Gate M1c: items per battle in hall and championship battles. */
 export const ITEM_CAP_PER_BATTLE = 2;
+/** Wild battles, and every battle the cap does not name. */
 export const ITEMS_WILD: ItemPolicy = Object.freeze({ kind: 'unlimited' });
 export const ITEMS_CAPPED: ItemPolicy = Object.freeze({ kind: 'capped', perBattle: ITEM_CAP_PER_BATTLE });
 
@@ -30,7 +34,7 @@ const base: BattleRules = Object.freeze({
   turnLimit: DEFAULT_TURN_LIMIT,
   canRun: false,
   canCapture: false,
-  itemPolicy: ITEMS_CAPPED,
+  itemPolicy: ITEMS_WILD,
   cp: DEFAULT_CP,
   teamPreview: false,
   actionsPerTurn: 1,
@@ -47,8 +51,8 @@ const rules = (more: Partial<BattleRules>): BattleRules => Object.freeze({ ...ba
 export const KIND_RULES: Readonly<Record<BattleKind, BattleRules>> = Object.freeze({
   wild: rules({ canRun: true, canCapture: true, itemPolicy: ITEMS_WILD }),
   trainer: rules({}),
-  hall: rules({ teamPreview: true }),
-  championship: rules({ teamPreview: true }),
+  hall: rules({ teamPreview: true, itemPolicy: ITEMS_CAPPED }),
+  championship: rules({ teamPreview: true, itemPolicy: ITEMS_CAPPED }),
   rival: rules({}),
   story: rules({}),
   boss: rules({ actionsPerTurn: BOSS_ACTIONS_PER_TURN }),
@@ -58,7 +62,7 @@ export const KIND_RULES: Readonly<Record<BattleKind, BattleRules>> = Object.free
 /** Format variants on top of the kind presets (§17 v0.35; REVIEW P6, N2). */
 export const VARIANT_RULES = Object.freeze({
   /** High Council and final stage battles: HP, status and stamina carry over (N2). */
-  'championship-endurance': rules({ teamPreview: true, carryStamina: true }),
+  'championship-endurance': rules({ teamPreview: true, carryStamina: true, itemPolicy: ITEMS_CAPPED }),
   /** Keep the Kindrel in side 0's second slot standing (doubles; the ward is the partner's lead). */
   'story-guard-ally': rules({
     objective: Object.freeze({ kind: 'guardAlly', side: 0, slot: 1 }) as BattleRules['objective'],

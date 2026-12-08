@@ -53,6 +53,8 @@ export interface GrowthEntry {
   formId: FormId;
   types: readonly TypeId[];
   xp: number;
+  /** EP gained in the battle (design document §12; track EVO). */
+  ep: number;
   fromLevel: number;
   toLevel: number;
   segments: XpSegment[];
@@ -137,7 +139,7 @@ export function growthReport(
   for (const r of report) {
     const was = before.find((k) => k.uid === r.uid);
     const now = after.find((k) => k.uid === r.uid);
-    if (!was || !now || (r.xp <= 0 && !r.evolutionNowAvailable)) continue;
+    if (!was || !now || (r.xp <= 0 && r.ep <= 0 && !r.evolutionNowAvailable)) continue;
     const form = formOf(db, now.formId);
     const eq = equipped.get(r.uid);
     const slots = [...now.loadout.moves];
@@ -148,6 +150,7 @@ export function growthReport(
       formId: now.formId,
       types: form.types,
       xp: r.xp,
+      ep: r.ep,
       fromLevel: was.level,
       toLevel: now.level,
       segments: r.xp > 0 ? xpSegments(was, now) : [],

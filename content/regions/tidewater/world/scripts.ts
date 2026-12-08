@@ -772,6 +772,7 @@ export const TIDEWATER_TOWNSFOLK: readonly TownTrigger[] = [
   ]),
   T.folk('cinderfen', 'vent-hiker', 'Steam-damp hiker', [
     ['The mud here is hot. Stay on the paths.', 'The fire hall is north-east. Water moves do well there.'],
+    ['The wild ones here are tough.', 'If they knock you flat, come back with more crests.'],
   ]),
   T.folk('leeward-dunes', 'dune-traveller', 'Sand-blown traveller', [
     ['Delta Crown is north, up the packed track.', 'Saltreach is back west.'],

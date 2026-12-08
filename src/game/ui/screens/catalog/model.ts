@@ -12,7 +12,7 @@
 
 import type { ContentDb } from '../../../../contracts/content';
 import type { EvoCondition, FormDef, FormStage } from '../../../../contracts/form';
-import type { AreaId, FormId, RegionId, TypeId } from '../../../../contracts/ids';
+import type { AreaId, FamilyId, FormId, RegionId, TypeId } from '../../../../contracts/ids';
 import type { Kindrel } from '../../../../contracts/kindrel';
 import type { CatalogState } from '../../../../contracts/save';
 import type { HabitatDef, HabitatMethod, RegionCatalog } from '../../../../contracts/world';
@@ -50,6 +50,11 @@ export type StatusFilter = (typeof STATUS_FILTERS)[number];
 
 export interface CatalogFilter {
   region: RegionId | 'all';
+  /**
+   * One evolution family (ui-ux §3.5 "Family"; track CATALOG). A family shows whole, across
+   * regions: with a family chosen, the region scope does not narrow the list.
+   */
+  family: FamilyId | 'all';
   type: TypeId | 'all';
   stage: FormStage | 'all';
   status: StatusFilter;
@@ -57,6 +62,7 @@ export interface CatalogFilter {
 
 export const NO_FILTER: CatalogFilter = Object.freeze({
   region: 'all',
+  family: 'all',
   type: 'all',
   stage: 'all',
   status: 'all',
@@ -130,16 +136,33 @@ export function regionTally(src: CatalogSource, regionId: RegionId): RegionTally
   return { regionId, forms: tallyForms(src, ids), families: { caught, total } };
 }
 
-/** Totals over every form (x/800 in the full game). */
+/**
+ * The national catalog (track CATALOG): every form some regional catalog lists (800 in the full
+ * game), plus any form outside the catalogs the player has seen or caught (a pilot extra such as
+ * the old campus partners), so nothing the player owns is hidden. With no regional catalogs in the
+ * database, every form.
+ */
+export function nationalForms(src: Pick<CatalogSource, 'db' | 'seen' | 'caught'>): Set<FormId> {
+  const { db } = src;
+  if (db.catalogs.size === 0) return new Set(db.forms.keys());
+  const out = new Set<FormId>();
+  for (const c of db.catalogs.values())
+    for (const id of [...c.exclusive, ...c.shared]) if (db.forms.has(id)) out.add(id);
+  for (const id of [...src.seen, ...src.caught]) if (db.forms.has(id)) out.add(id);
+  return out;
+}
+
+/** Totals over the national catalog (x/800 in the full game). */
 export function overallTally(src: CatalogSource): Tally {
-  return tallyForms(src, src.db.forms.keys());
+  return tallyForms(src, nationalForms(src));
 }
 
 /** The forms that pass the filter, in index order. */
 export function filterForms(src: CatalogSource, f: CatalogFilter, all = formsInOrder(src.db)): FormDef[] {
-  const inRegion = f.region === 'all' ? null : regionForms(src, f.region);
+  const inRegion = f.region === 'all' || f.family !== 'all' ? nationalForms(src) : regionForms(src, f.region);
   return all.filter((form) => {
-    if (inRegion && !inRegion.has(form.id)) return false;
+    if (!inRegion.has(form.id)) return false;
+    if (f.family !== 'all' && form.familyId !== f.family) return false;
     if (f.stage !== 'all' && form.stage !== f.stage) return false;
     const st = statusOf(src, form.id);
     if (f.status === 'known' ? st === 'unseen' : f.status !== 'all' && st !== f.status) return false;
@@ -147,6 +170,44 @@ export function filterForms(src: CatalogSource, f: CatalogFilter, all = formsInO
     if (f.type !== 'all' && (st !== 'caught' || !form.types.includes(f.type))) return false;
     return true;
   });
+}
+
+/** A family the Family filter offers: named by its first known form, never by an unseen one. */
+export interface KnownFamily {
+  familyId: FamilyId;
+  /** The name of the family's first seen or caught form, in field-index order. */
+  name: string;
+  /** Forms of the family the player has seen or caught. */
+  known: number;
+  /** Forms of the family in the national catalog. */
+  total: number;
+}
+
+/**
+ * The families the Family filter offers (track CATALOG): those with a seen or caught form among
+ * `within` (the current scope), so the filter never names a family the player has not met.
+ * Sorted by the first known form's field index.
+ */
+export function knownFamilies(
+  src: Pick<CatalogSource, 'db' | 'seen' | 'caught'>,
+  within: Iterable<FormId>,
+): KnownFamily[] {
+  const national = nationalForms(src);
+  const first = new Map<FamilyId, FormDef>();
+  for (const id of within) {
+    const f = src.db.forms.get(id);
+    if (!f || !(src.seen.has(id) || src.caught.has(id))) continue;
+    const prev = first.get(f.familyId);
+    if (!prev || f.index < prev.index) first.set(f.familyId, f);
+  }
+  const out: KnownFamily[] = [];
+  for (const [familyId, f] of first) {
+    const ids = (src.db.families.get(familyId)?.forms ?? [f.id]).filter((id) => national.has(id));
+    const known = ids.filter((id) => src.seen.has(id) || src.caught.has(id)).length;
+    out.push({ familyId, name: f.name, known, total: ids.length });
+  }
+  const idx = (k: KnownFamily) => first.get(k.familyId)?.index ?? 0;
+  return out.sort((a, b) => idx(a) - idx(b) || a.familyId.localeCompare(b.familyId));
 }
 
 /** One step of a family's evolution line. */

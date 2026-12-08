@@ -100,7 +100,7 @@ function reachWithItems() {
 
 describe('the Fjord Isles areas', () => {
   it('compiles the hub and every Fjord area, with six climates, a gate village, five towns, eight routes and six halls', () => {
-    expect([...AREAS.keys()].sort()).toEqual(['campus', ...FJORD_AREAS].sort());
+    expect([...AREAS.keys()].sort()).toEqual(['campus', 'horizon-quarter', ...FJORD_AREAS].sort());
     for (const id of FJORD_AREAS) expect(area(id).meta.regionId).toBe('fjord');
     const kinds = (k: string) => own().filter((a) => a.meta.kind === k);
     expect(kinds('route')).toHaveLength(8);

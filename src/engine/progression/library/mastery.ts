@@ -22,8 +22,30 @@ export const MASTERY_MAX_PER_USE = 1.5;
 export const MASTERY_WEAK_EXPONENT = 4;
 /** Mastery points are stored to hundredths (r = 0.5 gives 0.0625, stored as 0.06). */
 export const MASTERY_STEPS_PER_POINT = 100;
-/** Assumed: each combo use earns one point (the drafts give no combo rate). */
+/**
+ * Kept for old callers: the flat rate combos earned before track gap-combos v2. Combos now earn
+ * like moves (`comboMasteryPoints`).
+ */
 export const COMBO_MASTERY_PER_USE = 1;
+
+/**
+ * Combo mastery (track gap-combos v2; provisional integrator ruling, mirroring GDD v0.32 for
+ * moves): a combo earns `masteryPerUse(r)` per use, r the level ratio of the foes its user faced
+ * (negligible against much weaker foes); its rank uses `MASTERY_RANK_POINTS`; each rank lowers
+ * its stamina cost by the stamina track's step (−4% a rank, −20% at rank 5), never below combat's
+ * floor. Combos have no variants and no power or accuracy track: their brake is stamina.
+ */
+export const COMBO_MASTERY_STAMINA_PER_RANK = 0.04;
+
+/** Points `uses` combo uses earn at level ratio r (foe level / user level). */
+export function comboMasteryPoints(uses: number, r: number): number {
+  return uses * masteryPerUse(r);
+}
+
+/** The combo's stamina cost multiplier at its mastery points (1 at rank 0). */
+export function comboMasteryCostMul(points: number): number {
+  return Math.max(MIN_STAMINA_COST_MUL, 1 - COMBO_MASTERY_STAMINA_PER_RANK * masteryRank(points));
+}
 
 /** Training facilities raise mastery up to this rank without battle use. */
 export const TRAINING_MAX_RANK: MasteryRank = 2;

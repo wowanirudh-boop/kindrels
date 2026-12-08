@@ -484,7 +484,7 @@ export const FAMILY = defineFamily(
           {
             to: 'forgewyrm',
             ep: 450,
-            conditions: [],
+            conditions: [{ kind: 'catalyst', itemId: 'wyrmhide-flake' }],
           },
         ],
         obtain: ['evolution'],

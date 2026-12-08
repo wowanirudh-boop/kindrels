@@ -491,7 +491,7 @@ export const FAMILY = defineFamily(
         ],
         teachable: ['beam', 'bite', 'contact', 'guard', 'heal', 'sound', 'terrain'],
         evolutions: [],
-        obtain: ['evolution'],
+        obtain: ['evolution', 'wild'],
       },
       {
         id: 'ohmspine',

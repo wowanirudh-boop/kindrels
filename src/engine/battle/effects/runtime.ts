@@ -498,6 +498,8 @@ export class EffectRuntime implements EffectHost {
 
   /** Entry hazards on the Kindrel's side. */
   onEnter(ks: KindrelState): void {
+    // The Warden's field perk (owner decision v0.68): no entry-hazard damage.
+    if (hazardGuarded(ks)) return;
     const conds = this.state.field.sides[ks.side];
     if (conds.shards) {
       const eff = effectiveness(this.port.data.typeChart, 'rock', ks.k.types);
@@ -548,7 +550,7 @@ export class EffectRuntime implements EffectHost {
     const t = currentTerrain(f);
     for (const ks of activeKindrels(this.state)) {
       const at = { speed: this.speedOf(ks), side: ks.side, slot: slotOf(this.state, ks), seq: 0 };
-      if (takesSandChip(w, ks.k.types))
+      if (takesSandChip(w, ks.k.types) && !hazardGuarded(ks))
         hs.push({
           ...at,
           order: RESIDUAL_ORDER.weather,
@@ -664,4 +666,12 @@ export class EffectRuntime implements EffectHost {
       }
     }
   }
+}
+
+/** The Warden's field perk effect kind (registered in ../features/classKinds). */
+export const HAZARD_GUARD_KIND = 'hazardGuard';
+
+/** True when the Kindrel's side has the Warden's hazard guard (owner decision v0.68). */
+function hazardGuarded(ks: KindrelState): boolean {
+  return ks.classFx?.some((e) => e.kind === HAZARD_GUARD_KIND) ?? false;
 }

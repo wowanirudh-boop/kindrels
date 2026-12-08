@@ -16,7 +16,9 @@
  * the expedition under way, a party of three caught there at the band's middle level, at the
  * region's hub spawn (`../campaign/testStart`). `&spot=grass` or `&spot=trainer` starts on an
  * encounter-grass tile or facing a placed trainer instead; `window.__kindrelsTestStart` tells
- * the browser checks which spots the region has.
+ * the browser checks which spots the region has. `&veteran=1` makes it a veteran save: the
+ * completed regions played as a player would have, a full grown party, storage, marks and a bag
+ * (`../campaign/veteranStart`; planning/veteran-start/STATUS.md).
  *
  * Before a new game starts, the player picks a look (./lookPicker; kept in the world slice).
  * Test builds take `&look=<n>` (that preset, no picker) and skip the picker with the default
@@ -37,6 +39,7 @@ import { gameAudio } from '../audio';
 import { crestCount } from '../campaign/halls';
 import { allRegionStarterForms } from '../campaign/regions';
 import type { RegionTestInfo } from '../campaign/testStart';
+import { CLASS_OFFER_LATER_FLAG } from '../slice/classOffer';
 import { createSliceSaveSystem, SLICE_SAVE_SLOT, SliceGame, STARTER_FORMS } from '../slice/game';
 import { optionsPanel } from '../slice/optionsPanel';
 import { startPlay } from '../slice/play';
@@ -184,6 +187,10 @@ export function mountTitle(
     g.setPlayerLook(playerLook(setup.look).id);
     g.setPlayerName(setup.name);
     g.setDifficulty(setup.difficulty);
+    // Track CLASS: `&partner` skips the first-class offer too (the class is chosen in Menu →
+    // Trainer), unless `&classOffer=1` asks for it.
+    if (test && params.has('partner') && params.get('classOffer') !== '1')
+      (g.flags.get() as Record<string, boolean | number>)[CLASS_OFFER_LATER_FLAG] = true;
     await g.saveTo();
     play(g);
   };
@@ -225,7 +232,12 @@ export function mountTitle(
     const k = num('k') ?? undefined;
     const g = t.campaignTestGame(
       system,
-      { region: id, seed, ...(k !== undefined ? { k } : {}) },
+      {
+        region: id,
+        seed,
+        ...(k !== undefined ? { k } : {}),
+        ...(params.get('veteran') === '1' ? { veteran: true } : {}),
+      },
       areas.lookup,
       {
         now: () => Date.now(),

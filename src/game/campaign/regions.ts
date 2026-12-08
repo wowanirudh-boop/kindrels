@@ -15,7 +15,10 @@
  * - `starters.ts`: `STARTERS`, the region's own three first partners (owner direction v0.63,
  *   track STARTERS-CORE; species by track STARTERS-DATA). Every region must have one.
  */
+
+import { CONTENT } from '../../../content/index';
 import type { ContentDb } from '../../contracts/content';
+import type { FamilyData } from '../../contracts/form';
 import {
   type FormId,
   type HabitatId,
@@ -25,7 +28,9 @@ import {
   type TypeId,
 } from '../../contracts/ids';
 import type { HallDef, TrainerDef } from '../../contracts/trainer';
-import type { HabitatDef, RegionCatalog, RegionDef } from '../../contracts/world';
+import type { Climate, HabitatDef, RegionCatalog, RegionDef } from '../../contracts/world';
+import { championOfEight, championSpread } from '../../engine/competition/championTeam';
+import { EVOLVED_SPAWN_RULES, withEvolvedSlots } from '../../engine/world/encounters/evolved';
 import { extractTrainerData } from './extract';
 import type { ReturningEntrant, RosterFamilyLike, TrainerPlacement } from './types';
 
@@ -108,6 +113,48 @@ const starterMods = import.meta.glob('../../../content/regions/*/starters.ts', {
 const trainerMods = import.meta.glob('../../../content/regions/*/trainers/index.ts', {
   eager: true,
 }) as Record<string, Mod>;
+
+const familyMods = import.meta.glob('../../../content/families/*/data.ts', { eager: true }) as Record<
+  string,
+  { FAMILY?: { entries?: readonly FamilyData[] } }
+>;
+
+let undergroundCache: Set<FormId> | undefined;
+/** The forms whose brief has them live underground (`FamilyData.habitats[].underground`). */
+export function formUnderground(): ReadonlySet<FormId> {
+  if (!undergroundCache)
+    undergroundCache = new Set(
+      Object.values(familyMods).flatMap((m) =>
+        (m.FAMILY?.entries ?? []).flatMap((e) =>
+          (e.habitats ?? []).filter((h) => h.underground).map((h) => h.formId),
+        ),
+      ),
+    );
+  return undergroundCache;
+}
+
+let climatesCache: Map<FormId, readonly Climate[]> | undefined;
+/** The climates each form's brief names (`FamilyData.habitats`). */
+export function formClimates(): ReadonlyMap<FormId, readonly Climate[]> {
+  if (!climatesCache)
+    climatesCache = new Map(
+      Object.values(familyMods).flatMap((m) =>
+        (m.FAMILY?.entries ?? []).flatMap((e) =>
+          (e.habitats ?? []).map((h) => [h.formId, h.climates] as const),
+        ),
+      ),
+    );
+  return climatesCache;
+}
+
+/**
+ * The forms the evolved wild layer may add in a region: its catalog (track CATALOG's regional
+ * catalog when the content has one, else the region pack's own).
+ */
+export function evolvedCatalog(catalog: RegionCatalog): Set<FormId> {
+  const c = CONTENT.catalogs.get(catalog.regionId) ?? catalog;
+  return new Set<FormId>([...c.exclusive, ...c.shared]);
+}
 
 /** The region folder a glob path names. */
 function folderOf(path: string): string {
@@ -192,7 +239,7 @@ function buildPack(folder: string): RegionPack | null {
     .find(isRegionDef);
   if (!def) return null;
   const habMods = modsFor(habitatMods, folder);
-  const habitats = uniqueById(
+  const authored = uniqueById(
     arraysOf(
       habMods.flatMap((m) => exportsEnding(m, '_HABITATS')),
       isHabitat,
@@ -216,6 +263,28 @@ function buildPack(folder: string): RegionPack | null {
   );
   const tm = modsFor(trainerMods, folder)[0] ?? {};
   const t = extractTrainerData(tm, def);
+  const rosterFamilies =
+    t.rosterFamilies ??
+    (catalog ? (db: Pick<ContentDb, 'families' | 'forms'>) => catalogRosterFamilies(catalog, db) : undefined);
+  const trainers = t.championId
+    ? t.trainers.map((x) => (x.id === t.championId ? championOfRegion(x, t, rosterFamilies) : x))
+    : t.trainers;
+  // Rare evolved forms join the authored first-stage tables (track EVO, design document v0.21),
+  // never in the region's first leg: only past the first hall's level (early wilds stay
+  // first-stage, as early trainers do, §10 rule 1).
+  const firstHall = t.halls.find((h) => h.id === t.hallOrder[0]) ?? t.halls[0];
+  const habitats = catalog
+    ? withEvolvedSlots({
+        habitats: authored,
+        forms: CONTENT.forms,
+        catalog: evolvedCatalog(catalog),
+        formClimates: (id) => formClimates().get(id),
+        formUnderground: (id) => formUnderground().has(id),
+        ...(firstHall
+          ? { rules: { minStage2Rel: Math.max(EVOLVED_SPAWN_RULES.minStage2Rel, firstHall.relLevel[0] + 1) } }
+          : {}),
+      })
+    : authored;
   return {
     id: def.id,
     def: { ...def, hallIds: t.hallOrder },
@@ -223,7 +292,7 @@ function buildPack(folder: string): RegionPack | null {
     triggers,
     quests,
     ...(catalog ? { catalog } : {}),
-    trainers: t.trainers,
+    trainers,
     placements: t.placements,
     halls: t.halls,
     councilIds: t.councilIds,
@@ -239,6 +308,37 @@ function buildPack(folder: string): RegionPack | null {
           }
         : {}),
   };
+}
+
+/**
+ * A regional champion with eight Kindrels (owner decision v0.67; track CHAMP v3): the authored
+ * six, then two from the region's own roster families by the champion's type identity, never
+ * repeating a High Council family while others remain (`championOfEight`). Levels follow the
+ * P6 rule unchanged: the ace keeps its band position, the added members sit below it.
+ */
+function championOfRegion(
+  def: TrainerDef,
+  t: { trainers: readonly TrainerDef[]; councilIds: readonly string[] },
+  rosterFamilies: ((db: Pick<ContentDb, 'families' | 'forms'>) => RosterFamilyLike[]) | undefined,
+): TrainerDef {
+  const pool = rosterFamilies?.(CONTENT) ?? [];
+  const council = new Set(
+    t.trainers
+      .filter((x) => t.councilIds.includes(x.id))
+      .flatMap((x) => x.team.members.map((m) => m.familyId)),
+  );
+  const typesOf = (f: string) => {
+    const fam = CONTENT.families.get(f as never);
+    return fam ? CONTENT.forms.get(fam.root)?.types : undefined;
+  };
+  const eight = championOfEight(
+    def,
+    pool.map((f) => ({ familyId: f.familyId, types: [...f.types] })),
+    typesOf,
+    council,
+  );
+  // Eight against eight, balanced back (track CHAMP v4): the wider champion spread.
+  return championSpread(eight, def.team.members.length);
 }
 
 /**

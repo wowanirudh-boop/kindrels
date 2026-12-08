@@ -20,9 +20,12 @@
  *
  * The state is plain JSON (the `endgame` save slice) and every function returns a new state.
  */
+
+import type { BattleRestriction, KindrelBattleReport } from '../../contracts/battle';
 import type { TrainerBattleOutcome } from '../../contracts/competition';
-import type { FacilityDef, FacilityReward } from '../../contracts/endgame';
-import { type FamilyId, type TrainerId, trainerId } from '../../contracts/ids';
+import type { FacilityDef, FacilityPartner, FacilityReward } from '../../contracts/endgame';
+import { type FamilyId, type TrainerId, type TypeId, trainerId } from '../../contracts/ids';
+import type { MajorStatusId } from '../../contracts/statuses';
 import type { AiTier, TrainerDef, TrainerRole } from '../../contracts/trainer';
 import type { RecoveryRules } from '../competition/championship';
 import type { RosterFamily } from '../competition/rosterGen';
@@ -39,6 +42,17 @@ export interface FacilityEntrant {
   familyId: FamilyId;
   legendary: boolean;
   level: number;
+  /** The Kindrel's types, for an entry rule (`sharedType`). */
+  types?: readonly TypeId[];
+}
+
+/** An endurance facility's carried state of one entrant (track ENDGAME). */
+export interface CarriedKindrel {
+  /** HP as a share of the maximum, per mille (levels may differ between battles). */
+  hpPm: number;
+  status: MajorStatusId | null;
+  /** Stamina as a share of the maximum, per mille. */
+  staminaPm: number;
 }
 
 export interface FacilityRun {
@@ -51,6 +65,11 @@ export interface FacilityRun {
   inBattle: boolean;
   /** Left at a set's end; the next visit resumes the streak. */
   suspended: boolean;
+  /**
+   * Endurance facilities: each entrant's state after the last battle of this set, by uid.
+   * Absent at a set's start (everyone restored).
+   */
+  carry?: Record<string, CarriedKindrel>;
 }
 
 export interface FacilityRecord {
@@ -67,7 +86,7 @@ export function initFacilityRecord(): FacilityRecord {
 }
 
 export interface EntryIssue {
-  code: 'size' | 'legendary' | 'duplicateFamily' | 'duplicateKindrel';
+  code: 'size' | 'legendary' | 'duplicateFamily' | 'duplicateKindrel' | 'entryRule';
   message: string;
 }
 
@@ -86,7 +105,30 @@ export function checkEntry(def: FacilityDef, entry: readonly FacilityEntrant[]):
       if (e.legendary) issues.push({ code: 'legendary', message: `${e.uid} is a legendary` });
   if (def.uniqueFamilies && new Set(entry.map((e) => e.familyId)).size !== entry.length)
     issues.push({ code: 'duplicateFamily', message: 'a family is entered twice' });
+  if (def.entryRule?.kind === 'sharedType' && entry.length > 0) {
+    const shared = (entry[0]?.types ?? []).filter((t) => entry.every((e) => e.types?.includes(t)));
+    if (shared.length === 0)
+      issues.push({ code: 'entryRule', message: `${def.name} takes Kindrels that share a type` });
+  }
   return issues;
+}
+
+/** The restriction a set plays under (restricted facilities), or null. The last one repeats. */
+export function facilityRestriction(def: FacilityDef, setIndex: number): BattleRestriction | null {
+  if (def.style?.kind !== 'restricted' || def.style.bySet.length === 0) return null;
+  return at(def.style.bySet, setIndex);
+}
+
+/** A co-op facility's partner for a run (in turn by run number), or null. */
+export function facilityPartner(def: FacilityDef, runNumber: number): FacilityPartner | null {
+  if (def.style?.kind !== 'coop' || def.style.partners.length === 0) return null;
+  return def.style.partners[(runNumber - 1) % def.style.partners.length] ?? null;
+}
+
+/** The opponents' level bonus of a boss, survive or guard facility (0 elsewhere). */
+export function foeLevelBonus(def: FacilityDef): number {
+  const st = def.style;
+  return st?.kind === 'boss' || st?.kind === 'survive' || st?.kind === 'guard' ? st.foeLevelBonus : 0;
 }
 
 /** The level a Kindrel fights at in this facility. */
@@ -136,6 +178,12 @@ export interface FacilityOpponent {
   level: number;
   seed: number;
   kind: 'facility';
+  /** Co-op facilities: the second opposing trainer (one per foe slot). */
+  second?: TrainerDef;
+  /** Co-op facilities: the player's partner trainer. */
+  ally?: TrainerDef;
+  /** Restricted facilities: the set's restriction. */
+  restriction?: BattleRestriction;
 }
 
 export function facilitySeed(saveSeed: number, facilityId: string, run: number, battle: number): number {
@@ -164,38 +212,65 @@ export function nextOpponent(
   const seed = facilitySeed(saveSeed, def.id, run.number, battle);
   const rng = createRng(seed);
   const left = [...pool];
-  const members: { familyId: FamilyId }[] = [];
-  for (let i = 0; i < def.opponentSize; i++) {
-    const f = left.splice(rng.int(0, left.length - 1), 1)[0] as RosterFamily;
-    members.push({ familyId: f.familyId });
-  }
+  const draw = (n: number) => {
+    const members: { familyId: FamilyId }[] = [];
+    for (let i = 0; i < n && left.length > 0; i++) {
+      const f = left.splice(rng.int(0, left.length - 1), 1)[0] as RosterFamily;
+      members.push({ familyId: f.familyId });
+    }
+    return members;
+  };
+  const members = draw(def.opponentSize);
   const plan = rng.pick(Object.keys(TEAM_PLANS) as (keyof typeof TEAM_PLANS)[]);
   const role: TrainerRole = at(def.roleBySet, setIndex);
-  const level = facilityLevel(def, def.levelRule.level);
+  const level = facilityLevel(def, def.levelRule.level) + foeLevelBonus(def);
   const id: TrainerId = trainerId(`${def.id}-r${run.number}-b${battle}`);
-  return {
+  const trainer = (tid: TrainerId, name: string, title: string, m: { familyId: FamilyId }[]): TrainerDef => ({
+    id: tid,
+    name,
+    title,
+    role,
+    regionId: 'global',
+    relLevel: [1000, 1000],
+    storyPos: 1000,
+    aiProfile: TEAM_PLANS[plan],
+    team: { members: m },
+    format: def.format,
+    intro: [],
+    defeat: [],
+  });
+  const out: FacilityOpponent = {
     battle,
     setIndex,
     setEnd: (battle + 1) % def.setLength === 0,
-    trainer: {
-      id,
-      name: `Challenger ${battle + 1}`,
-      title: `${def.name}, set ${setIndex + 1}`,
-      role,
-      regionId: 'global',
-      relLevel: [1000, 1000],
-      storyPos: 1000,
-      aiProfile: TEAM_PLANS[plan],
-      team: { members },
-      format: def.format,
-      intro: [],
-      defeat: [],
-    },
+    trainer: trainer(id, `Challenger ${battle + 1}`, `${def.name}, set ${setIndex + 1}`, members),
     aiTier: at(def.aiTierBySet, setIndex),
     level,
     seed,
     kind: 'facility',
   };
+  const partner = facilityPartner(def, run.number);
+  if (partner) {
+    // Drawn after the main team, so the main opponent is the same as in any other facility.
+    out.second = trainer(
+      trainerId(`${id}-second`),
+      `Challenger ${battle + 1}B`,
+      `${def.name}, set ${setIndex + 1}`,
+      draw(def.opponentSize),
+    );
+    out.ally = {
+      ...trainer(
+        trainerId(`${def.id}-r${run.number}-partner`),
+        partner.name,
+        partner.title,
+        draw(def.entrySize),
+      ),
+      role: 'rival',
+    };
+  }
+  const restriction = facilityRestriction(def, setIndex);
+  if (restriction) out.restriction = restriction;
+  return out;
 }
 
 export function beginFacilityBattle(r: FacilityRecord): FacilityRecord {
@@ -254,7 +329,7 @@ export function reportFacilityBattle(
         totalWins: r.totalWins + 1,
         bestStreak: Math.max(r.bestStreak, streak),
         claimed: [...r.claimed, ...rewards.map((x) => x.streak)].sort((a, b) => a - b),
-        run: { ...run, streak, inBattle: false },
+        run: dropCarryAtSetEnd({ ...run, streak, inBattle: false }, def),
       },
       outcome,
       effect: streak % def.setLength === 0 ? 'setCleared' : 'advanced',
@@ -263,6 +338,41 @@ export function reportFacilityBattle(
   }
   hooks.onBattleSettled?.(outcome);
   return out;
+}
+
+function dropCarryAtSetEnd(run: FacilityRun, def: FacilityDef): FacilityRun {
+  if (run.streak % def.setLength !== 0 || run.carry === undefined) return run;
+  const { carry: _dropped, ...rest } = run;
+  return rest;
+}
+
+/**
+ * Records an endurance battle's end state for the run's entrants (track ENDGAME): HP, status
+ * and stamina as shares of their maxima. Other styles, and a battle that ends a set, carry
+ * nothing. Call it with the record from `reportFacilityBattle`.
+ */
+export function carryAfterBattle(
+  r: FacilityRecord,
+  def: FacilityDef,
+  reports: readonly KindrelBattleReport[],
+  maxOf: (uid: string) => { hp: number; stamina: number } | null,
+): FacilityRecord {
+  const run = r.run;
+  if (def.style?.kind !== 'endurance' || !run || run.streak % def.setLength === 0) return r;
+  const carry: Record<string, CarriedKindrel> = { ...(run.carry ?? {}) };
+  for (const rep of reports) {
+    if (rep.side !== 0 || !run.entry.includes(rep.uid)) continue;
+    const max = maxOf(rep.uid);
+    if (!max) continue;
+    const pm = (v: number, m: number) =>
+      m > 0 ? Math.max(0, Math.min(1000, Math.round((v / m) * 1000))) : 0;
+    carry[rep.uid] = {
+      hpPm: rep.fainted ? 0 : Math.max(1, pm(rep.finalHp, max.hp)),
+      status: rep.fainted ? null : rep.finalStatus,
+      staminaPm: pm(rep.finalStamina, max.stamina),
+    };
+  }
+  return { ...r, run: { ...run, carry } };
 }
 
 /** True at a run's start or right after a set is cleared. */
@@ -302,6 +412,12 @@ function isObj(x: unknown): x is Record<string, unknown> {
 }
 const isCount = (v: unknown) => Number.isInteger(v) && (v as number) >= 0;
 
+function isCarried(x: unknown): x is CarriedKindrel {
+  return (
+    isObj(x) && isCount(x.hpPm) && isCount(x.staminaPm) && (x.status === null || typeof x.status === 'string')
+  );
+}
+
 export function isFacilityRun(x: unknown): x is FacilityRun {
   return (
     isObj(x) &&
@@ -311,7 +427,8 @@ export function isFacilityRun(x: unknown): x is FacilityRun {
     x.entry.every((u) => typeof u === 'string') &&
     isCount(x.streak) &&
     typeof x.inBattle === 'boolean' &&
-    typeof x.suspended === 'boolean'
+    typeof x.suspended === 'boolean' &&
+    (x.carry === undefined || (isObj(x.carry) && Object.values(x.carry).every(isCarried)))
   );
 }
 

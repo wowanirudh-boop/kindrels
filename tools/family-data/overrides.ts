@@ -4,6 +4,7 @@
  * the batch that set it. Stat overrides must keep the generated total.
  */
 import type { BaseStats, EvoCondition } from '../../src/contracts/form';
+import type { ItemId } from '../../src/contracts/ids';
 
 export interface FormOverride {
   base?: BaseStats;
@@ -17,6 +18,7 @@ const climate = (c: 'cold' | 'plains' | 'forest' | 'coast' | 'arid' | 'hot'): Ev
   { kind: 'habitat', climate: c },
 ];
 const underground: EvoCondition[] = [{ kind: 'habitat', underground: true }];
+const catalyst = (itemId: string): EvoCondition[] => [{ kind: 'catalyst', itemId: itemId as ItemId }];
 
 export const FORM_OVERRIDES: Readonly<Record<string, FormOverride>> = {
   // P04: Terrace regional branches take a climate that matches their place (Terrace habitats
@@ -65,6 +67,17 @@ export const FORM_OVERRIDES: Readonly<Record<string, FormOverride>> = {
     catalogText:
       'Longer and stretched out like a twig; it rears its fore-body steeply with bigger knotted clubs up in a guard.',
   },
+  // EVO (design document §12 v0.21): stone/catalyst evolution. Each edge keeps its EP; only the
+  // condition is new, a catalyst whose element the evolved form gains (planning/gap-evo/STATUS.md).
+  starcoil: { conditions: catalyst('starfall-shard') },
+  forgewyrm: { conditions: catalyst('wyrmhide-flake') },
+  seedroller: { conditions: catalyst('verdant-seed') },
+  beaconbill: { conditions: catalyst('halo-prism') },
+  stiltsprout: { conditions: catalyst('brine-pearl') },
+  choirwing: { conditions: catalyst('echo-shell') },
+  kilnthorn: { conditions: catalyst('kindling-core') },
+  rimeheron: { conditions: catalyst('rime-crystal') },
+  pennantom: { conditions: catalyst('gloam-feather') },
 };
 
 /**

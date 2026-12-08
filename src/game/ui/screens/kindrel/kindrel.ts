@@ -26,6 +26,8 @@ import { talentsTab } from './talents';
 export interface KindrelParams {
   uid: KindrelUid;
   tab?: string;
+  /** Opened by the mending house coach (track gap-combos): custom, reactive and signature combos open. */
+  workshop?: boolean;
 }
 
 /** The stage frame's height in dp (the art inside is sized by its class). */
@@ -261,6 +263,12 @@ function recordTab(ctx: ScreenCtx, k: Kindrel): HTMLElement {
       [
         st('record.combos'),
         hist.combosCreated.length ? String(hist.combosCreated.length) : st('record.none'),
+      ],
+      [
+        st('record.mastered'),
+        hist.movesMastered?.length
+          ? hist.movesMastered.map((m) => db.moves.get(m.moveId)?.name ?? m.moveId).join(' · ')
+          : st('record.none'),
       ],
     ]),
     subhead(st('record.notable')),

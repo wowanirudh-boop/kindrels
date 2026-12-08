@@ -23,7 +23,7 @@ import { legalTargets } from '../doubles/targeting';
 import { DEFAULT_EFFECTS } from '../effects/kinds';
 import type { EffectRegistry } from '../effects/registry';
 import { staminaCostOf } from '../effects/talents';
-import { activeAt, type BattleState, isAble, type KindrelState, type SideState } from './state';
+import { activeAt, type BattleState, isAble, type KindrelState, ownsForSlot, type SideState } from './state';
 import { switchBlock, switchBlockFromView } from './switching';
 
 /** Action kinds the core resolves itself; Calls, combos, items, capture and run are T13's features. */
@@ -33,9 +33,11 @@ export class IllegalCommandError extends Error {
   override name = 'IllegalCommandError';
 }
 
-function switchTargets(side: SideState): number[] {
+function switchTargets(side: SideState, slot: number): number[] {
   return side.roster
-    .filter((ks) => isAble(ks) && !side.active.includes(ks.rosterIndex))
+    .filter(
+      (ks) => isAble(ks) && !side.active.includes(ks.rosterIndex) && ownsForSlot(side, slot, ks.rosterIndex),
+    )
     .map((ks) => ks.rosterIndex);
 }
 
@@ -80,7 +82,7 @@ export function legalActionsOf(
   if (out.length === 0) out.push({ kind: 'strain', slot });
   out.push({ kind: 'rest', slot });
   if (!ks.volatiles.bound && !switchBlock(state, ks))
-    for (const rosterIndex of switchTargets(state.sides[ks.side]))
+    for (const rosterIndex of switchTargets(state.sides[ks.side], slot))
       out.push({ kind: 'switch', slot, rosterIndex });
   return out;
 }

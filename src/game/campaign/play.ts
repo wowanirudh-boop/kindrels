@@ -10,8 +10,10 @@
  */
 import { WOKE_HERE_BOX } from '../../../content/_lib/townsfolk';
 import type { ContentDb } from '../../contracts/content';
-import type { AreaId, RegionId } from '../../contracts/ids';
+import type { AreaId, ItemId, RegionId } from '../../contracts/ids';
 import type { HabitatDef, RegionDef, WorldState } from '../../contracts/world';
+import { manualsDueForCrests } from '../../engine/halls';
+import { addItem, countOf } from '../../engine/progression/items/inventory';
 import type { QuestDef, TriggerDef } from '../../engine/script';
 import { type CompiledArea, flagsAt, inBounds, TILE_FLAGS } from '../../engine/world/format';
 import type { DigTable } from '../../engine/world/traversal';
@@ -25,7 +27,7 @@ export type { CampaignDeps } from './deps';
 import { registerTrainers } from '../world/render/actors/stage';
 import { trainerInfo } from '../world/render/actors/trainerIndex';
 import { deskTriggers, registerDesk } from './desk';
-import { crestName, hallDef, hallRefusal, hallsComplete, hallWonFlag } from './halls';
+import { crestCount, crestName, hallDef, hallRefusal, hallsComplete, hallWonFlag } from './halls';
 import { allHabitats, allRegionQuests, hallOfTrainer as hallOf, regionPack, regionPacks } from './regions';
 import {
   afterLine,
@@ -35,6 +37,7 @@ import {
   HALL_COMMAND,
   speakerOf,
 } from './trainers';
+import { registerTraining } from './training';
 import { allRegionTriggers, allTravelItems, digTableOf, withCampaignPlacements } from './world';
 
 /** A trigger from any source; the script engine takes them as they are. */
@@ -83,6 +86,29 @@ export function regionName(id: RegionId | string): string {
   return regionPack(id)?.def.name ?? String(id);
 }
 
+/**
+ * A move manual with every third crest (track ECON; content/items/manual-rewards.ts): gives each
+ * manual due for the crests held that the bag lacks, so a save from before the rewards catches
+ * up. Returns how many were given.
+ */
+async function giveCrestManuals(
+  d: Pick<CampaignDeps, 'game' | 'ui'>,
+  speaker: string | undefined,
+): Promise<number> {
+  const { game: g, ui } = d;
+  let given = 0;
+  for (const id of manualsDueForCrests(crestCount(g.flags.get()))) {
+    const def = g.db.items.get(id as ItemId);
+    if (!def || countOf(g.items(), def.id) > 0) continue;
+    g.setItems(addItem(g.items(), def.id, 1));
+    given++;
+    await ui.say(speaker, [
+      `Take this as well: ${def.name}. Teach it from the Bag to any Kindrel that can learn it.`,
+    ]);
+  }
+  return given;
+}
+
 /** `campaign.hall { hall }`: a hall master's battle, in order, with the hall party. */
 export function registerHallCommand(d: CampaignDeps): void {
   const { game: g, systems: s, ui } = d;
@@ -94,6 +120,8 @@ export function registerHallCommand(d: CampaignDeps): void {
     const flags = g.flags.get();
     if (flags[hallWonFlag(hall.id)] === true) {
       await ui.say(speaker, [afterLine(master)]);
+      // A save from before the manual rewards catches up here (track ECON).
+      if (await giveCrestManuals(d, speaker)) s.requestSave();
       return;
     }
     const refusal = hallRefusal(hall, flags, g.party(), regionName);
@@ -110,6 +138,7 @@ export function registerHallCommand(d: CampaignDeps): void {
     s.scripts.setFlag(hallWonFlag(hall.id), true);
     await ui.say(speaker, master.defeat);
     await ui.say(undefined, [`You received the ${crestName(hall)}.`]);
+    await giveCrestManuals(d, speaker);
     if (hallsComplete(g.flags.get(), hall.regionId)) {
       const venue = regionPack(hall.regionId)?.def.venueArea;
       await ui.say(undefined, [
@@ -246,5 +275,7 @@ export function registerCampaign(d: CampaignDeps): void {
   );
   registerHallCommand(d);
   registerDesk(d);
+  // The mending house coach (track ECON).
+  registerTraining(d);
   registerChampionship(d);
 }

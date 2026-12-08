@@ -221,3 +221,43 @@ test('a first catch shows the new catalog entry, then the nickname offer can be 
   expect(caught?.nickname).toBeUndefined();
   expect(errors).toEqual([]);
 });
+
+test('the growth card shows the EP gained beside the XP, and fits at 150% text', async ({ page }, info) => {
+  test.setTimeout(120_000);
+  // The largest text size (Options: Text size 150%), stored before the game boots.
+  await page.addInitScript(() => {
+    try {
+      localStorage.setItem('kindrels.prefs.v1', JSON.stringify({ textScale: 1.5 }));
+    } catch {
+      /* private mode: the default size */
+    }
+  });
+  const errors = await open(page);
+  const before = await partner(page);
+  const level = before?.level ?? 5;
+  await page.evaluate(() => window.__kindrelsPlay?.tune(0, { xpFill: 0.99 }));
+  // A foe close to the partner's level, so the battle gives EP (below 0.6× it gives none).
+  await startWild(page, 'dripseed', Math.max(2, Math.round(level * 0.8)));
+  await fight(page);
+  const card = page.locator('.kb-grow').first();
+  await expect(card).toBeVisible(SLOW);
+  const ep = card.locator('.kb-grow__ep');
+  await expect(ep).toBeVisible();
+  await expect(ep).toHaveText(/^\+[\d.]+ EP toward evolution$/);
+  // It fits: inside the viewport, and the card does not scroll sideways.
+  const fit = await card.evaluate((el) => {
+    const r = el.querySelector('.kb-grow__ep')?.getBoundingClientRect();
+    return {
+      inside:
+        !!r && r.left >= 0 && r.right <= window.innerWidth + 0.5 && r.bottom <= window.innerHeight + 0.5,
+      overflow: el.scrollWidth - el.clientWidth,
+    };
+  });
+  expect(fit.inside).toBe(true);
+  expect(fit.overflow).toBeLessThanOrEqual(1);
+  await shot(page, info, 'growth-ep-150');
+  await finishBattle(page);
+  await settleWorld(page);
+  expect(((await partner(page))?.ep ?? 0) > (before?.ep ?? 0)).toBe(true);
+  expect(errors).toEqual([]);
+});

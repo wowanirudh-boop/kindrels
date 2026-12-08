@@ -16,7 +16,7 @@ const LANE = 'fx-lane' as AreaId;
 const STEP_MS = 1000 / WALK_TILES_PER_S;
 
 /** The lane, its walker at (10, 4) facing down, and the player at `start`. */
-function setup(start = { x: 14, y: 8 }) {
+function setup(start = { x: 14, y: 8 }, mayYield?: (areaId: AreaId, id: string) => boolean) {
   const cache = new AreaCache(sources);
   const sim = new WorldSim({ lookup: cache.lookup, start: { areaId: LANE, ...start } });
   const walks = new NpcWalks({
@@ -24,6 +24,7 @@ function setup(start = { x: 14, y: 8 }) {
     occupied: (area, x, y) => sim.blockedAt(area, x, y) || sim.occupies(area.meta.id, x, y),
     claim: (area, x, y) => sim.claimTile(area, x, y),
     release: (area, x, y) => sim.releaseTile(area, x, y),
+    ...(mayYield ? { mayYield } : {}),
   });
   const area = cache.get(LANE) as CompiledArea;
   const tick = (ms: number, dir: 'up' | 'down' | 'left' | 'right' | null = null) => {
@@ -170,5 +171,32 @@ describe('NpcWalks', () => {
     t.tick(STEP_MS * 2 + SCRIPTED_RETRY_MS * (SCRIPTED_RETRIES + 1) + 100);
     expect(done).toBe(true);
     expect([t.sim.x, t.sim.y, t.sim.facing]).toEqual([11, 5, 'right']);
+  });
+});
+
+describe('a standing NPC that may yield steps aside (PERFBAL: beaten trainers)', () => {
+  it('a standing NPC does not swap places by default', () => {
+    const { walks } = setup({ x: 10, y: 5 });
+    expect(walks.yieldTo(LANE, 10, 4, 10, 5, STEP_MS)).toBe(false);
+  });
+
+  it('one the scene lets yield (a beaten trainer) swaps places with the player', () => {
+    const asked: string[] = [];
+    const { walks, tick, sim } = setup({ x: 10, y: 5 }, (_a, id) => {
+      asked.push(id);
+      return id === 'lane-walker';
+    });
+    expect(walks.yieldTo(LANE, 10, 4, 10, 5, STEP_MS)).toBe(true);
+    expect(asked).toEqual(['lane-walker']);
+    tick(STEP_MS + 50);
+    expect(walks.place(LANE, 'lane-walker')).toMatchObject({ x: 10, y: 5 });
+    // The player can now step up into the freed tile.
+    tick(STEP_MS * 2, 'up');
+    expect(sim.y).toBe(4);
+  });
+
+  it('only from a tile next to it', () => {
+    const { walks } = setup({ x: 10, y: 6 }, () => true);
+    expect(walks.yieldTo(LANE, 10, 4, 10, 6, STEP_MS)).toBe(false);
   });
 });

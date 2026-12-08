@@ -1006,6 +1006,14 @@ export const STARWELL_TOWNSFOLK: readonly TownTrigger[] = [
       { flag: CHAMPIONSHIP, emote: '♪', lines: [['I saw the final! I lost my voice.', 'Worth it.']] },
     ),
   ),
+  // PERFBAL: a camp medic on the dunes (no mending house between Oasis Rest and Canyonmouth).
+  T.healFolk(
+    'glass-dunes',
+    'dune-medic',
+    'Caravan medic Idris',
+    ['Long walk, and the sand fights back.', 'Sit by the water. Let me see your team.'],
+    ['There. Rested and ready.', 'Canyonmouth has a mending house, east.'],
+  ),
   // Travellers on the routes: tips, not battles.
   T.folk(
     'glass-dunes',

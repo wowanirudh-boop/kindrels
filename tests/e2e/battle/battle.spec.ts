@@ -231,6 +231,23 @@ test.describe('battle view', () => {
     expect(pageErrors(page)).toEqual([]);
   });
 
+  // PERFBAL (speedrun-g): in doubles the move cards had no Strong / Weak tags, so each move
+  // cost a trip to the target screen. Every damaging card is now tagged against both foes.
+  test('in doubles every damaging Move card carries a tag against the foes', async ({ page }) => {
+    await openBattle(page, { format: 'doubles', hints: 'always' });
+    await page.locator('.kb-commands [data-opt="fight"]').click();
+    await waitMode(page, ['list']);
+    const damaging = page.locator('.kb-commands [data-opt^="move:"]', { hasText: /Power \d+/ });
+    expect(await damaging.count()).toBeGreaterThan(0);
+    for (const card of await damaging.all()) {
+      const tag = card.locator('.kb-opt__hint');
+      await expect(tag).toHaveCount(1);
+      await expect(tag).toHaveClass(/kb-opt__hint--(strong|weak|none|even)/);
+      await expect(tag).toHaveText(/(Strong|Weak|Even|No effect)/);
+    }
+    expect(pageErrors(page)).toEqual([]);
+  });
+
   test('motion "minimal" runs no tweens', async ({ page }) => {
     await openBattle(page, { motion: 'minimal', speed: '0' });
     for (let i = 0; i < 6; i++) {

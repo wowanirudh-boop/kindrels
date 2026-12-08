@@ -251,7 +251,7 @@ export const FAMILY = defineFamily(
           {
             to: 'choirwing',
             ep: 160,
-            conditions: [],
+            conditions: [{ kind: 'catalyst', itemId: 'echo-shell' }],
           },
           {
             to: 'hushfang',

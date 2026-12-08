@@ -10,12 +10,16 @@
  * - `&storyRegion=<id>`: start an expedition in that region at the area of its first scene,
  *   which plays at once (one story scene in any region);
  * - `&endgame=1`: a save after the epilogue, with the endgame hub open.
+ * - `&endgame=1&expedition=<slot>` (track LEGENDS): the same, with the rare expedition to that
+ *   legendary site under way and the player at the site's area.
  */
+import { LEGENDARY_SITES } from '../../../content/endgame/legendaries';
 import { ADVANCED_REGION_IDS, type FormId, type RegionId } from '../../contracts/ids';
 import type { EventCmd } from '../../contracts/story';
 import type { CommandHandler, ScriptEngine, TriggerDef } from '../../engine/script';
 import { startExpedition } from '../../engine/world/travel';
 import { regionPack, regionStarters } from '../campaign/regions';
+import { startSiteExpedition } from '../endgame/expeditions';
 import type { SliceGame } from '../slice/game';
 import { registerSliceStory } from '../slice/story';
 import { giftDoneFlag, practiceDoneFlag, welcomeDoneFlag } from '../slice/welcome';
@@ -46,8 +50,8 @@ declare global {
 export interface StoryEndgamePort {
   /** Opens the global championship (chapter 9). */
   worldArena(): Promise<void>;
-  /** Opens the endgame hub (after the epilogue). */
-  hub(): Promise<void>;
+  /** Opens the endgame hub (after the epilogue), or one section of it (`facility:<id>`, …). */
+  hub(section?: string): Promise<void>;
 }
 
 export interface StoryPlayOptions {
@@ -69,6 +73,8 @@ export interface StoryTestHooks {
   chapter: number | null;
   storyRegion: RegionId | null;
   endgame: boolean;
+  /** With `endgame`: a legendary site's slot whose expedition starts at once. */
+  expedition: string | null;
 }
 
 export function readStoryTestHooks(search: string): StoryTestHooks {
@@ -79,6 +85,7 @@ export function readStoryTestHooks(search: string): StoryTestHooks {
     chapter: Number.isInteger(n) && n >= 0 && n <= 9 ? n : null,
     storyRegion: region && regionStory(region) ? (region as RegionId) : null,
     endgame: p.get('endgame') === '1',
+    expedition: LEGENDARY_SITES.some((x) => x.slot === p.get('expedition')) ? p.get('expedition') : null,
   };
 }
 
@@ -92,6 +99,11 @@ export function applyStoryTestHooks(
 ): { areaId?: string; endgame?: boolean } | null {
   if (h.endgame) {
     advanceToEndgame(g);
+    const site = h.expedition ? LEGENDARY_SITES.find((x) => x.slot === h.expedition) : undefined;
+    if (site?.siteArea) {
+      startSiteExpedition(g, site.slot);
+      return { endgame: true, areaId: site.siteArea };
+    }
     return { endgame: true };
   }
   const advanced = h.chapter !== null && h.chapter >= 6 && h.chapter <= 8;
@@ -151,8 +163,10 @@ export class StoryPlay {
     scripts.registerCommand(OPEN_WORLD_ARENA_COMMAND, async () => {
       await this.o.endgame?.worldArena();
     });
-    scripts.registerCommand(OPEN_ENDGAME_COMMAND, async () => {
-      await this.o.endgame?.hub();
+    // `endgame.hub { section? }`: the Horizon Quarter's people open their own section.
+    scripts.registerCommand(OPEN_ENDGAME_COMMAND, async (c) => {
+      const section = typeof c.section === 'string' ? c.section : undefined;
+      await this.o.endgame?.hub(section);
     });
     this.story.sync();
     if (this.o.openEndgame)

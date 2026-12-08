@@ -384,7 +384,8 @@ export function fixtureDb(): ContentDb {
       branching: line.some((s) => (s.evolutions?.length ?? 0) > 1),
     });
   }
-  return { ...CONTENT, forms, families };
+  // The fixture forms are not the catalog's, so the regional catalogs stay out (track CATALOG).
+  return { ...CONTENT, forms, families, catalogs: new Map() };
 }
 
 // ---- Kindrels --------------------------------------------------------------------------------

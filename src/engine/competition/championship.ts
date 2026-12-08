@@ -10,7 +10,12 @@
  * - **High Council.** An endurance stage of consecutive battles with the loadout locked. A loss
  *   restarts the High Council only.
  * - **Final stage.** The champion and one or more rivals (`finalStage.ts`), also an endurance
- *   stage. A loss, even on its last battle, restarts the final stage from its first battle.
+ *   stage: consecutive battles, the loadout locked. Every battle in it is its own checkpoint
+ *   (§5 v0.51: "after the champion battle; after the rival battle"), so a loss restarts the
+ *   battle that was lost, never the champion or a rival already beaten (`finalCheckpoint`).
+ * - **Leaving (track CHAMP).** Leaving an endurance stage between two of its battles forfeits it
+ *   as a loss would, back to the last checkpoint (`forfeitStage`): the stage's battles are
+ *   consecutive (§5 v0.10), so a break to heal or retrain is not part of the stage.
  * - **Healing (M1d).** After any trainer battle ends the player may heal with items from the
  *   bag, inside endurance stages too. Free recovery (without items) and reconfiguration come
  *   only before a stage's first battle; inside an endurance stage roster, moves, talents and
@@ -74,6 +79,12 @@ export interface ChampionshipState {
   finalOrder: FinalBattle[];
   finalIndex: number;
   finalRestarts: number;
+  /**
+   * The final-stage battle the current run of consecutive battles started at (v0.51: each
+   * final-stage battle is a checkpoint; a loss or a forfeit moves this to the lost battle).
+   * Missing in saves written before track CHAMP: read as 0.
+   */
+  finalCheckpoint?: number;
   /** The roster locked for the current endurance stage, as Kindrel uids, or null. */
   lockedRoster: string[] | null;
   /** True between `beginBattle` and `reportBattle`. */
@@ -155,9 +166,15 @@ export function createChampionship(setup: ChampionshipSetup): ChampionshipState 
     finalOrder: [],
     finalIndex: 0,
     finalRestarts: 0,
+    finalCheckpoint: 0,
     lockedRoster: null,
     inBattle: false,
   };
+}
+
+/** The final-stage battle the current run of consecutive battles started at. */
+export function finalCheckpointOf(s: { finalCheckpoint?: number }): number {
+  return s.finalCheckpoint ?? 0;
 }
 
 function entrantMap(s: ChampionshipState): Map<string, EntrantSpec> {
@@ -270,7 +287,7 @@ function isEndurance(stage: ChampionshipPhase): stage is 'council' | 'finalStage
 /** Battles already won in the current stage (0 at a stage's start or restart). */
 export function battlesInStage(s: ChampionshipState): number {
   if (s.stage === 'council') return s.councilIndex;
-  if (s.stage === 'finalStage') return s.finalIndex;
+  if (s.stage === 'finalStage') return Math.max(0, s.finalIndex - finalCheckpointOf(s));
   return 0;
 }
 
@@ -346,6 +363,7 @@ function enterCouncil(s: ChampionshipState, bracket: BracketState): Championship
     councilIndex: 0,
     finalOrder,
     finalIndex: 0,
+    finalCheckpoint: 0,
     lockedRoster: null,
   };
 }
@@ -395,14 +413,19 @@ export function reportBattle(
       };
     else if (s.councilIndex + 1 >= s.councilIds.length)
       r = {
-        state: { ...base, stage: 'finalStage', finalIndex: 0, lockedRoster: null },
+        state: { ...base, stage: 'finalStage', finalIndex: 0, finalCheckpoint: 0, lockedRoster: null },
         effect: 'stageCleared',
       };
     else r = { state: { ...base, councilIndex: s.councilIndex + 1 }, effect: 'advanced' };
   } else {
     if (!won)
       r = {
-        state: { ...base, finalIndex: 0, finalRestarts: s.finalRestarts + 1, lockedRoster: null },
+        state: {
+          ...base,
+          finalCheckpoint: s.finalIndex,
+          finalRestarts: s.finalRestarts + 1,
+          lockedRoster: null,
+        },
         effect: 'stageRestarted',
       };
     else if (s.finalIndex + 1 >= s.finalOrder.length)
@@ -412,6 +435,72 @@ export function reportBattle(
   hooks.onBattleSettled?.(outcome);
   if (r.effect === 'complete') hooks.onChampionshipComplete?.(s.regionId, [...(s.lockedRoster ?? [])]);
   return { ...r, outcome };
+}
+
+/**
+ * Adds the persistent rivals to a championship created without them (a save from before track
+ * CHAMP), where that is safe: only before the player's first match of the current draw (just
+ * registered, or right after a bracket reset), when the bracket can be drawn again without
+ * taking anything from the player. Each rival takes the place of the lowest-rated generated
+ * entrant of its own tier (else of any tier), so the field keeps 63 NPCs and its tier counts as
+ * far as possible; the bracket is then drawn again for the same attempt. Null when it is not
+ * safe (the player has played in this draw, or a later stage) or not needed.
+ */
+export function addRivalEntrants(
+  s: ChampionshipState,
+  rivals: readonly EntrantSpec[],
+): ChampionshipState | null {
+  if (rivals.length === 0 || s.inBattle) return null;
+  if (s.entrants.some((e) => e.source === 'rival')) return null;
+  if (s.stage !== 'bracket' || !s.bracket) return null;
+  const m = openMatchOf(s.bracket, PLAYER_ENTRANT);
+  if (m?.round !== 0) return null;
+  const entrants = [...s.entrants];
+  const taken = new Set<number>();
+  for (const r of rivals) {
+    if (entrants.some((e) => e.id === r.id)) return null;
+    const pick = (sameTier: boolean) =>
+      entrants
+        .map((e, i) => ({ e, i }))
+        .filter(({ e, i }) => e.source === 'generated' && !taken.has(i) && (!sameTier || e.tier === r.tier))
+        .sort((a, b) => a.e.rating - b.e.rating || (a.e.id < b.e.id ? -1 : 1))[0];
+    const slot = pick(true) ?? pick(false);
+    if (!slot) return null;
+    taken.add(slot.i);
+    entrants[slot.i] = structuredClone(r);
+  }
+  return newDraw({ ...s, entrants, attempt: s.attempt - 1 });
+}
+
+/** True between two battles of an endurance stage's run (leaving here forfeits the run). */
+export function midEnduranceStage(s: ChampionshipState): boolean {
+  return isEndurance(s.stage) && battlesInStage(s) > 0;
+}
+
+/**
+ * The player leaves an endurance stage between two of its battles (track CHAMP; §5 v0.10 and
+ * v0.56): the run is forfeited as a loss would forfeit it. The High Council starts over from
+ * its first seat; the final stage goes back to its last checkpoint, the next battle (v0.51).
+ * The lock is released, so the restart brings free recovery and reconfiguration. Unchanged
+ * outside a run (at a stage start, in the bracket, or once complete).
+ */
+export function forfeitStage(s: ChampionshipState): ChampionshipState {
+  if (!midEnduranceStage(s)) return s.inBattle ? { ...s, inBattle: false } : s;
+  if (s.stage === 'council')
+    return {
+      ...s,
+      inBattle: false,
+      councilIndex: 0,
+      councilRestarts: s.councilRestarts + 1,
+      lockedRoster: null,
+    };
+  return {
+    ...s,
+    inBattle: false,
+    finalCheckpoint: s.finalIndex,
+    finalRestarts: s.finalRestarts + 1,
+    lockedRoster: null,
+  };
 }
 
 const PHASES: readonly ChampionshipPhase[] = ['registration', 'bracket', 'council', 'finalStage', 'complete'];
@@ -449,6 +538,7 @@ export function isChampionshipState(x: unknown): x is ChampionshipState {
     ) &&
     int(s.finalIndex) &&
     int(s.finalRestarts) &&
+    (s.finalCheckpoint === undefined || (int(s.finalCheckpoint) && s.finalCheckpoint <= s.finalIndex)) &&
     (s.lockedRoster === null || isStrArray(s.lockedRoster)) &&
     typeof s.inBattle === 'boolean'
   );

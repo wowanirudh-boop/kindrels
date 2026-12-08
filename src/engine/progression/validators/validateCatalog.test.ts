@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { FormDef } from '../../../contracts/form';
 import { formId, itemId, moveId, type RegionId } from '../../../contracts/ids';
 import { CATALOG16_RULES, type Catalog16, catalog16, evenBase } from './catalog16.fixture';
-import { FULL_CATALOG_RULES } from './catalogCounts';
+import { FULL_CATALOG_RULES, validateCatalogCounts } from './catalogCounts';
 import { evolutionCycles } from './evolutionGraph';
 import type { CatalogIssueCode } from './issues';
 import { learnsetIssues } from './learnsets';
@@ -209,6 +209,18 @@ describe('catalog validator: malformed cases', () => {
       'total-forms',
     ] satisfies CatalogIssueCode[])
       expect(got).toContain(code);
+  });
+
+  it('leaves forms declared outside the catalog out of the counts (track CATALOG)', () => {
+    const c = catalog16();
+    const extra = { ...form(c, 'fx-i1'), id: formId('fx-k1'), index: 99 };
+    c.forms.set(extra.id, extra);
+    const counts = (outside?: ReadonlySet<ReturnType<typeof formId>>) =>
+      validateCatalogCounts(c, CATALOG16_RULES, outside ? { outside } : {}).map((i) => i.code);
+    expect(counts()).toEqual(['uncatalogued-form', 'total-forms']);
+    expect(counts(new Set([extra.id]))).toEqual([]);
+    catalog(c, 'fjord').shared.push(extra.id);
+    expect(counts(new Set([extra.id]))).toContain('outside-form-in-catalog');
   });
 
   it('reports a missing catalog', () => {

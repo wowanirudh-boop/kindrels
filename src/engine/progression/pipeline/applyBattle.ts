@@ -25,11 +25,12 @@ import {
   meetForms,
   recordBattle,
   recordKos,
+  recordMoveMastered,
   visitRegion,
 } from '../history/history';
 import { formOf, learnsetUpTo, maxHpOf } from '../kindrel/create';
 import {
-  COMBO_MASTERY_PER_USE,
+  comboMasteryPoints,
   type MasteryRank,
   masteryPerUse,
   masteryRank,
@@ -188,9 +189,14 @@ export function applyBattle(
         if (to > from) masteryRanks.push({ moveId: l.moveId, from, to });
         return { ...l, masteryPts };
       });
+      // Combos earn like moves (track gap-combos v2): at the mean level ratio of the foes faced.
+      const faced = rep.pairs.map((p) => p.foeLevel);
+      const ratio = faced.length ? faced.reduce((a, b) => a + b, 0) / faced.length / k.level : 1;
       combos = k.combos.map((c) => {
         const use = rep.comboUses.find((u) => u.comboId === c.comboId);
-        return use ? { ...c, masteryPts: roundMastery(c.masteryPts + use.count * COMBO_MASTERY_PER_USE) } : c;
+        return use
+          ? { ...c, masteryPts: roundMastery(c.masteryPts + comboMasteryPoints(use.count, ratio)) }
+          : c;
       });
     }
     library = [...library, ...movesLearned.map((moveId) => ({ moveId, masteryPts: 0 }))];
@@ -209,6 +215,8 @@ export function applyBattle(
     }
     if (rep) history = recordKos(history, rep.kos, rep.fainted ? 1 : 0);
     history = visitRegion(history, ctx.regionId);
+    for (const r of masteryRanks)
+      if (r.to === 5) history = recordMoveMastered(history, r.moveId, ctx.gameDay);
     for (const r of masteryRanks)
       if (r.to === 5)
         notable.push({

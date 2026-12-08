@@ -184,13 +184,12 @@ export function catalogFixture(o: { empty?: boolean } = {}): CatalogFixture {
     });
   });
 
-  // Region catalogs: the home families' forms, then shared forms from the next regions, to 200.
+  // Region catalogs: the home families' forms (legendaries included, exclusive to their home as in
+  // the real catalogs), then shared forms from the next regions, to 200. Every form is in one.
   const all = [...forms.values()].sort((a, b) => a.index - b.index);
   const catalogs = new Map<RegionId, RegionCatalog>();
   regions.forEach((r, ri) => {
-    const exclusive = all
-      .filter((f) => !f.legendary && families.get(f.familyId)?.homeRegion === r)
-      .map((f) => f.id);
+    const exclusive = all.filter((f) => families.get(f.familyId)?.homeRegion === r).map((f) => f.id);
     const shared: FormId[] = [];
     for (let step = 1; exclusive.length + shared.length < FIXTURE_REGION_FORMS && step < all.length; step++) {
       const f = all[(ri * 97 + step * 7) % all.length] as FormDef;

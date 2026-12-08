@@ -84,6 +84,8 @@ export const AREA = defineArea({
     { kind: 'npc', id: 'coast-walker', x: 24, y: 15, facing: 'down' },
     // NPC-REGION: living NPCs (gifts, the quest, pickups).
     pickup(50, 3, 'shore-orb', { qty: 2 }),
+    // A catalyst find (track EVO): kindling-core for a catalyst evolution of a family living here.
+    pickup(49, 3, 'kindling-core'),
     pickup(1, 19, 'deep-salve', { hidden: true }),
   ],
   habitats: [

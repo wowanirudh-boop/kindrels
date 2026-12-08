@@ -6,19 +6,26 @@
 
 import type Phaser from 'phaser';
 import { CONTENT } from '../../../content';
+import { COMBO_WORKSHOP_COMMAND } from '../../../content/_lib/townsfolk';
+import { FACILITIES } from '../../../content/endgame/facilities';
+import { HORIZON_TRIGGERS } from '../../../content/hub/world/horizonScripts';
 import { HUB_TRIGGERS } from '../../../content/hub/world/scripts';
 import { HUSH_CHARM_ID } from '../../../content/items/traversal';
-import type { BattleRequest, BattleResult } from '../../contracts/battle';
+import type { BattleRequest, BattleResult, TurnCommand } from '../../contracts/battle';
 import type { AreaId, FormId, ItemId, RegionId } from '../../contracts/ids';
 import { LEVEL_CAP } from '../../contracts/kindrel';
 import type { StoryState } from '../../contracts/story';
+import type { AccomplishmentKind } from '../../contracts/trainer';
 import { createKindrel } from '../../engine/progression/kindrel';
 import { xpToNext } from '../../engine/progression/xp/xp';
 import { createRng } from '../../engine/rng';
+import { classDigTable } from '../../engine/trainers/classes';
 import { capabilitiesFrom } from '../../engine/world/traversal';
 import { getInput } from '../../platform/input';
 import { gameAudio } from '../audio';
 import { BattleView } from '../battle/view';
+import { forfeitOpenRuns } from '../campaign/championshipRun';
+import { runTestChampionship, type TestChampionshipLog } from '../campaign/championshipTest';
 import { FAST_TRAVEL_REFUSAL_TEXT, fastTravelCheck, mendingHouseStep } from '../campaign/fastTravel';
 import {
   campaignAreaEntered,
@@ -29,12 +36,22 @@ import {
   wakeGreeting,
 } from '../campaign/play';
 import { runShop } from '../campaign/shop';
-import { createEndgamePort } from '../endgame/play';
+import { activeExpeditionSite, currentExpeditionEncounter } from '../endgame/expeditions';
+import {
+  EXPEDITION_ENCOUNTER_COMMAND,
+  ExpeditionJourney,
+  playExpeditionEncounter,
+  RETURN_SPOT,
+} from '../endgame/journey';
+import { createEndgamePort, type EndgamePlayOptions, viewBattle } from '../endgame/play';
+import { spireRecord } from '../endgame/spire';
+import { tournamentMatch, tournamentRecord } from '../endgame/tournament';
+import { trialsRecord } from '../endgame/trials';
 import type { Spot } from '../story/goal';
 import { gameGoal, gameGoalData } from '../story/goalData';
 import { applyStoryTestHooks, readStoryTestHooks, StoryPlay } from '../story/play';
 import { PLAYER_TOKEN, setTextToken } from '../ui/kit/textTokens';
-import { battleMotion, battleSpeedFactor, learnedMatchups, playPrefs } from '../ui/prefs';
+import { battleMotion, battleSpeedFactor, comboCapOption, learnedMatchups, playPrefs } from '../ui/prefs';
 import { contentAreaSources } from '../world/areas';
 import { playerLookIndex } from '../world/render/actors/resolve';
 import { AreaCache } from '../world/sim/areaCache';
@@ -42,7 +59,11 @@ import type { WorldSystemsHook } from '../world/systems/host';
 import { createKitUi, setChoiceEnhancer, setSpeakerPortrait } from '../world/systems/kitUi';
 import { type WorldHost, type WorldInventory, WorldSystems } from '../world/systems/WorldSystems';
 import { WORLD_SCENE_KEY, WorldScene, type WorldSceneData } from '../world/WorldScene';
-import { type AfterBattle, PLAYER_ID, type SliceGame } from './game';
+import { formName } from './catalog';
+import { CLASS_OFFER_COMMAND, classOfferPending, runClassOffer } from './classOffer';
+import { runComboWorkshop } from './comboWorkshop';
+import { explorationEp, explorationEpText } from './exploreEp';
+import { type AfterBattle, PLAYER_ID, type PreparedBattle, type SliceGame } from './game';
 import { goalWay } from './goalWay';
 import { evolutionOffers } from './growth';
 import { createSliceHud, type SliceHud } from './menu';
@@ -107,6 +128,10 @@ export interface PlayTestApi {
    * or its EP; `epToEvolve` sets EP that far below its first evolution's need.
    */
   tune(i: number, patch: { level?: number; xpFill?: number; ep?: number; epToEvolve?: number }): void;
+  /** Sets a story flag (track ECON's e2e: crests already won). */
+  setFlag(name: string, value: boolean | number): void;
+  /** The mastery points of party member `i`'s learned moves, by move id. */
+  mastery(i: number): Record<string, number>;
   /** Party Kindrel `i` as the save holds it. */
   kindrel(
     i: number,
@@ -116,6 +141,48 @@ export interface PlayTestApi {
    * browser checks that need a second town without a long walk (track UX-W3).
    */
   place(areaId: string, x: number, y: number): void;
+  /**
+   * Runs a region's championship through the registrar's real dialogue with scripted battle
+   * results (track CHAMP, `../campaign/championshipTest`); `championshipLog` reads the outcome.
+   */
+  championship(region: string, o?: { loseLastFinalOnce?: boolean }): void;
+  championshipLog(): TestChampionshipLog | null;
+  /**
+   * The endgame (track ENDGAME): the last battle the Atlas board ran (its format and how it
+   * went) and the endgame save's facility records and trials.
+   */
+  endgame(): {
+    last: {
+      kind: string;
+      format: string;
+      actionsPerTurn: number;
+      objective: string;
+      /** The foe side gave two actions in some turn (a boss). */
+      foeActedTwice: boolean;
+      winner: number | 'draw';
+      turns: number;
+    } | null;
+    facilities: Record<string, { runs: number; totalWins: number; streak: number | null }>;
+    trials: { cleared: string[]; attempts: Record<string, number> };
+    /** The Crown Circuit: cups, titles, and the match waiting (its round label), if any. */
+    tournament: { cups: number; titles: number; round: string | null; finish: number | null };
+    /** The rare expedition under way: its slot, site area and next phase; null when none. */
+    expedition: { slot: string; siteArea: string | null; phase: string; index: number } | null;
+  };
+  /** Track CLASS: the player's classes, trainer rank and ledger kinds. */
+  trainer(): { primary: string | null; secondary: string | null; rank: number; ledger: string[] };
+  /** Track CLASS: adds `n` accomplishments of `kind` (a check's shortcut to a rank). */
+  accomplish(kind: string, n: number): void;
+  /** Sets every library move of party Kindrel `i` to this many mastery points (track gap-combos). */
+  master(i: number, points: number): void;
+  /** Party Kindrel `i`'s combos and its equipped combo slots (track gap-combos). */
+  combos(
+    i: number,
+  ): { combos: { comboId: string; name: string; tier: number }[]; equipped: (string | null)[] } | null;
+  /** Starts a trainer battle by id in a format (track gap-combos: a doubles battle for Coordinate). */
+  trainerBattle(id: string, format: 'singles' | 'doubles'): Promise<string>;
+  /** The Calls and combos the player chose in the last battle, turn by turn (track gap-combos). */
+  lastCommands(): { calls: string[]; combos: string[] };
 }
 
 declare global {
@@ -166,19 +233,37 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
   const campaign = campaignWorldInputs(g.db);
   // The story runtime (track I7, src/game/story): every region's scenes, rival slots, chapters.
   const storyStart = storyTestStart(g);
+  // The World Arena, the endgame hub and the expeditions' journeys (I7, ENDGAME; src/game/endgame).
+  const endgameOpts: EndgamePlayOptions = {
+    game,
+    g,
+    worldKey: WORLD_SCENE_KEY,
+    ...(o.speed !== undefined ? { speed: o.speed } : {}),
+    save: () => saveNow(),
+    onBattle: (on) => {
+      inBattle = on;
+      hud?.setVisible(!on);
+    },
+    onResult: (p, r) => {
+      lastEndgame = { prepared: p, result: r };
+    },
+    // An expedition's journey: to the site area's arrival tile, with a fade.
+    travel: (areaId) => travelTo(areaId as AreaId),
+    here: () => g.world.get().position.areaId,
+  };
+  /** Counts the steps on an expedition's site (track ENDGAME, ../endgame/journey). */
+  const journey = new ExpeditionJourney(g);
+  const travelTo = async (areaId: AreaId, at?: { x: number; y: number }): Promise<void> => {
+    const host = hostRef;
+    const spawn = at ?? cache.get(areaId)?.spawn;
+    if (!host || !spawn) return;
+    await host.fade('out', 150);
+    host.place(areaId, spawn.x, spawn.y, 'down');
+    await host.fade('in', 150);
+  };
   const storyPlay = new StoryPlay(g, {
     // The World Arena and the endgame hub (I7, src/game/endgame) open from the story.
-    endgame: createEndgamePort({
-      game,
-      g,
-      worldKey: WORLD_SCENE_KEY,
-      ...(o.speed !== undefined ? { speed: o.speed } : {}),
-      save: () => saveNow(),
-      onBattle: (on) => {
-        inBattle = on;
-        hud?.setVisible(!on);
-      },
-    }),
+    endgame: createEndgamePort(endgameOpts),
     openEndgame: storyStart?.endgame === true,
   });
   const cache = new AreaCache(withSlicePlacements(campaign.areaSources(contentAreaSources())));
@@ -211,9 +296,13 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
   /** A beaten player is on the way to the healer: the world takes no input until they arrive. */
   let waking = false;
   let last: AfterBattle | null = null;
+  /** The last battle the Atlas board ran (the endgame test hook reads it). */
+  let lastEndgame: { prepared: PreparedBattle; result: BattleResult } | null = null;
   let battles = 0;
   /** The speed the last battle ran at (UX-W1's pacing check reads it). */
   let lastBattleSpeed = 0;
+  /** The player's commands in the last battle (a test hook reads the Calls and combos used). */
+  let lastCommands: TurnCommand[] = [];
 
   let pending: Promise<void> = Promise.resolve();
   const save = (): Promise<void> => {
@@ -246,8 +335,10 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     const view = new BattleView(game, {
       setup: prepared.setup,
       data: prepared.data,
-      features: prepared.features,
+      // The Options' combo cap (GDD v0.57; off by default) on top of the battle's own features.
+      features: { ...prepared.features, ...comboCapOption(prefs.comboCap) },
       foe: prepared.foe,
+      ...(prepared.ally ? { ally: prepared.ally } : {}),
       items: prepared.items,
       nameOfForm: prepared.nameOfForm,
       trainerName: prepared.trainerName,
@@ -275,6 +366,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     const tip = battleTip ? showBattleTip(battleTip) : null;
     try {
       result = (await view.run()).result;
+      lastCommands = result.commandLog.map(([own]) => own);
     } finally {
       tip?.remove();
       view.dispose();
@@ -320,6 +412,11 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
   /** After a won battle or a catch (UX-W2): a new catalog entry, a nickname, evolution offers. */
   const growthMoments = async (after: AfterBattle) => {
     const speed = o.speed ?? 1;
+    // A first sighting is a discovery (track EVO): its EP shows like the other exploration EP.
+    if (after.firstSighting) {
+      uiRef?.toast(explorationEpText({ ep: after.firstSighting.ep, source: 'discovery' }));
+      if (after.firstSighting.readyNow.length > 0) announceEvolvable();
+    }
     if (after.caught) {
       if (after.caught.first) await newCatalogEntry(g, after.caught.kindrel, { speed });
       await offerNickname(g, after.caught.kindrel);
@@ -491,6 +588,28 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     hud?.guide.showArea(meta.name, sub !== meta.name ? sub : undefined);
   };
 
+  /** The party Kindrels that could evolve where the player last stood (track EVO). */
+  let evolvable = new Set<string>();
+  /** Says which Kindrels can now evolve here (a habitat, climate or weather met, or new EP). */
+  const announceEvolvable = () => {
+    if (!g.hasStarter()) return;
+    const now = new Set<string>(g.evolvableNow());
+    const fresh = [...now].filter((uid) => !evolvable.has(uid));
+    evolvable = now;
+    for (const uid of fresh) {
+      const k = g.party().find((p) => p.uid === uid);
+      if (k)
+        uiRef?.toast(
+          `${k.nickname ?? formName(g.db, k.formId)} can evolve here! Open its details to evolve.`,
+        );
+    }
+  };
+  /** Exploration EP (track EVO): each gain is shown, and a Kindrel it readies is named. */
+  const exploring = explorationEp(g, (gain) => {
+    uiRef?.toast(explorationEpText(gain));
+    if (gain.readyNow.length > 0) announceEvolvable();
+  });
+
   const data: WorldSceneData = {
     cache,
     start,
@@ -520,6 +639,8 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         habitats: campaign.habitats,
         triggers: [
           ...campaign.hubTriggers(HUB_TRIGGERS),
+          // The endgame hub's people (track ENDGAME).
+          ...HORIZON_TRIGGERS,
           ...campaign.triggers,
           // The region trainers' sight-line challenges (I6), from the areas as laid out.
           ...campaign.sightTriggers((id) => cache.get(id)),
@@ -532,16 +653,35 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         travelItems,
         hushCharmId: HUSH_CHARM,
         itemName: (id) => CONTENT.items.get(id)?.name ?? id,
-        digTable: (areaId) => campaign.digTable(cache.get(areaId)?.meta.regionId),
+        // Owner decision v0.68: an Artificer's dig spots turn up catalysts more often.
+        digTable: (areaId) =>
+          classDigTable(g.classes().primary, campaign.digTable(cache.get(areaId)?.meta.regionId)),
         save,
+        // Exploration EP (track EVO, design document §12 v0.51): walking and first discoveries.
+        events: {
+          step: (e) => exploring.step(e),
+          discover: (e) => exploring.discover(e),
+          enterRegion: (e) => exploring.enterRegion(e),
+        },
         // Town healers and shops (track STORY1): the generic `heal` and `shop` commands.
         services: {
           heal: async () => {
+            forfeitOpenRuns(g);
             g.healAll();
             gameAudio().heal();
             await host.wait(300);
           },
           shop: () => runShop(g, ui),
+        },
+        // A rare expedition's site (track ENDGAME): its own encounters replace the wild rolls.
+        stepEncounter: (e) => {
+          const step = journey.step(e.areaId);
+          if (step !== 'encounter') return step;
+          void systems?.scripts.run([{ cmd: EXPEDITION_ENCOUNTER_COMMAND }], {
+            region: 'hub',
+            source: 'endgame:expedition',
+          });
+          return 'battle';
         },
       });
       // Clues and regard go to the story slice; rival slots stay inert (./story).
@@ -576,7 +716,49 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
           shown ? shown.map((k) => ({ ...k, types: g.db.forms.get(k.form)?.types ?? [] })) : null,
         ),
       );
+      // The expedition's next encounter, met on its site; at its end, the ferry back.
+      s.scripts.registerCommand(EXPEDITION_ENCOUNTER_COMMAND, async () => {
+        const out = await playExpeditionEncounter(
+          g,
+          (p) => viewBattle(endgameOpts, p),
+          (lines) => ui.say(undefined, lines),
+        );
+        await saveNow();
+        if (!out.ended) return;
+        const pick = await ui.choose(
+          'Expedition guide',
+          ['The expedition is over. Ferry back to the Horizon Quarter?'],
+          ['Ferry back', 'Stay here'],
+          1,
+        );
+        if (pick === 0) await travelTo(RETURN_SPOT.areaId, RETURN_SPOT);
+      });
+      // Habitat, climate and weather evolutions read where the player stands (track EVO).
+      g.setPlace(() => s.evoPlace());
+      // Track CLASS: the first trainer-class choice once a partner has joined (./classOffer). It
+      // is queued behind the running script (the one that gave the partner), so nothing runs
+      // in between; the check repeats while the world is up.
+      s.scripts.registerCommand(CLASS_OFFER_COMMAND, async () => {
+        await runClassOffer(g, ui);
+        classOfferQueued = false;
+      });
+      let classOfferQueued = false;
+      const classOfferTick = window.setInterval(() => {
+        if (classOfferQueued || inBattle || waking || hud?.isOpen() || !classOfferPending(g)) return;
+        classOfferQueued = true;
+        const region = regionOf(g.world.get().position.areaId) ?? 'hub';
+        void s.scripts.run([{ cmd: CLASS_OFFER_COMMAND }], { region, source: 'class:offer' }).finally(() => {
+          classOfferQueued = false;
+        });
+      }, 200);
+      // The mending house coach's "Build combos" opens the combo workshop (track gap-combos).
+      s.scripts.registerCommand(COMBO_WORKSHOP_COMMAND, async (_c, api) => {
+        if (hud) await runComboWorkshop(g, api.runtime, hud.kit);
+      });
       s.scripts.registerCommand(HEAL_COMMAND, async () => {
+        forfeitOpenRuns(g);
+        // A rest at the mending house: the day moves on, and the weather with it (track EVO).
+        g.restOvernight();
         g.healAll();
         gameAudio().heal();
         if ((o.speed ?? 1) > 0) hud?.healGlow();
@@ -618,6 +800,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
           here = { areaId: e.areaId, x: e.x, y: e.y };
           s.onStepEnd(e);
           runReminder();
+          announceEvolvable();
         },
         onAreaChange: (e) => {
           s.onAreaChange(e);
@@ -640,6 +823,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         },
         gateOpen: (gate, area) => s.gateOpen(gate, area),
         dispose: () => {
+          window.clearInterval(classOfferTick);
           liveHost = null;
           hud?.dispose();
           hud = null;
@@ -669,6 +853,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     else await save();
   };
 
+  let champLog: TestChampionshipLog | null = null;
   if (__TEST_HOOKS__ && typeof window !== 'undefined')
     window.__kindrelsPlay = {
       state: () => ({
@@ -695,6 +880,15 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       }),
       lastBattle: () => last,
       menuOpen: () => hud?.isOpen() ?? false,
+      trainer: () => ({
+        primary: g.classes().primary,
+        secondary: g.classes().secondary,
+        rank: g.trainerRank(),
+        ledger: g.ledger().entries.map((e) => e.kind),
+      }),
+      accomplish: (kind, n) => {
+        for (let i = 0; i < n; i++) g.recordAccomplishment(kind as AccomplishmentKind);
+      },
       give: (formId, level, where) => {
         const w = g.world.get();
         const k = createKindrel(
@@ -734,6 +928,13 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       },
       hurt: (index, hp) => g.setParty(g.party().map((k, i) => (i === index ? { ...k, hp } : k))),
       lastBattleSpeed: () => lastBattleSpeed,
+      setFlag: (name, value) => {
+        // The flags object is shared with the script engine, so it is set in place.
+        const flags = g.flags.get() as Record<string, boolean | number>;
+        flags[name] = value;
+        g.flags.set(flags as never);
+      },
+      mastery: (i) => Object.fromEntries((g.party()[i]?.library ?? []).map((e) => [e.moveId, e.masteryPts])),
       tune: (i, patch) => {
         const party = g.party();
         const k = party[i];
@@ -763,6 +964,78 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
           : null;
       },
       place: (areaId, x, y) => hostRef?.place(areaId as AreaId, x, y, 'down'),
+      championship: (region, opts) => {
+        champLog = null;
+        if (uiRef)
+          void runTestChampionship(g, uiRef, region as RegionId, opts).then((r) => {
+            champLog = r;
+          });
+      },
+      championshipLog: () => champLog,
+      endgame: () => {
+        const e = lastEndgame;
+        const facilities: Record<string, { runs: number; totalWins: number; streak: number | null }> = {};
+        for (const def of FACILITIES) {
+          const r = spireRecord(g, def);
+          facilities[def.id] = { runs: r.runs, totalWins: r.totalWins, streak: r.run?.streak ?? null };
+        }
+        return {
+          last: e
+            ? {
+                kind: e.prepared.setup.kind,
+                format: e.prepared.setup.format,
+                actionsPerTurn: e.prepared.setup.rules.actionsPerTurn,
+                objective: e.prepared.setup.rules.objective.kind,
+                foeActedTwice: e.result.commandLog.some(([, foe]) => foe.actions.length >= 2),
+                winner: e.result.winner,
+                turns: e.result.turns,
+              }
+            : null,
+          facilities,
+          trials: trialsRecord(g),
+          tournament: (() => {
+            const r = tournamentRecord(g);
+            return {
+              cups: r.cups,
+              titles: r.titles,
+              round: tournamentMatch(g)?.label ?? null,
+              finish: r.bestFinish,
+            };
+          })(),
+          expedition: (() => {
+            const site = activeExpeditionSite(g);
+            const enc = currentExpeditionEncounter(g);
+            return site && enc
+              ? { slot: site.slot, siteArea: site.siteArea, phase: enc.phase, index: enc.index }
+              : null;
+          })(),
+        };
+      },
+      master: (i, points) =>
+        g.setParty(
+          g
+            .party()
+            .map((k, j) =>
+              j === i ? { ...k, library: k.library.map((e) => ({ ...e, masteryPts: points })) } : k,
+            ),
+        ),
+      combos: (i) => {
+        const k = g.party()[i];
+        return k
+          ? {
+              combos: k.combos.map((c) => ({ comboId: c.comboId, name: c.name, tier: c.tier })),
+              equipped: [...k.loadout.combos],
+            }
+          : null;
+      },
+      lastCommands: () => ({
+        calls: lastCommands.flatMap((c) => (c.call ? [String(c.call.callId)] : [])),
+        combos: lastCommands.flatMap((c) =>
+          c.actions.flatMap((a) => (a.kind === 'combo' ? [String(a.comboId)] : [])),
+        ),
+      }),
+      trainerBattle: (id, format) =>
+        systems ? systems.trainerBattle(id, 'trainer', format) : Promise.resolve('no world'),
     };
 
   for (const s of game.scene.getScenes(true)) game.scene.stop(s.scene.key);

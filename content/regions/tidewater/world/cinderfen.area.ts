@@ -92,13 +92,21 @@ export const AREA = defineArea({
   ],
   seams: [{ edge: 'down', areaId: 'headwater-pass', offset: -2, range: [22, 28] }],
   objects: [
-    { kind: 'sign', id: 'route-sign', x: 22, y: 31, text: 'Cinderfen. Mind the soft crust.' },
+    {
+      kind: 'sign',
+      id: 'route-sign',
+      x: 22,
+      y: 31,
+      text: 'Cinderfen. Mind the soft crust. Strong wild Kindrels: the last hall of the delta is here.',
+    },
     { kind: 'sign', id: 'hall-sign', x: 36, y: 10, text: 'Cinderfen Hall: fire.' },
     { kind: 'sign', id: 'vent-sign', x: 7, y: 12, text: 'Steam-vent tubes. Bring a light.' },
     // Track ENTRY-tidewater: a traveller with tips.
     { kind: 'npc', id: 'vent-hiker', x: 21, y: 30, facing: 'right' },
     // NPC-REGION: living NPCs and pickups (track NPC-REGION).
     pickup(48, 1, 'remedy-tonic'),
+    // A catalyst find (track EVO): brine-pearl for a catalyst evolution of a family living here.
+    pickup(47, 1, 'brine-pearl'),
     pickup(1, 32, 'damp-moss', { hidden: true }),
   ],
   habitats: [

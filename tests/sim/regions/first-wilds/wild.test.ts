@@ -12,9 +12,17 @@ import {
 import { FIRST_WILDS_REGION } from '../../../../content/regions/first-wilds/region';
 import type { FormId } from '../../../../src/contracts/ids';
 import { type FormFacts, validateRegion } from '../../../../src/engine/world/validate';
+import { regionPack } from '../../../../src/game/campaign/regions';
 import { CATALOG, CATALOGS, compileAreas, form, REGION_ID } from './region';
 
-const wildForms = new Set(FIRST_WILDS_HABITATS.flatMap((h) => h.slots.map((s) => s.formId)));
+/**
+ * The game's First Wilds tables: the authored first-stage slots plus the rare evolved layer
+ * (track EVO; integrator ruling: region tests read the region pack).
+ */
+const PACK_HABITATS = regionPack(REGION_ID)?.habitats ?? FIRST_WILDS_HABITATS;
+const wildForms = new Set(PACK_HABITATS.flatMap((h) => h.slots.map((s) => s.formId)));
+/** Obtained only wild (a first stage): it must spawn in the region itself. */
+const onlyWild = (id: FormId) => form(id).obtain.includes('wild') && !form(id).obtain.includes('evolution');
 
 /** Catalog forms obtainable in the region, and how. */
 function obtainability(): Map<FormId, 'wild' | 'evolution' | 'legendary'> {
@@ -40,7 +48,7 @@ function obtainability(): Map<FormId, 'wild' | 'evolution' | 'legendary'> {
 
 describe('First Wilds wild tables', () => {
   it('spawns only catalog forms whose obtain lists wild', () => {
-    for (const h of FIRST_WILDS_HABITATS) {
+    for (const h of PACK_HABITATS) {
       expect(h.regionId).toBe(REGION_ID);
       for (const s of h.slots) {
         expect(CATALOG.has(s.formId), `${h.id}: ${s.formId}`).toBe(true);
@@ -51,9 +59,10 @@ describe('First Wilds wild tables', () => {
   });
 
   it('places every wild catalog form in at least one habitat', () => {
-    const wild = [...CATALOG].filter((id) => form(id).obtain.includes('wild'));
+    const wild = [...CATALOG].filter(onlyWild);
     expect(wild.filter((id) => !wildForms.has(id))).toEqual([]);
-    expect(wildForms.size).toBe(wild.length);
+    // Every spawned form is either first-stage wild or an evolved form of the rare layer.
+    expect([...wildForms].filter((id) => !onlyWild(id) && !form(id).obtain.includes('wild'))).toEqual([]);
   });
 
   it('makes every catalog form obtainable, each as its obtain field says', () => {

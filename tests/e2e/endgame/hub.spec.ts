@@ -1,8 +1,8 @@
 /**
  * The endgame hub in the game (track I7): `&endgame=1` builds a save after the epilogue and
- * opens the Atlas board. Its three sections are there (World Arena, rare expeditions, Horizon
- * Spire); an expedition starts and is left; the hub closes back to the world, and the menu's
- * Atlas board entry opens it again. Desktop only: the dialog is the UI kit's.
+ * opens the Atlas board. Its sections are there (World Arena, rare expeditions, Horizon Spire);
+ * an expedition starts (the player travels to its site), and the board, reopened from the menu's
+ * Atlas board entry, leaves it. Desktop only: the dialog is the UI kit's.
  */
 import { expect, test } from '@playwright/test';
 import { frames } from '../helpers';
@@ -25,23 +25,21 @@ test('the endgame hub opens from a generated save and from the menu', async ({ p
   expect(story?.count).toBe(8);
   expect(story?.flags['hub-epilogue-done']).toBe(true);
 
-  // Rare expeditions: the sites are open after the global championship; start one, then leave.
-  const start = page.locator('[data-endgame="expedition-start"]').first();
-  await expect(start).toBeVisible();
-  await start.click();
-  await expect(page.locator('[data-endgame="expedition-phase"]')).toBeVisible();
-  await page.locator('[data-endgame="expedition-leave"]').click();
-  await expect(page.locator('[data-endgame="expedition-start"]').first()).toBeVisible();
-
   // The Horizon Spire's record.
   await expect(page.locator('[data-endgame="spire-record"]')).toBeVisible();
 
-  // Close, then reopen from the menu.
-  await page.locator('[data-endgame="close"]').click();
-  await expect(hub).toBeHidden();
+  // Rare expeditions: the sites are open after the global championship. Start takes the player
+  // to the site (track ENDGAME's journey); the board, reopened from the menu, can leave it.
+  const start = page.locator('[data-endgame="expedition-start"]').first();
+  await expect(start).toBeVisible();
+  await start.click();
+  await expect(hub).toBeHidden(SLOW);
   await page.waitForFunction(() => window.__kindrelsPlay?.state().busy === false, null, SLOW);
   await page.locator('[data-slice="menu"]').click();
   await page.getByRole('button', { name: 'Atlas board' }).click();
   await expect(page.locator('[data-endgame="hub"]')).toBeVisible(SLOW);
+  await expect(page.locator('[data-endgame="expedition-phase"]')).toBeVisible();
+  await page.locator('[data-endgame="expedition-leave"]').click();
+  await expect(page.locator('[data-endgame="expedition-start"]').first()).toBeVisible();
   expect(errors).toEqual([]);
 });

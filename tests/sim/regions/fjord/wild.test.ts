@@ -10,6 +10,7 @@ import { FJORD_HABITATS } from '../../../../content/regions/fjord/habitats/habit
 import type { ContentPack } from '../../../../src/contracts/content';
 import type { FamilyData } from '../../../../src/contracts/form';
 import type { FormId } from '../../../../src/contracts/ids';
+import { regionPack } from '../../../../src/game/campaign/regions';
 import { CATALOG_FORMS } from './fixtures';
 
 const familyModules = import.meta.glob<{ FAMILY: ContentPack<'family'> }>(
@@ -22,7 +23,12 @@ const BRIEF_HABITATS = new Map(
   ),
 );
 
-const wildSlots = FJORD_HABITATS.flatMap((h) => h.slots.map((s) => ({ h, s })));
+/**
+ * The game's Fjord tables: the authored first-stage slots plus the rare evolved layer (track EVO;
+ * integrator ruling: region tests read the region pack).
+ */
+const PACK_HABITATS = regionPack('fjord')?.habitats ?? FJORD_HABITATS;
+const wildSlots = PACK_HABITATS.flatMap((h) => h.slots.map((s) => ({ h, s })));
 
 describe('Fjord Isles wild tables', () => {
   it('spawn only catalog forms whose obtain includes wild', () => {
@@ -50,7 +56,7 @@ describe('Fjord Isles wild tables', () => {
         if (commons.length) expect(s.weight).toBeLessThan(Math.min(...commons));
       }
     }
-    for (const h of FJORD_HABITATS) {
+    for (const h of PACK_HABITATS) {
       const forms = h.slots.map((s) => s.formId);
       expect(new Set(forms).size, h.id).toBe(forms.length);
     }
@@ -71,7 +77,9 @@ describe('Fjord Isles wild tables', () => {
         missing.push(`${id}: unknown`);
         continue;
       }
-      if (f.obtain.includes('wild') && !wild.has(id)) missing.push(`${id}: wild but in no habitat`);
+      // A first-stage wild form must spawn here; an evolved one may also come by evolution.
+      if (f.obtain.includes('wild') && !f.obtain.includes('evolution') && !wild.has(id))
+        missing.push(`${id}: wild but in no habitat`);
       if (f.obtain.includes('legendary')) obtainable.add(id);
     }
     // Evolution: reachable from an obtainable catalog form along the family's edges.
@@ -85,7 +93,11 @@ describe('Fjord Isles wild tables', () => {
     }
     for (const id of all) if (!obtainable.has(id)) missing.push(`${id}: not obtainable`);
     expect(missing).toEqual([]);
-    const wildForms = all.filter((id) => CONTENT.forms.get(id)?.obtain.includes('wild'));
-    expect(wild.size).toBe(wildForms.length); // 84 of 84 wild forms placed
+    const firstStage = all.filter((id) => {
+      const o = CONTENT.forms.get(id)?.obtain ?? [];
+      return o.includes('wild') && !o.includes('evolution');
+    });
+    expect(firstStage.every((id) => wild.has(id))).toBe(true); // 84 of 84 first-stage wild forms placed
+    expect(firstStage).toHaveLength(84);
   });
 });

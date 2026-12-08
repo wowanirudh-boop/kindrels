@@ -4,6 +4,7 @@ export * from './common';
 export * from './factions';
 export * from './halls';
 export * from './routes';
+export * from './story';
 
 import type { TrainerDef } from '../../../../src/contracts/trainer';
 import { SKY_SHELF_CHAMPION, SKY_SHELF_COUNCIL } from './championship';
@@ -12,7 +13,10 @@ import { SKY_SHELF_FACTION_PLACEMENTS, SKY_SHELF_FACTION_TRAINERS } from './fact
 import { SKY_SHELF_HALL_JUNIORS, SKY_SHELF_HALL_MASTERS, SKY_SHELF_HALL_PLACEMENTS } from './halls';
 import { SKY_SHELF_ROUTE_PLACEMENTS, SKY_SHELF_ROUTE_TRAINERS } from './routes';
 
-/** Every authored Sky Shelf trainer. */
+/**
+ * Every authored Sky Shelf trainer met in the world. The trainers only story scenes battle are
+ * `SKY_SHELF_STORY_TRAINERS` (./story), outside this list: they stand on no tile.
+ */
 export const SKY_SHELF_TRAINERS: readonly TrainerDef[] = [
   ...SKY_SHELF_HALL_MASTERS,
   ...SKY_SHELF_HALL_JUNIORS,

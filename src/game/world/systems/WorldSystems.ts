@@ -16,6 +16,7 @@ import {
   type ItemId,
   isRegionId,
   type RegionId,
+  rulesPresetId,
   type TrainerId,
 } from '../../../contracts/ids';
 import type { Rng } from '../../../contracts/rng';
@@ -32,7 +33,9 @@ import {
 import {
   type EncounterContext,
   EncounterTracker,
+  type EvoPlace,
   encounterItemMod,
+  evoPlaceAt,
   makeEncounter,
   periodAt,
   type WeatherTable,
@@ -107,6 +110,8 @@ export interface WorldHost {
   walkPlayer(path: readonly Direction[]): Promise<void>;
   /** Turns the player. */
   facePlayer(dir: Direction): void;
+  /** The player said No to boarding facing `dir`: the movement system does not ask again there. */
+  declineBoard?(dir: Direction): void;
   /**
    * Shows `emote` (such as "!") over the NPC `id` of the current area for `ms`; resolves when it
    * is gone. Hosts without it only wait.
@@ -193,6 +198,12 @@ export interface WorldSystemsOptions {
     heal?(): Promise<void>;
     shop?(shopId: string): Promise<void>;
   };
+  /**
+   * A step's own encounter, asked before the wild roll (track ENDGAME: a rare expedition's
+   * site). `battle`: it started one, so the step ends there; `quiet`: no wild roll on this
+   * step; `none` (or absent): the usual roll.
+   */
+  stepEncounter?(e: { areaId: AreaId; x: number; y: number }): 'none' | 'quiet' | 'battle';
 }
 
 /**
@@ -208,6 +219,10 @@ export const WORLD_TEXT = {
   gateLocked: 'The way back stays shut until this expedition is complete.',
   gateNotOpen: 'The travel desk at the university arranges journeys from here.',
   gateFlag: 'The way is closed for now.',
+  /** Stepping from dry land onto water with the skiff (PERFBAL; speedrun-g bug 6). */
+  boardAsk: 'Board the skiff?',
+  boardYes: 'Yes',
+  boardNo: 'No',
   found: (itemName: string) => `Found ${itemName}.`,
   foundMany: (itemName: string, n: number) => `Found ${itemName} ×${n}.`,
   received: (itemName: string, n: number) =>
@@ -361,6 +376,30 @@ export class WorldSystems {
     };
   }
 
+  /**
+   * Where the player stands, for conditional evolution (track EVO): the habitat, climate,
+   * underground flag and weather of the player's tile. Null when the host has no area yet.
+   */
+  evoPlace(): EvoPlace | null {
+    try {
+      const area = this.o.host.area();
+      const p = this.o.host.player();
+      const c = this.o.clock;
+      return evoPlaceAt({
+        area,
+        x: p.x,
+        y: p.y,
+        habitats: this.habitats,
+        day: c.day(),
+        period: periodAt(c.minuteOfDay(), { alwaysDay: c.alwaysDay() }),
+        seed: this.o.seed,
+        ...(this.o.weatherOverrides ? { weatherOverrides: this.o.weatherOverrides } : {}),
+      });
+    } catch {
+      return null;
+    }
+  }
+
   /** A finished step: counts it, picks up items, rolls an encounter, runs tile triggers. */
   onStepEnd(e: { areaId: AreaId; x: number; y: number; distance: number }): void {
     this.closedGateShown = null;
@@ -376,7 +415,9 @@ export class WorldSystems {
     if (item?.kind === 'item' && (item.via ?? 'pickup') === 'pickup')
       void this.pickUp(area, item.id, item.itemId, item.qty ?? 1);
 
-    const ctx = this.encounterContext(area, e.x, e.y);
+    const own = this.o.stepEncounter?.({ areaId: e.areaId, x: e.x, y: e.y }) ?? 'none';
+    if (own === 'battle') return;
+    const ctx = own === 'quiet' ? null : this.encounterContext(area, e.x, e.y);
     const enc = ctx ? this.tracker.step(ctx, this.encounterRng) : null;
     if (enc) {
       void this.wildBattle(enc);
@@ -411,7 +452,11 @@ export class WorldSystems {
   }
 
   /** The movement system was blocked; a closed gate says why, once per approach. */
-  onBlocked(e: { reason: string; gate?: CompiledGate }): void {
+  onBlocked(e: { reason: string; gate?: CompiledGate; dir?: Direction }): void {
+    if (e.reason === 'board') {
+      this.askBoard(e.dir);
+      return;
+    }
     if (e.reason !== 'gate-closed' || !e.gate || this.busy()) return;
     if (this.closedGateShown === e.gate.id) return;
     this.closedGateShown = e.gate.id;
@@ -424,6 +469,24 @@ export class WorldSystems {
           ? WORLD_TEXT.gateFlag
           : WORLD_TEXT.gateNotOpen);
     void this.during(() => this.o.ui.say(undefined, [text]));
+  }
+
+  /**
+   * A step from dry land onto water asks first (PERFBAL, integrator ruling; speedrun-g bug 6: a
+   * Down step off a pier silently put the player in open water). Yes walks the one step onto the
+   * water; No keeps the player ashore, and holding the key there does not ask again.
+   */
+  private askBoard(dir: Direction | undefined): void {
+    if (!dir || this.busy()) return;
+    void this.during(async () => {
+      const i = await this.o.ui.choose(
+        undefined,
+        [WORLD_TEXT.boardAsk],
+        [WORLD_TEXT.boardYes, WORLD_TEXT.boardNo],
+      );
+      if (i === 0) await this.walkPlayer([dir]);
+      else this.o.host.declineBoard?.(dir);
+    });
   }
 
   // ---- Interaction -----------------------------------------------------------------------
@@ -578,12 +641,19 @@ export class WorldSystems {
   }
 
   /** A trainer battle from a script; a win marks the trainer defeated for good. */
-  trainerBattle(trainerId: string, kind: BattleKind, format: BattleFormat): Promise<'won' | 'lost'> {
+  trainerBattle(
+    trainerId: string,
+    kind: BattleKind,
+    format: BattleFormat,
+    extra: { preset?: string; allyTrainerId?: string } = {},
+  ): Promise<'won' | 'lost'> {
     const req: BattleRequest = {
       kind,
       format,
       trainerIds: [trainerId as TrainerId],
-      rulesPreset: presetIdFor(kind),
+      // A set piece may name a rules variant (survive, guard an ally; §17 v0.35).
+      rulesPreset: extra.preset ? rulesPresetId(extra.preset) : presetIdFor(kind),
+      ...(extra.allyTrainerId ? { allyTrainerId: extra.allyTrainerId as TrainerId } : {}),
       environment: this.environmentHere(),
     };
     return this.during(async () => {
@@ -652,7 +722,11 @@ export class WorldSystems {
     return {
       say: (speaker, lines) => ui.say(speaker, lines),
       choose: (speaker, lines, options) => ui.choose(speaker, lines, options),
-      battle: (r) => this.trainerBattle(r.trainerId, r.kind, r.format),
+      battle: (r) =>
+        this.trainerBattle(r.trainerId, r.kind, r.format, {
+          ...(r.preset ? { preset: r.preset } : {}),
+          ...(r.allyTrainerId ? { allyTrainerId: r.allyTrainerId } : {}),
+        }),
       wildBattle: async (r) => {
         const area = host.area();
         const p = host.player();

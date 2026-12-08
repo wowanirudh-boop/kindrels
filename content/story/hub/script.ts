@@ -61,6 +61,23 @@ export const battle = (trainer: string, kind: BattleKind, win?: EventCmd[], lose
   ...(lose ? { lose } : {}),
 });
 
+/**
+ * A set-piece battle (§17 v0.35 formats; track ENDGAME): a rules variant (`story-survive`,
+ * `story-guard-ally`) and, in doubles, an optional partner trainer beside the player.
+ */
+export const setPieceBattle = (
+  trainer: string,
+  kind: BattleKind,
+  o: { preset: string; format?: 'singles' | 'doubles'; ally?: string },
+  win?: EventCmd[],
+  lose?: EventCmd[],
+): EventCmd => ({
+  ...battle(trainer, kind, win, lose),
+  preset: o.preset,
+  ...(o.format ? { format: o.format } : {}),
+  ...(o.ally ? { ally: o.ally } : {}),
+});
+
 export const setFlag = (flag: string): EventCmd => ({ cmd: 'setFlag', flag: flagId(flag) });
 export const clearFlag = (flag: string): EventCmd => ({ cmd: 'clearFlag', flag: flagId(flag) });
 
@@ -70,6 +87,18 @@ export const when = (expr: FlagExpr, then: EventCmd[], otherwise?: EventCmd[]): 
 export const clue = (id: ClueId): EventCmd => ({ cmd: 'story.clue', clue: id });
 export const regard = (rival: RivalId, delta: number): EventCmd => ({ cmd: 'story.regard', rival, delta });
 export const rivalSlot = (slot: RivalSlot): EventCmd => ({ cmd: 'story.rivalSlot', slot });
+
+/** The suffix of a region's championship marker (`championshipMarker`). */
+export const CHAMPIONSHIP_MARKER_SUFFIX = '-championship-registrar';
+
+/**
+ * The trainer a region's championship battle names (track GAP-STORYIDS): a marker, not a trainer,
+ * spelled as the id of the venue's registrar. The story engine plays it as one battle; the game
+ * runs the registrar in its place (the 64-trainer bracket, the High Council and the final stage,
+ * `src/game/story/championship.ts`), and the battle's win list plays once the registrar's win has
+ * set the championship flag.
+ */
+export const championshipMarker = (region: string): string => `${region}${CHAMPIONSHIP_MARKER_SUFFIX}`;
 
 /** A world event (`emit`): other systems react to it; the story engine passes it to its host. */
 export const emit = (event: string, data?: Record<string, unknown>): EventCmd =>

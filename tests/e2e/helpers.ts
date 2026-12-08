@@ -181,12 +181,13 @@ export async function talkUntilBattle(page: Page, done: () => Promise<boolean>):
 
 /**
  * Plays a battle to its end, then continues: each turn takes the move the Fight list focuses
- * (the strongest damaging move by its visible hint, FIX2), and a fainted Kindrel is replaced by
- * the first one able to battle.
+ * (the strongest damaging move by its visible hint, FIX2), a fainted Kindrel is replaced by
+ * the first one able to battle, the switch offer is answered "Keep going", and a Kindrel out of
+ * stamina rests.
  */
 export async function fightToEnd(page: Page): Promise<void> {
   const any = page.locator(
-    '.kb-commands [data-opt="fight"], .kb-commands [data-opt="continue"], .kb-commands [data-opt^="bench:"]',
+    '.kb-commands [data-opt="fight"], .kb-commands [data-opt="continue"], .kb-commands [data-opt^="bench:"], .kb-commands [data-opt="offer:keep"]',
   );
   for (let t = 0; t < 120; t++) {
     // UX-W2's growth moments (level-up panel, new entry, evolution offer) can stand in the way.
@@ -197,6 +198,12 @@ export async function fightToEnd(page: Page): Promise<void> {
       await cont.click();
       return;
     }
+    // The switch offer (v0.64): keep going.
+    const keep = page.locator('.kb-commands [data-opt="offer:keep"]');
+    if (await keep.count()) {
+      await keep.click();
+      continue;
+    }
     const bench = page.locator('.kb-commands [data-opt^="bench:"]:not([aria-disabled="true"])');
     if (await bench.count()) {
       await bench.first().click();
@@ -205,8 +212,12 @@ export async function fightToEnd(page: Page): Promise<void> {
     await page.locator('.kb-commands [data-opt="fight"]').click();
     await page.locator('.kb-commands [data-opt^="move:"]').first().waitFor({ timeout: 30_000 });
     const focused = page.locator('.kb-commands [data-opt^="move:"]:focus');
+    const usable = page.locator('.kb-commands [data-opt^="move:"]:not([aria-disabled="true"])');
     if (await focused.count()) await focused.click();
-    else await page.locator('.kb-commands [data-opt^="move:"]:not([aria-disabled="true"])').first().click();
+    else if (await usable.count()) await usable.first().click();
+    // Out of stamina: every move is greyed out, so rest (or strain when resting is not offered).
+    else
+      await page.locator('.kb-commands [data-opt="rest"], .kb-commands [data-opt="strain"]').first().click();
     await page.waitForTimeout(100);
   }
   throw new Error('the battle did not end');

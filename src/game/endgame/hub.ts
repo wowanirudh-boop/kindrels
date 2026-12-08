@@ -1,18 +1,25 @@
 /**
- * The endgame hub (track I7): "Atlas board — endgame", a PLAIN PLACEHOLDER overlay built from
- * the UI kit (like the slice's menu) with three sections:
- * - **World Arena**: the global championship as a plain bracket view: the round, the next
- *   opponent, a Battle button, a rest when the rules allow one, and the world standings once
- *   it is complete;
+ * The Atlas board (track I7; rebuilt by track ENDGAME): the endgame's panels, opened from the
+ * menu, from the epilogue, or from the people of the Horizon Quarter (the endgame hub area,
+ * content/hub/world/horizon-quarter.area.ts), each of whom opens one section:
+ * - **World Arena**: the global championship as a bracket view: the round, the next opponent,
+ *   a Battle button, a rest when the rules allow one, and the world standings once complete;
  * - **Rare expeditions**: the open legendary sites with Start, the expedition under way with
  *   Continue and Leave;
- * - **Horizon Spire**: the record, the best streak, and Enter / Continue / Leave.
+ * - **Facilities**: the eight venues (content/endgame/facilities.ts), each with its rules, its
+ *   record and Enter / Continue / Leave;
+ * - **Grandmaster trials**: the trial board, each open trial with Play.
  *
- * The caller runs battles (`runBattle`, e.g. play.ts's `BattleView`), saves and closes. The
- * hub hides itself while a battle runs. Main buttons carry `data-endgame="…"` for e2e tests.
+ * The board as a whole (`section: 'all'`) lists every facility and the trials with Open buttons;
+ * a section opened directly shows only that panel. The caller runs battles (`runBattle`, e.g.
+ * play.ts's `BattleView`), saves and closes. The board hides itself while a battle runs. Main
+ * buttons carry `data-endgame="…"` for e2e tests (the Horizon Spire keeps its `spire-*` names).
  */
-import { HORIZON_SPIRE } from '../../../content/endgame/facilities';
+import { FACILITIES, facilityById, HORIZON_SPIRE } from '../../../content/endgame/facilities';
+import { TOURNAMENTS, tournamentById } from '../../../content/endgame/tournaments';
 import type { BattleResult } from '../../contracts/battle';
+import type { FacilityDef, TournamentDef } from '../../contracts/endgame';
+import { facilityPartner, facilityRestriction, setIndexOf } from '../../engine/endgame';
 import { getInput } from '../../platform/input';
 import { getViewport } from '../../platform/viewport';
 import { formName } from '../slice/catalog';
@@ -37,6 +44,8 @@ import {
   openExpeditionSites,
   prepareExpeditionBattle,
   reportExpeditionBattle,
+  siteDestination,
+  siteExpedition,
   siteLegendaryForm,
   startSiteExpedition,
 } from './expeditions';
@@ -51,6 +60,17 @@ import {
   spireOpponent,
   spireRecord,
 } from './spire';
+import {
+  enterTournament,
+  leaveTournament,
+  prepareTournamentBattle,
+  reportTournamentBattle,
+  roundName,
+  tournamentEntryIssue,
+  tournamentMatch,
+  tournamentRecord,
+} from './tournament';
+import { prepareTrialBattle, reportTrialBattle, trialBoard } from './trials';
 
 export const ENDGAME_HUB_TITLE = 'Atlas board — endgame';
 /** Standings rows the hub lists once the World Arena is complete. */
@@ -61,6 +81,13 @@ export interface EndgameHubCallbacks {
   runBattle(prepared: PreparedBattle): Promise<BattleResult>;
   save(): Promise<void>;
   close(): void;
+  /**
+   * The journey (track ENDGAME): closes the board and takes the player to an expedition's site
+   * area. Absent (headless use): expeditions play from the board only.
+   */
+  goTo?(areaId: string): void;
+  /** The area the player stands in (the board offers the journey only away from the site). */
+  here?(): string;
 }
 
 export interface EndgameHub {
@@ -70,11 +97,37 @@ export interface EndgameHub {
   dispose(): void;
 }
 
+/**
+ * What the board shows: everything (`all`), or one section: `arena`, `expeditions`,
+ * `trials`, or `facility:<id>`.
+ */
+export type HubSection =
+  | 'all'
+  | 'arena'
+  | 'expeditions'
+  | 'trials'
+  | `facility:${string}`
+  | `tournament:${string}`;
+
 export interface EndgameHubOptions {
   /** Where the overlay mounts; defaults to `document.body`. */
   parent?: HTMLElement;
   /** An existing kit to draw into instead of creating one. */
   kit?: Kit;
+  /** The section to open (default `all`). */
+  section?: HubSection;
+}
+
+/** The tournament venue a section names, or null. */
+export function sectionTournament(section: string): TournamentDef | null {
+  return section.startsWith('tournament:')
+    ? (tournamentById(section.slice('tournament:'.length)) ?? null)
+    : null;
+}
+
+/** The facility a section names, or null. */
+export function sectionFacility(section: string): FacilityDef | null {
+  return section.startsWith('facility:') ? (facilityById(section.slice('facility:'.length)) ?? null) : null;
 }
 
 const tag = (el: HTMLElement, id: string): HTMLElement => {
@@ -84,6 +137,9 @@ const tag = (el: HTMLElement, id: string): HTMLElement => {
 
 const line = (text: string, extra: Record<string, string> = {}) =>
   h('p', { style: { margin: '4px 0' }, dataset: extra }, text);
+
+/** An item's display name (its id when the content lacks it). */
+const itemName = (g: SliceGame, id: string): string => g.db.items.get(id as never)?.name ?? id;
 
 const row = (...children: HTMLElement[]) =>
   h('div', { style: { display: 'flex', gap: '8px', 'flex-wrap': 'wrap', margin: '6px 0' } }, ...children);
@@ -106,8 +162,10 @@ export function mountEndgameHub(
   let dialog: DialogHandle | null = null;
   let busy = false;
   let disposed = false;
-  /** Kindrel uids picked for a Spire entry. */
+  /** Kindrel uids picked for a facility entry. */
   const picked = new Set<string>();
+  const opened: HubSection = o.section ?? 'all';
+  let view: HubSection = opened;
 
   const say = (lines: readonly string[], kind: 'info' | 'success' | 'warn' = 'info') => {
     for (const l of lines) toast(kit, l, kind);
@@ -186,6 +244,8 @@ export function mountEndgameHub(
     if (info) {
       body.push(line(`Round: ${info.label}`, { endgame: 'global-round' }));
       body.push(line(`Next: ${info.trainer.title} ${info.trainer.name}`, { endgame: 'global-opponent' }));
+      // A rival's lines (track CHAMP v2).
+      if (info.trainer.intro.length > 0) body.push(line(`“${info.trainer.intro.join(' ')}”`));
       if (s.attempt > 1) body.push(line(`Bracket attempt ${s.attempt}`));
     }
     const battleBtn = button({
@@ -195,7 +255,10 @@ export function mountEndgameHub(
       onPress: () =>
         void act(async () => {
           const prepared = global.prepare();
+          const foe = info?.trainer;
           const r = global.reportResult(prepared, await battle(prepared));
+          if (r.after.end === 'won' && foe && foe.defeat.length > 0)
+            say([`${foe.name}: ${foe.defeat.join(' ')}`]);
           say(r.after.lines);
           say([r.after.end === 'won' ? 'Victory.' : 'Defeat: the stage starts over.']);
           if (r.complete) say(['The World Arena is yours.'], 'success');
@@ -220,7 +283,8 @@ export function mountEndgameHub(
     const site = activeExpeditionSite(g);
     const enc = currentExpeditionEncounter(g);
     if (site && enc) {
-      const where = `${regionName(g, site.regionId)}, site ${site.slot}`;
+      const ex = siteExpedition(site);
+      const where = `${ex.title}: ${siteDestination(site)}, ${regionName(g, site.regionId)}`;
       const what =
         enc.phase === 'approach'
           ? `Approach battle ${enc.index + 1} of ${site.approachBattles}`
@@ -234,6 +298,13 @@ export function mountEndgameHub(
             const r = reportExpeditionBattle(g, b, await battle(b));
             say(r.after.lines);
             if (r.legendary) say([`${formName(g.db, r.legendary.formId)} joins you.`], 'success');
+            if (r.rewards?.length)
+              say(
+                [
+                  `Found at the site: ${r.rewards.map((x) => `${itemName(g, x.itemId)} ×${x.count}`).join(', ')}.`,
+                ],
+                'success',
+              );
             else if (r.effects.includes('failed'))
               say(['The expedition is over. You can try again.'], 'warn');
           }),
@@ -248,9 +319,28 @@ export function mountEndgameHub(
       return panel({
         title: 'Rare expeditions',
         body: [
-          line(where),
+          site.siteArea ? line(where, { endgame: 'expedition-site', area: site.siteArea }) : line(where),
+          line(ex.lead),
           line(what, { endgame: 'expedition-phase' }),
-          row(tag(go, 'expedition-continue'), tag(leave, 'expedition-leave')),
+          row(
+            ...(cb.goTo && site.siteArea && cb.here?.() !== site.siteArea
+              ? [
+                  tag(
+                    button({
+                      label: 'Travel to the site',
+                      variant: 'primary',
+                      onPress: () => {
+                        const to = site.siteArea;
+                        if (to && !busy) cb.goTo?.(to);
+                      },
+                    }),
+                    'expedition-travel',
+                  ),
+                ]
+              : []),
+            tag(go, 'expedition-continue'),
+            tag(leave, 'expedition-leave'),
+          ),
         ],
       });
     }
@@ -270,8 +360,13 @@ export function mountEndgameHub(
           button({
             label: 'Start',
             onPress: () =>
-              void act(() => {
+              void act(async () => {
                 startSiteExpedition(g, s.slot);
+                // The journey: off to the site, unless the player already stands there.
+                if (cb.goTo && s.siteArea && cb.here?.() !== s.siteArea) {
+                  await cb.save();
+                  cb.goTo(s.siteArea);
+                }
               }),
           }),
           'expedition-start',
@@ -290,7 +385,7 @@ export function mountEndgameHub(
           h(
             'span',
             {},
-            `${regionName(g, s.regionId)}: ${formName(g.db, siteLegendaryForm(g, s))}${rec?.failedMeetings ? ` (met ${rec.failedMeetings}×)` : ''}`,
+            `${regionName(g, s.regionId)}: ${siteExpedition(s).title}${rec?.failedMeetings ? ` (met ${formName(g.db, siteLegendaryForm(g, s))} ${rec.failedMeetings}×)` : ''}`,
           ),
           start,
         );
@@ -299,21 +394,38 @@ export function mountEndgameHub(
     return panel({ title: 'Rare expeditions', body: [list] });
   };
 
-  // ---- Horizon Spire -----------------------------------------------------------------------
+  // ---- Facilities ----------------------------------------------------------------------------
 
-  const spire = (): HTMLElement => {
-    const def = HORIZON_SPIRE;
+  /** Data tags: the Horizon Spire keeps `spire-*`; the other venues use `facility-*`. */
+  const facTag = (def: FacilityDef, el: HTMLElement, what: string): HTMLElement => {
+    tag(el, `${def.id === HORIZON_SPIRE.id ? 'spire' : 'facility'}-${what}`);
+    el.dataset.facility = def.id;
+    return el;
+  };
+
+  /** The rule line for the set a run is in (restricted venues and co-op partners). */
+  const ruleLines = (def: FacilityDef, streak: number, runNumber: number): HTMLElement[] => {
+    const out: HTMLElement[] = [];
+    const rule = facilityRestriction(def, setIndexOf(def, streak));
+    if (rule) out.push(line(`This set: ${rule.label}.`, { endgame: 'facility-rule' }));
+    const partner = facilityPartner(def, runNumber);
+    if (partner) out.push(line(`Your partner: ${partner.name}.`, { endgame: 'facility-partner' }));
+    return out;
+  };
+
+  const facility = (def: FacilityDef): HTMLElement => {
     const rec = spireRecord(g, def);
-    const body: HTMLElement[] = [
-      line(`Runs ${rec.runs} · best streak ${rec.bestStreak} · wins ${rec.totalWins}`, {
-        endgame: 'spire-record',
-      }),
-    ];
+    const body: HTMLElement[] = [];
+    if (def.blurb) body.push(line(def.blurb));
+    body.push(
+      facTag(def, line(`Runs ${rec.runs} · best streak ${rec.bestStreak} · wins ${rec.totalWins}`), 'record'),
+    );
     const run = rec.run;
     if (run && !run.suspended) {
       const opp = spireOpponent(g, def);
       body.push(
         line(`Streak ${run.streak}${opp ? ` · next: ${opp.trainer.name}, ${opp.trainer.title}` : ''}`),
+        ...ruleLines(def, run.streak, run.number),
       );
       const go = button({
         label: 'Continue',
@@ -334,8 +446,8 @@ export function mountEndgameHub(
             leaveSpire(g, def);
           }),
       });
-      body.push(row(tag(go, 'spire-battle'), tag(leave, 'spire-leave')));
-      return panel({ title: def.name, body });
+      body.push(row(facTag(def, go, 'battle'), facTag(def, leave, 'leave')));
+      return facTag(def, panel({ title: def.name, body }), 'panel');
     }
     if (run?.suspended) {
       body.push(line(`A run waits at streak ${run.streak}.`));
@@ -347,14 +459,17 @@ export function mountEndgameHub(
             enterSpire(g, run.entry, def);
           }),
       });
-      body.push(row(tag(resume, 'spire-enter')));
-      return panel({ title: def.name, body });
+      body.push(row(facTag(def, resume, 'enter')));
+      return facTag(def, panel({ title: def.name, body }), 'panel');
     }
+    const lv =
+      def.levelRule.kind === 'fixed' ? `at level ${def.levelRule.level}` : `capped at ${def.levelRule.level}`;
     body.push(
       line(
-        `Pick ${def.entrySize} Kindrels. They fight at level ${def.levelRule.level}; no legendaries, no family twice.`,
+        `Pick ${def.entrySize} Kindrels. They fight ${lv}${def.bansLegendaries ? '; no legendaries' : ''}${def.uniqueFamilies ? ', no family twice' : ''}.`,
       ),
     );
+    if (def.style?.kind === 'guard') body.push(line('The second Kindrel in party order is the ward.'));
     const party = g.party();
     for (const u of [...picked]) if (!party.some((k) => k.uid === u)) picked.delete(u);
     for (const k of party)
@@ -381,8 +496,192 @@ export function mountEndgameHub(
           picked.clear();
         }),
     });
-    body.push(row(tag(enter, 'spire-enter')));
-    return panel({ title: def.name, body });
+    body.push(row(facTag(def, enter, 'enter')));
+    return facTag(def, panel({ title: def.name, body }), 'panel');
+  };
+
+  /** Every venue in one list, each with Open (the whole board). */
+  const facilityList = (): HTMLElement =>
+    panel({
+      title: 'Facilities',
+      body: FACILITIES.map((def) => {
+        const rec = spireRecord(g, def);
+        const open = tag(
+          button({
+            label: 'Open',
+            onPress: () => {
+              picked.clear();
+              view = `facility:${def.id}`;
+              render();
+            },
+          }),
+          'facility-open',
+        );
+        open.dataset.facility = def.id;
+        return h(
+          'div',
+          {
+            style: {
+              display: 'flex',
+              'justify-content': 'space-between',
+              gap: '8px',
+              'align-items': 'center',
+            },
+          },
+          h('span', {}, `${def.name}: best ${rec.bestStreak}${rec.run ? ` · streak ${rec.run.streak}` : ''}`),
+          open,
+        );
+      }),
+    });
+
+  // ---- Tournaments ---------------------------------------------------------------------------
+
+  const tournament = (def: TournamentDef): HTMLElement => {
+    const rec = tournamentRecord(g, def);
+    const body: HTMLElement[] = [
+      line(def.blurb),
+      line(
+        `Cups ${rec.cups} · titles ${rec.titles}${rec.bestFinish !== null ? ` · best finish ${rec.bestFinish}` : ''}`,
+        { endgame: 'tournament-record' },
+      ),
+    ];
+    if (rec.cup) {
+      const m = tournamentMatch(g, def);
+      if (m) body.push(line(`${roundName(m.label)}: ${m.foe}`, { endgame: 'tournament-round' }));
+      const go = button({
+        label: 'Battle',
+        variant: 'primary',
+        onPress: () =>
+          void act(async () => {
+            const b = prepareTournamentBattle(g, def);
+            const r = reportTournamentBattle(g, b, await battle(b));
+            say(r.lines, r.report.finish === 1 ? 'success' : 'info');
+          }),
+      });
+      const leave = button({
+        label: 'Leave (forfeits the cup)',
+        onPress: () =>
+          void act(() => {
+            say(leaveTournament(g, def).lines);
+          }),
+      });
+      body.push(row(tag(go, 'tournament-battle'), tag(leave, 'tournament-leave')));
+      return tag(panel({ title: def.name, body }), 'tournament');
+    }
+    body.push(line(`Pick ${def.entrySize} Kindrels. They fight at level ${def.level}; no legendaries.`));
+    const party = g.party();
+    for (const u of [...picked]) if (!party.some((k) => k.uid === u)) picked.delete(u);
+    for (const k of party)
+      body.push(
+        toggle({
+          label: `${k.nickname ?? formName(g.db, k.formId)} Lv ${k.level}`,
+          value: picked.has(k.uid),
+          onChange: (v) => {
+            if (v) picked.add(k.uid);
+            else picked.delete(k.uid);
+            render();
+          },
+        }),
+      );
+    const uids = party.map((k) => k.uid as string).filter((u) => picked.has(u));
+    const enter = button({
+      label: 'Enter the cup',
+      variant: 'primary',
+      disabledReason: tournamentEntryIssue(g, uids, def),
+      onPress: () =>
+        void act(() => {
+          enterTournament(g, uids, def);
+          picked.clear();
+        }),
+    });
+    body.push(row(tag(enter, 'tournament-enter')));
+    return tag(panel({ title: def.name, body }), 'tournament');
+  };
+
+  const tournamentList = (): HTMLElement =>
+    panel({
+      title: 'Tournaments',
+      body: TOURNAMENTS.map((def) => {
+        const rec = tournamentRecord(g, def);
+        const open = tag(
+          button({
+            label: 'Open',
+            onPress: () => {
+              picked.clear();
+              view = `tournament:${def.id}`;
+              render();
+            },
+          }),
+          'tournament-open',
+        );
+        return h(
+          'div',
+          {
+            style: {
+              display: 'flex',
+              'justify-content': 'space-between',
+              gap: '8px',
+              'align-items': 'center',
+            },
+          },
+          h('span', {}, `${def.name}: titles ${rec.titles}${rec.cup ? ' · cup under way' : ''}`),
+          open,
+        );
+      }),
+    });
+
+  // ---- Grandmaster trials ------------------------------------------------------------------
+
+  const trials = (): HTMLElement => {
+    const board = trialBoard(g);
+    const body: HTMLElement[] = [
+      line(`Cleared ${board.filter((t) => t.cleared).length} of ${board.length}.`, {
+        endgame: 'trials-count',
+      }),
+    ];
+    for (const t of board) {
+      const play = button({
+        label: t.cleared ? 'Replay' : 'Play',
+        variant: t.cleared ? 'secondary' : 'primary',
+        disabledReason: t.open ? null : 'Clear the trial before it first.',
+        onPress: () =>
+          void act(async () => {
+            const b = prepareTrialBattle(g, t.def.id);
+            const r = reportTrialBattle(g, b, await battle(b));
+            say(r.lines, r.verdict.cleared ? 'success' : 'warn');
+          }),
+      });
+      play.dataset.endgame = 'trial-play';
+      play.dataset.trial = t.def.id;
+      const item = h(
+        'div',
+        { style: { margin: '6px 0' }, dataset: { endgame: 'trial', trial: t.def.id } },
+        h('strong', {}, `${t.def.name}${t.cleared ? ' (cleared)' : ''}`),
+        line(t.def.brief),
+        ...(t.hint ? [line(`Hint: ${t.def.hint}`, { endgame: 'trial-hint' })] : []),
+        row(play),
+      );
+      body.push(item);
+    }
+    return tag(panel({ title: 'Grandmaster trials', body }), 'trials');
+  };
+
+  const trialsSummary = (): HTMLElement => {
+    const board = trialBoard(g);
+    const open = tag(
+      button({
+        label: 'Open',
+        onPress: () => {
+          view = 'trials';
+          render();
+        },
+      }),
+      'trials-open',
+    );
+    return panel({
+      title: 'Grandmaster trials',
+      body: [line(`Cleared ${board.filter((t) => t.cleared).length} of ${board.length}.`), row(open)],
+    });
   };
 
   const section = (f: () => HTMLElement): HTMLElement => {
@@ -393,8 +692,50 @@ export function mountEndgameHub(
     }
   };
 
+  /** Back to the whole board (only when it was opened whole). */
+  const back = (): HTMLElement[] =>
+    opened === 'all'
+      ? [
+          row(
+            tag(
+              button({
+                label: 'Back to the board',
+                onPress: () => {
+                  view = 'all';
+                  render();
+                },
+              }),
+              'back',
+            ),
+          ),
+        ]
+      : [];
+
   function render(): void {
-    body.replaceChildren(section(arena), section(expeditions), section(spire));
+    const fac = sectionFacility(view);
+    const cup = sectionTournament(view);
+    if (fac)
+      body.replaceChildren(
+        ...back(),
+        section(() => facility(fac)),
+      );
+    else if (cup)
+      body.replaceChildren(
+        ...back(),
+        section(() => tournament(cup)),
+      );
+    else if (view === 'arena') body.replaceChildren(section(arena));
+    else if (view === 'expeditions') body.replaceChildren(section(expeditions));
+    else if (view === 'trials') body.replaceChildren(...back(), section(trials));
+    else
+      body.replaceChildren(
+        section(arena),
+        section(expeditions),
+        section(() => facility(HORIZON_SPIRE)),
+        section(facilityList),
+        section(tournamentList),
+        section(trialsSummary),
+      );
   }
 
   const close = () => {

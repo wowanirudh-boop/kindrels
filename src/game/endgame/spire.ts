@@ -7,13 +7,14 @@
  */
 import { HORIZON_SPIRE } from '../../../content/endgame/facilities';
 import { bandFor } from '../../contracts/bands';
-import type { BattleResult } from '../../contracts/battle';
+import type { BattleKindrel, BattleResult, BattleRules } from '../../contracts/battle';
 import type { FacilityDef, FacilityReward } from '../../contracts/endgame';
 import type { FamilyId } from '../../contracts/ids';
 import type { RecoveryRules, RosterFamily } from '../../engine/competition';
 import {
   atSetBoundary,
   beginFacilityBattle,
+  carryAfterBattle,
   checkEntry,
   type EntryIssue,
   enterFacility,
@@ -64,6 +65,7 @@ export function spireEntrants(g: SliceGame, uids: readonly string[]): FacilityEn
       familyId: (form?.familyId ?? k.formId) as FamilyId,
       legendary: form?.legendary === true,
       level: k.level,
+      types: form?.types ?? [],
     };
   });
 }
@@ -97,11 +99,45 @@ export interface SpireBattle extends EndgameBattle {
   def: FacilityDef;
 }
 
-/** The next battle, ready for the view: the entry as battle copies at the Spire's level. */
+/**
+ * The rule changes a facility's style makes (§17 v0.35 formats; track ENDGAME): the boss's
+ * actions per turn, the survive and guard objectives, the endurance carry, a restriction.
+ */
+export function facilityRules(def: FacilityDef, opponent: FacilityOpponent): Partial<BattleRules> {
+  const st = def.style;
+  const out: Partial<BattleRules> = {};
+  if (st?.kind === 'boss') out.actionsPerTurn = st.actionsPerTurn;
+  if (st?.kind === 'survive') out.objective = { kind: 'survive', turns: st.turns, side: 0 };
+  if (st?.kind === 'guard')
+    out.objective = { kind: 'guardAlly', side: 0, slot: 1, ...(st.cover ? { cover: true } : {}) };
+  if (st?.kind === 'endurance') out.carryStamina = true;
+  if (opponent.restriction) out.restriction = opponent.restriction;
+  return out;
+}
+
+/** An endurance run's carried HP, status and stamina applied to a battle copy. */
+function carried(g: SliceGame, def: FacilityDef): ((k: BattleKindrel) => BattleKindrel) | undefined {
+  const carry = spireRecord(g, def).run?.carry;
+  if (def.style?.kind !== 'endurance' || !carry) return undefined;
+  return (k) => {
+    const c = carry[k.uid];
+    if (!c) return k;
+    const maxHp = k.stats.hp;
+    return {
+      ...k,
+      hp: c.hpPm === 0 ? 0 : Math.max(1, Math.round((maxHp * c.hpPm) / 1000)),
+      status: c.status,
+      stamina: Math.round((k.staminaMax * c.staminaPm) / 1000),
+    };
+  };
+}
+
+/** The next battle, ready for the view: the entry as battle copies at the facility's level. */
 export function prepareSpireBattle(g: SliceGame, def = HORIZON_SPIRE): SpireBattle {
   const r = spireRecord(g, def);
   const opponent = spireOpponent(g, def);
-  if (!opponent || !r.run) throw new Error('no Spire run is under way');
+  if (!opponent || !r.run) throw new Error(`no ${def.name} run is under way`);
+  const adjust = carried(g, def);
   const b = prepareEndgameBattle(g, {
     kind: 'trainer',
     origin: 'facility',
@@ -115,6 +151,10 @@ export function prepareSpireBattle(g: SliceGame, def = HORIZON_SPIRE): SpireBatt
     foeLevel: opponent.level,
     playerUids: r.run.entry,
     playerLevel: (own) => facilityLevel(def, own),
+    rules: facilityRules(def, opponent),
+    ...(opponent.second ? { second: opponent.second } : {}),
+    ...(opponent.ally ? { ally: opponent.ally } : {}),
+    ...(adjust ? { adjustPlayer: adjust } : {}),
   });
   return { ...b, opponent, def };
 }
@@ -145,7 +185,22 @@ export function reportSpire(
 /** Applies a played Spire battle (items used; the party is untouched) and reports it. */
 export function reportSpireBattle(g: SliceGame, b: SpireBattle, result: BattleResult): SpireReport {
   const after = applyEndgameBattle(g, b, result);
-  return { ...reportSpire(g, b.opponent, after.end === 'won', b.def), after };
+  const out = { ...reportSpire(g, b.opponent, after.end === 'won', b.def), after };
+  // An endurance run keeps its entrants' HP, status and stamina until the set ends.
+  if (b.def.style?.kind === 'endurance') {
+    const maxes = new Map(
+      b.setup.sides[0].roster.map((k) => [k.uid as string, { hp: k.stats.hp, stamina: k.staminaMax }]),
+    );
+    const rec = carryAfterBattle(
+      spireRecord(g, b.def),
+      b.def,
+      result.perKindrel,
+      (u) => maxes.get(u) ?? null,
+    );
+    setRecord(g, b.def, rec);
+    out.report = { ...out.report, record: structuredClone(rec) };
+  }
+  return out;
 }
 
 /** True at a run's start or right after a set is cleared. */
@@ -164,3 +219,21 @@ export function leaveSpire(g: SliceGame, def = HORIZON_SPIRE): FacilityRecord {
   setRecord(g, def, r);
   return structuredClone(r);
 }
+
+// ---- Every facility (track ENDGAME) ----------------------------------------------------------
+// The functions above take any facility's def; these names read better for the others.
+
+/** A facility's record (a copy). */
+export const facilityRecord = spireRecord;
+/** What keeps an entry out of a facility (empty when it may enter). */
+export const facilityEntryIssues = spireEntryIssues;
+/** Starts a facility run, or resumes a suspended one with the same entry. */
+export const enterFacilityRun = enterSpire;
+/** The facility run's next opponent, or null. */
+export const facilityOpponent = spireOpponent;
+/** The facility's next battle, ready for the view. */
+export const prepareFacilityBattle = prepareSpireBattle;
+/** Applies a played facility battle and reports it. */
+export const reportFacilityRun = reportSpireBattle;
+/** Leaves a facility (suspends at a set's end, ends the run mid-set). */
+export const leaveFacilityRun = leaveSpire;

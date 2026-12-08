@@ -22,7 +22,8 @@ export const worldAudio = {
     if (e.kind === 'ledge') gameAudio().sfx('ledge');
   },
   blocked(e: { reason: string }, nowMs: number = performance.now()): void {
-    if (e.reason === 'edge' || nowMs - lastBump < BUMP_GAP_MS) return;
+    // A boarding prompt (PERFBAL) is a question, not a bump.
+    if (e.reason === 'edge' || e.reason === 'board' || nowMs - lastBump < BUMP_GAP_MS) return;
     lastBump = nowMs;
     gameAudio().sfx('bump');
   },

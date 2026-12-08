@@ -13,6 +13,7 @@ export const CATALOG_ISSUE_CODES = [
   'exclusive-elsewhere',
   'shared-too-few-regions',
   'uncatalogued-form',
+  'outside-form-in-catalog',
   'total-forms',
   'total-exclusive',
   'total-shared',

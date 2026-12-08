@@ -10,8 +10,9 @@
  *   T27's fixtures do) and a generated regional field (`generateEntrants`, never played) so the
  *   global field can draw its regional entrants. A region's k is `completedAtEntry` from the
  *   world slice, else its index in `REGION_IDS`.
- * - **Rivals.** The `rivals` slice, else `initRivals` over `endgameRivalDefs` (the five story
- *   rivals with placeholder families and careers; no rival definitions exist in content yet).
+ * - **Rivals.** The five story rivals' real careers (track CHAMP, `../competition/rivalCareer`):
+ *   the `rivals` slice, seeded from the story's rival teams and brought up to date with the
+ *   player's milestones. A test may still pass its own `RivalDef`s.
  *
  * Completion sets the flag `endgame-global-complete` in the flags slice, so it survives a save
  * whether or not the championship slice is registered, and writes the world finishes into the
@@ -45,6 +46,7 @@ import {
   globalBand,
   globalStaffDef,
   globalStandings,
+  REGIONAL_CHAMPION_TEAM,
   type RecoveryRules,
   type RegionalRecord,
   type ReportResult,
@@ -56,6 +58,7 @@ import {
 import { initRivals, type RivalDef, type RivalState } from '../../engine/rivals';
 import { createRng, fnv1a32 } from '../../engine/rng';
 import { CHAMPIONSHIP_SLICE } from '../competition/championshipSlice';
+import { storyRivalDefs, syncRivalCareers, withRivalLines } from '../competition/rivalCareer';
 import { RIVALS_SLICE } from '../competition/rivalsSlice';
 import type { SliceGame } from '../slice/game';
 import {
@@ -70,8 +73,10 @@ import {
 
 /** Set once the global championship is complete (flags slice). */
 export const GLOBAL_COMPLETE_FLAG = 'endgame-global-complete';
-/** Team size of a placeholder champion or councillor. */
+/** Team size of a placeholder councillor. */
 export const PLACEHOLDER_STAFF_TEAM = 6;
+/** Team size of a placeholder champion: eight, as every regional champion (owner decision v0.67). */
+export const PLACEHOLDER_CHAMPION_TEAM = REGIONAL_CHAMPION_TEAM;
 /** High Council size of a placeholder region. */
 export const PLACEHOLDER_COUNCIL_SIZE = 4;
 /** Starting families of a placeholder rival. */
@@ -141,7 +146,7 @@ export function placeholderStaff(
     team: {
       members: drawFamilies(
         familiesOf(g, regionId).home,
-        PLACEHOLDER_STAFF_TEAM,
+        role === 'champion' ? PLACEHOLDER_CHAMPION_TEAM : PLACEHOLDER_STAFF_TEAM,
         fnv1a32(`${g.save.seed}:${id}`),
       ).map((familyId) => ({ familyId })),
     },
@@ -151,8 +156,16 @@ export function placeholderStaff(
   };
 }
 
-/** PLACEHOLDER: the five story rivals as `RivalDef`s (content has no rival definitions yet). */
-export function endgameRivalDefs(g: SliceGame): RivalDef[] {
+/**
+ * The five story rivals as `RivalDef`s (track CHAMP: the story's own, `storyRivalDefs`). The
+ * old placeholder families remain only as `placeholderRivalDefs` for tests.
+ */
+export function endgameRivalDefs(_g: SliceGame): RivalDef[] {
+  return storyRivalDefs();
+}
+
+/** The former placeholder rivals: random families, rising careers (kept for tests). */
+export function placeholderRivalDefs(g: SliceGame): RivalDef[] {
   const all = rosterFamilies(g);
   return RIVAL_ROSTER.map((id, i) => {
     const cast = CAST.find((c) => c.role === 'rival' && (c as { rivalId?: RivalId }).rivalId === id);
@@ -227,11 +240,14 @@ export function regionalRecord(g: SliceGame, regionId: RegionId): RegionalRecord
   return { regionId, k, champion, council, championship };
 }
 
-/** The rivals as the save holds them, else the placeholder rivals at the start of their careers. */
+/**
+ * The rivals' real careers, synced with the player's milestones (track CHAMP); with `defs`, a
+ * test's own rivals at the start of their careers when the save holds none.
+ */
 export function endgameRivals(g: SliceGame, defs?: readonly RivalDef[]): RivalState[] {
   const saved = g.system.handle(g.save, RIVALS_SLICE).get().rivals;
-  if (saved.length > 0) return structuredClone(saved);
-  return initRivals(defs ?? endgameRivalDefs(g), g.save.seed, bandFor(0));
+  if (saved.length === 0 && defs) return initRivals(defs, g.save.seed, bandFor(0));
+  return structuredClone(syncRivalCareers(g));
 }
 
 /** The global championship's setup input from the save (every region, with fallbacks). */
@@ -349,7 +365,7 @@ export class GlobalChampionshipRun {
     }
     const e = s.entrants.find((x) => x.id === id);
     if (!e) throw new Error(`${id} is not in the global championship`);
-    return entrantTrainerDef(e, 'global');
+    return withRivalLines(entrantTrainerDef(e, 'global'), 'world');
   }
 
   /** The next battle, or null when there is none (not created, or complete). */
@@ -398,6 +414,9 @@ export class GlobalChampionshipRun {
     const complete = r.state.stage === 'complete';
     let standings: GlobalStanding[] | null = null;
     if (complete) {
+      // Track CLASS: the world title joins the trainer's ledger once (GDD §19: championships).
+      if (this.g.flags.get()[GLOBAL_COMPLETE_FLAG as never] !== true)
+        this.g.recordAccomplishment('championshipTitle', { regionId: 'world' });
       setFlagInPlace(this.g, GLOBAL_COMPLETE_FLAG, true);
       standings = globalStandings(r.state);
       const rivals = this.g.system.handle(this.g.save, RIVALS_SLICE);

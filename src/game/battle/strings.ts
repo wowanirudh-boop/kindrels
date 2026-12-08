@@ -26,6 +26,7 @@ export const BATTLE_EN = {
   'cmd.combos': 'Combos',
   'cmd.cost': '{cost} stamina',
   'cmd.cpCost': '{cost} CP',
+  'cmd.classCall': 'Class',
   'cmd.count': '× {count}',
   'cmd.priority': 'Priority {p}',
   'cmd.chooseTarget': 'Choose a target',
@@ -107,6 +108,11 @@ export const BATTLE_EN = {
   'hint.weak': '▼ Weak',
   'hint.none': '✕ No effect',
   'hint.even': '● Even',
+  // Doubles: the foes disagree, and the tag holds for one of them (PERFBAL).
+  'hint.strongOne': '▲ Strong vs one',
+  'hint.evenOne': '● Even vs one',
+  'hint.weakOne': '▼ Weak vs one',
+  'hint.noneOne': '✕ No effect',
   'help.stamina': 'Stamina: moves spend it, Rest restores it',
   'help.cp': 'Call points: spend them on Calls (the Call button)',
   'help.expertise': 'Expertise: {sign}{n}% damage against {types}, earned by battling those types',
@@ -120,6 +126,7 @@ export const BATTLE_EN = {
   'plate.xpLabel': 'XP',
   // Growth after the battle (track UX-W2)
   'grow.xpGain': '+{xp} XP',
+  'grow.epGain': '+{ep} EP toward evolution',
   'grow.level': 'Lv {level}',
   'grow.hp': 'HP',
   'grow.levelUp': 'Level up!',

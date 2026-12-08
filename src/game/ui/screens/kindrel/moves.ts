@@ -16,11 +16,17 @@ import {
   LOADOUT_SLOTS,
   VARIANT_UNLOCK_RANK,
 } from '../../../../engine/progression/library';
+import {
+  comboMasteryCostMul,
+  MAX_MASTERY_RANK,
+  masteryRank,
+} from '../../../../engine/progression/library/mastery';
 import { button, editText, h, openDialog, pips, segmented } from '../../kit';
 import { typeChip } from '../../types';
 import type { ScreenCtx } from '../host';
 import { st } from '../strings';
 import { lockBanner, subhead } from '../widgets';
+import { comboCreateSection } from './comboWorkshop';
 import { moveCost, rankOf } from './common';
 
 type SortKey = 'learned' | 'type' | 'cost' | 'mastery';
@@ -184,6 +190,22 @@ export function movesTab(ctx: ScreenCtx, k: Kindrel): HTMLElement {
   );
 }
 
+/** A combo's mastery rank (track gap-combos v2): pips, the rank, and the cost saving it gives. */
+function comboMasteryRow(points: number): HTMLElement {
+  const rank = masteryRank(points);
+  const saving = Math.round((1 - comboMasteryCostMul(points)) * 100);
+  return h(
+    'div',
+    { class: 'kr-libmove__mastery', dataset: { comboRank: String(rank) } },
+    pips({ kind: 'mastery', filled: rank, total: MAX_MASTERY_RANK }),
+    h(
+      'span',
+      { class: 'kr-muted' },
+      saving > 0 ? st('combos.masteryRank', { rank, saving }) : st('combos.masteryNone'),
+    ),
+  );
+}
+
 export function combosTab(ctx: ScreenCtx, k: Kindrel): HTMLElement {
   const { model } = ctx;
   const db = model.db;
@@ -193,10 +215,12 @@ export function combosTab(ctx: ScreenCtx, k: Kindrel): HTMLElement {
   const comboName = (id: ComboId | null) =>
     id ? (k.combos.find((c) => c.comboId === id)?.name ?? id) : st('moves.emptySlot');
   const equipped = Array.from({ length: LOADOUT_SLOTS.combos }, (_, i) => k.loadout.combos[i] ?? null);
-  const costOf = (a: MoveId, b: MoveId) => {
+  const costOf = (a: MoveId, b: MoveId, masteryPts = 0) => {
     const ma = db.moves.get(a);
     const mb = db.moves.get(b);
-    return ma && mb ? comboStaminaCost(moveCost(k, ma), moveCost(k, mb)) : 0;
+    return ma && mb
+      ? Math.round(comboStaminaCost(moveCost(k, ma), moveCost(k, mb)) * comboMasteryCostMul(masteryPts))
+      : 0;
   };
   const slots = equipped.map((id, i) =>
     h(
@@ -265,8 +289,9 @@ export function combosTab(ctx: ScreenCtx, k: Kindrel): HTMLElement {
           { class: 'kr-libmove__parts' },
           st('combos.parts', { a: db.moves.get(a)?.name ?? a, b: db.moves.get(b)?.name ?? b }),
         ),
-        h('span', { class: 'kr-libmove__cost' }, st('moves.cost', { cost: costOf(a, b) })),
+        h('span', { class: 'kr-libmove__cost' }, st('moves.cost', { cost: costOf(a, b, c.masteryPts) })),
       ),
+      comboMasteryRow(c.masteryPts),
       problem ? h('span', { class: 'kr-reason' }, problem) : null,
       h('div', { class: 'kr-row' }, equipBtn, renameBtn),
     );
@@ -285,6 +310,6 @@ export function combosTab(ctx: ScreenCtx, k: Kindrel): HTMLElement {
     rows.length
       ? h('ul', { class: 'kr-library' }, ...rows)
       : h('p', { class: 'kr-muted' }, st('combos.none')),
-    h('p', { class: 'kr-muted' }, st('combos.workshop')),
+    comboCreateSection(ctx, k, (ctx.params as { workshop?: boolean } | undefined)?.workshop === true),
   );
 }

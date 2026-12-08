@@ -150,6 +150,36 @@ describe('each command against a fake runtime', () => {
     ]);
   });
 
+  it('battle: a set piece passes its rules preset and partner (track ENDGAME)', async () => {
+    const t = engine();
+    expect(
+      await run(t.e, [
+        { cmd: 'battle', trainer: 'warden', kind: 'story', preset: 'story-survive' },
+        {
+          cmd: 'battle',
+          trainer: 'pair',
+          kind: 'story',
+          format: 'doubles',
+          preset: 'story-guard-ally',
+          ally: 'friend',
+        },
+      ]),
+    ).toBe('done');
+    expect(t.calls).toEqual([
+      ['battle', { trainerId: 'warden', kind: 'story', format: 'singles', preset: 'story-survive' }],
+      [
+        'battle',
+        {
+          trainerId: 'pair',
+          kind: 'story',
+          format: 'doubles',
+          preset: 'story-guard-ally',
+          allyTrainerId: 'friend',
+        },
+      ],
+    ]);
+  });
+
   it('battle: a loss with `lose` runs it and goes on', async () => {
     const t = engine();
     t.answers.battle.push('lost');

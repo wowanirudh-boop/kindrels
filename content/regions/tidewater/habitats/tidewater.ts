@@ -3,8 +3,9 @@
  *
  * Every slot is a real form of the Tidewater catalog (`content/catalog/plan.json`, the slots that
  * list `tidewater`), placed by track T24 in a habitat whose climate the form's brief names
- * (`FamilyHabitatBrief.climates`). Only stage-1 forms spawn wild, because only they list `wild` in
- * `obtain`; evolved forms come by evolution, and the five legendaries by their events. Every one
+ * (`FamilyHabitatBrief.climates`). This file lists only stage-1 forms, because only they list `wild`
+ * in `obtain`; the game adds a rare layer of their evolved forms on top (track EVO,
+ * `withEvolvedSlots` in `src/game/campaign/regions.ts`), and the five legendaries come by their events. Every one
  * of the 84 wild-obtainable catalog forms spawns in at least one habitat
  * (tests/sim/regions/tidewater). The single-stage forms with large stat totals are rare.
  *
@@ -17,6 +18,7 @@ import type { RelLevel } from '../../../../src/contracts/bands';
 import type { FormId, HabitatId, RegionId } from '../../../../src/contracts/ids';
 import type { Provenance } from '../../../../src/contracts/provenance';
 import type { HabitatDef, HabitatSlot, RegionCatalog } from '../../../../src/contracts/world';
+import { regionCatalog } from '../../../catalog/regions';
 
 /** Level placement per habitat (per mille of the band). */
 export const TIDEWATER_LEVELS = {
@@ -272,12 +274,7 @@ export const TIDEWATER_WILD_FORMS: readonly FormId[] = [
 ];
 
 /**
- * The spawned forms as a catalog, for the world validators that need one (tests/sim/world). The
- * whole region catalog is creature-design's (`content/catalog/plan.json`); every form here is in
- * it, which tests/sim/regions/tidewater checks.
+ * The region's catalog: the registered regional catalog (`CONTENT.catalogs`, built in
+ * `content/catalog/regions.ts`; track CATALOG), which holds every spawned form.
  */
-export const TIDEWATER_STAND_IN_CATALOG: RegionCatalog = {
-  regionId: region,
-  exclusive: [],
-  shared: [...TIDEWATER_WILD_FORMS],
-};
+export const TIDEWATER_STAND_IN_CATALOG: RegionCatalog = regionCatalog(region);

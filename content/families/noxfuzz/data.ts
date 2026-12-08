@@ -497,7 +497,7 @@ export const FAMILY = defineFamily(
             ],
           },
         ],
-        obtain: ['evolution'],
+        obtain: ['evolution', 'wild'],
       },
       {
         id: 'noxdread',
