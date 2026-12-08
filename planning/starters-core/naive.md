@@ -94,8 +94,8 @@ Scripted player (`tools/balance/naive.ts`): always its first affordable damaging
 
 | Region | Runs | Level at the hall | Hall master ace | Route losses | Grind battles | Hall won on try 1 | Within 2 tries |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| tidewater | 60 | 7.8 | 7.7 | 1.9 | 9.2 | 65% | 90% |
-| terrace | 60 | 9.1 | 7.0 | 3.9 | 13.0 | 100% | 100% |
-| starwell | 60 | 9.1 | 9.8 | 4.2 | 14.8 | 85% | 87% |
-| fjord | 60 | 6.8 | 7.0 | 0.8 | 4.9 | 63% | 98% |
-| canopy | 60 | 6.6 | 5.4 | 1.1 | 5.6 | 78% | 93% |
+| tidewater | 60 | 7.7 | 7.7 | 2.4 | 11.3 | 45% | 83% |
+| terrace | 60 | 9.0 | 7.0 | 4.4 | 14.8 | 100% | 100% |
+| starwell | 60 | 9.1 | 9.8 | 4.8 | 15.6 | 58% | 62% |
+| fjord | 60 | 6.8 | 7.0 | 3.3 | 10.9 | 87% | 98% |
+| canopy | 60 | 6.7 | 5.4 | 1.3 | 7.0 | 68% | 80% |
