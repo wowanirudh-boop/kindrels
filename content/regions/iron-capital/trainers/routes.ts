@@ -402,7 +402,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       intro: 'Anything to declare? Your team, for instance.',
       defeat: 'Declared and cleared.',
       after: 'Nothing to declare? Good. Portwatch’s hall is past the docks.',
-      at: [32, 10, 'left'],
+      at: [24, 15, 'left'],
     },
   ],
   'sawmill-trail': [
