@@ -244,8 +244,13 @@ export function naiveLeg(
   const wild = (habitat: HabitatDef | undefined): boolean => {
     if (!habitat || ableOf(party).length === 0) return false;
     const total = habitat.slots.reduce((s, x) => s + x.weight, 0);
-    let r = rng.int(1, Math.max(1, total));
-    const slot = habitat.slots.find((x) => (r -= x.weight) <= 0) ?? habitat.slots[0];
+    const roll = rng.int(1, Math.max(1, total));
+    let acc = 0;
+    const slot =
+      habitat.slots.find((x) => {
+        acc += x.weight;
+        return acc >= roll;
+      }) ?? habitat.slots[0];
     if (!slot) return false;
     const level = levelAt(band, rng.int(slot.relLevel[0], slot.relLevel[1]));
     const w = toBattleKindrel(newKindrel(slot.formId, level, `w${n}`, regionId), CONTENT);
