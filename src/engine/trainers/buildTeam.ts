@@ -155,18 +155,44 @@ export function npcTalents(
   return out;
 }
 
-/** The equipped moves: authored from `KIT_UNLOCK.authoredMoves`, else the provider's (4 at kit 0). */
+/**
+ * The equipped moves. From `KIT_UNLOCK.authoredMoves`, authored `moves` are a priority list
+ * (track LEADERS-CORE, at a region track's request): a move the form learns only above its
+ * level, or its anatomy forbids, is dropped; the rest are kept in order (moves outside the
+ * learnset, such as manual moves, stay), and the level moveset refills the dropped slots (the
+ * list's length, at most 4, is kept). So one authored list scales across every band a trainer is met at. Without
+ * `form` (old callers), authored moves are taken as they are. Below kit 2: the provider's (4 at kit 0).
+ */
 export function npcMoves(
   m: TeamMemberTemplate,
   formId: FormId,
   level: number,
   kit: NpcKitTier,
   moveset: LevelMoveset,
+  form?: FormDef,
+  moves?: NpcTeamDb['moves'],
 ): MoveId[] {
-  if (kit >= KIT_UNLOCK.authoredMoves && m.moves && m.moves.length > 0)
-    return [...new Set(m.moves)].slice(0, LOADOUT_MOVE_SLOTS);
-  const moves = [...new Set(moveset(formId, level, movesetKitTier(kit)))];
-  return moves.slice(0, kit >= KIT_UNLOCK.authoredMoves ? LOADOUT_MOVE_SLOTS : KIT0_MOVE_COUNT);
+  const authored = kit >= KIT_UNLOCK.authoredMoves && m.moves !== undefined && m.moves.length > 0;
+  if (authored && (!form || !moves)) return [...new Set(m.moves)].slice(0, LOADOUT_MOVE_SLOTS);
+  const usual = [...new Set(moveset(formId, level, movesetKitTier(kit)))];
+  if (!authored || !form || !moves)
+    return usual.slice(0, kit >= KIT_UNLOCK.authoredMoves ? LOADOUT_MOVE_SLOTS : KIT0_MOVE_COUNT);
+  // A move the form learns only above its level is dropped; moves outside its learnset (manuals,
+  // coverage) stay as authored.
+  const firstAt = new Map<MoveId, number>();
+  for (const e of form.learnset) firstAt.set(e.moveId, Math.min(firstAt.get(e.moveId) ?? e.level, e.level));
+  const extras = new Set<MoveId>(form.npcExtras ?? []);
+  const out: MoveId[] = [];
+  for (const id of m.moves ?? []) {
+    const def = moves.get(id);
+    const early = extras.has(id) || (firstAt.get(id) ?? 0) <= level;
+    if (out.length < LOADOUT_MOVE_SLOTS && !out.includes(id) && early && def && canUseMove(form, def))
+      out.push(id);
+  }
+  // Only the slots of dropped authored moves are refilled: an author who lists three gets three.
+  const room = Math.min(LOADOUT_MOVE_SLOTS, new Set(m.moves).size);
+  for (const id of usual) if (out.length < room && !out.includes(id)) out.push(id);
+  return out;
 }
 
 /** A planned trainer keeps at least this many attacks after its key moves are slotted in. */
@@ -404,7 +430,7 @@ export function buildNpcTeam(trainer: TrainerDef, ctx: ScalingCtx, deps: NpcTeam
       db,
     );
     const authored = kit >= KIT_UNLOCK.authoredMoves && m.moves !== undefined && m.moves.length > 0;
-    const kitMoves = npcMoves(m, form.id, level, kit, moveset);
+    const kitMoves = npcMoves(m, form.id, level, kit, moveset, form, db.moves);
     const keys = trainer.plan?.keyMoves ?? [];
     const win = trainer.plan?.winCondition;
     const isWin = !win || win.length === 0 || win.includes(m.familyId);
