@@ -59,6 +59,14 @@ export interface MenuDeps {
   extras?(): readonly { label: string; id: string; onPress(): void }[];
   /** The current goal (track STORY1), read every half second and when the menu opens. */
   goal?(): GoalView | null;
+  /**
+   * Fast travel from the Map (track UX-W3): whether the player may go to a town now (with a
+   * line saying why not), and the move itself, run after the Map and the menu have closed.
+   */
+  fastTravel?: {
+    check(town: string): { ok: true } | { ok: false; reason: string | null };
+    go(town: string): void;
+  };
 }
 
 export interface SliceHud {
@@ -532,10 +540,25 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
     guide.el.style.visibility = 'hidden';
     if (touch) touch.el.style.visibility = 'hidden';
     const world = g.world.get();
+    /** The town the Map's "Travel here?" chose, travelled to once the Map has closed. */
+    let travelTo: string | null = null;
+    const ft = deps.fastTravel;
     const factory =
       id === 'catalog'
         ? catalogScreen({ source: () => catalogSource(g.db, [...g.party(), ...g.stored()]) })
-        : mapScreen({ world: () => mapWorldFrom(g.world.get()) });
+        : mapScreen({
+            world: () => mapWorldFrom(g.world.get()),
+            ...(ft
+              ? {
+                  travel: {
+                    check: (town) => ft.check(town),
+                    go: (town) => {
+                      travelTo = town;
+                    },
+                  },
+                }
+              : {}),
+          });
     // The Map opens straight on the expedition's region graph (UX1: from the hub it opened on the
     // region list, and the playtester found the graph last).
     const params = id === 'map' && world.activeRegion ? { regionId: world.activeRegion } : undefined;
@@ -550,7 +573,10 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
       bar0.style.visibility = '';
       guide.el.style.visibility = '';
       if (touch) touch.el.style.visibility = '';
-      mainView();
+      if (travelTo && ft) {
+        close();
+        ft.go(travelTo);
+      } else mainView();
     });
   };
 
