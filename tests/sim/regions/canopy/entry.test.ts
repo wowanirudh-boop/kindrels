@@ -217,9 +217,9 @@ describe('the region intro', () => {
     expect(intro?.when).toBe(`!${CANOPY_INTRO_FLAG}`);
     const opening = (intro?.then as EventCmd[] | undefined) ?? [];
     const cmds = opening.map((c) => c.cmd);
-    expect(cmds.slice(0, 3)).toEqual(['fade', 'say', 'fade']);
+    expect(cmds.slice(0, 4)).toEqual(['wait', 'fade', 'say', 'fade']);
     expect(cmds).toContain('setFlag');
-    const card = opening[1];
+    const card = opening[2];
     expect(card?.speaker).toBe(CANOPY_TITLE_CARD.title);
     expect(card?.lines).toEqual([CANOPY_TITLE_CARD.line]);
     // The greeter stands in Mossgate and walks, over open ground, to the tile beside the arrival point.

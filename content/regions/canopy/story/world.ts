@@ -48,6 +48,9 @@ export const CANOPY_TITLE_CARD = {
   line: 'Old stone, giant trees, and a roof of leaves over everything.',
 } as const;
 
+/** How long the village shows before the title card fades in. */
+const INTRO_SETTLE_MS = 1000;
+
 /** The greeter, where the player steps in from the hub (Mossgate's `hub-gate`, exit right: x 1, y 12). */
 const GREETER = 'ranger-fenn';
 /** From the ranger's post (3, 10) to the tile beside the player (2, 12). */
@@ -57,6 +60,9 @@ const GREETER_WALK = ['down', 'down', 'left'] as const;
 export function canopyIntro(): EventCmd[] {
   return [
     when(`!${CANOPY_INTRO_FLAG}`, [
+      // A beat in the village first. It also lets the world's own entry fade-in (after its
+      // shader warm-up) finish: a fade started under it would be overridden and never complete.
+      { cmd: 'wait', ms: INTRO_SETTLE_MS },
       { cmd: 'fade', to: 'out', ms: 400 },
       { cmd: 'say', speaker: CANOPY_TITLE_CARD.title, lines: [CANOPY_TITLE_CARD.line] },
       { cmd: 'fade', to: 'in', ms: 400 },
