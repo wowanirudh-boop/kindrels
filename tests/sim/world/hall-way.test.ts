@@ -17,6 +17,7 @@ import { warpArrival } from '../../../src/engine/world/format';
 import { findRoute, guideTo, reaches } from '../../../src/engine/world/traversal';
 import { regionPack } from '../../../src/game/campaign/regions';
 import { allTravelItems, withCampaignPlacements } from '../../../src/game/campaign/world';
+import { goalWay } from '../../../src/game/slice/goalWay';
 import { withSlicePlacements } from '../../../src/game/slice/world';
 import { currentGoal, wayFrom } from '../../../src/game/story/goal';
 import { gameGoalData } from '../../../src/game/story/goalData';
@@ -124,5 +125,25 @@ describe('Tidewater: the hall across the water', () => {
       { caps: new Set(), inScope: (a) => a.meta.regionId === 'tidewater' },
     );
     expect(r?.steps).toBeGreaterThanOrEqual(2);
+  });
+});
+
+describe('the way line as the player walks (goalWay)', () => {
+  test('plans once, then counts down the steps to the exit', () => {
+    const way = goalWay({
+      area: lookup,
+      caps: () => new Set(),
+      travelItems,
+      flags: () => ({}),
+      itemName: (id) => (id === 'reed-skiff' ? 'Reed Skiff' : id),
+    });
+    const target = data.hallSpot?.('tidewater-hall-stiltmoor');
+    const start = arrival('tidewater');
+    if (!target || !start) throw new Error('no target or start');
+    const first = way(start, target);
+    const next = way({ ...start, x: start.x + 1 }, target);
+    const n = (s: string | null) => Number(/(\d+) steps/.exec(s ?? '')?.[1]);
+    expect(first).toMatch(/^First take the Reed Skiff: → \d+ steps east, toward Stiltmoor$/);
+    expect(n(next)).toBe(n(first) - 1);
   });
 });

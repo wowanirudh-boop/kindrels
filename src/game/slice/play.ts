@@ -491,7 +491,10 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         },
         onBlocked: (e) => s.onBlocked(e),
         interact: () => {
-          if (!hud?.isOpen()) s.interact();
+          // Not while a battle runs or a beaten player is on the way to the healer (FIX3a): in the
+          // moment between a trainer's last line and the whiteout box, Enter re-talked to the
+          // unbeaten trainer and started the battle again.
+          if (!hud?.isOpen() && !waking && !inBattle) s.interact();
         },
         gateOpen: (gate, area) => s.gateOpen(gate, area),
         dispose: () => {
