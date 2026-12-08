@@ -11,7 +11,7 @@ import { TW } from './spine';
 
 /** The hook ids this story uses (names from the region track's `TIDEWATER_HOOKS`). */
 export const TIDEWATER_HOOK_IDS = [
-  'tidewater-arrive-stiltmoor',
+  'tidewater-arrive-cradlewater',
   'tidewater-arrive-upriver-mill',
   'tidewater-arrive-saltreach',
   'tidewater-arrive-delta-crown',
@@ -26,7 +26,7 @@ export type TidewaterHookId = (typeof TIDEWATER_HOOK_IDS)[number];
 
 /** Scene id → the hook it plays at. Several scenes may share a hook; they play in data order. */
 export const TIDEWATER_SCENE_HOOKS: Readonly<Record<string, TidewaterHookId>> = {
-  'tidewater-arrival': 'tidewater-arrive-stiltmoor',
+  'tidewater-arrival': 'tidewater-arrive-cradlewater',
   'tidewater-guild': 'tidewater-site-market-guild',
   'tidewater-order-cell': 'tidewater-site-order-cell',
   'tidewater-catacomb-flood': 'tidewater-site-catacomb-flood',
@@ -62,7 +62,7 @@ export const TIDEWATER_OBJECTIVES: readonly ObjectiveDef[] = [
     when: 'true',
     done: TW.arrived,
     text: 'objective.tidewater.arrive',
-    at: at('stiltmoor'),
+    at: at('cradlewater'),
   },
   {
     id: 'tidewater-guild',
@@ -124,12 +124,12 @@ export const TIDEWATER_OBJECTIVES: readonly ObjectiveDef[] = [
 
 /** English text for the objective keys, for the strings table (ui-ux owns the table). */
 export const TIDEWATER_OBJECTIVE_TEXT: Readonly<Record<string, string>> = {
-  'objective.tidewater.arrive': 'Find your feet in Stiltmoor.',
-  'objective.tidewater.guild': 'Hear the guild out at the Lantern Market.',
-  'objective.tidewater.cellars': 'Look into the old customs cellars.',
-  'objective.tidewater.catacombs': 'Get everyone out of the flooded catacombs.',
-  'objective.tidewater.mosaic': 'See what the receding water uncovered in the catacombs.',
-  'objective.tidewater.sluice': 'Meet Teague at the sluice on the Eveningtide flats.',
-  'objective.tidewater.championship': 'Enter the championship at Delta Crown.',
-  'objective.tidewater.handoff': 'Say your goodbyes at Delta Crown.',
+  'objective.tidewater.arrive': 'Meet Wren Alder at the Cradlewater gate.',
+  'objective.tidewater.guild': 'Get a skiff in Stiltmoor, then find Guildmistress Marsh at Lantern Market.',
+  'objective.tidewater.cellars': 'Check the cellars under the old customs house on Eveningtide Flats.',
+  'objective.tidewater.catacombs': 'Get everyone out of the flooded catacombs (stair in north Stiltmoor).',
+  'objective.tidewater.mosaic': 'Look at the far wall of the catacombs, where the water went down.',
+  'objective.tidewater.sluice': 'Meet Teague at the sluice on Eveningtide Flats.',
+  'objective.tidewater.championship': 'Enter the championship at the Delta Crown arena.',
+  'objective.tidewater.handoff': 'Say your goodbyes at the Delta Crown arena.',
 };

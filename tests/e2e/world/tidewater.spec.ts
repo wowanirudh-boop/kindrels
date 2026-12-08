@@ -2,7 +2,7 @@
  * The Tidewater Delta in the browser (tracks T21 and R1). The long R-pilot walk is replaced by
  * the sim reachability test (`tests/sim/world/tidewater.test.ts`); this spec keeps:
  *  1. The east gate is closed until the travel desk books the expedition; then it leads into
- *     Stiltmoor, and the way back is shut while the expedition runs.
+ *     Cradlewater (the gate village), and the way back is shut while the expedition runs.
  *  2. A short teleport check: every Area of the region (`?scene=slice&area=<id>`) starts and
  *     renders with no page errors, with the player standing in it.
  *
@@ -276,13 +276,13 @@ test('the east gate opens once the travel desk books the expedition', async ({ p
   expect(world?.regions.tidewater).toMatchObject({ status: 'active', completedAtEntry: 0, band: bandFor(0) });
 
   await walkTo(page, 35, 11);
-  await expect.poll(() => pos(page), SLOW).toMatchObject({ areaId: 'stiltmoor', x: 1, y: 15 });
+  await expect.poll(() => pos(page), SLOW).toMatchObject({ areaId: 'cradlewater', x: 1, y: 11 });
   // The way back is shut while the expedition runs (the expedition lock).
   await page.keyboard.down('ArrowLeft');
   await expect(box(page)).toHaveCount(1, SLOW);
   await page.keyboard.up('ArrowLeft');
   await readDialogue(page, /expedition/);
-  expect(await pos(page)).toMatchObject({ areaId: 'stiltmoor', x: 1, y: 15 });
+  expect(await pos(page)).toMatchObject({ areaId: 'cradlewater', x: 1, y: 11 });
   expect(errors).toEqual([]);
 });
 

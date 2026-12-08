@@ -52,9 +52,9 @@ async function chapter0ToPartner(page: Page, starter: string): Promise<void> {
   const s = await play(page);
   expect(s?.party).toEqual([]);
   expect(s?.story.chaptersSeen).toEqual([0]);
-  // Through the east gate into Stiltmoor.
-  await walk(page, 'ArrowRight', async () => (await world(page))?.areaId === 'stiltmoor');
-  // The arrival: Wren Alder, then the offer in the dialogue box.
+  // Through the east gate into Cradlewater, the gate village.
+  await walk(page, 'ArrowRight', async () => (await world(page))?.areaId === 'cradlewater');
+  // The region intro and the arrival: Wren Alder, then the offer in the dialogue box.
   let offered = false;
   await talkUntil(
     page,
@@ -140,7 +140,8 @@ test('new game → chapter 0 → partner → a real wild battle in the flats →
   const errors = await open(page, '&seed=1&start=campus,33,11&book=1&items=field-orb:30');
   await chapter0ToPartner(page, 'brimbub');
   expect((await play(page))?.party).toHaveLength(1);
-  // East along the boardwalk into Glasswater Flats, then up into the saltgrass.
+  // East along the boardwalk through Stiltmoor into Glasswater Flats, then up into the saltgrass.
+  await walk(page, 'ArrowRight', async () => (await world(page))?.areaId === 'stiltmoor');
   await walk(page, 'ArrowRight', async () => (await world(page))?.areaId === 'glasswater-flats');
   await walk(page, 'ArrowRight', async () => Number((await world(page))?.x ?? 0) >= 33, 60);
   await walk(

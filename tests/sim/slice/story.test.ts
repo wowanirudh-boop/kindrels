@@ -121,7 +121,7 @@ describe('chapter 0 and the first partner', () => {
     expect(log.said.at(-1)).toContain('No partner yet');
 
     // Tidewater: the arrival offers the three starters.
-    scripts.enterArea('stiltmoor');
+    scripts.enterArea('cradlewater');
     await scripts.idle();
     expect(log.prompts).toContain(STARTER_PROMPT);
     expect(g.party().map((k) => k.formId)).toEqual([dripseed]);
@@ -133,7 +133,7 @@ describe('chapter 0 and the first partner', () => {
 
     // The arrival does not play again, and no second offer comes.
     const prompts = log.prompts.length;
-    scripts.enterArea('stiltmoor');
+    scripts.enterArea('cradlewater');
     await scripts.idle();
     expect(log.prompts).toHaveLength(prompts);
 
@@ -185,7 +185,7 @@ describe('chapter 0 and the first partner', () => {
 
     const log: Log = { said: [], battles: [], prompts: [] };
     const scripts = scriptsFor(g, log);
-    scripts.enterArea('stiltmoor');
+    scripts.enterArea('cradlewater');
     await scripts.idle();
     expect(log.prompts).not.toContain(STARTER_PROMPT);
     expect(g.party()).toHaveLength(1);

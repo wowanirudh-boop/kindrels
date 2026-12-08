@@ -52,7 +52,12 @@ export const AREA = defineArea({
     { edge: 'left', areaId: 'stiltmoor', offset: -6, range: [20, 23] },
     { edge: 'up', areaId: 'rootwater-mangrove', offset: -10, range: [20, 28] },
   ],
-  objects: [{ kind: 'sign', id: 'route-sign', x: 3, y: 19, text: 'Glasswater Flats. Mind the tide.' }],
+  objects: [
+    { kind: 'sign', id: 'route-sign', x: 3, y: 19, text: 'Glasswater Flats. Mind the tide.' },
+    // Track ENTRY-tidewater: a traveller with tips.
+    { kind: 'npc', id: 'tide-hiker', x: 10, y: 22, facing: 'up' },
+    { kind: 'npc', id: 'flats-traveller', x: 44, y: 20, facing: 'left' },
+  ],
   habitats: [
     { habitatId: 'glasswater-saltgrass', rect: [8, 8, 8, 5] },
     { habitatId: 'glasswater-saltgrass', rect: [30, 14, 11, 6] },

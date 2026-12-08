@@ -87,7 +87,7 @@ describe('the Tidewater areas', () => {
     for (const id of TIDEWATER_AREAS.halls) expect(area(id).meta.kind).toBe('hall');
     for (const id of TIDEWATER_AREAS.underground) expect(area(id).meta.kind).toBe('underground');
     expect(area(TIDEWATER_REGION.venueArea).meta.kind).toBe('venue');
-    expect(TIDEWATER_REGION.hubArea).toBe('stiltmoor');
+    expect(TIDEWATER_REGION.hubArea).toBe('cradlewater');
   });
 
   it('links every warp, seam and gate both ways', () => {

@@ -62,5 +62,9 @@ export const AREA = defineArea({
     { edge: 'right', areaId: 'lantern-market', offset: 2, range: [10, 12] },
   ],
   habitats: [{ habitatId: 'fogreed-maze', rect: [1, 1, 44, 29] }],
+  objects: [
+    // Track ENTRY-tidewater: a traveller with tips.
+    { kind: 'npc', id: 'maze-traveller', x: 2, y: 23, facing: 'right' },
+  ],
   spawn: { x: 1, y: 22, facing: 'right' },
 });
