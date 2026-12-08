@@ -25,10 +25,9 @@ export const TERRACE_GREETER = 'gate-greeter';
 /** The greeter's name on the dialogue box. */
 export const TERRACE_GREETER_NAME = 'Gatewarden Pell';
 
-/** The title card: the region's name and one line of flavour. */
+/** The title card: the region's name and one line of flavour (one line: the box joins lines). */
 export const TERRACE_TITLE_CARD: readonly string[] = [
-  'The Terrace Highlands',
-  'Barley on every step. Snow on every peak.',
+  'The Terrace Highlands: barley on every step, snow on every peak.',
 ];
 
 /** The greeter's boxes, in order (at most two short lines each). */
