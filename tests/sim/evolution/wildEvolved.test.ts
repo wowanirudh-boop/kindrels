@@ -26,6 +26,7 @@ import {
   formUnderground,
   regionPacks,
 } from '../../../src/game/campaign/regions';
+import { worldData } from '../../../src/game/ui/screens/map/regions';
 import { WILD_EVOLVED_FORMS } from '../../../tools/family-data/wildEvolved';
 
 const stageOf = (id: FormId) => CONTENT.forms.get(id)?.stage ?? 0;
@@ -221,5 +222,12 @@ describe('the game’s wild tables', () => {
       if (JSON.stringify(f.obtain) !== JSON.stringify(want)) wrong.push(`${f.id}: ${f.obtain.join(', ')}`);
     }
     expect(wrong).toEqual([]);
+  });
+
+  it('reach the Catalog and Map screens’ world data', () => {
+    const shown = new Set(
+      [...worldData().habitats.values()].flatMap((h) => h.slots.map((s) => s.formId as string)),
+    );
+    expect([...WILD_EVOLVED_FORMS].filter((id) => !shown.has(id))).toEqual([]);
   });
 });

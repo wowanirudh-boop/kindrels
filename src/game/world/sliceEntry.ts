@@ -8,30 +8,23 @@
  * Saves are in memory and battles go to the fake launcher until the save flow and the battle
  * scene are wired into the world. Loaded on demand by main.ts, so it stays out of the main chunk.
  */
+
 import type Phaser from 'phaser';
 import { CONTENT } from '../../../content';
 import { HUB_TRIGGERS, TIDEWATER_BOOKED_FLAG } from '../../../content/hub/world/scripts';
 import { REGION_EXCAVATION } from '../../../content/items/excavation';
 import { HUSH_CHARM_ID } from '../../../content/items/traversal';
-import { CANOPY_HABITATS } from '../../../content/regions/canopy/habitats/stand-ins';
 import { CANOPY_REGION } from '../../../content/regions/canopy/region';
 import { CANOPY_TRIGGERS } from '../../../content/regions/canopy/world/scripts';
-import { FIRST_WILDS_HABITATS } from '../../../content/regions/first-wilds/habitats/first-wilds';
 import { FIRST_WILDS_REGION } from '../../../content/regions/first-wilds/region';
-import { FJORD_HABITATS } from '../../../content/regions/fjord/habitats/habitats';
 import { FJORD_REGION } from '../../../content/regions/fjord/region';
 import { FJORD_TRIGGERS } from '../../../content/regions/fjord/world/scripts';
-import { IRON_CAPITAL_HABITATS } from '../../../content/regions/iron-capital/habitats/habitats';
 import { IRON_CAPITAL_REGION } from '../../../content/regions/iron-capital/region';
-import { SKY_SHELF_HABITATS } from '../../../content/regions/sky-shelf/habitats/sky-shelf';
 import { SKY_SHELF_REGION } from '../../../content/regions/sky-shelf/region';
-import { STARWELL_HABITATS } from '../../../content/regions/starwell/habitats/stand-ins';
 import { STARWELL_REGION } from '../../../content/regions/starwell/region';
 import { STARWELL_TRIGGERS } from '../../../content/regions/starwell/world/scripts';
-import { TERRACE_HABITATS } from '../../../content/regions/terrace/habitats/terrace';
 import { TERRACE_REGION } from '../../../content/regions/terrace/region';
 import { TERRACE_TRIGGERS } from '../../../content/regions/terrace/world/scripts';
-import { TIDEWATER_HABITATS } from '../../../content/regions/tidewater/habitats/tidewater';
 import { TIDEWATER_REGION } from '../../../content/regions/tidewater/region';
 import { sliceSceneScript } from '../../../content/regions/tidewater/story';
 import { TIDEWATER_TRIGGERS } from '../../../content/regions/tidewater/world/scripts';
@@ -40,6 +33,7 @@ import type { FlagState, RegionDef, WorldState } from '../../contracts/world';
 import { createRng } from '../../engine/rng';
 import { initialWorldState, regionStatus, startExpedition } from '../../engine/world/travel';
 import { capabilitiesFrom, type DigTable } from '../../engine/world/traversal';
+import { allHabitats } from '../campaign/regions';
 import { contentAreaSources } from './areas';
 import { AreaCache } from './sim/areaCache';
 import { createKitUi } from './systems/kitUi';
@@ -71,16 +65,8 @@ const SLICE_REGIONS: readonly RegionDef[] = [
   IRON_CAPITAL_REGION,
   FIRST_WILDS_REGION,
 ];
-const SLICE_HABITATS = [
-  ...TIDEWATER_HABITATS,
-  ...TERRACE_HABITATS,
-  ...STARWELL_HABITATS,
-  ...FJORD_HABITATS,
-  ...CANOPY_HABITATS,
-  ...SKY_SHELF_HABITATS,
-  ...IRON_CAPITAL_HABITATS,
-  ...FIRST_WILDS_HABITATS,
-];
+/** Every region's wild tables as the game plays them: authored plus the rare evolved layer (EVO). */
+const SLICE_HABITATS = allHabitats();
 const SLICE_TRIGGERS = [
   ...HUB_TRIGGERS,
   ...TIDEWATER_TRIGGERS,
