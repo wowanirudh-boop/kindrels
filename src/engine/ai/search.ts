@@ -38,6 +38,7 @@ import { FOLLOWING_WIND_SPEED_MUL, isBattleWeather, isTerrainId, WEATHER_TO_FIEL
 import { expectedDamage, type Fighter, fighterAt, legalCombosFromView, viewSpeed } from '../battle/view';
 import type { Beliefs } from './beliefs';
 import type { AgentMemory } from './memory';
+import { planBonus, type ResolvedPlan } from './plan';
 import type { ProfileWeights } from './profiles';
 import { aiSwitchJustified } from './switchGate';
 
@@ -91,6 +92,8 @@ export interface Ctx {
   registry: EffectRegistry;
   me: SideId;
   foe: SideId;
+  /** The trainer's game plan (track LEADERS-CORE); absent: no plan term anywhere. */
+  plan?: ResolvedPlan;
 }
 
 /** One slot's option: an action, sometimes with the Call it needs (Withdraw). */
@@ -863,6 +866,7 @@ export function payoff(ctx: Ctx, own: TurnCommand, foe: TurnCommand): PairResult
     stamina.push(st);
     value += p.stall * (staminaValue(st) - before);
   }
+  if (ctx.plan) value += planBonus(ctx, v, own, out, { cpValue: PAYOFF.CP_VALUE });
   return { value, view: v, outcome: out, stamina };
 }
 
