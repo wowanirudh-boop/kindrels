@@ -43,9 +43,7 @@ test('a championship with rivals: a loss to the last final-stage battle keeps th
 }) => {
   const errors = await start(page);
   await page.evaluate(() => window.__kindrelsPlay?.championship('canopy', { loseLastFinalOnce: true }));
-  await talkUntil(page, async () =>
-    page.evaluate(() => window.__kindrelsPlay?.championshipLog() !== null),
-  );
+  await talkUntil(page, async () => page.evaluate(() => window.__kindrelsPlay?.championshipLog() !== null));
   const log = await page.evaluate(() => window.__kindrelsPlay?.championshipLog());
   if (!log) throw new Error('no championship log');
   expect(log.end).toBe('complete');
