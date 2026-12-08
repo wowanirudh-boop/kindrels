@@ -14,6 +14,7 @@ import type { BattleFormat } from '../../../../src/contracts/battle';
 import type { AreaId, ClassId, FactionId, FamilyId, FormId, TrainerId } from '../../../../src/contracts/ids';
 import type { Provenance } from '../../../../src/contracts/provenance';
 import type { TeamMemberTemplate, TrainerDef, TrainerRole } from '../../../../src/contracts/trainer';
+import { SKY_SHELF_AFTER_LINES } from './after';
 
 export const SKY_SHELF_TRAINER_PROVENANCE: Provenance = {
   method: 'hand-written',
@@ -81,6 +82,9 @@ export function trainer(s: TrainerSpec): TrainerDef {
     ...(s.factionId !== undefined ? { factionId: s.factionId } : {}),
     intro: [s.intro],
     defeat: [s.defeat],
+    ...(SKY_SHELF_AFTER_LINES[s.id]
+      ? { after: [...(SKY_SHELF_AFTER_LINES[s.id] as readonly string[])] }
+      : {}),
   };
 }
 

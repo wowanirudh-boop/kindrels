@@ -4,6 +4,7 @@
  * north-east overrides the cold weather table.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { SKY_SHELF_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -64,6 +65,9 @@ export const AREA = defineArea({
   ],
   seams: [{ edge: 'right', areaId: 'lattice', offset: 0, range: [12, 18] }],
   objects: [
+    // NPC-REGION: living NPCs (gifts, the tutor, the quest, pickups)
+    pickup(52, 11, 'deep-salve'),
+    pickup(14, 4, 'rekindle-spark', { hidden: true }),
     { kind: 'npc', id: 'frost-hiker', x: 40, y: 16, facing: 'left' },
     { kind: 'sign', id: 'route-sign', x: 24, y: 24, text: 'Frostcap Reach.' },
     { kind: 'sign', id: 'rim-sign', x: 25, y: 6, text: 'The rim: gravity falls.' },

@@ -3,6 +3,7 @@
  * hands over the Grapple Line; Updraft Hall (air) stands north. The east path runs into Orchard Rise.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { SKY_SHELF_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -56,16 +57,19 @@ const TOWN = defineArea({
   ],
   seams: [{ edge: 'right', areaId: 'orchard-rise', offset: 0, range: [12, 18] }],
   objects: [
+    // NPC-REGION: living NPCs (gifts, the tutor, the quest, pickups)
+    { kind: 'npc', id: 'apple-seller', x: 30, y: 17, facing: 'down' },
+    pickup(37, 18, 'remedy-tonic', { hidden: true }),
     { kind: 'sign', id: 'town-sign', x: 8, y: 12, text: 'Driftmere.' },
     { kind: 'sign', id: 'hall-sign', x: 18, y: 8, text: 'Updraft Hall: air.' },
     { kind: 'npc', id: 'rigger', x: 22, y: 10, facing: 'down' },
     { kind: 'item', id: 'line-rack', x: 24, y: 10, itemId: 'grapple-line', via: 'npc' },
     { kind: 'npc', id: 'arrival-warden', x: 10, y: 17, facing: 'up' },
-    { kind: 'npc', id: 'orchard-forager', x: 36, y: 12, facing: 'down' },
+    { kind: 'npc', id: 'orchard-forager', x: 36, y: 12, facing: 'down', wander: { radius: 2 } },
     { kind: 'npc', id: 'updraft-glider', x: 24, y: 8, facing: 'up' },
     { kind: 'npc', id: 'gondola-pilot', x: 5, y: 12, facing: 'down' },
-    { kind: 'npc', id: 'grove-gardener', x: 19, y: 24, facing: 'up' },
-    { kind: 'npc', id: 'island-student', x: 12, y: 19, facing: 'up' },
+    { kind: 'npc', id: 'grove-gardener', x: 19, y: 24, facing: 'up', wander: { radius: 2 } },
+    { kind: 'npc', id: 'island-student', x: 12, y: 19, facing: 'up', wander: { radius: 1 } },
   ],
   spawn: { x: 5, y: 14, facing: 'right' },
 });
