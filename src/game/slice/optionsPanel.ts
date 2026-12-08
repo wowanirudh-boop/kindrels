@@ -9,6 +9,8 @@ import { soundPanel } from '../audio/panel';
 import { h, segmented, setSharedTextScale } from '../ui/kit';
 import {
   type AnimationPref,
+  COMBO_CAP_CHOICES,
+  type ComboCapPref,
   type HintPref,
   playPrefs,
   setPlayPrefs,
@@ -147,6 +149,14 @@ export function optionsPanel(o: OptionsPanelOptions = {}): HTMLElement {
     ],
     (v) => setPlayPrefs({ switchOffer: v === 'on' }),
   );
+  // The per-battle combo cap (GDD v0.57: a switch, off by default; track gap-combos).
+  const comboCap = setting<string>(
+    'comboCap',
+    'Combo cap',
+    String(p.comboCap),
+    COMBO_CAP_CHOICES.map((n) => ({ value: String(n), label: n === 0 ? 'Off' : `${n} per battle` })),
+    (v) => setPlayPrefs({ comboCap: Number(v) as ComboCapPref }),
+  );
   const anim = setting<AnimationPref>(
     'animations',
     'Menu animations',
@@ -183,6 +193,8 @@ export function optionsPanel(o: OptionsPanelOptions = {}): HTMLElement {
       { class: 'kr-slice-note' },
       'When a trainer is about to send in its next Kindrel, offer a free switch.',
     ),
+    comboCap,
+    h('p', { class: 'kr-slice-note' }, 'The most combos each side may use in one battle.'),
     anim,
     soundPanel(),
   );

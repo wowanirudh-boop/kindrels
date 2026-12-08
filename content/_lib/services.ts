@@ -42,6 +42,8 @@ export const SERVICE_ENTRANCE = 'entrance';
 export const SERVICE_NPCS = {
   healer: 'healer',
   careFolk: ['visitor', 'resident'],
+  /** The combo coach (track gap-combos), by the spring side of the waiting room. */
+  coach: 'combo-coach',
   clerk: 'shop-clerk',
   storeFolk: ['shopper'],
 } as const;
@@ -222,6 +224,8 @@ const STORE_GROUND = [
 
 const DOOR_AT = { x: 6, y: 9 } as const;
 const COUNTER_GAP = { x: 6, y: 4 } as const;
+/** The combo coach's tile in the mending house (right of the mats, off the door-to-counter path). */
+export const COACH_AT = { x: 10, y: 7, facing: 'left' as const };
 
 export interface InteriorOptions {
   /** The town's area id. */
@@ -265,6 +269,7 @@ function interior(kind: ServiceKind, o: InteriorOptions): AreaSource {
         facing: 'down',
       },
       ...folk.map((id, i) => ({ kind: 'npc' as const, id, ...(folkSpots[i] as (typeof folkSpots)[number]) })),
+      ...(careHouse ? [{ kind: 'npc' as const, id: SERVICE_NPCS.coach, ...COACH_AT }] : []),
       {
         kind: 'sign',
         id: 'notice',

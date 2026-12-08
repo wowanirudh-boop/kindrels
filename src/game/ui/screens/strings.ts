@@ -148,7 +148,21 @@ export const SCREENS_EN = {
   'combos.renameBattle': 'Locked during a battle',
   'combos.renamed': 'Renamed to {name}.',
   'combos.none': 'No combos learned yet.',
-  'combos.workshop': 'New combos are trained at a combo workshop.',
+  'combos.workshop':
+    'Custom, reactive and signature combos are created with the combo coach in any mending house.',
+  'combos.basicTitle': 'Basic combos to learn',
+  'combos.noRecipe': 'No basic combo is ready to learn.',
+  'combos.learn': 'Learn',
+  'combos.created': 'Learned {name}.',
+  'combos.workshopTitle': 'Combo workshop',
+  'combos.create.custom': 'Create a custom combo',
+  'combos.create.reactive': 'Create a reactive combo',
+  'combos.create.signature': 'Create a signature combo',
+  'combos.pickFirst': 'First move',
+  'combos.pickSecond': 'Pair {move} with',
+  'combos.pairCost': '{move} (combo cost {cost})',
+  'combos.pickTrigger': 'When does it fire?',
+  'combos.nameLabel': 'Name your combo',
 
   // Talents
   'talents.graph': 'Talent graph',

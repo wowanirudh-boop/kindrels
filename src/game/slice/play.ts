@@ -6,9 +6,10 @@
 
 import type Phaser from 'phaser';
 import { CONTENT } from '../../../content';
+import { COMBO_WORKSHOP_COMMAND } from '../../../content/_lib/townsfolk';
 import { HUB_TRIGGERS } from '../../../content/hub/world/scripts';
 import { HUSH_CHARM_ID } from '../../../content/items/traversal';
-import type { BattleRequest, BattleResult } from '../../contracts/battle';
+import type { BattleRequest, BattleResult, TurnCommand } from '../../contracts/battle';
 import type { AreaId, FormId, ItemId, RegionId } from '../../contracts/ids';
 import { LEVEL_CAP } from '../../contracts/kindrel';
 import type { StoryState } from '../../contracts/story';
@@ -34,7 +35,7 @@ import type { Spot } from '../story/goal';
 import { gameGoal, gameGoalData } from '../story/goalData';
 import { applyStoryTestHooks, readStoryTestHooks, StoryPlay } from '../story/play';
 import { PLAYER_TOKEN, setTextToken } from '../ui/kit/textTokens';
-import { battleMotion, battleSpeedFactor, learnedMatchups, playPrefs } from '../ui/prefs';
+import { battleMotion, battleSpeedFactor, comboCapOption, learnedMatchups, playPrefs } from '../ui/prefs';
 import { contentAreaSources } from '../world/areas';
 import { playerLookIndex } from '../world/render/actors/resolve';
 import { AreaCache } from '../world/sim/areaCache';
@@ -42,6 +43,7 @@ import type { WorldSystemsHook } from '../world/systems/host';
 import { createKitUi, setChoiceEnhancer, setSpeakerPortrait } from '../world/systems/kitUi';
 import { type WorldHost, type WorldInventory, WorldSystems } from '../world/systems/WorldSystems';
 import { WORLD_SCENE_KEY, WorldScene, type WorldSceneData } from '../world/WorldScene';
+import { runComboWorkshop } from './comboWorkshop';
 import { type AfterBattle, PLAYER_ID, type SliceGame, STARTER_FORMS } from './game';
 import { goalWay } from './goalWay';
 import { evolutionOffers } from './growth';
@@ -116,6 +118,16 @@ export interface PlayTestApi {
    * browser checks that need a second town without a long walk (track UX-W3).
    */
   place(areaId: string, x: number, y: number): void;
+  /** Sets every library move of party Kindrel `i` to this many mastery points (track gap-combos). */
+  master(i: number, points: number): void;
+  /** Party Kindrel `i`'s combos and its equipped combo slots (track gap-combos). */
+  combos(
+    i: number,
+  ): { combos: { comboId: string; name: string; tier: number }[]; equipped: (string | null)[] } | null;
+  /** Starts a trainer battle by id in a format (track gap-combos: a doubles battle for Coordinate). */
+  trainerBattle(id: string, format: 'singles' | 'doubles'): Promise<string>;
+  /** The Calls and combos the player chose in the last battle, turn by turn (track gap-combos). */
+  lastCommands(): { calls: string[]; combos: string[] };
 }
 
 declare global {
@@ -214,6 +226,8 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
   let battles = 0;
   /** The speed the last battle ran at (UX-W1's pacing check reads it). */
   let lastBattleSpeed = 0;
+  /** The player's commands in the last battle (a test hook reads the Calls and combos used). */
+  let lastCommands: TurnCommand[] = [];
 
   let pending: Promise<void> = Promise.resolve();
   const save = (): Promise<void> => {
@@ -246,7 +260,8 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     const view = new BattleView(game, {
       setup: prepared.setup,
       data: prepared.data,
-      features: prepared.features,
+      // The Options' combo cap (GDD v0.57; off by default) on top of the battle's own features.
+      features: { ...prepared.features, ...comboCapOption(prefs.comboCap) },
       foe: prepared.foe,
       items: prepared.items,
       nameOfForm: prepared.nameOfForm,
@@ -272,6 +287,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     const tip = battleTip ? showBattleTip(battleTip) : null;
     try {
       result = (await view.run()).result;
+      lastCommands = result.commandLog.map(([own]) => own);
     } finally {
       tip?.remove();
       view.dispose();
@@ -562,6 +578,10 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
             : null,
         ),
       );
+      // The combo coach in every mending house opens the combo workshop (track gap-combos).
+      s.scripts.registerCommand(COMBO_WORKSHOP_COMMAND, async (_c, api) => {
+        if (hud) await runComboWorkshop(g, api.runtime, hud.kit);
+      });
       s.scripts.registerCommand(HEAL_COMMAND, async () => {
         g.healAll();
         gameAudio().heal();
@@ -736,6 +756,31 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
           : null;
       },
       place: (areaId, x, y) => hostRef?.place(areaId as AreaId, x, y, 'down'),
+      master: (i, points) =>
+        g.setParty(
+          g
+            .party()
+            .map((k, j) =>
+              j === i ? { ...k, library: k.library.map((e) => ({ ...e, masteryPts: points })) } : k,
+            ),
+        ),
+      combos: (i) => {
+        const k = g.party()[i];
+        return k
+          ? {
+              combos: k.combos.map((c) => ({ comboId: c.comboId, name: c.name, tier: c.tier })),
+              equipped: [...k.loadout.combos],
+            }
+          : null;
+      },
+      lastCommands: () => ({
+        calls: lastCommands.flatMap((c) => (c.call ? [String(c.call.callId)] : [])),
+        combos: lastCommands.flatMap((c) =>
+          c.actions.flatMap((a) => (a.kind === 'combo' ? [String(a.comboId)] : [])),
+        ),
+      }),
+      trainerBattle: (id, format) =>
+        systems ? systems.trainerBattle(id, 'trainer', format) : Promise.resolve('no world'),
     };
 
   for (const s of game.scene.getScenes(true)) game.scene.stop(s.scene.key);

@@ -10,7 +10,7 @@ import type Phaser from 'phaser';
 import type { BattleResult } from '../../contracts/battle';
 import { BattleView } from '../battle/view';
 import type { PreparedBattle, SliceGame } from '../slice/game';
-import { learnedMatchups, playPrefs } from '../ui/prefs';
+import { comboCapOption, learnedMatchups, playPrefs } from '../ui/prefs';
 import { mountEndgameHub } from './hub';
 
 export interface EndgamePlayOptions {
@@ -32,7 +32,7 @@ export async function viewBattle(o: EndgamePlayOptions, prepared: PreparedBattle
   const view = new BattleView(o.game, {
     setup: prepared.setup,
     data: prepared.data,
-    features: prepared.features,
+    features: { ...prepared.features, ...comboCapOption(playPrefs().comboCap) },
     foe: prepared.foe,
     items: prepared.items,
     nameOfForm: prepared.nameOfForm,

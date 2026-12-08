@@ -28,6 +28,20 @@ export interface PlayPrefs {
   animations: AnimationPref;
   /** The switch offer in trainer battles (owner direction v0.64; on by default). */
   switchOffer: boolean;
+  /**
+   * The per-battle combo cap (GDD v0.57, v0.60: a switch, off by default): the most combos
+   * each side may resolve in one battle; 0 is off (no cap).
+   */
+  comboCap: ComboCapPref;
+}
+
+/** Combo cap choices: 0 is off. */
+export const COMBO_CAP_CHOICES = [0, 1, 2, 3] as const;
+export type ComboCapPref = (typeof COMBO_CAP_CHOICES)[number];
+
+/** The battle feature option for a combo cap preference (none when off). */
+export function comboCapOption(cap: ComboCapPref): { comboCap?: number } {
+  return cap > 0 ? { comboCap: cap } : {};
 }
 
 /**
@@ -42,6 +56,7 @@ export const DEFAULT_PREFS: PlayPrefs = {
   textScale: 1,
   animations: 'full',
   switchOffer: true,
+  comboCap: 0,
 };
 
 /** The battle's speed multiplier for a pacing preference (skip runs the lines at 4×). */
@@ -88,6 +103,9 @@ export function playPrefs(): PlayPrefs {
         : DEFAULT_PREFS.textScale,
     animations: s.animations === 'reduced' ? 'reduced' : DEFAULT_PREFS.animations,
     switchOffer: typeof s.switchOffer === 'boolean' ? s.switchOffer : DEFAULT_PREFS.switchOffer,
+    comboCap: (COMBO_CAP_CHOICES as readonly unknown[]).includes(s.comboCap)
+      ? (s.comboCap as ComboCapPref)
+      : DEFAULT_PREFS.comboCap,
   };
   applyAnimations(cache.animations);
   return cache;

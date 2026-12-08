@@ -11,6 +11,16 @@ import { mendingHouseId, SERVICE_NPCS, storeId } from './services';
 
 /** The game's heal command (registered by the playable game): full HP, no status, whole party. */
 export const TOWN_HEAL_COMMAND = 'slice.heal';
+/**
+ * The game's combo workshop command (track gap-combos; GDD §15: the player creates and names
+ * combos at a facility): the combo coach in every mending house opens it.
+ */
+export const COMBO_WORKSHOP_COMMAND = 'slice.comboWorkshop';
+/** What the combo coach says before the workshop opens. */
+export const COMBO_COACH_LINES: readonly string[] = [
+  'I coach combos: two moves in one action, both at full power.',
+  'Bring a Kindrel with practised moves; we can build and name a combo.',
+];
 
 /** An `interact` trigger, the shape `content/hub/world/scripts.ts` uses. */
 export interface TownTrigger {
@@ -21,7 +31,7 @@ export interface TownTrigger {
   target: string;
   region: RegionId;
   /** What the NPC is, so checks can find the services. */
-  role: 'healer' | 'shop' | 'townsfolk';
+  role: 'healer' | 'shop' | 'townsfolk' | 'comboCoach';
   script: readonly EventCmd[];
 }
 
@@ -242,9 +252,20 @@ export function townsfolkFor(region: RegionId) {
         ],
       };
       const folk = (o.folk ?? []).slice(0, SERVICE_NPCS.careFolk.length);
+      // The combo coach (track gap-combos): every mending house is a combo workshop.
+      const coach: TownTrigger = {
+        id: `${areaId}-${SERVICE_NPCS.coach}`,
+        on: 'interact',
+        areaId,
+        target: SERVICE_NPCS.coach,
+        region,
+        role: 'comboCoach',
+        script: [say('Combo coach', COMBO_COACH_LINES), { cmd: COMBO_WORKSHOP_COMMAND }],
+      };
       return [
         healer,
         ...folk.map((f, i) => folkTrigger(areaId, SERVICE_NPCS.careFolk[i] as string, f.speaker, f.lines)),
+        coach,
       ];
     },
     /**

@@ -26,6 +26,8 @@ import { talentsTab } from './talents';
 export interface KindrelParams {
   uid: KindrelUid;
   tab?: string;
+  /** Opened by a combo coach (track gap-combos): custom, reactive and signature combos open. */
+  workshop?: boolean;
 }
 
 /** The stage frame's height in dp (the art inside is sized by its class). */

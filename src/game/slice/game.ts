@@ -114,8 +114,17 @@ export const STARTING_ITEMS: Readonly<Record<string, number>> = {
   'mending-salve': 3,
   'rekindle-spark': 1,
 };
-/** The player's Calls before class progression exists: the basic set. */
-export const PLAYER_CALLS: readonly CallId[] = ['analyse', 'focus', 'rally', 'withdraw'] as CallId[];
+/**
+ * The player's Calls before class progression exists: the basic set, plus Coordinate (2 CP,
+ * doubles only: the cooperative combo, GDD v0.59; track gap-combos).
+ */
+export const PLAYER_CALLS: readonly CallId[] = [
+  'analyse',
+  'focus',
+  'rally',
+  'withdraw',
+  'coordinate',
+] as CallId[];
 /** The capture level ceiling before trainer progression supplies one (no penalty). */
 export const SLICE_TRAINER_CAPABILITY = 1000;
 /** The longest nickname (characters). */
