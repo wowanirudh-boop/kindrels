@@ -24,6 +24,7 @@ export const FJORD_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     members: [m('quiddle')],
     intro: ['New off the ferry? Let me show you how we greet folk here.'],
     defeat: ['Welcome to Harrowhaven, then.'],
+    after: ['The hall’s right here. Sigrun loves her rain. Bring Electric.'],
   }),
   // ---- Harrow Strand (story 80)
   at('harrow-strand', {
@@ -35,6 +36,7 @@ export const FJORD_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     members: [m('lazepup'), m('kelpcalf')],
     intro: ['The tide brings in shells and challengers.'],
     defeat: ['The tide takes them out again, too.'],
+    after: ['Low tide shows the best shells. Look by the rocks.'],
   }),
   at('harrow-strand', {
     id: 'fjord-strand-arne',
@@ -45,6 +47,7 @@ export const FJORD_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     members: [m('lunspur'), m('quobwrack')],
     intro: ['Nothing biting today. You will do.'],
     defeat: ['Got away from me, that one.'],
+    after: ['Wild Kindrels hide in the pink thrift. Walk through it slow.'],
   }),
   at('harrow-strand', {
     id: 'fjord-strand-tove',
@@ -55,6 +58,7 @@ export const FJORD_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     members: [m('lampip'), m('tinsbill')],
     intro: ['I light the quay lamps at dusk. Plenty of time for a battle.'],
     defeat: ['Bright enough for you?'],
+    after: ['I light the quay lamps. The big lamp up north is still dark.'],
   }),
   // ---- Heather Moor (story 150)
   at('heather-moor', {
@@ -66,6 +70,7 @@ export const FJORD_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     members: [m('loamsnout'), m('cowlwhip')],
     intro: ['Peat burns slow and long. So do I.'],
     defeat: ['Burnt down to the ash.'],
+    after: ['The mine door is on the moor’s north side. Nobody goes in.'],
   }),
   at('heather-moor', {
     id: 'fjord-moor-hedda',
@@ -76,6 +81,7 @@ export const FJORD_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     members: [m('fenstilt'), m('lycespin'), m('itchspin')],
     intro: ['Mind the sheep. And mind my Kindrels.'],
     defeat: ['The flock is fine. My pride is not.'],
+    after: ['My sheep wander. So do I. Pinecrest is east of here.'],
   }),
   at('heather-moor', {
     id: 'fjord-moor-rasmus',
@@ -87,6 +93,7 @@ export const FJORD_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     members: [m('folihop'), m('nettlepuff')],
     intro: ['Shh. You scared off a moor lark. You owe me a battle.'],
     defeat: ['Noted in the log: one loss.'],
+    after: ['Air Kindrels circle the moor at noon. Look up.'],
   }),
   // ---- Pinecrest (story 220)
   at('pinecrest', {
@@ -98,6 +105,7 @@ export const FJORD_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     members: [m('logcub'), m('leerpine')],
     intro: ['Every knot in the wood is a surprise. Here is one.'],
     defeat: ['You carved right through it.'],
+    after: ['I carve bells for the hall. Halvard is fussy about the tone.'],
   }),
   // ---- Pine Isles (story 280)
   at('pine-isles', {
@@ -109,6 +117,7 @@ export const FJORD_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     members: [m('knotnymph'), m('fifecada'), m('charlug')],
     intro: ['These islands are mine to mind. Show me you belong.'],
     defeat: ['You belong. Mind the saplings.'],
+    after: ['Forest Kindrels sleep in the needle litter. Go softly.'],
   }),
   at('pine-isles', {
     id: 'fjord-pine-solveig',
@@ -119,6 +128,7 @@ export const FJORD_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     members: [m('langlet'), m('kerafrill')],
     intro: ['I paddle between the islands every day. Battle me on the bank!'],
     defeat: ['Capsized. Lovely.'],
+    after: ['A skiff gets you round the isles. Mind the stumps.'],
   }),
   at('pine-isles', {
     id: 'fjord-pine-embla',
@@ -130,6 +140,7 @@ export const FJORD_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     members: [m('zirbud'), m('lyngdrone'), m('jinxnip')],
     intro: ['Some herbs soothe. Some sting. Want to find out which?'],
     defeat: ['Here, rub this on it. You will be fine.'],
+    after: ['Salves first, then a rest. My gran’s rule.'],
   }),
   // ---- Kelp Sound (story 330)
   at('kelp-sound', {
@@ -141,6 +152,7 @@ export const FJORD_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     members: [m('kipscut'), m('kerafrill'), m('clackpip')],
     intro: ['The kelp hides everything. Even my team.'],
     defeat: ['Found them all, did you?'],
+    after: ['With a Tide Lung you can dive the kelp. Treasure down there.'],
   }),
   at('kelp-sound', {
     id: 'fjord-kelp-signe',
@@ -151,6 +163,7 @@ export const FJORD_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     members: [m('kelpcalf'), m('quobwrack'), m('rheokit')],
     intro: ['Storm coming in. Best battle fast.'],
     defeat: ['Fast enough. Get to shore!'],
+    after: ['Sail with the wind and the Sound is small.'],
   }),
   at('kelp-sound', {
     id: 'fjord-kelp-ulrik',
@@ -161,6 +174,7 @@ export const FJORD_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     members: [m('kirkskate'), m('inkwisp'), m('lithgaze')],
     intro: ['The church bells still ring under the water. Hear them?'],
     defeat: ['They rang for you, I think.'],
+    after: ['The drowned church bell still rings at high tide. Spooky.'],
   }),
   // ---- Cliff Walk (story 380)
   at('cliff-walk', {
@@ -172,6 +186,7 @@ export const FJORD_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     members: [m('lomskitter'), m('leewing')],
     intro: ['Three hundred steps up, and you still want to battle?'],
     defeat: ['Good legs. Better team.'],
+    after: ['Use the grapple line on the cracked walls. Up you go.'],
   }),
   at('cliff-walk', {
     id: 'fjord-cliff-oddvar',
@@ -183,6 +198,7 @@ export const FJORD_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     members: [m('firnfinch'), m('eiderpuff'), m('lichenback')],
     intro: ['I keep walkers off the crumbling edge. You first.'],
     defeat: ['Steady footing. Go carefully.'],
+    after: ['Windroost Hall is just up the path. Air type, all of it.'],
   }),
   at('cliff-walk', {
     id: 'fjord-cliff-maja',
@@ -193,6 +209,7 @@ export const FJORD_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     members: [m('rheokit'), m('eiderpuff')],
     intro: ['The wind is perfect today. For kites and for battles!'],
     defeat: ['My kite string snapped. And my team.'],
+    after: ['My kite caught a wild Kindrel once. Not on purpose.'],
   }),
   // ---- Beaconholm (story 460)
   at('beaconholm', {
@@ -204,6 +221,7 @@ export const FJORD_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     members: [m('lampip'), m('leamling'), m('tinsbill')],
     intro: ['My lamp guides ships home. Let it guide you to a loss.'],
     defeat: ['Bright one, aren’t you.'],
+    after: ['Keeper Morrow knows the lamp. Ask her, by the tower door.'],
   }),
   at('beaconholm', {
     id: 'fjord-beaconholm-gro',
@@ -214,6 +232,7 @@ export const FJORD_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     members: [m('quiddle'), m('lazepup'), m('lunspur')],
     intro: ['Mending nets is slow work. Battling is not.'],
     defeat: ['Torn right through. Ah well.'],
+    after: ['Torn nets I can fix. A dark lighthouse I can’t.'],
   }),
   // ---- Sea caves (story 520)
   at('sea-caves', {
@@ -225,6 +244,7 @@ export const FJORD_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     members: [m('kavespin'), m('nacrab', 'nacrestone')],
     intro: ['Lamp out, and the caves get loud. Lamp on, and so do I.'],
     defeat: ['Light wins again.'],
+    after: ['Keep your lantern lit. The caves twist back on themselves.'],
   }),
   at('sea-caves', {
     id: 'fjord-caves-siv',
@@ -236,6 +256,7 @@ export const FJORD_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     members: [m('kipscut'), m('kirkskate'), m('newtflick')],
     intro: ['These cave Kindrels grew up apart. They fight differently. See?'],
     defeat: ['You adapted quicker than they did.'],
+    after: ['The Kindrels in the grotto look different. Cut off for ages.'],
   }),
   // ---- The old copper mine (story 560)
   at('copper-mine', {
@@ -247,6 +268,7 @@ export const FJORD_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     members: [m('zincoil'), m('jotquoll')],
     intro: ['Still a seam or two down here, if you know where to dig.'],
     defeat: ['You dug deeper than me.'],
+    after: ['There’s copper in the deep seams. And something sadder.'],
   }),
   at('copper-mine', {
     id: 'fjord-mine-ylva',
@@ -258,6 +280,7 @@ export const FJORD_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     members: [m('chasmole', 'chasmseer'), m('asterfist'), m('cragpup')],
     intro: ['Every layer of rock is a page of history. Let me read yours.'],
     defeat: ['A short chapter, mine.'],
+    after: ['These rocks are old. Older than the isles, almost.'],
   }),
   // ---- Glacier Field (story 620)
   at('glacier-field', {
@@ -269,6 +292,7 @@ export const FJORD_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     members: [m('kryokit'), m('crysflit')],
     intro: ['Straight down the ice field, no stopping!'],
     defeat: ['Wiped out. Again.'],
+    after: ['Ice is slippery. Who knew? Aim for the snow patches.'],
   }),
   at('glacier-field', {
     id: 'fjord-glacier-frida',
@@ -279,6 +303,7 @@ export const FJORD_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     members: [m('jamkit'), m('langlet'), m('quarrox')],
     intro: ['I have sat by this hole all morning. A battle warms the hands.'],
     defeat: ['Hands warm, pride frozen.'],
+    after: ['Cut a hole, drop a line, wait. Ice Kindrels come to look.'],
   }),
   at('glacier-field', {
     id: 'fjord-glacier-gudrun',
@@ -290,6 +315,7 @@ export const FJORD_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     members: [m('twillow'), m('tizzfly', 'tizzhawk'), m('lullmoth')],
     intro: ['Up here the air is thin. Breathe slowly, and battle well.'],
     defeat: ['You climbed past me. Well done.'],
+    after: ['Steamholt is down the far side. You’ll smell it first.'],
   }),
   // ---- Vent Fields (story 680)
   at('vent-fields', {
@@ -301,6 +327,7 @@ export const FJORD_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     members: [m('kettoad'), m('kuprapede')],
     intro: ['Pressure builds in the pipes. Let us vent some.'],
     defeat: ['Valve blown. Fair play.'],
+    after: ['Don’t stand on the grates when they hiss.'],
   }),
   at('vent-fields', {
     id: 'fjord-vents-trine',
@@ -312,6 +339,7 @@ export const FJORD_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     members: [m('kizzgrub'), m('twigjab', 'twigmaul'), m('lyngdrone')],
     intro: ['Plants grow strange by the vents. So do battles.'],
     defeat: ['A fine specimen, your team.'],
+    after: ['Flowers grow by the vents all winter. Fire Kindrels too.'],
   }),
   at('vent-fields', {
     id: 'fjord-vents-lars',
@@ -322,6 +350,7 @@ export const FJORD_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     members: [m('oasthatch', 'oastcrown'), m('hailcub'), m('quagback')],
     intro: ['The big one goes off every hour. We have time.'],
     defeat: ['There it goes. And there I go.'],
+    after: ['The big geyser goes every few minutes. Count to sixty.'],
   }),
   // ---- Steamholt (story 720)
   at('steamholt', {
@@ -333,6 +362,7 @@ export const FJORD_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     members: [m('quagback'), m('kandlit')],
     intro: ['Ottilie says every guest gets one battle. House rules.'],
     defeat: ['Enjoy the springs!'],
+    after: ['Ottilie’s hall is Fire. Water moves cool her down.'],
   }),
   // ---- Basalt Flats (story 780)
   at('basalt-flats', {
@@ -344,6 +374,7 @@ export const FJORD_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     members: [m('kolskink'), m('hoopcoil', 'hoopmarch')],
     intro: ['Black sand burns the feet. Keep moving or lose!'],
     defeat: ['I stopped moving. Lesson learned.'],
+    after: ['Keep moving on the black sand. It burns if you stand still.'],
   }),
   at('basalt-flats', {
     id: 'fjord-basalt-inga',
@@ -355,6 +386,7 @@ export const FJORD_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     members: [m('jagscale', 'jagbastion'), m('cogwhorl'), m('hailcub')],
     intro: ['Found a meteor shard this morning. Want to see what else I found?'],
     defeat: ['Keep the shard. You earned it.'],
+    after: ['Shards turn up in the dunes. Keep your eyes down.'],
   }),
   at('basalt-flats', {
     id: 'fjord-basalt-sverre',
@@ -365,6 +397,7 @@ export const FJORD_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     members: [m('humdrom', 'humseer'), m('jadebud', 'jadefrond'), m('thrasaur')],
     intro: ['The rain never reaches here. Nor do many travellers.'],
     defeat: ['A traveller worth meeting.'],
+    after: ['Northsound is just past the flats. The water ends there.'],
   }),
   // ---- Northsound (story 820)
   at('northsound', {
@@ -377,5 +410,6 @@ export const FJORD_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     members: [m('kvalfin'), m('lomskitter'), m('rheokit', 'rheostorm')],
     intro: ['Heading for the championship? Every pilot here will test you.'],
     defeat: ['You will do fine at the venue.'],
+    after: ['The hall here fights two on two. Pick a good pair.'],
   }),
 ];

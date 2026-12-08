@@ -4,6 +4,7 @@
  * habitats. The road runs east to Northsound.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { FJORD_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -51,6 +52,9 @@ export const AREA = defineArea({
   ],
   objects: [
     { kind: 'sign', id: 'route-sign', x: 3, y: 11, text: 'Basalt Flats. The mountains keep the rain off.' },
+    // NPC-REGION: living NPCs and pickups.
+    pickup(2, 2, 'keen-orb', { qty: 2 }),
+    pickup(54, 25, 'whole-tonic', { hidden: true }),
   ],
   habitats: [
     { habitatId: 'basalt-sand', rect: [6, 3, 12, 7] },

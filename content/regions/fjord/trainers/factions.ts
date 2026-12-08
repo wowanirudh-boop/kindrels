@@ -62,6 +62,7 @@ export const FJORD_FACTION_TRAINERS: readonly (PlacedTrainer & { beat: FjordFact
     members: [m('eiderpuff'), m('lichenback')],
     intro: ['Turn back. Nothing up these cliffs concerns you.'],
     defeat: ['Fine. But think about who keeps those lamps lit.'],
+    after: ['We free the lamp Kindrels. Ask yourself who chained them.'],
   }),
   atBeat('frontLighthouse', {
     ...front,
@@ -74,6 +75,7 @@ export const FJORD_FACTION_TRAINERS: readonly (PlacedTrainer & { beat: FjordFact
     members: [m('lampip'), m('leewing')],
     intro: ['They kept these Kindrels in the lamp room for years. We opened the door.'],
     defeat: ['You can beat me. You cannot lock them back in.'],
+    after: ['The lighthouse lamp was a Kindrel once. Did you know that?'],
   }),
   atBeat('frontLighthouse', {
     ...front,
@@ -86,6 +88,7 @@ export const FJORD_FACTION_TRAINERS: readonly (PlacedTrainer & { beat: FjordFact
     members: [m('kandlit'), m('tinsbill')],
     intro: ['A ship ran aground? That was never the plan.'],
     defeat: ['Hale will know what to do. She always does.'],
+    after: ['Hale used to be champion. She gave it all up for this.'],
   }),
   atBeat('frontLighthouse', {
     ...front,
@@ -99,6 +102,7 @@ export const FJORD_FACTION_TRAINERS: readonly (PlacedTrainer & { beat: FjordFact
     members: [m('lomskitter'), m('kerafrill'), m('quobwrack')],
     intro: ['Two of us, one of you. That is how the Front fights.'],
     defeat: ['Even two was not enough.'],
+    after: ['Two on two is harder than it looks. Northsound fights like that.'],
   }),
   atBeat('frontChurch', {
     ...front,
@@ -111,6 +115,7 @@ export const FJORD_FACTION_TRAINERS: readonly (PlacedTrainer & { beat: FjordFact
     members: [m('kirkskate'), m('kavespin')],
     intro: ['The church is ours tonight. Go home.'],
     defeat: ['The lieutenant is inside. She will not move.'],
+    after: ['The drowned church floods at high tide. Watch your step in there.'],
   }),
   atBeat('frontChurch', {
     ...front,
@@ -123,6 +128,7 @@ export const FJORD_FACTION_TRAINERS: readonly (PlacedTrainer & { beat: FjordFact
     members: [m('kipscut'), m('inkwisp')],
     intro: ['You saw the mine. You know we are right.'],
     defeat: ['Right and beaten. Not the same thing.'],
+    after: ['I still think we are right. You can think what you like.'],
   }),
   atBeat('frontLieutenant', {
     ...front,
@@ -135,6 +141,7 @@ export const FJORD_FACTION_TRAINERS: readonly (PlacedTrainer & { beat: FjordFact
     members: [m('kirkskate'), m('limbopus'), m('kavespin'), m('newtflick')],
     intro: ['This church drowned because nobody listened.', 'I will not drown with it. Come on, then.'],
     defeat: ['Go up to the beacon. Hale is waiting for you.'],
+    after: ['Hale is up at the beacon. Talk to her before you fight.'],
   }),
   atBeat('hale', {
     ...front,
@@ -155,6 +162,7 @@ export const FJORD_FACTION_TRAINERS: readonly (PlacedTrainer & { beat: FjordFact
     ],
     intro: ['I held the title at Northsound once. I gave it back.', 'Show me why you still want it.'],
     defeat: ['You fight like they chose you.', 'Maybe they did.'],
+    after: ['Whatever you choose, ask your Kindrels first. They will tell you.'],
   }),
   // ---- Copperhold
   atBeat('copperholdMine', {
@@ -168,6 +176,7 @@ export const FJORD_FACTION_TRAINERS: readonly (PlacedTrainer & { beat: FjordFact
     members: [m('zincoil'), m('kuprapede')],
     intro: ['Shift is not over. Out of the gallery.'],
     defeat: ['Mister Tallow will hear about this.'],
+    after: ['Tallow pays by the cart. The Kindrels get nothing.'],
   }),
   atBeat('copperholdMine', {
     ...copper,
@@ -180,6 +189,7 @@ export const FJORD_FACTION_TRAINERS: readonly (PlacedTrainer & { beat: FjordFact
     members: [m('leadwart'), m('cragpup')],
     intro: ['The carts do not fill themselves.'],
     defeat: ['Look at them. They are worn out. So am I.'],
+    after: ['Go easy on the rails. The carts run without brakes.'],
   }),
   atBeat('copperholdMine', {
     ...copper,
@@ -192,6 +202,7 @@ export const FJORD_FACTION_TRAINERS: readonly (PlacedTrainer & { beat: FjordFact
     members: [m('leycoil'), m('fossipinch')],
     intro: ['Stand back from the charges. Or stand and fight.'],
     defeat: ['All right. No more blasting today.'],
+    after: ['Rock moves bounce off Metal Kindrels. Bring Fire down here.'],
   }),
   atBeat('copperholdMine', {
     ...copper,
@@ -205,6 +216,7 @@ export const FJORD_FACTION_TRAINERS: readonly (PlacedTrainer & { beat: FjordFact
     members: [m('jotquoll'), m('ridgetusk')],
     intro: ['Every cart is counted. You are not on my list.'],
     defeat: ['I will write that down as a loss.'],
+    after: ['The tallies don’t add up. Someone worked them double.'],
   }),
   atBeat('copperholdCaptain', {
     ...copper,
@@ -217,5 +229,6 @@ export const FJORD_FACTION_TRAINERS: readonly (PlacedTrainer & { beat: FjordFact
     members: [m('kuprapede'), m('leadwart'), m('zincoil'), m('leycoil')],
     intro: ['The company feeds this town. The mine stays open.'],
     defeat: ['Tallow will not like it. Neither do I, now.'],
+    after: ['I’ll send the Kindrels up for a soak in Steamholt. They earned it.'],
   }),
 ];

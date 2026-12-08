@@ -5,6 +5,7 @@
  * south opens onto Kelp Sound.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { FJORD_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -88,10 +89,13 @@ const TOWN = defineArea({
     // are stamped on below (track WD-fjord).
     { kind: 'npc', id: 'shed-hand', x: 14, y: 17, facing: 'down' },
     { kind: 'npc', id: 'miner-wife', x: 5, y: 9, facing: 'right' },
-    { kind: 'npc', id: 'leaflet-reader', x: 18, y: 13, facing: 'up' },
-    { kind: 'npc', id: 'fog-watcher', x: 36, y: 10, facing: 'up' },
-    { kind: 'npc', id: 'net-hauler', x: 24, y: 18, facing: 'down' },
+    { kind: 'npc', id: 'leaflet-reader', x: 18, y: 13, facing: 'up', wander: { radius: 2 } },
+    { kind: 'npc', id: 'fog-watcher', x: 36, y: 10, facing: 'up', wander: { radius: 1 } },
+    { kind: 'npc', id: 'net-hauler', x: 24, y: 18, facing: 'down', wander: { radius: 1 } },
     { kind: 'npc', id: 'smith', x: 8, y: 4, facing: 'down' },
+    // NPC-REGION: living NPCs and pickups.
+    { kind: 'npc', id: 'oil-seller-gerd', x: 33, y: 12, facing: 'down' },
+    pickup(38, 1, 'keen-orb', { hidden: true }),
   ],
   spawn: { x: 3, y: 11, facing: 'right' },
 });

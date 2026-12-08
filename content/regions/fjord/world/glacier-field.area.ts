@@ -4,6 +4,7 @@
  * water habitat. The way east runs down to the vent fields.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { FJORD_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -49,7 +50,12 @@ export const AREA = defineArea({
     { edge: 'down', areaId: 'pinecrest', offset: 0, range: [18, 23] },
     { edge: 'right', areaId: 'vent-fields', offset: 0, range: [12, 16] },
   ],
-  objects: [{ kind: 'sign', id: 'route-sign', x: 24, y: 24, text: 'Glacier Field. Ice does not forgive.' }],
+  objects: [
+    { kind: 'sign', id: 'route-sign', x: 24, y: 24, text: 'Glacier Field. Ice does not forgive.' },
+    // NPC-REGION: living NPCs and pickups.
+    pickup(53, 2, 'deep-salve'),
+    pickup(13, 15, 'stamina-draught', { hidden: true }),
+  ],
   habitats: [
     { habitatId: 'glacier-snow', rect: [6, 5, 14, 8] },
     { habitatId: 'glacier-snow', rect: [30, 18, 16, 8] },

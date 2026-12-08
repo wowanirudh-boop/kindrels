@@ -4,6 +4,7 @@
  * The harbour to the south is closed to boats.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { FJORD_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -85,10 +86,13 @@ const TOWN = defineArea({
     // are stamped on below (track WD-fjord).
     { kind: 'npc', id: 'ferry-pilot', x: 19, y: 21, facing: 'up' },
     { kind: 'npc', id: 'arena-fan', x: 25, y: 11, facing: 'left' },
-    { kind: 'npc', id: 'herring-seller', x: 8, y: 20, facing: 'up' },
-    { kind: 'npc', id: 'council-watcher', x: 40, y: 11, facing: 'left' },
+    { kind: 'npc', id: 'herring-seller', x: 8, y: 20, facing: 'up', wander: { radius: 2 } },
+    { kind: 'npc', id: 'council-watcher', x: 40, y: 11, facing: 'left', wander: { radius: 1 } },
     { kind: 'npc', id: 'bracket-keeper', x: 28, y: 17, facing: 'up' },
-    { kind: 'npc', id: 'net-weaver', x: 30, y: 20, facing: 'down' },
+    { kind: 'npc', id: 'net-weaver', x: 30, y: 20, facing: 'down', wander: { radius: 2 } },
+    // NPC-REGION: living NPCs and pickups.
+    { kind: 'npc', id: 'cheer-sol', x: 35, y: 14, facing: 'down' },
+    pickup(39, 2, 'remedy-tonic', { hidden: true }),
   ],
   spawn: { x: 3, y: 12, facing: 'right' },
 });

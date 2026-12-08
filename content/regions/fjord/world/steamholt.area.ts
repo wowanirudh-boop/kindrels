@@ -4,6 +4,7 @@
  * handed out by the spa.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { FJORD_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -83,12 +84,15 @@ const TOWN = defineArea({
     { kind: 'sign', id: 'spa-sign', x: 19, y: 18, text: 'Spa: sand treads for the black dunes.' },
     // Townsfolk (track ENTRY-fjord). The mending house (red roof) and the store (blue roof)
     // are stamped on below (track WD-fjord).
-    { kind: 'npc', id: 'bather', x: 10, y: 15, facing: 'down' },
-    { kind: 'npc', id: 'spa-cook', x: 33, y: 9, facing: 'down' },
+    { kind: 'npc', id: 'bather', x: 10, y: 15, facing: 'down', wander: { radius: 2 } },
+    { kind: 'npc', id: 'spa-cook', x: 33, y: 9, facing: 'down', wander: { radius: 1 } },
     { kind: 'npc', id: 'vent-tender', x: 36, y: 10, facing: 'left' },
     { kind: 'npc', id: 'resting-miner', x: 16, y: 20, facing: 'up' },
     { kind: 'npc', id: 'towel-runner', x: 22, y: 16, facing: 'left' },
-    { kind: 'npc', id: 'dune-walker', x: 37, y: 9, facing: 'down' },
+    { kind: 'npc', id: 'dune-walker', x: 37, y: 9, facing: 'down', wander: { radius: 1 } },
+    // NPC-REGION: living NPCs and pickups.
+    { kind: 'npc', id: 'old-torun', x: 28, y: 13, facing: 'down' },
+    pickup(38, 24, 'mending-salve', { qty: 2, hidden: true }),
   ],
   spawn: { x: 2, y: 12, facing: 'right' },
 });

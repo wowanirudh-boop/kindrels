@@ -6,6 +6,7 @@
  * Sound, a landing at the east end of the pool chamber.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { FJORD_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -62,6 +63,9 @@ export const AREA = defineArea({
     { kind: 'dig', id: 'dig-3', x: 38, y: 8 },
     { kind: 'dig', id: 'dig-4', x: 31, y: 8 },
     { kind: 'dig', id: 'dig-5', x: 35, y: 9 },
+    // NPC-REGION: living NPCs and pickups.
+    pickup(4, 4, 'rekindle-spark'),
+    pickup(4, 9, 'sight-lens', { hidden: true }),
   ],
   habitats: [
     { habitatId: 'sea-cave-galleries', rect: [15, 5, 12, 6] },

@@ -8,6 +8,7 @@
  * Kindrels are on Harrow Strand, east of Harrowhaven.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { FJORD_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -80,10 +81,15 @@ const TOWN = defineArea({
     { kind: 'npc', id: 'net-mender', x: 9, y: 16, facing: 'up' },
     { kind: 'npc', id: 'ferry-runner', x: 20, y: 8, facing: 'down' },
     { kind: 'npc', id: 'old-skipper', x: 25, y: 12, facing: 'left' },
-    { kind: 'npc', id: 'gull-watcher', x: 28, y: 6, facing: 'up' },
+    { kind: 'npc', id: 'gull-watcher', x: 28, y: 6, facing: 'up', wander: { radius: 2 } },
     { kind: 'npc', id: 'trail-warden', x: 30, y: 12, facing: 'up' },
-    { kind: 'npc', id: 'baker', x: 19, y: 12, facing: 'down' },
-    { kind: 'npc', id: 'pier-child', x: 26, y: 16, facing: 'down' },
+    { kind: 'npc', id: 'baker', x: 19, y: 12, facing: 'down', wander: { radius: 2 } },
+    { kind: 'npc', id: 'pier-child', x: 26, y: 16, facing: 'down', wander: { radius: 1 } },
+    // NPC-REGION: living NPCs and pickups.
+    { kind: 'npc', id: 'gran-hilde', x: 14, y: 8, facing: 'down' },
+    { kind: 'npc', id: 'nurse-dagny', x: 5, y: 16, facing: 'up' },
+    { kind: 'npc', id: 'coach-ingrid', x: 16, y: 6, facing: 'down' },
+    pickup(9, 18, 'mending-salve', { hidden: true }),
   ],
   spawn: { x: 1, y: 10, facing: 'right' },
 });

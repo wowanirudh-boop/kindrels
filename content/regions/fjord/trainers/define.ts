@@ -38,6 +38,8 @@ export interface TrainerSpec {
   factionId?: FactionId;
   intro: string[];
   defeat: string[];
+  /** Said when talked to after the player has won (track NPC-REGION). */
+  after?: string[];
 }
 
 export function trainer(s: TrainerSpec): TrainerDef {
@@ -56,6 +58,7 @@ export function trainer(s: TrainerSpec): TrainerDef {
     ...(s.factionId ? { factionId: s.factionId } : {}),
     intro: s.intro,
     defeat: s.defeat,
+    ...(s.after ? { after: s.after } : {}),
   };
 }
 
