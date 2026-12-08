@@ -99,6 +99,33 @@ story 60 like Cinderfall Road's trainers.
 - Two held items as quest rewards (Whetstone Chip, Calm Pendant). Swap for consumables if held
   items should stay shop-only.
 
+## Known limits
+
+- The `shots/<town>-map.png` overviews of the region folder still show the old town maps (they
+  come from a drawing tool outside this track's paths); the in-game `shots/<town>.png` of the
+  redrawn towns were retaken.
+- Route maps keep their generated shapes; the beats are people, signs, lines and one-time
+  moments, not new terrain. A hidden side area per route would need layout work on the routes.
+- Halls keep their size and trainer tiles; only their floor plans changed.
+
 ## Tests run
 
-See the end of this file (updated before DONE).
+- `npm run check` (typecheck, lint, layers, purity, namescan, every unit test): green on the
+  final tree, 297 files, 4435 passed, 1 expected fail, 14 skipped. (dependency-cruiser prints a
+  TypeScript-version warning on `main` too.)
+- Quests end to end on the real region triggers (a throwaway engine test, not committed since
+  `tests/` is not this track's): each of the six quests runs ask → step → hand-in, its stages
+  reach the end, and the reward is given.
+- Hall plans: a script checks every trainer and the sign stand on open floor, every junior can
+  be talked to, and the dais can be reached from the door around them.
+- e2e after `npm run build:e2e`, all three projects (desktop, phone-portrait,
+  phone-landscape): `tests/e2e/world/first-wilds.spec.ts` (every area, the 6 new rooms included,
+  renders with no page errors; the region intro plays once), `tests/e2e/campaign/regions.spec.ts`
+  (the `?test=1&region=first-wilds` start, a wild battle and a placed-trainer battle) and
+  `tests/e2e/screens/catalog-map.spec.ts`: 54 passed, 42 skipped (the desktop-only specs skip on
+  the phone projects by design), 0 failed.
+- Frame time in the browser (1280 × 720, walking for 2.5 s): median 16.6 ms in every redrawn
+  town, p95 18–20 ms, against 16.7 ms on Cinderfall Road (unchanged).
+- Moved for the new maps, with their tests passing unchanged: trainer Agathe (Reedmouth, now on
+  the east bank at (29, 18)); every town NPC, sign, service door and hall door in Emberroot,
+  Stonecircle, Reedmouth and Rootgather. No test needed a position update.
