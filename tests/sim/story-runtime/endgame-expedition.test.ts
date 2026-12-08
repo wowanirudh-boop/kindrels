@@ -6,6 +6,7 @@
  * through the same `BattleDriver` the battle view uses.
  */
 import { describe, expect, it } from 'vitest';
+import { STORY_LEGENDARY_FLAGS } from '../../../content/endgame/legendaries';
 import type { BattleResult, SideView, SlotRef, TurnCommand } from '../../../src/contracts/battle';
 import type { ItemId } from '../../../src/contracts/ids';
 import { greedyAgent } from '../../../src/engine/battle/view';
@@ -102,14 +103,17 @@ describe('a rare expedition in the game (I7)', () => {
   it('no site is open before the global championship', () => {
     expect(openExpeditionSites(g)).toEqual([]);
     setFlagInPlace(g, GLOBAL_COMPLETE_FLAG, true);
-    const open = openExpeditionSites(g);
-    // Every region's apex waits for its other four legendaries.
-    expect(open).toHaveLength(32);
+    // This save skips the story, so the four story legendaries' sites stay shut (track LEGENDS:
+    // a story legendary's site needs its story battle), and every region's apex waits for its
+    // other four legendaries.
+    expect(openExpeditionSites(g)).toHaveLength(28);
+    for (const f of Object.values(STORY_LEGENDARY_FLAGS)) setFlagInPlace(g, f, true);
+    expect(openExpeditionSites(g)).toHaveLength(32);
   });
 
   const SLOT = 'tw-leg-01';
 
-  it('the placeholder legendary is a legendary form of the site region', () => {
+  it('the site’s legendary is a legendary form of the site region', () => {
     const site = openExpeditionSites(g).find((s) => s.slot === SLOT);
     if (!site) throw new Error('site not open');
     const form = g.db.forms.get(siteLegendaryForm(g, site));

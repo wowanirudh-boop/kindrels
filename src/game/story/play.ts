@@ -10,11 +10,16 @@
  * - `&storyRegion=<id>`: start an expedition in that region at the area of its first scene,
  *   which plays at once (one story scene in any region);
  * - `&endgame=1`: a save after the epilogue, with the endgame hub open.
+ * - `&endgame=1&expedition=<slot>` (track LEGENDS): the same, with the rare expedition to that
+ *   legendary site under way and the player at the site's area.
  */
+
+import { LEGENDARY_SITES } from '../../../content/endgame/legendaries';
 import { ADVANCED_REGION_IDS, type RegionId } from '../../contracts/ids';
 import type { EventCmd } from '../../contracts/story';
 import type { CommandHandler, ScriptEngine, TriggerDef } from '../../engine/script';
 import { startExpedition } from '../../engine/world/travel';
+import { startSiteExpedition } from '../endgame/expeditions';
 import type { SliceGame } from '../slice/game';
 import { registerSliceStory } from '../slice/story';
 import { regionStory } from './data';
@@ -67,6 +72,8 @@ export interface StoryTestHooks {
   chapter: number | null;
   storyRegion: RegionId | null;
   endgame: boolean;
+  /** With `endgame`: a legendary site's slot whose expedition starts at once. */
+  expedition: string | null;
 }
 
 export function readStoryTestHooks(search: string): StoryTestHooks {
@@ -77,6 +84,7 @@ export function readStoryTestHooks(search: string): StoryTestHooks {
     chapter: Number.isInteger(n) && n >= 0 && n <= 9 ? n : null,
     storyRegion: region && regionStory(region) ? (region as RegionId) : null,
     endgame: p.get('endgame') === '1',
+    expedition: LEGENDARY_SITES.some((x) => x.slot === p.get('expedition')) ? p.get('expedition') : null,
   };
 }
 
@@ -90,6 +98,11 @@ export function applyStoryTestHooks(
 ): { areaId?: string; endgame?: boolean } | null {
   if (h.endgame) {
     advanceToEndgame(g);
+    const site = h.expedition ? LEGENDARY_SITES.find((x) => x.slot === h.expedition) : undefined;
+    if (site?.siteArea) {
+      startSiteExpedition(g, site.slot);
+      return { endgame: true, areaId: site.siteArea };
+    }
     return { endgame: true };
   }
   const advanced = h.chapter !== null && h.chapter >= 6 && h.chapter <= 8;
