@@ -139,6 +139,7 @@ export class BattleView {
     return {
       nameOf: (uid: KindrelUid) => this.roster.name(uid),
       moveName: (id) => this.moveName(id),
+      movesOf: (uid: KindrelUid) => this.roster.get(uid)?.k.moves.map((m) => m.moveId) ?? [],
       comboName: (id) => data.combos.get(id as never)?.name ?? this.comboNameOwned(id),
       callName: (id) => data.calls.get(id as never)?.name ?? id,
       itemName: (id) => this.o.items.get(id)?.name ?? id,

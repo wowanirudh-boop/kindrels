@@ -16,6 +16,8 @@ export interface DescribeContext {
   comboName(id: string): string;
   callName(id: string): string;
   itemName(id: ItemId): string;
+  /** The Moves a Kindrel brought to the battle (a reveal names them); none when absent. */
+  movesOf?(uid: KindrelUid): readonly MoveId[];
   /** The wild battle's foe has no trainer. */
   wild: boolean;
   trainerName: string;
@@ -235,7 +237,12 @@ export function describeEvent(e: BattleEvent, ctx: DescribeContext): string[] {
       return [bt('ev.comboStopped', { name })];
     case 'item':
       return [
-        bt('ev.item', { side: sideName(e.side as SideId), item: ctx.itemName(e.itemId as ItemId), name }),
+        bt('ev.item', {
+          side: sideName(e.side as SideId),
+          item: ctx.itemName(e.itemId as ItemId),
+          // An item event names its target (the Kindrel it was used on), not a `who`.
+          name: target ? ctx.nameOf(target.uid) : name,
+        }),
       ];
     case 'capture': {
       const n = target ? ctx.nameOf(target.uid) : '';
@@ -245,8 +252,15 @@ export function describeEvent(e: BattleEvent, ctx: DescribeContext): string[] {
       return [e.escaped ? bt('ev.runYes') : bt('ev.runNo')];
     case 'brace':
       return [bt('ev.brace', { name })];
-    case 'reveal':
-      return [bt('ev.reveal', { name })];
+    case 'reveal': {
+      // Name the Moves in the line itself, so the reveal shows in the ticker and the log (FIX1).
+      const moves = e.moves && who ? (ctx.movesOf?.(who.uid) ?? []) : [];
+      return [
+        moves.length
+          ? bt('ev.revealMoves', { name, moves: moves.map((m) => ctx.moveName(m)).join(', ') })
+          : bt('ev.reveal', { name }),
+      ];
+    }
     case 'surcharge':
       return [bt('ev.surcharge', { name })];
     default:

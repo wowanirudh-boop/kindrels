@@ -462,7 +462,7 @@ export class BattleHud {
         h(
           'section',
           {},
-          h('h3', { class: 'kb-log__turn' }, g.turn > 0 ? bt('log.turn', { turn: g.turn }) : bt('log.title')),
+          h('h3', { class: 'kb-log__turn' }, g.turn > 0 ? bt('log.turn', { turn: g.turn }) : bt('log.start')),
           ...g.lines.map((l) => h('p', {}, l)),
         ),
       ),

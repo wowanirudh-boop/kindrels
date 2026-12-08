@@ -88,7 +88,8 @@ export function mountTitle(
   const quit = () => {
     // The world (and any battle) stops here: its systems, HUD and input context go with it, so
     // the title does not sit over a live map, and the next game starts the world afresh.
-    for (const s of game.scene.getScenes(true)) if (s.scene.key !== BOOT_SCENE_KEY) game.scene.stop(s.scene.key);
+    for (const s of game.scene.getScenes(true))
+      if (s.scene.key !== BOOT_SCENE_KEY) game.scene.stop(s.scene.key);
     if (!game.scene.getScene(BOOT_SCENE_KEY)?.scene.isActive()) game.scene.start(BOOT_SCENE_KEY);
     mountTitle(game, params);
   };
