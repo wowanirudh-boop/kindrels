@@ -56,6 +56,11 @@ export const IRON_CAPITAL_HOOKS: readonly HookTrigger[] = [
   hook('ironcap-clue-site', 'bunker-complex', 'the clue site (a working choice: the depot bunkers)'),
   // The championship venue.
   hook('ironcap-championship-venue', 'citadel-arena', 'the championship venue: the Citadel arena'),
+  // Road beats (track TOWNLIFE-iron-capital): one per road that had no story.
+  hook('ironcap-smelter-road', 'smelter-road', 'road beat: the draw notice read at the road post'),
+  hook('ironcap-harvest-lane', 'harvest-lane', 'road beat: the draw courier on the farm road'),
+  hook('ironcap-tideway-cut', 'tideway-cut', 'road beat: an Iron Fleet tender in the channel'),
+  hook('ironcap-frostline-pass', 'frostline-pass', 'road beat: the depot patrol after a deserter'),
 ];
 
 /** Story flags the townsfolk react to (the story's `IC` flags, spine.ts). */

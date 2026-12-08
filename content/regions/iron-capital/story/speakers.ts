@@ -88,4 +88,32 @@ export const IRON_CAPITAL_SPEAKERS: readonly SpeakerDef[] = [
     voiceNote:
       'Winds the Old Quarter clock tower and keeps its old broadcast horn oiled. Elderly, precise, delighted to be useful.',
   },
+  // Track TOWNLIFE-iron-capital: people met on the roads.
+  {
+    id: speakerId('draw-crier'),
+    name: 'Ministry crier',
+    portrait: 'portrait/draw-crier',
+    voiceNote:
+      'Reads the draw notices aloud at road posts in draw week. A trained voice, word-perfect, who never looks up from the paper.',
+  },
+  {
+    id: speakerId('vent-tender'),
+    name: 'Vent tender Matyas',
+    portrait: 'portrait/vent-tender',
+    voiceNote:
+      'A young lift-village lad who keeps Smelter Road’s steam vents clear. Quick, a little guilty about the letters he has not sent home.',
+  },
+  {
+    id: speakerId('draw-courier'),
+    name: 'Draw courier',
+    portrait: 'portrait/draw-courier',
+    voiceNote: 'Drives a Ministry cart of draw lists out to the farm towns. Always late, always shouting.',
+  },
+  {
+    id: speakerId('fleet-bosun'),
+    name: 'Fleet bosun',
+    portrait: 'portrait/fleet-bosun',
+    voiceNote:
+      'Shouts from the bow of an Iron Fleet tender. Gruff, hurried, under orders not to say what is in the hold.',
+  },
 ];

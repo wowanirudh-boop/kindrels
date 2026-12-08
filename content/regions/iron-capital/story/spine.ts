@@ -549,6 +549,33 @@ const smokestacks = scene('iron-capital-smokestacks', R, IC.arrived, [
   ),
 ]);
 
+// Track TOWNLIFE-iron-capital: one story beat on each road that had none. Optional, short, never
+// on the spine; each plays once on entering its road.
+const drawNotice = scene('iron-capital-draw-notice', R, `${IC.arrived} && !${IC.storyDone}`, [
+  say('draw-crier', 'Draw notice for the Foundry district! Every household Kindrel is entered.'),
+  say('draw-crier', 'Names are read at the depots at the turn of the month. Report when called.'),
+  say('vent-tender', 'He reads it at every post. Every post. Like we might have missed the last one.'),
+]);
+
+const drawCourier = scene('iron-capital-draw-courier', R, `${IC.arrived} && !${IC.storyDone}`, [
+  say('draw-courier', 'Make way! Draw lists for Grainhold! Make way!'),
+  say('grainhold-farmer', 'Every Kindrel in the fields bolts when that horn goes. Every week.'),
+]);
+
+const fleetTender = scene('iron-capital-fleet-tender', R, `${IC.arrived} && !${IC.storyDone}`, [
+  say('fleet-bosun', 'Clear the channel! Fleet cargo coming through!'),
+  say('fleet-bosun', 'No, you can’t see the hold. Nobody sees the hold. Row on.'),
+]);
+
+const frostPatrol = scene('iron-capital-frost-patrol', R, `${IC.depotSeen} && !${IC.depotsHeld}`, [
+  say('depot-sergeant', 'A private walked off from the depots with his issued Kindrel.'),
+  say(
+    'depot-sergeant',
+    'If you see him, I would rather you didn’t tell me.',
+    'Regulation says I ask. It does not say I hurry.',
+  ),
+]);
+
 /** Iron Capital's scenes, in the order the stub driver tries them. */
 export const IRON_CAPITAL_SCENES: readonly StoryScene[] = [
   arrival,
@@ -570,4 +597,8 @@ export const IRON_CAPITAL_SCENES: readonly StoryScene[] = [
   portwatch,
   timberfall,
   smokestacks,
+  drawNotice,
+  drawCourier,
+  fleetTender,
+  frostPatrol,
 ];
