@@ -105,7 +105,7 @@ No test referenced any of these positions directly. The tests find doors and tra
 
 **Tests and checks run.**
 
-- `npm run check`: typecheck, lint, layers, purity, namescan and all unit tests (results below).
+- `npm run check`: passed. Typecheck, lint, layers, purity, namescan; 298 test files, 4457 tests passed, 1 expected fail, 14 skipped (all three unchanged from `main`).
 - `tests/sim/regions/starwell/townlife.test.ts` (new, 22 tests). It checks:
   - town layouts are distinct, each town has its own landmark tiles and an extra enterable building;
   - service rooms: no two alike, counter-gap rule, free tile in front;
@@ -129,4 +129,16 @@ No test referenced any of these positions directly. The tests find doors and tra
 
 ## E2E
 
-See the final section, added after the browser runs.
+Run after `npm run build:e2e`, with stale `vite preview` servers killed first. Command:
+`npx playwright test tests/e2e/world/starwell.spec.ts tests/e2e/world/starwell-entry.spec.ts tests/e2e/world/fast-travel.spec.ts tests/e2e/campaign/regions.spec.ts -g "starwell|Starwell|fast travel" --trace off`, on all three projects (desktop, phone-portrait, phone-landscape).
+
+**Result: 7 passed, 8 skipped.** The skips are the specs' own desktop-only rules (`test.skip` by project), not new ones. What passed:
+
+- the area tour: every Starwell area, the 6 new rooms included, loads with no page errors;
+- the Wayspring intro walk;
+- the `?test=1&region=starwell` start, with a wild battle in the grass and a battle against a placed trainer;
+- fast travel to a mending house.
+
+**Screens.** I looked at screenshots of the six towns and two rooms in the real renderer (1280 × 720). They had no page errors and nothing visibly broken: Wayspring's courtyard, gates and spring; Fogwharf's quay and piers; Canyonmouth's mending house in the rock.
+
+**Frame rate.** No new per-frame work: the changes are map data, rooms and triggers.
