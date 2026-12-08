@@ -27,7 +27,14 @@ import {
   ownedTalentNodes,
 } from '../../../src/engine/progression/combos';
 import { createKindrel, formTalentNodes, toBattleKindrel } from '../../../src/engine/progression/kindrel';
-import { LOADOUT_SLOTS } from '../../../src/engine/progression/library';
+import {
+  comboMasteryCostMul,
+  comboMasteryPoints,
+  LOADOUT_SLOTS,
+  MASTERY_MAX_PER_USE,
+  MASTERY_RANK_POINTS,
+  masteryPerUse,
+} from '../../../src/engine/progression/library';
 import { KIT_UNLOCK } from '../../../src/engine/scaling';
 import { buildNpcTeam, NPC_CONDITIONAL_TRIGGER, npcComboName, npcCombos } from '../../../src/engine/trainers';
 import { fightOptions, NOTHING_TAKEN, type OptionContext } from '../../../src/game/battle/options';
@@ -254,7 +261,7 @@ describe('combos in battle (GDD v0.56)', () => {
     let used = 0;
     let staminaBefore = 0;
     let staminaAfter = 0;
-    play(p, (view: SideView, turn) => {
+    const result = play(p, (view: SideView, turn) => {
       const me = view.own.active[0];
       if (!me || turn > 3) return null;
       const opt = fightOptions(view, 0, optionCtx(p), NOTHING_TAKEN).find((o) => o.comboId === c.comboId);
@@ -273,6 +280,10 @@ describe('combos in battle (GDD v0.56)', () => {
       return null;
     });
     expect(used).toBe(1);
+    // Combo mastery (v2): one use against an equal-level foe earns 1 point, as a move use does.
+    game.afterBattle(p, result);
+    const trained = (game.party()[0] as Kindrel).combos.find((x) => x.comboId === c.comboId);
+    expect(trained?.masteryPts).toBe(1);
     expect(seen[0]?.cost).toBe(c.cost);
     expect(seen[0]?.priority ?? 0).toBe(c.priority);
     expect(seen[0]?.reason).toBeUndefined();
@@ -423,5 +434,42 @@ describe('the combo workshop is in every mending house', () => {
     }
     expect(mendingHouseId('x')).toBe('x-mending-house');
     expect(COMBO_WORKSHOP_COMMAND).toBe('slice.comboWorkshop');
+  });
+});
+
+describe('combo mastery (track gap-combos v2; provisional ruling mirroring GDD v0.32)', () => {
+  it('earns like a move: by the level ratio, negligible against much weaker foes', () => {
+    expect(comboMasteryPoints(3, 1)).toBe(3);
+    expect(comboMasteryPoints(1, 2)).toBe(MASTERY_MAX_PER_USE);
+    expect(comboMasteryPoints(1, 0.5)).toBeCloseTo(0.0625, 6);
+    expect(comboMasteryPoints(1, 0.5)).toBe(masteryPerUse(0.5));
+  });
+
+  it('ranks on the move table; each rank takes 4% off the cost, 20% at rank 5', () => {
+    expect(MASTERY_RANK_POINTS).toEqual([8, 20, 36, 56, 80]);
+    expect(comboMasteryCostMul(0)).toBe(1);
+    expect(comboMasteryCostMul(7.99)).toBe(1);
+    expect(comboMasteryCostMul(8)).toBeCloseTo(0.96, 10);
+    expect(comboMasteryCostMul(80)).toBeCloseTo(0.8, 10);
+    expect(comboMasteryCostMul(1000)).toBeCloseTo(0.8, 10);
+  });
+
+  it('a mastered combo costs less in battle, and hits the same', () => {
+    const run = (masteryPts: number) => {
+      const c = { ...pc('tap', 'hammer', 2), masteryPts };
+      const s = fSetup(
+        [fk('a', { moves: ['tap', 'hammer'], combos: [c] })],
+        [fk('w', { stats: { hp: 100_000 } })],
+      );
+      const { events } = tRun(s, [script('a', [useCombo(c)]), resting('w')]);
+      const mine = (e: unknown) => (e as { who?: { uid?: string } }).who?.uid === 'a';
+      return { cost: total(events, 'stamina', 'cost', mine), dmg: total(events, 'damage', 'amount', mine) };
+    };
+    const fresh = run(0);
+    const master = run(80);
+    // tap (10) + hammer (25).
+    expect(fresh.cost).toBe(35);
+    expect(master.cost).toBe(Math.round(35 * 0.8));
+    expect(master.dmg).toBe(fresh.dmg);
   });
 });

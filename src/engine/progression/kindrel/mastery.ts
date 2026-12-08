@@ -5,6 +5,8 @@
  */
 export {
   COMBO_MASTERY_PER_USE,
+  comboMasteryCostMul,
+  comboMasteryPoints,
   MASTERY_FULL_RATIO,
   MASTERY_MAX_PER_USE,
   MASTERY_RANK_POINTS,

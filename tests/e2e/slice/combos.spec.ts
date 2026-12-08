@@ -132,6 +132,8 @@ test('create, name and equip combos at the workshop, use one in battle, and call
   const made = (await combosOf(page)).combos[1]?.comboId as string;
   expect((await combosOf(page)).equipped).toEqual(['snared-thorns', made]);
   await expect(page.locator('.kr-slots[data-kind="combos"]')).toContainText('Bog Lash');
+  // Each learned combo shows its mastery rank (v2): rank 0 for new ones.
+  await expect(page.locator('.kr-libmove__mastery[data-combo-rank="0"]')).toHaveCount(2);
   await page.screenshot({ path: `test-results/gap-combos/created-${info.project.name}.png` });
 
   // Back to the world.

@@ -149,6 +149,8 @@ export const SCREENS_EN = {
   'combos.renamed': 'Renamed to {name}.',
   'combos.none': 'No combos learned yet.',
   'combos.workshop': 'Custom, reactive and signature combos are created with the coach in any mending house.',
+  'combos.masteryRank': 'Mastery rank {rank}: costs {saving}% less stamina',
+  'combos.masteryNone': 'Mastery rank 0: use it in battle against strong foes to train it',
   'combos.basicTitle': 'Basic combos to learn',
   'combos.noRecipe': 'No basic combo is ready to learn.',
   'combos.learn': 'Learn',

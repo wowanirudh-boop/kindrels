@@ -9,6 +9,7 @@ import type { BattleData } from '../../../contracts/battle';
 import type { ComboId } from '../../../contracts/ids';
 import type { EquippedMove, MoveDef, PlayerCombo } from '../../../contracts/move';
 import { comboOrder, comboPairProblem } from '../../progression/combos/rules';
+import { comboMasteryCostMul } from '../../progression/library/mastery';
 import { comboStaminaCost } from '../core/stamina';
 import type { KindrelState } from '../core/state';
 import type { EffectRegistry } from '../effects/registry';
@@ -82,7 +83,9 @@ export function comboFullCost(
   const [a, b] = moves.map((def) =>
     staminaCostOf(registry, { ...holder, guardChain: 0, healUses: 0 }, def, equippedOf(holder, def)),
   ) as [number, number];
-  return comboCostAfterPassives(registry, holder, comboStaminaCost(a, b));
+  // The combo's own mastery (track gap-combos v2), then the holder's combo-cost passives.
+  const sum = Math.round(comboStaminaCost(a, b) * comboMasteryCostMul(combo.masteryPts));
+  return comboCostAfterPassives(registry, holder, sum);
 }
 
 /** The higher of the components' priorities (talents included). */
