@@ -25,9 +25,9 @@ export const BASELINE = {
   /** Towns with the hall in the top third beyond half the towns with a hall. */
   hallsAtTopOverHalf: 18,
   /** Routes between two towns with no story trigger or scripted beat. */
-  routesWithoutBeat: 35,
+  routesWithoutBeat: 31,
   /** Towns with no quest giver. */
-  townsWithoutQuestGiver: 39,
+  townsWithoutQuestGiver: 35,
   /** Towns whose mending house or store is the same room as another town's (one per room). */
-  clonedInteriors: 100,
+  clonedInteriors: 88,
 } as const;

@@ -80,7 +80,23 @@ Each beat is a person whose lines change with the story flags (`ROUTE_BEATS` in 
 | Shattered Isle | Keeper Oswin on the broken island: what happens if the mining goes on. Bastian is the target of Halo Spire's quest. |
 | Hollow core root | Apprentice Nell, who followed the ore carts (Undershore's quest). |
 
-## Needs from CORE (shared code; not changed here)
+## Merged TOWNLIFE-CORE (claude/townlife-core at 625082d2)
+
+- Merged with no conflicts. Every quest definition now carries `giver`: the staged builder sets
+  it, and the find-a-person quest gets it from `sideQuest`.
+- The town-life report (`tests/sim/townlife`) lists **no Sky Shelf offender**: no similar town
+  pair, no route without a beat, no town without a quest giver, no cloned room.
+- Four routes (Orchard Rise, Kiln Atoll, Lee Scrub, Frostcap Reach) had only reacting townsfolk,
+  which the check rightly does not count as beats. Each now also has a one-time meeting on the
+  path, built with `routeBeat` and exported as `SKY_SHELF_BEATS`: torn academy leaflets, fresh
+  core cuts, sand running downhill, and a stone sledge bound for the Works.
+- The `BASELINE` in `tests/sim/townlife/config.ts` is lowered to the counts on this tree (65→59,
+  35→31, 39→35, 100→88). None was raised.
+- Not yet adopted, and left for a follow-up: the CORE quest-chain API, NPC `when` (it would allow
+  a real roadblock that clears), the keepsakes, and the `mendingHouseArea` style. The rooms here
+  are already hand-drawn in this region's own files.
+
+## Needs from CORE (written before the merge; most are now answered by TOWNLIFE-CORE)
 
 1. **Conditional NPCs.** NPC objects have no `when` (only items do), so a person cannot stand in
    a gap until a story step and then leave. This track therefore built no roadblock that clears
@@ -115,15 +131,16 @@ Each beat is a person whose lines change with the story flags (`ROUTE_BEATS` in 
 
 ## Tests run
 
-- `npm run check` (typecheck, lint, layers, purity, namescan, all unit tests): **passed**, 297
-  files, 4435 tests, 1 expected fail, 14 skipped. Run again on the final tree, with the same result.
+- `npm run check` (typecheck, lint, layers, purity, namescan, all unit tests): **passed** on the
+  final tree after the CORE merge: 303 files, 4484 tests, 1 expected fail, 14 skipped,
+  `tests/sim/townlife` included.
 - A throwaway engine test (not committed) drove every new quest end to end: ask, the work (a catch
   that only succeeds on `caught`, trainer flags, the story flag plus a fetch that refuses without
   the tonic, the talk find), then the reward once. All 6 cases passed.
 - e2e on desktop, phone-portrait and phone-landscape: `tests/e2e/world/sky-shelf.spec.ts` (every
   area loads, the 6 new interiors included), `tests/e2e/campaign/regions.spec.ts` (test starts,
   sky-shelf wild and trainer battles), `tests/e2e/screens/catalog-map.spec.ts` and
-  `tests/e2e/world/fast-travel.spec.ts`: **56 passed, 40 skipped**. The skips are the specs' own
+  `tests/e2e/world/fast-travel.spec.ts`: **56 passed, 40 skipped**, before and again after the CORE merge. The skips are the specs' own
   project filters. No assertion or timeout was changed.
 - Frame rate: requestAnimationFrame sampled for 3 s in each town on this branch and on the base,
   headless Chromium in this container. Base: 51–59 fps. Branch: 50–59 fps. The spread between
