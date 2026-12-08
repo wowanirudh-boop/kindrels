@@ -144,6 +144,7 @@ export function runNewGameFlow(
   let layer: FocusLayer | null = null;
   let step: Step = 'difficulty';
   let openedAt = 0;
+  let renders = 0;
   /** Removes listeners a step added (the name step's typing). */
   let stepCleanup: (() => void) | null = null;
   const win = host.ownerDocument.defaultView as Window;
@@ -303,7 +304,7 @@ export function runNewGameFlow(
         // The input service leaves keys in a text field alone; the field answers these itself.
         if (e.key === 'Enter') {
           e.preventDefault();
-          done();
+          if (!e.repeat && keyOk()) done();
         } else if (e.key === 'Escape') {
           e.preventDefault();
           back();
@@ -522,6 +523,12 @@ export function runNewGameFlow(
       el.replaceChildren(card);
       el.scrollTop = 0;
       openedAt = clock();
+      // `data-ready` marks when keyboard Confirm works on this step (browser checks wait for it).
+      delete el.dataset.ready;
+      const shown = ++renders;
+      win.setTimeout(() => {
+        if (renders === shown && el.isConnected) el.dataset.ready = '';
+      }, STEP_GUARD_MS);
       layer = domLayer(kit.focus, el, { name: `new-game-${step}`, onCancel: back, initialEl: view.initial });
       const id = focusId(view.initial);
       if (id) layer.focus(id, kit.input.lastDevice() !== 'touch');

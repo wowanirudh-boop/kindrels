@@ -85,6 +85,9 @@ export interface PlayTestApi {
     story: StoryState;
     /** The player's look preset id, as the save keeps it. */
     playerLook: string;
+    /** The player's name and difficulty (track NEWGAME). */
+    playerName: string;
+    difficulty: string;
   };
   lastBattle(): AfterBattle | null;
   menuOpen(): boolean;
@@ -498,6 +501,8 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         chapter0Done: g.flags.get()[CHAPTER_0_DONE as never] === true,
         story: g.story(),
         playerLook: g.playerLook(),
+        playerName: g.playerName(),
+        difficulty: g.difficulty(),
       }),
       lastBattle: () => last,
       menuOpen: () => hud?.isOpen() ?? false,

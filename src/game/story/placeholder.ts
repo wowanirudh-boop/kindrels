@@ -185,7 +185,10 @@ function hubChapter(n: 1 | 2 | 3 | 4 | 5): StoryScene {
 function beatScene(rival: RivalCast, beat: BeatNo): StoryScene {
   const rid = rival.rivalId;
   const w = BEAT_WINDOWS[beat];
-  const script: EventCmd[] = [say(rival.id, ...(rival.sampleLines[beat - 1] ?? [rival.philosophy]))];
+  const script: EventCmd[] = [];
+  // The first meeting starts with the player's name (track NEWGAME: the `{player}` token).
+  if (beat === 1) script.push(say(rival.id, '{player}. I know the name.'));
+  script.push(say(rival.id, ...(rival.sampleLines[beat - 1] ?? [rival.philosophy])));
   for (let ch = w.after + 1; ch < w.before; ch++)
     script.push(
       when(chapterDoneFlag(ch), [say(rival.id, 'Since the last symposium, I keep thinking about it.')]),
