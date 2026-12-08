@@ -58,6 +58,8 @@ export const AREA = defineArea({
   objects: [
     { kind: 'sign', id: 'route-sign', x: 19, y: 33, text: 'Frostcap Ascent. Ropes ahead.' },
     { kind: 'sign', id: 'rope-sign', x: 22, y: 21, text: 'Rope slopes: a grapple line is needed.' },
+    // A traveller with tips (track ENTRY-canopy).
+    { kind: 'npc', id: 'frostcap-climber', x: 14, y: 24, facing: 'right' },
   ],
   habitats: [
     { habitatId: 'frostcap-snowfield', rect: [4, 26, 10, 6] },

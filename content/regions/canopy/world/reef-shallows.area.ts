@@ -49,7 +49,11 @@ export const AREA = defineArea({
     { id: 'cave-mouth', x: 33, y: 21, to: { areaId: 'river-caves', warpId: 'cave-mouth' }, exit: 'up' },
   ],
   seams: [{ edge: 'left', areaId: 'reefmouth', offset: -2, range: [12, 16] }],
-  objects: [{ kind: 'sign', id: 'route-sign', x: 3, y: 11, text: 'Reef Shallows. Mind the tide.' }],
+  objects: [
+    { kind: 'sign', id: 'route-sign', x: 3, y: 11, text: 'Reef Shallows. Mind the tide.' },
+    // A traveller with tips (track ENTRY-canopy).
+    { kind: 'npc', id: 'reef-beachcomber', x: 20, y: 13, facing: 'down' },
+  ],
   habitats: [
     { habitatId: 'reef-strand', rect: [6, 8, 10, 4] },
     { habitatId: 'reef-strand', rect: [24, 9, 12, 4] },

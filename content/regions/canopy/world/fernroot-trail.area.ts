@@ -46,6 +46,8 @@ export const AREA = defineArea({
   ],
   objects: [
     { kind: 'sign', id: 'route-sign', x: 3, y: 10, text: 'Fernroot Trail: Rootfall to the savanna.' },
+    // A traveller with tips (track ENTRY-canopy).
+    { kind: 'npc', id: 'fernroot-hiker', x: 24, y: 10, facing: 'down' },
   ],
   habitats: [
     { habitatId: 'fernroot-undergrowth', rect: [9, 3, 12, 6] },

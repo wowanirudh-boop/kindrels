@@ -6,6 +6,11 @@
  * fires again. A scene that shares its hook with the scene before it also fires as soon as its
  * gate turns true, so the inscription runs straight into the guardian, and the championship
  * into the handoff. The same shape as Tidewater's world triggers.
+ *
+ * The arrival also carries the region intro (track ENTRY-canopy): on the first entry to Mossgate
+ * the screen fades to a title card with the region's name and one line of flavour, then the gate
+ * ranger walks up to the player and the arrival scene plays as the greeting. The card runs once,
+ * behind its own flag, even if the arrival is left unfinished.
  */
 import type { EventCmd, FlagExpr } from '../../../../src/contracts/story';
 import { setFlag, when, withSpeakerNames } from '../../../story/hub/script';
@@ -34,6 +39,35 @@ export interface CanopyWorldOptions {
   starterChosenFlag?: string;
 }
 
+/** Set once the region's title card has shown (it never shows again). */
+export const CANOPY_INTRO_FLAG = 'canopy-intro-seen';
+
+/** The title card: the region's name and one line of flavour. */
+export const CANOPY_TITLE_CARD = {
+  title: 'The Canopy Ruins',
+  line: 'Old stone, giant trees, and a roof of leaves over everything.',
+} as const;
+
+/** The greeter, where the player steps in from the hub (Mossgate's `hub-gate`, exit right: x 1, y 12). */
+const GREETER = 'ranger-fenn';
+/** From the ranger's post (3, 10) to the tile beside the player (2, 12). */
+const GREETER_WALK = ['down', 'down', 'left'] as const;
+
+/** The world-only opening of the arrival, first entry only: title card, then the greeter walks up. */
+export function canopyIntro(): EventCmd[] {
+  return [
+    when(`!${CANOPY_INTRO_FLAG}`, [
+      { cmd: 'fade', to: 'out', ms: 400 },
+      { cmd: 'say', speaker: CANOPY_TITLE_CARD.title, lines: [CANOPY_TITLE_CARD.line] },
+      { cmd: 'fade', to: 'in', ms: 400 },
+      setFlag(CANOPY_INTRO_FLAG),
+      { cmd: 'moveActor', actor: GREETER, path: [...GREETER_WALK] },
+      { cmd: 'face', actor: GREETER, dir: 'left' },
+      { cmd: 'face', actor: 'player', dir: 'right' },
+    ]),
+  ];
+}
+
 /** The flag a scene sets when it has played to its end (the story runtime's `<id>-seen`). */
 const seenFlag = (id: string) => `${id}-seen`;
 
@@ -53,7 +87,10 @@ export function canopyStoryTriggers(o: CanopyWorldOptions = {}): CanopyWorldTrig
     if (!hook) throw new Error(`scene "${s.id}" names an unknown hook "${hookId}"`);
     const seen = seenFlag(s.id);
     const gate = `(${s.when}) && !${seen}`;
-    const script = [when(gate, [...withSpeakerNames(adjust(s.script, o), canopySpeakerName), setFlag(seen)])];
+    const opening = s.id === 'canopy-arrival' ? canopyIntro() : [];
+    const script = [
+      when(gate, [...opening, ...withSpeakerNames(adjust(s.script, o), canopySpeakerName), setFlag(seen)]),
+    ];
     const base = { id: `story-${s.id}`, region: 'canopy' as const, when: gate, script };
     out.push(
       hook.on === 'enterArea'

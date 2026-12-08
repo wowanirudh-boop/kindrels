@@ -11,6 +11,7 @@ import {
   CANOPY_CLUE,
   CANOPY_FLAVOUR,
   CANOPY_HOOK_IDS,
+  CANOPY_INTRO_FLAG,
   CANOPY_OBJECTIVE_TEXT,
   CANOPY_OBJECTIVES,
   CANOPY_SCENE_HOOKS,
@@ -18,6 +19,7 @@ import {
   CANOPY_SPEAKERS,
   CANOPY_STARTER_OFFER_EVENT,
   CANOPY_STORY,
+  CANOPY_TITLE_CARD,
   CANOPY_TRAINERS,
   CN,
   canopySpeakerName,
@@ -444,7 +446,10 @@ describe('Canopy’s scenes as world triggers', () => {
     const { flags, said } = await walk(false);
     for (const f of [CN.storyDone, CN.championship, CN.handoffDone]) expect(flags[f as FlagId], f).toBe(true);
     for (const id of SPINE) expect(flags[`${id}-seen` as FlagId], id).toBe(true);
-    expect(said[0]).toMatch(/^Ranger Oriel Fenn: /);
+    // The region intro's title card opens the arrival; then the gate ranger greets the player.
+    expect(said[0]).toBe(`${CANOPY_TITLE_CARD.title}: ${CANOPY_TITLE_CARD.line}`);
+    expect(said[1]).toMatch(/^Ranger Oriel Fenn: /);
+    expect(flags[CANOPY_INTRO_FLAG as FlagId]).toBe(true);
     expect(said.join('\n')).toContain('It picked you as much as you picked it');
   });
 

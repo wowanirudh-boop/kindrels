@@ -74,9 +74,9 @@ describe('the Canopy Ruins areas', () => {
     expect(area('campus').meta.regionId).toBe('hub');
   });
 
-  it('has five towns (one the venue), eight routes, three underground areas and six halls', () => {
+  it('has six towns (one the venue, one the gate village), eight routes, three underground areas and six halls', () => {
     const kinds = (k: string) => OWN.filter((a) => a.meta.kind === k).length;
-    expect(kinds('town')).toBe(4);
+    expect(kinds('town')).toBe(5);
     expect(kinds('venue')).toBe(1);
     expect(kinds('route')).toBe(8);
     expect(kinds('underground')).toBe(3);
@@ -190,7 +190,14 @@ describe('the Canopy Ruins areas', () => {
   it('gates the region with its own items: no capability, no canopy, no dark, no deep water', () => {
     const { from } = reachAll();
     const dry = floodFill(from, AREAS, new Set(), () => true);
-    for (const id of ['rootfall', 'fernroot-trail', 'broadgrass-savanna', 'lianaway', 'highbough'])
+    for (const id of [
+      'mossgate',
+      'rootfall',
+      'fernroot-trail',
+      'broadgrass-savanna',
+      'lianaway',
+      'highbough',
+    ])
       expect(dry.has(id as AreaId), id).toBe(true);
     for (const id of [
       'aqueduct-run',
@@ -316,7 +323,7 @@ describe('story hooks and scripts', () => {
   it('names empty hooks for each town arrival, the faction places, the clue site and the venue', () => {
     const ids = CANOPY_STORY_HOOKS.map((h) => h.id);
     expect(new Set(ids).size).toBe(ids.length);
-    for (const town of ['rootfall', 'highbough', 'reefmouth', 'sinkward', 'sunspire'])
+    for (const town of ['mossgate', 'rootfall', 'highbough', 'reefmouth', 'sinkward', 'sunspire'])
       expect(ids).toContain(`canopy-arrive-${town}`);
     expect(ids).toEqual(expect.arrayContaining(['canopy-clue-loom', 'canopy-venue-gatekeeper']));
     for (const h of CANOPY_STORY_HOOKS) {

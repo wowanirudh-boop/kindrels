@@ -1,7 +1,9 @@
 /**
- * Rootfall (track R5; world-regions draft §9): the forest town at the foot of the great roots, where the
- * region gate from the hub opens. The ranger's rack, west of the square, hands over the Grapple Line;
- * the bug and grass hall stands at the north end of the main street. The trail runs east into Fernroot Trail.
+ * Rootfall (track R5; world-regions draft §9): the forest town at the foot of the great roots. The
+ * trail comes in from Mossgate, the gate village, in the west (track ENTRY-canopy moved the hub gate
+ * there). The ranger's rack, south of the street, hands over the Grapple Line; the bug and grass
+ * hall stands at the north end of the main street; the healer and the shop are in the east houses.
+ * The trail runs east into Fernroot Trail.
  */
 import { defineArea } from '../../../_lib';
 import { CANOPY_LEGEND } from './legend';
@@ -24,12 +26,12 @@ export const AREA = defineArea({
     'T....HHHH...HHHH.....___......HHHH...HHHH..T',
     'T....HHHH...HHHH..T.T___...T..HHHH...HHHH..T',
     'T....HHHH...HHHH.....___......HHHH...HHHH..T',
-    'T.T.................T___T..................T',
+    'T.T.................T___T.....kk.k.........T',
     'T....T...............___T..T...............T',
     'T........T........T..___...................T',
     'T...........TT.......___T.................__',
     '____________________________________________',
-    'g___________________________________________',
+    '____________________________________________',
     '____________________________________________',
     'T........T.......T_............T...........T',
     'T.....T.......kkkkkkkkkkkk..............T..T',
@@ -78,17 +80,30 @@ export const AREA = defineArea({
     '                                            ',
   ],
   warps: [
-    { id: 'hub-gate', x: 0, y: 15, to: { areaId: 'campus', warpId: 'canopy-arch' }, exit: 'right' },
     { id: 'hall-door', x: 22, y: 5, to: { areaId: 'rootfall-hall', warpId: 'entrance' }, exit: 'down' },
   ],
-  seams: [{ edge: 'right', areaId: 'fernroot-trail', offset: -2, range: [13, 17] }],
-  gates: [{ id: 'to-hub', x: 0, y: 15, to: { areaId: 'campus', warpId: 'canopy-arch' }, leadsTo: 'hub' }],
+  seams: [
+    { edge: 'left', areaId: 'mossgate', offset: -3, range: [14, 17] },
+    { edge: 'right', areaId: 'fernroot-trail', offset: -2, range: [13, 17] },
+  ],
   objects: [
     { kind: 'item', id: 'rack-grapple', x: 20, y: 19, itemId: 'grapple-line', via: 'npc' },
     { kind: 'npc', id: 'rootfall-ranger', x: 22, y: 19, facing: 'up' },
     { kind: 'sign', id: 'town-sign', x: 3, y: 13, text: 'Rootfall.' },
     { kind: 'sign', id: 'hall-sign', x: 20, y: 6, text: 'Rootfall Hall: bug and grass.' },
     { kind: 'sign', id: 'ranger-sign', x: 24, y: 19, text: 'Ranger post: lines and hooks.' },
+    // Services (track ENTRY-canopy).
+    { kind: 'npc', id: 'rootfall-healer', x: 32, y: 18, facing: 'up' },
+    { kind: 'sign', id: 'rest-house-sign', x: 35, y: 18, text: 'Rest house: the healer.' },
+    { kind: 'npc', id: 'rootfall-shop-clerk', x: 32, y: 10, facing: 'down' },
+    { kind: 'sign', id: 'shop-sign', x: 34, y: 10, text: 'Rootfall store: orbs and salves.' },
+    // Townsfolk.
+    { kind: 'npc', id: 'rootfall-elder', x: 10, y: 12, facing: 'down' },
+    { kind: 'npc', id: 'rootfall-hiker', x: 27, y: 12, facing: 'down' },
+    { kind: 'npc', id: 'rootfall-student', x: 38, y: 11, facing: 'left' },
+    { kind: 'npc', id: 'rootfall-kid', x: 8, y: 23, facing: 'up' },
+    { kind: 'npc', id: 'rootfall-gardener', x: 22, y: 24, facing: 'up' },
+    { kind: 'npc', id: 'rootfall-beekeeper', x: 36, y: 24, facing: 'left' },
   ],
   spawn: { x: 2, y: 15, facing: 'right' },
 });

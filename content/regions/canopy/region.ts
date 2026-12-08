@@ -2,8 +2,8 @@
  * The Canopy Ruins (world-regions draft §9; track R5 builds the whole region world). Signature
  * landscape: the rainforest canopy and ruins.
  *
- * Twenty-two areas: five towns (Rootfall with the gate, Highbough, Sinkward, Reefmouth, Sunspire
- * the venue), eight routes in six climates, three underground areas and six hall buildings
+ * Twenty-three areas: six towns (Mossgate, the gate village from the hub; Rootfall, Highbough,
+ * Sinkward, Reefmouth; Sunspire the venue), eight routes in six climates, three underground areas and six hall buildings
  * (interiors and doors only; hall trainers and masters are other tracks'). The venue is Sunspire.
  * The hall definitions (`hallIds`) are track T24's (`trainers/halls.ts`), in story order.
  *
@@ -18,6 +18,7 @@ const item = (id: string) => id as ItemId;
 
 /** Every outdoor and underground area, in walking order from the gate. */
 export const CANOPY_AREAS = [
+  'mossgate',
   'rootfall',
   'fernroot-trail',
   'broadgrass-savanna',
@@ -58,6 +59,7 @@ export const CANOPY_REGION: RegionDef = {
     arid: [area('scrubreach')],
     coast: [area('reefmouth'), area('reef-shallows'), area('river-caves')],
     forest: [
+      area('mossgate'),
       area('rootfall'),
       area('fernroot-trail'),
       area('lianaway'),
@@ -66,7 +68,7 @@ export const CANOPY_REGION: RegionDef = {
       area('great-sinkhole'),
     ],
   },
-  hubArea: area('rootfall'),
+  hubArea: area('mossgate'),
   venueArea: area('sunspire'),
   /** The six halls in story order (track T24, `trainers/halls.ts`). */
   hallIds: [...CANOPY_HALL_IDS],

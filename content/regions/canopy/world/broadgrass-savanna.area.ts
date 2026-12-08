@@ -48,6 +48,8 @@ export const AREA = defineArea({
   ],
   objects: [
     { kind: 'sign', id: 'route-sign', x: 3, y: 12, text: 'Broadgrass Savanna. Keep to the trail at dusk.' },
+    // A traveller with tips (track ENTRY-canopy).
+    { kind: 'npc', id: 'savanna-traveller', x: 30, y: 12, facing: 'down' },
   ],
   habitats: [
     { habitatId: 'savanna-grass', rect: [6, 4, 14, 7] },

@@ -54,6 +54,8 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'route-sign', x: 3, y: 9, text: 'Caldera Rim. Stay off the glowing rock.' },
     { kind: 'sign', id: 'hall-sign', x: 23, y: 6, text: 'Caldera Hall: terrain control.' },
     { kind: 'sign', id: 'tube-sign', x: 40, y: 23, text: 'Lava tubes: lamps required.' },
+    // A traveller with tips (track ENTRY-canopy).
+    { kind: 'npc', id: 'caldera-walker', x: 30, y: 10, facing: 'down' },
   ],
   habitats: [
     { habitatId: 'caldera-ash', rect: [8, 12, 12, 7] },
