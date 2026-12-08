@@ -2,7 +2,9 @@
  * Glacier Steps, the fourth route (cold): the ice field above Mirror Lake, with a tarn (a
  * water habitat, crossed with the skiff).
  */
+
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { FIRST_WILDS_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -62,6 +64,9 @@ export const AREA = defineArea({
       y: 34,
       text: 'Glacier Steps. The ice here is older than the language on the signs.',
     },
+    // NPC-REGION: new people and pickups.
+    pickup(39, 5, 'whole-tonic'),
+    pickup(54, 11, 'bright-rekindle', { hidden: true }),
   ],
   habitats: [
     { habitatId: 'glacier-tarn', rect: [32, 7, 16, 11] },

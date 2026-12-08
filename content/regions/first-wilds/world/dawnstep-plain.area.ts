@@ -2,7 +2,9 @@
  * Dawnstep Plain, the second route (plains, ancient grassland): open ground with tall grass
  * and flower meadows, a pond in the north-east.
  */
+
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { FIRST_WILDS_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -63,6 +65,9 @@ export const AREA = defineArea({
       y: 14,
       text: 'Dawnstep Plain. Stonecircle lies east, past the standing stones.',
     },
+    // NPC-REGION: new people and pickups.
+    pickup(43, 5, 'meadow-orb', { qty: 2 }),
+    pickup(58, 21, 'whole-tonic', { hidden: true }),
   ],
   habitats: [
     { habitatId: 'dawnstep-longgrass', rect: [3, 19, 10, 9] },

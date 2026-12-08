@@ -2,7 +2,9 @@
  * Reedmouth: the estuary town, where the river becomes the sea. The water hall stands on the
  * north side.
  */
+
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { FIRST_WILDS_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -85,7 +87,7 @@ const TOWN = defineArea({
   ],
   objects: [
     { kind: 'npc', id: 'reedmouth-hall-watcher', x: 25, y: 10, facing: 'down' },
-    { kind: 'npc', id: 'reedmouth-net-mender', x: 12, y: 20, facing: 'down' },
+    { kind: 'npc', id: 'reedmouth-net-mender', x: 12, y: 20, facing: 'down', wander: { radius: 1 } },
     {
       kind: 'sign',
       id: 'town-sign',
@@ -101,7 +103,7 @@ const TOWN = defineArea({
       text: 'Reedmouth Hall: water, and the philosophy of patience.',
     },
     { kind: 'npc', id: 'reedmouth-keeper', x: 19, y: 15, facing: 'right' },
-    { kind: 'npc', id: 'reedmouth-mudlark', x: 5, y: 26, facing: 'right' },
+    { kind: 'npc', id: 'reedmouth-mudlark', x: 5, y: 26, facing: 'right', wander: { radius: 2 } },
     {
       kind: 'sign',
       id: 'landing-sign',
@@ -109,8 +111,11 @@ const TOWN = defineArea({
       y: 25,
       text: 'Boat landing. Boats: none at present. Ask the keeper.',
     },
-    { kind: 'npc', id: 'reedmouth-dock-hand', x: 25, y: 20, facing: 'up' },
+    { kind: 'npc', id: 'reedmouth-dock-hand', x: 25, y: 20, facing: 'up', wander: { radius: 2 } },
     { kind: 'npc', id: 'reedmouth-order-warden', x: 14, y: 8, facing: 'down' },
+    // NPC-REGION: new people and pickups.
+    { kind: 'npc', id: 'reedmouth-fish-smoker', x: 10, y: 11, facing: 'down' },
+    pickup(42, 21, 'shore-orb', { qty: 2, hidden: true }),
   ],
   spawn: { x: 2, y: 16, facing: 'right' },
 });

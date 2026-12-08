@@ -2,7 +2,9 @@
  * Redrock Mesa, the fifth route (arid, red-rock desert): deep dunes (slow without the Dune
  * Treads) and a climb cliff to the Fossil Cliffs.
  */
+
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { FIRST_WILDS_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -68,6 +70,9 @@ export const AREA = defineArea({
       text: 'Redrock Mesa. Deep sand slows the feet; wide soles help.',
     },
     { kind: 'sign', id: 'cliff-sign', x: 34, y: 33, text: 'A cliff of fossil bone and red stone. Climb it.' },
+    // NPC-REGION: new people and pickups.
+    pickup(41, 8, 'dune-orb', { qty: 2 }),
+    pickup(54, 5, 'remedy-tonic', { hidden: true }),
   ],
   habitats: [
     { habitatId: 'redrock-dunes', rect: [3, 7, 17, 11] },

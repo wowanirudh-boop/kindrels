@@ -2,7 +2,9 @@
  * Glowroot Caverns (underground, forest): the lower caverns, with glowing roots, a pool, and
  * the stair up to Heartwood.
  */
+
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { FIRST_WILDS_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -62,6 +64,8 @@ export const AREA = defineArea({
       y: 6,
       text: 'Glowroot Caverns. The light here is the roots’ own.',
     },
+    // NPC-REGION: new people and pickups.
+    pickup(30, 3, 'rekindle-spark', { hidden: true }),
   ],
   habitats: [
     { habitatId: 'glowroot-hollow', rect: [18, 10, 18, 11] },
