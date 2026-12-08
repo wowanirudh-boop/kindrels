@@ -7,11 +7,15 @@ Measured on `main` at 9e8795e (plus this track's checks), with `npm run townlife
 | Town pairs with layout similarity above 0.55 | 65 | 1,081 pairs of 47 towns |
 | Routes between two towns with no story trigger or scripted beat | 35 | 46 routes |
 | Towns with no quest giver | 39 | 47 towns |
+| Towns in a plan template (hall zone and road band) shared by more than 3 towns | 37 | 47 towns |
+| Gate-village pairs with layout similarity above 0.40 | 21 | 28 pairs of 8 gate villages |
+| Towns with the hall in the top third, beyond half of the towns with a hall | 18 (36 of 37 at the top) | 37 towns with a hall |
 | Towns whose mending house or store is the same room as another town's (counted once per room) | 100 | 50 mending houses, 50 stores |
 
 ## How each check measures
 
 - **Layout similarity.** Each town map is reduced to five layout classes per tile (water, roofed building, other solid, wild grass, open ground; tile art ignored), resampled to 24 × 24, and compared pairwise with Cohen's kappa (agreement beyond what the mix of classes would give by chance), taking the best of the four mirrorings. 1.0 = the same plan; the median pair scored 0.35. Pairs above 0.55 were inspected and were visibly one template (the same tree ring, a road across the middle, buildings in the same rows). The threshold is `LAYOUT_SIMILARITY_MAX` in `analysis.ts`.
+- **Town templates** (added after the integrator's audit of 2026-12-09). Tile overlap misses two plan habits, so each town also gets a template: the 3 × 3 zone of its hall door, and its road band (a row or column through the middle half of the map that is open ground for at least 90% of its length: `h`, `v`, `hv` or `none`). At most three towns may share a template; at most half the towns with a hall may have it in the top third. Gate villages (each region's `hubArea`) are compared with the layout measure at a stricter 0.40. 45 of 47 towns have a road band; the report lists them.
 - **Route beats.** A route is a `route`-kind area that, walking through routes only, reaches two or more towns. A beat is an `enterArea` or `enterTile` trigger in that area (a story scene, a set-piece, a roadblock), an `interact` trigger that starts a quest, sets a flag or gives an item (not a trainer battle, not plain chatter), or a quest find (an item with `when`). Story scenes count through `gameStoryTriggers()`.
 - **Quest givers.** An `interact` trigger in the town or one of its interiors whose script runs a `quest` command, or a quest whose definition names a giver in the town (`questChain`, `sideQuest`).
 - **Service interiors.** A fingerprint of each `<town>-mending-house` and `<town>-store` area: its ground and overhead rows, its legend (tile names and flags), and each object's kind, id and tile. Names and warps are left out. Two towns with the same fingerprint share a room.
@@ -188,3 +192,71 @@ A pair between two regions counts once for each region. Venues with service room
 - store × 18: barleygate, cradlewater, delta-crown, emberroot, lantern-market, mirror-lake, mirrormere, mistcloister, reedmouth, rootgather, ropehang, saltreach, saltstair, stepvale, stiltmoor, stonecircle, upriver-mill, wayhearth
 - store × 6: beaconholm, gullwick, harrowhaven, northsound, pinecrest, steamholt
 - store × 6: canyonmouth, fogwharf, grassreach, oasis-rest, starwell, wayspring
+
+### towns in a template shared by more than 3: 37; templates: 5
+- hall top-centre · road h × 12: anchorrest, beaconholm, driftmere, emberroot, fogwharf, harrowhaven, lattice, reedmouth, reefmouth, rootgather, steamholt, stiltmoor
+- hall top-right · road hv × 9: foundry-ward, grainhold, mirror-lake, mistcloister, oasis-rest, pinecrest, sinkward, timberfall, upriver-mill
+- hall top-centre · road hv × 6: canyonmouth, grassreach, highbough, rootfall, saltreach, stepvale
+- hall none · road hv × 6: cinder-gate, delta-crown, gullwick, mossgate, wayhearth, wayspring
+- hall top-left · road hv × 4: old-quarter, quarrytown, ropehang, stonecircle
+
+### towns with the hall in the top third, of 37 with a hall: 36
+- anchorrest
+- beaconholm
+- canal-ward
+- canyonmouth
+- driftmere
+- emberroot
+- fogwharf
+- foundry-ward
+- grainhold
+- grassreach
+- harrowhaven
+- highbough
+- lantern-market
+- lattice
+- mirror-lake
+- mistcloister
+- oasis-rest
+- old-quarter
+- pinecrest
+- portwatch
+- quarrytown
+- reedmouth
+- reefmouth
+- rootfall
+- rootgather
+- ropehang
+- saltreach
+- saltstair
+- sinkward
+- steamholt
+- stepvale
+- stiltmoor
+- stonecircle
+- timberfall
+- undershore
+- upriver-mill
+
+### gate-village pairs above 0.4: 21
+- cinder-gate ~ mossgate: 0.67
+- barleygate ~ wayspring: 0.60
+- cinder-gate ~ wayspring: 0.59
+- cinder-gate ~ wayhearth: 0.58
+- barleygate ~ mossgate: 0.57
+- barleygate ~ cinder-gate: 0.57
+- mossgate ~ wayspring: 0.54
+- wayhearth ~ wayspring: 0.53
+- cinder-gate ~ gullwick: 0.52
+- mossgate ~ wayhearth: 0.52
+- barleygate ~ wayhearth: 0.51
+- gullwick ~ wayspring: 0.50
+- gullwick ~ mossgate: 0.49
+- barleygate ~ cradlewater: 0.49
+- barleygate ~ gullwick: 0.48
+- cradlewater ~ gullwick: 0.48
+- cradlewater ~ wayspring: 0.45
+- gullwick ~ wayhearth: 0.44
+- cradlewater ~ mossgate: 0.42
+- cradlewater ~ wayhearth: 0.42
+- cinder-gate ~ cradlewater: 0.40

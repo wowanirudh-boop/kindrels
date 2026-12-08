@@ -424,6 +424,13 @@ export const MATERIALS: Readonly<Record<string, MaterialSpec>> = {
   'mending-roof': s('roof', 'care'),
   'store-house': m('building', 'store'),
   'store-roof': s('roof', 'store'),
+  // Service buildings in the town's own walls (track TOWNLIFE-CORE); roof and awning unchanged.
+  'mending-house-stilt': m('building', 'care:stilt'),
+  'mending-house-adobe': m('building', 'care:adobe'),
+  'mending-house-brick': m('building', 'care:brick'),
+  'store-house-stilt': m('building', 'store:stilt'),
+  'store-house-adobe': m('building', 'store:adobe'),
+  'store-house-brick': m('building', 'store:brick'),
   // Their doors stand on a plank threshold, so a house on stilts never shows water in its door.
   'service-door': { ...s('door'), under: 'planks' },
   lighthouse: p('lighthouse'),

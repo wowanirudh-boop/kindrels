@@ -13,16 +13,18 @@ import type { CampaignDeps } from './deps';
 
 /** Whether a Kindrel of the party matches every field given in `m` (an empty match never does). */
 export function partyShows(
-  party: readonly { formId: string }[],
+  party: readonly { formId: string; capture?: { regionId?: string } }[],
   forms: Pick<ContentDb['forms'], 'get'>,
   m: KindrelMatch,
 ): boolean {
-  if (m.form === undefined && m.family === undefined && m.type === undefined) return false;
+  if (m.form === undefined && m.family === undefined && m.type === undefined && m.caughtIn === undefined)
+    return false;
   return party.some((k) => {
     const f = forms.get(k.formId as never);
     if (m.form !== undefined && k.formId !== m.form) return false;
     if (m.family !== undefined && f?.familyId !== m.family) return false;
     if (m.type !== undefined && !(f?.types as readonly string[] | undefined)?.includes(m.type)) return false;
+    if (m.caughtIn !== undefined && k.capture?.regionId !== m.caughtIn) return false;
     return true;
   });
 }
@@ -30,7 +32,7 @@ export function partyShows(
 const matchOf = (v: unknown): KindrelMatch => {
   const o = (typeof v === 'object' && v !== null ? v : {}) as Record<string, unknown>;
   const pick = (k: string) => (typeof o[k] === 'string' ? { [k]: o[k] as string } : {});
-  return { ...pick('form'), ...pick('family'), ...pick('type') };
+  return { ...pick('form'), ...pick('family'), ...pick('type'), ...pick('caughtIn') };
 };
 
 /** Registers the town-life commands on the play loop's script engine. */
