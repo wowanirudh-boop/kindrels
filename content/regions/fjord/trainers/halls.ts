@@ -43,19 +43,22 @@ const harrow = {
       archetype: 'weather',
       lead: 'kelpcalf' as FamilyId,
       winCondition: ['kvalfin', 'kipscut'] as FamilyId[],
-      keyMoves: ['rain-chant', 'battle-cry'] as MoveId[],
+      keyMoves: ['rain-chant', 'iron-stance', 'regal-poise'] as MoveId[],
       setupStages: 1,
       counter:
         'Rain lasts five turns: spend them on Water-resistant Kindrels, hit back with Grass or Electric, or call your own weather.',
     },
     members: [
-      mk('kelpcalf', { moves: ['rain-chant', 'current-ram', 'undertow', 'tide-pull'], item: 'bark-vest' }),
+      mk('kelpcalf', {
+        moves: ['rain-chant', 'breaker-slam', 'alloy-lash', 'steady-breath'],
+        item: 'bark-vest',
+      }),
       mk('kvalfin', {
-        moves: ['rain-chant', 'current-ram', 'scale-swipe', 'hold-fast'],
+        moves: ['rain-chant', 'breaker-slam', 'crushing-hug', 'regal-poise'],
         item: 'weighted-band',
       }),
-      mk('kipscut', { moves: ['rain-chant', 'current-ram', 'snap-jab', 'battle-cry'] }),
-      mk('langlet', { moves: ['rain-chant', 'current-ram', 'glacier-glide', 'tide-pull'] }),
+      mk('kipscut', { moves: ['rain-chant', 'breaker-slam', 'sweep-kick', 'iron-stance'] }),
+      mk('langlet', { moves: ['rain-chant', 'breaker-slam', 'glacier-glide', 'steady-breath'] }),
     ],
     intro: ['The squall turns twice a day in Harrowhaven.', 'Let us see which way it turns for you.'],
     defeat: ['You read the weather better than I called it.', 'Take the Squall Crest.'],
@@ -71,7 +74,7 @@ const harrow = {
       storyPos: 100,
       aiProfile: 'aggressor',
       members: [
-        mk('kelpcalf', { moves: ['rain-chant', 'current-ram', 'spray-shot', 'tide-pull'] }),
+        mk('kelpcalf', { moves: ['rain-chant', 'breaker-slam', 'current-ram', 'tide-pull'] }),
         m('hoarsprig'),
       ],
       intro: ['Rain first, then the master.'],
@@ -87,7 +90,7 @@ const harrow = {
       storyPos: 100,
       aiProfile: 'disruptor',
       members: [
-        mk('langlet', { moves: ['rain-chant', 'spray-shot', 'current-ram', 'tide-pull'] }),
+        mk('langlet', { moves: ['rain-chant', 'steady-breath', 'breaker-slam', 'glacier-glide'] }),
         m('crysflit'),
       ],
       intro: ['Sleet slows everything down. Even you.'],
@@ -103,7 +106,7 @@ const harrow = {
       storyPos: 100,
       aiProfile: 'opportunist',
       members: [
-        mk('kryokit', { moves: ['snow-song', 'frost-nip', 'glacier-glide', 'biting-chill'] }),
+        mk('kryokit', { moves: ['snow-song', 'frost-lance', 'frost-armour', 'glacier-glide'] }),
         m('eiderpuff'),
       ],
       intro: ['I watch the sky so Sigrun does not have to.'],
@@ -128,8 +131,8 @@ const pinecrest = {
     plan: {
       archetype: 'stall',
       lead: 'lurewisp' as FamilyId,
-      winCondition: ['limbopus'] as FamilyId[],
-      keyMoves: ['drowsy-pollen', 'lingering-dread', 'soul-siphon', 'steady-breath'] as MoveId[],
+      winCondition: ['threnwhelp'] as FamilyId[],
+      keyMoves: ['drowsy-pollen', 'lingering-dread', 'soul-siphon'] as MoveId[],
       counter:
         'Switch out of confusion, cure sleep with Recover, and hit harder than the ghosts heal with Dark or Ghost moves.',
     },
@@ -137,11 +140,9 @@ const pinecrest = {
       mk('lurewisp', {
         moves: ['drowsy-pollen', 'lingering-dread', 'canopy-beam', 'sap-sip'],
       }),
-      mk('threnwhelp', { moves: ['eerie-whisper', 'soul-siphon', 'ancestral-blast', 'lingering-dread'] }),
-      mk('newtflick', { moves: ['lingering-dread', 'fin-blade', 'eerie-whisper', 'hold-fast'] }),
-      mk('limbopus', {
-        moves: ['lingering-dread', 'soul-siphon', 'steady-breath', 'wisp-bolt'],
-      }),
+      mk('threnwhelp', { moves: ['regal-poise', 'soul-siphon', 'ancestral-blast', 'eerie-whisper'] }),
+      mk('newtflick', { moves: ['fin-blade', 'lingering-dread', 'breaker-slam', 'eerie-whisper'] }),
+      mk('kirkskate', { moves: ['soul-siphon', 'eerie-whisper', 'wisp-bolt', 'steady-breath'] }),
     ],
     intro: ['Sit a while. The bell rings when it is ready.', 'So do my Kindrels.'],
     defeat: ['Patience answered patience.', 'The Hush Crest is yours.'],
@@ -505,9 +506,7 @@ const northsound = {
         'Break the pair: knock out the Fault Line user first, then bring the flier down with Electric, Ice or Rock.',
     },
     members: [
-      mk('kipscut', {
-        moves: ['fault-line', 'breaker-slam', 'iron-stance', 'guard-breaker'],
-      }),
+      mk('kipscut', { moves: ['fault-line', 'breaker-slam', 'iron-stance', 'guard-breaker'] }),
       mk('lomskitter', { moves: ['vortex-lance', 'biting-chill', 'thought-lance', 'hold-fast'] }),
       mk('rheokit', {
         form: 'rheostorm',

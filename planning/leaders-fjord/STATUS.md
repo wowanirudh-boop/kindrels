@@ -121,3 +121,60 @@ The curve1 band is 87–100%. Pinecrest (hall 2) regressed below it; Windroost a
   - **Not touched:** the council's teams (LEADERS-CORE's). They no longer collide with any Fjord team.
   - **Halvard Mott after the change** (12 battles): masher 8%, tier 4 33%.
 - **Owner decision on loaned teams:** respected. The trials lend nothing. They are NPC lessons, plus battles against the hall trainers with the player's own party.
+
+## Re-measured under the provisional harness convention (integrator ruling 2026-12-09)
+
+`claude/leaders-core` at 565ecd78 is merged. That brings:
+- the plan kits;
+- weather renewal;
+- Brace protection;
+- authored moves filtered by level;
+- the new harness convention.
+
+Settings: party of 8; the masher plays a random team, tier 4 a counter-picked team. For hall masters, the player's families come from the Fjord Isles. k = 3, 12 paired runs.
+
+| Leader | Masher, random | Tier 4, random | Masher, counter | Tier 4, counter | Targets |
+|---|---:|---:|---:|---:|---|
+| Sigrun Vale (hall 1; ≤ 50%, ≥ 80%) | 100% | 100% | 100% | 100% | tier 4 ✓, masher ✗ |
+| Halvard Mott | 67% | 92% | 100% | 100% | tier 4 ✓, masher ✗ |
+| Brynja Fell | 50% | 100% | 100% | 100% | tier 4 ✓, masher ✗ |
+| Torvald Rask | 92% | 92% | 100% | 100% | tier 4 ✓, masher ✗ |
+| Ottilie Brann | 83% | 100% | 100% | 100% | tier 4 ✓, masher ✗ |
+| Arviks | 58% | 100% | 75% | 100% | tier 4 ✓, masher ✗ |
+| Tamsin Hale | 8% | 67% | 0% | 100% | **both ✓** |
+| Ragna Solberg (champion) | 0% | 50% | 8% | 42% | masher ✓, tier 4 ✗ (champion8 wins the conflict) |
+
+### Pinecrest's regression below the curve1 band: fixed
+
+- **Measure:** curve-style harness (tier 3, party of 8, 30 runs, with the plan passed to the leader's AI, as the difficulty curve now does).
+- **Result:** the expert went from 80% back to **87%**. Main is 95%.
+- **Cause:** the de-duplication had swapped Kirkskate for Limbopus, a single-stage final form much stronger than the hall's stage-1 ghosts. That was a numbers change, not a plan change.
+- **The fix:**
+  - Kirkskate is back.
+  - Threnwhelp (Regal Poise) is the win condition.
+  - Two Kindrels confuse, not four.
+  - The team is still under the duplicate threshold against the council (Jaccard 0.43).
+
+### Curve-style expert band on halls (30 runs, plan-aware)
+
+| Hall | Expert | In the 87–100% band |
+|---|---:|---|
+| Harrow | 100% | ✓ |
+| Pinecrest | 87% | ✓ |
+| Windroost | 87% | ✓ |
+| Beaconholm | 90% | ✓ |
+| Steamholt | 100% | ✓ |
+| Northsound | 97% | ✓ |
+
+All six are now inside the band.
+
+### Other checks
+
+- **First-time player at k = 0:** won within two tries 97%, first try 88% (main: 98% / 92%).
+- **Hall 1** keeps its full rain kit now that the engine filters moves by level.
+
+### What remains
+
+- **The masher still beats every hall (50–100%)** with a random team of 8, against masters of 4–6 at the same level.
+- **Held items moved the masher by about 8 points** and cut the expert's margin, so they were reverted. They are numbers, not a plan.
+- **Closing the masher gap without leaving the expert band** needs either smaller player parties at the hall (the hall rule) or more AI plan depth. An integrator or owner ruling is needed.

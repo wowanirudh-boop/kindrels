@@ -104,7 +104,7 @@ export function skillGap(o: GapOptions): GapResult {
       const side: SideId = r % 2 === 0 ? 0 : 1;
       const agents: [BattleAgent, BattleAgent] = [
         agent(SKILL_PERSONAS[o.persona], 'player', s + 2),
-        agent(foe.aiTier, 'npc', s + 3, o.leader.aiProfile),
+        agent(foe.aiTier, 'npc', s + 3, o.leader.aiProfile, o.leader.plan),
       ];
       const setup = balanceSetup(side === 0 ? p : f, side === 0 ? f : p, s, {
         format,
