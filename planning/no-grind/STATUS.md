@@ -1,5 +1,38 @@
 # Track NO-GRIND: status
 
+## Latest: the 50% floor with other levers — no combination passes; build stays at 25%
+
+The integrator asked to build the owner's 50% floor and meet the arrival-level check with other levers: (a) `TRAINER_XP_FACTOR` 1.5 → 1.25 or 1.0, (b) a smaller stall step, (c) a lower bench share, (d) less to the ace, more to the bench. Searched with the floor at 0.5 (`setFlowParams` in `tools/balance/xpflow.ts`; 78 combinations): trainer factor 1.5 / 1.35 / 1.25 / 1.1 / 1.0; step max(2, L/20), max(1, L/30), max(1, L/40); active share 1 / 0.95 / 0.9 / 0.85 / 0.8 / 0.75 / 0.7 / 0.65 / 0.6; bench share 0.2 / 0.3 / 0.5.
+
+**None passes the arrival-level check as built** (every hall at or over the ace, at most four level steps over, mean under 10%, never over v0.12's arrival). The two failure modes pull opposite ways:
+- *Far over* (> 4 steps): late halls of the early regions (Tidewater Headwater and Cinderfen, Terrace Saltstair), where many trainers sit far below the player and the 50% floor pays for all of them.
+- *Under the ace*: the first halls of the regions entered at k = 3 and 5 (Fjord's Harrow and Pinecrest, Sky Shelf's Starstone, Updraft and Mindforge), where a fresh team catches up on XP from stronger foes. The trainer factor and the active share cut that catch-up as much as the over-levelling.
+- (b) makes it worse: with the floor at 50% the stall only acts between the grace and the floor, so a smaller step just reaches the floor sooner and shrinks the grade margins. (c) does not move the ace at all.
+
+| Floor 50%, with… | Mean over ace | Masterful | Far over | Under the ace |
+|---|---|---|---|---|
+| nothing else (factor 1.5, active 1) | 20.7% | 27 | 13 halls | 0 |
+| factor 1.25 | 16.8% | 30 | 11 | 0 |
+| factor 1.5, active 0.9 | 17.2% | 29 | 11 | 0 |
+| factor 1.5, active 0.85 | 15.2% | 31 | 8 | 1 (Harrow 110/111) |
+| factor 1.0, active 0.7 | 5.7% | 41 | 0 | 5 (by 1–3 levels) |
+| **best: factor 1.25, active 0.6** (any bench share) | **5.1%** | **43** | **0** | **5: Harrow 109/111, Pinecrest 116/118, Starstone 203/206, Updraft 212/216, Mindforge 225/228** |
+| floor 25% (built) | 9.1% | 38 | 0 | 0 |
+
+The best combination misses only "at or over the ace", by 1–4 levels at five halls. curve1, champion8 and the economy were not run for it, since it fails the check anyway; a 0.6 active share would also slow the curve1 naive player, who is under-levelled. Possible ways through, for the owner/integrator (not done): let the check allow arrival a few levels under the ace (the research's own window was −2 to +1); or a lever outside the list, such as the floor applying only to wild battles, or a smaller trainer factor only against weaker trainers.
+
+**Grinding far-weaker foes, time per level** (wild battles; trainer factor and bench share do not apply; 40 s a battle; at-level 3 wins = 2 min):
+
+| | k0: 20 over (own 37 vs 17) | k0: 40 over (own 57 vs 17) | k7: 40 over (own 382 vs 342) |
+|---|---|---|---|
+| v0.12 | 18.8 wins, 12.5 min | ≈ 55 wins, 36 min | 3.9 wins, 2.6 min |
+| floor 25% (built) | 12 wins, 8 min | 12 wins, 8 min | 12 wins, 8 min |
+| floor 50% | 6 wins, 4 min | 6 wins, 4 min | 6 wins, 4 min |
+| floor 50%, active 0.6 | 10 wins, 6.7 min | 10 wins, 6.7 min | 10 wins, 6.7 min |
+
+So at 50% grinding far-weaker foes costs at most 2× the at-level time (0.07 h a level), against v0.12's 0.2–0.6 h a level in the first region; at high levels v0.12 was already near the at-level rate (k7, 40 over: 0.04 h).
+
+
 ## Latest: the owner's 50% floor fails the arrival-level check — held, not built
 
 Owner decision (relayed 2026-12-09, about 05:10 IST): XP floor 50% of the equal-level reward. Set `OVERLEVEL_XP_FLOOR = 0.5` and re-ran the sims. As instructed, no test was loosened. Six tests fail, so the code stays at 25% (the last state that passes `npm run check`), and the decision is recorded in GDD v0.70 as owner-decided but not built.

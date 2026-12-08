@@ -30,6 +30,7 @@ import {
   addXp,
   BENCH_XP_SHARE,
   baseXp,
+  levelStep,
   RELATIVE_XP_CAP,
   RELATIVE_XP_EXPONENT,
   TRAINER_XP_FACTOR,
@@ -52,6 +53,66 @@ export const FLOW_TEAM_MAX = 8;
 /** Assumption: a wild battle, with the walk to find it, takes 40 seconds on early routes. */
 export const GRIND_SECONDS_PER_BATTLE = 40;
 
+/**
+ * The XP rule's tunables, for lever searches (track NO-GRIND): with `setFlowParams`, the `current`
+ * rule uses these instead of the engine's constants, and the hall grade uses this step.
+ */
+export interface XpParams {
+  floor: number;
+  trainerFactor: number;
+  stepMin: number;
+  stepDivisor: number;
+  stallBase: number;
+  /** Shares of an active participant and of a benched member. */
+  active: number;
+  bench: number;
+}
+
+let flowParams: XpParams | null = null;
+
+/** Sets (or clears, with null) the tunables the `current` rule uses in this module. */
+export function setFlowParams(p: XpParams | null): void {
+  flowParams = p;
+}
+
+function stepOf(p: XpParams, level: number): number {
+  return Math.max(p.stepMin, Math.floor((level + p.stepDivisor / 2) / p.stepDivisor));
+}
+
+/** The `current` reward with `p` in place of the engine's constants (rounded half up). */
+export function rewardWith(
+  p: XpParams,
+  recipientLevel: number,
+  foeLevel: number,
+  foeYield: number,
+  trainerOwned: boolean,
+  share: number,
+): number {
+  const s = stepOf(p, recipientLevel);
+  const d = recipientLevel - foeLevel;
+  const g = d <= s ? 1 : p.stallBase ** (-(d - s) / s);
+  const m = Math.max(
+    p.floor,
+    Math.min(RELATIVE_XP_CAP, (foeLevel / recipientLevel) ** RELATIVE_XP_EXPONENT) * g,
+  );
+  return Math.floor(
+    baseXp(recipientLevel) * foeYield * (trainerOwned ? p.trainerFactor : 1) * share * m + 0.5,
+  );
+}
+
+/** The hall grade under `p`'s step (else the engine's). */
+function gradeUnder(teamTop: number, ace: number): HallGrade {
+  if (!flowParams) return hallGrade(teamTop, ace);
+  const step = stepOf(flowParams, ace);
+  const over = teamTop - ace;
+  return over <= 2 * step ? 3 : over <= 4 * step ? 2 : 1;
+}
+
+/** The level step the grade uses under the current tunables. */
+export function flowStep(level: number): number {
+  return flowParams ? stepOf(flowParams, level) : levelStep(level);
+}
+
 /** One reward under `rule`. */
 export function rewardUnder(
   rule: XpRule,
@@ -61,7 +122,10 @@ export function rewardUnder(
   trainerOwned: boolean,
   share: number,
 ): number {
-  if (rule === 'current') return xpReward({ recipientLevel, foeLevel, foeYield, trainerOwned, share });
+  if (rule === 'current')
+    return flowParams
+      ? rewardWith(flowParams, recipientLevel, foeLevel, foeYield, trainerOwned, share)
+      : xpReward({ recipientLevel, foeLevel, foeYield, trainerOwned, share });
   // v0.12, as the engine computed it before v0.70 (M quantised once to millionths).
   const m = Math.round(Math.min(RELATIVE_XP_CAP, (foeLevel / recipientLevel) ** RELATIVE_XP_EXPONENT) * 1e6);
   const num =
@@ -96,7 +160,14 @@ function award(
   const order = [...team].sort((a, b) => b.level - a.level || (a.id < b.id ? -1 : 1));
   const active = new Set(order.slice(0, foes.length >= 2 ? 2 : 1).map((m) => m.id));
   return team.map((m) => {
-    const share = active.has(m.id) ? ACTIVE_XP_SHARE : bench;
+    const custom = rule === 'current' && flowParams;
+    const share = active.has(m.id)
+      ? custom
+        ? (flowParams?.active ?? ACTIVE_XP_SHARE)
+        : ACTIVE_XP_SHARE
+      : custom
+        ? (flowParams?.bench ?? bench)
+        : bench;
     let xp = 0;
     for (const f of foes) xp += rewardUnder(rule, m.level, f.level, f.yield, trainer, share);
     const p = addXp(m, xp);
@@ -229,7 +300,7 @@ export function naturalRegion(
       masterAce: ace,
       bandLo: levelAt(band, master.relLevel[0]),
       bandHi: levelAt(band, master.relLevel[1]),
-      grade: hallGrade(t, ace),
+      grade: gradeUnder(t, ace),
       mean: team.reduce((x, m) => x + m.level, 0) / team.length,
     });
     team = award(team, trainerFoes(master, k, seed, difficulty), true, rule, bench);
