@@ -71,3 +71,25 @@ test('a pointer press on a command is never held back', async ({ page }) => {
   await waitMode(page, ['list']);
   expect(pageErrors(page)).toEqual([]);
 });
+
+// FIX2 (playtests speedrun-b/c: the Fight list opened on a status Move): the list focuses a
+// damaging Move first, then the Kindrel's last chosen Move.
+test('the Fight list focuses a damaging Move, then the last one used', async ({ page }) => {
+  await openGame(page, battle({ speed: '0' }));
+  await waitMode(page, ['root']);
+  await page.locator('.kb-commands [data-opt="fight"]').click();
+  await waitMode(page, ['list']);
+  const focusedText = () => page.evaluate(() => document.activeElement?.textContent ?? '');
+  expect(await focusedText()).toMatch(/Power \d+/);
+  const damaging = page.locator('.kb-commands [data-opt^="move:"]:not([aria-disabled="true"])', {
+    hasText: /Power \d+/,
+  });
+  const picked = await damaging.last().getAttribute('data-opt');
+  await damaging.last().click();
+  await waitMode(page, ['root', 'replace', 'end']);
+  test.skip((await mode(page)) !== 'root', 'the battle ended on the first turn');
+  await page.locator('.kb-commands [data-opt="fight"]').click();
+  await waitMode(page, ['list']);
+  expect(await focusedOpt(page)).toBe(picked);
+  expect(pageErrors(page)).toEqual([]);
+});

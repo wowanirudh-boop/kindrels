@@ -77,6 +77,8 @@ const matchupKey = (attack: TypeId, def: readonly TypeId[]) => `${attack}>${[...
 export class CommandPanel {
   private layer: FocusLayer | null = null;
   private mode: Mode = { m: 'idle' };
+  /** Each Kindrel's last chosen Move (by uid): the Fight list opens on it (FIX2). */
+  private readonly lastMove = new Map<string, string>();
   private builder: TurnBuilder | null = null;
   private resolveTurn: ((c: TurnCommand) => void) | null = null;
   private replaceCtx: { view: SideView; req: ReplacementRequest; resolve: (p: number[]) => void } | null =
@@ -233,6 +235,10 @@ export class CommandPanel {
   private pickOption(i: number, option: CommandOption, from: Mode): void {
     if (option.disabledReason) return;
     const b = this.builder as TurnBuilder;
+    if (option.group === 'move' || option.group === 'combo') {
+      const me = b.actor(i);
+      if (me) this.lastMove.set(String(me.uid), option.id);
+    }
     if (option.group === 'call') {
       if (option.targets.kind === 'one') {
         const only = option.targets.choices.length === 1 ? option.targets.choices[0] : undefined;
@@ -544,6 +550,7 @@ export class CommandPanel {
         meta: this.optionMeta(o, foeTypes),
         ...(o.disabledReason ? { reason: o.disabledReason } : {}),
         chosen: o.id === chosen,
+        initial: o.id === first,
         ...(o.cost !== undefined || line
           ? {
               onFocus: () => {
@@ -563,11 +570,38 @@ export class CommandPanel {
     const moves = options.filter((o) => o.group === 'move');
     const combos = options.filter((o) => o.group === 'combo');
     const rest = options.filter((o) => o.group !== 'move' && o.group !== 'combo');
+    const first = chosen ?? this.defaultMove(m.i, [...moves, ...combos], foeTypes);
     const nodes: (HTMLElement | null)[] = [this.backBtn(), ...moves.map(make)];
     if (combos.length)
       nodes.push(h('div', { class: 'kb-opt--divider' }, bt('cmd.combos')), ...combos.map(make));
     nodes.push(...rest.map(make));
     return [this.grid(...nodes)];
+  }
+
+  /**
+   * The option the Fight list focuses first (FIX2; playtests: it opened on a status Move such as
+   * Stare Down): the Kindrel's last chosen Move if it can still be used, else its strongest usable
+   * damaging Move, weighed by the type hint the player can already see. Undefined: the first.
+   */
+  private defaultMove(
+    i: number,
+    options: readonly CommandOption[],
+    foeTypes: readonly TypeId[] | undefined,
+  ): string | undefined {
+    const usable = options.filter((o) => !o.disabledReason);
+    const me = (this.builder as TurnBuilder).actor(i);
+    const last = me ? this.lastMove.get(String(me.uid)) : undefined;
+    if (last && usable.some((o) => o.id === last)) return last;
+    let best: { id: string; score: number } | undefined;
+    for (const o of usable) {
+      const move = o.moveId ? this.d.data.moves.get(o.moveId) : undefined;
+      if (!move || move.category === 'status' || !move.power) continue;
+      const hint = this.hint(o.type, foeTypes)?.kind;
+      const factor = hint === 'strong' ? 2 : hint === 'weak' ? 0.5 : hint === 'none' ? 0 : 1;
+      const score = move.power * factor;
+      if (!best || score > best.score) best = { id: o.id, score };
+    }
+    return best?.id;
   }
 
   private renderCalls(m: Extract<Mode, { m: 'calls' }>): HTMLElement[] {
@@ -641,9 +675,13 @@ export class CommandPanel {
     if (!ctx) return [];
     const slot = ctx.req.slots[m.picks.length] ?? 0;
     // One slot to fill (singles, or one faint in doubles) needs no slot letter.
+    // Two slots to fill name the Kindrel being replaced, not a slot letter (FIX2).
+    const out = ctx.view.own.active[slot];
     this.d.hud.prompt(
       ctx.req.slots.length > 1
-        ? bt('cmd.promptReplace', { slot: slotLabel(slot) })
+        ? bt('cmd.promptReplace', {
+            slot: out ? this.d.nameOf(out.uid, out.formId) : slotLabel(slot),
+          })
         : bt('cmd.promptReplaceOne'),
     );
     const bench = ctx.view.own.bench;

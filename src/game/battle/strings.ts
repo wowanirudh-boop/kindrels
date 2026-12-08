@@ -9,7 +9,7 @@ import { formatEntry, type ParamsOfEntry, type StringTable } from '../ui/strings
 export const BATTLE_EN = {
   // Command panel
   'cmd.prompt': 'What will {name} do?',
-  'cmd.promptReplace': 'Send in a Kindrel for {slot}.',
+  'cmd.promptReplace': 'Send in a Kindrel to replace {slot}.',
   'cmd.promptReplaceOne': 'Choose a Kindrel to send in.',
   'cmd.fight': 'Fight',
   'cmd.switch': 'Switch',
