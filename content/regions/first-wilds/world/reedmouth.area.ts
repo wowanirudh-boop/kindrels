@@ -84,6 +84,8 @@ export const AREA = defineArea({
     { edge: 'right', areaId: 'greatroot-fringe', offset: 0, range: [15, 18] },
   ],
   objects: [
+    { kind: 'npc', id: 'reedmouth-hall-watcher', x: 25, y: 10, facing: 'down' },
+    { kind: 'npc', id: 'reedmouth-net-mender', x: 12, y: 20, facing: 'down' },
     {
       kind: 'sign',
       id: 'town-sign',

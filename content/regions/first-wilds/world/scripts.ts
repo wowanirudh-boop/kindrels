@@ -43,6 +43,84 @@ export const FIRST_WILDS_HOOKS: readonly EnterAreaHook[] = [
 ];
 
 /*
+ * The region intro (track ENTRY-first-wilds): on the first entry into Wayhearth, the gate
+ * village, a short title card, then the gate warden walks up and says, in five short boxes,
+ * what the Wilds are like, the trouble now, where the healer is, where the first hall is and
+ * what to bring, and the first goal. It runs once: `first-wilds-intro-seen` is set at its end.
+ * It reads no story flag, so it plays however the player got here. The story track's region
+ * arrival (Steward Brae, at Emberroot) plays next door, as before.
+ */
+export const FIRST_WILDS_INTRO_FLAG = 'first-wilds-intro-seen';
+
+/** The greeter: the gate warden of Wayhearth. */
+export const FIRST_WILDS_GREETER = 'wayhearth-gate-warden';
+
+const GREETER_NAME = 'Gate warden Odile';
+
+/** The greeter's boxes in the intro: at most two short lines each. */
+export const FIRST_WILDS_INTRO_BOXES: readonly (readonly string[])[] = [
+  ['Welcome to the First Wilds! I’m Odile. I keep the gate.', 'This is Wayhearth, the first village inside.'],
+  ['Fire hills, ice, red desert and giant trees.', 'Kindrels began here. The oldest kinds still live wild.'],
+  [
+    'But we have trouble. Iron Fleet ships landed four days ago.',
+    'Their crews marched inland, toward the First Nest.',
+  ],
+  ['Tired Kindrels? Our healer stands by the big house,', 'just north of the road. Rest there any time.'],
+  [
+    'The first hall is in Emberroot, next door to the east.',
+    'It trains Fire. Bring Water, Terra or Rock types.',
+  ],
+];
+
+/** The first goal, said last, and the area it names. */
+export const FIRST_WILDS_FIRST_GOAL: readonly string[] = [
+  'Head east to Emberroot. The Order’s Steward meets every visitor there.',
+  'Then try the hall. Good luck!',
+];
+
+/** An `enterArea` trigger in the script engine's shape, with its guard. */
+export interface IntroTrigger {
+  id: string;
+  on: 'enterArea';
+  areaId: string;
+  region: RegionId;
+  when: string;
+  script: readonly EventCmd[];
+}
+
+const greet = (lines: readonly string[]): EventCmd => ({
+  cmd: 'say',
+  speaker: GREETER_NAME,
+  lines: [...lines],
+});
+
+/** The intro's commands (a shorthand `then` below, as the story scripts build an `if`). */
+const then: EventCmd[] = [
+  { cmd: 'fade', to: 'out', ms: 300 },
+  { cmd: 'say', lines: ['THE FIRST WILDS'] },
+  { cmd: 'say', lines: ['The oldest land in the world, where every Kindrel began.'] },
+  { cmd: 'fade', to: 'in', ms: 600 },
+  { cmd: 'face', actor: 'player', dir: 'right' },
+  { cmd: 'emote', actor: FIRST_WILDS_GREETER, emote: 'exclaim' },
+  { cmd: 'moveActor', actor: FIRST_WILDS_GREETER, path: ['down', 'down', 'down', 'left', 'left'] },
+  { cmd: 'face', actor: FIRST_WILDS_GREETER, dir: 'left' },
+  ...FIRST_WILDS_INTRO_BOXES.map(greet),
+  greet(FIRST_WILDS_FIRST_GOAL),
+  { cmd: 'moveActor', actor: FIRST_WILDS_GREETER, path: ['right', 'right', 'up', 'up', 'up'] },
+  { cmd: 'face', actor: FIRST_WILDS_GREETER, dir: 'down' },
+  { cmd: 'setFlag', flag: FIRST_WILDS_INTRO_FLAG },
+];
+
+export const FIRST_WILDS_INTRO: IntroTrigger = {
+  id: 'first-wilds-region-intro',
+  on: 'enterArea',
+  areaId: 'wayhearth',
+  region: 'first-wilds',
+  when: `!${FIRST_WILDS_INTRO_FLAG}`,
+  script: [{ cmd: 'if', when: `!${FIRST_WILDS_INTRO_FLAG}`, then }],
+};
+
+/*
  * Town services and townsfolk (track TOWNS): each district's healer, shop clerk and the people
  * who live and work there, as `interact` triggers. Lines that change with the story read only
  * First Wilds' own flags (`story/spine.ts`, `FW`), and never name what the player has not seen.
@@ -54,6 +132,101 @@ const ALLIANCE = 'first-wilds-alliance';
 const STORY_DONE = 'first-wilds-story-done';
 
 export const FIRST_WILDS_TOWNSFOLK: readonly TownTrigger[] = [
+  // Wayhearth: the gate village (track ENTRY-first-wilds). No hall; every line points somewhere.
+  T.healer(
+    'wayhearth',
+    'wayhearth-healer',
+    'Healer',
+    ['Welcome in! Long trip from the gate? Let me see your Kindrels.'],
+    ['All rested. Come back whenever they’re tired. It’s free.'],
+  ),
+  T.shop('wayhearth', 'wayhearth-shop-clerk', 'Shopkeeper', [
+    ['Orbs, salves and charms. Stock up here.', 'Emberroot sells the same, but my prices are friendlier.'],
+  ]),
+  T.folk('wayhearth', FIRST_WILDS_GREETER, GREETER_NAME, {
+    flag: NEST_HELD,
+    before: [
+      ['The healer stands by the big house north of the road.', 'The shop is the counter east of the plaza.'],
+      ['Emberroot is next door, east. Its hall trains Fire.', 'Water, Terra or Rock types do well there.'],
+      [
+        'Wild Kindrels live on Cinderfall Road, past Emberroot.',
+        'Walk through the dark ash scrub to meet them.',
+      ],
+    ],
+    after: [
+      [
+        'Word came down: the nest is safe again. Thank you.',
+        'The hall in Emberroot still waits, if you haven’t been.',
+      ],
+      ['The healer is by the big house north of the road. Rest whenever you need.'],
+    ],
+  }),
+  T.folk('wayhearth', 'wayhearth-porter', 'Porter', [
+    ['The healer stands by the big house, just up from the road.', 'Rest there free, as often as you like.'],
+    ['If your team falls in battle, you wake at the last town', 'where a healer looked after you.'],
+  ]),
+  T.folk('wayhearth', 'wayhearth-order-runner', 'Order runner', {
+    flag: STORY_DONE,
+    before: [
+      [
+        'I run messages for the Order. We keep the Wilds safe.',
+        'Our Steward is in Emberroot. She meets every visitor.',
+      ],
+      ['Be polite to her. She has had a hard week with the fleet.'],
+    ],
+    after: [
+      [
+        'The Steward says the Wilds are shared with your university now.',
+        'I run twice as many messages. Worth it.',
+      ],
+    ],
+  }),
+  T.folk('wayhearth', 'wayhearth-kid', 'Kid', [
+    ['Gran says Kindrels lived in the Wilds before people had names.', 'She says it like she remembers.'],
+    ['The vent in the plaza is the village hearth. It never goes out.', 'That’s why we’re called Wayhearth!'],
+  ]),
+  T.folk('wayhearth', 'wayhearth-hall-fan', 'Hall fan', [
+    [
+      'Emberroot Hall is the first hall. Elder Imre Vaskel trains Fire.',
+      'His team burns you slowly. Bring salves.',
+    ],
+    ['Water, Terra and Rock types hit Fire hard.', 'Grass, Ice, Bug and Metal types will struggle.'],
+  ]),
+  T.folk('wayhearth', 'wayhearth-lookout', 'Lookout', {
+    flag: NEST_HELD,
+    before: [
+      [
+        'Grey ships came round the cape four days ago. The Iron Fleet.',
+        'Their crews marched past us without a word.',
+      ],
+      [
+        'They took the cliff road to the First Nest, where young Kindrels hatch.',
+        'The Order is worried sick.',
+      ],
+    ],
+    after: [
+      ['The fleet’s crews left the nest. The hatchlings are safe.', 'I still watch the road. Old habit.'],
+    ],
+  }),
+  T.folk('wayhearth', 'wayhearth-catcher', 'Catcher', [
+    ['No wild Kindrels in the village. Too much foot traffic.', 'Try Cinderfall Road, east of Emberroot.'],
+    ['Walk through the dark ash scrub and they’ll find you.', 'Bring orbs. The shop here has plenty.'],
+  ]),
+  T.folk('wayhearth', 'wayhearth-spring-keeper', 'Spring keeper', [
+    ['The spring is warm all year. Badland Kindrels come to soak at dusk.'],
+    ['Look, but don’t swim. It’s their bath, not ours.'],
+  ]),
+  T.folk('wayhearth', 'wayhearth-traveller', 'Traveller', [
+    [
+      'On Cinderfall Road there’s a cairn with a rope line in it. Take it.',
+      'It lets you climb the old rope-holds.',
+    ],
+    [
+      'The road east goes Emberroot, Cinderfall Road, then the plains.',
+      'Stonecircle sits where every road meets.',
+    ],
+  ]),
+
   // Emberroot: the gate town on the badlands.
   T.healer(
     'emberroot',
@@ -387,4 +560,77 @@ export const FIRST_WILDS_TOWNSFOLK: readonly TownTrigger[] = [
       ],
     ],
   }),
+
+  // Hall pointers and extra townsfolk (track ENTRY-first-wilds): every town has six or more.
+  T.folk('emberroot', 'emberroot-hall-watcher', 'Hall watcher', [
+    [
+      'The hall is the big building north of the plaza. Elder Imre trains Fire.',
+      'Bring Water, Terra or Rock.',
+    ],
+    ['He wins slowly, with burns. Carry salves and don’t rush.'],
+  ]),
+  T.folk('mirror-lake', 'mirror-lake-hall-watcher', 'Hall watcher', [
+    ['The ice hall is on the north-east shore. Elder Ylva Morrow trains Ice.'],
+    ['Fire, Fighting, Rock and Metal types break ice.', 'Grass and Air types freeze fast in there.'],
+  ]),
+  T.folk('reedmouth', 'reedmouth-hall-watcher', 'Hall watcher', [
+    ['The hall is on the north side of town. Elder Oswin Tarrant trains Water.'],
+    ['Grass and Electric types do well against him.', 'Fire and Terra types sink.'],
+  ]),
+  T.folk('reedmouth', 'reedmouth-net-mender', 'Net mender', [
+    ['Reedmouth eats fish, sells fish and talks about fish.', 'We’re very proud of the fish.'],
+    [
+      'Rootgather is east, past the edge of the big forest.',
+      'Bring the grapple line. The roots there are tall.',
+    ],
+  ]),
+  T.folk('rootgather', 'rootgather-hall-watcher', 'Hall watcher', [
+    ['The hall is north of the plaza. Elder Maelis Thorne trains Grass.'],
+    ['Fire, Ice, Air, Poison and Bug types do well there.', 'Water and Terra types get tangled.'],
+  ]),
+  T.folk('rootgather', 'rootgather-traveller', 'Traveller', [
+    ['Heartwood is east: deep forest, still pools.', 'The great tree is north of it, the World Arena east.'],
+    ['Heartwood has a root-cellar stair down to the Glowroot Caverns.', 'The moss glows. Mind your step.'],
+  ]),
+
+  // Travellers on the routes (track ENTRY-first-wilds): tips, not battles.
+  T.folk('cinderfall-road', 'cinderfall-hiker', 'Hiker', [
+    ['The cairn by the road holds a grapple line. Take it, it’s for travellers.'],
+    ['With the line you can climb the rope-holds in the north.', 'They lead up to the First Nest.'],
+  ]),
+  T.folk('cinderfall-road', 'cinderfall-ash-picker', 'Ash picker', [
+    ['Wild Kindrels hide in the dark ash scrub. Walk through it slowly.'],
+    ['Emberroot’s healer is just west if you need a rest.'],
+  ]),
+  T.folk('dawnstep-plain', 'dawnstep-traveller', 'Traveller', [
+    ['Tall grass and flower meadows: the plain is full of wild Kindrels.'],
+    ['Stonecircle is east. Its hall trains Terra.', 'Water, Grass and Ice types do well there.'],
+  ]),
+  T.folk('rimewind-pass', 'rimewind-climber', 'Climber', [
+    ['The cliff ahead has rope-holds. A grapple line gets you up.', 'Mirror Lake is at the top.'],
+    ['Snowdrifts hide cold Kindrels. Wrap up warm.'],
+  ]),
+  T.folk('redrock-mesa', 'redrock-prospector', 'Prospector', [
+    ['Deep sand slows you down. Dune treads from Stonecircle help.'],
+    ['The Fossil Cliffs are up the south cliff. You’ll need a grapple line.'],
+  ]),
+  T.folk('brackwater-estuary', 'brackwater-wader', 'Wader', [
+    ['Nobody wades the channel. Get a reed skiff from the ferrywright in Stonecircle.'],
+    ['Reedmouth is on the far bank, and it has a healer.'],
+  ]),
+  T.folk('greatroot-fringe', 'greatroot-hiker', 'Hiker', [
+    ['That wall of roots needs a grapple line. Rootgather is past it.'],
+    ['Wild Kindrels hide in the ferns. The big trees keep it shady.'],
+  ]),
+  T.folk('heartwood', 'heartwood-traveller', 'Traveller', [
+    ['North of here is the Origin Tree. East is the World Arena.'],
+    [
+      'The root-cellar stair goes down to the Glowroot Caverns.',
+      'The moss down there glows. Mind your step.',
+    ],
+  ]),
+  T.folk('glacier-steps', 'glacier-steps-walker', 'Ice walker', [
+    ['The Steps go nowhere, but the Kindrels up here are strong.', 'Good place to train.'],
+    ['Mirror Lake’s healer is back down the path, south.'],
+  ]),
 ];

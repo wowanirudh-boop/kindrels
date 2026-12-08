@@ -5,10 +5,13 @@
  * plays to the end, so a scene left by a lost battle fires again. A scene that shares its hook
  * with the scene before it also fires as soon as its gate turns true, so the origin tree runs
  * from Rootstock to the resolution, and the championship into the handoff.
+ *
+ * The region intro (`FIRST_WILDS_INTRO`, the gate village's title card and greeter) comes
+ * first in the list. It is not a story scene: it reads no story flag and plays once.
  */
 import type { EventCmd, FlagExpr } from '../../../../src/contracts/story';
 import { setFlag, when, withSpeakerNames } from '../../../story/hub/script';
-import { FIRST_WILDS_HOOKS } from '../world/scripts';
+import { FIRST_WILDS_HOOKS, FIRST_WILDS_INTRO } from '../world/scripts';
 import { FIRST_WILDS_SCENE_HOOKS } from './hooks';
 import { speakerName } from './names';
 import { FIRST_WILDS_SCENES } from './spine';
@@ -25,7 +28,7 @@ export type FirstWildsWorldTrigger = {
 const seenFlag = (id: string) => `${id}-seen`;
 
 export function firstWildsStoryTriggers(): FirstWildsWorldTrigger[] {
-  const out: FirstWildsWorldTrigger[] = [];
+  const out: FirstWildsWorldTrigger[] = [{ ...FIRST_WILDS_INTRO, region: 'first-wilds' }];
   FIRST_WILDS_SCENES.forEach((s, i) => {
     const hookId = FIRST_WILDS_SCENE_HOOKS[s.id];
     const hook = FIRST_WILDS_HOOKS.find((h) => h.id === hookId);

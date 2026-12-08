@@ -67,6 +67,7 @@ export const AREA = defineArea({
     { edge: 'up', areaId: 'origin-tree', offset: -10, range: [28, 31] },
   ],
   objects: [
+    { kind: 'npc', id: 'heartwood-traveller', x: 6, y: 14, facing: 'down' },
     {
       kind: 'sign',
       id: 'wood-sign',

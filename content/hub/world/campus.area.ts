@@ -78,7 +78,7 @@ export const AREA = defineArea({
       to: { areaId: 'foundry-ward', warpId: 'hub-gate' },
       exit: 'left',
     },
-    { id: 'first-wilds-arch', x: 8, y: 21, to: { areaId: 'emberroot', warpId: 'hub-gate' }, exit: 'up' },
+    { id: 'first-wilds-arch', x: 8, y: 21, to: { areaId: 'wayhearth', warpId: 'hub-gate' }, exit: 'up' },
   ],
   gates: [
     {
@@ -142,7 +142,7 @@ export const AREA = defineArea({
       id: 'first-wilds-gate',
       x: 8,
       y: 21,
-      to: { areaId: 'emberroot', warpId: 'hub-gate' },
+      to: { areaId: 'wayhearth', warpId: 'hub-gate' },
       leadsTo: 'first-wilds',
       closedText:
         'The south-west lawn gate opens once the travel desk has booked a journey to the First Wilds.',

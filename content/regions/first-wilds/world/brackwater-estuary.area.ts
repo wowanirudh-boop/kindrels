@@ -55,6 +55,7 @@ export const AREA = defineArea({
     { edge: 'right', areaId: 'reedmouth', offset: 0, range: [15, 18] },
   ],
   objects: [
+    { kind: 'npc', id: 'brackwater-wader', x: 24, y: 14, facing: 'right' },
     {
       kind: 'sign',
       id: 'estuary-sign',

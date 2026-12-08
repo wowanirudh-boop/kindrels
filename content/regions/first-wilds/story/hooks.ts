@@ -116,11 +116,11 @@ export const FIRST_WILDS_OBJECTIVES: readonly ObjectiveDef[] = [
 
 /** English text for the objective keys, for the strings table (ui-ux owns the table). */
 export const FIRST_WILDS_OBJECTIVE_TEXT: Readonly<Record<string, string>> = {
-  'objective.first-wilds.arrive': 'Find out who keeps the Wilds, at Emberroot.',
-  'objective.first-wilds.nest': 'Follow the fleet’s crews up to the First Nest.',
-  'objective.first-wilds.camp': 'Regroup with the others at Stonecircle.',
-  'objective.first-wilds.fossils': 'Stop the fleet’s dig at the Fossil Cliffs.',
-  'objective.first-wilds.tree': 'Follow the cores to the Origin Tree.',
-  'objective.first-wilds.championship': 'Enter the championship at the World Arena.',
+  'objective.first-wilds.arrive': 'Head east to Emberroot and meet the Order’s Steward.',
+  'objective.first-wilds.nest': 'Climb to the First Nest, north of Cinderfall Road.',
+  'objective.first-wilds.camp': 'Regroup with the others at Stonecircle, east of Dawnstep Plain.',
+  'objective.first-wilds.fossils': 'Stop the fleet’s dig at the Fossil Cliffs, south of Redrock Mesa.',
+  'objective.first-wilds.tree': 'Follow the cores east to the Origin Tree, north of Heartwood.',
+  'objective.first-wilds.championship': 'Enter the championship at the World Arena, east of Heartwood.',
   'objective.first-wilds.handoff': 'Find Professor Ashdown at the World Arena.',
 };

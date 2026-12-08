@@ -1,7 +1,7 @@
 /**
- * Emberroot (world-regions draft §9): the volcanic-badlands town where the region gate from
- * the hub opens. The first hall stands on the north side; the road runs east into Cinderfall
- * Road.
+ * Emberroot (world-regions draft §9): the volcanic-badlands town east of Wayhearth, the gate
+ * village (track ENTRY-first-wilds moved the hub gate there). The first hall stands on the
+ * north side; the road runs west to Wayhearth and east into Cinderfall Road.
  */
 import { defineArea } from '../../../_lib';
 import { FIRST_WILDS_LEGEND } from './legend';
@@ -29,9 +29,9 @@ export const AREA = defineArea({
     'lbbbbbbbbbbbvHHHHHbPPPPPPPPPPPbbbbbbvHHHHHHbbbbl',
     'llbbbbbbbbbbbHHHHHbPPPPPPPPPPPbbbbbbbkkbkkkbbbll',
     'llbbbbbbbbbbbbbbbbbPPPPPPPPPPPbbbbbbbbbbbbbbbbbl',
-    'l__________________PPPPPPPPPPP__________________',
-    'g__________________PPPPPPPPPPP__________________',
-    'l__________________PPPPPPPPPPP__________________',
+    '___________________PPPPPPPPPPP__________________',
+    '___________________PPPPPPPPPPP__________________',
+    '___________________PPPPPPPPPPP__________________',
     'llbbbbb___bbbbbbbbbPPPPPPPPPPPbbbbbbb___bbzbzbll',
     'llbbbbb___bbbbbbbbbPPPPPPPPPPPbbbbbbb___bbbvbbbl',
     'lllbbbb___bbbbbbbbbbbbbbbbbbbbbbbbbbb___bbzbzbll',
@@ -82,14 +82,14 @@ export const AREA = defineArea({
     '                                                ',
   ],
   warps: [
-    { id: 'hub-gate', x: 0, y: 16, to: { areaId: 'campus', warpId: 'first-wilds-arch' }, exit: 'right' },
     { id: 'hall-door', x: 24, y: 7, to: { areaId: 'emberroot-hall', warpId: 'entrance' }, exit: 'down' },
   ],
-  seams: [{ edge: 'right', areaId: 'cinderfall-road', offset: 0, range: [15, 18] }],
-  gates: [
-    { id: 'to-hub', x: 0, y: 16, to: { areaId: 'campus', warpId: 'first-wilds-arch' }, leadsTo: 'hub' },
+  seams: [
+    { edge: 'left', areaId: 'wayhearth', offset: -4, range: [15, 18] },
+    { edge: 'right', areaId: 'cinderfall-road', offset: 0, range: [15, 18] },
   ],
   objects: [
+    { kind: 'npc', id: 'emberroot-hall-watcher', x: 27, y: 14, facing: 'up' },
     {
       kind: 'sign',
       id: 'town-sign',
