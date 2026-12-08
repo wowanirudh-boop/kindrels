@@ -70,7 +70,11 @@ Before, the Cradlewater healer stood outdoors beside a plain house and the shop 
 
 ## Checks
 
-See the DONE commit message for the final run.
+Final run, on the DONE commit:
+
+- `npm run check`: passes. Typecheck, lint, layers, purity and namescan are clean. 242 test files; 3694 tests passed, 8 expected fail (7 are the unconverted regions under rule a), 14 skipped (pre-existing).
+- `npm run build:e2e`: builds.
+- Playwright (`tests/e2e/world`, `slice`, `campaign`, `story`, `--trace off`, three viewports): 75 passed, 0 failed. 90 were skipped by the specs' own per-viewport `test.skip`, not by this track.
 
 - `npm run check`
 - `npm run build:e2e`
