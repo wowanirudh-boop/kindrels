@@ -2,6 +2,7 @@
  * Portwatch (world-regions draft §9): the port town. The bay on the west side is open water (the skiff comes in from Tideway Cut); the lighthouse holds the Glow Lantern. The doubles hall stands on the north block and a metro stair on the south-west.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { IRON_CAPITAL_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -87,6 +88,9 @@ const TOWN = defineArea({
   ],
   seams: [{ edge: 'left', areaId: 'tideway-cut', offset: 0, range: [12, 19] }],
   objects: [
+    // NPC-REGION: living NPCs and pickups.
+    { kind: 'npc', id: 'portwatch-fishwife', x: 30, y: 18, facing: 'left' },
+    pickup(6, 25, 'deep-salve', { hidden: true }),
     { kind: 'sign', id: 'town-sign', x: 13, y: 12, text: 'Portwatch.' },
     { kind: 'sign', id: 'hall-sign', x: 27, y: 10, text: 'Portwatch Hall: doubles.' },
     { kind: 'sign', id: 'lighthouse-sign', x: 33, y: 22, text: 'Lighthouse.' },
@@ -95,10 +99,10 @@ const TOWN = defineArea({
     { kind: 'sign', id: 'pier-sign', x: 5, y: 25, text: 'Fleet pier.' },
     { kind: 'npc', id: 'harbour-pilot', x: 10, y: 6, facing: 'left' },
     { kind: 'npc', id: 'portwatch-dockhand', x: 11, y: 26, facing: 'left' },
-    { kind: 'npc', id: 'portwatch-kid', x: 24, y: 24, facing: 'down' },
-    { kind: 'npc', id: 'portwatch-net-mender', x: 12, y: 15, facing: 'right' },
+    { kind: 'npc', id: 'portwatch-kid', x: 24, y: 24, facing: 'down', wander: { radius: 2 } },
+    { kind: 'npc', id: 'portwatch-net-mender', x: 12, y: 15, facing: 'right', wander: { radius: 1 } },
     { kind: 'npc', id: 'portwatch-lamp-keeper', x: 28, y: 13, facing: 'down' },
-    { kind: 'npc', id: 'portwatch-sailor', x: 40, y: 24, facing: 'left' },
+    { kind: 'npc', id: 'portwatch-sailor', x: 40, y: 24, facing: 'left', wander: { radius: 2 } },
   ],
   spawn: { x: 21, y: 15, facing: 'down' },
 });

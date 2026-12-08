@@ -2,6 +2,7 @@
  * The deep mines (track R7; world-regions draft §3.7): under Quarry Track. Only the antechamber by the quarry stair is lit; the galleries beyond are dark and need the Glow Lantern. The rubble gallery holds the walking habitat, the dig chamber six dig spots. The adit stair climbs to Quarry Track.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { IRON_CAPITAL_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -48,6 +49,9 @@ export const AREA = defineArea({
     { id: 'adit-stair', x: 37, y: 4, exit: 'down', to: { areaId: 'quarry-track', warpId: 'adit-stair' } },
   ],
   objects: [
+    // NPC-REGION: living NPCs and pickups.
+    pickup(2, 19, 'remedy-tonic'),
+    pickup(2, 25, 'summit-orb', { hidden: true }),
     { kind: 'dig', id: 'dig-1', x: 32, y: 14 },
     { kind: 'dig', id: 'dig-2', x: 35, y: 13 },
     { kind: 'dig', id: 'dig-3', x: 37, y: 16 },

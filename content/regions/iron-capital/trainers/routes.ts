@@ -50,6 +50,7 @@ interface RouteSpec {
   team: MemberSpec[];
   intro: string;
   defeat: string;
+  after?: string;
   at: readonly [number, number, TrainerSpot['facing']];
 }
 
@@ -64,6 +65,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['impkin', 'twigjab'],
       intro: 'New in the capital? The shift whistle means a battle. That was the whistle.',
       defeat: 'Fine. Clock in, clock out. Welcome to the Ward.',
+      after: 'Cinder Gate has a tutor by the notice board. Ask her about Strong and Weak hits.',
       at: [22, 15, 'left'],
     },
   ],
@@ -77,6 +79,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['lycespin', 'ignitad'],
       intro: 'Careful on the ash. It is warmer than it looks.',
       defeat: 'Hot ground, cool head. Good.',
+      after: 'The ash is warmest by the vents. That is where the fire Kindrels nap.',
       at: [24, 9, 'down'],
     },
     {
@@ -88,6 +91,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['impkin', 'twigjab', 'ignitad'],
       intro: 'I run messages between the furnaces. And I fight whoever is in the way.',
       defeat: 'I will take the long way round.',
+      after: 'Run the road north and you reach the stacks. Mind the Ministry yard.',
       at: [11, 18, 'right'],
     },
     {
@@ -99,6 +103,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['tektibun'],
       intro: 'The vents breathe every few minutes. So does my Kindrel. Watch.',
       defeat: 'You timed it better than the vents.',
+      after: 'The far corner of this road gets no visitors. Worth a look.',
       at: [36, 21, 'left'],
     },
   ],
@@ -112,6 +117,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['sedgejab', 'snugcheek'],
       intro: 'Bale, stack, battle. In that order, every day.',
       defeat: 'Knocked over like a bad stack.',
+      after: 'Grainhold is east. The co-op folk are kind to travellers.',
       at: [28, 15, 'down'],
     },
     {
@@ -123,6 +129,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['furlcoil', 'rushpip', 'fieldbore'],
       intro: 'Every hedge here was planted by hand. So were these three.',
       defeat: 'They grew well enough. You grew faster.',
+      after: 'Plains Kindrels love the long grass. Meadow Orbs work best on them.',
       at: [14, 10, 'right'],
     },
     {
@@ -134,6 +141,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['sparkflue', 'torchkin'],
       intro: 'We fire the bricks for the capital out here. Stand still.',
       defeat: 'Cracked in the kiln. It happens.',
+      after: 'Our bricks built the Citadel. Tell nobody I bragged.',
       at: [39, 10, 'left'],
     },
   ],
@@ -147,6 +155,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['twillow', 'tizzfly'],
       intro: 'I switch the points on this line. I can switch a battle too.',
       defeat: 'Wrong track. My mistake.',
+      after: 'The depot gates open at dusk. I count every cart that goes in.',
       at: [26, 15, 'down'],
     },
     {
@@ -158,6 +167,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['loamsnout', 'logcub'],
       intro: 'Soup is on at six. You have until then.',
       defeat: 'Come back for the soup at least.',
+      after: 'I cook for the depot Kindrels too. They eat better than the guards.',
       at: [17, 9, 'right'],
     },
     {
@@ -169,6 +179,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['lampip', 'twillow', 'tizzfly'],
       intro: 'The lists go up at dawn. Everyone here is nervous. Let me think of something else.',
       defeat: 'Thank you. That helped, oddly.',
+      after: 'Night porters hear things. The depot keeper by the gate is a good sort.',
       at: [20, 23, 'up'],
     },
   ],
@@ -182,6 +193,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['shoalgill', 'tarnewtle'],
       intro: 'Water up, water down, all day. Something different, please.',
       defeat: 'That was different. Thank you.',
+      after: 'The skiff crate is on the quay. Paddle south to reach Tideway Cut.',
       at: [34, 12, 'left'],
     },
   ],
@@ -195,6 +207,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['tektibun', 'ignitad'],
       intro: 'From up there the city looks small. From down here, so do you.',
       defeat: 'Taller than you look.',
+      after: 'From the top of a stack you see the whole capital. And the depots.',
       at: [19, 10, 'down'],
     },
     {
@@ -206,6 +219,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['lycespin', 'speckshell'],
       intro: 'Most of this is waste. Some of it is treasure. Which are you?',
       defeat: 'Treasure. Annoying treasure.',
+      after: 'Slag hides odd things. Check the corners of this field.',
       at: [32, 18, 'left'],
     },
     {
@@ -217,6 +231,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['impkin', 'twigjab', 'lycespin'],
       intro: 'The stacks have been loud all week. Something is going on in there.',
       defeat: 'Keep your head down near the stacks.',
+      after: 'Sweep, battle, sweep. Depot Row is east if you can stand the cold.',
       at: [14, 18, 'right'],
     },
   ],
@@ -230,6 +245,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['rubbun', 'tuffcub'],
       intro: 'Fire in the hole! No, wait, that is just me.',
       defeat: 'Dust settles. You are still standing.',
+      after: 'Deep sand slows you. The co-op in Grainhold lends Dune Treads.',
       at: [37, 8, 'down'],
     },
     {
@@ -241,6 +257,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['jotquoll', 'jetwisp'],
       intro: 'I measure everything twice. Let me measure you once.',
       defeat: 'Off by quite a lot.',
+      after: 'My maps say Quarrytown is due east. My maps are always right.',
       at: [26, 13, 'right'],
     },
     {
@@ -252,6 +269,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['rubbun', 'jaspling'],
       intro: 'Sand in the boots, sand in the food. Sand in this fight too.',
       defeat: 'Swept off.',
+      after: 'Dry country Kindrels hide in the scrub. Dune Orbs suit them.',
       at: [18, 21, 'up'],
     },
   ],
@@ -265,6 +283,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['tuffcub', 'jotquoll', 'rubbun'],
       intro: 'Half the capital is built from this pit. Test the foundations.',
       defeat: 'Solid work. Yours, not mine.',
+      after: 'Every stone in this town was cut by hand. Mine are the straight ones.',
       at: [29, 7, 'down'],
     },
   ],
@@ -278,6 +297,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['sumpcrawl', 'smudgelid'],
       intro: 'Ticket, please. No ticket? Battle, then.',
       defeat: 'Fine. Ride free. Just this once.',
+      after: 'Tickets, please. Oh, you have none. The lights are out anyway.',
       at: [17, 8, 'right'],
     },
     {
@@ -289,6 +309,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['sootflit', 'tenebrit'],
       intro: 'Strange folk sleep down the far tunnels lately. Not my business. You are.',
       defeat: 'Mind the far tunnels.',
+      after: 'The tunnels branch everywhere. Dig spots hide old finds.',
       at: [32, 16, 'left'],
     },
     {
@@ -300,6 +321,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['scrapmutt', 'sablepinch', 'smudgelid'],
       intro: 'A coin for a song, or a battle for free.',
       defeat: 'You can have the song as well.',
+      after: 'I sing louder when the trains run. Wait till you hear me then.',
       at: [25, 11, 'down'],
     },
   ],
@@ -313,6 +335,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['sedgejab', 'seedgaze', 'ryefawn'],
       intro: 'Grind slow, grind fine. Let us see how fine you are.',
       defeat: 'Fine flour. Very fine.',
+      after: 'Flour on the floor, battles on the mat. That is Grainhold.',
       at: [31, 10, 'left'],
     },
   ],
@@ -326,6 +349,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['silkchime', 'slinkpaw', 'scrapmutt'],
       intro: 'The tower bell has rung on time for two hundred years. Do not make me late.',
       defeat: 'Three minutes late. Worth it.',
+      after: 'Up the tower, the old horn still works. Nobody uses it.',
       at: [10, 10, 'right'],
     },
   ],
@@ -339,6 +363,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['tinsbill', 'cowlwhip'],
       intro: 'The tide gives me an hour. You get half of it.',
       defeat: 'The tide is turning anyway.',
+      after: 'The quays out here hold more than shells. Look on each one.',
       at: [29, 17, 'down'],
     },
     {
@@ -350,6 +375,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['sheenink', 'shockbarb'],
       intro: 'I dive for what the barges drop. Today I found you.',
       defeat: 'Back in the water for me.',
+      after: 'Portwatch is east across the water. Keep your skiff steady.',
       at: [23, 15, 'right'],
     },
     {
@@ -361,6 +387,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['lampip', 'nookfern', 'jamkit'],
       intro: 'I keep the light so ships come home. Let us see if you get home.',
       defeat: 'Safe harbour, then.',
+      after: 'My lamp guides the boats home. Your team guided you well.',
       at: [14, 6, 'down'],
     },
   ],
@@ -374,6 +401,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['zestink', 'shoalgill', 'nimbdip'],
       intro: 'Anything to declare? Your team, for instance.',
       defeat: 'Declared and cleared.',
+      after: 'Nothing to declare? Good. Portwatch’s hall is past the docks.',
       at: [32, 10, 'left'],
     },
   ],
@@ -387,6 +415,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['thrumbit', 'tumbhare'],
       intro: 'Measure once, cut once. The saw does not wait.',
       defeat: 'Blunt blade today.',
+      after: 'Timberfall is east. The kiln master there never lets a fire die.',
       at: [35, 10, 'down'],
     },
     {
@@ -398,6 +427,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['tickeen', 'sloethorn'],
       intro: 'Every tree cut here is one we planted. We give back. Do you?',
       defeat: 'You gave back plenty.',
+      after: 'Forest Kindrels hide in the ferns. Canopy Orbs catch them best.',
       at: [27, 16, 'right'],
     },
     {
@@ -409,6 +439,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['elmsprig', 'logcub', 'jetwisp'],
       intro: 'I ride the logs down the river. Balance is everything.',
       defeat: 'Fell in. Again.',
+      after: 'Logs float. I do not. Lesson learned.',
       at: [16, 18, 'up'],
     },
   ],
@@ -422,6 +453,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['tumbhare', 'urslow', 'elmsprig'],
       intro: 'The kiln hall up the hill burns my charcoal. Warm up with me first.',
       defeat: 'You are warm enough. Go up.',
+      after: 'Charcoal from these kilns heats half the city. Bring water moves.',
       at: [14, 9, 'right'],
     },
   ],
@@ -435,6 +467,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['tuffcub', 'jotquoll', 'speckshell'],
       intro: 'Down here, the lamp is your friend and the dark is not. Neither am I.',
       defeat: 'Keep your lamp lit.',
+      after: 'Keep your lantern lit. The dark seams go deeper than maps.',
       at: [24, 10, 'down'],
     },
     {
@@ -446,6 +479,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['rubbun', 'jaspling>jaspermaw'],
       intro: 'A good cut shows every face. Show me yours.',
       defeat: 'Flawless. Mostly.',
+      after: 'Raw stones look dull. Cut them, and they shine. Like you.',
       at: [31, 13, 'left'],
     },
     {
@@ -457,6 +491,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['jotquoll', 'conduray'],
       intro: 'Forty years in these galleries. I found one thing worth keeping. Meet it.',
       defeat: 'Still worth keeping. So are you.',
+      after: 'Tap the soft spots with a Survey Pick. Old finds sleep there.',
       at: [18, 11, 'right'],
     },
   ],
@@ -470,6 +505,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['jamkit', 'twillow', 'lithgaze>lithglyph'],
       intro: 'Nobody crosses in this weather without proving they can.',
       defeat: 'You can. Go carefully.',
+      after: 'The hatch on this pass drops into the bunkers. Go warm.',
       at: [18, 13, 'down'],
     },
     {
@@ -481,6 +517,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['lithgaze>lithglyph', 'nettlepuff', 'lycespin'],
       intro: 'I cut ice for the city’s cold stores. Sharp work.',
       defeat: 'Blunted.',
+      after: 'Ice cutting is slow work. The tarn never fully freezes.',
       at: [31, 23, 'left'],
     },
     {
@@ -492,6 +529,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['logcub', 'ebbpinch', 'twillow'],
       intro: 'My herd knows these paths blind. Do yours?',
       defeat: 'They do now.',
+      after: 'My herd knows this pass better than I do. Follow the tracks.',
       at: [13, 22, 'right'],
     },
   ],
@@ -505,6 +543,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['silkchime', 'illumite', 'sablepinch'],
       intro: 'These files were sealed for a reason. I forget which. Let us find out.',
       defeat: 'Reopen them, then. Carefully.',
+      after: 'The archive holds old depot records. Read them carefully.',
       at: [21, 14, 'down'],
     },
     {
@@ -516,6 +555,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       team: ['ulubell>ulushroud', 'threnwhelp', 'slinkpaw'],
       intro: 'People come down here to remember. Some come to forget. Which are you?',
       defeat: 'Remember this one, then.',
+      after: 'Every name on this wall was a Kindrel someone loved.',
       at: [13, 11, 'right'],
     },
   ],
@@ -537,6 +577,7 @@ export const IRON_CAPITAL_ROUTE_TRAINERS: readonly TrainerDef[] = IRON_CAPITAL_T
       team: t.team,
       intro: t.intro,
       defeat: t.defeat,
+      ...(t.after ? { after: t.after } : {}),
     }),
   ),
 );

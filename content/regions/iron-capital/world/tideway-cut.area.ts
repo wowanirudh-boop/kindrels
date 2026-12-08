@@ -2,6 +2,7 @@
  * Tideway Cut (track R7): the open water between the Canal Ward and the port. Everything here needs the Reed Skiff; the sandbars hold the walking habitat and the channel the water habitat. The east end runs into Portwatch.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { IRON_CAPITAL_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -47,7 +48,12 @@ export const AREA = defineArea({
     { edge: 'up', areaId: 'canal-ward', offset: 0, range: [14, 31] },
     { edge: 'right', areaId: 'portwatch', offset: 0, range: [12, 19] },
   ],
-  objects: [{ kind: 'sign', id: 'route-sign', x: 3, y: 13, text: 'Tideway Cut. Mind the barges.' }],
+  objects: [
+    // NPC-REGION: living NPCs and pickups.
+    pickup(19, 3, 'shore-orb', { qty: 2 }),
+    pickup(38, 23, 'deep-salve', { hidden: true }),
+    { kind: 'sign', id: 'route-sign', x: 3, y: 13, text: 'Tideway Cut. Mind the barges.' },
+  ],
   habitats: [
     { habitatId: 'tideway-flats', rect: [6, 5, 10, 6] },
     { habitatId: 'tideway-flats', rect: [22, 14, 12, 6] },

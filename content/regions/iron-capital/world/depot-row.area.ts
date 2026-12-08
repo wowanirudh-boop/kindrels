@@ -2,6 +2,7 @@
  * Depot Row (track R7): the conscription depots at the foot of the northern mountains. Snowbanks hold the walking habitat; the cliff band along the north edge is climbed with the Grapple Line to reach Frostline Pass. A bunker door leads underground.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { IRON_CAPITAL_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -97,6 +98,10 @@ export const AREA = defineArea({
     { edge: 'up', areaId: 'frostline-pass', offset: 0, range: [20, 25] },
   ],
   objects: [
+    // NPC-REGION: living NPCs and pickups.
+    { kind: 'npc', id: 'depot-keeper', x: 13, y: 11, facing: 'up' },
+    pickup(41, 5, 'frost-orb', { qty: 2 }),
+    pickup(1, 32, 'rekindle-spark', { hidden: true }),
     { kind: 'sign', id: 'route-sign', x: 3, y: 15, text: 'Depot Row.' },
     { kind: 'sign', id: 'depot-sign', x: 9, y: 11, text: 'Conscription depot.' },
     { kind: 'sign', id: 'climb-sign', x: 20, y: 5, text: 'Cliff: a line is needed.' },

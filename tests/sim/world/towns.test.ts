@@ -163,11 +163,15 @@ for (const [region, towns] of Object.entries(DISTRICTS)) {
         it('answers each person once, in lines that pass the tone lint and read only own flags', () => {
           const targets = here.map((t) => t.target as string);
           expect(new Set(targets).size, 'one trigger per person').toBe(targets.length);
+          // Flags read: the region's own, or its own crests (`hallWon`, track NPC-CORE's house rule).
           for (const t of town) {
             expect(lintScriptTone(t.script, { banned: STORY_BANNED_WORDS }), t.id).toEqual([]);
             for (const w of conditions(t.script))
               for (const flag of w.split(/[^a-z0-9-]+/).filter(Boolean))
-                expect(flag.startsWith(`${region}-`), `${t.id} reads ${flag}`).toBe(true);
+                expect(
+                  flag.startsWith(`${region}-`) || flag.startsWith(`hall-${region}-`),
+                  `${t.id} reads ${flag}`,
+                ).toBe(true);
           }
         });
 

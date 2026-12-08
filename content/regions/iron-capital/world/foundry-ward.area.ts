@@ -2,6 +2,7 @@
  * Foundry Ward (world-regions draft §9): the capital's forge district over the geothermal field, once the region gate. Since track ENTRY-iron-capital the hub arch opens on Cinder Gate, the village to the west. The metal hall (the region's first) stands on the north-east block, the metro stair on the south side; the avenues lead north to the geothermal routes, east to the Old Quarter and south to the Canal Ward.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { IRON_CAPITAL_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -92,6 +93,10 @@ const TOWN = defineArea({
     { edge: 'down', areaId: 'canal-ward', offset: 0, range: [18, 25] },
   ],
   objects: [
+    // NPC-REGION: living NPCs and pickups.
+    { kind: 'npc', id: 'foundry-mother', x: 8, y: 18, facing: 'right' },
+    { kind: 'npc', id: 'foundry-apprentice', x: 41, y: 9, facing: 'left' },
+    pickup(38, 25, 'keen-orb', { hidden: true }),
     { kind: 'sign', id: 'town-sign', x: 3, y: 13, text: 'Foundry Ward.' },
     { kind: 'sign', id: 'hall-sign', x: 33, y: 9, text: 'Foundry Hall: metal.' },
     { kind: 'sign', id: 'metro-sign', x: 24, y: 26, text: 'Metro: Foundry stop.' },
@@ -104,10 +109,10 @@ const TOWN = defineArea({
       text: 'North: Smelter Road, the great smokestacks and Depot Row.',
     },
     { kind: 'sign', id: 'yard-sign', x: 37, y: 25, text: 'Ore yard. Mind the steam vents.' },
-    { kind: 'npc', id: 'foundry-stoker', x: 12, y: 2, facing: 'down' },
-    { kind: 'npc', id: 'foundry-kid', x: 16, y: 17, facing: 'right' },
+    { kind: 'npc', id: 'foundry-stoker', x: 12, y: 2, facing: 'down', wander: { radius: 1 } },
+    { kind: 'npc', id: 'foundry-kid', x: 16, y: 17, facing: 'right', wander: { radius: 2 } },
     { kind: 'npc', id: 'foundry-welder', x: 38, y: 26, facing: 'left' },
-    { kind: 'npc', id: 'foundry-courier', x: 20, y: 10, facing: 'down' },
+    { kind: 'npc', id: 'foundry-courier', x: 20, y: 10, facing: 'down', wander: { radius: 2 } },
     { kind: 'npc', id: 'foundry-smith', x: 38, y: 10, facing: 'left' },
   ],
   spawn: { x: 2, y: 15, facing: 'right' },
