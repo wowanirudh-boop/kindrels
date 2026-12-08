@@ -27,6 +27,14 @@ export const beatFlag = (route: string): string => `first-wilds-beat-${route}`;
 const say = (speaker: string | undefined, ...lines: string[]): EventCmd =>
   speaker ? { cmd: 'say', speaker, lines } : { cmd: 'say', lines };
 
+/** An `if` command (shorthand `then`, so the linter does not read it as a thenable). */
+const ifCmd = (when: FlagExpr, then: EventCmd[], otherwise: EventCmd[]): EventCmd => ({
+  cmd: 'if',
+  when,
+  then,
+  else: otherwise,
+});
+
 function beat(route: string, when: FlagExpr, script: EventCmd[]): RouteBeat {
   const seen = beatFlag(route);
   const gate = `(${when}) && !${seen}`;
@@ -36,7 +44,7 @@ function beat(route: string, when: FlagExpr, script: EventCmd[]): RouteBeat {
     on: 'enterArea',
     areaId: route,
     when: gate,
-    script: [{ cmd: 'if', when: gate, then: [{ cmd: 'setFlag', flag: seen }, ...script], else: [] }],
+    script: [ifCmd(gate, [{ cmd: 'setFlag', flag: seen }, ...script], [])],
   };
 }
 

@@ -14,7 +14,7 @@ placeholders until the environment art follows the creature style (owner gate M2
 | Area                                                                                          | Kind, climate       | Size    | Role                                                                                                                                                                                                           |
 | --------------------------------------------------------------------------------------------- | ------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `wayhearth`                                                                                   | town, hot           | 40 × 26 | Region gate (track ENTRY-first-wilds): a friendly village with no hall and no wild grass. Healer, shop, hot spring, ten people with lines; the region intro plays here once. Road east into Emberroot.         |
-| `emberroot`                                                                                   | town, hot           | 48 × 32 | First hall town, east of Wayhearth; the fire hall on the north side. Volcanic badlands: basalt, lava pools, ember vents.                                                                                       |
+| `emberroot`                                                                                   | town, hot           | 48 × 32 | First hall town, east of Wayhearth: a forge town round the Old Hearth crater, a lava channel crossed by a causeway, the fire hall on a basalt shelf to the north-east (TOWNLIFE).                              |
 | `cinderfall-road`                                                                             | route 1, hot        | 60 × 36 | First route, [40, 120]. East-west road; the Grapple Line lies in a cairn beside it. A climb wall in the north leads to the First Nest.                                                                         |
 | `first-nest`                                                                                  | landmark, hot       | 40 × 30 | Caldera ring of twig-wall around a shell floor; open to the south. [180, 280].                                                                                                                                 |
 | `dawnstep-plain`                                                                              | route 2, plains     | 60 × 36 | Ancient grassland: tall grass and a flower meadow, a pond in the north-east. [100, 180].                                                                                                                       |
@@ -132,9 +132,11 @@ need no story.
 
 ## Weak spots
 
-- Maps are generated and then hand-checked: they are readable and fully connected but
-  repetitive (broad trails, blob-shaped patches). Environment art and a layout pass can follow.
-- Towns have no interiors other than the halls; houses are solid blocks with roofs.
+- Route maps are generated and then hand-checked: readable and fully connected but broad.
+  Towns were redrawn by hand in track TOWNLIFE-first-wilds (`planning/townlife-first-wilds/`):
+  each has its own shape, landmark, building kit, mending house, store and one enterable home
+  (`world/interiors.ts`); each route has a person and a one-time beat (`world/beats.ts`); each
+  town has a quest (`world/quests.ts`).
 - The hub's travel desk does not book a First Wilds expedition yet: advanced regions unlock
   by order, which the desk script (the hub's, not this track's) must handle.
 - `src/game/world/sliceEntry.ts` registers only Tidewater's habitats, triggers and travel
