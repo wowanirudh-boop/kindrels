@@ -130,16 +130,32 @@ export function regionTally(src: CatalogSource, regionId: RegionId): RegionTally
   return { regionId, forms: tallyForms(src, ids), families: { caught, total } };
 }
 
-/** Totals over every form (x/800 in the full game). */
+/**
+ * The national catalog (track CATALOG): every form some regional catalog lists (800 in the full
+ * game), plus any form outside the catalogs the player has seen or caught (a pilot extra such as
+ * the old campus partners), so nothing the player owns is hidden. With no regional catalogs in the
+ * database, every form.
+ */
+export function nationalForms(src: Pick<CatalogSource, 'db' | 'seen' | 'caught'>): Set<FormId> {
+  const { db } = src;
+  if (db.catalogs.size === 0) return new Set(db.forms.keys());
+  const out = new Set<FormId>();
+  for (const c of db.catalogs.values())
+    for (const id of [...c.exclusive, ...c.shared]) if (db.forms.has(id)) out.add(id);
+  for (const id of [...src.seen, ...src.caught]) if (db.forms.has(id)) out.add(id);
+  return out;
+}
+
+/** Totals over the national catalog (x/800 in the full game). */
 export function overallTally(src: CatalogSource): Tally {
-  return tallyForms(src, src.db.forms.keys());
+  return tallyForms(src, nationalForms(src));
 }
 
 /** The forms that pass the filter, in index order. */
 export function filterForms(src: CatalogSource, f: CatalogFilter, all = formsInOrder(src.db)): FormDef[] {
-  const inRegion = f.region === 'all' ? null : regionForms(src, f.region);
+  const inRegion = f.region === 'all' ? nationalForms(src) : regionForms(src, f.region);
   return all.filter((form) => {
-    if (inRegion && !inRegion.has(form.id)) return false;
+    if (!inRegion.has(form.id)) return false;
     if (f.stage !== 'all' && form.stage !== f.stage) return false;
     const st = statusOf(src, form.id);
     if (f.status === 'known' ? st === 'unseen' : f.status !== 'all' && st !== f.status) return false;

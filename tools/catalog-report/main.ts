@@ -7,6 +7,7 @@
  * obtainable in every region whose catalog lists it, and catalysts count as available
  * everywhere (`RegionSources.items` left out).
  */
+import { CATALOG_EXTRA_FAMILIES } from '../../content/catalog/regions';
 import { CONTENT } from '../../content/index';
 import type { ObtainMethod } from '../../src/contracts/form';
 import type { FormId } from '../../src/contracts/ids';
@@ -15,13 +16,24 @@ import {
   type RegionSources,
   wildSourcesFromHabitats,
 } from '../../src/engine/progression/validators';
+import { regionPacks } from '../../src/game/campaign/regions';
 import { buildCatalogReport } from './report';
 
 /** Obtain methods treated as a placement in every region that catalogs the form. */
 export const PLACED_OBTAIN_METHODS: readonly ObtainMethod[] = ['gift', 'excavation', 'starter', 'legendary'];
 
+/** The forms outside the catalog by design: every form of a family bound to no plan slot. */
+export function outsideForms(): Set<FormId> {
+  return new Set(CATALOG_EXTRA_FAMILIES.flatMap((id) => CONTENT.families.get(id)?.forms ?? []));
+}
+
+/** Every habitat: the registry's and the region packs' (the registry has none of its own yet). */
+export function allHabitats() {
+  return [...CONTENT.habitats.values(), ...[...regionPacks().values()].flatMap((p) => p.habitats)];
+}
+
 export function contentSources(): RegionSources[] {
-  const wild = wildSourcesFromHabitats(CONTENT.habitats.values());
+  const wild = wildSourcesFromHabitats(allHabitats());
   const out: RegionSources[] = [];
   for (const catalog of CONTENT.catalogs.values()) {
     const placed = [...catalog.exclusive, ...catalog.shared].filter((id) =>
@@ -39,10 +51,13 @@ export function contentCatalogReport(): string {
     db: CONTENT,
     rules: FULL_CATALOG_RULES,
     sources: contentSources(),
+    outside: outsideForms(),
     title: 'Catalog report: registered content',
     notes: [
       'Wild sources come from habitats; gift, excavation, starter and legendary forms count as placed in every region that catalogs them.',
       'Catalysts count as available in every region until item placement has a contract.',
+      'Habitats come from the region packs (content/regions/*/habitats).',
+      'Forms outside the catalog: the families bound to no catalog plan slot (pilot extras); not counted in the 800.',
     ],
   });
 }

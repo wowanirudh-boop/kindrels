@@ -1,4 +1,6 @@
 /** All catalog validators in one call (track CP1). An empty list means the catalog passes. */
+
+import type { FormId } from '../../../contracts/ids';
 import { type CatalogRules, type CatalogView, validateCatalogCounts } from './catalogCounts';
 import { validateEvolutionGraph } from './evolutionGraph';
 import type { CatalogIssue } from './issues';
@@ -12,11 +14,13 @@ export interface ValidateCatalogOptions {
   sources?: readonly RegionSources[];
   /** Also check level learnset band coverage (default true). */
   learnsets?: boolean;
+  /** Forms outside the catalog by design (not counted; see `CatalogCountOptions`). */
+  outside?: ReadonlySet<FormId>;
 }
 
 export function validateCatalog(db: CatalogView, options: ValidateCatalogOptions): CatalogIssue[] {
   return [
-    ...validateCatalogCounts(db, options.rules),
+    ...validateCatalogCounts(db, options.rules, options.outside ? { outside: options.outside } : {}),
     ...validateEvolutionGraph(db),
     ...validateStatTotals(db),
     ...validateObtainability(db, options.sources ?? []),
