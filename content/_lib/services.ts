@@ -44,7 +44,10 @@ export const SERVICE_NPCS = {
   careFolk: ['visitor', 'resident'],
   clerk: 'shop-clerk',
   storeFolk: ['shopper'],
-  /** The mending house's move coach (track ECON): trains mastery up to the training cap. */
+  /**
+   * The mending house's coach: trains move mastery up to the training cap (track ECON) and
+   * runs the combo workshop (track gap-combos).
+   */
   coach: 'coach',
 } as const;
 

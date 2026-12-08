@@ -149,7 +149,10 @@ export const STARTING_ITEMS: Readonly<Record<string, number>> = {
   'mending-salve': 3,
   'rekindle-spark': 1,
 };
-/** The player's Calls (GDD §18: all eight; track CLASS added Brace, Disrupt and Recover). */
+/**
+ * The player's Calls (GDD §18: all eight). Track CLASS added Brace, Disrupt and Recover; track
+ * gap-combos added Coordinate (2 CP, doubles only: the cooperative combo, GDD v0.59).
+ */
 export const PLAYER_CALLS: readonly CallId[] = [
   'analyse',
   'focus',
@@ -159,6 +162,8 @@ export const PLAYER_CALLS: readonly CallId[] = [
   'brace',
   'disrupt',
   'recover',
+  // Track gap-combos.
+  'coordinate',
 ] as CallId[];
 /**
  * The capture level ceiling where no level band applies (no penalty); otherwise trainer

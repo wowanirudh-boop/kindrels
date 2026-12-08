@@ -21,6 +21,7 @@ import { typeChip } from '../../types';
 import type { ScreenCtx } from '../host';
 import { st } from '../strings';
 import { lockBanner, subhead } from '../widgets';
+import { comboCreateSection } from './comboWorkshop';
 import { moveCost, rankOf } from './common';
 
 type SortKey = 'learned' | 'type' | 'cost' | 'mastery';
@@ -285,6 +286,6 @@ export function combosTab(ctx: ScreenCtx, k: Kindrel): HTMLElement {
     rows.length
       ? h('ul', { class: 'kr-library' }, ...rows)
       : h('p', { class: 'kr-muted' }, st('combos.none')),
-    h('p', { class: 'kr-muted' }, st('combos.workshop')),
+    comboCreateSection(ctx, k, (ctx.params as { workshop?: boolean } | undefined)?.workshop === true),
   );
 }
