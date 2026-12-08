@@ -9,7 +9,7 @@
 import { defineArea, withServices } from '../../../_lib';
 import { pickup } from '../../../_lib/pickups';
 import { HOME_DOOR } from './rooms';
-import { townLegend, withRoofs } from './townkit';
+import { townLegend } from './townkit';
 
 const GROUND = [
   '############################################',
@@ -60,7 +60,6 @@ const TOWN = defineArea({
     },
   ),
   ground: GROUND,
-  overhead: withRoofs(GROUND),
   warps: [
     { id: 'vent-stair', x: 6, y: 24, to: { areaId: 'lava-tubes', warpId: 'sunspire-vent' }, exit: 'up' },
     { id: HOME_DOOR, x: 36, y: 23, to: { areaId: 'sunspire-lodge', warpId: 'entrance' }, exit: 'down' },

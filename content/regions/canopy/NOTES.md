@@ -10,7 +10,7 @@ signs, orange dig spots, red squares warps and gates).
 
 | Area                                 | Kind, climate       | Size         | Role                                                                                                                                                                                                                                              |
 | ------------------------------------ | ------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `mossgate`                           | town, forest        | 34 × 24      | Gate village from the hub (track ENTRY-canopy): no hall, no wild grass. Gate ranger (intro), mending house by the arch (red roof), store (blue roof) by the moss pond. A lane rings the pond; the trail runs east to Rootfall.                  |
+| `mossgate`                           | town, forest        | 34 × 24      | Gate village from the hub (track ENTRY-canopy): no hall, no wild grass. Gate ranger (intro), mending house by the arch (red roof), store (blue roof) by the moss pond. A lane rings the pond; the trail runs east to Rootfall.                    |
 | `rootfall`                           | town, forest        | 44 × 30      | First hall town, west end of the main street joins Mossgate. Ranger's rack: Grapple Line. Bug/grass hall door at the north end.                                                                                                                   |
 | `fernroot-trail`                     | route, forest       | 56 × 26      | First route, [40, 100]. Three fern-undergrowth patches.                                                                                                                                                                                           |
 | `broadgrass-savanna`                 | route, plains       | 60 × 28      | [60, 120]. Three tall-grass patches.                                                                                                                                                                                                              |
@@ -118,4 +118,3 @@ quay and its piers; Sinkward: a crescent round the sinkhole; Sunspire: terraces 
 sun-dial). Every mending house and store has its own room (`world/rooms.ts`), and five more
 rooms can be entered (`CANOPY_HOME_AREAS`). Each town has a side quest started by a local
 (`world/quests.ts`) and each route a story beat. Details: `planning/townlife-canopy/STATUS.md`.
-

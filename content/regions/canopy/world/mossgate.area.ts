@@ -9,7 +9,7 @@
  */
 import { defineArea, withServices } from '../../../_lib';
 import { pickup } from '../../../_lib/pickups';
-import { townLegend, withRoofs } from './townkit';
+import { townLegend } from './townkit';
 
 const GROUND = [
   'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
@@ -47,7 +47,6 @@ const TOWN = defineArea({
   // Moss-green leaf roofs over pale wattle walls.
   legend: townLegend({ house: 'house', houseColor: 0xc8b890, roofColor: 0x5a8a3a }),
   ground: GROUND,
-  overhead: withRoofs(GROUND),
   warps: [{ id: 'hub-gate', x: 0, y: 12, to: { areaId: 'campus', warpId: 'canopy-arch' }, exit: 'right' }],
   seams: [{ edge: 'right', areaId: 'rootfall', offset: 3, range: [11, 14] }],
   gates: [{ id: 'to-hub', x: 0, y: 12, to: { areaId: 'campus', warpId: 'canopy-arch' }, leadsTo: 'hub' }],

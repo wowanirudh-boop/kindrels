@@ -5,8 +5,9 @@
  * - `townLegend` gives a town its own house look and roof colour (the renderer tints roofs and
  *   walls by the legend colour, and `stilt-house`, `adobe-house`, `brick-building` and
  *   `church-ruin` change the building style), on top of the region legend.
- * - `withRoofs` lays a roof over every house tile that has another house tile below it, so a
- *   footprint of any size shows its roof and its front face.
+ * - A house footprint can be any size: the ground layer paints its roof on every row above the
+ *   front one, so town maps need no overhead roof layer (which costs frame rate: it is a second
+ *   baked layer drawn over the whole view).
  * - `room` builds an interior from an ASCII plan: one door (`D`) back to the town, people and
  *   signs marked by characters the room legend does not use.
  *
@@ -17,9 +18,6 @@ import { SERVICE_ENTRANCE } from '../../../_lib/services';
 import { CANOPY_LEGEND } from './legend';
 
 type Direction = 'up' | 'down' | 'left' | 'right';
-
-/** House characters in town maps: `H` the town's main house style, `h` its second style. */
-export const HOUSE_CHARS = ['H', 'h'] as const;
 
 export interface TownLook {
   /** The main house tile (`house`, `stilt-house`, `adobe-house`, `brick-building`, `church-ruin`). */
@@ -44,24 +42,6 @@ export function townLegend(look: TownLook, extra: Record<string, LegendEntry> = 
     r: { tile: 'roof', color: look.roofColor },
     ...extra,
   };
-}
-
-/**
- * An overhead layer with a roof over each house tile that has a house tile below it, merged
- * with `base` (a canopy layer, say), which wins where it has something.
- */
-export function withRoofs(ground: readonly string[], base?: readonly string[]): string[] {
-  const isHouse = (x: number, y: number) =>
-    (HOUSE_CHARS as readonly string[]).includes([...(ground[y] ?? '')][x] ?? '');
-  return ground.map((row, y) =>
-    [...row]
-      .map((_, x) => {
-        const b = [...(base?.[y] ?? '')][x];
-        if (b && b !== ' ' && b !== '.') return b;
-        return isHouse(x, y) && isHouse(x, y + 1) ? 'r' : ' ';
-      })
-      .join(''),
-  );
 }
 
 /** Finds every tile of `ch` in a plan. */

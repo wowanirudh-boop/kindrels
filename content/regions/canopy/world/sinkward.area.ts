@@ -10,7 +10,7 @@
 import { defineArea, withServices } from '../../../_lib';
 import { pickup } from '../../../_lib/pickups';
 import { HOME_DOOR } from './rooms';
-import { townLegend, withRoofs } from './townkit';
+import { townLegend } from './townkit';
 
 const GROUND = [
   'TTTTTTTTTTTTTTTTT____TTTTTTTTTTTTTTTTTTT',
@@ -58,7 +58,6 @@ const TOWN = defineArea({
     roofColor: 0xb0603a,
   }),
   ground: GROUND,
-  overhead: withRoofs(GROUND),
   warps: [
     {
       id: 'sinkhole-stair',
