@@ -55,6 +55,7 @@ export const AREA = defineArea({
     },
   ],
   objects: [
+    { kind: 'npc', id: 'scrub-traveller', x: 10, y: 16, facing: 'up' },
     { kind: 'npc', id: 'sand-walker', x: 12, y: 18, facing: 'right' },
     { kind: 'item', id: 'treads-bundle', x: 14, y: 18, itemId: 'dune-treads', via: 'npc' },
     { kind: 'sign', id: 'route-sign', x: 8, y: 12, text: 'Lee Scrub.' },

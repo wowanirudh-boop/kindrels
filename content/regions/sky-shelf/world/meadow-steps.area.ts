@@ -56,6 +56,8 @@ export const AREA = defineArea({
   ],
   seams: [{ edge: 'left', areaId: 'anchorrest', offset: 0, range: [12, 18] }],
   objects: [
+    { kind: 'npc', id: 'meadow-hiker', x: 6, y: 13, facing: 'down' },
+    { kind: 'npc', id: 'lift-traveller', x: 24, y: 23, facing: 'right' },
     { kind: 'sign', id: 'route-sign', x: 2, y: 11, text: 'Meadow Steps.' },
     { kind: 'sign', id: 'lift-sign', x: 26, y: 22, text: 'Wind lift: Kiln Atoll.' },
   ],

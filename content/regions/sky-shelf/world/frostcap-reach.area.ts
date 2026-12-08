@@ -64,6 +64,7 @@ export const AREA = defineArea({
   ],
   seams: [{ edge: 'right', areaId: 'lattice', offset: 0, range: [12, 18] }],
   objects: [
+    { kind: 'npc', id: 'frost-hiker', x: 40, y: 16, facing: 'left' },
     { kind: 'sign', id: 'route-sign', x: 24, y: 24, text: 'Frostcap Reach.' },
     { kind: 'sign', id: 'rim-sign', x: 25, y: 6, text: 'The rim: gravity falls.' },
   ],

@@ -59,6 +59,7 @@ export const AREA = defineArea({
     { id: 'lift-halo', x: 47, y: 4, to: { areaId: 'halo-spire', warpId: 'lift-shatter' }, exit: 'down' },
   ],
   objects: [
+    { kind: 'npc', id: 'isle-traveller', x: 40, y: 8, facing: 'down' },
     { kind: 'sign', id: 'route-sign', x: 9, y: 24, text: 'Shattered Isle.' },
     { kind: 'sign', id: 'hall-sign', x: 27, y: 9, text: 'Wyrmrest Hall: dragon.' },
     { kind: 'sign', id: 'lift-sign', x: 44, y: 7, text: 'Wind lift: Halo Spire.' },

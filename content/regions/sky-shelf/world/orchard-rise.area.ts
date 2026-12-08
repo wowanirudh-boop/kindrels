@@ -53,6 +53,8 @@ export const AREA = defineArea({
   ],
   seams: [{ edge: 'left', areaId: 'driftmere', offset: 0, range: [12, 18] }],
   objects: [
+    { kind: 'npc', id: 'trail-hiker', x: 5, y: 13, facing: 'down' },
+    { kind: 'npc', id: 'wall-climber', x: 24, y: 9, facing: 'right' },
     { kind: 'sign', id: 'route-sign', x: 2, y: 11, text: 'Orchard Rise.' },
     { kind: 'sign', id: 'wall-sign', x: 27, y: 11, text: 'The lift is up the wall.' },
   ],
