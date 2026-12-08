@@ -62,17 +62,20 @@ the habitat (hexfrost in the cold, and so on).
 
 | Region | Stage-2 slots | Stage-3 slots |
 | --- | --- | --- |
-| Tidewater | 24 | 4 |
+| Tidewater | 21 | 3 |
 | Terrace | 20 | 3 |
 | Starwell | 26 | 5 |
 | Fjord | 32 | 6 |
-| Canopy | 27 | 4 |
-| Sky Shelf | 20 | 4 |
+| Canopy | 25 | 3 |
+| Sky Shelf | 18 | 4 |
 | Iron Capital | 12 | 0 |
-| First Wilds | 40 | 7 |
+| First Wilds | 37 | 6 |
 
-Distinct forms now catchable wild: 110 of 345 stage-2 forms and 24 of 137 stage-3 forms (before:
-0 of 482). Evolved forms are under 10% of rolled encounters.
+(v2 numbers: underground habitats now take only forms whose brief lives underground, and the
+layer uses track CATALOG's regional catalogs.)
+
+Distinct forms now catchable wild: 108 of 345 stage-2 forms and 20 of 137 stage-3 forms, 128 in
+all (before: 0 of 482). Evolved forms are under 10% of rolled encounters.
 
 ### 4. Exploration EP
 
@@ -97,18 +100,50 @@ Results on this branch after merging `origin/main`: `npm run check` passes (262 
   coast has Axobrawl locked; on the campus plains the toast names it and the evolution screen
   offers Axobrawl, with the arid branch still locked.
 
+## v2 (integrator rulings of 8 Dec 2026)
+
+Rulings 1, 2, 4 and 5 confirmed the v1 choices. Done since:
+
+- **Ruling 3, `obtain`:** the 128 evolved forms the layer spawns list `['evolution', 'wild']`
+  (`content/families/*/data.ts`). The generator keeps it: `tools/family-data/wildEvolved.ts`
+  lists them and `build.ts` reads the list; `tests/sim/evolution/wildEvolved.test.ts` pins the
+  list and every evolved form's `obtain` to the layer. The per-region wild tests (canopy,
+  first-wilds, fjord, iron-capital, starwell, terrace) read the region pack (`regionPack(id)`);
+  "obtained wild must spawn here" now applies to forms obtained only wild (first stages), since an
+  evolved wild form may also come by evolution.
+- **Ruling 6:** Tidewater and the First Wilds export a full `*_CATALOG`
+  (`content/regions/{tidewater,first-wilds}/habitats/catalog.ts`), taken from track CATALOG's
+  `REGION_CATALOGS`. The evolved layer uses `CONTENT.catalogs` (the regional catalogs); the
+  stand-in evolution closure is gone. Merged `claude/gap-catalog`; its "every spawn is in its
+  region's catalog" check passes with the layer.
+- **Underground:** an underground habitat's evolved slots take only forms whose brief lives
+  underground (Fjord's region test caught the gap).
+- **Battle EP:** the growth card shows "+N EP toward evolution" under the XP bar
+  (`src/game/battle/growth.ts`, `GrowthEntry.ep`); e2e at 150% text on all three viewports
+  (`tests/e2e/slice/growth.spec.ts`).
+- **New-form EP:** a wild form no Kindrel of the player's has seen (met, caught, evolved
+  through, or is) gives every party Kindrel `EXPLORATION_EP.newForm` (1 EP) once
+  (`AfterBattle.firstSighting`, `SliceGame.hasSeenForm`), shown as a toast.
+- **Saved walking cap:** the walking-EP tracker lives in the trainer slice's optional `explore`
+  field (as NEWGAME's `profile`), so a reload keeps the per-area cap; a new region visit resets
+  it. No contract change: save-slice keys are a closed contract list.
+- **Screens:** the Catalog/Map world data (`src/game/ui/screens/map/regions.ts`) and the dev
+  slice entry (`src/game/world/sliceEntry.ts`) use the region packs (`allHabitats()`).
+
 ## Deferred
 
-- Battle EP has no on-screen number (the growth card shows XP only), so "shown the way battle EP
-  is shown" became a toast. Showing EP on the growth card would edit the battle view (combat UI).
-- `EXPLORATION_EP.newForm` (1 EP per newly seen form) is not wired: the game has no "seen in the
-  wild" event yet.
-- The walking cap is kept in memory, so a reload resets it (at most 10 EP per area again).
-- The catalog/map screens (`src/game/ui/screens/map/regions.ts`) read the authored habitat files
-  directly and do not list the evolved layer; `sliceEntry.ts` (dev entry) does neither.
-- `obtain` on the evolved forms is unchanged (see ruling 3).
+- Nothing from the v1 list. The `explore` tracker field could move into a contract-owned slice
+  if the integrator prefers (see below).
 
 ## Integrator ruling needed
+
+1. The walking-EP tracker is stored as an optional field of the game's trainer slice (no new
+   slice key, which would be a contract change). Keep it there, or add an `explore` slice key in
+   a `contract:` PR?
+2. First sighting counts a form as seen when any owned Kindrel met it in battle (the Catalog's
+   "seen" rule), so a form first met in a trainer battle gives no EP when later met wild.
+
+## v1 rulings asked (answered 8 Dec 2026)
 
 1. Day advance on a mending-house rest: is resting the right clock for the weather? (Alternative:
    a day per N steps walked.) The GDD does not define in-game days.
