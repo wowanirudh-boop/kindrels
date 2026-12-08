@@ -4,6 +4,7 @@
  * area has a master; placements stand on open tiles and keep the region reachable; the faction
  * battles and the championship inputs are complete.
  */
+
 import { describe, expect, it } from 'vitest';
 import { provenanceProblems } from '../../../../content/_lib/provenance';
 import { TIDEWATER_AREAS } from '../../../../content/regions/tidewater/region';
@@ -29,8 +30,8 @@ import { CONTENT_ID_PATTERN, type FactionId, type HallId } from '../../../../src
 import type { HallDef, TrainerDef } from '../../../../src/contracts/trainer';
 import { isArchetype } from '../../../../src/engine/ai/profiles';
 import { doctrineCtx, type FactionDoctrine, validateRegionHalls } from '../../../../src/engine/halls';
-import { aiTierFor, KIT_UNLOCK, kitTierFor, npcStage } from '../../../../src/engine/scaling';
-import { buildNpcTeam } from '../../../../src/engine/trainers';
+import { KIT_UNLOCK, kitTierFor, npcStage } from '../../../../src/engine/scaling';
+import { buildNpcTeam, npcAiTierOf } from '../../../../src/engine/trainers';
 import { checkReachability } from '../../../../src/engine/world/validate';
 import {
   AREAS,
@@ -144,7 +145,7 @@ describe('Tidewater trainer data', () => {
     for (const t of DEFS)
       for (let k = 0; k <= 7; k++) {
         const team = buildNpcTeam(t, ctx(k), deps);
-        expect(team.aiTier, `${t.id} k ${k}`).toBe(aiTierFor(t.role, k, 'normal'));
+        expect(team.aiTier, `${t.id} k ${k}`).toBe(npcAiTierOf(t, { k, difficulty: 'normal' }));
         expect(team.kitTier, `${t.id} k ${k}`).toBe(kitTierFor(t.role, k, 'normal'));
         expect(team.classId, `${t.id} k ${k}`).toBe(
           team.kitTier >= KIT_UNLOCK.classPerks ? t.classId : undefined,
@@ -163,7 +164,7 @@ describe('Tidewater trainer data', () => {
     };
     expect(tiers(route, 0)).toEqual([1, 0]);
     expect(tiers(route, 7)).toEqual([3, 7]);
-    expect(tiers(master, 0)).toEqual([2, 2]);
+    expect(tiers(master, 0)).toEqual([1, 2]); // the eased first leg (curve1)
     expect(tiers(master, 7)).toEqual([4, 9]);
     expect(tiers(champ, 0)).toEqual([3, 6]);
     expect(tiers(champ, 7)).toEqual([4, 9]);

@@ -32,7 +32,7 @@ import { entrantTrainerDef } from '../../../../src/engine/competition/entrant';
 import { generateEntrants, validateRoster } from '../../../../src/engine/competition/rosterGen';
 import { doctrineCtx } from '../../../../src/engine/halls';
 import { aiTierFor, KIT_UNLOCK, kitTierFor, npcStage } from '../../../../src/engine/scaling';
-import { buildNpcTeam } from '../../../../src/engine/trainers';
+import { buildNpcTeam, npcAiTierOf, npcLevelAt } from '../../../../src/engine/trainers';
 import { AREAS, CATALOG_FORMS, familyForms } from './fixture';
 
 const SEED = 20261207;
@@ -85,8 +85,8 @@ for (const k of [0, 7] as const)
     it('keeps every level inside the band, with the ace at the trainer’s position', () => {
       for (const t of TERRACE_TRAINERS) {
         const team = teams.get(t.id) as NpcTeam;
-        const lo = levelAt(band, t.relLevel[0]);
-        const hi = levelAt(band, t.relLevel[1]);
+        const lo = npcLevelAt(band, t.relLevel[0], t, { k, difficulty: 'normal' });
+        const hi = npcLevelAt(band, t.relLevel[1], t, { k, difficulty: 'normal' });
         expect(ace(t.id), t.id).toBeGreaterThanOrEqual(lo);
         expect(ace(t.id), t.id).toBeLessThanOrEqual(hi);
         for (const kin of team.kindrels) {
@@ -139,7 +139,7 @@ for (const k of [0, 7] as const)
     it('sets AI tier and kit from the completed-region count, with the class from kit 2', () => {
       for (const t of TERRACE_TRAINERS) {
         const team = teams.get(t.id) as NpcTeam;
-        expect(team.aiTier, t.id).toBe(aiTierFor(t.role, k, 'normal'));
+        expect(team.aiTier, t.id).toBe(npcAiTierOf(t, { k, difficulty: 'normal' }));
         expect(team.kitTier, t.id).toBe(kitTierFor(t.role, k, 'normal'));
         expect(team.classId, t.id).toBe(team.kitTier >= KIT_UNLOCK.classPerks ? t.classId : undefined);
       }
@@ -151,7 +151,7 @@ for (const k of [0, 7] as const)
         }
       if (k === 0) {
         expect(teams.get('te-barley-gudrun' as TrainerId)?.kitTier).toBe(0);
-        expect(teams.get('te-hall-stepvale-master' as TrainerId)?.aiTier).toBe(2);
+        expect(teams.get('te-hall-stepvale-master' as TrainerId)?.aiTier).toBe(1); // the eased first leg (curve1)
         expect(teams.get(TERRACE_CHAMPION.id)?.aiTier).toBe(3);
       } else {
         expect(teams.get('te-barley-gudrun' as TrainerId)?.kitTier).toBe(7);

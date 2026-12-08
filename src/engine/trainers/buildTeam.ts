@@ -4,7 +4,7 @@
  * `relLevel`, the stage from `storyPos`, the kit from the kit tier, and every Kindrel from the
  * Kindrel pipeline. The result is deterministic for a save seed and trainer.
  */
-import { bandFor } from '../../contracts/bands';
+import { bandFor, type LevelBand, levelAt } from '../../contracts/bands';
 import type { ContentDb } from '../../contracts/content';
 import type { FormDef } from '../../contracts/form';
 import {
@@ -32,6 +32,7 @@ import {
   kitTierFor,
   movesetKitTier,
   NPC_HEAL_ITEMS,
+  type NpcAiTier,
   type NpcKitTier,
   npcExpertisePoints,
   npcMemberLevel,
@@ -184,6 +185,26 @@ export function isFirstLeg(
   );
 }
 
+/** The AI tier a trainer's built team gets: the scaling table's, capped in the first leg. */
+export function npcAiTierOf(
+  trainer: Pick<TrainerDef, 'role' | 'storyPos'>,
+  ctx: Pick<ScalingCtx, 'k' | 'difficulty'>,
+): NpcAiTier {
+  const t = aiTierFor(trainer.role, ctx.k, ctx.difficulty);
+  return (isFirstLeg(trainer, ctx) ? Math.min(t, FIRST_LEG_AI_TIER_MAX) : t) as NpcAiTier;
+}
+
+/** The level at band position `pos` for this trainer (eased in the first leg), as members get it. */
+export function npcLevelAt(
+  band: LevelBand,
+  pos: number,
+  trainer: Pick<TrainerDef, 'storyPos'>,
+  ctx: Pick<ScalingCtx, 'k' | 'difficulty'>,
+): number {
+  const l = levelAt(band, pos);
+  return isFirstLeg(trainer, ctx) ? scaleLevel(l, FIRST_LEG_LEVEL_PERMILLE) : l;
+}
+
 /**
  * Builds a trainer's team for a battle. Throws `NpcTeamError` on bad data, including two
  * members that resolve to the same form.
@@ -194,8 +215,7 @@ export function buildNpcTeam(trainer: TrainerDef, ctx: ScalingCtx, deps: NpcTeam
   const rng = (deps.createRng ?? createRng)(teamSeed(ctx.saveSeed, trainer.id));
   const band = ctx.band ?? bandFor(ctx.k);
   const firstLeg = isFirstLeg(trainer, ctx);
-  const baseTier = aiTierFor(trainer.role, ctx.k, ctx.difficulty);
-  const aiTier = (firstLeg ? Math.min(baseTier, FIRST_LEG_AI_TIER_MAX) : baseTier) as typeof baseTier;
+  const aiTier = npcAiTierOf(trainer, ctx);
   const kit = kitTierFor(trainer.role, ctx.k, ctx.difficulty);
   const regionId = trainer.regionId === 'global' ? ctx.regionId : trainer.regionId;
   if (regionId === undefined) throw new NpcTeamError(`trainer "${trainer.id}" needs ctx.regionId`);

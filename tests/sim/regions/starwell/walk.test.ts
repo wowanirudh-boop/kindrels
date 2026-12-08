@@ -5,6 +5,7 @@
  * field trainers below the next hall master, hall masters rising, and the championship on top.
  * It then generates the 64-entrant field from the region's data and runs the roster validators.
  */
+
 import { describe, expect, it } from 'vitest';
 import { CONTENT } from '../../../../content/index';
 import { STARWELL_HABITATS } from '../../../../content/regions/starwell/habitats/wild';
@@ -30,7 +31,7 @@ import {
   type RosterFamily,
   validateRoster,
 } from '../../../../src/engine/competition';
-import { buildNpcTeam } from '../../../../src/engine/trainers';
+import { buildNpcTeam, npcLevelAt } from '../../../../src/engine/trainers';
 import { AREA_OF, CATALOG_FORMS, compileAll, familyForms, nextMaster, TRAINERS } from './_region';
 
 const REGION = 'starwell' as RegionId;
@@ -74,8 +75,10 @@ for (const k of [0, 7])
       for (const t of walk) {
         const team = built.get(t.id) as NpcTeam;
         const lv = ace(team);
-        expect(lv, t.id).toBeGreaterThanOrEqual(levelAt(band, t.relLevel[0]));
-        expect(lv, t.id).toBeLessThanOrEqual(levelAt(band, t.relLevel[1]));
+        expect(lv, t.id).toBeGreaterThanOrEqual(
+          npcLevelAt(band, t.relLevel[0], t, { k, difficulty: 'normal' }),
+        );
+        expect(lv, t.id).toBeLessThanOrEqual(npcLevelAt(band, t.relLevel[1], t, { k, difficulty: 'normal' }));
         for (const x of team.kindrels) {
           expect(x.level, t.id).toBeLessThanOrEqual(lv);
           expect(x.level, t.id).toBeGreaterThanOrEqual(band.lo);
