@@ -173,7 +173,7 @@ describe('the Fjord Isles intro', () => {
     const card = FJORD_INTRO_SCRIPT[1];
     expect(card?.cmd).toBe('say');
     expect(card?.speaker).toBeUndefined();
-    expect((card?.lines as string[] | undefined)?.[0]).toContain('FJORD ISLES');
+    expect((card?.lines as string[] | undefined)?.[0]).toBe('The Fjord Isles.');
     expect(FJORD_INTRO_SCRIPT[2]).toMatchObject({ cmd: 'fade', to: 'in' });
   });
 

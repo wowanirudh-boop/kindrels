@@ -118,7 +118,7 @@ const sayBox = (speaker: string | undefined, ...lines: string[]): EventCmd =>
  */
 export const FJORD_INTRO_SCRIPT: readonly EventCmd[] = [
   { cmd: 'fade', to: 'out', ms: 400 },
-  sayBox(undefined, 'THE FJORD ISLES', 'Cold sea, tall cliffs, and a lighthouse gone dark.'),
+  sayBox(undefined, 'The Fjord Isles.', 'Cold sea, tall cliffs, and a lighthouse gone dark.'),
   { cmd: 'fade', to: 'in', ms: 400 },
   sayBox(GREETER, 'Welcome to the Fjord Isles! I’m Brenna.', 'I keep the gate here in Gullwick.'),
   sayBox(GREETER, 'Out here it’s islands, cliffs and cold water.', 'Boats get you most places.'),
