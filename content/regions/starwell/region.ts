@@ -70,6 +70,8 @@ export const STARWELL_AREAS = [
   'wayspring-spring-house',
   'oasis-rest-well-house',
   'canyonmouth-rope-hall',
+  'grassreach-lamp-workshop',
+  'fogwharf-lighthouse',
 ] as const;
 
 /**
