@@ -185,6 +185,12 @@ export class WorldScene extends Phaser.Scene {
       paused: () => this.systems?.busy() === true || this.warm !== null,
       // A beaten trainer steps aside like a wanderer (PERFBAL; speedrun-g: one stood on a 1-tile path).
       mayYield: (_area, id) => Boolean(this.flagsNow?.()[trainerDefeatedFlag(id)]),
+      // People with a `when` (track TOWNLIFE-CORE) are there only while it holds.
+      present: (areaId, id) => {
+        const a = this.areas.lookup(areaId);
+        const o = a?.objects.find((x) => x.kind === 'npc' && x.id === id);
+        return !a || o?.kind !== 'npc' || o.when === undefined || this.whenHolds(a, o.when);
+      },
       seed: data.wanderSeed ?? 0,
     });
     this.attachSystems(data.systems ?? fixtureSystemsFromUrl());
@@ -475,6 +481,7 @@ export class WorldScene extends Phaser.Scene {
     if (this.objectsMs >= 250) {
       this.objectsMs = 0;
       for (const v of this.views.values()) v.refreshObjects();
+      this.refreshPresence();
     }
     this.drawPlayer();
     if (!this.systems?.busy()) this.actors.release(this.time.now);
@@ -592,12 +599,27 @@ export class WorldScene extends Phaser.Scene {
       view.setOrigin(at.x, at.y);
     }
     this.actors.sync(this.views);
+    this.refreshPresence();
     // Walked NPCs go back to their authored tiles with an area that leaves the screen.
     const onScreen = (id: AreaId) => this.views.has(id);
     this.walks.retain(onScreen);
     this.sim.retainBlockers(onScreen);
     this.walks.wanderIn(this.views.keys());
     this.walks.repose();
+  }
+
+  /** Whether a `when` expression holds now in `area`'s region. */
+  private whenHolds(area: CompiledArea, when: string): boolean {
+    return evalScriptExpr(when, this.flagsNow?.() ?? {}, area.meta.regionId);
+  }
+
+  /**
+   * People with a `when` (track TOWNLIFE-CORE): drawn, and blocking, only while it holds. Run a
+   * few times a second and whenever the areas on screen change.
+   */
+  private refreshPresence(): void {
+    this.sim.refreshPresence();
+    this.actors?.refreshPresence((a, when) => this.whenHolds(a, when));
   }
 
   /**

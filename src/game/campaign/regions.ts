@@ -56,6 +56,10 @@ export interface RegionQuest {
   side?: boolean;
   title: string;
   stages: readonly { label: string; objective: { flag: string } }[];
+  /** Who gave it (track TOWNLIFE-CORE: the quest log shows the giver). */
+  giver?: { area: string; npc: string; speaker: string };
+  /** The local story it comes from, in one line (track TOWNLIFE-CORE). */
+  story?: string;
 }
 
 export interface RegionPack {
@@ -65,6 +69,11 @@ export interface RegionPack {
   triggers: readonly RegionTrigger[];
   /** The region's side quests (`*_QUESTS` in `world/scripts.ts`). */
   quests: readonly RegionQuest[];
+  /**
+   * The region's route beats, set-pieces and roadblocks (track TOWNLIFE-CORE): `enterTile`,
+   * `enterArea` and `flag` triggers exported from `world/scripts.ts` in arrays named `*_BEATS`.
+   */
+  beats: readonly RegionTrigger[];
   /** The region's catalog (wild forms), when the habitats module exports one. */
   catalog?: RegionCatalog;
   trainers: readonly TrainerDef[];
@@ -254,6 +263,13 @@ function buildPack(folder: string): RegionPack | null {
     ).filter((t) => t.on === 'interact'),
     (t) => t.id,
   );
+  const beats = uniqueById(
+    arraysOf(
+      modsFor(scriptMods, folder).flatMap((m) => exportsEnding(m, '_BEATS')),
+      isTrigger,
+    ).filter((t) => t.on === 'enterTile' || t.on === 'enterArea' || t.on === 'flag'),
+    (t) => t.id,
+  );
   const quests = uniqueById(
     arraysOf(
       modsFor(scriptMods, folder).flatMap((m) => exportsEnding(m, '_QUESTS')),
@@ -291,6 +307,7 @@ function buildPack(folder: string): RegionPack | null {
     habitats,
     triggers,
     quests,
+    beats,
     ...(catalog ? { catalog } : {}),
     trainers,
     placements: t.placements,
