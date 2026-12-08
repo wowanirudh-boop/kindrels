@@ -39,6 +39,30 @@ async function newGame(page: Page, query: string): Promise<void> {
   await page.waitForFunction(() => window.__kindrelsWorld?.state().drawn === true, null, SLOW);
 }
 
+/**
+ * The burst guard's clock is driven by the test (`window.__kindrels.burstClock`): a slow runner
+ * may take longer than the gap between two of Playwright's presses, which would end the burst
+ * for real (CI, PR #120). On the test's clock a press is exactly `BURST_EVERY_MS` after the last,
+ * and a pause is exactly a pause, however long the runner takes.
+ */
+async function manualClock(page: Page): Promise<void> {
+  await page.waitForFunction(() => !!window.__kindrels?.burstClock, null, SLOW);
+  await page.evaluate(() => window.__kindrels?.burstClock.manual());
+}
+const advance = (page: Page, ms: number) =>
+  page.evaluate((m) => window.__kindrels?.burstClock.advance(m), ms);
+
+/** One press of a burst: `BURST_EVERY_MS` after the last on the guard's clock. */
+async function burstPress(page: Page): Promise<void> {
+  await advance(page, BURST_EVERY_MS);
+  await page.keyboard.press('Enter');
+  // Real time too, so the dialogue's typing moves on between presses as it would.
+  await page.waitForTimeout(BURST_EVERY_MS);
+}
+
+/** A pause longer than the gap, on the guard's clock. */
+const pause = (page: Page) => advance(page, GAP_MS + 150);
+
 async function faceUp(page: Page): Promise<void> {
   await page.keyboard.down('ArrowUp');
   await page.waitForTimeout(120);
@@ -55,30 +79,27 @@ test('a burst of Enter presses stops at the starter cards and never picks a part
   await page.goto('/?test=1&speed=0&look=0&start=campus,12,16');
   await page.locator('[data-title="new"]').click(SLOW);
   await page.waitForFunction(() => !!window.__kindrelsWorld?.state().areaId, null, SLOW);
+  await manualClock(page);
   // One unbroken burst through chapter 0's lines, on past the cards for 3 more seconds.
   let cardsAt = -1;
   for (let i = 0; i < 400; i++) {
     if (cardsAt < 0 && (await page.locator('.kr-textbox--cards').count())) cardsAt = i;
     if (cardsAt >= 0 && i - cardsAt > 3000 / BURST_EVERY_MS) break;
-    await page.keyboard.press('Enter');
-    await page.waitForTimeout(BURST_EVERY_MS);
+    await burstPress(page);
   }
   expect(cardsAt).toBeGreaterThan(0);
   expect((await play(page))?.party.length).toBe(0);
   await expect(page.locator('.kr-textbox--cards .kr-textbox__choices .kr-btn')).toHaveCount(3);
   await info.attach('starter-burst-held.png', { body: await page.screenshot(), contentType: 'image/png' });
   // A pause, then Enter picks the focused card and asks again; the same burst does not answer.
-  await page.waitForTimeout(GAP_MS + 150);
+  await pause(page);
   await page.keyboard.press('Enter');
   await expect(page.locator('.kr-textbox__text')).toContainText(/Bring \w+ along/);
-  for (let i = 0; i < 10; i++) {
-    await page.keyboard.press('Enter');
-    await page.waitForTimeout(BURST_EVERY_MS);
-  }
+  for (let i = 0; i < 10; i++) await burstPress(page);
   expect((await play(page))?.party.length).toBe(0);
   await expect(page.locator('.kr-textbox__text')).toContainText(/Bring \w+ along/);
   // After a pause, Yes works from the keyboard.
-  await page.waitForTimeout(GAP_MS + 150);
+  await pause(page);
   await page.keyboard.press('Enter');
   await expect.poll(async () => (await play(page))?.party.length, SLOW).toBe(1);
   expect(pageErrors(page)).toEqual([]);
@@ -91,6 +112,7 @@ test('Enter on the last line does not open the same NPC again while the burst go
   test.setTimeout(60_000);
   // Below the campus news board, which stands at (23, 15) and says three lines.
   await newGame(page, '&start=campus,23,16&partner=puffwick');
+  await manualClock(page);
   await faceUp(page);
   let opened = 0;
   let wasOpen = false;
@@ -98,14 +120,13 @@ test('Enter on the last line does not open the same NPC again while the burst go
     const open = (await boxText(page)) !== null;
     if (open && !wasOpen) opened++;
     wasOpen = open;
-    await page.keyboard.press('Enter');
-    await page.waitForTimeout(BURST_EVERY_MS);
+    await burstPress(page);
   }
   // Opened once; 30 presses through three lines left the board closed, not looping.
   expect(opened).toBe(1);
   await expect(page.locator('.kr-textbox')).toHaveCount(0);
   // After a pause, Enter talks to the board again.
-  await page.waitForTimeout(GAP_MS + 150);
+  await pause(page);
   await page.keyboard.press('Enter');
   await expect(page.locator('.kr-textbox__text')).toContainText('lighthouse');
   expect(pageErrors(page)).toEqual([]);
