@@ -255,7 +255,7 @@ const ROWS: readonly Row[] = [
       archetype: 'callDriven',
       lead: 'cuspecter' as FamilyId,
       winCondition: ['cuspecter' as FamilyId],
-      keyMoves: ['lingering-dread', 'eerie-whisper', 'radiant-mend', 'steady-breath'] as MoveId[],
+      keyMoves: ['lingering-dread', 'eerie-whisper'] as MoveId[],
       keyCalls: ['disrupt' as CallId],
       counter:
         'Spend stamina carefully: cheaper moves and Rally, dark and ghost hits, and switch out of confusion.',

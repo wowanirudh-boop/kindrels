@@ -26,7 +26,7 @@ Skill gap, k = 1 (the band the balance harness plays the Terrace at), 24 paired 
 | Wil Harrow | speed control (doubles) | **8%** | 25% | 38% | **71%** | 8% | 58% |
 | Hesper Coale | weather (sun) | 33% | 79% | 42% | 46% | 25% | 46% |
 | Corin Vasque | pivot | 29% | 75% | 71% | 63% | 29% | 58% |
-| Halvard Ness | Call-driven | **21%** | 71% | 58% | 50% | 21% | 50% |
+| Halvard Ness | Call-driven | **21%** | 71% | 63% | 54% | 21% | 50% |
 | Tomas Hallin | combo | 46% | 83% | 67% | 79% | 50% | 79% |
 
 Targets: masher at most 25%, tier 4 at least 70%.
@@ -53,4 +53,5 @@ Earlier, my own harness used a type-blind masher and 8-player teams, without pla
 3. **Champion.** The engine's champion spread (CHAMP v4) puts seven of eight members at the spread floor, about 30 levels under a band-level party. The masher's wins there come from levels this track cannot change without moving champion8.
 4. **Weather and hazard moves arrive late.** Sun Call, Thread Trap and Hollowing Gaze are not learned by k = 4. The Cinder and Icefall plans rely on the hall weather and Shard Scatter instead.
 5. **Hold Fast.** Both the NPC and the tier-4 player overuse Hold Fast (hundreds of uses per few battles in traces). Plans here avoid it as a key move except for Ropehang. That is for the AI owner.
-6. **The council** was left to LEADERS-CORE (its plans apply to the Terrace council unchanged).
+6. **Set-piece timing.** `tests/sim/story/set-pieces.test.ts` (the boss battles are winnable) plays Ness's boss battle. With the new Ness it takes about 3 s alone, against 1.7 s on main, under the default 5 s timeout. It passed alone and in one full check, and timed out once while the browser build ran beside it. That test is ENDGAME's; worth an explicit timeout there if CI shows it.
+7. **The council** was left to LEADERS-CORE (its plans apply to the Terrace council unchanged).
