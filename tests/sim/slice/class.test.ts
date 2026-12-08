@@ -8,13 +8,16 @@ import type { BattleFormat, BattleKind } from '../../../src/contracts/battle';
 import type { CallId, FormId, HabitatId, ItemId, RegionId, TrainerId } from '../../../src/contracts/ids';
 import { presetIdFor } from '../../../src/engine/battle/features/presets';
 import { createKindrel } from '../../../src/engine/progression/kindrel';
+import { withTrainingBonus } from '../../../src/engine/progression/library';
 import { createRng } from '../../../src/engine/rng';
 import {
+  BEASTMASTER_TRAINING_SHARE,
   CAPTURE_LEVELS_PER_RANK,
   CLASS_CAPTURE_BONUS,
   captureCapability,
   captureClassBonus,
   SECONDARY_CLASS_MIN_RANK,
+  trainingBonusShare,
 } from '../../../src/engine/trainers/classes';
 import { TRAINER_RANK_THRESHOLDS, TRAINER_RANK_WEIGHTS } from '../../../src/engine/trainers/ledger';
 import { championshipFlag, trainerDefeatedFlag, tryCompleteRegion } from '../../../src/engine/world/travel';
@@ -24,6 +27,7 @@ import { applyDeskAction, deskOptions } from '../../../src/game/campaign/desk';
 import { hallWonFlag } from '../../../src/game/campaign/halls';
 import { regionPack } from '../../../src/game/campaign/regions';
 import { regionForms } from '../../../src/game/campaign/testStart';
+import { runTraining } from '../../../src/game/campaign/training';
 import { habitatFoundFlag } from '../../../src/game/slice/accomplish';
 import { CLASS_OFFER_LATER_FLAG, classOfferPending, runClassOffer } from '../../../src/game/slice/classOffer';
 import {
@@ -410,5 +414,58 @@ describe('battle facts', () => {
       ],
     } as never);
     expect(facts).toMatchObject({ withdraws: 2, braces: 1, rallies: 0, combos: 2, fainted: 1 });
+  });
+});
+
+describe('the mending house coach and classes (track CLASS, with GAP-ECON)', () => {
+  const coachUi = (answers: number[]) => ({
+    say: async () => {},
+    choose: async () => answers.shift() ?? 99,
+    toast: () => {},
+  });
+
+  test('the drill bonus: a share of the way to the next rank, never reaching it', () => {
+    expect(trainingBonusShare('beastmaster' as never, null)).toBe(BEASTMASTER_TRAINING_SHARE);
+    expect(trainingBonusShare('warden' as never, 'beastmaster' as never)).toBe(
+      BEASTMASTER_TRAINING_SHARE / 2,
+    );
+    expect(trainingBonusShare('warden' as never, null)).toBe(0);
+    const g = tidewaterGame();
+    const k = g.party()[0];
+    const move = k?.library[0]?.moveId;
+    if (!k || !move) throw new Error('no move');
+    const at = (pts: number) => ({
+      ...k,
+      library: k.library.map((e, i) => (i === 0 ? { ...e, masteryPts: pts } : e)),
+    });
+    // Rank 1 (8 points) to rank 2 (20): a quarter is 3 points.
+    expect(withTrainingBonus(at(8), move, 0.25).library[0]?.masteryPts).toBe(11);
+    // Never reaches the next rank: 19 stays below 20.
+    expect(withTrainingBonus(at(19), move, 0.25).library[0]?.masteryPts).toBe(19);
+    expect(withTrainingBonus(at(8), move, 0)).toEqual(at(8));
+  });
+
+  test('a Beastmaster drills further, and a coach visit writes one trainingSession', async () => {
+    for (const cls of ['beastmaster', 'warden'] as const) {
+      const g = tidewaterGame();
+      g.setPrimaryClass(cls);
+      g.wallet.set({ ...g.wallet.get(), marks: 5_000 });
+      const move = g.party()[0]?.library[0]?.moveId;
+      // Kindrel 0 → move 0 (rank 0 → 1), Kindrel 0 → move 0 (rank 1 → 2), Done.
+      await runTraining(g, coachUi([0, 0, 0, 0, 1]));
+      const pts = g.party()[0]?.library.find((e) => e.moveId === move)?.masteryPts ?? 0;
+      // Rank 2 is 20 points; the Beastmaster adds a quarter of the way to rank 3 (36): 4.
+      expect(pts, cls).toBe(cls === 'beastmaster' ? 24 : 20);
+      const sessions = g.ledger().entries.filter((e) => e.kind === 'trainingSession');
+      expect(sessions, cls).toHaveLength(1);
+      expect(sessions[0]?.stats).toEqual({ drills: 2 });
+      expect(sessions[0]?.classId).toBe(cls);
+    }
+  });
+
+  test('a visit with no drill writes nothing', async () => {
+    const g = tidewaterGame();
+    await runTraining(g, coachUi([1]));
+    expect(kinds(g)).not.toContain('trainingSession');
   });
 });

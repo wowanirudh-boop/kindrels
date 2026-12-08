@@ -23,12 +23,16 @@ Track CLASS closes the gap between GDD §18 (v0.36, v0.38, v0.51, v0.56), §19 (
    - Capability: the current band's top level plus 5 levels for each rank above 1. With no band, for example in the endgame hub, the old 1000 applies.
    - Knowledge: 2 if the player has caught the form before, 1 if they own any Kindrel of its family, else 0.
 
+8. **Mending house coach (integrator's addition, built on GAP-ECON, `origin/claude/gap-econ` merged).**
+   - The Beastmaster's field perk ("training facilities give extra mastery progress"): each coach drill also adds 25% of the points between the move's new rank and the next. The bonus never reaches the next rank, so training still stops at rank 2 and only battle use goes past it. A Beastmaster secondary class gives half (12.5%). Example: a drill to rank 2 leaves 24 points instead of 20.
+   - A coach visit with at least one drill writes one `trainingSession` to the ledger, with `{ drills: n }` and the active class. It is one entry per visit, not per drill, so the Beastmaster's mastery point cannot be repeated cheaply. A visit with no drill writes nothing.
+
 ## Numbers
 
 - Rank thresholds are unchanged: 0/25/60/110/… A region's 6 halls and its title give 30 points, so a cleared region reaches rank 2. Underground habitats (about 2–4 per region), evolutions and upsets add a little more. Rank 3, which opens the secondary class, therefore comes during the second region, at about its second or third hall, or after the second title without those extras.
 - Tests, after merging `origin/claude/starters-core` (DONE merge d62db33f) and `origin/main`:
-  - `npm run check` passes: 260 test files, 4102 tests.
-  - New sim file `tests/sim/slice/class.test.ts` (13 tests) covers the Calls in battle, the offer, the class lock, battle classes and CP costs, the secondary class at rank 3, capture factors, real battles for capture, hidden habitat, route, hall and evolution, the championship title through the registrar, and battle facts.
+  - `npm run check` passes: 263 test files, 4125 tests.
+  - New sim file `tests/sim/slice/class.test.ts` (16 tests) covers the Calls in battle, the offer, the class lock, battle classes and CP costs, the secondary class at rank 3, capture factors, real battles for capture, hidden habitat, route, hall and evolution, the championship title through the registrar, battle facts, and the coach (Beastmaster bonus and `trainingSession`).
   - New e2e file `tests/e2e/slice/classes.spec.ts` (2 tests) passes on desktop, phone portrait and phone landscape (6 of 6). It covers choosing a class, seeing the enhanced Call marked in battle, ranking up, and unlocking a secondary class.
   - Wider e2e on desktop:
     - Before the merges, 176 specs across slice, story, world, touch, screens, endgame, campaign, saves and smoke: 143 passed, 31 skipped, 2 failed. The endgame hub failure was caused by this track and is fixed: generated late saves now skip the offer. The other failure is the next item.
@@ -38,6 +42,7 @@ Track CLASS closes the gap between GDD §18 (v0.36, v0.38, v0.51, v0.56), §19 (
 ## Deferred
 
 - `comboCreated`, `itemCrafted` and `trainingSession` are never recorded: the game has no combo creation (COMBOS), crafting or training facility yet.
+- `trainingSession` is now recorded (by the coach); `comboCreated` and `itemCrafted` are still not.
 - `championshipPlacing` is never recorded: the player always goes on to the title (a bracket loss resets the bracket), so a top-three finish without the title never ends a run.
 - The Beastmaster's `extraTier4` passive acts on talents outside battle; the talent screens do not read the class yet.
 - The class field perks (Warden hazard immunity, Combat Specialist combo-facility tier, scouting) have no matching game systems yet.
@@ -51,3 +56,4 @@ Track CLASS closes the gap between GDD §18 (v0.36, v0.38, v0.51, v0.56), §19 (
 3. **New ledger kind `evolution`** (contract `ACCOMPLISHMENT_KINDS`, additive), weight 1 toward rank. GDD §19 lists "training and evolution" among the deeds.
 4. **Capture numbers.** Naturalist +15% and Artificer +10%, half for a secondary class; capability is band top plus 5 levels per rank; knowledge uses the family as a stand-in for "seen", because no seen-list exists.
 5. **Test starts and `&partner` starts skip the automatic offer** (flag `class-offer-later`; `&classOffer=1` brings it back). The menu still sets a class. Every existing browser check that starts with `&partner` or `&region` behaves as before.
+6. **Beastmaster coach bonus:** 25% of the way to the next rank per drill (half for a secondary class), with one `trainingSession` per visit.

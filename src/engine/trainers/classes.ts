@@ -142,3 +142,15 @@ export function captureCapability(bandHi: number, trainerRank: number): number {
     throw new RangeError(`band top must be at least 1, got ${bandHi}`);
   return Math.floor(bandHi) + CAPTURE_LEVELS_PER_RANK * Math.max(0, Math.floor(trainerRank) - 1);
 }
+
+// ---- Training (track CLASS: the Beastmaster's field perk) -----------------------------------
+
+/** The share of the way to the next mastery rank a Beastmaster's coach drill adds. */
+export const BEASTMASTER_TRAINING_SHARE = 0.25;
+
+/** The drill bonus share: the Beastmaster's as primary, half of it as secondary, else 0. */
+export function trainingBonusShare(primary: ClassId | null, secondary: ClassId | null): number {
+  if (primary === 'beastmaster') return BEASTMASTER_TRAINING_SHARE;
+  if (secondary === 'beastmaster') return BEASTMASTER_TRAINING_SHARE / 2;
+  return 0;
+}
