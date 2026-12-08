@@ -68,7 +68,7 @@ export const TRIALS: readonly TrialDef[] = Object.freeze([
     conditions: {},
     seed: 1303,
     requires: 'trial-even-ground',
-    reward: { itemId: itemId('manual-hold-fast'), count: 1 },
+    reward: { itemId: itemId('whetstone-chip'), count: 1 },
   },
   {
     id: 'trial-hold-the-line',
@@ -85,7 +85,7 @@ export const TRIALS: readonly TrialDef[] = Object.freeze([
     conditions: {},
     seed: 1404,
     requires: 'trial-against-the-clock',
-    reward: { itemId: itemId('manual-steady-breath'), count: 1 },
+    reward: { itemId: itemId('breath-bead'), count: 1 },
   },
   {
     id: 'trial-the-ward',
@@ -102,7 +102,7 @@ export const TRIALS: readonly TrialDef[] = Object.freeze([
     conditions: {},
     seed: 1505,
     requires: 'trial-the-titan',
-    reward: { itemId: itemId('manual-whistling-wind'), count: 1 },
+    reward: { itemId: itemId('sight-lens'), count: 1 },
   },
   {
     id: 'trial-old-ways',
@@ -126,7 +126,7 @@ export const TRIALS: readonly TrialDef[] = Object.freeze([
     },
     seed: 1606,
     requires: 'trial-hold-the-line',
-    reward: { itemId: itemId('manual-shard-scatter'), count: 1 },
+    reward: { itemId: itemId('thrift-knot'), count: 1 },
   },
   {
     id: 'trial-grandmaster',
