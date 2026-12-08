@@ -137,7 +137,7 @@ const pinecrest = {
       mk('lurewisp', {
         moves: ['drowsy-pollen', 'lingering-dread', 'canopy-beam', 'sap-sip'],
       }),
-      mk('kirkskate', { moves: ['eerie-whisper', 'soul-siphon', 'wraith-raid', 'steady-breath'] }),
+      mk('threnwhelp', { moves: ['eerie-whisper', 'soul-siphon', 'ancestral-blast', 'lingering-dread'] }),
       mk('newtflick', { moves: ['lingering-dread', 'fin-blade', 'eerie-whisper', 'hold-fast'] }),
       mk('limbopus', {
         moves: ['lingering-dread', 'soul-siphon', 'steady-breath', 'wisp-bolt'],
@@ -173,8 +173,8 @@ const pinecrest = {
       storyPos: 250,
       aiProfile: 'attrition',
       members: [
-        mk('kirkskate', { moves: ['lingering-dread', 'wisp-bolt', 'eerie-whisper', 'steady-breath'] }),
         mk('lurewisp', { moves: ['drowsy-pollen', 'canopy-beam', 'sap-sip', 'hold-fast'] }),
+        mk('inkwisp', { moves: ['lingering-dread', 'wisp-bolt', 'eerie-whisper', 'steady-breath'] }),
       ],
       intro: ['I sweep this hall every evening. You are in the way.'],
       defeat: ['Fine. Walk on, then.'],
@@ -190,7 +190,7 @@ const pinecrest = {
       aiProfile: 'disruptor',
       members: [
         mk('limbopus', { moves: ['soul-siphon', 'steady-breath', 'undertow', 'hold-fast'] }),
-        mk('newtflick', { moves: ['soul-siphon', 'steady-breath', 'deluge-beam', 'eerie-whisper'] }),
+        mk('jinxnip', { moves: ['soul-siphon', 'steady-breath', 'halo-strike', 'dig-in'] }),
       ],
       intro: ['You cannot hit what you cannot see.'],
       defeat: ['You saw well enough.'],

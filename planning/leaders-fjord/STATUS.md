@@ -106,3 +106,18 @@ The curve1 band is 87–100%. Pinecrest (hall 2) regressed below it; Windroost a
 
 - **Gunnar Slag and Edda Krag (faction admins) are unchanged.** They are not leaders in the brief's sense.
 - **The skill-audit report** (`planning/skill-audit/REPORT.md`) had not landed when this track finished. The genre research was read: the trials follow its "trial with a battle lesson" pattern (a lesson, then the hall trainers showing the mechanic in a smaller form). No franchise teams or events were copied.
+
+## Addendum: skill-audit scope (integrator, 2026-12-08)
+
+- **(a) Hall 1's signature mechanic.** Rain is now the plan and every member carries Rain Chant. The masher still wins 100% at the band level.
+  - **Tried:** six rain members in place of four. Masher 75%, tier 4 100% (12 battles), with the k = 0 first hall unchanged by the first-leg cut.
+  - **Reverted.** It only adds numbers, and it still misses the target.
+  - **Why it's stuck:** story position 100 fields stage-1 forms against a full party at the same level. This needs an owner or integrator ruling on hall 1's format (party size or the band position), not more kit.
+- **(b) Light plan tags for route trainers and hall juniors.** Waiting for LEADERS-CORE milestone 3, which has not landed. The hall juniors already author a piece of their master's plan (a test checks it).
+- **(c) Repeated teams.**
+  - **Result:** near-identical teams in the Fjord Isles (family Jaccard ≥ 0.5, the audit's measure) went from 16 of 75 multi-Kindrel trainers (21%) to 0. Exact duplicates were already 0.
+  - **Validator:** `leaders.test.ts` pins `NEAR_IDENTICAL_MAX = 0`.
+  - **Changed teams:** route trainers Oddvar, Petter and Nils; hall trainers Osvald and Tora; Halvard Mott (Threnwhelp replaces Kirkskate); Edda Krag; Gunnar Slag.
+  - **Not touched:** the council's teams (LEADERS-CORE's). They no longer collide with any Fjord team.
+  - **Halvard Mott after the change** (12 battles): masher 8%, tier 4 33%.
+- **Owner decision on loaned teams:** respected. The trials lend nothing. They are NPC lessons, plus battles against the hall trainers with the player's own party.

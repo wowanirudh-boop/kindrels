@@ -193,3 +193,23 @@ describe('Fjord Isles hall trials', () => {
     }
   });
 });
+
+describe('Fjord Isles trainers: no repeated teams (skill audit, problem 9)', () => {
+  /** Baseline: the audit found 16 of 75 multi-Kindrel Fjord trainers near-identical; now 0. Only lower it. */
+  const NEAR_IDENTICAL_MAX = 0;
+  const jaccard = (a: ReadonlySet<string>, b: ReadonlySet<string>) =>
+    [...a].filter((x) => b.has(x)).length / new Set([...a, ...b]).size;
+
+  it('no two multi-Kindrel teams in the region share half their families (family Jaccard ≥ 0.5)', () => {
+    const multi = FJORD_TRAINERS.filter((t) => t.team.members.length >= 2);
+    const sets = multi.map((t) => new Set(t.team.members.map((x) => x.familyId as string)));
+    const near: string[] = [];
+    for (let i = 0; i < multi.length; i++)
+      for (let j = 0; j < multi.length; j++)
+        if (i !== j && jaccard(sets[i] as Set<string>, sets[j] as Set<string>) >= 0.5) {
+          near.push(multi[i]?.id ?? '');
+          break;
+        }
+    expect(near.length, near.join(', ')).toBeLessThanOrEqual(NEAR_IDENTICAL_MAX);
+  });
+});
