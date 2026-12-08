@@ -13,6 +13,8 @@ import { expect, type Page, test } from '@playwright/test';
 import { AREA as CAMPUS } from '../../../content/hub/world/campus.area';
 import { DESK_OPTIONS } from '../../../content/hub/world/scripts';
 import { TIDEWATER_ALL_AREAS, TIDEWATER_REGION } from '../../../content/regions/tidewater/region';
+import { AREA as CRADLEWATER } from '../../../content/regions/tidewater/world/cradlewater.area';
+import { AREA as MENDING_HOUSE } from '../../../content/regions/tidewater/world/cradlewater-mending-house.area';
 import { bandFor } from '../../../src/contracts/bands';
 import type { Capability } from '../../../src/contracts/world';
 import {
@@ -25,7 +27,9 @@ import {
   warpAt,
 } from '../../../src/engine/world/format';
 
-const AREAS = new Map([[CAMPUS.id, compileAreaOrThrow(CAMPUS)]]);
+const AREAS = new Map(
+  [CAMPUS, CRADLEWATER, MENDING_HOUSE].map((a) => [a.id, compileAreaOrThrow(a)] as const),
+);
 const area = (id: string): CompiledArea => {
   const a = AREAS.get(id);
   if (!a) throw new Error(`no area ${id}`);
@@ -302,5 +306,63 @@ test('every Tidewater area starts and renders with no page errors', async ({ pag
     expect((await pos(page)).areaId, id).toBe(id);
     expect(await page.locator('canvas').count(), id).toBeGreaterThan(0);
   }
+  expect(errors).toEqual([]);
+});
+
+test('a mending house: in through the door, the healer heals and sets the respawn, out again', async ({
+  page,
+}) => {
+  test.setTimeout(180_000);
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  // The real game (the town's healer is a region trigger), started on Cradlewater's square.
+  await page.goto('/?test=1&speed=0&seed=7&partner=brimbub&start=cradlewater,5,8');
+  await page.locator('[data-title="new"]').click(SLOW);
+  await page.waitForFunction(
+    () => !!window.__kindrelsPlay && !!window.__kindrelsWorld?.state().areaId,
+    null,
+    SLOW,
+  );
+  // The region intro may play on arrival; read it away.
+  await closeDialogue(page);
+  await expect.poll(() => page.evaluate(() => window.__kindrelsPlay?.state().busy), SLOW).toBe(false);
+  await closeDialogue(page);
+  // The red-roofed house's door is straight north; walking into it enters the house.
+  await walkTo(page, 5, 8);
+  await hold(page, 'up', { areaId: MENDING_HOUSE.id });
+  expect((await pos(page)).areaId).toBe(MENDING_HOUSE.id);
+  // Up to the counter, facing the healer across it.
+  await walkTo(page, 6, 5);
+  await face(page, 'up');
+  await page.keyboard.press('Enter');
+  // Read every box to the end (the text types out; Enter shows the rest, then moves on).
+  const said: string[] = [];
+  for (let i = 0; i < 120; i++) {
+    const n = await box(page).count();
+    const busy = await page.evaluate(() => window.__kindrelsPlay?.state().busy);
+    if (n === 0 && !busy && said.length > 0) break;
+    if (n > 0) {
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(200);
+      said.push(
+        (await box(page)
+          .first()
+          .textContent()
+          .catch(() => '')) ?? '',
+      );
+      await page.keyboard.press('Enter');
+    }
+    await page.waitForTimeout(150);
+  }
+  expect(said.join(' ')).toMatch(/mending house/);
+  expect(said.join(' ')).toMatch(/wake up here/);
+  await expect
+    .poll(() => page.evaluate(() => window.__kindrelsPlay?.state().respawn), SLOW)
+    .toBe(MENDING_HOUSE.id);
+  // Back out through the door, onto the step in front of it.
+  await expect.poll(() => page.evaluate(() => window.__kindrelsPlay?.state().busy), SLOW).toBe(false);
+  await walkTo(page, 6, 9);
+  await expect.poll(async () => (await pos(page)).areaId, SLOW).toBe('cradlewater');
+  expect(await pos(page)).toMatchObject({ x: 5, y: 7 });
   expect(errors).toEqual([]);
 });

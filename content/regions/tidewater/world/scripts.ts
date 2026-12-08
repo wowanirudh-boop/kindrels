@@ -141,7 +141,7 @@ export const TIDEWATER_TOWNSFOLK: readonly TownTrigger[] = [
         lines: [
           [
             'Fire partners find Stiltmoor’s water hall hard going.',
-            'Catch a second Kindrel on the flats first.',
+            'Grass Kindrels on Glasswater Flats hit water hard.',
           ],
         ],
       },

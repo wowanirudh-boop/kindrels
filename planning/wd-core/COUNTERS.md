@@ -21,9 +21,9 @@ Rule: for each region, the wild species catchable in the areas reachable before 
 
 First hall: **Stiltmoor Hall** (`stiltmoor-hall`, door in Stiltmoor), storyPos 100, main type Water, master `tidewater-master-garrow` with ace Lv 10 at k = 0.
 
-Reachable on foot before the hall (8): Cradlewater, Cradlewater mending house, Cradlewater store, Glasswater Flats, Headwater Pass, Ricegrass Floodplain, Stiltmoor, Upriver Mill.
+Reachable on foot before the hall (12): Cradlewater, Cradlewater mending house, Cradlewater store, Glasswater Flats, Headwater Pass, Ricegrass Floodplain, Stiltmoor, Stiltmoor mending house, Stiltmoor store, Upriver Mill, Upriver Mill mending house, Upriver Mill store.
 
-With travel items found on the way (water, climb, dig, light, sand): adds Cinderfen, Sunken customs cellars, Delta Crown, Delta Crown arena, Drowned catacombs, Eveningtide Flats, Fogreed Maze, Lantern Market, Leeward Dunes, Rootwater Mangrove, Saltreach, Steam-vent tubes, Tidal lighthouse (informational; the rule uses the walking set).
+With travel items found on the way (water, climb, dig, light, sand): adds Cinderfen, Sunken customs cellars, Delta Crown, Delta Crown arena, Delta Crown mending house, Delta Crown store, Drowned catacombs, Eveningtide Flats, Fogreed Maze, Lantern Market, Lantern Market mending house, Lantern Market store, Leeward Dunes, Rootwater Mangrove, Saltreach, Saltreach mending house, Saltreach store, Steam-vent tubes, Tidal lighthouse (informational; the rule uses the walking set).
 
 | Region | First hall (name, area, main type) | Starter | Starter’s own STAB vs hall | Best counter (species, type, move, effectiveness, habitat/area, level) |
 |---|---|---|---|---|

@@ -73,6 +73,8 @@ export interface PlayTestApi {
     items: Record<string, number>;
     marks: number;
     areaId: string;
+    /** Where a beaten player wakes (the last mending house reached). */
+    respawn: string;
     busy: boolean;
     inBattle: boolean;
     battles: number;
@@ -486,6 +488,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         items: { ...g.items() } as Record<string, number>,
         marks: g.marks(),
         areaId: g.world.get().position.areaId,
+        respawn: g.world.get().respawn,
         busy: (systems?.busy() ?? false) || waking,
         inBattle,
         battles,
