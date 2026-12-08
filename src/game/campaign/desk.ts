@@ -19,7 +19,13 @@ import {
   TIDEWATER_BOOKED_FLAG,
 } from '../../../content/hub/world/scripts';
 import { bandFor, completedRegionCount, type LevelBand, levelAt } from '../../contracts/bands';
-import { type FlagId, REGION_IDS, type RegionId } from '../../contracts/ids';
+import {
+  ADVANCED_REGION_IDS,
+  type FlagId,
+  REGION_IDS,
+  type RegionId,
+  STANDARD_REGION_IDS,
+} from '../../contracts/ids';
 import type { WorldState } from '../../contracts/world';
 import { npcLevelAt } from '../../engine/trainers/buildTeam';
 import { regionStatus, startExpedition, startRevisit, TravelError } from '../../engine/world/travel/regions';
@@ -71,6 +77,26 @@ export const DESK_ONE_WAY_LINES = [
 export interface DeskPartner {
   formId: string;
   name: string;
+}
+
+/**
+ * Why the regions not offered are shut, in one line (track FIX3a; playtests speedrun-e, -g and
+ * -h asked for Canopy, Iron Capital or Sky Shelf on the first trip and were not told why they
+ * could not have them). Null when nothing is locked.
+ */
+export function lockedLine(world: WorldState): string | null {
+  const locked = REGION_IDS.filter((id) => regionStatus(world, id) === 'locked');
+  if (locked.length === 0) return null;
+  const names = locked.map((id) => `the ${nameOf(id)}`);
+  const joined = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : (names[0] ?? '');
+  const list = joined.charAt(0).toUpperCase() + joined.slice(1);
+  const standardLeft = STANDARD_REGION_IDS.filter((id) => regionStatus(world, id) !== 'complete').length;
+  if (standardLeft > 0)
+    return `${list} ${locked.length > 1 ? 'open' : 'opens'} only after you finish the ${STANDARD_REGION_IDS.length} regions offered here (${standardLeft} to go).`;
+  const next = ADVANCED_REGION_IDS.find((id) => regionStatus(world, id) === 'available');
+  return next
+    ? `${list} ${locked.length > 1 ? 'open' : 'opens'} one at a time, after the ${nameOf(next)}.`
+    : `${list} ${locked.length > 1 ? 'open' : 'opens'} after the region before it.`;
 }
 
 /** The standard regions that suit a first partner (`HUB_REGION_INFO`). */
@@ -215,6 +241,10 @@ export function registerDesk(d: CampaignDeps): void {
           `With ${partner.name}, the ${names.join(' or the ')} would make a good first trip.`,
         ]);
     }
+    if (!w.activeRegion) {
+      const locked = lockedLine(w);
+      if (locked) await ui.say(DESK, [locked]);
+    }
     const options = deskOptions(g.world.get(), partner);
     const pick = await ui.choose(
       DESK,
@@ -244,5 +274,6 @@ export function registerDesk(d: CampaignDeps): void {
       s.requestSave();
     }
     if (line) await ui.say(DESK, [line]);
+    // No orb gift here: the region's welcome gives five Field Orbs (owner direction v0.63).
   });
 }

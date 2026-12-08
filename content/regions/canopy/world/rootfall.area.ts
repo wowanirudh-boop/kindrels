@@ -90,7 +90,7 @@ const TOWN = defineArea({
   objects: [
     { kind: 'item', id: 'rack-grapple', x: 20, y: 19, itemId: 'grapple-line', via: 'npc' },
     { kind: 'npc', id: 'rootfall-ranger', x: 22, y: 19, facing: 'up' },
-    { kind: 'sign', id: 'town-sign', x: 3, y: 13, text: 'Rootfall.' },
+    { kind: 'sign', id: 'town-sign', x: 3, y: 13, text: 'Rootfall. Rootfall Hall: north-east.' },
     { kind: 'sign', id: 'hall-sign', x: 20, y: 6, text: 'Rootfall Hall: bug and grass.' },
     { kind: 'sign', id: 'ranger-sign', x: 24, y: 19, text: 'Ranger post: lines and hooks.' },
     // Services: the mending house and the store are stamped on below (track WD-CANOPY).

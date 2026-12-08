@@ -134,7 +134,7 @@ const TOWN = defineArea({
       id: 'town-sign',
       x: 3,
       y: 12,
-      text: 'Stepvale.',
+      text: 'Stepvale. Stepvale Hall: east along the main street.',
     },
     {
       kind: 'sign',
