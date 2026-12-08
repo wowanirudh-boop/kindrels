@@ -12,8 +12,8 @@
  * generated entrants drawn from the region's catalog families (`TERRACE_ROSTER_FAMILY_IDS` in
  * `./index.ts`) with these names.
  */
-import type { RegionId, TrainerId } from '../../../../src/contracts/ids';
-import type { TrainerDef, TrainerRole } from '../../../../src/contracts/trainer';
+import type { CallId, FamilyId, MoveId, RegionId, TrainerId } from '../../../../src/contracts/ids';
+import type { TrainerDef, TrainerPlan, TrainerRole } from '../../../../src/contracts/trainer';
 import { type PlannedMember, type ReturningEntrant, team } from './types';
 
 const region: RegionId = 'terrace';
@@ -28,6 +28,8 @@ interface Row {
   pos: number;
   team: (string | PlannedMember)[];
   aiProfile: string;
+  /** The trainer's game plan (track LEADERS-terrace). */
+  plan?: TrainerPlan;
   classId: string;
   intro: string;
   defeat: string;
@@ -99,41 +101,52 @@ const CHAMPION: Row = {
   title: 'Champion of the Highlands',
   role: 'champion',
   pos: 930,
+  plan: {
+    archetype: 'combo',
+    lead: 'flitglow' as FamilyId,
+    winCondition: ['dukehop' as FamilyId],
+    keyMoves: [
+      'iron-stance',
+      'numbing-pulse',
+      'favouring-wind',
+      'swarm-signal',
+      'plate-up',
+      'lingering-dread',
+    ] as MoveId[],
+    setupStages: 1,
+    switchRule: 'preserveWinCondition',
+    keyCalls: ['brace' as CallId, 'focus' as CallId],
+    counter:
+      'Break the combo turn: Disrupt or Brace it, put the combo user to sleep, and remove the support partner first.',
+  },
   team: [
     {
       id: 'dukehop',
-      moves: ['numbing-pulse', 'iron-stance', 'grapple-throw', 'arc-lance'],
       item: 'weighted-band',
     },
-    { id: 'dingwhelk', moves: ['plate-up', 'burnish', 'forge-hammer', 'crushing-hug'], item: 'bark-vest' },
+    { id: 'dingwhelk', item: 'bark-vest' },
     {
       id: 'dartmite',
-      moves: ['swarm-signal', 'burnish', 'husk-breaker', 'forge-hammer'],
       item: 'sight-lens',
     },
     {
       id: 'furlcoil@furlspring',
-      moves: ['plate-up', 'drowsy-pollen', 'forge-hammer', 'fault-line'],
       item: 'calm-pendant',
     },
     {
       id: 'flitglow',
-      moves: ['favouring-wind', 'radiant-mend', 'vortex-lance', 'dawn-ray'],
       item: 'breath-bead',
     },
     {
       id: 'impkin@impugil',
-      moves: ['iron-stance', 'radiant-mend', 'grapple-throw', 'gleam-lance'],
       item: 'whetstone-chip',
     },
     {
       id: 'jinxnip',
-      moves: ['lingering-dread', 'fade-out', 'wraith-raid', 'fault-line'],
       item: 'thrift-knot',
     },
     {
       id: 'tombcarp',
-      moves: ['lingering-dread', 'fade-out', 'soul-siphon', 'vortex-lance'],
       item: 'focus-prism',
     },
   ],
@@ -153,6 +166,7 @@ const toDef = (r: Row): TrainerDef => ({
   storyPos: TERRACE_CHAMPIONSHIP_STORY_POS,
   classId: r.classId as NonNullable<TrainerDef['classId']>,
   aiProfile: r.aiProfile,
+  ...(r.plan ? { plan: r.plan } : {}),
   team: team(...r.team),
   format: 'singles',
   intro: [r.intro],

@@ -31,7 +31,8 @@ import type { TrainerDef } from '../../../../src/contracts/trainer';
 import { lintScriptTone } from '../../../../src/engine/story/tone';
 import { buildNpcTeam } from '../../../../src/engine/trainers';
 import { regionPacks } from '../../../../src/game/campaign/regions';
-import { skillGap } from '../../../../tools/leaders-terrace/skillgap';
+import { terraceSkillGap } from '../../../../tools/leaders-terrace/skillgap';
+import { rateOf, SKILL_GAP_TARGETS } from '../../balance/skillGap';
 import { allAreas } from '../../world/allAreas';
 
 const MASTERS = TERRACE_HALL_TRAINERS.map((h) => h.master);
@@ -43,18 +44,6 @@ const ALL: readonly TrainerDef[] = [
   TERRACE_CHAMPION,
 ];
 
-/** The moves each leader's plan rests on (PLAN.md), at least one per leader. */
-const PLAN_MOVES: Readonly<Record<string, readonly string[]>> = {
-  'te-hall-stepvale-master': ['steady-breath', 'drowsy-pollen'],
-  'te-hall-mistcloister-master': ['battle-cry', 'calm-focus'],
-  'te-hall-icefall-master': ['shard-scatter', 'biting-chill'],
-  'te-hall-ropehang-master': ['favouring-wind', 'hold-fast'],
-  'te-hall-cinder-master': ['kindle', 'searing-brand'],
-  'te-hall-saltstair-master': ['quick-step'],
-  'te-continuum-ness': ['lingering-dread', 'hold-fast'],
-  'te-champion-hallin': ['iron-stance', 'numbing-pulse'],
-};
-
 function build(t: TrainerDef, k: number) {
   return buildNpcTeam(
     t,
@@ -64,19 +53,20 @@ function build(t: TrainerDef, k: number) {
 }
 
 describe('Terrace leaders: authored kits', () => {
-  it('author only moves the form learns, and held items that exist', () => {
+  it('plan only moves some member learns, and hold items that exist', () => {
     const problems: string[] = [];
-    for (const t of ALL)
-      for (const [i, kd] of build(t, 4).kindrels.entries()) {
-        const m = t.team.members[i];
-        if (!m) continue;
-        const form = CONTENT.forms.get(kd.formId);
-        for (const id of m.moves ?? [])
-          if (!form?.learnset.some((e) => e.moveId === id))
-            problems.push(`${t.id}: ${kd.formId} never learns ${id}`);
+    for (const t of ALL) {
+      const learnable = new Set(
+        build(t, 4).kindrels.flatMap(
+          (kd) => CONTENT.forms.get(kd.formId)?.learnset.map((e) => e.moveId) ?? [],
+        ),
+      );
+      for (const id of t.plan?.keyMoves ?? [])
+        if (!learnable.has(id)) problems.push(`${t.id}: no member learns ${id}`);
+      for (const m of t.team.members)
         if (m.heldItem && CONTENT.items.get(m.heldItem)?.kind !== 'held')
           problems.push(`${t.id}: ${m.heldItem} is not a held item`);
-      }
+    }
     expect(problems).toEqual([]);
   });
 
@@ -94,12 +84,36 @@ describe('Terrace leaders: authored kits', () => {
         }
   });
 
-  it('carry their plan once the level allows it: every plan move is on the team at k = 4', () => {
-    expect(Object.keys(PLAN_MOVES).sort()).toEqual(LEADERS.map((t) => t.id).sort());
-    for (const t of LEADERS) {
-      const equipped = new Set(build(t, 4).kindrels.flatMap((kd) => kd.loadout.moves));
-      for (const id of PLAN_MOVES[t.id] ?? []) expect(equipped.has(id as never), `${t.id}: ${id}`).toBe(true);
-    }
+  it('every hall trainer, Ness and the champion has a plan; the eight leaders’ plans all differ', () => {
+    for (const t of [...ALL.filter((x) => x.role !== 'factionGrunt' && x.role !== 'factionAdmin')])
+      expect(t.plan, t.id).toBeDefined();
+    const archetypes = LEADERS.map((t) => t.plan?.archetype);
+    expect(new Set(archetypes).size).toBe(LEADERS.length);
+    // Hall trainers build up to their master's plan: each junior shares the master's archetype or
+    // one of its key moves.
+    for (const h of TERRACE_HALL_TRAINERS)
+      for (const j of h.juniors) {
+        const shared =
+          j.plan?.archetype === h.master.plan?.archetype ||
+          (j.plan?.keyMoves ?? []).some((m) => h.master.plan?.keyMoves?.includes(m));
+        expect(shared, j.id).toBe(true);
+      }
+  });
+
+  it('carry their plan once the level allows it: two key moves in the kits at k = 4, one at k = 0', () => {
+    for (const t of LEADERS)
+      for (const [k, want] of [
+        [4, 2],
+        [0, 1],
+      ] as const) {
+        const keys = new Set<string>(t.plan?.keyMoves ?? []);
+        const kit = new Set(
+          build(t, k)
+            .kindrels.flatMap((kd) => kd.loadout.moves)
+            .filter((m) => m && keys.has(m)),
+        );
+        expect(kit.size, `${t.id} k${k}: ${[...kit].join(', ')}`).toBeGreaterThanOrEqual(want);
+      }
   });
 
   it('give each hall master a different AI profile or format, and the champion and Ness their own', () => {
@@ -201,18 +215,18 @@ describe('Terrace halls: the trials', () => {
 });
 
 /**
- * A CI-sized skill-gap sample (the full measurement is in planning/leaders-terrace/STATUS.md):
- * k = 1, the band the balance harness plays this region at, 12 seeded battles per leader.
+ * A CI-sized skill-gap sample through LEADERS-CORE's harness (the full measurement is in
+ * planning/leaders-terrace/STATUS.md): k = 1, the band the balance harness plays this region at,
+ * 8 paired battles per leader and persona.
  */
 describe('Terrace leaders: skill over numbers (CI sample)', () => {
-  it.each(LEADERS.map((t) => t.id))(
-    '%s: the masher rarely wins and the tier-4 AI mostly does',
-    (id) => {
-      const only = id.replace(/^te-(hall-|continuum-|champion-)/, '').replace(/-master$/, '');
-      const [row] = skillGap({ runs: 12, k: 1, only, tiers: [4] });
-      expect(row?.id).toBe(id);
-      expect(row?.masher ?? 1).toBeLessThanOrEqual(LIMITS[id]?.masher ?? 0.25);
-      expect(row?.smart ?? 0).toBeGreaterThanOrEqual(LIMITS[id]?.smart ?? 0.7);
+  it.each(LEADERS.map((t) => [t.id, t] as const))(
+    '%s: the masher rarely wins and the tier-4 player mostly does',
+    (id, def) => {
+      const r = terraceSkillGap({ def, k: 1, runs: 8, seed: 20261209, players: ['masher', 'master'] });
+      expect(r.errors).toEqual([]);
+      expect(rateOf(r, 'masher')).toBeLessThanOrEqual(LIMITS[id]?.masher ?? SKILL_GAP_TARGETS.masherMax);
+      expect(rateOf(r, 'master')).toBeGreaterThanOrEqual(LIMITS[id]?.master ?? SKILL_GAP_TARGETS.masterMin);
     },
     120_000,
   );
@@ -223,6 +237,4 @@ describe('Terrace leaders: skill over numbers (CI sample)', () => {
  * champion's back line sits at the engine's champion spread floor (CHAMP v4), about 30 levels
  * under a band-level party, so a party of eight wins about a third of the time by numbers alone.
  */
-const LIMITS: Readonly<Record<string, { masher?: number; smart?: number }>> = {
-  'te-champion-hallin': { masher: 0.4 },
-};
+const LIMITS: Readonly<Record<string, { masher?: number; master?: number }>> = {};

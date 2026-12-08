@@ -15,8 +15,16 @@
  * stamina, as its signature.
  */
 import type { Direction } from '../../../../src/contracts/area';
-import type { AreaId, CallId, FactionId, RegionId, TrainerId } from '../../../../src/contracts/ids';
-import type { TrainerDef, TrainerRole } from '../../../../src/contracts/trainer';
+import type {
+  AreaId,
+  CallId,
+  FactionId,
+  FamilyId,
+  MoveId,
+  RegionId,
+  TrainerId,
+} from '../../../../src/contracts/ids';
+import type { TrainerDef, TrainerPlan, TrainerRole } from '../../../../src/contracts/trainer';
 import { type StoryArea, TERRACE_AREA_STORY } from './story';
 import {
   type DoctrineData,
@@ -46,6 +54,8 @@ interface Row {
   rel: readonly [number, number];
   team: (string | PlannedMember)[];
   aiProfile: string;
+  /** The trainer's game plan (track LEADERS-terrace). */
+  plan?: TrainerPlan;
   classId?: string;
   doubles?: true;
   intro: string;
@@ -241,20 +251,27 @@ const ROWS: readonly Row[] = [
     area: 'glacier-lake',
     at: [40, 8, 'down'],
     rel: [600, 600],
+    plan: {
+      archetype: 'callDriven',
+      lead: 'cuspecter' as FamilyId,
+      winCondition: ['cuspecter' as FamilyId],
+      keyMoves: ['lingering-dread', 'eerie-whisper', 'radiant-mend', 'steady-breath'] as MoveId[],
+      keyCalls: ['disrupt' as CallId],
+      counter:
+        'Spend stamina carefully: cheaper moves and Rally, dark and ghost hits, and switch out of confusion.',
+    },
     team: [
       {
         id: 'cuspecter',
-        moves: ['lingering-dread', 'fade-out', 'wraith-raid', 'forge-hammer'],
         item: 'breath-bead',
       },
-      { id: 'jinxnip~-40', moves: ['lingering-dread', 'eerie-whisper', 'wraith-raid', 'fault-line'] },
-      { id: 'inkwisp~-60', moves: ['hold-fast', 'lingering-dread', 'soul-siphon', 'frost-lance'] },
+      'jinxnip~-40',
+      'inkwisp~-60',
       {
         id: 'lampip~-60',
-        moves: ['hold-fast', 'radiant-mend', 'dawn-ray', 'furnace-breath'],
         item: 'thrift-knot',
       },
-      { id: 'fellstride~-80', moves: ['hold-fast', 'steady-breath', 'crushing-hug', 'guard-breaker'] },
+      'fellstride~-80',
     ],
     aiProfile: 'disruptor',
     classId: 'beastmaster',
@@ -274,6 +291,7 @@ export const TERRACE_FACTION_TRAINERS: readonly TrainerDef[] = ROWS.map((r) => (
   storyPos: TERRACE_AREA_STORY[r.area],
   ...(r.classId ? { classId: r.classId as TrainerDef['classId'] } : {}),
   aiProfile: r.aiProfile,
+  ...(r.plan ? { plan: r.plan } : {}),
   team: team(...r.team),
   format: r.doubles ? 'doubles' : 'singles',
   factionId: CONTINUUM,
