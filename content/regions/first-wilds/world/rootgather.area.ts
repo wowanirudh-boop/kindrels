@@ -1,10 +1,10 @@
 /**
  * Rootgather: the village between the roots, and the fifth hall.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { FIRST_WILDS_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'rootgather',
   regionId: 'first-wilds',
   kind: 'town',
@@ -24,9 +24,9 @@ export const AREA = defineArea({
     'ToooHHHHHHHoooooooooo___ooooooooooHHHHHHHoTT',
     'TTooooTTToooooooooooo___ooooooooooHHHHHHHooT',
     'TTooooTTToooooooooooo___oooooooooooooTTTooTT',
-    'TTooooTTTooHHHHoooPPPPPPPPPooHHHHHHooTTTooTT',
-    'TooooooooooHHHHoooPPPPPPPPPooHHHHHHooooooooT',
-    'ToooooooooooooooooPPPPPPPPPookkokkkooooooooT',
+    'TTooooTTTooHHHHoooPPPPPPPPPooHHHHHoooTTTooTT',
+    'TooooooooooHHHHoooPPPPPPPPPooHHHHHoooooooooT',
+    'ToooooooooooooooooPPPPPPPPPookkokkoooooooooT',
     '__________________PPPPPPPPP_________________',
     '__________________PPPPPPPPP_________________',
     '__________________PPPPPPPPP_________________',
@@ -56,7 +56,7 @@ export const AREA = defineArea({
     '    rrrrrrr                       rrrrrrr   ',
     '                                  rrrrrrr   ',
     '                                            ',
-    '           rrrr              rrrrrr         ',
+    '           rrrr              rrrrr          ',
     '                                            ',
     '                                            ',
     '                                            ',
@@ -100,15 +100,6 @@ export const AREA = defineArea({
       text: 'Rootgather Hall: grass, and the philosophy of origin.',
     },
     { kind: 'npc', id: 'rootgather-keeper', x: 19, y: 15, facing: 'right' },
-    { kind: 'npc', id: 'rootgather-healer', x: 12, y: 14, facing: 'down' },
-    { kind: 'npc', id: 'rootgather-shop-clerk', x: 31, y: 14, facing: 'down' },
-    {
-      kind: 'sign',
-      id: 'shop-sign',
-      x: 35,
-      y: 14,
-      text: 'Shop: orbs, salves and charms. Moss-dried, root-cured.',
-    },
     { kind: 'npc', id: 'rootgather-vine-gardener', x: 8, y: 19, facing: 'right' },
     { kind: 'npc', id: 'rootgather-moss-kid', x: 36, y: 19, facing: 'left' },
     { kind: 'npc', id: 'rootgather-order-warden', x: 17, y: 25, facing: 'left' },
@@ -121,4 +112,10 @@ export const AREA = defineArea({
     },
   ],
   spawn: { x: 2, y: 16, facing: 'right' },
+});
+
+/** The mending house and the store (track WD-first-wilds, `content/_lib/services.ts`). */
+export const AREA = withServices(TOWN, {
+  care: { x: 10, y: 11, sign: { x: 15, y: 14 } },
+  store: { x: 29, y: 11, sign: { x: 35, y: 14 } },
 });

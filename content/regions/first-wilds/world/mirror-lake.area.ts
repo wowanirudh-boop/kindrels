@@ -2,10 +2,10 @@
  * Mirror Lake: the glacier-lake town. The lampwright gives the Glow Lantern here. The lake
  * holds the cold water habitat; the hall stands on the north-east shore.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { FIRST_WILDS_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'mirror-lake',
   regionId: 'first-wilds',
   kind: 'town',
@@ -104,15 +104,6 @@ export const AREA = defineArea({
     { kind: 'npc', id: 'mirror-lake-keeper', x: 24, y: 17, facing: 'down' },
     { kind: 'npc', id: 'lampwright', x: 33, y: 17, facing: 'left' },
     { kind: 'item', id: 'lantern-shelf', x: 32, y: 17, itemId: 'glow-lantern', via: 'npc' },
-    { kind: 'npc', id: 'mirror-lake-healer', x: 42, y: 17, facing: 'down' },
-    { kind: 'npc', id: 'mirror-lake-shop-clerk', x: 37, y: 21, facing: 'down' },
-    {
-      kind: 'sign',
-      id: 'shop-sign',
-      x: 34,
-      y: 20,
-      text: 'Shop: orbs, salves and charms. Warm hands served first.',
-    },
     { kind: 'npc', id: 'mirror-lake-ice-fisher', x: 17, y: 12, facing: 'down' },
     { kind: 'npc', id: 'mirror-lake-sky-reader', x: 11, y: 11, facing: 'left' },
     {
@@ -127,3 +118,6 @@ export const AREA = defineArea({
   habitats: [{ habitatId: 'mirror-lake-water', rect: [3, 13, 21, 15] }],
   spawn: { x: 31, y: 32, facing: 'up' },
 });
+
+/** The mending house and the store (track WD-first-wilds, `content/_lib/services.ts`). */
+export const AREA = withServices(TOWN, { care: { x: 40, y: 13 }, store: { x: 35, y: 18 } });
