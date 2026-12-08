@@ -51,3 +51,13 @@ The integrator asked for these on a separate branch, `claude/fix3c`. This sessio
 - Full e2e after the helper change: 356 passed, 1 failed, 195 skipped. The failure is `world/world.spec.ts` "runs a loop at 60 fps": it measured 55.7 fps against a threshold of 58. **The base build fails it the same way now** (two runs each on the base and the branch, about 55–56 fps, container load average about 3.5), and it passed in this branch's first full run. I read it as container load, not this branch. The threshold is not changed.
 - Full e2e after the touch items: 360 passed, 1 failed, 197 skipped. The failure is again only the 60 fps check, which the base build also fails in this container.
 - New touch tests (`touch/fix3b-touch.spec.ts`, phone portrait and landscape) passed 3 times in a row with `--repeat-each 3`, together with the existing touch tests (30 passed).
+
+## CI fix (integrator, PR #120)
+
+The two burst specs in `slice/fix3b.spec.ts` failed on CI. On a slow runner, Playwright's round trip between presses could take longer than the 350 ms gap, so the guard released mid-burst for real. **This was reproduced here:** with the browser and runner pinned to one CPU next to a busy-loop, the old NPC spec failed 2 of 3 runs.
+
+**Change.** `3b344fb4`: test builds expose `window.__kindrels.burstClock` (`manual`, `advance`, `real`). The specs advance it by 90 ms per press and 500 ms per pause, so the guard sees the intended timing however slow the runner is. The game's gap and every assertion and timeout are unchanged.
+
+**Results.** 50/50 with `--repeat-each 10` (desktop). 6/6 under the same CPU throttle. The commit cherry-picks cleanly onto `claude/integ-w26` (2cf03ed).
+
+**Branch.** It is pushed to `claude/fix3b`, not `claude/fix3c`, because this session may push only to `claude/fix3b`.
