@@ -7,7 +7,7 @@
  * Templates leave skin and hair colour open; the resolver picks them per NPC from its id, so
  * two fishers on the same pier do not look like twins.
  */
-import type { CharacterLook, LookTemplate } from './types';
+import type { AccessoryId, CharacterLook, HeadwearId, LookTemplate } from './types';
 
 // ---- the player ------------------------------------------------------------------------------
 
@@ -96,24 +96,41 @@ export const PLAYER_LOOKS: readonly CharacterLook[] = [
 
 // ---- service roles ---------------------------------------------------------------------------
 
-/** Healers: a soft teal gown and a white apron, the same in every region so they are easy to find. */
+/**
+ * Healers: one uniform in every region, so a player finds one at a glance and never mistakes one
+ * for the cast. An ankle-length teal gown, a white apron and a coral belt; no headwear, so
+ * nothing on the head reads as white hair. Build, skin and hair vary per healer.
+ */
 export const HEALER_LOOK: LookTemplate = {
   body: 'adult',
   hair: 'bun',
   outfit: 'healer-gown',
-  headwear: 'kerchief',
+  headwear: 'none',
   accessory: 'none',
-  palette: { main: 0x5fb3a8, second: 0x3e5a66, accent: 0xf6f3ea, trim: 0xd9534f, shoes: 0x4a4038 },
+  palette: { main: 0x1f8a84, second: 0x2e4a52, accent: 0xf7f4ec, trim: 0xe0605a, shoes: 0x3a3430 },
 };
 
-/** Shopkeepers: a mustard apron over a plum shirt, the same everywhere. */
+/**
+ * Shopkeepers: one uniform in every region. A mustard shirt under a blue-and-white striped apron
+ * with a pocket, and a blue visor. Build, skin and hair vary per shopkeeper.
+ */
 export const SHOPKEEPER_LOOK: LookTemplate = {
   body: 'stout',
   hair: 'crop',
   outfit: 'shop-apron',
+  headwear: 'visor',
+  accessory: 'none',
+  palette: { main: 0xe0b04a, second: 0x3a3a48, accent: 0x2f5f9a, trim: 0x6a4a30, shoes: 0x3a2e28 },
+};
+
+/** Desk clerks (travel desk, ferry desk, registrar): a white shirt, a burgundy vest, glasses. */
+export const CLERK_LOOK: LookTemplate = {
+  body: 'adult',
+  hair: 'swept',
+  outfit: 'vest',
   headwear: 'none',
-  accessory: 'tool-belt',
-  palette: { main: 0x7a4a6e, second: 0x3e3a48, accent: 0xe0b04a, trim: 0x6a4a30, shoes: 0x3a2e28 },
+  accessory: 'glasses',
+  palette: { main: 0xeeeae0, second: 0x3a3a48, accent: 0x7a2e3a, trim: 0x4a3a30, shoes: 0x2e2a28 },
 };
 
 // ---- townsfolk by region -----------------------------------------------------------------------
@@ -121,6 +138,12 @@ export const SHOPKEEPER_LOOK: LookTemplate = {
 export interface RegionFolk {
   /** Garment colours the region's cloth comes in; the resolver picks one per NPC as `main`. */
   cloth: readonly number[];
+  /**
+   * Headwear and carried props of the region's culture: an NPC that is not in uniform may swap
+   * its outfit's own for one of these (or go without), so a street of fishers is not one figure.
+   */
+  headwear: readonly HeadwearId[];
+  accessories: readonly AccessoryId[];
   /** The region's townsfolk outfits. */
   folk: readonly LookTemplate[];
 }
@@ -137,6 +160,8 @@ export const REGION_FOLK: Readonly<Record<string, RegionFolk>> = {
   // Stilt-town fishers and traders on a river delta: straw hats, smocks, wraps, nets.
   tidewater: {
     cloth: [0x4f8aa4, 0x6a9a6a, 0xc98a4a, 0x9a5a5a, 0x5a7ab0],
+    headwear: ['straw-hat', 'kerchief', 'headband', 'wide-hat'],
+    accessories: ['net', 'satchel', 'lantern', 'scarf', 'backpack'],
     folk: [
       {
         body: 'adult',
@@ -176,6 +201,8 @@ export const REGION_FOLK: Readonly<Record<string, RegionFolk>> = {
   terrace: {
     // Ochre, maroon, slate, moss and indigo: robes are not all one colour.
     cloth: [0xc98a3a, 0x7a2e34, 0x5a6a7a, 0x6a7a4a, 0x3e4a6a],
+    headwear: ['headband', 'beanie', 'hood', 'kerchief'],
+    accessories: ['rope-coil', 'staff', 'backpack', 'scarf', 'lantern'],
     folk: [
       // A monastery monk in a maroon robe with an ochre sash.
       {
@@ -227,6 +254,8 @@ export const REGION_FOLK: Readonly<Record<string, RegionFolk>> = {
   // Observatory scholars in desert garb: pale robes, headwraps, kaftans with banded hems, books.
   starwell: {
     cloth: [0xe8dcc0, 0xd8b88a, 0x3e4e8a, 0xb8603a, 0x8aa0b8],
+    headwear: ['headwrap', 'hood', 'wide-hat', 'circlet'],
+    accessories: ['book', 'satchel', 'staff', 'glasses', 'scarf'],
     folk: [
       {
         body: 'tall',
@@ -265,6 +294,8 @@ export const REGION_FOLK: Readonly<Record<string, RegionFolk>> = {
   // Sailors and lighthouse keepers on a cold coast: striped jerseys, oilskins, sou'westers, beanies.
   fjord: {
     cloth: [0x2f4f7a, 0xd8c04a, 0x8a2f3a, 0x5a7a8a, 0xe6e2d6],
+    headwear: ['beanie', 'sou-wester', 'peaked-cap', 'hood'],
+    accessories: ['rope-coil', 'lantern', 'scarf', 'net', 'backpack'],
     folk: [
       {
         body: 'adult',
@@ -303,6 +334,8 @@ export const REGION_FOLK: Readonly<Record<string, RegionFolk>> = {
   // Ruin explorers: khaki vests, pith hats, satchels, rolled sleeves.
   canopy: {
     cloth: [0xa89a5a, 0x6f8a4a, 0xc07a3a, 0x8a6a4a, 0x4a7a6a],
+    headwear: ['pith-hat', 'headband', 'wide-hat', 'kerchief'],
+    accessories: ['satchel', 'backpack', 'rope-coil', 'book', 'glasses'],
     folk: [
       {
         body: 'adult',
@@ -341,6 +374,8 @@ export const REGION_FOLK: Readonly<Record<string, RegionFolk>> = {
   // Plateau lab staff: white and pale-blue lab coats, jumpsuits, goggles, clipboards.
   'sky-shelf': {
     cloth: [0xf0f0ea, 0xbcd4e6, 0x6a8ab0, 0x9ab0a0, 0xe6c26a],
+    headwear: ['goggles', 'visor', 'cap', 'beanie'],
+    accessories: ['tool-belt', 'book', 'glasses', 'badge', 'satchel'],
     folk: [
       {
         body: 'adult',
@@ -379,6 +414,8 @@ export const REGION_FOLK: Readonly<Record<string, RegionFolk>> = {
   // Workers and officers of an industrial city: overalls, caps, helmets, brass-buttoned coats.
   'iron-capital': {
     cloth: [0x5a6a7a, 0x8a5a3a, 0x3e5a4a, 0x7a3a3a, 0x4a4a5a],
+    headwear: ['cap', 'helmet', 'peaked-cap', 'beanie'],
+    accessories: ['tool-belt', 'lantern', 'scarf', 'badge', 'satchel'],
     folk: [
       {
         body: 'stout',
@@ -417,6 +454,8 @@ export const REGION_FOLK: Readonly<Record<string, RegionFolk>> = {
   // Elders of the ancient wilderness: shawls, hide tunics, staffs, bone-and-bead circlets.
   'first-wilds': {
     cloth: [0x8a6a4a, 0x6a7a4a, 0xb88a5a, 0x5a5a6a, 0xa85a3a],
+    headwear: ['circlet', 'hood', 'headband', 'kerchief'],
+    accessories: ['staff', 'mantle', 'satchel', 'rope-coil', 'scarf'],
     folk: [
       {
         body: 'elder',
@@ -455,6 +494,8 @@ export const REGION_FOLK: Readonly<Record<string, RegionFolk>> = {
   // The university hub: students and staff.
   hub: {
     cloth: [0x3e6a9a, 0x8a3a4a, 0x4a7a5a, 0xc9a24a, 0x6a5a8a],
+    headwear: ['cap', 'beanie', 'headband', 'visor'],
+    accessories: ['backpack', 'book', 'satchel', 'glasses', 'scarf'],
     folk: [
       {
         body: 'youth',
@@ -550,14 +591,35 @@ export const CLASS_LOOKS: Readonly<Record<string, LookTemplate>> = {
  * Archetypes by keyword in a trainer's cosmetic title or an NPC's id, first match wins. About
  * 475 distinct titles share these; the region's cloth colours keep them local.
  */
-export const TITLE_ARCHETYPES: readonly { words: readonly string[]; look: LookTemplate }[] = [
+export const TITLE_ARCHETYPES: readonly {
+  words: readonly string[];
+  look: LookTemplate;
+  /** A uniform: worn as is, without the per-NPC headwear and prop variation. */
+  fixed?: boolean;
+}[] = [
+  // Children first, so a quarry kid or a lantern kid is a kid, not a miner or a keeper.
   {
-    words: ['healer', 'medic', 'nurse', 'doctor', 'physician', 'apothecary'],
-    look: HEALER_LOOK,
+    words: ['kid', 'youngster', 'child', 'twin', 'scout', 'runner', 'courier'],
+    look: {
+      body: 'youth',
+      hair: 'tousled',
+      outfit: 'tunic',
+      headwear: 'cap',
+      accessory: 'satchel',
+      palette: pal(0x5a8ab0, 0x4a4a5a, 0xe6a03a, 0x6a5a4a, 0x3a2e28),
+    },
   },
+  // Farmers: overalls, a straw hat, tools.
   {
-    words: ['shop', 'clerk', 'merchant', 'vendor', 'quartermaster', 'peddler'],
-    look: SHOPKEEPER_LOOK,
+    words: ['farmer', 'farmhand', 'harvester', 'grower', 'orchard'],
+    look: {
+      body: 'stout',
+      hair: 'crop',
+      outfit: 'overalls',
+      headwear: 'straw-hat',
+      accessory: 'tool-belt',
+      palette: pal(0xe6dcc0, 0x5a7a4a, 0xc9a24a, 0x6b4a2e, 0x3a2e28),
+    },
   },
   {
     words: ['angler', 'fisher', 'net', 'mudlark', 'beachcomber', 'pearl', 'clam', 'reed', 'punt'],
@@ -747,6 +809,7 @@ export const TITLE_ARCHETYPES: readonly { words: readonly string[]; look: LookTe
       'patrol',
       'detail',
     ],
+    fixed: true,
     look: {
       body: 'adult',
       hair: 'crop',
@@ -792,17 +855,6 @@ export const TITLE_ARCHETYPES: readonly { words: readonly string[]; look: LookTe
   {
     words: ['fighter', 'brawler', 'boxer', 'martial', 'wrestler', 'veteran', 'sparring'],
     look: CLASS_LOOKS['combat-specialist'] as LookTemplate,
-  },
-  {
-    words: ['kid', 'youngster', 'child', 'twin', 'scout', 'runner', 'courier'],
-    look: {
-      body: 'youth',
-      hair: 'tousled',
-      outfit: 'tunic',
-      headwear: 'cap',
-      accessory: 'satchel',
-      palette: pal(0x5a8ab0, 0x4a4a5a, 0xe6a03a, 0x6a5a4a, 0x3a2e28),
-    },
   },
   {
     words: ['activist', 'saboteur', 'agitator'],

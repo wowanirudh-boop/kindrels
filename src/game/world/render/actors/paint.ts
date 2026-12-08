@@ -485,8 +485,22 @@ function paintFace(ctx: Ctx, f: Frame, cx: number, hy: number): void {
       continue;
     }
     eye(ctx, ex, ey);
+    brow(ctx, f, ex, ey, s);
   }
   line(ctx, [cx - 0.8, hy + 3.7, cx + 0.8, hy + 3.7], darken(f.look.palette.skin, 0.45), 0.8, f.fine);
+}
+
+/**
+ * A brow above an eye, in the hair's colour darkened (or the skin's, for pale hair): it gives the
+ * face expression at zoom 2 and fades to a faint shade at zoom 1. `side` -1 is the figure's right.
+ */
+function brow(ctx: Ctx, f: Frame, ex: number, ey: number, side: number): void {
+  const { hair, skin } = f.look.palette;
+  const pale = (((hair >> 16) & 0xff) + ((hair >> 8) & 0xff) + (hair & 0xff)) / 3 > 170;
+  const colour = pale ? darken(skin, 0.4) : darken(hair, 0.3);
+  const inner = side < 0 ? ex + 1.2 : ex - 0.2;
+  const outer = side < 0 ? ex - 0.4 : ex + 1.6;
+  line(ctx, [inner, ey - 1.35, outer, ey - 1.7], colour, 0.95, 0.7);
 }
 
 /** Hair in front and back views. Drawn inside the head outline (clipped) plus style extras. */
@@ -743,6 +757,23 @@ function paintOutfitDetail(ctx: Ctx, f: Frame, cx: number, view: 'down' | 'up'):
             : poly(c, [cx - 3.4, sy + 3, cx + 3.4, sy + 3, cx + 4.6, hy - 0.5, cx - 4.6, hy - 0.5]),
         );
         break;
+      case 'striped-apron': {
+        // The shopkeeper's apron: vertical stripes and a front pocket, the same in every region.
+        const apron = (c: Ctx) =>
+          poly(c, [cx - 4, sy + 2.6, cx + 4, sy + 2.6, cx + 5, hy - 0.4, cx - 5, hy - 0.4]);
+        piece(ctx, p.accent, apron);
+        ctx.save();
+        ctx.beginPath();
+        apron(ctx);
+        ctx.clip();
+        for (const x of [-3, -1, 1, 3]) {
+          ctx.fillStyle = css(lighten(p.accent, 0.75), 0.9);
+          ctx.fillRect(cx + x - 0.45, sy + 2, 0.9, hy - sy);
+        }
+        ctx.restore();
+        piece(ctx, darken(p.accent, 0.15), (c) => rr(c, cx - 2.6, wy + 0.8, 5.2, 2.6, 0.5), { shade: 0.3 });
+        break;
+      }
       case 'vest':
         for (const s of [-1, 1]) {
           piece(ctx, p.accent, (c) =>
@@ -1082,6 +1113,7 @@ function paintProfileFace(ctx: Ctx, f: Frame, cx: number, hy: number): void {
     return;
   }
   eye(ctx, ex, ey);
+  brow(ctx, f, ex, ey, 1);
 }
 
 function paintProfile(ctx: Ctx, f: Frame): void {
@@ -1138,7 +1170,7 @@ function paintProfile(ctx: Ctx, f: Frame): void {
     ]),
   );
   // Profile details: belt, hem band, panel edge, collar.
-  if (o.panel === 'apron' || o.panel === 'bib')
+  if (o.panel === 'apron' || o.panel === 'bib' || o.panel === 'striped-apron')
     piece(
       ctx,
       p.accent,
