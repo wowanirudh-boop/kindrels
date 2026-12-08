@@ -2,13 +2,14 @@
  * Rootfall (track R5; world-regions draft §9): the forest town at the foot of the great roots. The
  * trail comes in from Mossgate, the gate village, in the west (track ENTRY-canopy moved the hub gate
  * there). The ranger's rack, south of the street, hands over the Grapple Line; the bug and grass
- * hall stands at the north end of the main street; the healer and the shop are in the east houses.
+ * hall stands at the north end of the main street; the mending house (red roof)
+ * and the store (blue roof) are the east houses either side of the street.
  * The trail runs east into Fernroot Trail.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { CANOPY_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'rootfall',
   regionId: 'canopy',
   kind: 'town',
@@ -54,7 +55,7 @@ export const AREA = defineArea({
     '                                            ',
     '                                            ',
     '                                            ',
-    '     rrrr   rrrr              rrrr   rrrr   ',
+    '     rrrr   rrrr                     rrrr   ',
     '     rrrr   rrrr              rrrr   rrrr   ',
     '     rrrr   rrrr              rrrr   rrrr   ',
     '                                            ',
@@ -92,11 +93,7 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'town-sign', x: 3, y: 13, text: 'Rootfall.' },
     { kind: 'sign', id: 'hall-sign', x: 20, y: 6, text: 'Rootfall Hall: bug and grass.' },
     { kind: 'sign', id: 'ranger-sign', x: 24, y: 19, text: 'Ranger post: lines and hooks.' },
-    // Services (track ENTRY-canopy).
-    { kind: 'npc', id: 'rootfall-healer', x: 32, y: 18, facing: 'up' },
-    { kind: 'sign', id: 'rest-house-sign', x: 35, y: 18, text: 'Rest house: the healer.' },
-    { kind: 'npc', id: 'rootfall-shop-clerk', x: 32, y: 10, facing: 'down' },
-    { kind: 'sign', id: 'shop-sign', x: 34, y: 10, text: 'Rootfall store: orbs and salves.' },
+    // Services: the mending house and the store are stamped on below (track WD-CANOPY).
     // Townsfolk.
     { kind: 'npc', id: 'rootfall-elder', x: 10, y: 12, facing: 'down' },
     { kind: 'npc', id: 'rootfall-hiker', x: 27, y: 12, facing: 'down' },
@@ -107,3 +104,6 @@ export const AREA = defineArea({
   ],
   spawn: { x: 2, y: 15, facing: 'right' },
 });
+
+/** The mending house (red roof, south of the street) and the store (blue roof, north of it), track WD-CANOPY. */
+export const AREA = withServices(TOWN, { care: { x: 30, y: 18 }, store: { x: 30, y: 7 } });
