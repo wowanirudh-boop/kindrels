@@ -53,6 +53,8 @@ export interface BattleViewOptions {
   /** 1 = normal; 0 skips waits (tests). */
   speed: number;
   hints: HintSetting;
+  /** Matchups already learned before this battle (shared and added to), for `learned` hints. */
+  learned?: Set<string>;
   confirmCommit: boolean;
   /** The end panel's choices (default: the fixture's replay choices). */
   endChoices?: 'fixture' | 'continue';
@@ -79,7 +81,7 @@ export class BattleView {
   private readonly bag: Partial<Record<ItemId, number>>;
   private itemsUsed = 0;
   private readonly comboMemory = new ComboMemory();
-  private readonly learned = new Set<string>();
+  private readonly learned: Set<string>;
   private lastMoveType: TypeId | null = null;
   private unsubs: Unsubscribe[] = [];
   /** Every event played, in order. */
@@ -90,6 +92,7 @@ export class BattleView {
     private readonly game: Phaser.Game,
     readonly o: BattleViewOptions,
   ) {
+    this.learned = o.learned ?? new Set<string>();
     this.root = h('div', { class: 'kb-root' });
     document.body.append(this.root);
     this.kit = createKit(this.root, getInput(), getViewport());

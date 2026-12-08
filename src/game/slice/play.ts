@@ -3,6 +3,7 @@
  * Battles go to the real battle view; the world sleeps underneath and wakes when it ends.
  * Saves go to the slot after every battle, on every area change and from the menu.
  */
+
 import type Phaser from 'phaser';
 import { CONTENT } from '../../../content';
 import { HUB_TRIGGERS } from '../../../content/hub/world/scripts';
@@ -15,9 +16,16 @@ import { capabilitiesFrom } from '../../engine/world/traversal';
 import { gameAudio } from '../audio';
 import { afterBattleAudio } from '../audio/hooks';
 import { BattleView } from '../battle/view';
-import { campaignAreaEntered, campaignWake, campaignWorldInputs, registerCampaign } from '../campaign/play';
+import {
+  campaignAreaEntered,
+  campaignWake,
+  campaignWorldInputs,
+  regionName,
+  registerCampaign,
+} from '../campaign/play';
 import { createEndgamePort } from '../endgame/play';
 import { applyStoryTestHooks, readStoryTestHooks, StoryPlay } from '../story/play';
+import { learnedMatchups, playPrefs } from '../ui/prefs';
 import { contentAreaSources } from '../world/areas';
 import { playerLookIndex } from '../world/render/actors/resolve';
 import { AreaCache } from '../world/sim/areaCache';
@@ -161,6 +169,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     // Encounters fire inside the world scene's update; Phaser queues scene changes made there,
     // so leave the update before the battle scene is added and started.
     await new Promise((r) => setTimeout(r, 0));
+    await hud?.encounter(o.speed ?? 1);
     hud?.setVisible(false);
     game.scene.sleep(WORLD_SCENE_KEY);
     const view = new BattleView(game, {
@@ -173,7 +182,8 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       trainerName: prepared.trainerName,
       motion: 'full',
       speed: o.speed ?? 1,
-      hints: 'learned',
+      hints: playPrefs().hints,
+      learned: learnedMatchups,
       confirmCommit: false,
       endChoices: 'continue',
     });
@@ -253,6 +263,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       s.scripts.registerCommand(HEAL_COMMAND, async () => {
         g.healAll();
         gameAudio().heal();
+        if ((o.speed ?? 1) > 0) hud?.healGlow();
         await host.wait(300);
       });
       systems = s;
@@ -264,6 +275,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         busy: () => s.busy() || inBattle,
         save: () => saveNow(),
         extras: () => storyPlay.menuExtras(),
+        areaName: (id) => cache.get(id as AreaId)?.meta.name,
         ...(o.quit ? { quit: o.quit } : {}),
       });
       // Autosave on every area change (after the systems record the visit).
@@ -272,6 +284,11 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         onStepEnd: (e) => s.onStepEnd(e),
         onAreaChange: (e) => {
           s.onAreaChange(e);
+          const meta = cache.get(e.to)?.meta;
+          if (meta) {
+            const region = meta.regionId === 'hub' ? 'University' : regionName(meta.regionId);
+            hud?.areaBanner(meta.name, region);
+          }
           campaignAreaEntered(g, e.to);
           playChapter0(s, e.to);
           storyPlay.onArea(cache.get(e.to)?.meta.regionId);

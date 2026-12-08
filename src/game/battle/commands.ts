@@ -337,13 +337,16 @@ export class CommandPanel {
   }
 
   /** "▲ Strong" / "▼ Weak" / "✕ No effect" for an attack type against a target's types. */
-  private hint(type: TypeId | undefined, def: readonly TypeId[] | undefined): string | null {
+  private hint(
+    type: TypeId | undefined,
+    def: readonly TypeId[] | undefined,
+  ): { text: string; kind: 'strong' | 'weak' | 'none' } | null {
     if (!type || !def || this.d.hints === 'off') return null;
     if (this.d.hints === 'learned' && !this.d.learned.has(matchupKey(type, def))) return null;
     const m = effectiveness(this.d.data.typeChart, type, def);
-    if (m === 0) return bt('hint.none');
-    if (m > 1) return bt('hint.strong');
-    if (m < 1) return bt('hint.weak');
+    if (m === 0) return { text: bt('hint.none'), kind: 'none' };
+    if (m > 1) return { text: bt('hint.strong'), kind: 'strong' };
+    if (m < 1) return { text: bt('hint.weak'), kind: 'weak' };
     return null;
   }
 
@@ -351,15 +354,17 @@ export class CommandPanel {
     const move = o.moveId ? this.d.data.moves.get(o.moveId) : undefined;
     const damaging = move ? move.category !== 'status' : o.group === 'combo';
     const hint = damaging ? this.hint(o.type, foeTypes) : null;
+    const power = move && move.category !== 'status' && move.power ? move.power : null;
     return [
       o.type ? typeChip(o.type) : null,
+      hint ? h('span', { class: `kb-opt__hint kb-opt__hint--${hint.kind}` }, hint.text) : null,
+      power ? h('span', { class: 'kb-opt__power' }, bt('hint.power', { power })) : null,
       o.cost !== undefined ? h('span', {}, bt('cmd.cost', { cost: o.cost })) : null,
       o.cpCost !== undefined ? h('span', {}, bt('cmd.cpCost', { cost: o.cpCost })) : null,
       o.count !== undefined ? h('span', {}, bt('cmd.count', { count: o.count })) : null,
       o.priority !== undefined
         ? h('span', {}, bt('cmd.priority', { p: o.priority > 0 ? `+${o.priority}` : `${o.priority}` }))
         : null,
-      hint ? h('span', { class: 'kb-opt__hint' }, hint) : null,
       o.targets.kind === 'none' && o.targets.note ? h('span', {}, o.targets.note) : null,
     ];
   }
@@ -507,7 +512,7 @@ export class CommandPanel {
         const hint = damaging && foe ? this.hint(m.option.type, foe.types) : null;
         return this.btn(c.label, () => this.chooseTarget(m, c), {
           id: `target:${c.key}`,
-          meta: [hint ? h('span', { class: 'kb-opt__hint' }, hint) : null],
+          meta: [hint ? h('span', { class: `kb-opt__hint kb-opt__hint--${hint.kind}` }, hint.text) : null],
         });
       }),
     ];

@@ -5,10 +5,12 @@
  * resolves when the player closes the hub, so a script that opened it waits (the world stays
  * busy meanwhile).
  */
+
 import type Phaser from 'phaser';
 import type { BattleResult } from '../../contracts/battle';
 import { BattleView } from '../battle/view';
 import type { PreparedBattle, SliceGame } from '../slice/game';
+import { learnedMatchups, playPrefs } from '../ui/prefs';
 import { mountEndgameHub } from './hub';
 
 export interface EndgamePlayOptions {
@@ -37,7 +39,8 @@ export async function viewBattle(o: EndgamePlayOptions, prepared: PreparedBattle
     trainerName: prepared.trainerName,
     motion: 'full',
     speed: o.speed ?? 1,
-    hints: 'learned',
+    hints: playPrefs().hints,
+    learned: learnedMatchups,
     confirmCommit: false,
     endChoices: 'continue',
   });

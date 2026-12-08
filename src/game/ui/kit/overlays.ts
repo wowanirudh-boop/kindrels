@@ -6,6 +6,7 @@
 import type { DialogueLine } from '../../../contracts/ui';
 import { t } from '../strings';
 import { button, holdButton, iconButton } from './controls';
+import { keyHint } from './display';
 import { h, uid } from './dom';
 import { domLayer, focusable, focusId } from './focusDom';
 import { ICONS } from './icons';
@@ -215,7 +216,14 @@ export function textBox(kit: Kit, o: TextBoxOptions): Promise<number | null> {
   const text = h('p', { class: 'kr-textbox__text' });
   const live = h('div', { class: 'kr-sr', 'aria-live': 'polite' });
   const choices = h('div', { class: 'kr-textbox__choices' });
-  const more = h('span', { class: 'kr-textbox__more', 'aria-hidden': 'true' }, '▼');
+  // The advance cue (UX1): the Confirm key for the device in use ("Enter", "A", "Tap") and a
+  // bobbing arrow, so it is always clear how to go on.
+  const more = h(
+    'span',
+    { class: 'kr-textbox__more', 'aria-hidden': 'true' },
+    keyHint(kit, 'confirm', ''),
+    h('span', { class: 'kr-textbox__arrow' }, '▼'),
+  );
   const box = h('div', { class: 'kr-textbox' }, speaker, text, more, choices, live);
   const advance = focusable(
     h('button', { type: 'button', class: 'kr-textbox__advance', 'aria-label': t('kit.next') }),
@@ -278,6 +286,7 @@ export function textBox(kit: Kit, o: TextBoxOptions): Promise<number | null> {
     }
     speaker.textContent = line.speaker ?? '';
     speaker.hidden = !line.speaker;
+    box.classList.toggle('kr-textbox--speaker', !!line.speaker);
     choices.replaceChildren();
     more.hidden = true;
     full = line.text;

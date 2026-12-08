@@ -6,6 +6,7 @@
 import { getInput } from '../../../platform/input';
 import { getViewport } from '../../../platform/viewport';
 import { createKit, h, textBox, toast } from '../../ui/kit';
+import { playPrefs } from '../../ui/prefs';
 import type { WorldUi } from './ui';
 
 export function createKitUi(doc: Document = document): WorldUi {
@@ -19,11 +20,15 @@ export function createKitUi(doc: Document = document): WorldUi {
   const one = (lines: readonly string[]) => lines.join(' ');
   return {
     async say(speaker, lines) {
-      await textBox(kit, { lines: [{ ...(speaker ? { speaker } : {}), text: one(lines) }] });
+      await textBox(kit, {
+        lines: [{ ...(speaker ? { speaker } : {}), text: one(lines) }],
+        speed: playPrefs().textSpeed,
+      });
     },
     async choose(speaker, lines, options) {
       const i = await textBox(kit, {
         lines: [{ ...(speaker ? { speaker } : {}), text: one(lines), choices: [...options] }],
+        speed: playPrefs().textSpeed,
       });
       return i ?? 0;
     },

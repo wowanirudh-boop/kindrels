@@ -94,6 +94,17 @@ export const BATTLE_EN = {
   'hint.strong': '▲ Strong',
   'hint.weak': '▼ Weak',
   'hint.none': '✕ No effect',
+  'hint.power': 'Power {power}',
+
+  // Hit feedback over the field (ux1): short words, shown with a shape and colour
+  'fx.damage': '−{amount}',
+  'fx.strong': 'Strong hit!',
+  'fx.weak': 'Weak hit',
+  'fx.crit': 'Critical!',
+  'fx.miss': 'Miss',
+  'fx.immune': 'No effect',
+  'fx.caught': 'Captured!',
+  'fx.free': 'Broke free!',
 
   // Volatile and condition names
   'volatile.confused': 'Confused',
