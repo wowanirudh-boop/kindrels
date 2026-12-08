@@ -91,3 +91,20 @@ Branch `claude/newgame`, based on `main` at b4b5da7. FIX3b (`claude/fix3b`, DONE
 - The swear-word guard is a short English list of whole words only. It is meant as a courtesy, not as moderation.
 - The profile sits in the `trainer` slice as a provisional field, like the shell's. A later `contract:` pull request can add it to `TrainerState`.
 - The MVP repository was not visible to this session. The flow follows the integrator's description of the MVP's screenshots.
+
+## Integrator follow-ups (messages at 16:44 and 16:49)
+- **The shell's New Game (`src/game/ui/screens/shell/title.ts`) is not wired in.** I read it before building, and the playable flow reuses its rules: the 12-character `NAME_MAX`, the four difficulties with Normal preselected, "change it later", and step numbering. I did not mount the shell screen itself, for these reasons:
+  - It runs on the shell's screen host and `ShellEnv` (shell save slots and a separate save system), which the playable title (`boot/title.ts`) does not use.
+  - Its name step is the kit's plain `textInput` editor, with no name chips, no Surprise me and no field that takes typing from anywhere on the step.
+  - Its look step is 8 text buttons, not the drawn presets.
+  - It has no confirmation step, and it adds a class step and a text-speed step that the brief does not ask for.
+  - Wiring it in would have meant porting the shell's save model into the playable game.
+  - The shell screen is left untouched for `?scene=shell`.
+- **Pause card:** the name is the card's heading, and the region ("University") moves to the right of it.
+- **Look names:** the presets have short names instead of "Look 1–4": Field explorer, Coastal walker, Hill rambler and Workshop tinkerer (`LOOK_NAMES`, from the descriptions in `content/art/characters/looks.ts`). They show on the look cards and in the confirmation.
+- **Title cue:** a touch screen shows "Tap to begin" even before its first touch (`pointer: coarse`).
+- **Merge:** `origin/claude/integ-w26` is merged into this branch with no conflicts.
+- **Checks after the merge:**
+  - `npm run check` passes (249 test files, 4025 tests).
+  - `npm run build:e2e` passes.
+  - Playwright for slice, screens, story, touch and smoke at three viewports: 237 passed, 0 failed.
