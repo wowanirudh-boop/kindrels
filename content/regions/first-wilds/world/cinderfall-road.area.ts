@@ -2,7 +2,9 @@
  * Cinderfall Road, the first route (hot, volcanic badlands). The Grapple Line lies in a cairn
  * beside the road; the wall in the north is climbed with it, up to the First Nest.
  */
+
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { FIRST_WILDS_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -80,6 +82,9 @@ export const AREA = defineArea({
       y: 9,
       text: 'Hand-holds worn into the rock. A hooked line would find them.',
     },
+    // NPC-REGION: new people and pickups.
+    pickup(25, 11, 'ember-orb', { qty: 2 }),
+    pickup(40, 7, 'remedy-tonic', { hidden: true }),
   ],
   habitats: [
     { habitatId: 'cinderfall-ashscrub', rect: [5, 18, 13, 9] },

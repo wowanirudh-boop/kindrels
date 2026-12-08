@@ -3,7 +3,9 @@
  * village (track ENTRY-first-wilds moved the hub gate there). The first hall stands on the
  * north side; the road runs west to Wayhearth and east into Cinderfall Road.
  */
+
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { FIRST_WILDS_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -105,10 +107,10 @@ const TOWN = defineArea({
       text: 'Emberroot Hall: fire, and the philosophy of kindling.',
     },
     { kind: 'npc', id: 'emberroot-keeper', x: 21, y: 13, facing: 'down' },
-    { kind: 'npc', id: 'ember-wayfarer', x: 33, y: 14, facing: 'left' },
+    { kind: 'npc', id: 'ember-wayfarer', x: 33, y: 14, facing: 'left', wander: { radius: 1 } },
     { kind: 'npc', id: 'emberroot-order-warden', x: 27, y: 10, facing: 'left' },
-    { kind: 'npc', id: 'emberroot-ash-kid', x: 12, y: 19, facing: 'down' },
-    { kind: 'npc', id: 'emberroot-vent-forager', x: 32, y: 26, facing: 'left' },
+    { kind: 'npc', id: 'emberroot-ash-kid', x: 12, y: 19, facing: 'down', wander: { radius: 2 } },
+    { kind: 'npc', id: 'emberroot-vent-forager', x: 32, y: 26, facing: 'left', wander: { radius: 2 } },
     {
       kind: 'sign',
       id: 'hearth-sign',
@@ -117,6 +119,9 @@ const TOWN = defineArea({
       text: 'The Old Hearth: the Order’s wardens have kept this vent warm since before the roads.',
     },
     { kind: 'sign', id: 'lookout-sign', x: 10, y: 25, text: 'Lava lookout. Admire it from the path.' },
+    // NPC-REGION: new people and pickups.
+    { kind: 'npc', id: 'emberroot-kiln-smith', x: 8, y: 11, facing: 'down' },
+    pickup(38, 5, 'clearwater-drops', { qty: 2, hidden: true }),
   ],
   spawn: { x: 2, y: 16, facing: 'right' },
 });

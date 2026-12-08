@@ -2,7 +2,9 @@
  * The First Nest (landmark, hot): a caldera ring of twig-wall and shell floor, north of
  * Cinderfall Road over the climb wall. Story hook: a faction site.
  */
+
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { FIRST_WILDS_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -54,6 +56,9 @@ export const AREA = defineArea({
       text: 'The First Nest. The shells here are older than any record.',
     },
     { kind: 'npc', id: 'nest-watcher', x: 21, y: 13, facing: 'down' },
+    // NPC-REGION: new people and pickups.
+    pickup(16, 5, 'deep-salve'),
+    pickup(31, 5, 'rekindle-spark', { hidden: true }),
   ],
   habitats: [
     { habitatId: 'firstnest-embers', rect: [10, 23, 8, 6] },

@@ -2,7 +2,9 @@
  * Rimewind Pass, the third route (cold, primeval glacier): a switchback up the ice. A cliff of
  * rope-holds, climbed with the Grapple Line, leads to Mirror Lake.
  */
+
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { FIRST_WILDS_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -65,6 +67,9 @@ export const AREA = defineArea({
       y: 34,
       text: 'Rimewind Pass. The cliff ahead wants a line and a steady hand.',
     },
+    // NPC-REGION: new people and pickups.
+    pickup(10, 10, 'frost-orb', { qty: 2 }),
+    pickup(54, 8, 'deep-salve', { hidden: true }),
   ],
   habitats: [
     { habitatId: 'rimewind-snowdrift', rect: [5, 16, 13, 9] },

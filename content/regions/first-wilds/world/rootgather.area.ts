@@ -1,7 +1,9 @@
 /**
  * Rootgather: the village between the roots, and the fifth hall.
  */
+
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { FIRST_WILDS_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -100,9 +102,9 @@ const TOWN = defineArea({
       text: 'Rootgather Hall: grass, and the philosophy of origin.',
     },
     { kind: 'npc', id: 'rootgather-keeper', x: 19, y: 15, facing: 'right' },
-    { kind: 'npc', id: 'rootgather-vine-gardener', x: 8, y: 19, facing: 'right' },
-    { kind: 'npc', id: 'rootgather-moss-kid', x: 36, y: 19, facing: 'left' },
-    { kind: 'npc', id: 'rootgather-order-warden', x: 17, y: 25, facing: 'left' },
+    { kind: 'npc', id: 'rootgather-vine-gardener', x: 8, y: 19, facing: 'right', wander: { radius: 2 } },
+    { kind: 'npc', id: 'rootgather-moss-kid', x: 36, y: 19, facing: 'left', wander: { radius: 2 } },
+    { kind: 'npc', id: 'rootgather-order-warden', x: 17, y: 25, facing: 'left', wander: { radius: 1 } },
     {
       kind: 'sign',
       id: 'listening-root-sign',
@@ -110,6 +112,9 @@ const TOWN = defineArea({
       y: 26,
       text: 'The Listening Root: lay a hand on it, and hear the whole forest at once.',
     },
+    // NPC-REGION: new people and pickups.
+    { kind: 'npc', id: 'rootgather-moss-presser', x: 30, y: 19, facing: 'down' },
+    pickup(42, 4, 'canopy-orb', { qty: 2 }),
   ],
   spawn: { x: 2, y: 16, facing: 'right' },
 });

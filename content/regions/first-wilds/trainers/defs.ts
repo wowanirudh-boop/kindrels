@@ -22,6 +22,7 @@ import type {
 } from '../../../../src/contracts/ids';
 import type { Provenance } from '../../../../src/contracts/provenance';
 import type { TeamMemberTemplate, TrainerDef, TrainerRole } from '../../../../src/contracts/trainer';
+import { FIRST_WILDS_AFTER } from './after';
 
 export const REGION: RegionId = 'first-wilds';
 
@@ -73,6 +74,8 @@ export interface TrainerRow {
   team: readonly Member[];
   intro: string;
   defeat: string;
+  /** Said when talked to after a win (track NPC-REGION); default: `FIRST_WILDS_AFTER[id]`. */
+  after?: readonly string[];
   /** `[area, x, y, facing]`. */
   at?: readonly [string, number, number, Direction];
 }
@@ -92,6 +95,7 @@ function memberOf(m: Member): TeamMemberTemplate {
 /** Builds a trainer and its spot from one authored row. */
 export function row(r: TrainerRow): PlacedTrainer {
   const id = trainerIdOf(r.id);
+  const after = r.after ?? FIRST_WILDS_AFTER[r.id];
   const def: TrainerDef = {
     id,
     name: r.name,
@@ -107,6 +111,7 @@ export function row(r: TrainerRow): PlacedTrainer {
     ...(r.faction !== undefined ? { factionId: r.faction as FactionId } : {}),
     intro: [r.intro],
     defeat: [r.defeat],
+    ...(after ? { after: [...after] } : {}),
   };
   if (!r.at) return { def };
   const [areaId, x, y, facing] = r.at;

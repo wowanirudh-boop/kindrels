@@ -2,7 +2,9 @@
  * Echo Hollows (underground, arid): the upper primordial caverns. The Survey Pick lies in the
  * lit antechamber; the galleries beyond are dark.
  */
+
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { FIRST_WILDS_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -62,6 +64,8 @@ export const AREA = defineArea({
     { kind: 'dig', id: 'dig-3', x: 31, y: 24 },
     { kind: 'dig', id: 'dig-4', x: 29, y: 25 },
     { kind: 'dig', id: 'dig-5', x: 36, y: 25 },
+    // NPC-REGION: new people and pickups.
+    pickup(37, 26, 'deep-salve'),
   ],
   habitats: [
     { habitatId: 'hollow-echoes', rect: [23, 2, 12, 10] },

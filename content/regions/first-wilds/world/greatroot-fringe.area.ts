@@ -2,7 +2,9 @@
  * Greatroot Fringe, the seventh route (forest, giant-tree forest): a wall of roots in the
  * middle is climbed with the Grapple Line.
  */
+
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { FIRST_WILDS_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -63,6 +65,9 @@ export const AREA = defineArea({
       y: 14,
       text: 'Greatroot Fringe. The roots ahead are walls to anyone without a line.',
     },
+    // NPC-REGION: new people and pickups.
+    pickup(33, 3, 'canopy-orb', { qty: 2 }),
+    pickup(58, 1, 'remedy-tonic', { hidden: true }),
   ],
   habitats: [
     { habitatId: 'greatroot-ferns', rect: [4, 23, 15, 9] },

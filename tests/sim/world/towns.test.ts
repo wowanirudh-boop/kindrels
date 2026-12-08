@@ -165,9 +165,13 @@ for (const [region, towns] of Object.entries(DISTRICTS)) {
           expect(new Set(targets).size, 'one trigger per person').toBe(targets.length);
           for (const t of town) {
             expect(lintScriptTone(t.script, { banned: STORY_BANNED_WORDS }), t.id).toEqual([]);
+            // The region's own flags, or one of its crests (`hallWon`, track NPC-CORE).
             for (const w of conditions(t.script))
               for (const flag of w.split(/[^a-z0-9-]+/).filter(Boolean))
-                expect(flag.startsWith(`${region}-`), `${t.id} reads ${flag}`).toBe(true);
+                expect(
+                  flag.startsWith(`${region}-`) || flag.startsWith(`hall-${region}-`),
+                  `${t.id} reads ${flag}`,
+                ).toBe(true);
           }
         });
 
