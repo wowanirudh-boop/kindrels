@@ -121,24 +121,148 @@ The report (`planning/playtest/speedrun-g/REPORT.md` on `origin/claude/speedrun-
 
 `tests/sim/ai/fairness.test.ts` passes, along with all 75 AI, battle and engine test files (798 tests).
 
-## Checks
+## Checks (v1)
 
 - `npm run check` (after the merges) is green: typecheck, lint, layers, purity, namescan; Vitest 263 files, 4105 passed, 1 expected fail, 14 skipped.
 - E2E, full suite on desktop, phone-portrait and phone-landscape (`--trace off`): **424 passed, 0 failed**, 221 skipped (the skips are by project), in 22 min. The 60 fps gate measured 59.5 fps inside the full parallel run. Earlier runs: the world specs alone gave 34 passed and 59.3 fps; `battle/battle.spec.ts` with `battle/input.spec.ts` gave 54 passed.
 
-## Deferred
+## Deferred (v1, now closed in v2 below)
 
-- Starwell's route wall: 4.8 losses and 15.5 grind battles per run, near the 17-battle budget. Lowering route levels cost hall wins in curve1, so I left it.
-- Tidewater (83%) and Canopy (80%) first halls are below the band with the new trios (STARTERS-CORE's table). Tuning them was outside this track's brief.
-- Speedrun-g items marked deferred above.
+The Starwell route wall, the Tidewater and Canopy first halls, and the speedrun-g items deferred in §3 were closed in v2.
 
-## Integrator ruling needed
+## Integrator rulings (v1 questions, answered 2026-12-08, provisional)
 
-1. **Canvas multisampling off, game-wide.** It is the only change I found that clears the 58 fps gate with margin. Its cost is hard edges on drawn shapes in battle (pad ellipses, rings, portrait card corners); see the two PNGs here. If the battle look must keep smooth edges, the battle scene's Graphics shapes could be baked to Canvas 2D textures (antialiased) in a battle-owned change. Is the current look acceptable?
-2. **Skiff auto-embark** (speedrun-g bug 6). Should stepping off a pier onto water need a bump first, or a confirm? Either is a movement-rule change.
-3. **Tidewater and Canopy first halls** at 83% and 80%, below curve1's 87%. Which track retunes them, and should it act on the hall or on the route?
-4. **Doubles tag wording.** When the foes differ, the card shows the best verdict with "vs one". Showing nothing would be the alternative.
+1. Canvas multisampling off is accepted. The battle look must keep smooth edges, so its shapes are baked to antialiased Canvas 2D textures (v2 §A).
+2. Skiff: stepping off a pier onto water asks "Board the skiff?" (Yes/No). There is no auto-embark (v2 §B).
+3. Tidewater and Canopy first halls go into the 87–100% band, the same way as Starwell (v2 §C).
+4. The doubles "vs one" wording is approved.
 
-## Final merge
+## v1 final merge
 
-`origin/main` at edda4559 (PR #121, integ-w28) merged cleanly; it changed only `tests/e2e/slice/fix3a.spec.ts`. After the merge: `npm run check` green (263 files, 4105 passed, 1 expected fail, 14 skipped); `slice/fix3a.spec.ts` 3 passed (6 skipped by project).
+`origin/main` at edda4559 (PR #121, integ-w28) merged cleanly. It changed only `tests/e2e/slice/fix3a.spec.ts`. After the merge, `npm run check` was green (263 files, 4105 passed) and `slice/fix3a.spec.ts` passed (3 passed).
+
+# v2: integrator rulings and the deferred items
+
+## A. Smooth battle shapes without multisampling
+
+`src/game/battle/canvasShapes.ts` paints shapes with Canvas 2D, which antialiases, onto one texture each. The images are redrawn only when the layout or the targets change, never per frame. It covers:
+
+- the field (sky, band, ground and the pads);
+- the doubles target rings;
+- the trainer portrait card and its frame.
+
+The stub fixture art (test-only placeholder shapes) is unchanged.
+
+**Smoothness.** I counted the pixels blended between the pad-edge colour and the ground or pad fill, at 1280 × 720:
+
+| Build | Blended edge pixels |
+|---|---:|
+| Multisampling on (v0) | 1823 |
+| Graphics, multisampling off (v1) | 479 |
+| Canvas 2D (v2) | **1805** |
+
+**Images** (in this folder):
+
+| Image | Shows |
+|---|---|
+| `battle-pad-msaa-on.png` | v0, multisampling on |
+| `battle-pad-msaa-off.png` | v1, aliased edges |
+| `battle-pad-canvas2d.png` | v2, pads smooth again |
+| `battle-bust-canvas2d.png` | v2, portrait card with smooth corners |
+
+**Frame rate.** The world gate still passes: 59.7 fps.
+
+**Tests:**
+
+- `src/game/battle/canvasShapes.test.ts` checks the colour and path helpers.
+- The new e2e `battle/smooth-shapes.spec.ts` (desktop) requires more than 1200 blended edge pixels.
+- All battle e2e specs pass on 3 viewports (68 passed).
+
+## B. "Board the skiff?"
+
+- `WorldSim` has a new option, `askBoard`. A step by input from a dry tile onto water is blocked with reason `board`.
+- The world systems then ask "Board the skiff?" with Yes and No:
+  - **Yes** walks the one step. A scripted walk is never asked.
+  - **No** keeps the player ashore. Holding the key at the same spot and facing does not ask again; moving or turning resets that.
+- Only scenes with the world systems attached ask, so the world fixtures behave as before.
+- The bump sound does not play for the question.
+
+**Tests:**
+
+- `worldSim.test.ts` has 4 new cases: no asking boards at once, a held Down reports `board`, No does not ask again, and Yes boards.
+- The new e2e `world/skiff-board.spec.ts` covers No and Yes on desktop, phone-portrait and phone-landscape (6 of 6 pass).
+- `slice/saveQuit.spec.ts` (save on water) now answers Yes. That is the only change to it.
+
+## C. Tidewater and Canopy first halls
+
+Same harness and method as Starwell: the hall first, then the route only where the hall alone could not reach the band.
+
+| Region | Within 2 tries: before | After | Try 1: before | After | Master ace: before | After |
+|---|---:|---:|---:|---:|---:|---:|
+| Tidewater | 83% | **100%** | 45% | 95% | 7.7 | 7.0 |
+| Canopy | 80% | **90%** | 68% | 77% | 5.4 | 5.0 |
+
+**Tidewater** (Stiltmoor Hall):
+
+- Master band 190–200 → 170–180, and the juniors 30 lower.
+- Levels alone stopped at 88%. Grass starter Elmsprig kept losing to junior Osk's Folihop (Air/Grass) at any level, so Osk now leads with Langlet (Water, in the hall's theme). That team change gave the rest.
+- The hall area's band window in `plan.ts` was widened to 100–200 to admit the juniors.
+
+**Canopy** (Rootfall Hall):
+
+- Master band 130–150 → 110–130, and the juniors to 75–105.
+- The region's own check says a master must top every trainer before it. That moved the trail's two top route trainers, Nightwalker and Scholar, to 80–105.
+
+**Tests.** `tests/sim/balance/first-halls.test.ts` runs 60 naive runs per region and asserts at least 87%, and pins the retuned values. The region validators pass.
+
+## D. Starwell's route wall
+
+**Diagnosis.** Lowering route levels does not lower the losses, and it costs hall wins:
+
+| Variant | Route losses per run | Hall within 2 tries |
+|---|---:|---:|
+| All 10 route trainers −20 | 4.1 | 85% |
+| The 3 worst walls −20 | 4.1 | 90% |
+| Smaller teams | 3.8 | 80% |
+| A heal before each route trainer | 1.33 | — |
+
+The heal result shows the wall is attrition. Per fight, Starwell's loss rate (about 0.48) is already below Tidewater's (0.6). Starwell simply has 10 route trainers, 4 of them in a row on the Glass Dunes with no mending house between Oasis Rest and Canyonmouth.
+
+**Change.**
+
+- A caravan medic, Idris, stands by the Glass Dunes oasis at (42, 10). This uses the existing `healFolk` (a full rest; it does not move the respawn point).
+- The naive harness now heals before route trainers placed in an area with such a medic. It finds them as townsfolk triggers that run the heal command; mending house healers are not counted. No other region has one, so their numbers do not move (tested).
+
+**Result.**
+
+| | Before | After |
+|---|---:|---:|
+| Route losses per run | 4.8 | **3.7** (others: 1.3–4.4) |
+| Grind battles | 15.5 | 13.5 |
+| Hall within 2 tries | 92% | 92% |
+| Hall on try 1 | 85% | 80% |
+
+**Tests.** `starwell-first-hall.test.ts` now also asserts at most 4 route losses per run, and that the medic covers the three dunes trainers and no other region.
+
+## E. Speedrun-g items, checked first
+
+| Item | Still reproduced? | Change | Test |
+|---|---|---|---|
+| Ricegrass meadow pocket | **No.** The map is unchanged since the report, and every walkable tile reaches both exits on foot. | None | `tests/sim/world/speedrun-g.test.ts` (reachability over every tile) |
+| Sparse grass | In part. The 400 encounter tiles are all inside habitats, but the road and its verges are plain grass, so a player who keeps to the road meets nothing. | Ricegrass verges along both sides of the road (rows 13 and 17), with habitat rects: 43 tiles | Same file (fails before, passes after) |
+| Beaten trainers block 1-tile paths | Yes. Only wanderers swapped places. | A beaten trainer (flag `trainer-<id>-defeated`) swaps places with a player pushing into it, as a wanderer does (`NpcWalks.mayYield`) | `npcWalk.test.ts`, 3 cases |
+| Cinderfen has no level warning | Yes | The Headwater Pass and Cinderfen signs, and the vent hiker, warn of strong wild Kindrels | Region tests pass. No dedicated test (sign text). |
+| Hall 2 doubles have no intro | Yes | Before the player's first doubles trainer battle (talk, sight or hall master), a narrator line explains doubles once (flag `doubles-explained`) | `tests/sim/campaign/doubles-intro.test.ts` |
+
+FIX3a's "every challenge opens with the battle line" check now reads the trainer's own last line, a `say` with a speaker. The narrator's doubles line has no speaker. The check is no looser: the challenge line must still come right before every battle.
+
+## v2 checks
+
+- `npm run check` is green: 267 files, 4123 passed, 1 expected fail, 14 skipped.
+- Full E2E: see the results below.
+
+## Integrator ruling needed (v2)
+
+1. **Harness rule for route medics.** The naive player heals before every route trainer in an area with a camp medic. Is that model acceptable? A real player passes the medic once; the dunes trainers stand on both sides of it.
+2. **Osk's team.** Folihop was swapped for Langlet, a hall-team change rather than a level change. Should the hall keep an Air answer to Grass starters elsewhere?
+3. **Tidewater's first hall is now at 100%.** That is inside the band (Terrace is also at 100%). If the owner wants a challenge there, master 180–190 is the next notch to try.
