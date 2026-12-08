@@ -2,7 +2,7 @@
  * The first-partner picker (track UX1, from the blind playtest: "the starter choice is a blind
  * coin flip"). STORY1's offer still asks its question with three choices; this enhancer turns
  * each choice button into a card (the Kindrel's art, its types, what it hits hard and what
- * hits it hard, and its first attacking move) and asks "Bring … along?" before the choice is
+ * hits it hard, and its main attack: its own type's first attacking move, else its first) and asks "Bring … along?" before the choice is
  * final. The buttons keep their label first, so a choice is still found by its name.
  */
 import { type FormId, TYPE_IDS, type TypeId } from '../../contracts/ids';
@@ -65,9 +65,12 @@ export function starterPicker(g: SliceGame): ChoiceEnhancer {
       const form = id ? g.db.forms.get(id) : undefined;
       if (!id || !form) return;
       const name = formName(g.db, id);
-      const firstMove = learnsetUpTo(form, STARTER_LEVEL)
+      // Its own type's attack when it knows one (FIX2: Dripseed's card led with Frost Nip, an Ice
+      // move that comes first in its learnset, over its Grass Thorn Flick).
+      const attacks = learnsetUpTo(form, STARTER_LEVEL)
         .map((m) => g.db.moves.get(m))
-        .find((m) => m && m.category !== 'status' && m.power > 0);
+        .filter((m) => m && m.category !== 'status' && m.power > 0);
+      const firstMove = attacks.find((m) => m && form.types.includes(m.type)) ?? attacks[0];
       const m = matchups(g, form.types);
       const names = (ts: TypeId[]) => ts.map((x) => t(`type.${x}`)).join(', ');
       const line = personality[id];
@@ -93,7 +96,7 @@ export function starterPicker(g: SliceGame): ChoiceEnhancer {
           h(
             'span',
             { class: 'kr-starter__move' },
-            `First move: ${firstMove.name} (Power ${firstMove.power})`,
+            `Main attack: ${firstMove.name} (Power ${firstMove.power})`,
           ),
         );
     },
