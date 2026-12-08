@@ -37,8 +37,8 @@ export const IRON_CAPITAL_GREETER_BOXES: readonly (readonly string[])[] = [
     'On draw night, the Kindrels it names are taken to the depots.',
   ],
   [
-    'Tired team? The healer is at the clinic counter, just north of here.',
-    'It’s free. The shop is across the street.',
+    'Tired team? The healer is in the mending house, the red roof just north.',
+    'It’s free. The store is the blue roof further east.',
   ],
   [
     'The first hall is in Foundry Ward, straight east. It uses metal types.',
@@ -52,7 +52,7 @@ export const IRON_CAPITAL_INTRO_SCRIPT: readonly EventCmd[] = [
   // The region's name goes in the box's heading (the speaker slot), the flavour line below it.
   say(IRON_CAPITAL_TITLE, 'Forges that never go out, and trains that are never late.'),
   { cmd: 'fade', to: 'in', ms: 400 },
-  // The greeter walks over from her post by the clinic and meets the player at the gate.
+  // The greeter walks over from her post by the mending house and meets the player at the gate.
   { cmd: 'moveActor', actor: IRON_CAPITAL_GREETER.id, path: ['down', 'down', 'down', 'left', 'left'] },
   { cmd: 'face', actor: IRON_CAPITAL_GREETER.id, dir: 'left' },
   { cmd: 'face', actor: 'player', dir: 'right' },

@@ -6,6 +6,7 @@
  * the game's heal command.
  */
 import { describe, expect, it } from 'vitest';
+import { mendingHouseId, SERVICE_DOOR, storeId } from '../../../content/_lib/services';
 import { TOWN_HEAL_COMMAND, type TownTrigger } from '../../../content/_lib/townsfolk';
 import { STORY_BANNED_WORDS } from '../../../content/story/tone';
 import type { AreaId, RegionId } from '../../../src/contracts/ids';
@@ -97,21 +98,29 @@ for (const [region, towns] of Object.entries(DISTRICTS)) {
           expect(a.objects.filter((o) => o.kind === 'sign').length).toBeGreaterThanOrEqual(3);
         });
 
+        // A town with service buildings (track WD-CORE, owner direction v0.62) keeps its healer
+        // and clerk indoors, behind the doors; the checks below follow them in.
+        const careArea = a.warps.some((w) => w.id === SERVICE_DOOR.care) ? mendingHouseId(id) : id;
+        const storeArea = a.warps.some((w) => w.id === SERVICE_DOOR.store) ? storeId(id) : id;
+        const peopleIn = (areaId: string) =>
+          triggers.filter((t) => t.areaId === areaId).filter(isTown) as unknown as TownTrigger[];
+
         it('has a healer who heals and sets the respawn here', () => {
-          const healers = town.filter((t) => t.role === 'healer');
+          const healers = peopleIn(careArea).filter((t) => t.role === 'healer');
           expect(healers.length).toBeGreaterThanOrEqual(1);
           for (const h of healers) {
             expect(h.script.some((c) => c.cmd === TOWN_HEAL_COMMAND)).toBe(true);
-            expect(h.script.some((c) => c.cmd === 'setRespawn' && c.area === id)).toBe(true);
+            expect(h.script.some((c) => c.cmd === 'setRespawn' && c.area === careArea)).toBe(true);
           }
         });
 
         it('has a shop clerk at a counter', () => {
-          const shops = town.filter((t) => t.role === 'shop');
+          const shops = peopleIn(storeArea).filter((t) => t.role === 'shop');
+          const room = area(storeArea);
           expect(shops.length).toBeGreaterThanOrEqual(1);
           for (const s of shops) {
             expect(s.script.some((c) => c.cmd === 'shop' && c.shop === id)).toBe(true);
-            const o = npcs.find((n) => n.id === s.target);
+            const o = room.objects.find((n) => n.kind === 'npc' && n.id === s.target);
             expect(o, s.target).toBeDefined();
             if (!o) continue;
             const nearCounter = [
@@ -121,7 +130,7 @@ for (const [region, towns] of Object.entries(DISTRICTS)) {
               [0, -1],
             ].some(
               ([dx = 0, dy = 0]) =>
-                a.tiles[a.ground[(o.y + dy) * a.width + o.x + dx] ?? -1]?.key === 'counter',
+                room.tiles[room.ground[(o.y + dy) * room.width + o.x + dx] ?? -1]?.key === 'counter',
             );
             expect(nearCounter, `${s.target} stands at a counter`).toBe(true);
           }

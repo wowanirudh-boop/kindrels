@@ -1,12 +1,15 @@
 /**
  * The Iron Capital's entry (track ENTRY-iron-capital): the hub arch opens on Cinder Gate, a
- * friendly village with a healer, a shop and people but no hall, no wild grass and no trainers;
+ * friendly village with a mending house (the healer inside, the door a short walk from the gate,
+ * with a sign), a store and people but no hall, no wild grass and no trainers; every town's
+ * healer and clerk work indoors (track WD-iron-capital, owner direction v0.62);
  * every town has at least six townsfolk; the main routes have a traveller with a tip; every
  * person stands on open ground someone can walk up to; the towns have no sealed-off walkable
  * pockets; and the region intro plays once, in short boxes, and ends on a first goal.
  */
 import { describe, expect, it } from 'vitest';
-import type { TownTrigger } from '../../../content/_lib/townsfolk';
+import { mendingHouseId, SERVICE_DOOR, storeId } from '../../../content/_lib/services';
+import { TOWN_HEAL_COMMAND, type TownTrigger } from '../../../content/_lib/townsfolk';
 import { IRON_CAPITAL_REGION } from '../../../content/regions/iron-capital/region';
 import {
   IRON_CAPITAL_FIRST_GOAL,
@@ -94,20 +97,52 @@ describe('Cinder Gate, the friendly entry village', () => {
     expect(gate.seams.map((s) => s.areaId)).toEqual(['foundry-ward']);
   });
 
-  it('has a healer and a shop', () => {
+  it('has a mending house near the gate, with a sign, and a store', () => {
     const here = town.filter((t) => t.areaId === 'cinder-gate');
-    expect(here.some((t) => t.role === 'healer')).toBe(true);
-    expect(here.some((t) => t.role === 'shop')).toBe(true);
+    expect(here.filter((t) => t.role === 'healer' || t.role === 'shop')).toEqual([]);
+    const door = gate.warps.find((w) => w.id === SERVICE_DOOR.care);
+    expect(door?.to.areaId).toBe(mendingHouseId('cinder-gate'));
+    expect(gate.warps.find((w) => w.id === SERVICE_DOOR.store)?.to.areaId).toBe(storeId('cinder-gate'));
+    // One short walk: the door's front step is at most a dozen steps from where the player arrives.
+    const d = door as { x: number; y: number };
+    expect(Math.abs(d.x - gate.spawn.x) + Math.abs(d.y + 1 - gate.spawn.y)).toBeLessThanOrEqual(12);
+    const sign = gate.objects.find((o) => o.id === 'mending-house-sign');
+    expect(sign).toBeDefined();
+    expect(Math.abs((sign?.x ?? 99) - d.x) + Math.abs((sign?.y ?? 99) - d.y)).toBeLessThanOrEqual(2);
+    // The town sign by the gate names the red roof.
+    const townSign = gate.objects.find((o) => o.id === 'town-sign') as { text?: string } | undefined;
+    expect(townSign?.text).toContain('red roof');
+    // The greeter's lines point at the red roof, not at an outdoor healer.
+    const greeter = JSON.stringify(here.find((t) => t.target === 'gate-greeter')?.script);
+    expect(greeter).toContain('red roof');
   });
 });
 
 describe('the Iron Capital’s people', () => {
   for (const id of TOWNS) {
-    it(`${id} has a healer, a shop and at least six townsfolk`, () => {
+    it(`${id} has a mending house and a store with two tip givers each, and at least six townsfolk`, () => {
       const here = town.filter((t) => t.areaId === id);
-      expect(here.filter((t) => t.role === 'healer').length, 'healer').toBeGreaterThanOrEqual(1);
-      expect(here.filter((t) => t.role === 'shop').length, 'shop').toBeGreaterThanOrEqual(1);
+      // No healer or clerk outdoors: they work inside (track WD-iron-capital).
+      expect(here.filter((t) => t.role === 'healer' || t.role === 'shop')).toEqual([]);
       expect(here.filter((t) => t.role === 'townsfolk').length, 'townsfolk').toBeGreaterThanOrEqual(6);
+      const care = town.filter((t) => t.areaId === mendingHouseId(id));
+      const healers = care.filter((t) => t.role === 'healer');
+      expect(healers).toHaveLength(1);
+      for (const h of healers) {
+        expect(h.script.some((c) => c.cmd === TOWN_HEAL_COMMAND)).toBe(true);
+        expect(h.script.some((c) => c.cmd === 'setRespawn' && c.area === mendingHouseId(id))).toBe(true);
+      }
+      expect(care.filter((t) => t.role === 'townsfolk')).toHaveLength(2);
+      const store = town.filter((t) => t.areaId === storeId(id));
+      const clerks = store.filter((t) => t.role === 'shop');
+      expect(clerks).toHaveLength(1);
+      for (const c of clerks) expect(c.script.some((x) => x.cmd === 'shop' && x.shop === id)).toBe(true);
+      expect(store.filter((t) => t.role === 'townsfolk')).toHaveLength(2);
+      for (const t of [...care, ...store]) {
+        expect(lintScriptTone(t.script, { banned: STORY_BANNED_WORDS }), t.id).toEqual([]);
+        for (const c of t.script as readonly { cmd: string; lines?: string[] }[])
+          if (c.cmd === 'say') expect(c.lines?.length ?? 0, t.id).toBeLessThanOrEqual(2);
+      }
     });
 
     it(`${id} has no sealed-off walkable pocket`, () => {
@@ -132,7 +167,8 @@ describe('the Iron Capital’s people', () => {
     });
 
   it('stands every person on open, dry ground that can be walked up to', () => {
-    for (const id of [...TOWNS, ...ROUTES]) {
+    const interiors = TOWNS.flatMap((t) => [mendingHouseId(t), storeId(t)]);
+    for (const id of [...TOWNS, ...ROUTES, ...interiors]) {
       const a = area(id);
       const reached = reachable(a);
       for (const t of town.filter((x) => x.areaId === id)) {

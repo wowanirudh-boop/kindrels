@@ -1,10 +1,10 @@
 /**
  * Quarrytown (world-regions draft §9): the quarry settlement in the desert. The Survey Pick lies by the foreman's shed; the poison hall is on the north-west block and the mine door, down to the deep mines, on the north-east.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { IRON_CAPITAL_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'quarrytown',
   regionId: 'iron-capital',
   kind: 'town',
@@ -33,10 +33,10 @@ export const AREA = defineArea({
     '#yyyyyyyyyyyyyyyyyyy___yyyyyyyyyyyyyyyyyyyy#',
     '#yyyyyyyyyyyyyyyyyyy___yyyyyyyyyyyyyyyyyyyy#',
     '#yyyyyyyyyyyyyyyyyyy___yOOOOOOOOOOOOOOyyyyy#',
-    '#yOOOOOOOOBBBBBByyyy___yOOOOOOOOOOOOOOyyyyy#',
-    '#yOOOOOOOOBBBBBByyyy___yOOOOOOOOOOOOOOyyCyy#',
-    '#yOOOOOOOOBBBBBByyyy___yOOOOOOOOOOOOOOyyyyy#',
-    '#yOOOOOOOOykkykkyyyy___yOOOOOOOOOOOOOOyyyyy#',
+    '#yOOOOOOOOyBBBBByyyy___yOOOOOOOOOOOOOOyyyyy#',
+    '#yOOOOOOOOyBBBBByyyy___yOOOOOOOOOOOOOOyyCyy#',
+    '#yOOOOOOOOyBBBBByyyy___yOOOOOOOOOOOOOOyyyyy#',
+    '#yOOOOOOOOyyyyyyyyyy___yOOOOOOOOOOOOOOyyyyy#',
     '#yOOOOOOOOyyyyyyyyyy___yOOOOOOOOOOOOOOyyyyy#',
     '#yOOOOOOOOyyyyyyyyyy___yOOOOOOOOOOOOOOyyyyy#',
     '#yyyyyyyyyyyyyyyyyyy___yyyyyyyyyyyyyyyyyyyy#',
@@ -65,8 +65,8 @@ export const AREA = defineArea({
     '                                            ',
     '                                            ',
     '                                            ',
-    '          rrrrrr                            ',
-    '          rrrrrr                            ',
+    '           rrrrr                            ',
+    '           rrrrr                            ',
     '                                            ',
     '                                            ',
     '                                            ',
@@ -86,10 +86,6 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'mine-sign', x: 35, y: 9, text: 'Deep mines: bring a lantern.' },
     { kind: 'item', id: 'pick-rack', x: 18, y: 20, itemId: 'survey-pick' },
     { kind: 'npc', id: 'quarry-foreman', x: 17, y: 20, facing: 'right' },
-    { kind: 'npc', id: 'quarry-shop-clerk', x: 13, y: 24, facing: 'down' },
-    { kind: 'sign', id: 'shop-sign', x: 16, y: 24, text: 'Shop: orbs, salves and charms.' },
-    { kind: 'npc', id: 'quarry-healer', x: 39, y: 12, facing: 'down' },
-    { kind: 'sign', id: 'clinic-sign', x: 41, y: 12, text: 'Quarry clinic: the healer is in.' },
     { kind: 'sign', id: 'cut-sign', x: 30, y: 27, text: 'The cut: stone for the Citadel walls.' },
     { kind: 'npc', id: 'quarry-driller', x: 25, y: 11, facing: 'down' },
     { kind: 'npc', id: 'quarry-kid', x: 5, y: 18, facing: 'right' },
@@ -99,3 +95,6 @@ export const AREA = defineArea({
   ],
   spawn: { x: 21, y: 15, facing: 'down' },
 });
+
+/** The mending house (red roof) and the store (blue roof): track WD-iron-capital, `content/_lib/services.ts`. */
+export const AREA = withServices(TOWN, { care: { x: 38, y: 9 }, store: { x: 11, y: 21 } });
