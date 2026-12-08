@@ -77,6 +77,13 @@ overwriting the foe's agent). Script `battle` takes `preset` and `ally`
 - Trial solvability (fixed seeds, smart AI tier 4 / 3 / greedy): every trial cleared by tier 4
   except The Titans (tier 3 and greedy clear it; tier 4 loses on that seed).
 
+## Checks run (after merging `origin/main`)
+- `npm run check`: passes (264 test files, 4173 tests, 1 expected fail, 14 skipped).
+- e2e, desktop + phone-portrait + phone-landscape: `tests/e2e/{endgame,world,story,slice,screens,touch}`:
+  306 passed, 0 failed, 153 skipped (project-specific skips already in those specs).
+- Shared helper change: `fightToEnd` (tests/e2e/helpers.ts) now answers the switch offer with
+  "Keep going" and rests when no move is usable; before, both waited until the test timed out.
+
 ## Deferred
 - **Guard-an-ally and co-op in the campaign story.** The region trainer data already authors
   faction battles of these kinds (`*_FACTION_BATTLES`: `guard`, `coop`/`coopRival`, `twoOnOne`,
