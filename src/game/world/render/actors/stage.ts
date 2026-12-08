@@ -71,6 +71,7 @@ interface Npc {
 
 /** A prop standing where an interaction point is authored as an NPC (track C1b). */
 interface Prop {
+  id: string;
   image: Phaser.GameObjects.Image;
   x: number;
   y: number;
@@ -97,7 +98,13 @@ class AreaActors {
             .image(0, 0, ensurePropTexture(scene, kind))
             .setOrigin(0.5, FOOT_ORIGIN_Y)
             .setScale(1 / BAKE_SCALE);
-          this.props.push({ image, x: o.x, y: o.y, z: area.elevation[o.y * area.width + o.x] ?? 0 });
+          this.props.push({
+            id: o.id,
+            image,
+            x: o.x,
+            y: o.y,
+            z: area.elevation[o.y * area.width + o.x] ?? 0,
+          });
         }
         continue;
       }
@@ -122,6 +129,19 @@ class AreaActors {
         walking: false,
         dist: 0,
       });
+    }
+  }
+
+  /**
+   * Shows or hides the authored people and props with a `when` (track TOWNLIFE-CORE): `shown`
+   * answers for each, from the flags now. Story actors added later are left alone.
+   */
+  presence(shown: (id: string, when: string) => boolean): void {
+    for (const o of this.area.objects) {
+      if (o.kind !== 'npc' || o.when === undefined) continue;
+      const on = shown(o.id, o.when);
+      this.npcs.get(o.id)?.sprite.setVisible(on);
+      for (const p of this.props) if (p.id === o.id) p.image.setVisible(on);
     }
   }
 
@@ -341,6 +361,11 @@ export class ActorStage {
     const deadline = performance.now() + BAKE_BUDGET_MS;
     for (const a of this.areas.values()) if (!a.bakeSome(deadline)) break;
     for (const a of this.areas.values()) a.update(timeMs, this.turned);
+  }
+
+  /** Shows the people and props with a `when` whose expression holds now (track TOWNLIFE-CORE). */
+  refreshPresence(shown: (area: CompiledArea, when: string) => boolean): void {
+    for (const a of this.areas.values()) a.presence((_id, when) => shown(a.area, when));
   }
 
   destroy(): void {
