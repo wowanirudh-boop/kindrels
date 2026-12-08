@@ -1,8 +1,8 @@
 /**
  * The Starwell Desert (world-regions draft §9; track R3). Signature landscape: the dune sea and
  * slot canyons (arid). The whole region's world: six towns (the first is Wayspring, the gate
- * village), eight routes, three underground areas, six hall interiors and the championship venue,
- * with all six climates.
+ * village), eight routes, three underground areas, six hall interiors, a mending house and a store
+ * in every town, and the championship venue, with all six climates.
  *
  * | climate | areas                                                                     |
  * | ------- | ------------------------------------------------------------------------- |
@@ -24,7 +24,10 @@ import type { RegionDef } from '../../../src/contracts/world';
 const area = (id: string) => id as AreaId;
 const item = (id: string) => id as ItemId;
 
-/** Every Starwell area, towns first, then routes, underground areas, the venue and the halls. */
+/**
+ * Every Starwell area: towns first, then routes, underground areas, the venue, the halls and
+ * the towns' service interiors.
+ */
 export const STARWELL_AREAS = [
   'wayspring',
   'oasis-rest',
@@ -50,7 +53,28 @@ export const STARWELL_AREAS = [
   'grassreach-hall',
   'fogwharf-hall',
   'nightwatch-hall',
+  // The mending house and store of every town (track WD-starwell, owner direction v0.62).
+  'wayspring-mending-house',
+  'wayspring-store',
+  'oasis-rest-mending-house',
+  'oasis-rest-store',
+  'canyonmouth-mending-house',
+  'canyonmouth-store',
+  'grassreach-mending-house',
+  'grassreach-store',
+  'fogwharf-mending-house',
+  'fogwharf-store',
+  'starwell-mending-house',
+  'starwell-store',
 ] as const;
+
+/**
+ * The service interiors among `STARWELL_AREAS`: interiors from `content/_lib/services.ts`,
+ * entered through a red-roofed (mending house) or blue-roofed (store) door on each town map.
+ */
+export const STARWELL_SERVICES = STARWELL_AREAS.filter(
+  (id) => id.endsWith('-mending-house') || id.endsWith('-store'),
+);
 
 /** The six hall buildings (owner answer M4a): interior area, the town that holds the door, theme. */
 export const STARWELL_HALLS = [

@@ -3,10 +3,10 @@
  * Grassreach Hall (precision) stands on the north side; the road continues east into the gallery
  * forest.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { STARWELL_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'grassreach',
   regionId: 'starwell',
   kind: 'town',
@@ -33,10 +33,10 @@ export const AREA = defineArea({
     '________________________________________',
     'GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG',
     '#GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG#',
-    '#GGGGGGGkkkkkkGGHHHHHHGGGGGGGGHHHHHHGGG#',
-    '#GGGGGGGGGGGGGGGHHHHHHGGGGGGGGHHHHHHGGG#',
-    '#GGGGGGGGGGGGGGGHHHHHHGGGGGGGGHHHHHHGGG#',
-    '#GPGGGPGGGPGGGGGkkGkkkGGGGGGGGHHHHHHGGG#',
+    '#GGGGGGGkkkkkkGGHHHHHGGGGGGGGGHHHHHGGGG#',
+    '#GGGGGGGGGGGGGGGHHHHHGGGGGGGGGHHHHHGGGG#',
+    '#GGGGGGGGGGGGGGGHHHHHGGGGGGGGGHHHHHGGGG#',
+    '#GPGGGPGGGPGGGGGkkGkkGGGGGGGGGHHHHHGGGG#',
     '#GG_______GGGGGGGGGGGGGGGGGGGGGGGGGGGGG#',
     '#GP_______PGGGGGGGGGGGGGGGGGGGGGGGGGGGG#',
     '#GG_______GGGGGGGGGGGGGGGGGGGGGGGGGGGGG#',
@@ -63,10 +63,10 @@ export const AREA = defineArea({
     '                                        ',
     '                                        ',
     '                                        ',
-    '                RRRRRR        RRRRRR    ',
-    '                RRRRRR        RRRRRR    ',
-    '                              RRRRRR    ',
-    '                              RRRRRR    ',
+    '                                        ',
+    '                                        ',
+    '                                        ',
+    '                                        ',
     '                                        ',
     '                                        ',
     '                                        ',
@@ -86,11 +86,7 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'town-sign', x: 3, y: 12, text: 'Grassreach.' },
     { kind: 'sign', id: 'lamp-sign', x: 9, y: 18, text: 'Lamplighter: glow lanterns for the tombs.' },
     { kind: 'sign', id: 'hall-sign', x: 23, y: 7, text: 'Grassreach Hall: precision.' },
-    // Town services and townsfolk (track TOWNS).
-    { kind: 'npc', id: 'grassreach-healer', x: 32, y: 23, facing: 'down' },
-    { kind: 'sign', id: 'healer-sign', x: 29, y: 23, text: 'Healer: rest for drovers and their Kindrels.' },
-    { kind: 'npc', id: 'grassreach-shop-clerk', x: 18, y: 22, facing: 'down' },
-    { kind: 'sign', id: 'shop-sign', x: 22, y: 22, text: 'Steppe store: orbs, salves and charms.' },
+    // Townsfolk (track TOWNS). The healer and clerk work indoors (see `withServices` below).
     {
       kind: 'sign',
       id: 'sun-clock-sign',
@@ -108,3 +104,6 @@ export const AREA = defineArea({
   ],
   spawn: { x: 2, y: 14, facing: 'right' },
 });
+
+/** The mending house and the store (track WD-starwell, owner direction v0.62). */
+export const AREA = withServices(TOWN, { care: { x: 30, y: 19 }, store: { x: 16, y: 19 } });

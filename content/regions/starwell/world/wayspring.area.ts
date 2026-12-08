@@ -1,13 +1,13 @@
 /**
  * Wayspring (track ENTRY-starwell): the gate village between the hub's south-west arch and Oasis
- * Rest. A small, friendly first stop with no hall: a rest house with a healer, a store at a
- * counter, a spring under palms, and the gate warden who meets new arrivals (the region intro,
+ * Rest. A small, friendly first stop with no hall: a mending house (red roof) a few steps
+ * up the road from the arch, in view on arrival, a store (blue roof), a spring under palms, and the gate warden who meets new arrivals (the region intro,
  * `STARWELL_INTRO` in `./scripts.ts`). No wild grass. The road runs east into Oasis Rest.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { STARWELL_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'wayspring',
   regionId: 'starwell',
   kind: 'town',
@@ -32,10 +32,10 @@ export const AREA = defineArea({
     '#_______________________________',
     '#..............................#',
     '#..............................#',
-    '#..HHHHHH...HHHHHH...kkk.....Y.#',
-    '#..HHHHHH...HHHHHH.............#',
-    '#..HHHHHH...HHHHHH.............#',
-    '#..kk.kkk.............HHHHHH...#',
+    '#..HHHHH....HHHHHH...kkk.....Y.#',
+    '#..HHHHH....HHHHHH.............#',
+    '#..HHHHH....HHHHHH.............#',
+    '#..kk.kk..............HHHHHH...#',
     '#.....................HHHHHH...#',
     '#.....................HHHHHH...#',
     '#.........Y....................#',
@@ -62,9 +62,9 @@ export const AREA = defineArea({
     '                                ',
     '                                ',
     '                                ',
-    '   RRRRRR   RRRRRR              ',
-    '   RRRRRR   RRRRRR              ',
-    '   RRRRRR   RRRRRR              ',
+    '            RRRRRR              ',
+    '            RRRRRR              ',
+    '            RRRRRR              ',
     '                      RRRRRR    ',
     '                      RRRRRR    ',
     '                      RRRRRR    ',
@@ -94,11 +94,6 @@ export const AREA = defineArea({
       y: 11,
       text: 'East: Oasis Rest, then the Glass Dunes and Canyonmouth (first hall).',
     },
-    // Services.
-    { kind: 'npc', id: 'wayspring-healer', x: 5, y: 7, facing: 'down' },
-    { kind: 'sign', id: 'rest-house-sign', x: 8, y: 7, text: 'Rest house. Free care for tired Kindrels.' },
-    { kind: 'npc', id: 'wayspring-shop-clerk', x: 5, y: 20, facing: 'down' },
-    { kind: 'sign', id: 'shop-sign', x: 9, y: 20, text: 'Wayspring store: orbs, salves and charms.' },
     { kind: 'sign', id: 'spring-sign', x: 13, y: 7, text: 'The way spring. Drink, rest, go on.' },
     // Townsfolk.
     { kind: 'npc', id: 'spring-tender', x: 15, y: 7, facing: 'down' },
@@ -112,3 +107,6 @@ export const AREA = defineArea({
   ],
   spawn: { x: 1, y: 13, facing: 'right' },
 });
+
+/** The mending house and the store (track WD-starwell, owner direction v0.62). */
+export const AREA = withServices(TOWN, { care: { x: 5, y: 7 }, store: { x: 3, y: 17 } });

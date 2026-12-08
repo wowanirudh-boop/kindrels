@@ -4,10 +4,10 @@
  * the Dune Treads. The road runs east into Glass Dunes, north onto the steppe and south to the salt
  * lake; Nightwatch Hall (the night battlefield) stands in the north-east.
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { STARWELL_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'oasis-rest',
   regionId: 'starwell',
   kind: 'town',
@@ -32,11 +32,11 @@ export const AREA = defineArea({
     '________________________________________',
     '#........_........____..................',
     '#........_........____..................',
-    '#..HHHHHH_.kkkkkkk____......HHHHHH.....#',
-    '#..HHHHHH_........____......HHHHHH.....#',
-    '#..HHHHHH_........____......HHHHHH.....#',
-    '#..HHHHHH_........____......HHHHHH.....#',
-    '#..Y....._....Y...____......kk.kkk.....#',
+    '#..HHHHHH_.kkkkkkk____.................#',
+    '#..HHHHHH_........____......HHHHH......#',
+    '#..HHHHHH_........____......HHHHH......#',
+    '#..HHHHHH_........____......HHHHH......#',
+    '#..Y....._....Y...____......kk.kk......#',
     '#..HHHHH._HHHH....____.................#',
     '#..HHHHH._HHHH....____.................#',
     '#..HHHHH._HHHH....____.................#',
@@ -62,13 +62,13 @@ export const AREA = defineArea({
     '                                        ',
     '                                        ',
     '                                        ',
-    '   RRRRRR                   RRRRRR      ',
-    '   RRRRRR                   RRRRRR      ',
-    '   RRRRRR                   RRRRRR      ',
-    '   RRRRRR                   RRRRRR      ',
+    '   RRRRRR                               ',
+    '   RRRRRR                               ',
+    '   RRRRRR                               ',
+    '   RRRRRR                               ',
     '                                        ',
-    '   RRRRR  RRRR                          ',
-    '   RRRRR  RRRR                          ',
+    '          RRRR                          ',
+    '          RRRR                          ',
     '                                        ',
     '                                        ',
     '                                        ',
@@ -91,11 +91,7 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'town-sign', x: 3, y: 11, text: 'Oasis Rest.' },
     { kind: 'sign', id: 'trader-sign', x: 12, y: 16, text: 'Trader: wide-soled dune treads.' },
     { kind: 'sign', id: 'hall-sign', x: 29, y: 7, text: 'Nightwatch Hall: the night battlefield.' },
-    // Town services and townsfolk (track TOWNS).
-    { kind: 'npc', id: 'oasis-healer', x: 5, y: 25, facing: 'down' },
-    { kind: 'sign', id: 'rest-house-sign', x: 7, y: 25, text: 'Rest house: cool cots and a healer.' },
-    { kind: 'npc', id: 'oasis-shop-clerk', x: 30, y: 21, facing: 'down' },
-    { kind: 'sign', id: 'shop-sign', x: 34, y: 21, text: 'Oasis store: orbs, salves and charms.' },
+    // Townsfolk (track TOWNS). The healer and clerk work indoors (see `withServices` below).
     {
       kind: 'sign',
       id: 'pool-sign',
@@ -112,3 +108,6 @@ export const AREA = defineArea({
   ],
   spawn: { x: 2, y: 13, facing: 'right' },
 });
+
+/** The mending house and the store (track WD-starwell, owner direction v0.62). */
+export const AREA = withServices(TOWN, { care: { x: 3, y: 21 }, store: { x: 28, y: 18 } });

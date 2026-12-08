@@ -6,6 +6,7 @@
  * the game's heal command.
  */
 import { describe, expect, it } from 'vitest';
+import { mendingHouseId, storeId } from '../../../content/_lib/services';
 import { TOWN_HEAL_COMMAND, type TownTrigger } from '../../../content/_lib/townsfolk';
 import { STORY_BANNED_WORDS } from '../../../content/story/tone';
 import type { AreaId, RegionId } from '../../../src/contracts/ids';
@@ -97,21 +98,33 @@ for (const [region, towns] of Object.entries(DISTRICTS)) {
           expect(a.objects.filter((o) => o.kind === 'sign').length).toBeGreaterThanOrEqual(3);
         });
 
-        it('has a healer who heals and sets the respawn here', () => {
-          const healers = town.filter((t) => t.role === 'healer');
+        // A converted town (owner direction v0.62, `tests/sim/world/services.test.ts`) keeps its
+        // healer and clerk inside its mending house and store; the others still stand outdoors.
+        const inArea = (areaId: string) => triggers.filter((t) => t.areaId === areaId).filter(isTown);
+        it('has a healer who heals and sets the respawn here (or in its mending house)', () => {
+          const healers = [id, mendingHouseId(id)].flatMap((where) =>
+            (inArea(where) as unknown as TownTrigger[])
+              .filter((t) => t.role === 'healer')
+              .map((h) => ({ h, where })),
+          );
           expect(healers.length).toBeGreaterThanOrEqual(1);
-          for (const h of healers) {
+          for (const { h, where } of healers) {
             expect(h.script.some((c) => c.cmd === TOWN_HEAL_COMMAND)).toBe(true);
-            expect(h.script.some((c) => c.cmd === 'setRespawn' && c.area === id)).toBe(true);
+            expect(h.script.some((c) => c.cmd === 'setRespawn' && c.area === where)).toBe(true);
           }
         });
 
-        it('has a shop clerk at a counter', () => {
-          const shops = town.filter((t) => t.role === 'shop');
+        it('has a shop clerk at a counter (here or in its store)', () => {
+          const shops = [id, storeId(id)].flatMap((where) =>
+            (inArea(where) as unknown as TownTrigger[])
+              .filter((t) => t.role === 'shop')
+              .map((s) => ({ s, where })),
+          );
           expect(shops.length).toBeGreaterThanOrEqual(1);
-          for (const s of shops) {
+          for (const { s, where } of shops) {
             expect(s.script.some((c) => c.cmd === 'shop' && c.shop === id)).toBe(true);
-            const o = npcs.find((n) => n.id === s.target);
+            const a = area(where);
+            const o = a.objects.find((n) => n.kind === 'npc' && n.id === s.target);
             expect(o, s.target).toBeDefined();
             if (!o) continue;
             const nearCounter = [
