@@ -86,7 +86,8 @@ export function captureOdds(f: CaptureFactors): number {
   check(f.foeLevel >= 1 && f.trainerCapability >= 1, 'levels must be at least 1');
   const resistanceTerm = (101 - f.resistance) / 100;
   const hpTerm =
-    (1 - CAPTURE_HP_WEIGHT * (f.hp / f.maxHp)) * (f.hp / f.maxHp <= CAPTURE_LOW_HP_SHARE ? CAPTURE_LOW_HP_MUL : 1);
+    (1 - CAPTURE_HP_WEIGHT * (f.hp / f.maxHp)) *
+    (f.hp / f.maxHp <= CAPTURE_LOW_HP_SHARE ? CAPTURE_LOW_HP_MUL : 1);
   const staminaTerm = 1 - CAPTURE_STAMINA_WEIGHT * (f.stamina / f.staminaMax);
   const statusTerm = f.status === null ? 1 : CAPTURE_STATUS_MUL[f.status];
   const orbTerm = f.orbQuality * (f.orbSpecialtyFits ? CAPTURE_SPECIALTY_MUL : 1);

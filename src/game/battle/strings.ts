@@ -220,7 +220,8 @@ export const BATTLE_EN = {
   'ev.item': '{side} used {item} on {name}.',
   'ev.captureYes': '{name} was captured.',
   'ev.captureNo': '{name} broke free.',
-  'ev.captureNoOdds': '{name} broke free. That throw had about {pct}% to catch: weaken it first, or try when it is low or asleep.',
+  'ev.captureNoOdds':
+    '{name} broke free. That throw had about {pct}% to catch: weaken it first, or try when it is low or asleep.',
   'ev.runYes': 'You got away safely.',
   'ev.runNo': 'Could not get away.',
   'ev.brace': '{name} braced itself.',
