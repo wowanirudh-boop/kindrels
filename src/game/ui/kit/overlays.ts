@@ -208,6 +208,13 @@ export interface TextBoxOptions {
   decorate?: (button: HTMLButtonElement, index: number) => void;
   /** A class on the box while it shows choices (for a card layout). */
   choicesClass?: string;
+  /**
+   * A picture of the speaker above the box (FIX2: classmates spoke as bare name tags), or null
+   * for none. Asked once per line that has a speaker.
+   */
+  portrait?: (speaker: string) => HTMLElement | null;
+  /** The choice Cancel (Esc, B) picks while choices wait (a "Done" or "Back"); none: Cancel waits. */
+  cancelIndex?: number;
 }
 
 /**
@@ -240,7 +247,19 @@ export function textBox(kit: Kit, o: TextBoxOptions): Promise<number | null> {
   kit.overlay.append(box);
   const win = kit.root.ownerDocument.defaultView as Window;
   let resolveFn: (v: number | null) => void = () => undefined;
-  const layer = domLayer(kit.focus, box, { name: 'dialogue', onCancel: () => next() });
+  const layer = domLayer(kit.focus, box, {
+    name: 'dialogue',
+    onCancel: () => {
+      const line = o.lines[i];
+      const ci = o.cancelIndex;
+      if (!typing() && line?.choices?.length && ci !== undefined && ci >= 0 && ci < line.choices.length) {
+        close();
+        resolveFn(ci);
+        return;
+      }
+      next();
+    },
+  });
   let i = -1;
   let shown = 0;
   let full = '';
@@ -270,6 +289,9 @@ export function textBox(kit: Kit, o: TextBoxOptions): Promise<number | null> {
       }),
     );
     if (o.choicesClass) box.classList.add(o.choicesClass);
+    // While choices wait, the box-wide advance control is no focus stop (FIX2: arrow keys moved
+    // focus onto it, so the ring vanished and Enter did nothing).
+    advance.hidden = true;
     const first = choices.firstElementChild && focusId(choices.firstElementChild);
     if (first) layer.focus(first, kit.input.lastDevice() !== 'touch');
   };
@@ -293,8 +315,16 @@ export function textBox(kit: Kit, o: TextBoxOptions): Promise<number | null> {
     }
     speaker.textContent = line.speaker ?? '';
     speaker.hidden = !line.speaker;
+    box.querySelector(':scope > .kr-textbox__portrait')?.remove();
+    const face = line.speaker && o.portrait ? o.portrait(line.speaker) : null;
+    if (face) {
+      face.classList.add('kr-textbox__portrait');
+      face.setAttribute('aria-hidden', 'true');
+      box.append(face);
+    }
     box.classList.toggle('kr-textbox--speaker', !!line.speaker);
     choices.replaceChildren();
+    advance.hidden = false;
     more.hidden = true;
     full = line.text;
     live.textContent = line.speaker

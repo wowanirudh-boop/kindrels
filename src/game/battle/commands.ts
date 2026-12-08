@@ -77,6 +77,8 @@ const matchupKey = (attack: TypeId, def: readonly TypeId[]) => `${attack}>${[...
 export class CommandPanel {
   private layer: FocusLayer | null = null;
   private mode: Mode = { m: 'idle' };
+  /** Each Kindrel's last chosen Move (by uid): the Fight list opens on it (FIX2). */
+  private readonly lastMove = new Map<string, string>();
   private builder: TurnBuilder | null = null;
   private resolveTurn: ((c: TurnCommand) => void) | null = null;
   private replaceCtx: { view: SideView; req: ReplacementRequest; resolve: (p: number[]) => void } | null =
@@ -233,6 +235,10 @@ export class CommandPanel {
   private pickOption(i: number, option: CommandOption, from: Mode): void {
     if (option.disabledReason) return;
     const b = this.builder as TurnBuilder;
+    if (option.group === 'move' || option.group === 'combo') {
+      const me = b.actor(i);
+      if (me) this.lastMove.set(String(me.uid), option.id);
+    }
     if (option.group === 'call') {
       if (option.targets.kind === 'one') {
         const only = option.targets.choices.length === 1 ? option.targets.choices[0] : undefined;
@@ -427,11 +433,35 @@ export class CommandPanel {
         ? h('span', {}, bt('cmd.priority', { p: o.priority > 0 ? `+${o.priority}` : `${o.priority}` }))
         : null,
       o.targets.kind === 'none' && o.targets.note ? h('span', {}, o.targets.note) : null,
+      o.group === 'capture' ? this.catchHint() : null,
       // Items, orbs, Rest, Strain and Calls explain themselves (UX1); moves use the ticker line.
       !o.moveId && (o.info ?? this.callInfo(o))
         ? h('span', { class: 'kb-opt__info' }, (o.info ?? this.callInfo(o)) as string)
         : null,
     ];
+  }
+
+  /**
+   * How likely an orb is to hold, from what the player sees (FIX2; playtests: orbs failed at
+   * full HP with no feedback): the foe's HP and status, the terms of the capture odds
+   * (src/engine/progression/capture/odds.ts) the screen shows. Null with no single live foe.
+   */
+  private catchHint(): HTMLElement | null {
+    const foes = this.builder?.view.foe.active.filter((f) => f && f.hpPct > 0) ?? [];
+    const foe = foes.length === 1 ? foes[0] : undefined;
+    if (!foe) return null;
+    const statusBonus = foe.status !== null;
+    const kind =
+      foe.hpPct <= 30 || (statusBonus && foe.hpPct <= 60)
+        ? 'good'
+        : foe.hpPct <= 60 || statusBonus
+          ? 'fair'
+          : 'low';
+    return h(
+      'span',
+      { class: `kb-opt__catch kb-opt__catch--${kind}`, dataset: { catch: kind } },
+      bt(`catch.${kind}`),
+    );
   }
 
   /** What a Call does, from its effects (UX1: the Call list had names and costs only). */
@@ -504,7 +534,9 @@ export class CommandPanel {
       capture.length
         ? this.btn(bt('cmd.capture'), () => this.go({ m: 'list', i, group: 'capture', from: self }), {
             id: 'capture',
-            ...(capture.every((o) => o.disabledReason) ? { reason: bt('why.noOrbs') } : {}),
+            ...(capture.every((o) => o.disabledReason)
+              ? { reason: bt('why.noOrbs') }
+              : { meta: [this.catchHint()] }),
             chosen: kind === 'capture',
           })
         : null,
@@ -544,6 +576,7 @@ export class CommandPanel {
         meta: this.optionMeta(o, foeTypes),
         ...(o.disabledReason ? { reason: o.disabledReason } : {}),
         chosen: o.id === chosen,
+        initial: o.id === first,
         ...(o.cost !== undefined || line
           ? {
               onFocus: () => {
@@ -563,11 +596,38 @@ export class CommandPanel {
     const moves = options.filter((o) => o.group === 'move');
     const combos = options.filter((o) => o.group === 'combo');
     const rest = options.filter((o) => o.group !== 'move' && o.group !== 'combo');
+    const first = chosen ?? this.defaultMove(m.i, [...moves, ...combos], foeTypes);
     const nodes: (HTMLElement | null)[] = [this.backBtn(), ...moves.map(make)];
     if (combos.length)
       nodes.push(h('div', { class: 'kb-opt--divider' }, bt('cmd.combos')), ...combos.map(make));
     nodes.push(...rest.map(make));
     return [this.grid(...nodes)];
+  }
+
+  /**
+   * The option the Fight list focuses first (FIX2; playtests: it opened on a status Move such as
+   * Stare Down): the Kindrel's last chosen Move if it can still be used, else its strongest usable
+   * damaging Move, weighed by the type hint the player can already see. Undefined: the first.
+   */
+  private defaultMove(
+    i: number,
+    options: readonly CommandOption[],
+    foeTypes: readonly TypeId[] | undefined,
+  ): string | undefined {
+    const usable = options.filter((o) => !o.disabledReason);
+    const me = (this.builder as TurnBuilder).actor(i);
+    const last = me ? this.lastMove.get(String(me.uid)) : undefined;
+    if (last && usable.some((o) => o.id === last)) return last;
+    let best: { id: string; score: number } | undefined;
+    for (const o of usable) {
+      const move = o.moveId ? this.d.data.moves.get(o.moveId) : undefined;
+      if (!move || move.category === 'status' || !move.power) continue;
+      const hint = this.hint(o.type, foeTypes)?.kind;
+      const factor = hint === 'strong' ? 2 : hint === 'weak' ? 0.5 : hint === 'none' ? 0 : 1;
+      const score = move.power * factor;
+      if (!best || score > best.score) best = { id: o.id, score };
+    }
+    return best?.id;
   }
 
   private renderCalls(m: Extract<Mode, { m: 'calls' }>): HTMLElement[] {
@@ -603,17 +663,30 @@ export class CommandPanel {
     const choices = m.option.targets.kind === 'one' ? m.option.targets.choices : [];
     const move = m.option.moveId ? this.d.data.moves.get(m.option.moveId) : undefined;
     const damaging = move ? move.category !== 'status' : m.option.group === 'combo';
+    const rows = choices.map((c) => {
+      const ref = typeof c.ref === 'number' ? null : c.ref;
+      const foe = ref ? (ref.side === b.view.side ? undefined : b.view.foe.active[ref.slot]) : undefined;
+      const hint = damaging && foe ? this.hint(m.option.type, foe.types) : null;
+      return { c, hint };
+    });
+    // A damaging Move's pick starts on the foe its visible hint rates best (FIX2: fewer presses
+    // in doubles); ties keep the first.
+    const rank = { strong: 3, even: 2, weak: 1, none: 0 } as const;
+    const best = damaging
+      ? rows.reduce<(typeof rows)[number] | undefined>(
+          (a, r) => (r.hint && (!a?.hint || rank[r.hint.kind] > rank[a.hint.kind]) ? r : a),
+          undefined,
+        )
+      : undefined;
     const nodes = [
       this.backBtn(),
-      ...choices.map((c) => {
-        const ref = typeof c.ref === 'number' ? null : c.ref;
-        const foe = ref ? (ref.side === b.view.side ? undefined : b.view.foe.active[ref.slot]) : undefined;
-        const hint = damaging && foe ? this.hint(m.option.type, foe.types) : null;
-        return this.btn(c.label, () => this.chooseTarget(m, c), {
+      ...rows.map(({ c, hint }) =>
+        this.btn(c.label, () => this.chooseTarget(m, c), {
           id: `target:${c.key}`,
+          initial: best?.c === c,
           meta: [hint ? h('span', { class: `kb-opt__hint kb-opt__hint--${hint.kind}` }, hint.text) : null],
-        });
-      }),
+        }),
+      ),
     ];
     return [this.grid(...nodes)];
   }
@@ -641,9 +714,13 @@ export class CommandPanel {
     if (!ctx) return [];
     const slot = ctx.req.slots[m.picks.length] ?? 0;
     // One slot to fill (singles, or one faint in doubles) needs no slot letter.
+    // Two slots to fill name the Kindrel being replaced, not a slot letter (FIX2).
+    const out = ctx.view.own.active[slot];
     this.d.hud.prompt(
       ctx.req.slots.length > 1
-        ? bt('cmd.promptReplace', { slot: slotLabel(slot) })
+        ? bt('cmd.promptReplace', {
+            slot: out ? this.d.nameOf(out.uid, out.formId) : slotLabel(slot),
+          })
         : bt('cmd.promptReplaceOne'),
     );
     const bench = ctx.view.own.bench;

@@ -75,7 +75,7 @@ const CANYONMOUTH_JUNIORS: TrainerDef[] = [
     ...junior('canyonmouth', 90),
     ai: 'attrition',
     team: ['outcrag', 'hailcub'],
-    intro: 'Nobody reaches the master without going through the wall.',
+    intro: 'You could walk round the wall. The master will know if you did.',
     defeat: 'The wall gives way. Go on, then.',
   }),
 ];

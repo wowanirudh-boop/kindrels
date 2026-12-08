@@ -45,6 +45,7 @@ export async function runShop(g: SliceGame, ui: Pick<WorldUi, 'say' | 'choose'>)
       SHOP_SPEAKER,
       [`You have ${g.marks()} marks. What would you like?`],
       [...lines.map((l) => `${l.name} · ${l.price} marks`), 'Done'],
+      lines.length, // Cancel (Esc) is Done (FIX2)
     );
     const line = lines[pick];
     if (!line) {
@@ -55,6 +56,7 @@ export async function runShop(g: SliceGame, ui: Pick<WorldUi, 'say' | 'choose'>)
       SHOP_SPEAKER,
       [`${line.name}. How many?`],
       [...AMOUNTS.map((a) => `${a} for ${a * line.price} marks`), 'Back'],
+      AMOUNTS.length, // Cancel (Esc) is Back
     );
     const count = AMOUNTS[n];
     if (count === undefined) continue;

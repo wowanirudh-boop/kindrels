@@ -15,6 +15,7 @@ import type { StoryState } from '../../contracts/story';
 import { xpToNext } from '../../engine/progression/xp/xp';
 import { createRng } from '../../engine/rng';
 import { capabilitiesFrom } from '../../engine/world/traversal';
+import { getInput } from '../../platform/input';
 import { gameAudio } from '../audio';
 import { afterBattleAudio } from '../audio/hooks';
 import { BattleView } from '../battle/view';
@@ -35,11 +36,12 @@ import { contentAreaSources } from '../world/areas';
 import { playerLookIndex } from '../world/render/actors/resolve';
 import { AreaCache } from '../world/sim/areaCache';
 import type { WorldSystemsHook } from '../world/systems/host';
-import { createKitUi, setChoiceEnhancer } from '../world/systems/kitUi';
+import { createKitUi, setChoiceEnhancer, setSpeakerPortrait } from '../world/systems/kitUi';
 import { type WorldInventory, WorldSystems } from '../world/systems/WorldSystems';
 import { WORLD_SCENE_KEY, WorldScene, type WorldSceneData } from '../world/WorldScene';
 import { type AfterBattle, type SliceGame, STARTER_FORMS } from './game';
 import { createSliceHud, type SliceHud } from './menu';
+import { castPortrait } from './speakerPortrait';
 import { STARTER_PICKER_CSS, starterPicker } from './starterPicker';
 import {
   CHAPTER_0_DONE,
@@ -89,6 +91,9 @@ declare global {
     __kindrelsPlay?: PlayTestApi;
   }
 }
+
+/** Steps walked without running before the run reminder (FIX2). */
+export const RUN_REMINDER_STEPS = 60;
 
 /** What the world hears from a battle that did not start: the player stepped away. */
 function blockedResult(req: BattleRequest): BattleResult {
@@ -268,11 +273,41 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     hud?.guide.showHints(
       [
         { actions: ['up', 'left', 'down', 'right'], touch: 'Stick', label: 'Move' },
-        { actions: ['run'], touch: 'Run', label: 'Hold to run' },
+        { actions: ['run'], touch: 'Run', label: 'Hold to run', touchLabel: 'Tap to run, tap again to walk' },
         { actions: ['confirm'], touch: 'A', label: 'Talk, read signs' },
         { actions: ['menu'], touch: '☰', label: 'Menu: party, bag, map and what’s next' },
       ],
       12_000,
+    );
+  };
+
+  /**
+   * Running (FIX2; no playtest runner found Shift): the controls panel names it once, so a
+   * player who has walked a long stretch without ever running is reminded, at most twice a
+   * session, and never again once they have run.
+   */
+  let walked = 0;
+  let reminders = 0;
+  let hasRun = false;
+  const runReminder = () => {
+    if (hasRun || reminders >= 2) return;
+    if (getInput().held('run')) {
+      hasRun = true;
+      return;
+    }
+    if (++walked < RUN_REMINDER_STEPS || !g.hasStarter()) return;
+    walked = 0;
+    reminders++;
+    hud?.guide.showHints(
+      [
+        {
+          actions: ['run'],
+          touch: 'Run',
+          label: 'Hold to run and cover ground faster',
+          touchLabel: 'Tap Run to cover ground faster',
+        },
+      ],
+      6000,
     );
   };
 
@@ -361,6 +396,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       // The first-partner offer shows cards in the dialogue box instead (UX1, ./starterPicker),
       // so the three starters are not shown a second time above it.
       setChoiceEnhancer(starterPicker(g));
+      setSpeakerPortrait(castPortrait);
       ensureStarterPickerCss();
       const isStarterSet = (shown: readonly { form: string }[]) =>
         shown.length === STARTER_FORMS.length && shown.every((k, i) => k.form === STARTER_FORMS[i]);
@@ -402,6 +438,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         onStepEnd: (e) => {
           here = { areaId: e.areaId, x: e.x, y: e.y };
           s.onStepEnd(e);
+          runReminder();
         },
         onAreaChange: (e) => {
           s.onAreaChange(e);
@@ -495,6 +532,14 @@ function showBattleTip(text: string): HTMLElement {
     zIndex: '20',
     pointerEvents: 'none',
   });
+  // The battle's banners ("Broke free!", "Captured!") show over the field where the tip sits:
+  // the tip steps aside while one plays (FIX2; playtest hplay-2 048/050).
+  if (!document.getElementById('kr-battle-tip-css')) {
+    const style = document.createElement('style');
+    style.id = 'kr-battle-tip-css';
+    style.textContent = 'body:has(.kb-callout) .kr-battle-tip{visibility:hidden}';
+    document.head.append(style);
+  }
   document.body.append(el);
   return el;
 }

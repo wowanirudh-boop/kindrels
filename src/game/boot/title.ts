@@ -37,7 +37,7 @@ import type { RegionTestInfo } from '../campaign/testStart';
 import { createSliceSaveSystem, SLICE_SAVE_SLOT, SliceGame, STARTER_FORMS } from '../slice/game';
 import { startPlay } from '../slice/play';
 import { CHAPTER_0_DONE } from '../slice/story';
-import { button, confirmDialog, createKit, h, toast } from '../ui/kit';
+import { button, confirmDialog, createKit, domLayer, h, toast } from '../ui/kit';
 import { playerLook } from '../world/render/actors/resolve';
 import { pickPlayerLook } from './lookPicker';
 import { titleArt, titleCue } from './titleArt';
@@ -239,6 +239,8 @@ export function mountTitle(
     contBtn.style.display = on ? '' : 'none';
   };
   showCont(false);
+  let layer: ReturnType<typeof domLayer> | null = null;
+  let disposed = false;
   void system.load(SLICE_SAVE_SLOT).then((r) => {
     showCont(r.status === 'ok');
     // With a save, Continue is the main choice: it gets the accent and the focus.
@@ -246,10 +248,18 @@ export function mountTitle(
       contBtn.classList.replace('kr-btn--secondary', 'kr-btn--primary');
       newBtn.classList.replace('kr-btn--primary', 'kr-btn--secondary');
     }
+    // The title's own focus layer (FIX2, playtests: "Enter to begin" did nothing): the input
+    // service takes Enter from the page, so only a layer turns it into a press of the focused
+    // button. Dialogs and the look picker open their layers above this one.
+    if (disposed) return;
+    layer = domLayer(kit.focus, panel, { name: 'title', initialEl: r.status === 'ok' ? contBtn : newBtn });
     (r.status === 'ok' ? contBtn : newBtn).focus();
   });
 
   function dispose() {
+    disposed = true;
+    layer?.pop();
+    layer = null;
     kit.dispose();
     root.remove();
   }

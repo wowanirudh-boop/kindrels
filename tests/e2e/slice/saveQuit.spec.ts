@@ -60,3 +60,31 @@ test('save and quit, then Continue and New game, draw the world again', async ({
   await walks(page);
   expect(errors).toEqual([]);
 });
+
+// FIX2 (playtest hplay-2, 211/212): the save was made while paddling the Reed Skiff on water.
+test('save and quit on water, then Continue, draws the world afloat', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  await page.goto('/?test=1&speed=0&seed=5&start=stiltmoor,16,16&partner=puffwick&items=reed-skiff:1');
+  await page.locator('[data-title="new"]').click();
+  await inWorld(page);
+  // South of the boardwalk is open water (stiltmoor.area.ts).
+  for (let i = 0; i < 10 && Number(await page.evaluate(() => window.__kindrelsWorld?.state().y)) < 18; i++) {
+    await page.keyboard.down('ArrowDown');
+    await page.waitForTimeout(250);
+    await page.keyboard.up('ArrowDown');
+    await page.waitForTimeout(200);
+  }
+  // Settled on a tile (a phone's frame can catch the player mid-step).
+  await expect.poll(() => page.evaluate(() => window.__kindrelsWorld?.state().moving), SLOW).toBe(false);
+  await page.waitForTimeout(300);
+  const afloat = await page.evaluate(() => window.__kindrelsWorld?.state());
+  expect(afloat?.y).toBeGreaterThanOrEqual(18);
+  await saveAndQuit(page);
+  await page.locator('[data-title="continue"]').click();
+  await inWorld(page);
+  const back = await page.evaluate(() => window.__kindrelsWorld?.state());
+  expect([back?.areaId, back?.x, back?.y]).toEqual([afloat?.areaId, afloat?.x, afloat?.y]);
+  expect(errors).toEqual([]);
+});
