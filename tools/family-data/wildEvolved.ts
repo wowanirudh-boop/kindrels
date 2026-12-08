@@ -100,6 +100,7 @@ export const WILD_EVOLVED_FORMS: ReadonlySet<string> = new Set([
   'ohmgulper',
   'oozebarrow',
   'oozewade',
+  'outbastion',
   'pagofloe',
   'poxbellow',
   'pugmauler',
