@@ -93,6 +93,19 @@ both sides kept).
   Engine `src/engine/endgame/tournaments.ts`, game `src/game/endgame/tournament.ts`, records in
   the `endgame` slice's optional `tournaments` field. The board gets a Tournaments list and a
   `tournament:<id>` section; the Crown Circuit steward stands in the Quarter at (27, 7).
+- **v2.1, cup retune.** The integrator saw "a smart player can win a cup" fail (0 of 24 cups)
+  where it passed here (1 of 24). Both are the same finding: at equal levels a cup is four
+  near coin-flip battles (about 55% each), so a smart player wins roughly one cup in 20, and
+  24 tries can miss. Small floating-point differences between machines change a few seeds'
+  battles (the two runs' finish lists match for most saves and differ for a few). No time,
+  `Math.random` or shared state was found in the test (it gives the same finishes in default,
+  `--pool=forks` and `--no-isolate` runs). Fix, by retuning the cup and not the check: the field
+  grows stronger by round, entrants at **330, 355, 385, then 420** in the final
+  (`TournamentDef.foeLevelByRound`). Smart-player cups won over the same 24 saves: equal
+  levels 1/24; AI tiers lowered 1/24; roles by round 1/24; levels 340–400 4/24; **330–420
+  5/24** (chosen); an 8-trainer cup 4–5/24. The test now plays all 24 cups to their end (six
+  slices of four saves, each about 1.5–1.8 s against the default 5 s limit) and then checks
+  that at least one cup was won.
 - **(c) Co-op replacements.** Reading: in a cooperative battle each trainer commands only its own
   Kindrels (§17 v0.35, "cooperative"). The player's co-op side now records who owns each roster
   entry (`SideSetup.owners`); the engine allows a switch or replacement for a slot only from
@@ -160,6 +173,9 @@ both sides kept).
   `npm run check` passes (268 files, 4152 tests, 1 expected fail, 14 skipped); e2e
   `tests/e2e/{endgame,world,story,slice,battle}` on all three viewports: 171 passed, 0 failed,
   84 skipped.
+- v2.1 (cup retune): `npm run check` passes (268 files, 4158 tests, 1 expected fail, 14
+  skipped); e2e `tests/e2e/endgame` on all three viewports: 19 passed, 0 failed, 2 skipped
+  (the desktop-only hub spec).
 - Shared helper change: `fightToEnd` (tests/e2e/helpers.ts) now answers the switch offer with
   "Keep going" and rests when no move is usable; before, both waited until the test timed out.
 
