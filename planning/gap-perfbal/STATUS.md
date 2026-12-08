@@ -124,7 +124,7 @@ The report (`planning/playtest/speedrun-g/REPORT.md` on `origin/claude/speedrun-
 ## Checks
 
 - `npm run check` (after the merges) is green: typecheck, lint, layers, purity, namescan; Vitest 263 files, 4105 passed, 1 expected fail, 14 skipped.
-- E2E: the world specs (34 passed, fps 59.3), and `battle/battle.spec.ts` with `battle/input.spec.ts` on desktop, phone-portrait and phone-landscape (54 passed). The full-suite result is in the final section below.
+- E2E, full suite on desktop, phone-portrait and phone-landscape (`--trace off`): **424 passed, 0 failed**, 221 skipped (the skips are by project), in 22 min. The 60 fps gate measured 59.5 fps inside the full parallel run. Earlier runs: the world specs alone gave 34 passed and 59.3 fps; `battle/battle.spec.ts` with `battle/input.spec.ts` gave 54 passed.
 
 ## Deferred
 
@@ -138,3 +138,7 @@ The report (`planning/playtest/speedrun-g/REPORT.md` on `origin/claude/speedrun-
 2. **Skiff auto-embark** (speedrun-g bug 6). Should stepping off a pier onto water need a bump first, or a confirm? Either is a movement-rule change.
 3. **Tidewater and Canopy first halls** at 83% and 80%, below curve1's 87%. Which track retunes them, and should it act on the hall or on the route?
 4. **Doubles tag wording.** When the foes differ, the card shows the best verdict with "vs one". Showing nothing would be the alternative.
+
+## Final merge
+
+`origin/main` at edda4559 (PR #121, integ-w28) merged cleanly; it changed only `tests/e2e/slice/fix3a.spec.ts`. After the merge: `npm run check` green (263 files, 4105 passed, 1 expected fail, 14 skipped); `slice/fix3a.spec.ts` 3 passed (6 skipped by project).
