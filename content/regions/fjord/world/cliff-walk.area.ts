@@ -4,6 +4,7 @@
  * western cliff. The path runs east into Beaconholm.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { FJORD_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -94,6 +95,9 @@ export const AREA = defineArea({
       text: 'The whale-bone arch. It marks the way to Beaconholm.',
     },
     { kind: 'sign', id: 'hall-sign', x: 19, y: 13, text: 'Wind Roost Hall: air.' },
+    // NPC-REGION: living NPCs and pickups.
+    pickup(2, 27, 'mending-salve', { qty: 2 }),
+    pickup(57, 5, 'keen-orb', { hidden: true }),
   ],
   habitats: [
     { habitatId: 'cliff-thrift', rect: [4, 16, 12, 8] },

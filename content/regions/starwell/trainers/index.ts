@@ -27,3 +27,4 @@ export const STARWELL_TRAINERS: readonly TrainerDef[] = [
   ...STARWELL_COUNCIL,
   STARWELL_CHAMPION,
 ];
+export * from './rivals';

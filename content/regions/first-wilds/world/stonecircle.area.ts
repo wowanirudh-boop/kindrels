@@ -3,7 +3,9 @@
  * and the Dune Treads are handed over here; roads lead north (cold), south (arid) and east
  * (coast).
  */
+
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { FIRST_WILDS_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -114,7 +116,7 @@ const TOWN = defineArea({
     { kind: 'item', id: 'skiff-rack', x: 37, y: 14, itemId: 'reed-skiff', via: 'npc' },
     { kind: 'npc', id: 'sand-trader', x: 40, y: 18, facing: 'up' },
     { kind: 'item', id: 'tread-crate', x: 41, y: 18, itemId: 'dune-treads', via: 'npc' },
-    { kind: 'npc', id: 'stonecircle-camp-forager', x: 5, y: 20, facing: 'right' },
+    { kind: 'npc', id: 'stonecircle-camp-forager', x: 5, y: 20, facing: 'right', wander: { radius: 1 } },
     {
       kind: 'sign',
       id: 'camp-sign',
@@ -122,7 +124,7 @@ const TOWN = defineArea({
       y: 18,
       text: 'Camp ground. Fires inside the ring only, by word of the Steward.',
     },
-    { kind: 'npc', id: 'stonecircle-stone-warden', x: 16, y: 11, facing: 'down' },
+    { kind: 'npc', id: 'stonecircle-stone-warden', x: 16, y: 11, facing: 'down', wander: { radius: 1 } },
     {
       kind: 'sign',
       id: 'circle-sign',
@@ -130,7 +132,11 @@ const TOWN = defineArea({
       y: 11,
       text: 'The Circle: its stones were set before anyone wrote down why.',
     },
-    { kind: 'npc', id: 'stonecircle-plains-herder', x: 16, y: 27, facing: 'left' },
+    { kind: 'npc', id: 'stonecircle-plains-herder', x: 16, y: 27, facing: 'left', wander: { radius: 2 } },
+    // NPC-REGION: new people and pickups.
+    { kind: 'npc', id: 'stonecircle-camp-cook', x: 8, y: 20, facing: 'left' },
+    { kind: 'npc', id: 'stonecircle-tale-keeper', x: 24, y: 13, facing: 'down' },
+    pickup(46, 19, 'summit-orb', { hidden: true }),
   ],
   spawn: { x: 2, y: 16, facing: 'right' },
 });

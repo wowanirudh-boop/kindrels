@@ -4,7 +4,9 @@
  * a few steps from the gate, a store (blue roof), a hot spring and people who say where to go. The road runs east into Emberroot, the first hall
  * town. The region intro plays here once, on first entry (`world/scripts.ts`).
  */
+
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { FIRST_WILDS_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -102,12 +104,18 @@ const TOWN = defineArea({
     { kind: 'npc', id: 'wayhearth-gate-warden', x: 4, y: 9, facing: 'down' },
     { kind: 'npc', id: 'wayhearth-porter', x: 9, y: 10, facing: 'down' },
     { kind: 'npc', id: 'wayhearth-order-runner', x: 17, y: 10, facing: 'down' },
-    { kind: 'npc', id: 'wayhearth-kid', x: 24, y: 9, facing: 'left' },
-    { kind: 'npc', id: 'wayhearth-hall-fan', x: 30, y: 10, facing: 'down' },
+    { kind: 'npc', id: 'wayhearth-kid', x: 24, y: 9, facing: 'left', wander: { radius: 2 } },
+    { kind: 'npc', id: 'wayhearth-hall-fan', x: 30, y: 10, facing: 'down', wander: { radius: 2 } },
     { kind: 'npc', id: 'wayhearth-lookout', x: 36, y: 14, facing: 'left' },
-    { kind: 'npc', id: 'wayhearth-catcher', x: 25, y: 14, facing: 'up' },
+    { kind: 'npc', id: 'wayhearth-catcher', x: 25, y: 14, facing: 'up', wander: { radius: 2 } },
     { kind: 'npc', id: 'wayhearth-spring-keeper', x: 19, y: 17, facing: 'right' },
     { kind: 'npc', id: 'wayhearth-traveller', x: 10, y: 21, facing: 'up' },
+    // NPC-REGION: new people and pickups.
+    { kind: 'npc', id: 'wayhearth-quartermaster', x: 14, y: 9, facing: 'down' },
+    { kind: 'npc', id: 'wayhearth-herbalist', x: 22, y: 19, facing: 'left' },
+    { kind: 'npc', id: 'wayhearth-gran', x: 20, y: 22, facing: 'up' },
+    { kind: 'npc', id: 'wayhearth-storage-keeper', x: 28, y: 7, facing: 'down' },
+    pickup(38, 23, 'remedy-tonic', { hidden: true }),
   ],
   spawn: { x: 1, y: 12, facing: 'right' },
 });

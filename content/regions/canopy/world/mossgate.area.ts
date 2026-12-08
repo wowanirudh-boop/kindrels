@@ -5,6 +5,7 @@
  * folk who point the way. The trail runs east into Rootfall's main street.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { CANOPY_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -70,6 +71,12 @@ const TOWN = defineArea({
   seams: [{ edge: 'right', areaId: 'rootfall', offset: 3, range: [11, 14] }],
   gates: [{ id: 'to-hub', x: 0, y: 12, to: { areaId: 'campus', warpId: 'canopy-arch' }, leadsTo: 'hub' }],
   objects: [
+    // NPC-REGION: living NPCs, pickups.
+    { kind: 'npc', id: 'mossgate-herbalist', x: 6, y: 20, facing: 'up' },
+    { kind: 'npc', id: 'mossgate-orbmaker', x: 27, y: 19, facing: 'up' },
+    { kind: 'npc', id: 'mossgate-tinker', x: 16, y: 10, facing: 'down' },
+    { kind: 'npc', id: 'mossgate-coach', x: 22, y: 14, facing: 'down' },
+    pickup(32, 1, 'clearwater-drops', { hidden: true }),
     // The gate ranger: meets the player on the first visit (the region intro), then keeps watch.
     { kind: 'npc', id: 'ranger-fenn', x: 3, y: 10, facing: 'down' },
     { kind: 'sign', id: 'town-sign', x: 2, y: 14, text: 'Mossgate: the gate of the Canopy Ruins.' },
@@ -85,12 +92,12 @@ const TOWN = defineArea({
     { kind: 'sign', id: 'pond-sign', x: 29, y: 5, text: 'Moss pond. The frogs sing at dusk.' },
     // Village folk.
     { kind: 'npc', id: 'mossgate-courier', x: 12, y: 10, facing: 'down' },
-    { kind: 'npc', id: 'mossgate-kid', x: 14, y: 5, facing: 'down' },
+    { kind: 'npc', id: 'mossgate-kid', x: 14, y: 5, facing: 'down', wander: { radius: 2 } },
     { kind: 'npc', id: 'mossgate-fisher', x: 26, y: 3, facing: 'right' },
-    { kind: 'npc', id: 'mossgate-weaver', x: 8, y: 14, facing: 'up' },
+    { kind: 'npc', id: 'mossgate-weaver', x: 8, y: 14, facing: 'up', wander: { radius: 1 } },
     { kind: 'npc', id: 'mossgate-elder', x: 17, y: 15, facing: 'up' },
     { kind: 'npc', id: 'mossgate-hiker', x: 29, y: 14, facing: 'left' },
-    { kind: 'npc', id: 'mossgate-gardener', x: 21, y: 19, facing: 'up' },
+    { kind: 'npc', id: 'mossgate-gardener', x: 21, y: 19, facing: 'up', wander: { radius: 2 } },
   ],
   spawn: { x: 1, y: 12, facing: 'right' },
 });

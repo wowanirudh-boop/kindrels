@@ -21,7 +21,7 @@ import type {
 import type { CallId, ComboId, ItemId, KindrelUid, MoveId, TypeId } from '../../contracts/ids';
 import type { ItemDef } from '../../contracts/item';
 import type { Target } from '../../contracts/move';
-import { legalActionsFromView } from '../../engine/battle/core';
+import { legalActionsFromView, switchBlockFromView } from '../../engine/battle/core';
 import { DEFAULT_EFFECTS } from '../../engine/battle/effects';
 import {
   BATTLE_ITEM_KINDS,
@@ -276,6 +276,18 @@ export function fightOptions(
   return out;
 }
 
+/**
+ * Why the Kindrel in `slot` cannot be switched out by choice (owner direction v0.64): it is
+ * settling in, or the battle's switches are used up. Replacements and the switch offer ignore it.
+ */
+export function switchLimitReason(view: SideView, slot: SlotIndex, ctx: OptionContext): string | undefined {
+  const block = switchBlockFromView(view, slot);
+  if (!block) return undefined;
+  if (block.kind === 'cap') return bt('why.switchCap', { max: block.max });
+  const me = view.own.active[slot];
+  return bt('why.settling', { count: block.turns, name: me ? ctx.nameOf(me.uid, me.formId) : '' });
+}
+
 /** The bench, as switch options for a slot. */
 export function switchOptions(
   view: SideView,
@@ -285,12 +297,14 @@ export function switchOptions(
 ): CommandOption[] {
   const me = view.own.active[slot];
   const bound = !!me?.volatiles.includes('bound');
+  const limit = switchLimitReason(view, slot, ctx);
   return view.own.bench.map((b) => {
     let reason: string | undefined;
     if (b.kindrel.hp <= 0) reason = bt('why.fainted');
     else if (taken.switches.includes(b.rosterIndex)) reason = bt('why.switching');
     else if (bound) reason = bt('why.bound');
     else if (me?.charging) reason = bt('why.charging');
+    else if (limit) reason = limit;
     return {
       id: `switch:${b.rosterIndex}`,
       group: 'switch' as const,
@@ -435,8 +449,14 @@ export function callOptions(
     if (def.timing === 'reaction') targets = { kind: 'none', note: bt('why.reaction') };
     else if (isWithdraw(def)) {
       const choices: TargetChoice[] = [];
+      let limited: string | undefined;
       view.own.active.forEach((k, slot) => {
         if (!k || k.kindrel.hp <= 0 || k.volatiles.includes('bound')) return;
+        const why = switchLimitReason(view, slot as SlotIndex, ctx);
+        if (why) {
+          limited ??= why;
+          return;
+        }
         for (const b of view.own.bench)
           if (b.kindrel.hp > 0 && !taken.switches.includes(b.rosterIndex))
             choices.push({
@@ -453,7 +473,7 @@ export function callOptions(
             });
       });
       targets = { kind: 'one', choices };
-      if (!reason && choices.length === 0) reason = bt('why.noBench');
+      if (!reason && choices.length === 0) reason = limited ?? bt('why.noBench');
     } else if (FOE_AIM.includes(def.target)) targets = { kind: 'one', choices: foeChoices(view, ctx) };
     else if (OWN_AIM.includes(def.target)) targets = { kind: 'one', choices: ownChoices(view, ctx) };
     if (!reason && targets.kind === 'one' && targets.choices.length === 0) reason = bt('why.noTarget');

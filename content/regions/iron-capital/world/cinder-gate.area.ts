@@ -7,6 +7,7 @@
  * into the Foundry Ward.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { IRON_CAPITAL_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -89,6 +90,12 @@ const TOWN = defineArea({
     },
   ],
   objects: [
+    // NPC-REGION: living NPCs and pickups.
+    { kind: 'npc', id: 'cinder-tutor', x: 17, y: 8, facing: 'down' },
+    { kind: 'npc', id: 'cinder-lift-keeper', x: 24, y: 7, facing: 'down' },
+    { kind: 'npc', id: 'cinder-apothecary', x: 12, y: 21, facing: 'up' },
+    { kind: 'npc', id: 'cinder-old-smith', x: 22, y: 21, facing: 'left' },
+    pickup(30, 1, 'mending-salve', { qty: 2 }),
     {
       kind: 'sign',
       id: 'town-sign',
@@ -115,9 +122,9 @@ const TOWN = defineArea({
     { kind: 'npc', id: 'cinder-notice-reader', x: 16, y: 9, facing: 'up' },
     { kind: 'npc', id: 'cinder-scout', x: 27, y: 9, facing: 'left' },
     { kind: 'npc', id: 'cinder-hall-fan', x: 28, y: 15, facing: 'left' },
-    { kind: 'npc', id: 'cinder-baker', x: 9, y: 19, facing: 'down' },
-    { kind: 'npc', id: 'cinder-trainspotter', x: 18, y: 19, facing: 'up' },
-    { kind: 'npc', id: 'cinder-gran', x: 27, y: 21, facing: 'left' },
+    { kind: 'npc', id: 'cinder-baker', x: 9, y: 19, facing: 'down', wander: { radius: 2 } },
+    { kind: 'npc', id: 'cinder-trainspotter', x: 18, y: 19, facing: 'up', wander: { radius: 2 } },
+    { kind: 'npc', id: 'cinder-gran', x: 27, y: 21, facing: 'left', wander: { radius: 1 } },
   ],
   spawn: { x: 2, y: 12, facing: 'right' },
 });

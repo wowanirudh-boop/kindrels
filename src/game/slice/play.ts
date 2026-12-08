@@ -18,8 +18,8 @@ import { createRng } from '../../engine/rng';
 import { capabilitiesFrom } from '../../engine/world/traversal';
 import { getInput } from '../../platform/input';
 import { gameAudio } from '../audio';
-import { afterBattleAudio } from '../audio/hooks';
 import { BattleView } from '../battle/view';
+import { FAST_TRAVEL_REFUSAL_TEXT, fastTravelCheck, mendingHouseStep } from '../campaign/fastTravel';
 import {
   campaignAreaEntered,
   campaignWake,
@@ -33,17 +33,20 @@ import { createEndgamePort } from '../endgame/play';
 import type { Spot } from '../story/goal';
 import { gameGoal, gameGoalData } from '../story/goalData';
 import { applyStoryTestHooks, readStoryTestHooks, StoryPlay } from '../story/play';
+import { PLAYER_TOKEN, setTextToken } from '../ui/kit/textTokens';
 import { battleMotion, battleSpeedFactor, learnedMatchups, playPrefs } from '../ui/prefs';
 import { contentAreaSources } from '../world/areas';
 import { playerLookIndex } from '../world/render/actors/resolve';
 import { AreaCache } from '../world/sim/areaCache';
 import type { WorldSystemsHook } from '../world/systems/host';
 import { createKitUi, setChoiceEnhancer, setSpeakerPortrait } from '../world/systems/kitUi';
-import { type WorldInventory, WorldSystems } from '../world/systems/WorldSystems';
+import { type WorldHost, type WorldInventory, WorldSystems } from '../world/systems/WorldSystems';
 import { WORLD_SCENE_KEY, WorldScene, type WorldSceneData } from '../world/WorldScene';
 import { type AfterBattle, PLAYER_ID, type SliceGame } from './game';
 import { goalWay } from './goalWay';
+import { evolutionOffers } from './growth';
 import { createSliceHud, type SliceHud } from './menu';
+import { newCatalogEntry, offerEvolution, offerNickname } from './moments';
 import { castPortrait } from './speakerPortrait';
 import { STARTER_PICKER_CSS, starterPicker } from './starterPicker';
 import {
@@ -86,6 +89,9 @@ export interface PlayTestApi {
     story: StoryState;
     /** The player's look preset id, as the save keeps it. */
     playerLook: string;
+    /** The player's name and difficulty (track NEWGAME). */
+    playerName: string;
+    difficulty: string;
   };
   lastBattle(): AfterBattle | null;
   menuOpen(): boolean;
@@ -96,6 +102,20 @@ export interface PlayTestApi {
   hurt(index: number, hp: number): void;
   /** The speed multiplier the last battle ran at (1 normal; UX-W1's pacing check). */
   lastBattleSpeed(): number;
+  /**
+   * Adjusts party Kindrel `i` for a check: its level, its XP into the level as a share (0–1),
+   * or its EP; `epToEvolve` sets EP that far below its first evolution's need.
+   */
+  tune(i: number, patch: { level?: number; xpFill?: number; ep?: number; epToEvolve?: number }): void;
+  /** Party Kindrel `i` as the save holds it. */
+  kindrel(
+    i: number,
+  ): { formId: string; nickname?: string; level: number; ep: number; moves: (string | null)[] } | null;
+  /**
+   * Puts the player on a tile as a door or a script warp would (recording the visit); for the
+   * browser checks that need a second town without a long walk (track UX-W3).
+   */
+  place(areaId: string, x: number, y: number): void;
 }
 
 declare global {
@@ -141,6 +161,8 @@ function inventoryOf(g: SliceGame): WorldInventory {
 }
 
 export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}): () => void {
+  // `{player}` in any dialogue line says this game's name (track NEWGAME).
+  setTextToken(PLAYER_TOKEN, () => g.playerName());
   const campaign = campaignWorldInputs(g.db);
   // The story runtime (track I7, src/game/story): every region's scenes, rival slots, chapters.
   const storyStart = storyTestStart(g);
@@ -165,11 +187,20 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     if (spawn)
       g.world.set({
         ...g.world.get(),
-        position: { areaId: storyStart.areaId as AreaId, ...spawn, facing: spawn.facing ?? 'down' },
+        position: {
+          areaId: storyStart.areaId as AreaId,
+          ...spawn,
+          facing: spawn.facing ?? 'down',
+        },
       });
   }
   const pos = g.world.get().position;
-  const start = { areaId: pos.areaId as AreaId, x: pos.x, y: pos.y, facing: pos.facing };
+  const start = {
+    areaId: pos.areaId as AreaId,
+    x: pos.x,
+    y: pos.y,
+    facing: pos.facing,
+  };
   if (!cache.get(start.areaId)) Object.assign(start, { areaId: 'campus', x: 17, y: 16, facing: 'up' });
   const inventory = inventoryOf(g);
   const travelItems = campaign.travelItems;
@@ -223,13 +254,20 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       motion: battleMotion(prefs),
       speed,
       hints: prefs.hints,
+      switchOffer: prefs.switchOffer,
       learned: learnedMatchups,
       xp: new Map(
         g.party().map((k) => [k.uid as string, k.level >= LEVEL_CAP ? 1 : k.xpInLevel / xpToNext(k.level)]),
       ),
       confirmCommit: false,
       endChoices: 'continue',
+      // The battle settles as it ends, so its growth shows before the result card (UX-W2).
+      growth: (r) => {
+        settled = g.afterBattle(prepared, r);
+        return settled.growth;
+      },
     });
+    let settled: AfterBattle | null = null;
     let result: BattleResult;
     // A region's practice catch (./welcome) shows a tip; losing it is no whiteout: the guide
     // rests the partner and offers another try where the player stands.
@@ -244,8 +282,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       hud?.setVisible(true);
       inBattle = false;
     }
-    const after = g.afterBattle(prepared, result);
-    afterBattleAudio(after);
+    const after = (settled as AfterBattle | null) ?? g.afterBattle(prepared, result);
     last = after;
     battles++;
     const ui = uiRef;
@@ -276,9 +313,48 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       return result;
     }
     for (const line of after.lines) await ui?.say(undefined, [line]);
+    await growthMoments(after);
     systems?.requestSave();
     return result;
   };
+  /** After a won battle or a catch (UX-W2): a new catalog entry, a nickname, evolution offers. */
+  const growthMoments = async (after: AfterBattle) => {
+    const speed = o.speed ?? 1;
+    if (after.caught) {
+      if (after.caught.first) await newCatalogEntry(g, after.caught.kindrel, { speed });
+      await offerNickname(g, after.caught.kindrel);
+    }
+    for (const uid of evolutionOffers(after.growth)) await offerEvolution(g, uid, { speed });
+  };
+
+  const areaOf = (id: string) => cache.get(id);
+
+  /**
+   * Fast travel (track UX-W3): checked again (the Map may have stayed open), then a fade, and the
+   * player stands outside the town's mending house. Nothing else moves meanwhile (`waking`).
+   */
+  /** The world slice with the area the player stands in now (FIX3a's `standing`). */
+  const liveWorld = () => {
+    const w = g.world.get();
+    return { ...w, position: { ...w.position, areaId: standing().areaId as AreaId } };
+  };
+  /** The scene's host, for the test hook's `place`. */
+  let hostRef: WorldHost | null = null;
+  const fastTravel = async (s: WorldSystems, host: WorldHost, town: string) => {
+    if (fastTravelCheck(liveWorld(), town, s.busy() || inBattle || waking, areaOf)) return;
+    const spot = mendingHouseStep(town, areaOf);
+    if (!spot) return;
+    waking = true;
+    try {
+      await host.fade('out', 200);
+      host.place(spot.areaId, spot.x, spot.y, spot.facing);
+      await host.fade('in', 200);
+      s.requestSave();
+    } finally {
+      waking = false;
+    }
+  };
+
   let uiRef: ReturnType<typeof createKitUi> | null = null;
   /** A tip shown over the next battle (a region's practice catch), or null. */
   let battleTip: string | null = null;
@@ -297,7 +373,10 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
    * after a warp, an arrival scene or a wake-up until the next step, because it read the last
    * step's tile).
    */
-  let liveHost: { area(): { meta: { id: string } }; player(): { x: number; y: number } } | null = null;
+  let liveHost: {
+    area(): { meta: { id: string } };
+    player(): { x: number; y: number };
+  } | null = null;
   const standing = (): Spot => {
     if (!liveHost) return here;
     try {
@@ -323,10 +402,23 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     s.scripts.setFlag(CONTROLS_TAUGHT_FLAG as never, true);
     hud?.guide.showHints(
       [
-        { actions: ['up', 'left', 'down', 'right'], touch: 'Stick', label: 'Move' },
-        { actions: ['run'], touch: 'Run', label: 'Hold to run', touchLabel: 'Tap to run, tap again to walk' },
+        {
+          actions: ['up', 'left', 'down', 'right'],
+          touch: 'Stick',
+          label: 'Move',
+        },
+        {
+          actions: ['run'],
+          touch: 'Run',
+          label: 'Hold to run',
+          touchLabel: 'Tap to run, tap again to walk',
+        },
         { actions: ['confirm'], touch: 'A', label: 'Talk, read signs' },
-        { actions: ['menu'], touch: '☰', label: 'Menu: party, bag, map and what’s next' },
+        {
+          actions: ['menu'],
+          touch: '☰',
+          label: 'Menu: party, bag, map and what’s next',
+        },
       ],
       12_000,
     );
@@ -410,6 +502,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       liveHost = host;
       const ui = createKitUi();
       uiRef = ui;
+      hostRef = host;
       const s = new WorldSystems({
         host,
         ui,
@@ -419,7 +512,11 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         inventory,
         rng: createRng(g.save.seed),
         seed: g.save.seed,
-        clock: { minuteOfDay: () => 12 * 60, day: () => g.world.get().gameDay, alwaysDay: () => false },
+        clock: {
+          minuteOfDay: () => 12 * 60,
+          day: () => g.world.get().gameDay,
+          alwaysDay: () => false,
+        },
         habitats: campaign.habitats,
         triggers: [
           ...campaign.hubTriggers(HUB_TRIGGERS),
@@ -499,6 +596,14 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         },
         areaName: (id) => cache.get(id as AreaId)?.meta.name,
         here: () => standing().areaId,
+        // Fast travel from the Map (track UX-W3): to a visited mending house of this region.
+        fastTravel: {
+          check: (town) => {
+            const why = fastTravelCheck(liveWorld(), town, s.busy() || inBattle || waking, areaOf);
+            return why ? { ok: false, reason: FAST_TRAVEL_REFUSAL_TEXT[why] } : { ok: true };
+          },
+          go: (town) => void fastTravel(s, host, town),
+        },
         ...(o.quit ? { quit: o.quit } : {}),
       });
       playChapter0(s, start.areaId);
@@ -585,6 +690,8 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         chapter0Done: g.flags.get()[CHAPTER_0_DONE as never] === true,
         story: g.story(),
         playerLook: g.playerLook(),
+        playerName: g.playerName(),
+        difficulty: g.difficulty(),
       }),
       lastBattle: () => last,
       menuOpen: () => hud?.isOpen() ?? false,
@@ -627,6 +734,35 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       },
       hurt: (index, hp) => g.setParty(g.party().map((k, i) => (i === index ? { ...k, hp } : k))),
       lastBattleSpeed: () => lastBattleSpeed,
+      tune: (i, patch) => {
+        const party = g.party();
+        const k = party[i];
+        if (!k) return;
+        let next = { ...k };
+        if (patch.level !== undefined) next = { ...next, level: patch.level };
+        if (patch.xpFill !== undefined)
+          next = { ...next, xpInLevel: Math.floor(xpToNext(next.level) * Math.min(0.999, patch.xpFill)) };
+        if (patch.ep !== undefined) next = { ...next, ep: patch.ep };
+        if (patch.epToEvolve !== undefined) {
+          const edge = g.db.forms.get(next.formId)?.evolutions[0];
+          if (edge) next = { ...next, ep: Math.max(0, edge.ep - patch.epToEvolve) };
+        }
+        party[i] = next;
+        g.setParty(party);
+      },
+      kindrel: (i) => {
+        const k = g.party()[i];
+        return k
+          ? {
+              formId: k.formId,
+              ...(k.nickname !== undefined ? { nickname: k.nickname } : {}),
+              level: k.level,
+              ep: k.ep,
+              moves: [...k.loadout.moves],
+            }
+          : null;
+      },
+      place: (areaId, x, y) => hostRef?.place(areaId as AreaId, x, y, 'down'),
     };
 
   for (const s of game.scene.getScenes(true)) game.scene.stop(s.scene.key);
@@ -651,20 +787,20 @@ function showBattleTip(text: string): HTMLElement {
   el.setAttribute('role', 'note');
   el.textContent = text;
   Object.assign(el.style, {
+    // Top right, small (UX-W2): over the centre it covered the foe and the result card.
     position: 'fixed',
-    top: '28%',
-    left: '50%',
-    transform: 'translateX(-50%)',
-    maxWidth: 'min(86vw, 520px)',
+    top: 'calc(var(--kr-safe-top, 0px) + 8px)',
+    right: 'calc(var(--kr-safe-right, 0px) + 8px)',
+    maxWidth: 'min(40vw, 300px)',
     fontFamily: "Nunito, 'Fredoka', system-ui, sans-serif",
     background: 'rgba(244, 239, 230, 0.95)',
     color: '#1b1712',
     border: '2px solid #c9a24a',
     borderRadius: '10px',
-    padding: '6px 12px',
-    fontSize: '15px',
-    lineHeight: '1.35',
-    textAlign: 'center',
+    padding: '4px 10px',
+    fontSize: '13px',
+    lineHeight: '1.3',
+    textAlign: 'left',
     zIndex: '20',
     pointerEvents: 'none',
   });
@@ -673,7 +809,13 @@ function showBattleTip(text: string): HTMLElement {
   if (!document.getElementById('kr-battle-tip-css')) {
     const style = document.createElement('style');
     style.id = 'kr-battle-tip-css';
-    style.textContent = 'body:has(.kb-callout) .kr-battle-tip{visibility:hidden}';
+    // It also steps aside for the result card, the growth card and any dialog (UX-W2).
+    style.textContent = [
+      'body:has(.kb-callout) .kr-battle-tip',
+      'body:has(.kb-grow) .kr-battle-tip',
+      'body:has(.kr-scrim) .kr-battle-tip',
+      'body:has(.kb-commands[data-mode="end"]) .kr-battle-tip{visibility:hidden}',
+    ].join(',');
     document.head.append(style);
   }
   document.body.append(el);

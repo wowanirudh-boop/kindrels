@@ -2,6 +2,7 @@
  * Slagfield (track R7): the second geothermal route, under the great smokestacks. Slag ash patches hold the walking habitat. The east end runs on to the conscription depots.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { IRON_CAPITAL_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -52,6 +53,9 @@ export const AREA = defineArea({
     { edge: 'right', areaId: 'depot-row', offset: 0, range: [10, 17] },
   ],
   objects: [
+    // NPC-REGION: living NPCs and pickups.
+    pickup(42, 1, 'stamina-draught'),
+    pickup(1, 32, 'deep-salve', { hidden: true }),
     { kind: 'sign', id: 'route-sign', x: 21, y: 30, text: 'Slagfield. The smokestacks run day and night.' },
     { kind: 'npc', id: 'slag-traveller', x: 24, y: 30, facing: 'up' },
   ],

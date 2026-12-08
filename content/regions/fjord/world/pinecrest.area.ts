@@ -5,6 +5,7 @@
  * pine islands.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { FJORD_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -87,12 +88,15 @@ const TOWN = defineArea({
     // Townsfolk (track ENTRY-fjord). The mending house (red roof) and the store (blue roof)
     // are stamped on below (track WD-fjord).
     { kind: 'npc', id: 'climber', x: 22, y: 16, facing: 'left' },
-    { kind: 'npc', id: 'woodcutter', x: 2, y: 15, facing: 'right' },
+    { kind: 'npc', id: 'woodcutter', x: 2, y: 15, facing: 'right', wander: { radius: 1 } },
     { kind: 'npc', id: 'lantern-kid', x: 31, y: 9, facing: 'left' },
     { kind: 'npc', id: 'tea-seller', x: 15, y: 15, facing: 'up' },
-    { kind: 'npc', id: 'resin-tapper', x: 34, y: 10, facing: 'down' },
+    { kind: 'npc', id: 'resin-tapper', x: 34, y: 10, facing: 'down', wander: { radius: 1 } },
     { kind: 'npc', id: 'glacier-guide', x: 16, y: 10, facing: 'right' },
-    { kind: 'npc', id: 'old-climber', x: 28, y: 22, facing: 'up' },
+    { kind: 'npc', id: 'old-climber', x: 28, y: 22, facing: 'up', wander: { radius: 2 } },
+    // NPC-REGION: living NPCs and pickups.
+    { kind: 'npc', id: 'wise-sigga', x: 24, y: 13, facing: 'down' },
+    pickup(36, 4, 'field-orb', { qty: 2 }),
   ],
   spawn: { x: 2, y: 12, facing: 'right' },
 });

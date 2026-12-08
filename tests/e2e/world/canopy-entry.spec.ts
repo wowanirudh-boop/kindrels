@@ -5,7 +5,7 @@
  * the dialogue box is the UI kit's, checked at every viewport elsewhere.
  */
 import { expect, type Page, test } from '@playwright/test';
-import { frames, skipWelcomePractice, talkUntil } from '../helpers';
+import { frames, talkThrough } from '../helpers';
 
 const SLOW = { timeout: 30_000 };
 
@@ -37,11 +37,7 @@ test('Mossgate plays the Canopy intro once: title card, then the gate ranger', a
     x: 2,
     y: 12,
   });
-  await talkUntil(
-    page,
-    async () => (await story(page))?.flags['canopy-arrival-seen'] === true,
-    skipWelcomePractice(page),
-  );
+  await talkThrough(page, async () => (await story(page))?.flags['canopy-arrival-seen'] === true);
   const flags = (await story(page))?.flags ?? {};
   expect(flags['canopy-intro-seen']).toBe(true);
   expect(flags['canopy-arrived']).toBe(true);

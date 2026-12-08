@@ -3,6 +3,7 @@
  * the Shattered Isle arrives on the south pad. The venue gate is a silent hook for the championship (later track).
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { SKY_SHELF_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -48,13 +49,16 @@ const TOWN = defineArea({
     { id: 'lift-shatter', x: 20, y: 26, to: { areaId: 'shattered-isle', warpId: 'lift-halo' }, exit: 'up' },
   ],
   objects: [
+    // NPC-REGION: living NPCs (gifts, the tutor, the quest, pickups)
+    { kind: 'npc', id: 'bracket-clerk', x: 22, y: 14, facing: 'down' },
+    pickup(36, 16, 'deep-salve', { hidden: true }),
     { kind: 'sign', id: 'town-sign', x: 12, y: 12, text: 'Halo Spire.' },
     { kind: 'npc', id: 'venue-gate', x: 19, y: 11, facing: 'up' },
     { kind: 'npc', id: 'arrival-warden', x: 24, y: 20, facing: 'up' },
     { kind: 'npc', id: 'spire-scholar', x: 12, y: 18, facing: 'down' },
-    { kind: 'npc', id: 'snow-sweeper', x: 28, y: 9, facing: 'down' },
-    { kind: 'npc', id: 'wind-reader', x: 34, y: 10, facing: 'left' },
-    { kind: 'npc', id: 'old-veteran', x: 15, y: 20, facing: 'up' },
+    { kind: 'npc', id: 'snow-sweeper', x: 28, y: 9, facing: 'down', wander: { radius: 2 } },
+    { kind: 'npc', id: 'wind-reader', x: 34, y: 10, facing: 'left', wander: { radius: 1 } },
+    { kind: 'npc', id: 'old-veteran', x: 15, y: 20, facing: 'up', wander: { radius: 1 } },
     { kind: 'npc', id: 'lift-lineman', x: 25, y: 23, facing: 'up' },
   ],
   spawn: { x: 20, y: 23, facing: 'up' },

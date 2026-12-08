@@ -5,6 +5,7 @@
  * The clue stone is the story clue site (hook only).
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { SKY_SHELF_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -57,6 +58,9 @@ export const AREA = defineArea({
   ],
   seams: [{ edge: 'down', areaId: 'undershore', offset: 0, range: [10, 31] }],
   objects: [
+    // NPC-REGION: living NPCs (gifts, the tutor, the quest, pickups)
+    pickup(38, 17, 'deep-salve'),
+    pickup(26, 3, 'remedy-tonic', { hidden: true }),
     { kind: 'npc', id: 'falls-hiker', x: 11, y: 5, facing: 'down' },
     { kind: 'sign', id: 'route-sign', x: 17, y: 4, text: 'Gravity Falls.' },
     { kind: 'sign', id: 'clue-stone', x: 12, y: 12, text: 'A weathered marker.' },

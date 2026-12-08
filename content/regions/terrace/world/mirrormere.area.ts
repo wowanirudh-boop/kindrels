@@ -3,6 +3,7 @@
  * championship venue. The venue's great door opens on the north side of the square.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { TERRACE_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -97,15 +98,17 @@ const TOWN = defineArea({
     },
   ],
   objects: [
+    // Track NPC-REGION: a hidden find in the corner.
+    pickup(42, 1, 'deep-salve', { hidden: true }),
     // Townsfolk (track ENTRY-terrace). The mending house (red roof) and the store (blue roof)
     // are stamped on below (track WD-terrace, `content/_lib/services.ts`).
     { kind: 'sign', id: 'lake-sign', x: 24, y: 16, text: 'South: the glacier lake and the ice caves.' },
     { kind: 'npc', id: 'ice-fisher', x: 5, y: 9, facing: 'down' },
-    { kind: 'npc', id: 'skater', x: 38, y: 8, facing: 'down' },
-    { kind: 'npc', id: 'snow-sweeper', x: 5, y: 13, facing: 'right' },
-    { kind: 'npc', id: 'court-fan', x: 27, y: 9, facing: 'up' },
+    { kind: 'npc', id: 'skater', x: 38, y: 8, facing: 'down', wander: { radius: 3 } },
+    { kind: 'npc', id: 'snow-sweeper', x: 5, y: 13, facing: 'right', wander: { radius: 2 } },
+    { kind: 'npc', id: 'court-fan', x: 27, y: 9, facing: 'up', wander: { radius: 2 } },
     { kind: 'npc', id: 'glacier-guide', x: 40, y: 13, facing: 'left' },
-    { kind: 'npc', id: 'tea-brewer', x: 17, y: 27, facing: 'up' },
+    { kind: 'npc', id: 'tea-brewer', x: 17, y: 27, facing: 'up', wander: { radius: 2 } },
     {
       kind: 'sign',
       id: 'town-sign',

@@ -2,7 +2,9 @@
  * Mirror Lake: the glacier-lake town. The lampwright gives the Glow Lantern here. The lake
  * holds the cold water habitat; the hall stands on the north-east shore.
  */
+
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { FIRST_WILDS_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -104,8 +106,8 @@ const TOWN = defineArea({
     { kind: 'npc', id: 'mirror-lake-keeper', x: 24, y: 17, facing: 'down' },
     { kind: 'npc', id: 'lampwright', x: 33, y: 17, facing: 'left' },
     { kind: 'item', id: 'lantern-shelf', x: 32, y: 17, itemId: 'glow-lantern', via: 'npc' },
-    { kind: 'npc', id: 'mirror-lake-ice-fisher', x: 17, y: 12, facing: 'down' },
-    { kind: 'npc', id: 'mirror-lake-sky-reader', x: 11, y: 11, facing: 'left' },
+    { kind: 'npc', id: 'mirror-lake-ice-fisher', x: 17, y: 12, facing: 'down', wander: { radius: 1 } },
+    { kind: 'npc', id: 'mirror-lake-sky-reader', x: 11, y: 11, facing: 'left', wander: { radius: 2 } },
     {
       kind: 'sign',
       id: 'star-watch-sign',
@@ -113,7 +115,10 @@ const TOWN = defineArea({
       y: 12,
       text: 'Star Watch: on a still night the lake shows every star twice.',
     },
-    { kind: 'npc', id: 'mirror-lake-glacier-scout', x: 28, y: 4, facing: 'down' },
+    { kind: 'npc', id: 'mirror-lake-glacier-scout', x: 28, y: 4, facing: 'down', wander: { radius: 2 } },
+    // NPC-REGION: new people and pickups.
+    { kind: 'npc', id: 'mirror-lake-knitter', x: 26, y: 11, facing: 'down' },
+    pickup(46, 4, 'frost-orb', { qty: 2, hidden: true }),
   ],
   habitats: [{ habitatId: 'mirror-lake-water', rect: [3, 13, 21, 15] }],
   spawn: { x: 31, y: 32, facing: 'up' },

@@ -7,6 +7,7 @@ import type Phaser from 'phaser';
 import type { InputAction } from '../contracts/input';
 import { type AudioState, getAudio } from '../platform/audio';
 import { getInput } from '../platform/input';
+import { setBurstClock } from './ui/kit/burst';
 
 export interface TestApi {
   /** Keys of the scenes that are currently running. */
@@ -18,6 +19,11 @@ export interface TestApi {
   audioState(): AudioState;
   /** Frames rendered so far; tests wait on it to know the game is drawing. */
   frames(): number;
+  /**
+   * The Confirm burst guard's clock (src/game/ui/kit/burst.ts, FIX3b): `manual()` freezes it at
+   * the real time now, `advance(ms)` moves it on, `real()` gives the real clock back.
+   */
+  burstClock: { manual(): void; advance(ms: number): void; real(): void };
 }
 
 declare global {
@@ -32,6 +38,8 @@ export function testApiEnabled(search: string): boolean {
   return new URLSearchParams(search).has(TEST_FLAG);
 }
 
+let manualAdvance: (ms: number) => void = () => undefined;
+
 export function installTestApi(game: Phaser.Game): TestApi {
   const running = () => game.scene.getScenes(true).map((s) => s.scene.key);
   const api: TestApi = {
@@ -44,6 +52,20 @@ export function installTestApi(game: Phaser.Game): TestApi {
     held: (a) => getInput().held(a),
     audioState: () => getAudio().state,
     frames: () => game.loop.frame,
+    burstClock: {
+      manual() {
+        let t = performance.now();
+        manualAdvance = (ms) => {
+          t += ms;
+        };
+        setBurstClock(() => t);
+      },
+      advance: (ms) => manualAdvance(ms),
+      real() {
+        manualAdvance = () => undefined;
+        setBurstClock(null);
+      },
+    },
   };
   window.__kindrels = api;
   return api;

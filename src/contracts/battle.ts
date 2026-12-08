@@ -97,6 +97,17 @@ export interface BattleRules {
   objective: BattleObjective;
   /** Stamina carried over from the previous battle of an endurance stage (N2). */
   carryStamina: boolean;
+  /**
+   * The switch offer (owner direction v0.64): when an opposing trainer sends in its next
+   * Kindrel after a faint, a side whose agent answers `chooseSwitchOffer` may switch for free
+   * first. Singles trainer battles only; off when left out.
+   */
+  switchOffer?: boolean;
+  /**
+   * Voluntary switch limits (v0.64): the settle lock and the per-battle cap. Every rules preset
+   * turns them on; a hand-built setup without it switches freely.
+   */
+  switchLimits?: boolean;
 }
 
 /** Game-level request (C9); `buildBattleSetup` in the game layer turns it into a `BattleSetup`. */
@@ -210,6 +221,14 @@ export interface ReplacementRequest {
   slots: SlotIndex[];
 }
 
+/** The switch offer: the foe is about to send in `incoming` to its `slot`. */
+export interface SwitchOfferRequest {
+  side: SideId;
+  /** The asked side's slot that may switch. */
+  slot: SlotIndex;
+  incoming: { uid: KindrelUid; formId: FormId; level: number; types: readonly TypeId[] };
+}
+
 /** What anyone can see of a Kindrel on the field. */
 export interface PublicKindrelView {
   uid: KindrelUid;
@@ -281,6 +300,11 @@ export interface SideView {
     itemUsesLeft?: number | null;
     /** Actions per turn for a single active Kindrel. */
     actionsPerTurn?: number;
+    /**
+     * Voluntary switch limits (v0.64): switches left of `max`, and own turns each active slot
+     * must still stay in (0: free).
+     */
+    switchLimit?: { left: number; max: number; settling: number[] };
     /** The side's own class in battle, and its secondary class. */
     trainerClass?: BattleClass;
     secondaryClass?: BattleClass;
@@ -309,6 +333,11 @@ export interface BattleAgent {
   readonly id: ControllerId;
   chooseTurn(view: SideView, req: TurnRequest, rng: Rng): TurnCommand;
   chooseReplacements(view: SideView, req: ReplacementRequest, rng: Rng): number[];
+  /**
+   * The switch offer (v0.64): a roster index to switch to for free, or null to keep going.
+   * Agents without it are never offered a switch.
+   */
+  chooseSwitchOffer?(view: SideView, req: SwitchOfferRequest, rng: Rng): number | null;
   observe?(events: readonly BattleEvent[]): void;
 }
 

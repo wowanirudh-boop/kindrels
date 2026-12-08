@@ -7,12 +7,18 @@
 import { describe, expect, it } from 'vitest';
 import { mendingHouseId, SERVICE_DOOR, storeId } from '../../../../content/_lib/services';
 import { TOWN_HEAL_COMMAND, type TownTrigger } from '../../../../content/_lib/townsfolk';
-import { FJORD_REGION, FJORD_SERVICE_TOWNS } from '../../../../content/regions/fjord/region';
+import {
+  FJORD_HALL_BUILDINGS,
+  FJORD_REGION,
+  FJORD_SERVICE_TOWNS,
+} from '../../../../content/regions/fjord/region';
 import { fjordStoryTriggers } from '../../../../content/regions/fjord/story';
 import {
   FJORD_INTRO_FLAG,
   FJORD_INTRO_SCRIPT,
   FJORD_INTRO_TRIGGER,
+  FJORD_NPC_LIFE,
+  FJORD_QUEST_FOLK,
   FJORD_TOWNSFOLK,
 } from '../../../../content/regions/fjord/world/scripts';
 import { STORY_BANNED_WORDS } from '../../../../content/story/tone';
@@ -30,6 +36,8 @@ const GATE = 'gullwick';
 const TOWNS = FJORD_SERVICE_TOWNS;
 const ALL_CAPS = new Set<Capability>(['water', 'climb', 'light', 'dive', 'dig', 'sand']);
 /** New lines are held to two lines a box (the tone lint allows three). */
+/** A town may also react to the region's own crests (`hall-<id>-won`, track NPC-CORE). */
+const CREST_FLAGS = new Set(FJORD_HALL_BUILDINGS.map((h) => `hall-${h.hall}-won`));
 const BOX = { banned: STORY_BANNED_WORDS, maxBoxLines: 2 };
 
 const areas = allAreas();
@@ -86,7 +94,9 @@ describe('Fjord towns', () => {
       const a = area(id);
       const npcs = a.objects.filter((o) => o.kind === 'npc');
       const here = triggers.filter((t) => t.areaId === id);
-      const town = FJORD_TOWNSFOLK.filter((t) => t.areaId === id) as TownTrigger[];
+      const town = [...FJORD_TOWNSFOLK, ...FJORD_NPC_LIFE, ...FJORD_QUEST_FOLK].filter(
+        (t) => t.areaId === id,
+      ) as TownTrigger[];
       const reached =
         floodFill(
           { areaId: id as AreaId, x: a.spawn.x, y: a.spawn.y },
@@ -167,7 +177,7 @@ describe('Fjord towns', () => {
         expect(new Set(tiles).size, 'two objects share a tile').toBe(tiles.length);
       });
 
-      it('speaks in short boxes that pass the tone lint and read only Fjord flags', () => {
+      it('speaks in short boxes that pass the tone lint and read only Fjord flags and crests', () => {
         for (const t of town) {
           expect(lintScriptTone(t.script, BOX), t.id).toEqual([]);
           const flags = JSON.stringify(t.script).match(/"when":"([^"]*)"/g) ?? [];
@@ -176,7 +186,7 @@ describe('Fjord towns', () => {
               .slice(8, -1)
               .split(/[^a-z0-9-]+/)
               .filter(Boolean))
-              expect(f.startsWith('fjord-'), `${t.id} reads ${f}`).toBe(true);
+              expect(f.startsWith('fjord-') || CREST_FLAGS.has(f), `${t.id} reads ${f}`).toBe(true);
         }
       });
     });

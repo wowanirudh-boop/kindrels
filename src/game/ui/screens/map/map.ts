@@ -3,12 +3,16 @@
  * region data (towns, routes, halls, landmarks, underground areas and the championship venue),
  * lines between areas that connect, the player's position, visited and unvisited areas, and the
  * link to the University hub. A world view lists the eight regions; advanced regions that are not
- * open yet read "After the five expeditions". Selecting an area shows its facts. Fast travel is
- * not offered: the world systems do not support it yet.
+ * open yet read "After the five expeditions"; standard regions not booked yet say to book them at
+ * the travel desk. Selecting an area shows its facts. Fast travel (track UX-W3): with `travel`
+ * given, a town of the player's region whose mending house they have entered is marked Travel,
+ * and selecting it asks "Travel here?"; Yes closes the Map and the game moves the player.
+ * Crossing regions stays with the travel desk.
  *
  * Unvisited areas show their kind only ("Unexplored route"), as unseen Catalog entries hide
  * their names. Opened from the pause menu, or with `?scene=shell&screen=map` on a fixture
- * (`&region=<id>`, `&area=<id>`, `&visited=all|none`, `&open=all`).
+ * (`&region=<id>`, `&area=<id>`, `&visited=all|none`, `&open=all`, `&travel=1`: visited towns
+ * accept travel, and Yes shows a toast).
  */
 import type { RegionId } from '../../../../contracts/ids';
 import type { RegionDef } from '../../../../contracts/world';
@@ -36,13 +40,23 @@ export interface MapParams {
   query?: Record<string, string>;
 }
 
+/** Fast travel from the Map (track UX-W3); the game owns the rule and the move. */
+export interface MapTravel {
+  /** Whether the player may travel to `areaId` now; when not, a line saying why (or null). */
+  check(areaId: string): { ok: true } | { ok: false; reason: string | null };
+  /** Travels there. The Map closes itself right after. */
+  go(areaId: string): void;
+}
+
 export interface MapDeps {
   /** The player's live position and progress; null when not in the world. */
   world?: () => MapWorld | null;
+  travel?: MapTravel;
 }
 
 interface MapState {
   world?: MapWorld;
+  travel?: MapTravel;
   mode?: 'region' | 'world';
   regionId?: RegionId;
 }
@@ -72,6 +86,18 @@ export function mapFixture(q: Record<string, string>): { world: MapWorld; region
   };
 }
 
+/** The fixture's travel: any visited town but the current one; Yes shows a toast. */
+function fixtureTravel(ctx: ScreenCtx, world: MapWorld): MapTravel {
+  const data = worldData();
+  return {
+    check: (id) =>
+      data.areas.get(id)?.kind === 'town' && world.visited.includes(id) && world.areaId !== id
+        ? { ok: true }
+        : { ok: false, reason: null },
+    go: (id) => ctx.host.toast(data.areas.get(id)?.name ?? id),
+  };
+}
+
 function kindLabel(area: MapArea | null): string {
   return area ? tr(`map.kind.${area.kind}`) : tr('map.kind.hub');
 }
@@ -88,9 +114,11 @@ export function mapScreen(deps: MapDeps = {}): ScreenFactory {
         const fx = mapFixture(p.query);
         s.world = fx.world;
         s.regionId = fx.regionId;
+        if (p.query.travel === '1') s.travel = fixtureTravel(ctx, fx.world);
       } else s.world = deps.world?.() ?? { areaId: null, visited: [] };
     }
     const world = s.world;
+    s.travel ??= deps.travel;
     if (!s.regionId) {
       const here = world.areaId ? data.areas.get(world.areaId) : undefined;
       const fromArea = here && here.regionId !== 'hub' ? (here.regionId as RegionId) : undefined;
@@ -110,7 +138,12 @@ function worldView(ctx: ScreenCtx, s: MapState, world: MapWorld): ScreenView {
   const cards = orderedRegions(data.regions).map((r) => {
     const access = regionAccess(r.id, world);
     const reason = access.open ? null : access.reason === 'five' ? tr('map.locked') : tr('map.lockedOrder');
-    const status = access.open ? tr(`map.status.${access.status}`) : tr('map.status.locked');
+    const busyElsewhere = Object.values(world.regionStatus ?? {}).includes('active');
+    const status = !access.open
+      ? tr('map.status.locked')
+      : access.status === 'available' && busyElsewhere
+        ? tr('map.status.availableLater')
+        : tr(`map.status.${access.status}`);
     const b = h(
       'button',
       {
@@ -118,7 +151,12 @@ function worldView(ctx: ScreenCtx, s: MapState, world: MapWorld): ScreenView {
         class: 'kr-map-region',
         'aria-disabled': reason ? 'true' : undefined,
         'aria-label': tr('map.regionCard', { region: regionName(r.id), status: reason ?? status }),
-        dataset: { key: `region-${r.id}`, region: r.id, open: access.open ? '1' : '0' },
+        dataset: {
+          key: `region-${r.id}`,
+          region: r.id,
+          open: access.open ? '1' : '0',
+          status: access.open ? access.status : 'locked',
+        },
         onclick: () => {
           if (reason) return;
           s.regionId = r.id;
@@ -161,7 +199,10 @@ function regionView(ctx: ScreenCtx, s: MapState, world: MapWorld, region: Region
   const nodeButton = (n: MapNode): HTMLElement => {
     const a = n.area;
     const isHub = !a;
-    const been = isHub || visited.has(n.id);
+    const travel = !!a && a.kind === 'town' && !!s.travel?.check(n.id).ok;
+    // A town whose mending house the player entered was visited, even if the save never
+    // recorded the town itself (a game started or woken inside it).
+    const been = isHub || visited.has(n.id) || travel;
     const here = !!a && world.areaId === n.id;
     const name = isHub ? tr('map.hubLink') : been ? a.name : tr('map.unexplored', { kind: kindLabel(a) });
     const state = here ? tr('map.you') : been ? tr('map.visited') : tr('map.unvisited');
@@ -170,7 +211,7 @@ function regionView(ctx: ScreenCtx, s: MapState, world: MapWorld, region: Region
       {
         type: 'button',
         class: 'kr-map-node',
-        'aria-label': tr('map.areaLabel', { name, kind: kindLabel(a), state }),
+        'aria-label': `${tr('map.areaLabel', { name, kind: kindLabel(a), state })}${travel ? `, ${tr('map.travelBadge')}` : ''}`,
         style: portrait
           ? { 'grid-row': String(n.col + 1), 'grid-column': String(n.row + 1) }
           : { 'grid-column': String(n.col + 1), 'grid-row': String(n.row + 1) },
@@ -180,12 +221,14 @@ function regionView(ctx: ScreenCtx, s: MapState, world: MapWorld, region: Region
           kind: a?.kind ?? 'hub',
           visited: been ? '1' : '0',
           here: here ? '1' : '0',
+          travel: travel ? '1' : '0',
         },
-        onclick: () => areaSheet(ctx, n, layout, world),
+        onclick: () => areaSheet(ctx, n, layout, world, s.travel),
       },
       h('span', { class: 'kr-map-node__name' }, name),
       h('span', { class: 'kr-map-node__kind' }, kindLabel(a)),
       here ? h('span', { class: 'kr-map-here' }, tr('map.you')) : null,
+      travel ? h('span', { class: 'kr-map-travel' }, `⇢ ${tr('map.travelBadge')}`) : null,
     );
     nodeEls.set(n.id, el);
     return el;
@@ -288,20 +331,27 @@ function regionView(ctx: ScreenCtx, s: MapState, world: MapWorld, region: Region
   };
 }
 
-function areaSheet(ctx: ScreenCtx, n: MapNode, layout: RegionLayout, world: MapWorld): void {
+function areaSheet(
+  ctx: ScreenCtx,
+  n: MapNode,
+  layout: RegionLayout,
+  world: MapWorld,
+  travel: MapTravel | undefined,
+): void {
   const data = worldData();
   const a = n.area;
   const visited = new Set(world.visited);
   if (!a) {
     const d = openDialog(ctx.kit, {
       title: tr('map.hubLink'),
-      body: h('div', {}, h('p', {}, tr('map.hubNote')), h('p', { class: 'kr-muted' }, tr('map.fastTravel'))),
+      body: h('div', {}, h('p', {}, tr('map.hubNote')), h('p', { class: 'kr-muted' }, tr('map.hubTravel'))),
       actions: [{ label: tr('cat.close'), onPress: () => d.close() }],
       onCancel: () => d.close(),
     });
     return;
   }
-  const been = visited.has(a.id);
+  const check = a.kind === 'town' && travel ? travel.check(a.id) : null;
+  const been = visited.has(a.id) || !!check?.ok;
   const title = been ? a.name : tr('map.unexplored', { kind: kindLabel(a) });
   const here = world.areaId === a.id;
   const known = new Set(world.habitats ?? []);
@@ -329,12 +379,37 @@ function areaSheet(ctx: ScreenCtx, n: MapNode, layout: RegionLayout, world: MapW
       : habitatList.length
         ? h('ul', {}, ...habitatList.map((x) => h('li', {}, `${x.biome} · ${tr(`method.${x.method}`)}`)))
         : h('p', { class: 'kr-muted' }, tr('map.habitatsNone')),
-    h('p', { class: 'kr-muted' }, tr('map.fastTravel')),
   );
+  if (check?.ok) {
+    body.prepend(
+      h(
+        'div',
+        { class: 'kr-map-ask', dataset: { travel: a.id } },
+        h('p', { class: 'kr-map-ask__q' }, tr('map.travelAsk')),
+        h('p', { class: 'kr-muted' }, tr('map.travelNote', { name: a.name })),
+      ),
+    );
+  } else if (check && !check.ok && check.reason)
+    body.append(h('p', { class: 'kr-muted kr-map-why' }, check.reason));
   const d = openDialog(ctx.kit, {
     title,
     body,
-    actions: [{ label: tr('cat.close'), onPress: () => d.close() }],
+    actions: check?.ok
+      ? [
+          {
+            label: tr('map.travelYes'),
+            variant: 'primary',
+            onPress: () => {
+              d.close();
+              travel?.go(a.id);
+              ctx.close();
+            },
+          },
+          { label: tr('map.travelNo'), onPress: () => d.close() },
+        ]
+      : [{ label: tr('cat.close'), onPress: () => d.close() }],
     onCancel: () => d.close(),
   });
+  const yes = d.el.querySelector<HTMLElement>('.kr-dialog__actions button');
+  if (check?.ok && yes) yes.dataset.key = 'travel-yes';
 }

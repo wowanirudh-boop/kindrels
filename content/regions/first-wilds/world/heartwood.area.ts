@@ -2,7 +2,9 @@
  * Heartwood, the eighth route (forest): the deep giant-tree forest, with a root-cellar stair
  * down to the Glowroot Caverns, the Origin Tree to the north and the World Arena to the east.
  */
+
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { FIRST_WILDS_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -76,6 +78,9 @@ export const AREA = defineArea({
       text: 'Heartwood. North, the Origin Tree. East, the World Arena.',
     },
     { kind: 'sign', id: 'cave-sign', x: 12, y: 31, text: 'A root-cellar stair, going down.' },
+    // NPC-REGION: new people and pickups.
+    pickup(46, 8, 'whole-tonic'),
+    pickup(58, 7, 'summit-orb', { qty: 2, hidden: true }),
   ],
   habitats: [
     { habitatId: 'heartwood-pools', rect: [8, 5, 12, 7] },

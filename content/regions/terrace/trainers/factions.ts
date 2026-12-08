@@ -44,6 +44,8 @@ interface Row {
   doubles?: true;
   intro: string;
   defeat: string;
+  /** Said when talked to again after the battle (track NPC-REGION). */
+  after?: string;
 }
 
 const ROWS: readonly Row[] = [
@@ -60,6 +62,7 @@ const ROWS: readonly Row[] = [
     aiProfile: 'attrition',
     intro: 'We only want to understand the Elder. Why does that frighten everyone?',
     defeat: 'Perhaps it should frighten me too.',
+    after: 'I joined to save the glacier. Now I am not so sure.',
   },
   // The cellars: two acolytes copying the archive, fought back to back.
   {
@@ -74,6 +77,7 @@ const ROWS: readonly Row[] = [
     aiProfile: 'attrition',
     intro: 'These records belong to everyone who will ever be ill. Step aside.',
     defeat: 'Copy faster, Sile!',
+    after: 'Sile copies the notes. I just guard the door. Badly.',
   },
   {
     id: 'te-continuum-sile',
@@ -87,6 +91,7 @@ const ROWS: readonly Row[] = [
     aiProfile: 'disruptor',
     intro: 'Varn bought me a minute. I will buy one more.',
     defeat: 'Out of minutes.',
+    after: 'The old scrolls say the lake rose once before. Long ago.',
   },
   // Icefall Pass: two acolytes hauling lenses up to the caves, side by side.
   {
@@ -102,6 +107,7 @@ const ROWS: readonly Row[] = [
     doubles: true,
     intro: 'These lenses are fragile. So is our patience.',
     defeat: 'Careful with the crate!',
+    after: 'That crate holds the drill bits. Do not tell anyone.',
   },
   {
     id: 'te-continuum-tove',
@@ -116,6 +122,7 @@ const ROWS: readonly Row[] = [
     doubles: true,
     intro: 'Two of us. That is how the Continuum works: together.',
     defeat: 'Together, and still beaten.',
+    after: 'The pass is cold, but the caves are warm. That is wrong.',
   },
   // The ice caves: the rig crew, three in a row, then the lead acolyte.
   {
@@ -130,6 +137,7 @@ const ROWS: readonly Row[] = [
     aiProfile: 'attrition',
     intro: 'The rig is warm. That is all. Warm is good, in a cave.',
     defeat: 'It is getting warmer, though. Is it not?',
+    after: 'Feel the cave wall. It drips where it never did.',
   },
   {
     id: 'te-continuum-halm',
@@ -143,6 +151,7 @@ const ROWS: readonly Row[] = [
     aiProfile: 'defensive',
     intro: 'Do not touch the cables.',
     defeat: 'I said, do not touch the cables.',
+    after: 'Those cables run to the rig by the glacier lake.',
   },
   {
     id: 'te-continuum-ulla',
@@ -156,6 +165,7 @@ const ROWS: readonly Row[] = [
     aiProfile: 'disruptor',
     intro: 'Maren will know you are coming. I will make sure of it.',
     defeat: 'She knows now.',
+    after: 'Maren is deeper in. She will not stop for you.',
   },
   {
     id: 'te-continuum-maren',
@@ -170,6 +180,7 @@ const ROWS: readonly Row[] = [
     classId: 'artificer',
     intro: 'Halvard is gentle. I am not. The rig stays on.',
     defeat: 'Then the lake decides, not us. Go, warn him.',
+    after: 'Ness is by the glacier lake. Hurry, before the ice gives.',
   },
   // Glacier Lake: the lake crew, the rig foreman with a rival beside the player, then Ness.
   {
@@ -184,6 +195,7 @@ const ROWS: readonly Row[] = [
     aiProfile: 'attrition',
     intro: 'The lake rises a hand a day. We only need a few more days.',
     defeat: 'A few days we will not get.',
+    after: 'The dam groans at night. I have heard it.',
   },
   {
     id: 'te-continuum-ivo',
@@ -197,6 +209,7 @@ const ROWS: readonly Row[] = [
     aiProfile: 'defensive',
     intro: 'The boats are for the crew. Wait your turn.',
     defeat: 'Take a boat. Take two. Get them out.',
+    after: 'Boats first, then the people. Go, help them.',
   },
   {
     id: 'te-continuum-coll',
@@ -212,6 +225,7 @@ const ROWS: readonly Row[] = [
     doubles: true,
     intro: 'Two of you? Fine. My crew built that dam. We can hold it.',
     defeat: 'We could not. Help me get my people off the ice.',
+    after: 'We will help clear the ice. It is the least we owe.',
   },
   {
     id: 'te-continuum-ness',
@@ -226,6 +240,7 @@ const ROWS: readonly Row[] = [
     classId: 'beastmaster',
     intro: 'Forgive me. I need to see this through, and I would rather you stopped me than the lake.',
     defeat: 'I saw what my rig did to the ice. I stopped. I have not stopped hoping.',
+    after: 'I will fix what I can. Watch the lake fall.',
   },
 ];
 
@@ -244,6 +259,7 @@ export const TERRACE_FACTION_TRAINERS: readonly TrainerDef[] = ROWS.map((r) => (
   factionId: CONTINUUM,
   intro: [r.intro],
   defeat: [r.defeat],
+  ...(r.after ? { after: [r.after] } : {}),
 }));
 
 export const TERRACE_FACTION_PLACEMENTS: readonly TrainerPlacement[] = ROWS.map((r) => ({

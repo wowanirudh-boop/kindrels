@@ -4,6 +4,7 @@
  * shore has the ice-cave exit.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { TERRACE_LEGEND } from './legend';
 export const AREA = defineArea({
   id: 'glacier-lake',
@@ -81,6 +82,9 @@ export const AREA = defineArea({
     },
   ],
   objects: [
+    // Track NPC-REGION: pickups.
+    pickup(54, 1, 'frost-orb'),
+    pickup(54, 38, 'deep-salve', { hidden: true }),
     // Services, townsfolk and travellers (track ENTRY-terrace).
     { kind: 'npc', id: 'glacier-guide', x: 25, y: 36, facing: 'up' },
     {

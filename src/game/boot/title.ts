@@ -27,21 +27,42 @@ import { TIDEWATER_BOOKED_FLAG } from '../../../content/hub/world/scripts';
 import { type AreaId, type FormId, REGION_IDS, type RegionId } from '../../contracts/ids';
 import { GAME_TITLE } from '../../contracts/meta';
 import type { SaveStorage } from '../../contracts/save';
+import { DIFFICULTIES, type Difficulty } from '../../contracts/trainer';
 import type { WorldState } from '../../contracts/world';
 import { startExpedition } from '../../engine/world/travel';
 import { getInput } from '../../platform/input';
 import { createLocalStorage, createMemoryStorage } from '../../platform/storage';
 import { getViewport } from '../../platform/viewport';
 import { gameAudio } from '../audio';
+import { crestCount } from '../campaign/halls';
 import { allRegionStarterForms } from '../campaign/regions';
 import type { RegionTestInfo } from '../campaign/testStart';
 import { createSliceSaveSystem, SLICE_SAVE_SLOT, SliceGame, STARTER_FORMS } from '../slice/game';
+import { optionsPanel } from '../slice/optionsPanel';
 import { startPlay } from '../slice/play';
+import {
+  cleanName,
+  DEFAULT_DIFFICULTY,
+  DEFAULT_PLAYER_NAME,
+  formatPlayTime,
+  NAME_MAX,
+  nameProblem,
+} from '../slice/profile';
 import { CHAPTER_0_DONE } from '../slice/story';
 import { welcomeDoneFlag } from '../slice/welcome';
-import { button, confirmDialog, createKit, domLayer, h, toast } from '../ui/kit';
+import {
+  button,
+  confirmDialog,
+  createKit,
+  domLayer,
+  editText,
+  h,
+  type Kit,
+  openDialog,
+  toast,
+} from '../ui/kit';
 import { playerLook } from '../world/render/actors/resolve';
-import { pickPlayerLook } from './lookPicker';
+import { type NewGameChoice, runNewGameFlow } from './newGame';
 import { titleArt, titleCue } from './titleArt';
 
 export const BOOT_SCENE_KEY = 'boot';
@@ -72,7 +93,12 @@ export function mountTitle(
 ): void {
   const root = h('div', {
     class: 'kr-title',
-    style: { position: 'fixed', inset: '0', 'z-index': '4', 'pointer-events': 'none' },
+    style: {
+      position: 'fixed',
+      inset: '0',
+      'z-index': '4',
+      'pointer-events': 'none',
+    },
   });
   document.body.append(root);
   gameAudio().title();
@@ -110,8 +136,8 @@ export function mountTitle(
       });
       if (!ok) return;
     }
-    const look = await chooseLook();
-    if (look === null) return;
+    const setup = await chooseSetup();
+    if (setup === null) return;
     const seed = (num('seed') ?? Date.now()) >>> 0;
     const region = test ? params.get('region') : null;
     const g = region
@@ -122,7 +148,12 @@ export function mountTitle(
       const [areaId, x, y] = startAt.split(',');
       let w: WorldState = {
         ...g.world.get(),
-        position: { areaId: areaId as AreaId, x: Number(x), y: Number(y), facing: 'down' as const },
+        position: {
+          areaId: areaId as AreaId,
+          x: Number(x),
+          y: Number(y),
+          facing: 'down' as const,
+        },
       };
       if (areaId !== 'campus' || params.get('book') === '1') {
         w = startExpedition(w, 'tidewater');
@@ -150,21 +181,39 @@ export function mountTitle(
       f[welcomeDoneFlag(region)] = true;
       g.chooseStarter(partner, region);
     }
-    g.setPlayerLook(look);
+    g.setPlayerLook(playerLook(setup.look).id);
+    g.setPlayerName(setup.name);
+    g.setDifficulty(setup.difficulty);
     await g.saveTo();
     play(g);
   };
 
   /**
-   * The look for a new game: the player picks it, or null when they back out. Test builds take
-   * `&look=<n>` (that preset, no picker), and skip the picker with the default whenever a test
-   * start parameter is present, so the browser checks that start elsewhere are not stopped.
+   * The new game's difficulty, name and look: the new-game flow (./newGame), or null when the
+   * player backs out. Test builds skip the flow when `&look=<n>` or any test start parameter
+   * (`TEST_START_PARAMS`) is present, so the browser checks that start elsewhere are not
+   * stopped: the look is `&look` (else the default), the name `&name` (else "Traveller") and the
+   * difficulty `&difficulty` (else Normal).
    */
-  const chooseLook = async (): Promise<string | null> => {
+  const chooseSetup = async (): Promise<NewGameChoice | null> => {
     const fixed = num('look');
-    const skip = test && TEST_START_PARAMS.some((k) => params.has(k));
-    const index = fixed !== null ? fixed : skip ? 0 : await pickPlayerLook(kit);
-    return index === null ? null : playerLook(index).id;
+    const skip = test && (fixed !== null || TEST_START_PARAMS.some((k) => params.has(k)));
+    const named = test ? params.get('name') : null;
+    const diff = test ? params.get('difficulty') : null;
+    const difficulty = (DIFFICULTIES as readonly string[]).includes(diff ?? '')
+      ? (diff as Difficulty)
+      : DEFAULT_DIFFICULTY;
+    if (skip) {
+      const name = named && !nameProblem(named) ? cleanName(named).trim() : DEFAULT_PLAYER_NAME;
+      return { look: fixed ?? 0, name, difficulty };
+    }
+    panel.style.visibility = 'hidden';
+    const choice = await runNewGameFlow(kit, root, {
+      initial: { difficulty, ...(named ? { name: named } : {}) },
+      ...(test && params.has('test') ? { random: rollFrom(num('seed') ?? 1) } : {}),
+    });
+    panel.style.visibility = '';
+    return choice;
   };
 
   /** `&region=<id>&k=<n>[&spot=…]`: a new game inside a region (test builds only). */
@@ -200,23 +249,92 @@ export function mountTitle(
             ? info.sight
             : null;
     if (at)
-      g.world.set({ ...g.world.get(), position: { areaId: at.areaId, x: at.x, y: at.y, facing: at.facing } });
+      g.world.set({
+        ...g.world.get(),
+        position: { areaId: at.areaId, x: at.x, y: at.y, facing: at.facing },
+      });
     return g;
   };
 
   const cont = async () => {
-    const g = await SliceGame.load(system, SLICE_SAVE_SLOT, { now: () => Date.now() });
+    const g = await SliceGame.load(system, SLICE_SAVE_SLOT, {
+      now: () => Date.now(),
+    });
     if (!g) {
       toast(kit, 'The saved game could not be read.', 'warn');
       return;
     }
+    // A save from before names (track NEWGAME) is offered a name once; either answer sticks.
+    if (g.needsName()) {
+      const name = await offerName(kit, g.playerName());
+      g.setPlayerName(name ?? g.playerName());
+      await g.saveTo();
+    }
     play(g);
   };
 
-  const newBtn = button({ label: 'New game', variant: 'primary', onPress: () => void newGame() });
+  /** Options from the title: text speed, animations, sound, and the saved game's difficulty. */
+  const options = async () => {
+    const r = await system.load(SLICE_SAVE_SLOT);
+    const g = r.status === 'ok' ? new SliceGame(r.game, system, { now: () => Date.now() }) : null;
+    const body = optionsPanel({
+      ...(g
+        ? {
+            difficulty: {
+              value: g.difficulty(),
+              onChange: (d: Difficulty) => {
+                g.setDifficulty(d);
+                void g.saveTo();
+              },
+            },
+            difficultyNote: `The difficulty of ${g.playerName()}’s saved game.`,
+          }
+        : {}),
+      onAnimations: (a) => kit.setLook({ motion: a }),
+    });
+    await new Promise<void>((resolve) => {
+      const d = openDialog(kit, {
+        title: 'Options',
+        body,
+        actions: [{ label: 'Done', variant: 'primary', onPress: () => close() }],
+        onCancel: () => close(),
+      });
+      d.el.dataset.titleOptions = '';
+      d.el.style.width = 'min(100%, 560px)';
+      // The focus lands on the first enabled control; with no save the difficulty row above it is
+      // disabled, so bring the top of the panel (title and difficulty) back into view (MERGE-NG).
+      requestAnimationFrame(() => {
+        for (const e of [d.el, ...d.el.querySelectorAll<HTMLElement>('*')])
+          if (e.scrollHeight > e.clientHeight + 4) e.scrollTop = 0;
+      });
+      function close() {
+        d.close();
+        resolve();
+      }
+    });
+    if (g) void refreshContinue();
+  };
+
+  const newBtn = titleButton('New game', 'Begin your journey', 'primary', () => void newGame());
   newBtn.dataset.title = 'new';
-  const contBtn = button({ label: 'Continue', onPress: () => void cont() });
+  const contBtn = titleButton('Continue', 'Your saved game', 'secondary', () => void cont());
   contBtn.dataset.title = 'continue';
+  const optBtn = titleButton(
+    'Options',
+    'Text speed, difficulty, animations',
+    'secondary',
+    () => void options(),
+  );
+  optBtn.dataset.title = 'options';
+  /** Continue's line: "<name> · <n> crests · <play time>". */
+  const refreshContinue = async () => {
+    const g = await SliceGame.load(system, SLICE_SAVE_SLOT);
+    const sub = contBtn.querySelector('.kr-title__btnsub');
+    if (g && sub) {
+      const crests = crestCount(g.flags.get());
+      sub.textContent = `${g.playerName()} · ${crests} crest${crests === 1 ? '' : 's'} · ${formatPlayTime(g.playSeconds())}`;
+    }
+  };
   const panel = h(
     'div',
     {
@@ -224,7 +342,7 @@ export function mountTitle(
       style: {
         position: 'absolute',
         left: '50%',
-        bottom: 'max(12vh, 48px)',
+        bottom: 'max(6vh, calc(var(--kr-safe-bottom, 0px) + 20px))',
         transform: 'translateX(-50%)',
         display: 'grid',
         gap: '10px',
@@ -234,7 +352,13 @@ export function mountTitle(
     },
     contBtn,
     newBtn,
+    optBtn,
     titleCue(kit),
+    h(
+      'p',
+      { class: 'kr-title__hint', dataset: { title: 'hint' } },
+      'Arrow keys move · Enter selects · Esc goes back',
+    ),
     persistent ? null : h('p', { class: 'kr-title__note' }, 'Saving is off in this browser.'),
   );
   root.append(panel);
@@ -249,6 +373,7 @@ export function mountTitle(
   let disposed = false;
   void system.load(SLICE_SAVE_SLOT).then((r) => {
     showCont(r.status === 'ok');
+    if (r.status === 'ok') void refreshContinue();
     // With a save, Continue is the main choice: it gets the accent and the focus.
     if (r.status === 'ok') {
       contBtn.classList.replace('kr-btn--secondary', 'kr-btn--primary');
@@ -258,7 +383,10 @@ export function mountTitle(
     // service takes Enter from the page, so only a layer turns it into a press of the focused
     // button. Dialogs and the look picker open their layers above this one.
     if (disposed) return;
-    layer = domLayer(kit.focus, panel, { name: 'title', initialEl: r.status === 'ok' ? contBtn : newBtn });
+    layer = domLayer(kit.focus, panel, {
+      name: 'title',
+      initialEl: r.status === 'ok' ? contBtn : newBtn,
+    });
     (r.status === 'ok' ? contBtn : newBtn).focus();
   });
 
@@ -270,4 +398,51 @@ export function mountTitle(
     root.remove();
   }
   root.setAttribute('aria-label', GAME_TITLE);
+}
+
+/** A title button: the label and a one-line subtitle under it. */
+function titleButton(
+  label: string,
+  sub: string,
+  variant: 'primary' | 'secondary',
+  onPress: () => void,
+): HTMLButtonElement {
+  const b = button({ label, variant, onPress });
+  b.classList.add('kr-title__btn');
+  b.append(h('span', { class: 'kr-title__btnsub' }, sub));
+  return b;
+}
+
+/** A fixed "Surprise me" sequence for test builds (a tiny LCG on the URL's seed). */
+function rollFrom(seed: number): () => number {
+  let x = seed >>> 0 || 1;
+  return () => {
+    x = (Math.imul(x, 1664525) + 1013904223) >>> 0;
+    return x / 2 ** 32;
+  };
+}
+
+/**
+ * Asks an old save's player for a name, once (track NEWGAME): resolves with the chosen name,
+ * or null to keep `current`.
+ */
+async function offerName(kit: Kit, current: string): Promise<string | null> {
+  const yes = await confirmDialog(kit, {
+    title: 'What should we call you?',
+    body: `Your saved game calls you ${current}. You can choose your own name now.`,
+    confirmLabel: 'Choose a name',
+    cancelLabel: `Keep ${current}`,
+  });
+  if (!yes) return null;
+  for (;;) {
+    const v = await editText(kit, {
+      title: 'Your name',
+      value: '',
+      maxLength: NAME_MAX,
+    });
+    if (v === null) return null;
+    const problem = nameProblem(v);
+    if (!problem) return cleanName(v).trim();
+    toast(kit, problem, 'warn');
+  }
 }

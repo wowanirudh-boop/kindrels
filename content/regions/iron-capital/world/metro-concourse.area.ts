@@ -2,6 +2,7 @@
  * The metro concourse (track R7; world-regions draft §9): four stops (Foundry Ward, Old Quarter, Canal Ward, Portwatch) joined by a dark tunnel. The platforms are lit; the tunnel needs the Glow Lantern. The stops are fixed warps (no item); the story track decides when the line counts as restored and fast travel opens. A dig chamber lies off the tunnel.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { IRON_CAPITAL_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -52,6 +53,8 @@ export const AREA = defineArea({
     { id: 'portwatch-stair', x: 42, y: 2, exit: 'down', to: { areaId: 'portwatch', warpId: 'metro-stair' } },
   ],
   objects: [
+    // NPC-REGION: living NPCs and pickups.
+    pickup(8, 7, 'rekindle-spark', { hidden: true }),
     { kind: 'dig', id: 'dig-1', x: 20, y: 17 },
     { kind: 'dig', id: 'dig-2', x: 24, y: 16 },
     { kind: 'dig', id: 'dig-3', x: 28, y: 18 },

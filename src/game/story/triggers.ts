@@ -16,6 +16,7 @@ import type { RegionId } from '../../contracts/ids';
 import type { TriggerDef } from '../../engine/script';
 import { STARTER_FLAG } from '../slice/game';
 import { sliceStoryTriggers, withoutStarterOffer } from '../slice/story';
+import { pipStoryTriggers } from './pipTriggers';
 
 /** One region's story triggers, as the game runs them. */
 export function regionStoryTriggers(regionId: RegionId | string): TriggerDef[] {
@@ -57,5 +58,6 @@ const ALL: readonly RegionId[] = [
 
 /** Every region's story triggers (each bound to its own region's areas). */
 export function gameStoryTriggers(): TriggerDef[] {
-  return ALL.flatMap(regionStoryTriggers);
+  // Pip's thread (track STORY2) plays after the scenes it follows.
+  return [...ALL.flatMap(regionStoryTriggers), ...pipStoryTriggers()];
 }

@@ -26,6 +26,7 @@ export function play(p: PreparedBattle, player: Player = () => null): BattleResu
     const pr = step.prompt;
     if (pr.kind === 'end') return pr.result;
     if (pr.kind === 'replace') step = driver.answerReplace(greedy.chooseReplacements(pr.view, pr.req, rng));
+    else if (pr.kind === 'offer') step = driver.answerOffer(null);
     else step = driver.answerTurn(player(pr.view, pr.req.turn) ?? greedy.chooseTurn(pr.view, pr.req, rng));
   }
   throw new Error('battle did not end');

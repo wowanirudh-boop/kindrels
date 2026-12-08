@@ -2,6 +2,7 @@
  * Quarrytown (world-regions draft §9): the quarry settlement in the desert. The Survey Pick lies by the foreman's shed; the poison hall is on the north-west block and the mine door, down to the deep mines, on the north-east.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { IRON_CAPITAL_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -81,17 +82,20 @@ const TOWN = defineArea({
   ],
   seams: [{ edge: 'left', areaId: 'quarry-track', offset: 0, range: [13, 18] }],
   objects: [
+    // NPC-REGION: living NPCs and pickups.
+    { kind: 'npc', id: 'quarry-medic', x: 27, y: 12, facing: 'down' },
+    pickup(42, 28, 'keen-orb', { hidden: true, qty: 2 }),
     { kind: 'sign', id: 'town-sign', x: 3, y: 14, text: 'Quarrytown.' },
     { kind: 'sign', id: 'hall-sign', x: 9, y: 10, text: 'Quarry Hall: poison.' },
     { kind: 'sign', id: 'mine-sign', x: 35, y: 9, text: 'Deep mines: bring a lantern.' },
     { kind: 'item', id: 'pick-rack', x: 18, y: 20, itemId: 'survey-pick' },
     { kind: 'npc', id: 'quarry-foreman', x: 17, y: 20, facing: 'right' },
     { kind: 'sign', id: 'cut-sign', x: 30, y: 27, text: 'The cut: stone for the Citadel walls.' },
-    { kind: 'npc', id: 'quarry-driller', x: 25, y: 11, facing: 'down' },
-    { kind: 'npc', id: 'quarry-kid', x: 5, y: 18, facing: 'right' },
+    { kind: 'npc', id: 'quarry-driller', x: 25, y: 11, facing: 'down', wander: { radius: 1 } },
+    { kind: 'npc', id: 'quarry-kid', x: 5, y: 18, facing: 'right', wander: { radius: 2 } },
     { kind: 'npc', id: 'quarry-miner', x: 36, y: 10, facing: 'left' },
     { kind: 'npc', id: 'quarry-surveyor', x: 12, y: 16, facing: 'right' },
-    { kind: 'npc', id: 'quarry-cook', x: 33, y: 15, facing: 'left' },
+    { kind: 'npc', id: 'quarry-cook', x: 33, y: 15, facing: 'left', wander: { radius: 2 } },
   ],
   spawn: { x: 21, y: 15, facing: 'down' },
 });

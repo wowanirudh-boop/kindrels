@@ -4,6 +4,7 @@
  * Levels [110, 190]. The trail leaves east into Highbough's ground level.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { CANOPY_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -55,6 +56,9 @@ export const AREA = defineArea({
     { edge: 'right', areaId: 'highbough', offset: 6, range: [14, 18] },
   ],
   objects: [
+    // NPC-REGION: living NPCs, pickups.
+    pickup(54, 29, 'field-orb', { qty: 3 }),
+    pickup(1, 30, 'focus-prism', { hidden: true }),
     { kind: 'sign', id: 'route-sign', x: 3, y: 13, text: 'Lianaway. The builders left their steps.' },
     { kind: 'sign', id: 'hall-sign', x: 26, y: 12, text: 'Pyramid Hall: ruin dragons.' },
     // A traveller with tips (track ENTRY-canopy).

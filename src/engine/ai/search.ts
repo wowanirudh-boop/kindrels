@@ -30,6 +30,7 @@ import {
   REGEN_REST,
   STAMINA_COST,
   STRAIN_RECOIL_DIVISOR,
+  switchBlockFromView,
 } from '../battle/core';
 import type { EffectRegistry } from '../battle/effects/registry';
 import { COOP_COMBO_POWER_MUL, comboCost, WITHDRAW_KIND } from '../battle/features';
@@ -38,6 +39,7 @@ import { expectedDamage, type Fighter, fighterAt, legalCombosFromView, viewSpeed
 import type { Beliefs } from './beliefs';
 import type { AgentMemory } from './memory';
 import type { ProfileWeights } from './profiles';
+import { aiSwitchJustified } from './switchGate';
 
 export type Call = NonNullable<TurnCommand['call']>;
 
@@ -181,7 +183,7 @@ export function ownOptions(ctx: Ctx, slot: SlotIndex, r: OptionRules): Option[] 
   if (!me || me.kindrel.hp <= 0) return [];
   const out: Option[] = [];
   for (const a of legalActionsFromView(view, { slot, data })) {
-    if (a.kind === 'switch' && !r.switches) continue;
+    if (a.kind === 'switch' && !(r.switches && switchAllowed(ctx, slot, a.rosterIndex))) continue;
     if (a.kind === 'move' && !r.statusMoves && data.moves.get(a.moveId)?.category === 'status') continue;
     out.push({ slot, action: a });
   }
@@ -198,11 +200,11 @@ export function ownOptions(ctx: Ctx, slot: SlotIndex, r: OptionRules): Option[] 
           if (b.kindrel.hp <= 0)
             out.push({ slot, action: { kind: 'item', itemId: d.id, target: b.rosterIndex } });
     }
-  if (r.withdraw && !me.volatiles.includes('bound')) {
+  if (r.withdraw && !me.volatiles.includes('bound') && !switchBlockFromView(view, slot)) {
     const w = findCall(ctx, WITHDRAW_KIND);
     if (w)
       for (const b of view.own.bench) {
-        if (b.kindrel.hp <= 0) continue;
+        if (b.kindrel.hp <= 0 || !switchAllowed(ctx, slot, b.rosterIndex)) continue;
         const best = bestIncomingMove(ctx, slot, b);
         if (best)
           out.push({
@@ -213,6 +215,12 @@ export function ownOptions(ctx: Ctx, slot: SlotIndex, r: OptionRules): Option[] 
       }
   }
   return out;
+}
+
+/** The AI switch gate (v0.64): a switch to `rosterIndex` must answer a real threat. */
+function switchAllowed(ctx: Ctx, slot: SlotIndex, rosterIndex: number): boolean {
+  const b = ctx.view.own.bench.find((x) => x.rosterIndex === rosterIndex);
+  return b !== undefined && aiSwitchJustified(ctx, slot, b);
 }
 
 /** The incoming Kindrel's best affordable attack after a Withdraw switch (its own costs). */

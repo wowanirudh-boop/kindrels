@@ -2,6 +2,7 @@
  * Sawmill Trail (track R7): the logging road through the pine forest, below the ravine wall that is climbed with the Grapple Line from Harvest Lane. Fern thickets hold the walking habitat, with a night slot. The east end runs into Timberfall.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { IRON_CAPITAL_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -52,6 +53,9 @@ export const AREA = defineArea({
     { edge: 'right', areaId: 'timberfall', offset: -8, range: [20, 27] },
   ],
   objects: [
+    // NPC-REGION: living NPCs and pickups.
+    pickup(54, 9, 'canopy-orb', { qty: 2 }),
+    pickup(1, 4, 'whole-tonic', { hidden: true }),
     { kind: 'sign', id: 'route-sign', x: 21, y: 5, text: 'Sawmill Trail.' },
     { kind: 'item', id: 'salve-pickup', x: 25, y: 18, itemId: 'deep-salve' },
     { kind: 'npc', id: 'sawmill-hiker', x: 27, y: 4, facing: 'down' },

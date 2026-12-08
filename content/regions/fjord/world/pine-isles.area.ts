@@ -4,6 +4,7 @@
  * the channels hold the water habitat.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { FJORD_LEGEND } from './legend';
 
 export const AREA = defineArea({
@@ -46,7 +47,12 @@ export const AREA = defineArea({
     '########################################################',
   ],
   seams: [{ edge: 'left', areaId: 'pinecrest', offset: -2, range: [13, 17] }],
-  objects: [{ kind: 'sign', id: 'route-sign', x: 4, y: 12, text: 'Pine Isles. Four islands,  one skiff.' }],
+  objects: [
+    { kind: 'sign', id: 'route-sign', x: 4, y: 12, text: 'Pine Isles. Four islands,  one skiff.' },
+    // NPC-REGION: living NPCs and pickups.
+    pickup(25, 3, 'field-orb', { qty: 2 }),
+    pickup(8, 8, 'remedy-tonic', { hidden: true }),
+  ],
   habitats: [
     { habitatId: 'pine-floor', rect: [6, 10, 9, 8] },
     { habitatId: 'pine-floor', rect: [22, 5, 10, 7] },

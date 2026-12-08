@@ -4,6 +4,7 @@
  * the Grapple Line; the lower ridge is open.
  */
 import { defineArea } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { TERRACE_LEGEND } from './legend';
 export const AREA = defineArea({
   id: 'prayer-flag-ridge',
@@ -67,6 +68,10 @@ export const AREA = defineArea({
     },
   ],
   objects: [
+    // Track NPC-REGION: the side quest's flag tender, and pickups.
+    { kind: 'npc', id: 'flag-tender', x: 8, y: 13, facing: 'down' },
+    pickup(2, 29, 'clearwater-drops'),
+    pickup(54, 1, 'stamina-draught', { hidden: true }),
     // Services, townsfolk and travellers (track ENTRY-terrace).
     { kind: 'npc', id: 'pilgrim', x: 10, y: 19, facing: 'down' },
     { kind: 'npc', id: 'kite-flyer', x: 36, y: 21, facing: 'left' },

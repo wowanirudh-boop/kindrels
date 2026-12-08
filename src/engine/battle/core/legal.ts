@@ -3,6 +3,7 @@
  * agents). The universal actions: Rest is always legal; Strain only when no equipped move is
  * usable (§3.2). A charging Kindrel's command is replaced by its release, so its view lists
  * only that action. Provoked Kindrels cannot use status moves; bound ones cannot switch. In
+ * Voluntary switches obey the settle lock and the cap (`switching.ts`, v0.64). In
  * doubles a command names a target slot for `foe`, `anyOther` and `selfOrAlly` moves (and
  * may for Strain); left out, the engine picks the first able foe or the user.
  */
@@ -23,6 +24,7 @@ import { DEFAULT_EFFECTS } from '../effects/kinds';
 import type { EffectRegistry } from '../effects/registry';
 import { staminaCostOf } from '../effects/talents';
 import { activeAt, type BattleState, isAble, type KindrelState, type SideState } from './state';
+import { switchBlock, switchBlockFromView } from './switching';
 
 /** Action kinds the core resolves itself; Calls, combos, items, capture and run are T13's features. */
 export const CORE_ACTION_KINDS = ['move', 'switch', 'rest', 'strain'] as const;
@@ -77,7 +79,7 @@ export function legalActionsOf(
   }));
   if (out.length === 0) out.push({ kind: 'strain', slot });
   out.push({ kind: 'rest', slot });
-  if (!ks.volatiles.bound)
+  if (!ks.volatiles.bound && !switchBlock(state, ks))
     for (const rosterIndex of switchTargets(state.sides[ks.side]))
       out.push({ kind: 'switch', slot, rosterIndex });
   return out;
@@ -125,7 +127,7 @@ export function legalActionsFromView(view: SideView, opts: ViewLegalOptions = {}
   }
   if (out.length === 0) out.push({ kind: 'strain', slot });
   out.push({ kind: 'rest', slot });
-  if (!me.volatiles.includes('bound'))
+  if (!me.volatiles.includes('bound') && !switchBlockFromView(view, slot))
     for (const b of view.own.bench)
       if (b.kindrel.hp > 0) out.push({ kind: 'switch', slot, rosterIndex: b.rosterIndex });
   return out;
