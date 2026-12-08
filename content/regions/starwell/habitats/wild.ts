@@ -234,7 +234,6 @@ export const STARWELL_HABITATS: readonly HabitatDef[] = [
       slot('gillsprig', 35, L.forestWest), // water/grass
       slot('leerpine', 25, L.forestWest), // normal/dark
       slot('glimbush', 25, L.forestWest), // astra/normal
-      slot('charlug', 20, L.forestWest), // normal/fire
       slot('lockantler', 5, L.forestWest, rare), // metal
     ],
   },
@@ -251,6 +250,9 @@ export const STARWELL_HABITATS: readonly HabitatDef[] = [
       slot('jinxnip', 20, L.forestEast), // ghost
       slot('zirbud', 20, L.forestEast), // ice/grass
       slot('lampip', 15, L.forestEast), // light
+      // Track WD-COUNTERS: moved from the west bank, a first-leg route, where it walled the
+      // grass starter (resists grass and ice, burns it).
+      slot('charlug', 20, L.forestEast), // normal/fire
     ],
   },
   // ---- Coast

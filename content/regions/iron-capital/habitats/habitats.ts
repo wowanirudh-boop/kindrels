@@ -78,16 +78,19 @@ const EVENING: Period[] = ['evening'];
 
 export const IRON_CAPITAL_HABITATS: readonly HabitatDef[] = [
   // Hot: the geothermal field.
+  // Track WD-COUNTERS: the fire forms of the two ash fields wall the grass starter (they resist
+  // grass and ice and burn it). Iron Capital has no later hot habitat, so they stay, uncommon,
+  // below 15% of encounters each; Impkin (normal) carries the fields.
   habitat('smelter-ash', 'hot', 'ash flats', 'walk', false, [
-    slot('impkin', 30, L.smelterRoad),
-    slot('ignitad', 25, L.smelterRoad),
+    slot('impkin', 40, L.smelterRoad),
+    slot('ignitad', 7, L.smelterRoad, 'uncommon'),
     slot('speckshell', 10, L.smelterRoad, 'uncommon', { periods: NIGHT }),
     slot('tektibun', 6, L.smelterRoad, 'rare'),
   ]),
   habitat('slagfield-ash', 'hot', 'slag fields under the smokestacks', 'walk', false, [
-    slot('tektibun', 25, L.slagfield),
-    slot('ignitad', 20, L.slagfield),
-    slot('impkin', 15, L.slagfield),
+    slot('tektibun', 8, L.slagfield, 'uncommon'),
+    slot('ignitad', 8, L.slagfield, 'uncommon'),
+    slot('impkin', 40, L.slagfield),
     slot('speckshell', 8, L.slagfield, 'uncommon', { periods: NIGHT }),
     slot('lodestride', 2, L.slagfield, 'very-rare'),
   ]),
@@ -156,10 +159,11 @@ export const IRON_CAPITAL_HABITATS: readonly HabitatDef[] = [
     slot('trellshade', 3, L.harvestLane, 'very-rare'),
   ]),
   // Arid: the quarry desert.
+  // Track WD-COUNTERS: Tuffcub (rock) and Jotquoll (astra/terra) wall the fire starter, so they
+  // moved down into the mine galleries; Lycespin (bug), from the harvest lane, fills the scrub.
   habitat('quarry-scrub', 'arid', 'quarry scrub', 'walk', false, [
     slot('rubbun', 30, L.quarryTrack),
-    slot('tuffcub', 25, L.quarryTrack),
-    slot('jotquoll', 20, L.quarryTrack),
+    slot('lycespin', 20, L.quarryTrack),
     slot('jetwisp', 15, L.quarryTrack),
     slot('jaspling', 8, L.quarryTrack, 'uncommon', { periods: NIGHT }),
     slot('conduray', 3, L.quarryTrack, 'very-rare', { weather: ['storm', 'sandstorm'] }),
@@ -213,6 +217,7 @@ export const IRON_CAPITAL_HABITATS: readonly HabitatDef[] = [
   habitat('mines-galleries', 'arid', 'mine galleries', 'walk', true, [
     slot('jotquoll', 25, L.mines),
     slot('speckshell', 15, L.mines),
+    slot('tuffcub', 25, L.mines), // track WD-COUNTERS: from the quarry scrub
   ]),
   habitat('mines-dig', 'arid', 'mine dig chamber', 'dig', true, [
     slot('jotquoll', 30, L.mines),

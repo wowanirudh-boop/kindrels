@@ -126,7 +126,9 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
     method: 'walk',
     slots: [
       slot('dockpinch', 25, L.shingle), // metal, water
-      slot('cobblecalf', 20, L.shingle), // rock
+      // Track WD-COUNTERS: uncommon (was 20). It walls the fire starter, and the terraces have
+      // no later coast walking habitat to move it to.
+      slot('cobblecalf', 12, L.shingle, { rarity: 'uncommon' }), // rock
       slot('tarnewtle', 15, L.shingle), // poison, dark
       slot('clackpip', 15, L.shingle), // metal, astra
       slot('cowlwhip', 15, L.shingle, night), // dark

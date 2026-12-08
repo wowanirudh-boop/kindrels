@@ -100,10 +100,14 @@ const night = (): Pick<HabitatSlot, 'periods'> => ({ periods: ['evening', 'night
 
 export const FIRST_WILDS_HABITATS: readonly HabitatDef[] = [
   // Volcanic badlands (hot).
+  // Track WD-COUNTERS: Oasthatch and Hexember (fire) wall the grass starter (they resist grass
+  // and ice and burn it). Both also live in later hot habitats, but the region's only other
+  // hot forms are Hailcub and Tektibun, which wall a starter too, so they stay here uncommon,
+  // below 15% each, and Wardnub (rock/metal, a super-effective answer to the fire hall) leads.
   habitat('cinderfall-ashscrub', 'hot', 'ash scrub', 'walk', false, L.cinderfall, [
-    ['oasthatch', 35],
-    ['wardnub', 30],
-    ['hexember', 25],
+    ['wardnub', 40],
+    ['oasthatch', 8, 'uncommon'],
+    ['hexember', 8, 'uncommon'],
     ['wickwing', 8, 'rare'],
   ]),
   habitat('firstnest-embers', 'hot', 'caldera embers', 'walk', false, L.firstNest, [
@@ -114,10 +118,11 @@ export const FIRST_WILDS_HABITATS: readonly HabitatDef[] = [
   ]),
   // Ancient grassland (plains).
   habitat('dawnstep-longgrass', 'plains', 'tall grass', 'walk', false, L.dawnstep, [
+    // Track WD-COUNTERS: Charlug (normal/fire, walls the grass starter) moved to the Greatroot
+    // ferns; Onyxcoil (rock, walls the fire starter) is uncommon, below 15%.
     ['twigjab', 30],
-    ['charlug', 25],
     ['rushpip', 25],
-    ['onyxcoil', 20],
+    ['onyxcoil', 15, 'uncommon'],
     ['whambud', 15, 'uncommon'],
     ['fenstilt', 15, 'uncommon'],
     ['threnwhelp', 15, 'uncommon'],
@@ -217,6 +222,7 @@ export const FIRST_WILDS_HABITATS: readonly HabitatDef[] = [
     ['wakefoal', 20, 'uncommon'],
     ['xylonip', 15, 'uncommon'],
     ['fifecada', 5, 'rare'],
+    ['charlug', 20], // track WD-COUNTERS: from the Dawnstep long grass
   ]),
   habitat('heartwood-floor', 'forest', 'forest floor', 'walk', false, L.heartwood, [
     ['elmsprig', 30],

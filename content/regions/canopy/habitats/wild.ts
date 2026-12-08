@@ -95,7 +95,9 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('onyxcoil', 30, L.savanna), // rock: boulder fields
+      // Track WD-COUNTERS: uncommon (was 30, 29% of daytime encounters). It resists both of
+      // the fire starter's moves and hits it with rock, and Canopy has no later plains habitat.
+      slot('onyxcoil', 12, L.savanna, 'uncommon'), // rock: boulder fields
       slot('loamsnout', 22, L.savanna), // terra: grassy mounds
       slot('rushpip', 20, L.savanna), // air: open sky
       slot('fieldbore', 18, L.savanna), // terra: field banks
