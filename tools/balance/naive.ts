@@ -13,7 +13,8 @@
  *   the first half of the leg, its second after);
  * - heals at a healer before each route trainer when `heal` is 'each' (a town or healer between
  *   them), else only at the start, after a whiteout and at the hall's door;
- * - in the hall fights the juniors and then the master with no healing in between;
+ * - in the hall fights the juniors and then the master, healed after each junior as the game
+ *   now does (`hallHeal: false` for the build before);
  * - after any loss (a whiteout: full heal at the healer) grinds `GRIND_STEP` wild battles, from a
  *   budget of `GRIND_BUDGET` (about 10 minutes of grass), then tries again; a route trainer that
  *   still wins after the budget is skipped (the player walks past it), the hall gets two tries.
@@ -336,7 +337,9 @@ export function naiveLeg(
     party = heal(party);
     let ok = true;
     for (const def of hall) {
-      if (opts.hallHeal) party = heal(party);
+      // The game heals the party after each hall junior (track curve1); `hallHeal: false` models
+      // the build before it.
+      if (opts.hallHeal !== false) party = heal(party);
       if (!trainer(def)) {
         ok = false;
         break;
