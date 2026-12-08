@@ -9,16 +9,24 @@
  * - `masherOver`: the masher with every member `overLevel` levels higher (default 5);
  * - `smart`: AI tier 2 (Smart) with the side's Calls and one heal item;
  * - `master`: AI tier 4 (Master), likewise.
- * With `compareWithoutPlan`, the masher rows are played again against the same trainer with its
- * plan removed (`masher:noPlan`, `masherOver:noPlan`), so a region track can show that the plan,
- * not the levels, is what the masher fails against.
+ * With `compareWithoutPlan`, every row is played again against the same trainer with its plan
+ * removed (`masher:noPlan`, `master:noPlan`, ...), so a region track can show that the plan, not
+ * the levels, is what the masher fails against, and that a skilled player still wins.
  *
- * Each run builds one player team (random families of the regions played so far, built like the
- * difficulty curve's player at the trainer's band position) and one trainer team, and every
- * player persona plays that same pair with the same battle seed: the comparison is paired.
+ * Each run builds one trainer team and two player teams of the game's party size (8; integrator
+ * ruling, provisional, 2026-12-09): `random` (a casual player: random families) and `counter` (a
+ * prepared player: the families that match up best against the trainer's team by type,
+ * `counterFamilies`). For a hall master the families are the region's own (halls admit only local
+ * captures); otherwise every region played so far. The player's team is built like the difficulty
+ * curve's player at the trainer's band position. Every row plays the same battle seed: the
+ * comparison is paired. Rows: `<persona>` (random team), `<persona>@counter`, and `:noPlan`
+ * variants with `compareWithoutPlan`.
  *
- * Targets for a hall master (owner decision): masher ≤ 0.25, master ≥ 0.70, and
- * `overLevelGain(result)` (masherOver − masher) smaller with the plan than without it.
+ * Targets: masher on the random team ≤ 0.25, tier 4 on the counter team ≥ 0.70
+ * (`SKILL_GAP_TARGETS`); hall 1 of each region ≤ 0.50 and ≥ 0.80 (`SKILL_GAP_TARGETS_HALL1`).
+ * `meetsTargets(result, hall1)` checks them; `overLevelGain(result)` reports what +5 levels bought
+ * the masher (random team). The champion pins (`champion8.test.ts`, tier 3, party 8) are a
+ * separate metric and stay as they are.
  * See planning/leaders-core/STATUS.md for how to call it from a region track's tests.
  */
 import { CONTENT } from '../../../content/index';
@@ -34,11 +42,12 @@ import type {
   TurnCommand,
 } from '../../../src/contracts/battle';
 import type { FamilyDef } from '../../../src/contracts/form';
-import type { RegionId } from '../../../src/contracts/ids';
+import type { RegionId, TypeId } from '../../../src/contracts/ids';
 import type { NpcTeam } from '../../../src/contracts/npcTeam';
 import type { AiTier, Difficulty, TrainerDef } from '../../../src/contracts/trainer';
 import { makeBeliefs } from '../../../src/engine/ai';
 import { replacementOptions } from '../../../src/engine/battle/core';
+import { effectiveness } from '../../../src/engine/battle/types/effectiveness';
 import { expectedDamage } from '../../../src/engine/battle/view';
 import { maxHpOf } from '../../../src/engine/progression/kindrel/create';
 import { combine32, createRng, deriveSeed, fnv1a32 } from '../../../src/engine/rng';
@@ -50,10 +59,30 @@ import { agent, BALANCE_DATA, balanceSetup, battleRoster, npcTeam } from '../../
 
 export const SKILL_GAP_PLAYERS = ['masher', 'masherOver', 'smart', 'master'] as const;
 export type SkillGapPlayer = (typeof SKILL_GAP_PLAYERS)[number];
-export type SkillGapRow = SkillGapPlayer | 'masher:noPlan' | 'masherOver:noPlan';
+/**
+ * The player's team (integrator ruling, provisional, 2026-12-09): `random` is a casual player's
+ * team; `counter` is a prepared player's, the families that match up best against the trainer's
+ * team (`counterFamilies`).
+ */
+export const SKILL_GAP_TEAMS = ['random', 'counter'] as const;
+export type SkillGapTeam = (typeof SKILL_GAP_TEAMS)[number];
+/** A row: persona, `@counter` for the counter team, `:noPlan` against the trainer without its plan. */
+export type SkillGapRow =
+  | SkillGapPlayer
+  | `${SkillGapPlayer}@counter`
+  | `${SkillGapPlayer}:noPlan`
+  | `${SkillGapPlayer}@counter:noPlan`;
 
-/** The owner's targets for a hall master. */
+/**
+ * Targets (owner decision 2026-12-09; integrator ruling 2026-12-09): the masher on the random team
+ * wins at most `masherMax`, tier 4 on the counter team at least `masterMin`. Hall 1 of each region
+ * (the eased opener) has its own pair. `overLevel` is the masher's level advantage in `masherOver`.
+ */
 export const SKILL_GAP_TARGETS = Object.freeze({ masherMax: 0.25, masterMin: 0.7, overLevel: 5 });
+export const SKILL_GAP_TARGETS_HALL1 = Object.freeze({ masherMax: 0.5, masterMin: 0.8 });
+
+/** The game's party (GDD v0.65), and the most a hall allows (`HALL_PARTY_MAX`). */
+export const SKILL_GAP_PARTY = 8;
 
 /** The AI tier each smart persona stands for. */
 const PERSONA_TIER: Readonly<Record<'smart' | 'master', AiTier>> = { smart: 2, master: 4 };
@@ -68,13 +97,15 @@ export interface SkillGapOptions {
   seed: number;
   /** Personas to play (default all four). */
   players?: readonly SkillGapPlayer[];
+  /** Player teams to play (default both, paired). */
+  teams?: readonly SkillGapTeam[];
   /** Levels the over-levelled masher gets on every member (default 5). */
   overLevel?: number;
-  /** Also play the masher rows against the trainer without its plan. */
+  /** Also play every persona's row against the trainer without its plan (`<persona>:noPlan`). */
   compareWithoutPlan?: boolean;
   /** The masher's move choice (default 'strongest'). */
   masher?: 'strongest' | 'first';
-  /** The player's team size (default 6). */
+  /** The player's team size (default `SKILL_GAP_PARTY`, 8). */
   playerSize?: number;
   /** The player's band position (default the trainer's top band position). */
   playerPos?: number;
@@ -160,7 +191,13 @@ export function overLevelled(team: NpcTeam, by: number): NpcTeam {
 
 const FAMILIES = [...CONTENT.families.values()].sort((a, b) => (a.id < b.id ? -1 : 1));
 
-function playerPool(k: number): FamilyDef[] {
+/**
+ * The families the player can field. Hall masters: the families of the trainer's own region (a
+ * hall admits only Kindrels caught in its region, `hallParty`), as the difficulty curve builds
+ * them. Everyone else: the families of every region played so far.
+ */
+function playerPool(k: number, def: TrainerDef): FamilyDef[] {
+  if (def.role === 'hallMaster' && def.regionId !== 'global') return regionFamilies(def.regionId);
   const seen = new Set<string>(REGION_BY_K.slice(0, k + 1));
   const visited = FAMILIES.filter(
     (f) =>
@@ -173,6 +210,46 @@ function playerPool(k: number): FamilyDef[] {
   return visited.length >= 12 ? visited : regionFamilies(REGION_BY_K[k] as RegionId);
 }
 
+/** The types a family shows at a story position: its first stage early (below 400‰), else its last. */
+function familyTypes(f: FamilyDef, storyPos: number): readonly TypeId[] {
+  const forms = f.forms.map((id) => CONTENT.forms.get(id)).filter((x) => x !== undefined);
+  const pick =
+    storyPos < 400
+      ? forms.reduce((a, b) => (b.stage < a.stage ? b : a))
+      : forms.reduce((a, b) => (b.stage > a.stage ? b : a));
+  return pick.types;
+}
+
+/**
+ * A prepared player's team (integrator ruling 2026-12-09): the `size` families of `pool` that
+ * match up best against the trainer's built team by type alone. A family scores, summed over the
+ * foe's members, its best type multiplier on that member (offence) minus that member's best
+ * multiplier on it (defence); ties go to the family id. A heuristic: it ignores moves and stats.
+ */
+export function counterFamilies(
+  pool: readonly FamilyDef[],
+  foe: NpcTeam,
+  size: number,
+  storyPos: number,
+): FamilyDef[] {
+  const chart = CONTENT.typeChart;
+  const foeTypes = foe.kindrels.map((k) => CONTENT.forms.get(k.formId)?.types ?? []);
+  const score = (f: FamilyDef) => {
+    const mine = familyTypes(f, storyPos);
+    let v = 0;
+    for (const ft of foeTypes) {
+      v += Math.max(0, ...mine.map((t) => effectiveness(chart, t, ft)));
+      v -= Math.max(0, ...ft.map((t) => effectiveness(chart, t, mine)));
+    }
+    return v;
+  };
+  return [...pool]
+    .map((f) => ({ f, v: score(f) }))
+    .sort((a, b) => b.v - a.v || (a.f.id < b.f.id ? -1 : 1))
+    .slice(0, size)
+    .map((x) => x.f);
+}
+
 function trainerTeam(def: TrainerDef, k: number, difficulty: Difficulty, seed: number): NpcTeam {
   const keepType = hallOfTrainer(def.id)?.identity;
   return buildNpcTeam(
@@ -182,60 +259,74 @@ function trainerTeam(def: TrainerDef, k: number, difficulty: Difficulty, seed: n
   );
 }
 
+interface RowPlan {
+  row: SkillGapRow;
+  player: SkillGapPlayer;
+  team: SkillGapTeam;
+  def: TrainerDef;
+}
+
 /** Plays the skill-gap battles for one trainer. Deterministic for the same options. */
 export function skillGap(o: SkillGapOptions): SkillGapResult {
   const out: SkillGapResult = { rows: {}, errors: [] };
   const players = o.players ?? SKILL_GAP_PLAYERS;
+  const teams = o.teams ?? SKILL_GAP_TEAMS;
   const over = o.overLevel ?? SKILL_GAP_TARGETS.overLevel;
   const difficulty = o.difficulty ?? 'normal';
-  const size = o.playerSize ?? 6;
-  const pool = playerPool(o.k);
+  const size = o.playerSize ?? SKILL_GAP_PARTY;
+  const pool = playerPool(o.k, o.def);
   const base = combine32(o.seed >>> 0, fnv1a32(`skillgap:${o.def.id}:${o.k}`));
   const noPlan: TrainerDef = { ...o.def };
   delete noPlan.plan;
-  const rowsToPlay: { row: SkillGapRow; player: SkillGapPlayer; def: TrainerDef }[] = players.map((p) => ({
-    row: p,
-    player: p,
-    def: o.def,
-  }));
-  if (o.compareWithoutPlan)
-    for (const p of ['masher', 'masherOver'] as const)
-      if (players.includes(p)) rowsToPlay.push({ row: `${p}:noPlan`, player: p, def: noPlan });
-  for (const r of rowsToPlay) out.rows[r.row] = new Tally();
+  const rows: RowPlan[] = [];
+  for (const team of teams)
+    for (const p of players) {
+      const name = team === 'counter' ? (`${p}@counter` as const) : p;
+      rows.push({ row: name, player: p, team, def: o.def });
+      if (o.compareWithoutPlan) rows.push({ row: `${name}:noPlan`, player: p, team, def: noPlan });
+    }
+  for (const r of rows) out.rows[r.row] = new Tally();
 
   for (let run = 0; run < o.runs; run++) {
     const s = deriveSeed(base, run);
     const rng = createRng(s);
     let foe: NpcTeam;
-    let mine: NpcTeam;
+    const mine = new Map<SkillGapTeam, NpcTeam>();
     try {
       foe = trainerTeam(o.def, o.k, difficulty, s);
       const left = [...pool];
-      const fams: FamilyDef[] = [];
-      while (fams.length < size && left.length > 0)
-        fams.push(left.splice(rng.int(0, left.length - 1), 1)[0] as FamilyDef);
-      mine = npcTeam(
-        {
-          members: fams.map((f) => ({ family: f.id })),
-          k: o.k,
-          role: 'story',
-          relPos: o.playerPos ?? o.def.relLevel[1],
-          storyPos: o.def.storyPos,
-          seed: s + 1,
-          difficulty: 'normal',
-          regionId: REGION_BY_K[o.k] as RegionId,
-          format: o.def.format,
-          uncut: true,
-        },
-        `skillgap-player-${s}`,
-      );
+      const random: FamilyDef[] = [];
+      while (random.length < size && left.length > 0)
+        random.push(left.splice(rng.int(0, left.length - 1), 1)[0] as FamilyDef);
+      for (const team of teams) {
+        const fams = team === 'random' ? random : counterFamilies(pool, foe, size, o.def.storyPos);
+        mine.set(
+          team,
+          npcTeam(
+            {
+              members: fams.map((f) => ({ family: f.id })),
+              k: o.k,
+              role: 'story',
+              relPos: o.playerPos ?? o.def.relLevel[1],
+              storyPos: o.def.storyPos,
+              seed: s + 1,
+              difficulty: 'normal',
+              regionId: REGION_BY_K[o.k] as RegionId,
+              format: o.def.format,
+              uncut: true,
+            },
+            `skillgap-player-${team}-${s}`,
+          ),
+        );
+      }
     } catch (e) {
       out.errors.push(`run ${run}: ${e instanceof Error ? e.message : String(e)}`);
       continue;
     }
     const side: SideId = run % 2 === 0 ? 0 : 1;
-    for (const r of rowsToPlay) {
-      const team = r.player === 'masherOver' ? overLevelled(mine, over) : mine;
+    for (const r of rows) {
+      const own = mine.get(r.team) as NpcTeam;
+      const team = r.player === 'masherOver' ? overLevelled(own, over) : own;
       const p = battleRoster(team, 'p');
       const f = battleRoster(foe, 'f');
       const playerAgent =
@@ -246,7 +337,7 @@ export function skillGap(o: SkillGapOptions): SkillGapResult {
       const agents: [BattleAgent, BattleAgent] = side === 0 ? [playerAgent, npc] : [npc, playerAgent];
       const setup = balanceSetup(side === 0 ? p : f, side === 0 ? f : p, s, {
         format: o.def.format,
-        callIds: side === 0 ? [mine.callIds, foe.callIds] : [foe.callIds, mine.callIds],
+        callIds: side === 0 ? [own.callIds, foe.callIds] : [foe.callIds, own.callIds],
       });
       const errs: string[] = [];
       const sim = play(setup, agents, errs);
@@ -255,6 +346,18 @@ export function skillGap(o: SkillGapOptions): SkillGapResult {
     }
   }
   return out;
+}
+
+/**
+ * Whether the result meets the targets for this trainer: the masher on the random team at most
+ * `masherMax`, tier 4 on the counter team at least `masterMin` (hall 1's pair when `hall1`).
+ */
+export function meetsTargets(res: SkillGapResult, hall1 = false): { masher: boolean; master: boolean } {
+  const t = hall1 ? SKILL_GAP_TARGETS_HALL1 : SKILL_GAP_TARGETS;
+  return {
+    masher: rateOf(res, 'masher') <= t.masherMax,
+    master: rateOf(res, 'master@counter') >= t.masterMin,
+  };
 }
 
 /** The win rate of a row (0 when it was not played). */

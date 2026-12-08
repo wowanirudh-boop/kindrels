@@ -17,6 +17,7 @@
  */
 
 import { CONTENT } from '../../../content/index';
+import { withCouncilPlan } from '../../../content/story/councilPlans';
 import type { ContentDb } from '../../contracts/content';
 import type { FamilyData } from '../../contracts/form';
 import {
@@ -282,9 +283,11 @@ function buildPack(folder: string): RegionPack | null {
   const rosterFamilies =
     t.rosterFamilies ??
     (catalog ? (db: Pick<ContentDb, 'families' | 'forms'>) => catalogRosterFamilies(catalog, db) : undefined);
+  // The High Council's plans (track LEADERS-CORE) where the region wrote none.
+  const planned = t.trainers.map((x) => (t.councilIds.includes(x.id) ? withCouncilPlan(x) : x));
   const trainers = t.championId
-    ? t.trainers.map((x) => (x.id === t.championId ? championOfRegion(x, t, rosterFamilies) : x))
-    : t.trainers;
+    ? planned.map((x) => (x.id === t.championId ? championOfRegion(x, t, rosterFamilies) : x))
+    : planned;
   // Rare evolved forms join the authored first-stage tables (track EVO, design document v0.21),
   // never in the region's first leg: only past the first hall's level (early wilds stay
   // first-stage, as early trainers do, §10 rule 1).

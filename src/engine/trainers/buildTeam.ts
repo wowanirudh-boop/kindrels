@@ -21,7 +21,13 @@ import type { CreateRng, Rng } from '../../contracts/rng';
 import { TALENT_ALLOWANCE } from '../../contracts/talent';
 import type { ScalingCtx, TeamMemberTemplate, TrainerDef } from '../../contracts/trainer';
 import { matchup, type TypeChart } from '../../contracts/typechart';
-import { createKindrel, formTalentNodes, LOADOUT_MOVE_SLOTS, seedNpcExpertise } from '../progression/kindrel';
+import {
+  canUseMove,
+  createKindrel,
+  formTalentNodes,
+  LOADOUT_MOVE_SLOTS,
+  seedNpcExpertise,
+} from '../progression/kindrel';
 import { makeLevelMoveset } from '../progression/learnsets';
 import { combine32, createRng, fnv1a32 } from '../rng';
 import { mintKindrelUid } from '../save';
@@ -149,18 +155,106 @@ export function npcTalents(
   return out;
 }
 
-/** The equipped moves: authored from `KIT_UNLOCK.authoredMoves`, else the provider's (4 at kit 0). */
+/**
+ * The equipped moves. From `KIT_UNLOCK.authoredMoves`, authored `moves` are a priority list
+ * (track LEADERS-CORE, at a region track's request): a move the form learns only above its
+ * level, or its anatomy forbids, is dropped; the rest are kept in order (moves outside the
+ * learnset, such as manual moves, stay), and the level moveset refills the dropped slots (the
+ * list's length, at most 4, is kept). So one authored list scales across every band a trainer is met at. Without
+ * `form` (old callers), authored moves are taken as they are. Below kit 2: the provider's (4 at kit 0).
+ */
 export function npcMoves(
   m: TeamMemberTemplate,
   formId: FormId,
   level: number,
   kit: NpcKitTier,
   moveset: LevelMoveset,
+  form?: FormDef,
+  moves?: NpcTeamDb['moves'],
 ): MoveId[] {
-  if (kit >= KIT_UNLOCK.authoredMoves && m.moves && m.moves.length > 0)
-    return [...new Set(m.moves)].slice(0, LOADOUT_MOVE_SLOTS);
-  const moves = [...new Set(moveset(formId, level, movesetKitTier(kit)))];
-  return moves.slice(0, kit >= KIT_UNLOCK.authoredMoves ? LOADOUT_MOVE_SLOTS : KIT0_MOVE_COUNT);
+  const authored = kit >= KIT_UNLOCK.authoredMoves && m.moves !== undefined && m.moves.length > 0;
+  if (authored && (!form || !moves)) return [...new Set(m.moves)].slice(0, LOADOUT_MOVE_SLOTS);
+  const usual = [...new Set(moveset(formId, level, movesetKitTier(kit)))];
+  if (!authored || !form || !moves)
+    return usual.slice(0, kit >= KIT_UNLOCK.authoredMoves ? LOADOUT_MOVE_SLOTS : KIT0_MOVE_COUNT);
+  // A move the form learns only above its level is dropped; moves outside its learnset (manuals,
+  // coverage) stay as authored.
+  const firstAt = new Map<MoveId, number>();
+  for (const e of form.learnset) firstAt.set(e.moveId, Math.min(firstAt.get(e.moveId) ?? e.level, e.level));
+  const extras = new Set<MoveId>(form.npcExtras ?? []);
+  const out: MoveId[] = [];
+  for (const id of m.moves ?? []) {
+    const def = moves.get(id);
+    const early = extras.has(id) || (firstAt.get(id) ?? 0) <= level;
+    if (out.length < LOADOUT_MOVE_SLOTS && !out.includes(id) && early && def && canUseMove(form, def))
+      out.push(id);
+  }
+  // Only the slots of dropped authored moves are refilled: an author who lists three gets three.
+  const room = Math.min(LOADOUT_MOVE_SLOTS, new Set(m.moves).size);
+  for (const id of usual) if (out.length < room && !out.includes(id)) out.push(id);
+  return out;
+}
+
+/** A planned trainer keeps at least this many attacks after its key moves are slotted in. */
+export const PLAN_KIT_MIN_ATTACKS = 2;
+
+/**
+ * A planned trainer's kit (track LEADERS-CORE): the plan's key moves the form has learned by its
+ * level (its learnset, anatomy allowing) replace the moveset's status moves, then its weakest
+ * attacks, keeping `PLAN_KIT_MIN_ATTACKS` attacks. A move raising the user's Attack, Special
+ * Attack or Speed goes only to the win condition (`winCon` false skips it); defensive raises suit
+ * any member. Authored moves are left as they are; a key move the
+ * form cannot learn is skipped, so learnsets never change.
+ */
+export function planKitMoves(
+  base: readonly MoveId[],
+  form: FormDef,
+  level: number,
+  keyMoves: readonly MoveId[],
+  moves: NpcTeamDb['moves'],
+  winCon = true,
+): MoveId[] {
+  const out = [...base];
+  const isKey = new Set(keyMoves);
+  const learned = new Set(form.learnset.filter((e) => e.level <= level).map((e) => e.moveId));
+  const attack = (id: MoveId) => moves.get(id)?.category !== 'status';
+  for (const id of keyMoves) {
+    if (out.includes(id) || !learned.has(id)) continue;
+    const m = moves.get(id);
+    if (!m || !canUseMove(form, m)) continue;
+    const setup =
+      m.category === 'status' &&
+      m.effects.some(
+        (e) =>
+          e.kind === 'stages' &&
+          (e.self === true || m.target === 'self') &&
+          (e.by as number) > 0 &&
+          ['atk', 'spa', 'spe'].includes(e.stat as string),
+      );
+    if (setup && !winCon) continue;
+    let drop = -1;
+    for (let i = out.length - 1; i >= 0 && drop < 0; i--)
+      if (!isKey.has(out[i] as MoveId) && !attack(out[i] as MoveId)) drop = i;
+    const attacks = out.filter(attack).length;
+    if (drop < 0 && attacks > PLAN_KIT_MIN_ATTACKS)
+      for (let i = out.length - 1; i >= 0 && drop < 0; i--)
+        if (!isKey.has(out[i] as MoveId) && attack(out[i] as MoveId)) drop = i;
+    if (drop < 0) continue;
+    out[drop] = id;
+  }
+  return out;
+}
+
+/**
+ * The kept members with the plan's lead first (track LEADERS-CORE): a planned trainer sends its
+ * setter or opener out first even when the team lists it later. Levels are already set, so only
+ * the order changes; without a plan, or when the lead was cut, the order is unchanged.
+ */
+export function leadFirst(keep: readonly number[], trainer: TrainerDef): number[] {
+  const lead = trainer.plan?.lead;
+  const at = lead === undefined ? -1 : keep.findIndex((i) => trainer.team.members[i]?.familyId === lead);
+  if (at <= 0) return [...keep];
+  return [keep[at] as number, ...keep.filter((_, j) => j !== at)];
 }
 
 function equip(k: Kindrel, moves: readonly MoveId[]): Kindrel {
@@ -335,7 +429,15 @@ export function buildNpcTeam(trainer: TrainerDef, ctx: ScalingCtx, deps: NpcTeam
       },
       db,
     );
-    k = equip(k, npcMoves(m, form.id, level, kit, moveset));
+    const authored = kit >= KIT_UNLOCK.authoredMoves && m.moves !== undefined && m.moves.length > 0;
+    const kitMoves = npcMoves(m, form.id, level, kit, moveset, form, db.moves);
+    const keys = trainer.plan?.keyMoves ?? [];
+    const win = trainer.plan?.winCondition;
+    const isWin = !win || win.length === 0 || win.includes(m.familyId);
+    k = equip(
+      k,
+      authored || keys.length === 0 ? kitMoves : planKitMoves(kitMoves, form, level, keys, db.moves, isWin),
+    );
     k = { ...k, talents: npcTalents(db, form, level, m.talents ?? [], kit) };
     // Combos by kit tier (track gap-combos: `KIT_UNLOCK.predefinedCombos` and up); the eased
     // first leg fields none, as the player cannot have made one yet.
@@ -343,11 +445,14 @@ export function buildNpcTeam(trainer: TrainerDef, ctx: ScalingCtx, deps: NpcTeam
     built.push(k);
   }
 
-  const keep = keptMembers(
-    forms,
-    built.map((k) => k.level),
-    deps.firstLegCut === false ? trainer.team.members.length : npcTeamSize(trainer, ctx),
-    deps.keepType,
+  const keep = leadFirst(
+    keptMembers(
+      forms,
+      built.map((k) => k.level),
+      deps.firstLegCut === false ? trainer.team.members.length : npcTeamSize(trainer, ctx),
+      deps.keepType,
+    ),
+    trainer,
   );
   const fielded = keep.map((i) => built[i] as Kindrel);
   const fieldedForms = keep.map((i) => forms[i] as FormDef);
