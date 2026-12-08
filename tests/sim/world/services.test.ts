@@ -28,7 +28,6 @@ const SERVICES_NOT_YET: readonly string[] = [
   'first-wilds',
   'fjord',
   'iron-capital',
-  'sky-shelf',
   'starwell',
   'terrace',
 ];

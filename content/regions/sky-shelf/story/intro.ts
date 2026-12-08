@@ -36,7 +36,10 @@ export const SKY_SHELF_GREETING: readonly (readonly string[])[] = [
     'Trouble is, the islands are sinking. Faster every month.',
     'Chief Corrigan wants to know why. So do we all.',
   ],
-  ['Tired Kindrels? The healer’s stall is just up the path.', 'Rest there for free, any time.'],
+  [
+    'Tired Kindrels? The healer is in the red-roofed house,',
+    'a few steps east along this path. Rest is free.',
+  ],
   [
     'The first hall is Starstone Hall, in Anchorrest. Astra types.',
     'Metal, Dark and Fighting moves hit them hard.',

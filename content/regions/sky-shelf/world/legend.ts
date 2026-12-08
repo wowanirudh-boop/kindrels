@@ -30,7 +30,8 @@ export const SKY_SHELF_LEGEND: Legend = {
   H: { tile: 'house', flags: ['SOLID'], color: 0xb89268 },
   L: { tile: 'hall-wall', flags: ['SOLID'], color: 0x7c70a8 },
   D: { tile: 'door', color: 0x5a3a28 },
-  // Service counters (track ENTRY-sky-shelf): healer and shop stalls; the person stands in the gap.
+  // Counters (track ENTRY-sky-shelf). The healers and clerks now work inside the mending houses
+  // and stores (track WD-sky-shelf); kept for any counter a later map wants.
   k: { tile: 'counter', flags: ['SOLID'], color: 0x7a5a3a },
   G: { tile: 'gondola-platform', color: 0xb0905a },
   Y: { tile: 'wind-lift-pad', color: 0x8fd0c0 },

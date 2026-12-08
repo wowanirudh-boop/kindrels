@@ -11,6 +11,7 @@
  */
 import type { EventCmd } from '../../../../src/contracts/story';
 import { type TownTrigger, townsfolkFor } from '../../../_lib/townsfolk';
+import { STORE_REGULAR } from './services';
 
 interface HookBase {
   id: string;
@@ -119,25 +120,50 @@ const STORY_DONE = 'sky-shelf-story-done';
 /**
  * Town services, townsfolk and route travellers (track ENTRY-sky-shelf): a healer and a shop in
  * every town, at least six people with lines in each, and a few travellers with tips on the
- * routes. Boxes are short (two lines at most) and each tip says where to go or what to bring.
+ * routes. Since track WD-sky-shelf the healer and the clerk work indoors, in each town's mending
+ * house (red roof) and store (blue roof), with two people giving tips in each. Boxes are short (two lines at most) and each tip says where to go or what to bring.
  */
 export const SKY_SHELF_TOWNSFOLK: readonly TownTrigger[] = [
   // Tethergreen: the gate village.
-  T.healer(
-    'tethergreen',
-    'tethergreen-healer',
-    'Healer',
-    ['Fresh through the arch? Let me look at your Kindrels.'],
-    ['All rested. Anchorrest, just east, has a healer too.'],
-  ),
-  T.shop('tethergreen', 'tethergreen-shop-clerk', 'Shopkeeper', [
-    ['Orbs, salves and charms. Stock up before the meadow.'],
+  ...T.mendingHouse('tethergreen', {
+    greeting: ['Fresh through the arch? Let me look at your Kindrels.'],
+    farewell: ['All rested. Anchorrest, just east, has a mending house too.'],
+    folk: [
+      {
+        speaker: 'Visitor',
+        lines: [
+          ['Every town up here has a mending house. Look for the red roof.', 'The blue roof is the store.'],
+        ],
+      },
+      {
+        speaker: 'Resident',
+        lines: [
+          ['Wild Kindrels live in the tall meadow on Meadow Steps,', 'east past Anchorrest.'],
+          ['This village has no wild ground at all. Safe for a first walk.'],
+        ],
+      },
+    ],
+  }),
+  ...T.store('tethergreen', {
+    lines: [['Orbs, salves and charms. Stock up before the meadow.']],
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [['Wear a wild Kindrel down before you throw an orb.', 'A tired one is far easier to catch.']],
+      },
+    ],
+  }),
+  T.folk('tethergreen-store', STORE_REGULAR, 'Regular', [
+    ['A few salves in the bag save a long walk back.', 'Rest here is free, though. Use it.'],
   ]),
   T.folk('tethergreen', 'gate-warden', 'Warden Bryn', {
     flag: ARRIVED,
     before: [
       ['Chief Corrigan waits in Anchorrest. Follow the path east.'],
-      ['Rest at the healer’s stall first if your Kindrels are tired.'],
+      [
+        'Rest at the mending house first if your Kindrels are tired.',
+        'It’s the red roof, a few steps east of the arch.',
+      ],
     ],
     after: [
       ['The chief says you ask good questions. Keep asking.'],
@@ -176,23 +202,43 @@ export const SKY_SHELF_TOWNSFOLK: readonly TownTrigger[] = [
     after: [['The Wardens have the engines back. I oil them myself again.']],
   }),
   T.folk('tethergreen', 'post-courier', 'Courier', [
-    ['Healer’s stall by the first house, shop by the second.'],
+    ['Red roof by the path: the mending house. Blue roof: the store.'],
     ['Anchorrest has both too. I run letters there every morning.'],
   ]),
 
   // Anchorrest: the Wardens' town, Starstone Hall.
-  T.healer(
-    'anchorrest',
-    'anchorrest-healer',
-    'Healer',
-    ['Starstone Hall is hard on Kindrels. Let me see yours.'],
-    ['Rested. Orla’s hall is just up the steps.'],
-  ),
-  T.shop('anchorrest', 'anchorrest-shop-clerk', 'Shopkeeper', {
-    flag: STORY_DONE,
-    before: [['Orbs, salves and charms. The Wardens buy salve by the crate.']],
-    after: [['Orbs, salves and charms. The Wardens buy less salve now.', 'A good sign.']],
+  ...T.mendingHouse('anchorrest', {
+    greeting: ['Starstone Hall is hard on Kindrels. Let me see yours.'],
+    farewell: ['Rested. Orla’s hall is just up the steps.'],
+    folk: [
+      {
+        speaker: 'Visitor',
+        lines: [['I came straight here from Starstone Hall. Lost again.', 'Next time I bring a Metal type.']],
+      },
+      {
+        speaker: 'Resident',
+        lines: [
+          ['Lose a battle out on the Steps and you wake up here.', 'Come in once and the house knows you.'],
+        ],
+      },
+    ],
   }),
+  ...T.store('anchorrest', {
+    lines: {
+      flag: STORY_DONE,
+      before: [['Orbs, salves and charms. The Wardens buy salve by the crate.']],
+      after: [['Orbs, salves and charms. The Wardens buy less salve now.', 'A good sign.']],
+    },
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [['Meadow Steps is a long walk to the gondola.', 'Two or three salves see you across.']],
+      },
+    ],
+  }),
+  T.folk('anchorrest-store', STORE_REGULAR, 'Lift Warden', [
+    ['We Wardens never leave town without salves.', 'The wind lifts don’t wait for anyone.'],
+  ]),
   T.folk('anchorrest', 'arrival-warden', 'Lift Warden', {
     flag: ARRIVED,
     before: [['Chief Corrigan is about somewhere. He’ll find you.']],
@@ -231,15 +277,33 @@ export const SKY_SHELF_TOWNSFOLK: readonly TownTrigger[] = [
   ]),
 
   // Driftmere: Updraft Hall, the gondola platform.
-  T.healer(
-    'driftmere',
-    'driftmere-healer',
-    'Healer',
-    ['Gondola wobbles? It passes. Your Kindrels first.'],
-    ['Rested. Mind the wind on the hall steps.'],
-  ),
-  T.shop('driftmere', 'driftmere-shop-clerk', 'Shopkeeper', [
-    ['Orbs, salves and charms, carried over on the gondola.'],
+  ...T.mendingHouse('driftmere', {
+    greeting: ['Gondola wobbles? It passes. Your Kindrels first.'],
+    farewell: ['Rested. Mind the wind on the hall steps.'],
+    folk: [
+      {
+        speaker: 'Visitor',
+        lines: [['Updraft Hall’s Air types are quick.', 'Electric, Rock or Ice moves bring them down.']],
+      },
+      {
+        speaker: 'Resident',
+        lines: [['Orchard Rise wakes up after dark.', 'Ghost and Dark types come out of the deep wood.']],
+      },
+    ],
+  }),
+  ...T.store('driftmere', {
+    lines: [['Orbs, salves and charms, carried over on the gondola.']],
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [
+          ['The cliff in Orchard Rise needs a grapple line.', 'The rigger by the hall gives them out free.'],
+        ],
+      },
+    ],
+  }),
+  T.folk('driftmere-store', STORE_REGULAR, 'Orchard hand', [
+    ['I pick apples in Orchard Rise. Bugs everywhere.', 'Bring salves; the grove is a long one.'],
   ]),
   T.folk('driftmere', 'arrival-warden', 'Lift Warden', {
     flag: ACADEMY_MET,
@@ -281,15 +345,38 @@ export const SKY_SHELF_TOWNSFOLK: readonly TownTrigger[] = [
   }),
 
   // Lattice: Mindforge Hall, the Lattice Works.
-  T.healer(
-    'lattice',
-    'lattice-healer',
-    'Healer',
-    ['Cold out there. Let me warm your Kindrels up.'],
-    ['Rested. The hall is up the steps, the Works to the east.'],
-  ),
-  T.shop('lattice', 'lattice-shop-clerk', 'Shopkeeper', [
-    ['Orbs, salves and charms. Half my stock goes to the labs.'],
+  ...T.mendingHouse('lattice', {
+    greeting: ['Cold out there. Let me warm your Kindrels up.'],
+    farewell: ['Rested. The hall is up the steps, the Works to the east.'],
+    folk: [
+      {
+        speaker: 'Visitor',
+        lines: [
+          [
+            'Mindforge Hall mixes Psychic and Metal types.',
+            'Fire and Terra for the metal, Dark for the psychic.',
+          ],
+        ],
+      },
+      {
+        speaker: 'Resident',
+        lines: [
+          ['Going under the island? Take a glow lantern.', 'The engineer by the west road hands them out.'],
+        ],
+      },
+    ],
+  }),
+  ...T.store('lattice', {
+    lines: [['Orbs, salves and charms. Half my stock goes to the labs.']],
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [['Frostcap Reach is a cold walk west.', 'Rest here first, then stock salves for the snow.']],
+      },
+    ],
+  }),
+  T.folk('lattice-store', STORE_REGULAR, 'Lab porter', [
+    ['The labs buy salve by the box. Don’t let them clear the shelf.', 'Get yours early.'],
   ]),
   T.folk('lattice', 'arrival-warden', 'Lift Warden', {
     flag: CORE_SEEN,
@@ -336,15 +423,31 @@ export const SKY_SHELF_TOWNSFOLK: readonly TownTrigger[] = [
   ]),
 
   // Undershore: Twinstep Hall, the docks, the root door.
-  T.healer(
-    'undershore',
-    'undershore-healer',
-    'Healer',
-    ['Salt air and tired Kindrels. Let me help.'],
-    ['Rested. The tide is kind today.'],
-  ),
-  T.shop('undershore', 'undershore-shop-clerk', 'Shopkeeper', [
-    ['Orbs, salves and charms. Dry ones, if you’re lucky.'],
+  ...T.mendingHouse('undershore', {
+    greeting: ['Salt air and tired Kindrels. Let me help.'],
+    farewell: ['Rested. The tide is kind today.'],
+    folk: [
+      {
+        speaker: 'Visitor',
+        lines: [['Twinstep Hall fights two on two.', 'Bring a pair that cover each other’s weak spots.']],
+      },
+      {
+        speaker: 'Resident',
+        lines: [['The root door goes under the island, and it’s dark.', 'Rest here before you go down.']],
+      },
+    ],
+  }),
+  ...T.store('undershore', {
+    lines: [['Orbs, salves and charms. Dry ones, if you’re lucky.']],
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [['The dockmaster lends reed skiffs.', 'With one you can reach the wind lift islet.']],
+      },
+    ],
+  }),
+  T.folk('undershore-store', STORE_REGULAR, 'Fisher', [
+    ['The beach hides Water and Bug types in the shingle.', 'Walk slowly and keep an orb ready.'],
   ]),
   T.folk('undershore', 'arrival-warden', 'Lift Warden', {
     flag: RIGS_STOPPED,
@@ -384,15 +487,35 @@ export const SKY_SHELF_TOWNSFOLK: readonly TownTrigger[] = [
   }),
 
   // Halo Spire: the championship venue.
-  T.healer(
-    'halo-spire',
-    'halo-healer',
-    'Healer',
-    ['Before the bracket or after it, rest here.'],
-    ['Rested. Good luck up there.'],
-  ),
-  T.shop('halo-spire', 'halo-shop-clerk', 'Shopkeeper', [
-    ['Orbs, salves and charms. Championship prices, sorry.'],
+  ...T.mendingHouse('halo-spire', {
+    greeting: ['Before the bracket or after it, rest here.'],
+    farewell: ['Rested. Good luck up there.'],
+    folk: [
+      {
+        speaker: 'Visitor',
+        lines: [['Wyrmrest Hall trains Dragon types.', 'Ice, Dragon and Light moves are what they fear.']],
+      },
+      {
+        speaker: 'Resident',
+        lines: [
+          ['The championship is many battles in a row.', 'Come back here between rounds. It costs nothing.'],
+        ],
+      },
+    ],
+  }),
+  ...T.store('halo-spire', {
+    lines: [['Orbs, salves and charms. Championship prices, sorry.']],
+    folk: [
+      {
+        speaker: 'Shopper',
+        lines: [
+          ['Buy salves before the bracket, not during it.', 'Once it starts, you won’t want to walk back.'],
+        ],
+      },
+    ],
+  }),
+  T.folk('halo-spire-store', STORE_REGULAR, 'Challenger', [
+    ['I made it to round two last year.', 'This year I carry twice the salves.'],
   ]),
   T.folk('halo-spire', 'arrival-warden', 'Lift Warden', {
     flag: STORY_DONE,

@@ -2,10 +2,10 @@
  * Halo Spire: the championship venue, a plaza under a tall spire at the top of the shelf. The wind lift from
  * the Shattered Isle arrives on the south pad. The venue gate is a silent hook for the championship (later track).
  */
-import { defineArea } from '../../../_lib';
+import { defineArea, withServices } from '../../../_lib';
 import { SKY_SHELF_LEGEND } from './legend';
 
-export const AREA = defineArea({
+const TOWN = defineArea({
   id: 'halo-spire',
   regionId: 'sky-shelf',
   kind: 'venue',
@@ -28,8 +28,8 @@ export const AREA = defineArea({
     '^^^HHHHooo....................oooHHHH^^^',
     '^^^HHHHooo....................oooHHHH^^^',
     '^^^HDHHooo....................#ooHDHHo^^',
-    '^^^#.ooooo....................oooo.o#^^^',
-    '^^^^#ok.ko....................ok.kooo^^^',
+    '^^^#oooooo....................oooo.o#^^^',
+    '^^^^#oo.oo....................oo.oooo^^^',
     '^^^^oooooo....................o#ooooo^^^',
     '^^^^#ooooo....................oooooo^^^^',
     '^^^^^ooooo....................oooo#^^^^^',
@@ -51,10 +51,6 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'town-sign', x: 12, y: 12, text: 'Halo Spire.' },
     { kind: 'npc', id: 'venue-gate', x: 19, y: 11, facing: 'up' },
     { kind: 'npc', id: 'arrival-warden', x: 24, y: 20, facing: 'up' },
-    { kind: 'sign', id: 'healer-sign', x: 9, y: 17, text: 'Healer. Free rest before the bracket.' },
-    { kind: 'sign', id: 'shop-sign', x: 30, y: 17, text: 'Shop: orbs, salves and charms.' },
-    { kind: 'npc', id: 'halo-healer', x: 7, y: 16, facing: 'down' },
-    { kind: 'npc', id: 'halo-shop-clerk', x: 32, y: 16, facing: 'down' },
     { kind: 'npc', id: 'spire-scholar', x: 12, y: 18, facing: 'down' },
     { kind: 'npc', id: 'snow-sweeper', x: 28, y: 9, facing: 'down' },
     { kind: 'npc', id: 'wind-reader', x: 34, y: 10, facing: 'left' },
@@ -63,3 +59,6 @@ export const AREA = defineArea({
   ],
   spawn: { x: 20, y: 23, facing: 'up' },
 });
+
+/** The mending house and the store (track WD-sky-shelf, `content/_lib/services.ts`). */
+export const AREA = withServices(TOWN, { care: { x: 3, y: 11 }, store: { x: 32, y: 11 } });
