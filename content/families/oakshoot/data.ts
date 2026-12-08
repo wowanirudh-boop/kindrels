@@ -509,7 +509,7 @@ export const FAMILY = defineFamily(
             conditions: [],
           },
         ],
-        obtain: ['evolution'],
+        obtain: ['evolution', 'wild'],
       },
       {
         id: 'oakglaive',
@@ -747,7 +747,7 @@ export const FAMILY = defineFamily(
           'terrain',
         ],
         evolutions: [],
-        obtain: ['evolution'],
+        obtain: ['evolution', 'wild'],
       },
     ],
     habitats: [

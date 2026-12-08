@@ -487,7 +487,7 @@ export const FAMILY = defineFamily(
             conditions: [],
           },
         ],
-        obtain: ['evolution'],
+        obtain: ['evolution', 'wild'],
       },
       {
         id: 'elmbastion',
@@ -714,7 +714,7 @@ export const FAMILY = defineFamily(
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'heal', 'powder', 'sound', 'terrain'],
         evolutions: [],
-        obtain: ['evolution'],
+        obtain: ['evolution', 'wild'],
       },
     ],
     habitats: [

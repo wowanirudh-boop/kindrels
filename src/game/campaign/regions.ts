@@ -97,6 +97,20 @@ const familyMods = import.meta.glob('../../../content/families/*/data.ts', { eag
   { FAMILY?: { entries?: readonly FamilyData[] } }
 >;
 
+let undergroundCache: Set<FormId> | undefined;
+/** The forms whose brief has them live underground (`FamilyData.habitats[].underground`). */
+export function formUnderground(): ReadonlySet<FormId> {
+  if (!undergroundCache)
+    undergroundCache = new Set(
+      Object.values(familyMods).flatMap((m) =>
+        (m.FAMILY?.entries ?? []).flatMap((e) =>
+          (e.habitats ?? []).filter((h) => h.underground).map((h) => h.formId),
+        ),
+      ),
+    );
+  return undergroundCache;
+}
+
 let climatesCache: Map<FormId, readonly Climate[]> | undefined;
 /** The climates each form's brief names (`FamilyData.habitats`). */
 export function formClimates(): ReadonlyMap<FormId, readonly Climate[]> {
@@ -112,24 +126,12 @@ export function formClimates(): ReadonlyMap<FormId, readonly Climate[]> {
 }
 
 /**
- * The forms the evolved wild layer may add in a region: its catalog. Two regions (Tidewater,
- * the First Wilds) export only their wild first-stage forms as the pack catalog; there the
- * evolutions of those forms (all stages) stand in for the rest of the catalog (track EVO).
+ * The forms the evolved wild layer may add in a region: its catalog (track CATALOG's regional
+ * catalog when the content has one, else the region pack's own).
  */
 export function evolvedCatalog(catalog: RegionCatalog): Set<FormId> {
-  const out = new Set<FormId>([...catalog.exclusive, ...catalog.shared]);
-  const full = [...out].some((id) => (CONTENT.forms.get(id)?.stage ?? 1) > 1);
-  if (full) return out;
-  const queue = [...out];
-  while (queue.length > 0) {
-    const id = queue.pop() as FormId;
-    for (const e of CONTENT.forms.get(id)?.evolutions ?? [])
-      if (!out.has(e.to)) {
-        out.add(e.to);
-        queue.push(e.to);
-      }
-  }
-  return out;
+  const c = CONTENT.catalogs.get(catalog.regionId) ?? catalog;
+  return new Set<FormId>([...c.exclusive, ...c.shared]);
 }
 
 /** The region folder a glob path names. */
@@ -224,6 +226,7 @@ function buildPack(folder: string): RegionPack | null {
         forms: CONTENT.forms,
         catalog: evolvedCatalog(catalog),
         formClimates: (id) => formClimates().get(id),
+        formUnderground: (id) => formUnderground().has(id),
         ...(firstHall
           ? { rules: { minStage2Rel: Math.max(EVOLVED_SPAWN_RULES.minStage2Rel, firstHall.relLevel[0] + 1) } }
           : {}),

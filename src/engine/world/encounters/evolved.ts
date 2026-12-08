@@ -12,7 +12,7 @@
  * - Stage 3: sparse. Only habitats whose slots start at `minStage3Rel` or later, at most one
  *   per habitat, very rare, at the top of the band.
  * - Each added form must be in the region's catalog, live in the habitat's climate (its
- *   brief), not be legendary and not already spawn in that habitat. Among branches, the one
+ *   brief; underground habitats only take forms the brief has underground), not be legendary and not already spawn in that habitat. Among branches, the one
  *   whose own evolution condition fits the habitat (its climate, or underground) wins; then
  *   one without conditions; then the first.
  * - The evolved slots share at most `weightShare` of the habitat's authored weight, so the
@@ -63,6 +63,8 @@ export interface EvolvedSpawnInput {
   catalog: ReadonlySet<FormId>;
   /** The climates a form's brief names; a form with none listed is never added. */
   formClimates: (id: FormId) => readonly Climate[] | undefined;
+  /** Whether a form's brief has it live underground; only such forms join underground habitats. */
+  formUnderground?: (id: FormId) => boolean;
   rules?: Partial<EvolvedSpawnRules>;
 }
 
@@ -101,6 +103,7 @@ function pickChild(
         input.catalog.has(to) &&
         !taken.has(to) &&
         typeRoom(to) &&
+        (!h.underground || (input.formUnderground?.(to) ?? false)) &&
         (input.formClimates(to) ?? []).includes(h.climate)
       );
     });

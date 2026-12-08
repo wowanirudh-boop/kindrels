@@ -41,6 +41,7 @@ import {
 } from '../../src/engine/progression/validators/statTotals';
 import { FORM_OVERRIDES, seedId } from './overrides';
 import { GENERATOR_PINS } from './pins';
+import { WILD_EVOLVED_FORMS } from './wildEvolved';
 
 // ---- catalog slots (content/catalog/plan.json) ----------------------------------------
 
@@ -711,7 +712,13 @@ export function buildFamily(input: BuildInput): BuiltFamily {
     const sketch = { id: s.formId, types: s.types, anatomy: genStage(s).anatomy, base };
     const plan = learnPlan(sketch, moves, input.chart, notes, pilot ? undefined : gen);
 
-    const obtain: ObtainMethod[] = legendary ? ['legendary'] : s.stage === 1 ? ['wild'] : ['evolution'];
+    const obtain: ObtainMethod[] = legendary
+      ? ['legendary']
+      : s.stage === 1
+        ? ['wild']
+        : WILD_EVOLVED_FORMS.has(s.formId as string)
+          ? ['evolution', 'wild']
+          : ['evolution'];
     const index = input.indexes.get(slotForms?.get(s.formId)?.slot ?? (s.formId as string));
     if (index === undefined) throw new FamilyDataError(`${s.formId}: no field index`);
 

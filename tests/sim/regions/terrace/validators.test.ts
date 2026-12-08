@@ -49,6 +49,7 @@ import { COUNCIL_BAND_POS, REGIONAL_CHAMPION_BAND_POS } from '../../../../src/en
 import { doctrineCtx, type FactionDoctrine, validateRegionHalls } from '../../../../src/engine/halls';
 import { TILE_FLAGS } from '../../../../src/engine/world/format';
 import { floodFill, validateRegion } from '../../../../src/engine/world/validate';
+import { regionPack } from '../../../../src/game/campaign/regions';
 import { planCatalogs, slotForms } from '../../../../tools/family-data/catalog';
 import { loadBriefs, loadPlan } from '../../../../tools/family-data/main';
 import {
@@ -109,7 +110,10 @@ describe('Terrace wild tables', () => {
   });
 
   it('make every catalog form obtainable as its `obtain` says', () => {
-    const wild = new Set<FormId>(slots.map((x) => x.s.formId));
+    // The game's tables: the authored slots plus the rare evolved layer (track EVO; integrator
+    // ruling: region tests read the region pack).
+    const packHabitats = regionPack('terrace')?.habitats ?? TERRACE_HABITATS;
+    const wild = new Set<FormId>(packHabitats.flatMap((h) => h.slots.map((x) => x.formId)));
     const habitatIds = new Set<string>(TERRACE_HABITATS.map((h) => h.id));
     const climates = new Set(
       Object.entries(TERRACE_REGION.climateMap).flatMap(([c, ids]) => (ids.length ? [c] : [])),
@@ -125,7 +129,9 @@ describe('Terrace wild tables', () => {
       const f = form(id);
       if (f.obtain.includes('wild') && wild.has(id)) obtainable.add(id);
       if (f.obtain.includes('legendary')) obtainable.add(id); // a story encounter, placed by the story tracks
-      if (f.obtain.includes('wild') && !wild.has(id)) problems.push(`${id} is caught wild but has no slot`);
+      // A first-stage wild form needs a slot here; an evolved one may also come by evolution.
+      if (f.obtain.includes('wild') && !f.obtain.includes('evolution') && !wild.has(id))
+        problems.push(`${id} is caught wild but has no slot`);
     }
     // Evolution: from an obtainable catalog form, by an edge whose habitat condition the region meets.
     for (let pass = 0; pass < 4; pass++)

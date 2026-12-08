@@ -487,7 +487,7 @@ export const FAMILY = defineFamily(
             conditions: [],
           },
         ],
-        obtain: ['evolution'],
+        obtain: ['evolution', 'wild'],
       },
       {
         id: 'pugmauler',
@@ -714,7 +714,7 @@ export const FAMILY = defineFamily(
         ],
         teachable: ['charge', 'contact', 'guard', 'recoil'],
         evolutions: [],
-        obtain: ['evolution'],
+        obtain: ['evolution', 'wild'],
       },
     ],
     habitats: [

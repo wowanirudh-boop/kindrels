@@ -503,7 +503,7 @@ export const FAMILY = defineFamily(
           'terrain',
         ],
         evolutions: [],
-        obtain: ['evolution'],
+        obtain: ['evolution', 'wild'],
       },
     ],
     habitats: [

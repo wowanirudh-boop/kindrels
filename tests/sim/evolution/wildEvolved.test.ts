@@ -20,7 +20,13 @@ import {
   withEvolvedSlots,
 } from '../../../src/engine/world/encounters';
 import { checkDiversity, checkHabitatForms } from '../../../src/engine/world/validate';
-import { evolvedCatalog, formClimates, regionPacks } from '../../../src/game/campaign/regions';
+import {
+  evolvedCatalog,
+  formClimates,
+  formUnderground,
+  regionPacks,
+} from '../../../src/game/campaign/regions';
+import { WILD_EVOLVED_FORMS } from '../../../tools/family-data/wildEvolved';
 
 const stageOf = (id: FormId) => CONTENT.forms.get(id)?.stage ?? 0;
 const packs = [...regionPacks().values()];
@@ -144,6 +150,7 @@ describe('the game’s wild tables', () => {
             issues.push(`${where}: ${s.rarity}`);
           if (!catalog.has(s.formId)) issues.push(`${where}: not in the catalog`);
           if (!(formClimates().get(s.formId) ?? []).includes(h.climate)) issues.push(`${where}: climate`);
+          if (h.underground && !formUnderground().has(s.formId)) issues.push(`${where}: not underground`);
           if (CONTENT.forms.get(s.formId)?.legendary) issues.push(`${where}: legendary`);
           if (s.relLevel[0] > s.relLevel[1] || s.relLevel[1] > authoredTop) issues.push(`${where}: levels`);
           if (Math.min(...authored.map((a) => a.weight)) < s.weight && s.rarity !== 'rare')
@@ -200,5 +207,19 @@ describe('the game’s wild tables', () => {
         }
     expect(evolved).toBeGreaterThan(0);
     expect(evolved / (first + evolved)).toBeLessThan(0.1);
+  });
+
+  it('list every evolved form they spawn as caught wild, and no other (integrator ruling 3)', () => {
+    const spawned = new Set<string>();
+    for (const p of packs)
+      for (const h of p.habitats) for (const s of h.slots) if (stageOf(s.formId) > 1) spawned.add(s.formId);
+    expect([...WILD_EVOLVED_FORMS].sort()).toEqual([...spawned].sort());
+    const wrong: string[] = [];
+    for (const f of CONTENT.forms.values()) {
+      if (f.stage === 1 || f.legendary) continue;
+      const want = spawned.has(f.id) ? ['evolution', 'wild'] : ['evolution'];
+      if (JSON.stringify(f.obtain) !== JSON.stringify(want)) wrong.push(`${f.id}: ${f.obtain.join(', ')}`);
+    }
+    expect(wrong).toEqual([]);
   });
 });

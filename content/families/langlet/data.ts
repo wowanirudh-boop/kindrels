@@ -497,7 +497,7 @@ export const FAMILY = defineFamily(
             ],
           },
         ],
-        obtain: ['evolution'],
+        obtain: ['evolution', 'wild'],
       },
       {
         id: 'langrampart',
@@ -724,7 +724,7 @@ export const FAMILY = defineFamily(
         ],
         teachable: ['charge', 'contact', 'guard', 'heal', 'recoil', 'weather'],
         evolutions: [],
-        obtain: ['evolution'],
+        obtain: ['evolution', 'wild'],
       },
       {
         id: 'langrime',
