@@ -199,6 +199,7 @@ export const KIT_CSS = `
 
 /* Motion and contrast */
 .kr-root[data-kr-motion="minimal"] *{transition:none!important;animation:none!important}
+html[data-kr-anim="reduced"] .kr-root *,html[data-kr-anim="reduced"] .kr-root *::before,html[data-kr-anim="reduced"] .kr-root *::after{animation:none!important;transition-duration:80ms!important}
 .kr-root[data-kr-contrast="high"] .kr-scrim__shade{opacity:.92}
 `;
 

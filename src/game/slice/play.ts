@@ -33,6 +33,7 @@ import { createEndgamePort } from '../endgame/play';
 import type { Spot } from '../story/goal';
 import { gameGoal, gameGoalData } from '../story/goalData';
 import { applyStoryTestHooks, readStoryTestHooks, StoryPlay } from '../story/play';
+import { PLAYER_TOKEN, setTextToken } from '../ui/kit/textTokens';
 import { battleMotion, battleSpeedFactor, learnedMatchups, playPrefs } from '../ui/prefs';
 import { contentAreaSources } from '../world/areas';
 import { playerLookIndex } from '../world/render/actors/resolve';
@@ -86,6 +87,9 @@ export interface PlayTestApi {
     story: StoryState;
     /** The player's look preset id, as the save keeps it. */
     playerLook: string;
+    /** The player's name and difficulty (track NEWGAME). */
+    playerName: string;
+    difficulty: string;
   };
   lastBattle(): AfterBattle | null;
   menuOpen(): boolean;
@@ -141,6 +145,8 @@ function inventoryOf(g: SliceGame): WorldInventory {
 }
 
 export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}): () => void {
+  // `{player}` in any dialogue line says this game's name (track NEWGAME).
+  setTextToken(PLAYER_TOKEN, () => g.playerName());
   const campaign = campaignWorldInputs(g.db);
   // The story runtime (track I7, src/game/story): every region's scenes, rival slots, chapters.
   const storyStart = storyTestStart(g);
@@ -165,11 +171,20 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     if (spawn)
       g.world.set({
         ...g.world.get(),
-        position: { areaId: storyStart.areaId as AreaId, ...spawn, facing: spawn.facing ?? 'down' },
+        position: {
+          areaId: storyStart.areaId as AreaId,
+          ...spawn,
+          facing: spawn.facing ?? 'down',
+        },
       });
   }
   const pos = g.world.get().position;
-  const start = { areaId: pos.areaId as AreaId, x: pos.x, y: pos.y, facing: pos.facing };
+  const start = {
+    areaId: pos.areaId as AreaId,
+    x: pos.x,
+    y: pos.y,
+    facing: pos.facing,
+  };
   if (!cache.get(start.areaId)) Object.assign(start, { areaId: 'campus', x: 17, y: 16, facing: 'up' });
   const inventory = inventoryOf(g);
   const travelItems = campaign.travelItems;
@@ -294,7 +309,10 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
    * after a warp, an arrival scene or a wake-up until the next step, because it read the last
    * step's tile).
    */
-  let liveHost: { area(): { meta: { id: string } }; player(): { x: number; y: number } } | null = null;
+  let liveHost: {
+    area(): { meta: { id: string } };
+    player(): { x: number; y: number };
+  } | null = null;
   const standing = (): Spot => {
     if (!liveHost) return here;
     try {
@@ -320,10 +338,23 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     s.scripts.setFlag(CONTROLS_TAUGHT_FLAG as never, true);
     hud?.guide.showHints(
       [
-        { actions: ['up', 'left', 'down', 'right'], touch: 'Stick', label: 'Move' },
-        { actions: ['run'], touch: 'Run', label: 'Hold to run', touchLabel: 'Tap to run, tap again to walk' },
+        {
+          actions: ['up', 'left', 'down', 'right'],
+          touch: 'Stick',
+          label: 'Move',
+        },
+        {
+          actions: ['run'],
+          touch: 'Run',
+          label: 'Hold to run',
+          touchLabel: 'Tap to run, tap again to walk',
+        },
         { actions: ['confirm'], touch: 'A', label: 'Talk, read signs' },
-        { actions: ['menu'], touch: '☰', label: 'Menu: party, bag, map and what’s next' },
+        {
+          actions: ['menu'],
+          touch: '☰',
+          label: 'Menu: party, bag, map and what’s next',
+        },
       ],
       12_000,
     );
@@ -377,7 +408,10 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
   const ensurePartner = (s: WorldSystems, areaId: string) => {
     const region = regionOf(areaId);
     if (g.hasStarter() || !region || region === 'hub') return;
-    void s.scripts.run([{ cmd: ENSURE_PARTNER_COMMAND }], { region, source: 'story:ensure-partner' });
+    void s.scripts.run([{ cmd: ENSURE_PARTNER_COMMAND }], {
+      region,
+      source: 'story:ensure-partner',
+    });
   };
 
   /** The area banner: the area's name, and the region's below it. */
@@ -408,7 +442,11 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         inventory,
         rng: createRng(g.save.seed),
         seed: g.save.seed,
-        clock: { minuteOfDay: () => 12 * 60, day: () => g.world.get().gameDay, alwaysDay: () => false },
+        clock: {
+          minuteOfDay: () => 12 * 60,
+          day: () => g.world.get().gameDay,
+          alwaysDay: () => false,
+        },
         habitats: campaign.habitats,
         triggers: [
           ...campaign.hubTriggers(HUB_TRIGGERS),
@@ -455,7 +493,10 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       setKindrelPresenter((shown) =>
         hud?.guide.showKindrels(
           shown && !isStarterSet(shown)
-            ? shown.map((k) => ({ ...k, types: g.db.forms.get(k.form)?.types ?? [] }))
+            ? shown.map((k) => ({
+                ...k,
+                types: g.db.forms.get(k.form)?.types ?? [],
+              }))
             : null,
         ),
       );
@@ -535,7 +576,12 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
   if (__TEST_HOOKS__ && typeof window !== 'undefined')
     window.__kindrelsPlay = {
       state: () => ({
-        party: g.party().map((k) => ({ formId: k.formId, level: k.level, hp: k.hp, maxHp: g.maxHp(k) })),
+        party: g.party().map((k) => ({
+          formId: k.formId,
+          level: k.level,
+          hp: k.hp,
+          maxHp: g.maxHp(k),
+        })),
         stored: g.stored().length,
         items: { ...g.items() } as Record<string, number>,
         marks: g.marks(),
@@ -547,6 +593,8 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         chapter0Done: g.flags.get()[CHAPTER_0_DONE as never] === true,
         story: g.story(),
         playerLook: g.playerLook(),
+        playerName: g.playerName(),
+        difficulty: g.difficulty(),
       }),
       lastBattle: () => last,
       menuOpen: () => hud?.isOpen() ?? false,

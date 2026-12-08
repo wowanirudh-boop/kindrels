@@ -39,7 +39,10 @@ async function openMenu(page: Page): Promise<void> {
 
 async function shot(page: Page, info: TestInfo, name: string): Promise<void> {
   const body = await page.screenshot();
-  await info.attach(`${name}-${info.project.name}.png`, { body, contentType: 'image/png' });
+  await info.attach(`${name}-${info.project.name}.png`, {
+    body,
+    contentType: 'image/png',
+  });
   // For review: `W1_SHOTS=<dir>` also writes each screenshot there.
   const dir = process.env.W1_SHOTS;
   if (dir) await page.screenshot({ path: `${dir}/${name}-${info.project.name}.png` });
@@ -174,8 +177,14 @@ test('catalog: opens on the seen and caught forms, with silhouettes, and one pre
 }, info) => {
   const errors = await start(page);
   await openMenu(page);
-  // "1 kind", not "1 kinds".
-  await expect(page.locator('.kr-card')).not.toContainText('1 kinds');
+  // The card's catalog count (MERGE-NG: "Caught · Seen" from NEWGAME replaces "N kinds"); it
+  // matches the Catalog's own caught and seen totals below.
+  const cardCount = (
+    await page
+      .locator('.kr-card .kr-card__row', { hasText: 'Caught · Seen' })
+      .locator('.kr-card__value')
+      .textContent()
+  )?.trim();
   await press(page, info, '[data-slice="catalog"]');
   const count = page.locator('.kr-cat-count');
   await expect(count).toBeVisible();
@@ -183,6 +192,7 @@ test('catalog: opens on the seen and caught forms, with silhouettes, and one pre
   const seen = Number(await totals.getAttribute('data-seen'));
   const all = Number(await totals.getAttribute('data-total'));
   await expect(count).toHaveAttribute('data-count', String(seen));
+  expect(cardCount).toMatch(new RegExp(`· ${seen}$`));
   await expect(page.locator('.kr-cat-row__body[data-status="unseen"]')).toHaveCount(0);
   await shot(page, info, 'catalog');
   await press(page, info, '[data-key="filter-showall"]');
@@ -198,14 +208,29 @@ test('options: difficulty, battle speed, animations and text size are kept', asy
   const errors = await start(page);
   await openMenu(page);
   await press(page, info, '[data-slice="options"]');
-  for (const key of ['difficulty', 'battleSpeed', 'battleAnims', 'textScale', 'hints', 'textSpeed'])
+  for (const key of [
+    'difficulty',
+    'battleSpeed',
+    'battleAnims',
+    'textScale',
+    'hints',
+    'textSpeed',
+    'animations',
+  ])
     await expect(page.locator(`[data-setting="${key}"]`)).toBeVisible();
   await press(page, info, '[data-setting="difficulty"] [role="radio"]:has-text("Hard")');
   await press(page, info, '[data-setting="battleSpeed"] [role="radio"]:has-text("2×")');
   await press(page, info, '[data-setting="battleAnims"] [role="radio"]:has-text("Off")');
   await press(page, info, '[data-setting="textScale"] [role="radio"]:has-text("125%")');
   const prefs = await page.evaluate(() => JSON.parse(localStorage.getItem('kindrels.prefs.v1') ?? '{}'));
-  expect(prefs).toMatchObject({ difficulty: 'hard', battleSpeed: 2, battleAnims: false, textScale: 1.25 });
+  expect(prefs).toMatchObject({
+    battleSpeed: 2,
+    battleAnims: false,
+    textScale: 1.25,
+  });
+  // MERGE-NG ruling 1: the difficulty is the save's, not a device preference.
+  expect(prefs).not.toHaveProperty('difficulty');
+  expect((await play(page))?.difficulty).toBe('hard');
   // The text size reaches the open kit at once.
   await expect
     .poll(() =>
@@ -240,13 +265,18 @@ test('battle speed changes the battle’s pacing (measured)', async ({ browser }
   test.skip(phone(info), 'pacing is the same code on every layout; measured on desktop');
   const runs: { ms: number; speed: number }[] = [];
   for (const v of [1, 2] as const) {
-    const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+    const ctx = await browser.newContext({
+      viewport: { width: 1280, height: 720 },
+    });
     const page = await ctx.newPage();
     runs.push(await introMs(page, v));
     await ctx.close();
   }
   const [normal, fast] = runs as [{ ms: number; speed: number }, { ms: number; speed: number }];
-  info.annotations.push({ type: 'pacing', description: `1×: ${normal.ms} ms, 2×: ${fast.ms} ms` });
+  info.annotations.push({
+    type: 'pacing',
+    description: `1×: ${normal.ms} ms, 2×: ${fast.ms} ms`,
+  });
   expect(normal.speed).toBe(1);
   expect(fast.speed).toBe(2);
   // The intro's waits halve; loading the battle scene takes the same time at both speeds, so

@@ -79,21 +79,29 @@ import { RIVALS_SLICE } from '../competition/rivalsSlice';
 import { createEconomyService, type EconomyService } from '../economy';
 import { WALLET_SLICE } from '../economy/walletSlice';
 import { ENDGAME_SLICE } from '../endgame/endgameSlice';
-import { playPrefs } from '../ui/prefs';
 import { FLAGS_SLICE } from '../world/flagsSlice';
 import { WORLD_SLICE } from '../world/worldSlice';
 import { formName, sliceDb } from './catalog';
+import { PLAYER_SLICE, type PlayerProfile, profileOf } from './profile';
 import { decodeParty, encodeParty, INVENTORY_SLICE, PARTY_MAX, PARTY_SLICE, STORY_SLICE } from './slices';
 import { SLICE_TRAINERS, STARTER_FLAG } from './world';
 
-/** The default difficulty; the player's choice is in the menu's Options (UX-W1, `playPrefs`). */
+/**
+ * The difficulty a game without a chosen one plays on (track NEWGAME: the player picks it at new
+ * game and in Options; `SliceGame.difficulty()` reads the save).
+ */
 export const SLICE_DIFFICULTY: Difficulty = 'normal';
 /** The save slot the slice uses (one slot until T20's save screens). */
 export const SLICE_SAVE_SLOT = 1;
 /** The build's version string in the save envelope. */
 export const SLICE_GAME_VERSION = '0.0.1-slice';
 /** Where a new game starts: the campus green, facing the travel desk. */
-export const NEW_GAME_POSITION = { areaId: 'campus' as AreaId, x: 17, y: 16, facing: 'up' as const };
+export const NEW_GAME_POSITION = {
+  areaId: 'campus' as AreaId,
+  x: 17,
+  y: 16,
+  facing: 'up' as const,
+};
 /** The starters offered (stage-1 stand-ins of three types, one per classic role). */
 export const STARTER_FORMS: readonly FormId[] = ['brimbub', 'dripseed', 'puffwick'] as FormId[];
 export const STARTER_LEVEL = 5;
@@ -134,10 +142,17 @@ export const SLICE_SLICES = [
   CHAMPIONSHIP_SLICE,
   // Track I7's rivals (T19's slice; additive, old saves load with no rivals).
   RIVALS_SLICE,
+  // Track NEWGAME: the trainer slice with the player's name, difficulty and play time (additive:
+  // an old save loads with the default profile and is offered a name once).
+  PLAYER_SLICE,
 ] as const;
 
 export function createSliceSaveSystem(storage: SaveStorage): SaveSystem {
-  return createSaveSystem({ storage, slices: [...SLICE_SLICES], gameVersion: SLICE_GAME_VERSION });
+  return createSaveSystem({
+    storage,
+    slices: [...SLICE_SLICES],
+    gameVersion: SLICE_GAME_VERSION,
+  });
 }
 
 /** A battle ready for the view (or a headless driver). */
@@ -191,6 +206,9 @@ export class SliceGame {
   private readonly invH;
   private readonly storageH;
   private readonly storyH;
+  private readonly playerH;
+  /** When this session's play time started counting (the game layer's clock, ms). */
+  private sessionStart: number;
   /** The last settlement the economy reported (read by `afterBattle`). */
   private lastSettlement: Settlement | null = null;
 
@@ -209,7 +227,12 @@ export class SliceGame {
     this.invH = system.handle(save, INVENTORY_SLICE);
     this.storageH = system.handle(save, storageSlice);
     this.storyH = system.handle(save, STORY_SLICE);
-    this.economy = createEconomyService(this.wallet, () => ({ k: this.k(), difficulty: this.difficulty() }));
+    this.playerH = system.handle(save, PLAYER_SLICE);
+    this.sessionStart = this.now();
+    this.economy = createEconomyService(this.wallet, () => ({
+      k: this.k(),
+      difficulty: this.difficulty(),
+    }));
     this.settled.onBattleSettled((o: TrainerBattleOutcome) => {
       this.lastSettlement = this.economy.onBattleSettled(o);
     });
@@ -219,7 +242,10 @@ export class SliceGame {
   static create(system: SaveSystem, seed: number, o: SliceGameOptions = {}): SliceGame {
     const save = system.newGame(seed);
     const g = new SliceGame(save, system, o);
-    g.world.set({ ...initialWorldState(NEW_GAME_POSITION), respawn: NEW_GAME_POSITION.areaId });
+    g.world.set({
+      ...initialWorldState(NEW_GAME_POSITION),
+      respawn: NEW_GAME_POSITION.areaId,
+    });
     let items: Inventory = {};
     for (const [id, n] of Object.entries(STARTING_ITEMS)) items = addItem(items, id as ItemId, n);
     g.invH.set({ items, active: [] });
@@ -245,11 +271,6 @@ export class SliceGame {
     this.storageH.set({ kindrels: list.map(writeStoredKindrel) });
   }
 
-  /** The difficulty now (GDD R01: the player's choice, changeable outside battle; UX-W1). */
-  difficulty(): Difficulty {
-    return playPrefs().difficulty;
-  }
-
   items(): Inventory {
     return { ...this.invH.get().items };
   }
@@ -273,6 +294,48 @@ export class SliceGame {
 
   setPlayerLook(id: string): void {
     this.world.set({ ...this.world.get(), playerLook: id });
+  }
+
+  // ---- Profile (track NEWGAME) -------------------------------------------------------------
+
+  /** The player's profile (a copy; play time as last saved). */
+  profile(): PlayerProfile {
+    return profileOf(this.playerH.get());
+  }
+
+  private setProfile(patch: Partial<PlayerProfile>): void {
+    const t = this.playerH.get();
+    this.playerH.set({ ...t, profile: { ...profileOf(t), ...patch } });
+  }
+
+  /** The player's name ("Traveller" until one is chosen). */
+  playerName(): string {
+    return this.profile().name;
+  }
+
+  /** Sets the chosen name (trimmed; the caller has checked it with `nameProblem`). */
+  setPlayerName(name: string): void {
+    this.setProfile({ name: name.trim(), named: true });
+  }
+
+  /** True for an old save whose name is the default nobody chose. */
+  needsName(): boolean {
+    return !this.profile().named;
+  }
+
+  /** The difficulty now: the save's (GDD R01: chosen at new game, changeable outside battle). */
+  difficulty(): Difficulty {
+    return this.profile().difficulty;
+  }
+
+  /** Changes the difficulty (outside battle; scaling reads it when a battle is built). */
+  setDifficulty(d: Difficulty): void {
+    this.setProfile({ difficulty: d });
+  }
+
+  /** Play time in seconds: the saved total plus this session's. */
+  playSeconds(): number {
+    return this.profile().playSeconds + Math.max(0, Math.floor((this.now() - this.sessionStart) / 1000));
   }
 
   marks(): number {
@@ -307,7 +370,10 @@ export class SliceGame {
   /** `story.regard`: moves a rival's regard by `delta`. */
   addRegard(rival: RivalId, delta: number): void {
     const s = this.storyH.get();
-    const regard = { ...s.rivalRegard, [rival]: (s.rivalRegard[rival] ?? 0) + delta };
+    const regard = {
+      ...s.rivalRegard,
+      [rival]: (s.rivalRegard[rival] ?? 0) + delta,
+    };
     this.storyH.set({ ...s, rivalRegard: regard });
   }
 
@@ -430,13 +496,21 @@ export class SliceGame {
     return t;
   }
 
-  private trainerSide(id: TrainerId): { side: SideSetup; agent: () => BattleAgent } {
+  private trainerSide(id: TrainerId): {
+    side: SideSetup;
+    agent: () => BattleAgent;
+  } {
     const def = this.trainer(id);
     const regionId = def.regionId === 'global' ? undefined : def.regionId;
     const band = regionId ? this.world.get().regions[regionId]?.band : undefined;
     const team = buildNpcTeam(
       def,
-      { k: this.k(), difficulty: this.difficulty(), saveSeed: this.save.seed, ...(band ? { band } : {}) },
+      {
+        k: this.k(),
+        difficulty: this.difficulty(),
+        saveSeed: this.save.seed,
+        ...(band ? { band } : {}),
+      },
       { db: this.db, ...keepTypeOf(id) },
     );
     const side: SideSetup = {
@@ -584,7 +658,10 @@ export class SliceGame {
       const party = this.party();
       const to = party.length < PARTY_MAX ? 'party' : 'storage';
       if (to === 'party') this.setParty([...party, k]);
-      else this.storageH.set({ kindrels: [...this.storageH.get().kindrels, writeStoredKindrel(k)] });
+      else
+        this.storageH.set({
+          kindrels: [...this.storageH.get().kindrels, writeStoredKindrel(k)],
+        });
       out.end = 'caught';
       out.caught = { kindrel: k, to };
       lines.unshift(
@@ -670,7 +747,10 @@ export class SliceGame {
     const i = party.findIndex((k) => k.uid === uid);
     const k = party[i];
     if (!k) return { ok: false, reason: 'No such Kindrel.' };
-    const r = useHealingItem(k, id, this.items(), this.db, { inBattle: false, stageLocked: false });
+    const r = useHealingItem(k, id, this.items(), this.db, {
+      inBattle: false,
+      stageLocked: false,
+    });
     if (!r.ok) return { ok: false, reason: r.error.text };
     party[i] = r.value.kindrel;
     this.setParty(party);
@@ -686,6 +766,10 @@ export class SliceGame {
   // ---- Saving ------------------------------------------------------------------------------
 
   async saveTo(slot = SLICE_SAVE_SLOT): Promise<void> {
+    // Fold this session's play time into the profile, and count on from here.
+    const whole = Math.max(0, Math.floor((this.now() - this.sessionStart) / 1000));
+    this.sessionStart += whole * 1000;
+    this.setProfile({ playSeconds: this.profile().playSeconds + whole });
     await this.system.save(slot, this.save, new Date(this.now() || 0).toISOString());
   }
 

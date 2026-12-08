@@ -35,6 +35,9 @@ export const SLICE_MENU_CSS = `
 .kr-card{display:flex;flex-direction:column;gap:${dp(8)};padding:${dp(14)};border-radius:${dp(14)};background:#2b3352;color:#f4efe6;
   border:var(--kr-line-w) solid #1b1712;box-shadow:0 ${dp(4)} 0 rgba(27,23,18,.4)}
 .kr-card__title{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:var(--kr-fs-xl);margin:0 0 ${dp(4)}}
+.kr-card__head{display:flex;align-items:baseline;justify-content:space-between;gap:${dp(8)};flex-wrap:wrap;margin:0 0 ${dp(4)}}
+.kr-card__name{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:var(--kr-fs-xl);margin:0;overflow-wrap:anywhere}
+.kr-card__where{opacity:.8;font-weight:700}
 .kr-card__row{display:flex;justify-content:space-between;align-items:center;gap:${dp(8)};font-weight:700}
 .kr-card__label{opacity:.75;font-size:var(--kr-fs-s);text-transform:uppercase;letter-spacing:.05em}
 .kr-card__value{font-variant-numeric:tabular-nums}

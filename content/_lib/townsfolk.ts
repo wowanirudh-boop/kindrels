@@ -37,6 +37,15 @@ export const WOKE_HERE_BOX: Box = [
   'You can always wake up safe here.',
 ];
 
+/**
+ * Set once the player has met a region's mending house healer (track NEWGAME): the region's
+ * first healer greets them by name (`{player}`, the dialogue token) before the house's own
+ * greeting. The flag is the region's own, as region people read only their region's flags.
+ */
+export const healerMetFlag = (region: RegionId | string): string => `${region}-healer-met`;
+/** The first healer's greeting by name. */
+export const FIRST_HEALER_BOX: readonly string[] = ['Oh, a new face! Welcome, {player}.'];
+
 /** One dialogue box: 1–3 lines. */
 export type Box = readonly string[];
 
@@ -209,6 +218,8 @@ export function townsfolkFor(region: RegionId) {
     ): TownTrigger[] {
       const areaId = mendingHouseId(town);
       const speaker = o.healer ?? 'Healer';
+      // Shorthand `then` (a `then:` key reads as a thenable): nothing once the region's healer is met.
+      const then: EventCmd[] = [];
       const healer: TownTrigger = {
         id: `${areaId}-${SERVICE_NPCS.healer}`,
         on: 'interact',
@@ -217,6 +228,12 @@ export function townsfolkFor(region: RegionId) {
         region,
         role: 'healer',
         script: [
+          {
+            cmd: 'if',
+            when: healerMetFlag(region),
+            then,
+            else: [say(speaker, FIRST_HEALER_BOX), { cmd: 'setFlag', flag: healerMetFlag(region) }],
+          },
           say(speaker, o.greeting),
           { cmd: TOWN_HEAL_COMMAND },
           { cmd: 'setRespawn', area: areaId },

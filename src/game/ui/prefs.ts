@@ -9,34 +9,36 @@
  * seen this session, shared by every battle, so a hint learned in one battle shows in the next.
  */
 
-import { DIFFICULTIES, type Difficulty } from '../../contracts/trainer';
-
 export type HintPref = 'always' | 'learned' | 'off';
 export type TextSpeedPref = 0 | 1 | 2 | 3;
 /** Battle pacing (UX-W1): normal, twice as fast, or skip the staged animations (and run at 4×). */
 export type BattleSpeedPref = 1 | 2 | 'skip';
 /** Text size (UX-W1): the kit's `textScale`. */
 export type TextScalePref = 1 | 1.25 | 1.5;
+/** Menu and title animation (track NEWGAME): reduced keeps only short fades. */
+export type AnimationPref = 'full' | 'reduced';
 
 export interface PlayPrefs {
   hints: HintPref;
   textSpeed: TextSpeedPref;
-  /** GDD R01: chosen before starting, changeable any time outside a battle. */
-  difficulty: Difficulty;
   battleSpeed: BattleSpeedPref;
   /** Staged battle animations (moves, hits); off draws the battle with `motion: 'minimal'`. */
   battleAnims: boolean;
   textScale: TextScalePref;
+  animations: AnimationPref;
 }
 
-/** Hints default to always (UX1, GDD v0.61: the UI is measured against the MVP, which shows them). */
+/**
+ * Hints default to always (UX1, GDD v0.61: the UI is measured against the MVP, which shows them).
+ * Difficulty is not a device preference: it lives in the save (MERGE-NG ruling 1).
+ */
 export const DEFAULT_PREFS: PlayPrefs = {
   hints: 'always',
   textSpeed: 1,
-  difficulty: 'normal',
   battleSpeed: 1,
   battleAnims: true,
   textScale: 1,
+  animations: 'full',
 };
 
 /** The battle's speed multiplier for a pacing preference (skip runs the lines at 4×). */
@@ -72,9 +74,6 @@ export function playPrefs(): PlayPrefs {
       s.textSpeed === 0 || s.textSpeed === 1 || s.textSpeed === 2 || s.textSpeed === 3
         ? s.textSpeed
         : DEFAULT_PREFS.textSpeed,
-    difficulty: DIFFICULTIES.includes(s.difficulty as Difficulty)
-      ? (s.difficulty as Difficulty)
-      : DEFAULT_PREFS.difficulty,
     battleSpeed:
       s.battleSpeed === 1 || s.battleSpeed === 2 || s.battleSpeed === 'skip'
         ? s.battleSpeed
@@ -84,7 +83,9 @@ export function playPrefs(): PlayPrefs {
       s.textScale === 1 || s.textScale === 1.25 || s.textScale === 1.5
         ? s.textScale
         : DEFAULT_PREFS.textScale,
+    animations: s.animations === 'reduced' ? 'reduced' : DEFAULT_PREFS.animations,
   };
+  applyAnimations(cache.animations);
   return cache;
 }
 
@@ -95,7 +96,20 @@ export function setPlayPrefs(patch: Partial<PlayPrefs>): PlayPrefs {
   } catch {
     // Storage blocked: the change lasts for this session only.
   }
+  applyAnimations(cache.animations);
   return cache;
+}
+
+/**
+ * Marks the page with the animation preference (`data-kr-anim` on <html>): the kit and the
+ * title read it, so reduced motion applies to every screen.
+ */
+export function applyAnimations(a: AnimationPref): void {
+  try {
+    globalThis.document?.documentElement?.setAttribute('data-kr-anim', a);
+  } catch {
+    // No document (unit tests in Node).
+  }
 }
 
 /** Matchups seen this session ("attack>def1/def2"), for `learned` hints across battles. */
