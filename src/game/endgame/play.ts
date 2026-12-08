@@ -47,7 +47,8 @@ export async function viewBattle(o: EndgamePlayOptions, prepared: PreparedBattle
     motion: 'full',
     speed: o.speed ?? 1,
     hints: playPrefs().hints,
-    switchOffer: playPrefs().switchOffer,
+    // A facility battle plays set style (rules.switchOffer off): never ask there.
+    switchOffer: playPrefs().switchOffer && prepared.setup.rules.switchOffer !== false,
     learned: learnedMatchups,
     confirmCommit: false,
     endChoices: 'continue',

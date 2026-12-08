@@ -6,8 +6,10 @@
  *   a Battle button, a rest when the rules allow one, and the world standings once complete;
  * - **Rare expeditions**: the open legendary sites with Start, the expedition under way with
  *   Continue and Leave;
- * - **Facilities**: the eight venues (content/endgame/facilities.ts), each with its rules, its
- *   record and Enter / Continue / Leave;
+ * - **Facilities**: the eight venues (content/endgame/facilities.ts), each with its rules (set
+ *   style in all of them), its record and Enter / Continue / Leave; the Horizon Spire also shows
+ *   its rental format, the Loan Ladder (track FRONTIER: Borrow a team, Battle, Take / Give a
+ *   swap after a win, Leave);
  * - **Grandmaster trials**: the trial board, each open trial with Play.
  *
  * The board as a whole (`section: 'all'`) lists every facility and the trials with Open buttons;
@@ -16,6 +18,7 @@
  * buttons carry `data-endgame="…"` for e2e tests (the Horizon Spire keeps its `spire-*` names).
  */
 import { FACILITIES, facilityById, HORIZON_SPIRE } from '../../../content/endgame/facilities';
+import { LOAN_HOST_ID, LOAN_LADDER, LOAN_STREAK } from '../../../content/endgame/rentals';
 import { TOURNAMENTS, tournamentById } from '../../../content/endgame/tournaments';
 import type { BattleResult } from '../../contracts/battle';
 import type { FacilityDef, TournamentDef } from '../../contracts/endgame';
@@ -52,10 +55,23 @@ import {
 } from './expeditions';
 import { GlobalChampionshipRun, globalChampionshipLock, regionName } from './global';
 import {
+  enterLoan,
+  leaveLoan,
+  loanName,
+  loanOpponent,
+  loanRecord,
+  loanSwapIssues,
+  loanSwapOffer,
+  prepareLoanBattle,
+  reportLoanBattle,
+  swapLoan,
+} from './loan';
+import {
   enterSpire,
   leaveSpire,
   prepareSpireBattle,
   reportSpireBattle,
+  SET_STYLE_RULE,
   spireAtBoundary,
   spireEntryIssues,
   spireOpponent,
@@ -165,6 +181,8 @@ export function mountEndgameHub(
   let disposed = false;
   /** Kindrel uids picked for a facility entry. */
   const picked = new Set<string>();
+  /** The beaten opponent's Kindrel picked for a Loan Ladder swap. */
+  let loanTake: string | null = null;
   const opened: HubSection = o.section ?? 'all';
   let view: HubSection = opened;
 
@@ -419,6 +437,7 @@ export function mountEndgameHub(
     const rec = spireRecord(g, def);
     const body: HTMLElement[] = [];
     if (def.blurb) body.push(line(def.blurb));
+    body.push(facTag(def, line(SET_STYLE_RULE), 'set-style'));
     body.push(
       facTag(def, line(`Runs ${rec.runs} · best streak ${rec.bestStreak} · wins ${rec.totalWins}`), 'record'),
     );
@@ -501,6 +520,150 @@ export function mountEndgameHub(
     });
     body.push(row(facTag(def, enter, 'enter')));
     return facTag(def, panel({ title: def.name, body }), 'panel');
+  };
+
+  /**
+   * The Loan Ladder (track FRONTIER): the Horizon Spire's rental format. A team is loaned from
+   * a fixed pool; after a win one loaned Kindrel may be swapped for one of the beaten team's.
+   */
+  const loanPanel = (): HTMLElement => {
+    const loanTag = (el: HTMLElement, what: string) => tag(el, `loan-${what}`);
+    const rec = loanRecord(g);
+    const body: HTMLElement[] = [];
+    if (LOAN_LADDER.blurb) body.push(line(LOAN_LADDER.blurb));
+    body.push(
+      loanTag(line('Your own Kindrels, levels, held items and bag stay at home.'), 'rules'),
+      loanTag(line(SET_STYLE_RULE), 'set-style'),
+      loanTag(
+        line(`Runs ${rec.runs} · best streak ${rec.bestStreak} of ${LOAN_STREAK} · wins ${rec.totalWins}`),
+        'record',
+      ),
+    );
+    const run = rec.run;
+    if (!run) {
+      loanTake = null;
+      const enter = button({
+        label: 'Borrow a team',
+        variant: 'primary',
+        onPress: () =>
+          void act(() => {
+            enterLoan(g);
+          }),
+      });
+      body.push(row(loanTag(enter, 'enter')));
+      return loanTag(panel({ title: `${HORIZON_SPIRE.name}: ${LOAN_LADDER.name}`, body }), 'panel');
+    }
+    body.push(loanTag(line(`Your loaned team: ${run.entry.map((s) => loanName(g, s)).join(', ')}.`), 'team'));
+    if (run.suspended) {
+      body.push(line('The team waits for its first battle.'));
+      const resume = button({
+        label: 'Resume',
+        variant: 'primary',
+        onPress: () =>
+          void act(() => {
+            enterLoan(g);
+          }),
+      });
+      body.push(row(loanTag(resume, 'enter')));
+      return loanTag(panel({ title: `${HORIZON_SPIRE.name}: ${LOAN_LADDER.name}`, body }), 'panel');
+    }
+    const opp = loanOpponent(g);
+    body.push(
+      loanTag(
+        line(`Battle ${run.streak + 1} of ${LOAN_STREAK}${opp ? ` · next: ${opp.trainer.name}` : ''}`),
+        'next',
+      ),
+    );
+    const offer = loanSwapOffer(g);
+    if (offer) {
+      if (loanTake && !offer.members.includes(loanTake)) loanTake = null;
+      body.push(
+        loanTag(
+          line(
+            loanTake
+              ? `Swap in ${loanName(g, loanTake)}: pick the loaned Kindrel to give up.`
+              : 'Swap (optional): pick one Kindrel of the team you beat.',
+          ),
+          'swap',
+        ),
+      );
+      if (!loanTake)
+        body.push(
+          row(
+            ...offer.members.map((m) => {
+              const b = loanTag(
+                button({
+                  label: `Take ${loanName(g, m)}`,
+                  onPress: () => {
+                    loanTake = m;
+                    render();
+                  },
+                }),
+                'take',
+              );
+              b.dataset.pick = m;
+              return b;
+            }),
+          ),
+        );
+      else {
+        const take = loanTake;
+        body.push(
+          row(
+            ...run.entry.map((s, i) => {
+              const issues = loanSwapIssues(g, i, take);
+              const why = typeof issues === 'string' ? issues : (issues[0]?.message ?? null);
+              const b = loanTag(
+                button({
+                  label: `Give ${loanName(g, s)}`,
+                  disabledReason: why ? 'That would put a family on the team twice.' : null,
+                  onPress: () =>
+                    void act(() => {
+                      swapLoan(g, i, take);
+                      say([`${loanName(g, take)} joins your loaned team.`], 'success');
+                      loanTake = null;
+                    }),
+                }),
+                'give',
+              );
+              b.dataset.slot = String(i);
+              return b;
+            }),
+            loanTag(
+              button({
+                label: 'Cancel',
+                onPress: () => {
+                  loanTake = null;
+                  render();
+                },
+              }),
+              'swap-cancel',
+            ),
+          ),
+        );
+      }
+    }
+    const go = button({
+      label: 'Battle',
+      variant: 'primary',
+      onPress: () =>
+        void act(async () => {
+          loanTake = null;
+          const b = prepareLoanBattle(g);
+          const r = reportLoanBattle(g, b, await battle(b));
+          say(r.lines, r.completed || r.rewards.length > 0 ? 'success' : 'info');
+        }),
+    });
+    const leave = button({
+      label: run.streak === 0 ? 'Leave (keep the team)' : 'Leave (ends the run)',
+      onPress: () =>
+        void act(() => {
+          loanTake = null;
+          leaveLoan(g);
+        }),
+    });
+    body.push(row(loanTag(go, 'battle'), loanTag(leave, 'leave')));
+    return loanTag(panel({ title: `${HORIZON_SPIRE.name}: ${LOAN_LADDER.name}`, body }), 'panel');
   };
 
   /** Every venue in one list, each with Open (the whole board). */
@@ -721,6 +884,7 @@ export function mountEndgameHub(
       body.replaceChildren(
         ...back(),
         section(() => facility(fac)),
+        ...(fac.id === LOAN_HOST_ID ? [section(loanPanel)] : []),
       );
     else if (cup)
       body.replaceChildren(
@@ -735,6 +899,7 @@ export function mountEndgameHub(
         section(arena),
         section(expeditions),
         section(() => facility(HORIZON_SPIRE)),
+        section(loanPanel),
         section(facilityList),
         section(tournamentList),
         section(trialsSummary),
