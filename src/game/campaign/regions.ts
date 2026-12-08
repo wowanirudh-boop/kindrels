@@ -11,12 +11,21 @@
  * - `world/scripts.ts`: every exported array of `interact` triggers;
  * - `trainers/index.ts`: `*_TRAINERS` (every `TrainerDef`), `*_PLACEMENTS` (tiles), `*_HALLS`
  *   (`HallDef`s), `*_COUNCIL_IDS`, `*_CHAMPION_ID`, `*_ENTRANT_NAMES`, `*_RETURNING` and the
- *   roster-family function (`<region>RosterFamilies(db)`), all optional.
+ *   roster-family function (`<region>RosterFamilies(db)`), all optional;
+ * - `starters.ts`: `STARTERS`, the region's own three first partners (owner direction v0.63,
+ *   track STARTERS-CORE; species by track STARTERS-DATA). Every region must have one.
  */
 
 import { CONTENT } from '../../../content/index';
 import type { ContentDb } from '../../contracts/content';
-import { type HabitatId, REGION_IDS, type RegionId, type TrainerId, type TypeId } from '../../contracts/ids';
+import {
+  type FormId,
+  type HabitatId,
+  REGION_IDS,
+  type RegionId,
+  type TrainerId,
+  type TypeId,
+} from '../../contracts/ids';
 import type { HallDef, TrainerDef } from '../../contracts/trainer';
 import type { HabitatDef, RegionCatalog, RegionDef } from '../../contracts/world';
 import { championOfEight, championSpread } from '../../engine/competition/championTeam';
@@ -64,7 +73,22 @@ export interface RegionPack {
   entrantNames: readonly string[];
   returning: readonly ReturningEntrant[];
   rosterFamilies?: (db: Pick<ContentDb, 'families' | 'forms'>) => RosterFamilyLike[];
+  /** The region's three first partners (`content/regions/<r>/starters.ts`). */
+  starters: RegionStarters;
 }
+
+/**
+ * A region's first partners, as `content/regions/<r>/starters.ts` exports them (`STARTERS`;
+ * owner direction v0.63: every region offers its own three, at level 5).
+ */
+export interface RegionStarters {
+  regionId: RegionId;
+  level: number;
+  choices: readonly [FormId, FormId, FormId];
+}
+
+/** The level every regional first partner joins at (owner direction v0.63). */
+export const REGION_STARTER_LEVEL = 5;
 
 type Mod = Record<string, unknown>;
 
@@ -77,6 +101,10 @@ const habitatMods = import.meta.glob('../../../content/regions/*/habitats/*.ts',
   Mod
 >;
 const scriptMods = import.meta.glob('../../../content/regions/*/world/scripts.ts', { eager: true }) as Record<
+  string,
+  Mod
+>;
+const starterMods = import.meta.glob('../../../content/regions/*/starters.ts', { eager: true }) as Record<
   string,
   Mod
 >;
@@ -117,6 +145,31 @@ function isHabitat(x: unknown): x is HabitatDef {
 
 function isTrigger(x: unknown): x is RegionTrigger {
   return isObj(x) && typeof x.id === 'string' && typeof x.on === 'string' && Array.isArray(x.script);
+}
+
+function isStarters(x: unknown): x is { regionId: string; level: number; choices: readonly string[] } {
+  return (
+    isObj(x) &&
+    typeof x.regionId === 'string' &&
+    typeof x.level === 'number' &&
+    Array.isArray(x.choices) &&
+    x.choices.length === 3 &&
+    x.choices.every((c) => typeof c === 'string')
+  );
+}
+
+/** The region's `STARTERS`; a region without a valid file is a content error. */
+function startersFor(folder: string, id: RegionId): RegionStarters {
+  const found = modsFor(starterMods, folder)
+    .map((m) => m.STARTERS)
+    .find(isStarters);
+  if (found && found.regionId === id)
+    return {
+      regionId: id,
+      level: found.level,
+      choices: [...found.choices] as unknown as RegionStarters['choices'],
+    };
+  throw new Error(`region "${id}" has no valid content/regions/${folder}/starters.ts (STARTERS)`);
 }
 
 function isQuest(x: unknown): x is RegionQuest {
@@ -186,6 +239,7 @@ function buildPack(folder: string): RegionPack | null {
     ...(t.championId ? { championId: t.championId } : {}),
     entrantNames: t.entrantNames,
     returning: t.returning,
+    starters: startersFor(folder, def.id),
     ...(t.rosterFamilies
       ? { rosterFamilies: t.rosterFamilies }
       : catalog
@@ -315,4 +369,16 @@ export function hallOfTrainer(id: TrainerId | string): HallDef | undefined {
 /** True when the region has its own trainers from T24 (the slice's stand-ins then step aside). */
 export function hasRegionTrainers(id: RegionId | string): boolean {
   return (regionPack(id)?.trainers.length ?? 0) > 0;
+}
+
+/** A region's three first partners (owner direction v0.63). */
+export function regionStarters(id: RegionId | string): RegionStarters {
+  const pack = regionPack(id);
+  if (!pack) throw new Error(`no region pack for "${id}"`);
+  return pack.starters;
+}
+
+/** Every form any region offers as a first partner, in region order, without repeats. */
+export function allRegionStarterForms(): FormId[] {
+  return [...new Set(REGION_IDS.flatMap((r) => regionStarters(r).choices))];
 }

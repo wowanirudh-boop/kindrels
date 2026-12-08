@@ -34,8 +34,6 @@ const DESK = 'Travel desk';
 
 /** The game's first-partner flag (src/game/slice/game.ts `STARTER_FLAG`; a test keeps them equal). */
 export const HUB_STARTER_FLAG = 'slice-starter-chosen';
-/** Chapter 0's end flag (content/story/hub/chapter0.ts `CHAPTER_0_DONE`). */
-const CHAPTER_0_DONE_FLAG = 'hub-chapter-0-done';
 /** The story runtime's completed-region count (the engine's `STORY_COUNT_VAR`). */
 const COUNT = 'story-count';
 
@@ -71,8 +69,6 @@ export const HUB_GATE_WHERE: Readonly<Record<RegionId, string>> = {
 export const HUB_SPOTS = {
   /** In front of the travel clerk. */
   desk: { x: 21, y: 8 },
-  /** Beside Theo, for the practice catch. */
-  theo: { x: 12, y: 16 },
   /** In front of Professor Ashdown. */
   ashdown: { x: 19, y: 15 },
 } as const;
@@ -91,22 +87,6 @@ export const HUB_REGION_INFO: Readonly<
   starwell: { flavour: 'desert oases and old stone', suits: ['puffwick'] },
   fjord: { flavour: 'cold sea cliffs and harbours', suits: ['dripseed'] },
   canopy: { flavour: 'forest ruins full of bugs', suits: ['brimbub'] },
-};
-
-/** Ashdown's tip after the first partner joins, by partner (two boxes); no region is named. */
-export const HUB_PARTNER_TIPS: Readonly<Record<string, readonly [string, string]>> = {
-  brimbub: [
-    'Brimbub is fire and poison. It burns through bugs and plants.',
-    'For a first trip, the highland farms or the forest ruins would suit it.',
-  ],
-  dripseed: [
-    'Dripseed is a grass type. It soaks up water and roots through earth.',
-    'For a first trip, the river towns or the cold sea cliffs would suit it.',
-  ],
-  puffwick: [
-    'Puffwick is a water type. It washes over rock and earth.',
-    'For a first trip, the desert would suit it. Its first hall is built of stone.',
-  ],
 };
 
 /** An `if` command (built with shorthand properties, as the script engine's tests do). */
@@ -165,20 +145,14 @@ const ashdown = talk('campus-ashdown', [
   ifCmd(
     `!${HUB_STARTER_FLAG}`,
     [
-      by(ASHDOWN, 'Welcome back! Your first partner is still waiting for you.'),
-      by(ASHDOWN, 'A keeper meets new students at every region’s gate, too.'),
+      by(ASHDOWN, 'Book a trip at the travel desk, up the path.'),
+      by(ASHDOWN, 'Your first partner waits in the region you pick. Its guide will introduce you.'),
     ],
     [
       ifCmd(
         `${COUNT} >= 1`,
         [by(ASHDOWN, 'Back again! Every region you finish teaches us something new.')],
-        [
-          ifCmd(
-            CHAPTER_0_DONE_FLAG,
-            [by(ASHDOWN, 'Book a trip at the travel desk, up the path. Then go and win some crests!')],
-            [by(ASHDOWN, 'You two look good together! Theo is by the garden for some practice.')],
-          ),
-        ],
+        [by(ASHDOWN, 'You two look good together! Now go and win some crests.')],
       ),
     ],
   ),
@@ -203,8 +177,8 @@ const students: InteractTrigger[] = [
         by('Ines', 'A tired one is much easier to catch!'),
       ],
       [
-        by('Ines', 'New here? Me too, last term. Professor Ashdown is on the green.'),
-        by('Ines', 'She’ll help you find your first partner.'),
+        by('Ines', 'New here? Me too, last term. No partner yet? Nobody has, at first.'),
+        by('Ines', 'Each region’s guide introduces you to three young locals. Pick well!'),
       ],
     ),
   ]),
@@ -226,39 +200,16 @@ const students: InteractTrigger[] = [
   ]),
 ];
 
-/** The game's command for the practice catch (src/game/slice/tutorial.ts; a test keeps them equal). */
-export const HUB_PRACTICE_COMMAND = 'slice.practiceCatch';
-/** The game's command that plays the rest of chapter 0 (src/game/slice/story.ts). */
-export const HUB_CHAPTER_0_REST_COMMAND = 'slice.chapter0Rest';
-
 const THEO = 'Theo';
 
-/**
- * Theo and the practice catch (the intro's guided first step): with a partner and chapter 0 not
- * yet over, he offers one easy wild battle to catch; the rest of chapter 0 follows either way.
- */
+/** Theo on the campus green: one useful tip (the practice catch is each region's now, v0.63). */
 const theo = talk('campus-theo', [
   ifCmd(
-    `${HUB_STARTER_FLAG} && !${CHAPTER_0_DONE_FLAG}`,
+    HUB_STARTER_FLAG,
+    [by(THEO, 'Good luck out there! Write down what you see. Kasimir will ask.')],
     [
-      by(THEO, 'Hi! I’m Theo, the professor’s assistant. A wild Kindrel is napping in the garden.'),
-      choice(
-        THEO,
-        'Want to try catching it? It’s good practice.',
-        ['Let’s do it!', 'Maybe later.'],
-        [
-          [{ cmd: HUB_PRACTICE_COMMAND }],
-          [by(THEO, 'No problem. You’ll find plenty of wild ones in tall grass out there.')],
-        ],
-      ),
-      { cmd: HUB_CHAPTER_0_REST_COMMAND },
-    ],
-    [
-      ifCmd(
-        HUB_STARTER_FLAG,
-        [by(THEO, 'Good luck out there! Write down what you see. Kasimir will ask.')],
-        [by(THEO, 'Hi! The professor is looking for you. She’s on the green.')],
-      ),
+      by(THEO, 'Hi! I’m Theo, the professor’s assistant.'),
+      by(THEO, 'Every region’s guide runs a practice catch. Weaken first, then throw an orb.'),
     ],
   ),
 ]);

@@ -26,7 +26,7 @@ Area: **combat** (the battle rules engine). Draft by the combat planning agent, 
 | Input | Source |
 | --- | --- |
 | Turn-based. Both trainers commit actions without knowing the other's current selection. Order is resolved by speed, priority, statuses and talents. Counterplay comes from defensive moves, interruptions, counterattacks and conditional techniques. Terrain and weather affect combat. Switching has a tactical cost. | §16 v0.34 |
-| Shared creature stamina replaces PP; it does not coexist with PP. Stamina supports specialisation. | §16 v0.31 |
+| Shared creature stamina replaces per-move use counts; it does not coexist with them. Stamina supports specialisation. | §16 v0.31 |
 | Stamina is tactical, not a grindable stat. The design must prevent stalling, switch loops, reset exploits and combo dominance (illustrative costs: 10/15/25/40/50/75). | §16 proposal |
 | 19 types. Genre-standard matchups for 18 of them. Terra is the ground type. Light takes the fairy matchups exactly. | §16 v0.51, v0.52 |
 | Astra: 2× against Light, Dragon and Ghost; ½× against Metal, Air, Dark and Astra. Astra takes 2× from Dark, Fighting and Metal, and ½× from Fire, Electric, Ice, Psychic, Light and Air. No immunities. No pair of types is mutually super-effective. | §16 v0.53 |
@@ -79,7 +79,7 @@ Expertise never touches Speed.
 - A Side loses when its roster has no able Kindrels.
 - `rules.turnLimit` (default 150) ends a stalled battle. The Side with the higher remaining HP fraction wins; an exact tie is a draw. This is a safety net for the simulator, not an intended outcome.
 
-### 3.2 Stamina (replaces PP; numbers decided)
+### 3.2 Stamina (replaces per-move use counts; numbers decided)
 
 | Rule | Value |
 | --- | --- |

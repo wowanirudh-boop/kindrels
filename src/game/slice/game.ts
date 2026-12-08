@@ -75,7 +75,13 @@ import { buildNpcTeam } from '../../engine/trainers';
 import { initialWorldState, isTrainerDefeated, playerLookOf, regionBand } from '../../engine/world/travel';
 import { battleDataFrom, buildBattleSetup } from '../battle/launcher';
 import { hallDef, hallParty } from '../campaign/halls';
-import { allRegionTrainers, hallOfTrainer } from '../campaign/regions';
+import {
+  allRegionStarterForms,
+  allRegionTrainers,
+  hallOfTrainer,
+  REGION_STARTER_LEVEL,
+  regionStarters,
+} from '../campaign/regions';
 import { CHAMPIONSHIP_SLICE } from '../competition/championshipSlice';
 import { PRESETS_SLICE } from '../competition/presetsSlice';
 import { careerTrainerDef, recordRivalBattle, withRivalCareer } from '../competition/rivalCareer';
@@ -101,15 +107,18 @@ export const SLICE_SAVE_SLOT = 1;
 /** The build's version string in the save envelope. */
 export const SLICE_GAME_VERSION = '0.0.1-slice';
 /** Where a new game starts: the campus green, facing the travel desk. */
-export const NEW_GAME_POSITION = {
-  areaId: 'campus' as AreaId,
-  x: 17,
-  y: 16,
-  facing: 'up' as const,
-};
-/** The starters offered (stage-1 stand-ins of three types, one per classic role). */
+export const NEW_GAME_POSITION = { areaId: 'campus' as AreaId, x: 17, y: 16, facing: 'up' as const };
+/**
+ * The old campus trio (stage-1 stand-ins of three types). Since owner direction v0.63 each
+ * region offers its own three (`regionStarters`); this trio stays only for old saves (their
+ * campus partner), test starts (`&partner=`) and the title art.
+ */
 export const STARTER_FORMS: readonly FormId[] = ['brimbub', 'dripseed', 'puffwick'] as FormId[];
-export const STARTER_LEVEL = 5;
+export const STARTER_LEVEL = REGION_STARTER_LEVEL;
+/** Set once a region's first partner is chosen (owner direction v0.63). */
+export function regionStarterFlag(regionId: RegionId | string): string {
+  return `${regionId}-starter-chosen`;
+}
 /** What a new game's bag holds (placeholder amounts; the shop screens are T20's). */
 export const STARTING_ITEMS: Readonly<Record<string, number>> = {
   'field-orb': 5,
@@ -426,31 +435,52 @@ export class SliceGame {
 
   // ---- Starter -----------------------------------------------------------------------------
 
-  chooseStarter(formId: FormId): Kindrel {
-    if (this.hasStarter()) throw new Error('the starter is already chosen');
-    if (!STARTER_FORMS.includes(formId)) throw new Error(`not a starter: ${formId}`);
+  /**
+   * The region's first partner (owner direction v0.63: every region offers its own three, track
+   * STARTERS-CORE). It is recorded as caught in `regionId` (GDD §3), so it may battle in that
+   * region's halls. A full party sends it to storage. One per region.
+   */
+  chooseStarter(formId: FormId, regionId?: RegionId): Kindrel & { to: 'party' | 'storage' } {
+    const region = regionId ?? this.world.get().activeRegion ?? ('tidewater' as RegionId);
+    if (this.hasRegionStarter(region)) throw new Error(`the ${region} starter is already chosen`);
+    const offer = regionStarters(region);
+    // The region's own three; any region's (or the old trio) for test starts and old saves.
+    if (
+      !offer.choices.includes(formId) &&
+      !STARTER_FORMS.includes(formId) &&
+      !allRegionStarterForms().includes(formId)
+    )
+      throw new Error(`not a ${region} starter: ${formId}`);
+    const level = offer.level;
     const k = createKindrel(
       {
-        uid: this.mintUid(`starter:${formId}`),
+        uid: this.mintUid(`starter:${region}:${formId}`),
         formId,
-        level: STARTER_LEVEL,
+        level,
         capture: {
           method: 'starter',
-          // Counts as caught in the first region entered (owner question m1): the expedition
-          // under way when the partner joins; Tidewater for an old save with none.
-          regionId: this.world.get().activeRegion ?? ('tidewater' as RegionId),
+          regionId: region,
           gameDay: this.world.get().gameDay,
           realTime: this.now(),
-          level: STARTER_LEVEL,
+          level,
           formId,
           originalTrainer: PLAYER_ID,
         },
       },
       this.db,
     );
-    this.setParty([...this.party(), k]);
+    const party = this.party();
+    const to = party.length < PARTY_MAX ? 'party' : 'storage';
+    if (to === 'party') this.setParty([...party, k]);
+    else this.storageH.set({ kindrels: [...this.storageH.get().kindrels, writeStoredKindrel(k)] });
     this.setFlag(STARTER_FLAG, true);
-    return k;
+    this.setFlag(regionStarterFlag(region), true);
+    return { ...k, to };
+  }
+
+  /** True once the player has taken this region's first partner. */
+  hasRegionStarter(regionId: RegionId | string): boolean {
+    return this.flags.get()[regionStarterFlag(regionId) as never] === true;
   }
 
   /**

@@ -1,0 +1,12 @@
+# DOCFIX: decisions
+
+Same columns as `planning/DECISIONS.md`.
+
+| Date | Decision | Rationale |
+|---|---|---|
+| 2026-12-08 | The v0.61 and v0.62 directions were split by topic rather than moved whole: towns, services, intros, early counters and the no-hall rule to §4; the v0.61 provisional P6 championship ruling to §5; the v0.62 whiteout ruling to §19 (a pointer stays in its place in the v0.62 list). Wording is unchanged apart from the joining pointers. | Each paragraph mixed topics that belong in different sections; splitting keeps every ruling next to the rules it amends (the whiteout next to the v0.56 loss penalty). |
+| 2026-12-08 | The v0.64 switching direction went whole to §16 (combat foundation: switching cost); §20 gets a pointer paragraph for the AI gate. | Most of it (limits, switch offer, UI) is combat; one copy avoids two texts drifting apart. |
+| 2026-12-08 | The v0.63 starter paragraph uses `claude/starters-core`'s wording word for word, placed in §4 instead of §15. Its log row keeps that branch's wording except the section reference (sections 3 and 4, not 3 and 15). The cyclic-triangle decision is a separate paragraph and a separate v0.63 row. | Same text means the integrator resolves the merge by keeping one copy; the section reference had to change because the paragraph is no longer in §15 (task item 3). Adjacent rows (v0.62, v0.64) also changed, so a merge conflict in the log is expected and is trivial. |
+| 2026-12-08 | The v0.59 and v0.60 log rows said "section 7"; both texts are in §15, so the rows now say section 15. The v0.60 Call-use and Ghost-palette rulings stay in §15 with the rest of v0.60. | A wrong pointer, not a placement question; moving two sentences out of a four-part ruling was not asked for. |
+| 2026-12-08 | Superseded markings use the doc's own style: an italic parenthesis after the sentence, or ", superseded by vX.YY" in the bold label, as v0.13/v0.15/v0.18 already did. Log rows keep their text and get the note in the Status column. | Keeps the history readable and the doc's style; no approved text is deleted. |
+| 2026-12-08 | "PP", "dex" and "IV/EV" in planning documents reworded to "per-move use counts", "catalog" and "individual-value or effort-value stats". The same "dex" in `src/` and `content/` comments and briefs is left for a code track. | These are franchise-derived terms outside `design/GDD.md`. This track is docs only. |

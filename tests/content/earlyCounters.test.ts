@@ -2,20 +2,13 @@
  * Every region's first leg gives every starter an answer to the first hall (track WD-COUNTERS;
  * owner direction 2026-12-08). The rules are in `./earlyCounters.ts`.
  *
- * Two runs: the three global starters in every region (the current game), and each region's own
- * starter trio (owner direction v0.63, track STARTERS-DATA). STARTERS-CORE drops the global run
- * once the game gives the regional trios.
+ * Each region's own starter trio (owner direction v0.63, track STARTERS-DATA); the game gives
+ * these since track STARTERS-CORE, so the old run with the campus trio in every region is gone.
  */
 import { describe, expect, it } from 'vitest';
 import { REGION_IDS } from '../../src/contracts/ids';
-import { STARTER_FORMS } from '../../src/game/slice/game';
-import {
-  earlyCounterReports,
-  MAX_WALL_TOTAL,
-  MIN_SHARE,
-  type RegionReport,
-  regionalEarlyCounterReports,
-} from './earlyCounters';
+import { regionStarters } from '../../src/game/campaign/regions';
+import { MAX_WALL_TOTAL, MIN_SHARE, type RegionReport, regionalEarlyCounterReports } from './earlyCounters';
 import { REGION_STARTERS } from './regionStarterData';
 
 function checkReports(label: string, reports: RegionReport[]): void {
@@ -46,13 +39,15 @@ function checkReports(label: string, reports: RegionReport[]): void {
   });
 }
 
-checkReports('early counters (global starters)', earlyCounterReports());
 checkReports('early counters (regional starters)', regionalEarlyCounterReports());
 
 describe('early counters: starter sets', () => {
-  it('checks all three global starters in every region', () => {
-    for (const r of earlyCounterReports())
-      expect(r.starters.map((s) => s.starter)).toEqual([...STARTER_FORMS]);
+  it('checks the trio the game offers in each region (the region packs)', () => {
+    for (const r of regionalEarlyCounterReports())
+      expect(
+        r.starters.map((s) => s.starter),
+        r.regionId,
+      ).toEqual([...regionStarters(r.regionId).choices]);
   });
 
   it("checks each region's own trio at its own level", () => {
