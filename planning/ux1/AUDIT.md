@@ -35,7 +35,7 @@ Status: **Fixed** (in this branch), **Partly fixed** or **Open** (with the owner
 
 ## After screenshots
 
-[`after/`](after/) holds the same views after the fixes: title, look picker, dialogue, menu, party, bag, options, battle commands and moves, a turn sequence with damage numbers and callouts, the capture sequence, and phone portrait battle.
+[`after/`](after/) holds the same views after the fixes: title, dialogue, menu, party, bag, options, battle commands and moves, a turn sequence with damage numbers and callouts, the capture sequence, phone portrait battle (14), the encounter transition (16) and the area banner (17).
 
 ## Hooks requested from other tracks
 
@@ -43,3 +43,11 @@ Status: **Fixed** (in this branch), **Partly fixed** or **Open** (with the owner
 - **Save owner:** a save field for learned type matchups (`src/game/ui/prefs.ts` `learnedMatchups`, keys `attack>def1/def2`), so "Once seen" hints survive a reload.
 - **Integrator:** a track to wire T20's Team, Kindrel, Storage and Presets screens into the in-world menu (gap 5), and a shop screen once M6 sets prices (gap 6).
 - **Art or battle view:** climate battle backdrops (gap 10).
+
+## Checks run (this machine: 4 CPUs, software rendering)
+
+- `npm run check`: passed (typecheck, lint, layers, purity, namescan; 228 test files, 3361 tests).
+- `npm run build:e2e` and the full e2e suite (477 tests, 3 viewports, 4 workers): 311 passed, 162 skipped by the specs' own conditions, 4 failed.
+  - "A still screen renders identically twice" failed at all three viewports: the new title animations moved between the two screenshots. **Fixed** (the title's ambient motion is off in test-hook builds opened with `?test=1`). Rerun: 9 of 9 smoke tests pass.
+  - "Runs a loop at 60 fps" (desktop, asserted outside CI only): 50.2 fps under 4 workers. Run alone, this branch gave 57.8, 58.0 and 57.3 fps; **`main` (dcc57d9) on the same machine gave 56.3 and 54.9 fps**. Main-thread work: branch 0.55–0.60 ms, main 0.66–0.70 ms. So the gap to 58 comes from this machine, not this branch. The gate was not changed; CI asserts the main-thread budget, which passes.
+- New e2e check `battle.spec.ts`: "a damaging Move shows its power, a tagged hint, and a number over the target (UX1)" passes at all three viewports.
