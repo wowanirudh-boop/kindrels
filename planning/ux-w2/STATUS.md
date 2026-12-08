@@ -35,7 +35,7 @@ Branch `claude/ux-w2`, from `main` at b4b5da7. Decisions D1–D5 are in `plannin
 - New test hooks on `window.__kindrelsPlay` (test builds only): `wild(form, level)`, `tune(i, …)`, `kindrel(i)`.
 - Screenshots (desktop and Pixel 7 portrait), reviewed: `planning/ux-w2/shots/`. Regenerate them with `UXW2_SHOTS=1 npx playwright test tests/e2e/slice/growth.spec.ts --trace off`.
 
-Results of the final run: see the DONE commit message.
+Final run: `npm run check` green (245 files, 3893 tests); `npm run build:e2e` ok; Playwright: growth + slice play specs 17 passed (4 skipped by design) at three viewports; regions, touch, battle and Kindrel-screen specs 106 passed (47 skipped by design), none failed. Two unit tests (bakery, budget) timed out once each at 5 s only while Playwright ran alongside; both pass alone and in the clean full run.
 
 ## Known limits and notes for the integrator
 
