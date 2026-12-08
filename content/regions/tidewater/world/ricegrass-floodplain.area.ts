@@ -54,6 +54,15 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'route-sign', x: 3, y: 13, text: 'Ricegrass Floodplain. Keep to the dikes.' },
     // Track ENTRY-tidewater: a traveller with tips.
     { kind: 'npc', id: 'dike-hiker', x: 10, y: 13, facing: 'down' },
+    // TOWNLIFE-tidewater: the stretch of dike the spring tide broke.
+    { kind: 'npc', id: 'dike-farmer', x: 50, y: 19, facing: 'down' },
+    {
+      kind: 'sign',
+      id: 'dike-breach',
+      x: 52,
+      y: 20,
+      text: 'Sandbags, stacked three high. The sea came through here at the last spring tide.',
+    },
     // NPC-REGION: living NPCs and pickups (track NPC-REGION).
     pickup(54, 1, 'mending-salve'),
     pickup(54, 27, 'shore-orb', { hidden: true }),

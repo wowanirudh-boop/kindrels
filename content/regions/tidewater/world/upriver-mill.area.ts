@@ -1,7 +1,14 @@
 /**
- * Upriver Mill (track R1): the plains town where the floodplain meets the foothills. The millwright
- * hands over the Grapple Line, which the headwater cliffs need. The doubles hall stands on the north-east
- * bank; the road north climbs into Headwater Pass.
+ * Upriver Mill (track R1; reworked by track TOWNLIFE-tidewater): the plains village where the
+ * floodplain meets the foothills, split in two by the mill race. It is not built along a street:
+ *
+ * - the race runs from the north-east corner to the south-west corner. The wheel turns on it beside the
+ *   mill house, where Miller Vane works the stones;
+ * - on the west bank are the village green with its well, the millwright's counter (the Grapple
+ *   Line), the farmsteads, the hedged crop plots and the store; the road from the floodplain comes in on
+ *   the west, and the pass road leaves north up the west bank;
+ * - the footbridge crosses to the east bank: the doubles hall, the mending house, the herders'
+ *   fold and the orchard. The ford's stepping stones cross further south.
  */
 import { defineArea, withServices } from '../../../_lib';
 import { pickup } from '../../../_lib/pickups';
@@ -13,100 +20,94 @@ const TOWN = defineArea({
   kind: 'town',
   name: 'Upriver Mill',
   climate: 'plains',
-  legend: TIDEWATER_LEGEND,
+  legend: {
+    ...TIDEWATER_LEGEND,
+    // The well, the crop rows, the fold's fences, the orchard and the ford's stepping stones.
+    O: { tile: 'fountain', flags: ['SOLID'], color: 0x8ab0c0 },
+    q: { tile: 'crop-rows', flags: ['SOLID'], color: 0x9aa84a },
+    F: { tile: 'fence', flags: ['SOLID'], color: 0x8a6a48 },
+    t: { tile: 'orchard-tree', flags: ['SOLID'], color: 0x5a8a3a },
+    I: { tile: 'stone-path', color: 0xa8a090 },
+  },
   ground: [
-    'YYYYYYYYYYYYYYYYYY____YYYYYYYYYYYYYYYYYY',
-    'YGGGGGGGGGGGGGGGGG____GGGGGGGGGGGGGGGGGY',
-    'YGGGGGGGGGGGGGGGGG____GGGGGGLLLLLLLLLGGY',
-    'YGGGGGGGGGHHHHHGGG____GGGGGGLLLLLLLLLGGY',
-    'YGGGHHHHHGHHHHHGGG____GGGGGGLLLLLLLLLGGY',
-    'YGGGHHHHHGHHHHHGGG____GGGGGGLLLLDLLLLGGY',
-    'YGGGHHHHHGGGGGGGGG____GGGGGGGGGG__GGGGGY',
-    'YGGGGGGGGGGGGGGGGG____GGGGGGGGGG__GGGGGY',
-    'YGGGGGGGGGGGGGGGGG____GGGGGGGGGG__GGGGGY',
-    'YGGGGGGGGGGGGGGGGG____GGGGGGGGGG__GGGGGY',
-    'YGGGGGGGGGGGGGGGPP____PPPPGGGGGG__GGGGGY',
-    'YGGGGGGGkkkkGGGGPP____PPPPGGGGGG__GGGGGY',
-    '________kkkk__________PPPP______________',
-    '______________________PPPP______________',
-    'Y__________________PPPPPPP______________',
-    'YGGGGGGGGGGGGGGGPPPPPPPPPPGGGGGGGGGGGGGY',
-    'YGGGGGGGGGGGGGGGGGGGGGUUUGGGGGGGGGGGGGGY',
-    'YGGGGGGGGGGGGGGGGGGGGGUUUGGGGGGGGGGGGGGY',
-    'YGGGHHHHHGGGGGGGGGGGGG~~GGGGGGHHHHHGGGGY',
-    'YGGGHHHHHGGGGGGGGGGGGG~~GGGGGGHHHHHGGGGY',
-    'YGGGHHHHHGGGHHHHHHGGGG~~GGGGGGHHHHHGGGGY',
-    'YGGGkkGkkGGGHHHHHHGGGG~~GGGGGGHHHHHGGGGY',
-    'YGGGGGGGGGGGHHHHHHGGGG~~GGGGGGGGGGGGGGGY',
-    'YGGGGGGGGGGGHHHHHHGGGG~~GGGGGGGGGGGGGGGY',
-    'YGGGGGGGGGGGGGGGGGGGGG~~GGGGGGGGGGGGGGGY',
-    'YGGGGGGGGGGGGGGGGGGGGG~~GGGGGGGGGGGGGGGY',
-    'YGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGY',
-    'YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY',
-  ],
-  overhead: [
-    '                                        ',
-    '                                        ',
-    '                            rrrrrrrrr   ',
-    '          rrrrr             rrrrrrrrr   ',
-    '    rrrrr rrrrr             rrrrrrrrr   ',
-    '    rrrrr rrrrr                         ',
-    '    rrrrr                               ',
-    '                                        ',
-    '                                        ',
-    '                                        ',
-    '                                        ',
-    '                                        ',
-    '                                        ',
-    '                                        ',
-    '                                        ',
-    '                                        ',
-    '                                        ',
-    '                                        ',
-    '    rrrrr                     rrrrr     ',
-    '    rrrrr                     rrrrr     ',
-    '    rrrrr   rrrrrr            rrrrr     ',
-    '            rrrrrr            rrrrr     ',
-    '            rrrrrr                      ',
-    '            rrrrrr                      ',
-    '                                        ',
-    '                                        ',
-    '                                        ',
-    '                                        ',
+    'YYYYYYYYYYYYYYYYYY____YYYYY~~~YYYYYYYYYY',
+    'YGGGGGGGGGGGGGGGGG___GGGGGG~~~GGGGGGGGGY',
+    'YGHHHHHHGYYYYYYYGG___GGGGGG~LLLLLLLLLGGY',
+    'YGHHHHHHGYqqqqqYGG___GGGGG~~LLLLLLLLLGGY',
+    'YGHHHHHHGYqqqqqYGG___GGGGG~~LLLLLLLLLGGY',
+    'YGGGGGGGGYqqqqqYGG___GGGG~~~LLLLDLLLLGGY',
+    'YGGGGGGGGYqqqqqYGG___GGGG~~~_________GGY',
+    'YGGGGGGGGYYYYYYYGG___GGG~~~GGGG_GGGGGGGY',
+    'YGGGGGGGGGGGGGGGGG___GGG~~~GGGG_GGGGGGGY',
+    'YGGGGGGGGGkkkkGGGG___GGG~~~GGGG_GGGGGGGY',
+    'YGGGGGGGGGGGGGGGG___HHH~~~GGGGG_GGGGGGGY',
+    'YGGGGGGGG_________GGHHHU~~GGGGG_GGGGGGGY',
+    '__________GGGGGGG_GGHDHU~~__________GGGY',
+    '__________GGOOGGG_GGGGG~~~_GGGGGGGGGGGGY',
+    'YGGGGGGGG_GGOOGGG_GGGG~~~G_GGGGGGGGGGGGY',
+    'YGGGGGGGG_GGGGGGG_GGG=====_GGGGGGGGGGGGY',
+    'YGHHHHHGG_GGGGGGG_GGG~~~GGGGGFFFFFFFFGGY',
+    'YGHHHHHGG_________GGG~~~GGGGGFGGGGGGFGGY',
+    'YGHHHHHGGGGGGGGGGGGG~~~GGGGGGFGGGGGGFGGY',
+    'YGHHHHHGGGGGGGGGGGGG~~~GGGGGG_GGGGGGFGGY',
+    'YGGGGGGGGGGGGGGGGGG~~~GGGGGGGFGGGGGGFGGY',
+    'YGYYYYYY_YYYYYGGGGG~~~GGGGGGGFGGGGGGFGGY',
+    'YGYqqqqqqqqqqYGGGGIIIGGGGGGGGFFFFFFFFGGY',
+    'YGYqqqqqqqqqqYGGGG~~~GGGGGGGGGGGGGGGGGGY',
+    'YGYqqqqqqqqqqYGGG~~~GGGGGGGGGGGGttGGttGY',
+    'YGYYYYYYYYYYYYGGG~~~GGGGGGttGGGGttGGttGY',
+    'YGGGGGGGGGGGGGGG~~~GGGGGGGttGGGGGGGGGGGY',
+    'YYYYYYYYYYYYYYYY~~~YYYYYYYYYYYYYYYYYYYYY',
   ],
   warps: [
     { id: 'hall-door', x: 32, y: 5, to: { areaId: 'upriver-mill-hall', warpId: 'entrance' }, exit: 'down' },
+    {
+      id: 'millhouse-door',
+      x: 21,
+      y: 12,
+      to: { areaId: 'upriver-mill-millhouse', warpId: 'entrance' },
+      exit: 'down',
+    },
   ],
   seams: [
     { edge: 'left', areaId: 'ricegrass-floodplain', offset: 2, range: [12, 14] },
     { edge: 'up', areaId: 'headwater-pass', offset: -2, range: [18, 22] },
   ],
   objects: [
-    { kind: 'npc', id: 'millwright', x: 9, y: 10, facing: 'down' },
-    { kind: 'item', id: 'grapple-rack', x: 10, y: 11, itemId: 'grapple-line', via: 'npc' },
-    { kind: 'sign', id: 'town-sign', x: 2, y: 11, text: 'Upriver Mill.' },
-    { kind: 'sign', id: 'hall-sign', x: 30, y: 7, text: 'Upriver Mill Hall: doubles.' },
+    { kind: 'npc', id: 'millwright', x: 11, y: 8, facing: 'down' },
+    { kind: 'item', id: 'grapple-rack', x: 12, y: 9, itemId: 'grapple-line', via: 'npc' },
+    {
+      kind: 'sign',
+      id: 'town-sign',
+      x: 3,
+      y: 11,
+      text: 'Upriver Mill. The hall is over the footbridge, east bank.',
+    },
+    { kind: 'sign', id: 'hall-sign', x: 37, y: 6, text: 'Upriver Mill Hall: doubles.' },
     {
       kind: 'sign',
       id: 'mill-sign',
       x: 14,
-      y: 11,
+      y: 9,
       text: 'Millwright: ropes and hooks for the headwater cliffs.',
     },
+    { kind: 'sign', id: 'race-jam', x: 24, y: 16, text: 'The mill race runs past, fast and brown.' },
     // Track ENTRY-tidewater: services, townsfolk and travellers.
-    { kind: 'npc', id: 'miller-apprentice', x: 14, y: 9, facing: 'down' },
-    { kind: 'npc', id: 'twin-fan', x: 25, y: 10, facing: 'down' },
-    { kind: 'npc', id: 'pass-climber', x: 36, y: 12, facing: 'left' },
-    { kind: 'npc', id: 'race-watcher', x: 21, y: 18, facing: 'right' },
-    { kind: 'npc', id: 'rice-farmer', x: 15, y: 25, facing: 'up', wander: { radius: 1 } },
-    { kind: 'npc', id: 'herder', x: 28, y: 25, facing: 'up', wander: { radius: 2 } },
+    { kind: 'npc', id: 'miller-apprentice', x: 19, y: 13, facing: 'down' },
+    { kind: 'npc', id: 'twin-fan', x: 27, y: 7, facing: 'right' },
+    { kind: 'npc', id: 'pass-climber', x: 21, y: 2, facing: 'left' },
+    { kind: 'npc', id: 'race-watcher', x: 25, y: 14, facing: 'left' },
+    { kind: 'npc', id: 'rice-farmer', x: 12, y: 26, facing: 'up', wander: { radius: 1 } },
+    { kind: 'npc', id: 'herder', x: 32, y: 19, facing: 'up', wander: { radius: 2 } },
     // NPC-REGION: living NPCs and pickups (track NPC-REGION).
-    { kind: 'npc', id: 'old-miller', x: 5, y: 8, facing: 'down' },
-    { kind: 'npc', id: 'flour-child', x: 12, y: 14, facing: 'down', wander: { radius: 2 } },
+    { kind: 'npc', id: 'old-miller', x: 8, y: 6, facing: 'down' },
+    { kind: 'npc', id: 'flour-child', x: 14, y: 16, facing: 'down', wander: { radius: 2 } },
+    // TOWNLIFE-tidewater: the wheelwright, whose wheel has stopped.
+    { kind: 'npc', id: 'wheelwright', x: 19, y: 11, facing: 'right' },
     pickup(38, 26, 'rekindle-spark', { hidden: true }),
   ],
   spawn: { x: 2, y: 12, facing: 'right' },
 });
 
-/** The mending house and the store (track WD-CORE, `content/_lib/services.ts`). */
-export const AREA = withServices(TOWN, { care: { x: 30, y: 18 }, store: { x: 4, y: 18 } });
+/** The store on the west bank and the mending house on the east bank (track WD-CORE). */
+export const AREA = withServices(TOWN, { care: { x: 33, y: 7 }, store: { x: 2, y: 6 } });

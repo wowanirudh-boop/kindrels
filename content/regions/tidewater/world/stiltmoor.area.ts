@@ -1,9 +1,16 @@
 /**
- * Stiltmoor (track T21; world-regions draft §9): the stilt town at the delta mouth. The main
- * boardwalk comes in from Cradlewater, the gate village, on the west (track ENTRY-tidewater); the boatwright's counter,
- * where the Reed Skiff is handed over, lies just south of it. The boardwalk runs east into
- * Glasswater Flats. Across the water to the north stand the hall and the stair down to the
- * drowned catacombs.
+ * Stiltmoor (track T21; reworked by track TOWNLIFE-tidewater): the stilt town at the delta mouth,
+ * built as islands of planks over open water and joined by narrow piers. It is not a street.
+ *
+ * - The landing from Cradlewater (west) opens onto the Tide Square. The old tide gauge stands in
+ *   the middle of the square; its red line is where the spring tides reach.
+ * - Gatekeeper Ilse keeps the little sluice gate south of the landing.
+ * - The boatwright's yard lies south of the square: counter, sheds and slipway.
+ * - The crooked pier runs east to the net loft (mending house, tide office), turns south to the
+ *   fish market, then turns east again out to Glasswater Flats.
+ * - Across open water, reached only by skiff, stand the hall (north-west island) and the
+ *   catacomb stair among the old ruins (north-east islet).
+ * - The Wrack is a mud bar south-east of the market.
  */
 import { defineArea, withServices } from '../../../_lib';
 import { pickup } from '../../../_lib/pickups';
@@ -15,78 +22,60 @@ const TOWN = defineArea({
   kind: 'town',
   name: 'Stiltmoor',
   climate: 'coast',
-  legend: TIDEWATER_LEGEND,
+  legend: {
+    ...TIDEWATER_LEGEND,
+    // The old tide gauge, the boatyard crane, the slipway planks and reed tufts on the islands.
+    O: { tile: 'pillar', flags: ['SOLID'], color: 0xb8ae98 },
+    j: { tile: 'crane', flags: ['SOLID'], color: 0x7a5a3a },
+    C: { tile: 'dock', color: 0x9a7048 },
+    N: { tile: 'reedbed', color: 0x5a8a44 },
+  },
   ground: [
     'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
-    'T~~~~~~~~~~~~~====LLLLLLLLLL=======####===~T',
-    'T~~~~~~~~~~~~~====LLLLLLLLLL=======####===~T',
-    'T~~~~~~~~~~~~~====LLLLLLLLLL=======####===~T',
-    'T~~~~~~~~~~~~~====LLLLLLLLLL=======#u##===~T',
-    'T~~~~~~~~~~~~~====LLLLDLLLLL==============~T',
-    'T~~~~~~~~~~~~~============================~T',
-    'T~~~~~~~~~~~~~============================~T',
-    'T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T',
-    'T~~~~~HHHH~~~~~~~~~~~~~~~HHHH~~~~~~~~~~~~~~T',
-    'T~~~~~HHHH~~~~~~~~~~~~~~~HHHH~~~~~~~~~~~~~~T',
-    'T~HH~~HHHH~~HHHHH~~~~~~~~HHHH~~~~~~~~~~~~~~T',
-    'T~HH~~~=~~~~HHHHH~~~~~~~~~=~~~~~~~~~~~~~~~~T',
-    'TTHH=~~=~~~~kk=kk~~~~~~~~~=~~~~~~~~~~~~~~~~T',
-    '============================================',
-    '============================================',
-    '============================================',
-    'TT~~~~=========~~~~=~~~~~~~~~~~=~~~~~~~~~~~T',
-    'T~~~~~~kkkkkkk~~~~HHHH~~~~~~~~HHHH~~~~~~~~~T',
-    'T~~~~~~HHHHHHH~~~~HHHH~~~~~~~~HHHH~~~~~~~~~T',
-    'T~~~~~~HHHHHHH~~~~HHHH~~~~~~~~HHHH~~~~~~~~~T',
-    'T~~~~~~HHHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T',
-    'T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.......T',
-    'T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.......T',
-    'T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.......T',
-    'T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.......T',
-    'T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.......T',
-    'T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.......T',
+    'TNNLLLLLLLLLLNN~~~~~~~~~=====~~~~y=######=yT',
+    'TNNLLLLLLLLLLNN~~~~~~~~~~=HHH~~~~y=######=yT',
+    'T==LLLLLLLLLL==~~~~~~~~~~=HHH~~~~==######==T',
+    'T==LLLLLLLLLL==~~~~~~~~~~=HHH~~~~==##u###==T',
+    'T==LLLLDLLLLL==~~~~~~~~HHH======~==========T',
+    'T==============~~~~~~~~HHH======~==========T',
+    'T~~~~~~~~~~~~~~~~~~~~~~HDH======~~~~~~~~~~~T',
+    'T========~~~~~~~~~~~~~~=========~~~~~~~~~~~T',
+    'T==================~~~~=========~~~~~~~~~~~T',
+    'T==================~~~~=========~~~~~~~~~~~T',
+    'T===============================~~~~~~~~~~~T',
+    'T============OO=================~~~~~~~~~~~T',
+    'T============OO====~=~~~~~~~~~==~~~~~~~~~~~T',
+    '===================~=~~~~~~~~~==~~~~========',
+    '===================~=~~~~~~~~~==~~~~========',
+    '===================~=~~~~~~~~~==~~~~========',
+    'T~WWW~==========~~=====~~~~~~~==~~~~==~~~~~T',
+    'T~~H===kkkkkkkCj~~~HHHH~~~~~~~==~~~~==~~~~~T',
+    'T~~HHHHHHHHHHHCC~~~HHHH~==============.....T',
+    'T~~HHHHHHHHHHHCC~~~HHHH~=kk=kk========.....T',
+    'T~~HHHHHHHHHHHCC~~~~~~~~==============.....T',
+    'T~~HHHHHHHHHHHCC~~~~~~~~==============.....T',
+    'T~~~~~~~~~~~~~CC~~~~~~~~HHHHH==HHHH===.....T',
+    'T~~~~~~~~~~~~~~~~~~~~~~~HHHHH=~HHHH~~~.....T',
+    'T~~~~~~~~~~~~~~~~~~~~~~~HHHHH~~HHHH~~~..NN.T',
+    'T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~..NN.T',
+    'T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.....T',
     'T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T',
     'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
   ],
-  overhead: [
-    '                                            ',
-    '                  rrrrrrrrrr                ',
-    '                  rrrrrrrrrr                ',
-    '                  rrrrrrrrrr                ',
-    '                  rrrrrrrrrr                ',
-    '                                            ',
-    '                                            ',
-    '                                            ',
-    '                                            ',
-    '      rrrr               rrrr               ',
-    '      rrrr               rrrr               ',
-    '  rr        rrrrr                           ',
-    '  rr                                        ',
-    '                                            ',
-    '                                            ',
-    '                                            ',
-    '                                            ',
-    '                                            ',
-    '                  rrrr        rrrr          ',
-    '       rrrrrrr    rrrr        rrrr          ',
-    '       rrrrrrr                              ',
-    '                                            ',
-    '                                            ',
-    '                                            ',
-    '                                            ',
-    '                                            ',
-    '                                            ',
-    '                                            ',
-    '                                            ',
-    '                                            ',
-  ],
   warps: [
-    { id: 'hall-door', x: 22, y: 5, to: { areaId: 'stiltmoor-hall', warpId: 'entrance' }, exit: 'down' },
+    { id: 'hall-door', x: 7, y: 5, to: { areaId: 'stiltmoor-hall', warpId: 'entrance' }, exit: 'down' },
     {
       id: 'catacomb-stair',
-      x: 36,
+      x: 37,
       y: 4,
       to: { areaId: 'drowned-catacombs', warpId: 'stiltmoor-stair' },
+      exit: 'down',
+    },
+    {
+      id: 'tide-office-door',
+      x: 24,
+      y: 7,
+      to: { areaId: 'stiltmoor-tide-office', warpId: 'entrance' },
       exit: 'down',
     },
   ],
@@ -101,31 +90,44 @@ const TOWN = defineArea({
     {
       kind: 'sign',
       id: 'town-sign',
-      x: 4,
+      x: 1,
       y: 13,
-      text: 'Stiltmoor. The hall stands across the water, north-east. Take a skiff from the boatwright’s rack, just south-east of here.',
+      text: 'Stiltmoor. The hall is on the island across the water, north-west. Skiffs at the boatyard, south of the square.',
     },
-    { kind: 'sign', id: 'workshop-sign', x: 6, y: 17, text: 'Boatwright: reed skiffs.' },
-    { kind: 'sign', id: 'hall-sign', x: 20, y: 6, text: 'Stiltmoor Hall: water and grass.' },
-    // Track ENTRY-tidewater: a store front and the people of the boardwalk.
-    { kind: 'npc', id: 'stilt-carpenter', x: 7, y: 13, facing: 'down' },
-    { kind: 'npc', id: 'dock-crier', x: 22, y: 14, facing: 'down' },
-    { kind: 'npc', id: 'hall-watcher', x: 24, y: 14, facing: 'down' },
-    { kind: 'npc', id: 'fish-seller', x: 19, y: 17, facing: 'up' },
-    { kind: 'npc', id: 'lamp-lighter', x: 31, y: 17, facing: 'up' },
-    { kind: 'npc', id: 'house-mover', x: 36, y: 16, facing: 'up', wander: { radius: 2 } },
+    { kind: 'sign', id: 'workshop-sign', x: 5, y: 18, text: 'Boatwright: reed skiffs.' },
+    { kind: 'sign', id: 'hall-sign', x: 10, y: 6, text: 'Stiltmoor Hall: water and grass.' },
+    {
+      kind: 'sign',
+      id: 'gauge-sign',
+      x: 15,
+      y: 13,
+      text: 'The old tide gauge. The red line is the spring tide. This year it went over the line twice.',
+    },
+    { kind: 'sign', id: 'market-sign', x: 30, y: 19, text: 'Fish market. East pier to Glasswater Flats.' },
+    { kind: 'sign', id: 'stair-sign', x: 36, y: 5, text: 'The old catacomb stair. No light below.' },
+    // Track ENTRY-tidewater: the people of the piers.
+    { kind: 'npc', id: 'stilt-carpenter', x: 22, y: 17, facing: 'up' },
+    { kind: 'npc', id: 'dock-crier', x: 12, y: 15, facing: 'down' },
+    { kind: 'npc', id: 'hall-watcher', x: 11, y: 9, facing: 'up' },
+    { kind: 'npc', id: 'fish-seller', x: 27, y: 20, facing: 'down' },
+    { kind: 'npc', id: 'lamp-lighter', x: 31, y: 13, facing: 'left' },
+    { kind: 'npc', id: 'house-mover', x: 33, y: 21, facing: 'up', wander: { radius: 2 } },
     { kind: 'npc', id: 'flats-guide', x: 41, y: 14, facing: 'down' },
     // NPC-REGION: living NPCs and pickups (track NPC-REGION).
-    { kind: 'npc', id: 'gatekeeper', x: 2, y: 16, facing: 'right' },
-    { kind: 'npc', id: 'dock-cook', x: 12, y: 16, facing: 'up' },
-    { kind: 'npc', id: 'gull-child', x: 9, y: 15, facing: 'down', wander: { radius: 2 } },
-    pickup(41, 1, 'keen-orb', { hidden: true }),
+    { kind: 'npc', id: 'gatekeeper', x: 3, y: 16, facing: 'down' },
+    { kind: 'npc', id: 'dock-cook', x: 16, y: 14, facing: 'left' },
+    { kind: 'npc', id: 'gull-child', x: 14, y: 10, facing: 'down', wander: { radius: 2 } },
+    // TOWNLIFE-tidewater: the gauge keeper's errand (a catch quest) and a boy on the Wrack.
+    { kind: 'npc', id: 'gauge-keeper', x: 12, y: 12, facing: 'right' },
+    { kind: 'npc', id: 'wrack-boy', x: 41, y: 21, facing: 'left' },
+    { kind: 'sign', id: 'gnawed-stilt', x: 42, y: 27, text: 'An old stilt, gnawed thin near the mud.' },
+    pickup(42, 6, 'keen-orb', { hidden: true }),
   ],
   spawn: { x: 2, y: 15, facing: 'right' },
 });
 
-/** The mending house and the store (track WD-CORE, `content/_lib/services.ts`). */
+/** The mending house on the net loft and the store by the landing (track WD-CORE). */
 export const AREA = withServices(TOWN, {
-  care: { x: 24, y: 9, sign: { x: 27, y: 14 } },
-  store: { x: 12, y: 10 },
+  care: { x: 26, y: 6 },
+  store: { x: 2, y: 8, sign: { x: 6, y: 12 } },
 });

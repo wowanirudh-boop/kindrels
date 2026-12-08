@@ -1,14 +1,18 @@
 /**
  * Tidewater's living NPCs (track NPC-REGION): every placed trainer has an `after` line; gifts in
  * every town (more in the gate village, one held back for the first crest); at least 30% of the
- * townsfolk react to the story or the crests (three or more to the first crest); one side quest;
+ * townsfolk react to the story or the crests (three or more to the first crest); a side quest
+ * started in every town, of mixed kinds, with rewards that keep the economy (track
+ * TOWNLIFE-tidewater);
  * two to four wanderers per town, none of them a trainer, giver or healer; pickups on every route
  * and in every town that the player can reach; no two townsfolk share a speaker name; at most one
  * "red roof" line per town; and a named catching tutor in the gate village.
  */
 import { describe, expect, it } from 'vitest';
+import { CONTENT } from '../../../content';
 import { mendingHouseId, storeId } from '../../../content/_lib/services';
-import { TIDEWATER_AREAS } from '../../../content/regions/tidewater/region';
+import { CREST_MANUALS } from '../../../content/items/manual-rewards';
+import { TIDEWATER_ALL_AREAS, TIDEWATER_AREAS } from '../../../content/regions/tidewater/region';
 import {
   TIDEWATER_LIVING_FOLK,
   TIDEWATER_QUESTS,
@@ -28,6 +32,14 @@ const GATE = 'cradlewater';
 const TOWNS = [GATE, ...TIDEWATER_AREAS.towns];
 const ROUTES: readonly string[] = TIDEWATER_AREAS.routes;
 const FIRST_CREST = 'hall-tidewater-hall-stiltmoor-won';
+/**
+ * The flags a Tidewater person may read: the region's own story and quest flags, its halls' crests,
+ * its trainers' defeated flags (`trainer-tidewater-…`, a quest's battle step) and its own areas'
+ * picked-up items (`item-<tidewater area>-…`, a quest's find).
+ */
+const OWN_FLAG = new RegExp(
+  `^(tidewater-|hall-tidewater-|trainer-tidewater-|item-(${[...TIDEWATER_ALL_AREAS].sort((a, b) => b.length - a.length).join('|')})-)`,
+);
 const areas = allAreas();
 const area = (id: string): CompiledArea => {
   const a = areas.get(id as AreaId);
@@ -107,7 +119,7 @@ describe('Tidewater living NPCs', () => {
       expect(lintScriptTone(t.script, { banned: STORY_BANNED_WORDS, maxBoxLines: 2 }), t.id).toEqual([]);
       for (const w of conds(t.script))
         for (const flag of w.split(/[^a-z0-9-]+/).filter(Boolean))
-          expect(/^(tidewater-|hall-tidewater-)/.test(flag), `${t.id} reads ${flag}`).toBe(true);
+          expect(OWN_FLAG.test(flag), `${t.id} reads ${flag}`).toBe(true);
     }
   });
 
@@ -202,9 +214,55 @@ describe('Tidewater living NPCs', () => {
     expect(says(tutor.script)[0]?.speaker).toMatch(/^[A-Z][a-z]+ [A-Z][a-z]+$/);
   });
 
-  it('runs one side quest that gives its reward', () => {
-    expect(TIDEWATER_QUESTS.length).toBe(1);
-    const giver = ALL.find((t) => isQuest(t) && t.areaId === 'stiltmoor');
-    expect(giver && gives(giver.script)).toContain('weighted-band');
+  it('starts a side quest in every town, from a town person, each giving its reward', () => {
+    const givers = ALL.filter((t) => isQuest(t) && gives(t.script).length > 0);
+    for (const town of TOWNS)
+      expect(
+        givers.filter((g) => townOf(g.areaId) === town).length,
+        `${town} has a quest giver`,
+      ).toBeGreaterThanOrEqual(1);
+    expect(TIDEWATER_QUESTS.length).toBeGreaterThanOrEqual(TOWNS.length);
+    expect(new Set(TIDEWATER_QUESTS.map((q) => q.id)).size).toBe(TIDEWATER_QUESTS.length);
+    // Every quest shows in the goal tracker: a title and two flag-objective stages.
+    for (const q of TIDEWATER_QUESTS) {
+      expect(q.title.length, q.id).toBeGreaterThan(0);
+      expect(q.stages.length, q.id).toBe(2);
+    }
+    // The stilt town's reeds quest still pays its Weighted Band.
+    expect(
+      givers.find((g) => g.areaId === 'stiltmoor' && gives(g.script).includes('weighted-band')),
+    ).toBeDefined();
+  });
+
+  it('mixes quest kinds: a fetch, a person to find, a catch, a battle and a wild battle', () => {
+    const cmds: string[] = [];
+    for (const t of pack?.triggers ?? [])
+      walk(t.script as EventCmd[], (c) => void cmds.push(JSON.stringify(c)));
+    const all = cmds.join('\n');
+    const stages = TIDEWATER_QUESTS.flatMap((q) => q.stages.map((s) => String(s.objective.flag)));
+    // A fetch: a quest step that is an item picked up on a route.
+    expect(stages.some((f) => f.startsWith('item-'))).toBe(true);
+    // A battle: a quest step that is a Tidewater trainer beaten.
+    expect(stages.some((f) => f.startsWith('trainer-tidewater-'))).toBe(true);
+    // A catch (only a caught Kindrel finishes it) and a wild battle (beating it is enough).
+    const wild = cmds.map((c) => JSON.parse(c) as EventCmd).filter((c) => c.cmd === 'wildBattle');
+    expect(wild.some((c) => Array.isArray(c.caught) && !JSON.stringify(c.win ?? []).includes('-found'))).toBe(
+      true,
+    );
+    expect(wild.some((c) => JSON.stringify(c.win ?? []).includes('-found'))).toBe(true);
+    // A person to find: a talk step on a route.
+    expect(all).toContain('lost-in-fog-found');
+  });
+
+  it('rewards quests without manuals or sellable finds', () => {
+    const SELLABLE = new Set(['mineral', 'catalyst', 'fossil']);
+    for (const t of ALL.filter(isQuest))
+      for (const item of gives(t.script)) {
+        expect(CREST_MANUALS, `${t.id} gives ${item}`).not.toContain(item);
+        expect(item.startsWith('manual-'), `${t.id} gives ${item}`).toBe(false);
+        const def = CONTENT.items.get(item as never);
+        expect(def, `${t.id} gives unknown ${item}`).toBeDefined();
+        expect(SELLABLE.has(String(def?.kind)), `${t.id} gives a sellable ${item}`).toBe(false);
+      }
   });
 });

@@ -9,6 +9,7 @@
 import { defineArea } from '../../../_lib';
 import { pickup } from '../../../_lib/pickups';
 import { TIDEWATER_LEGEND } from './legend';
+import { FLOAT_QUEST_PICKUP } from './quests';
 
 export const AREA = defineArea({
   id: 'glasswater-flats',
@@ -61,6 +62,15 @@ export const AREA = defineArea({
     // NPC-REGION: living NPCs and pickups (track NPC-REGION).
     { kind: 'npc', id: 'reed-cutter', x: 40, y: 22, facing: 'left' },
     pickup(57, 7, 'field-orb', { qty: 2 }),
+    // TOWNLIFE-tidewater: Fisher Arlo's float (there once he asks) and the reed-packers' leavings.
+    FLOAT_QUEST_PICKUP,
+    {
+      kind: 'sign',
+      id: 'reed-bundle',
+      x: 29,
+      y: 10,
+      text: 'A bundle of snapped reeds, tied with tar twine. Somebody left it in a hurry.',
+    },
     pickup(1, 23, 'mending-salve', { hidden: true }),
   ],
   habitats: [

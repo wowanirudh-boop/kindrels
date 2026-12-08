@@ -6,6 +6,7 @@
 import { sideQuest } from '../../../_lib/sideQuest';
 import { hallWon, react, type TownTrigger, townsfolkFor } from '../../../_lib/townsfolk';
 import type { InteractTrigger } from '../../../hub/world/scripts';
+import { PANS_QUEST, TOWNLIFE_QUESTS, WHEEL_QUEST, WRACK_QUEST } from './quests';
 
 export const TIDEWATER_TRIGGERS: readonly InteractTrigger[] = [
   {
@@ -107,7 +108,7 @@ export const TIDEWATER_HOOKS: readonly StoryHook[] = [
   hook('tidewater-arrive-upriver-mill', 'arrival', 'upriver-mill'),
   hook('tidewater-arrive-delta-crown', 'arrival', 'delta-crown'),
   // Factions: the market guild building the sluice gates, the Order cell sabotaging them.
-  hook('tidewater-site-market-guild', 'faction', 'lantern-market', [18, 19, 8, 5]),
+  hook('tidewater-site-market-guild', 'faction', 'lantern-market', [16, 13, 12, 4]),
   hook('tidewater-site-order-cell', 'faction', 'customs-cellars', [30, 2, 8, 6]),
   hook('tidewater-site-sluice', 'faction', 'eveningtide-flats', [34, 7, 12, 3]),
   // The escalation floods the catacombs; the clue is their mosaic.
@@ -126,6 +127,7 @@ const T = townsfolkFor('tidewater');
 const GUILD_MET = 'tidewater-guild-met';
 const STORY_DONE = 'tidewater-story-done';
 const RESCUE_DONE = 'tidewater-rescue-done';
+const CLUE_FOUND = 'tidewater-clue';
 /** The region's crests, in hall order (`../trainers/plan.ts`). */
 const CREST_1 = hallWon('tidewater-hall-stiltmoor');
 const CREST_2 = hallWon('tidewater-hall-upriver-mill');
@@ -459,9 +461,6 @@ export const TIDEWATER_TOWNSFOLK: readonly TownTrigger[] = [
       },
     ),
   ),
-  T.folk('lantern-market', 'lantern-seller', 'Lantern seller Iri', [
-    ['The barges move with the tide. Lanterns help you find them at night.'],
-  ]),
   T.folk(
     'lantern-market',
     'guild-runner',
@@ -729,9 +728,20 @@ export const TIDEWATER_TOWNSFOLK: readonly TownTrigger[] = [
       },
     ),
   ),
-  T.folk('delta-crown', 'ship-spotter', 'Ship spotter Lark', [
-    ['That surveyor keeps measuring the channel.', 'What sails in forty-two feet of water? Nothing we own.'],
-  ]),
+  T.folk(
+    'delta-crown',
+    'canal-boatman',
+    'Canal boatman Rui',
+    react(
+      {
+        lines: [['The canal runs from the quay to the avenue.', 'Deep enough for a skiff. Not for a ship.']],
+      },
+      {
+        flag: STORY_DONE,
+        lines: [['The berth plan is off, they say. The channel stays shallow.', 'Suits my boat.']],
+      },
+    ),
+  ),
   T.folk('delta-crown', 'crown-gardener', 'Gardener Ros', [
     ['Mangrove cuttings, for the riverbanks. They hold the mud in place.'],
   ]),
@@ -810,10 +820,21 @@ export const GATE_REEDS_QUEST = sideQuest('tidewater', {
   reward: { item: 'weighted-band' },
   after: [['I watch the gates at night now.', 'A Weighted Band makes hits land harder. Use it well.']],
 });
-export const TIDEWATER_QUESTS = [GATE_REEDS_QUEST.quest];
+/** Every Tidewater side quest (the region loader reads `*_QUESTS`); see `./quests.ts`. */
+export const TIDEWATER_QUESTS = [GATE_REEDS_QUEST.quest, ...TOWNLIFE_QUESTS.map((q) => q.quest)];
+
+/**
+ * The spots a quest has the player inspect (signs, not people): the gnawed stilt on the Wrack
+ * and the jam in the mill race. Kept apart from the people below, whose tests check NPCs.
+ */
+export const TIDEWATER_QUEST_SPOTS: readonly TownTrigger[] = [WRACK_QUEST, WHEEL_QUEST].flatMap((q) =>
+  q.triggers.filter((t) => t.target !== q.triggers[0]?.target),
+);
 
 export const TIDEWATER_LIVING_FOLK: readonly TownTrigger[] = [
   ...GATE_REEDS_QUEST.triggers,
+  // TOWNLIFE-tidewater: every quest's giver, and the person a talk errand finds.
+  ...TOWNLIFE_QUESTS.flatMap((q) => q.triggers).filter((t) => !TIDEWATER_QUEST_SPOTS.includes(t)),
 
   // --- Cradlewater: starter gifts and the catching tutor ---
   T.gift('cradlewater', 'orb-giver', 'Orb maker Bette', {
@@ -822,13 +843,13 @@ export const TIDEWATER_LIVING_FOLK: readonly TownTrigger[] = [
     qty: 5,
     after: [['Throw an orb at a worn-out wild Kindrel.', 'Fresh ones break free.']],
   }),
-  T.gift('cradlewater', 'salve-aunt', 'Auntie Brae', {
+  T.gift('cradlewater', 'salve-aunt', 'Auntie Mae', {
     before: [['Off to the flats? Not without these.']],
     item: 'mending-salve',
     qty: 3,
     after: [['A salve heals on the road.', 'The mending house heals for free.']],
   }),
-  T.gift('cradlewater', 'old-captain', 'Captain Ysolde', {
+  T.gift('cradlewater', 'old-captain', 'Captain Orla', {
     before: [['Win Nell Garrow’s crest in Stiltmoor,', 'and I’ll give you something good.']],
     item: 'keen-orb',
     qty: 3,
@@ -962,6 +983,199 @@ export const TIDEWATER_LIVING_FOLK: readonly TownTrigger[] = [
         flag: STORY_DONE,
         emote: '!',
         lines: [['You settled the delta! Now win the bracket.', 'I’ll be cheering.']],
+      },
+    ),
+  ),
+
+  // --- TOWNLIFE-tidewater: the people of the new rooms and the local person in each service room ---
+  T.folk(
+    'cradlewater-mending-house',
+    'hatchling-sitter',
+    'Hatchling sitter Lou',
+    react(
+      { lines: [['Shh. The little ones sleep in the baskets', 'until the tide turns.']] },
+      {
+        flag: STORY_DONE,
+        emote: '♪',
+        lines: [['The silt is back and the shallows are warm.', 'They sleep outside again. I miss them.']],
+      },
+    ),
+  ),
+  T.folk('stiltmoor-mending-house', 'net-gran', 'Net mender Gwen', [
+    ['I mend the house nets while the healer mends you.', 'Same knots, mostly.'],
+  ]),
+  T.folk(
+    'stiltmoor',
+    'wrack-boy',
+    'Wrack boy Dez',
+    react(
+      {
+        lines: [
+          ['Something gnaws the stilts out here at night.', 'I hear it crunch. Fen says it’s nothing.'],
+        ],
+      },
+      {
+        flag: WRACK_QUEST.flags.done,
+        emote: '!',
+        lines: [['You caught the gnawer! Fen told everyone.', 'I’m naming that stilt after you.']],
+      },
+    ),
+  ),
+  T.folk(
+    'stiltmoor-tide-office',
+    'tide-clerk',
+    'Tide clerk Imre',
+    react(
+      { lines: [['Every tide is in this book.', 'The spring tides are in red. There is a lot of red.']] },
+      {
+        flag: RESCUE_DONE,
+        lines: [['The old sluice by the catacomb stair gave way.', 'I logged it. I hate logging that.']],
+      },
+      {
+        flag: STORY_DONE,
+        emote: '♪',
+        lines: [['The spring tide came and the gates held.', 'First line in black ink all year.']],
+      },
+    ),
+  ),
+  T.folk('lantern-market-mending-house', 'lamp-tender', 'Lamp tender Oona', [
+    ['I keep the ring’s lanterns lit. Every one of them.', 'Tide rocks them out; I light them again.'],
+  ]),
+  T.folk('lantern-market-store', 'lantern-haggler', 'Haggler Bess', [
+    ['I never pay the first price. Or the second.', 'The clerk hides when she sees me.'],
+  ]),
+  T.folk(
+    'lantern-market-guild',
+    'guild-clerk',
+    'Guild clerk Petrus',
+    react(
+      { lines: [['The guildmistress is on deck.', 'The gangway is on the south side of the ring.']] },
+      {
+        flag: GUILD_MET,
+        lines: [['Marsh wants proof about the cellars.', 'She’ll pay in fish. She always pays in fish.']],
+      },
+      {
+        flag: STORY_DONE,
+        lines: [['New plans: gates with channels under them.', 'Twice the price. Marsh signed anyway.']],
+      },
+    ),
+  ),
+  T.folk(
+    'lantern-market-guild',
+    'gate-engineer',
+    'Gate engineer Sabine',
+    react(
+      {
+        lines: [
+          [
+            'I drew these gates. Somebody wrote in the margin.',
+            '"Where does the silt go?" I can’t answer it.',
+          ],
+        ],
+      },
+      {
+        flag: CLUE_FOUND,
+        emote: '!',
+        lines: [['Channels under the gates, like the old sluices?', 'Why didn’t I think of that?']],
+      },
+      {
+        flag: STORY_DONE,
+        emote: '♪',
+        lines: [
+          ['The silt goes through now. Somebody wrote', '"thank you" in the margin. Same handwriting.'],
+        ],
+      },
+    ),
+  ),
+  T.folk('saltreach-mending-house', 'fan-keeper', 'Fan keeper Ilo', [
+    ['Wave, wave, wave. It’s cooler in here', 'than anywhere else in town. You’re welcome.'],
+  ]),
+  T.folk(
+    'saltreach-panhouse',
+    'pan-clerk',
+    'Ledger keeper Rhoda',
+    react(
+      {
+        lines: [
+          ['Two pans lost on the seaward side this spring.', 'The ledger doesn’t forgive. Neither do I.'],
+        ],
+      },
+      {
+        flag: PANS_QUEST.flags.done,
+        lines: [['No salt missing this week. I checked twice.', 'Then a third time, for luck.']],
+      },
+    ),
+  ),
+  T.folk('saltreach-panhouse', 'reeve-child', 'Reeve’s son Tomas', [
+    ['Dad counts salt in his sleep. I can hear him.', 'Forty-one, forty-two, forty-three...'],
+  ]),
+  T.folk('upriver-mill-mending-house', 'bread-baker', 'Baker Huw', [
+    ['Rice bread, still warm, for anyone going up the pass.', 'It’s cold up there. Bread helps.'],
+  ]),
+  T.folk('upriver-mill-store', 'rope-coiler', 'Rope coiler Mags', [
+    ['Every coil checked twice. A frayed line', 'on the headwater cliffs is no joke.'],
+  ]),
+  T.folk(
+    'upriver-mill-millhouse',
+    'miller-vane',
+    'Miller Vane',
+    react(
+      { lines: [['My twins run the hall. I run the stones.', 'Both of us grind.']] },
+      {
+        flag: CREST_2,
+        emote: '!',
+        lines: [['You beat my two? They’ll sulk at the stones all week.', 'Good for the flour, at least.']],
+      },
+    ),
+  ),
+  T.folk(
+    'upriver-mill-millhouse',
+    'sack-hauler',
+    'Sack hauler Ivo',
+    react(
+      { lines: [['Every sack has its farm’s mark on it.', 'When it floods, the marks wash off. Chaos.']] },
+      {
+        flag: WHEEL_QUEST.flags.done,
+        lines: [['The wheel is turning again. Back to the sacks.', 'Thank you. I think.']],
+      },
+    ),
+  ),
+  T.folk('delta-crown-mending-house', 'bracket-medic', 'Bracket medic Yara', [
+    ['I look after the teams that lose in the bracket.', 'Busy job. Please don’t make it busier.'],
+  ]),
+  T.folk('delta-crown-store', 'ticket-tout', 'Ticket tout Spiro', [
+    ['Front-row seats for the final! No? Middle row?', 'Back row? Standing? I’m flexible.'],
+  ]),
+  T.folk(
+    'ricegrass-floodplain',
+    'dike-farmer',
+    'Dike farmer Ana',
+    react(
+      {
+        lines: [
+          ['The spring tide broke the dike last month.', 'We stack sandbags. The sea stacks more water.'],
+          ['Gates would save the paddies, the guild says.', 'The silt feeds them too, the Order says.'],
+        ],
+      },
+      {
+        flag: STORY_DONE,
+        emote: '♪',
+        lines: [['The new gates let the silt through and kept the sea out.', 'My paddies stayed rice.']],
+      },
+    ),
+  ),
+  T.folk(
+    'rootwater-mangrove',
+    'nest-counter',
+    'Nest counter Juna',
+    react(
+      {
+        lines: [['Forty nests on this bank last year. Thirty-one now.', 'Less silt, fewer nests.']],
+      },
+      {
+        flag: STORY_DONE,
+        emote: '♪',
+        lines: [['Thirty-eight nests and climbing.', 'The silt is coming back down the channels.']],
       },
     ),
   ),
