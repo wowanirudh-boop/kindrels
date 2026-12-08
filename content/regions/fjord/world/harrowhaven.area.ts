@@ -1,7 +1,7 @@
 /**
- * Harrowhaven (track R4; world-regions draft §9): the harbour town at the mouth of the fjord,
- * and the Fjord Isles' region gate. The gate from the hub opens on the west end of the main
- * street; the boatwright's rack, where the Reed Skiff is handed over, stands just north of it.
+ * Harrowhaven (track R4; world-regions draft §9): the harbour town at the mouth of the fjord.
+ * The west end of the main street runs on into Gullwick, the gate village where the hub's arch
+ * comes out (track ENTRY-fjord); the boatwright's rack, where the Reed Skiff is handed over, stands just north of it.
  * The water and ice weather hall faces the plaza. The street runs east onto Harrow Strand.
  */
 import { defineArea } from '../../../_lib';
@@ -29,9 +29,9 @@ export const AREA = defineArea({
     '#..HHHHH.........__________...HHHHH..HHHHH.#',
     '#...kkkkk........__________..............___',
     '#................__________..............___',
-    'g___________________________________________',
-    '#___________________________________________',
-    '#................__________................#',
+    '____________________________________________',
+    '____________________________________________',
+    '#................__________.........kkk....#',
     '#.............HHHHH.............HHHHHHHHHH.#',
     '#.............HHHHH.............HHHHHHHHHH.#',
     '#.......===...HHHHH.......===...HHHHHHHHHH.#',
@@ -74,18 +74,36 @@ export const AREA = defineArea({
     '                                            ',
     '                                            ',
   ],
-  warps: [
-    { id: 'hall-door', x: 22, y: 8, to: { areaId: 'harrow-hall', warpId: 'entrance' }, exit: 'down' },
-    { id: 'hub-gate', x: 0, y: 14, to: { areaId: 'campus', warpId: 'fjord-arch' }, exit: 'right' },
+  warps: [{ id: 'hall-door', x: 22, y: 8, to: { areaId: 'harrow-hall', warpId: 'entrance' }, exit: 'down' }],
+  seams: [
+    { edge: 'left', areaId: 'gullwick', offset: -4, range: [14, 16] },
+    { edge: 'right', areaId: 'harrow-strand', offset: 2, range: [12, 16] },
   ],
-  seams: [{ edge: 'right', areaId: 'harrow-strand', offset: 2, range: [12, 16] }],
-  gates: [{ id: 'to-hub', x: 0, y: 14, to: { areaId: 'campus', warpId: 'fjord-arch' }, leadsTo: 'hub' }],
   objects: [
     { kind: 'npc', id: 'boatwright', x: 5, y: 13, facing: 'right' },
     { kind: 'item', id: 'skiff-rack', x: 7, y: 13, itemId: 'reed-skiff', via: 'npc' },
     { kind: 'sign', id: 'town-sign', x: 2, y: 13, text: 'Harrowhaven. Harbour of the fjord.' },
     { kind: 'sign', id: 'workshop-sign', x: 9, y: 13, text: 'Boatwright: reed skiffs.' },
     { kind: 'sign', id: 'hall-sign', x: 20, y: 10, text: 'Harrowhaven Hall: water and ice weather.' },
+    // Town services and townsfolk (track ENTRY-fjord).
+    { kind: 'npc', id: 'harrowhaven-healer', x: 33, y: 12, facing: 'down' },
+    { kind: 'sign', id: 'mender-sign', x: 35, y: 12, text: 'Harbour mender: rest and healing.' },
+    { kind: 'npc', id: 'harrowhaven-shop-clerk', x: 39, y: 16, facing: 'left' },
+    { kind: 'sign', id: 'shop-sign', x: 34, y: 16, text: 'Chandlery: orbs, salves and charms.' },
+    {
+      kind: 'sign',
+      id: 'strand-sign',
+      x: 41,
+      y: 12,
+      text: 'East: Harrow Strand. Wild Kindrels in the thrift.',
+    },
+    { kind: 'npc', id: 'fish-seller', x: 12, y: 13, facing: 'down' },
+    { kind: 'npc', id: 'hall-fan', x: 27, y: 10, facing: 'left' },
+    { kind: 'npc', id: 'ferry-clerk', x: 27, y: 16, facing: 'left' },
+    { kind: 'npc', id: 'rope-maker', x: 12, y: 16, facing: 'up' },
+    { kind: 'npc', id: 'pier-angler', x: 27, y: 21, facing: 'down' },
+    { kind: 'npc', id: 'harbour-gossip', x: 5, y: 8, facing: 'down' },
+    { kind: 'npc', id: 'weather-watcher', x: 40, y: 8, facing: 'up' },
   ],
   spawn: { x: 2, y: 14, facing: 'right' },
 });
