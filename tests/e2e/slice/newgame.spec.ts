@@ -117,11 +117,17 @@ test('keyboard: type a name, confirm, Change and Esc go back with choices kept, 
   expect(errors).toEqual([]);
 });
 
-test('Esc on step 1 returns to the title without a game', async ({ page }, info) => {
+test('a burst of Enter stays on step 1; Esc there returns to the title without a game', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'a keyboard check');
   const errors = watchErrors(page);
   await page.goto('/?test=1&speed=0&seed=3');
-  await page.locator('[data-title="new"]').click(SLOW);
+  await page.locator('[data-title="new"]').focus(SLOW);
+  // A burst of Enter presses opens the flow but does not run through it (FIX3b's guard).
+  for (let i = 0; i < 8; i++) {
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(100);
+  }
+  await expect(flow(page)).toHaveAttribute('data-step', 'difficulty');
   await atStep(page, 'difficulty');
   await page.keyboard.press('Escape');
   await expect(flow(page)).toHaveCount(0);

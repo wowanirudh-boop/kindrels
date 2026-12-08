@@ -26,7 +26,17 @@ import {
   nameProblem,
   surpriseName,
 } from '../slice/profile';
-import { button, domLayer, type FocusLayer, focusable, focusId, h, type Kit } from '../ui/kit';
+import {
+  BURST_GAP_MS,
+  button,
+  ConfirmBurst,
+  domLayer,
+  type FocusLayer,
+  focusable,
+  focusId,
+  h,
+  type Kit,
+} from '../ui/kit';
 import { lookCanvas, lookDescription } from './lookPicker';
 
 export interface NewGameChoice {
@@ -54,8 +64,11 @@ const TILE_TONE: Readonly<Record<Difficulty, string>> = {
   master: '#8a5cc7',
 };
 
-/** A keyboard Confirm this soon after a step opens is ignored, so a burst cannot skip ahead (ms). */
-export const STEP_GUARD_MS = 350;
+/**
+ * Keyboard Confirm waits this long after a step opens (FIX3b's burst guard, `ConfirmBurst`: a
+ * press inside the wait extends it), so a burst of Enter presses cannot skip ahead (ms).
+ */
+export const STEP_GUARD_MS = BURST_GAP_MS;
 
 export const NEW_GAME_CSS = `
 .kr-ng{position:absolute;inset:0;pointer-events:auto;overflow:auto;display:flex;justify-content:center;align-items:flex-start;
@@ -120,8 +133,6 @@ function ensureCss(doc: Document): void {
   doc.head.append(style);
 }
 
-const clock = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
-
 /**
  * Runs the flow in `host` (the title's root). Resolves with the choices on Start, or null when
  * the player backs out of step 1.
@@ -143,7 +154,7 @@ export function runNewGameFlow(
   host.append(el);
   let layer: FocusLayer | null = null;
   let step: Step = 'difficulty';
-  let openedAt = 0;
+  const burst = new ConfirmBurst();
   let renders = 0;
   /** Removes listeners a step added (the name step's typing). */
   let stepCleanup: (() => void) | null = null;
@@ -167,7 +178,7 @@ export function runNewGameFlow(
       else go(STEPS[i - 1] as Step);
     };
     /** A keyboard or gamepad Confirm that may act now (not part of the burst that opened the step). */
-    const keyOk = () => clock() - openedAt >= STEP_GUARD_MS;
+    const keyOk = () => burst.pass();
     /** Marks `b` so keyboard Confirm on it waits out the step guard; a click always acts. */
     const guarded = <E extends HTMLElement>(b: E, act: () => void): E =>
       focusable(b, {
@@ -522,7 +533,7 @@ export function runNewGameFlow(
       el.dataset.step = step;
       el.replaceChildren(card);
       el.scrollTop = 0;
-      openedAt = clock();
+      burst.hold();
       // `data-ready` marks when keyboard Confirm works on this step (browser checks wait for it).
       delete el.dataset.ready;
       const shown = ++renders;
