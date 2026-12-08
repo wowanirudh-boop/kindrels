@@ -23,6 +23,7 @@ import type { StoryScene } from '../../../../src/contracts/story';
 import {
   battle,
   byTier,
+  championshipMarker,
   choose,
   clearFlag,
   clue,
@@ -71,15 +72,18 @@ export const STARTER_OFFER_EVENT = 'starter-offer';
 export const STARTER_GATE = `${STORY_COUNT} == 0`;
 
 /**
- * Placeholder trainer ids (trainer data is the trainers track's). The tomb guardian is a wild
- * boss, not a trainer (bible §1 rule 6: met and fought, never captured in the story); its id names
- * the encounter for the battle track. The championship battle stands in for the 64-trainer
- * bracket until the competition flow exists; its win sets the world's championship flag.
+ * The trainers the scenes battle, by the ids the game's trainer db holds (track GAP-STORYIDS;
+ * every story battle is checked in tests/sim/story-runtime/storyTrainerIds.test.ts). The championship
+ * battle names a marker, not a trainer: the game runs the venue's registrar in its place (the
+ * real bracket, High Council and final stage), whose win sets the world's championship flag.
+ * The tomb guardian is a story legendary fought as a one-Kindrel trainer battle, never captured
+ * in the story (bible §1 rule 6; content/endgame/storyLegendaries.ts).
  */
 export const STARWELL_TRAINERS = {
-  claimForeman: 'starwell-claim-foreman',
+  claimForeman: 'starwell-claim-foreman-rusk',
   tombGuardian: 'starwell-tomb-guardian',
-  championship: 'starwell-championship-final',
+  /** The venue's registrar: the game runs the real championship in this battle's place. */
+  championship: championshipMarker(R),
 } as const;
 
 const arrival = scene('starwell-arrival', R, 'true', [

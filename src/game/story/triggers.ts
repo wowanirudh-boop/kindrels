@@ -13,13 +13,26 @@ import { skyShelfStoryTriggers } from '../../../content/regions/sky-shelf/story'
 import { starwellStoryTriggers } from '../../../content/regions/starwell/story';
 import { terraceStoryTriggers } from '../../../content/regions/terrace/story';
 import type { RegionId } from '../../contracts/ids';
+import type { EventCmd } from '../../contracts/story';
 import type { TriggerDef } from '../../engine/script';
 import { STARTER_FLAG } from '../slice/game';
 import { sliceStoryTriggers, withStarterOffer } from '../slice/story';
+import { withChampionshipRegistrar } from './championship';
 import { pipStoryTriggers } from './pipTriggers';
 
-/** One region's story triggers, as the game runs them. */
+/**
+ * One region's story triggers, as the game runs them: the championship scene's marker battle
+ * runs the venue's registrar (`./championship`).
+ */
 export function regionStoryTriggers(regionId: RegionId | string): TriggerDef[] {
+  return authoredStoryTriggers(regionId).map((t) => ({
+    ...t,
+    script: withChampionshipRegistrar(t.script as EventCmd[]) as TriggerDef['script'],
+  }));
+}
+
+/** One region's story triggers as its track exports them. */
+function authoredStoryTriggers(regionId: RegionId | string): TriggerDef[] {
   const o = { starterChosenFlag: STARTER_FLAG };
   const offer = <T extends { script: readonly unknown[] }>(ts: readonly T[]): TriggerDef[] =>
     ts.map((t) => ({ ...t, script: withStarterOffer(t.script as never) })) as unknown as TriggerDef[];

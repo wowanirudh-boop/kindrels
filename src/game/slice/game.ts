@@ -198,6 +198,15 @@ export interface SliceGameOptions {
   db?: ContentDb;
 }
 
+/**
+ * The content database the running game plays on: the catalog, every trainer the content holds,
+ * the slice's, every region's and the story legendaries'. `SliceGame.trainer` looks ids up here
+ * (plus a championship's generated entrants, registered at run time).
+ */
+export function gameDb(): ContentDb {
+  return sliceDb([...SLICE_TRAINERS, ...allRegionTrainers(), ...STORY_LEGENDARY_TRAINER_DEFS]);
+}
+
 /** A hall trainer's team keeps the hall's type when the first leg cuts it (track curve1). */
 function keepTypeOf(id: TrainerId): { keepType?: TypeId } {
   const identity = hallOfTrainer(id)?.identity;
@@ -229,7 +238,7 @@ export class SliceGame {
     readonly system: SaveSystem,
     o: SliceGameOptions = {},
   ) {
-    this.db = o.db ?? sliceDb([...SLICE_TRAINERS, ...allRegionTrainers(), ...STORY_LEGENDARY_TRAINER_DEFS]);
+    this.db = o.db ?? gameDb();
     this.data = battleDataFrom(this.db);
     this.now = o.now ?? (() => 0);
     this.world = system.handle(save, WORLD_SLICE);

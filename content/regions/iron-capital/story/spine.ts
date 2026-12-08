@@ -24,7 +24,17 @@
  */
 import { rivalId } from '../../../../src/contracts/ids';
 import type { StoryScene } from '../../../../src/contracts/story';
-import { battle, choose, clearFlag, regard, say, scene, setFlag, when } from '../../../story/hub/script';
+import {
+  battle,
+  championshipMarker,
+  choose,
+  clearFlag,
+  regard,
+  say,
+  scene,
+  setFlag,
+  when,
+} from '../../../story/hub/script';
 
 const R = 'iron-capital';
 const KASIMIR = rivalId('kasimir');
@@ -57,17 +67,20 @@ export const IC = {
 } as const;
 
 /**
- * Placeholder trainer ids (trainer data is the trainers track's). The championship battle stands
- * in for the 64-trainer bracket until the competition flow exists; its win sets the world's
- * championship flag.
+ * The trainers the scenes battle, by the ids the game's trainer db holds (track GAP-STORYIDS;
+ * every story battle is checked in tests/sim/story-runtime/storyTrainerIds.test.ts). The championship
+ * battle names a marker, not a trainer: the game runs the venue's registrar in its place (the
+ * real bracket, High Council and final stage), whose win sets the world's championship flag.
+ * Kasimir and the depot pair exist only for these scenes (trainers/story.ts).
  */
 export const IRON_CAPITAL_TRAINERS = {
   kasimir: 'iron-capital-kasimir',
   depotSergeant: 'iron-capital-depot-sergeant',
   depotGuard: 'iron-capital-depot-guard',
-  stoll: 'iron-capital-stoll',
-  kael: 'iron-capital-kael',
-  championship: 'iron-capital-championship-final',
+  stoll: 'ic-dominion-adjutant-stoll',
+  kael: 'ic-dominion-marshal-kael',
+  /** The venue's registrar: the game runs the real championship in this battle's place. */
+  championship: championshipMarker(R),
 } as const;
 
 const arrival = scene('iron-capital-arrival', R, SKY_SHELF_HANDOFF, [

@@ -8,17 +8,20 @@ import type { TrainerSpot } from './common';
 import { IRON_CAPITAL_FACTION_SPOTS, IRON_CAPITAL_FACTION_TRAINERS } from './factions';
 import { IRON_CAPITAL_HALL_SPOTS, IRON_CAPITAL_HALL_TRAINERS } from './halls';
 import { IRON_CAPITAL_ROUTE_SPOTS, IRON_CAPITAL_ROUTE_TRAINERS } from './routes';
+import { IRON_CAPITAL_STORY_TRAINERS } from './story';
 
 export * from './championship';
 export * from './common';
 export * from './factions';
 export * from './halls';
 export * from './routes';
+export * from './story';
 
 export const IRON_CAPITAL_TRAINERS: readonly TrainerDef[] = [
   ...IRON_CAPITAL_ROUTE_TRAINERS,
   ...IRON_CAPITAL_HALL_TRAINERS,
   ...IRON_CAPITAL_FACTION_TRAINERS,
+  ...IRON_CAPITAL_STORY_TRAINERS,
   ...IRON_CAPITAL_COUNCIL_TRAINERS,
   IRON_CAPITAL_CHAMPION,
 ];

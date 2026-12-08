@@ -23,7 +23,17 @@
  */
 import { flagId, rivalId } from '../../../../src/contracts/ids';
 import type { EventCmd, StoryScene } from '../../../../src/contracts/story';
-import { battle, choose, clearFlag, regard, say, scene, setFlag, when } from '../../../story/hub/script';
+import {
+  battle,
+  championshipMarker,
+  choose,
+  clearFlag,
+  regard,
+  say,
+  scene,
+  setFlag,
+  when,
+} from '../../../story/hub/script';
 
 const R = 'first-wilds';
 
@@ -59,9 +69,13 @@ export const REMEMBERED_STANCES = {
 } as const;
 
 /**
- * Placeholder trainer ids (trainer data is the trainers track's). The Firstborn is fought as a
- * story battle, never a wild one, so it cannot be captured here (bible §1 rule 6). The
- * championship battle stands in for the 64-trainer bracket until the competition flow exists.
+ * The trainers the scenes battle, by the ids the game's trainer db holds (track GAP-STORYIDS;
+ * every story battle is checked in tests/sim/story-runtime/storyTrainerIds.test.ts). The championship
+ * battle names a marker, not a trainer: the game runs the venue's registrar in its place (the
+ * real bracket, High Council and final stage), whose win sets the world's championship flag.
+ * The Firstborn is fought as a story battle, never a wild one, so it cannot be captured here
+ * (bible §1 rule 6).
+ * Brae and the three commanders exist only for these scenes (trainers/story.ts).
  */
 export const FIRST_WILDS_TRAINERS = {
   brae: 'first-wilds-brae',
@@ -70,7 +84,8 @@ export const FIRST_WILDS_TRAINERS = {
   commanderOrlo: 'first-wilds-commander-orlo',
   kael: 'first-wilds-kael',
   firstborn: 'first-wilds-firstborn',
-  championship: 'first-wilds-championship-final',
+  /** The venue's registrar: the game runs the real championship in this battle's place. */
+  championship: championshipMarker(R),
 } as const;
 
 /**
