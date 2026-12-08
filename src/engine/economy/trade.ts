@@ -7,6 +7,7 @@
  */
 import {
   FIND_KINDS,
+  FIND_SALES_CAP_BY_K,
   FIND_VALUES,
   SHOP_KINDS,
   SHOP_PRICES,
@@ -65,7 +66,14 @@ export function stockTierOf(id: string, tiers: TierTable = SHOP_TIER_ADDS): numb
   return undefined;
 }
 
-export type TradeRefusal = 'notStocked' | 'notSellable' | 'cannotAfford' | 'notHeld' | 'badCount';
+export type TradeRefusal =
+  | 'notStocked'
+  | 'notSellable'
+  | 'cannotAfford'
+  | 'notHeld'
+  | 'badCount'
+  /** The region's find allowance (`FIND_SALES_CAP_BY_K`) would be passed. */
+  | 'overAllowance';
 
 export type TradeResult =
   | { readonly ok: true; readonly wallet: WalletState; readonly inventory: Inventory; readonly marks: number }
@@ -108,6 +116,53 @@ export function sell(
     inventory: removeItem(inventory, item.id, count),
     marks: each * count,
   };
+}
+
+/** The marks stores pay for finds while the completed-region count is k (no-farming rule). */
+export function findSalesCap(k: number, caps: readonly number[] = FIND_SALES_CAP_BY_K): number {
+  const i = Math.min(caps.length - 1, Math.max(0, Math.floor(k)));
+  return caps[i] ?? 0;
+}
+
+/** Marks still to be had from selling finds in region k, after `sold` marks already sold there. */
+export function findSalesLeft(
+  k: number,
+  sold: number,
+  caps: readonly number[] = FIND_SALES_CAP_BY_K,
+): number {
+  return Math.max(0, findSalesCap(k, caps) - Math.max(0, sold));
+}
+
+/** The most of this item that can be sold now: limited by the bag and by the allowance left. */
+export function maxSellable(
+  inventory: Inventory,
+  item: TradeItem,
+  left: number,
+  values: PriceTable = FIND_VALUES,
+): number {
+  const each = sellValue(item, values);
+  if (each <= 0) return 0;
+  return Math.min(countOf(inventory, item.id), Math.floor(Math.max(0, left) / each));
+}
+
+/**
+ * Sells a find under the region's allowance (the no-farming rule): `sold` is what was already
+ * sold while the completed-region count is k. Refuses rather than paying part of a sale.
+ */
+export function sellCapped(
+  wallet: WalletState,
+  inventory: Inventory,
+  item: TradeItem,
+  count: number,
+  k: number,
+  sold: number,
+  values: PriceTable = FIND_VALUES,
+  caps: readonly number[] = FIND_SALES_CAP_BY_K,
+): TradeResult {
+  const r = sell(wallet, inventory, item, count, values);
+  if (!r.ok) return r;
+  if (r.marks > findSalesLeft(k, sold, caps)) return { ok: false, reason: 'overAllowance' };
+  return r;
 }
 
 /**

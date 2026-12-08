@@ -107,6 +107,10 @@ export interface PlayTestApi {
    * or its EP; `epToEvolve` sets EP that far below its first evolution's need.
    */
   tune(i: number, patch: { level?: number; xpFill?: number; ep?: number; epToEvolve?: number }): void;
+  /** Sets a story flag (track ECON's e2e: crests already won). */
+  setFlag(name: string, value: boolean | number): void;
+  /** The mastery points of party member `i`'s learned moves, by move id. */
+  mastery(i: number): Record<string, number>;
   /** Party Kindrel `i` as the save holds it. */
   kindrel(
     i: number,
@@ -707,6 +711,13 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       },
       hurt: (index, hp) => g.setParty(g.party().map((k, i) => (i === index ? { ...k, hp } : k))),
       lastBattleSpeed: () => lastBattleSpeed,
+      setFlag: (name, value) => {
+        // The flags object is shared with the script engine, so it is set in place.
+        const flags = g.flags.get() as Record<string, boolean | number>;
+        flags[name] = value;
+        g.flags.set(flags as never);
+      },
+      mastery: (i) => Object.fromEntries((g.party()[i]?.library ?? []).map((e) => [e.moveId, e.masteryPts])),
       tune: (i, patch) => {
         const party = g.party();
         const k = party[i];
