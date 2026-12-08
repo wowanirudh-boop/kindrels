@@ -96,6 +96,7 @@ function giverQuest(q: GiverSpec): { quest: SideQuestDef; trigger: TownTrigger }
       region: REGION,
       side: true,
       title: q.title,
+      giver: { area: g.area, npc: g.npc, speaker: g.speaker },
       stages: [
         { label: q.errand.label, objective: { flag: q.errand.when } },
         { label: q.returnLabel, objective: { flag: f.done } },

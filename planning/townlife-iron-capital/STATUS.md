@@ -82,6 +82,29 @@ script-only Dominion trainers (`IRON_CAPITAL_QUEST_TRAINERS`, `trainers/story.ts
 "three per route, one per town" placement count is unchanged. Quests use the existing quest shape
 (flag stages; `content/_lib/sideQuest.ts` for the talk errands) and show as side goals.
 
+### After merging `claude/townlife-core` (516aacaf)
+
+- `giver` added to the quests built in `world/quests.ts` (the `sideQuest` ones get it from CORE).
+- Cinder Gate's middle rows and columns were almost all open ground, which put it in the
+  overused "no hall, road both ways" gate-village template; steam vents and ore heaps now break
+  those lines (placed on plain ground only, reachability checked). Its similarity to the other
+  regions' gate villages is now 0.42–0.49 against CORE's 0.4 gate threshold; those pairs also
+  need the other villages' tracks.
+- `tests/sim/townlife/config.ts` BASELINE lowered to this branch's counts (never raised):
+  similar town pairs 65 → 45, towns in overused templates 37 → 29, gate-village pairs 21 → 20,
+  halls at top over half 18 → 11, routes without a beat 35 → 31, towns without a quest giver
+  39 → 32, cloned interiors 100 → 84. In the checker's report no Iron Capital town is in a
+  similar pair, an overused template or a cloned room, and no Iron Capital route lacks a beat.
+- `npm run check`: exit 0; 304 files, 4515 passed, 1 expected fail, 14 skipped
+  (`tests/sim/townlife` included).
+- e2e rerun on the merged build, all three projects: 27 passed, 41 skipped by design, 1 failed:
+  `story-trainer-ids.spec.ts` on desktop could not find "Kasimir" on the battle screen (the
+  battle had started; the page text showed only "Go, Brimbub!" onwards, so the name had already
+  left the screen at `speed=0`). The player does not walk in that spec, the arrival scene is
+  unchanged by this track, and the spec passed on phone-portrait in that run and in 5 of 6
+  completed desktop reruns (a seventh failed to start its web server). Reported as a flaky
+  timing check, not loosened.
+
 ## Needs from CORE
 
 - **Shared interiors API.** `world/interiors.ts` builds the service rooms in the region because
