@@ -327,7 +327,19 @@ export class CommandPanel {
     }
     root.replaceChildren(...nodes);
     root.dataset.mode = m.m;
+    // The list's group, for the layout of the Bag and Capture cards (FIX3b).
+    root.dataset.group = m.m === 'list' ? m.group : '';
     this.focusFirst(root);
+  }
+
+  /**
+   * Gives the focus back to the commands after a sheet over the battle closed (FIX3b; playtests:
+   * Enter on the result panel opened the foe's details, the Log reopened, focus sat on a plate):
+   * the mode's first choice (Fight, Continue), or nothing while the battle text plays.
+   */
+  refocus(): void {
+    if (this.layer && this.d.kit.focus.topLayer()?.name === this.layer.name)
+      this.focusFirst(this.d.hud.commands);
   }
 
   private focusFirst(root: HTMLElement): void {
@@ -579,7 +591,9 @@ export class CommandPanel {
     const slot = b.slotOf(m.i);
     const prompt = this.d.hud.currentPrompt();
     const make = (o: CommandOption) => {
-      const line = this.moveLine(o);
+      // Moves explain themselves in the ticker; items and orbs too (FIX3b), so their card may clamp
+      // its description where the panel is short and nothing is lost.
+      const line = this.moveLine(o) ?? (o.moveId ? null : (o.info ?? null));
       const el = this.btn(o.label, () => this.pickOption(m.i, o, m), {
         id: o.id,
         meta: this.optionMeta(o, foeTypes),

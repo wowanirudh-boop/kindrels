@@ -111,6 +111,7 @@ export class BattleView {
     this.hud = new BattleHud(this.kit, {
       pickTarget: (ref) => this.panel.pickTarget(ref),
       moveName: (id) => this.moveName(id),
+      sheetClosed: () => this.panel.refocus(),
     });
     this.hud.trainerBattle = o.setup.sides[1].trainerId !== undefined;
     if (o.xp) {
