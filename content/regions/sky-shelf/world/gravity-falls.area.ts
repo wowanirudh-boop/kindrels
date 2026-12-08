@@ -59,6 +59,8 @@ export const AREA = defineArea({
   seams: [{ edge: 'down', areaId: 'undershore', offset: 0, range: [10, 31] }],
   objects: [
     // NPC-REGION: living NPCs (gifts, the tutor, the quest, pickups)
+    // TOWNLIFE: the route's story beat (content/regions/sky-shelf/world/townlife.ts).
+    { kind: 'npc', id: 'warden-scout', x: 14, y: 10, facing: 'left' },
     pickup(38, 17, 'deep-salve'),
     pickup(26, 3, 'remedy-tonic', { hidden: true }),
     { kind: 'npc', id: 'falls-hiker', x: 11, y: 5, facing: 'down' },

@@ -58,6 +58,9 @@ export const AREA = defineArea({
   seams: [{ edge: 'left', areaId: 'anchorrest', offset: 0, range: [12, 18] }],
   objects: [
     // NPC-REGION: living NPCs (gifts, the tutor, the quest, pickups)
+    // TOWNLIFE: the route's story beat (content/regions/sky-shelf/world/townlife.ts).
+    { kind: 'npc', id: 'kite-chaser', x: 23, y: 9, facing: 'left' },
+    { kind: 'npc', id: 'grey-coat', x: 31, y: 24, facing: 'left' },
     { kind: 'npc', id: 'sink-surveyor', x: 50, y: 17, facing: 'left' },
     pickup(41, 4, 'deep-salve'),
     pickup(14, 4, 'keen-orb', { hidden: true }),
