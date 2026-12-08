@@ -2,6 +2,19 @@
 
 Owner decision 2026-12-09 ("1+2"): the game is skill-based. Every hall master, rival, faction leader, councillor and champion runs a distinct game plan, and each hall's trial teaches the counter. This track owns the shared parts: the plan contract, plan-aware AI, the skill-gap harness, the rivals and the council.
 
+## Commits for region tracks
+
+- Contract and harness (milestone 1): `1247345a`.
+- Rival and council plans, plan kits, weather renewal (milestone 2): `a3ef28c8`.
+- Brace protection (milestone 3): `7d196b22`.
+- Authored moves as a priority list (milestone 4): the head after `7d196b22` on `claude/leaders-core`.
+
+## Milestone 4: authored moves scale with level (LEADERS-TERRACE's request, taken)
+
+Authored `TeamMemberTemplate.moves` are now a **priority list** (`npcMoves` in `src/engine/trainers/buildTeam.ts`), from kit tier 2 as before. The builder drops an authored move the form learns only above its level, or one its anatomy forbids, and keeps the rest in order. Moves outside the learnset, such as manual or coverage moves, stay. The level moveset refills the slots of the dropped ones; the list's length (at most 4) is kept, so list four moves to get four. One list therefore scales from k 0 to k 7: a level-8 Kindrel never carries a level-50 move, and at high k it still gets four strong moves. No trainer authored moves before this change, so no existing battle moves. Test: `tests/sim/trainers/authored-moves.test.ts`.
+
+Recommended for a plan: list the weather move and the sweeper's set-up move first in `moves`, or leave `moves` unset and let `planKitMoves` slot the plan's key moves. With authored moves, `planKitMoves` is not applied: the authored list is the plan's choice.
+
 ## Milestone 1: contract and harness
 
 Done:
