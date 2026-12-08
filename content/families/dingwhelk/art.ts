@@ -1,9 +1,9 @@
-import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import type { FormArtModule } from '../../../src/contracts/art';
 import { ca, ci, el, form, ln, lw, motion, pa, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'dingwhelk';
-/** Periwinkle body, hammered brass shell, bronze bowl rims, pale striker pad. */
-const palette = { base: '#6B8CC4', second: '#D9A441', accent: '#9A6428', extra: '#D7E0F4' };
+/** Verdigris-green body, hammered bronze bell shell, dark bronze bowl rims, pale striker pad. */
+const palette = { base: '#78C2A4', second: '#D48C45', accent: '#7A4520', extra: '#E6F0D6' };
 const mo = motion('breathe', 'slam', 0.35, 0.025);
 type P = [number, number, number];
 type XY = [number, number];
@@ -30,78 +30,74 @@ const foot = (pts: P[], neck: XY[], sole: [number, number]) =>
   );
 
 /** The whorl seam: a spiral winding in from radius r around c. */
-const spiral = (c: XY, r: number, a0: number, turns = 1.5) => {
+const spiral = (c: XY, r: number, a0: number, turns = 1.6) => {
   const p: string[] = [];
-  for (let i = 0; i <= 24; i++) {
-    const t = i / 24;
-    const [x, y] = at(c, r * (1 - 0.8 * t), a0 + t * turns * 360);
+  for (let i = 0; i <= 26; i++) {
+    const t = i / 26;
+    const [x, y] = at(c, r * (1 - 0.82 * t), a0 + t * turns * 360);
     p.push(`${Math.round(x)} ${Math.round(y)}`);
   }
-  return lw(`M${p.join('L')}`, 0.9);
-};
-
-/** A raised bowl-rim ridge running along the whorl (an arc band in bronze). */
-const ridge = (c: XY, r: number, a0: number, a1: number, w: number): Prim => {
-  const pts: P[] = [];
-  for (let i = 0; i <= 5; i++) {
-    const [x, y] = at(c, r, a0 + ((a1 - a0) * i) / 5);
-    pts.push([x, y, w]);
-  }
-  return sub(pa('accent', tube(pts)), 0.5);
+  return lw(`M${p.join('L')}`, 1);
 };
 
 /**
- * A coiled brass shell tilted back over the body: spire whorls, the body whorl with its seam and
- * growth lines, and the aperture lip flaring into a bronze singing-bowl rim at the front.
+ * The bell shell: a whelk shell grown into a hand-bell. The crown is the coiled whorl (a raised
+ * spiral boss), the sides drop to a waist and flare out into a bronze singing-bowl rim at the
+ * mouth. Ridges are rim bands up the bell, one more per stage. `rot` tilts the bell about its rim.
  */
-function shell(
-  c: XY,
-  r: number,
-  spire: [number, number],
-  ridges: [number, number, number][],
-  lip: XY,
-  rot = 0,
-) {
-  const [len, seams] = spire;
-  const b = at(c, r * 0.42, 238 + rot);
-  const t = at(b, len, 236 + rot);
+function shell(base: XY, w: number, h: number, ridges: number[], rot = 0) {
+  const ca0 = Math.cos((rot * Math.PI) / 180);
+  const sa0 = Math.sin((rot * Math.PI) / 180);
+  const T = (u: number, v: number): XY => [r1(base[0] + u * ca0 - v * sa0), r1(base[1] + u * sa0 + v * ca0)];
+  const P = (u: number, v: number) => T(u, v).join(' ');
+  const hw = w / 2;
+  const body = [
+    `M${P(-hw, 0)}`,
+    `C${P(-hw * 0.72, -h * 0.06)} ${P(-hw * 0.54, -h * 0.16)} ${P(-hw * 0.52, -h * 0.42)}`,
+    `C${P(-hw * 0.5, -h * 0.8)} ${P(-hw * 0.4, -h * 1.0)} ${P(0, -h)}`,
+    `C${P(hw * 0.4, -h * 1.0)} ${P(hw * 0.5, -h * 0.8)} ${P(hw * 0.52, -h * 0.42)}`,
+    `C${P(hw * 0.54, -h * 0.16)} ${P(hw * 0.72, -h * 0.06)} ${P(hw, 0)}`,
+    `Q${P(0, h * 0.1)} ${P(-hw, 0)}Z`,
+  ].join('');
+  const boss = T(hw * 0.04, -h * 0.66);
+  const bossR = r1(Math.min(hw * 0.5, h * 0.3));
+  const band = (v: number, k: number) => {
+    const half = hw * k;
+    const pts: P3[] = [];
+    for (let i = 0; i <= 6; i++) {
+      const u = -half + (2 * half * i) / 6;
+      const sag = h * 0.05 * (1 - (u / half) * (u / half));
+      pts.push([...T(u, v + sag), 7] as P3);
+    }
+    return sub(pa('accent', tube(pts)), 0.5);
+  };
+  const widthAt = (v: number) => 0.52 + 0.48 * Math.max(0, 1 + v / (h * 0.2)) ** 2;
   return px(
     'shell',
     'body',
     3,
     { surface: 'metal', role: 'hook' },
+    pa('second', body),
+    sub(ci('second', boss[0], boss[1], bossR), 0.5),
+    spiral(boss, bossR * 0.86, -40 + rot),
+    ...ridges.map((v) => band(-h * v, v > 0.3 ? 0.5 : widthAt(-h * v) * 0.95)),
+    ...[
+      [-0.32, -0.28],
+      [0.34, -0.22],
+      [-0.22, -0.9],
+      [0.3, -0.86],
+    ].map(([u = 0, v = 0]) => {
+      const q = T(hw * u, h * v * 0.5);
+      return sub(ci('second', q[0], q[1], 7), 0.35);
+    }),
     pa(
-      'second',
-      (() => {
-        const w = r * 0.74;
-        const p1 = at(b, w, 152 + rot);
-        const p2 = at(b, w, 332 + rot);
-        const m1 = at(at(b, len * 0.45, 236 + rot), w * 0.8, 152 + rot);
-        const m2 = at(at(b, len * 0.45, 236 + rot), w * 0.8, 332 + rot);
-        return `M${p1[0]} ${p1[1]}Q${m1[0]} ${m1[1]} ${t[0]} ${t[1]}Q${m2[0]} ${m2[1]} ${p2[0]} ${p2[1]}Z`;
-      })(),
+      'accent',
+      `M${P(-hw - 4, 2)}Q${P(0, h * 0.16)} ${P(hw + 4, 2)}Q${P(hw * 0.9, -h * 0.07)} ${P(hw * 0.72, -h * 0.1)}Q${P(0, -h * 0.02)} ${P(-hw * 0.72, -h * 0.1)}Q${P(-hw * 0.9, -h * 0.07)} ${P(-hw - 4, 2)}Z`,
     ),
-    ...Array.from({ length: seams }, (_, i) => {
-      const q = 0.5 + (0.4 * (i + 1)) / (seams + 1);
-      const m = at(b, len * q, 236 + rot);
-      const w = r * 0.74 * (1 - q) * 1.5;
-      const a = at(m, w, 152 + rot);
-      const z = at(m, w, 332 + rot);
-      return lw(`M${a[0]} ${a[1]}Q${r1(m[0] + 5)} ${r1(m[1] + 4)} ${z[0]} ${z[1]}`, 0.7);
-    }),
-    el('second', c[0], c[1], r * 1.04, r, -15 + rot),
-    spiral([c[0] - r * 0.18, c[1] - r * 0.16], r * 0.8, -30 + rot),
-    ...[200, 240, 290].map((a0) => {
-      const a = a0 + rot;
-      const [x0, y0] = at(c, r * 0.97, a);
-      const [x1, y1] = at(c, r * 0.72, a + 8);
-      return lw(`M${x0} ${y0}L${x1} ${y1}`, 0.6);
-    }),
-    ...ridges.map(([rr, a0, a1]) => ridge([c[0] - r * 0.1, c[1] - r * 0.1], r * rr, a0 + rot, a1 + rot, 7.5)),
-    sub(el('accent', lip[0], lip[1], r * 0.24, r * 0.56, 22), 0.55),
-    sub(el('second', lip[0] - r * 0.04, lip[1] + 1, r * 0.12, r * 0.42, 22), 0.4),
+    lw(`M${P(-hw * 0.9, -2)}Q${P(0, h * 0.09)} ${P(hw * 0.9, -2)}`, 0.6),
   );
 }
+type P3 = [number, number, number];
 
 /** The mantle edge under the shell: a soft rim of body with a scalloped skirt seam. */
 const mantle = (x0: number, x1: number, y: number) => {
@@ -160,7 +156,7 @@ const dingwhelk = form({
       [[60, -36]],
       [-64, 40],
     ),
-    shell([-14, -86], 62, [46, 1], [], [38, -54], 24),
+    shell([-12, -22], 124, 124, [], -8),
     mantle(-70, 18, -28),
     head(82, -58, 32, [
       [74, -112],
@@ -173,7 +169,7 @@ const dingwhelk = form({
   center: [-14, -76],
   motion: mo,
   anatomy: ['shell', 'noLegs'],
-  hook: 'a coiled hammered-brass shell whose lip flares into a singing-bowl rim',
+  hook: 'a hammered bronze bell for a shell, its crown a coiled whorl and its mouth a flared singing-bowl rim',
   batch: 'p03',
   k: 1.04,
   dx: -10,
@@ -181,8 +177,8 @@ const dingwhelk = form({
 });
 
 /** Stage 2: stretched out in a long glide, shell laid back, neck lifted high and reaching forward. */
-const dinbellow = form({
-  id: 'dinbellow',
+const dingchime = form({
+  id: 'dingchime',
   family,
   plan: 'shelled',
   cls: 'm',
@@ -207,7 +203,7 @@ const dinbellow = form({
       ],
       [-112, 56],
     ),
-    shell([-52, -82], 58, [80, 2], [[1.0, 190, 300]], [-2, -50], -34),
+    shell([-42, -46], 124, 128, [0.42], -38),
     mantle(-100, 0, -30),
     head(120, -130, 29, [
       [110, -190],
@@ -220,7 +216,7 @@ const dinbellow = form({
   center: [-40, -70],
   motion: mo,
   anatomy: ['shell', 'noLegs'],
-  hook: 'a coiled brass shell laid back with a second flared bowl-rim ridge along the whorl',
+  hook: 'the bell shell laid back like a horn, with a second bowl-rim ridge around its waist',
   batch: 'p03',
   k: 0.76,
   dx: -2,
@@ -272,17 +268,7 @@ const dingthrum = form({
       ],
       [-30, 70],
     ),
-    shell(
-      [4, -150],
-      66,
-      [110, 3],
-      [
-        [1.0, 185, 300],
-        [0.62, 200, 320],
-      ],
-      [52, -100],
-      34,
-    ),
+    shell([0, -40], 136, 178, [0.36, 0.62], 6),
     mantle(-48, 40, -46),
     head(106, -238, 33, [
       [96, -306],
@@ -295,7 +281,7 @@ const dingthrum = form({
   center: [10, -140],
   motion: motion('breathe', 'slam', 0.3, 0.025),
   anatomy: ['shell', 'noLegs', 'tail'],
-  hook: 'reared tall, a skyward coiled brass spire with flared bowl-rim ridges; the foot cocks a padded striker club',
+  hook: 'reared tall beside a taller bell shell with two rim ridges; the foot cocks a padded striker club',
   batch: 'p03',
   k: 0.72,
   dx: -2,
@@ -304,5 +290,5 @@ const dingthrum = form({
 
 export default {
   provenance: provenance('content/families/dingwhelk/brief.ts', 'p03', 1),
-  arts: [dingwhelk, dinbellow, dingthrum],
+  arts: [dingwhelk, dingchime, dingthrum],
 } satisfies FormArtModule;

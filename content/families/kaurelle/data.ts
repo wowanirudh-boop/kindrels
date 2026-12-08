@@ -255,7 +255,7 @@ export const FAMILY = defineFamily(
       {
         formId: 'kaurelle',
         habitats: ['glacier ice field', 'heath and moor', 'pine islands'],
-        climates: ['cold', 'hot', 'plains'],
+        climates: ['cold', 'plains'],
         underground: false,
       },
     ],

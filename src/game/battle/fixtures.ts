@@ -232,12 +232,25 @@ export interface FixtureOptions {
   seed: number;
   /** The player's lead starts with this much stamina (to show disabled Moves). */
   leadStamina?: number;
+  /**
+   * The opposing trainers' ids (default: the fixture rival). Any id works: one in the trainer
+   * data dresses its bust as in the overworld, others are dressed by their id's words. A second
+   * id needs the doubles format and is ignored otherwise.
+   */
+  trainerIds?: readonly string[];
+  /** A cooperative partner on the player's side (doubles only; ignored in singles). */
+  allyId?: string;
 }
 
 export const FIXTURE_TRAINER = trainerId('fixture-rival');
 export const FIXTURE_PLAYER_TEAM = ['glasstorm', 'brimboil', 'stiltsprout', 'pennantom'];
 export const FIXTURE_FOE_TEAM = ['spirewhal', 'hushfang', 'seedroller'];
 export const FIXTURE_WILD = 'vaultmanta';
+
+function fixtureTrainers(o: FixtureOptions) {
+  const ids = (o.trainerIds ?? []).filter(Boolean).slice(0, o.format === 'doubles' ? 2 : 1);
+  return ids.length > 0 ? ids.map((id) => trainerId(id)) : [FIXTURE_TRAINER];
+}
 
 /** The fixture request (C9) and its setup, through the launcher. */
 export function fixtureBattle(
@@ -262,7 +275,10 @@ export function fixtureBattle(
             period: 'day',
           },
         }
-      : { trainerIds: [FIXTURE_TRAINER] }),
+      : { trainerIds: fixtureTrainers(o) }),
+    ...(o.kind === 'trainer' && o.allyId && o.format === 'doubles'
+      ? { allyTrainerId: trainerId(o.allyId) }
+      : {}),
   };
   const deps: LaunchDeps = {
     seed: o.seed,
@@ -281,7 +297,10 @@ export function fixtureBattle(
     },
     trainerSide: (id): SideSetup => ({
       trainerId: id,
-      roster: FIXTURE_FOE_TEAM.map((f, i) => fixtureKindrel(f, `f${i}-${f}`, 17, data)),
+      // Two trainers on one side need distinct uids; the default rival keeps its plain ones.
+      roster: FIXTURE_FOE_TEAM.map((f, i) =>
+        fixtureKindrel(f, `${id === FIXTURE_TRAINER ? '' : `${id}-`}f${i}-${f}`, 17, data),
+      ),
       controllers: [`npc:${id}`],
       callIds: [callId('rally')],
     }),

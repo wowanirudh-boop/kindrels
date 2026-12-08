@@ -1039,5 +1039,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   lomstack:
     'A great gull banking with both wings spread wide. Fishers read the weather from the stacks: when the Lomstacks bank low, a storm is a day out.',
   lomhollow:
-    'Settles low into a flat-bottomed ground gull with an umber back and digging claws. Fishers read the weather from the stacks: when the Lomstacks bank low, a storm is a day out.',
+    'Settles low into a flat-bottomed ground gull, still white with a turf-dulled slate back, soil caked up its belly and digging claws. Fishers read the weather from the stacks: when the Lomstacks bank low, a storm is a day out.',
 };

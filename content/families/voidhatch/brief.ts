@@ -4,13 +4,13 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('voidhatch'),
-  version: 2,
+  version: 3,
   concept:
-    'A wolf spider mother of the red-rock desert burrows: a stout, hairy, rust-umber hunter with two big forward eyes that drags a round pale egg sac behind it from its spinnerets. Grown, it rears at the rim of its burrow with its front legs raised, its back heaped with riding spiderlings.',
+    'A wolf spider mother of the red-rock desert burrows: a stout, hairy, mid-grey hunter banded in cream with two big forward eyes that drags a round pale egg sac behind it from its spinnerets. Grown, it rears at the rim of its burrow with its front legs raised, its back heaped with riding spiderlings.',
   inspiration: [
     'wolf spiders: stout hairy hunters with a large forward pair of eyes, a pale stripe down the carapace and burrows in open ground',
     'female wolf spiders, which drag their round egg sac from the spinnerets and later carry the hatched spiderlings on their back',
-    'red-rock desert sand and rust-stained stone',
+    'red-rock desert sand and grey weathered stone',
   ],
   catalog: { kind: 'exclusive', home: 'first-wilds', regions: ['first-wilds'] },
   habitats: ['First Wilds red-rock desert burrows', 'primordial caverns (shallow upper tunnels)'],
@@ -18,18 +18,19 @@ export const brief: FamilyBrief = {
   motion:
     'breathe idle; Voidhatch pounces from a low crouch, Voidcradle lunges down from its rearing pose at the burrow rim',
   typeLogic:
-    'Terra: a ground hunter that digs a burrow in the red-rock sand, coloured like rust-stained stone with a sand stripe. Dark: a night hunter that waits in the dark of its burrow, with big dark eyes and amber fangs.',
-  palette: { base: '#7E4A30', second: '#DCC08F', accent: '#F0A830', extra: '#2E1E16' },
+    'Terra: a ground hunter that digs a burrow in the red-rock sand, coloured like grey weathered stone with a cream stripe and a warm sand-dusted underside. Dark: a night hunter that waits in the dark of its burrow, with big dark eyes and sand-coloured fangs.',
+  palette: { base: '#686460', second: '#EEE4CA', accent: '#D6A464', extra: '#262422' },
   typeCueSlot: 'second',
   shapeCues: {
-    terra: 'sand stripe and sand chevrons on rust-umber, a dark burrow mouth under Voidcradle',
-    dark: 'two big dark forward eyes, a burrow-dark hole, amber fangs glinting',
+    terra:
+      'a warm sand underside to the abdomen, cream stripe and chevrons on mid grey, a dark burrow mouth under Voidcradle',
+    dark: 'two big dark forward eyes, a burrow-dark hole, charcoal-grey body',
   },
-  hook: 'a stout rust-umber wolf spider dragging a round pale egg sac at its spinnerets',
+  hook: 'a stout mid-grey, cream-banded wolf spider dragging a round pale egg sac at its spinnerets',
   anchors: [
-    'stout rust-umber body with a sand stripe down the carapace and sand chevrons on the abdomen',
-    'bent, splayed legs with sand bands below the knee',
-    'two big dark eyes facing forward, amber fangs',
+    'stout mid-grey body with a cream stripe down the carapace and cream chevrons on the abdomen',
+    'bent, splayed legs with cream bands below the knee',
+    'two big dark eyes facing forward, sand-coloured fangs',
   ],
   eyes: 'two big dark bead eyes on the front of the head, facing forward',
   stages: [
@@ -60,7 +61,7 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Roster: Mudlid is the trapdoor spider with a stone lid (lighter ochre); Tenebrit is the plum harvestman. This line is darker rust-umber, never plum, and carries an egg sac, then spiderlings.',
+    'Roster: Mudlid is the trapdoor spider with a stone lid (lighter ochre); Tenebrit is the soot-black harvestman. This line is mid grey with cream banding (never brown, never plum, no yellow; Tenebrit is soot black with sulphur yellow) and carries an egg sac, then spiderlings.',
     'Archetypes avoided: a green and yellow striped spider with a horn and a face pattern on its back; a red and purple long-legged spider with a horn; a water spider with a bubble on its head. No raised tail: it must never read as a scorpion.',
   ],
   nameNotes:

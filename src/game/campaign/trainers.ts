@@ -9,9 +9,16 @@
  *   (`./halls.ts`): it checks the hall order and the hall party, battles (`hall` kind) and
  *   awards the crest.
  * - No battle starts before a partner has chosen the player (story bible §3).
+ * - Sight lines: every placed trainer but a hall master challenges a player who steps into
+ *   its line of sight (`sight` triggers, `campaignSightTriggers`): straight ahead in its
+ *   authored facing, up to `SIGHT_RANGE` tiles, stopping at the first wall or the area's edge.
+ *   A hall master waits on the dais to be talked to (the hall order and party checks).
+ * - No rematches: a beaten trainer stays beaten (design document §10 and §23: trainer
+ *   rematches are deferred to New Game Plus; T24 defines none).
  */
 import type { FlagId, RegionId } from '../../contracts/ids';
 import type { TrainerDef } from '../../contracts/trainer';
+import { type CompiledArea, DIR_DELTA, flagsAt, inBounds, TILE_FLAGS } from '../../engine/world/format';
 import { trainerDefeatedFlag } from '../../engine/world/travel';
 import { STARTER_FLAG } from '../slice/world';
 import { hallOfTrainer, regionPacks, type TrainerPlacement } from './regions';
@@ -41,6 +48,9 @@ export interface CampaignTrigger {
   region: RegionId | 'hub';
   script: readonly Cmd[];
 }
+
+/** The area object a trainer stands as: its own NPC, or the world's person it is. */
+export const npcOf = (trainerId: string, p: Pick<TrainerPlacement, 'npcId'>): string => p.npcId ?? trainerId;
 
 export const speakerOf = (t: Pick<TrainerDef, 'title' | 'name'>): string =>
   t.title ? `${t.title} ${t.name}` : t.name;
@@ -72,7 +82,7 @@ function trainerTrigger(def: TrainerDef, p: TrainerPlacement, region: RegionId):
     id: `campaign-trainer-${def.id}`,
     on: 'interact',
     areaId: p.areaId,
-    target: def.id,
+    target: npcOf(def.id, p),
     region,
     script: [ifCmd(beaten, [say(speaker, after)], [ifCmd(STARTER_FLAG, fight, [say(speaker, NO_PARTNER)])])],
   };
@@ -118,14 +128,100 @@ export function campaignPlacements(tileFor?: TileFinder): Map<string, NpcObject[
   const out = new Map<string, NpcObject[]>();
   const placed = placedTrainers();
   const add = (areaId: string, o: NpcObject) => out.set(areaId, [...(out.get(areaId) ?? []), o]);
+  // A trainer the world already placed as a person (`npcId`) needs no NPC of its own.
   for (const { placement: p } of placed)
-    if (p.x !== undefined && p.y !== undefined)
+    if (!p.npcId && p.x !== undefined && p.y !== undefined)
       add(p.areaId, { kind: 'npc', id: p.trainerId, x: p.x, y: p.y, facing: p.facing });
   if (tileFor)
     for (const { placement: p } of placed) {
-      if (p.x !== undefined && p.y !== undefined) continue;
+      if (p.npcId || (p.x !== undefined && p.y !== undefined)) continue;
       const tile = tileFor(p.areaId, out.get(p.areaId) ?? []);
       if (tile) add(p.areaId, { kind: 'npc', id: p.trainerId, ...tile });
     }
   return out;
+}
+
+/** How far a trainer sees, in tiles (T24 gives no ranges; track I6 decision 19). */
+export const SIGHT_RANGE = 4;
+
+/**
+ * The tiles a trainer at (x, y) facing `facing` sees: straight ahead, up to `SIGHT_RANGE`,
+ * stopping before the first solid tile or the area's edge. Its length is the sight range used.
+ */
+export function sightLine(
+  area: CompiledArea,
+  o: { x: number; y: number; facing: NpcObject['facing'] },
+): { x: number; y: number }[] {
+  const { dx, dy } = DIR_DELTA[o.facing];
+  const out: { x: number; y: number }[] = [];
+  for (let i = 1; i <= SIGHT_RANGE; i++) {
+    const x = o.x + dx * i;
+    const y = o.y + dy * i;
+    if (!inBounds(area, x, y) || (flagsAt(area, x, y) & TILE_FLAGS.SOLID) !== 0) break;
+    out.push({ x, y });
+  }
+  return out;
+}
+
+export interface SightTrigger {
+  id: string;
+  on: 'sight';
+  areaId: string;
+  actor: string;
+  range: number;
+  region: RegionId | 'hub';
+  when: string;
+  script: readonly Cmd[];
+}
+
+/**
+ * The sight triggers of every placed trainer that challenges on sight, read from the compiled
+ * areas (so a trainer the game placed itself, such as the Fjord Isles', sees from where it
+ * stands). Ready only while the trainer is unbeaten and the player has a partner.
+ */
+export function campaignSightTriggers(lookup: (areaId: string) => CompiledArea | undefined): SightTrigger[] {
+  const out: SightTrigger[] = [];
+  for (const { def, placement, region } of placedTrainers()) {
+    if (hallOfTrainer(def.id)?.hallMasterId === def.id) continue;
+    const area = lookup(placement.areaId);
+    const actor = npcOf(def.id, placement);
+    const o = area?.objects.find((x) => x.kind === 'npc' && x.id === actor);
+    if (!area || o?.kind !== 'npc') continue;
+    const range = sightLine(area, { x: o.x, y: o.y, facing: o.facing ?? 'down' }).length;
+    if (range === 0) continue;
+    const speaker = speakerOf(def);
+    out.push({
+      id: `campaign-sight-${def.id}`,
+      on: 'sight',
+      areaId: placement.areaId,
+      actor,
+      range,
+      region,
+      when: `!${trainerDefeatedFlag(def.id)} && ${STARTER_FLAG}`,
+      script: [
+        { cmd: 'emote', actor, emote: '!' },
+        say(speaker, def.intro.join(' ')),
+        {
+          cmd: 'battle',
+          trainer: def.id,
+          kind: 'trainer',
+          format: def.format,
+          win: [say(speaker, def.defeat.join(' '))],
+          lose: [say(speaker, 'Better luck next time.')],
+        },
+      ],
+    });
+  }
+  return out;
+}
+
+/**
+ * The trainers that stand as a person the world placed (`npcId`), as the actor stage's
+ * `registerTrainers` takes them: under the area object's id, so it dresses that person as the
+ * trainer (C1's stage resolves trainers by NPC id).
+ */
+export function aliasedTrainers(): { def: TrainerDef; npcId: string }[] {
+  return placedTrainers().flatMap(({ def, placement }) =>
+    placement.npcId ? [{ def, npcId: placement.npcId }] : [],
+  );
 }

@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/bloomote/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -506,5 +506,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   bloomote:
     'A moon jellyfish that drifts through the reed fog above the water; the ring of four glowing crescents seen through its bell looks like a dreaming eye and lulls whatever watches it.',
   bloomjelly:
-    'The bell deepens into a tall dome with a visible inner bell. Reed cutters who stare too long at a Bloomjelly wake up on the bank at noon with a full basket and no memory of cutting.',
+    'The bell flattens into a much wider moon-jelly saucer, tilted in a gliding pulse. Reed cutters who stare too long at a Bloomjelly wake up on the bank at noon with a full basket and no memory of cutting.',
 };

@@ -744,7 +744,8 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   hailcub:
     'A ratel-like digger that eats fallen meteorites: its pale back mantle sets into pitted iron-stone plates flecked with star dots.',
-  hailbrawn: 'A low brawler stance, head lowered and forepaws splayed.',
+  hailbrawn:
+    'A lunging brawler stance: the shoulders hunch into a raised hump ridged with five plates, the longer snout swings low and forward and the hind legs drive back.',
   hailcrater:
-    'Stands tall at the shoulder on long straight forelegs under a towering hump scarred with ringed impact craters. Stargazers follow a Hailcrater after a meteor shower: it always reaches the fallen stone first.',
+    'Rears up on its hind legs, forepaws raised with huge claws and head high. Stargazers follow a Hailcrater after a meteor shower: it always reaches the fallen stone first.',
 };

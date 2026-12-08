@@ -60,10 +60,18 @@ function billCasque(o: XY, ang: number, s: number, casque: 'nub' | 'block') {
     `${Math.round(o[0] + (c * u - n * v) * s)} ${Math.round(o[1] + (n * u + c * v) * s)}`;
   const path = (pts: string) =>
     pts.replace(/\{(-?[\d.]+),(-?[\d.]+)\}/g, (_, u, v) => ` ${P(Number(u), Number(v))} `);
-  const bill = pa('second', path('M{-6,-16}C{40,-18}{82,-8}{108,16}C{82,8}{40,8}{-6,18}Z'));
-  const seam = lw(path('M{0,2}Q{50,2}{100,12}'), 0.7);
+  // Toothed cutting edge: notches along the upper mandible's lower edge, tip to base.
+  let teeth = '';
+  for (let u = 88; u >= 4; u -= 14) teeth += `L{${u},${4 + u * 0.1}}L{${u - 7},${11 + u * 0.1}}`;
+  // A biting gape: dark mouth between the toothed upper mandible and a dropped lower jaw.
+  const gape = pa('base', path('M{-6,0}L{90,10}L{90,28}L{-6,28}Z'));
+  const bill = pa('second', path(`M{-6,-16}C{40,-18}{82,-8}{108,16}${teeth}L{-6,4}Z`));
+  const jaw = pa('second', path('M{-6,14}C{30,18}{62,22}{90,25}Q{100,30}{90,36}C{66,38}{30,38}{-6,32}Z'));
+  const seam = lw(path('M{0,-6}Q{50,-6}{96,10}'), 0.7);
   if (casque === 'nub')
     return [
+      gape,
+      jaw,
       bill,
       seam,
       sub(
@@ -76,6 +84,8 @@ function billCasque(o: XY, ang: number, s: number, casque: 'nub' | 'block') {
       mk(pa('accent', path('M{-12,-46}L{8,-46}L{8,-10}L{-12,-10}Z'))),
     ];
   return [
+    gape,
+    jaw,
     bill,
     seam,
     pa('extra', path('M{-8,-14}L{-6,-54}C{8,-62}{44,-62}{62,-54}L{66,-14}C{40,-20}{16,-20}{-8,-14}Z')),
@@ -139,7 +149,7 @@ const whambud = form({
   mouth: [140, -124],
   center: [-6, -90],
   motion: motion('bob', 'lunge', 0.5, 0.04),
-  anatomy: ['beak', 'wings', 'legs', 'tail', 'claws'],
+  anatomy: ['beak', 'wings', 'legs', 'tail', 'jaws', 'claws'],
   hook: 'a dark downy chick with a heavy ivory bill and a bare stubby casque nub on top',
   k: 0.88,
   dx: -8,
@@ -263,7 +273,7 @@ const whamdome = form({
   mouth: [176, -26],
   center: [0, -168],
   motion: motion('hover', 'slam', 0.35, 0.03),
-  anatomy: ['beak', 'wings', 'legs', 'tail', 'claws'],
+  anatomy: ['beak', 'wings', 'legs', 'tail', 'jaws', 'claws'],
   hook: 'dives head-down behind a solid ivory-and-red block casque, its long banded tail streaming behind',
   k: 0.52,
   dx: 12,

@@ -89,6 +89,7 @@ export const SKY_SHELF_HABITATS: readonly HabitatDef[] = [
       slot('prowlasp', L.meadow),
       slot('tombcarp', L.meadow, { periods: ['evening', 'night'], rarity: 'uncommon' }),
       slot('tenebrit', L.meadow, { periods: ['evening', 'night'], rarity: 'uncommon' }),
+      slot('umbersnout', L.meadow),
     ],
   },
   {
@@ -200,6 +201,7 @@ export const SKY_SHELF_HABITATS: readonly HabitatDef[] = [
       slot('revclick', L.lee),
       slot('jotquoll', L.lee, uncommon),
       slot('jetwisp', L.lee),
+      slot('jagscale', L.lee),
     ],
   },
   {
@@ -281,7 +283,7 @@ export const SKY_SHELF_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('pugrill', L.undershore),
+      slot('pugstilt', L.undershore),
       slot('lazepup', L.undershore),
       slot('tinsbill', L.undershore, uncommon),
       slot('rheokit', L.undershore, rare),
@@ -308,11 +310,7 @@ export const SKY_SHELF_HABITATS: readonly HabitatDef[] = [
     biome: 'lava-tube galleries',
     underground: true,
     method: 'walk',
-    slots: [
-      slot('phosella', L.coreUpper),
-      slot('tektibun', L.coreUpper, uncommon),
-      slot('oasthatch', L.coreUpper, uncommon),
-    ],
+    slots: [slot('phosella', L.coreUpper), slot('oasthatch', L.coreUpper, uncommon)],
   },
   {
     id: 'core-upper-dig' as HabitatId,
@@ -321,7 +319,7 @@ export const SKY_SHELF_HABITATS: readonly HabitatDef[] = [
     biome: 'hollow core dig chamber, upper',
     underground: true,
     method: 'dig',
-    slots: [slot('hailcub', L.coreUpper), slot('rusefist', L.coreUpper, uncommon)],
+    slots: [slot('hailcub', L.coreUpper)],
   },
   {
     id: 'core-heart-galleries' as HabitatId,
@@ -334,7 +332,6 @@ export const SKY_SHELF_HABITATS: readonly HabitatDef[] = [
       slot('pebblume', L.coreHeart),
       slot('asterfist', L.coreHeart, uncommon),
       slot('newtflick', L.coreHeart),
-      slot('irnscute', L.coreHeart, uncommon),
     ],
   },
   {
@@ -344,11 +341,7 @@ export const SKY_SHELF_HABITATS: readonly HabitatDef[] = [
     biome: 'hollow core dig chamber, heart',
     underground: true,
     method: 'dig',
-    slots: [
-      slot('loamsnout', L.coreHeart),
-      slot('cragpup', L.coreHeart),
-      slot('riftspin', L.coreHeart, uncommon),
-    ],
+    slots: [slot('asterfist', L.coreHeart, uncommon), slot('newtflick', L.coreHeart)],
   },
   {
     id: 'core-root-galleries' as HabitatId,
@@ -357,11 +350,7 @@ export const SKY_SHELF_HABITATS: readonly HabitatDef[] = [
     biome: 'wet root galleries',
     underground: true,
     method: 'walk',
-    slots: [
-      slot('pendusk', L.coreRoot),
-      slot('oozeskip', L.coreRoot),
-      slot('cowlwhip', L.coreRoot, uncommon),
-    ],
+    slots: [slot('pendusk', L.coreRoot), slot('oozeskip', L.coreRoot), slot('nimbdip', L.coreRoot, uncommon)],
   },
   {
     id: 'core-root-dig' as HabitatId,
@@ -370,11 +359,7 @@ export const SKY_SHELF_HABITATS: readonly HabitatDef[] = [
     biome: 'hollow core dig chamber, roots',
     underground: true,
     method: 'dig',
-    slots: [
-      slot('umbersnout', L.coreRoot),
-      slot('jagscale', L.coreRoot),
-      slot('puddlop', L.coreRoot, uncommon),
-    ],
+    slots: [slot('oozeskip', L.coreRoot), slot('nimbdip', L.coreRoot, uncommon)],
   },
 ];
 
@@ -384,11 +369,6 @@ export const SKY_SHELF_HABITATS: readonly HabitatDef[] = [
  */
 export const SKY_SHELF_CLIMATE_EXCEPTIONS: readonly { formId: FormId; habitatId: HabitatId; why: string }[] =
   [
-    {
-      formId: 'ulubell' as FormId,
-      habitatId: 'shard-fields' as HabitatId,
-      why: 'Sky Shelf shattered island ruins',
-    },
     {
       formId: 'purlgob' as FormId,
       habitatId: 'falls-pool' as HabitatId,
@@ -404,11 +384,6 @@ export const SKY_SHELF_CLIMATE_EXCEPTIONS: readonly { formId: FormId; habitatId:
       formId: 'pendusk' as FormId,
       habitatId: 'core-root-galleries' as HabitatId,
       why: 'the shaded undersides of the islands',
-    },
-    {
-      formId: 'umbersnout' as FormId,
-      habitatId: 'core-root-dig' as HabitatId,
-      why: 'the root-hung undersides of Sky Shelf islands',
     },
   ];
 
@@ -436,7 +411,7 @@ export const SKY_SHELF_CATALOG: RegionCatalog = {
     'pagofin',
     'pagofloe',
     'pagorime',
-    'pugrill',
+    'pugstilt',
     'pugstrike',
     'pugmauler',
     'poxpuff',
@@ -475,7 +450,7 @@ export const SKY_SHELF_CATALOG: RegionCatalog = {
     'rillseal',
     'rushdiver',
     'rheoblaze',
-    'ulucairn',
+    'ulufrond',
     'ursabrawl',
     'rivscry',
     'ruckpetal',
@@ -552,7 +527,7 @@ export const SKY_SHELF_CATALOG: RegionCatalog = {
     'jetswift',
     'jetcyclone',
     'riftspin',
-    'riftweave',
+    'riftlasso',
     'riftloom',
     'oozeskip',
     'oozewade',

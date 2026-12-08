@@ -3,9 +3,9 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('zastrino'),
-  version: 3,
+  version: 4,
   concept:
-    'A woolly rhinoceros of the First Wilds glacier: a shaggy russet-ginger wool coat of long guard hairs with frost-tipped fringes over a high soft shoulder hump, a low heavy head and a long, flat, forward-swept horn of faceted glacier ice that it sweeps through the snow to graze.',
+    'A woolly rhinoceros of the First Wilds glacier: a shaggy russet-ginger wool coat of long guard hairs with frost-tipped fringes over a high soft shoulder hump crested with frost-tipped locks, a low heavy head, a long, flat, forward-swept horn of faceted glacier ice that it sweeps through the snow to graze, and a tall second ice horn behind it.',
   inspiration: [
     'woolly rhinoceros: long flattened front horn, small second horn, high shoulder hump, a shaggy reddish-brown coat with a long belly fringe, short pillar legs and three-toed feet',
     'hoar frost settling on the tips of long winter fur',
@@ -21,12 +21,12 @@ export const brief: FamilyBrief = {
   palette: { base: '#A45F33', second: '#EFE6DA', accent: '#9FE8F6', extra: '#4A3024' },
   typeCueSlot: 'accent',
   shapeCues: {
-    ice: 'a long flat faceted horn of glacier ice and a short second ice horn, with facet seams',
+    ice: 'a long flat faceted horn of glacier ice and a tall second ice horn behind it, with facet seams; frost-white tips on the hump locks',
     normal: 'a plain, rounded russet wool body on short pillar legs, the wool lying in soft swept locks',
   },
-  hook: 'a long, flat, forward-swept horn of faceted glacier ice',
+  hook: 'two horns of faceted glacier ice, a long forward-swept one and a tall one behind it, under a frost-tipped wool crest on the hump',
   anchors: [
-    'a shaggy russet-ginger coat over a high soft shoulder hump',
+    'a shaggy russet-ginger coat over a high soft shoulder hump, crested with long swept-back locks tipped white with frost',
     'a thick wool fringe hanging from the belly and the jaw, its tips white with frost',
   ],
   eyes: 'small sleepy eyes with heavy umber lids, two, set low behind the horns',
@@ -39,7 +39,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ice', 'normal'],
       change:
-        'single form: a russet woolly rhinoceros standing square on four pillar legs, head low, the ice horn swept forward and up, soft shag lying over the hump',
+        'single form: a russet woolly rhinoceros standing square on four pillar legs, head low, the long ice horn swept forward and up with a tall second ice horn behind it, frost-tipped locks cresting the hump',
       anatomy: ['legs', 'jaws', 'horns', 'tail'],
     },
   ],

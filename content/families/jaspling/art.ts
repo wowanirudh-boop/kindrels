@@ -3,7 +3,6 @@ import {
   ca,
   claws,
   el,
-  feathers,
   form,
   lf,
   limb,
@@ -22,8 +21,8 @@ import {
 const family = 'jaspling';
 type XY = [number, number];
 type S = 'base' | 'second' | 'accent' | 'extra';
-/** Canyon teal, jasper red, ochre horn, cream belly. */
-const palette = { base: '#1F6F73', second: '#C2523A', accent: '#F0C77A', extra: '#F3E3C8' };
+/** Dusky plum-grey canyon hide, jasper red, ochre horn, cream belly. */
+const palette = { base: '#58465E', second: '#D2562E', accent: '#F0C77A', extra: '#F3E3C8' };
 const strata = { kind: 'bands', fill: 'second', n: 3, size: 0.12, angle: 84 } as const;
 const tailStrata = { kind: 'bands', fill: 'second', n: 3, size: 0.24, angle: 84 } as const;
 const r = Math.round;
@@ -59,6 +58,7 @@ function wing(
   mem: S = 'second',
   bones = true,
   thumb = false,
+  br = 1,
 ) {
   let d = `M${root[0]} ${root[1]}L${sh[0]} ${sh[1]}L${wr[0]} ${wr[1]}`;
   let prev = wr;
@@ -69,7 +69,7 @@ function wing(
   });
   d += `Q${r((prev[0] + root[0]) / 2 + 6)} ${r((prev[1] + root[1]) / 2 + 4)} ${root[0]} ${root[1]}Z`;
   const out = [pa(mem, d)];
-  if (bones) out.push(sub(ca(arm, sh[0], sh[1], wr[0], wr[1], 8.5, 7), 0.5));
+  if (bones) out.push(sub(ca(arm, sh[0], sh[1], wr[0], wr[1], 8.5 * br, 7 * br), 0.5));
   if (bones)
     for (const t of tips.slice(1))
       out.push(
@@ -79,9 +79,25 @@ function wing(
   return out;
 }
 
-/** A ribbed neck frill: lobes fanning from `root` between angles a0 and a1, with rib seams. */
-const frill = (root: XY, a0: number, a1: number, n: number, len: number, w: number, fill: S = 'second') =>
-  feathers(fill, root, a0, a1, n, len, w, { line: 0.5 });
+/**
+ * A frilled-lizard neck frill: one umbrella of skin fanned round `root` between angles a0 and a1
+ * (degrees, y down), from the neck out to radius `len`, its rim scalloped into `n` lobes between
+ * rib tips, with a rib seam to each tip and a pale inner ring round the neck.
+ */
+function frill(root: XY, a0: number, a1: number, n: number, len: number, _w: number, fill: S = 'second') {
+  const at = (a: number, k: number): string =>
+    `${r(root[0] + Math.cos((a * Math.PI) / 180) * len * k)} ${r(root[1] + Math.sin((a * Math.PI) / 180) * len * k)}`;
+  const step = (a1 - a0) / n;
+  let d = `M${root[0]} ${root[1]}L${at(a0, 0.92)}`;
+  for (let i = 0; i < n; i++) {
+    const a = a0 + step * i;
+    d += `Q${at(a + step * 0.5, 1.12)} ${at(a + step, i === n - 1 ? 0.92 : 1)}`;
+  }
+  d += 'Z';
+  const out = [pa(fill, d)];
+  for (let i = 1; i < n; i++) out.push(lw(`M${at(a0 + step * i, 0.3)}L${at(a0 + step * i, 0.94)}`, 0.7));
+  return out;
+}
 
 /** A drake head: two horns, skull, snout with a nostril and a jaw seam. */
 function head(x: number, y: number, s: number, hornFill: S = 'accent') {
@@ -111,11 +127,11 @@ const jaspling = form({
       1,
       ...wing(
         [0, -96],
-        [-34, -144],
+        [-28, -128],
         [
-          [-84, -146],
-          [-84, -118],
-          [-60, -102],
+          [-70, -132],
+          [-74, -112],
+          [-54, -100],
         ],
         [-22, -94],
         'base',
@@ -167,11 +183,11 @@ const jaspling = form({
       7,
       ...wing(
         [-8, -90],
-        [-56, -128],
+        [-46, -118],
         [
-          [-110, -112],
-          [-98, -88],
-          [-70, -80],
+          [-92, -108],
+          [-86, -88],
+          [-64, -80],
         ],
         [-36, -82],
         'base',
@@ -202,6 +218,17 @@ const jaspling = form({
   dy: -1,
 });
 
+/** Back plates down an upright spine: triangles pointing back (−x) from each [x, y, h]. */
+const backPlates = (pts: [number, number, number][]) =>
+  pts.map(([x, y, h]) =>
+    sub(po('second', x + 4, y - h * 0.55, x + 4, y + h * 0.55, x - h, y + h * 0.3), 0.45),
+  );
+
+/**
+ * Jaspermaw rears up on its hind legs like a frilled lizard in full display: tail braced on the
+ * ground, small clawed forelegs raised, the frill flared into a great jasper umbrella round an
+ * open maw, and banded membrane wings half-spread low behind.
+ */
 const jaspermaw = form({
   id: 'jaspermaw',
   legacyOffset: true,
@@ -215,21 +242,20 @@ const jaspermaw = form({
       'wingF',
       1,
       ...wing(
-        [4, -132],
-        [-18, -214],
+        [-4, -214],
+        [-50, -262],
         [
-          [-76, -236],
-          [-88, -190],
-          [-56, -150],
+          [-112, -268],
+          [-120, -226],
+          [-92, -196],
         ],
-        [-6, -128],
+        [-10, -196],
         'base',
         'base',
         false,
       ),
     ),
-    pc('legsF', 'legFF', 2, ...leg([16, -82], [34, -48], [34, -14], 17, 2, false)),
-    pc('legBF', 'legBF', 2, ...leg([-76, -84], [-94, -50], [-82, -14], 18, 2, false)),
+    pc('legBF', 'legBF', 2, ...leg([-30, -118], [-56, -70], [-40, -16], 22, 2, false)),
     px(
       'tail',
       'tail1',
@@ -238,10 +264,11 @@ const jaspermaw = form({
       pa(
         'base',
         tube([
-          [-70, -94, 24],
-          [-108, -74, 18],
-          [-136, -58, 13],
-          [-152, -34, 9],
+          [-20, -120, 30],
+          [-70, -84, 24],
+          [-112, -50, 17],
+          [-150, -26, 11],
+          [-176, -20, 8],
         ]),
       ),
     ),
@@ -249,75 +276,78 @@ const jaspermaw = form({
       'plates',
       'body',
       4,
-      ...plates([
-        [-64, -130, 24],
-        [-34, -138, 26],
-        [-112, -86, 18],
-        [-138, -68, 14],
+      ...backPlates([
+        [-38, -150, 24],
+        [-42, -186, 26],
+        [-34, -220, 22],
       ]),
     ),
     px(
       'body',
       'body',
       5,
-      { belly: { fill: 'extra', depth: 0.3 }, marking: strata },
-      el('base', -22, -96, 66, 42, -8),
+      { marking: { kind: 'bands', fill: 'second', n: 3, size: 0.12, angle: 10 } },
+      el('base', 0, -162, 82, 50, -74),
+      sub(el('extra', 30, -158, 60, 22, -74), 0.4),
     ),
-    pc('legBN', 'legBN', 6, ...leg([-56, -80], [-76, -46], [-62, -14], 21, 2)),
-    pc('legs', 'legFN', 6, ...leg([30, -80], [64, -78], [76, -50], 18, 2)),
+    pc('legBN', 'legBN', 6, ...leg([-8, -114], [22, -70], [6, -16], 25, 2)),
+    pc('neck', 'head', 7, ca('base', 12, -214, 40, -262, 30, 24)),
+    px('frill', 'crest', 8, { role: 'hook' }, ...frill([46, -262], 95, 335, 9, 100, 32)),
     pc(
       'wing',
       'wingN',
-      7,
+      4,
       ...wing(
-        [-16, -126],
-        [-74, -200],
+        [-20, -200],
+        [-92, -222],
         [
-          [-150, -206],
-          [-150, -152],
-          [-120, -120],
-          [-84, -110],
+          [-170, -196],
+          [-160, -150],
+          [-126, -124],
+          [-86, -126],
         ],
-        [-48, -110],
+        [-40, -150],
         'base',
         'base',
         true,
         true,
+        1.3,
       ),
     ),
-    px('frill', 'crest', 8, { role: 'hook' }, ...frill([62, -176], 100, 320, 9, 84, 32)),
-    pc('neck', 'head', 9, ca('base', 20, -108, 66, -176, 28, 22)),
+    pc('legsF', 'legFF', 9, ...leg([30, -196], [52, -170], [72, -186], 17, 2, true)),
+    pc('legs', 'legFN', 11, ...leg([40, -184], [66, -156], [88, -168], 17, 2, true)),
     px(
       'head',
       'head',
-      10,
+      12,
       {},
-      ...head(90, -192, 1.3),
-      sub(pa('base', 'M84 -166Q118 -172 150 -176Q140 -156 116 -152Q96 -150 84 -166Z'), 0.5),
+      ...head(70, -282, 1.3),
+      sub(pa('extra', 'M84 -262Q120 -262 142 -256Q136 -246 116 -242Q96 -240 84 -262Z'), 0.5),
+      sub(pa('base', 'M80 -256Q116 -240 140 -226Q130 -212 108 -216Q88 -224 80 -256Z'), 0.5),
     ),
   ],
   eyes: {
     style: 'keen',
     at: [
-      [94, -200],
-      [114, -202],
+      [74, -290],
+      [95, -292],
     ],
-    size: 25,
+    size: 29,
     iris: 'accent',
   },
-  head: [96, -192],
-  mouth: [148, -174],
-  center: [-22, -96],
+  head: [76, -282],
+  mouth: [128, -250],
+  center: [-6, -160],
   motion: motion('breathe', 'swoop', 0.35, 0.03),
   anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
-  hook: 'a wide ribbed jasper frill flared round a raised head, under great banded wings',
-  k: 0.76,
-  dx: 8,
-  dy: -1,
+  hook: 'a great jasper frill flared like an umbrella round an open maw, reared up on its hind legs',
+  k: 0.64,
+  dx: 0,
+  dy: 0,
 });
 
-/** The same canyon teal hide; only the accents darken: deep jasper, dusk-gold horn, shadowed cream belly. */
-const nightPal = { base: '#1F6F73', second: '#8A2E28', accent: '#C9A465', extra: '#C8B898' };
+/** The same dusky plum-grey hide; only the accents darken: deep jasper, dusk-gold horn, shadowed cream belly. */
+const nightPal = { base: '#58465E', second: '#8A2E28', accent: '#C9A465', extra: '#C8B898' };
 
 /** A crescent horn from (x, y): an outer arc to the tip and an inner arc back, as a moon crescent. */
 const crescent = (x: number, y: number, tx: number, ty: number, w: number) =>

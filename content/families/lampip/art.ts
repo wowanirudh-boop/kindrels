@@ -48,12 +48,15 @@ function star(
  * The lantern abdomen: a pale segmented bulb along `ang` (degrees) with segment seams, ending in
  * a star-pointed tip.
  */
-function lantern(x: number, y: number, rx: number, ry: number, ang: number, segs = 2) {
+function lantern(x: number, y: number, rx: number, ry: number, ang: number, segs = 2, rays = 0, n = 5) {
   const a = (ang * Math.PI) / 180;
   const ux = Math.cos(a);
   const uy = Math.sin(a);
   const tip: XY = [x - ux * rx * 0.95, y - uy * rx * 0.95];
   const out = [star('accent', tip[0], tip[1], ry * 0.9, 6, 0.6, ang + 30), el('accent', x, y, rx, ry, ang)];
+  // Light: a sunburst of broad lamp-pane rays fanned around the free end, behind the bulb.
+  if (rays > 0)
+    out.unshift(rayFrill('accent', [x, y], ry * 1.02, rx * 0.55 + ry + rays, ang + 100, ang + 260, n));
   for (let i = 1; i <= segs; i++) {
     const t = rx * (0.55 - (i - 1) * 0.5);
     const cx = x + ux * t;
@@ -137,7 +140,7 @@ const lampip = form({
         false,
       ),
     ),
-    px('lantern', 'tail1', 2, { surface: 'gel', role: 'hook' }, ...lantern(-80, -90, 30, 26, 50)),
+    px('lantern', 'tail1', 2, { surface: 'gel', role: 'hook' }, ...lantern(-80, -90, 30, 26, 50, 2, 2, 4)),
     px(
       'body',
       'body',
@@ -253,7 +256,7 @@ const lampbeam = form({
       ),
     ),
     px('wingF', 'wingF', 1, {}, ...elytron([10, -128], [-80, -170], 32, -6)),
-    px('lantern', 'tail1', 2, { surface: 'gel', role: 'hook' }, ...lantern(-74, -62, 36, 28, -40, 3)),
+    px('lantern', 'tail1', 2, { surface: 'gel', role: 'hook' }, ...lantern(-74, -62, 36, 28, -40, 3, 6, 5)),
     px(
       'body',
       'body',
@@ -326,6 +329,7 @@ const hindwing = (a: XY, b: XY, w: number, bend: number) => [
   ),
 ];
 
+/** Lampcrown hovers: the body lifts off the ground, legs tucked, the great lantern hanging low. */
 const lampcrown = form({
   id: 'lampcrown',
   legacyOffset: true,
@@ -334,15 +338,15 @@ const lampcrown = form({
   cls: 'm',
   palette,
   pieces: [
-    px('hindF', 'wingF', 0, { surface: 'gel' }, ...hindwing([-4, -150], [-56, -222], 34, -8)),
+    px('hindF', 'wingF', 0, { surface: 'gel' }, ...hindwing([0, -150], [-70, -244], 40, -10)),
     pc(
       'legsF',
       'legFF',
       1,
-      ...legs('second', [P(20, -96, 40, -60, 44, -6), P(-12, -88, -22, -50, -28, -6)], 7, false),
+      ...legs('second', [P(20, -114, 38, -88, 30, -62), P(-10, -102, -12, -76, -24, -56)], 7, false),
     ),
-    px('elytraF', 'wingF', 1, {}, ...elytron([0, -150], [-30, -244], 34, 8)),
-    px('lantern', 'tail1', 2, { surface: 'gel', role: 'hook' }, ...lantern(-64, -66, 42, 32, -58, 3)),
+    px('elytraF', 'wingF', 1, {}, ...elytron([6, -156], [-4, -236], 32, 8)),
+    px('lantern', 'tail1', 2, { surface: 'gel', role: 'hook' }, ...lantern(-52, -82, 46, 34, -66, 3, 11, 6)),
     px(
       'body',
       'body',
@@ -350,58 +354,58 @@ const lampcrown = form({
       { surface: 'glossy', belly: { fill: 'second', depth: 0.25 } },
       ...plated(
         [
-          [-46, -76, 34],
-          [-26, -100, 40],
-          [-4, -120, 40],
-          [18, -138, 36],
-          [36, -154, 30],
+          [-42, -94, 32],
+          [-18, -112, 38],
+          [8, -126, 38],
+          [32, -136, 34],
+          [52, -144, 28],
         ],
         'base',
         'base',
       ),
     ),
-    px('hind', 'wingN', 4, { surface: 'gel' }, ...hindwing([-10, -134], [-90, -180], 34, -8)),
-    px('elytra', 'wingN', 5, {}, ...elytron([10, -140], [-64, -222], 38, 10)),
+    px('hind', 'wingN', 4, { surface: 'gel' }, ...hindwing([-8, -136], [-112, -198], 46, -10)),
+    px('elytra', 'wingN', 5, {}, ...elytron([14, -146], [-50, -232], 38, 10)),
     pc(
       'legs',
       'legFN',
       6,
-      ...legs('second', [P(32, -110, 56, -76, 62, -6), P(0, -96, -6, -54, -10, -6)], 7.5, true),
-      ...legs('second', [P(50, -140, 82, -122, 100, -138)], 7, true),
+      ...legs('second', [P(32, -122, 52, -94, 44, -68), P(2, -108, 8, -80, -4, -58)], 7.5, true),
+      ...legs('second', [P(56, -142, 86, -122, 104, -134)], 7, true),
     ),
     px(
       'crown',
       'crest',
       7,
       { surface: 'gel', role: 'feature' },
-      star('accent', 40, -196, 58, 5, 0.45, -90),
-      sub(star('base', 40, -196, 36, 5, 0.5, -90), 0.45),
+      star('accent', 56, -192, 54, 5, 0.45, -90),
+      sub(star('base', 56, -192, 34, 5, 0.5, -90), 0.45),
     ),
-    frill([86, -156], 32, 64, 165, 255, 3, 1.4),
+    frill([92, -142], 32, 60, 165, 255, 3, 1.4),
     pc(
       'head',
       'head',
       8,
-      ...antenna([96, -182], [124, -226], 7.5, 3),
-      ci('base', 86, -156, 32),
-      ...claws('second', P(112, -138, 106, -130), 14, 40, 0.5),
+      ...antenna([102, -168], [128, -210], 7.5, 3),
+      ci('base', 92, -142, 32),
+      ...claws('second', P(118, -124, 112, -116), 14, 40, 0.5),
     ),
     px(
       'shield',
       'crest',
       9,
       { surface: 'glossy' },
-      pa('extra', 'M10 -160C12 -192 50 -206 76 -190C68 -180 64 -170 64 -158C44 -164 28 -164 10 -160Z'),
-      sub(lf('base', 20, -172, 64, -188, 12, -4), 0.45),
+      pa('extra', 'M16 -146C18 -178 56 -192 82 -176C74 -166 70 -156 70 -144C50 -150 34 -150 16 -146Z'),
+      sub(lf('base', 26, -158, 70, -174, 12, -4), 0.45),
     ),
   ],
-  eyes: { style: 'keen', at: P(90, -154, 108, -155), size: 24, iris: 'extra' },
-  head: [86, -156],
-  mouth: [112, -134],
-  center: [-6, -120],
+  eyes: { style: 'keen', at: P(96, -140, 114, -141), size: 24, iris: 'extra' },
+  head: [92, -142],
+  mouth: [118, -120],
+  center: [-6, -112],
   motion: motion('hover', 'swoop', 0.4, 0.03),
   anatomy: ['legs', 'jaws', 'wings'],
-  hook: 'a great star-tipped lantern; the rose shield flares into a glowing star crown',
+  hook: 'a great star-tipped lantern in a sunburst of light; the rose shield flares into a glowing star crown',
   k: 0.93,
   dx: -2,
 });

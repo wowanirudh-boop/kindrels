@@ -18,6 +18,7 @@ import {
 } from '../../art/plans/kit';
 
 const family = 'wynmote';
+const batch = 'art2-d';
 const palette = { base: '#F0E6C8', second: '#262C4A', accent: '#E0B040', extra: '#B8C0E4' };
 const fur = { surface: 'fur' } as const;
 type XY = [number, number];
@@ -50,7 +51,8 @@ interface Moth {
   veins: string[];
   sun: [number, number, number];
   moon: [number, number, number];
-  eclipse?: boolean;
+  /** A dark tip marking on the forewing. */
+  dusk?: string;
   /** Light cue: the gold fur ruff fanned behind the head (centre, inner and outer radius, angles). */
   ruff: [number, number, number, number, number, number, number];
   /** Sun rays on the forewing: count, inner and outer radius (in sun radii), angle range. */
@@ -118,7 +120,8 @@ function moth(m: Moth): ArtPiece[] {
       { surface: 'matte', role: 'hook' },
       pa('base', m.fore),
       sun([sx, sy], sr, m.rays),
-      ...(m.eclipse ? [mk(ci('second', sx + sr * 0.06, sy - sr * 0.04, sr * 0.7))] : []),
+      // Night creeping in at the forewing tip: the start of what covers the grown wings.
+      ...(m.dusk ? [mk(pa('second', m.dusk))] : []),
       ...m.veins.slice(0, 2).map((v) => lw(v, 0.6)),
     ),
     px(
@@ -154,6 +157,7 @@ const wynmote = form({
         'M-6 -84Q-50 -60 -96 -30',
       ],
       sun: [-56, -124, 17],
+      dusk: 'M-92 -164Q-146 -140 -142 -84L-112 -86Q-114 -124 -84 -148Z',
       rays: [5, 1.2, 1.9, 180, 360],
       moon: [-118, -50, 18],
       body: [-72, -70, 8, -94, 30],
@@ -197,12 +201,60 @@ const wynmote = form({
   motion: motion('hover', 'swoop', 0.7, 0.04),
   anatomy: ['wings', 'floating', 'legs'],
   hook: 'a furry moon-white moth whose wings are half day and half night: a pale forewing with a gold sun spot over a dark hindwing with a pale crescent moon',
+  batch,
   k: 0.965,
   dx: 19.6,
   dy: 19.3,
 });
 
-/** Stage 2: the great moth reared upright, both wing pairs flung open, hindwing tails trailing low. */
+/** Mirrors a path string's x coordinates (absolute commands only) when `s` is -1. */
+const mx = (d: string, s: 1 | -1) => {
+  if (s === 1) return d;
+  let i = 0;
+  return d.replace(/-?\d+\.?\d*/g, (m) => (i++ % 2 === 0 ? String(-Number(m)) : m));
+};
+
+/**
+ * One side of the grown moth, seen from the front with its wings spread flat (s 1 right, -1
+ * left): a night-dark forewing whose pale day band survives only along the leading edge and round
+ * the eclipse (a dark disc in a gold corona), over a dark hindwing drawn out into a long tail with
+ * a pale crescent moon.
+ */
+function spread(s: 1 | -1): ArtPiece[] {
+  const X = (x: number) => s * x;
+  const fore = 'M14 -150Q70 -206 160 -196Q172 -160 146 -122Q86 -104 18 -118Z';
+  const hind = 'M14 -122Q86 -126 116 -96Q112 -70 82 -58Q98 -30 96 -2Q70 -24 58 -46Q30 -56 12 -90Z';
+  return [
+    px(
+      `hind${s === 1 ? 'N' : 'F'}`,
+      s === 1 ? 'wingN' : 'wingF',
+      1,
+      { surface: 'matte' },
+      pa('second', mx(hind, s)),
+      mk(pa('extra', mx('M92 -96Q66 -86 70 -66Q82 -78 98 -76Q84 -86 92 -96Z', s))),
+      lw(mx('M18 -108Q60 -100 92 -66', s), 0.6),
+    ),
+    px(
+      `fore${s === 1 ? 'N' : 'F'}`,
+      s === 1 ? 'wingN' : 'wingF',
+      2,
+      { surface: 'matte', ...(s === 1 ? { role: 'hook' as const } : {}) },
+      pa('second', mx(fore, s)),
+      // The last of the day: a pale band along the leading edge and round the wing root.
+      mk(pa('base', mx('M10 -156Q70 -214 166 -204L162 -186Q74 -192 40 -136Q30 -122 10 -120Z', s))),
+      // The eclipse: a dark moon disc over the sun, ringed by a gold corona with rays.
+      sun([X(96), -156], 22, [5, 1.15, 1.75, s === 1 ? -150 : -30, s === 1 ? 30 : 210]),
+      sub(ci('second', X(96), -156, 15), 0.4),
+      lw(mx('M24 -132Q80 -150 150 -132', s), 0.6),
+    ),
+  ];
+}
+
+/**
+ * Stage 2: the great moth seen from the front, wings spread flat and wide as night falls over
+ * them: dark forewings carrying a gold-ringed eclipse, dark hindwings drawn out into long tails
+ * with pale crescent moons, a moon-white furry body under a gold ruff and feathery antennae.
+ */
 const wynclipse = form({
   id: 'wynclipse',
   family,
@@ -211,67 +263,79 @@ const wynclipse = form({
   palette,
   surface: 'fur',
   pieces: [
-    ...moth({
-      far: 'M22 -150Q60 -262 122 -296Q150 -230 34 -128ZM30 -118Q100 -118 132 -84Q136 -40 148 2Q116 -30 92 -50Q58 -60 26 -96Z',
-      hind: 'M0 -120Q-80 -138 -132 -104Q-140 -66 -110 -54Q-118 -26 -146 4Q-104 -14 -86 -40Q-44 -44 -4 -92Z',
-      fore: 'M8 -150Q-20 -270 -96 -310Q-150 -282 -150 -196Q-80 -134 0 -124Z',
-      veins: [
-        'M2 -148Q-30 -250 -94 -296',
-        'M0 -138Q-70 -160 -140 -200',
-        'M-2 -112Q-60 -110 -120 -92',
-        'M-6 -98Q-70 -70 -132 -6',
-      ],
-      sun: [-78, -214, 30],
-      rays: [5, 1.1, 1.75, -90, 198],
-      moon: [-74, -88, 26],
-      eclipse: true,
-      body: [-20, -46, 12, -138, 26],
-      head: [36, -170, 28],
-      ruff: [20, -160, 30, 58, 170, 330, 7],
-      leg: 9,
-      legs: [
+    ...spread(-1),
+    ...spread(1),
+    px(
+      'body',
+      'body',
+      3,
+      fur,
+      ca('base', 0, -64, 0, -132, 16, 24),
+      lw('M-18 -100Q0 -92 18 -100', 0.6),
+      lw('M-14 -82Q0 -76 14 -82', 0.6),
+    ),
+    pc(
+      'legs',
+      'legFN',
+      4,
+      ...jointLeg(
+        'second',
         [
-          [24, -128],
-          [52, -108],
-          [62, -80],
+          [-14, -126],
+          [-36, -110],
+          [-40, -88],
         ],
+        9.5,
+      ),
+      ...jointLeg(
+        'second',
         [
-          [16, -116],
-          [36, -90],
-          [30, -62],
+          [14, -126],
+          [36, -110],
+          [40, -88],
         ],
-      ],
-    }),
+        9.5,
+      ),
+    ),
+    px(
+      'head',
+      'head',
+      6,
+      fur,
+      rayFrill('accent', [0, -150], 30, 56, 180, 360, 7),
+      sub(tuft('base', [-22, -132], [0, -118], 4, 40), 0.45),
+      ci('base', 0, -152, 30),
+    ),
     px(
       'antennae',
       'crest',
       7,
       { role: 'feature' },
-      ...antenna([44, -192], [96, -250], 13, 6),
-      ...antenna([30, -194], [24, -270], 12, 6),
+      ...antenna([-10, -176], [-56, -234], 13, 5),
+      ...antenna([10, -176], [56, -234], 13, 5),
     ),
   ],
   eyes: {
     style: 'compound',
     at: [
-      [40, -172],
-      [56, -168],
+      [-14, -154],
+      [14, -154],
     ],
-    size: 25,
+    size: 30,
     iris: 'second',
   },
-  head: [36, -170],
-  mouth: [58, -156],
+  head: [0, -152],
+  mouth: [0, -134],
   center: [0, -120],
   motion: motion('hover', 'swoop', 0.5, 0.035),
   anatomy: ['wings', 'floating', 'legs'],
-  hook: 'a great moth with half-day, half-night wings; the sun spot has become an eclipse, a dark disc ringed by a gold corona',
-  k: 0.739,
-  dx: 0.7,
-  dy: -3,
+  hook: 'a great moth spread flat as night falls over its wings: dark forewings with a gold-ringed eclipse, long dark tails with pale crescent moons',
+  batch,
+  k: 0.68,
+  dy: 0,
 });
 
 export default {
-  provenance: provenance('content/families/wynmote/brief.ts', 'p15', 1),
+  provenance: provenance('content/families/wynmote/brief.ts', batch, 2),
   arts: [wynmote, wynclipse],
 } satisfies FormArtModule;

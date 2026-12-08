@@ -21,12 +21,13 @@ export const brief: FamilyBrief = {
   palette: { base: '#C25A2C', second: '#2B2528', accent: '#E3929A', extra: '#F3EEE6' },
   typeCueSlot: 'base',
   shapeCues: {
-    normal: 'plain rounds and soft wedges: a ball body, round ears, round puffed cheeks, no tail',
+    normal:
+      'plain rounds and soft wedges: a ball body, round ears, round puffed cheeks, only a short stub of a tail',
   },
-  hook: 'a tailless round hamster in three colours: russet back, white cheek and flank blazes, a black belly and chest',
+  hook: 'a stub-tailed round hamster in three colours: russet back, white cheek and flank blazes, a black belly and chest',
   anchors: [
     'russet back and crown; a black belly and chest; white cheek, flank and foot blazes',
-    'small round ears with pink insides, a pink nose, no tail',
+    'small round ears with pink insides, a pink nose, a short russet tail stub',
     'glossy dark bead eyes over a short blunt white muzzle',
   ],
   eyes: 'bead (glossy, dark), two, set high above the white cheek; a blunt short muzzle with a pink nose',
@@ -56,8 +57,8 @@ export const brief: FamilyBrief = {
     },
   ],
   lookAlikeWatch: [
-    'Roster: the other cheek-pouch rodents (a pika and a pocket gopher); this line is told apart by its three-colour coat with the black belly, by having no tail, and by the rearing threat pose.',
-    'Archetypes avoided: a brown-and-cream cheek-stuffing squirrel with a big curled tail (no tail here, no brown-cream scheme); a small yellow electric rodent with red cheek circles (these cheeks are white fur, never coloured discs); a round pink balloon singer.',
+    'Roster: the other cheek-pouch rodents (a pika and a pocket gopher); this line is told apart by its three-colour coat with the black belly, by having only a short tail stub, and by the rearing threat pose.',
+    'Archetypes avoided: a brown-and-cream cheek-stuffing squirrel with a big curled tail (only a short stub here, no brown-cream scheme); a small yellow electric rodent with red cheek circles (these cheeks are white fur, never coloured discs); a round pink balloon singer.',
   ],
   nameNotes:
     'Snug + cheek; stash (a hidden hoard) + cheek. Shared "-cheek". Catalog slot ic-x2-04; form slots ic-x2-04-a (Snugcheek), ic-x2-04-b (Stashcheek).',

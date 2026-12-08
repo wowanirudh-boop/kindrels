@@ -3,12 +3,12 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('cogwhorl'),
-  version: 2,
+  version: 3,
   concept:
-    'A giant wheel animalcule of the delta mouth: a glassy, vase-shaped body in a brass armour lorica, a corona of beating cilia that turns like brass cog-wheels on its head, and a violet jaw-organ that glows through its glassy head like a thinking engine; it anchors on a telescoping two-toed foot in the flooded catacombs and reads the tides.',
+    'A clockwork land snail of the delta mouth: a soft, glassy pale-teal snail with a real creeping foot and two pairs of tentacles (long eye-stalks with the eyes at their tips, short feelers below), carrying a coiled brass shell whose outer whorl rim is toothed like a gear and whose coil is capped by a bronze cog boss with a violet glow; it creeps the flooded catacombs and reads the tides.',
   inspiration: [
-    'rotifers (wheel animalcules): a ciliated corona that looks like spinning wheels, a hard lorica, a visible chewing jaw-organ (mastax) and a telescoping foot with two toes',
-    'brass gear trains, orrery wheels and glass-domed calculating engines',
+    'land snails: a coiled shell carried on the back, a long muscular foot, upper eye-stalk tentacles with the eyes at the tips and short lower feelers',
+    'brass gear trains and orrery wheels (only as the shell rim and the cog boss at the coil centre)',
   ],
   catalog: { kind: 'shared', home: 'tidewater', tier: 3, regions: ['tidewater', 'starwell', 'fjord'] },
   habitats: [
@@ -18,24 +18,24 @@ export const brief: FamilyBrief = {
   ],
   plan: 'plant',
   motion:
-    'sway idle from the anchored foot while the cog-wheels turn; strike attack: it leans in on its telescoping foot and the corona wheels whirr into the foe',
+    'sway idle: the eye-stalks bob while the foot ripples; strike attack: it lunges forward out of the shell and butts the foe with the gear-toothed rim',
   typeLogic:
-    'Metal: the brass lorica plates and the straight-edged cog-teeth of the corona wheels. Psychic: the violet jaw-organ glowing inside the glassy head like a calm thinking engine, and the symmetric paired wheels of the later stages.',
+    'Metal: the brass shell, its straight-edged gear teeth along the whorl rim and the bronze cog boss. Psychic: the violet glow at the heart of the coil, violet irises on the eye-stalks and violet spots along the foot, as if the shell were a calm thinking engine.',
   palette: { base: '#C9A04C', second: '#BFE4DC', accent: '#9A5FD8', extra: '#6B4A2C' },
   typeCueSlot: 'base',
   shapeCues: {
     metal:
-      'straight-edged brass cog-teeth around round wheels, a bevelled brass lorica with plate seams and rim spines',
+      'straight-edged brass gear teeth along the outer whorl rim of the shell and an eight-toothed bronze cog boss',
     psychic:
-      'a glowing violet oval (the jaw-organ) seen through the glassy head; a symmetric pair of wheels on the final',
+      'a glowing violet core in the cog boss at the coil centre, violet irises and violet spots on the foot',
   },
-  hook: 'brass cog-wheels of beating cilia turning on top of a glassy head',
+  hook: 'a coiled brass snail shell whose outer whorl rim is toothed like a gear, capped by a glowing cog boss',
   anchors: [
-    'a vase-shaped brass lorica with a dark bronze rim band',
-    'a glassy pale-teal head with the violet jaw-organ glowing inside',
-    'a telescoping glassy foot ringed with brass collars, ending in two brass toes',
+    'a round coiled brass shell: nested whorls, a gear-toothed rim over the back and top, a smooth aperture side',
+    'a long glassy pale-teal snail foot with a tapering tail and violet spots',
+    'two long eye-stalk tentacles with big round eyes at the tips, and two short feelers below',
   ],
-  eyes: 'gentle, two, on the front of the glassy head; violet irises; calm and attentive',
+  eyes: 'gentle, two, at the tips of the upper eye-stalk tentacles (round knobs), violet irises; calm and attentive',
   stages: [
     {
       formId: formId('cogwhorl'),
@@ -45,8 +45,8 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['metal', 'psychic'],
       change:
-        'base: small and upright on a short two-segment foot; one cog-wheel turns behind a big glassy head, and the plain lorica is a squat cup',
-      anatomy: ['jaws', 'shell', 'noLegs'],
+        'base: a small snail creeping low, a big round two-whorl shell upright on its back, short eye-stalks angled forward',
+      anatomy: ['jaws', 'shell', 'noLegs', 'tentacles'],
     },
     {
       formId: formId('cogchamber'),
@@ -57,8 +57,8 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['metal', 'psychic'],
       change:
-        'the corona splits into twin cog-wheels; the body leans forward on a longer, bent four-segment foot, and the lorica gains plate seams',
-      anatomy: ['jaws', 'shell', 'noLegs'],
+        'stretched far out of the shell: a long foot, the neck rising high, eye-stalks raised straight up, and the shell tipped back over the tail',
+      anatomy: ['jaws', 'shell', 'noLegs', 'tentacles'],
     },
     {
       formId: formId('cogsage'),
@@ -69,17 +69,17 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['metal', 'psychic'],
       change:
-        'stately and upright, anchored on a long five-segment telescoped foot with wide-set toes; the twin wheels grow large and spread like a crown, and the lorica grows rim spines and engraved plates',
-      anatomy: ['jaws', 'shell', 'noLegs'],
+        'a big snail reared up, the front of the foot lifted off the ground and the eye-stalks spread in a V, under a large three-whorl gear-rimmed shell',
+      anatomy: ['jaws', 'shell', 'noLegs', 'tentacles'],
     },
   ],
   lookAlikeWatch: [
-    'Roster: other plant-plan forms (stalked flowers, sundews); the brass wheels on a glassy head over a vase body are the read, never petals or leaves.',
-    'Archetypes avoided: a coiled-shell fossil with a beaked face; a clockwork robot or gear golem (here a soft glassy animal with a visible jaw-organ, wheels made of cilia); a cup-shaped trophy or vase with a face.',
-    'No spiral or coiled shell anywhere; the lorica is a straight-sided vase.',
+    'Roster: other snail and shelled forms (peat, whelk and coil families); the brass gear-toothed rim, cog boss and glassy teal foot are the read here.',
+    'Archetypes avoided: a slow pink-shelled water snail; a lava or molten-rock snail; a helmeted shell-armour beetle-snail pairing; a clockwork robot or gear golem (here a soft living snail; gears appear only as shell detail).',
+    'The shell is never a full gear wheel: the aperture side stays smooth and the nested whorls stay visible.',
   ],
   nameNotes:
-    'Cog + whorl (the whirl of the ciliary wheel); chamber for the jaw-organ chamber; sage for the calm psychic final. The names still fit: a whorl is also a turning wheel.',
-  alternates: ['Rotacog', 'Wheelmote'],
-  lore: 'Catacomb keepers say a Cogsage turns its wheels a little faster before every flood tide, and they set their bells by it.',
+    'Cog + whorl (a whorl is one turn of a snail shell, and also a turning wheel); chamber for the shell chambers; sage for the calm psychic final.',
+  alternates: ['Gearwhelk', 'Spiralcog'],
+  lore: 'Catacomb keepers say a Cogsage rears up and turns its shell a little before every flood tide, and they set their bells by it.',
 };

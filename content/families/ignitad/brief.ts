@@ -18,17 +18,17 @@ export const brief: FamilyBrief = {
   motion: 'slow breathe idle with the gill flames flickering; lunge attack',
   typeLogic:
     'Psychic: a calm, unblinking meditator with a violet eye-spot on the brow. Fire: the gill fronds burn like flames in the hot springs. The Terrace branch drowns in the cold glacier lake and becomes a Ghost/Water veil-newt.',
-  palette: { base: '#D9548A', second: '#FBE3D4', accent: '#FF7A2F', extra: '#7B4FC9' },
+  palette: { base: '#E2475E', second: '#FFE6C4', accent: '#FF7A2F', extra: '#7B4FC9' },
   typeCueSlot: 'accent',
   shapeCues: {
     psychic: 'a round violet eye-spot on the brow and paired, symmetric frond fans',
     fire: 'teardrop flame fronds with cream hot cores fanning from both sides of the head',
-    ghost: 'trailing veil fronds that taper into wisps; hollow eyes',
+    ghost: 'a tail and hind half that dissolve into a scalloped veil of smoke; hollow glow eyes',
     water: 'long fin curves along the back and a paddle tail',
   },
   hook: 'flame-frond gills fanning out on both sides of the head',
   anchors: [
-    'magenta-pink newt body with a cream belly and chin',
+    'ember-rose newt body with a warm cream belly and chin',
     'a violet pigment eye-spot on the brow',
     'splayed legs with four-fingered hands and a flat paddle tail',
   ],
@@ -53,7 +53,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['psychic', 'fire'],
       change:
-        'a longer body up on tall legs in mid stride, the paddle tail raised; the frills grow into three long flame fronds a side streaming back; adds a dorsal crest fin',
+        'a long low body in a sprawling high-walk, the head raised on a neck; the frills grow into three long flame fronds a side streaming up and back; adds a dorsal crest fin',
       anatomy: ['legs', 'tail', 'jaws', 'hands', 'fins'],
     },
     {
@@ -65,7 +65,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['psychic', 'fire'],
       change:
-        'a big salamander that sits up on its haunches like a seer, hands raised; the fronds form a tall crown of gill flames and a glowing third eye-spot opens on the brow; a crested back and a long tail curled on the ground',
+        'a big salamander that sits upright in a meditation pose, legs folded and hands pressed together; the fronds form a sunburst crown of gill flames and a glowing third eye-spot opens on the brow; a crested back and a long tail curled on the ground',
       anatomy: ['legs', 'tail', 'jaws', 'hands', 'fins'],
     },
     {
@@ -77,7 +77,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['ghost', 'water'],
       change:
-        'the drowned glacier-lake form: a pale translucent body that hovers, rising at a slant with the forelimbs hanging; the fronds become long trailing watery veils, hollow glow eyes, and the hind legs and tail fade into frayed veil wisps',
+        'the drowned glacier-lake form: the same ember-rose newt, paled at the belly, rears up and hovers with forelimbs spread and the flame fronds flared wide; hollow glow eyes, a violet back fin, and the hind legs and tail dissolve into a scalloped violet veil of smoke',
       anatomy: ['legs', 'tail', 'jaws', 'hands', 'fins', 'floating'],
       branchNote:
         'Terrace Highlands only: Ignisage levels up in the glacier lake water (climate cold; the glacier-water habitat once Terrace habitats are registered).',

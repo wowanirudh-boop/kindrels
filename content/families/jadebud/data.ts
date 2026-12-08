@@ -1023,9 +1023,9 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   jadebud:
     'A pink-morph leaf katydid of the night dunes: a rose-pink nymph that crouches on long jumping legs, grows rose leaf wings whose veins glow moon-gold, and finally tents its wings into one big closed leaf; in the salt wind it can dry into a bleached skeleton leaf that hovers.',
   jadethorn:
-    'Walks level on long legs; rose leaf wings with glowing gold veins folded flat along its back, and a curved sabre ovipositor (its thorn) at the tail.',
+    'Stands tall, its level body lifted high on long legs with the hind knees cocked above its back.',
   jadefrond:
     'Stays level but holds its rose wings tented high like one big closed leaf, with a gold midrib and a leaf stalk at the tip, and raises its long antennae forward. Travellers in the Starwell dunes steer by Jadefrond: on clear nights the gold veins of its folded leaf wings glow in the shrubs like a pink leaf lit from within.',
   jadewraith:
-    'Regional branch: dried into a bleached skeleton leaf. Travellers in the Starwell dunes steer by Jadefrond: on clear nights the gold veins of its folded leaf wings glow in the shrubs like a pink leaf lit from within.',
+    'Regional branch: dried into a bleached rose skeleton leaf. Travellers in the Starwell dunes steer by Jadefrond: on clear nights the gold veins of its folded leaf wings glow in the shrubs like a pink leaf lit from within.',
 };

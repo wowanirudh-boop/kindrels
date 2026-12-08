@@ -1,0 +1,13 @@
+cogwhorl/cogchamber
+cogwhorl/cogsage
+cogwhorl/cogwhorl
+cowlwhip/cowlfang
+cowlwhip/cowlwhip
+crinoplume/crinoplume
+rheokit/rheoblaze
+sablepinch/sablepinch
+sablepinch/sabletrap
+tenebrit/tenebrach
+tenebrit/tenebrit
+voidhatch/voidcradle
+voidhatch/voidhatch

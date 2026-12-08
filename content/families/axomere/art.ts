@@ -195,28 +195,36 @@ function finTail(pts: [number, number, number][], fin: number, top = 1.4): { tai
 
 const axomereTail = finTail(
   [
-    [-40, -44, 20],
-    [-78, -46, 14],
-    [-108, -54, 9],
-    [-124, -66, 6],
+    [-36, -38, 20],
+    [-74, -26, 14],
+    [-106, -18, 9],
+    [-128, -20, 6],
   ],
   12,
 );
 
+/** Shift a gill crown up into the raised head. */
+const up = (g: [XY, XY, number][], dy: number) =>
+  g.map(([a, b, bend]) => [[a[0], a[1] + dy], [b[0], b[1] + dy], bend] as [XY, XY, number]);
+
+/**
+ * The base: a pale, leucistic axolotl sitting up on straight forelegs with its chest and head
+ * raised, alert (a psychic listener), the deep-magenta gill crown standing above it.
+ */
 const axomere = form({
   id: 'axomere',
   family,
   plan: 'saurian',
   cls: 's',
-  palette: { base: '#E58FB4', second: '#FBE3EA', accent: '#C2417E', extra: '#8D5CC0' },
+  palette: { base: '#F5D7E5', second: '#B9A2E4', accent: '#B42D6E', extra: '#7E4FB8' },
   surface: 'glossy',
   pieces: [
     pc(
       'legsF',
       'legFF',
       1,
-      ...leg('base', [20, -40], [36, -28], [34, -8], 8),
-      ...leg('base', [-48, -40], [-64, -28], [-60, -8], 8),
+      ...leg('base', [22, -62], [30, -36], [30, -8], 8),
+      ...leg('base', [-46, -36], [-62, -24], [-58, -8], 8),
     ),
     px('fin', 'tail2', 2, { role: 'feature' }, ...axomereTail.fin),
     px('tail', 'tail1', 3, skin, ...axomereTail.tail),
@@ -225,15 +233,15 @@ const axomere = form({
       'body',
       4,
       { ...skin, belly: { fill: 'second', depth: 0.35 } },
-      el('base', -12, -42, 52, 25, -3),
+      el('base', -4, -50, 50, 28, -24),
     ),
     px(
       'legs',
       'legFN',
       5,
       skin,
-      ...leg('base', [26, -36], [42, -24], [42, -8], 9),
-      ...leg('base', [-36, -38], [-54, -26], [-48, -8], 10),
+      ...leg('base', [30, -66], [40, -38], [42, -8], 10),
+      ...leg('base', [-32, -34], [-50, -22], [-44, -8], 10),
     ),
     px(
       'gills',
@@ -241,16 +249,22 @@ const axomere = form({
       6,
       { surface: 'gel', role: 'hook' },
       ...crown(
-        [
-          [[34, -92], [0, -132], 6],
-          [[28, -76], [-14, -96], 4],
-          [[30, -60], [-10, -58], -4],
-        ],
-        [
-          [[50, -100], [34, -142], 6],
-          [[60, -102], [62, -146], 4],
-          [[70, -100], [90, -138], -4],
-        ],
+        up(
+          [
+            [[34, -92], [0, -132], 6],
+            [[28, -76], [-14, -96], 4],
+            [[30, -60], [-10, -58], -4],
+          ],
+          -30,
+        ),
+        up(
+          [
+            [[50, -100], [34, -142], 6],
+            [[60, -102], [62, -146], 4],
+            [[70, -100], [90, -138], -4],
+          ],
+          -30,
+        ),
         14,
         5,
       ),
@@ -263,25 +277,26 @@ const axomere = form({
         ...skin,
         marking: { kind: 'spots', fill: 'extra', n: 5, size: 0.08, seed: 3, area: [0, 0, 0.6, 0.45] },
       },
-      ...head(62, -66, 46, 36, -3),
+      ...head(62, -96, 46, 36, -3),
+      sub(ci('extra', 50, -124, 7), 0.4),
     ),
   ],
   eyes: {
     style: 'round',
     at: [
-      [78, -78],
-      [100, -80],
+      [78, -108],
+      [100, -110],
     ],
     size: 22,
   },
-  head: [62, -66],
-  mouth: [100, -56],
-  center: [-12, -44],
-  k: 0.9,
+  head: [62, -96],
+  mouth: [100, -86],
+  center: [-6, -50],
+  k: 0.86,
   dx: 19,
   motion: motion('breathe', 'pounce', 0.45, 0.03),
   anatomy: ['legs', 'tail', 'jaws', 'fins'],
-  hook: 'a crown of six feathery magenta gill stalks behind a broad smiling axolotl head',
+  hook: 'a pale axolotl sitting up alert under a crown of six deep-magenta gill stalks',
 });
 
 /** A flat-topped hexagon plate (ice facet), as a sub-part. */

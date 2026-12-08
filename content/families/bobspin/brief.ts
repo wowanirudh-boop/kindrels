@@ -5,7 +5,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('bobspin'),
   version: 2,
   concept:
-    'A whirligig beetle of the delta ponds: a glossy oval swimmer that sees above and below the water at once with eyes split in two, and spins tight circles on short fringed paddle legs inside its own ripple rings; grown, it rears out of the water in a splash to snatch prey, a silver air bubble held under its wing cases.',
+    'A whirligig beetle of the delta ponds: a glossy oval swimmer that sees above and below the water at once with eyes split in two, and spins tight circles on short fringed paddle legs inside its own ripple rings; grown, its wing cases swell into a high glossy dome and its paddles into long fringed oars, a silver air bubble held under its wing cases.',
   inspiration: [
     'whirligig beetles: glossy oval domes, eyes divided into an upper and a lower pair, short flattened paddle legs and long grasping forelegs',
     'ripple rings spreading from a spinning swimmer; the air bubble a diving beetle carries under its wing cases',
@@ -15,7 +15,7 @@ export const brief: FamilyBrief = {
   plan: 'round',
   motion: 'bob idle (a little spin); pounce attack',
   typeLogic:
-    'Water: a surface swimmer with paddle legs in its ripple rings and, on the final, a splash and an air bubble. Bug: a beetle seen a little from above, with an elytra seam, pronotum, jointed grasping forelegs, mandibles and clubbed antennae.',
+    'Water: a surface swimmer with paddle legs in its ripple rings and, on the final, long fringed oars and an air bubble. Bug: a beetle seen a little from above, with an elytra seam, pronotum, jointed grasping forelegs, mandibles and clubbed antennae.',
   palette: {
     base: '#2E6B4F',
     second: '#F0D77A',
@@ -24,7 +24,7 @@ export const brief: FamilyBrief = {
   },
   typeCueSlot: 'accent',
   shapeCues: {
-    water: 'flat fringed paddle legs, ripple rings round the body, a splash and an air bubble',
+    water: 'flat fringed paddle legs (long oars on the final), ripple rings round the body and an air bubble',
     bug: 'paired jointed forelegs, a wing-case seam with striae, pronotum, mandibles and clubbed antennae',
   },
   hook: 'split eyes, one above and one below a ridge on the side of the head, on a glossy domed beetle',
@@ -55,7 +55,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['water', 'bug'],
       change:
-        'rears nose-up out of a splash to snatch prey, forelegs flung forward, paddles thrashing behind, a silver air bubble under the tips of its wing cases',
+        'still on the water, it lifts its front out of the ripple, head and forelegs raised to snatch prey; the wing cases swell into a high glossy dome over a gold rim and the paddles grow into long fringed oars braced on the water; a silver air bubble under the tips of its wing cases',
       anatomy: ['legs', 'jaws', 'shell'],
     },
   ],

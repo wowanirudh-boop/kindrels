@@ -1,11 +1,13 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import {
+  ca,
   claws,
   el,
   form,
   lf,
   limb,
   lw,
+  mk,
   motion,
   muzzle,
   pa,
@@ -88,7 +90,14 @@ const head = (x: number, y: number, s: number): Prim[] => {
       'base',
       `M${r1(x - s * 0.9)} ${r1(y + s * 0.3)}C${r1(x - s * 0.9)} ${r1(y - s * 0.7)} ${r1(x + s * 0.2)} ${r1(y - s * 0.95)} ${r1(x + s * 0.8)} ${r1(y - s * 0.45)}C${r1(x + s * 1.2)} ${r1(y - s * 0.15)} ${r1(x + s * 1.4)} ${r1(y + s * 0.2)} ${r1(x + s * 1.3)} ${r1(y + s * 0.45)}C${r1(x + s * 1.15)} ${r1(y + s * 0.7)} ${r1(x + s * 0.4)} ${r1(y + s * 0.8)} ${r1(x - s * 0.2)} ${r1(y + s * 0.75)}C${r1(x - s * 0.7)} ${r1(y + s * 0.7)} ${r1(x - s * 0.9)} ${r1(y + s * 0.55)} ${r1(x - s * 0.9)} ${r1(y + s * 0.3)}Z`,
     ),
-    ...muzzle('base', r1(x + s * 0.95), r1(y + s * 0.22), r1(s * 0.42), r1(s * 0.34), {
+    // A pale steel blaze from the brow down the muzzle brightens the face.
+    mk(
+      pa(
+        'second',
+        `M${r1(x - s * 0.1)} ${r1(y - s * 0.7)}Q${r1(x + s * 0.7)} ${r1(y - s * 0.6)} ${r1(x + s * 1.3)} ${r1(y + s * 0.2)}L${r1(x + s * 1.3)} ${r1(y + s * 0.8)}L${r1(x + s * 0.3)} ${r1(y + s * 0.8)}Q${r1(x + s * 0.2)} ${r1(y + s * 0.1)} ${r1(x - s * 0.5)} ${r1(y + s * 0.05)}Q${r1(x - s * 0.5)} ${r1(y - s * 0.45)} ${r1(x - s * 0.1)} ${r1(y - s * 0.7)}Z`,
+      ),
+    ),
+    ...muzzle('second', r1(x + s * 0.95), r1(y + s * 0.22), r1(s * 0.42), r1(s * 0.34), {
       nose: 'extra',
       rot: -14,
     }),
@@ -154,7 +163,7 @@ const vanacurl = form({
   id: 'vanacurl',
   family,
   plan: 'round',
-  batch: 'p15',
+  batch: 'art2-d',
   cls: 'xs',
   k: 1,
   dx: 4,
@@ -212,17 +221,43 @@ const vanacurl = form({
 });
 
 /**
- * The guardian: up on long legs with the quills raised into a tall banded fan, the pale crest
- * standing up from the nape, the head held low and stone rattle quills at the tail.
+ * A tail club: a thick tail swung up behind the rump, ending in a knot of fat stone-capped rattle
+ * quills (the rock cue), drawn as one heavy club the guardian shakes at a threat.
+ */
+const club = (root: XY, tip: XY, w: number): Prim[] => {
+  const a = Math.atan2(tip[1] - root[1], tip[0] - root[0]);
+  const deg = (a * 180) / Math.PI;
+  return [
+    ca('base', root[0], root[1], tip[0], tip[1], r1(w * 0.55), r1(w * 0.45)),
+    ...rattle(tip[0], tip[1], deg - 34, w * 1.5, w * 1.1),
+    ...rattle(tip[0], tip[1], deg + 30, w * 1.4, w * 1.05),
+    ...rattle(tip[0], tip[1], deg, w * 1.8, w * 1.2),
+    sub(
+      el(
+        'second',
+        r1(tip[0] + Math.cos(a) * w * 0.3),
+        r1(tip[1] + Math.sin(a) * w * 0.3),
+        r1(w * 0.75),
+        r1(w * 0.65),
+        r1(deg),
+      ),
+      0.45,
+    ),
+  ];
+};
+
+/**
+ * The guardian: rump hoisted high on long hind legs, head dropped low between braced forelegs,
+ * the quills raised into a tall banded fan and the tail swung up into a stone rattle club.
  */
 const vanaguard = form({
   id: 'vanaguard',
   family,
   plan: 'round',
-  batch: 'p15',
+  batch: 'art2-d',
   cls: 'm',
-  k: 0.9,
-  dx: 12,
+  k: 0.84,
+  dx: 10,
   palette,
   surface: 'fur',
   pieces: [
@@ -230,60 +265,54 @@ const vanaguard = form({
       'legsF',
       'legBN',
       1,
-      ...leg([-50, -66], [-60, -40], [-56, -16], 18, 34),
-      ...leg([30, -62], [36, -40], [32, -16], 18, 34),
+      ...leg([-56, -96], [-74, -56], [-70, -16], 18, 34),
+      ...leg([30, -70], [44, -44], [46, -16], 18, 34),
     ),
-    px(
-      'rattle',
-      'body',
-      3.5,
-      { surface: 'stone' },
-      ...rattle(-70, -82, 188, 40, 24),
-      ...rattle(-66, -62, 160, 40, 24),
-    ),
-    px('body', 'body', 2, {}, el('base', -12, -92, 66, 46, -6)),
+
+    px('body', 'body', 2, {}, el('base', -10, -100, 70, 44, 16)),
     px(
       'quills',
       'body',
       3,
-      { ...quillOpts, role: 'feature' },
-      ...coat([-12, -96, 66, 48], 196, 300, 9, 8, [66, 96, 118, 132, 134, 126, 112, 94, 74], 23),
-      el('base', -16, -110, 54, 36, -8),
+      { ...quillOpts, role: 'hook' },
+      ...coat([-10, -108, 66, 46], 200, 312, 8, 2, [70, 104, 128, 140, 134, 118, 96, 72], 24),
+      el('base', -12, -112, 54, 34, 16),
     ),
+    px('rattle', 'body', 3.5, { surface: 'stone', role: 'feature' }, ...club([-60, -104], [-112, -128], 26)),
     px(
       'legs',
       'legFN',
       4,
       {},
-      ...leg([-34, -74], [-42, -42], [-38, -16], 22, 40),
-      ...leg([46, -70], [54, -42], [50, -16], 22, 40),
+      ...leg([-36, -96], [-48, -54], [-42, -16], 22, 40),
+      ...leg([50, -72], [66, -44], [68, -16], 22, 40),
     ),
-    px('head', 'head', 5, {}, ...head(64, -84, 34)),
+    px('head', 'head', 5, {}, ...head(74, -62, 34)),
     px(
       'crest',
       'head',
       6,
-      { role: 'hook', surface: 'metal' },
-      ...crest([52, -112], 226, 268, [74, 90, 92, 72], 13),
+      { role: 'feature', surface: 'metal' },
+      ...crest([62, -88], 214, 254, [70, 86, 88, 70], 13),
     ),
   ],
   eyes: {
     style: 'stern',
     at: [
-      [72, -94],
-      [90, -96],
+      [82, -72],
+      [100, -74],
     ],
     size: 22,
   },
-  head: [64, -84],
-  mouth: [106, -68],
-  center: [-12, -92],
+  head: [74, -62],
+  mouth: [116, -46],
+  center: [-10, -100],
   motion: motion('breathe', 'slam', 0.4, 0.03),
   anatomy: ['legs', 'claws', 'jaws', 'tail'],
-  hook: 'a tall pale steel crest over a raised fan of rust-banded gunmetal quills, stone rattle quills at the tail',
+  hook: 'a tall pale steel crest and a raised fan of rust-banded gunmetal quills, rump high, the tail swung up into a stone rattle club',
 });
 
 export default {
-  provenance: provenance('content/families/vanacurl/brief.ts', 'p15', 2),
+  provenance: provenance('content/families/vanacurl/brief.ts', 'art2-d', 2),
   arts: [vanacurl, vanaguard],
 } satisfies FormArtModule;

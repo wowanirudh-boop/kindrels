@@ -55,6 +55,7 @@ import { contentAreaSources } from '../world/areas';
 import { AreaCache } from '../world/sim/areaCache';
 import { campaignWorldInputs } from './play';
 import { hallOfTrainer, regionPack } from './regions';
+import { campaignSightTriggers, sightLine } from './trainers';
 
 /** The party size of a test start. */
 export const TEST_PARTY_SIZE = 3;
@@ -87,6 +88,11 @@ export interface RegionTestInfo {
   grass: TestSpot | null;
   /** Null when the region has no placed trainer yet. */
   trainer: TestSpot | null;
+  /**
+   * A tile one step beside a trainer's sight line, facing into it: one step forward walks into
+   * the line and the trainer challenges. Null when no trainer has such a tile.
+   */
+  sight: TestSpot | null;
 }
 
 declare global {
@@ -106,7 +112,7 @@ export function testAreas(): { ids: string[]; lookup: AreaLookup } {
 }
 
 /** The spot kinds a test start may begin at. */
-export const TEST_SPOTS = ['hub', 'grass', 'trainer'] as const;
+export const TEST_SPOTS = ['hub', 'grass', 'trainer', 'sight'] as const;
 export type TestSpotKind = (typeof TEST_SPOTS)[number];
 
 const isStandard = (id: RegionId) => (STANDARD_REGION_IDS as readonly string[]).includes(id);
@@ -329,4 +335,44 @@ export function trainerSpot(
     }
   }
   return best?.spot ?? null;
+}
+
+/**
+ * A free tile beside a trainer's sight line, facing into it (`RegionTestInfo.sight`): the tile
+ * is plain, off encounter grass and outside every sight line of its area, and one step forward
+ * walks onto a tile of the trainer's line. Areas in `regionAreas` order, route trainers first.
+ */
+export function sightSpot(
+  region: RegionId,
+  areaIds: Iterable<string>,
+  lookup: AreaLookup,
+  trainers: ReadonlyMap<TrainerId, TrainerDef>,
+): TestSpot | null {
+  const triggers = campaignSightTriggers(lookup).filter((t) => t.region === region);
+  const rank = (actor: string) => (trainers.get(actor as TrainerId)?.role === 'route' ? 0 : 1);
+  for (const area of regionAreas(region, areaIds, lookup)) {
+    const occupied = occupiedBy(area);
+    const lines = new Map<string, { x: number; y: number }[]>();
+    for (const t of triggers.filter((x) => x.areaId === area.meta.id)) {
+      const o = area.objects.find((x) => x.kind === 'npc' && x.id === t.actor);
+      if (o?.kind === 'npc')
+        lines.set(t.actor, sightLine(area, { x: o.x, y: o.y, facing: o.facing ?? 'down' }));
+    }
+    const seen = new Set([...lines.values()].flat().map((p) => `${p.x},${p.y}`));
+    const actors = [...lines.keys()].sort((a, b) => rank(a) - rank(b) || (a < b ? -1 : 1));
+    for (const actor of actors)
+      for (const p of lines.get(actor) ?? [])
+        for (const facing of DIRS) {
+          const x = p.x - DIR_DELTA[facing].dx;
+          const y = p.y - DIR_DELTA[facing].dy;
+          if (x < 0 || y < 0 || x >= area.width || y >= area.height || seen.has(`${x},${y}`)) continue;
+          if (!plainTile(area, x, y, occupied) || (flagsAt(area, x, y) & TILE_FLAGS.ENCOUNTER) !== 0)
+            continue;
+          const z = area.elevation[y * area.width + x] ?? 0;
+          const step = tryStep(area, x, y, z, facing, { caps: NO_CAPS, occupied });
+          if (!step.ok || step.kind !== 'walk' || step.x !== p.x || step.y !== p.y) continue;
+          return { areaId: area.meta.id, x, y, facing, trainerId: actor as TrainerId };
+        }
+  }
+  return null;
 }

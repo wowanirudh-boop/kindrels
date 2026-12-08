@@ -111,9 +111,8 @@ export const TIDEWATER_HABITATS: readonly HabitatDef[] = [
     'catacomb dig chamber',
     'dig',
     [
-      slot('nacrab', 40, L.catacombs), // water/rock
-      slot('cobblecalf', 30, L.catacombs), // rock: gravel bars
-      slot('clackpip', 20, L.catacombs), // metal/astra: oyster reefs
+      slot('nacrab', 40, L.catacombs), // water/rock: river caves
+      slot('brawlkin', 30, L.catacombs), // fighting: the flooded catacombs
     ],
     true,
   ),
@@ -162,6 +161,12 @@ export const TIDEWATER_HABITATS: readonly HabitatDef[] = [
     slot('zodiweb', 15, L.eveningtide, { periods: ['evening', 'night'] }), // dark/astra: pier pilings
     slot('rheokit', 10, L.eveningtide, { rarity: 'uncommon', weather: ['storm', 'rain'] }), // electric/dragon
     slot('cosmoflare', 5, L.eveningtide, { rarity: 'very-rare', periods: ['night'] }), // astra/bug, single stage
+    slot('cobblecalf', 30, L.eveningtide), // rock: delta gravel bars
+    slot('cowlwhip', 25, L.eveningtide), // dark: still water under the stilts
+    slot('tinsbill', 20, L.eveningtide), // light/electric: lamp-lit quays
+    slot('bogwhelp', 20, L.eveningtide), // dragon: tidal channels
+    slot('lithgaze', 30, L.eveningtide), // rock/psychic: harbour walls
+    slot('clackpip', 20, L.eveningtide), // metal/astra: tidal pools (out of the starter flats: walls a fire starter)
   ]),
   hab('eveningtide-lagoon', 'coast', 'flooded lagoon', 'water', [
     slot('nimbdip', 35, L.tideway), // air/water
@@ -176,10 +181,9 @@ export const TIDEWATER_HABITATS: readonly HabitatDef[] = [
     'flooded customs cellars',
     'walk',
     [
-      slot('cowlwhip', 25, L.cellars), // dark: still water under the stilts
-      slot('tinsbill', 20, L.cellars), // light/electric: lamp-lit quays
-      slot('bogwhelp', 20, L.cellars), // dragon: the sunken customs house
-      slot('ignitad', 15, L.cellars), // psychic/fire: warm tide pools
+      slot('tanglewisp', 25, L.cellars), // electric/ghost: flooded tunnels
+      slot('nimbdip', 20, L.cellars), // air/water: canal locks and river caves
+      slot('bobspin', 20, L.cellars), // water/bug: flooded cisterns
       slot('nivisnout', 4, L.cellars, { rarity: 'very-rare' }), // bug/ice, single stage
     ],
     true,
@@ -190,9 +194,9 @@ export const TIDEWATER_HABITATS: readonly HabitatDef[] = [
     'cellar dig chamber',
     'dig',
     [
-      slot('jagscale', 35, L.cellars), // metal/rock
-      slot('lithgaze', 30, L.cellars), // rock/psychic: harbour walls
-      slot('clackpip', 15, L.cellars), // metal/astra
+      slot('nacrab', 35, L.cellars), // water/rock: river caves
+      slot('hazepod', 30, L.cellars), // ghost: tide caves
+      slot('axomere', 8, L.cellars, { rarity: 'rare' }), // psychic: primordial caverns
     ],
     true,
   ),
@@ -206,6 +210,7 @@ export const TIDEWATER_HABITATS: readonly HabitatDef[] = [
     slot('firnfinch', 10, L.dunes, { rarity: 'uncommon' }), // ice/air: winter dunes
     slot('thrasaur', 4, L.dunes, { rarity: 'very-rare' }), // dragon, single stage
     slot('conduray', 4, L.dunes, { rarity: 'very-rare', weather: ['heat', 'clear'] }), // electric, single stage
+    slot('jagscale', 35, L.dunes), // metal/rock: rock outcrops of the dunes
   ]),
   // --- Cold: Headwater Pass (route 6) ---
   hab('headwater-snowfield', 'cold', 'snowfields', 'walk', [

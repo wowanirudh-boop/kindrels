@@ -19,7 +19,7 @@ export const TERRACE_CATALOG: RegionCatalog = {
     'dalafleece',
     'dolmenhide',
     'dingwhelk',
-    'dinbellow',
+    'dingchime',
     'dingthrum',
     'dipotter',
     'diptarn',

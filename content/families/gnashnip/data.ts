@@ -504,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   gnashnip:
-    'A hairy sun-spider of the dunes that hunts at a sprint: a big domed head with a huge two-part jaw thrust forward, leg-like palps raised ahead with pale sticky pads, and eight long legs fanned out from one thorax.',
+    'A hairy sun-spider of the dunes that hunts at a sprint: a big domed head with a huge two-part jaw thrust forward, leg-like palps raised ahead with pale sticky pads, six thick legs fanned out from one thorax and a sand-coloured hairy abdomen.',
   gnashfang:
-    'Rears the front half high on its hind legs, palps flung up and a front leg lifted. Caravan drivers say a Gnashnip can outrun a camel for the length of one dune, and then has to rest in its shadow.',
+    'A threat display: the hairy abdomen swings up near-vertical high above the head under a dark bristle crest, both front legs lift high, and the head drops low and forward with the palps held out level. Caravan drivers say a Gnashnip can outrun a camel for the length of one dune, and then has to rest in its shadow.',
 };

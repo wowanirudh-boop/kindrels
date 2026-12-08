@@ -5,7 +5,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('bloomote'),
   version: 2,
   concept:
-    'A moon jellyfish that drifts through the reed fog above the water; the ring of four glowing crescents seen through its bell looks like a dreaming eye and lulls whatever watches it.',
+    'A moon jellyfish that drifts through the reed fog above the water; the glowing five-petal star on its coral bell looks like a dreaming eye and lulls whatever watches it.',
   inspiration: [
     'the moon jellyfish: a clear saucer bell, four horseshoe gonad rings, frilled oral arms, a fringe of fine tentacles',
     'the drifting reed fog of the delta at dawn',
@@ -15,17 +15,17 @@ export const brief: FamilyBrief = {
   plan: 'floater',
   motion: 'hover idle with a slow bell pulse; swoop attack (it glides in and wraps its oral arms)',
   typeLogic:
-    'Psychic: the ring of four crescents inside the bell glows like an eye-ring and sends watchers into a waking dream; a pink-violet floater built from circles and symmetry.',
+    'Psychic: the five-petal star on the bell glows like an eye-ring and sends watchers into a waking dream; a pink-violet floater built from circles and symmetry.',
   palette: { base: '#D9A6E0', second: '#7B4A9E', accent: '#FF5FA8', extra: '#F7E9FA' },
   typeCueSlot: 'accent',
   shapeCues: {
     psychic:
-      'four horseshoe crescents in a symmetric ring inside a round bell; circles and arcs in pink-violet',
+      'a bold five-petal magenta star round a cream core on a low flower-cup bell; circles and arcs in coral and magenta',
   },
-  hook: 'four glowing rose crescents in a ring seen through the lilac bell, like a dreaming eye-ring',
+  hook: 'a bold five-petal magenta star glowing on a low coral flower-cup bell, like a dreaming eye-ring',
   anchors: [
-    'a scalloped lilac bell with a pale rim',
-    'deep-violet frilled oral arms trailing back',
+    'a low coral-rose flower-cup bell with pointed petal lappets and a cream rim',
+    'five separate pale-peach ribbon arms',
     'a small sleepy face low on the front of the bell',
   ],
   eyes: 'sleepy (dreaming), two, low on the bell front just above the rim; a tiny mouth line',
@@ -60,7 +60,7 @@ export const brief: FamilyBrief = {
     'Roster: other floaters are wisps or cloth; this one is a bell with oral arms.',
   ],
   nameNotes:
-    'Bloom (the crescent ring, like an opening flower) + mote (a drifting speck); bloom + jelly. Shared morpheme "bloom".',
+    'Bloom (the petal star and flower-cup bell) + mote (a drifting speck); bloom + jelly. Shared morpheme "bloom".',
   alternates: ['Moonbloom', 'Clovejel'],
   lore: 'Reed cutters who stare too long at a Bloomjelly wake up on the bank at noon with a full basket and no memory of cutting.',
 };

@@ -273,7 +273,7 @@ const TWINSTEP = hall({
     members: [
       member('rheokit', 'rheostorm'),
       member('purlgob'),
-      member('pugrill'),
+      member('pugstilt'),
       member('plasmeda'),
       member('puddlop'),
       member('pyrepray'),

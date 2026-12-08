@@ -746,5 +746,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
     'A firefly of the long fjord dusk: a plated glow-worm larva grows into a winged firefly, then a crowned one whose shield flares into star points.',
   lampbeam: 'Stands tall as a winged firefly: dark gold-rimmed wing cases lift over a long lantern abdomen.',
   lampcrown:
-    'Rears up with wing cases open and veined hindwings spread. On the longest dusk of summer, fjord children count Lampcrowns over the water to guess the herring run.',
+    'Takes to the air: legs tucked, wing cases raised and a second pair of veined hindwings spread wide. On the longest dusk of summer, fjord children count Lampcrowns over the water to guess the herring run.',
 };

@@ -488,13 +488,13 @@ export const FAMILY = defineFamily(
       {
         formId: 'kuprapede',
         habitats: ['the old copper mine', 'spoil heaps on the heath and moor'],
-        climates: ['hot'],
+        climates: ['plains'],
         underground: true,
       },
       {
         formId: 'kuprocoil',
         habitats: ['the old copper mine', 'spoil heaps on the heath and moor'],
-        climates: ['hot'],
+        climates: ['plains'],
         underground: true,
       },
     ],

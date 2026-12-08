@@ -4,9 +4,9 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('wynmote'),
-  version: 1,
+  version: 2,
   concept:
-    'An eclipse moth of the primeval glacier nights: a furry moon-white moth whose wings are half day and half night, a pale forewing with a gold sun spot over a dark hindwing with a pale crescent moon; grown, the sun spot becomes an eclipse ringed by a gold corona.',
+    'An eclipse moth of the primeval glacier nights: a furry moon-white moth whose wings are half day and half night, a pale forewing with a gold sun spot over a dark hindwing with a pale crescent moon; grown, night spreads over its wings, leaving only a pale band of day along their leading edge, and the sun spot becomes an eclipse ringed by a gold corona.',
   inspiration: [
     'large silk moths with eye-spots and feathery antennae',
     'solar eclipses and the corona seen around the dark moon',
@@ -40,7 +40,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['light', 'dark'],
       change:
-        'base: a small, fluffy young moth with a plump furry body and a big fluffy head, gold feathery antennae, a gold fur ruff behind the head, short rounded wings folded back over the body like a tent (a pale forewing with a rayed gold sun spot over a dark moon-spotted hindwing), thin dark legs tucked under',
+        'base: a small, fluffy young moth with a plump furry body and a big fluffy head, gold feathery antennae, a gold fur ruff behind the head, short rounded wings folded back over the body like a tent (a pale forewing with a rayed gold sun spot and a dark tip where night creeps in, over a dark moon-spotted hindwing), thin dark legs tucked under',
       anatomy: ['wings', 'floating', 'legs'],
     },
     {
@@ -52,7 +52,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['light', 'dark'],
       change:
-        'rears upright and flings broad wings fully open on both sides, the hindwings drawn out into long tails trailing low; the gold sun spot is covered by a dark disc, leaving a ring of gold corona (an eclipse)',
+        'faces forward with its wings spread flat and wide on both sides, the hindwings drawn out into long tails trailing low; night has spread over the forewings, leaving a pale band of day along their leading edge, and the gold sun spot is covered by a dark disc, leaving a ring of gold corona (an eclipse)',
       anatomy: ['wings', 'floating', 'legs'],
       branchNote: 'Suggested condition: level up during a full moon night on the glacier.',
     },

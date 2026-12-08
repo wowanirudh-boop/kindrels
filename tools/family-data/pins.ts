@@ -26,13 +26,13 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
       'surface tension: dimples under each foot and rings spreading from a drumming leg',
     ],
     habitats: ['reed maze channels', 'mangrove pools', 'flooded catacomb cisterns'],
-    lore: 'Fishers in the stilt towns tap the water with a reed to call a Brookweaver, then follow its ripples to the fish.',
+    lore: 'Fishers in the stilt towns tap the water with a reed to call a Brookripple, then follow its ripples to the fish.',
     stages: {
       brookskip: {
         change: 'base: a big-headed spiderling on eight fringed legs, each foot dimpling the water',
         anatomy: ['legs', 'jaws'],
       },
-      brookweaver: {
+      brookripple: {
         change:
           'a longer abdomen, smaller head and higher-arched legs; the foot dimples widen into a ring of ripples it drums around itself',
         anatomy: ['legs', 'jaws'],
@@ -295,7 +295,7 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
         change: 'base: a small crouched spider with a round abdomen crowned by three quartz points',
         anatomy: ['legs', 'jaws'],
       },
-      riftweave: {
+      riftlasso: {
         change:
           'stands tall on high-arched legs and raises its front pair with a zigzag strand of cyan silk between them; the cluster grows to five crystals',
         anatomy: ['legs', 'jaws'],
@@ -862,7 +862,7 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
     habitats: [
       'rainforest floor under the canopy',
       'step-pyramid terraces',
-      'caldera lava tubes',
+      'caldera lava tubes (underground)',
       'mangrove river mouth',
       'coastal scrub (tidewater)',
       'high meadows (sky-shelf)',
@@ -1272,7 +1272,13 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
       'the star-nosed mole of wet meadows: twenty-two fleshy nose rays, outward-facing spade hands, a thick tail',
       'mandala rosettes and the concentric ripples of a stone dropped into still water',
     ],
-    habitats: ['peat banks of the reed mazes', 'flooded catacomb walls', 'under the sunken customs house'],
+    habitats: [
+      'peat banks of the reed mazes',
+      'flooded catacomb walls',
+      'under the sunken customs house',
+      'lagoon shores',
+      'wet valley meadows',
+    ],
     lore: 'Ferrymen keep a Chasmole in the bilge: its star flickers before the hull touches a hidden mudbank.',
     stages: {
       chasmole: {
@@ -1334,7 +1340,12 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
       'flying lizards (gliding dragons) and the finger-boned wings of bats',
       'anvil-shaped thunderheads and forked lightning over a flat delta',
     ],
-    habitats: ['the tidal lighthouse gallery', 'storm-lashed headlands', 'high open plains before a storm'],
+    habitats: [
+      'the tidal lighthouse gallery',
+      'storm-lashed headlands',
+      'high open plains before a storm',
+      'lighthouse coast',
+    ],
     lore: 'Lighthouse keepers say the lamp is never lit on nights a Cymbastorm spreads its wings over the gallery, because the sky lights the sea for it.',
     stages: {
       cymbolt: {
@@ -1704,7 +1715,7 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
       },
     },
   },
-  pugrill: {
+  pugstilt: {
     concept:
       'A skeleton shrimp of the shore beneath the Sky Shelf: a gaunt stick of a crustacean that stands upright on hooked hind legs clamped to a stone and spars with a pair of big hinged jack-knife claws held up in a guard. It grows taller and braced, then armoured and spiked, lunging off its stone with massive claw forearms.',
     hook: 'a gaunt upright stick-segmented body with big hinged jack-knife claws held up in a guard',
@@ -1717,9 +1728,9 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
       'tide pools on the shore beneath the shelf',
       'weed-grown stones where fallen Astra stone meets the sea',
     ],
-    lore: 'Tide-pool children on the shore beneath the Sky Shelf put two Pugrill on one stone to watch them spar; the one that keeps the stone keeps its guard up for the rest of the day.',
+    lore: 'Tide-pool children on the shore beneath the Sky Shelf put two Pugstilt on one stone to watch them spar; the one that keeps the stone keeps its guard up for the rest of the day.',
     stages: {
-      pugrill: {
+      pugstilt: {
         change:
           'base: a small skeleton shrimp standing upright on three hooked hind legs on a stone, five body segments, one big claw raised in front of its face',
         anatomy: ['claws', 'legs', 'shell'],
@@ -1792,7 +1803,7 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
       },
     },
   },
-  sporestar: {
+  spangbask: {
     concept:
       'An earthstar fungus that walks: a papery spore sac raised on its own split star rays, puffing spores from a beaked pore.',
     hook: 'a puffball sac standing on split, pointed star rays used as legs, with a beaked pore puffing spores',
@@ -1801,13 +1812,13 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
       'puffballs releasing spore clouds when tapped, and moss cushions on forest soil',
     ],
     habitats: ['old forest floor', 'mossy banks under the first trees'],
-    lore: 'Children in the First Wilds tap a Sporestar for luck; it answers with a puff of spores and walks off offended.',
+    lore: 'Children in the First Wilds tap a Spangbask for luck; it answers with a puff of spores and walks off offended.',
     stages: {
-      sporestar: {
+      spangbask: {
         change: 'base: a squat sac on six short split rays, puffing a small spore cloud',
         anatomy: ['legs'],
       },
-      sporegrove: {
+      spangcrest: {
         change:
           'more and longer rays, one lifted mid-stride; a mossy rim on the collar and soil mounds gathered at its feet; a bigger spore puff',
         anatomy: ['legs'],
@@ -1823,7 +1834,7 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
       'the bulbous glands of toxic millipedes and sea slugs',
       'the sump pits and overflow grates of an industrial sewer',
     ],
-    habitats: ['sewers under the capital wards', 'canal outfalls', 'flooded metro sumps'],
+    habitats: ['sewers under the capital wards', 'canal outfalls', 'flooded metro sumps (underground)'],
     lore: 'Canal workers learned to listen for the drip that follows a Sumpmaw through the dark.',
     stages: {
       sumpcrawl: {
@@ -1887,6 +1898,7 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
       'Sky Shelf shattered island ruins',
       'Iron Capital old bell towers',
       'First Wilds misty hollows',
+      'bare island peaks',
     ],
     lore: 'In the ruin towers an Ulubell answers a struck bell with a ring of light; the old keepers said it hears the thoughts of the lost.',
     stages: {
@@ -1900,7 +1912,7 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
           'leans forward into a drift; the bell grows tall and its rim lobes lengthen into a hanging shroud veil; the tentacles stream far behind in long wisps',
         anatomy: ['tentacles', 'noLegs', 'floating'],
       },
-      ulucairn: {
+      ulufrond: {
         change:
           'turns upside down and settles on the soil: the bell flattens into a wide pad on the ground with its rim lobes pressed out like gripping feet; the oral arms rise upward as wavy lavender fronds with frost frills, curling tips and pebbles caught in them (a ground-dwelling, upward-reaching silhouette)',
         anatomy: ['tentacles', 'noLegs', 'roots'],
@@ -2174,7 +2186,7 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
           'base: a small round snail with a big head; a coiled brass shell with one flared bowl-rim lip and a short spire',
         anatomy: ['shell', 'noLegs'],
       },
-      dinbellow: {
+      dingchime: {
         change: 'longer foot and a raised neck; a second flared bowl-rim ridge grows along the whorl',
         anatomy: ['shell', 'noLegs'],
       },
@@ -2316,7 +2328,7 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
       'linen burial wrappings, frayed and torn',
       'paper lanterns glowing from inside',
     ],
-    habitats: ['Starwell tombs (underground)', 'sun-clock pillar crevices at dusk'],
+    habitats: ['Starwell tombs (underground)', 'sun-clock pillar crevices at dusk', 'desert ledges'],
     lore: 'Tomb keepers say the lights that bob in the dark halls are not lamps but the ears of a Gravebat listening for thieves.',
     stages: {
       gravebat: {
@@ -2425,7 +2437,7 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
       'secretary bird: a terrestrial raptor on very long legs with black feathered thighs, an orange bare face, a hooked beak and a crest of long quills; it kills snakes by stamping',
       'quill pens tucked behind a scribe’s ear and the glyph inscriptions on the ruin stelae',
     ],
-    habitats: ['savanna at the forest edge', 'open ruin plazas'],
+    habitats: ['savanna at the forest edge', 'open ruin plazas', 'open plains'],
     lore: 'Ruin scribes copied the glyphs a Mindquill left in the dust after a hunt; some say the stelae are its notes.',
     stages: {
       mindstomp: {
@@ -2806,6 +2818,833 @@ export const GENERATOR_PINS: Readonly<Record<string, GeneratorPin>> = {
         change:
           'grows into a massive high-shouldered stone beast on four pillar legs (kept on all fours so it stays apart from the upright pangolin boxer); the glass branches three ways into a storm tree with a live yellow spark, and shards break out along the spine',
         anatomy: ['legs', 'jaws', 'tail', 'claws'],
+      },
+    },
+  },
+  // Data hygiene (2026-12-07): the T23b-a families whose briefs changed after their data was
+  // generated; brief fields as at each data.ts's last generation, so stats stay as committed.
+  bloomote: {
+    concept:
+      'A moon jellyfish that drifts through the reed fog above the water; the ring of four glowing crescents seen through its bell looks like a dreaming eye and lulls whatever watches it.',
+    hook: 'four glowing rose crescents in a ring seen through the lilac bell, like a dreaming eye-ring',
+    inspiration: [
+      'the moon jellyfish: a clear saucer bell, four horseshoe gonad rings, frilled oral arms, a fringe of fine tentacles',
+      'the drifting reed fog of the delta at dawn',
+    ],
+    habitats: ['reed mazes in fog', 'the delta mouth at slack tide', 'Lantern Market canals at night'],
+    lore: 'Reed cutters who stare too long at a Bloomjelly wake up on the bank at noon with a full basket and no memory of cutting.',
+    stages: {
+      bloomote: {
+        change:
+          'base: a broad saucer bell with two short frilled oral arms and a short fringe of tentacle stubs',
+        anatomy: ['floating', 'noLegs', 'tentacles'],
+      },
+      bloomjelly: {
+        change:
+          'the bell deepens into a tall dome with a visible inner bell; adds long ruffled oral-arm curtains that trail far below it',
+        anatomy: ['floating', 'noLegs', 'tentacles'],
+      },
+    },
+  },
+  bristlepig: {
+    concept:
+      'A delta forest pig that swims from island to island; its upper tusks grow up through the top of its snout and curl back towards its brow, and a bristly crest rises along its back.',
+    hook: 'ivory tusks that grow up through the top of the snout and curl back towards the eyes',
+    inspiration: [
+      'the babirusa: upper tusks that pierce the snout and curl back over the face',
+      'striped wild piglets and bristle-maned forest hogs',
+      'mangrove islands crossed by swimming pigs at low tide',
+    ],
+    habitats: ['mangrove islands', 'rice-grass floodplain', 'reed mazes'],
+    lore: "A Bristletusk's tusks never stop curling; the old ones are said to grow a full circle and stare through their own tusk-rings.",
+    stages: {
+      bristlepig: {
+        change:
+          'base: a round piglet with a short bristle crest and two small tusk curls just breaking through the snout',
+        anatomy: ['legs', 'jaws', 'tail'],
+      },
+      bristletusk: {
+        change:
+          'a heavy humped boar; the stripes fade and the crest stands tall; the upper tusks curl right back to the brow; adds a lower tusk pair sweeping up from the jaw',
+        anatomy: ['legs', 'jaws', 'tail'],
+      },
+    },
+  },
+  bullfry: {
+    concept:
+      'A darting delta archerfish that knocks insects off the reeds with a beam-straight jet of water: an upturned jaw, a big eye near the snout and dark bars on a silver-blue body; the final grows a humped nape, a ribbed cannon-throat pouch along the jaw and a spiny dorsal crest.',
+    hook: 'a jutting upturned lower jaw like a spout, under a big eye set near the snout',
+    inspiration: [
+      'archerfish spitting water jets at insects on overhanging leaves',
+      'harbour signal cannons and bamboo water pistols at the Lantern Market',
+    ],
+    habitats: ['mangrove channels under the roots', 'canals between the floating market barges'],
+    lore: 'Lantern Market cooks keep a Bullarcher in the canal: no moth ever reaches the fish stall.',
+    stages: {
+      bullfry: {
+        change:
+          'base: a chubby fry with a huge eye, a small upturned spout jaw, three back bars and stubby fins',
+        anatomy: ['fins', 'tail', 'noLegs', 'jaws'],
+      },
+      bullspout: {
+        change:
+          'stretches into the flat-backed archer shape; long rayed dorsal and anal fins open at the rear',
+        anatomy: ['fins', 'tail', 'noLegs', 'jaws'],
+      },
+      bullarcher: {
+        change:
+          'a deep, hump-naped hunter: a ribbed cannon-throat pouch swells along the jaw line, and the dorsal rays harden into a tall spiny crest',
+        anatomy: ['fins', 'tail', 'noLegs', 'jaws'],
+      },
+    },
+  },
+  cirrip: {
+    concept:
+      'A tern line of the delta winds: a fluffy wind-chick grows into a sleek black-capped tern and then a great frigate-tern that rides the storm fronts on crescent wings.',
+    hook: 'a forked swallow tail whose two streamers grow longer each stage',
+    inspiration: [
+      'terns and their black caps, red bills and forked tails',
+      'frigatebirds gliding for days on long swept wings; cirrus cloud streaks',
+    ],
+    habitats: ['tidal flats', 'mangrove crowns', 'storm fronts over the delta'],
+    lore: 'When the Cirrogusts fly inland in a line, the delta towns tie down their barges.',
+    stages: {
+      cirrip: {
+        change: 'base: a fluffy round chick with wing stubs, a fuzzy cap and a short forked tail',
+        anatomy: ['beak', 'wings', 'legs'],
+      },
+      cirrotern: {
+        change: 'a sleek standing tern: long folded wings crossing over long tail streamers; sharp cap',
+        anatomy: ['beak', 'wings', 'legs'],
+      },
+      cirrogust: {
+        change:
+          'takes to the air: huge swept crescent wings spread in a glide; streamers twice the body length',
+        anatomy: ['beak', 'wings', 'floating'],
+      },
+    },
+  },
+  delfkid: {
+    concept:
+      'A cliff ibex whose horns grow as ridged stone, ring upon ring of strata, and whose hooves are knapped flint; it climbs the sheer walls above the terraces.',
+    hook: 'back-curving grey stone horns ringed with strata ridges, longer each stage',
+    inspiration: [
+      'wild mountain ibex and their ringed, back-curving horns on sheer cliffs',
+      'layered sedimentary strata and knapped flint tools',
+    ],
+    habitats: ['cliff faces above the terraces', 'the high pass', 'scree slopes'],
+    lore: 'Quarrymen read the age of a Delfcrag from its horn rings, one stratum for every winter.',
+    stages: {
+      delfkid: {
+        change:
+          'base: a leggy kid with a big head and two short ringed stone horn stubs, one forehoof raised mid-skip',
+        anatomy: ['legs', 'tail', 'jaws', 'horns'],
+      },
+      delfbuck: {
+        change: 'a lean buck standing tall, head high; the horns grow into long arcs with more strata rings',
+        anatomy: ['legs', 'tail', 'jaws', 'horns'],
+      },
+      delfcrag: {
+        change:
+          'enormous scimitar stone horns sweeping back over the body; adds a dark chin beard; stands with its forehooves up on a crag',
+        anatomy: ['legs', 'tail', 'jaws', 'horns'],
+      },
+    },
+  },
+  dimnook: {
+    concept:
+      'A shaggy cellar ape of the monastery vaults: small, sly and pale-faced, it grows into a hulking hunched night guardian cloaked in its own long fur.',
+    hook: 'a shaggy hood of fur swept back from the brow over the shoulders, growing into a long mantle',
+    inspiration: [
+      'mountain snow-ape folklore and real great apes: long arms, knuckle-walking, big flat feet',
+      'monastery cellars and storerooms, lamp-lit night watches and long wool cloaks',
+    ],
+    habitats: ['monastery cellars and vaults', 'grain stores and caves under the terraces'],
+    lore: 'Monastery cooks say a Dimnook in the cellar means the stores will last the winter; a Dimvault at the door means no thief will reach them.',
+    stages: {
+      dimnook: {
+        change: 'base: a small crouching shaggy ape with long arms, big feet and a swept-back shaggy hood',
+        anatomy: ['legs', 'hands', 'jaws'],
+      },
+      dimvault: {
+        change:
+          'hulking and hunched, knuckle-walking on big fists; the shaggy hood grows into a long mantle that sweeps to the ground',
+        anatomy: ['legs', 'hands', 'jaws'],
+      },
+    },
+  },
+  dipotter: {
+    concept:
+      'A glacier-lake seal-otter: an otter head and tail on a sleek seal body, dense blue fur, clawed webbed forepaws; it grows a pale ice-blue blaze, then a thick ruff of wet fur.',
+    hook: 'an otter head on a seal body, propped on big clawed webbed forepaws',
+    inspiration: [
+      'freshwater lake seals that live far from the sea',
+      'river otters (round ears, broad muzzle, thick tapering tail, clawed webbed paws)',
+      'milky-blue glacier lakes under the high terraces',
+    ],
+    habitats: ['glacier lakes', 'cold terrace reservoirs'],
+    lore: 'Terrace farmers say a Dipmoraine surfacing in the reservoir means the glacier will send water all summer.',
+    stages: {
+      dipotter: {
+        change: 'base: a small round pup with a big head and stubby webbed paws',
+        anatomy: ['fins', 'jaws', 'tail', 'claws'],
+      },
+      diptarn: {
+        change: 'a long sleek swimmer with the chest raised; adds a pale ice-blue chest blaze',
+        anatomy: ['fins', 'jaws', 'tail', 'claws'],
+      },
+      dipmoraine: {
+        change: 'big and powerful, head held high; the blaze grows into a thick ruff of wet ice-blue fur',
+        anatomy: ['fins', 'jaws', 'tail', 'claws'],
+      },
+    },
+  },
+  dunlurk: {
+    concept:
+      'A flat crevice lizard of the dry-stone terrace walls that slips into the gaps between the stones; grown, it gulps air and puffs its body round, bracing its legs against the wall so nothing can pull it out.',
+    hook: 'a wide, blunt lizard head over loose neck folds, on a flat body with splayed clawed legs',
+    inspiration: [
+      'the chuckwalla, a desert lizard that wedges into rock crevices by gulping air and inflating its body',
+      'dry-stone terrace walls: flat stones laid in courses with staggered joints, no mortar',
+      'the loose neck and flank skin folds of crevice-dwelling lizards',
+    ],
+    habitats: ['the gaps of dry-stone terrace walls', 'sun-warmed scree slopes below the high pass'],
+    lore: 'Pull a Dunbloat from the wall and the wall comes with it; terrace farmers just build around it.',
+    stages: {
+      dunlurk: {
+        change:
+          'base: a flat, low lizard with its body pressed to the stone and its forelegs propped to raise a wide head; loose skin folds on neck and flank, splayed legs and a thick blunt tail; slate pebble scales along the back',
+        anatomy: ['legs', 'tail', 'jaws', 'claws'],
+      },
+      dunbloat: {
+        change:
+          'the inflated defensive posture: the body gulped full of air into a tall dome, legs spread wide and braced, head tucked low, the tail thick and ochre-banded; the back pebbles have become flat stone plates laid in courses like a dry-stone wall',
+        anatomy: ['legs', 'tail', 'jaws', 'claws'],
+      },
+    },
+  },
+  impkin: {
+    concept:
+      'A highland snow macaque youngster: hunched, long arms to the ground, short legs, a long curling tufted tail, a bare rose face and thick cream cheek fur. It adapts to wherever it grows up, and each of its six grown forms carries one new feature of that place.',
+    hook: 'the long curling tail with a cream tuft and the bare rose face; each branch adds one feature of its place',
+    inspiration: [
+      'snow macaques bathing in hot springs',
+      'mountain monasteries, mines, geodes and frost fields of the highlands',
+      'boxers and night raiders of folk tales',
+    ],
+    habitats: ['terrace hot springs', 'Canopy Ruins treetops', 'Iron Capital rooftops and mine tips'],
+    lore: 'Impkin troops raid terrace orchards; what each youngster grows into tells the farmers where the troop spent the winter.',
+    stages: {
+      impkin: {
+        change: 'base: a hunched young macaque with a curling cream-tufted tail',
+        anatomy: ['legs', 'tail', 'hands', 'jaws'],
+      },
+      impolith: {
+        change:
+          'sits upright and calm; geode crystals grow from the tail tip, with a small second cluster on one shoulder',
+        anatomy: ['legs', 'tail', 'hands', 'jaws'],
+      },
+      impugil: {
+        change: 'huge forearms with gold-lit knuckle pads; a radiant fur crest like sun rays',
+        anatomy: ['legs', 'tail', 'hands', 'jaws'],
+      },
+      imprime: {
+        change: 'frost-lichen fur in violet patches; icicle spikes along the tail; frosty cheek fur',
+        anatomy: ['legs', 'tail', 'hands', 'jaws'],
+      },
+      impulsite: {
+        change: 'magnetite plates over the shoulders with yellow spark arcs between two shoulder spikes',
+        anatomy: ['legs', 'tail', 'hands', 'jaws'],
+      },
+      impshade: {
+        change: 'sooty fur, a dark mask, long hooked claws, a lean crouch and slit eyes',
+        anatomy: ['legs', 'tail', 'hands', 'jaws'],
+      },
+      impcinder: {
+        change: 'steaming fur; an ember-glowing crest and mane on the head and shoulders; ember cheek fur',
+        anatomy: ['legs', 'tail', 'hands', 'jaws'],
+      },
+    },
+  },
+  // Art pass 2 (T23c-franchise group A): briefs as on main 3d5f9c0.
+  eonfern: {
+    concept:
+      'A dawn-age feathered runner dinosaur whose feathers are fern fronds and whose back carries mudstone plates from the fossil cliffs; it grows from a crested chick into a heavy fern-maned stomper.',
+    hook: 'a coiled fiddlehead fern crest on the crown (Eoncomet: unrolled into a comet streak)',
+    inspiration: [
+      'small feathered running dinosaurs and their crests',
+      'tree-fern fronds and the coiled fiddlehead of a young fern',
+      'layered mudstone from fossil cliffs',
+    ],
+    habitats: [
+      'First Wilds fossil cliffs and ancient grassland',
+      'Terrace Valleys fern gullies',
+      'Iron Capital quarry edges',
+    ],
+    lore: 'Eonterran herds leave mudstone flakes on the fossil cliffs; the oldest flakes hold fern prints.',
+    stages: {
+      eonfern: {
+        change:
+          'base: a big-headed hatchling squatting upright on folded legs, its pear-shaped body tall, its short frond tail resting on the ground; two mudstone plates and a coiled fiddlehead',
+        anatomy: ['legs', 'tail', 'jaws', 'claws'],
+      },
+      eonsprint: {
+        change:
+          'a level sprinter in full stride: body and stiff frond tail make one horizontal line, the near leg reaches forward while the far leg pushes off, the neck thrusts the head forward and the frond arms sweep back; three plates',
+        anatomy: ['legs', 'tail', 'jaws', 'claws'],
+      },
+      eonterran: {
+        change:
+          'a front-heavy stomper: the back arches into a high hump of four large plates, the heavy-jawed head hangs low and forward under a ruff of fern fronds like a charging bull, the legs are short wide-set columns and the thick tail drags on the ground',
+        anatomy: ['legs', 'tail', 'jaws', 'claws'],
+      },
+      eoncomet: {
+        change:
+          'the fiddlehead unrolls into a long comet streak swept back from the crown, echoed by a streak plume on the tail; plain feathers and pale plates',
+        anatomy: ['legs', 'tail', 'jaws', 'claws'],
+      },
+    },
+  },
+  gaunstrike: {
+    concept:
+      'A colossal mantis of dry lightning that stalks the salt flats by the meteor crater; its raised forelegs end in forked lightning-rod spikes that call the storm down.',
+    hook: 'raptorial forelegs raised in prayer, each spined femur ending in a forked zigzag lightning-rod tibia',
+    inspiration: [
+      'praying mantises: a raised prothorax, folded raptorial forelegs, a triangular head',
+      'lightning rods and forked dry-lightning strikes over salt flats',
+    ],
+    habitats: ['the salt lake', 'the rim of the meteor crater'],
+    lore: 'Dry storms over the salt lake are said to be Gaunstrike calling lightning down to the crater it fell beside.',
+    stages: {
+      gaunstrike: {
+        change: 'single form: legendary; the meteor-crater pair of Gemcinder',
+        anatomy: ['legs', 'claws', 'jaws', 'wings'],
+      },
+    },
+  },
+  cloakit: {
+    concept:
+      'A fog heron of the reed mazes whose legs fade into mist below the knee and whose back plumes grow into a cloak, longer each stage.',
+    hook: 'a cloak of pale plumes from the nape over the back, larger each stage, its hem pointed like frayed fog',
+    inspiration: [
+      'grey herons and breeding egrets with long lacy back plumes',
+      'river fog drifting low through reed beds at dawn',
+      'a hooded travelling cloak with a ragged hem',
+    ],
+    habitats: ['foggy reed mazes', 'flooded paddies at dusk', 'misty pools below the terraces'],
+    lore: 'Reed cutters say that when the fog lifts all at once, a Cloakwraith has just taken flight.',
+    stages: {
+      cloakit: {
+        change:
+          'base: a round downy chick with a big head, a short bill and a small plume hood over its shoulders',
+        anatomy: ['beak', 'wings', 'tail', 'floating'],
+      },
+      cloakwade: {
+        change:
+          'grows a long S-neck and a dagger bill (egret build); the hood becomes a plume cloak reaching past the tail',
+        anatomy: ['beak', 'wings', 'tail', 'floating'],
+      },
+      cloakwraith: {
+        change:
+          'stands tall and upright; adds two long crown plumes; the cloak hangs to the water and trails into long wisps',
+        anatomy: ['beak', 'wings', 'tail', 'floating'],
+      },
+    },
+  },
+  // T23c-stages art pass 2 (2026-12-07): brief fields as on main 3d5f9c0.
+  gluedrip: {
+    concept:
+      'A desert resin assassin bug that daubs its front legs with sticky scrub-bush resin to glue prey, then stabs it with a curved venom beak; the wingless nymph creeps low, the adult rears up on four legs with leaf-green wings and both glue-dripping forelegs raised.',
+    hook: 'forelegs coated in globs of amber resin that drip, held up to snare prey',
+    inspiration: [
+      'resin assassin bugs, which coat their forelegs in plant resin to trap bees',
+      'creosote and other resinous desert scrub, whose leaves weep sticky gum',
+      'a glue brush lifted dripping from the pot',
+    ],
+    habitats: ['Starwell fog coast', 'resin scrub where the desert meets the sea'],
+    lore: 'Scrub bees give the resin bushes a wide berth: a Gluedrip waits in the gum with its forelegs held up like a pair of sticky flowers.',
+    stages: {
+      gluedrip: {
+        change:
+          'base: a low wingless nymph with a big banded abdomen, leaf wing pads and resin-glob forelegs held out in front',
+        anatomy: ['legs', 'jaws'],
+      },
+      gluelance: {
+        change:
+          'rears up steeply on four legs: a spined shoulder shield, leaf-green wings over the abdomen, and both dripping forelegs raised high',
+        anatomy: ['legs', 'jaws', 'wings'],
+      },
+    },
+  },
+  gnawchick: {
+    concept:
+      'A desert vulture with a bare rose head and a ruff collar that turns toxic violet; the adult mantles over carrion with huge layered wings half-open.',
+    hook: 'a ruff of layered downy toxic-violet feather tufts with a bone-cream inner edge ringing the base of the bare neck, small at stage 1, great at stage 2',
+    inspiration: [
+      'lappet-faced and king vultures: bare wattled heads, a feather ruff at the base of the neck, a heavy hooked beak',
+      'poisonous desert flowers and toxin droplets on a foxglove bell',
+    ],
+    habitats: ['dune sea', 'the tombs and the meteor crater rim'],
+    lore: 'Gizzcondors circle the crater rim after a dust storm; travellers say they eat what even the sand will not.',
+    stages: {
+      gnawchick: {
+        change:
+          'base: a downy round chick with a big bare head, a tuft of down, a small ruff and stubby wings',
+        anatomy: ['beak', 'wings', 'legs', 'claws'],
+      },
+      gnawcondor: {
+        change:
+          'a large hunched vulture; adds huge layered wings held half-open; the ruff grows into a great layered feather collar; the neck lengthens',
+        anatomy: ['beak', 'wings', 'legs', 'claws'],
+      },
+    },
+  },
+  gusherpup: {
+    concept:
+      'A geyser seal of the hot springs where the lava fields meet the fog coast: blowhole vents along its back puff steam, one more vent and a taller plume each stage.',
+    hook: 'ember-rimmed blowhole vents along the back puffing steam; more vents and a taller plume each stage',
+    inspiration: [
+      'elephant seal bulls and their inflatable proboscis',
+      'hot-spring geysers and fumarole cones on a volcanic shore',
+    ],
+    habitats: ['hot springs where the lava fields meet the fog coast', 'the fog coast'],
+    lore: 'Fog-coast fishers read the weather from Geyserbull plumes: a straight column means a calm sea.',
+    stages: {
+      gusherpup: {
+        change:
+          'base: a plump pup lying flat on its belly, round head resting low and forward, two small steaming vents',
+        anatomy: ['fins', 'jaws', 'tail'],
+      },
+      gushspout: {
+        change:
+          'sits bolt upright on long straight fore flippers with the hind flippers tucked under, muzzle up; three vents climb its back',
+        anatomy: ['fins', 'jaws', 'tail'],
+      },
+      geyserbull: {
+        change:
+          'a massive bull that rears its front half high off a long heavy rear on the ground, chest shield folded; adds an inflated proboscis drooping over the open mouth that vents a tall geyser plume; four vents in all',
+        anatomy: ['fins', 'jaws', 'tail'],
+      },
+    },
+  },
+  hailcub: {
+    concept:
+      'A ratel-like digger that eats fallen meteorites: its pale back mantle sets into pitted iron-stone plates flecked with star dots.',
+    hook: 'a pale mantle of pitted, angular iron-stone plates along the back, flecked with star-gold dots',
+    inspiration: [
+      'honey badger (ratel): pale back mantle over a dark body, heavy digging claws, fearless temper',
+      'stony-iron meteorites with pitted, thumbprinted crusts and impact craters',
+    ],
+    habitats: ['meteor-strewn desert flats', 'crater rims', 'scree slopes under the observatory range'],
+    lore: 'Stargazers follow a Hailcrater after a meteor shower: it always reaches the fallen stone first.',
+    stages: {
+      hailcub: {
+        change:
+          'base: a big-headed cub caught digging: rump and three mantle plates high, head down between short clawed forepaws',
+        anatomy: ['legs', 'jaws', 'claws'],
+      },
+      hailbrawn: {
+        change:
+          'a low brawler stance, head lowered and forepaws splayed; the plates grow into a raised ridge of five; huge digging claws',
+        anatomy: ['legs', 'jaws', 'claws'],
+      },
+      hailcrater: {
+        change:
+          'stands tall at the shoulder on long straight forelegs under a towering hump scarred with ringed impact craters; rump and head both low',
+        anatomy: ['legs', 'jaws', 'claws'],
+      },
+    },
+  },
+  hauntmite: {
+    concept:
+      'A pale ghost moth drawn to the observatory lamps: its wings carry big glowing eyespots and their trailing edges fray into wisps of night air.',
+    hook: 'a pale furred moth with a big glowing gold eyespot on each forewing and wisp-frayed hindwings',
+    inspiration: [
+      'ghost moths and swift moths that dance pale at dusk',
+      'eyespot moths (emperor and owl moths) and long-tailed moon moths',
+      'observatory lamps and candle smoke',
+    ],
+    habitats: ['observatory grounds', 'lamp-lit ruins', 'night dunes'],
+    lore: 'Astronomers on the Starwell range cover their lamps on eclipse nights; it is the only night the Hauntumbra come.',
+    stages: {
+      hauntmite: {
+        change:
+          'base: a round furred moth resting in the air with its wings folded back over its body like a low roof, one gold eyespot each and short wisp tails',
+        anatomy: ['wings', 'floating', 'legs'],
+      },
+      hauntlamp: {
+        change:
+          'it rears upright and raises both forewings in a tall V; the eyespots grow a ring of radial star points and glow like lamps',
+        anatomy: ['wings', 'floating', 'legs'],
+      },
+      hauntcandle: {
+        change:
+          'a long-winged glider: the forewings sweep straight back and the hindwings stretch into two long twisting tails trailing like candle smoke',
+        anatomy: ['wings', 'floating', 'legs'],
+      },
+      hauntumbra: {
+        change:
+          'regional branch: near-black wings wrapped down round the body like a cloak, with hooked crescent tips at the hem; the lamp eyespot becomes an eclipse (a violet ring and a dark crescent over a gold disc)',
+        anatomy: ['wings', 'floating', 'legs'],
+      },
+    },
+  },
+  hazepod: {
+    concept:
+      'A fog-coast ghost octopus that drifts inland on the sea mist and haunts the desert tombs; its arm tips thin out into curls of fog.',
+    hook: 'a lavender octopus whose arm tips fray into pale curling fog wisps',
+    inspiration: [
+      'deep-sea dumbo and blanket octopuses (a trailing web cape between the arms)',
+      'sea fog rolling inland over a desert coast at night',
+      'burial shrouds in old cliff tombs',
+    ],
+    habitats: ['fog coast', 'cliff tombs', 'tide caves'],
+    lore: 'Tomb keepers leave lamps lit on foggy nights so a Hazemantle drifting in from the coast can find its way back out.',
+    stages: {
+      hazepod: {
+        change:
+          'base: a big-eyed little octopus sitting upright, its egg-shaped mantle standing tall and its short wisp-tipped arms curled under it',
+        anatomy: ['tentacles', 'noLegs', 'floating'],
+      },
+      hazereach: {
+        change:
+          'posture changes to a jet pose: the long mantle sweeps up and back on a diagonal, the arms stream forward below it, and one long near arm reaches ahead and up, curling into a fog-wisp hand',
+        anatomy: ['tentacles', 'noLegs', 'floating'],
+      },
+      hazemantle: {
+        change:
+          'it settles into a hooded drift, the mantle swept forward over the eyes; the web between the back arms grows into a long frayed cape trailing behind like a draped shroud, and a hood-like mantle brow shades the eyes; long trailing arms',
+        anatomy: ['tentacles', 'noLegs', 'floating'],
+      },
+    },
+  },
+  hexember: {
+    concept:
+      'An ember larva of the lava fields: a flat, segmented ambusher with sickle jaws and a back of cracked coal plates that glow from within. It can pupate six ways, and every adult keeps the glowing ember spots of its coal plates.',
+    hook: 'black coal plates (or coal-dark wing cases) dotted with glowing ember spots',
+    inspiration: [
+      'antlion and ground-beetle larvae (flat bodies, sickle jaws, ambush in loose ground)',
+      'cooling lava crust: black plates with orange light in the cracks',
+      'insect metamorphosis: one larva, many very different adults',
+    ],
+    habitats: ['Starwell lava fields and warm cinder flats', 'First Wilds volcanic scree'],
+    lore: 'Lava-field children say a Hexember chooses its adult form by the first thing it sees when it climbs out of the cinders.',
+    stages: {
+      hexember: {
+        change:
+          'base: a flat segmented larva with sickle jaws, six stubby legs and coal plates with ember spots',
+        anatomy: ['legs', 'jaws'],
+      },
+      hexhorn: {
+        change:
+          'a heavy rhinoceros beetle; the coal plates become dark wing cases and a curved ember-cracked horn grows',
+        anatomy: ['legs', 'jaws', 'horns'],
+      },
+      hexglow: {
+        change: 'a firefly; the rear segments become a gold lantern with radial star points',
+        anatomy: ['legs', 'jaws', 'wings'],
+      },
+      hexlace: {
+        change: 'a lacewing (the antlion adult): a long slim abdomen and two pairs of veined lace wings',
+        anatomy: ['legs', 'jaws', 'wings'],
+      },
+      hexfrost: {
+        change: 'a low burrowing beetle; hexagonal frost plates on the wing cases and broad digging forelegs',
+        anatomy: ['legs', 'jaws', 'claws'],
+      },
+      hexvolt: {
+        change: 'a long click beetle; zigzag-edged wing cases and long zigzag antennae tipped with sparks',
+        anatomy: ['legs', 'jaws'],
+      },
+      hexdrake: {
+        change: 'a horned dragonfly: two pairs of swept wings and triangular plates along a long abdomen',
+        anatomy: ['legs', 'jaws', 'horns', 'wings'],
+      },
+    },
+  },
+  humdrom: {
+    concept:
+      'A dreaming camel-giraffid of the dunes whose hump is a pale orb ringed with violet circles, where it keeps its dreams; it grows into a tall seer with a double orb hump and a crowned head, or, in Starwell, into a low-crouching horned drake with a plated back and a raised spade tail.',
+    hook: 'a pale orb hump ringed with concentric violet circles',
+    inspiration: [
+      'dromedary camel: the hump, knobbed knees, two-toed feet, a calm half-closed gaze',
+      'okapi and giraffe: ossicones, a long neck, long legs',
+      'ripples spreading on still water, and dream-catcher rings',
+    ],
+    habitats: ['the open dunes', 'oasis edges', 'the Starwell canyon rims (Humspire)'],
+    lore: 'Caravans that camp beside a sleeping Humdrom wake remembering the same dream.',
+    stages: {
+      humdrom: {
+        change:
+          'base: a big-headed calf on long knobbed legs with one ringed orb hump and two ossicone knobs',
+        anatomy: ['legs', 'tail', 'jaws'],
+      },
+      humseer: {
+        change: 'a tall upright neck, a double ringed orb hump and a symmetric three-lobed crest on the head',
+        anatomy: ['legs', 'tail', 'jaws'],
+      },
+      humspire: {
+        change:
+          'it drops into a low drake crouch: legs splayed and bent, the thick neck thrust forward level with the back, two long swept horns, triangular plates along the neck and over the orb hump, and a thick tail raised in an S-curve ending in a spade',
+        anatomy: ['legs', 'tail', 'jaws', 'horns'],
+      },
+    },
+  },
+  hurlbur: {
+    concept:
+      'A tumbleweed hedgehog: its spines are a coat of springy green-gold stems; it has a pointed snout with a dark nose, small clawed feet and rolls with the desert wind. The final rears up on its hind feet: a tall bramble cape of curling stems and hooked seed burrs down its back, clawed arms raised and a bramble whip tail.',
+    hook: 'a domed coat of springy green-gold stems standing up like hedgehog spines',
+    inspiration: [
+      'hedgehogs (pointed snout, short legs, a domed spine coat that rolls into a ball)',
+      'tumbleweeds and desert brambles that roll and scatter seed',
+      'hooked seed burrs that catch on fur',
+    ],
+    habitats: ['Starwell dune scrub and wind gaps', 'Sky Shelf grassy ledges'],
+    lore: 'After a windy night the dunes are seeded in lines: the tracks of rolling Hurlbrambles.',
+    stages: {
+      hurlbur: {
+        change:
+          'base: a small hedgehog whose spines are short springy stems with two leaf sprouts; a pointed cream snout and clawed feet',
+        anatomy: ['legs', 'claws'],
+      },
+      hurlbramble: {
+        change:
+          'it rears up on two hind feet with raised clawed arms; the coat becomes a tall bramble cape of curling stems and hooked seed burrs down its back, and a bramble whip tail curls on the ground',
+        anatomy: ['legs', 'claws'],
+      },
+    },
+  },
+  illumite: {
+    concept:
+      'A cave glow-millipede of monastery cellars: a dark indigo segmented body with a pair of glowing lantern pores on every segment; it grows into a long millipede that rears up under a halo of glowing feelers.',
+    hook: 'a double row of glowing lantern pores along the segments',
+    inspiration: [
+      'glow-worms and firefly larvae with rows of light organs',
+      'millipedes with plated segments and many short legs',
+      'oil lamps set in niches along cellar walls',
+    ],
+    habitats: ['monastery cellars', 'ruin crypts', 'city undercrofts'],
+    lore: 'Monks never light the lowest cellar: an Illumipede lives there, and its halo shows the way.',
+    stages: {
+      illumite: {
+        change: 'base: a short millipede with six plated segments, the head raised, two glowing feelers',
+        anatomy: ['legs', 'jaws'],
+      },
+      illumipede: {
+        change:
+          'longer; its front third rears up high, and a fan of glowing feelers and palps rings the head like a halo',
+        anatomy: ['legs', 'jaws'],
+      },
+    },
+  },
+  inkwisp: {
+    concept:
+      'The ghost of a carp painted in ink wash, swimming through mountain mist: a real fish head and hand-like fins, its rear body dissolving into curling ink mist instead of a tail.',
+    hook: 'the ink-mist curls where the tail should be',
+    inspiration: [
+      'koi and river carp: barbels, gill covers, big rounded scales',
+      'ink-wash brush painting of fish and mist',
+      'mist rolling over mountain terraces at dawn',
+    ],
+    habitats: ['misty terrace ponds', 'fog-filled valleys at dawn', 'fjord sea mist'],
+    lore: 'On misty mornings the terrace ponds look empty; the carp have gone swimming in the fog.',
+    stages: {
+      inkwisp: {
+        change: 'base: a short round carp spirit, two mist curls for a tail, a small dorsal fin',
+        anatomy: ['floating', 'noLegs', 'fins'],
+      },
+      inkwraith: {
+        change:
+          'a long arched ghost carp with long barbels and flowing veil fins; the dorsal fin is a torn ink brushstroke and the mist tail winds into a big spiral',
+        anatomy: ['floating', 'noLegs', 'fins'],
+      },
+    },
+  },
+  kandlit: {
+    concept:
+      'A heath firefly beetle under a rose-pink shield whose ringed tail is a lantern; it grows into a flier that lights the moor at dusk.',
+    hook: 'a gold lantern tail with segment rings, haloed by a pale star of light',
+    inspiration: [
+      'firefly beetles: a shield-like pronotum hiding the head, ribbed soft wing cases and a glowing tail',
+      'candle lanterns and the ringed glass of a lighthouse lamp',
+    ],
+    habitats: ['heath and moor', 'Beaconholm lighthouse', 'pine islands at dusk'],
+    lore: 'On midsummer nights the heath above Beaconholm is lit by Kandlewings guiding the late boats in.',
+    stages: {
+      kandlit: {
+        change: 'base: a small firefly with closed wing cases and a lantern tail',
+        anatomy: ['legs', 'jaws', 'wings'],
+      },
+      kandlewing: {
+        change:
+          'the wing cases lift and the pale flight wings fan open behind them; the lantern is larger and brighter',
+        anatomy: ['legs', 'jaws', 'wings'],
+      },
+    },
+  },
+  kirkskate: {
+    concept:
+      'The ghost of a skate that haunts the drowned church: a pale translucent disc with a pointed snout, a thorny whip tail and wing edges that fray into wisps.',
+    hook: 'a pale skate disc with a pointed snout whose wing edges fray into wisps, and a thorny whip tail',
+    inspiration: [
+      'thornback and common skates, with their pointed snouts, thorn rows and egg cases (mermaid purses)',
+      'light through the pointed lancet windows of an old stone church',
+      'drifting veils of a ghost under water',
+    ],
+    habitats: ['the drowned church', 'fjords', 'sea caves'],
+    lore: 'When the tide is low the drowned church fills with light, and something pale glides between the pews.',
+    stages: {
+      kirkskate: {
+        change:
+          'base: a small hatchling skate with big eyes, short fraying wings and two curling egg-case tendrils still trailing behind it',
+        anatomy: ['fins', 'tail', 'floating'],
+      },
+      kirkhaunt: {
+        change:
+          'the tendrils are shed and it rears upright like a spire: snout up, wing tips raised high, tattered wisps hanging like a shroud; it turns its pale underside (nostril eyes, mouth, gill slits) to the viewer, with pointed-arch patches of window light standing on the wings; its eyes glow church-candle gold',
+        anatomy: ['fins', 'tail', 'floating'],
+      },
+    },
+  },
+  kolskink: {
+    concept:
+      'A black-sand monitor lizard whose back scales are hexagonal basalt; with age they rise into columns and, at last, a crown.',
+    hook: 'hexagonal basalt scales in rows along the back',
+    inspiration: [
+      'desert monitor lizards and their long, low sprawl',
+      'hexagonal basalt columns where lava cooled on a black-sand shore',
+    ],
+    habitats: ['black-sand lava desert', 'geothermal vents at Steamholt'],
+    lore: 'Fishers in the black-sand coves say every column on a Kolossaur marks a century of cooling.',
+    stages: {
+      kolskink: {
+        change: 'base: a low, smooth monitor with two rows of pale hex scales along the back',
+        anatomy: ['legs', 'tail', 'jaws', 'claws'],
+      },
+      kolcrag: {
+        change:
+          'its spine scales rise into raised basalt columns, warm from the sun on the black sand; it is longer and higher on its legs',
+        anatomy: ['legs', 'tail', 'jaws', 'claws'],
+      },
+      kolossaur: {
+        change: 'massive and deep-bodied; adds a fanned crown of basalt columns around the neck',
+        anatomy: ['legs', 'tail', 'jaws', 'claws'],
+      },
+    },
+  },
+  kuprapede: {
+    concept:
+      'A millipede of the old copper mine whose back rings are hammered copper plates, each edged in green verdigris.',
+    hook: 'a long run of hammered copper ring plates, each with a green verdigris rim',
+    inspiration: [
+      'giant pill and flat-backed millipedes and their ringed tergites',
+      'hand-hammered copper sheet weathered green at the seams, and ore nodules in mine spoil',
+    ],
+    habitats: ['the old copper mine', 'spoil heaps on the heath and moor'],
+    lore: 'Miners said the old seams were found by following a Kuprapede: it only eats where the copper runs.',
+    stages: {
+      kuprapede: {
+        change: 'base: a low millipede of seven copper rings, head raised',
+        anatomy: ['legs', 'jaws'],
+      },
+      kuprocoil: {
+        change:
+          'longer, it rears its front half up from a tail coil; a crest of ore-nodule plates grows along the raised neck',
+        anatomy: ['legs', 'jaws'],
+      },
+    },
+  },
+  lampip: {
+    concept:
+      'A firefly of the long fjord dusk: a plated glow-worm larva grows into a winged firefly, then a crowned one whose shield flares into star points.',
+    hook: 'a pale star-tipped lantern at the tail end, bigger and brighter each stage',
+    inspiration: [
+      'firefly larvae (glow-worms) with flat overlapping back plates and a glowing tail',
+      'adult fireflies: a rose-and-gold shield over the head, dark wing cases, a pale lantern abdomen',
+      'star-shaped lantern panes in old harbour lamps (shape only)',
+    ],
+    habitats: ['meadow edges above the fjord', 'birch woods at dusk', 'harbour lanes at night'],
+    lore: 'On the longest dusk of summer, fjord children count Lampcrowns over the water to guess the herring run.',
+    stages: {
+      lampip: {
+        change:
+          'base: a flat plated glow-worm larva on six short legs, a hooded dark head and a star-tipped lantern tail held up',
+        anatomy: ['legs', 'jaws'],
+      },
+      lampbeam: {
+        change:
+          'stands tall as a winged firefly: dark gold-rimmed wing cases lift over a long lantern abdomen; long antennae',
+        anatomy: ['legs', 'jaws', 'wings'],
+      },
+      lampcrown: {
+        change:
+          'rears up with wing cases open and veined hindwings spread; the rose shield flares into a crown of glowing star points',
+        anatomy: ['legs', 'jaws', 'wings'],
+      },
+    },
+  },
+  lithgaze: {
+    concept:
+      'A sea-cliff lizard whose back scutes look like carved runestones; it holds a stare that seems to read the walker. In the fjord sea caves a venom-dark branch grows instead.',
+    hook: 'a row of carved runestone scutes along the back, each with a round violet glyph',
+    inspiration: [
+      'wall lizards and spiny-backed agamas basking on sea cliffs',
+      'carved runestones and standing stones on northern headlands',
+    ],
+    habitats: [
+      'sunny sea cliffs of the fjord',
+      'harbour walls of Tidewater',
+      'old monument stones in the city',
+    ],
+    lore: 'Cliff walkers leave a pebble on a Lithglyph’s stones; it remembers every face that does.',
+    stages: {
+      lithgaze: {
+        change:
+          'base: a small sprawling cliff lizard with three carved runestone scutes, head raised in a steady stare and a curled tail',
+        anatomy: ['legs', 'tail', 'jaws', 'claws'],
+      },
+      lithglyph: {
+        change:
+          'rises high on straight forelegs, the scutes grow into four tall standing stones; adds a third-eye brow stone',
+        anatomy: ['legs', 'tail', 'jaws', 'claws'],
+      },
+      lithmurk: {
+        change:
+          'drops into a low stalking crouch with elbows raised; the stones darken into hooked crescent spines and venom drips from new fangs',
+        anatomy: ['legs', 'tail', 'jaws', 'claws'],
+      },
+    },
+  },
+  lomskitter: {
+    concept:
+      'A cliff gull of the sea stacks: a downy chick that skips along the ledges grows into a gale-riding gull, or, where the puffin turf is deep, into a burrow seer.',
+    hook: 'ink-dipped crescent wingtips that cross past the tail, longer and more swept each stage',
+    inspiration: [
+      'kittiwakes and other small cliff gulls on fjord sea stacks (ink-dipped wingtips, black legs)',
+      'burrow-nesting seabirds on turf-topped islands',
+      'the layered strata of weathered sea stacks',
+    ],
+    habitats: ['sea-stack ledges', 'skerry colonies', 'turf-topped islands (Lomhollow)'],
+    lore: 'Fishers read the weather from the stacks: when the Lomstacks bank low, a storm is a day out.',
+    stages: {
+      lomskitter: {
+        change:
+          'base: a downy round chick mid-skip on one black foot, a crown tuft, an ink ear spot and stubby ink-tipped wings',
+        anatomy: ['beak', 'wings', 'legs'],
+      },
+      lomgale: {
+        change: 'a sleek adult gull; it raises one long crescent wing into the gale, ink primaries fanned',
+        anatomy: ['beak', 'wings', 'legs'],
+      },
+      lomstack: {
+        change:
+          'a great gull banking with both wings spread wide; adds a tiered neck ruff stacked like sea-stack strata',
+        anatomy: ['beak', 'wings', 'legs'],
+      },
+      lomhollow: {
+        change:
+          'settles low into a flat-bottomed ground gull with an umber back and digging claws; violet circles ring its seer eyes',
+        anatomy: ['beak', 'wings', 'legs', 'claws'],
       },
     },
   },

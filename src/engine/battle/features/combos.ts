@@ -62,13 +62,27 @@ export function comboCost(
   combo: PlayerCombo,
   data: BattleData,
 ): number | null {
+  const cost = comboFullCost(registry, holder, combo, data);
+  if (cost === null) return null;
+  return comboModeOf(combo) === 'reactive' ? Math.round(cost * REACTIVE_COMBO_COST_MUL) : cost;
+}
+
+/**
+ * The cost before the reactive discount: what a reactive combo pays when its trigger never
+ * came and it resolves at the end of the turn instead (owner decision P7, track T25b).
+ */
+export function comboFullCost(
+  registry: EffectRegistry,
+  holder: Holder,
+  combo: PlayerCombo,
+  data: BattleData,
+): number | null {
   const moves = comboMoves(data, combo);
   if (!moves) return null;
   const [a, b] = moves.map((def) =>
     staminaCostOf(registry, { ...holder, guardChain: 0, healUses: 0 }, def, equippedOf(holder, def)),
   ) as [number, number];
-  const cost = comboCostAfterPassives(registry, holder, comboStaminaCost(a, b));
-  return comboModeOf(combo) === 'reactive' ? Math.round(cost * REACTIVE_COMBO_COST_MUL) : cost;
+  return comboCostAfterPassives(registry, holder, comboStaminaCost(a, b));
 }
 
 /** The higher of the components' priorities (talents included). */

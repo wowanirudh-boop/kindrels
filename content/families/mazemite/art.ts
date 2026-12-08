@@ -1,5 +1,21 @@
 import type { FormArtModule, Prim, SizeClass } from '../../../src/contracts/art';
-import { ca, ci, el, form, lw, mk, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
+import {
+  ca,
+  ci,
+  el,
+  form,
+  lf,
+  lw,
+  mk,
+  motion,
+  pa,
+  pc,
+  po,
+  provenance,
+  px,
+  sub,
+  tube,
+} from '../../art/plans/kit';
 
 const family = 'mazemite';
 /** Velvet maroon, pale slime, amber papillae, tubercles and maze, dark plum far legs and claws. */
@@ -42,18 +58,21 @@ const annuli = (pts: P3[], n: number) =>
   });
 
 /**
- * Stubby conical lobopods along the underside: wide at the body, tapering to a small pad; legs
- * under the low body stand on the ground, those under the raised front hang forward.
+ * Stubby conical lobopods along the underside: wide at the body, tapering to a pad with a tiny
+ * dark claw pair; legs under the low body stand on the ground, those under the raised front hang.
  */
 function lobopods(pts: P3[], ts: number[], far: boolean): Prim[] {
-  return ts.map((t) => {
+  return ts.flatMap((t) => {
     const p = at(pts, t);
-    const hx = p.x + p.nx * p.r * 0.7 + (far ? 7 : 0);
-    const hy = p.y + p.ny * p.r * 0.7 - (far ? 4 : 0);
+    const hx = p.x + p.nx * p.r * 0.6 + (far ? 8 : 0);
+    const hy = p.y + p.ny * p.r * 0.6 - (far ? 4 : 0);
     const low = p.ny > 0.8;
-    const fx = low ? hx + 3 : hx + p.nx * 18 + 6;
-    const fy = low ? -6 : hy + p.ny * 18 + 6;
-    return ca(far ? 'extra' : 'base', r1(hx), r1(hy), r1(fx), r1(fy), far ? 8 : 9.5, 5.8);
+    const fx = low ? hx + 4 : hx + p.nx * 16 + 6;
+    const fy = low ? -8 : hy + p.ny * 16 + 4;
+    const leg = ca(far ? 'extra' : 'base', r1(hx), r1(hy), r1(fx), r1(fy), far ? 9 : 11, 6);
+    return far
+      ? [leg]
+      : [leg, sub(lf('extra', r1(fx - 2), r1(fy + 1), r1(fx + 13), r1(fy + 4), 12, 0), 0.45)];
   });
 }
 
@@ -73,23 +92,53 @@ const antenna = (pts: XY[], r: number) =>
     return i ? sub(seg, 0.45) : seg;
   });
 
-/** A slime thread: a pale tube through the points. */
-const thread = (pts: XY[], r = 5.8): Prim => pa('second', tube(pts.map(([x, y]): P3 => [x, y, r])));
-
-/** A squirted glue jet from a to b: a gentle wave (the jet oscillates as it flies), `n` half-waves. */
-const jet = (a: XY, b: XY, amp: number, n: number): XY[] => {
-  const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
-  const [nx, ny] = [-(b[1] - a[1]) / l, (b[0] - a[0]) / l];
-  return Array.from({ length: n * 2 + 1 }, (_, i) => {
-    const t = i / (n * 2);
-    const w = Math.sin((i * Math.PI) / 2) * amp * (0.4 + t);
-    return [r1(a[0] + (b[0] - a[0]) * t + nx * w), r1(a[1] + (b[1] - a[1]) * t + ny * w)] as XY;
+/**
+ * A squirted slime jet: a stream of pale droplets along a smooth arc through `pts`, shrinking as
+ * they fly. With `net`, fine cross threads join each droplet to the matching one of the next jet.
+ */
+const drops = (pts: XY[], n: number): XY[] =>
+  Array.from({ length: n }, (_, i) => {
+    const t = (i + 1) / n;
+    const f = t * (pts.length - 1);
+    const j = Math.min(pts.length - 2, Math.floor(f));
+    const a = pts[j] as XY;
+    const b = pts[j + 1] as XY;
+    const u = f - j;
+    return [r1(a[0] + (b[0] - a[0]) * u), r1(a[1] + (b[1] - a[1]) * u)] as XY;
   });
-};
+function jets(list: XY[][], n: number): Prim[] {
+  return list.flatMap((p) => drops(p, n).map(([x, y], i) => ci('second', x, y, r1(8 - i * 0.8))));
+}
+
+/**
+ * The slime net (stage 2): a pale sheet of glue threads strung under the reared front, from the
+ * body's underside (t0..t1) down to the ground, with hanging threads and two sagging cross threads.
+ */
+function web(pts: P3[], t0: number, t1: number, g0: number, g1: number): Prim[] {
+  const ts = [0, 1, 2, 3].map((i) => t0 + ((t1 - t0) * i) / 3);
+  const top = ts.map((t) => {
+    const q = at(pts, t);
+    return [r1(q.x + q.nx * q.r * 0.5), r1(q.y + q.ny * q.r * 0.5)] as XY;
+  });
+  const gx = (i: number) => r1(g0 + ((g1 - g0) * i) / 3);
+  const mix = (i: number, u: number): XY => {
+    const a = top[i] as XY;
+    return [r1(a[0] + (gx(i) - a[0]) * u), r1(a[1] + (-6 - a[1]) * u)];
+  };
+  const hang = top.map((a, i) => `M${a.join(' ')}L${gx(i)} -6`).join('');
+  const cross = [0.3, 0.62].map((u) => `M${[0, 1, 2, 3].map((i) => mix(i, u).join(' ')).join('L')}`);
+  const diag = [0, 1, 2].map((i) => `M${mix(i, 0.3).join(' ')}L${mix(i + 1, 0.62).join(' ')}`);
+  const a = top[3] as XY;
+  const b = top[0] as XY;
+  // the sheet: along the body, a front edge sagging inward to the ground, the ground line, and
+  // a rear edge sagging back up to the body
+  const d = `M${top.map((p) => p.join(' ')).join('L')}Q${r1((a[0] + g1) / 2 - 14)} ${r1(a[1] / 2)} ${g1 + 8} -2L${g0 - 8} -2Q${r1((b[0] + g0) / 2 + 12)} ${r1(b[1] / 2)} ${b.join(' ')}Z`;
+  return [pa('second', d), lw(hang + cross.join('') + diag.join(''), 0.6)];
+}
 
 /**
  * The lace shawl: a pale sheet of dried glue draped over the back from t0 to t1, its lower edge
- * hanging in scallops, with a diamond mesh of fine lines across it.
+ * hanging in scallops, with a few fine threads across it.
  */
 function shawl(pts: P3[], t0: number, t1: number, n: number): Prim[] {
   const P = (t: number, d: number): XY => {
@@ -101,10 +150,14 @@ function shawl(pts: P3[], t0: number, t1: number, n: number): Prim[] {
   let d = `M${f(P(t0, -1.08))}`;
   for (let i = 1; i <= n; i++) d += `Q${f(P(T(i - 0.5), -1.18))} ${f(P(T(i), -1.08))}`;
   for (let i = n; i > 0; i--) d += `L${f(P(T(i), 0.05))}Q${f(P(T(i - 0.5), 0.75))} ${f(P(T(i - 1), 0.05))}`;
-  const mesh = Array.from({ length: n }, (_, i) =>
-    lw(`M${f(P(T(i), -0.95))}L${f(P(T(i + 0.5), 0.45))}L${f(P(T(i + 1), -0.95))}`, 0.5),
-  );
-  return [pa('second', `${d}Z`), ...mesh];
+  const mesh = Array.from(
+    { length: n - 1 },
+    (_, i) => `M${f(P(T(i + 1), -1.0))}L${f(P(T(i + 1), 0.1))}`,
+  ).join('');
+  return [
+    pa('second', `${d}Z`),
+    lw(`${mesh}M${f(P(t0, -0.4))}Q${f(P((t0 + t1) / 2, -0.2))} ${f(P(t1, -0.4))}`, 0.5),
+  ];
 }
 
 /** A stroked polyline as one polygon (mitred joins), `w` wide: the ruin maze on the back. */
@@ -139,8 +192,12 @@ interface Worm {
   ant: XY[][];
   legs: number[];
   far: number[];
-  /** Slime threads squirted from the papillae (each a zigzag), plus cross threads joining them. */
+  /** Slime jets squirted from the papillae. */
   jets: XY[][];
+  /** The slime net strung under the reared front (stage 2): body t0, t1, ground x0, x1. */
+  net?: [number, number, number, number];
+  /** Raised amber papillae ridges along the back, at these body positions. */
+  ridges?: number[];
   maze?: [number, number, number];
   /** The lace shawl over the back: from t0 to t1 along the body, in n scallops. */
   lace?: [number, number, number];
@@ -151,6 +208,15 @@ interface Worm {
 
 function worm(o: Worm) {
   const [hx, hy, hr] = o.head;
+  const ridge = (o.ridges ?? []).map((t) => {
+    const p = at(o.body, t);
+    return ci(
+      'accent',
+      r1(p.x - p.nx * p.r * 1.08),
+      r1(p.y - p.ny * p.r * 1.08),
+      r1(Math.max(8, p.r * 0.42)),
+    );
+  });
   return form({
     id: o.id,
     family,
@@ -161,7 +227,11 @@ function worm(o: Worm) {
     pieces: [
       pc('antennaF', 'earF', 0, ...antenna(o.ant[1] as XY[], 7)),
       pc('legsF', 'legBF', 1, ...lobopods(o.body, o.far, true)),
+      ...(ridge.length ? [px('ridges', 'tail2', 2, { surface: 'chitin' }, ...ridge)] : []),
       pc('legs', 'legFN', 2, ...lobopods(o.body, o.legs, false)),
+      ...(o.net
+        ? [px('net', 'tail3', 2, { surface: 'gel', role: 'feature' }, ...web(o.body, ...o.net))]
+        : []),
       px(
         'body',
         'body',
@@ -173,14 +243,14 @@ function worm(o: Worm) {
               marking: {
                 kind: 'spots',
                 fill: 'accent',
-                n: 9,
+                n: 7,
                 size: 0.09,
                 seed: 3,
                 area: [0.05, 0, 0.85, 0.35],
               },
             },
         pa('base', tube(o.body)),
-        ...annuli(o.body, 11),
+        ...annuli(o.body, 6),
         ...(o.maze ? [maze(...o.maze)] : []),
       ),
       ...(o.lace
@@ -191,11 +261,9 @@ function worm(o: Worm) {
         'head',
         5,
         velvet,
-        el('base', hx, hy, hr * 1.1, hr, 10),
-        lw(
-          `M${r1(hx + hr * 0.5)} ${r1(hy + hr * 0.75)}Q${r1(hx + hr * 0.8)} ${r1(hy + hr * 0.9)} ${r1(hx + hr * 1.05)} ${r1(hy + hr * 0.55)}`,
-          0.7,
-        ),
+        ci('base', hx, hy, hr),
+        // simple mouth: a dark round jaw opening with a soft lip under the front of the head
+        sub(el('extra', r1(hx + hr * 0.78), r1(hy + hr * 0.62), 7, 6, 20), 0.5),
         ...antenna(o.ant[0] as XY[], 7.5),
       ),
       px(
@@ -203,19 +271,18 @@ function worm(o: Worm) {
         'jaw',
         6,
         { surface: 'gel', role: 'hook' },
-        ...o.jets.map((j, i) => (i ? sub(thread(j), 0.5) : thread(j))),
-        sub(ci('accent', r1(hx + hr * 0.95), r1(hy + hr * 0.35), 7), 0.5),
-        sub(ci('accent', r1(hx + hr * 0.7), r1(hy + hr * 0.85), 7), 0.5),
+        ...jets(o.jets, 3),
+        sub(ci('accent', r1(hx + hr * 0.42), r1(hy + hr * 0.82), 7), 0.5),
       ),
     ],
     eyes: {
       style: 'bead',
       at: [
-        [r1(hx + hr * 0.1), r1(hy - hr * 0.35)],
-        [r1(hx + hr * 0.6), r1(hy - hr * 0.3)],
+        [r1(hx + hr * 0.05), r1(hy - hr * 0.3)],
+        [r1(hx + hr * 0.6), r1(hy - hr * 0.22)],
       ],
-      size: 21,
-      lid: 0.25,
+      size: 22,
+      lid: 0.2,
     },
     head: [hx, hy],
     mouth: [r1(hx + hr), r1(hy + hr * 0.5)],
@@ -229,91 +296,96 @@ function worm(o: Worm) {
 }
 
 export default {
-  provenance: provenance('content/families/mazemite/brief.ts', 'T23d', 2),
+  provenance: provenance('content/families/mazemite/brief.ts', 'ART2-C', 2),
   arts: [
-    /* Stage 1: a long, low velvet worm squirting two zigzag glue threads forward from its papillae. */
+    /* Stage 1: a long, low velvet worm with a round head, squirting two slime jets forward. */
     worm({
       id: 'mazemite',
       cls: 's',
       body: [
-        [-100, -22, 8],
-        [-86, -28, 15],
-        [-62, -32, 20],
-        [-36, -36, 23],
-        [-4, -37, 24],
-        [28, -38, 23],
-        [54, -44, 21],
-        [72, -54, 18],
+        [-104, -28, 9],
+        [-88, -36, 16],
+        [-62, -42, 20],
+        [-34, -44, 22],
+        [-4, -45, 22],
+        [26, -46, 22],
+        [50, -50, 21],
+        [66, -58, 20],
       ],
-      head: [84, -62, 20],
+      head: [78, -68, 24],
       ant: [
         [
-          [90, -78],
-          [108, -98],
-          [132, -106],
-          [148, -96],
+          [88, -86],
+          [104, -108],
+          [126, -116],
+          [140, -108],
         ],
         [
-          [80, -80],
-          [88, -104],
-          [108, -122],
-          [126, -124],
+          [74, -90],
+          [80, -114],
+          [96, -132],
+          [114, -136],
         ],
       ],
-      legs: [0.14, 0.24, 0.34, 0.44, 0.54, 0.64, 0.74, 0.84],
-      far: [0.19, 0.29, 0.39, 0.49, 0.59, 0.69],
-      jets: [jet([104, -56], [150, -62], 4.5, 2), jet([100, -42], [142, -16], 4.5, 2)],
-      k: 0.92,
-      dx: -16,
-      hook: 'a long, low velvet worm on stubby cone legs, squirting two zigzag glue threads forward from amber papillae beside its head',
+      legs: [0.16, 0.3, 0.44, 0.58, 0.72, 0.86],
+      far: [0.23, 0.37, 0.51, 0.65, 0.79],
+      jets: [
+        [
+          [92, -56],
+          [124, -70],
+          [148, -64],
+        ],
+      ],
+      k: 0.88,
+      dx: -10,
+      hook: 'a long, low velvet worm on stubby cone legs, squirting a pale slime jet forward from an amber papilla beside its head',
     }),
-    /* Stage 2: the front third raised to hunt, a glue net cast ahead and a lace shawl of dried threads over the maze back. */
+    /* Stage 2: longer, the front third reared high in an arc; a pale slime net cast wide ahead,
+     * a row of raised amber papillae ridges along the back, a maze pattern and a lace shawl. */
     worm({
       id: 'mazeweaver',
       cls: 'm',
       body: [
-        [-118, -20, 8],
-        [-100, -28, 16],
-        [-70, -34, 22],
-        [-38, -38, 26],
-        [-6, -42, 27],
-        [20, -52, 26],
-        [34, -68, 24],
-        [44, -84, 22],
-        [52, -106, 20],
+        [-124, -18, 9],
+        [-106, -26, 17],
+        [-76, -32, 22],
+        [-44, -36, 25],
+        [-12, -40, 26],
+        [14, -50, 25],
+        [30, -68, 24],
+        [40, -90, 22],
+        [44, -112, 21],
       ],
-      head: [66, -122, 21],
+      head: [56, -134, 25],
       ant: [
         [
-          [74, -138],
-          [92, -152],
-          [116, -154],
-          [134, -142],
+          [68, -152],
+          [88, -170],
+          [114, -174],
+          [132, -162],
         ],
         [
-          [64, -142],
-          [72, -162],
-          [90, -176],
-          [110, -178],
+          [52, -158],
+          [58, -184],
+          [76, -202],
+          [98, -206],
         ],
       ],
-      legs: [0.14, 0.26, 0.38, 0.5, 0.62, 0.76, 0.88],
-      far: [0.2, 0.32, 0.44, 0.56],
+      legs: [0.14, 0.27, 0.4, 0.53, 0.66, 0.8],
+      far: [0.2, 0.33, 0.46, 0.6],
       jets: [
-        jet([88, -116], [150, -104], 5, 3),
-        jet([86, -108], [146, -66], 5, 3),
-        jet([84, -102], [124, -40], 5, 3),
         [
-          [122, -110],
-          [118, -88],
-          [106, -70],
+          [74, -114],
+          [102, -126],
+          [128, -118],
         ],
       ],
-      maze: [-92, -30, -54],
-      lace: [0.4, 0.86, 4],
-      k: 0.86,
-      dx: -6,
-      hook: 'a velvet worm rearing its front third with a glue net cast ahead, a lace shawl of dried threads draped over its maze-patterned back',
+      net: [0.46, 0.97, -10, 100],
+      ridges: [0.12, 0.24, 0.36, 0.48, 0.6],
+      maze: [-96, -34, -52],
+      k: 0.84,
+      dx: -2,
+      hook: 'a velvet worm rearing its front high and casting a wide pale slime net ahead, amber papillae ridges along its maze-patterned back',
     }),
   ],
 } satisfies FormArtModule;

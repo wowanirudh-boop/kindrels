@@ -20,7 +20,7 @@ export const brief: FamilyBrief = {
   plan: 'saurian',
   motion: 'breathe idle with a slow head tilt; lunge attack (Lithmurk strikes low)',
   typeLogic:
-    'Rock: the back scutes are angular stone slabs, standing stones on Lithglyph. Psychic: each stone carries a round violet glyph and the eyes hold a fixed violet stare; Lithglyph adds a third-eye brow stone. Dark/poison branch: the stones turn into dark hooked crescent spines with acid-green glints, and venom drips from its fangs.',
+    'Rock: the back scutes are angular stone slabs, standing stones on Lithglyph. Psychic: each stone carries a round violet glyph and the eyes hold a fixed violet stare; Lithglyph adds a third-eye brow stone. Dark/poison branch: the runestones darken and their tips hook back into crescent spines, the glyphs turn acid green, and venom drips from its fangs.',
   palette: { base: '#9E7B82', second: '#EED9D4', accent: '#B463D6', extra: '#C9BDB7' },
   typeCueSlot: 'accent',
   shapeCues: {
@@ -35,7 +35,7 @@ export const brief: FamilyBrief = {
     'stone scutes along the spine',
     'large keen eyes that hold a stare',
   ],
-  eyes: 'keen (narrowed, focused), two, violet iris; Lithmurk has slit eyes with an acid-green iris',
+  eyes: 'keen (narrowed, focused), two, violet iris; Lithmurk keeps the keen eyes with an acid-green iris',
   stages: [
     {
       formId: formId('lithgaze'),
@@ -69,7 +69,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['dark', 'poison'],
       change:
-        'drops into a low stalking crouch with elbows raised; the stones darken into hooked crescent spines and venom drips from new fangs',
+        'drops into a low stalking crouch with elbows raised; its mauve scales and runestones darken, each stone tip hooks back into a crescent spine, the glyphs turn acid green and venom drips from new fangs',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
       branchNote:
         'Fjord branch: evolves only when it levels up inside a fjord sea cave (dark, salt-wet stone).',

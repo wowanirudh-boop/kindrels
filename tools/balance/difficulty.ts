@@ -3,13 +3,19 @@
  * and championship at k = 0..7, and the simulation reports the win rate of every battle and
  * the chance to clear each stage within a number of tries.
  *
- * No region trainer data is merged yet (T24), so every opponent is generated: hall masters field
- * a one-type team from the region's catalog families, championship entrants random families.
- * The assumptions below are the simulation's own and are listed in the report.
+ * Opponents (T25b): by default the authored region data the campaign uses (`regionPacks`, T24):
+ * each hall master in hall order, the real championship draw (`generateEntrants` with the
+ * region's families, travelling families of the regions before it and its returning named
+ * trainers, then the engine's bracket, with the player's six opponents in the order the
+ * championship machine gives them), the authored High Council and champion. No rival is
+ * authored yet, so the rival stays generated at the champion's position. `opponents:
+ * 'generated'` keeps T25's generated stand-ins for comparison. The remaining assumptions (the
+ * player's team and position, the AI standing in for the player) are listed in the report.
  */
 import { HALLS_BY_K } from '../../content/economy/expected';
 import { CONTENT } from '../../content/index';
-import type { BattleAgent, SideId } from '../../src/contracts/battle';
+import { bandFor } from '../../src/contracts/bands';
+import type { BattleAgent, BattleFormat, SideId } from '../../src/contracts/battle';
 import type { FamilyDef } from '../../src/contracts/form';
 import {
   ADVANCED_REGION_IDS,
@@ -18,15 +24,29 @@ import {
   TYPE_IDS,
   type TypeId,
 } from '../../src/contracts/ids';
-import type { AiTier, Difficulty, TrainerRole } from '../../src/contracts/trainer';
+import type { NpcTeam } from '../../src/contracts/npcTeam';
+import type { AiTier, Difficulty, TrainerDef, TrainerRole } from '../../src/contracts/trainer';
 import {
+  beginBattle,
   CHAMPION_BAND_POS,
   CHAMPIONSHIP_STORY_POS,
   COUNCIL_BAND_POS,
+  createChampionship,
+  currentBattle,
   ENTRANT_BAND_POS,
+  ENTRANT_ROLE,
   ENTRANT_TEAM_SIZE,
+  type EntrantSpec,
+  entrantTrainerDef,
+  generateEntrants,
+  REGIONAL_NPC_COUNT,
+  type RosterFamily,
+  register,
+  reportBattle,
 } from '../../src/engine/competition';
 import { combine32, createRng, deriveSeed, fnv1a32 } from '../../src/engine/rng';
+import { buildNpcTeam } from '../../src/engine/trainers';
+import { type RegionPack, regionPacks } from '../../src/game/campaign/regions';
 import { outcome, play, Tally } from './sims';
 import { agent, balanceSetup, battleRoster, npcTeam } from './teams';
 
@@ -66,10 +86,159 @@ export interface Opponent {
   relPos: number;
   storyPos: number;
   size: number;
+  /** An authored trainer (halls, council, champion). */
+  def?: TrainerDef;
+  /** A bracket round of the real draw (0-based): the opponent comes from each run's draw. */
+  round?: number;
+}
+
+export type OpponentSource = 'authored' | 'generated';
+
+/** The authored data of the region played at k, or null when the region has none. */
+export function authoredRegion(k: number): RegionPack | null {
+  const pack = regionPacks().get(REGION_BY_K[k] as RegionId);
+  if (!pack || pack.halls.length === 0 || pack.councilIds.length === 0 || !pack.championId) return null;
+  if (!pack.rosterFamilies) return null;
+  return pack;
+}
+
+function trainerOf(pack: RegionPack, id: string): TrainerDef {
+  const t = pack.trainers.find((x) => x.id === id);
+  if (!t) throw new Error(`${pack.id}: no trainer "${id}"`);
+  return t;
+}
+
+const ROUND_LABELS = ['r64', 'r32', 'r16', 'qf', 'sf', 'final'] as const;
+
+/** Region k's battles from its authored data (see the module note), or null. */
+export function authoredOpponents(k: number): Opponent[] | null {
+  const pack = authoredRegion(k);
+  if (!pack) return null;
+  const out: Opponent[] = [];
+  const halls = [...pack.halls].sort(
+    (a, b) => a.relLevel[1] - b.relLevel[1] || a.storyPos - b.storyPos || (a.id < b.id ? -1 : 1),
+  );
+  for (const [i, h] of halls.entries()) {
+    const def = trainerOf(pack, h.hallMasterId);
+    out.push({
+      label: `hall ${i + 1} (${h.id})`,
+      stage: 'halls',
+      role: def.role,
+      relPos: def.relLevel[1],
+      storyPos: def.storyPos,
+      size: def.team.members.length,
+      def,
+    });
+  }
+  for (const [i, l] of ROUND_LABELS.entries())
+    out.push({
+      label: `round ${i + 1} (${l})`,
+      stage: 'bracket',
+      role: 'entrantD',
+      relPos: 0,
+      storyPos: CHAMPIONSHIP_STORY_POS,
+      size: 0,
+      round: i,
+    });
+  for (const [i, id] of pack.councilIds.entries()) {
+    const def = trainerOf(pack, id);
+    out.push({
+      label: `council ${i + 1}`,
+      stage: 'council',
+      role: 'councillor',
+      relPos: def.relLevel[1],
+      storyPos: def.storyPos,
+      size: def.team.members.length,
+      def,
+    });
+  }
+  const champ = trainerOf(pack, pack.championId as string);
+  out.push({
+    label: 'champion',
+    stage: 'final',
+    role: 'champion',
+    relPos: champ.relLevel[1],
+    storyPos: champ.storyPos,
+    size: champ.team.members.length,
+    def: champ,
+  });
+  out.push({
+    label: 'rival (generated)',
+    stage: 'final',
+    role: 'rival',
+    relPos: RIVAL_BAND_POS,
+    storyPos: CHAMPIONSHIP_STORY_POS,
+    size: STAFF_TEAM_SIZE,
+  });
+  return out;
+}
+
+const uniqueFamilies = (lists: readonly RosterFamily[][]): RosterFamily[] => {
+  const seen = new Set<string>();
+  const out: RosterFamily[] = [];
+  for (const f of lists.flat())
+    if (!seen.has(f.familyId)) {
+      seen.add(f.familyId);
+      out.push(f);
+    }
+  return out;
+};
+
+/**
+ * The player's six bracket opponents in one run: the region's real draw for `saveSeed` (63
+ * entrants: generated from the region's families and the travelling families of the regions
+ * played before it, plus its returning named trainers; no rivals, as the campaign has none
+ * yet), each round the opponent the championship machine gives after the player won the last.
+ */
+export function bracketPath(k: number, saveSeed: number): EntrantSpec[] {
+  const pack = authoredRegion(k);
+  if (!pack?.rosterFamilies) throw new Error(`k ${k}: no authored region`);
+  const regionFamilies = pack.rosterFamilies(CONTENT);
+  const travel = uniqueFamilies(
+    REGION_BY_K.slice(0, k).map((r) => regionPacks().get(r)?.rosterFamilies?.(CONTENT) ?? []),
+  ).filter((f) => !regionFamilies.some((g) => g.familyId === f.familyId));
+  const band = bandFor(k);
+  const entrants = generateEntrants({
+    regionId: pack.id,
+    band,
+    k,
+    saveSeed,
+    regionFamilies,
+    travelFamilies: travel,
+    rivals: [],
+    returning: pack.returning.map((r) => ({ trainer: r.trainer, tier: r.tier })),
+    names: pack.entrantNames,
+    npcCount: REGIONAL_NPC_COUNT,
+  });
+  let st = register(
+    createChampionship({
+      regionId: pack.id,
+      k,
+      band,
+      saveSeed,
+      entrants,
+      councilIds: pack.councilIds,
+      championId: pack.championId as never,
+    }),
+  );
+  const out: EntrantSpec[] = [];
+  for (let i = 0; i < ROUND_LABELS.length; i++) {
+    const b = currentBattle(st);
+    if (b?.stage !== 'bracket') break;
+    const e = st.entrants.find((x) => x.id === b.trainerId);
+    if (!e) throw new Error(`no entrant ${b.trainerId}`);
+    out.push(e);
+    st = reportBattle(beginBattle(st, ['player']), true).state;
+  }
+  return out;
 }
 
 /** The battles of region k in order: its halls, six bracket rounds, the High Council, champion and rival. */
-export function regionOpponents(k: number): Opponent[] {
+export function regionOpponents(k: number, source: OpponentSource = 'authored'): Opponent[] {
+  if (source === 'authored') {
+    const authored = authoredOpponents(k);
+    if (authored) return authored;
+  }
   const halls = HALLS_BY_K[k] ?? 0;
   const out: Opponent[] = [];
   for (let h = 0; h < halls; h++) {
@@ -158,6 +327,8 @@ export interface CurveOptions {
   /** Battles per opponent (each with a fresh player team and opponent team). */
   runs: number;
   seed: number;
+  /** Authored region trainers where they exist (default), or T25's generated stand-ins. */
+  opponents?: OpponentSource;
 }
 
 export interface CurveRow {
@@ -165,9 +336,24 @@ export interface CurveRow {
   label: string;
   stage: Stage;
   aiTier: AiTier;
-  /** Player ace level and opponent ace level. */
+  /** Player ace level and opponent ace level (the last run's). */
   levels: [number, number];
   result: Tally;
+  /** The opponent's role (prize); for a bracket round, the role met most often. */
+  role: TrainerRole;
+  /** Bracket rounds: opponents met by entrant tier ('rival' never occurs yet). */
+  tiers?: Partial<Record<string, number>>;
+  /** True when the opponent is authored data (or drawn from it). */
+  authored: boolean;
+}
+
+function teamFromDef(def: TrainerDef, k: number, difficulty: Difficulty, seed: number): NpcTeam {
+  return buildNpcTeam(def, { k, band: bandFor(k), difficulty, saveSeed: seed }, { db: CONTENT });
+}
+
+function modeRole(tiers: Partial<Record<string, number>>): TrainerRole {
+  const best = Object.entries(tiers).sort((a, b) => (b[1] ?? 0) - (a[1] ?? 0) || (a[0] < b[0] ? -1 : 1))[0];
+  return ENTRANT_ROLE[(best?.[0] ?? 'D') as keyof typeof ENTRANT_ROLE];
 }
 
 export interface CurveRun {
@@ -186,7 +372,18 @@ export function difficultyCurve(o: CurveOptions): CurveRun {
     const seen = new Set(REGION_BY_K.slice(0, k + 1));
     const visited = FAMILIES.filter((f) => !isLegendary(f) && catalogFamily(f) && seen.has(f.homeRegion));
     const playerPool = visited.length >= 12 ? visited : pool;
-    for (const [j, opp] of regionOpponents(k).entries()) {
+    const opponents = regionOpponents(k, o.opponents ?? 'authored');
+    // One real draw per run, shared by its six bracket rounds.
+    const paths = new Map<number, EntrantSpec[]>();
+    const pathOf = (r: number): EntrantSpec[] => {
+      let p = paths.get(r);
+      if (!p) {
+        p = bracketPath(k, deriveSeed(base, k * 100_000 + 99_000 + r));
+        paths.set(r, p);
+      }
+      return p;
+    };
+    for (const [j, opp] of opponents.entries()) {
       const row: CurveRow = {
         k,
         label: opp.label,
@@ -194,34 +391,55 @@ export function difficultyCurve(o: CurveOptions): CurveRun {
         aiTier: 0,
         levels: [0, 0],
         result: new Tally(),
+        role: opp.role,
+        authored: opp.def !== undefined || opp.round !== undefined,
       };
+      const tiers: Partial<Record<string, number>> = {};
       for (let r = 0; r < o.runs; r++) {
         const s = deriveSeed(base, k * 100_000 + j * 1000 + r);
         const rng = createRng(s);
-        const foeFamilies =
-          opp.stage === 'halls'
-            ? hallFamilies(rng, pool, opp.size)
-            : pickFamilies(
-                rng,
-                FAMILIES.filter((f) => !isLegendary(f) && catalogFamily(f)),
-                opp.size,
-              );
-        const mine = pickFamilies(rng, playerPool, PLAYER_TEAM_SIZE);
-        const playerPos = opp.stage === 'halls' ? opp.relPos : PLAYER_CHAMPIONSHIP_POS;
         try {
-          const foe = npcTeam(
-            {
-              members: foeFamilies.map((f) => ({ family: f.id })),
-              k,
-              role: opp.role,
-              relPos: opp.relPos,
-              storyPos: opp.storyPos,
-              seed: s,
-              difficulty: o.difficulty,
-              regionId: region,
-            },
-            `foe-${s}`,
-          );
+          let foe: NpcTeam;
+          let profile: string | undefined;
+          let format: BattleFormat = 'singles';
+          let foeRelPos = opp.relPos;
+          if (opp.round !== undefined) {
+            const e = pathOf(r)[opp.round];
+            if (!e) throw new Error(`no bracket opponent in round ${opp.round + 1}`);
+            tiers[e.tier] = (tiers[e.tier] ?? 0) + 1;
+            const def = entrantTrainerDef(e, region);
+            foe = teamFromDef(def, k, o.difficulty, s);
+            profile = def.aiProfile;
+            foeRelPos = e.relPos;
+          } else if (opp.def) {
+            foe = teamFromDef(opp.def, k, o.difficulty, s);
+            profile = opp.def.aiProfile;
+            format = opp.def.format;
+          } else {
+            const foeFamilies =
+              opp.stage === 'halls'
+                ? hallFamilies(rng, pool, opp.size)
+                : pickFamilies(
+                    rng,
+                    FAMILIES.filter((f) => !isLegendary(f) && catalogFamily(f)),
+                    opp.size,
+                  );
+            foe = npcTeam(
+              {
+                members: foeFamilies.map((f) => ({ family: f.id })),
+                k,
+                role: opp.role,
+                relPos: opp.relPos,
+                storyPos: opp.storyPos,
+                seed: s,
+                difficulty: o.difficulty,
+                regionId: region,
+              },
+              `foe-${s}`,
+            );
+          }
+          const mine = pickFamilies(rng, playerPool, PLAYER_TEAM_SIZE);
+          const playerPos = opp.stage === 'halls' ? foeRelPos : PLAYER_CHAMPIONSHIP_POS;
           // The player's team is built like a story trainer's (kit and talents by k) at the player's position.
           const player = npcTeam(
             {
@@ -233,6 +451,7 @@ export function difficultyCurve(o: CurveOptions): CurveRun {
               seed: s + 1,
               difficulty: 'normal',
               regionId: region,
+              format,
             },
             `player-${s}`,
           );
@@ -243,9 +462,10 @@ export function difficultyCurve(o: CurveOptions): CurveRun {
           const side: SideId = r % 2 === 0 ? 0 : 1;
           const agents: [BattleAgent, BattleAgent] = [
             agent(PERSONAS[o.persona], 'player', s + 2),
-            agent(foe.aiTier, 'npc', s + 3),
+            agent(foe.aiTier, 'npc', s + 3, profile),
           ];
           const setup = balanceSetup(side === 0 ? p : f, side === 0 ? f : p, s, {
+            format,
             callIds: side === 0 ? [player.callIds, foe.callIds] : [foe.callIds, player.callIds],
           });
           const sim = play(setup, side === 0 ? agents : [agents[1], agents[0]], out.errors);
@@ -255,6 +475,10 @@ export function difficultyCurve(o: CurveOptions): CurveRun {
         } catch (e) {
           out.errors.push(`k${k} ${opp.label} run ${r}: ${e instanceof Error ? e.message : String(e)}`);
         }
+      }
+      if (opp.round !== undefined) {
+        row.tiers = tiers;
+        row.role = modeRole(tiers);
       }
       out.rows.push(row);
     }

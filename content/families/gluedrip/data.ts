@@ -527,7 +527,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   gluedrip:
-    'A desert resin assassin bug that daubs its front legs with sticky scrub-bush resin to glue prey, then stabs it with a curved venom beak; the wingless nymph creeps low, the adult rears up on four legs with leaf-green wings and both glue-dripping forelegs raised.',
+    'A desert resin assassin bug that daubs its front legs with sticky scrub-bush resin to glue prey, then stabs it with a curved venom beak; the wingless nymph creeps low, the adult rears up on four leaf-flanged legs with two leaf wings raised in a V, violet venom mandibles and both glue-dripping forelegs raised.',
   gluelance:
-    'Rears up steeply on four legs: a spined shoulder shield, leaf-green wings over the abdomen, and both dripping forelegs raised high. Scrub bees give the resin bushes a wide berth: a Gluedrip waits in the gum with its forelegs held up like a pair of sticky flowers.',
+    'Rears up steeply on four long leaf-flanged legs: two big leaf wings raised in a V, a spined shoulder shield, big violet sickle mandibles under the beak, and both dripping forelegs raised high. Scrub bees give the resin bushes a wide berth: a Gluedrip waits in the gum with its forelegs held up like a pair of sticky flowers.',
 };

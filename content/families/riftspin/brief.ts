@@ -4,31 +4,32 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('riftspin'),
-  version: 2,
+  version: 3,
   concept:
-    'A hunched, knobby quartz spider of the floating islands that hunts without a web: it swings a single silk line tipped with a glowing sticky ball, a bolas. Grown, it hangs under a silk bridge strung between two crystal anchors, swinging two bolas, its abdomen split open like a geode.',
+    'A slate stone spider of the floating islands whose abdomen grows pale quartz points charged with cyan current. The spiderling crouches with a big head and three small points; it stalks on long arched legs with its abdomen tipped up under a bigger crown, and grown it rears on its back legs, front legs raised, its abdomen cracked open like a geode round a glowing cyan core.',
   inspiration: [
-    'bolas spiders: a squat, warty abdomen larger than the front body; they hang from a short trapeze line and swing a single thread with a sticky ball at passing moths',
+    'heavy-bodied ground spiders: a stout head-thorax, jointed banded legs and a threat pose that rears up on the back legs with the front legs raised',
     'quartz geodes and crystal points',
-    'the hunting bolas: weights on a cord swung and thrown',
+    'piezoelectric quartz: crystal that gives off a spark when struck',
   ],
   catalog: { kind: 'shared', home: 'sky-shelf', tier: 3, regions: ['fjord', 'canopy', 'sky-shelf'] },
   habitats: ['rifts between floating islands', 'fjord cliff cracks', 'ruined towers in the canopy'],
   plan: 'arachnid',
-  motion: 'breathe idle crouched (Riftloom sways under its bridge); pounce attack, slam for Riftloom',
+  motion: 'breathe idle crouched; pounce attack, slam for Riftloom (it rears and drops its front legs)',
   typeLogic:
-    'Rock: a knobby stone abdomen crowned by pale hexagonal quartz points that grow into a split geode. Electric: the quartz is piezoelectric; the eyes and the bolas ball glow cyan, and the swung silk line carries the charge.',
-  palette: { base: '#66788F', second: '#E4EDF7', accent: '#3FE6F2' },
+    'Rock: a slate stone abdomen crowned by pale hexagonal quartz points that grow into a split geode. Electric: the quartz is piezoelectric; a cyan crackle seam runs across the abdomen, the eyes and fang tips glow cyan, and on Riftloom the geode core itself glows.',
+  palette: { base: '#66788F', second: '#E4EDF7', accent: '#3FE6F2', extra: '#3A4558' },
   typeCueSlot: 'accent',
   shapeCues: {
-    electric: 'a glowing cyan bolas ball on a pale silk line, cyan eyes and fang tips',
-    rock: 'a knobby slate abdomen crowned by pale hexagonal quartz points; a split geode on Riftloom',
+    electric:
+      'a cyan crackle seam across the abdomen, cyan eyes and fang tips; a glowing cyan geode core on Riftloom',
+    rock: 'a slate abdomen crowned by pale hexagonal quartz points; a split geode on Riftloom',
   },
-  hook: 'a hunched knobby abdomen crowned by pale quartz points (a split crystal geode on Riftloom)',
+  hook: 'a slate abdomen crowned by pale quartz points (a split geode with a glowing cyan core on Riftloom)',
   anchors: [
-    'slate blue-grey body and bent legs with white-blue bands below the knees',
-    'pale quartz points on a knobby abdomen',
-    'a glowing cyan bolas ball on a white-blue silk line (stages 2 and 3)',
+    'slate blue-grey body and jointed legs with knee caps and pale quartz bands below the knees; dark slate far legs',
+    'pale quartz points on the abdomen, three, then four, then a crown bursting from a split geode',
+    'a cyan crackle seam on the abdomen (a glowing geode core on Riftloom)',
   ],
   eyes: 'two round eyes with cyan irises at the front of the small head-thorax',
   stages: [
@@ -40,41 +41,41 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['electric', 'rock'],
       change:
-        'base: a small hunched spider crouched low on bent banded legs, a knobby abdomen crowned by three quartz points',
+        'base: a spiderling hunched low on short bent banded legs, its head-thorax big for its body, three small quartz points on a round abdomen',
       anatomy: ['legs', 'jaws'],
     },
     {
-      formId: formId('riftweave'),
-      name: 'Riftweave',
+      formId: formId('riftlasso'),
+      name: 'Riftlasso',
       stage: 2,
       from: formId('riftspin'),
       cls: 'm',
       scale: 1,
       types: ['electric', 'rock'],
       change:
-        'rears up on its back legs, abdomen tilted high with four quartz points, and raises one front leg to swing a white-blue silk line ending in a glowing cyan bolas',
+        'stalks on long arched legs, one front leg reaching out ahead, its abdomen tipped up under a bigger crown of four large quartz points with a cyan crackle seam across it',
       anatomy: ['legs', 'jaws'],
     },
     {
       formId: formId('riftloom'),
       name: 'Riftloom',
       stage: 3,
-      from: formId('riftweave'),
+      from: formId('riftlasso'),
       cls: 'l',
       scale: 1,
       types: ['electric', 'rock'],
       change:
-        'hangs under a horizontal silk bridge strung between two quartz anchors, gripping it with its back legs and swinging two bolas; the abdomen splits open into a geode bristling with large crystals',
+        'rears on its back legs with its front legs raised high; the big abdomen has split open along the top into a geode, a glowing cyan core with large quartz points bursting from it and crackle seams down its sides',
       anatomy: ['legs', 'jaws'],
     },
   ],
   lookAlikeWatch: [
-    'Nearest roster arachnids: Spindot (spiny star plate, head-down in a round orb web) and Jawdash (scorpion). Riftspin has no orb web: one straight bridge line and dangling bolas balls, and crystal points instead of spines.',
+    'Nearest roster arachnids: Spindot (spiny star plate, round orb web), Sablepinch (pseudoscorpion) and Jawdash (scorpion). Riftspin has no web: a slate spider with crystal points instead of spines.',
     'Archetypes avoided: a yellow fuzzy spider; a spider with a face pattern on its back; a crystal golem; an electric tick. The abdomen carries quartz, never a face.',
-    'The bolas balls must read as held on lines, not as wheels or feet: keep the pale line visible from leg tip to ball.',
+    'No balls, rings, wheels or frames on any form: every stage is a spider, an animal.',
   ],
   nameNotes:
-    'Rift + spin; rift + weave; rift + loom. Shared "rift" root. The bolas reading fits "spin" (swinging) well; "weave" and "loom" fit less now that it hunts without a web, but the bridge line keeps a thread of it.',
+    'Rift + spin; rift + weave; rift + loom. Shared "rift" root: the geode splits open like a rift. "Spin", "weave" and "loom" keep the spider reading.',
   alternates: ['Riftsilk', 'Riftquartz'],
-  lore: 'Gondola engineers once followed Riftloom bridge lines to find where to string the first cables across the rifts; the glowing bolas below them were the first signal lamps.',
+  lore: 'Gondola engineers once followed the cyan glow of Riftloom geodes along the rifts at night to find where the rock was sound enough to anchor the first cables.',
 };

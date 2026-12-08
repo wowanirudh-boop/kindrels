@@ -2,8 +2,12 @@ import type { ArtPiece, FormArtModule, Prim, SizeClass } from '../../../src/cont
 import { ci, el, form, lf, ln, mk, motion, pa, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'sheenink';
-/** Rose-magenta skin, a pale pink skirt and underside, violet chromatophore rings, an iridescent cyan core. */
-const palette = { base: '#D46A9A', second: '#F6DCE8', accent: '#5E2E8C', extra: '#7FE3E6' };
+/**
+ * Deep harbour-teal skin, a pale aqua fin skirt and sucker undersides, violet chromatophore bands
+ * and rings, a gold sheen core. Dark and blue-green, so it stays apart from the pale pink sepiro
+ * cuttlefish at 48 px.
+ */
+const palette = { base: '#23727E', second: '#D6F0EA', accent: '#5B2D91', extra: '#FFD25C' };
 const skin = { surface: 'glossy' } as const;
 
 const r = (v: number) => Math.round(v * 10) / 10;
@@ -55,6 +59,12 @@ interface Cuttle {
   /** Two hunting tentacles: centre lines ending in clubs. */
   tentacles?: [number, number, number][][];
   waves: number;
+  /** Fin skirt depth: the skirt widens at every stage. */
+  amp: number;
+  /** Mantle pattern: one oval band (hatchling), zebra bands (stage 2) or the band sigil (final). */
+  pattern: 'oval' | 'zebra' | 'sigil';
+  /** Skin papillae raised as two horn-like flaps over the eyes (the final's hunting display). */
+  papillae?: boolean;
   eye: number;
   k: number;
   dx?: number;
@@ -102,6 +112,17 @@ function armFan(o: Cuttle, near: boolean): Prim[] {
 /** Chromatophore bands: oval bands following the mantle, inside it (clipped marks). */
 function bands(o: Cuttle): Prim[] {
   const [cx, cy] = o.m;
+  if (o.pattern === 'zebra') {
+    // Passing-cloud display: three broad dark bands across the mantle.
+    const a = (o.rot * Math.PI) / 180;
+    const ux = Math.cos(a);
+    const uy = Math.sin(a);
+    return [-0.5, 0, 0.5].map((t) => {
+      const x = cx + ux * o.rx * t;
+      const y = cy + uy * o.rx * t;
+      return mk(el('accent', r(x), r(y), r(o.rx * 0.11), r(o.ry * 1.2), o.rot));
+    });
+  }
   return [
     mk(el('accent', r(cx), r(cy), r(o.rx * 0.88), r(o.ry * 0.8), o.rot)),
     mk(el('base', r(cx), r(cy), r(o.rx * 0.74), r(o.ry * 0.64), o.rot)),
@@ -158,7 +179,7 @@ function cuttle(o: Cuttle, hook: string) {
       'body',
       3,
       { ...skin, role: 'hook', belly: { fill: 'second', depth: 0.22 } },
-      skirt(o.m[0] + o.rx * 0.02, o.m[1] + o.ry * 0.14, o.rx * 0.96, o.ry * 0.94, o.rot, o.waves, 20),
+      skirt(o.m[0] + o.rx * 0.02, o.m[1] + o.ry * 0.14, o.rx * 0.96, o.ry * 0.94, o.rot, o.waves, o.amp),
       el('base', r(o.m[0]), r(o.m[1]), r(o.rx), r(o.ry), o.rot),
       ...bands(o),
       ...o.rings.filter((q) => q[2] > 0).flatMap(([x, y, rad, b]) => bullseye(x, y, rad, b)),
@@ -170,6 +191,28 @@ function cuttle(o: Cuttle, hook: string) {
       'head',
       4,
       skin,
+      ...(o.papillae
+        ? [
+            lf(
+              'base',
+              r(hx - o.hr * 0.05),
+              r(hy - o.hr * 0.6),
+              r(hx + o.hr * 0.3),
+              r(hy - o.hr * 1.85),
+              r(o.hr * 0.36),
+              8,
+            ),
+            lf(
+              'base',
+              r(hx + o.hr * 0.45),
+              r(hy - o.hr * 0.55),
+              r(hx + o.hr * 1.0),
+              r(hy - o.hr * 1.55),
+              r(o.hr * 0.34),
+              8,
+            ),
+          ]
+        : []),
       el('base', r(hx), r(hy), r(o.hr), r(o.hr * 1.04)),
       ln(
         `M${r(hx - o.hr * 0.5)} ${r(hy - o.hr * 0.86)}Q${r(hx - o.hr * 0.9)} ${r(hy)} ${r(hx - o.hr * 0.5)} ${r(hy + o.hr * 0.86)}`,
@@ -205,7 +248,7 @@ function cuttle(o: Cuttle, hook: string) {
     motion: motion('sway', 'strike', 0.45, 0.03),
     anatomy: ['tentacles', 'noLegs', 'fins'],
     hook,
-    batch: 'P13',
+    batch: 'art2-d',
   });
 }
 
@@ -214,9 +257,9 @@ const sheenink = cuttle(
   {
     id: 'sheenink',
     cls: 'xs',
-    m: [-30, -96],
-    rx: 58,
-    ry: 46,
+    m: [-26, -98],
+    rx: 52,
+    ry: 48,
     rot: 8,
     h: [36, -84],
     hr: 38,
@@ -224,6 +267,8 @@ const sheenink = cuttle(
     droop: 82,
     rings: [[-40, -98, 15, 1]],
     waves: 6,
+    amp: 12,
+    pattern: 'oval',
     eye: 34,
     k: 1.16,
     dx: 7,
@@ -250,10 +295,12 @@ const swashink = cuttle(
       [-50, -72, 11, 1],
     ],
     waves: 8,
+    amp: 22,
+    pattern: 'zebra',
     eye: 26,
     k: 1.1,
     dx: -10,
-    dy: 34,
+    dy: 31,
   },
   'longer and rising, with a second ring pulsing near the tail of its banded mantle',
 );
@@ -268,7 +315,7 @@ const sigilink = cuttle(
     cls: 'm',
     m: [-44, -150],
     rx: 84,
-    ry: 54,
+    ry: 52,
     rot: 8,
     h: [36, -118],
     hr: 38,
@@ -293,16 +340,19 @@ const sigilink = cuttle(
         [130, -44, 7],
       ],
     ],
-    waves: 10,
+    waves: 12,
+    amp: 30,
+    pattern: 'sigil',
+    papillae: true,
     eye: 30,
     k: 0.8,
-    dx: -1,
+    dx: 2,
     dy: 12,
   },
   'two long clubbed hunting tentacles and a ring-sigil of three hypnotic eye-rings on the mantle',
 );
 
 export default {
-  provenance: provenance('content/families/sheenink/brief.ts', 'P13', 1),
+  provenance: provenance('content/families/sheenink/brief.ts', 'art2-d', 2),
   arts: [sheenink, swashink, sigilink],
 } satisfies FormArtModule;

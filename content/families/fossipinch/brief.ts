@@ -6,7 +6,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('fossipinch'),
   version: 3,
   concept:
-    'A box crab whose high domed carapace is fossil-bearing limestone with an ammonite set in it; it folds its two broad crested claws flat over its face like a shield, and the adult flings them open to threaten.',
+    'A living trilobite of pale fossil limestone, seen from above: a crescent head shield with long genal spines sweeping back, a raised umber axial ridge between two flatter side lobes, many thin segments and a tapering tail shield, big eyes up on stalks and two small claws in front; the adult rears up on its hind legs and raises its claws to threaten.',
   inspiration: [
     'box crabs: a compact domed carapace and broad flattened claws with toothed crests, folded against the face',
     'ammonite fossils in split limestone',
@@ -33,13 +33,13 @@ export const brief: FamilyBrief = {
   shapeCues: {
     rock: 'a limestone dome with strata seams, a spiral ammonite fossil set in it, and toothed stone crests on the claws',
   },
-  hook: 'two broad crested umber claws folded flat over the face like a shield, under a pale limestone dome with an ammonite',
+  hook: 'a pale limestone trilobite: a crescent head shield with long genal spines, an umber ridge down its segmented back, eyes up on stalks',
   anchors: [
-    'pale limestone dome with strata seams and an ochre ammonite',
-    'broad umber claws with toothed crests and ochre knobs',
-    'stalked bead eyes peeking over the claws',
+    'three lobes: a raised umber axial ridge of rings between two pale limestone side lobes with thin segments and backward pleural tips',
+    'crescent head shield with an umber glabella and long genal spines; a tapering tail shield',
+    'big bead eyes on umber stalks with ochre collars; small umber claws under the face',
   ],
-  eyes: 'bead, two, on short stalks peeking over the folded claws',
+  eyes: 'bead, two, big, on stalks rising from the head shield',
   stages: [
     {
       formId: formId('fossipinch'),
@@ -49,7 +49,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['rock'],
       change:
-        'base: a compact box crab, a tall limestone dome with a small ammonite, both crested claws folded up over its face as a shield, short legs peeking out below',
+        'base: a small trilobite crawling flat, seen from above: crescent head shield, genal spines, seven thin segments, a tapering tail shield, eyes on stalks and small claws held forward',
       anatomy: ['claws', 'legs', 'shell'],
     },
     {
@@ -61,13 +61,13 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['rock'],
       change:
-        'the claws open out from the shield and rise in a threat pose, fingers gaping; the dome grows broader and its crown rises into a fossil crest holding a large ammonite',
+        'grows longer and broader with eight segments and longer genal spines; it rears its front up on its hind legs, head shield tilted to the sky and the legs underneath showing, and raises big claws high in threat',
       anatomy: ['claws', 'legs', 'shell'],
     },
   ],
   lookAlikeWatch: [
-    'Roster: Tongpinch (teal crab with raised claws) and Pebclaw (grey, low and wide): keep this one warm cream and umber, compact and domed, claws folded at stage 1.',
-    'Keep the fossil set in the stone of the dome, never a snail shell riding on top.',
+    'Roster: Vigilpod (navy horseshoe crab, smooth dome and tail spike): this one is cream and umber, side on, with separate overlapping segment plates, stalked eyes and claws.',
+    'Roster: Tongpinch and Pebclaw (crabs): keep this one a long segmented trilobite, never a round crab body.',
     'Archetypes avoided: a hermit crab in a borrowed shell; a fossil skeleton creature; a living boulder with arms.',
   ],
   nameNotes: 'Fossil + pinch; fossil + -clast (a broken rock fragment). Shared "fossi" root.',

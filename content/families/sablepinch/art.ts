@@ -1,6 +1,6 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import { aLeg, type XY } from '../../art/plans/arachnid';
-import { ca, ci, claws, el, form, lw, mk, motion, pc, provenance, px, sub } from '../../art/plans/kit';
+import { ca, ci, claws, el, form, lw, motion, pc, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'sablepinch';
 /** Gunmetal blue-grey shell, pale steel fingers and joints, crimson finger tips, dark plate seams. */
@@ -37,6 +37,16 @@ function pincer(sh: XY, elb: XY, wr: XY, deg: number, s: number, gape: number, s
     out.push(lw(`M${a[0]} ${a[1]}Q${m[0]} ${m[1]} ${b[0]} ${b[1]}`, 0.5));
   }
   return out;
+}
+
+/** A pair of chelicerae: pale steel stubs at the head front, each with two crimson fingers. */
+function jaws(x: number, y: number, s: number): Prim[] {
+  const one = (cx: number, cy: number, k: number): Prim[] => [
+    ca('second', r(cx - 10 * k), r(cy + 1 * k), cx, cy, Math.max(5.4, 6 * k), Math.max(5.2, 5.6 * k)),
+    ...claws('accent', [[r(cx + 2 * k), r(cy - 3 * k)]], 10 * k, -12, 0.35),
+    ...claws('accent', [[r(cx + 2 * k), r(cy + 3 * k)]], 9 * k, 14, -0.35),
+  ];
+  return [...one(x + 3 * s, y - 7 * s, 0.9 * s), ...one(x, y + 3 * s, s)];
 }
 
 /** The flat teardrop body: a broad rounded abdomen with plate seams, a small carapace in front. */
@@ -108,7 +118,7 @@ const sablepinch = form({
       { marking: { kind: 'bands', fill: 'extra', n: 3, size: 0.15, angle: 90 } },
       ...body(-20, -38, 48, 23, 2),
     ),
-    pc('head', 'body', 4, el('base', 26, -40, 24, 17, -8), sub(el('second', 38, -46, 11, 7, -8), 0.45)),
+    pc('head', 'body', 4, el('base', 32, -48, 34, 26, -8), sub(el('second', 48, -62, 14, 8, -8), 0.45)),
     pc(
       'legsN',
       'legBN',
@@ -155,34 +165,42 @@ const sablepinch = form({
       ),
     ),
     px('claw', 'armN', 6, { role: 'hook' }, ...pincer([36, -34], [52, -68], [70, -80], -20, 1.05, 4, true)),
+    pc('jaws', 'body', 7, ...jaws(66, -44, 1)),
   ],
   eyes: {
-    style: 'bead',
+    style: 'round',
     at: [
-      [24, -52],
-      [36, -50],
+      [32, -60],
+      [50, -58],
     ],
-    size: 18,
+    size: 23,
+    iris: 'accent',
   },
-  head: [32, -50],
+  head: [38, -56],
   mouth: [50, -38],
   center: [-10, -50],
   dx: -14,
   motion: motion('breathe', 'pounce', 0.55, 0.025),
-  anatomy: ['legs', 'claws'],
+  anatomy: ['legs', 'claws', 'jaws'],
   hook: 'two very long pincer arms held forward, swollen hands with pale steel fingers tipped crimson',
 });
 
 /**
- * Riveted rim plates: overlapping rounded plates along the top rim of the abdomen (scalloping the
- * silhouette), each later plate a sub-part, with steel rivets on four of them.
+ * The grown riveted shell: a pale steel dome over the abdomen (raising the back line), a ridge
+ * seam, crimson plates along its crest and two dark rivets between them.
  */
-function rimPlates(ax: number, ay: number, rx: number, ry: number): Prim[] {
-  const us = [-0.82, -0.5, -0.16, 0.18, 0.5];
-  const pts = us.map((u): [number, number] => [r(ax + u * rx), r(ay - ry * Math.sqrt(1 - u * u) * 0.86)]);
+function shell(ax: number, ay: number, rx: number, ry: number): Prim[] {
+  const top = ay - ry * 0.55;
   return [
-    ...pts.map(([x, y], i) => sub(el('base', x, y, 17, 13, -10 + i * 6), 0.45)),
-    ...pts.slice(1).map(([x, y]) => mk(ci('second', x, y - 2, 5))),
+    el('second', ax, top, rx * 0.92, ry * 1.05, 3),
+    lw(
+      `M${r(ax - rx * 0.7)} ${r(top + 6)}Q${r(ax)} ${r(top - ry * 0.35)} ${r(ax + rx * 0.7)} ${r(top + 2)}`,
+      0.5,
+    ),
+    sub(el('accent', r(ax - rx * 0.42), r(top - ry * 0.55), 16, 10, -14), 0.45),
+    sub(el('accent', r(ax + rx * 0.12), r(top - ry * 0.75), 16, 10, 4), 0.45),
+    sub(ci('extra', r(ax - rx * 0.15), r(top - ry * 0.4), 5.5), 0.4),
+    sub(ci('extra', r(ax + rx * 0.4), r(top - ry * 0.4), 5.5), 0.4),
   ];
 }
 
@@ -238,12 +256,13 @@ const sabletrap = form({
       ),
     ),
     pc('clawF', 'armF', 2, ...pincer([30, -58], [4, -100], [4, -134], -115, 1, 13, false)),
-    px('abdomen', 'tail1', 3, {}, ...body(-30, -46, 58, 28, 3), ...rimPlates(-30, -46, 58, 28)),
-    pc('head', 'body', 4, el('base', 30, -52, 28, 20, -10), sub(el('second', 44, -60, 12, 8, -10), 0.45)),
+    px('abdomen', 'tail1', 3, {}, ...body(-30, -46, 58, 28, 3)),
+    px('shell', 'tail1', 4, { role: 'feature', surface: 'metal' }, ...shell(-30, -46, 58, 28)),
+    pc('head', 'body', 5, el('base', 34, -56, 34, 26, -10), sub(el('second', 50, -68, 14, 9, -10), 0.45)),
     pc(
       'legsN',
       'legBN',
-      5,
+      6,
       ...aLeg(
         'base',
         [
@@ -285,26 +304,28 @@ const sabletrap = form({
         { band: 'second' },
       ),
     ),
-    px('claw', 'armN', 6, { role: 'hook' }, ...pincer([42, -44], [74, -84], [82, -118], -55, 1.1, 13, true)),
+    px('claw', 'armN', 7, { role: 'hook' }, ...pincer([42, -44], [74, -84], [82, -118], -55, 1.1, 13, true)),
+    pc('jaws', 'body', 8, ...jaws(72, -52, 1.1)),
   ],
   eyes: {
-    style: 'bead',
+    style: 'round',
     at: [
-      [30, -66],
-      [43, -64],
+      [34, -70],
+      [52, -68],
     ],
-    size: 20,
+    size: 24,
+    iris: 'accent',
   },
-  head: [36, -60],
+  head: [42, -66],
   mouth: [56, -46],
   center: [-10, -70],
   dx: -15,
   motion: motion('breathe', 'slam', 0.45, 0.03),
-  anatomy: ['legs', 'claws'],
+  anatomy: ['legs', 'claws', 'jaws'],
   hook: 'two very long pincer arms held forward, swollen hands with pale steel fingers tipped crimson',
 });
 
 export default {
-  provenance: provenance('content/families/sablepinch/brief.ts', 'T23c', 2),
+  provenance: provenance('content/families/sablepinch/brief.ts', 'T23c', 3),
   arts: [sablepinch, sabletrap],
 } satisfies FormArtModule;

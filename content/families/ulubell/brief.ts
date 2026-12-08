@@ -4,9 +4,9 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('ulubell'),
-  version: 3,
+  version: 4,
   concept:
-    "A sky jelly that drifts through the shattered island ruins: a frosted lavender bell with ringed eye spots on its rim and glowing ring organs inside, ruffled oral arms and tentacles that taper into ghostly wisps; grown, it becomes a lion's-mane jelly with a curtain of hair-fine tentacles.",
+    "A sky jelly that drifts through the shattered island ruins: a tall flared lavender bell with ringed eye spots on its rim, glowing ring organs inside and a deep violet inner bell showing through the open rim, ruffled oral arms and tentacles that stream back into ghostly wisps; grown, it becomes a lion's-mane jelly with a curtain of hair-fine tentacles, or settles on the island soil, its bell crusted with soil and stones and its tentacles spread like roots.",
   inspiration: [
     'moon jellies and their four ring-shaped organs seen through the bell',
     "lion's mane jellies: a wide lobed saucer bell over a dense curtain of hair-fine tentacles",
@@ -24,9 +24,9 @@ export const brief: FamilyBrief = {
   habitats: ['Sky Shelf shattered island ruins', 'Iron Capital old bell towers', 'First Wilds misty hollows'],
   plan: 'tentacled',
   motion:
-    'Ulubell and Ulushroud pulse and drift (hover) and lash with their tentacles; Ulucairn sways its raised fronds and slams them down',
+    'Ulubell and Ulushroud pulse and drift (hover) and lash with their tentacles; Ulufrond sways its heavy bell and slams it down',
   typeLogic:
-    'Psychic: it reads thoughts through the rose rings around its eyes and the ring organs in its bell (circles, symmetry). Ghost: it drifts without feet and its tentacles fade into curling wisps. The terra branch settles bell-down onto the island soil: its rim lobes grip the ground like feet, and pebbles and soil grains (ochre #B39A72, its extra colour) catch in its raised oral arms.',
+    'Psychic: it reads thoughts through the rose rings around its eyes and the ring organs in its bell (circles, symmetry). Ghost: it drifts without feet and its tentacles fade into curling wisps. The terra branch comes down onto the island soil: its flared bell grows a jagged crust of soil with set stones (ochre #B39A72, its extra colour), its tentacles spread over the ground like roots and pebbles catch in its oral arms.',
   palette: {
     base: '#B9A7E0',
     second: '#EEE8FA',
@@ -39,9 +39,9 @@ export const brief: FamilyBrief = {
       'rose rings around both rim eye spots and the ring organs inside the round bell; a symmetric bell',
     ghost: 'no feet; long tentacles tapering into curled wisps',
     terra:
-      'a bell flattened on the soil like a pad, rim lobes gripping the ground, ochre pebbles caught in the fronds',
+      'a jagged ochre soil crust with set stones round the skirt of the bell, tentacles spread over the ground like roots, pebbles caught in the oral arms',
   },
-  hook: 'a frosted bell with rose eye-rings, trailing tentacles that curl into wisps',
+  hook: 'a flared bell with rose eye-rings and a dark inner rim, trailing tentacles that curl into wisps',
   anchors: [
     'lavender bell with a scalloped frost-white rim of lobes',
     'rose rings around the rim eye spots and ring organs in the bell',
@@ -57,7 +57,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['psychic', 'ghost'],
       change:
-        'base: a round upright bell with eight rim lobes, two ruffled oral arms and four tentacles hanging in curled wisps',
+        'base: a tall flared bell leaning forward as it drifts, eight rim lobes over a deep violet inner rim, two ruffled oral arms and five tentacles streaming back in curled wisps',
       anatomy: ['tentacles', 'noLegs', 'floating'],
     },
     {
@@ -73,28 +73,29 @@ export const brief: FamilyBrief = {
       anatomy: ['tentacles', 'noLegs', 'floating'],
     },
     {
-      formId: formId('ulucairn'),
-      name: 'Ulucairn',
+      formId: formId('ulufrond'),
+      name: 'Ulufrond',
       stage: 2,
       from: formId('ulubell'),
       cls: 'm',
       scale: 1,
       types: ['terra', 'ghost'],
       change:
-        'turns upside down and settles on the soil: the bell flattens into a wide pad on the ground with its rim lobes pressed out like gripping feet; the oral arms rise upward as wavy lavender fronds with frost frills, curling tips and pebbles caught in them (a ground-dwelling, upward-reaching silhouette)',
+        'comes down and stands on the soil: the flared bell grows big and heavy, its skirt caked in a jagged ochre soil crust with set stones; the tentacles spread over the ground like gripping roots, each tip still curling into a wisp, and the frilled oral arms hang to the ground with pebbles caught in them (a grounded bell, wide at the base)',
       anatomy: ['tentacles', 'noLegs', 'roots'],
       branchNote:
         'Suggested condition: evolves when it rests on the bare soil among the fallen ruin stones of Sky Shelf at night.',
     },
   ],
   lookAlikeWatch: [
-    'Must stay a living jelly: a real bell with rim lobes, oral arms and tapering tentacles, never a bell-shaped object or a lamp with a face. Ulucairn carries no cairn or stacked stones: only loose pebbles held in its fronds.',
-    'Ulucairn must not read as coral, antlers or a potted plant: keep the pad-bell with eyes and ring organs, the wavy frilled arms and the curled wisp tips.',
+    'Must stay a living jelly: a real bell with rim lobes, oral arms and tapering tentacles, never a bell-shaped object or a lamp with a face. Ulufrond carries no stacked cairn: only a soil crust with set stones on its skirt and loose pebbles in its oral arms.',
+    'Ulufrond must not read as coral, an anemone or a potted plant: keep the standing bell with rim eyes and ring organs, the frilled oral arms and the curled wisp tips.',
+    'Not Bloomote: that is a round, pink-lilac dome hanging its arms straight down; Ulubell is a tall flared bell with a dark inner rim, leaning and streaming its tentacles back.',
     'No crown, frill collar or hat-like cap; no grin on the bell.',
     'Archetypes avoided: a blue jellyfish with red crystal orbs; a floating purple gas ghost with a grin; a squid-like dark creature.',
   ],
   nameNotes:
-    'Ulu- (a hooting drift sound) + bell; + shroud; + cairn (a stone heap; kept for the pebbles it gathers in its fronds).',
+    'Ulu- (a hooting drift sound) + bell; + shroud; + cairn (a stone heap; for the stones set in its soil crust and the pebbles it gathers).',
   alternates: ['Ulubloom', 'Uluwisp', 'Ulumantle'],
   lore: 'In the ruin towers an Ulubell answers a struck bell with a ring of light; the old keepers said it hears the thoughts of the lost.',
 };

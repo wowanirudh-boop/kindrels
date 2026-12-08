@@ -52,6 +52,7 @@ import { FIELD_TURNS_ADD_KIND, ITEM_USES_ADD_KIND, WITHDRAW_FOLLOW_UP_KIND } fro
 import {
   comboCharges,
   comboCost,
+  comboFullCost,
   comboMoves,
   comboPairAllowed,
   comboPriority,
@@ -181,7 +182,10 @@ export class FeatureRuntime implements FeatureHost {
   /** Each side's class passive (primary, then secondary at half strength). */
   private readonly passive: [EffectSpec[], EffectSpec[]];
   /** Reactive combos armed this turn, by Kindrel. */
-  private readonly armed = new Map<KindrelUid, { comboId: ComboId; on: ReactiveTrigger }>();
+  private readonly armed = new Map<
+    KindrelUid,
+    { comboId: ComboId; on: ReactiveTrigger; side: SideId; target: SlotRef | undefined }
+  >();
   /** Reactions waiting to resolve once the current action is over. */
   private readonly pending: (() => void)[] = [];
   private reacting = false;
@@ -353,7 +357,11 @@ export class FeatureRuntime implements FeatureHost {
         case 'switch': {
           if (actor === incoming && action.kind === 'switch') bad();
           const legal = legalActionsOf(state, actor, port.data, slot, port.registry);
-          if (!legal.some((l) => sameAction(l, action)) || !checkTarget(state, actor, action, port.data))
+          if (
+            !legal.some((l) => sameAction(l, action)) ||
+            (!checkTarget(state, actor, action, port.data) &&
+              !this.coopAimLegal(side, call, actor, action, assigned))
+          )
             bad();
           if (action.kind === 'switch') switches.push(action.rosterIndex);
           break;
@@ -641,7 +649,12 @@ export class FeatureRuntime implements FeatureHost {
       if (!ks || ks.k.uid !== e.uid) continue;
       const combo = ownedCombo(ks, e.action.comboId) as PlayerCombo;
       if (comboModeOf(combo) === 'reactive')
-        this.armed.set(ks.k.uid, { comboId: combo.comboId, on: combo.trigger?.on as ReactiveTrigger });
+        this.armed.set(ks.k.uid, {
+          comboId: combo.comboId,
+          on: combo.trigger?.on as ReactiveTrigger,
+          side: e.side,
+          target: e.action.target,
+        });
     }
   }
 
@@ -777,6 +790,33 @@ export class FeatureRuntime implements FeatureHost {
   /** After a Kindrel switches in by choice: a foe's reaction may answer it. */
   onSwitchIn(ks: KindrelState): void {
     this.trigger('foeSwitchIn', ks, null);
+  }
+
+  /**
+   * The action refund for a reactive combo whose trigger never came this turn (owner decision
+   * P7, track T25b): once every queued action is over, the next such combo resolves as a plain
+   * combo, at its full price (the reactive discount pays only for reacting) and on the target
+   * it was given, else the first foe. Its Kindrel must still be in, able to act and able to pay;
+   * otherwise nothing happens, as before. Returns false when none is left.
+   */
+  resolveUnfired(): boolean {
+    for (const [uid, arm] of this.armed) {
+      this.armed.delete(uid);
+      const ks = this.state.sides[arm.side].roster.find((x) => x.k.uid === uid);
+      if (!ks || !isAble(ks) || !isActive(this.state, ks) || this.state.end !== null) continue;
+      const combo = ownedCombo(ks, arm.comboId);
+      if (!combo) continue;
+      const who = this.port.who(ks);
+      const cost = (comboFullCost(this.port.registry, ks, combo, this.port.data) ?? 0) + this.surchargeOf(ks);
+      if (!this.port.effects.canAct(ks) || cost > ks.k.stamina) {
+        this.port.emit({ kind: 'comboStopped', who, comboId: arm.comboId });
+        return true;
+      }
+      this.port.emit({ kind: 'combo', who, comboId: arm.comboId });
+      this.resolveCombo(ks, combo, cost, arm.target);
+      return true;
+    }
+    return false;
   }
 
   /** A reactive combo fires on its trigger, aimed at the Kindrel that set it off. */
@@ -1023,13 +1063,38 @@ export class FeatureRuntime implements FeatureHost {
     this.comboEffects(ks, this.port.data.combos.get(comboId), t);
   }
 
-  /** A known combo made of `a` then `b`: a catalog recipe, else one either ally owns. */
+  /**
+   * A known combo made of `a` and `b` in either order (owner decision, GDD v0.59): a catalog
+   * recipe, else one either ally owns. The order they resolve in no longer matters.
+   */
   private coopComboOf(x: KindrelState, a: MoveId, y: KindrelState, b: MoveId): ComboId | null {
-    for (const c of this.port.data.combos.values())
-      if (c.components[0] === a && c.components[1] === b) return c.id;
-    for (const owner of [x, y])
-      for (const c of owner.k.combos) if (c.components[0] === a && c.components[1] === b) return c.comboId;
+    const pair = (c: readonly MoveId[]) => (c[0] === a && c[1] === b) || (c[0] === b && c[1] === a);
+    for (const c of this.port.data.combos.values()) if (pair(c.components)) return c.id;
+    for (const owner of [x, y]) for (const c of owner.k.combos) if (pair(c.components)) return c.comboId;
     return null;
+  }
+
+  /**
+   * Coordinate (GDD v0.59): a self-target status move may name the ally as its target when it
+   * and the ally's move this turn make a cooperative combo (either order). Its effects then go
+   * to the ally (the core reads a `self` move with an own-side target as `selfOrAlly`).
+   */
+  private coopAimLegal(
+    side: SideId,
+    call: PlannedTurn['call'],
+    actor: KindrelState,
+    action: BattleAction,
+    assigned: readonly { action: BattleAction; slot: SlotIndex }[],
+  ): boolean {
+    if (!call?.def.effects.some((e) => e.kind === 'coordinate')) return false;
+    if (action.kind !== 'move' || action.target === undefined || action.target.side !== side) return false;
+    const def = this.port.data.moves.get(action.moveId);
+    if (def?.category !== 'status' || def.target !== 'self') return false;
+    const ally = activeAt(this.state, side, action.target.slot);
+    if (!ally || !isAble(ally) || ally === actor) return false;
+    const partner = assigned.find((x) => x.slot === action.target?.slot && x.action.kind === 'move')?.action;
+    if (partner?.kind !== 'move') return false;
+    return this.coopComboOf(actor, action.moveId, ally, partner.moveId) !== null;
   }
 
   runItem(user: KindrelState, itemId: ItemId, target: SlotRef | number): void {

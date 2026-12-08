@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/wynmote/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -504,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   wynmote:
-    'An eclipse moth of the primeval glacier nights: a furry moon-white moth whose wings are half day and half night, a pale forewing with a gold sun spot over a dark hindwing with a pale crescent moon; grown, the sun spot becomes an eclipse ringed by a gold corona.',
+    'An eclipse moth of the primeval glacier nights: a furry moon-white moth whose wings are half day and half night, a pale forewing with a gold sun spot over a dark hindwing with a pale crescent moon; grown, night spreads over its wings, leaving only a pale band of day along their leading edge, and the sun spot becomes an eclipse ringed by a gold corona.',
   wynclipse:
-    'Rears upright and flings broad wings fully open on both sides, the hindwings drawn out into long tails trailing low. On the glacier they say a Wynclipse folding its wings is what makes the short night fall.',
+    'Faces forward with its wings spread flat and wide on both sides, the hindwings drawn out into long tails trailing low. On the glacier they say a Wynclipse folding its wings is what makes the short night fall.',
 };

@@ -73,8 +73,13 @@ export const FORM_OVERRIDES: Readonly<Record<string, FormOverride>> = {
  * no stats or learnsets. New family id → seed id (N1 rename wave, 2026-12-07).
  */
 export const SEED_IDS: Readonly<Record<string, string>> = {
+  pugstilt: 'pugrill',
+  spangbask: 'sporestar',
   chimarrow: 'candlecap',
+  conewraith: 'wraithcoil',
   cosmoflare: 'cosmolamp',
+  cowlwhip: 'cowlspin',
+  crinoplume: 'ammorbit',
   dripseed: 'dropod',
   furlcoil: 'furlin',
   gaunstrike: 'galvantis',
@@ -84,10 +89,14 @@ export const SEED_IDS: Readonly<Record<string, string>> = {
   kragtitan: 'kragtusk',
   maulbruin: 'maulpaw',
   moxidart: 'moxling',
+  muckdrift: 'muckpad',
+  oasthatch: 'oastchick',
   prongstat: 'prickstat',
   ridgetusk: 'undertusk',
+  sablepinch: 'sablespin',
   shockbarb: 'shockfin',
   slateling: 'shagling',
+  spurbrawl: 'croakbrawl',
   thatchgeck: 'twinkgeck',
   woblobe: 'wobfin',
   zenorbit: 'zenibound',

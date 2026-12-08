@@ -504,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   dockpinch:
-    'A rust-red fiddler crab of the escarpment sea port: a square carapace joined by riveted copper seams, long eye stalks, one small claw and one big pale rust-orange claw with a long flattened palm and long slim fingers; it grows into a heavy crab whose carapace is hammered hull plate and whose great claw becomes giant, held high and waved.',
+    'A rust-red fiddler crab of the escarpment sea port: a rounded crab carapace with a riveted copper skirt, long eye stalks, one small claw and one big pale rust-orange claw with a long flattened palm and long slim fingers; it grows into a heavy crab whose carapace is hammered hull plate and whose great claw becomes giant, held high and waved.',
   dockrivet:
     'Broader and heavier; the carapace becomes hammered hull plate with rows of rivets and bolt heads, and the big claw grows giant and is held straight up, waving. Port wrights say a Dockrivet once held a torn hull closed with its claw until the tide went out.',
 };

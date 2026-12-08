@@ -37,13 +37,13 @@ describe.runIf(FULL)('full ladder (500 mirror matches per pair)', () => {
 
 describe.skipIf(FULL)('fast ladder slice (a smoke test; the full run is the acceptance check)', () => {
   // [lo, hi, matches, team size, bar]. Small samples are noisy, so the bars sit well below the
-  // full-run rates; tier 3 → 4 is close to the line on any 20 seeds, so it only guards against a
-  // collapse.
+  // full-run rates; tier 3 → 4 is close to the line on any 20 seeds (7–13 on these after T25b's
+  // payoff change, 19–21 on 40), so it runs 40 matches and only guards against a collapse.
   const SLICE: [AiTier, AiTier, number, number, number][] = [
     [0, 1, 30, 6, 0.6],
     [1, 2, 30, 6, 0.6],
     [2, 3, 20, 6, 0.55],
-    [3, 4, 20, 6, 0.4],
+    [3, 4, 40, 6, 0.4],
   ];
   it.each(SLICE)(
     'tier %i → %i: %i matches, team size %i, the higher tier wins at least %f',
@@ -53,6 +53,6 @@ describe.skipIf(FULL)('fast ladder slice (a smoke test; the full run is the acce
       expect(r.errors).toEqual([]);
       expect(r.rate).toBeGreaterThanOrEqual(bar);
     },
-    120_000,
+    240_000,
   );
 });

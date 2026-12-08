@@ -7,13 +7,19 @@
  * Collision and every other flag stay data-driven: the art only reads them to choose a look.
  */
 import {
+  CLIMATE_CAVES,
   type GroundPainter,
+  HALL_AREA_TYPES,
+  HALL_TYPES,
+  type HallFloor,
   MASS_PAINTERS,
   type MassPainter,
   type MaterialSpec,
   materialOf,
   PROP_PAINTERS,
   type PropPainter,
+  REGION_CAVES,
+  REGION_HALLS,
   REGION_OVERRIDES,
   REGION_STYLES,
   type RegionArtStyle,
@@ -23,6 +29,7 @@ import {
 } from '../../../../content/art/environment';
 import { type CompiledArea, LEDGE_MASK, TILE_FLAGS } from '../../../engine/world/format';
 import { GROUND_PRIORITY, HARD_GROUND, LIQUID_GROUND, paintGround } from './paint/ground';
+import { paintFloorDecal, paintHallInlay } from './paint/interiors';
 import { paintMass, paintSpecial, SPECIAL_OVER_GROUND, type SpecialArgs } from './paint/masses';
 import {
   E,
@@ -161,7 +168,7 @@ export class EnvironmentArt {
   readonly fallbacks = new Set<string>();
 
   constructor(readonly area: CompiledArea) {
-    this.style = REGION_STYLES[area.meta.regionId] ?? REGION_STYLES.hub;
+    this.style = interiorStyle(area, REGION_STYLES[area.meta.regionId] ?? REGION_STYLES.hub);
     const n = area.width * area.height;
     this.tileRes = new Uint16Array(n);
     this.tileGround = new Int16Array(n).fill(-1);
@@ -189,17 +196,18 @@ export class EnvironmentArt {
       );
       if (fallback) this.fallbacks.add(tile.key);
       const plain = solid && base.solid ? base.solid : base;
-      const spec = clustered && plain.cluster ? plain.cluster : plain;
+      const spec0 = clustered && plain.cluster ? plain.cluster : plain;
+      // Halls lay their region's floor; caves tint their floors with the cave's look.
+      const { spec, color } = this.interiorMaterial(tile.key, spec0, tile.color);
       const kind = kindOf(spec);
-      const ground =
-        kind === 'ground' ? this.groundId(spec.paint as GroundPainter, spec.variant, tile.color) : -1;
+      const ground = kind === 'ground' ? this.groundId(spec.paint as GroundPainter, spec.variant, color) : -1;
       const tuft = enc
         ? (spec.tuft ?? (kind === 'ground' ? defaultTuft(spec.paint as GroundPainter) : 'grass'))
         : undefined;
       const r: Resolved = {
         kind,
         spec,
-        color: tile.color,
+        color,
         ground,
         under: spec.under,
         tuft,
@@ -433,8 +441,15 @@ export class EnvironmentArt {
   }
 
   private overConn(x: number, y: number, entry: number): number {
+    const key = this.resolved.find((r) => r.entry === entry)?.key;
     const same = (nx: number, ny: number) => {
-      if (!this.inside(nx, ny)) return true;
+      if (!this.inside(nx, ny)) {
+        // Across a seam, a roof or canopy continues if the neighbour has the same overhead kind there.
+        const p = this.peer(nx, ny);
+        if (!p) return true;
+        const pv = p.art.overRes[p.art.idx(p.x, p.y)] ?? 0;
+        return pv > 0 && p.art.resolved[pv - 1]?.key === key;
+      }
       const v = this.overRes[this.idx(nx, ny)] ?? 0;
       return v > 0 && this.resolved[v - 1]?.entry === entry;
     };
@@ -479,6 +494,48 @@ export class EnvironmentArt {
       ctx.lineWidth = 1;
       fringeEdge(ctx, dir, 0.5);
       ctx.stroke();
+    });
+  }
+
+  /** Ground `g` covering the corner half of a tile, cut along a soft diagonal (corner ids 4–7). */
+  private diagSprite(g: number, corner: number): HTMLCanvasElement {
+    return this.sprite(`dg:${g}:${corner}`, T, T, (ctx) => {
+      const info = this.grounds[g] as GroundInfo;
+      ctx.drawImage(this.groundSprite(g, 1), 0, 0);
+      ctx.globalCompositeOperation = 'destination-in';
+      ctx.fillStyle = '#000';
+      diagPath(ctx, corner, 2, true);
+      ctx.fill();
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.strokeStyle = css(darken(info.color, 0.35), 0.45);
+      ctx.lineWidth = 1;
+      diagPath(ctx, corner, 1.5, false);
+      ctx.stroke();
+    });
+  }
+
+  /** Shallow light and a foam line along a diagonal shore, on the water side. */
+  private diagShoreSprite(g: number, corner: number): HTMLCanvasElement {
+    return this.sprite(`ds:${g}:${corner}`, T, T, (ctx) => {
+      const info = this.grounds[g] as GroundInfo;
+      ctx.save();
+      ctx.translate(T / 2, T / 2);
+      ctx.rotate(((corner === 7 ? 0 : corner - 3) * Math.PI) / 2);
+      ctx.translate(-T / 2, -T / 2);
+      // Drawn for the north-west corner: light fading away from the diagonal toward the south-east.
+      const grad = ctx.createLinearGradient(T / 2, T / 2, T, T);
+      const light = lighten(info.color, 0.35);
+      grad.addColorStop(0, css(light, 0.55));
+      grad.addColorStop(1, css(light, 0));
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, T, T);
+      ctx.restore();
+      if (info.painter === 'water') {
+        ctx.strokeStyle = 'rgba(255,255,255,0.8)';
+        ctx.lineWidth = 1.2;
+        diagPath(ctx, corner, 5, false);
+        ctx.stroke();
+      }
     });
   }
 
@@ -613,21 +670,28 @@ export class EnvironmentArt {
     const conn = this.conn(x, y, same);
     const below = Math.min(2, this.below(x, y, same));
     const win = (x * 7 + y * 3) % 5 !== 0 ? 1 : 0;
-    const v = hash(x, y) % 2;
+    const v = hash(x, y) % (this.style.cave ? 4 : 2);
     const feature = hash(x, y, 17) % 5 === 0;
-    return this.sprite(`m:${rid}:${conn}:${below}:${win}:${v}:${feature ? 1 : 0}`, T, T, (ctx) =>
-      paintMass(ctx, r.spec.paint as MassPainter, {
-        color: r.color,
-        rng: new Rng(hash(rid, conn, below, v)),
-        variant: r.spec.variant,
-        style: this.style,
-        conn,
-        below,
-        feature,
-        // Window choice only depends on `win`; pass coordinates that reproduce it.
-        x: win ? 1 : 0,
-        y: 0,
-      }),
+    // Hall walls carry a type banner on every third face.
+    const banner = this.style.hall !== undefined && below === 0 && (x + y) % 3 === 1;
+    return this.sprite(
+      `m:${rid}:${conn}:${below}:${win}:${v}:${feature ? 1 : 0}:${banner ? 1 : 0}`,
+      T,
+      T,
+      (ctx) =>
+        paintMass(ctx, r.spec.paint as MassPainter, {
+          color: r.color,
+          rng: new Rng(hash(rid, conn, below, v)),
+          variant: r.spec.variant,
+          style: this.style,
+          conn,
+          below,
+          feature,
+          banner,
+          // Window choice only depends on `win`; pass coordinates that reproduce it.
+          x: win ? 1 : 0,
+          y: 0,
+        }),
     );
   }
 
@@ -675,6 +739,39 @@ export class EnvironmentArt {
 
   // ---- Composition -------------------------------------------------------------------------
 
+  /** A hall's floor and a cave's tint for one tile kind (outside interiors, unchanged). */
+  private interiorMaterial(
+    key: string,
+    spec: MaterialSpec,
+    color: number,
+  ): { spec: MaterialSpec; color: number } {
+    const hall = this.style.hall;
+    if (hall && HALL_MAIN_FLOORS.has(key)) {
+      const [paint, variant] = HALL_FLOOR_PAINT[hall.floor];
+      return { spec: { paint, ...(variant ? { variant } : {}) }, color: mix(color, hall.floorColor, 0.65) };
+    }
+    if (hall && (key === 'hall-aisle' || key === 'hall-mat'))
+      return { spec, color: mix(color, hall.color, 0.5) };
+    const cave = this.style.cave;
+    if (cave && (spec.paint === 'cave-floor' || spec.paint === 'rock-ground'))
+      return { spec, color: mix(color, cave.floor, 0.45) };
+    return { spec, color };
+  }
+
+  /** A flat cave-floor detail on about one tile in five (frost, puddles, embers, roots...). */
+  private paintFloorDetail(ctx: Ctx, x: number, y: number, px: number, py: number, r: Resolved): void {
+    const cave = this.style.cave;
+    if (!cave || cave.floorDeco.length === 0) return;
+    const g = this.grounds[r.ground];
+    if (!g || LIQUID_GROUND.has(g.painter) || HARD_GROUND.has(g.painter)) return;
+    const h = hash(x, y, 23);
+    if (h % 100 >= 20) return;
+    const f = cave.floorDeco[(h >>> 8) % cave.floorDeco.length] ?? 'pebbles';
+    const v = (h >>> 16) % 3;
+    const spr = this.sprite(`fd:${f}:${v}`, T, T, (c) => paintFloorDecal(c, f, cave, new Rng(hash(v, 41))));
+    ctx.drawImage(spr, px, py);
+  }
+
   /** True when the tile at i has any ground or overhead art (for cropping sparse layers). */
   hasOverhead(i: number): boolean {
     return (this.overRes[i] ?? 0) > 0;
@@ -695,8 +792,16 @@ export class EnvironmentArt {
           r.kind === 'mass' ||
           (r.kind === 'special' && !SPECIAL_OVER_GROUND.has(r.spec.paint as SpecialPainter)) ||
           (r.kind === 'prop' && FULL_PROPS.has(r.spec.paint as PropPainter));
-        if (!fills)
+        // Cliffs draw their ground too: their rounded corners show it.
+        if (!fills || (r.kind === 'mass' && r.spec.paint === 'cliff'))
           ctx.drawImage(this.groundSprite(this.tileGround[i] ?? 0, hash(x, y, 5) % GROUND_VARIANTS), px, py);
+        if (this.style.cave && r.kind === 'ground' && !r.tuft) this.paintFloorDetail(ctx, x, y, px, py, r);
+        if (this.style.hall && HALL_MAIN_FLOORS.has(r.key) && x % 4 === 2 && y % 4 === 2)
+          ctx.drawImage(
+            this.sprite('hall-inlay', T, T, (c) => paintHallInlay(c, this.style)),
+            px,
+            py,
+          );
         if (r.kind === 'mass') ctx.drawImage(this.massSprite(r, rid, x, y), px, py);
         else if (r.kind === 'special') {
           if (r.spec.paint === 'door') this.paintDoorWall(ctx, x, y, px, py);
@@ -836,9 +941,37 @@ export class EnvironmentArt {
       const p = GROUND_PRIORITY[o.painter];
       return p > myP || (p === myP && ng > g && !LIQUID_GROUND.has(o.painter));
     };
+    // The soft ground on each side (−1 for a mass or a hard floor there).
+    const side = dirs.map(([dx, dy]) => {
+      if (this.resAt(x + dx, y + dy).kind === 'mass') return -1;
+      const ng = this.groundAt(x + dx, y + dy);
+      return HARD_GROUND.has((this.grounds[ng] as GroundInfo).painter) ? -1 : ng;
+    });
+    // Diagonal corners: the same higher ground on two perpendicular sides and the corner between,
+    // but not on the opposite sides, is drawn as one diagonal instead of two square bands.
+    // Corner ids follow the fringe ids (4 NE, 5 SE, 6 SW, 7 NW) with their two sides.
+    const diag: { corner: number; ground: number }[] = [];
+    const covered = new Set<number>();
+    if (me.painter !== 'void')
+      for (const [corner, a, b, dx, dy] of [
+        [4, 0, 1, 1, -1],
+        [5, 1, 2, 1, 1],
+        [6, 2, 3, -1, 1],
+        [7, 3, 0, -1, -1],
+      ] as const) {
+        const h = side[a] ?? -1;
+        if (h < 0 || side[b] !== h || !higher(h)) continue;
+        if (this.groundAt(x + dx, y + dy) !== h) continue;
+        if (side[(a + 2) % 4] === h || side[(b + 2) % 4] === h) continue;
+        if (covered.has(a) || covered.has(b)) continue;
+        diag.push({ corner, ground: h });
+        covered.add(a);
+        covered.add(b);
+      }
     // Shore light and foam on liquids, toward any land (or a mass).
     if (liquid)
       for (const [dx, dy, d] of dirs) {
+        if (covered.has(d)) continue;
         const nr = this.resAt(x + dx, y + dy);
         const ng = this.groundAt(x + dx, y + dy);
         const o = this.grounds[ng] as GroundInfo;
@@ -860,7 +993,12 @@ export class EnvironmentArt {
           }
         }
       }
+    for (const { corner, ground } of diag) {
+      if (liquid) ctx.drawImage(this.diagShoreSprite(g, corner), px, py);
+      ctx.drawImage(this.diagSprite(ground, corner), px, py);
+    }
     for (const [dx, dy, d] of dirs) {
+      if (covered.has(d)) continue;
       const nr = this.resAt(x + dx, y + dy);
       if (nr.kind === 'mass') continue;
       const ng = this.groundAt(x + dx, y + dy);
@@ -873,6 +1011,7 @@ export class EnvironmentArt {
       [-1, -1, 7],
     ];
     for (const [dx, dy, d] of corners) {
+      if (diag.some((q) => q.corner === d)) continue;
       const ng = this.groundAt(x + dx, y + dy);
       if (!higher(ng) || this.resAt(x + dx, y + dy).kind === 'mass') continue;
       if (this.groundAt(x + dx, y) === ng || this.groundAt(x, y + dy) === ng) continue;
@@ -984,6 +1123,50 @@ export class EnvironmentArt {
   }
 }
 
+/** The plain floors of a hall, which take the region's hall floor. */
+const HALL_MAIN_FLOORS: ReadonlySet<string> = new Set(['hall-floor', 'hall-stone-floor', 'floor']);
+
+const HALL_FLOOR_PAINT: Readonly<Record<HallFloor, readonly [GroundPainter, string | undefined]>> = {
+  lattice: ['tiles', 'lattice'],
+  lacquer: ['planks', 'lacquer'],
+  mosaic: ['tiles', 'mosaic'],
+  timber: ['planks', undefined],
+  carved: ['paving', 'carved'],
+  riveted: ['metal', undefined],
+  earth: ['dirt', 'path'],
+  stone: ['paving', 'hall'],
+  woven: ['carpet', 'woven'],
+};
+
+/**
+ * The region's style, plus the cave look in an underground area (its climate's base and the
+ * region's flavour) or the hall look in a hall (the region's materials, the type's accent).
+ */
+function interiorStyle(area: CompiledArea, base: RegionArtStyle): RegionArtStyle {
+  const region = area.meta.regionId;
+  if (area.meta.kind === 'underground') {
+    const c = CLIMATE_CAVES[area.meta.climate ?? 'plains'];
+    const r = REGION_CAVES[region];
+    const uniq = <V>(xs: readonly V[]) => [...new Set(xs)];
+    return {
+      ...base,
+      cave: {
+        rock: mix(c.rock, base.stone, 0.35),
+        floor: c.floor,
+        face: uniq([...r.face, ...c.face]).slice(0, 3),
+        floorDeco: uniq([...c.floorDeco, ...r.floorDeco]).slice(0, 3),
+        glow: c.glow,
+      },
+    };
+  }
+  if (area.meta.kind === 'hall') {
+    const type = HALL_AREA_TYPES[area.meta.id] ?? 'normal';
+    const t = HALL_TYPES[type] ?? HALL_TYPES.normal ?? { color: base.accent, motif: 'ring' as const };
+    return { ...base, hall: { ...REGION_HALLS[region], type, color: t.color, motif: t.motif } };
+  }
+  return base;
+}
+
 /** True when tile i belongs to a 2 × 2 block of its own tile kind (a rock outcrop, not a stone). */
 function inBlock(area: CompiledArea, i: number): boolean {
   const w = area.width;
@@ -1004,6 +1187,40 @@ function inBlock(area: CompiledArea, i: number): boolean {
     if (same(bx, by) && same(bx + 1, by) && same(bx, by + 1) && same(bx + 1, by + 1)) return true;
   }
   return false;
+}
+
+/**
+ * The diagonal of a corner (4 NE, 5 SE, 6 SW, 7 NW): with `closed`, the corner triangle bounded by
+ * it; otherwise just the line. `out` pushes the line away from the corner, in pixels. The wave is
+ * zero at both ends, so diagonals in neighbouring tiles join into one line.
+ */
+function diagPath(ctx: Ctx, corner: number, out: number, closed: boolean): void {
+  // Built for north-west, then turned: NW 0, NE 1, SE 2, SW 3 quarter turns.
+  const turns = corner === 7 ? 0 : corner - 3;
+  const pts: [number, number][] = [];
+  for (let i = 0; i <= 16; i++) {
+    const t = i / 16;
+    const n = out + Math.sin(t * Math.PI * 2) * 1.6;
+    pts.push([T * (1 - t) + n * Math.SQRT1_2, T * t + n * Math.SQRT1_2]);
+  }
+  const turn = ([px, py]: [number, number]): [number, number] => {
+    let x = px - T / 2;
+    let y = py - T / 2;
+    for (let k = 0; k < turns; k++) [x, y] = [-y, x];
+    return [x + T / 2, y + T / 2];
+  };
+  ctx.beginPath();
+  if (closed) {
+    const [cx, cy] = turn([0, 0]);
+    ctx.moveTo(cx, cy);
+    for (const p of pts) ctx.lineTo(...turn(p));
+    ctx.closePath();
+  } else
+    pts.forEach((p, i) => {
+      const [qx, qy] = turn(p);
+      if (i === 0) ctx.moveTo(qx, qy);
+      else ctx.lineTo(qx, qy);
+    });
 }
 
 /** Rotates the context so that "side 0" (north) maps to side `dir` (0–3). */

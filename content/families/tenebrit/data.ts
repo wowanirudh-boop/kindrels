@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/tenebrit/brief.ts; tools/family-data (track D0)',
-    briefVersion: 2,
+    briefVersion: 3,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -512,7 +512,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   tenebrit:
-    'A soot harvestman of the smokestacks: a small plum pill body with magenta poison chevrons, slung high between eight very long bent legs that splay out over the chimney pots; grown, it bobs low between its knees and waves its long second legs as feelers.',
+    'A soot harvestman of the smokestacks: a big round soot-black body with sulphur-yellow poison chevrons, held low on short bent legs splayed all round, two big pale eyes on a turret; grown, it rears up in defence with its front legs raised, a broad sulphur saddle across its back and sulphur fangs bared.',
   tenebrach:
-    'A bigger body bobbed low between its knees. Chimney sweeps leave the last flue of the night untouched; a Tenebrit lives there and keeps the swifts away.',
+    'A bigger body reared up in defence, its two front legs raised. Chimney sweeps leave the last flue of the night untouched; a Tenebrit lives there and keeps the swifts away.',
 };

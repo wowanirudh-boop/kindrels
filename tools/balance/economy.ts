@@ -56,16 +56,8 @@ export function economyCurve(run: CurveRun): EconomyRow[] {
     for (const [role, n] of Object.entries(EXPECTED_LOSSES)) planned += prize(role as TrainerRole) * (n ?? 0);
     planned = halls > 0 ? planned : planned - (EXPECTED_LOSSES.hallMaster ?? 0) * prize('hallMaster');
     const rows = run.rows.filter((r) => r.k === k);
-    const roleOf = (label: string, stage: string): TrainerRole => {
-      if (stage === 'halls') return 'hallMaster';
-      if (stage === 'council') return 'councillor';
-      if (label === 'champion') return 'champion';
-      if (label === 'rival') return 'rival';
-      const t = /\(([DCBAS])\)/.exec(label)?.[1] ?? 'D';
-      return `entrant${t}` as TrainerRole;
-    };
     let simulated = 0;
-    for (const r of rows) simulated += expectedLosses(r.result.rate) * prize(roleOf(r.label, r.stage));
+    for (const r of rows) simulated += expectedLosses(r.result.rate) * prize(r.role);
     simulated = Math.round(simulated);
     const income = field + hallIncome + finds + championship;
     const kit = kitCost(KIT_BY_K[k] ?? {});

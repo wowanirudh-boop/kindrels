@@ -52,6 +52,21 @@ function snout(x: number, y: number, s: number, tilt = 0): Prim[] {
   ];
 }
 
+/**
+ * The piercing stylet: a cream spike jutting from the snout along `deg`, `len` long, with two pairs
+ * of back-swept barbs, the mite's stinging mouthpart.
+ */
+function stylet(x: number, y: number, len: number, deg: number): Prim {
+  const t = (deg * Math.PI) / 180;
+  const P = (u: number, v: number) =>
+    `${r1(x + u * Math.cos(t) - v * Math.sin(t))} ${r1(y + u * Math.sin(t) + v * Math.cos(t))}`;
+  const L = len;
+  return pa(
+    'second',
+    `M${P(0, -7)}L${P(L * 0.36, -6)}L${P(L * 0.26, -12)}L${P(L * 0.6, -5.5)}L${P(L * 0.52, -11)}L${P(L, 0)}L${P(L * 0.52, 11)}L${P(L * 0.6, 5.5)}L${P(L * 0.26, 12)}L${P(L * 0.36, 6)}L${P(0, 7)}Z`,
+  );
+}
+
 /** Velvet creases: two soft interior arcs on the plush body. */
 const creases = (x: number, y: number, rx: number, ry: number): Prim[] => [
   lw(
@@ -128,6 +143,7 @@ const itchspin = form({
         ...creases(-6, -92, 78, 70),
       ),
       pc('snout', 'head', 3, ...snout(72, -64, 1, 20)),
+      pc('stylet', 'head', 6, stylet(86, -60, 36, 14)),
       px(
         'bristles',
         'crest',
@@ -203,7 +219,7 @@ const itchspin = form({
   mouth: [96, -52],
   center: [-6, -92],
   motion: motion('breathe', 'pounce', 0.6, 0.03),
-  anatomy: ['legs', 'jaws'],
+  anatomy: ['legs', 'jaws', 'stinger'],
   hook: 'one round plush velvet-red body with no waist, cream bristle tufts puffing lilac irritant dust',
 });
 
@@ -291,6 +307,7 @@ const itchweaver = form({
         puff(40, -230, 7),
       ),
       pc('snout', 'head', 3, ...snout(74, -142, 0.95, 20)),
+      pc('stylet', 'head', 6, stylet(87, -138, 30, 14)),
       pc(
         'legsN',
         'legBN',
@@ -355,7 +372,7 @@ const itchweaver = form({
   mouth: [90, -120],
   center: [0, -110],
   motion: motion('breathe', 'pounce', 0.45, 0.025),
-  anatomy: ['legs', 'jaws'],
+  anatomy: ['legs', 'jaws', 'stinger'],
   hook: 'a red spider-mite matriarch with two dark side blotches, sitting on top of a pale draped silk tent',
 });
 
@@ -413,6 +430,7 @@ const itchpounce = form({
         ...creases(-22, -96, 70, 56),
       ),
       pc('snout', 'head', 3, ...snout(54, -148, 1.05, -30)),
+      pc('stylet', 'head', 6, stylet(70, -150, 36, 12)),
       px(
         'bristles',
         'crest',
@@ -488,7 +506,7 @@ const itchpounce = form({
   mouth: [70, -142],
   center: [-22, -96],
   motion: motion('bob', 'pounce', 0.6, 0.035),
-  anatomy: ['legs', 'jaws'],
+  anatomy: ['legs', 'jaws', 'stinger'],
   hook: 'a big plush velvet mite rearing with front legs raised, a fluffy cream bristle crest puffing lilac dust',
 });
 

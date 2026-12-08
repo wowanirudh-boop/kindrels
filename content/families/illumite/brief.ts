@@ -36,7 +36,8 @@ export const brief: FamilyBrief = {
       cls: 's',
       scale: 1,
       types: ['light'],
-      change: 'base: a short millipede with six plated segments, the head raised, two glowing feelers',
+      change:
+        'base: a short, low millipede with plated segments, the head just lifted in a fan of amber rays, two glowing feelers and a small tail lantern',
       anatomy: ['legs', 'jaws'],
     },
     {
@@ -48,7 +49,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['light'],
       change:
-        'longer; its front third rears up high, and a fan of glowing feelers and palps rings the head like a halo',
+        'longer; its front third rears straight up under a sun-burst halo of glowing palps, and its tail curls up over its back to hold a big lantern ringed in rays',
       anatomy: ['legs', 'jaws'],
     },
   ],

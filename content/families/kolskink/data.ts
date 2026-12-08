@@ -746,5 +746,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
     'A black-sand monitor lizard whose back scales are hexagonal basalt; with age they rise into columns and, at last, a crown.',
   kolcrag: 'Its spine scales rise into raised basalt columns, warm from the sun on the black sand.',
   kolossaur:
-    'Massive and deep-bodied; adds a fanned crown of basalt columns around the neck. Fishers in the black-sand coves say every column on a Kolossaur marks a century of cooling.',
+    'Massive and deep-bodied; it rears its chest up on braced, straight forelegs with the head held high, and adds a fanned crown of basalt columns around the neck. Fishers in the black-sand coves say every column on a Kolossaur marks a century of cooling.',
 };

@@ -1002,5 +1002,5 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   chartusk:
     'A heavy boar charging head-down, legs at full stretch and tail straight up, with a high shoulder hump under a mane of ember-tipped bristles. Charcoal burners leave a Charlug to sleep on a kiln overnight; by dawn the charcoal is done and the hog is warm.',
   croptusk:
-    'The same heavy sooty boar with tusks, sitting back on its haunches in the paddy with its head raised to sniff the wind. Charcoal burners leave a Charlug to sleep on a kiln overnight; by dawn the charcoal is done and the hog is warm.',
+    'The same heavy sooty boar with tusks, walking on all fours with its head level. Charcoal burners leave a Charlug to sleep on a kiln overnight; by dawn the charcoal is done and the hog is warm.',
 };

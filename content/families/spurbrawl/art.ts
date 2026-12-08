@@ -63,6 +63,13 @@ const spur = (x: number, y: number, tx: number, ty: number, w: number) => [
   sub(lf('accent', x, y, tx, ty, w, 3), 0.5),
 ];
 
+/** The upper bill's cutting edge, notched like a row of teeth from x0 back to x1 (y −182). */
+const notches = (x0: number, x1: number) => {
+  let d = '';
+  for (let x = x0; x > x1; x -= 12) d += `L${x} -182L${x - 6} -175`;
+  return d;
+};
+
 const spurbrawl = form({
   id: 'spurbrawl',
   family,
@@ -103,8 +110,10 @@ const spurbrawl = form({
       'head',
       8,
       { surface: 'matte', role: 'hook' },
-      pa('extra', 'M34 -198Q72 -210 106 -198Q122 -188 112 -172Q84 -160 36 -166Q26 -182 34 -198Z'),
-      lw('M40 -180Q76 -176 108 -182', 0.8),
+      // Biting jaws: a dark gape between a notched upper bill edge and a dropped lower bill.
+      pa('base', 'M38 -186L106 -186L106 -164L38 -164Z'),
+      pa('extra', 'M36 -173Q76 -169 106 -169Q118 -163 108 -155Q76 -147 40 -155Q30 -163 36 -173Z'),
+      pa('extra', `M34 -198Q72 -210 106 -198Q122 -190 114 -182${notches(110, 40)}L36 -182Q26 -188 34 -198Z`),
       lw('M98 -194L102 -192', 0.7),
       lw('M88 -196L92 -194', 0.7),
     ),
@@ -123,7 +132,7 @@ const spurbrawl = form({
   mouth: [108, -182],
   center: [-6, -108],
   motion: motion('sway', 'strike', 0.45, 0.03),
-  anatomy: ['hands', 'legs', 'tail'],
+  anatomy: ['hands', 'legs', 'tail', 'jaws'],
   hook: 'a broad slate-grey bill on a stocky cocoa brawler, glowing violet venom spurs on its hind ankles',
   k: 0.92,
   dx: 4,

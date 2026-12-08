@@ -4,7 +4,6 @@ import {
   ci,
   el,
   form,
-  hemBand,
   hollowEyes,
   lw,
   mk,
@@ -22,7 +21,6 @@ const family = 'hazepod';
 /** Lavender mantle, pale fog undersides and wisps, violet spots and eyes, a sea-mint fog glow. */
 const palette = { base: '#A99CC8', second: '#ECE7F8', accent: '#54468F', extra: '#C7EEE8' };
 const skin = { surface: 'glossy' } as const;
-const spots = { ...skin, marking: { kind: 'spots', fill: 'accent', n: 6, size: 0.055, seed: 3 } } as const;
 const mo = motion('hover', 'strike', 0.3, 0.05);
 const r = Math.round;
 type P = [number, number, number];
@@ -77,30 +75,9 @@ function arm(
   const a = Math.atan2(y - qy, x - qx);
   const len = o.len ?? 44;
   const w = (pts[pts.length - 1] as P)[2] + 0.5;
-  out.push(wisp(x, y, a, len, o.turn ?? -1, w));
+  out.push(wisp(x, y, a, len, o.turn ?? -1, w, 'extra'));
   return out;
 }
-
-/**
- * Ghost cue: the web under the head hangs as a lavender veil that trails off into broad wisp
- * lobes with a pale faded hem (`hem` is the hem's top y).
- */
-const veil = (
-  a: [number, number],
-  b: [number, number],
-  len: number,
-  angle: number,
-  lobes: number,
-  hem: number,
-) =>
-  px(
-    'veil',
-    'body',
-    2.5,
-    { surface: 'matte' },
-    wispTrail('base', a, b, len, { angle, lobes, curl: 0.8 }),
-    hemBand('second', Math.min(a[0], b[0]) - len, Math.max(a[0], b[0]) + len, hem, 120, { n: 4, h: 8 }),
-  );
 
 /** The head: eye bulges over the eyes and a siphon tube on the side. */
 const head = (x: number, y: number, rx: number, ry: number, e: [number, number], er: number, sy: number) => [
@@ -109,6 +86,14 @@ const head = (x: number, y: number, rx: number, ry: number, e: [number, number],
   sub(ca('base', x - rx * 0.55, y + sy, x - rx * 0.9, y + sy + 18, 10, 8), 0.5),
 ];
 
+/** The family mark: a row of three big violet spots down the mantle (the same on every form). */
+const spotRow = (...pts: [number, number, number][]) => pts.map(([x, y, rr]) => mk(ci('accent', x, y, rr)));
+
+/** A short web between the arm roots that frays into wisp lobes (the ghost cue); arms stay apart. */
+const web = (a: [number, number], b: [number, number], len: number, angle: number) =>
+  px('veil', 'body', 2.5, { surface: 'matte' }, wispTrail('base', a, b, len, { angle, lobes: 3, curl: 0.6 }));
+
+/** Stage 1: hovering upright, the egg mantle tipped back, four short arms fanned wide apart. */
 const hazepod = form({
   id: 'hazepod',
   family,
@@ -123,31 +108,32 @@ const hazepod = form({
       {},
       ...arm(
         [
-          [-4, -96, 13],
-          [-30, -82, 11],
-          [-46, -58, 9],
-          [-40, -36, 6.5],
+          [-4, -96, 12],
+          [-40, -88, 10],
+          [-64, -68, 8],
+          [-72, -46, 6],
         ],
-        { len: 30, turn: 1.6 },
+        { len: 28, turn: 1.4 },
       ),
       ...arm(
         [
-          [40, -94, 13],
-          [62, -76, 11],
-          [72, -52, 9],
-          [62, -32, 6.5],
+          [40, -96, 12],
+          [72, -88, 10],
+          [94, -70, 8],
+          [102, -48, 6],
         ],
-        { len: 30, turn: -1.6 },
+        { len: 28, turn: -1.4 },
       ),
     ),
-    veil([-18, -104], [34, -80], 80, 128, 3, -40),
+    web([-6, -100], [40, -96], 34, 92),
     px(
       'mantle',
       'body',
       2,
-      spots,
-      pa('base', 'M-12 -118C-34 -150 -30 -206 6 -218C42 -228 62 -190 56 -150C52 -128 44 -118 34 -112Z'),
-      lw('M-8 -138Q14 -126 40 -132', 0.6),
+      skin,
+      el('base', 0, -164, 40, 58, -18),
+      ...spotRow([-16, -198, 11], [-2, -170, 12], [12, -142, 10]),
+      lw('M-28 -132Q2 -118 34 -136', 0.6),
     ),
     px('head', 'head', 3, skin, ...head(16, -108, 40, 30, [38, -118], 15, 4)),
     px(
@@ -157,21 +143,21 @@ const hazepod = form({
       { role: 'hook' },
       ...arm(
         [
-          [2, -90, 15],
-          [-10, -62, 13],
-          [-8, -38, 10],
-          [8, -24, 7],
+          [0, -90, 14],
+          [-16, -66, 12],
+          [-28, -46, 9],
+          [-30, -28, 6.5],
         ],
-        { belly: true, flip: true, len: 34, turn: -1.8 },
+        { belly: true, flip: true, len: 26, turn: 1.6 },
       ),
       ...arm(
         [
-          [30, -88, 15],
-          [32, -60, 13],
-          [42, -38, 10],
-          [60, -32, 7],
+          [32, -88, 14],
+          [44, -64, 12],
+          [58, -46, 9],
+          [66, -28, 6.5],
         ],
-        { belly: true, flip: true, len: 34, turn: -1.8 },
+        { belly: true, flip: true, len: 26, turn: -1.6 },
       ),
     ),
   ],
@@ -191,13 +177,14 @@ const hazepod = form({
   mouth: [40, -88],
   center: [12, -130],
   k: 1,
-  dx: -10,
+  dx: -12,
   dy: 0,
   motion: mo,
   anatomy: ['tentacles', 'noLegs', 'floating'],
-  hook: 'a lavender octopus whose arm tips fray into pale curling fog wisps',
+  hook: 'a lavender octopus with a row of three violet spots on its mantle and arms that fray into curling fog wisps',
 });
 
+/** Stage 2: jets mantle-first on a long diagonal, arms streaming apart, one long arm reaching up. */
 const hazereach = form({
   id: 'hazereach',
   family,
@@ -212,35 +199,32 @@ const hazereach = form({
       {},
       ...arm(
         [
-          [16, -100, 13],
-          [50, -82, 11],
-          [86, -74, 9],
-          [114, -82, 6.5],
+          [18, -102, 13],
+          [54, -92, 11],
+          [88, -90, 9],
+          [116, -100, 6.5],
         ],
         { len: 34, turn: -1.2 },
       ),
       ...arm(
         [
           [0, -94, 13],
-          [-14, -64, 11],
-          [-6, -38, 9],
-          [14, -24, 6.5],
+          [-26, -70, 11],
+          [-44, -48, 9],
+          [-46, -26, 6.5],
         ],
-        { len: 32, turn: -1.3 },
+        { len: 30, turn: 1.3 },
       ),
     ),
-    veil([-6, -126], [30, -84], 96, 160, 3, -70),
+    web([-4, -104], [30, -92], 40, 120),
     px(
       'mantle',
       'body',
       2,
-      spots,
-      pa(
-        'base',
-        'M26 -124C12 -164 -40 -222 -96 -222C-128 -220 -132 -188 -110 -160C-84 -128 -20 -98 26 -104Z',
-      ),
-      lw('M-112 -176Q-70 -130 -6 -112', 0.6),
-      lw('M-60 -212Q-48 -196 -42 -178', 0.6),
+      skin,
+      el('base', -40, -164, 88, 40, 34),
+      ...spotRow([-90, -196, 12], [-54, -172, 13], [-18, -148, 11]),
+      lw('M-6 -116Q-16 -142 2 -160', 0.6),
     ),
     px('head', 'head', 3, skin, ...head(30, -112, 38, 30, [54, -124], 14, 4)),
     px(
@@ -251,11 +235,11 @@ const hazereach = form({
       ...arm(
         [
           [12, -92, 15],
-          [22, -62, 13],
-          [48, -42, 10],
-          [78, -34, 7],
+          [18, -64, 13],
+          [30, -42, 10],
+          [52, -28, 7],
         ],
-        { belly: true, flip: true, len: 38, turn: -1.2 },
+        { belly: true, flip: true, len: 34, turn: -1.2 },
       ),
     ),
     px(
@@ -295,7 +279,7 @@ const hazereach = form({
   dy: 0,
   motion: mo,
   anatomy: ['tentacles', 'noLegs', 'floating'],
-  hook: 'it jets mantle-first up through the fog, one long near arm reaching ahead and curling into a fog-wisp hand',
+  hook: 'it jets mantle-first up through the fog, its arms streaming apart, one long near arm reaching ahead and curling into a fog-wisp hand',
 });
 
 const hazemantle = form({
@@ -312,15 +296,14 @@ const hazemantle = form({
       {},
       ...arm(
         [
-          [40, -112, 13],
-          [62, -86, 11],
-          [70, -56, 9],
-          [62, -30, 6],
+          [24, -112, 13],
+          [26, -84, 11],
+          [22, -58, 9],
+          [28, -34, 6],
         ],
-        { len: 34, turn: 1 },
+        { len: 32, turn: 1.2 },
       ),
     ),
-    veil([-10, -130], [30, -100], 104, 150, 3, -80),
     px(
       'cape',
       'tail1',
@@ -328,7 +311,7 @@ const hazemantle = form({
       { role: 'feature', surface: 'matte' },
       pa(
         'second',
-        'M16 -110C-20 -150 -84 -178 -128 -152C-138 -132 -114 -122 -120 -104C-124 -86 -100 -84 -104 -66C-106 -48 -82 -50 -80 -34C-76 -20 -58 -24 -48 -18C-30 -50 -6 -84 16 -110Z',
+        'M16 -110C-20 -150 -84 -178 -128 -152C-138 -132 -114 -122 -120 -104C-124 -86 -100 -84 -104 -66C-106 -48 -82 -50 -80 -34C-70 -30 -60 -40 -54 -46C-30 -70 -6 -92 16 -110Z',
       ),
       wisp(-124, -152, 2.85, 36, -0.9, 7),
       wisp(-112, -96, 2.9, 30, 0.8, 7),
@@ -336,18 +319,18 @@ const hazemantle = form({
       lw('M4 -112Q-60 -152 -118 -148', 0.6),
       lw('M-2 -104Q-60 -112 -112 -100', 0.6),
       lw('M-8 -96Q-56 -86 -96 -66', 0.6),
-      lw('M-14 -86Q-48 -64 -76 -38', 0.6),
     ),
     px('head', 'head', 3, skin, ...head(48, -126, 42, 32, [72, -136], 15, 6)),
     px(
       'mantle',
       'body',
       4,
-      spots,
+      skin,
       pa(
         'base',
         'M-86 -144C-118 -176 -116 -232 -66 -240C-10 -248 44 -206 72 -178C88 -166 104 -160 102 -148C98 -140 72 -150 52 -152C30 -150 6 -126 -22 -122C-50 -118 -70 -128 -86 -144Z',
       ),
+      ...spotRow([-72, -202, 14], [-30, -200, 15], [10, -182, 13]),
       lw('M-92 -160Q-60 -134 -14 -128', 0.6),
       lw('M30 -164Q66 -166 96 -152', 0.6),
     ),
@@ -358,23 +341,23 @@ const hazemantle = form({
       { role: 'hook' },
       ...arm(
         [
-          [6, -112, 17],
-          [-2, -78, 15],
-          [4, -48, 12],
-          [-6, -24, 9],
-          [-30, -12, 6],
+          [8, -112, 17],
+          [-12, -84, 15],
+          [-30, -60, 12],
+          [-50, -42, 9],
+          [-72, -36, 6],
         ],
-        { belly: true, len: 48, turn: 1 },
+        { belly: true, len: 42, turn: 1 },
       ),
       ...arm(
         [
-          [30, -108, 17],
-          [40, -78, 15],
-          [54, -54, 12],
-          [76, -40, 8.5],
-          [94, -48, 6],
+          [40, -108, 17],
+          [58, -82, 15],
+          [80, -64, 12],
+          [104, -58, 8.5],
+          [122, -68, 6],
         ],
-        { belly: true, flip: true, len: 44, turn: -1.1 },
+        { belly: true, flip: true, len: 40, turn: -1.1 },
       ),
     ),
   ],
@@ -394,8 +377,8 @@ const hazemantle = form({
   head: [52, -138],
   mouth: [70, -118],
   center: [-14, -160],
-  k: 0.83,
-  dx: 12,
+  k: 0.78,
+  dx: 4,
   dy: -2,
   motion: mo,
   anatomy: ['tentacles', 'noLegs', 'floating'],

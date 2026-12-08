@@ -10,7 +10,7 @@ export const FAMILY = defineFamily(
     method: 'code-generated',
     author: 'assistant',
     brief: 'content/families/impkin/brief.ts; tools/family-data (track D0)',
-    briefVersion: 1,
+    briefVersion: 2,
     reviewedBatch: 'unreviewed',
     date: '2026-12-07',
   },
@@ -1731,15 +1731,15 @@ export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   impkin:
     'A highland snow macaque youngster: hunched, long arms to the ground, short legs, a long curling tufted tail, a bare rose face and thick cream cheek fur. It adapts to wherever it grows up, and each of its six grown forms carries one new feature of that place.',
   impolith:
-    'Sits upright and calm; geode crystals grow from the tail tip, with a small second cluster on one shoulder. Impkin troops raid terrace orchards; what each youngster grows into tells the farmers where the troop spent the winter.',
+    'Sits cross-legged and still on a geode stone, hands on its knees, eyes half shut. Impkin troops raid terrace orchards; what each youngster grows into tells the farmers where the troop spent the winter.',
   impugil:
-    'Huge forearms with gold-lit knuckle pads. Impkin troops raid terrace orchards; what each youngster grows into tells the farmers where the troop spent the winter.',
+    'Stands upright on two legs in a boxer guard, cloth-wrapped forearms and fists with gold-lit knuckle pads. Impkin troops raid terrace orchards; what each youngster grows into tells the farmers where the troop spent the winter.',
   imprime:
-    'Frost-lichen fur in violet patches. Impkin troops raid terrace orchards; what each youngster grows into tells the farmers where the troop spent the winter.',
+    'Hunches low under a fan of violet quills with frosted tips. Impkin troops raid terrace orchards; what each youngster grows into tells the farmers where the troop spent the winter.',
   impulsite:
-    'Magnetite plates over the shoulders with yellow spark arcs between two shoulder spikes. Impkin troops raid terrace orchards; what each youngster grows into tells the farmers where the troop spent the winter.',
+    'Walks on all four limbs on thick knuckles under a faceted magnetite mantle. Impkin troops raid terrace orchards; what each youngster grows into tells the farmers where the troop spent the winter.',
   impshade:
-    'Sooty fur, a dark mask, long hooked claws, a lean crouch and slit eyes. Impkin troops raid terrace orchards; what each youngster grows into tells the farmers where the troop spent the winter.',
+    'Slinks low and long under a ragged hooded cape of sooty fur, tail raised in a hook over its back, a dark mask, slit eyes and hooked claws. Impkin troops raid terrace orchards; what each youngster grows into tells the farmers where the troop spent the winter.',
   impcinder:
-    'Steaming fur; an ember-glowing crest and mane on the head and shoulders; ember cheek fur. Impkin troops raid terrace orchards; what each youngster grows into tells the farmers where the troop spent the winter.',
+    'Leaps up and forward from one foot, arms reaching. Impkin troops raid terrace orchards; what each youngster grows into tells the farmers where the troop spent the winter.',
 };

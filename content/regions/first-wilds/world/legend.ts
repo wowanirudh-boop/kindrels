@@ -20,6 +20,7 @@ export const FIRST_WILDS_LEGEND: Legend = {
   z: { tile: 'standing-stone', flags: ['SOLID'], color: 0x8a8a90 },
   r: { tile: 'roof', color: 0x6a4a30 },
   C: { tile: 'climb-face', flags: ['CLIMB'], color: 0x8a7a68 },
+  k: { tile: 'counter', flags: ['SOLID'], color: 0x7a5a3a },
   // Volcanic badlands (hot).
   b: { tile: 'badland-dust', color: 0x9a7a5a },
   a: { tile: 'ash-scrub', flags: ['ENCOUNTER'], color: 0x6f5a4a },

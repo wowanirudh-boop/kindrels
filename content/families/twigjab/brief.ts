@@ -3,11 +3,11 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('twigjab'),
-  version: 2,
+  version: 3,
   concept:
-    'A brawling stick mantis, a thin bark-brown twig mottled with grey-green lichen that lies stretched along a branch, whose grasping forelegs end in heavy knotted-wood hammer clubs with rust strike faces. In the Iron Capital canals it can instead grow into a flat water-scorpion ambusher that breathes through a short two-filament siphon.',
+    "A brawling twig mantis, a lichen olive-grey stick mottled with pale lichen, whose folded grasping forelegs swell at the knuckle into long knotted-wood clubs with rust strike faces, bound with rust wraps and held up in a boxer's guard under a scarred brow. Grown, it rears with its spined clubs raised overhead and flashes a rust hindwing. In the Iron Capital canals it can instead grow into a flat water-scorpion ambusher that breathes through a two-filament siphon.",
   inspiration: [
-    'stick and twig mantises (a very thin, long body, bark colours, short or hidden wings, lying flat along a twig)',
+    'stick and twig mantises (a long body in bark and lichen colours, short or hidden wings) and their startle display, a bright hindwing flashed open',
     'lichen-mottled bark and knotted wood',
     'smashing mantis shrimp (the club-like heel of the foreleg), set on an insect',
     'boxers’ high guard and jab',
@@ -28,21 +28,22 @@ export const brief: FamilyBrief = {
   plan: 'mantid',
   motion: 'sway idle (rocking like a twig in the wind); strike attack (a hammer blow)',
   typeLogic:
-    'Bug: a stick mantis with a segmented twig abdomen, compound eyes and long jointed legs. Fighting: it boxes, hammering with knotted club-tipped forelegs. The canal branch turns to water and normal: a plain, patient pond ambusher with paddle legs and a snorkel.',
-  palette: { base: '#7A5A3C', second: '#A9B48C', accent: '#C4572E', extra: '#3E2C1E' },
+    'Bug: a mantis with a segmented twig abdomen, compound eyes and long jointed legs. Fighting: it boxes, a fighting stance with knotted club fists raised in a guard, rust wraps on the forearms and a heavy scarred brow. The canal branch turns to water and normal: a plain, patient pond ambusher with paddle legs and a snorkel.',
+  palette: { base: '#7E8462', second: '#D6DDB5', accent: '#CC4F2A', extra: '#33291F' },
   typeCueSlot: 'accent',
   shapeCues: {
-    bug: 'a thin segmented twig abdomen, long jointed legs with high knees and tarsal hooks, big compound eyes',
-    fighting: 'two heavy dark knotted-wood hammer clubs with rust strike faces',
+    bug: 'a segmented twig abdomen, long jointed legs with high knees and tarsal hooks, big compound eyes',
+    fighting:
+      'two heavy knotted-wood club knuckles with rust strike faces held in a guard, rust wraps on the forearms, a scarred brow',
     water: 'flat leaf-shaped body, paddle-shaped legs and a long curved breathing snorkel',
   },
-  hook: 'thin twig forelegs whose last segment swells into a dark knotted-wood hammer club with a rust strike face and a hooked spine',
+  hook: "folded twig forelegs whose knuckle swells into a long knotted-wood club with a rust strike face, held in a boxer's guard",
   anchors: [
-    'a very thin bark-brown twig body mottled with lichen grey-green, held long and level',
-    'a long wedge-shaped head with big compound eyes and a lichen face plate',
-    'raptorial forelegs ending in dark knotted-wood hammer clubs with rust strike faces',
+    'a lichen olive-grey twig body with a pale lichen belly and mottling, thicker in the thorax',
+    'a wedge-shaped head with big rust compound eyes, a lichen face plate and a scarred brow',
+    'folded raptorial forelegs with rust wraps, the knuckles swollen into long knotted-wood clubs with rust strike faces',
   ],
-  eyes: 'compound eyes with rust irises; a lichen-green face plate with small mandibles',
+  eyes: 'compound eyes with rust irises under a heavy scarred brow; a lichen face plate with small dark mandibles',
   stages: [
     {
       formId: formId('twigjab'),
@@ -52,7 +53,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['bug', 'fighting'],
       change:
-        'base: a small wingless twig nymph standing level on high-kneed legs, its thin abdomen tilted up like a snapped-off stick, two small clubs held low and forward',
+        'base: a small wingless big-headed nymph on high-kneed legs, its abdomen curled up over its back, two small wrapped club fists held up in a guard',
       anatomy: ['legs', 'claws', 'jaws', 'hands'],
     },
     {
@@ -64,7 +65,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['bug', 'fighting'],
       change:
-        'longer and stretched out: the abdomen lies level like a twig, the fore-body rears steeply with bigger clubs up in a guard, and short bark wing pads lie flat on the back',
+        "longer: the abdomen lies level like a twig, the thicker fore-body rears steeply with bigger wrapped clubs high in a boxer's guard, and short wing pads lie flat on the back",
       anatomy: ['legs', 'claws', 'jaws', 'hands', 'wings'],
     },
     {
@@ -76,7 +77,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['bug', 'fighting'],
       change:
-        'long and low along the branch with a knotted bark thorax; huge clubs are raised high over the head, strike faces down, ready to hammer',
+        'long and low with a thick thorny thorax; huge spined clubs are raised high over the head, strike faces down, and the lichen forewing lifts to flash a rust hindwing behind it',
       anatomy: ['legs', 'claws', 'jaws', 'hands', 'wings'],
     },
     {
@@ -88,15 +89,15 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['water', 'normal'],
       change:
-        'a canal water-scorpion form: a flat muddy bark-brown oval body, paddle-shaped middle and hind legs, a short segmented two-filament breathing siphon; the forelegs stay raptorial with small hammer clubs',
+        'a canal water-scorpion form: a flat muddy olive oval body, a paddle-shaped hind leg, a segmented two-filament breathing siphon; the forelegs stay raptorial with small clubs folded in front of the chest',
       anatomy: ['legs', 'claws', 'jaws', 'tail'],
       branchNote: 'Iron Capital only (regional branch): evolves while living in the canal water.',
     },
   ],
   lookAlikeWatch: [
-    'Nearest roster forms: other mantid-plan families (check stage-1 overlap); Glasstorm (upright, long arms) is not an insect.',
-    'Archetypes avoided: an upright green mantis with blade forearms and leaf-like wings; a crustacean with boxing claws. Here the body is a thin bark-brown twig held level, the wings are short bark pads or absent, and the last foreleg segment is a dark knotted-wood hammer with a rust strike face, never blades, pincers or glove-like balls.',
-    'Catalog neighbours: Exojab and Rusefist (boxing mantises with clubs) are upright and padded or gold; Mortwig (dead-leaf mantis) and Bowreed (reed mantis) carry leaves or reed blades, not hammers.',
+    'Nearest roster forms: Mortwig (a red-brown dead-leaf mantis with purple eyes, upright, leaf wings spread behind) is the 48 px risk: Twigjab stays lichen olive-grey, long and low behind, with long olive club knuckles and rust eyes. Knotnymph and Bowreed are greener and carry leaves or reeds.',
+    'Archetypes avoided: an upright green mantis with blade forearms and leaf-like wings; a crustacean with boxing claws. Here the body is held long and level behind a reared fore-body, the wings are pads or a rust flash, and the folded foreleg ends in a knotted-wood club, never blades or pincers.',
+    'Catalog neighbours: Exojab and Rusefist (boxing mantises with clubs) are upright and rust-orange or crimson; Twigjab is olive-grey and long-bodied.',
   ],
   nameNotes:
     'Twig + jab; twig + brawl; twig + maul; twig + wader. All share the Twig- prefix, which now matches the stick-mantis body directly.',

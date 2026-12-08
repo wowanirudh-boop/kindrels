@@ -9,6 +9,7 @@ import {
   addPt,
   type Bounds,
   emptyBounds,
+  eyeReach,
   formArtToSvg,
   isInteriorLine,
   n2,
@@ -175,7 +176,7 @@ export function buildRigSheet(art: FormArt): RigSheet {
     if (next?.startsWith('<g data-bone="eyes"')) {
       const eb = emptyBounds();
       const e = art.eyes;
-      const r = e.size * (e.style === 'visor' ? 0.85 : 0.6);
+      const r = eyeReach(e);
       for (const [x, y] of e.at) {
         addPt(eb, [x - r, y - r]);
         addPt(eb, [x + r, y + r]);

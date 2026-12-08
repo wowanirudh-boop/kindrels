@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'dingwhelk',
       root: 'dingwhelk',
-      forms: ['dingwhelk', 'dinbellow', 'dingthrum'],
+      forms: ['dingwhelk', 'dingchime', 'dingthrum'],
       homeRegion: 'terrace',
       branching: false,
     },
@@ -249,7 +249,7 @@ export const FAMILY = defineFamily(
         teachable: ['contact', 'guard', 'hazard', 'recoil'],
         evolutions: [
           {
-            to: 'dinbellow',
+            to: 'dingchime',
             ep: 100,
             conditions: [],
           },
@@ -257,12 +257,12 @@ export const FAMILY = defineFamily(
         obtain: ['wild'],
       },
       {
-        id: 'dinbellow',
+        id: 'dingchime',
         index: 61,
         familyId: 'dingwhelk',
         stage: 2,
         final: false,
-        name: 'Dinbellow',
+        name: 'Dingchime',
         types: ['metal'],
         base: {
           hp: 62,
@@ -725,7 +725,7 @@ export const FAMILY = defineFamily(
         underground: false,
       },
       {
-        formId: 'dinbellow',
+        formId: 'dingchime',
         habitats: ['wet terrace walls', 'monastery courtyards after rain'],
         climates: ['plains'],
         underground: false,
@@ -744,7 +744,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   dingwhelk:
     'A mountain snail with a coiled shell of hammered brass whose aperture lip flares into a singing-bowl rim; it rings when struck, and each stage adds another bowl-rim ridge and a taller spire.',
-  dinbellow: 'Stretched out in a long glide: a longer foot, the shell laid back and the neck lifted high.',
+  dingchime: 'Stretched out in a long glide: a longer foot, the shell laid back and the neck lifted high.',
   dingthrum:
     'Large and reared tall up a column of foot, the taller stepped spire pointing skyward with two rim ridges. Monks set out water after rain; a Dingthrum that drinks rings once, and the whole valley hears it.',
 };

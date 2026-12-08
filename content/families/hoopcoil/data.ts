@@ -747,9 +747,9 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   hoopcoil:
-    'A flat-backed desert millipede whose rings carry broad square keels, each with a cream warning spot: a plump dusky-taupe juvenile that lies flat nosing the sand grows into a long, heavy glossy black-brown marcher that rears its front third, or, under the Starwell night sky, into a night-blue millipede whose keels glow pale gold as it marches in a high arch.',
+    'A flat-backed desert millipede of glossy black-brown rings whose broad square keels each carry a cream warning spot: a short juvenile with taupe keels that lies flat on the sand grows into a long, heavy marcher with rust keels that rears its front third, or, under the Starwell night sky, into a millipede whose keels glow pale gold as it lies in a low U, tail curled up and a radiant gold frill behind its head.',
   hoopmarch:
-    'Stretches into a long, heavy armoured marcher with broad flat keels on every ring, the front third raised high. Children in the dunes follow a Hoopcoil’s cream spots across the sand at dusk; old folk say a line of Hoopflares arching over a dune is the night sky walking home.',
+    'Stretches into a long, heavy armoured marcher. Children in the dunes follow a Hoopcoil’s cream spots across the sand at dusk; old folk say a line of Hoopflares arching over a dune is the night sky walking home.',
   hoopflare:
-    'Night-blue rings whose keels glow pale gold in a lattice. Children in the dunes follow a Hoopcoil’s cream spots across the sand at dusk; old folk say a line of Hoopflares arching over a dune is the night sky walking home.',
+    'The same black-brown rings, but the keels glow pale gold in a lattice. Children in the dunes follow a Hoopcoil’s cream spots across the sand at dusk; old folk say a line of Hoopflares arching over a dune is the night sky walking home.',
 };

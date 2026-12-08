@@ -5,7 +5,7 @@ export const brief: FamilyBrief = {
   familyId: familyId('drippoda'),
   version: 1,
   concept:
-    'An ice-cave centipede: violet back plates rimmed with frost, a venom-dripping pair of fangs, and an icicle spine on every segment that grows longer each stage.',
+    'An ice-cave centipede: deep jade back plates rimmed with frost, a venom-dripping pair of fangs, and an icicle spine on every segment that grows longer each stage.',
   inspiration: [
     'giant cave centipedes (tergite plates, forcipules, many jointed legs, tail cerci)',
     'icicles and hoar frost on the walls of glacier caves',
@@ -15,18 +15,19 @@ export const brief: FamilyBrief = {
   plan: 'myriapod',
   motion: 'slither idle (a ripple runs down the legs); strike attack (fangs first)',
   typeLogic:
-    'Poison: venom forcipules that drip acid-green drops. Ice: it lives in ice caves, and frost and icicles grow on its plates.',
-  palette: { base: '#8E5CC2', second: '#3A2752', accent: '#A8E6F5', extra: '#B5E04A' },
+    'Poison: venom forcipules that drip acid-yellow drops. Ice: it lives in ice caves, and frost and icicles grow on its plates.',
+  palette: { base: '#1F7F5C', second: '#1A2A30', accent: '#D4F1F8', extra: '#DDE63C' },
   typeCueSlot: 'base',
   shapeCues: {
-    poison: 'violet plates and curved fangs with round acid-green venom drops hanging from them',
-    ice: 'pale cyan frost rims and faceted icicle spines',
+    poison:
+      'curved fangs with round acid-yellow venom drops hanging from them, and acid-yellow warning bands on the final',
+    ice: 'frost-white plate rims and sharp faceted icicle spines',
   },
-  hook: 'a row of icicle spines along the frost-rimmed violet back plates, longer each stage',
+  hook: 'a row of icicle spines along the frost-rimmed deep jade back plates, longer each stage',
   anchors: [
-    'violet tergite plates with ice-blue rear rims',
-    'dark plum jointed legs, one pair per segment, and two tail cerci',
-    'curved fangs dripping acid-green venom',
+    'deep jade tergite plates with frost-white rear rims',
+    'ink-dark jointed legs in a few clear pairs (one pair on every second plate), and two tail cerci',
+    'curved fangs dripping acid-yellow venom',
   ],
   eyes: 'bead (small, dark, glossy), two, on the sides of a flat head; no mouth line, the fangs speak',
   stages: [
@@ -38,7 +39,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['poison', 'ice'],
       change:
-        'base: a short low centipede of six plates with stubby icicle spines, its big head lowered to the ground',
+        'base: a short low centipede of five plates with stubby icicle spines and no feelers, its big head held low',
       anatomy: ['legs', 'jaws'],
     },
     {
@@ -49,7 +50,8 @@ export const brief: FamilyBrief = {
       cls: 'm',
       scale: 1,
       types: ['poison', 'ice'],
-      change: 'seven plates in a deep wave, the head raised; the icicle spines grow long',
+      change:
+        'seven plates: the rear four walk on the ground while the front third curves up off it, holding the head high; the icicle spines grow long',
       anatomy: ['legs', 'jaws'],
     },
     {
@@ -61,13 +63,14 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['poison', 'ice'],
       change:
-        'a long lash of a body rearing up in an S, its raised legs reaching forward, longest spines; adds a pair of long icicle antennae and acid-green warning bands on alternate plates',
+        'a long, low lash of a body hugging the ground, the tail plates lifted with long cerci and the head raised to strike, longest spines; adds a pair of icicle antennae and acid-yellow warning bands on alternate plates',
       anatomy: ['legs', 'jaws'],
     },
   ],
   lookAlikeWatch: [
     'Roster: other segmented forms (grubs, serpents); the icicle spines and frost rims identify this line.',
-    'Archetypes avoided: a purple poison centipede wheel that rolls; a rock-plated serpent; a frost moth larva.',
+    'Archetypes avoided: a purple or magenta poison centipede (a wheel that rolls, or a tall rearing final with horn antennae); a rock-plated serpent; a frost moth larva.',
+    'Never purple, and never blue or teal like the other ice and metal centipedes on the roster; the final stays low and long, never reared upright; legs in a few clear pairs, never a fringe.',
     'The body always shows separate plates and leg pairs, never a smooth tube.',
   ],
   nameNotes:

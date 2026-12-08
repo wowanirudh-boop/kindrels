@@ -504,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   halnip:
-    'A salt-lake crab whose carapace grows salt-crystal crusts; the final carries a crusted salt-tower carapace like a small fort, its claws studded with salt cubes.',
+    'A salt-lake crab whose carapace grows thick white salt crystals; the final carries a tall crown of salt crystals like a small fort, its claws studded with crystal points.',
   halkeep:
     'Stands up high on long arched legs. Caravans read the age of a salt lake by the height of its Halkeep towers.',
 };

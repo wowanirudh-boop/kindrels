@@ -16,19 +16,20 @@ export const brief: FamilyBrief = {
   plan: 'insect',
   motion: 'bob idle (the lantern pulses with the bob); pounce attack (Kandlewing swoops)',
   typeLogic:
-    'Light: a living lantern; the gold tail and its star of light are the type cue. A beetle, so the body is segmented on six jointed legs.',
+    'Light: a living lantern; the big pale-gold glowing bulb of the tail, fanned by a sunburst of broad gold rays, and the lit upper edges of the shield and wing cases are the type cue. A beetle, so the body is segmented on six jointed legs.',
   palette: { base: '#2F3A4A', second: '#E07A93', accent: '#F6C744', extra: '#FFF1B8' },
   typeCueSlot: 'accent',
   shapeCues: {
-    light: 'a radial star of light behind a gold ringed lantern tail',
+    light:
+      'a big pale-gold glowing lantern bulb fanned by a sunburst of broad gold rays; lit upper edges on the shield and wing cases',
   },
-  hook: 'a gold lantern tail with segment rings, haloed by a pale star of light',
+  hook: 'a gold ringed lantern tail ending in a big pale glowing bulb, fanned by a sunburst of gold rays',
   anchors: [
     'charcoal-blue ribbed wing cases',
-    'a rose-pink shield over the head with a dark centre spot',
-    'long jointed antennae and six slim dark legs',
+    'a rose-pink shield behind the big round head, its upper edge lit',
+    'long jointed antennae with lit tips and six dark jointed legs with small pink hooks',
   ],
-  eyes: 'bead (large, glossy), two, on the small head under the shield',
+  eyes: 'wide, large and glossy with gold irises, two, on a big round charcoal head in front of the shield',
   stages: [
     {
       formId: formId('kandlit'),
@@ -37,7 +38,8 @@ export const brief: FamilyBrief = {
       cls: 'xs',
       scale: 1,
       types: ['light'],
-      change: 'base: a small firefly with closed wing cases and a lantern tail',
+      change:
+        'base: a small, low firefly with a big round head, closed wing cases and a glowing lantern tail',
       anatomy: ['legs', 'jaws', 'wings'],
     },
     {
@@ -49,13 +51,13 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['light'],
       change:
-        'the wing cases lift and the pale flight wings fan open behind them; the lantern is larger and brighter',
+        'the wing cases lift and the gold-lit flight wings fan open behind them; the lantern bulb and its sunburst are larger',
       anatomy: ['legs', 'jaws', 'wings'],
     },
   ],
   lookAlikeWatch: [
     'Roster: Grovescarab and Seedroller (insect plan): green oval beetles raised on long legs with a horn. Kandlit is long, low and dark, with no horn, a pink shield and a lit tail.',
-    'Archetypes avoided: a round red-and-yellow bug with a glowing tail and a bow-tie pattern; a firefly with a human face. Kandlit keeps beetle proportions and no markings beyond the shield spot.',
+    'Archetypes avoided: a round red-and-yellow bug with a glowing tail and a bow-tie pattern; a firefly with a human face. Kandlit keeps beetle proportions and no pattern on the shield.',
   ],
   nameNotes: 'Kandle (candle) + lit; kandle + wing.',
   alternates: ['Lanternet', 'Heathglim'],

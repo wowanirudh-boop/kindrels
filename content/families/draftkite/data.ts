@@ -504,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   draftkite:
-    'A high-pass kite dragon: crimson wing membranes stretched taut on long finger-struts like kite sails, and a very long tail ending in a tasselled fin.',
+    'A high-pass kite dragon: a long, low, sky-blue drake whose wings are diamond kites stretched taut on two spars, and whose long tail carries gold bows like a kite string and ends in a sharp vane.',
   draftwyrm:
-    'Reared up on its hind legs with the forelegs clawing the air. On festival days the children of the pass fly crimson kites, and the Draftkites come down to race them.',
+    'Big and deep-chested, standing tall on all four legs with the long neck held high. On festival days the children of the pass fly sky-blue kites, and the Draftkites come down to race them.',
 };

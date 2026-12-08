@@ -1,4 +1,4 @@
-import type { FormArtModule } from '../../../src/contracts/art';
+import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import {
   ci,
   claws,
@@ -11,67 +11,74 @@ import {
   muzzle,
   pa,
   pc,
+  po,
   provenance,
   px,
   sub,
 } from '../../art/plans/kit';
 
 const family = 'prongstat';
-/** Lemon spines, warm umber skin and fur, a cream face, cyan static at the spine tips. */
+/** Lemon spines, warm umber skin and fur, a cream snout and belly, cyan static at the spine tips. */
 const palette = { base: '#E8D04A', second: '#7A5136', accent: '#3CCBEA', extra: '#F3E4C4' };
 const r = (v: number) => Math.round(v);
 const fur = { surface: 'fur' } as const;
+type XY = [number, number];
 
 /**
- * A spine coat: the ellipse (cx, cy, rx, ry) from angle a0 to a1 (degrees, screen frame, 0 =
- * right, -90 = up) carries `n` spines `len` long, swept back by `sweep`. Each spine kinks once
- * near the tip like a spark. Returns the coat outline, the spark tips (a mark) and spine seams.
+ * One spark spine: a broad quill from `root` pointing at `ang` degrees (screen frame, 0 = right,
+ * -90 = up), `len` long and `w` wide at the root, with one lightning kink part way up. Returns the
+ * spine (lemon) and its static tip (cyan).
  */
-function coat(
-  cx: number,
-  cy: number,
+function spine(root: XY, ang: number, len: number, w: number): Prim[] {
+  const a = (ang * Math.PI) / 180;
+  const ux = Math.cos(a);
+  const uy = Math.sin(a);
+  const P = (u: number, v: number): [number, number] => [
+    r(root[0] + ux * u * len - uy * v * w),
+    r(root[1] + uy * u * len + ux * v * w),
+  ];
+  const quill = po(
+    'base',
+    ...P(0, -0.5),
+    ...P(0.52, -0.26),
+    ...P(0.46, -0.6),
+    ...P(1, -0.04),
+    ...P(0.6, 0.3),
+    ...P(0.66, 0.04),
+    ...P(0, 0.5),
+  );
+  const tip = sub(po('accent', ...P(0.7, -0.5), ...P(1, -0.04), ...P(0.72, 0.22)), 0.4);
+  return [quill, tip];
+}
+
+/**
+ * A ring of spark spines around the ellipse (cx, cy, rx, ry) from angle a0 to a1, each swept back
+ * by `sweep` degrees; the spines are spaced so the gaps between them show at icon size.
+ */
+function ring(
+  c: XY,
   rx: number,
   ry: number,
   a0: number,
   a1: number,
   n: number,
   len: number,
+  w: number,
+  sweep = -18,
 ) {
-  const P = (a: number): [number, number] => {
-    const t = (a * Math.PI) / 180;
-    return [cx + rx * Math.cos(t), cy + ry * Math.sin(t)];
-  };
-  const step = (a1 - a0) / n;
-  let d = '';
-  let tips = '';
-  let seams = '';
+  const out: Prim[] = [];
   for (let i = 0; i < n; i++) {
-    const am = a0 + step * (i + 0.5);
-    const f = P(a0 + step * i);
-    const b = P(a0 + step * (i + 1));
-    const t = (am * Math.PI) / 180;
-    const sw = (step < 0 ? 1 : -1) * 0.55;
-    let ux = Math.cos(t) - Math.sin(t) * sw;
-    let uy = Math.sin(t) + Math.cos(t) * sw;
-    const ul = Math.hypot(ux, uy);
-    ux /= ul;
-    uy /= ul;
-    const mx = (f[0] + b[0]) / 2;
-    const my = (f[1] + b[1]) / 2;
-    const L = len * (0.8 + 0.4 * Math.sin((Math.PI * (i + 0.5)) / n));
-    const h = Math.hypot(b[0] - f[0], b[1] - f[1]) / 2;
-    const nx = (f[0] - b[0]) / (2 * h);
-    const ny = (f[1] - b[1]) / (2 * h);
-    const Q = (s: number, o: number) =>
-      `${r(mx + ux * L * s + nx * h * o)} ${r(my + uy * L * s + ny * h * o)}`;
-    d += `${i ? 'L' : 'M'}${r(f[0])} ${r(f[1])}L${Q(0.55, 0.1)}L${Q(0.66, 0.62)}L${Q(1, -0.35)}L${Q(0.5, -0.75)}L${r(b[0])} ${r(b[1])}`;
-    tips += `M${Q(0.62, 0.7)}L${Q(1.05, -0.35)}L${Q(0.6, -0.95)}L${Q(0.7, -0.1)}Z`;
-    if (i % 2 === 0 && i > 0) seams += `M${Q(-0.6, 0.2)}L${Q(0.2, 0.05)}`;
+    const t = n === 1 ? 0.5 : i / (n - 1);
+    const a = a0 + (a1 - a0) * t;
+    const q = (a * Math.PI) / 180;
+    const root: XY = [c[0] + Math.cos(q) * rx * 0.86, c[1] + Math.sin(q) * ry * 0.86];
+    const L = len * (0.82 + 0.3 * Math.sin(Math.PI * t));
+    out.push(...spine(root, a + sweep, L, w));
   }
-  return { d, tips, seams };
+  return out;
 }
 
-/** A small clawed paw seen from the front: pad, two toe seams and cream claws. */
+/** A small clawed paw seen from the front: an umber pad and cream claws. */
 const paw = (x: number, y: number, rx: number, ry: number, dir = 1) => [
   sub(el('second', x, y, rx, ry), 0.5),
   ...claws(
@@ -86,8 +93,35 @@ const paw = (x: number, y: number, rx: number, ry: number, dir = 1) => [
   ),
 ];
 
-/* Stage 1: a hedgehog rolled almost shut; the snout, a round ear and three paws peek out. */
-const c1 = coat(-8, -92, 76, 76, -8, -226, 12, 38);
+/**
+ * The long pointed hedgehog face: an umber brow and cheek, a long tapering cream snout with a dark
+ * nose button, and a small mouth line (the line marker: never a short rodent muzzle).
+ */
+const face = (x: number, y: number, s: number, tilt: number) => {
+  const q = (tilt * Math.PI) / 180;
+  const P = (u: number, v: number) =>
+    `${r(x + (u * Math.cos(q) - v * Math.sin(q)) * s)} ${r(y + (u * Math.sin(q) + v * Math.cos(q)) * s)}`;
+  return [
+    pa(
+      'second',
+      `M${P(-30, -2)}C${P(-26, -30)} ${P(10, -36)} ${P(30, -22)}L${P(78, 0)}L${P(30, 20)}C${P(4, 30)} ${P(-30, 24)} ${P(-30, -2)}Z`,
+    ),
+    mk(
+      pa(
+        'extra',
+        `M${P(14, 4)}C${P(34, -10)} ${P(58, -6)} ${P(80, 0)}C${P(58, 10)} ${P(34, 18)} ${P(14, 16)}Z`,
+      ),
+    ),
+    ...muzzle('second', r(x + 74 * s * Math.cos(q)), r(y + 74 * s * Math.sin(q)), r(9 * s), r(7 * s), {
+      mouth: false,
+      rot: tilt,
+    }),
+    lw(`M${P(40, 12)}Q${P(52, 14)} ${P(62, 9)}`, 0.7),
+  ];
+};
+
+/* Stage 1: a hedgehog rolled almost shut, a ball bristling with separate spark spines; the long
+ * snout, a round ear and three clawed paws peek out at the front. */
 const prongstat = form({
   id: 'prongstat',
   family,
@@ -96,62 +130,43 @@ const prongstat = form({
   palette,
   surface: 'matte',
   pieces: [
-    pc('footB', 'legBN', 1, ...paw(-42, -14, 22, 13, -1)),
+    pc('footB', 'legBN', 1, ...paw(-38, -14, 22, 13, -1)),
     px(
       'spines',
       'body',
       2,
-      { role: 'hook', surface: 'glossy' },
-      pa('base', `${c1.d}Q-50 -8 0 -12Q70 -14 76 -100Z`),
-      mk(pa('accent', c1.tips)),
-      lw(c1.seams, 0.6),
-      lw('M-60 -96Q-40 -140 4 -150M-44 -60Q-16 -112 36 -122', 0.7),
+      { role: 'hook' },
+      ...ring([-10, -96], 62, 58, -6, -226, 9, 64, 36),
+      el('base', -10, -96, 64, 60),
+      lw('M-50 -100Q-40 -136 -6 -146M-38 -64Q-14 -110 26 -118', 0.7),
     ),
-    px(
-      'belly',
-      'body',
-      3,
-      fur,
-      el('second', 46, -50, 44, 40, -20),
-      lw('M20 -28Q36 -40 58 -36M8 -70Q18 -60 30 -60', 0.6),
-    ),
-    pc('ear', 'earN', 4, ci('second', 46, -112, 15), mk(ci('extra', 48, -110, 8))),
-    px(
-      'face',
-      'head',
-      5,
-      fur,
-      pa(
-        'second',
-        'M30 -96C44 -118 84 -112 104 -88C116 -76 126 -70 128 -62C120 -52 100 -46 80 -44C52 -40 26 -58 30 -96Z',
-      ),
-      mk(pa('extra', 'M60 -60C76 -66 104 -72 124 -64C114 -52 92 -48 70 -48Z')),
-      ...muzzle('extra', 112, -64, 16, 9, { nose: 'second', rot: 12, mouth: false }),
-      lw('M84 -52Q96 -50 106 -54', 0.7),
-    ),
-    pc('paws', 'legFN', 6, ...paw(64, -14, 22, 13), ...paw(96, -36, 17, 12)),
+    px('belly', 'body', 3, fur, el('second', 40, -48, 40, 34, -20)),
+    pc('ear', 'earN', 4, ci('second', 32, -112, 12), mk(ci('extra', 34, -110, 6))),
+    px('face', 'head', 5, fur, ...face(52, -78, 0.9, 14)),
+    pc('paws', 'legFN', 6, ...paw(56, -16, 22, 13), ...paw(92, -32, 17, 12)),
   ],
   eyes: {
     style: 'round',
     at: [
-      [66, -84],
-      [88, -84],
+      [46, -88],
+      [64, -84],
     ],
-    size: 24,
+    size: 22,
   },
-  head: [70, -78],
-  mouth: [116, -56],
-  center: [-8, -98],
+  head: [52, -78],
+  mouth: [116, -60],
+  center: [-10, -96],
   motion: motion('bob', 'pounce', 0.55, 0.05),
   anatomy: ['legs', 'claws'],
-  hook: 'a rolled ball of lemon spines with lightning-kinked, cyan-tipped points',
+  hook: 'a rolled ball bristling with separate lemon spines, each lightning-kinked with a cyan tip, and a long pointed snout',
+  batch: 'ART2-C',
   k: 0.9,
   dx: -2,
 });
 
-/* Stage 2: half-uncurled and rearing on its hind legs; a crown of tall spark spines over the head. */
-const c2 = coat(-16, -120, 74, 92, -40, -232, 12, 38);
-const crown = coat(34, -162, 40, 26, -60, -170, 4, 44);
+/* Stage 2: half-uncurled, rearing on jointed hind legs with forepaws raised: the spine coat becomes
+ * a bristling cape down the back, the cream belly shows, and (new) a tall crown of three forked
+ * spark spines stands on the head. */
 const prongstorm = form({
   id: 'prongstorm',
   family,
@@ -180,19 +195,10 @@ const prongstorm = form({
       'spines',
       'body',
       2,
-      { role: 'hook', surface: 'glossy' },
-      pa('base', `${c2.d}Q-96 -40 -60 -30Q0 -30 40 -90Z`),
-      mk(pa('accent', c2.tips)),
-      lw(c2.seams, 0.6),
-      lw('M-80 -110Q-58 -160 -10 -176M-66 -70Q-36 -126 14 -140', 0.7),
-    ),
-    px(
-      'crest',
-      'crest',
-      3,
-      { role: 'feature', surface: 'glossy' },
-      pa('base', `${crown.d}Z`),
-      mk(pa('accent', crown.tips)),
+      { role: 'hook' },
+      ...ring([-30, -104], 46, 76, -146, -238, 5, 66, 38, -8),
+      el('base', -30, -104, 48, 76, 14),
+      lw('M-56 -150Q-74 -110 -60 -60M-34 -164Q-52 -110 -40 -50', 0.7),
     ),
     px(
       'body',
@@ -219,20 +225,17 @@ const prongstorm = form({
         claws: 'extra',
       }),
     ),
-    pc('ear', 'earN', 6, ci('second', 34, -172, 14), sub(ci('extra', 37, -170, 7), 0.4)),
     px(
-      'face',
-      'head',
-      7,
-      fur,
-      pa(
-        'second',
-        'M16 -168C34 -194 82 -186 102 -162C114 -150 128 -142 132 -132C122 -122 100 -118 80 -118C50 -118 14 -136 16 -168Z',
-      ),
-      mk(pa('extra', 'M56 -134C78 -142 108 -146 128 -136C116 -124 92 -120 66 -122Z')),
-      ...muzzle('extra', 116, -134, 16, 9, { nose: 'second', rot: 10, mouth: false }),
-      lw('M84 -124Q98 -122 108 -126', 0.7),
+      'crest',
+      'crest',
+      3,
+      { role: 'feature' },
+      ...spine([16, -168], -122, 78, 34),
+      ...spine([32, -176], -94, 92, 34),
+      ...spine([48, -170], -66, 70, 32),
     ),
+    pc('ear', 'earN', 6, ci('second', 20, -168, 12), sub(ci('extra', 22, -166, 6), 0.4)),
+    px('face', 'head', 7, fur, ...face(40, -146, 0.9, 10)),
     pc(
       'arms',
       'legFF',
@@ -246,23 +249,24 @@ const prongstorm = form({
   eyes: {
     style: 'keen',
     at: [
-      [56, -158],
-      [80, -158],
+      [34, -156],
+      [52, -152],
     ],
-    size: 24,
+    size: 22,
     lid: 0.15,
   },
-  head: [64, -152],
-  mouth: [120, -126],
+  head: [40, -146],
+  mouth: [106, -126],
   center: [-10, -110],
   motion: motion('breathe', 'strike', 0.5, 0.03),
   anatomy: ['legs', 'claws'],
-  hook: 'a crown of tall cyan-tipped spark spines over a half-uncurled spiny back',
-  k: 0.88,
-  dx: -4,
+  hook: 'a crown of three tall forked spark spines over a rearing hedgehog with a bristling spine cape and a long pointed snout',
+  batch: 'ART2-C',
+  k: 0.85,
+  dx: 0,
 });
 
 export default {
-  provenance: provenance('content/families/prongstat/brief.ts', 'pilot-b', 1),
+  provenance: provenance('content/families/prongstat/brief.ts', 'ART2-C', 1),
   arts: [prongstat, prongstorm],
 } satisfies FormArtModule;

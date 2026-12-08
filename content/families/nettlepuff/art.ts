@@ -83,14 +83,14 @@ function tentacle(
     pa('second', tube(pts)),
     ...knots.map((t) => {
       const [kx, ky] = at(t);
-      return sub(ci('extra', r(kx), r(ky), 6.5), 0.45);
+      return sub(ci('extra', r(kx), r(ky), 7), 0.45);
     }),
   ];
 }
 
 /**
  * The polyp cluster under the float: a band of short magenta feeding polyps, each a rounded knot,
- * with pale-pink stinging buds between them. The two front knots carry the eye spots.
+ * with pale-pink stinging buds between them.
  */
 const polyps = (pts: P3[]): Prim[] =>
   pts.map(([x, y, rad], i) => sub(ci(i % 3 === 2 ? 'extra' : 'second', x, y, rad), 0.45));
@@ -98,7 +98,7 @@ const polyps = (pts: P3[]): Prim[] =>
 const nettlepuff = form({
   id: 'nettlepuff',
   family,
-  batch: 'P10',
+  batch: 'ART2-C',
   plan: 'tentacled',
   cls: 's',
   palette,
@@ -108,26 +108,27 @@ const nettlepuff = form({
       'tentF',
       'armF',
       1,
-      ...tentacle(-50, -118, -20, 10, 5, 6, 5.5, [0.45]),
-      ...tentacle(-18, -112, -4, 6, 5, 6, 5.5, [0.6]),
-      ...tentacle(8, -116, -30, 4, 4, 5, 5.5),
+      ...tentacle(-36, -96, -26, 6, 4, 5, 6.5, [0.5]),
+      ...tentacle(-6, -90, -14, 4, 4, 5, 6.5),
+      ...tentacle(22, -92, -36, 2, 3, 5, 6.5),
     ),
-    px('sail', 'body', 2, { role: 'hook' }, ...sail([-78, -160], [48, -186], 46, 6)),
+    // A low crimped sail along the crown of the float.
+    px('sail', 'body', 2, { role: 'hook' }, ...sail([-46, -166], [34, -176], 30, 4)),
     pc(
       'tentN',
       'armN',
       3,
-      ...tentacle(-60, -120, -44, 20, 4, 7, 6.5, [0.5]),
-      ...tentacle(-34, -108, 0, 14, 5, 8, 7, [0.38, 0.72]),
-      ...tentacle(-4, -110, -18, 10, 5, 7, 6.5, [0.5]),
+      ...tentacle(-46, -100, -40, 8, 3, 6, 7.5, [0.5]),
+      ...tentacle(-22, -90, -2, 6, 4, 6, 8, [0.4, 0.75]),
+      ...tentacle(8, -88, -20, 4, 4, 6, 7.5, [0.55]),
     ),
     px(
       'float',
       'body',
       4,
-      { surface: 'gel', belly: { fill: 'extra', depth: 0.22 } },
-      ...float(-16, -150, 72, 46, -10),
-      lw('M-80 -146Q-14 -162 60 -172', 0.5),
+      { surface: 'gel', belly: { fill: 'extra', depth: 0.12 } },
+      ...float(-6, -136, 62, 52, -6),
+      lw('M-60 -140Q-6 -164 54 -168', 0.5),
     ),
     px(
       'polyps',
@@ -135,39 +136,35 @@ const nettlepuff = form({
       5,
       { surface: 'gel' },
       ...polyps([
-        [-56, -124, 9],
-        [-40, -116, 11],
-        [-24, -118, 8],
-        [-46, -102, 8],
-        [-6, -116, 10],
-        [-30, -104, 9],
-        [12, -120, 10],
-        [28, -128, 10],
-        [-14, -104, 7],
+        [-40, -94, 10],
+        [-22, -88, 11],
+        [-4, -88, 8],
+        [12, -90, 10],
       ]),
     ),
   ],
   eyes: {
-    style: 'compound',
+    style: 'round',
     at: [
-      [12, -120],
-      [28, -128],
+      [16, -112],
+      [38, -116],
     ],
-    size: 18,
-    iris: 'second',
+    size: 32,
+    iris: 'accent',
+    lid: 0.15,
   },
-  head: [20, -124],
-  mouth: [10, -110],
-  center: [0, -150],
+  head: [28, -116],
+  mouth: [10, -92],
+  center: [-6, -130],
   motion: motion('hover', 'strike', 0.3, 0.04),
   anatomy: ['tentacles', 'noLegs', 'floating'],
-  hook: 'a crimped blue sail crest on a pale-blue gas float, over a knot of polyps and hanging magenta stinging tentacles',
+  hook: 'a crimped blue sail crest on a pale-blue gas float, with two wide eyes under its brow and hanging magenta stinging tentacles',
 });
 
 const nettlesail = form({
   id: 'nettlesail',
   family,
-  batch: 'P10',
+  batch: 'ART2-C',
   plan: 'tentacled',
   cls: 'm',
   palette,
@@ -177,27 +174,27 @@ const nettlesail = form({
       'tentF',
       'armF',
       1,
-      ...tentacle(-6, -146, -60, 112, 7, 10, 6.5, [0.4, 0.75]),
-      ...tentacle(16, -146, -36, 124, 7, 10, 6.5, [0.55]),
-      ...tentacle(40, -150, -88, 96, 6, 10, 6.5, [0.45]),
+      ...tentacle(-10, -132, -90, 150, 6, 8, 6.5, [0.4, 0.75]),
+      ...tentacle(40, -130, -60, 130, 6, 8, 6.5, [0.55]),
     ),
-    px('sail', 'body', 2, { role: 'hook' }, ...sail([-38, -184], [96, -222], 72, 8)),
+    // The tall crimped sail crest towering over the float, swept back.
+    px('sail', 'body', 2, { role: 'hook' }, ...sail([-60, -186], [100, -232], 70, 7)),
     pc(
       'tentN',
       'armN',
       3,
-      ...tentacle(-16, -148, -90, 100, 6, 12, 7, [0.35, 0.7]),
-      ...tentacle(4, -142, -14, 130, 8, 12, 7.5, [0.3, 0.6, 0.85]),
-      ...tentacle(26, -140, -34, 120, 8, 12, 7.5, [0.4, 0.75]),
-      ...tentacle(48, -146, -56, 104, 7, 12, 7, [0.5]),
+      ...tentacle(-24, -136, -110, 120, 5, 8, 7.5, [0.4, 0.75]),
+      // The long fishing tentacle: a heavy stinging trail streaming far behind.
+      ...tentacle(6, -126, -14, 176, 8, 10, 10, [0.25, 0.5, 0.72, 0.9]),
+      ...tentacle(30, -124, -60, 150, 7, 9, 8, [0.4, 0.75]),
     ),
     px(
       'float',
       'body',
       4,
       { surface: 'gel', belly: { fill: 'extra', depth: 0.22 } },
-      ...float(30, -176, 84, 46, -18),
-      lw('M-50 -164Q30 -186 116 -214', 0.5),
+      ...float(24, -172, 96, 56, -14),
+      lw('M-60 -164Q24 -190 118 -214', 0.5),
     ),
     px(
       'polyps',
@@ -205,38 +202,35 @@ const nettlesail = form({
       5,
       { surface: 'gel' },
       ...polyps([
-        [-30, -150, 9],
-        [-14, -144, 11],
-        [2, -144, 8],
-        [-20, -128, 8],
-        [20, -144, 10],
-        [-2, -128, 9],
-        [42, -150, 10],
-        [60, -158, 10],
-        [16, -128, 7],
+        [-30, -136, 10],
+        [-10, -130, 11],
+        [10, -128, 8],
+        [30, -128, 11],
+        [-20, -118, 8],
+        [2, -116, 9],
       ]),
     ),
   ],
   eyes: {
-    style: 'compound',
+    style: 'keen',
     at: [
-      [42, -150],
       [60, -158],
+      [84, -166],
     ],
-    size: 24,
-    iris: 'second',
+    size: 36,
+    iris: 'accent',
   },
-  head: [50, -154],
+  head: [72, -166],
   mouth: [20, -130],
-  center: [20, -160],
-  k: 0.78,
-  dx: 4,
+  center: [20, -170],
+  k: 0.76,
+  dx: 18,
   motion: motion('hover', 'strike', 0.26, 0.04),
   anatomy: ['tentacles', 'noLegs', 'floating'],
-  hook: 'a towering crimped sail crest on a long gas float, its stinging tentacle curtain streaming far behind in the wind',
+  hook: 'a towering crimped sail crest on a long gas float, its heavy stinging tentacle trail streaming far behind in the wind',
 });
 
 export default {
-  provenance: provenance('content/families/nettlepuff/brief.ts', 'T23d', 2),
+  provenance: provenance('content/families/nettlepuff/brief.ts', 'ART2-C', 2),
   arts: [nettlepuff, nettlesail],
 } satisfies FormArtModule;

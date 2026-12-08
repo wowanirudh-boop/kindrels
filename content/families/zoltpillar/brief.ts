@@ -3,7 +3,7 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('zoltpillar'),
-  version: 3,
+  version: 4,
   concept:
     'A stinging flannel-moth caterpillar: a silky teardrop of amber-gold hair with a dark crest swept back into a trailing tail tuft hides violet venom spines; the dry hair builds static as it crawls, so the crest tips glow electric yellow and crackle with sparks.',
   inspiration: [
@@ -42,9 +42,9 @@ export const brief: FamilyBrief = {
   anchors: [
     'a silky amber-gold teardrop coat with no visible segments, sweeping back into a trailing tail tuft',
     'a dark umber crest streak along the ridge; stubby dark prolegs peeking under the fringe',
-    'a small glossy umber head capsule peeking out under the front of the coat',
+    'a big glossy umber head capsule held up at the reared front of the coat',
   ],
-  eyes: 'bead, two, on the umber head capsule peeking out under the front of the coat; yellow irises; a short mandible',
+  eyes: 'bead, two, large, on the big umber head capsule at the reared front; yellow irises; a short mandible',
   stages: [
     {
       formId: formId('zoltpillar'),
@@ -54,7 +54,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['poison', 'electric'],
       change:
-        'single form: a long-haired caterpillar crawling on prolegs, its swept crest standing up and crackling with sparks',
+        'single form: a long-haired caterpillar with its rear crawling low on prolegs and its front reared up under a big head, its swept crest standing up and crackling with sparks',
       anatomy: ['legs', 'jaws'],
     },
   ],

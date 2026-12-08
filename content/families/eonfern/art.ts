@@ -21,8 +21,11 @@ import {
 const family = 'eonfern';
 /** Fern teal-green hide, ochre mudstone plates and belly, young-fern lime crozier, cream claws. */
 const palette = { base: '#3F8A6A', second: '#C99A58', accent: '#A8D45A', extra: '#F2E6C8' };
-/** Eoncomet: a deeper teal, plain pale-stone plates, an indigo comet streak dotted with pale stars. */
-const cometPalette = { base: '#327E6E', second: '#D9D0BC', accent: '#3D3F8C', extra: '#F4EEDA' };
+/**
+ * Eoncomet: the line's own fern teal hide and ochre belly and plates; the crozier and the comet streak
+ * it unrolls into are night indigo dotted with pale stars.
+ */
+const cometPalette = { base: '#3F8A6A', second: '#C99A58', accent: '#3D3F8C', extra: '#F4EEDA' };
 type XY = [number, number];
 type S = 'base' | 'second' | 'accent' | 'extra';
 const r1 = (v: number) => Math.round(v * 10) / 10;
@@ -300,7 +303,7 @@ const eonsprint = form({
 
 /**
  * Eonterran: a front-heavy stomper. The back arches into a high hump of four plates, the head
- * hangs low and forward under a ruff of fronds like a charging bull, the legs are short columns
+ * hangs low and forward like a charging bull, fronds sweep back from the forearms, the legs are short columns
  * set wide and the heavy tail drags on the ground.
  */
 const eonterran = form({
@@ -340,8 +343,15 @@ const eonterran = form({
     ),
     pc('legs', 'legBN', 5, ...leg([24, -92], [32, -58], [34, -26], 46, 1.9)),
     pc('neck', 'body', 5, ca('base', 54, -126, 100, -104, 38, 30)),
-    px('mane', 'head', 6, { role: 'feature' }, ...frond('accent', [86, -118], 195, 268, 5, 54, 24)),
-    pc('arm', 'armN', 7, ca('base', 84, -84, 100, -62, 13, 11), sub(el('extra', 104, -56, 11, 10), 0.4)),
+    px(
+      'arm',
+      'armN',
+      7,
+      { role: 'feature' },
+      ...frond('accent', [86, -92], 150, 200, 4, 44, 19),
+      ca('base', 84, -84, 100, -62, 13, 11),
+      sub(el('extra', 104, -56, 11, 10), 0.4),
+    ),
     px('crest', 'crest', 8, { role: 'hook' }, ...crozier([124, -126], [112, -168], 22, 11)),
     pc('head', 'head', 9, sub(ca('base', 106, -72, 170, -74, 16, 11), 0.5), ...skull(120, -98, 1.45)),
   ],
@@ -359,7 +369,7 @@ const eonterran = form({
   center: [-8, -122],
   motion: motion('breathe', 'slam', 0.3, 0.03),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
-  hook: 'a hump-backed stomper with its head held low under a fern ruff, a fiddlehead crest and four mudstone plates',
+  hook: 'a hump-backed stomper with its head held low, a fiddlehead crest, frond forearms and four mudstone plates',
   k: 0.66,
   dx: -16,
 });
@@ -381,6 +391,10 @@ const streak = (root: XY, tip: XY, w: number, bend: number) => [
   ),
 ];
 
+/**
+ * Eoncomet: the same fern-teal runner with the ochre belly and plates, standing tall; its fiddlehead
+ * crozier, now night indigo, is still curled on the crown and trails a long comet streak of stars.
+ */
 const eoncomet = form({
   id: 'eoncomet',
   family,
@@ -426,8 +440,8 @@ const eoncomet = form({
       'crest',
       8,
       { role: 'hook', marking: { kind: 'spots', fill: 'extra', n: 7, size: 0.12, seed: 5 } },
-      ...streak([78, -214], [-40, -262], 32, 10),
-      sub(ci('extra', 80, -214, 16), 0.5),
+      ...streak([60, -250], [-50, -262], 30, 10),
+      ...crozier([98, -214], [84, -256], 23, 9),
     ),
     pc('head', 'head', 9, ...skull(88, -198, 1.05)),
   ],
@@ -445,7 +459,7 @@ const eoncomet = form({
   center: [-10, -126],
   motion: motion('breathe', 'lunge', 0.4, 0.03),
   anatomy: ['legs', 'tail', 'jaws', 'claws'],
-  hook: 'the crozier has unrolled into a long indigo comet streak dotted with pale stars, swept back from the crown',
+  hook: 'the fiddlehead crozier on the crown, now night indigo, trails a long comet streak dotted with pale stars',
   k: 0.75,
   dx: 2,
 });

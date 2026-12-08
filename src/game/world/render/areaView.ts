@@ -6,7 +6,6 @@
  */
 import type Phaser from 'phaser';
 import { type CompiledArea, TILE_FLAGS } from '../../../engine/world/format';
-import { isPerson } from './actors/resolve';
 import { BakedLayer } from './bakedLayer';
 import { EnvironmentArt } from './environmentArt';
 import { ensureSignTexture, SIGN_KEY, WaterGlints } from './extras';
@@ -68,7 +67,7 @@ export const OVERHEAD_DEPTH = 1_000_000;
 /** Actor depth: foot y in pixels plus half a tile per elevation level (world-regions draft §3.1). */
 export const actorDepth = (footY: number, z: number): number => 10 + footY + z * (TILE_PX / 2);
 
-const OBJECT_COLORS = { npc: 0x3050c0, item: 0xf0d040, dig: 0x5a4030 } as const;
+const OBJECT_COLORS = { item: 0xf0d040, dig: 0x5a4030 } as const;
 
 export class AreaView {
   private readonly layers: BakedLayer[] = [];
@@ -112,17 +111,15 @@ export class AreaView {
     });
 
     for (const o of area.objects) {
-      if (o.kind === 'npc' && isPerson(o.id)) continue; // drawn by the actor stage (track C1)
+      if (o.kind === 'npc') continue; // people and props are drawn by the actor stage (track C1)
       const cx = o.x * TILE_PX + TILE_PX / 2;
       const cy = o.y * TILE_PX + TILE_PX / 2;
       const shape =
         o.kind === 'item'
           ? scene.add.circle(cx, cy, 6, OBJECT_COLORS.item)
-          : o.kind === 'npc'
-            ? scene.add.rectangle(cx, cy, 20, 26, OBJECT_COLORS.npc)
-            : o.kind === 'sign'
-              ? scene.add.image(cx, cy, SIGN_KEY).setOrigin(0.5, 0.72)
-              : scene.add.rectangle(cx, cy, 12, 12, OBJECT_COLORS.dig);
+          : o.kind === 'sign'
+            ? scene.add.image(cx, cy, SIGN_KEY).setOrigin(0.5, 0.72)
+            : scene.add.rectangle(cx, cy, 12, 12, OBJECT_COLORS.dig);
       const z = area.elevation[o.y * area.width + o.x] ?? 0;
       shape.setData('base', { x: cx, y: cy, z });
       this.objects.push(shape);

@@ -3,9 +3,9 @@ import type { FamilyBrief } from '../../art/plans/types';
 
 export const brief: FamilyBrief = {
   familyId: familyId('tuskpup'),
-  version: 2,
+  version: 3,
   concept:
-    'A quarry-harbour water deer: a small antlerless deer with long fang-tusks that swims well; its coat sets into granite with gold lichen spots and its tusks are stone. Inland the buck grows sturdy and stands its ground on the quarry ledges; on the cold port coast it wades the floes and frosts over.',
+    'A quarry-harbour water deer: a small antlerless deer with long fang-tusks that swims well; its coat sets into granite with gold lichen spots and its tusks are stone. Inland the buck grows heavy and humped and stands its ground on the quarry ledges; on the cold port coast it wades the floes and frosts over.',
   inspiration: [
     'water deer: no antlers, long curved upper canine tusks, big rounded ears, reed-bed swimmers',
     'granite quarry blocks and ledges with orange crust lichen',
@@ -26,11 +26,11 @@ export const brief: FamilyBrief = {
   plan: 'quadruped',
   motion: 'breathe idle; lunge with the tusks (the buck slams; the floe form braces low and butts)',
   typeLogic:
-    "Rock: granite coat with lichen spots, stone fang-tusks, a faceted stone ledge under the buck's fore hooves, at home on quarry ledges. Water/Ice branch: on the port coast it wades among the floes; ice shards crust its back, frost patches its coat and the tusks turn to icicles, on the same granite body.",
+    'Rock: granite coat with lichen spots and stone fang-tusks; the buck grows a heavy granite-grey hump and butts like a falling boulder. Water/Ice branch: on the port coast it wades among the floes; ice shards crust its back, frost patches its coat and the tusks turn to icicles, on the same granite body.',
   palette: { base: '#8F8579', second: '#E8E1D6', accent: '#D9A441', extra: '#4A4440' },
   typeCueSlot: 'base',
   shapeCues: {
-    rock: 'a faceted stone ledge under the fore hooves, stone tusks, granite coat with lichen spots',
+    rock: 'stone tusks, a granite coat with lichen spots and, on the buck, a heavy hump over the withers',
     water: 'a low braced wading stance with white frost patches and belly, as spray frozen on the coat',
     ice: 'angular ice shards crusting the back and frosted tusks',
   },
@@ -62,7 +62,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['rock'],
       change:
-        'grows into a sturdy buck braced with its fore hooves up on a rock ledge: thick neck and long curved stone tusks (no antlers)',
+        'grows into a heavy buck with a deep chest and a high hump over the withers, braced on long legs with its head lowered on a thick neck to butt; long curved stone tusks hook down past the chin (no antlers)',
       anatomy: ['legs', 'tail', 'jaws'],
       branchNote: 'Suggested condition: grows inland, in quarries and on river stones.',
     },

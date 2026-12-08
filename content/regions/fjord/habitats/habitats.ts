@@ -10,9 +10,9 @@
  * from the strand to the basalt flats. Rarity follows the form: stage-1 forms of long families
  * are common, singles and dragons rare.
  *
- * Three mine dwellers (kuprapede, leadwart, leycoil) name the old copper mine in their briefs,
- * but their brief climates (hot, cold) exclude the mine's plains climate, so they live on the
- * vent slopes and the glacier instead (planning/decisions/T24-fjord.md).
+ * Two mine dwellers (leadwart, leycoil) name the old copper mine in their briefs, but their
+ * brief climates (cold) exclude the mine's plains climate, so they live on the glacier instead
+ * (planning/decisions/T24-fjord.md). Kuprapede (plains, underground) lives in the mine.
  */
 import type { RelLevel } from '../../../../src/contracts/bands';
 import type { FormId, HabitatId, RegionId } from '../../../../src/contracts/ids';
@@ -211,6 +211,8 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
       slot('loamsnout', 30, L.moor), // terra: peat meadows
       slot('fenstilt', 25, L.moor), // normal
       slot('lycespin', 25, L.moor), // bug: heather moor
+      slot('kandlit', 25, L.moor), // light: heath and moor
+      slot('kizzgrub', 20, L.moor, uncommon), // grass/electric: heath and moor
       slot('itchspin', 15, L.moor, uncommon), // poison
       slot('folihop', 15, L.moor, uncommon), // air/grass: windy ridges
       slot('nettlepuff', 12, L.moor, uncommon), // air/poison: fjord winds
@@ -228,6 +230,7 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     method: 'walk',
     slots: [
       slot('cowlwhip', 30, L.peat), // dark: still bog water
+      slot('quagback', 30, L.peat), // terra: bog pools
       slot('cablefry', 25, L.peat), // electric: muddy channels
       slot('fossipinch', 20, L.peat, uncommon), // rock
       slot('ridgetusk', 15, L.peat, uncommon), // terra/fighting: mud wallows
@@ -247,6 +250,7 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     slots: [
       slot('zincoil', 40, L.mine), // bug/metal
       slot('chasmole', 30, L.mine), // psychic/dark: peat banks
+      slot('kuprapede', 30, L.mine), // terra: the old copper mine
       slot('asterfist', 8, L.mine, rare), // fighting/astra
     ],
   },
@@ -311,6 +315,7 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
       slot('kryokit', 30, L.glacier), // ice: the ice field
       slot('quarrox', 25, L.glacier), // ice/terra
       slot('cragpup', 25, L.glacier), // rock: skerries and scree
+      slot('twigjab', 20, L.glacier), // bug/fighting
       slot('jamkit', 15, L.glacier, uncommon), // ice/terra: ice shelves
       slot('crysflit', 15, L.glacier, uncommon), // electric/ice
       slot('twillow', 15, L.glacier, uncommon), // air: ice ledges
@@ -345,7 +350,7 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     method: 'walk',
     slots: [
       slot('kettoad', 35, L.vents), // fire: geothermal vents
-      slot('kandlit', 25, L.vents), // light
+      slot('kolskink', 25, L.vents), // terra: geothermal vents at Steamholt
       slot('oasthatch', 15, L.vents, uncommon), // fire
       slot('hailcub', 15, L.vents, uncommon), // rock/astra
       slot('lodestride', 5, L.vents, rare), // metal/astra: upland craters
@@ -359,11 +364,11 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
-      slot('kuprapede', 30, L.ventSlope), // terra: spoil heaps
-      slot('twigjab', 25, L.ventSlope), // bug/fighting
-      slot('kizzgrub', 20, L.ventSlope, uncommon), // grass/electric
-      slot('lyngdrone', 15, L.ventSlope, uncommon), // bug
+      slot('hailcub', 30, L.ventSlope), // rock/astra: crater rims
+      slot('kettoad', 25, L.ventSlope), // fire: geothermal vents
+      slot('oasthatch', 20, L.ventSlope, uncommon), // fire
       slot('kolskink', 15, L.ventSlope, uncommon), // terra
+      slot('lodestride', 5, L.ventSlope, rare), // metal/astra: upland craters
     ],
   },
   {
@@ -374,8 +379,8 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'water',
     slots: [
-      slot('quagback', 45, L.springs), // terra: bog pools
-      slot('kettoad', 20, L.springs, uncommon), // fire: hot springs
+      slot('kettoad', 45, L.springs), // fire: hot springs
+      slot('kolskink', 15, L.springs, uncommon), // terra: geothermal vents
     ],
   },
   // ---- Arid: Basalt Flats

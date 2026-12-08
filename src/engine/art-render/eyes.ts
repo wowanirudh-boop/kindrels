@@ -103,6 +103,15 @@ function lidSvg(
   return `<g clip-path="url(#${id})"><path d="${band}" fill="${skin}"/>${line}</g>`;
 }
 
+/**
+ * How far an eye's drawing can reach from its centre, in art units: half its size plus room for
+ * its outline ring and lid edge (a visor's band reaches further sideways). The frame
+ * (`artBounds`) and the rig's eye layer both use it, so an eye never sits outside its frame.
+ */
+export function eyeReach(e: EyeSpec): number {
+  return e.size * (e.style === 'visor' ? 0.85 : 0.6);
+}
+
 /** The glossy dark ball's gradient (shared by every eye of a form). */
 function ballGradient(c: EyeCtx): string {
   const id = `${c.pre}-eyeball`;

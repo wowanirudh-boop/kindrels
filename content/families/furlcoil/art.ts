@@ -286,27 +286,39 @@ const furlfrond = snail({
   dx: -10,
 });
 
-/** Furlspring: the Terrace branch; the coil sets into a riveted steel spring with copper in its turns. */
-const steel = { base: '#8A949E', second: '#C9C5BC', accent: '#4A525C', extra: '#C27A45' };
-const c4: Coil = { cx: -34, cy: -118, R: 84, turns: 1.85, w0: 14, w1: 9 };
-const rivets = [0.06, 0.16, 0.26, 0.36, 0.46, 0.56].map((t) => {
+/**
+ * Furlspring: the Terrace branch; the same green fern coil winds tighter into a spring, clamped by
+ * steel bands with rivets. Green stays the body colour so the line still reads as one species;
+ * steel is only an accent on the shell.
+ */
+const steel = { base: '#5A9446', second: '#E0DAB8', accent: '#2C5E36', extra: '#9AA3AD' };
+const c4: Coil = { cx: -34, cy: -118, R: 84, turns: 1.85, w0: 15, w1: 9 };
+const bands = [0.08, 0.24, 0.4, 0.56, 0.72].flatMap((t) => {
+  const a = at(c4, t, -wid(c4, t) * 1.05);
+  const b = at(c4, t, wid(c4, t) * 1.05);
+  return [ca('extra', a[0], a[1], b[0], b[1], 7.5, 7.5)];
+});
+const rivets = [0.16, 0.32, 0.48, 0.64].map((t) => {
   const p = at(c4, t);
-  return sub(ci('extra', p[0], p[1], 6), 0.4);
+  return sub(ci('extra', p[0], p[1], 6.5), 0.4);
 });
 const furlspring = snail({
   id: 'furlspring',
   cls: 'm',
   pal: steel,
   coil: c4,
-  shell: [...crozier(c4, { seams: [0.11, 0.21, 0.31, 0.41, 0.51, 0.62, 0.74, 0.86] }), ...rivets],
+  shell: [
+    ...crozier(c4, { seams: [0.11, 0.31, 0.51, 0.66, 0.8, 0.9], bumps: [0.2, 0.36] }),
+    ...bands,
+    ...rivets,
+  ],
   surface: 'metal',
   foot: [-110, 96, 38],
   frill: 'accent',
-  footFill: 'accent',
   head: [104, -84, 27],
   stalk: 52,
-  hook: 'a riveted steel spring coil with copper showing between its turns',
-  k: 0.86,
+  hook: 'its green fern coil wound tight as a spring and clamped with riveted steel bands',
+  k: 0.84,
   dx: -8,
 });
 

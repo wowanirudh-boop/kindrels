@@ -32,6 +32,11 @@ export interface AnimatorDeps {
   held(a: InputAction): boolean;
   /** 0 skips every wait (tests); 1 is normal; 2 is twice as fast. */
   speed(): number;
+  /** Trainer busts on the intro (./portraitArt): in with the start line, out at each send-out. */
+  portraits?: {
+    show(): Promise<void>;
+    hideFor(side: SideId, slot: number): Promise<void>;
+  };
 }
 
 const wait = (ms: number) => (ms > 0 ? new Promise<void>((r) => setTimeout(r, ms)) : Promise.resolve());
@@ -85,6 +90,9 @@ export class Animator {
     const target = e.target as W | undefined;
     battleEventAudio(e);
     switch (e.kind) {
+      case 'battleStart':
+        await Promise.all([this.d.portraits?.show(), this.say(lines)]);
+        return;
       case 'switchIn': {
         if (!who) break;
         display.apply(e);
@@ -93,7 +101,11 @@ export class Animator {
         if (d) {
           await scene.show(who.side, who.slot, d.formId);
           scene.setStatusLook(who.side, who.slot, d.status ? STATUS_LOOKS[d.status] : 'none');
-          await Promise.all([scene.clip(who.side, who.slot, 'enter'), this.say(lines)]);
+          await Promise.all([
+            scene.clip(who.side, who.slot, 'enter'),
+            this.say(lines),
+            this.d.portraits?.hideFor(who.side, who.slot),
+          ]);
         }
         return;
       }

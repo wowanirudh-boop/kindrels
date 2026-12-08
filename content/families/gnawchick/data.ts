@@ -526,7 +526,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   gnawchick:
-    'A desert vulture with a bare rose head and a ruff collar that turns toxic violet; the adult mantles over carrion with huge layered wings half-open.',
+    'A verdigris-teal desert carrion bird with a bare rose head crowned by fleshy caruncles tipped with violet toxin bulbs, and a toxic-violet ruff; the adult thrusts its neck forward and throws both great wings up in a threat display.',
   gnawcondor:
-    'A large hunched vulture; adds huge layered wings held half-open; the ruff grows into a great layered feather collar; the neck lengthens. Gizzcondors circle the crater rim after a dust storm; travellers say they eat what even the sand will not.',
+    'A large striding bird with its neck thrust forward low. Gizzcondors circle the crater rim after a dust storm; travellers say they eat what even the sand will not.',
 };

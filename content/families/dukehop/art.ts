@@ -14,8 +14,10 @@ import {
   po,
   provenance,
   px,
+  scarBrow,
   sub,
   tuft,
+  wraps,
 } from '../../art/plans/kit';
 
 const family = 'dukehop';
@@ -138,6 +140,8 @@ const dukehop = form({
       ci('base', 62, -94, 38),
       sub(tuft('base', [32, -76], [16, -60], 3, 24), 0.45),
       ...muzzle('extra', 94, -80, 19, 15, { nose: 'second', rot: -6 }),
+      // Fighting cue: a heavy scarred charcoal brow over the near eye.
+      ...scarBrow('second', [82, -98], 15),
     ),
     px('ear', 'earN', 6, fur, ...ear([44, -124], [-50, -168], 22, 6)),
     px(
@@ -146,6 +150,8 @@ const dukehop = form({
       7,
       { ...fur, role: 'hook' },
       ca('base', 30, -54, 92, -46, 12, 11),
+      // Fighting cue: charcoal tape wrapped round the wrist above the fist-paw.
+      ...wraps('second', [30, -54], [92, -46], 12, { n: 2, from: 0.5, to: 0.82, band: 11 }),
       ...fist(108, -48, 22),
       spark(126, -64, -40, 30),
     ),
@@ -208,7 +214,7 @@ const dukejab = form({
       ci('base', 22, -186, 33),
       sub(tuft('base', [-6, -172], [-22, -156], 3, 22), 0.45),
       ...muzzle('extra', 48, -172, 20, 17, { nose: 'second', rot: 4 }),
-      lw('M24 -208Q36 -212 48 -204', 0.8),
+      ...scarBrow('second', [42, -186], 16),
     ),
     px('ear', 'earN', 7, fur, ...ear([10, -210], [-78, -246], 22, 4)),
     px(
@@ -217,6 +223,7 @@ const dukejab = form({
       8,
       { ...fur, role: 'hook' },
       ...arm([14, -146], [56, -126], [94, -150], 14, 25),
+      ...wraps('second', [56, -126], [94, -150], 13, { n: 2, from: 0.3, to: 0.78, band: 12 }),
       spark(118, -164, -20, 34),
       spark(116, -130, 35, 30),
     ),
@@ -281,7 +288,7 @@ const dukevolt = form({
       ci('base', 52, -130, 31),
       sub(tuft('base', [26, -118], [10, -104], 3, 22), 0.45),
       ...muzzle('extra', 76, -118, 19, 16, { nose: 'second', rot: 8 }),
-      lw('M52 -152Q64 -156 76 -148', 0.8),
+      ...scarBrow('second', [70, -130], 16),
     ),
     px('ear', 'earN', 7, fur, ...ear([30, -156], [-74, -192], 24, 4)),
     px(
@@ -290,6 +297,7 @@ const dukevolt = form({
       8,
       { ...fur, role: 'hook' },
       ...arm([10, -112], [56, -82], [104, -86], 18, 31),
+      ...wraps('second', [56, -82], [104, -86], 16, { n: 2, from: 0.35, to: 0.8, band: 12 }),
       spark(134, -104, -15, 36),
       spark(128, -62, 40, 32),
     ),

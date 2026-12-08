@@ -32,10 +32,10 @@ export const brief: FamilyBrief = {
   shapeCues: {
     grass: 'fern-frond leaflets on the tail tip, arms and mane; a coiled fiddlehead crest',
     terra: 'flat-bottomed ochre mudstone mounds along the back, with strata seams',
-    normal: 'Eoncomet: plain pale plates and smooth unfronded limbs',
+    normal: "Eoncomet: the line's teal hide and ochre belly with smooth unfronded limbs",
     astra: 'Eoncomet: an indigo comet streak and tail plume dotted with pale star clusters',
   },
-  hook: 'a coiled fiddlehead fern crest on the crown (Eoncomet: unrolled into a comet streak)',
+  hook: 'a coiled fiddlehead fern crest on the crown (Eoncomet: trailing a comet streak)',
   anchors: [
     'flat-bottomed mudstone plates along the back, one more each stage up to four',
     'teal-green hide with an ochre belly, a long snout and three-toed clawed feet',
@@ -74,7 +74,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['grass', 'terra'],
       change:
-        'a front-heavy stomper: the back arches into a high hump of four large plates, the heavy-jawed head hangs low and forward under a ruff of fern fronds like a charging bull, the legs are short wide-set columns and the thick tail drags on the ground',
+        'a front-heavy stomper: the back arches into a high hump of four large plates, the heavy-jawed head hangs low and forward like a charging bull, a fern frond sweeping back from each forearm, the legs are short wide-set columns and the thick tail drags on the ground',
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
     },
     {
@@ -86,7 +86,7 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['normal', 'astra'],
       change:
-        'the fiddlehead unrolls into a long comet streak swept back from the crown, echoed by a streak plume on the tail; plain feathers and pale plates',
+        "the fiddlehead stays curled on the crown and trails a long comet streak swept back from it, echoed by a streak plume on the tail; the line's teal hide and ochre belly",
       anatomy: ['legs', 'tail', 'jaws', 'claws'],
       branchNote:
         'Regional branch, First Wilds only: Eonsprint levels up at night on the open First Wilds grassland.',
