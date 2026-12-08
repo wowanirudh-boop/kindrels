@@ -66,3 +66,5 @@ Run at k = 1 (the band the balance harness plays the Terrace at), 24 paired batt
 4. **Weather and hazard moves arrive late.** Sun Call, Thread Trap and Hollowing Gaze are not learned by k = 4. The Cinder and Icefall plans rely on the hall weather and Shard Scatter instead.
 5. **Hold Fast.** Both the NPC and the tier-4 player overuse Hold Fast (hundreds of uses per few battles in traces). Plans here avoid it as a key move except for Ropehang. That is for the AI owner.
 6. **The council** was left to LEADERS-CORE (its plans apply to the Terrace council unchanged).
+
+`npm run check` on the final commit: 302 files, 4886 tests passed, 4 expected failures (3 of them this track's open skill-gap cases), 0 failed.
