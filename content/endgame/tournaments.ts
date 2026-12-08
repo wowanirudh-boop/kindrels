@@ -43,7 +43,7 @@ export const CROWN_CIRCUIT: TournamentDef = Object.freeze({
   ]),
   rewards: Object.freeze([
     { finish: 3, itemId: itemId('whetstone-chip'), count: 1 },
-    { finish: 2, itemId: itemId('manual-storm-call'), count: 1 },
+    { finish: 2, itemId: itemId('kite-feather'), count: 1 },
     { finish: 1, itemId: itemId('manual-radiant-mend'), count: 1 },
   ]),
   blurb: 'A sixteen-trainer cup: singles, three Kindrels at level 420. Lose once and you are out.',
