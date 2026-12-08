@@ -6,6 +6,7 @@
  * screen or saving keeps it. The loop's party holds `PARTY_MAX` Kindrels and keeps no presets.
  */
 import type { RegionId } from '../../contracts/ids';
+import type { EvoContext } from '../../engine/progression/evolution';
 import type { Kit } from '../ui/kit';
 import { openScreenOver } from '../ui/screens/catalog/standalone';
 import type { ShellScreenId } from '../ui/screens/host';
@@ -20,6 +21,12 @@ import { PARTY_MAX } from './slices';
 
 export type SliceShellScreen = 'team' | 'storage' | 'bag' | 'kindrel';
 
+/** Where the player stands, for the evolution checks (track EVO); nothing outside the world. */
+export function placeOf(g: SliceGame): { place?: Omit<EvoContext, 'inventory'> } {
+  const { inventory: _bag, ...place } = g.evoContext();
+  return Object.keys(place).length > 0 ? { place } : {};
+}
+
 /** A shell model over the game's party, storage, bag and wallet; edits write back at once. */
 export function sliceShellModel(g: SliceGame): ShellModel {
   const world = g.world.get();
@@ -32,6 +39,7 @@ export function sliceShellModel(g: SliceGame): ShellModel {
       inventory: g.items(),
       wallet: g.wallet.get(),
       gameDay: world.gameDay,
+      ...placeOf(g),
       ctx: { inBattle: false, championship: null, regionId: (region as RegionId) ?? 'hub', hallRegion: null },
     },
     { partySize: PARTY_MAX, presets: false },

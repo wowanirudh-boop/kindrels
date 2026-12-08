@@ -32,7 +32,9 @@ import {
 import {
   type EncounterContext,
   EncounterTracker,
+  type EvoPlace,
   encounterItemMod,
+  evoPlaceAt,
   makeEncounter,
   periodAt,
   type WeatherTable,
@@ -359,6 +361,30 @@ export class WorldSystems {
       itemMod: encounterItemMod(this.o.inventory.active(), this.o.hushCharmId ?? null),
       ...(this.o.weatherOverrides ? { weatherOverrides: this.o.weatherOverrides } : {}),
     };
+  }
+
+  /**
+   * Where the player stands, for conditional evolution (track EVO): the habitat, climate,
+   * underground flag and weather of the player's tile. Null when the host has no area yet.
+   */
+  evoPlace(): EvoPlace | null {
+    try {
+      const area = this.o.host.area();
+      const p = this.o.host.player();
+      const c = this.o.clock;
+      return evoPlaceAt({
+        area,
+        x: p.x,
+        y: p.y,
+        habitats: this.habitats,
+        day: c.day(),
+        period: periodAt(c.minuteOfDay(), { alwaysDay: c.alwaysDay() }),
+        seed: this.o.seed,
+        ...(this.o.weatherOverrides ? { weatherOverrides: this.o.weatherOverrides } : {}),
+      });
+    } catch {
+      return null;
+    }
   }
 
   /** A finished step: counts it, picks up items, rolls an encounter, runs tile triggers. */

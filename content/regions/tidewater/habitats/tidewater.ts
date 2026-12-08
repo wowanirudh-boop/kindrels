@@ -3,8 +3,9 @@
  *
  * Every slot is a real form of the Tidewater catalog (`content/catalog/plan.json`, the slots that
  * list `tidewater`), placed by track T24 in a habitat whose climate the form's brief names
- * (`FamilyHabitatBrief.climates`). Only stage-1 forms spawn wild, because only they list `wild` in
- * `obtain`; evolved forms come by evolution, and the five legendaries by their events. Every one
+ * (`FamilyHabitatBrief.climates`). This file lists only stage-1 forms, because only they list `wild`
+ * in `obtain`; the game adds a rare layer of their evolved forms on top (track EVO,
+ * `withEvolvedSlots` in `src/game/campaign/regions.ts`), and the five legendaries come by their events. Every one
  * of the 84 wild-obtainable catalog forms spawns in at least one habitat
  * (tests/sim/regions/tidewater). The single-stage forms with large stat totals are rare.
  *

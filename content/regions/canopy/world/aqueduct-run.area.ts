@@ -111,6 +111,8 @@ export const AREA = defineArea({
   objects: [
     // NPC-REGION: living NPCs, pickups.
     pickup(58, 2, 'canopy-orb', { qty: 2 }),
+    // A catalyst find (track EVO): verdant-seed for a catalyst evolution of a family living here.
+    pickup(57, 2, 'verdant-seed'),
     pickup(1, 26, 'deep-salve', { hidden: true }),
     { kind: 'npc', id: 'survey-tent', x: 46, y: 3, facing: 'down' },
     { kind: 'sign', id: 'survey-sign', x: 47, y: 3, text: 'Survey party: keep clear.' },

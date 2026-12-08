@@ -96,6 +96,11 @@ export interface ShellState {
   gameDay: number;
   /** The wallet (T28's slice); the Bag shows its balance. */
   wallet: WalletState;
+  /**
+   * Where the player stands (track EVO): habitat, climate, underground and weather, for
+   * conditional evolution. Absent outside the world (fixtures, the gallery).
+   */
+  place?: Omit<EvoContext, 'inventory'>;
 }
 
 export const DEFAULT_SETTINGS: Settings = Object.freeze({
@@ -357,7 +362,7 @@ export class ShellModel {
   // ---- evolution ------------------------------------------------------------------------
 
   evoContext(): EvoContext {
-    return { inventory: this.state.inventory };
+    return { ...(this.state.place ?? {}), inventory: this.state.inventory };
   }
 
   /** Why the Kindrel cannot take the edge to `to` now (EP, conditions, locks), or null. */

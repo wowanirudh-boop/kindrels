@@ -63,6 +63,8 @@ export const AREA = defineArea({
   objects: [
     // Track NPC-REGION: pickups.
     pickup(1, 9, 'mending-salve'),
+    // A catalyst find (track EVO): rime-crystal for a catalyst evolution of a family living here.
+    pickup(2, 9, 'rime-crystal'),
     pickup(40, 22, 'field-orb', { qty: 2 }),
     pickup(54, 1, 'field-orb', { hidden: true }),
     // Services, townsfolk and travellers (track ENTRY-terrace).

@@ -31,6 +31,7 @@ import { ensureScreenStyles } from '../ui/screens/styles';
 import { typeChip } from '../ui/types';
 import { formName } from './catalog';
 import { NICKNAME_MAX, type SliceGame } from './game';
+import { placeOf } from './shellScreens';
 
 /** The evolution animation's length at speed 1, ms (before the reveal). */
 export const EVOLVE_ANIM_MS = 2400;
@@ -146,6 +147,7 @@ function shellModelOf(g: SliceGame): ShellModel {
     storage: g.stored(),
     inventory: g.items(),
     gameDay: w.gameDay,
+    ...placeOf(g),
     ctx: { ...base.ctx, regionId: w.activeRegion ?? 'hub' },
   });
 }

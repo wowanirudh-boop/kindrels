@@ -15,7 +15,10 @@
  * - `starters.ts`: `STARTERS`, the region's own three first partners (owner direction v0.63,
  *   track STARTERS-CORE; species by track STARTERS-DATA). Every region must have one.
  */
+
+import { CONTENT } from '../../../content';
 import type { ContentDb } from '../../contracts/content';
+import type { FamilyData } from '../../contracts/form';
 import {
   type FormId,
   type HabitatId,
@@ -25,7 +28,8 @@ import {
   type TypeId,
 } from '../../contracts/ids';
 import type { HallDef, TrainerDef } from '../../contracts/trainer';
-import type { HabitatDef, RegionCatalog, RegionDef } from '../../contracts/world';
+import type { Climate, HabitatDef, RegionCatalog, RegionDef } from '../../contracts/world';
+import { EVOLVED_SPAWN_RULES, withEvolvedSlots } from '../../engine/world/encounters/evolved';
 import { extractTrainerData } from './extract';
 import type { ReturningEntrant, RosterFamilyLike, TrainerPlacement } from './types';
 
@@ -108,6 +112,46 @@ const starterMods = import.meta.glob('../../../content/regions/*/starters.ts', {
 const trainerMods = import.meta.glob('../../../content/regions/*/trainers/index.ts', {
   eager: true,
 }) as Record<string, Mod>;
+
+const familyMods = import.meta.glob('../../../content/families/*/data.ts', { eager: true }) as Record<
+  string,
+  { FAMILY?: { entries?: readonly FamilyData[] } }
+>;
+
+let climatesCache: Map<FormId, readonly Climate[]> | undefined;
+/** The climates each form's brief names (`FamilyData.habitats`). */
+export function formClimates(): ReadonlyMap<FormId, readonly Climate[]> {
+  if (!climatesCache)
+    climatesCache = new Map(
+      Object.values(familyMods).flatMap((m) =>
+        (m.FAMILY?.entries ?? []).flatMap((e) =>
+          (e.habitats ?? []).map((h) => [h.formId, h.climates] as const),
+        ),
+      ),
+    );
+  return climatesCache;
+}
+
+/**
+ * The forms the evolved wild layer may add in a region: its catalog. Two regions (Tidewater,
+ * the First Wilds) export only their wild first-stage forms as the pack catalog; there the
+ * evolutions of those forms (all stages) stand in for the rest of the catalog (track EVO).
+ */
+export function evolvedCatalog(catalog: RegionCatalog): Set<FormId> {
+  const out = new Set<FormId>([...catalog.exclusive, ...catalog.shared]);
+  const full = [...out].some((id) => (CONTENT.forms.get(id)?.stage ?? 1) > 1);
+  if (full) return out;
+  const queue = [...out];
+  while (queue.length > 0) {
+    const id = queue.pop() as FormId;
+    for (const e of CONTENT.forms.get(id)?.evolutions ?? [])
+      if (!out.has(e.to)) {
+        out.add(e.to);
+        queue.push(e.to);
+      }
+  }
+  return out;
+}
 
 /** The region folder a glob path names. */
 function folderOf(path: string): string {
@@ -192,7 +236,7 @@ function buildPack(folder: string): RegionPack | null {
     .find(isRegionDef);
   if (!def) return null;
   const habMods = modsFor(habitatMods, folder);
-  const habitats = uniqueById(
+  const authored = uniqueById(
     arraysOf(
       habMods.flatMap((m) => exportsEnding(m, '_HABITATS')),
       isHabitat,
@@ -216,6 +260,21 @@ function buildPack(folder: string): RegionPack | null {
   );
   const tm = modsFor(trainerMods, folder)[0] ?? {};
   const t = extractTrainerData(tm, def);
+  // Rare evolved forms join the authored first-stage tables (track EVO, design document v0.21),
+  // never in the region's first leg: only past the first hall's level (early wilds stay
+  // first-stage, as early trainers do, §10 rule 1).
+  const firstHall = t.halls.find((h) => h.id === t.hallOrder[0]) ?? t.halls[0];
+  const habitats = catalog
+    ? withEvolvedSlots({
+        habitats: authored,
+        forms: CONTENT.forms,
+        catalog: evolvedCatalog(catalog),
+        formClimates: (id) => formClimates().get(id),
+        ...(firstHall
+          ? { rules: { minStage2Rel: Math.max(EVOLVED_SPAWN_RULES.minStage2Rel, firstHall.relLevel[0] + 1) } }
+          : {}),
+      })
+    : authored;
   return {
     id: def.id,
     def: { ...def, hallIds: t.hallOrder },
