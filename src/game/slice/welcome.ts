@@ -178,6 +178,11 @@ export interface WelcomeDeps {
   areaName(id: string): string | undefined;
   /** The area the player stands in. */
   here(): string;
+  /**
+   * Writes the save now (the integrator's UX check: a reload right after the pick lost it). Runs
+   * after the pick, after the practice and at the end; defaults to the world's save request.
+   */
+  save?(): Promise<void>;
 }
 
 /** Registers the welcome command. */
@@ -185,6 +190,10 @@ export function registerWelcome(d: WelcomeDeps): void {
   const { systems: s, game: g, ui } = d;
   const flag = (id: string) => s.scripts.setFlag(id as never, true);
   const has = (id: string) => g.flags.get()[id as never] === true;
+  const save = async () => {
+    if (d.save) await d.save();
+    else s.requestSave();
+  };
 
   s.scripts.registerCommand(WELCOME_COMMAND, async (c) => {
     const r = (typeof c.region === 'string' ? c.region : undefined) as RegionId | undefined;
@@ -207,7 +216,7 @@ export function registerWelcome(d: WelcomeDeps): void {
       }
       const formId = offer.choices[i] ?? offer.choices[0];
       const k = g.chooseStarter(formId, r);
-      s.requestSave();
+      await save();
       const name = formName(g.db, k.formId);
       await ui.say(guide, WELCOME.joined(name, region));
       if (k.to === 'storage') await ui.say(guide, WELCOME.stored(name));
@@ -220,13 +229,14 @@ export function registerWelcome(d: WelcomeDeps): void {
       } finally {
         flag(practiceDoneFlag(r));
       }
+      await save();
     }
 
     // 3. The orbs, and the store.
     if (!has(giftDoneFlag(r))) {
       g.setItems({ ...g.items(), [WELCOME_ORB]: (g.items()[WELCOME_ORB] ?? 0) + WELCOME_ORBS });
       flag(giftDoneFlag(r));
-      s.requestSave();
+      await save();
       await ui.say(guide, WELCOME.gift(WELCOME_ORBS));
     }
 
@@ -235,7 +245,7 @@ export function registerWelcome(d: WelcomeDeps): void {
     const hall = firstHall(r, d.areaName);
     await ui.say(guide, hall ? WELCOME.goal(hall.at, hall.type) : WELCOME.goalNoHall);
     flag(welcomeDoneFlag(r));
-    s.requestSave();
+    await save();
   });
 
   /** One easy local battle to catch; the guide's orbs, refilled every try. */

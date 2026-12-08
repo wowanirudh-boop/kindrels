@@ -48,9 +48,7 @@ export const CHAPTER_0_SOURCE = 'story:chapter-0';
  * as captions (no speaker) before the professor speaks.
  */
 export const BRIDGE_CAPTIONS = [
-  'The ferry docks at Meridian, an island university in the middle of the world.',
-  'You are its newest student, here to study Kindrels and to train with them.',
-  'Your guide is waiting for you on the campus green.',
+  'The ferry docks at Meridian, an island university. You are its newest student.',
 ] as const;
 
 /** Shows Kindrels beside the dialogue (`null` hides them); the play loop sets the presenter. */

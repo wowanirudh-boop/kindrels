@@ -356,6 +356,8 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     hud?.guide.showHints([{ actions: ['confirm'], touch: 'Tap', label: 'Next line' }], 8000);
     void s.scripts.run(chapter0Script(), { region: 'hub', source: CHAPTER_0_SOURCE }).then((r) => {
       if (r === 'done' && systems === s) teachControls(s);
+      // Chapter 0's end is saved at once (a reload must not replay it).
+      if (r === 'done') void saveHere();
     });
   };
 
@@ -449,6 +451,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         },
         areaName: (id) => cache.get(id as AreaId)?.meta.name,
         here: () => here.areaId,
+        save: () => saveHere(),
       });
       setChoiceEnhancer(starterPicker(g, () => offered));
       setSpeakerPortrait(castPortrait);
@@ -524,6 +527,18 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       };
       return hook;
     },
+  };
+
+  /**
+   * A save from inside a script (chapter 0's end, each step of a region's welcome): the world's
+   * own save waits for the script to end, so this records where the player stands and writes
+   * at once (the integrator's UX check: a reload right after the pick lost it).
+   */
+  const saveHere = async () => {
+    const at = standing();
+    const w = g.world.get();
+    g.world.set({ ...w, position: { ...w.position, x: at.x, y: at.y, areaId: at.areaId as AreaId } });
+    await save();
   };
 
   /** A save from the menu: the systems record the position, then write through `save`. */

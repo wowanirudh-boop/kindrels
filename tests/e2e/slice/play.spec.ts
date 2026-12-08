@@ -91,15 +91,32 @@ async function battle(page: Page, settle = true): Promise<void> {
       const el = document.querySelector('.kb-plate--foe .kr-bar--hp');
       return el ? Number(el.getAttribute('aria-valuenow')) / Number(el.getAttribute('aria-valuemax')) : 1;
     });
-    if (foe <= 0.6) {
+    // Weaken it well first: a throw at 60% often misses while the foe hits back.
+    if (foe <= 0.35) {
       await cmd('="capture"').click();
       await cmd('^="capture:field-orb"').click();
     } else {
       await cmd('="fight"').click();
-      // A damaging move (it shows its power), else any move: a status move never weakens the foe.
+      // The strongest damaging move (its power and, when shown, its matchup hint), else any move:
+      // a status move never weakens the foe, and the first listed attack may be a weak one.
       const moves = '.kb-commands [data-opt^="move:"]:not([aria-disabled="true"])';
-      const hits = page.locator(`${moves}:has(.kb-opt__power)`);
-      await ((await hits.count()) ? hits : page.locator(moves)).first().click();
+      const best = await page.evaluate((sel) => {
+        let pick = -1;
+        let top = -1;
+        document.querySelectorAll(sel).forEach((el, i) => {
+          const power = Number(/\d+/.exec(el.querySelector('.kb-opt__power')?.textContent ?? '')?.[0] ?? -1);
+          // The matchup hint, when shown: strong ×2, weak ×½, no effect ×0.
+          const hint = el.querySelector('.kb-opt__hint')?.className ?? '';
+          const mult = /--strong/.test(hint) ? 2 : /--weak/.test(hint) ? 0.5 : /--none/.test(hint) ? 0 : 1;
+          const p = power < 0 ? -1 : power * mult;
+          if (p > top) {
+            top = p;
+            pick = i;
+          }
+        });
+        return pick;
+      }, moves);
+      await page.locator(moves).nth(Math.max(0, best)).click();
     }
   }
   await cmd('="continue"').click();
@@ -174,6 +191,36 @@ test('the region’s welcome: its own three cards, a confirmed pick caught there
   // The gift: five orbs on top of the player's own (the practice used the guide's).
   await talkUntil(page, async () => true);
   expect((await play(page))?.items['field-orb']).toBe(orbs + 5);
+  expect(errors).toEqual([]);
+});
+
+test('a reload right after the pick keeps the partner, and the welcome resumes at the practice', async ({
+  page,
+}) => {
+  test.setTimeout(240_000);
+  const errors = await open(page, '&seed=3&start=campus,33,11&book=1');
+  await newGame(page);
+  await toRegionStarterCards(page);
+  await pickRegionStarter(page, 2);
+  await expect.poll(async () => (await play(page))?.party.length, SLOW).toBe(1);
+  const before = (await play(page))?.party;
+  // The save is written at the pick, before the welcome goes on.
+  await page.waitForTimeout(500);
+  await page.reload();
+  await page.locator('[data-title="continue"]').click(SLOW);
+  await page.waitForFunction(
+    () => !!window.__kindrelsPlay && !!window.__kindrelsWorld?.state().areaId,
+    null,
+    SLOW,
+  );
+  const after = await play(page);
+  expect(after?.party.map((k) => [k.formId, k.region])).toEqual(before?.map((k) => [k.formId, k.region]));
+  expect(after?.chapter0Done).toBe(true);
+  // No second offer: the welcome picks up at the practice.
+  await answerWhenAsked(page, /^I know how/, async () => false);
+  expect(await page.locator('.kr-textbox--cards').count()).toBe(0);
+  await talkUntil(page, async () => true);
+  expect((await play(page))?.party).toHaveLength(1);
   expect(errors).toEqual([]);
 });
 
