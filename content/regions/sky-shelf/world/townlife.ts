@@ -16,6 +16,7 @@
  * sparks), in small numbers; no manual, no travel item, nothing sellable as a find.
  */
 import type { EventCmd, FlagExpr } from '../../../../src/contracts/story';
+import { routeBeat } from '../../../_lib/quests';
 import { type SideQuestDef, sideQuest } from '../../../_lib/sideQuest';
 import { type Box, react, type TownTrigger, townsfolkFor } from '../../../_lib/townsfolk';
 import { SKY_SHELF_LEVELS } from '../habitats/sky-shelf';
@@ -101,6 +102,7 @@ function stagedQuest(q: StagedSpec): Staged {
       region: R,
       side: true,
       title: q.title,
+      giver: { area: g.area, npc: g.npc, speaker: g.speaker },
       stages: [
         ...q.steps.map((s) => ({ label: s.label, objective: { flag: s.flag } })),
         { label: q.returnLabel, objective: { flag: done } },
@@ -446,6 +448,54 @@ const ROUTE_BEATS: readonly TownTrigger[] = [
       { flag: STORY_DONE, emote: '♪', lines: [['No new cracks all season. I’ll plant something here.']] },
     ),
   ),
+];
+
+/**
+ * Route meetings (TOWNLIFE-CORE's `routeBeat`): on the four routes whose person above is
+ * otherwise only talk, the first walk past them plays a short scene once. Each shows the
+ * faction at work where it happens: recruiting, cutting the core, hauling stone, the tilt.
+ */
+export const TOWNLIFE_BEATS = [
+  routeBeat(R, {
+    id: 'orchard-leaflets',
+    area: 'orchard-rise',
+    rect: [12, 14, 4, 3],
+    lines: [
+      ['', ['A leaflet blows across the path: “Stronger Kindrels in a week!”']],
+      [
+        'Recruiter Aurel',
+        ['Scholarships! Sign up at the Lattice labs!', 'Ah, you dropped my leaflet. Keep it.'],
+      ],
+      ['', ['Torn leaflets lie all along the orchard path.']],
+    ],
+  }),
+  routeBeat(R, {
+    id: 'kiln-survey-cut',
+    area: 'kiln-atoll',
+    rect: [40, 15, 3, 2],
+    lines: [
+      ['', ['Fresh cuts in the basalt. Stakes mark where the stone was taken.']],
+      ['Cutter Brask', ['Survey crew! Stay back from the cuts.', 'Academy contract. Core samples only.']],
+    ],
+  }),
+  routeBeat(R, {
+    id: 'lee-sand-run',
+    area: 'lee-scrub',
+    rect: [44, 8, 3, 4],
+    lines: [
+      ['', ['The sand hisses as it slides downhill, toward the island’s low edge.']],
+      ['Hermit Oda', ['Hear that? The sand runs toward Kiln now.', 'It never used to run at all.']],
+    ],
+  }),
+  routeBeat(R, {
+    id: 'frost-stone-sledge',
+    area: 'frostcap-reach',
+    rect: [42, 12, 3, 6],
+    lines: [
+      ['', ['A sledge of grey stone creaks past on the ice road, bound for Lattice.']],
+      ['Hauler Gunn', ['Mind the runners! Stone for the Works. Second load today.']],
+    ],
+  }),
 ];
 
 // ---- The people in each town's extra building ------------------------------------------------

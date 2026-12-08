@@ -13,7 +13,7 @@ import type { EventCmd } from '../../../../src/contracts/story';
 import { sideQuest } from '../../../_lib/sideQuest';
 import { hallWon, react, type TownTrigger, townsfolkFor } from '../../../_lib/townsfolk';
 import { STORE_REGULAR } from './services';
-import { TOWNLIFE_QUESTS, TOWNLIFE_TRIGGERS } from './townlife';
+import { TOWNLIFE_BEATS, TOWNLIFE_QUESTS, TOWNLIFE_TRIGGERS } from './townlife';
 
 interface HookBase {
   id: string;
@@ -975,6 +975,8 @@ export const SINK_POST_QUEST = sideQuest('sky-shelf', {
   after: [['Tam is safe, and the chief has the readings. That’s a start.']],
 });
 export const SKY_SHELF_QUESTS = [SINK_POST_QUEST.quest, ...TOWNLIFE_QUESTS];
+/** Route meetings that play on entering a stretch of route (TOWNLIFE-CORE `*_BEATS`). */
+export const SKY_SHELF_BEATS = [...TOWNLIFE_BEATS];
 
 export const SKY_SHELF_NPC_LIFE: readonly TownTrigger[] = [
   ...SINK_POST_QUEST.triggers,
