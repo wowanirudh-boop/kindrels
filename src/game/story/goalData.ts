@@ -50,6 +50,7 @@ export function gameGoalData(
     },
     venue: (id) => regionPack(id)?.def.venueArea,
     objectives: (id) => regionStory(id)?.objectives ?? [],
+    sideQuests: (id) => regionPack(id)?.quests ?? [],
   };
 }
 

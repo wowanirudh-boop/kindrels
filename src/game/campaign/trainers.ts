@@ -21,7 +21,7 @@ import type { TrainerDef } from '../../contracts/trainer';
 import { type CompiledArea, DIR_DELTA, flagsAt, inBounds, TILE_FLAGS } from '../../engine/world/format';
 import { trainerDefeatedFlag } from '../../engine/world/travel';
 import { CHALLENGE_LINE, STARTER_FLAG } from '../slice/world';
-import { hallOfTrainer, regionPacks, type TrainerPlacement } from './regions';
+import { allHalls, hallOfTrainer, regionPack, regionPacks, type TrainerPlacement } from './regions';
 
 /** The command a hall master's trigger runs (registered by `registerHallCommands`). */
 export const HALL_COMMAND = 'campaign.hall';
@@ -68,6 +68,42 @@ function challenge(speaker: string, def: TrainerDef): Cmd {
   return { cmd: 'say', speaker, lines: [CHALLENGE_LINE, def.intro.join(' ')] };
 }
 
+/** An area id as a place name: `delta-crown-arena` → `Delta Crown Arena`. */
+function placeName(areaId: string): string {
+  return areaId
+    .split('-')
+    .map((w) => (w ? w[0]?.toUpperCase() + w.slice(1) : w))
+    .join(' ');
+}
+
+/**
+ * What a hall master says once beaten, when its data gives no `after` (track NPC-CORE): where
+ * to go next, the region's next hall in story order, or its championship venue after the last.
+ */
+export function hallMasterAfter(hallId: string): string {
+  const hall = allHalls().find((h) => h.id === hallId);
+  const pack = hall ? regionPack(hall.regionId) : undefined;
+  const order = (pack?.def.hallIds ?? []).map(String);
+  const nextId = order[order.indexOf(hallId) + 1];
+  const next = nextId ? allHalls().find((h) => h.id === nextId) : undefined;
+  if (next) return `You hold this hall’s crest. The next hall is ${placeName(String(next.areaId))}.`;
+  const venue = pack?.def.venueArea;
+  return venue
+    ? `You hold this hall’s crest. The championship at ${placeName(String(venue))} is next.`
+    : 'You hold this hall’s crest. The next hall is waiting.';
+}
+
+/**
+ * What a beaten trainer says when talked to again (track NPC-CORE): its own `after` line, else
+ * its defeat line; a hall master without one points to the next place. Never a generic line.
+ */
+export function afterLine(def: Pick<TrainerDef, 'id' | 'defeat' | 'after'>): string {
+  if (def.after && def.after.length > 0) return def.after.join(' ');
+  const hall = hallOfTrainer(def.id);
+  if (hall?.hallMasterId === def.id) return hallMasterAfter(String(hall.id));
+  return def.defeat.join(' ');
+}
+
 function trainerTrigger(def: TrainerDef, p: TrainerPlacement, region: RegionId): CampaignTrigger {
   const speaker = speakerOf(def);
   const hall = hallOfTrainer(def.id);
@@ -86,9 +122,7 @@ function trainerTrigger(def: TrainerDef, p: TrainerPlacement, region: RegionId):
           lose: [say(speaker, 'Better luck next time.')],
         },
       ];
-  const after = master
-    ? 'You hold this hall’s crest. The next hall is waiting.'
-    : 'You beat me fair. Good luck out there.';
+  const after = afterLine(def);
   return {
     id: `campaign-trainer-${def.id}`,
     on: 'interact',

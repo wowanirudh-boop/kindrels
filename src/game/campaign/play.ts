@@ -12,7 +12,7 @@ import { WOKE_HERE_BOX } from '../../../content/_lib/townsfolk';
 import type { ContentDb } from '../../contracts/content';
 import type { AreaId, RegionId } from '../../contracts/ids';
 import type { HabitatDef, RegionDef, WorldState } from '../../contracts/world';
-import type { TriggerDef } from '../../engine/script';
+import type { QuestDef, TriggerDef } from '../../engine/script';
 import { type CompiledArea, flagsAt, inBounds, TILE_FLAGS } from '../../engine/world/format';
 import type { DigTable } from '../../engine/world/traversal';
 import type { SliceGame } from '../slice/game';
@@ -26,8 +26,9 @@ import { registerTrainers } from '../world/render/actors/stage';
 import { trainerInfo } from '../world/render/actors/trainerIndex';
 import { deskTriggers, registerDesk } from './desk';
 import { crestName, hallDef, hallRefusal, hallsComplete, hallWonFlag } from './halls';
-import { allHabitats, hallOfTrainer as hallOf, regionPack, regionPacks } from './regions';
+import { allHabitats, allRegionQuests, hallOfTrainer as hallOf, regionPack, regionPacks } from './regions';
 import {
+  afterLine,
   aliasedTrainers,
   campaignSightTriggers,
   campaignTrainerTriggers,
@@ -51,6 +52,8 @@ export interface CampaignWorldInputs {
   digTable(regionId: RegionId | string | undefined): DigTable;
   /** The region trainers' sight-line challenges, read from the compiled areas. */
   sightTriggers(lookup: (areaId: string) => CompiledArea | undefined): TriggerDef[];
+  /** Every region's side quests (track NPC-CORE), for the script engine. */
+  quests: readonly QuestDef[];
 }
 
 /** The world inputs; `db` filters the wild tables to catalog forms. */
@@ -71,6 +74,7 @@ export function campaignWorldInputs(db?: Pick<ContentDb, 'forms'>): CampaignWorl
     areaSources: withCampaignPlacements,
     digTable: digTableOf,
     sightTriggers: (lookup) => campaignSightTriggers(lookup) as unknown as TriggerDef[],
+    quests: allRegionQuests() as unknown as QuestDef[],
   };
 }
 
@@ -89,7 +93,7 @@ export function registerHallCommand(d: CampaignDeps): void {
     const speaker = speakerOf(master);
     const flags = g.flags.get();
     if (flags[hallWonFlag(hall.id)] === true) {
-      await ui.say(speaker, ['You hold this hall’s crest. The next hall is waiting.']);
+      await ui.say(speaker, [afterLine(master)]);
       return;
     }
     const refusal = hallRefusal(hall, flags, g.party(), regionName);

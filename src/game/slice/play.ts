@@ -378,6 +378,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     cache,
     start,
     playerLook: playerLookIndex(g.playerLook()),
+    wanderSeed: g.save.seed,
     caps,
     flags: () => g.flags.get(),
     systems: (host) => {
@@ -404,6 +405,8 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
           // Every region's story scenes at their hooks (I7); an arrival offers the partner (I5).
           ...storyPlay.triggers(),
         ],
+        // Every region's side quests (track NPC-CORE).
+        quests: campaign.quests,
         travelItems,
         hushCharmId: HUSH_CHARM,
         itemName: (id) => CONTENT.items.get(id)?.name ?? id,

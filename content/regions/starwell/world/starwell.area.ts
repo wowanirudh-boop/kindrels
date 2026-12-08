@@ -4,6 +4,7 @@
  * Observatory Arena, the region's championship venue, on the west.
  */
 import { defineArea, withServices } from '../../../_lib';
+import { pickup } from '../../../_lib/pickups';
 import { STARWELL_LEGEND } from './legend';
 
 const TOWN = defineArea({
@@ -98,11 +99,14 @@ const TOWN = defineArea({
     { kind: 'npc', id: 'dome-apprentice', x: 21, y: 8, facing: 'down' },
     { kind: 'sign', id: 'lookout-sign', x: 2, y: 6, text: 'Lookout: the clearest sky in the desert.' },
     { kind: 'npc', id: 'night-sky-scholar', x: 6, y: 5, facing: 'down' },
-    { kind: 'npc', id: 'chart-courier', x: 30, y: 18, facing: 'up' },
+    { kind: 'npc', id: 'chart-courier', x: 30, y: 18, facing: 'up', wander: { radius: 3 } },
     // More townsfolk (track ENTRY-starwell).
     { kind: 'npc', id: 'lens-polisher', x: 40, y: 8, facing: 'down' },
-    { kind: 'npc', id: 'snow-sweeper', x: 12, y: 19, facing: 'down' },
-    { kind: 'npc', id: 'arena-fan', x: 8, y: 9, facing: 'down' },
+    { kind: 'npc', id: 'snow-sweeper', x: 12, y: 19, facing: 'down', wander: { radius: 2 } },
+    { kind: 'npc', id: 'arena-fan', x: 8, y: 9, facing: 'down', wander: { radius: 1 } },
+    // NPC-REGION: living NPCs (gifts, the quest, pickups).
+    { kind: 'npc', id: 'star-counter', x: 24, y: 17, facing: 'down' },
+    pickup(1, 1, 'star-orb', { hidden: true }),
   ],
   spawn: { x: 23, y: 26, facing: 'up' },
 });
