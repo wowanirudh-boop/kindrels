@@ -115,12 +115,44 @@ No test referenced any of these positions directly. The tests find doors and tra
 - Region and world suites, all green: `tests/sim/world/*` (Starwell, entry, towns, services, fast travel), `tests/sim/regions/starwell/*` (trainers, walk, wild) and `tests/sim/story/*`.
 - E2E: see the end of this file.
 
+## Checked against TOWNLIFE-CORE's measures
+
+The integrator pointed me to TOWNLIFE-CORE's anti-sameness checks (`tests/sim/townlife/` on `claude/townlife-core`, not yet in `main`). I ran them on a scratch merge of this branch with that one. The merge was clean and was not committed.
+
+- **Route beats:** Starwell has no route without a beat.
+- **Quest givers:** Starwell has no town without one. The chart room counts as Starwell, through its door.
+- **Service-room clones:** Starwell has none.
+- **Town layouts:** the first run flagged Wayspring against Iron Capital's Cinder Gate at 0.57 (the limit is 0.55). Both plans were open sand round a road band. Wayspring now sits in a gully: cliff north and north-east, a palm grove south-west. After that change, every pair involving a Starwell town scores at most 0.52. The highest are Canyonmouth ~ Driftmere at 0.52, Canyonmouth ~ Lattice at 0.52 and Grassreach ~ Upriver Mill at 0.52.
+
+When CORE lands in `main`, these follow-ups become possible. Each is small:
+
+- the stone pocket becomes a CORE `roadblock`;
+- Lio uses NPC `when`, so she is gone from the beach once found;
+- the Wayspring fetch uses a Starwell keepsake instead of the Salt Crystal;
+- a "show a Kindrel" step goes into one quest, through `townlife.showKindrel`;
+- the errands move to `questChain`, so the quest log shows giver and story.
+
+I did not build on CORE's branch, because it is not merged.
+
+**Integrator's design notes, and where this region stands:**
+
+- **Theme.** One word, "Stone Rush", carried by water and blasting. It drives every town problem, quest and route scene.
+- **Layouts follow trade:** caravanserai, oasis crossroads, canyon guild town, farm town, harbour and observatory city.
+- **Gates fit the region:** the stone pocket is shut by a rock-shoving Kindrel the blasts disturbed.
+- **Faction footprints on routes:** claim stakes and the lookout, Duneward's moving wagons, the "S." crates overhead.
+- **Trainer after-battle lines** already exist (NPC-REGION).
+- **Not done here:**
+  - Rival scenes at route exits: the rival schedule is the story track's.
+  - A mechanical route gimmick (fog, heat): it needs engine support. The fog and blast scenes are story only.
+
 ## Rulings needed from the integrator
 
 1. **A test outside my folders.** Content files may not import `vitest` (the layer rule `content-imports-contracts-only`), so the region's new checks live at `tests/sim/regions/starwell/townlife.test.ts`. Only this track touches that folder, so it cannot collide with a sibling. If you want it elsewhere, it moves as one file.
 2. **The fetch quest's found-flag.** The shared builder's flag is `item-salt-lake-shore-quest-salt-spring-taken`, not `starwell-…`. Tidewater's float quest works the same way. `towns.test.ts` does not cover Wayspring, so nothing fails today. A rule that every town flag starts with the region id would need to allow `item-<region area>-…`.
 
 ## Needs from CORE
+
+Items 1–3 below are covered by TOWNLIFE-CORE's branch (`keepsakes`, `townlife.showKindrel`, NPC `when`). They stay listed until it is in `main`.
 
 1. **Key items for quests.** Only one keepsake exists (`lucky-float`, Tidewater). The Wayspring fetch uses an existing mineral (Salt Crystal) instead. Starwell keepsakes would fit better: Spring keeper's sample jar, Lio's driftwood, the blasting log. They would go in `content/items/keepsakes.ts`.
 2. **A "show a Kindrel" command** (a party check, e.g. `party.has { type | form }`). The catch quest covers catching, but "show me a Kindrel of type X" needs an engine command; none is registered.

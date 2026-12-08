@@ -75,3 +75,14 @@ The fixes below follow that, inside this region's own story ("Stone Rush": crate
   - A "has this Kindrel in the party" script command (none is registered in `src/`).
 
   The quests below work with existing items and commands. The rest is listed under "Needs from CORE" in `STATUS.md`.
+
+## Cross-check with the integrator's audit (2026-12-08)
+
+The integrator's reviewer audited all regions on `main` 9e8795e. That audit agrees with this one:
+
+- **Interiors: shared.** Every service room is the shared 13 × 10 room, and every exterior is the 5 × 4 red- or blue-roofed stamp.
+- **Quests: very few.** One per region, each the two-step talk shape.
+- **Routes: mostly empty.**
+- **Town layouts: partly.** The town grids are hand-typed, but the plan repeats: the hall in the top third, a full-width road band. Wayspring is one of the eight gate villages that share a template.
+
+The one difference: the reviewer rates "same layout" as partly real across all regions. Inside Starwell it is real: all six towns use the same road-band template. CORE's layout measure agrees after the rework: no Starwell pair passes its threshold (see `STATUS.md`).
