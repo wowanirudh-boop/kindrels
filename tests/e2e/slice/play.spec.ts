@@ -1,10 +1,18 @@
 /**
- * The playable slice (tracks I4, I5, STORY1): the default entry's title, a new game, chapter 0
- * on the campus with the first partner chosen early, the practice catch with Theo, a real wild
- * battle from the overworld and a catch; then save, reload and continue.
+ * The playable slice (tracks I4, I5, STORY1, STARTERS-CORE): the default entry's title, a new
+ * game, chapter 0 on the campus with no Kindrel, the travel desk's gate, the region's arrival and
+ * its welcome (owner direction v0.63): the region's own three starter cards, the practice catch,
+ * five orbs; a real wild battle from the overworld and a catch; then save, reload and continue.
  */
 import { expect, type Page, test } from '@playwright/test';
-import { dismissMoments, frames, talkThrough, talkUntil } from '../helpers';
+import {
+  dismissMoments,
+  frames,
+  pickRegionStarter,
+  talkThrough,
+  talkUntil,
+  toRegionStarterCards,
+} from '../helpers';
 
 const SLOW = { timeout: 30_000 };
 
@@ -39,47 +47,6 @@ async function walk(page: Page, key: string, done: () => Promise<boolean>, steps
     await page.keyboard.up(key);
   }
   expect(await done()).toBe(true);
-}
-
-/**
- * New game → chapter 0's opening (no Kindrel at first) → the professor offers the three first
- * partners on campus (track STORY1) → `starter` joins as the only partner.
- */
-async function openingToPartner(page: Page, starter: string): Promise<void> {
-  await newGame(page);
-  expect((await play(page))?.party).toEqual([]);
-  let offered = false;
-  await talkUntil(
-    page,
-    async () => ((await play(page))?.party.length ?? 0) > 0,
-    async () => {
-      const option = page.locator('.kr-textbox__choices button', { hasText: new RegExp(`^${starter}`, 'i') });
-      if (!(await option.count())) return false;
-      offered = true;
-      await option.click();
-      return true;
-    },
-  );
-  expect(offered).toBe(true);
-  // The rest of the opening.
-  await talkUntil(page, async () => true);
-  const s = await play(page);
-  expect(s?.party.map((k) => k.formId)).toEqual([starter]);
-  expect(s?.chapter0Done).toBe(false);
-}
-
-/** Talks to Theo, standing west of the player, and answers his offer with `answer`. */
-async function talkToTheo(page: Page, answer: RegExp): Promise<void> {
-  // A tap shorter than a frame may not turn the player, so hold the key, and try again.
-  for (let i = 0; i < 10 && !(await page.locator('.kr-textbox').count()); i++) {
-    await page.keyboard.down('ArrowLeft');
-    await page.waitForTimeout(120);
-    await page.keyboard.up('ArrowLeft');
-    await expect.poll(() => page.evaluate(() => window.__kindrelsWorld?.state().moving), SLOW).toBe(false);
-    await page.keyboard.press('Enter');
-    await page.waitForTimeout(400);
-  }
-  await answerWhenAsked(page, answer, async () => false);
 }
 
 /**
@@ -132,12 +99,32 @@ async function battle(page: Page, settle = true): Promise<void> {
       const el = document.querySelector('.kb-plate--foe .kr-bar--hp');
       return el ? Number(el.getAttribute('aria-valuenow')) / Number(el.getAttribute('aria-valuemax')) : 1;
     });
-    if (foe <= 0.6) {
+    // Weaken it well first: a throw at 60% often misses while the foe hits back.
+    if (foe <= 0.35) {
       await cmd('="capture"').click();
       await cmd('^="capture:field-orb"').click();
     } else {
       await cmd('="fight"').click();
-      await page.locator('.kb-commands [data-opt^="move:"]:not([aria-disabled="true"])').first().click();
+      // The strongest damaging move (its power and, when shown, its matchup hint), else any move:
+      // a status move never weakens the foe, and the first listed attack may be a weak one.
+      const moves = '.kb-commands [data-opt^="move:"]:not([aria-disabled="true"])';
+      const best = await page.evaluate((sel) => {
+        let pick = -1;
+        let top = -1;
+        document.querySelectorAll(sel).forEach((el, i) => {
+          const power = Number(/\d+/.exec(el.querySelector('.kb-opt__power')?.textContent ?? '')?.[0] ?? -1);
+          // The matchup hint, when shown: strong ×2, weak ×½, no effect ×0.
+          const hint = el.querySelector('.kb-opt__hint')?.className ?? '';
+          const mult = /--strong/.test(hint) ? 2 : /--weak/.test(hint) ? 0.5 : /--none/.test(hint) ? 0 : 1;
+          const p = power < 0 ? -1 : power * mult;
+          if (p > top) {
+            top = p;
+            pick = i;
+          }
+        });
+        return pick;
+      }, moves);
+      await page.locator(moves).nth(Math.max(0, best)).click();
     }
   }
   await cmd('="continue"').click();
@@ -151,60 +138,117 @@ async function battle(page: Page, settle = true): Promise<void> {
   await expect.poll(async () => (await play(page))?.busy, SLOW).toBe(false);
 }
 
-test('new game → the first partner on campus → Theo → the end of chapter 0', async ({ page }, info) => {
+test('new game → chapter 0 on campus gives no Kindrel and ends at the travel desk', async ({
+  page,
+}, info) => {
   test.setTimeout(120_000);
-  // Beside Theo, who stands at (11, 16).
-  const errors = await open(page, '&seed=1&start=campus,12,16');
-  await openingToPartner(page, 'dripseed');
-  const s0 = await play(page);
-  expect(s0?.party[0]?.level).toBe(5);
-  await info.attach(`partner-${info.project.name}.png`, {
+  const errors = await open(page, '&seed=1&start=campus,17,16');
+  await newGame(page);
+  expect((await play(page))?.party).toEqual([]);
+  await talkUntil(page, async () => !!(await play(page))?.chapter0Done);
+  const s = await play(page);
+  expect(s?.party).toEqual([]);
+  expect(s?.story.chaptersSeen).toEqual([0]);
+  // No Kindrel was offered on campus.
+  expect(await page.locator('.kr-textbox--cards').count()).toBe(0);
+  // The goal line points to the desk.
+  await expect(page.locator('body')).toContainText(/travel desk/i, SLOW);
+  await info.attach(`campus-${info.project.name}.png`, {
     body: await page.screenshot(),
     contentType: 'image/png',
   });
-  // Skip the practice: the classmates and the plan still play, and chapter 0 ends.
-  await talkToTheo(page, /^Maybe later/);
-  await talkUntil(page, async () => !!(await play(page))?.chapter0Done);
-  const s = await play(page);
-  expect(s?.party.map((k) => k.formId)).toEqual(['dripseed']);
-  expect(s?.story.chaptersSeen).toEqual([0]);
   expect(errors).toEqual([]);
 });
 
-test('the practice catch with Theo: one easy wild battle and a catch', async ({ page }, info) => {
-  test.skip(info.project.name !== 'desktop', 'one battle, on desktop; the phone layouts are checked above');
-  test.setTimeout(180_000);
-  const errors = await open(page, '&seed=2&start=campus,12,16&items=field-orb:30');
-  await openingToPartner(page, 'puffwick');
-  await talkToTheo(page, /^Let/);
-  for (let n = 0; n < 4 && (await play(page))?.party.length === 1; n++) {
-    // Through Theo's tip (and "Try again" after a faint or a flight) into the battle.
-    await answerWhenAsked(page, /^Try again/, async () => !!(await play(page))?.inBattle);
-    await page.locator('.kb-commands').waitFor(SLOW);
-    if (n === 0) {
-      await expect(page.locator('[data-guide="battle-tip"]')).toBeVisible();
-      await info.attach('practice-battle.png', { body: await page.screenshot(), contentType: 'image/png' });
+test('the region’s welcome: its own three cards, a confirmed pick caught there, practice, orbs', async ({
+  page,
+}, info) => {
+  test.setTimeout(240_000);
+  const errors = await open(page, '&seed=2&start=campus,33,11&book=1');
+  await newGame(page);
+  await toRegionStarterCards(page);
+  await info.attach(`welcome-cards-${info.project.name}.png`, {
+    body: await page.screenshot(),
+    contentType: 'image/png',
+  });
+  expect((await world(page))?.areaId).toBe('cradlewater');
+  const orbs = (await play(page))?.items['field-orb'] ?? 0;
+  const label = await pickRegionStarter(page, 1);
+  await expect.poll(async () => (await play(page))?.party.length, SLOW).toBe(1);
+  const p0 = (await play(page))?.party[0];
+  expect(label.toLowerCase()).toContain(String(p0?.formId).toLowerCase());
+  expect(p0?.level).toBe(5);
+  expect(p0?.region).toBe('tidewater');
+  if (info.project.name === 'desktop') {
+    // The practice catch: the guide's orbs, refilled on every try, until a catch.
+    await answerWhenAsked(page, /^Let/, async () => false);
+    for (let n = 0; n < 6 && (await play(page))?.party.length === 1; n++) {
+      await answerWhenAsked(page, /^Try again/, async () => !!(await play(page))?.inBattle);
+      await page.locator('.kb-commands').waitFor(SLOW);
+      if (n === 0) {
+        await expect(page.locator('[data-guide="battle-tip"]')).toBeVisible();
+        await info.attach('practice-battle.png', { body: await page.screenshot(), contentType: 'image/png' });
+      }
+      await battle(page, false);
+      await expect.poll(async () => (await play(page))?.inBattle, SLOW).toBe(false);
     }
-    await battle(page, false);
-    await expect.poll(async () => (await play(page))?.inBattle, SLOW).toBe(false);
+    expect((await play(page))?.party).toHaveLength(2);
+    expect((await play(page))?.party[1]?.region).toBe('tidewater');
+  } else {
+    await answerWhenAsked(page, /^I know how/, async () => false);
   }
-  expect((await play(page))?.party).toHaveLength(2);
-  await talkUntil(page, async () => !!(await play(page))?.chapter0Done);
+  // The gift: five orbs on top of the player's own (the practice used the guide's).
+  await talkUntil(page, async () => true);
+  expect((await play(page))?.items['field-orb']).toBe(orbs + 5);
   expect(errors).toEqual([]);
 });
 
-test('new game → partner → a real wild battle in the flats → a catch', async ({ page }, info) => {
+test('a reload right after the pick keeps the partner, and the welcome resumes at the practice', async ({
+  page,
+}) => {
+  test.setTimeout(240_000);
+  const errors = await open(page, '&seed=3&start=campus,33,11&book=1');
+  await newGame(page);
+  await toRegionStarterCards(page);
+  await pickRegionStarter(page, 2);
+  await expect.poll(async () => (await play(page))?.party.length, SLOW).toBe(1);
+  const before = (await play(page))?.party;
+  // The save is written at the pick, before the welcome goes on.
+  await page.waitForTimeout(500);
+  await page.reload();
+  await page.locator('[data-title="continue"]').click(SLOW);
+  await page.waitForFunction(
+    () => !!window.__kindrelsPlay && !!window.__kindrelsWorld?.state().areaId,
+    null,
+    SLOW,
+  );
+  const after = await play(page);
+  expect(after?.party.map((k) => [k.formId, k.region])).toEqual(before?.map((k) => [k.formId, k.region]));
+  expect(after?.chapter0Done).toBe(true);
+  // No second offer: the welcome picks up at the practice.
+  await answerWhenAsked(page, /^I know how/, async () => false);
+  expect(await page.locator('.kr-textbox--cards').count()).toBe(0);
+  await talkUntil(page, async () => true);
+  expect((await play(page))?.party).toHaveLength(1);
+  expect(errors).toEqual([]);
+});
+
+test('new game → the region’s partner → a real wild battle in the flats → a catch', async ({
+  page,
+}, info) => {
   test.skip(
     info.project.name !== 'desktop',
     'a long walk; the phone layouts are checked above and by the save spec',
   );
   test.setTimeout(240_000);
   const errors = await open(page, '&seed=1&start=campus,33,11&book=1&items=field-orb:30');
-  await openingToPartner(page, 'brimbub');
-  expect((await play(page))?.party).toHaveLength(1);
-  // Through the east gate into Cradlewater (the gate village): its region intro and arrival.
-  await walk(page, 'ArrowRight', async () => (await world(page))?.areaId === 'cradlewater');
+  await newGame(page);
+  await toRegionStarterCards(page);
+  await pickRegionStarter(page, 0);
+  await answerWhenAsked(page, /^I know how/, async () => false);
   await talkThrough(page, async () => true);
+  expect((await play(page))?.party).toHaveLength(1);
+  expect((await world(page))?.areaId).toBe('cradlewater');
   // East through Stiltmoor and along the boardwalk into Glasswater Flats, then up into the saltgrass.
   await walk(page, 'ArrowRight', async () => (await world(page))?.areaId === 'stiltmoor');
   await talkThrough(page, async () => true);
@@ -227,7 +271,7 @@ test('new game → partner → a real wild battle in the flats → a catch', asy
   }
   const s = await play(page);
   expect(s?.party.length).toBe(2);
-  expect(s?.items['field-orb']).toBeLessThan(30);
+  expect(s?.items['field-orb']).toBeLessThan(35); // 30 + the welcome's 5, less the orbs thrown
   expect(s?.marks).toBe(marks); // wild battles never pay (M6)
   expect(errors).toEqual([]);
 });

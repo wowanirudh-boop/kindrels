@@ -45,7 +45,8 @@ describe('move catalog', () => {
 
 describe('basic combo recipes', () => {
   it('about 60 recipes, all valid', () => {
-    expect(CONTENT.combos.size).toBe(60);
+    // 60 from the draft, plus 7 early recipes for the regional starters (track gap-combos v2).
+    expect(CONTENT.combos.size).toBe(67);
     expect(comboRecipeIssues(CONTENT.combos.values(), CONTENT.moves).map((i) => i.message)).toEqual([]);
   });
 

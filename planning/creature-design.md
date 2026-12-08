@@ -46,7 +46,7 @@ Left to other areas:
 - **CLAUDE.md.**
   - No franchise names in code, data or documents.
   - No riding, so there is no "rideable" anatomy tag.
-  - No IV/EV stats.
+  - No individual-value or effort-value stats.
 
 ## 3. Design
 
@@ -365,7 +365,7 @@ A solver assigns regions so that each region gets exactly 140 shared entries. Ev
 - **Gate 3:** add the 48 px level-of-detail rule (no stroke or detail under 1.5 px) and the render caps of §3.2 v2.
 - **Gate 5 (batch checks, new, automatic, `src/engine/art-render/batch.ts`):**
   - **Palette spread.** Each family's identity colour is its stage-1 `base`. Brown/tan (CIELAB L* 30–80, chroma 8–50, hue 40–100°) may be at most 17% of a batch; at most 25% of families (never fewer than 3) in one 30° hue sector; at least min(7, n/2 + 1) sectors used. Pilot A v1 fails all three; v2 passes.
-  - **Plan share.** No plan above 8% of the 360 family slots (`PLAN_FAMILY_CAP` = 28): an error. Once the dex has 50 families, a plan above 8% of the current families warns.
+  - **Plan share.** No plan above 8% of the 360 family slots (`PLAN_FAMILY_CAP` = 28): an error. Once the catalog has 50 families, a plan above 8% of the current families warns.
   - **Same-plan look-alikes.** Stage-1 forms of different families on one plan warn above silhouette IoU 0.80 (pilot A v2: forms against their own plan's yardstick 0.31–0.72; distinct cross-plan pairs up to 0.75; the closest yardstick pair 0.80).
 
 #### Superseded (v1)

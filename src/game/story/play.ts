@@ -11,12 +11,14 @@
  *   which plays at once (one story scene in any region);
  * - `&endgame=1`: a save after the epilogue, with the endgame hub open.
  */
-import { ADVANCED_REGION_IDS, type RegionId } from '../../contracts/ids';
+import { ADVANCED_REGION_IDS, type FormId, type RegionId } from '../../contracts/ids';
 import type { EventCmd } from '../../contracts/story';
 import type { CommandHandler, ScriptEngine, TriggerDef } from '../../engine/script';
 import { startExpedition } from '../../engine/world/travel';
+import { regionPack, regionStarters } from '../campaign/regions';
 import type { SliceGame } from '../slice/game';
 import { registerSliceStory } from '../slice/story';
+import { giftDoneFlag, practiceDoneFlag, welcomeDoneFlag } from '../slice/welcome';
 import { regionStory } from './data';
 import { OPEN_ENDGAME_COMMAND, OPEN_WORLD_ARENA_COMMAND } from './hubScenes';
 import { advanceStory, advanceToEndgame, countForChapter } from './lateSave';
@@ -101,6 +103,14 @@ export function applyStoryTestHooks(
   const areaId = regionStartArea(region);
   if (!areaId) return null;
   g.world.set(startExpedition(g.world.get(), region));
+  // A start past the region's first town (Terrace's arrival is in Stepvale, after Barleygate)
+  // has had that town's welcome, as a player walking in would (owner direction v0.63).
+  if (g.party().length === 0 && regionPack(region)?.def.hubArea !== areaId) {
+    g.chooseStarter(regionStarters(region).choices[0] as FormId, region);
+    const f = g.flags.get() as Record<string, boolean | number>;
+    for (const flag of [practiceDoneFlag(region), giftDoneFlag(region), welcomeDoneFlag(region)])
+      f[flag] = true;
+  }
   return { areaId };
 }
 
