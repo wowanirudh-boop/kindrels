@@ -8,6 +8,7 @@
  * crossed mid-step, and a warp or gate places the player and lets the next step start in
  * the same update.
  */
+import { TILE_FLAGS } from '../../../contracts/area';
 import type { AreaId } from '../../../contracts/ids';
 import type { Capability, FlagState } from '../../../contracts/world';
 import {
@@ -30,6 +31,21 @@ import {
 } from '../../../engine/world/format';
 import { blockingObjects } from '../../../engine/world/validate';
 import { afterBlockedStep, SCRIPTED_RETRY_MS } from './npcWalk';
+
+/** Why a step did not start: the step rule's reasons, a closed gate, or a boarding to confirm. */
+export type WorldBlock = StepBlock | 'gate-closed' | 'board';
+
+/** A step from a dry tile onto water (boarding the skiff). */
+export function boards(
+  from: CompiledArea,
+  fx: number,
+  fy: number,
+  to: CompiledArea,
+  tx: number,
+  ty: number,
+): boolean {
+  return (flagsAt(from, fx, fy) & TILE_FLAGS.WATER) === 0 && (flagsAt(to, tx, ty) & TILE_FLAGS.WATER) !== 0;
+}
 
 /** What the player wants at a step boundary. */
 export interface Intent {
@@ -64,7 +80,7 @@ export interface WorldSimListeners {
   /** A finished step (the `step` world event: distance in tiles). */
   stepEnd?(e: { areaId: AreaId; x: number; y: number; distance: number }): void;
   areaChange?(e: AreaChangeEvent): void;
-  blocked?(e: { dir: Direction; reason: StepBlock | 'gate-closed'; gate?: CompiledGate }): void;
+  blocked?(e: { dir: Direction; reason: WorldBlock; gate?: CompiledGate }): void;
 }
 
 export interface WorldSimOptions {
@@ -78,6 +94,13 @@ export interface WorldSimOptions {
   gateOpen?: (gate: CompiledGate) => boolean;
   /** Skate mode when running and the `skate` capability is held. */
   skates?: () => boolean;
+  /**
+   * Ask before boarding (PERFBAL, integrator ruling; speedrun-g bug 6: a Down step off a pier
+   * silently put the player in open water). When it returns true, a step by input from a dry
+   * tile onto water is blocked with reason `board`, so the host can ask "Board the skiff?". A
+   * scripted walk (`walkPath`, which the host uses after Yes) is never asked. Absent: board at once.
+   */
+  askBoard?: () => boolean;
   /**
    * The player has pushed into an NPC at (x, y) of `area` for `YIELD_AFTER_MS` (track NPC-CORE):
    * a wandering NPC may swap places, walking to the player's tile over `durationMs`. True when
@@ -144,7 +167,9 @@ export class WorldSim {
   private readonly blockerSets = new Map<AreaId, { area: CompiledArea; tiles: Set<number> }>();
   private blockers: Set<number>;
   private scripted: ScriptedWalk | null = null;
-  private lastBlock: StepBlock | 'gate-closed' = 'solid';
+  private lastBlock: WorldBlock = 'solid';
+  /** Where the player said No to boarding (`area:x,y:dir`); not asked again there. */
+  private boardDeclined: string | null = null;
   /** The NPC tile the player is pushing into, and since when (sim ms). */
   private pushing: { areaId: AreaId; x: number; y: number; sinceMs: number } | null = null;
   private readonly opts: WorldSimOptions;
@@ -213,6 +238,15 @@ export class WorldSim {
     const before = this.scripted;
     this.scripted = { path, i: 0, tries: 0, waitMs: 0, done };
     before?.done();
+  }
+
+  /** The player said No to boarding facing `dir` here: holding the key does not ask again. */
+  declineBoard(dir: Direction): void {
+    this.boardDeclined = this.boardKey(dir);
+  }
+
+  private boardKey(dir: Direction): string {
+    return `${this.area.meta.id}:${this.x},${this.y}:${dir}`;
   }
 
   get scriptedWalk(): boolean {
@@ -366,6 +400,17 @@ export class WorldSim {
       listeners?.blocked?.({ dir, reason: 'gate-closed', gate });
       return false;
     }
+
+    if (
+      this.scripted === null &&
+      this.opts.askBoard?.() &&
+      boards(this.area, this.x, this.y, area, r.x, r.y)
+    ) {
+      this.lastBlock = 'board';
+      if (this.boardDeclined !== this.boardKey(dir)) listeners?.blocked?.({ dir, reason: 'board' });
+      return false;
+    }
+    this.boardDeclined = null;
 
     if (crossing) {
       const from = this.area.meta.id;

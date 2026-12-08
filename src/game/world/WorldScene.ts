@@ -151,6 +151,8 @@ export class WorldScene extends Phaser.Scene {
         this.systems
           ? this.systems.gateOpen(g, this.sim.area)
           : !g.opensWhen || Boolean(data.flags?.()[g.opensWhen]),
+      // With the systems attached, stepping onto water asks "Board the skiff?" first (PERFBAL).
+      askBoard: () => this.systems !== null,
       // A wandering NPC in the way swaps places with the player (track NPC-CORE).
       yieldTile: (area, x, y, from, ms) =>
         !this.systems?.busy() && this.walks.yieldTo(area.meta.id, x, y, from.x, from.y, ms),
@@ -238,6 +240,7 @@ export class WorldScene extends Phaser.Scene {
       npcAt: (x, y) => this.walks.at(this.sim.area.meta.id, x, y),
       npcPlace: (id) => this.walks.place(this.sim.area.meta.id, id),
       walkPlayer: (path) => new Promise((resolve) => this.sim.walkPath(path, resolve)),
+      declineBoard: (dir) => this.sim.declineBoard(dir),
       emote: (id, emote, ms) => this.emote(id, emote, ms),
       camera: (c) => this.panCamera(c),
       enterActor: (id, from, steps) => this.enterActor(id, from, steps),

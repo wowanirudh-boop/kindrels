@@ -36,7 +36,10 @@ export const SCRIPTED_RETRY_MS = 250;
 export const SCRIPTED_RETRIES = 4;
 
 /** After a blocked scripted step: retry while another actor is in the way (it may move on), else skip. */
-export function afterBlockedStep(reason: StepBlock | 'gate-closed', tries: number): 'retry' | 'skip' {
+export function afterBlockedStep(
+  reason: StepBlock | 'gate-closed' | 'board',
+  tries: number,
+): 'retry' | 'skip' {
   return reason === 'occupied' && tries < SCRIPTED_RETRIES ? 'retry' : 'skip';
 }
 

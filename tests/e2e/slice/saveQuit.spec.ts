@@ -71,6 +71,13 @@ test('save and quit on water, then Continue, draws the world afloat', async ({ p
   await inWorld(page);
   // South of the boardwalk is open water (stiltmoor.area.ts).
   for (let i = 0; i < 10 && Number(await page.evaluate(() => window.__kindrelsWorld?.state().y)) < 18; i++) {
+    // Stepping off the boardwalk asks "Board the skiff?" (PERFBAL): answer Yes.
+    const board = page.locator('.kr-textbox__choices button', { hasText: /^Yes$/ });
+    if (await board.count()) {
+      await board.click();
+      await page.waitForTimeout(400);
+      continue;
+    }
     await page.keyboard.down('ArrowDown');
     await page.waitForTimeout(250);
     await page.keyboard.up('ArrowDown');
