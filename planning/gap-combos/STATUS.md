@@ -27,7 +27,7 @@ Track COMBOS (owner direction, 8 Dec 2026: close every gap between the GDD and t
 - Combo mastery training (the PlayerCombo `masteryPts` grows by use in `applyBattle`) has no visible effect yet; no GDD number says what it does.
 - Longer chains and cooperative combo creation (GDD: open).
 - A dedicated workshop sprite/tile; the coach uses the generic townsfolk look.
-- The starters' early learnsets: Brimbub has no basic recipe before level 20, Puffwick none before 20, Dripseed one at level 5. Recipes are content (`content/combos/basic.ts`); a content pass could give each starter an early recipe.
+- The starters' early learnsets: checked at levels 5, 12 and 20, Brimbub and Puffwick have no basic recipe at 5 or 12 (their first at 20); Dripseed has one at level 5. Recipes are content (`content/combos/basic.ts`); a content pass could give each starter an early recipe.
 - Balance: NPC combo kits change late-game NPC strength (kit ≥4: k ≥ 2 for hall masters on Normal, k = 0 for rivals and champions outside the first leg). No balance target test failed; the balance track should re-measure.
 
 ## Integrator ruling needed
