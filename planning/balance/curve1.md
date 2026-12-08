@@ -66,7 +66,17 @@ T25's curve put the simulated player at each hall's own level, with a full team 
 
 ## The harness rerun
 
-The difficulty curves, early routes and naive check are rerun in [`curve1-results.md`](curve1-results.md). The first-leg ease only touches k = 0 trainers up to story position 200, so the curves change only in the k = 0 halls rows.
+The difficulty curves, early routes and naive check are rerun in [`curve1-results.md`](curve1-results.md) (full scale, 2,151 s, 0 errors). The first-leg ease only touches k = 0 trainers up to story position 200, so only the k = 0 first-hall rows move:
+
+- **Tidewater hall 1, from P6 to now:** foe AI tier 2 → 1, levels 10/10 → 8/8. The sim player's win rate stays at 92–100% (it already arrived at the hall's level).
+- **The TC9 summary is identical to P6's** ([`p6-results.md`](p6-results.md)):
+  - Normal, strategist: halls 3 of 8, championship 0 of 24.
+  - Normal, expert: halls 6 of 8, championship 7 of 24.
+  - Casual on Casual: 6 of 32.
+  - Casual on Master: 0 of 8.
+  
+  The championship shortfalls reported for P6 are unchanged and outside this track.
+- **Early routes (§9):** 57 of 312 starter-against-wild matchups are still flagged. That check measures wild battles one on one, which this track did not change. The naive player gets through those habitats with its two catches and the grind budget.
 
 ## Not solved, for the integrator
 
