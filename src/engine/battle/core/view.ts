@@ -220,6 +220,19 @@ export function buildSideView(
       rosterSize: foe.roster.length,
       cp: foe.cp,
       ...(setup.actionsPerTurn ? { actionsPerTurn: setup.actionsPerTurn[foeOf(side)] } : {}),
+      // Seen on the field: how often the foe switched, and when each foe Kindrel came out.
+      ...(state.switchLimits
+        ? {
+            switchLimit: {
+              left: switchesLeft(state, foeOf(side)),
+              max: SWITCH_RULES.MAX_VOLUNTARY,
+              settling: foe.active.map((i) => {
+                const ks = i === null ? undefined : foe.roster[i];
+                return ks ? settleLeft(state, ks) : 0;
+              }),
+            },
+          }
+        : {}),
     },
     field: {
       weather: WEATHER_TO_FIELD[currentWeather(state.field)],

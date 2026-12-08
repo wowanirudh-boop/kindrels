@@ -16,6 +16,7 @@ import { REDUCED_MAX_MS } from '../ui/kit/tokens';
 import { paintFrame, STILL } from '../world/render/actors/paint';
 import { lookFor, lookKey } from '../world/render/actors/resolve';
 import { loadTrainerIndex, npcLook } from '../world/render/actors/stage';
+import { canvasImage, css, roundRectPath } from './canvasShapes';
 import type { BattleLayout, Rect } from './layout';
 import { BUST_CROP, PORTRAIT_IN_MS, PORTRAIT_OUT_MS, type PortraitTrainer, portraitSlots } from './portrait';
 import type { BattleScene, Motion } from './scene';
@@ -147,24 +148,29 @@ export class TrainerPortraits {
     const scene = this.d.scene;
     const r = scene.toCss(b.slot);
     const k = this.viewport?.k ?? 1;
-    const g = scene.add.graphics();
     const rad = Math.min(14 * k, r.w * 0.08);
     const edge = Math.max(1.5, 2 * k);
-    // A paper card with a deeper band at the foot, so the cropped figure stands in a frame.
-    g.fillStyle(CARD.fill, 1).fillRoundedRect(0, 0, r.w, r.h, rad);
-    g.fillStyle(CARD.band, 1).fillRoundedRect(0, r.h * 0.72, r.w, r.h * 0.28, {
-      tl: 0,
-      tr: 0,
-      bl: rad,
-      br: rad,
+    // A paper card with a deeper band at the foot, so the cropped figure stands in a frame. Card
+    // and frame are painted with Canvas 2D, so their corners stay smooth (PERFBAL).
+    const g = canvasImage(scene, 'bust-card', 0, 0, r.w, r.h, (ctx) => {
+      roundRectPath(ctx, 0, 0, r.w, r.h, rad);
+      ctx.fillStyle = css(CARD.fill);
+      ctx.fill();
+      roundRectPath(ctx, 0, r.h * 0.72, r.w, r.h * 0.28, [0, 0, rad, rad]);
+      ctx.fillStyle = css(CARD.band);
+      ctx.fill();
     });
     const key = bustTexture(scene, b.look, bakeScale(r.h));
     // The texture has the card's aspect, so the cropped figure fills it edge to edge; the frame
     // drawn over it hides the cut at the foot.
     const img = scene.add.image(r.w / 2, r.h, key).setOrigin(0.5, 1);
     img.setScale(r.h / img.height);
-    const frame = scene.add.graphics();
-    frame.lineStyle(edge, CARD.edge, 1).strokeRoundedRect(0, 0, r.w, r.h, rad);
+    const frame = canvasImage(scene, 'bust-frame', 0, 0, r.w, r.h, (ctx) => {
+      roundRectPath(ctx, edge / 2, edge / 2, r.w - edge, r.h - edge, Math.max(0, rad - edge / 2));
+      ctx.lineWidth = edge;
+      ctx.strokeStyle = css(CARD.edge);
+      ctx.stroke();
+    });
     const c = scene.add.container(r.x, r.y, [g, img, frame]).setDepth(DEPTH);
     this.shownRects.set(this.busts.indexOf(b), r);
     return c;

@@ -68,6 +68,33 @@ function challenge(speaker: string, def: TrainerDef): Cmd {
   return { cmd: 'say', speaker, lines: [CHALLENGE_LINE, def.intro.join(' ')] };
 }
 
+/** Set once the player has been told how a double battle works (PERFBAL). */
+export const DOUBLES_EXPLAINED_FLAG = 'doubles-explained';
+
+/**
+ * Said before the player's first double battle with a trainer (PERFBAL, integrator follow-up;
+ * speedrun-g: Upriver Mill Hall opened with double battles and no word on how they work).
+ */
+export const DOUBLES_INTRO: readonly string[] = [
+  'A double battle: two Kindrels on each side at once.',
+  'Pick a move for each of yours, then a target. Tags show which foe a move hits hard.',
+];
+
+/** The doubles explanation, once, before a doubles trainer's battle; nothing for singles. */
+function doublesIntro(def: Pick<TrainerDef, 'format'>): Cmd[] {
+  if (def.format !== 'doubles') return [];
+  return [
+    ifCmd(
+      DOUBLES_EXPLAINED_FLAG,
+      [],
+      [
+        { cmd: 'say', lines: [...DOUBLES_INTRO] },
+        { cmd: 'setFlag', flag: DOUBLES_EXPLAINED_FLAG },
+      ],
+    ),
+  ];
+}
+
 /** An area id as a place name: `delta-crown-arena` → `Delta Crown Arena`. */
 function placeName(areaId: string): string {
   return areaId
@@ -110,9 +137,10 @@ function trainerTrigger(def: TrainerDef, p: TrainerPlacement, region: RegionId):
   const master = hall?.hallMasterId === def.id;
   const beaten = trainerDefeatedFlag(def.id) as string;
   const fight: Cmd[] = master
-    ? [{ cmd: HALL_COMMAND, hall: hall?.id }]
+    ? [...doublesIntro(def), { cmd: HALL_COMMAND, hall: hall?.id }]
     : [
         challenge(speaker, def),
+        ...doublesIntro(def),
         {
           cmd: 'battle',
           trainer: def.id,
@@ -246,6 +274,7 @@ export function campaignSightTriggers(lookup: (areaId: string) => CompiledArea |
       script: [
         { cmd: 'emote', actor, emote: '!' },
         challenge(speaker, def),
+        ...doublesIntro(def),
         {
           cmd: 'battle',
           trainer: def.id,

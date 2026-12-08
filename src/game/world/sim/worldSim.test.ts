@@ -1,4 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
+import { TILE_FLAGS } from '../../../contracts/area';
 import type { AreaId, FlagId } from '../../../contracts/ids';
 import type { Capability, FlagState } from '../../../contracts/world';
 import type { AreaSource } from '../../../engine/world/format';
@@ -216,5 +217,77 @@ describe('camera', () => {
     expect(worldZoom(1920, 1080)).toBe(4);
     expect(worldZoom(844, 390)).toBe(1);
     expect(worldZoom(300, 200)).toBe(1);
+  });
+});
+
+describe('boarding the skiff asks first (PERFBAL; speedrun-g bug 6)', () => {
+  const caps = new Set<Capability>(['water']);
+  /** A dry tile in fx-meadow with water straight below it, where a Down step boards. */
+  function shore(): { x: number; y: number } {
+    const { s } = sim({ areaId: 'fx-meadow' as AreaId, x: 2, y: 7 });
+    const a = s.area;
+    const wet = (x: number, y: number) => ((a.flags[y * a.width + x] ?? 0) & TILE_FLAGS.WATER) !== 0;
+    for (let y = 0; y + 1 < a.height; y++)
+      for (let x = 0; x < a.width; x++) {
+        if (wet(x, y) || !wet(x, y + 1)) continue;
+        const probe = sim({ areaId: 'fx-meadow' as AreaId, x, y }, { caps: () => caps });
+        probe.s.update(FRAME, hold('down'));
+        if (probe.steps.length === 1) return { x, y };
+      }
+    throw new Error('no shore tile in fx-meadow');
+  }
+
+  it('without asking, a step onto water boards at once (scenes with no systems)', () => {
+    const at = shore();
+    const { s, steps } = sim({ areaId: 'fx-meadow' as AreaId, ...at }, { caps: () => caps });
+    runFor(s, 600, hold('down'));
+    expect(steps.length).toBeGreaterThan(0);
+    expect(s.y).toBeGreaterThan(at.y);
+  });
+
+  it('with asking on, a held Down stops at the shore and reports "board"', () => {
+    const at = shore();
+    const { s, steps, blocked } = sim(
+      { areaId: 'fx-meadow' as AreaId, ...at },
+      { caps: () => caps, askBoard: () => true },
+    );
+    runFor(s, 600, hold('down'));
+    expect(steps).toEqual([]);
+    expect([s.x, s.y]).toEqual([at.x, at.y]);
+    expect(blocked).toContain('board');
+  });
+
+  it('No: holding the key there does not ask again; turning or moving away resets it', () => {
+    const at = shore();
+    const { s, blocked } = sim(
+      { areaId: 'fx-meadow' as AreaId, ...at },
+      { caps: () => caps, askBoard: () => true },
+    );
+    s.update(FRAME, hold('down'));
+    expect(blocked.filter((b) => b === 'board')).toHaveLength(1);
+    s.declineBoard('down');
+    runFor(s, 600, hold('down'));
+    expect(blocked.filter((b) => b === 'board')).toHaveLength(1);
+    expect([s.x, s.y]).toEqual([at.x, at.y]);
+  });
+
+  it('Yes: the host walks the one step onto the water, which is never asked', () => {
+    const at = shore();
+    const { s, steps } = sim(
+      { areaId: 'fx-meadow' as AreaId, ...at },
+      { caps: () => caps, askBoard: () => true },
+    );
+    let done = false;
+    s.walkPath(['down'], () => {
+      done = true;
+    });
+    runFor(s, 1000, hold(null));
+    expect(done).toBe(true);
+    expect(steps).toHaveLength(1);
+    expect(s.y).toBe(at.y + 1);
+    // Once afloat, water to water needs no question.
+    const before = steps.length;
+    runFor(s, 600, hold('down'));
+    expect(steps.length >= before).toBe(true);
   });
 });

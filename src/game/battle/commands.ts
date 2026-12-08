@@ -29,6 +29,7 @@ import { domLayer, focusable, focusId } from '../ui/kit/focusDom';
 import type { Kit } from '../ui/kit/kit';
 import { typeChip } from '../ui/types/chip';
 import { TYPE_STYLES } from '../ui/types/typeStyle';
+import { combineHints, defaultMoveId, type HintKind } from './hints';
 import type { BattleHud } from './hud';
 import { type CommandOption, slotLabel, switchLimitReason, type TargetChoice } from './options';
 import type { BattleScene } from './scene';
@@ -470,10 +471,10 @@ export class CommandPanel {
     return move.description ? `${head}: ${move.description}` : head;
   }
 
-  private optionMeta(o: CommandOption, foeTypes?: readonly TypeId[]): (Node | null)[] {
+  private optionMeta(o: CommandOption, foes: readonly (readonly TypeId[])[] = []): (Node | null)[] {
     const move = o.moveId ? this.d.data.moves.get(o.moveId) : undefined;
     const damaging = move ? move.category !== 'status' : o.group === 'combo';
-    const hint = damaging ? this.hint(o.type, foeTypes) : null;
+    const hint = damaging ? this.cardHint(o.type, foes) : null;
     const power = move && move.category !== 'status' && move.power ? move.power : null;
     return [
       o.type ? typeChip(o.type) : null,
@@ -539,9 +540,25 @@ export class CommandPanel {
   }
 
   /** The foe's types when there is exactly one able foe (for hints before a target is chosen). */
-  private soleFoeTypes(): readonly TypeId[] | undefined {
-    const foes = this.builder?.view.foe.active.filter((f) => f && f.hpPct > 0) ?? [];
-    return foes.length === 1 ? foes[0]?.types : undefined;
+  /** The types of every live foe: one in singles, up to two in doubles. */
+  private liveFoeTypes(): (readonly TypeId[])[] {
+    const foes = this.builder?.view.foe.active ?? [];
+    return foes.filter((f) => f && f.hpPct > 0).map((f) => f?.types ?? []);
+  }
+
+  /**
+   * A card's tag against every live foe (PERFBAL, speedrun-g: doubles cards had none). Foes that
+   * agree give their verdict; foes that disagree give the best, as "▲ Strong vs one".
+   */
+  private cardHint(
+    type: TypeId | undefined,
+    foes: readonly (readonly TypeId[])[],
+  ): { text: string; kind: HintKind } | null {
+    if (foes.length === 1) return this.hint(type, foes[0]);
+    const c = combineHints(foes.map((def) => this.hint(type, def)?.kind ?? null));
+    if (!c) return null;
+    if (!c.mixed) return { text: bt(`hint.${c.kind}` as 'hint.strong'), kind: c.kind };
+    return { text: bt(`hint.${c.kind}One` as 'hint.strongOne'), kind: c.kind };
   }
 
   private renderRoot(i: number): HTMLElement[] {
@@ -628,7 +645,7 @@ export class CommandPanel {
     const b = this.builder as TurnBuilder;
     const options = b.options(m.i, m.group);
     const chosen = b.entry(m.i)?.option.id;
-    const foeTypes = this.soleFoeTypes();
+    const foeTypes = this.liveFoeTypes();
     const slot = b.slotOf(m.i);
     const prompt = this.d.hud.currentPrompt();
     const make = (o: CommandOption) => {
@@ -672,26 +689,26 @@ export class CommandPanel {
    * The option the Fight list focuses first (FIX2; playtests: it opened on a status Move such as
    * Stare Down): the Kindrel's last chosen Move if it can still be used, else its strongest usable
    * damaging Move, weighed by the type hint the player can already see. Undefined: the first.
+   * The last Move is kept only while its tag against the foes now on the field is not Weak or
+   * No effect (PERFBAL, speedrun-g: holding Enter repeated a Weak move into a new foe and lost
+   * fights that the tags would have won).
    */
   private defaultMove(
     i: number,
     options: readonly CommandOption[],
-    foeTypes: readonly TypeId[] | undefined,
+    foeTypes: readonly (readonly TypeId[])[],
   ): string | undefined {
-    const usable = options.filter((o) => !o.disabledReason);
     const me = (this.builder as TurnBuilder).actor(i);
     const last = me ? this.lastMove.get(String(me.uid)) : undefined;
-    if (last && usable.some((o) => o.id === last)) return last;
-    let best: { id: string; score: number } | undefined;
-    for (const o of usable) {
-      const move = o.moveId ? this.d.data.moves.get(o.moveId) : undefined;
-      if (!move || move.category === 'status' || !move.power) continue;
-      const hint = this.hint(o.type, foeTypes)?.kind;
-      const factor = hint === 'strong' ? 2 : hint === 'weak' ? 0.5 : hint === 'none' ? 0 : 1;
-      const score = move.power * factor;
-      if (!best || score > best.score) best = { id: o.id, score };
-    }
-    return best?.id;
+    const candidates = options
+      .filter((o) => !o.disabledReason)
+      .map((o) => {
+        const move = o.moveId ? this.d.data.moves.get(o.moveId) : undefined;
+        const power = move && move.category !== 'status' ? move.power : 0;
+        const kind = this.cardHint(o.type, foeTypes)?.kind;
+        return { id: o.id, power, ...(kind ? { kind } : {}) };
+      });
+    return defaultMoveId(candidates, last);
   }
 
   private renderCalls(m: Extract<Mode, { m: 'calls' }>): HTMLElement[] {

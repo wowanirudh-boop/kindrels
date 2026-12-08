@@ -36,7 +36,10 @@ export const SCRIPTED_RETRY_MS = 250;
 export const SCRIPTED_RETRIES = 4;
 
 /** After a blocked scripted step: retry while another actor is in the way (it may move on), else skip. */
-export function afterBlockedStep(reason: StepBlock | 'gate-closed', tries: number): 'retry' | 'skip' {
+export function afterBlockedStep(
+  reason: StepBlock | 'gate-closed' | 'board',
+  tries: number,
+): 'retry' | 'skip' {
   return reason === 'occupied' && tries < SCRIPTED_RETRIES ? 'retry' : 'skip';
 }
 
@@ -150,6 +153,11 @@ export interface NpcWalkWorld {
   paused?(): boolean;
   /** The seed of the wanderers' rolls (default 0). */
   seed?: number;
+  /**
+   * Whether the standing NPC `id` steps aside for the player like a wanderer (PERFBAL; speedrun-g:
+   * a beaten trainer stood on a 1-tile beach path). The scene answers true for beaten trainers.
+   */
+  mayYield?(areaId: AreaId, id: string): boolean;
 }
 
 interface Walk {
@@ -229,14 +237,21 @@ export class NpcWalks {
   }
 
   /**
-   * The player pushes into a wanderer standing at (x, y) of `areaId` from (fromX, fromY): the
-   * wanderer swaps places with the player, walking to the player's tile over `durationMs` (the
+   * The player pushes into a wanderer (or an NPC `mayYield` lets step aside, such as a beaten
+   * trainer) standing at (x, y) of `areaId` from (fromX, fromY): the NPC swaps places with the player, walking to the player's tile over `durationMs` (the
    * playtest complaint "NPCs block the road"). False, and nothing changes, when no idle
    * wanderer stands there.
    */
   yieldTo(areaId: AreaId, x: number, y: number, fromX: number, fromY: number, durationMs: number): boolean {
-    const n = [...(this.live.get(areaId)?.values() ?? [])].find((m) => m.x === x && m.y === y);
-    if (!n || !this.wanderers.has(n) || n.walk) return false;
+    let n = [...(this.live.get(areaId)?.values() ?? [])].find((m) => m.x === x && m.y === y);
+    if (!n) {
+      // An NPC not yet moved stands on its authored tile.
+      const o = this.world.lookup(areaId)?.objects.find((m) => m.kind === 'npc' && m.x === x && m.y === y);
+      const at = o ? this.npc(areaId, o.id) : undefined;
+      if (at && at.x === x && at.y === y) n = at;
+    }
+    if (!n || n.walk) return false;
+    if (!this.wanderers.has(n) && !this.world.mayYield?.(areaId, n.id)) return false;
     const dx = fromX - x;
     const dy = fromY - y;
     if (Math.abs(dx) + Math.abs(dy) !== 1) return false;

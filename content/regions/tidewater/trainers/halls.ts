@@ -34,6 +34,8 @@ const NEAR = [10, 10] as const;
 
 export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = [
   // --- 1. Stiltmoor Hall: water and grass ---
+  // PERFBAL: juniors 30 below their first bands, master 170–180 (plan.ts), and Osk leads with
+  // Langlet, not Folihop (Air/Grass walled the Grass starter): naive first-hall wins 83% → 100%.
   trainer({
     id: 'tidewater-master-garrow',
     name: 'Nell Garrow',
@@ -55,7 +57,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = [
     name: 'Lio',
     title: 'Ferryhand',
     role: 'route',
-    rel: [140, 170],
+    rel: [110, 140],
     story: H1.story,
     ai: 'aggressor',
     team: ['bobspin', 'elmsprig'],
@@ -69,7 +71,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = [
     name: 'Mags',
     title: 'Reed-cutter',
     role: 'route',
-    rel: [150, 180],
+    rel: [120, 150],
     story: H1.story,
     ai: 'defensive',
     team: ['nookfern', 'langlet'],
@@ -83,10 +85,10 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = [
     name: 'Osk',
     title: 'Tide-watcher',
     role: 'route',
-    rel: [130, 160],
+    rel: [100, 130],
     story: H1.story,
     ai: 'adaptive',
-    team: ['folihop', 'bullfry'],
+    team: ['langlet', 'bullfry'],
     intro: 'I log every tide in this hall. You are not on the chart yet.',
     defeat: 'Noted. High water, your favour.',
     after: 'High water today. Garrow likes high water.',

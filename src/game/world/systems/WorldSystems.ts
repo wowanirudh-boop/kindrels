@@ -110,6 +110,8 @@ export interface WorldHost {
   walkPlayer(path: readonly Direction[]): Promise<void>;
   /** Turns the player. */
   facePlayer(dir: Direction): void;
+  /** The player said No to boarding facing `dir`: the movement system does not ask again there. */
+  declineBoard?(dir: Direction): void;
   /**
    * Shows `emote` (such as "!") over the NPC `id` of the current area for `ms`; resolves when it
    * is gone. Hosts without it only wait.
@@ -217,6 +219,10 @@ export const WORLD_TEXT = {
   gateLocked: 'The way back stays shut until this expedition is complete.',
   gateNotOpen: 'The travel desk at the university arranges journeys from here.',
   gateFlag: 'The way is closed for now.',
+  /** Stepping from dry land onto water with the skiff (PERFBAL; speedrun-g bug 6). */
+  boardAsk: 'Board the skiff?',
+  boardYes: 'Yes',
+  boardNo: 'No',
   found: (itemName: string) => `Found ${itemName}.`,
   foundMany: (itemName: string, n: number) => `Found ${itemName} ×${n}.`,
   received: (itemName: string, n: number) =>
@@ -446,7 +452,11 @@ export class WorldSystems {
   }
 
   /** The movement system was blocked; a closed gate says why, once per approach. */
-  onBlocked(e: { reason: string; gate?: CompiledGate }): void {
+  onBlocked(e: { reason: string; gate?: CompiledGate; dir?: Direction }): void {
+    if (e.reason === 'board') {
+      this.askBoard(e.dir);
+      return;
+    }
     if (e.reason !== 'gate-closed' || !e.gate || this.busy()) return;
     if (this.closedGateShown === e.gate.id) return;
     this.closedGateShown = e.gate.id;
@@ -459,6 +469,24 @@ export class WorldSystems {
           ? WORLD_TEXT.gateFlag
           : WORLD_TEXT.gateNotOpen);
     void this.during(() => this.o.ui.say(undefined, [text]));
+  }
+
+  /**
+   * A step from dry land onto water asks first (PERFBAL, integrator ruling; speedrun-g bug 6: a
+   * Down step off a pier silently put the player in open water). Yes walks the one step onto the
+   * water; No keeps the player ashore, and holding the key there does not ask again.
+   */
+  private askBoard(dir: Direction | undefined): void {
+    if (!dir || this.busy()) return;
+    void this.during(async () => {
+      const i = await this.o.ui.choose(
+        undefined,
+        [WORLD_TEXT.boardAsk],
+        [WORLD_TEXT.boardYes, WORLD_TEXT.boardNo],
+      );
+      if (i === 0) await this.walkPlayer([dir]);
+      else this.o.host.declineBoard?.(dir);
+    });
   }
 
   // ---- Interaction -----------------------------------------------------------------------

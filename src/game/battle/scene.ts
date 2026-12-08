@@ -18,6 +18,7 @@ import { displayHeightOf } from '../art/kindrel/display';
 import { createKindrelSprite, type PhaserKindrelSprite } from '../art/kindrel/KindrelSprite';
 import { CLIP_MS, HIDING_CLIPS } from '../art/kindrel/pose';
 import { REDUCED_MAX_MS } from '../ui/kit/tokens';
+import { canvasImage, css, ellipsePath } from './canvasShapes';
 import { STUB_ARTS, type StubArt } from './fixtures';
 import type { BattleLayout, Rect, StageBox } from './layout';
 import { facingOf, type Placement, type StageSide, stageSprite } from './staging';
@@ -59,8 +60,10 @@ interface SlotSprite {
 const key = (side: SideId, slot: number) => `${side}:${slot}`;
 
 export class BattleScene extends Phaser.Scene {
-  private bg!: Phaser.GameObjects.Graphics;
-  private rings!: Phaser.GameObjects.Graphics;
+  /** The field (sky, ground, pads), painted with Canvas 2D so its edges stay smooth (PERFBAL). */
+  private bg: Phaser.GameObjects.Image | null = null;
+  /** The target rings in doubles, likewise. */
+  private rings: Phaser.GameObjects.Image | null = null;
   private layout: BattleLayout | null = null;
   private viewport: Viewport | null = null;
   private readonly sprites = new Map<string, SlotSprite>();
@@ -73,9 +76,11 @@ export class BattleScene extends Phaser.Scene {
   }
 
   create(): void {
-    this.bg = this.add.graphics().setDepth(-10);
-    this.rings = this.add.graphics().setDepth(-5);
+    this.bg = null;
+    this.rings = null;
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.bg = null;
+      this.rings = null;
       for (const s of this.sprites.values()) s.destroy();
       this.sprites.clear();
     });
@@ -124,21 +129,32 @@ export class BattleScene extends Phaser.Scene {
   private drawBackground(): void {
     const l = this.layout as BattleLayout;
     const v = this.viewport as Viewport;
-    const g = this.bg;
-    g.clear();
     const W = v.cssW;
     const H = v.cssH;
-    g.fillStyle(FIELD_COLOURS.sky, 1).fillRect(0, 0, W, H);
     const [, horizon] = this.point(0, Math.min(...l.stages.foe.map((b) => b.ground.y)) - 10);
-    g.fillStyle(FIELD_COLOURS.skyBand, 1).fillRect(0, horizon - 24 * v.k, W, 24 * v.k);
-    g.fillStyle(FIELD_COLOURS.ground, 1).fillRect(0, horizon, W, H - horizon);
-    for (const b of [...l.stages.foe, ...l.stages.player]) {
+    const pads = [...l.stages.foe, ...l.stages.player].map((b) => {
       const [gx, gy] = this.point(b.ground.x, b.ground.y);
       const rw = Math.max(40, b.w * 0.78) * v.k;
       const rh = Math.max(10, b.w * 0.12) * v.k;
-      g.fillStyle(FIELD_COLOURS.pad, 1).fillEllipse(gx, gy - rh * 0.15, rw, rh);
-      g.lineStyle(Math.max(1, 1.5 * v.k), FIELD_COLOURS.padEdge, 1).strokeEllipse(gx, gy - rh * 0.15, rw, rh);
-    }
+      return { gx, gy: gy - rh * 0.15, rw, rh };
+    });
+    this.bg?.destroy();
+    this.bg = canvasImage(this, 'field', 0, 0, W, H, (ctx) => {
+      ctx.fillStyle = css(FIELD_COLOURS.sky);
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = css(FIELD_COLOURS.skyBand);
+      ctx.fillRect(0, horizon - 24 * v.k, W, 24 * v.k);
+      ctx.fillStyle = css(FIELD_COLOURS.ground);
+      ctx.fillRect(0, horizon, W, H - horizon);
+      for (const p of pads) {
+        ellipsePath(ctx, p.gx, p.gy, p.rw, p.rh);
+        ctx.fillStyle = css(FIELD_COLOURS.pad);
+        ctx.fill();
+        ctx.lineWidth = Math.max(1, 1.5 * v.k);
+        ctx.strokeStyle = css(FIELD_COLOURS.padEdge);
+        ctx.stroke();
+      }
+    }).setDepth(-10);
   }
 
   /** Places a Kindrel in a slot (replacing what was there); resolves when its art is shown. */
@@ -225,19 +241,31 @@ export class BattleScene extends Phaser.Scene {
 
   /** Rings under the valid targets' pads (targeting in doubles). */
   highlight(refs: readonly { side: SideId; slot: number }[]): void {
-    const g = this.rings;
-    g.clear();
+    this.rings?.destroy();
+    this.rings = null;
     const v = this.viewport;
     if (!v) return;
+    const rings: { gx: number; gy: number; rw: number; rh: number }[] = [];
     for (const r of refs) {
       const b = this.box(r.side, r.slot);
       if (!b) continue;
       const [gx, gy] = this.point(b.ground.x, b.ground.y);
       const rw = Math.max(48, b.w * 0.86) * v.k;
       const rh = Math.max(14, b.w * 0.16) * v.k;
-      g.lineStyle(7 * v.k, FIELD_COLOURS.ringEdge, 1).strokeEllipse(gx, gy - rh * 0.15, rw, rh);
-      g.lineStyle(4 * v.k, FIELD_COLOURS.ring, 1).strokeEllipse(gx, gy - rh * 0.15, rw, rh);
+      rings.push({ gx, gy: gy - rh * 0.15, rw, rh });
     }
+    if (rings.length === 0) return;
+    this.rings = canvasImage(this, 'rings', 0, 0, v.cssW, v.cssH, (ctx) => {
+      for (const p of rings) {
+        ellipsePath(ctx, p.gx, p.gy, p.rw, p.rh);
+        ctx.lineWidth = 7 * v.k;
+        ctx.strokeStyle = css(FIELD_COLOURS.ringEdge);
+        ctx.stroke();
+        ctx.lineWidth = 4 * v.k;
+        ctx.strokeStyle = css(FIELD_COLOURS.ring);
+        ctx.stroke();
+      }
+    }).setDepth(-5);
   }
 
   /** Every visible sprite's placement and drawn bounds, CSS px (tests and screenshots). */

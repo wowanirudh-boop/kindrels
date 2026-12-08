@@ -6,12 +6,14 @@ import { getInput } from '../../platform/input';
 import { installArtRuntime } from '../art/boot';
 import { installUiSounds } from '../audio';
 import { BootScene } from './BootScene';
+import { RENDER_OPTIONS } from './renderOptions';
 
 /** Entry point. Later tracks replace the boot scene with the real scene flow. */
 export const game = new Phaser.Game({
   type: Phaser.AUTO,
   parent: 'game',
   backgroundColor: '#10141c',
+  ...RENDER_OPTIONS,
   scale: { mode: Phaser.Scale.RESIZE, width: window.innerWidth, height: window.innerHeight },
   scene: [BootScene],
 });

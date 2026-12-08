@@ -111,7 +111,8 @@ export const AREA = defineArea({
       id: 'route-sign',
       x: 15,
       y: 35,
-      text: 'Headwater Pass. Ropes needed above the ice shelf.',
+      // PERFBAL (speedrun-g): warn before Cinderfen, the delta's strongest wilds, two maps from the start.
+      text: 'Headwater Pass. Ropes needed above the ice shelf. North: Cinderfen. Its wild Kindrels are far stronger.',
     },
     { kind: 'sign', id: 'hall-sign', x: 35, y: 21, text: 'Headwater Hall: ice.' },
     { kind: 'sign', id: 'cliff-sign', x: 19, y: 11, text: 'The shelf above needs a hooked line.' },
