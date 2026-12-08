@@ -44,7 +44,12 @@ export const SERVICE_NPCS = {
   careFolk: ['visitor', 'resident'],
   clerk: 'shop-clerk',
   storeFolk: ['shopper'],
+  /** The mending house's move coach (track ECON): trains mastery up to the training cap. */
+  coach: 'coach',
 } as const;
+
+/** Where the coach stands in the mending house: by the mat, facing the room. */
+export const COACH_SPOT = { x: 10, y: 7, facing: 'left' as const };
 
 /** The footprint of a service building on the town map: 5 tiles wide, 4 tall. */
 export const BUILDING_W = 5;
@@ -265,6 +270,7 @@ function interior(kind: ServiceKind, o: InteriorOptions): AreaSource {
         facing: 'down',
       },
       ...folk.map((id, i) => ({ kind: 'npc' as const, id, ...(folkSpots[i] as (typeof folkSpots)[number]) })),
+      ...(careHouse ? [{ kind: 'npc' as const, id: SERVICE_NPCS.coach, ...COACH_SPOT }] : []),
       {
         kind: 'sign',
         id: 'notice',

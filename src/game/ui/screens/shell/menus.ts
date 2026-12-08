@@ -8,6 +8,7 @@ import type { ItemId, KindrelUid } from '../../../../contracts/ids';
 import type { ItemDef, ItemKind } from '../../../../contracts/item';
 import { DIFFICULTIES } from '../../../../contracts/trainer';
 import type { Settings } from '../../../../contracts/ui';
+import { sellValue } from '../../../../engine/economy/trade';
 import { walletView } from '../../../../engine/economy/view';
 import { teachFromManual, useHealingItem } from '../../../../engine/progression/items';
 import { SECONDARY_CLASS_MIN_RANK } from '../../../../engine/trainers/classes';
@@ -63,6 +64,19 @@ export function pauseScreen(env: ShellEnv) {
 }
 
 // ---- Bag ----------------------------------------------------------------------------------
+
+/**
+ * The sell price line in the Bag's detail pane (track ECON): what one sells for at a store, or
+ * that it cannot be sold (key items, manuals, traversal items and shop goods).
+ */
+function sellNote(def: ItemDef): HTMLElement {
+  const each = sellValue(def);
+  return h(
+    'p',
+    { class: 'kr-list__meta kr-bag__sell', dataset: { sell: String(each) } },
+    each > 0 ? st('bag.sellsFor', { n: each }) : st('bag.notSold'),
+  );
+}
 
 export const POCKETS = ['orbs', 'recovery', 'held', 'catalysts', 'manuals', 'finds', 'key'] as const;
 export type Pocket = (typeof POCKETS)[number];
@@ -153,6 +167,7 @@ export function bagScreen(ctx: ScreenCtx): ScreenView {
       h('strong', { class: 'kr-bag__name' }, chosen.def.name),
       h('span', { class: 'kr-list__meta' }, st('bag.count', { n: chosen.n })),
       h('p', { class: 'kr-bag__desc' }, chosen.def.description),
+      sellNote(chosen.def),
       b,
       reason ? h('p', { class: 'kr-muted' }, reason) : null,
     );
