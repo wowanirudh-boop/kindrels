@@ -10,6 +10,7 @@
  */
 import type { EventCmd, FlagExpr } from '../../../../src/contracts/story';
 import { setFlag, when, withSpeakerNames } from '../../../story/hub/script';
+import { STARWELL_ROUTE_EVENTS } from '../world/events';
 import { STARWELL_INTRO, STARWELL_STORY_HOOKS } from '../world/scripts';
 import { STARWELL_SCENE_HOOKS } from './hooks';
 import { speakerName } from './names';
@@ -23,6 +24,7 @@ export type StoryWorldTrigger = {
   script: readonly EventCmd[];
 } & (
   | { on: 'enterArea'; areaId: string }
+  | { on: 'enterTile'; areaId: string; rect: readonly [number, number, number, number] }
   | { on: 'interact'; areaId: string; target: string }
   | { on: 'flag'; expr: FlagExpr }
 );
@@ -50,6 +52,9 @@ export function starwellStoryTriggers(o: StoryWorldOptions = {}): StoryWorldTrig
   // The region intro at the gate village (track ENTRY-starwell) rides with the story's world
   // triggers: the region loader keeps only the region's `interact` triggers.
   const out: StoryWorldTrigger[] = [...STARWELL_INTRO];
+  // Something happens on every route (track TOWNLIFE-starwell, `../world/events.ts`); these are
+  // world triggers too, as the region loader keeps only `interact` triggers.
+  out.push(...STARWELL_ROUTE_EVENTS);
   STARWELL_SCENES.forEach((s, i) => {
     const hookId = STARWELL_SCENE_HOOKS[s.id];
     const hook = STARWELL_STORY_HOOKS.find((h) => h.id === hookId);

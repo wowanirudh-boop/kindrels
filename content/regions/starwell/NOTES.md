@@ -105,3 +105,8 @@ Other named NPCs without hooks: `oasis-keeper` (Oasis Rest), `harbourmaster` (Fo
 - **Hub geometry**: Oasis Rest is a crossroads with one seam in each direction, so the first ring (dunes, steppe, salt lake) is open at once and the items then gate the second ring.
 - **Habitat zones are rectangles over the patches**, disjoint within each area so no zone shadows another.
 - **Underground areas** are 2 dark galleries plus one dig chamber each, with the lit antechamber only in the tombs (where the Survey Pick lies).
+- **Town shapes (track TOWNLIFE-starwell)**: each town has its own plan. Wayspring is a walled caravanserai, Oasis Rest a ring round
+  the pool, Canyonmouth a switchback street with a carved ledge, Grassreach a farm town round the sun-clock, Fogwharf a
+  pier town and Starwell three terraces on one avenue. Each town has one more enterable building, hand-drawn service rooms
+  (`world/interiors.ts`), a town quest (`world/quests.ts`) and a scene on every route (`world/events.ts`); see
+  `planning/townlife-starwell/STATUS.md`. The `shots/` images predate this rework.
