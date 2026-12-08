@@ -41,6 +41,7 @@ import { applyBattle } from '../../src/engine/progression/pipeline/applyBattle';
 import { createRng, deriveSeed, fnv1a32 } from '../../src/engine/rng';
 import { buildNpcTeam } from '../../src/engine/trainers';
 import { hallOfTrainer, regionPacks } from '../../src/game/campaign/regions';
+import { HEAL_COMMAND } from '../../src/game/slice/world';
 import { STARTER_LEVEL, starterTrio } from './early';
 import { play } from './sims';
 import { agent } from './teams';
@@ -145,6 +146,8 @@ export function firstLeg(regionId: RegionId): {
   route: TrainerDef[];
   hall: TrainerDef[];
   habitats: HabitatDef[];
+  /** Route trainers met in an area with a camp medic, who rests the team first (PERFBAL). */
+  medicBefore: ReadonlySet<string>;
 } {
   const pack = regionPacks().get(regionId);
   if (!pack) throw new Error(`no region ${regionId}`);
@@ -160,7 +163,22 @@ export function firstLeg(regionId: RegionId): {
     .map((id) => byId.get(id))
     .filter((t): t is TrainerDef => t !== undefined);
   const habitats = pack.habitats.filter((h) => h.method === 'walk').slice(0, 2);
-  return { route, hall, habitats };
+  // Route trainers that stand in an area with a camp medic (`healFolk`: a townsfolk trigger that
+  // runs the heal command; mending house healers are role 'healer' and are not counted).
+  const medicAreas = new Set(
+    pack.triggers
+      .filter(
+        (t) =>
+          t.on === 'interact' &&
+          t.role === 'townsfolk' &&
+          t.script.some((c) => (c as { cmd?: string }).cmd === HEAL_COMMAND),
+      )
+      .map((t) => String(t.areaId)),
+  );
+  const medicBefore = new Set(
+    pack.placements.filter((p) => medicAreas.has(p.areaId as string)).map((p) => p.trainerId as string),
+  );
+  return { route, hall, habitats, medicBefore };
 }
 
 /** A hall trainer's team keeps the hall's type when the first leg cuts it, as in the game. */
@@ -184,7 +202,7 @@ export function naiveLeg(
     noCalls?: boolean;
   } = {},
 ): LegRun {
-  const { route, hall, habitats } = firstLeg(regionId);
+  const { route, hall, habitats, medicBefore } = firstLeg(regionId);
   const rng = createRng(seed);
   const band = bandFor(0);
   let party: Kindrel[] = [newKindrel(starter, STARTER_LEVEL, 'p0', regionId)];
@@ -321,7 +339,8 @@ export function naiveLeg(
       if (ableOf(party).length === 0) party = heal(party);
       wild(habitat);
     }
-    if (heal_ === 'each' || ableOf(party).length === 0) party = heal(party);
+    // A camp medic in the trainer's area rests the team for free on the way (PERFBAL).
+    if (heal_ === 'each' || ableOf(party).length === 0 || medicBefore.has(def.id)) party = heal(party);
     for (;;) {
       if (trainer(def)) break;
       out.routeLosses++;

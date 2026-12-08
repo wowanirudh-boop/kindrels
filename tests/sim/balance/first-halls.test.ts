@@ -1,7 +1,7 @@
 /**
  * Tidewater's and Canopy's first halls for a first-time player (track PERFBAL, integrator
  * ruling 3). With the regions' own starters (STARTERS-CORE) the naive player of curve1 won them
- * within two tries in 83% and 80% of runs (target 87–100%). Retuned at the hall only:
+ * within two tries in 83% and 80% of runs (target 87–100%). Retuned at the hall first:
  * - Tidewater (Stiltmoor Hall): master 190–200 → 170–180, juniors 30 lower, and Osk's Folihop
  *   (Air/Grass, a hard counter to the Grass starter Elmsprig) replaced by Langlet (Water): 100%.
  * - Canopy (Rootfall Hall): master 130–150 → 110–130, juniors to 75–105: 90%. The region's rule

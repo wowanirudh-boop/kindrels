@@ -99,6 +99,9 @@ export const AREA = defineArea({
     // Travellers with tips (track ENTRY-starwell).
     { kind: 'npc', id: 'dune-hiker', x: 24, y: 10, facing: 'down' },
     { kind: 'npc', id: 'pillar-surveyor', x: 45, y: 20, facing: 'left' },
+    // PERFBAL: a caravan medic by the oasis rests the team halfway along the dunes (four trainers
+    // stand between Oasis Rest and Canyonmouth, with no mending house between).
+    { kind: 'npc', id: 'dune-medic', x: 42, y: 10, facing: 'down' },
     // NPC-REGION: living NPCs (gifts, the quest, pickups).
     pickup(2, 26, 'field-orb', { qty: 2 }),
     pickup(54, 1, 'mending-salve', { hidden: true }),
