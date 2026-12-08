@@ -11,14 +11,22 @@
  *   definitions after every load. A returning named trainer battles under its own championship
  *   id (`<id>-championship`), so the authored trainer (a hall master, say) stays as authored.
  * - The player battles one opponent at a time; the state is saved after every result, and the
- *   player may stop between any two battles.
+ *   player may stop between any two battles. Inside an endurance stage (High Council, final
+ *   stage) leaving forfeits the run back to its last checkpoint (track CHAMP, §5 v0.10, v0.56):
+ *   at once when the player picks "Leave", and on the next talk when the game was closed.
+ * - Between battles the player may heal with items from the bag (§5 v0.56), everywhere.
+ * - The five persistent rivals enter the bracket from their careers (§5 v0.9; track CHAMP,
+ *   `../competition/rivalCareer`); the best placed meet the player before or after the champion.
+ * - A won championship goes into the lifetime record of every Kindrel on the winning team
+ *   (§23 v0.46: championships won).
  * - Prizes are settled by the game's settle hub after each battle (`SliceGame.afterBattle`),
  *   so the engine's `onBattleSettled` hook is not used here.
  */
 
 import { completedRegionCount } from '../../contracts/bands';
 import type { BattleFormat, BattleKind } from '../../contracts/battle';
-import type { RegionId, TrainerId } from '../../contracts/ids';
+import type { ItemId, RegionId, TrainerId } from '../../contracts/ids';
+import type { Kindrel } from '../../contracts/kindrel';
 import {
   beginBattle,
   type ChampionshipBattle,
@@ -26,14 +34,18 @@ import {
   type ChampionshipState,
   createChampionship,
   currentBattle,
+  forfeitStage,
+  midEnduranceStage,
   recoveryRules,
   register,
   reportBattle,
 } from '../../engine/competition/championship';
 import { type EntrantSpec, entrantTrainerDef } from '../../engine/competition/entrant';
 import { generateEntrants, REGIONAL_NPC_COUNT, RosterError } from '../../engine/competition/rosterGen';
+import { recordChampionship } from '../../engine/progression/history/history';
 import { regionBand } from '../../engine/world/travel';
 import { CHAMPIONSHIP_SLICE } from '../competition/championshipSlice';
+import { rivalEntrantsFor } from '../competition/rivalCareer';
 import type { SliceGame } from '../slice/game';
 import { hallsComplete } from './halls';
 import { regionPack, regionPacks } from './regions';
@@ -104,7 +116,7 @@ export function ensureChampionship(g: SliceGame, regionId: RegionId): Championsh
     saveSeed: g.save.seed,
     regionFamilies,
     travelFamilies: travel,
-    rivals: [],
+    rivals: rivalEntrantsFor(g, band, k),
     returning: pack.returning.map((r) => ({ trainer: r.trainer, tier: r.tier })),
     names: pack.entrantNames,
     npcCount: REGIONAL_NPC_COUNT,
@@ -149,6 +161,88 @@ export interface RegistrarEnv {
   save(): void;
   /** The final stage is won: the region's championship is complete. */
   complete(regionId: RegionId): void;
+}
+
+/**
+ * Writes a won championship into the lifetime record of each Kindrel that won it (§23 v0.46),
+ * once per Kindrel and title.
+ */
+export function recordTitle(g: SliceGame, regionId: RegionId | 'world', uids: readonly string[]): void {
+  const day = g.world.get().gameDay;
+  const won = new Set(uids);
+  const mark = (k: Kindrel): Kindrel =>
+    won.has(k.uid) && !k.history.championships.some((c) => c.regionId === regionId)
+      ? { ...k, history: recordChampionship(k.history, regionId, day) }
+      : k;
+  g.replaceKindrels([...g.party(), ...g.stored()].filter((k) => won.has(k.uid)).map(mark));
+}
+
+/** The healing items in the bag, with counts. */
+function healingItems(g: SliceGame): { id: ItemId; name: string; n: number }[] {
+  return (Object.entries(g.items()) as [ItemId, number][])
+    .filter(([id, n]) => n > 0 && g.db.items.get(id)?.kind === 'healing')
+    .map(([id, n]) => ({ id, name: g.db.items.get(id)?.name ?? id, n }));
+}
+
+/**
+ * Item healing between championship battles (§5 v0.56): pick a Kindrel, then an item; repeats
+ * until the player is done. Free recovery is not given here.
+ */
+export async function healWithItems(env: RegistrarEnv): Promise<void> {
+  const g = env.game;
+  for (;;) {
+    const items = healingItems(g);
+    if (items.length === 0) {
+      await env.say(REGISTRAR, ['You have no healing items left.']);
+      return;
+    }
+    const party = g.party();
+    const names = party.map((k) => {
+      const name = k.nickname ?? g.db.forms.get(k.formId)?.name ?? k.formId;
+      return `${name} ${Math.max(0, k.hp)}/${g.maxHp(k)}`;
+    });
+    const who = await env.choose(REGISTRAR, ['Which Kindrel?'], [...names, 'Done']);
+    const k = party[who];
+    if (!k) return;
+    const pick = await env.choose(
+      REGISTRAR,
+      ['Which item?'],
+      [...items.map((i) => `${i.name} ×${i.n}`), 'Back'],
+    );
+    const item = items[pick];
+    if (!item) continue;
+    const r = g.useItem(k.uid, item.id);
+    if (!r.ok) await env.say(REGISTRAR, [r.reason]);
+    else env.save();
+  }
+}
+
+/**
+ * The Team and Kindrel screens' championship context: the active region's championship, locked
+ * between two battles of an endurance stage (track CHAMP; §5 v0.10, v0.56), else null.
+ */
+export function championshipShellCtx(
+  g: SliceGame,
+): { stage: ChampionshipState['stage']; locked: boolean } | null {
+  const region = g.world.get().activeRegion;
+  const s = region ? championshipOf(g, region) : undefined;
+  if (!s || s.stage === 'complete' || s.stage === 'registration') return null;
+  return { stage: s.stage, locked: midEnduranceStage(s) };
+}
+
+/**
+ * Free recovery outside the venue ends any open endurance run (track CHAMP; §5 v0.56: no free
+ * recovery inside an endurance stage): the run is forfeit as if the player had left. Returns
+ * true when a run was forfeit.
+ */
+export function forfeitOpenRuns(g: SliceGame): boolean {
+  let any = false;
+  for (const s of Object.values(g.system.handle(g.save, CHAMPIONSHIP_SLICE).get().byRegion)) {
+    if (!s || !midEnduranceStage(s)) continue;
+    store(g, forfeitStage(s));
+    any = true;
+  }
+  return any;
 }
 
 /** How the registrar's talk ended. */
@@ -199,9 +293,18 @@ export async function talkToRegistrar(env: RegistrarEnv, regionId: RegionId): Pr
   }
   registerEntrants(g, s);
   // A battle that was started but never reported (the game closed mid-battle) did not happen.
-  if (s.inBattle) {
-    s = { ...s, inBattle: false };
+  // A run of endurance battles that was left (the game closed between two of them) is forfeit.
+  if (s.inBattle || midEnduranceStage(s)) {
+    const forfeit = midEnduranceStage(s);
+    s = forfeitStage(s);
     store(g, s);
+    env.save();
+    if (forfeit)
+      await env.say(REGISTRAR, [
+        s.stage === 'council'
+          ? 'You left the High Council between battles, so the stage starts over from its first seat.'
+          : 'You left the final stage between battles. You go on from your last checkpoint.',
+      ]);
   }
 
   for (;;) {
@@ -235,6 +338,8 @@ export async function talkToRegistrar(env: RegistrarEnv, regionId: RegionId): Pr
     env.save();
     switch (r.effect) {
       case 'complete':
+        recordTitle(g, regionId, s.lockedRoster ?? g.party().map((k) => k.uid));
+        env.save();
         env.complete(regionId);
         await env.say(REGISTRAR, [
           `The final stage is won. You are the champion of the ${name}!`,
@@ -250,7 +355,7 @@ export async function talkToRegistrar(env: RegistrarEnv, regionId: RegionId): Pr
         await env.say(REGISTRAR, [
           s.stage === 'council'
             ? 'The High Council stands. The stage starts over from its first seat.'
-            : 'The final stage starts over from its first battle.',
+            : 'Each battle of the final stage is a checkpoint: your earlier wins stand. You go on from the battle you lost.',
         ]);
         break;
       case 'stageCleared':
@@ -263,8 +368,33 @@ export async function talkToRegistrar(env: RegistrarEnv, regionId: RegionId): Pr
       default:
         await env.say(REGISTRAR, ['A win. You go on.']);
     }
-    const pick = await env.choose(REGISTRAR, ['Ready for the next battle?'], ['Continue', 'Leave for now']);
-    if (pick !== 0) {
+    for (;;) {
+      const rules = recoveryRules(s);
+      const options = rules.itemHealing
+        ? ['Continue', 'Leave for now', 'Heal with items']
+        : ['Continue', 'Leave for now'];
+      const pick = await env.choose(REGISTRAR, ['Ready for the next battle?'], options);
+      const choice = options[pick];
+      if (choice === 'Continue') break;
+      if (choice === 'Heal with items') {
+        await healWithItems(env);
+        continue;
+      }
+      if (midEnduranceStage(s)) {
+        const sure = await env.choose(
+          REGISTRAR,
+          [
+            s.stage === 'council'
+              ? 'The High Council is fought battle after battle. Leave now and the stage starts over from its first seat.'
+              : 'Each battle of the final stage is a checkpoint. Leave now and you start again from the next battle.',
+          ],
+          ['Stay', 'Leave anyway'],
+        );
+        if (sure !== 1) continue;
+        s = forfeitStage(s);
+        store(g, s);
+        env.save();
+      }
       await env.say(REGISTRAR, ['Your place is kept. Talk to me when you are ready.']);
       return 'left';
     }

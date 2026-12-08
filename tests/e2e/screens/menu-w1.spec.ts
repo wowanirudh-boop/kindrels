@@ -66,9 +66,10 @@ test('party: the team screen and a Kindrel’s details, rename, and back one lev
   await press(page, info, '[data-slice="party"]');
   const team = page.locator('[data-screen="team"]');
   await expect(team).toBeVisible();
-  // The loop's party holds six: six slots, and no preset tabs (the loop keeps none).
+  // The loop's party holds six: six slots; the team, expedition and championship preset tabs
+  // (track CHAMP, §3 v0.49).
   await expect(team.locator('.kr-team > *')).toHaveCount(6);
-  await expect(team.locator('[role="tab"]')).toHaveCount(1);
+  await expect(team.locator('[role="tab"]')).toHaveCount(3);
   await shot(page, info, 'team');
 
   // Keyboard: the first card has the focus; Enter opens it.
