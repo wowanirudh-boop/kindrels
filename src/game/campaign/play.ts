@@ -29,6 +29,7 @@ import { trainerInfo } from '../world/render/actors/trainerIndex';
 import { deskTriggers, registerDesk } from './desk';
 import { crestCount, crestName, hallDef, hallRefusal, hallsComplete, hallWonFlag } from './halls';
 import { allHabitats, allRegionQuests, hallOfTrainer as hallOf, regionPack, regionPacks } from './regions';
+import { registerTownLife } from './townlife';
 import {
   afterLine,
   aliasedTrainers,
@@ -278,4 +279,6 @@ export function registerCampaign(d: CampaignDeps): void {
   // The mending house coach (track ECON).
   registerTraining(d);
   registerChampionship(d);
+  // Town quests' "show a Kindrel" step (track TOWNLIFE-CORE).
+  registerTownLife(d);
 }

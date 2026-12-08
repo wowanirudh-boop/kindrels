@@ -138,6 +138,12 @@ export type AreaObjectSource =
        * swap places with a wandering NPC that stands in the way.
        */
       wander?: { radius: number };
+      /**
+       * Present only while this flag expression holds (track TOWNLIFE-CORE): a roadblock guard
+       * who steps aside once the story clears the way (`!flag`), or someone who arrives with a
+       * quest (`flag`). Absent: always there. Not with `wander`.
+       */
+      when?: string;
     }
   | { kind: 'dig'; id: string; x: number; y: number };
 

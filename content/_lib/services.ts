@@ -22,6 +22,17 @@
  */
 import type { AreaSource, Legend, LegendEntry, WarpSource } from '../../src/contracts/area';
 import type { RegionId } from '../../src/contracts/ids';
+import {
+  CARE_PLANS,
+  type CarePlanName,
+  checkInteriorPlan,
+  FURNISHING,
+  type InteriorPlan,
+  type InteriorStyle,
+  type Spot,
+  STORE_PLANS,
+  type StorePlanName,
+} from './interiors';
 
 export type ServiceKind = 'care' | 'store';
 
@@ -50,6 +61,17 @@ export const SERVICE_NPCS = {
    */
   coach: 'coach',
 } as const;
+
+/**
+ * The ids of the first `n` visitors of a mending house (`care`) or store (track TOWNLIFE-CORE):
+ * the fixed ids first, then `visitor-3`, `visitor-4`… or `shopper-2`…, for a plan with more
+ * visitor spots (`./interiors.ts`). `T.mendingHouse` and `T.store` give folk lines in this order.
+ */
+export function serviceFolkIds(kind: ServiceKind, n: number): string[] {
+  const fixed: readonly string[] = kind === 'care' ? SERVICE_NPCS.careFolk : SERVICE_NPCS.storeFolk;
+  const stem = kind === 'care' ? 'visitor' : 'shopper';
+  return Array.from({ length: n }, (_, i) => fixed[i] ?? `${stem}-${i + 1}`);
+}
 
 /** Where the coach stands in the mending house: by the mat, facing the room. */
 export const COACH_SPOT = { x: 10, y: 7, facing: 'left' as const };
@@ -81,9 +103,16 @@ const DOOR: LegendEntry = { tile: 'service-door', color: 0x5a3a28 };
 const SPARE_CHARS = [...'¤¢£¥§©®°±µ¶¿ÆÐØÞßæðøþ'];
 
 export interface BuildingSpot {
-  /** Top-left tile of the 5 × 4 footprint. */
+  /** Top-left tile of the footprint (default 5 × 4). */
   x: number;
   y: number;
+  /**
+   * The footprint's width and height (track TOWNLIFE-CORE: towns vary their buildings). At least
+   * 3 × 2; the door is the middle of the bottom row (left of middle on an even width), and the
+   * roof covers every row above it, in the service's own colour, so it stays recognisable.
+   */
+  w?: number;
+  h?: number;
   /** Where the building's sign stands (default: the tile right of the door's front step). */
   sign?: { x: number; y: number };
 }
@@ -128,10 +157,13 @@ export function withServices(town: AreaSource, spots: ServiceSpots): AreaSource 
     if (!spot) continue;
     const where = `${town.id} ${kind} building at (${spot.x}, ${spot.y})`;
     const { x, y } = spot;
-    if (x < 0 || y < 0 || x + BUILDING_W > width || y + BUILDING_H + 1 > height)
+    const bw = spot.w ?? BUILDING_W;
+    const bh = spot.h ?? BUILDING_H;
+    if (!Number.isInteger(bw) || !Number.isInteger(bh) || bw < 3 || bh < 2)
+      throw new Error(`${where}: the footprint must be at least 3 × 2 whole tiles`);
+    if (x < 0 || y < 0 || x + bw > width || y + bh + 1 > height)
       throw new Error(`${where}: footprint and front step must fit on the map`);
-    const inside = (px: number, py: number) =>
-      px >= x && px < x + BUILDING_W && py >= y && py < y + BUILDING_H;
+    const inside = (px: number, py: number) => px >= x && px < x + bw && py >= y && py < y + bh;
     for (const o of objects) if (inside(o.x, o.y)) throw new Error(`${where}: covers object "${o.id}"`);
     for (const w of warps) if (inside(w.x, w.y)) throw new Error(`${where}: covers warp "${w.id}"`);
     for (const g of town.gates ?? [])
@@ -139,9 +171,9 @@ export function withServices(town: AreaSource, spots: ServiceSpots): AreaSource 
 
     const wall = charFor(legend, OUTSIDE[kind].wall);
     const roof = charFor(legend, OUTSIDE[kind].roof);
-    const door = { x: x + 2, y: y + BUILDING_H - 1 };
-    for (let py = y; py < y + BUILDING_H; py++)
-      for (let px = x; px < x + BUILDING_W; px++) {
+    const door = { x: x + Math.floor((bw - 1) / 2), y: y + bh - 1 };
+    for (let py = y; py < y + bh; py++)
+      for (let px = x; px < x + bw; px++) {
         setChar(ground, px, py, px === door.x && py === door.y ? doorCh : wall);
         // The roof covers every row but the front one, so the facade and its door show.
         if (py < door.y) setChar(overhead, px, py, roof);
@@ -196,70 +228,65 @@ const interiorLegend = (kind: ServiceKind): Legend => ({
   D: DOOR,
 });
 
-/**
- * The mending house: the healer behind the counter (the gap in it), the healing spring behind
- * her, a mat by the door and room for two visitors. The healer's free side faces the door, so a
- * beaten player wakes right in front of the counter.
- */
-const CARE_GROUND = [
-  'WWWWWWWWWWWWW',
-  'WWWWWWWWWWWWW',
-  'WPfffQQQfffPW',
-  'WfffffffffffW',
-  'WkkkkkfkkkkkW',
-  'WfffffffffffW',
-  'WffmmmmmmmffW',
-  'WffmmmmmmmffW',
-  'WfffffffffffW',
-  'WWWWWWDWWWWWW',
-] as const;
-
-/** The store: shelves along the walls, the clerk in the gap of the counter. */
-const STORE_GROUND = [
-  'WWWWWWWWWWWWW',
-  'WWWWWWWWWWWWW',
-  'WSSSfffffSSSW',
-  'WfffffffffffW',
-  'WkkkkkfkkkkkW',
-  'WfffffffffffW',
-  'WSfffmmmfffSW',
-  'WSfffmmmfffSW',
-  'WfffffffffffW',
-  'WWWWWWDWWWWWW',
-] as const;
-
-const DOOR_AT = { x: 6, y: 9 } as const;
-const COUNTER_GAP = { x: 6, y: 4 } as const;
-
-export interface InteriorOptions {
+export interface InteriorOptions<P extends string = string> {
   /** The town's area id. */
   town: string;
   regionId: RegionId;
   /** The town's display name. */
   name: string;
+  /**
+   * The room's own look (track TOWNLIFE-CORE, owner direction v0.69): a plan, tiles, props and
+   * signs (`./interiors.ts`). Without it the room is the classic one.
+   */
+  style?: InteriorStyle<P>;
 }
 
 function interior(kind: ServiceKind, o: InteriorOptions): AreaSource {
   const careHouse = kind === 'care';
-  const folk = careHouse ? SERVICE_NPCS.careFolk : SERVICE_NPCS.storeFolk;
-  const folkSpots = careHouse
-    ? [
-        { x: 2, y: 7, facing: 'right' as const },
-        { x: 10, y: 5, facing: 'left' as const },
-      ]
-    : [{ x: 9, y: 7, facing: 'up' as const }];
+  const st = o.style ?? {};
+  const plans: Readonly<Record<string, InteriorPlan>> = careHouse ? CARE_PLANS : STORE_PLANS;
+  const named = typeof st.plan === 'string' ? plans[st.plan] : st.plan;
+  if (typeof st.plan === 'string' && !named)
+    throw new Error(
+      `${o.town} ${kind} interior: no ready plan "${st.plan}" (${Object.keys(plans).join(', ')})`,
+    );
+  const plan = named ?? plans.classic;
+  if (!plan) throw new Error('services: the classic plans are missing');
+  const base = interiorLegend(kind);
+  const legend: Record<string, LegendEntry> = { ...base, ...FURNISHING, ...(plan.legend ?? {}) };
+  const retile = (ch: string, tile: string | undefined) => {
+    const e = legend[ch];
+    if (tile && e) legend[ch] = { ...e, tile };
+  };
+  retile('f', st.floor);
+  retile('W', st.wall);
+  retile('m', st.mat);
+  // The classic characters always; furnishing only where the plan uses it (the classic room keeps
+  // its legend as it was).
+  const used = new Set(plan.ground.join(''));
+  const areaLegend: Record<string, LegendEntry> = {};
+  for (const [ch, e] of Object.entries(legend)) if (ch in base || used.has(ch)) areaLegend[ch] = e;
+  const id = careHouse ? mendingHouseId(o.town) : storeId(o.town);
+  const props = st.props ?? [];
+  const signs = st.signs ?? [];
+  const { door } = checkInteriorPlan(plan, areaLegend, `${id} interior`, [...props, ...signs]);
+  const fixed = careHouse ? SERVICE_NPCS.careFolk : SERVICE_NPCS.storeFolk;
+  if (plan.folk.length < fixed.length)
+    throw new Error(`${id} interior: the plan places ${plan.folk.length} visitors; ${fixed.length} needed`);
+  const folk = serviceFolkIds(kind, plan.folk.length);
+  if (careHouse && !plan.coach) throw new Error(`${id} interior: a mending-house plan needs a coach spot`);
   return {
-    id: careHouse ? mendingHouseId(o.town) : storeId(o.town),
+    id,
     regionId: o.regionId,
     kind: 'interior',
     name: `${o.name} ${SERVICE_NAMES[kind].toLowerCase()}`,
-    legend: interiorLegend(kind),
-    ground: careHouse ? CARE_GROUND : STORE_GROUND,
+    legend: areaLegend,
+    ground: plan.ground,
     warps: [
       {
         id: SERVICE_ENTRANCE,
-        x: DOOR_AT.x,
-        y: DOOR_AT.y,
+        x: door.x,
+        y: door.y,
         to: { areaId: o.town, warpId: SERVICE_DOOR[kind] },
         exit: 'up',
       },
@@ -268,32 +295,49 @@ function interior(kind: ServiceKind, o: InteriorOptions): AreaSource {
       {
         kind: 'npc',
         id: careHouse ? SERVICE_NPCS.healer : SERVICE_NPCS.clerk,
-        x: COUNTER_GAP.x,
-        y: COUNTER_GAP.y,
+        x: plan.keeper.x,
+        y: plan.keeper.y,
         facing: 'down',
       },
-      ...folk.map((id, i) => ({ kind: 'npc' as const, id, ...(folkSpots[i] as (typeof folkSpots)[number]) })),
-      ...(careHouse ? [{ kind: 'npc' as const, id: SERVICE_NPCS.coach, ...COACH_SPOT }] : []),
+      ...folk.map((fid, i) => {
+        const at = plan.folk[i] as Spot;
+        return { kind: 'npc' as const, id: fid, x: at.x, y: at.y, facing: at.facing ?? 'down' };
+      }),
+      ...(careHouse && plan.coach
+        ? [
+            {
+              kind: 'npc' as const,
+              id: SERVICE_NPCS.coach,
+              x: plan.coach.x,
+              y: plan.coach.y,
+              facing: plan.coach.facing ?? 'down',
+            },
+          ]
+        : []),
+      ...props.map((p) => ({ kind: 'npc' as const, id: p.id, x: p.x, y: p.y })),
       {
         kind: 'sign',
         id: 'notice',
-        x: 1,
-        y: 5,
-        text: careHouse
-          ? 'Rest is free. If your team falls in battle, you wake up here.'
-          : 'Orbs to catch with, salves to heal, charms to hold.',
+        x: plan.notice.x,
+        y: plan.notice.y,
+        text:
+          st.notice ??
+          (careHouse
+            ? 'Rest is free. If your team falls in battle, you wake up here.'
+            : 'Orbs to catch with, salves to heal, charms to hold.'),
       },
+      ...signs.map((sg) => ({ kind: 'sign' as const, ...sg })),
     ],
-    spawn: { x: DOOR_AT.x, y: DOOR_AT.y - 1, facing: 'up' },
+    spawn: { x: door.x, y: door.y - 1, facing: 'up' },
   };
 }
 
 /** A town's mending house interior (`<town>-mending-house.area.ts`). */
-export function mendingHouseArea(o: InteriorOptions): AreaSource {
+export function mendingHouseArea(o: InteriorOptions<CarePlanName>): AreaSource {
   return interior('care', o);
 }
 
 /** A town's store interior (`<town>-store.area.ts`). */
-export function storeArea(o: InteriorOptions): AreaSource {
+export function storeArea(o: InteriorOptions<StorePlanName>): AreaSource {
   return interior('store', o);
 }

@@ -34,9 +34,18 @@ export interface ReachStart {
 export type Reached = Map<AreaId, Set<number>>;
 
 /** Objects that block movement (people and signs); items are walked over and picked up. */
-export function blockingObjects(area: CompiledArea): Set<number> {
+export function blockingObjects(
+  area: CompiledArea,
+  present?: (o: CompiledArea['objects'][number]) => boolean,
+): Set<number> {
   const s = new Set<number>();
-  for (const o of area.objects) if (o.kind === 'npc' || o.kind === 'sign') s.add(o.y * area.width + o.x);
+  for (const o of area.objects) {
+    // An NPC with a `when` (track TOWNLIFE-CORE) blocks only while present; without `present`
+    // (the checks, which assume every story flag in time) it is taken to have stepped aside.
+    const blocks =
+      o.kind === 'sign' || (o.kind === 'npc' && (o.when === undefined || (present?.(o) ?? false)));
+    if (blocks) s.add(o.y * area.width + o.x);
+  }
   return s;
 }
 

@@ -17,6 +17,7 @@
     "build:e2e": "vite build --mode e2e",
     "e2e": "npm run build:e2e && playwright test",
     "catalog-report": "node tools/catalog-report/run.mjs",
+    "townlife-report": "vitest run tests/sim/townlife/report.test.ts --silent=false",
     "areas": "node tools/compile-areas/cli.mjs",
     "family:data": "node tools/family-data/run.mjs",
     "family:rename": "node tools/family-rename/rename.mjs"

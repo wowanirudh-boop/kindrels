@@ -35,6 +35,7 @@ import {
   registerCampaign,
   wakeGreeting,
 } from '../campaign/play';
+import { allRegionQuests } from '../campaign/regions';
 import { runShop } from '../campaign/shop';
 import { activeExpeditionSite, currentExpeditionEncounter } from '../endgame/expeditions';
 import {
@@ -130,6 +131,10 @@ export interface PlayTestApi {
   tune(i: number, patch: { level?: number; xpFill?: number; ep?: number; epToEvolve?: number }): void;
   /** Sets a story flag (track ECON's e2e: crests already won). */
   setFlag(name: string, value: boolean | number): void;
+  /** Every region quest's id (track TOWNLIFE-CORE's e2e). */
+  questIds(): string[];
+  /** Puts a quest at a stage through the script engine's `quest` command, as a giver would. */
+  quest(id: string, stage: number): Promise<void>;
   /** The mastery points of party member `i`'s learned moves, by move id. */
   mastery(i: number): Record<string, number>;
   /** Party Kindrel `i` as the save holds it. */
@@ -933,6 +938,13 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         const flags = g.flags.get() as Record<string, boolean | number>;
         flags[name] = value;
         g.flags.set(flags as never);
+      },
+      questIds: () => allRegionQuests().map((q) => q.id),
+      quest: async (id, stage) => {
+        await systems?.scripts.run([{ cmd: 'quest', quest: id, stage }], {
+          region: 'hub',
+          source: 'test:quest',
+        });
       },
       mastery: (i) => Object.fromEntries((g.party()[i]?.library ?? []).map((e) => [e.moveId, e.masteryPts])),
       tune: (i, patch) => {
