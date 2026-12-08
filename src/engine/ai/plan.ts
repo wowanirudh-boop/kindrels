@@ -40,6 +40,11 @@ export const PLAN_VALUE = Object.freeze({
   FIELD_UP: 18,
   /** Setting it again while it is up (wasted turn). */
   FIELD_REDUNDANT: -14,
+  /**
+   * Renewing it on its last turn (the agent remembers when it ends; renewing resets the timer),
+   * on top of the field's forecast worth as if it were down (`PlanBonusOpts.renewWorth`).
+   */
+  FIELD_RENEW: 18,
   /** Per foe Kindrel still to come in, for laying the plan's hazard when the foe side has none. */
   HAZARD_PER_FOE: 6,
   /** The most a hazard is worth. */
@@ -108,13 +113,16 @@ export const PLAN_PROFILE: Readonly<Record<PlanArchetype, Partial<Record<Profile
     combo: { combo: 1.5, setup: 1.1 },
   });
 
+/** Raises of these stats make a sweeper: only the win condition sets them up. */
+const OFFENSIVE_STATS: ReadonlySet<string> = new Set(['atk', 'spa', 'spe']);
+
 /** What a key move does for the plan, worked out once per agent. */
 type KeyRole =
   | { kind: 'weather'; field: SideView['field']['weather'] }
   | { kind: 'terrain'; terrain: NonNullable<SideView['field']['terrain']> }
   | { kind: 'hazard'; condition: string }
   | { kind: 'ownSide'; condition: string }
-  | { kind: 'setup'; stats: string[] }
+  | { kind: 'setup'; stats: string[]; offensive: boolean }
   | { kind: 'status' }
   | { kind: 'debuff'; stat: string }
   | { kind: 'heal' }
@@ -154,7 +162,10 @@ function roleOf(m: MoveDef | undefined): KeyRole {
     const ups = m.effects.filter(
       (e) => e.kind === 'stages' && (e.self === true || self) && (e.by as number) > 0 && certain(e),
     );
-    if (ups.length > 0) return { kind: 'setup', stats: ups.map((e) => e.stat as string) };
+    if (ups.length > 0) {
+      const stats = ups.map((e) => e.stat as string);
+      return { kind: 'setup', stats, offensive: stats.some((x) => OFFENSIVE_STATS.has(x)) };
+    }
     if (m.effects.some((e) => e.kind === 'inflict')) return { kind: 'status' };
     const down = m.effects.find((e) => e.kind === 'stages' && e.self !== true && (e.by as number) < 0);
     if (down) return { kind: 'debuff', stat: down.stat as string };
@@ -239,14 +250,21 @@ function keyMoveWorth(
   slot: SlotIndex,
   role: KeyRole,
   ownFaint: number,
+  fieldEnds?: FieldEnds,
+  renew?: () => number,
 ): number {
   const user = v.own.active[slot];
   if (!user) return 0;
   const up = keyFieldUp(v, role, me);
   switch (role.kind) {
     case 'weather':
-    case 'terrain':
-      return up ? PLAN_VALUE.FIELD_REDUNDANT : PLAN_VALUE.FIELD_UP;
+    case 'terrain': {
+      if (!up) return PLAN_VALUE.FIELD_UP;
+      const ends = fieldEnds?.[role.kind];
+      return ends !== undefined && ends - v.field.turn <= 1
+        ? PLAN_VALUE.FIELD_RENEW + (renew?.() ?? 0)
+        : PLAN_VALUE.FIELD_REDUNDANT;
+    }
     case 'hazard':
       return up
         ? PLAN_VALUE.HAZARD_REDUNDANT
@@ -254,7 +272,7 @@ function keyMoveWorth(
     case 'ownSide':
       return up ? PLAN_VALUE.OWN_SIDE_REDUNDANT : PLAN_VALUE.OWN_SIDE_UP;
     case 'setup': {
-      if (plan.hasWinCon && !plan.isWinCon(user.formId)) return 0;
+      if (role.offensive && plan.hasWinCon && !plan.isWinCon(user.formId)) return 0;
       const cur = Math.min(...role.stats.map((s) => stageOf(user, s)));
       if (cur >= plan.setupStages) return PLAN_VALUE.SETUP_DONE;
       if (ownFaint > PLAN_VALUE.SETUP_SAFE_FAINT || user.hpPct < 50) return 0;
@@ -280,17 +298,26 @@ function keyMoveWorth(
   }
 }
 
+/** When the field the agent knows of ends (`AgentMemory.fieldEnds`). */
+export interface FieldEnds {
+  weather?: number;
+  terrain?: number;
+}
+
 /** What `planBonus` needs of the decision context (`search.ts`'s `Ctx` has it). */
 export interface PlanCtx {
   view: SideView;
   me: 0 | 1;
   plan?: ResolvedPlan;
   data: { calls: ReadonlyMap<CallId, { cpCost: number }> };
+  memory?: { fieldEnds: FieldEnds };
 }
 
 /** Per own CP point, as the payoff values it (`PAYOFF.CP_VALUE`; passed in to avoid a cycle). */
 export interface PlanBonusOpts {
   cpValue: number;
+  /** The forecast worth of a key field move from `slot` as if its field were down (renewal). */
+  renewWorth?: (slot: SlotIndex, moveId: MoveId) => number;
 }
 
 /**
@@ -313,7 +340,17 @@ export function planBonus(
     if (a.kind === 'move') {
       const role = plan.keyMoves.get(a.moveId);
       if (!role) continue;
-      let w = keyMoveWorth(plan, v, ctx.me, a.slot, role, ownFaint[a.slot] ?? 0);
+      const renew = o.renewWorth ? () => o.renewWorth?.(a.slot, a.moveId) ?? 0 : undefined;
+      let w = keyMoveWorth(
+        plan,
+        v,
+        ctx.me,
+        a.slot,
+        role,
+        ownFaint[a.slot] ?? 0,
+        ctx.memory?.fieldEnds,
+        renew,
+      );
       const user = v.own.active[a.slot];
       if (opening && w > 0 && user && plan.isLead(user.formId)) w *= PLAN_VALUE.OPENING_MUL;
       value += w;
@@ -396,7 +433,7 @@ export function basicPlanAction(
     if (up === false) return { kind: 'move', slot, moveId: id };
     if (
       role.kind === 'setup' &&
-      plan.isWinCon(me.formId) &&
+      (!role.offensive || plan.isWinCon(me.formId)) &&
       me.hpPct > 70 &&
       Math.min(...role.stats.map((st) => stageOf(me, st))) < plan.setupStages
     )

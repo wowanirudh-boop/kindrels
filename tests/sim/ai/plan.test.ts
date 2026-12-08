@@ -76,6 +76,22 @@ describe('plan-aware AI (LEADERS-CORE)', () => {
     expect(basicPlanAction(resolvePlan(RAIN, DATA.moves, formsFor(['setter'])), rainy, 0)).toBeNull();
   });
 
+  it('renews its weather on the last turn it lasts, not before', () => {
+    const agent = planned(2, RAIN, ['setter', 'sweeper']);
+    // A bulky foe: no single hit decides the turn, so the plan's weather is worth keeping up.
+    const wall = () => kindrelOf(`wall${foeN++}`, ['normal'], ['shoulder-bump'], { base: 120 });
+    const { view } = spot(agent, [setter(), sweeper()], [wall(), wall()]);
+    agent.observe?.([
+      { kind: 'turnStart', turn: 1 },
+      { kind: 'weather', weather: 'rain', turns: 5 },
+    ] as never);
+    const at = (turn: number): SideView => ({ ...view, field: { ...view.field, weather: 'rain', turn } });
+    const early = agent.chooseTurn(at(3), { turn: 3, slots: [0] } as never, createRng(1).fork('t'));
+    expect(firstMove(early)).not.toBe('rain-chant');
+    const last = agent.chooseTurn(at(5), { turn: 5, slots: [0] } as never, createRng(1).fork('t'));
+    expect(firstMove(last)).toBe('rain-chant');
+  });
+
   it('lays its hazard on turn 1 against a full team, and not when the foe has no one left to come in', () => {
     const plan: TrainerPlan = {
       archetype: 'hazards',

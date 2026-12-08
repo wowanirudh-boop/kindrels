@@ -9,9 +9,9 @@
  * - `masherOver`: the masher with every member `overLevel` levels higher (default 5);
  * - `smart`: AI tier 2 (Smart) with the side's Calls and one heal item;
  * - `master`: AI tier 4 (Master), likewise.
- * With `compareWithoutPlan`, the masher rows are played again against the same trainer with its
- * plan removed (`masher:noPlan`, `masherOver:noPlan`), so a region track can show that the plan,
- * not the levels, is what the masher fails against.
+ * With `compareWithoutPlan`, every row is played again against the same trainer with its plan
+ * removed (`masher:noPlan`, `master:noPlan`, ...), so a region track can show that the plan, not
+ * the levels, is what the masher fails against, and that a skilled player still wins.
  *
  * Each run builds one player team (random families of the regions played so far, built like the
  * difficulty curve's player at the trainer's band position) and one trainer team, and every
@@ -50,7 +50,7 @@ import { agent, BALANCE_DATA, balanceSetup, battleRoster, npcTeam } from '../../
 
 export const SKILL_GAP_PLAYERS = ['masher', 'masherOver', 'smart', 'master'] as const;
 export type SkillGapPlayer = (typeof SKILL_GAP_PLAYERS)[number];
-export type SkillGapRow = SkillGapPlayer | 'masher:noPlan' | 'masherOver:noPlan';
+export type SkillGapRow = SkillGapPlayer | `${SkillGapPlayer}:noPlan`;
 
 /** The owner's targets for a hall master. */
 export const SKILL_GAP_TARGETS = Object.freeze({ masherMax: 0.25, masterMin: 0.7, overLevel: 5 });
@@ -70,7 +70,7 @@ export interface SkillGapOptions {
   players?: readonly SkillGapPlayer[];
   /** Levels the over-levelled masher gets on every member (default 5). */
   overLevel?: number;
-  /** Also play the masher rows against the trainer without its plan. */
+  /** Also play every persona's row against the trainer without its plan (`<persona>:noPlan`). */
   compareWithoutPlan?: boolean;
   /** The masher's move choice (default 'strongest'). */
   masher?: 'strongest' | 'first';
@@ -199,8 +199,7 @@ export function skillGap(o: SkillGapOptions): SkillGapResult {
     def: o.def,
   }));
   if (o.compareWithoutPlan)
-    for (const p of ['masher', 'masherOver'] as const)
-      if (players.includes(p)) rowsToPlay.push({ row: `${p}:noPlan`, player: p, def: noPlan });
+    for (const p of players) rowsToPlay.push({ row: `${p}:noPlan`, player: p, def: noPlan });
   for (const r of rowsToPlay) out.rows[r.row] = new Tally();
 
   for (let run = 0; run < o.runs; run++) {

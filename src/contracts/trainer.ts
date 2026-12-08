@@ -120,7 +120,10 @@ export type PlanSwitchRule = (typeof PLAN_SWITCH_RULES)[number];
  */
 export interface TrainerPlan {
   archetype: PlanArchetype;
-  /** The lead's family: the setter or opener. It must be the first member of the team. */
+  /**
+   * The lead's family: the setter or opener. The team builder sends it out first, wherever the
+   * team lists it (levels follow the listed order).
+   */
   lead?: FamilyId;
   /** The family or families the plan wins with: protected, set up and kept for the sweep. */
   winCondition?: FamilyId[];

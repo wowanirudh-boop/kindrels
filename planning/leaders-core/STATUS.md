@@ -2,7 +2,7 @@
 
 Owner decision 2026-12-09 ("1+2"): the game is skill-based. Every hall master, rival, faction leader, councillor and champion runs a distinct game plan, and each hall's trial teaches the counter. This track owns the shared parts: the plan contract, plan-aware AI, the skill-gap harness, the rivals and the council.
 
-## Milestone 1 (this head): contract and harness
+## Milestone 1: contract and harness
 
 Done:
 
@@ -12,7 +12,52 @@ Done:
 - Skill-gap harness (`tests/sim/balance/skillGap.ts`) and its tests.
 - Plan behaviour tests (`tests/sim/ai/plan.test.ts`).
 
-Next (milestone 2 and later): more AI depth (renewing weather before it runs out, protecting the sweeper in doubles with ally guards, combo set-up turns), signature plans for the five rivals across their careers, and the council's plans. The champion8 balance pins must stay inside 0.70–0.80.
+See milestone 2 below.
+
+## Milestone 2 (this head): rivals, council, AI depth
+
+Done:
+
+- **Rival signature plans** (`content/story/rivalTeams.ts`, `RivalTeam.plans`), one per career stage: arrival, mid, preChampionship, championship. The story slots carry their stage's plan. Advanced-region story battles and championship or World Arena entrants carry the championship plan (`rivalStoryTrainerDef`, `careerTrainerDef`). Each rival's plan grows across the career:
+
+  | Rival | arrival | mid | preChampionship | championship |
+  |---|---|---|---|---|
+  | Cassia | setup sweeper (torch kindles, never switches) | two setup sweepers | sun + tailwind weather | sun engine, dragon as second win condition, Focus |
+  | Theo | speed control and stat drops | psychic terrain, pivots with Withdraw and Analyse | hazards + terrain | hazards, terrain and paralysis, Disrupt |
+  | Nadia | speed control (sap) | pivot with Withdraw | rain behind a tailwind | rain, two sweepers, Recover |
+  | Kasimir | stall wall | hazards, never switches | two hazards and a barrier | sand stall, Brace and Recover |
+  | Rafe | Call-driven (Rally, Focus) | tailwind speed control | setup sweeper behind a wind | Call-driven engine, Disrupt |
+
+- **High Council plans** (`content/story/councilPlans.ts`), attached in `regionPacks` (`withCouncilPlan`) unless a region track writes its own plan on the councillor. The four plans of a council are always different (tested). How they were made is in the file's header.
+- **Team builder** (`src/engine/trainers/buildTeam.ts`), planned trainers only:
+  - `planKitMoves`: a key move the member has learned by its level takes a status slot, then the weakest attack's slot, keeping 2 attacks. Attack, Special Attack and Speed raises go only to the win condition. Authored `moves` are never touched. Learnsets do not change.
+  - `leadFirst`: the plan's `lead` goes out first, wherever the team lists it. Levels follow the listed order.
+- **AI depth**: the agent remembers when its weather or terrain ends (`AgentMemory.fieldEnds`, from the public weather and terrain events) and renews the field on its last turn. A renewal is valued like setting the field when it is down. Offensive setup (Attack, Special Attack, Speed) is the win condition's; defensive raises suit any member of a stall team.
+- **Validator** (`tests/sim/ai/plan-content.test.ts`), for every planned trainer in the region packs and every rival slot: every id exists; the lead and the win condition are on the team; a key move lands in some kit at the trainer's own band; the lead goes out first; every councillor has a plan; council plans are distinct.
+- `compareWithoutPlan` now adds a `:noPlan` row for every persona.
+
+Measured (skill-gap harness, starwell rival slots at k 2, preChampionship, 10 runs each, seed 11; 50 battles per row, so about ±0.07):
+
+| Mean of the five rivals | with plan | without plan |
+|---|---|---|
+| masher | 0.14 | 0.26 |
+| masher +5 levels | 0.36 | 0.40 |
+| master (tier 4) | 0.64 | 0.66 |
+
+The plans make the masher lose more while the tier-4 player wins about as often: the skill gap (master − masher) grows from 0.40 to 0.50. **Not met for rivals:** over-levelling helps the masher by +0.22 with plans against +0.14 without (the masher starts lower). This is a rival measurement, not a leader target. The region tracks own the leader targets.
+
+High Council, the first councillor of each region (8 runs each, seed 11): masher 0.08 with or without plans, masher +5 0.22 either way, master 0.39. The council is already hard for every persona at the player's equal band position, so plans change little there. The council's job here is distinct play, which the validator pins. Balance of the council stage was not retuned.
+
+The champion pins (`tests/sim/balance/champion8.test.ts`) pass unchanged. Champions are region content and carry no plan from this track.
+
+Council plans:
+
+| Councillor | Archetype | Lead | Win condition | Key moves | Switch rule |
+|---|---|---|---|---|---|
+
+
+Next: protecting the win condition in doubles (ally guard), combo set-up turns, and a doubles pass for `doublesSynergy`.
+
 
 ## API for region tracks
 
@@ -25,7 +70,7 @@ const def: TrainerDef = {
   // ...the usual fields...
   team: {
     members: [
-      // The lead first. The engine sends out members[0] first, and a team cut keeps team order.
+      // The plan's lead goes out first (the team builder moves it to the front).
       { familyId: 'drizzlet' as FamilyId, moves: ['rain-chant', 'spray-shot', 'undertow', 'tide-pull'] as MoveId[] },
       { familyId: 'surgefin' as FamilyId, moves: ['undertow', 'dark-scheme', 'spray-shot', 'current-ram'] as MoveId[] },
       // ...
@@ -33,7 +78,7 @@ const def: TrainerDef = {
   },
   plan: {
     archetype: 'weather',
-    lead: 'drizzlet' as FamilyId,        // must be members[0].familyId
+    lead: 'drizzlet' as FamilyId,        // sent out first
     winCondition: ['surgefin' as FamilyId],
     keyMoves: ['rain-chant', 'dark-scheme'] as MoveId[], // most important first
     setupStages: 2,                      // stages the win condition gathers before it sweeps
@@ -45,14 +90,19 @@ const def: TrainerDef = {
 };
 ```
 
-The family and move ids above are placeholders for the shape. Use your own region's families. A key move only does something if the member knows it, so pin it in that member's `moves`. Pinned moves must be in the form's learnset (learnsets do not change).
+The family and move ids above are placeholders for the shape. Use your own region's families. A key move only does something if the member knows it. Two ways to get it into the kit:
+
+- Leave `moves` unset: the team builder slots each key move the member has learned by its level (`planKitMoves`). This is the easiest route and adapts to every k.
+- Pin `moves`: authored moves apply only from kit tier 2 (`KIT_UNLOCK.authoredMoves`). Below that the builder's own kit is used, plus the slotted key moves. Pinned moves must be in the form's learnset (learnsets do not change).
+
+`tests/sim/ai/plan-content.test.ts` checks every planned trainer in the region packs automatically: ids, lead and win condition on the team, at least one key move in a kit at the trainer's own band.
 
 Fields:
 
 | Field | Meaning |
 |---|---|
 | `archetype` | `weather`, `terrain`, `hazards`, `setupSweeper`, `stall`, `doublesSynergy`, `speedControl`, `pivot`, `callDriven`, `combo`. Nudges the AI profile (`PLAN_PROFILE`). |
-| `lead` | The setter or opener's family. Put it first in the team. The AI values the lead's key move more on turns 1 and 2. |
+| `lead` | The setter or opener's family. The team builder sends it out first wherever the team lists it (levels follow the listed order). The AI values the lead's key move more on turns 1 and 2. |
 | `winCondition` | The families the plan wins with. Only they set up. Their knockout counts extra. They are held back as replacements while the player's front is healthy and come in to clean up once it is at or below 50%. |
 | `keyMoves` | Weather and terrain setters (used when the field is down, never again while it is up), hazards (`shard-scatter`, `thread-trap`, `jagged-ground`: laid while the foe has Kindrels still to come in, never twice), screens and wind (`favouring-wind`, `lumen-ward`, `crystal-ward`, `bulwark-plating`), setup (`dark-scheme`, `battle-cry`, `swarm-signal` and others: the win condition uses them while safe, up to `setupStages`, and then attacks), status and stage drops (speed control: `tide-pull`, `sticky-sap`, `quicksand-trap`), healing (below 60% HP). |
 | `setupStages` | Default 2. |
@@ -93,7 +143,7 @@ it('hall 3 is won by understanding, not by levels', () => {
 | `runs`, `seed` | required | Battles per persona, and the seed. Each run is one player team and one trainer team, shared by every persona (paired). |
 | `players` | all four | `masher`, `masherOver`, `smart` (tier 2), `master` (tier 4). |
 | `overLevel` | 5 | Levels added to every member of the masher's team for `masherOver`. |
-| `compareWithoutPlan` | false | Adds `masher:noPlan` and `masherOver:noPlan` rows: the same battles against the trainer with its plan removed. |
+| `compareWithoutPlan` | false | Adds a `<persona>:noPlan` row for every persona played (`masher:noPlan`, `master:noPlan`, ...): the same battles against the trainer with its plan removed. |
 | `masher` | `'strongest'` | `'first'` picks the first affordable damaging move (the naive player's rule). |
 | `playerSize` | 6 | The player's team size. |
 | `playerPos` | the trainer's top band position | The player's band position. |
@@ -117,6 +167,4 @@ These six-run numbers are noisy. Use them only for direction.
 
 ## Not done / limits
 
-- Weather is renewed when it is down, not just before it runs out: the view does not show the turns left. A memory of when the agent set it would fix this (milestone 2).
 - Doubles synergy relies on the existing guard-ally and Coordinate logic plus `keyCombos`. There is no ally-specific protection of the win condition yet.
-- The plan does not check its own consistency (a key move nobody knows simply never fires). A validator test for authored plans comes with the rivals work.

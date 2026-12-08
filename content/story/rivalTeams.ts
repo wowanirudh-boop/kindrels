@@ -22,9 +22,17 @@
  * three, four or five members, so the team visibly grows region by region.
  */
 import type { RelLevel } from '../../src/contracts/bands';
-import type { ClassId, FamilyId, RegionId, RivalId, TrainerId } from '../../src/contracts/ids';
+import type {
+  CallId,
+  ClassId,
+  FamilyId,
+  MoveId,
+  RegionId,
+  RivalId,
+  TrainerId,
+} from '../../src/contracts/ids';
 import type { RivalSlot } from '../../src/contracts/story';
-import type { TrainerDef } from '../../src/contracts/trainer';
+import type { TrainerDef, TrainerPlan } from '../../src/contracts/trainer';
 
 /** Where in its region a rival slot plays: band position and story position. */
 export interface RivalSlotWindow {
@@ -52,7 +60,21 @@ export interface RivalTeam {
   team: readonly { family: string; offset?: number }[];
   intro: string;
   defeat: string;
+  /**
+   * The rival's signature plan at each stage of their career (track LEADERS-CORE, owner decision
+   * 2026-12-09): the plan grows from a simple habit at arrival to the full plan at the
+   * championship. Key moves are listed with fallbacks; the team builder slots in the ones each
+   * member has learned by its level, so the plan also grows as the team levels.
+   */
+  plans: Readonly<Record<RivalCareerStage, TrainerPlan>>;
 }
+
+/** A rival's career stages: the three story slots, then the championship (and the World Arena). */
+export type RivalCareerStage = RivalSlot | 'championship';
+
+const fam = (...ids: string[]) => ids as FamilyId[];
+const mv = (...ids: string[]) => ids as MoveId[];
+const calls = (...ids: string[]) => ids as CallId[];
 
 const rid = (s: string) => s as RivalId;
 
@@ -72,6 +94,45 @@ export const RIVAL_TEAMS: readonly RivalTeam[] = [
     ],
     intro: 'Winning proves everything.',
     defeat: 'Noted.',
+    plans: {
+      arrival: {
+        archetype: 'setupSweeper',
+        lead: 'torchkin' as FamilyId,
+        winCondition: fam('torchkin'),
+        keyMoves: mv('kindle', 'burnish'),
+        setupStages: 1,
+        switchRule: 'stay',
+        counter: 'She never switches: hit the torch hard before it kindles.',
+      },
+      mid: {
+        archetype: 'setupSweeper',
+        lead: 'torchkin' as FamilyId,
+        winCondition: fam('torchkin', 'brawlkin'),
+        keyMoves: mv('kindle', 'battle-cry'),
+        setupStages: 2,
+        switchRule: 'stay',
+        counter: 'Two sweepers now: lower their attack or knock them out the turn they set up.',
+      },
+      preChampionship: {
+        archetype: 'weather',
+        lead: 'torchkin' as FamilyId,
+        winCondition: fam('torchkin'),
+        keyMoves: mv('sun-call', 'kindle', 'favouring-wind', 'battle-cry'),
+        setupStages: 2,
+        switchRule: 'preserveWinCondition',
+        counter: 'Sun and a tailwind feed the torch: outlast the sun or overwrite it, then strike.',
+      },
+      championship: {
+        archetype: 'weather',
+        lead: 'torchkin' as FamilyId,
+        winCondition: fam('torchkin', 'glacinip'),
+        keyMoves: mv('sun-call', 'favouring-wind', 'kindle', 'battle-cry', 'regal-poise'),
+        setupStages: 2,
+        switchRule: 'preserveWinCondition',
+        keyCalls: calls('focus'),
+        counter: 'The full engine: break the sun, slow the wind, and save an answer for the dragon.',
+      },
+    },
   },
   {
     rivalId: rid('theo'),
@@ -88,6 +149,68 @@ export const RIVAL_TEAMS: readonly RivalTeam[] = [
     ],
     intro: 'For the data. Mostly.',
     defeat: 'Logged. Thank you. Really.',
+    plans: {
+      arrival: {
+        archetype: 'speedControl',
+        lead: 'cogwhorl' as FamilyId,
+        winCondition: fam('cogwhorl', 'mesmit'),
+        keyMoves: mv('burnish', 'dim-thoughts', 'stare-down', 'dig-in'),
+        setupStages: 1,
+        switchRule: 'threatened',
+        counter: 'He weakens you first: attack through the drops instead of waiting.',
+      },
+      mid: {
+        archetype: 'terrain',
+        lead: 'cogwhorl' as FamilyId,
+        winCondition: fam('mesmit', 'silkchime'),
+        keyMoves: mv(
+          'mindfield-weave',
+          'calm-focus',
+          'numbing-pulse',
+          'read-intent',
+          'dim-thoughts',
+          'burnish',
+        ),
+        setupStages: 2,
+        switchRule: 'pivot',
+        keyCalls: calls('analyse', 'withdraw'),
+        counter: 'His psychic field powers the sweepers: wait it out or hit them before the boosts.',
+      },
+      preChampionship: {
+        archetype: 'hazards',
+        lead: 'cogwhorl' as FamilyId,
+        winCondition: fam('mesmit'),
+        keyMoves: mv(
+          'jagged-ground',
+          'shard-scatter',
+          'mindfield-weave',
+          'calm-focus',
+          'numbing-pulse',
+          'dim-thoughts',
+        ),
+        setupStages: 2,
+        switchRule: 'pivot',
+        keyCalls: calls('analyse', 'withdraw'),
+        counter: 'Every switch costs you: choose a lead that can stay in, and remove the layer-setter early.',
+      },
+      championship: {
+        archetype: 'hazards',
+        lead: 'cogwhorl' as FamilyId,
+        winCondition: fam('mesmit', 'riftspin'),
+        keyMoves: mv(
+          'jagged-ground',
+          'shard-scatter',
+          'mindfield-weave',
+          'calm-focus',
+          'numbing-pulse',
+          'storm-call',
+        ),
+        setupStages: 2,
+        switchRule: 'pivot',
+        keyCalls: calls('analyse', 'withdraw', 'disrupt'),
+        counter: 'Hazards, terrain and paralysis together: stay in, cure, and press the boosted sweeper.',
+      },
+    },
   },
   {
     rivalId: rid('nadia'),
@@ -104,6 +227,62 @@ export const RIVAL_TEAMS: readonly RivalTeam[] = [
     ],
     intro: 'They said yes. So did we.',
     defeat: 'We did well. So did you.',
+    plans: {
+      arrival: {
+        archetype: 'speedControl',
+        lead: 'boughkin' as FamilyId,
+        winCondition: fam('flitglow'),
+        keyMoves: mv('sticky-sap', 'battle-cry'),
+        setupStages: 1,
+        switchRule: 'threatened',
+        counter: 'She slows you down: strike before the sap sticks, or switch to something already fast.',
+      },
+      mid: {
+        archetype: 'pivot',
+        lead: 'boughkin' as FamilyId,
+        winCondition: fam('gusherpup'),
+        keyMoves: mv('favouring-wind', 'sticky-sap', 'rain-chant', 'drowsy-pollen'),
+        setupStages: 1,
+        switchRule: 'pivot',
+        keyCalls: calls('withdraw'),
+        counter: 'She trades places to keep the right partner in front: punish the incoming Kindrel.',
+      },
+      preChampionship: {
+        archetype: 'weather',
+        lead: 'boughkin' as FamilyId,
+        winCondition: fam('sheenink', 'gusherpup'),
+        keyMoves: mv(
+          'rain-chant',
+          'favouring-wind',
+          'calm-focus',
+          'drowsy-pollen',
+          'tidal-mend',
+          'sticky-sap',
+          'tide-pull',
+        ),
+        setupStages: 2,
+        switchRule: 'preserveWinCondition',
+        keyCalls: calls('withdraw'),
+        counter: 'Rain behind a tailwind: knock out the setter when it comes back, not the lead.',
+      },
+      championship: {
+        archetype: 'weather',
+        lead: 'boughkin' as FamilyId,
+        winCondition: fam('sheenink', 'knotnymph'),
+        keyMoves: mv(
+          'rain-chant',
+          'favouring-wind',
+          'calm-focus',
+          'swarm-signal',
+          'tidal-mend',
+          'drowsy-pollen',
+        ),
+        setupStages: 2,
+        switchRule: 'preserveWinCondition',
+        keyCalls: calls('withdraw', 'recover'),
+        counter: 'Every partner has a job: break the rain and the wind, then the two sweepers fall.',
+      },
+    },
   },
   {
     rivalId: rid('kasimir'),
@@ -120,6 +299,61 @@ export const RIVAL_TEAMS: readonly RivalTeam[] = [
     ],
     intro: 'Rule: a fair battle. Reason: there is no other kind.',
     defeat: 'Fair. Entirely fair.',
+    plans: {
+      arrival: {
+        archetype: 'stall',
+        lead: 'wardnub' as FamilyId,
+        keyMoves: mv('plate-up', 'granite-set', 'stare-down', 'battle-cry'),
+        setupStages: 2,
+        switchRule: 'stay',
+        counter: 'A wall that hardens: use special attacks, or hit it before the plates go up.',
+      },
+      mid: {
+        archetype: 'hazards',
+        lead: 'wardnub' as FamilyId,
+        winCondition: fam('forgling'),
+        keyMoves: mv('shard-scatter', 'plate-up', 'quicksand-trap', 'granite-set', 'dig-in', 'stare-down'),
+        setupStages: 2,
+        switchRule: 'stay',
+        counter: 'Shards on your side punish switching: lead with your answer and stay in.',
+      },
+      preChampionship: {
+        archetype: 'hazards',
+        lead: 'wardnub' as FamilyId,
+        winCondition: fam('tuffcub', 'forgling'),
+        keyMoves: mv(
+          'shard-scatter',
+          'jagged-ground',
+          'bulwark-plating',
+          'plate-up',
+          'quicksand-trap',
+          'second-wind',
+          'granite-set',
+          'dig-in',
+        ),
+        setupStages: 2,
+        switchRule: 'stay',
+        keyCalls: calls('brace'),
+        counter: 'Two hazards and a barrier: switch little, break the barrier, wear the walls with status.',
+      },
+      championship: {
+        archetype: 'stall',
+        lead: 'wardnub' as FamilyId,
+        winCondition: fam('dingwhelk', 'tuffcub'),
+        keyMoves: mv(
+          'shard-scatter',
+          'bulwark-plating',
+          'second-wind',
+          'sand-call',
+          'plate-up',
+          'jagged-ground',
+        ),
+        setupStages: 2,
+        switchRule: 'stay',
+        keyCalls: calls('brace', 'recover'),
+        counter: 'Patience beats patience: drain stamina with Disrupt and outlast the sandstorm.',
+      },
+    },
   },
   {
     rivalId: rid('rafe'),
@@ -136,6 +370,48 @@ export const RIVAL_TEAMS: readonly RivalTeam[] = [
     ],
     intro: 'Okay. Okay okay okay. Let’s go!',
     defeat: 'Writing that down. All of it.',
+    plans: {
+      arrival: {
+        archetype: 'callDriven',
+        lead: 'bellowpip' as FamilyId,
+        winCondition: fam('bellowpip'),
+        keyMoves: mv('hold-fast', 'stare-down'),
+        setupStages: 1,
+        switchRule: 'threatened',
+        keyCalls: calls('rally', 'focus'),
+        counter: 'He spends his Calls early: make him waste them, then press.',
+      },
+      mid: {
+        archetype: 'speedControl',
+        lead: 'bellowpip' as FamilyId,
+        winCondition: fam('logcub'),
+        keyMoves: mv('favouring-wind', 'kindle', 'quicksand-trap'),
+        setupStages: 1,
+        switchRule: 'threatened',
+        keyCalls: calls('focus', 'rally'),
+        counter: 'A tailwind for his fire: wait out the wind before you trade hits.',
+      },
+      preChampionship: {
+        archetype: 'setupSweeper',
+        lead: 'bellowpip' as FamilyId,
+        winCondition: fam('mudlid', 'logcub'),
+        keyMoves: mv('favouring-wind', 'swarm-signal', 'shard-scatter', 'kindle', 'dark-scheme'),
+        setupStages: 2,
+        switchRule: 'preserveWinCondition',
+        keyCalls: calls('focus', 'rally', 'brace'),
+        counter: 'He sets one sweeper up behind a wind: lower its stats or knock it out on the setup turn.',
+      },
+      championship: {
+        archetype: 'callDriven',
+        lead: 'bellowpip' as FamilyId,
+        winCondition: fam('mudlid', 'logcub'),
+        keyMoves: mv('favouring-wind', 'swarm-signal', 'shard-scatter', 'dark-scheme', 'goad'),
+        setupStages: 2,
+        switchRule: 'preserveWinCondition',
+        keyCalls: calls('focus', 'rally', 'brace', 'disrupt'),
+        counter: 'Calls are his engine: drain his CP with pressure turns, then his sweepers stall out.',
+      },
+    },
   },
 ];
 
@@ -177,6 +453,7 @@ export function rivalTrainerDefs(region: RegionId): TrainerDef[] {
         },
         format: 'singles',
         rivalId: r.rivalId,
+        plan: r.plans[slot],
         intro: [r.intro],
         defeat: [r.defeat],
       });
@@ -188,9 +465,15 @@ export function rivalTrainerDefs(region: RegionId): TrainerDef[] {
  * A rival's fixed story battle in an advanced region (track GAP-STORYIDS). Advanced regions have
  * no rival slots; their scenes battle one rival by name (`<region>-<rival>`). The trainer is built
  * like a slot trainer, so the rival career (track CHAMP) fields their current roster: the window
- * sets the band position, the story position and how many of the signature team come out.
+ * sets the band position, the story position and how many of the signature team come out. The
+ * advanced regions come after the standard championships, so the rival plays its championship plan.
  */
-export function rivalStoryTrainerDef(region: RegionId, rivalId: string, w: RivalSlotWindow): TrainerDef {
+export function rivalStoryTrainerDef(
+  region: RegionId,
+  rivalId: string,
+  w: RivalSlotWindow,
+  stage: RivalCareerStage = 'championship',
+): TrainerDef {
   const r = RIVAL_TEAMS.find((x) => x.rivalId === rivalId);
   if (!r) throw new Error(`unknown rival "${rivalId}"`);
   return {
@@ -211,7 +494,13 @@ export function rivalStoryTrainerDef(region: RegionId, rivalId: string, w: Rival
     },
     format: 'singles',
     rivalId: r.rivalId,
+    plan: r.plans[stage],
     intro: [r.intro],
     defeat: [r.defeat],
   };
+}
+
+/** A rival's plan at a career stage (championship entrants and World Arena invitees use 'championship'). */
+export function rivalPlan(rivalId: string, stage: RivalCareerStage): TrainerPlan | undefined {
+  return RIVAL_TEAMS.find((x) => x.rivalId === rivalId)?.plans[stage];
 }
