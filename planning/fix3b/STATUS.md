@@ -15,6 +15,17 @@ The core of items 1 and 3 is one new idea, the **Confirm burst guard** (`src/gam
 | 6 | Shop: three presses per purchase | **Yes.** 36 presses for 6 purchases at Normal text speed (each prompt types out). | No acknowledgement box: a toast, and the list comes back at once, saying "You bought 1 Field Orb. You have 900 marks. What would you like?". The focus stays on the item just bought, and the later prompts show at once. **6 purchases: 12 presses.** | `shots/06-shop-before.png` / `-after.png`; e2e "a purchase needs no acknowledgement…" (fails on the base); sim test `story1.test.ts` updated |
 | 7 | Field Orb card clipped | **Yes**, at 1280×720 (the card ran 21 px below the screen) and in phone landscape. Portrait phones (390×844, 360×640) were not clipped. | The Bag and Capture cards use a wide column (the hint fits on one line) and clamp their description to 2 lines. In phone landscape the description is hidden on the card, and in portrait it shows in full. The focused item's description also shows in the ticker, as a move's line does. | `shots/07-capture-desktop-*.png`, `shots/07-capture-phoneL-*.png` (the fixture's orb was given the real Field Orb's text). Probe: no element outside the command area at 4 viewports. |
 
+## Addition from the integrator (speedrun-h §8 and §10, after the first DONE)
+
+The integrator asked for these on a separate branch, `claude/fix3c`. This session's brief allows pushing only to `claude/fix3b`, so they are later commits on `claude/fix3b`. The first DONE commit is `62232a55`, and `588cf9b8` adds the generic starter picker. Either can be merged on its own. My reply to the integrator could not be delivered (that session needs a trusted device).
+
+| # | Item | How it worked on the base | Change | Evidence |
+|---|---|---|---|---|
+| A | The starter confirm must take any three species (STARTERS-CORE) | `starterPicker(g)` used the campus trio | `starterPicker(g, forms = STARTER_FORMS)`. The guard comes from the enhancer, not from the campus. | `588cf9b8`; starter e2e tests pass |
+| B | Phone stick: a short drag moved 1–2 tiles (more while running) | A deflection past half held a direction, and the world chained steps while it was held. A 250 ms or longer drag, or any drag while running (125 ms per tile), covered two or more tiles. | `src/game/world/stickGate.ts`: one gesture walks exactly one tile until it has been held for 350 ms, then walks on. A flick too slight to hold a direction (strongest deflection ≥ 0.2) steps once on release. Keys and pads are untouched. The input service records each touch gesture (`touchGesture()`). | Unit `stickGate.test.ts`. e2e `touch/fix3b-touch.spec.ts` "the stick…" (real touches through the DevTools protocol; the running case fails on the base). A held drag walks 3 or more tiles. |
+| C | Long dialogues on touch | A tap on a line still typing already completed it, and the next tap advanced it (checked; unchanged). A tap had to land on the box. | A tap anywhere (press and release within 500 ms and 16 px) advances the dialogue, unless it lands on a control (buttons, the touch controls, a dialog) or the line waits for a choice. It uses pointer events, because the world canvas cancels the touch's click. | e2e "a tap anywhere on the screen advances the dialogue" (fails on the base) |
+| D | "One Escape after closing a screen opens the Menu from the map" | Map → Esc returns to the Menu by design (the screen's Back), and a second Esc closes it. Not reproduced as a bug (see item 5). | None | — |
+
 ## Left alone (from the reports' UI sections)
 
 - "Enter or Tap · Next line" hint box overlaps the dialogue text (h); the controls hint lingers on a timer (f). Both are in `src/game/slice/guide.ts`, which is FIX3a's file.
@@ -34,7 +45,9 @@ The core of items 1 and 3 is one new idea, the **Confirm burst guard** (`src/gam
 
 ## Test results (this container, 2026-12-08)
 
-- `npm run check`: passes (245 files, including `burst.test.ts`; 3887 passed, 1 expected fail, 14 skipped).
+- `npm run check`: passes (245 files, including `burst.test.ts`; 3887 passed, 1 expected fail, 14 skipped). After the touch items: 246 files, 3893 passed, 1 expected fail, 14 skipped.
 - New e2e tests (`slice/fix3b.spec.ts`, 5 tests, desktop) and the updated `look.spec.ts`: pass. Against the base build, 5 of them fail and the Menu/Party test passes (expected: item 5 was not reproduced).
 - Full e2e, first run: 350 passed, 7 failed, 195 skipped. All 7 failures were the `talkUntil` burst described above.
 - Full e2e after the helper change: 356 passed, 1 failed, 195 skipped. The failure is `world/world.spec.ts` "runs a loop at 60 fps": it measured 55.7 fps against a threshold of 58. **The base build fails it the same way now** (two runs each on the base and the branch, about 55–56 fps, container load average about 3.5), and it passed in this branch's first full run. I read it as container load, not this branch. The threshold is not changed.
+- Full e2e after the touch items: 360 passed, 1 failed, 197 skipped. The failure is again only the 60 fps check, which the base build also fails in this container.
+- New touch tests (`touch/fix3b-touch.spec.ts`, phone portrait and landscape) passed 3 times in a row with `--repeat-each 3`, together with the existing touch tests (30 passed).
