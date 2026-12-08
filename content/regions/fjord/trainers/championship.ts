@@ -8,7 +8,7 @@
  * (the competition engine's `COUNCIL_BAND_POS` and `CHAMPION_BAND_POS`). Tamsin Hale held the
  * title once and gave it back (story bible); the champion now is Ragna Solberg.
  */
-import type { TrainerId } from '../../../../src/contracts/ids';
+import type { FamilyId, MoveId, TrainerId } from '../../../../src/contracts/ids';
 import type { TrainerDef } from '../../../../src/contracts/trainer';
 import { m, mk, trainer } from './define';
 
@@ -88,6 +88,14 @@ export const FJORD_CHAMPION: TrainerDef = trainer({
   classId: 'beastmaster',
   aiProfile: 'comboSpecialist',
   archetype: 'status then combos',
+  plan: {
+    archetype: 'combo',
+    lead: 'kizzgrub' as FamilyId,
+    winCondition: ['kettoad', 'kolskink'] as FamilyId[],
+    keyMoves: ['numbing-pulse', 'venom-dose', 'searing-brand', 'drowsy-pollen'] as MoveId[],
+    counter:
+      'Stop the status: cure it with Recover, hold Damp Moss or a Bell Earring, bring immune types, and knock out the spreaders first.',
+  },
   members: [
     mk('kizzgrub', { moves: ['numbing-pulse', 'arc-lance', 'canopy-beam', 'steady-breath'] }),
     mk('kerafrill', { moves: ['venom-dose', 'blight-pulse', 'corroding-claw', 'steady-breath'] }),

@@ -16,7 +16,13 @@
  * 2-against-1 doubles (§3.6 formats); the doctrine biases are the story's (none of these two
  * regional factions forces evolution, so stages follow the story position).
  */
-import { type AreaId, factionId } from '../../../../src/contracts/ids';
+import {
+  type AreaId,
+  type CallId,
+  type FamilyId,
+  factionId,
+  type MoveId,
+} from '../../../../src/contracts/ids';
 import { m, mk, type PlacedTrainer, placed, trainer } from './define';
 
 /** The story beats faction battles sit at: an area and a story position. */
@@ -153,25 +159,28 @@ export const FJORD_FACTION_TRAINERS: readonly (PlacedTrainer & { beat: FjordFact
     classId: 'tactician',
     aiProfile: 'counterSpecialist',
     archetype: 'pivoting',
+    plan: {
+      archetype: 'pivot',
+      lead: 'lindhelm' as FamilyId,
+      winCondition: ['kvalfin', 'leamling'] as FamilyId[],
+      keyMoves: ['regal-poise', 'numbing-pulse'] as MoveId[],
+      switchRule: 'pivot',
+      keyCalls: ['withdraw'] as CallId[],
+      counter: 'Do not chase her switches: use strong neutral moves, and set up while she pivots.',
+    },
     members: [
       mk('lindhelm', {
         moves: ['forge-hammer', 'ancestral-blast', 'plate-up', 'crushing-hug'],
-        item: 'bark-vest',
       }),
       mk('leamling', {
         form: 'leamstorm',
         moves: ['coil-lash', 'ancestral-blast', 'numbing-pulse', 'jolt-dash'],
-        item: 'focus-prism',
       }),
       mk('kvalfin', {
         moves: ['breaker-slam', 'crag-crash', 'regal-poise', 'hold-fast'],
-        item: 'weighted-band',
       }),
       mk('lithgaze', { form: 'lithmurk', moves: ['venom-dose', 'blight-pulse', 'goad', 'crag-crash'] }),
-      mk('lampip', {
-        moves: ['dawn-ray', 'radiant-mend', 'breaker-slam', 'hold-fast'],
-        item: 'calm-pendant',
-      }),
+      mk('lampip', { moves: ['dawn-ray', 'radiant-mend', 'breaker-slam', 'hold-fast'] }),
     ],
     intro: ['I held the title at Northsound once. I gave it back.', 'Show me why you still want it.'],
     defeat: ['You fight like they chose you.', 'Maybe they did.'],

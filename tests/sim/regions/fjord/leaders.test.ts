@@ -113,6 +113,24 @@ describe('Fjord Isles leaders: plans', () => {
     }
   });
 
+  it('carry a TrainerPlan the AI can play: the lead first, key moves and win condition on the team', () => {
+    const archetypes = new Set<string>();
+    for (const id of Object.keys(PLANS)) {
+      const t = leader(id);
+      const plan = t.plan;
+      expect(plan, id).toBeDefined();
+      if (!plan) continue;
+      archetypes.add(plan.archetype);
+      const fams = t.team.members.map((x) => x.familyId as string);
+      expect(plan.lead, id).toBe(fams[0]);
+      for (const w of plan.winCondition ?? []) expect(fams, `${id}: ${w}`).toContain(w);
+      const known = new Set(t.team.members.flatMap((x) => x.moves ?? []));
+      for (const mv of plan.keyMoves ?? []) expect(known.has(mv), `${id}: ${mv}`).toBe(true);
+      expect((plan.counter ?? '').length, id).toBeGreaterThan(20);
+    }
+    expect(archetypes.size).toBe(Object.keys(PLANS).length);
+  });
+
   it('build the plan up through the hall trainers: each junior authors a piece of it', () => {
     for (const h of FJORD_HALLS) {
       const keys = new Set(PLANS[h.hallMasterId]?.keys ?? []);

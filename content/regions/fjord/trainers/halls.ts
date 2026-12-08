@@ -14,7 +14,16 @@
  * fourth (the bible's own list differs in places; the world track's buildings are binding).
  * Hall trainers have the route role (their prize is a route trainer's, `content/economy`).
  */
-import type { AreaId, CrestId, HallId, TrainerId, TypeId } from '../../../../src/contracts/ids';
+import type {
+  AreaId,
+  CallId,
+  CrestId,
+  FamilyId,
+  HallId,
+  MoveId,
+  TrainerId,
+  TypeId,
+} from '../../../../src/contracts/ids';
 import type { HallDef, TrainerDef } from '../../../../src/contracts/trainer';
 import { m, mk, type PlacedTrainer, placed, trainer } from './define';
 
@@ -30,6 +39,15 @@ const harrow = {
     classId: 'naturalist',
     aiProfile: 'strategist',
     archetype: 'rain weather',
+    plan: {
+      archetype: 'weather',
+      lead: 'kelpcalf' as FamilyId,
+      winCondition: ['kvalfin', 'kipscut'] as FamilyId[],
+      keyMoves: ['rain-chant', 'battle-cry'] as MoveId[],
+      setupStages: 1,
+      counter:
+        'Rain lasts five turns: spend them on Water-resistant Kindrels, hit back with Grass or Electric, or call your own weather.',
+    },
     members: [
       mk('kelpcalf', { moves: ['rain-chant', 'current-ram', 'undertow', 'tide-pull'], item: 'bark-vest' }),
       mk('kvalfin', {
@@ -107,16 +125,22 @@ const pinecrest = {
     classId: 'tactician',
     aiProfile: 'attrition',
     archetype: 'stall and status',
+    plan: {
+      archetype: 'stall',
+      lead: 'lurewisp' as FamilyId,
+      winCondition: ['limbopus'] as FamilyId[],
+      keyMoves: ['drowsy-pollen', 'lingering-dread', 'soul-siphon', 'steady-breath'] as MoveId[],
+      counter:
+        'Switch out of confusion, cure sleep with Recover, and hit harder than the ghosts heal with Dark or Ghost moves.',
+    },
     members: [
       mk('lurewisp', {
         moves: ['drowsy-pollen', 'lingering-dread', 'canopy-beam', 'sap-sip'],
-        item: 'calm-pendant',
       }),
       mk('kirkskate', { moves: ['eerie-whisper', 'soul-siphon', 'wraith-raid', 'steady-breath'] }),
       mk('newtflick', { moves: ['lingering-dread', 'fin-blade', 'eerie-whisper', 'hold-fast'] }),
       mk('limbopus', {
         moves: ['lingering-dread', 'soul-siphon', 'steady-breath', 'wisp-bolt'],
-        item: 'bark-vest',
       }),
     ],
     intro: ['Sit a while. The bell rings when it is ready.', 'So do my Kindrels.'],
@@ -187,6 +211,14 @@ const windroost = {
     classId: 'combat-specialist',
     aiProfile: 'aggressor',
     archetype: 'speed control',
+    plan: {
+      archetype: 'speedControl',
+      lead: 'leewing' as FamilyId,
+      winCondition: ['twillow', 'lomskitter'] as FamilyId[],
+      keyMoves: ['favouring-wind', 'biting-chill'] as MoveId[],
+      counter:
+        'The wind lasts four turns: guard, brace or switch to a sturdy Kindrel until it drops; priority still goes first.',
+    },
     members: [
       mk('leewing', {
         moves: ['favouring-wind', 'talon-dive', 'glacier-glide', 'biting-chill'],
@@ -269,6 +301,16 @@ const beaconholm = {
     classId: 'warden',
     aiProfile: 'defensive',
     archetype: 'entry hazards and walls',
+    plan: {
+      archetype: 'hazards',
+      lead: 'jagscale' as FamilyId,
+      winCondition: ['lockantler', 'lindhelm'] as FamilyId[],
+      keyMoves: ['shard-scatter', 'plate-up', 'venom-dose'] as MoveId[],
+      setupStages: 2,
+      switchRule: 'stay',
+      counter:
+        'Every switch pays the shards: pick your answer once and stay in; special moves and Fire break the plated walls.',
+    },
     members: [
       mk('jagscale', {
         form: 'jagbastion',
@@ -354,6 +396,15 @@ const steamholt = {
     classId: 'beastmaster',
     aiProfile: 'comboSpecialist',
     archetype: 'set-up sweeper',
+    plan: {
+      archetype: 'setupSweeper',
+      lead: 'kandlit' as FamilyId,
+      winCondition: ['kettoad', 'oasthatch'] as FamilyId[],
+      keyMoves: ['kindle', 'searing-brand'] as MoveId[],
+      setupStages: 2,
+      switchRule: 'preserveWinCondition',
+      counter: 'Never give a Kindler a free turn: strike it at once, or stop it with paralysis or sleep.',
+    },
     members: [
       mk('kandlit', { moves: ['searing-brand', 'kindle', 'dawn-ray', 'radiant-mend'] }),
       mk('kettoad', {
@@ -444,10 +495,18 @@ const northsound = {
     aiProfile: 'comboSpecialist',
     archetype: 'doubles synergy',
     format: 'doubles',
+    plan: {
+      archetype: 'doublesSynergy',
+      lead: 'kipscut' as FamilyId,
+      winCondition: ['kipscut', 'rheokit'] as FamilyId[],
+      keyMoves: ['fault-line', 'numbing-pulse', 'hold-fast'] as MoveId[],
+      keyCalls: ['coordinate'] as CallId[],
+      counter:
+        'Break the pair: knock out the Fault Line user first, then bring the flier down with Electric, Ice or Rock.',
+    },
     members: [
       mk('kipscut', {
         moves: ['fault-line', 'breaker-slam', 'iron-stance', 'guard-breaker'],
-        item: 'weighted-band',
       }),
       mk('lomskitter', { moves: ['vortex-lance', 'biting-chill', 'thought-lance', 'hold-fast'] }),
       mk('rheokit', {
@@ -455,14 +514,9 @@ const northsound = {
         moves: ['numbing-pulse', 'coil-lash', 'ancestral-blast', 'jolt-dash'],
       }),
       mk('kvalfin', { moves: ['breaker-slam', 'crag-crash', 'regal-poise', 'ancestral-blast'] }),
-      mk('lunspur', {
-        form: 'lunswell',
-        moves: ['breaker-slam', 'guard-breaker', 'tide-pull', 'quick-step'],
-      }),
       mk('lithgaze', {
         form: 'lithglyph',
         moves: ['miasma-wave', 'crystal-ray', 'calm-focus', 'mind-spike'],
-        item: 'calm-pendant',
       }),
     ],
     intro: ['Two pilots, one crew.', 'You steer, we answer. Ready to cast off?'],

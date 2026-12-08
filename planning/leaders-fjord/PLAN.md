@@ -52,7 +52,8 @@ Each hall's three trainers show one piece of the master's plan, in the order the
 
 - Only species from the region's catalog, at the stage the story position picks (branch forms pinned with `formOverride`, as the validators require). No new creatures, no stat or learnset changes.
 - Every authored move is in the form's learnset at or below the member's level at the region's curve slot (k = 3) and one band higher (k = 4). Test: `tests/sim/regions/fjord/leaders.test.ts`.
-- Levels (`relLevel`) unchanged; team sizes unchanged except Hale (6 → 5). No bigger numbers.
+- Levels (`relLevel`) unchanged; team sizes unchanged except Hale and Northsound (6 → 5 each). No bigger numbers.
+- Each leader carries a LEADERS-CORE `TrainerPlan` (archetype, lead, win condition, key moves, switch rule, the counter); a test checks the lead is first and every key move is on the team.
 - Held items only from the existing held-item list, one of each per team.
 
 ## Known limit for LEADERS-CORE

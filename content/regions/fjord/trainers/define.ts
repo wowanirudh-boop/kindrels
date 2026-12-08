@@ -12,7 +12,12 @@ import type {
   TrainerId,
 } from '../../../../src/contracts/ids';
 import type { Provenance } from '../../../../src/contracts/provenance';
-import type { TeamMemberTemplate, TrainerDef, TrainerRole } from '../../../../src/contracts/trainer';
+import type {
+  TeamMemberTemplate,
+  TrainerDef,
+  TrainerPlan,
+  TrainerRole,
+} from '../../../../src/contracts/trainer';
 
 export const FJORD_TRAINERS_PROVENANCE: Provenance = {
   method: 'hand-written',
@@ -58,6 +63,8 @@ export interface TrainerSpec {
   aiProfile: string;
   members: TeamMemberTemplate[];
   archetype?: string;
+  /** The game plan the AI plays (track LEADERS-CORE's contract; PLAN.md of LEADERS-fjord). */
+  plan?: TrainerPlan;
   format?: BattleFormat;
   factionId?: FactionId;
   intro: string[];
@@ -77,6 +84,7 @@ export function trainer(s: TrainerSpec): TrainerDef {
     storyPos: s.storyPos,
     ...(s.classId ? { classId: s.classId as ClassId } : {}),
     aiProfile: s.aiProfile,
+    ...(s.plan ? { plan: s.plan } : {}),
     team: { members: s.members, ...(s.archetype ? { archetype: s.archetype } : {}) },
     format: s.format ?? 'singles',
     ...(s.factionId ? { factionId: s.factionId } : {}),
