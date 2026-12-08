@@ -1,11 +1,47 @@
 /**
- * Reefmouth (track R5): the harbour town at the river mouth. The main street runs west to the aqueduct
- * and east onto the reef; a road north climbs into the scrub desert. The boatwright's rack hands over
- * the Reed Skiff. The stealth and status hall stands north of the street.
+ * Reefmouth (track R5; layout track TOWNLIFE-canopy): the harbour at the river mouth. Its idea:
+ * a town that faces the water. The road from the aqueduct drops onto the quay, built of the old
+ * aqueduct's stones, and wooden piers run out into the river with stilt houses beside them; the
+ * boatwright works at the end of the long middle pier, where the skiffs tie up. Behind the quay
+ * the dune hill rises, with sand-walled houses, the stealth and status hall on the crest and the
+ * north road winding up into the scrub. The boathouse, where the changed skiff-pullers rest by
+ * the stove, opens onto the quay. The road east climbs to the reef.
  */
 import { defineArea, withServices } from '../../../_lib';
 import { pickup } from '../../../_lib/pickups';
-import { CANOPY_LEGEND } from './legend';
+import { HOME_DOOR } from './rooms';
+import { townLegend } from './townkit';
+
+const GROUND = [
+  'TTTTTTTT____TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  'Tqqqqqqq____qqqqqqqqqqqqqqqqqqqqqqqqqqqqTqqT',
+  'Tqhhhhqq____qqqqqqqqqqqqLLLLLLLLLqhhhhhqqqqT',
+  'Tqhhhhqq_____qqqqqTqqqqqLLLLLLLLLqhhhhhqqqqT',
+  'Tqhhhhqqq_____qqqqqqqqqqLLLLLLLLLqhhhhhqqTqT',
+  'Tqqqqqqqqq___T_qqqq;;qqqLLLLDLLLLqqqqqqqqqqT',
+  'Tqqqqq;;qqq_____qqqqqqqqqqq___qqqqqhhhh;;qqT',
+  'TqqqTqqqqqqq_____qqqqqqqqqq___qqqqqhhhhqqqqT',
+  'TTqqqqqqqqqqq__________________qqqqhhhhqqqTT',
+  'Tqqqqqqqqqqqqq_________________qqqqqqqqqqqqT',
+  '______qqqqqqqqqqqqqqq___qqqqqqqqqqqqqqq_____',
+  '______qqqqqqqqqqqqqqq___qqqqqqqqqqqqqq______',
+  '________qqqqqqqqqqqqT___qqTqqHHHHHHq________',
+  '__________qqqqqqqqqqq___qqqqqHHHHHH_________',
+  'Tqqq_______qqqqqqqqqq___qqqqqHHDHHH_____qqqT',
+  'Taaaaa_____aaaaaaaaaaaaaaaaaaaaaaa____aaaaaT',
+  'Taaaaaaa___aaaaaaaaaaaaaaaaaaaaaaa___aaaaaaT',
+  '~~~~~~~~~++~~~~~~~+++~~~~~~~++~~~~~~~++~~~~~',
+  '~~~~~~~~~++~~~~~~~+++~~~~~~~++HHHH~~~++~~~~~',
+  '~~~~HHHH~++HHHH~~~+++~~~~~~~++HHHH~~~++HHHH~',
+  '~~~~HHHH~++HHHH~~~+++~~~~~~~++HHHH~~~++HHHH~',
+  '~~~~~~~~~++HHHH~~~+++~~~~~~~++~~~~~~~++HHHH~',
+  '~~~~~~~~~++~~~~~~~+++~~~~~~~~~~~~~~~~++~~~~~',
+  '~~~~~~~~~~~~~~~~~~+++~~~~~~~~~~~~~~~~++~~~~~',
+  '~~~~~~~~~~~~~~~~~~+++~~~~~~~~~~~~~~~~~~~~~~~',
+  '~~~~~~~~~~~~~~~~~~+++~~~~~~~~~~~~~~~~~~~~~~~',
+  '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
+  '############################################',
+];
 
 const TOWN = defineArea({
   id: 'reefmouth',
@@ -13,37 +49,15 @@ const TOWN = defineArea({
   kind: 'town',
   name: 'Reefmouth',
   climate: 'coast',
-  legend: CANOPY_LEGEND,
-  ground: [
-    'TTTTTTTT____TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
-    'Tqqqqqqq____qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqT',
-    'Tqqqqqqq____qqqqqqqqqqqqqqqqqTqqqqqqqTqqTqqT',
-    'Tqqqqqqq____qqqqqLLLLLLLLLqTqTqqTqqqqqqqqqqT',
-    'TqqqTqqq____qq..qLLLLLLLLLqqHHHHqqqHHHHqqqqT',
-    'TqHHHHqq____qq..qLLLLLLLLLqqHHHHqqqHHHHqqqqT',
-    'TqHHHHqq____qqqqqLLLLDLLLLqqHHHHqqqHHHHqqqqT',
-    'TqHHHHqq____qqqqqqqqq___qqqqTqqqTqqk.kkqqqqT',
-    'TqqqqTqq____qqqqqqqqq___qqqqqqqqqqqqqqqqqqqT',
-    'Tqqqqqqq____Tqqqqqqqq___qqqqqqqqqqqqqqqqqqqT',
-    '____________________________________________',
-    '____________________________________________',
-    '____________________________________________',
-    '____________________________________________',
-    '____________________________________________',
-    '~qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq~',
-    '~qHHHHqqqqqqqqqqqqqqqqqqqqqqqqqqqHHHHqqqqqq~',
-    '~qHHHHqqkqqqqqqqqqqqqqqqqqqqqqqqqHHHHqqqqqq~',
-    '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
-    '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
-    '~~~~~~~~~~~~~~~~~~~=========~~~~~~~~~~~~~~~~',
-    '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
-    '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
-    '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
-    '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
-    '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
-    '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
-    '############################################',
-  ],
+  // Stilt houses with reed-thatch roofs over the water; sand-walled houses on the dune hill.
+  legend: townLegend({
+    house: 'stilt-house',
+    houseColor: 0x9a8a6a,
+    house2: 'adobe-house',
+    house2Color: 0xd8c8a0,
+    roofColor: 0xc8a860,
+  }),
+  ground: GROUND,
   elevation: [
     '............................................',
     '............................................',
@@ -74,38 +88,9 @@ const TOWN = defineArea({
     '............................................',
     '............................................',
   ],
-  overhead: [
-    '                                            ',
-    '                                            ',
-    '                                            ',
-    '                                            ',
-    '  rrrr                      rrrr   rrrr     ',
-    '  rrrr                      rrrr   rrrr     ',
-    '  rrrr                                      ',
-    '                                            ',
-    '                                            ',
-    '                                            ',
-    '                                            ',
-    '                                            ',
-    '                                            ',
-    '                                            ',
-    '                                            ',
-    '  rrrr                           rrrr       ',
-    '  rrrr                           rrrr       ',
-    '                                            ',
-    '                                            ',
-    '                                            ',
-    '                                            ',
-    '                                            ',
-    '                                            ',
-    '                                            ',
-    '                                            ',
-    '                                            ',
-    '                                            ',
-    '                                            ',
-  ],
   warps: [
-    { id: 'hall-door', x: 21, y: 6, to: { areaId: 'reefmouth-hall', warpId: 'entrance' }, exit: 'down' },
+    { id: 'hall-door', x: 28, y: 5, to: { areaId: 'reefmouth-hall', warpId: 'entrance' }, exit: 'down' },
+    { id: HOME_DOOR, x: 31, y: 14, to: { areaId: 'reefmouth-boathouse', warpId: 'entrance' }, exit: 'down' },
   ],
   seams: [
     { edge: 'left', areaId: 'aqueduct-run', offset: -7, range: [10, 14] },
@@ -115,21 +100,35 @@ const TOWN = defineArea({
   objects: [
     // NPC-REGION: living NPCs, pickups.
     pickup(42, 1, 'shore-orb', { qty: 2, hidden: true }),
-    { kind: 'item', id: 'rack-skiff', x: 11, y: 16, itemId: 'reed-skiff', via: 'npc' },
-    { kind: 'npc', id: 'reefmouth-boatwright', x: 10, y: 16, facing: 'right' },
-    { kind: 'sign', id: 'town-sign', x: 3, y: 12, text: 'Reefmouth.' },
-    { kind: 'sign', id: 'hall-sign', x: 19, y: 7, text: 'Reefmouth Hall: stealth and status.' },
-    { kind: 'sign', id: 'boat-sign', x: 7, y: 16, text: 'Boatwright: skiffs for the river and the reef.' },
+    { kind: 'item', id: 'rack-skiff', x: 20, y: 23, itemId: 'reed-skiff', via: 'npc' },
+    { kind: 'npc', id: 'reefmouth-boatwright', x: 19, y: 23, facing: 'up' },
+    {
+      kind: 'sign',
+      id: 'town-sign',
+      x: 6,
+      y: 11,
+      text: 'Reefmouth. The quay, the piers and the river mouth.',
+    },
+    { kind: 'sign', id: 'hall-sign', x: 26, y: 6, text: 'Reefmouth Hall: stealth and status.' },
+    { kind: 'sign', id: 'boat-sign', x: 18, y: 22, text: 'Boatwright: skiffs for the river and the reef.' },
+    {
+      kind: 'sign',
+      id: 'quay-sign',
+      x: 12,
+      y: 15,
+      text: 'The quay. Its stones came down the river from the old aqueduct.',
+    },
+    { kind: 'sign', id: 'boathouse-sign', x: 33, y: 15, text: 'Boathouse. Crew and pullers only, mostly.' },
     // Townsfolk (track ENTRY-canopy). The mending house and the store are stamped on below.
-    { kind: 'npc', id: 'reefmouth-fisher', x: 14, y: 4, facing: 'down' },
-    { kind: 'npc', id: 'reefmouth-netmender', x: 8, y: 9, facing: 'down' },
-    { kind: 'npc', id: 'reefmouth-cook', x: 15, y: 8, facing: 'down' },
-    { kind: 'npc', id: 'reefmouth-kid', x: 26, y: 16, facing: 'up', wander: { radius: 2 } },
-    { kind: 'npc', id: 'reefmouth-sailor', x: 40, y: 16, facing: 'up', wander: { radius: 1 } },
-    { kind: 'npc', id: 'reefmouth-elder', x: 41, y: 3, facing: 'down', wander: { radius: 1 } },
+    { kind: 'npc', id: 'reefmouth-fisher', x: 9, y: 21, facing: 'down' },
+    { kind: 'npc', id: 'reefmouth-netmender', x: 14, y: 16, facing: 'up' },
+    { kind: 'npc', id: 'reefmouth-cook', x: 6, y: 16, facing: 'up' },
+    { kind: 'npc', id: 'reefmouth-kid', x: 24, y: 16, facing: 'up', wander: { radius: 2 } },
+    { kind: 'npc', id: 'reefmouth-sailor', x: 29, y: 19, facing: 'up' },
+    { kind: 'npc', id: 'reefmouth-elder', x: 40, y: 2, facing: 'down', wander: { radius: 1 } },
   ],
   spawn: { x: 2, y: 11, facing: 'right' },
 });
 
-/** The mending house (red roof) and the store (blue roof), north of the main street, east of the hall (track WD-CANOPY). */
-export const AREA = withServices(TOWN, { care: { x: 28, y: 4 }, store: { x: 35, y: 4 } });
+/** The mending house where the west road meets the quay; the store beside the lane to the hall. */
+export const AREA = withServices(TOWN, { care: { x: 15, y: 10 }, store: { x: 24, y: 10 } });

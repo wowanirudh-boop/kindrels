@@ -12,6 +12,7 @@ import type { EventCmd } from '../../../../src/contracts/story';
 import { storeId } from '../../../_lib/services';
 import { sideQuest } from '../../../_lib/sideQuest';
 import { hallWon, react, type TownTrigger, townsfolkFor } from '../../../_lib/townsfolk';
+import { BIRDS_QUIET_QUEST, CAPSIZER_QUEST, FOSSIL_QUEST, SKETCHER_QUEST, VENT_KEEPER_QUEST } from './quests';
 import { STORE_REGULAR } from './store-regular';
 
 export type StoryHook = {
@@ -195,7 +196,7 @@ export const CANOPY_TOWNSFOLK: readonly TownTrigger[] = [
         speaker: 'Old Mott',
         lines: [
           ['Every town in the canopy has a mending house like this one.', 'Look for the red roof.'],
-          ['The blue roof along the trail is the store.'],
+          ['The blue roof by the pond is the store.'],
         ],
       },
     ],
@@ -229,20 +230,6 @@ export const CANOPY_TOWNSFOLK: readonly TownTrigger[] = [
       },
       { flag: COUNCIL_MET, lines: [['The council wrote to you? Their letters are so heavy.']] },
       { flag: STORY_DONE, lines: [['Letters from all over, and all of them say thank you.']] },
-    ),
-  ),
-  T.folk(
-    'mossgate',
-    'mossgate-kid',
-    'Young Pim',
-    react(
-      { lines: [['The birds went quiet. Gran says the big migration is late.', 'Can you find out why?']] },
-      {
-        flag: HIVE,
-        emote: '!',
-        lines: [['You beat the hive keeper? Show me the crest!', 'Wow. It’s shiny.']],
-      },
-      { flag: LOOM_STOPPED, emote: '♪', lines: [['The sky is full again! Did you see them go over?']] },
     ),
   ),
   T.folk('mossgate', 'mossgate-fisher', 'Fisher Ottoline', [
@@ -309,7 +296,7 @@ export const CANOPY_TOWNSFOLK: readonly TownTrigger[] = [
       {
         speaker: 'Resident Tansy',
         lines: [
-          ['The ranger south of the street gives out grapple lines.', 'You need one to climb at Highbough.'],
+          ['The ranger by the west gate gives out grapple lines.', 'You need one to climb at Highbough.'],
         ],
       },
     ],
@@ -333,7 +320,10 @@ export const CANOPY_TOWNSFOLK: readonly TownTrigger[] = [
     react(
       {
         lines: [
-          ['The hall is at the north end of the street.', 'Its master keeps hives in there. Bug and Grass.'],
+          [
+            'The hall is up on the root shelf, past the store.',
+            'Its master keeps hives in there. Bug and Grass.',
+          ],
         ],
       },
       {
@@ -537,7 +527,7 @@ export const CANOPY_TOWNSFOLK: readonly TownTrigger[] = [
       {
         lines: [
           [
-            'The hall is up the street, north side.',
+            'The hall is up on the dune hill, above the quay.',
             'Its master fights with tricks and bad status. Bring tonics.',
           ],
         ],
@@ -554,16 +544,6 @@ export const CANOPY_TOWNSFOLK: readonly TownTrigger[] = [
       { flag: SHADE, emote: '!', lines: [['You beat the harbour shade? Nobody ever sees her coming!']] },
     ),
   ),
-  T.folk(
-    'reefmouth',
-    'reefmouth-sailor',
-    'Sailor Brann',
-    react(
-      { lines: [['The skiff-pullers are scared to swim.', 'Something under the river changes them.']] },
-      { flag: DIG_MET, lines: [['A dig under Sinkward? That explains the hum.']] },
-      { flag: LOOM_STOPPED, lines: [['The river’s quiet now. The crews are swimming again.']] },
-    ),
-  ),
   T.folk('reefmouth', 'reefmouth-elder', 'Elder Ottar', [
     ['The aqueduct is older than the town.', 'The builders carried water to the pyramid.'],
   ]),
@@ -575,7 +555,9 @@ export const CANOPY_TOWNSFOLK: readonly TownTrigger[] = [
     folk: [
       {
         speaker: 'Visitor Teo',
-        lines: [['The hall east of the square uses Terra types.', 'Water and Grass moves wash them out.']],
+        lines: [
+          ['The hall is north-east, past the store. Terra types.', 'Water and Grass moves wash them out.'],
+        ],
       },
       {
         speaker: 'Resident Vera',
@@ -620,18 +602,17 @@ export const CANOPY_TOWNSFOLK: readonly TownTrigger[] = [
   ),
   T.folk(
     'sinkward',
-    'sinkward-student',
-    'Student Aren',
+    'sinkward-kid',
+    'Young Tilly',
     react(
+      { lines: [['I dropped a stone in the hole. I never heard it land.']] },
       {
-        lines: [['The hall is east, past the square. Terra types.', 'Water and Grass moves wash them out.']],
+        flag: BEDROCK,
+        emote: '!',
+        lines: [['You beat the hall master? Nobody beats her.', 'I’ll drop a stone for you.']],
       },
-      { flag: BEDROCK, emote: '!', lines: [['You moved the sinkhole digger? Nobody moves her.']] },
     ),
   ),
-  T.folk('sinkward', 'sinkward-kid', 'Young Tilly', [
-    ['I dropped a stone in the hole. I never heard it land.'],
-  ]),
   T.folk(
     'sinkward',
     'sinkward-herder',
@@ -706,6 +687,103 @@ export const CANOPY_TOWNSFOLK: readonly TownTrigger[] = [
   ]),
   T.folk('sunspire', 'sunspire-kid', 'Young Rafe', [['When I grow up I’ll battle on that court!']]),
 
+  // ---- Homes, a guild room and landmarks (track TOWNLIFE-canopy, `./rooms.ts`).
+  T.folk(
+    'rootfall-honey-house',
+    'honey-wenna',
+    'Apiarist Wenna',
+    react(
+      {
+        lines: [
+          ['The hall master buys our queens. Half her swarm came from here.'],
+          ['Since the quiet, the bees fly crooked. They feel it too.'],
+        ],
+      },
+      { flag: HIVE, lines: [['You beat Briony’s swarm? Our bees are proud. Or dizzy.']] },
+      { flag: LOOM_STOPPED, emote: '♪', lines: [['The bees fly straight again. Here, smell the comb.']] },
+    ),
+  ),
+  T.folk('rootfall-honey-house', 'honey-jory', 'Young Jory', [
+    ['I’m allowed in the honey house if I don’t touch anything.', 'I touched one thing.'],
+  ]),
+  T.folk(
+    'highbough-carvers-house',
+    'carver-oren',
+    'Carver Oren',
+    react(
+      {
+        lines: [
+          [
+            'We copy the builders’ carvings before the vines cover them.',
+            'Ysolde does the faces. I do the feet.',
+          ],
+        ],
+      },
+      {
+        flag: 'canopy-quest-sketcher-done',
+        lines: [
+          ['Pell’s rubbing is drying by the lamp.', 'A frame strung with threads. Strange thing to carve.'],
+        ],
+      },
+    ),
+  ),
+  T.folk(
+    'reefmouth-boathouse',
+    'crewhand-odo',
+    'Crewhand Odo',
+    react(
+      {
+        lines: [
+          ['Three of our pullers changed in one night. They sleep by the stove now.'],
+          ['They won’t look at us. As if they’re ashamed of the new shape.'],
+        ],
+      },
+      { flag: LOOM_STOPPED, emote: '♪', lines: [['The pullers ate this morning. First time in days.']] },
+    ),
+  ),
+  T.folk('reefmouth-boathouse', 'crewhand-lin', 'Crewhand Lin', [
+    ['Skiff hulls are reed and pitch. We dry the reeds in here.'],
+    ['Mind the slip. It’s deeper than it looks.'],
+  ]),
+  T.folk(
+    'sinkward-dig-office',
+    'assistant-wren',
+    'Assistant Wren',
+    react(
+      {
+        lines: [
+          ['Dr Achterberg is down at the dig. I log the finds.', 'Every find gets a number and a drawing.'],
+        ],
+      },
+      {
+        flag: DIG_MET,
+        lines: [['The doctor says the thing below is a loom.', 'I gave it four numbers. It is very big.']],
+      },
+      { flag: LOOM_STOPPED, lines: [['It stopped. I wrote that down too. Twice.']] },
+    ),
+  ),
+  T.folk('sinkward-dig-office', 'assistant-faro', 'Assistant Faro', [
+    ['The Ministry surveyors asked for a copy of our log.', 'We said no. They copied it anyway. Politely.'],
+  ]),
+  T.folk(
+    'sunspire-lodge',
+    'lodge-warden-sef',
+    'Lodge warden Sef',
+    react(
+      { lines: [['Challengers sleep here before the bracket.', 'Quiet hours after dark. Mostly.']] },
+      { flag: STORY_DONE, lines: [['The bracket is open! Get some sleep first. Really.']] },
+    ),
+  ),
+  T.folk(
+    'sunspire-lodge',
+    'entrant-coralie',
+    'Entrant Coralie',
+    react(
+      { lines: [['I came for the championship. Then the sky went quiet and they shut it.']] },
+      { flag: STORY_DONE, emote: '!', lines: [['It’s open! See you in the bracket. Bring your best.']] },
+    ),
+  ),
+
   // ---- Travellers on the routes, with tips.
   T.folk('fernroot-trail', 'fernroot-hiker', 'Hiker Tobias', [
     ['Walk through the ferns and wild Kindrels jump out.', 'Weaken one first, then throw an orb.'],
@@ -741,6 +819,59 @@ export const CANOPY_TOWNSFOLK: readonly TownTrigger[] = [
   T.folk('frostcap-ascent', 'frostcap-climber', 'Climber Yuki', [
     ['The rope slopes need a grapple line.', 'Past the summit, the pass runs east to the caldera.'],
   ]),
+  // ---- Things happening on the routes (track TOWNLIFE-canopy): the Loom's marks on the way.
+  T.folk(
+    'broadgrass-savanna',
+    'savanna-drover',
+    'Drover Kasi',
+    react(
+      {
+        emote: '!',
+        lines: [
+          ['My herd won’t go east. They reach the river and turn back.'],
+          ['Twenty years I’ve driven them. They were never scared of water.'],
+        ],
+      },
+      {
+        flag: HELP_ASKED,
+        lines: [['They say the hum comes up from Sinkward.', 'My herd heard it before any of us.']],
+      },
+      { flag: LOOM_STOPPED, emote: '♪', lines: [['They crossed this morning! Every last one, no fuss.']] },
+    ),
+  ),
+  T.folk(
+    'scrubreach',
+    'scrubreach-porter',
+    'Porter Gus',
+    react(
+      {
+        lines: [
+          ['I haul for the university dig. Rope, lamps, crates of notebooks.'],
+          ['The Ministry crew left stakes all along this road.', 'One every hundred paces. Numbered.'],
+        ],
+      },
+      { flag: DIG_MET, lines: [['You met the doctor? Tell her the lamp oil is on its way.']] },
+      { flag: LOOM_STOPPED, lines: [['The dig is closed for now. I’m hauling cake instead. Better.']] },
+    ),
+  ),
+  T.folk(
+    'frostcap-ascent',
+    'frostcap-watcher',
+    'Snow-watcher Ilka',
+    react(
+      {
+        lines: [
+          ['You found my hollow. Sit; the wind can’t reach us in here.'],
+          ['The changed ones came up the mountain to hide.', 'Too big for their burrows now, poor things.'],
+        ],
+      },
+      {
+        flag: LOOM_STOPPED,
+        emote: '!',
+        lines: [['The big ones went back down this morning.', 'Calm as new snow.']],
+      },
+    ),
+  ),
   T.folk('caldera-rim', 'caldera-walker', 'Walker Penn', [
     ['Stay off the glowing rock. The lava tubes lead to Sunspire,', 'but you need a lantern in there.'],
   ]),
@@ -931,5 +1062,14 @@ export const BIRD_COUNT_QUEST = sideQuest('canopy', {
   reward: { item: 'rekindle-spark', qty: 3 },
   after: [['Tamsin keeps counting. I keep hoping.']],
 });
-export const CANOPY_QUESTS = [BIRD_COUNT_QUEST.quest];
-export const CANOPY_QUEST_FOLK = [...BIRD_COUNT_QUEST.triggers];
+/** Every Canopy side quest (track TOWNLIFE-canopy added one per town, `./quests.ts`). */
+const QUESTS = [
+  BIRD_COUNT_QUEST,
+  BIRDS_QUIET_QUEST,
+  SKETCHER_QUEST,
+  CAPSIZER_QUEST,
+  FOSSIL_QUEST,
+  VENT_KEEPER_QUEST,
+] as const;
+export const CANOPY_QUESTS = QUESTS.map((q) => q.quest);
+export const CANOPY_QUEST_FOLK: readonly TownTrigger[] = QUESTS.flatMap((q) => q.triggers);

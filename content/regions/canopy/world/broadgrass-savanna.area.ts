@@ -48,6 +48,15 @@ export const AREA = defineArea({
     { edge: 'right', areaId: 'lianaway', offset: 2, range: [12, 16] },
   ],
   objects: [
+    // TOWNLIFE-canopy: the stalled herd's drover.
+    { kind: 'npc', id: 'savanna-drover', x: 20, y: 12, facing: 'right' },
+    {
+      kind: 'sign',
+      id: 'herd-sign',
+      x: 21,
+      y: 11,
+      text: 'Drove road east. The herd waits here until it will cross the river.',
+    },
     // NPC-REGION: living NPCs, pickups.
     pickup(2, 25, 'mending-salve'),
     pickup(58, 1, 'meadow-orb', { qty: 2, hidden: true }),
