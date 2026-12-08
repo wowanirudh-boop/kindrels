@@ -11,6 +11,7 @@
 import type { FamilyId, TrainerId } from '../../../../src/contracts/ids';
 import type { TrainerSpot } from './define';
 import { trainer } from './define';
+import { TIDEWATER_LEADER_PLANS } from './leader-plans';
 
 export const TIDEWATER_COUNCIL_TRAINERS: readonly TrainerSpot[] = [
   trainer({
@@ -107,6 +108,7 @@ export const TIDEWATER_CHAMPION: TrainerSpot = trainer({
   rel: [930, 930],
   story: 950,
   ai: 'adaptive',
+  plan: TIDEWATER_LEADER_PLANS.sallow,
   classId: 'tactician',
   // LEADERS-tidewater: the final exam, "the whole delta". Each authored member plays one hall's
   // plan: speed control, guard and strike, set-up, status, the defensive wall; with every Call,

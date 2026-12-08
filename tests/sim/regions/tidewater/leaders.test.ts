@@ -6,12 +6,21 @@
  */
 import { describe, expect, it } from 'vitest';
 import { TIDEWATER_HALLS, TIDEWATER_TRAINER_DEFS } from '../../../../content/regions/tidewater/trainers';
+import {
+  TIDEWATER_HALL_TRIALS,
+  TIDEWATER_TRIAL_TRIGGERS,
+  TRIAL_GUIDE_ID,
+  trialPassed,
+} from '../../../../content/regions/tidewater/world/hall-trials';
+import { TIDEWATER_TRIGGERS } from '../../../../content/regions/tidewater/world/scripts';
+import { TILE_FLAGS } from '../../../../src/contracts/area';
 import { bandFor } from '../../../../src/contracts/bands';
+import type { EventCmd } from '../../../../src/contracts/story';
 import type { Difficulty, TrainerDef } from '../../../../src/contracts/trainer';
 import { teachProblem } from '../../../../src/engine/progression/items/use';
 import { KIT_UNLOCK, kitTierFor } from '../../../../src/engine/scaling';
 import { buildNpcTeam } from '../../../../src/engine/trainers';
-import { CONTENT } from './fixture';
+import { AREAS, CONTENT } from './fixture';
 
 /** Every authored move a trainer's built team would field that the member could not know. */
 function illegalMoves(def: TrainerDef, k: number, difficulty: Difficulty, seed: number): string[] {
@@ -24,8 +33,9 @@ function illegalMoves(def: TrainerDef, k: number, difficulty: Difficulty, seed: 
   const out: string[] = [];
   for (const [i, m] of def.team.members.entries()) {
     if (!m.moves?.length) continue;
-    const kin = team.kindrels[i];
-    if (!kin) continue;
+    // The plan's lead goes out first (LEADERS-CORE's team builder), so match members by family.
+    const kin = team.kindrels.find((x) => CONTENT.forms.get(x.formId)?.familyId === m.familyId);
+    if (!kin) throw new Error(`${def.id}[${i}]: ${m.familyId} not fielded`);
     const form = CONTENT.forms.get(kin.formId);
     if (!form) throw new Error(`no form ${kin.formId}`);
     for (const id of m.moves) {
@@ -70,5 +80,36 @@ describe('Tidewater leaders: authored moves', () => {
     const plans = leaders.map((d) => d.team.archetype);
     expect(plans.every((p) => typeof p === 'string' && p.length > 0)).toBe(true);
     expect(new Set(plans).size).toBe(plans.length);
+  });
+});
+
+describe('Tidewater hall trials', () => {
+  it('has one trial per hall, its guide standing on an open tile of the hall', () => {
+    expect(TIDEWATER_HALL_TRIALS.map((t) => t.areaId).sort()).toEqual(
+      TIDEWATER_HALLS.map((h) => h.areaId as string).sort(),
+    );
+    for (const t of TIDEWATER_HALL_TRIALS) {
+      const area = AREAS.get(t.areaId as never);
+      if (!area) throw new Error(`no area ${t.areaId}`);
+      const guide = area.objects.find((o) => o.kind === 'npc' && o.id === TRIAL_GUIDE_ID);
+      expect(guide, t.areaId).toBeDefined();
+      if (!guide) continue;
+      const flags = area.flags[guide.y * area.width + guide.x] ?? TILE_FLAGS.SOLID;
+      expect(flags & TILE_FLAGS.SOLID, `${t.areaId} guide tile`).toBe(0);
+    }
+  });
+
+  it('registers every trial with the region, and only the right answer sets the trial flag', () => {
+    for (const trig of TIDEWATER_TRIAL_TRIGGERS) expect(TIDEWATER_TRIGGERS).toContain(trig);
+    for (const [i, t] of TIDEWATER_HALL_TRIALS.entries()) {
+      const script = TIDEWATER_TRIAL_TRIGGERS[i]?.script ?? [];
+      const choose = ((script[0]?.else ?? []) as EventCmd[]).find((c) => c.cmd === 'choose');
+      const branches = choose?.branches as EventCmd[][];
+      expect(branches).toHaveLength(3);
+      branches.forEach((b, j) => {
+        const sets = b.some((c) => c.cmd === 'setFlag' && c.flag === trialPassed(t.areaId));
+        expect(sets, `${t.areaId} answer ${j}`).toBe(j === t.right);
+      });
+    }
   });
 });

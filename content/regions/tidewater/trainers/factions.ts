@@ -16,6 +16,7 @@
  */
 import type { CallId, FactionId, TrainerId } from '../../../../src/contracts/ids';
 import { placementsOf, type TrainerSpot, trainer } from './define';
+import { TIDEWATER_LEADER_PLANS } from './leader-plans';
 
 export const PRESERVATION_ORDER: FactionId = 'preservation-order' as FactionId;
 
@@ -159,6 +160,7 @@ export const TIDEWATER_FACTION_TRAINERS: readonly TrainerSpot[] = [
     rel: [620, 660],
     story: 700,
     ai: 'disruptor',
+    plan: TIDEWATER_LEADER_PLANS.teague,
     classId: 'naturalist',
     factionId: ORDER,
     archetype: 'muddy-water',

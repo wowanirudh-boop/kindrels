@@ -22,6 +22,7 @@
 import type { AreaId, CrestId, HallId, RegionId, TrainerId, TypeId } from '../../../../src/contracts/ids';
 import type { HallDef } from '../../../../src/contracts/trainer';
 import { placementsOf, type TrainerSpot, trainer } from './define';
+import { TIDEWATER_LEADER_PLANS } from './leader-plans';
 import { TIDEWATER_HALL_ORDER } from './plan';
 
 const [H1, H2, H3, H4, H5, H6] = TIDEWATER_HALL_ORDER;
@@ -44,6 +45,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = [
     rel: H1.master,
     story: H1.story,
     ai: 'strategist',
+    plan: TIDEWATER_LEADER_PLANS.garrow,
     classId: 'naturalist',
     // LEADERS-tidewater: speed control, "the tide pulls you under". Tide Pull and Sticky Sap lower
     // the challenger's Speed, Burnish raises hers; the counter is a switch, which washes the drops
@@ -115,6 +117,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = [
     rel: H2.master,
     story: H2.story,
     ai: 'comboSpecialist',
+    plan: TIDEWATER_LEADER_PLANS.vane,
     classId: 'combat-specialist',
     archetype: 'guard-and-strike',
     format: 'doubles',
@@ -187,6 +190,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = [
     rel: H3.master,
     story: H3.story,
     ai: 'opportunist',
+    plan: TIDEWATER_LEADER_PLANS.pask,
     classId: 'tactician',
     archetype: 'spark-tempo',
     team: [
@@ -256,6 +260,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = [
     rel: H4.master,
     story: H4.story,
     ai: 'defensive',
+    plan: TIDEWATER_LEADER_PLANS.quayle,
     classId: 'warden',
     archetype: 'salt-and-sting',
     team: [
@@ -324,6 +329,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = [
     rel: H5.master,
     story: H5.story,
     ai: 'defensive',
+    plan: TIDEWATER_LEADER_PLANS.kerrow,
     classId: 'beastmaster',
     archetype: 'weir-wall',
     team: [
@@ -394,11 +400,12 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = [
     rel: H6.master,
     story: H6.story,
     ai: 'defensive',
+    plan: TIDEWATER_LEADER_PLANS.wickett,
     classId: 'artificer',
     archetype: 'slow-boil',
     team: [
-      'ruckspur>ruckblaze@fire-charm:battle-cry,hot-paw,snap-jab,hold-fast',
-      'oasthatch>oastcrown~30:hold-fast,gentle-glow,hot-paw,halo-strike',
+      'oasthatch>oastcrown@fire-charm:hold-fast,gentle-glow,hot-paw,halo-strike',
+      'ruckspur>ruckblaze~30:battle-cry,hot-paw,snap-jab,hold-fast',
       'ignitad>ignaugur~60:hold-fast,dim-thoughts,thought-lance,cinder-flick',
       'brewdash~90:hold-fast,ash-cloud,current-ram,cinder-flick',
       'bonfox~120:hold-fast,buffeting-wind,whistling-wind,cinder-flick',

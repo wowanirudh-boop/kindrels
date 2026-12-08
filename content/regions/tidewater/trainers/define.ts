@@ -18,7 +18,12 @@ import type {
   TrainerId,
 } from '../../../../src/contracts/ids';
 import type { Provenance } from '../../../../src/contracts/provenance';
-import type { TeamMemberTemplate, TrainerDef, TrainerRole } from '../../../../src/contracts/trainer';
+import type {
+  TeamMemberTemplate,
+  TrainerDef,
+  TrainerPlan,
+  TrainerRole,
+} from '../../../../src/contracts/trainer';
 
 export const TRAINER_PROVENANCE: Provenance = {
   method: 'hand-written',
@@ -114,6 +119,8 @@ export interface TrainerSpec {
   format?: BattleFormat;
   classId?: string;
   archetype?: string;
+  /** The game plan (track LEADERS-CORE's contract), written by LEADERS-tidewater for the leaders. */
+  plan?: TrainerPlan;
   factionId?: string;
   at?: [area: string, x: number, y: number, facing: Facing];
 }
@@ -130,6 +137,7 @@ export function trainer(s: TrainerSpec): TrainerSpot {
     storyPos: s.story,
     ...(s.classId ? { classId: s.classId as ClassId } : {}),
     aiProfile: s.ai,
+    ...(s.plan ? { plan: s.plan } : {}),
     team: {
       members: s.team.map(member),
       ...(s.archetype ? { archetype: s.archetype } : {}),
