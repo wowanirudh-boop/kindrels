@@ -167,6 +167,23 @@ owner should confirm this (see "Rulings").
   (`item-<tidewater area>-…`). The quest steps need both. The intent ("reads only this region's
   flags") is kept.
 
+## Tests added
+
+- `tests/sim/regions/tidewater/townlife.test.ts` runs every quest through the real script engine
+  against a fake runtime:
+  - ask → step → return → reward, with the reward given once;
+  - the catch quest is not finished by a win or a flight;
+  - the battle quest counts a poacher beaten before it was asked;
+  - the spots stay quiet outside their errand.
+
+  It also checks the route beats:
+  - one beat per route, on walkable tiles;
+  - each beat plays once and only says lines or shows emotes;
+  - no beat plays before the player has arrived in the delta.
+
+  Finally, no town but the gate village is built along a full-width street, three or more rows
+  deep (the old shared layout).
+
 ## Tests changed
 
 - `tests/sim/world/tidewater-npcs.test.ts`:
@@ -175,6 +192,21 @@ owner should confirm this (see "Rulings").
     - a mix of quest kinds (fetch, trainer battle, catch, wild battle, find a person);
     - no manuals or sellable finds as rewards.
   - The own-flags rule is widened as described above.
+- `tests/e2e/slice/play.spec.ts` ("a real wild battle in the flats"). The test used to cross
+  Stiltmoor by holding Right along the old straight street. It now walks the crooked pier: a
+  shortest path on the compiled map, planned again after every step. Fixed people are walls;
+  wanderers swap places. Its assertions are unchanged. Held-key legs were tried first and failed
+  3 times in 4 under a two-worker load, because the player overshoots by a tile or two. The planned
+  walk passed 4 of 4 under the same load. Two people were moved off the walking lines (the
+  lamplighter and the flats guide), and the piers were widened to three planks. The pins the
+  other specs use stay in place:
+  - Stiltmoor (16, 16) on planks with water south (skiff boarding);
+  - the boatwright at (8, 18), with the player at (7, 18);
+  - Cradlewater's mending door at (5, 6), with the tiles (5, 7) and (5, 8) in front;
+  - Wren at (2, 9);
+  - the salve gift at (16, 9);
+  - inside the Cradlewater mending house: the healer at (6, 4), the door at (6, 9) and the
+    coach at (10, 7).
 
 ## Tests run
 
