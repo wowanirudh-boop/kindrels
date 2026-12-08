@@ -101,7 +101,7 @@ export const IRON_CAPITAL_SPEAKERS: readonly SpeakerDef[] = [
     name: 'Vent tender Matyas',
     portrait: 'portrait/vent-tender',
     voiceNote:
-      'A young lift-village lad who keeps Smelter Road’s steam vents clear. Quick, a little guilty about the letters he has not sent home.',
+      'A young lift-village lad who keeps Smelter Road’s steam vents clear. Quick, proud of knowing every vent by its sound.',
   },
   {
     id: speakerId('draw-courier'),

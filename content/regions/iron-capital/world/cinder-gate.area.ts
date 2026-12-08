@@ -90,7 +90,7 @@ const TOWN = defineArea({
     },
   ],
   objects: [
-    { kind: 'npc', id: 'cinder-aunt', x: 12, y: 15, facing: 'down' },
+    { kind: 'npc', id: 'cinder-carter', x: 12, y: 15, facing: 'down' },
     // NPC-REGION: living NPCs and pickups.
     { kind: 'npc', id: 'cinder-tutor', x: 17, y: 8, facing: 'down' },
     { kind: 'npc', id: 'cinder-lift-keeper', x: 24, y: 7, facing: 'down' },

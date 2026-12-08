@@ -6,7 +6,7 @@
  *
  * | Town         | Quest                      | Kind                     | Where it leads           |
  * | ------------ | -------------------------- | ------------------------ | ------------------------ |
- * | Cinder Gate  | A letter home              | find a person            | Smelter Road             |
+ * | Cinder Gate  | Is the road open?          | scout the road (talk)    | Smelter Road             |
  * | Foundry Ward | Word from Bolt (scripts.ts)| ask after a Kindrel      | Depot Row                |
  * | Canal Ward   | Lock Nine                  | battle                   | the quay at Lock Nine    |
  * | Old Quarter  | The Assembly petition      | story steps (three names)| Canal Ward, Grainhold, Timberfall |
@@ -129,27 +129,26 @@ export function withErrand(
   };
 }
 
-// ---- Cinder Gate: A letter home (find a person on Smelter Road) ------------------------------
+// ---- Cinder Gate: Is the road open? (scout the road ahead with the vent tender) ------------------------------
 
 export const LETTER_QUEST = sideQuest(REGION, {
-  id: 'letter-home',
-  title: 'A letter home',
-  giver: { area: 'cinder-gate', npc: 'cinder-aunt', speaker: 'Aunt Dorota' },
+  id: 'road-open',
+  title: 'Is the road open?',
+  giver: { area: 'cinder-gate', npc: 'cinder-carter', speaker: 'Carter Hedvika' },
   ask: [
-    ['My nephew Matyas went up the lift in spring.', 'He writes every week. Then he stopped.'],
-    ['Draw night is close. I keep thinking the worst.', 'He tends the steam vents on Smelter Road.'],
-    ['Would you look for him? North of Foundry Ward.'],
+    ['I cart salves up Smelter Road to the vent crews.', 'Word is a vent blew yesterday.'],
+    ['If the road’s shut I lose a day. If it’s open and I don’t go,', 'the crews go without.'],
+    ['Ask the vent tender up there, Matyas. North of Foundry Ward.', 'He knows every vent by its cough.'],
   ],
-  reminder: [['Any word of Matyas?', 'He tends the vents on Smelter Road, north of Foundry Ward.']],
+  reminder: [['Is Smelter Road open?', 'Matyas tends the vents, north of Foundry Ward.']],
   find: {
     kind: 'talk',
     area: 'smelter-road',
     npc: 'smelter-ventman',
     speaker: 'Vent tender Matyas',
     lines: [
-      ['Aunt Dorota sent you? Oh no. I owe her four letters.'],
-      ['The post office closes on draw week. Every letter gets read first.', 'I didn’t want her to worry.'],
-      ['Tell her I’m well. Tell her Pip is with me and the Ministry hasn’t got her.'],
+      ['Hedvika sent you? The west vents blew, yes. I sealed them by dawn.'],
+      ['Road’s open. Tell her to bring double. The Ministry convoy took our stock.'],
     ],
     otherwise: react(
       {
@@ -161,18 +160,18 @@ export const LETTER_QUEST = sideQuest(REGION, {
       {
         flag: STORY_DONE,
         emote: '♪',
-        lines: [['No more draw notices on the posts!', 'I wrote Aunt Dorota a letter a day this week.']],
+        lines: [['No more draw notices on the posts!', 'Just steam, the way a road should be.']],
       },
     ),
-    label: 'Find Matyas, the vent tender on Smelter Road.',
+    label: 'Ask Matyas, the vent tender on Smelter Road, if the road is open.',
   },
-  returnLabel: 'Tell Aunt Dorota in Cinder Gate that Matyas is well.',
+  returnLabel: 'Tell Carter Hedvika in Cinder Gate the road is open.',
   thanks: [
-    ['He’s well? And Pip with him?', 'Then the post can read every word I send.'],
-    ['Here. Orbs from the lift crew’s box. They’d want you to have them.'],
+    ['Open, and double salves. I’ll load the cart tonight.'],
+    ['Take a couple of orbs off the top. You saved me a wasted day.'],
   ],
   reward: { item: 'keen-orb', qty: 2 },
-  after: [['I’m writing to Matyas tonight.', 'Something dull, so nobody bothers reading it.']],
+  after: [['The vent crews ate well this week.', 'They sent back a song. Badly sung.']],
 });
 
 // ---- Canal Ward: Lock Nine (battle the Ministry inspector) ------------------------------------

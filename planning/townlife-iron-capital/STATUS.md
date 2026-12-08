@@ -30,7 +30,7 @@ owner problems in scope were real here). Scope kept to `content/regions/iron-cap
 
 | Route | Beat |
 | --- | --- |
-| Smelter Road | Scene `iron-capital-draw-notice`: the Ministry crier reads the draw notice at the road post; Matyas the vent tender (Cinder Gate's quest) stands by the vents; a draw-notice sign. |
+| Smelter Road | Scene `iron-capital-draw-notice`: the Ministry crier reads the draw notice at the road post; Matyas the vent tender (Cinder Gate's scouting errand) stands by the vents; a draw-notice sign. |
 | Slagfield | (existing) the smokestack-yard scene; a drill trainer's line about the loud stacks. |
 | Depot Row | (existing) the spine's depot scenes and the kennel keeper (Bolt). |
 | Frostline Pass | Scene `iron-capital-frost-patrol` (after the depot visit, until draw night): the depot sergeant hunts a deserter, slowly; Private Lenz hides behind the rocks with his issued Kindrel, and his lines move on with the story. |
@@ -45,7 +45,7 @@ Six route trainers now open with a line about their road's events (`trainers/rou
 
 | Town | Quest | Giver | Steps | Reward |
 | --- | --- | --- | --- | --- |
-| Cinder Gate | A letter home | Aunt Dorota (`cinder-aunt`) | find Matyas on Smelter Road (talk) → back | Keen Orb × 2 |
+| Cinder Gate | Is the road open? | Carter Hedvika (`cinder-carter`) | ask Matyas on Smelter Road whether the blown vents are sealed (scouting talk) → back | Keen Orb × 2 |
 | Foundry Ward | Word from Bolt (existing) | Hela (`foundry-mother`) | ask the kennel keeper on Depot Row → back | Breath Bead |
 | Canal Ward | Lock Nine | Lockkeeper Vesna (`canal-lockkeeper`) | battle Inspector Rauch on the lock quay → back | Sight Lens |
 | Old Quarter | The Assembly petition | Petitioner Lida (`quarter-petitioner`) | names from the dockmaster (Canal Ward), the miller (Grainhold) and the sawyer (Timberfall) → back | Calm Pendant |
@@ -54,7 +54,7 @@ Six route trainers now open with a line about their road's events (`trainers/rou
 | Portwatch | The boy on the sandbar | Netmender Ola (`portwatch-netmender`) | find Piet on a Tideway Cut sandbar (needs the skiff) → back | Deep Salve × 2 |
 | Timberfall | Nets in the ferns | Forester Hanka (`timberfall-forester`) | battle Officer Pech on Sawmill Trail → back | Bark Vest |
 
-Kinds: find a person ×3, ask after a Kindrel ×1, battle ×2, catch ×1, multi-town story steps ×1.
+Kinds: scout a road ×1, find a person ×2, ask after a Kindrel ×1, battle ×2, catch ×1, multi-town story steps ×1.
 Rewards are consumables or plain held items: no crest manual, nothing from
 `CREST_MANUALS`, at most three of anything (the test checks). The two quest opponents are
 script-only Dominion trainers (`IRON_CAPITAL_QUEST_TRAINERS`, `trainers/story.ts`), so the

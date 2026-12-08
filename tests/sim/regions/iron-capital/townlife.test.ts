@@ -200,7 +200,7 @@ describe('the quests play from ask to reward', () => {
     const p = play();
     for (const [giverArea, giver, area, npc, id] of [
       ['timberfall', 'timberfall-forester', 'sawmill-trail', 'sawmill-requisitioner', 'nets'],
-      ['cinder-gate', 'cinder-aunt', 'smelter-road', 'smelter-ventman', 'letter-home'],
+      ['cinder-gate', 'cinder-carter', 'smelter-road', 'smelter-ventman', 'road-open'],
       ['quarrytown', 'quarry-foreman', 'deep-mines', 'mines-lost-miner', 'kolja'],
       ['portwatch', 'portwatch-netmender', 'tideway-cut', 'tideway-watcher', 'sandbar'],
     ] as const) {
