@@ -49,3 +49,12 @@ Runner c, first region Terrace (offered 2nd at the travel desk; taken). Build: o
 - NPCs block the only 2-wide road in Barleygate and Stepvale; no push/swap, so Shift-run stops dead on a wandering monk.
 - Out of Field Orbs after the tutorial orb: wild battles show "Capture: Needs an orb" in grey; good message. Orbs 100 each / 5 for 500.
 - Gleaner Tamo and Barley Farmer Gudrun give optional trainer fights in the grass: +120 marks each. Money is fine early (870 -> 990 after one hall win).
+
+## Update at ~2h15m (interim 3)
+- Still in Terrace, 0 halls won, 0 crests. Time sink: hall trainer 2 (Harvest Hand Ysa, 3 Kindrels L5-8) beat me twice with Brimbub L7-8 + Nutgrub L6-7 + Fenstilt L4-5. Each loss costs 120 marks and a ~4 min walk back from the Barleygate rest house, so a failed attempt costs about 6 min.
+- Grinding needed before the first hall: yes, and the game never says so. The hall opens straight into two back-to-back trainers with no heal, at roughly +1-2 levels above anything you meet on the way.
+- Wild Barley Terraces grass is not safe at L7-8: Cuspecter L7 (Metal/Ghost) and Draftkite L8 (Dragon/Burn) appear, and one wild Draftkite KO'd my lead. Good variety, but a wall for a first-region route.
+- Capture works and is worth it: Fenstilt caught at ~50% HP on the first orb (4 turns total). Capture is the only way to get a third team member before the first hall.
+- BUG (wrong text): forced-switch prompt after a faint reads "Send in a Kindrel for A." (placeholder letter instead of the Kindrel's name). Shot 13.
+- BUG-ish: battle command focus after enemy turn is unreliable (see above), so Enter-only scripting stalls; mouse clicks on the tiles are reliable.
+- A real player also meets: NPCs in the 2-wide road in Barleygate/Stepvale block you; a signboard sits directly in front of the hall door column so the natural "walk up" path is blocked and you must sidestep (lost ~1 min twice).
