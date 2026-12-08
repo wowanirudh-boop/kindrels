@@ -1,24 +1,48 @@
 /**
- * The slice's minimal in-world menu (track I4): party, bag with "use", wallet and save. PLAIN
- * PLACEHOLDER built from the UI kit's dialog; T20 owns the real screens and replaces this.
+ * The in-world menu (track I4, restyled in UX1): party, bag with "use", catalog, map, options
+ * and save, built from the UI kit's dialog. Each entry is a tile with an icon and a one-line
+ * summary; the first entry takes the focus. T20's Team and Kindrel screens are not wired in yet
+ * (planning/ux1/AUDIT.md lists the hook).
  * Opened with Menu (Esc, M, Start) or the on-screen Menu button; touch players get the kit's
  * touch controls (stick, A, B, Run, Menu).
  */
-import type { ItemId, KindrelUid } from '../../contracts/ids';
+import { completedRegionCount } from '../../contracts/bands';
+import { type ItemId, type KindrelUid, TYPE_IDS, type TypeId } from '../../contracts/ids';
 import type { Kindrel } from '../../contracts/kindrel';
+import { effectiveness } from '../../engine/battle/types';
 import { getInput } from '../../platform/input';
 import { getViewport } from '../../platform/viewport';
 import { soundPanel } from '../audio/panel';
-import { bar, button, createKit, type DialogHandle, h, type Kit, openDialog, toast } from '../ui/kit';
+import { crestsOf } from '../campaign/halls';
+import { regionName } from '../campaign/play';
+import { regionPack } from '../campaign/regions';
+import {
+  bar,
+  button,
+  createKit,
+  type DialogHandle,
+  h,
+  type Kit,
+  keyHint,
+  openDialog,
+  segmented,
+  statusChip,
+  toast,
+} from '../ui/kit';
 import { type TouchControls, touchControls } from '../ui/kit/touch';
+import { type HintPref, playPrefs, setPlayPrefs, type TextSpeedPref } from '../ui/prefs';
+import { formPortrait } from '../ui/screens/art';
 import { catalogScreen } from '../ui/screens/catalog/catalog';
 import { catalogSource } from '../ui/screens/catalog/source';
 import { openScreenOver } from '../ui/screens/catalog/standalone';
 import { mapScreen } from '../ui/screens/map/map';
 import { mapWorldFrom } from '../ui/screens/map/model';
+import { ensureScreenStyles } from '../ui/screens/styles';
+import { typeChip } from '../ui/types/chip';
 import { formName } from './catalog';
 import type { SliceGame } from './game';
 import { createGuide, type GoalView, type Guide } from './guide';
+import { MENU_ICONS, SLICE_MENU_CSS } from './menuStyles';
 
 export interface MenuDeps {
   game: SliceGame;
@@ -27,6 +51,8 @@ export interface MenuDeps {
   save(): Promise<void>;
   /** Back to the title (after saving). */
   quit?(): void;
+  /** The display name of an area (the Map tile's summary). */
+  areaName?(id: string): string | undefined;
   /** Extra entries (track I7: the endgame hub once it is open); read each time the menu opens. */
   extras?(): readonly { label: string; id: string; onPress(): void }[];
   /** The current goal (track STORY1), read every half second and when the menu opens. */
@@ -38,6 +64,17 @@ export interface SliceHud {
   /** Opens the menu (no-op while busy or already open). */
   open(): void;
   isOpen(): boolean;
+  /** Shows an area's name for a moment, top left (ui-ux §3.5: the area name toast). */
+  areaBanner(name: string, region?: string): void;
+  /** The wild/trainer encounter flash before a battle; resolves when the screen is covered. */
+  encounter(speed: number): Promise<void>;
+  /** A soft glow over the screen when the party is healed. */
+  healGlow(): void;
+  /**
+   * The current goal line under the wallet (hook for STORY1's current-goal feature): a short
+   * text, or null to hide it.
+   */
+  setGoal(text: string | null): void;
   /** Hides the HUD buttons and touch controls (during battles). */
   setVisible(on: boolean): void;
   /** The goal pill, the area banner and the control hints (track STORY1). */
@@ -65,6 +102,12 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
   });
   document.body.append(root);
   const kit = createKit(root, getInput(), getViewport());
+  ensureScreenStyles(document);
+  if (!document.getElementById('kr-slice-menu-css')) {
+    const style = h('style', { id: 'kr-slice-menu-css' });
+    style.textContent = SLICE_MENU_CSS;
+    document.head.append(style);
+  }
   const g = deps.game;
   let dialog: DialogHandle | null = null;
   /** The Catalog or the Map (track T26) while it is open over the world. */
@@ -72,7 +115,8 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
 
   const menuBtn = button({ label: 'Menu', variant: 'secondary', onPress: () => open() });
   menuBtn.dataset.slice = 'menu';
-  const marks = h('span', { class: 'kr-slice-marks', style: { 'font-weight': '600' } });
+  menuBtn.append(h('span', { class: 'kr-slice-keyhint' }, keyHint(kit, 'menu', '')));
+  const marks = h('span', { class: 'kr-slice-marks', style: { 'font-weight': '700' } });
   const bar0 = h(
     'div',
     {
@@ -102,10 +146,14 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
   });
   root.append(guide.el);
   let goalSeen = false;
+  /** The current goal text for the player card (from STORY1's goal source). */
+  let goalText: string | null = null;
   const refreshBar = () => {
     marks.textContent = `${g.marks()} marks`;
     if (deps.goal) {
-      guide.setGoal(deps.goal(), goalSeen);
+      const gv = deps.goal();
+      guide.setGoal(gv, goalSeen);
+      goalText = gv?.text ?? null;
       goalSeen = true;
     }
   };
@@ -138,38 +186,54 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
 
   const kindrelRow = (k: Kindrel, extra?: HTMLElement) => {
     const max = g.maxHp(k);
-    const status = k.hp <= 0 ? 'fainted' : k.status ? (STATUS_TEXT[k.status] ?? k.status) : '';
+    const name = k.nickname ?? formName(g.db, k.formId);
+    const types = g.db.forms.get(k.formId)?.types ?? [];
+    const fainted = k.hp <= 0;
+    const status = fainted ? 'fainted' : k.status ? (STATUS_TEXT[k.status] ?? k.status) : '';
     return h(
       'div',
       {
-        class: 'kr-slice-kindrel',
+        class: `kr-slice-kindrel${fainted ? ' kr-slice-kindrel--fainted' : ''}`,
         dataset: { uid: k.uid },
-        style: {
-          display: 'grid',
-          gap: '4px',
-          padding: '6px 0',
-          'border-bottom': '1px solid rgba(0,0,0,0.12)',
-        },
       },
+      formPortrait(k.formId, { name, types, sizeDp: 56 }),
       h(
         'div',
-        { style: { display: 'flex', 'justify-content': 'space-between', gap: '8px' } },
-        h('strong', {}, `${k.nickname ?? formName(g.db, k.formId)}  Lv ${k.level}`),
-        h('span', {}, `${Math.max(0, k.hp)}/${max} HP${status ? ` · ${status}` : ''}`),
+        { class: 'kr-slice-kindrel__body' },
+        h(
+          'div',
+          { class: 'kr-slice-kindrel__head' },
+          h('strong', { class: 'kr-slice-kindrel__name' }, name),
+          h('span', { class: 'kr-slice-kindrel__lv' }, `Lv ${k.level}`),
+          ...types.map((ty) => typeChip(ty)),
+          k.status && !fainted ? statusChip(k.status as Parameters<typeof statusChip>[0]) : null,
+          fainted ? h('span', { class: 'kr-chip kr-slice-fainted' }, 'Fainted') : null,
+        ),
+        h(
+          'div',
+          { class: 'kr-slice-kindrel__hp' },
+          bar({ kind: 'hp', value: Math.max(0, k.hp), max }),
+          h(
+            'span',
+            { class: 'kr-slice-kindrel__hpnum' },
+            `${Math.max(0, k.hp)}/${max} HP${status ? ` · ${status}` : ''}`,
+          ),
+        ),
+        extra ?? null,
       ),
-      bar({ kind: 'hp', value: Math.max(0, k.hp), max }),
-      extra ?? null,
     );
   };
 
-  const show = (title: string, body: Node, back: (() => void) | null) => {
+  const show = (title: string, body: Node, back: (() => void) | null, initial?: HTMLElement | null) => {
     dialog?.close();
     dialog = openDialog(kit, {
       title,
       body,
       actions: back ? [{ label: 'Back', onPress: back }] : [{ label: 'Close', onPress: close }],
       onCancel: back ?? close,
+      ...(initial ? { initial } : {}),
     });
+    dialog.el.classList.add('kr-slice-dialog');
   };
 
   const partyView = () => {
@@ -179,9 +243,9 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
       'Party',
       h(
         'div',
-        {},
+        { class: 'kr-slice-list' },
         ...party.map((k) => kindrelRow(k)),
-        stored ? h('p', {}, `${stored} more in storage.`) : null,
+        stored ? h('p', { class: 'kr-slice-note' }, `${stored} more in storage.`) : null,
       ),
       mainView,
     );
@@ -205,7 +269,16 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
         }),
       ),
     );
-    show(def?.name ?? itemId, h('div', {}, h('p', {}, def?.description ?? ''), ...rows), bagView);
+    show(
+      def?.name ?? itemId,
+      h(
+        'div',
+        { class: 'kr-slice-list' },
+        h('p', { class: 'kr-slice-note' }, def?.description ?? ''),
+        ...rows,
+      ),
+      bagView,
+    );
   };
 
   const bagView = () => {
@@ -215,28 +288,72 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
       const healing = def?.kind === 'healing' && def.effects.some((e) => e.kind !== 'restoreStamina');
       return h(
         'div',
-        {
-          class: 'kr-slice-item',
-          dataset: { item: id },
-          style: {
-            display: 'flex',
-            'justify-content': 'space-between',
-            'align-items': 'center',
-            gap: '8px',
-            padding: '4px 0',
-          },
-        },
-        h('span', {}, `${def?.name ?? id} ×${n}`),
-        healing ? button({ label: 'Use', onPress: () => useOn(id) }) : null,
+        { class: 'kr-slice-item', dataset: { item: id } },
+        h(
+          'div',
+          { class: 'kr-slice-item__text' },
+          h(
+            'div',
+            { class: 'kr-slice-item__head' },
+            h('strong', {}, def?.name ?? id),
+            h('span', { class: 'kr-slice-item__count' }, `×${n}`),
+          ),
+          def?.description ? h('span', { class: 'kr-slice-item__desc' }, def.description) : null,
+        ),
+        healing ? button({ label: 'Use', variant: 'primary', onPress: () => useOn(id) }) : null,
       );
     });
     show(
       'Bag',
       h(
         'div',
-        {},
-        h('p', {}, `Wallet: ${g.marks()} marks`),
+        { class: 'kr-slice-list' },
+        h('p', { class: 'kr-slice-wallet' }, `Wallet: ${g.marks()} marks`),
         ...(rows.length ? rows : [h('p', {}, 'Empty.')]),
+      ),
+      mainView,
+    );
+  };
+
+  /** Hints, text speed and sound (UX1); the choices are kept per browser (../ui/prefs). */
+  const optionsView = () => {
+    const p = playPrefs();
+    const hints = segmented<HintPref>({
+      label: 'Type hints on moves',
+      value: p.hints,
+      options: [
+        { value: 'always', label: 'Always' },
+        { value: 'learned', label: 'Once seen' },
+        { value: 'off', label: 'Never' },
+      ],
+      onChange: (v) => setPlayPrefs({ hints: v }),
+    });
+    hints.dataset.setting = 'hints';
+    const speed = segmented<TextSpeedPref>({
+      label: 'Text speed',
+      value: p.textSpeed,
+      options: [
+        { value: 0, label: 'Slow' },
+        { value: 1, label: 'Normal' },
+        { value: 2, label: 'Fast' },
+        { value: 3, label: 'Instant' },
+      ],
+      onChange: (v) => setPlayPrefs({ textSpeed: v }),
+    });
+    speed.dataset.setting = 'textSpeed';
+    show(
+      'Options',
+      h(
+        'div',
+        { class: 'kr-slice-list' },
+        hints,
+        h(
+          'p',
+          { class: 'kr-slice-note' },
+          '“Once seen” shows ▲ Strong or ▼ Weak after you have seen that matchup.',
+        ),
+        speed,
+        soundPanel(),
       ),
       mainView,
     );
@@ -264,76 +381,187 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
     });
   };
 
-  function mainView() {
-    const actions = [
-      button({ label: 'Party', variant: 'primary', onPress: partyView }),
-      button({ label: 'Bag', onPress: bagView }),
-      button({ label: 'Catalog', onPress: () => openScreen('catalog') }),
-      button({ label: 'Map', onPress: () => openScreen('map') }),
-      button({ label: 'Sound', onPress: () => show('Sound', soundPanel(), mainView) }),
-      ...(deps.extras?.() ?? []).map((x) => {
-        const b = button({
-          label: x.label,
-          onPress: () => {
-            close();
-            x.onPress();
-          },
-        });
-        b.dataset.slice = x.id;
-        return b;
-      }),
-      button({
-        label: 'Save',
-        onPress: () => {
-          void deps.save().then(
-            () => toast(kit, 'Saved.', 'success'),
-            (e) => toast(kit, `Could not save: ${String((e as Error).message ?? e)}`, 'warn'),
-          );
-        },
-      }),
-      deps.quit
-        ? button({
-            label: 'Save and quit',
-            variant: 'ghost',
-            onPress: () => {
-              void deps.save().then(() => {
-                close();
-                deps.quit?.();
-              });
-            },
-          })
+  /** A menu tile: icon, label and a one-line summary; `id` is its `data-slice`. */
+  /** A menu tile: icon, label and a one-line summary; `id` is its `data-slice`; `tone` its colour. */
+  const tile = (id: string, label: string, sub: string, icon: string, tone: string, onPress: () => void) => {
+    const b = button({ label, icon, onPress });
+    b.classList.add('kr-slice-tile');
+    b.style.setProperty('--tile', tone);
+    b.dataset.slice = id;
+    b.append(h('span', { class: 'kr-slice-tile__sub' }, sub));
+    return b;
+  };
+
+  /** The type chart (UX1): attack types down the side, defending types across, as symbols. */
+  const typeChartView = () => {
+    const types = TYPE_IDS;
+    const cell = (atk: TypeId, def: TypeId) => {
+      const m = effectiveness(g.db.typeChart, atk, [def]);
+      const [sym, cls, label] =
+        m === 0
+          ? ['✕', 'none', 'no effect']
+          : m > 1
+            ? ['▲', 'strong', 'strong']
+            : m < 1
+              ? ['▼', 'weak', 'weak']
+              : ['', 'even', 'even'];
+      return h(
+        'td',
+        { class: `kr-chart__cell kr-chart__cell--${cls}`, title: `${atk} → ${def}: ${label}` },
+        sym,
+      );
+    };
+    const head = h(
+      'tr',
+      {},
+      h('th', { class: 'kr-chart__corner' }, 'Attack ↓ / Target →'),
+      ...types.map((t) => h('th', { class: 'kr-chart__col' }, typeChip(t))),
+    );
+    const rows = types.map((a) => h('tr', {}, h('th', {}, typeChip(a)), ...types.map((d) => cell(a, d))));
+    show(
+      'Type chart',
+      h(
+        'div',
+        { class: 'kr-slice-list' },
+        h(
+          'p',
+          { class: 'kr-slice-note' },
+          '▲ strong (more damage) · ▼ weak (less damage) · ✕ no effect · blank: even',
+        ),
+        h(
+          'div',
+          { class: 'kr-chart__wrap' },
+          h('table', { class: 'kr-chart' }, h('thead', {}, head), h('tbody', {}, ...rows)),
+        ),
+      ),
+      mainView,
+    );
+    dialog?.el.classList.add('kr-slice-dialog--wide');
+  };
+
+  /** The player card (UX1): wallet, region and crests, horizons, catalog, team and the next goal. */
+  const playerCard = () => {
+    const world = g.world.get();
+    const party = g.party();
+    const flags = g.flags.get() as Record<string, boolean | number>;
+    const region = world.activeRegion;
+    const halls = region ? (regionPack(region)?.def.hallIds ?? []) : [];
+    const won = region ? new Set(crestsOf(flags, region)) : new Set<string>();
+    const done = completedRegionCount(world);
+    const caught = new Set([...party, ...g.stored()].map((k) => k.formId)).size;
+    const row = (label: string, value: Node | string) =>
+      h(
+        'div',
+        { class: 'kr-card__row' },
+        h('span', { class: 'kr-card__label' }, label),
+        h('span', { class: 'kr-card__value' }, value),
+      );
+    const hexes = (n: number, of: number, cls: string, what: string) =>
+      h(
+        'span',
+        { class: `kr-card__badges ${cls}`, role: 'img', 'aria-label': `${n} of ${of} ${what}` },
+        ...Array.from({ length: of }, (_, i) => h('i', { class: i < n ? 'on' : '' })),
+      );
+    return h(
+      'section',
+      { class: 'kr-card', 'aria-label': 'Your expedition' },
+      h('h3', { class: 'kr-card__title' }, region ? regionName(region) : 'University'),
+      row('Marks', `${g.marks()}`),
+      halls.length ? row('Crests', hexes(won.size, halls.length, 'kr-card__badges--hex', 'crests')) : null,
+      row('Horizons', hexes(done, 8, 'kr-card__badges--dot', 'regions complete')),
+      row('Caught', `${caught} kinds`),
+      h(
+        'div',
+        { class: 'kr-card__team' },
+        ...party.map((k) => {
+          const name = k.nickname ?? formName(g.db, k.formId);
+          return formPortrait(k.formId, { name, types: g.db.forms.get(k.formId)?.types ?? [], sizeDp: 44 });
+        }),
+      ),
+      goalText
+        ? h(
+            'div',
+            { class: 'kr-card__goal', dataset: { slice: 'goal' } },
+            h('strong', {}, 'Next: '),
+            goalText,
+          )
         : null,
+    );
+  };
+
+  function mainView() {
+    const party = g.party();
+    const items = Object.values(g.items()).reduce<number>((a, n) => a + (n ?? 0), 0);
+    const hurt = party.filter((k) => k.hp < g.maxHp(k)).length;
+    const area = g.world.get().position.areaId;
+    const caught = new Set([...party, ...g.stored()].map((k) => k.formId)).size;
+    const tiles = [
+      tile(
+        'party',
+        'Party',
+        `${party.length} Kindrel${party.length === 1 ? '' : 's'}${hurt ? ` · ${hurt} hurt` : ''}`,
+        MENU_ICONS.party,
+        '#d9653b',
+        partyView,
+      ),
+      tile('bag', 'Bag', `${items} item${items === 1 ? '' : 's'}`, MENU_ICONS.bag, '#3f8fd8', bagView),
+      tile('catalog', 'Catalog', `${caught} caught`, MENU_ICONS.catalog, '#3aa56b', () =>
+        openScreen('catalog'),
+      ),
+      tile('map', 'Map', mapAreaName(area), MENU_ICONS.map, '#c99a1e', () => openScreen('map')),
+      tile('types', 'Type chart', 'What beats what', MENU_ICONS.chart, '#8a5cc7', typeChartView),
+      tile('options', 'Options', 'Hints, text speed, sound', MENU_ICONS.options, '#6b7a8c', optionsView),
+      ...(deps.extras?.() ?? []).map((x) =>
+        tile(x.id, x.label, 'Open', MENU_ICONS.star, '#c2367a', () => {
+          close();
+          x.onPress();
+        }),
+      ),
+      tile('save', 'Save', 'Keep your progress', MENU_ICONS.save, '#2f8f8a', () => {
+        void deps.save().then(
+          () => toast(kit, 'Saved.', 'success'),
+          (e) => toast(kit, `Could not save: ${String((e as Error).message ?? e)}`, 'warn'),
+        );
+      }),
     ];
-    for (const a of actions) if (a) a.dataset.slice = a.textContent?.toLowerCase().replace(/\s+/g, '-') ?? '';
-    const goal = deps.goal?.() ?? null;
+    if (deps.quit) {
+      const quit = tile('save-and-quit', 'Title screen', 'Save and leave', MENU_ICONS.door, '#7d6b5d', () => {
+        void deps.save().then(() => {
+          close();
+          deps.quit?.();
+        });
+      });
+      tiles.push(quit);
+    }
+    const controls = h(
+      'div',
+      { class: 'kr-slice-controls' },
+      h('span', {}, 'Arrows move'),
+      keyHint(kit, 'confirm', 'Select'),
+      keyHint(kit, 'cancel', 'Close'),
+    );
     show(
       'Menu',
       h(
         'div',
-        { style: { display: 'grid', gap: '8px' } },
-        goal
-          ? h(
-              'div',
-              {
-                class: 'kr-slice-goal',
-                dataset: { slice: 'goal' },
-                style: {
-                  padding: '6px 8px',
-                  border: '2px solid #c9a24a',
-                  'border-radius': '8px',
-                  background: 'rgba(201, 162, 74, 0.12)',
-                },
-              },
-              h('strong', {}, 'Next: '),
-              h('span', {}, goal.text),
-              goal.detail ? h('div', { style: { 'font-size': '0.9em', opacity: '0.8' } }, goal.detail) : null,
-            )
-          : null,
-        h('p', {}, `${g.party().length} Kindrel${g.party().length === 1 ? '' : 's'} · ${g.marks()} marks`),
-        ...actions.filter((a): a is HTMLButtonElement => a !== null),
+        { class: 'kr-slice-menu' },
+        h(
+          'div',
+          { class: 'kr-slice-menu__cols' },
+          playerCard(),
+          h('div', { class: 'kr-slice-tiles' }, ...tiles),
+        ),
+        controls,
       ),
       null,
+      tiles[0],
     );
+    dialog?.el.classList.add('kr-slice-dialog--menu');
+  }
+
+  /** The current area's name for the Map tile (its id, tidied, when the name is not known). */
+  function mapAreaName(id: string): string {
+    return deps.areaName?.(id) ?? id.replace(/-/g, ' ');
   }
 
   function open() {
@@ -348,6 +576,39 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
     open,
     isOpen: () => dialog !== null || screenOpen !== null,
     guide,
+    encounter(speed) {
+      if (speed <= 0) return Promise.resolve();
+      const reduced =
+        kit.look().motion !== 'full' || matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      const el = h('div', { class: `kr-encounter${reduced ? ' kr-encounter--reduced' : ''}` });
+      root.append(el);
+      const cover = (reduced ? 220 : 620) / speed;
+      // Uncover once the battle has had time to draw under it, then remove.
+      window.setTimeout(() => el.classList.add('kr-encounter--out'), cover + 250 / speed);
+      window.setTimeout(() => el.remove(), cover + 700 / speed);
+      return new Promise((r) => window.setTimeout(r, cover));
+    },
+    healGlow() {
+      const el = h('div', { class: 'kr-heal-glow' });
+      root.append(el);
+      window.setTimeout(() => el.remove(), 1300);
+      toast(kit, 'Your Kindrels are fully healed.', 'success');
+    },
+    setGoal(text) {
+      // The HUD goal pill is STORY1's guide; this only feeds the menu's player card.
+      goalText = text;
+    },
+    areaBanner(name, region) {
+      for (const old of root.querySelectorAll('.kr-area-banner')) old.remove();
+      const el = h(
+        'div',
+        { class: 'kr-area-banner', role: 'status' },
+        region ? h('div', { class: 'kr-area-banner__region' }, region) : null,
+        h('div', { class: 'kr-area-banner__name' }, name),
+      );
+      kit.root.append(el);
+      window.setTimeout(() => el.remove(), 2700);
+    },
     setVisible(on) {
       bar0.style.display = on ? 'flex' : 'none';
       guide.setVisible(on);

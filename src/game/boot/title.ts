@@ -40,6 +40,7 @@ import { CHAPTER_0_DONE } from '../slice/story';
 import { button, confirmDialog, createKit, h, toast } from '../ui/kit';
 import { playerLook } from '../world/render/actors/resolve';
 import { pickPlayerLook } from './lookPicker';
+import { titleArt, titleCue } from './titleArt';
 
 export const BOOT_SCENE_KEY = 'boot';
 
@@ -74,6 +75,9 @@ export function mountTitle(
   document.body.append(root);
   gameAudio().title();
   const kit = createKit(root, getInput(), getViewport());
+  root.prepend(titleArt());
+  // Browser checks (`?test=1`, test-hook builds only) need a still title: no ambient motion.
+  if (__TEST_HOOKS__ && params.has('test')) root.classList.add('kr-title--still');
   const { storage, persistent } = openStorage();
   const system = createSliceSaveSystem(storage);
   const test = __TEST_HOOKS__;
@@ -218,9 +222,10 @@ export function mountTitle(
         'pointer-events': 'auto',
       },
     },
-    newBtn,
     contBtn,
-    persistent ? null : h('p', { style: { color: '#f4efe6' } }, 'Saving is off in this browser.'),
+    newBtn,
+    titleCue(kit),
+    persistent ? null : h('p', { class: 'kr-title__note' }, 'Saving is off in this browser.'),
   );
   root.append(panel);
   // Continue only when a save exists.
@@ -232,6 +237,11 @@ export function mountTitle(
   showCont(false);
   void system.load(SLICE_SAVE_SLOT).then((r) => {
     showCont(r.status === 'ok');
+    // With a save, Continue is the main choice: it gets the accent and the focus.
+    if (r.status === 'ok') {
+      contBtn.classList.replace('kr-btn--secondary', 'kr-btn--primary');
+      newBtn.classList.replace('kr-btn--primary', 'kr-btn--secondary');
+    }
     (r.status === 'ok' ? contBtn : newBtn).focus();
   });
 

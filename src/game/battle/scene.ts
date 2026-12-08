@@ -217,6 +217,12 @@ export class BattleScene extends Phaser.Scene {
     });
   }
 
+  /** Shakes the field for a heavy hit (ux1); only at the `full` motion level. */
+  shake(strong: boolean): void {
+    if (this.motion !== 'full' || !this.cameras?.main) return;
+    this.cameras.main.shake(strong ? 260 : 160, strong ? 0.012 : 0.006);
+  }
+
   /** Rings under the valid targets' pads (targeting in doubles). */
   highlight(refs: readonly { side: SideId; slot: number }[]): void {
     const g = this.rings;

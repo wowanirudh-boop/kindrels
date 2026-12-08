@@ -202,6 +202,35 @@ test.describe('battle view', () => {
     expect(await mode(page)).toBe('list');
   });
 
+  test('a damaging Move shows its power, a tagged hint, and a number over the target (UX1)', async ({
+    page,
+  }) => {
+    // Speed 2 so the effects run (speed 0 skips them); hints always, so every matchup is tagged.
+    await openBattle(page, { speed: '2', hints: 'always', motion: 'full' });
+    await page.evaluate(() => {
+      const w = window as Window & { __pops?: string[] };
+      w.__pops = [];
+      new MutationObserver((list) => {
+        for (const m of list)
+          for (const n of m.addedNodes)
+            if (n instanceof HTMLElement && n.matches('.kb-pop, .kb-callout')) w.__pops?.push(n.className);
+      }).observe(document.body, { subtree: true, childList: true });
+    });
+    await page.locator('.kb-commands [data-opt="fight"]').click();
+    await expect(page.locator('.kb-commands .kb-opt__power').first()).toBeVisible();
+    // Every hint names its outcome in a class as well as in text and shape.
+    for (const el of await page.locator('.kb-commands .kb-opt__hint').all())
+      await expect(el).toHaveClass(/kb-opt__hint--(strong|weak|none)/);
+    await page.locator('.kb-commands [data-opt^="move:"]:not([aria-disabled="true"])').first().click();
+    await page.waitForFunction(
+      () => ((window as Window & { __pops?: string[] }).__pops ?? []).some((c) => c.includes('kb-pop')),
+      null,
+      { timeout: 20_000 },
+    );
+    await waitMode(page, ['root', 'replace', 'end']);
+    expect(pageErrors(page)).toEqual([]);
+  });
+
   test('motion "minimal" runs no tweens', async ({ page }) => {
     await openBattle(page, { motion: 'minimal', speed: '0' });
     for (let i = 0; i < 6; i++) {

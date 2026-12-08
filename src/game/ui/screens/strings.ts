@@ -50,7 +50,7 @@ export const SCREENS_EN = {
   'team.slots': { one: '{count} team slot', other: '{count} team slots' },
   'team.cardLabel': '{name}, Lv {level}: open',
   'team.ready': 'Ready to evolve',
-  'team.readyShort': 'EP',
+  'team.readyShort': 'Can evolve',
   'team.fainted': 'Fainted',
   'team.empty': 'Empty slot',
   'team.move': 'Move',

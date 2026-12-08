@@ -15,6 +15,7 @@ import { type DescribeContext, describeEvent } from './describe';
 import type { BattleHud } from './hud';
 import type { BattleScene } from './scene';
 import type { BattleDisplay } from './state';
+import { bt } from './strings';
 
 /** How long a log line stays before the next event, ms (at battle speed 1). */
 export const LINE_MS = 700;
@@ -53,6 +54,18 @@ export class Animator {
     return (this.d.held('confirm') ? LINE_MS_FAST_FORWARD : LINE_MS) / s;
   }
 
+  /** Effects run only when the battle is watched (speed above 0; tests at speed 0 skip them). */
+  private feedback(fn: () => void): void {
+    if (this.d.speed() > 0) fn();
+  }
+
+  /** The time scale of a staged effect: 0 skips it, holding Confirm runs it fast. */
+  private fxScale(): number {
+    const s = this.d.speed();
+    if (s <= 0) return 0;
+    return (this.d.held('confirm') ? 0.25 : 1) / s;
+  }
+
   private render(): void {
     this.d.hud.render(this.d.display.state);
   }
@@ -84,7 +97,7 @@ export class Animator {
   }
 
   private async one(e: BattleEvent, next: readonly BattleEvent[]): Promise<void> {
-    const { scene, display } = this.d;
+    const { scene, display, hud } = this.d;
     const lines = describeEvent(e, this.d.describe);
     const who = e.who as W | undefined;
     const target = e.target as W | undefined;
@@ -131,19 +144,54 @@ export class Animator {
       case 'damage': {
         display.apply(e);
         this.render();
-        if (target) await scene.clip(target.side, target.slot, e.crit ? 'hitCritical' : 'hit');
+        if (target) {
+          const eff = Number(e.effectiveness ?? 1);
+          const kind = e.crit ? 'crit' : eff > 1 ? 'strong' : eff > 0 && eff < 1 ? 'weak' : 'damage';
+          this.feedback(() => {
+            hud.pop(target.side, target.slot, bt('fx.damage', { amount: Number(e.amount ?? 0) }), kind);
+            hud.hitPlate(target.side, target.slot);
+            if (kind === 'crit') hud.callout(bt('fx.crit'), 'crit');
+            else if (kind === 'strong') hud.callout(bt('fx.strong'), 'strong');
+            else if (kind === 'weak') hud.callout(bt('fx.weak'), 'weak');
+            if (kind === 'crit' || kind === 'strong') scene.shake(kind === 'crit');
+          });
+          await scene.clip(target.side, target.slot, e.crit ? 'hitCritical' : 'hit');
+        }
         await this.say(lines);
         return;
       }
+      case 'miss':
+      case 'immune':
+        if (target)
+          this.feedback(() =>
+            hud.pop(
+              target.side,
+              target.slot,
+              bt(e.kind === 'miss' ? 'fx.miss' : 'fx.immune'),
+              e.kind === 'miss' ? 'miss' : 'immune',
+            ),
+          );
+        await this.say(lines);
+        return;
       case 'faint':
         if (who) await Promise.all([scene.clip(who.side, who.slot, 'faint'), this.say(lines)]);
         display.apply(e);
         this.render();
         return;
-      case 'capture':
-        if (e.caught && target) await scene.clip(target.side, target.slot, 'capture');
+      case 'capture': {
+        if (target) {
+          // Suspense before the result: more pulses the closer the odds came (three on a catch).
+          const odds = Number(e.odds ?? 0);
+          const pulses = e.caught ? 3 : Math.max(1, Math.min(2, Math.round(odds * 3)));
+          await hud.captureOrb(target, pulses, this.fxScale());
+          if (e.caught) await scene.clip(target.side, target.slot, 'capture');
+          this.feedback(() =>
+            hud.callout(bt(e.caught ? 'fx.caught' : 'fx.free'), e.caught ? 'caught' : 'free'),
+          );
+        }
         await this.say(lines);
         return;
+      }
       case 'status':
       case 'cure':
         display.apply(e);

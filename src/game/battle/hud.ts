@@ -62,7 +62,12 @@ export function badgesOf(d: SlotDisplay): Badge[] {
 }
 
 /** Renders a plate's content. Exported for the tests. */
-export function plateContent(d: SlotDisplay, own: boolean, ghostCost: number | null): HTMLElement[] {
+export function plateContent(
+  d: SlotDisplay,
+  own: boolean,
+  ghostCost: number | null,
+  xp?: number,
+): HTMLElement[] {
   const head = h(
     'div',
     { class: 'kb-plate__head' },
@@ -91,7 +96,22 @@ export function plateContent(d: SlotDisplay, own: boolean, ghostCost: number | n
     ...shown.map((b) => b.el),
     more > 0 ? h('span', { class: 'kr-chip kb-badge kb-badge--more' }, bt('plate.more', { n: more })) : null,
   );
-  return [head, hp, stamina, row];
+  // The XP bar (UX1): a thin strip along the plate's bottom edge, outside the plate's rows.
+  const xpBar =
+    own && xp !== undefined
+      ? h(
+          'div',
+          {
+            class: 'kb-plate__xp',
+            role: 'progressbar',
+            'aria-label': bt('plate.xp'),
+            'aria-valuenow': String(Math.round(xp * 100)),
+            'aria-valuemax': '100',
+          },
+          h('span', { style: { width: `${Math.round(Math.min(1, Math.max(0, xp)) * 100)}%` } }),
+        )
+      : null;
+  return xpBar ? [head, hp, stamina, row, xpBar] : [head, hp, stamina, row];
 }
 
 export interface HudHandlers {
@@ -123,8 +143,13 @@ export class BattleHud {
   private ghost: { side: SideId; slot: number; cost: number } | null = null;
   private state: DisplayState | null = null;
   private targeting: SlotRef[] = [];
+  /** XP into the current level (0–1) by Kindrel uid, for the player's plates (UX1). */
+  xpOf: (uid: string) => number | undefined = () => undefined;
   /** Whether the foe has a trainer (the foe strip shows its party). */
   trainerBattle = true;
+  /** Hit numbers, callouts and the capture orb (ux1): over the field, never interactive. */
+  private readonly fx: HTMLElement;
+  private layout: BattleLayout | null = null;
 
   constructor(
     private readonly kit: Kit,
@@ -141,11 +166,13 @@ export class BattleHud {
     this.foeStrip = h('div', { class: 'kb-strip kb-strip--foe', 'aria-label': bt('strip.foe') });
     this.commands = h('div', { class: 'kb-commands' });
     this.panel = h('div', { class: 'kb-panel' });
-    this.frame.append(this.panel, this.ticker, this.playerStrip, this.commands, this.foeStrip);
+    this.fx = h('div', { class: 'kb-fx', 'aria-hidden': 'true' });
+    this.frame.append(this.panel, this.ticker, this.playerStrip, this.commands, this.foeStrip, this.fx);
     kit.root.append(this.frame);
   }
 
   setLayout(l: BattleLayout): void {
+    this.layout = l;
     const v = this.kit.viewport.get();
     Object.assign(this.frame.style, {
       left: `${v.safe.left}px`,
@@ -197,8 +224,117 @@ export class BattleHud {
         (this.targets[side] as HTMLElement[])[slot] = el;
       });
     }
+    this.frame.append(this.fx);
     if (this.state) this.render(this.state);
     this.setTargets(this.targeting);
+  }
+
+  // ---- hit feedback (ux1) ------------------------------------------------------------------
+
+  /** A point in a slot's stage box, dp: `fy` 0 is its top, 1 its ground. */
+  private stagePoint(side: SideId, slot: number, fy: number): { x: number; y: number } | null {
+    const l = this.layout;
+    const b = l ? (side === 0 ? l.stages.player : l.stages.foe)[slot] : undefined;
+    return b ? { x: b.x + b.w / 2, y: b.y + (b.ground.y - b.y) * fy } : null;
+  }
+
+  private place(el: HTMLElement, p: { x: number; y: number }): HTMLElement {
+    this.fx.dataset.motion = this.kit.look().motion;
+    el.style.left = `calc(var(--kr-dp) * ${p.x})`;
+    el.style.top = `calc(var(--kr-dp) * ${p.y})`;
+    this.fx.append(el);
+    return el;
+  }
+
+  /** How long an effect lasts at the current motion level; `minimal` keeps it still and short. */
+  private fxMs(ms: number): number {
+    return this.kit.look().motion === 'minimal' ? Math.min(ms, 600) : ms;
+  }
+
+  /** Removes an effect once its animation ends (or after `ms`, whichever comes first). */
+  private expire(el: HTMLElement, ms: number): void {
+    const win = this.kit.root.ownerDocument.defaultView as Window;
+    win.setTimeout(() => el.remove(), ms);
+  }
+
+  /**
+   * A number or word that rises from a Kindrel and fades: damage, a miss, "No effect". Its kind
+   * sets the colour and size; the text always says what happened (never colour alone).
+   */
+  pop(
+    side: SideId,
+    slot: number,
+    text: string,
+    kind: 'damage' | 'strong' | 'weak' | 'crit' | 'miss' | 'immune',
+  ): void {
+    const p = this.stagePoint(side, slot, 0.35);
+    if (!p) return;
+    const el = this.place(h('div', { class: `kb-pop kb-pop--${kind}` }, text), p);
+    el.style.setProperty('--kb-fx-ms', `${this.fxMs(950)}ms`);
+    this.expire(el, this.fxMs(950));
+  }
+
+  /** Jolts a plate when its Kindrel is hit (not at the `minimal` motion level). */
+  hitPlate(side: SideId, slot: number): void {
+    const el = this.plates[side]?.[slot];
+    if (!el || this.kit.look().motion !== 'full') return;
+    el.classList.remove('kb-plate--hit');
+    void el.offsetWidth;
+    el.classList.add('kb-plate--hit');
+  }
+
+  /** A short banner across the field ("Strong hit!", "Critical!", "Captured!"). */
+  callout(text: string, kind: 'strong' | 'weak' | 'crit' | 'caught' | 'free'): void {
+    for (const old of this.fx.querySelectorAll('.kb-callout')) old.remove();
+    const l = this.layout;
+    if (!l) return;
+    const fieldH = l.panel.y;
+    const el = this.place(h('div', { class: `kb-callout kb-callout--${kind}` }, text), {
+      x: l.w / 2,
+      y: fieldH * 0.42,
+    });
+    el.style.setProperty('--kb-fx-ms', `${this.fxMs(1100)}ms`);
+    this.expire(el, this.fxMs(1100));
+  }
+
+  /**
+   * The capture beam (GDD §22: an orb emits a beam; nothing is thrown): an orb appears by the
+   * player's Kindrel, a beam reaches the target, the orb settles over it and pulses `pulses`
+   * times. Resolves when it has finished; `scale` stretches every step (0 skips it).
+   */
+  async captureOrb(target: { side: SideId; slot: number }, pulses: number, scale: number): Promise<void> {
+    const from = this.stagePoint(target.side === 1 ? 0 : 1, 0, 0.4);
+    const to = this.stagePoint(target.side, target.slot, 0.55);
+    if (!from || !to || scale <= 0) return;
+    const minimal = this.kit.look().motion === 'minimal';
+    const win = this.kit.root.ownerDocument.defaultView as Window;
+    const sleep = (ms: number) => new Promise<void>((r) => win.setTimeout(r, ms * scale));
+    const beam = h('div', { class: 'kb-beam' });
+    const dx = to.x - from.x;
+    const dy = to.y - from.y;
+    beam.style.width = `calc(var(--kr-dp) * ${Math.hypot(dx, dy)})`;
+    beam.style.transform = `rotate(${Math.atan2(dy, dx)}rad)`;
+    this.place(beam, from);
+    const orb = this.place(h('div', { class: 'kb-orb' }), minimal ? to : from);
+    if (!minimal && typeof orb.animate === 'function') {
+      orb.animate(
+        [
+          { left: orb.style.left, top: orb.style.top },
+          { left: `calc(var(--kr-dp) * ${to.x})`, top: `calc(var(--kr-dp) * ${to.y})` },
+        ],
+        { duration: 380 * scale, easing: 'cubic-bezier(.3,.7,.4,1)', fill: 'forwards' },
+      );
+    }
+    await sleep(minimal ? 200 : 420);
+    beam.remove();
+    for (let i = 0; i < pulses; i++) {
+      orb.classList.remove('kb-orb--pulse');
+      void orb.offsetWidth;
+      orb.classList.add('kb-orb--pulse');
+      await sleep(360);
+    }
+    orb.classList.add('kb-orb--done');
+    this.expire(orb, 400 * Math.max(scale, 0.25));
   }
 
   private plateActivated(side: SideId, slot: number): void {
@@ -234,7 +370,7 @@ export class BattleHud {
     el.classList.toggle('kb-plate--fainted', d.fainted);
     const g = this.ghost && this.ghost.side === side && this.ghost.slot === slot ? this.ghost.cost : null;
     // Keep the bars' elements so their widths can transition.
-    const fresh = plateContent(d, side === 0, g);
+    const fresh = plateContent(d, side === 0, g, side === 0 ? this.xpOf(d.uid) : undefined);
     const old = el.children;
     if (old.length === fresh.length && el.dataset.uid === d.uid) {
       fresh.forEach((n, i) => {
@@ -309,6 +445,11 @@ export class BattleHud {
     this.tickerText.textContent = line;
   }
 
+  /** The ticker's text now (a move's line replaces it while focused, then it comes back). */
+  currentPrompt(): string {
+    return this.tickerText.textContent ?? '';
+  }
+
   logLines(): string[] {
     return this.log.flatMap((g) => g.lines);
   }
@@ -375,6 +516,7 @@ export class BattleHud {
   }
 
   destroy(): void {
+    this.fx.replaceChildren();
     this.frame.remove();
   }
 }

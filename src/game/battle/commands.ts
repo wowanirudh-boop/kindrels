@@ -27,6 +27,7 @@ import type { FocusLayer } from '../ui/kit/focus';
 import { domLayer, focusable, focusId } from '../ui/kit/focusDom';
 import type { Kit } from '../ui/kit/kit';
 import { typeChip } from '../ui/types/chip';
+import { TYPE_STYLES } from '../ui/types/typeStyle';
 import type { BattleHud } from './hud';
 import { type CommandOption, slotLabel, type TargetChoice } from './options';
 import type { BattleScene } from './scene';
@@ -337,29 +338,47 @@ export class CommandPanel {
   }
 
   /** "▲ Strong" / "▼ Weak" / "✕ No effect" for an attack type against a target's types. */
-  private hint(type: TypeId | undefined, def: readonly TypeId[] | undefined): string | null {
+  private hint(
+    type: TypeId | undefined,
+    def: readonly TypeId[] | undefined,
+  ): { text: string; kind: 'strong' | 'weak' | 'none' | 'even' } | null {
     if (!type || !def || this.d.hints === 'off') return null;
     if (this.d.hints === 'learned' && !this.d.learned.has(matchupKey(type, def))) return null;
     const m = effectiveness(this.d.data.typeChart, type, def);
-    if (m === 0) return bt('hint.none');
-    if (m > 1) return bt('hint.strong');
-    if (m < 1) return bt('hint.weak');
-    return null;
+    if (m === 0) return { text: bt('hint.none'), kind: 'none' };
+    if (m > 1) return { text: bt('hint.strong'), kind: 'strong' };
+    if (m < 1) return { text: bt('hint.weak'), kind: 'weak' };
+    return { text: bt('hint.even'), kind: 'even' };
+  }
+
+  /** The focused move's line in the ticker: category, power, accuracy and what it does. */
+  private moveLine(o: CommandOption): string | null {
+    const move = o.moveId ? this.d.data.moves.get(o.moveId) : undefined;
+    if (!move) return null;
+    const category = bt(`move.${move.category}` as 'move.physical');
+    const accuracy = move.accuracy === null ? bt('move.sure') : `${move.accuracy}%`;
+    const head =
+      move.category === 'status' || !move.power
+        ? bt('move.lineStatus', { category, accuracy })
+        : bt('move.line', { category, power: move.power, accuracy });
+    return move.description ? `${head}: ${move.description}` : head;
   }
 
   private optionMeta(o: CommandOption, foeTypes?: readonly TypeId[]): (Node | null)[] {
     const move = o.moveId ? this.d.data.moves.get(o.moveId) : undefined;
     const damaging = move ? move.category !== 'status' : o.group === 'combo';
     const hint = damaging ? this.hint(o.type, foeTypes) : null;
+    const power = move && move.category !== 'status' && move.power ? move.power : null;
     return [
       o.type ? typeChip(o.type) : null,
+      hint ? h('span', { class: `kb-opt__hint kb-opt__hint--${hint.kind}` }, hint.text) : null,
+      power ? h('span', { class: 'kb-opt__power' }, bt('hint.power', { power })) : null,
       o.cost !== undefined ? h('span', {}, bt('cmd.cost', { cost: o.cost })) : null,
       o.cpCost !== undefined ? h('span', {}, bt('cmd.cpCost', { cost: o.cpCost })) : null,
       o.count !== undefined ? h('span', {}, bt('cmd.count', { count: o.count })) : null,
       o.priority !== undefined
         ? h('span', {}, bt('cmd.priority', { p: o.priority > 0 ? `+${o.priority}` : `${o.priority}` }))
         : null,
-      hint ? h('span', { class: 'kb-opt__hint' }, hint) : null,
       o.targets.kind === 'none' && o.targets.note ? h('span', {}, o.targets.note) : null,
     ];
   }
@@ -448,14 +467,30 @@ export class CommandPanel {
     const chosen = b.entry(m.i)?.option.id;
     const foeTypes = this.soleFoeTypes();
     const slot = b.slotOf(m.i);
-    const make = (o: CommandOption) =>
-      this.btn(o.label, () => this.pickOption(m.i, o, m), {
+    const prompt = this.d.hud.currentPrompt();
+    const make = (o: CommandOption) => {
+      const line = this.moveLine(o);
+      const el = this.btn(o.label, () => this.pickOption(m.i, o, m), {
         id: o.id,
         meta: this.optionMeta(o, foeTypes),
         ...(o.disabledReason ? { reason: o.disabledReason } : {}),
         chosen: o.id === chosen,
-        ...(o.cost !== undefined ? { onFocus: () => this.d.hud.previewCost(0, slot, o.cost as number) } : {}),
+        ...(o.cost !== undefined || line
+          ? {
+              onFocus: () => {
+                if (o.cost !== undefined) this.d.hud.previewCost(0, slot, o.cost);
+                this.d.hud.prompt(line ?? prompt);
+              },
+            }
+          : {}),
       });
+      // Moves and combos wear their type's colour (UX1), as well as the chip.
+      if (o.type && (o.group === 'move' || o.group === 'combo')) {
+        el.classList.add('kb-opt--typed');
+        el.style.setProperty('--kb-type', TYPE_STYLES[o.type].color);
+      }
+      return el;
+    };
     const moves = options.filter((o) => o.group === 'move');
     const combos = options.filter((o) => o.group === 'combo');
     const rest = options.filter((o) => o.group !== 'move' && o.group !== 'combo');
@@ -507,7 +542,7 @@ export class CommandPanel {
         const hint = damaging && foe ? this.hint(m.option.type, foe.types) : null;
         return this.btn(c.label, () => this.chooseTarget(m, c), {
           id: `target:${c.key}`,
-          meta: [hint ? h('span', { class: 'kb-opt__hint' }, hint) : null],
+          meta: [hint ? h('span', { class: `kb-opt__hint kb-opt__hint--${hint.kind}` }, hint.text) : null],
         });
       }),
     ];
