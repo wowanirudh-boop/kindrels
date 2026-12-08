@@ -4,7 +4,7 @@
  * battle from the overworld and a catch; then save, reload and continue.
  */
 import { expect, type Page, test } from '@playwright/test';
-import { frames, talkUntil } from '../helpers';
+import { dismissMoments, frames, talkUntil } from '../helpers';
 
 const SLOW = { timeout: 30_000 };
 
@@ -123,9 +123,10 @@ async function battle(page: Page, settle = true): Promise<void> {
   const cmd = (opt: string) => page.locator(`.kb-commands [data-opt${opt}]`);
   for (let t = 0; t < 60; t++) {
     await page
-      .locator('.kb-commands [data-opt="fight"], .kb-commands [data-opt="continue"]')
+      .locator('.kb-commands [data-opt="fight"], .kb-commands [data-opt="continue"], .kb-grow__panel')
       .first()
       .waitFor(SLOW);
+    if (await dismissMoments(page)) continue;
     if (await cmd('="continue"').count()) break;
     const foe = await page.evaluate(() => {
       const el = document.querySelector('.kb-plate--foe .kr-bar--hp');
@@ -143,6 +144,7 @@ async function battle(page: Page, settle = true): Promise<void> {
   if (!settle) return;
   // Dismiss the lines after the battle (levels, the catch).
   for (let i = 0; i < 20 && (await play(page))?.busy; i++) {
+    if (await dismissMoments(page)) continue;
     await page.keyboard.press('Enter');
     await page.waitForTimeout(200);
   }

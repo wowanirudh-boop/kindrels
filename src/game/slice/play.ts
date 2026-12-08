@@ -18,7 +18,6 @@ import { createRng } from '../../engine/rng';
 import { capabilitiesFrom } from '../../engine/world/traversal';
 import { getInput } from '../../platform/input';
 import { gameAudio } from '../audio';
-import { afterBattleAudio } from '../audio/hooks';
 import { BattleView } from '../battle/view';
 import {
   campaignAreaEntered,
@@ -43,7 +42,9 @@ import { type WorldInventory, WorldSystems } from '../world/systems/WorldSystems
 import { WORLD_SCENE_KEY, WorldScene, type WorldSceneData } from '../world/WorldScene';
 import { type AfterBattle, PLAYER_ID, type SliceGame, STARTER_FORMS } from './game';
 import { goalWay } from './goalWay';
+import { evolutionOffers } from './growth';
 import { createSliceHud, type SliceHud } from './menu';
+import { newCatalogEntry, offerEvolution, offerNickname } from './moments';
 import { castPortrait } from './speakerPortrait';
 import { STARTER_PICKER_CSS, starterPicker } from './starterPicker';
 import {
@@ -96,6 +97,15 @@ export interface PlayTestApi {
   hurt(index: number, hp: number): void;
   /** The speed multiplier the last battle ran at (1 normal; UX-W1's pacing check). */
   lastBattleSpeed(): number;
+  /**
+   * Adjusts party Kindrel `i` for a check: its level, its XP into the level as a share (0–1),
+   * or its EP; `epToEvolve` sets EP that far below its first evolution's need.
+   */
+  tune(i: number, patch: { level?: number; xpFill?: number; ep?: number; epToEvolve?: number }): void;
+  /** Party Kindrel `i` as the save holds it. */
+  kindrel(
+    i: number,
+  ): { formId: string; nickname?: string; level: number; ep: number; moves: (string | null)[] } | null;
 }
 
 declare global {
@@ -229,7 +239,13 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       ),
       confirmCommit: false,
       endChoices: 'continue',
+      // The battle settles as it ends, so its growth shows before the result card (UX-W2).
+      growth: (r) => {
+        settled = g.afterBattle(prepared, r);
+        return settled.growth;
+      },
     });
+    let settled: AfterBattle | null = null;
     let result: BattleResult;
     const tip = battleTip ? showBattleTip(battleTip) : null;
     try {
@@ -241,8 +257,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       hud?.setVisible(true);
       inBattle = false;
     }
-    const after = g.afterBattle(prepared, result);
-    afterBattleAudio(after);
+    const after = (settled as AfterBattle | null) ?? g.afterBattle(prepared, result);
     last = after;
     battles++;
     const ui = uiRef;
@@ -273,8 +288,18 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       return result;
     }
     for (const line of after.lines) await ui?.say(undefined, [line]);
+    await growthMoments(after);
     systems?.requestSave();
     return result;
+  };
+  /** After a won battle or a catch (UX-W2): a new catalog entry, a nickname, evolution offers. */
+  const growthMoments = async (after: AfterBattle) => {
+    const speed = o.speed ?? 1;
+    if (after.caught) {
+      if (after.caught.first) await newCatalogEntry(g, after.caught.kindrel, { speed });
+      await offerNickname(g, after.caught.kindrel);
+    }
+    for (const uid of evolutionOffers(after.growth)) await offerEvolution(g, uid, { speed });
   };
   let uiRef: ReturnType<typeof createKitUi> | null = null;
   /** A tip shown over the next battle (the practice catch), or null. */
@@ -589,6 +614,34 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       },
       hurt: (index, hp) => g.setParty(g.party().map((k, i) => (i === index ? { ...k, hp } : k))),
       lastBattleSpeed: () => lastBattleSpeed,
+      tune: (i, patch) => {
+        const party = g.party();
+        const k = party[i];
+        if (!k) return;
+        let next = { ...k };
+        if (patch.level !== undefined) next = { ...next, level: patch.level };
+        if (patch.xpFill !== undefined)
+          next = { ...next, xpInLevel: Math.floor(xpToNext(next.level) * Math.min(0.999, patch.xpFill)) };
+        if (patch.ep !== undefined) next = { ...next, ep: patch.ep };
+        if (patch.epToEvolve !== undefined) {
+          const edge = g.db.forms.get(next.formId)?.evolutions[0];
+          if (edge) next = { ...next, ep: Math.max(0, edge.ep - patch.epToEvolve) };
+        }
+        party[i] = next;
+        g.setParty(party);
+      },
+      kindrel: (i) => {
+        const k = g.party()[i];
+        return k
+          ? {
+              formId: k.formId,
+              ...(k.nickname !== undefined ? { nickname: k.nickname } : {}),
+              level: k.level,
+              ep: k.ep,
+              moves: [...k.loadout.moves],
+            }
+          : null;
+      },
     };
 
   for (const s of game.scene.getScenes(true)) game.scene.stop(s.scene.key);
@@ -613,20 +666,20 @@ function showBattleTip(text: string): HTMLElement {
   el.setAttribute('role', 'note');
   el.textContent = text;
   Object.assign(el.style, {
+    // Top right, small (UX-W2): over the centre it covered the foe and the result card.
     position: 'fixed',
-    top: '28%',
-    left: '50%',
-    transform: 'translateX(-50%)',
-    maxWidth: 'min(86vw, 520px)',
+    top: 'calc(var(--kr-safe-top, 0px) + 8px)',
+    right: 'calc(var(--kr-safe-right, 0px) + 8px)',
+    maxWidth: 'min(40vw, 300px)',
     fontFamily: "Nunito, 'Fredoka', system-ui, sans-serif",
     background: 'rgba(244, 239, 230, 0.95)',
     color: '#1b1712',
     border: '2px solid #c9a24a',
     borderRadius: '10px',
-    padding: '6px 12px',
-    fontSize: '15px',
-    lineHeight: '1.35',
-    textAlign: 'center',
+    padding: '4px 10px',
+    fontSize: '13px',
+    lineHeight: '1.3',
+    textAlign: 'left',
     zIndex: '20',
     pointerEvents: 'none',
   });
@@ -635,7 +688,13 @@ function showBattleTip(text: string): HTMLElement {
   if (!document.getElementById('kr-battle-tip-css')) {
     const style = document.createElement('style');
     style.id = 'kr-battle-tip-css';
-    style.textContent = 'body:has(.kb-callout) .kr-battle-tip{visibility:hidden}';
+    // It also steps aside for the result card, the growth card and any dialog (UX-W2).
+    style.textContent = [
+      'body:has(.kb-callout) .kr-battle-tip',
+      'body:has(.kb-grow) .kr-battle-tip',
+      'body:has(.kr-scrim) .kr-battle-tip',
+      'body:has(.kb-commands[data-mode="end"]) .kr-battle-tip{visibility:hidden}',
+    ].join(',');
     document.head.append(style);
   }
   document.body.append(el);

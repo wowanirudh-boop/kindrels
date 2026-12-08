@@ -9,7 +9,7 @@
  * Desktop only: the phone layouts of the same screens are covered by the slice checks.
  */
 import { expect, type Page, test } from '@playwright/test';
-import { frames } from '../helpers';
+import { dismissMoments, frames } from '../helpers';
 
 const SLOW = { timeout: 30_000 };
 
@@ -51,6 +51,7 @@ async function settle(page: Page, done: () => Promise<boolean> = async () => fal
   for (let i = 0; i < 60; i++) {
     const s = await play(page);
     if (s?.inBattle || (await done()) || !s?.busy) return;
+    if (await dismissMoments(page)) continue;
     await page.keyboard.press('Enter');
     await page.waitForTimeout(150);
   }
@@ -114,6 +115,7 @@ async function finishBattle(page: Page, prefer: string | null): Promise<void> {
   const deadline = Date.now() + 150_000;
   while (Date.now() < deadline) {
     if (!(await play(page))?.inBattle) break;
+    if (await dismissMoments(page)) continue;
     const pick = order(await options(page));
     if (!pick) {
       await page.waitForTimeout(50);

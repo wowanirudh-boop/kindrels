@@ -55,6 +55,7 @@ export async function talkUntil(
     }));
     if (!v.box) {
       if (!v.busy && (await done())) return;
+      if (v.busy && (await dismissMoments(page))) continue;
       await page.waitForTimeout(50);
       continue;
     }
@@ -65,4 +66,23 @@ export async function talkUntil(
     await page.keyboard.press('Enter');
   }
   throw new Error('the dialogue did not end');
+}
+
+/**
+ * Steps past the growth moments (track UX-W2) when one is on screen: the level-up panel in
+ * battle, and after it the new catalog entry, the nickname offer (skipped) and the evolution
+ * offer ("Not now"). Returns true when it pressed something.
+ */
+export async function dismissMoments(page: Page): Promise<boolean> {
+  const sel = [
+    '.kb-grow__panel .kr-btn--primary',
+    '[data-moment="entry-continue"]',
+    '[data-moment="nickname-skip"]',
+    '[data-moment="not-now"]',
+    '[data-moment="evolved-continue"]',
+  ].join(', ');
+  const b = page.locator(sel).first();
+  if (!(await b.count())) return false;
+  await b.click({ timeout: 5_000 }).catch(() => undefined);
+  return true;
 }
