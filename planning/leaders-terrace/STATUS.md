@@ -55,3 +55,5 @@ Earlier, my own harness used a type-blind masher and 8-player teams, without pla
 5. **Hold Fast.** Both the NPC and the tier-4 player overuse Hold Fast (hundreds of uses per few battles in traces). Plans here avoid it as a key move except for Ropehang. That is for the AI owner.
 6. **Set-piece timing.** `tests/sim/story/set-pieces.test.ts` (the boss battles are winnable) plays Ness's boss battle. With the new Ness it takes about 3 s alone, against 1.7 s on main, under the default 5 s timeout. It passed alone and in one full check, and timed out once while the browser build ran beside it. That test is ENDGAME's; worth an explicit timeout there if CI shows it.
 7. **The council** was left to LEADERS-CORE (its plans apply to the Terrace council unchanged).
+
+`npm run check` on the final commit: 301 files, 4878 tests passed, 8 expected failures (7 of them this track's open skill-gap cases), 0 failed.
