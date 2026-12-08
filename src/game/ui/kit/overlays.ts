@@ -12,6 +12,7 @@ import { h, uid } from './dom';
 import { domLayer, focusable, focusId } from './focusDom';
 import { ICONS } from './icons';
 import { type Kit, toastRegion } from './kit';
+import { fillTextTokens } from './textTokens';
 import { motionMs } from './tokens';
 
 export interface DialogAction {
@@ -295,7 +296,7 @@ export function textBox(kit: Kit, o: TextBoxOptions): Promise<number | null> {
     choices.replaceChildren(
       ...line.choices.map((c, ci) => {
         const b = button({
-          label: c,
+          label: fillTextTokens(c),
           onPress: () => {
             close();
             resolveFn(ci);
@@ -355,7 +356,7 @@ export function textBox(kit: Kit, o: TextBoxOptions): Promise<number | null> {
     choices.replaceChildren();
     advance.hidden = false;
     more.hidden = true;
-    full = line.text;
+    full = fillTextTokens(line.text);
     live.textContent = line.speaker
       ? t('kit.spokenLine', { speaker: line.speaker, text: line.text })
       : line.text;
