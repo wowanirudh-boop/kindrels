@@ -107,6 +107,11 @@ export const BATTLE_EN = {
   'hint.weak': '▼ Weak',
   'hint.none': '✕ No effect',
   'hint.even': '● Even',
+  // Doubles: the foes disagree, and the tag holds for one of them (PERFBAL).
+  'hint.strongOne': '▲ Strong vs one',
+  'hint.evenOne': '● Even vs one',
+  'hint.weakOne': '▼ Weak vs one',
+  'hint.noneOne': '✕ No effect',
   'help.stamina': 'Stamina: moves spend it, Rest restores it',
   'help.cp': 'Call points: spend them on Calls (the Call button)',
   'help.expertise': 'Expertise: {sign}{n}% damage against {types}, earned by battling those types',

@@ -715,12 +715,13 @@ export class SliceGame {
     }
     if (out.end === 'lost') {
       this.healAll();
-      // One line says what the loss cost and where the player goes (track FIX1).
+      // One line says what the loss cost and where the player goes (track FIX1). It names the
+      // loss plainly: "getting away" after a defeat read wrong (speedrun-g bug 8, PERFBAL).
       const lostMarks = Math.max(0, -(out.settlement?.delta ?? 0));
       lines.push(
         lostMarks > 0
-          ? `You dropped ${lostMarks} marks while getting away, and hurry back to the mending house.`
-          : 'You hurry back to the mending house.',
+          ? `Your team is worn out. You lose ${lostMarks} mark${lostMarks === 1 ? '' : 's'} and hurry back to the mending house.`
+          : 'Your team is worn out. You hurry back to the mending house.',
       );
     } else if (out.end === 'won' && trainerId !== undefined) {
       // A hall's steward patches the team up after each junior trainer (track curve1: the hall's

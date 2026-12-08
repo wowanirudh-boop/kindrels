@@ -121,6 +121,9 @@ describe('the slice loop', () => {
     // A tenth of a 10-mark wallet is 1 mark (v0.62); never below 0.
     expect(game.marks()).toBe(9);
     expect(a.lines.at(-1)).toMatch(/mending house/);
+    // The line names the defeat and its cost, not an escape (speedrun-g bug 8).
+    expect(a.lines.at(-1)).toBe('Your team is worn out. You lose 1 mark and hurry back to the mending house.');
+    expect(a.lines.join(' ')).not.toMatch(/getting away/);
     for (const k of game.party()) expect(k.hp).toBe(game.maxHp(k));
   });
 });
