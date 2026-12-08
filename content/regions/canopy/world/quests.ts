@@ -106,8 +106,9 @@ const payWhen = (id: string, g: Giver, ready: FlagExpr, reminder: EventCmd[], p:
   ifCmd(ready, payCmds(id, g, p), reminder),
 ];
 
-function questDef(id: string, title: string, stages: SideQuestDef['stages']): SideQuestDef {
-  return { id: `${REGION}-${id}`, region: REGION, side: true, title, stages };
+function questDef(id: string, title: string, g: Giver, stages: SideQuestDef['stages']): SideQuestDef {
+  const giver = { area: g.area, npc: g.npc, speaker: g.speaker };
+  return { id: `${REGION}-${id}`, region: REGION, side: true, title, giver, stages };
 }
 
 // ---- Story steps: follow the main story and come back -------------------------------------
@@ -145,7 +146,7 @@ export const BIRDS_QUIET_QUEST = (() => {
     payWhen(id, g, LOOM_STOPPED, reminder, payout),
     payout,
   );
-  const quest = questDef(id, 'Where did the birds go?', [
+  const quest = questDef(id, 'Where did the birds go?', g, [
     {
       label: 'Ask the Canopy Council at Highbough why the birds went quiet.',
       objective: { flag: COUNCIL_MET },
@@ -215,7 +216,7 @@ function wildQuest(w: WildSpec): SideQuest {
     w.payout,
   );
   return {
-    quest: questDef(w.id, w.title, [
+    quest: questDef(w.id, w.title, w.giver, [
       { label: w.label, objective: { flag: f.found } },
       { label: w.returnLabel, objective: { flag: f.done } },
     ]),
@@ -381,7 +382,7 @@ function fetchQuest(q: {
     else: sayAll(q.giver.speaker, q.reminder),
   };
   return {
-    quest: questDef(q.id, q.title, [
+    quest: questDef(q.id, q.title, q.giver, [
       { label: q.find.label, objective: { flag: pickupTaken(q.find.area, pick.id) } },
       { label: q.returnLabel, objective: { flag: f.done } },
     ]),
