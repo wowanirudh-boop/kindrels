@@ -20,6 +20,7 @@ import type { FlagId, RegionId } from '../../contracts/ids';
 import type { TrainerDef } from '../../contracts/trainer';
 import { type CompiledArea, DIR_DELTA, flagsAt, inBounds, TILE_FLAGS } from '../../engine/world/format';
 import { trainerDefeatedFlag } from '../../engine/world/travel';
+import { titledName } from '../battle/describe';
 import { CHALLENGE_LINE, STARTER_FLAG } from '../slice/world';
 import { allHalls, hallOfTrainer, regionPack, regionPacks, type TrainerPlacement } from './regions';
 
@@ -52,8 +53,8 @@ export interface CampaignTrigger {
 /** The area object a trainer stands as: its own NPC, or the world's person it is. */
 export const npcOf = (trainerId: string, p: Pick<TrainerPlacement, 'npcId'>): string => p.npcId ?? trainerId;
 
-export const speakerOf = (t: Pick<TrainerDef, 'title' | 'name'>): string =>
-  t.title ? `${t.title} ${t.name}` : t.name;
+/** The speaker label: the same "<Title> <Name>" the battle screen uses (`titledName`). */
+export const speakerOf = (t: Pick<TrainerDef, 'title' | 'name'>): string => titledName(t);
 
 const NO_PARTNER = 'No partner yet? Come back once a Kindrel has chosen you.';
 

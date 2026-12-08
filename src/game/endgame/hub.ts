@@ -22,6 +22,7 @@ import type { FacilityDef, TournamentDef } from '../../contracts/endgame';
 import { facilityPartner, facilityRestriction, setIndexOf } from '../../engine/endgame';
 import { getInput } from '../../platform/input';
 import { getViewport } from '../../platform/viewport';
+import { titledName } from '../battle/describe';
 import { formName } from '../slice/catalog';
 import type { PreparedBattle, SliceGame } from '../slice/game';
 import {
@@ -243,7 +244,7 @@ export function mountEndgameHub(
     const body: HTMLElement[] = [];
     if (info) {
       body.push(line(`Round: ${info.label}`, { endgame: 'global-round' }));
-      body.push(line(`Next: ${info.trainer.title} ${info.trainer.name}`, { endgame: 'global-opponent' }));
+      body.push(line(`Next: ${titledName(info.trainer)}`, { endgame: 'global-opponent' }));
       // A rival's lines (track CHAMP v2).
       if (info.trainer.intro.length > 0) body.push(line(`“${info.trainer.intro.join(' ')}”`));
       if (s.attempt > 1) body.push(line(`Bracket attempt ${s.attempt}`));
@@ -260,7 +261,8 @@ export function mountEndgameHub(
           if (r.after.end === 'won' && foe && foe.defeat.length > 0)
             say([`${foe.name}: ${foe.defeat.join(' ')}`]);
           say(r.after.lines);
-          say([r.after.end === 'won' ? 'Victory.' : 'Defeat: the stage starts over.']);
+          // A win needs no "Victory." here: the battle's end card has just said it (BATTLE-INTRO).
+          if (r.after.end !== 'won') say(['Defeat: the stage starts over.']);
           if (r.complete) say(['The World Arena is yours.'], 'success');
         }),
     });
@@ -434,7 +436,8 @@ export function mountEndgameHub(
           void act(async () => {
             const b = prepareSpireBattle(g, def);
             const r = reportSpireBattle(g, b, await battle(b));
-            say([r.report.effect === 'runEnded' ? `The run ends at ${run.streak}.` : 'Victory.']);
+            // A win needs no "Victory." here: the battle's end card has just said it (BATTLE-INTRO).
+            if (r.report.effect === 'runEnded') say([`The run ends at ${run.streak}.`]);
             for (const x of r.rewards)
               say([`Reward: ${g.db.items.get(x.itemId)?.name ?? x.itemId} ×${x.count}`], 'success');
           }),

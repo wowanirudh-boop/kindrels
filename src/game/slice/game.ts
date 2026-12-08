@@ -92,6 +92,7 @@ import {
 import { recordAccomplishment, trainerRank } from '../../engine/trainers/ledger';
 import type { EvoPlace } from '../../engine/world/encounters';
 import { initialWorldState, isTrainerDefeated, playerLookOf, regionBand } from '../../engine/world/travel';
+import { titledName } from '../battle/describe';
 import { battleDataFrom, buildBattleSetup } from '../battle/launcher';
 import { hallDef, hallParty } from '../campaign/halls';
 import {
@@ -681,7 +682,7 @@ export class SliceGame {
         const t = this.trainerSide(id);
         foe = t.agent;
         const def = this.trainer(id);
-        trainerName = `${def.title} ${def.name}`;
+        trainerName = titledName(def);
         return t.side;
       },
       wildSide: (enc) => ({

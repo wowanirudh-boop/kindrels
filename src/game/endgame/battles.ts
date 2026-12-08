@@ -52,6 +52,7 @@ import { applyBattle } from '../../engine/progression/pipeline/applyBattle';
 import { combine32, createRng, fnv1a32 } from '../../engine/rng';
 import { mintKindrelUid } from '../../engine/save';
 import { buildNpcTeam } from '../../engine/trainers';
+import { titledName } from '../battle/describe';
 import { buildBattleSetup } from '../battle/launcher';
 import { careerTrainerDef, recordRivalBattle, withRivalCareer } from '../competition/rivalCareer';
 import { formName } from '../slice/catalog';
@@ -362,9 +363,7 @@ export function prepareEndgameBattle(g: SliceGame, spec: EndgameBattleSpec): End
     classes: g.db.classes,
     ...(spec.rules ? { rules: spec.rules } : {}),
   });
-  const names = [spec.trainer, spec.second]
-    .filter((t): t is TrainerDef => !!t)
-    .map((t) => `${t.title} ${t.name}`);
+  const names = [spec.trainer, spec.second].filter((t): t is TrainerDef => !!t).map((t) => titledName(t));
   const allyAgent = ally?.agent;
   return {
     spec,
