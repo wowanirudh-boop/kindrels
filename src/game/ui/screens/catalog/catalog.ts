@@ -2,12 +2,14 @@
  * The Catalog screen (track T26; ui-ux §3.5, UI-5): the in-game index of every form. A virtual
  * list (800 entries), filters by region (with family and form counts), type, stage and status,
  * and a detail page per form. Unseen forms show only their number and a blank frame (ui-ux §7
- * decision 10: no silhouettes); seen forms add the art and name; caught forms add types, base
+ * decision 10); seen forms add the name and the art drawn as a silhouette (UX-W1, from the UX1
+ * audit row 13 and the owner's MVP comparison); caught forms add the art in colour, types, base
  * stats, the catalog text, the evolution line with its conditions, habitats by area, the size
  * class and where it was caught.
  *
  * Opened from the pause menu (live data) or with `?scene=shell&screen=catalog` on the 800-form
- * fixture (`&catalog=empty` for a new game's catalog).
+ * fixture (`&catalog=empty` for a new game's catalog). The in-world menu opens the list on the
+ * seen and caught forms, with one button to show every form.
  */
 import { BRIEF_LOADERS } from '../../../../../content';
 import type { EvoCondition, FormDef, FormStage } from '../../../../contracts/form';
@@ -267,6 +269,8 @@ function resolveSource(ctx: ScreenCtx, deps: CatalogDeps): CatalogSource {
 export interface CatalogDeps {
   /** Live data for the screen; defaults to the shell model's Kindrels. */
   source?: (ctx: ScreenCtx) => CatalogSource;
+  /** The status filter the list opens with (UX-W1: the in-world menu opens on seen or caught). */
+  status?: StatusFilter;
 }
 
 export function catalogScreen(deps: CatalogDeps = {}): ScreenFactory {
@@ -275,7 +279,7 @@ export function catalogScreen(deps: CatalogDeps = {}): ScreenFactory {
     const s = ctx.state as CatalogState;
     s.source ??= resolveSource(ctx, deps);
     s.all ??= formsInOrder(s.source.db);
-    s.filter ??= { ...NO_FILTER };
+    s.filter ??= { ...NO_FILTER, ...(deps.status ? { status: deps.status } : {}) };
     const src = s.source;
     const list = filterForms(src, s.filter, s.all);
     if (s.detail) {
@@ -366,6 +370,10 @@ function listView(ctx: ScreenCtx, src: CatalogSource, list: FormDef[]): ScreenVi
         if (v !== null) setFilter({ status: v });
       });
     }),
+    // One press between the known forms and every form (UX-W1).
+    filterButton('showall', f.status === 'all' ? tr('cat.showKnown') : tr('cat.showAll'), () =>
+      setFilter({ status: f.status === 'all' ? 'known' : 'all' }),
+    ),
   );
 
   const summary = h(

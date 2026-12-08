@@ -36,6 +36,12 @@ export function shopLines(g: Pick<SliceGame, 'db' | 'k'>): ShopLine[] {
   return out;
 }
 
+/** Set once the clerk has explained marks (the first store visit, in any region). */
+export const MARKS_INTRO_FLAG = 'shop-marks-explained';
+/** The clerk's one-time explanation of marks (UX-W1: the HUD no longer shows a wallet). */
+export const MARKS_INTRO_LINE =
+  'Marks are what we trade in here. You earn them by beating trainers and selling finds.';
+
 /** "You bought 5 Field Orbs." */
 export function boughtLine(count: number, name: string): string {
   return `You bought ${count} ${name}${count > 1 && !name.endsWith('s') ? 's' : ''}.`;
@@ -48,6 +54,13 @@ export function boughtLine(count: number, name: string): string {
  * is Confirm, Confirm.
  */
 export async function runShop(g: SliceGame, ui: Pick<WorldUi, 'say' | 'choose' | 'toast'>): Promise<void> {
+  // The flags object is shared with the script engine, so it is set in place (as `SliceGame` does).
+  const flags = g.flags.get() as Record<string, boolean | number>;
+  if (flags[MARKS_INTRO_FLAG] !== true) {
+    await ui.say(SHOP_SPEAKER, [MARKS_INTRO_LINE]);
+    flags[MARKS_INTRO_FLAG] = true;
+    g.flags.set(flags as never);
+  }
   const lines = shopLines(g);
   const tier = townTierFor(Math.min(8, Math.max(0, g.k())), 0);
   let note = '';

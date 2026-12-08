@@ -9,16 +9,45 @@
  * seen this session, shared by every battle, so a hint learned in one battle shows in the next.
  */
 
+import { DIFFICULTIES, type Difficulty } from '../../contracts/trainer';
+
 export type HintPref = 'always' | 'learned' | 'off';
 export type TextSpeedPref = 0 | 1 | 2 | 3;
+/** Battle pacing (UX-W1): normal, twice as fast, or skip the staged animations (and run at 4×). */
+export type BattleSpeedPref = 1 | 2 | 'skip';
+/** Text size (UX-W1): the kit's `textScale`. */
+export type TextScalePref = 1 | 1.25 | 1.5;
 
 export interface PlayPrefs {
   hints: HintPref;
   textSpeed: TextSpeedPref;
+  /** GDD R01: chosen before starting, changeable any time outside a battle. */
+  difficulty: Difficulty;
+  battleSpeed: BattleSpeedPref;
+  /** Staged battle animations (moves, hits); off draws the battle with `motion: 'minimal'`. */
+  battleAnims: boolean;
+  textScale: TextScalePref;
 }
 
 /** Hints default to always (UX1, GDD v0.61: the UI is measured against the MVP, which shows them). */
-export const DEFAULT_PREFS: PlayPrefs = { hints: 'always', textSpeed: 1 };
+export const DEFAULT_PREFS: PlayPrefs = {
+  hints: 'always',
+  textSpeed: 1,
+  difficulty: 'normal',
+  battleSpeed: 1,
+  battleAnims: true,
+  textScale: 1,
+};
+
+/** The battle's speed multiplier for a pacing preference (skip runs the lines at 4×). */
+export function battleSpeedFactor(p: BattleSpeedPref): number {
+  return p === 'skip' ? 4 : p;
+}
+
+/** The battle's motion for the preferences: skip or animations off draw no staged effects. */
+export function battleMotion(p: Pick<PlayPrefs, 'battleSpeed' | 'battleAnims'>): 'full' | 'minimal' {
+  return p.battleSpeed === 'skip' || !p.battleAnims ? 'minimal' : 'full';
+}
 
 const KEY = 'kindrels.prefs.v1';
 
@@ -43,6 +72,18 @@ export function playPrefs(): PlayPrefs {
       s.textSpeed === 0 || s.textSpeed === 1 || s.textSpeed === 2 || s.textSpeed === 3
         ? s.textSpeed
         : DEFAULT_PREFS.textSpeed,
+    difficulty: DIFFICULTIES.includes(s.difficulty as Difficulty)
+      ? (s.difficulty as Difficulty)
+      : DEFAULT_PREFS.difficulty,
+    battleSpeed:
+      s.battleSpeed === 1 || s.battleSpeed === 2 || s.battleSpeed === 'skip'
+        ? s.battleSpeed
+        : DEFAULT_PREFS.battleSpeed,
+    battleAnims: typeof s.battleAnims === 'boolean' ? s.battleAnims : DEFAULT_PREFS.battleAnims,
+    textScale:
+      s.textScale === 1 || s.textScale === 1.25 || s.textScale === 1.5
+        ? s.textScale
+        : DEFAULT_PREFS.textScale,
   };
   return cache;
 }

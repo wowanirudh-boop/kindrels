@@ -9,9 +9,10 @@ import { CONTENT } from '../../../content';
 import { HUB_TRIGGERS } from '../../../content/hub/world/scripts';
 import { HUSH_CHARM_ID } from '../../../content/items/traversal';
 import type { BattleRequest, BattleResult } from '../../contracts/battle';
-import type { AreaId, ItemId } from '../../contracts/ids';
+import type { AreaId, FormId, ItemId, RegionId } from '../../contracts/ids';
 import { LEVEL_CAP } from '../../contracts/kindrel';
 import type { StoryState } from '../../contracts/story';
+import { createKindrel } from '../../engine/progression/kindrel';
 import { xpToNext } from '../../engine/progression/xp/xp';
 import { createRng } from '../../engine/rng';
 import { capabilitiesFrom } from '../../engine/world/traversal';
@@ -32,7 +33,7 @@ import { createEndgamePort } from '../endgame/play';
 import type { Spot } from '../story/goal';
 import { gameGoal, gameGoalData } from '../story/goalData';
 import { applyStoryTestHooks, readStoryTestHooks, StoryPlay } from '../story/play';
-import { learnedMatchups, playPrefs } from '../ui/prefs';
+import { battleMotion, battleSpeedFactor, learnedMatchups, playPrefs } from '../ui/prefs';
 import { contentAreaSources } from '../world/areas';
 import { playerLookIndex } from '../world/render/actors/resolve';
 import { AreaCache } from '../world/sim/areaCache';
@@ -40,7 +41,7 @@ import type { WorldSystemsHook } from '../world/systems/host';
 import { createKitUi, setChoiceEnhancer, setSpeakerPortrait } from '../world/systems/kitUi';
 import { type WorldInventory, WorldSystems } from '../world/systems/WorldSystems';
 import { WORLD_SCENE_KEY, WorldScene, type WorldSceneData } from '../world/WorldScene';
-import { type AfterBattle, type SliceGame, STARTER_FORMS } from './game';
+import { type AfterBattle, PLAYER_ID, type SliceGame, STARTER_FORMS } from './game';
 import { goalWay } from './goalWay';
 import { createSliceHud, type SliceHud } from './menu';
 import { castPortrait } from './speakerPortrait';
@@ -88,6 +89,13 @@ export interface PlayTestApi {
   };
   lastBattle(): AfterBattle | null;
   menuOpen(): boolean;
+  /** Test drivers (UX-W1): a Kindrel straight into the party or storage, and a wild battle. */
+  give(formId: string, level: number, where: 'party' | 'storage'): void;
+  wild(formId: string, level: number): Promise<string>;
+  /** Sets a party Kindrel's HP (UX-W1's bag check heals it). */
+  hurt(index: number, hp: number): void;
+  /** The speed multiplier the last battle ran at (1 normal; UX-W1's pacing check). */
+  lastBattleSpeed(): number;
 }
 
 declare global {
@@ -173,6 +181,8 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
   let waking = false;
   let last: AfterBattle | null = null;
   let battles = 0;
+  /** The speed the last battle ran at (UX-W1's pacing check reads it). */
+  let lastBattleSpeed = 0;
 
   let pending: Promise<void> = Promise.resolve();
   const save = (): Promise<void> => {
@@ -192,10 +202,14 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     }
     const prepared = g.prepare(req);
     inBattle = true;
+    // The menu's battle speed and animations (UX-W1); the test speed 0 still skips every wait.
+    const prefs = playPrefs();
+    const speed = (o.speed ?? 1) * battleSpeedFactor(prefs.battleSpeed);
+    lastBattleSpeed = speed;
     // Encounters fire inside the world scene's update; Phaser queues scene changes made there,
     // so leave the update before the battle scene is added and started.
     await new Promise((r) => setTimeout(r, 0));
-    await hud?.encounter(o.speed ?? 1);
+    await hud?.encounter(speed);
     hud?.setVisible(false);
     game.scene.sleep(WORLD_SCENE_KEY);
     const view = new BattleView(game, {
@@ -206,9 +220,9 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       items: prepared.items,
       nameOfForm: prepared.nameOfForm,
       trainerName: prepared.trainerName,
-      motion: 'full',
-      speed: o.speed ?? 1,
-      hints: playPrefs().hints,
+      motion: battleMotion(prefs),
+      speed,
+      hints: prefs.hints,
       learned: learnedMatchups,
       xp: new Map(
         g.party().map((k) => [k.uid as string, k.level >= LEVEL_CAP ? 1 : k.xpInLevel / xpToNext(k.level)]),
@@ -536,6 +550,45 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       }),
       lastBattle: () => last,
       menuOpen: () => hud?.isOpen() ?? false,
+      give: (formId, level, where) => {
+        const w = g.world.get();
+        const k = createKindrel(
+          {
+            uid: g.mintUid(`test:${formId}:${g.party().length + g.stored().length}`),
+            formId: formId as FormId,
+            level,
+            capture: {
+              method: 'beam',
+              regionId: (w.activeRegion ?? 'tidewater') as RegionId,
+              gameDay: w.gameDay,
+              realTime: 0,
+              level,
+              formId: formId as FormId,
+              originalTrainer: PLAYER_ID,
+            },
+          },
+          g.db,
+        );
+        if (where === 'party') g.setParty([...g.party(), k]);
+        else g.setStored([...g.stored(), k]);
+      },
+      wild: (formId, level) => {
+        const s = systems;
+        if (!s) return Promise.resolve('no world');
+        const w = g.world.get();
+        return s.wildBattle({
+          formId: formId as FormId,
+          level,
+          regionId: (w.activeRegion ?? 'tidewater') as RegionId,
+          areaId: w.position.areaId as AreaId,
+          habitatId: 'test' as never,
+          climate: 'temperate' as never,
+          weather: 'clear',
+          period: 'day' as never,
+        });
+      },
+      hurt: (index, hp) => g.setParty(g.party().map((k, i) => (i === index ? { ...k, hp } : k))),
+      lastBattleSpeed: () => lastBattleSpeed,
     };
 
   for (const s of game.scene.getScenes(true)) game.scene.stop(s.scene.key);

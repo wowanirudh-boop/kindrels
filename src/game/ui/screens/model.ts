@@ -44,6 +44,9 @@ import {
 import { allocate, respec } from '../../../engine/progression/talents';
 import { emptyLedger } from '../../../engine/trainers/ledger';
 
+/** Longest nickname, in characters. */
+export const NICKNAME_MAX = 12;
+
 /** The party size (design document R10). */
 export const PARTY_SIZE = 8;
 
@@ -158,9 +161,15 @@ export class ShellModel {
   private readonly listeners = new Set<Listener>();
   /** The live state; replace it only through `update`. */
   state: ShellState;
+  /** Team slots: the design's eight (R10), or fewer where a host keeps a smaller party. */
+  readonly partySize: number;
+  /** False where the host keeps no team presets (the playable loop's menu): the Team hides them. */
+  readonly presets: boolean;
 
-  constructor(state: ShellState) {
+  constructor(state: ShellState, o: { partySize?: number; presets?: boolean } = {}) {
     this.state = state;
+    this.partySize = o.partySize ?? PARTY_SIZE;
+    this.presets = o.presets ?? true;
   }
 
   onChange(fn: Listener): () => void {
@@ -382,8 +391,41 @@ export class ShellModel {
   withdrawProblem(): string | null {
     const lock = partyLock(this.state.ctx);
     if (lock) return lock.text;
-    if (this.state.party.length >= PARTY_SIZE) return `The team is full (${PARTY_SIZE}).`;
+    if (this.state.party.length >= this.partySize) return `The team is full (${this.partySize}).`;
     return null;
+  }
+
+  /** Why a stored Kindrel cannot swap places with a team member now, or null. */
+  swapProblem(): string | null {
+    const lock = partyLock(this.state.ctx);
+    if (lock) return lock.text;
+    if (!this.state.party.length) return 'The team is empty.';
+    return null;
+  }
+
+  /** A stored Kindrel takes a team member's slot; the team member goes into storage. */
+  swapWithStored(partyUid: KindrelUid, storedUid: KindrelUid): Result<Kindrel[], LockReason> {
+    const problem = this.swapProblem();
+    if (problem) return refuse('insufficient', problem);
+    const out = this.state.party.find((x) => x.uid === partyUid);
+    const inn = this.state.storage.find((x) => x.uid === storedUid);
+    if (!out || !inn) return refuse('incompatible', 'Pick a team member and a stored Kindrel.');
+    this.update((s) => ({
+      ...s,
+      party: s.party.map((x) => (x === out ? inn : x)),
+      storage: s.storage.map((x) => (x === inn ? out : x)),
+    }));
+    return ok(this.state.party);
+  }
+
+  /** Gives a Kindrel a nickname; an empty name goes back to the form's name. */
+  renameKindrel(uid: KindrelUid, name: string): Result<Kindrel, LockReason> {
+    const k = this.kindrel(uid);
+    if (!k) return refuse('incompatible', 'That Kindrel is not here.');
+    if (this.state.ctx.inBattle) return refuse('inBattle', 'Kindrels cannot be renamed during a battle.');
+    const trimmed = name.trim().slice(0, NICKNAME_MAX);
+    const { nickname: _old, ...rest } = k;
+    return this.apply(ok(trimmed ? { ...rest, nickname: trimmed } : rest));
   }
 
   withdraw(uid: KindrelUid): Result<Kindrel[], LockReason> {

@@ -56,7 +56,6 @@ import {
   PLAYER_CALLS,
   PLAYER_ID,
   type PreparedBattle,
-  SLICE_DIFFICULTY,
   SLICE_TRAINER_CAPABILITY,
   type SliceGame,
 } from '../slice/game';
@@ -223,7 +222,7 @@ function trainerSide(g: SliceGame, spec: TrainerBattleSpec): { side: SideSetup; 
   const regionId = def.regionId === 'global' ? ENDGAME_CAPTURE_REGION : def.regionId;
   const team = buildNpcTeam(
     def,
-    { k: spec.k, band: spec.band, difficulty: SLICE_DIFFICULTY, saveSeed: g.save.seed, regionId },
+    { k: spec.k, band: spec.band, difficulty: g.difficulty(), saveSeed: g.save.seed, regionId },
     { db: g.db },
   );
   const level = spec.foeLevel;
