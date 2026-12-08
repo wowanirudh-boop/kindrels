@@ -81,6 +81,11 @@ export const T26_CSS = `
 .kr-map-region__name{font-weight:800}
 .kr-map-region__status{font-size:var(--kr-fs-s)}
 .kr-map-region[aria-disabled="true"]{background:var(--kr-paper-deep);border-style:dashed;cursor:default}
+/* UX1: open region cards read as buttons (the playtester took "Open" for a label). */
+.kr-map-region{position:relative;padding-right:${dp(40)};border-bottom-width:${dp(4)};border-bottom-color:var(--kr-ink)}
+.kr-map-region:not([aria-disabled="true"])::after{content:"View map ›";position:absolute;right:${dp(10)};bottom:${dp(8)};font-weight:800;font-size:var(--kr-fs-s);color:var(--kr-accent)}
+.kr-map-region:not([aria-disabled="true"]):hover{background:#fff4dc;transform:translateY(${dp(-1)})}
+.kr-map-region[aria-disabled="true"]{border-bottom-width:var(--kr-line-w)}
 `;
 
 const STYLE_ID = 'kr-t26-styles';

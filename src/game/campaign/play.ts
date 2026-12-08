@@ -10,9 +10,9 @@
  */
 import type { ContentDb } from '../../contracts/content';
 import type { AreaId, RegionId } from '../../contracts/ids';
-import type { HabitatDef, RegionDef } from '../../contracts/world';
+import type { HabitatDef, RegionDef, WorldState } from '../../contracts/world';
 import type { TriggerDef } from '../../engine/script';
-import type { CompiledArea } from '../../engine/world/format';
+import { type CompiledArea, flagsAt, inBounds, TILE_FLAGS } from '../../engine/world/format';
 import type { DigTable } from '../../engine/world/traversal';
 import type { SliceGame } from '../slice/game';
 import { healerFor, SLICE_HEALERS } from '../slice/world';
@@ -115,28 +115,87 @@ export function registerHallCommand(d: CampaignDeps): void {
   });
 }
 
-/** Where a beaten player wakes: beside the respawn area's healer, else at its spawn. */
+/**
+ * The NPC id of each region town's healer, by area: an interact trigger whose script sets the
+ * respawn (`content/_lib/townsfolk.ts`). The slice's own healers are `SLICE_HEALERS`.
+ */
+let townHealers: ReadonlyMap<string, string> | null = null;
+function townHealerOf(areaId: string): string | undefined {
+  if (!townHealers) {
+    const m = new Map<string, string>();
+    for (const t of allRegionTriggers()) {
+      const sets = t.script.some((c) => (c as { cmd?: unknown }).cmd === 'setRespawn');
+      if (t.on === 'interact' && sets && typeof t.areaId === 'string' && typeof t.target === 'string')
+        m.set(t.areaId, t.target);
+    }
+    townHealers = m;
+  }
+  return townHealers.get(areaId);
+}
+
+/** Whether an area has a healer (the slice's or a region town's). */
+export function hasHealer(areaId: string): boolean {
+  return SLICE_HEALERS.some((h) => h.areaId === areaId) || townHealerOf(areaId) !== undefined;
+}
+
+/** A free tile beside the NPC `npcId` of `area`, facing it; undefined when there is none. */
+function besideNpc(area: CompiledArea, npcId: string): { x: number; y: number; facing: Facing } | undefined {
+  const npc = area.objects.find((o) => o.kind === 'npc' && o.id === npcId);
+  if (!npc) return undefined;
+  const sides: [number, number, Facing][] = [
+    [0, 1, 'up'],
+    [1, 0, 'left'],
+    [-1, 0, 'right'],
+    [0, -1, 'down'],
+  ];
+  for (const [dx, dy, facing] of sides) {
+    const x = npc.x + dx;
+    const y = npc.y + dy;
+    if (!inBounds(area, x, y)) continue;
+    if ((flagsAt(area, x, y) & (TILE_FLAGS.SOLID | TILE_FLAGS.WATER)) !== 0) continue;
+    if (area.objects.some((o) => o.x === x && o.y === y)) continue;
+    if (area.warps.some((w) => w.x === x && w.y === y)) continue;
+    return { x, y, facing };
+  }
+  return undefined;
+}
+
+/**
+ * Where a beaten player wakes (track FIX1): beside the healer of the respawn area, which is the
+ * last healer town or region arrival town the player reached (`campaignAreaEntered`), else at
+ * that area's spawn. During an expedition the player never wakes outside its region (the
+ * campus lawn): a respawn elsewhere falls back to the region's arrival town.
+ */
 export function campaignWake(
-  respawn: string,
-  spawnOf: (areaId: string) => { x: number; y: number; facing: Facing } | undefined,
+  world: Pick<WorldState, 'respawn' | 'activeRegion'>,
+  areaOf: (areaId: string) => CompiledArea | undefined,
 ): { areaId: AreaId; x: number; y: number; facing: Facing } {
+  let respawn: string = world.respawn;
+  const active = world.activeRegion;
+  if (active && areaOf(respawn)?.meta.regionId !== active) {
+    const arrival = regionPack(active)?.def.hubArea;
+    if (arrival && areaOf(arrival)) respawn = arrival;
+  }
   const healer = SLICE_HEALERS.find((h) => h.areaId === respawn);
   if (healer) return { areaId: healer.areaId, ...healer.wake };
-  const spawn = spawnOf(respawn);
-  if (spawn) return { areaId: respawn as AreaId, ...spawn };
+  const area = areaOf(respawn);
+  const npc = townHealerOf(respawn);
+  const beside = area && npc ? besideNpc(area, npc) : undefined;
+  if (beside) return { areaId: respawn as AreaId, ...beside };
+  if (area) return { areaId: respawn as AreaId, ...area.spawn };
   const medic = healerFor(undefined);
   return { areaId: medic.areaId, ...medic.wake };
 }
 
 /**
- * On entering an area: a region's hub town becomes the respawn point (regions have no healers
- * placed yet; the slice's Stiltmoor healer keeps Tidewater's).
+ * On entering an area: a town with a healer, or a region's arrival town, becomes the respawn
+ * point, so a beaten player goes back to the last one reached (talking to a healer also sets it).
  */
 export function campaignAreaEntered(g: SliceGame, areaId: string): void {
-  if (SLICE_HEALERS.some((h) => h.areaId === areaId)) return; // its healer sets the respawn
   const w = g.world.get();
+  if (w.respawn === areaId) return;
   const isHub = [...regionPacks().values()].some((p) => p.def.hubArea === areaId);
-  if (isHub && w.respawn !== areaId) g.world.set({ ...w, respawn: areaId as AreaId });
+  if (isHub || hasHealer(areaId)) g.world.set({ ...w, respawn: areaId as AreaId });
 }
 
 /** Registers every campaign command on a fresh world systems instance. */

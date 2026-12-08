@@ -10,6 +10,7 @@ import { CAST_LOOKS } from '../../../../../content/art/characters/cast';
 import { FACTION_LOOKS } from '../../../../../content/art/characters/factions';
 import {
   CLASS_LOOKS,
+  CLERK_LOOK,
   COUNCIL_LOOK,
   HALL_THEME_LOOKS,
   HALL_TYPE_LOOKS,
@@ -22,9 +23,11 @@ import {
 } from '../../../../../content/art/characters/looks';
 import { ELDER_HAIR, HAIR_COLOURS, SKIN_TONES } from '../../../../../content/art/characters/parts';
 import type {
+  AccessoryId,
   BodyId,
   CharacterLook,
   HairId,
+  HeadwearId,
   LookTemplate,
 } from '../../../../../content/art/characters/types';
 import { hashStr } from '../paint/util';
@@ -116,7 +119,15 @@ type Variation = {
   hair?: boolean;
   /** Recolour the garment from these. */
   cloth?: readonly number[];
+  /**
+   * Swap the template's headwear and prop for one of the region's (or none), so people of one
+   * trade in one town are not identical. Never for uniforms (healers, shops, guards, factions).
+   */
+  dress?: { headwear: readonly HeadwearId[]; accessories: readonly AccessoryId[] };
 };
+
+/** Headwear that is part of a garment, kept when dressing (hoods and wraps cover the hair). */
+const KEEP_HEADWEAR: ReadonlySet<HeadwearId> = new Set(['hood', 'headwrap', 'helmet']);
 
 /** Fills a template's skin and hair colours (and optional variety) from the id's hash. */
 export function realise(id: string, t: LookTemplate, v: Variation = {}): CharacterLook {
@@ -125,8 +136,23 @@ export function realise(id: string, t: LookTemplate, v: Variation = {}): Charact
   if (v.body && (body === 'adult' || body === 'tall' || body === 'stout')) {
     body = pick<BodyId>(['adult', 'adult', 'tall', 'stout'], h, 3);
   }
+  let headwear = t.headwear;
+  let accessory = t.accessory;
+  if (v.dress) {
+    // An independent hash: the colour and build choices above stay as they were.
+    const d = hashStr(`${id}#dress`);
+    // A third keep the trade's own headwear (or prop), a third go without, a third wear the region's.
+    const hw = d % 3;
+    if (!KEEP_HEADWEAR.has(headwear) && v.dress.headwear.length > 0) {
+      if (hw === 1) headwear = 'none';
+      else if (hw === 2) headwear = pick(v.dress.headwear, d, 4);
+    }
+    const ac = (d >>> 9) % 3;
+    if (ac === 1) accessory = 'none';
+    else if (ac === 2 && v.dress.accessories.length > 0) accessory = pick(v.dress.accessories, d, 13);
+  }
   let hair: HairId = t.hair;
-  if (v.hair && hair !== 'bald' && t.headwear !== 'hood' && t.headwear !== 'headwrap') {
+  if (v.hair && hair !== 'bald' && headwear !== 'hood' && headwear !== 'headwrap') {
     hair = pick(SHORT_HAIR, h, 11);
   }
   const elder = body === 'elder';
@@ -136,7 +162,7 @@ export function realise(id: string, t: LookTemplate, v: Variation = {}): Charact
     hair: t.palette.hair ?? pick(elder ? ELDER_HAIR : HAIR_COLOURS, h, 5),
     main: v.cloth && v.cloth.length > 0 && (h & 3) !== 0 ? pick(v.cloth, h, 17) : t.palette.main,
   };
-  return { id, body, hair, outfit: t.outfit, headwear: t.headwear, accessory: t.accessory, palette };
+  return { id, body, hair, outfit: t.outfit, headwear, accessory, palette };
 }
 
 function castFor(npcId: string, trainer?: TrainerInfo): CharacterLook | null {
@@ -154,9 +180,24 @@ function castFor(npcId: string, trainer?: TrainerInfo): CharacterLook | null {
   return null;
 }
 
-function archetypeFor(text: string): LookTemplate | null {
+function archetypeFor(text: string): (typeof TITLE_ARCHETYPES)[number] | null {
   const s = text.toLowerCase();
-  for (const a of TITLE_ARCHETYPES) if (a.words.some((w) => s.includes(w))) return a.look;
+  for (const a of TITLE_ARCHETYPES) if (a.words.some((w) => s.includes(w))) return a;
+  return null;
+}
+
+/** Whole words in an id or title that make its owner a healer, a shopkeeper or a desk clerk. */
+const HEALER_WORDS = new Set(['healer', 'medic', 'nurse', 'doctor', 'physician', 'apothecary']);
+const SHOP_WORDS = new Set(['shop', 'shopkeeper', 'merchant', 'vendor', 'store', 'peddler', 'quartermaster']);
+const CLERK_WORDS = new Set(['clerk', 'registrar', 'desk', 'booking', 'ticket']);
+
+/** The service a person provides, by whole words (`nursery-hand` is not a nurse). */
+export function serviceOf(npcId: string, title = ''): 'healer' | 'shop' | 'clerk' | null {
+  const words = [...tokens(npcId), ...tokens(title)];
+  if (words.some((w) => HEALER_WORDS.has(w))) return 'healer';
+  // `co-op-clerk` is the co-op's shop counter.
+  if (words.some((w) => SHOP_WORDS.has(w)) || /\bco-op\b/.test(npcId)) return 'shop';
+  if (words.some((w) => CLERK_WORDS.has(w))) return 'clerk';
   return null;
 }
 
@@ -176,9 +217,12 @@ export function lookFor(npcId: string, ctx: LookContext = {}): CharacterLook | n
   const cast = castFor(npcId, tr);
   if (cast) return cast;
 
-  const idText = `${npcId} ${tr?.title ?? ''}`.toLowerCase();
-  if (/\b(healer|medic|nurse)\b|-healer|-medic|-nurse/.test(idText)) return realise(npcId, HEALER_LOOK);
-  if (/shop|clerk|merchant|vendor/.test(idText) && !tr) return realise(npcId, SHOPKEEPER_LOOK);
+  // Service roles wear one uniform in every region; build, skin and hair vary per person.
+  const service = serviceOf(npcId, tr?.title);
+  if (service === 'healer') return realise(npcId, HEALER_LOOK, { body: true, hair: true });
+  if (service === 'shop' && !tr) return realise(npcId, SHOPKEEPER_LOOK, { body: true, hair: true });
+  if (service === 'clerk' && !tr) return realise(npcId, CLERK_LOOK, { body: true, hair: true });
+  const dress = folk ? { headwear: folk.headwear, accessories: folk.accessories } : undefined;
 
   if (tr) {
     if (tr.role === 'hallMaster') {
@@ -208,15 +252,27 @@ export function lookFor(npcId: string, ctx: LookContext = {}): CharacterLook | n
       return { ...realise(npcId, t, { body: true, hair: true }), rank: 'council' };
     }
     const byTitle = archetypeFor(tr.title);
-    if (byTitle) return realise(npcId, byTitle, { body: true, hair: true, cloth });
+    if (byTitle)
+      return realise(npcId, byTitle.look, {
+        body: true,
+        hair: true,
+        cloth,
+        ...(byTitle.fixed || !dress ? {} : { dress }),
+      });
     const byClass = tr.classId ? CLASS_LOOKS[tr.classId] : undefined;
     if (byClass) return realise(npcId, byClass, { body: true, hair: true });
   }
   const byId = archetypeFor(npcId);
-  if (byId) return realise(npcId, byId, { body: true, hair: true, cloth });
+  if (byId)
+    return realise(npcId, byId.look, {
+      body: true,
+      hair: true,
+      cloth,
+      ...(byId.fixed || !dress ? {} : { dress }),
+    });
   const h = hashStr(npcId);
   const t = folk ? pick(folk.folk, h, 9) : HEALER_LOOK;
-  return realise(npcId, t, { body: true, hair: true, cloth });
+  return realise(npcId, t, { body: true, hair: true, cloth, ...(dress ? { dress } : {}) });
 }
 
 /** A stable texture key for a look: equal looks share one baked sheet. */

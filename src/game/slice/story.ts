@@ -13,7 +13,7 @@
  *   runtime's (track I7, `src/game/story`): pass its handler; without one the command is inert.
  */
 
-import { HUB_CHAPTER_0_REST_COMMAND } from '../../../content/hub/world/scripts';
+import { HUB_CHAPTER_0_REST_COMMAND, HUB_PARTNER_TIPS } from '../../../content/hub/world/scripts';
 import {
   STARTER_OFFER_EVENT,
   type StoryWorldTrigger,
@@ -25,6 +25,7 @@ import {
   CHAPTER_0_DONE,
   CHAPTER_0_PARTNER_SCENE,
   HIDE_KINDREL_EVENT,
+  PARTNER_TIP_EVENT,
   SHOW_KINDREL_EVENT,
 } from '../../../content/story/hub/chapter0';
 import { setFlag, when, withSpeakerNames } from '../../../content/story/hub/script';
@@ -61,7 +62,7 @@ export const ENSURE_PARTNER_LINES = [
 export const ENSURE_PARTNER_AFTER = 'There. Look after each other out there.';
 
 /** The prompt above the three starters. */
-export const STARTER_PROMPT = 'Three young Kindrels edge closer, curious. Which one comes to you?';
+export const STARTER_PROMPT = 'Three young Kindrels come out to meet you. Which one will be your partner?';
 
 /**
  * The bridge from the title into the game (track STORY1): who you are and why you've arrived,
@@ -83,6 +84,8 @@ export function setKindrelPresenter(p: KindrelPresenter | null): void {
 /** The commands the show and hide events become in the world. */
 export const SHOW_KINDREL_COMMAND = 'slice.showKindrel';
 export const HIDE_KINDREL_COMMAND = 'slice.hideKindrel';
+/** Ashdown's tip on the chosen partner (the partner-tip event). */
+export const PARTNER_TIP_COMMAND = 'slice.partnerTip';
 
 /** True when a game should play chapter 0's opening on entering the hub. */
 export function chapter0Pending(g: SliceGame): boolean {
@@ -114,6 +117,7 @@ function withShowEvents(script: readonly EventCmd[]): EventCmd[] {
     if (c.cmd === 'emit' && c.event === SHOW_KINDREL_EVENT)
       return { cmd: SHOW_KINDREL_COMMAND, ...(c.data ? { data: c.data } : {}) };
     if (c.cmd === 'emit' && c.event === HIDE_KINDREL_EVENT) return { cmd: HIDE_KINDREL_COMMAND };
+    if (c.cmd === 'emit' && c.event === PARTNER_TIP_EVENT) return { cmd: PARTNER_TIP_COMMAND };
     const out: EventCmd = { ...c };
     for (const key of LIST_KEYS) {
       const v = c[key];
@@ -199,6 +203,12 @@ export function registerSliceStory(
     if (form && g.db.forms.has(form)) presenter?.([{ form, name: d.name ?? formName(g.db, form) }]);
   });
   scripts.registerCommand(HIDE_KINDREL_COMMAND, () => presenter?.(null));
+  scripts.registerCommand(PARTNER_TIP_COMMAND, async (_c, api) => {
+    const starter = g.party().find((k) => k.capture.method === 'starter');
+    const tip = starter ? HUB_PARTNER_TIPS[String(starter.formId)] : undefined;
+    if (!tip) return;
+    for (const line of tip) await api.runtime.say(speakerName('ashdown'), [line]);
+  });
   // The rest of chapter 0, run by Theo once the practice catch is over (content/hub/world/scripts.ts).
   scripts.registerCommand(HUB_CHAPTER_0_REST_COMMAND, async (_c, api) => {
     if (g.flags.get()[CHAPTER_0_DONE as never] === true) return;

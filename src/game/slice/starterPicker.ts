@@ -1,0 +1,103 @@
+/**
+ * The first-partner picker (track UX1, from the blind playtest: "the starter choice is a blind
+ * coin flip"). STORY1's offer still asks its question with three choices; this enhancer turns
+ * each choice button into a card (the Kindrel's art, its types, what it hits hard and what
+ * hits it hard, and its first attacking move) and asks "Bring … along?" before the choice is
+ * final. The buttons keep their label first, so a choice is still found by its name.
+ */
+import { type FormId, TYPE_IDS, type TypeId } from '../../contracts/ids';
+import { effectiveness } from '../../engine/battle/types';
+import { learnsetUpTo } from '../../engine/progression/kindrel/create';
+import { h } from '../ui/kit';
+import { formPortrait } from '../ui/screens/art';
+import { t } from '../ui/strings';
+import { typeChip } from '../ui/types/chip';
+import type { ChoiceEnhancer } from '../world/systems/kitUi';
+import { formName } from './catalog';
+import { type SliceGame, STARTER_FORMS, STARTER_LEVEL } from './game';
+import { starterLabel } from './story';
+
+export const STARTER_PICKER_CSS = `
+.kr-textbox--cards .kr-textbox__choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(var(--kr-dp) * 220)),1fr));gap:calc(var(--kr-dp) * 10)}
+.kr-textbox--cards .kr-textbox__choices .kr-btn{display:grid;grid-template-columns:auto 1fr;grid-auto-rows:auto;align-items:center;justify-items:start;
+  text-align:left;column-gap:calc(var(--kr-dp) * 10);row-gap:calc(var(--kr-dp) * 2);padding:calc(var(--kr-dp) * 8) calc(var(--kr-dp) * 12)}
+.kr-starter__art{grid-row:1/7;grid-column:1}
+.kr-starter__art .kr-portrait{background:var(--kr-paper-deep)}
+.kr-textbox--cards .kr-btn__label{grid-column:2;font-family:Fredoka,Nunito,sans-serif;font-size:var(--kr-fs-l)}
+.kr-starter__types{grid-column:2;display:flex;gap:calc(var(--kr-dp) * 4)}
+.kr-starter__lore{grid-column:2;font-weight:600;font-size:var(--kr-fs-s);color:var(--kr-ink-soft);line-height:1.25}
+.kr-starter__vs{grid-column:2;font-size:var(--kr-fs-xs);font-weight:700}
+.kr-starter__vs--strong{color:#14622c}
+.kr-starter__vs--weak{color:#8a1c1c}
+.kr-starter__move{grid-column:2;font-size:var(--kr-fs-s);font-weight:700}
+.kr-root[data-kr-layout="portrait"] .kr-starter__lore{display:none}
+`;
+
+/** Types an attack of `types` hits for more, and attack types that hit `types` for more. */
+function matchups(g: SliceGame, types: readonly TypeId[]): { strong: TypeId[]; weak: TypeId[] } {
+  const chart = g.db.typeChart;
+  const strong = TYPE_IDS.filter((d) => types.some((a) => effectiveness(chart, a, [d]) > 1));
+  const weak = TYPE_IDS.filter((a) => effectiveness(chart, a, types) > 1);
+  return { strong, weak };
+}
+
+/**
+ * A one-line personality per starter, if STORY1 provides one (hook: STORY1 owns the words);
+ * until then the card shows matchups only.
+ */
+let personality: Partial<Record<string, string>> = {};
+export function setStarterPersonality(lines: Partial<Record<string, string>>): void {
+  personality = lines;
+}
+
+/** The enhancer for the first-partner offer; it matches only the three starter labels. */
+export function starterPicker(g: SliceGame): ChoiceEnhancer {
+  const labels = STARTER_FORMS.map((id) => starterLabel(g, id));
+  return {
+    match: (options) => options.length === labels.length && options.every((o, i) => o === labels[i]),
+    choicesClass: 'kr-textbox--cards',
+    decorate(button, index) {
+      const id = STARTER_FORMS[index] as FormId | undefined;
+      const form = id ? g.db.forms.get(id) : undefined;
+      if (!id || !form) return;
+      const name = formName(g.db, id);
+      const firstMove = learnsetUpTo(form, STARTER_LEVEL)
+        .map((m) => g.db.moves.get(m))
+        .find((m) => m && m.category !== 'status' && m.power > 0);
+      const m = matchups(g, form.types);
+      const names = (ts: TypeId[]) => ts.map((x) => t(`type.${x}`)).join(', ');
+      const line = personality[id];
+      button.prepend(
+        h('span', { class: 'kr-starter__art' }, formPortrait(id, { name, types: form.types, sizeDp: 88 })),
+      );
+      button.append(
+        h('span', { class: 'kr-starter__types' }, ...form.types.map((x) => typeChip(x))),
+        line ? h('span', { class: 'kr-starter__lore' }, line) : '',
+        h(
+          'span',
+          { class: 'kr-starter__vs kr-starter__vs--strong' },
+          `▲ Strong against: ${names(m.strong) || 'none'}`,
+        ),
+        h(
+          'span',
+          { class: 'kr-starter__vs kr-starter__vs--weak' },
+          `▼ Hurt most by: ${names(m.weak) || 'none'}`,
+        ),
+      );
+      if (firstMove)
+        button.append(
+          h(
+            'span',
+            { class: 'kr-starter__move' },
+            `First move: ${firstMove.name} (Power ${firstMove.power})`,
+          ),
+        );
+    },
+    confirm(index) {
+      const id = STARTER_FORMS[index];
+      if (!id) return null;
+      const name = formName(g.db, id);
+      return { text: `Bring ${name} along as your partner?`, yes: `Yes, ${name}`, no: 'Look again' };
+    },
+  };
+}

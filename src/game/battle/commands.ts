@@ -62,6 +62,16 @@ type Mode =
 
 export type EndChoice = 'again' | 'format' | 'continue';
 
+/**
+ * The input guard (track FIX1; playtest human-1, issue 13). A player pressing Confirm to hurry the
+ * battle text along must not also pick a command with the same burst of presses: when Confirm was
+ * pressed while the text played (within `GUARD_ARM_MS` of the commands appearing), Confirm from
+ * the keyboard or gamepad does nothing for `GUARD_MS` after the turn's commands (or a replacement
+ * pick) appear. Pointer and touch presses are never held back; the end panel is not guarded.
+ */
+export const GUARD_ARM_MS = 1000;
+export const GUARD_MS = 350;
+
 const matchupKey = (attack: TypeId, def: readonly TypeId[]) => `${attack}>${[...def].sort().join('/')}`;
 
 export class CommandPanel {
@@ -74,8 +84,21 @@ export class CommandPanel {
   private endResolve: ((c: EndChoice) => void) | null = null;
   /** The command committed last (tests read it). */
   lastCommand: TurnCommand | null = null;
+  /** When Confirm was last pressed while the panel was idle (the battle text playing). */
+  private idleConfirmAt = Number.NEGATIVE_INFINITY;
+  /** Keyboard and gamepad Confirm is ignored until this time (see `GUARD_MS`). */
+  private guardUntil = 0;
+  private offConfirm: (() => void) | null = null;
+  private readonly now: () => number;
 
-  constructor(private readonly d: PanelDeps) {}
+  constructor(private readonly d: PanelDeps & { now?: () => number }) {
+    this.now = d.now ?? (() => performance.now());
+  }
+
+  /** Whether keyboard and gamepad Confirm is held back right now (tests). */
+  guarded(): boolean {
+    return this.now() < this.guardUntil;
+  }
 
   /** The current mode's name (tests). */
   modeName(): string {
@@ -88,9 +111,15 @@ export class CommandPanel {
       name: 'battle',
       onCancel: () => this.back(),
     });
+    // Subscribed after the layer is pushed, so it belongs to the battle's input context.
+    this.offConfirm ??= this.d.kit.input.onPress('confirm', () => {
+      if (this.mode.m === 'idle') this.idleConfirmAt = this.now();
+    });
   }
 
   detach(): void {
+    this.offConfirm?.();
+    this.offConfirm = null;
     this.layer?.pop();
     this.layer = null;
   }
@@ -140,6 +169,11 @@ export class CommandPanel {
   // ---- navigation --------------------------------------------------------------------------
 
   private go(mode: Mode): void {
+    const now = this.now();
+    // The turn's commands and a replacement pick are guarded; the end panel is not.
+    const guarded = mode.m === 'root' || mode.m === 'replace';
+    if (this.mode.m === 'idle' && guarded && now - this.idleConfirmAt < GUARD_ARM_MS)
+      this.guardUntil = now + GUARD_MS;
     this.mode = mode;
     const targets =
       mode.m === 'target' && mode.option.targets.kind === 'one' ? mode.option.targets.choices : [];
@@ -290,7 +324,15 @@ export class CommandPanel {
       els.find((e) => e.getAttribute('aria-disabled') !== 'true' && !e.classList.contains('kb-opt--back')) ??
       els[0];
     const id = first ? focusId(first) : null;
-    if (id) layer.focus(id, this.d.kit.input.lastDevice() !== 'touch');
+    if (id) {
+      layer.focus(id, this.d.kit.input.lastDevice() !== 'touch');
+      return;
+    }
+    // Nothing to choose (the battle text plays): nothing holds the focus, so Confirm pressed to
+    // hurry the text cannot open the Log. A direction press still reaches the Log.
+    layer.note('');
+    const active = document.activeElement;
+    if (active instanceof HTMLElement && this.d.hud.frame.contains(active)) active.blur();
   }
 
   private btn(
@@ -326,7 +368,12 @@ export class CommandPanel {
       el.addEventListener('focus', o.onFocus);
       el.addEventListener('blur', () => this.d.hud.previewCost(0, 0, null));
     }
-    return focusable(el);
+    // Keyboard and gamepad Confirm reaches a control through `activate`; pointers click it.
+    return focusable(el, {
+      activate: () => {
+        if (!this.guarded()) el.click();
+      },
+    });
   }
 
   private backBtn(): HTMLButtonElement {
@@ -380,7 +427,28 @@ export class CommandPanel {
         ? h('span', {}, bt('cmd.priority', { p: o.priority > 0 ? `+${o.priority}` : `${o.priority}` }))
         : null,
       o.targets.kind === 'none' && o.targets.note ? h('span', {}, o.targets.note) : null,
+      // Items, orbs, Rest, Strain and Calls explain themselves (UX1); moves use the ticker line.
+      !o.moveId && (o.info ?? this.callInfo(o))
+        ? h('span', { class: 'kb-opt__info' }, (o.info ?? this.callInfo(o)) as string)
+        : null,
     ];
+  }
+
+  /** What a Call does, from its effects (UX1: the Call list had names and costs only). */
+  private callInfo(o: CommandOption): string | null {
+    if (!o.callId) return null;
+    const def = this.d.data.calls.get(o.callId);
+    if (!def) return null;
+    const parts = def.effects.flatMap((e) => {
+      const k = (e as { kind: string }).kind;
+      if (k === 'reveal') return [bt('call.reveal')];
+      if (k === 'skipAccuracy') return [bt('call.skipAccuracy')];
+      if (k === 'restoreStamina')
+        return [bt('call.restoreStamina', { amount: Number((e as { amount?: number }).amount ?? 0) })];
+      if (k === 'waiveSwitchCost') return [bt('call.waiveSwitchCost')];
+      return [];
+    });
+    return parts.length ? parts.join(' ') : null;
   }
 
   /** The foe's types when there is exactly one able foe (for hints before a target is chosen). */
@@ -447,6 +515,7 @@ export class CommandPanel {
         id: 'call',
         cls: 'kb-opt--call',
         meta: [
+          h('span', { class: 'kb-opt__power', title: bt('help.cp') }, bt('call.points')),
           pips({ kind: 'cp', filled: cp, total: Math.max(cp, b.ctx.rules.cp.max) }),
           call ? h('span', {}, bt('cmd.callChosen', { call: call.option.label })) : null,
         ],
@@ -571,8 +640,11 @@ export class CommandPanel {
     const ctx = this.replaceCtx;
     if (!ctx) return [];
     const slot = ctx.req.slots[m.picks.length] ?? 0;
+    // One slot to fill (singles, or one faint in doubles) needs no slot letter.
     this.d.hud.prompt(
-      bt('cmd.promptReplace', { slot: ctx.req.slots.length > 1 ? slotLabel(slot) : bt('cmd.slotA') }),
+      ctx.req.slots.length > 1
+        ? bt('cmd.promptReplace', { slot: slotLabel(slot) })
+        : bt('cmd.promptReplaceOne'),
     );
     const bench = ctx.view.own.bench;
     const nodes: (HTMLElement | null)[] = [
