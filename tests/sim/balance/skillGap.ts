@@ -22,6 +22,9 @@
  * comparison is paired. Rows: `<persona>` (random team), `<persona>@counter`, and `:noPlan`
  * variants with `compareWithoutPlan`.
  *
+ * Owner decision v0.71: hall masters field eight, so the structural test is the masher with a random
+ * party of 8 against a master of 8 (row `masher`).
+ *
  * Targets: masher on the random team ≤ 0.25, tier 4 on the counter team ≥ 0.70
  * (`SKILL_GAP_TARGETS`); hall 1 of each region ≤ 0.50 and ≥ 0.80 (`SKILL_GAP_TARGETS_HALL1`).
  * `meetsTargets(result, hall1)` checks them; `overLevelGain(result)` reports what +5 levels bought
