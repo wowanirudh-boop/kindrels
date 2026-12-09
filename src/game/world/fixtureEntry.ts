@@ -1,6 +1,7 @@
 /**
  * Starts the overworld on the engine fixtures (`?scene=world-fixture`, optionally
- * `&area=<id>&x=<n>&y=<n>`). Loaded on demand by main.ts, so fixtures stay out of the main chunk.
+ * `&area=<id>&x=<n>&y=<n>`; track FIX-MOVEMENT: `&alwaysRun=1` turns on "Always run",
+ * `&exitPause=<ms>` the campaign's exit brake). Loaded on demand by main.ts, so fixtures stay out of the main chunk.
  */
 import type Phaser from 'phaser';
 import type { AreaId } from '../../contracts/ids';
@@ -31,6 +32,8 @@ export async function startWorldFixture(game: Phaser.Game, params: URLSearchPara
       facing: area.spawn.facing,
     },
     caps: () => caps,
+    ...(params.get('alwaysRun') === '1' ? { alwaysRun: () => true } : {}),
+    ...(num('exitPause', 0) > 0 ? { exitPauseMs: num('exitPause', 0) } : {}),
   };
   const go = () => {
     for (const s of game.scene.getScenes(true)) game.scene.stop(s.scene.key);

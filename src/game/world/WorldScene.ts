@@ -15,6 +15,7 @@ import { trainerDefeatedFlag } from '../../engine/world/travel';
 import { createInputScope, getInput } from '../../platform/input';
 import { getViewport, safeSize } from '../../platform/viewport';
 import { worldAudio } from '../audio/hooks';
+import { MoveIntent } from './moveIntent';
 import { ActorSprite, PLAYER_MOTIONS } from './render/actors/ActorSprite';
 import { playerLook } from './render/actors/resolve';
 import { ActorStage } from './render/actors/stage';
@@ -56,7 +57,17 @@ export interface WorldSceneData {
   playerLook?: number;
   /** The seed of the wandering NPCs' strolls (track NPC-CORE); 0 when absent. */
   wanderSeed?: number;
+  /** The "Always run" option (track FIX-MOVEMENT): run unless Run is held. Off when absent. */
+  alwaysRun?: () => boolean;
+  /**
+   * The exit brake (track FIX-MOVEMENT): a carried run stops this long on the last tile before
+   * a seam, a gate or an edge warp. The campaign sets it; absent, runs carry across (engine default).
+   */
+  exitPauseMs?: number;
 }
+
+/** The campaign's exit brake (ms): long enough to see the edge, short enough to hold through. */
+export const EXIT_PAUSE_MS = 350;
 
 /**
  * The world-systems fixture (`?systems=<seed>` with `?scene=world-fixture`), loaded on demand
@@ -100,7 +111,9 @@ export class WorldScene extends Phaser.Scene {
   } | null = null;
   /** Camera pans run (tests): where to, and when. */
   readonly pans: { to: string; at: number }[] = [];
-  private lastDir: Direction | null = null;
+  /** Taps, held directions and run (track FIX-MOVEMENT, ./moveIntent). */
+  private moveIntent = new MoveIntent();
+  private alwaysRun: () => boolean = () => false;
   /** Time since the area objects were last refreshed (ms). */
   private objectsMs = 0;
   private warm: { images: Phaser.GameObjects.Image[]; frame: number } | null = null;
@@ -124,7 +137,8 @@ export class WorldScene extends Phaser.Scene {
     this.views = new Map();
     this.warm = null;
     this.systems = null;
-    this.lastDir = null;
+    this.moveIntent = new MoveIntent();
+    this.alwaysRun = data.alwaysRun ?? (() => false);
     this.objectsMs = 0;
     this.stride = { dist: 0, x: 0, y: 0, movedAt: -1e9 };
     this.camCentre = { x: 0, y: 0 };
@@ -141,6 +155,8 @@ export class WorldScene extends Phaser.Scene {
     const scope = createInputScope(this.input0, this.events);
     scope.pushContext('overworld');
     scope.onPress('confirm', () => this.confirm());
+    // Every direction press is remembered briefly, so a tap shorter than a frame still steps.
+    for (const d of DIRS) scope.onPress(d, () => this.moveIntent.press(d, performance.now()));
 
     this.sim = new WorldSim({
       lookup: this.areas.lookup,
@@ -152,6 +168,7 @@ export class WorldScene extends Phaser.Scene {
         this.systems
           ? this.systems.gateOpen(g, this.sim.area)
           : !g.opensWhen || Boolean(data.flags?.()[g.opensWhen]),
+      ...(data.exitPauseMs ? { exitPauseMs: () => data.exitPauseMs ?? 0 } : {}),
       // With the systems attached, stepping onto water asks "Board the skiff?" first (PERFBAL).
       askBoard: () => this.systems !== null,
       // A wandering NPC in the way swaps places with the player (track NPC-CORE).
@@ -533,25 +550,24 @@ export class WorldScene extends Phaser.Scene {
 
   private intent(): Intent {
     const input = this.input0;
-    const run = input.held('run');
+    const now = performance.now();
+    const runHeld = input.held('run');
     // No movement while a battle, a dialogue, a ride or a script runs.
     if (this.systems?.busy()) {
-      this.lastDir = null;
-      return { dir: null, run };
+      this.moveIntent.reset();
+      return { dir: null, run: MoveIntent.run({ runHeld, alwaysRun: this.alwaysRun() }) };
     }
-    let dir: Direction | null =
-      this.lastDir && input.held(this.lastDir) ? this.lastDir : (DIRS.find((d) => input.held(d)) ?? null);
-    if (!dir) {
-      const v = input.stickVector();
-      if (Math.max(Math.abs(v.x), Math.abs(v.y)) > 0.5)
-        dir = Math.abs(v.x) > Math.abs(v.y) ? (v.x > 0 ? 'right' : 'left') : v.y > 0 ? 'down' : 'up';
-    }
+    let stick: Direction | null = null;
+    const v = input.stickVector();
+    if (Math.max(Math.abs(v.x), Math.abs(v.y)) > 0.5)
+      stick = Math.abs(v.x) > Math.abs(v.y) ? (v.x > 0 ? 'right' : 'left') : v.y > 0 ? 'down' : 'up';
     // The touch stick walks one tile per short drag, and on only once held (FIX3b, ./stickGate).
     const gesture = getInput().touchGesture();
     const fromStick = gesture?.endedAt === null && input.lastDevice() === 'touch';
-    dir = this.stickGate.filter(gesture, performance.now(), dir, fromStick);
-    this.lastDir = dir;
-    return { dir, run };
+    return this.moveIntent.next(
+      { held: (d) => input.held(d), runHeld, alwaysRun: this.alwaysRun(), stick, now },
+      (dir) => this.stickGate.filter(gesture, now, dir, fromStick),
+    );
   }
 
   private onAreaChange(e: AreaChangeEvent): void {

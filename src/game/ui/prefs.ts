@@ -33,6 +33,11 @@ export interface PlayPrefs {
    * each side may resolve in one battle; 0 is off (no cap).
    */
   comboCap: ComboCapPref;
+  /**
+   * Always run on the overworld (track FIX-MOVEMENT; off by default): the player runs without
+   * holding Run, and holding Run walks.
+   */
+  alwaysRun: boolean;
 }
 
 /** Combo cap choices: 0 is off. */
@@ -57,6 +62,7 @@ export const DEFAULT_PREFS: PlayPrefs = {
   animations: 'full',
   switchOffer: true,
   comboCap: 0,
+  alwaysRun: false,
 };
 
 /** The battle's speed multiplier for a pacing preference (skip runs the lines at 4×). */
@@ -106,6 +112,7 @@ export function playPrefs(): PlayPrefs {
     comboCap: (COMBO_CAP_CHOICES as readonly unknown[]).includes(s.comboCap)
       ? (s.comboCap as ComboCapPref)
       : DEFAULT_PREFS.comboCap,
+    alwaysRun: typeof s.alwaysRun === 'boolean' ? s.alwaysRun : DEFAULT_PREFS.alwaysRun,
   };
   applyAnimations(cache.animations);
   return cache;

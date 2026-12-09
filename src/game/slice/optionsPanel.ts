@@ -157,6 +157,17 @@ export function optionsPanel(o: OptionsPanelOptions = {}): HTMLElement {
     COMBO_CAP_CHOICES.map((n) => ({ value: String(n), label: n === 0 ? 'Off' : `${n} per battle` })),
     (v) => setPlayPrefs({ comboCap: Number(v) as ComboCapPref }),
   );
+  // A persistent run toggle (track FIX-MOVEMENT; speedrun-canopy: "no run toggle").
+  const alwaysRun = setting<string>(
+    'alwaysRun',
+    'Always run',
+    p.alwaysRun ? 'on' : 'off',
+    [
+      { value: 'off', label: 'Off' },
+      { value: 'on', label: 'On' },
+    ],
+    (v) => setPlayPrefs({ alwaysRun: v === 'on' }),
+  );
   const anim = setting<AnimationPref>(
     'animations',
     'Menu animations',
@@ -195,6 +206,8 @@ export function optionsPanel(o: OptionsPanelOptions = {}): HTMLElement {
     ),
     comboCap,
     h('p', { class: 'kr-slice-note' }, 'The most combos each side may use in one battle.'),
+    alwaysRun,
+    h('p', { class: 'kr-slice-note' }, 'Run without holding Shift. While it is on, hold Shift to walk.'),
     anim,
     soundPanel(),
   );

@@ -291,3 +291,62 @@ describe('boarding the skiff asks first (PERFBAL; speedrun-g bug 6)', () => {
     expect(steps.length >= before).toBe(true);
   });
 });
+
+describe('the exit brake and wall slides (track FIX-MOVEMENT)', () => {
+  const start = { areaId: 'fx-meadow' as AreaId, x: 2, y: 7, facing: 'right' as const };
+
+  it('stops a carried run on the last tile before a seam, then crosses while still held', () => {
+    const { s, steps, changes } = sim(start, { exitPauseMs: () => 400 });
+    let crossedAt = -1;
+    for (let t = 0; t < 15_000 && crossedAt < 0; t += FRAME) {
+      s.update(FRAME, hold('right', true));
+      if (changes.length > 0) crossedAt = s.timeMs;
+    }
+    expect(changes[0]?.via).toBe('seam');
+    // The step into the new area began at least the pause after the step before it ended.
+    const i = steps.findIndex((e) => e.areaId === changes[0]?.to);
+    const prev = steps[i - 1] as StepStartEvent;
+    const gap = (steps[i] as StepStartEvent).atMs - prev.atMs - prev.durationMs;
+    expect(gap).toBeGreaterThanOrEqual(400);
+    expect(gap).toBeLessThan(400 + 2 * FRAME);
+    // The mode carries over: the crossing step is still a run.
+    expect(steps[i]?.mode).toBe('run');
+  });
+
+  it('does not brake a walk, a fresh press, or without the option', () => {
+    const walk = sim(start, { exitPauseMs: () => 400 });
+    runFor(walk.s, 15_000, hold('right', false));
+    const walkSteps = walk.steps;
+    for (let i = 1; i < walkSteps.length; i++) {
+      const prev = walkSteps[i - 1] as StepStartEvent;
+      expect((walkSteps[i] as StepStartEvent).atMs - prev.atMs).toBeCloseTo(prev.durationMs, 6);
+    }
+    // Run to the edge, release, press again: the fresh press crosses at once.
+    const fresh = sim(start, { exitPauseMs: () => 400 });
+    for (let t = 0; t < 15_000 && fresh.s.timeMs - (fresh.steps.at(-1)?.atMs ?? 0) < 300; t += FRAME)
+      fresh.s.update(FRAME, hold('right', true));
+    expect(fresh.changes).toEqual([]);
+    fresh.s.update(FRAME, hold(null));
+    const before = fresh.steps.length;
+    fresh.s.update(FRAME, hold('right', true));
+    expect(fresh.steps.length).toBe(before + 1);
+    expect(fresh.changes[0]?.via).toBe('seam');
+  });
+
+  it('a hold blocked one way slides along the other held direction', () => {
+    // (1, 7) on the meadow: left is the map's wall, up is open.
+    const at = { areaId: 'fx-meadow' as AreaId, x: 1, y: 7 };
+    const alone = sim(at);
+    alone.s.update(FRAME, hold('left'));
+    expect(alone.steps).toEqual([]);
+    const { s, steps, blocked } = sim(at);
+    s.update(FRAME, (): Intent => ({ dir: 'left', run: false, alt: ['up'] }));
+    expect(steps[0]?.to).toEqual({ x: 1, y: 6 });
+    expect(s.facing).toBe('up');
+    expect(blocked).toEqual([]);
+    // Nothing open: the wanted direction is tried (the player turns to face it).
+    const none = sim(at);
+    none.s.update(FRAME, (): Intent => ({ dir: 'left', run: false, alt: ['left'] }));
+    expect(none.s.facing).toBe('left');
+  });
+});
