@@ -8,7 +8,7 @@
  */
 import type { Direction } from '../../../../src/contracts/area';
 import type { AreaId, ClassId, RegionId, TrainerId } from '../../../../src/contracts/ids';
-import type { TrainerDef } from '../../../../src/contracts/trainer';
+import type { Difficulty, TrainerDef } from '../../../../src/contracts/trainer';
 import { type StoryArea, TERRACE_AREA_STORY } from './story';
 import { type TrainerPlacement, team } from './types';
 
@@ -29,6 +29,8 @@ interface RouteRow {
   defeat: string;
   /** Said when talked to again after the battle (track NPC-REGION). */
   after?: string;
+  /** The difficulties the trainer stands on (owner decision v0.76); absent: all. */
+  difficulties?: Difficulty[];
 }
 
 const ROWS: readonly RouteRow[] = [
@@ -460,6 +462,8 @@ const ROWS: readonly RouteRow[] = [
     intro: 'The ice is thin this year. Battle fast.',
     defeat: 'Fast enough. Off the ice now.',
     after: 'The lake is warmer than it was. I do not like it.',
+    // Not on Hard, like Orrin below (track LEADERS-terrace).
+    difficulties: ['casual', 'normal', 'master'],
   },
   {
     id: 'te-glacier-haakon',
@@ -489,6 +493,9 @@ const ROWS: readonly RouteRow[] = [
     intro: 'These skiffs carry the doctor’s crates. Borrowed? Paid for. Mostly.',
     defeat: 'Fine. I will row them back to Saltstair myself. Slowly.',
     after: 'Lenses, cables, glass. Heavy crates. I never asked what for.',
+    // Not on Hard (track LEADERS-terrace): Hard's raised levels pay more XP on the Saltstair leg,
+    // and the natural run arrived one level over the Solid limit; Master's higher ace absorbs it.
+    difficulties: ['casual', 'normal', 'master'],
   },
   // ---- Mirrormere -----------------------------------------------------------------------------------
   {
@@ -522,6 +529,7 @@ export const TERRACE_ROUTE_TRAINERS: readonly TrainerDef[] = ROWS.map((r) => ({
   intro: [r.intro],
   defeat: [r.defeat],
   ...(r.after ? { after: [r.after] } : {}),
+  ...(r.difficulties ? { difficulties: r.difficulties } : {}),
 }));
 
 export const TERRACE_ROUTE_PLACEMENTS: readonly TrainerPlacement[] = ROWS.map((r) => ({

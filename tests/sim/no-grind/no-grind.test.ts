@@ -115,7 +115,6 @@ describe('the arrival checks on every difficulty', () => {
   const MISSES: ReadonlySet<string> = new Set([
     'hard natural sky-shelf',
     'hard natural iron-capital',
-    'hard natural terrace',
     'hard content sky-shelf',
     'hard content iron-capital',
     'master natural sky-shelf',
