@@ -1,6 +1,40 @@
 # LEADERS-first-wilds: status
 
-Done. Branch `claude/leaders-first-wilds` (merges `claude/leaders-core` at 565ecd78).
+Done. Branch `claude/leaders-first-wilds` (merges `claude/leaders-core` at 565ecd78, then `claude/integ-w37` at 7b6d0714).
+
+## v0.71: hall masters field eight (owner decision 2026-12-09, GDD §17)
+
+Every First Wilds master now fields eight (was 5, 5, 5, 6, 8). Plan members (lead, win condition, key pieces) are kept; levels are unchanged (no offsets on the new members); hall trainers, route trainers and the trials are unchanged. Added, each with moves its form learns at the master's level and a role in the plan:
+
+| Master | Added | Role in the plan |
+|---|---|---|
+| Imre (stall) | rakulit, wickwing, eeriefoal | two more burners (Searing Brand), a ghost wall with drain and heal |
+| Halma (hazards) | rubbun, tuffcub, veerpip | a caltrops layer, a back-up shard layer, a fast rock hitter that punishes switch-ins |
+| Ylva (speed control) | algiloth, nivisnout, whirnymph | two slow ice hitters that need the wind; a paralyser (no second wind-caller: the counter stays "strike the caller") |
+| Oswin (weather) | rushpip (rushgale), lampip | a rain sweeper (Deluge Beam, Undertow); a second rain-caller with a heal |
+| Maelis | none | already eight |
+
+Repetition: First Wilds' overlap count stays at 81 (baseline 81); every added family stays under its cap (rushpip 12, lampip 22 of 22, the rest ≤ 10). No other region's file touched.
+
+**Re-measured** (same harness and seed as below, 48 runs per row):
+
+| Master | masher (random) | tier 4 (random) | tier 4 (counter) | expert (curve) | Before (5–6 members): masher / tier 4 counter |
+|---|---:|---:|---:|---:|---|
+| Imre (hall 1) | 0.00 | 0.42 | 0.56 | 0.42 | 0.27 / 0.94 |
+| Halma | 0.00 | 0.15 | 0.00 | 0.10 | 0.33 / 0.82 |
+| Ylva | 0.04 | 0.13 | 0.73 | 0.10 | 0.50 / 1.00 |
+| Oswin | 0.00 | 0.27 | 0.10 | 0.19 | 0.31 / 0.72 |
+| Maelis | 0.19 | 0.71 | 1.00 | 0.71 | unchanged (already eight) |
+
+- **The masher target is now met everywhere** (≤ 0.25; hall 1 ≤ 0.50).
+- **The tier-4 target is now missed on Imre (0.56 < 0.80), Halma (0.00) and Oswin (0.10)**; Ylva (0.73) and Maelis (1.00) meet it. The expert persona falls to 0.10–0.42 on the four grown halls, far below the curve1 reading (≥ 0.64 per battle). Not tuned back: the ruling forbids levels, items or members beyond eight. Halma's 0.00 with a counter-picked team (below its 0.15 with a random one) suggests the counter-pick, which matches types, walks the player's grounded Water and Grass picks into her caltrops; the AI's switch search has no hazard term (gap 3 below).
+- **No `it.fails` pins:** this track's skill-gap rows were never CI tests (measured with the harness, reported here), so there is nothing to flip or pin.
+- **First hall for a new player:** First Wilds is never a first region (the earliest booking is k = 7, `tests/e2e/campaign/regions.spec.ts`), so Imre is never a new player's first hall and no starter meets him at a starter's recommended level. At k = 7 an eight-member Imre is beaten by tier 4 with a counter team 56% of the time and never by the masher: a hard first hall for this region.
+- **No-grind:** `tests/sim/no-grind/no-grind.test.ts` passes; Masterful stays at 42 of 47 and all five First Wilds halls stay Masterful (the grade reads arrival levels, which a larger team does not change).
+- **LEADERS-CORE's "every master fields eight" pin:** not on `integ-w37` or on `claude/leaders-core` (c28c4109) when this ran, so there was no First Wilds pin to remove. First Wilds needs none: all five masters field eight.
+- `npm run check` passes (350 files, 5,753 tests, 29 expected fails, 14 skipped).
+
+The sections below describe the plans and the measurements before v0.71.
 
 ## What changed
 
