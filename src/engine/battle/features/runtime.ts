@@ -1156,6 +1156,11 @@ export class FeatureRuntime implements FeatureHost {
 
   // ---- hits, stamina and the end of a turn ------------------------------------------
 
+  /** The HP `ks` cannot drop below: 1 on the spared side (a practice catch), else 0. */
+  hpFloor(ks: KindrelState): number {
+    return this.options.spareSide === ks.side ? 1 : 0;
+  }
+
   /** True when the user's moves skip accuracy this turn (Focus). */
   focused(ks: KindrelState): boolean {
     return ks.volatiles.focused !== undefined;
