@@ -30,7 +30,7 @@ Run at k = 1 (the band the balance harness plays the Terrace at), 24 paired batt
 | Ruta Kell | hazards | **4%** | 83% | 71% | 100% | **100%** | 13% | 100% |
 | Wil Harrow | speed control (doubles) | **13%** | 21% | 67% | 79% | **100%** | 0% | 100% |
 | Hesper Coale | weather (sun) | **21%** | 79% | 71% | 83% | **100%** | 21% | 100% |
-| Corin Vasque | pivot | 54% | 96% | 96% | 96% | **100%** | 58% | 100% |
+| Corin Vasque | pivot | 58% | 92% | 96% | 100% | **100%** | 58% | 100% |
 | Halvard Ness | Call-driven | **21%** | 75% | 75% | 67% | **100%** | 13% | 96% |
 | Tomas Hallin (champion) | combo | 79% | 96% | 96% | 100% | **100%** | 88% | 96% |
 
@@ -39,14 +39,19 @@ Run at k = 1 (the band the balance harness plays the Terrace at), 24 paired batt
 - **Masher, met (5 of 8):** Ruta, Wil, Hesper and Ness. Sorrel sits at 33% in this run and at or below 25% in the CI sample, so it is borderline.
 - **Masher, not met:**
   - **Marta:** 67%, against hall 1's ≤ 50%.
-  - **Corin:** 54%.
+  - **Corin:** 58%.
   - **Tomas:** 79%.
 
-**Plan versus no plan:** against the masher, the plans help Sorrel (−9 points), Marta and Corin (−4 each) and the champion (−9). They hurt Ruta (+9), Wil (+13) and Ness (+8). Ropehang's wind and Icefall's hazards reach the masher with or without the AI playing them, because the hall weather is in both rows.
+**Plan versus no plan:** against the masher, the plans help Sorrel (−9 points) and the champion (−9), and make no difference for Marta and Corin. They hurt Ruta (+9), Wil (+13) and Ness (+8). Ropehang's wind and Icefall's hazards reach the masher with or without the AI playing them, because the hall weather is in both rows.
 
 **Earlier passes:**
 - With 6-member teams and level offsets (the previous DONE, 2b996941), tier 4 stayed below 70% for most leaders.
 - The party-of-8 convention made the offsets unnecessary.
+
+**Integrator ruling (2026-12-09): the hall masher target is structural.** A random party of 8 beats masters of 4–6 at the same level, and hall party size is now an owner question. Until it is answered:
+- this track does not chase the masher target with levels, held items or extra members (the three held items a re-measure pass added to Saltstair were taken out again);
+- the tier-4 target is met with the counter team;
+- the masher figures above are reported as they are.
 
 ## Other checks
 
@@ -67,4 +72,4 @@ Run at k = 1 (the band the balance harness plays the Terrace at), 24 paired batt
 5. **Hold Fast.** Both the NPC and the tier-4 player overuse Hold Fast (hundreds of uses per few battles in traces). Plans here avoid it as a key move except for Ropehang. That is for the AI owner.
 6. **The council** was left to LEADERS-CORE (its plans apply to the Terrace council unchanged).
 
-`npm run check` on the final commit: 302 files, 4886 tests passed, 4 expected failures (3 of them this track's open skill-gap cases), 0 failed.
+`npm run check` on the final commit: 302 files, 4886 tests passed, 4 expected failures (3 of them this track's open masher cases), 0 failed.
