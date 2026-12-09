@@ -1293,3 +1293,6 @@ export const STARWELL_NPC_LIFE: readonly TownTrigger[] = [
     ),
   ),
 ];
+
+// The hall trials (track LEADERS-starwell): their own file, picked up here by the region loader.
+export { STARWELL_HALL_TRIALS } from './hall-trials';
