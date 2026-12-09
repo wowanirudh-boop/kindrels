@@ -7,7 +7,8 @@
  * planning/leaders-starwell/STATUS.md.
  *
  * Tier 4 on a counter team meets its target against every leader. The masher target is open for
- * three leaders in this sample and four in the full run: structural per the ruling, a random party
+ * four leaders in this sample and five in the full run (Canyonmouth since its first leg was
+ * made fair to every starter): structural per the ruling, a random party
  * of 8 against a team of 4–6 at the same level. Those are pinned as expected failures, not loosened: a change that meets one turns its
  * case red until it moves to `MASHER_MEETS`.
  */
@@ -24,7 +25,6 @@ const HALL1 = STARWELL_HALL_DEFS[0]?.hallMasterId;
 
 /** Leaders whose masher rate meets the target in this sample. */
 const MASHER_MEETS = new Set<string>([
-  'starwell-canyonmouth-master',
   'starwell-grassreach-master',
   'starwell-nightwatch-master',
   'starwell-claim-boss-moreno',

@@ -8,18 +8,20 @@ Branch `claude/leaders-starwell` (base `main` 9e8795e, with `claude/leaders-core
 
   | Leader | Archetype | Team (lead first) | Lead's held item |
   |---|---|---|---|
-  | Canyonmouth (hall 1, rock) | `hazards`: shards behind healing walls | Hailcub, Outcrag, Fossipinch, Lockantler | Rock Charm |
+  | Canyonmouth (hall 1, rock) | `hazards`: shards behind healing walls | Hailcub, Fossipinch, Halnip, Lockantler | Rock Charm |
   | Grassreach (precision) | `speedControl`: paralyse, slow, outpace | Gelmoth, Ferrumble, Jetwisp, Lockantler, Gristkit | Sight Lens |
   | Nightwatch (night) | `stall`: sleep, confusion, healing | Hurlbur, Gloamray, Gravebat, Cloakit, Hopleaf | Sight Lens |
   | Fogwharf (water, doubles) | `doublesSynergy`: rain and thunder pairs | Halnip, Gelmoth, Cymbolt, Galafin, Ebbpinch, Gristkit | Water Charm |
   | Ember (fire) | `combo`: burn, venom and Brand and Lash | Charlug, Jadebud, Gnawchick, Gusherpup, Oasthatch, Lampip | Sight Lens |
   | Starwell Dome (astra) | `setupSweeper`: paralysis buys the set-up turn | Gelmoth, Galafin, Lampip, Jemscope, Jotquoll, Chasmole | Sight Lens |
-  | Dez Moreno (Claim Boss) | `pivot`: claim stakes and switching | Hailcub, Gritfluff, Outcrag, Zincoil, Hearthorn | Rock Charm |
+  | Dez Moreno (Claim Boss) | `pivot`: claim stakes and switching | Hailcub, Gritfluff, Outcrag, Irnscute, Hearthorn | Rock Charm |
   | Soraya Vantis (champion) | `callDriven`: Calls, combos and healing | Jemscope, Rusefist, Galafin, Glimbush, Heedkit, Lampip | six, as before |
 
-  Team sizes, levels, band positions and the number of held items are as authored on `main` (integrator ruling: no number levers). Elemental halls keep at least half their element (the halls validator). Canyonmouth's first three are exactly today's first-leg trio, so the k = 0 first hall is unchanged.
+  Team sizes, levels, band positions and the number of held items are as authored on `main` (integrator ruling: no number levers). Elemental halls keep at least half their element (the halls validator).
 - **Moves:** no team pins `moves`. Key moves reach the kit through LEADERS-CORE's plan kit once the member has learned them, so each plan works from k = 0 (levels 5–20) to k = 4 (about 200).
-- **Juniors:** all 18 carry a plan that shares their master's archetype or key moves, and their "after" lines teach the counter.
+- **Juniors:** all 18 carry a light plan tag (LEADERS-CORE milestone 5: archetype, lead, key moves only) that shares their master's archetype or key moves, and their "after" lines teach the counter.
+- **Every starter can win the first hall** (integrator, after the blind speedrun). Naive first-time player at k = 0, Normal, 40 runs per starter, within two tries (target at least 87%): Gusherpup 85% before → **100%**; Cogwhorl 100% → **100%**; Hailcub 92.5% → **100%**. Before, Outcrag (Fighting/Rock, master and Wall Guard) resisted every move Gusherpup knows at levels 5–9, and Jagscale (Metal/Rock, Climber) every move Hailcub knows. Now no first-hall Kindrel resists all of a starter's moves at levels 5–9 (master trio Hailcub, Fossipinch, Halnip; Wall Guard Halnip and Hailcub; Climber Gritfluff and Nacrab).
+- **Repetition:** the five families this track had pushed over LEADERS-CORE's repetition ceilings (Jetwisp, Lampip, Nettlepuff, Oasthatch, Twillow; then Crysflit and Zincoil) are back within them. Starwell's near-identical-team count is 72 against the baseline of 74; the baseline is lowered to 72.
 - **Hall trials** (`content/regions/starwell/world/hall-trials.ts`; one re-export line in `world/scripts.ts`; a trial keeper NPC and a rule sign in each hall): a lesson, a three-answer question about the counter, and a counter item given once (Focus Prism, 2 Clearwater Drops, Bell Earring, Grass Charm, Damp Moss, Weighted Band). Optional; they never gate the master.
 - **Tests:**
   - `tests/sim/regions/starwell/plans.test.ts`: plans, distinct archetypes, learnable key moves, juniors build up, trials.
@@ -28,32 +30,41 @@ Branch `claude/leaders-starwell` (base `main` 9e8795e, with `claude/leaders-core
 
 ## Measured
 
-LEADERS-CORE's harness and convention (`tests/sim/balance/skillGap.ts`: party of 8, hall teams from the region only, the masher on a random team, tier 4 on a counter-picked team, hall 1's own targets). k = 2, the band the balance harness plays Starwell at. 24 paired battles per row, seed 20261209, so about ±10 points.
+LEADERS-CORE's harness and convention (`tests/sim/balance/skillGap.ts`, milestone 5 merged: party of 8, hall teams from the region only, the masher on a random team, tier 4 on a counter-picked team, hall 1's own targets). k = 2, the band the balance harness plays Starwell at. 24 paired battles per row, seed 20261209, so about ±10 points.
 
-| Leader | Masher | Masher +5 | Tier 4 (random) | Masher (counter) | **Tier 4 (counter)** | Masher, no plan | Tier 4 counter, no plan | Targets |
-|---|---:|---:|---:|---:|---:|---:|---:|---|
-| Canyonmouth (hall 1) | **46** | 75 | 79 | 71 | **100** | 38 | 100 | met (hall 1: ≤ 50, ≥ 80) |
-| Grassreach | **0** | 17 | 13 | 0 | **88** | 4 | 88 | met |
-| Nightwatch | **0** | 4 | 54 | 0 | **96** | 8 | 100 | met |
-| Fogwharf | **50** | 67 | 92 | 21 | **79** | 46 | 46 | tier 4 met; masher open |
-| Ember | **38** | 71 | 100 | 71 | **100** | 58 | 100 | tier 4 met; masher open |
-| Starwell Dome | **29** | 50 | 79 | 0 | **79** | 17 | 63 | tier 4 met; masher open (25 or less in the CI sample) |
-| Moreno | **8** | 33 | 54 | 0 | **88** | 4 | 83 | met |
-| Champion | **46** | 71 | 63 | 29 | **100** | 38 | 100 | tier 4 met; masher open |
+| Leader | Masher | Masher +5 | Tier 4 (random) | Masher (counter) | **Tier 4 (counter)** | Masher, no plan | Masher +5, no plan | Tier 4 counter, no plan | Targets |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| Canyonmouth (hall 1) | **58** | 88 | 79 | 83 | **96** | 46 | 75 | 96 | tier 4 met; masher open (hall 1: ≤ 50) |
+| Grassreach | **0** | 17 | 13 | 0 | **88** | 4 | 4 | 88 | met |
+| Nightwatch | **0** | 4 | 54 | 0 | **96** | 8 | 38 | 100 | met |
+| Fogwharf | **50** | 67 | 92 | 21 | **79** | 46 | 67 | 46 | tier 4 met; masher open |
+| Ember | **38** | 71 | 100 | 71 | **100** | 58 | 75 | 100 | tier 4 met; masher open |
+| Starwell Dome | **29** | 50 | 79 | 0 | **79** | 17 | 50 | 63 | tier 4 met; masher open (25 or less in the CI sample) |
+| Moreno | **17** | 33 | 71 | 54 | **100** | 17 | 46 | 100 | met |
+| Champion | **46** | 71 | 63 | 29 | **100** | 38 | 54 | 100 | tier 4 met; masher open |
 
 Targets: masher ≤ 25%, tier 4 on a counter team ≥ 70% (hall 1: ≤ 50% and ≥ 80%).
 
-**Open: the masher target for Fogwharf, Ember, the Dome and the champion.** Per the integrator's ruling this is structural (a random party of 8 against a team of 4–6 at the same level) and is reported, not chased with levels, items or members. Specifics:
+**Tier 4 on a counter team meets its target against all eight leaders. The masher target is open for five: Canyonmouth, Fogwharf, Ember, the Dome and the champion.** Per the integrator's ruling this is structural (a random party of 8 against a team of 4–6 at the same level) and is reported, not chased with levels, items or members. Specifics:
 
-- **Ember:** every team found that keeps Fire at half the team (the approved identity, M4a, and the halls validator) leaves the masher above 25% on both harnesses. The best team found with only two Fire members was 42% on my stand-in probe. Dropping the identity is the owner's call.
+- **Canyonmouth:** 46% with Outcrag in the first-leg trio, 58% without. The starter fix above was worth more than this masher figure.
+- **Ember:** every team found that keeps Fire at half the team (the approved identity, M4a, and the halls validator) leaves the masher above 25%. The best team found with only two Fire members was 42% on my stand-in probe. Dropping the identity is the owner's call.
 - **Fogwharf:** its rain caller leads. The genre research (`planning/research/leader-archetypes.md`, A1) names this as the weather plan's known weakness: knocking the setter out first undoes it. That is also what its trial teaches, so a masher who happens to hit the lead first wins.
-- **Champion:** measured as the harness builds it. champion8 (tier 3 at the band top, mean 0.70–0.80) passes unchanged in its range.
+- **Champion:** measured as the harness builds it. champion8 (tier 3 at the band top, mean 0.70–0.80) passes.
 
-**What the plans change** (masher with plan against masher without): lower for Ember (58 → 38), Grassreach and Nightwatch; within the noise or higher for Canyonmouth, the Dome, Moreno and the champion. The plan AI's tuning (`PLAN_VALUE`) is LEADERS-CORE's. Over-levelling (masher +5 with and without plan) was not measured per leader.
+**Over-levelling** (masher +5 minus masher; with plan, without): Canyonmouth 30, 29; Grassreach 17, 0; Nightwatch 4, 30; Fogwharf 17, 21; Ember 33, 17; Dome 21, 33; Moreno 16, 29; champion 25, 16. The plan makes levels matter less for Nightwatch, Fogwharf, the Dome and Moreno, and more for Grassreach, Ember and the champion.
 
-**Other k.** On my stand-in probe at k = 4 (before the plan contract), the k = 2 teams lost much of their edge, because the level moveset swapped plan moves out at higher levels. The plan kit now keeps key moves in the kit at every k, but k = 0, 1, 3 and 4 were not re-measured on the shared harness.
+**What the plans change** (masher with plan against masher without): lower for Ember (58 → 38), Grassreach and Nightwatch; within the noise or higher for the rest. A key move can also backfire: Plate Up on Canyonmouth's Lockantler dropped tier 4's counter rate from 96% to 33%, so it is not a key move. The plan AI's tuning (`PLAN_VALUE`) is LEADERS-CORE's.
+
+**Other k.** Only k = 2 (and the k = 0 first leg) was measured on the shared harness. On my stand-in probe at k = 4, before the plan contract, the k = 2 teams lost much of their edge.
 
 **Before this track** (stand-in probe with stage parity, k = 2, 120 battles per tier, masher then smart): Canyonmouth 100/100, Grassreach 48/81, Nightwatch 40/83, Fogwharf 60/94, Ember 98/100, Dome 33/83, Moreno 65/95, champion 36/78. `main`'s teams were stat checks: Canyonmouth and Ember were won by any player, masher or not.
+
+## Not done (scope additions from the integrator)
+
+- **Near-identical teams:** only the families this track touched were fixed (72 against 74). Most of Starwell's 70-odd route and faction teams still share a family with another team; a real pass is a content job of its own.
+- **Light plan tags for route trainers:** the hall juniors have them; the route trainers in `field.ts` do not yet.
+- **Starter-scrub wild levels** (speedrun: level-6 wilds against a level-4 party): world files, not this track's; not checked or changed.
 
 ## Checks
 
@@ -70,4 +81,5 @@ Targets: masher ≤ 25%, tier 4 on a counter team ≥ 70% (hall 1: ≤ 50% and �
 - `world/scripts.ts` (TOWNLIFE-starwell's) gains only one re-export line at its end.
 - `planning/DECISIONS.md` gains four LEADERS-starwell rows.
 
-Last run (2026-12-09, head before this commit): `npm run check` exit 0 (304 test files, 4,893 passed, 4 expected failures, 14 skipped); browser checks 21 passed, 0 failed, 42 skipped by design (desktop-only specs) on desktop, phone-portrait and phone-landscape.
+
+Last run (2026-12-09, head before this commit): `npm run check` exit 0 (306 test files, 4,907 passed, 5 expected failures, 14 skipped); browser checks 21 passed, 0 failed, 42 skipped by design (desktop-only specs) on desktop, phone-portrait and phone-landscape.

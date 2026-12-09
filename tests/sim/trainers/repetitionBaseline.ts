@@ -10,7 +10,7 @@ export const REPETITION_BASELINE = {
   overlapping: {
     tidewater: 70,
     terrace: 67,
-    starwell: 74,
+    starwell: 72,
     fjord: 72,
     canopy: 65,
     'sky-shelf': 69,

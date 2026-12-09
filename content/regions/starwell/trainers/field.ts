@@ -195,7 +195,7 @@ export const STARWELL_ROUTE_TRAINERS: readonly TrainerDef[] = [
     rel: [210, 250],
     story: 200,
     ai: 'adaptive',
-    team: ['lampip', 'heedkit'],
+    team: ['aurapuff', 'heedkit'],
     intro: 'The lamplighter says I need practice. You will do.',
     defeat: 'Practice over. I need more of it.',
   }),

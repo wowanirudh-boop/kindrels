@@ -195,7 +195,7 @@ export const STARWELL_FACTION_TRAINERS: readonly TrainerDef[] = [
     factionId: CLAIM,
     classId: 'beastmaster',
     // Plan (LEADERS-starwell; `plan` below): claim stakes. He switches between bulky Rock, Terra
-    // and Bug Kindrels so each of your attacks meets a resisting one; the entry hazards
+    // and Metal Kindrels so each of your attacks meets a resisting one; the entry hazards
     // (Shard Scatter, Jagged Ground) wait for LEADERS-CORE's TrainerPlan. Counter: strong neutral
     // coverage and pressure on the Kindrel that is in, not chasing his switches.
     ai: 'counterSpecialist',
@@ -209,7 +209,7 @@ export const STARWELL_FACTION_TRAINERS: readonly TrainerDef[] = [
       switchRule: 'pivot',
       counter: 'Strong neutral coverage and pressure on the Kindrel that is in; do not chase his switches.',
     },
-    team: [{ family: 'hailcub', held: 'rock-charm' }, 'gritfluff', 'outcrag', 'zincoil', 'hearthorn'],
+    team: [{ family: 'hailcub', held: 'rock-charm' }, 'gritfluff', 'outcrag', 'irnscute', 'hearthorn'],
     intro:
       'The towns out here are poor, and that stone is the first luck they have had. Convince me otherwise.',
     defeat: 'You fight like the Observatory talks. Fine. Let us write it down properly.',

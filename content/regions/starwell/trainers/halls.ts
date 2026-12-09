@@ -39,22 +39,24 @@ export const CANYONMOUTH_MASTER: TrainerDef = trainer({
   story: canyonmouth.story,
   classId: 'warden',
   ai: 'defensive',
-  // Plan (LEADERS-starwell; `plan` below): stall walls. Very high Defence, Steady Breath to heal back
-  // what physical hits do, Hold Fast on Hailcub, Iron Stance on Outcrag (Granite Set and Battle Cry
-  // in the first leg). Counter: special attacks and Grass or Water hits that beat the healing.
+  // Plan (LEADERS-starwell; `plan` below): walls behind shards. Very high Defence, Steady Breath to
+  // heal back what physical hits do, Hold Fast on Hailcub, Shard Scatter once learned (Granite Set
+  // and Battle Cry in the first leg). Counter: special attacks and Grass or Water hits that beat the
+  // healing; switch little.
   archetype: 'stall walls',
   plan: {
     archetype: 'hazards',
     lead: 'hailcub',
     winCondition: ['fossipinch'],
-    keyMoves: ['shard-scatter', 'steady-breath', 'hold-fast', 'granite-set', 'iron-stance', 'plate-up'],
+    keyMoves: ['shard-scatter', 'steady-breath', 'hold-fast', 'granite-set', 'iron-stance'],
     switchRule: 'stay',
     counter:
       'Special attacks and Grass or Water hits break the walls; switch little, as the shards cut whoever comes in.',
   },
-  // The first three are the first leg's trio (k = 0 cuts the team to three, curve1); the Metal wall
-  // joins from k = 1.
-  team: [{ family: 'hailcub', held: 'rock-charm' }, 'outcrag', 'fossipinch', 'lockantler'],
+  // The first three are the first leg's trio (k = 0 cuts the team to three, curve1). None resists
+  // every move a starter knows at levels 5–9 (the blind speedrun's wall was Outcrag against
+  // Gusherpup), so the Metal wall Lockantler joins from k = 1.
+  team: [{ family: 'hailcub', held: 'rock-charm' }, 'fossipinch', 'halnip', 'lockantler'],
   intro: 'These walls have stood a thousand storms. Let us see if you can move them.',
   defeat: 'You found the crack in the stone. The crest of the canyon is yours.',
 });
@@ -62,20 +64,20 @@ export const CANYONMOUTH_MASTER: TrainerDef = trainer({
 const CANYONMOUTH_JUNIORS: TrainerDef[] = [
   trainer({
     id: 'canyonmouth-climber',
-    plan: { archetype: 'hazards', keyMoves: ['shard-scatter', 'hold-fast', 'dig-in'], switchRule: 'stay' },
+    plan: { archetype: 'hazards', keyMoves: ['shard-scatter', 'hold-fast', 'dig-in'] },
     after: 'My punches bounced off. Special attacks go round a wall, not through it.',
     name: 'Kelan',
     title: 'Wall Climber',
     role: 'route',
     ...junior('canyonmouth', 70),
     ai: 'aggressor',
-    team: ['gritfluff', 'jagscale'],
+    team: ['gritfluff', 'nacrab'],
     intro: 'I climbed these walls before I could walk. Try to keep up!',
     defeat: 'I lost my grip on that one.',
   }),
   trainer({
     id: 'canyonmouth-rockhound',
-    plan: { archetype: 'stall', keyMoves: ['steady-breath', 'granite-set'], switchRule: 'stay' },
+    plan: { archetype: 'stall', keyMoves: ['steady-breath', 'granite-set'] },
     after: 'The master leads with the heaviest one. Hit it with Grass or Water.',
     name: 'Imre',
     title: 'Rockhound',
@@ -91,7 +93,6 @@ const CANYONMOUTH_JUNIORS: TrainerDef[] = [
     plan: {
       archetype: 'hazards',
       keyMoves: ['shard-scatter', 'iron-stance', 'hold-fast'],
-      switchRule: 'stay',
     },
     after: 'The master’s Kindrels heal. Hit hard enough to beat the healing.',
     name: 'Saba',
@@ -99,7 +100,7 @@ const CANYONMOUTH_JUNIORS: TrainerDef[] = [
     role: 'route',
     ...junior('canyonmouth', 90),
     ai: 'attrition',
-    team: ['outcrag', 'hailcub'],
+    team: ['halnip', 'hailcub'],
     intro: 'You could walk round the wall. The master will know if you did.',
     defeat: 'The wall gives way. Go on, then.',
   }),
@@ -166,8 +167,7 @@ const GRASSREACH_JUNIORS: TrainerDef[] = [
     id: 'grassreach-pacer',
     plan: {
       archetype: 'speedControl',
-      winCondition: ['jetwisp'],
-      keyMoves: ['favouring-wind', 'quick-step'],
+      keyMoves: ['gravity-tug', 'quick-step', 'jolt-dash'],
     },
     after: 'The master slows you, then outpaces you. Do not let it do both.',
     name: 'Tove',
@@ -175,7 +175,7 @@ const GRASSREACH_JUNIORS: TrainerDef[] = [
     role: 'route',
     ...junior('grassreach', 90),
     ai: 'aggressor',
-    team: ['nettlepuff', 'jetwisp'],
+    team: ['gaitling', 'gristkit'],
     intro: 'Speed is nothing without the right moment.',
     defeat: 'Good timing. Better than mine.',
   }),
@@ -320,7 +320,6 @@ const FOGWHARF_JUNIORS: TrainerDef[] = [
       archetype: 'doublesSynergy',
       lead: 'halnip',
       keyMoves: ['rain-chant', 'numbing-pulse'],
-      keyCalls: ['coordinate'],
     },
     after: 'Focus both your Kindrels on one target. Two hits end a pair faster.',
     name: 'Ilka',
@@ -402,14 +401,14 @@ const EMBER_JUNIORS: TrainerDef[] = [
   }),
   trainer({
     id: 'ember-ashwalker',
-    plan: { archetype: 'combo', keyMoves: ['searing-brand', 'steady-breath'], keyCombos: ['brand-and-lash'] },
+    plan: { archetype: 'combo', keyMoves: ['searing-brand', 'steady-breath'] },
     after: 'The master burns you, then heals. Damp Moss stops the burning.',
     name: 'Dorian',
     title: 'Ash Walker',
     role: 'route',
     ...junior('ember', 90),
     ai: 'defensive',
-    team: ['charlug@chartusk', 'oasthatch@oastcrown'],
+    team: ['charlug@chartusk', 'twigjab@twigmaul'],
     intro: 'The ash remembers every footstep. Leave a good one.',
     defeat: 'A good footstep. The master is ahead.',
   }),
@@ -459,7 +458,6 @@ const STARWELL_JUNIORS: TrainerDef[] = [
     plan: {
       archetype: 'setupSweeper',
       lead: 'gelmoth',
-      winCondition: ['glimbush'],
       keyMoves: ['numbing-pulse', 'star-alignment'],
     },
     after: 'My first Kindrel slows you so the next can power up. Clever, no?',
@@ -474,14 +472,14 @@ const STARWELL_JUNIORS: TrainerDef[] = [
   }),
   trainer({
     id: 'starwell-lensgrinder',
-    plan: { archetype: 'setupSweeper', winCondition: ['twillow'], keyMoves: ['calm-focus', 'radiant-mend'] },
+    plan: { archetype: 'setupSweeper', keyMoves: ['calm-focus', 'radiant-mend'] },
     after: 'A Kindrel that powers up must be hit at once, and hit physically.',
     name: 'Piet',
     title: 'Lens Grinder',
     role: 'route',
     ...junior('starwell', 80),
     ai: 'counterSpecialist',
-    team: ['twillow@twyrmillow', 'lampip'],
+    team: ['glaredown', 'hourshell'],
     intro: 'A good lens shows every flaw. Let me look at yours.',
     defeat: 'Not a flaw in sight. Well done.',
   }),
@@ -489,7 +487,6 @@ const STARWELL_JUNIORS: TrainerDef[] = [
     id: 'starwell-domekeeper',
     plan: {
       archetype: 'setupSweeper',
-      winCondition: ['chasmole'],
       keyMoves: ['goad', 'calm-focus', 'star-alignment'],
     },
     after: 'Under the open roof, every free turn makes the master stronger.',
