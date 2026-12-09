@@ -1,10 +1,10 @@
 # LEADERS-iron-capital: status
 
-Branch `claude/leaders-iron-capital`, from `main` at 9e8795e, with `claude/leaders-core` merged at c28c4109. Plan: [PLAN.md](PLAN.md).
+Branch `claude/leaders-iron-capital`, from `main` at 9e8795e, with `claude/integ-w35` merged (8062b1c5; core files taken from integ-w35, LEADERS-CORE's afcb5c35 Iron Capital edits kept). Plan: [PLAN.md](PLAN.md).
 
 ## Done
 
-- **Nine distinct plans** with LEADERS-CORE's `TrainerPlan` on every leader (`trainers/plans.ts`): entry hazards (Kessel), speed control (Voss), stall and status (Fenk), set-up sweeper (Pflug), pivoting (Graue), doubles synergy (the Marrows), sun weather (Brand), Call-driven (Kael), combo-driven (Stahl). Moves, held items, order, profile and ladder are authored on the teams. There are no species, stat or learnset changes. Only catalog species are used, at the stage the story position gives, and only moves each form learns by its level at k = 6. Each plan's lead is already the team's first member, so the builder's `leadFirst` changes nothing.
+- **Nine distinct plans** with LEADERS-CORE's `TrainerPlan` on every leader (`trainers/plans.ts`): entry hazards (Kessel), speed control (Voss), stall and status (Fenk), set-up sweeper (Pflug), pivoting (Graue), doubles synergy (the Marrows), sun weather (Brand), Call-driven (Kael), combo-driven (Stahl). Moves, held items, order, profile and ladder are authored on the hall masters' and Kael's teams; Stahl's kit comes from her plan's key moves (below). There are no species, stat or learnset changes. Only catalog species are used, at the stage the story position gives, and only moves each form learns by its level at k = 6. Each plan's lead is already the team's first member, so the builder's `leadFirst` changes nothing.
 - **Hall juniors preview the plan.** All 21 multi-Kindrel juniors carry a light plan tag; 20 were re-cast as three-Kindrel teams (Ruprecht keeps his two kilns). The tag's key move is one piece of the master's plan (for example Numbing Pulse, Quicksand Trap and Quick Step at the electric hall; Venom Dose, Hold Fast and Goad at the poison hall). Each team has at least one Kindrel of the hall's type, and the families were picked to cut repetition (below). Joska, a single Kindrel, is unchanged.
 - **Route trainers** (SKILL-AUDIT problem 1): 38 route trainers carry light plan tags (`trainers/route-tags.ts`). They cover six archetypes, 6–7 trainers each, never the same one twice in a row along the walk. Each key move is one the trainer's first Kindrel knows. The rest have only one Kindrel, or a first Kindrel without any of the key moves.
 - **Repetition** (SKILL-AUDIT problem 9): Iron Capital's overlapping teams went from 83 to 68, and the baseline in `tests/sim/trainers/repetitionBaseline.ts` was lowered to 68. No family goes over the 12-trainer cap.
@@ -25,21 +25,28 @@ Branch `claude/leaders-iron-capital`, from `main` at 9e8795e, with `claude/leade
 | Marrows | doubles synergy | 13% | 100% | ≤ 25 / ≥ 70 | yes |
 | Brand | sun weather | 17% | 87% | ≤ 25 / ≥ 70 | yes |
 | Kael | Call-driven | 20% | 100% | ≤ 25 / ≥ 70 | yes |
-| Stahl (champion) | combo-driven | 0% | 30% | ≤ 25 / ≥ 70 | **no** (champion8 takes precedence) |
+| Stahl (champion) | combo-driven | 7% | 23% | ≤ 25 / ≥ 70 | **no** (champion8 takes precedence) |
 
-Other rows: tier 4 with a random team is 63–80% for the halls and Kael, and 27% for Stahl.
+Other rows: tier 4 with a random team is 63–80% for the halls and Kael, and 37% for Stahl.
 
-`tests/sim/balance/champion8.test.ts` passes (9/9) with Stahl's plan and the champion plan core.
+`tests/sim/balance/champion8.test.ts`: the mean is 0.667, the same as integ-w35 without this branch (see below).
 
 ### The two gaps
 
 - **Fenk**: the stall plan's balance turns on the type counter-pick. With a grass/terra staller on the team the counter-pick drifts away from psychic and tier 4 drops to 37–47%. Without one the masher rises to 40%. The current team (a fighting-typed staller) keeps the counter on psychic. Between ladders 1 and 30, tier 4 on the counter team measured 63–73%. No further change was made.
-- **Stahl**: tier 4 with a counter team stays at 10–33% whatever I tried: with or without her plan (identical rates), with her combo kits or her default moves, ladder 30 or 60, a plan core of 2 or 3. So the gap comes from the champion's band position and team, not from the plan. Under the ruling, champion8 (passing) wins this conflict. Lowering her level or team is a champion-balance decision for the integrator. SKILL-AUDIT also measured Iron Capital's champion as a wall (problem 8).
+- **Stahl**: tier 4 with a counter team stays at 10–33% whatever I tried: with or without her plan (identical rates), with her combo kits or her default moves, ladder 30 or 60, a plan core of 2 or 3. So the gap comes from the champion's band position and team, not from the plan. Under the ruling, champion8 wins this conflict. Lowering her level or team is a champion-balance decision for the integrator. SKILL-AUDIT also measured Iron Capital's champion as a wall (problem 8).
 
 ### History
 
 - First pass, my own harness (tier 1 masher with Calls; random team for both): 2 of 9 met both targets. Notes in git history.
 - The integrator's convention (tier 4 counter-picks; a masher without Calls or items) moved most leaders inside the targets once they were made stronger.
+
+## After the integ-w35 merge
+
+- **Stahl's kit comes from her plan.** The team builder slots her key moves (Drowsy Pollen, Searing Brand, Iron Stance, Calm Focus); the authored combo kits and items are gone. With them, champion8's k = 6 sample fell from 1/3 (integ-w35) to 0/3, lowering the mean from 0.667 to 0.625. Without them it is 1/3 again, so this branch leaves champion8 exactly as integ-w35 has it. `leader-plans.test.ts` now asks authored moves of hall masters and Kael, and key moves in the plan of all nine.
+- **champion8 fails on integ-w35 itself** (mean 0.667 < 0.70; per region: k0–2 1.00, k3 0.33, k4 0.67, k5 0.67, k6 0.33, k7 0.33). That is not caused by this branch, and Iron Capital adds nothing to it. The repetition failures for tidewater (71) and first-wilds (82) are the known LEADERS-CORE ones. Iron Capital is at 68, under its baseline.
+- **CI pin**: `tests/sim/regions/iron-capital/skill-gap.test.ts` (6 battles per row, deterministic, about 2.3 min). 15 rows pass; 3 misses are pinned with `it.fails`: Kessel tier 4 (0.67), Fenk tier 4 (0.67) and Stahl tier 4 (0.17). No masher row misses.
+- no-grind passes.
 
 ## Integrator ruling: the masher target is structural (2026-12-09)
 
@@ -47,7 +54,7 @@ The masher target depends on a hall party-size rule that is now an owner questio
 
 ## Checks
 
-- `npm run check`: passes (305 test files, 4978 tests).
+- `npm run check` after the integ-w35 merge: 5498+ tests pass. The only failures are the three that integ-w35 already has: champion8's mean, and the tidewater and first-wilds overlap counts.
 - e2e (desktop, phone-portrait, phone-landscape; `build:e2e`, stale `vite preview` killed first): `world/iron-capital.spec.ts`, `campaign/regions.spec.ts` and `campaign/championship.spec.ts`: 26 passed, 40 skipped by the specs' own desktop-only rules, none failed.
 
 ## Open

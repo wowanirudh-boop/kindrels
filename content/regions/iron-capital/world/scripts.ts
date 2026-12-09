@@ -1314,8 +1314,10 @@ export const IRON_CAPITAL_NPC_LIFE: readonly TownTrigger[] = [
   }),
 ];
 
-export { CANAL_WARD_ROOM_FOLK } from './rooms-canal-ward';
+// LEADERS-iron-capital: the hall trials' stewards (picked up as an exported trigger array).
+export { IRON_CAPITAL_TRIAL_STEWARDS } from './hall-trials';
 // TOWNLIFE-iron-capital: the people in each town's homes, workshops and landmarks.
+export { CANAL_WARD_ROOM_FOLK } from './rooms-canal-ward';
 export { CINDER_GATE_ROOM_FOLK } from './rooms-cinder-gate';
 export { FOUNDRY_WARD_ROOM_FOLK } from './rooms-foundry-ward';
 export { GRAINHOLD_ROOM_FOLK } from './rooms-grainhold';
@@ -1323,5 +1325,3 @@ export { OLD_QUARTER_ROOM_FOLK } from './rooms-old-quarter';
 export { PORTWATCH_ROOM_FOLK } from './rooms-portwatch';
 export { QUARRYTOWN_ROOM_FOLK } from './rooms-quarrytown';
 export { TIMBERFALL_ROOM_FOLK } from './rooms-timberfall';
-// LEADERS-iron-capital: the hall trials' stewards (picked up as an exported trigger array).
-export { IRON_CAPITAL_TRIAL_STEWARDS } from './hall-trials';

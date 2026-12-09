@@ -18,7 +18,7 @@ import {
   trainerId,
 } from '../../../../src/contracts/ids';
 import type { TrainerDef } from '../../../../src/contracts/trainer';
-import { CLASS, plan, trainer } from './common';
+import { CLASS, trainer } from './common';
 import { leaderPlan } from './plans';
 
 export const IRON_CAPITAL_COUNCIL_TRAINERS: readonly TrainerDef[] = [
@@ -125,17 +125,11 @@ export const IRON_CAPITAL_CHAMPION: TrainerDef = trainer({
   s: 1000,
   cls: CLASS.combat,
   ai: 'comboSpecialist',
-  // Plan (LEADERS-iron-capital): combo-driven. Every member carries a recipe (a set-up or
-  // status move with its strike) and a strong pair for a custom combo; Focus and Coordinate are
-  // her class's enhanced Calls.
-  team: [
-    plan('sunpray', ['iron-stance', 'inner-force', 'mountain-breaker', 'radiant-rush']),
-    plan('silkchime', ['calm-focus', 'thought-lance', 'mind-spike', 'dim-thoughts']),
-    plan('sablepinch', ['goad', 'gloom-pulse', 'stare-down', 'forge-hammer']),
-    plan('sheenink', ['dim-thoughts', 'mind-prod', 'deluge-beam', 'pulsar-burst']),
-    plan('sloethorn', ['drowsy-pollen', 'bramble-swipe', 'elder-gaze', 'skyrend-dive']),
-    plan('sparkflue', ['searing-brand', 'flare-lash', 'blaze-rush', 'cheap-shot']),
-  ],
+  // Plan (LEADERS-iron-capital): combo-driven (`plans.ts`). Her key moves (Drowsy Pollen,
+  // Searing Brand, Iron Stance, Calm Focus) are slotted into the kit by the team builder and
+  // pair with her strikes into recipes; Focus is her class's enhanced Call. Authored combo kits
+  // were measured too strong for champion8 (STATUS.md), which takes precedence.
+  team: ['sunpray', 'silkchime', 'sablepinch', 'sheenink', 'sloethorn', 'sparkflue'],
   // Integrator ruling P6 (provisional, T25c) set the normal 30‰ spread; LEADERS-iron-capital
   // steepens it to 60‰ so the combo holders before the ace sit lower (measured, STATUS.md).
   ladder: 60,

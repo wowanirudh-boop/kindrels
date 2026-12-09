@@ -32,12 +32,18 @@ function built(t: TrainerDef, saveSeed = 7) {
 }
 
 describe('Iron Capital leader plans', () => {
-  it('author moves and items for every hall master, the faction leader and the champion', () => {
-    const leaders = [...IRON_CAPITAL_HALL_MASTERS, KAEL, IRON_CAPITAL_CHAMPION.id];
-    for (const id of leaders) {
+  it('author moves for every hall master and the faction leader; plan the champion', () => {
+    // The champion's kit comes from her plan (`planKitMoves` slots its key moves): with authored
+    // combo kits she dropped champion8's k = 6 sample from 1/3 to 0/3, and champion8 takes
+    // precedence over the leader targets (integrator ruling, 2026-12-09).
+    for (const id of [...IRON_CAPITAL_HALL_MASTERS, KAEL]) {
       const t = IRON_CAPITAL_TRAINERS.find((x) => x.id === id) as TrainerDef;
       for (const m of t.team.members)
         expect(m.moves?.length ?? 0, `${id} ${m.familyId}`).toBeGreaterThanOrEqual(3);
+    }
+    for (const id of [...IRON_CAPITAL_HALL_MASTERS, KAEL, IRON_CAPITAL_CHAMPION.id]) {
+      const t = IRON_CAPITAL_TRAINERS.find((x) => x.id === id) as TrainerDef;
+      expect(t.plan?.keyMoves?.length ?? 0, id).toBeGreaterThanOrEqual(3);
     }
   });
 
