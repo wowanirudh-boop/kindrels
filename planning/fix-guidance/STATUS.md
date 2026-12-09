@@ -33,8 +33,9 @@ Belongs to other tracks (the reply to the integrator session could not be sent: 
 - fjord 7, road trainers look like townsfolk: LEADERS-* or TOWNLIFE-*.
 
 ## Checks
-- `npm run check`: everything passes except one test, below.
-- e2e: `tests/e2e/slice/guidance.spec.ts` passes on desktop, phone portrait and phone landscape; affected existing specs (classes, play, nogrind, touch, screens, battle, veteran) pass.
+- `npm run check`: everything passes except `tests/sim/no-grind/no-grind.test.ts` (below). A few slow sims (set-pieces, endgame facilities, champion8, budget) time out only while the e2e suite runs alongside; alone they pass.
+- e2e, full suite on the final build: 532 passed, 224 skipped (the specs' own per-project skips), 0 failed, at desktop, phone portrait and phone landscape. This track's spec: `tests/e2e/slice/guidance.spec.ts` (hall lobby and challenge, Next readiness, capture and run odds, term notes, lead marker, glossary).
+- Sims: `tests/sim/campaign/hallGuidance.test.ts`, `tests/sim/battle/odds.test.ts` (every region's practice catch, every first partner), `tests/sim/slice/glossary.test.ts`, class pick in `tests/sim/slice/class.test.ts`.
 
 ## Known issue (not this track's)
 - `tests/sim/no-grind/no-grind.test.ts` "arrival-level check" fails on main + claude/no-grind (terrace-saltstair: 13 over the ace, limit 12). It fails without any of this track's changes: main's TOWNLIFE terrace changes moved the natural XP flow. Left for NO-GRIND or the integrator; not loosened here.
