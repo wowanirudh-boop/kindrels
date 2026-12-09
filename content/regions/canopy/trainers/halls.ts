@@ -57,14 +57,17 @@ const rootfallMaster = trainer({
   ai: 'counterSpecialist',
   // Pivot: five bodies that cover each other's weaknesses, and a keeper who swaps to the one
   // that shrugs off your move. Fire (and Air, Rock) hits nearly the whole swarm.
-  // Noxfuzz and Mulchip sit one step lower than their slot: the first-leg cut (k = 0) keeps
-  // the ace and these two, at the levels curve1's naive-player check was tuned for.
+  // Eight (GDD v0.71). Nookfern in the second slot keeps the first-leg cut (k = 0: the ace and
+  // the first two bug types, Noxfuzz and Mulchip) at the slots curve1's naive check was tuned on.
   team: [
     m('oakshoot'),
-    m('noxfuzz', { offset: -30 }),
-    m('mulchip', { offset: -30 }),
+    m('nookfern'),
+    m('noxfuzz'),
+    m('mulchip'),
     m('mudlid'),
     m('oxsickle'),
+    m('meltbead'),
+    m('mazemite'),
   ],
   plan: {
     archetype: 'pivot',
@@ -141,9 +144,12 @@ const pyramidMaster = trainer({
   // (Regal Poise) and sweeps. Light takes no Dragon damage; Ice, Astra, Dragon hit it 2×.
   team: [
     m('marblenip', { moves: ['silk-snare', 'crag-crash', 'granite-set', 'steady-breath'] }),
-    m('nacrab', { offset: -150 }),
+    m('nacrab'),
     m('moxidart'),
     m('mossnip'),
+    m('oldbrowse'),
+    m('jaspling', { form: 'jaspling' }),
+    m('rheokit', { form: 'rheowyrm' }),
     m('threnwhelp', { moves: ['regal-poise', 'ancestral-blast', 'soul-siphon', 'wisp-bolt'] }),
   ],
   plan: {
@@ -249,6 +255,10 @@ const highboughMaster = trainer({
     m('micaflit', { moves: ['favouring-wind', 'gale-slice', 'crystal-ray', 'shard-scatter'] }),
     m('thrumbit', { moves: ['numbing-pulse', 'jolt-dash', 'arc-lance', 'husk-breaker'] }),
     m('riftspin', { moves: ['jolt-dash', 'numbing-pulse', 'arc-lance', 'crystal-ray'] }),
+    m('noctkit'),
+    m('tinsbill'),
+    m('ohmbarb'),
+    m('tanglewisp', { form: 'tanglewisp' }),
     m('mesmit', { moves: ['arc-lance', 'mind-spike', 'calm-focus', 'jolt-dash'] }),
   ],
   plan: {
@@ -337,6 +347,9 @@ const reefmouthMaster = trainer({
     m('icequill', { moves: ['venom-dose', 'blight-pulse', 'frost-lance', 'frost-armour'] }),
     m('mizzlet', { moves: ['drowsy-pollen', 'deluge-beam', 'gale-slice', 'crushing-hug'] }),
     m('mortwig', { moves: ['goad', 'ambush-maul', 'drone-wave', 'gloom-pulse'] }),
+    m('nettlepuff'),
+    m('maltap'),
+    m('cowlwhip'),
     m('eeriefoal', { moves: ['steady-breath', 'soul-siphon', 'wraith-raid', 'lingering-dread'] }),
     m('chasmole', { form: 'chasmseer', moves: ['steady-breath', 'mind-spike', 'umbral-wave', 'calm-focus'] }),
   ],
@@ -429,6 +442,8 @@ const sinkwardMaster = trainer({
     m('fieldbore'),
     m('loamsnout', { form: 'loamhulk' }),
     m('clodskip', { form: 'clodcrater' }),
+    m('ridgetusk'),
+    m('marblenip'),
     m('mudlid'),
   ],
   plan: {
@@ -527,7 +542,10 @@ const calderaMaster = trainer({
       form: 'chasmseer',
       moves: ['mind-spike', 'umbral-wave', 'steady-breath', 'mindfield-weave'],
     }),
-    m('mythroll', { moves: ['mind-spike', 'crystal-ray', 'steady-breath', 'calm-focus'], offset: -150 }),
+    m('mythroll', { moves: ['mind-spike', 'crystal-ray', 'steady-breath', 'calm-focus'] }),
+    m('tickeen'),
+    m('nectwade'),
+    m('jadebud', { form: 'jadefrond' }),
   ],
   plan: {
     archetype: 'terrain',

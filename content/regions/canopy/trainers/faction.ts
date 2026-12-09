@@ -119,6 +119,9 @@ export const CANOPY_FACTION_TRAINERS: readonly TrainerDef[] = [
       m('onyxcoil'),
       m('micaflit'),
       m('hailcub'),
+      m('rivglim', { form: 'rivlantern' }),
+      m('orbwade'),
+      m('mythroll'),
       m('lodestride'),
     ],
     plan: {
