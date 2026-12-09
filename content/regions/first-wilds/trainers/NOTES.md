@@ -8,7 +8,7 @@ Checks: `tests/sim/regions/first-wilds/`.
 | Group                   | Count   | Where                                                                                 |
 | ----------------------- | ------- | ------------------------------------------------------------------------------------- |
 | Route and town trainers | 41      | 8 routes, 3 landmarks, 3 caverns, 5 towns (`routes.ts`)                               |
-| Halls                   | 5       | one per hall building; masters 5–8 Kindrels, 2–4 hall trainers each (16) (`halls.ts`) |
+| Halls                   | 5       | one per hall building; masters 8 Kindrels (GDD v0.71), 2–4 hall trainers each (16) (`halls.ts`) |
 | Faction trainers        | 12      | Iron Fleet: 8 grunts, 3 commanders, Marshal Kael (`factions.ts`)                      |
 | Faction battles         | 7       | guard, single ×2, endurance, two-on-one, co-op with Cassia, boss                      |
 | Championship            | 4 + 1   | High Council and champion; 12 returning trainers; 58 names (`championship.ts`)        |
@@ -20,10 +20,10 @@ Each master has a game plan (`TrainerDef.plan`, track LEADERS-first-wilds; owner
 
 | Hall        | Element | Format  | Plan           | Master                 | Band (per mille) | Story |
 | ----------- | ------- | ------- | -------------- | ---------------------- | ---------------- | ----- |
-| Emberroot   | fire    | singles | status stall   | Elder Imre Vaskel, 5   | 180–200          | 150   |
-| Stonecircle | terra   | singles | entry hazards  | Elder Halma Grist, 5   | 300–320          | 300   |
-| Mirror Lake | ice     | doubles | speed control  | Elder Ylva Morrow, 5   | 420–440          | 450   |
-| Reedmouth   | water   | singles | weather (rain) | Elder Oswin Tarrant, 6 | 520–540          | 600   |
+| Emberroot   | fire    | singles | status stall   | Elder Imre Vaskel, 8   | 180–200          | 150   |
+| Stonecircle | terra   | singles | entry hazards  | Elder Halma Grist, 8   | 300–320          | 300   |
+| Mirror Lake | ice     | doubles | speed control  | Elder Ylva Morrow, 8   | 420–440          | 450   |
+| Reedmouth   | water   | singles | weather (rain) | Elder Oswin Tarrant, 8 | 520–540          | 600   |
 | Rootgather  | grass   | doubles | set-up sweeper | Elder Maelis Thorne, 8 | 640–660          | 750   |
 
 Marshal Kael plays a layered plan (every hall's lesson in one team); Champion Seren pivots on Calls.
