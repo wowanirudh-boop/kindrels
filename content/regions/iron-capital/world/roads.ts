@@ -11,6 +11,16 @@ const STORY_DONE = 'iron-capital-story-done';
 const DEPOTS_HELD = 'iron-capital-depots-held';
 
 export const IRON_CAPITAL_ROAD_FOLK: readonly TownTrigger[] = [
+  // Depot Row: the warming hut's medic at the foot of the climb (a roadside healer, owner
+  // decision v0.73: she heals but is never a wake-up point). Covers Slagfield, Depot Row and
+  // Frostline Pass, the long cold stretch between mending houses.
+  T.healFolk(
+    'depot-row',
+    'depot-hut-medic',
+    'Hut medic Irena',
+    ['Cold out there. Come by the stove.', 'Let me warm your team through.'],
+    ['There. Warm and rested.', 'The nearest mending house is back in Foundry Ward.'],
+  ),
   // Frostline Pass: a conscript who walked away from the depots with the Kindrel he was given.
   T.folk(
     'frostline-pass',

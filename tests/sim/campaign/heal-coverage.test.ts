@@ -64,7 +64,7 @@ describe('heal coverage on routes (owner decision v0.73)', () => {
     expect(longStretches('canopy')).toEqual([]));
   it.fails('sky-shelf: no route tile is a long walk from a heal', () =>
     expect(longStretches('sky-shelf')).toEqual([]));
-  it.fails('iron-capital: no route tile is a long walk from a heal', () =>
+  it('iron-capital: no route tile is a long walk from a heal', () =>
     expect(longStretches('iron-capital')).toEqual([]));
   it.fails('first-wilds: no route tile is a long walk from a heal', () =>
     expect(longStretches('first-wilds')).toEqual([]));
