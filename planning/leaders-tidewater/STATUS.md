@@ -25,6 +25,7 @@ Merged `claude/integ-w38` with DIFFICULTY's v0.76 engine (c072c45e). `TIDEWATER_
 - **Shared test fixed, not loosened:** `hall-master-ladder.test.ts` counted every authored member as the master's size, so a master with Hard and Master members failed the Casual/Normal ladder. It now counts the Normal team (`teamOnDifficulty(master, 'normal')`, as DIFFICULTY's STATUS asks of region tests), in the ladder case and the "adding members changes no level" case. With that, Iron Capital's pin there (waiting for milestone 1) passed as an `it.fails`, so it is removed.
 - Region tests read the Normal team (`trainers.test.ts`: `trainerOnDifficultyTeam(d, 'normal')`); the move-legality check builds each difficulty's own team.
 - Casual and Normal: DIFFICULTY's digests (`tests/sim/difficulty/casual-normal.test.ts`) pass.
+- `npx vitest run tests/sim/regions tests/sim/trainers tests/sim/difficulty`: 770 passed, 53 expected fail, 7 failed, none Tidewater's: Iron Capital (plan members on Hard, authored moves, stages), and the repetition checks of First Wilds, Sky Shelf and Terrace on aurapuff (13 against 12; the integrator attributes it to Iron Capital and asked for no compensation, though Pask's Master-only Aurapuff is one of the 13) and asterfist.
 - Still red in `tests/sim`, not Tidewater: `tests/sim/difficulty/v076.test.ts` "fields every plan member … on every difficulty" fails on Iron Capital's alternates (being fixed there).
 
 ## Hard and Master content, first pass (before milestone 1)
