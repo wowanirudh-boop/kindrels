@@ -25,7 +25,7 @@ import * as SCRIPTS from '../../../../content/regions/canopy/world/scripts';
 import { bandFor } from '../../../../src/contracts/bands';
 import type { AreaId } from '../../../../src/contracts/ids';
 import { PLAN_ARCHETYPES, type TrainerDef } from '../../../../src/contracts/trainer';
-import { buildNpcTeam } from '../../../../src/engine/trainers';
+import { buildNpcTeam, teamOnDifficulty } from '../../../../src/engine/trainers';
 import { allAreas } from '../../world/allAreas';
 
 /** The k the balance curve plays the Canopy Ruins at (`REGION_BY_K`). */
@@ -69,7 +69,7 @@ describe('Canopy leaders: plans', () => {
       );
       team.kindrels.forEach((k, i) => {
         const form = CONTENT.forms.get(k.formId);
-        for (const mv of t.team.members[i]?.moves ?? []) {
+        for (const mv of teamOnDifficulty(t, 'normal')[i]?.moves ?? []) {
           if (!CONTENT.moves.has(mv)) issues.push(`${t.id}: unknown move ${mv}`);
           if (!form?.learnset.some((e) => e.moveId === mv && e.level <= k.level))
             issues.push(`${t.id}: ${k.formId} (level ${k.level}) does not learn ${mv} by then`);

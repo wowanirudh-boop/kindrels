@@ -164,7 +164,10 @@ describe('Iron Capital trainers: story position', () => {
   });
 
   it('builds every team at the stage its story position gives', () => {
-    for (const t of IRON_CAPITAL_TRAINERS) {
+    // Normal's team (v0.76: Hard and Master members and alternates are fielded on those only).
+    for (const t of IRON_CAPITAL_TRAINERS.filter((x) => !x.difficulties?.length).map((x) =>
+      fieldedOn(x, 'normal'),
+    )) {
       const bias = biasOf.get(t.id) ?? 0;
       const ctx = { k: K_FIRST_VISIT, difficulty: 'normal' as const, saveSeed: 11, stageBias: bias };
       const team = buildNpcTeam(t, ctx, { db: DB });

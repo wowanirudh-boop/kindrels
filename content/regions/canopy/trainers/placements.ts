@@ -87,4 +87,17 @@ export const CANOPY_PLACEMENTS: readonly TrainerPlacement[] = [
   ...hall('reefmouth'),
   ...hall('sinkward', [4, 6]),
   ...hall('caldera'),
+  // Hard and Master only (v0.76): before Rootfall Hall.
+  at('canopy-rootfall-hive-scout', 'rootfall', 8, 5, 'down'),
+  at('canopy-rootfall-root-carver', 'rootfall', 26, 9, 'left'),
+  at('canopy-rootfall-moss-picker', 'rootfall', 15, 12, 'right'),
+  at('canopy-rootfall-lantern-maker', 'rootfall', 40, 17, 'left'),
+  at('canopy-rootfall-bark-reader', 'rootfall', 33, 23, 'up'),
+  at('canopy-rootfall-seed-keeper', 'rootfall', 41, 27, 'left'),
+  at('canopy-fernroot-fern-guide', 'fernroot-trail', 34, 5, 'down'),
+  at('canopy-fernroot-trail-mender', 'fernroot-trail', 52, 7, 'left'),
+  at('canopy-fernroot-beetle-tracker', 'fernroot-trail', 6, 10, 'right'),
+  at('canopy-fernroot-spore-watcher', 'fernroot-trail', 31, 14, 'up'),
+  at('canopy-fernroot-canopy-climber', 'fernroot-trail', 4, 20, 'right'),
+  at('canopy-fernroot-root-runner', 'fernroot-trail', 16, 24, 'up'),
 ];

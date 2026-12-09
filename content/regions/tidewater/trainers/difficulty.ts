@@ -22,7 +22,7 @@ import type { Difficulty } from '../../../../src/contracts/trainer';
 import { type Member, type TrainerSpot, trainer } from './define';
 
 /** Switch on when DIFFICULTY milestone 1 lands (the integrator says when). */
-export const TIDEWATER_DIFFICULTY_CONTENT_LIVE = false;
+export const TIDEWATER_DIFFICULTY_CONTENT_LIVE = true;
 
 const EASY: readonly Difficulty[] = ['casual', 'normal'];
 const HARD: readonly Difficulty[] = ['hard', 'master'];
@@ -46,15 +46,15 @@ export const TIDEWATER_DIFFICULTY_CONTENT: Readonly<Record<string, DifficultyCon
     alternates: { bobspin: 'brewdash' },
     extra: [
       'usnipede|hard,master',
-      'elmsprig|hard,master',
+      'brookskip|hard,master',
       'bowreed|hard,master',
       'boughkin|master',
-      'brookskip|master',
+      'cosmoflare|master',
     ],
   },
-  // Hall 2, guard and strike (3 → 6, 8). The second guard Bilgewig → Brookskip, still guarding.
+  // Hall 2, guard and strike (3 → 6, 8). No alternate: all three members are plan members.
   'tidewater-master-vane': {
-    alternates: { bilgewig: 'brookskip~60:hold-fast,silk-snare,chitter,mandible-nip' },
+    alternates: {},
     extra: [
       'bellowpip|hard,master',
       'brawlkin|hard,master',
@@ -68,26 +68,25 @@ export const TIDEWATER_DIFFICULTY_CONTENT: Readonly<Record<string, DifficultyCon
     alternates: { tinsbill: 'conduray', flitglow: 'beamwhelk' },
     extra: ['aurapuff|master', 'cuspecter|master'],
   },
-  // Hall 4, stall (6 → 6, 8). Bowreed → Brookskip (bug), Bilgewig → Nivisnout (bug/ice).
+  // Hall 4, stall (6 → 6, 8). Bilgewig → Nivisnout (bug/ice); the others carry plan key moves.
   'tidewater-master-quayle': {
-    alternates: { bowreed: 'brookskip:silk-snare,hold-fast,chitter,mandible-nip', bilgewig: 'nivisnout' },
+    alternates: { bilgewig: 'nivisnout' },
     extra: ['brazflit|master', 'usnipede|master'],
   },
   // Hall 5, the weir wall (8). Cobblecalf → Beamwhelk (rock).
   'tidewater-master-kerrow': { alternates: { cobblecalf: 'beamwhelk' } },
   // Hall 6, slow boil (8). Roastork → Cindrime (fire).
   'tidewater-master-wickett': { alternates: { roastork: 'cindrime' } },
-  // The Order lieutenant. Coronip → Chimarrow (poison), Bitternook → Cowlwhip (dark).
-  'tidewater-teague': {
-    alternates: {
-      coronip: 'chimarrow:venom-prick,bile-spit,hold-fast,spectral-tap',
-      bitternook: 'cowlwhip',
-    },
-  },
-  // The champion. Bowreed → Bilgewig (bug), Brazflit → Boilcalf (fire).
-  'tidewater-champion-sallow': { alternates: { bowreed: 'bilgewig', brazflit: 'boilcalf' } },
+  // The Order lieutenant: no alternate, every member carries a plan key move (Hold Fast).
+  'tidewater-teague': { alternates: {} },
+  // The champion: no alternate, every member is the lead, the win condition or carries a key move.
+  'tidewater-champion-sallow': { alternates: {} },
 };
 
+/**
+ * Applied where the hall masters are exported (`./halls.ts`); the Order lieutenant and the champion
+ * have no alternates (every member is a plan member), so nothing applies to them.
+ */
 const familyOf = (m: Member): string =>
   (typeof m === 'string'
     ? m.split('|')[0]?.split(':')[0]?.split('~')[0]?.split('@')[0]?.split('>')[0]
@@ -99,7 +98,7 @@ const tag = (m: Member, d: readonly Difficulty[]): Member =>
 /** A trainer with its Hard and Master content applied (the authored team is unchanged on Casual and Normal). */
 export function applyDifficultyContent(spot: TrainerSpot): TrainerSpot {
   const c = TIDEWATER_DIFFICULTY_CONTENT[spot.def.id];
-  if (!c) return spot;
+  if (!c || !TIDEWATER_DIFFICULTY_CONTENT_LIVE) return spot;
   const members = spot.def.team.members.flatMap((m) => {
     const alt = c.alternates[m.familyId];
     if (alt === undefined) return [m];
@@ -148,97 +147,12 @@ export const ALTERNATE_FAMILIES: Readonly<Record<string, readonly string[]>> = O
 
 export { familyOf };
 
-const hm = (spec: Omit<Parameters<typeof trainer>[0], 'role'>): TrainerSpot =>
-  trainer({ ...spec, role: 'route', difficulties: HARD });
-
 /**
- * Hard- and Master-only route trainers: three Kindrels each, before the halls where the raised
- * levels leave a non-grinding player short (an estimate until DIFFICULTY's per-hall table lands:
- * one before halls 3 and 4, two before halls 5 and 6). Their families share no more than one
- * with any other Tidewater team, so they add no repeated teams.
- *
- * A function, not an exported list: the campaign reads every trainer-shaped value a region module
- * exports (`src/game/campaign/extract.ts`), so a list would make them live on every difficulty.
+ * Hard- and Master-only route trainers: none. DIFFICULTY's content-only table (planning/difficulty/
+ * STATUS.md) shows no Tidewater shortfall on Hard or Master, so the six estimated earlier were
+ * removed. A function, not an exported list, if any are ever added: the campaign reads every
+ * trainer-shaped value a region module exports (`src/game/campaign/extract.ts`).
  */
 export function tidewaterHardTrainers(): TrainerSpot[] {
-  return [
-    hm({
-      id: 'tidewater-hard-market-sabine',
-      name: 'Sabine',
-      title: 'Night trader',
-      rel: [380, 400],
-      story: 380,
-      ai: 'opportunist',
-      team: ['chasmole', 'conduray', 'bloomote'],
-      intro: 'The market never closes for those who know the back stalls.',
-      defeat: 'Sold out to you, then.',
-      after: 'Jory’s barges move after dark too. Watch the switch-ins.',
-      at: ['lantern-market', 19, 4, 'down'],
-    }),
-    hm({
-      id: 'tidewater-hard-saltreach-oren',
-      name: 'Oren',
-      title: 'Pan foreman',
-      rel: [480, 500],
-      story: 520,
-      ai: 'attrition',
-      team: ['cindrime', 'cloakit', 'bogwhelp'],
-      intro: 'The pans test your patience before Hesper does.',
-      defeat: 'Patient enough. Go on.',
-      after: 'Bring a cure for the hall. You will be poisoned.',
-      at: ['saltreach', 19, 26, 'up'],
-    }),
-    hm({
-      id: 'tidewater-hard-pass-ailsa',
-      name: 'Ailsa',
-      title: 'Cliff warden',
-      rel: [560, 580],
-      story: 650,
-      ai: 'defensive',
-      team: ['clackpip', 'cogwhorl', 'boughkin'],
-      intro: 'Nobody climbs past me without a fight in the cold.',
-      defeat: 'You climb well. Mind the weir.',
-      after: 'Tobin guards every turn. Keep your stamina.',
-      at: ['headwater-pass', 31, 13, 'left'],
-    }),
-    hm({
-      id: 'tidewater-hard-pass-dunstan',
-      name: 'Dunstan',
-      title: 'Sluice mechanic',
-      rel: [560, 580],
-      story: 660,
-      ai: 'adaptive',
-      team: ['eavehang', 'ridgetusk', 'aurapuff'],
-      intro: 'I keep the sluice gears turning. Let us see your gears.',
-      defeat: 'Well oiled. I yield.',
-      after: 'The weir opens between guards.',
-      at: ['headwater-pass', 33, 27, 'up'],
-    }),
-    hm({
-      id: 'tidewater-hard-cinderfen-maren',
-      name: 'Maren',
-      title: 'Vent watcher',
-      rel: [640, 660],
-      story: 760,
-      ai: 'aggressor',
-      team: ['bonfox', 'crestwyrm', 'tombcarp'],
-      intro: 'The vents hiss louder for challengers. So do I.',
-      defeat: 'The steam is yours.',
-      after: 'When one of Sable’s raises its Attack, hit it that turn.',
-      at: ['cinderfen', 23, 17, 'left'],
-    }),
-    hm({
-      id: 'tidewater-hard-tubes-ivo',
-      name: 'Ivo',
-      title: 'Tube runner',
-      rel: [670, 690],
-      story: 780,
-      ai: 'opportunist',
-      team: ['cuspecter', 'thrasaur', 'boughkin'],
-      intro: 'Fastest way through the tubes is past me.',
-      defeat: 'Fine. You are faster.',
-      after: 'The hall is hotter than these tubes. Pace yourself.',
-      at: ['steamvent-tubes', 9, 17, 'right'],
-    }),
-  ];
+  return [];
 }

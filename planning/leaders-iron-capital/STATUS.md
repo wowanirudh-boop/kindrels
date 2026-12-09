@@ -41,6 +41,22 @@ Other rows: tier 4 with a random team is 63–80% for the halls and Kael, and 37
 - First pass, my own harness (tier 1 masher with Calls; random team for both): 2 of 9 met both targets. Notes in git history.
 - The integrator's convention (tier 4 counter-picks; a masher without Calls or items) moved most leaders inside the targets once they were made stronger.
 
+## DIFFICULTY's engine merged (integ-w38 @ c072c45e)
+
+The builder now reads `difficulties`. Changes for its checks:
+
+- **Alternates moved off plan members** (`v076.test.ts`: a plan member is the lead, a win condition, or any member whose authored moves carry a plan key move; it must be fielded on every difficulty):
+  - Kessel: the key moves are now Jagged Ground, Bulwark Plating and Quicksand Trap. Plate Up was on nearly every member, and the plan's real pieces are the hazards and Barrier. Furlcoil's slot is now non-plan.
+  - Fenk: the key moves are now Venom Dose, Hold Fast and Purge Draught. The alternate (eonfern) moved from sumpcrawl's slot to tongpinch's.
+  - Kael: the alternate (jamkit, jamlodge) moved from sablepinch's slot (Goad, Quicksand Trap) to lodestride's.
+  - The Marrows: the orbwade-slot alternate was dropped. Every non-plan slot there is already at least as strong as the cap-safe support option, so one alternate remains (tuskfloe → twigwader).
+  - No alternate carries a plan key move: zoltpillar without Jagged Ground, eonfern without Hold Fast, twigwader without Rain Chant, spurbrawl and shockbarb without Iron Stance (Battle Cry still sets them up).
+- **Tests on each difficulty's team.** `leader-plans.test.ts` checks move legality on Normal and Hard, and equipped moves on Normal: on Hard the builder may evolve a non-plan member, as DIFFICULTY's STATUS says. The stage test builds Normal's team. Both use `fieldedOn`, the content-side twin of `teamOnDifficulty`.
+- **`hall-master-ladder.test.ts`** compared built teams with `team.members.length` and sliced authored members. Two cases now use `teamOnDifficulty(master, ctx.difficulty)`, which DIFFICULTY's STATUS asks region tests to use. Same strictness; it only stops counting an alternate and its twin twice. Iron Capital is unpinned there.
+- `npx vitest run tests/sim` passes on the merged tree (253 files, 4495 tests).
+
+**Open: Hard and Master trainer counts.** DIFFICULTY's content-only table asks Iron Capital for **16 new Hard trainers** and **28 new Master trainers**, all before hall 1 (metal): its ace rises 270 → 284 on Hard and → 297 on Master, and the content-only arrival is 268 and 270. The five Hard/Master trainers placed before halls 4–7 cover the later halls, not hall 1. Placing 16 to 28 trainers before the first hall is a larger content and design question (Cinder Gate to Foundry Ward is a short walk), so it is not done here. Iron Capital's Hard and Master content-only cases stay in no-grind's `MISSES`.
+
 ## Hard and Master (GDD v0.76, integ-w38 @ 4a7f31c5)
 
 Casual and Normal keep their teams; Hard and Master get stronger Kindrels and more trainers. Authored with the v0.76 contract (`difficulties` on members and trainers). Iron Capital is advanced, so its masters already field eight (item 2 skipped).
@@ -53,10 +69,10 @@ Casual and Normal keep their teams; Hard and Master get stronger Kindrels and mo
 |---|---|---|---|
 | Kessel (hazards) | furlcoil (297) | zoltpillar (483) | a second Jagged Ground setter with Hold Fast and Steady Breath |
 | Fenk (stall) | sumpcrawl (354) | eonfern (eonsprint, 445) | Drowsy Pollen, Hold Fast, Steady Breath |
-| Pflug (set-up sweeper) | sedgejab (scythejab, 427) | ridgetusk (475) | Iron Stance, Quicksand Trap |
-| Pflug | tuffcub (tuffdigger, 436) | asterfist (483) | Iron Stance, Battle Cry |
+| Pflug (set-up sweeper) | sedgejab (scythejab, 427) | spurbrawl (478) | Iron Stance, Battle Cry; fighting (ridgetusk went over the game-wide cap after the integ-w38 merge) |
+| Pflug | tuffcub (tuffdigger, 436) | shockbarb (shockveil, 522) | Iron Stance, Battle Cry; fighting (asterfist went over the game-wide cap on Hard after the merge) |
 | Marrows (doubles) | tuskpup (tuskfloe, 492) | twigjab (twigwader, 542) | Rain Chant, Tide Pull; water |
-| Marrows | orbwade (orbcrescent, 518) | aurapuff (497, better Special Attack and support) | Lumen Ward, Radiant Mend on an ally, Hold Fast |
+| Marrows | orbwade (orbcrescent, 518) | speckshell (sphereback, 520) | Star Alignment, Hold Fast (aurapuff went over the cap on Hard after the merge) |
 | Kael (Call-driven) | sablepinch (sabletrap, 493) | jamkit (jamlodge, 528) | keeps his key pieces Goad and Quicksand Trap |
 
 Plan members (lead, win condition, key pieces) are unchanged. Every alternate is non-legendary, in the region's catalog at its stage (branching forms pinned), and under the 12-trainer family cap. Its moves are learned by its level at k = 6 (`leader-plans.test.ts`).
@@ -67,6 +83,8 @@ Plan members (lead, win condition, key pieces) are unchanged. Every alternate is
 - **Brand**: every catalog fire family is on his team or weaker than its members.
 - **Stahl**: blocked. A champion is padded to eight by `championOfEight` (`src/engine/competition/championTeam.ts`, LEADERS-CORE's), which counts authored members and the types they cover. An authored alternate takes a padding slot, so her Normal team changed: her pinned tier-4 miss started passing, which I checked. Her alternate waits until the padding counts per difficulty. Then the first pick is twigjab (twigmaul, 542) for sablepinch.
 - The first picks (strataclaw, slushtusk, squallow, sheafwyrm) are legendary. The catalog test caught it, and I replaced them.
+
+After integ-w38 @ 38e3c75f merged every region's Hard and Master content, asterfist, aurapuff and ridgetusk went over the game-wide cap of 12 (the Tidewater and Terrace difficulty checks failed). Pflug's alternates are now shockbarb and spurbrawl, and the Marrows' is speckshell. All on plan and type, no cap raised. The full suite passes on the merged tree.
 
 ### Hard- and Master-only route trainers
 
