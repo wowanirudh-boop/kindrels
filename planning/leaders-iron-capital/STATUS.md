@@ -41,6 +41,24 @@ Other rows: tier 4 with a random team is 63–80% for the halls and Kael, and 37
 - First pass, my own harness (tier 1 masher with Calls; random team for both): 2 of 9 met both targets. Notes in git history.
 - The integrator's convention (tier 4 counter-picks; a masher without Calls or items) moved most leaders inside the targets once they were made stronger.
 
+## Halls 1–2 at three (integ-w37 @ e5e004e2; owner decision v0.73)
+
+LEADERS-CORE lowered `HALL_LEADER_TEAM_MIN` to 3, so Iron Capital's masters now match the v0.72 ladder (3, 3, 6, 6, 8, 8, 8). The region is out of `PINNED` in `tests/sim/trainers/hall-master-ladder.test.ts`.
+
+- Kessel: ridgetusk (lead, Jagged Ground and Quicksand), turrivet, lodestride (the win condition). Scrapmutt went, and with it Barrier: the plan's key moves are now Jagged Ground, Plate Up, Quicksand Trap and Steady Breath.
+- Voss: tinsbill (lead, paralysis), thrumbit (Swarm Signal, Jolt Dash), conduray (win condition, Quicksand Trap). Ohmbarb went.
+
+Re-measured (30 battles per row, party 8):
+
+| Master | masher (random) | tier 4 (counter) | Target |
+|---|---|---|---|
+| Kessel (hall 1) | 30% | **47%** | tier 4 ≥ 80: **miss** |
+| Voss (hall 2) | 57% | 97% | tier 4 met; masher exempt under v0.73 |
+
+- **v0.73** (halls 1–2 are easy openers; no masher target for three-member masters) is not yet in the shared targets on integ-w37. So Voss's masher row stays pinned with `it.fails` (0.33 in the 6-battle sample). Unpin it when LEADERS-CORE encodes v0.73.
+- **Kessel tier 4 at three: a new miss**, pinned with `it.fails` (0.33 in the 6-battle sample). The counter-pick at story position 150 gives stage-1 fighting families (sedgejab, twigjab, tongpinch, about 310–330 base-stat total). Kessel's plan core is three single-stage forms (ridgetusk 475, turrivet 515, lodestride 494). With five members the stage-1 metals diluted that; at three, only the high-stat core remains. Not tuned. A design question for the owner or the integrator: should a hall-1 core of three use stage-1 forms, or should the counter-pick measure at the stage the player has?
+- **Checks.** `npm run check`: everything passes except `no-grind`'s arrival check, at Masterful 41 of 47 against the required 42. integ-w37 @ e5e004e2 fails it the same way without this branch's changes (41, measured with my edits stashed). The six non-Masterful halls are Tidewater's Saltreach, Headwater and Cinderfen, Terrace's Icefall and Saltstair, and Starwell's hall. All seven Iron Capital halls stay Masterful.
+
 ## Master sizes by hall order (GDD v0.72, integ-w37 @ 00d327fb)
 
 v0.72 replaces "every master fields eight". In hall order, Iron Capital's masters should field 3, 3, 6, 6, 8, 8, 8.

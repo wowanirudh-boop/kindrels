@@ -36,7 +36,7 @@ function gap(id: string): SkillGapResult {
 
 /** [trainer, hall 1, masher meets, tier 4 meets] at this sample (pinned). */
 const ROWS: readonly [string, boolean, boolean, boolean][] = [
-  ['ic-hall-metal-kessel', true, true, true], // masher 0.17, tier 4 counter 0.83
+  ['ic-hall-metal-kessel', true, true, false], // masher 0.17, tier 4 counter 0.33
   ['ic-hall-electric-voss', false, false, true], // masher 0.33, tier 4 counter 1.00
   ['ic-hall-poison-fenk', false, true, false], // masher 0.00, tier 4 counter 0.67
   ['ic-hall-fighting-pflug', false, true, true], // masher 0.17, tier 4 counter 1.00

@@ -87,11 +87,10 @@ const SPECS: HallSpec[] = [];
       cls: CLASS.warden,
       ai: 'defensive',
       // Plan (LEADERS-iron-capital): entry hazards. The lead seeds Jagged Ground; the metal walls
-      // raise Defence, raise Barrier and heal, so every switch and every replacement bleeds.
+      // raise Defence and heal, so every switch and every replacement bleeds.
       // Their special sides are soft.
       team: [
         plan('ridgetusk', ['jagged-ground', 'quicksand-trap', 'fault-line', 'steady-breath'], 'sight-lens'),
-        plan('scrapmutt', ['bulwark-plating', 'plate-up', 'steady-breath', 'fault-line'], 'bark-vest'),
         plan('turrivet', ['plate-up', 'steady-breath', 'crushing-hug', 'permafrost-maul'], 'breath-bead'),
         plan('lodestride', ['plate-up', 'steady-breath', 'pulsar-burst', 'crystal-ray'], 'focus-prism'),
       ],
@@ -199,7 +198,6 @@ const SPECS: HallSpec[] = [];
       // a prepared player brings (a mixed team hid it from the type counter-pick).
       team: [
         plan('tinsbill', ['numbing-pulse', 'quick-step', 'arc-lance', 'dawn-ray'], 'breath-bead'),
-        plan('ohmbarb', ['numbing-pulse', 'coil-lash', 'jolt-dash', 'static-hum'], 'bark-vest'),
         plan('thrumbit', ['swarm-signal', 'jolt-dash', 'surge-ram', 'husk-breaker'], 'weighted-band'),
         plan('conduray', ['quicksand-trap', 'arc-lance', 'jolt-dash', 'bedrock-pulse'], 'focus-prism'),
       ],
