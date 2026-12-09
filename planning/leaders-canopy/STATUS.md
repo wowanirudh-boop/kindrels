@@ -73,3 +73,36 @@ Harness (LEADERS-CORE): masher on a random party of eight, tier 4 on a counter-p
 
 - Edited only `content/regions/canopy/trainers/` (halls, faction: Hask and the guards' plans, championship: the champion only, `_build.ts`), the six hall areas (one steward object each), a new `world/hall-trials.ts`, one line in `world/scripts.ts`, new tests under `tests/sim/regions/canopy/`, `planning/leaders-canopy/` and `planning/DECISIONS.md` (four minor decisions). No engine, contract, species, stat or learnset change; no High Council or rival change.
 - Not done: an e2e that talks to a steward (the trigger shape is checked in sim); trials do not gate the master (decision recorded).
+
+## Hard and Master content (owner decision GDD v0.76; merged `claude/integ-w38` @ 4a7f31c5)
+
+**Staged, not wired.** DIFFICULTY's milestone 1 (the builder and the world reading `difficulties`) is not on `claude/difficulty` yet (1dbc5773 only records the Casual/Normal digests). Until it is, the engine fields every member and every trainer on every difficulty, so any tagged member or Hard-only trainer added to the live data would change Casual and Normal. The data is therefore in `content/regions/canopy/trainers/hardMaster.ts`, which neither `trainers/index.ts` nor the region loader reads: Casual and Normal are untouched (the live trainer files did not change). `tests/sim/regions/canopy/hard-master.test.ts` checks it now, difficulty by difficulty. Wiring when milestone 1 lands: install `CANOPY_HARD_MASTER_TEAMS[id]` as each leader's team, append `CANOPY_HARD_MASTER_ROUTE` and `CANOPY_HARD_MASTER_PLACEMENTS`, then run DIFFICULTY's size and content-only checks, adjust the trainer count to its table, and unpin.
+
+**Alternates** (a Casual/Normal member and a Hard/Master member in the same slot; plan members untouched; each alternate's fielded form has a higher base total at k = 4, checked):
+
+| Leader | Normal → Hard/Master | Extra on Hard and Master | Extra on Master only | Built size Hard / Master |
+|---|---|---|---|---|
+| Rootfall (hall 1) | Noxfuzz → Oxsickle | Mudlid, Meltbead, Lyngdrone | Mazemite, Fifecada | 6 / 8 |
+| Pyramid (hall 2) | Moxidart → Oldbrowse | Mossnip, Jaspling, Nacrab | Tuskboulder, Outcrag | 6 / 8 |
+| Highbough (hall 3) | Noctkit → Rheowyrm | — | Cirrip, Tanglewisp | 6 / 8 |
+| Reefmouth (hall 4) | Nettlepuff → Maltap | — | Cowlwhip, Newtflick | 6 / 8 |
+| Sinkward (hall 5) | Marblenip → Hailcub | — | — | 8 / 8 |
+| Caldera (hall 6) | Tickeen → Nebulmoth | — | — | 8 / 8 |
+| Chief Hask | Lodestride → Oxsickle | — | — | 8 / 8 |
+| Champion Aro | **none** | — | — | 6 authored (+2 by the championship) |
+
+- **No alternate for the champion:** her only non-core member, Langrampart (base total 530), is stronger than every non-legendary Canopy family with repetition room; on Hard and Master she relies on the raised levels, Expertise and talents. (Moonwisp, Meandrel and Mantlegrip would be stronger but are legendary.)
+- Type identity holds on Hard and Master (bug at Rootfall, dragon at Pyramid, electric at Highbough, terra at Sinkward: at least half the built team). Every built form is in the Canopy catalog at its story stage, with no legendaries.
+
+**Trainers on Hard and Master only** (three Kindrels each, inside their area's story and level windows, below their hall's level, on checked tiles off the main paths; the integrator's estimate of one per hall from mid-region on, until DIFFICULTY's per-hall table):
+
+| Trainer | Area, tile | Before | Team |
+|---|---|---|---|
+| Ilse Varga, Canopy runner | Highbough (10, 18) | Highbough Hall (3) | Lyngdrone, Cirrip, Tumbhare |
+| Oskar Dunmore, Tide reader | Reefmouth (40, 11) | Reefmouth Hall (4) | Mimleaf, Lunspur, Obsipede |
+| Petra Holm, Rim watcher | Sinkward (33, 23) | Sinkward Hall (5) | Nightgape, Oxsickle, Lockantler |
+| Tomas Reyne, Ash guide | Caldera Rim (45, 21) | Caldera Hall (6) | Nivisnout, Nebulmoth, Lockantler |
+
+**Repetition** on Hard and on Master (every family within its baseline or the cap; Canopy's overlap count at or under 65): checked in `hard-master.test.ts`. Two first picks were changed for it (the runner's Maulbruin and the watcher's Orbwade, Fifecada and Meltbead overlapped two-member teams or Rootfall's Master team).
+
+The Highbough plank walker stays at (24, 13); the new Highbough trainer stands at (10, 18), away from the hall door.
