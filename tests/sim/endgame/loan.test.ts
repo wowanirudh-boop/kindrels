@@ -198,7 +198,7 @@ describe('the swap', () => {
     expect(loanSwapOffer(g)?.battle).toBe(1);
   });
 
-  it('refuses a swap that puts a family on the team twice', () => {
+  it('never offers a beaten Kindrel whose family the team already has, even for its own slot', () => {
     for (let seed = 1; seed < 60; seed++) {
       const g = late(seed);
       enterLoan(g);
@@ -208,9 +208,11 @@ describe('the swap', () => {
       const dup = opp.members.find((m) => entry.includes(m));
       if (!dup) continue;
       reportLoan(g, opp, true);
-      const keep = entry.indexOf(dup) === 0 ? 1 : 0;
-      const issues = loanSwapIssues(g, keep, dup);
-      expect(Array.isArray(issues) && issues.map((i) => i.code)).toEqual(['duplicateFamily']);
+      const offered = loanSwapOffer(g)?.members ?? [];
+      expect(offered).not.toContain(dup);
+      expect(offered).toEqual(opp.members.filter((m) => !entry.includes(m)));
+      for (let i = 0; i < entry.length; i++)
+        expect(loanSwapIssues(g, i, dup)).toBe('Your loaned team already has that family.');
       return;
     }
     throw new Error('no seed drew a shared Kindrel');
