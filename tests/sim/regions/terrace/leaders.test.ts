@@ -225,8 +225,6 @@ describe('Terrace halls: the trials', () => {
  * moves to `MEETS`.
  */
 const MEETS = new Set<string>([
-  'te-hall-stepvale-master',
-  'te-hall-mistcloister-master',
   'te-hall-icefall-master',
   'te-hall-ropehang-master',
   'te-hall-cinder-master',

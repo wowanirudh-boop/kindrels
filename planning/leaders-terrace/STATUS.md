@@ -14,54 +14,53 @@ Branch `claude/leaders-terrace`, on main 9e8795e with `claude/leaders-core` (565
   - `tests/sim/regions/terrace/leaders.test.ts`: kits, plans, weather zones, trials (lint, box sizes, rewards, flag), and a CI skill-gap sample.
   - `tests/e2e/world/terrace-halls.spec.ts`: each hall's trial in the browser, on all three projects.
 
-## Eight per master (GDD v0.71, owner decision)
+## Masters 3, 3, 6, 6, 8, 8 (GDD v0.72, owner decision; replaces v0.71's eight)
 
-Every Terrace hall master now fields eight, at the approved levels: no level offsets added or removed; Saltstair keeps the offsets it had on main. Members added, each fitting the plan:
+Sizes in hall order: Stepvale 3, Mistcloister 3, Icefall 6, Ropehang 6, Cinder 8, Saltstair 8. Faction boss and champion unchanged. Levels are on the approved ladder: no offsets added or removed; Saltstair keeps the ones it had on main.
 
-| Hall | Added |
-|---|---|
-| Stepvale | drumspade (heal and sleep) |
-| Mistcloister | dynaflit, dartmite, dimnook (each learns a set-up move: Battle Cry, Burnish or Swarm Signal) |
-| Icefall | frostbur, drippoda, delfkid (speed drops, Frost Armour, Shard Scatter) |
-| Ropehang | fenstilt as fengale (air, Favouring Wind), dunlurk (Favouring Wind, Buffeting Wind) |
-| Cinder | dashember (fire, Searing Brand), aurapuff (a light special attacker the heat does not halve) |
-| Saltstair | ferrumble (metal, Quick Step) |
+| Hall | Team | Notes |
+|---|---|---|
+| Stepvale (3) | furlcoil, fodderpip, dawnsprig | The plan's core: the lead and win condition, the Attack-lowerer, the healer. The same three the eased first leg already kept at k = 0. |
+| Mistcloister (3) | dukehop, axomere, ignitad | The win condition (dukehop) and the two Calm Focus users. Stare Down added as a key move: at k = 0 none of the three knows a set-up move yet. |
+| Icefall (6) | tuskpup, denrime, hoarsprig, loamsnout, chillcurl, delfkid | delfkid added: a second Shard Scatter setter. |
+| Ropehang (6) | dreylift, firnfinch, flitglow, folihop, nettlepuff, draftkite | The six it had before v0.71. |
+| Cinder (8) | torchkin, dazfume, charlug, roastork, fumarax, ignitad, dashember, aurapuff | dashember: fire, Searing Brand. aurapuff: a light special attacker the heat does not halve. |
+| Saltstair (8) | its seven, plus ferrumble | Metal, Quick Step. |
 
-Every added family is under the 12-trainer cap. Terrace's overlap count stays at 67, the baseline. Two picks were swapped for this:
-- fanemoth gave way to dimnook;
-- fifecada gave way to ferrumble.
+- **Repetition:** every added family is under the 12-trainer cap, and Terrace's overlap count stays at 67, the baseline. Two picks were swapped while filling to eight: fanemoth for dimnook, and fifecada for ferrumble. Both had made route trainer Anouk overlap.
+- **Shared size check:** `tests/sim/trainers/hall-masters-eight.test.ts` on integ-w37 (690699d0) still checks v0.71's eight per master, so Terrace stays in its `PINNED` list.
+  - **Not on integ-w37 yet:** the v0.72 version of that check, and a lower hall-leader minimum. `src/engine/halls/halls.ts` still has `HALL_LEADER_TEAM_MIN = 4`, so `validateRegionHalls` rejects the two 3-member masters.
+  - The Terrace validators case "pass the engine's hall rules" fails for that reason. Both pieces belong to LEADERS-CORE, and I asked them for the change.
 
-Both had made route trainer Anouk overlap.
+### Measured (k = 1, 24 paired runs, party of 8, hall weather; curve expert from the difficulty curve, k = 1, 24 runs, no hall weather)
 
-### Skill gap with eight (k = 1, 24 paired runs, hall weather; columns as below)
+| Leader | Masher (random) | Tier 4 (counter) | Curve expert | Masher, no plan | Tier 4 counter, no plan |
+|---|---:|---:|---:|---:|---:|
+| Marta Selkirk (hall 1: ≤50% / ≥80%) | 100% ✗ | 100% | 100% | 100% | 100% |
+| Sorrel Vane | 71% ✗ | 100% | 96% | 88% | 100% |
+| Ruta Kell | 4% | 100% | 46% | 4% | 100% |
+| Wil Harrow | 13% | 100% | 67% | 0% | 100% |
+| Hesper Coale | 0% | 75% | 42% | 0% | 63% |
+| Corin Vasque | 58% ✗ | 100% | 75% | 54% | 100% |
+| Halvard Ness | 21% | 100% | — | 13% | 96% |
+| Tomas Hallin (champion) | 79% ✗ | 100% | — | 88% | 96% |
 
-| Leader | Masher (random) | Masher +5 | Tier 4 (random) | Masher (counter) | Tier 4 (counter) | Masher, no plan | Tier 4 counter, no plan |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Marta Selkirk (hall 1) | **42%** | 100% | 88% | 96% | **100%** | 42% | 100% |
-| Sorrel Vane | **13%** | 38% | 29% | 58% | **83%** | 4% | 83% |
-| Ruta Kell | **4%** | 21% | 13% | 83% | **100%** | 0% | 100% |
-| Wil Harrow | **0%** | 0% | 46% | 0% | **79%** | 0% | 88% |
-| Hesper Coale | **0%** | 33% | 17% | 0% | **75%** | 0% | 63% |
-| Corin Vasque | 58% | 75% | 88% | 83% | **100%** | 54% | 100% |
-| Halvard Ness | **21%** | 75% | 75% | 67% | **100%** | 13% | 96% |
-| Tomas Hallin (champion) | 79% | 96% | 96% | 100% | **100%** | 88% | 96% |
+- **Tier 4 with a counter team:** meets its target against all eight.
+- **Masher, met:** Ruta, Wil, Hesper and Ness.
+- **Masher, open:**
+  - **Marta and Sorrel:** three Kindrels each, and a random party of eight beats three by numbers. Both plans still cut the masher's wins against no plan (Sorrel 88% to 71%).
+  - **Corin:** unchanged.
+  - **The champion:** the spread floor.
+- **CI rows:** Stepvale and Mistcloister are pinned again with `it.fails`; Icefall, Ropehang, Cinder and Ness are plain tests. Nothing was tuned.
+- **The 3-member plans still work:** Stepvale keeps its lead, its Attack-lowerer and its healer; Mistcloister keeps its sweeper and two Calm Focus users. They are thinner, not broken.
 
-**Against the targets:**
-- **Tier 4 (counter team):** at least 75% against every leader, so met everywhere.
-- **Masher, met:** six leaders, including Marta against hall 1's 50%. Stepvale and Mistcloister moved from expected failures back to plain tests.
-- **Masher, still open (pinned with `it.fails`):**
-  - **Corin:** 58%.
-  - **Tomas:** 79%. The champion is unchanged by v0.71.
+### no-grind (`tests/sim/no-grind/no-grind.test.ts`)
 
-### Conflict: no-grind arrival check (needs a ruling)
+It still fails, by one level. The player reaches Saltstair at 73 against an ace of 60, one over the Solid limit (12 over). The causes are Cinder's two added members (6 to 8) and Saltstair's eighth. On main the arrival is 72, exactly at the limit.
 
-`tests/sim/no-grind/no-grind.test.ts` now fails, from eight-member masters alone. Natural route XP now includes the larger master teams, so:
-- the player reaches Cinder at 62, not 61, against an ace of 55 (Masterful to Solid);
-- the player reaches Saltstair at 74, not 72, against an ace of 60. That is Overpowered, past the Solid limit of 12 over.
+Cinder is back to Masterful (61), so the Masterful count is back to 42 of 47. The test was not touched. Fixing it needs fewer levels or less XP from the halls, which v0.72 rules out for this track. This is the owner's v0.72 sizes against v0.70's arrival band, for NO-GRIND or the integrator.
 
-Masterful falls from 42 to 41 of 47. Without changing levels, held items or the plan's members, the only lever left is lower-XP species for the added members. The 2-level gap at hall 6 is larger than that lever. The test was not touched. This is the owner's v0.71 rule against the v0.70 arrival band, and the other regions' masters going to eight will push the same way.
-
-## Measured before v0.71 (masters of 5–7)
+## Measured before v0.71 and v0.72 (masters of 5–7)
 
 LEADERS-CORE's harness convention (integrator ruling, 2026-12-09), with each hall's standing weather (`tests/sim/regions/terrace/skillGapTerrace.ts`):
 - the player fields a party of 8;
