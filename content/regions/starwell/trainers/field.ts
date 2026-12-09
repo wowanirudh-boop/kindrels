@@ -424,7 +424,10 @@ export const STARWELL_ROUTE_TRAINERS: readonly TrainerDef[] = [
     rel: [630, 670],
     story: 800,
     ai: 'strategist',
-    team: ['lampip', 'cogwhorl', 'rivglim@rivlantern'],
+    // LEADERS-starwell: the plan teams add XP before the Dome; three trims bring the natural route back
+    // within NO-GRIND's Masterful limit there (ace + 10): the Telescope Tech fields 2 (Rivglim off), the
+    // Astronomer 3 (Jemscope off) and the Archivist sits at 620–660 (was 640–680).
+    team: ['lampip', 'cogwhorl'],
     intro: 'The big telescope is off for repairs. I have time for you.',
     defeat: 'Back to the repairs.',
   }),
@@ -456,7 +459,8 @@ export const STARWELL_OBSERVATORY_TRAINERS: readonly TrainerDef[] = [
     story: 790,
     factionId: 'observatory',
     ai: 'adaptive',
-    team: ['glimbush', 'heedkit', 'clackpip@clacknova', 'jemscope'],
+    // LEADERS-starwell: three, not four (see the Telescope Tech).
+    team: ['glimbush', 'heedkit', 'clackpip@clacknova'],
     intro: 'The director asked me to see if you are ready for the charts. Let us find out.',
     defeat: 'Ready. I will tell the director.',
   }),
@@ -466,7 +470,8 @@ export const STARWELL_OBSERVATORY_TRAINERS: readonly TrainerDef[] = [
     name: 'Sel',
     title: 'Archivist',
     role: 'story',
-    rel: [640, 680],
+    // LEADERS-starwell: 620–660, was 640–680 (see the Telescope Tech).
+    rel: [620, 660],
     story: 820,
     factionId: 'observatory',
     ai: 'defensive',
