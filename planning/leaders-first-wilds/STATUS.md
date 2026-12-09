@@ -2,7 +2,26 @@
 
 Done. Branch `claude/leaders-first-wilds` (merges `claude/leaders-core` at 565ecd78, then `claude/integ-w37` at 7b6d0714).
 
-## v0.72: masters grow through the region (owner decision 2026-12-09, GDD §17; replaces v0.71)
+## v0.74: advanced regions field eight at every hall (owner decision 2026-12-09, GDD §17; current)
+
+Merged `claude/integ-w37` at 4a1aae88. First Wilds is an advanced region, so all five masters field eight again: the v0.71 teams (commit 44e1f239) restored unchanged (members, kits, levels; the added members and their roles are in the v0.71 section below). Repetition re-checked on this integ-w37: First Wilds' overlap count is 81 (baseline 81), no family over its cap.
+
+**Measured** (party of 8, k = 7, Normal, seed 20261209, 48 runs; nothing tuned):
+
+| Master | masher (random) | tier 4 (counter) | tier 4 (random) | expert (curve) | Targets (masher ≤ 0.25 / tier 4 counter ≥ 0.70; hall 1 ≤ 0.50 / ≥ 0.80) |
+|---|---:|---:|---:|---:|---|
+| Imre (hall 1) | 0.00 | 0.56 | 0.42 | 0.42 | tier 4 under |
+| Halma | 0.00 | 0.00 | 0.15 | 0.10 | tier 4 under |
+| Ylva | 0.04 | 0.73 | 0.13 | 0.10 | met; expert far under 0.64 |
+| Oswin | 0.00 | 0.10 | 0.27 | 0.19 | tier 4 under |
+| Maelis | 0.19 | 1.00 | 0.71 | 0.71 | met |
+
+- **Shared check:** `tests/sim/trainers/hall-master-ladder.test.ts` on this integ-w37 still expects the v0.72 ladder (3, 3, 6, 6, 8) for every region; LEADERS-CORE's change giving advanced regions eight is **not on integ-w37 yet**. First Wilds is in its `PINNED` list (an expected miss) until it is; unpin it then.
+- **Engine floor:** `HALL_LEADER_TEAM_MIN` is now 3, so the region test expects no validator reports, as before v0.72.
+- **No-grind arrival grades (First Wilds):** Emberroot, Stonecircle, Mirror Lake, Reedmouth and Rootgather all Masterful (grade 3). Game-wide on this integ-w37: 41 of 47, the separate regression NO-GRIND is fixing; First Wilds contributes none of it.
+- **`npm run check`:** one failure, `tests/sim/no-grind/no-grind.test.ts` (Masterful 41, needs ≥ 42). It fails the same way on integ-w37 at 4a1aae88 without this branch's changes (checked by running it against that tree), so it is NO-GRIND's open regression, not loosened here. Everything else passes (354 files; 5,774 tests, 45 expected fails).
+
+## v0.72 (superseded by v0.74): masters grow through the region
 
 Merged `claude/integ-w37` at 00d327fb (contains 690699d0). Masters field 3, 3, 6, 6, 8 in hall order. Levels unchanged, no other region touched, overlap count 81 (baseline 81). Every plan keeps its lead, win condition and key pieces; none needed more than its size:
 
@@ -29,7 +48,7 @@ Merged `claude/integ-w37` at 00d327fb (contains 690699d0). Masters field 3, 3, 6
 - **Engine floor:** the hall engine still requires at least four (`HALL_LEADER_TEAM_MIN = 4` in `src/engine/halls/halls.ts`, LEADERS-CORE's), so it reports Emberroot and Stonecircle ("leader fields 3"). `tests/sim/regions/first-wilds/trainers.test.ts` expects exactly those two reports while the floor is above three, and none once it drops; any other report still fails it. The floor needs lowering to three for v0.72.
 - **No-grind:** passes; Masterful 42 of 47, all five First Wilds halls Masterful (unchanged: the grade reads arrival levels, not team size).
 
-## v0.71 (superseded by v0.72): hall masters field eight (owner decision 2026-12-09, GDD §17)
+## v0.71: hall masters field eight (the teams v0.74 restores) (owner decision 2026-12-09, GDD §17)
 
 Every First Wilds master now fields eight (was 5, 5, 5, 6, 8). Plan members (lead, win condition, key pieces) are kept; levels are unchanged (no offsets on the new members); hall trainers, route trainers and the trials are unchanged. Added, each with moves its form learns at the master's level and a role in the plan:
 
