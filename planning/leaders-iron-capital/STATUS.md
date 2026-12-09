@@ -301,3 +301,18 @@ After merging integ-w38 (ad96c623), with all regions' content merged, the Sky Sh
 - no-grind content-only shortfall on Hard and Master: every hall is ok, and natural runs are within the limit.
 - `tests/sim/trainers`, `tests/sim/regions`, `tests/sim/no-grind` and `tests/sim/difficulty` all pass: 69 files, 822 tests, plus 50 expected fails.
 - `npm run check`: 364 files, 5947 tests pass, plus 51 expected fails and 14 skipped. No failures.
+
+## Master family counts after integ-w38 e4194dba (updated brief)
+
+I merged integ-w38 up to e4194dba, which includes d25e77b7 and Sky Shelf's fix for fifecada, revclick, roastork, rungkin and usnipede. Measured with `repetitionReport` (Master, non-rival):
+- fenstilt, nivisnout and eeriefoal are within the limit on all four difficulties. The 5cfc0c8e swaps above already removed 3 fenstilt, 2 nivisnout and 2 eeriefoal (the brief asked for 3, 2 and 1).
+- **eavehang is 13 on Master; this is a conflict, not fixed.** I added two eavehang for v0.76 (Branka, Ctibor), and both are gone. The brief's "remove 3" counted 8 in Iron Capital, but 6 of those are Normal content on every difficulty:
+  - three hall juniors whose plan-tag lead is eavehang (hall-electric-arno, hall-poison-radomir, hall-poison-bettina);
+  - Voss's eavehang, which carries a key move (numbing-pulse), so it is a plan member;
+  - two story trainers in `story.ts` (not this track's file).
+  Plan members may not take alternates (the v0.76 test), and Casual and Normal must not change. So the 13th eavehang cannot come out of Iron Capital's v0.76 content. Possible fixes, for the integrator or owner to choose:
+  - (a) one Hard/Master-only eavehang elsewhere (Sky Shelf 4, First Wilds 3);
+  - (b) re-cast one junior's lead in Iron Capital, which changes Normal;
+  - (c) a baseline entry for eavehang.
+- **I did not apply the a–m rule to the earlier swaps.** The catalog has only four a–m families with 9 or fewer Master trainers that fit these teams: conduray, furlcoil, lithgaze and lycespin. Forcing the ten swapped slots into them puts conduray on six of my trainers and raises Iron Capital's Master overlap to 84, over the baseline of 83. The rule was there to avoid colliding with Sky Shelf, whose five families are not among my replacements and are already merged. So the 5cfc0c8e picks stay.
+- `npm run check` on this merge: 5948 tests pass and 3 fail. One failure is eavehang 13 on Master (the conflict above). The other two are roastork 13 in the Fjord and Tidewater difficulty tests, which count every authored member of other regions. Iron Capital does not field roastork; it is Sky Shelf's family.
