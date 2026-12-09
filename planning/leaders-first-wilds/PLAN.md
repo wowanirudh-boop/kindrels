@@ -7,8 +7,9 @@ Branch `claude/leaders-first-wilds`, from `main` at 9e8795e.
 ## Sources
 
 - The codebase itself (primary, high confidence): the battle rules (`src/engine/battle/field/*`, `effects/statuses.ts`), the AI tiers and profiles (`src/engine/ai`), NPC team building (`src/engine/trainers/buildTeam.ts`, `src/engine/scaling`), and each form's learnset in the content registry.
-- `planning/research/leader-archetypes.md` (claude/genre-research) and `planning/skill-audit/REPORT.md` (claude/skill-audit): **not on the remote** when this track started (checked with `git ls-remote`). The plans below come from the genre's general structure (weather, hazards, set-up, stall, speed control, pivoting) as the owner's decision lists it, not from any franchise team. To revisit when the research lands.
-- LEADERS-CORE's `TrainerPlan` contract and skill-gap harness (claude/leaders-core): **not on the remote** yet. Until they land: each plan is named on `TeamTemplate.archetype`, the teams are built so that today's AI plays them sensibly, and the sims use this track's own harness (`tests/sim/regions/first-wilds/skillGap.ts`).
+- The plans come from the genre's general structure (weather, hazards, set-up, stall, speed control, pivoting) as the owner's decision lists it, not from any franchise team.
+- LEADERS-CORE's `TrainerPlan` contract and skill-gap harness (claude/leaders-core, `DONE` at a3ef28c): merged into this branch. Every leader carries a `TrainerDef.plan`; the sims use `tests/sim/balance/skillGap.ts`.
+- The genre research landed during the track (`planning/research/leader-archetypes.md`, claude/genre-research at c517d85). Applied: one readable mechanic per master, telegraphed by the trial (§1, §4.1); no randomness that removes control, so no accuracy drops, confusion or evasion in the hall kits (§4.4); doubles by the fourth hall (Mirror Lake is the third). The skill audit's `REPORT.md` was not on its branch yet (claude/skill-audit at e692b21, interim).
 
 ## What the leaders field today (main at 9e8795e), honestly
 
@@ -32,49 +33,49 @@ Archetypes in First Wilds: status stall, entry hazards, speed control, weather, 
 
 ### Elder Imre Vaskel, Emberroot (fire, singles): status stall
 
-- **Team:** roastork (lead: Searing Brand, Magma Surge, Furnace Breath, Steady Breath), tombcarp (Hold Fast, Soul Siphon, Lingering Dread, Phantom Surge), oasthatch (Searing Brand, Magma Surge, Blaze Rush, Crushing Hug), crinoplume (Steady Breath, Nebula Ray, Bolide Crash, Star Alignment), tektibun (Searing Brand, Nebula Ray, Magma Surge, Pulsar Burst). Members after the lead sit 80 per mille lower. Profile: attrition.
+- **Team:** roastork (lead: Searing Brand, Magma Surge, Furnace Breath, Steady Breath), tombcarp (Hold Fast, Soul Siphon, Eerie Whisper, Phantom Surge), oasthatch (Searing Brand, Magma Surge, Blaze Rush, Crushing Hug), hexember (Steady Breath, Searing Brand, Quicksand Trap, Magma Surge), tektibun (Searing Brand, Nebula Ray, Magma Surge, Pulsar Burst). Profile: attrition. Plan: `stall`, lead roastork, win condition tombcarp and hexember, switch rule `stay`.
 - **Win condition:** burn the player's team (burn halves physical damage and chips 1/16 a turn; fire types are immune), then outlast it behind a guard, drains and heals.
 - **Counter-play:** cure the burn (the Recover Call), lead with special attackers or Fire types, use Silver Mist (terrain that blocks new statuses), and spend the guard turns setting up rather than hitting a guard. Disrupt makes the guard loop cost more stamina.
 - **Trial:** the kiln keeper explains burn and the guard loop and asks what to do when the ace is burned (answer: Recover, or switch to a special attacker). Sabine burns; Lukas guards and heals.
 
 ### Elder Halma Grist, Stonecircle (terra, singles): entry hazards
 
-- **Team:** voidhatch (lead: Shard Scatter, Goad, Tremor Stomp, Eclipse Rend), oozewade (Jagged Ground, Purge Draught, Riptide Rush, Tremor Stomp), eonsprint (Jagged Ground, Steady Breath, Timber Fall, Tremor Stomp), rubspring (Jagged Ground, Tremor Stomp, Crag Crash, Quicksand Trap), onyxwhorl (Shard Scatter, Steady Breath, Crag Crash, Landslip Barrage), jotstalk (Star Alignment, Bedrock Pulse, Nebula Ray, Bolide Crash). Members after the lead sit 60 per mille lower. Profile: defensive.
-- **Win condition:** shards (1/8 of max HP × rock effectiveness on entry) and up to three layers of caltrops (up to 1/4 on entry, grounded only) tax every Kindrel the player sends in; bulky terra walls force the switches.
-- **Counter-play:** switch less (each switch pays the toll), knock out the stone-layer before it lays more, bring Air types or a Kite Feather against caltrops, rock-resistant types against shards; a Warden's class perk guards against hazards. Goad stops the player's status moves, so plan around it.
+- **Team (5):** voidhatch (lead: Shard Scatter, Tremor Stomp, Eclipse Rend, Cheap Shot), oozewade (Jagged Ground, Riptide Rush, Tremor Stomp, Fault Line), eonsprint (Jagged Ground, Timber Fall, Tremor Stomp, Crystal Ray), wallowmud (Tremor Stomp, Tectonic Crush, Bulwark Plating, Fault Line), jotstalk (Star Alignment, Bedrock Pulse, Nebula Ray, Bolide Crash). Profile: defensive. Plan: `hazards`, lead voidhatch, win condition jotstalk.
+- **Win condition:** shards (1/8 of max HP × rock effectiveness on entry) and two layers of caltrops (1/6 on entry, grounded only) tax every Kindrel the player sends in; then the star-aligned jotstalk cleans up.
+- **Counter-play:** switch less (each switch pays the toll), knock out the stone-layer before it lays more, bring Air types or a Kite Feather against caltrops, rock-resistant types against shards; a Warden's class perk guards against hazards.
 - **Trial:** the circle scribe shows a board of stones: count the toll of three switches against one well-chosen lead. Joris and Anneke each lay a hazard.
 
 ### Elder Ylva Morrow, Mirror Lake (ice, doubles): speed control
 
-- **Team:** firnhawk (lead: Favouring Wind, Cold Snap, Vortex Lance, Glacier Glide), eiderglide (Favouring Wind, Biting Chill, Cold Snap, Jetstream Burst), algiloth (Permafrost Maul, Glacier Drop, Whiteout, Piston Drive), zastrino (Glacier Drop, Mountain Breaker, Biting Chill, Timber Fall), hexfrost (Quicksand Trap, Cold Snap, Core Eruption, Steady Breath), zircopine (Biting Chill, Cold Snap, Forest Fury, Hold Fast). Members after the lead sit 60 per mille lower. Profile: opportunist.
+- **Team (5):** firnhawk (lead and the one wind-caller: Favouring Wind, Cold Snap, Vortex Lance, Frost Armour), eiderglide (Biting Chill, Cold Snap, Jetstream Burst, Vortex Lance), zastrino (Glacier Drop, Mountain Breaker, Biting Chill, Timber Fall), hexfrost (Quicksand Trap, Cold Snap, Core Eruption, Tremor Stomp), zircopine (Biting Chill, Cold Snap, Forest Fury, Hold Fast). Profile: opportunist. Plan: `speedControl`, lead firnhawk, win condition zastrino.
 - **Win condition:** Favouring Wind doubles her side's Speed for four turns while Biting Chill and Quicksand Trap slow the player's; her slow, heavy ice hitters then move first and focus one target.
 - **Counter-play:** Brace or guard the targeted Kindrel through the wind's four turns, then strike while it is down; knock out the fragile wind-callers first; use priority moves and your own speed control.
 - **Trial:** the frost reader's lesson: count four turns of wind; a puzzle on which of two foes to hit first. The twins show wind and slows.
 
 ### Elder Oswin Tarrant, Reedmouth (water, singles): weather (rain)
 
-- **Team:** wobmaw (lead: Rain Chant, Maelstrom Crush, Riptide Rush, Tidal Mend), wetlancer (Rain Chant, Tidal Mend, Riptide Rush, Tide Pull), ebbcleaver (Maelstrom Crush, Fin Blade, Drone Wave, Bedrock Pulse), zestplate (Rain Chant, Riptide Rush, Anvil Drop, Magnetic Lance), oozebarrow (Rain Chant, Maelstrom Crush, Tremor Stomp, Corroding Claw), whirbolt (Storm Call, Tempest Arc, Vortex Lance, Jolt Dash). Lower levels as authored before, 40 per mille more. Profile: strategist.
+- **Team (6):** wobmaw (lead: Rain Chant, Maelstrom Crush, Riptide Rush, Tidal Mend), wetlancer (Rain Chant, Tidal Mend, Riptide Rush, Tide Pull), ebbcleaver (Maelstrom Crush, Fin Blade, Drone Wave, Bedrock Pulse), zestplate (Rain Chant, Riptide Rush, Anvil Drop, Magnetic Lance), oozebarrow (Rain Chant, Maelstrom Crush, Tremor Stomp, Corroding Claw), whirbolt (Storm Call, Tempest Arc, Vortex Lance, Jolt Dash). The members after the lead sit 80–120 per mille lower (40 more than before). Profile: strategist. Plan: `weather`, lead wobmaw, win condition ebbcleaver and oozebarrow.
 - **Win condition:** rain makes Water moves 1.5× and Fire 0.5× for five turns; four members can renew it, and the storm caller adds Electric 1.2× that never misses.
 - **Counter-play:** water-resistant Kindrels (Grass, Water, Dragon), replace the weather with your own (Sun Call, Sand Call), outlast the five turns with guards, and knock out the callers.
 - **Trial:** the tide watcher counts the five turns with the player; a puzzle on the weather-replacing answer. Clem and Ines set rain; Rasmus calls the storm.
 
 ### Elder Maelis Thorne, Rootgather (grass, doubles): set-up sweeper
 
-- **Team:** nookhart (lead: Bulwark Plating, Drowsy Pollen, Wildwood Rite, Timber Fall), yewtower (Iron Stance, Timber Fall, Ironbark Ram, Mountain Breaker), ryeloft (Crystal Ward, Drowsy Pollen, Timber Fall, Steady Breath), exopummel (Swarm Signal, Iron Stance, Hive Onslaught, Mountain Breaker), hopleaf (Swarm Signal, Timber Fall, Hive Onslaught, Drowsy Pollen), elmbastion (Plate Up, Wildwood Rite, Ironbark Ram, Steady Breath), oakglaive (Bulwark Plating, Drowsy Pollen, Anvil Drop, Ironbark Ram), eonterran (Hold Fast, Steady Breath, Ironbark Ram, Tremor Stomp). Profile: combo specialist.
+- **Team (8):** nookhart (lead: Bulwark Plating, Drowsy Pollen, Wildwood Rite, Timber Fall), yewtower (Iron Stance, Timber Fall, Ironbark Ram, Mountain Breaker), ryeloft (Crystal Ward, Drowsy Pollen, Timber Fall, Steady Breath), exopummel (Swarm Signal, Iron Stance, Hive Onslaught, Mountain Breaker), hopleaf (Swarm Signal, Timber Fall, Hive Onslaught, Drowsy Pollen), elmbastion (Plate Up, Wildwood Rite, Ironbark Ram, Timber Fall), oakglaive (Bulwark Plating, Drowsy Pollen, Anvil Drop, Ironbark Ram), eonterran (Hold Fast, Ironbark Ram, Tremor Stomp, Timber Fall). Profile: combo specialist. Plan: `setupSweeper`, lead nookhart, win condition yewtower and exopummel, two stages, switch rule `preserveWinCondition`.
 - **Win condition:** screens (physical and special) and sleep buy turns; the grower stacks Iron Stance or Swarm Signal under Overgrowth (grass 1.3×, a heal each turn), then sweeps.
 - **Counter-play:** in doubles, both slots hit the grower the turn it starts growing; ignore the screen setter; a Bell Earring or Recover answers sleep; Disrupt raises its stamina costs.
 - **Trial:** the seed keeper's lesson "strike the grower together"; Ada screens and sleeps, Bastian and Kit grow.
 
 ### Marshal Idris Kael, the First Nest (faction leader, singles): layered doctrine (the global finale)
 
-- **Team:** wardmace (Shard Scatter, Anvil Drop, Monolith Drop, Second Wind), vanaguard (Bulwark Plating, Goad, Anvil Drop, Crag Crash), rivlantern (Lumen Ward, Calm Focus, Coilgun Blast, Radiant Mend), oakglaive (Drowsy Pollen, Ironbark Ram, Anvil Drop, Steady Breath), cymbastorm (Storm Call, Regal Poise, Overload Crash, Skyrend Dive), zincrampart (Swarm Signal, Jagged Ground, Anvil Drop, Locust Storm). Profile: strategist.
-- **Win condition:** each member runs one hall's plan: hazards, two screens, sleep, a storm with a set-up sweeper, and speed with caltrops.
+- **Team (6):** wardmace (lead: Shard Scatter, Anvil Drop, Monolith Drop, Second Wind), voltmorass (Numbing Pulse, Hold Fast, Blight Pulse, Purge Draught), rivlantern (Lumen Ward, Calm Focus, Coilgun Blast, Radiant Mend), oakglaive (Drowsy Pollen, Bulwark Plating, Anvil Drop, Ironbark Ram), cymbastorm (Storm Call, Regal Poise, Overload Crash, Skyrend Dive), zincrampart (Swarm Signal, Jagged Ground, Anvil Drop, Locust Storm). Voltmorass replaced the all-metal vanaguard: a uniform metal team let a type-aware masher win by typing alone. Profile: strategist. Plan: `hazards` (the first layer), lead wardmace, win condition cymbastorm, every hall's key move listed.
+- **Win condition:** each member runs one hall's plan: hazards, paralysis behind a guard, two screens, sleep, a storm with a set-up sweeper, and speed with caltrops.
 - **Counter-play:** everything the five halls taught, in the order he lays it down: don't over-switch into the shards, wait out the screens, cure the sleep, out-weather or outlast the storm and strike the sweeper before it is ready.
-- **Trial:** none (a faction battle); the commanders before him (Marr, Holt and Ferrow) keep their teams for now.
+- **Trial:** none (a faction battle). The commanders before him (Marr, Holt and Ferrow) keep their teams for now.
 
 ### Champion Seren Ashgrove (singles, 6 authored + 2 added): pivot and Calls
 
-- **Team:** oozebarrow (Hold Fast, Purge Draught, Maelstrom Crush, Tremor Stomp), rheostorm (Regal Poise, Overload Crash, Skyrend Dive, Jolt Dash), oakglaive (Bulwark Plating, Steady Breath, Ironbark Ram, Anvil Drop), firnlammer (Favouring Wind, Cold Snap, Jetstream Burst, Glacier Glide), wickflare (Searing Brand, Blaze Rush, Skyfall Strike, Magma Surge), wardmace (Shard Scatter, Anvil Drop, Monolith Drop, Second Wind), plus the two the region pack adds. Profile: counter specialist (switching 1.5).
+- **Team:** oozebarrow, rheostorm, oakglaive, firnlammer, wickflare, wardmace (the six authored, ruling P6), plus the two the region pack adds. No authored moves: the team builder slots the plan's key moves (Regal Poise, Hold Fast, Purge Draught, Bulwark Plating, Favouring Wind, Shard Scatter) into its own kits, which keeps her near the CHAMP v4 balance (see STATUS). Profile: counter specialist (switching 1.5). Plan: `pivot`, lead oozebarrow, win condition rheostorm, switch rule `pivot`, key Calls Withdraw, Brace and Recover.
 - **Win condition:** switches to a resist on Withdraw, takes big hits on Brace, cures with Recover, and closes with the fast sweeper; a Warden's perk guards her side against hazards.
 - **Counter-play:** don't chase her switches; hit the slot, not the Kindrel; lay hazards (the Stonecircle lesson) so every pivot pays; Disrupt her Calls' stamina; answer the sweeper's set-up turn.
 

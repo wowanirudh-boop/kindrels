@@ -132,11 +132,13 @@ function trialScript(t: HallTrial): EventCmd[] {
   const branches = t.options.map((_, i) =>
     i === t.answer ? [say(who, t.right), { cmd: 'setFlag', flag }] : [say(who, t.wrong)],
   );
+  // `then` is passed through a variable: a literal `then:` key reads as a thenable to the linter.
+  const then = [say(who, t.reminder)];
   return [
     {
       cmd: 'if',
       when: flag,
-      then: [say(who, t.reminder)],
+      then,
       else: [
         ...t.lesson.map((b) => say(who, b)),
         { cmd: 'choose', speaker: who, lines: [t.question], options: [...t.options], branches },

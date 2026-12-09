@@ -122,12 +122,10 @@ describe('First Wilds hall trials', () => {
       const choose = top.else.find((c) => c.cmd === 'choose') as {
         branches: { cmd: string; flag?: string }[][];
       };
-      choose.branches.forEach((b, i) =>
-        expect(
-          b.some((c) => c.cmd === 'setFlag' && c.flag === trialReadFlag(t.town)),
-          `${t.town} ${i}`,
-        ).toBe(i === t.answer),
-      );
+      for (const [i, b] of choose.branches.entries()) {
+        const sets = b.some((c) => c.cmd === 'setFlag' && c.flag === trialReadFlag(t.town));
+        expect(sets, `${t.town} option ${i}`).toBe(i === t.answer);
+      }
       for (const box of [...t.lesson, t.right, t.wrong, t.reminder, [t.question], t.options]) {
         expect(box.length).toBeLessThanOrEqual(3);
         for (const line of box) expect([...line].length, line).toBeLessThanOrEqual(60);

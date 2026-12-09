@@ -87,7 +87,7 @@ export const FIRST_WILDS_HALLS: readonly FirstWildsHall[] = [
       },
       team: [
         { f: 'roastork', moves: ['searing-brand', 'magma-surge', 'steady-breath', 'furnace-breath'] },
-        { f: 'tombcarp', moves: ['hold-fast', 'soul-siphon', 'lingering-dread', 'phantom-surge'] },
+        { f: 'tombcarp', moves: ['hold-fast', 'soul-siphon', 'eerie-whisper', 'phantom-surge'] },
         { f: 'oasthatch', moves: ['searing-brand', 'magma-surge', 'blaze-rush', 'crushing-hug'] },
         { f: 'hexember', moves: ['steady-breath', 'searing-brand', 'quicksand-trap', 'magma-surge'] },
         { f: 'tektibun', moves: ['searing-brand', 'nebula-ray', 'magma-surge', 'pulsar-burst'] },
