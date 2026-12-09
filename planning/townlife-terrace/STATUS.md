@@ -83,6 +83,21 @@ Trainers moved for the new maps: Dena (Mistcloister, now at the moss court's edg
 (Saltstair, now on the east jetty), Petra (Mirrormere, now on the court stair). New trainers:
 `te-barley-bastian`, `te-glacier-orrin` (`trainers/routes.ts`).
 
+## Roadside healers (owner decision GDD v0.73)
+
+Base merged: `claude/integ-w37` @ b589d2f3. Three roadside healers (`T.healFolk`: they heal and
+never set the respawn), `TERRACE_ROADSIDE_HEALERS` in `world/scripts.ts`, bring every Terrace
+route tile within `LONG_STRETCH_STEPS` (110) of a heal:
+
+| Route | Healer | Where | Covers |
+|---|---|---|---|
+| Dustwind Plateau | Herders’ medic Sanna | The herders' camp mid-plateau (22, 18), on the open sand, off the grass | the whole dead-end plateau (was 158 steps) |
+| Icefall Pass | Climbers’ nurse Aksel | The rest ledge below the frozen falls (15, 24), a 14 × 2 open floor | the pass (was 152), and with it Prayer-Flag Ridge (124) and Glacier Lake (117) |
+| Barley Terraces | Field nurse Hanne | The gleaners' shelter at the lower field's east end (50, 22), a full-width row | the field's far corner (was 113) |
+
+`tests/sim/campaign/heal-coverage.test.ts`: Terrace's case unpinned (`it.fails` → `it`), green.
+`tests/sim/world/terrace-entry.test.ts` also lints the healers' lines.
+
 ## Layout patterns avoided
 
 The integrator's audit (main 9e8795e) found that halls sit in the top third with a straight path

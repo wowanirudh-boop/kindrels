@@ -70,6 +70,8 @@ export const AREA = defineArea({
     // Services, townsfolk and travellers (track ENTRY-terrace).
     { kind: 'npc', id: 'barley-herder', x: 40, y: 11, facing: 'down' },
     { kind: 'npc', id: 'route-climber', x: 8, y: 10, facing: 'down' },
+    // Roadside healer (owner decision v0.73): the gleaners' shelter at the lower field's end.
+    { kind: 'npc', id: 'field-healer', x: 50, y: 22, facing: 'down' },
     {
       kind: 'sign',
       id: 'route-sign',
