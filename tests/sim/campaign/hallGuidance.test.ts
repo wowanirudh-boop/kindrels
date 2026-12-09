@@ -15,12 +15,18 @@ import {
   hallReadiness,
   JUNIOR_RULE,
   lobbyLines,
+  lossLines,
   mainTypeOf,
+  matchupLine,
   preBattleLines,
+  SHORT_HANDED_ASK,
+  SHORT_HANDED_LEAVE,
+  SHORT_HANDED_OPTIONS,
   shortHanded,
 } from '../../../src/game/campaign/hallGuidance';
 import {
   catchPlaces,
+  confirmShortHanded,
   gameHallReadiness,
   HALL_LOBBY_COMMAND,
   hallLobbyTriggers,
@@ -145,10 +151,14 @@ describe('the lobby', () => {
     await run({ hall: 'iron-capital-metal' });
     const lines = said[0] ?? [];
     const ace = g.trainerTeamTop(metalHall().hallMasterId);
-    expect(lines[0]).toBe(`Foundry Hall. Metal master; recommended level ${ace}.`);
+    expect(
+      lines[0]?.startsWith(`Foundry Hall. Metal master; recommended level ${ace}. Strong against Metal: `),
+    ).toBe(true);
     expect(lines[1]).toBe('Only Kindrels caught in the Iron Capital may battle the master: you have 1.');
     expect(lines.some((l) => l.startsWith('Warning:'))).toBe(true);
-    expect(lines.at(-1)).toBe(JUNIOR_RULE);
+    expect(lines.at(-1)).toBe(
+      `${JUNIOR_RULE} The hall steward heals your team after each win against the hall’s other trainers. In the master’s battle you may use at most 2 items.`,
+    );
     // Short-handed: it says it again on the next entry; once enough, only the first entry speaks.
     await run({ hall: 'iron-capital-metal' });
     expect(said).toHaveLength(2);
@@ -169,7 +179,7 @@ describe('the lobby', () => {
     const junior = hall.juniorTrainerIds[0] as string;
     expect(g.battleParty({ kind: 'trainer', trainerIds: [junior] } as never)).toHaveLength(2);
     expect(g.battleParty({ kind: 'hall', trainerIds: [hall.hallMasterId] } as never)).toHaveLength(1);
-    expect(lobbyLines(gameHallReadiness(g, hall), [])).toContain(JUNIOR_RULE);
+    expect(lobbyLines(gameHallReadiness(g, hall), []).some((l) => l.startsWith(JUNIOR_RULE))).toBe(true);
   });
 });
 
@@ -213,5 +223,48 @@ describe('readiness', () => {
     );
     expect(goal.text).toBe('Win the crest at Foundry Hall.');
     expect(goal.detail?.startsWith(line)).toBe(true);
+  });
+});
+
+describe('the type warning, the leave offer and the loss words', () => {
+  it('names what beats the master type and what has no effect on it', () => {
+    const g = newGame();
+    const ghost = allHalls().find((h) => h.identity === 'ghost') as HallDef;
+    const r = gameHallReadiness(g, ghost);
+    expect(r.noEffect?.length, 'some type has no effect on ghost').toBeGreaterThan(0);
+    expect(matchupLine(r)).toMatch(/moves have no effect on Ghost Kindrels\./);
+    expect(lobbyLines(r, [])[0]).toContain(matchupLine(r) as string);
+  });
+
+  it('offers to leave when short-handed, and goes straight on when not', async () => {
+    const g = newGame();
+    const hall = metalHall();
+    g.setParty([kin(g, IRON)]);
+    const asked: string[][] = [];
+    const said: string[][] = [];
+    const ui = (pick: number) => ({
+      say: async (_s: unknown, l: readonly string[]) => void said.push([...l]),
+      choose: async (_s: unknown, l: readonly string[], o: readonly string[]) => {
+        asked.push([...l, ...o]);
+        return pick;
+      },
+    });
+    expect(await confirmShortHanded(gameHallReadiness(g, hall), ui(1) as never)).toBe(false);
+    expect(asked[0]).toEqual([SHORT_HANDED_ASK, ...SHORT_HANDED_OPTIONS]);
+    expect(said[0]).toEqual([SHORT_HANDED_LEAVE]);
+    expect(await confirmShortHanded(gameHallReadiness(g, hall), ui(0) as never)).toBe(true);
+    g.setParty(Array.from({ length: 8 }, () => kin(g, IRON)));
+    expect(await confirmShortHanded(gameHallReadiness(g, hall), ui(1) as never)).toBe(true);
+    expect(asked).toHaveLength(2);
+  });
+
+  it('after a loss, points to trainers for XP, names what beats the type, and the count when short', () => {
+    const g = newGame();
+    const hall = metalHall();
+    g.setParty([kin(g, IRON)]);
+    const lines = lossLines(gameHallReadiness(g, hall));
+    expect(lines[0]).toContain('give far more XP than wild Kindrels');
+    expect(lines[1]).toMatch(/^Strong against Metal: /);
+    expect(lines[2]).toMatch(/^And catch more in the Iron Capital: only 1 of yours may battle me/);
   });
 });

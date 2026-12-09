@@ -8,14 +8,25 @@
  *   player is short-handed (the warning matters on every retry; the rest would be noise).
  * - The master's challenge repeats the rule and the warning (`hallPreBattleLines`).
  */
-import type { RegionId, TypeId } from '../../contracts/ids';
+import { type RegionId, TYPE_IDS, type TypeId } from '../../contracts/ids';
 import type { HallDef } from '../../contracts/trainer';
+import { KIND_RULES } from '../../engine/battle/features/presets';
 import { effectiveness } from '../../engine/battle/types';
 import type { SliceGame } from '../slice/game';
 import { STARTER_FLAG } from '../slice/world';
 import { contentAreaSources } from '../world/areas';
 import type { CampaignDeps } from './deps';
-import { type HallReadiness, hallReadiness, lobbyLines, preBattleLines, shortHanded } from './hallGuidance';
+import {
+  type HallReadiness,
+  hallReadiness,
+  lobbyLines,
+  lossLines,
+  preBattleLines,
+  SHORT_HANDED_ASK,
+  SHORT_HANDED_LEAVE,
+  SHORT_HANDED_OPTIONS,
+  shortHanded,
+} from './hallGuidance';
 import { hallDef, hallName, hallWonFlag } from './halls';
 import { allHalls, regionPack } from './regions';
 
@@ -44,7 +55,7 @@ export function hallLobbyTriggers(): {
 /** The hall's readiness facts for this save. */
 export function gameHallReadiness(g: SliceGame, hall: HallDef, areaName?: string): HallReadiness {
   const team = g.trainerTeam(hall.hallMasterId);
-  return hallReadiness(
+  const r = hallReadiness(
     hall,
     {
       hall: areaName ?? hallName(hall),
@@ -54,6 +65,47 @@ export function gameHallReadiness(g: SliceGame, hall: HallDef, areaName?: string
     g.party(),
     g.stored(),
   );
+  const cap = KIND_RULES.hall.itemPolicy;
+  return {
+    ...r,
+    ...(r.mainType ? typeMatchups(g.db.typeChart, r.mainType) : {}),
+    ...(cap.kind === 'capped' ? { itemCap: cap.perBattle } : {}),
+  };
+}
+
+/** Attack types that do 2× or more to `t`, and those with no effect on it, in type order. */
+export function typeMatchups(
+  chart: SliceGame['db']['typeChart'],
+  t: TypeId,
+): { strongVs: TypeId[]; noEffect: TypeId[] } {
+  const strongVs: TypeId[] = [];
+  const noEffect: TypeId[] = [];
+  for (const a of TYPE_IDS) {
+    const m = effectiveness(chart, a, [t]);
+    if (m >= 2) strongVs.push(a);
+    else if (m === 0) noEffect.push(a);
+  }
+  return { strongVs, noEffect };
+}
+
+/**
+ * Before the master's challenge when short-handed: asks whether to challenge now; true to go on.
+ * (speedrun-first-wilds: with one eligible Kindrel, say so plainly and offer to leave.)
+ */
+export async function confirmShortHanded(
+  r: HallReadiness,
+  ui: Pick<CampaignDeps['ui'], 'say' | 'choose'>,
+): Promise<boolean> {
+  if (!shortHanded(r)) return true;
+  const pick = await ui.choose(undefined, [SHORT_HANDED_ASK], [...SHORT_HANDED_OPTIONS], 1, { guard: true });
+  if (pick === 0) return true;
+  await ui.say(undefined, [SHORT_HANDED_LEAVE]);
+  return false;
+}
+
+/** The master's words after a loss: where XP is, what beats the type, and the count if short. */
+export function hallLossLines(g: SliceGame, hall: HallDef): string[] {
+  return lossLines(gameHallReadiness(g, hall));
 }
 
 let habitatAreas: Map<string, { name: string; regionId: string; kind?: string }[]> | null = null;

@@ -47,6 +47,12 @@ export interface HallReadiness {
   storedEligible: number;
   /** Eligible party members still able to battle. */
   eligibleAble: number;
+  /** Attack types that do 2× or more to the main type (filled by the game from the type chart). */
+  strongVs?: readonly TypeId[];
+  /** Attack types that have no effect on the main type. */
+  noEffect?: readonly TypeId[];
+  /** Items the master's battle allows (the hall preset's cap), when capped. */
+  itemCap?: number;
 }
 
 /** A type id as a word: `metal` → `Metal`. */
@@ -128,9 +134,61 @@ export function readinessLine(r: Pick<HallReadiness, 'mainType' | 'recommended'>
   return `${type}; recommended level ${r.recommended}.`;
 }
 
+/**
+ * What beats the master's type and what it shrugs off (speedrun-fjord: no warning that Normal
+ * moves do nothing in the Ghost hall), or null with no main type.
+ */
+export function matchupLine(r: Pick<HallReadiness, 'mainType' | 'strongVs' | 'noEffect'>): string | null {
+  if (!r.mainType) return null;
+  const parts: string[] = [];
+  if (r.strongVs?.length)
+    parts.push(`Strong against ${typeWord(r.mainType)}: ${listOf(r.strongVs.map(typeWord))}.`);
+  if (r.noEffect?.length)
+    parts.push(
+      `${listOf(r.noEffect.map(typeWord))} moves have no effect on ${typeWord(r.mainType)} Kindrels.`,
+    );
+  return parts.length ? parts.join(' ') : null;
+}
+
+/** How the hall treats the team: the steward heals after each junior; items are capped for the master. */
+export function hallCareLine(r: Pick<HallReadiness, 'itemCap'>): string {
+  const items =
+    r.itemCap !== undefined ? ` In the master’s battle you may use at most ${r.itemCap} items.` : '';
+  return `The hall steward heals your team after each win against the hall’s other trainers.${items}`;
+}
+
 /** The lobby's lines on entering a hall whose crest is not yet won. */
 export function lobbyLines(r: HallReadiness, places: readonly string[]): string[] {
-  return [`${r.hall}. ${readinessLine(r)}`, eligibilityLine(r), ...shortHandedLines(r, places), JUNIOR_RULE];
+  const m = matchupLine(r);
+  return [
+    `${r.hall}. ${readinessLine(r)}${m ? ` ${m}` : ''}`,
+    eligibilityLine(r),
+    ...shortHandedLines(r, places),
+    `${JUNIOR_RULE} ${hallCareLine(r)}`,
+  ];
+}
+
+/** The question asked when short-handed: challenge now, or leave and catch more. */
+export const SHORT_HANDED_ASK = 'Challenge the master anyway?';
+export const SHORT_HANDED_OPTIONS = ['Challenge now', 'Not yet'] as const;
+export const SHORT_HANDED_LEAVE = 'Come back with more Kindrels caught here. The hall will wait.';
+
+/**
+ * What the master says after a loss (speedrun-fjord, -tidewater: "Train and come back" said not
+ * what or where): trainers give far more XP than wild Kindrels, what beats the type, and the
+ * local-capture count when short-handed.
+ */
+export function lossLines(r: HallReadiness): string[] {
+  const lines = [
+    'Train and come back. Trainers on the roads, and the other trainers in this hall, give far more XP than wild Kindrels.',
+  ];
+  const m = matchupLine(r);
+  if (m) lines.push(m);
+  if (shortHanded(r))
+    lines.push(
+      `And catch more in the ${r.region}: only ${r.eligible} of yours may battle me, and I field ${r.teamSize}.`,
+    );
+  return lines;
 }
 
 /** The lines said just before the master's challenge (the rule again, and the warning if short). */

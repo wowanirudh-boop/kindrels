@@ -30,7 +30,14 @@ import { registerTrainers } from '../world/render/actors/stage';
 import { trainerInfo } from '../world/render/actors/trainerIndex';
 import { deskTriggers, registerDesk } from './desk';
 import { gradeHallWin, gradeLines, hallGradeFlag, hallTeamTop, recommendedLine } from './hallGrade';
-import { hallLobbyTriggers, hallPreBattleLines, registerHallLobby } from './hallLobby';
+import {
+  confirmShortHanded,
+  gameHallReadiness,
+  hallLobbyTriggers,
+  hallLossLines,
+  hallPreBattleLines,
+  registerHallLobby,
+} from './hallLobby';
 import { crestCount, crestName, hallDef, hallRefusal, hallsComplete, hallWonFlag } from './halls';
 import { allHabitats, allRegionQuests, hallOfTrainer as hallOf, regionPack, regionPacks } from './regions';
 import { registerTownLife } from './townlife';
@@ -142,11 +149,13 @@ export function registerHallCommand(d: CampaignDeps): void {
     // The local-capture rule with the player's count, and the warning when short-handed (track
     // FIX-GUIDANCE), said with the recommended level before the challenge.
     await ui.say(undefined, [recommendedLine(masterAce), ...hallPreBattleLines(g, hall)]);
+    // Short-handed: say it plainly and offer to leave (track FIX-GUIDANCE).
+    if (!(await confirmShortHanded(gameHallReadiness(g, hall), ui))) return;
     await ui.say(speaker, master.intro);
     const teamTop = hallTeamTop(hall, g.party());
     const r = await s.trainerBattle(hall.hallMasterId, 'hall', hall.format);
     if (r !== 'won') {
-      await ui.say(speaker, ['Train and come back. The hall will be here.']);
+      await ui.say(speaker, hallLossLines(g, hall));
       return;
     }
     s.scripts.setFlag(hallWonFlag(hall.id), true);

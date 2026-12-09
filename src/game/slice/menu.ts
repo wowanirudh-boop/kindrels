@@ -402,7 +402,7 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
   const glossaryView = () => {
     const body = h(
       'dl',
-      { class: 'kr-glossary', dataset: { slice: 'glossary' }, tabindex: '0' },
+      { class: 'kr-glossary', dataset: { slice: 'glossary-list' }, tabindex: '0' },
       ...glossaryEntries().flatMap((t) => [
         h('dt', { dataset: { term: t.id } }, t.term),
         h('dd', {}, t.line),
