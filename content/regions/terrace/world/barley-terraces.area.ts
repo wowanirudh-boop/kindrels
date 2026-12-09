@@ -41,9 +41,9 @@ export const AREA = defineArea({
     '#.llllllllllllllllllllllll____llllllllllllllllllllllll.#',
     '#..........................__..........................#',
     '#...,,,,,,,,,,,,,,,,.......__.....,,,,,,,,,,,,,,,,.....#',
-    '#...,,,,,,,,,,,,,,,,.......__.....,,,,,,,,,,,,,,,,.T...#',
-    '#..T,,,,,,,,,,,,,,,,.......T.....T,,,,,,,,,,,,,,,,.....#',
-    '#...,,,,,,,,,,,,,,,,......TT...........................#',
+    '#...,,,,,,,,,,,,,,,,.......__.....,,,,,,,,,,,,,,,,.T..##',
+    '#..T,,,,,,,,,,,,,,,,.......T.....T,,,,,,,,,,,,,,,,...###',
+    '#...,,,,,,,,,,,,,,,,......TT........................####',
     '########################################################',
   ],
   seams: [
@@ -67,11 +67,10 @@ export const AREA = defineArea({
     pickup(2, 9, 'rime-crystal'),
     pickup(40, 22, 'field-orb', { qty: 2 }),
     pickup(54, 1, 'field-orb', { hidden: true }),
+    // Track TOWNLIFE-terrace: a rockfall fills the field's far south-east corner (heal coverage, v0.73).
     // Services, townsfolk and travellers (track ENTRY-terrace).
     { kind: 'npc', id: 'barley-herder', x: 40, y: 11, facing: 'down' },
     { kind: 'npc', id: 'route-climber', x: 8, y: 10, facing: 'down' },
-    // Roadside healer (owner decision v0.73): the gleaners' shelter at the lower field's end.
-    { kind: 'npc', id: 'field-healer', x: 50, y: 22, facing: 'down' },
     {
       kind: 'sign',
       id: 'route-sign',

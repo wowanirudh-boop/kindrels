@@ -735,13 +735,6 @@ export const TERRACE_TOWNSFOLK: readonly TownTrigger[] = [
  */
 export const TERRACE_ROADSIDE_HEALERS: readonly TownTrigger[] = [
   T.healFolk(
-    'barley-terraces',
-    'field-healer',
-    'Field nurse Hanne',
-    ['Long rows, hot sun. Let your team sit in the shade.'],
-    ['There. Stepvale’s mending house is back west.'],
-  ),
-  T.healFolk(
     'dustwind-plateau',
     'camp-healer',
     'Herders’ medic Sanna',

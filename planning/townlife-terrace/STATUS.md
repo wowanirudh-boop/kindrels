@@ -85,7 +85,7 @@ Trainers moved for the new maps: Dena (Mistcloister, now at the moss court's edg
 
 ## Roadside healers (owner decision GDD v0.73)
 
-Base merged: `claude/integ-w37` @ b589d2f3. Three roadside healers (`T.healFolk`: they heal and
+Base merged: `claude/integ-w37` @ b589d2f3. Two roadside healers (`T.healFolk`: they heal and
 never set the respawn), `TERRACE_ROADSIDE_HEALERS` in `world/scripts.ts`, bring every Terrace
 route tile within `LONG_STRETCH_STEPS` (110) of a heal:
 
@@ -93,10 +93,23 @@ route tile within `LONG_STRETCH_STEPS` (110) of a heal:
 |---|---|---|---|
 | Dustwind Plateau | Herders’ medic Sanna | The herders' camp mid-plateau (22, 18), on the open sand, off the grass | the whole dead-end plateau (was 158 steps) |
 | Icefall Pass | Climbers’ nurse Aksel | The rest ledge below the frozen falls (15, 24), a 14 × 2 open floor | the pass (was 152), and with it Prayer-Flag Ridge (124) and Glacier Lake (117) |
-| Barley Terraces | Field nurse Hanne | The gleaners' shelter at the lower field's east end (50, 22), a full-width row | the field's far corner (was 113) |
+
+Barley Terraces was 113 steps only at its far south-east corner (6 tiles). A healer there
+failed the heal-hint check (from the route's entry, Stepvale's mending house is nearer) and
+would have changed the first leg's balance, so instead a rockfall (rock tiles) now fills that
+corner; the farthest tile is within 110.
 
 `tests/sim/campaign/heal-coverage.test.ts`: Terrace's case unpinned (`it.fails` → `it`), green.
 `tests/sim/world/terrace-entry.test.ts` also lints the healers' lines.
+
+Shared tool fix: `tools/balance/naive.ts` `firstLeg().medicBefore` counted every placed trainer
+in any area with a roadside healer, so any region's late-route healer broke
+`tests/sim/balance/starwell-first-hall.test.ts` ("other regions have no route medic"). It now
+counts only the first leg's route trainers, which is what its doc comment and the Starwell test
+mean. Starwell's dune medic is still found; the other regions' first legs still have none.
+
+Pre-existing, not this track's: `tests/sim/no-grind/no-grind.test.ts` ("Masterful at 42 of
+47") fails on `claude/integ-w37` @ b589d2f3 itself (41 of 42), with or without these changes.
 
 ## Layout patterns avoided
 

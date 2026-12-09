@@ -175,8 +175,13 @@ export function firstLeg(regionId: RegionId): {
       )
       .map((t) => String(t.areaId)),
   );
+  // Only the first leg's route trainers count: a roadside healer on a later route (owner decision
+  // v0.73) does not change the first leg's numbers.
+  const firstLegIds = new Set(route.map((t) => t.id as string));
   const medicBefore = new Set(
-    pack.placements.filter((p) => medicAreas.has(p.areaId as string)).map((p) => p.trainerId as string),
+    pack.placements
+      .filter((p) => medicAreas.has(p.areaId as string) && firstLegIds.has(p.trainerId as string))
+      .map((p) => p.trainerId as string),
   );
   return { route, hall, habitats, medicBefore };
 }
