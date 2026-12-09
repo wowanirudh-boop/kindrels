@@ -25,6 +25,8 @@ const PINNED = new Set<string>([
   'terrace',
   'fjord',
   'iron-capital',
+  // GDD v0.74: First Wilds (advanced) fields eight at every hall; pinned until this check gives advanced regions eight.
+  'first-wilds',
 ]);
 
 const ctx = { k: 1, band: bandFor(1), difficulty: 'normal' as const, saveSeed: 1 };
