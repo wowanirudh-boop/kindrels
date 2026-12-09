@@ -13,6 +13,7 @@
 import type { TrainerId } from '../../../../src/contracts/ids';
 import type { TrainerDef } from '../../../../src/contracts/trainer';
 import { trainer, trainerIdOf } from './_helpers';
+import { applyDifficultyContent } from './difficulty';
 import { STARWELL_CHAMPIONSHIP_STORY } from './progress';
 
 const S = STARWELL_CHAMPIONSHIP_STORY;
@@ -109,40 +110,42 @@ export const STARWELL_COUNCIL: readonly TrainerDef[] = [
   }),
 ];
 
-export const STARWELL_CHAMPION: TrainerDef = trainer({
-  id: 'champion',
-  name: 'Soraya Vantis',
-  title: 'Champion of Starwell',
-  role: 'champion',
-  rel: [930, 930],
-  story: S,
-  classId: 'beastmaster',
-  ai: 'adaptive',
-  // Plan (LEADERS-starwell; `plan` below): Call tempo. A champion's kit carries every Call and two
-  // combos per Kindrel; Lampip's healing (Calm Pendant) and Brace keep the team in front in a
-  // long battle. Counter: Disrupt the charged combo, punish a Brace turn, spend stamina well.
-  archetype: 'call tempo',
-  plan: {
-    archetype: 'callDriven',
-    lead: 'jemscope',
-    winCondition: ['jemscope', 'rusefist'],
-    keyMoves: ['star-alignment', 'iron-stance', 'radiant-mend', 'goad'],
-    keyCalls: ['brace', 'rally', 'focus', 'disrupt'],
-    switchRule: 'preserveWinCondition',
-    counter:
-      'Disrupt her charged combos, punish a Brace turn by setting up or switching, and spend stamina well.',
-  },
-  team: [
-    { family: 'jemscope', held: 'astra-charm' },
-    { family: 'rusefist', held: 'fighting-charm' },
-    { family: 'galafin', held: 'water-charm' },
-    { family: 'glimbush', held: 'sight-lens' },
-    { family: 'heedkit', held: 'whetstone-chip' },
-    { family: 'lampip', held: 'calm-pendant' },
-  ],
-  intro: 'Every star in this sky fell from somewhere. Show me where you came from.',
-  defeat: 'You earned that. Nobody gave it to you. Welcome to the top of the desert.',
-});
+export const STARWELL_CHAMPION: TrainerDef = applyDifficultyContent(
+  trainer({
+    id: 'champion',
+    name: 'Soraya Vantis',
+    title: 'Champion of Starwell',
+    role: 'champion',
+    rel: [930, 930],
+    story: S,
+    classId: 'beastmaster',
+    ai: 'adaptive',
+    // Plan (LEADERS-starwell; `plan` below): Call tempo. A champion's kit carries every Call and two
+    // combos per Kindrel; Lampip's healing (Calm Pendant) and Brace keep the team in front in a
+    // long battle. Counter: Disrupt the charged combo, punish a Brace turn, spend stamina well.
+    archetype: 'call tempo',
+    plan: {
+      archetype: 'callDriven',
+      lead: 'jemscope',
+      winCondition: ['jemscope', 'rusefist'],
+      keyMoves: ['star-alignment', 'iron-stance', 'radiant-mend', 'goad'],
+      keyCalls: ['brace', 'rally', 'focus', 'disrupt'],
+      switchRule: 'preserveWinCondition',
+      counter:
+        'Disrupt her charged combos, punish a Brace turn by setting up or switching, and spend stamina well.',
+    },
+    team: [
+      { family: 'jemscope', held: 'astra-charm' },
+      { family: 'rusefist', held: 'fighting-charm' },
+      { family: 'galafin', held: 'water-charm' },
+      { family: 'glimbush', held: 'sight-lens' },
+      { family: 'heedkit', held: 'whetstone-chip' },
+      { family: 'lampip', held: 'calm-pendant' },
+    ],
+    intro: 'Every star in this sky fell from somewhere. Show me where you came from.',
+    defeat: 'You earned that. Nobody gave it to you. Welcome to the top of the desert.',
+  }),
+);
 
 /** The championship's `councilIds` and `championId`. */
 export const STARWELL_COUNCIL_IDS: readonly TrainerId[] = STARWELL_COUNCIL.map((t) => t.id);

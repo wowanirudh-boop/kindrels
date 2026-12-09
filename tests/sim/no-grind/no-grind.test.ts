@@ -120,7 +120,6 @@ describe('the arrival checks on every difficulty', () => {
     'hard content iron-capital',
     'master natural sky-shelf',
     'master natural iron-capital',
-    'master content starwell',
     'master content sky-shelf',
     'master content iron-capital',
   ]);
