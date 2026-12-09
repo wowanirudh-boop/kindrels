@@ -47,7 +47,17 @@ describe('Starwell first hall (naive first-time player, k = 0)', () => {
     for (const id of ['starwell-dunes-runner', 'starwell-dunes-sand-skier', 'starwell-dunes-oasis-angler'])
       expect(medicBefore.has(id), id).toBe(true);
     // Other regions have no route medic: their numbers do not move.
-    for (const r of ['tidewater', 'terrace', 'fjord', 'canopy'] as RegionId[])
+    for (const r of ['tidewater', 'terrace', 'fjord'] as RegionId[])
       expect(firstLeg(r).medicBefore.size, r).toBe(0);
+    // Canopy's roadside healer (owner decision v0.73) stands on Broadgrass Savanna, past the first
+    // hall: she rests the team before the savanna trainers, and the first leg's numbers do not move.
+    const canopy = firstLeg('canopy' as RegionId);
+    expect([...canopy.medicBefore].sort()).toEqual([
+      'canopy-savanna-burner',
+      'canopy-savanna-herder',
+      'canopy-savanna-kiteflyer',
+      'canopy-savanna-wrestler',
+    ]);
+    for (const t of canopy.route) expect(canopy.medicBefore.has(t.id as string), t.id).toBe(false);
   });
 });
