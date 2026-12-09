@@ -54,13 +54,13 @@ export const IRON_CAPITAL_LEADER_PLANS: readonly LeaderPlan[] = [
   p(
     'ic-hall-metal-kessel',
     'entry hazards',
-    'Jagged Ground first, then metal walls with Plate Up and heals: every switch bleeds.',
+    'Jagged Ground first, then metal walls with Barrier, Plate Up and heals: every switch bleeds.',
     'Lead with your answer, switch only with purpose, hit the soft special side; airborne Kindrels skip caltrops.',
     {
       archetype: 'hazards',
       lead: 'ridgetusk',
       win: ['lodestride', 'turrivet'],
-      keyMoves: ['jagged-ground', 'plate-up', 'quicksand-trap', 'steady-breath'],
+      keyMoves: ['jagged-ground', 'bulwark-plating', 'plate-up', 'quicksand-trap'],
       keyCalls: ['brace'],
     },
   ),
