@@ -14,7 +14,54 @@ Branch `claude/leaders-terrace`, on main 9e8795e with `claude/leaders-core` (565
   - `tests/sim/regions/terrace/leaders.test.ts`: kits, plans, weather zones, trials (lint, box sizes, rewards, flag), and a CI skill-gap sample.
   - `tests/e2e/world/terrace-halls.spec.ts`: each hall's trial in the browser, on all three projects.
 
-## Measured
+## Eight per master (GDD v0.71, owner decision)
+
+Every Terrace hall master now fields eight, at the approved levels: no level offsets added or removed; Saltstair keeps the offsets it had on main. Members added, each fitting the plan:
+
+| Hall | Added |
+|---|---|
+| Stepvale | drumspade (heal and sleep) |
+| Mistcloister | dynaflit, dartmite, dimnook (each learns a set-up move: Battle Cry, Burnish or Swarm Signal) |
+| Icefall | frostbur, drippoda, delfkid (speed drops, Frost Armour, Shard Scatter) |
+| Ropehang | fenstilt as fengale (air, Favouring Wind), dunlurk (Favouring Wind, Buffeting Wind) |
+| Cinder | dashember (fire, Searing Brand), aurapuff (a light special attacker the heat does not halve) |
+| Saltstair | ferrumble (metal, Quick Step) |
+
+Every added family is under the 12-trainer cap. Terrace's overlap count stays at 67, the baseline. Two picks were swapped for this:
+- fanemoth gave way to dimnook;
+- fifecada gave way to ferrumble.
+
+Both had made route trainer Anouk overlap.
+
+### Skill gap with eight (k = 1, 24 paired runs, hall weather; columns as below)
+
+| Leader | Masher (random) | Masher +5 | Tier 4 (random) | Masher (counter) | Tier 4 (counter) | Masher, no plan | Tier 4 counter, no plan |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Marta Selkirk (hall 1) | **42%** | 100% | 88% | 96% | **100%** | 42% | 100% |
+| Sorrel Vane | **13%** | 38% | 29% | 58% | **83%** | 4% | 83% |
+| Ruta Kell | **4%** | 21% | 13% | 83% | **100%** | 0% | 100% |
+| Wil Harrow | **0%** | 0% | 46% | 0% | **79%** | 0% | 88% |
+| Hesper Coale | **0%** | 33% | 17% | 0% | **75%** | 0% | 63% |
+| Corin Vasque | 58% | 75% | 88% | 83% | **100%** | 54% | 100% |
+| Halvard Ness | **21%** | 75% | 75% | 67% | **100%** | 13% | 96% |
+| Tomas Hallin (champion) | 79% | 96% | 96% | 100% | **100%** | 88% | 96% |
+
+**Against the targets:**
+- **Tier 4 (counter team):** at least 75% against every leader, so met everywhere.
+- **Masher, met:** six leaders, including Marta against hall 1's 50%. Stepvale and Mistcloister moved from expected failures back to plain tests.
+- **Masher, still open (pinned with `it.fails`):**
+  - **Corin:** 58%.
+  - **Tomas:** 79%. The champion is unchanged by v0.71.
+
+### Conflict: no-grind arrival check (needs a ruling)
+
+`tests/sim/no-grind/no-grind.test.ts` now fails, from eight-member masters alone. Natural route XP now includes the larger master teams, so:
+- the player reaches Cinder at 62, not 61, against an ace of 55 (Masterful to Solid);
+- the player reaches Saltstair at 74, not 72, against an ace of 60. That is Overpowered, past the Solid limit of 12 over.
+
+Masterful falls from 42 to 41 of 47. Without changing levels, held items or the plan's members, the only lever left is lower-XP species for the added members. The 2-level gap at hall 6 is larger than that lever. The test was not touched. This is the owner's v0.71 rule against the v0.70 arrival band, and the other regions' masters going to eight will push the same way.
+
+## Measured before v0.71 (masters of 5–7)
 
 LEADERS-CORE's harness convention (integrator ruling, 2026-12-09), with each hall's standing weather (`tests/sim/regions/terrace/skillGapTerrace.ts`):
 - the player fields a party of 8;
@@ -71,5 +118,3 @@ Run at k = 1 (the band the balance harness plays the Terrace at), 24 paired batt
 4. **Weather and hazard moves arrive late.** Sun Call, Thread Trap and Hollowing Gaze are not learned by k = 4. The Cinder and Icefall plans rely on the hall weather and Shard Scatter instead.
 5. **Hold Fast.** Both the NPC and the tier-4 player overuse Hold Fast (hundreds of uses per few battles in traces). Plans here avoid it as a key move except for Ropehang. That is for the AI owner.
 6. **The council** was left to LEADERS-CORE (its plans apply to the Terrace council unchanged).
-
-`npm run check` on the final commit: 302 files, 4886 tests passed, 4 expected failures (3 of them this track's open masher cases), 0 failed.
