@@ -49,6 +49,8 @@ export const AREA = defineArea({
     { id: 'adit-stair', x: 37, y: 4, exit: 'down', to: { areaId: 'quarry-track', warpId: 'adit-stair' } },
   ],
   objects: [
+    // TOWNLIFE: Kolja, hiding his Kindrel from the draw past the dark galleries.
+    { kind: 'npc', id: 'mines-lost-miner', x: 38, y: 20, facing: 'left' },
     // NPC-REGION: living NPCs and pickups.
     pickup(2, 19, 'remedy-tonic'),
     pickup(2, 25, 'summit-orb', { hidden: true }),

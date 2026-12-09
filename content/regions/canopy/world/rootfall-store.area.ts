@@ -1,5 +1,5 @@
-/** Rootfall's store (track WD-CANOPY): the shared interior, with a regular by the west shelves. */
+/** Rootfall's store (track TOWNLIFE-canopy): the town's own room, planned in `./rooms.ts`. */
 import { defineArea } from '../../../_lib';
-import { canopyStore } from './store-regular';
+import { ROOTFALL_STORE } from './rooms';
 
-export const AREA = defineArea(canopyStore('rootfall', 'Rootfall'));
+export const AREA = defineArea(ROOTFALL_STORE);

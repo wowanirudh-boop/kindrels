@@ -43,12 +43,11 @@ async function settleWorld(page: Page): Promise<void> {
     const v = await page.evaluate(() => ({
       busy: window.__kindrelsPlay?.state().busy ?? true,
       box: !!document.querySelector('.kr-textbox'),
-      entry: !!document.querySelector('[data-moment="entry-continue"]'),
-      nickname: !!document.querySelector('[data-moment="nickname-skip"]'),
+      caught: !!document.querySelector('[data-moment="catch-continue"]'),
       moment: !!document.querySelector('[data-moment]'),
     }));
-    if (v.entry) await page.locator('[data-moment="entry-continue"]').click();
-    else if (v.nickname) await page.locator('[data-moment="nickname-skip"]').click();
+    // The catch summary (FIX-DIALOGUE): Continue, no nickname.
+    if (v.caught) await page.locator('[data-moment="catch-continue"]').click();
     else if (v.moment) return;
     else if (!v.busy && !v.box) return;
     else if (v.box) await page.keyboard.press('Enter');
@@ -83,11 +82,15 @@ async function fightToCatch(page: Page): Promise<void> {
   for (let t = 0; t < 40; t++) {
     await page
       .locator(
-        '.kb-commands [data-opt="fight"], .kb-commands [data-opt="continue"], .kb-commands [data-opt^="bench:"], .kb-grow__panel',
+        '.kb-commands [data-opt="fight"], .kb-commands [data-opt="continue"], .kb-commands [data-opt^="bench:"], .kb-grow__panel, [data-moment="catch-continue"]',
       )
       .first()
       .waitFor(SLOW);
-    if ((await page.locator('.kb-grow__panel').count()) || (await cmd(page, '="continue"').count())) return;
+    if (
+      (await page.locator('.kb-grow__panel, [data-moment="catch-continue"]').count()) ||
+      (await cmd(page, '="continue"').count())
+    )
+      return;
     // A faint: send in the first able Kindrel.
     const bench = page.locator('.kb-commands [data-opt^="bench:"]:not([aria-disabled="true"])');
     if (await bench.count()) {
@@ -117,7 +120,12 @@ async function finishBattle(page: Page): Promise<void> {
     if (!(await panel.count())) break;
     await panel.locator('.kr-btn--primary').click();
   }
-  await cmd(page, '="continue"').click(SLOW);
+  // A catch ends into its summary, with no result card (FIX-DIALOGUE); `settleWorld` closes it.
+  await page
+    .locator('.kb-commands [data-opt="continue"], [data-moment="catch-continue"]')
+    .first()
+    .waitFor(SLOW);
+  if (await cmd(page, '="continue"').count()) await cmd(page, '="continue"').click(SLOW);
   await expect.poll(async () => (await play(page))?.inBattle, SLOW).toBe(false);
 }
 

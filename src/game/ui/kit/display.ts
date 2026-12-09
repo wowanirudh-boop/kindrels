@@ -234,6 +234,11 @@ export function kindrelPicker(o: {
   entries: readonly KindrelPreview[];
   filter?: (uid: string) => string | null;
   onPick: (uid: string) => void;
+  /**
+   * The Kindrel's picture (FIX-MENUS: the item target picker showed placeholder shapes while the
+   * party screen showed the real art). Default: the flat placeholder.
+   */
+  portrait?: (k: KindrelPreview, sizeDp: number) => HTMLElement;
 }): HTMLElement {
   const cards = o.entries.map((k) => {
     const reason = o.filter?.(k.uid) ?? null;
@@ -246,7 +251,7 @@ export function kindrelPicker(o: {
         'aria-disabled': reason ? 'true' : undefined,
         'aria-describedby': reason ? reasonId : undefined,
       },
-      kindrelPortrait(k, 56),
+      o.portrait ? o.portrait(k, 56) : kindrelPortrait(k, 56),
       h(
         'span',
         { class: 'kr-kcard__text' },

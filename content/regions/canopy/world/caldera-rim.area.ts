@@ -52,6 +52,8 @@ export const AREA = defineArea({
   ],
   seams: [{ edge: 'left', areaId: 'frostcap-ascent', offset: -2, range: [10, 14] }],
   objects: [
+    // TOWNLIFE-canopy: the vent-keeper's apprentice, by the ash nests.
+    { kind: 'npc', id: 'caldera-apprentice', x: 44, y: 10, facing: 'up' },
     // NPC-REGION: living NPCs, pickups.
     pickup(50, 1, 'ember-orb', { qty: 2 }),
     pickup(3, 27, 'rekindle-spark', { hidden: true }),

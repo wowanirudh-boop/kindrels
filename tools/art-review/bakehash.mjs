@@ -18,10 +18,10 @@ try {
   const h = mod.bakeHashes();
   writeFileSync(
     resolve(process.argv[2]),
-    Object.entries(h)
+    `${Object.entries(h)
       .sort()
       .map(([k, v]) => `${k}\t${v}`)
-      .join('\n') + '\n',
+      .join('\n')}\n`,
   );
   console.log(Object.keys(h).length, 'forms');
 } finally {

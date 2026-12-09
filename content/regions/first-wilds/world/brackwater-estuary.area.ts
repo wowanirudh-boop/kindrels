@@ -71,6 +71,9 @@ export const AREA = defineArea({
     // A catalyst find (track EVO): echo-shell for a catalyst evolution of a family living here.
     pickup(9, 24, 'echo-shell'),
     pickup(58, 2, 'rekindle-spark', { hidden: true }),
+    // Track TOWNLIFE-first-wilds: the route event.
+    { kind: 'npc', id: 'brackwater-ferry-keeper', x: 27, y: 14, facing: 'right' },
+    { kind: 'sign', id: 'ferry-sign', x: 26, y: 18, text: 'Reedmouth ferry. Mooring rope: cut.' },
   ],
   habitats: [
     { habitatId: 'brackwater-channel', rect: [28, 1, 5, 34] },

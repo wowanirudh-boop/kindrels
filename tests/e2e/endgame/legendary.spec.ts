@@ -88,6 +88,11 @@ test('a legendary site is reached by a test start and its battle plays', async (
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  // These tests check the expedition and the legendary site, not the battle staging: play with the player's own
+  // "skip animations" and instant-text preferences so the approach battles fit the time limit on CI.
+  await page.addInitScript(() => {
+    localStorage.setItem('kindrels.prefs.v1', JSON.stringify({ battleSpeed: 'skip', textSpeed: 3 }));
+  });
   await page.goto(`/?test=1&speed=0&endgame=1&expedition=${SLOT}`);
   await page.locator('[data-title="new"]').click(SLOW);
   await page.waitForFunction(() => !!window.__kindrelsStory, null, SLOW);

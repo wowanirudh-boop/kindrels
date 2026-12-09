@@ -55,6 +55,7 @@ export const KIT_CSS = `
 .kr-seg__opt{min-height:var(--kr-hit);min-width:var(--kr-hit);display:inline-flex;align-items:center;justify-content:center;padding:0 ${dp(12)};background:var(--kr-card)}
 .kr-seg__opt+.kr-seg__opt{border-left:var(--kr-line-w) solid var(--kr-ink)}
 .kr-seg__opt[aria-checked="true"]{background:var(--kr-ink);color:var(--kr-paper);font-weight:700}
+.kr-seg__opt[aria-checked="true"]::before{content:"✓";margin-right:${dp(6)}}
 .kr-slider{display:inline-flex;align-items:center;gap:${dp(12)};min-height:var(--kr-hit);min-width:${dp(200)};touch-action:none;cursor:pointer;border-radius:${dp(8)};padding:0 ${dp(8)}}
 .kr-slider__track{position:relative;flex:1;height:${dp(8)};border-radius:${dp(4)};background:var(--kr-paper-deep);border:1px solid var(--kr-line)}
 .kr-slider__fill{position:absolute;inset:0 auto 0 0;background:var(--kr-accent);border-radius:inherit}
@@ -125,7 +126,9 @@ export const KIT_CSS = `
 .kr-overlay>*{pointer-events:auto}
 .kr-scrim{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:max(var(--kr-safe-top),${dp(12)}) max(var(--kr-safe-right),${dp(12)}) max(var(--kr-safe-bottom),${dp(12)}) max(var(--kr-safe-left),${dp(12)})}
 .kr-scrim__shade{position:absolute;inset:0;background:var(--kr-scrim);opacity:calc(var(--kr-alpha) * .7)}
-.kr-dialog,.kr-sheet{position:relative;background:var(--kr-paper);border:var(--kr-line-w) solid var(--kr-ink);border-radius:${dp(14)};padding:${dp(16)};display:flex;flex-direction:column;gap:${dp(12)};max-height:100%;overflow:auto;width:min(100%,${dp(520)})}
+.kr-dialog,.kr-sheet{position:relative;background:var(--kr-paper);border:var(--kr-line-w) solid var(--kr-ink);border-radius:${dp(14)};padding:${dp(16)};display:flex;flex-direction:column;gap:${dp(12)};max-height:100%;overflow:hidden;min-height:0;width:min(100%,${dp(520)})}
+.kr-dialog__body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;margin:-${dp(6)};padding:${dp(6)}}
+.kr-dialog__head,.kr-dialog__actions{flex:none}
 .kr-scrim--sheet{align-items:flex-end;justify-content:flex-end}
 .kr-root[data-kr-layout="portrait"] .kr-scrim--sheet .kr-sheet{width:100%;border-radius:${dp(14)} ${dp(14)} 0 0}
 .kr-root:not([data-kr-layout="portrait"]) .kr-scrim--sheet{align-items:stretch}
@@ -148,8 +151,13 @@ export const KIT_CSS = `
   font-family:Fredoka,sans-serif;font-weight:600;font-size:var(--kr-fs-m);color:var(--kr-accent-ink);background:var(--kr-accent);
   border:${dp(3)} solid var(--kr-ink);border-radius:${dp(10)};padding:${dp(1)} ${dp(14)};pointer-events:none}
 .kr-textbox__text{margin:${dp(4)} 0;font-size:var(--kr-fs-l);line-height:1.4;position:relative;pointer-events:none}
-.kr-textbox__more{position:absolute;right:${dp(14)};bottom:${dp(8)};display:inline-flex;align-items:center;gap:${dp(6)};pointer-events:none;font-weight:800}
-.kr-textbox__more[hidden]{display:none}
+/* The Confirm cue sits under the text in the box's flow, so it never covers a line (FIX-DIALOGUE;
+   speedrun-starwell); hidden while a line types, its space is kept so the box does not jump. */
+.kr-textbox__more{position:relative;display:flex;justify-content:flex-end;align-items:center;gap:${dp(6)};pointer-events:none;font-weight:800}
+.kr-textbox__more[hidden]{display:flex;visibility:hidden}
+.kr-textbox--choices .kr-textbox__more{display:none}
+.kr-textbox__skip{position:absolute;left:${dp(12)};bottom:${dp(5)};display:inline-flex;align-items:center;background:var(--kr-paper);color:var(--kr-ink);border:${dp(2)} solid var(--kr-ink);border-radius:${dp(999)};padding:${dp(2)} ${dp(10)};min-height:${dp(26)};font:inherit;font-size:var(--kr-fs-xs);font-weight:800;cursor:pointer}
+.kr-textbox__skip .kr-keyhint__glyph{font-size:var(--kr-fs-xs)}
 .kr-textbox__more .kr-keyhint__glyph{font-size:var(--kr-fs-xs)}
 .kr-textbox__arrow{display:inline-block;color:var(--kr-accent);animation:kr-bob 900ms ease-in-out infinite}
 @keyframes kr-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(${dp(4)})}}

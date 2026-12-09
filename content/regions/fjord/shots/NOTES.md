@@ -117,3 +117,12 @@ No dialogue was written. The story track binds scripts to these ids:
 
 Functional lines exist for two helpers only (the boatwright, the lighthouse keeper); both are
 placeholders.
+
+## Town re-layout (track TOWNLIFE-fjord)
+
+The six town shots and `-map.png` overviews (Gullwick, Harrowhaven, Pinecrest, Beaconholm,
+Steamholt, Northsound) were redrawn after the towns were laid out again: each has its own shape
+now (cove hamlet, harbour basin, ring road round a grove, headland switchback, spa ring, bunting
+avenue). The town overviews show tiles only (red = mending house roof, blue = store roof), no
+object dots. The table above still describes the original R4 layouts; the current town plans are
+in `planning/townlife-fjord/STATUS.md`.

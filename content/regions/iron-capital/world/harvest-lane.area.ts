@@ -50,6 +50,8 @@ export const AREA = defineArea({
     { edge: 'down', areaId: 'sawmill-trail', offset: 0, range: [22, 29] },
   ],
   objects: [
+    // TOWNLIFE: Farmhand Vit, out after Grainhold's runaway Fieldbore.
+    { kind: 'npc', id: 'harvest-farmhand', x: 14, y: 22, facing: 'left' },
     // NPC-REGION: living NPCs and pickups.
     pickup(54, 1, 'meadow-orb', { qty: 2 }),
     pickup(54, 28, 'remedy-tonic', { hidden: true }),

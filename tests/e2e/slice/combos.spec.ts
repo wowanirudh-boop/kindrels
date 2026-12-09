@@ -178,6 +178,11 @@ test('call Coordinate in a doubles battle', async ({ page }, info) => {
   const touch = !!info.project.use.hasTouch;
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
+  // What this test checks is the Call, not the battle's staging: play the rest of the battle with
+  // the player's own "skip animations" and instant-text preferences, so it fits the time limit on CI.
+  await page.addInitScript(() => {
+    localStorage.setItem('kindrels.prefs.v1', JSON.stringify({ battleSpeed: 'skip', textSpeed: 3 }));
+  });
   await newGame(page);
   await page.evaluate(() => {
     window.__kindrelsPlay?.tune(0, { level: 30 });

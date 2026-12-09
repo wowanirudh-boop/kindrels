@@ -71,18 +71,35 @@ export interface HallTrainers {
 }
 
 /**
- * Team shorthand: family ids, ace first. A `name@form` entry pins that form; a `~-60` suffix
- * adds a level offset in per mille of the band (track T25c).
+ * A planned member (track LEADERS-terrace): the shorthand id (`name@form~offset`), its moves as
+ * a priority list (the plan's moves first; a move the form learns above its level is left out
+ * and the slot refilled from its level moveset) and its held item.
  */
-export function team(...ids: string[]): { members: TeamMemberTemplate[] } {
+export interface PlannedMember {
+  id: string;
+  moves?: readonly string[];
+  item?: string;
+}
+
+/**
+ * Team shorthand: family ids, ace first. A `name@form` entry pins that form; a `~-60` suffix
+ * adds a level offset in per mille of the band (track T25c). An object entry adds moves and a
+ * held item (`PlannedMember`).
+ */
+export function team(...ids: (string | PlannedMember)[]): { members: TeamMemberTemplate[] } {
   return {
-    members: ids.map((id) => {
-      const [body = '', off] = id.split('~');
+    members: ids.map((entry) => {
+      const p = typeof entry === 'string' ? { id: entry } : entry;
+      const [body = '', off] = p.id.split('~');
       const [familyId, form] = body.split('@');
       return {
         familyId: familyId as TeamMemberTemplate['familyId'],
         ...(form ? { formOverride: form as NonNullable<TeamMemberTemplate['formOverride']> } : {}),
         ...(off ? { offset: Number(off) } : {}),
+        ...(p.moves
+          ? { moves: p.moves.map((m) => m as NonNullable<TeamMemberTemplate['moves']>[number]) }
+          : {}),
+        ...(p.item ? { heldItem: p.item as NonNullable<TeamMemberTemplate['heldItem']> } : {}),
       };
     }),
   };

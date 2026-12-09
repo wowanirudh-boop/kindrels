@@ -66,6 +66,8 @@ export const AREA = defineArea({
   objects: [
     // Track ENTRY-tidewater: a traveller with tips.
     { kind: 'npc', id: 'maze-traveller', x: 2, y: 23, facing: 'right' },
+    // TOWNLIFE-tidewater: Wick, the lantern seller's apprentice, lost at a dead end (quest `lost-in-fog`).
+    { kind: 'npc', id: 'lost-apprentice', x: 44, y: 29, facing: 'up' },
     // NPC-REGION: living NPCs and pickups (track NPC-REGION).
     pickup(44, 1, 'remedy-tonic'),
     pickup(1, 29, 'lull-orb', { hidden: true }),

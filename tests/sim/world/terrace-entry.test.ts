@@ -22,6 +22,9 @@ import {
 import {
   TERRACE_NPC_LIFE,
   TERRACE_QUEST_FOLK,
+  TERRACE_ROOM_FOLK,
+  TERRACE_ROUTE_EVENTS,
+  TERRACE_TOWNLIFE_FOLK,
   TERRACE_TOWNSFOLK,
   TERRACE_TRAVELLERS,
   TERRACE_TRIGGERS,
@@ -46,9 +49,18 @@ const area = (id: string): CompiledArea => {
 const own = [...areas.values()].filter((a) => a.meta.regionId === 'terrace');
 const towns = own.filter((a) => a.meta.kind === 'town');
 const routes = own.filter((a) => a.meta.kind === 'route');
-/** Track NPC-REGION's gift givers, tutor and quest folk live in their own block. */
-const LIVING: readonly TownTrigger[] = [...TERRACE_NPC_LIFE, ...TERRACE_QUEST_FOLK];
-const PEOPLE: readonly TownTrigger[] = [...TERRACE_TOWNSFOLK, ...TERRACE_TRAVELLERS, ...LIVING];
+/**
+ * Track NPC-REGION's gift givers, tutor and quest folk live in their own block; track
+ * TOWNLIFE-terrace's town quests, new townsfolk, room folk and route events in theirs.
+ */
+const LIVING: readonly TownTrigger[] = [...TERRACE_NPC_LIFE, ...TERRACE_QUEST_FOLK, ...TERRACE_TOWNLIFE_FOLK];
+const PEOPLE: readonly TownTrigger[] = [
+  ...TERRACE_TOWNSFOLK,
+  ...TERRACE_TRAVELLERS,
+  ...LIVING,
+  ...TERRACE_ROOM_FOLK,
+  ...TERRACE_ROUTE_EVENTS,
+];
 /** Flags people may read: the region's own, a Terrace crest (`hall-terrace-<id>-won`). */
 const ownFlag = (f: string): boolean => f.startsWith('terrace-') || /^hall-terrace-[a-z]+-won$/.test(f);
 const trainerIds = new Set(

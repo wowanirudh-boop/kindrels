@@ -24,6 +24,8 @@ export interface FeatureHost {
   powerBoost?(target: KindrelState, mul: number): void;
   /** Extra turns for weather and terrain this side sets (the Naturalist's passive; track T13b). */
   fieldTurnsAdd?(side: SideId): number;
+  /** The HP the Kindrel cannot drop below (1 on a spared side, else 0; track FIX-PROGRESS). */
+  hpFloor?(ks: KindrelState): number;
 }
 
 export const NO_FEATURES: FeatureHost = Object.freeze({

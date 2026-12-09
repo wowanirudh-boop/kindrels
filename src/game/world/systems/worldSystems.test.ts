@@ -6,6 +6,7 @@ import { createRng } from '../../../engine/rng';
 import type { AreaSource, CompiledArea } from '../../../engine/world/format';
 import { championshipFlag, initialWorldState, startExpedition } from '../../../engine/world/travel';
 import { DIG_REFILL_STEPS } from '../../../engine/world/traversal';
+import { setBurstClock, TALK_REOPEN_GAP_MS } from '../../ui/kit/burst';
 import { fixtureAreaSources } from '../areas';
 import { AreaCache } from '../sim/areaCache';
 import { NpcWalks } from '../sim/npcWalk';
@@ -455,5 +456,28 @@ describe('walking actors (track C1)', () => {
     });
     await play(t, 100);
     expect(await run).toBe('done');
+  });
+});
+
+describe('the talk guard after a wake (FIX-DIALOGUE)', () => {
+  it('holdTalk: the burst that read the wake boxes opens nothing; a pause does', async () => {
+    let now = 50_000;
+    setBurstClock(() => now);
+    try {
+      const t = setup({ areaId: 'fx-dig-pit', x: 1, y: 1 }, {}, { extraSources: [DIG_AREA] });
+      t.sys.holdTalk();
+      for (let i = 0; i < 5; i++) {
+        now += 500;
+        t.sys.interact();
+        await settle();
+      }
+      expect(t.said).toEqual([]);
+      now += TALK_REOPEN_GAP_MS;
+      t.sys.interact();
+      await settle();
+      expect(t.said).toEqual([WORLD_TEXT.digNeedsPick]);
+    } finally {
+      setBurstClock(null);
+    }
   });
 });

@@ -6,6 +6,10 @@
 import { defineArea } from '../../../_lib';
 import { pickup } from '../../../_lib/pickups';
 import { FJORD_LEGEND } from './legend';
+import { AMBER_QUEST } from './townlife';
+
+/** The hut warden's amber, there once the quest has started. */
+const AMBER_QUEST_PICKUP = AMBER_QUEST.pickup as NonNullable<typeof AMBER_QUEST.pickup>;
 
 export const AREA = defineArea({
   id: 'pine-isles',
@@ -50,6 +54,9 @@ export const AREA = defineArea({
   objects: [
     { kind: 'sign', id: 'route-sign', x: 4, y: 12, text: 'Pine Isles. Four islands,  one skiff.' },
     // NPC-REGION: living NPCs and pickups.
+    // TOWNLIFE: the hermit on the far isle, and the hut warden's amber (a quest find).
+    { kind: 'npc', id: 'hermit-bergljot', x: 44, y: 8, facing: 'down' },
+    AMBER_QUEST_PICKUP,
     pickup(25, 3, 'field-orb', { qty: 2 }),
     pickup(8, 8, 'remedy-tonic', { hidden: true }),
   ],

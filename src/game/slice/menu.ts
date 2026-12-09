@@ -11,11 +11,13 @@ import { TYPE_IDS, type TypeId } from '../../contracts/ids';
 import { effectiveness } from '../../engine/battle/types';
 import { getInput } from '../../platform/input';
 import { getViewport } from '../../platform/viewport';
+import { crestRecord, crestRecordText } from '../campaign/hallGrade';
 import { crestCount, crestsOf } from '../campaign/halls';
 import { regionName } from '../campaign/play';
-import { regionPack } from '../campaign/regions';
+import { allRegionQuests, regionPack } from '../campaign/regions';
 import {
   button,
+  confirmDialog,
   createKit,
   type DialogHandle,
   h,
@@ -38,13 +40,18 @@ import { ensureScreenStyles } from '../ui/screens/styles';
 import { typeChip } from '../ui/types/chip';
 import { formName } from './catalog';
 import type { SliceGame } from './game';
+import { glossaryEntries } from './glossary';
 import { createGuide, type GoalView, type Guide, isTouch as touchInUse } from './guide';
 import { MENU_ICONS, SLICE_MENU_CSS } from './menuStyles';
 import { optionsPanel } from './optionsPanel';
 import { formatPlayTime } from './profile';
+import { giverLine, type QuestLog, questLog } from './questLog';
 import { openSliceScreen, type SliceShellScreen } from './shellScreens';
 import { className, TRAINER_PANEL_CSS, trainerPanel } from './trainerPanel';
 import { walletWatcher } from './walletToast';
+
+/** After Escape closes the menu, an Escape within this time does not reopen it (ms). */
+export const MENU_REOPEN_GUARD_MS = 600;
 
 export interface MenuDeps {
   game: SliceGame;
@@ -123,6 +130,12 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
   }
   const g = deps.game;
   let dialog: DialogHandle | null = null;
+  /**
+   * The player pressed Save since the menu opened (FIX-DIALOGUE; speedrun-starwell: a blind
+   * Down×4 + Right + Enter left the game). The world stands still while the menu is open, so
+   * nothing has changed since that save and "Save and leave" needs no second question.
+   */
+  let savedThisVisit = false;
   /** The screen open over the world (Catalog, Map, Team, Storage or Bag), if any. */
   let screenOpen: string | null = null;
 
@@ -202,6 +215,12 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
     dialog = null;
     refreshBar();
   };
+  /** When Cancel last closed the menu (see `open`). */
+  let cancelClosedAt = Number.NEGATIVE_INFINITY;
+  const cancelClose = () => {
+    cancelClosedAt = performance.now();
+    close();
+  };
 
   const show = (title: string, body: Node, back: (() => void) | null, initial?: HTMLElement | null) => {
     dialog?.close();
@@ -209,7 +228,7 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
       title,
       body,
       actions: back ? [{ label: 'Back', onPress: back }] : [{ label: 'Close', onPress: close }],
-      onCancel: back ?? close,
+      onCancel: back ?? cancelClose,
       ...(initial ? { initial } : {}),
     });
     dialog.el.classList.add('kr-slice-dialog');
@@ -334,6 +353,80 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
     return b;
   };
 
+  /** The quest log (track TOWNLIFE-CORE, owner direction v0.69): quests, steps and givers. */
+  const currentQuests = (): QuestLog => {
+    const w = g.world.get();
+    return questLog(
+      allRegionQuests(),
+      (w.quests ?? {}) as Record<string, number | undefined>,
+      (id) => deps.areaName?.(id),
+      w.activeRegion ?? undefined,
+    );
+  };
+
+  const questsView = () => {
+    const log = currentQuests();
+    const card = (e: QuestLog['active'][number]) =>
+      h(
+        'section',
+        { class: 'kr-quest', dataset: { quest: e.id }, 'aria-label': e.title },
+        h('h3', { class: 'kr-quest__title' }, e.title),
+        giverLine(e)
+          ? h('p', { class: 'kr-quest__giver', dataset: { slice: 'quest-giver' } }, giverLine(e))
+          : null,
+        e.story ? h('p', { class: 'kr-quest__story' }, e.story) : null,
+        h(
+          'ol',
+          { class: 'kr-quest__steps' },
+          ...e.steps.map((st) =>
+            h(
+              'li',
+              {
+                class: `kr-quest__step kr-quest__step--${st.state}`,
+                dataset: { slice: st.state === 'now' ? 'quest-now' : 'quest-done' },
+              },
+              h('span', { 'aria-hidden': 'true' }, st.state === 'now' ? '▸' : '✓'),
+              h('span', {}, st.state === 'now' ? `Now: ${st.label}` : st.label),
+            ),
+          ),
+        ),
+      );
+    const body = h(
+      'div',
+      { class: 'kr-quests', dataset: { slice: 'quest-log' }, tabindex: '0' },
+      log.active.length
+        ? null
+        : h(
+            'p',
+            { class: 'kr-slice-note', dataset: { slice: 'quest-empty' } },
+            'No quests under way. Talk to people in towns: someone usually needs a hand.',
+          ),
+      ...log.active.map(card),
+      log.done.length ? h('h3', { class: 'kr-quests__head' }, `Done (${log.done.length})`) : null,
+      log.done.length
+        ? h(
+            'ul',
+            { class: 'kr-quests__done', dataset: { slice: 'quest-done-list' } },
+            ...log.done.map((e) => h('li', {}, `✓ ${e.title}`)),
+          )
+        : null,
+    );
+    show('Quests', body, mainView);
+  };
+
+  /** The glossary (track FIX-GUIDANCE): every game term the screens use, one line each. */
+  const glossaryView = () => {
+    const body = h(
+      'dl',
+      { class: 'kr-glossary', dataset: { slice: 'glossary-list' }, tabindex: '0' },
+      ...glossaryEntries().flatMap((t) => [
+        h('dt', { dataset: { term: t.id } }, t.term),
+        h('dd', {}, t.line),
+      ]),
+    );
+    show('Glossary', body, mainView);
+  };
+
   /** The type chart (UX1): attack types down the side, defending types across, as symbols. */
   const typeChartView = () => {
     const types = TYPE_IDS;
@@ -434,6 +527,17 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
       halls.length
         ? row('Crests here', hexes(won.size, halls.length, 'kr-card__badges--hex', 'crests'))
         : null,
+      // Track NO-GRIND (owner decision v0.70): the crest record's grades for this region.
+      region && won.size > 0
+        ? row(
+            'Crest grades',
+            h(
+              'span',
+              { dataset: { slice: 'crest-grades' } },
+              crestRecordText(crestRecord(flags, region, [...won])),
+            ),
+          )
+        : null,
       row('Horizons', hexes(done, 8, 'kr-card__badges--dot', 'regions complete')),
       h(
         'div',
@@ -498,7 +602,9 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
         openScreen('catalog'),
       ),
       tile('map', 'Map', mapAreaName(area), MENU_ICONS.map, '#c99a1e', () => openScreen('map')),
+      tile('quests', 'Quests', questsSummary(), MENU_ICONS.quests, '#a0522d', questsView),
       tile('types', 'Type chart', 'What beats what', MENU_ICONS.chart, '#8a5cc7', typeChartView),
+      tile('glossary', 'Glossary', 'EP, ST, CP, Calls…', MENU_ICONS.star, '#4f7c5a', glossaryView),
       tile(
         'options',
         'Options',
@@ -515,17 +621,32 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
       ),
       tile('save', 'Save', 'Keep your progress', MENU_ICONS.save, '#2f8f8a', () => {
         void deps.save().then(
-          () => toast(kit, 'Saved.', 'success'),
+          () => {
+            savedThisVisit = true;
+            toast(kit, 'Saved.', 'success');
+          },
           (e) => toast(kit, `Could not save: ${String((e as Error).message ?? e)}`, 'warn'),
         );
       }),
     ];
     if (deps.quit) {
       const quit = tile('save-and-quit', 'Title screen', 'Save and leave', MENU_ICONS.door, '#7d6b5d', () => {
-        void deps.save().then(() => {
+        void (async () => {
+          // Asked first unless the game was just saved; the focus starts on "Keep playing"
+          // (FIX-DIALOGUE, FIX-MENUS; speedrun-starwell: a blind Down, Right and Enter left with no question).
+          if (!savedThisVisit) {
+            const ok = await confirmDialog(kit, {
+              title: 'Leave to the title screen?',
+              body: 'Your game is saved first. You can continue from the title screen.',
+              confirmLabel: 'Save and leave',
+              cancelLabel: 'Keep playing',
+            });
+            if (!ok) return;
+          }
+          await deps.save();
           close();
           deps.quit?.();
-        });
+        })();
       });
       tiles.push(quit);
     }
@@ -556,6 +677,13 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
     dialog?.el.classList.add('kr-slice-dialog--menu');
   }
 
+  /** The Quests tile's summary: how many are under way, or the current step of the first. */
+  function questsSummary(): string {
+    const { active } = currentQuests();
+    if (!active.length) return 'None under way';
+    return `${active.length} under way`;
+  }
+
   /** The current area's name for the Map tile (its id, tidied, when the name is not known). */
   function mapAreaName(id: string): string {
     return deps.areaName?.(id) ?? id.replace(/-/g, ' ');
@@ -563,10 +691,17 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
 
   function open() {
     if (dialog || screenOpen || deps.busy()) return;
+    savedThisVisit = false;
     mainView();
   }
 
-  const offMenu = getInput().onPress('menu', () => open());
+  const offMenu = getInput().onPress('menu', () => {
+    // Escape is both Cancel and Menu: backing out of the menu with a quick second Escape must not
+    // open it again (FIX-MENUS; playtests: "Escape sometimes re-opens the menu"). M and Start,
+    // which are not Cancel, still open it at once.
+    if (getInput().held('cancel') && performance.now() - cancelClosedAt < MENU_REOPEN_GUARD_MS) return;
+    open();
+  });
 
   return {
     kit,

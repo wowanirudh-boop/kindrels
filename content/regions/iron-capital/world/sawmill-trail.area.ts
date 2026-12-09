@@ -53,6 +53,9 @@ export const AREA = defineArea({
     { edge: 'right', areaId: 'timberfall', offset: -8, range: [20, 27] },
   ],
   objects: [
+    // TOWNLIFE: the Ministry requisition crew netting the ferns.
+    { kind: 'npc', id: 'sawmill-requisitioner', x: 21, y: 12, facing: 'left' },
+    { kind: 'sign', id: 'nets-sign', x: 21, y: 14, text: 'Ministry requisition. Keep out of the nets.' },
     // NPC-REGION: living NPCs and pickups.
     pickup(54, 9, 'canopy-orb', { qty: 2 }),
     pickup(1, 4, 'whole-tonic', { hidden: true }),

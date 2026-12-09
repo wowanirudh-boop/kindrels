@@ -1,4 +1,5 @@
-/** Rootfall's mending house (track WD-CANOPY): the shared interior from `content/_lib/services.ts`. */
-import { defineArea, mendingHouseArea } from '../../../_lib';
+/** Rootfall's mending house (track TOWNLIFE-canopy): the town's own room, planned in `./rooms.ts`. */
+import { defineArea } from '../../../_lib';
+import { ROOTFALL_CARE } from './rooms';
 
-export const AREA = defineArea(mendingHouseArea({ town: 'rootfall', regionId: 'canopy', name: 'Rootfall' }));
+export const AREA = defineArea(ROOTFALL_CARE);

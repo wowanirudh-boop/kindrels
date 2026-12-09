@@ -21,7 +21,14 @@ import {
 } from '../../../contracts/ids';
 import type { Rng } from '../../../contracts/rng';
 import type { SliceHandle } from '../../../contracts/save';
-import type { FlagState, HabitatDef, WildEncounter, WorldEvents, WorldState } from '../../../contracts/world';
+import type {
+  Capability,
+  FlagState,
+  HabitatDef,
+  WildEncounter,
+  WorldEvents,
+  WorldState,
+} from '../../../contracts/world';
 import { presetIdFor } from '../../../engine/battle/features/presets';
 import {
   type EventRuntime,
@@ -80,9 +87,14 @@ import {
   type TravelItemRef,
 } from '../../../engine/world/traversal';
 import { afterDialogue } from '../../ui/kit/burst';
+import { resetScenes, sceneBegin, sceneEnd } from '../../ui/seenLines';
+
 import { type BattleLauncherPort, WILD_RULES_PRESET } from './launcher';
 import { pickupFlag } from './pickupFlag';
 import type { WorldUi } from './ui';
+
+/** `lastTalk` when the re-open guard covers every object (`holdTalk`). */
+const ANY_TALK = '*';
 
 /** What the systems need from the scene. */
 export interface WorldHost {
@@ -130,11 +142,20 @@ export interface WorldHost {
   enterActor?(id: string, from: Direction, steps: number): Promise<void>;
   /** Walks a story actor `steps` tiles away (towards `dir`, else back the way it came) and removes it. */
   leaveActor?(id: string, steps: number, dir?: Direction): Promise<void>;
+  /**
+   * An escorted person walks behind the player, one tile back, until `unfollow` (track
+   * TOWNLIFE-CORE). Not saved: after a reload the escort's arrival scene walks them in instead.
+   */
+  follow?(id: string): void;
+  unfollow?(): void;
 }
 
 /** The story's staging commands (track STORY2): a story actor walks in, or walks off. */
 export const STAGE_ENTER_COMMAND = 'stage.enter';
 export const STAGE_LEAVE_COMMAND = 'stage.leave';
+/** An escort walks behind the player (track TOWNLIFE-CORE; `content/_lib/quests.ts`). */
+export const FOLLOW_COMMAND = 'townlife.follow';
+export const UNFOLLOW_COMMAND = 'townlife.unfollow';
 
 /** How long an emote stays up: a trainer's "!" is also the pause before its challenge (FIX1). */
 export const EMOTE_MS = 800;
@@ -214,6 +235,9 @@ export const STEPS_WALKED_FLAG = LEGACY_STEPS_WALKED_FLAG;
 
 export { pickupFlag };
 
+/** How far from the person who hands it over a `via: 'npc'` item may lie (tiles, Manhattan). */
+export const HANDOVER_REACH = 2;
+
 /** Default lines (strings for the UI pass; the strings table is ui-ux's). */
 export const WORLD_TEXT = {
   gateLocked: 'The way back stays shut until this expedition is complete.',
@@ -233,6 +257,17 @@ export const WORLD_TEXT = {
   digNotReady: 'This spot has been dug recently.',
   dug: (what: string) => `Dug up ${what}.`,
   riding: (line: string) => `Riding the ${line}…`,
+  /** A step a travel item would allow (FIX-PROGRESS). */
+  needs: (cap: string, item: string | null) => {
+    const what = item ? `a ${item}` : 'the right gear';
+    const act: Record<string, string> = {
+      climb: 'to climb this',
+      water: 'to cross the water',
+      dive: 'to dive here',
+      light: 'to go into the dark',
+    };
+    return `You need ${what} ${act[cap] ?? 'to go this way'}.`;
+  },
 } as const;
 
 export interface WorldSystemsSnapshot {
@@ -268,6 +303,7 @@ export class WorldSystems {
       opts.flags.set(legacy.flags);
     }
     this.flags = opts.flags.get();
+    resetScenes();
     this.scripts = new ScriptEngine({
       runtime: this.runtime(),
       flags: this.flags,
@@ -280,7 +316,12 @@ export class WorldSystems {
           this.updateWorld((w) => ({ ...w, quests: { ...w.quests, [e.questId]: e.stage } }));
           opts.events?.questStage?.(e);
         },
-        scriptEnd: () => this.checkCompletion(),
+        // "Skip scene" covers one script's read boxes (FIX-DIALOGUE, ../../ui/seenLines).
+        scriptStart: () => sceneBegin(),
+        scriptEnd: () => {
+          sceneEnd();
+          this.checkCompletion();
+        },
       },
     });
     this.registerTravelCommands();
@@ -290,6 +331,16 @@ export class WorldSystems {
 
   /** The object whose dialogue Confirm opened last (`area/object`). */
   private lastTalk: string | null = null;
+
+  /**
+   * The Confirm burst that read the last box of a scene the world did not start from an object
+   * (a whiteout's wake at the healer) opens nothing until the player pauses (FIX-DIALOGUE;
+   * speedruns fjord and first-wilds: a stray Enter replayed the healer facing the player).
+   */
+  holdTalk(): void {
+    this.lastTalk = ANY_TALK;
+    afterDialogue.hold();
+  }
 
   busy(): boolean {
     return this.busyCount > 0 || this.scripts.running;
@@ -349,6 +400,9 @@ export class WorldSystems {
       return await f();
     } finally {
       this.busyCount--;
+      // The conversation's re-open guard counts from when the world is free again, not from its
+      // last box (FIX-DIALOGUE: a healer's heal and glow ran on after the last line).
+      afterDialogue.extend();
     }
   }
 
@@ -452,9 +506,13 @@ export class WorldSystems {
   }
 
   /** The movement system was blocked; a closed gate says why, once per approach. */
-  onBlocked(e: { reason: string; gate?: CompiledGate; dir?: Direction }): void {
+  onBlocked(e: { reason: string; gate?: CompiledGate; dir?: Direction; capability?: Capability }): void {
     if (e.reason === 'board') {
       this.askBoard(e.dir);
+      return;
+    }
+    if (e.reason === 'capability' && e.capability) {
+      this.needCapability(e.capability);
       return;
     }
     if (e.reason !== 'gate-closed' || !e.gate || this.busy()) return;
@@ -472,6 +530,23 @@ export class WorldSystems {
   }
 
   /**
+   * A step a travel item would allow says which item, once per approach (FIX-PROGRESS;
+   * speedrun-canopy: the Highbough vine ladder blocked the player with no word). Water only
+   * toasts, so walking along a shore is not interrupted.
+   */
+  private needCapability(cap: Capability): void {
+    if (this.busy()) return;
+    const key = `cap:${cap}`;
+    if (this.closedGateShown === key) return;
+    this.closedGateShown = key;
+    const ref = (this.o.travelItems ?? []).find((t) => t.capability === cap);
+    const name = ref ? (this.o.itemName?.(ref.itemId) ?? String(ref.itemId)) : null;
+    const text = WORLD_TEXT.needs(cap, name);
+    if (cap === 'water') this.o.ui.toast(text);
+    else void this.during(() => this.o.ui.say(undefined, [text]));
+  }
+
+  /**
    * A step from dry land onto water asks first (PERFBAL, integrator ruling; speedrun-g bug 6: a
    * Down step off a pier silently put the player in open water). Yes walks the one step onto the
    * water; No keeps the player ashore, and holding the key there does not ask again.
@@ -479,10 +554,14 @@ export class WorldSystems {
   private askBoard(dir: Direction | undefined): void {
     if (!dir || this.busy()) return;
     void this.during(async () => {
+      // Cancel (Esc, B) means No; the focus starts on Yes; Confirm presses from just before the
+      // prompt do not answer it (track FIX-MOVEMENT; speedrun-tidewater).
       const i = await this.o.ui.choose(
         undefined,
         [WORLD_TEXT.boardAsk],
         [WORLD_TEXT.boardYes, WORLD_TEXT.boardNo],
+        1,
+        { initial: 0, guard: true },
       );
       if (i === 0) await this.walkPlayer([dir]);
       else this.o.host.declineBoard?.(dir);
@@ -493,7 +572,11 @@ export class WorldSystems {
 
   /** Confirm on the overworld: the object, stop or dig spot in front (or underfoot). */
   interact(): void {
-    if (this.busy()) return;
+    if (this.busy()) {
+      // A press while a conversation finishes is part of the burst that closed it (FIX-DIALOGUE).
+      afterDialogue.extend();
+      return;
+    }
     const area = this.o.host.area();
     const p = this.o.host.player();
     const { dx, dy } = DIR_DELTA[p.facing];
@@ -505,16 +588,28 @@ export class WorldSystems {
       npcId !== undefined
         ? area.objects.find((o) => o.kind === 'npc' && o.id === npcId)
         : area.objects.find((o) => o.x === fx && o.y === fy && o.kind !== 'npc' && this.present(area, o));
-    const under = area.objects.find((o) => o.x === p.x && o.y === p.y && o.kind === 'dig');
+    // Underfoot: a dig spot, or an item the player stands on (FIX-PROGRESS: a rack's Grapple
+    // Line on open ground, where the goal line ends, answered nothing to Confirm).
+    const under = area.objects.find(
+      (o) =>
+        o.x === p.x &&
+        o.y === p.y &&
+        (o.kind === 'dig' || (o.kind === 'item' && this.present(area, o) && !this.taken(area, o.id))),
+    );
     const obj = ahead ?? under;
     // The Confirm burst that closed this object's dialogue does not open it again (FIX3b: Enter on
     // the healer's last line started the speech over); a pause, or another object, does.
     const key = obj ? `${area.meta.id}/${obj.id}` : null;
-    if (key !== null && key === this.lastTalk && !afterDialogue.pass()) return;
+    if (key !== null && (key === this.lastTalk || this.lastTalk === ANY_TALK) && !afterDialogue.pass())
+      return;
     if (obj && this.scripts.interact(area.meta.id, obj.id) > 0) {
       this.lastTalk = key;
+      if (obj.kind === 'npc') void this.handOver(area, obj.id);
+      // The re-open guard counts from the script's end (FIX-DIALOGUE; see `during`).
+      void this.scripts.idle().then(() => afterDialogue.extend());
       return;
     }
+    if (obj?.kind === 'npc') void this.handOver(area, obj.id);
     if (obj?.kind === 'sign') {
       this.lastTalk = key;
       void this.during(() => this.o.ui.say(undefined, [obj.text]));
@@ -541,12 +636,45 @@ export class WorldSystems {
     return evalScriptExpr(o.when, this.flags, area.meta.regionId);
   }
 
+  private taken(area: CompiledArea, objectId: string): boolean {
+    return this.flags[pickupFlag(area.meta.id, objectId)] === true;
+  }
+
+  /**
+   * After talking to someone, the items they hand over (`via: 'npc'`, the contract's "handed
+   * over by a fixed NPC"): each not-yet-taken one lying within `HANDOVER_REACH` tiles whose
+   * nearest person is this one (FIX-PROGRESS; speedrun-canopy bug A: the Rootfall ranger said
+   * "take a grapple line from the rack" and gave nothing).
+   */
+  private async handOver(area: CompiledArea, npcId: string): Promise<void> {
+    const npcs = area.objects.filter((o) => o.kind === 'npc');
+    const me = npcs.find((o) => o.id === npcId);
+    if (!me) return;
+    const dist = (a: { x: number; y: number }, b: { x: number; y: number }) =>
+      Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
+    const mine = area.objects.filter(
+      (o) =>
+        o.kind === 'item' &&
+        o.via === 'npc' &&
+        this.present(area, o) &&
+        !this.taken(area, o.id) &&
+        dist(o, me) <= HANDOVER_REACH &&
+        npcs.every((n) => dist(o, n) >= dist(o, me)),
+    );
+    if (mine.length === 0) return;
+    await this.scripts.idle();
+    for (const o of mine)
+      if (o.kind === 'item' && this.o.host.area() === area)
+        await this.pickUp(area, o.id, o.itemId, o.qty ?? 1, false, true);
+  }
+
   private async pickUp(
     area: CompiledArea,
     objectId: string,
     itemId: string,
     qty = 1,
     hidden = false,
+    handed = false,
   ): Promise<void> {
     const flag = pickupFlag(area.meta.id, objectId);
     if (this.flags[flag]) return;
@@ -555,7 +683,11 @@ export class WorldSystems {
     // The flag after the item is in the bag: a quest stage it completes sees the item there.
     this.scripts.setFlag(flag, true);
     const name = this.o.itemName?.(itemId as ItemId) ?? itemId;
-    const found = qty > 1 ? WORLD_TEXT.foundMany(name, qty) : WORLD_TEXT.found(name);
+    const found = handed
+      ? WORLD_TEXT.received(name, qty)
+      : qty > 1
+        ? WORLD_TEXT.foundMany(name, qty)
+        : WORLD_TEXT.found(name);
     await this.during(() => this.o.ui.say(undefined, hidden ? [WORLD_TEXT.sparkle, found] : [found]));
   }
 
@@ -704,6 +836,9 @@ export class WorldSystems {
         ? host.leaveActor(String(c.actor), steps, dirArg(c.dir))
         : host.wait(steps * 250));
     });
+    // Escorts (track TOWNLIFE-CORE): `townlife.follow { actor }` and `townlife.unfollow`.
+    this.scripts.registerCommand(FOLLOW_COMMAND, (c) => this.o.host.follow?.(String(c.actor)));
+    this.scripts.registerCommand(UNFOLLOW_COMMAND, () => this.o.host.unfollow?.());
     // The travel desk: `travel.expedition { region }` and `travel.revisit { region }`.
     this.scripts.registerCommand('travel.expedition', (c) => {
       const id = regionArg(c.region);

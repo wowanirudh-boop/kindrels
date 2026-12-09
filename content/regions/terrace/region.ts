@@ -20,7 +20,7 @@ const item = (id: string) => id as ItemId;
 
 /**
  * Every area, in the order a first visit meets them (towns, routes, underground, halls, venue),
- * then the towns' mending houses and stores.
+ * then the towns' mending houses and stores, then the towns' other rooms.
  */
 export const TERRACE_AREAS = [
   'barleygate',
@@ -60,6 +60,19 @@ export const TERRACE_AREAS = [
   'saltstair-store',
   'mirrormere-mending-house',
   'mirrormere-store',
+  // Other enterable buildings (track TOWNLIFE-terrace): homes, workshops and landmarks, each a
+  // room of its own (`world/rooms.ts`).
+  'barleygate-bakery',
+  'barleygate-granary',
+  'stepvale-mill',
+  'stepvale-elder-house',
+  'mistcloister-scriptorium',
+  'ropehang-rope-works',
+  'ropehang-warden-house',
+  'saltstair-salt-house',
+  'saltstair-harbour-office',
+  'mirrormere-tea-house',
+  'mirrormere-fishing-hut',
 ] as const;
 
 /** The six hall buildings, with their themes (the hall definitions: `./trainers/halls.ts`). */

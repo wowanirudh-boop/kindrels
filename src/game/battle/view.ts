@@ -11,8 +11,10 @@ import type {
   BattleEvent,
   BattleResult,
   BattleSetup,
+  PublicKindrelView,
   SideId,
   SideSetup,
+  SideView,
 } from '../../contracts/battle';
 import type { CallId, FormId, ItemId, KindrelUid, MoveId, TypeId } from '../../contracts/ids';
 import type { Unsubscribe } from '../../contracts/input';
@@ -28,6 +30,7 @@ import type { GrowthEntry } from '../slice/growth';
 import { h } from '../ui/kit/dom';
 import { createKit, type Kit } from '../ui/kit/kit';
 import { toast } from '../ui/kit/overlays';
+import { takeSpoken } from '../ui/spoken';
 import { Animator } from './anim';
 import { CommandPanel, type EndChoice, type HintSetting, matchupKey } from './commands';
 import type { DescribeContext } from './describe';
@@ -36,6 +39,8 @@ import { playGrowth } from './growth';
 import { BattleHud } from './hud';
 import { PLAYER_CONTROLLER } from './launcher';
 import { type BattleLayout, battleLayout } from './layout';
+import { NOTE_MS, showBattleNote } from './notes';
+import { catchChance, foeTarget, runOdds } from './odds';
 import type { OptionContext } from './options';
 import { portraitTrainers } from './portrait';
 import { TrainerPortraits } from './portraitArt';
@@ -55,6 +60,12 @@ export interface BattleViewOptions {
   items: ReadonlyMap<ItemId, ItemDef>;
   nameOfForm(id: FormId): string;
   trainerName: string;
+  /**
+   * What the world said just before this battle (track BATTLE-INTRO): the opening line is left
+   * out when it would repeat one of them. Default: the world dialogue's notes (`../ui/spoken`),
+   * taken (and cleared) when the view is made.
+   */
+  said?: readonly string[];
   motion: Motion;
   /** 1 = normal; 0 skips waits (tests). */
   speed: number;
@@ -73,11 +84,32 @@ export interface BattleViewOptions {
   growth?: (result: BattleResult) => readonly GrowthEntry[];
   /** Ask the switch offer when the foe trainer sends in its next Kindrel (v0.64; default on). */
   switchOffer?: boolean;
+  /**
+   * A catch ends without the result card and the level-up panel (FIX-DIALOGUE; speedrun canopy:
+   * four pop-ups in a row after a catch): the caller shows one summary with the growth
+   * (`BattleOutcome.grown`). The XP bars still fill over the field.
+   */
+  catchSummary?: boolean;
+  /** A practice catch (track FIX-GUIDANCE): the panel's highlight keeps the foe catchable. */
+  practice?: boolean;
+  /**
+   * A term's first-use line, once per save (track FIX-GUIDANCE, `../slice/glossary`): returns the
+   * line and marks it seen, or null when it has shown before. Without it no term notes show.
+   */
+  firstUse?: (term: string) => string | null;
 }
+
+/** Terms explained as a battle starts, in order; at most `START_TERMS` show per battle. */
+const START_TERM_ORDER = ['lead', 'stamina', 'calls', 'cp'] as const;
+const START_TERMS = 2;
+/** At most this many term notes on screen at once; a term not shown waits for a later battle. */
+const MAX_TERM_NOTES = 2;
 
 export interface BattleOutcome {
   result: BattleResult;
   choice: EndChoice;
+  /** The Kindrels that grew, when a catch left the growth to the caller (`catchSummary`). */
+  grown?: readonly GrowthEntry[];
 }
 
 export class BattleView {
@@ -102,12 +134,15 @@ export class BattleView {
   /** Every event played, in order. */
   readonly events: BattleEvent[] = [];
   result: BattleResult | null = null;
+  /** What the world said just before this battle (`BattleViewOptions.said`). */
+  private readonly said: readonly string[];
 
   constructor(
     private readonly game: Phaser.Game,
     readonly o: BattleViewOptions,
   ) {
     this.learned = o.learned ?? new Set<string>();
+    this.said = o.said ?? takeSpoken();
     this.root = h('div', { class: 'kb-root' });
     document.body.append(this.root);
     this.kit = createKit(this.root, getInput(), getViewport());
@@ -143,6 +178,18 @@ export class BattleView {
       learned: this.learned,
       nameOf: (uid) => this.roster.name(uid),
       ...(o.endChoices ? { endChoices: o.endChoices } : {}),
+      // Honest odds (track FIX-GUIDANCE): capture from the formula, Run from the engine's rule.
+      ...(o.features.capture
+        ? {
+            catchChance: (orbId: ItemId, foe: PublicKindrelView) => {
+              const target = foeTarget(o.setup, foe.uid);
+              return target ? catchChance(o.features, target, foe, orbId) : null;
+            },
+          }
+        : {}),
+      runOdds: (view: SideView) => runOdds(view, this.runFails()),
+      term: (id: string) => this.term(id),
+      ...(o.practice ? { practice: true } : {}),
     });
   }
 
@@ -161,6 +208,7 @@ export class BattleView {
       itemName: (id) => this.o.items.get(id)?.name ?? id,
       wild: this.o.setup.sides[1].trainerId === undefined,
       trainerName: this.o.trainerName,
+      said: this.said,
     };
   }
 
@@ -212,6 +260,34 @@ export class BattleView {
     await portraits?.ready;
   }
 
+  /** Term notes shown in this battle (track FIX-GUIDANCE). */
+  private readonly termNotes: HTMLElement[] = [];
+
+  /** Shows a term's first-use note when it has not shown before and there is room. */
+  private term(id: string): boolean {
+    const live = this.termNotes.filter((el) => el.isConnected);
+    if (!this.o.firstUse || live.length >= MAX_TERM_NOTES) return false;
+    const line = this.o.firstUse(id);
+    if (!line) return false;
+    this.termNotes.push(showBattleNote(line, { kind: 'term', term: id, ms: NOTE_MS }));
+    return true;
+  }
+
+  /** The terms a battle opens with: the lead, stamina, then Calls and CP (not in a practice catch). */
+  private startTerms(): void {
+    if (this.o.practice) return;
+    let shown = 0;
+    for (const id of START_TERM_ORDER) {
+      if (shown >= START_TERMS) break;
+      if (this.term(id)) shown++;
+    }
+  }
+
+  /** The player's failed Run tries so far (each raises the next try's chance; `runRun`). */
+  private runFails(): number {
+    return this.events.filter((e) => e.kind === 'run' && e.side === 0 && !e.escaped).length;
+  }
+
   /** Bookkeeping the view needs from events: the bag, combo recovery and learned matchups. */
   private observe(events: readonly BattleEvent[]): void {
     this.comboMemory.observe(events);
@@ -250,6 +326,7 @@ export class BattleView {
   async run(): Promise<BattleOutcome> {
     await this.mount();
     gameAudio().battleStart(this.o.setup.kind);
+    this.startTerms();
     let step: Step = this.driver.start();
     for (;;) {
       this.panel.idle();
@@ -261,8 +338,10 @@ export class BattleView {
         this.result = p.result;
         gameAudio().battleEnd(p.result.winner === 0, p.result.kind);
         const growth = this.o.growth?.(p.result) ?? [];
-        if (growth.length)
-          await playGrowth({ kit: this.kit, frame: this.hud.frame, speed: this.o.speed }, growth);
+        const quiet = this.o.catchSummary === true && p.result.captured !== undefined;
+        const deps = { kit: this.kit, frame: this.hud.frame, speed: this.o.speed };
+        const grown = growth.length ? await playGrowth(deps, growth, { panel: !quiet }) : [];
+        if (quiet) return { result: p.result, choice: 'continue', grown };
         const choice = await this.panel.askEnd(p.result);
         return { result: p.result, choice };
       }
@@ -307,6 +386,7 @@ export class BattleView {
   }
 
   dispose(): void {
+    for (const el of this.termNotes) el.remove();
     gameAudio().battleLeave();
     for (const u of this.unsubs) u();
     this.unsubs = [];

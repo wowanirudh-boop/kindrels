@@ -1,4 +1,5 @@
-/** Mossgate's mending house (track WD-CANOPY): the shared interior from `content/_lib/services.ts`. */
-import { defineArea, mendingHouseArea } from '../../../_lib';
+/** Mossgate's mending house (track TOWNLIFE-canopy): the town's own room, planned in `./rooms.ts`. */
+import { defineArea } from '../../../_lib';
+import { MOSSGATE_CARE } from './rooms';
 
-export const AREA = defineArea(mendingHouseArea({ town: 'mossgate', regionId: 'canopy', name: 'Mossgate' }));
+export const AREA = defineArea(MOSSGATE_CARE);

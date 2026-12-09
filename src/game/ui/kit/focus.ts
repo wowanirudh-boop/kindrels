@@ -29,6 +29,12 @@ export interface Focusable {
   tab?(delta: -1 | 1): boolean;
   /** Page up/down for lists; true if consumed. */
   page?(delta: -1 | 1): boolean;
+  /**
+   * Up or down: scrolls the control's scroll area instead of moving focus, when the next control
+   * that way (`target`, or none) lies beyond content the player has not seen; true if it scrolled
+   * (FIX-MENUS: on long detail pages the keyboard jumped past text, about 11 px at a time).
+   */
+  scroll?(dir: 'up' | 'down', target: Rect | null): boolean;
 }
 
 export interface FocusLayerSpec {
@@ -40,6 +46,22 @@ export interface FocusLayerSpec {
   onCancel?(): void;
   /** The id to focus first, if present. */
   initial?: string;
+  /**
+   * Show the focus ring on the first control at once (FIX-MENUS: a menu opened with a key or a
+   * pad button showed no ring until the first arrow press, so players could not see where they were).
+   */
+  ring?: boolean;
+  /**
+   * When no control lies in the pressed direction, step through reading order (wrapping), so every
+   * control stays reachable (default true). False: stay put (the battle panel: Left from Fight
+   * wrapped to the Log, FIX-MENUS).
+   */
+  wrap?: boolean;
+  /**
+   * Called when this layer is on top again after the one above it closed, instead of restoring its
+   * last focus (or its first control when it had none).
+   */
+  onResume?(): void;
 }
 
 export interface FocusLayer {
@@ -85,6 +107,18 @@ export function spatialNext(from: Rect, cands: readonly Rect[], dir: Dir): numbe
     const c = centre(r);
     const along = (horizontal ? c.x - fc.x : c.y - fc.y) * sign;
     if (along <= 1) return;
+    // The candidate's near edge must lie past the source's centre: a wide control (a tab bar) that
+    // spans the source is not "to the right" of it (FIX-MENUS: Right from a Bag item went up to
+    // the tabs instead of across to Use).
+    const near =
+      dir === 'right'
+        ? r.x - fc.x
+        : dir === 'left'
+          ? fc.x - (r.x + r.w)
+          : dir === 'down'
+            ? r.y - fc.y
+            : fc.y - (r.y + r.h);
+    if (near < 0) return;
     const gap = horizontal
       ? Math.max(0, sign > 0 ? r.x - (from.x + from.w) : from.x - (r.x + r.w))
       : Math.max(0, sign > 0 ? r.y - (from.y + from.h) : from.y - (r.y + r.h));
@@ -150,8 +184,13 @@ export class FocusManager {
     if (below) this.current(below)?.blur();
     const first = spec.list();
     const initial = first.find((f) => f.id === spec.initial) ?? first[0];
-    if (initial) this.setFocus(state, initial, this.ring);
+    if (initial) this.setFocus(state, initial, spec.ring ?? this.ring);
     return handle;
+  }
+
+  /** The device the player used last (keyboard, gamepad or touch). */
+  device(): 'keyboard' | 'gamepad' | 'touch' {
+    return this.input.lastDevice();
   }
 
   /** A pointer was used: hide the ring until the next keyboard or gamepad move. */
@@ -224,6 +263,17 @@ export class FocusManager {
       dir,
     );
     let next = others[k];
+    if ((dir === 'up' || dir === 'down') && cur.scroll?.(dir, next ? next.rect() : null)) {
+      this.ring = true;
+      cur.focus(true);
+      return;
+    }
+    if (!next && s.spec.wrap === false) {
+      // Stay put, but show where the focus is.
+      this.ring = true;
+      cur.focus(true);
+      return;
+    }
     if (!next) {
       // Nothing that way: step through reading order (wrapping), so every control is reachable.
       const delta = dir === 'down' || dir === 'right' ? 1 : -1;
@@ -246,6 +296,10 @@ export class FocusManager {
     const i = this.layers.indexOf(s);
     if (i >= 0) this.layers.splice(i, 1);
     const top = this.top();
+    if (top && i === this.layers.length && top.spec.onResume) {
+      top.spec.onResume();
+      return;
+    }
     if (top && i === this.layers.length) {
       const f = this.current(top) ?? top.spec.list()[0];
       if (f) this.setFocus(top, f, this.ring);

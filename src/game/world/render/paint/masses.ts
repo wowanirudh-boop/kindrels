@@ -275,10 +275,24 @@ const SERVICE_COLOURS: Readonly<Record<string, { roof: number; band: number; wal
   store: { roof: 0x3a74c0, band: 0x3a74c0, wall: 0xeee6d6 },
 };
 
+/**
+ * A service building's colours: variant `care` or `store`, or `care:adobe`, `store:brick`… (track
+ * TOWNLIFE-CORE: the town's own walls under the service's roof and awning, which stay as they are
+ * so the building is still spotted from across the town).
+ */
+function serviceOf(v: string | undefined): { roof: number; band: number; wall: number } | undefined {
+  return v ? SERVICE_COLOURS[v.split(':')[0] ?? ''] : undefined;
+}
+
+/** The wall style part of a variant (`care:adobe` → `adobe`); a plain variant is its own. */
+function wallStyleOf(v: string | undefined): string | undefined {
+  return v?.includes(':') ? v.split(':')[1] : v;
+}
+
 function wallTone(a: MassArgs): number {
-  const v = a.variant;
-  const service = v ? SERVICE_COLOURS[v] : undefined;
-  if (service) return mix(a.color, service.wall, 0.7);
+  const service = serviceOf(a.variant);
+  const v = wallStyleOf(a.variant);
+  if (service && v === a.variant) return mix(a.color, service.wall, 0.7);
   if (v === 'stilt') return mix(a.color, 0xa9784c, 0.3);
   if (v === 'adobe') return mix(a.color, 0xd8a872, 0.3);
   if (v === 'brick') return mix(a.color, 0x8a4a3a, 0.3);
@@ -287,7 +301,7 @@ function wallTone(a: MassArgs): number {
 }
 
 function buildingStyle(a: MassArgs): RegionArtStyle['building'] {
-  const v = a.variant;
+  const v = wallStyleOf(a.variant);
   if (v === 'stilt' || v === 'adobe' || v === 'brick') return v;
   if (v === 'ruin') return 'carved';
   return a.style.building;
@@ -443,7 +457,7 @@ function facade(ctx: Ctx, a: MassArgs): void {
       if (!(a.conn & E)) ctx.fillRect(T - 4, y, 4, 2);
     }
   }
-  const service = a.variant ? SERVICE_COLOURS[a.variant] : undefined;
+  const service = serviceOf(a.variant);
   if (service) {
     // A striped awning band along the top of the facade.
     for (let x = 0; x < T; x += 8) {
@@ -819,7 +833,7 @@ const building: MassFn = (ctx, a) => {
   }
   // Rows above the facade are roof (usually hidden under the overhead roof layer).
   const roofConn = (a.conn & (N | E | W)) | S;
-  const service = a.variant ? SERVICE_COLOURS[a.variant] : undefined;
+  const service = serviceOf(a.variant);
   if (service) {
     paintRoof(ctx, service.roof, a.style, a.rng, roofConn, 'tile', a.feature);
     if (a.below === 1) paintRoofEave(ctx, service.roof);
@@ -1250,16 +1264,8 @@ export function paintSpecial(ctx: Ctx, painter: SpecialPainter, a: SpecialArgs):
       climbFace(ctx, a);
       return;
     case 'roof':
-      if (a.variant && SERVICE_COLOURS[a.variant])
-        paintRoof(
-          ctx,
-          SERVICE_COLOURS[a.variant]?.roof ?? a.color,
-          a.style,
-          a.rng,
-          a.conn,
-          'tile',
-          a.feature,
-        );
+      if (serviceOf(a.variant))
+        paintRoof(ctx, serviceOf(a.variant)?.roof ?? a.color, a.style, a.rng, a.conn, 'tile', a.feature);
       else if (a.variant === 'hall')
         paintRoof(
           ctx,

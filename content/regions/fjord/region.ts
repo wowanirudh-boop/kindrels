@@ -86,11 +86,30 @@ export const FJORD_SERVICE_AREAS = [
   'northsound-store',
 ] as const;
 
+/**
+ * The other rooms behind town doors (track TOWNLIFE-fjord): homes, the gull post, the climbers'
+ * hut, the lighthouse lamp room, the smithy, the bathhouse and the bracket office.
+ */
+export const FJORD_ROOM_AREAS = [
+  'gullwick-loft',
+  'gullwick-bakehouse',
+  'harrowhaven-boatshed',
+  'harrowhaven-maren',
+  'pinecrest-hut',
+  'pinecrest-sigga',
+  'beaconholm-lighthouse',
+  'beaconholm-smithy',
+  'steamholt-spa',
+  'steamholt-torun',
+  'northsound-bracket',
+] as const;
+
 export const FJORD_AREAS = [
   ...FJORD_GATE_AREAS,
   ...FJORD_OUTDOOR_AREAS,
   ...FJORD_HALL_BUILDINGS.map((h) => h.hall),
   ...FJORD_SERVICE_AREAS,
+  ...FJORD_ROOM_AREAS,
 ] as const;
 
 export const FJORD_REGION: RegionDef = {

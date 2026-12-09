@@ -9,6 +9,8 @@ export const AREA = defineArea({
   regionId: 'terrace',
   kind: 'hall',
   name: 'Cinder Hall',
+  /** The hall's standing weather (track LEADERS-terrace): every battle inside is fought in it. */
+  climateZones: [{ rect: [0, 0, 16, 14], climate: 'hot', weather: [{ weather: 'heat', weight: 1 }] }],
   legend: TERRACE_LEGEND,
   ground: [
     '||||||||||||||||',
@@ -44,8 +46,9 @@ export const AREA = defineArea({
       id: 'hall-sign',
       x: 5,
       y: 11,
-      text: 'Cinder Hall: fire.',
+      text: 'Cinder Hall: the forge. The heat never leaves these walls.',
     },
+    { kind: 'npc', id: 'trial-keeper', x: 10, y: 11, facing: 'left' },
   ],
   spawn: {
     x: 8,
