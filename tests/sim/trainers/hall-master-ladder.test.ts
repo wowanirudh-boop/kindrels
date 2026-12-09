@@ -73,7 +73,10 @@ describe('hall masters grow 3, 3, 6, 6, 8, 8 within each region (v0.72)', () => 
     const masters = [...regionPacks().values()].flatMap((p) =>
       p.halls
         .map((h) => p.trainers.find((t) => t.id === h.hallMasterId))
-        .filter((t) => t !== undefined && t.team.members.length >= 6),
+        .filter((t) => t !== undefined)
+        // The team every difficulty fields (GDD v0.76: Hard and Master members come after it).
+        .map((t) => ({ ...t, team: { ...t.team, members: teamOnDifficulty(t, 'normal') } }))
+        .filter((t) => t.team.members.length >= 6),
     );
     expect(masters.length).toBeGreaterThan(0);
     for (const m of masters) {
@@ -103,8 +106,8 @@ describe('hall masters grow 3, 3, 6, 6, 8, 8 within each region (v0.72)', () => 
 const PINNED_BY_DIFFICULTY: Readonly<Record<Difficulty, ReadonlySet<string>>> = {
   casual: new Set([]),
   normal: new Set([]),
-  hard: new Set(['tidewater', 'terrace', 'starwell', 'fjord', 'canopy']),
-  master: new Set(['tidewater', 'terrace', 'starwell', 'fjord', 'canopy']),
+  hard: new Set(['terrace', 'starwell', 'fjord', 'canopy']),
+  master: new Set(['terrace', 'starwell', 'fjord', 'canopy']),
 };
 
 describe('hall master sizes per difficulty (v0.76)', () => {

@@ -6,11 +6,7 @@ import type { TrainerDef } from '../../../../src/contracts/trainer';
 import { TIDEWATER_CHAMPION, TIDEWATER_COUNCIL_TRAINERS } from './championship';
 import type { TrainerPlacement, TrainerSpot } from './define';
 import { placementsOf } from './define';
-import {
-  applyDifficultyContent,
-  TIDEWATER_DIFFICULTY_CONTENT_LIVE,
-  tidewaterHardTrainers,
-} from './difficulty';
+import { TIDEWATER_DIFFICULTY_CONTENT_LIVE, tidewaterHardTrainers } from './difficulty';
 import { TIDEWATER_FACTION_TRAINERS } from './factions';
 import { TIDEWATER_HALL_TRAINERS } from './halls';
 import { TIDEWATER_ROUTE_TRAINERS } from './routes';
@@ -33,12 +29,11 @@ const AUTHORED_SPOTS: readonly TrainerSpot[] = [
 ];
 
 /**
- * Every authored Tidewater trainer. With the Hard and Master content live (GDD v0.76, once the
- * engine filters by difficulty), leaders carry their alternates and extra members, and the Hard-
- * and Master-only route trainers join.
+ * Every authored Tidewater trainer. The masters carry their Hard and Master content where they
+ * are exported (`./halls.ts`, GDD v0.76), and any Hard- and Master-only route trainers join here.
  */
 export const TIDEWATER_TRAINER_SPOTS: readonly TrainerSpot[] = TIDEWATER_DIFFICULTY_CONTENT_LIVE
-  ? [...AUTHORED_SPOTS.map(applyDifficultyContent), ...tidewaterHardTrainers()]
+  ? [...AUTHORED_SPOTS, ...tidewaterHardTrainers()]
   : AUTHORED_SPOTS;
 
 /** Every authored Tidewater trainer definition. */

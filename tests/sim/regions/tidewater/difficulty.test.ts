@@ -1,8 +1,9 @@
 /**
- * Tidewater's Hard and Master content (owner decision GDD v0.76; track LEADERS-tidewater). The
- * content is not live until the engine filters by difficulty (`TIDEWATER_DIFFICULTY_CONTENT_LIVE`),
- * so these checks apply it and filter it themselves, the way the contract says: a member or
- * trainer with `difficulties` exists only on those.
+ * Tidewater's Hard and Master content (owner decision GDD v0.76; track LEADERS-tidewater), live
+ * since DIFFICULTY's milestone 1. Casual and Normal are pinned by DIFFICULTY's digests
+ * (`tests/sim/difficulty/casual-normal.test.ts`); these checks cover the authoring rules: the
+ * order of tagged members, the Hard and Master sizes, alternates never on a plan member, legal
+ * moves on every difficulty, and repetition with every member counted.
  */
 import { describe, expect, it } from 'vitest';
 import {
@@ -38,35 +39,42 @@ function on(def: TrainerDef, d: Difficulty): TrainerDef | null {
 }
 
 const HARD_TRAINERS = tidewaterHardTrainers();
-const applied = [
-  ...TIDEWATER_TRAINER_SPOTS.map(applyDifficultyContent),
-  ...(TIDEWATER_DIFFICULTY_CONTENT_LIVE ? [] : HARD_TRAINERS),
-].map((s) => s.def);
-const authored = new Map(TIDEWATER_TRAINER_SPOTS.map((s) => [s.def.id as string, s.def]));
+const applied = (
+  TIDEWATER_DIFFICULTY_CONTENT_LIVE
+    ? TIDEWATER_TRAINER_SPOTS
+    : [...TIDEWATER_TRAINER_SPOTS.map(applyDifficultyContent), ...HARD_TRAINERS]
+).map((s) => s.def);
+/** The every-difficulty team (Casual and Normal), as authored before v0.76. */
+const authored = new Map(applied.map((d) => [d.id as string, on(d, 'normal') as TrainerDef]));
 const masters = TIDEWATER_HALL_ORDER.map(
   (h) => TIDEWATER_HALLS.find((x) => x.id === h.hallId)?.hallMasterId as string,
 );
 const byId = new Map(applied.map((d) => [d.id as string, d]));
 const LEADERS = [...masters, 'tidewater-teague', 'tidewater-champion-sallow'];
+/**
+ * Leaders with no member outside the plan (the lead, a win condition, or authored moves with a
+ * plan key move), so no alternate (STATUS.md).
+ */
+const NO_ALTERNATE = new Set(['tidewater-master-vane', 'tidewater-teague', 'tidewater-champion-sallow']);
 
 describe('Tidewater Hard and Master content (GDD v0.76)', () => {
-  it('is not live until the engine filters by difficulty, and Casual and Normal see today’s teams', () => {
-    if (!TIDEWATER_DIFFICULTY_CONTENT_LIVE)
-      for (const s of TIDEWATER_TRAINER_SPOTS) expect(JSON.stringify(s.def)).not.toMatch(/"difficulties"/);
-    for (const def of applied)
-      for (const d of ['casual', 'normal'] as const) {
-        const seen = on(def, d);
-        const base = authored.get(def.id);
-        if (!base) {
-          expect(seen, `${def.id} exists only on Hard and Master`).toBeNull();
-          continue;
-        }
-        const strip = (t: TrainerDef) => ({
-          ...t,
-          team: { ...t.team, members: t.team.members.map(({ difficulties: _d, ...m }) => m) },
-        });
-        expect(seen, `${def.id} on ${d}`).toEqual(strip(base));
+  it('lists alternates next to the slot they replace, and Hard or Master members after the rest', () => {
+    const EASY = JSON.stringify(['casual', 'normal']);
+    const HARD = JSON.stringify(['hard', 'master']);
+    for (const def of applied) {
+      const ms = def.team.members;
+      let extras = false;
+      for (const [i, m] of ms.entries()) {
+        const d = m.difficulties ? JSON.stringify(m.difficulties) : null;
+        if (d === null) {
+          expect(extras, `${def.id}[${i}] after an extra member`).toBe(false);
+        } else if (d === EASY) {
+          expect(JSON.stringify(ms[i + 1]?.difficulties), `${def.id}[${i}] alternate`).toBe(HARD);
+        } else if (d === HARD && JSON.stringify(ms[i - 1]?.difficulties) === EASY) {
+          // the alternate of the slot before
+        } else extras = true;
       }
+    }
   });
 
   it('masters field 6, 6, 6, 6, 8, 8 on Hard and 8 on Master; the lieutenant and champion keep their size', () => {
@@ -83,11 +91,11 @@ describe('Tidewater Hard and Master content (GDD v0.76)', () => {
         );
   });
 
-  it('every leader has one to three stronger alternates of the same type, never a plan member', () => {
+  it('every leader has one to three stronger alternates of the same type, never a plan member (or none, reported)', () => {
     for (const id of LEADERS) {
       const fams = ALTERNATE_FAMILIES[id] ?? [];
-      expect(fams.length, id).toBeGreaterThanOrEqual(1);
-      expect(fams.length, id).toBeLessThanOrEqual(3);
+      expect(fams.length, id).toBeGreaterThanOrEqual(NO_ALTERNATE.has(id) ? 0 : 1);
+      expect(fams.length, id).toBeLessThanOrEqual(NO_ALTERNATE.has(id) ? 0 : 3);
       const plan = authored.get(id)?.plan;
       for (const f of fams) {
         expect(plan?.lead, `${id} ${f}`).not.toBe(f);
