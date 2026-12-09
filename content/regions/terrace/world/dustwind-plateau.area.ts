@@ -66,6 +66,8 @@ export const AREA = defineArea({
     { kind: 'npc', id: 'caravan-scout', x: 20, y: 17, facing: 'down' },
     // Track TOWNLIFE-terrace: the Continuum's supply carter, hauling crates to the ice caves.
     { kind: 'npc', id: 'crate-carter', x: 44, y: 20, facing: 'down' },
+    // Roadside healer (owner decision v0.73): the herders' camp at the plateau's middle.
+    { kind: 'npc', id: 'camp-healer', x: 22, y: 18, facing: 'down' },
     {
       kind: 'npc',
       id: 'dune-trader',

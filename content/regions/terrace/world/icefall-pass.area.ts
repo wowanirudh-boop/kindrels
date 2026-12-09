@@ -155,6 +155,8 @@ export const AREA = defineArea({
     pickup(1, 46, 'whole-tonic', { hidden: true }),
     // Services, townsfolk and travellers (track ENTRY-terrace).
     { kind: 'npc', id: 'ice-climber', x: 25, y: 20, facing: 'left' },
+    // Roadside healer (owner decision v0.73): the climbers' rest ledge below the frozen falls.
+    { kind: 'npc', id: 'ledge-healer', x: 15, y: 24, facing: 'down' },
     // Track TOWNLIFE-terrace: the old bridge warden's marker stake in the ice (a story-step quest).
     { kind: 'sign', id: 'dam-marker', x: 24, y: 3, text: 'A stake in the ice, ringed with red paint.' },
     {

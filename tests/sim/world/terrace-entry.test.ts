@@ -22,6 +22,7 @@ import {
 import {
   TERRACE_NPC_LIFE,
   TERRACE_QUEST_FOLK,
+  TERRACE_ROADSIDE_HEALERS,
   TERRACE_ROOM_FOLK,
   TERRACE_ROUTE_EVENTS,
   TERRACE_TOWNLIFE_FOLK,
@@ -60,6 +61,7 @@ const PEOPLE: readonly TownTrigger[] = [
   ...LIVING,
   ...TERRACE_ROOM_FOLK,
   ...TERRACE_ROUTE_EVENTS,
+  ...TERRACE_ROADSIDE_HEALERS,
 ];
 /** Flags people may read: the region's own, a Terrace crest (`hall-terrace-<id>-won`). */
 const ownFlag = (f: string): boolean => f.startsWith('terrace-') || /^hall-terrace-[a-z]+-won$/.test(f);
