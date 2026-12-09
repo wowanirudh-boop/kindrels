@@ -1,29 +1,24 @@
 /**
  * Sky Shelf's Hard and Master content (track LEADERS-sky-shelf; owner decision GDD v0.76 §20:
- * Hard and Master are harder, Casual and Normal do not change), written against the integrator's
- * `difficulties` contract on team members and trainers.
- *
- * **Staged, not yet fielded.** Until track DIFFICULTY's milestone 1, the team builder and the region
- * loader ignore `difficulties`, so writing these into the live teams would field them on Normal too.
- * They are therefore kept out of `trainers/index.ts` (the region loader walks every value that index
- * exports and takes any trainer it finds), and the tests import this module directly. When milestone 1 lands, `withDifficultyAlternates` is applied to the leaders'
- * teams and the Hard-only trainers and spots join `SKY_SHELF_TRAINERS` and the placements; the region
- * tests already check them (learnsets, catalog, placement, repetition on the Hard view).
+ * Hard and Master are harder, Casual and Normal do not change), on the integrator's `difficulties`
+ * contract, which the team builder and region loader read since track DIFFICULTY's milestone 1.
  *
  * 1. **Stronger alternates.** Per leader, one or two non-plan members get a stronger alternate on the
- *    same plan and type: the authored member is tagged `['casual', 'normal']`, the alternate
- *    `['hard', 'master']`, so every difficulty fields the same team size. Plan members (lead, win
- *    condition, key pieces) are never swapped.
- * 2. **Hard- and Master-only route trainers** (`difficulties: ['hard', 'master']`), three Kindrels each,
- *    before the halls whose content-only arrival would fall short of the raised ace (levels +5% on
- *    Hard, +10% on Master). One before each hall, two before Wyrmrest, until DIFFICULTY's per-hall
- *    table gives the exact counts.
+ *    same plan and type: the authored member is tagged `['casual', 'normal']` and the alternate,
+ *    listed right after it, `['hard', 'master']`, so every difficulty fields the same team size.
+ *    Plan members (lead, win condition, key-move carriers) are never swapped.
+ * 2. **Hard- and Master-only route trainers** (`difficulties` on the trainer), three Kindrels each, so
+ *    a non-grinding player reaches each hall within 4 levels of the raised ace from content alone:
+ *    DIFFICULTY's brief puts Sky Shelf's need before Starstone (12 battles on Hard, 24 on Master,
+ *    cumulative), so 11 Hard-and-Master and 12 Master-only trainers stand before Starstone, plus one
+ *    more before each hall (two before Wyrmrest) for margin.
  */
 import type { Difficulty, TeamMemberTemplate, TrainerDef } from '../../../../src/contracts/trainer';
-import { type Facing, kitted, type TrainerPlacement, tid, trainer } from './common';
+import { type Facing, kitted, member, type TrainerPlacement, tid, trainer } from './common';
 
 const NORMAL_SIDE: Difficulty[] = ['casual', 'normal'];
 const HARD_SIDE: Difficulty[] = ['hard', 'master'];
+const MASTER_ONLY: Difficulty[] = ['master'];
 
 export interface DifficultyAlternate {
   /** The authored member (by family) that Casual and Normal keep. */
@@ -73,13 +68,9 @@ export const SKY_SHELF_DIFFICULTY_ALTERNATES: Readonly<Record<string, readonly D
       why: 'a forced-evolution dark brawler (attack 136) in place of the astra-light caster',
     },
   ],
-  'sky-shelf-champion-aurel': [
-    {
-      replaces: 'purlgob',
-      with: kitted('lazepup', ['crag-crash', 'rising-knee', 'crushing-hug', 'quick-step']),
-      why: 'a heavier hitter (521) in place of the healer; the hazard setters stay',
-    },
-  ],
+  // No champion alternate: the shared champion-of-eight fill and its tests count team entries,
+  // not slots, so an in-place alternate would leave the champion one short on every difficulty.
+  // The champion already plays its Master game on the adaptive profile.
 };
 
 /**
@@ -118,29 +109,290 @@ interface HardSpec {
   ai: string;
   /** The hall this trainer prepares the player for. */
   before: string;
+  /** The difficulties it exists on (default Hard and Master). */
+  only?: Difficulty[];
   members: TeamMemberTemplate[];
   intro: string;
   defeat: string;
 }
 
 const HARD_SPECS: readonly HardSpec[] = [
+  // Before Starstone (DIFFICULTY's brief: 12 battles on Hard, 24 on Master, cumulative from the
+  // region's start): eleven Hard and Master trainers, then twelve Master-only ones.
   {
-    id: 'sky-shelf-hard-anchorrest-bertil',
-    name: 'Bertil',
-    title: 'Warden cadet',
-    areaId: 'anchorrest',
-    at: [34, 9, 'left'],
-    rel: [130, 150],
-    story: 100,
+    id: 'sky-shelf-hard-tethergreen-ansel',
+    name: 'Ansel',
+    title: 'Arch guard',
+    areaId: 'tethergreen',
+    at: [19, 4, 'right'],
+    rel: [100, 115],
+    story: 50,
     ai: 'defensive',
     before: 'starstone-hall',
-    members: [
-      kitted('rungkin', ['crushing-hug', 'echo-burst', 'quick-step', 'steady-breath']),
-      kitted('elmsprig', ['timber-fall', 'canopy-beam', 'bramble-swipe', 'steady-breath']),
-      kitted('aurapuff', ['dawn-ray', 'gleam-lance', 'radiant-mend', 'hold-fast']),
-    ],
-    intro: 'The Wardens test every newcomer twice on the hard road. This is the second time.',
-    defeat: 'Steady. Orla will push harder still.',
+    members: [member('rillseal'), member('rootbarrow'), member('tenebrit')],
+    intro: 'The shelf is steep on the hard road. Show me you can climb it.',
+    defeat: 'Good legs. The crest will ask for more.',
+  },
+  {
+    id: 'sky-shelf-hard-tethergreen-brisk',
+    name: 'Brisk',
+    title: 'Gate runner',
+    areaId: 'tethergreen',
+    at: [11, 5, 'right'],
+    rel: [100, 115],
+    story: 53,
+    ai: 'aggressor',
+    before: 'starstone-hall',
+    members: [member('rillseal'), member('umbersnout'), member('usnipede')],
+    intro: 'Hard days up here make hard Kindrels. Let us see yours.',
+    defeat: 'Yours held. Mine will train harder.',
+  },
+  {
+    id: 'sky-shelf-hard-tethergreen-doria',
+    name: 'Doria',
+    title: 'Lift hand',
+    areaId: 'tethergreen',
+    at: [21, 22, 'left'],
+    rel: [100, 115],
+    story: 59,
+    ai: 'strategist',
+    before: 'starstone-hall',
+    members: [member('rillseal'), member('roastork'), member('rungkin')],
+    intro: 'I train where the wind is worst. You found me.',
+    defeat: 'You stood in it. Well done.',
+  },
+  {
+    id: 'sky-shelf-hard-anchorrest-emlyn',
+    name: 'Emlyn',
+    title: 'Warden recruit',
+    areaId: 'anchorrest',
+    at: [11, 3, 'right'],
+    rel: [100, 115],
+    story: 62,
+    ai: 'attrition',
+    before: 'starstone-hall',
+    members: [member('frostbur'), member('pendusk'), member('rootbarrow')],
+    intro: 'The Wardens send us out on the hard days. This is one.',
+    defeat: 'Report me beaten. I will not mind.',
+  },
+  {
+    id: 'sky-shelf-hard-anchorrest-fennel',
+    name: 'Fennel',
+    title: 'Stone mason',
+    areaId: 'anchorrest',
+    at: [29, 3, 'left'],
+    rel: [100, 115],
+    story: 65,
+    ai: 'adaptive',
+    before: 'starstone-hall',
+    members: [member('ponderlet'), member('rillseal'), member('rockpika')],
+    intro: 'Every step here is a test. This one is mine.',
+    defeat: 'Passed. The next step is higher.',
+  },
+  {
+    id: 'sky-shelf-hard-anchorrest-gaida',
+    name: 'Gaida',
+    title: 'Crest hopeful',
+    areaId: 'anchorrest',
+    at: [6, 6, 'right'],
+    rel: [100, 115],
+    story: 68,
+    ai: 'counterSpecialist',
+    before: 'starstone-hall',
+    members: [member('pugstilt'), member('rungkin'), member('umbersnout')],
+    intro: 'Starstone will not go easy on you. Neither will I.',
+    defeat: 'Then you are ready for Orla.',
+  },
+  {
+    id: 'sky-shelf-hard-anchorrest-harlan',
+    name: 'Harlan',
+    title: 'Night watch',
+    areaId: 'anchorrest',
+    at: [36, 6, 'left'],
+    rel: [100, 115],
+    story: 71,
+    ai: 'disruptor',
+    before: 'starstone-hall',
+    members: [member('cuspecter'), member('frostbur'), member('umbersnout')],
+    intro: 'The stone is cold this morning. Warm up on me.',
+    defeat: 'Warm enough now, I think.',
+  },
+  {
+    id: 'sky-shelf-hard-anchorrest-ilsabet',
+    name: 'Ilsabet',
+    title: 'Cable keeper',
+    areaId: 'anchorrest',
+    at: [26, 10, 'left'],
+    rel: [100, 115],
+    story: 74,
+    ai: 'defensive',
+    before: 'starstone-hall',
+    members: [member('pendusk'), member('revclick'), member('usnipede')],
+    intro: 'The shelf is steep on the hard road. Show me you can climb it.',
+    defeat: 'Good legs. The crest will ask for more.',
+  },
+  {
+    id: 'sky-shelf-hard-anchorrest-joryann',
+    name: 'Jory-Ann',
+    title: 'Warden scout',
+    areaId: 'anchorrest',
+    at: [25, 18, 'left'],
+    rel: [100, 115],
+    story: 77,
+    ai: 'aggressor',
+    before: 'starstone-hall',
+    members: [member('ponderlet'), member('rungkin'), member('usnipede')],
+    intro: 'Hard days up here make hard Kindrels. Let us see yours.',
+    defeat: 'Yours held. Mine will train harder.',
+  },
+  {
+    id: 'sky-shelf-hard-meadow-steps-kesten',
+    name: 'Kesten',
+    title: 'Step climber',
+    areaId: 'meadow-steps',
+    at: [19, 4, 'right'],
+    rel: [100, 115],
+    story: 80,
+    ai: 'opportunist',
+    before: 'starstone-hall',
+    members: [member('pugstilt'), member('rockpika'), member('tenebrit')],
+    intro: 'No easy walks above the clouds today. Ready?',
+    defeat: 'Ready, then. Go on up.',
+  },
+  {
+    id: 'sky-shelf-master-meadow-steps-linnet',
+    name: 'Linnet',
+    title: 'Kite maker',
+    areaId: 'meadow-steps',
+    at: [26, 4, 'left'],
+    rel: [100, 115],
+    story: 83,
+    ai: 'strategist',
+    before: 'starstone-hall',
+    only: MASTER_ONLY,
+    members: [member('cowlwhip'), member('fifecada'), member('rillseal')],
+    intro: 'I train where the wind is worst. You found me.',
+    defeat: 'You stood in it. Well done.',
+  },
+  {
+    id: 'sky-shelf-master-meadow-steps-morwen',
+    name: 'Morwen',
+    title: 'Meadow ranger',
+    areaId: 'meadow-steps',
+    at: [31, 6, 'left'],
+    rel: [100, 115],
+    story: 86,
+    ai: 'attrition',
+    before: 'starstone-hall',
+    only: MASTER_ONLY,
+    members: [member('cuspecter'), member('pugstilt'), member('roastork')],
+    intro: 'The Wardens send us out on the hard days. This is one.',
+    defeat: 'Report me beaten. I will not mind.',
+  },
+  {
+    id: 'sky-shelf-master-meadow-steps-nesbit',
+    name: 'Nesbit',
+    title: 'Herb picker',
+    areaId: 'meadow-steps',
+    at: [9, 8, 'right'],
+    rel: [100, 115],
+    story: 89,
+    ai: 'adaptive',
+    before: 'starstone-hall',
+    only: MASTER_ONLY,
+    members: [member('frostbur'), member('ponderlet'), member('revclick')],
+    intro: 'Every step here is a test. This one is mine.',
+    defeat: 'Passed. The next step is higher.',
+  },
+  {
+    id: 'sky-shelf-master-meadow-steps-orlamay',
+    name: 'Orla-May',
+    title: 'Cliff walker',
+    areaId: 'meadow-steps',
+    at: [37, 8, 'left'],
+    rel: [100, 115],
+    story: 92,
+    ai: 'counterSpecialist',
+    before: 'starstone-hall',
+    only: MASTER_ONLY,
+    members: [member('frostbur'), member('prowlasp'), member('pugstilt')],
+    intro: 'Starstone will not go easy on you. Neither will I.',
+    defeat: 'Then you are ready for Orla.',
+  },
+  {
+    id: 'sky-shelf-master-meadow-steps-pell',
+    name: 'Pell',
+    title: 'Lark watcher',
+    areaId: 'meadow-steps',
+    at: [49, 9, 'left'],
+    rel: [100, 115],
+    story: 95,
+    ai: 'disruptor',
+    before: 'starstone-hall',
+    only: MASTER_ONLY,
+    members: [member('cuspecter'), member('fifecada'), member('rungkin')],
+    intro: 'The stone is cold this morning. Warm up on me.',
+    defeat: 'Warm enough now, I think.',
+  },
+  {
+    id: 'sky-shelf-master-lee-scrub-quinlan',
+    name: 'Quinlan',
+    title: 'Scrub tracker',
+    areaId: 'lee-scrub',
+    at: [25, 5, 'left'],
+    rel: [100, 115],
+    story: 98,
+    ai: 'defensive',
+    before: 'starstone-hall',
+    only: MASTER_ONLY,
+    members: [member('cowlwhip'), member('ponderlet'), member('rootbarrow')],
+    intro: 'The shelf is steep on the hard road. Show me you can climb it.',
+    defeat: 'Good legs. The crest will ask for more.',
+  },
+  {
+    id: 'sky-shelf-master-lee-scrub-stellan',
+    name: 'Stellan',
+    title: 'Sand reader',
+    areaId: 'lee-scrub',
+    at: [19, 7, 'right'],
+    rel: [100, 115],
+    story: 104,
+    ai: 'opportunist',
+    before: 'starstone-hall',
+    only: MASTER_ONLY,
+    members: [member('fifecada'), member('ponderlet'), member('umbersnout')],
+    intro: 'No easy walks above the clouds today. Ready?',
+    defeat: 'Ready, then. Go on up.',
+  },
+  {
+    id: 'sky-shelf-master-lee-scrub-ulric',
+    name: 'Ulric',
+    title: 'Thorn picker',
+    areaId: 'lee-scrub',
+    at: [27, 10, 'left'],
+    rel: [100, 115],
+    story: 110,
+    ai: 'attrition',
+    before: 'starstone-hall',
+    only: MASTER_ONLY,
+    members: [member('cowlwhip'), member('revclick'), member('umbersnout')],
+    intro: 'The Wardens send us out on the hard days. This is one.',
+    defeat: 'Report me beaten. I will not mind.',
+  },
+  {
+    id: 'sky-shelf-master-kiln-atoll-wendel',
+    name: 'Wendel',
+    title: 'Vent sitter',
+    areaId: 'kiln-atoll',
+    at: [12, 5, 'right'],
+    rel: [100, 115],
+    story: 116,
+    ai: 'counterSpecialist',
+    before: 'starstone-hall',
+    only: MASTER_ONLY,
+    members: [member('eavehang'), member('pendusk'), member('rillseal')],
+    intro: 'Starstone will not go easy on you. Neither will I.',
+    defeat: 'Then you are ready for Orla.',
   },
   {
     id: 'sky-shelf-hard-driftmere-maelis',
@@ -153,7 +405,7 @@ const HARD_SPECS: readonly HardSpec[] = [
     ai: 'opportunist',
     before: 'updraft-hall',
     members: [
-      kitted('usnipede', ['drone-wave', 'canopy-beam', 'husk-breaker', 'quick-step']),
+      member('rungkin'),
       kitted('cowlwhip', ['umbral-wave', 'gloom-pulse', 'crushing-hug', 'cheap-shot']),
       kitted('oasthatch', ['furnace-breath', 'blaze-rush', 'flare-lash', 'kindle']),
     ],
@@ -248,7 +500,7 @@ export const SKY_SHELF_HARD_ROUTE_DEFS: readonly TrainerDef[] = HARD_SPECS.map((
     intro: s.intro,
     defeat: s.defeat,
   }),
-  difficulties: HARD_SIDE,
+  difficulties: s.only ?? HARD_SIDE,
 }));
 
 /** Where they stand (staged with them). */

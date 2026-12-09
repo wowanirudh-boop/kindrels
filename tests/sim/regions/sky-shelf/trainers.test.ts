@@ -46,7 +46,13 @@ import {
 import { CHAMPIONSHIP_STORY_POS } from '../../../../src/engine/competition/entrant';
 import { doctrineCtx, validateRegionHalls } from '../../../../src/engine/halls';
 import { aiTierFor, kitTierFor, npcStage } from '../../../../src/engine/scaling';
-import { buildNpcTeam, isPlanMember, npcAiTierOf, type ScalingCtx } from '../../../../src/engine/trainers';
+import {
+  buildNpcTeam,
+  isPlanMember,
+  npcAiTierOf,
+  type ScalingCtx,
+  teamOnDifficulty,
+} from '../../../../src/engine/trainers';
 import { checkReachability, floodFill } from '../../../../src/engine/world/validate';
 import {
   AREA_SOURCES,
@@ -145,7 +151,9 @@ describe('Sky Shelf trainer data', () => {
       for (const k of [5, 6, 7])
         for (const difficulty of DIFFICULTIES) {
           const team = buildNpcTeam(t, ctxFor(t, k, difficulty), { db: CONTENT });
-          expect(team.kindrels.length, t.id).toBe(t.team.members.length);
+          // The members this difficulty fields (v0.76 alternates swap a slot on Hard and Master).
+          const fielded = teamOnDifficulty(t, difficulty);
+          expect(team.kindrels.length, t.id).toBe(fielded.length);
           for (const kin of team.kindrels)
             expect(CATALOG_FORMS.has(kin.formId), `${t.id}: ${kin.formId}`).toBe(true);
           // AI tier and kit by completed-region count (validator).
@@ -154,7 +162,7 @@ describe('Sky Shelf trainer data', () => {
           // Stage by story position (validator), member by member. Owner decision v0.76: on Hard
           // and Master a member other than a plan member may be fielded more evolved, never less.
           team.kindrels.forEach((kin, i) => {
-            const m = t.team.members[i];
+            const m = fielded[i];
             if (!m) throw new Error('member');
             const want = Math.min(
               expectedStage(t, m.familyId),
@@ -206,7 +214,7 @@ describe('Sky Shelf halls', () => {
     const strategies = new Set<string>();
     for (const h of SKY_SHELF_HALLS) {
       const master = BY_ID.get(h.hallMasterId) as TrainerDef;
-      expect(master.team.members.length, h.id).toBe(h.leaderTeamSize);
+      expect(teamOnDifficulty(master, 'normal').length, h.id).toBe(h.leaderTeamSize);
       expect(h.juniorTrainerIds.length, h.id).toBeGreaterThanOrEqual(2);
       expect(h.juniorTrainerIds.length, h.id).toBeLessThanOrEqual(4);
       expect(master.relLevel, h.id).toEqual(h.relLevel);
@@ -220,11 +228,11 @@ describe('Sky Shelf halls', () => {
       const types = SKY_SHELF_HALL_TYPES[h.id] ?? [];
       expect(types[0], h.id).toBe(h.identity);
       if (types.length > 0) {
-        const onType = master.team.members.filter((m) => {
+        const onType = teamOnDifficulty(master, 'normal').filter((m) => {
           const f = form(m.formOverride ?? family(m.familyId).root);
           return f.types.some((t) => types.includes(t));
         }).length;
-        expect(onType * 2, `${h.id} identity`).toBeGreaterThanOrEqual(master.team.members.length);
+        expect(onType * 2, `${h.id} identity`).toBeGreaterThanOrEqual(h.leaderTeamSize);
       }
       strategies.add(master.aiProfile);
     }
@@ -365,13 +373,16 @@ describe('Sky Shelf championship', () => {
       expect(c.relLevel[0]).toBeGreaterThanOrEqual(960);
       expect(c.relLevel[1]).toBeLessThanOrEqual(990);
       expect(c.storyPos).toBe(CHAMPIONSHIP_STORY_POS);
-      expect(c.team.members.length).toBeGreaterThanOrEqual(6);
-      expect(c.team.members.length).toBeLessThanOrEqual(8);
+      expect(teamOnDifficulty(c, 'normal').length).toBeGreaterThanOrEqual(6);
+      expect(teamOnDifficulty(c, 'normal').length).toBeLessThanOrEqual(8);
     }
     expect(SKY_SHELF_CHAMPION.role).toBe('champion');
     // Integrator ruling P6 (provisional, T25c): six Kindrels, below the top of the band.
     expect(SKY_SHELF_CHAMPION.relLevel).toEqual([930, 930]);
-    expect(SKY_SHELF_CHAMPION.team.members).toHaveLength(6);
+    // Hard/Master alternates swap a slot in place (v0.76), so every difficulty fields six.
+    for (const d of ['casual', 'normal', 'hard', 'master'] as const) {
+      expect(teamOnDifficulty(SKY_SHELF_CHAMPION, d), d).toHaveLength(6);
+    }
   });
 
   it('brings back about twelve authored trainers whose teams stay catalog-only at championship stage', () => {

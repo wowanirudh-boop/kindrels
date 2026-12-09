@@ -35,7 +35,9 @@ import { hallMasterSizeOf, regionPacks, teamSizeDeps } from '../../../src/game/c
 /** Regions whose masters do not match the ladder yet. Region tracks: remove yours when it passes. */
 // iron-capital: v0.76 Hard and Master alternates are authored beside their Casual and Normal
 // twins; the builder fields both until DIFFICULTY's milestone 1 reads `difficulties`. Unpin then.
-const PINNED = new Set<string>(['iron-capital']);
+// sky-shelf: the same (v0.76 alternates authored beside their twins; this v0.72 case counts every
+// authored member). The per-difficulty case below passes for it.
+const PINNED = new Set<string>(['iron-capital', 'sky-shelf']);
 
 const ctx = { k: 1, band: bandFor(1), difficulty: 'normal' as const, saveSeed: 1 };
 
@@ -79,11 +81,13 @@ describe('hall masters grow 3, 3, 6, 6, 8, 8 within each region (v0.72)', () => 
     expect(masters.length).toBeGreaterThan(0);
     for (const m of masters) {
       if (!m) continue;
+      // The members Normal fields (v0.76 alternates for Hard and Master are not fielded here).
+      const normal = teamOnDifficulty(m, 'normal');
       const all = buildNpcTeam(m, ctx, { db: CONTENT }).kindrels;
-      const three = buildNpcTeam({ ...m, team: { ...m.team, members: m.team.members.slice(0, 3) } }, ctx, {
+      const three = buildNpcTeam({ ...m, team: { ...m.team, members: normal.slice(0, 3) } }, ctx, {
         db: CONTENT,
       }).kindrels;
-      expect(all, m.id).toHaveLength(m.team.members.length);
+      expect(all, m.id).toHaveLength(normal.length);
       const byForm = (ks: typeof all) => new Map(ks.map((x) => [x.formId as string, x.level]));
       const lvAll = byForm(all);
       for (const [form, level] of byForm(three)) expect(lvAll.get(form), `${m.id} ${form}`).toBe(level);
