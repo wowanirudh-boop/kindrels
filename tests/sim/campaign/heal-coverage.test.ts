@@ -56,7 +56,7 @@ describe('heal coverage on routes (owner decision v0.73)', () => {
     expect(longStretches('tidewater')).toEqual([]));
   it.fails('terrace: no route tile is a long walk from a heal', () =>
     expect(longStretches('terrace')).toEqual([]));
-  it.fails('starwell: no route tile is a long walk from a heal', () =>
+  it('starwell: no route tile is a long walk from a heal', () =>
     expect(longStretches('starwell')).toEqual([]));
   it.fails('fjord: no route tile is a long walk from a heal', () =>
     expect(longStretches('fjord')).toEqual([]));

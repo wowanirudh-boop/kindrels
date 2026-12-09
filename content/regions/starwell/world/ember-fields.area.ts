@@ -115,6 +115,8 @@ export const AREA = defineArea({
     // TOWNLIFE-starwell: the claim's lookout and clerk (`./events.ts`, `./quests.ts`).
     { kind: 'npc', id: 'blast-lookout', x: 7, y: 10, facing: 'down' },
     { kind: 'npc', id: 'claim-clerk', x: 42, y: 18, facing: 'left' },
+    // Roadside healer (owner decision v0.73): the claim camp's medic, beside the camp.
+    { kind: 'npc', id: 'camp-medic', x: 43, y: 20, facing: 'left' },
   ],
   habitats: [
     { habitatId: 'ember-fields-cinder', rect: [8, 4, 16, 8] },
