@@ -45,7 +45,7 @@ const ROWS: readonly [string, boolean, boolean, boolean][] = [
   ['ic-hall-fighting-pflug', false, true, false], // masher 0.00, tier 4 counter 0.33
   ['ic-hall-dark-graue', false, true, true], // masher 0.00, tier 4 counter 1.00
   ['ic-hall-doubles-marrow', false, true, false], // masher 0.00, tier 4 counter 0.33
-  ['ic-hall-fire-brand', false, true, true], // masher 0.17, tier 4 counter 0.83
+  ['ic-hall-fire-brand', false, true, true], // masher 0.17, tier 4 counter 0.83 (ladder 20 after v0.77)
   ['ic-dominion-marshal-kael', false, true, true], // masher 0.00, tier 4 counter 1.00
   ['ic-champion-stahl', false, true, false], // masher 0.17, tier 4 counter 0.50
 ];

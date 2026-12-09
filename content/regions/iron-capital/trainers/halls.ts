@@ -816,7 +816,7 @@ const SPECS: HallSpec[] = [];
         plan('torchkin', ['kindle', 'pyre-burst', 'dawn-ray', 'steady-breath'], 'focus-prism'),
       ],
       archetype: 'weather: sun',
-      ladder: 10,
+      ladder: 20,
       plan: leaderPlan('ic-hall-fire-brand'),
       intro: 'Four kilns, then mine. No water between. Still standing?',
       defeat: 'You kept your fire banked to the end. That is the whole craft.',
