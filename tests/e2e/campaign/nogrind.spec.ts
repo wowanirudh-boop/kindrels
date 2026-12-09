@@ -39,7 +39,23 @@ async function readUntil(page: Page, text: string): Promise<string> {
   const box = page.locator('.kr-textbox__text');
   for (let i = 0; i < 80; i++) {
     const now = (await box.count()) ? ((await box.textContent()) ?? '') : '';
-    if (now.includes(text)) return now;
+    if (now.includes(text)) {
+      // The line types out: wait until it stops growing, so the caller reads all of it (a slow
+      // runner caught "Crest grade: " before the grade itself).
+      let seen = now;
+      await expect
+        .poll(
+          async () => {
+            const next = (await box.textContent()) ?? '';
+            const still = next === seen;
+            seen = next;
+            return still;
+          },
+          { intervals: [250], timeout: 10_000 },
+        )
+        .toBe(true);
+      return seen;
+    }
     if (await page.locator('.kb-commands [data-opt="fight"]').count()) {
       await fightToEnd(page);
       continue;
