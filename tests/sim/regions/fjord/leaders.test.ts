@@ -6,7 +6,12 @@
  */
 import { describe, expect, it } from 'vitest';
 import { CONTENT } from '../../../../content/index';
-import { FJORD_CHAMPION, FJORD_HALLS, FJORD_TRAINERS } from '../../../../content/regions/fjord/trainers';
+import {
+  FJORD_CHAMPION,
+  FJORD_HALLS,
+  FJORD_TRAINERS,
+  membersOn,
+} from '../../../../content/regions/fjord/trainers';
 import {
   FJORD_HALL_TRIALS,
   FJORD_HALL_TRIALS_DATA,
@@ -72,7 +77,7 @@ describe('Fjord Isles leaders: authored kits', () => {
         { db: CONTENT },
       );
       for (const [i, kin] of team.kindrels.entries()) {
-        const want = t.team.members[i]?.moves ?? [];
+        const want = membersOn(t, 'normal')[i]?.moves ?? [];
         const form = CONTENT.forms.get(kin.formId);
         const learned = new Map((form?.learnset ?? []).map((l) => [l.moveId as string, l.level]));
         for (const mv of want) {
@@ -110,7 +115,7 @@ describe('Fjord Isles leaders: plans', () => {
     const ladder = [3, 3, 6, 6, 8, 8];
     expect(FJORD_HALLS).toHaveLength(ladder.length);
     for (const [i, h] of FJORD_HALLS.entries()) {
-      expect(leader(h.hallMasterId).team.members, h.id).toHaveLength(ladder[i] as number);
+      expect(membersOn(leader(h.hallMasterId), 'normal'), h.id).toHaveLength(ladder[i] as number);
       expect(h.leaderTeamSize, h.id).toBe(ladder[i]);
     }
   });

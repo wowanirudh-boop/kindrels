@@ -26,6 +26,7 @@ import type {
 } from '../../../../src/contracts/ids';
 import type { HallDef, TrainerDef } from '../../../../src/contracts/trainer';
 import { m, mk, type PlacedTrainer, placed, trainer } from './define';
+import { membersOn, withDifficulties } from './difficulty';
 
 // ---- 1. Harrowhaven Hall: water and ice weather (story 100)
 const harrow = {
@@ -649,7 +650,7 @@ export const FJORD_HALL_IDS: readonly HallId[] = SPECS.map((s) => s.hall as Hall
 
 /** Story position and band position of each hall, from its master. */
 export const FJORD_HALLS: readonly HallDef[] = SPECS.map((s) => {
-  const master = s.trainers.master;
+  const master = withDifficulties(s.trainers.master);
   return {
     id: s.hall as HallId,
     regionId: 'fjord',
@@ -659,7 +660,7 @@ export const FJORD_HALLS: readonly HallDef[] = SPECS.map((s) => {
     ...(s.identity ? { identity: s.identity } : {}),
     philosophy: s.philosophy,
     format: master.format,
-    leaderTeamSize: master.team.members.length,
+    leaderTeamSize: membersOn(master, 'normal').length,
     hallMasterId: master.id,
     juniorTrainerIds: s.trainers.juniors.map((j) => j.id as TrainerId),
     crestId: s.crest as CrestId,
@@ -670,5 +671,5 @@ export const FJORD_HALLS: readonly HallDef[] = SPECS.map((s) => {
 /** Every hall trainer and master, placed in its hall's interior. */
 export const FJORD_HALL_TRAINERS: readonly PlacedTrainer[] = SPECS.flatMap((s) => [
   ...s.trainers.juniors.map((t) => placed(s.hall, t)),
-  placed(s.hall, s.trainers.master),
+  placed(s.hall, withDifficulties(s.trainers.master)),
 ]);
