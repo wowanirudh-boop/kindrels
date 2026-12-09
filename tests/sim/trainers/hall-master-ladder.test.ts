@@ -27,9 +27,7 @@ const PINNED = new Set<string>([
   'starwell',
   'fjord',
   'canopy',
-  'sky-shelf',
   'iron-capital',
-  'first-wilds',
 ]);
 
 const ctx = { k: 1, band: bandFor(1), difficulty: 'normal' as const, saveSeed: 1 };

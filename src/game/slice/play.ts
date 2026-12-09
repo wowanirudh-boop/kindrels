@@ -14,13 +14,14 @@ import { HUB_TRIGGERS } from '../../../content/hub/world/scripts';
 import { HUSH_CHARM_ID } from '../../../content/items/traversal';
 import type { BattleRequest, BattleResult, TurnCommand } from '../../contracts/battle';
 import type { AreaId, FlagId, FormId, ItemId, RegionId } from '../../contracts/ids';
-import { LEVEL_CAP } from '../../contracts/kindrel';
+import { type Kindrel, LEVEL_CAP } from '../../contracts/kindrel';
 import type { StoryState } from '../../contracts/story';
 import type { AccomplishmentKind } from '../../contracts/trainer';
 import { createKindrel } from '../../engine/progression/kindrel';
 import { xpToNext } from '../../engine/progression/xp/xp';
 import { createRng } from '../../engine/rng';
 import { classDigTable } from '../../engine/trainers/classes';
+import type { CompiledArea, CompiledGate } from '../../engine/world/format';
 import { capabilitiesFrom } from '../../engine/world/traversal';
 import { getInput } from '../../platform/input';
 import { gameAudio } from '../audio';
@@ -41,6 +42,7 @@ import {
 } from '../campaign/play';
 import { allRegionQuests } from '../campaign/regions';
 import { runShop } from '../campaign/shop';
+import { allRegionTriggers } from '../campaign/world';
 import { activeExpeditionSite, currentExpeditionEncounter } from '../endgame/expeditions';
 import {
   EXPEDITION_ENCOUNTER_COMMAND,
@@ -72,6 +74,7 @@ import { type AfterBattle, PLAYER_ID, type PreparedBattle, type SliceGame } from
 import { firstUse, isTermId } from './glossary';
 import { goalWay } from './goalWay';
 import { evolutionOffers, type GrowthEntry } from './growth';
+import { healHintLine, healPointsOf, type NearHeal, nearestHeal, teamHurt, wakeLines } from './healPoints';
 import { createSliceHud, type SliceHud } from './menu';
 import { catchSummary, offerEvolution } from './moments';
 import { openShopScreen } from './shopScreen';
@@ -435,6 +438,9 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
           while (s && systems === s && s.busy()) await host.wait(50);
           if (systems !== s) return;
           await ui?.say(undefined, after.lines);
+          // Where the loss happened, for a nearer roadside heal (track FIX-GUIDANCE, v0.71).
+          const lostAt = standing();
+          const nearer = nearestHeal(lostAt, heals, healDeps);
           const w = g.world.get();
           const wake = campaignWake(w, (id) => cache.get(id));
           await host.fade('out', 200);
@@ -448,6 +454,8 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
             await ui?.say(greet.speaker, [...greet.lines]);
             s.scripts.setFlag(WAKE_GREETED_FLAG as FlagId, true);
           }
+          // Where the player woke, and a roadside healer that was nearer (track FIX-GUIDANCE, v0.71).
+          await ui?.say(undefined, wakeLines(cache.get(wake.areaId)?.meta.name ?? wake.areaId, nearer));
           // The player wakes facing the healer: the presses that read these boxes do not start the
           // healer's own lines (FIX-DIALOGUE).
           s?.holdTalk();
@@ -564,6 +572,29 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     } catch {
       return here;
     }
+  };
+  /**
+   * Heal points (track FIX-GUIDANCE, owner decision v0.71): mending houses and roadside healers,
+   * read from the regions' triggers. While the team is hurt, "Next:" names the nearest one
+   * (searched once per area the player stands in).
+   */
+  const heals = healPointsOf(allRegionTriggers() as never);
+  const healDeps = {
+    area: (id: string) => cache.get(id),
+    caps,
+    gateOpen: (gate: CompiledGate, area: CompiledArea) => systems?.gateOpen(gate, area) ?? true,
+  };
+  let healKey = '';
+  let healNear: NearHeal | null = null;
+  const healHint = (at: Spot): string | null => {
+    if (!g.hasStarter() || !teamHurt(g.party(), (k) => g.maxHp(k as Kindrel))) return null;
+    // Inside a mending house the healer is right there.
+    if (heals.some((h) => !h.roadside && h.areaId === at.areaId)) return null;
+    if (healKey !== at.areaId) {
+      healKey = at.areaId;
+      healNear = nearestHeal(at, heals, healDeps);
+    }
+    return healNear ? healHintLine(healNear) : null;
   };
   /** Steps and a direction to the goal's target, around walls and through doors (FIX3a). */
   const wayTo = goalWay({
@@ -869,7 +900,9 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
           const at = standing();
           const goal = gameGoal(g, goalData, regionOf(at.areaId), at.areaId);
           const way = goal.target ? wayTo(at, goal.target) : null;
-          return way ? { ...goal, way } : goal;
+          const heal = healHint(at);
+          const withHeal = heal ? { ...goal, detail: goal.detail ? `${heal} ${goal.detail}` : heal } : goal;
+          return way ? { ...withHeal, way } : withHeal;
         },
         areaName: (id) => cache.get(id as AreaId)?.meta.name,
         here: () => standing().areaId,
