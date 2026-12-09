@@ -23,6 +23,7 @@ import {
 } from '../../../../src/contracts/ids';
 import type { Provenance } from '../../../../src/contracts/provenance';
 import type {
+  Difficulty,
   TeamMemberTemplate,
   TrainerDef,
   TrainerPlan,
@@ -69,9 +70,33 @@ export type AiProfile =
  * kit tier 2; each must be one the form learns by its level, as the region test checks) and its
  * held item (from kit tier 3).
  */
-export type MemberSpec = string | { m: string; offset?: number; moves?: readonly string[]; item?: string };
+export type MemberSpec =
+  | string
+  | {
+      m: string;
+      offset?: number;
+      moves?: readonly string[];
+      item?: string;
+      /** The difficulties the member is fielded on (owner decision v0.76); absent: all. */
+      on?: readonly Difficulty[];
+      /**
+       * A Hard and Master alternate for the member listed just before it (v0.76): the alternate
+       * is fielded on Hard and Master, its twin on Casual and Normal, and both take the same
+       * ladder position, so each difficulty's team keeps the same levels.
+       */
+      alt?: boolean;
+    };
 
-function member(spec: MemberSpec, offset?: number): TeamMemberTemplate {
+/** Casual and Normal: where an alternate's twin is fielded. */
+export const EASY: readonly Difficulty[] = ['casual', 'normal'];
+/** Hard and Master: where an alternate, or a Hard-and-Master-only trainer, is fielded. */
+export const HARD: readonly Difficulty[] = ['hard', 'master'];
+
+/** A Hard and Master alternate for the member listed just before it (see `MemberSpec.alt`). */
+export const alt = (spec: MemberSpec): MemberSpec =>
+  typeof spec === 'string' ? { m: spec, alt: true } : { ...spec, alt: true };
+
+function member(spec: MemberSpec, offset?: number, on?: readonly Difficulty[]): TeamMemberTemplate {
   const raw = typeof spec === 'string' ? spec : spec.m;
   const [fam, form] = raw.split('>');
   const off = typeof spec === 'string' ? offset : (spec.offset ?? offset);
@@ -83,7 +108,33 @@ function member(spec: MemberSpec, offset?: number): TeamMemberTemplate {
     ...(moves && moves.length > 0 ? { moves: moves.map((x) => x as MoveId) } : {}),
     ...(item ? { heldItem: item as ItemId } : {}),
     ...(off ? { offset: off } : {}),
+    ...(on ? { difficulties: [...on] } : {}),
   };
+}
+
+/**
+ * Each member's ladder position and difficulties: an alternate shares its twin's position, and
+ * the pair splits into Casual and Normal (the twin) and Hard and Master (the alternate).
+ */
+function positions(team: readonly MemberSpec[]): {
+  pos: number[];
+  on: (readonly Difficulty[] | undefined)[];
+  n: number;
+} {
+  const pos: number[] = [];
+  const on: (readonly Difficulty[] | undefined)[] = team.map((m) =>
+    typeof m === 'string' ? undefined : m.on,
+  );
+  let next = 0;
+  for (const [i, m] of team.entries()) {
+    if (typeof m !== 'string' && m.alt) {
+      if (i === 0) throw new Error('an alternate needs a twin listed before it');
+      pos.push(pos[i - 1] as number);
+      on[i - 1] = EASY;
+      on[i] = HARD;
+    } else pos.push(next++);
+  }
+  return { pos, on, n: next };
 }
 
 /** Shorthand for an authored member: family (or `family>form`), its four moves and an item. */
@@ -128,12 +179,14 @@ export interface TrainerSpec {
   after?: string;
   /** The trainer's game plan (LEADERS-CORE's contract; track LEADERS-iron-capital). */
   plan?: TrainerPlan;
+  /** The difficulties the trainer exists on (owner decision v0.76); absent: all. */
+  difficulties?: readonly Difficulty[];
 }
 
 export function trainer(t: TrainerSpec): TrainerDef {
-  const offsets = t.ladder
-    ? ladderOffsets(t.team.length, typeof t.ladder === 'number' ? t.ladder : undefined)
-    : [];
+  const { pos, on, n } = positions(t.team);
+  const ladder = t.ladder ? ladderOffsets(n, typeof t.ladder === 'number' ? t.ladder : undefined) : [];
+  const offsets = pos.map((p) => ladder[p]);
   return {
     id: trainerId(t.id),
     name: t.name,
@@ -145,7 +198,7 @@ export function trainer(t: TrainerSpec): TrainerDef {
     ...(t.cls ? { classId: t.cls } : {}),
     aiProfile: t.ai,
     team: {
-      members: t.team.map((m, i) => member(m, offsets[i])),
+      members: t.team.map((m, i) => member(m, offsets[i], on[i])),
       ...(t.archetype ? { archetype: t.archetype } : {}),
     },
     format: t.format ?? 'singles',
@@ -154,6 +207,7 @@ export function trainer(t: TrainerSpec): TrainerDef {
     defeat: [t.defeat],
     ...(t.after ? { after: [t.after] } : {}),
     ...(t.plan ? { plan: t.plan } : {}),
+    ...(t.difficulties ? { difficulties: [...t.difficulties] } : {}),
   };
 }
 
@@ -173,3 +227,18 @@ export const spot = (
   y: number,
   facing: TrainerSpot['facing'] = 'down',
 ): TrainerSpot => ({ trainerId: id as TrainerId, areaId: area as AreaId, x, y, facing });
+
+/**
+ * The trainer as the team builder fields it on one difficulty (owner decision v0.76): only the
+ * members whose `difficulties` include it. Until track DIFFICULTY's milestone 1 the engine reads
+ * no `difficulties`, so the region's checks and sims use this to see each difficulty's team.
+ */
+export function fieldedOn(t: TrainerDef, difficulty: Difficulty): TrainerDef {
+  return {
+    ...t,
+    team: {
+      ...t.team,
+      members: t.team.members.filter((m) => !m.difficulties || m.difficulties.includes(difficulty)),
+    },
+  };
+}

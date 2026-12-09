@@ -17,10 +17,18 @@ import {
   type TypeId,
 } from '../../contracts/ids';
 import type { Kindrel, LevelMoveset } from '../../contracts/kindrel';
+import type { MoveDef } from '../../contracts/move';
 import type { NpcTeam } from '../../contracts/npcTeam';
 import type { CreateRng, Rng } from '../../contracts/rng';
 import { TALENT_ALLOWANCE } from '../../contracts/talent';
-import type { ScalingCtx, TeamMemberTemplate, TrainerDef } from '../../contracts/trainer';
+import {
+  atLeastDifficulty,
+  type Difficulty,
+  memberOnDifficulty,
+  type ScalingCtx,
+  type TeamMemberTemplate,
+  type TrainerDef,
+} from '../../contracts/trainer';
 import { matchup, type TypeChart } from '../../contracts/typechart';
 import {
   canUseMove,
@@ -29,12 +37,15 @@ import {
   LOADOUT_MOVE_SLOTS,
   seedNpcExpertise,
 } from '../progression/kindrel';
-import { makeLevelMoveset } from '../progression/learnsets';
+import { attackRankValue, makeLevelMoveset } from '../progression/learnsets';
+import { autoAllocation } from '../progression/talents';
 import { combine32, createRng, fnv1a32 } from '../rng';
 import { mintKindrelUid } from '../save';
 import {
   AI_TIER_MAX,
   aiTierFor,
+  DIFFICULTY_TALENT_SHARE,
+  difficultyStage,
   KIT_UNLOCK,
   KIT0_MOVE_COUNT,
   kitTierFor,
@@ -46,6 +57,7 @@ import {
   npcMemberLevel,
   npcStage,
   scaleLevel,
+  trainedAheadMoves,
 } from '../scaling';
 import { npcCallIds } from './calls';
 import { npcCombos } from './npcCombos';
@@ -61,11 +73,13 @@ export type NpcTeamDb = Pick<
   // The basic combo recipes NPC kits draw on (track gap-combos); without them only custom ones.
   Partial<Pick<ContentDb, 'combos'>> &
   // Held items, for a Master planned trainer's kit (track LEADERS-CORE); without them, none added.
-  Partial<Pick<ContentDb, 'items'>>;
+  Partial<Pick<ContentDb, 'items'>> &
+  // Region catalogs: Hard and Master evolve a member only into its region's catalog (v0.76).
+  Partial<Pick<ContentDb, 'catalogs'>>;
 
 /**
- * Master difficulty escalates a planned trainer's plan, not its stats (SKILL-AUDIT fix 4a,
- * integrator 2026-12-09; the approved policy is difficulty from the AI, never a level factor):
+ * Master difficulty escalates a planned trainer's plan (SKILL-AUDIT fix 4a, integrator
+ * 2026-12-09; on top of v0.76's level factor, stages, moves, expertise and talents, GDD §20):
  * every member holds an item, the side starts with this much more CP (one more Call), the plan's
  * key Calls are in its Call list, and its key moves are slotted even over an authored list.
  */
@@ -104,6 +118,12 @@ export interface NpcTeamDeps {
   keepType?: TypeId;
   /** False builds the whole authored team even in the first leg (the balance harness's player). */
   firstLegCut?: boolean;
+  /**
+   * The most Kindrels to field (owner decision v0.76): a hall master's size on the difficulty,
+   * `hallMasterTeamSize(position, tier, difficulty)`, which the campaign passes. The members are
+   * kept as `keptMembers` keeps them. Absent: the authored team on this difficulty.
+   */
+  teamSize?: number;
 }
 
 export class NpcTeamError extends Error {
@@ -421,11 +441,138 @@ export function keptMembers(
 }
 
 /**
+ * A plan member (owner decision v0.76, track DIFFICULTY): the plan's lead, a win condition, or a
+ * member whose authored moves carry a plan key move. Hard and Master field plan members as
+ * authored: never evolved past their Normal stage (their moves may still train ahead, never over
+ * a key move), and the shared check holds that each is fielded on every difficulty.
+ */
+export function isPlanMember(trainer: Pick<TrainerDef, 'plan'>, m: TeamMemberTemplate): boolean {
+  const plan = trainer.plan;
+  if (!plan) return false;
+  if (plan.lead === m.familyId) return true;
+  if (plan.winCondition?.includes(m.familyId)) return true;
+  const keys = new Set<MoveId>(plan.keyMoves ?? []);
+  return (m.moves ?? []).some((id) => keys.has(id));
+}
+
+/**
+ * The team a trainer fields on `difficulty` (owner decision v0.76): the members whose
+ * `difficulties` include it (absent: every difficulty). A stronger alternate on Hard and Master is
+ * two members with complementary lists, listed next to each other so the alternate takes the
+ * slot's place in the level spread; a master's extra members carry `['hard', 'master']` or
+ * `['master']` and come after the members every difficulty fields.
+ */
+export function teamOnDifficulty(trainer: TrainerDef, difficulty: Difficulty): TeamMemberTemplate[] {
+  return trainer.team.members.filter((m) => memberOnDifficulty(m, difficulty));
+}
+
+/** The trainer with its team as fielded on `difficulty` (`teamOnDifficulty`). */
+export function trainerOnDifficultyTeam(trainer: TrainerDef, difficulty: Difficulty): TrainerDef {
+  const members = teamOnDifficulty(trainer, difficulty);
+  const same =
+    members.length === trainer.team.members.length && members.every((m, i) => m === trainer.team.members[i]);
+  return same ? trainer : { ...trainer, team: { ...trainer.team, members } };
+}
+
+/**
+ * `form` evolved toward `stage` (owner decision v0.76: Hard and Master field members more
+ * evolved). Branches are drawn from `rng`; only forms `allowed` admits (the region's catalog, and
+ * for a member with authored moves a form that still learns them by its level) are taken, and it
+ * stops at a final form or where no allowed evolution is left.
+ */
+export function evolvedForm(
+  db: NpcTeamDb,
+  form: FormDef,
+  stage: number,
+  rng: Rng,
+  allowed?: ReadonlySet<FormId> | ((f: FormDef) => boolean),
+): FormDef {
+  const ok = (x: FormDef) =>
+    allowed === undefined || (typeof allowed === 'function' ? allowed(x) : allowed.has(x.id));
+  let f = form;
+  while (f.stage < stage && f.evolutions.length > 0) {
+    const next = [...f.evolutions]
+      .map((e) => db.forms.get(e.to))
+      .filter((x): x is FormDef => x !== undefined && ok(x))
+      .sort((a, b) => (a.id < b.id ? -1 : 1));
+    if (next.length === 0) break;
+    f = next.length === 1 ? (next[0] as FormDef) : rng.pick(next);
+  }
+  return f;
+}
+
+/**
+ * Trained-ahead moves (`KIT_UNLOCK.trainedAhead`, owner decision v0.76): the next `count` attacks of
+ * the form's own learnset above `level` (anatomy allowing), each replacing the weakest attack it
+ * outranks (`attackRankValue`). Status moves and `keep` (the plan's key moves) are never replaced,
+ * so the number of attacks stays. No new moves, no learnset change.
+ */
+export function trainedAheadKit(
+  base: readonly MoveId[],
+  form: FormDef,
+  level: number,
+  count: number,
+  moves: NpcTeamDb['moves'],
+  keep: ReadonlySet<MoveId> = new Set(),
+): MoveId[] {
+  if (count <= 0) return [...base];
+  const out = [...base];
+  const ahead: MoveDef[] = [];
+  for (const e of [...form.learnset].sort((a, b) => a.level - b.level)) {
+    if (e.level <= level || ahead.length >= count) continue;
+    const m = moves.get(e.moveId);
+    if (!m || m.category === 'status' || !canUseMove(form, m) || ahead.includes(m)) continue;
+    ahead.push(m);
+  }
+  const rank = (id: MoveId) => {
+    const m = moves.get(id);
+    return m && m.category !== 'status' ? attackRankValue(form, m) : Number.POSITIVE_INFINITY;
+  };
+  for (const m of ahead.sort((a, b) => attackRankValue(form, b) - attackRankValue(form, a))) {
+    if (out.includes(m.id)) continue;
+    let weakest = -1;
+    for (const [i, id] of out.entries())
+      if (
+        !keep.has(id) &&
+        rank(id) < attackRankValue(form, m) &&
+        (weakest < 0 || rank(id) < rank(out[weakest] as MoveId))
+      )
+        weakest = i;
+    if (weakest >= 0) out[weakest] = m.id;
+  }
+  return out;
+}
+
+/**
+ * The talents a member owns on `difficulty` (owner decision v0.76): its authored talents
+ * (`npcTalents`), then, on Hard and Master, `DIFFICULTY_TALENT_SHARE` of its level's points spent
+ * along the form's first path by the player's auto-allocation and allowance.
+ */
+export function npcDifficultyTalents(
+  db: Pick<ContentDb, 'archetypes'>,
+  form: FormDef,
+  level: number,
+  authored: readonly TalentId[],
+  kit: NpcKitTier,
+  difficulty: Difficulty,
+): TalentId[] {
+  const own = npcTalents(db, form, level, authored, kit);
+  const share = DIFFICULTY_TALENT_SHARE[difficulty];
+  if (share <= 0) return own;
+  const points = Math.floor((level * share) / 1000);
+  return autoAllocation(form, points, own, form.talentPaths[0], db);
+}
+
+/**
  * Builds a trainer's team for a battle. Throws `NpcTeamError` on bad data, including two
  * members that resolve to the same form.
  */
-export function buildNpcTeam(trainer: TrainerDef, ctx: ScalingCtx, deps: NpcTeamDeps): NpcTeam {
+export function buildNpcTeam(authoredTrainer: TrainerDef, ctx: ScalingCtx, deps: NpcTeamDeps): NpcTeam {
   const { db } = deps;
+  // Owner decision v0.76: the members of this difficulty (`difficulties`). Content without the
+  // field is unchanged on every difficulty.
+  const trainer = trainerOnDifficultyTeam(authoredTrainer, ctx.difficulty);
+  const raised = atLeastDifficulty(ctx.difficulty, 'hard');
   const moveset = deps.moveset ?? makeLevelMoveset(db);
   const rng = (deps.createRng ?? createRng)(teamSeed(ctx.saveSeed, trainer.id));
   const band = ctx.band ?? bandFor(ctx.k);
@@ -437,6 +584,9 @@ export function buildNpcTeam(trainer: TrainerDef, ctx: ScalingCtx, deps: NpcTeam
   if (regionId === undefined) throw new NpcTeamError(`trainer "${trainer.id}" needs ctx.regionId`);
   if (trainer.team.members.length === 0) throw new NpcTeamError(`trainer "${trainer.id}" has no team`);
 
+  const catalog = db.catalogs?.get(regionId);
+  const inCatalog = catalog ? new Set<FormId>([...catalog.exclusive, ...catalog.shared]) : undefined;
+
   const [p0, p1] = trainer.relLevel;
   const acePos = rng.int(p0, p1);
   const uidRng = rng.fork('uid');
@@ -447,13 +597,32 @@ export function buildNpcTeam(trainer: TrainerDef, ctx: ScalingCtx, deps: NpcTeam
   const uids = new Set<string>();
   const built: Kindrel[] = [];
   for (const [i, m] of trainer.team.members.entries()) {
-    const stage = npcStage(familyStageCount(db, m), trainer.storyPos, trainer.role, ctx.stageBias ?? 0);
-    const form = memberForm(db, m, stage, rng.fork(`member:${i}`));
+    const stages = familyStageCount(db, m);
+    const stage = npcStage(stages, trainer.storyPos, trainer.role, ctx.stageBias ?? 0);
+    const usual = npcMemberLevel(band, acePos, i, m.offset ?? 0, ctx.difficulty, ctx.levelFactors);
+    const level = firstLeg ? scaleLevel(usual, FIRST_LEG_LEVEL_PERMILLE) : usual;
+    let form = memberForm(db, m, stage, rng.fork(`member:${i}`));
+    // Owner decision v0.76: on Hard and Master a member other than a plan member is fielded more
+    // evolved, as far as its level allows (`difficultyStage`).
+    if (raised && !isPlanMember(trainer, m)) {
+      const target = difficultyStage(form.stage, stages, level, ctx.difficulty);
+      if (target > form.stage) {
+        // An authored kit stays: evolve only into forms that learn its authored moves by this level.
+        const learned = (f: FormDef, id: MoveId) =>
+          (f.npcExtras ?? []).includes(id) || f.learnset.some((e) => e.moveId === id && e.level <= level);
+        const kitMoves = (m.moves ?? []).filter((id) => learned(form, id));
+        form = evolvedForm(
+          db,
+          form,
+          target,
+          rng.fork(`evolve:${i}`),
+          (f) => (inCatalog === undefined || inCatalog.has(f.id)) && kitMoves.every((id) => learned(f, id)),
+        );
+      }
+    }
     if (forms.some((f) => f.id === form.id))
       throw new NpcTeamError(`trainer "${trainer.id}" fields form "${form.id}" twice`);
     forms.push(form);
-    const usual = npcMemberLevel(band, acePos, i, m.offset ?? 0, ctx.difficulty, ctx.levelFactors);
-    const level = firstLeg ? scaleLevel(usual, FIRST_LEG_LEVEL_PERMILLE) : usual;
     let heldItem: ItemId | undefined;
     if (kit >= KIT_UNLOCK.heldItems && m.heldItem !== undefined && !usedItems.has(m.heldItem)) {
       heldItem = m.heldItem;
@@ -489,13 +658,17 @@ export function buildNpcTeam(trainer: TrainerDef, ctx: ScalingCtx, deps: NpcTeam
     const keys = trainer.plan?.keyMoves ?? [];
     const win = trainer.plan?.winCondition;
     const isWin = !win || win.length === 0 || win.includes(m.familyId);
-    k = equip(
-      k,
+    const planned =
       (authored && !masterPlan) || keys.length === 0
         ? kitMoves
-        : planKitMoves(kitMoves, form, level, keys, db.moves, isWin),
-    );
-    k = { ...k, talents: npcTalents(db, form, level, m.talents ?? [], kit) };
+        : planKitMoves(kitMoves, form, level, keys, db.moves, isWin);
+    // Owner decision v0.76: Hard and Master train one or two attacks ahead (none on Casual, Normal).
+    const ahead =
+      kit >= KIT_UNLOCK.trainedAhead
+        ? trainedAheadKit(planned, form, level, trainedAheadMoves(ctx.difficulty), db.moves, new Set(keys))
+        : planned;
+    k = equip(k, ahead);
+    k = { ...k, talents: npcDifficultyTalents(db, form, level, m.talents ?? [], kit, ctx.difficulty) };
     // Combos by kit tier (track gap-combos: `KIT_UNLOCK.predefinedCombos` and up); the eased
     // first leg fields none, as the player cannot have made one yet.
     if (!firstLeg) k = npcCombos(k, form, kit, db);
@@ -506,7 +679,10 @@ export function buildNpcTeam(trainer: TrainerDef, ctx: ScalingCtx, deps: NpcTeam
     keptMembers(
       forms,
       built.map((k) => k.level),
-      deps.firstLegCut === false ? trainer.team.members.length : npcTeamSize(trainer, ctx),
+      Math.min(
+        deps.firstLegCut === false ? trainer.team.members.length : npcTeamSize(trainer, ctx),
+        deps.teamSize ?? Number.POSITIVE_INFINITY,
+      ),
       deps.keepType,
     ),
     trainer,
@@ -515,7 +691,7 @@ export function buildNpcTeam(trainer: TrainerDef, ctx: ScalingCtx, deps: NpcTeam
   const fieldedForms = keep.map((i) => forms[i] as FormDef);
 
   const threats = threatsTo(fieldedForms, db.typeChart);
-  const expertisePoints = npcExpertisePoints(trainer.role, ctx.k);
+  const expertisePoints = npcExpertisePoints(trainer.role, ctx.k, ctx.difficulty);
   const kindrels =
     expertisePoints > 0 && threats.length > 0
       ? fielded.map((k) => seedNpcExpertise(k, threats, expertisePoints))

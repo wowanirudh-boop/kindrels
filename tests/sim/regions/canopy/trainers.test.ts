@@ -27,8 +27,13 @@ import type { AreaId, FormId, HallId, TrainerId } from '../../../../src/contract
 import type { ScalingCtx, TeamMemberTemplate, TrainerDef } from '../../../../src/contracts/trainer';
 import { CAPABILITIES } from '../../../../src/contracts/world';
 import { doctrineCtx, type FactionDoctrine, validateRegionHalls } from '../../../../src/engine/halls';
-import { kitTierFor, npcStage } from '../../../../src/engine/scaling';
-import { buildNpcTeam, familyStageCount, npcAiTierOf } from '../../../../src/engine/trainers';
+import { kitTierFor, npcStage, scaleLevel } from '../../../../src/engine/scaling';
+import {
+  buildNpcTeam,
+  familyStageCount,
+  npcAiTierOf,
+  teamOnDifficulty,
+} from '../../../../src/engine/trainers';
 import { TILE_FLAGS } from '../../../../src/engine/world/format';
 import { floodFill } from '../../../../src/engine/world/validate';
 import { allAreas } from '../../world/allAreas';
@@ -128,7 +133,7 @@ describe('Canopy trainers: data', () => {
     for (const t of CANOPY_TRAINERS) {
       const team = build(t, ctx(0));
       team.kindrels.forEach((k, i) => {
-        const m = t.team.members[i] as TeamMemberTemplate;
+        const m = teamOnDifficulty(t, 'normal')[i] as TeamMemberTemplate;
         const f = CONTENT.forms.get(k.formId) as FormDef;
         if (f.stage !== stageForms(t, m).stage) issues.push(`${t.id}: ${k.formId} stage ${f.stage}`);
         if (!CATALOG.has(k.formId)) issues.push(`${t.id}: ${k.formId} outside the catalog`);
@@ -191,11 +196,13 @@ describe('Canopy trainers: AI tier and kit by completed regions', () => {
     expect(build(CANOPY_CHAMPION, ctx(7)).aiTier).toBe(4);
   });
 
-  it('raises difficulty through AI and kit only, never levels', () => {
+  it('raises difficulty through AI, kit and the level factor (+10% on Master, owner decision v0.76)', () => {
     const t = CANOPY_COUNCIL[0] as TrainerDef;
     const normal = build(t, ctx(0));
     const master = build(t, ctx(0, { difficulty: 'master' }));
-    expect(master.kindrels.map((k) => k.level)).toEqual(normal.kindrels.map((k) => k.level));
+    expect(master.kindrels.map((k) => k.level)).toEqual(
+      normal.kindrels.map((k) => scaleLevel(k.level, 1100)),
+    );
     expect(master.aiTier).toBeGreaterThan(normal.aiTier);
     expect(master.kitTier).toBeGreaterThan(normal.kitTier);
   });
@@ -224,7 +231,7 @@ describe('Canopy halls', () => {
       const master = BY_ID.get(h.hallMasterId) as TrainerDef;
       expect(h.juniorTrainerIds.length, h.id).toBeGreaterThanOrEqual(2);
       expect(h.juniorTrainerIds.length, h.id).toBeLessThanOrEqual(4);
-      expect(h.leaderTeamSize).toBe(master.team.members.length);
+      expect(h.leaderTeamSize).toBe(teamOnDifficulty(master, 'normal').length);
       expect(h.relLevel).toEqual(master.relLevel);
       expect(h.storyPos).toBe(master.storyPos);
       for (const id of h.juniorTrainerIds) {

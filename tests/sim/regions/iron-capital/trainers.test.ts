@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { IRON_CAPITAL_CATALOG } from '../../../../content/regions/iron-capital/habitats/catalog';
 import {
   DOMINION_DOCTRINE,
+  fieldedOn,
   IRON_CAPITAL_CHAMPION,
   IRON_CAPITAL_CHAMPION_ID,
   IRON_CAPITAL_COUNCIL_IDS,
@@ -38,7 +39,7 @@ import {
   type TrainerId,
   type TypeId,
 } from '../../../../src/contracts/ids';
-import type { TrainerDef } from '../../../../src/contracts/trainer';
+import { DIFFICULTIES, type TrainerDef } from '../../../../src/contracts/trainer';
 import { createChampionship, generateEntrants, validateRoster } from '../../../../src/engine/competition';
 import { prizeFor } from '../../../../src/engine/economy';
 import { doctrineCtx, expectedHallCount, validateRegionHalls } from '../../../../src/engine/halls';
@@ -68,14 +69,18 @@ describe('Iron Capital trainers: data', () => {
     for (const t of IRON_CAPITAL_TRAINERS) {
       expect(CONTENT_ID_PATTERN.test(t.id), t.id).toBe(true);
       expect(t.regionId).toBe('iron-capital');
-      expect(t.team.members.length, t.id).toBeGreaterThan(0);
-      expect(t.team.members.length, t.id).toBeLessThanOrEqual(8);
+      // Each difficulty's team (v0.76: a Hard and Master alternate replaces its twin).
+      for (const d of DIFFICULTIES) {
+        const n = fieldedOn(t, d).team.members.length;
+        expect(n, `${t.id} ${d}`).toBeGreaterThan(0);
+        expect(n, `${t.id} ${d}`).toBeLessThanOrEqual(8);
+        if (t.format === 'doubles') expect(n, `${t.id} ${d}`).toBeGreaterThanOrEqual(2);
+      }
       for (const line of [...t.intro, ...t.defeat]) {
         expect(line.length, `${t.id}: ${line}`).toBeGreaterThan(0);
         expect(line.length, `${t.id}: ${line}`).toBeLessThanOrEqual(110);
       }
       if (t.classId !== undefined) expect(DB.classes.has(t.classId), `${t.id} ${t.classId}`).toBe(true);
-      if (t.format === 'doubles') expect(t.team.members.length, t.id).toBeGreaterThanOrEqual(2);
       expect(t.relLevel[0]).toBeLessThanOrEqual(t.relLevel[1]);
     }
   });
@@ -159,7 +164,10 @@ describe('Iron Capital trainers: story position', () => {
   });
 
   it('builds every team at the stage its story position gives', () => {
-    for (const t of IRON_CAPITAL_TRAINERS) {
+    // Normal's team (v0.76: Hard and Master members and alternates are fielded on those only).
+    for (const t of IRON_CAPITAL_TRAINERS.filter((x) => !x.difficulties?.length).map((x) =>
+      fieldedOn(x, 'normal'),
+    )) {
       const bias = biasOf.get(t.id) ?? 0;
       const ctx = { k: K_FIRST_VISIT, difficulty: 'normal' as const, saveSeed: 11, stageBias: bias };
       const team = buildNpcTeam(t, ctx, { db: DB });
@@ -249,7 +257,8 @@ describe('Iron Capital halls', () => {
       expect(h.juniorTrainerIds.length, h.id).toBeGreaterThanOrEqual(2);
       expect(h.juniorTrainerIds.length, h.id).toBeLessThanOrEqual(4);
       const master = byId.get(h.hallMasterId) as TrainerDef;
-      expect(h.leaderTeamSize).toBe(master.team.members.length);
+      for (const d of DIFFICULTIES)
+        expect(h.leaderTeamSize, `${h.id} ${d}`).toBe(fieldedOn(master, d).team.members.length);
       expect(h.leaderTeamSize).toBeGreaterThanOrEqual(size);
       size = h.leaderTeamSize;
       for (const j of h.juniorTrainerIds) {
@@ -257,12 +266,15 @@ describe('Iron Capital halls', () => {
         expect(t.role, j).toBe('route');
         expect(t.format, j).toBe(h.format);
       }
-      // The hall's element is on at least half of the master's families.
-      const typed = master.team.members.filter((m) =>
-        formsOf(m.familyId).some((f) => f.types.includes(h.identity as TypeId)),
-      );
-      if (h.format === 'singles')
-        expect(typed.length * 2, h.id).toBeGreaterThanOrEqual(master.team.members.length);
+      // The hall's element is on at least half of the master's families, on every difficulty.
+      for (const d of DIFFICULTIES) {
+        const fielded = fieldedOn(master, d).team.members;
+        const typed = fielded.filter((m) =>
+          formsOf(m.familyId).some((f) => f.types.includes(h.identity as TypeId)),
+        );
+        if (h.format === 'singles')
+          expect(typed.length * 2, `${h.id} ${d}`).toBeGreaterThanOrEqual(fielded.length);
+      }
     }
     expect(IRON_CAPITAL_HALL_DEFS.filter((h) => h.format === 'doubles')).toHaveLength(1);
     expect(IRON_CAPITAL_HALL_EXTRAS.filter((h) => h.endurance)).toHaveLength(1);
@@ -331,13 +343,24 @@ describe('Iron Capital trainer placements', () => {
     }
   });
 
-  it('counts three trainers per route and one per town', () => {
+  it('counts three trainers per route and one per town (on Casual and Normal)', () => {
+    // v0.76: Hard- and Master-only trainers come on top of these counts.
+    const everywhere = IRON_CAPITAL_ROUTE_TRAINERS.filter((t) => !t.difficulties?.length);
     for (const a of IRON_CAPITAL_TRAINER_AREAS) {
       const n = IRON_CAPITAL_TRAINER_SPOTS.filter(
-        (p) => p.areaId === a.area && IRON_CAPITAL_ROUTE_TRAINERS.some((t) => t.id === p.trainerId),
+        (p) => p.areaId === a.area && everywhere.some((t) => t.id === p.trainerId),
       ).length;
       const want = a.kind === 'town' ? 1 : a.area === 'bunker-complex' ? 2 : 3;
       expect(n, a.area).toBe(want);
+    }
+  });
+
+  it('adds Hard- and Master-only route trainers before the mid and late halls (v0.76)', () => {
+    const hard = IRON_CAPITAL_ROUTE_TRAINERS.filter((t) => t.difficulties?.length);
+    expect(hard.length).toBeGreaterThanOrEqual(5);
+    for (const t of hard) {
+      expect(t.difficulties, t.id).toEqual(['hard', 'master']);
+      expect(t.team.members.length, t.id).toBe(3);
     }
   });
 });

@@ -20,6 +20,7 @@ import {
 } from '../../../../content/regions/sky-shelf/world/hall-trials';
 import { bandFor, levelAt } from '../../../../src/contracts/bands';
 import { PLAN_ARCHETYPES, type TrainerDef } from '../../../../src/contracts/trainer';
+import { teamOnDifficulty } from '../../../../src/engine/trainers';
 import { regionPack } from '../../../../src/game/campaign/regions';
 import { AREA_SOURCES, CATALOG_FORMS } from './fixture';
 import { leaderTeam, SKY_SHELF_K } from './skillGap';
@@ -76,7 +77,8 @@ describe('authored kits use what the forms already learn', () => {
     const problems: string[] = [];
     for (const t of authored) {
       const team = leaderTeam(t, SKY_SHELF_K, 'normal', 1);
-      t.team.members.forEach((m, i) => {
+      // The members Normal fields (Hard and Master alternates: difficulty.test.ts).
+      teamOnDifficulty(t, 'normal').forEach((m, i) => {
         const k = team.kindrels[i];
         if (!k || !m.moves) return;
         const form = CONTENT.forms.get(k.formId);
@@ -107,7 +109,8 @@ describe('authored kits use what the forms already learn', () => {
   it('the built teams equip the authored moves (kit tier ≥ 2 at k = 5)', () => {
     for (const t of authored) {
       const team = leaderTeam(t, SKY_SHELF_K, 'normal', 1);
-      t.team.members.forEach((m, i) => {
+      // The members Normal fields (Hard and Master alternates: difficulty.test.ts).
+      teamOnDifficulty(t, 'normal').forEach((m, i) => {
         if (!m.moves) return;
         expect(team.kindrels[i]?.loadout.moves.filter(Boolean), `${t.id} ${m.familyId}`).toEqual(m.moves);
       });

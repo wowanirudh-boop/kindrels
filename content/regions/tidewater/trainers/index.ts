@@ -6,25 +6,35 @@ import type { TrainerDef } from '../../../../src/contracts/trainer';
 import { TIDEWATER_CHAMPION, TIDEWATER_COUNCIL_TRAINERS } from './championship';
 import type { TrainerPlacement, TrainerSpot } from './define';
 import { placementsOf } from './define';
+import { TIDEWATER_DIFFICULTY_CONTENT_LIVE, tidewaterHardTrainers } from './difficulty';
 import { TIDEWATER_FACTION_TRAINERS } from './factions';
 import { TIDEWATER_HALL_TRAINERS } from './halls';
 import { TIDEWATER_ROUTE_TRAINERS } from './routes';
 
 export * from './championship';
 export * from './define';
+export * from './difficulty';
 export * from './factions';
 export * from './halls';
 export * from './plan';
 export * from './routes';
 
 /** Every authored Tidewater trainer, with placements where they stand in the world. */
-export const TIDEWATER_TRAINER_SPOTS: readonly TrainerSpot[] = [
+const AUTHORED_SPOTS: readonly TrainerSpot[] = [
   ...TIDEWATER_ROUTE_TRAINERS,
   ...TIDEWATER_HALL_TRAINERS,
   ...TIDEWATER_FACTION_TRAINERS,
   ...TIDEWATER_COUNCIL_TRAINERS,
   TIDEWATER_CHAMPION,
 ];
+
+/**
+ * Every authored Tidewater trainer. The masters carry their Hard and Master content where they
+ * are exported (`./halls.ts`, GDD v0.76), and any Hard- and Master-only route trainers join here.
+ */
+export const TIDEWATER_TRAINER_SPOTS: readonly TrainerSpot[] = TIDEWATER_DIFFICULTY_CONTENT_LIVE
+  ? [...AUTHORED_SPOTS, ...tidewaterHardTrainers()]
+  : AUTHORED_SPOTS;
 
 /** Every authored Tidewater trainer definition. */
 export const TIDEWATER_TRAINER_DEFS: readonly TrainerDef[] = TIDEWATER_TRAINER_SPOTS.map((s) => s.def);

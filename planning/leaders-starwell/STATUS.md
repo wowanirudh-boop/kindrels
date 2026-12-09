@@ -104,6 +104,51 @@ Moreno (17 / 100) and the champion (46 / 100) are unchanged (not hall masters).
 - **Shared size check** (`tests/sim/trainers/hall-masters-eight.test.ts`): still checks eight for every master on `integ-w37`; the v0.72 version is not there yet. Starwell stays in its `PINNED` (its `it.fails` holds); unpin it when the check uses v0.72's sizes.
 - **NO-GRIND fails, Masterful 41 of 47 (needs 42).** The Starwell Dome at k = 2 is reached at 111 against its ace of 100 (Masterful limit ace + 10). Ember's two added members pay more XP just before it. Lower-yield options were tried: Hexember for Hearthorn still leaves the arrival about 120 XP into 111; every other fitting family's form at that story position yields 1.25, and pinning an earlier, weaker stage would be the kind of compensating change v0.72 rules out. Needs a ruling (NO-GRIND's limits with the v0.72 sizes, or the ladder).
 
+## Hard and Master (GDD v0.76): live
+
+Base: `claude/integ-w38` c072c45e (DIFFICULTY's milestone 1 merged: the engine filters by `difficulties`). The content is in `content/regions/starwell/trainers/difficulty.ts`, with `STARWELL_DIFFICULTY_CONTENT_LIVE` true:
+- The hall masters, the Claim Boss and the champion are built through `applyDifficultyContent` where they are defined.
+- The Master-only trainers and placements are part of `STARWELL_TRAINERS` and `STARWELL_PLACEMENTS`.
+- Casual and Normal are unchanged: Hard- and Master-only members come after the Normal team, and alternates sit next to the slot they replace, never on a plan member. DIFFICULTY's digest and plan-member checks hold for Starwell.
+
+**Stronger alternates** (`['casual','normal']` member, then its `['hard','master']` alternate; same type, higher base stat total at that story position):
+
+| Leader | Alternates |
+|---|---|
+| Canyonmouth, Grassreach | none: all three members are plan core |
+| Nightwatch | Gravebat → Jinxnip (Ghost); Leerpine → Twillow@taupillow (Dark/Terra) |
+| Fogwharf | none: no stronger Water or Electric form at this story position fits under the family caps |
+| Ember | none: Fire must stay half, and its Fire members are already the strongest non-legendary Fire forms |
+| Starwell Dome | Glimbush → Clackpip@clacknova (Metal/Astra) |
+| Moreno | Irnscute → Zincoil (Bug/Metal) |
+| Champion | none: the champion's expansion to eight (`championTeam`) counts the authored six, so a seventh authored member left it fielding seven and was read as an added member (`tests/sim/competition/championTeam.test.ts`). The engine's Hard and Master changes (levels, stages, moves) still apply. |
+
+Changed by the merged repetition counts: Jaspling (Nightwatch) would have been fielded by 15 trainers against 14 on Hard and Master, so it became Twillow. Lockantler (two extras) would have been 14 against 12, so it was replaced. After the integrator merged more regions, Outcrag (a Canyonmouth extra) would have been 15 against 14 on Master, so it was replaced too.
+
+**Extra members** (Hard 6, 6, 6, 6, 8, 8; Master 8; DIFFICULTY's per-difficulty ladder check passes, and Starwell is removed from `PINNED_BY_DIFFICULTY`):
+
+| Hall | `['hard','master']` | `['master']` |
+|---|---|---|
+| Canyonmouth | Nacrab, Gritfluff, Ferrumble | Jagscale, Irnscute |
+| Grassreach | Ferrumble, Twillow, Cogwhorl | Clackpip, Hopleaf |
+| Nightwatch | — | Usnipede, Hauntmite |
+| Fogwharf | — | Gourdsprout, Gillsprig |
+
+**Difficulty-only trainers**, per DIFFICULTY's content-only table: Starwell is short only on Master, at Canyonmouth (one level, two trainer battles at about level 79). The two trainers are Master-only (`['master']`), stand in Canyonmouth town, and field three Kindrels each; their families are in no other small Starwell team:
+
+| Trainer | Tile | Team |
+|---|---|---|
+| Hadley, Scree Scout | Canyonmouth (36, 25) | Fifecada, Cuspecter, Hoarsprig |
+| Ondrej, Wall Runner | Canyonmouth (32, 4) | Jawdash, Hazepod, Zirbud |
+
+NO-GRIND's "master content starwell" passes and is removed from `MISSES`. The five Hard trainers of the earlier draft (before halls 3–6) are dropped: the table shows Hard is not short anywhere in Starwell, and extra XP there could push a later hall over its limit.
+
+**Shared tests touched:**
+- `tests/sim/trainers/hall-master-ladder.test.ts`: Starwell removed from `PINNED_BY_DIFFICULTY`.
+- The same file's v0.72 case counts the authored list, so Starwell is pinned there with the same note as Iron Capital.
+- Its level-spread case now counts the Normal team (`teamOnDifficulty`), as DIFFICULTY's notes say region tests must.
+- `tests/sim/no-grind/no-grind.test.ts`: "master content starwell" unpinned.
+
 ## Checks
 
 - `tests/sim/balance/starwell-first-hall.test.ts` (curve1, naive first hall ≥ 87%) and `tests/sim/balance/first-halls.test.ts`: pass.
@@ -122,5 +167,4 @@ Moreno (17 / 100) and the champion (46 / 100) are unchanged (not hall masters).
 
 
 
-
-Last run (2026-12-09, on `integ-w37` 00d327fb, head before this commit): `npm run check` stops at lint on `tests/sim/trainers/hall-masters-eight.test.ts` (LEADERS-CORE's file, identical to `integ-w37`; formatting only). The rest run separately: typecheck, layers, purity and namescan pass; tests 355 files, 5,770 passed, 47 expected failures, 14 skipped, 2 failed (NO-GRIND and the hall engine's four-member minimum, both above). Browser checks 21 passed, 0 failed, 42 skipped by design on desktop, phone-portrait and phone-landscape.
+Last run (2026-12-09, on `integ-w38` 6038c562, head before this commit): `npm run check` exit 1. 364 test files: 5,940 passed, 55 expected failures, 14 skipped, 3 failed. The three are Fjord's, Sky Shelf's and Tidewater's repetition checks, on Nettlepuff (18 > 17) and Fifecada (13 > 12), which First Wilds is fixing (integrator). Starwell fields one of each: Fifecada in the Master-only Scree Scout, and Nettlepuff in a route trainer from T23b, left as they are per the integrator. Starwell's own tests, the ladder and NO-GRIND pass. Browser checks: the "placed trainer" case fails for Starwell and Fjord from `trainerSpot` picking difficulty-only trainers on Normal (shared game code).

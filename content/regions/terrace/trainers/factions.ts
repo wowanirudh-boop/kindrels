@@ -25,6 +25,7 @@ import type {
   TrainerId,
 } from '../../../../src/contracts/ids';
 import type { TrainerDef, TrainerPlan, TrainerRole } from '../../../../src/contracts/trainer';
+import { withDifficultyMembers } from './difficulty';
 import { type StoryArea, TERRACE_AREA_STORY } from './story';
 import {
   type DoctrineData,
@@ -281,24 +282,26 @@ const ROWS: readonly Row[] = [
   },
 ];
 
-export const TERRACE_FACTION_TRAINERS: readonly TrainerDef[] = ROWS.map((r) => ({
-  id: r.id as TrainerId,
-  name: r.name,
-  title: r.title,
-  role: r.role,
-  regionId: region,
-  relLevel: r.rel,
-  storyPos: TERRACE_AREA_STORY[r.area],
-  ...(r.classId ? { classId: r.classId as TrainerDef['classId'] } : {}),
-  aiProfile: r.aiProfile,
-  ...(r.plan ? { plan: r.plan } : {}),
-  team: team(...r.team),
-  format: r.doubles ? 'doubles' : 'singles',
-  factionId: CONTINUUM,
-  intro: [r.intro],
-  defeat: [r.defeat],
-  ...(r.after ? { after: [r.after] } : {}),
-}));
+export const TERRACE_FACTION_TRAINERS: readonly TrainerDef[] = ROWS.map(
+  (r): TrainerDef => ({
+    id: r.id as TrainerId,
+    name: r.name,
+    title: r.title,
+    role: r.role,
+    regionId: region,
+    relLevel: r.rel,
+    storyPos: TERRACE_AREA_STORY[r.area],
+    ...(r.classId ? { classId: r.classId as TrainerDef['classId'] } : {}),
+    aiProfile: r.aiProfile,
+    ...(r.plan ? { plan: r.plan } : {}),
+    team: team(...r.team),
+    format: r.doubles ? 'doubles' : 'singles',
+    factionId: CONTINUUM,
+    intro: [r.intro],
+    defeat: [r.defeat],
+    ...(r.after ? { after: [r.after] } : {}),
+  }),
+).map(withDifficultyMembers);
 
 export const TERRACE_FACTION_PLACEMENTS: readonly TrainerPlacement[] = ROWS.map((r) => ({
   trainerId: r.id as TrainerId,

@@ -22,7 +22,7 @@ import {
   type TrainerId,
 } from '../../../../src/contracts/ids';
 import type { TrainerDef, TrainerPlan, TrainerRole } from '../../../../src/contracts/trainer';
-import { type AiProfile, CLASS, type MemberSpec, plan, spot, type TrainerSpot, trainer } from './common';
+import { type AiProfile, alt, CLASS, type MemberSpec, plan, spot, type TrainerSpot, trainer } from './common';
 import { leaderPlan } from './plans';
 
 export const DOMINION: FactionId = factionId('dominion');
@@ -266,6 +266,7 @@ const KAEL = dominion({
     plan('sablepinch', ['goad', 'quicksand-trap', 'eclipse-rend', 'forge-hammer'], 'thrift-knot'),
     plan('jaspling>jaspermaw', ['tyrant-crush', 'skyrend-dive', 'ambush-maul', 'hoard-guard'], 'breath-bead'),
     plan('lodestride', ['pulsar-burst', 'magma-surge', 'crystal-ray', 'plate-up'], 'focus-prism'),
+    alt(plan('jamkit', ['goad', 'tremor-stomp', 'eclipse-rend', 'frost-lance'])),
     plan('threnwhelp', ['hollowing-gaze', 'skyrend-dive', 'wraith-raid', 'regal-poise'], 'sight-lens'),
     plan('turrivet', ['piston-drive', 'crushing-hug', 'plate-up', 'steady-breath'], 'weighted-band'),
   ],

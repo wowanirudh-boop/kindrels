@@ -8,8 +8,8 @@
  */
 import type { RelLevel } from '../../../../src/contracts/bands';
 import type { ClassId } from '../../../../src/contracts/ids';
-import type { TrainerDef } from '../../../../src/contracts/trainer';
-import { type AiProfile, CLASS, type MemberSpec, spot, type TrainerSpot, trainer } from './common';
+import type { Difficulty, TrainerDef } from '../../../../src/contracts/trainer';
+import { type AiProfile, CLASS, HARD, type MemberSpec, spot, type TrainerSpot, trainer } from './common';
 import { IRON_CAPITAL_ROUTE_TAGS } from './route-tags';
 
 /** One area's trainer placement: story position and band position for everyone in it. */
@@ -53,6 +53,8 @@ interface RouteSpec {
   defeat: string;
   after?: string;
   at: readonly [number, number, TrainerSpot['facing']];
+  /** Hard and Master only (owner decision v0.76): the extra XP before the mid and late halls. */
+  difficulties?: readonly Difficulty[];
 }
 
 const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
@@ -443,6 +445,18 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       after: 'Logs float. I do not. Lesson learned.',
       at: [16, 18, 'up'],
     },
+    {
+      id: 'vaclava',
+      name: 'Vaclava',
+      title: 'Log scaler',
+      cls: CLASS.warden,
+      ai: 'attrition',
+      team: ['fenstilt', 'eeriefoal', 'thrasaur'],
+      intro: 'Every trunk gets measured twice. So does every challenger.',
+      defeat: 'Sound timber. You will do.',
+      at: [8, 4, 'down'],
+      difficulties: HARD,
+    },
   ],
   timberfall: [
     {
@@ -495,6 +509,18 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       after: 'Tap the soft spots with a Survey Pick. Old finds sleep there.',
       at: [18, 11, 'right'],
     },
+    {
+      id: 'rudolf',
+      name: 'Rudolf',
+      title: 'Shaft foreman',
+      cls: CLASS.combat,
+      ai: 'aggressor',
+      team: ['eeriefoal', 'orbwade', 'ryefawn'],
+      intro: 'Down here the hard way is the only way. Show me yours.',
+      defeat: 'You dig well. Mind the lower seam.',
+      at: [37, 9, 'left'],
+      difficulties: HARD,
+    },
   ],
   'frostline-pass': [
     {
@@ -533,6 +559,18 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       after: 'My herd knows this pass better than I do. Follow the tracks.',
       at: [13, 22, 'right'],
     },
+    {
+      id: 'ottilie',
+      name: 'Ottilie',
+      title: 'Pass warden',
+      cls: CLASS.naturalist,
+      ai: 'adaptive',
+      team: ['thrasaur', 'orbwade', 'tombcarp'],
+      intro: 'Nobody crosses the pass untested. Not in this weather.',
+      defeat: 'Cross, then. Keep to the cairns.',
+      at: [1, 20, 'right'],
+      difficulties: HARD,
+    },
   ],
   'bunker-complex': [
     {
@@ -559,6 +597,30 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       after: 'Every name on this wall was a Kindrel someone loved.',
       at: [13, 11, 'right'],
     },
+    {
+      id: 'kurt',
+      name: 'Kurt',
+      title: 'Old sentry',
+      cls: CLASS.tactician,
+      ai: 'strategist',
+      team: ['eeriefoal', 'tombcarp', 'tickeen'],
+      intro: 'I stood this post before the Dominion. I will stand it after.',
+      defeat: 'The post is yours tonight.',
+      at: [10, 4, 'down'],
+      difficulties: HARD,
+    },
+    {
+      id: 'mathilde',
+      name: 'Mathilde',
+      title: 'Bunker cartographer',
+      cls: CLASS.artificer,
+      ai: 'counterSpecialist',
+      team: ['thrasaur', 'ryefawn', 'tickeen'],
+      intro: 'I map every tunnel. You are a dead end, I think.',
+      defeat: 'Not a dead end. A way through.',
+      at: [20, 20, 'left'],
+      difficulties: HARD,
+    },
   ],
 };
 
@@ -579,6 +641,7 @@ export const IRON_CAPITAL_ROUTE_TRAINERS: readonly TrainerDef[] = IRON_CAPITAL_T
       intro: t.intro,
       defeat: t.defeat,
       ...(t.after ? { after: t.after } : {}),
+      ...(t.difficulties ? { difficulties: t.difficulties } : {}),
       ...(IRON_CAPITAL_ROUTE_TAGS[trainerIdOf(a.area, t.id)]
         ? { plan: IRON_CAPITAL_ROUTE_TAGS[trainerIdOf(a.area, t.id)] }
         : {}),

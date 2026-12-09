@@ -129,3 +129,91 @@ The three failures reported above are resolved on `claude/integ-w37` (e47c032f),
 The art budget timeout did not recur.
 
 `npm run check` on the final commit: 356 files, 5797 tests passed, 46 expected failures (4 of them this track's open masher cases: Stepvale, Mistcloister, Saltstair, champion), 0 failed.
+
+
+## Hard and Master content (GDD v0.76, §20), live with DIFFICULTY milestone 1
+
+Merged `claude/integ-w38` at c072c45e, which carries DIFFICULTY's engine: level factors 1050 and 1100, `difficulties` filtering, and the Hard and Master master sizes. Casual and Normal do not change.
+
+The content is in `content/regions/terrace/trainers/difficulty.ts`. The masters, Ness and the champion are built through `withDifficultyMembers`:
+- alternates sit directly after the slot they replace (that member becomes `['casual', 'normal']`);
+- extras come after every member all difficulties field;
+- no plan member (lead, win condition) is ever replaced.
+
+### Stronger alternates (Casual/Normal member → Hard/Master member)
+
+| Trainer | Alternate |
+|---|---|
+| Marta Selkirk | fodderpip → fellstride |
+| Sorrel Vane | ignitad → oldbrowse (Battle Cry) |
+| Ruta Kell | delfkid → rockpika |
+| Wil Harrow | draftkite → fenstilt as fengale (air) |
+| Hesper Coale | **none**: every Terrace fire family is already on her eight, and the other fire form (impkin as impcinder) belongs to a family over the 12-trainer cap |
+| Corin Vasque | tuskpup → fissurefang; irnscute → oldbrowse (same offsets) |
+| Halvard Ness | fellstride → oldbrowse |
+| Tomas Hallin | tombcarp → oldbrowse |
+
+Each alternate is a stronger form (higher base total) at the trainer's story stage than the member it replaces.
+
+### Extra members (Hard 6, 6, 6, 6, 8, 8; Master 8 everywhere)
+
+| Hall | Hard and Master | Master only |
+|---|---|---|
+| Stepvale | cloakit, dingwhelk, jinxnip | fossipinch, drumspade |
+| Mistcloister | dashember, humdrom, dimnook | ferrumble, dartmite |
+| Icefall | | frostbur, drippoda |
+| Ropehang | | dunlurk, dynaflit |
+| Cinder, Saltstair | already 8 | |
+
+Terrace is unpinned from `PINNED_BY_DIFFICULTY` in `tests/sim/trainers/hall-master-ladder.test.ts`; Hard and Master pass there.
+
+### Hard- and Master-only route trainers: none
+
+DIFFICULTY's content-only table finds the Terrace short on neither Hard nor Master. The six I had drafted before that table landed were removed: on Hard they would only add XP before a hall that is already over the limit (below).
+
+### Hard natural arrival at Saltstair: fixed with Hard-only content
+
+On Hard the natural run reached Saltstair at 76 against an ace of 63 (Solid limit 75). The ×1.05 levels pay more XP across the Saltstair leg.
+
+Two Glacier Lake route trainers, Elin and Orrin, are now absent on Hard only: `difficulties: ['casual', 'normal', 'master']`. Neither is a returning championship entrant.
+
+| Measure | Before | After | Bound |
+|---|---:|---:|---:|
+| Hard natural arrival | 76 | 75 | Solid limit 75 |
+| Hard content-only arrival | 69 | 68 | floor 59 |
+| Master natural arrival | 78 | 78 (unchanged) | limit 78 |
+| Master content-only arrival | 72 | 72 (unchanged) | floor 62 |
+
+One trainer alone (Orrin) was not enough. `hard natural terrace` is removed from `MISSES` in `tests/sim/no-grind/no-grind.test.ts`. No XP or limit change.
+
+### Shared tests adjusted for tagged members
+
+- `tests/sim/trainers/hall-master-ladder.test.ts` (v0.72 ladder) counted authored members. It now counts `teamOnDifficulty(master, 'normal')`, as DIFFICULTY's authoring notes prescribe.
+  - That also made Iron Capital's v0.72 case pass. Its `PINNED` entry there failed only because of its tagged members, so it was removed (an `it.fails` that passes would turn red).
+- `tests/sim/regions/terrace/sim.test.ts` and `validators.test.ts` compare sizes with `teamOnDifficulty(t, 'normal')`.
+
+- `tests/sim/competition/championTeam.test.ts` ("eight members") counts `teamOnDifficulty(champion, 'normal')`: the Terrace champion's Hard alternate is a ninth authored member.
+
+### Repetition
+
+The integrator's note put the asterfist cap failure (13) on Iron Capital, but on this base asterfist sat at 12. It was this track's Mistcloister alternate that made 13. Fixed here:
+- the Mistcloister alternate is now oldbrowse (ridgetusk also reached 13 on Hard, and dauntfang is unevolved at that story position);
+- the Master-only extra is ferrumble;
+- the champion's alternate is oldbrowse.
+
+Tuffcub and lockantler, tried first, reach 13 once other regions' staged Hard content counts.
+
+The repetition check passes on all four difficulties.
+
+`tests/sim/difficulty/v076.test.ts` (plan members on every difficulty) and the Iron Capital and Tidewater difficulty cases fail on the integ-w38 base without this track's changes: not Terrace's.
+
+`npm run check` on this head: lint, layers, purity and name scan pass. Tests: 5923 passed, 76 expected failures, 5 failed. All five also fail on the integ-w38 base (c072c45e) without this track's changes, and none involves a Terrace trainer:
+- `tests/sim/difficulty/v076.test.ts`: plan members, Iron Capital trainers only;
+- three Iron Capital cases;
+- Tidewater's difficulty repetition case.
+
+Terrace's own and the shared ladder, repetition and champion tests pass on all four difficulties.
+
+`npm run check` after the Hard Saltstair fix: lint, layers, purity and name scan pass. Tests: 5940 passed, 54 expected failures, 4 failed. All four fail the same way on the integ-w38 base without this change, so none is Terrace's:
+- repetition on Master: outcrag at 15;
+- Fjord, Sky Shelf and Tidewater difficulty repetition: nettlepuff at 18 with their staged content, against its baseline of 17.

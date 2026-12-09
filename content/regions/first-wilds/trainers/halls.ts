@@ -17,6 +17,7 @@ import type { BattleFormat } from '../../../../src/contracts/battle';
 import type { AreaId, CrestId, HallId, TypeId } from '../../../../src/contracts/ids';
 import type { HallDef } from '../../../../src/contracts/trainer';
 import { type PlacedTrainer, REGION, row, type TrainerRow } from './defs';
+import { withHardAlternates } from './hard';
 
 type HallTrainerRow = Omit<TrainerRow, 'role' | 'story' | 'format'>;
 
@@ -39,7 +40,9 @@ export interface FirstWildsHall {
 }
 
 function hall(h: HallRow): FirstWildsHall {
-  const master = row({ ...h.master, role: 'hallMaster', story: h.story, format: h.format });
+  // Hard and Master alternates (owner decision v0.76; `./hard.ts`) sit next to the slot they replace.
+  const placed = row({ ...h.master, role: 'hallMaster', story: h.story, format: h.format });
+  const master: PlacedTrainer = { ...placed, def: withHardAlternates(placed.def, h.master.id) };
   const juniors = h.juniors.map((j) => row({ ...j, role: 'route', story: h.story, format: h.format }));
   const town = h.area.replace(/-hall$/, '');
   const def: HallDef = {

@@ -45,11 +45,13 @@ import type { Kindrel } from '../../contracts/kindrel';
 import type { SliceHandle } from '../../contracts/save';
 import type { GlobalChapter, StoryState } from '../../contracts/story';
 import { TALENT_ALLOWANCE } from '../../contracts/talent';
-import type {
-  AccomplishmentKind,
-  AccomplishmentLedger,
-  Difficulty,
-  TrainerDef,
+import {
+  type AccomplishmentKind,
+  type AccomplishmentLedger,
+  atLeastDifficulty,
+  DIFFICULTIES,
+  type Difficulty,
+  type TrainerDef,
 } from '../../contracts/trainer';
 import type { FlagState, WildEncounter, WorldState } from '../../contracts/world';
 import { createAiAgent } from '../../engine/ai';
@@ -94,6 +96,7 @@ import type { EvoPlace } from '../../engine/world/encounters';
 import { initialWorldState, isTrainerDefeated, playerLookOf, regionBand } from '../../engine/world/travel';
 import { titledName } from '../battle/describe';
 import { battleDataFrom, buildBattleSetup } from '../battle/launcher';
+import { difficultyFlag, difficultyFlags, difficultyFlagsMatch } from '../campaign/difficultyFlags';
 import { crestsOf, hallDef, hallParty } from '../campaign/halls';
 import {
   allRegionStarterForms,
@@ -101,6 +104,7 @@ import {
   hallOfTrainer,
   REGION_STARTER_LEVEL,
   regionStarters,
+  teamSizeDeps,
 } from '../campaign/regions';
 import { CHAMPIONSHIP_SLICE } from '../competition/championshipSlice';
 import { PRESETS_SLICE } from '../competition/presetsSlice';
@@ -426,9 +430,26 @@ export class SliceGame {
     return this.profile().difficulty;
   }
 
-  /** Changes the difficulty (outside battle; scaling reads it when a battle is built). */
+  /**
+   * Changes the difficulty (outside battle; scaling reads it when a battle is built). The
+   * `difficulty-<d>` flags follow, so difficulty-only trainers (v0.76) appear or step away at once.
+   */
   setDifficulty(d: Difficulty): void {
     this.setProfile({ difficulty: d });
+    this.syncDifficultyFlags();
+  }
+
+  /**
+   * Mirrors the difficulty into the `difficulty-<d>` flags when they differ (v0.76). On Casual and
+   * Normal with no difficulty flag set, nothing is written: a missing flag reads false, which
+   * already hides every difficulty-only trainer, so such a save stays as it was.
+   */
+  syncDifficultyFlags(): void {
+    const d = this.difficulty();
+    const flags = this.flags.get();
+    if (difficultyFlagsMatch(flags, d)) return;
+    if (!atLeastDifficulty(d, 'hard') && !DIFFICULTIES.some((x) => flags[difficultyFlag(x)])) return;
+    this.flags.set({ ...flags, ...difficultyFlags(d) });
   }
 
   /** Play time in seconds: the saved total plus this session's. */
@@ -634,7 +655,8 @@ export class SliceGame {
         saveSeed: this.save.seed,
         ...(band ? { band } : {}),
       },
-      { db: this.db, ...keepTypeOf(id) },
+      // Owner decision v0.76: a hall master fields its hall's size on this difficulty.
+      { db: this.db, ...keepTypeOf(id), ...teamSizeDeps(id, this.difficulty()) },
     );
     const team = withRivalCareer(this, def, built);
     const side: SideSetup = {
@@ -1243,6 +1265,12 @@ export class SliceGame {
     o: SliceGameOptions = {},
   ): Promise<SliceGame | null> {
     const r = await system.load(slot);
-    return r.status === 'ok' ? new SliceGame(r.game, system, o) : null;
+    if (r.status !== 'ok') return null;
+    const g = new SliceGame(r.game, system, o);
+    // A Hard or Master save from before v0.76 has no difficulty flags yet. On Casual and Normal a
+    // missing flag already reads false, which hides every difficulty-only trainer, so the save is
+    // left as it is.
+    if (atLeastDifficulty(g.difficulty(), 'hard')) g.syncDifficultyFlags();
+    return g;
   }
 }

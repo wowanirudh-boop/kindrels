@@ -32,7 +32,13 @@ import { entrantTrainerDef } from '../../../../src/engine/competition/entrant';
 import { generateEntrants, validateRoster } from '../../../../src/engine/competition/rosterGen';
 import { doctrineCtx } from '../../../../src/engine/halls';
 import { aiTierFor, KIT_UNLOCK, kitTierFor, npcStage } from '../../../../src/engine/scaling';
-import { buildNpcTeam, npcAiTierOf, npcLevelAt, npcTeamSize } from '../../../../src/engine/trainers';
+import {
+  buildNpcTeam,
+  npcAiTierOf,
+  npcLevelAt,
+  npcTeamSize,
+  teamOnDifficulty,
+} from '../../../../src/engine/trainers';
 import { AREAS, CATALOG_FORMS, familyForms } from './fixture';
 
 const SEED = 20261207;
@@ -69,7 +75,9 @@ for (const k of [0, 7] as const)
     it('builds every team from catalog forms, at the stage story position gives', () => {
       for (const t of TERRACE_TRAINERS) {
         const team = teams.get(t.id) as NpcTeam;
-        expect(team.kindrels.length, t.id).toBe(npcTeamSize(t, { k, difficulty: 'normal' }));
+        // The members Normal fields (v0.76: Hard and Master members are tagged).
+        const normal = { ...t, team: { ...t.team, members: teamOnDifficulty(t, 'normal') } };
+        expect(team.kindrels.length, t.id).toBe(npcTeamSize(normal, { k, difficulty: 'normal' }));
         for (const [i, kin] of team.kindrels.entries()) {
           expect(CATALOG_FORMS.has(kin.formId), `${t.id}: ${kin.formId}`).toBe(true);
           const m = t.team.members.find((x) => familyForms(x.familyId).some((f) => f.id === kin.formId));

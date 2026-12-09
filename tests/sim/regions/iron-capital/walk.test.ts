@@ -9,6 +9,7 @@
 import { describe, expect, it } from 'vitest';
 import { IRON_CAPITAL_HABITATS } from '../../../../content/regions/iron-capital/habitats/habitats';
 import {
+  fieldedOn,
   IRON_CAPITAL_CHAMPION,
   IRON_CAPITAL_COUNCIL_TRAINERS,
   IRON_CAPITAL_FACTION_BATTLES,
@@ -27,8 +28,15 @@ const byId = new Map<TrainerId, TrainerDef>(IRON_CAPITAL_TRAINERS.map((t) => [t.
 const biasOf = new Map<TrainerId, number>();
 for (const b of IRON_CAPITAL_FACTION_BATTLES) for (const id of b.trainerIds) biasOf.set(id, b.stageBias);
 
-/** Every trainer in the order a first walk meets them: story position, then band position. */
-const WALK = [...IRON_CAPITAL_TRAINERS].sort(
+/**
+ * Every trainer a Normal walk meets, in the order a first walk meets them (story position, then
+ * band position), each as Normal fields it (v0.76: Hard- and Master-only trainers and members
+ * are left out, as the builder will once it reads `difficulties`).
+ */
+const ON_NORMAL = IRON_CAPITAL_TRAINERS.filter(
+  (t) => !t.difficulties || t.difficulties.includes('normal'),
+).map((t) => fieldedOn(t, 'normal'));
+const WALK = [...ON_NORMAL].sort(
   (a, b) => a.storyPos - b.storyPos || a.relLevel[0] - b.relLevel[0] || (a.id < b.id ? -1 : 1),
 );
 
@@ -56,7 +64,7 @@ describe('walking the Iron Capital', () => {
       it(`keeps every battle inside the band at k = ${k} (seed ${seed})`, () => {
         const band = bandFor(k);
         const fought = walk(k, seed);
-        expect(fought).toHaveLength(IRON_CAPITAL_TRAINERS.length);
+        expect(fought).toHaveLength(ON_NORMAL.length);
         for (const f of fought) {
           const [p0, p1] = f.trainer.relLevel;
           for (const l of f.levels) {

@@ -24,6 +24,7 @@ import {
   type MoveId,
 } from '../../../../src/contracts/ids';
 import { m, mk, type PlacedTrainer, placed, trainer } from './define';
+import { withDifficulties } from './difficulty';
 
 /** The story beats faction battles sit at: an area and a story position. */
 export const FJORD_FACTION_BEATS = {
@@ -43,7 +44,7 @@ type Spec = Omit<Parameters<typeof trainer>[0], 'storyPos'>;
 const atBeat = (beat: FjordFactionBeat, s: Spec): PlacedTrainer & { beat: FjordFactionBeat } => ({
   ...placed(
     FJORD_FACTION_BEATS[beat].areaId,
-    trainer({ ...s, storyPos: FJORD_FACTION_BEATS[beat].storyPos }),
+    withDifficulties(trainer({ ...s, storyPos: FJORD_FACTION_BEATS[beat].storyPos })),
   ),
   beat,
 });

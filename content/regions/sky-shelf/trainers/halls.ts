@@ -12,6 +12,7 @@
 import type { CrestId, HallId, RegionId, TypeId } from '../../../../src/contracts/ids';
 import type { HallDef, TrainerDef } from '../../../../src/contracts/trainer';
 import { area, call, type Facing, fam, kitted, mv, type TrainerPlacement, tid, trainer } from './common';
+import { withDifficultyAlternates } from './difficulty';
 
 const region: RegionId = 'sky-shelf';
 
@@ -43,7 +44,9 @@ function hall(
       hallMasterId: master.id,
       juniorTrainerIds: juniors.map((j) => j.id),
       crestId: `${String(h.id)}-crest` as CrestId,
-      leaderTeamSize: master.team.members.length,
+      // The size every difficulty but its own extras fields (alternates swap a slot, never add one).
+      leaderTeamSize: master.team.members.filter((m) => !m.difficulties || m.difficulties.includes('normal'))
+        .length,
     },
     master,
     juniors,
@@ -77,7 +80,7 @@ const STARSTONE = hall({
       counter: 'Count the five turns of Starfall: guard or Brace through them, or bring an astra resister.',
     },
     archetype: 'astra-wall',
-    members: [
+    members: withDifficultyAlternates('sky-shelf-master-orla', [
       kitted('tektibun', ['starfall-rite', 'nebula-ray', 'magnetic-lance', 'quick-step'], {
         item: 'focus-prism',
       }),
@@ -90,7 +93,7 @@ const STARSTONE = hall({
       kitted('heedkit', ['nebula-ray', 'umbral-wave', 'bolide-crash', 'quick-step']),
       kitted('rusefist', ['bolide-crash', 'nebula-ray', 'guard-breaker', 'quick-step']),
       kitted('hailcub', ['bolide-crash', 'crystal-ray', 'fault-line', 'hold-fast']),
-    ],
+    ]),
     intro: 'This island has floated longer than anyone remembers. Let us see if you can move it.',
     defeat: 'You moved it. Take the Starstone crest, and keep your feet.',
   }),
@@ -186,7 +189,7 @@ const UPDRAFT = hall({
       counter: 'Priority moves still go first in her wind; or guard and Brace until the four turns end.',
     },
     archetype: 'air-pivot',
-    members: [
+    members: withDifficultyAlternates('sky-shelf-master-ilka', [
       kitted('rushpip', ['favouring-wind', 'vortex-lance', 'deluge-beam', 'echo-burst'], {
         item: 'focus-prism',
       }),
@@ -199,7 +202,7 @@ const UPDRAFT = hall({
       kitted('peachflit', ['vortex-lance', 'talon-dive', 'echo-burst', 'glacier-glide']),
       kitted('uplume', ['vortex-lance', 'drone-wave', 'deluge-beam', 'quick-step']),
       kitted('plasmeda', ['numbing-pulse', 'arc-lance', 'jolt-dash', 'hold-fast']),
-    ],
+    ]),
     intro: 'I ran the Driftmere line for twelve years. Nobody missed a connection. Keep up.',
     defeat: 'Right on time. The Updraft crest is yours.',
   }),
@@ -410,7 +413,7 @@ const TWINSTEP = hall({
       counter: 'Break the pair: put both attacks on one half, Brace the target, Disrupt the rain caller.',
     },
     archetype: 'doubles-combo',
-    members: [
+    members: withDifficultyAlternates('sky-shelf-master-marit', [
       kitted('plasmeda', ['numbing-pulse', 'arc-lance', 'dawn-ray', 'hold-fast']),
       kitted('purlgob', ['rain-chant', 'deluge-beam', 'crystal-ray', 'tidal-mend']),
       kitted('zestink', ['venom-dose', 'blight-pulse', 'riptide-rush', 'hold-fast'], { form: 'zestoxin' }),
@@ -419,7 +422,7 @@ const TWINSTEP = hall({
       kitted('pugstilt', ['mountain-breaker', 'crag-crash', 'guard-breaker', 'quick-step']),
       kitted('pyrepray', ['blaze-rush', 'husk-breaker', 'timber-fall', 'hold-fast']),
       kitted('lazepup', ['crag-crash', 'rising-knee', 'crushing-hug', 'quick-step']),
-    ],
+    ]),
     intro: 'Down here the tide and the storm work together. Show me your pair, and your timing.',
     defeat: 'Clean timing. The Twinstep crest is yours, both halves of it.',
   }),

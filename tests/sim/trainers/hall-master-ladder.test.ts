@@ -15,13 +15,22 @@
  * Two checks per master: the authored team has its position's size, and the team builder fields
  * exactly that many at k 1 on Normal (outside the eased first leg; see
  * planning/leaders-core/STATUS.md).
+ *
+ * Owner decision v0.76 (GDD §20): Hard and Master start the standard ladder higher (Hard 6, 6, 6, 6,
+ * 8, 8; Master 8 at every hall; advanced regions 8 everywhere). The shared size check runs per
+ * difficulty: on each one the authored team on that difficulty (`teamOnDifficulty`: the members
+ * whose `difficulties` include it) has at least the size, and the
+ * builder, given the size (`teamSizeDeps`), fields exactly that many. Regions whose masters do not
+ * carry the extra members yet are pinned per difficulty in `PINNED_BY_DIFFICULTY` (it.fails);
+ * **each region track removes its own pins** once it authors them.
  */
 import { describe, expect, it } from 'vitest';
 import { CONTENT } from '../../../content/index';
 import { bandFor } from '../../../src/contracts/bands';
+import { DIFFICULTIES, type Difficulty } from '../../../src/contracts/trainer';
 import { HALL_LEADER_TEAM_MAX, HALL_LEADER_TEAM_MIN, hallMasterTeamSize } from '../../../src/engine/halls';
-import { buildNpcTeam } from '../../../src/engine/trainers';
-import { regionPacks } from '../../../src/game/campaign/regions';
+import { buildNpcTeam, teamOnDifficulty } from '../../../src/engine/trainers';
+import { hallMasterSizeOf, regionPacks, teamSizeDeps } from '../../../src/game/campaign/regions';
 
 /** Regions whose masters do not match the ladder yet. Region tracks: remove yours when it passes. */
 const PINNED = new Set<string>([]);
@@ -50,7 +59,8 @@ describe('hall masters grow 3, 3, 6, 6, 8, 8 within each region (v0.72)', () => 
         const master = pack.trainers.find((t) => t.id === h.hallMasterId);
         if (!master) throw new Error(`${h.id}: no master ${h.hallMasterId}`);
         const want = hallMasterTeamSize(pos, pack.def.tier);
-        const authored = master.team.members.length;
+        // Authored for this difficulty (v0.76: an alternate replaces its twin in place).
+        const authored = teamOnDifficulty(master, ctx.difficulty).length;
         const built = buildNpcTeam(master, ctx, { db: CONTENT }).kindrels.length;
         if (authored !== want || built !== want)
           wrong.push(`hall ${pos + 1} ${master.id}: wants ${want}, ${authored} authored, ${built} built`);
@@ -60,19 +70,25 @@ describe('hall masters grow 3, 3, 6, 6, 8, 8 within each region (v0.72)', () => 
   }
 
   it('adding members to a master changes no member’s level (the approved ladder)', () => {
+    // v0.76: on Normal, the members fielded there (`teamOnDifficulty`).
     const masters = [...regionPacks().values()].flatMap((p) =>
       p.halls
         .map((h) => p.trainers.find((t) => t.id === h.hallMasterId))
-        .filter((t) => t !== undefined && t.team.members.length >= 6),
+        .filter((t) => t !== undefined)
+        // The team every difficulty fields (GDD v0.76: Hard and Master members come after it).
+        .map((t) => ({ ...t, team: { ...t.team, members: teamOnDifficulty(t, 'normal') } }))
+        .filter((t) => t.team.members.length >= 6),
     );
     expect(masters.length).toBeGreaterThan(0);
     for (const m of masters) {
       if (!m) continue;
+      // The members fielded on this difficulty (v0.76: an alternate replaces its twin in place).
+      const fielded = teamOnDifficulty(m, ctx.difficulty);
       const all = buildNpcTeam(m, ctx, { db: CONTENT }).kindrels;
-      const three = buildNpcTeam({ ...m, team: { ...m.team, members: m.team.members.slice(0, 3) } }, ctx, {
+      const three = buildNpcTeam({ ...m, team: { ...m.team, members: fielded.slice(0, 3) } }, ctx, {
         db: CONTENT,
       }).kindrels;
-      expect(all, m.id).toHaveLength(m.team.members.length);
+      expect(all, m.id).toHaveLength(fielded.length);
       const byForm = (ks: typeof all) => new Map(ks.map((x) => [x.formId as string, x.level]));
       const lvAll = byForm(all);
       for (const [form, level] of byForm(three)) expect(lvAll.get(form), `${m.id} ${form}`).toBe(level);
@@ -81,5 +97,57 @@ describe('hall masters grow 3, 3, 6, 6, 8, 8 within each region (v0.72)', () => 
 
   it('every pinned region exists', () => {
     for (const r of PINNED) expect(regionPacks().has(r as never), r).toBe(true);
+  });
+});
+
+/**
+ * Regions whose masters do not yet carry the Hard and Master members (v0.76), per difficulty.
+ * Region tracks: remove your region from a difficulty once its case passes there.
+ */
+const PINNED_BY_DIFFICULTY: Readonly<Record<Difficulty, ReadonlySet<string>>> = {
+  casual: new Set([]),
+  normal: new Set([]),
+  hard: new Set([]),
+  master: new Set([]),
+};
+
+describe('hall master sizes per difficulty (v0.76)', () => {
+  it('the ladders', () => {
+    const ladder = (d: Difficulty, tier: 'standard' | 'advanced' = 'standard') =>
+      [0, 1, 2, 3, 4, 5, 6].map((p) => hallMasterTeamSize(p, tier, d));
+    expect(ladder('casual')).toEqual([3, 3, 6, 6, 8, 8, 8]);
+    expect(ladder('normal')).toEqual([3, 3, 6, 6, 8, 8, 8]);
+    expect(ladder('hard')).toEqual([6, 6, 6, 6, 8, 8, 8]);
+    expect(ladder('master')).toEqual([8, 8, 8, 8, 8, 8, 8]);
+    for (const d of DIFFICULTIES) expect(ladder(d, 'advanced')).toEqual([8, 8, 8, 8, 8, 8, 8]);
+    // The default difficulty is Normal's ladder.
+    expect(hallMasterTeamSize(0)).toBe(hallMasterTeamSize(0, 'standard', 'normal'));
+  });
+
+  for (const difficulty of DIFFICULTIES)
+    for (const pack of regionPacks().values()) {
+      const check = PINNED_BY_DIFFICULTY[difficulty].has(pack.id) ? it.fails : it;
+      check(`${difficulty} ${pack.id}: each master has at least its size and fields exactly it`, () => {
+        const c = { k: 1, band: bandFor(1), difficulty, saveSeed: 1 };
+        const wrong: string[] = [];
+        for (const [pos, hallId] of pack.def.hallIds.entries()) {
+          const h = pack.halls.find((x) => x.id === hallId);
+          const master = h ? pack.trainers.find((t) => t.id === h.hallMasterId) : undefined;
+          if (!h || !master) throw new Error(`${pack.id}: hall ${hallId} or its master is missing`);
+          const want = hallMasterTeamSize(pos, pack.def.tier, difficulty);
+          expect(hallMasterSizeOf(master.id, difficulty), master.id).toBe(want);
+          const authored = teamOnDifficulty(master, difficulty).length;
+          const built = buildNpcTeam(master, c, { db: CONTENT, ...teamSizeDeps(master.id, difficulty) })
+            .kindrels.length;
+          if (authored < want || built !== want)
+            wrong.push(`hall ${pos + 1} ${master.id}: wants ${want}, ${authored} authored, ${built} built`);
+        }
+        expect(wrong).toEqual([]);
+      });
+    }
+
+  it('every pinned region exists', () => {
+    for (const d of DIFFICULTIES)
+      for (const r of PINNED_BY_DIFFICULTY[d]) expect(regionPacks().has(r as never), r).toBe(true);
   });
 });

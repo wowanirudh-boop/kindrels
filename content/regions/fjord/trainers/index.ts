@@ -8,12 +8,14 @@ import type { HallId, TrainerId } from '../../../../src/contracts/ids';
 import type { TrainerDef } from '../../../../src/contracts/trainer';
 import { FJORD_CHAMPION, FJORD_COUNCIL } from './championship';
 import type { PlacedTrainer } from './define';
+import { FJORD_HM_ROUTE_TRAINERS } from './difficulty';
 import { FJORD_FACTION_TRAINERS } from './factions';
 import { FJORD_HALL_IDS, FJORD_HALL_TRAINERS } from './halls';
 import { FJORD_ROUTE_TRAINERS } from './route';
 
 export * from './championship';
 export * from './define';
+export * from './difficulty';
 export * from './factions';
 export * from './halls';
 export * from './places';
@@ -22,6 +24,7 @@ export * from './route';
 /** Every trainer met in the region's areas and halls, with its area. */
 export const FJORD_PLACED_TRAINERS: readonly PlacedTrainer[] = [
   ...FJORD_ROUTE_TRAINERS,
+  ...FJORD_HM_ROUTE_TRAINERS,
   ...FJORD_HALL_TRAINERS,
   ...FJORD_FACTION_TRAINERS.map(({ areaId, trainer }) => ({ areaId, trainer })),
 ];

@@ -41,6 +41,94 @@ Other rows: tier 4 with a random team is 63–80% for the halls and Kael, and 37
 - First pass, my own harness (tier 1 masher with Calls; random team for both): 2 of 9 met both targets. Notes in git history.
 - The integrator's convention (tier 4 counter-picks; a masher without Calls or items) moved most leaders inside the targets once they were made stronger.
 
+## Hard and Master content-only shortfall closed (integ-w38 @ 14715202)
+
+planning/difficulty/STATUS.md's table put Iron Capital's whole shortfall before the first hall: on Master 28 three-Kindrel battles, on Hard 16. Nine Hard and Master trainers with six Kindrels each now stand on the four roads that lead to Foundry Hall (`trainers/hard.ts`). Bigger teams halve the count: 4 are on Hard and Master, and 5 more on Master only. They sit at band position 200–230, just under the hall-1 master; on Hard (×1.05) and Master (×1.10) that is near each hall's floor. Fewer were measured and fell short: 4 + 4 leaves Master's first hall 9 levels short, and 5 + 3 leaves it 1 level short.
+
+| Trainer | Road (story position) | Difficulties | Team |
+|---|---|---|---|
+| Branka, furnace veteran | smelter-road (50) | Hard, Master | eavehang, lodestride, nivisnout, thatchgeck, thrasaur, turrivet |
+| Ctibor, shift boss | harvest-lane (80) | Hard, Master | eavehang, lodestride, tombcarp, trellshade, fenstilt, fieldbore |
+| Dagmar, tram inspector | depot-row (100) | Hard, Master | lodestride, nivisnout, spurbrawl, tapermoth, trellshade, eeriefoal |
+| Emmerich, rail welder | slagfield (150) | Hard, Master | nivisnout, spurbrawl, thatchgeck, fenstilt, fieldbore, illumite |
+| Frida, scrap dealer | smelter-road (50) | Master | spurbrawl, tapermoth, thatchgeck, thrasaur, lithgaze, lunspur |
+| Gustl, ironmonger | harvest-lane (80) | Master | spurbrawl, tapermoth, zoltpillar, fenstilt, orbwade, scaldwade |
+| Hanka, slag raker | depot-row (100) | Master | spurbrawl, tapermoth, fieldbore, ryefawn, slinkpaw, sunpray |
+| Ignaz, bellows hand | slagfield (150) | Master | tapermoth, thatchgeck, eeriefoal, illumite, scaldwade, seedgaze |
+| Jarka, rivet foreman | smelter-road (50) | Master | tapermoth, thatchgeck, fenstilt, ryefawn, silkchime, tanglewisp |
+
+- **Arrivals** (`tools/balance/xpflow.ts`, seed 2026-12-09). Content-only, Hard: every hall from 282 against Metal's ace 284 up to 324 against Fire's 319, all at or above ace − 4. Master: 294 against 297, up to 338 against 334. The natural runs stay within the Solid limit at every hall. Casual and Normal are untouched.
+- **Tiles.** Each stands beside a wall at the road's edge, reachable, blocking nothing, at least five steps from any other trainer (the region's placement test).
+- **Teams.** Built from the region's least-used families, excluding any family a two-Kindrel Iron Capital team fields. No team overlaps another by half on any difficulty. Every family stays at or under 12 counted as every check counts it: all members of every trainer in the packs, plus Terrace's and Sky Shelf's Hard routes kept outside them. Iron Capital's overlap count stays under its baseline on every difficulty.
+- **no-grind.** Iron Capital's four `MISSES` (hard natural, hard content, master natural, master content) are removed; all four cases pass.
+- One failure on the merged tree is not Iron Capital's: `tests/sim/regions/starwell/difficulty.test.ts` (outcrag 15 > 14). integ-w38 @ 14715202 fails it without this change.
+
+## DIFFICULTY's engine merged (integ-w38 @ c072c45e)
+
+The builder now reads `difficulties`. Changes for its checks:
+
+- **Alternates moved off plan members** (`v076.test.ts`: a plan member is the lead, a win condition, or any member whose authored moves carry a plan key move; it must be fielded on every difficulty):
+  - Kessel: the key moves are now Jagged Ground, Bulwark Plating and Quicksand Trap. Plate Up was on nearly every member, and the plan's real pieces are the hazards and Barrier. Furlcoil's slot is now non-plan.
+  - Fenk: the key moves are now Venom Dose, Hold Fast and Purge Draught. The alternate (eonfern) moved from sumpcrawl's slot to tongpinch's.
+  - Kael: the alternate (jamkit, jamlodge) moved from sablepinch's slot (Goad, Quicksand Trap) to lodestride's.
+  - The Marrows: the orbwade-slot alternate was dropped. Every non-plan slot there is already at least as strong as the cap-safe support option, so one alternate remains (tuskfloe → twigwader).
+  - No alternate carries a plan key move: zoltpillar without Jagged Ground, eonfern without Hold Fast, twigwader without Rain Chant, spurbrawl and shockbarb without Iron Stance (Battle Cry still sets them up).
+- **Tests on each difficulty's team.** `leader-plans.test.ts` checks move legality on Normal and Hard, and equipped moves on Normal: on Hard the builder may evolve a non-plan member, as DIFFICULTY's STATUS says. The stage test builds Normal's team. Both use `fieldedOn`, the content-side twin of `teamOnDifficulty`.
+- **`hall-master-ladder.test.ts`** compared built teams with `team.members.length` and sliced authored members. Two cases now use `teamOnDifficulty(master, ctx.difficulty)`, which DIFFICULTY's STATUS asks region tests to use. Same strictness; it only stops counting an alternate and its twin twice. Iron Capital is unpinned there.
+- `npx vitest run tests/sim` passes on the merged tree (253 files, 4495 tests).
+
+**Open: Hard and Master trainer counts.** DIFFICULTY's content-only table asks Iron Capital for **16 new Hard trainers** and **28 new Master trainers**, all before hall 1 (metal): its ace rises 270 → 284 on Hard and → 297 on Master, and the content-only arrival is 268 and 270. The five Hard/Master trainers placed before halls 4–7 cover the later halls, not hall 1. Placing 16 to 28 trainers before the first hall is a larger content and design question (Cinder Gate to Foundry Ward is a short walk), so it is not done here. Iron Capital's Hard and Master content-only cases stay in no-grind's `MISSES`.
+
+## Hard and Master (GDD v0.76, integ-w38 @ 4a7f31c5)
+
+Casual and Normal keep their teams; Hard and Master get stronger Kindrels and more trainers. Authored with the v0.76 contract (`difficulties` on members and trainers). Iron Capital is advanced, so its masters already field eight (item 2 skipped).
+
+**How an alternate is written** (`common.ts`): `alt(spec)` follows the member it replaces. The twin is fielded on `['casual','normal']`, the alternate on `['hard','master']`, and both take the same ladder position, so each difficulty's team has the same size and levels. `fieldedOn(def, difficulty)` gives the team a difficulty fields. Assumption for DIFFICULTY: its builder drops the members of other difficulties **before** it places levels, so the Normal team's indices and levels stay exactly as before v0.76.
+
+### Alternates (Hard and Master)
+
+| Trainer | Replaces (Casual, Normal) | With (Hard, Master) | Why it fits |
+|---|---|---|---|
+| Kessel (hazards) | furlcoil (297) | zoltpillar (483) | a second Jagged Ground setter with Hold Fast and Steady Breath |
+| Fenk (stall) | sumpcrawl (354) | eonfern (eonsprint, 445) | Drowsy Pollen, Hold Fast, Steady Breath |
+| Pflug (set-up sweeper) | sedgejab (scythejab, 427) | spurbrawl (478) | Iron Stance, Battle Cry; fighting (ridgetusk went over the game-wide cap after the integ-w38 merge) |
+| Pflug | tuffcub (tuffdigger, 436) | shockbarb (shockveil, 522) | Iron Stance, Battle Cry; fighting (asterfist went over the game-wide cap on Hard after the merge) |
+| Marrows (doubles) | tuskpup (tuskfloe, 492) | twigjab (twigwader, 542) | Rain Chant, Tide Pull; water |
+| Marrows | orbwade (orbcrescent, 518) | speckshell (sphereback, 520) | Star Alignment, Hold Fast (aurapuff went over the cap on Hard after the merge) |
+| Kael (Call-driven) | sablepinch (sabletrap, 493) | jamkit (jamlodge, 528) | keeps his key pieces Goad and Quicksand Trap |
+
+Plan members (lead, win condition, key pieces) are unchanged. Every alternate is non-legendary, in the region's catalog at its stage (branching forms pinned), and under the 12-trainer family cap. Its moves are learned by its level at k = 6 (`leader-plans.test.ts`).
+
+**No alternate**, with the reason:
+- **Voss**: every electric family in the catalog is already on his team. A non-electric Hard swap (an air family) would also re-hide terra, his trial's counter, from the counter-pick. rushpip, the strongest fit, is at the 12-trainer cap.
+- **Graue**: the stronger dark families (cowlwhip, jaspling) and threnwhelp are over the cap; the rest are on his team.
+- **Brand**: every catalog fire family is on his team or weaker than its members.
+- **Stahl**: blocked. A champion is padded to eight by `championOfEight` (`src/engine/competition/championTeam.ts`, LEADERS-CORE's), which counts authored members and the types they cover. An authored alternate takes a padding slot, so her Normal team changed: her pinned tier-4 miss started passing, which I checked. Her alternate waits until the padding counts per difficulty. Then the first pick is twigjab (twigmaul, 542) for sablepinch.
+- The first picks (strataclaw, slushtusk, squallow, sheafwyrm) are legendary. The catalog test caught it, and I replaced them.
+
+After integ-w38 @ 38e3c75f merged every region's Hard and Master content, asterfist, aurapuff and ridgetusk went over the game-wide cap of 12 (the Tidewater and Terrace difficulty checks failed). Pflug's alternates are now shockbarb and spurbrawl, and the Marrows' is speckshell. All on plan and type, no cap raised. The full suite passes on the merged tree.
+
+### Hard- and Master-only route trainers
+
+Three Kindrels each, placed off the path (beside a wall, reachable, blocking nothing; checked by the placement test):
+
+| Trainer | Area (story position) | Before | Team |
+|---|---|---|---|
+| Vaclava, log scaler | sawmill-trail (420) | hall 4 | fenstilt, eeriefoal, thrasaur |
+| Rudolf, shaft foreman | deep-mines (520) | hall 5 | eeriefoal, orbwade, ryefawn |
+| Ottilie, pass warden | frostline-pass (600) | hall 6 | thrasaur, orbwade, tombcarp |
+| Kurt, old sentry | bunker-complex (650) | hall 7 | eeriefoal, tombcarp, tickeen |
+| Mathilde, bunker cartographer | bunker-complex (650) | hall 7 | thrasaur, ryefawn, tickeen |
+
+This is the integrator's estimate: one per hall from mid-region, two before the last. The teams use the region's least-used families, and any two share at most one family. Overlap is 80 against a baseline of 83, no family is over the cap, and the counts are adjusted to DIFFICULTY's table when it lands.
+
+### Until DIFFICULTY's milestone 1
+
+- The engine ignores `difficulties`, so today every difficulty fields both twins (nine or ten Kindrels) and every trainer. The region's checks see each difficulty through `fieldedOn`. The trainer test checks team size, hall type and `leaderTeamSize` per difficulty, and counts three route trainers per area on Casual and Normal. The walk test walks the Normal roster, and the skill-gap pins are measured on the Normal team; neither moved.
+- `tests/sim/trainers/hall-master-ladder.test.ts` counts authored members, so Iron Capital is pinned there until milestone 1 lands; then unpin it.
+- DIFFICULTY's Casual and Normal digest test (on `claude/difficulty`, not on integ-w38) skips trainers whose definitions changed, so it does not cover the edited ones. Their Normal teams match only once the builder filters per difficulty.
+- `npm run check` passes (356 files, 5805 tests).
+
 ## Eight at every hall (GDD v0.74, integ-w37 @ d07c6c4a)
 
 v0.74 has the three advanced regions field eight at every hall, replacing v0.72's 3, 3, 6, 6, 8, 8, 8 for Iron Capital. The masters are back to their v0.71 eights (edb4a367). The members added then still fit each plan and hall type (table under v0.71 below). No level changed and nothing was tuned.
@@ -194,3 +282,22 @@ The masher target depends on a hall party-size rule that is now an owner questio
 - The High Council is LEADERS-CORE's and is unchanged.
 - The remaining overlap (68 teams) is mostly the Dominion's conscript teams, which all field scrapmutt (a story motif), and route teams of two that share one family. Cutting it further means re-casting route and faction teams, which TOWNLIFE and the story may want a say in.
 - `tests/sim/regions/iron-capital/skillGap.ts` (my first harness) is superseded by LEADERS-CORE's. It is kept only for `IRON_CAPITAL_K`.
+
+## Family cap after integ-w38 (2026-12-09)
+
+After merging integ-w38 (ad96c623), with all regions' content merged, the Sky Shelf, Fjord and Tidewater difficulty tests printed five families over the game-wide cap of 12. My Hard/Master-only trainers contributed to all five: eavehang, eeriefoal, nivisnout, fenstilt and lodestride. I changed only my Hard/Master-only trainers in `trainers/hard.ts`, six of nine teams. I made no baseline or cap changes, and other regions, routes and leaders are untouched. The replacements were chosen with a script that keeps every family under its cap (one below the cap for families that started under it) and lowers Iron Capital's overlap count.
+
+| Trainer | Removed | Added |
+|---|---|---|
+| Branka | eavehang, lodestride, nivisnout | slinkpaw, asterfist, illumite |
+| Ctibor | eavehang, fenstilt | tongpinch, lithgaze |
+| Dagmar | nivisnout, eeriefoal | turrivet, conduray |
+| Gustl | fenstilt | tanglewisp |
+| Ignaz | eeriefoal | sunpray |
+| Jarka | fenstilt | tongpinch |
+
+- Counting every authored member of every pack, plus Sky Shelf's out-of-pack Hard routes, gives eavehang 12 and eeriefoal 11, and the over-cap list is empty.
+- Iron Capital overlap, counted over all members: 80 (it was 87 with the first-pass swaps). The repetition test passes on all four difficulties.
+- no-grind content-only shortfall on Hard and Master: every hall is ok, and natural runs are within the limit.
+- `tests/sim/trainers`, `tests/sim/regions`, `tests/sim/no-grind` and `tests/sim/difficulty` all pass: 69 files, 822 tests, plus 50 expected fails.
+- `npm run check`: 364 files, 5947 tests pass, plus 51 expected fails and 14 skipped. No failures.

@@ -40,7 +40,7 @@ import { createKindrel, maxHpOf, toBattleKindrel } from '../../src/engine/progre
 import { applyBattle } from '../../src/engine/progression/pipeline/applyBattle';
 import { createRng, deriveSeed, fnv1a32 } from '../../src/engine/rng';
 import { buildNpcTeam } from '../../src/engine/trainers';
-import { hallOfTrainer, regionPacks } from '../../src/game/campaign/regions';
+import { hallOfTrainer, regionPacks, teamSizeDeps, trainersOn } from '../../src/game/campaign/regions';
 import { HEAL_COMMAND } from '../../src/game/slice/world';
 import { STARTER_LEVEL, starterTrio } from './early';
 import { play } from './sims';
@@ -142,7 +142,10 @@ function newKindrel(formId: FormId, level: number, uid: string, regionId: Region
 }
 
 /** The leg: placed route trainers met before the first hall, in story order, then the hall. */
-export function firstLeg(regionId: RegionId): {
+export function firstLeg(
+  regionId: RegionId,
+  difficulty: Difficulty = 'normal',
+): {
   route: TrainerDef[];
   hall: TrainerDef[];
   habitats: HabitatDef[];
@@ -153,10 +156,12 @@ export function firstLeg(regionId: RegionId): {
   if (!pack) throw new Error(`no region ${regionId}`);
   const h1 = [...pack.halls].sort((a, b) => a.relLevel[1] - b.relLevel[1] || a.storyPos - b.storyPos)[0];
   if (!h1) throw new Error(`${regionId}: no hall`);
-  const byId = new Map(pack.trainers.map((t) => [t.id as string, t]));
+  // Only the trainers that exist on this difficulty (owner decision v0.76).
+  const trainers = trainersOn(pack, difficulty);
+  const byId = new Map(trainers.map((t) => [t.id as string, t]));
   const placed = new Set(pack.placements.map((p) => p.trainerId as string));
   const inHall = new Set([h1.hallMasterId as string, ...h1.juniorTrainerIds.map((x) => x as string)]);
-  const route = pack.trainers
+  const route = trainers
     .filter((t) => placed.has(t.id) && !inHall.has(t.id) && t.role === 'route' && t.storyPos <= h1.storyPos)
     .sort((a, b) => a.storyPos - b.storyPos || a.relLevel[0] - b.relLevel[0] || (a.id < b.id ? -1 : 1));
   const hall = [...h1.juniorTrainerIds, h1.hallMasterId]
@@ -202,7 +207,7 @@ export function naiveLeg(
     noCalls?: boolean;
   } = {},
 ): LegRun {
-  const { route, hall, habitats, medicBefore } = firstLeg(regionId);
+  const { route, hall, habitats, medicBefore } = firstLeg(regionId, difficulty);
   const rng = createRng(seed);
   const band = bandFor(0);
   let party: Kindrel[] = [newKindrel(starter, STARTER_LEVEL, 'p0', regionId)];
@@ -310,7 +315,7 @@ export function naiveLeg(
             }
           : {}),
       },
-      { db: CONTENT, ...keepTypeOf(def.id) },
+      { db: CONTENT, ...keepTypeOf(def.id), ...teamSizeDeps(def.id, difficulty) },
     );
     const foe = team.kindrels.map((k, i) => ({
       ...toBattleKindrel(k, CONTENT),
@@ -365,7 +370,7 @@ export function naiveLeg(
     const t = buildNpcTeam(
       master,
       { k: 0, band, difficulty, saveSeed: seed },
-      { db: CONTENT, ...keepTypeOf(master.id) },
+      { db: CONTENT, ...keepTypeOf(master.id), ...teamSizeDeps(master.id, difficulty) },
     );
     out.hallMasterAce = Math.max(...t.kindrels.map((k) => k.level));
   }

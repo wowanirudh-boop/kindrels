@@ -27,7 +27,7 @@ import {
   type TypeId,
 } from '../../../../src/contracts/ids';
 import type { HallDef, TrainerDef } from '../../../../src/contracts/trainer';
-import { CLASS, plan, REGION, spot, type TrainerSpot, trainer } from './common';
+import { alt, CLASS, fieldedOn, plan, REGION, spot, type TrainerSpot, trainer } from './common';
 import { leaderPlan } from './plans';
 
 /** What a hall adds beyond `HallDef` (the engines have no field for these yet). */
@@ -97,6 +97,7 @@ const SPECS: HallSpec[] = [];
         plan('tuffcub', ['shard-scatter', 'plate-up', 'granite-set', 'crag-crash']),
         plan('fieldbore', ['quicksand-trap', 'stare-down', 'steady-breath', 'fault-line']),
         plan('furlcoil', ['plate-up', 'sticky-sap', 'steady-breath', 'forge-hammer']),
+        alt(plan('zoltpillar', ['hold-fast', 'steady-breath', 'numbing-pulse', 'blight-pulse'])),
         plan('lodestride', ['plate-up', 'steady-breath', 'pulsar-burst', 'crystal-ray'], 'focus-prism'),
       ],
       ladder: true,
@@ -326,6 +327,7 @@ const SPECS: HallSpec[] = [];
         plan('spurbrawl', ['venom-dose', 'iron-stance', 'rot-crush', 'mountain-breaker'], 'weighted-band'),
         plan('sumpcrawl', ['venom-dose', 'steady-breath', 'purge-draught', 'foul-mist']),
         plan('tongpinch', ['iron-stance', 'steady-breath', 'second-wind', 'sweep-kick']),
+        alt(plan('eonfern', ['drowsy-pollen', 'steady-breath', 'tremor-stomp', 'gentle-glow'])),
         plan('tarnewtle', ['venom-dose', 'drowsy-pollen', 'second-wind', 'rot-crush'], 'sight-lens'),
       ],
       ladder: 10,
@@ -438,8 +440,10 @@ const SPECS: HallSpec[] = [];
       team: [
         plan('eonfern', ['drowsy-pollen', 'jagged-ground', 'tremor-stomp', 'gentle-glow'], 'bark-vest'),
         plan('sedgejab', ['sweep-kick', 'stare-down', 'mountain-breaker', 'steady-breath'], 'calm-pendant'),
+        alt(plan('spurbrawl', ['battle-cry', 'mountain-breaker', 'sweep-kick', 'rot-crush'])),
         plan('rushpip', ['favouring-wind', 'iron-stance', 'skyfall-strike', 'guard-breaker'], 'thrift-knot'),
         plan('tuffcub', ['granite-set', 'plate-up', 'monolith-drop', 'stare-down'], 'sight-lens'),
+        alt(plan('shockbarb', ['battle-cry', 'mountain-breaker', 'coil-lash', 'jolt-dash'])),
         plan('twigjab', ['swarm-signal', 'iron-stance', 'mountain-breaker', 'bolide-crash'], 'breath-bead'),
         plan('sunpray', ['iron-stance', 'radiant-mend', 'mountain-breaker', 'radiant-rush']),
         plan('lunspur>lunbrute', ['iron-stance', 'battle-cry', 'second-wind', 'mountain-breaker']),
@@ -683,6 +687,7 @@ const SPECS: HallSpec[] = [];
         plan('zestink>zestoxin', ['hold-fast', 'rain-chant', 'blight-pulse', 'riptide-rush']),
         plan('nimbdip>nimbstorm', ['favouring-wind', 'riptide-rush', 'talon-dive', 'piston-drive']),
         plan('tuskpup>tuskfloe', ['riptide-rush', 'frost-lance', 'all-in-rush', 'bulwark-plating']),
+        alt(plan('twigjab>twigwader', ['tide-pull', 'breaker-slam', 'mountain-breaker', 'steady-breath'])),
         plan('shockbarb', ['surge-ram', 'mountain-breaker', 'all-in-rush', 'storm-call']),
         plan('sheenink', ['mind-spike', 'deluge-beam', 'pulsar-burst', 'tidal-mend']),
         plan('orbwade', ['star-alignment', 'hold-fast', 'nebula-ray', 'deluge-beam']),
@@ -925,7 +930,8 @@ export const IRON_CAPITAL_HALL_DEFS: readonly HallDef[] = SPECS.map((h) => ({
   identity: h.identity,
   philosophy: h.philosophy,
   format: h.format,
-  leaderTeamSize: h.master.team.members.length,
+  // Every difficulty fields the same count: an alternate replaces its twin (v0.76).
+  leaderTeamSize: fieldedOn(h.master, 'normal').team.members.length,
   hallMasterId: h.master.id,
   juniorTrainerIds: h.juniors.map((t) => t.id),
   crestId: crestId(`iron-capital-${h.key}-crest`),

@@ -31,7 +31,7 @@ import type { HallDef, TrainerDef } from '../../../../src/contracts/trainer';
 import { isArchetype } from '../../../../src/engine/ai/profiles';
 import { doctrineCtx, type FactionDoctrine, validateRegionHalls } from '../../../../src/engine/halls';
 import { KIT_UNLOCK, kitTierFor, npcStage } from '../../../../src/engine/scaling';
-import { buildNpcTeam, npcAiTierOf } from '../../../../src/engine/trainers';
+import { buildNpcTeam, npcAiTierOf, trainerOnDifficultyTeam } from '../../../../src/engine/trainers';
 import { checkReachability } from '../../../../src/engine/world/validate';
 import {
   AREAS,
@@ -45,7 +45,8 @@ import {
   stageCount,
 } from './fixture';
 
-const DEFS = TIDEWATER_TRAINER_DEFS;
+/** Every trainer as Casual and Normal field it (GDD v0.76: Hard and Master members are checked in `difficulty.test.ts`). */
+const DEFS = TIDEWATER_TRAINER_DEFS.map((d) => trainerOnDifficultyTeam(d, 'normal'));
 const byId = new Map<string, TrainerDef>(DEFS.map((t) => [t.id, t]));
 const trainer = (id: string): TrainerDef => {
   const t = byId.get(id);

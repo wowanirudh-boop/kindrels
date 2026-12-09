@@ -17,6 +17,7 @@
 import type { CallId, FactionId } from '../../../../src/contracts/ids';
 import type { TrainerDef } from '../../../../src/contracts/trainer';
 import { trainer } from './_helpers';
+import { applyDifficultyContent } from './difficulty';
 
 /** The engine's `FactionDoctrine` shape (src/engine/halls), restated: content may not import it. */
 export interface StarwellDoctrine {
@@ -184,36 +185,38 @@ export const STARWELL_FACTION_TRAINERS: readonly TrainerDef[] = [
     intro: 'Every crate goes on the airship to the buyer. Every one.',
     defeat: 'One crate short. The buyer will notice.',
   }),
-  trainer({
-    id: 'claim-boss-moreno',
-    after: 'A charter, then. Slower digging. I can live with slower.',
-    name: 'Dez Moreno',
-    title: 'Claim Boss',
-    role: 'factionLeader',
-    rel: [570, 590],
-    story: 660,
-    factionId: CLAIM,
-    classId: 'beastmaster',
-    // Plan (LEADERS-starwell; `plan` below): claim stakes. He switches between bulky Rock, Terra
-    // and Metal Kindrels so each of your attacks meets a resisting one; the entry hazards
-    // (Shard Scatter, Jagged Ground) wait for LEADERS-CORE's TrainerPlan. Counter: strong neutral
-    // coverage and pressure on the Kindrel that is in, not chasing his switches.
-    ai: 'counterSpecialist',
-    archetype: 'claim stakes',
-    plan: {
-      archetype: 'pivot',
-      lead: 'hailcub',
-      winCondition: ['outcrag'],
-      keyMoves: ['jagged-ground', 'shard-scatter', 'plate-up', 'searing-brand', 'iron-stance'],
-      keyCalls: ['withdraw'],
-      switchRule: 'pivot',
-      counter: 'Strong neutral coverage and pressure on the Kindrel that is in; do not chase his switches.',
-    },
-    team: [{ family: 'hailcub', held: 'rock-charm' }, 'gritfluff', 'outcrag', 'irnscute', 'hearthorn'],
-    intro:
-      'The towns out here are poor, and that stone is the first luck they have had. Convince me otherwise.',
-    defeat: 'You fight like the Observatory talks. Fine. Let us write it down properly.',
-  }),
+  applyDifficultyContent(
+    trainer({
+      id: 'claim-boss-moreno',
+      after: 'A charter, then. Slower digging. I can live with slower.',
+      name: 'Dez Moreno',
+      title: 'Claim Boss',
+      role: 'factionLeader',
+      rel: [570, 590],
+      story: 660,
+      factionId: CLAIM,
+      classId: 'beastmaster',
+      // Plan (LEADERS-starwell; `plan` below): claim stakes. He switches between bulky Rock, Terra
+      // and Metal Kindrels so each of your attacks meets a resisting one; the entry hazards
+      // (Shard Scatter, Jagged Ground) wait for LEADERS-CORE's TrainerPlan. Counter: strong neutral
+      // coverage and pressure on the Kindrel that is in, not chasing his switches.
+      ai: 'counterSpecialist',
+      archetype: 'claim stakes',
+      plan: {
+        archetype: 'pivot',
+        lead: 'hailcub',
+        winCondition: ['outcrag'],
+        keyMoves: ['jagged-ground', 'shard-scatter', 'plate-up', 'searing-brand', 'iron-stance'],
+        keyCalls: ['withdraw'],
+        switchRule: 'pivot',
+        counter: 'Strong neutral coverage and pressure on the Kindrel that is in; do not chase his switches.',
+      },
+      team: [{ family: 'hailcub', held: 'rock-charm' }, 'gritfluff', 'outcrag', 'irnscute', 'hearthorn'],
+      intro:
+        'The towns out here are poor, and that stone is the first luck they have had. Convince me otherwise.',
+      defeat: 'You fight like the Observatory talks. Fine. Let us write it down properly.',
+    }),
+  ),
   // ---- Crater Core: the deep claim
   trainer({
     id: 'claim-digger-haska',

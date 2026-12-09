@@ -35,7 +35,7 @@ import { isArchetype } from '../../../../src/engine/ai/profiles';
 import { CHAMPIONSHIP_STORY_POS, ENTRANT_ROLE } from '../../../../src/engine/competition';
 import { MAX_DOCTRINE_STAGE_BIAS, validateRegionHalls } from '../../../../src/engine/halls';
 import { aiTierFor, KIT_UNLOCK, kitTierFor } from '../../../../src/engine/scaling';
-import { buildNpcTeam, npcAiTierOf, npcTeamSize } from '../../../../src/engine/trainers';
+import { buildNpcTeam, npcAiTierOf, npcTeamSize, teamOnDifficulty } from '../../../../src/engine/trainers';
 import { TILE_FLAGS, warpAt } from '../../../../src/engine/world/format';
 import { checkReachability } from '../../../../src/engine/world/validate';
 import {
@@ -72,8 +72,11 @@ describe('Starwell trainer data', () => {
       expect(t.regionId, t.id).toBe('starwell');
       if (t.classId !== undefined) expect(CONTENT.classes.has(t.classId), `${t.id} ${t.classId}`).toBe(true);
       expect(isArchetype(t.aiProfile), `${t.id} ${t.aiProfile}`).toBe(true);
-      expect(t.team.members.length, t.id).toBeGreaterThan(0);
-      expect(t.team.members.length, t.id).toBeLessThanOrEqual(8);
+      // Per difficulty (v0.76: Hard- and Master-only members are authored after the Normal team).
+      for (const d of DIFFICULTIES) {
+        expect(teamOnDifficulty(t, d).length, `${t.id} ${d}`).toBeGreaterThan(0);
+        expect(teamOnDifficulty(t, d).length, `${t.id} ${d}`).toBeLessThanOrEqual(8);
+      }
       const fams = t.team.members.map((m) => m.familyId);
       expect(new Set(fams).size, `${t.id} fields a family twice`).toBe(fams.length);
       for (const m of t.team.members) {
@@ -188,7 +191,8 @@ describe('Starwell AI tier and kit by completed regions', () => {
           const team = buildNpcTeam(t, ctx(k, d), { db: CONTENT });
           expect(team.aiTier, `${t.id} k=${k} ${d}`).toBe(npcAiTierOf(t, { k, difficulty: d }));
           expect(team.kitTier, `${t.id} k=${k} ${d}`).toBe(kitTierFor(t.role, k, d));
-          expect(team.kindrels).toHaveLength(npcTeamSize(t, { k, difficulty: d }));
+          const fielded = { ...t, team: { ...t.team, members: teamOnDifficulty(t, d) } };
+          expect(team.kindrels).toHaveLength(npcTeamSize(fielded, { k, difficulty: d }));
         }
   });
 
@@ -237,7 +241,9 @@ describe('Starwell halls', () => {
       expect(h.regionId).toBe('starwell');
       expect(h.juniorTrainerIds.length, h.id).toBeGreaterThanOrEqual(2);
       expect(h.juniorTrainerIds.length, h.id).toBeLessThanOrEqual(4);
-      expect(h.leaderTeamSize).toBe(TRAINERS.get(h.hallMasterId)?.team.members.length);
+      expect(h.leaderTeamSize).toBe(
+        teamOnDifficulty(TRAINERS.get(h.hallMasterId) as TrainerDef, 'normal').length,
+      );
       expect(h.relLevel).toEqual(TRAINERS.get(h.hallMasterId)?.relLevel);
     }
     expect(new Set(STARWELL_HALL_DEFS.map((h) => h.crestId)).size).toBe(6);
@@ -357,6 +363,6 @@ describe('Starwell championship data', () => {
   it('has a four-member High Council and a champion with full teams', () => {
     expect(STARWELL_COUNCIL).toHaveLength(4);
     for (const c of STARWELL_COUNCIL) expect(c.team.members.length).toBeGreaterThanOrEqual(6);
-    expect(STARWELL_CHAMPION.team.members).toHaveLength(6); // ruling P6 (T25c)
+    expect(teamOnDifficulty(STARWELL_CHAMPION, 'normal')).toHaveLength(6); // ruling P6 (T25c)
   });
 });

@@ -14,8 +14,9 @@
 import { describe, expect, it } from 'vitest';
 import { bandFor, levelAt } from '../../../src/contracts/bands';
 import type { RegionId } from '../../../src/contracts/ids';
-import { levelStep, xpToNext } from '../../../src/engine/progression/xp/xp';
-import { FIRST_REGIONS } from '../../../tools/balance/naive';
+import { DIFFICULTIES } from '../../../src/contracts/trainer';
+import { BENCH_XP_SHARE, levelStep, xpToNext } from '../../../src/engine/progression/xp/xp';
+import { FIRST_REGIONS, NATURAL_WILD } from '../../../tools/balance/naive';
 import {
   contentOnlyCampaign,
   grindEarlyRoutes,
@@ -101,6 +102,60 @@ describe('owner decision v0.75: content alone brings the player to each hall (co
     if (SHORT.has(regionId)) it.fails(`${regionId} (short: see STATUS.md)`, check);
     else it(regionId, check);
   }
+});
+
+describe('the arrival checks on every difficulty', () => {
+  // Owner decision v0.76: trainer levels rise 5% on Hard and 10% on Master
+  // (DIFFICULTY_LEVEL_FACTOR), hall masters field the difficulty's size, and difficulty-only
+  // trainers count only on their difficulties. Casual and normal ease the first leg (levels ×0.9,
+  // smaller teams). Casual and normal run as one case each; hard and master run per region, and a
+  // region that misses is pinned with it.fails in `MISSES` and briefed in
+  // planning/difficulty/STATUS.md (more trainers on Hard and Master, not more XP). Region tracks:
+  // remove your pin when your region passes. A miss is never tuned away here.
+  const MISSES: ReadonlySet<string> = new Set([]);
+  const naturalOk = (xs: readonly HallArrival[]) => {
+    for (const a of xs) {
+      expect(a.top, `${a.hall}`).toBeGreaterThanOrEqual(a.masterAce - 4);
+      expect(a.top - a.masterAce, a.hall).toBeLessThanOrEqual(4 * levelStep(a.masterAce));
+    }
+  };
+  const contentOk = (xs: readonly HallArrival[]) => {
+    for (const a of xs) expect(a.top, `${a.hall}`).toBeGreaterThanOrEqual(a.masterAce - 4);
+  };
+  for (const difficulty of DIFFICULTIES) {
+    const natural = naturalCampaign('current', SEED, BENCH_XP_SHARE, NATURAL_WILD, difficulty);
+    const content = contentOnlyCampaign(SEED, difficulty);
+    if (difficulty === 'casual' || difficulty === 'normal') {
+      it(`${difficulty}: natural arrival from ace − 4 to the Solid limit`, () => naturalOk(natural));
+      it(`${difficulty}: content-only arrival at least ace − 4`, () => contentOk(content));
+      continue;
+    }
+    for (const regionId of new Set(natural.map((a) => a.regionId))) {
+      const cases: [string, string, () => void][] = [
+        [
+          `${difficulty} natural ${regionId}`,
+          `${difficulty} ${regionId}: natural arrival from ace − 4 to the Solid limit`,
+          () => naturalOk(natural.filter((a) => a.regionId === regionId)),
+        ],
+        [
+          `${difficulty} content ${regionId}`,
+          `${difficulty} ${regionId}: content-only arrival at least ace − 4`,
+          () => contentOk(content.filter((a) => a.regionId === regionId)),
+        ],
+      ];
+      for (const [key, name, check] of cases) (MISSES.has(key) ? it.fails : it)(name, check);
+    }
+  }
+
+  it('every pinned miss names a difficulty, a check and a region', () => {
+    const regions = new Set(naturalCampaign('current', SEED).map((a) => a.regionId as string));
+    for (const m of MISSES) {
+      const [d, kind, r] = m.split(' ');
+      expect(['hard', 'master'], m).toContain(d);
+      expect(['natural', 'content'], m).toContain(kind);
+      expect(regions.has(r as string), m).toBe(true);
+    }
+  });
 });
 
 describe('grinding over-levelled: less XP, still a viable path', () => {

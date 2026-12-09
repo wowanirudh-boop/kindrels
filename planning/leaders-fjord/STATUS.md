@@ -370,3 +370,95 @@ Measured with `contentOnlyCampaign`, seed 20261209. Gap = content-only arrival m
 - **No-grind's natural upper side holds:** no hall is over the Solid limit, and Masterful stays at 42 of 47.
 - **Heal coverage:** the campaign tests pass, including `heal-coverage.test.ts` and `healPoints.test.ts`.
 - **The first-time player's hall 1** is unchanged: 97% within two tries.
+
+## Hard and Master (owner decision GDD v0.76, section 20; integrator) — live
+
+**Base and files:**
+- Base: `claude/integ-w38` c072c45e, which has DIFFICULTY's milestone 1, merged; no force-push.
+- Data: `content/regions/fjord/trainers/difficulty.ts`.
+- Checks: `tests/sim/regions/fjord/difficulty.test.ts`.
+
+**How it is wired:** the leaders are built with `withDifficulties` where they are defined (`halls.ts`, `factions.ts`, `championship.ts`), so only one version of each trainer exists. Hard/Master-only members come after the every-difficulty ones, and each alternate sits next to the slot it replaces. `HallDef.leaderTeamSize` counts the Normal team.
+
+**Correction to my previous report:** I called the first round "staged". The leaders' alternates and extra members were indeed not live, but the six Hard/Master route trainers were. The game collects every exported trainer from `trainers/index.ts` by its shape, and `index.ts` re-exported that module. Those six therefore existed on every difficulty until milestone 1, and their Aurapuff and Asterfist pushed those families over the cap in other regions' checks. They are now replaced by the trainers DIFFICULTY's table asks for (below), and that overage is gone.
+
+### Stronger alternates
+
+The left member stays on Casual and Normal; the right one replaces it on Hard and Master.
+
+| Leader | Casual / Normal → Hard / Master | Base total |
+|---|---|---|
+| Torvald Rask (Beaconholm) | Cragmantle → Kuprocoil (a Terra wall, same stage) | 497 → 521 |
+| Jens and Maren Arvik (Northsound) | Kvaldrake → Kryofang | 497 → 539 |
+| | Quidstorm → Lazeberg (both final, third stage) | 513 → 521 |
+| Tamsin Hale | Lithmurk → Kolossaur | 517 → 543 |
+
+**Alternate rules:** every alternate is at least as evolved as the member it replaces (`v076.test.ts`), and none replaces a plan member.
+
+**No alternate:**
+- **Sigrun Vale and Halvard Mott:** each fields three, all of them plan members.
+- **Brynja Fell:** every member but Tizzhawk carries the plan, and no stronger Air family has room under the cap.
+- **Ottilie Brann:** no stronger Fire family has room under the cap.
+- **Ragna Solberg (champion):** the champion builder adds two region families after the authored six, and `championTeam.test.ts` counts every authored member. An alternate pair would leave her Normal team one short. This needs the champion builder (DIFFICULTY or CHAMP) to read `difficulties`.
+
+### Extra members
+
+| Hall | Normal | Hard: + `['hard','master']` | Master: + `['master']` |
+|---|---:|---|---|
+| Harrowhaven | 3 | Nacrab, Hoarsprig, Kryokit (6) | Quarrox, Kalfrost (8) |
+| Pinecrest | 3 | Limbopus, Jinxnip, Inkwisp (6) | Quobwrack, Kerafrill (8) |
+| Windroost | 6 | none (6) | Aerosilk, Lulliris (8) |
+| Beaconholm | 6 | none (6) | Clackpip, Fossipinch (8) |
+| Steamholt, Northsound | 8 | 8 | 8 |
+
+Fjord is removed from `PINNED_BY_DIFFICULTY` in `tests/sim/trainers/hall-master-ladder.test.ts`.
+
+### Hard- and Master-only route trainers (DIFFICULTY's table)
+
+**Where and how many:** eleven, all on Harrow Strand, before the first hall. The table asked for this many:
+- Hard: 5 battles before Harrowhaven.
+- Master: 11 before Harrowhaven. The count is cumulative, so it also covers Pinecrest (11), Windroost (6) and Beaconholm (3).
+
+**Levels:** band position 130–140. That builds to about 114 on Hard (floor 113) and about 119 on Master (floor 118).
+
+| Difficulties | Trainers (team) |
+|---|---|
+| `['hard','master']` | Brynhild (Knotnymph, Quarrox, Lullmoth); Kolbjorn (Knotnymph, Kalfrost, Leamling); Asgerd (Kizzgrub, Quarrox, Leamling); Vemund (Kizzgrub, Kalfrost, Lullmoth); Gunvor (Jadebud, Fenstilt, Aerofuzz) |
+| `['master']` | Olve (Jadebud, Lycespin, Zirbud); Ragnvald (Fenstilt, Zirbud, Lindhelm); Ivarr (Lycespin, Aerofuzz, Lyngdrone); Hallgeir (Itchspin, Lindhelm, Fifecada); Signy (Itchspin, Lyngdrone, Lodestride); Audun (Lodestride, Thrasaur, Fifecada) |
+
+**How the families were chosen:** by search, under four rules:
+- No new team shares two families with any team of three or more on that difficulty, or any family with a two-family team.
+- No two new teams share two families.
+- Every family stays at 10 or fewer game-wide uses on Master, leaving room for other regions' staged content.
+- Families other regions are near the cap on are avoided: Twigjab, Chasmole, Cablefry, Eiderpuff, Newtflick and Cogwhorl, plus Aurapuff and Asterfist.
+
+**Result:** Fjord's overlap count stays at 72 on every difficulty.
+
+### Content-only gaps
+
+Measured with `contentOnlyCampaign(2026_12_09, d)`. Gap = arrival minus (ace − 4).
+
+| Hall | Normal | Hard | Master |
+|---|---:|---:|---:|
+| Harrowhaven | +2 | **0** | +2 |
+| Pinecrest | +2 | **0** | +1 |
+| Windroost | +2 | +4 | +4 |
+| Beaconholm | +2 | +3 | +4 |
+| Steamholt | +6 | +7 | +7 |
+| Northsound | +8 | +8 | +7 |
+
+**Result:** every Fjord hall meets its floor on Hard and Master; Harrowhaven and Pinecrest on Hard sit exactly on it. Fjord's four `MISSES` in `tests/sim/no-grind/no-grind.test.ts` are removed: Hard natural and content, Master natural and content. The natural upper side (the Solid limit) holds.
+
+Normal is unchanged: same arrivals, same teams. The Fjord region tests and the Fjord skill-gap rows pass as before.
+
+### Shared-test changes I had to make (for DIFFICULTY and LEADERS-CORE)
+
+These are in `tests/sim/trainers/hall-master-ladder.test.ts`:
+- **The ladder check's size:** it counted all authored members. It now counts `teamOnDifficulty(master, 'normal')`, as DIFFICULTY's "Authoring fields" prescribe. The "adding members changes no member's level" case changed the same way.
+- **Iron Capital's pin:** with the corrected count, Iron Capital's case passes, so its pin was removed. Vitest fails a passing `it.fails`.
+
+### Not mine, still red on this base
+
+1. **`tests/sim/difficulty/v076.test.ts`, "fields every plan member on every difficulty":** four Iron Capital trainers (Kael, Kessel, Fenk, Marrow) on Hard and Master. It is red on c072c45e without my changes.
+2. **Terrace's and Tidewater's `difficulty.test.ts` cap checks:** Ridgetusk at 13. Live content alone fields it 12 times on Hard and Master, with or without my changes. The thirteenth comes from those regions' own Hard content. Before this commit, my misplaced trainers' Aurapuff and Asterfist were the first offenders there.
+3. **Iron Capital's `leader-plans.test.ts` (two cases) and `trainers.test.ts` (story-position stage):** red on the base.
