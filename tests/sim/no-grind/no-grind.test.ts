@@ -17,6 +17,7 @@ import type { RegionId } from '../../../src/contracts/ids';
 import { levelStep, xpToNext } from '../../../src/engine/progression/xp/xp';
 import { FIRST_REGIONS } from '../../../tools/balance/naive';
 import {
+  contentOnlyCampaign,
   grindEarlyRoutes,
   type HallArrival,
   naturalCampaign,
@@ -81,6 +82,25 @@ describe('the arrival-level check with eight-member advanced masters (owner deci
       setFlowPadAdvancedMasters();
     }
   });
+});
+
+describe('owner decision v0.75: content alone brings the player to each hall (content-only arrival ≥ ace − 4)', () => {
+  // No optional wild battles; catches kept. The upper side stays the natural check above.
+  // Regions whose content still falls short are pinned with it.fails; the brief for each is in
+  // planning/no-grind/STATUS.md. When a region adds the content, its case starts passing and the
+  // pin must be removed.
+  const contentOnly = contentOnlyCampaign(SEED);
+  const SHORT: ReadonlySet<string> = new Set(['sky-shelf']);
+  for (const regionId of new Set(contentOnly.map((a) => a.regionId))) {
+    const check = () => {
+      for (const a of contentOnly.filter((x) => x.regionId === regionId))
+        expect(a.top, `${a.hall}: content-only ${a.top}, ace ${a.masterAce}`).toBeGreaterThanOrEqual(
+          a.masterAce - 4,
+        );
+    };
+    if (SHORT.has(regionId)) it.fails(`${regionId} (short: see STATUS.md)`, check);
+    else it(regionId, check);
+  }
 });
 
 describe('grinding over-levelled: less XP, still a viable path', () => {

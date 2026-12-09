@@ -1,5 +1,76 @@
 # Track NO-GRIND: status
 
+## Owner decision v0.75: content, not wild battles, brings the player to level
+
+Content-only run (`contentOnlyCampaign` in `tools/balance/xpflow.ts`): the XP-flow model with no optional wild battles. Trainers, story and faction trainers, hall trainers and masters are kept, and so are the catches (each walking habitat's first catch joins the hall team; a catch is not a grind battle). XP rules as built: 50% floor, factor 1.25, active share 0.6 after the first leg, hall-master cap 6. Nothing was changed to close a gap.
+
+**Check** (`tests/sim/no-grind`, one case per region): every hall's content-only arrival is at least ace − 4. Seven regions pass. **Sky Shelf fails** and is pinned with `it.fails`; remove the pin once its content lands. The upper side stays the natural check (with incidental wild battles, at most the Solid limit).
+
+**Share of the region's XP from wild battles in the current model** (two incidental wild battles before each placed trainer; whole hall team, up to the last hall's door): Tidewater 34.0%, Terrace 30.2%, Starwell 29.5%, Fjord 29.4%, Canopy 25.7%, Sky Shelf 28.8%, Iron Capital 25.7%, First Wilds 28.4%.
+
+### Content brief for the region tracks
+
+| Region (k) | Before which hall | Content-only arrival | Floor | Missing | Content needed (rough) |
+|---|---|---|---|---|---|
+| Sky Shelf (5) | Updraft Hall (hall 2) | 208 | 212 | 4 levels (≈ 4,200 XP for the top Kindrel) | about 5 more trainer battles of 3 Kindrels at about level 212 (band position ≈ 240‰), between Starstone Hall and Updraft Hall; or fewer, larger ones (story or faction set pieces). |
+
+Rough estimate: each extra battle is valued at the active share (0.6), trainer factor 1.25, yield 1, with the top Kindrel active. It is cumulative from the region's start, so extra content before Starstone Hall counts too.
+
+**On the floor exactly (gap 0; any later XP loss before them tips them):** Fjord's Pinecrest Hall (114 vs 114), Sky Shelf's Starstone Hall (202 vs 202) and Mindforge Hall (224 vs 224). Close (gap 1): Tidewater Upriver Mill, Fjord Beaconholm, Canopy Pyramid and Highbough, Iron Capital Metal. These regions would gain safety from one or two more trainers before those halls.
+
+### Every hall (seed 2026-12-09)
+
+| k | Hall | Content-only arrival | Master's ace | Floor (ace − 4) | Gap to floor | With incidental wilds (current model) |
+|---|---|---|---|---|---|---|
+| 0 | tidewater-hall-stiltmoor | 7 | 7 | 3 | 4 | 10 |
+| 0 | tidewater-hall-upriver-mill | 12 | 15 | 11 | 1 | 15 |
+| 0 | tidewater-hall-lantern-market | 18 | 18 | 14 | 4 | 21 |
+| 0 | tidewater-hall-saltreach | 23 | 22 | 18 | 5 | 27 |
+| 0 | tidewater-hall-headwater | 27 | 25 | 21 | 6 | 32 |
+| 0 | tidewater-hall-cinderfen | 31 | 30 | 26 | 5 | 37 |
+| 1 | terrace-stepvale | 38 | 38 | 34 | 4 | 40 |
+| 1 | terrace-mistcloister | 44 | 43 | 39 | 5 | 47 |
+| 1 | terrace-icefall | 49 | 48 | 44 | 5 | 53 |
+| 1 | terrace-ropehang | 51 | 51 | 47 | 4 | 55 |
+| 1 | terrace-cinder | 57 | 55 | 51 | 6 | 61 |
+| 1 | terrace-saltstair | 66 | 60 | 56 | 10 | 72 |
+| 2 | starwell-canyonmouth | 74 | 75 | 71 | 3 | 76 |
+| 2 | starwell-grassreach | 82 | 82 | 78 | 4 | 86 |
+| 2 | starwell-nightwatch | 87 | 87 | 83 | 4 | 92 |
+| 2 | starwell-fogwharf | 93 | 91 | 87 | 6 | 97 |
+| 2 | starwell-ember | 101 | 96 | 92 | 9 | 105 |
+| 2 | starwell-starwell | 105 | 100 | 96 | 9 | 110 |
+| 3 | harrow-hall | 109 | 111 | 107 | 2 | 109 |
+| 3 | pinecrest-hall | 114 | 118 | 114 | **0** | 116 |
+| 3 | windroost-hall | 123 | 125 | 121 | 2 | 127 |
+| 3 | beaconholm-hall | 128 | 131 | 127 | 1 | 134 |
+| 3 | steamholt-hall | 144 | 142 | 138 | 6 | 149 |
+| 3 | northsound-hall | 150 | 147 | 143 | 7 | 155 |
+| 4 | canopy-rootfall | 151 | 153 | 149 | 2 | 154 |
+| 4 | canopy-pyramid | 157 | 160 | 156 | 1 | 163 |
+| 4 | canopy-highbough | 162 | 165 | 161 | 1 | 167 |
+| 4 | canopy-reefmouth | 168 | 170 | 166 | 2 | 175 |
+| 4 | canopy-sinkward | 179 | 178 | 174 | 5 | 185 |
+| 4 | canopy-caldera | 191 | 190 | 186 | 5 | 196 |
+| 5 | starstone-hall | 202 | 206 | 202 | **0** | 203 |
+| 5 | updraft-hall | 208 | 216 | 212 | **-4** | 213 |
+| 5 | mindforge-hall | 224 | 228 | 224 | **0** | 225 |
+| 5 | twinstep-hall | 238 | 239 | 235 | 3 | 244 |
+| 5 | wyrmrest-hall | 248 | 249 | 245 | 3 | 257 |
+| 6 | iron-capital-metal | 267 | 270 | 266 | 1 | 270 |
+| 6 | iron-capital-electric | 274 | 275 | 271 | 3 | 281 |
+| 6 | iron-capital-poison | 281 | 282 | 278 | 3 | 289 |
+| 6 | iron-capital-fighting | 286 | 286 | 282 | 4 | 296 |
+| 6 | iron-capital-dark | 293 | 292 | 288 | 5 | 302 |
+| 6 | iron-capital-doubles | 300 | 298 | 294 | 6 | 308 |
+| 6 | iron-capital-fire | 304 | 304 | 300 | 4 | 313 |
+| 7 | first-wilds-emberroot | 330 | 326 | 322 | 8 | 331 |
+| 7 | first-wilds-stonecircle | 337 | 335 | 331 | 6 | 342 |
+| 7 | first-wilds-mirror-lake | 348 | 344 | 340 | 8 | 357 |
+| 7 | first-wilds-reedmouth | 357 | 353 | 349 | 8 | 368 |
+| 7 | first-wilds-rootgather | 367 | 363 | 359 | 8 | 380 |
+
+
 ## v0.72 regression (integ-w37): hall-master XP paid as if at most six
 
 With v0.72's hall-master sizes (3, 3, 6, 6, 8, 8 in each region), the arrival check fell to 41 Masterful of 47 (needs 42): Ember Hall's eight-member team pushed the Starwell Dome's arrival to 111 against an ace of 100 (Masterful up to 110). Fix, general and not Starwell-only: a hall master's battle pays XP as if the master fielded at most six (`HALL_MASTER_XP_MEMBERS` = 6 in `src/engine/progression/xp/xp.ts`, applied in `applyBattle` for `kind: 'hall'` and in the XP-flow model). No owner rule changed: the 50% floor, the grades and the hall ladder are untouched, and no master's levels, size or forms.
