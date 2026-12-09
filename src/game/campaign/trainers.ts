@@ -22,6 +22,7 @@ import { type CompiledArea, DIR_DELTA, flagsAt, inBounds, TILE_FLAGS } from '../
 import { trainerDefeatedFlag } from '../../engine/world/travel';
 import { titledName } from '../battle/describe';
 import { CHALLENGE_LINE, STARTER_FLAG } from '../slice/world';
+import { trainerWhen } from './difficultyFlags';
 import { allHalls, hallOfTrainer, regionPack, regionPacks, type TrainerPlacement } from './regions';
 
 /** The command a hall master's trigger runs (registered by `registerHallCommands`). */
@@ -140,6 +141,12 @@ export function afterLine(def: Pick<TrainerDef, 'id' | 'defeat' | 'after'>): str
   return def.defeat.join(' ');
 }
 
+/** Wraps a script so it runs only while the trainer exists on the difficulty (v0.76). */
+function onItsDifficulties(def: TrainerDef, script: readonly Cmd[]): readonly Cmd[] {
+  const when = trainerWhen(def);
+  return when === undefined ? script : [ifCmd(when, script, [])];
+}
+
 function trainerTrigger(def: TrainerDef, p: TrainerPlacement, region: RegionId): CampaignTrigger {
   const speaker = speakerOf(def);
   const hall = hallOfTrainer(def.id);
@@ -166,7 +173,9 @@ function trainerTrigger(def: TrainerDef, p: TrainerPlacement, region: RegionId):
     areaId: p.areaId,
     target: npcOf(def.id, p),
     region,
-    script: [ifCmd(beaten, [say(speaker, after)], [ifCmd(STARTER_FLAG, fight, [say(speaker, NO_PARTNER)])])],
+    script: onItsDifficulties(def, [
+      ifCmd(beaten, [say(speaker, after)], [ifCmd(STARTER_FLAG, fight, [say(speaker, NO_PARTNER)])]),
+    ]),
   };
 }
 
@@ -194,7 +203,15 @@ export function campaignTrainerTriggers(): CampaignTrigger[] {
   return placedTrainers().map((t) => trainerTrigger(t.def, t.placement, t.region));
 }
 
-export type NpcObject = { kind: 'npc'; id: string; x: number; y: number; facing: TrainerPlacement['facing'] };
+export type NpcObject = {
+  kind: 'npc';
+  id: string;
+  x: number;
+  y: number;
+  facing: TrainerPlacement['facing'];
+  /** Present only while it holds: a difficulty-only trainer's difficulties (v0.76, `trainerWhen`). */
+  when?: string;
+};
 
 /** Finds a free tile in an area for a trainer the data placed by area only. */
 export type TileFinder = (
@@ -210,15 +227,20 @@ export function campaignPlacements(tileFor?: TileFinder): Map<string, NpcObject[
   const out = new Map<string, NpcObject[]>();
   const placed = placedTrainers();
   const add = (areaId: string, o: NpcObject) => out.set(areaId, [...(out.get(areaId) ?? []), o]);
+  // A difficulty-only trainer (v0.76) is present only on its difficulties.
+  const when = (def: TrainerDef) => {
+    const w = trainerWhen(def);
+    return w === undefined ? {} : { when: w };
+  };
   // A trainer the world already placed as a person (`npcId`) needs no NPC of its own.
-  for (const { placement: p } of placed)
+  for (const { def, placement: p } of placed)
     if (!p.npcId && p.x !== undefined && p.y !== undefined)
-      add(p.areaId, { kind: 'npc', id: p.trainerId, x: p.x, y: p.y, facing: p.facing });
+      add(p.areaId, { kind: 'npc', id: p.trainerId, x: p.x, y: p.y, facing: p.facing, ...when(def) });
   if (tileFor)
-    for (const { placement: p } of placed) {
+    for (const { def, placement: p } of placed) {
       if (p.npcId || (p.x !== undefined && p.y !== undefined)) continue;
       const tile = tileFor(p.areaId, out.get(p.areaId) ?? []);
-      if (tile) add(p.areaId, { kind: 'npc', id: p.trainerId, ...tile });
+      if (tile) add(p.areaId, { kind: 'npc', id: p.trainerId, ...tile, ...when(def) });
     }
   return out;
 }
@@ -279,7 +301,9 @@ export function campaignSightTriggers(lookup: (areaId: string) => CompiledArea |
       actor,
       range,
       region,
-      when: `!${trainerDefeatedFlag(def.id)} && ${STARTER_FLAG}`,
+      when: `!${trainerDefeatedFlag(def.id)} && ${STARTER_FLAG}${
+        trainerWhen(def) === undefined ? '' : ` && (${trainerWhen(def)})`
+      }`,
       script: [
         { cmd: 'emote', actor, emote: '!' },
         challenge(speaker, def),

@@ -102,12 +102,31 @@ export const NPC_EXPERTISE_CAP_TENTHS = 300;
 /** Expertise added per completed region, in tenths of a per cent (2.5 %). */
 export const NPC_EXPERTISE_PER_K_TENTHS = 25;
 
-/** `min(30, base + 2.5k)` per cent, returned in tenths of a per cent (an integer). */
-export function npcExpertiseTenths(role: TrainerRole, k: number): number {
+/**
+ * Owner decision v0.76 (GDD §20): opponents carry more type Expertise on Hard and Master. Added to
+ * the role formula, in tenths of a per cent, before the 30% cap: Hard +5%, Master +10%; Casual and
+ * Normal add nothing. Why these: the RISK note of §11 prices an expertise edge e as a damage
+ * exchange of (1 + e)², so +5% is about 1.10× and +10% about 1.21× in the NPC's favour against the
+ * types it fears, the same order as the level raise of the same difficulty (5% and 10%), and well
+ * under the 1.69× of a full 30% edge. A route trainer, which has none on Normal at k 0, gets the
+ * allowance alone; a champion near the cap gains little. Expertise stays individual, earned by
+ * type and capped at 30% for NPCs as for the player (§11 v0.20, v0.51); there are no IVs or EVs.
+ */
+export const DIFFICULTY_EXPERTISE_TENTHS: Readonly<Record<Difficulty, number>> = Object.freeze({
+  casual: 0,
+  normal: 0,
+  hard: 50,
+  master: 100,
+});
+
+/** `min(30, base + 2.5k + difficulty allowance)` per cent, in tenths of a per cent (an integer). */
+export function npcExpertiseTenths(role: TrainerRole, k: number, difficulty: Difficulty = 'normal'): number {
   checkK(k);
   return Math.min(
     NPC_EXPERTISE_CAP_TENTHS,
-    ROLE_SCALING[role].expertiseBaseTenths + NPC_EXPERTISE_PER_K_TENTHS * k,
+    ROLE_SCALING[role].expertiseBaseTenths +
+      NPC_EXPERTISE_PER_K_TENTHS * k +
+      DIFFICULTY_EXPERTISE_TENTHS[difficulty],
   );
 }
 
@@ -115,6 +134,22 @@ export function npcExpertiseTenths(role: TrainerRole, k: number): number {
  * The role formula as expertise points (contract scale: 100 points = 30 %), rounded to the
  * stored hundredths. 15 % is 50 points; the 30 % cap is 100.
  */
-export function npcExpertisePoints(role: TrainerRole, k: number): number {
-  return Math.round((npcExpertiseTenths(role, k) * 100 * 100) / NPC_EXPERTISE_CAP_TENTHS) / 100;
+export function npcExpertisePoints(role: TrainerRole, k: number, difficulty: Difficulty = 'normal'): number {
+  return Math.round((npcExpertiseTenths(role, k, difficulty) * 100 * 100) / NPC_EXPERTISE_CAP_TENTHS) / 100;
 }
+
+/**
+ * Owner decision v0.76 (GDD §20): opponents carry more talent points on Hard and Master. A Kindrel
+ * has as many talent points as its level (the player's rule); an NPC spends them only on its
+ * authored talents, so on Casual and Normal most NPC Kindrels own none. On Hard and Master each
+ * member also spends this share of its level's points (per mille) along its form's first talent
+ * path, by the player's own auto-allocation and allowance (one capstone, two tier-4 nodes): Hard
+ * half its points, Master all of them, a build like a player's fully allocated Kindrel and never
+ * more. Authored talents are bought first and count against the same points.
+ */
+export const DIFFICULTY_TALENT_SHARE: Readonly<Record<Difficulty, number>> = Object.freeze({
+  casual: 0,
+  normal: 0,
+  hard: 500,
+  master: 1000,
+});

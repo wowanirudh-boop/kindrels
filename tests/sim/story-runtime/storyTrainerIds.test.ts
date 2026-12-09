@@ -35,7 +35,7 @@ import { DIFFICULTIES } from '../../../src/contracts/trainer';
 import type { FlagState } from '../../../src/contracts/world';
 import { aiTierFor, kitTierFor } from '../../../src/engine/scaling';
 import { beatsInSlot } from '../../../src/engine/story';
-import { buildNpcTeam } from '../../../src/engine/trainers';
+import { buildNpcTeam, teamOnDifficulty } from '../../../src/engine/trainers';
 import { startExpedition } from '../../../src/engine/world/travel';
 import { CHAMPIONSHIP_COMMAND } from '../../../src/game/campaign/championship';
 import { type RegistrarEnv, talkToRegistrar } from '../../../src/game/campaign/championshipRun';
@@ -233,7 +233,7 @@ describe('the trainers created for story scenes (track GAP-STORYIDS)', () => {
       for (const k of [5, 6, 7])
         for (const difficulty of DIFFICULTIES) {
           const team = buildNpcTeam(t, { k, difficulty, saveSeed: 11 }, { db });
-          expect(team.kindrels.length, t.id).toBe(t.team.members.length);
+          expect(team.kindrels.length, t.id).toBe(teamOnDifficulty(t, difficulty).length);
           for (const kin of team.kindrels) if (!forms.has(kin.formId)) outside.push(`${t.id}: ${kin.formId}`);
           expect(team.aiTier, t.id).toBe(aiTierFor(t.role, k, difficulty));
           expect(team.kitTier, t.id).toBe(kitTierFor(t.role, k, difficulty));

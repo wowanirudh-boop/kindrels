@@ -46,6 +46,11 @@ export type TrainerRole = (typeof TRAINER_ROLES)[number];
 export const DIFFICULTIES = ['casual', 'normal', 'hard', 'master'] as const;
 export type Difficulty = (typeof DIFFICULTIES)[number];
 
+/** True when `d` is `min` or harder (casual < normal < hard < master). */
+export function atLeastDifficulty(d: Difficulty, min: Difficulty): boolean {
+  return DIFFICULTIES.indexOf(d) >= DIFFICULTIES.indexOf(min);
+}
+
 /** AI tier 0–4 (design document §20). */
 export type AiTier = 0 | 1 | 2 | 3 | 4;
 /**
@@ -213,6 +218,19 @@ export interface TrainerDef {
    */
   after?: string[];
   setFlags?: FlagId[];
+}
+
+/**
+ * True when the trainer exists on difficulty `d` (`TrainerDef.difficulties`; owner decision v0.76).
+ * The world hides it on the others; story and XP models and the no-grind checks count it only there.
+ */
+export function trainerOnDifficulty(t: Pick<TrainerDef, 'difficulties'>, d: Difficulty): boolean {
+  return t.difficulties === undefined || t.difficulties.includes(d);
+}
+
+/** True when the team member is fielded on difficulty `d` (`TeamMemberTemplate.difficulties`). */
+export function memberOnDifficulty(m: Pick<TeamMemberTemplate, 'difficulties'>, d: Difficulty): boolean {
+  return m.difficulties === undefined || m.difficulties.includes(d);
 }
 
 /** A class's passive and perks; the Beastmaster's is `extraTier4` (C25). */

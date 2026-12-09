@@ -58,7 +58,7 @@ import { expectedDamage } from '../../../src/engine/battle/view';
 import { maxHpOf } from '../../../src/engine/progression/kindrel/create';
 import { combine32, createRng, deriveSeed, fnv1a32 } from '../../../src/engine/rng';
 import { buildNpcTeam } from '../../../src/engine/trainers';
-import { hallOfTrainer } from '../../../src/game/campaign/regions';
+import { hallOfTrainer, teamSizeDeps } from '../../../src/game/campaign/regions';
 import { REGION_BY_K, regionFamilies } from '../../../tools/balance/difficulty';
 import { outcome, play, Tally } from '../../../tools/balance/sims';
 import { agent, BALANCE_DATA, balanceSetup, battleRoster, npcTeam } from '../../../tools/balance/teams';
@@ -303,7 +303,8 @@ function trainerTeam(def: TrainerDef, k: number, difficulty: Difficulty, seed: n
   return buildNpcTeam(
     def,
     { k, band: bandFor(k), difficulty, saveSeed: seed },
-    { db: CONTENT, ...(keepType ? { keepType } : {}) },
+    // A hall master fields its hall's size on this difficulty (owner decision v0.76).
+    { db: CONTENT, ...(keepType ? { keepType } : {}), ...teamSizeDeps(def.id, difficulty) },
   );
 }
 
