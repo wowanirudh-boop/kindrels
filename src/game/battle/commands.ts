@@ -402,6 +402,7 @@ export class CommandPanel {
     root.dataset.mode = m.m;
     // The list's group, for the layout of the Bag and Capture cards (FIX3b).
     root.dataset.group = m.m === 'list' ? m.group : '';
+    this.d.hud.setMode(m.m);
     // A party picker shows all of a party of eight at once (gap-party8).
     // The battle Bag and the orbs too (FIX-MENUS; playtests: the Bag was clipped in battle).
     this.d.hud.fitCommands(
@@ -489,7 +490,7 @@ export class CommandPanel {
   }
 
   private backBtn(): HTMLButtonElement {
-    return this.btn(bt('cmd.back'), () => this.back(), { cls: 'kr-btn--ghost kb-opt--back', id: 'back' });
+    return this.btn(bt('cmd.back'), () => this.back(), { cls: 'kb-opt--back', id: 'back' });
   }
 
   private grid(...nodes: (HTMLElement | null)[]): HTMLElement {
@@ -815,6 +816,7 @@ export class CommandPanel {
       if (o.type && (o.group === 'move' || o.group === 'combo')) {
         el.classList.add('kb-opt--typed');
         el.style.setProperty('--kb-type', TYPE_STYLES[o.type].color);
+        el.style.setProperty('--kb-type-ink', TYPE_STYLES[o.type].ink);
       }
       return el;
     };

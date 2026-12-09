@@ -16,7 +16,8 @@ import type { Kit } from '../ui/kit/kit';
 import { infoSheet } from '../ui/kit/overlays';
 import { t } from '../ui/strings';
 import { typeChip } from '../ui/types/chip';
-import type { BattleLayout, Rect } from './layout';
+import { TYPE_STYLES } from '../ui/types/typeStyle';
+import { type BattleLayout, GAP, type Rect, STRIP_H, tickerH } from './layout';
 import type { DisplayState, SideDisplay, SlotDisplay } from './state';
 import { bt } from './strings';
 import { ensureBattleStyles } from './styles';
@@ -171,6 +172,7 @@ export class BattleHud {
   /** Hit numbers, callouts and the capture orb (ux1): over the field, never interactive. */
   private readonly fx: HTMLElement;
   private layout: BattleLayout | null = null;
+  private mode = 'idle';
 
   constructor(
     private readonly kit: Kit,
@@ -207,10 +209,7 @@ export class BattleHud {
     const place = (el: HTMLElement, r: Rect) => {
       for (const [k, val] of Object.entries(css(r))) el.style.setProperty(k, val as string);
     };
-    place(this.panel, l.panel);
-    place(this.ticker, l.ticker);
-    place(this.playerStrip, l.playerStrip);
-    place(this.commands, l.commands);
+    this.placePanel(l);
     place(this.foeStrip, l.foeStrip);
     this.lift = 0;
     for (const p of this.plates.flat()) p.remove();
@@ -251,6 +250,43 @@ export class BattleHud {
     this.setTargets(this.targeting);
   }
 
+  /** Sets the active command mode so wide screens switch cleanly between split root, full narration, and full submenu trays. */
+  setMode(mode: string): void {
+    this.mode = mode;
+    this.frame.dataset.mode = mode;
+    if (this.layout) this.placePanel(this.layout);
+  }
+
+  private panelRects(l: BattleLayout): { panel: Rect; ticker: Rect; playerStrip: Rect; commands: Rect } {
+    if (l.cls !== 'wide' || this.mode === 'root') {
+      return { panel: l.panel, ticker: l.ticker, playerStrip: l.playerStrip, commands: l.commands };
+    }
+    const p = l.panel;
+    if (this.mode === 'idle') {
+      const stripW = Math.min(260, Math.max(150, p.w * 0.34));
+      const playerStrip: Rect = { x: p.x + p.w - 12 - stripW, y: p.y + p.h - STRIP_H - 8, w: stripW, h: STRIP_H };
+      const ticker: Rect = { x: p.x + 14, y: p.y + 8, w: p.w - 28, h: playerStrip.y - p.y - 12 };
+      return { panel: p, ticker, playerStrip, commands: l.commands };
+    }
+    const th = tickerH(l.k);
+    const stripW = Math.min(240, Math.max(150, p.w * 0.32));
+    const playerStrip: Rect = { x: p.x + p.w - 10 - stripW, y: p.y + (th - STRIP_H) / 2, w: stripW, h: STRIP_H };
+    const ticker: Rect = { x: p.x + 10, y: p.y + 2, w: playerStrip.x - GAP - (p.x + 10), h: th - 4 };
+    const commands: Rect = { x: p.x, y: p.y + th, w: p.w, h: p.h - th };
+    return { panel: p, ticker, playerStrip, commands };
+  }
+
+  private placePanel(l: BattleLayout): void {
+    const r = this.panelRects(l);
+    const set = (el: HTMLElement, rect: Rect) => {
+      for (const [k, val] of Object.entries(css(rect))) el.style.setProperty(k, val as string);
+    };
+    set(this.panel, r.panel);
+    set(this.ticker, r.ticker);
+    set(this.playerStrip, r.playerStrip);
+    set(this.commands, r.commands);
+  }
+
   /** CSS px the command panel is raised by to show a whole party picker (gap-party8). */
   private lift = 0;
 
@@ -288,11 +324,12 @@ export class BattleHud {
   }
 
   private lifted(l: BattleLayout): [HTMLElement, Rect][] {
+    const r = this.panelRects(l);
     return [
-      [this.panel, l.panel],
-      [this.ticker, l.ticker],
-      [this.playerStrip, l.playerStrip],
-      [this.commands, l.commands],
+      [this.panel, r.panel],
+      [this.ticker, r.ticker],
+      [this.playerStrip, r.playerStrip],
+      [this.commands, r.commands],
     ];
   }
 
@@ -435,6 +472,8 @@ export class BattleHud {
     }
     el.classList.remove('kb-plate--empty');
     el.classList.toggle('kb-plate--fainted', d.fainted);
+    const primary = d.types[0];
+    if (primary) el.style.setProperty('--kb-plate-type', TYPE_STYLES[primary].color);
     const g = this.ghost && this.ghost.side === side && this.ghost.slot === slot ? this.ghost.cost : null;
     // Keep the bars' elements so their widths can transition.
     const fresh = plateContent(d, side === 0, g, side === 0 ? this.xpOf(d.uid) : undefined);

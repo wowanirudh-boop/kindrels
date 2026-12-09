@@ -135,14 +135,43 @@ export const tickerH = (k: number): number => Math.max(TICKER_H, (TOUCH_CSS + 4)
 /** The smallest touch target, CSS px (ui-ux §3.3). */
 export const TOUCH_CSS = 44;
 
-function panelRows(W: number, H: number, panelH: number, k: number) {
+/** Panel inset from the screen edges (dp): floating rounded panel like the MVP. */
+const PANEL_INSET_X = 10;
+const PANEL_INSET_BOTTOM = 8;
+
+function panelRows(W: number, H: number, panelH: number, k: number, cls: LayoutClass) {
   const th = tickerH(k);
-  const panel: Rect = { x: 0, y: H - panelH, w: W, h: panelH };
-  const stripW = Math.min(260, Math.max(150, W * 0.38));
+  const ix = cls === 'phoneLandscape' ? 6 : PANEL_INSET_X;
+  const ib = cls === 'phoneLandscape' ? 4 : PANEL_INSET_BOTTOM;
+  const panel: Rect = { x: ix, y: H - panelH, w: W - ix * 2, h: panelH - ib };
+  if (cls === 'wide') {
+    const splitW = Math.round(panel.w * 0.42);
+    const pad = 10;
+    const playerStrip: Rect = {
+      x: panel.x + pad,
+      y: panel.y + panel.h - STRIP_H - 8,
+      w: splitW - pad * 2,
+      h: STRIP_H,
+    };
+    const ticker: Rect = {
+      x: panel.x + pad,
+      y: panel.y + 8,
+      w: splitW - pad * 2,
+      h: Math.max(th - 4, playerStrip.y - panel.y - 12),
+    };
+    const commands: Rect = {
+      x: panel.x + splitW,
+      y: panel.y,
+      w: panel.w - splitW,
+      h: panel.h,
+    };
+    return { panel, playerStrip, ticker, commands };
+  }
+  const stripW = Math.min(240, Math.max(140, panel.w * 0.36));
   const stripY = panel.y + (th - STRIP_H) / 2;
-  const playerStrip: Rect = { x: W - MARGIN - stripW, y: stripY, w: stripW, h: STRIP_H };
-  const ticker: Rect = { x: MARGIN, y: panel.y + 2, w: playerStrip.x - GAP - MARGIN, h: th - 4 };
-  const commands: Rect = { x: 0, y: panel.y + th, w: W, h: panelH - th };
+  const playerStrip: Rect = { x: panel.x + panel.w - 8 - stripW, y: stripY, w: stripW, h: STRIP_H };
+  const ticker: Rect = { x: panel.x + 8, y: panel.y + 2, w: playerStrip.x - GAP - (panel.x + 8), h: th - 4 };
+  const commands: Rect = { x: panel.x, y: panel.y + th, w: panel.w, h: panel.h - th };
   return { panel, playerStrip, ticker, commands };
 }
 
@@ -152,7 +181,7 @@ function landscape(v: Viewport, W: number, H: number, format: BattleFormat): Bat
   // At least one row of touch-sized commands under the ticker row.
   const base = cls === 'phoneLandscape' ? PANEL_H.phoneLandscape : PANEL_H.wide;
   const panelH = Math.max(base, tickerH(v.k) + (TOUCH_CSS + 12) / v.k);
-  const rows = panelRows(W, H, panelH, v.k);
+  const rows = panelRows(W, H, panelH, v.k, cls);
   const fieldH = H - panelH;
   const area = { w: W, h: fieldH };
   if (format === 'singles') {
@@ -224,7 +253,7 @@ function landscape(v: Viewport, W: number, H: number, format: BattleFormat): Bat
 function portrait(v: Viewport, W: number, H: number, format: BattleFormat): BattleLayout {
   const cls = v.layout;
   const panelH = Math.min(PANEL_H.portraitMax, Math.max(PANEL_H.portraitMin, H - PORTRAIT_FIELD_H));
-  const rows = panelRows(W, H, panelH, v.k);
+  const rows = panelRows(W, H, panelH, v.k, cls);
   const fieldH = H - panelH;
   const area = { w: W, h: fieldH };
   const sb = BOX.portrait.singles;
