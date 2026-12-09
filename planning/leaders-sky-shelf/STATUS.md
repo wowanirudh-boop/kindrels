@@ -33,7 +33,60 @@ because this track uses its `TrainerPlan` contract and skill-gap harness). Plan:
   `skill-gap.test.ts` (owner targets, CI-sized), `tests/e2e/world/sky-shelf-trials.spec.ts`
   (talk to the Starstone guide, wrong answer explained, all three projects).
 
-## Hard and Master content (owner decision GDD v0.76; integ-w38 4a7f31c5) — staged
+## Hard and Master content live (DIFFICULTY milestone 1; merged integ-w38 c072c45e)
+
+The staged content below is now fielded: `trainers/index.ts` re-exports `difficulty.ts`, the
+leaders' teams go through `withDifficultyAlternates`, and the Hard/Master trainers and their tiles
+are appended to the region's trainers and placements. Casual and Normal teams are unchanged.
+
+- **Alternates** sit directly after the slot they replace (tagged Casual/Normal → Hard/Master),
+  never on a plan member: Orla ×2, Ilka ×2, Marit, Strand. **Aurel's alternate was dropped**: the
+  shared champion-of-eight fill (`championOfEight`, CHAMP) and `championTeam.test.ts` count team
+  entries, not slots, so an in-place alternate leaves the champion at seven. Aurel's Master game is
+  the adaptive profile, as before. If CHAMP counts slots per difficulty later, it can come back.
+- **Hard/Master trainers: 26** (14 Hard and Master, 12 Master-only), all under their hall's band.
+  Nine Hard and Master and twelve Master-only stand before Starstone; the other five are the
+  hand-authored Maelis, Sigrun, Tamsen, Ingram and Oriel. Six of the Master-only ones field a single
+  Kindrel (Peatsnail, Puddlop, Plushid, Pinnabud, Phosella, Uplume: each at 4 or fewer trainers on
+  Master). A one-family team is outside the overlap rule, and no three-family team fits the pool.
+- **Integrator fix (integ-w38 d25e77b7, Master counts with every region's v0.76 content):**
+  Fifecada 15, Revclick, Roastork, Rungkin and Usnipede 13 (cap 12). A swap of any single member
+  created a new overlap, so I removed Pell, Linnet and Stellan (Fifecada ×3, Rungkin) and Ilsabet
+  (Revclick, Usnipede), and swapped Morwen's Roastork for Rootbarrow. Those removals left Master
+  Starstone at 221 against a floor of 223. The six single-Kindrel trainers bring it back to 223,
+  exactly on the floor.
+- **Family caps across regions.** Other regions' staged tests count their own content on top of
+  Sky Shelf's live content, and Tidewater's check counts every trainer and raw team entry on any
+  difficulty, not per difficulty. My first picks pushed them over: Aurapuff (First Wilds), Newtflick
+  (Fjord), Cowlwhip (Canopy), and Elmsprig, Usnipede, Cuspecter, Eavehang and Tombcarp (Tidewater). I
+  fixed this by swapping members for Sky Shelf exclusives or low-use families and by removing five
+  generated or authored trainers (Bertil, Cadell, Rhea, Tova and Vesna). For each, a search over
+  every catalog family and trio found no team that avoided both a new overlap and a family over its
+  cap. With Sky Shelf live, Tidewater's check shows only Aurapuff and Ridgetusk, the same as without
+  it. Sky Shelf overlap is 68 on Casual, Normal and Hard and **69 on Master** (baseline 69): one
+  Master-only trainer (Orlamay) overlaps a pair that was already flagged, which was the only way left
+  to lower Cowlwhip. The Sky Shelf family pool is effectively used up. Any further trainer needs a
+  decision on a cap or baseline, and that decision is not mine to take.
+- **Arrivals** (`tools/balance/xpflow`, seed 20261209; content-only / natural, against the master's
+  ace on that difficulty; every hall Masterful on the natural run):
+
+  | Hall | Hard | Master |
+  |---|---|---|
+  | Starstone | 213 / 218, ace 216 | 223 / 229, ace 227 |
+  | Updraft | 227 / 233, ace 227 | 237 / 245, ace 238 |
+  | Mindforge | 237 / 245, ace 239 | 248 / 256, ace 251 |
+  | Twinstep | 254 / 263, ace 251 | 265 / 274, ace 263 |
+  | Wyrmrest | 265 / 274, ace 261 | 277 / 286, ace 274 |
+
+  Sky Shelf's four entries are removed from `MISSES` in `tests/sim/no-grind/no-grind.test.ts`; its
+  Hard and Master natural and content-only cases pass. No XP rate changed.
+- **Shared test edits** (minimal): `hall-master-ladder.test.ts` reads the Normal team
+  (`teamOnDifficulty`) for sizes and levels; region tests read `teamOnDifficulty` / `leaderTeamSize`.
+- **Not mine, still red on `tests/sim`** (red on the merged base before this change): Iron Capital's
+  v0.76 plan-member check and three Iron Capital trainer tests, Terrace's Asterfist cap (Hard), and
+  Tidewater's Aurapuff and Ridgetusk caps.
+
+## Hard and Master content (owner decision GDD v0.76; integ-w38 4a7f31c5) — staged (superseded)
 
 **Staged, not fielded.** The `difficulties` fields are in the contract, but on integ-w38 nothing
 reads them: the team builder, the region loader and the harness field every member and trainer on
