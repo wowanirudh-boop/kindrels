@@ -41,7 +41,49 @@ Other rows: tier 4 with a random team is 63–80% for the halls and Kael, and 37
 - First pass, my own harness (tier 1 masher with Calls; random team for both): 2 of 9 met both targets. Notes in git history.
 - The integrator's convention (tier 4 counter-picks; a masher without Calls or items) moved most leaders inside the targets once they were made stronger.
 
-## Hall masters field eight (GDD v0.71, integ-w37)
+## Master sizes by hall order (GDD v0.72, integ-w37 @ 00d327fb)
+
+v0.72 replaces "every master fields eight". In hall order, Iron Capital's masters should field 3, 3, 6, 6, 8, 8, 8.
+
+| Hall | Master | v0.72 size | Now | Team |
+|---|---|---|---|---|
+| 1 | Kessel (hazards) | 3 | **4** | ridgetusk (lead, Jagged Ground), scrapmutt (Barrier), turrivet, lodestride (win condition) |
+| 2 | Voss (speed control) | 3 | **4** | tinsbill (lead, paralysis), ohmbarb (Stun Coil), thrumbit (Swarm Signal), conduray (win condition) |
+| 3 | Fenk (stall) | 6 | 6 | the six before v0.71 |
+| 4 | Pflug (set-up sweeper) | 6 | 6 | the six before v0.71 |
+| 5 | Graue (pivoting) | 8 | 8 | as in v0.71 |
+| 6 | Marrows (doubles) | 8 | 8 | as in v0.71 |
+| 7 | Brand (sun) | 8 | 8 | unchanged |
+
+**Blocked: halls 1–2 at three.** The shared hall validator (`HALL_LEADER_TEAM_MIN = 4` in `src/engine/halls/halls.ts`, LEADERS-CORE's) rejects a master below four, and the region test runs that validator. It still reads 4 on integ-w37, leaders-core and leaders-core-w33. So Kessel and Voss stand at four, the smallest valid size: the plan's lead, win condition and one key piece. Both plans work with three. When LEADERS-CORE lowers the minimum, remove scrapmutt from Kessel (Plate Up still walls; Barrier goes) and ohmbarb from Voss (paralysis stays on the lead).
+
+**Shared check.** `tests/sim/trainers/hall-masters-eight.test.ts` on integ-w37 is still the v0.71 eight-member check. LEADERS-CORE's v0.72 version has not landed, so Iron Capital stays in its `PINNED`. That file also failed `biome` on integ-w37 itself: after Fjord's unpin the list fits on one line. I applied the formatting-only fix so `npm run check` passes; no logic changed.
+
+- Repetition: overlap 69 (baseline 83).
+- no-grind: Masterful 42 of 47, unchanged; all seven Iron Capital halls Masterful.
+- `npm run check` passes (355 files, 5772 tests).
+
+### Re-measured (30 battles per row, party 8; curve expert: `difficultyCurve`, k = 6, 20 battles)
+
+| Master | Size | masher (random) | tier 4 (counter) | curve expert |
+|---|---|---|---|---|
+| Kessel (hall 1: ≤ 50 / ≥ 80) | 4 | 23% | 93% | 35% |
+| Voss | 4 | 47% | 100% | 85% |
+| Fenk | 6 | 10% | 67% | 50% |
+| Pflug | 6 | 23% | 100% | 35% |
+| Graue | 8 | 3% | 97% | 20% |
+| Marrows | 8 | 0% | 47% | 0% |
+| Brand | 8 | 17% | 87% | 65% |
+| Kael (faction leader) | 6 | 20% | 100% | n/a |
+| Stahl (champion) | 8 | 10% | 33% | n/a |
+
+Met: Kessel (hall 1), Pflug, Graue, Brand and Kael. Misses: Voss's masher (47%; a four-Kindrel team against a random party of 8, the structural gap), and tier 4 for Fenk (67%), the Marrows (47%) and Stahl (33%). Nothing was tuned. In `skill-gap.test.ts` (6 battles per row) these are pinned with `it.fails`: Voss's masher row (0.33), and tier 4 for Fenk (0.67), the Marrows (0.33) and Stahl (0.50). Kessel's and Pflug's tier-4 rows are plain `it` again.
+
+Voss's counter-team rate is back to 100% at four: without the v0.71 additions the type counter-pick finds terra again.
+
+Stahl: unchanged by v0.72 (champions keep their size). The analysis under v0.71 below still holds.
+
+## Hall masters field eight (GDD v0.71, integ-w37; superseded by v0.72)
 
 Brand already fielded eight. The other six masters got 14 members in total, each placed before the ace (the plan's lead and win condition keep their places). Each fits the plan and the hall, uses moves the form learns at its level, and carries no held item. No level changed.
 
