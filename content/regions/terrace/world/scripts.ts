@@ -15,6 +15,9 @@ import { hallWon, react, type TownTrigger, townsfolkFor, trainerBeaten } from '.
 import type { InteractTrigger } from '../../../hub/world/scripts';
 import { ifCmd, localQuest, sayAll } from './quests';
 
+/** The hall trials (track LEADERS-terrace), re-exported so the region loader picks them up. */
+export { TERRACE_HALL_TRIALS } from './hall-trials';
+
 const region: RegionId = 'terrace';
 
 export interface AreaTrigger {

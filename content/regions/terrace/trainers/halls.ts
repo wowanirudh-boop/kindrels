@@ -11,18 +11,24 @@
  */
 import type {
   AreaId,
+  CallId,
   ClassId,
   CrestId,
+  FamilyId,
   HallId,
+  MoveId,
   RegionId,
   TrainerId,
   TypeId,
 } from '../../../../src/contracts/ids';
-import type { HallDef, TrainerDef, TrainerRole } from '../../../../src/contracts/trainer';
+import type { HallDef, TrainerDef, TrainerPlan, TrainerRole } from '../../../../src/contracts/trainer';
 import { TERRACE_HALL_ORDER } from './story';
 import { type HallTrainers, type TrainerPlacement, team } from './types';
 
 const region: RegionId = 'terrace';
+const fam = (id: string) => id as FamilyId;
+const moves = (...ids: string[]) => ids as MoveId[];
+const calls = (...ids: string[]) => ids as CallId[];
 
 interface Person {
   id: string;
@@ -30,6 +36,8 @@ interface Person {
   title: string;
   classId?: string;
   aiProfile: string;
+  /** The trainer's game plan (track LEADERS-terrace; planning/leaders-terrace/PLAN.md). */
+  plan?: TrainerPlan;
   team: TrainerDef['team'];
   intro: string;
   defeat: string;
@@ -54,6 +62,7 @@ function def(
     storyPos,
     ...(p.classId ? { classId: p.classId as ClassId } : {}),
     aiProfile: p.aiProfile,
+    ...(p.plan ? { plan: p.plan } : {}),
     team: p.team,
     format,
     intro: [p.intro],
@@ -84,7 +93,52 @@ const SPECS: readonly HallSpec[] = [
       title: 'Hall Master',
       classId: 'warden',
       aiProfile: 'attrition',
-      team: team('furlcoil', 'fodderpip', 'fenstilt', 'drumspade'),
+      plan: {
+        archetype: 'stall',
+        lead: fam('furlcoil'),
+        winCondition: [fam('furlcoil')],
+        keyMoves: moves(
+          'stare-down',
+          'gentle-glow',
+          'steady-breath',
+          'drowsy-pollen',
+          'sticky-sap',
+          'plate-up',
+        ),
+        switchRule: 'stay',
+        keyCalls: calls('rally'),
+        counter: 'Hit what it is weak to so one blow beats a heal, switch out lowered stats, and cure sleep.',
+      },
+      team: team(
+        {
+          id: 'furlcoil',
+          item: 'bark-vest',
+        },
+        {
+          id: 'fodderpip',
+          item: 'breath-bead',
+        },
+        {
+          id: 'dawnsprig',
+          item: 'calm-pendant',
+        },
+        {
+          id: 'cloakit',
+          item: 'whetstone-chip',
+        },
+        {
+          id: 'dingwhelk',
+          item: 'thrift-knot',
+        },
+        {
+          id: 'jinxnip',
+          item: 'sight-lens',
+        },
+        {
+          id: 'fossipinch',
+          item: 'wool-scarf',
+        },
+      ),
       intro: 'A terrace takes a lifetime to build. Let us see how long you last.',
       defeat: 'You kept your footing all season. Take the crest.',
       after: 'North to Mistcloister next. Climb the ridge, then the cloud forest.',
@@ -95,7 +149,8 @@ const SPECS: readonly HallSpec[] = [
         name: 'Pim',
         title: 'Track Runner',
         aiProfile: 'aggressor',
-        team: team('ryefawn', 'fieldbore'),
+        plan: { archetype: 'stall', keyMoves: moves('stare-down'), switchRule: 'stay' },
+        team: team('fodderpip', 'fieldbore'),
         intro: 'Ten laps before breakfast. Ready?',
         defeat: 'I ran out of breath first.',
         after: 'Swap a tired Kindrel out early. It comes back fresher.',
@@ -105,6 +160,7 @@ const SPECS: readonly HallSpec[] = [
         name: 'Ysa',
         title: 'Harvest Hand',
         aiProfile: 'defensive',
+        plan: { archetype: 'stall', keyMoves: moves('steady-breath', 'gentle-glow'), switchRule: 'stay' },
         team: team('dawnsprig', 'fenstilt'),
         intro: 'Slow and steady fills the barn.',
         defeat: 'Not steady enough, it seems.',
@@ -115,7 +171,12 @@ const SPECS: readonly HallSpec[] = [
         name: 'Bodo',
         title: 'Terrace Warden',
         aiProfile: 'attrition',
-        team: team('eonfern', 'dingwhelk'),
+        plan: {
+          archetype: 'stall',
+          keyMoves: moves('drowsy-pollen', 'steady-breath', 'gentle-glow'),
+          switchRule: 'stay',
+        },
+        team: team('ryefawn', 'eonfern'),
         intro: 'The master is through that door. Through me first.',
         defeat: 'Go on, then. Mind your stamina.',
         after: 'The master starts slow. Hit hard before she settles in.',
@@ -133,8 +194,25 @@ const SPECS: readonly HallSpec[] = [
       name: 'Sorrel Vane',
       title: 'Hall Master',
       classId: 'tactician',
-      aiProfile: 'counterSpecialist',
-      team: team('dukehop', 'ignitad', 'axomere', 'humdrom', 'dashember'),
+      aiProfile: 'strategist',
+      plan: {
+        archetype: 'setupSweeper',
+        winCondition: [fam('dukehop')],
+        keyMoves: moves('battle-cry', 'iron-stance', 'calm-focus', 'burnish', 'jolt-dash'),
+        setupStages: 2,
+        switchRule: 'preserveWinCondition',
+        counter: 'Strike the sweeper before its second boost, or cripple it with a status or a priority hit.',
+      },
+      team: team(
+        {
+          id: 'dukehop',
+          item: 'sight-lens',
+        },
+        'axomere',
+        'ignitad',
+        'dashember',
+        'humdrom',
+      ),
       intro: 'Breathe in. The bout starts when you are ready, not before.',
       defeat: 'Your mind was quieter than mine. That is rare.',
       after: 'The icefall hall waits past the icefall pass. Dress warm.',
@@ -145,6 +223,12 @@ const SPECS: readonly HallSpec[] = [
         name: 'Ama',
         title: 'Novice Keeper',
         aiProfile: 'strategist',
+        plan: {
+          archetype: 'setupSweeper',
+          winCondition: [fam('asterfist')],
+          keyMoves: moves('battle-cry', 'calm-focus'),
+          setupStages: 1,
+        },
         team: team('asterfist', 'humdrom'),
         intro: 'I am still learning the Patient Way. Learn with me.',
         defeat: 'Patience. I will remember that word.',
@@ -155,6 +239,12 @@ const SPECS: readonly HallSpec[] = [
         name: 'Tobin',
         title: 'Bell Ringer',
         aiProfile: 'aggressor',
+        plan: {
+          archetype: 'setupSweeper',
+          winCondition: [fam('dukehop')],
+          keyMoves: moves('battle-cry', 'jolt-dash'),
+          setupStages: 1,
+        },
         team: team('dukehop', 'impkin'),
         intro: 'One strike, one note. Listen!',
         defeat: 'The bell rings for you today.',
@@ -165,6 +255,12 @@ const SPECS: readonly HallSpec[] = [
         name: 'Lio',
         title: 'Mat Sparrer',
         aiProfile: 'counterSpecialist',
+        plan: {
+          archetype: 'setupSweeper',
+          winCondition: [fam('dashember')],
+          keyMoves: moves('iron-stance', 'calm-focus', 'battle-cry'),
+          setupStages: 2,
+        },
         team: team('axomere', 'dashember'),
         intro: 'Show me your stance.',
         defeat: 'Good stance. Better timing.',
@@ -183,8 +279,29 @@ const SPECS: readonly HallSpec[] = [
       name: 'Ruta Kell',
       title: 'Hall Master',
       classId: 'naturalist',
-      aiProfile: 'strategist',
-      team: team('denrime', 'loamsnout', 'hoarsprig', 'dunlurk', 'frostbur'),
+      aiProfile: 'disruptor',
+      plan: {
+        archetype: 'hazards',
+        lead: fam('tuskpup'),
+        winCondition: [fam('denrime')],
+        keyMoves: moves('shard-scatter', 'thread-trap', 'biting-chill', 'quicksand-trap', 'frost-armour'),
+        switchRule: 'stay',
+        counter:
+          'Switch only when it wins the fight, remove the hazard setter first, and break the snow with special hits.',
+      },
+      team: team(
+        {
+          id: 'tuskpup@tuskboulder',
+          item: 'sight-lens',
+        },
+        'denrime',
+        {
+          id: 'hoarsprig',
+          item: 'bark-vest',
+        },
+        'loamsnout',
+        'chillcurl',
+      ),
       intro: 'Snow looks soft. Ask anyone who has fallen on it.',
       defeat: 'You found firm ground where I left none. Well climbed.',
       after: 'Ropehang is next, the bridge village over the gorge. Hold the ropes.',
@@ -195,6 +312,7 @@ const SPECS: readonly HallSpec[] = [
         name: 'Hanne',
         title: 'Ice Cutter',
         aiProfile: 'aggressor',
+        plan: { archetype: 'hazards', keyMoves: moves('frost-armour', 'biting-chill'), switchRule: 'stay' },
         team: team('hoarsprig', 'chillcurl'),
         intro: 'Careful, the floor bites.',
         defeat: 'Cut clean. Nicely done.',
@@ -205,6 +323,11 @@ const SPECS: readonly HallSpec[] = [
         name: 'Edo',
         title: 'Slope Surveyor',
         aiProfile: 'defensive',
+        plan: {
+          archetype: 'speedControl',
+          lead: fam('loamsnout'),
+          keyMoves: moves('quicksand-trap', 'biting-chill'),
+        },
         team: team('loamsnout', 'fieldbore'),
         intro: 'Every slope has a weak layer. Let me find yours.',
         defeat: 'No weak layer after all.',
@@ -215,6 +338,12 @@ const SPECS: readonly HallSpec[] = [
         name: 'Kit',
         title: 'Avalanche Watcher',
         aiProfile: 'opportunist',
+        plan: {
+          archetype: 'hazards',
+          lead: fam('delfkid'),
+          keyMoves: moves('shard-scatter', 'biting-chill'),
+          switchRule: 'stay',
+        },
         team: team('delfkid', 'denrime'),
         intro: 'I watch for the slide. Here it comes.',
         defeat: 'You held. The slope did not.',
@@ -234,7 +363,25 @@ const SPECS: readonly HallSpec[] = [
       title: 'Hall Master',
       classId: 'combat-specialist',
       aiProfile: 'comboSpecialist',
-      team: team('dreylift', 'firnfinch', 'flitglow', 'folihop@foliscythe', 'nettlepuff', 'draftkite'),
+      plan: {
+        archetype: 'speedControl',
+        lead: fam('dreylift'),
+        winCondition: [fam('folihop')],
+        keyMoves: moves('favouring-wind', 'hold-fast', 'buffeting-wind', 'biting-chill'),
+        keyCalls: calls('coordinate'),
+        counter: 'Guard through the four wind turns, slow them back, and knock out the wind caller first.',
+      },
+      team: team(
+        {
+          id: 'dreylift',
+          item: 'air-charm',
+        },
+        'firnfinch',
+        'flitglow',
+        'folihop@foliscythe',
+        'nettlepuff',
+        'draftkite',
+      ),
       intro: 'Two on the bridge, two against. The wind decides who sways.',
       defeat: 'The wind chose you. I will not argue with it.',
       after: 'Cross the bridge to Cinder Gorge. The fire hall burns hot.',
@@ -245,7 +392,9 @@ const SPECS: readonly HallSpec[] = [
         name: 'Saba',
         title: 'Bridge Rigger',
         aiProfile: 'aggressor',
-        team: team('dreylift', 'nettlepuff'),
+        plan: { archetype: 'doublesSynergy', keyMoves: moves('hold-fast', 'buffeting-wind') },
+        team: team('nettlepuff', 'fenstilt'),
+
         intro: 'Two lines hold better than one. Watch.',
         defeat: 'You found the slack in both.',
         after: 'In pairs, guard the weak one. The strong one can take a hit.',
@@ -255,7 +404,13 @@ const SPECS: readonly HallSpec[] = [
         name: 'Joss',
         title: 'Kite Flyer',
         aiProfile: 'opportunist',
-        team: team('flitglow', 'folihop'),
+        plan: {
+          archetype: 'speedControl',
+          lead: fam('flitglow'),
+          keyMoves: moves('favouring-wind', 'buffeting-wind'),
+        },
+        team: team('flitglow', 'dreylift'),
+
         intro: 'Up they go!',
         defeat: 'And down they come.',
         after: 'Hit both foes at once when you can. It adds up.',
@@ -265,7 +420,13 @@ const SPECS: readonly HallSpec[] = [
         name: 'Mett',
         title: 'Wind Reader',
         aiProfile: 'strategist',
-        team: team('firnfinch', 'threnwhelp'),
+        plan: {
+          archetype: 'speedControl',
+          lead: fam('firnfinch'),
+          keyMoves: moves('favouring-wind', 'biting-chill', 'hold-fast'),
+        },
+        team: team('firnfinch', 'folihop'),
+
         intro: 'East wind today. Bad for you.',
         defeat: 'I misread it. Or you did not care.',
         after: 'The wind turns every few turns here. Count them.',
@@ -283,7 +444,16 @@ const SPECS: readonly HallSpec[] = [
       name: 'Hesper Coale',
       title: 'Hall Master',
       classId: 'artificer',
-      aiProfile: 'strategist',
+      aiProfile: 'aggressor',
+      plan: {
+        archetype: 'weather',
+        lead: fam('torchkin'),
+        winCondition: [fam('torchkin'), fam('charlug')],
+        keyMoves: moves('kindle', 'searing-brand', 'sun-call', 'ash-cloud'),
+        setupStages: 1,
+        counter:
+          'Water is halved in the heat: lead with rock and terra, change the weather when it pays, and stop the burns.',
+      },
       team: team('torchkin', 'dazfume', 'charlug@chartusk', 'roastork', 'fumarax', 'ignitad@ignaugur'),
       intro: 'Iron does not hurry. Neither do I. Then it is over.',
       defeat: 'You struck first and true. The forge is yours.',
@@ -295,7 +465,14 @@ const SPECS: readonly HallSpec[] = [
         name: 'Nell',
         title: 'Bellows Hand',
         aiProfile: 'aggressor',
+        plan: {
+          archetype: 'weather',
+          winCondition: [fam('torchkin')],
+          keyMoves: moves('kindle', 'searing-brand'),
+          setupStages: 1,
+        },
         team: team('torchkin', 'roastork'),
+
         intro: 'Feel that heat? I have barely started pumping.',
         defeat: 'Out of air. Fair enough.',
         after: 'Burns hurt every turn. Carry a burn salve in here.',
@@ -305,7 +482,9 @@ const SPECS: readonly HallSpec[] = [
         name: 'Oskar',
         title: 'Vent Keeper',
         aiProfile: 'disruptor',
-        team: team('dazfume', 'lycespin'),
+        plan: { archetype: 'weather', keyMoves: moves('searing-brand', 'foul-mist') },
+        team: team('dazfume', 'torchkin'),
+
         intro: 'Mind the fumes.',
         defeat: 'You kept a clear head.',
         after: 'Strike before they finish building up. That is all.',
@@ -315,7 +494,14 @@ const SPECS: readonly HallSpec[] = [
         name: 'Ines',
         title: 'Forge Apprentice',
         aiProfile: 'strategist',
-        team: team('charlug', 'dashember'),
+        plan: {
+          archetype: 'weather',
+          winCondition: [fam('charlug')],
+          keyMoves: moves('kindle'),
+          setupStages: 1,
+        },
+        team: team('charlug', 'impkin@impcinder'),
+
         intro: 'Master Coale says I strike too early. Let us find out.',
         defeat: 'Too early again.',
         after: 'I always charge too soon. Wait one more turn than me.',
@@ -332,12 +518,24 @@ const SPECS: readonly HallSpec[] = [
       name: 'Corin Vasque',
       title: 'Hall Master',
       classId: 'tactician',
-      aiProfile: 'adaptive',
+      aiProfile: 'counterSpecialist',
+      plan: {
+        archetype: 'pivot',
+        winCondition: [fam('clackpip')],
+        keyMoves: moves('numbing-pulse', 'stare-down', 'biting-chill', 'quick-step', 'cheap-shot', 'burnish'),
+        switchRule: 'pivot',
+        keyCalls: calls('withdraw', 'analyse'),
+        counter:
+          'Do not chase his switches: read the back line with Analyse and use moves that hit both of his options.',
+      },
       team: team(
-        'clackpip@clacknova',
-        'dockpinch~-30',
-        'tuskpup@tuskboulder~-30',
-        'impkin@impulsite~-50',
+        {
+          id: 'clackpip@clacknova',
+          item: 'thrift-knot',
+        },
+        { id: 'dockpinch~-30', item: 'bark-vest' },
+        { id: 'tuskpup@tuskboulder~-30', item: 'sight-lens' },
+        { id: 'impkin@impulsite~-50', item: 'focus-prism' },
         'oakshoot~-50',
         'threnwhelp~-70',
         'irnscute~-70',
@@ -352,6 +550,7 @@ const SPECS: readonly HallSpec[] = [
         name: 'Rey',
         title: 'Harbour Pilot',
         aiProfile: 'adaptive',
+        plan: { archetype: 'pivot', keyMoves: moves('quick-step'), switchRule: 'pivot' },
         team: team('ebbpinch', 'cobblecalf@cobblebrute'),
         intro: 'Every tide is different. So is every battle.',
         defeat: 'You steered that well.',
@@ -362,6 +561,7 @@ const SPECS: readonly HallSpec[] = [
         name: 'Fia',
         title: 'Net Mender',
         aiProfile: 'counterSpecialist',
+        plan: { archetype: 'pivot', keyMoves: moves('numbing-pulse', 'venom-dose'), switchRule: 'pivot' },
         team: team('tinsbill', 'tarnewtle@tarwarden'),
         intro: 'I mend what you tear. Go on, tear.',
         defeat: 'Too many holes to mend.',
@@ -372,6 +572,7 @@ const SPECS: readonly HallSpec[] = [
         name: 'Amos',
         title: 'Tide Clerk',
         aiProfile: 'opportunist',
+        plan: { archetype: 'pivot', keyMoves: moves('quick-step', 'cheap-shot'), switchRule: 'pivot' },
         team: team('axomere@axoglow', 'cowlwhip'),
         intro: 'I log every battle the master fights. Yours is next.',
         defeat: 'I will write that one down twice.',
