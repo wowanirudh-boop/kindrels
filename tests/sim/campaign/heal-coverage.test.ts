@@ -52,7 +52,7 @@ function longStretches(region: string): string[] {
 
 describe('heal coverage on routes (owner decision v0.73)', () => {
   // Each TOWNLIFE region track unpins its own line once its roadside healers are placed.
-  it.fails('tidewater: no route tile is a long walk from a heal', () =>
+  it('tidewater: no route tile is a long walk from a heal', () =>
     expect(longStretches('tidewater')).toEqual([]));
   it.fails('terrace: no route tile is a long walk from a heal', () =>
     expect(longStretches('terrace')).toEqual([]));

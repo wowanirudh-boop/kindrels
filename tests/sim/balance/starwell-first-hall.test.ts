@@ -46,8 +46,15 @@ describe('Starwell first hall (naive first-time player, k = 0)', () => {
     const { medicBefore } = firstLeg(REGION);
     for (const id of ['starwell-dunes-runner', 'starwell-dunes-sand-skier', 'starwell-dunes-oasis-angler'])
       expect(medicBefore.has(id), id).toBe(true);
-    // Other regions have no route medic: their numbers do not move.
-    for (const r of ['tidewater', 'terrace', 'fjord', 'canopy'] as RegionId[])
-      expect(firstLeg(r).medicBefore.size, r).toBe(0);
+    // Other regions have no route medic on their first leg: their numbers do not move. (Roadside
+    // healers of owner decision v0.73 stand on later routes, e.g. Tidewater's Fogreed Maze and
+    // Cinderfen; they rest no first-leg trainer.)
+    for (const r of ['tidewater', 'terrace', 'fjord', 'canopy'] as RegionId[]) {
+      const { route, medicBefore } = firstLeg(r);
+      expect(
+        route.filter((t) => medicBefore.has(t.id)).map((t) => t.id),
+        r,
+      ).toEqual([]);
+    }
   });
 });
