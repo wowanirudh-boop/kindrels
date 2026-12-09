@@ -88,6 +88,29 @@ Economy: every reward is a shop good, which cannot be sold back, so no sale cap 
 manual, none of `CREST_MANUALS`. The fetch quest's fossil is a find (sellable), but the giver
 takes it back, so the quest adds none to the economy.
 
+## Roadside healer (owner decision v0.73)
+
+Merged `claude/integ-w37` (b589d2f3), which keeps Highbough's plank walker at (24, 13). Canopy had
+two long stretches (more than `LONG_STRETCH_STEPS` = 110 steps from any heal): Broadgrass
+Savanna (132 steps, 642 tiles over) and Fernroot Trail's east end (117 steps, 47 tiles over).
+One roadside healer covers both: **Drovers' medic Hesper** at the drovers' camp on the savanna
+(22, 12), beside the drover and the camp sign, on the dry ground north of the four-tile road (not
+on wild grass, not on a lane). `T.healFolk`, so she heals but is never a wake-up point. With her,
+the savanna's worst tile is 49 steps and Fernroot's 76; Canopy's worst route tile anywhere is
+104. Canopy's case in `tests/sim/campaign/heal-coverage.test.ts` is unpinned (`it.fails` → `it`).
+I tried candidate spots along the road first, in a throwaway test against the same measure; any
+one of them fixed both stretches, so one healer is the minimum.
+
+`tests/sim/balance/starwell-first-hall.test.ts` asserted that no other region has a route medic
+(the premise owner decision v0.73 reverses). Its Canopy line now checks what it protects: the
+medic precedes exactly the four savanna trainers, none of them on Canopy's first leg, so the
+first-leg numbers do not move. Tidewater, Terrace and Fjord keep the old check.
+
+`npm run check` after the merge: everything passes except
+`tests/sim/no-grind/no-grind.test.ts` › "brings the hall team to every hall…" ("expected 41 to
+be greater than or equal to 42"), which fails the same way on `claude/integ-w37` b589d2f3
+without this track's changes. Not touched here.
+
 ## Needs from CORE
 
 Written before TOWNLIFE-CORE landed. Its HOWTO (`planning/townlife-core/HOWTO.md`) now covers

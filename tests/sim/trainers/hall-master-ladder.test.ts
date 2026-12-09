@@ -24,7 +24,7 @@ import { buildNpcTeam } from '../../../src/engine/trainers';
 import { regionPacks } from '../../../src/game/campaign/regions';
 
 /** Regions whose masters do not match the ladder yet. Region tracks: remove yours when it passes. */
-const PINNED = new Set<string>(['terrace', 'fjord', 'iron-capital']);
+const PINNED = new Set<string>(['terrace', 'fjord']);
 
 const ctx = { k: 1, band: bandFor(1), difficulty: 'normal' as const, saveSeed: 1 };
 

@@ -49,8 +49,18 @@ describe('Starwell first hall (naive first-time player, k = 0)', () => {
     // Roadside healers elsewhere (GDD v0.73) change a region's first-leg numbers; each one is
     // listed here when it lands, so the change is reviewed. Fjord: the Pine Isles healer comes
     // before three first-leg trainers (integrator, integ-w37).
-    const expected: Partial<Record<RegionId, number>> = { tidewater: 0, terrace: 0, fjord: 3, canopy: 0 };
+    const expected: Partial<Record<RegionId, number>> = { tidewater: 0, terrace: 0, fjord: 3 };
     for (const [r, n] of Object.entries(expected) as [RegionId, number][])
       expect(firstLeg(r).medicBefore.size, r).toBe(n);
+    // Canopy's roadside healer (owner decision v0.73) stands on Broadgrass Savanna, past the first
+    // hall: she rests the team before the savanna trainers, and the first leg's numbers do not move.
+    const canopy = firstLeg('canopy' as RegionId);
+    expect([...canopy.medicBefore].sort()).toEqual([
+      'canopy-savanna-burner',
+      'canopy-savanna-herder',
+      'canopy-savanna-kiteflyer',
+      'canopy-savanna-wrestler',
+    ]);
+    for (const t of canopy.route) expect(canopy.medicBefore.has(t.id as string), t.id).toBe(false);
   });
 });
