@@ -166,4 +166,5 @@ NO-GRIND's "master content starwell" passes and is removed from `MISSES`. The fi
 
 
 
-Last run (2026-12-09, on `integ-w38` 14715202, head before this commit): `npm run check` exit 0 (364 test files, 5,937 passed, 67 expected failures, 14 skipped). Browser checks: 19 passed, 42 skipped by design, 2 failed: the "placed trainer" case for Starwell and for Fjord. Cause: `trainerSpot` in `src/game/campaign/testStart.ts` picks difficulty-only trainers on Normal, where the world does not place them. Fix belongs in shared game code (skip trainers not on the current difficulty).
+
+Last run (2026-12-09, on `integ-w38` 6038c562, head before this commit): `npm run check` exit 1. 364 test files: 5,940 passed, 55 expected failures, 14 skipped, 3 failed. The three are Fjord's, Sky Shelf's and Tidewater's repetition checks, on Nettlepuff (18 > 17) and Fifecada (13 > 12), which First Wilds is fixing (integrator). Starwell fields one of each: Fifecada in the Master-only Scree Scout, and Nettlepuff in a route trainer from T23b, left as they are per the integrator. Starwell's own tests, the ladder and NO-GRIND pass. Browser checks: the "placed trainer" case fails for Starwell and Fjord from `trainerSpot` picking difficulty-only trainers on Normal (shared game code).
