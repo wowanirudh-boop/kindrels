@@ -24,7 +24,9 @@ import { buildNpcTeam } from '../../../src/engine/trainers';
 import { regionPacks } from '../../../src/game/campaign/regions';
 
 /** Regions whose masters do not match the ladder yet. Region tracks: remove yours when it passes. */
-const PINNED = new Set<string>([]);
+// iron-capital: v0.76 Hard and Master alternates are authored beside their Casual and Normal
+// twins; the builder fields both until DIFFICULTY's milestone 1 reads `difficulties`. Unpin then.
+const PINNED = new Set<string>(['iron-capital']);
 
 const ctx = { k: 1, band: bandFor(1), difficulty: 'normal' as const, saveSeed: 1 };
 

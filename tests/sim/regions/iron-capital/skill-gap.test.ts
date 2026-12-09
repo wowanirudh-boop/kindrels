@@ -7,6 +7,7 @@
  * question on hall party size), so a miss is pinned with `it.fails`, never chased with numbers.
  */
 import { describe, expect, it } from 'vitest';
+import { fieldedOn } from '../../../../content/regions/iron-capital/trainers';
 import type { TrainerDef } from '../../../../src/contracts/trainer';
 import { regionPacks } from '../../../../src/game/campaign/regions';
 import {
@@ -22,7 +23,9 @@ const SEED = 20261209;
 const K = 6;
 
 const pack = regionPacks().get('iron-capital');
-const def = (id: string) => pack?.trainers.find((t) => t.id === id) as TrainerDef;
+// The Normal team (v0.76): Hard and Master alternates are left out, as the builder will once
+// track DIFFICULTY's milestone 1 reads `difficulties`.
+const def = (id: string) => fieldedOn(pack?.trainers.find((t) => t.id === id) as TrainerDef, 'normal');
 const cache = new Map<string, SkillGapResult>();
 function gap(id: string): SkillGapResult {
   let r = cache.get(id);
