@@ -107,6 +107,25 @@ async function walk(page: Page, dir: Dir, n: number, until?: () => Promise<boole
   return taken;
 }
 
+/**
+ * Steps one tile at a time (the key held just long enough to start one step, as in
+ * world/characters.spec.ts) until `done` holds.
+ */
+async function tapUntil(page: Page, dir: Dir, done: () => Promise<boolean>): Promise<void> {
+  for (let i = 0; i < 12 && !(await done()); i++) {
+    await page.keyboard.down(dir);
+    await page.waitForTimeout(80);
+    await page.keyboard.up(dir);
+    await page.waitForTimeout(300);
+    await page.waitForFunction(
+      () => (window.__kindrelsWorld?.state() as { moving?: boolean } | undefined)?.moving === false,
+      null,
+      SLOW,
+    );
+    await frames(page, 2);
+  }
+}
+
 test('Canopy, crest 2 to Highbough Hall: the Grapple Line, the ladder, the hall', async ({ page }) => {
   test.setTimeout(180_000);
   const errors = await start(page);
@@ -153,7 +172,13 @@ test('Canopy, crest 2 to Highbough Hall: the Grapple Line, the ladder, the hall'
   // The count fell as the player climbed.
   const after = Number(/(\d+) steps/.exec(await goalWay(page))?.[1]);
   expect(after).toBeLessThan(first);
-  await walk(page, 'ArrowUp', 20, async () => (await here(page)).areaId === 'highbough-hall');
+  // The hall stands west of the ladder head since the town redraw (door at 18,12): up onto the
+  // plaza's front row, west along it to the door, then in.
+  await tapUntil(page, 'ArrowUp', async () => (await here(page)).y <= 13);
+  expect((await here(page)).y).toBe(13);
+  await tapUntil(page, 'ArrowLeft', async () => (await here(page)).x <= 18);
+  expect((await here(page)).x).toBe(18);
+  await walk(page, 'ArrowUp', 3, async () => (await here(page)).areaId === 'highbough-hall');
   await expect.poll(async () => (await here(page)).areaId, SLOW).toBe('highbough-hall');
   await dismissMoments(page);
   expect(errors).toEqual([]);
