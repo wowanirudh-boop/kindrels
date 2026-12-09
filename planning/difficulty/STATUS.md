@@ -1,18 +1,20 @@
 # Track DIFFICULTY: status
 
-Owner decision v0.76 (GDD §20, 2026-12-09): what separates Hard and Master from Normal. This track builds the engine side. Base: `claude/integ-w38` @ fe824db7. Branch: `claude/difficulty`.
+Owner decision v0.76 (GDD §20, 2026-12-09): what separates Hard and Master from Normal. This track builds the engine side. Base: `claude/integ-w38` @ fe824db7, merged with `claude/integ-w38` @ 38ed3dc0 (the integrator's contract 4a7f31c5: `difficulties` on trainers and team members, and the Canopy and Sky Shelf staged content). Branch: `claude/difficulty`.
 
-**Casual and Normal do not change.** `tests/sim/difficulty/casual-normal.test.ts` builds every trainer in the game database (711) on Casual and Normal at k 0, its region's k and k 8 and compares each built team with a digest recorded on the base before any v0.76 change (`tests/fixtures/difficulty/casual-normal.json`). All 711 match. A trainer whose definition a region track later edits is counted as "changed since" and not compared; every unchanged one must still match.
+**Brief update (integrator, 2026-12-09).** The authoring fields are the contract's `difficulties?: Difficulty[]` on `TrainerDef` and on `TeamMemberTemplate` (absent: every difficulty). This track's first draft had its own member fields (`from`, `hardAlt`); they were removed in favour of the contract before anything else used them.
+
+**Casual and Normal do not change.** `tests/sim/difficulty/casual-normal.test.ts` builds every trainer in the game database (711 on the base) on Casual and Normal at k 0, its region's k and k 8 and compares each built team with a digest recorded on the base before any v0.76 change (`tests/fixtures/difficulty/casual-normal.json`). A trainer is compared on each difficulty whose view of its definition (`defView`: the members fielded there, without the `difficulties` fields) is unchanged, so Hard and Master content staged on a trainer keeps it comparable. All 711 match. Only a trainer a region track edits for Casual or Normal stops being compared (it is counted).
 
 ## What was built
 
 | Brief item | Where | What Hard and Master get |
 |---|---|---|
 | 1. Levels | `src/engine/scaling/level.ts` | `DIFFICULTY_LEVEL_FACTOR` hard 1050, master 1100 (Casual, Normal 1000). Comments and the two tests that pinned "Hard and Master never raise levels" are updated (`tests/sim/trainers/scaling.test.ts`, `master-plan.test.ts`, and Canopy's `trainers.test.ts`). |
-| 2. Stronger Kindrels | `src/engine/scaling/stage.ts`, `src/engine/trainers/buildTeam.ts` | Non-plan members more evolved (Hard +1 stage at most, Master the most the level allows; stage 2 from level 15, stage 3 from 25), only into the region's catalog and, with authored moves, only into a form that still learns them. Authored `hardAlt` alternates and `from` members (below). Plan members stay as authored. |
+| 2. Stronger Kindrels | `src/engine/scaling/stage.ts`, `src/engine/trainers/buildTeam.ts` | Default rule: non-plan members more evolved (Hard +1 stage at most, Master the most the level allows; stage 2 from level 15, stage 3 from 25), only into the region's catalog and, with authored moves, only into a form that still learns them. Authored alternates: two members with complementary `difficulties` (below). Plan members stay as authored and must be fielded on every difficulty. |
 | 3. Stronger moves | `src/engine/scaling/kit.ts`, `buildTeam.ts` | Kit unlock `trainedAhead`: the next 1 (Hard) or 2 (Master) attacks of the form's own learnset above its level, each replacing a weaker non-key attack. |
 | 4. Expertise and talents | `src/engine/scaling/tables.ts`, `buildTeam.ts` | Type Expertise +5% (Hard) / +10% (Master) before the 30% cap; talent points: half the level's points (Hard), all of them (Master), auto-allocated like a player's. |
-| 5. Bigger early masters | `src/engine/halls/halls.ts`, `src/game/campaign/regions.ts` | `hallMasterTeamSize(position, tier, difficulty)`: Hard 6, 6, 6, 6, 8, 8; Master 8; advanced 8. The game, the XP models and the balance tools pass `teamSize` (`teamSizeDeps`). |
+| 5. Bigger early masters | `src/engine/halls/halls.ts`, `src/game/campaign/regions.ts` | `hallMasterTeamSize(position, region or tier, difficulty)`: Hard 6, 6, 6, 6, 8, 8; Master 8; advanced 8. The game, the XP models and the balance tools pass `teamSize` (`teamSizeDeps`). |
 | 6. Difficulty-only trainers | `src/contracts/trainer.ts`, `src/game/campaign/{difficultyFlags,trainers}.ts`, `src/game/slice/game.ts`, `tools/balance/{xpflow,naive}.ts` | `TrainerDef.difficulties`: hidden in the world on other difficulties, counted by the XP and naive-player models, the repetition and no-grind checks only on their difficulties. |
 
 ## Item 3: did the kit tier give stronger moves? No, before v0.76
@@ -43,13 +45,16 @@ So the moves did not visibly get stronger. The fix extends the kit unlocks with 
 
 ## Authoring fields (for region tracks)
 
-All optional; content without them builds exactly as before on every difficulty.
+All optional; content without them builds exactly as before on every difficulty. They are the integrator's contract (`src/contracts/trainer.ts`, 4a7f31c5).
 
-- **`TeamMemberTemplate.from: 'hard' | 'master'`**: the member is fielded only on that difficulty and harder. Use it for the bigger early masters: a standard-region master authored with 3 (halls 1–2) adds 3 `from: 'hard'` members (6 on Hard) and 2 `from: 'master'` (8 on Master); a master with 6 (halls 3–4) adds 2 `from: 'master'`. **List them after the members every difficulty fields**, so the Casual and Normal members keep their places in the level spread. Added members must fit the plan and the hall's type and pass the repetition check on every difficulty.
-- **`TeamMemberTemplate.hardAlt: { familyId, formOverride?, moves?, talents?, heldItem?, from? }`**: a different, more powerful Kindrel in that slot from `from` (default 'hard'). The slot keeps its level (place and `offset`). Ignored on a plan member (the plan's lead, a win condition, or a member whose authored moves carry a plan key move): those are always fielded as authored. An alternate must not resolve to a form another member fields.
-- **`TrainerDef.difficulties: ('hard' | 'master')[]`**: the trainer exists only there. Place it as its own NPC (no `npcId`); it may not master a hall. On Master the same trainer's levels are ×1100 instead of ×1050, so one trainer with `['hard', 'master']` serves both.
-- Helpers: `teamOnDifficulty(t, d)` (the authored team as fielded on d), `trainersOn(pack, d)`, `hallMasterSizeOf(id, d)`, `teamSizeDeps(id, d)`.
-- Region tests that compare `HallDef.leaderTeamSize` with `team.members.length` must compare with `teamOnDifficulty(master, 'normal').length` once `from` members are added.
+- **`TeamMemberTemplate.difficulties`**: the member is fielded only on the listed difficulties.
+  - *Bigger early masters*: a standard-region master authored with 3 (halls 1–2) adds 3 members with `['hard', 'master']` (6 on Hard) and 2 with `['master']` (8 on Master); a master with 6 (halls 3–4) adds 2 with `['master']`. **List them after the members every difficulty fields**, so the Casual and Normal members keep their places in the level spread (levels follow the order of the members fielded on that difficulty).
+  - *A stronger alternate*: two members with complementary lists, `['casual', 'normal']` and `['hard', 'master']`, **listed next to each other**, so the alternate takes the slot's place in the level spread. Never on a plan member (the plan's lead, a win condition, or a member whose authored moves carry a plan key move): `tests/sim/difficulty/v076.test.ts` checks that every plan member is fielded on every difficulty its trainer exists on.
+  - Added members and alternates must fit the plan and the hall's type and pass the repetition check on every difficulty (`tests/sim/trainers/repetition.test.ts` now runs on all four).
+- **`TrainerDef.difficulties`**: the trainer exists only there (normally `['hard', 'master']` or `['master']`). Place it as its own NPC (no `npcId`); it may not master a hall. On Master the same trainer's levels are ×1100 instead of ×1050, so one trainer with `['hard', 'master']` serves both.
+- The automatic stage rule applies on top of the authored team: a non-plan member's form may evolve on Hard and Master. An authored member with moves evolves only into a form that still learns them by its level.
+- Helpers: `teamOnDifficulty(t, d)` (the members fielded on d), `trainersOn(pack, d)`, `hallMasterSizeOf(id, d)`, `teamSizeDeps(id, d)`.
+- Region tests that compare `HallDef.leaderTeamSize` with `team.members.length` must compare with `teamOnDifficulty(master, 'normal').length` once Hard and Master members are added. A test that builds a Hard team at Normal levels must strip the members' `difficulties` first (done for Sky Shelf's `difficulty.test.ts`, whose `onHard` built it that way).
 
 ## Pins (region tracks remove their own)
 

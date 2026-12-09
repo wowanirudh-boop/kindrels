@@ -65,7 +65,7 @@ export const HALL_MASTER_TEAM_LADDERS: Readonly<Record<Difficulty, readonly numb
  * or its tier) on `difficulty`: the difficulty's ladder in a standard region (v0.72, v0.76), eight in an advanced
  * one (v0.74). The team builder fields this many from the authored team (`hallMasterSizeOf` in
  * the campaign; `NpcTeamDeps.teamSize`); on Hard and Master the authored team carries the extra
- * members as `from: 'hard'` / `from: 'master'`.
+ * members with `difficulties: ['hard', 'master']` or `['master']`.
  */
 export function hallMasterTeamSize(
   position: number,

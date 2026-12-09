@@ -18,8 +18,8 @@
  *
  * Owner decision v0.76 (GDD §20): Hard and Master start the standard ladder higher (Hard 6, 6, 6, 6,
  * 8, 8; Master 8 at every hall; advanced regions 8 everywhere). The shared size check runs per
- * difficulty: on each one the authored team on that difficulty (`teamOnDifficulty`: Casual and
- * Normal members plus `from: 'hard'` / `from: 'master'` ones) has at least the size, and the
+ * difficulty: on each one the authored team on that difficulty (`teamOnDifficulty`: the members
+ * whose `difficulties` include it) has at least the size, and the
  * builder, given the size (`teamSizeDeps`), fields exactly that many. Regions whose masters do not
  * carry the extra members yet are pinned per difficulty in `PINNED_BY_DIFFICULTY` (it.fails);
  * **each region track removes its own pins** once it authors them.
