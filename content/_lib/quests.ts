@@ -59,6 +59,9 @@ export const SHOW_KINDREL_COMMAND = 'townlife.showKindrel';
 /** The story staging commands (`src/game/world/systems/WorldSystems.ts`). */
 export const STAGE_ENTER = 'stage.enter';
 export const STAGE_LEAVE = 'stage.leave';
+/** An escort walks behind the player, and stops (`src/game/world/systems/WorldSystems.ts`). */
+export const FOLLOW_COMMAND = 'townlife.follow';
+export const UNFOLLOW_COMMAND = 'townlife.unfollow';
 
 /** What a shown Kindrel must be: every field given must match. */
 export interface KindrelMatch {
@@ -110,6 +113,13 @@ export type QuestStep =
       /** Which side they walk in from (default: down). */
       from?: Direction;
       lines: readonly Box[];
+      /**
+       * Where they join the player: talking to this NPC (the person standing at home, best with a
+       * `when` so they are gone from home while away) says `lines` and they walk behind the
+       * player (`townlife.follow`). Without it they only walk in on arrival. Following is not
+       * saved: after a reload they walk in on arrival all the same.
+       */
+      pickup?: Person & { lines: readonly Box[] };
       label: string;
     }
   | { kind: 'flag'; flag: FlagExpr; label: string }
@@ -317,6 +327,11 @@ export function questChain(region: RegionId, q: QuestChainSpec): QuestChain {
         break;
       }
       case 'escort':
+        if (s.pickup)
+          person(s.pickup).branches.push([
+            when,
+            [...sayAll(s.pickup.speaker, s.pickup.lines), { cmd: FOLLOW_COMMAND, actor: s.actor }],
+          ]);
         beats.push({
           id: `${base}-escort-${i}`,
           on: 'enterTile',
@@ -325,7 +340,8 @@ export function questChain(region: RegionId, q: QuestChainSpec): QuestChain {
           region,
           when,
           script: [
-            { cmd: STAGE_ENTER, actor: s.actor, from: s.from ?? 'down', steps: 3 },
+            { cmd: UNFOLLOW_COMMAND },
+            { cmd: STAGE_ENTER, actor: s.actor, from: s.from ?? 'down', steps: s.pickup ? 1 : 3 },
             ...sayAll(s.speaker, s.lines),
             { cmd: STAGE_LEAVE, actor: s.actor, steps: 3 },
             { cmd: 'setFlag', flag },

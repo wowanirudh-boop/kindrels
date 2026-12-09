@@ -130,11 +130,20 @@ export interface WorldHost {
   enterActor?(id: string, from: Direction, steps: number): Promise<void>;
   /** Walks a story actor `steps` tiles away (towards `dir`, else back the way it came) and removes it. */
   leaveActor?(id: string, steps: number, dir?: Direction): Promise<void>;
+  /**
+   * An escorted person walks behind the player, one tile back, until `unfollow` (track
+   * TOWNLIFE-CORE). Not saved: after a reload the escort's arrival scene walks them in instead.
+   */
+  follow?(id: string): void;
+  unfollow?(): void;
 }
 
 /** The story's staging commands (track STORY2): a story actor walks in, or walks off. */
 export const STAGE_ENTER_COMMAND = 'stage.enter';
 export const STAGE_LEAVE_COMMAND = 'stage.leave';
+/** An escort walks behind the player (track TOWNLIFE-CORE; `content/_lib/quests.ts`). */
+export const FOLLOW_COMMAND = 'townlife.follow';
+export const UNFOLLOW_COMMAND = 'townlife.unfollow';
 
 /** How long an emote stays up: a trainer's "!" is also the pause before its challenge (FIX1). */
 export const EMOTE_MS = 800;
@@ -704,6 +713,9 @@ export class WorldSystems {
         ? host.leaveActor(String(c.actor), steps, dirArg(c.dir))
         : host.wait(steps * 250));
     });
+    // Escorts (track TOWNLIFE-CORE): `townlife.follow { actor }` and `townlife.unfollow`.
+    this.scripts.registerCommand(FOLLOW_COMMAND, (c) => this.o.host.follow?.(String(c.actor)));
+    this.scripts.registerCommand(UNFOLLOW_COMMAND, () => this.o.host.unfollow?.());
     // The travel desk: `travel.expedition { region }` and `travel.revisit { region }`.
     this.scripts.registerCommand('travel.expedition', (c) => {
       const id = regionArg(c.region);
