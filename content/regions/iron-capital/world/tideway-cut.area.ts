@@ -49,6 +49,8 @@ export const AREA = defineArea({
     { edge: 'right', areaId: 'portwatch', offset: 0, range: [12, 19] },
   ],
   objects: [
+    // TOWNLIFE: Piet on the sandbar, watching the Iron Fleet load.
+    { kind: 'npc', id: 'tideway-watcher', x: 36, y: 23, facing: 'right' },
     // NPC-REGION: living NPCs and pickups.
     pickup(19, 3, 'shore-orb', { qty: 2 }),
     pickup(38, 23, 'deep-salve', { hidden: true }),

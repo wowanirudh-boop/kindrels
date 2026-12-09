@@ -52,6 +52,15 @@ export const AREA = defineArea({
   objects: [
     { kind: 'sign', id: 'route-sign', x: 3, y: 11, text: 'Vent Fields. Stay off the grates.' },
     // NPC-REGION: living NPCs and pickups.
+    // TOWNLIFE: a mine hand and his sleeping cart Kindrel; the miners' pool (Steamholt's battle quest).
+    { kind: 'npc', id: 'mine-hand-torgeir', x: 9, y: 18, facing: 'down' },
+    {
+      kind: 'sign',
+      id: 'miners-pool',
+      x: 8,
+      y: 19,
+      text: 'The miners’ pool. Warm water, a bench, a towel hook.',
+    },
     pickup(4, 26, 'remedy-tonic'),
     pickup(37, 2, 'deep-salve', { hidden: true }),
   ],

@@ -56,8 +56,9 @@ export const FIRST_WILDS_HALL_AREAS = [
 ] as const;
 
 /**
- * The mending house and the store of every town (track WD-first-wilds, owner direction v0.62):
- * interiors from `content/_lib/services.ts`, entered through a door on the town map.
+ * The mending house and the store of every town (track WD-first-wilds, owner direction v0.62),
+ * entered through a door on the town map; each town's own rooms are drawn in
+ * `world/interiors.ts` (track TOWNLIFE-first-wilds).
  */
 export const FIRST_WILDS_SERVICE_AREAS = [
   'wayhearth-mending-house',
@@ -74,11 +75,25 @@ export const FIRST_WILDS_SERVICE_AREAS = [
   'rootgather-store',
 ] as const;
 
-/** All 38 areas: the outdoor and underground ones, the halls, then the service interiors. */
+/**
+ * The homes and landmark rooms that can be entered (track TOWNLIFE-first-wilds): one in each
+ * town, drawn in `world/interiors.ts`.
+ */
+export const FIRST_WILDS_HOME_AREAS = [
+  'wayhearth-bathhouse',
+  'emberroot-forge',
+  'stonecircle-lore-house',
+  'mirror-lake-star-watch',
+  'reedmouth-boat-shed',
+  'rootgather-root-house',
+] as const;
+
+/** All 44 areas: the outdoor and underground ones, the halls, the service interiors, the homes. */
 export const FIRST_WILDS_ALL_AREAS: readonly string[] = [
   ...FIRST_WILDS_AREAS,
   ...FIRST_WILDS_HALL_AREAS.map((h) => h.area),
   ...FIRST_WILDS_SERVICE_AREAS,
+  ...FIRST_WILDS_HOME_AREAS,
 ];
 
 export const FIRST_WILDS_REGION: RegionDef = {

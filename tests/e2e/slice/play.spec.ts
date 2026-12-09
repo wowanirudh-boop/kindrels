@@ -5,6 +5,8 @@
  * five orbs; a real wild battle from the overworld and a catch; then save, reload and continue.
  */
 import { expect, type Page, test } from '@playwright/test';
+import { AREA as STILTMOOR } from '../../../content/regions/tidewater/world/stiltmoor.area';
+import { compileAreaOrThrow, DIRECTIONS, type Direction, tryStep } from '../../../src/engine/world/format';
 import {
   dismissMoments,
   frames,
@@ -15,6 +17,68 @@ import {
 } from '../helpers';
 
 const SLOW = { timeout: 30_000 };
+
+/**
+ * Stiltmoor is plank islands joined by a crooked pier (track TOWNLIFE-tidewater), so the walk east
+ * through it is planned: a shortest path on the compiled map (fixed people, signs and items are
+ * walls; wanderers swap places), one step at a time, planned again after every step.
+ */
+const STILT = compileAreaOrThrow(STILTMOOR);
+const KEYS: Record<Direction, string> = {
+  up: 'ArrowUp',
+  down: 'ArrowDown',
+  left: 'ArrowLeft',
+  right: 'ArrowRight',
+};
+
+/** The first step of a shortest walk across Stiltmoor from `from` to `to`, or null when there. */
+function stiltmoorStep(from: { x: number; y: number }, to: { x: number; y: number }): Direction | null {
+  const a = STILT;
+  const blocked = new Set<number>();
+  for (const o of a.objects) if (!(o.kind === 'npc' && o.wander)) blocked.add(o.y * a.width + o.x);
+  for (const w of a.warps) blocked.add(w.y * a.width + w.x);
+  const start = from.y * a.width + from.x;
+  const goal = to.y * a.width + to.x;
+  if (start === goal) return null;
+  const first = new Map<number, Direction>();
+  const queue = [start];
+  const seen = new Set([start]);
+  while (queue.length > 0) {
+    const i = queue.shift() as number;
+    if (i === goal) return first.get(i) ?? null;
+    for (const dir of DIRECTIONS) {
+      const r = tryStep(a, i % a.width, Math.floor(i / a.width), 0, dir, {
+        caps: new Set(),
+        occupied: (ox, oy) => blocked.has(oy * a.width + ox),
+      });
+      if (!r.ok) continue;
+      const j = r.y * a.width + r.x;
+      if (seen.has(j)) continue;
+      seen.add(j);
+      first.set(j, first.get(i) ?? dir);
+      queue.push(j);
+    }
+  }
+  throw new Error(`no walk across Stiltmoor from ${from.x},${from.y}`);
+}
+
+/** Walks from where the player stands in Stiltmoor to its east exit, and on into Glasswater Flats. */
+async function crossStiltmoor(page: Page): Promise<void> {
+  const exit = { x: STILT.width - 1, y: 15 };
+  for (let i = 0; i < 300; i++) {
+    const s = (await world(page)) as { areaId: string; x: number; y: number; moving: boolean } | undefined;
+    if (s?.areaId !== 'stiltmoor') return;
+    if (s.moving) {
+      await page.waitForTimeout(40);
+      continue;
+    }
+    const dir = stiltmoorStep(s, exit) ?? 'right';
+    await page.keyboard.down(KEYS[dir]);
+    await page.waitForTimeout(90);
+    await page.keyboard.up(KEYS[dir]);
+  }
+  expect((await world(page))?.areaId).toBe('glasswater-flats');
+}
 
 async function open(page: Page, query: string): Promise<string[]> {
   const errors: string[] = [];
@@ -90,9 +154,13 @@ async function battle(page: Page, settle = true): Promise<void> {
   const cmd = (opt: string) => page.locator(`.kb-commands [data-opt${opt}]`);
   for (let t = 0; t < 60; t++) {
     await page
-      .locator('.kb-commands [data-opt="fight"], .kb-commands [data-opt="continue"], .kb-grow__panel')
+      .locator(
+        '.kb-commands [data-opt="fight"], .kb-commands [data-opt="continue"], .kb-grow__panel, [data-moment="catch-continue"]',
+      )
       .first()
       .waitFor(SLOW);
+    // A catch ends the battle straight into its summary (FIX-DIALOGUE): no result card.
+    if (await page.locator('[data-moment="catch-continue"]').count()) break;
     if (await dismissMoments(page)) continue;
     if (await cmd('="continue"').count()) break;
     const foe = await page.evaluate(() => {
@@ -127,7 +195,7 @@ async function battle(page: Page, settle = true): Promise<void> {
       await page.locator(moves).nth(Math.max(0, best)).click();
     }
   }
-  await cmd('="continue"').click();
+  if (await cmd('="continue"').count()) await cmd('="continue"').click();
   if (!settle) return;
   // Dismiss the lines after the battle (levels, the catch).
   for (let i = 0; i < 20 && (await play(page))?.busy; i++) {
@@ -249,10 +317,10 @@ test('new game → the region’s partner → a real wild battle in the flats �
   await talkThrough(page, async () => true);
   expect((await play(page))?.party).toHaveLength(1);
   expect((await world(page))?.areaId).toBe('cradlewater');
-  // East through Stiltmoor and along the boardwalk into Glasswater Flats, then up into the saltgrass.
+  // East into Stiltmoor, across it by its crooked pier into Glasswater Flats, then up into the saltgrass.
   await walk(page, 'ArrowRight', async () => (await world(page))?.areaId === 'stiltmoor');
   await talkThrough(page, async () => true);
-  await walk(page, 'ArrowRight', async () => (await world(page))?.areaId === 'glasswater-flats');
+  await crossStiltmoor(page);
   // The arrival's rival battle (track STORY2) may have paid a prize; wild battles pay nothing.
   const marks = (await play(page))?.marks;
   await walk(page, 'ArrowRight', async () => Number((await world(page))?.x ?? 0) >= 33, 60);

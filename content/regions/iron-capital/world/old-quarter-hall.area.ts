@@ -1,5 +1,6 @@
 /**
  * Old Quarter Hall (track R7): the dark tactical hall, interior and door only. Its trainers and hall master are track T24's; the dais at the north end is where the master will stand. The door opens on old-quarter.
+ * Layout (track TOWNLIFE-iron-capital): a maze of short inner walls, so every approach to the master turns a corner.
  */
 import { defineArea } from '../../../_lib';
 import { ironHallLegend } from './legend';
@@ -12,16 +13,16 @@ export const AREA = defineArea({
   legend: ironHallLegend('dark'),
   ground: [
     '||||||||||||||||||',
-    '|oooooovvvvoooooo|',
-    '|oooooovvvvoooooo|',
-    '|oolooooooooooloo|',
-    '|ooooommmmmmooooo|',
+    '|ooooooovvvvooooo|',
+    '|ooooooovvvvooooo|',
+    '|o||||oooooo||||o|',
     '|oooooooooooooooo|',
-    '|oolooooloooooloo|',
+    '|o||oooo||oooo||o|',
+    '|oooo||oooo||oooo|',
     '|oooooooooooooooo|',
+    '|o||ooooo||oooo|||',
     '|oooooooooooooooo|',
-    '|oooooloooolooooo|',
-    '|oolooooooooooloo|',
+    '|ooo||oooo||ooooo|',
     '|oooooooooooooooo|',
     '|oooooooooooooooo|',
     '|||||||||D||||||||',

@@ -89,6 +89,8 @@ export const AREA = defineArea({
     // NPC-REGION: living NPCs (gifts, the quest, pickups).
     pickup(38, 1, 'mending-salve'),
     pickup(1, 28, 'field-orb', { hidden: true }),
+    // TOWNLIFE-starwell: the herd boy, at the meadow (`./quests.ts`, `./events.ts`).
+    { kind: 'npc', id: 'herd-boy', x: 23, y: 22, facing: 'left' },
   ],
   habitats: [
     { habitatId: 'steppe-road-tallgrass', rect: [4, 4, 14, 9] },

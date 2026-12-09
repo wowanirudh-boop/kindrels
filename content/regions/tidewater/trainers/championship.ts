@@ -11,6 +11,7 @@
 import type { FamilyId, TrainerId } from '../../../../src/contracts/ids';
 import type { TrainerSpot } from './define';
 import { trainer } from './define';
+import { TIDEWATER_LEADER_PLANS } from './leader-plans';
 
 export const TIDEWATER_COUNCIL_TRAINERS: readonly TrainerSpot[] = [
   trainer({
@@ -107,15 +108,20 @@ export const TIDEWATER_CHAMPION: TrainerSpot = trainer({
   rel: [930, 930],
   story: 950,
   ai: 'adaptive',
+  plan: TIDEWATER_LEADER_PLANS.sallow,
   classId: 'tactician',
-  archetype: 'whole-delta',
+  // LEADERS-tidewater: the final exam, "the whole delta". Each authored member plays one hall's
+  // plan: speed control, guard and strike, set-up, status, the defensive wall; with every Call,
+  // held charms and combos from kit 6. The campaign adds two members and spreads the levels
+  // (CHAMP v4, `championSpread`); the ace keeps its position.
+  archetype: 'delta-exam',
   team: [
-    'boughkin@grass-charm',
-    'bowreed@bug-charm',
-    'brazflit@fire-charm',
-    'bullfry@water-charm',
-    'brawlkin@fighting-charm',
-    'bellowpip',
+    'brawlkin@fighting-charm:battle-cry,sweep-kick,current-ram,hold-fast',
+    'boughkin@grass-charm:sticky-sap,leaf-dart,sap-sip,battle-cry',
+    'bullfry@water-charm:hold-fast,gentle-glow,undertow,current-ram',
+    'bowreed@bug-charm:silk-snare,chitter,hold-fast,rivet-tap',
+    'brazflit@fire-charm:kindle,chitter,cinder-flick,leaf-dart',
+    'bellowpip:gentle-glow,stare-down,hold-fast,quick-step',
   ],
   intro: 'Every Kindrel on my team was born somewhere in this delta. So, I hear, was yours.',
   defeat: 'The tide has turned. The delta is yours to keep.',

@@ -44,8 +44,9 @@ export const AREA = defineArea({
       id: 'hall-sign',
       x: 5,
       y: 11,
-      text: 'Saltstair Hall: adaptive.',
+      text: 'Saltstair Hall: adaptation. The master answers every move.',
     },
+    { kind: 'npc', id: 'trial-keeper', x: 10, y: 11, facing: 'left' },
   ],
   spawn: {
     x: 8,

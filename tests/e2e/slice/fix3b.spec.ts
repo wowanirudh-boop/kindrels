@@ -62,6 +62,10 @@ async function burstPress(page: Page): Promise<void> {
 
 /** A pause longer than the gap, on the guard's clock. */
 const pause = (page: Page) => advance(page, GAP_MS + 150);
+/** The talk re-open guard's gap (src/game/ui/kit/burst.ts `TALK_REOPEN_GAP_MS`, FIX-DIALOGUE). */
+const TALK_GAP_MS = 900;
+/** A pause longer than the talk gap, on the guard's clock. */
+const talkPause = (page: Page) => advance(page, TALK_GAP_MS + 150);
 
 async function faceUp(page: Page): Promise<void> {
   await page.keyboard.down('ArrowUp');
@@ -144,7 +148,7 @@ test('Enter on the last line does not open the same NPC again while the burst go
   expect(opened).toBe(1);
   await expect(page.locator('.kr-textbox')).toHaveCount(0);
   // After a pause, Enter talks to the board again.
-  await pause(page);
+  await talkPause(page);
   await page.keyboard.press('Enter');
   await expect(page.locator('.kr-textbox__text')).toContainText('lighthouse');
   expect(pageErrors(page)).toEqual([]);
@@ -197,27 +201,26 @@ test('a purchase needs no acknowledgement: the list comes back on the item', asy
     await page.keyboard.press('Enter');
     await page.waitForTimeout(300);
   }
-  for (let i = 0; i < 40; i++) {
-    if ((await boxText(page))?.includes('What would you like?')) break;
+  // The shop has its own screen (FIX-MENUS): the first item's row takes the focus.
+  const shop = page.locator('[data-slice="shop"]');
+  for (let i = 0; i < 40 && !(await shop.count()); i++) {
     const choices = page.locator('.kr-textbox__choices button');
     if (await choices.count()) await choices.first().click();
     else await page.keyboard.press('Enter');
     await page.waitForTimeout(150);
   }
-  await expect(page.locator('.kr-textbox__text')).toContainText('What would you like?');
-  const items = page.locator('.kr-textbox__choices button');
-  const first = ((await items.first().textContent()) ?? '').split(' · ')[0] as string;
+  await expect(shop).toBeVisible();
+  const items = shop.locator('.kr-shop__row');
+  const first = ((await items.first().locator('.kr-shop__name').textContent()) ?? '').trim();
   const marks = (await play(page))?.marks ?? 0;
-  // Two purchases of the first item: Enter (item), Enter (1), twice. Four presses in all.
+  await expect(items.first()).toBeFocused();
+  // Two purchases of the first item: Enter, twice. No box to acknowledge; the focus stays.
   for (let n = 1; n <= 2; n++) {
     await page.keyboard.press('Enter');
-    await expect(page.locator('.kr-textbox__text')).toContainText('How many?');
-    await page.keyboard.press('Enter');
-    await expect(page.locator('.kr-textbox__text')).toContainText(`You bought 1 ${first}.`);
-    await expect(page.locator('.kr-textbox__text')).toContainText('What would you like?');
+    await expect(page.locator('.kr-toast', { hasText: `You bought 1 ${first}.` }).first()).toBeVisible();
+    await expect(page.locator('.kr-textbox')).toHaveCount(0);
     await expect(items.first()).toBeFocused();
   }
-  await expect(page.locator('.kr-toast').first()).toContainText(`You bought 1 ${first}.`);
   expect((await play(page))?.marks).toBeLessThan(marks);
   await info.attach('shop-after-purchase.png', { body: await page.screenshot(), contentType: 'image/png' });
   await page.keyboard.press('Escape');

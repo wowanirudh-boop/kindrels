@@ -1,5 +1,6 @@
 /**
  * Canal Hall (track R7): the electric hall (T24), interior and door only. Its trainers and hall master are track T24's; the dais at the north end is where the master will stand. The door opens on canal-ward.
+ * Layout (track TOWNLIFE-iron-capital): switchboard counters at the corners and a grid of coil pillars, one live mat lane across.
  */
 import { defineArea } from '../../../_lib';
 import { ironHallLegend } from './legend';
@@ -12,17 +13,17 @@ export const AREA = defineArea({
   legend: ironHallLegend('electric'),
   ground: [
     '||||||||||||||||||',
-    '|oovvvvoooovvvvoo|',
-    '|oovvvvoooovvvvoo|',
+    '|kooooovvvvvooook|',
+    '|kooooovvvvvooook|',
+    '|oolooloooolooloo|',
     '|oooooooooooooooo|',
-    '|ooooooommooooooo|',
-    '|ooooooommooooooo|',
-    '|ooloooommooooloo|',
-    '|ooooooommooooooo|',
-    '|ooooooommooooooo|',
-    '|ooooooommooooooo|',
-    '|ooooooommooooooo|',
+    '|oolooloooolooloo|',
     '|oooooooooooooooo|',
+    '|mmmmmmmmmmmmmmmm|',
+    '|oooooooooooooooo|',
+    '|oolooloooolooloo|',
+    '|oooooooooooooooo|',
+    '|kkooooommooooooo|',
     '|oooooooooooooooo|',
     '|||||||||D||||||||',
   ],

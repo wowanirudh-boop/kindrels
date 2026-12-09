@@ -29,6 +29,10 @@ export const AREA = defineArea({
     '||||||||D|||||||',
   ],
   warps: [{ id: 'entrance', x: 8, y: 13, to: { areaId: 'harrowhaven', warpId: 'hall-door' }, exit: 'up' }],
-  objects: [{ kind: 'sign', id: 'hall-sign', x: 5, y: 11, text: 'Harrowhaven Hall: water and ice weather.' }],
+  objects: [
+    { kind: 'sign', id: 'hall-sign', x: 5, y: 11, text: 'Harrowhaven Hall: water and ice weather.' },
+    // The hall's trial teacher (track LEADERS-fjord, `hall-trials.ts`).
+    { kind: 'npc', id: 'harrow-hall-teacher', x: 10, y: 11, facing: 'left' },
+  ],
   spawn: { x: 8, y: 12, facing: 'up' },
 });

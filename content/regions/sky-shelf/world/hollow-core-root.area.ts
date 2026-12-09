@@ -47,6 +47,8 @@ export const AREA = defineArea({
     { id: 'underside', x: 37, y: 14, to: { areaId: 'undershore', warpId: 'underside-door' }, exit: 'left' },
   ],
   objects: [
+    // TOWNLIFE: the route's story beat (content/regions/sky-shelf/world/townlife.ts).
+    { kind: 'npc', id: 'lost-apprentice', x: 7, y: 12, facing: 'down' },
     { kind: 'dig', id: 'dig-1', x: 26, y: 18 },
     { kind: 'dig', id: 'dig-2', x: 29, y: 20 },
     { kind: 'dig', id: 'dig-3', x: 31, y: 18 },

@@ -15,6 +15,7 @@ import {
   KIT_BY_K,
 } from '../../content/economy/expected';
 import { STARTING_MARKS } from '../../content/economy/prices';
+import { HALL_GRADE_BONUS_PCT } from '../../content/economy/prizes';
 import { ADVANCED_EXCAVATION, STANDARD_EXCAVATION } from '../../content/items/excavation';
 import type { TrainerRole } from '../../src/contracts/trainer';
 import { expectedDigValue, kitCost, LOSS_FLOOR, prizeFor } from '../../src/engine/economy';
@@ -47,7 +48,9 @@ export function economyCurve(run: CurveRun): EconomyRow[] {
     const halls = HALLS_BY_K[k] ?? 0;
     let field = 0;
     for (const [role, n] of Object.entries(FIELD_TRAINERS)) field += prize(role as TrainerRole) * (n ?? 0);
-    const hallIncome = halls * (JUNIORS_PER_HALL * prize('route') + prize('hallMaster'));
+    // Every hall won Masterful (v0.70): the grade bonus as an upper bound.
+    const gradeBonus = Math.floor((prize('hallMaster') * HALL_GRADE_BONUS_PCT) / 100);
+    const hallIncome = halls * (JUNIORS_PER_HALL * prize('route') + prize('hallMaster') + gradeBonus);
     const finds = Math.round(
       EXPECTED_DIGS_PER_REGION * expectedDigValue(k < 5 ? STANDARD_EXCAVATION : ADVANCED_EXCAVATION),
     );

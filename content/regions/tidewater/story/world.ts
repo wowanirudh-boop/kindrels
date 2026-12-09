@@ -13,7 +13,7 @@ import { setFlag, when, withSpeakerNames } from '../../../story/hub/script';
 import { TIDEWATER_HOOKS } from '../world/scripts';
 import { TIDEWATER_SCENE_HOOKS } from './hooks';
 import { speakerName } from './names';
-import { STARTER_GATE, TIDEWATER_SCENES } from './spine';
+import { STARTER_GATE, TIDEWATER_SCENES, TW } from './spine';
 
 /**
  * The region intro (track ENTRY-tidewater), wrapped around the arrival scene at the gate
@@ -116,6 +116,155 @@ function adjust(script: readonly EventCmd[], o: StoryWorldOptions): EventCmd[] {
   );
 }
 
+/**
+ * Route beats (track TOWNLIFE-tidewater): a short scene the first time the player walks through
+ * a spot on each route, so that every leg of the journey shows something of the delta's trouble.
+ * They are not spine scenes. Each plays once (`tidewater-beat-<id>-seen`). They only say lines
+ * and show emotes: no choices and no battles, so they never change what a story run asks of
+ * the player. Each one reads only Tidewater flags.
+ */
+export interface RouteBeat {
+  id: string;
+  areaId: string;
+  rect: Rect;
+  when: FlagExpr;
+  script: readonly EventCmd[];
+}
+
+const note = (...lines: string[]): EventCmd => ({ cmd: 'say', lines });
+const line = (speaker: string, ...lines: string[]): EventCmd => ({ cmd: 'say', speaker, lines });
+const mark = (actor: string, emote = '!'): EventCmd => ({ cmd: 'emote', actor, emote });
+
+export const TIDEWATER_ROUTE_BEATS: readonly RouteBeat[] = [
+  {
+    // Glasswater Flats: the reed-packers' leavings by the lagoon (the gate-reeds quest's witness).
+    id: 'reed-twine',
+    areaId: 'glasswater-flats',
+    rect: [28, 7, 3, 7],
+    when: TW.arrived,
+    script: [
+      note('Snapped reeds float at the lagoon’s edge, tied in bundles with tar twine.'),
+      mark('reed-cutter'),
+      line(
+        'Reed cutter Tam',
+        'Hoy! Those aren’t mine. I cut reeds, I don’t snap them.',
+        'Somebody bundles them out here at night.',
+      ),
+    ],
+  },
+  {
+    // Rootwater Mangrove: hatchlings crossing to the shallows; the nests are fewer every year.
+    id: 'hatchlings',
+    areaId: 'rootwater-mangrove',
+    rect: [12, 14, 3, 4],
+    when: TW.arrived,
+    script: [
+      note('A line of hatchlings waddles across the path, heading for the shallows.'),
+      mark('nest-counter'),
+      line(
+        'Nest counter Juna',
+        'Mind them! Fewer nests every spring, so every one counts.',
+        'Less silt, fewer nests. That’s the sum.',
+      ),
+    ],
+  },
+  {
+    // Fogreed Maze: someone is lost in the reeds (Lantern Market's quest).
+    id: 'humming',
+    areaId: 'fogreed-maze',
+    rect: [0, 22, 3, 2],
+    when: TW.arrived,
+    script: [note('Somewhere deep in the fog, someone is humming. Badly.', 'The reeds swallow the sound.')],
+  },
+  {
+    // Eveningtide Flats: the reed-packers' tracks lead into the customs cellars.
+    id: 'cellar-tracks',
+    areaId: 'eveningtide-flats',
+    rect: [9, 22, 4, 4],
+    when: `${TW.guildMet} && !${TW.orderMet}`,
+    script: [
+      note(
+        'Fresh boot prints in the mud lead down to the old customs house.',
+        'Reed fibres stick in every print.',
+      ),
+    ],
+  },
+  {
+    // Ricegrass Floodplain: the broken dike.
+    id: 'dike-breach',
+    areaId: 'ricegrass-floodplain',
+    rect: [44, 14, 8, 3],
+    when: TW.arrived,
+    script: [
+      note('A stretch of dike lies broken. Behind it, a paddy is still half sea.'),
+      mark('dike-farmer'),
+      line(
+        'Dike farmer Ana',
+        'The spring tide did that. The next one is weeks away.',
+        'Gates or silt, somebody had better decide.',
+      ),
+    ],
+  },
+  {
+    // Headwater Pass: the Ministry measures the meltwater too.
+    id: 'survey-stake',
+    areaId: 'headwater-pass',
+    rect: [30, 12, 3, 3],
+    when: TW.arrived,
+    script: [
+      note('A survey stake stands in the snow, freshly painted: MINISTRY OF WORKS.'),
+      note(
+        'Somebody is measuring how much meltwater reaches the delta.',
+        'A long way up, for a ferry berth.',
+      ),
+    ],
+  },
+  {
+    // Cinderfen: the guild's gate pins, snapped.
+    id: 'gate-pins',
+    areaId: 'cinderfen',
+    rect: [20, 22, 6, 2],
+    when: TW.arrived,
+    script: [
+      note('A cart of kiln-fired gate pins waits for a skiff to the market.'),
+      note('Three are snapped clean through. Too clean for an accident.'),
+    ],
+  },
+  {
+    // Leeward Dunes: the old delta mouth under the sand.
+    id: 'old-mouth',
+    areaId: 'leeward-dunes',
+    rect: [41, 10, 4, 4],
+    when: TW.arrived,
+    script: [
+      note(
+        'An old channel marker leans out of the dune.',
+        'The sea reached this far once. The silt built the land since.',
+      ),
+    ],
+  },
+];
+
+/** The flag a route beat sets when it has played. */
+export const routeBeatSeen = (id: string): string => `tidewater-beat-${id}-seen`;
+
+/** The route beats as world triggers: once each, on walking into the spot. */
+export function tidewaterRouteBeatTriggers(): StoryWorldTrigger[] {
+  return TIDEWATER_ROUTE_BEATS.map((b) => {
+    const seen = routeBeatSeen(b.id);
+    const gate = `(${b.when}) && !${seen}`;
+    return {
+      id: `tidewater-beat-${b.id}`,
+      region: 'tidewater' as const,
+      on: 'enterTile' as const,
+      areaId: b.areaId,
+      rect: b.rect,
+      when: gate,
+      script: [when(gate, [...b.script, setFlag(seen)])],
+    };
+  });
+}
+
 export function tidewaterStoryTriggers(o: StoryWorldOptions = {}): StoryWorldTrigger[] {
   const out: StoryWorldTrigger[] = [];
   TIDEWATER_SCENES.forEach((s, i) => {
@@ -140,5 +289,5 @@ export function tidewaterStoryTriggers(o: StoryWorldOptions = {}): StoryWorldTri
     if (prev && TIDEWATER_SCENE_HOOKS[prev.id] === hookId)
       out.push({ ...base, id: `story-${s.id}-follow`, on: 'flag', expr: gate });
   });
-  return out;
+  return [...out, ...tidewaterRouteBeatTriggers()];
 }

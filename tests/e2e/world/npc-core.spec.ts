@@ -28,9 +28,9 @@ const said = (page: Page) => page.evaluate(() => document.querySelector('.kr-tex
 
 /** Talks to whoever the player faces; returns the first box's text once the dialogue has ended. */
 async function talk(page: Page): Promise<string> {
-  // A player pauses before talking again: the Confirm burst guard (FIX3b, BURST_GAP_MS = 350)
-  // holds Enter back right after a dialogue closes.
-  await page.waitForTimeout(500);
+  // A player pauses before talking again: the re-open guard (FIX3b; FIX-DIALOGUE,
+  // TALK_REOPEN_GAP_MS = 900) holds Enter back right after a dialogue closes.
+  await page.waitForTimeout(1100);
   await page.keyboard.press('Enter');
   await page.waitForSelector('.kr-textbox', SLOW);
   const first = await said(page);

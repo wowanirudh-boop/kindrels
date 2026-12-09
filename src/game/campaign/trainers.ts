@@ -20,6 +20,7 @@ import type { FlagId, RegionId } from '../../contracts/ids';
 import type { TrainerDef } from '../../contracts/trainer';
 import { type CompiledArea, DIR_DELTA, flagsAt, inBounds, TILE_FLAGS } from '../../engine/world/format';
 import { trainerDefeatedFlag } from '../../engine/world/travel';
+import { titledName } from '../battle/describe';
 import { CHALLENGE_LINE, STARTER_FLAG } from '../slice/world';
 import { allHalls, hallOfTrainer, regionPack, regionPacks, type TrainerPlacement } from './regions';
 
@@ -52,20 +53,28 @@ export interface CampaignTrigger {
 /** The area object a trainer stands as: its own NPC, or the world's person it is. */
 export const npcOf = (trainerId: string, p: Pick<TrainerPlacement, 'npcId'>): string => p.npcId ?? trainerId;
 
-export const speakerOf = (t: Pick<TrainerDef, 'title' | 'name'>): string =>
-  t.title ? `${t.title} ${t.name}` : t.name;
+/** The speaker label: the same "<Title> <Name>" the battle screen uses (`titledName`). */
+export const speakerOf = (t: Pick<TrainerDef, 'title' | 'name'>): string => titledName(t);
 
 const NO_PARTNER = 'No partner yet? Come back once a Kindrel has chosen you.';
 
 /**
  * A trainer's challenge (track FIX3a; playtest speedrun-f: talking to Angler Merle started a
- * battle with no warning). The first line says a battle is coming, then the trainer's own intro
- * plays, then the battle starts.
+ * battle with no warning): one box before the battle. Since BATTLE-INTRO it is the trainer's own
+ * intro; the generic `CHALLENGE_LINE` only stands in for a trainer with none. The battle then
+ * opens with its framing line ("<Title> <Name> wants to battle."), so the fight is announced
+ * once in the world and once by the battle, never twice in the world.
  */
 export { CHALLENGE_LINE };
 
+/** The lines of a trainer's challenge box (`challenge`). */
+export function challengeLines(def: Pick<TrainerDef, 'intro'>): string[] {
+  const own = def.intro.join(' ').trim();
+  return [own || CHALLENGE_LINE];
+}
+
 function challenge(speaker: string, def: TrainerDef): Cmd {
-  return { cmd: 'say', speaker, lines: [CHALLENGE_LINE, def.intro.join(' ')] };
+  return { cmd: 'say', speaker, lines: challengeLines(def) };
 }
 
 /** Set once the player has been told how a double battle works (PERFBAL). */

@@ -44,8 +44,9 @@ export const AREA = defineArea({
       id: 'hall-sign',
       x: 5,
       y: 11,
-      text: 'Stepvale Hall: endurance.',
+      text: 'Stepvale Hall: endurance. Outlast a team that heals and lulls.',
     },
+    { kind: 'npc', id: 'trial-keeper', x: 10, y: 11, facing: 'left' },
   ],
   spawn: {
     x: 8,

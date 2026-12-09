@@ -46,4 +46,10 @@ export interface BattleFeatureOptions {
    * illegal and its own view shows its Kindrels without combos, so agents stop offering them.
    */
   comboCap?: number;
+  /**
+   * A side whose Kindrels never drop below 1 HP, whatever the source (a region's practice catch,
+   * track FIX-PROGRESS: an over-levelled partner one-shot the level-2 practice Kindrel every
+   * try, so the practice could never be caught). Absent: no floor.
+   */
+  spareSide?: SideId;
 }

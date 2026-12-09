@@ -133,14 +133,13 @@ export function skipWelcomePractice(page: Page): () => Promise<boolean> {
 
 /**
  * Steps past the growth moments (track UX-W2) when one is on screen: the level-up panel in
- * battle, and after it the new catalog entry, the nickname offer (skipped) and the evolution
- * offer ("Not now"). Returns true when it pressed something.
+ * battle, the catch summary after a catch (FIX-DIALOGUE: Continue, no nickname) and the
+ * evolution offer ("Not now"). Returns true when it pressed something.
  */
 export async function dismissMoments(page: Page): Promise<boolean> {
   const sel = [
     '.kb-grow__panel .kr-btn--primary',
-    '[data-moment="entry-continue"]',
-    '[data-moment="nickname-skip"]',
+    '[data-moment="catch-continue"]',
     '[data-moment="not-now"]',
     '[data-moment="evolved-continue"]',
   ].join(', ');

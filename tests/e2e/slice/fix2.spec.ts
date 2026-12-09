@@ -98,16 +98,15 @@ test('Esc leaves the shop', async ({ page }, info) => {
     await page.keyboard.press('Enter');
     await page.waitForTimeout(300);
   }
-  // The clerk's greeting (its first choice opens the shop) until the shop's own question.
-  for (let i = 0; i < 40; i++) {
-    const text = (await page.locator('.kr-textbox__text').textContent()) ?? '';
-    if (text.includes('What would you like?')) break;
+  // The clerk's greeting (its first choice opens the shop) until the shop screen (FIX-MENUS).
+  const shop = page.locator('[data-slice="shop"]');
+  for (let i = 0; i < 40 && !(await shop.count()); i++) {
     const choices = page.locator('.kr-textbox__choices button');
     if (await choices.count()) await choices.first().click();
     else await page.keyboard.press('Enter');
     await page.waitForTimeout(150);
   }
-  await expect(page.locator('.kr-textbox__text')).toContainText('What would you like?');
+  await expect(shop).toBeVisible();
   const marks = (await play(page))?.marks;
   await page.keyboard.press('Escape');
   await expect(page.locator('.kr-textbox__text')).toContainText('Come back any time', SLOW);

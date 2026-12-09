@@ -8,7 +8,7 @@
 import { captureRegion } from '../../../../contracts/kindrel';
 import { button, h, screen, tabs } from '../../kit';
 import type { ScreenCtx, ScreenView } from '../host';
-import { type Presets, partyLock } from '../model';
+import { kindrelName, type Presets, partyLock } from '../model';
 import { st } from '../strings';
 import { emptySlot, kindrelCard, lockBanner } from '../widgets';
 
@@ -18,7 +18,16 @@ export function teamScreen(ctx: ScreenCtx): ScreenView {
   const lock = partyLock(s.ctx);
   const moving = ctx.state.moving as number | undefined;
   const hall = s.ctx.hallRegion;
+  // Who is being moved, by name (FIX-MENUS; speedrun-tidewater: "Swap here" on every card made
+  // it easy to swap the wrong Kindrel).
+  const movingKin = moving !== undefined ? s.party[moving] : undefined;
+  const movingName = movingKin ? kindrelName(movingKin, model.db) : '';
+  /** After a swap: the slot the moved Kindrel now holds, so the focus follows it. */
+  const landed = ctx.state.landed as number | undefined;
+  delete ctx.state.landed;
 
+  // The lead (track FIX-GUIDANCE): the first Kindrel able to battle is sent out first.
+  const leadIndex = s.party.findIndex((k) => k && k.hp > 0);
   const slots: HTMLElement[] = [];
   for (let i = 0; i < model.partySize; i++) {
     const k = s.party[i];
@@ -29,7 +38,11 @@ export function teamScreen(ctx: ScreenCtx): ScreenView {
     const dim = hall && captureRegion(k) !== hall ? st('team.outsideRegion') : null;
     const moveBtn = button({
       label:
-        moving === i ? st('team.moveCancel') : moving !== undefined ? st('team.moveHere') : st('team.move'),
+        moving === i
+          ? st('team.moveCancel')
+          : moving !== undefined
+            ? st('team.moveHereNamed', { name: movingName })
+            : st('team.move'),
       variant: moving === i ? 'primary' : 'secondary',
       disabledReason: lock?.text ?? null,
       onPress: () => {
@@ -37,8 +50,12 @@ export function teamScreen(ctx: ScreenCtx): ScreenView {
         else if (moving === i) delete ctx.state.moving;
         else {
           delete ctx.state.moving;
+          ctx.state.landed = i;
           const r = model.swapParty(moving, i);
-          if (!r.ok) host.toast(r.error.text, 'warn');
+          if (!r.ok) {
+            delete ctx.state.landed;
+            host.toast(r.error.text, 'warn');
+          }
           return;
         }
         ctx.redraw();
@@ -49,6 +66,7 @@ export function teamScreen(ctx: ScreenCtx): ScreenView {
       key: `open-${i}`,
       dimReason: dim,
       ready: model.canEvolve(k),
+      lead: i === leadIndex,
       onPress: () => void host.open('kindrel', { uid: k.uid }),
       extra: [
         moveBtn,
@@ -146,11 +164,34 @@ export function teamScreen(ctx: ScreenCtx): ScreenView {
         ? h('p', { class: 'kr-note' }, st('team.hallNote', { region: st(`region.${hall}`) }))
         : h('span', { hidden: true }),
       moving !== undefined
-        ? h('p', { class: 'kr-note', role: 'status' }, st('team.moveHint'))
-        : h('span', { hidden: true }),
+        ? h(
+            'p',
+            { class: 'kr-note', role: 'status' },
+            movingName ? st('team.moveHintNamed', { name: movingName }) : st('team.moveHint'),
+          )
+        : s.party.length > 1
+          ? h('p', { class: 'kr-note', dataset: { note: 'lead' } }, st('team.leadNote'))
+          : h('span', { hidden: true }),
       tabEl,
     ],
   });
   const first = el.querySelector<HTMLElement>('.kr-tcard__main') ?? undefined;
-  return { el, ...(first ? { initial: first } : {}) };
+  const focus =
+    landed !== undefined
+      ? (el.querySelector<HTMLElement>(`[data-key="open-${landed}"]`) ?? undefined)
+      : undefined;
+  return {
+    el,
+    ...(first ? { initial: first } : {}),
+    ...(focus ? { focus } : {}),
+    // Back (Esc, B) while moving cancels the move instead of leaving the screen.
+    ...(moving !== undefined
+      ? {
+          onCancel: () => {
+            delete ctx.state.moving;
+            ctx.redraw();
+          },
+        }
+      : {}),
+  };
 }

@@ -1,4 +1,5 @@
-/** Sunspire's mending house (track WD-CANOPY): the shared interior from `content/_lib/services.ts`. */
-import { defineArea, mendingHouseArea } from '../../../_lib';
+/** Sunspire's mending house (track TOWNLIFE-canopy): the town's own room, planned in `./rooms.ts`. */
+import { defineArea } from '../../../_lib';
+import { SUNSPIRE_CARE } from './rooms';
 
-export const AREA = defineArea(mendingHouseArea({ town: 'sunspire', regionId: 'canopy', name: 'Sunspire' }));
+export const AREA = defineArea(SUNSPIRE_CARE);

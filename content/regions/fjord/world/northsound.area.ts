@@ -1,46 +1,57 @@
 /**
- * Northsound (track R4): the championship venue, at the head of the fjord. The arena is the
- * walled yard at the north; its gate faces the main street. The doubles hall stands to the west.
- * The harbour to the south is closed to boats.
+ * Northsound (track R4; laid out again by track TOWNLIFE-fjord): the championship town at the
+ * head of the fjord, the region's venue. The black-sand road comes in from the west to the market
+ * plaza; from there a paved avenue hung with bunting runs north to the arena gate and south down
+ * to the ferry pier. The doubles hall sits on the east terrace above the plaza, the mending house
+ * on the west terrace, and the quay with its herring racks along the water.
  */
-import { defineArea, withServices } from '../../../_lib';
+import { defineArea } from '../../../_lib';
 import { pickup } from '../../../_lib/pickups';
-import { FJORD_LEGEND } from './legend';
+import { fjordTownLegend } from './legend';
 
-const TOWN = defineArea({
+const door = (id: string, x: number, y: number, areaId: string) => ({
+  id,
+  x,
+  y,
+  to: { areaId, warpId: 'entrance' },
+  exit: 'down' as const,
+});
+
+export const AREA = defineArea({
   id: 'northsound',
   regionId: 'fjord',
   kind: 'venue',
   name: 'Northsound',
   climate: 'coast',
-  legend: FJORD_LEGEND,
+  // Festival plum roofs for championship town.
+  legend: fjordTownLegend(0x7a3a6a),
   ground: [
     '############################################',
     '############################################',
-    '#####..##...##LLLLLLLLLLLLLLLL#.#.#####.####',
-    '##............LooooooooooooooL............##',
-    '##.LLLLLLLLL..LoooooUUUUoooooL...HHHHH....##',
-    '##.LLLLLLLLL..LoooooUUUUoooooL...HHHHH....##',
-    '##.LLLLLLLLL..LooooooooooooooL...HHHHH....##',
-    '##.LLLLLLLLL..LooooooooooooooL...HHHHH....##',
-    '##.LLLLLLLLL..LooooooooooooooL............##',
-    '##.LLLLDLLLL..LooooooooooooooL............##',
-    '##....._......LLLLLLLgggLLLLLL............##',
-    '##....._.............___..................##',
-    '____________________________________________',
-    '____________________________________________',
-    '____________________________________________',
-    '____________________________________________',
-    '##........................................##',
-    '##..HHHHH...HHHHH.................HHHHH...##',
-    '##..HHHHH...HHHHH.................HHHHH...##',
-    '##..HHHHH...HHHHH.................HHHHH...##',
-    '##........................................##',
-    '##................====....................##',
-    '##~~~~~~~~~~~~~~~~====~~~~~~~~~~~~~~~~~~~~##',
-    '##~~~~~~~~~~~~~~~~====~~~~~~~~~~~~~~~~~~~~##',
-    '##~~~~~~~~~~~~~~~~====~~~~~~~~~~~~~~~~~~~~##',
-    '##~~~~~~~~~~~~~~~~====~~~~~~~~~~~~~~~~~~~~##',
+    '##............LLLLLLLLLLLLLLLL............##',
+    '##........HHH>LooooooooooooooL>.LLLLLLLLL.##',
+    '##........HHH>LoooooUUUUoooooL>.LLLLLLLLL.##',
+    '##..111111HHH>LoooooUUUUoooooL>.LLLLLLLLL.##',
+    '##..111111...>LooooooooooooooL>.LLLLLLLLL.##',
+    '##..111111...>LooooooooooooooL>.LLLLDLLLL.##',
+    '##..115111...>LooooooooooooooLeeeeeeeeeeee##',
+    '##...._......>LooooooooooooooLee..........##',
+    '##...._.......LLLLLLLgggLLLLLLee....HHHHH.##',
+    '##...._............<eeee<.....ee....HHHHH.##',
+    '______________eeeeeeeeeeeeeeee............##',
+    '______________eeeeeeeeeeeeeeee............##',
+    '______________eeeeeeeeeeeeeeee............##',
+    '______________eeeeeeeeeeeeeeee............##',
+    '##.HHHHH.HHHH.......eeee..HHH.ee.33333HHH.##',
+    '##.HHHHH.HHHH......<eeee<.HHH.ee.33333HHH.##',
+    '##.HHDHH.HHHH.......eeee..HHH.ee.33333HHH.##',
+    '##......F.F.F......<eeee<.....ee.33533....##',
+    '##_________________.eeee.eeeeeeeeeeeeeeeee##',
+    '##_________________======_________________##',
+    '##~~~~~~~~~~~~~~~~~======~~~~~~~~~~~~~~~~~##',
+    '##~~~~~~~~~~~~~~~~~======~~~~~~~~~~~~~~~~~##',
+    '##~~~~~~~~~~~~~~~~~======~~~~~~~~~~~~~~~~~##',
+    '##~~~~~~~~~~~~~~~~~======~~~~~~~~~~~~~~~~~##',
     '############################################',
     '############################################',
   ],
@@ -48,23 +59,23 @@ const TOWN = defineArea({
     '                                            ',
     '                                            ',
     '                                            ',
-    '                                            ',
-    '   rrrrrrrrr                     rrrrr      ',
-    '   rrrrrrrrr                     rrrrr      ',
-    '   rrrrrrrrr                     rrrrr      ',
-    '   rrrrrrrrr                                ',
-    '   rrrrrrrrr                                ',
-    '                                            ',
+    '          rrr                               ',
+    '          rrr                               ',
+    '    222222                                  ',
+    '    222222                                  ',
+    '    222222                                  ',
     '                                            ',
     '                                            ',
-    '                                            ',
+    '                                    rrrrr   ',
     '                                            ',
     '                                            ',
     '                                            ',
     '                                            ',
-    '    rrrrr   rrrrr                 rrrrr     ',
-    '    rrrrr   rrrrr                 rrrrr     ',
-    '    rrrrr                         rrrrr     ',
+    '                                            ',
+    '   rrrrr rrrr             rrr    44444rrr   ',
+    '   rrrrr rrrr             rrr    44444rrr   ',
+    '                                 44444      ',
+    '                                            ',
     '                                            ',
     '                                            ',
     '                                            ',
@@ -75,27 +86,46 @@ const TOWN = defineArea({
     '                                            ',
   ],
   warps: [
-    { id: 'hall-door', x: 7, y: 9, to: { areaId: 'northsound-hall', warpId: 'entrance' }, exit: 'down' },
+    { id: 'hall-door', x: 36, y: 7, to: { areaId: 'northsound-hall', warpId: 'entrance' }, exit: 'down' },
+    door('mending-door', 6, 8, 'northsound-mending-house'),
+    door('store-door', 35, 19, 'northsound-store'),
+    door('bracket-door', 5, 18, 'northsound-bracket'),
   ],
   seams: [{ edge: 'left', areaId: 'basalt-flats', offset: 0, range: [12, 16] }],
   objects: [
-    { kind: 'sign', id: 'town-sign', x: 2, y: 11, text: 'Northsound. Head of the fjord.' },
-    { kind: 'sign', id: 'arena-sign', x: 19, y: 11, text: 'Northsound Arena: the championship.' },
-    { kind: 'sign', id: 'hall-sign', x: 9, y: 10, text: 'Northsound Hall: doubles.' },
-    // Townsfolk (track ENTRY-fjord). The mending house (red roof) and the store (blue roof)
-    // are stamped on below (track WD-fjord).
-    { kind: 'npc', id: 'ferry-pilot', x: 19, y: 21, facing: 'up' },
-    { kind: 'npc', id: 'arena-fan', x: 25, y: 11, facing: 'left' },
-    { kind: 'npc', id: 'herring-seller', x: 8, y: 20, facing: 'up', wander: { radius: 2 } },
-    { kind: 'npc', id: 'council-watcher', x: 40, y: 11, facing: 'left', wander: { radius: 1 } },
-    { kind: 'npc', id: 'bracket-keeper', x: 28, y: 17, facing: 'up' },
-    { kind: 'npc', id: 'net-weaver', x: 30, y: 20, facing: 'down', wander: { radius: 2 } },
+    { kind: 'sign', id: 'town-sign', x: 3, y: 11, text: 'Northsound. Head of the fjord.' },
+    { kind: 'sign', id: 'arena-sign', x: 25, y: 11, text: 'Northsound Arena: the championship.' },
+    { kind: 'sign', id: 'hall-sign', x: 38, y: 8, text: 'Northsound Hall: doubles.' },
+    {
+      kind: 'sign',
+      id: 'mending-house-sign',
+      x: 7,
+      y: 9,
+      text: 'Northsound mending house. Free rest for every Kindrel.',
+    },
+    {
+      kind: 'sign',
+      id: 'store-house-sign',
+      x: 36,
+      y: 20,
+      text: 'Northsound store. Orbs, salves and charms.',
+    },
+    {
+      kind: 'sign',
+      id: 'bracket-sign',
+      x: 6,
+      y: 19,
+      text: 'Bracket office. Results of every championship since the first.',
+    },
+    { kind: 'npc', id: 'ferry-pilot', x: 22, y: 24, facing: 'down' },
+    { kind: 'npc', id: 'arena-fan', x: 26, y: 12, facing: 'left' },
+    { kind: 'npc', id: 'herring-seller', x: 9, y: 20, facing: 'up', wander: { radius: 1 } },
+    { kind: 'npc', id: 'council-watcher', x: 16, y: 11, facing: 'left' },
+    { kind: 'npc', id: 'bracket-keeper', x: 15, y: 16, facing: 'up' },
+    { kind: 'npc', id: 'net-weaver', x: 28, y: 21, facing: 'down', wander: { radius: 1 } },
     // NPC-REGION: living NPCs and pickups.
-    { kind: 'npc', id: 'cheer-sol', x: 35, y: 14, facing: 'down' },
-    pickup(39, 2, 'remedy-tonic', { hidden: true }),
+    { kind: 'npc', id: 'cheer-sol', x: 27, y: 14, facing: 'down' },
+    pickup(40, 2, 'remedy-tonic', { hidden: true }),
   ],
-  spawn: { x: 3, y: 12, facing: 'right' },
+  spawn: { x: 2, y: 13, facing: 'right' },
 });
-
-/** The mending house and the store (track WD-fjord, `content/_lib/services.ts`). */
-export const AREA = withServices(TOWN, { care: { x: 33, y: 4 }, store: { x: 12, y: 16 } });

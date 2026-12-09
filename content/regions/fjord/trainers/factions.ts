@@ -16,8 +16,14 @@
  * 2-against-1 doubles (§3.6 formats); the doctrine biases are the story's (none of these two
  * regional factions forces evolution, so stages follow the story position).
  */
-import { type AreaId, factionId } from '../../../../src/contracts/ids';
-import { m, type PlacedTrainer, placed, trainer } from './define';
+import {
+  type AreaId,
+  type CallId,
+  type FamilyId,
+  factionId,
+  type MoveId,
+} from '../../../../src/contracts/ids';
+import { m, mk, type PlacedTrainer, placed, trainer } from './define';
 
 /** The story beats faction battles sit at: an area and a story position. */
 export const FJORD_FACTION_BEATS = {
@@ -138,7 +144,7 @@ export const FJORD_FACTION_TRAINERS: readonly (PlacedTrainer & { beat: FjordFact
     role: 'factionAdmin',
     relLevel: [500, 520],
     aiProfile: 'strategist',
-    members: [m('kirkskate'), m('limbopus'), m('kavespin'), m('newtflick')],
+    members: [m('limbopus'), m('kavespin'), m('leerpine'), m('newtflick')],
     intro: ['This church drowned because nobody listened.', 'I will not drown with it. Come on, then.'],
     defeat: ['Go up to the beacon. Hale is waiting for you.'],
     after: ['Hale is up at the beacon. Talk to her before you fight.'],
@@ -151,14 +157,30 @@ export const FJORD_FACTION_TRAINERS: readonly (PlacedTrainer & { beat: FjordFact
     role: 'factionLeader',
     relLevel: [620, 640],
     classId: 'tactician',
-    aiProfile: 'adaptive',
+    aiProfile: 'counterSpecialist',
+    archetype: 'pivoting',
+    plan: {
+      archetype: 'pivot',
+      lead: 'lindhelm' as FamilyId,
+      winCondition: ['kvalfin', 'leamling'] as FamilyId[],
+      keyMoves: ['regal-poise', 'numbing-pulse'] as MoveId[],
+      switchRule: 'pivot',
+      keyCalls: ['withdraw'] as CallId[],
+      counter: 'Do not chase her switches: use strong neutral moves, and set up while she pivots.',
+    },
     members: [
-      m('leamling'),
-      m('lindhelm'),
-      m('kvalfin'),
-      m('firnfinch', 'firnlammer'),
-      m('lithgaze'),
-      m('lampip'),
+      mk('lindhelm', {
+        moves: ['forge-hammer', 'ancestral-blast', 'plate-up', 'crushing-hug'],
+      }),
+      mk('leamling', {
+        form: 'leamstorm',
+        moves: ['coil-lash', 'ancestral-blast', 'numbing-pulse', 'jolt-dash'],
+      }),
+      mk('kvalfin', {
+        moves: ['breaker-slam', 'crag-crash', 'regal-poise', 'hold-fast'],
+      }),
+      mk('lithgaze', { form: 'lithmurk', moves: ['venom-dose', 'blight-pulse', 'goad', 'crag-crash'] }),
+      mk('lampip', { moves: ['dawn-ray', 'radiant-mend', 'breaker-slam', 'hold-fast'] }),
     ],
     intro: ['I held the title at Northsound once. I gave it back.', 'Show me why you still want it.'],
     defeat: ['You fight like they chose you.', 'Maybe they did.'],
@@ -226,7 +248,7 @@ export const FJORD_FACTION_TRAINERS: readonly (PlacedTrainer & { beat: FjordFact
     role: 'factionAdmin',
     relLevel: [460, 490],
     aiProfile: 'defensive',
-    members: [m('kuprapede'), m('leadwart'), m('zincoil'), m('leycoil')],
+    members: [m('kuprapede'), m('leycoil'), m('ridgetusk'), m('loamsnout')],
     intro: ['The company feeds this town. The mine stays open.'],
     defeat: ['Tallow will not like it. Neither do I, now.'],
     after: ['I’ll send the Kindrels up for a soak in Steamholt. They earned it.'],

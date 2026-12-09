@@ -118,6 +118,14 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'cliff-sign', x: 19, y: 11, text: 'The shelf above needs a hooked line.' },
     // Track ENTRY-tidewater: a traveller with tips.
     { kind: 'npc', id: 'pass-hiker', x: 14, y: 37, facing: 'right' },
+    // TOWNLIFE-tidewater: somebody is measuring the meltwater that reaches the delta.
+    {
+      kind: 'sign',
+      id: 'survey-stake',
+      x: 33,
+      y: 13,
+      text: 'A survey stake, freshly painted: MINISTRY OF WORKS. MELT FLOW. A depth is chalked on it: 42.',
+    },
     // NPC-REGION: living NPCs and pickups (track NPC-REGION).
     pickup(2, 29, 'deep-salve'),
     pickup(42, 17, 'remedy-tonic', { hidden: true }),

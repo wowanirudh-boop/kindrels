@@ -16,6 +16,7 @@ import {
 import {
   CANOPY_AREAS,
   CANOPY_HALL_AREAS,
+  CANOPY_HOME_AREAS,
   CANOPY_REGION,
   CANOPY_SERVICE_AREAS,
 } from '../../../content/regions/canopy/region';
@@ -76,7 +77,7 @@ const walkable = (a: CompiledArea) => a.flags.filter((f) => (f & TILE_FLAGS.SOLI
 describe('the Canopy Ruins areas', () => {
   it('compiles the hub and every region area', () => {
     expect(OWN.map((a) => a.meta.id).sort()).toEqual(
-      [...CANOPY_AREAS, ...CANOPY_HALL_AREAS, ...CANOPY_SERVICE_AREAS].sort(),
+      [...CANOPY_AREAS, ...CANOPY_HALL_AREAS, ...CANOPY_SERVICE_AREAS, ...CANOPY_HOME_AREAS].sort(),
     );
     expect(area('campus').meta.regionId).toBe('hub');
   });
@@ -88,7 +89,7 @@ describe('the Canopy Ruins areas', () => {
     expect(kinds('route')).toBe(8);
     expect(kinds('underground')).toBe(3);
     expect(kinds('hall')).toBe(6);
-    expect(kinds('interior')).toBe(CANOPY_SERVICE_AREAS.length);
+    expect(kinds('interior')).toBe(CANOPY_SERVICE_AREAS.length + CANOPY_HOME_AREAS.length);
     expect(CANOPY_REGION.venueArea).toBe('sunspire');
     expect(area('sunspire').meta.kind).toBe('venue');
   });

@@ -13,6 +13,7 @@ import { storeId } from '../../../_lib/services';
 import { sideQuest } from '../../../_lib/sideQuest';
 import { hallWon, react, type TownTrigger, townsfolkFor } from '../../../_lib/townsfolk';
 import type { InteractTrigger } from '../../../hub/world/scripts';
+import { TOWN_QUEST_FOLK, TOWN_QUESTS } from './quests';
 import { STORE_REGULAR } from './store-regular';
 
 export const STARWELL_TRIGGERS: readonly InteractTrigger[] = [
@@ -1151,7 +1152,8 @@ export const WELL_READING_QUEST = sideQuest('starwell', {
   reward: { item: 'dune-orb', qty: 5 },
   after: [['I’m digging by the old palms now.', 'Damp sand already. Damp is a start.']],
 });
-export const STARWELL_QUESTS = [WELL_READING_QUEST.quest];
+/** Every Starwell side quest: the well reading and the town quests (`./quests.ts`). */
+export const STARWELL_QUESTS = [WELL_READING_QUEST.quest, ...TOWN_QUESTS];
 
 export const STARWELL_NPC_LIFE: readonly TownTrigger[] = [
   ...WELL_READING_QUEST.triggers,
@@ -1208,4 +1210,86 @@ export const STARWELL_NPC_LIFE: readonly TownTrigger[] = [
     qty: 3,
     after: [['Astra types come out on clear nights.', 'Up here, every night is clear.']],
   }),
+  // TOWNLIFE-starwell: the town quests' givers and stops (`./quests.ts`), and the people in the
+  // new interiors and at the route scenes (`./events.ts`).
+  ...TOWN_QUEST_FOLK,
+  T.folk('wayspring-spring-house', 'spring-elder', 'Old Mother Agathe', [
+    ['Sixty dry years I’ve scratched on that stone.', 'Never one as low as this.'],
+    ['My daughter keeps the spring now. Mirela.', 'She’s out by the basin, fretting.'],
+  ]),
+  T.folk('wayspring-spring-house', 'house-cat-keeper', 'Grandson Pim', [
+    ['Gran says the spring sings when it’s full.', 'I’ve never heard it sing.'],
+  ]),
+  T.folk(
+    'oasis-rest-well-house',
+    'well-apprentice',
+    'Apprentice Sela',
+    react(
+      { lines: [['I read the gauge at dawn and the keeper reads it again at noon.', 'It never goes up.']] },
+      {
+        flag: GUARDIAN_CALMED,
+        emote: '!',
+        lines: [['It went up! A finger’s width!', 'I read it three times.']],
+      },
+    ),
+  ),
+  T.folk('canyonmouth-rope-hall', 'guild-tallyman', 'Tallyman Corbin', [
+    ['Every rock the wall sheds, we chalk up.', 'The board ran out of room in spring.'],
+  ]),
+  T.folk('canyonmouth-rope-hall', 'practice-climber', 'Climber Wen', [
+    ['Practice wall. Same holds as the slot canyon.', 'Mind you, those holds don’t fall off.'],
+  ]),
+  T.folk(
+    'grassreach-lamp-workshop',
+    'wick-trimmer',
+    'Wick trimmer Aldo',
+    react(
+      {
+        lines: [['The clock’s shadow tells us when to light up.', 'It’s been late all season. So have we.']],
+      },
+      {
+        flag: GUARDIAN_CALMED,
+        lines: [['The clock is catching up. Two minutes slow now.', 'One day, none.']],
+      },
+    ),
+  ),
+  T.folk('fogwharf-lighthouse', 'bell-ringer', 'Bell ringer Morwen', [
+    ['When the fog comes in, I ring. When it lifts, I ring again.', 'In between, I count airships.'],
+    ['Forty this year, all heading inland.', 'Not one ever came down at a harbour.'],
+  ]),
+  T.folk('starwell-chart-room', 'chart-copyist', 'Copyist Felix', [
+    [
+      'I copy the old charts before the paper fails.',
+      'The vault has the originals. Some are older than the dome.',
+    ],
+  ]),
+  T.folk('salt-lake-shore', 'wagon-driver', 'Driver Yusuf', [
+    ['Duneward’s wagons need new axles every move.', 'And we move a lot, now.'],
+  ]),
+  T.folk(
+    'ember-fields',
+    'blast-lookout',
+    'Lookout Dunn',
+    react(
+      { lines: [['I shout before every charge. That’s the whole job.', 'Loud voice, good eyes.']] },
+      {
+        flag: GUARDIAN_CALMED,
+        lines: [['No charges now. Nothing to shout about.', 'Strange. I quite miss it.']],
+      },
+    ),
+  ),
+  T.folk(
+    'observatory-range',
+    'line-surveyor',
+    'Surveyor Ilse',
+    react(
+      {
+        lines: [['A stake every hundred paces, all the way to the crater rim.', 'My knees hate this line.']],
+      },
+      {
+        flag: STORY_DONE,
+        lines: [['The charter uses our line. Every stake of it.', 'My knees say it was worth it.']],
+      },
+    ),
+  ),
 ];

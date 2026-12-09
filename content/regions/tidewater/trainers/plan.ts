@@ -22,7 +22,7 @@ export interface AreaPlan {
 /** The six halls in story order: hall id, building area, story position, master band position. */
 export const TIDEWATER_HALL_ORDER = [
   { hallId: 'tidewater-hall-stiltmoor', areaId: 'stiltmoor-hall', story: 100, master: [170, 180] },
-  { hallId: 'tidewater-hall-upriver-mill', areaId: 'upriver-mill-hall', story: 250, master: [320, 340] },
+  { hallId: 'tidewater-hall-upriver-mill', areaId: 'upriver-mill-hall', story: 250, master: [360, 370] },
   { hallId: 'tidewater-hall-lantern-market', areaId: 'lantern-market-hall', story: 400, master: [420, 440] },
   { hallId: 'tidewater-hall-saltreach', areaId: 'saltreach-hall', story: 550, master: [520, 540] },
   { hallId: 'tidewater-hall-headwater', areaId: 'headwater-hall', story: 700, master: [620, 640] },
@@ -37,7 +37,7 @@ export const TIDEWATER_AREA_PLAN: Readonly<Record<string, AreaPlan>> = {
   'ricegrass-floodplain': { story: [100, 300], level: [150, 260] },
   'rootwater-mangrove': { story: [100, 300], level: [150, 260] },
   'upriver-mill': { story: [150, 300], level: [200, 280] },
-  'upriver-mill-hall': { story: [250, 250], level: [260, 340] },
+  'upriver-mill-hall': { story: [250, 250], level: [260, 370] },
   'drowned-catacombs': { story: [150, 500], level: [200, 380] },
   'eveningtide-flats': { story: [250, 750], level: [250, 620] },
   'fogreed-maze': { story: [250, 450], level: [280, 380] },

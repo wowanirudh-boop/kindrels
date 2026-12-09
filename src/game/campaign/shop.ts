@@ -36,8 +36,60 @@ import type { WorldUi } from '../world/systems/ui';
 /** The shop's speaker in the dialogue box. */
 export const SHOP_SPEAKER = 'Shop';
 
-/** How many of an item one pick buys. */
+/** How many of an item one pick buys (the dialogue-box shop, used where no screen is given). */
 const AMOUNTS = [1, 5] as const;
+
+/** The most of one item the shop screen buys at once (FIX-MENUS: a quantity of 1–99). */
+export const SHOP_MAX_QTY = 99;
+
+/** The most of an item at `price` the player can buy now: 1–99, or 0 when one is too dear. */
+export function maxBuyable(price: number, marks: number): number {
+  if (price <= 0) return SHOP_MAX_QTY;
+  return Math.max(0, Math.min(SHOP_MAX_QTY, Math.floor(marks / price)));
+}
+
+/** The shop screen's sections, in this order (FIX-MENUS: a flat list of about 40 buttons). */
+export const SHOP_SECTIONS = [
+  { id: 'healing', title: 'Healing', kinds: ['healing'] },
+  { id: 'orbs', title: 'Orbs', kinds: ['orb'] },
+  { id: 'held', title: 'Battle items', kinds: ['held'] },
+  { id: 'catalysts', title: 'Evolution catalysts', kinds: ['catalyst'] },
+  { id: 'manuals', title: 'Move manuals', kinds: ['manual'] },
+] as const;
+
+export interface ShopSection {
+  id: string;
+  title: string;
+  lines: ShopLine[];
+}
+
+/** Groups the stock into sections by item kind; kinds no section names go under "Other". */
+export function shopSections(g: Pick<SliceGame, 'db'>, lines: readonly ShopLine[]): ShopSection[] {
+  const kindOf = (l: ShopLine) => g.db.items.get(l.id)?.kind as string | undefined;
+  const named = new Set<string>(SHOP_SECTIONS.flatMap((s) => [...s.kinds]));
+  const out: ShopSection[] = SHOP_SECTIONS.map((s) => ({
+    id: s.id,
+    title: s.title,
+    lines: lines.filter((l) => (s.kinds as readonly string[]).includes(kindOf(l) ?? '')),
+  }));
+  out.push({ id: 'other', title: 'Other', lines: lines.filter((l) => !named.has(kindOf(l) ?? '')) });
+  return out.filter((s) => s.lines.length > 0);
+}
+
+/** What the shop screen needs from the game; buying stays here, in `runShop`. */
+export interface ShopScreenModel {
+  sections: ShopSection[];
+  marks(): number;
+  /** How many the bag holds. */
+  owned(id: ItemId): number;
+  /** Buys `count`; null when done, else why not. */
+  buy(id: ItemId, count: number): string | null;
+  /** The item to focus first (the last one bought). */
+  initial?: ItemId;
+}
+
+/** Opens the shop screen; resolves with what the player chose to do next. */
+export type ShopScreen = (m: ShopScreenModel) => Promise<'sell' | 'done'>;
 
 export interface ShopLine {
   id: ItemId;
@@ -169,7 +221,7 @@ async function runSell(g: SliceGame, ui: Pick<WorldUi, 'say' | 'choose' | 'toast
       SHOP_SPEAKER,
       [`${line.name}. How many?`],
       [
-        ...amounts.map((a) => (a === most && a > 1 ? `All ${a}` : `${a}`) + ` for ${a * line.each} marks`),
+        ...amounts.map((a) => `${a === most && a > 1 ? `All ${a}` : `${a}`} for ${a * line.each} marks`),
         'Back',
       ],
       amounts.length, // Cancel (Esc) is Back
@@ -217,7 +269,11 @@ export function boughtLine(count: number, name: string): string {
  * at once with the new balance and the focus on the item just bought, so one more purchase of it
  * is Confirm, Confirm.
  */
-export async function runShop(g: SliceGame, ui: Pick<WorldUi, 'say' | 'choose' | 'toast'>): Promise<void> {
+export async function runShop(
+  g: SliceGame,
+  ui: Pick<WorldUi, 'say' | 'choose' | 'toast'>,
+  screen?: ShopScreen,
+): Promise<void> {
   // The flags object is shared with the script engine, so it is set in place (as `SliceGame` does).
   const flags = g.flags.get() as Record<string, boolean | number>;
   if (flags[MARKS_INTRO_FLAG] !== true) {
@@ -227,6 +283,10 @@ export async function runShop(g: SliceGame, ui: Pick<WorldUi, 'say' | 'choose' |
   }
   const lines = shopLines(g);
   const tier = townTierFor(Math.min(8, Math.max(0, g.k())), 0);
+  if (screen) {
+    await runShopScreen(g, ui, screen, lines, tier);
+    return;
+  }
   let note = '';
   let last: number | undefined;
   for (;;) {
@@ -273,5 +333,48 @@ export async function runShop(g: SliceGame, ui: Pick<WorldUi, 'say' | 'choose' |
     const bought = boughtLine(count, line.name);
     ui.toast(bought);
     note = `${bought} `;
+  }
+}
+
+/** The error line for a failed purchase. */
+const buyError = (reason: string): string =>
+  reason === 'cannotAfford' ? 'You don’t have enough marks for that.' : 'Sorry, that’s not for sale.';
+
+/**
+ * The shop on its own screen (FIX-MENUS): sections, a quantity of 1 up to what the player can
+ * afford (at most 99), the balance and what the bag holds. "Sell finds" runs selling in the
+ * dialogue box and comes back; Done (or Cancel) ends with the clerk's goodbye.
+ */
+async function runShopScreen(
+  g: SliceGame,
+  ui: Pick<WorldUi, 'say' | 'choose' | 'toast'>,
+  screen: ShopScreen,
+  lines: readonly ShopLine[],
+  tier: number,
+): Promise<void> {
+  const sections = shopSections(g, lines);
+  for (;;) {
+    const next = await screen({
+      sections,
+      marks: () => g.marks(),
+      owned: (id) => g.items()[id] ?? 0,
+      buy: (id, count) => {
+        const def = g.db.items.get(id);
+        const line = lines.find((l) => l.id === id);
+        if (!def || !line) return buyError('notStocked');
+        const r = buy(g.wallet.get(), g.items(), def, count, tier, shopPrices(g));
+        if (!r.ok) return buyError(r.reason);
+        g.wallet.set(r.wallet);
+        g.setItems(r.inventory);
+        ui.toast(boughtLine(count, line.name));
+        return null;
+      },
+    });
+    if (next === 'sell') {
+      await runSell(g, ui);
+      continue;
+    }
+    await ui.say(SHOP_SPEAKER, ['Thanks! Come back any time.']);
+    return;
   }
 }
