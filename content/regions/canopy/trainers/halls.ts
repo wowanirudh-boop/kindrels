@@ -78,7 +78,7 @@ const rootfallMaster = trainer({
     m('meltbead', { difficulties: HM }),
     m('lyngdrone', { difficulties: HM }),
     m('mazemite', { difficulties: MO }),
-    m('fifecada', { difficulties: MO }),
+    m('mortwig', { difficulties: MO }),
   ],
   plan: {
     archetype: 'pivot',
