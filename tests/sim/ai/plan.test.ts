@@ -5,14 +5,15 @@
  * the right moment, and a trainer without a plan plays exactly as before.
  */
 import { describe, expect, it } from 'vitest';
-import type { BattleKindrel, SideView, TurnCommand } from '../../../src/contracts/battle';
+import type { BattleAction, BattleKindrel, SideView, TurnCommand } from '../../../src/contracts/battle';
 import type { FormDef } from '../../../src/contracts/form';
-import type { FamilyId, FormId } from '../../../src/contracts/ids';
+import type { FamilyId, FormId, MoveId } from '../../../src/contracts/ids';
 import type { AiTier, TrainerPlan } from '../../../src/contracts/trainer';
 import {
   basicPlanAction,
   createAiAgent,
   PLAN_VALUE,
+  planBonus,
   planReplacementBonus,
   resolvePlan,
 } from '../../../src/engine/ai';
@@ -76,6 +77,22 @@ describe('plan-aware AI (LEADERS-CORE)', () => {
     expect(basicPlanAction(resolvePlan(RAIN, DATA.moves, formsFor(['setter'])), rainy, 0)).toBeNull();
   });
 
+  it('renews its weather on the last turn it lasts, not before', () => {
+    const agent = planned(2, RAIN, ['setter', 'sweeper']);
+    // A bulky foe: no single hit decides the turn, so the plan's weather is worth keeping up.
+    const wall = () => kindrelOf(`wall${foeN++}`, ['normal'], ['shoulder-bump'], { base: 120 });
+    const { view } = spot(agent, [setter(), sweeper()], [wall(), wall()]);
+    agent.observe?.([
+      { kind: 'turnStart', turn: 1 },
+      { kind: 'weather', weather: 'rain', turns: 5 },
+    ] as never);
+    const at = (turn: number): SideView => ({ ...view, field: { ...view.field, weather: 'rain', turn } });
+    const early = agent.chooseTurn(at(3), { turn: 3, slots: [0] } as never, createRng(1).fork('t'));
+    expect(firstMove(early)).not.toBe('rain-chant');
+    const last = agent.chooseTurn(at(5), { turn: 5, slots: [0] } as never, createRng(1).fork('t'));
+    expect(firstMove(last)).toBe('rain-chant');
+  });
+
   it('lays its hazard on turn 1 against a full team, and not when the foe has no one left to come in', () => {
     const plan: TrainerPlan = {
       archetype: 'hazards',
@@ -136,6 +153,24 @@ describe('plan-aware AI (LEADERS-CORE)', () => {
       foe: { ...view.foe, active: view.foe.active.map((f) => (f ? { ...f, hpPct: 30 } : f)) },
     };
     expect(planReplacementBonus(r, worn, sweeperView, bench)).toBe(PLAN_VALUE.REPLACE_CLEANUP);
+  });
+
+  it('braces the win condition in proportion to its knockout risk', () => {
+    const forms = formsFor(['sweeper']);
+    const r = resolvePlan({ archetype: 'setupSweeper', winCondition: [fam('sweeper')] }, DATA.moves, forms);
+    const { view } = spot(planned(2, undefined, []), [sweeper()], [foe()], { calls: ['brace' as never] });
+    const out = { hpLossPct: [[40], [0]], faintChance: [[0.5], [0]] } as never;
+    const ctx = { view, me: 0 as const, plan: r, data: DATA };
+    const move: BattleAction = { kind: 'move', slot: 0, moveId: 'undertow' as MoveId };
+    const plain = planBonus(ctx, view, { actions: [move] }, out, { cpValue: 4 });
+    const braced = planBonus(
+      ctx,
+      view,
+      { actions: [move], call: { callId: 'brace' as never, target: { side: 0, slot: 0 } } },
+      out,
+      { cpValue: 4 },
+    );
+    expect(braced - plain).toBeCloseTo(PLAN_VALUE.BRACE_WINCON * 0.5);
   });
 
   it('a trainer without a plan gets no plan term anywhere', () => {

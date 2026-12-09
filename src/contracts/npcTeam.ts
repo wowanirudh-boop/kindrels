@@ -16,6 +16,8 @@ export interface NpcTeam {
   /** The mechanical class, from the kit tier that unlocks class perks. */
   classId?: ClassId;
   callIds: CallId[];
+  /** Start CP added in battle (`SideSetup.cpBonus`); a Master planned trainer's extra Call. */
+  cpBonus?: number;
   items: Partial<Record<ItemId, number>>;
   /** Expertise points seeded on every member, and the types they were seeded against. */
   expertisePoints: number;
