@@ -106,8 +106,8 @@ describe('hall masters grow 3, 3, 6, 6, 8, 8 within each region (v0.72)', () => 
 const PINNED_BY_DIFFICULTY: Readonly<Record<Difficulty, ReadonlySet<string>>> = {
   casual: new Set([]),
   normal: new Set([]),
-  hard: new Set(['terrace', 'starwell', 'fjord', 'canopy']),
-  master: new Set(['terrace', 'starwell', 'fjord', 'canopy']),
+  hard: new Set(['terrace', 'starwell', 'fjord']),
+  master: new Set(['terrace', 'starwell', 'fjord']),
 };
 
 describe('hall master sizes per difficulty (v0.76)', () => {
