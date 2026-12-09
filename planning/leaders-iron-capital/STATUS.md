@@ -41,6 +41,28 @@ Other rows: tier 4 with a random team is 63–80% for the halls and Kael, and 37
 - First pass, my own harness (tier 1 masher with Calls; random team for both): 2 of 9 met both targets. Notes in git history.
 - The integrator's convention (tier 4 counter-picks; a masher without Calls or items) moved most leaders inside the targets once they were made stronger.
 
+## Hard and Master content-only shortfall closed (integ-w38 @ 14715202)
+
+planning/difficulty/STATUS.md's table put Iron Capital's whole shortfall before the first hall: on Master 28 three-Kindrel battles, on Hard 16. Nine Hard and Master trainers with six Kindrels each now stand on the four roads that lead to Foundry Hall (`trainers/hard.ts`). Bigger teams halve the count: 4 are on Hard and Master, and 5 more on Master only. They sit at band position 200–230, just under the hall-1 master; on Hard (×1.05) and Master (×1.10) that is near each hall's floor. Fewer were measured and fell short: 4 + 4 leaves Master's first hall 9 levels short, and 5 + 3 leaves it 1 level short.
+
+| Trainer | Road (story position) | Difficulties | Team |
+|---|---|---|---|
+| Branka, furnace veteran | smelter-road (50) | Hard, Master | eavehang, lodestride, nivisnout, thatchgeck, thrasaur, turrivet |
+| Ctibor, shift boss | harvest-lane (80) | Hard, Master | eavehang, lodestride, tombcarp, trellshade, fenstilt, fieldbore |
+| Dagmar, tram inspector | depot-row (100) | Hard, Master | lodestride, nivisnout, spurbrawl, tapermoth, trellshade, eeriefoal |
+| Emmerich, rail welder | slagfield (150) | Hard, Master | nivisnout, spurbrawl, thatchgeck, fenstilt, fieldbore, illumite |
+| Frida, scrap dealer | smelter-road (50) | Master | spurbrawl, tapermoth, thatchgeck, thrasaur, lithgaze, lunspur |
+| Gustl, ironmonger | harvest-lane (80) | Master | spurbrawl, tapermoth, zoltpillar, fenstilt, orbwade, scaldwade |
+| Hanka, slag raker | depot-row (100) | Master | spurbrawl, tapermoth, fieldbore, ryefawn, slinkpaw, sunpray |
+| Ignaz, bellows hand | slagfield (150) | Master | tapermoth, thatchgeck, eeriefoal, illumite, scaldwade, seedgaze |
+| Jarka, rivet foreman | smelter-road (50) | Master | tapermoth, thatchgeck, fenstilt, ryefawn, silkchime, tanglewisp |
+
+- **Arrivals** (`tools/balance/xpflow.ts`, seed 2026-12-09). Content-only, Hard: every hall from 282 against Metal's ace 284 up to 324 against Fire's 319, all at or above ace − 4. Master: 294 against 297, up to 338 against 334. The natural runs stay within the Solid limit at every hall. Casual and Normal are untouched.
+- **Tiles.** Each stands beside a wall at the road's edge, reachable, blocking nothing, at least five steps from any other trainer (the region's placement test).
+- **Teams.** Built from the region's least-used families, excluding any family a two-Kindrel Iron Capital team fields. No team overlaps another by half on any difficulty. Every family stays at or under 12 counted as every check counts it: all members of every trainer in the packs, plus Terrace's and Sky Shelf's Hard routes kept outside them. Iron Capital's overlap count stays under its baseline on every difficulty.
+- **no-grind.** Iron Capital's four `MISSES` (hard natural, hard content, master natural, master content) are removed; all four cases pass.
+- One failure on the merged tree is not Iron Capital's: `tests/sim/regions/starwell/difficulty.test.ts` (outcrag 15 > 14). integ-w38 @ 14715202 fails it without this change.
+
 ## DIFFICULTY's engine merged (integ-w38 @ c072c45e)
 
 The builder now reads `difficulties`. Changes for its checks:

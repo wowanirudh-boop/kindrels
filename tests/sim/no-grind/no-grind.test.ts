@@ -114,14 +114,10 @@ describe('the arrival checks on every difficulty', () => {
   // remove your pin when your region passes. A miss is never tuned away here.
   const MISSES: ReadonlySet<string> = new Set([
     'hard natural sky-shelf',
-    'hard natural iron-capital',
     'hard natural terrace',
     'hard content sky-shelf',
-    'hard content iron-capital',
     'master natural sky-shelf',
-    'master natural iron-capital',
     'master content sky-shelf',
-    'master content iron-capital',
   ]);
   const naturalOk = (xs: readonly HallArrival[]) => {
     for (const a of xs) {
