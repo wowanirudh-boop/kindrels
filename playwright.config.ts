@@ -15,7 +15,10 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: CI,
   retries: CI ? 1 : 0,
-  workers: CI ? 2 : undefined,
+  // One worker per CI job: each worker runs the whole game with software WebGL, and two of them on a
+  // small runner starved each other (tests that take 20-30 s locally ran past 60 s). The desktop
+  // project is split into more shards instead (.github/workflows/ci.yml).
+  workers: CI ? 1 : undefined,
   timeout: 60_000,
   expect: { timeout: 10_000 },
   reporter: CI ? [['list'], ['github']] : [['list']],
