@@ -1,5 +1,22 @@
 # Track NO-GRIND: status
 
+## Latest: integrator ruling (05:30 IST) tried — no setting passes the existing tests; build stays at 25%
+
+Ruling: build the owner's 50% floor with trainer factor 1.25 and active share 0.6 (bench 0.3); the arrival-level check's window becomes "from 4 levels under the master's ace to the Solid limit over it" (an integrator ruling on the owner's "near the hall ace's level"); if curve1 fails at 0.6, try 0.7 or 0.65; if nothing passes, keep 25% and report.
+
+With floor 0.5 and factor 1.25, measured on the game's own rules:
+
+| Active share | Arrival window (−4 … Solid limit) | Mean over ace | Masterful | curve1 naive player: first hall within 2 tries (route losses) |
+|---|---|---|---|---|
+| 0.6 | **passes** (worst under: −4) | 5.1% | 43 | tidewater 95.0% (3.63), terrace 100% (4.87), **starwell 81.7% (4.72)**, fjord 86.7% (4.30), canopy 90.0% (1.40) |
+| 0.65 | fails: Terrace Saltstair 74 vs ace 60 | 6.5% | 40 | tidewater 98.3%, terrace 100%, **starwell 86.7% (4.58)**, fjord 86.7%, canopy 95.0% |
+| 0.7 | fails: Tidewater Headwater 34/25, Cinderfen 39/30, Terrace Saltstair 76/60 | 8.1% | 38 | tidewater 96.7%, terrace 100%, starwell 91.7% but **route losses 4.32** (limit 4), fjord 88.3%, canopy 95.0% |
+
+`tests/sim/balance/starwell-first-hall.test.ts` requires ≥ 87% within two tries and ≤ 4 route losses a run: it fails at every setting. The arrival window needs an active share of 0.6 or less, curve1 needs 0.7 or more (and 0.7 still breaks the route-loss limit). The cause is the same as before: lowering the active share cuts the XP an under-levelled first-time player needs as much as the XP that over-levels a focused one.
+
+So the build keeps the 25% floor, factor 1.5 and active share 1. The arrival check keeps its "never under the ace" window, which the 25% build meets; the ruled −4 window is noted for when the 50% floor is built. Options not tried (outside the ruling): ease Starwell's first leg again (the content ease from commit 28078fd: rope hand 130–160, mason 140–170, which took Starwell from 86.7% to 93.3% and route losses to 3.55 under the earlier rule) together with active share 0.6; or exempt the first region's first leg from the active-share cut.
+
+
 ## Latest: the 50% floor with other levers — no combination passes; build stays at 25%
 
 The integrator asked to build the owner's 50% floor and meet the arrival-level check with other levers: (a) `TRAINER_XP_FACTOR` 1.5 → 1.25 or 1.0, (b) a smaller stall step, (c) a lower bench share, (d) less to the ace, more to the bench. Searched with the floor at 0.5 (`setFlowParams` in `tools/balance/xpflow.ts`; 78 combinations): trainer factor 1.5 / 1.35 / 1.25 / 1.1 / 1.0; step max(2, L/20), max(1, L/30), max(1, L/40); active share 1 / 0.95 / 0.9 / 0.85 / 0.8 / 0.75 / 0.7 / 0.65 / 0.6; bench share 0.2 / 0.3 / 0.5.

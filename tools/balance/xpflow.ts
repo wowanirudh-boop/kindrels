@@ -33,7 +33,6 @@ import {
   levelStep,
   RELATIVE_XP_CAP,
   RELATIVE_XP_EXPONENT,
-  TRAINER_XP_FACTOR,
   type XpPosition,
   xpReward,
 } from '../../src/engine/progression/xp/xp';
@@ -113,6 +112,10 @@ export function flowStep(level: number): number {
   return flowParams ? stepOf(flowParams, level) : levelStep(level);
 }
 
+/** v0.12's trainer factor and active share, for the `legacy` rule (v0.70 tuned them to 1.25 and 0.6). */
+export const V012_TRAINER_XP_FACTOR = 1.5;
+export const V012_ACTIVE_XP_SHARE = 1;
+
 /** One reward under `rule`. */
 export function rewardUnder(
   rule: XpRule,
@@ -131,7 +134,7 @@ export function rewardUnder(
   const num =
     BigInt(baseXp(recipientLevel)) *
     BigInt(Math.round(foeYield * 1000)) *
-    BigInt(Math.round((trainerOwned ? TRAINER_XP_FACTOR : 1) * 1000)) *
+    BigInt(Math.round((trainerOwned ? V012_TRAINER_XP_FACTOR : 1) * 1000)) *
     BigInt(Math.round(share * 1000)) *
     BigInt(m);
   const den = 10n ** 15n;
@@ -160,13 +163,11 @@ function award(
   const order = [...team].sort((a, b) => b.level - a.level || (a.id < b.id ? -1 : 1));
   const active = new Set(order.slice(0, foes.length >= 2 ? 2 : 1).map((m) => m.id));
   return team.map((m) => {
-    const custom = rule === 'current' && flowParams;
+    const activeShare = rule === 'legacy' ? V012_ACTIVE_XP_SHARE : (flowParams?.active ?? ACTIVE_XP_SHARE);
     const share = active.has(m.id)
-      ? custom
-        ? (flowParams?.active ?? ACTIVE_XP_SHARE)
-        : ACTIVE_XP_SHARE
-      : custom
-        ? (flowParams?.bench ?? bench)
+      ? activeShare
+      : rule === 'current' && flowParams
+        ? flowParams.bench
         : bench;
     let xp = 0;
     for (const f of foes) xp += rewardUnder(rule, m.level, f.level, f.yield, trainer, share);
