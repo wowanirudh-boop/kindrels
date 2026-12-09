@@ -92,7 +92,6 @@ const SPECS: HallSpec[] = [];
       team: [
         plan('ridgetusk', ['jagged-ground', 'quicksand-trap', 'fault-line', 'steady-breath'], 'sight-lens'),
         plan('scrapmutt', ['bulwark-plating', 'plate-up', 'steady-breath', 'fault-line'], 'bark-vest'),
-        plan('sablepinch', ['goad', 'crushing-hug', 'magnetic-lance', 'plate-up'], 'thrift-knot'),
         plan('turrivet', ['plate-up', 'steady-breath', 'crushing-hug', 'permafrost-maul'], 'breath-bead'),
         plan('lodestride', ['plate-up', 'steady-breath', 'pulsar-burst', 'crystal-ray'], 'focus-prism'),
       ],
@@ -201,7 +200,6 @@ const SPECS: HallSpec[] = [];
       team: [
         plan('tinsbill', ['numbing-pulse', 'quick-step', 'arc-lance', 'dawn-ray'], 'breath-bead'),
         plan('ohmbarb', ['numbing-pulse', 'coil-lash', 'jolt-dash', 'static-hum'], 'bark-vest'),
-        plan('tanglewisp', ['numbing-pulse', 'jolt-dash', 'phantom-surge', 'umbral-wave'], 'calm-pendant'),
         plan('thrumbit', ['swarm-signal', 'jolt-dash', 'surge-ram', 'husk-breaker'], 'weighted-band'),
         plan('conduray', ['quicksand-trap', 'arc-lance', 'jolt-dash', 'bedrock-pulse'], 'focus-prism'),
       ],
@@ -553,6 +551,8 @@ const SPECS: HallSpec[] = [];
         ),
         plan('sablepinch', ['dig-in', 'stare-down', 'magnetic-lance', 'umbral-wave']),
         plan('impkin>impshade', ['sneer', 'grapple-throw', 'shade-swipe', 'frost-lance'], 'bark-vest'),
+        plan('tanglewisp>tanglemurk', ['sneer', 'goad', 'umbral-wave', 'arc-lance']),
+        plan('ulubell>ulushroud', ['dim-thoughts', 'fade-out', 'mind-spike', 'soul-siphon']),
         plan('slinkpaw', ['cheap-shot', 'ambush-maul', 'stare-down', 'iron-stance'], 'weighted-band'),
       ],
       archetype: 'pivoting',
@@ -673,6 +673,8 @@ const SPECS: HallSpec[] = [];
         plan('tuskpup>tuskfloe', ['riptide-rush', 'frost-lance', 'all-in-rush', 'bulwark-plating']),
         plan('shockbarb', ['surge-ram', 'mountain-breaker', 'all-in-rush', 'storm-call']),
         plan('sheenink', ['mind-spike', 'deluge-beam', 'pulsar-burst', 'tidal-mend']),
+        plan('orbwade', ['star-alignment', 'hold-fast', 'nebula-ray', 'deluge-beam']),
+        plan('illumite', ['lumen-ward', 'radiant-mend', 'dawn-ray', 'quicksand-trap']),
         plan('shoalgill', ['deluge-beam', 'locust-storm', 'echo-burst', 'bulwark-plating']),
       ],
       ladder: 40,
