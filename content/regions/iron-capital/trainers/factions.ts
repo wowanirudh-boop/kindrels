@@ -21,8 +21,9 @@ import {
   rivalId,
   type TrainerId,
 } from '../../../../src/contracts/ids';
-import type { TrainerDef, TrainerRole } from '../../../../src/contracts/trainer';
-import { type AiProfile, CLASS, type MemberSpec, spot, type TrainerSpot, trainer } from './common';
+import type { TrainerDef, TrainerPlan, TrainerRole } from '../../../../src/contracts/trainer';
+import { type AiProfile, CLASS, type MemberSpec, plan, spot, type TrainerSpot, trainer } from './common';
+import { leaderPlan } from './plans';
 
 export const DOMINION: FactionId = factionId('dominion');
 
@@ -78,6 +79,7 @@ interface Grunt {
   format: BattleFormat;
   team: MemberSpec[];
   ai?: AiProfile;
+  plan?: TrainerPlan;
   intro: string;
   defeat: string;
   after?: string;
@@ -256,8 +258,18 @@ const KAEL = dominion({
   rel: [760, 790],
   s: 850,
   format: 'singles',
-  ai: 'strategist',
-  team: ['scrapmutt', 'sablepinch', 'jaspling>jaspermaw', 'lodestride', 'threnwhelp', 'turrivet'],
+  ai: 'disruptor',
+  // Plan (LEADERS-iron-capital): Call-driven. Heavy, costly moves kept swinging by Rally, Brace
+  // on the turn the player swings, Disrupt on the player's big move, Withdraw out of bad trades.
+  team: [
+    plan('scrapmutt', ['bulwark-plating', 'piston-drive', 'fault-line', 'steady-breath'], 'bark-vest'),
+    plan('sablepinch', ['goad', 'quicksand-trap', 'eclipse-rend', 'forge-hammer'], 'thrift-knot'),
+    plan('jaspling>jaspermaw', ['tyrant-crush', 'skyrend-dive', 'ambush-maul', 'hoard-guard'], 'breath-bead'),
+    plan('lodestride', ['pulsar-burst', 'magma-surge', 'crystal-ray', 'plate-up'], 'focus-prism'),
+    plan('threnwhelp', ['hollowing-gaze', 'skyrend-dive', 'wraith-raid', 'regal-poise'], 'sight-lens'),
+    plan('turrivet', ['piston-drive', 'crushing-hug', 'plate-up', 'steady-breath'], 'weighted-band'),
+  ],
+  plan: leaderPlan('ic-dominion-marshal-kael'),
   intro: 'You read the ledger aloud. Good. Now show me the strength to make the city listen.',
   defeat: 'You fought well. I note it. I have planned for this, too.',
 });
