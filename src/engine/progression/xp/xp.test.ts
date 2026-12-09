@@ -5,6 +5,8 @@ import {
   addXp,
   BENCH_XP_SHARE,
   baseXp,
+  HALL_MASTER_XP_MEMBERS,
+  hallMasterXp,
   levelStep,
   OVERLEVEL_XP_FLOOR,
   overLevelFactor,
@@ -135,6 +137,18 @@ describe('XP rewards (creatures-progression §3.3)', () => {
     expect(xpReward({ ...base, share: 0 })).toBe(0);
     expect(xpReward({ ...base, foeYield: 1.25 })).toBe(150);
     expect(() => xpReward({ ...base, share: 0.3333 })).toThrow(RangeError);
+  });
+});
+
+describe('hall-master XP (v0.72 team sizes)', () => {
+  it('pays an eight-member master as if it fielded six, and smaller masters in full', () => {
+    expect(HALL_MASTER_XP_MEMBERS).toBe(6);
+    expect(hallMasterXp(800, 8)).toBe(600);
+    expect(hallMasterXp(801, 8)).toBe(601); // 600.75, halves up
+    expect(hallMasterXp(600, 6)).toBe(600);
+    expect(hallMasterXp(300, 3)).toBe(300);
+    expect(hallMasterXp(0, 8)).toBe(0);
+    expect(() => hallMasterXp(-1, 8)).toThrow(RangeError);
   });
 });
 
