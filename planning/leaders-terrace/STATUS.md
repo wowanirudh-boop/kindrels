@@ -118,7 +118,14 @@ Run at k = 1 (the band the balance harness plays the Terrace at), 24 paired batt
 5. **Hold Fast.** Both the NPC and the tier-4 player overuse Hold Fast (hundreds of uses per few battles in traces). Plans here avoid it as a key move except for Ropehang. That is for the AI owner.
 6. **The council** was left to LEADERS-CORE (its plans apply to the Terrace council unchanged).
 
-`npm run check` on the v0.72 head: lint, layers, purity and name scan pass. Tests: 5765 passed, 47 expected failures, 3 failed:
-- `tests/sim/no-grind/no-grind.test.ts`: Saltstair arrives 1 level over the Solid limit (above).
-- `tests/sim/regions/terrace/validators.test.ts` ("pass the engine's hall rules"): `HALL_LEADER_TEAM_MIN` is still 4 for the 3-member masters (above; LEADERS-CORE asked).
-- `tools/budget/budget.test.ts` ("meets the transfer budgets"): times out at 5 s in this container, alone as well. That test is not touched by this track and reads no Terrace data.
+
+## Resolved on integ-w37 (integrator, 2026-12-09)
+
+The three failures reported above are resolved on `claude/integ-w37` (e47c032f), now merged here:
+- **Engine minimum:** the hall-leader minimum is now 3 (LEADERS-CORE). The Terrace validators case passes.
+- **Team-size check:** the shared size check is now `tests/sim/trainers/hall-master-ladder.test.ts` (3, 3, 6, 6, 8, 8), and Terrace is unpinned there. The old eight check is gone.
+- **No-grind:** NO-GRIND capped hall-master XP at six members. Saltstair is back within the Solid limit, and Masterful is 42 of 47.
+
+The art budget timeout did not recur.
+
+`npm run check` on the final commit: 356 files, 5797 tests passed, 46 expected failures (4 of them this track's open masher cases: Stepvale, Mistcloister, Saltstair, champion), 0 failed.
