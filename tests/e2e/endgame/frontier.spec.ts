@@ -69,10 +69,18 @@ test('the Loan Ladder: a loaned team fights, then a swap or a new draw', async (
   expect(await kept(page)).toEqual(before);
   if (e?.last?.winner === 0) {
     expect(e.facilities['horizon-spire-loan']?.streak).toBe(1);
-    await page.locator('[data-endgame="loan-take"]').first().click();
+    // The draw is random. Take a Kindrel whose name is not on the loaned team yet when there is
+    // one, so the swap shows in the team line; a family the team already has can only replace its
+    // own slot, which leaves the line as it was.
+    const takes = page.locator('[data-endgame="loan-take"]');
+    const names = (await takes.allTextContents()).map((l) => l.replace(/^Take /, '').trim());
+    const fresh = names.findIndex((n) => !(team0 ?? '').includes(n));
+    await takes.nth(Math.max(0, fresh)).click();
     const give = page.locator('[data-endgame="loan-give"]:not([aria-disabled="true"]):not([disabled])');
     await give.first().click();
-    await expect(team).not.toHaveText(team0 ?? '');
+    const taken = names[Math.max(0, fresh)] ?? '';
+    await expect(team).toContainText(taken);
+    if (fresh >= 0) await expect(team).not.toHaveText(team0 ?? '');
     await expect(page.locator('[data-endgame="loan-take"]')).toHaveCount(0);
     await expect(page.locator('[data-endgame="loan-next"]')).toContainText('Battle 2 of 4');
   } else {
