@@ -473,7 +473,7 @@ export const STARWELL_MASTER: TrainerDef = applyDifficultyContent(
       'jemscope',
       'jotquoll',
       'chasmole@chasmseer',
-      'clackpip',
+      'clackpip@clacknova',
       'glimbush',
     ],
     intro: 'The roof is open and the stars are watching. Show them something worth seeing.',

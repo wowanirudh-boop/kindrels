@@ -119,7 +119,7 @@ Base: `claude/integ-w38` c072c45e (DIFFICULTY's milestone 1 merged: the engine f
 | Nightwatch | Gravebat → Jinxnip (Ghost); Leerpine → Gnawchick@gnawcondor (Normal/Poison, 532 over Leersable's 528 after v0.77) |
 | Fogwharf | none: no stronger Water or Electric form at this story position fits under the family caps |
 | Ember | none: Fire must stay half, and its Fire members are already the strongest non-legendary Fire forms |
-| Starwell Dome | Glimbush → Heedkit@heedwatch (Normal/Astra); Clackpip took Heedkit's Normal slot (v0.77) |
+| Starwell Dome | Glimbush → Heedkit@heedwatch (Normal/Astra); Clackpip@clacknova took Heedkit's Normal slot (v0.77) |
 | Moreno | Irnscute → Zincoil (Bug/Metal) |
 | Champion | none: the champion's expansion to eight (`championTeam`) counts the authored six, so a seventh authored member left it fielding seven and was read as an added member (`tests/sim/competition/championTeam.test.ts`). The engine's Hard and Master changes (levels, stages, moves) still apply. |
 
@@ -172,7 +172,7 @@ The first picks (Rivglim, Threnwhelp, Jagscale, Usnipede) would have taken those
 
 **Failing tests fixed with content:**
 - Nightwatch alternate: see the alternates table.
-- The Dome's tier-4 counter row (0.625 on the CI sample after v0.77) is fixed by Clackpip (Metal/Astra) replacing Heedkit in the Normal team, which changes the counter team the harness picks. The CI sample now reads 0.875; a 32-run check on another seed reads 0.84, with the masher at 0.06. Astra stays five of eight.
+- The Dome's tier-4 counter row (0.625 on the CI sample after v0.77) is fixed by Clackpip@clacknova (Metal/Astra, pinned to the catalog branch) replacing Heedkit in the Normal team, which changes the counter team the harness picks. The CI sample now reads 0.75 (masher 0); a 32-run check on another seed reads 0.94 (masher 0.125). Astra stays five of eight.
 - The champion's masher now loses in the CI sample (v0.77 raised its finals). Its case moves from an expected failure to `MASHER_MEETS`.
 
 ## Checks
