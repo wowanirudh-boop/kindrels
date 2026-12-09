@@ -97,17 +97,31 @@ async function giveCrestManuals(
   speaker: string | undefined,
 ): Promise<number> {
   const { game: g, ui } = d;
-  let given = 0;
+  const names: string[] = [];
   for (const id of manualsDueForCrests(crestCount(g.flags.get()))) {
     const def = g.db.items.get(id as ItemId);
     if (!def || countOf(g.items(), def.id) > 0) continue;
     g.setItems(addItem(g.items(), def.id, 1));
-    given++;
-    await ui.say(speaker, [
-      `Take this as well: ${def.name}. Teach it from the Bag to any Kindrel that can learn it.`,
-    ]);
+    names.push(def.name);
   }
-  return given;
+  // One box for every manual given (FIX-DIALOGUE; speedrun-first-wilds: a save catching up
+  // heard one box per manual, about ten in a row).
+  if (names.length === 1)
+    await ui.say(speaker, [
+      `Take this as well: ${names[0]}. Teach it from the Bag to any Kindrel that can learn it.`,
+    ]);
+  else if (names.length > 1)
+    await ui.say(speaker, [
+      `Take these as well: ${listNames(names)}. Teach them from the Bag to any Kindrel that can learn them.`,
+    ]);
+  return names.length;
+}
+
+/** "A, B and C". */
+function listNames(names: readonly string[]): string {
+  return names.length < 2
+    ? (names[0] ?? '')
+    : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
 }
 
 /** `campaign.hall { hall }`: a hall master's battle, in order, with the hall party. */

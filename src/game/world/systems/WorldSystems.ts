@@ -81,9 +81,13 @@ import {
 } from '../../../engine/world/traversal';
 import { afterDialogue } from '../../ui/kit/burst';
 import { resetScenes, sceneBegin, sceneEnd } from '../../ui/seenLines';
+
 import { type BattleLauncherPort, WILD_RULES_PRESET } from './launcher';
 import { pickupFlag } from './pickupFlag';
 import type { WorldUi } from './ui';
+
+/** `lastTalk` when the re-open guard covers every object (`holdTalk`). */
+const ANY_TALK = '*';
 
 /** What the systems need from the scene. */
 export interface WorldHost {
@@ -297,6 +301,16 @@ export class WorldSystems {
 
   /** The object whose dialogue Confirm opened last (`area/object`). */
   private lastTalk: string | null = null;
+
+  /**
+   * The Confirm burst that read the last box of a scene the world did not start from an object
+   * (a whiteout's wake at the healer) opens nothing until the player pauses (FIX-DIALOGUE;
+   * speedruns fjord and first-wilds: a stray Enter replayed the healer facing the player).
+   */
+  holdTalk(): void {
+    this.lastTalk = ANY_TALK;
+    afterDialogue.hold();
+  }
 
   busy(): boolean {
     return this.busyCount > 0 || this.scripts.running;
@@ -524,7 +538,8 @@ export class WorldSystems {
     // The Confirm burst that closed this object's dialogue does not open it again (FIX3b: Enter on
     // the healer's last line started the speech over); a pause, or another object, does.
     const key = obj ? `${area.meta.id}/${obj.id}` : null;
-    if (key !== null && key === this.lastTalk && !afterDialogue.pass()) return;
+    if (key !== null && (key === this.lastTalk || this.lastTalk === ANY_TALK) && !afterDialogue.pass())
+      return;
     if (obj && this.scripts.interact(area.meta.id, obj.id) > 0) {
       this.lastTalk = key;
       // The re-open guard counts from the script's end (FIX-DIALOGUE; see `during`).

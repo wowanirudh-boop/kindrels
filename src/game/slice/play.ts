@@ -426,6 +426,9 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
             await ui?.say(greet.speaker, [...greet.lines]);
             s.scripts.setFlag(WAKE_GREETED_FLAG as FlagId, true);
           }
+          // The player wakes facing the healer: the presses that read these boxes do not start the
+          // healer's own lines (FIX-DIALOGUE).
+          s?.holdTalk();
           systems?.requestSave();
         } finally {
           waking = false;
