@@ -45,7 +45,7 @@ import type {
   TurnCommand,
 } from '../../../src/contracts/battle';
 import type { FamilyDef } from '../../../src/contracts/form';
-import { type RegionId, TYPE_IDS, type TypeId } from '../../../src/contracts/ids';
+import type { RegionId, TypeId } from '../../../src/contracts/ids';
 import type { NpcTeam } from '../../../src/contracts/npcTeam';
 import type { AiTier, Difficulty, TrainerDef } from '../../../src/contracts/trainer';
 import { makeBeliefs } from '../../../src/engine/ai';
@@ -55,7 +55,7 @@ import { expectedDamage } from '../../../src/engine/battle/view';
 import { maxHpOf } from '../../../src/engine/progression/kindrel/create';
 import { combine32, createRng, deriveSeed, fnv1a32 } from '../../../src/engine/rng';
 import { buildNpcTeam } from '../../../src/engine/trainers';
-import { hallOfTrainer, regionPacks } from '../../../src/game/campaign/regions';
+import { hallOfTrainer } from '../../../src/game/campaign/regions';
 import { REGION_BY_K, regionFamilies } from '../../../tools/balance/difficulty';
 import { outcome, play, Tally } from '../../../tools/balance/sims';
 import { agent, BALANCE_DATA, balanceSetup, battleRoster, npcTeam } from '../../../tools/balance/teams';
@@ -244,29 +244,6 @@ function playerPool(k: number, def: TrainerDef): FamilyDef[] {
   return visited.length >= 12 ? visited : regionFamilies(REGION_BY_K[k] as RegionId);
 }
 
-/**
- * The families a prepared player can bring (the counter team): for a hall master, every family
- * with a form in the region's catalog (the Kindrels catchable there, which the hall admits), not
- * only those whose home is the region; otherwise the same pool as the random team.
- */
-function counterPool(k: number, def: TrainerDef): FamilyDef[] {
-  const base = playerPool(k, def);
-  if (def.role !== 'hallMaster' || def.regionId === 'global') return base;
-  const cat = regionPacks().get(def.regionId)?.catalog;
-  if (!cat) return base;
-  const forms = new Set<string>([...cat.exclusive, ...cat.shared]);
-  const inCatalog = FAMILIES.filter(
-    (f) =>
-      f.forms.some((id) => forms.has(id)) &&
-      f.forms.every((id) => {
-        const form = CONTENT.forms.get(id);
-        return form !== undefined && !form.legendary && form.index <= 800;
-      }),
-  );
-  const seen = new Set(inCatalog.map((f) => f.id));
-  return [...inCatalog, ...base.filter((f) => !seen.has(f.id))];
-}
-
 /** The types a family shows at a story position: its first stage early (below 400‰), else its last. */
 function familyTypes(f: FamilyDef, storyPos: number): readonly TypeId[] {
   const forms = f.forms.map((id) => CONTENT.forms.get(id)).filter((x) => x !== undefined);
@@ -277,87 +254,34 @@ function familyTypes(f: FamilyDef, storyPos: number): readonly TypeId[] {
   return pick.types;
 }
 
-/** At most this many counter-picked families share one type, so a party of eight covers its threats. */
-export const COUNTER_TYPE_CAP = 3;
-/** Bonus per foe member for a family of a type the trainer's plan names as its counter. */
-export const COUNTER_HINT_BONUS = 1;
-/** Bonus per foe attack type a family is immune to. */
-export const COUNTER_IMMUNITY_BONUS = 0.5;
-
-export interface CounterOptions {
-  /** Text naming the counter (the plan's `counter`); type names in it are preferred. */
-  counter?: string;
-  /** Most families of one type (default `COUNTER_TYPE_CAP`). */
-  typeCap?: number;
-}
-
-/** The types named in a counter text, as whole words ("Terra Kindrels ignore Electric" → terra, electric). */
-export function counterHintTypes(text: string | undefined): TypeId[] {
-  if (!text) return [];
-  const words = new Set(text.toLowerCase().split(/[^a-z]+/));
-  return TYPE_IDS.filter((t) => words.has(t));
-}
-
 /**
- * A prepared player's team (integrator ruling 2026-12-09; reworked after the region tracks'
- * reports): the `size` families of `pool` that best answer the trainer's built team.
- *
- * Per foe member, a family scores:
- * - offence: its best own-type multiplier on that member (the player's same-type attacks);
- * - minus defence: the member's best multiplier on the family, over the member's own types and
- *   its damaging moves' types (what it can actually hit with);
- * - plus `COUNTER_IMMUNITY_BONUS` per attack type of the member the family is immune to.
- *
- * The scores are summed over the foe team. A family of a type the plan's counter text names
- * (`counterHintTypes`) gets `COUNTER_HINT_BONUS` per foe member. Families are taken best first,
- * with at most `typeCap` (3) of any one type, so the party covers more than one threat. The cap
- * is relaxed only if the pool cannot fill the party otherwise. Ties go to the family id. This is a
- * heuristic: it ignores stats, hazards and abilities.
+ * A prepared player's team (integrator ruling 2026-12-09): the `size` families of `pool` that
+ * match up best against the trainer's built team by type alone. A family scores, summed over the
+ * foe's members, its best type multiplier on that member (offence) minus that member's best
+ * multiplier on it (defence); ties go to the family id. A heuristic: it ignores moves and stats.
  */
 export function counterFamilies(
   pool: readonly FamilyDef[],
   foe: NpcTeam,
   size: number,
   storyPos: number,
-  o: CounterOptions = {},
 ): FamilyDef[] {
   const chart = CONTENT.typeChart;
-  const cap = o.typeCap ?? COUNTER_TYPE_CAP;
-  const hints = new Set<TypeId>(counterHintTypes(o.counter));
-  const members = foe.kindrels.map((k) => {
-    const types = CONTENT.forms.get(k.formId)?.types ?? [];
-    const attacks = new Set<TypeId>(types);
-    for (const id of k.loadout.moves) {
-      const m = id ? CONTENT.moves.get(id) : undefined;
-      if (m && m.category !== 'status' && m.power > 0) attacks.add(m.type);
-    }
-    return { types, attacks: [...attacks] };
-  });
+  const foeTypes = foe.kindrels.map((k) => CONTENT.forms.get(k.formId)?.types ?? []);
   const score = (f: FamilyDef) => {
     const mine = familyTypes(f, storyPos);
     let v = 0;
-    for (const m of members) {
-      v += Math.max(0, ...mine.map((t) => effectiveness(chart, t, m.types)));
-      const hits = m.attacks.map((t) => effectiveness(chart, t, mine));
-      v -= Math.max(0, ...hits);
-      v += COUNTER_IMMUNITY_BONUS * hits.filter((x) => x === 0).length;
+    for (const ft of foeTypes) {
+      v += Math.max(0, ...mine.map((t) => effectiveness(chart, t, ft)));
+      v -= Math.max(0, ...ft.map((t) => effectiveness(chart, t, mine)));
     }
-    if (mine.some((t) => hints.has(t))) v += COUNTER_HINT_BONUS * members.length;
     return v;
   };
-  const ranked = [...pool]
-    .map((f) => ({ f, v: score(f), types: familyTypes(f, storyPos) }))
-    .sort((a, b) => b.v - a.v || (a.f.id < b.f.id ? -1 : 1));
-  const picked: typeof ranked = [];
-  const count = new Map<TypeId, number>();
-  for (const r of ranked) {
-    if (picked.length >= size) break;
-    if (r.types.some((t) => (count.get(t) ?? 0) >= cap)) continue;
-    picked.push(r);
-    for (const t of r.types) count.set(t, (count.get(t) ?? 0) + 1);
-  }
-  for (const r of ranked) if (picked.length < size && !picked.includes(r)) picked.push(r);
-  return picked.map((x) => x.f);
+  return [...pool]
+    .map((f) => ({ f, v: score(f) }))
+    .sort((a, b) => b.v - a.v || (a.f.id < b.f.id ? -1 : 1))
+    .slice(0, size)
+    .map((x) => x.f);
 }
 
 function trainerTeam(def: TrainerDef, k: number, difficulty: Difficulty, seed: number): NpcTeam {
@@ -385,7 +309,6 @@ export function skillGap(o: SkillGapOptions): SkillGapResult {
   const difficulty = o.difficulty ?? 'normal';
   const size = o.playerSize ?? SKILL_GAP_PARTY;
   const pool = playerPool(o.k, o.def);
-  const prepared = counterPool(o.k, o.def);
   const base = combine32(o.seed >>> 0, fnv1a32(`skillgap:${o.def.id}:${o.k}`));
   const noPlan: TrainerDef = { ...o.def };
   delete noPlan.plan;
@@ -410,16 +333,7 @@ export function skillGap(o: SkillGapOptions): SkillGapResult {
       while (random.length < size && left.length > 0)
         random.push(left.splice(rng.int(0, left.length - 1), 1)[0] as FamilyDef);
       for (const team of teams) {
-        const fams =
-          team === 'random'
-            ? random
-            : counterFamilies(
-                prepared,
-                foe,
-                size,
-                o.def.storyPos,
-                o.def.plan?.counter ? { counter: o.def.plan.counter } : {},
-              );
+        const fams = team === 'random' ? random : counterFamilies(pool, foe, size, o.def.storyPos);
         mine.set(
           team,
           npcTeam(
