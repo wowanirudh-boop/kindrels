@@ -244,6 +244,34 @@ export const FAST_FORWARD_HOLD_MS = 350;
 export const FAST_FORWARD_STEP_MS = 90;
 /** Whether a hold is fast-forwarding now (it carries over to the next box while still held). */
 let fastForwarding = false;
+/** Since when a finger (or the mouse) is held down on the page outside a control, or null. */
+let pointerDownSince: number | null = null;
+let pointerWatched: Document | null = null;
+/**
+ * Watches presses on the page once, for the hold: a box that opens while the finger is still
+ * down (the hold just closed the box before it) keeps fast-forwarding.
+ */
+function watchPointer(doc: Document): void {
+  if (pointerWatched === doc) return;
+  pointerWatched = doc;
+  const win = doc.defaultView as Window;
+  doc.addEventListener(
+    'pointerdown',
+    (e) => {
+      const el = e.target instanceof Element ? e.target : null;
+      const control = !!el?.closest(
+        '.kr-textbox__choices, .kr-textbox__skip, .kr-dialog, .kr-touch, .kr-scrim',
+      );
+      pointerDownSince = control ? null : win.performance.now();
+    },
+    true,
+  );
+  const up = () => {
+    pointerDownSince = null;
+  };
+  doc.addEventListener('pointerup', up, true);
+  doc.addEventListener('pointercancel', up, true);
+}
 
 /**
  * The dialogue box. Confirm (or a tap) finishes the line being typed, then advances; a line
@@ -352,6 +380,7 @@ export function textBox(kit: Kit, o: TextBoxOptions): Promise<number | null> {
       }),
     );
     if (o.guardChoices && (confirmedRecently() || kit.input.held('confirm'))) burst.hold();
+    box.classList.add('kr-textbox--choices');
     if (o.choicesClass) box.classList.add(o.choicesClass);
     // While choices wait, the box-wide advance control is no focus stop (FIX2: arrow keys moved
     // focus onto it, so the ring vanished and Enter did nothing).
@@ -393,6 +422,7 @@ export function textBox(kit: Kit, o: TextBoxOptions): Promise<number | null> {
     }
     box.classList.toggle('kr-textbox--speaker', !!line.speaker);
     choices.replaceChildren();
+    box.classList.remove('kr-textbox--choices');
     advance.hidden = false;
     more.hidden = true;
     full = fillTextTokens(line.text);
@@ -448,9 +478,10 @@ export function textBox(kit: Kit, o: TextBoxOptions): Promise<number | null> {
   // Hold to fast-forward: Confirm (keyboard, gamepad) or a finger held down past a tap.
   let heldSince: number | null = null;
   let lastStep = Number.NEGATIVE_INFINITY;
+  watchPointer(win.document);
   const ffTimer = win.setInterval(() => {
     const now = win.performance.now();
-    const finger = down !== null && now - down.at >= TAP_MS;
+    const finger = pointerDownSince !== null && now - pointerDownSince >= TAP_MS;
     if (!kit.input.held('confirm') && !finger) {
       heldSince = null;
       fastForwarding = false;
@@ -463,7 +494,7 @@ export function textBox(kit: Kit, o: TextBoxOptions): Promise<number | null> {
     if (now - lastStep < FAST_FORWARD_STEP_MS) return;
     lastStep = now;
     // A finger's hold must not also count as a tap when it lifts.
-    if (finger && down) down.at = Number.NEGATIVE_INFINITY;
+    if (finger) down = null;
     next();
   }, 30);
   return new Promise((resolve) => {

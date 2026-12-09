@@ -381,7 +381,7 @@ export async function catchSummary(
         { label: 'Nickname', key: 'nickname' },
       ],
       cancel: 0,
-      panelClass: 'kb-grow__panel kr-catch__panel',
+      panelClass: 'kr-catch__panel',
     });
     if (choice !== 1 && !o.alwaysAskNickname) return null;
     return await nameKindrel(g, k, m.kit, species);
