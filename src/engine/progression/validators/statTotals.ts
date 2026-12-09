@@ -34,6 +34,21 @@ export const STAT_TOTAL_BANDS: Readonly<Record<LineKind, readonly (readonly [num
 export const MIN_BASE_STAT = 20;
 export const MAX_BASE_STAT = 180;
 export const MAX_LEGENDARY_BASE_STAT = 200;
+/**
+ * Owner decision v0.77 (design document §12): every final form except a legendary totals 500–549,
+ * so no fully evolved Kindrel is unviable. Intermediate forms keep their stage bands.
+ */
+export const FINAL_TOTAL_BAND: readonly [number, number] = [500, 549];
+/** v0.77: what a generated final total below the band gains (the lift the catalog was given). */
+export const FINAL_TOTAL_LIFT = 36;
+
+/** A final non-legendary form's total, lifted into `FINAL_TOTAL_BAND` (v0.77). */
+export function liftFinalTotal(total: number): number {
+  return total < FINAL_TOTAL_BAND[0]
+    ? Math.min(FINAL_TOTAL_BAND[1], Math.max(FINAL_TOTAL_BAND[0], total + FINAL_TOTAL_LIFT))
+    : Math.min(FINAL_TOTAL_BAND[1], total);
+}
+
 /** The least a child's base total exceeds its parent's (v0.26). */
 export const MIN_EVOLUTION_TOTAL_GAIN = 60;
 
@@ -63,12 +78,24 @@ export function validateStatTotals(db: Pick<ContentDb, 'forms'>): CatalogIssue[]
         formId: form.id,
         message: `${form.id} is stage ${form.stage} of a ${lineLength}-stage line, which has no stat band`,
       });
-    else if (total < range[0] || total > range[1])
+    const outOfStageBand = !range || total < range[0] || total > range[1];
+    if (range && outOfStageBand)
       issues.push({
         code: 'total-out-of-band',
         formId: form.id,
         message: `${form.id} base total ${total} is outside ${range[0]}–${range[1]} (${kind}, stage ${form.stage})`,
       });
+
+    // One issue per form: a total already outside its stage band is not reported twice.
+    if (!outOfStageBand && !form.legendary && form.evolutions.length === 0) {
+      const [lo, hi] = FINAL_TOTAL_BAND;
+      if (total < lo || total > hi)
+        issues.push({
+          code: 'total-out-of-band',
+          formId: form.id,
+          message: `${form.id} is a final form with base total ${total}, outside ${lo}–${hi} (v0.77)`,
+        });
+    }
 
     for (const edge of form.evolutions) {
       const child = db.forms.get(edge.to);

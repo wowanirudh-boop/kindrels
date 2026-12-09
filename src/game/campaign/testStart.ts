@@ -334,6 +334,8 @@ export function trainerSpot(
   return spotBeside(region, areaIds, lookup, (id) => {
     const def = trainers.get(id as TrainerId);
     if (!def || hallOfTrainer(id)?.hallMasterId === id) return null;
+    // Only a trainer every difficulty has (v0.76: a Hard- or Master-only trainer is absent on Normal).
+    if (def.difficulties?.length) return null;
     return def.role === 'route' ? 0 : 1;
   });
 }
@@ -397,6 +399,8 @@ export function sightSpot(
     const occupied = occupiedBy(area);
     const lines = new Map<string, { x: number; y: number }[]>();
     for (const t of triggers.filter((x) => x.areaId === area.meta.id)) {
+      // Only a trainer every difficulty has (v0.76: a Hard- or Master-only trainer is absent on Normal).
+      if (trainers.get(t.actor as TrainerId)?.difficulties?.length) continue;
       const o = area.objects.find((x) => x.kind === 'npc' && x.id === t.actor);
       if (o?.kind === 'npc')
         lines.set(t.actor, sightLine(area, { x: o.x, y: o.y, facing: o.facing ?? 'down' }));
