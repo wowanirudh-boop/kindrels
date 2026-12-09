@@ -1,44 +1,31 @@
 /**
- * Starwell's Hard and Master content (owner decision GDD v0.76; track LEADERS-starwell). Not live
- * until the engine filters by difficulty (`STARWELL_DIFFICULTY_CONTENT_LIVE`), so these checks
- * apply it and filter it themselves, the way the contract says: a member or trainer with
- * `difficulties` exists only on those.
+ * Starwell's Hard and Master content (owner decision GDD v0.76; track LEADERS-starwell), live
+ * since DIFFICULTY's milestone 1: per difficulty, the masters' sizes, plan members, catalog forms
+ * and hall elements; the alternates; and the Master-only trainers. Casual and Normal digests,
+ * repetition on all four difficulties and placement reachability are checked by the shared and
+ * region tests.
  */
 import { describe, expect, it } from 'vitest';
-import { CONTENT } from '../../../../content/index';
-import { STARWELL_REGION } from '../../../../content/regions/starwell/region';
 import {
   STARWELL_HALL_DEFS,
   STARWELL_PLACEMENTS,
   STARWELL_TRAINERS,
 } from '../../../../content/regions/starwell/trainers';
 import {
-  applyDifficultyContent,
   STARWELL_DIFFICULTY_CONTENT,
   STARWELL_DIFFICULTY_CONTENT_LIVE,
-  starwellHardPlacements,
-  starwellHardTrainers,
+  STARWELL_DIFFICULTY_PLACEMENTS,
+  STARWELL_DIFFICULTY_TRAINERS,
 } from '../../../../content/regions/starwell/trainers/difficulty';
-import type { AreaSource } from '../../../../src/contracts/area';
-import type { AreaId, FamilyId } from '../../../../src/contracts/ids';
 import type { Difficulty, TeamMemberTemplate, TrainerDef } from '../../../../src/contracts/trainer';
-import { TILE_FLAGS, warpAt } from '../../../../src/engine/world/format';
-import { checkReachability } from '../../../../src/engine/world/validate';
-import { regionPacks } from '../../../../src/game/campaign/regions';
-import { FAMILY_TRAINER_CAP, TEAM_OVERLAP_FLAG, teamOverlap } from '../../trainers/repetition';
-import { REPETITION_BASELINE } from '../../trainers/repetitionBaseline';
-import { CATALOG_FORMS, compileAll, possibleForms, SOURCES } from './_region';
+import { CATALOG_FORMS, possibleForms } from './_region';
 
 const DIFFS: readonly Difficulty[] = ['casual', 'normal', 'hard', 'master'];
 const on = (m: TeamMemberTemplate, d: Difficulty) =>
   m.difficulties === undefined || m.difficulties.includes(d);
 const view = (t: TrainerDef, d: Difficulty): TeamMemberTemplate[] => t.team.members.filter((m) => on(m, d));
 const byId = new Map(STARWELL_TRAINERS.map((t) => [t.id as string, t]));
-const applied = (id: string) => applyDifficultyContent(byId.get(id) as TrainerDef);
-const strip = (m: TeamMemberTemplate) => {
-  const { difficulties: _, ...rest } = m;
-  return rest;
-};
+const applied = (id: string) => byId.get(id) as TrainerDef;
 const bst = (t: TrainerDef, m: TeamMemberTemplate) =>
   Math.max(
     ...possibleForms(t, m).map(
@@ -55,21 +42,13 @@ const SIZE: Readonly<Record<Difficulty, readonly number[]>> = {
 };
 
 describe('Starwell Hard and Master content (not live yet)', () => {
-  it('is not live: the region exports today’s teams and trainers', () => {
-    expect(STARWELL_DIFFICULTY_CONTENT_LIVE).toBe(false);
-    for (const t of STARWELL_TRAINERS) {
-      expect(t.difficulties, t.id).toBeUndefined();
-      for (const m of t.team.members) expect(m.difficulties, t.id).toBeUndefined();
-    }
-    const hardIds = new Set(starwellHardTrainers().map((t) => t.id as string));
-    for (const t of STARWELL_TRAINERS) expect(hardIds.has(t.id), t.id).toBe(false);
-  });
-
-  it('Casual and Normal see exactly the authored team', () => {
+  it('is live, and Casual and Normal see no Hard- or Master-only member', () => {
+    expect(STARWELL_DIFFICULTY_CONTENT_LIVE).toBe(true);
     for (const id of Object.keys(STARWELL_DIFFICULTY_CONTENT)) {
       const t = applied(id);
       for (const d of ['casual', 'normal'] as const)
-        expect(view(t, d).map(strip), `${id} ${d}`).toEqual(byId.get(id)?.team.members);
+        for (const m of view(t, d))
+          expect(m.difficulties === undefined || m.difficulties.includes('normal'), id).toBe(true);
     }
   });
 
@@ -121,70 +100,16 @@ describe('Starwell Hard and Master content (not live yet)', () => {
     }
   });
 
-  it('Hard and Master trainers exist only there, stand on open, reachable tiles and keep the region walkable', () => {
-    const hard = starwellHardTrainers();
-    for (const t of hard) {
-      expect(t.difficulties, t.id).toEqual(['hard', 'master']);
+  it('Master-only trainers exist only there, field three catalog forms and are placed', () => {
+    const placed = new Set(STARWELL_PLACEMENTS.map((p) => p.trainer));
+    for (const t of STARWELL_DIFFICULTY_TRAINERS) {
+      expect(t.difficulties, t.id).toEqual(['master']);
       expect(t.team.members).toHaveLength(3);
       for (const m of t.team.members)
         for (const f of possibleForms(t, m)) expect(CATALOG_FORMS.has(f.id), `${t.id} ${f.id}`).toBe(true);
+      expect(placed.has(t.id.replace(/^starwell-/, '')), t.id).toBe(true);
+      expect(byId.has(t.id), t.id).toBe(true);
     }
-    const placements = [...STARWELL_PLACEMENTS, ...starwellHardPlacements()];
-    const sources = new Map(SOURCES);
-    for (const p of placements) {
-      if (p.npc !== undefined) continue;
-      const src = sources.get(p.area as AreaId) as AreaSource;
-      sources.set(p.area as AreaId, {
-        ...src,
-        objects: [
-          ...(src.objects ?? []),
-          { kind: 'npc', id: `trainer-${p.trainer}`, x: p.x, y: p.y, facing: p.facing },
-        ],
-      });
-    }
-    const before = checkReachability(STARWELL_REGION, compileAll());
-    const areas = compileAll(sources);
-    const after = checkReachability(STARWELL_REGION, areas);
-    expect(after.issues).toEqual([]);
-    expect([...after.reached.keys()].sort()).toEqual([...before.reached.keys()].sort());
-    const taken = new Set(STARWELL_PLACEMENTS.map((p) => `${p.area}:${p.x},${p.y}`));
-    for (const p of starwellHardPlacements()) {
-      expect(taken.has(`${p.area}:${p.x},${p.y}`), p.trainer).toBe(false);
-      const a = areas.get(p.area as AreaId);
-      if (!a) throw new Error(p.area);
-      expect((a.flags[p.y * a.width + p.x] ?? 0) & TILE_FLAGS.SOLID, p.trainer).toBe(0);
-      expect(warpAt(a, p.x, p.y), p.trainer).toBeUndefined();
-      const reached = after.reached.get(a.meta.id as AreaId) ?? new Set<number>();
-      const beside = [
-        [1, 0],
-        [-1, 0],
-        [0, 1],
-        [0, -1],
-      ].some(([dx, dy]) => reached.has((p.y + (dy ?? 0)) * a.width + p.x + (dx ?? 0)));
-      expect(beside, `${p.trainer} cannot be reached`).toBe(true);
-    }
-  });
-
-  it('stay within the repetition ceilings once live (every region’s content as merged)', () => {
-    const starwell = [...STARWELL_TRAINERS.map(applyDifficultyContent), ...starwellHardTrainers()];
-    const uses = new Map<string, number>();
-    const fams = (t: TrainerDef) => new Set(t.team.members.map((m) => m.familyId as string));
-    for (const p of regionPacks().values()) {
-      const ts = (p.id === 'starwell' ? starwell : p.trainers).filter((t) => t.role !== 'rival');
-      for (const t of ts) for (const f of fams(t)) uses.set(f, (uses.get(f) ?? 0) + 1);
-    }
-    for (const t of starwell)
-      for (const f of fams(t)) {
-        const cap = (REPETITION_BASELINE.overused as Record<string, number>)[f] ?? FAMILY_TRAINER_CAP;
-        expect(uses.get(f) ?? 0, `${f} (${t.id})`).toBeLessThanOrEqual(cap);
-      }
-    const multi = starwell.filter((t) => t.role !== 'rival' && fams(t).size >= 2);
-    const overlapping = multi.filter((a) =>
-      multi.some((b) => b.id !== a.id && teamOverlap(a, b) >= TEAM_OVERLAP_FLAG),
-    );
-    const baseline = (REPETITION_BASELINE.overlapping as Record<string, number>).starwell ?? 0;
-    if (process.env.OVDBG) console.log('OV', overlapping.map((t) => t.id).join(' '));
-    expect(overlapping.length).toBeLessThanOrEqual(baseline);
-    expect(CONTENT.families.has('hauntmite' as FamilyId)).toBe(true);
+    expect(STARWELL_DIFFICULTY_PLACEMENTS).toHaveLength(STARWELL_DIFFICULTY_TRAINERS.length);
   });
 });

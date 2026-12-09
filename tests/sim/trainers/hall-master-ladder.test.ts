@@ -35,7 +35,9 @@ import { hallMasterSizeOf, regionPacks, teamSizeDeps } from '../../../src/game/c
 /** Regions whose masters do not match the ladder yet. Region tracks: remove yours when it passes. */
 // iron-capital: v0.76 Hard and Master alternates are authored beside their Casual and Normal
 // twins; the builder fields both until DIFFICULTY's milestone 1 reads `difficulties`. Unpin then.
-const PINNED = new Set<string>(['iron-capital']);
+// starwell: the same as Iron Capital; this case counts the authored list, and Starwell's masters
+// list their Hard and Master members after the Normal team (the per-difficulty cases below pass).
+const PINNED = new Set<string>(['iron-capital', 'starwell']);
 
 const ctx = { k: 1, band: bandFor(1), difficulty: 'normal' as const, saveSeed: 1 };
 
@@ -74,16 +76,18 @@ describe('hall masters grow 3, 3, 6, 6, 8, 8 within each region (v0.72)', () => 
     const masters = [...regionPacks().values()].flatMap((p) =>
       p.halls
         .map((h) => p.trainers.find((t) => t.id === h.hallMasterId))
-        .filter((t) => t !== undefined && t.team.members.length >= 6),
+        .filter((t) => t !== undefined && teamOnDifficulty(t, 'normal').length >= 6),
     );
     expect(masters.length).toBeGreaterThan(0);
     for (const m of masters) {
       if (!m) continue;
       const all = buildNpcTeam(m, ctx, { db: CONTENT }).kindrels;
-      const three = buildNpcTeam({ ...m, team: { ...m.team, members: m.team.members.slice(0, 3) } }, ctx, {
+      // The Normal team (v0.76: Hard- and Master-only members come after it and are not fielded here).
+      const normal = teamOnDifficulty(m, 'normal');
+      const three = buildNpcTeam({ ...m, team: { ...m.team, members: normal.slice(0, 3) } }, ctx, {
         db: CONTENT,
       }).kindrels;
-      expect(all, m.id).toHaveLength(m.team.members.length);
+      expect(all, m.id).toHaveLength(normal.length);
       const byForm = (ks: typeof all) => new Map(ks.map((x) => [x.formId as string, x.level]));
       const lvAll = byForm(all);
       for (const [form, level] of byForm(three)) expect(lvAll.get(form), `${m.id} ${form}`).toBe(level);
@@ -102,8 +106,8 @@ describe('hall masters grow 3, 3, 6, 6, 8, 8 within each region (v0.72)', () => 
 const PINNED_BY_DIFFICULTY: Readonly<Record<Difficulty, ReadonlySet<string>>> = {
   casual: new Set([]),
   normal: new Set([]),
-  hard: new Set(['tidewater', 'terrace', 'starwell', 'fjord', 'canopy']),
-  master: new Set(['tidewater', 'terrace', 'starwell', 'fjord', 'canopy']),
+  hard: new Set(['tidewater', 'terrace', 'fjord', 'canopy']),
+  master: new Set(['tidewater', 'terrace', 'fjord', 'canopy']),
 };
 
 describe('hall master sizes per difficulty (v0.76)', () => {

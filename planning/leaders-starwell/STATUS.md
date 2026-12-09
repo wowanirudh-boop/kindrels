@@ -104,54 +104,50 @@ Moreno (17 / 100) and the champion (46 / 100) are unchanged (not hall masters).
 - **Shared size check** (`tests/sim/trainers/hall-masters-eight.test.ts`): still checks eight for every master on `integ-w37`; the v0.72 version is not there yet. Starwell stays in its `PINNED` (its `it.fails` holds); unpin it when the check uses v0.72's sizes.
 - **NO-GRIND fails, Masterful 41 of 47 (needs 42).** The Starwell Dome at k = 2 is reached at 111 against its ace of 100 (Masterful limit ace + 10). Ember's two added members pay more XP just before it. Lower-yield options were tried: Hexember for Hearthorn still leaves the arrival about 120 XP into 111; every other fitting family's form at that story position yields 1.25, and pinning an earlier, weaker stage would be the kind of compensating change v0.72 rules out. Needs a ruling (NO-GRIND's limits with the v0.72 sizes, or the ladder).
 
-## Hard and Master (GDD v0.76): authored, not live yet
+## Hard and Master (GDD v0.76): live
 
-Base: `claude/integ-w38` (38e3c75f or later, with seven regions' v0.76 content). The content is in `content/regions/starwell/trainers/difficulty.ts`.
+Base: `claude/integ-w38` c072c45e (DIFFICULTY's milestone 1 merged: the engine filters by `difficulties`). The content is in `content/regions/starwell/trainers/difficulty.ts`, with `STARWELL_DIFFICULTY_CONTENT_LIVE` true:
+- The hall masters, the Claim Boss and the champion are built through `applyDifficultyContent` where they are defined.
+- The Master-only trainers and placements are part of `STARWELL_TRAINERS` and `STARWELL_PLACEMENTS`.
+- Casual and Normal are unchanged: Hard- and Master-only members come after the Normal team, and alternates sit next to the slot they replace, never on a plan member. DIFFICULTY's digest and plan-member checks hold for Starwell.
 
-**Not live yet.** `integ-w38` has the contract fields, but nothing in `src/` reads `difficulties`. DIFFICULTY's engine commit (349dd0c3) is on `claude/difficulty` and not yet merged. Until it is, the builder would field every member on every difficulty and change Normal. So, as Tidewater does, the content is applied only behind `STARWELL_DIFFICULTY_CONTENT_LIVE` (false): the region's exported trainers, teams and placements are exactly today's. The functions `applyDifficultyContent`, `starwellHardTrainers` and `starwellHardPlacements` are not `*_TRAINERS` arrays, so the region loader does not pick them up. `tests/sim/regions/starwell/difficulty.test.ts` applies the content and filters it by difficulty itself. Switching it on once milestone 1 lands: set the flag, map `STARWELL_TRAINERS` through `applyDifficultyContent`, append the Hard trainers and placements, then run DIFFICULTY's checks.
-
-**Stronger alternates** (`['casual','normal']` member, then its `['hard','master']` alternate; each shares a type with the member it replaces and has a higher base stat total at that story position; plan members unchanged):
+**Stronger alternates** (`['casual','normal']` member, then its `['hard','master']` alternate; same type, higher base stat total at that story position):
 
 | Leader | Alternates |
 |---|---|
 | Canyonmouth, Grassreach | none: all three members are plan core |
-| Nightwatch | Gravebat → Jinxnip (Ghost); Leerpine → Jaspling@jaspernight (Dark) |
-| Fogwharf | none: no stronger Water form than Ebbpinch's and no stronger Electric form than Gristkit's at this story position fits under the family caps (Glintnip 434 < 501, Jagscale 492 < 507) |
+| Nightwatch | Gravebat → Jinxnip (Ghost); Leerpine → Twillow@taupillow (Dark/Terra) |
+| Fogwharf | none: no stronger Water or Electric form at this story position fits under the family caps |
 | Ember | none: Fire must stay half, and its Fire members are already the strongest non-legendary Fire forms |
 | Starwell Dome | Glimbush → Clackpip@clacknova (Metal/Astra) |
 | Moreno | Irnscute → Zincoil (Bug/Metal) |
-| Champion | Glimbush → Jotquoll (Astra/Terra) |
+| Champion | none: the champion's expansion to eight (`championTeam`) counts the authored six, so a seventh authored member left it fielding seven and was read as an added member (`tests/sim/competition/championTeam.test.ts`). The engine's Hard and Master changes (levels, stages, moves) still apply. |
 
-**Extra members** (built sizes: Casual and Normal 3, 3, 6, 6, 8, 8; Hard 6, 6, 6, 6, 8, 8; Master 8):
+Changed by the merged repetition counts: Jaspling (Nightwatch) would have been fielded by 15 trainers against 14 on Hard and Master, so it became Twillow. Lockantler (two extras) would have been 14 against 12, so it was replaced.
+
+**Extra members** (Hard 6, 6, 6, 6, 8, 8; Master 8; DIFFICULTY's per-difficulty ladder check passes, and Starwell is removed from `PINNED_BY_DIFFICULTY`):
 
 | Hall | `['hard','master']` | `['master']` |
 |---|---|---|
-| Canyonmouth | Lockantler, Outcrag, Ferrumble | Gritfluff, Nacrab |
-| Grassreach | Lockantler, Twillow, Cogwhorl | Ferrumble, Clackpip |
+| Canyonmouth | Nacrab, Outcrag, Ferrumble | Gritfluff, Jagscale |
+| Grassreach | Ferrumble, Twillow, Cogwhorl | Clackpip, Hopleaf |
 | Nightwatch | — | Usnipede, Hauntmite |
 | Fogwharf | — | Gourdsprout, Gillsprig |
 
-**Hard- and Master-only route trainers** (`difficulties: ['hard','master']`, three Kindrels each, beside the area's other trainers):
+**Difficulty-only trainers**, per DIFFICULTY's content-only table: Starwell is short only on Master, at Canyonmouth (one level, two trainer battles at about level 79). The two trainers are Master-only (`['master']`), stand in Canyonmouth town, and field three Kindrels each; their families are in no other small Starwell team:
 
-| Trainer | Area, tile | Before hall | Team |
-|---|---|---|---|
-| Marit, Relic Keeper | Sun Tombs (30, 9) | Nightwatch | Hazepod, Cuspecter, Fifecada |
-| Juno, Tide Watcher | Fog Coast (41, 19) | Fogwharf | Gusherpup, Gluedrip, Nettlepuff |
-| Ostrom, Slag Sifter | Ember Fields (20, 12) | Ember | Hearthorn, Thrasaur, Jawdash |
-| Ilsabet, Frost Scout | Observatory Range (44, 2) | Starwell Dome | Hoarsprig, Zirbud, Twillow |
-| Tamsk, Dome Runner | Starwell (44, 27) | Starwell Dome | Lurewisp, Jadebud, Hauntmite |
+| Trainer | Tile | Team |
+|---|---|---|
+| Hadley, Scree Scout | Canyonmouth (36, 25) | Fifecada, Cuspecter, Hoarsprig |
+| Ondrej, Wall Runner | Canyonmouth (32, 4) | Jawdash, Hazepod, Zirbud |
 
-The count is the integrator's estimate. Adjust it to DIFFICULTY's per-hall table when it lands.
+NO-GRIND's "master content starwell" passes and is removed from `MISSES`. The five Hard trainers of the earlier draft (before halls 3–6) are dropped: the table shows Hard is not short anywhere in Starwell, and extra XP there could push a later hall over its limit.
 
-**Checked** (`difficulty.test.ts`, on every difficulty):
-- Casual and Normal see exactly the authored team.
-- Hard and Master sizes match.
-- Plan members are kept.
-- Families are not repeated within a team.
-- Forms are in the catalog.
-- Hall elements stay at least half.
-- The Hard trainers stand on open, reachable tiles and keep the region walkable.
-- Repetition holds with every region's merged content and Starwell's applied: no family over its ceiling, and the overlap count within the baseline. The five trainers' families appear in no other Starwell team of one or two, and no two of them together in a larger one.
+**Shared tests touched:**
+- `tests/sim/trainers/hall-master-ladder.test.ts`: Starwell removed from `PINNED_BY_DIFFICULTY`.
+- The same file's v0.72 case counts the authored list, so Starwell is pinned there with the same note as Iron Capital.
+- Its level-spread case now counts the Normal team (`teamOnDifficulty`), as DIFFICULTY's notes say region tests must.
+- `tests/sim/no-grind/no-grind.test.ts`: "master content starwell" unpinned.
 
 ## Checks
 
@@ -168,4 +164,5 @@ The count is the integrator's estimate. Adjust it to DIFFICULTY's per-hall table
 - `world/scripts.ts` (TOWNLIFE-starwell's) gains only one re-export line at its end.
 - `planning/DECISIONS.md` gains four LEADERS-starwell rows.
 
-Last run (2026-12-09, on `integ-w38` 38e3c75f, head before this commit): `npm run check` exit 1. 363 test files: 5,854 passed, 47 expected failures, 14 skipped, 2 failed. Both failures also fail on a clean `integ-w38`: Terrace's repetition (asterfist 13 > 12) and Tidewater's repetition (aurapuff 13 > 12), the known cases being fixed. Starwell's Lamp Apprentice (Aurapuff, Heedkit) is one of Aurapuff's 13 users; it was left alone because this task changes no Normal team. Browser checks 21 passed, 0 failed, 42 skipped by design on desktop, phone-portrait and phone-landscape.
+
+Last run (2026-12-09, on `integ-w38` c072c45e, head before this commit): `npm run check` exit 1. 365 test files: 5,930 passed, 77 expected failures, 14 skipped, 6 failed. All six also fail on a clean `integ-w38`: Iron Capital (four, including `v076.test.ts`'s plan-member check), Terrace (asterfist) and Tidewater (aurapuff). Browser checks: 19 passed, 42 skipped by design, **2 failed**: "starwell: a trainer battle with a placed trainer" and the same case for Fjord. Cause: `trainerSpot` in `src/game/campaign/testStart.ts` ranks every placed route trainer without checking `TrainerDef.difficulties`, so on Normal it picks a Master-only trainer (here in Canyonmouth) that the world does not place, and no battle starts. Fix (shared game code, not this track's): skip trainers that do not exist on the current difficulty.

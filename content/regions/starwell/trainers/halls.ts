@@ -12,6 +12,7 @@
 import type { CrestId, HallId, TrainerId } from '../../../../src/contracts/ids';
 import type { HallDef, TrainerDef } from '../../../../src/contracts/trainer';
 import { trainer } from './_helpers';
+import { applyDifficultyContent } from './difficulty';
 import { STARWELL_HALL_ORDER } from './progress';
 
 const order = (hall: (typeof STARWELL_HALL_ORDER)[number]['hall']) => {
@@ -29,36 +30,38 @@ const junior = (hall: Parameters<typeof order>[0], drop: number) => {
 // ---- 1. Canyonmouth Hall: rock and terra, the canyon's own walls as cover ----
 
 const canyonmouth = order('canyonmouth');
-export const CANYONMOUTH_MASTER: TrainerDef = trainer({
-  id: 'canyonmouth-master',
-  after: 'Next, try Grassreach Hall. Take the Steppe Road north of Oasis Rest.',
-  name: 'Basalt Oyelaran',
-  title: 'Hall Master',
-  role: 'hallMaster',
-  rel: canyonmouth.band,
-  story: canyonmouth.story,
-  classId: 'warden',
-  ai: 'defensive',
-  // Plan (LEADERS-starwell; `plan` below): walls behind shards. Very high Defence, Steady Breath to
-  // heal back what physical hits do, Hold Fast on Hailcub, Shard Scatter once learned (Granite Set
-  // and Battle Cry in the first leg). Counter: special attacks and Grass or Water hits that beat the
-  // healing; switch little.
-  archetype: 'stall walls',
-  plan: {
-    archetype: 'hazards',
-    lead: 'hailcub',
-    winCondition: ['fossipinch'],
-    keyMoves: ['shard-scatter', 'steady-breath', 'hold-fast', 'granite-set', 'iron-stance'],
-    switchRule: 'stay',
-    counter:
-      'Special attacks and Grass or Water hits break the walls; switch little, as the shards cut whoever comes in.',
-  },
-  // Three (GDD v0.72: halls 1 and 2 field three), the first-leg trio. None resists every move a
-  // starter knows at levels 5–9 (the blind speedrun's wall was Outcrag against Gusherpup).
-  team: [{ family: 'hailcub', held: 'rock-charm' }, 'fossipinch', 'halnip'],
-  intro: 'These walls have stood a thousand storms. Let us see if you can move them.',
-  defeat: 'You found the crack in the stone. The crest of the canyon is yours.',
-});
+export const CANYONMOUTH_MASTER: TrainerDef = applyDifficultyContent(
+  trainer({
+    id: 'canyonmouth-master',
+    after: 'Next, try Grassreach Hall. Take the Steppe Road north of Oasis Rest.',
+    name: 'Basalt Oyelaran',
+    title: 'Hall Master',
+    role: 'hallMaster',
+    rel: canyonmouth.band,
+    story: canyonmouth.story,
+    classId: 'warden',
+    ai: 'defensive',
+    // Plan (LEADERS-starwell; `plan` below): walls behind shards. Very high Defence, Steady Breath to
+    // heal back what physical hits do, Hold Fast on Hailcub, Shard Scatter once learned (Granite Set
+    // and Battle Cry in the first leg). Counter: special attacks and Grass or Water hits that beat the
+    // healing; switch little.
+    archetype: 'stall walls',
+    plan: {
+      archetype: 'hazards',
+      lead: 'hailcub',
+      winCondition: ['fossipinch'],
+      keyMoves: ['shard-scatter', 'steady-breath', 'hold-fast', 'granite-set', 'iron-stance'],
+      switchRule: 'stay',
+      counter:
+        'Special attacks and Grass or Water hits break the walls; switch little, as the shards cut whoever comes in.',
+    },
+    // Three (GDD v0.72: halls 1 and 2 field three), the first-leg trio. None resists every move a
+    // starter knows at levels 5–9 (the blind speedrun's wall was Outcrag against Gusherpup).
+    team: [{ family: 'hailcub', held: 'rock-charm' }, 'fossipinch', 'halnip'],
+    intro: 'These walls have stood a thousand storms. Let us see if you can move them.',
+    defeat: 'You found the crack in the stone. The crest of the canyon is yours.',
+  }),
+);
 
 const CANYONMOUTH_JUNIORS: TrainerDef[] = [
   trainer({
@@ -108,33 +111,35 @@ const CANYONMOUTH_JUNIORS: TrainerDef[] = [
 // ---- 2. Grassreach Hall: precision, a master who wins by timing, not force ----
 
 const grassreach = order('grassreach');
-export const GRASSREACH_MASTER: TrainerDef = trainer({
-  id: 'grassreach-master',
-  after: 'Nightwatch Hall is next, back in Oasis Rest. It battles in the dark.',
-  name: 'Horatio Dunmore',
-  title: 'Hall Master',
-  role: 'hallMaster',
-  rel: grassreach.band,
-  story: grassreach.story,
-  classId: 'tactician',
-  ai: 'attrition',
-  // Plan: speed control, in three (GDD v0.72): Gelmoth's Numbing Pulse (with a Sight Lens) and
-  // Gristkit's Gravity Tug take your speed, Jetwisp finishes. Counter: cure or switch, priority, a
-  // bulky lead.
-  archetype: 'speed control',
-  plan: {
-    archetype: 'speedControl',
-    lead: 'gelmoth',
-    winCondition: ['jetwisp'],
-    keyMoves: ['numbing-pulse', 'gravity-tug', 'favouring-wind', 'biting-chill'],
-    switchRule: 'threatened',
-    counter:
-      'Cure the paralysis or switch the slowed Kindrel out; priority moves; lead with a bulky Kindrel.',
-  },
-  team: [{ family: 'gelmoth', held: 'sight-lens' }, 'jetwisp', 'gristkit'],
-  intro: 'The pillars cast a shadow on the hour. You have until it moves.',
-  defeat: 'Right on time. The crest of the pillars is yours.',
-});
+export const GRASSREACH_MASTER: TrainerDef = applyDifficultyContent(
+  trainer({
+    id: 'grassreach-master',
+    after: 'Nightwatch Hall is next, back in Oasis Rest. It battles in the dark.',
+    name: 'Horatio Dunmore',
+    title: 'Hall Master',
+    role: 'hallMaster',
+    rel: grassreach.band,
+    story: grassreach.story,
+    classId: 'tactician',
+    ai: 'attrition',
+    // Plan: speed control, in three (GDD v0.72): Gelmoth's Numbing Pulse (with a Sight Lens) and
+    // Gristkit's Gravity Tug take your speed, Jetwisp finishes. Counter: cure or switch, priority, a
+    // bulky lead.
+    archetype: 'speed control',
+    plan: {
+      archetype: 'speedControl',
+      lead: 'gelmoth',
+      winCondition: ['jetwisp'],
+      keyMoves: ['numbing-pulse', 'gravity-tug', 'favouring-wind', 'biting-chill'],
+      switchRule: 'threatened',
+      counter:
+        'Cure the paralysis or switch the slowed Kindrel out; priority moves; lead with a bulky Kindrel.',
+    },
+    team: [{ family: 'gelmoth', held: 'sight-lens' }, 'jetwisp', 'gristkit'],
+    intro: 'The pillars cast a shadow on the hour. You have until it moves.',
+    defeat: 'Right on time. The crest of the pillars is yours.',
+  }),
+);
 
 const GRASSREACH_JUNIORS: TrainerDef[] = [
   trainer({
@@ -184,33 +189,42 @@ const GRASSREACH_JUNIORS: TrainerDef[] = [
 // ---- 3. Nightwatch Hall (Oasis Rest): the night battlefield, fought only after dark ----
 
 const nightwatch = order('nightwatch');
-export const NIGHTWATCH_MASTER: TrainerDef = trainer({
-  id: 'nightwatch-master',
-  after: 'Next, Fogwharf Hall on the coast. Take the skiff across the forest river.',
-  name: 'Zahra Nightingale',
-  title: 'Hall Master',
-  role: 'hallMaster',
-  rel: nightwatch.band,
-  story: nightwatch.story,
-  classId: 'naturalist',
-  ai: 'attrition',
-  // Plan: sleep and confusion. Drowsy Pollen (with a Sight Lens) from the lead and Hopleaf, Lingering
-  // Dread from the Ghosts, who then hit the sleepers. Counter: switch, cure, Bell Earring.
-  archetype: 'sleep and confusion',
-  plan: {
-    archetype: 'stall',
-    lead: 'hurlbur',
-    winCondition: ['gloamray', 'cloakit'],
-    keyMoves: ['drowsy-pollen', 'lingering-dread', 'fade-out', 'steady-breath'],
-    keyCombos: ['sleepers-bramble'],
-    switchRule: 'threatened',
-    counter:
-      'Switch a sleeping Kindrel out or cure it, give the lead a Bell Earring, knock out the sleeper first.',
-  },
-  team: [{ family: 'hurlbur', held: 'sight-lens' }, 'gloamray', 'gravebat', 'cloakit', 'hopleaf', 'leerpine'],
-  intro: 'The oasis sleeps. My Kindrels do not. Shall we begin?',
-  defeat: 'You see well in the dark. The crest of the night watch is yours.',
-});
+export const NIGHTWATCH_MASTER: TrainerDef = applyDifficultyContent(
+  trainer({
+    id: 'nightwatch-master',
+    after: 'Next, Fogwharf Hall on the coast. Take the skiff across the forest river.',
+    name: 'Zahra Nightingale',
+    title: 'Hall Master',
+    role: 'hallMaster',
+    rel: nightwatch.band,
+    story: nightwatch.story,
+    classId: 'naturalist',
+    ai: 'attrition',
+    // Plan: sleep and confusion. Drowsy Pollen (with a Sight Lens) from the lead and Hopleaf, Lingering
+    // Dread from the Ghosts, who then hit the sleepers. Counter: switch, cure, Bell Earring.
+    archetype: 'sleep and confusion',
+    plan: {
+      archetype: 'stall',
+      lead: 'hurlbur',
+      winCondition: ['gloamray', 'cloakit'],
+      keyMoves: ['drowsy-pollen', 'lingering-dread', 'fade-out', 'steady-breath'],
+      keyCombos: ['sleepers-bramble'],
+      switchRule: 'threatened',
+      counter:
+        'Switch a sleeping Kindrel out or cure it, give the lead a Bell Earring, knock out the sleeper first.',
+    },
+    team: [
+      { family: 'hurlbur', held: 'sight-lens' },
+      'gloamray',
+      'gravebat',
+      'cloakit',
+      'hopleaf',
+      'leerpine',
+    ],
+    intro: 'The oasis sleeps. My Kindrels do not. Shall we begin?',
+    defeat: 'You see well in the dark. The crest of the night watch is yours.',
+  }),
+);
 
 const NIGHTWATCH_JUNIORS: TrainerDef[] = [
   trainer({
@@ -257,33 +271,42 @@ const NIGHTWATCH_JUNIORS: TrainerDef[] = [
 // ---- 4. Fogwharf Hall: coastal water, where the desert meets the sea, in fog (doubles) ----
 
 const fogwharf = order('fogwharf');
-export const FOGWHARF_MASTER: TrainerDef = trainer({
-  id: 'fogwharf-master',
-  after: 'Ember Hall is next, in the lava fields. Climb the slot canyon wall and go east.',
-  name: 'Marisol Kettering',
-  title: 'Hall Master',
-  role: 'hallMaster',
-  rel: fogwharf.band,
-  story: fogwharf.story,
-  classId: 'combat-specialist',
-  ai: 'comboSpecialist',
-  // Plan: rain and thunder pairs. Halnip calls the rain (Water ×1.5) beside Water and Electric
-  // partners that cover each other's weak spots. Counter: hit the rain caller first, Grass.
-  archetype: 'rain and thunder pairs',
-  plan: {
-    archetype: 'doublesSynergy',
-    lead: 'halnip',
-    winCondition: ['galafin', 'cymbolt'],
-    keyMoves: ['rain-chant', 'numbing-pulse', 'jolt-dash'],
-    keyCalls: ['coordinate'],
-    switchRule: 'preserveWinCondition',
-    counter: 'Focus both Kindrels on the rain caller; lead with Grass, which resists Water and Electric.',
-  },
-  format: 'doubles',
-  team: [{ family: 'halnip', held: 'water-charm' }, 'gelmoth', 'cymbolt', 'galafin', 'ebbpinch', 'gristkit'],
-  intro: 'Two at a time, the way the tide comes in. Can you see through the fog?',
-  defeat: 'The fog lifts for you. The crest of the wharf is yours.',
-});
+export const FOGWHARF_MASTER: TrainerDef = applyDifficultyContent(
+  trainer({
+    id: 'fogwharf-master',
+    after: 'Ember Hall is next, in the lava fields. Climb the slot canyon wall and go east.',
+    name: 'Marisol Kettering',
+    title: 'Hall Master',
+    role: 'hallMaster',
+    rel: fogwharf.band,
+    story: fogwharf.story,
+    classId: 'combat-specialist',
+    ai: 'comboSpecialist',
+    // Plan: rain and thunder pairs. Halnip calls the rain (Water ×1.5) beside Water and Electric
+    // partners that cover each other's weak spots. Counter: hit the rain caller first, Grass.
+    archetype: 'rain and thunder pairs',
+    plan: {
+      archetype: 'doublesSynergy',
+      lead: 'halnip',
+      winCondition: ['galafin', 'cymbolt'],
+      keyMoves: ['rain-chant', 'numbing-pulse', 'jolt-dash'],
+      keyCalls: ['coordinate'],
+      switchRule: 'preserveWinCondition',
+      counter: 'Focus both Kindrels on the rain caller; lead with Grass, which resists Water and Electric.',
+    },
+    format: 'doubles',
+    team: [
+      { family: 'halnip', held: 'water-charm' },
+      'gelmoth',
+      'cymbolt',
+      'galafin',
+      'ebbpinch',
+      'gristkit',
+    ],
+    intro: 'Two at a time, the way the tide comes in. Can you see through the fog?',
+    defeat: 'The fog lifts for you. The crest of the wharf is yours.',
+  }),
+);
 
 const FOGWHARF_JUNIORS: TrainerDef[] = [
   trainer({
@@ -419,42 +442,44 @@ const EMBER_JUNIORS: TrainerDef[] = [
 // ---- 6. Starwell Dome: astra and light, the astronomers' hall under the open roof ----
 
 const starwell = order('starwell');
-export const STARWELL_MASTER: TrainerDef = trainer({
-  id: 'starwell-master',
-  after: 'That was the last hall. The arena opens once the desert’s trouble is settled.',
-  name: 'Celestine Aubry',
-  title: 'Hall Master',
-  role: 'hallMaster',
-  rel: starwell.band,
-  story: starwell.story,
-  classId: 'artificer',
-  ai: 'comboSpecialist',
-  // Plan: set-up sweeper. Gelmoth's Numbing Pulse buys the turn; Galafin, Jotquoll and Chasmole
-  // raise Special Attack and Special Defence (Star Alignment, Calm Focus) and sweep; Jemscope's Goad
-  // stops your own set-up; Lampip heals. Counter: no free turns, physical hits, Goad of your own.
-  archetype: 'set-up sweeper',
-  plan: {
-    archetype: 'setupSweeper',
-    lead: 'gelmoth',
-    winCondition: ['galafin', 'jotquoll', 'chasmole'],
-    keyMoves: ['numbing-pulse', 'star-alignment', 'calm-focus', 'goad', 'radiant-mend'],
-    setupStages: 2,
-    switchRule: 'preserveWinCondition',
-    counter: 'Give no free turns: hit the set-up Kindrel at once, physically, or Goad it.',
-  },
-  team: [
-    { family: 'gelmoth', held: 'sight-lens' },
-    'galafin',
-    'lampip',
-    'jemscope',
-    'jotquoll',
-    'chasmole@chasmseer',
-    'heedkit',
-    'glimbush',
-  ],
-  intro: 'The roof is open and the stars are watching. Show them something worth seeing.',
-  defeat: 'A bright fight. The crest of the dome is yours.',
-});
+export const STARWELL_MASTER: TrainerDef = applyDifficultyContent(
+  trainer({
+    id: 'starwell-master',
+    after: 'That was the last hall. The arena opens once the desert’s trouble is settled.',
+    name: 'Celestine Aubry',
+    title: 'Hall Master',
+    role: 'hallMaster',
+    rel: starwell.band,
+    story: starwell.story,
+    classId: 'artificer',
+    ai: 'comboSpecialist',
+    // Plan: set-up sweeper. Gelmoth's Numbing Pulse buys the turn; Galafin, Jotquoll and Chasmole
+    // raise Special Attack and Special Defence (Star Alignment, Calm Focus) and sweep; Jemscope's Goad
+    // stops your own set-up; Lampip heals. Counter: no free turns, physical hits, Goad of your own.
+    archetype: 'set-up sweeper',
+    plan: {
+      archetype: 'setupSweeper',
+      lead: 'gelmoth',
+      winCondition: ['galafin', 'jotquoll', 'chasmole'],
+      keyMoves: ['numbing-pulse', 'star-alignment', 'calm-focus', 'goad', 'radiant-mend'],
+      setupStages: 2,
+      switchRule: 'preserveWinCondition',
+      counter: 'Give no free turns: hit the set-up Kindrel at once, physically, or Goad it.',
+    },
+    team: [
+      { family: 'gelmoth', held: 'sight-lens' },
+      'galafin',
+      'lampip',
+      'jemscope',
+      'jotquoll',
+      'chasmole@chasmseer',
+      'heedkit',
+      'glimbush',
+    ],
+    intro: 'The roof is open and the stars are watching. Show them something worth seeing.',
+    defeat: 'A bright fight. The crest of the dome is yours.',
+  }),
+);
 
 const STARWELL_JUNIORS: TrainerDef[] = [
   trainer({
@@ -522,7 +547,9 @@ const hall = (
   ...(rest.identity !== undefined ? { identity: rest.identity } : {}),
   philosophy: rest.philosophy,
   format: master.format,
-  leaderTeamSize: master.team.members.length,
+  // The Normal team (GDD v0.76: Hard- and Master-only members are listed after it).
+  leaderTeamSize: master.team.members.filter((m) => !m.difficulties || m.difficulties.includes('normal'))
+    .length,
   hallMasterId: master.id,
   juniorTrainerIds: juniors.map((j) => j.id),
   crestId: `starwell-${slug}-crest` as CrestId,

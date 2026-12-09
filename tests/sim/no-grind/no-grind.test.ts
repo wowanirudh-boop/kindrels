@@ -129,7 +129,6 @@ describe('the arrival checks on every difficulty', () => {
     'master natural sky-shelf',
     'master natural iron-capital',
     'master natural first-wilds',
-    'master content starwell',
     'master content fjord',
     'master content canopy',
     'master content sky-shelf',

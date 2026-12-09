@@ -10,6 +10,7 @@
  * Championship battles (High Council, champion) happen at the arena and have no placement.
  */
 import type { Direction } from '../../../../src/contracts/area';
+import { STARWELL_DIFFICULTY_PLACEMENTS } from './difficulty';
 
 export interface TrainerPlacement {
   /** The trainer id without the `starwell-` prefix. */
@@ -101,4 +102,6 @@ export const STARWELL_PLACEMENTS: readonly TrainerPlacement[] = [
   { trainer: 'starwell-stargazer', area: 'starwell-hall', x: 2, y: 9, facing: 'right' },
   { trainer: 'starwell-lensgrinder', area: 'starwell-hall', x: 13, y: 9, facing: 'left' },
   { trainer: 'starwell-domekeeper', area: 'starwell-hall', x: 7, y: 7, facing: 'right' },
+  // Master-only trainers (GDD v0.76; `difficulty.ts`).
+  ...STARWELL_DIFFICULTY_PLACEMENTS,
 ];
