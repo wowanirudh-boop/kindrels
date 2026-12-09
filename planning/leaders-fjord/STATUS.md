@@ -297,7 +297,7 @@ Settings: party of 8, k = 3, 30 battles per row, seed 20261209.
 - **Tier 4:** Steamholt, Northsound and the champion.
 - **Curve expert:** halls 3–6.
 
-**Unpinned:** Pinecrest's curve-expert row and Pinecrest's masher-meeting row from the v0.71 list, because they changed sides.
+**Changed sides since v0.71:** Pinecrest's curve-expert row now passes (unpinned). Pinecrest's masher row now misses (pinned), as do the masher rows of Windroost and Beaconholm.
 
 ### Other checks
 
