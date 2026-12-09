@@ -104,6 +104,42 @@ Moreno (17 / 100) and the champion (46 / 100) are unchanged (not hall masters).
 - **Shared size check** (`tests/sim/trainers/hall-masters-eight.test.ts`): still checks eight for every master on `integ-w37`; the v0.72 version is not there yet. Starwell stays in its `PINNED` (its `it.fails` holds); unpin it when the check uses v0.72's sizes.
 - **NO-GRIND fails, Masterful 41 of 47 (needs 42).** The Starwell Dome at k = 2 is reached at 111 against its ace of 100 (Masterful limit ace + 10). Ember's two added members pay more XP just before it. Lower-yield options were tried: Hexember for Hearthorn still leaves the arrival about 120 XP into 111; every other fitting family's form at that story position yields 1.25, and pinning an earlier, weaker stage would be the kind of compensating change v0.72 rules out. Needs a ruling (NO-GRIND's limits with the v0.72 sizes, or the ladder).
 
+## Hard and Master (GDD v0.76): designed, not yet authored
+
+Base: `claude/integ-w38` (4a7f31c5; it already holds this track's v0.72 DONE).
+
+**Why not authored yet.** The contract fields (`difficulties` on a member and on a trainer) are on `integ-w38`, but nothing in `src/` reads them: `buildNpcTeam` fields every authored member on every difficulty, and the region loader keeps every trainer. A Hard/Master alternate, extra member or Hard-only trainer added now would also appear on Casual and Normal. That would break the rule that Casual and Normal stay identical, the Normal sims, and the Casual and Normal team digests DIFFICULTY recorded (`claude/difficulty` 1dbc5773). DIFFICULTY's milestone 1, the engine filter, is not on `claude/difficulty` yet. So this section is the design; it gets authored when milestone 1 lands.
+
+Repetition headroom and legendary status checked on `integ-w38`. The strong single-stage families (Gemcinder, Gaunstrike, Gnomarch, Giracanth, Gorgipede) are legendary, so excluded.
+
+**1. Stronger alternates** (a `['casual','normal']` member paired with a `['hard','master']` one, same slot, same plan role and type; plan members unchanged):
+
+| Leader | Casual/Normal → Hard/Master | Notes |
+|---|---|---|
+| Canyonmouth (3) | none | All three are plan core (lead, win condition, the Shard Scatter and Iron Stance pieces). |
+| Grassreach (3) | none | All three are plan core (paralysis, Speed drop, finisher). |
+| Nightwatch (6) | Gravebat → Lurewisp (Grass/Ghost, Lingering Dread); Leerpine → Jaspling@jaspernight (Dark, Goad) | Jaspling's stage-2 form is allowed at story 420 + 100. |
+| Fogwharf (6) | Ebbpinch → Glintnip (Water/Metal, Rain Chant); Gristkit → Jagscale@jagsurge (Water/Electric) | Water stays at least half on every difficulty. |
+| Ember (8) | none | No stronger Fire form in the catalog: Charlug, Gusherpup, Oasthatch, Gulpuff and Hearthorn are already the strongest non-legendary Fire forms, and Fire must stay half. |
+| Starwell Dome (8) | Glimbush → Clackpip@clacknova (Metal/Astra) | Astra stays at least half. |
+| Moreno (5) | Irnscute → Zincoil (Bug/Metal, Plate Up, Jagged Ground) | |
+| Champion (6) | Heedkit → Jotquoll (Astra/Terra, Star Alignment) | |
+
+**2. Extra members** (Hard 6, 6, 6, 6, 8, 8; Master 8 everywhere):
+
+| Hall | `['hard','master']` | `['master']` |
+|---|---|---|
+| Canyonmouth (3) | Lockantler, Outcrag, Ferrumble (walls) | Gritfluff, Nacrab |
+| Grassreach (3) | Lockantler, Twillow, Cogwhorl | Ferrumble, Clackpip |
+| Nightwatch (6) | — | Usnipede (Drowsy Pollen), Hauntmite |
+| Fogwharf (6) | — | Gourdsprout, Gillsprig (Rain Chant) |
+
+Ember and the Dome already field eight. Rock stays at least half at Canyonmouth on every difficulty (6 of 8 on Master).
+
+**3. Hard/Master-only route trainers** (`difficulties: ['hard','master']`, three Kindrels each, off the path, short lines). Five, pending DIFFICULTY's per-hall table: Sun Tombs (before Nightwatch), Fog Coast (before Fogwharf), Ember Fields (before Ember), Observatory Range and Starwell town (before the Dome). Teams come from each area's habitats.
+
+**Open risks to check once authored:** the repetition overlap count (alternates and extras add family uses; Lockantler, Clackpip and Jotquoll have little headroom), the per-difficulty size check, and whether the three-member halls' first-leg trio is untouched on Casual and Normal.
+
 ## Checks
 
 - `tests/sim/balance/starwell-first-hall.test.ts` (curve1, naive first hall ≥ 87%) and `tests/sim/balance/first-halls.test.ts`: pass.
