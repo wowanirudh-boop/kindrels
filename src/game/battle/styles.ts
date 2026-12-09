@@ -97,6 +97,8 @@ export const BATTLE_CSS = `
 .kb-grow__statval{font-variant-numeric:tabular-nums}
 .kb-grow__statdiff{color:#1d7a3a;font-weight:800}
 .kb-grow__move{margin:${dp(6)} 0 0}
+.kb-grow__entry+.kb-grow__entry{margin-top:${dp(10)};padding-top:${dp(8)};border-top:${dp(2)} dashed currentColor}
+.kb-grow__entryTitle{margin:0 0 ${dp(4)};font-size:var(--kr-fs-m);font-weight:800}
 .kb-plate--foe{border-radius:${dp(10)} ${dp(10)} ${dp(10)} ${dp(2)}}
 .kb-plate--player{border-radius:${dp(10)} ${dp(10)} ${dp(2)} ${dp(10)}}
 .kb-plate--empty{visibility:hidden}

@@ -80,11 +80,19 @@ export interface BattleViewOptions {
   growth?: (result: BattleResult) => readonly GrowthEntry[];
   /** Ask the switch offer when the foe trainer sends in its next Kindrel (v0.64; default on). */
   switchOffer?: boolean;
+  /**
+   * A catch ends without the result card and the level-up panel (FIX-DIALOGUE; speedrun canopy:
+   * four pop-ups in a row after a catch): the caller shows one summary with the growth
+   * (`BattleOutcome.grown`). The XP bars still fill over the field.
+   */
+  catchSummary?: boolean;
 }
 
 export interface BattleOutcome {
   result: BattleResult;
   choice: EndChoice;
+  /** The Kindrels that grew, when a catch left the growth to the caller (`catchSummary`). */
+  grown?: readonly GrowthEntry[];
 }
 
 export class BattleView {
@@ -272,8 +280,10 @@ export class BattleView {
         this.result = p.result;
         gameAudio().battleEnd(p.result.winner === 0, p.result.kind);
         const growth = this.o.growth?.(p.result) ?? [];
-        if (growth.length)
-          await playGrowth({ kit: this.kit, frame: this.hud.frame, speed: this.o.speed }, growth);
+        const quiet = this.o.catchSummary === true && p.result.captured !== undefined;
+        const deps = { kit: this.kit, frame: this.hud.frame, speed: this.o.speed };
+        const grown = growth.length ? await playGrowth(deps, growth, { panel: !quiet }) : [];
+        if (quiet) return { result: p.result, choice: 'continue', grown };
         const choice = await this.panel.askEnd(p.result);
         return { result: p.result, choice };
       }

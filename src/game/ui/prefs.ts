@@ -33,6 +33,11 @@ export interface PlayPrefs {
    * each side may resolve in one battle; 0 is off (no cap).
    */
   comboCap: ComboCapPref;
+  /**
+   * After a catch, open the name editor every time (FIX-DIALOGUE; off by default: the catch
+   * summary offers a Nickname button and Continue skips it).
+   */
+  nicknameAsk: boolean;
 }
 
 /** Combo cap choices: 0 is off. */
@@ -57,6 +62,7 @@ export const DEFAULT_PREFS: PlayPrefs = {
   animations: 'full',
   switchOffer: true,
   comboCap: 0,
+  nicknameAsk: false,
 };
 
 /** The battle's speed multiplier for a pacing preference (skip runs the lines at 4×). */
@@ -106,6 +112,7 @@ export function playPrefs(): PlayPrefs {
     comboCap: (COMBO_CAP_CHOICES as readonly unknown[]).includes(s.comboCap)
       ? (s.comboCap as ComboCapPref)
       : DEFAULT_PREFS.comboCap,
+    nicknameAsk: typeof s.nicknameAsk === 'boolean' ? s.nicknameAsk : DEFAULT_PREFS.nicknameAsk,
   };
   applyAnimations(cache.animations);
   return cache;

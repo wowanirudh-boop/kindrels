@@ -62,6 +62,10 @@ async function burstPress(page: Page): Promise<void> {
 
 /** A pause longer than the gap, on the guard's clock. */
 const pause = (page: Page) => advance(page, GAP_MS + 150);
+/** The talk re-open guard's gap (src/game/ui/kit/burst.ts `TALK_REOPEN_GAP_MS`, FIX-DIALOGUE). */
+const TALK_GAP_MS = 900;
+/** A pause longer than the talk gap, on the guard's clock. */
+const talkPause = (page: Page) => advance(page, TALK_GAP_MS + 150);
 
 async function faceUp(page: Page): Promise<void> {
   await page.keyboard.down('ArrowUp');
@@ -144,7 +148,7 @@ test('Enter on the last line does not open the same NPC again while the burst go
   expect(opened).toBe(1);
   await expect(page.locator('.kr-textbox')).toHaveCount(0);
   // After a pause, Enter talks to the board again.
-  await pause(page);
+  await talkPause(page);
   await page.keyboard.press('Enter');
   await expect(page.locator('.kr-textbox__text')).toContainText('lighthouse');
   expect(pageErrors(page)).toEqual([]);

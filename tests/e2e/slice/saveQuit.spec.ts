@@ -20,6 +20,11 @@ async function inWorld(page: Page): Promise<void> {
 async function saveAndQuit(page: Page): Promise<void> {
   await page.keyboard.press('KeyM');
   await page.locator('[data-slice="save-and-quit"]').click();
+  // FIX-DIALOGUE: leaving asks first (the game was not just saved).
+  await page
+    .getByRole('dialog', { name: 'Leave to the title screen?' })
+    .getByRole('button', { name: 'Save and leave' })
+    .click();
   await page.locator('[data-title="continue"]').waitFor(SLOW);
   // The world stopped with the title: no scene but the boot card, and no game HUD left over.
   await expect.poll(() => page.evaluate(() => window.__kindrels?.scenes())).toEqual(['boot']);
@@ -94,4 +99,27 @@ test('save and quit on water, then Continue, draws the world afloat', async ({ p
   const back = await page.evaluate(() => window.__kindrelsWorld?.state());
   expect([back?.areaId, back?.x, back?.y]).toEqual([afloat?.areaId, afloat?.x, afloat?.y]);
   expect(errors).toEqual([]);
+});
+
+// FIX-DIALOGUE (speedrun-starwell: a blind Down×4 + Right + Enter left the game with no question).
+test('save and leave asks first; Enter keeps playing; right after Save it leaves at once', async ({
+  page,
+}) => {
+  await page.goto('/?test=1&speed=0&seed=5&start=campus,16,16&partner=puffwick');
+  await page.locator('[data-title="new"]').click();
+  await inWorld(page);
+  await page.keyboard.press('KeyM');
+  await page.locator('[data-slice="save-and-quit"]').click();
+  const ask = page.getByRole('dialog', { name: 'Leave to the title screen?' });
+  await expect(ask).toBeVisible();
+  // The focus starts on "Keep playing": a blind Enter does not leave.
+  await expect(ask.getByRole('button', { name: 'Keep playing' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(ask).toHaveCount(0);
+  await expect(page.locator('[data-title="continue"]')).toHaveCount(0);
+  // Save, then leave: no second question.
+  await page.locator('[data-slice="save"]').click();
+  await expect(page.getByText('Saved.')).toBeVisible();
+  await page.locator('[data-slice="save-and-quit"]').click();
+  await page.locator('[data-title="continue"]').waitFor(SLOW);
 });

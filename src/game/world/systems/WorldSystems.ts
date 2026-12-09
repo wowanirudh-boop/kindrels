@@ -80,6 +80,7 @@ import {
   type TravelItemRef,
 } from '../../../engine/world/traversal';
 import { afterDialogue } from '../../ui/kit/burst';
+import { resetScenes, sceneBegin, sceneEnd } from '../../ui/seenLines';
 import { type BattleLauncherPort, WILD_RULES_PRESET } from './launcher';
 import { pickupFlag } from './pickupFlag';
 import type { WorldUi } from './ui';
@@ -268,6 +269,7 @@ export class WorldSystems {
       opts.flags.set(legacy.flags);
     }
     this.flags = opts.flags.get();
+    resetScenes();
     this.scripts = new ScriptEngine({
       runtime: this.runtime(),
       flags: this.flags,
@@ -280,7 +282,12 @@ export class WorldSystems {
           this.updateWorld((w) => ({ ...w, quests: { ...w.quests, [e.questId]: e.stage } }));
           opts.events?.questStage?.(e);
         },
-        scriptEnd: () => this.checkCompletion(),
+        // "Skip scene" covers one script's read boxes (FIX-DIALOGUE, ../../ui/seenLines).
+        scriptStart: () => sceneBegin(),
+        scriptEnd: () => {
+          sceneEnd();
+          this.checkCompletion();
+        },
       },
     });
     this.registerTravelCommands();
@@ -349,6 +356,9 @@ export class WorldSystems {
       return await f();
     } finally {
       this.busyCount--;
+      // The conversation's re-open guard counts from when the world is free again, not from its
+      // last box (FIX-DIALOGUE: a healer's heal and glow ran on after the last line).
+      afterDialogue.extend();
     }
   }
 
@@ -493,7 +503,11 @@ export class WorldSystems {
 
   /** Confirm on the overworld: the object, stop or dig spot in front (or underfoot). */
   interact(): void {
-    if (this.busy()) return;
+    if (this.busy()) {
+      // A press while a conversation finishes is part of the burst that closed it (FIX-DIALOGUE).
+      afterDialogue.extend();
+      return;
+    }
     const area = this.o.host.area();
     const p = this.o.host.player();
     const { dx, dy } = DIR_DELTA[p.facing];
@@ -513,6 +527,8 @@ export class WorldSystems {
     if (key !== null && key === this.lastTalk && !afterDialogue.pass()) return;
     if (obj && this.scripts.interact(area.meta.id, obj.id) > 0) {
       this.lastTalk = key;
+      // The re-open guard counts from the script's end (FIX-DIALOGUE; see `during`).
+      void this.scripts.idle().then(() => afterDialogue.extend());
       return;
     }
     if (obj?.kind === 'sign') {

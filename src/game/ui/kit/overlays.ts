@@ -228,7 +228,22 @@ export interface TextBoxOptions {
   guardChoices?: boolean;
   /** The choice the focus starts on (default the first). */
   initialChoice?: number;
+  /**
+   * Offers "Skip scene" (FIX-DIALOGUE): a button on the box and the Menu key (Esc, M, Start).
+   * Called when the player skips; the box then closes and resolves with null.
+   */
+  onSkip?: () => void;
 }
+
+/**
+ * Hold to fast-forward (FIX-DIALOGUE): Confirm held this long (or a finger held down on the
+ * screen for `TAP_MS`) finishes the line and then advances one box every `FAST_FORWARD_STEP_MS`.
+ * It never answers a choice; a held key that reaches the next box keeps going at once.
+ */
+export const FAST_FORWARD_HOLD_MS = 350;
+export const FAST_FORWARD_STEP_MS = 90;
+/** Whether a hold is fast-forwarding now (it carries over to the next box while still held). */
+let fastForwarding = false;
 
 /**
  * The dialogue box. Confirm (or a tap) finishes the line being typed, then advances; a line
@@ -262,6 +277,28 @@ export function textBox(kit: Kit, o: TextBoxOptions): Promise<number | null> {
   const burst = new ConfirmBurst();
   advance.addEventListener('click', () => next());
   box.prepend(advance);
+  // "Skip scene" (FIX-DIALOGUE): a plain button, no focus stop, so arrows and Enter keep to the
+  // dialogue; the Menu key does the same.
+  const skipBtn = o.onSkip
+    ? h(
+        'button',
+        { type: 'button', class: 'kr-textbox__skip', tabindex: '-1', dataset: { textbox: 'skip' } },
+        keyHint(kit, 'menu', t('kit.skipScene')),
+      )
+    : null;
+  const skip = () => {
+    if (!o.onSkip) return;
+    o.onSkip();
+    close();
+    resolveFn(null);
+  };
+  if (skipBtn) {
+    skipBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      skip();
+    });
+    box.append(skipBtn);
+  }
   kit.overlay.append(box);
   const win = kit.root.ownerDocument.defaultView as Window;
   let resolveFn: (v: number | null) => void = () => undefined;
@@ -278,6 +315,7 @@ export function textBox(kit: Kit, o: TextBoxOptions): Promise<number | null> {
       next();
     },
   });
+  if (o.onSkip) kit.input.onPress('menu', () => skip());
   let i = -1;
   let shown = 0;
   let full = '';
@@ -324,6 +362,7 @@ export function textBox(kit: Kit, o: TextBoxOptions): Promise<number | null> {
   };
   const close = () => {
     win.clearInterval(timer);
+    win.clearInterval(ffTimer);
     win.document.removeEventListener('pointerdown', tapDown, true);
     win.document.removeEventListener('pointerup', tapUp, true);
     layer.pop();
@@ -406,6 +445,27 @@ export function textBox(kit: Kit, o: TextBoxOptions): Promise<number | null> {
   };
   win.document.addEventListener('pointerdown', tapDown, true);
   win.document.addEventListener('pointerup', tapUp, true);
+  // Hold to fast-forward: Confirm (keyboard, gamepad) or a finger held down past a tap.
+  let heldSince: number | null = null;
+  let lastStep = Number.NEGATIVE_INFINITY;
+  const ffTimer = win.setInterval(() => {
+    const now = win.performance.now();
+    const finger = down !== null && now - down.at >= TAP_MS;
+    if (!kit.input.held('confirm') && !finger) {
+      heldSince = null;
+      fastForwarding = false;
+      return;
+    }
+    heldSince ??= now;
+    if (!fastForwarding && now - heldSince < FAST_FORWARD_HOLD_MS) return;
+    fastForwarding = true;
+    if (o.lines[i]?.choices?.length && !typing()) return;
+    if (now - lastStep < FAST_FORWARD_STEP_MS) return;
+    lastStep = now;
+    // A finger's hold must not also count as a tap when it lifts.
+    if (finger && down) down.at = Number.NEGATIVE_INFINITY;
+    next();
+  }, 30);
   return new Promise((resolve) => {
     resolveFn = resolve;
     next();
