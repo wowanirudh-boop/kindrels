@@ -33,6 +33,56 @@ because this track uses its `TrainerPlan` contract and skill-gap harness). Plan:
   `skill-gap.test.ts` (owner targets, CI-sized), `tests/e2e/world/sky-shelf-trials.spec.ts`
   (talk to the Starstone guide, wrong answer explained, all three projects).
 
+## Hard and Master content (owner decision GDD v0.76; integ-w38 4a7f31c5) — staged
+
+**Staged, not fielded.** The `difficulties` fields are in the contract, but on integ-w38 nothing
+reads them: the team builder, the region loader and the harness field every member and trainer on
+every difficulty. Writing the alternates and Hard-only trainers into the live data would therefore
+change Casual and Normal (a ninth member on each master, extra trainers fought on Normal). So the
+content lives in `content/regions/sky-shelf/trainers/difficulty.ts`, which `trainers/index.ts` does
+**not** re-export (the region loader walks every exported value and takes any trainer it finds).
+`tests/sim/regions/sky-shelf/difficulty.test.ts` imports it directly and holds it to the live rules.
+When DIFFICULTY's milestone 1 lands: apply `withDifficultyAlternates` to the leaders' teams, add
+`SKY_SHELF_HARD_ROUTE_DEFS` and `SKY_SHELF_HARD_ROUTE_SPOTS` to the trainers and placements, re-export
+the module, run DIFFICULTY's per-difficulty size and content-only checks, adjust the trainer count to
+its table, and unpin. Casual and Normal are unchanged today (checked).
+
+**1. Stronger alternates** (authored member → Casual/Normal, alternate → Hard/Master; same team size):
+
+| Leader | Casual/Normal member | Hard/Master alternate |
+|---|---|---|
+| Orla | Hailcub (stage 1, BST 314) | Rockpika (single stage, 499) |
+| Orla | Heedkit (321) | Rimspark (518) |
+| Ilka | Peachflit (348) | Lindhelm (494), a second Favouring Wind caller |
+| Ilka | Folihop (366) | Rimspark (518), Jolt Dash priority |
+| Marit | Pyrepray (500) | Rimspark (518), electric storm partner |
+| Strand (faction leader) | Pebblume (astra-light caster) | Pendusk (forced-evolution dark brawler) |
+| Aurel (champion) | Purlgob (healer) | Lazepup (521) |
+
+- **No stronger alternate: Aldo and Wyn.** Every stronger psychic, metal or dragon family in the
+  catalog is either already on their eight, at its game-wide cap (Rivglim, Lockantler, Jagscale,
+  Twillow), or legendary (Prismoth, Pewtalon, Promontyr). Their plan members stay; their Hard teams
+  differ only by the engine's level rise.
+- Liesl and Brask (faction admins) were not given alternates; the brief names one faction boss, Strand.
+
+**3. Hard- and Master-only route trainers** (`difficulties: ['hard', 'master']`, three Kindrels each,
+before the hall named; estimate until DIFFICULTY's per-hall table):
+
+| Trainer | Area | Before | Story | Band position |
+|---|---|---|---:|---|
+| Bertil, warden cadet | Anchorrest | Starstone | 100 | 130–150 |
+| Maelis, updraft runner | Driftmere | Updraft | 240 | 270–295 |
+| Sigrun, ice road guard | Frostcap Reach | Mindforge | 420 | 420–455 |
+| Tamsen, tide warden | Undershore | Twinstep | 580 | 560–615 |
+| Ingram, fragment keeper | Shattered Isle | Wyrmrest | 750 | 720–755 |
+| Oriel, wyrm scout | Shattered Isle | Wyrmrest | 770 | 730–758 |
+
+All on free, reachable tiles off the path, under their hall master's band, from the catalog with
+moves learned at level. Repetition on the Hard view: Sky Shelf overlap ≤ 69 and no family over its cap
+(two first picks overlapped a councillor and two masters and were swapped).
+
+- `npm run check`: 357 files green (5812 passed). No XP rate, Normal team or other region changed.
+
 ## Content brings the player to each hall (owner decision GDD v0.75; integ-w37 3ca2e760)
 
 NO-GRIND's content-only check (no optional wild battles; catches kept) found Updraft Hall short:
