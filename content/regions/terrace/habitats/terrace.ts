@@ -110,7 +110,6 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
       slot('dashember', 15, L.ridge), // fire, fighting
       slot('draftkite', 15, L.ridge, { weather: ['wind'] }), // dragon
       slot('rivglim', 12, L.ridge), // metal, light
-      slot('fellstride', 12, L.ridge), // normal
       slot('tombcarp', 10, L.ridge, night), // ghost
       slot('threnwhelp', 6, L.ridge, rare), // dragon, ghost
       slot('cuspecter', 5, L.ridge, rare), // metal, ghost
@@ -166,11 +165,8 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
       slot('nookfern', 20, L.cloudwood), // grass
       slot('flitglow', 18, L.cloudwood), // light, air
       slot('charlug', 15, L.cloudwood), // normal, fire
-      slot('fifecada', 15, L.cloudwood), // bug
       slot('orbwade', 12, L.cloudwood, night), // astra
       slot('frostbur', 12, L.cloudwood), // grass, ice
-      slot('lockantler', 10, L.cloudwood), // metal
-      slot('ridgetusk', 10, L.cloudwood), // terra, fighting
       slot('lampip', 15, L.cloudwood), // light: birch woods at dusk
       slot('oldbrowse', 5, L.cloudwood, rare), // normal, dragon
     ],
@@ -290,6 +286,10 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
       slot('elmsprig', 25, L.cellars), // grass
       slot('jinxnip', 25, L.cellars), // ghost
       slot('asterfist', 5, L.cellars, rare), // fighting, astra
+      // Moved from the cloudwood (v0.77: no never-evolving final form before the third hall).
+      slot('fifecada', 10, L.cellars), // bug
+      slot('lockantler', 8, L.cellars), // metal
+      slot('ridgetusk', 8, L.cellars), // terra, fighting
     ],
   },
   {

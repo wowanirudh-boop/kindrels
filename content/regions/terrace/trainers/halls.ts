@@ -192,11 +192,11 @@ const SPECS: readonly HallSpec[] = [
         aiProfile: 'strategist',
         plan: {
           archetype: 'setupSweeper',
-          winCondition: [fam('asterfist')],
+          winCondition: [fam('dimnook')],
           keyMoves: moves('battle-cry', 'calm-focus'),
           setupStages: 1,
         },
-        team: team('asterfist', 'humdrom'),
+        team: team('dimnook', 'humdrom'),
         intro: 'I am still learning the Patient Way. Learn with me.',
         defeat: 'Patience. I will remember that word.',
         after: 'I sit still an hour each dawn. Today I lasted ten minutes.',
