@@ -14,6 +14,11 @@ const SLOW = { timeout: 30_000 };
 async function openBoard(page: Page, errors: string[]): Promise<void> {
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  // These tests check the facility rules, not the battle staging: play with the player's own
+  // "skip animations" and instant-text preferences so the battles fit the time limit on CI.
+  await page.addInitScript(() => {
+    localStorage.setItem('kindrels.prefs.v1', JSON.stringify({ battleSpeed: 'skip', textSpeed: 3 }));
+  });
   await page.goto('/?test=1&speed=0&endgame=1');
   await page.locator('[data-title="new"]').click(SLOW);
   await page.waitForFunction(() => !!window.__kindrelsStory, null, SLOW);
