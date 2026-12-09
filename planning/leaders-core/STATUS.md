@@ -9,7 +9,44 @@ Owner decision 2026-12-09 ("1+2"): the game is skill-based. Every hall master, r
 - Brace protection (milestone 3): `7d196b22`.
 - Authored moves as a priority list (milestone 4): `5feb99af`.
 - Harness convention, party 8 with random and counter teams: `565ecd78`.
-- Milestone 5 (route tier, plan tags, repetition check, Master escalation, switching): the head after `565ecd78`.
+- Milestone 5 (route tier, plan tags, repetition check, Master escalation, switching): `6942208c`.
+- Champion plan core: the head after `6942208c`.
+
+## Champion plan core (integrator ruling, provisional, 2026-12-09)
+
+`championSpread` (`src/engine/competition/championTeam.ts`) no longer spreads a champion's **plan core**: the plan's `lead`, then its `winCondition` families, at most `CHAMPION_PLAN_CORE_MAX` = 3 (`championPlanCore`). They keep their authored band position, and only the other members are spread as before. A champion without a plan is unchanged. No champion has a plan on this branch yet (the region tracks author them), so nothing in the game moves until they land.
+
+Each regional champion, harness convention (party 8; seed 31, 6 runs; masher with the random team, tier 4 with the counter team; the other two rows for reference):
+
+| Champion | k | masher (random) | tier 4 (counter) | tier 4 (random) | masher (counter) |
+|---|---|---|---|---|---|
+| tidewater-champion-sallow | 0 | 1.00 | 1.00 | 1.00 | 1.00 |
+| te-champion-hallin | 1 | 0.50 | 1.00 | 1.00 | 0.17 |
+| starwell-champion | 2 | 0.67 | 1.00 | 1.00 | 1.00 |
+| fjord-champion-ragna | 3 | 0.50 | 0.83 | 0.83 | 1.00 |
+| canopy-champion | 4 | 0.00 | 0.33 | 0.33 | 0.00 |
+| sky-shelf-champion-aurel | 5 | 0.00 | 1.00 | 0.67 | 0.00 |
+| ic-champion-stahl | 6 | 0.17 | 1.00 | 0.83 | 0.17 |
+| first-wilds-seren | 7 | 0.00 | 0.33 | 0.83 | 0.00 |
+
+Projection with a synthetic plan core of 3 (the first three authored families as lead and win condition; a temporary patch, not committed):
+
+| Champion | k | masher (random) | tier 4 (counter) | tier 4 (random) | masher (counter) |
+|---|---|---|---|---|---|
+| tidewater-champion-sallow | 0 | 1.00 | 1.00 | 1.00 | 1.00 |
+| te-champion-hallin | 1 | 0.00 | 0.33 | 0.00 | 0.00 |
+| starwell-champion | 2 | 0.67 | 1.00 | 0.67 | 0.83 |
+| fjord-champion-ragna | 3 | 0.17 | 0.67 | 0.83 | 0.67 |
+| canopy-champion | 4 | 0.00 | 0.17 | 0.33 | 0.00 |
+| sky-shelf-champion-aurel | 5 | 0.00 | 0.50 | 0.67 | 0.00 |
+| ic-champion-stahl | 6 | 0.00 | 0.83 | 0.67 | 0.00 |
+| first-wilds-seren | 7 | 0.00 | 0.00 | 0.50 | 0.00 |
+
+champion8's measurement (expert tier 3, 3 runs per region, seed 20261208) with the same synthetic plan: mean 0.792 with no plan (today), 0.667 with core 1, 0.750 with core 2, 0.708 with core 3. Core 3 stays inside 0.70–0.80 but at the edge. The synthetic plan also changes how the champion's AI plays, which is why core 1 differs from no plan. With 3 runs a region, ±0.1 between sizes is noise.
+
+**The Tidewater champion stays at 1.00 for the masher even with the core.** Its whole team, ace included, sits low at k 0 (ace level 37, below its Council's 38–40, SKILL-AUDIT 3c). Keeping the core at full level cannot fix a low ace. Raising the champion's `relLevel` above the Council is region content (LEADERS-TIDEWATER).
+
+When a region lands a champion plan, run `tests/sim/balance/champion8.test.ts`. If the mean leaves 0.70–0.80, lower `CHAMPION_PLAN_CORE_MAX` to 2, then 1, and report.
 
 ## Milestone 5: integrator batch from SKILL-AUDIT (route tier, plan tags, repetition, Master, switching)
 
