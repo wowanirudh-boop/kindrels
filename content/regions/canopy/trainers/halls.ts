@@ -104,7 +104,7 @@ const rootfallJuniors = [
     cls: 'naturalist',
     ai: 'counterSpecialist',
     team: [m('nookfern'), m('mulchip')],
-    plan: { archetype: 'pivot', switchRule: 'pivot', counter: 'Find the move that hurts both.' },
+    plan: { archetype: 'pivot', counter: 'Find the move that hurts both.' },
     intro: 'Grass and bugs share this hall. So do we.',
     after: 'Fire and Air moves still scare my ferns. Bring them next time too.',
     defeat: 'You found the gaps in the leaves.',
@@ -119,7 +119,7 @@ const rootfallJuniors = [
     cls: 'tactician',
     ai: 'counterSpecialist',
     team: [m('mossnip'), m('noxfuzz')],
-    plan: { archetype: 'pivot', switchRule: 'pivot', counter: 'Find the move that hurts both.' },
+    plan: { archetype: 'pivot', counter: 'Find the move that hurts both.' },
     intro: 'A web is patient. I am trying to be.',
     after: 'My silk catches slow Kindrels. Fast ones tear right through.',
     defeat: 'Torn through. Go on up.',
@@ -141,7 +141,7 @@ const pyramidMaster = trainer({
   // (Regal Poise) and sweeps. Light takes no Dragon damage; Ice, Astra, Dragon hit it 2×.
   team: [
     m('marblenip', { moves: ['silk-snare', 'crag-crash', 'granite-set', 'steady-breath'] }),
-    m('onyxcoil', { offset: -150 }),
+    m('nacrab', { offset: -150 }),
     m('moxidart'),
     m('mossnip'),
     m('threnwhelp', { moves: ['regal-poise', 'ancestral-blast', 'soul-siphon', 'wisp-bolt'] }),
@@ -166,7 +166,9 @@ const pyramidJuniors = [
     name: 'Hobb',
     title: 'Step sweeper',
     role: 'route',
-    rel: [160, 200],
+    // A ramp into the hall (blind playtest, speedrun-canopy: the first junior at level 9
+    // against a party of 5–7 was a spike with no warning): 150–180, then 165–200, 180–215.
+    rel: [150, 180],
     story: 230,
     cls: 'warden',
     ai: 'defensive',
@@ -176,9 +178,7 @@ const pyramidJuniors = [
     ],
     plan: {
       archetype: 'setupSweeper',
-      winCondition: [fam('moxidart')],
       keyMoves: [mv('battle-cry')],
-      setupStages: 1,
       counter: 'Hit it while it roars.',
     },
     intro: 'I sweep these steps every morning. My dragon roars once, then sweeps you.',
@@ -190,7 +190,7 @@ const pyramidJuniors = [
     name: 'Anouk',
     title: 'Glyph reader',
     role: 'route',
-    rel: [170, 210],
+    rel: [165, 200],
     story: 240,
     cls: 'tactician',
     ai: 'counterSpecialist',
@@ -200,7 +200,6 @@ const pyramidJuniors = [
     ],
     plan: {
       archetype: 'setupSweeper',
-      winCondition: [fam('threnwhelp')],
       keyMoves: [mv('regal-poise')],
       counter: 'Do not let it bow twice.',
     },
@@ -213,7 +212,7 @@ const pyramidJuniors = [
     name: 'Dario Wick',
     title: 'Ruin scout',
     role: 'route',
-    rel: [180, 220],
+    rel: [180, 215],
     story: 245,
     cls: 'combat-specialist',
     ai: 'aggressor',
@@ -224,9 +223,7 @@ const pyramidJuniors = [
     plan: {
       archetype: 'setupSweeper',
       lead: fam('marblenip'),
-      winCondition: [fam('jaspling')],
       keyMoves: [mv('regal-poise')],
-      switchRule: 'preserveWinCondition',
       counter: 'Hit the dragon the moment it comes in.',
     },
     intro: 'My stone holds the door while my dragon gets ready. Warm up on me first.',
@@ -428,7 +425,7 @@ const sinkwardMaster = trainer({
   // switch and replacement bleeds. Fly over it; Water, Grass and Ice wash terra out.
   team: [
     m('oozeskip', { moves: ['shard-scatter', 'fault-line', 'deluge-beam', 'crushing-hug'] }),
-    m('onyxcoil'),
+    m('jotquoll'),
     m('fieldbore'),
     m('loamsnout', { form: 'loamhulk' }),
     m('clodskip', { form: 'clodcrater' }),
@@ -501,7 +498,7 @@ const sinkwardJuniors = [
     cls: 'naturalist',
     ai: 'adaptive',
     team: [m('jotquoll'), m('fieldbore'), m('mudlid')],
-    plan: { archetype: 'hazards', winCondition: [fam('mudlid')], counter: 'Wear the wall down with Water.' },
+    plan: { archetype: 'hazards', counter: 'Wear the wall down with Water.' },
     intro: 'I map every crack. I have mapped yours already.',
     after: 'My map of the dig grows every week. So does the hole.',
     defeat: 'My map needs another line.',
@@ -583,6 +580,7 @@ const calderaJuniors = [
     team: [
       m('mittenfold', { moves: ['silver-mist', 'frost-lance', 'dawn-ray', 'radiant-mend'] }),
       m('nimbdip', { form: 'nimbburrow' }),
+      m('mizzlet'),
     ],
     plan: {
       archetype: 'terrain',

@@ -1,12 +1,16 @@
 /**
  * The Canopy champion's skill gap (track LEADERS-canopy), split from `leader-skill.test.ts` so
- * the two long runs go in parallel. The party of eight at the band top, as `champion8.test.ts`.
+ * the long runs go in parallel. The masher target holds; tier 4 on a counter team stays under
+ * 70% (about 50%), and champion8's pins win that conflict (LEADERS-CORE convention).
  */
 import { describe, it } from 'vitest';
-import { champion, meetsTargets, T } from './leaderSkill';
+import { champion, masherMeetsTarget, masterMeetsTarget, T } from './leaderSkill';
 
 describe('Canopy champion: the skill gap at k = 4', () => {
-  // Conflict (STATUS.md): the champion's strength is pinned by champion8 (CHAMP v4); at 48
-  // battles the masher wins 2% and tier 4 60%, as before this track (about 60–72%).
-  it.fails('canopy-champion: masher ≤ 25%, tier 4 ≥ 70%', () => meetsTargets(champion()), T);
+  it('masher (random party of eight) within the target', () => masherMeetsTarget(champion()), T);
+  it.fails(
+    'tier 4 (counter team) meets the target (champion8 wins the conflict)',
+    () => masterMeetsTarget(champion()),
+    T,
+  );
 });
