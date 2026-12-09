@@ -1,5 +1,27 @@
 # Track NO-GRIND: status
 
+## Built now (integrator ruling, 05:40 IST): owner's 50% floor, factor 1.25, active share 0.6 after the first leg
+
+`src/engine/progression/xp/xp.ts`: `OVERLEVEL_XP_FLOOR` 0.5 (owner), `TRAINER_XP_FACTOR` 1.25, `ACTIVE_XP_SHARE` 0.6, `FIRST_LEG_ACTIVE_XP_SHARE` 1 (k = 0 until the region's first crest; `SliceGame.inFirstLeg()` → `applyBattle(..., { firstLeg })`), `BENCH_XP_SHARE` 0.3. The arrival-level check uses the integrator's window: from 4 levels under the master's ace to the Solid limit over it (an integrator ruling on the owner's "near the hall ace's level"; written today, it replaces this track's own stricter "never under the ace").
+
+`npm run check` passes: curve1 (including `starwell-first-hall`), champion8, the economy and all other tests. e2e for the hall (record line, grade, player card) passes on all three projects.
+
+**Arrival-level check** (natural play, 47 halls): mean 6.2% over the master's ace (v0.12: 20.1%); lowest −4 (Fjord's Harrow and Pinecrest, Sky Shelf's Starstone, Updraft and Mindforge arrive 1–4 under); highest inside the Solid limit. Grades 42 Masterful / 5 Solid / 0 Overpowered (v0.12: 17 / 14 / 16). Solid: Tidewater's Saltreach, Headwater and Cinderfen, Terrace's Icefall and Saltstair.
+
+**curve1's naive first-time player** (first halls, within two tries; route losses): tidewater 98.3% (2.83), terrace 100% (3.85), starwell 100% (3.72), fjord 98.3% (3.37), canopy 100% (1.08). Main: 98.3 / 100 / 93.3 / 98.3 / 98.3%.
+
+**Grinding far-weaker foes** (wild battles, 40 s each; reward at the floor):
+
+| | At-level | Far below (floor) | v0.12, first region, 20 / 40 over |
+|---|---|---|---|
+| After the first leg (active 0.6) | 5 wins a level (3.3 min) | 10 wins (6.7 min, 0.11 h) | 18.8 wins (12.5 min, 0.21 h) / ≈ 55 wins (36 min, 0.61 h) |
+| Inside the first leg (active 1) | 3 wins (2 min) | 6 wins (4 min, 0.07 h) | same |
+
+Two hours on the first region's early routes from level 8–12 reaches 22–26 after the first leg and **32–36 inside it** (v0.12: 13–17). A first-leg grinder can therefore out-level the first hall heavily (ace about 7); the hall grade marks that win Overpowered and pays no bonus. The owner chose the 50% floor knowingly; reported, not asked.
+
+The sections below are this track's history (25% floor, lever search, first ruling).
+
+
 ## Latest: integrator ruling (05:30 IST) tried — no setting passes the existing tests; build stays at 25%
 
 Ruling: build the owner's 50% floor with trainer factor 1.25 and active share 0.6 (bench 0.3); the arrival-level check's window becomes "from 4 levels under the master's ace to the Solid limit over it" (an integrator ruling on the owner's "near the hall ace's level"); if curve1 fails at 0.6, try 0.7 or 0.65; if nothing passes, keep 25% and report.

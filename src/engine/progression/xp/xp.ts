@@ -19,9 +19,9 @@
  * every band. A foe at or above the recipient's level is unaffected (G = 1), so XP still grows
  * against stronger foes, and the bench share keeps working on each member's own level.
  *
- * Under it all is a floor (v0.70; the integrator's provisional 25% after the owner rejected 5%):
- * M is never below 25% of the equal-level reward,
- * so grinding weaker foes stays a viable path at about a quarter of the at-level rate.
+ * Under it all is a floor (owner decision v0.70, "50%"):
+ * M is never below 50% of the equal-level reward,
+ * so grinding weaker foes stays a viable path at about half the at-level rate.
  */
 import { LEVEL_CAP } from '../stats/stats';
 
@@ -33,14 +33,27 @@ export const XP_SLOWDOWN_LEVEL = 400;
 export const RELATIVE_XP_EXPONENT = 2.4;
 /** The cap on M(r). */
 export const RELATIVE_XP_CAP = 2.5;
-/** XP factor for a foe owned by a trainer. */
-export const TRAINER_XP_FACTOR = 1.5;
+/** XP factor for a foe owned by a trainer (v0.70 integrator tuning: 1.5 → 1.25). */
+export const TRAINER_XP_FACTOR = 1.25;
 /** The level step: at least this many levels... */
 export const OVERLEVEL_STEP_MIN = 2;
 /** ...or 1/20 of the recipient's level (5%), rounded half up, whichever is larger. */
 export const OVERLEVEL_STEP_DIVISOR = 20;
-/** Share of XP for an active participant. */
-export const ACTIVE_XP_SHARE = 1;
+/**
+ * Share of XP for an active participant (v0.70 integrator tuning: 1 → 0.6, so a focused ace does
+ * not run away from the band under the 50% floor)...
+ */
+export const ACTIVE_XP_SHARE = 0.6;
+/**
+ * ...except in the first region's first leg (k = 0, up to the first crest; the span of the
+ * first-leg ease), where an under-levelled first-time player keeps the full share.
+ */
+export const FIRST_LEG_ACTIVE_XP_SHARE = 1;
+
+/** The active participant's share: full in the first region's first leg, else `ACTIVE_XP_SHARE`. */
+export function activeXpShare(firstLeg: boolean): number {
+  return firstLeg ? FIRST_LEG_ACTIVE_XP_SHARE : ACTIVE_XP_SHARE;
+}
 /** Share of XP for a party member that did not take part (v0.12). Stored Kindrels get none. */
 export const BENCH_XP_SHARE = 0.3;
 
@@ -120,11 +133,10 @@ export function levelStep(level: number): number {
 }
 
 /**
- * The floor under M (v0.70): however weak the foe, a win is worth at least this share of the
- * equal-level reward, so grinding stays a viable, slower path (owner answer 3: 5% is too low).
- * 25% is the integrator's provisional value; changing it is the owner's call.
+ * The floor under M (owner decision v0.70, "50%"): however weak the foe, a win is worth at least
+ * half the equal-level reward, so grinding stays a viable, slower path.
  */
-export const OVERLEVEL_XP_FLOOR = 0.25;
+export const OVERLEVEL_XP_FLOOR = 0.5;
 const OVERLEVEL_XP_FLOOR_MICRO = Math.round(OVERLEVEL_XP_FLOOR * 1_000_000);
 
 /** Each level step past the first divides the reward by this (G = 4^−(d − s)/s). */

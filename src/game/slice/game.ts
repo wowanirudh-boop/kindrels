@@ -93,7 +93,7 @@ import { recordAccomplishment, trainerRank } from '../../engine/trainers/ledger'
 import type { EvoPlace } from '../../engine/world/encounters';
 import { initialWorldState, isTrainerDefeated, playerLookOf, regionBand } from '../../engine/world/travel';
 import { battleDataFrom, buildBattleSetup } from '../battle/launcher';
-import { hallDef, hallParty } from '../campaign/halls';
+import { crestsOf, hallDef, hallParty } from '../campaign/halls';
 import {
   allRegionStarterForms,
   allRegionTrainers,
@@ -655,6 +655,15 @@ export class SliceGame {
   }
 
   /**
+   * True in the first region's first leg: k = 0 and no crest of the active region won yet (v0.70:
+   * active participants keep the full XP share there, `activeXpShare`).
+   */
+  inFirstLeg(): boolean {
+    const region = this.world.get().activeRegion;
+    return this.k() === 0 && (!region || crestsOf(this.flags.get(), region).length === 0);
+  }
+
+  /**
    * The highest level in a trainer's team as this save would field it now (track NO-GRIND: the
    * hall grade compares the hall team with the master's ace).
    */
@@ -780,6 +789,7 @@ export class SliceGame {
       regionId,
       gameDay: this.world.get().gameDay,
       evo: this.evoContext(),
+      firstLeg: this.inFirstLeg(),
     });
     // Level-up moves join the library; one the Kindrel can use fills a free slot (UX-W2 D2).
     const equipped = new Map<KindrelUid, Set<MoveId>>();

@@ -3,11 +3,12 @@
  * grinding must not stand in for good decisions, but it stays a viable, slower path.
  *
  * - The arrival-level check (answer 4): natural route XP (no grinding; `tools/balance/xpflow.ts`)
- *   brings the hall team to every hall at or a little over the master's ace.
+ *   brings the hall team to every hall near the master's ace: from 4 levels under it to the Solid
+ *   limit over it (integrator ruling, 2026-12-09, on the owner's "near the hall ace's level").
  * - Under the v0.12 reward the same natural play over-levelled the later halls of every region;
  *   the stall pulls the arrivals back toward the band.
- * - Over-levelled XP: never cheaper than at-level; past the stall's grace it costs up to four
- *   times the at-level wins, never more (the 25% floor: the integrator's provisional value after answer 3).
+ * - Over-levelled XP: never cheaper than at-level; past the stall's grace it costs up to twice the
+ *   at-level wins, never more (the owner's 50% floor).
  * - Two hours of grinding on early routes, before and after, printed for the report.
  */
 import { describe, expect, it } from 'vitest';
@@ -40,23 +41,25 @@ describe('the arrival-level check: natural route XP under v0.70', () => {
     expect(before.map((a) => a.hall)).toEqual(after.map((a) => a.hall));
   });
 
-  it('brings the hall team to every hall at or over the ace, within four level steps (never Overpowered)', () => {
+  it('brings the hall team to every hall from 4 under the ace to the Solid limit (never Overpowered)', () => {
     for (const a of after) {
-      expect(a.top, `${a.hall}: not under the ace`).toBeGreaterThanOrEqual(a.masterAce);
+      expect(a.top, `${a.hall}: too far under the ace`).toBeGreaterThanOrEqual(a.masterAce - 4);
       expect(a.top - a.masterAce, a.hall).toBeLessThanOrEqual(4 * levelStep(a.masterAce));
       expect(a.grade, a.hall).toBeGreaterThanOrEqual(2);
     }
-    // Masterful at 38 of 47; the Solid ones are late halls of Tidewater, Terrace and Starwell.
-    expect(after.filter((a) => a.grade === 3).length).toBeGreaterThanOrEqual(38);
+    // Masterful at 42 of 47; the Solid ones are late halls of Tidewater and Terrace.
+    expect(after.filter((a) => a.grade === 3).length).toBeGreaterThanOrEqual(42);
   });
 
   it('pulls the over-levelled arrivals of v0.12 back toward the band', () => {
-    // v0.12: about 20% over the ace on average, Masterful at 17 of 47; v0.70: about 9%.
+    // v0.12: about 20% over the ace on average, Masterful at 17 of 47; v0.70: about 6%.
     expect(over(before)).toBeGreaterThan(0.15);
     expect(before.filter((a) => a.grade === 3).length).toBeLessThanOrEqual(20);
     expect(over(after)).toBeLessThan(0.1);
-    for (const [i, a] of after.entries())
-      expect(a.top, a.hall).toBeLessThanOrEqual((before[i] as HallArrival).top);
+    // Only the first hall, inside the first leg's full active share, can arrive above v0.12.
+    const above = after.filter((a, i) => a.top > (before[i] as HallArrival).top);
+    expect(above.map((a) => a.hall)).toEqual(['tidewater-hall-stiltmoor']);
+    expect((above[0]?.top ?? 0) - (before[0]?.top ?? 0)).toBeLessThanOrEqual(1);
   });
 });
 
@@ -83,18 +86,18 @@ describe('grinding over-levelled: less XP, still a viable path', () => {
     expect(rows).toHaveLength(32);
   });
 
-  it('is never cheaper than at-level, and never costs more than 4× the at-level wins', () => {
+  it('is never cheaper than at-level, and never costs more than twice the at-level wins', () => {
     for (const r of rows) {
       const id = `k${r.k} +${r.gap}`;
       expect(r.after, id).toBeGreaterThanOrEqual(3 - 1e-9);
-      expect(r.after, id).toBeLessThanOrEqual(12.5);
+      expect(r.after, id).toBeLessThanOrEqual(6.5);
       // Inside two steps of the grinder's level the stall only ever slows v0.12 down.
       if (r.gap <= 2 * levelStep(r.own)) expect(r.after, id).toBeGreaterThanOrEqual(r.before - 1e-9);
     }
-    // In the first region: more than twice v0.12's wins at +5, the floor's 12 at +10.
+    // In the first region: at +5 no cheaper than v0.12; at +10 and beyond, the floor's 6.
     const k0 = (gap: number) => rows.find((r) => r.k === 0 && r.gap === gap);
-    expect(k0(5)?.after).toBeGreaterThan(2 * (k0(5)?.before ?? 0));
-    expect(Math.round(k0(10)?.after ?? 0)).toBe(12);
+    expect(k0(5)?.after).toBeGreaterThanOrEqual(k0(5)?.before ?? 0);
+    expect(Math.round(k0(10)?.after ?? 0)).toBe(6);
   });
 
   it('prints two hours of early-route grinding before and after', () => {
@@ -103,18 +106,21 @@ describe('grinding over-levelled: less XP, still a viable path', () => {
         from,
         legacy: grindEarlyRoutes(r, 'legacy', from),
         current: grindEarlyRoutes(r, 'current', from),
+        firstLeg: grindEarlyRoutes(r, 'current', from, 2 * 3600, 7, true),
       })),
     );
     console.info(
       `2 h of early-route grinding (${runs[0]?.current.battles} wild battles)\n${runs
         .map(
-          (r) => `${r.current.regionId} from ${r.from}: before to ${r.legacy.to}, after to ${r.current.to}`,
+          (r) =>
+            `${r.current.regionId} from ${r.from}: before to ${r.legacy.to}, after to ${r.current.to} (in the first leg ${r.firstLeg.to})`,
         )
         .join('\n')}`,
     );
-    // With the 25% floor the trickle never stops: far below the grinder, v0.12's own curve paid
-    // less than the floor does, so this is more than before. Reported (planning/no-grind/STATUS.md).
+    // With the owner's 50% floor the trickle never stops: far below the grinder, v0.12's own curve
+    // paid less than the floor does, so this is more than before (owner's choice; numbers in
+    // planning/no-grind/STATUS.md). After the first leg (active share 0.6) it stays under 27.
     for (const r of runs)
-      expect(r.current.to, `${r.current.regionId} from ${r.from}`).toBeLessThanOrEqual(25);
+      expect(r.current.to, `${r.current.regionId} from ${r.from}`).toBeLessThanOrEqual(26);
   });
 });

@@ -30,6 +30,7 @@ import {
   addXp,
   BENCH_XP_SHARE,
   baseXp,
+  FIRST_LEG_ACTIVE_XP_SHARE,
   levelStep,
   RELATIVE_XP_CAP,
   RELATIVE_XP_EXPONENT,
@@ -159,11 +160,17 @@ function award(
   trainer: boolean,
   rule: XpRule,
   bench: number = BENCH_XP_SHARE,
+  firstLeg = false,
 ): Member[] {
   const order = [...team].sort((a, b) => b.level - a.level || (a.id < b.id ? -1 : 1));
   const active = new Set(order.slice(0, foes.length >= 2 ? 2 : 1).map((m) => m.id));
   return team.map((m) => {
-    const activeShare = rule === 'legacy' ? V012_ACTIVE_XP_SHARE : (flowParams?.active ?? ACTIVE_XP_SHARE);
+    const activeShare =
+      rule === 'legacy'
+        ? V012_ACTIVE_XP_SHARE
+        : firstLeg
+          ? FIRST_LEG_ACTIVE_XP_SHARE
+          : (flowParams?.active ?? ACTIVE_XP_SHARE);
     const share = active.has(m.id)
       ? activeShare
       : rule === 'current' && flowParams
@@ -263,6 +270,8 @@ export function naturalRegion(
   const walk = pack.habitats.filter((h) => h.method === 'walk');
   const visited = new Set<string>();
   let team: Member[] = [{ id: 'starter', level: FLOW_STARTER_LEVEL, xpInLevel: 0 }];
+  // The first region's first leg (k = 0, before its first crest) keeps the full active share (v0.70).
+  let firstLeg = k === 0;
 
   const wilds = (pos: number) => {
     const h = habitatBefore(walk, pos);
@@ -272,11 +281,12 @@ export function naturalRegion(
       if (team.length < FLOW_TEAM_MAX)
         team.push({ id: `c${team.length}`, level: levelAt(band, lowOf(h)), xpInLevel: 0 });
     }
-    for (let i = 0; i < NATURAL_WILD; i++) team = award(team, [wildFoe(h, k, rng)], false, rule, bench);
+    for (let i = 0; i < NATURAL_WILD; i++)
+      team = award(team, [wildFoe(h, k, rng)], false, rule, bench, firstLeg);
   };
   const fight = (def: TrainerDef) => {
     wilds(def.relLevel[0]);
-    team = award(team, trainerFoes(def, k, seed, difficulty), true, rule, bench);
+    team = award(team, trainerFoes(def, k, seed, difficulty), true, rule, bench, firstLeg);
   };
 
   const out: HallArrival[] = [];
@@ -304,7 +314,8 @@ export function naturalRegion(
       grade: gradeUnder(t, ace),
       mean: team.reduce((x, m) => x + m.level, 0) / team.length,
     });
-    team = award(team, trainerFoes(master, k, seed, difficulty), true, rule, bench);
+    team = award(team, trainerFoes(master, k, seed, difficulty), true, rule, bench, firstLeg);
+    firstLeg = false;
   }
   return out;
 }
@@ -333,6 +344,7 @@ export function grindEarlyRoutes(
   fromLevel: number,
   seconds = 2 * 3600,
   seed = 7,
+  firstLeg = false,
 ): GrindRun {
   const pack = regionPacks().get(regionId);
   if (!pack) throw new Error(`no region ${regionId}`);
@@ -345,7 +357,7 @@ export function grindEarlyRoutes(
   let lead: Member = { id: 'lead', level: fromLevel, xpInLevel: 0 };
   for (let i = 0; i < battles; i++) {
     const h = walk[i % walk.length] as HabitatDef;
-    [lead] = award([lead], [wildFoe(h, 0, rng)], false, rule) as [Member];
+    [lead] = award([lead], [wildFoe(h, 0, rng)], false, rule, BENCH_XP_SHARE, firstLeg) as [Member];
   }
   return { regionId, rule, battles, from: fromLevel, to: lead.level };
 }

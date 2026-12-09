@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   ACTIVE_XP_SHARE,
+  activeXpShare,
   addXp,
   BENCH_XP_SHARE,
   baseXp,
@@ -13,9 +14,12 @@ import {
   xpToNext,
 } from './xp';
 
-/** The reward of one wild win, full share. */
+/**
+ * The reward of one wild win at the full share (the worked examples' reference; since v0.70 an
+ * active participant takes `ACTIVE_XP_SHARE` of it outside the first region's first leg).
+ */
 const wild = (recipientLevel: number, foeLevel: number, foeYield = 1) =>
-  xpReward({ recipientLevel, foeLevel, foeYield, trainerOwned: false, share: ACTIVE_XP_SHARE });
+  xpReward({ recipientLevel, foeLevel, foeYield, trainerOwned: false, share: 1 });
 
 describe('XP curve (creatures-progression §3.3)', () => {
   it('reproduces need(L) and the totals of the worked table', () => {
@@ -81,17 +85,17 @@ describe('XP rewards (creatures-progression §3.3)', () => {
     expect(overLevelFactor(200, 180)).toBe(0.25);
     expect(overLevelFactor(200, 170)).toBe(0.0625);
     expect(overLevelFactor(200, 260)).toBe(1);
-    // Past about two steps the floor holds: a quarter of the equal-level reward (the integrator's provisional
-    // floor after the owner's answer 3 rejected 5%).
+    // Past about one step the floor holds: half the equal-level reward (owner, v0.70 "50%").
     // v0.12 gave 70, 246, 562 and 211 for these.
     expect(relativeXp(200, 180)).toBe(OVERLEVEL_XP_FLOOR);
-    expect(wild(50, 40)).toBe(30);
-    expect(wild(200, 180)).toBe(105);
-    expect(wild(200, 160)).toBe(105);
-    expect(wild(500, 390)).toBe(255);
-    expect(wild(999, 390)).toBe(505);
-    // Between the grace and the floor the stall acts alone.
-    expect(relativeXp(200, 185).toFixed(3)).toBe('0.415');
+    expect(OVERLEVEL_XP_FLOOR).toBe(0.5);
+    expect(wild(50, 40)).toBe(60);
+    expect(wild(200, 180)).toBe(210);
+    expect(wild(200, 160)).toBe(210);
+    expect(wild(500, 390)).toBe(510);
+    expect(wild(999, 390)).toBe(1009);
+    // Between the grace and the floor the stall acts alone (above the floor only just past it).
+    expect(relativeXp(200, 188).toFixed(3)).toBe('0.653');
   });
 
   it('keeps the reward non-increasing as the foe gets weaker, and never above the cap', () => {
@@ -106,7 +110,7 @@ describe('XP rewards (creatures-progression §3.3)', () => {
     }
   });
 
-  it('keeps grinding a weak foe viable at a quarter of the at-level rate: 12 wins a level', () => {
+  it('keeps grinding a weak foe viable at half the at-level rate: 6 wins a level', () => {
     // v0.12 climbed 390 → 500 in about 510 wins on level-390 foes, and slowed as the gap grew.
     let pos = { level: 390, xpInLevel: 0 };
     let wins = 0;
@@ -114,17 +118,19 @@ describe('XP rewards (creatures-progression §3.3)', () => {
       pos = addXp(pos, wild(pos.level, 390));
       wins++;
     }
-    // About 11 wins a level on average (the first levels are inside the grace), 12 beyond.
-    expect(wins / 110).toBeGreaterThan(10);
-    expect(wins / 110).toBeLessThan(13);
+    expect(wins / 110).toBeGreaterThan(5);
+    expect(wins / 110).toBeLessThan(7);
     // Up to level 400, where the curve itself starts to slow (need × L/400).
-    for (const l of [20, 120, 300, 400]) expect(Math.round(xpToNext(l) / wild(l, 1))).toBe(12);
+    for (const l of [20, 120, 300, 400]) expect(Math.round(xpToNext(l) / wild(l, 1))).toBe(6);
   });
 
   it('applies the trainer factor and the bench share', () => {
     const base = { recipientLevel: 50, foeLevel: 50, foeYield: 1, trainerOwned: false, share: 1 };
     expect(xpReward(base)).toBe(120);
-    expect(xpReward({ ...base, trainerOwned: true })).toBe(180);
+    expect(xpReward({ ...base, trainerOwned: true })).toBe(150); // v0.70: 1.25 (v0.12: 1.5, 180)
+    expect(xpReward({ ...base, share: ACTIVE_XP_SHARE })).toBe(72); // v0.70: 0.6 of the full share
+    expect(activeXpShare(true)).toBe(1); // the first region's first leg keeps the full share
+    expect(activeXpShare(false)).toBe(ACTIVE_XP_SHARE);
     expect(xpReward({ ...base, share: BENCH_XP_SHARE })).toBe(36);
     expect(xpReward({ ...base, share: 0 })).toBe(0);
     expect(xpReward({ ...base, foeYield: 1.25 })).toBe(150);

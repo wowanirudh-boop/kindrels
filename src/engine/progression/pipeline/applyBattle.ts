@@ -4,7 +4,8 @@
  * out, with a report the UI turns into messages. Pure: the party is not changed.
  *
  * - A participant acted on the field in at least one turn and dealt or took damage or used
- *   a move (draft §3.3). Participants earn the full XP share, EP, expertise and mastery.
+ *   a move (draft §3.3). Participants earn the active XP share (`activeXpShare`), EP, expertise
+ *   and mastery.
  * - Every other party member earns `BENCH_XP_SHARE` of the XP and nothing else. Storage is
  *   not passed in and earns nothing (v0.12).
  * - XP comes from every foe that fainted and from a captured foe, each computed at the
@@ -36,7 +37,7 @@ import {
   masteryRank,
   roundMastery,
 } from '../kindrel/mastery';
-import { ACTIVE_XP_SHARE, addXp, BENCH_XP_SHARE, xpReward } from '../xp/xp';
+import { activeXpShare, addXp, BENCH_XP_SHARE, xpReward } from '../xp/xp';
 
 export interface BattleProgressContext {
   /** The side the party fought on. */
@@ -44,6 +45,11 @@ export interface BattleProgressContext {
   /** Where the battle happened, for the lifetime record. */
   regionId: RegionId;
   gameDay: number;
+  /**
+   * True in the first region's first leg (k = 0, before its first crest): active participants
+   * take the full XP share there (v0.70; `activeXpShare`).
+   */
+  firstLeg?: boolean;
   /** When given, the report flags Kindrels whose first evolution became available. */
   evo?: EvoContext;
 }
@@ -131,7 +137,7 @@ export function applyBattle(
     // XP and levels.
     let xp = 0;
     if (!retreat) {
-      const share = active ? ACTIVE_XP_SHARE : BENCH_XP_SHARE;
+      const share = active ? activeXpShare(ctx.firstLeg === true) : BENCH_XP_SHARE;
       for (const foe of defeated)
         xp += xpReward({
           recipientLevel: k.level,
