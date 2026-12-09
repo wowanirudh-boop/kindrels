@@ -13,7 +13,7 @@
  *   Fjord and Terrace tracks applied it);
  * - a form may only spawn in a climate its brief names, underground only if it lives there
  *   (each region's wild tests); a form a region can only offer early because it has no later
- *   habitat of such a climate is listed in `OPEN` until the habitat's owner adds one;
+ *   habitat of such a climate is listed in `ACCEPTED_EARLY` (owner decision v0.78: a rare early find, at most 5%);
  * - a habitat is early (on the legs to halls 1 and 2) when an area that holds it has a trainer
  *   placed at or before the second hall's story position. A habitat in no area or with no
  *   placed trainer counts as early when its slots' levels sit below the second hall's.
@@ -73,7 +73,12 @@ function fits(formId: FormId, h: HabitatDef): boolean {
  * break the brief-climate rule. They wait for a later habitat (an area change) or a brief change.
  * The test fails if an entry is fixed (remove it) or a movable one is missing.
  */
-const OPEN: readonly string[] = [
+/**
+ * Owner decision v0.78 (GDD §12): these early slots stay, accepted as rare early finds. Their
+ * forms' climates have no later habitat in the region. Each must be rare or very rare and at most
+ * 5% of its habitat's weight. A slot that can move later is still not allowed early.
+ */
+const ACCEPTED_EARLY: readonly string[] = [
   'starwell: salt-lake-crust: ferrumble',
   'starwell: steppe-road-flowers: cuspecter',
   'starwell: steppe-road-flowers: hourshell',
@@ -147,18 +152,26 @@ describe('v0.77: never-evolving final forms are not wild before a standard regio
       expect(early.length, `${r}: early habitats`).toBeGreaterThan(0);
       expect(later.length, `${r}: later habitats`).toBeGreaterThan(0);
       const bad: string[] = [];
-      for (const h of early)
+      for (const h of early) {
+        const total = h.slots.reduce((n, x) => n + x.weight, 0);
         for (const s of h.slots) {
           if (!NEVER_EVOLVE.has(s.formId)) continue;
           const entry = `${r}: ${h.id}: ${s.formId}`;
           if (later.some((l) => fits(s.formId, l))) bad.push(entry);
-          else blocked.push(entry);
+          else {
+            blocked.push(entry);
+            // v0.78: an accepted early find is rare and at most 5% of its habitat.
+            if (s.rarity !== 'rare' && s.rarity !== 'very-rare') bad.push(`${entry}: rarity ${s.rarity}`);
+            if (s.weight / total > 0.05)
+              bad.push(`${entry}: ${((100 * s.weight) / total).toFixed(1)}% of the habitat`);
+          }
         }
+      }
       expect(bad, `${r}: never-evolving finals before ${thirdHall}`).toEqual([]);
     });
   }
 
-  it('lists exactly the early slots that have no later habitat of a fitting climate (OPEN)', () => {
-    expect([...blocked].sort()).toEqual([...OPEN].sort());
+  it('lists exactly the early slots accepted as rare early finds (v0.78)', () => {
+    expect([...blocked].sort()).toEqual([...ACCEPTED_EARLY].sort());
   });
 });

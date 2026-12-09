@@ -140,7 +140,7 @@ export const TIDEWATER_HABITATS: readonly HabitatDef[] = [
     slot('tarnewtle', 35, L.ponds), // poison/dark: paddy drains
     slot('coronip', 25, L.ponds), // psychic/poison
     slot('axomere', 8, L.ponds, { rarity: 'rare' }), // psychic
-    slot('tombcarp', 4, L.ponds, { rarity: 'very-rare' }), // ghost, single stage: mill races
+    slot('tombcarp', 3, L.ponds, { rarity: 'very-rare' }), // ghost, single stage: mill races
   ]),
   // --- Forest: Fogreed Maze (route 3) ---
   hab('fogreed-maze', 'forest', 'foggy reed maze', 'walk', [
