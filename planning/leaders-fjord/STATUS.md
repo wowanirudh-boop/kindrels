@@ -237,4 +237,5 @@ Settings: LEADERS-CORE harness, party of 8, k = 3, 30 battles per row, seed 2026
   - The first-leg cut still fields three Kindrels.
   - It now picks from eight, keeping the ace and the hall's type, so the three can be stronger.
   - Still inside curve1's target of 87–100% within two tries.
-- LEADERS-CORE's shared "every master fields eight" check has not landed on this base, so there was no Fjord pin to remove. The region test checks eight in the meantime.
+- LEADERS-CORE's shared check, `tests/sim/trainers/hall-masters-eight.test.ts` (on `claude/integ-w37` eaefac68, merged), now passes for the Fjord Isles. Fjord is removed from its `PINNED` list.
+- Provisional integrator ruling: the eased first leg still cuts the first region's hall-1 master to three at k = 0 on Casual and Normal. Masters are measured at k ≥ 1; all the rates above are at k = 3.

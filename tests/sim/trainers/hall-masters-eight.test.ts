@@ -23,7 +23,6 @@ const PINNED = new Set<string>([
   'tidewater',
   'terrace',
   'starwell',
-  'fjord',
   'canopy',
   'sky-shelf',
   'iron-capital',
