@@ -96,7 +96,7 @@ const SPECS: HallSpec[] = [];
         plan('turrivet', ['plate-up', 'steady-breath', 'crushing-hug', 'permafrost-maul'], 'breath-bead'),
         plan('lodestride', ['plate-up', 'steady-breath', 'pulsar-burst', 'crystal-ray'], 'focus-prism'),
       ],
-      ladder: 1,
+      ladder: true,
       archetype: 'entry hazards',
       plan: leaderPlan('ic-hall-metal-kessel'),
       intro: 'Every piece that leaves this forge gets struck first. Step up to the anvil.',

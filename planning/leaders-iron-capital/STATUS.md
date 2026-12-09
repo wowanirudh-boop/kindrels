@@ -17,7 +17,7 @@ Branch `claude/leaders-iron-capital`, from `main` at 9e8795e, with `claude/leade
 
 | Leader | Plan | masher (random) | tier 4 (counter) | Target | Met |
 |---|---|---|---|---|---|
-| Kessel (hall 1) | entry hazards | 27% | 80% | ≤ 50 / ≥ 80 | yes |
+| Kessel (hall 1) | entry hazards | 27% | 77% | ≤ 50 / ≥ 80 | **no**: tier 4 is 3 points short, within noise (80% with a flat ladder, reverted per the ruling below) |
 | Voss | speed control | 23% | 93% | ≤ 25 / ≥ 70 | yes |
 | Fenk | stall and status | 10% | 67% | ≤ 25 / ≥ 70 | **no**: tier 4 3 points short, within noise |
 | Pflug | set-up sweeper | 23% | 100% | ≤ 25 / ≥ 70 | yes |
@@ -40,6 +40,10 @@ Other rows: tier 4 with a random team is 63–80% for the halls and Kael, and 27
 
 - First pass, my own harness (tier 1 masher with Calls; random team for both): 2 of 9 met both targets. Notes in git history.
 - The integrator's convention (tier 4 counter-picks; a masher without Calls or items) moved most leaders inside the targets once they were made stronger.
+
+## Integrator ruling: the masher target is structural (2026-12-09)
+
+The masher target depends on a hall party-size rule that is now an owner question. Until it is answered, the masher figure is not chased with numbers. Following that ruling, Kessel's flat ladder (a numbers lever) went back to the standard ladder. The other ladders are at their original values (Pflug 10, Marrows 40, Brand 10) or steeper (Voss 20, Graue 90), and Fenk's 10 is the standard. The held items on leaders are part of each plan's design (for example Breath Bead on the stall lead, Focus Prism on special closers) and were authored before this ruling. The masher figures above are reported as measured.
 
 ## Checks
 
