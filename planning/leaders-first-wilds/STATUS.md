@@ -27,7 +27,7 @@ Merged `claude/integ-w38` at c072c45e (DIFFICULTY's milestone 1: the builder rea
 | Orrin, ash warden | Cinderfall Road (8, 12) | Hard, Master | 150–160 | velkit, veerpip, wallowmud, wispaw, zodiweb, nubhowl, vanacurl, xylonip |
 | Maren, ember scout | Cinderfall Road (14, 12) | Master | 190–200 | voidhatch, whirnymph, zastrino, noctkit, exojab, nivisnout, rakulit, revclick |
 | Tolle, cinder runner | Cinderfall Road (20, 12) | Master | 190–200 | rungkin, fenstilt, urslow, fifecada, hexember, lunspur, ulubell, zoltpillar |
-| Wren, ash tracker | Cinderfall Road (26, 12) | Master | 190–200 | eavehang, eeriefoal, roastork, jaspling, tektibun, nettlepuff, oakshoot |
+| Wren, ash tracker | Cinderfall Road (26, 12) | Master | 190–200 | eavehang, eeriefoal, roastork, algiloth, nettlepuff, oakshoot |
 | Bryn, plain keeper | Dawnstep Plain (2, 12) | Hard, Master | 150–160 | orbwade, crinoplume, zenorbit, vigilpod, velkit, veerpip, wallowmud |
 | Isla, dawn rider | Dawnstep Plain (8, 12) | Hard, Master | 150–160 | whambud, algiloth, oldbrowse, wispaw, zodiweb, voidhatch, zastrino, vanacurl |
 | Cael, grass reader | Dawnstep Plain (14, 12) | Master | 190–200 | vowpetal, arcfledge, noctkit, nubhowl, rungkin, xylonip, nivisnout, rakulit |
@@ -36,7 +36,7 @@ Merged `claude/integ-w38` at c072c45e (DIFFICULTY's milestone 1: the builder rea
 | Hale, hearth guard | Emberroot (7, 12) | Hard, Master | 150–160 | zoltpillar, zenorbit, vigilpod, whambud, velkit, wispaw, zodiweb, rungkin |
 | Ione, ember keeper | Emberroot (13, 12) | Hard, Master | 150–160 | algiloth, oldbrowse, vowpetal, veerpip, wallowmud, noctkit, nubhowl, exojab |
 
-(See `trainers/hard.ts` for the authoritative list.) Families were chosen by a search: no team in the region overlaps another by half or more, and every family stays within its cap on every difficulty (rheokit and aurapuff were dropped from three teams: they would have pushed Canopy's and Sky Shelf's counts over).
+(See `trainers/hard.ts` for the authoritative list.) Families were chosen by a search: no team in the region overlaps another by half or more, and every family stays within its cap on every difficulty (rheokit, aurapuff and jaspling were dropped from four teams, and Wren's tektibun became algiloth: they would have pushed Canopy's or Sky Shelf's counts over, or Wren's overlap with Imre to half).
 
 **Arrivals** (content-only / natural, top member vs the raised floor, ace − 4):
 
@@ -52,7 +52,7 @@ Every hall meets its floor on both difficulties and both runs, all natural arriv
 
 **Pins:** First Wilds is pinned in `hall-master-ladder.test.ts`'s `PINNED` (as Iron Capital is): its case compares the authored member count, which alternate pairs exceed, with the hall size. Its "adding members changes no member's level" case fails on Iron Capital already on integ-w38 and would on First Wilds' alternates too: it needs `teamOnDifficulty` (LEADERS-CORE's or DIFFICULTY's file, not changed here).
 
-**`npx vitest run tests/sim`:** see the final commit. Failing on integ-w38 before this branch's changes (not First Wilds'): Iron Capital (leader plans ×2, story stage, v0.76 plan members, ladder levels), Terrace (asterfist), Tidewater (aurapuff).
+**`npx vitest run tests/sim`:** 7 failures, none of them First Wilds', all failing on integ-w38 at c072c45e before this branch's changes: Iron Capital (leader plans ×2, story stage, v0.76 plan members, ladder levels), Terrace (asterfist over its cap), Tidewater (aurapuff over its cap). First Wilds' cases, including the repetition check on all four difficulties and Canopy's stricter cap count, pass.
 
 ## v0.74: advanced regions field eight at every hall (owner decision 2026-12-09, GDD §17)
 

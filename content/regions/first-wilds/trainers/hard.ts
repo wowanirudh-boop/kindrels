@@ -143,7 +143,7 @@ export const FIRST_WILDS_HARD_ONLY: readonly PlacedTrainer[] = [
     cls: 'tactician',
     ai: 'strategist',
     difficulties: MASTER_ONLY,
-    team: ['eavehang', 'eeriefoal', 'roastork', 'tektibun', 'nettlepuff', 'oakshoot'],
+    team: ['eavehang', 'eeriefoal', 'roastork', 'algiloth', 'nettlepuff', 'oakshoot'],
     intro: 'I track the strong ones through the smoke.',
     defeat: 'Tracked, and outrun.',
     at: ['cinderfall-road', 26, 12, 'down'],
