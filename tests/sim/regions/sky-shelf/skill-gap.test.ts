@@ -41,11 +41,13 @@ const BOSSES = LEADERS.slice(5);
 /**
  * Misses at 30 battles, pinned with their figures (hall masters at eight, GDD v0.74):
  * tier 4 (counter team) beats Aldo 0.00, Marit 0.03 and Wyn 0.08 of the time; the masher beats
- * Liesl 0.50, Strand 0.77, Brask 0.80 and Aurel 0.33; the curve's expert wins 0.67 (Orla),
+ * Liesl 0.50, Strand 0.77 and Brask 0.80 (Aurel 0.33 before v0.77, now 0.17); the curve's expert wins 0.67 (Orla),
  * 0.20 (Ilka), 0.07 (Aldo), 0.00 (Marit) and 0.23 (Wyn). See STATUS.md.
  */
 const MASTER_GAPS = ['sky-shelf-master-aldo', 'sky-shelf-master-marit', 'sky-shelf-master-wyn'];
-const MASHER_GAPS = BOSSES;
+// The champion is out since GDD v0.77 (final forms at 500–549): the masher beats Aurel 0.17 at
+// the test seed; over 12 seeds, 360 battles, 0.19 (two seeds of twelve at 0.27). See STATUS.md.
+const MASHER_GAPS = BOSSES.filter((id) => id !== 'sky-shelf-champion-aurel');
 const CURVE_GAPS = HALLS;
 
 describe('Sky Shelf leaders are beaten by understanding, not by mashing', () => {
