@@ -28,7 +28,7 @@ Milestone 5 and the champion plan core were rebased onto `claude/integ-w33` (1eb
 |---|---|---|---|
 | first-wilds hall junior `joris` (Stonecircle) | first-wilds/trainers/halls.ts | tuskpup | algiloth |
 | fjord-beaconholm-petter | fjord/trainers/route.ts | rivglim | aurapuff |
-| ic-hall-dark-nela | iron-capital/trainers/halls.ts | slinkpaw | tanglewisp |
+| ic-frostline-pass-irena | iron-capital/trainers/routes.ts | twillow | silkchime (learns calm-focus, the key move of LEADERS-IRON-CAPITAL's tag for Irena) |
 | iron-capital-depot-guard | iron-capital/trainers/story.ts | scrapmutt, logcub | eavehang, eonfern |
 | iron-capital-depot-sergeant | iron-capital/trainers/story.ts | scrapmutt | eavehang |
 | starwell claim-surveyor-brin | starwell/trainers/factions.ts | jagscale | cuspecter |
@@ -42,7 +42,7 @@ Milestone 5 and the champion plan core were rebased onto `claude/integ-w33` (1eb
 | tidewater-hall2-rook | tidewater/trainers/halls.ts | charlug | axomere |
 | tidewater-maze-ash | tidewater/trainers/routes.ts | elmsprig | axomere |
 
-   The trainers the integrator named as new offenders (te-barley-bastian, te-glacier-elin and te-glacier-orrin, iron-capital-inspector-rauch, iron-capital-requisitioner-pech, first-wilds-surveyor-pell) were **not** edited, so the town quests' teams are as their tracks wrote them. Other teams in the same regions were changed so the counts fall back under the baseline. Two swaps were tried and reverted after region tests caught them: `ic-hall-dark-nela` → lithgaze (its evolution is outside Iron Capital's catalog), and `te-hall-mistcloister-1` humdrom → oldbrowse (humdrom is the member that learns its plan's calm-focus).
+   The trainers the integrator named as new offenders (te-barley-bastian, te-glacier-elin and te-glacier-orrin, iron-capital-inspector-rauch, iron-capital-requisitioner-pech, first-wilds-surveyor-pell) were **not** edited, so the town quests' teams are as their tracks wrote them. Other teams in the same regions were changed so the counts fall back under the baseline. `ic-hall-dark-nela` is left unchanged: LEADERS-IRON-CAPITAL (fbd9f939) rewrites that team, so the Iron Capital fix moved to Irena, a line their branch does not touch. Their branch then merges with this one without a conflict in Iron Capital's trainer files. The conflicts left come from their branch being built on the old milestone 5 commits (6942208c). Two swaps were tried and reverted after region tests caught them: `ic-hall-dark-nela` → lithgaze (its evolution is outside Iron Capital's catalog), and `te-hall-mistcloister-1` humdrom → oldbrowse (humdrom is the member that learns its plan's calm-focus).
 
 `npm run check` passes on the combined code (5222 tests), including champion8, the skill-gap harness tests, the plan validator and the repetition check.
 

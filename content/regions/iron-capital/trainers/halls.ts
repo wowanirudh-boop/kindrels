@@ -432,7 +432,7 @@ const SPECS: HallSpec[] = [];
         s,
         cls: CLASS.tactician,
         ai: 'opportunist',
-        team: ['tanglewisp', 'cowlwhip'],
+        team: ['slinkpaw', 'cowlwhip'],
         intro: 'I carry letters nobody reads twice. You first.',
         defeat: 'Delivered. To the wrong door.',
         after: 'Fighting moves beat dark types. So does a steady head.',
