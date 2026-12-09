@@ -303,6 +303,7 @@ export function holdButton(kit: Kit, o: HoldButtonOptions): HTMLButtonElement {
     reasonNode(o.disabledReason, reasonId),
   );
   let armed = false;
+  let run = 0;
   let pointerDown = false;
   let frame = 0;
   const win = () => el.ownerDocument.defaultView as Window;
@@ -325,8 +326,12 @@ export function holdButton(kit: Kit, o: HoldButtonOptions): HTMLButtonElement {
       confirmNow();
       return;
     }
+    // Each hold has its own token: an older hold's loop (a carried-over Confirm) never cancels or
+    // arms a newer one.
+    const id = ++run;
     const t0 = win().performance.now();
     const tick = () => {
+      if (id !== run) return;
       const f = (win().performance.now() - t0) / holdMs;
       if (!stillHeld()) {
         reset();
@@ -354,6 +359,7 @@ export function holdButton(kit: Kit, o: HoldButtonOptions): HTMLButtonElement {
   el.addEventListener('pointercancel', up);
   el.addEventListener('pointerleave', up);
   el.addEventListener('blur', () => {
+    run++;
     armed = false;
     hint.textContent = idleHint();
     reset();

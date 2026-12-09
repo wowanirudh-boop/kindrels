@@ -268,3 +268,17 @@ describe('FIX-MENUS: predictable focus', () => {
     expect(quiet[0]?.ring).toBe(false);
   });
 });
+
+describe('FIX-MENUS: a layer decides its own focus when it is on top again', () => {
+  it('onResume replaces the fallback to the first control', () => {
+    const plate = fake('plate', 0, 0);
+    const list = [plate, fake('fight', 0, 100)];
+    let resumed = 0;
+    const battle = fm.pushLayer({ name: 'battle', list: () => list, onResume: () => resumed++ });
+    battle.note('');
+    const sheet = fm.pushLayer({ name: 'sheet', list: () => [fake('x', 0, 0)] });
+    sheet.pop();
+    expect(resumed).toBe(1);
+    expect(battle.current()).toBe('');
+  });
+});

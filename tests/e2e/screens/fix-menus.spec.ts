@@ -14,7 +14,7 @@
 //    Evolve in view and arrow keys scroll a long page.
 import { expect, type Page, type TestInfo, test } from '@playwright/test';
 import { frames } from '../helpers';
-import { KEYS, openShell } from './helpers';
+import { installPad, KEYS, openShell, PAD, padPress } from './helpers';
 
 const SLOW = { timeout: 30_000 };
 
@@ -368,5 +368,24 @@ test('9. evolution: a short press on Choose never arms the hold (no accidental e
   await frames(page, 5);
   expect(await page.evaluate(() => window.__kindrelsShell?.state().party[0]?.formId)).toBe('kiteray');
   await expect(page.locator('[data-key="evolve-hold"] .kr-hold__hint')).toHaveText(/Press again/);
+  expect(errors).toEqual([]);
+});
+
+test('1. menu by gamepad: Start opens with the ring shown, the D-pad moves, A opens, B backs out', async ({
+  page,
+}) => {
+  await installPad(page);
+  const errors = await startGame(page);
+  await padPress(page, PAD.start);
+  await expect(page.locator('[data-slice="party"]')).toBeFocused();
+  expect((await focused(page)).ring).toBe(true);
+  await padPress(page, PAD.down);
+  await expect(page.locator('[data-slice="bag"]')).toBeFocused();
+  await padPress(page, PAD.a);
+  await expect(page.locator('[data-key="item-mending-salve"]')).toBeFocused();
+  await padPress(page, PAD.b);
+  await expect(page.locator('[data-slice="party"]')).toBeVisible();
+  await padPress(page, PAD.b);
+  await expect.poll(() => menuOpen(page)).toBe(false);
   expect(errors).toEqual([]);
 });

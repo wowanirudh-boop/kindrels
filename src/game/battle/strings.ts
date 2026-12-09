@@ -122,6 +122,7 @@ export const BATTLE_EN = {
     'A Kindrel that has just come in settles in: it must stay in for a few turns before you can switch it out.',
   'help.switchCap': 'This battle allows a set number of switches by choice; they are used up.',
   'switch.hp': 'HP {hp}/{max}',
+  'target.yours': 'Your team',
   'help.expertise': 'Expertise: {sign}{n}% damage against {types}, earned by battling those types',
   'plate.staminaLabel': 'ST',
   'call.reveal': 'Reveals the foe’s moves and talents.',

@@ -152,6 +152,10 @@ export class CommandPanel {
         onCancel: () => this.back(),
         ring: false,
         wrap: false,
+        // A sheet over the battle closed: back to the mode's first choice (Fight, Continue), never
+        // a stat plate (speedrun-fjord, speedrun-tidewater: Enter on the result opened a Kindrel
+        // card).
+        onResume: () => this.focusFirst(this.d.hud.commands),
       });
       // Nothing holds the focus until the commands appear (FIX-MENUS; playtests: entering a
       // battle from grass put the focus on a stat box, so the first Enter opened a stat sheet).
@@ -385,6 +389,9 @@ export class CommandPanel {
     // The battle Bag and the orbs too (FIX-MENUS; playtests: the Bag was clipped in battle).
     this.d.hud.fitCommands(
       (m.m === 'list' && (m.group === 'switch' || m.group === 'bag' || m.group === 'capture')) ||
+        // The Call list too (speedrun-fjord, speedrun-tidewater: its second row was cut at 720p).
+        m.m === 'calls' ||
+        (m.m === 'target' && m.option.group === 'item') ||
         m.m === 'replace' ||
         (m.m === 'offer' && m.picking),
     );
@@ -830,7 +837,17 @@ export class CommandPanel {
       const ref = typeof c.ref === 'number' ? null : c.ref;
       const foe = ref ? (ref.side === b.view.side ? undefined : b.view.foe.active[ref.slot]) : undefined;
       const hint = damaging && foe ? this.hint(m.option.type, foe.types) : null;
-      return { c, hint };
+      // An item's targets are the player's own: say so, with their HP (speedrun-tidewater: a
+      // Kindrel sharing the wild one's name read as healing the foe).
+      const own =
+        m.option.group === 'item'
+          ? typeof c.ref === 'number'
+            ? b.view.own.bench.find((k) => k.rosterIndex === c.ref)
+            : c.ref.side === b.view.side
+              ? b.view.own.active[c.ref.slot]
+              : undefined
+          : undefined;
+      return { c, hint, own };
     });
     // A damaging Move's pick starts on the foe its visible hint rates best (FIX2: fewer presses
     // in doubles); ties keep the first.
@@ -843,11 +860,17 @@ export class CommandPanel {
       : undefined;
     const nodes = [
       this.backBtn(),
-      ...rows.map(({ c, hint }) =>
+      ...rows.map(({ c, hint, own }) =>
         this.btn(c.label, () => this.chooseTarget(m, c), {
           id: `target:${c.key}`,
           initial: best?.c === c,
-          meta: [hint ? h('span', { class: `kb-opt__hint kb-opt__hint--${hint.kind}` }, hint.text) : null],
+          meta: own
+            ? [
+                h('span', { class: 'kb-opt__own' }, bt('target.yours')),
+                h('span', {}, bt('plate.level', { level: own.level })),
+                h('span', {}, bt('switch.hp', { hp: own.kindrel.hp, max: own.kindrel.stats.hp })),
+              ]
+            : [hint ? h('span', { class: `kb-opt__hint kb-opt__hint--${hint.kind}` }, hint.text) : null],
         }),
       ),
     ];

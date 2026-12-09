@@ -57,6 +57,11 @@ export interface FocusLayerSpec {
    * wrapped to the Log, FIX-MENUS).
    */
   wrap?: boolean;
+  /**
+   * Called when this layer is on top again after the one above it closed, instead of restoring its
+   * last focus (or its first control when it had none).
+   */
+  onResume?(): void;
 }
 
 export interface FocusLayer {
@@ -291,6 +296,10 @@ export class FocusManager {
     const i = this.layers.indexOf(s);
     if (i >= 0) this.layers.splice(i, 1);
     const top = this.top();
+    if (top && i === this.layers.length && top.spec.onResume) {
+      top.spec.onResume();
+      return;
+    }
     if (top && i === this.layers.length) {
       const f = this.current(top) ?? top.spec.list()[0];
       if (f) this.setFocus(top, f, this.ring);
