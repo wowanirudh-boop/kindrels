@@ -20,7 +20,7 @@ import {
 } from '../../../../content/regions/first-wilds/world/hall-trials';
 import { bandFor } from '../../../../src/contracts/bands';
 import type { AreaId, RegionId } from '../../../../src/contracts/ids';
-import { buildNpcTeam } from '../../../../src/engine/trainers';
+import { buildNpcTeam, teamOnDifficulty } from '../../../../src/engine/trainers';
 import { regionPacks } from '../../../../src/game/campaign/regions';
 import { compileAreas } from './region';
 
@@ -37,7 +37,7 @@ describe('First Wilds leader kits', () => {
           { k: K, band: bandFor(K), difficulty, saveSeed: 7 },
           { db: CONTENT, firstLegCut: false },
         );
-        for (const m of t.team.members) {
+        for (const m of teamOnDifficulty(t, difficulty)) {
           // A plan's lead goes out first, so members are matched by family, not by index.
           const k = team.kindrels.find((x) => CONTENT.forms.get(x.formId)?.familyId === m.familyId);
           const form = k ? CONTENT.forms.get(k.formId) : undefined;
@@ -57,7 +57,7 @@ describe('First Wilds leader kits', () => {
           if (m.heldItem !== undefined && CONTENT.items.get(m.heldItem)?.kind !== 'held')
             issues.push(`${t.id}: ${m.heldItem} is not a held item`);
         }
-        const items = t.team.members.flatMap((m) => (m.heldItem ? [m.heldItem] : []));
+        const items = teamOnDifficulty(t, difficulty).flatMap((m) => (m.heldItem ? [m.heldItem] : []));
         if (new Set(items).size !== items.length)
           issues.push(`${t.id}: an item twice (the second is dropped)`);
       }

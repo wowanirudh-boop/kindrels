@@ -35,7 +35,9 @@ import { hallMasterSizeOf, regionPacks, teamSizeDeps } from '../../../src/game/c
 /** Regions whose masters do not match the ladder yet. Region tracks: remove yours when it passes. */
 // iron-capital: v0.76 Hard and Master alternates are authored beside their Casual and Normal
 // twins; the builder fields both until DIFFICULTY's milestone 1 reads `difficulties`. Unpin then.
-const PINNED = new Set<string>(['iron-capital']);
+// first-wilds: v0.76 Hard and Master alternates are listed beside their twins, so the authored
+// count exceeds the hall size; unpin when this check counts `teamOnDifficulty` members.
+const PINNED = new Set<string>(['iron-capital', 'first-wilds']);
 
 const ctx = { k: 1, band: bandFor(1), difficulty: 'normal' as const, saveSeed: 1 };
 
