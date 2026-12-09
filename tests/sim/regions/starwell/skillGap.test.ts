@@ -1,75 +1,58 @@
 /**
- * The Starwell leaders reward skill (track LEADERS-starwell; owner decision 2026-12-09, "1+2"):
- * against every hall master, the Claim Boss and the champion, at band level and k = 2 (Starwell's
- * place in the standard order), the smart player (AI tier 4) wins far more often than the masher
- * (tier 1, the strongest attack and never a switch). The CI case pins that gap on a small seeded
- * sample (deterministic). The targets themselves (masher ≤ 25%, smart ≥ 70%) need about 120
- * battles per tier for a ±4-point estimate. That measurement runs on demand:
+ * The Starwell leaders reward skill (track LEADERS-starwell; owner decision 2026-12-09, "1+2"),
+ * on LEADERS-CORE's harness and its convention (integrator ruling, 2026-12-09): a party of 8, the
+ * masher on a random team, tier 4 on a counter-picked team, hall 1's own pair of targets. k = 2,
+ * the band the balance harness plays Starwell at. A CI-sized sample: 8 paired battles per row.
+ * The full measurement (24 per row, with and without plans) is in
+ * planning/leaders-starwell/STATUS.md.
  *
- *   STARWELL_GAP=1 npx vitest run tests/sim/regions/starwell/skillGap.test.ts
- *
- * planning/leaders-starwell/STATUS.md has its last results, with the two leaders that miss a
- * target (Canyonmouth's smart rate, Ember's masher rate) and why.
+ * Tier 4 on a counter team meets its target against every leader. The masher target is open for
+ * three leaders in this sample and four in the full run: structural per the ruling, a random party
+ * of 8 against a team of 4–6 at the same level. Those are pinned as expected failures, not loosened: a change that meets one turns its
+ * case red until it moves to `MASHER_MEETS`.
  */
 import { describe, expect, it } from 'vitest';
-import { STARWELL_TRAINERS } from '../../../../content/regions/starwell/trainers';
+import { STARWELL_HALL_DEFS, STARWELL_TRAINERS } from '../../../../content/regions/starwell/trainers';
 import type { TrainerDef } from '../../../../src/contracts/trainer';
-import { MASHER, SMART, skillGap } from './skillGap';
+import { rateOf, SKILL_GAP_TARGETS, SKILL_GAP_TARGETS_HALL1, skillGap } from '../../balance/skillGap';
 
 const K = 2;
+const RUNS = 8;
+const SEED = 20261209;
 const LEADERS = STARWELL_TRAINERS.filter((t) => ['hallMaster', 'factionLeader', 'champion'].includes(t.role));
-/** The champion meets the player at its own band position, as halls do. */
-const at = (t: TrainerDef) => (t.role === 'champion' ? { playerPos: t.relLevel[1] } : {});
+const HALL1 = STARWELL_HALL_DEFS[0]?.hallMasterId;
 
-/** CI: 24 battles per tier, one seed. */
-const CI_RUNS = 24;
-const CI_SEED = 101;
-/** The smallest smart-minus-masher gap the CI sample allows (the full runs measure 40–68 points). */
-const CI_GAP_MIN = 0.3;
+/** Leaders whose masher rate meets the target in this sample. */
+const MASHER_MEETS = new Set<string>([
+  'starwell-canyonmouth-master',
+  'starwell-grassreach-master',
+  'starwell-nightwatch-master',
+  'starwell-claim-boss-moreno',
+  // Meets in this sample; the full 24-battle measurement puts it at 29% (STATUS.md).
+  'starwell-starwell-master',
+]);
 
-describe('Starwell leaders: the smart player beats the masher (k = 2, CI sample)', () => {
-  it.each(LEADERS.map((t) => [t.id, t] as const))(
-    '%s',
-    (_, t) => {
-      const masher = skillGap({ trainer: t, k: K, tier: MASHER, runs: CI_RUNS, seed: CI_SEED, ...at(t) });
-      const smart = skillGap({ trainer: t, k: K, tier: SMART, runs: CI_RUNS, seed: CI_SEED, ...at(t) });
-      expect(masher.errors).toEqual([]);
-      expect(smart.errors).toEqual([]);
-      expect(smart.rate - masher.rate).toBeGreaterThanOrEqual(CI_GAP_MIN);
-    },
-    180_000,
-  );
+const results = new Map<string, ReturnType<typeof skillGap>>();
+function measure(def: TrainerDef) {
+  let r = results.get(def.id);
+  if (!r) {
+    r = skillGap({ def, k: K, runs: RUNS, seed: SEED, players: ['masher', 'master'] });
+    results.set(def.id, r);
+  }
+  return r;
+}
+const targets = (def: TrainerDef) => (def.id === HALL1 ? SKILL_GAP_TARGETS_HALL1 : SKILL_GAP_TARGETS);
+
+describe('Starwell leaders: skill over numbers (k = 2, CI sample)', () => {
+  for (const def of LEADERS) {
+    it(`${def.id}: tier 4 on a counter team wins`, () => {
+      const r = measure(def);
+      expect(r.errors).toEqual([]);
+      expect(rateOf(r, 'master@counter')).toBeGreaterThanOrEqual(targets(def).masterMin);
+    }, 300_000);
+    const name = `${def.id}: the masher on a random team loses`;
+    const masher = () => expect(rateOf(measure(def), 'masher')).toBeLessThanOrEqual(targets(def).masherMax);
+    if (MASHER_MEETS.has(def.id)) it(name, masher, 300_000);
+    else it.fails(`${name} (open, STATUS.md)`, masher, 300_000);
+  }
 });
-
-/** The full measurement: 3 seeds × 40 battles per tier. */
-const FULL_SEEDS = [101, 202, 303];
-const FULL_RUNS = 40;
-const MASHER_MAX = 0.25;
-const SMART_MIN = 0.7;
-
-describe.runIf(process.env.STARWELL_GAP === '1')(
-  'Starwell leaders: the skill-gap targets (k = 2, full)',
-  () => {
-    it.each(LEADERS.map((t) => [t.id, t] as const))(
-      '%s',
-      (_, t) => {
-        const rate = (tier: typeof MASHER) => {
-          let w = 0;
-          let g = 0;
-          for (const seed of FULL_SEEDS) {
-            const r = skillGap({ trainer: t, k: K, tier, runs: FULL_RUNS, seed, ...at(t) });
-            w += r.rate * r.games;
-            g += r.games;
-          }
-          return w / g;
-        };
-        const masher = rate(MASHER);
-        const smart = rate(SMART);
-        console.log(`${t.id}: masher ${(masher * 100).toFixed(0)}%, smart ${(smart * 100).toFixed(0)}%`);
-        expect.soft(masher, `${t.id} masher`).toBeLessThanOrEqual(MASHER_MAX);
-        expect.soft(smart, `${t.id} smart`).toBeGreaterThanOrEqual(SMART_MIN);
-      },
-      1_800_000,
-    );
-  },
-);

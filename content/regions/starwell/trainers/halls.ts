@@ -39,13 +39,22 @@ export const CANYONMOUTH_MASTER: TrainerDef = trainer({
   story: canyonmouth.story,
   classId: 'warden',
   ai: 'defensive',
-  // Plan (LEADERS-starwell, plans.ts): stall walls. Very high Defence, Steady Breath to heal back
+  // Plan (LEADERS-starwell; `plan` below): stall walls. Very high Defence, Steady Breath to heal back
   // what physical hits do, Hold Fast on Hailcub, Iron Stance on Outcrag (Granite Set and Battle Cry
   // in the first leg). Counter: special attacks and Grass or Water hits that beat the healing.
   archetype: 'stall walls',
-  // The first three are the first leg's trio (k = 0 cuts the team to three, curve1); the two Metal
-  // walls join from k = 1.
-  team: [{ family: 'hailcub', held: 'rock-charm' }, 'outcrag', 'fossipinch', 'lockantler', 'ferrumble'],
+  plan: {
+    archetype: 'hazards',
+    lead: 'hailcub',
+    winCondition: ['fossipinch'],
+    keyMoves: ['shard-scatter', 'steady-breath', 'hold-fast', 'granite-set', 'iron-stance', 'plate-up'],
+    switchRule: 'stay',
+    counter:
+      'Special attacks and Grass or Water hits break the walls; switch little, as the shards cut whoever comes in.',
+  },
+  // The first three are the first leg's trio (k = 0 cuts the team to three, curve1); the Metal wall
+  // joins from k = 1.
+  team: [{ family: 'hailcub', held: 'rock-charm' }, 'outcrag', 'fossipinch', 'lockantler'],
   intro: 'These walls have stood a thousand storms. Let us see if you can move them.',
   defeat: 'You found the crack in the stone. The crest of the canyon is yours.',
 });
@@ -53,6 +62,7 @@ export const CANYONMOUTH_MASTER: TrainerDef = trainer({
 const CANYONMOUTH_JUNIORS: TrainerDef[] = [
   trainer({
     id: 'canyonmouth-climber',
+    plan: { archetype: 'hazards', keyMoves: ['shard-scatter', 'hold-fast', 'dig-in'], switchRule: 'stay' },
     after: 'My punches bounced off. Special attacks go round a wall, not through it.',
     name: 'Kelan',
     title: 'Wall Climber',
@@ -65,6 +75,7 @@ const CANYONMOUTH_JUNIORS: TrainerDef[] = [
   }),
   trainer({
     id: 'canyonmouth-rockhound',
+    plan: { archetype: 'stall', keyMoves: ['steady-breath', 'granite-set'], switchRule: 'stay' },
     after: 'The master leads with the heaviest one. Hit it with Grass or Water.',
     name: 'Imre',
     title: 'Rockhound',
@@ -77,6 +88,11 @@ const CANYONMOUTH_JUNIORS: TrainerDef[] = [
   }),
   trainer({
     id: 'canyonmouth-wallguard',
+    plan: {
+      archetype: 'hazards',
+      keyMoves: ['shard-scatter', 'iron-stance', 'hold-fast'],
+      switchRule: 'stay',
+    },
     after: 'The master’s Kindrels heal. Hit hard enough to beat the healing.',
     name: 'Saba',
     title: 'Wall Guard',
@@ -105,6 +121,15 @@ export const GRASSREACH_MASTER: TrainerDef = trainer({
   // Plan: speed control. Numbing Pulse (with a Sight Lens) and Gravity Tug take your speed, Metal
   // anchors hold the line, Jetwisp finishes. Counter: cure or switch, priority, a bulky lead.
   archetype: 'speed control',
+  plan: {
+    archetype: 'speedControl',
+    lead: 'gelmoth',
+    winCondition: ['jetwisp'],
+    keyMoves: ['numbing-pulse', 'gravity-tug', 'favouring-wind', 'biting-chill'],
+    switchRule: 'threatened',
+    counter:
+      'Cure the paralysis or switch the slowed Kindrel out; priority moves; lead with a bulky Kindrel.',
+  },
   team: [{ family: 'gelmoth', held: 'sight-lens' }, 'ferrumble', 'jetwisp', 'lockantler', 'gristkit'],
   intro: 'The pillars cast a shadow on the hour. You have until it moves.',
   defeat: 'Right on time. The crest of the pillars is yours.',
@@ -113,6 +138,7 @@ export const GRASSREACH_MASTER: TrainerDef = trainer({
 const GRASSREACH_JUNIORS: TrainerDef[] = [
   trainer({
     id: 'grassreach-timekeeper',
+    plan: { archetype: 'speedControl', lead: 'gelmoth', keyMoves: ['numbing-pulse', 'biting-chill'] },
     after: 'Paralysed? Cure it or swap it. A slow Kindrel never catches up.',
     name: 'Lisette',
     title: 'Timekeeper',
@@ -125,6 +151,7 @@ const GRASSREACH_JUNIORS: TrainerDef[] = [
   }),
   trainer({
     id: 'grassreach-sundial',
+    plan: { archetype: 'speedControl', keyMoves: ['gravity-tug', 'numbing-pulse', 'jolt-dash'] },
     after: 'Shadows say noon. Quick Step moves first, whatever the clock says.',
     name: 'Abram',
     title: 'Sundial Scholar',
@@ -137,6 +164,11 @@ const GRASSREACH_JUNIORS: TrainerDef[] = [
   }),
   trainer({
     id: 'grassreach-pacer',
+    plan: {
+      archetype: 'speedControl',
+      winCondition: ['jetwisp'],
+      keyMoves: ['favouring-wind', 'quick-step'],
+    },
     after: 'The master slows you, then outpaces you. Do not let it do both.',
     name: 'Tove',
     title: 'Pacer',
@@ -162,10 +194,20 @@ export const NIGHTWATCH_MASTER: TrainerDef = trainer({
   story: nightwatch.story,
   classId: 'naturalist',
   ai: 'attrition',
-  // Plan: sleep and confusion. Drowsy Pollen (with a Sight Lens) from the lead and Hopleaf, Goad
-  // to stop your set-up, night hitters for the sleepers. Counter: switch, cure, Bell Earring.
+  // Plan: sleep and confusion. Drowsy Pollen (with a Sight Lens) from the lead and Hopleaf, Lingering
+  // Dread from the Ghosts, who then hit the sleepers. Counter: switch, cure, Bell Earring.
   archetype: 'sleep and confusion',
-  team: [{ family: 'hurlbur', held: 'sight-lens' }, 'leerpine', 'gravebat', 'irnscute', 'hopleaf'],
+  plan: {
+    archetype: 'stall',
+    lead: 'hurlbur',
+    winCondition: ['gloamray', 'cloakit'],
+    keyMoves: ['drowsy-pollen', 'lingering-dread', 'fade-out', 'steady-breath'],
+    keyCombos: ['sleepers-bramble'],
+    switchRule: 'threatened',
+    counter:
+      'Switch a sleeping Kindrel out or cure it, give the lead a Bell Earring, knock out the sleeper first.',
+  },
+  team: [{ family: 'hurlbur', held: 'sight-lens' }, 'gloamray', 'gravebat', 'cloakit', 'hopleaf'],
   intro: 'The oasis sleeps. My Kindrels do not. Shall we begin?',
   defeat: 'You see well in the dark. The crest of the night watch is yours.',
 });
@@ -173,6 +215,7 @@ export const NIGHTWATCH_MASTER: TrainerDef = trainer({
 const NIGHTWATCH_JUNIORS: TrainerDef[] = [
   trainer({
     id: 'nightwatch-watcher',
+    plan: { archetype: 'stall', lead: 'hopleaf', keyMoves: ['drowsy-pollen', 'silk-snare'] },
     after: 'A sleeping Kindrel is a free hit. Swap it out, or keep it awake.',
     name: 'Corvin',
     title: 'Night Watcher',
@@ -185,6 +228,7 @@ const NIGHTWATCH_JUNIORS: TrainerDef[] = [
   }),
   trainer({
     id: 'nightwatch-snuffer',
+    plan: { archetype: 'stall', keyMoves: ['lingering-dread', 'eerie-whisper'] },
     after: 'Confused Kindrels hit themselves. A switch clears the head.',
     name: 'Della',
     title: 'Lamp Snuffer',
@@ -197,6 +241,7 @@ const NIGHTWATCH_JUNIORS: TrainerDef[] = [
   }),
   trainer({
     id: 'nightwatch-sentry',
+    plan: { archetype: 'stall', lead: 'hurlbur', keyMoves: ['drowsy-pollen', 'goad'] },
     after: 'The master opens with a sleeper. Knock it out before it sings.',
     name: 'Ruslan',
     title: 'Dusk Sentry',
@@ -225,6 +270,15 @@ export const FOGWHARF_MASTER: TrainerDef = trainer({
   // Plan: rain and thunder pairs. Halnip calls the rain (Water ×1.5) beside Water and Electric
   // partners that cover each other's weak spots. Counter: hit the rain caller first, Grass.
   archetype: 'rain and thunder pairs',
+  plan: {
+    archetype: 'doublesSynergy',
+    lead: 'halnip',
+    winCondition: ['galafin', 'cymbolt'],
+    keyMoves: ['rain-chant', 'numbing-pulse', 'jolt-dash'],
+    keyCalls: ['coordinate'],
+    switchRule: 'preserveWinCondition',
+    counter: 'Focus both Kindrels on the rain caller; lead with Grass, which resists Water and Electric.',
+  },
   format: 'doubles',
   team: [{ family: 'halnip', held: 'water-charm' }, 'gelmoth', 'cymbolt', 'galafin', 'ebbpinch', 'gristkit'],
   intro: 'Two at a time, the way the tide comes in. Can you see through the fog?',
@@ -234,6 +288,7 @@ export const FOGWHARF_MASTER: TrainerDef = trainer({
 const FOGWHARF_JUNIORS: TrainerDef[] = [
   trainer({
     id: 'fogwharf-fisher',
+    plan: { archetype: 'doublesSynergy', lead: 'halnip', keyMoves: ['rain-chant'] },
     after: 'My rain caller fell first and the rest washed out. Hit the caller.',
     name: 'Anouk',
     title: 'Fog Fisher',
@@ -247,6 +302,7 @@ const FOGWHARF_JUNIORS: TrainerDef[] = [
   }),
   trainer({
     id: 'fogwharf-netmender',
+    plan: { archetype: 'doublesSynergy', keyMoves: ['numbing-pulse', 'rain-chant'] },
     after: 'Water and lightning together. Grass shrugs off both.',
     name: 'Ewan',
     title: 'Net Mender',
@@ -260,6 +316,12 @@ const FOGWHARF_JUNIORS: TrainerDef[] = [
   }),
   trainer({
     id: 'fogwharf-pilot',
+    plan: {
+      archetype: 'doublesSynergy',
+      lead: 'halnip',
+      keyMoves: ['rain-chant', 'numbing-pulse'],
+      keyCalls: ['coordinate'],
+    },
     after: 'Focus both your Kindrels on one target. Two hits end a pair faster.',
     name: 'Ilka',
     title: 'Harbour Pilot',
@@ -290,6 +352,15 @@ export const EMBER_MASTER: TrainerDef = trainer({
   // Dose (Gnawchick) wear you down while Oasthatch and Lampip heal; Jadebud covers the Water and
   // Terra that answer Fire. Counter: Damp Moss, special attackers, cures, fast knock-outs.
   archetype: 'burn attrition',
+  plan: {
+    archetype: 'combo',
+    lead: 'charlug',
+    winCondition: ['charlug', 'gusherpup'],
+    keyMoves: ['searing-brand', 'venom-dose', 'steady-breath', 'radiant-mend'],
+    keyCombos: ['brand-and-lash'],
+    switchRule: 'threatened',
+    counter: 'Damp Moss and special attackers beat the burn; cure early and knock out the burners fast.',
+  },
   team: [
     { family: 'charlug@chartusk', held: 'sight-lens' },
     'jadebud@jadefrond',
@@ -305,6 +376,7 @@ export const EMBER_MASTER: TrainerDef = trainer({
 const EMBER_JUNIORS: TrainerDef[] = [
   trainer({
     id: 'ember-kilnhand',
+    plan: { archetype: 'combo', keyMoves: ['searing-brand', 'venom-dose'] },
     after: 'A burn softens body blows, not special ones. Keep that in mind.',
     name: 'Brann',
     title: 'Kiln Hand',
@@ -317,6 +389,7 @@ const EMBER_JUNIORS: TrainerDef[] = [
   }),
   trainer({
     id: 'ember-cinderrunner',
+    plan: { archetype: 'combo', keyMoves: ['venom-dose', 'searing-brand'] },
     after: 'Venom gets worse each turn. Cure it early, not late.',
     name: 'Faye',
     title: 'Cinder Runner',
@@ -329,6 +402,7 @@ const EMBER_JUNIORS: TrainerDef[] = [
   }),
   trainer({
     id: 'ember-ashwalker',
+    plan: { archetype: 'combo', keyMoves: ['searing-brand', 'steady-breath'], keyCombos: ['brand-and-lash'] },
     after: 'The master burns you, then heals. Damp Moss stops the burning.',
     name: 'Dorian',
     title: 'Ash Walker',
@@ -358,6 +432,15 @@ export const STARWELL_MASTER: TrainerDef = trainer({
   // raise Special Attack and Special Defence (Star Alignment, Calm Focus) and sweep; Jemscope's Goad
   // stops your own set-up; Lampip heals. Counter: no free turns, physical hits, Goad of your own.
   archetype: 'set-up sweeper',
+  plan: {
+    archetype: 'setupSweeper',
+    lead: 'gelmoth',
+    winCondition: ['galafin', 'jotquoll', 'chasmole'],
+    keyMoves: ['numbing-pulse', 'star-alignment', 'calm-focus', 'goad', 'radiant-mend'],
+    setupStages: 2,
+    switchRule: 'preserveWinCondition',
+    counter: 'Give no free turns: hit the set-up Kindrel at once, physically, or Goad it.',
+  },
   team: [
     { family: 'gelmoth', held: 'sight-lens' },
     'galafin',
@@ -373,6 +456,12 @@ export const STARWELL_MASTER: TrainerDef = trainer({
 const STARWELL_JUNIORS: TrainerDef[] = [
   trainer({
     id: 'starwell-stargazer',
+    plan: {
+      archetype: 'setupSweeper',
+      lead: 'gelmoth',
+      winCondition: ['glimbush'],
+      keyMoves: ['numbing-pulse', 'star-alignment'],
+    },
     after: 'My first Kindrel slows you so the next can power up. Clever, no?',
     name: 'Orla',
     title: 'Stargazer',
@@ -385,6 +474,7 @@ const STARWELL_JUNIORS: TrainerDef[] = [
   }),
   trainer({
     id: 'starwell-lensgrinder',
+    plan: { archetype: 'setupSweeper', winCondition: ['twillow'], keyMoves: ['calm-focus', 'radiant-mend'] },
     after: 'A Kindrel that powers up must be hit at once, and hit physically.',
     name: 'Piet',
     title: 'Lens Grinder',
@@ -397,6 +487,11 @@ const STARWELL_JUNIORS: TrainerDef[] = [
   }),
   trainer({
     id: 'starwell-domekeeper',
+    plan: {
+      archetype: 'setupSweeper',
+      winCondition: ['chasmole'],
+      keyMoves: ['goad', 'calm-focus', 'star-alignment'],
+    },
     after: 'Under the open roof, every free turn makes the master stronger.',
     name: 'Halima',
     title: 'Dome Keeper',

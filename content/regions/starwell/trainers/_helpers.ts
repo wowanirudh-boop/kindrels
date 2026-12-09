@@ -5,16 +5,26 @@
 import type { RelLevel } from '../../../../src/contracts/bands';
 import type { BattleFormat } from '../../../../src/contracts/battle';
 import type {
+  CallId,
   ClassId,
+  ComboId,
   FactionId,
   FamilyId,
   FormId,
   ItemId,
+  MoveId,
   RegionId,
   TrainerId,
 } from '../../../../src/contracts/ids';
 import type { Provenance } from '../../../../src/contracts/provenance';
-import type { TeamMemberTemplate, TrainerDef, TrainerRole } from '../../../../src/contracts/trainer';
+import type {
+  PlanArchetype,
+  PlanSwitchRule,
+  TeamMemberTemplate,
+  TrainerDef,
+  TrainerPlan,
+  TrainerRole,
+} from '../../../../src/contracts/trainer';
 
 export const STARWELL_TRAINER_PROVENANCE: Provenance = {
   method: 'hand-written',
@@ -42,6 +52,37 @@ export function member(spec: MemberSpec): TeamMemberTemplate {
   };
 }
 
+/**
+ * A game plan in plain strings (track LEADERS-starwell; the contract is LEADERS-CORE's
+ * `TrainerPlan`). Families and moves are ids; `moves` stay unset on the team, so the builder's plan
+ * kit slots each key move once the member has learned it, at every k.
+ */
+export interface PlanSpec {
+  archetype: PlanArchetype;
+  lead?: string;
+  winCondition?: readonly string[];
+  keyMoves?: readonly string[];
+  setupStages?: number;
+  switchRule?: PlanSwitchRule;
+  keyCalls?: readonly string[];
+  keyCombos?: readonly string[];
+  counter?: string;
+}
+
+export function plan(p: PlanSpec): TrainerPlan {
+  return {
+    archetype: p.archetype,
+    ...(p.lead !== undefined ? { lead: p.lead as FamilyId } : {}),
+    ...(p.winCondition !== undefined ? { winCondition: p.winCondition.map((f) => f as FamilyId) } : {}),
+    ...(p.keyMoves !== undefined ? { keyMoves: p.keyMoves.map((m) => m as MoveId) } : {}),
+    ...(p.setupStages !== undefined ? { setupStages: p.setupStages } : {}),
+    ...(p.switchRule !== undefined ? { switchRule: p.switchRule } : {}),
+    ...(p.keyCalls !== undefined ? { keyCalls: p.keyCalls.map((c) => c as CallId) } : {}),
+    ...(p.keyCombos !== undefined ? { keyCombos: p.keyCombos.map((c) => c as ComboId) } : {}),
+    ...(p.counter !== undefined ? { counter: p.counter } : {}),
+  };
+}
+
 export interface TrainerSpec {
   /** Without the `starwell-` prefix. */
   id: string;
@@ -60,6 +101,7 @@ export interface TrainerSpec {
   classId?: string;
   factionId?: string;
   archetype?: string;
+  plan?: PlanSpec;
 }
 
 export const trainerIdOf = (slug: string) => `starwell-${slug}` as TrainerId;
@@ -75,6 +117,7 @@ export function trainer(s: TrainerSpec): TrainerDef {
     storyPos: s.story,
     ...(s.classId !== undefined ? { classId: s.classId as ClassId } : {}),
     aiProfile: s.ai,
+    ...(s.plan !== undefined ? { plan: plan(s.plan) } : {}),
     team: {
       members: s.team.map(member),
       ...(s.archetype !== undefined ? { archetype: s.archetype } : {}),

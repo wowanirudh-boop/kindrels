@@ -118,10 +118,20 @@ export const STARWELL_CHAMPION: TrainerDef = trainer({
   story: S,
   classId: 'beastmaster',
   ai: 'adaptive',
-  // Plan (LEADERS-starwell, plans.ts): Call tempo. A champion's kit carries every Call and two
+  // Plan (LEADERS-starwell; `plan` below): Call tempo. A champion's kit carries every Call and two
   // combos per Kindrel; Lampip's healing (Calm Pendant) and Brace keep the team in front in a
   // long battle. Counter: Disrupt the charged combo, punish a Brace turn, spend stamina well.
   archetype: 'call tempo',
+  plan: {
+    archetype: 'callDriven',
+    lead: 'jemscope',
+    winCondition: ['jemscope', 'rusefist'],
+    keyMoves: ['star-alignment', 'iron-stance', 'radiant-mend', 'goad'],
+    keyCalls: ['brace', 'rally', 'focus', 'disrupt'],
+    switchRule: 'preserveWinCondition',
+    counter:
+      'Disrupt her charged combos, punish a Brace turn by setting up or switching, and spend stamina well.',
+  },
   team: [
     { family: 'jemscope', held: 'astra-charm' },
     { family: 'rusefist', held: 'fighting-charm' },

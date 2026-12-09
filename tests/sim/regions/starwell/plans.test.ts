@@ -1,64 +1,64 @@
 /**
- * The Starwell leaders' game plans (track LEADERS-starwell, `trainers/plans.ts`): one plan per
- * hall master, the Claim Boss and the champion; no two share an archetype; each plan lists the
- * team's members in order; every plan move is one the family learns (its learn level is what
- * LEADERS-CORE's `TrainerPlan` will check at build time); every Call exists; and every hall's
- * trial teaches its master's counter.
+ * The Starwell leaders' game plans (track LEADERS-starwell, on LEADERS-CORE's `TrainerPlan`):
+ * every hall master, the Claim Boss and the champion has a plan; no two share an archetype; each
+ * plan's key moves are ones its team's families learn and its Calls and combos exist; every
+ * junior's plan matches its master's archetype or shows one piece of it; and every hall's trial
+ * teaches its master's counter. `tests/sim/ai/plan-content.test.ts` checks the rest (lead and win
+ * condition on the team, a key move in a kit at the trainer's own band).
  */
 import { describe, expect, it } from 'vitest';
 import { CONTENT } from '../../../../content/index';
-import {
-  STARWELL_ARCHETYPES,
-  STARWELL_HALL_DEFS,
-  STARWELL_LEADER_PLANS,
-  STARWELL_TRAINERS,
-  trainerIdOf,
-} from '../../../../content/regions/starwell/trainers';
+import { STARWELL_HALL_DEFS, STARWELL_TRAINERS } from '../../../../content/regions/starwell/trainers';
 import { STARWELL_TRIALS } from '../../../../content/regions/starwell/world/hall-trials';
-import type { CallId, FamilyId, MoveId } from '../../../../src/contracts/ids';
+import type { CallId, ComboId, FamilyId } from '../../../../src/contracts/ids';
 
-const LEADER_ROLES = new Set(['hallMaster', 'factionLeader', 'champion']);
-const familyOf = (m: { familyId: string }) => m.familyId as string;
+const LEADERS = STARWELL_TRAINERS.filter((t) => ['hallMaster', 'factionLeader', 'champion'].includes(t.role));
 
 describe('Starwell leader plans', () => {
-  it('cover every hall master, faction leader and the champion, each with its own archetype', () => {
-    const leaders = STARWELL_TRAINERS.filter((t) => LEADER_ROLES.has(t.role)).map((t) => t.id);
-    expect(STARWELL_LEADER_PLANS.map((p) => trainerIdOf(p.trainer)).sort()).toEqual([...leaders].sort());
-    const kinds = STARWELL_LEADER_PLANS.map((p) => p.archetype);
+  it('every leader has a plan, each with its own archetype and counter', () => {
+    expect(LEADERS).toHaveLength(8);
+    for (const t of LEADERS) {
+      expect(t.plan, t.id).toBeDefined();
+      expect(t.plan?.counter?.length ?? 0, t.id).toBeGreaterThan(20);
+    }
+    const kinds = LEADERS.map((t) => t.plan?.archetype);
     expect(new Set(kinds).size).toBe(kinds.length);
-    for (const k of kinds) expect(STARWELL_ARCHETYPES).toContain(k);
   });
 
-  it('list the team in order, and every plan move is one the family learns', () => {
-    for (const p of STARWELL_LEADER_PLANS) {
-      const t = STARWELL_TRAINERS.find((x) => x.id === trainerIdOf(p.trainer));
-      expect(t, p.trainer).toBeDefined();
-      expect(
-        p.members.map((m) => m.family),
-        p.trainer,
-      ).toEqual(t?.team.members.map(familyOf));
-      for (const m of p.members) {
-        expect(m.moves.length, `${p.trainer} ${m.family}`).toBeGreaterThan(0);
-        const fam = CONTENT.families.get(m.family as FamilyId);
-        const learned = new Set(
-          (fam?.forms ?? []).flatMap((f) =>
+  it('key moves are learned by the team, and Calls and combos exist', () => {
+    for (const t of STARWELL_TRAINERS.filter((x) => x.plan)) {
+      const learned = new Set(
+        t.team.members.flatMap((m) =>
+          (CONTENT.families.get(m.familyId as FamilyId)?.forms ?? []).flatMap((f) =>
             (CONTENT.forms.get(f)?.learnset ?? []).map((e) => e.moveId as string),
           ),
-        );
-        for (const mv of m.moves) {
-          expect(CONTENT.moves.has(mv as MoveId), mv).toBe(true);
-          expect(learned.has(mv), `${p.trainer}: ${m.family} learns ${mv}`).toBe(true);
-        }
-      }
-      for (const c of p.calls ?? []) expect(CONTENT.calls.has(c as CallId), c).toBe(true);
+        ),
+      );
+      for (const mv of t.plan?.keyMoves ?? []) expect(learned.has(mv), `${t.id}: ${mv}`).toBe(true);
+      for (const c of t.plan?.keyCalls ?? [])
+        expect(CONTENT.calls.has(c as CallId), `${t.id}: ${c}`).toBe(true);
+      for (const c of t.plan?.keyCombos ?? [])
+        expect(CONTENT.combos.has(c as ComboId), `${t.id}: ${c}`).toBe(true);
     }
   });
 
-  it('give every hall master a trial that teaches its counter', () => {
+  it('each hall builds up to its master: juniors play a piece of the plan, and a trial teaches the counter', () => {
     for (const h of STARWELL_HALL_DEFS) {
-      const plan = STARWELL_LEADER_PLANS.find((p) => trainerIdOf(p.trainer) === h.hallMasterId);
-      expect(plan, h.id).toBeDefined();
-      expect(STARWELL_TRIALS.some((t) => `starwell-${t.hall}` === h.id)).toBe(true);
+      const master = STARWELL_TRAINERS.find((t) => t.id === h.hallMasterId);
+      const masterMoves = new Set(master?.plan?.keyMoves ?? []);
+      for (const j of h.juniorTrainerIds) {
+        const junior = STARWELL_TRAINERS.find((t) => t.id === j);
+        expect(junior?.plan, j).toBeDefined();
+        // A junior shares its master's archetype or at least one of its key moves.
+        const shares =
+          junior?.plan?.archetype === master?.plan?.archetype ||
+          (junior?.plan?.keyMoves ?? []).some((m) => masterMoves.has(m));
+        expect(shares, j).toBe(true);
+      }
+      expect(
+        STARWELL_TRIALS.some((t) => `starwell-${t.hall}` === h.id),
+        h.id,
+      ).toBe(true);
     }
   });
 });

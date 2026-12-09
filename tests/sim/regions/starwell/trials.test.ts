@@ -18,9 +18,11 @@ import {
 import { AREA as NIGHTWATCH } from '../../../../content/regions/starwell/world/nightwatch-hall.area';
 import * as SCRIPTS from '../../../../content/regions/starwell/world/scripts';
 import { AREA as DOME } from '../../../../content/regions/starwell/world/starwell-hall.area';
+import { STORY_BANNED_WORDS } from '../../../../content/story/tone';
 import type { ItemId } from '../../../../src/contracts/ids';
 import type { EventCmd } from '../../../../src/contracts/story';
 import { type EventRuntime, ScriptEngine } from '../../../../src/engine/script';
+import { lintScriptTone } from '../../../../src/engine/story/tone';
 
 const AREAS = [CANYONMOUTH, GRASSREACH, NIGHTWATCH, FOGWHARF, EMBER, DOME];
 /** The dialogue box: at most two lines (the region entry checks use the same limits). */
@@ -93,6 +95,11 @@ describe('Starwell hall trials', () => {
       expect(cmds(iff.then).some((c) => c.cmd === 'give')).toBe(false);
       expect(CONTENT.items.has(t.reward.item as ItemId), t.reward.item).toBe(true);
     }
+  });
+
+  it('pass the story tone lint', () => {
+    for (const t of triggers ?? [])
+      expect(lintScriptTone(t.script, { banned: STORY_BANNED_WORDS }), t.areaId).toEqual([]);
   });
 
   it('every box fits the dialogue box', () => {

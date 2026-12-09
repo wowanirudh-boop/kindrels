@@ -16,7 +16,6 @@ export * from './factions';
 export * from './field';
 export * from './halls';
 export * from './placements';
-export * from './plans';
 export * from './progress';
 
 /** Every Starwell trainer, championship included. */
