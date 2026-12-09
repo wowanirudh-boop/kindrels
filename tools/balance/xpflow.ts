@@ -376,8 +376,9 @@ export function naturalCampaign(
   seed: number,
   bench: number = BENCH_XP_SHARE,
   wildPerTrainer: number = NATURAL_WILD,
+  difficulty: Difficulty = 'normal',
 ): HallArrival[] {
-  return REGION_BY_K.flatMap((_, k) => naturalRegion(k, rule, seed, 'normal', bench, wildPerTrainer));
+  return REGION_BY_K.flatMap((_, k) => naturalRegion(k, rule, seed, difficulty, bench, wildPerTrainer));
 }
 
 /**
@@ -385,8 +386,8 @@ export function naturalCampaign(
  * run. No optional wild battles; catches are kept (a catch is not a grind battle), so each walking
  * habitat still adds its first catch to the hall team.
  */
-export function contentOnlyCampaign(seed: number): HallArrival[] {
-  return naturalCampaign('current', seed, BENCH_XP_SHARE, 0);
+export function contentOnlyCampaign(seed: number, difficulty: Difficulty = 'normal'): HallArrival[] {
+  return naturalCampaign('current', seed, BENCH_XP_SHARE, 0, difficulty);
 }
 
 /** A trainer of the content brief: this many Kindrels at the target level (route trainers field 1–3). */

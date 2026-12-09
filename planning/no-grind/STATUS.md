@@ -1,5 +1,92 @@
 # Track NO-GRIND: status
 
+## The arrival checks on every difficulty (measurement only; base integ-w37 @ 129e9426)
+
+Both models (natural, with two incidental wild battles before each trainer; content-only, with none) were run at casual, normal, hard and master. `naturalCampaign` and `contentOnlyCampaign` take the difficulty, and `tests/sim/no-grind` has two cases per difficulty: natural arrival between ace − 4 and the Solid limit, and content-only arrival at least ace − 4. **All eight cases pass; nothing is pinned.** On this base Sky Shelf's content-only pin is gone (LEADERS-SKY-SHELF added five route trainers before Updraft Hall).
+
+| Difficulty | Natural: Masterful / Solid / Overpowered | Mean over the ace | Natural under the floor | Natural over the Solid limit | Content-only under the floor | Smallest content-only gap |
+|---|---|---|---|---|---|---|
+| casual | 42 / 5 / 0 | 6.5% | 0 | 0 | 0 | 0 |
+| normal | 42 / 5 / 0 | 6.5% | 0 | 0 | 0 | 0 |
+| hard | 42 / 5 / 0 | 6.4% | 0 | 0 | 0 | 0 |
+| master | 42 / 5 / 0 | 6.4% | 0 | 0 | 0 | 0 |
+
+**What changes between difficulties.** NPC levels do not scale with difficulty: `DIFFICULTY_LEVEL_FACTOR` is 1000‰ on all four. The only XP-relevant difference is the first-leg ease (k = 0, story position ≤ 200, casual and normal only), which takes NPC levels ×0.9 and caps teams (masters 3, route trainers 1–2). On hard and master the first leg fields its authored teams at full level. So casual equals normal and hard equals master, and 44 of 47 halls are identical on all four. The three that move (†) are all Tidewater (k = 0):
+
+| Hall | Casual / Normal: ace, natural, content | Hard / Master: ace, natural, content |
+|---|---|---|
+| tidewater-hall-stiltmoor | 7, 10 (Masterful), 7 | 8, 10 (Masterful), 8 |
+| tidewater-hall-upriver-mill | 15, 15 (Masterful), 12 | 15, 16 (Masterful), 12 |
+| tidewater-hall-headwater | 25, 32 (Solid), 27 | 25, 33 (Solid), 27 |
+
+On hard and master the first master's ace is one level higher (8, not 7) and the full-level route trainers pay a little more XP. AI tier, kit, Calls and held items change with difficulty but are not in an XP-flow model. Every placed trainer is assumed beaten once.
+
+**Per hall** (normal; † marks the three halls that differ on hard and master, shown above):
+
+| k | Hall | Ace | Natural arrival (grade) | Gap to floor | Content-only arrival | Gap to floor |
+|---|---|---|---|---|---|---|
+| 0 | tidewater-hall-stiltmoor † | 7 | 10 (Masterful) | 7 | 7 | 4 |
+| 0 | tidewater-hall-upriver-mill † | 15 | 15 (Masterful) | 4 | 12 | 1 |
+| 0 | tidewater-hall-lantern-market | 18 | 21 (Masterful) | 7 | 18 | 4 |
+| 0 | tidewater-hall-saltreach | 22 | 27 (Solid) | 9 | 23 | 5 |
+| 0 | tidewater-hall-headwater † | 25 | 32 (Solid) | 11 | 27 | 6 |
+| 0 | tidewater-hall-cinderfen | 30 | 37 (Solid) | 11 | 31 | 5 |
+| 1 | terrace-stepvale | 38 | 40 (Masterful) | 6 | 38 | 4 |
+| 1 | terrace-mistcloister | 43 | 47 (Masterful) | 8 | 44 | 5 |
+| 1 | terrace-icefall | 48 | 53 (Solid) | 9 | 49 | 5 |
+| 1 | terrace-ropehang | 51 | 55 (Masterful) | 8 | 51 | 4 |
+| 1 | terrace-cinder | 55 | 61 (Masterful) | 10 | 57 | 6 |
+| 1 | terrace-saltstair | 60 | 72 (Solid) | 16 | 66 | 10 |
+| 2 | starwell-canyonmouth | 75 | 76 (Masterful) | 5 | 74 | 3 |
+| 2 | starwell-grassreach | 82 | 86 (Masterful) | 8 | 82 | 4 |
+| 2 | starwell-nightwatch | 87 | 92 (Masterful) | 9 | 87 | 4 |
+| 2 | starwell-fogwharf | 91 | 97 (Masterful) | 10 | 93 | 6 |
+| 2 | starwell-ember | 96 | 105 (Masterful) | 13 | 101 | 9 |
+| 2 | starwell-starwell | 100 | 110 (Masterful) | 14 | 105 | 9 |
+| 3 | harrow-hall | 111 | 109 (Masterful) | 2 | 109 | 2 |
+| 3 | pinecrest-hall | 118 | 117 (Masterful) | 3 | 116 | 2 |
+| 3 | windroost-hall | 125 | 128 (Masterful) | 7 | 123 | 2 |
+| 3 | beaconholm-hall | 131 | 135 (Masterful) | 8 | 129 | 2 |
+| 3 | steamholt-hall | 142 | 150 (Masterful) | 12 | 144 | 6 |
+| 3 | northsound-hall | 147 | 155 (Masterful) | 12 | 151 | 8 |
+| 4 | canopy-rootfall | 153 | 154 (Masterful) | 5 | 151 | 2 |
+| 4 | canopy-pyramid | 160 | 163 (Masterful) | 7 | 157 | 1 |
+| 4 | canopy-highbough | 165 | 167 (Masterful) | 6 | 162 | 1 |
+| 4 | canopy-reefmouth | 170 | 175 (Masterful) | 9 | 168 | 2 |
+| 4 | canopy-sinkward | 178 | 185 (Masterful) | 11 | 179 | 5 |
+| 4 | canopy-caldera | 190 | 196 (Masterful) | 10 | 191 | 5 |
+| 5 | starstone-hall | 206 | 203 (Masterful) | 1 | 202 | 0 |
+| 5 | updraft-hall | 216 | 219 (Masterful) | 7 | 214 | 2 |
+| 5 | mindforge-hall | 228 | 230 (Masterful) | 6 | 224 | 0 |
+| 5 | twinstep-hall | 239 | 248 (Masterful) | 13 | 238 | 3 |
+| 5 | wyrmrest-hall | 249 | 260 (Masterful) | 15 | 248 | 3 |
+| 6 | iron-capital-metal | 270 | 270 (Masterful) | 4 | 267 | 1 |
+| 6 | iron-capital-electric | 275 | 281 (Masterful) | 10 | 274 | 3 |
+| 6 | iron-capital-poison | 282 | 289 (Masterful) | 11 | 281 | 3 |
+| 6 | iron-capital-fighting | 286 | 296 (Masterful) | 14 | 286 | 4 |
+| 6 | iron-capital-dark | 292 | 302 (Masterful) | 14 | 293 | 5 |
+| 6 | iron-capital-doubles | 298 | 308 (Masterful) | 14 | 300 | 6 |
+| 6 | iron-capital-fire | 304 | 313 (Masterful) | 13 | 304 | 4 |
+| 7 | first-wilds-emberroot | 326 | 331 (Masterful) | 9 | 330 | 8 |
+| 7 | first-wilds-stonecircle | 335 | 342 (Masterful) | 11 | 337 | 6 |
+| 7 | first-wilds-mirror-lake | 344 | 357 (Masterful) | 17 | 348 | 8 |
+| 7 | first-wilds-reedmouth | 353 | 368 (Masterful) | 19 | 357 | 8 |
+| 7 | first-wilds-rootgather | 363 | 380 (Masterful) | 21 | 367 | 8 |
+
+### What the grade and floor rules assume, by difficulty
+
+1. **The ace is this save's built team** (`SliceGame.trainerTeamTop`, difficulty included). If difficulty ever scaled NPC levels, the grade would follow automatically. Today it scales nothing past the first leg, so the grade's yardstick is the same on all four difficulties.
+2. **Levels are difficulty-neutral** (GDD §20 v0.2: difficulty comes from smarter AI, not stat inflation). The floor (ace − 4) and the Solid limit (ace + 4 steps) are therefore the same level targets on master as on casual.
+3. **Every trainer is beaten once and XP comes from wins.** A lost battle pays XP only for foes that fainted. The arrival models assume no losses, so on hard and master, where the player loses more, real XP before a hall is somewhat lower: the content-only floor is optimistic there.
+4. **The first-leg XP exemption** (active share 1 until the first crest) applies on every difficulty, but the first-leg *ease* applies only on casual and normal. On hard and master a first-time player meets full-level first-leg trainers with the same XP rules.
+
+### Do the rules make sense on master?
+
+- **The upper side (grade, Solid limit), yes as a measure, with one caveat.** It measures over-levelling, not skill, so it is the same yardstick on every difficulty. On master a player who grinds to make up for the smarter AI will see Solid or Overpowered and lose the 10% bonus. That is consistent with "grinding must not substitute for good decisions", but it makes master the difficulty where the grade bites hardest. The owner may want to know that before ruling.
+- **The lower side (content-only arrival ≥ ace − 4), as a level check, yes; as a promise that the hall is winnable, no.** At ace − 4 against Master-tier AI with full kits, whether the hall can be won is a win-rate question the XP models cannot answer (SKILL-AUDIT's difficulty section measures it). With losses removing XP (point 3), master is also where the content-only arrival is most likely to be optimistic.
+- Owner targets unchanged; nothing tuned.
+
+
 ## Owner decision v0.75: content, not wild battles, brings the player to level
 
 Content-only run (`contentOnlyCampaign` in `tools/balance/xpflow.ts`): the XP-flow model with no optional wild battles. Trainers, story and faction trainers, hall trainers and masters are kept, and so are the catches (each walking habitat's first catch joins the hall team; a catch is not a grind battle). XP rules as built: 50% floor, factor 1.25, active share 0.6 after the first leg, hall-master cap 6. Nothing was changed to close a gap.
