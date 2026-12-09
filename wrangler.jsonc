@@ -1,0 +1,9 @@
+// Cloudflare Workers config: the game is a static Vite build (`npm run build`, run by Workers
+// Builds before deploy) served as the Worker's assets. Pull-request branches deploy with
+// `wrangler preview`, which needs the `previews` block (it may stay empty).
+{
+  "name": "kindrels",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" },
+  "previews": {}
+}
