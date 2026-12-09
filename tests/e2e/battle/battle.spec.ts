@@ -250,11 +250,17 @@ test.describe('battle view', () => {
 
   test('motion "minimal" runs no tweens', async ({ page }) => {
     await openBattle(page, { motion: 'minimal', speed: '0' });
-    for (let i = 0; i < 6; i++) {
+    // Play one turn by Confirm alone: press until the turn is over (back at the command root, a
+    // replacement prompt, or the end). Six blind presses raced the view on slow CI runners.
+    const done = ['root', 'replace', 'end'];
+    await page.keyboard.press('Enter');
+    for (let i = 0; i < 40; i++) {
+      await page.waitForTimeout(100);
+      const m = await mode(page);
+      if (i >= 5 && done.includes(m)) break;
       await page.keyboard.press('Enter');
-      await page.waitForTimeout(20);
     }
-    await waitMode(page, ['root', 'replace', 'end']);
+    await waitMode(page, done);
     expect(await page.evaluate(() => window.__battle?.eventsPlayed())).toBeGreaterThan(0);
     expect(await page.evaluate(() => window.__battle?.effects())).toBe(0);
     const transitions = await page.evaluate(
