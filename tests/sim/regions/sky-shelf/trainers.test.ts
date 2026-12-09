@@ -30,7 +30,12 @@ import {
 } from '../../../../content/regions/sky-shelf/trainers';
 import { bandFor } from '../../../../src/contracts/bands';
 import type { FamilyId, HallId, TrainerId, TypeId } from '../../../../src/contracts/ids';
-import { DIFFICULTIES, TRAINER_ROLES, type TrainerDef } from '../../../../src/contracts/trainer';
+import {
+  atLeastDifficulty,
+  DIFFICULTIES,
+  TRAINER_ROLES,
+  type TrainerDef,
+} from '../../../../src/contracts/trainer';
 import { ARCHETYPES } from '../../../../src/engine/ai/profiles';
 import {
   ENTRANT_TIERS,
@@ -41,7 +46,7 @@ import {
 import { CHAMPIONSHIP_STORY_POS } from '../../../../src/engine/competition/entrant';
 import { doctrineCtx, validateRegionHalls } from '../../../../src/engine/halls';
 import { aiTierFor, kitTierFor, npcStage } from '../../../../src/engine/scaling';
-import { buildNpcTeam, npcAiTierOf, type ScalingCtx } from '../../../../src/engine/trainers';
+import { buildNpcTeam, isPlanMember, npcAiTierOf, type ScalingCtx } from '../../../../src/engine/trainers';
 import { checkReachability, floodFill } from '../../../../src/engine/world/validate';
 import {
   AREA_SOURCES,
@@ -146,16 +151,19 @@ describe('Sky Shelf trainer data', () => {
           // AI tier and kit by completed-region count (validator).
           expect(team.aiTier, t.id).toBe(npcAiTierOf(t, { k, difficulty }));
           expect(team.kitTier, t.id).toBe(kitTierFor(t.role, k, difficulty));
-          // Stage by story position (validator), member by member.
+          // Stage by story position (validator), member by member. Owner decision v0.76: on Hard
+          // and Master a member other than a plan member may be fielded more evolved, never less.
           team.kindrels.forEach((kin, i) => {
             const m = t.team.members[i];
             if (!m) throw new Error('member');
-            expect(form(kin.formId).stage, `${t.id} ${kin.formId}`).toBe(
-              Math.min(
-                expectedStage(t, m.familyId),
-                Math.max(...family(m.familyId).forms.map((f) => form(f).stage)),
-              ),
+            const want = Math.min(
+              expectedStage(t, m.familyId),
+              Math.max(...family(m.familyId).forms.map((f) => form(f).stage)),
             );
+            const stage = form(kin.formId).stage;
+            if (atLeastDifficulty(difficulty, 'hard') && !isPlanMember(t, m))
+              expect(stage, `${t.id} ${kin.formId}`).toBeGreaterThanOrEqual(want);
+            else expect(stage, `${t.id} ${kin.formId}`).toBe(want);
           });
         }
   });

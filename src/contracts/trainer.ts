@@ -46,6 +46,18 @@ export type TrainerRole = (typeof TRAINER_ROLES)[number];
 export const DIFFICULTIES = ['casual', 'normal', 'hard', 'master'] as const;
 export type Difficulty = (typeof DIFFICULTIES)[number];
 
+/**
+ * The difficulties that may carry difficulty-only content (owner decision v0.76, GDD §20: Hard
+ * and Master field different and more powerful Kindrels, bigger early masters and more trainers).
+ */
+export const RAISED_DIFFICULTIES = ['hard', 'master'] as const;
+export type RaisedDifficulty = (typeof RAISED_DIFFICULTIES)[number];
+
+/** True when `d` is `min` or harder (casual < normal < hard < master). */
+export function atLeastDifficulty(d: Difficulty, min: Difficulty): boolean {
+  return DIFFICULTIES.indexOf(d) >= DIFFICULTIES.indexOf(min);
+}
+
 /** AI tier 0–4 (design document §20). */
 export type AiTier = 0 | 1 | 2 | 3 | 4;
 /**
@@ -65,6 +77,33 @@ export interface TeamMemberTemplate {
   heldItem?: ItemId;
   /** Level offset in per mille of the band, added to the trainer's position. */
   offset?: number;
+  /**
+   * Owner decision v0.76 (track DIFFICULTY): the member is fielded only on this difficulty and
+   * harder. Absent: on every difficulty. Used for the bigger early hall masters of Hard and Master
+   * (a master authored with three for Casual and Normal lists three more `from: 'hard'` members,
+   * and two `from: 'master'` for Master's eight). List them after the members every difficulty
+   * fields, so the Casual and Normal members keep their places in the level spread.
+   */
+  from?: RaisedDifficulty;
+  /**
+   * Owner decision v0.76 (track DIFFICULTY): a different, more powerful Kindrel in this slot on
+   * Hard and Master (from `hardAlt.from`, default 'hard'). It replaces the member's family, form,
+   * moves, talents and held item; the slot's level (its place and `offset`) stays. It must fit the
+   * trainer's plan and the hall's type, and is ignored on a plan member (the lead, a win condition
+   * or a member whose authored moves carry a plan key move), which is always fielded as authored.
+   */
+  hardAlt?: TeamMemberAlt;
+}
+
+/** A member's Hard and Master alternate (`TeamMemberTemplate.hardAlt`). */
+export interface TeamMemberAlt {
+  familyId: FamilyId;
+  formOverride?: FormId;
+  moves?: MoveId[];
+  talents?: TalentId[];
+  heldItem?: ItemId;
+  /** The easiest difficulty the alternate applies on (default 'hard'). */
+  from?: RaisedDifficulty;
 }
 
 export interface TeamTemplate {
@@ -201,6 +240,23 @@ export interface TrainerDef {
    */
   after?: string[];
   setFlags?: FlagId[];
+  /**
+   * Owner decision v0.76 (track DIFFICULTY): the trainer exists only on these difficulties (the
+   * extra content that brings a non-grinding player to Hard and Master's raised halls). Absent:
+   * every difficulty. The world hides it on the others; story, XP models and the no-grind checks
+   * count it only on its own. Only Hard and Master may be listed.
+   */
+  difficulties?: RaisedDifficulty[];
+}
+
+/** True when the trainer exists on difficulty `d` (`TrainerDef.difficulties`). */
+export function trainerOnDifficulty(t: Pick<TrainerDef, 'difficulties'>, d: Difficulty): boolean {
+  return t.difficulties === undefined || (t.difficulties as readonly Difficulty[]).includes(d);
+}
+
+/** True when the team member is fielded on difficulty `d` (`TeamMemberTemplate.from`). */
+export function memberOnDifficulty(m: Pick<TeamMemberTemplate, 'from'>, d: Difficulty): boolean {
+  return m.from === undefined || atLeastDifficulty(d, m.from);
 }
 
 /** A class's passive and perks; the Beastmaster's is `extraTier4` (C25). */

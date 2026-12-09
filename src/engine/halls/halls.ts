@@ -17,7 +17,7 @@ import { CREST_MANUAL_EVERY, CREST_MANUALS } from '../../../content/items/manual
 import type { BattleEnvironment, BattleRequest } from '../../contracts/battle';
 import type { CallId, HallId, KindrelUid, RegionId } from '../../contracts/ids';
 import type { Kindrel } from '../../contracts/kindrel';
-import type { HallDef, ScalingCtx, TrainerDef } from '../../contracts/trainer';
+import type { Difficulty, HallDef, ScalingCtx, TrainerDef } from '../../contracts/trainer';
 import type { RegionDef } from '../../contracts/world';
 import { presetIdFor } from '../battle/features/presets';
 import { isHallEligible } from '../progression/capture/eligibility';
@@ -41,21 +41,41 @@ export const HALL_LEADER_TEAM_MAX = 8;
  * Kindrels, and every hall past the sixth fields eight (integrator reading). Owner decision v0.74:
  * the three advanced regions field eight at every hall. Champions, faction bosses and the league
  * keep eight. `tests/sim/trainers/hall-master-ladder.test.ts` checks it region by region.
+ * Owner decision v0.76 (GDD §20): this ladder is Casual and Normal's; Hard and Master start higher
+ * (`HALL_MASTER_TEAM_LADDERS`).
  */
 export const HALL_MASTER_TEAM_LADDER: readonly number[] = Object.freeze([3, 3, 6, 6, 8, 8]);
-/** An advanced region's hall master team size (v0.74). */
+/** An advanced region's hall master team size (v0.74), on every difficulty. */
 export const ADVANCED_HALL_MASTER_TEAM = 8;
 
 /**
- * The team size of the hall master at 0-based `position` in its region's hall order: the ladder
- * in a standard region (v0.72), eight in an advanced one (v0.74).
+ * The standard-region ladder per difficulty (owner decision v0.76, integrator proposal,
+ * provisional): Casual and Normal 3, 3, 6, 6, 8, 8; Hard 6, 6, 6, 6, 8, 8; Master 8 at every
+ * hall. Past the sixth hall every ladder fields eight.
  */
-export function hallMasterTeamSize(position: number, tier: 'standard' | 'advanced' = 'standard'): number {
+export const HALL_MASTER_TEAM_LADDERS: Readonly<Record<Difficulty, readonly number[]>> = Object.freeze({
+  casual: HALL_MASTER_TEAM_LADDER,
+  normal: HALL_MASTER_TEAM_LADDER,
+  hard: Object.freeze([6, 6, 6, 6, 8, 8]),
+  master: Object.freeze([8, 8, 8, 8, 8, 8]),
+});
+
+/**
+ * The team size of the hall master at 0-based `position` in its region's hall order on
+ * `difficulty`: the difficulty's ladder in a standard region (v0.72, v0.76), eight in an advanced
+ * one (v0.74). The team builder fields this many from the authored team (`hallMasterSizeOf` in
+ * the campaign; `NpcTeamDeps.teamSize`); on Hard and Master the authored team carries the extra
+ * members as `from: 'hard'` / `from: 'master'`.
+ */
+export function hallMasterTeamSize(
+  position: number,
+  tier: 'standard' | 'advanced' = 'standard',
+  difficulty: Difficulty = 'normal',
+): number {
   if (!Number.isInteger(position) || position < 0) throw new RangeError(`bad hall position ${position}`);
   if (tier === 'advanced') return ADVANCED_HALL_MASTER_TEAM;
-  return (
-    HALL_MASTER_TEAM_LADDER[position] ?? HALL_MASTER_TEAM_LADDER[HALL_MASTER_TEAM_LADDER.length - 1] ?? 8
-  );
+  const ladder = HALL_MASTER_TEAM_LADDERS[difficulty];
+  return ladder[position] ?? ladder[ladder.length - 1] ?? HALL_LEADER_TEAM_MAX;
 }
 
 /** The owner's hall count for a region, or undefined for an advanced region without an order. */
