@@ -72,6 +72,12 @@ export interface XpParams {
 
 let flowParams: XpParams | null = null;
 let flowHallMembers = HALL_MASTER_XP_MEMBERS;
+let padAdvancedMasters = 0;
+
+/** What-if: pads every advanced-region (k ≥ 5) hall master to `n` members (0: as authored). */
+export function setFlowPadAdvancedMasters(n = 0): void {
+  padAdvancedMasters = n;
+}
 
 /** Sets the hall-master XP team size the `current` rule uses (lever searches); default the engine's. */
 export function setFlowHallMembers(n: number = HALL_MASTER_XP_MEMBERS): void {
@@ -231,7 +237,14 @@ function trainerFoes(def: TrainerDef, k: number, seed: number, difficulty: Diffi
     { k, band: bandFor(k), difficulty, saveSeed: seed },
     { db: CONTENT, ...keepTypeOf(def.id) },
   );
-  return t.kindrels.map((x) => ({ level: x.level, yield: yieldOf(x.formId) }));
+  const foes = t.kindrels.map((x) => ({ level: x.level, yield: yieldOf(x.formId) }));
+  // What-if (v0.74 before the advanced regions land their teams): pad advanced masters to `n`
+  // with copies of their own members, strongest first.
+  if (padAdvancedMasters > foes.length && def.role === 'hallMaster' && k >= 5) {
+    const byLevel = [...foes].sort((a, b) => b.level - a.level);
+    for (let i = 0; foes.length < padAdvancedMasters; i++) foes.push(byLevel[i % byLevel.length] as Foe);
+  }
+  return foes;
 }
 
 export interface HallArrival {

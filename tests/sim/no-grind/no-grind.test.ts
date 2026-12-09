@@ -21,6 +21,7 @@ import {
   type HallArrival,
   naturalCampaign,
   rewardUnder,
+  setFlowPadAdvancedMasters,
 } from '../../../tools/balance/xpflow';
 
 const SEED = 2026_12_09;
@@ -60,6 +61,25 @@ describe('the arrival-level check: natural route XP under v0.70', () => {
     const above = after.filter((a, i) => a.top > (before[i] as HallArrival).top);
     expect(above.map((a) => a.hall)).toEqual(['tidewater-hall-stiltmoor']);
     expect((above[0]?.top ?? 0) - (before[0]?.top ?? 0)).toBeLessThanOrEqual(1);
+  });
+});
+
+describe('the arrival-level check with eight-member advanced masters (owner decision v0.74)', () => {
+  // Advanced-region masters field eight from the first hall. Until each region lands its teams,
+  // pad every k ≥ 5 master to eight with copies of its own members; once landed, this is a no-op.
+  it('keeps the window and 42 Masterful, every advanced hall Masterful', () => {
+    setFlowPadAdvancedMasters(8);
+    try {
+      const a = naturalCampaign('current', SEED);
+      for (const x of a) {
+        expect(x.top, x.hall).toBeGreaterThanOrEqual(x.masterAce - 4);
+        expect(x.top - x.masterAce, x.hall).toBeLessThanOrEqual(4 * levelStep(x.masterAce));
+      }
+      expect(a.filter((x) => x.grade === 3).length).toBeGreaterThanOrEqual(42);
+      for (const x of a.filter((y) => y.k >= 5)) expect(x.grade, x.hall).toBe(3);
+    } finally {
+      setFlowPadAdvancedMasters();
+    }
   });
 });
 
