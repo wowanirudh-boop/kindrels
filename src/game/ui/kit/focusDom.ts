@@ -51,6 +51,7 @@ function adapter(el: HTMLElement): Focusable {
         if (h?.activate) h.activate();
         else el.click();
       },
+      scroll: (d, target) => scrollToReveal(el, d, target),
       nav: (d) => hooks.get(el)?.nav?.(d) ?? false,
       tab: (d) => hooks.get(el)?.tab?.(d) ?? false,
       page: (d) => hooks.get(el)?.page?.(d) ?? false,
@@ -58,6 +59,46 @@ function adapter(el: HTMLElement): Focusable {
     adapters.set(el, f);
   }
   return f;
+}
+
+/** The nearest ancestor that scrolls vertically, or null. */
+function scrollArea(el: HTMLElement): HTMLElement | null {
+  const win = el.ownerDocument.defaultView;
+  for (let p = el.parentElement; p; p = p.parentElement) {
+    if (p.scrollHeight <= p.clientHeight + 1) continue;
+    const oy = win?.getComputedStyle(p).overflowY;
+    if (oy === 'auto' || oy === 'scroll') return p;
+  }
+  return null;
+}
+
+/**
+ * Scrolls `el`'s scroll area one step toward `dir`, keeping the focus, when moving the focus to
+ * the next control that way (`target`) would skip content the player never sees (the gap is
+ * taller than the view), or when there is no next control and the area can still scroll. A step
+ * is 60% of the view, and never past what the jump would skip.
+ */
+function scrollToReveal(el: HTMLElement, dir: 'up' | 'down', target: Rect | null): boolean {
+  const area = scrollArea(el);
+  if (!area) return false;
+  const down = dir === 'down';
+  const room = down ? area.scrollHeight - area.clientHeight - area.scrollTop : area.scrollTop;
+  if (room < 1) return false;
+  const view = area.getBoundingClientRect();
+  const top = Math.max(view.top, 0);
+  const bottom = Math.min(view.bottom, el.ownerDocument.defaultView?.innerHeight ?? view.bottom);
+  const height = bottom - top;
+  const step = Math.max(1, Math.round(height * 0.6));
+  let by = step;
+  if (target) {
+    // Focusing the target scrolls just far enough to show it; what lies before that new view
+    // would be skipped.
+    const skipped = down ? target.y + target.h - bottom - height : top - target.y - height;
+    if (skipped < 1) return false;
+    by = Math.min(step, skipped);
+  }
+  area.scrollBy({ top: down ? by : -by });
+  return true;
 }
 
 const visible = (el: HTMLElement): boolean => el.getClientRects().length > 0 && !el.closest('[inert]');
@@ -88,6 +129,12 @@ export function openedByKeys(fm: FocusManager, doc: Document): boolean {
   trackInputKind(doc);
   const device = fm.device();
   if (device === 'gamepad') return true;
+  // A layer opened from inside a key press (the input service hears it before this module's
+  // listener has recorded it) is key-opened.
+  const now = (doc.defaultView as (Window & { event?: Event }) | null)?.event;
+  if (now?.type === 'keydown') return true;
+  if (now?.type?.startsWith('pointer') || now?.type === 'click' || now?.type?.startsWith('mouse'))
+    return false;
   return device === 'keyboard' && lastKind.get(doc) !== 'pointer';
 }
 

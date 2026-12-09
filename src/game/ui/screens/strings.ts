@@ -83,6 +83,7 @@ export const SCREENS_EN = {
   'storage.none': 'No Kindrels match.',
   'storage.withdraw': 'Add to team',
   'storage.withdrawn': 'Added to the team.',
+  'storage.withdrawnNamed': '{name} (Lv {level}) joined the team.',
   'storage.swap': 'Swap with team',
   'storage.swapPick': 'Send which Kindrel to storage?',
   'storage.swapped': '{in} joined the team; {out} went to storage.',

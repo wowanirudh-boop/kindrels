@@ -29,6 +29,12 @@ export interface Focusable {
   tab?(delta: -1 | 1): boolean;
   /** Page up/down for lists; true if consumed. */
   page?(delta: -1 | 1): boolean;
+  /**
+   * Up or down: scrolls the control's scroll area instead of moving focus, when the next control
+   * that way (`target`, or none) lies beyond content the player has not seen; true if it scrolled
+   * (FIX-MENUS: on long detail pages the keyboard jumped past text, about 11 px at a time).
+   */
+  scroll?(dir: 'up' | 'down', target: Rect | null): boolean;
 }
 
 export interface FocusLayerSpec {
@@ -252,6 +258,11 @@ export class FocusManager {
       dir,
     );
     let next = others[k];
+    if ((dir === 'up' || dir === 'down') && cur.scroll?.(dir, next ? next.rect() : null)) {
+      this.ring = true;
+      cur.focus(true);
+      return;
+    }
     if (!next && s.spec.wrap === false) {
       // Stay put, but show where the focus is.
       this.ring = true;

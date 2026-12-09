@@ -20,6 +20,8 @@ async function inWorld(page: Page): Promise<void> {
 async function saveAndQuit(page: Page): Promise<void> {
   await page.keyboard.press('KeyM');
   await page.locator('[data-slice="save-and-quit"]').click();
+  // A confirm first (FIX-MENUS).
+  await page.locator('.kr-dialog__actions button', { hasText: 'Save and leave' }).click();
   await page.locator('[data-title="continue"]').waitFor(SLOW);
   // The world stopped with the title: no scene but the boot card, and no game HUD left over.
   await expect.poll(() => page.evaluate(() => window.__kindrels?.scenes())).toEqual(['boot']);

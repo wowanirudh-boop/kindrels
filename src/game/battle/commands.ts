@@ -77,6 +77,23 @@ export type EndChoice = 'again' | 'format' | 'continue';
 export const GUARD_ARM_MS = 1000;
 export const GUARD_MS = 350;
 
+/**
+ * Why the root's Bag button is disabled, or undefined (FIX-MENUS; playtests: "None left" in
+ * trainer battles read as either "items are banned here" or "you have none"). It says which:
+ * items are not allowed in this battle, the player has no healing items, or (from the items) the
+ * per-battle limit or that no one can be helped.
+ */
+export function bagButtonReason(
+  policy: string,
+  items: readonly Pick<CommandOption, 'count' | 'disabledReason'>[],
+): string | undefined {
+  if (policy === 'none') return bt('why.noItems');
+  if (items.every((o) => (o.count ?? 0) <= 0)) return bt('why.noBattleItems');
+  if (items.every((o) => o.disabledReason))
+    return items.find((o) => o.disabledReason)?.disabledReason ?? bt('why.noBattleItems');
+  return undefined;
+}
+
 const matchupKey = (attack: TypeId, def: readonly TypeId[]) => `${attack}>${[...def].sort().join('/')}`;
 
 export class CommandPanel {
@@ -365,8 +382,11 @@ export class CommandPanel {
     // The list's group, for the layout of the Bag and Capture cards (FIX3b).
     root.dataset.group = m.m === 'list' ? m.group : '';
     // A party picker shows all of a party of eight at once (gap-party8).
+    // The battle Bag and the orbs too (FIX-MENUS; playtests: the Bag was clipped in battle).
     this.d.hud.fitCommands(
-      (m.m === 'list' && m.group === 'switch') || m.m === 'replace' || (m.m === 'offer' && m.picking),
+      (m.m === 'list' && (m.group === 'switch' || m.group === 'bag' || m.group === 'capture')) ||
+        m.m === 'replace' ||
+        (m.m === 'offer' && m.picking),
     );
     this.focusFirst(root);
   }
@@ -620,16 +640,7 @@ export class CommandPanel {
           (limit && switches.some((o) => o.disabledReason === limit) ? limit : bt('why.noBench')))
         : undefined;
     const items = b.options(i, 'bag');
-    // Say which it is (FIX-MENUS; playtests: "None left" in trainer battles read as "items are
-    // banned here" or "you have none"): not allowed in this battle, none owned, or the item limit.
-    const bagReason =
-      b.ctx.rules.itemPolicy.kind === 'none'
-        ? bt('why.noItems')
-        : items.every((o) => (o.count ?? 0) <= 0)
-          ? bt('why.noBattleItems')
-          : items.every((o) => o.disabledReason)
-            ? (items.find((o) => o.disabledReason)?.disabledReason ?? bt('why.noBattleItems'))
-            : undefined;
+    const bagReason = bagButtonReason(b.ctx.rules.itemPolicy.kind, items);
     const capture = b.options(i, 'capture');
     const run = b.runOption();
     const calls = b.callOptions();
@@ -698,6 +709,11 @@ export class CommandPanel {
     const foeTypes = this.liveFoeTypes();
     const slot = b.slotOf(m.i);
     const prompt = this.d.hud.currentPrompt();
+    const switchLimit = m.group === 'switch' ? switchLimitReason(b.view, slot, b.ctx) : undefined;
+    const shortReason = (o: CommandOption): string | undefined =>
+      switchLimit && o.disabledReason === switchLimit
+        ? bt(switchBlockFromView(b.view, slot)?.kind === 'cap' ? 'why.switchCapShort' : 'why.settlingShort')
+        : o.disabledReason;
     const make = (o: CommandOption) => {
       // Moves explain themselves in the ticker; items and orbs too (FIX3b), so their card may clamp
       // its description where the panel is short and nothing is lost.
@@ -705,7 +721,7 @@ export class CommandPanel {
       const el = this.btn(o.label, () => this.pickOption(m.i, o, m), {
         id: o.id,
         meta: o.group === 'switch' ? this.benchMeta(o.rosterIndex) : this.optionMeta(o, foeTypes),
-        ...(o.disabledReason ? { reason: o.disabledReason } : {}),
+        ...(o.disabledReason ? { reason: shortReason(o) ?? o.disabledReason } : {}),
         chosen: o.id === chosen,
         initial: o.id === first,
         ...(o.cost !== undefined || line
@@ -732,7 +748,7 @@ export class CommandPanel {
       this.defaultMove(m.i, [...moves, ...combos, ...rest.filter((o) => o.group === 'rest')], foeTypes);
     const nodes: (HTMLElement | null)[] = [this.backBtn(), ...moves.map(make)];
     if (m.group === 'switch') {
-      const limit = switchLimitReason(b.view, slot, b.ctx);
+      const limit = switchLimit;
       if (limit) {
         const rule =
           switchBlockFromView(b.view, slot)?.kind === 'cap' ? bt('help.switchCap') : bt('help.settling');

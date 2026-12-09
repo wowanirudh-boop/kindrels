@@ -346,7 +346,22 @@ export function kindrelScreen(ctx: ScreenCtx): ScreenView {
       { id: 'record', label: st('kindrel.tab.record'), render: () => recordTab(ctx, k) },
     ],
   });
-  const el = screen({ title: name, onBack: () => ctx.close(), body: [header, tabEl] });
+  // Ready to evolve: an Evolve button in the header, in view at once (FIX-MENUS; playtest: the
+  // Overview's Evolve button sat below the fold and the keyboard could not scroll to it).
+  const evolveNow = ctx.model.canEvolve(k)
+    ? button({
+        label: st('evo.open'),
+        variant: 'primary',
+        onPress: () => void ctx.host.open('evolution', { uid: k.uid }),
+      })
+    : null;
+  if (evolveNow) evolveNow.dataset.key = 'evolve-top';
+  const el = screen({
+    title: name,
+    onBack: () => ctx.close(),
+    ...(evolveNow ? { actions: [evolveNow] } : {}),
+    body: [header, tabEl],
+  });
   el.dataset.uid = k.uid;
   const bar0 = el.querySelector<HTMLElement>('.kr-tabs__bar') ?? undefined;
   return { el, ...(bar0 ? { initial: bar0 } : {}) };

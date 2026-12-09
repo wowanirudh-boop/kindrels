@@ -16,6 +16,7 @@ import { regionName } from '../campaign/play';
 import { allRegionQuests, regionPack } from '../campaign/regions';
 import {
   button,
+  confirmDialog,
   createKit,
   type DialogHandle,
   h,
@@ -594,9 +595,19 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
     ];
     if (deps.quit) {
       const quit = tile('save-and-quit', 'Title screen', 'Save and leave', MENU_ICONS.door, '#7d6b5d', () => {
-        void deps.save().then(() => {
-          close();
-          deps.quit?.();
+        // A confirm, focused on Stay (FIX-MENUS; speedrun-starwell: a blind Down, Right and Enter
+        // left the game with no question).
+        void confirmDialog(kit, {
+          title: 'Go to the title screen?',
+          body: 'Your game is saved first.',
+          confirmLabel: 'Save and leave',
+          cancelLabel: 'Stay',
+        }).then((yes) => {
+          if (!yes) return;
+          void deps.save().then(() => {
+            close();
+            deps.quit?.();
+          });
         });
       });
       tiles.push(quit);

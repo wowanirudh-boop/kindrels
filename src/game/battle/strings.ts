@@ -77,6 +77,8 @@ export const BATTLE_EN = {
     one: '{name} is settling in: {count} more turn',
     other: '{name} is settling in: {count} more turns',
   },
+  'why.settlingShort': 'Settling in: see above',
+  'why.switchCapShort': 'No switches left: see above',
   'why.switchCap': 'No switches left this battle ({max} of {max})',
   'offer.prompt': '{trainer} is about to send in {name} (Lv {level}, {types}). Switch Kindrels?',
   'offer.short': 'Switch Kindrels?',

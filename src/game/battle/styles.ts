@@ -44,9 +44,10 @@ export const BATTLE_CSS = `
 .kb-opt__info{flex-basis:100%;font-weight:600;color:var(--kr-ink-soft);font-size:var(--kr-fs-xs);line-height:1.25}
 /* Party pickers (gap-party8): a party of eight shows at once, as compact one-line cards in rows */
 .kb-frame[data-picker] .kb-panel,.kb-frame[data-picker] .kb-ticker,.kb-frame[data-picker] .kb-strip--player,.kb-frame[data-picker] .kb-commands{z-index:2}
-.kb-frame[data-picker] .kb-commands .kb-opt{flex-wrap:nowrap;min-width:0}
-.kb-frame[data-picker] .kb-commands .kb-opt__label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.kb-frame[data-picker] .kb-commands .kb-opt__meta{flex-basis:auto;flex-wrap:nowrap;white-space:nowrap}
+.kb-frame[data-picker] .kb-commands .kb-opt{flex-wrap:wrap;min-width:0;align-content:center}
+.kb-frame[data-picker] .kb-commands .kb-opt__label{flex-basis:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kb-frame[data-picker] .kb-commands .kb-opt__meta{flex-basis:100%;flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
+.kb-frame[data-picker] .kb-commands .kb-opt .kr-reason{flex-basis:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kb-frame[data-layout="wide"][data-picker] .kb-commands>.kb-opts{grid-template-columns:repeat(auto-fill,minmax(min(100%,${dp(190)}),1fr));grid-auto-rows:minmax(var(--kr-hit),auto)}
 .kb-frame[data-layout="phoneLandscape"][data-picker] .kb-commands .kb-opts{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-columns:auto;overflow:visible}
 .kb-commands[data-group="capture"] .kb-opts,.kb-commands[data-group="bag"] .kb-opts{grid-template-columns:${dp(110)} repeat(auto-fill,minmax(min(100%,${dp(280)}),1fr))}
