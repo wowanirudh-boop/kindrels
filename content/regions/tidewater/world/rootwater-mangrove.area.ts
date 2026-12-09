@@ -78,6 +78,8 @@ export const AREA = defineArea({
     },
     // Track ENTRY-tidewater: a traveller with tips.
     { kind: 'npc', id: 'mangrove-traveller', x: 16, y: 26, facing: 'left' },
+    // TOWNLIFE-tidewater: she counts the nests every spring; fewer each year.
+    { kind: 'npc', id: 'nest-counter', x: 34, y: 17, facing: 'down' },
     // NPC-REGION: living NPCs and pickups (track NPC-REGION).
     pickup(8, 7, 'mending-salve'),
     pickup(44, 26, 'keen-orb', { hidden: true }),

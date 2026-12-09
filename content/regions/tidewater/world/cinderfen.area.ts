@@ -103,6 +103,14 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'vent-sign', x: 7, y: 12, text: 'Steam-vent tubes. Bring a light.' },
     // Track ENTRY-tidewater: a traveller with tips.
     { kind: 'npc', id: 'vent-hiker', x: 21, y: 30, facing: 'right' },
+    // TOWNLIFE-tidewater: the kilns fire the guild's gate pins; somebody snaps them.
+    {
+      kind: 'sign',
+      id: 'pin-cart',
+      x: 23,
+      y: 24,
+      text: 'A cart of kiln-fired gate pins, stamped with the guild’s lantern. Three are snapped clean through.',
+    },
     // NPC-REGION: living NPCs and pickups (track NPC-REGION).
     pickup(48, 1, 'remedy-tonic'),
     // A catalyst find (track EVO): brine-pearl for a catalyst evolution of a family living here.

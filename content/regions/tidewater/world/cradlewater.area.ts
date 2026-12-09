@@ -1,13 +1,21 @@
 /**
- * Cradlewater (track ENTRY-tidewater): the gate village between the hub's east arch and
- * Stiltmoor. A friendly first stop with no hall and no wild grass: the mending house (the healer
- * inside, under the red roof), the store (blue roof), a few stilt homes, and the nursery shallows where the delta's hatchlings are
- * raised. Wren Alder meets new arrivals at the gate. The main boardwalk runs straight east into
- * Stiltmoor.
+ * Cradlewater (track ENTRY-tidewater; reworked by track TOWNLIFE-tidewater): the gate village
+ * between the hub's east arch and Stiltmoor. It has no hall and no wild grass. It is built around
+ * the nursery, where the delta's hatchlings are raised:
+ *
+ * - the gate plaza, where Wren Alder meets new arrivals; the main boardwalk runs straight east
+ *   into Stiltmoor;
+ * - the nursery lagoon to the north-east, inside a ring of boardwalk, with reed islets the
+ *   hatchlings sleep on; the mending house (red roof) and its garden stand west of it, the store
+ *   (blue roof) east of it;
+ * - the green to the south: the lower pool where older hatchlings learn to swim, Wren's nursery
+ *   hut, the hatchery pool fed by the tide creek, the net-drying racks and the Old Hull, a barge
+ *   left on the mud by a spring tide forty years ago.
  */
 import { defineArea, withServices } from '../../../_lib';
 import { pickup } from '../../../_lib/pickups';
 import { TIDEWATER_LEGEND } from './legend';
+import { FLOAT_QUEST_FISHER } from './quests';
 
 const TOWN = defineArea({
   id: 'cradlewater',
@@ -15,54 +23,35 @@ const TOWN = defineArea({
   kind: 'town',
   name: 'Cradlewater',
   climate: 'coast',
-  legend: TIDEWATER_LEGEND,
+  legend: {
+    ...TIDEWATER_LEGEND,
+    // Reed islets in the lagoon, the drying racks and the mending house garden.
+    N: { tile: 'reedbed', color: 0x5a8a44 },
+    F: { tile: 'fence', flags: ['SOLID'], color: 0x8a6a48 },
+  },
   ground: [
     'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
-    'T~~~~~~~~~~~~~~~~~~~~~~~~~~~~T',
-    'T~~~~~~~~~~~~~~~~~~~~~~~~~~~~T',
-    'T..HHHHH...HHHHH.....HHHHH...T',
-    'T..HHHHH...HHHHH.....HHHHH...T',
-    'T..HHHHH...HHHHH.....HHHHH...T',
-    'T..HHHHH...HHHHH.....HHHHH...T',
-    'T............................T',
-    'T............................T',
-    'T............................T',
+    'T~~~~~~~~~~=============~~~~~T',
+    'T~~........==~~~~~~~~~==.....T',
+    'T.......PPP=~~NN~~~~~~~=.....T',
+    'T.......PPP=~~~~~~~~~~~=.....T',
+    'T.......PPP=~~~~~~~NN~~=.....T',
+    'T..........=~~~~~~~~~~~=_____T',
+    'T..........==~~~~~~~~~==.HHHHT',
+    'T..........=============.HHHHT',
+    'T========..=....==...........T',
     'T=============================',
     'g=============================',
-    'T=============================',
-    'T.==============.............T',
-    'T.=~~~~~~~~~~~~=..HHHHH......T',
-    'T.=~~~~~~~~~~~~=..HHHHH.HHHH.T',
-    'T.=~~~~~~~~~~~~=..HHHHH.HHHH.T',
-    'T.=~~~~~~~~~~~~=..HHHHH.HHHH.T',
-    'T.=~~~~~~~~~~~~=........HHHH.T',
-    'T.==============.............T',
-    'T............................T',
+    'T====_===TT........TT....TT...',
+    'T...._...TT...._...TT.___TT__T',
+    'T.~~~~~~~.HHHHH.======_......T',
+    'T.~NN~~~~.HHHHH.=~~~~=_BBHHHBT',
+    'T.~~~~~N~.HHHHH.=~~~~=_BBHHHBT',
+    'T.~~~~~~~.....TT=~~~~=.BBBBBBT',
+    'T.............TT=~~~~=.BBBBBBT',
+    'T.FFFFFFFFFFFF..======~......T',
+    'T.............~~~~~~~~~~~~~~~T',
     'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
-  ],
-  overhead: [
-    '                              ',
-    '                              ',
-    '                              ',
-    '   rrrrr   rrrrr     rrrrr    ',
-    '   rrrrr   rrrrr     rrrrr    ',
-    '   rrrrr             rrrrr    ',
-    '                              ',
-    '                              ',
-    '                              ',
-    '                              ',
-    '                              ',
-    '                              ',
-    '                              ',
-    '                              ',
-    '                  rrrrr       ',
-    '                  rrrrr rrrr  ',
-    '                  rrrrr rrrr  ',
-    '                        rrrr  ',
-    '                              ',
-    '                              ',
-    '                              ',
-    '                              ',
   ],
   warps: [{ id: 'hub-gate', x: 0, y: 11, to: { areaId: 'campus', warpId: 'tidewater-arch' }, exit: 'right' }],
   gates: [{ id: 'to-hub', x: 0, y: 11, to: { areaId: 'campus', warpId: 'tidewater-arch' }, leadsTo: 'hub' }],
@@ -72,8 +61,14 @@ const TOWN = defineArea({
     { kind: 'npc', id: 'wren-alder', x: 2, y: 9, facing: 'down' },
     // Services: the mending house (red roof) and the store (blue roof) are stamped on below.
     // Signs.
-    { kind: 'sign', id: 'town-sign', x: 3, y: 13, text: 'Cradlewater. Stiltmoor is straight on, east.' },
-    { kind: 'sign', id: 'nursery-sign', x: 1, y: 14, text: 'The nursery shallows. Hatchlings sleep here.' },
+    { kind: 'sign', id: 'town-sign', x: 8, y: 12, text: 'Cradlewater. Stiltmoor is straight on, east.' },
+    {
+      kind: 'sign',
+      id: 'nursery-sign',
+      x: 11,
+      y: 9,
+      text: 'The nursery lagoon. Hatchlings sleep on the reed islets.',
+    },
     {
       kind: 'sign',
       id: 'east-sign',
@@ -81,23 +76,32 @@ const TOWN = defineArea({
       y: 9,
       text: 'East: Stiltmoor and its hall. Then Glasswater Flats.',
     },
+    {
+      kind: 'sign',
+      id: 'hull-sign',
+      x: 22,
+      y: 18,
+      text: 'The Old Hull. Left here by the spring tide of forty years ago.',
+    },
     // Townsfolk.
-    { kind: 'npc', id: 'nursery-hand', x: 9, y: 13, facing: 'down' },
+    { kind: 'npc', id: 'nursery-hand', x: 17, y: 8, facing: 'up' },
     { kind: 'npc', id: 'ferry-porter', x: 24, y: 9, facing: 'down' },
-    { kind: 'npc', id: 'net-mender', x: 19, y: 8, facing: 'left', wander: { radius: 2 } },
-    { kind: 'npc', id: 'tide-watcher', x: 26, y: 13, facing: 'up' },
-    { kind: 'npc', id: 'basket-weaver', x: 17, y: 16, facing: 'left' },
-    { kind: 'npc', id: 'skipping-child', x: 12, y: 20, facing: 'up', wander: { radius: 2 } },
-    { kind: 'npc', id: 'old-pilot', x: 25, y: 19, facing: 'up', wander: { radius: 1 } },
+    { kind: 'npc', id: 'net-mender', x: 8, y: 20, facing: 'up', wander: { radius: 2 } },
+    { kind: 'npc', id: 'tide-watcher', x: 23, y: 3, facing: 'left' },
+    { kind: 'npc', id: 'basket-weaver', x: 15, y: 15, facing: 'left' },
+    { kind: 'npc', id: 'skipping-child', x: 13, y: 18, facing: 'up', wander: { radius: 2 } },
+    { kind: 'npc', id: 'old-pilot', x: 26, y: 19, facing: 'up', wander: { radius: 1 } },
     // NPC-REGION: living NPCs and pickups (track NPC-REGION).
     { kind: 'npc', id: 'orb-giver', x: 8, y: 9, facing: 'down' },
     { kind: 'npc', id: 'catch-tutor', x: 12, y: 8, facing: 'down' },
     { kind: 'npc', id: 'salve-aunt', x: 16, y: 9, facing: 'down' },
-    { kind: 'npc', id: 'old-captain', x: 3, y: 19, facing: 'up' },
-    pickup(28, 15, 'field-orb', { qty: 2, hidden: true }),
+    { kind: 'npc', id: 'old-captain', x: 24, y: 14, facing: 'down' },
+    // TOWNLIFE-tidewater: the fisher who lost the lucky float (`./quests.ts`).
+    FLOAT_QUEST_FISHER,
+    pickup(28, 19, 'field-orb', { qty: 2, hidden: true }),
   ],
   spawn: { x: 1, y: 11, facing: 'right' },
 });
 
-/** The mending house and the store (track WD-CORE, `content/_lib/services.ts`). */
-export const AREA = withServices(TOWN, { care: { x: 3, y: 3 }, store: { x: 11, y: 3 } });
+/** The mending house west of the lagoon and the store east of it (track WD-CORE). */
+export const AREA = withServices(TOWN, { care: { x: 3, y: 3 }, store: { x: 24, y: 2 } });
