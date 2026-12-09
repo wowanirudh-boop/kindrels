@@ -4,6 +4,9 @@ import {
   addXp,
   BENCH_XP_SHARE,
   baseXp,
+  levelStep,
+  OVERLEVEL_XP_FLOOR,
+  overLevelFactor,
   relativeXp,
   totalXpTo,
   xpReward,
@@ -13,17 +16,6 @@ import {
 /** The reward of one wild win, full share. */
 const wild = (recipientLevel: number, foeLevel: number, foeYield = 1) =>
   xpReward({ recipientLevel, foeLevel, foeYield, trainerOwned: false, share: ACTIVE_XP_SHARE });
-
-/** Wins against foes of one level to climb from `from` to `to`. */
-function winsToClimb(from: number, to: number, foeLevel: number): number {
-  let wins = 0;
-  let pos = { level: from, xpInLevel: 0 };
-  while (pos.level < to) {
-    pos = addXp(pos, wild(pos.level, foeLevel));
-    wins++;
-  }
-  return wins;
-}
 
 describe('XP curve (creatures-progression §3.3)', () => {
   it('reproduces need(L) and the totals of the worked table', () => {
@@ -65,30 +57,68 @@ describe('XP curve (creatures-progression §3.3)', () => {
 });
 
 describe('XP rewards (creatures-progression §3.3)', () => {
-  it('reproduces the example rewards', () => {
+  it('reproduces the example rewards at or above the recipient level and within one level step below', () => {
     expect(wild(1, 1)).toBe(22);
     expect(wild(1, 1, 0.8)).toBe(18); // REVIEW N6: a stage-1 foe yields 0.8
-    expect(relativeXp(50, 40).toFixed(3)).toBe('0.585');
-    expect(wild(50, 40)).toBe(70);
     expect(relativeXp(50, 75)).toBe(2.5);
     expect(wild(50, 75)).toBe(300);
-    expect(wild(200, 160)).toBe(246);
-    expect(relativeXp(500, 390).toFixed(3)).toBe('0.551');
-    expect(wild(500, 390)).toBe(562);
-    expect(relativeXp(999, 390).toFixed(3)).toBe('0.105');
-    expect(wild(999, 390)).toBe(211);
+    // Within one step (3 levels at 50, 10 at 200, 25 at 500) the plain r^2.4 of v0.12 applies.
+    expect(relativeXp(50, 47).toFixed(3)).toBe('0.862');
+    expect(wild(50, 47)).toBe(103);
+    expect(wild(200, 190)).toBe(371);
+    expect(wild(500, 475)).toBe(902);
   });
 
-  it('reproduces the wins-per-level examples', () => {
-    expect((xpToNext(500) / wild(500, 390)).toFixed(1)).toBe('6.8');
-    expect(Math.round(xpToNext(999) / wild(999, 390))).toBe(72);
+  it('stalls over-levelling: each level step past the first quarters the reward (v0.70)', () => {
+    expect(levelStep(1)).toBe(2);
+    expect(levelStep(69)).toBe(3);
+    expect(levelStep(70)).toBe(4);
+    expect(levelStep(50)).toBe(3);
+    expect(levelStep(200)).toBe(10);
+    expect(levelStep(500)).toBe(25);
+    expect(levelStep(1000)).toBe(50);
+    expect(overLevelFactor(200, 190)).toBe(1);
+    expect(overLevelFactor(200, 180)).toBe(0.25);
+    expect(overLevelFactor(200, 170)).toBe(0.0625);
+    expect(overLevelFactor(200, 260)).toBe(1);
+    // Past about two steps the floor holds: a quarter of the equal-level reward (the integrator's provisional
+    // floor after the owner's answer 3 rejected 5%).
+    // v0.12 gave 70, 246, 562 and 211 for these.
+    expect(relativeXp(200, 180)).toBe(OVERLEVEL_XP_FLOOR);
+    expect(wild(50, 40)).toBe(30);
+    expect(wild(200, 180)).toBe(105);
+    expect(wild(200, 160)).toBe(105);
+    expect(wild(500, 390)).toBe(255);
+    expect(wild(999, 390)).toBe(505);
+    // Between the grace and the floor the stall acts alone.
+    expect(relativeXp(200, 185).toFixed(3)).toBe('0.415');
   });
 
-  it('keeps the long-climb estimates: ≈ 510 wins from 390 to 500, ≈ 16,000 to 1000', () => {
-    const to500 = winsToClimb(390, 500, 390);
-    expect(Math.abs(to500 - 510) / 510).toBeLessThan(0.05);
-    const to1000 = to500 + winsToClimb(500, 1000, 390);
-    expect(Math.abs(to1000 - 16_000) / 16_000).toBeLessThan(0.05);
+  it('keeps the reward non-increasing as the foe gets weaker, and never above the cap', () => {
+    for (const k of [5, 37, 120, 400, 999]) {
+      let prev = Number.POSITIVE_INFINITY;
+      for (let f = Math.min(1000, k * 3); f >= 1; f--) {
+        const m = relativeXp(k, f);
+        expect(m).toBeLessThanOrEqual(prev);
+        expect(m).toBeLessThanOrEqual(2.5);
+        prev = m;
+      }
+    }
+  });
+
+  it('keeps grinding a weak foe viable at a quarter of the at-level rate: 12 wins a level', () => {
+    // v0.12 climbed 390 → 500 in about 510 wins on level-390 foes, and slowed as the gap grew.
+    let pos = { level: 390, xpInLevel: 0 };
+    let wins = 0;
+    while (pos.level < 500) {
+      pos = addXp(pos, wild(pos.level, 390));
+      wins++;
+    }
+    // About 11 wins a level on average (the first levels are inside the grace), 12 beyond.
+    expect(wins / 110).toBeGreaterThan(10);
+    expect(wins / 110).toBeLessThan(13);
+    // Up to level 400, where the curve itself starts to slow (need × L/400).
+    for (const l of [20, 120, 300, 400]) expect(Math.round(xpToNext(l) / wild(l, 1))).toBe(12);
   });
 
   it('applies the trainer factor and the bench share', () => {

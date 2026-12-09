@@ -11,6 +11,7 @@ import { TYPE_IDS, type TypeId } from '../../contracts/ids';
 import { effectiveness } from '../../engine/battle/types';
 import { getInput } from '../../platform/input';
 import { getViewport } from '../../platform/viewport';
+import { crestRecord, crestRecordText } from '../campaign/hallGrade';
 import { crestCount, crestsOf } from '../campaign/halls';
 import { regionName } from '../campaign/play';
 import { allRegionQuests, regionPack } from '../campaign/regions';
@@ -495,6 +496,17 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
       row('Caught · Seen', `${totals.caught.size} · ${totals.seen.size}`),
       halls.length
         ? row('Crests here', hexes(won.size, halls.length, 'kr-card__badges--hex', 'crests'))
+        : null,
+      // Track NO-GRIND (owner decision v0.70): the crest record's grades for this region.
+      region && won.size > 0
+        ? row(
+            'Crest grades',
+            h(
+              'span',
+              { dataset: { slice: 'crest-grades' } },
+              crestRecordText(crestRecord(flags, region, [...won])),
+            ),
+          )
         : null,
       row('Horizons', hexes(done, 8, 'kr-card__badges--dot', 'regions complete')),
       h(

@@ -656,6 +656,15 @@ export class SliceGame {
     return { side, agent };
   }
 
+  /**
+   * The highest level in a trainer's team as this save would field it now (track NO-GRIND: the
+   * hall grade compares the hall team with the master's ace).
+   */
+  trainerTeamTop(id: TrainerId | string): number {
+    const { side } = this.trainerSide(id as TrainerId);
+    return Math.max(0, ...side.roster.map((k) => k.level));
+  }
+
   /** Sets up the battle a world request asks for. */
   prepare(request: BattleRequest): PreparedBattle {
     if (this.battleParty(request).every((k) => k.hp <= 0)) throw new Error('no Kindrel can battle');

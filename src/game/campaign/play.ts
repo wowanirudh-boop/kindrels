@@ -12,12 +12,14 @@ import { WOKE_HERE_BOX } from '../../../content/_lib/townsfolk';
 import type { ContentDb } from '../../contracts/content';
 import type { AreaId, ItemId, RegionId } from '../../contracts/ids';
 import type { HabitatDef, RegionDef, WorldState } from '../../contracts/world';
+import { credit } from '../../engine/economy/wallet';
 import { manualsDueForCrests } from '../../engine/halls';
 import { addItem, countOf } from '../../engine/progression/items/inventory';
 import type { QuestDef, TriggerDef } from '../../engine/script';
 import { type CompiledArea, flagsAt, inBounds, TILE_FLAGS } from '../../engine/world/format';
 import type { DigTable } from '../../engine/world/traversal';
 import type { SliceGame } from '../slice/game';
+import { walletDeltaText } from '../slice/walletToast';
 import { healerFor, SLICE_HEALERS } from '../slice/world';
 import { championshipTriggers, registerChampionship } from './championship';
 import type { CampaignDeps } from './deps';
@@ -27,6 +29,7 @@ export type { CampaignDeps } from './deps';
 import { registerTrainers } from '../world/render/actors/stage';
 import { trainerInfo } from '../world/render/actors/trainerIndex';
 import { deskTriggers, registerDesk } from './desk';
+import { gradeHallWin, gradeLines, hallGradeFlag, hallTeamTop, recommendedLine } from './hallGrade';
 import { crestCount, crestName, hallDef, hallRefusal, hallsComplete, hallWonFlag } from './halls';
 import { allHabitats, allRegionQuests, hallOfTrainer as hallOf, regionPack, regionPacks } from './regions';
 import { registerTownLife } from './townlife';
@@ -130,15 +133,28 @@ export function registerHallCommand(d: CampaignDeps): void {
       await ui.say(speaker, [refusal]);
       return;
     }
+    // The hall grade (owner decision v0.70): the master's ace, the recommended level, and the hall
+    // team's top level as the battle starts.
+    const masterAce = g.trainerTeamTop(hall.hallMasterId);
+    await ui.say(undefined, [recommendedLine(masterAce)]);
     await ui.say(speaker, master.intro);
+    const teamTop = hallTeamTop(hall, g.party());
     const r = await s.trainerBattle(hall.hallMasterId, 'hall', hall.format);
     if (r !== 'won') {
       await ui.say(speaker, ['Train and come back. The hall will be here.']);
       return;
     }
     s.scripts.setFlag(hallWonFlag(hall.id), true);
+    const graded = gradeHallWin(master, g.k(), teamTop, masterAce);
+    s.scripts.setFlag(hallGradeFlag(hall.id), graded.grade);
     await ui.say(speaker, master.defeat);
     await ui.say(undefined, [`You received the ${crestName(hall)}.`]);
+    if (graded.bonus > 0) {
+      const before = g.marks();
+      g.wallet.set(credit(g.wallet.get(), graded.bonus));
+      ui.toast(walletDeltaText(before, g.marks()) ?? `+${graded.bonus} marks`);
+    }
+    await ui.say(undefined, gradeLines(graded));
     await giveCrestManuals(d, speaker);
     if (hallsComplete(g.flags.get(), hall.regionId)) {
       const venue = regionPack(hall.regionId)?.def.venueArea;
