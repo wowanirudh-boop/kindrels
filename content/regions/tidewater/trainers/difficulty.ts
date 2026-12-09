@@ -49,7 +49,7 @@ export const TIDEWATER_DIFFICULTY_CONTENT: Readonly<Record<string, DifficultyCon
       'brookskip|hard,master',
       'bowreed|hard,master',
       'boughkin|master',
-      'cosmoflare|master',
+      'bilgewig|master',
     ],
   },
   // Hall 2, guard and strike (3 → 6, 8). No alternate: all three members are plan members.
@@ -59,7 +59,7 @@ export const TIDEWATER_DIFFICULTY_CONTENT: Readonly<Record<string, DifficultyCon
       'bellowpip|hard,master',
       'brawlkin|hard,master',
       'bristlepig|hard,master',
-      'crestwyrm|master',
+      'bogwhelp|master',
       'cirrip|master',
     ],
   },

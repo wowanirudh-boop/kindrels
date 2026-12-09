@@ -13,6 +13,15 @@ Plan and per-leader design: [PLAN.md](PLAN.md). Decisions: `planning/DECISIONS.m
 - **Hall trials** (`content/regions/tidewater/world/hall-trials.ts`): a trial guide inside each hall door explains the master's plan and asks how to beat it; the right answer sets `tidewater-trial-<area>-passed`. One import and one spread in `world/scripts.ts`; one NPC object per hall area file. The hall trainers' lines now name a piece of the counter.
 - **Skill-gap harness of this track** (`tests/sim/regions/tidewater/skillgap.ts`) and a CI pin (`skillgap.test.ts`); LEADERS-CORE's harness used for the final numbers below.
 
+## v0.77: never-evolving finals not early (2026-12-09)
+
+Merged `claude/integ-w39` (f6bdb6f3). The integrator's reading: none of the 33 never-evolving final forms may be caught, gifted or fielded by a trainer before Tidewater's third hall (story position 400), on any difficulty.
+
+- **Trainers (this track's files): fixed.** Two of my Master-only extra members were early: Garrow's Cosmoflare → Bilgewig (bug, a first stage there) and Vane's Crestwyrm → Bogwhelp (dragon, not final at story 250). No other trainer before hall 3 fields one, on any difficulty. Families stay under their caps; the Tidewater, trainer and difficulty tests pass.
+- **Gifts:** none in Tidewater.
+- **Wild (not in this track's files, `content/regions/tidewater/habitats/tidewater.ts`): reported, not changed.** Habitats with an early form: `glasswater-lagoon` (aurapuff), `rootwater-reeds` (eavehang), `floodplain-ricegrass` (spurbrawl, cuspecter), `floodplain-ponds` (tombcarp), `fogreed-maze` (ridgetusk), `eveningtide-saltgrass` (cosmoflare), `eveningtide-lagoon` (crestwyrm). Glasswater, the mangrove reeds and the floodplain are on the legs to halls 1 and 2; the maze and Eveningtide span hall 2 to hall 4, so they count where their slots are open before hall 3. Headwater (lockantler) and Cinderfen (roastork) are later and fine. These need the habitats' owner.
+- `npm run check`: 7 test files fail, all other regions' skill-gap and difficulty tests after v0.77's stat changes (Canopy, Sky Shelf, Starwell, Iron Capital, Terrace); none Tidewater's. No-grind passes.
+
 ## Hard and Master content: live (DIFFICULTY milestone 1, 2026-12-09)
 
 Merged `claude/integ-w38` with DIFFICULTY's v0.76 engine (c072c45e). `TIDEWATER_DIFFICULTY_CONTENT_LIVE` is true; the masters carry their content where they are exported (`halls.ts`). Changes from the first pass below, by DIFFICULTY's authoring rules (`planning/difficulty/STATUS.md`):
