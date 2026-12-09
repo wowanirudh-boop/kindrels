@@ -50,9 +50,9 @@ describe('Starwell first hall (naive first-time player, k = 0)', () => {
     // listed here when it lands, so the change is reviewed. Fjord: the Pine Isles healer comes
     // before three first-leg trainers (integrator, integ-w37). Terrace: the Dustwind Plateau and
     // Icefall Pass healers share their areas with eight trainers, none of them on the first leg
-    // (TOWNLIFE-terrace, planning/townlife-terrace/STATUS.md).
-    // Tidewater: the Fogreed Maze and Cinderfen healers come before five later-route trainers
-    // (TOWNLIFE-tidewater).
+    // (TOWNLIFE-terrace, planning/townlife-terrace/STATUS.md). Tidewater: the Fogreed Maze and
+    // Cinderfen healers share their areas with five trainers (maze: Ash, Bree; Cinderfen: Hamid,
+    // Corwen, Tess), none of them on the first leg (TOWNLIFE-tidewater, its STATUS.md).
     const expected: Partial<Record<RegionId, number>> = { tidewater: 5, terrace: 8, fjord: 3 };
     for (const [r, n] of Object.entries(expected) as [RegionId, number][])
       expect(firstLeg(r).medicBefore.size, r).toBe(n);
@@ -74,5 +74,14 @@ describe('Starwell first hall (naive first-time player, k = 0)', () => {
       'canopy-savanna-wrestler',
     ]);
     for (const t of canopy.route) expect(canopy.medicBefore.has(t.id as string), t.id).toBe(false);
+    const tidewater = firstLeg('tidewater' as RegionId);
+    expect([...tidewater.medicBefore].sort()).toEqual([
+      'tidewater-cinderfen-corwen',
+      'tidewater-cinderfen-hamid',
+      'tidewater-cinderfen-tess',
+      'tidewater-maze-ash',
+      'tidewater-maze-bree',
+    ]);
+    for (const t of tidewater.route) expect(tidewater.medicBefore.has(t.id as string), t.id).toBe(false);
   });
 });

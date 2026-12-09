@@ -321,3 +321,17 @@ heal coverage was computed with a healer standing there, and the best rest spot 
 - **E2E on desktop, phone-portrait and phone-landscape** (`world/tidewater`, which starts every
   Tidewater area including the cleared maze; `campaign/regions`; `world/fast-travel`): 29 passed,
   0 failed, 40 skipped by design.
+
+### Addendum: merged `claude/integ-w37` at `5e41aaa3`
+
+- **`starwell-first-hall.test.ts`:** I took the integrator's version, which lists per region how
+  many trainers share an area with a roadside healer. That makes my earlier edit of this test
+  obsolete. **Tidewater's count is now 5** (it was 0):
+  - Fogreed Maze: Ash (`tidewater-maze-ash`) and Bree (`tidewater-maze-bree`);
+  - Cinderfen: Hamid, Corwen and Tess (`tidewater-cinderfen-hamid`, `-corwen`, `-tess`).
+
+  None of them is on Tidewater's first leg; the first leg ends at Stiltmoor's hall, story 100.
+  The test now also lists those five ids and checks that no first-leg trainer is among them, as
+  it does for Canopy.
+- **`npm run check` on this merge:** it passes in full, 356 of 356 test files (5796 tests, 47
+  expected failures, 14 skipped). The no-grind failure noted above is fixed on the new base.
