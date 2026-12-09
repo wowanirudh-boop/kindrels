@@ -62,6 +62,11 @@ export interface GoalState {
   hasPartner: boolean;
   /** The region of the area the player stands in ('hub' on campus). */
   here: RegionId | 'hub' | undefined;
+  /**
+   * The area the player stands in (track FIX-GUIDANCE; speedrun-terrace: "head to Mistcloister"
+   * stayed up after the player got there). Optional: without it the story step reads as before.
+   */
+  areaId?: string;
 }
 
 /** What the goal reads from the game's data; injected so the goal stays pure. */
@@ -118,6 +123,8 @@ export function storyStep(s: GoalState, d: GoalData, region: RegionId): string |
   if (!o || /\.(championship|handoff)$/.test(o.text)) return undefined;
   const where = o.at ? d.areaName(o.at) : undefined;
   if (!where) return undefined;
+  // Already there: the step is to look around, not to travel (track FIX-GUIDANCE).
+  if (s.areaId !== undefined && s.areaId === o.at) return `you are in ${where}: talk to the people here.`;
   return /\.arrive$/.test(o.text) ? `arrive in ${where}.` : `head to ${where}.`;
 }
 

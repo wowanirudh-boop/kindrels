@@ -57,6 +57,20 @@ export function gameGoalData(
 }
 
 /** The goal for the game as it stands, with the player in `here`. */
-export function gameGoal(g: SliceGame, data: GoalData, here: RegionId | 'hub' | undefined): Goal {
-  return currentGoal({ flags: g.flags.get(), world: g.world.get(), hasPartner: g.hasStarter(), here }, data);
+export function gameGoal(
+  g: SliceGame,
+  data: GoalData,
+  here: RegionId | 'hub' | undefined,
+  areaId?: string,
+): Goal {
+  return currentGoal(
+    {
+      flags: g.flags.get(),
+      world: g.world.get(),
+      hasPartner: g.hasStarter(),
+      here,
+      ...(areaId !== undefined ? { areaId } : {}),
+    },
+    data,
+  );
 }

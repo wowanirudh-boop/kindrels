@@ -53,6 +53,11 @@ export interface HallReadiness {
   noEffect?: readonly TypeId[];
   /** Items the master's battle allows (the hall preset's cap), when capped. */
   itemCap?: number;
+  /**
+   * The hall town's name when a loss would not wake the player there (its mending house not yet
+   * the respawn point; speedrun-terrace: a whiteout sent the player back a town).
+   */
+  wakeElsewhere?: string;
 }
 
 /** A type id as a word: `metal` → `Metal`. */
@@ -157,14 +162,23 @@ export function hallCareLine(r: Pick<HallReadiness, 'itemCap'>): string {
   return `The hall steward heals your team after each win against the hall’s other trainers.${items}`;
 }
 
+/** The reminder to visit the town's mending house, when a loss would wake the player elsewhere. */
+export function wakeLine(r: Pick<HallReadiness, 'wakeElsewhere'>): string | null {
+  return r.wakeElsewhere
+    ? `If you lose, you wake at the last mending house you visited. Visit the one in ${r.wakeElsewhere} first to wake up here.`
+    : null;
+}
+
 /** The lobby's lines on entering a hall whose crest is not yet won. */
 export function lobbyLines(r: HallReadiness, places: readonly string[]): string[] {
   const m = matchupLine(r);
+  const wake = wakeLine(r);
   return [
     `${r.hall}. ${readinessLine(r)}${m ? ` ${m}` : ''}`,
     eligibilityLine(r),
     ...shortHandedLines(r, places),
     `${JUNIOR_RULE} ${hallCareLine(r)}`,
+    ...(wake ? [wake] : []),
   ];
 }
 
@@ -207,3 +221,10 @@ function listOf(xs: readonly string[]): string {
   if (xs.length <= 1) return xs.join('');
   return `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`;
 }
+
+/**
+ * Said with the first crest ever won (speedrun-terrace: evolution, the biggest power jump, was
+ * easy to miss).
+ */
+export const FIRST_CREST_EVOLVE_TIP =
+  'Tip: evolving is the biggest jump in strength. A Kindrel with enough EP shows “Can evolve” in Menu, Party: open it to evolve.';

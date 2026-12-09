@@ -814,7 +814,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         extras: () => storyPlay.menuExtras(),
         goal: () => {
           const at = standing();
-          const goal = gameGoal(g, goalData, regionOf(at.areaId));
+          const goal = gameGoal(g, goalData, regionOf(at.areaId), at.areaId);
           const way = goal.target ? wayTo(at, goal.target) : null;
           return way ? { ...goal, way } : goal;
         },

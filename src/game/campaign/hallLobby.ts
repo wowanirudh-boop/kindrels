@@ -66,11 +66,38 @@ export function gameHallReadiness(g: SliceGame, hall: HallDef, areaName?: string
     g.stored(),
   );
   const cap = KIND_RULES.hall.itemPolicy;
+  const town = hallTown(hall);
+  const wakeElsewhere =
+    town && !isUnder(String(g.world.get().respawn), town.id) ? { wakeElsewhere: town.name } : {};
   return {
     ...r,
+    ...wakeElsewhere,
     ...(r.mainType ? typeMatchups(g.db.typeChart, r.mainType) : {}),
     ...(cap.kind === 'capped' ? { itemCap: cap.perBattle } : {}),
   };
+}
+
+/** `areaId` is the town or one of its buildings (`<town>-mending-house`). */
+function isUnder(areaId: string, town: string): boolean {
+  return areaId === town || areaId.startsWith(`${town}-`);
+}
+
+/** The town a hall's door opens on, when that town has a mending house; else undefined. */
+const towns = new Map<string, { id: string; name: string } | undefined>();
+export function hallTown(hall: Pick<HallDef, 'areaId'>): { id: string; name: string } | undefined {
+  const key = String(hall.areaId);
+  if (towns.has(key)) return towns.get(key);
+  const t = findHallTown(key);
+  towns.set(key, t);
+  return t;
+}
+
+function findHallTown(hallArea: string): { id: string; name: string } | undefined {
+  const areas = contentAreaSources();
+  const src = areas.get(hallArea) as { warps?: readonly { to?: { areaId?: string } }[] } | undefined;
+  const id = src?.warps?.find((w) => w.to?.areaId)?.to?.areaId;
+  if (!id || !areas.has(`${id}-mending-house`)) return undefined;
+  return { id, name: areas.get(id)?.name ?? id };
 }
 
 /** Attack types that do 2× or more to `t`, and those with no effect on it, in type order. */

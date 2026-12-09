@@ -30,6 +30,7 @@ import { registerTrainers } from '../world/render/actors/stage';
 import { trainerInfo } from '../world/render/actors/trainerIndex';
 import { deskTriggers, registerDesk } from './desk';
 import { gradeHallWin, gradeLines, hallGradeFlag, hallTeamTop, recommendedLine } from './hallGrade';
+import { FIRST_CREST_EVOLVE_TIP } from './hallGuidance';
 import {
   confirmShortHanded,
   gameHallReadiness,
@@ -169,6 +170,8 @@ export function registerHallCommand(d: CampaignDeps): void {
       ui.toast(walletDeltaText(before, g.marks()) ?? `+${graded.bonus} marks`);
     }
     await ui.say(undefined, gradeLines(graded));
+    // The first crest of the game: evolution, the biggest power jump (track FIX-GUIDANCE).
+    if (crestCount(g.flags.get()) === 1) await ui.say(undefined, [FIRST_CREST_EVOLVE_TIP]);
     await giveCrestManuals(d, speaker);
     if (hallsComplete(g.flags.get(), hall.regionId)) {
       const venue = regionPack(hall.regionId)?.def.venueArea;

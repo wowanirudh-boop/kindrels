@@ -23,6 +23,7 @@ import {
   SHORT_HANDED_LEAVE,
   SHORT_HANDED_OPTIONS,
   shortHanded,
+  wakeLine,
 } from '../../../src/game/campaign/hallGuidance';
 import {
   catchPlaces,
@@ -30,12 +31,13 @@ import {
   gameHallReadiness,
   HALL_LOBBY_COMMAND,
   hallLobbyTriggers,
+  hallTown,
   registerHallLobby,
 } from '../../../src/game/campaign/hallLobby';
 import { hallDef, hallWonFlag } from '../../../src/game/campaign/halls';
 import { allHalls } from '../../../src/game/campaign/regions';
 import { createSliceSaveSystem, SliceGame } from '../../../src/game/slice/game';
-import { currentGoal, type GoalData } from '../../../src/game/story/goal';
+import { currentGoal, type GoalData, storyStep } from '../../../src/game/story/goal';
 import { createMemoryStorage } from '../../../src/platform/storage';
 
 const IRON = 'iron-capital' as RegionId;
@@ -156,7 +158,7 @@ describe('the lobby', () => {
     ).toBe(true);
     expect(lines[1]).toBe('Only Kindrels caught in the Iron Capital may battle the master: you have 1.');
     expect(lines.some((l) => l.startsWith('Warning:'))).toBe(true);
-    expect(lines.at(-1)).toBe(
+    expect(lines).toContain(
       `${JUNIOR_RULE} The hall steward heals your team after each win against the hall’s other trainers. In the master’s battle you may use at most 2 items.`,
     );
     // Short-handed: it says it again on the next entry; once enough, only the first entry speaks.
@@ -266,5 +268,41 @@ describe('the type warning, the leave offer and the loss words', () => {
     expect(lines[0]).toContain('give far more XP than wild Kindrels');
     expect(lines[1]).toMatch(/^Strong against Metal: /);
     expect(lines[2]).toMatch(/^And catch more in the Iron Capital: only 1 of yours may battle me/);
+  });
+});
+
+describe('speedrun-terrace follow-ups', () => {
+  it('reminds the player to visit the hall town mending house until it is the respawn point', () => {
+    const g = newGame();
+    const hall = allHalls().find((h) => String(h.areaId) === 'mistcloister-hall') as HallDef;
+    expect(hallTown(hall)?.id).toBe('mistcloister');
+    g.world.set({ ...g.world.get(), respawn: 'barleygate-mending-house' as never });
+    const r = gameHallReadiness(g, hall);
+    expect(r.wakeElsewhere).toBe(hallTown(hall)?.name);
+    expect(lobbyLines(r, []).at(-1)).toBe(wakeLine(r));
+    g.world.set({ ...g.world.get(), respawn: 'mistcloister-mending-house' as never });
+    expect(gameHallReadiness(g, hall).wakeElsewhere).toBeUndefined();
+  });
+
+  it('a story side goal reads "you are in" once the player stands there', () => {
+    const objectives = [
+      {
+        id: 'o',
+        scope: IRON,
+        when: 'true',
+        done: 'never-set',
+        text: 'objective.x.keepers',
+        at: 'old-quarter',
+      },
+    ];
+    const d = {
+      areaName: (id: string) => (id === 'old-quarter' ? 'Old Quarter' : undefined),
+      objectives: () => objectives,
+    } as unknown as GoalData;
+    const s = { flags: {}, world: {}, hasPartner: true, here: IRON } as never;
+    expect(storyStep(s, d, IRON)).toBe('head to Old Quarter.');
+    expect(storyStep({ ...(s as object), areaId: 'old-quarter' } as never, d, IRON)).toBe(
+      'you are in Old Quarter: talk to the people here.',
+    );
   });
 });

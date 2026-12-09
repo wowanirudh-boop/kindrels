@@ -20,6 +20,12 @@ Done here:
 - Hall care (tidewater 2, first-wilds 2): the lobby says the steward heals after each junior win and the master's battle allows at most 2 items.
 - Roster rule (first-wilds 1): count in the lobby and before the challenge; short-handed, "Challenge the master anyway?" (Challenge now / Not yet).
 
+speedrun-terrace (done here):
+- Side goal (1): a story step whose place the player already stands in reads "you are in <place>: talk to the people here" instead of "head to <place>".
+- Settling (2): the "Settling in" first-use note shows the first time the Switch button is locked by it (after a faint too).
+- Wake town (3): the hall lobby says "If you lose, you wake at the last mending house you visited. Visit the one in <town> first to wake up here." while the hall town's mending house is not the respawn point. Said in the lobby rather than on entering the town (towns are TOWNLIFE's); the rule itself is the owner's question.
+- Evolution (4): the first crest of the game adds "Tip: evolving is the biggest jump in strength…" after the crest grade.
+
 Belongs to other tracks (the reply to the integrator session could not be sent: it needs a trusted device):
 - fjord 1, fjord 2, tidewater 3, tidewater 4, first-wilds 3: tracker path, direction, step count and "Right here" text (FIX-PROGRESS).
 - fjord 3, the mid-road Hut mender is never signposted: TOWNLIFE-* or FIX-PROGRESS.
