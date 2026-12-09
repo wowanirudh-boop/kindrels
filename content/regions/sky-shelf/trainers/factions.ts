@@ -19,8 +19,8 @@ import {
   rivalId,
   type TrainerId,
 } from '../../../../src/contracts/ids';
-import type { TrainerDef } from '../../../../src/contracts/trainer';
-import { area, member, type TrainerPlacement, tid, trainer } from './common';
+import type { TrainerDef, TrainerPlan } from '../../../../src/contracts/trainer';
+import { area, call, fam, kitted, member, mv, type TrainerPlacement, tid, trainer } from './common';
 
 export const ASCENDANCY: FactionId = factionId('ascendancy');
 export const DOMINION: FactionId = factionId('dominion');
@@ -80,7 +80,7 @@ const asc = (
   team: ReturnType<typeof member>[],
   intro: string,
   defeat: string,
-  extra: { format?: BattleFormat; classId?: string; aiProfile?: string } = {},
+  extra: { format?: BattleFormat; classId?: string; aiProfile?: string; plan?: TrainerPlan } = {},
 ): TrainerDef =>
   trainer({
     id,
@@ -96,6 +96,7 @@ const asc = (
     factionId: ASCENDANCY,
     ...(extra.format !== undefined ? { format: extra.format } : {}),
     ...(extra.classId !== undefined ? { classId: extra.classId } : {}),
+    ...(extra.plan !== undefined ? { plan: extra.plan } : {}),
   });
 
 const dom = (
@@ -108,7 +109,7 @@ const dom = (
   team: ReturnType<typeof member>[],
   intro: string,
   defeat: string,
-  extra: { classId?: string } = {},
+  extra: { classId?: string; aiProfile?: string; plan?: TrainerPlan } = {},
 ): TrainerDef =>
   trainer({
     id,
@@ -117,13 +118,14 @@ const dom = (
     role,
     relLevel: rel,
     storyPos: story,
-    aiProfile: 'strategist',
+    aiProfile: extra.aiProfile ?? 'strategist',
     members: team,
     intro,
     defeat,
     factionId: DOMINION,
     format: 'doubles',
     ...(extra.classId !== undefined ? { classId: extra.classId } : {}),
+    ...(extra.plan !== undefined ? { plan: extra.plan } : {}),
   });
 
 // ---- The Ascendancy: the Lattice Works and the hollow core ----
@@ -227,10 +229,26 @@ const PROVOST = asc(
   'factionAdmin',
   [600, 640],
   640,
-  [member('ponderlet'), member('pinnabud'), member('pugstilt'), member('pebblume'), member('pendusk')],
+  [
+    kitted('prowlasp', ['drowsy-pollen', 'rot-crush', 'guard-breaker', 'steady-breath'], {
+      item: 'poison-charm',
+    }),
+    kitted('pinnabud', ['drowsy-pollen', 'verdant-siphon', 'talon-dive', 'steady-breath']),
+    kitted('tenebrit', ['venom-dose', 'goad', 'corroding-claw', 'gloom-pulse']),
+    kitted('itchspin', ['venom-dose', 'drowsy-pollen', 'rot-crush', 'crag-crash'], { form: 'itchweaver' }),
+  ],
   'Every Kindrel in this hall was given a better body. You only came to take that away.',
   'Better bodies, blank eyes. Perhaps you have a point. I will not say so twice.',
-  { classId: 'combat-specialist', aiProfile: 'aggressor' },
+  {
+    classId: 'combat-specialist',
+    aiProfile: 'defensive',
+    plan: {
+      archetype: 'stall',
+      lead: fam('prowlasp'),
+      keyMoves: mv('drowsy-pollen', 'venom-dose', 'steady-breath'),
+      counter: 'Cure and pivot: Recover clears sleep and venom; switch out of a lost matchup.',
+    },
+  },
 );
 const STRAND = asc(
   'sky-shelf-asc-strand',
@@ -240,16 +258,23 @@ const STRAND = asc(
   [680, 720],
   700,
   [
-    member('ponderlet'),
-    member('poxpuff'),
-    member('purlgob'),
-    member('pugstilt'),
-    member('rheokit', 'rheostorm'),
-    member('pebblume'),
+    kitted('ponderlet', ['skyrend-dive', 'telekinetic-slam', 'vortex-lance', 'quick-step']),
+    kitted('pugstilt', ['mountain-breaker', 'crag-crash', 'second-wind', 'iron-stance']),
+    kitted('pebblume', ['pulsar-burst', 'radiant-rush', 'crystal-ray', 'quick-step']),
+    kitted('purlgob', ['riptide-rush', 'crystal-ray', 'tidal-mend', 'rain-chant']),
   ],
   'Your professor and I asked the same question. She stopped asking. I did not.',
   'Brittle, yes. Blank, sometimes. I thought we could fix that later. I was wrong about later.',
-  { classId: 'artificer', aiProfile: 'strategist' },
+  {
+    classId: 'artificer',
+    aiProfile: 'strategist',
+    plan: {
+      archetype: 'callDriven',
+      lead: fam('ponderlet'),
+      keyCalls: [call('brace'), call('disrupt'), call('focus')],
+      counter: 'Spend his Call points: bait the Brace with a light hit, save your Calls for the big turn.',
+    },
+  },
 );
 
 // ---- The Dominion: the lift engines ----
@@ -282,10 +307,29 @@ const ENGINE_CAPTAIN = dom(
   'factionAdmin',
   [720, 760],
   740,
-  [member('rimspark'), member('riftspin'), member('rockpika'), member('hailcub')],
+  [
+    kitted('rimspark', ['storm-call', 'arc-lance', 'monolith-drop', 'jolt-dash']),
+    kitted('jagscale', ['bulwark-plating', 'monolith-drop', 'arc-lance', 'crag-crash'], {
+      form: 'jagbastion',
+    }),
+    kitted('tinsbill', ['arc-lance', 'surge-ram', 'radiant-rush', 'radiant-mend']),
+    kitted('hailcub', ['monolith-drop', 'bolide-crash', 'hold-fast', 'crystal-ray']),
+    kitted('riftspin', ['storm-call', 'arc-lance', 'locust-storm', 'dawn-ray'], { item: 'focus-prism' }),
+    kitted('rockpika', ['crystal-ward', 'monolith-drop', 'crag-crash', 'glacier-glide']),
+  ],
   'The Marshal holds these engines. I hold them for him. Two of you changes nothing.',
   'Report it as you like. The Marshal plans for losses.',
-  { classId: 'tactician' },
+  {
+    classId: 'tactician',
+    aiProfile: 'opportunist',
+    plan: {
+      archetype: 'doublesSynergy',
+      lead: fam('rimspark'),
+      keyMoves: mv('storm-call', 'bulwark-plating', 'crystal-ward', 'radiant-mend'),
+      keyCalls: [call('coordinate')],
+      counter: 'Break the engine: knock out the storm caller first, or guard until the storm ends.',
+    },
+  },
 );
 
 export const SKY_SHELF_FACTION_TRAINERS: readonly TrainerDef[] = [

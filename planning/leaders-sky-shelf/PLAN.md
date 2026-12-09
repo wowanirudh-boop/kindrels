@@ -8,57 +8,51 @@ plan. The player should win by understanding, not by bigger numbers or grinding.
 Scope: `content/regions/sky-shelf/trainers/` (halls, factions, championship), the five hall areas,
 new files (`world/hall-trials.ts`, the region's skill-gap harness and test) and this folder.
 
-## How "today" was measured
+## How it is measured
 
-The region's own skill-gap harness (`tests/sim/regions/sky-shelf/skillGap.ts`) plays each leader at
-k = 5 (the curve plays Sky Shelf at k = 5), Normal, against the balance harness's player: eight
-families from the regions played so far, at the leader's top band position, built like a story
-trainer (kit and talents by k), one heal item, every Call of the format. Only the player's AI tier
-changes:
+Two harnesses, both run at k = 5 (Sky Shelf is the first advanced region; the curve plays it
+at k = 5), Normal difficulty, the player at the leader's top band position:
 
-| Player | AI tier | What it does |
-|---|---|---|
-| masher | 1, Basic | The best expected damage every turn; never switches by choice; no setup, no status, no cure; Rally only. "Bigger numbers" play. |
-| expert | 3, Expert | The curve's expert persona (curve1's hall target: 87–100%). |
-| smart | 4, Master | Reads and adapts. |
+1. **LEADERS-CORE's skill-gap harness** (`tests/sim/balance/skillGap.ts`, the owner targets).
+   Player team: 6 random families of the regions played so far. Personas: `masher` (strongest
+   expected hit, never switches, no items, Calls or combos), `masherOver` (the masher +5 levels),
+   `smart` (tier 2) and `master` (tier 4). Targets: masher ≤ 25%, master ≥ 70%, and over-levelling
+   helps the masher no more with the plan than without it.
+2. **The curve's expert** (curve1's hall target, expert 87–100%): this region's
+   `tests/sim/regions/sky-shelf/skillGap.ts`, which builds the player as
+   `tools/balance/difficulty.ts` does (8 families, AI tier 3, Calls, one heal item, combos) and
+   passes the leader's plan to its agent.
 
-Baseline (10 battles each, seed 20261209, before this track):
+Before LEADERS-CORE landed, the first measurements used harness 2 with a tier-1 Basic "masher"
+(type-aware, combos allowed). Those numbers are kept in STATUS.md as history; the final ones are
+harness 1's.
 
-| Leader | masher | expert | smart |
-|---|---:|---:|---:|
-| Orla (Starstone) | 100% | 100% | 100% |
-| Ilka (Updraft) | 90% | 100% | 100% |
-| Aldo (Mindforge) | 20% | 70% | 80% |
-| Marit (Twinstep) | 20% | 40% | 40% |
-| Wyn (Wyrmrest) | 90% | 100% | 100% |
-| Liesl (provost) | 80% | 100% | 100% |
-| Strand (Ascendancy head) | 40% | 90% | 100% |
-| Brask (Dominion captain) | 100% | 100% | 100% |
-| Aurel (champion) | 10% | 60% | 80% |
+### Baseline (LEADERS-CORE harness, 12 battles each, seed 20261209, before this track's teams)
 
-**Honest reading.** Five of nine leaders lose to a player who only mashes its strongest attack:
-their teams are type-themed piles of attacks with one random status move each (the engine's
-level-up moveset), so the only thing they test is raw numbers. Marit and Aurel beat everyone,
-including the smart player, for the same reason in reverse: their numbers are simply higher.
-Nothing in today's data asks the player to understand a plan.
+| Leader | masher | master (tier 4) |
+|---|---:|---:|
+| Orla (Starstone) | 33% | 75% |
+| Ilka (Updraft) | 8% | 58% |
+| Aldo (Mindforge) | 0% | 25% |
+| Marit (Twinstep) | 0% | 17% |
+| Wyn (Wyrmrest) | 42% | 83% |
+| Liesl (provost) | 0% | 83% |
+| Strand (Ascendancy head) | 0% | 33% |
+| Brask (Dominion captain) | 83% | 92% |
+| Aurel (champion) | 0% | 33% |
 
-What the logs show about how battles are won (see STATUS.md for the battles read):
-- A battle is a KO race: two-move combos hit for half a bar or more, so slow plans that spend
-  turns (hazards, status, setup) lose tempo against an attacker unless something protects them.
-- The masher loses to a strong lead it cannot switch away from, and to anything that keeps
-  working while it attacks (statuses it never cures, stat drops it never sheds, a heal it cannot
-  out-damage).
-- The expert wins by guarding (Hold Fast, Brace) to make a leader burn stamina, switching to a
-  resist, curing statuses with Recover, and saving its combo for the opening.
+(Orla's row already used this track's first Starstone team.)
 
-So each plan below has a win condition that beats non-adaptive play, and a counter that the
-expert's and smart player's real tools (guard, Brace, switching, Recover, Disrupt, Focus,
-Withdraw, priority) can find.
+**Honest reading.** Today's teams are type-themed piles of attacks with whatever the level-up
+moveset hands them. Three of them (Wyn, Brask, the first Orla) lose to a player who only mashes
+its strongest attack; five others (Aldo, Marit, Strand, Aurel, Ilka) also beat the careful tier-4
+player more often than not, because their numbers are simply higher. Neither tells the player
+anything about a plan.
 
 ## The plans
 
-One row per leader. Archetypes are distinct across the region's five halls; the three faction
-bosses and the champion use the four remaining archetypes.
+One row per leader. Archetypes (LEADERS-CORE's `PlanArchetype`) are distinct across all nine: weather, speedControl,
+setupSweeper, combo, pivot, stall, callDriven, doublesSynergy and hazards.
 
 | Leader | Today's team, honestly | New archetype and plan | Win condition | Counter-play the player must find | How the trial teaches it |
 |---|---|---|---|---|---|
@@ -67,10 +61,10 @@ bosses and the champion use the four remaining archetypes.
 | **Aldo Kestrel**, Mindforge (psychic and metal), hall 3 | Already strong (masher 20%) but the expert only wins 70%: bulky forms with a heal each. | **Set-up sweeper.** A metal wall raises Bulwark Plating (physical screen); Humseer and Pondrakon boost with Calm Focus behind it and sweep. | A +2 sweeper behind a screen outlasts a player who trades hits. | **Do not let it finish.** Hit the setter before the boosts stack; Disrupt (stamina cost +20, drops a charge) or guard to make it burn stamina; switch to reset your own stat drops. | **The forge clock** (NPC lesson + mini-battle): an apprentice demonstrates a boost loop on a training dummy; the player must win the junior battle within six turns, which rewards attacking before the third boost. |
 | **Marit Tallis**, Twinstep (doubles), hall 4 | Six strong Kindrels in doubles with random combos. Beats even the smart player (40%). | **Combo-driven.** Two pairs built around Coordinate combos (a prep plus an attack from both allies at once). | The coordinated pair lands one huge hit each turn on one target. | **Break the pair.** Focus both of your attacks on one half of the pair; Brace or guard the target the combo is aimed at; Disrupt the partner that sets up. | **The twin steps** (doubles mini-battles): the junior pairs each run one combo; the player sees the combo named before it lands and must answer it. |
 | **Wyn Halloran**, Wyrmrest (dragon), hall 5 | Six dragons with level-up moves; the masher wins 90%. | **Pivoting.** A dragon–metal core (Lindhelm, Jaspermaw, Threndrake) switches on the predicted hit; each switch-in arrives on a resisted move and hits back. | The player's strongest move keeps landing on the wrong target. | **Read the pivot.** Analyse to see their moves; pick coverage that hurts both halves of the core; use priority or a guard to punish the switch. | **Wyn's mirror** (NPC lesson): a warden explains the dragon-metal pivot; the floor has two doors and a guard who always steps to the door you look at. |
-| **Liesl Varga**, provost of the Lattice Works (faction admin) | Five forced-evolution attackers. Masher 80%. | **Stall and status.** Venom, burn and sleep from the laboratory's Kindrels, a heal on each, a wall that outlasts. | Statuses the player never cures wear a team down while she heals. | **Cure and pivot.** Recover (the Call cures), switch out of a lost matchup, keep a status-immune or bulky answer. | Not a hall: the laboratory's grunts before her each inflict one status, and a lab note explains Recover. |
-| **Dr Severin Strand**, head of the academy (faction leader) | Six forced-evolution attackers. Masher 40%. | **Call-driven.** Strand's plan runs on Calls: Brace on the hit he expects, Focus on his big low-accuracy finishers, Disrupt on the player's setup. | His Calls make every exchange tilt his way. | **Spend his CP.** Bait the Brace with a weak hit, Disrupt his charged finisher, keep your own CP for the turn that matters. | Not a hall: the provost's battle and lab notes come first. |
-| **Odo Brask**, Dominion engine captain (faction admin, doubles) | Four rock and electric Kindrels. Masher 100%. | **Entry hazards (doubles).** Rockpika and Hailcrater lay Shard Scatter and jagged ground while Riftloom and Rimspark hold the line; every replacement pays. | The player's whole party bleeds on entry. | **Don't feed the floor.** Fliers and Kite Feathers ignore caltrops; KO the setters first; switch less. | Not a hall: the engine crew before him lays the first shards. |
-| **Aurel Vance**, champion | Six final forms; beats the expert 40% of the time on numbers alone. | **Doubles-free synergy: the full shelf.** A team that uses each hall's lesson in turn (weather, speed, setup, pivot) behind a Withdraw-driven pivot core. | Whatever the player has not learned, Aurel uses. | Everything the halls taught. | The championship itself. |
+| **Liesl Varga**, provost of the Lattice Works (faction admin) | Five forced-evolution attackers; nothing to read. | **Stall and status.** Venom, burn and sleep from the laboratory's Kindrels, a heal on each, a wall that outlasts. | Statuses the player never cures wear a team down while she heals. | **Cure and pivot.** Recover (the Call cures), switch out of a lost matchup, keep a status-immune or bulky answer. | Not a hall: the laboratory's grunts before her each inflict one status, and a lab note explains Recover. |
+| **Dr Severin Strand**, head of the academy (faction leader) | Six forced-evolution attackers; beat the tier-4 player two times in three. | **Call-driven.** Strand's plan runs on Calls: Brace on the hit he expects, Focus on his big low-accuracy finishers, Disrupt on the player's setup. | His Calls make every exchange tilt his way. | **Spend his CP.** Bait the Brace with a weak hit, Disrupt his charged finisher, keep your own CP for the turn that matters. | Not a hall: the provost's battle and lab notes come first. |
+| **Odo Brask**, Dominion engine captain (faction admin, doubles) | Four rock and electric Kindrels; loses to the masher. | **Doubles synergy.** A Storm Call setter beside electric partners (storm: electric never misses, ×1.2) and rock walls with screens; the Dominion drills Coordinate. | Storm-sure electric hits on both foes while a wall screens. | **Break the engine:** knock out the storm setter first, or guard until the storm ends; focus one target. | Not a hall: the engine crew's doubles battle before him shows the pairing. |
+| **Aurel Vance**, champion | Six final forms; beats the tier-4 player two times in three on numbers alone. | **Entry hazards.** Shard Scatter and jagged ground from the lead, then a pivoting team that forces switches: every switch-in bleeds. | The player's switching, the skill every hall taught, becomes the cost. | **Switch less and lead strong:** knock out the setter, then trade one for one; floaters ignore caltrops. | The championship itself. |
 
 Hall trainers build up to the leader's plan: each hall's three juniors use one piece of the
 master's plan each (the setter, the user, the full loop), so the player meets the plan in parts

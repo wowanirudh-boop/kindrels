@@ -11,7 +11,7 @@
  * catalog; each councillor has a theme, and together they cover the shelf's climates.
  */
 import type { TrainerDef } from '../../../../src/contracts/trainer';
-import { type EntrantTierName, member, trainer } from './common';
+import { type EntrantTierName, fam, kitted, member, mv, trainer } from './common';
 import { SKY_SHELF_HALL_JUNIORS, SKY_SHELF_HALL_MASTERS } from './halls';
 import { SKY_SHELF_ROUTE_TRAINERS } from './routes';
 
@@ -117,15 +117,24 @@ export const SKY_SHELF_CHAMPION: TrainerDef = trainer({
   relLevel: [930, 930],
   storyPos: STORY,
   classId: 'beastmaster',
-  aiProfile: 'adaptive',
-  archetype: 'sky-balance',
+  aiProfile: 'strategist',
+  archetype: 'sky-hazards',
+  plan: {
+    archetype: 'hazards',
+    lead: fam('rockpika'),
+    keyMoves: mv('shard-scatter', 'jagged-ground'),
+    switchRule: 'pivot',
+    counter: 'Switch less and lead strong: knock out the setter, then trade one for one.',
+  },
   members: [
-    member('rushpip', 'rushgale'),
-    member('ponderlet'),
-    member('pebblume'),
-    member('pugstilt'),
-    member('purlgob'),
-    member('pinnabud'),
+    kitted('rockpika', ['shard-scatter', 'monolith-drop', 'frost-lance', 'glacier-glide']),
+    kitted('rubbun', ['jagged-ground', 'tremor-stomp', 'crag-crash', 'quick-step']),
+    kitted('purlgob', ['riptide-rush', 'crystal-ray', 'tidal-mend', 'steady-breath']),
+    kitted('jotquoll', ['jagged-ground', 'pulsar-burst', 'bedrock-pulse', 'quick-step']),
+    kitted('oozeskip', ['jagged-ground', 'riptide-rush', 'bedrock-pulse', 'hold-fast'], {
+      form: 'oozebarrow',
+    }),
+    kitted('cragpup', ['shard-scatter', 'monolith-drop', 'crag-crash', 'magnetic-lance']),
   ],
   intro: 'I was a lift warden before I was a champion. I still check the cables every morning. Let us begin.',
   defeat: 'The shelf has a new name to remember. Well fought, champion.',
