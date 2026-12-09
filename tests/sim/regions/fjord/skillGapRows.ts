@@ -1,6 +1,6 @@
 /**
  * The Fjord Isles' leaders against the owner's skill targets (track LEADERS-fjord; owner decision
- * 2026-12-09 "1+2", hall masters field eight per GDD v0.71), with LEADERS-CORE's harness and the
+ * 2026-12-09 "1+2", hall masters field 3, 3, 6, 6, 8, 8 per GDD v0.72), with LEADERS-CORE's harness and the
  * integrator's convention (party of 8; k = 3; 30 battles per row; seed 20261209):
  * - tier 4 with a counter-picked team (`master@counter`) wins at least 70% (80% at hall 1);
  * - the masher with a random team wins at most 25% (50% at hall 1);
@@ -35,9 +35,13 @@ export const MISSES = {
     'fjord-hall-northsound-master',
     FJORD_CHAMPION.id as string,
   ],
-  masher: ['fjord-hall-harrow-master', 'fjord-hall-beaconholm-master'],
-  curveExpert: [
+  masher: [
+    'fjord-hall-harrow-master',
     'fjord-hall-pinecrest-master',
+    'fjord-hall-windroost-master',
+    'fjord-hall-beaconholm-master',
+  ],
+  curveExpert: [
     'fjord-hall-windroost-master',
     'fjord-hall-beaconholm-master',
     'fjord-hall-steamholt-master',
