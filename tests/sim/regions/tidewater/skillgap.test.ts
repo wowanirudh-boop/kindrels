@@ -29,8 +29,8 @@ const LEADERS = [
 ] as const;
 
 /**
- * Leaders that miss the tier-4 target since every master fields eight (GDD v0.71), pinned as known
- * misses (integrator, 2026-12-09); rates in STATUS.md. Vane: 63% over 40 runs.
+ * Leaders that miss the tier-4 target at their GDD v0.72 size, pinned as known misses (integrator,
+ * 2026-12-09); rates in STATUS.md. Vane (three Kindrels, doubles): 33% over 40 runs at k 0.
  */
 const MISSES = ['tidewater-master-vane'] as const;
 

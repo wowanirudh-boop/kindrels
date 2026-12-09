@@ -13,7 +13,50 @@ Plan and per-leader design: [PLAN.md](PLAN.md). Decisions: `planning/DECISIONS.m
 - **Hall trials** (`content/regions/tidewater/world/hall-trials.ts`): a trial guide inside each hall door explains the master's plan and asks how to beat it; the right answer sets `tidewater-trial-<area>-passed`. One import and one spread in `world/scripts.ts`; one NPC object per hall area file. The hall trainers' lines now name a piece of the counter.
 - **Skill-gap harness of this track** (`tests/sim/regions/tidewater/skillgap.ts`) and a CI pin (`skillgap.test.ts`); LEADERS-CORE's harness used for the final numbers below.
 
-## Hall masters field eight (GDD v0.71, owner decision, 2026-12-09)
+## Hall masters grow through the region: 3, 3, 6, 6, 8, 8 (GDD v0.72, owner decision, 2026-12-09)
+
+Merged `claude/integ-w37` (00d327fb). v0.72 replaces v0.71's eight. Tidewater's masters now field, in hall order:
+
+| Master | Size | Team (plan core first) |
+|---|---:|---|
+| Garrow (Stiltmoor) | 3 | bullfry (lead, Tide Pull), nookfern (win condition, Sticky Sap and Burnish), bobspin |
+| Vane (Upriver Mill, doubles) | 3 | bullfry (guard), charlug (striker, Kindle), bilgewig (guard) |
+| Pask (Lantern Market) | 6 | cymbolt (lead), tanglevolt, tinsbill, revclick, cablefry (Static Hum), flitglow |
+| Quayle (Saltreach) | 6 | spurbrawl (lead), chimarrow, bowreed, coronip, nettlepuff, bilgewig |
+| Kerrow (Headwater) | 8 | as under v0.71 |
+| Wickett (Cinderfen) | 8 | as under v0.71 |
+
+- Every plan keeps its lead, win condition and key pieces; both three-member plans still work (speed control: two Speed droppers and the Burnish win condition; guard and strike: two guards and a striker).
+- Garrow returns as a championship entrant again (three members, all catalog-safe); Merle goes back to being a route trainer only.
+- Pask's sixth is Flitglow: Lampip, picked first, is now over its family cap (23 against 22, after other regions' additions).
+- Repetition: Tidewater stays at 70 overlapping teams (the baseline); no family over its cap.
+- Levels on the ladder's default spread; no compensating change. The k 0 first-leg cut no longer changes Garrow (he fields three anyway).
+
+### Measurements (40 runs each, k 0 Normal unless stated)
+
+| Master (size) | Tier 4, counter-picked team (≥ 70%) | Masher, random party of 8 (reported) | Difficulty curve, expert, per try |
+|---|---:|---:|---:|
+| Garrow (3) | 100% | 100% | 100% |
+| Garrow (3), k 1 | 100% | 100% | |
+| Vane (3) | **33% (misses; pinned `it.fails`)** | 35% | 75% |
+| Vane (3), k 1 | 100% | 70% | |
+| Pask (6) | 80% | 10% | **28%** |
+| Quayle (6) | 100% | 75% | 93% |
+| Kerrow (8) | 100% | 55% | 85% |
+| Wickett (8) | 100% | 68% | 90% |
+
+Teague (faction boss) and Sallow (champion) keep their sizes and are not re-measured.
+
+- **Vane misses the tier-4 target at k 0** with three members in doubles (33%); at k 1 it is 100%. Pinned with `it.fails` in `skillgap.test.ts`. Nothing tuned.
+- **Pask's expert curve rate is 28% per try**, below curve1's band (87–100% within two tries, about 64% per try). Tier 4 with a counter team wins 80%. Reported; nothing tuned.
+- **No-grind passes** (6 of 6): natural play reaches Headwater at 32 (limit 33), Masterful unchanged. The v0.71 conflict reported below is gone.
+
+### Shared checks not yet on v0.72
+
+- **`HALL_LEADER_TEAM_MIN` is still 4** in `src/engine/halls/halls.ts` (LEADERS-CORE's), so the halls engine's region check rejects Stiltmoor's and Upriver Mill's declared size of three. `tests/sim/regions/tidewater/trainers.test.ts` ("passes the halls engine's region checks") fails on this until the minimum is three. The data declares the true size rather than four.
+- **`tests/sim/trainers/hall-masters-eight.test.ts`** still expects eight; Tidewater stays in its `PINNED` list (its known-miss case still fails, as it should) until LEADERS-CORE moves it to the v0.72 sizes.
+
+## Superseded: hall masters field eight (GDD v0.71)
 
 Merged `claude/integ-w37` (7b6d0714). Every Tidewater master now fields exactly eight; levels stay on the ladder (default spread, no added offsets); the plan members keep their places; hall trainers and route trainers keep their sizes; the k 0 first-leg ease is unchanged (Garrow is cut to three at k 0 Casual/Normal).
 
