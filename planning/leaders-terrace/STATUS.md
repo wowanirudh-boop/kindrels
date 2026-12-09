@@ -147,9 +147,9 @@ The content is in `content/regions/terrace/trainers/difficulty.ts`. The masters,
 | Marta Selkirk | fodderpip → fellstride |
 | Sorrel Vane | ignitad → oldbrowse (Battle Cry) |
 | Ruta Kell | delfkid → rockpika |
-| Wil Harrow | draftkite → fenstilt as fengale (air) |
+| Wil Harrow | firnfinch → fenstilt as fengale (air; v0.77 raised draftwyrm past fengale) |
 | Hesper Coale | **none**: every Terrace fire family is already on her eight, and the other fire form (impkin as impcinder) belongs to a family over the 12-trainer cap |
-| Corin Vasque | tuskpup → fissurefang; irnscute → oldbrowse (same offsets) |
+| Corin Vasque | tuskpup → rockpika; irnscute → oldbrowse (same offsets) |
 | Halvard Ness | fellstride → oldbrowse |
 | Tomas Hallin | tombcarp → oldbrowse |
 
@@ -217,3 +217,61 @@ Terrace's own and the shared ladder, repetition and champion tests pass on all f
 `npm run check` after the Hard Saltstair fix: lint, layers, purity and name scan pass. Tests: 5940 passed, 54 expected failures, 4 failed. All four fail the same way on the integ-w38 base without this change, so none is Terrace's:
 - repetition on Master: outcrag at 15;
 - Fjord, Sky Shelf and Tidewater difficulty repetition: nettlepuff at 18 with their staged content, against its baseline of 17.
+
+## GDD v0.77 (final forms 500–549; no never-evolving final before the third hall)
+
+Merged `claude/integ-w39` (f6bdb6f3).
+
+### Never-evolving finals before hall 3 (Stepvale and Mistcloister legs)
+
+**Trainers, on every difficulty** (same type, not final):
+- Wen: aurapuff → illumite.
+- Kasha: fellstride → fodderpip.
+- Oden: tombcarp → inkwisp.
+- Anouk: fanemoth and fifecada → leamling and lycespin.
+- Gert: ridgetusk → drumspade.
+- Teodor: lockantler → dingwhelk.
+- Dena (Continuum): aurapuff → hauntmite.
+- Junior Ama: asterfist → dimnook, which also becomes her plan's win condition.
+- Stepvale's Hard alternate: now ryefawn, not fellstride (it must stay unevolved at hall 1).
+- Mistcloister's Master extra: now dynaflit, not ferrumble.
+
+**Wild:**
+- fifecada, lockantler and ridgetusk moved from the cloudwood ferns to the monastery cellar galleries (forest, after hall 2).
+- fellstride left the prayer-flag ridge; it stays at the glacier lake shore.
+
+**Not moved (blocked; needs a ruling or area work):** fanemoth (barley grass), aurapuff (aqueduct shingle), tombcarp and cuspecter (prayer-flag ridge).
+- **Why:** their briefs allow only plains (fanemoth, tombcarp, cuspecter) or coast (aurapuff), and the Terrace has no plains or coast habitat after hall 2. Ropehang is a plains town with no walking habitat.
+- **Why not replace them:** each is caught wild (`obtain: wild`) and has no other slot, so removing it would fail the catalog's obtainability check.
+- **Options:**
+  - add a plains habitat zone to a later area (an area-file change, TOWNLIFE-terrace's files);
+  - or change those forms' climates or obtain in the catalog (integrator).
+
+### Alternates after v0.77's raises
+
+| Trainer | New alternate | Why |
+|---|---|---|
+| Wil (Ropehang) | firnfinch → fengale | draftwyrm rose to 532, past fengale's 512 |
+| Corin (Saltstair) | tuskpup → rockpika | tuskboulder rose to 528, past fissurefang |
+
+Every alternate is still stronger than the member it replaces, at the same story stage.
+
+### Cinder's skill gap after v0.77: open (pinned)
+
+| Measure (k = 1, 24 runs) | Masher (random) | Tier 4 (counter) |
+|---|---:|---:|
+| In the hall's standing sun | 0% | 38% |
+| Clear weather (LEADERS-CORE's harness as it is) | 0% | 88% |
+
+- **Why:** v0.77 raised roastork, fumarax and aurapuff into 513–533, so all eight of Cinder's members are now 513–538. Under a permanent sun that wins against the harness's counter team. That team is picked by the type chart alone, so it brings water, which the sun halves; the hall's trial teaches the opposite (lead with rock and terra).
+- **Tried, no fix:**
+  - dropping Kindle from the plan: 38%;
+  - the adaptive, defensive or opportunist profile instead of aggressor: 31–50%;
+  - leaving weather-weakened families out of the counter pick: 63%, and it would change the measurement, so it was reverted.
+- **Not used:** levels, held items or members, which are all off-limits.
+- **CI:** Cinder's case is now an expected failure.
+- **Levers outside this track:**
+  - a weather-aware counter pick in LEADERS-CORE's harness;
+  - a softer hall weather (sun on most days rather than every day), which is an owner question since it changes the hall's rule.
+
+`npx vitest run tests/sim` on this head: every Terrace test passes, with Cinder's case pinned as above. The six failures are other regions' leader and difficulty cases: Canopy, Sky Shelf, Starwell ×3, Iron Capital.

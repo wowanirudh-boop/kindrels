@@ -75,7 +75,7 @@ const ROWS: readonly Row[] = [
     area: 'mistcloister',
     at: [24, 10, 'left'],
     rel: [250, 270],
-    team: ['aurapuff', 'lampip'],
+    team: ['hauntmite', 'lampip'],
     aiProfile: 'attrition',
     intro: 'We only want to understand the Elder. Why does that frighten everyone?',
     defeat: 'Perhaps it should frighten me too.',
