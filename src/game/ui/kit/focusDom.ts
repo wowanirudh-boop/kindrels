@@ -70,6 +70,27 @@ export function focusablesIn(root: ParentNode): Focusable[] {
 /** The focus-stop id of an element, for `FocusLayer.focus`. */
 export const focusId = (el: Element): string | null => el.getAttribute(ATTR);
 
+/** Documents whose last input (pointer or key) is tracked, and what it was. */
+const lastKind = new WeakMap<Document, 'pointer' | 'key'>();
+
+export function trackInputKind(doc: Document): void {
+  if (lastKind.has(doc)) return;
+  lastKind.set(doc, 'key');
+  doc.addEventListener('pointerdown', () => lastKind.set(doc, 'pointer'), true);
+  doc.addEventListener('keydown', () => lastKind.set(doc, 'key'), true);
+}
+
+/**
+ * Whether a layer opening now should show its focus ring at once: it was opened by a key or a
+ * gamepad button, not by a pointer or a tap (FIX-MENUS).
+ */
+export function openedByKeys(fm: FocusManager, doc: Document): boolean {
+  trackInputKind(doc);
+  const device = fm.device();
+  if (device === 'gamepad') return true;
+  return device === 'keyboard' && lastKind.get(doc) !== 'pointer';
+}
+
 /**
  * Opens a focus layer over a DOM subtree. Pointer and Tab focus changes inside it are
  * recorded, so keyboard and gamepad continue from where the player clicked.
@@ -80,7 +101,8 @@ export function domLayer(
   spec: Omit<FocusLayerSpec, 'list'> & { initialEl?: HTMLElement },
 ): FocusLayer {
   const initial = spec.initialEl ? (focusId(spec.initialEl) ?? undefined) : spec.initial;
-  const layer = fm.pushLayer({ ...spec, initial, list: () => focusablesIn(root) });
+  const ring = spec.ring ?? openedByKeys(fm, root.ownerDocument);
+  const layer = fm.pushLayer({ ...spec, initial, ring, list: () => focusablesIn(root) });
   const onFocusIn = (e: FocusEvent) => {
     const el = (e.target as Element | null)?.closest?.(`[${ATTR}]`);
     const id = el && focusId(el);

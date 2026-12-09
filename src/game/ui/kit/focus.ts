@@ -40,6 +40,17 @@ export interface FocusLayerSpec {
   onCancel?(): void;
   /** The id to focus first, if present. */
   initial?: string;
+  /**
+   * Show the focus ring on the first control at once (FIX-MENUS: a menu opened with a key or a
+   * pad button showed no ring until the first arrow press, so players could not see where they were).
+   */
+  ring?: boolean;
+  /**
+   * When no control lies in the pressed direction, step through reading order (wrapping), so every
+   * control stays reachable (default true). False: stay put (the battle panel: Left from Fight
+   * wrapped to the Log, FIX-MENUS).
+   */
+  wrap?: boolean;
 }
 
 export interface FocusLayer {
@@ -85,6 +96,18 @@ export function spatialNext(from: Rect, cands: readonly Rect[], dir: Dir): numbe
     const c = centre(r);
     const along = (horizontal ? c.x - fc.x : c.y - fc.y) * sign;
     if (along <= 1) return;
+    // The candidate's near edge must lie past the source's centre: a wide control (a tab bar) that
+    // spans the source is not "to the right" of it (FIX-MENUS: Right from a Bag item went up to
+    // the tabs instead of across to Use).
+    const near =
+      dir === 'right'
+        ? r.x - fc.x
+        : dir === 'left'
+          ? fc.x - (r.x + r.w)
+          : dir === 'down'
+            ? r.y - fc.y
+            : fc.y - (r.y + r.h);
+    if (near < 0) return;
     const gap = horizontal
       ? Math.max(0, sign > 0 ? r.x - (from.x + from.w) : from.x - (r.x + r.w))
       : Math.max(0, sign > 0 ? r.y - (from.y + from.h) : from.y - (r.y + r.h));
@@ -150,8 +173,13 @@ export class FocusManager {
     if (below) this.current(below)?.blur();
     const first = spec.list();
     const initial = first.find((f) => f.id === spec.initial) ?? first[0];
-    if (initial) this.setFocus(state, initial, this.ring);
+    if (initial) this.setFocus(state, initial, spec.ring ?? this.ring);
     return handle;
+  }
+
+  /** The device the player used last (keyboard, gamepad or touch). */
+  device(): 'keyboard' | 'gamepad' | 'touch' {
+    return this.input.lastDevice();
   }
 
   /** A pointer was used: hide the ring until the next keyboard or gamepad move. */
@@ -224,6 +252,12 @@ export class FocusManager {
       dir,
     );
     let next = others[k];
+    if (!next && s.spec.wrap === false) {
+      // Stay put, but show where the focus is.
+      this.ring = true;
+      cur.focus(true);
+      return;
+    }
     if (!next) {
       // Nothing that way: step through reading order (wrapping), so every control is reachable.
       const delta = dir === 'down' || dir === 'right' ? 1 : -1;

@@ -56,4 +56,25 @@ describe('defaultMoveId (the Fight list focus, FIX2 + PERFBAL)', () => {
       ),
     ).toBe('jab');
   });
+  it('never repeats a status last Move (FIX-MENUS: 0 stamina stalled on Bracing Stance)', () => {
+    expect(defaultMoveId(opts, 'stare')).toBe('gust');
+    expect(
+      defaultMoveId(
+        [
+          { id: 'stare', power: 0 },
+          { id: 'rest', power: 0, rest: true },
+        ],
+        'stare',
+      ),
+    ).toBe('rest');
+  });
+  it('with no affordable damaging Move: Rest before a status Move', () => {
+    expect(
+      defaultMoveId([
+        { id: 'stare', power: 0 },
+        { id: 'rest', power: 0, rest: true },
+      ]),
+    ).toBe('rest');
+    expect(defaultMoveId([{ id: 'rest', power: 0, rest: true }, ...opts])).toBe('gust');
+  });
 });

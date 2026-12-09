@@ -47,6 +47,9 @@ import { openSliceScreen, type SliceShellScreen } from './shellScreens';
 import { className, TRAINER_PANEL_CSS, trainerPanel } from './trainerPanel';
 import { walletWatcher } from './walletToast';
 
+/** After Escape closes the menu, an Escape within this time does not reopen it (ms). */
+export const MENU_REOPEN_GUARD_MS = 600;
+
 export interface MenuDeps {
   game: SliceGame;
   /** True while the world is busy (a dialogue, a battle, a script): no menu then. */
@@ -203,6 +206,12 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
     dialog = null;
     refreshBar();
   };
+  /** When Cancel last closed the menu (see `open`). */
+  let cancelClosedAt = Number.NEGATIVE_INFINITY;
+  const cancelClose = () => {
+    cancelClosedAt = performance.now();
+    close();
+  };
 
   const show = (title: string, body: Node, back: (() => void) | null, initial?: HTMLElement | null) => {
     dialog?.close();
@@ -210,7 +219,7 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
       title,
       body,
       actions: back ? [{ label: 'Back', onPress: back }] : [{ label: 'Close', onPress: close }],
-      onCancel: back ?? close,
+      onCancel: back ?? cancelClose,
       ...(initial ? { initial } : {}),
     });
     dialog.el.classList.add('kr-slice-dialog');
@@ -636,7 +645,13 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
     mainView();
   }
 
-  const offMenu = getInput().onPress('menu', () => open());
+  const offMenu = getInput().onPress('menu', () => {
+    // Escape is both Cancel and Menu: backing out of the menu with a quick second Escape must not
+    // open it again (FIX-MENUS; playtests: "Escape sometimes re-opens the menu"). M and Start,
+    // which are not Cancel, still open it at once.
+    if (getInput().held('cancel') && performance.now() - cancelClosedAt < MENU_REOPEN_GUARD_MS) return;
+    open();
+  });
 
   return {
     kit,

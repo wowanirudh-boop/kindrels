@@ -4,6 +4,7 @@ import type { Viewport, ViewportService } from '../../../contracts/ui';
 import type { WindowInput } from '../../../platform/input';
 import { h } from './dom';
 import { FocusManager } from './focus';
+import { trackInputKind } from './focusDom';
 import { ensureKitStyles } from './styles';
 import { applyTokens, DEFAULT_LOOK, type KitLook } from './tokens';
 
@@ -36,6 +37,7 @@ export function setSharedTextScale(textScale: KitLook['textScale']): void {
 
 export function createKit(root: HTMLElement, input: WindowInput, viewport: ViewportService): Kit {
   ensureKitStyles(root.ownerDocument);
+  trackInputKind(root.ownerDocument);
   root.classList.add('kr-root');
   const overlay = h('div', { class: 'kr-overlay' });
   const toasts = h('div', { class: 'kr-toasts', 'aria-live': 'polite', role: 'status' });

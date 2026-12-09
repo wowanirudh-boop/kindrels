@@ -20,6 +20,7 @@ import type {
 } from '../../contracts/battle';
 import type { KindrelUid, TypeId } from '../../contracts/ids';
 import type { Settings } from '../../contracts/ui';
+import { switchBlockFromView } from '../../engine/battle/core';
 import { effectiveness } from '../../engine/battle/types';
 import { ConfirmBurst } from '../ui/kit/burst';
 import { pips } from '../ui/kit/display';
@@ -128,10 +129,17 @@ export class CommandPanel {
 
   /** Opens the HUD's focus layer. */
   attach(): void {
-    this.layer ??= domLayer(this.d.kit.focus, this.d.hud.frame, {
-      name: 'battle',
-      onCancel: () => this.back(),
-    });
+    if (!this.layer) {
+      this.layer = domLayer(this.d.kit.focus, this.d.hud.frame, {
+        name: 'battle',
+        onCancel: () => this.back(),
+        ring: false,
+        wrap: false,
+      });
+      // Nothing holds the focus until the commands appear (FIX-MENUS; playtests: entering a
+      // battle from grass put the focus on a stat box, so the first Enter opened a stat sheet).
+      this.focusFirst(this.d.hud.commands);
+    }
     // Subscribed after the layer is pushed, so it belongs to the battle's input context.
     this.offConfirm ??= this.d.kit.input.onPress('confirm', () => {
       if (this.mode.m === 'idle') this.idleConfirmAt = this.now();
@@ -522,6 +530,35 @@ export class CommandPanel {
     );
   }
 
+  /**
+   * A bench Kindrel's types, level and HP for the switch list, the replacement pick and the switch
+   * offer (FIX-MENUS; playtests: the switch list showed names only).
+   */
+  private benchMeta(rosterIndex: number | undefined, view?: SideView): (Node | null)[] {
+    const v = view ?? this.builder?.view;
+    const k = v?.own.bench.find((x) => x.rosterIndex === rosterIndex);
+    if (!k) return [];
+    const max = k.kindrel.stats.hp;
+    const f = max > 0 ? Math.max(0, Math.min(1, k.kindrel.hp / max)) : 0;
+    return [
+      ...k.types.map((t) => typeChip(t)),
+      h('span', {}, bt('plate.level', { level: k.level })),
+      h(
+        'span',
+        { class: 'kb-opt__hp', dataset: { hp: String(k.kindrel.hp) } },
+        h(
+          'span',
+          { class: 'kb-opt__hpbar', 'aria-hidden': 'true' },
+          h('span', {
+            class: `kb-opt__hpfill kb-opt__hpfill--${f > 0.5 ? 'good' : f > 0.2 ? 'mid' : 'low'}`,
+            style: { width: `${Math.round(f * 100)}%` },
+          }),
+        ),
+        bt('switch.hp', { hp: k.kindrel.hp, max }),
+      ),
+    ];
+  }
+
   /** What a Call does, from its effects (UX1: the Call list had names and costs only). */
   private callInfo(o: CommandOption): string | null {
     if (!o.callId) return null;
@@ -583,12 +620,16 @@ export class CommandPanel {
           (limit && switches.some((o) => o.disabledReason === limit) ? limit : bt('why.noBench')))
         : undefined;
     const items = b.options(i, 'bag');
+    // Say which it is (FIX-MENUS; playtests: "None left" in trainer battles read as "items are
+    // banned here" or "you have none"): not allowed in this battle, none owned, or the item limit.
     const bagReason =
       b.ctx.rules.itemPolicy.kind === 'none'
         ? bt('why.noItems')
-        : items.length === 0 || items.every((o) => o.disabledReason)
-          ? (items.find((o) => o.disabledReason)?.disabledReason ?? bt('why.noneLeft'))
-          : undefined;
+        : items.every((o) => (o.count ?? 0) <= 0)
+          ? bt('why.noBattleItems')
+          : items.every((o) => o.disabledReason)
+            ? (items.find((o) => o.disabledReason)?.disabledReason ?? bt('why.noBattleItems'))
+            : undefined;
     const capture = b.options(i, 'capture');
     const run = b.runOption();
     const calls = b.callOptions();
@@ -598,11 +639,20 @@ export class CommandPanel {
     const nodes: (HTMLElement | null)[] = [
       this.btn(bt('cmd.fight'), () => this.go({ m: 'list', i, group: 'fight', from: self }), {
         id: 'fight',
+        // The turn always opens on Fight (FIX-MENUS: a blind Enter must never land on a disabled
+        // Switch or the Log).
+        initial: true,
         chosen: kind === 'move' || kind === 'combo' || kind === 'rest' || kind === 'strain',
       }),
       this.btn(bt('cmd.switch'), () => this.go({ m: 'list', i, group: 'switch', from: self }), {
         id: 'switch',
-        ...(switchReason ? { reason: switchReason } : {}),
+        // A settle-in or switch-cap lock still opens the list, which explains the rule and shows the
+        // bench (FIX-MENUS; playtests: "settling in" blocked Switch with no reason on first view).
+        ...(switchReason && !(limit && switchReason === limit && switches.length)
+          ? { reason: switchReason }
+          : switchReason
+            ? { meta: [h('span', { class: 'kr-reason', dataset: { limit: '1' } }, switchReason)] }
+            : {}),
         chosen: kind === 'switch',
       }),
       this.btn(bt('cmd.bag'), () => this.go({ m: 'list', i, group: 'bag', from: self }), {
@@ -654,7 +704,7 @@ export class CommandPanel {
       const line = this.moveLine(o) ?? (o.moveId ? null : (o.info ?? null));
       const el = this.btn(o.label, () => this.pickOption(m.i, o, m), {
         id: o.id,
-        meta: this.optionMeta(o, foeTypes),
+        meta: o.group === 'switch' ? this.benchMeta(o.rosterIndex) : this.optionMeta(o, foeTypes),
         ...(o.disabledReason ? { reason: o.disabledReason } : {}),
         chosen: o.id === chosen,
         initial: o.id === first,
@@ -677,8 +727,24 @@ export class CommandPanel {
     const moves = options.filter((o) => o.group === 'move');
     const combos = options.filter((o) => o.group === 'combo');
     const rest = options.filter((o) => o.group !== 'move' && o.group !== 'combo');
-    const first = chosen ?? this.defaultMove(m.i, [...moves, ...combos], foeTypes);
+    const first =
+      chosen ??
+      this.defaultMove(m.i, [...moves, ...combos, ...rest.filter((o) => o.group === 'rest')], foeTypes);
     const nodes: (HTMLElement | null)[] = [this.backBtn(), ...moves.map(make)];
+    if (m.group === 'switch') {
+      const limit = switchLimitReason(b.view, slot, b.ctx);
+      if (limit) {
+        const rule =
+          switchBlockFromView(b.view, slot)?.kind === 'cap' ? bt('help.switchCap') : bt('help.settling');
+        nodes.push(
+          h(
+            'p',
+            { class: 'kb-offer kb-switch-note', dataset: { note: 'switch-limit' } },
+            `${limit}. ${rule}`,
+          ),
+        );
+      }
+    }
     if (combos.length)
       nodes.push(h('div', { class: 'kb-opt--divider' }, bt('cmd.combos')), ...combos.map(make));
     nodes.push(...rest.map(make));
@@ -706,7 +772,7 @@ export class CommandPanel {
         const move = o.moveId ? this.d.data.moves.get(o.moveId) : undefined;
         const power = move && move.category !== 'status' ? move.power : 0;
         const kind = this.cardHint(o.type, foeTypes)?.kind;
-        return { id: o.id, power, ...(kind ? { kind } : {}) };
+        return { id: o.id, power, ...(kind ? { kind } : {}), ...(o.group === 'rest' ? { rest: true } : {}) };
       });
     return defaultMoveId(candidates, last);
   }
@@ -826,10 +892,7 @@ export class CommandPanel {
           },
           {
             id: `bench:${k.rosterIndex}`,
-            meta: [
-              h('span', {}, bt('plate.level', { level: k.level })),
-              h('span', {}, `${k.kindrel.hp}/${k.kindrel.stats.hp}`),
-            ],
+            meta: this.benchMeta(k.rosterIndex, ctx.view),
             ...(reason ? { reason } : {}),
           },
         );
@@ -862,10 +925,7 @@ export class CommandPanel {
     const bench = ctx.view.own.bench.map((k) =>
       this.btn(this.d.nameOf(k.uid, k.formId), () => done(k.rosterIndex), {
         id: `bench:${k.rosterIndex}`,
-        meta: [
-          h('span', {}, bt('plate.level', { level: k.level })),
-          h('span', {}, `${k.kindrel.hp}/${k.kindrel.stats.hp}`),
-        ],
+        meta: this.benchMeta(k.rosterIndex, ctx.view),
         ...(k.kindrel.hp <= 0 ? { reason: bt('why.fainted') } : {}),
       }),
     );

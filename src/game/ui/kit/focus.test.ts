@@ -230,3 +230,41 @@ describe('FocusManager', () => {
     expect(list.some((f) => f.ring)).toBe(false);
   });
 });
+
+describe('FIX-MENUS: predictable focus', () => {
+  it('a wide control spanning the source is not "to the right" of it (Bag: item → Use, not tabs)', () => {
+    const item = { x: 16, y: 255, w: 616, h: 58 };
+    const tabBar = { x: 16, y: 170, w: 1248, h: 62 };
+    const use = { x: 666, y: 467, w: 84, h: 58 };
+    expect(spatialNext(item, [tabBar, use], 'right')).toBe(1);
+    expect(spatialNext(use, [tabBar, item], 'left')).toBe(1);
+    // Down from the tabs still reaches the list below them.
+    expect(spatialNext(tabBar, [item, use], 'down')).toBe(0);
+  });
+
+  it('wrap: false stays put at an edge instead of wrapping to another control', () => {
+    const list = [fake('log', 800, 0), fake('fight', 0, 100), fake('run', 200, 100)];
+    const layer = fm.pushLayer({ name: 'battle', list: () => list, initial: 'fight', wrap: false });
+    tap('ArrowLeft');
+    expect(layer.current()).toBe('fight');
+    expect(list[1]?.ring).toBe(true);
+    tap('ArrowRight');
+    expect(layer.current()).toBe('run');
+  });
+
+  it('without wrap: false, an edge still steps through reading order (every control reachable)', () => {
+    const list = [fake('log', 800, 0), fake('fight', 0, 100)];
+    const layer = fm.pushLayer({ name: 'p', list: () => list, initial: 'fight' });
+    tap('ArrowLeft');
+    expect(layer.current()).toBe('log');
+  });
+
+  it('ring: true shows the ring on the first control as the layer opens', () => {
+    const list = [fake('a', 0, 0), fake('b', 0, 60)];
+    fm.pushLayer({ name: 'menu', list: () => list, ring: true });
+    expect(list[0]?.ring).toBe(true);
+    const quiet = [fake('c', 0, 0)];
+    fm.pushLayer({ name: 'sheet', list: () => quiet, ring: false });
+    expect(quiet[0]?.ring).toBe(false);
+  });
+});

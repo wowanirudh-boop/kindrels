@@ -167,6 +167,11 @@ export const BATTLE_CSS = `
 .kb-fx[data-motion="minimal"]>*{animation:none}
 @media (prefers-reduced-motion:reduce){.kb-pop,.kb-callout{animation-name:kb-fade}.kb-orb--pulse,.kb-plate--hit{animation:none}}
 @keyframes kb-fade{0%{opacity:0}15%{opacity:1}80%{opacity:1}100%{opacity:0}}
+.kb-opt__hp{display:inline-flex;align-items:center;gap:${dp(6)};font-variant-numeric:tabular-nums}
+.kb-opt__hpbar{display:inline-block;width:${dp(48)};height:${dp(6)};border-radius:${dp(3)};background:var(--kr-paper-deep);overflow:hidden;border:1px solid var(--kr-line)}
+.kb-opt__hpfill{display:block;height:100%;background:var(--kr-hp-good)}
+.kb-opt__hpfill--mid{background:var(--kr-hp-mid)}.kb-opt__hpfill--low{background:var(--kr-hp-low)}
+.kb-switch-note{flex-basis:100%;grid-column:1/-1}
 `;
 
 const STYLE_ID = 'kb-battle-styles';
