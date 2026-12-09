@@ -194,8 +194,13 @@ export const STARWELL_FACTION_TRAINERS: readonly TrainerDef[] = [
     story: 660,
     factionId: CLAIM,
     classId: 'beastmaster',
-    ai: 'aggressor',
-    team: [{ family: 'hailcub', held: 'rock-charm' }, 'gulpuff', 'outcrag', 'jotquoll', 'hearthorn'],
+    // Plan (LEADERS-starwell, plans.ts): claim stakes. He switches between bulky Metal, Rock,
+    // Terra and Bug Kindrels so each of your attacks meets a resisting one; the entry hazards
+    // (Shard Scatter, Jagged Ground) wait for LEADERS-CORE's TrainerPlan. Counter: strong neutral
+    // coverage and pressure on the Kindrel that is in, not chasing his switches.
+    ai: 'counterSpecialist',
+    archetype: 'claim stakes',
+    team: [{ family: 'lockantler', held: 'metal-charm' }, 'gritfluff', 'outcrag', 'zincoil', 'hearthorn'],
     intro:
       'The towns out here are poor, and that stone is the first luck they have had. Convince me otherwise.',
     defeat: 'You fight like the Observatory talks. Fine. Let us write it down properly.',

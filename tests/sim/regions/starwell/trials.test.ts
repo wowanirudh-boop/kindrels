@@ -20,6 +20,7 @@ import * as SCRIPTS from '../../../../content/regions/starwell/world/scripts';
 import { AREA as DOME } from '../../../../content/regions/starwell/world/starwell-hall.area';
 import type { ItemId } from '../../../../src/contracts/ids';
 import type { EventCmd } from '../../../../src/contracts/story';
+import { type EventRuntime, ScriptEngine } from '../../../../src/engine/script';
 
 const AREAS = [CANYONMOUTH, GRASSREACH, NIGHTWATCH, FOGWHARF, EMBER, DOME];
 /** The dialogue box: at most two lines (the region entry checks use the same limits). */
@@ -101,6 +102,66 @@ describe('Starwell hall trials', () => {
         for (const l of b) expect([...l].length, `${t.hall}: ${l}`).toBeLessThanOrEqual(CHARS_MAX);
       }
       for (const a of t.answers) expect([...a].length, `${t.hall}: ${a}`).toBeLessThanOrEqual(OPTION_MAX);
+    }
+  });
+
+  it('play through the script engine: a wrong answer explains, the right one rewards once', async () => {
+    for (const t of STARWELL_TRIALS) {
+      const trigger = triggers?.find((x) => x.areaId === `${t.hall}-hall`);
+      const calls: string[] = [];
+      const answers: number[] = [];
+      const say = async (_s: string | undefined, lines: readonly string[]) =>
+        void calls.push(`say:${lines[0]}`);
+      const none = async () => {};
+      const runtime = {
+        say,
+        choose: async () => {
+          calls.push('choose');
+          return answers.shift() ?? 0;
+        },
+        give: (item: string, n: number) => void calls.push(`give:${item}:${n}`),
+        take: () => true,
+        battle: async () => 'won' as const,
+        wildBattle: async () => 'won' as const,
+        moveActor: none,
+        face: none,
+        camera: none,
+        fade: none,
+        wait: none,
+        emote: none,
+        music: () => {},
+        sfx: () => {},
+        warp: none,
+        setRespawn: () => {},
+        heal: none,
+        shop: none,
+        cutscene: none,
+      } satisfies EventRuntime;
+      const flags = {};
+      const engine = new ScriptEngine({ runtime, flags, quests: {} });
+      const scope = { region: 'starwell' as const };
+      const wrong = ([0, 1, 2] as const).find((i) => i !== t.right) as number;
+      const script = trigger?.script ?? [];
+
+      answers.push(wrong);
+      await engine.run(script, scope);
+      expect(
+        calls.some((c) => c.startsWith('give')),
+        `${t.hall}: wrong`,
+      ).toBe(false);
+      expect(calls.at(-1), t.hall).toBe(`say:${t.wrong[0]}`);
+
+      calls.length = 0;
+      answers.push(t.right);
+      await engine.run(script, scope);
+      expect(
+        calls.filter((c) => c.startsWith('give')),
+        t.hall,
+      ).toEqual([`give:${t.reward.item}:${t.reward.qty}`]);
+
+      calls.length = 0;
+      await engine.run(script, scope);
+      expect(calls, `${t.hall}: passed`).toEqual([`say:${t.after[0]}`]);
     }
   });
 });
