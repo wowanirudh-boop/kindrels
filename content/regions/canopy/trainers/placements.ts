@@ -52,7 +52,7 @@ export const CANOPY_PLACEMENTS: readonly TrainerPlacement[] = [
   at('canopy-lianaway-orchidist', 'lianaway', 33, 22),
   at('canopy-lianaway-relicseeker', 'lianaway', 44, 14),
   at('canopy-highbough-lookout', 'highbough', 11, 21),
-  at('canopy-highbough-plankwalker', 'highbough', 20, 13),
+  at('canopy-highbough-plankwalker', 'highbough', 24, 13, 'left'),
   at('canopy-aqueduct-skiffer', 'aqueduct-run', 16, 22),
   at('canopy-aqueduct-mason', 'aqueduct-run', 33, 23),
   at('canopy-aqueduct-birder', 'aqueduct-run', 44, 3),
