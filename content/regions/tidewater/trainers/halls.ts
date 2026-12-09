@@ -156,7 +156,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = [
     story: H2.story,
     ai: 'opportunist',
     format: 'doubles',
-    team: ['bilgewig', 'folihop'],
+    team: ['bilgewig', 'axomere'],
     intro: 'The sisters taught me one thing: cover your partner.',
     defeat: 'I forgot my own lesson.',
     after: 'Both your hits on a guard is a turn thrown in the millrace.',

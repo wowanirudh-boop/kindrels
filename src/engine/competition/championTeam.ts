@@ -50,8 +50,10 @@ export const CHAMPION_SPREAD_FLOOR = 250;
  * The most members of a champion's plan core (integrator ruling, provisional, 2026-12-09; track
  * LEADERS-CORE): the plan's `lead` and `winCondition` families, in that order, keep their
  * authored band position and are not spread down. Reduce to 2, then 1, if the champion pins fail.
+ * Set to 2 on integ-w35: with 3, champion8's mean fell to 0.667 (Fjord's champion 1.00 → 0.33);
+ * with 2 it is 0.750.
  */
-export const CHAMPION_PLAN_CORE_MAX = 3;
+export const CHAMPION_PLAN_CORE_MAX = 2;
 
 /** The member indexes of the champion's plan core: lead, then win condition, at most `max`. */
 export function championPlanCore(def: TrainerDef, max = CHAMPION_PLAN_CORE_MAX): Set<number> {

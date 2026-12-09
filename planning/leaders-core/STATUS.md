@@ -12,6 +12,24 @@ Owner decision 2026-12-09 ("1+2"): the game is skill-based. Every hall master, r
 - Milestone 5 (route tier, plan tags, repetition check, Master escalation, switching): `6942208c`.
 - Milestone 5 and the champion plan core, rebased onto `claude/integ-w33`, with the fixes above: branch `claude/leaders-core-w33`.
 
+## integ-w35 repetition fixes (integrator, 2026-12-09)
+
+On `claude/integ-w35` (8062b1c5), the first-wilds Stonecircle hall trainer keeps LEADERS-FIRST-WILDS' planned team (tuskpup leading a hazards plan, plus rubbun). This branch's earlier swap there was dropped in the merge. Three repetition checks then failed by one each: tidewater overlap 71 > 70, first-wilds overlap 82 > 81, tuskpup 15 > 14. **The baseline is unchanged.** Two members were swapped in route and hall-junior teams without plans, in regions no rebasing leader track owns, under the same rules as before (region catalog, a shared type, hall type and levels kept):
+
+| Trainer | File | Was | Now |
+|---|---|---|---|
+| first-wilds-nils | first-wilds/trainers/routes.ts | tuskpup | algiloth |
+| tidewater-hall2-sorrel | tidewater/trainers/halls.ts | folihop | axomere |
+
+**champion8 on integ-w35:** the pin already failed before these swaps, at mean 0.667 (below 0.70). The cause is the champion plan core of 3 now that champions carry plans: tidewater, terrace, fjord and first-wilds have one; starwell, canopy, sky-shelf and iron-capital do not yet. Per the integrator's ruling, `CHAMPION_PLAN_CORE_MAX` is lowered from 3 to 2, which gives a mean of 0.750 (inside 0.70–0.80). Per region at k 0..7 (expert, 3 runs, seed 20261208):
+
+| Core | mean | tidewater | terrace | starwell | fjord | canopy | sky-shelf | iron-capital | first-wilds |
+|---|---|---|---|---|---|---|---|---|---|
+| 3 | 0.667 | 1.00 | 1.00 | 1.00 | 0.33 | 0.67 | 0.67 | 0.33 | 0.33 |
+| 2 | 0.750 | 1.00 | 1.00 | 1.00 | 1.00 | 0.67 | 0.67 | 0.33 | 0.33 |
+
+The four leader tracks that are rebasing (starwell, canopy, sky-shelf, iron-capital) will add champion plans, which can move this mean again. When each lands, run champion8. If it falls below 0.70, the next step under the ruling is a core of 1.
+
 ## Rebase onto integ-w33 and repetition fixes (integrator, 2026-12-09)
 
 Milestone 5 and the champion plan core were rebased onto `claude/integ-w33` (1eb532ac) and pushed as **`claude/leaders-core-w33`**. Rewriting `claude/leaders-core` itself would need a force push, which was not done. Two fixes for the combined code:

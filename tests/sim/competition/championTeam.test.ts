@@ -125,7 +125,7 @@ describe('championSpread (v4 balance)', () => {
   test('the plan core (lead and win condition, at most coreMax) keeps its authored position', () => {
     const d = def(['a', 'b', 'c', 'd', 'e']);
     d.plan = { archetype: 'weather', lead: 'c' as never, winCondition: ['e', 'd'] as never };
-    const three = championSpread(d, 5, 90, 0, 300).team.members;
+    const three = championSpread(d, 5, 90, 0, 300, 3).team.members;
     expect(three[1]?.offset).toBe(-90);
     expect(three[2]?.offset).toBeUndefined();
     expect(three[3]?.offset).toBeUndefined();
@@ -133,7 +133,12 @@ describe('championSpread (v4 balance)', () => {
     const one = championSpread(d, 5, 90, 0, 300, 1).team.members;
     expect(one[2]?.offset).toBeUndefined();
     expect(one[4]?.offset).toBe(-360);
-    expect(CHAMPION_PLAN_CORE_MAX).toBe(3);
+    // The shipped core is 2 (integrator ruling: reduced from 3 when champion8 fell to 0.667).
+    expect(CHAMPION_PLAN_CORE_MAX).toBe(2);
+    const two = championSpread(d, 5, 90, 0, 300).team.members;
+    expect(two[2]?.offset).toBeUndefined();
+    expect(two[4]?.offset).toBeUndefined();
+    expect(two[3]?.offset).toBe(-270);
   });
 
   test('the shipped values', () => {
