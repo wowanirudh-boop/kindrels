@@ -31,7 +31,8 @@ Repetition: First Wilds' overlap count stays at 81 (baseline 81); every added fa
 - **No `it.fails` pins:** this track's skill-gap rows were never CI tests (measured with the harness, reported here), so there is nothing to flip or pin.
 - **First hall for a new player:** First Wilds is never a first region (the earliest booking is k = 7, `tests/e2e/campaign/regions.spec.ts`), so Imre is never a new player's first hall and no starter meets him at a starter's recommended level. At k = 7 an eight-member Imre is beaten by tier 4 with a counter team 56% of the time and never by the masher: a hard first hall for this region.
 - **No-grind:** `tests/sim/no-grind/no-grind.test.ts` passes; Masterful stays at 42 of 47 and all five First Wilds halls stay Masterful (the grade reads arrival levels, which a larger team does not change).
-- **LEADERS-CORE's "every master fields eight" pin:** not on `integ-w37` or on `claude/leaders-core` (c28c4109) when this ran, so there was no First Wilds pin to remove. First Wilds needs none: all five masters field eight.
+- **LEADERS-CORE's "every master fields eight" check** (`tests/sim/trainers/hall-masters-eight.test.ts`, merged from `integ-w37` at eaefac68): First Wilds is removed from `PINNED`; its case passes (eight authored, eight built at k = 1).
+- **First-leg ruling (provisional: three members at k = 0 on Casual and Normal):** never applies here. First Wilds is an advanced region booked only at k = 7, so Imre is never met at k = 0 and there is no three-member hall 1 to report. All masters are measured at k = 7 (≥ 1, as the shared check asks).
 - `npm run check` passes (350 files, 5,753 tests, 29 expected fails, 14 skipped).
 
 The sections below describe the plans and the measurements before v0.71.
