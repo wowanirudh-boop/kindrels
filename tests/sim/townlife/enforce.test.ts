@@ -6,6 +6,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import {
+  blockedDoors,
   cloneCount,
   hallsAtTop,
   hallZone,
@@ -62,5 +63,12 @@ describe(`town-life checks (${mode})`, () => {
     const groups = interiorClones();
     const text = groups.map((g) => `${g.room}: ${g.towns.join(', ')}`).join('; ');
     expect(cloneCount(groups), text).toBeLessThanOrEqual(limit(BASELINE.clonedInteriors));
+  });
+
+  // Not behind the switch: a door nobody can reach is a bug, not sameness (integrator request
+  // after Highbough Hall's door was boxed in). None on 2026-12-09.
+  it('every door, warp arrival and quest giver can be reached with every sign, NPC and trainer in place', () => {
+    const blocked = blockedDoors().map((b) => `${b.area} ${b.what} (${b.x}, ${b.y})`);
+    expect(blocked, blocked.join('; ')).toEqual([]);
   });
 });
