@@ -107,10 +107,10 @@ const SPECS: readonly Spec[] = [
     obtain: ['wild'],
     evolutions: [{ to: 'fx-b2', conditions: [{ kind: 'weather', weather: 'fog' }] }],
   },
-  { id: 'fx-b2', family: 'fx-b', stage: 2, total: 490, obtain: ['evolution'] },
+  { id: 'fx-b2', family: 'fx-b', stage: 2, total: 510, obtain: ['evolution'] },
   // Starwell: a legendary and a gifted single-stage form.
   { id: 'fx-d1', family: 'fx-d', stage: 1, total: 600, obtain: ['legendary'], legendary: true },
-  { id: 'fx-e1', family: 'fx-e', stage: 1, total: 470, obtain: ['gift'] },
+  { id: 'fx-e1', family: 'fx-e', stage: 1, total: 510, obtain: ['gift'] },
   // Two-stage, exclusive to fjord; the edge needs a habitat there.
   {
     id: 'fx-f1',
@@ -154,9 +154,9 @@ const SPECS: readonly Spec[] = [
     ],
   },
   { id: 'fx-h2a', family: 'fx-h', stage: 2, total: 500, obtain: ['evolution'] },
-  { id: 'fx-h2b', family: 'fx-h', stage: 2, total: 490, obtain: ['evolution'] },
+  { id: 'fx-h2b', family: 'fx-h', stage: 2, total: 510, obtain: ['evolution'] },
   // Single-stage shared forms.
-  { id: 'fx-i1', family: 'fx-i', stage: 1, total: 460, obtain: ['wild'] },
+  { id: 'fx-i1', family: 'fx-i', stage: 1, total: 510, obtain: ['wild'] },
   { id: 'fx-j1', family: 'fx-j', stage: 1, total: 500, obtain: ['wild', 'excavation'] },
 ];
 

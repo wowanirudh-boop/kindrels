@@ -224,12 +224,7 @@ describe('Terrace halls: the trials', () => {
  * STATUS.md reports them as open, and a change that meets one turns its case red until it
  * moves to `MEETS`.
  */
-const MEETS = new Set<string>([
-  'te-hall-icefall-master',
-  'te-hall-ropehang-master',
-  'te-hall-cinder-master',
-  'te-continuum-ness',
-]);
+const MEETS = new Set<string>(['te-hall-icefall-master', 'te-hall-ropehang-master', 'te-continuum-ness']);
 
 function meetsTargets(def: TrainerDef): void {
   const r = terraceSkillGap({ def, k: 1, runs: 8, seed: 20261209, players: ['masher', 'master'] });

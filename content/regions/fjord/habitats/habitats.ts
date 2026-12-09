@@ -95,7 +95,6 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     method: 'water',
     slots: [
       slot('kelpcalf', 40, L.tide), // water
-      slot('aurapuff', 25, L.tide, uncommon), // light: sunny shallows
       slot('quobwrack', 20, L.tide, uncommon), // grass: harbour weed
       slot('clackpip', 8, L.tide, { ...rare, ...NIGHT }), // metal/astra: tidal pools at night
     ],
@@ -113,6 +112,8 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
       slot('quobwrack', 30, L.kelp), // grass: kelp forests
       slot('rheokit', 12, L.kelp, { ...uncommon, ...STORM }), // electric/dragon: storm season
       slot('kvalfin', 6, L.kelp, rare), // dragon/water: fjords
+      // v0.77: a never-evolving final form, moved from the strand tide pools to after the second hall.
+      slot('aurapuff', 20, L.kelp, uncommon), // light: sun on the open sound
     ],
   },
   {
@@ -233,7 +234,6 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
       slot('quagback', 30, L.peat), // terra: bog pools
       slot('cablefry', 25, L.peat), // electric: muddy channels
       slot('fossipinch', 20, L.peat, uncommon), // rock
-      slot('ridgetusk', 15, L.peat, uncommon), // terra/fighting: mud wallows
       slot('hoarsprig', 15, L.peat, uncommon), // ice: cold scrub
       slot('rivglim', 6, L.peat, { ...rare, ...NIGHT }), // metal/light: bog lights
       slot('threnwhelp', 6, L.peat, { ...rare, ...NIGHT }), // dragon/ghost: misty moor at dusk
@@ -276,6 +276,8 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     underground: false,
     method: 'walk',
     slots: [
+      // v0.77: a never-evolving final form, moved from the moor peat to after the second hall.
+      slot('ridgetusk', 15, L.pine, uncommon), // terra/fighting: root wallows under the pines
       slot('leerpine', 30, L.pine), // normal/dark: pine islets
       slot('knotnymph', 25, L.pine), // grass/bug: pine islands
       slot('logcub', 25, L.pine), // fire/normal: pine woods

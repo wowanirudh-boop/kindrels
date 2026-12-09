@@ -33,6 +33,22 @@ because this track uses its `TrainerPlan` contract and skill-gap harness). Plan:
   `skill-gap.test.ts` (owner targets, CI-sized), `tests/e2e/world/sky-shelf-trials.spec.ts`
   (talk to the Starstone guide, wrong answer explained, all three projects).
 
+## Champion unpinned for the masher (owner decision GDD v0.77; integ-w39 f6bdb6f3)
+
+v0.77 raised the 79 final forms at 469–499 to 500–549 (+36 each, same shape). Nothing in Sky
+Shelf's data changed. After the change, the masher with a random party of 8 beats Aurel 0.167 at
+the test's seed (target ≤ 0.25; was 0.33). The harness is deterministic, so the pinned case passes
+on every run. To check it is not luck, I ran 12 seeds of 30 battles each:
+
+| Seed | 20261209 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 20261210 | 777 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Masher win rate | 0.17 | 0.10 | 0.13 | **0.27** | 0.23 | 0.13 | 0.10 | **0.27** | 0.20 | 0.20 | 0.25 | 0.20 |
+
+Pooled over the 360 battles: 0.19, under the target. A single 30-battle seed exceeds it about one
+time in six (seeds 3 and 7). Aurel is now a plain `it` in `skill-gap.test.ts`. Liesl, Strand and
+Brask stay pinned (structural: a party of 8 against 4–6), as do the hall masters' tier-4 and
+curve-expert misses. No target, cap or stat changed.
+
 ## Hard and Master content live (DIFFICULTY milestone 1; merged integ-w38 c072c45e)
 
 The staged content below is now fielded: `trainers/index.ts` re-exports `difficulty.ts`, the

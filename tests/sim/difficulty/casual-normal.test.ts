@@ -7,6 +7,9 @@
  * Master content staged on a trainer does not stop the comparison; a trainer a region track edited
  * for Casual or Normal is not comparable and is only counted.
  *
+ * Re-recorded on integ-w39 for owner decision v0.77 (every non-legendary final form totals
+ * 500–549; GDD §12), which changes Casual and Normal teams' base stats on purpose.
+ *
  * Re-record only when a deliberate Casual or Normal change is approved:
  * `UPDATE_DIFFICULTY_SNAPSHOT=1 npx vitest run tests/sim/difficulty/casual-normal.test.ts`.
  */

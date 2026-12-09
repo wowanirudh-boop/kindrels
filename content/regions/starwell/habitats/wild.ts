@@ -154,7 +154,6 @@ export const STARWELL_HABITATS: readonly HabitatDef[] = [
       slot('humdrom', 30, L.canyonRim), // psychic
       slot('jetwisp', 30, L.canyonRim), // air
       slot('outcrag', 20, L.canyonRim), // fighting/rock
-      slot('hearthorn', 8, L.canyonRim, rare), // fire
       slot('thrasaur', 5, L.canyonRim, rare), // dragon
     ],
   },
@@ -218,7 +217,6 @@ export const STARWELL_HABITATS: readonly HabitatDef[] = [
       slot('aerofuzz', 20, L.steppe), // bug/air
       slot('hourshell', 5, L.steppe, rare), // light
       slot('jemscope', 5, L.steppe, rare), // astra
-      slot('fifecada', 5, L.steppe, rare), // bug
       slot('cuspecter', 4, L.steppe, rare), // metal/ghost
     ],
   },
@@ -234,7 +232,6 @@ export const STARWELL_HABITATS: readonly HabitatDef[] = [
       slot('gillsprig', 35, L.forestWest), // water/grass
       slot('leerpine', 25, L.forestWest), // normal/dark
       slot('glimbush', 25, L.forestWest), // astra/normal
-      slot('lockantler', 5, L.forestWest, rare), // metal
     ],
   },
   {
@@ -373,6 +370,9 @@ export const STARWELL_HABITATS: readonly HabitatDef[] = [
       slot('icequill', 20, L.range), // poison/ice
       slot('jamkit', 15, L.range), // ice/terra
       slot('irnscute', 5, L.range, rare), // metal/dark
+      // Never-evolving finals moved past hall 3 (GDD v0.77 "Early"; track LEADERS-starwell).
+      slot('lockantler', 5, L.range, rare), // metal
+      slot('fifecada', 5, L.range, rare), // bug
       slot('lurewisp', 30, L.range), // grass/ghost
     ],
   },

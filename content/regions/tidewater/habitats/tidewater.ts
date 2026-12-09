@@ -82,7 +82,6 @@ export const TIDEWATER_HABITATS: readonly HabitatDef[] = [
   hab('glasswater-lagoon', 'coast', 'lagoon and tidal channel', 'water', [
     slot('bullfry', 45, L.lagoon), // water
     slot('bobspin', 30, L.lagoon), // water/bug
-    slot('aurapuff', 5, L.lagoon, { rarity: 'rare' }), // light, single stage
   ]),
   // --- Forest: Rootwater Mangrove (route 2) ---
   hab('rootwater-reeds', 'forest', 'mangrove reeds', 'walk', [
@@ -91,7 +90,6 @@ export const TIDEWATER_HABITATS: readonly HabitatDef[] = [
     slot('tanglewisp', 15, L.mangrove, { weather: ['rain', 'storm', 'fog'] }), // electric/ghost
     slot('oasthatch', 20, L.mangrove), // fire: mangrove riverbanks
     slot('lampip', 15, L.mangrove), // light
-    slot('eavehang', 5, L.mangrove, { rarity: 'rare' }), // normal, single stage
   ]),
   // --- Coast, underground: the drowned catacombs ---
   hab(
@@ -152,6 +150,7 @@ export const TIDEWATER_HABITATS: readonly HabitatDef[] = [
     slot('charlug', 15, L.fogreed), // normal/fire
     slot('langlet', 15, L.fogreed, { weather: ['fog', 'rain'] }), // water: reed channels
     slot('ridgetusk', 5, L.fogreed, { rarity: 'rare' }), // terra/fighting, single stage
+    slot('eavehang', 5, L.fogreed, { rarity: 'rare' }), // normal, single stage: mangrove roots (v0.77: a never-evolving final, moved off the legs to halls 1 and 2)
   ]),
   // --- Coast: Eveningtide Flats (route 4) ---
   hab('eveningtide-saltgrass', 'coast', 'evening-flooded flats', 'walk', [
@@ -175,6 +174,7 @@ export const TIDEWATER_HABITATS: readonly HabitatDef[] = [
     slot('bloomote', 25, L.tideway), // psychic: slack tide
     slot('coronip', 15, L.tideway), // psychic/poison
     slot('crestwyrm', 5, L.tideway, { rarity: 'rare' }), // dragon, single stage
+    slot('aurapuff', 5, L.tideway, { rarity: 'rare' }), // light, single stage: sunny shallows (v0.77: a never-evolving final, moved off the legs to halls 1 and 2)
   ]),
   // --- Coast, underground: the sunken customs cellars ---
   hab(

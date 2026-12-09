@@ -84,7 +84,6 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
       slot('mortwig', 15, L.fernroot, 'common', { periods: NIGHT }), // dark/bug: leaf litter
       slot('oakshoot', 12, L.fernroot, 'uncommon'), // grass/metal: canopy floor
       slot('exojab', 10, L.fernroot, 'uncommon'), // bug/fighting: vine walls
-      slot('asterfist', 3, L.fernroot, 'rare'), // fighting/astra, single stage: soft forest floor
     ],
   },
   {
@@ -105,7 +104,6 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
       slot('heedkit', 14, L.savanna, 'uncommon', { periods: NIGHT }), // normal/astra: open ground under night skies
       slot('charlug', 12, L.savanna, 'uncommon'), // normal/fire: burnt stubble
       slot('threnwhelp', 8, L.savanna, 'uncommon', { periods: DUSK }), // dragon/ghost: memorial fields at dusk
-      slot('ridgetusk', 3, L.savanna, 'rare'), // terra/fighting, single stage: forest edges
     ],
   },
   {
@@ -124,7 +122,6 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
       slot('maltap', 15, L.lianaway, 'common', { periods: NIGHT }), // dark: ruins at night
       slot('micaflit', 20, L.lianaway), // air/rock: ruin pillars, pyramid summits
       slot('oxsickle', 4, L.lianaway, 'rare'), // bug/metal, single stage
-      slot('nightgape', 3, L.lianaway, 'rare', { periods: NIGHT }), // normal, single stage
       slot('nebulmoth', 3, L.lianaway, 'rare', { periods: NIGHT }), // astra/ghost, single stage: pyramid tops at night
     ],
   },
@@ -144,7 +141,6 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
       slot('tickeen', 12, L.lianaway, 'uncommon'), // psychic/normal: lookout branches
       slot('nettlepuff', 10, L.lianaway, 'uncommon'), // air/poison: canopy updrafts
       slot('lyngdrone', 4, L.lianaway, 'rare'), // bug, single stage: flower glades
-      slot('fifecada', 4, L.lianaway, 'rare'), // bug, single stage: treetops
     ],
   },
   {
@@ -163,6 +159,9 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
       slot('thrumbit', 12, L.aqueduct, 'uncommon'), // bug/electric: old cuttings
       slot('jetwisp', 12, L.aqueduct, 'uncommon', { weather: WIND }), // air: treetop air
       slot('oldbrowse', 3, L.aqueduct, 'rare'), // normal/dragon, single stage: high walls
+      slot('ridgetusk', 3, L.aqueduct, 'rare'), // terra/fighting, single stage: forest edges (v0.77: not before the third hall)
+      slot('nightgape', 3, L.aqueduct, 'rare', { periods: NIGHT }), // normal, single stage: canopy hollows (v0.77: not before the third hall)
+      slot('fifecada', 4, L.aqueduct, 'rare'), // bug, single stage: treetops (v0.77: not before the third hall)
     ],
   },
   {
@@ -269,6 +268,7 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
       slot('oozeskip', 25, L.sinkhole), // terra/water: sinkholes with muddy banks
       slot('mortwig', 20, L.sinkhole), // dark/bug: buried leaf litter
       slot('mazemite', 15, L.sinkhole), // bug: wet leaf litter
+      slot('asterfist', 3, L.sinkhole, 'rare'), // fighting/astra, single stage: soft burrows (v0.77: not before the third hall)
     ],
   },
   {

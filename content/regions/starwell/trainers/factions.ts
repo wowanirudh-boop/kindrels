@@ -123,7 +123,7 @@ export const STARWELL_FACTION_TRAINERS: readonly TrainerDef[] = [
     factionId: CLAIM,
     ai: 'strategist',
     format: 'doubles',
-    team: ['cogwhorl', 'gravebat', 'cuspecter'],
+    team: ['cogwhorl', 'gravebat', 'hazepod'],
     intro: 'My chart says the seam runs right under you. Step aside.',
     defeat: 'My chart did not mention you.',
   }),
