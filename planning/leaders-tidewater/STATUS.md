@@ -128,6 +128,8 @@ Random team for every player. This track's harness, party 8, 60 runs (masher / e
 
 ## Checks
 
+- After v0.72 (3, 3, 6, 6, 8, 8): typecheck, layers, purity and namescan pass. Vitest: 355 files, 1 failed, 5,771 passed, 47 expected fail, 14 skipped; the one failure is the halls engine region check (`HALL_LEADER_TEAM_MIN` still 4, see above). `npm run check`'s lint step fails on the formatting of `tests/sim/trainers/hall-masters-eight.test.ts` as it arrived from `integ-w37` (LEADERS-CORE's file, left untouched). No-grind: 6 of 6 pass.
+
 - After v0.71 (eight per master): `npm run check` fails only on the no-grind Headwater assertion above; the Tidewater world and regions e2e specs pass on all three projects (26 passed, 40 skipped, 0 failed).
 
 - `npm run check` on the final head: exit 0, 303 files, 4,846 tests passed, 1 expected fail, 14 skipped. Includes `champion8`, the Tidewater region tests, LEADERS-CORE's plan-content validator, and this track's leader, trial and skill-gap tests.
