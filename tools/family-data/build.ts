@@ -34,6 +34,7 @@ import {
   generatePlan,
 } from '../../src/engine/progression/learnsets';
 import {
+  liftFinalTotal,
   MAX_BASE_STAT,
   MAX_LEGENDARY_BASE_STAT,
   MIN_BASE_STAT,
@@ -663,7 +664,10 @@ export function buildFamily(input: BuildInput): BuiltFamily {
       StatKey,
       number
     >;
-    const spread = spreadStats(targetTotal(seedId(famId), kind, s.stage), w, legendary);
+    const generated = targetTotal(seedId(famId), kind, s.stage);
+    // v0.77: a final form other than a legendary totals 500–549.
+    const total = !legendary && below(s.formId) === 0 ? liftFinalTotal(generated) : generated;
+    const spread = spreadStats(total, w, legendary);
     const hand = FORM_OVERRIDES[s.formId as string]?.base;
     if (hand && sumStats(hand) !== sumStats(spread))
       throw new FamilyDataError(`${s.formId}: override total ${sumStats(hand)} is not ${sumStats(spread)}`);
