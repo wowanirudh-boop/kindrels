@@ -4,10 +4,12 @@
  * holds were absorbed by walls", "no run toggle").
  *
  * - **Taps.** The world polls held keys once per frame, so a tap whose key-down and key-up both
- *   fall between two frames was lost. Every direction press is remembered for `TAP_BUFFER_MS`;
- *   when no direction is held at a step boundary, a remembered press steps one tile (or turns the
- *   player, when the tile is blocked) and is then used up. One press made during a step is
- *   kept for the next boundary (the newest; taps are not queued, so they cannot overshoot).
+ *   fall between two frames was lost. Every direction press is remembered until the next step
+ *   boundary (the next frame when standing still): when no direction is held there, it steps one
+ *   tile (or turns the player, when the tile is blocked) and is used up. One press made during a
+ *   step is kept for the boundary that ends it, however long that step takes in wall time (the
+ *   newest press; taps are not queued, so they cannot overshoot). A busy world (a dialogue, a
+ *   battle, a script) clears it (`reset`, every busy frame).
  * - **Holds.** The direction held first keeps priority while it is held (unchanged); the other
  *   held directions, newest first, come back as `alt`, which the movement system takes when the
  *   first is blocked, so holding Right + Up along a wall slides up instead of standing still.
@@ -15,9 +17,6 @@
  *   player runs and holding Run walks.
  */
 import type { Direction } from '../../engine/world/format';
-
-/** A direction press is stepped on if no key is held at a step boundary within this (ms). */
-export const TAP_BUFFER_MS = 250;
 
 export const MOVE_DIRS: readonly Direction[] = ['up', 'down', 'left', 'right'];
 
@@ -80,10 +79,11 @@ export class MoveIntent {
     if (held.length > 0 || dir) {
       // A held key or the stick decides; the press that began it is not a separate tap.
       this.tap = null;
-    } else if (this.tap && i.now - this.tap.at <= TAP_BUFFER_MS) {
+    } else if (this.tap) {
+      // Kept until the first boundary after it, however long the step it landed in took: at a low
+      // frame rate a 290 ms step takes far longer in wall time (each frame's advance is capped), and
+      // the old 250 ms limit dropped about 1 tap in 20 on a slow runner (integ-w34 CI).
       dir = this.tap.dir;
-      this.tap = null;
-    } else {
       this.tap = null;
     }
     this.lastDir = held.length > 0 ? dir : null;
