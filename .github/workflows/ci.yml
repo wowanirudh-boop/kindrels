@@ -49,18 +49,34 @@ jobs:
           path: dist
           retention-days: 7
 
-  # The browser checks run in shards (one job per viewport project and shard, four per project so each
-  # stays well inside its 20 minutes as the suite grows); a failed shard shows
+  # The browser checks run in shards (one job per viewport project and shard: eight for desktop,
+  # which carries most of the suite, and four per phone layout, so each stays well inside its 20
+  # minutes as the suite grows; one Playwright worker per job, see playwright.config.ts); a failed shard shows
   # as its own red job. The aggregate job below keeps the required check name.
   e2e-shard:
-    name: e2e shard (${{ matrix.project }} ${{ matrix.shard }}/4)
+    name: e2e shard (${{ matrix.project }} ${{ matrix.shard }}/${{ matrix.total }})
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        project: [desktop, phone-portrait, phone-landscape]
-        shard: [1, 2, 3, 4]
+        include:
+          - { project: desktop, shard: 1, total: 8 }
+          - { project: desktop, shard: 2, total: 8 }
+          - { project: desktop, shard: 3, total: 8 }
+          - { project: desktop, shard: 4, total: 8 }
+          - { project: desktop, shard: 5, total: 8 }
+          - { project: desktop, shard: 6, total: 8 }
+          - { project: desktop, shard: 7, total: 8 }
+          - { project: desktop, shard: 8, total: 8 }
+          - { project: phone-portrait, shard: 1, total: 4 }
+          - { project: phone-portrait, shard: 2, total: 4 }
+          - { project: phone-portrait, shard: 3, total: 4 }
+          - { project: phone-portrait, shard: 4, total: 4 }
+          - { project: phone-landscape, shard: 1, total: 4 }
+          - { project: phone-landscape, shard: 2, total: 4 }
+          - { project: phone-landscape, shard: 3, total: 4 }
+          - { project: phone-landscape, shard: 4, total: 4 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -82,7 +98,7 @@ jobs:
       - run: npx playwright install-deps chromium
         if: steps.pw-cache.outputs.cache-hit == 'true'
       - run: npm run build:e2e
-      - run: npx playwright test --project ${{ matrix.project }} --shard ${{ matrix.shard }}/4
+      - run: npx playwright test --project ${{ matrix.project }} --shard ${{ matrix.shard }}/${{ matrix.total }}
         env:
           CI: 'true'
       - uses: actions/upload-artifact@v4

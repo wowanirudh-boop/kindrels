@@ -35,10 +35,13 @@ test('a tap inside one frame steps one tile, and three taps walk three tiles', a
   const start = await settle(page);
   await page.keyboard.press('ArrowUp');
   expect(await settle(page)).toMatchObject({ x: start.x, y: start.y - 1, facing: 'up' });
+  // One tap pressed during a step is kept for the next. Each tap waits for the step before it to
+  // start, so the check holds on a slow runner too (a fixed 200 ms gap let two taps land inside one
+  // long step there, and the buffer keeps one).
+  const before = await page.evaluate(() => window.__kindrelsWorld?.steps().length ?? 0);
   for (let i = 0; i < 3; i++) {
     await page.keyboard.press('ArrowDown');
-    // A walking step takes about 290 ms; one tap pressed during a step is kept for the next.
-    await page.waitForTimeout(200);
+    await page.waitForFunction((n) => (window.__kindrelsWorld?.steps().length ?? 0) >= n, before + i + 1);
   }
   expect(await settle(page)).toMatchObject({ x: start.x, y: start.y + 2, facing: 'down' });
   expect(errors).toEqual([]);
