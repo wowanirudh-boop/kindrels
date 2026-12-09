@@ -33,6 +33,42 @@ because this track uses its `TrainerPlan` contract and skill-gap harness). Plan:
   `skill-gap.test.ts` (owner targets, CI-sized), `tests/e2e/world/sky-shelf-trials.spec.ts`
   (talk to the Starstone guide, wrong answer explained, all three projects).
 
+## Content brings the player to each hall (owner decision GDD v0.75; integ-w37 3ca2e760)
+
+NO-GRIND's content-only check (no optional wild battles; catches kept) found Updraft Hall short:
+arrival 208 against a floor of 212 (ace 216 − 4). Five route trainers now stand between the Starstone
+crest and Updraft Hall, three Kindrels each, levels from the band as route trainers are built:
+
+| Trainer | Area, tile | Story | Band position | Team |
+|---|---|---:|---|---|
+| Garrick, gondola mechanic | Meadow Steps (45, 10) | 130 | 250–280 | Rungkin, Rockpika, Revclick |
+| Wynne, kite racer | Meadow Steps (17, 16) | 135 | 255–285 | Fifecada, Usnipede, Rootbarrow |
+| Hollin, step shepherd | Meadow Steps (8, 16) | 140 | 260–290 | Frostbur, Eavehang, Ruckspur |
+| Ottoline, cloud fisher | Driftmere (40, 18) | 190 | 260–290 | Rillseal, Newtflick, Nimbdip |
+| Corwen, lift porter | Driftmere (22, 24) | 230 | 265–295 | Rockpika, Itchspin, Tombcarp |
+
+All under Updraft's master (band 300), on free tiles off the path. No XP rate and no existing team changed.
+
+| Hall | content-only arrival | floor (ace − 4) | before |
+|---|---:|---:|---:|
+| Starstone | 202 | 202 | 202 |
+| Updraft | **214** | 212 | 208 |
+| Mindforge | 224 | 224 | 224 |
+| Twinstep | 238 | 235 | 238 |
+| Wyrmrest | 248 | 245 | 248 |
+
+- Sky Shelf is unpinned in `tests/sim/no-grind/no-grind.test.ts` (`SHORT` is empty); its case passes.
+  Starstone and Mindforge sit exactly on their floors, as before; no content was added for them.
+- Natural (with-wilds) upper side: Masterful 42 of 47, every Sky Shelf hall Masterful (arrivals
+  203/206, 219/216, 230/228, 248/239, 260/249), none over the Solid limit.
+- Repetition: Sky Shelf overlap 68 (baseline 69, unchanged); no family over its cap. Three first picks
+  overlapped a gate, a council and a falls trainer and were swapped (Pugstilt, Aurapuff, Pendusk out).
+- Heal coverage (`tests/sim/campaign/heal-coverage.test.ts`) passes. The region's trainer count in
+  `trainers.test.ts` is 37 route and town trainers (was 32).
+- `npm run check`: 356 files green (5796 passed, 47 expected failures). e2e after `npm run build:e2e`:
+  `sky-shelf-trials.spec.ts`, `sky-shelf.spec.ts` and `campaign/regions.spec.ts` on all three projects,
+  23 passed, 40 skipped by the specs' own rules, 0 failed.
+
 ## Hall masters at eight again (owner decision GDD v0.74; branch at integ-w37 4a1aae88)
 
 v0.74: the advanced regions field eight at every hall. The v0.72 trim (3, 3, 6, 6, 8) is undone by

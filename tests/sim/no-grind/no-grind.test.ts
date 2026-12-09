@@ -90,7 +90,7 @@ describe('owner decision v0.75: content alone brings the player to each hall (co
   // planning/no-grind/STATUS.md. When a region adds the content, its case starts passing and the
   // pin must be removed.
   const contentOnly = contentOnlyCampaign(SEED);
-  const SHORT: ReadonlySet<string> = new Set(['sky-shelf']);
+  const SHORT: ReadonlySet<string> = new Set([]);
   for (const regionId of new Set(contentOnly.map((a) => a.regionId))) {
     const check = () => {
       for (const a of contentOnly.filter((x) => x.regionId === regionId))

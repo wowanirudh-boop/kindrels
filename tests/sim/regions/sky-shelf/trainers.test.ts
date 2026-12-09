@@ -440,7 +440,7 @@ describe('Sky Shelf championship', () => {
       halls: 5,
       hallMasters: 5,
       hallJuniors: 15,
-      routeAndTown: 32,
+      routeAndTown: 37, // 32 + five route trainers for v0.75 (content brings the player to Updraft Hall)
       factionTrainers: 13,
       factionBattles: 9,
       council: 4,
