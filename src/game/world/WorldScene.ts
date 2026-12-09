@@ -614,6 +614,9 @@ export class WorldScene extends Phaser.Scene {
     }
     this.frameMs.push(delta);
     if (this.frameMs.length > 1200) this.frameMs.splice(0, 600);
+    // A press made while the world is busy (a script walking the player asks for no input) is
+    // not stepped on afterwards.
+    if (this.systems?.busy()) this.moveIntent.reset();
     // A long stall (tab in background) must not teleport the player across the map.
     this.sim.update(Math.min(delta, 250), () => this.intent());
     this.walks.update(Math.min(delta, 250));

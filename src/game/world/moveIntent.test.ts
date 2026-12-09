@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Direction } from '../../engine/world/format';
-import { type MoveInputs, MoveIntent, TAP_BUFFER_MS } from './moveIntent';
+import { type MoveInputs, MoveIntent } from './moveIntent';
 
 const inputs = (held: Direction[], now: number, extra: Partial<MoveInputs> = {}): MoveInputs => ({
   held: (d) => held.includes(d),
@@ -20,12 +20,12 @@ describe('MoveIntent (track FIX-MOVEMENT)', () => {
     expect(m.next(inputs([], 1020)).dir).toBe(null);
   });
 
-  it('keeps a tap made during a step for the next boundary, but not for ever', () => {
+  it('keeps a tap made during a step for the boundary that ends it, however long the step took', () => {
     const m = new MoveIntent();
     m.press('up', 0);
-    expect(m.next(inputs([], TAP_BUFFER_MS)).dir).toBe('up');
-    m.press('up', 0);
-    expect(m.next(inputs([], TAP_BUFFER_MS + 1)).dir).toBe(null);
+    // A slow frame rate: the boundary comes seconds of wall time after the press.
+    expect(m.next(inputs([], 5000)).dir).toBe('up');
+    expect(m.next(inputs([], 5016)).dir).toBe(null);
   });
 
   it('a held key is not also a tap once released', () => {

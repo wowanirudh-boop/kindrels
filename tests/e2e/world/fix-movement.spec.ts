@@ -47,6 +47,39 @@ test('a tap inside one frame steps one tile, and three taps walk three tiles', a
   expect(errors).toEqual([]);
 });
 
+// Integrator, integ-w34 CI: on a slow runner a tap pressed during a step was sometimes dropped
+// (about 1 in 20 at 6–8× CPU throttling): the buffer had a 250 ms wall-clock limit, and a slow
+// frame rate stretches a 290 ms step past it. 80 trials miss a 1-in-20 drop with odds below 2%.
+test('under CPU throttling, a tap during a step always takes the next step', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'frame rate, not viewport: run once, on desktop');
+  test.setTimeout(240_000);
+  const TRIALS = 80;
+  const errors = await openWorld(page);
+  await settle(page);
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 6 });
+  const steps = () => page.evaluate(() => window.__kindrelsWorld?.steps().length ?? 0);
+  const lost: number[] = [];
+  for (let t = 0; t < TRIALS; t++) {
+    // Down then Up, so the player paces over the same two tiles of open meadow.
+    const key = t % 2 ? 'ArrowUp' : 'ArrowDown';
+    await page.waitForFunction(() => window.__kindrelsWorld?.state().moving === false);
+    const n = await steps();
+    await page.keyboard.press(key);
+    await page.waitForFunction((m) => (window.__kindrelsWorld?.steps().length ?? 0) >= m, n + 1);
+    // The second tap lands while the first step runs.
+    await page.keyboard.press(key);
+    const ok = await page
+      .waitForFunction((m) => (window.__kindrelsWorld?.steps().length ?? 0) >= m, n + 2, { timeout: 5000 })
+      .then(() => true)
+      .catch(() => false);
+    if (!ok) lost.push(t);
+  }
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+  expect(lost, `trials whose second tap was dropped, of ${TRIALS}`).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
 test('a tap toward a blocked tile turns the player in place (to talk)', async ({ page }) => {
   // (1, 7) on the meadow: the map's wall is to the left (speedrun-first-wilds: a tap toward the
   // hall elder did not turn the player, so Enter talked to nothing).
