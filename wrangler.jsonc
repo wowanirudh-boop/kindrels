@@ -1,0 +1,8 @@
+// Cloudflare Workers config: the game is a static Vite build served as Worker assets.
+// Workers Builds runs `wrangler deploy`, which first runs the build command below.
+{
+  "name": "kindrels",
+  "compatibility_date": "2026-12-01",
+  "build": { "command": "npm run build" },
+  "assets": { "directory": "./dist" }
+}
