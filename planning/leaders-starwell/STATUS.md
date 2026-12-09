@@ -104,6 +104,55 @@ Moreno (17 / 100) and the champion (46 / 100) are unchanged (not hall masters).
 - **Shared size check** (`tests/sim/trainers/hall-masters-eight.test.ts`): still checks eight for every master on `integ-w37`; the v0.72 version is not there yet. Starwell stays in its `PINNED` (its `it.fails` holds); unpin it when the check uses v0.72's sizes.
 - **NO-GRIND fails, Masterful 41 of 47 (needs 42).** The Starwell Dome at k = 2 is reached at 111 against its ace of 100 (Masterful limit ace + 10). Ember's two added members pay more XP just before it. Lower-yield options were tried: Hexember for Hearthorn still leaves the arrival about 120 XP into 111; every other fitting family's form at that story position yields 1.25, and pinning an earlier, weaker stage would be the kind of compensating change v0.72 rules out. Needs a ruling (NO-GRIND's limits with the v0.72 sizes, or the ladder).
 
+## Hard and Master (GDD v0.76): authored, not live yet
+
+Base: `claude/integ-w38` (38e3c75f or later, with seven regions' v0.76 content). The content is in `content/regions/starwell/trainers/difficulty.ts`.
+
+**Not live yet.** `integ-w38` has the contract fields, but nothing in `src/` reads `difficulties`. DIFFICULTY's engine commit (349dd0c3) is on `claude/difficulty` and not yet merged. Until it is, the builder would field every member on every difficulty and change Normal. So, as Tidewater does, the content is applied only behind `STARWELL_DIFFICULTY_CONTENT_LIVE` (false): the region's exported trainers, teams and placements are exactly today's. The functions `applyDifficultyContent`, `starwellHardTrainers` and `starwellHardPlacements` are not `*_TRAINERS` arrays, so the region loader does not pick them up. `tests/sim/regions/starwell/difficulty.test.ts` applies the content and filters it by difficulty itself. Switching it on once milestone 1 lands: set the flag, map `STARWELL_TRAINERS` through `applyDifficultyContent`, append the Hard trainers and placements, then run DIFFICULTY's checks.
+
+**Stronger alternates** (`['casual','normal']` member, then its `['hard','master']` alternate; each shares a type with the member it replaces and has a higher base stat total at that story position; plan members unchanged):
+
+| Leader | Alternates |
+|---|---|
+| Canyonmouth, Grassreach | none: all three members are plan core |
+| Nightwatch | Gravebat → Jinxnip (Ghost); Leerpine → Jaspling@jaspernight (Dark) |
+| Fogwharf | none: no stronger Water form than Ebbpinch's and no stronger Electric form than Gristkit's at this story position fits under the family caps (Glintnip 434 < 501, Jagscale 492 < 507) |
+| Ember | none: Fire must stay half, and its Fire members are already the strongest non-legendary Fire forms |
+| Starwell Dome | Glimbush → Clackpip@clacknova (Metal/Astra) |
+| Moreno | Irnscute → Zincoil (Bug/Metal) |
+| Champion | Glimbush → Jotquoll (Astra/Terra) |
+
+**Extra members** (built sizes: Casual and Normal 3, 3, 6, 6, 8, 8; Hard 6, 6, 6, 6, 8, 8; Master 8):
+
+| Hall | `['hard','master']` | `['master']` |
+|---|---|---|
+| Canyonmouth | Lockantler, Outcrag, Ferrumble | Gritfluff, Nacrab |
+| Grassreach | Lockantler, Twillow, Cogwhorl | Ferrumble, Clackpip |
+| Nightwatch | — | Usnipede, Hauntmite |
+| Fogwharf | — | Gourdsprout, Gillsprig |
+
+**Hard- and Master-only route trainers** (`difficulties: ['hard','master']`, three Kindrels each, beside the area's other trainers):
+
+| Trainer | Area, tile | Before hall | Team |
+|---|---|---|---|
+| Marit, Relic Keeper | Sun Tombs (30, 9) | Nightwatch | Hazepod, Cuspecter, Fifecada |
+| Juno, Tide Watcher | Fog Coast (41, 19) | Fogwharf | Gusherpup, Gluedrip, Nettlepuff |
+| Ostrom, Slag Sifter | Ember Fields (20, 12) | Ember | Hearthorn, Thrasaur, Jawdash |
+| Ilsabet, Frost Scout | Observatory Range (44, 2) | Starwell Dome | Hoarsprig, Zirbud, Twillow |
+| Tamsk, Dome Runner | Starwell (44, 27) | Starwell Dome | Lurewisp, Jadebud, Hauntmite |
+
+The count is the integrator's estimate. Adjust it to DIFFICULTY's per-hall table when it lands.
+
+**Checked** (`difficulty.test.ts`, on every difficulty):
+- Casual and Normal see exactly the authored team.
+- Hard and Master sizes match.
+- Plan members are kept.
+- Families are not repeated within a team.
+- Forms are in the catalog.
+- Hall elements stay at least half.
+- The Hard trainers stand on open, reachable tiles and keep the region walkable.
+- Repetition holds with every region's merged content and Starwell's applied: no family over its ceiling, and the overlap count within the baseline. The five trainers' families appear in no other Starwell team of one or two, and no two of them together in a larger one.
+
 ## Checks
 
 - `tests/sim/balance/starwell-first-hall.test.ts` (curve1, naive first hall ≥ 87%) and `tests/sim/balance/first-halls.test.ts`: pass.
@@ -119,8 +168,4 @@ Moreno (17 / 100) and the champion (46 / 100) are unchanged (not hall masters).
 - `world/scripts.ts` (TOWNLIFE-starwell's) gains only one re-export line at its end.
 - `planning/DECISIONS.md` gains four LEADERS-starwell rows.
 
-
-
-
-
-Last run (2026-12-09, on `integ-w37` 00d327fb, head before this commit): `npm run check` stops at lint on `tests/sim/trainers/hall-masters-eight.test.ts` (LEADERS-CORE's file, identical to `integ-w37`; formatting only). The rest run separately: typecheck, layers, purity and namescan pass; tests 355 files, 5,770 passed, 47 expected failures, 14 skipped, 2 failed (NO-GRIND and the hall engine's four-member minimum, both above). Browser checks 21 passed, 0 failed, 42 skipped by design on desktop, phone-portrait and phone-landscape.
+Last run (2026-12-09, on `integ-w38` 38e3c75f, head before this commit): `npm run check` exit 1. 363 test files: 5,854 passed, 47 expected failures, 14 skipped, 2 failed. Both failures also fail on a clean `integ-w38`: Terrace's repetition (asterfist 13 > 12) and Tidewater's repetition (aurapuff 13 > 12), the known cases being fixed. Starwell's Lamp Apprentice (Aurapuff, Heedkit) is one of Aurapuff's 13 users; it was left alone because this task changes no Normal team. Browser checks 21 passed, 0 failed, 42 skipped by design on desktop, phone-portrait and phone-landscape.
