@@ -32,13 +32,20 @@ Belongs to other tracks (the reply to the integrator session could not be sent: 
 - fjord 4, evolution readiness: a toast already exists (`announceEvolvable`, present in 9e8795e5; 2.5 s), and the party card shows "Can evolve". A longer notice would be FIX-DIALOGUE's. Here: EP first-use note and Glossary entry.
 - fjord 7, road trainers look like townsfolk: LEADERS-* or TOWNLIFE-*.
 
+## Roadside healers (owner decision v0.71, integrator brief; base merged: claude/integ-w37 @ 7b6d0714)
+- The respawn rule is unchanged: a beaten player wakes at the last mending house used; roadside healers never set it.
+- Heal points are read from the regions' triggers (`src/game/slice/healPoints.ts`): any person whose script runs the heal command; one that also sets the respawn is a mending house, the rest are roadside healers. Today the only roadside healer is Caravan medic Idris in Glass Dunes (Starwell). Fjord's "Hut mender" named by the tester is Pinecrest's mending-house healer, a wake-up point; no roadside healer exists on the Gullwick–Pinecrest road. A new `healFolk` anywhere is picked up with no further change.
+- Signposting: while any party Kindrel has fainted or is under half HP (outside a mending house), "Next:" adds "Team hurt? Nearest heal: <healer>, <area> (heals, but you wake at mending houses), about N steps." by the walking router within the region, searched once per area.
+- After a loss: "You woke in <mending house>, the last mending house you used." and, when the nearest heal from where the battle was lost was a roadside healer, "Nearer heal for next time: <healer> in <area>. They rest your team, though you still wake at a mending house."
+- Checks: `tests/sim/campaign/healPoints.test.ts` (every roadside healer is known, placed, never a wake point, and found by the hint from its own area; wake lines); browser check in `tests/e2e/slice/guidance.spec.ts` (hurt hint in Glass Dunes and the post-loss lines), all three projects.
+
 ## Checks
 - `npm run check`: everything passes except `tests/sim/no-grind/no-grind.test.ts` (below). A few slow sims (set-pieces, endgame facilities, champion8, budget) time out only while the e2e suite runs alongside; alone they pass.
 - e2e, full suite on the final build: 532 passed, 224 skipped (the specs' own per-project skips), 0 failed, at desktop, phone portrait and phone landscape. This track's spec: `tests/e2e/slice/guidance.spec.ts` (hall lobby and challenge, Next readiness, capture and run odds, term notes, lead marker, glossary).
 - Sims: `tests/sim/campaign/hallGuidance.test.ts`, `tests/sim/battle/odds.test.ts` (every region's practice catch, every first partner), `tests/sim/slice/glossary.test.ts`, class pick in `tests/sim/slice/class.test.ts`.
 
-## Known issue (not this track's)
-- `tests/sim/no-grind/no-grind.test.ts` "arrival-level check" fails on main + claude/no-grind (terrace-saltstair: 13 over the ace, limit 12). It fails without any of this track's changes: main's TOWNLIFE terrace changes moved the natural XP flow. Left for NO-GRIND or the integrator; not loosened here.
+## Known issue
+- Resolved: the no-grind arrival-level failure seen on main plus claude/no-grind no longer occurs after merging claude/integ-w37; `npm run check` passes in full (351 files, 5757 tests).
 
 ## Not done / limits
 - The capture % uses the HP and stamina shares the screen shows (whole percents), so it can differ from the engine's exact odds by a fraction of a point.
