@@ -121,6 +121,8 @@ export const AREA = defineArea({
     // NPC-REGION: living NPCs (gifts, the quest, pickups).
     pickup(46, 32, 'deep-salve'),
     pickup(1, 1, 'wool-scarf', { hidden: true }),
+    // TOWNLIFE-starwell: the Director's surveyor on the no-digging line (`./events.ts`).
+    { kind: 'npc', id: 'line-surveyor', x: 35, y: 29, facing: 'down' },
   ],
   habitats: [
     { habitatId: 'observatory-range-drifts', rect: [8, 20, 14, 9] },

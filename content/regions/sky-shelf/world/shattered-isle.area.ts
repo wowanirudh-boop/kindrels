@@ -61,6 +61,8 @@ export const AREA = defineArea({
   ],
   objects: [
     // NPC-REGION: living NPCs (gifts, the tutor, the quest, pickups)
+    // TOWNLIFE: the route's story beat (content/regions/sky-shelf/world/townlife.ts).
+    { kind: 'npc', id: 'shard-keeper', x: 24, y: 18, facing: 'up' },
     pickup(20, 16, 'deep-salve'),
     pickup(6, 31, 'bright-rekindle', { hidden: true }),
     { kind: 'npc', id: 'isle-traveller', x: 40, y: 8, facing: 'down' },

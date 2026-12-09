@@ -6,6 +6,7 @@
 import { defineArea } from '../../../_lib';
 import { pickup } from '../../../_lib/pickups';
 import { FIRST_WILDS_LEGEND } from './legend';
+import { AMBER_QUEST } from './quests';
 
 export const AREA = defineArea({
   id: 'glacier-steps',
@@ -67,6 +68,8 @@ export const AREA = defineArea({
     // NPC-REGION: new people and pickups.
     pickup(39, 5, 'whole-tonic'),
     pickup(54, 11, 'bright-rekindle', { hidden: true }),
+    // Track TOWNLIFE-first-wilds: the route event.
+    AMBER_QUEST.pickup,
   ],
   habitats: [
     { habitatId: 'glacier-tarn', rect: [32, 7, 16, 11] },

@@ -12,9 +12,9 @@
  * generated entrants drawn from the region's catalog families (`TERRACE_ROSTER_FAMILY_IDS` in
  * `./index.ts`) with these names.
  */
-import type { RegionId, TrainerId } from '../../../../src/contracts/ids';
-import type { TrainerDef, TrainerRole } from '../../../../src/contracts/trainer';
-import { type ReturningEntrant, team } from './types';
+import type { CallId, FamilyId, MoveId, RegionId, TrainerId } from '../../../../src/contracts/ids';
+import type { TrainerDef, TrainerPlan, TrainerRole } from '../../../../src/contracts/trainer';
+import { type PlannedMember, type ReturningEntrant, team } from './types';
 
 const region: RegionId = 'terrace';
 /** The engine's `CHAMPIONSHIP_STORY_POS` (src/engine/competition/entrant.ts). */
@@ -26,8 +26,10 @@ interface Row {
   title: string;
   role: Extract<TrainerRole, 'councillor' | 'champion'>;
   pos: number;
-  team: string[];
+  team: (string | PlannedMember)[];
   aiProfile: string;
+  /** The trainer's game plan (track LEADERS-terrace). */
+  plan?: TrainerPlan;
   classId: string;
   intro: string;
   defeat: string;
@@ -99,8 +101,56 @@ const CHAMPION: Row = {
   title: 'Champion of the Highlands',
   role: 'champion',
   pos: 930,
-  team: ['dukehop', 'dingwhelk', 'dartmite', 'furlcoil@furlspring', 'flitglow', 'impkin@impugil'],
-  aiProfile: 'adaptive',
+  plan: {
+    archetype: 'combo',
+    winCondition: ['dukehop' as FamilyId],
+    keyMoves: [
+      'iron-stance',
+      'battle-cry',
+      'numbing-pulse',
+      'favouring-wind',
+      'swarm-signal',
+      'plate-up',
+      'lingering-dread',
+    ] as MoveId[],
+    setupStages: 1,
+    switchRule: 'preserveWinCondition',
+    keyCalls: ['brace' as CallId, 'focus' as CallId],
+    counter:
+      'Break the combo turn: Disrupt or Brace it, put the combo user to sleep, and remove the support partner first.',
+  },
+  team: [
+    {
+      id: 'dukehop',
+      item: 'weighted-band',
+    },
+    { id: 'dingwhelk', item: 'bark-vest' },
+    {
+      id: 'dartmite',
+      item: 'sight-lens',
+    },
+    {
+      id: 'furlcoil@furlspring',
+      item: 'calm-pendant',
+    },
+    {
+      id: 'flitglow',
+      item: 'breath-bead',
+    },
+    {
+      id: 'impkin@impugil',
+      item: 'whetstone-chip',
+    },
+    {
+      id: 'jinxnip',
+      item: 'thrift-knot',
+    },
+    {
+      id: 'tombcarp',
+      item: 'focus-prism',
+    },
+  ],
+  aiProfile: 'comboSpecialist',
   classId: 'beastmaster',
   intro: 'I climbed every terrace in this valley before I held this title. Show me your climb.',
   defeat: 'A good climb. The view from here is yours today.',
@@ -116,6 +166,7 @@ const toDef = (r: Row): TrainerDef => ({
   storyPos: TERRACE_CHAMPIONSHIP_STORY_POS,
   classId: r.classId as NonNullable<TrainerDef['classId']>,
   aiProfile: r.aiProfile,
+  ...(r.plan ? { plan: r.plan } : {}),
   team: team(...r.team),
   format: 'singles',
   intro: [r.intro],

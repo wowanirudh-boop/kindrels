@@ -1,0 +1,83 @@
+# TOWNLIFE-CORE status
+
+Branch `claude/townlife-core`, from `main` at 9e8795e. Owner direction v0.69 (design/GDD.md sections 4, 7, 16 and the change log).
+
+## Done
+
+- GDD v0.69: owner direction in sections 4 (towns, routes, interiors), 7 (local stories and quests), 16 (pre-fight line once) and a change-log row dated 2026-12-09.
+- Anti-sameness checks, `tests/sim/townlife/`:
+  - `analysis.ts`: the four measures (town layout similarity, route beats, quest givers, service-room clones).
+  - `report.test.ts`: prints every offender and passes. `npm run townlife-report` shows the output.
+  - `enforce.test.ts`: with enforcement off, each check must be no worse than its baseline count (a ceiling, so the problem cannot grow); with enforcement on, no offender is allowed.
+  - `config.ts`: the switch `TOWNLIFE_ENFORCE` and the `BASELINE` counts.
+- Baseline: `BASELINE.md` (65 similar town pairs, 37 towns in overused plan templates, 36 of 37 halls at the top, 21 similar gate-village pairs, 35 routes without a beat, 39 towns without a quest giver, 100 towns sharing a service room).
+- Shared support for the region tracks (how to use it: `HOWTO.md`):
+  - `questChain` (`content/_lib/quests.ts`): multi-step quests with `talk`, `find`, `deliver`, `show` (show a Kindrel), `escort` and `flag` steps; a `story` line and the `giver` for the quest log.
+  - `routeBeat` and `roadblock`: route set-pieces and story roadblocks, loaded from `*_BEATS` exports by `src/game/campaign/regions.ts` (`RegionPack.beats`; `allRegionTriggers` includes them).
+  - `townlife.showKindrel` script command (`src/game/campaign/townlife.ts`), registered with the campaign.
+  - NPC `when` (`src/contracts/area.ts`): people and props present only while a flag expression holds (drawn, blocking, talkable); the world checks treat them as gone.
+  - `keepsakes(region, [...])`: region-local quest key items, picked up by the content registry.
+  - Varied service rooms (`content/_lib/interiors.ts`): 5 mending-house and 4 store plans, own plans with furnishing characters, tile, prop and sign dressing; counter rules checked when the area is built. The classic rooms are unchanged.
+  - `sideQuest` definitions now carry their `giver` too.
+- Quest log: Menu → Quests (`src/game/slice/questLog.ts`, `menu.ts`): active quests with giver, story, steps done and the current step; finished quests. E2E: `tests/e2e/screens/quest-log.spec.ts` on desktop, phone portrait and phone landscape.
+
+## API for the region tracks (details and examples: `HOWTO.md`)
+
+All in `content/_lib` (exported from its index) unless noted; all additive, today's content unchanged.
+
+| Integrator item | API |
+|---|---|
+| (1) Interiors | `mendingHouseArea` / `storeArea` take `style: { plan, floor, wall, mat, props, signs, notice }`. `plan` is a ready plan (`CARE_PLANS`: classic, long-hall, wide-hall, garden, hearth; `STORE_PLANS`: classic, aisles, market, corner) or the town's own `InteriorPlan { ground, keeper, folk, coach?, notice, legend? }` of any size. Extra visitor spots get `visitor-3`… (`serviceFolkIds`). Counter rules checked on build (`checkInteriorPlan`). Default: today's rooms. |
+| (1) Exteriors | `withServices(town, { care: { x, y, w?, h?, walls?, sign? }, store: {…} })`: any footprint ≥ 3 × 2; `walls: 'stilt' \| 'adobe' \| 'brick'` gives the town's wall style while the roof and awning keep the service colour (`src/game/world/render/paint/masses.ts`). House roof keys: `roof-slate`, `roof-turf`, `roof-tile`, `roof-thatch`, `roof-copper`. |
+| (2) Quests | `questChain(region, spec)` with steps `talk`, `find`, `deliver` (bring item), `battle` (defeat a trainer), `show` (`match: { form?, family?, type?, caughtIn? }`, game command `townlife.showKindrel`), `catch` (wild battle; `winCounts` for "tire it out"), `reach` (an area or a tile rectangle), `escort`, `flag` (story flag). Exports: `*_QUESTS` (`chain.quest`), interact triggers (`chain.triggers`), `*_BEATS` (`chain.beats`), area objects (`chain.pickupsIn(area)`). Quest log: Menu → Quests. `keepsakes(region, […])` for quest key items in the region's own folder. |
+| (3) House doors | No shared change needed: a region adds a warp on its town map and a `world/<town>-<room>.area.ts` interior (kind `interior`) whose warp links back; both files are the region's (Iron Capital's branch already does this). |
+| (4) Routes | `routeBeat(region, { id, area, rect?, when?, once?, actor?, lines, sets?, then?, battle? })` (enterTile with `rect`, else enterArea; one-shot; `battle` replays the beat until won), `roadblock(region, { id, area, rect, until, speaker, lines, back })`. Export them in a `*_BEATS` array in `world/scripts.ts`. NPC objects may carry `when` (present only while it holds): roadblock people who step aside, people who arrive. |
+| (5) Layout checks | `tests/sim/townlife`: tile-layout similarity (> 0.55), plan templates (hall zone + road band, ≤ 3 towns each), halls in the top third (≤ half), gate villages (> 0.40), route beats, quest givers, service-room clones. Counts: `BASELINE.md`. |
+
+## How the integrator turns enforcement on
+
+1. Merge the eight TOWNLIFE-<region> pull requests.
+2. Run `npm run townlife-report`; every list should be empty.
+3. Set `TOWNLIFE_ENFORCE` to `true` in `tests/sim/townlife/config.ts` (the line `export const TOWNLIFE_ENFORCE: boolean = false || ...`), and run `npm run check`.
+4. To try it before that edit: `TOWNLIFE_ENFORCE=1 npx vitest run tests/sim/townlife`.
+
+Until then, a region track that fixes offenders may lower the matching `BASELINE` count in the same pull request; nobody raises it.
+
+## Region needs (from planning/townlife-*/STATUS.md "Needs from CORE")
+
+Round 1 (read 2026-12-08 late; branches canopy, fjord, starwell, terrace had needs; first-wilds, sky-shelf, tidewater had none yet; iron-capital a placeholder):
+
+| Need | From | Done |
+|---|---|---|
+| NPC `when` (roadblock people, people who arrive or leave) | canopy, fjord, starwell, terrace | Yes: `src/contracts/area.ts`, world sim, NPC walks, actor stage |
+| Party check ("show a Kindrel") | canopy, fjord, starwell, terrace | Yes: `townlife.showKindrel`, `show` step |
+| Quest key items | canopy, fjord, starwell, terrace | Yes: `keepsakes(region, …)` in the region's own folder |
+| Non-interact triggers from `world/scripts.ts` | fjord (terrace: route events) | Yes: `*_BEATS`, `routeBeat`, `roadblock` |
+| Multi-step quests; battle, catch and story-flag steps | terrace | Yes: `questChain` with `battle`, `catch`, `flag` steps |
+| More visitors per service room | canopy | Yes: `visitor-3`…, `serviceFolkIds` |
+| Roof colour per building | fjord | Yes: five roof keys |
+| Other service footprints | starwell, terrace | Yes: `w`, `h` on `withServices` spots |
+| GDD note: battle, catch and story-gated quests | terrace | Yes: §7 v0.69 wording |
+| A real follower escort | terrace, tidewater (round 2) | Yes (round 2): `townlife.follow` / `townlife.unfollow`; escort step `pickup` |
+
+Round 2 (polled 2026-12-08 23:44 UTC; all eight branches have a needs list now):
+
+| Need | From | Done |
+|---|---|---|
+| Follow command for escorts | tidewater (terrace) | Yes: `townlife.follow { actor }` / `townlife.unfollow` (`WorldSystems`, `WorldScene`): the escort walks one tile behind, swaps places if the player turns into it, reappears behind after a door or a seam; not saved (after a reload the arrival scene walks them in). Escort steps take `pickup: { area, npc, speaker, lines }`. E2E: `tests/e2e/world/escort.spec.ts`. |
+| Checker: battle and catch branches count as beats | iron-capital | Yes: `allCmds` walks `win`, `lose`, `caught`, `fled` |
+| Entry test counts quest givers as townsfolk | first-wilds | Yes: `tests/sim/world/first-wilds-entry.test.ts` counts every interact trigger of the region pack |
+| Copy minor decisions to `planning/DECISIONS.md` | tidewater | Yes: one row (TOWNLIFE-TIDEWATER) |
+| Second store visitor | iron-capital | Yes (round 1): a store plan with two `folk` spots gets `shopper-2`; `T.store` takes two folk lines |
+| Service exteriors: footprint and roof or wall variant | first-wilds, sky-shelf, tidewater, iron-capital | Footprint and walls yes (round 1). Roof tint per building: no. The red and blue service roofs are what make the buildings findable (v0.62); towns vary walls, size and placement instead. |
+| Hand-drawn service rooms in `content/_lib` | tidewater, iron-capital, terrace | Yes (round 1): `style.plan` takes a region's own `InteriorPlan`; region kits can move onto it |
+| A catch event or party predicate | sky-shelf | Yes: `show` step (`caughtIn`, form, family, type) and `catch` step; no separate caught event |
+| GDD: battle, catch and story-gated quests | terrace | Yes (round 1) |
+
+## Integrator messages (2026-12-08, 22:34 and 22:35)
+
+Answered by the API table above (DONE head 02b1b96d). A reply by session message failed (the integrator session needs a trusted device), so this section is the reply.
+
+- Trainer post-battle line: already exists, `TrainerDef.after` (track NPC-CORE); rematch lines are the trainers track's.
+- Per-store local stock: not built. It changes what stores sell, which is the economy's ruling (track ECON), and no region has asked for it yet. It can be added on request as an optional `stock` list on `T.store` that the shop command reads.
+- Follower escort: not built (see the needs table).

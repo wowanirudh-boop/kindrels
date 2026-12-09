@@ -81,6 +81,8 @@ export const AREA = defineArea({
     // NPC-REGION: new people and pickups.
     pickup(46, 8, 'whole-tonic'),
     pickup(58, 7, 'summit-orb', { qty: 2, hidden: true }),
+    // Track TOWNLIFE-first-wilds: the route event.
+    { kind: 'npc', id: 'heartwood-straggler', x: 14, y: 12, facing: 'up' },
   ],
   habitats: [
     { habitatId: 'heartwood-pools', rect: [8, 5, 12, 7] },

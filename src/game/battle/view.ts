@@ -28,6 +28,7 @@ import type { GrowthEntry } from '../slice/growth';
 import { h } from '../ui/kit/dom';
 import { createKit, type Kit } from '../ui/kit/kit';
 import { toast } from '../ui/kit/overlays';
+import { takeSpoken } from '../ui/spoken';
 import { Animator } from './anim';
 import { CommandPanel, type EndChoice, type HintSetting, matchupKey } from './commands';
 import type { DescribeContext } from './describe';
@@ -55,6 +56,12 @@ export interface BattleViewOptions {
   items: ReadonlyMap<ItemId, ItemDef>;
   nameOfForm(id: FormId): string;
   trainerName: string;
+  /**
+   * What the world said just before this battle (track BATTLE-INTRO): the opening line is left
+   * out when it would repeat one of them. Default: the world dialogue's notes (`../ui/spoken`),
+   * taken (and cleared) when the view is made.
+   */
+  said?: readonly string[];
   motion: Motion;
   /** 1 = normal; 0 skips waits (tests). */
   speed: number;
@@ -102,12 +109,15 @@ export class BattleView {
   /** Every event played, in order. */
   readonly events: BattleEvent[] = [];
   result: BattleResult | null = null;
+  /** What the world said just before this battle (`BattleViewOptions.said`). */
+  private readonly said: readonly string[];
 
   constructor(
     private readonly game: Phaser.Game,
     readonly o: BattleViewOptions,
   ) {
     this.learned = o.learned ?? new Set<string>();
+    this.said = o.said ?? takeSpoken();
     this.root = h('div', { class: 'kb-root' });
     document.body.append(this.root);
     this.kit = createKit(this.root, getInput(), getViewport());
@@ -161,6 +171,7 @@ export class BattleView {
       itemName: (id) => this.o.items.get(id)?.name ?? id,
       wild: this.o.setup.sides[1].trainerId === undefined,
       trainerName: this.o.trainerName,
+      said: this.said,
     };
   }
 

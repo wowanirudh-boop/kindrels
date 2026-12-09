@@ -53,6 +53,8 @@ export const AREA = defineArea({
   objects: [
     { kind: 'sign', id: 'route-sign', x: 24, y: 24, text: 'Glacier Field. Ice does not forgive.' },
     // NPC-REGION: living NPCs and pickups.
+    // TOWNLIFE: a Ministry of Supply surveyor measuring the ice for a copper road.
+    { kind: 'npc', id: 'surveyor-klara', x: 28, y: 11, facing: 'down' },
     pickup(53, 2, 'deep-salve'),
     pickup(13, 15, 'stamina-draught', { hidden: true }),
   ],

@@ -96,6 +96,8 @@ export const AREA = defineArea({
       text: 'The cliffs north lead to the Cliff Walk. Bring a line.',
     },
     // NPC-REGION: living NPCs and pickups.
+    // TOWNLIFE: Copperhold's cart hand on the moor road.
+    { kind: 'npc', id: 'cart-hand-geir', x: 24, y: 11, facing: 'down' },
     { kind: 'npc', id: 'shepherd-eirik', x: 52, y: 9, facing: 'left' },
     pickup(56, 3, 'mending-salve', { qty: 2 }),
     pickup(32, 27, 'field-orb', { qty: 2, hidden: true }),

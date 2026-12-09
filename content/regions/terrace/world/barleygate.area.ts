@@ -1,85 +1,76 @@
 /**
- * Barleygate (track ENTRY-terrace): the gate village where the arch from the university opens.
- * It holds no hall and no wild grass: the mending house (red roof, the healer inside) a few
- * steps from the gate, the store (blue roof), a few houses and the steam pool on the square. The
- * greeter meets first-time arrivals (the region intro, `../story/intro.ts`); the road runs east
- * into Stepvale, where the first hall stands.
+ * Barleygate (track ENTRY-terrace; redrawn by track TOWNLIFE-terrace): the gate village where
+ * the arch from the university opens, a threshing village at the foot of the terraces. It holds
+ * no hall and no wild grass. The gate road runs straight east to Stepvale; north of it stand the
+ * gate-house mending house (red roof, a few steps from the arch), the steam-pool green with the
+ * bakery, the weaver's cottage and the narrow store (blue roof); south of it the fenced barley
+ * plot, the threshing floor ringed with standing stones, the granary and the goat pen.
+ * The greeter meets first-time arrivals (the region intro, `../story/intro.ts`).
  */
-import { defineArea, withServices } from '../../../_lib';
+import type { AreaSource } from '../../../../src/contracts/area';
+import { defineArea } from '../../../_lib';
 import { pickup } from '../../../_lib/pickups';
+import { homeDoor, roofsOver, serviceDoors } from './build';
 import { TERRACE_LEGEND } from './legend';
 
-const TOWN = defineArea({
+const GROUND = [
+  'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  'T............HHHHHH.......T........T',
+  'T.......T....HHHHHH...KKKK.....HHHHT',
+  'TT...........HHDHHH...KKKK.....HHHHT',
+  'T...........p______p..KDKK.....HHHHT',
+  'T.RRRRRR....___MM___.......EEEE....T',
+  'T.RRRRRR.T..___MM___.......EEEE....T',
+  'T.RRRRRR....________.T.....EEEE....T',
+  'T.RRR!RR....p______p.......E!EE.YYYT',
+  'T...._.........__..................T',
+  'g___________________________________',
+  'T___________________________________',
+  'TFFFFFFFFF.........................T',
+  'TFtttttttF..8___8___8..GGGGGGG.FFFFT',
+  'TF.........._________..GGGGGGG.F..FT',
+  'TFtttttttF..8_______8..GGGGGGG....FT',
+  'TFtttttttFT._________T.GGGDGGG.FFFFT',
+  'TFFFFFFFFF..8_______8..............T',
+  'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+];
+
+const services = serviceDoors({ id: 'barleygate', name: 'Barleygate' }, { x: 5, y: 8 }, { x: 28, y: 8 });
+
+const TOWN: AreaSource = {
   id: 'barleygate',
   regionId: 'terrace',
   kind: 'town',
   name: 'Barleygate',
   climate: 'plains',
   legend: TERRACE_LEGEND,
-  ground: [
-    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
-    'T...........T................T.....T',
-    'T..HHHHH.......HHHHH.....HHHHH.....T',
-    'T..HHHHH.......HHHHH.....HHHHH..T..T',
-    'T..HHHHH.......HHHHH.....HHHHH.....T',
-    'T..HHHHH.......HHHHH.....HHHHH.....T',
-    'T..................................T',
-    'T..........................Y..Y..Y.T',
-    'T..............MM..................T',
-    'T..............MM..................T',
-    'g___________________________________',
-    'T___________________________________',
-    'T..................................T',
-    'T...HHHHH.....HHHHHH.....HHHHHH....T',
-    'T...HHHHH.....HHHHHH.....HHHHHH....T',
-    'T...HHHHH.....HHHHHH.....HHHHHH....T',
-    'T.........................T........T',
-    'T....T.............................T',
-    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  ground: GROUND,
+  overhead: roofsOver(GROUND),
+  warps: [
+    { id: 'hub-gate', x: 0, y: 10, to: { areaId: 'campus', warpId: 'terrace-arch' }, exit: 'right' },
+    ...services.warps,
+    homeDoor('bakery-door', 15, 3, 'barleygate-bakery'),
+    homeDoor('granary-door', 26, 16, 'barleygate-granary'),
   ],
-  overhead: [
-    '                                    ',
-    '                                    ',
-    '   rrrrr       rrrrr     rrrrr      ',
-    '   rrrrr       rrrrr     rrrrr      ',
-    '   rrrrr       rrrrr     rrrrr      ',
-    '                         rrrrr      ',
-    '                                    ',
-    '                                    ',
-    '                                    ',
-    '                                    ',
-    '                                    ',
-    '                                    ',
-    '                                    ',
-    '    rrrrr     rrrrrr     rrrrrr     ',
-    '    rrrrr     rrrrrr     rrrrrr     ',
-    '    rrrrr     rrrrrr     rrrrrr     ',
-    '                                    ',
-    '                                    ',
-    '                                    ',
-  ],
-  warps: [{ id: 'hub-gate', x: 0, y: 10, to: { areaId: 'campus', warpId: 'terrace-arch' }, exit: 'right' }],
   gates: [{ id: 'to-hub', x: 0, y: 10, to: { areaId: 'campus', warpId: 'terrace-arch' }, leadsTo: 'hub' }],
   seams: [{ edge: 'right', areaId: 'stepvale', offset: 3, range: [10, 12] }],
   objects: [
+    ...services.signs,
     // Track NPC-REGION: gift givers, the status tutor and a hidden find in the corner.
     { kind: 'npc', id: 'seed-keeper', x: 8, y: 7, facing: 'down' },
-    { kind: 'npc', id: 'salve-aunt', x: 22, y: 16, facing: 'up' },
+    { kind: 'npc', id: 'salve-aunt', x: 22, y: 12, facing: 'up' },
     { kind: 'npc', id: 'runner', x: 34, y: 6, facing: 'left' },
-    { kind: 'npc', id: 'herbalist', x: 8, y: 12, facing: 'up' },
+    { kind: 'npc', id: 'herbalist', x: 10, y: 13, facing: 'up' },
     pickup(34, 1, 'mending-salve', { hidden: true }),
-    // The services: the mending house (north-west, by the gate) and the store (north) are
-    // stamped on below.
     // The greeter, a step from the gate.
     { kind: 'npc', id: 'gate-greeter', x: 4, y: 9, facing: 'left' },
-    // Townsfolk.
-    { kind: 'npc', id: 'barley-farmer', x: 12, y: 8, facing: 'down', wander: { radius: 2 } },
-    { kind: 'npc', id: 'flag-weaver', x: 30, y: 8, facing: 'up' },
+    // Townsfolk. Baker Rue works inside the bakery now (`barleygate-bakery.area.ts`).
+    { kind: 'npc', id: 'barley-farmer', x: 11, y: 15, facing: 'left', wander: { radius: 1 } },
+    { kind: 'npc', id: 'flag-weaver', x: 24, y: 6, facing: 'down' },
     { kind: 'npc', id: 'youngster', x: 20, y: 12, facing: 'down', wander: { radius: 2 } },
-    { kind: 'npc', id: 'goat-herder', x: 10, y: 16, facing: 'right', wander: { radius: 2 } },
-    { kind: 'npc', id: 'pilgrim', x: 24, y: 7, facing: 'down' },
-    { kind: 'npc', id: 'old-climber', x: 31, y: 16, facing: 'left' },
-    { kind: 'npc', id: 'baker', x: 17, y: 16, facing: 'up', wander: { radius: 1 } },
+    { kind: 'npc', id: 'goat-herder', x: 33, y: 17, facing: 'up', wander: { radius: 1 } },
+    { kind: 'npc', id: 'pilgrim', x: 17, y: 9, facing: 'down' },
+    { kind: 'npc', id: 'old-climber', x: 31, y: 12, facing: 'left' },
     // Signs.
     { kind: 'sign', id: 'town-sign', x: 2, y: 9, text: 'Barleygate. Gate to the Terrace Highlands.' },
     {
@@ -89,12 +80,15 @@ const TOWN = defineArea({
       y: 9,
       text: 'East: Stepvale and its hall. Then the barley fields.',
     },
+    {
+      kind: 'sign',
+      id: 'threshing-sign',
+      x: 16,
+      y: 17,
+      text: 'The threshing floor. Stones older than the town.',
+    },
   ],
   spawn: { x: 1, y: 10, facing: 'right' },
-});
+};
 
-/** The mending house and the store (track WD-terrace, `content/_lib/services.ts`). */
-export const AREA = withServices(TOWN, {
-  care: { x: 3, y: 2 },
-  store: { x: 15, y: 2 },
-});
+export const AREA = defineArea(TOWN);

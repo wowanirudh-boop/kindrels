@@ -158,6 +158,11 @@ export interface NpcWalkWorld {
    * a beaten trainer stood on a 1-tile beach path). The scene answers true for beaten trainers.
    */
   mayYield?(areaId: AreaId, id: string): boolean;
+  /**
+   * Whether the authored NPC `id` is there now (track TOWNLIFE-CORE: an NPC with a `when`).
+   * Absent: every NPC is there.
+   */
+  present?(areaId: AreaId, id: string): boolean;
 }
 
 interface Walk {
@@ -433,6 +438,11 @@ export class NpcWalks {
     this.world.pose?.(area.meta.id, id, n);
   }
 
+  /** Whether NPC `id` of `areaId` is mid-walk now. */
+  isWalking(areaId: AreaId, id: string): boolean {
+    return Boolean(this.live.get(areaId)?.get(id)?.walk);
+  }
+
   /** Takes a spawned story actor away again (its walk, if any, ends at once). */
   remove(areaId: AreaId, id: string): boolean {
     const byId = this.live.get(areaId);
@@ -462,7 +472,14 @@ export class NpcWalks {
     const byId = this.live.get(areaId);
     if (byId) for (const n of byId.values()) if (n.x === x && n.y === y) return n.id;
     const area = this.world.lookup(areaId);
-    const o = area?.objects.find((o) => o.kind === 'npc' && o.x === x && o.y === y && !byId?.has(o.id));
+    const o = area?.objects.find(
+      (o) =>
+        o.kind === 'npc' &&
+        o.x === x &&
+        o.y === y &&
+        !byId?.has(o.id) &&
+        (this.world.present?.(areaId, o.id) ?? true),
+    );
     return o?.id;
   }
 

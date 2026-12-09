@@ -62,6 +62,8 @@ export const AREA = defineArea({
     },
     { kind: 'sign', id: 'whirl-sign', x: 22, y: 14, text: 'Whirlpool. Give it room.' },
     // NPC-REGION: living NPCs and pickups.
+    // TOWNLIFE: the Front's deckhand guards the church porch until Morrow sends the player.
+    { kind: 'npc', id: 'front-deckhand-una', x: 52, y: 9, facing: 'left' },
     pickup(47, 25, 'mending-salve', { qty: 2 }),
     pickup(50, 3, 'keen-orb', { hidden: true }),
   ],

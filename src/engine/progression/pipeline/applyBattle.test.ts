@@ -4,7 +4,7 @@ import type { Kindrel } from '../../../contracts/kindrel';
 import { hasMetForm } from '../history/history';
 import { createKindrel, formOf, maxHpOf } from '../kindrel/create';
 import { F, lifecycleDb, M, testCapture, uid } from '../kindrel/lifecycle.fixture';
-import { xpReward } from '../xp/xp';
+import { ACTIVE_XP_SHARE, xpReward } from '../xp/xp';
 import { applyBattle, isParticipant } from './applyBattle';
 
 const db = lifecycleDb();
@@ -90,7 +90,13 @@ describe('post-battle pipeline (CP6)', () => {
     const party = [seed(1, 20), seed(2, 20), seed(3, 20)];
     const { party: out, report: rep } = applyBattle(party, result(20), db, ctx);
     const [a, b, c] = out as [Kindrel, Kindrel, Kindrel];
-    const full = xpReward({ recipientLevel: 20, foeLevel: 20, foeYield: 0.8, trainerOwned: true, share: 1 });
+    const full = xpReward({
+      recipientLevel: 20,
+      foeLevel: 20,
+      foeYield: 0.8,
+      trainerOwned: true,
+      share: ACTIVE_XP_SHARE,
+    });
     const bench = xpReward({
       recipientLevel: 20,
       foeLevel: 20,
@@ -98,8 +104,10 @@ describe('post-battle pipeline (CP6)', () => {
       trainerOwned: true,
       share: 0.3,
     });
-    expect(full).toBe(72);
-    expect(bench).toBe(22);
+    // Base 60 × yield 0.8 × trainer 1.25 = 60: 36 at the active share 0.6, 18 at the bench's 0.3
+    // (v0.70; with v0.12's trainer 1.5 and full share it was 72 and 22).
+    expect(full).toBe(36);
+    expect(bench).toBe(18);
     expect(rep.map((r) => [r.participant, r.xp, r.ep])).toEqual([
       [true, full, 4],
       [false, bench, 0],
@@ -138,7 +146,8 @@ describe('post-battle pipeline (CP6)', () => {
   });
 
   it('levels up, keeps damage taken, and learns level moves into the library', () => {
-    const k = seed(1, 4);
+    // Part-way into level 4 (v0.70's smaller active share alone no longer fills a level-4 bar).
+    const k = { ...seed(1, 4), xpInLevel: 60 };
     const { party, report: rep } = applyBattle([k], result(8), db, ctx);
     const out = party[0] as Kindrel;
     expect(out.level).toBeGreaterThan(4);
@@ -181,7 +190,13 @@ describe('post-battle pipeline (CP6)', () => {
     });
     const { party, report: rep } = applyBattle([k], r, db, ctx);
     expect(rep[0]?.xp).toBe(
-      xpReward({ recipientLevel: 20, foeLevel: 20, foeYield: 0.8, trainerOwned: false, share: 1 }),
+      xpReward({
+        recipientLevel: 20,
+        foeLevel: 20,
+        foeYield: 0.8,
+        trainerOwned: false,
+        share: ACTIVE_XP_SHARE,
+      }),
     );
     expect(rep[0]?.masteryRanks).toEqual([{ moveId: M.tackle, from: 4, to: 5 }]);
     expect(party[0]?.history.notable.map((n) => n.kind)).toEqual(['rank-5']);

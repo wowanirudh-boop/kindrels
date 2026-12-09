@@ -155,6 +155,8 @@ export const AREA = defineArea({
     pickup(1, 46, 'whole-tonic', { hidden: true }),
     // Services, townsfolk and travellers (track ENTRY-terrace).
     { kind: 'npc', id: 'ice-climber', x: 25, y: 20, facing: 'left' },
+    // Track TOWNLIFE-terrace: the old bridge warden's marker stake in the ice (a story-step quest).
+    { kind: 'sign', id: 'dam-marker', x: 24, y: 3, text: 'A stake in the ice, ringed with red paint.' },
     {
       kind: 'sign',
       id: 'route-sign',

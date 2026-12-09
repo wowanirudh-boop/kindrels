@@ -66,6 +66,13 @@ export const STARWELL_AREAS = [
   'fogwharf-store',
   'starwell-mending-house',
   'starwell-store',
+  // One more building in every town: a home, a guild room or a landmark (track TOWNLIFE-starwell).
+  'wayspring-spring-house',
+  'oasis-rest-well-house',
+  'canyonmouth-rope-hall',
+  'grassreach-lamp-workshop',
+  'fogwharf-lighthouse',
+  'starwell-chart-room',
 ] as const;
 
 /**

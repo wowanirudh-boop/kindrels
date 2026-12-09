@@ -170,7 +170,8 @@ function trainerTrigger(t: TrainerSpot): SliceTrigger {
           ifCmd(
             STARTER_FLAG,
             [
-              { cmd: 'say', speaker, lines: [CHALLENGE_LINE, t.def.intro.join(' ')] },
+              // One challenge box (BATTLE-INTRO): the trainer's own intro, the shout only without one.
+              { cmd: 'say', speaker, lines: [t.def.intro.join(' ').trim() || CHALLENGE_LINE] },
               {
                 cmd: 'battle',
                 trainer: t.def.id,

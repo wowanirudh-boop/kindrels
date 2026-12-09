@@ -52,6 +52,15 @@ export const AREA = defineArea({
   ],
   objects: [
     // NPC-REGION: living NPCs (gifts, the tutor, the quest, pickups)
+    // TOWNLIFE: the route's story beat (content/regions/sky-shelf/world/townlife.ts).
+    { kind: 'npc', id: 'core-cutter', x: 47, y: 16, facing: 'left' },
+    {
+      kind: 'sign',
+      id: 'survey-stake',
+      x: 36,
+      y: 15,
+      text: 'Survey stake. Halo Spire academy. Core sample 14.',
+    },
     pickup(18, 3, 'deep-salve'),
     pickup(48, 7, 'whole-tonic', { hidden: true }),
     { kind: 'npc', id: 'survey-hiker', x: 7, y: 16, facing: 'up' },

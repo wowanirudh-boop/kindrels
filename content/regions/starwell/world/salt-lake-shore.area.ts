@@ -5,6 +5,7 @@
 import { defineArea } from '../../../_lib';
 import { pickup } from '../../../_lib/pickups';
 import { STARWELL_LEGEND } from './legend';
+import { SALT_SPRING_PICKUP } from './quests';
 
 export const AREA = defineArea({
   id: 'salt-lake-shore',
@@ -97,6 +98,10 @@ export const AREA = defineArea({
     { kind: 'npc', id: 'brine-reader', x: 20, y: 8, facing: 'down' },
     pickup(38, 1, 'field-orb', { qty: 2 }),
     pickup(38, 28, 'remedy-tonic', { hidden: true }),
+    // TOWNLIFE-starwell: Duneward's driver and scribe, and the spring keeper's salt crystal.
+    { kind: 'npc', id: 'wagon-driver', x: 27, y: 6, facing: 'down' },
+    { kind: 'npc', id: 'caravan-scribe', x: 33, y: 8, facing: 'down' },
+    SALT_SPRING_PICKUP,
   ],
   habitats: [
     { habitatId: 'salt-lake-crust', rect: [4, 6, 12, 8] },

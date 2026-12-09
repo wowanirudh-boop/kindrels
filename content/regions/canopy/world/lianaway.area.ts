@@ -56,6 +56,15 @@ export const AREA = defineArea({
     { edge: 'right', areaId: 'highbough', offset: 6, range: [14, 18] },
   ],
   objects: [
+    // TOWNLIFE-canopy: the carver's son, copying the pyramid's carvings.
+    { kind: 'npc', id: 'lianaway-sketcher', x: 35, y: 12, facing: 'up' },
+    {
+      kind: 'sign',
+      id: 'carving-sign',
+      x: 31,
+      y: 12,
+      text: 'A carving on the bottom step: a great frame strung with threads, and figures kneeling.',
+    },
     // NPC-REGION: living NPCs, pickups.
     pickup(54, 29, 'field-orb', { qty: 3 }),
     pickup(1, 30, 'focus-prism', { hidden: true }),

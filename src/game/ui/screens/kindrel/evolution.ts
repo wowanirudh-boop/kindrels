@@ -19,7 +19,7 @@ import { formPortrait } from '../art';
 import type { ScreenCtx, ScreenView } from '../host';
 import { kindrelName } from '../model';
 import { st } from '../strings';
-import { edgeChecks } from './common';
+import { edgeChecks, epText } from './common';
 
 /** The confirmation hold for an irreversible evolution (ui-ux §3.5: 1.2 s). */
 export const EVOLVE_HOLD_MS = 1200;
@@ -120,7 +120,11 @@ function confirmEvolve(ctx: ScreenCtx, k: Kindrel, b: BranchPreview): void {
       'div',
       {},
       h('p', { class: 'kr-warn' }, st('evo.permanent')),
-      h('p', {}, st('evo.surplus', { have: k.ep, cost: b.epCost, left: b.epSurplus })),
+      h(
+        'p',
+        {},
+        st('evo.surplus', { have: epText(k.ep), cost: epText(b.epCost), left: epText(b.epSurplus) }),
+      ),
     ),
     actions: [{ label: st('evo.notNow'), onPress: () => d?.close() }],
     extra: [hold],
@@ -182,7 +186,7 @@ export function evolutionScreen(ctx: ScreenCtx): ScreenView {
       h(
         'p',
         { class: 'kr-ep-surplus' },
-        st('evo.surplus', { have: k.ep, cost: b.epCost, left: b.epSurplus }),
+        st('evo.surplus', { have: epText(k.ep), cost: epText(b.epCost), left: epText(b.epSurplus) }),
       ),
       choose,
     );
