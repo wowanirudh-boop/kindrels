@@ -86,6 +86,8 @@ export const PLAN_VALUE = Object.freeze({
   PRESERVE_BELOW_PCT: 60,
   /** Extra weight on the win condition's own knockout chance (it is worth more than its HP). */
   WINCON_KO: 15,
+  /** Bracing the win condition, per unit of its knockout chance this turn (protect the sweeper). */
+  BRACE_WINCON: 20,
   /** Replacement: the setter when its field is down. */
   REPLACE_SETTER: 35,
   /** Replacement: the hazard layer when the foe side is clear. */
@@ -309,7 +311,7 @@ export interface PlanCtx {
   view: SideView;
   me: 0 | 1;
   plan?: ResolvedPlan;
-  data: { calls: ReadonlyMap<CallId, { cpCost: number }> };
+  data: { calls: ReadonlyMap<CallId, { cpCost: number; effects?: readonly { kind: string }[] }> };
   memory?: { fieldEnds: FieldEnds };
 }
 
@@ -376,6 +378,14 @@ export function planBonus(
     v.own.active.forEach((k, s) => {
       if (k && plan.isWinCon(k.formId)) value -= PLAN_VALUE.WINCON_KO * (ownFaint[s] ?? 0);
     });
+  // Brace (a damage-taken Call) on the win condition protects the sweeper.
+  const target = own.call?.target;
+  if (plan.hasWinCon && own.call && target && target.side === ctx.me) {
+    const def = ctx.data.calls.get(own.call.callId);
+    const k = v.own.active[target.slot];
+    if (def?.effects?.some((e) => e.kind === 'damageTakenMul') && k && plan.isWinCon(k.formId))
+      value += PLAN_VALUE.BRACE_WINCON * (ownFaint[target.slot] ?? 0);
+  }
   if (own.call && plan.keyCalls.has(own.call.callId)) {
     const cost = ctx.data.calls.get(own.call.callId)?.cpCost ?? 0;
     value += PLAN_VALUE.KEY_CALL_REFUND * cost * o.cpValue;

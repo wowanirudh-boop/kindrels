@@ -2,6 +2,41 @@
 
 Owner decision 2026-12-09 ("1+2"): the game is skill-based. Every hall master, rival, faction leader, councillor and champion runs a distinct game plan, and each hall's trial teaches the counter. This track owns the shared parts: the plan contract, plan-aware AI, the skill-gap harness, the rivals and the council.
 
+## Commits for region tracks
+
+- Contract and harness (milestone 1): `1247345a`.
+- Rival and council plans, plan kits, weather renewal (milestone 2): `a3ef28c8`.
+- Brace protection (milestone 3): `7d196b22`.
+- Authored moves as a priority list (milestone 4): the head after `7d196b22` on `claude/leaders-core`.
+
+## Harness convention (integrator ruling, provisional, 2026-12-09)
+
+Implemented in `tests/sim/balance/skillGap.ts`:
+
+1. **Party size 8**, the game's party (v0.65; `SKILL_GAP_PARTY`). Halls allow up to 8 (`HALL_PARTY_MAX`), but only Kindrels caught in the hall's region, so for a **hall master** the player's families come from the trainer's own region (`regionFamilies(def.regionId)`). For everyone else they come from every region played so far.
+2. **Two paired player teams per run:**
+   - `random`: random families (a casual player). Rows `masher`, `master`, ...
+   - `counter`: the 8 families of the same pool that score best against the trainer's built team by type (`counterFamilies`). Score: summed over the foe's members, the family's best type multiplier on that member minus that member's best multiplier on it. Types are the family's first stage below story position 400, else its last stage. Ties go to the family id. This heuristic ignores moves and stats. Rows `masher@counter`, `master@counter`, ...
+   - With `compareWithoutPlan`, each row also gets a `:noPlan` twin (for example `master@counter:noPlan`). `teams: ['random']` or `['counter']` plays one team only.
+3. **Targets** (`SKILL_GAP_TARGETS`): `masher` (random team) ≤ 0.25, and `master@counter` (tier 4, counter team) ≥ 0.70. The other rows are reported without targets.
+4. **Hall 1 of each region** (`SKILL_GAP_TARGETS_HALL1`): `masher` ≤ 0.50, `master@counter` ≥ 0.80.
+5. `meetsTargets(result, hall1)` checks both. The champion8 pins (tier 3, party 8, 0.70–0.80) stay a separate metric. Where a leader cannot meet both, champion8 wins and the region track reports the gap.
+
+Example (seed 3, 6 runs, no plans yet):
+
+| Trainer | masher | master | masher@counter | master@counter |
+|---|---|---|---|---|
+| tidewater-master-garrow (hall 1, k 0) | 1.00 | 1.00 | 1.00 | 1.00 |
+| tidewater-master-pask (hall 3, k 2) | 0.00 | 0.33 | 0.83 | 1.00 |
+
+Counter-picking by type is worth more than tier 4's play. At hall 3 a counter team lifts even the masher from 0.00 to 0.83. A region track whose leader should test play rather than preparation needs the plan to work against counter-picks too: coverage moves, or a second type on the team.
+
+## Milestone 4: authored moves scale with level (LEADERS-TERRACE's request, taken)
+
+Authored `TeamMemberTemplate.moves` are now a **priority list** (`npcMoves` in `src/engine/trainers/buildTeam.ts`), from kit tier 2 as before. The builder drops an authored move the form learns only above its level, or one its anatomy forbids, and keeps the rest in order. Moves outside the learnset, such as manual or coverage moves, stay. The level moveset refills the slots of the dropped ones; the list's length (at most 4) is kept, so list four moves to get four. One list therefore scales from k 0 to k 7: a level-8 Kindrel never carries a level-50 move, and at high k it still gets four strong moves. No trainer authored moves before this change, so no existing battle moves. Test: `tests/sim/trainers/authored-moves.test.ts`.
+
+Recommended for a plan: list the weather move and the sweeper's set-up move first in `moves`, or leave `moves` unset and let `planKitMoves` slot the plan's key moves. With authored moves, `planKitMoves` is not applied: the authored list is the plan's choice.
+
 ## Milestone 1: contract and harness
 
 Done:
@@ -56,7 +91,17 @@ Council plans:
 |---|---|---|---|---|---|
 
 
-Next: protecting the win condition in doubles (ally guard), combo set-up turns, and a doubles pass for `doublesSynergy`.
+## Milestone 3 (this head): protecting the win condition
+
+- Brace (any Call with a damage-taken multiplier) aimed at the win condition is worth `BRACE_WINCON` (20) per unit of its knockout chance that turn. Expert and Master consider Brace in their Call variants. Smart's rule-based Calls do not include Brace, so Smart does not brace for the plan.
+- No catalog move carries the ally guard (`guardAlly`), so a doubles plan protects its sweeper through Brace and the win condition's extra knockout weight. A doubles trainer that wants a guard move needs content first.
+
+## Open items and notes for the integrator
+
+- **Overlap with SKILL-AUDIT.** `claude/skill-audit` has its own measurement tools (`tools/skill-audit/`). This track's harness (`tests/sim/balance/skillGap.ts`) is the API the region tracks were told to use. If the two masher definitions differ, merging them is the integrator's call.
+- **Leader targets.** The region tracks own the leader targets. A first-hall master at k 0 is cut to three low-level Kindrels on AI tier 1 (the first-leg easing), so the masher wins there (baseline 1.00). The masher target cannot hold for first halls without changing the approved first-leg easing, which is an owner decision.
+- **Over-levelling target.** For the rivals, the masher's gain from +5 levels is larger with plans (+0.22 against +0.14). The plan lowers the masher's base rate more than its over-levelled rate. Sample: 50 battles per row.
+- Not done: combo set-up turns (the AI already values key combos, but it does not plan a turn ahead to enable one), and a `doublesSynergy` pass beyond Coordinate and key combos.
 
 
 ## API for region tracks
