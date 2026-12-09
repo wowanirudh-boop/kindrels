@@ -12,6 +12,50 @@ Owner decision 2026-12-09 ("1+2"): the game is skill-based. Every hall master, r
 - Milestone 5 (route tier, plan tags, repetition check, Master escalation, switching): `6942208c`.
 - Milestone 5 and the champion plan core, rebased onto `claude/integ-w33`, with the fixes above: branch `claude/leaders-core-w33`.
 
+## Easy openers at halls 1–2 (owner decision v0.73; on integ-w37 @ 45b33e60)
+
+The masher target does not apply to a three-member master. The tier-4 target still does.
+
+- `SkillGapResult.foeSize`: the trainer's built team size.
+- `MASHER_TARGET_MIN_FOE` = 4.
+- `meetsTargets(result, hall1)` now also returns `masherTargeted`. When the built team has three or fewer Kindrels, `masherTargeted` is false and `masher` reads true. `master` (tier 4 with the counter team) is unchanged.
+- A region loop that builds its own result without `foeSize` keeps the masher target, so nothing changes silently.
+
+Rows this affects, the first two masters in each region's hall order; authored sizes are as on integ-w37 @ 45b33e60:
+
+| Region | Hall | Master | Authored |
+|---|---|---|---|
+| tidewater | 1 | `tidewater-master-garrow` | 4 |
+| tidewater | 2 | `tidewater-master-vane` | 4 |
+| terrace | 1 | `te-hall-stepvale-master` | 7 |
+| terrace | 2 | `te-hall-mistcloister-master` | 5 |
+| starwell | 1 | `starwell-canyonmouth-master` | 4 |
+| starwell | 2 | `starwell-grassreach-master` | 5 |
+| fjord | 1 | `fjord-hall-harrow-master` | 8 |
+| fjord | 2 | `fjord-hall-pinecrest-master` | 8 |
+| canopy | 1 | `canopy-hall-rootfall-master` | 5 |
+| canopy | 2 | `canopy-hall-pyramid-master` | 5 |
+| sky-shelf | 1 | `sky-shelf-master-orla` | 3 |
+| sky-shelf | 2 | `sky-shelf-master-ilka` | 3 |
+| iron-capital | 1 | `ic-hall-metal-kessel` | 5 |
+| iron-capital | 2 | `ic-hall-electric-voss` | 5 |
+| first-wilds | 1 | `first-wilds-imre` | 3 |
+| first-wilds | 2 | `first-wilds-halma` | 3 |
+
+Once a region's hall 1–2 masters field three (v0.72), their masher rows become untargeted. Each region track drops its masher pins for them:
+- **Sky Shelf** (`orla`, `ilka`) and **First Wilds** (`imre`) already field three.
+- Masher rows for halls 1–2 appear in these tests:
+  - tidewater/skillgap.test.ts (`vane`);
+  - terrace/leaders.test.ts (`stepvale`, `mistcloister`), which uses `meetsTargets` and gets the exemption automatically once the masters field three;
+  - starwell/skillGap.test.ts (`grassreach`);
+  - fjord/skillGapRows.ts (`harrow`, `pinecrest`);
+  - canopy/leader-skill.test.ts (`rootfall`, `pyramid`);
+  - sky-shelf/skill-gap.test.ts (`orla`, `ilka`);
+  - iron-capital/skill-gap.test.ts (`kessel`, `voss`).
+- Region tests that compare the `masher` rate with `masherMax` directly need the same rule: skip the masher check when the built team has three.
+
+The hall-1 targets (`SKILL_GAP_TARGETS_HALL1`) stay as they are. Their masher half now applies only to a hall 1 master with four or more members, which v0.72 no longer has.
+
 ## Hall masters grow 3, 3, 6, 6, 8, 8 (owner decision v0.72; on integ-w37 @ 690699d0)
 
 Replaces the v0.71 section below for team size. Its level, plan and repetition conditions still apply.
