@@ -106,10 +106,12 @@ describe('Fjord Isles leaders: plans', () => {
     expect(FJORD_HALLS.map((h) => leader(h.hallMasterId).team.archetype)).toHaveLength(6);
   });
 
-  it('field eight Kindrels at every hall (GDD v0.71)', () => {
-    for (const h of FJORD_HALLS) {
-      expect(leader(h.hallMasterId).team.members, h.id).toHaveLength(8);
-      expect(h.leaderTeamSize, h.id).toBe(8);
+  it('field 3, 3, 6, 6, 8, 8 Kindrels in hall order (GDD v0.72)', () => {
+    const ladder = [3, 3, 6, 6, 8, 8];
+    expect(FJORD_HALLS).toHaveLength(ladder.length);
+    for (const [i, h] of FJORD_HALLS.entries()) {
+      expect(leader(h.hallMasterId).team.members, h.id).toHaveLength(ladder[i] as number);
+      expect(h.leaderTeamSize, h.id).toBe(ladder[i]);
     }
   });
 

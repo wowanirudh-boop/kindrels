@@ -32,8 +32,11 @@ export const HALL_COUNTS = Object.freeze({
 });
 /** The hall party is at most the full party size. */
 export const HALL_PARTY_MAX = 8;
-/** A hall master fields 4 to 8 Kindrels (draft §3.5). */
-export const HALL_LEADER_TEAM_MIN = 4;
+/**
+ * A hall master fields 3 to 8 Kindrels: owner decision v0.72 (2026-12-09) has a region's first two
+ * masters field three (was 4–8, draft §3.5).
+ */
+export const HALL_LEADER_TEAM_MIN = 3;
 export const HALL_LEADER_TEAM_MAX = 8;
 /**
  * Owner decision v0.71 (2026-12-09): every hall master fields eight Kindrels, the player's party.

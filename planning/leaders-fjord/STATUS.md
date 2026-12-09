@@ -239,3 +239,68 @@ Settings: LEADERS-CORE harness, party of 8, k = 3, 30 battles per row, seed 2026
   - Still inside curve1's target of 87–100% within two tries.
 - LEADERS-CORE's shared check, `tests/sim/trainers/hall-masters-eight.test.ts` (on `claude/integ-w37` eaefac68, merged), now passes for the Fjord Isles. Fjord is removed from its `PINNED` list.
 - Provisional integrator ruling: the eased first leg still cuts the first region's hall-1 master to three at k = 0 on Casual and Normal. Masters are measured at k ≥ 1; all the rates above are at k = 3.
+
+## Masters grow 3, 3, 6, 6, 8, 8 (owner decision, GDD v0.72; supersedes the eight above)
+
+Base: `claude/integ-w37` 00d327fb (contains 690699d0), merged; no force-push. Levels, plans and the champion's and Hale's sizes are unchanged.
+
+### Sizes
+
+| Hall | Size | Team | Plan core kept |
+|---|---:|---|---|
+| Harrowhaven | 3 | Kelpcalf, Kvalfin, Kipscut | Yes: the rain caller lead and both Kindrels the plan wins with. Langlet and the v0.71 additions are out. |
+| Pinecrest | 3 | Lurewisp, Threnwhelp, Kirkskate | Yes. Lurewisp leads with sleep and confusion; Threnwhelp is the Kindrel the plan wins with; Kirkskate drains and heals. All three key moves stay. Newtflick and Limbopus are out. |
+| Windroost | 6 | The original five + Tizzhawk | Yes. |
+| Beaconholm | 6 | The original five + Cragpup | Yes. |
+| Steamholt | 8 | Unchanged from v0.71 | Yes. |
+| Northsound | 8 | Unchanged from v0.71 | Yes. |
+
+Both three-member plans still work. No plan had to be reported as unworkable at three.
+
+### One shared-code change
+
+**What changed:** `HALL_LEADER_TEAM_MIN` 4 → 3 in `src/engine/halls/halls.ts`.
+
+**Why:** the hall validator's old 4–8 range contradicted the owner's three-member halls. This is the rule itself, not a loosened test.
+
+**For LEADERS-CORE:** please confirm it, or take it over.
+
+### The shared eight-member check
+
+**What it does now:** `tests/sim/trainers/hall-masters-eight.test.ts` on this base still checks for eight. LEADERS-CORE's v0.72 version had not landed.
+
+**What I did:** pinned the Fjord Isles there again. Unpin Fjord once the check follows v0.72.
+
+**Region test:** `leaders.test.ts` checks 3, 3, 6, 6, 8, 8.
+
+### Measured
+
+Settings: party of 8, k = 3, 30 battles per row, seed 20261209.
+
+| Leader | Size | Masher, random | Tier 4, counter | Curve expert (tier 3, party of 8) |
+|---|---:|---:|---:|---:|
+| Sigrun Vale | 3 | 100% ✗ (≤ 50%) | 100% ✓ | 100% ✓ |
+| Halvard Mott | 3 | 97% ✗ | 100% ✓ | 100% ✓ |
+| Brynja Fell | 6 | 37% ✗ | 100% ✓ | 63% ✗ |
+| Torvald Rask | 6 | 60% ✗ | 100% ✓ | 83% ✗ |
+| Ottilie Brann | 8 | 23% ✓ | 37% ✗ | 43% ✗ |
+| Jens and Maren Arvik | 8 | 0% ✓ | 57% ✗ | 13% ✗ |
+| Tamsin Hale | 5 | 20% ✓ | 97% ✓ | n/a |
+| Ragna Solberg | 8 | 3% ✓ | 33% ✗ | n/a |
+
+**What it shows:** the ladder trades one target for the other. Three-member halls are won by anyone. Eight-member halls stop the masher but also stop the counter-picked tier 4 at Steamholt and Northsound, and the curve's expert. As instructed, nothing was tuned.
+
+### Pins
+
+**`it.fails` rows** (`skillGapRows.ts`):
+- **Masher:** halls 1–4.
+- **Tier 4:** Steamholt, Northsound and the champion.
+- **Curve expert:** halls 3–6.
+
+**Unpinned:** Pinecrest's curve-expert row and Pinecrest's masher-meeting row from the v0.71 list, because they changed sides.
+
+### Other checks
+
+- **no-grind:** passes, Masterful at 42 of 47 (unchanged).
+- **First-time player at k = 0:** won within two tries 97%, first try 78%.
+- **npm run check:** passes.

@@ -23,6 +23,8 @@ const PINNED = new Set<string>([
   'tidewater',
   'terrace',
   'starwell',
+  // Fjord fields 3, 3, 6, 6, 8, 8 (owner decision v0.72); unpin when this check follows v0.72.
+  'fjord',
   'canopy',
   'iron-capital',
 ]);
