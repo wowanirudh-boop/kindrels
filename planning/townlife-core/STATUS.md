@@ -74,6 +74,27 @@ Round 2 (polled 2026-12-08 23:44 UTC; all eight branches have a needs list now):
 | A catch event or party predicate | sky-shelf | Yes: `show` step (`caughtIn`, form, family, type) and `catch` step; no separate caught event |
 | GDD: battle, catch and story-gated quests | terrace | Yes (round 1) |
 
+## Pre-enforcement report: claude/integ-w35 (5f39740… / c44c406c) merged with this branch, 2026-12-09 02:35 UTC
+
+`claude/integ-w35` does not yet contain this branch's last heads (675b954c, cb17222c), and `main` does not yet contain round 2. With this branch merged in, all 57 town-life tests pass in baseline mode. With `TOWNLIFE_ENFORCE=1`, four checks still fail:
+
+| Check | 2026-12-09 baseline (main) | integ-w35 + this branch | Offenders left |
+|---|---|---|---|
+| Town pairs with layout similarity > 0.55 | 65 | 0 | none |
+| Towns in a plan template shared by > 3 towns | 37 | 20 | hall top-centre · road h × 7 (anchorrest, beaconholm, canyonmouth, driftmere, harrowhaven, lattice, stepvale); hall none · road h × 5 (barleygate, cradlewater, tethergreen, wayhearth, wayspring); hall none · road none × 4 (cinder-gate, delta-crown, gullwick, mossgate); hall top-right · road hv × 4 (emberroot, grassreach, mirror-lake, oasis-rest) |
+| Halls in the top third beyond half | 18 (36 of 37) | 1 (19 of 37) | one of: anchorrest, beaconholm, canyonmouth, driftmere, emberroot, grassreach, harrowhaven, lantern-market, lattice, mirror-lake, oasis-rest, reedmouth, rootgather, saltreach, saltstair, steamholt, stepvale, stonecircle, undershore |
+| Gate-village pairs > 0.40 | 21 | 1 | cinder-gate ~ wayspring (0.42) |
+| Routes between towns without a beat | 35 | 3 | terrace: barley-terraces, broken-aqueduct, glacier-lake |
+| Towns without a quest giver | 39 | 0 | none |
+| Towns sharing a service room | 100 | 0 | none |
+| Cut-off doors and quest givers | 0 | 0 | none |
+
+Notes for the integrator:
+
+- The template, hall-position and gate-village checks were added after the region tracks' briefs (integrator audit, item 5), so the region tracks have not seen them. Two of the template groups (`hall none · road h`, `hall none · road none`) are hall-less towns, mostly gate villages, whose plans differ by kappa but share the coarse features; turning enforcement on will need a small follow-up in those regions, or a ruling that hall-less towns are exempt from the template rule.
+- Terrace's three routes carry people whose lines change with the story (Terrace STATUS, "routes use events that work today instead"). The check counts only scenes, roadblocks, state-changing talk and quest finds as beats, so these do not count; a `routeBeat` on each would close them.
+- Recommendation: enforce now the checks already at zero (layout pairs, quest givers, service rooms, doors) by lowering their `BASELINE` counts to 0 on main once the region tracks merge; turn `TOWNLIFE_ENFORCE` on after the four remaining offender lists are cleared.
+
 ## Integrator message (2026-12-09, 00:13): reachable doors
 
 Highbough Hall's door was boxed in by its sign and a route trainer after the Canopy redraw (fixed in integ-w33 by moving the trainer). New check, `blockedDoors` in `tests/sim/townlife/analysis.ts`, enforced at zero from the start (not behind `TOWNLIFE_ENFORCE`: a door nobody can reach is a bug):
