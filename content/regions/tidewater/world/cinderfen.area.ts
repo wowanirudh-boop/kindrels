@@ -103,6 +103,8 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'vent-sign', x: 7, y: 12, text: 'Steam-vent tubes. Bring a light.' },
     // Track ENTRY-tidewater: a traveller with tips.
     { kind: 'npc', id: 'vent-hiker', x: 21, y: 30, facing: 'right' },
+    // FIX-GUIDANCE v0.73: a roadside healer on the warm ash between the mud cones and the springs.
+    { kind: 'npc', id: 'spring-medic', x: 24, y: 16, facing: 'down' },
     // TOWNLIFE-tidewater: the kilns fire the guild's gate pins; somebody snaps them.
     {
       kind: 'sign',

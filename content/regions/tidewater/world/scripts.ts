@@ -1185,4 +1185,19 @@ export const TIDEWATER_LIVING_FOLK: readonly TownTrigger[] = [
       },
     ),
   ),
+  // --- Roadside healers (owner decision v0.73): they heal, but are never a wake-up point ---
+  T.healFolk(
+    'fogreed-maze',
+    'camp-nurse',
+    'Camp nurse Linnet',
+    ['You found the cutters’ camp. Sit down.', 'The fog stays thin over this clearing. Nobody knows why.'],
+    ['There. Rested and dry, more or less.', 'Lantern Market is east; its mending house is on the ring.'],
+  ),
+  T.healFolk(
+    'cinderfen',
+    'spring-medic',
+    'Spring medic Tovah',
+    ['The vents keep this ash warm all night.', 'Let me see your team while they soak it up.'],
+    ['Good as new. Mind the hot mud.', 'The nearest mending house is Upriver Mill, back over the pass.'],
+  ),
 ];

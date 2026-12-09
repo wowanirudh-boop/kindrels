@@ -54,8 +54,8 @@ export const AREA = defineArea({
     'T;;T;;;;;T;;T;;T;;;;;;;;;;;;;;T;;;;;T;;T;;T;;T',
     'T;;T;;;;;T;;T;;T;;;;;;;;;;;;;;T;;;;;T;;T;;T;;T',
     'T;;TTTT;;T;;T;;T;;TTTTTTTTTT;;T;;TTTT;;T;;T;;T',
-    'T;;;;;T;;;;;;;;T;;;;;;;;;;;T;;;;;;;;;;;T;;;;;T',
-    'T;;;;;T;;;;;;;;T;;;;;;;;;;;T;;;;;;;;;;;T;;;;;T',
+    'T;;;;;T;;;;;...T;;;;;;;;;;;T;;;;;;;;;;;T;;;;;T',
+    'T;;;;;T;;;;;...T;;;;;;;;;;;T;;;;;;;;;;;T;;;;;T',
     'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
   ],
   seams: [
@@ -68,6 +68,9 @@ export const AREA = defineArea({
     { kind: 'npc', id: 'maze-traveller', x: 2, y: 23, facing: 'right' },
     // TOWNLIFE-tidewater: Wick, the lantern seller's apprentice, lost at a dead end (quest `lost-in-fog`).
     { kind: 'npc', id: 'lost-apprentice', x: 44, y: 29, facing: 'up' },
+    // FIX-GUIDANCE v0.73: a roadside healer at the reed cutters' camp, a cleared nook of mud deep
+    // in the maze (it heals, but is never a wake-up point).
+    { kind: 'npc', id: 'camp-nurse', x: 14, y: 29, facing: 'left' },
     // NPC-REGION: living NPCs and pickups (track NPC-REGION).
     pickup(44, 1, 'remedy-tonic'),
     pickup(1, 29, 'lull-orb', { hidden: true }),
