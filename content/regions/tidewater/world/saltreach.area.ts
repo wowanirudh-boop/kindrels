@@ -7,8 +7,8 @@
  * - three gates: the west gate (the lane from Eveningtide Flats), the north gate to the hall court
  *   (bug and poison), and the south-east gate to the dunes road;
  * - outside the walls to the south lie the salt pans, a grid of evaporation beds between raised
- *   walks, fed by a brine channel with a little sluice. The seaward pans are the ones the spring
- *   tide takes;
+ *   walks, fed by a brine channel with a little sluice, with raked salt stacked to dry along
+ *   their edge. The seaward pans are the ones the spring tide takes;
  * - the salt trader's yard is on the east, with its counter and stacked salt. The trader sells
  *   the Dune Treads.
  */
@@ -41,25 +41,25 @@ const TOWN = defineArea({
     '#bbbbbbbXXVVVbbbbbbbbbbbbVVVXXbVVVVVVVb#',
     '#bbbbbbbXXVDV____________bbbXXbVVVVVVVb#',
     '#bbbbbbbXXbbb____________bbbXXbVVVVVVVb#',
-    '#bbbbbbbXXbbb_____OO_____bbbXXbkkkbkkkb#',
+    '#bbbbbbbXXbbb____________bbbXXbkkkbkkkb#',
     '#bbb______bbb_____OO_____bbbXXbbbbbbbbb#',
-    '#bbb______bbb____________bbbXXbbbbbbbbb#',
+    '#bbb______bbb_____OO_____bbbXXbbbbbbbbb#',
     '#bbb__bbXXVVV____________bbbXXbbbbbbbbb#',
     '______bbXXVVVbbbbbbbbbbbbbbbXXbbb_______',
     '______bbXXVVVbbbbbbbbbbbbbbbXXbbb_______',
     '______bbXXXXXXXXXXXXXXXXXX__XXbbb_______',
     '______bbXXXXXXXXXXXXXXXXXX__XXbbb_______',
-    '#bbbbbbbbbbbbbbbbbbbbbbbbb_____________#',
-    '#bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb#',
-    '#______________________b~~bbbbbbbbbbbbb#',
-    '#_zzzzzb_zzzzzb_zzzzzb_b~~bbbbjjjbbbbbb#',
-    '#_zzzzzb_zzzzzb_zzzzzb_bWWbbbbjjjbbjjjb#',
-    '#_zzzzzb_zzzzzb_zzzzzb_b~~bbbbbbbbbjjjb#',
-    '#______________________b~~bbbbbbbbbbbbb#',
-    '#_zzzzzb_zzzzzb_zzzzzb_b~~bbbbbbbbbbbbb#',
-    '#_zzzzzb_zzzzzb_zzzzzb_b~~bbbbbbbbbbbbb#',
-    '#_zzzzzb_zzzzzb_zzzzzb_b~~bbbbbbbbbbbbb#',
-    '#______________________b~~bbbbbbbbbbbbb#',
+    '#bbjjjbbbbjjjbbbbjjjbbbbbb_____________#',
+    '#bbjjjbbbbjjjbbbbjjjbbbbbbbbbbbbbbbbbbb#',
+    '#______________________~~~bbbbbbbbbbbbb#',
+    '#_zzzzzb_zzzzzb_zzzzzb_~~~bbbbjjjbbbbbb#',
+    '#_zzzzzb_zzzzzb_zzzzzb_WWWbbbbjjjbbjjjb#',
+    '#_zzzzzb_zzzzzb_zzzzzb_~~~bbbbbbbbbjjjb#',
+    '#______________________~~~bbbbbbbbbbbbb#',
+    '#_zzzzzb_zzzzzb_zzzzzb_~~~bbbbbbbbbbbbb#',
+    '#_zzzzzb_zzzzzb_zzzzzb_~~~bbbbbbbbbbbbb#',
+    '#_zzzzzb_zzzzzb_zzzzzb_~~~bbbbbbbbbbbbb#',
+    '#______________________~~~bbbbbbbbbbbbb#',
     '########################################',
   ],
   warps: [

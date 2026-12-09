@@ -140,6 +140,7 @@ export function errand(q: ErrandSpec): Errand {
       region: REGION,
       side: true,
       title: q.title,
+      giver: { ...g },
       stages: [
         { label: s.label, objective: { flag: found } },
         { label: q.returnLabel, objective: { flag: done } },

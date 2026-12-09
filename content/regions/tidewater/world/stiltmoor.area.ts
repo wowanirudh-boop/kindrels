@@ -8,8 +8,9 @@
  * - The boatwright's yard lies south of the square: counter, sheds and slipway.
  * - The crooked pier runs east to the net loft (mending house, tide office), turns south to the
  *   fish market, then turns east again out to Glasswater Flats.
- * - Across open water, reached only by skiff, stand the hall (north-west island) and the
- *   catacomb stair among the old ruins (north-east islet).
+ * - Across open water, reached only by skiff, stand the hall (the island south-west, past the
+ *   boatyard sheds) and the catacomb stair among the old ruins (north-east islet). Gull Rock, a
+ *   reed islet north-west, belongs to the birds.
  * - The Wrack is a mud bar south-east of the market.
  */
 import { defineArea, withServices } from '../../../_lib';
@@ -32,12 +33,12 @@ const TOWN = defineArea({
   },
   ground: [
     'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
-    'TNNLLLLLLLLLLNN~~~~~~~~~=====~~~~y=######=yT',
-    'TNNLLLLLLLLLLNN~~~~~~~~~~=HHH~~~~y=######=yT',
-    'T==LLLLLLLLLL==~~~~~~~~~~=HHH~~~~==######==T',
-    'T==LLLLLLLLLL==~~~~~~~~~~=HHH~~~~==##u###==T',
-    'T==LLLLDLLLLL==~~~~~~~~HHH======~==========T',
-    'T==============~~~~~~~~HHH======~==========T',
+    'T~.NNN.....~~~~~~~~~~~~~=====~~~~y=######=yT',
+    'T~.NNN..NN.~~~~~~~~~~~~~~=HHH~~~~y=######=yT',
+    'T~......NN.~~~~~~~~~~~~~~=HHH~~~~==######==T',
+    'T~....##...~~~~~~~~~~~~~~=HHH~~~~==##u###==T',
+    'T~~~~~~~~~~~~~~~~~~~~~~HHH======~==========T',
+    'T~~~~~~~~~~~~~~~~~~~~~~HHH======~==========T',
     'T~~~~~~~~~~~~~~~~~~~~~~HDH======~~~~~~~~~~~T',
     'T========~~~~~~~~~~~~~~=========~~~~~~~~~~~T',
     'T==================~~~~=========~~~~~~~~~~~T',
@@ -54,16 +55,16 @@ const TOWN = defineArea({
     'T~~HHHHHHHHHHHCC~~~HHHH~=kk=kk========.....T',
     'T~~HHHHHHHHHHHCC~~~~~~~~==============.....T',
     'T~~HHHHHHHHHHHCC~~~~~~~~==============.....T',
-    'T~~~~~~~~~~~~~CC~~~~~~~~HHHHH==HHHH===.....T',
-    'T~~~~~~~~~~~~~~~~~~~~~~~HHHHH=~HHHH~~~.....T',
-    'T~~~~~~~~~~~~~~~~~~~~~~~HHHHH~~HHHH~~~..NN.T',
-    'T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~..NN.T',
-    'T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.....T',
-    'T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T',
+    'T~~~~~~~~~~~~~~~~~~~~~~~HHHHH==HHHH===.....T',
+    'T==LLLLLLLLLL===~~~~~~~~HHHHH=~HHHH~~~.....T',
+    'T==LLLLLLLLLL===~~~~~~~~HHHHH~~HHHH~~~..NN.T',
+    'T==LLLLDLLLLL===~~~~~~~~~~~~~~~~~~~~~~..NN.T',
+    'TNN===========NN~~~~~~~~~~~~~~~~~~~~~~.....T',
+    'TNN===========NN~~~~~~~~~~~~~~~~~~~~~~~~~~~T',
     'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
   ],
   warps: [
-    { id: 'hall-door', x: 7, y: 5, to: { areaId: 'stiltmoor-hall', warpId: 'entrance' }, exit: 'down' },
+    { id: 'hall-door', x: 7, y: 26, to: { areaId: 'stiltmoor-hall', warpId: 'entrance' }, exit: 'down' },
     {
       id: 'catacomb-stair',
       x: 37,
@@ -92,10 +93,10 @@ const TOWN = defineArea({
       id: 'town-sign',
       x: 1,
       y: 13,
-      text: 'Stiltmoor. The hall is on the island across the water, north-west. Skiffs at the boatyard, south of the square.',
+      text: 'Stiltmoor. The hall is on the island across the water, south-west. Skiffs at the boatyard, south of the square.',
     },
     { kind: 'sign', id: 'workshop-sign', x: 5, y: 18, text: 'Boatwright: reed skiffs.' },
-    { kind: 'sign', id: 'hall-sign', x: 10, y: 6, text: 'Stiltmoor Hall: water and grass.' },
+    { kind: 'sign', id: 'hall-sign', x: 10, y: 27, text: 'Stiltmoor Hall: water and grass.' },
     {
       kind: 'sign',
       id: 'gauge-sign',
@@ -108,7 +109,7 @@ const TOWN = defineArea({
     // Track ENTRY-tidewater: the people of the piers.
     { kind: 'npc', id: 'stilt-carpenter', x: 22, y: 17, facing: 'up' },
     { kind: 'npc', id: 'dock-crier', x: 12, y: 15, facing: 'down' },
-    { kind: 'npc', id: 'hall-watcher', x: 11, y: 9, facing: 'up' },
+    { kind: 'npc', id: 'hall-watcher', x: 6, y: 16, facing: 'down' },
     { kind: 'npc', id: 'fish-seller', x: 27, y: 20, facing: 'down' },
     { kind: 'npc', id: 'lamp-lighter', x: 25, y: 9, facing: 'down' },
     { kind: 'npc', id: 'house-mover', x: 33, y: 21, facing: 'up', wander: { radius: 2 } },

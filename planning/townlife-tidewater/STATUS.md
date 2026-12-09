@@ -13,11 +13,11 @@ its north side.
 
 | Town | Shape | Theme and landmarks |
 |---|---|---|
-| Cradlewater (gate village) | A lagoon ring north-east, a green south; the straight boardwalk on row 11 stays (pinned by a test) | The nursery lagoon with its reed islets, the hatchery pool, the net-drying racks, the Old Hull (a barge stranded by a spring tide forty years ago) |
-| Stiltmoor | Islands of planks over open water, joined by one crooked pier: Tide Square, then the net loft, the fish market and the east pier | The old tide gauge with its red line; the boatyard with its slipway and crane; the hall island and the catacomb ruins, reached only by skiff; the Wrack mud bar; the gatekeeper's little sluice |
+| Cradlewater (gate village) | A lagoon ring in the north between the mending house (west) and the store (east), the open shore along the north edge, a green with pools to the south; the straight boardwalk on row 11 stays (pinned by a test) | The nursery lagoon with its reed islets, the lower pool, the hatchery pool fed by the tide creek, mangrove clumps, the net-drying racks, the Old Hull (a barge stranded by a spring tide forty years ago) |
+| Stiltmoor | Islands of planks over open water, joined by one crooked pier: Tide Square, then the net loft, the fish market and the east pier | The old tide gauge with its red line; the boatyard with its slipway and crane; the hall island (south-west) and the catacomb ruins (north-east), reached only by skiff; Gull Rock; the Wrack mud bar; the gatekeeper's little sluice |
 | Lantern Market | A ring of planks around a harbour basin, with barges moored all round it | The guild barge in the middle of the basin (one gangway); lanterns on the ring; the stall barge, the hall barge, the galley and the lantern float |
-| Saltreach | A walled adobe square on open sand, with three gates; the lane in climbs to the west gate | The brine well; the hall court through the north gate; the grid of salt pans with their brine channel and sluice; the trader's yard with stacked salt |
-| Upriver Mill | Split by the mill race, which runs diagonally from the north-east corner to the south-west corner | The wheel on the race beside the mill house; the village green and well; the footbridge and the ford; hedged crop plots; the herders' fold and the orchard on the east bank |
+| Saltreach | A walled adobe square on open sand, with three gates; the lane in climbs to the west gate | The brine well; the hall court through the north gate; the grid of salt pans with their brine channel and sluice, raked salt stacked along their edge; the trader's yard with stacked salt |
+| Upriver Mill | Split by the mill race, which runs diagonally from the north-east corner to the south-west corner | The wheel on the race beside the mill house; the village green and well; the footbridge and the ford; hedged crop plots; on the east bank the herders' fold (north), the orchard and the doubles hall (south) |
 | Delta Crown | One grand avenue from the dune gate straight to the arena, with a circle halfway up | The arena stand at the head of the avenue; the founders' fountain; the west quay; a canal under two bridges; the surveyor's deep channel; brick districts and gardens of mangrove cuttings |
 
 Building exteriors vary through local legend entries that use the existing art kit:
@@ -30,6 +30,26 @@ Building exteriors vary through local legend entries that use the existing art k
 
 The mending house and the store keep their red and blue roofs. Their footprint stays 5 × 4,
 because the shared `withServices` fixes it (see "Needs from CORE").
+
+### Measured against TOWNLIFE-CORE's checks
+
+After the merge of `claude/townlife-core`, `tests/sim/townlife/analysis.ts` measures the towns.
+Tidewater now has:
+
+- **Hall position:** halls in the top third in two of its four hall towns (Lantern Market,
+  Saltreach). The rule allows at most half. Stiltmoor's hall island moved to the south-west and
+  Upriver Mill's hall to the south end of the east bank.
+- **Road bands:** none, except Cradlewater's row-11 boardwalk, which a test and the region
+  intro need. Saltreach's open rows were broken by the drying stacks and a moved well; Upriver
+  Mill's by the farm hedge.
+- **Shared templates:** no Tidewater town is in a template shared by more than three towns.
+- **Gate villages:** Cradlewater is at most 0.39 similar to any other gate village; the limit is
+  0.40. It got there by moving its store east, adding the lower pool, the tide creek, the shore
+  strip and the mangrove clumps.
+- **Similar towns:** no Tidewater town is in a pair above 0.55. The highest pair is under 0.47.
+- **Route beats:** every route between towns has a beat.
+- **Quest givers:** every town has one.
+- **Interiors:** every mending house and store is its own room.
 
 ## Interiors (goal C)
 
@@ -124,7 +144,31 @@ owner should confirm this (see "Rulings").
   east bank), Tobiah and Ilka (Lantern Market), Petronel (Saltreach pans), Rosamund and Corin
   (Delta Crown).
 
-## Needs from CORE
+## Merged from TOWNLIFE-CORE
+
+`claude/townlife-core` (`bb193de9`) is merged into this branch.
+
+- `giver` is now set on every quest definition. `errands.ts` passes the giver through;
+  `sideQuest` already set it.
+- `tests/sim/townlife/config.ts` `BASELINE` is lowered to this branch's counts and never raised:
+
+  | Check | Before | After |
+  |---|---|---|
+  | similar town pairs | 65 | 48 |
+  | towns in overused templates | 37 | 33 |
+  | similar gate-village pairs | 21 | 15 |
+  | halls at top over half | 18 | 16 |
+  | routes without a beat | 35 | 31 |
+  | towns without a quest giver | 39 | 34 |
+  | cloned interiors | 100 | 88 |
+
+  Some of the drop between `9e8795e` and this branch may come from CORE's own changes. Every
+  number is the count measured on this branch.
+- The quests are not rewritten as `questChain`. They already run, show in the quest log with
+  their giver, and pass CORE's quest tests. CORE's `show` and `escort` step kinds now make the two
+  missing quest kinds possible; they are a good follow-up for this region.
+
+## Needs from CORE (delivered by TOWNLIFE-CORE unless noted)
 
 1. **Conditional NPCs.** `when` / `unless` on `npc` objects (`src/contracts/area.ts`), so a person
    can arrive or leave after a story step. This would allow roadblocks that a story beat clears,

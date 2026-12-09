@@ -21,7 +21,7 @@ export const TIDEWATER_TRIGGERS: readonly InteractTrigger[] = [
         speaker: 'Boatwright',
         lines: [
           'Take a skiff from the rack beside me. Paddle slow.',
-          'The hall is across the water, north. The channels are yours.',
+          'The hall is on the island south-west, past my sheds. The channels are yours.',
         ],
       },
     ],
@@ -358,10 +358,13 @@ export const TIDEWATER_TOWNSFOLK: readonly TownTrigger[] = [
   ),
   T.folk('stiltmoor', 'dock-crier', 'Dock crier', [
     [
-      'The mending house is the red roof on the north pier.',
-      'The store has the blue roof, by the boardwalk.',
+      'The mending house is the red roof on the net loft, east.',
+      'The store has the blue roof, by the landing.',
     ],
-    ['The hall is across the water, north.', 'The boatwright on the south pier has skiffs.'],
+    [
+      'The hall is on the island south-west, past the boatyard.',
+      'The boatwright south of the square has skiffs.',
+    ],
   ]),
   T.folk(
     'stiltmoor',
@@ -398,7 +401,7 @@ export const TIDEWATER_TOWNSFOLK: readonly TownTrigger[] = [
     ),
   ),
   T.folk('stiltmoor', 'lamp-lighter', 'Lamplighter Ewan', [
-    ['The catacomb stair is up north, across the water.', 'No light down there.'],
+    ['The catacomb stair is on the ruin islet, north-east.', 'No light down there.'],
     ['There’s a glow lantern by the catacomb door in the mangrove.'],
   ]),
   T.folk(

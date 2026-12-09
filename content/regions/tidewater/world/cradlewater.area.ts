@@ -6,9 +6,11 @@
  * - the gate plaza, where Wren Alder meets new arrivals; the main boardwalk runs straight east
  *   into Stiltmoor;
  * - the nursery lagoon to the north-east, inside a ring of boardwalk, with reed islets the
- *   hatchlings sleep on; the mending house (red roof) and its little garden stand beside it;
- * - the green to the south: the store (blue roof), Wren's nursery hut, the hatchery pool, the
- *   net-drying racks and the Old Hull, a barge left on the mud by a spring tide forty years ago.
+ *   hatchlings sleep on; the mending house (red roof) and its garden stand west of it, the store
+ *   (blue roof) east of it;
+ * - the green to the south: the lower pool where older hatchlings learn to swim, Wren's nursery
+ *   hut, the hatchery pool fed by the tide creek, the net-drying racks and the Old Hull, a barge
+ *   left on the mud by a spring tide forty years ago.
  */
 import { defineArea, withServices } from '../../../_lib';
 import { pickup } from '../../../_lib/pickups';
@@ -29,26 +31,26 @@ const TOWN = defineArea({
   },
   ground: [
     'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
-    'T..........=============.....T',
-    'T..........==~~~~~~~~~==.HHHHT',
-    'T.......PPP=~~NN~~~~~~~=.HHHHT',
-    'T.......PPP=~~~~~~~~~~~=.HHHHT',
-    'T.......PPP=~~~~~~~NN~~=_____T',
-    'T..........=~~~~~~~~~~~=.HHHHT',
+    'T~~~~~~~~~~=============~~~~~T',
+    'T~~........==~~~~~~~~~==.....T',
+    'T.......PPP=~~NN~~~~~~~=.....T',
+    'T.......PPP=~~~~~~~~~~~=.....T',
+    'T.......PPP=~~~~~~~NN~~=.....T',
+    'T..........=~~~~~~~~~~~=_____T',
     'T..........==~~~~~~~~~==.HHHHT',
     'T..........=============.HHHHT',
     'T========..=....==...........T',
     'T=============================',
     'g=============================',
-    'T====_===.....................',
-    'T...._........._......_______T',
-    'T...._....HHHHH.======_......T',
-    'T...._....HHHHH.=~~~~=_BBHHHBT',
-    'T...._....HHHHH.=~~~~=_BBHHHBT',
-    'T...._..........=~~~~=.BBBBBBT',
-    'T...............=~~~~=.BBBBBBT',
-    'T.FFFFF..FFFFF..======.......T',
-    'T............................T',
+    'T====_===TT........TT....TT...',
+    'T...._...TT...._...TT.___TT__T',
+    'T.~~~~~~~.HHHHH.======_......T',
+    'T.~NN~~~~.HHHHH.=~~~~=_BBHHHBT',
+    'T.~~~~~N~.HHHHH.=~~~~=_BBHHHBT',
+    'T.~~~~~~~.....TT=~~~~=.BBBBBBT',
+    'T.............TT=~~~~=.BBBBBBT',
+    'T.FFFFFFFFFFFF..======~......T',
+    'T.............~~~~~~~~~~~~~~~T',
     'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
   ],
   warps: [{ id: 'hub-gate', x: 0, y: 11, to: { areaId: 'campus', warpId: 'tidewater-arch' }, exit: 'right' }],
@@ -96,10 +98,10 @@ const TOWN = defineArea({
     { kind: 'npc', id: 'old-captain', x: 24, y: 14, facing: 'down' },
     // TOWNLIFE-tidewater: the fisher who lost the lucky float (`./quests.ts`).
     FLOAT_QUEST_FISHER,
-    pickup(28, 20, 'field-orb', { qty: 2, hidden: true }),
+    pickup(28, 19, 'field-orb', { qty: 2, hidden: true }),
   ],
   spawn: { x: 1, y: 11, facing: 'right' },
 });
 
-/** The mending house beside the lagoon and the store on the green (track WD-CORE). */
-export const AREA = withServices(TOWN, { care: { x: 3, y: 3 }, store: { x: 3, y: 14 } });
+/** The mending house west of the lagoon and the store east of it (track WD-CORE). */
+export const AREA = withServices(TOWN, { care: { x: 3, y: 3 }, store: { x: 24, y: 2 } });

@@ -22,7 +22,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['bellowpip', 'cirrip'],
     intro: 'New in town? The planks are wobbly, and so am I. Battle?',
     defeat: 'Into the water I go. Welcome to Stiltmoor.',
-    after: 'The hall is on the island, north-west. Get a skiff at the boatyard first.',
+    after: 'The hall is on the island, south-west. Get a skiff at the boatyard first.',
     at: ['stiltmoor', 40, 24, 'left'],
   }),
   // --- Glasswater Flats (route 1) ---

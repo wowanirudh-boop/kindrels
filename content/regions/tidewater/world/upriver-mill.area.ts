@@ -7,8 +7,9 @@
  * - on the west bank are the village green with its well, the millwright's counter (the Grapple
  *   Line), the farmsteads, the hedged crop plots and the store; the road from the floodplain comes in on
  *   the west, and the pass road leaves north up the west bank;
- * - the footbridge crosses to the east bank: the doubles hall, the mending house, the herders'
- *   fold and the orchard. The ford's stepping stones cross further south.
+ * - the footbridge crosses to the east bank: the mending house, the herders' fold to the north,
+ *   the orchard, and at the south end the doubles hall. The ford's stepping stones cross further
+ *   south.
  */
 import { defineArea, withServices } from '../../../_lib';
 import { pickup } from '../../../_lib/pickups';
@@ -31,36 +32,36 @@ const TOWN = defineArea({
   },
   ground: [
     'YYYYYYYYYYYYYYYYYY____YYYYY~~~YYYYYYYYYY',
-    'YGGGGGGGGGGGGGGGGG___GGGGGG~~~GGGGGGGGGY',
-    'YGHHHHHHGYYYYYYYGG___GGGGGG~LLLLLLLLLGGY',
-    'YGHHHHHHGYqqqqqYGG___GGGGG~~LLLLLLLLLGGY',
-    'YGHHHHHHGYqqqqqYGG___GGGGG~~LLLLLLLLLGGY',
-    'YGGGGGGGGYqqqqqYGG___GGGG~~~LLLLDLLLLGGY',
-    'YGGGGGGGGYqqqqqYGG___GGGG~~~_________GGY',
-    'YGGGGGGGGYYYYYYYGG___GGG~~~GGGG_GGGGGGGY',
-    'YGGGGGGGGGGGGGGGGG___GGG~~~GGGG_GGGGGGGY',
-    'YGGGGGGGGGkkkkGGGG___GGG~~~GGGG_GGGGGGGY',
-    'YGGGGGGGGGGGGGGGG___HHH~~~GGGGG_GGGGGGGY',
-    'YGGGGGGGG_________GGHHHU~~GGGGG_GGGGGGGY',
+    'YGGGGGGGGGGGGGGGGG___GGGGGG~~~FFFFFFFFGY',
+    'YGHHHHHHGYYYYYYYGG___GGGGGG~~~FGGGGGGFGY',
+    'YGHHHHHHGYqqqqqYGG___GGGGG~~~G_GGGGGGFGY',
+    'YGHHHHHHGYqqqqqYGG___GGGGG~~~GFGGGGGGFGY',
+    'YGGGGGGGGYqqqqqYGG___GGGG~~~GGFFFFFFFFGY',
+    'YGGGGGGGGYqqqqqYGG___GGGG~~~GGGGGGGGGGGY',
+    'YGGGGGGGGYYYYYYYGG___GGG~~~GGGGGGGGGGGGY',
+    'YGGGGGGGGGGGGGGGGG___GGG~~~GGGGGGGGGGGGY',
+    'YGGGGGGGGGkkkkGGGG___GGG~~~GGGGGGGGGGGGY',
+    'YGGGGGGGGGGGGGGGG___HHH~~~GGGGGGGGGGGGGY',
+    'YGGGGGGGG_________GGHHHU~~GGGGGGGGGGGGGY',
     '__________GGGGGGG_GGHDHU~~__________GGGY',
-    '__________GGOOGGG_GGGGG~~~_GGGGGGGGGGGGY',
-    'YGGGGGGGG_GGOOGGG_GGGG~~~G_GGGGGGGGGGGGY',
-    'YGGGGGGGG_GGGGGGG_GGG=====_GGGGGGGGGGGGY',
-    'YGHHHHHGG_GGGGGGG_GGG~~~GGGGGFFFFFFFFGGY',
-    'YGHHHHHGG_________GGG~~~GGGGGFGGGGGGFGGY',
-    'YGHHHHHGGGGGGGGGGGGG~~~GGGGGGFGGGGGGFGGY',
-    'YGHHHHHGGGGGGGGGGGGG~~~GGGGGG_GGGGGGFGGY',
-    'YGGGGGGGGGGGGGGGGGG~~~GGGGGGGFGGGGGGFGGY',
-    'YGYYYYYY_YYYYYGGGGG~~~GGGGGGGFGGGGGGFGGY',
-    'YGYqqqqqqqqqqYGGGGIIIGGGGGGGGFFFFFFFFGGY',
-    'YGYqqqqqqqqqqYGGGG~~~GGGGGGGGGGGGGGGGGGY',
-    'YGYqqqqqqqqqqYGGG~~~GGGGGGGGGGGGttGGttGY',
-    'YGYYYYYYYYYYYYGGG~~~GGGGGGttGGGGttGGttGY',
-    'YGGGGGGGGGGGGGGG~~~GGGGGGGttGGGGGGGGGGGY',
+    '__________GGOOGGG_GGGGG~~~_GGGG_GGGGGGGY',
+    'YGGGGGGGG_GGOOGGG_GGGG~~~G_GGGG_GGGGGGGY',
+    'YYYYYGGGG_GGGGGGG_GGG=====_GGGG_GttGGGGY',
+    'YGHHHHHGG_GGGGGGG_GGG~~~GGGGGGG_GttGGGGY',
+    'YGHHHHHGG_________GGG~~~GGGGGGG_GGGGttGY',
+    'YGHHHHHGGGGGGGGGGGGG~~~GGGGGGGG_GGGGttGY',
+    'YGHHHHHGGGGGGGGGGGGG~~~GGGGGGGG_GttGGGGY',
+    'YGGGGGGGGGGGGGGGGGG~~~GGGGGGGGG_GttGGGGY',
+    'YGYYYYYY_YYYYYGGGGG~~~GGGGGGGGG__GGGGGGY',
+    'YGYqqqqqqqqqqYGGGGIIIGGGGGGGLLLLLLLLLGGY',
+    'YGYqqqqqqqqqqYGGGG~~~GGGGGGGLLLLLLLLLGGY',
+    'YGYqqqqqqqqqqYGGG~~~GGGGGGGGLLLLLLLLLGGY',
+    'YGYYYYYYYYYYYYGGG~~~GGGGGGGGLLLLDLLLLGGY',
+    'YGGGGGGGGGGGGGGG~~~GGGGGGGGG_________GGY',
     'YYYYYYYYYYYYYYYY~~~YYYYYYYYYYYYYYYYYYYYY',
   ],
   warps: [
-    { id: 'hall-door', x: 32, y: 5, to: { areaId: 'upriver-mill-hall', warpId: 'entrance' }, exit: 'down' },
+    { id: 'hall-door', x: 32, y: 25, to: { areaId: 'upriver-mill-hall', warpId: 'entrance' }, exit: 'down' },
     {
       id: 'millhouse-door',
       x: 21,
@@ -83,7 +84,7 @@ const TOWN = defineArea({
       y: 11,
       text: 'Upriver Mill. The hall is over the footbridge, east bank.',
     },
-    { kind: 'sign', id: 'hall-sign', x: 37, y: 6, text: 'Upriver Mill Hall: doubles.' },
+    { kind: 'sign', id: 'hall-sign', x: 37, y: 26, text: 'Upriver Mill Hall: doubles.' },
     {
       kind: 'sign',
       id: 'mill-sign',
@@ -94,11 +95,11 @@ const TOWN = defineArea({
     { kind: 'sign', id: 'race-jam', x: 24, y: 16, text: 'The mill race runs past, fast and brown.' },
     // Track ENTRY-tidewater: services, townsfolk and travellers.
     { kind: 'npc', id: 'miller-apprentice', x: 19, y: 13, facing: 'down' },
-    { kind: 'npc', id: 'twin-fan', x: 27, y: 7, facing: 'right' },
+    { kind: 'npc', id: 'twin-fan', x: 30, y: 20, facing: 'down' },
     { kind: 'npc', id: 'pass-climber', x: 21, y: 2, facing: 'left' },
     { kind: 'npc', id: 'race-watcher', x: 25, y: 14, facing: 'left' },
     { kind: 'npc', id: 'rice-farmer', x: 12, y: 26, facing: 'up', wander: { radius: 1 } },
-    { kind: 'npc', id: 'herder', x: 32, y: 19, facing: 'up', wander: { radius: 2 } },
+    { kind: 'npc', id: 'herder', x: 33, y: 3, facing: 'up', wander: { radius: 2 } },
     // NPC-REGION: living NPCs and pickups (track NPC-REGION).
     { kind: 'npc', id: 'old-miller', x: 8, y: 6, facing: 'down' },
     { kind: 'npc', id: 'flour-child', x: 14, y: 16, facing: 'down', wander: { radius: 2 } },
