@@ -58,7 +58,21 @@ Round 1 (read 2026-12-08 late; branches canopy, fjord, starwell, terrace had nee
 | Roof colour per building | fjord | Yes: five roof keys |
 | Other service footprints | starwell, terrace | Yes: `w`, `h` on `withServices` spots |
 | GDD note: battle, catch and story-gated quests | terrace | Yes: §7 v0.69 wording |
-| A real follower escort | terrace (implied) | No: escort uses `stage.enter` on arrival; a follower system is a larger engine change, not asked yet |
+| A real follower escort | terrace, tidewater (round 2) | Yes (round 2): `townlife.follow` / `townlife.unfollow`; escort step `pickup` |
+
+Round 2 (polled 2026-12-08 23:44 UTC; all eight branches have a needs list now):
+
+| Need | From | Done |
+|---|---|---|
+| Follow command for escorts | tidewater (terrace) | Yes: `townlife.follow { actor }` / `townlife.unfollow` (`WorldSystems`, `WorldScene`): the escort walks one tile behind, swaps places if the player turns into it, reappears behind after a door or a seam; not saved (after a reload the arrival scene walks them in). Escort steps take `pickup: { area, npc, speaker, lines }`. E2E: `tests/e2e/world/escort.spec.ts`. |
+| Checker: battle and catch branches count as beats | iron-capital | Yes: `allCmds` walks `win`, `lose`, `caught`, `fled` |
+| Entry test counts quest givers as townsfolk | first-wilds | Yes: `tests/sim/world/first-wilds-entry.test.ts` counts every interact trigger of the region pack |
+| Copy minor decisions to `planning/DECISIONS.md` | tidewater | Yes: one row (TOWNLIFE-TIDEWATER) |
+| Second store visitor | iron-capital | Yes (round 1): a store plan with two `folk` spots gets `shopper-2`; `T.store` takes two folk lines |
+| Service exteriors: footprint and roof or wall variant | first-wilds, sky-shelf, tidewater, iron-capital | Footprint and walls yes (round 1). Roof tint per building: no. The red and blue service roofs are what make the buildings findable (v0.62); towns vary walls, size and placement instead. |
+| Hand-drawn service rooms in `content/_lib` | tidewater, iron-capital, terrace | Yes (round 1): `style.plan` takes a region's own `InteriorPlan`; region kits can move onto it |
+| A catch event or party predicate | sky-shelf | Yes: `show` step (`caughtIn`, form, family, type) and `catch` step; no separate caught event |
+| GDD: battle, catch and story-gated quests | terrace | Yes (round 1) |
 
 ## Integrator messages (2026-12-08, 22:34 and 22:35)
 

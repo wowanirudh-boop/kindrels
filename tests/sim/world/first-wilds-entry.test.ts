@@ -50,8 +50,19 @@ const ROUTES = [
   'heartwood',
 ];
 
+/**
+ * The people of an area: every interact trigger of the region pack (track TOWNLIFE-CORE, at
+ * TOWNLIFE-first-wilds' request: quest givers exported apart from `FIRST_WILDS_TOWNSFOLK` count
+ * too), with `FIRST_WILDS_TOWNSFOLK` kept for a pack that has not loaded.
+ */
+const regionFolk = (): readonly TownTrigger[] => {
+  const pack = regionPacks().get('first-wilds' as never);
+  const all = (pack?.triggers ?? []) as unknown as TownTrigger[];
+  const ids = new Set(all.map((t) => t.id));
+  return [...all, ...FIRST_WILDS_TOWNSFOLK.filter((t) => !ids.has(t.id))];
+};
 const folkIn = (id: string, role?: TownTrigger['role']) =>
-  FIRST_WILDS_TOWNSFOLK.filter((t) => t.areaId === id && (role === undefined || t.role === role));
+  regionFolk().filter((t) => t.areaId === id && (role === undefined || t.role === role));
 
 describe('the First Wilds gate village', () => {
   it('is where the hub arch and the region gate lead, and the region’s arrival town', () => {

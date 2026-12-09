@@ -10,7 +10,12 @@ import type { FlagId, QuestId } from '../../../src/contracts/ids';
 import type { FlagState } from '../../../src/contracts/world';
 import { type EventRuntime, type QuestDef, ScriptEngine, type TriggerDef } from '../../../src/engine/script';
 import { partyShows } from '../../../src/game/campaign/townlife';
-import { STAGE_ENTER_COMMAND, STAGE_LEAVE_COMMAND } from '../../../src/game/world/systems/WorldSystems';
+import {
+  FOLLOW_COMMAND,
+  STAGE_ENTER_COMMAND,
+  STAGE_LEAVE_COMMAND,
+  UNFOLLOW_COMMAND,
+} from '../../../src/game/world/systems/WorldSystems';
 
 function harness(
   triggers: readonly unknown[],
@@ -53,6 +58,8 @@ function harness(
   });
   e.registerCommand(STAGE_ENTER_COMMAND, (c) => void log.push(`enter ${String(c.actor)}`));
   e.registerCommand(STAGE_LEAVE_COMMAND, (c) => void log.push(`leave ${String(c.actor)}`));
+  e.registerCommand(FOLLOW_COMMAND, (c) => void log.push(`follow ${String(c.actor)}`));
+  e.registerCommand(UNFOLLOW_COMMAND, () => void log.push('unfollow'));
   e.registerCommand(SHOW_KINDREL_COMMAND, (c) => {
     const m = c.match as { type?: string };
     e.setFlag(String(c.flag) as FlagId, party.includes(m.type ?? ''));
@@ -192,6 +199,7 @@ describe('a quest chain', () => {
     expect(h.progress[q]).toBe(4);
 
     expect(await h.walk('glasswater-flats', 11, 3)).toEqual([
+      'unfollow',
       'enter net-mender-helper',
       'Helper: Here is the gap.',
       'leave net-mender-helper',
@@ -333,6 +341,8 @@ describe('the game side', () => {
     const q = await import('../../../content/_lib/quests');
     expect(q.STAGE_ENTER).toBe(STAGE_ENTER_COMMAND);
     expect(q.STAGE_LEAVE).toBe(STAGE_LEAVE_COMMAND);
+    expect(q.FOLLOW_COMMAND).toBe(FOLLOW_COMMAND);
+    expect(q.UNFOLLOW_COMMAND).toBe(UNFOLLOW_COMMAND);
   });
 });
 
@@ -483,5 +493,42 @@ describe('reach steps, caught-here and battle beats', () => {
     const party = [{ formId: 'x', capture: { regionId: 'fjord' } }];
     expect(partyShows(party, db, { caughtIn: 'fjord' })).toBe(true);
     expect(partyShows(party, db, { caughtIn: 'canopy', type: 'water' })).toBe(false);
+  });
+});
+
+describe('an escort with a pickup', () => {
+  it('the person joins at home, follows, and arrives', async () => {
+    const c = questChain('terrace', {
+      id: 'walk-home',
+      title: 'Walk home',
+      giver: { area: 'ropehang', npc: 'mother', speaker: 'Mother' },
+      ask: [['Bring Linnea home?']],
+      reminder: [['Is she back?']],
+      steps: [
+        {
+          kind: 'escort',
+          area: 'ropehang',
+          rect: [5, 5, 1, 1],
+          actor: 'linnea',
+          speaker: 'Linnea',
+          pickup: { area: 'cloudwood', npc: 'linnea', speaker: 'Linnea', lines: [['Fine, I’ll come.']] },
+          lines: [['Home again.']],
+          label: 'Walk Linnea home.',
+        },
+      ],
+      returnLabel: 'Tell her mother.',
+      thanks: [['Thank you.']],
+      after: [['She is home.']],
+    });
+    const h = harness([...c.triggers, ...c.beats], [c.quest]);
+    await h.talk('ropehang', 'mother');
+    expect(await h.talk('cloudwood', 'linnea')).toEqual(['Linnea: Fine, I’ll come.', 'follow linnea']);
+    expect(await h.walk('ropehang', 5, 5)).toEqual([
+      'unfollow',
+      'enter linnea',
+      'Linnea: Home again.',
+      'leave linnea',
+    ]);
+    expect(await h.talk('ropehang', 'mother')).toEqual(['Mother: Thank you.', 'Mother: She is home.']);
   });
 });

@@ -180,7 +180,7 @@ export function allCmds(script: readonly unknown[]): EventCmd[] {
       if (typeof c !== 'object' || c === null) continue;
       const cmd = c as EventCmd & Record<string, unknown>;
       out.push(cmd);
-      for (const key of ['then', 'else', 'script']) {
+      for (const key of ['then', 'else', 'script', 'win', 'lose', 'caught', 'fled']) {
         const v = cmd[key];
         if (Array.isArray(v)) walk(v);
       }

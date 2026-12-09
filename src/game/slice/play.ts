@@ -136,6 +136,8 @@ export interface PlayTestApi {
   questIds(): string[];
   /** Puts a quest at a stage through the script engine's `quest` command, as a giver would. */
   quest(id: string, stage: number): Promise<void>;
+  /** Runs script commands on the world's interpreter (track TOWNLIFE-CORE's e2e: escorts). */
+  script(cmds: readonly Record<string, unknown>[], region?: string): Promise<void>;
   /** The mastery points of party member `i`'s learned moves, by move id. */
   mastery(i: number): Record<string, number>;
   /** Party Kindrel `i` as the save holds it. */
@@ -957,6 +959,12 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         await systems?.scripts.run([{ cmd: 'quest', quest: id, stage }], {
           region: 'hub',
           source: 'test:quest',
+        });
+      },
+      script: async (cmds, region) => {
+        await systems?.scripts.run(cmds as never, {
+          region: (region ?? 'hub') as never,
+          source: 'test:script',
         });
       },
       mastery: (i) => Object.fromEntries((g.party()[i]?.library ?? []).map((e) => [e.moveId, e.masteryPts])),

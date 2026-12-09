@@ -10,7 +10,15 @@ import type { AreaId } from '../../contracts/ids';
 import type { InputService } from '../../contracts/input';
 import type { Capability, FlagState } from '../../contracts/world';
 import { evalScriptExpr } from '../../engine/script';
-import { type CompiledArea, DIR_DELTA, type Direction, seamShift } from '../../engine/world/format';
+import {
+  type CompiledArea,
+  DIR_DELTA,
+  type Direction,
+  flagsAt,
+  inBounds,
+  seamShift,
+  TILE_FLAGS,
+} from '../../engine/world/format';
 import { trainerDefeatedFlag } from '../../engine/world/travel';
 import { createInputScope, getInput } from '../../platform/input';
 import { getViewport, safeSize } from '../../platform/viewport';
@@ -70,6 +78,14 @@ function fixtureSystemsFromUrl(): WorldSystemsFactory | undefined {
 }
 
 const DIRS: readonly Direction[] = ['up', 'down', 'left', 'right'];
+
+/** The tile behind a facing (an escort starts there, track TOWNLIFE-CORE). */
+const BEHIND: Readonly<Record<Direction, Direction>> = {
+  up: 'down',
+  down: 'up',
+  left: 'right',
+  right: 'left',
+};
 
 export class WorldScene extends Phaser.Scene {
   private areas!: AreaCache;
@@ -159,6 +175,7 @@ export class WorldScene extends Phaser.Scene {
         !this.systems?.busy() && this.walks.yieldTo(area.meta.id, x, y, from.x, from.y, ms),
       listeners: {
         stepStart: (e) => {
+          this.followStep(e);
           this.steps.push(e);
           worldAudio.step(e);
           if (this.steps.length > 4000) this.steps.splice(0, 1000);
@@ -184,7 +201,9 @@ export class WorldScene extends Phaser.Scene {
       // Wanderers hold still while anything runs (a dialogue, a script, a battle) or mid-warp.
       paused: () => this.systems?.busy() === true || this.warm !== null,
       // A beaten trainer steps aside like a wanderer (PERFBAL; speedrun-g: one stood on a 1-tile path).
-      mayYield: (_area, id) => Boolean(this.flagsNow?.()[trainerDefeatedFlag(id)]),
+      // An escort walking behind swaps places too (track TOWNLIFE-CORE).
+      mayYield: (_area, id) =>
+        id === this.follower?.id || Boolean(this.flagsNow?.()[trainerDefeatedFlag(id)]),
       // People with a `when` (track TOWNLIFE-CORE) are there only while it holds.
       present: (areaId, id) => {
         const a = this.areas.lookup(areaId);
@@ -254,6 +273,8 @@ export class WorldScene extends Phaser.Scene {
       camera: (c) => this.panCamera(c),
       enterActor: (id, from, steps) => this.enterActor(id, from, steps),
       leaveActor: (id, steps, dir) => this.leaveActor(id, steps, dir),
+      follow: (id) => this.follow(id),
+      unfollow: () => this.unfollow(),
       facePlayer: (dir) => this.sim.turn(dir),
       wait: (ms) => new Promise((resolve) => void this.time.delayedCall(ms, resolve)),
       fade: (to, ms) =>
@@ -425,6 +446,92 @@ export class WorldScene extends Phaser.Scene {
       Array.from({ length: steps }, () => away),
     ) ?? Promise.resolve());
     this.removeActor(areaId, id);
+  }
+
+  /**
+   * An escort walking behind the player (track TOWNLIFE-CORE): it takes the tile the player has
+   * just left at each step; when it falls behind (a run, a door, a seam) it reappears there.
+   */
+  private follower: { id: string; areaId: AreaId } | null = null;
+
+  private follow(id: string): void {
+    this.unfollow();
+    const area = this.sim.area;
+    const back = DIR_DELTA[BEHIND[this.sim.facing]];
+    const free = (x: number, y: number) =>
+      inBounds(area, x, y) &&
+      (flagsAt(area, x, y) & (TILE_FLAGS.SOLID | TILE_FLAGS.WATER)) === 0 &&
+      !this.sim.blockedAt(area, x, y);
+    const spots = [back, ...Object.values(DIR_DELTA)].map((d) => ({
+      x: this.sim.x + d.dx,
+      y: this.sim.y + d.dy,
+    }));
+    const at = spots.find((p) => free(p.x, p.y));
+    this.follower = { id, areaId: area.meta.id };
+    if (at) this.placeFollower(area, at.x, at.y);
+  }
+
+  private unfollow(): void {
+    if (!this.follower) return;
+    this.removeActor(this.follower.areaId, this.follower.id);
+    this.follower = null;
+    this.escortTarget = null;
+  }
+
+  private placeFollower(area: CompiledArea, x: number, y: number): void {
+    const f = this.follower;
+    if (!f) return;
+    this.removeActor(f.areaId, f.id);
+    const facing: Direction =
+      this.sim.x > x ? 'right' : this.sim.x < x ? 'left' : this.sim.y > y ? 'down' : 'up';
+    this.walks.spawn(area, f.id, x, y, facing);
+    this.actors.spawn(area.meta.id, f.id, x, y, facing);
+    f.areaId = area.meta.id;
+  }
+
+  /** The tile the escort is heading for (the one the player last left), and whether it walks. */
+  private escortTarget: { areaId: AreaId; x: number; y: number } | null = null;
+  private followBusy = false;
+
+  private followStep(e: {
+    areaId: AreaId;
+    from: { x: number; y: number };
+    to: { x: number; y: number };
+  }): void {
+    if (!this.follower || (e.from.x === e.to.x && e.from.y === e.to.y)) return;
+    this.escortTarget = { areaId: e.areaId, x: e.from.x, y: e.from.y };
+    this.followPump();
+  }
+
+  /**
+   * Moves the escort one tile towards its target; once that step ends it looks again, so a
+   * player stepping faster than it walks never leaves it more than a step behind. Too far
+   * behind (a run, a door, a seam), it reappears on the target tile.
+   */
+  private followPump(): void {
+    const f = this.follower;
+    const t = this.escortTarget;
+    if (!f || !t || this.followBusy) return;
+    const area = this.areas.lookup(t.areaId);
+    if (!area) return;
+    const at = f.areaId === t.areaId ? this.walks.place(t.areaId, f.id) : undefined;
+    if (at && at.x === t.x && at.y === t.y) return;
+    const dx = t.x - (at?.x ?? Number.NaN);
+    const dy = t.y - (at?.y ?? Number.NaN);
+    const dir = (Object.keys(DIR_DELTA) as Direction[]).find(
+      (d) => DIR_DELTA[d].dx === dx && DIR_DELTA[d].dy === dy,
+    );
+    const walk =
+      at && dir && !this.walks.isWalking(t.areaId, f.id) ? this.walks.move(t.areaId, f.id, [dir]) : null;
+    if (!walk) {
+      this.placeFollower(area, t.x, t.y);
+      return;
+    }
+    this.followBusy = true;
+    void walk.then(() => {
+      this.followBusy = false;
+      this.followPump();
+    });
   }
 
   /** Removes a story actor. */
