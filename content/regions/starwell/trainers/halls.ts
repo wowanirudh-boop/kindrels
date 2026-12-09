@@ -53,19 +53,9 @@ export const CANYONMOUTH_MASTER: TrainerDef = trainer({
     counter:
       'Special attacks and Grass or Water hits break the walls; switch little, as the shards cut whoever comes in.',
   },
-  // The first three are the first leg's trio (k = 0 cuts the team to three, curve1). None resists
-  // every move a starter knows at levels 5–9 (the blind speedrun's wall was Outcrag against
-  // Gusherpup), so the Metal wall Lockantler joins from k = 1.
-  team: [
-    { family: 'hailcub', held: 'rock-charm' },
-    'fossipinch',
-    'halnip',
-    'lockantler',
-    'outcrag',
-    'jagscale',
-    'gritfluff',
-    'nacrab',
-  ],
+  // Three (GDD v0.72: halls 1 and 2 field three), the first-leg trio. None resists every move a
+  // starter knows at levels 5–9 (the blind speedrun's wall was Outcrag against Gusherpup).
+  team: [{ family: 'hailcub', held: 'rock-charm' }, 'fossipinch', 'halnip'],
   intro: 'These walls have stood a thousand storms. Let us see if you can move them.',
   defeat: 'You found the crack in the stone. The crest of the canyon is yours.',
 });
@@ -128,8 +118,9 @@ export const GRASSREACH_MASTER: TrainerDef = trainer({
   story: grassreach.story,
   classId: 'tactician',
   ai: 'attrition',
-  // Plan: speed control. Numbing Pulse (with a Sight Lens) and Gravity Tug take your speed, Metal
-  // anchors hold the line, Jetwisp finishes. Counter: cure or switch, priority, a bulky lead.
+  // Plan: speed control, in three (GDD v0.72): Gelmoth's Numbing Pulse (with a Sight Lens) and
+  // Gristkit's Gravity Tug take your speed, Jetwisp finishes. Counter: cure or switch, priority, a
+  // bulky lead.
   archetype: 'speed control',
   plan: {
     archetype: 'speedControl',
@@ -140,16 +131,7 @@ export const GRASSREACH_MASTER: TrainerDef = trainer({
     counter:
       'Cure the paralysis or switch the slowed Kindrel out; priority moves; lead with a bulky Kindrel.',
   },
-  team: [
-    { family: 'gelmoth', held: 'sight-lens' },
-    'ferrumble',
-    'jetwisp',
-    'lockantler',
-    'gristkit',
-    'twillow',
-    'clackpip',
-    'cogwhorl',
-  ],
+  team: [{ family: 'gelmoth', held: 'sight-lens' }, 'jetwisp', 'gristkit'],
   intro: 'The pillars cast a shadow on the hour. You have until it moves.',
   defeat: 'Right on time. The crest of the pillars is yours.',
 });
@@ -225,16 +207,7 @@ export const NIGHTWATCH_MASTER: TrainerDef = trainer({
     counter:
       'Switch a sleeping Kindrel out or cure it, give the lead a Bell Earring, knock out the sleeper first.',
   },
-  team: [
-    { family: 'hurlbur', held: 'sight-lens' },
-    'gloamray',
-    'gravebat',
-    'cloakit',
-    'hopleaf',
-    'leerpine',
-    'usnipede',
-    'lurewisp',
-  ],
+  team: [{ family: 'hurlbur', held: 'sight-lens' }, 'gloamray', 'gravebat', 'cloakit', 'hopleaf', 'leerpine'],
   intro: 'The oasis sleeps. My Kindrels do not. Shall we begin?',
   defeat: 'You see well in the dark. The crest of the night watch is yours.',
 });
@@ -307,16 +280,7 @@ export const FOGWHARF_MASTER: TrainerDef = trainer({
     counter: 'Focus both Kindrels on the rain caller; lead with Grass, which resists Water and Electric.',
   },
   format: 'doubles',
-  team: [
-    { family: 'halnip', held: 'water-charm' },
-    'gelmoth',
-    'cymbolt',
-    'galafin',
-    'ebbpinch',
-    'gristkit',
-    'glintnip',
-    'gourdsprout',
-  ],
+  team: [{ family: 'halnip', held: 'water-charm' }, 'gelmoth', 'cymbolt', 'galafin', 'ebbpinch', 'gristkit'],
   intro: 'Two at a time, the way the tide comes in. Can you see through the fog?',
   defeat: 'The fog lifts for you. The crest of the wharf is yours.',
 });

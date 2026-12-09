@@ -6,11 +6,10 @@
  * The full measurement (24 per row, with and without plans) is in
  * planning/leaders-starwell/STATUS.md.
  *
- * Since hall masters field eight (GDD v0.71) the masher loses to every hall master; the champion's
- * masher row stays open. Tier 4 on a counter team now misses its target at Canyonmouth,
- * Grassreach, Nightwatch and Fogwharf (it met it at every hall with 4–6 members). Misses are
- * pinned as expected failures, not loosened: a change that meets one turns its case red until it
- * moves to `MASHER_MEETS` or `MASTER_MEETS`.
+ * Team sizes follow GDD v0.72 (in hall order 3, 3, 6, 6, 8, 8). Open in this sample: the masher
+ * target at the three-member halls, Fogwharf and the champion, and the tier-4 target at Nightwatch.
+ * Misses are pinned as expected failures, not loosened: a change that meets one turns its case
+ * red until it moves to `MASHER_MEETS` or `MASTER_MEETS`.
  */
 import { describe, expect, it } from 'vitest';
 import { STARWELL_HALL_DEFS, STARWELL_TRAINERS } from '../../../../content/regions/starwell/trainers';
@@ -23,22 +22,19 @@ const SEED = 20261209;
 const LEADERS = STARWELL_TRAINERS.filter((t) => ['hallMaster', 'factionLeader', 'champion'].includes(t.role));
 const HALL1 = STARWELL_HALL_DEFS[0]?.hallMasterId;
 
-/** Leaders whose masher rate meets the target in this sample (all six halls since GDD v0.71). */
+/** Leaders whose masher rate meets the target in this sample (team sizes of GDD v0.72). */
 const MASHER_MEETS = new Set<string>([
-  'starwell-canyonmouth-master',
-  'starwell-grassreach-master',
   'starwell-nightwatch-master',
-  'starwell-fogwharf-master',
   'starwell-ember-master',
   'starwell-starwell-master',
   'starwell-claim-boss-moreno',
 ]);
 
-/**
- * Leaders whose tier-4 counter rate meets the target in this sample. With eight-member masters
- * (GDD v0.71) it no longer does for four halls; see STATUS.md.
- */
+/** Leaders whose tier-4 counter rate meets the target in this sample (team sizes of GDD v0.72). */
 const MASTER_MEETS = new Set<string>([
+  'starwell-canyonmouth-master',
+  'starwell-grassreach-master',
+  'starwell-fogwharf-master',
   'starwell-ember-master',
   'starwell-starwell-master',
   'starwell-claim-boss-moreno',
@@ -65,7 +61,7 @@ describe('Starwell leaders: skill over numbers (k = 2, CI sample)', () => {
     };
     const t4 = `${def.id}: tier 4 on a counter team wins`;
     if (MASTER_MEETS.has(def.id)) it(t4, tier4, 300_000);
-    else it.fails(`${t4} (open since eight-member masters, STATUS.md)`, tier4, 300_000);
+    else it.fails(`${t4} (open, STATUS.md)`, tier4, 300_000);
     const name = `${def.id}: the masher on a random team loses`;
     const masher = () => expect(rateOf(measure(def), 'masher')).toBeLessThanOrEqual(targets(def).masherMax);
     if (MASHER_MEETS.has(def.id)) it(name, masher, 300_000);

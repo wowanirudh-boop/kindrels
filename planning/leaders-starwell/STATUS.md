@@ -66,36 +66,43 @@ Targets: masher ≤ 25%, tier 4 on a counter team ≥ 70% (hall 1: ≤ 50% and �
 - **Light plan tags for route trainers:** the hall juniors have them; the route trainers in `field.ts` do not yet.
 - **Starter-scrub wild levels** (speedrun: level-6 wilds against a level-4 party): world files, not this track's; not checked or changed.
 
-## Eight-member hall masters (GDD v0.71, 2026-12-09)
+## Hall master sizes 3, 3, 6, 6, 8, 8 (GDD v0.72, 2026-12-09)
 
-Base: `claude/integ-w37` (already containing this track's w35 DONE). Every Starwell hall master now fields eight. The lead, the win condition and the plan's pieces stay; each added member fits the plan and the hall's type, uses its catalog form at the story stage (validator), and comes from a family under the repetition cap:
+v0.72 replaces v0.71's "every master fields eight": in hall order the masters field three, three, six, six, eight, eight. Base: `claude/integ-w37` (00d327fb). Plans keep their lead, win condition and key pieces; levels, held items and the k = 0 first leg are unchanged.
 
-| Hall | Added (in order, after the existing team) | Element count |
-|---|---|---|
-| Canyonmouth | Outcrag (Iron Stance), Jagscale (Hold Fast, Shard Scatter), Gritfluff (Dig In), Nacrab (wall) | Rock 6 of 8 |
-| Grassreach | Twillow (fast), Clackpip (Gravity Tug), Cogwhorl (Metal anchor) | — |
-| Nightwatch | Leerpine (Goad, Drowsy Pollen), Usnipede (Drowsy Pollen), Lurewisp (Lingering Dread) | — |
-| Fogwharf | Glintnip, Gourdsprout (Water, Rain Chant) | Water 5 of 8 |
-| Ember | Gulpuff (Venom Dose), Hearthorn (Searing Brand) | Fire 5 of 8 |
-| Starwell Dome | Heedkit, Glimbush (Star Alignment) | Astra 5 of 8 |
+| Hall | Size | Team (lead first) | Element |
+|---|---:|---|---|
+| Canyonmouth | 3 | Hailcub, Fossipinch, Halnip (the first-leg trio) | Rock 3 of 3 |
+| Grassreach | 3 | Gelmoth (paralysis), Jetwisp (finisher), Gristkit (Gravity Tug) | — |
+| Nightwatch | 6 | Hurlbur, Gloamray, Gravebat, Cloakit, Hopleaf, + Leerpine (Goad, Drowsy Pollen) | — |
+| Fogwharf | 6 | unchanged (Halnip, Gelmoth, Cymbolt, Galafin, Ebbpinch, Gristkit) | Water 3 of 6 |
+| Ember | 8 | + Gulpuff (Venom Dose), Hearthorn (Searing Brand) | Fire 5 of 8 |
+| Starwell Dome | 8 | + Heedkit, Glimbush (Star Alignment) | Astra 5 of 8 |
 
-Levels, held items and the k = 0 first leg are unchanged (Canyonmouth's first three are still the first-leg trio, so every starter still wins the first hall; `starwell-first-hall.test.ts` and `first-halls.test.ts` pass). Repetition: no Starwell family over its ceiling; Starwell's overlap count within its baseline. The Claim Boss and the champion are not hall masters and are unchanged.
+All three plans at three-member halls still work in three: Canyonmouth keeps its guard, heal and shard pieces; Grassreach keeps paralysis, a Speed drop and the finisher (its Metal anchors are gone). Every starter still wins the first hall (its team is the first-leg trio; both first-hall tests pass). Repetition: no Starwell family over its ceiling, overlap within baseline.
 
-**Skill gap with eight** (shared harness, k = 2, 24 paired battles per row, seed 20261209):
+**Measured** (party-8 harness, k = 2, 24 paired battles per row, seed 20261209; curve expert = `difficultyCurve` expert persona, 24 runs):
 
-| Hall | Masher | Masher +5 | Tier 4 (random) | Masher (counter) | **Tier 4 (counter)** | Masher, no plan | Masher +5, no plan | Tier 4 counter, no plan | Before (4–6 members): masher / tier 4 counter |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| Canyonmouth (hall 1) | **8** | 42 | 54 | 0 | **33** | 13 | 29 | 25 | 58 / 96 |
-| Grassreach | **0** | 0 | 0 | 0 | **0** | 0 | 0 | 4 | 0 / 88 |
-| Nightwatch | **0** | 0 | 0 | 0 | **8** | 0 | 0 | 0 | 0 / 96 |
-| Fogwharf | **8** | 42 | 63 | 0 | **38** | 13 | 29 | 25 | 50 / 79 |
-| Ember | **13** | 38 | 88 | 38 | **100** | 38 | 58 | 100 | 38 / 100 |
-| Starwell Dome | **8** | 13 | 50 | 13 | **75** | 0 | 13 | 67 | 29 / 79 |
+| Hall | Size | Masher | Masher +5 | Tier 4 (random) | Masher (counter) | **Tier 4 (counter)** | Masher, no plan | Tier 4 counter, no plan | Curve expert | Targets |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| Canyonmouth (hall 1) | 3 | **100** | 100 | 100 | 100 | **100** | 100 | 100 | 100 | tier 4 met; masher open (≤ 50) |
+| Grassreach | 3 | **100** | 100 | 100 | 100 | **100** | 100 | 100 | 100 | tier 4 met; masher open |
+| Nightwatch | 6 | **0** | 0 | 17 | 0 | **58** | 4 | 88 | 13 | masher met; **tier 4 open** |
+| Fogwharf | 6 | **50** | 67 | 92 | 21 | **79** | 46 | 46 | 92 | tier 4 met; masher open |
+| Ember | 8 | **13** | 38 | 88 | 38 | **100** | 38 | 100 | 92 | met |
+| Starwell Dome | 8 | **8** | 13 | 50 | 13 | **75** | 0 | 67 | 67 | met |
 
-- The masher target is now met at every hall (hall 1: ≤ 50).
-- **Tier 4 on a counter team now misses at Canyonmouth (33, hall-1 target ≥ 80), Grassreach (0), Nightwatch (8) and Fogwharf (38).** At equal levels, eight full-strength Kindrels with a plan beat even a prepared tier-4 player of eight. Without the plans the same halls are about as hard (25, 4, 0, 25), so the plans are not the cause; the team size at the approved levels is. Pinned with `it.fails` in `tests/sim/regions/starwell/skillGap.test.ts`, not chased: v0.71 forbids moving levels to offset the larger team. Owner question: halls a prepared skilled player wins about a third of the time or less.
+Moreno (17 / 100) and the champion (46 / 100) are unchanged (not hall masters).
 
-**NO-GRIND (`tests/sim/no-grind/no-grind.test.ts`): fails, Masterful 41 of 47 (needs 42).** The hall that drops is again the Starwell Dome at k = 2: the natural route arrives at 111 (610 of 720 XP towards 112) against an ace of 100, one over the Masterful limit (ace + 10). Why: beating eight-member masters pays about a third more XP, so the route reaches each later hall higher (Ember's door: 106 against 105 before). Not fixed: the levers that would close about 600 XP are a level change to the Dome or its master, or cutting route trainers further, and v0.71 says no level moves to offset the larger teams. Lower-yield added members were tried (Hexember for Hearthorn): not enough. This needs a ruling (NO-GRIND's limits for eight-member masters, or a ladder adjustment).
+- Three-member halls at the band's level are won by anyone: the masher wins 100% at Canyonmouth and Grassreach. A plan cannot stop a party of eight with three Kindrels; that is the size rule, reported, not chased.
+- Nightwatch with six is the opposite: the sleep plan wins against tier 4 too (58% counter; 88% without the plan), and the curve's expert wins 13%. Pinned, not tuned (v0.72: tune nothing).
+- Pins in `tests/sim/regions/starwell/skillGap.test.ts` follow this table.
+
+**Open, outside this track's files:**
+
+- **Hall engine validator** (`src/engine/halls/halls.ts`, LEADERS-CORE): `HALL_LEADER_TEAM_MIN` is still 4, so `tests/sim/regions/starwell/trainers.test.ts` ("passes the hall engine's checks") fails for the two three-member halls until it allows 3.
+- **Shared size check** (`tests/sim/trainers/hall-masters-eight.test.ts`): still checks eight for every master on `integ-w37`; the v0.72 version is not there yet. Starwell stays in its `PINNED` (its `it.fails` holds); unpin it when the check uses v0.72's sizes.
+- **NO-GRIND fails, Masterful 41 of 47 (needs 42).** The Starwell Dome at k = 2 is reached at 111 against its ace of 100 (Masterful limit ace + 10). Ember's two added members pay more XP just before it. Lower-yield options were tried: Hexember for Hearthorn still leaves the arrival about 120 XP into 111; every other fitting family's form at that story position yields 1.25, and pinning an earlier, weaker stage would be the kind of compensating change v0.72 rules out. Needs a ruling (NO-GRIND's limits with the v0.72 sizes, or the ladder).
 
 ## Checks
 
@@ -115,4 +122,5 @@ Levels, held items and the k = 0 first leg are unchanged (Canyonmouth's first th
 
 
 
-Last run (2026-12-09, on `integ-w37`, head before this commit): `npm run check` ran 350 test files: 5,751 passed, 30 expected failures, 14 skipped, 1 failed (NO-GRIND, Masterful 41 of 47, see above). Browser checks 21 passed, 0 failed, 42 skipped by design on desktop, phone-portrait and phone-landscape.
+
+Last run (2026-12-09, on `integ-w37` 00d327fb, head before this commit): `npm run check` stops at lint on `tests/sim/trainers/hall-masters-eight.test.ts` (LEADERS-CORE's file, identical to `integ-w37`; formatting only). The rest run separately: typecheck, layers, purity and namescan pass; tests 355 files, 5,770 passed, 47 expected failures, 14 skipped, 2 failed (NO-GRIND and the hall engine's four-member minimum, both above). Browser checks 21 passed, 0 failed, 42 skipped by design on desktop, phone-portrait and phone-landscape.
