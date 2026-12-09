@@ -112,6 +112,14 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'sluice-sign', x: 35, y: 7, text: 'The sluice weir.' },
     // Track ENTRY-tidewater: a traveller with tips.
     { kind: 'npc', id: 'lighthouse-hiker', x: 28, y: 12, facing: 'right' },
+    // TOWNLIFE-tidewater: the salt poacher's cache (Saltreach's quest `seaward-pans`).
+    {
+      kind: 'sign',
+      id: 'salt-cache',
+      x: 53,
+      y: 18,
+      text: 'A salt rake and two full sacks, hidden behind the old sea-wall. The sacks say SALTREACH.',
+    },
     // NPC-REGION: living NPCs and pickups (track NPC-REGION).
     pickup(54, 7, 'field-orb', { qty: 3 }),
     pickup(1, 28, 'stamina-draught', { hidden: true }),

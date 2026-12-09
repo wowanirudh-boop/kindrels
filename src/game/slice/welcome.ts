@@ -40,7 +40,7 @@ export const PRACTICE_LEVEL = 2;
 /** Wild Kindrels used for the practice when the region's habitats offer none. */
 export const PRACTICE_FALLBACK_FORMS: readonly FormId[] = ['nutgrub', 'gourdsprout', 'kizzgrub'] as FormId[];
 /** The tip over the practice battle (UI text, so it may name controls). */
-export const PRACTICE_TIP = 'Practice: Fight to weaken it, then Capture.';
+export const PRACTICE_TIP = 'Practice: weaken it with the highlighted gentle move, then Capture.';
 
 /** Set when the region's welcome is over; later visits skip it. */
 export const welcomeDoneFlag = (r: RegionId | string) => `${r}-welcome-done`;

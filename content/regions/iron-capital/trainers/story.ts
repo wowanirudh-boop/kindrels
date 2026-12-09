@@ -34,7 +34,7 @@ export const IRON_CAPITAL_DEPOT_SERGEANT: TrainerDef = trainer({
   ai: 'strategist',
   format: 'singles',
   faction: DOMINION,
-  team: ['scrapmutt', 'tizzfly', 'sablepinch', 'tenebrit'],
+  team: ['eavehang', 'tizzfly', 'sablepinch', 'tenebrit'],
   intro: 'Orders are orders. If you want the trains held, you will have to go through me.',
   defeat: 'Fine. The trains wait.',
 });
@@ -50,10 +50,51 @@ export const IRON_CAPITAL_DEPOT_GUARD: TrainerDef = trainer({
   ai: 'strategist',
   format: 'singles',
   faction: DOMINION,
-  team: ['logcub', 'scrapmutt', 'threnwhelp'],
+  team: ['eonfern', 'eavehang', 'threnwhelp'],
   intro: 'Nobody told us to stop. We load until somebody does.',
   defeat: 'Somebody did. I will stop the loaders.',
 });
+
+/**
+ * Side-quest opponents (track TOWNLIFE-iron-capital, `world/quests.ts`): no tile, no faction
+ * battle row; a town or route NPC's script starts the battle while its quest is open.
+ * - **Inspector Rauch** checks draw tags at Lock Nine (Canal Ward), just after the doubles hall
+ *   town's own trainer (canal-ward: 150–190).
+ * - **Officer Pech** nets wild Kindrels on Sawmill Trail for the draw quota (sawmill-trail:
+ *   310–360).
+ */
+export const IRON_CAPITAL_QUEST_TRAINERS = {
+  inspector: trainer({
+    id: 'iron-capital-inspector-rauch',
+    name: 'Inspector Rauch',
+    title: 'Ministry inspector',
+    role: 'factionGrunt',
+    rel: [150, 190],
+    s: 130,
+    cls: CLASS.warden,
+    ai: 'strategist',
+    format: 'singles',
+    faction: DOMINION,
+    team: ['scrapmutt', 'tizzfly', 'sablepinch'],
+    intro: 'Tag check. Every Kindrel through Lock Nine is checked.',
+    defeat: 'Rules are rules. I step aside.',
+  }),
+  requisitioner: trainer({
+    id: 'iron-capital-requisitioner-pech',
+    name: 'Officer Pech',
+    title: 'Requisition officer',
+    role: 'factionGrunt',
+    rel: [310, 360],
+    s: 430,
+    cls: CLASS.warden,
+    ai: 'opportunist',
+    format: 'singles',
+    faction: DOMINION,
+    team: ['logcub', 'threnwhelp', 'scrapmutt', 'tenebrit'],
+    intro: 'These nets fill the draw quota. Ministry business.',
+    defeat: 'Nets down. We are going back.',
+  }),
+} as const;
 
 /**
  * The Iron Capital trainers only a story scene battles, from the region's catalog (the rival,
@@ -62,6 +103,8 @@ export const IRON_CAPITAL_DEPOT_GUARD: TrainerDef = trainer({
 export const IRON_CAPITAL_STORY_TRAINERS: readonly TrainerDef[] = [
   IRON_CAPITAL_DEPOT_SERGEANT,
   IRON_CAPITAL_DEPOT_GUARD,
+  IRON_CAPITAL_QUEST_TRAINERS.inspector,
+  IRON_CAPITAL_QUEST_TRAINERS.requisitioner,
 ];
 
 /** The rival a story scene battles here (outside the catalog checks, as every rival trainer). */

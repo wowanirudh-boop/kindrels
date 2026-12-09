@@ -15,10 +15,24 @@
  * stamina, as its signature.
  */
 import type { Direction } from '../../../../src/contracts/area';
-import type { AreaId, CallId, FactionId, RegionId, TrainerId } from '../../../../src/contracts/ids';
-import type { TrainerDef, TrainerRole } from '../../../../src/contracts/trainer';
+import type {
+  AreaId,
+  CallId,
+  FactionId,
+  FamilyId,
+  MoveId,
+  RegionId,
+  TrainerId,
+} from '../../../../src/contracts/ids';
+import type { TrainerDef, TrainerPlan, TrainerRole } from '../../../../src/contracts/trainer';
 import { type StoryArea, TERRACE_AREA_STORY } from './story';
-import { type DoctrineData, type FactionBattleDef, type TrainerPlacement, team } from './types';
+import {
+  type DoctrineData,
+  type FactionBattleDef,
+  type PlannedMember,
+  type TrainerPlacement,
+  team,
+} from './types';
 
 const region: RegionId = 'terrace';
 export const CONTINUUM = 'continuum' as FactionId;
@@ -38,8 +52,10 @@ interface Row {
   area: StoryArea;
   at: [number, number, Direction];
   rel: readonly [number, number];
-  team: string[];
+  team: (string | PlannedMember)[];
   aiProfile: string;
+  /** The trainer's game plan (track LEADERS-terrace). */
+  plan?: TrainerPlan;
   classId?: string;
   doubles?: true;
   intro: string;
@@ -49,16 +65,16 @@ interface Row {
 }
 
 const ROWS: readonly Row[] = [
-  // Mistcloister: an acolyte watching the Elder's courtyard.
+  // Mistcloister: an acolyte watching the Elder's courtyard, at the edge of the moss court.
   {
     id: 'te-continuum-dena',
     name: 'Dena',
     title: 'Continuum Acolyte',
     role: 'factionGrunt',
     area: 'mistcloister',
-    at: [27, 15, 'down'],
+    at: [24, 10, 'left'],
     rel: [250, 270],
-    team: ['impkin', 'lampip'],
+    team: ['aurapuff', 'lampip'],
     aiProfile: 'attrition',
     intro: 'We only want to understand the Elder. Why does that frighten everyone?',
     defeat: 'Perhaps it should frighten me too.',
@@ -73,7 +89,7 @@ const ROWS: readonly Row[] = [
     area: 'monastery-cellars',
     at: [20, 12, 'left'],
     rel: [270, 290],
-    team: ['elmsprig', 'jinxnip'],
+    team: ['axomere', 'jinxnip'],
     aiProfile: 'attrition',
     intro: 'These records belong to everyone who will ever be ill. Step aside.',
     defeat: 'Copy faster, Sile!',
@@ -102,7 +118,7 @@ const ROWS: readonly Row[] = [
     area: 'icefall-pass',
     at: [20, 16, 'down'],
     rel: [330, 350],
-    team: ['dartmite', 'loamsnout'],
+    team: ['chillcurl', 'axomere'],
     aiProfile: 'attrition',
     doubles: true,
     intro: 'These lenses are fragile. So is our patience.',
@@ -191,7 +207,7 @@ const ROWS: readonly Row[] = [
     area: 'glacier-lake',
     at: [39, 13, 'down'],
     rel: [520, 540],
-    team: ['dipotter', 'hoarsprig', 'irnscute'],
+    team: ['dipotter', 'frostbur', 'irnscute'],
     aiProfile: 'attrition',
     intro: 'The lake rises a hand a day. We only need a few more days.',
     defeat: 'A few days we will not get.',
@@ -205,7 +221,7 @@ const ROWS: readonly Row[] = [
     area: 'glacier-lake',
     at: [45, 32, 'left'],
     rel: [530, 550],
-    team: ['ebbpinch', 'leamling@leamdrake', 'denrime'],
+    team: ['dawnsprig', 'leamling@leamdrake', 'denrime'],
     aiProfile: 'defensive',
     intro: 'The boats are for the crew. Wait your turn.',
     defeat: 'Take a boat. Take two. Get them out.',
@@ -235,8 +251,29 @@ const ROWS: readonly Row[] = [
     area: 'glacier-lake',
     at: [40, 8, 'down'],
     rel: [600, 600],
-    team: ['lampip', 'oldbrowse', 'delfkid', 'jinxnip', 'fellstride', 'cuspecter'],
-    aiProfile: 'attrition',
+    plan: {
+      archetype: 'callDriven',
+      lead: 'cuspecter' as FamilyId,
+      winCondition: ['cuspecter' as FamilyId],
+      keyMoves: ['lingering-dread', 'eerie-whisper'] as MoveId[],
+      keyCalls: ['disrupt' as CallId],
+      counter:
+        'Spend stamina carefully: cheaper moves and Rally, dark and ghost hits, and switch out of confusion.',
+    },
+    team: [
+      {
+        id: 'cuspecter',
+        item: 'breath-bead',
+      },
+      'jinxnip',
+      'inkwisp',
+      {
+        id: 'lampip',
+        item: 'thrift-knot',
+      },
+      'fellstride',
+    ],
+    aiProfile: 'disruptor',
     classId: 'beastmaster',
     intro: 'Forgive me. I need to see this through, and I would rather you stopped me than the lake.',
     defeat: 'I saw what my rig did to the ice. I stopped. I have not stopped hoping.',
@@ -254,6 +291,7 @@ export const TERRACE_FACTION_TRAINERS: readonly TrainerDef[] = ROWS.map((r) => (
   storyPos: TERRACE_AREA_STORY[r.area],
   ...(r.classId ? { classId: r.classId as TrainerDef['classId'] } : {}),
   aiProfile: r.aiProfile,
+  ...(r.plan ? { plan: r.plan } : {}),
   team: team(...r.team),
   format: r.doubles ? 'doubles' : 'singles',
   factionId: CONTINUUM,

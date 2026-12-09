@@ -22,6 +22,10 @@ export const MENU_ICONS = {
   chart: stroke('M4 4h16v16H4zM4 10h16M4 15h16M10 4v16M15 4v16'),
   door: stroke('M6 21V4h10v17M4 21h16M13 12h.01M16 4l3 2v15'),
   star: stroke('M12 3l2.7 5.6l6.1.9l-4.4 4.3l1 6.1L12 17l-5.4 2.9l1-6.1L3.2 9.5l6.1-.9z'),
+  /** The quest log (track TOWNLIFE-CORE): a scroll with lines. */
+  quests: stroke(
+    'M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7M7 4a2 2 0 0 0-2 2v1h4V6a2 2 0 0 0-2-2zM9 9h7M9 13h7M9 17h4',
+  ),
 } as const;
 
 export const SLICE_MENU_CSS = `
@@ -79,6 +83,20 @@ export const SLICE_MENU_CSS = `
 .kr-slice-tile__sub{font-size:var(--kr-fs-s);font-weight:600;color:var(--kr-ink-soft)}
 .kr-slice-tile:hover,.kr-slice-tile[data-kr-ring],.kr-slice-tile:focus-visible{background:color-mix(in srgb,var(--tile,#ffd23f) 14%,#fffaf0);transform:translateY(${dp(-2)})}
 .kr-slice-list{display:flex;flex-direction:column;gap:${dp(8)}}
+.kr-glossary{margin:0;max-height:min(64vh,${dp(560)});overflow:auto;padding-right:${dp(4)}}
+.kr-glossary dt{font-weight:700;margin-top:${dp(8)}}
+.kr-glossary dd{margin:${dp(2)} 0 0 0}
+.kr-quests{display:flex;flex-direction:column;gap:${dp(10)};max-height:min(64vh,${dp(560)});overflow:auto;padding-right:${dp(4)}}
+.kr-quest{border:1px solid rgba(27,23,18,.18);border-radius:${dp(10)};padding:${dp(10)} ${dp(12)};background:rgba(255,255,255,.55)}
+.kr-quest__title{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:var(--kr-fs-l);margin:0 0 ${dp(2)};overflow-wrap:anywhere}
+.kr-quest__giver{margin:0;font-size:var(--kr-fs-s);color:var(--kr-ink-soft)}
+.kr-quest__story{margin:${dp(4)} 0 0;font-size:var(--kr-fs-s);font-style:italic}
+.kr-quest__steps{list-style:none;margin:${dp(6)} 0 0;padding:0;display:flex;flex-direction:column;gap:${dp(3)}}
+.kr-quest__step{display:flex;gap:${dp(6)};align-items:baseline;overflow-wrap:anywhere}
+.kr-quest__step--done{color:var(--kr-ink-soft);text-decoration:line-through}
+.kr-quest__step--now{font-weight:700}
+.kr-quests__head{margin:${dp(4)} 0 0;font-size:var(--kr-fs-m);font-weight:700}
+.kr-quests__done{margin:0;list-style:none;padding-left:${dp(4)};font-size:var(--kr-fs-s);color:var(--kr-ink-soft)}
 .kr-slice-note{margin:0;color:var(--kr-ink-soft);font-size:var(--kr-fs-s)}
 .kr-slice-wallet{margin:0;font-weight:800}
 .kr-slice-kindrel{display:flex;gap:${dp(12)};align-items:center;padding:${dp(8)} ${dp(10)};border-radius:${dp(12)};

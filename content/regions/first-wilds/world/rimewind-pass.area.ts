@@ -70,6 +70,8 @@ export const AREA = defineArea({
     // NPC-REGION: new people and pickups.
     pickup(10, 10, 'frost-orb', { qty: 2 }),
     pickup(54, 8, 'deep-salve', { hidden: true }),
+    // Track TOWNLIFE-first-wilds: the route event.
+    { kind: 'npc', id: 'rimewind-rope-warden', x: 34, y: 14, facing: 'left' },
   ],
   habitats: [
     { habitatId: 'rimewind-snowdrift', rect: [5, 16, 13, 9] },

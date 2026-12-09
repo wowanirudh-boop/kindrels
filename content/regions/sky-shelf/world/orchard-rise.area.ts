@@ -55,6 +55,8 @@ export const AREA = defineArea({
   seams: [{ edge: 'left', areaId: 'driftmere', offset: 0, range: [12, 18] }],
   objects: [
     // NPC-REGION: living NPCs (gifts, the tutor, the quest, pickups)
+    // TOWNLIFE: the route's story beat (content/regions/sky-shelf/world/townlife.ts).
+    { kind: 'npc', id: 'leaflet-recruiter', x: 14, y: 17, facing: 'up' },
     pickup(20, 4, 'rekindle-spark'),
     pickup(3, 21, 'deep-salve', { hidden: true }),
     { kind: 'npc', id: 'trail-hiker', x: 5, y: 13, facing: 'down' },

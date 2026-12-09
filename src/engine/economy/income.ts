@@ -17,6 +17,7 @@ import {
   KIT_BY_K,
 } from '../../../content/economy/expected';
 import { FIND_VALUES, SHOP_PRICES, STARTING_MARKS } from '../../../content/economy/prices';
+import { HALL_GRADE_BONUS_PCT } from '../../../content/economy/prizes';
 import { ADVANCED_EXCAVATION, STANDARD_EXCAVATION } from '../../../content/items/excavation';
 import type { TrainerRole } from '../../contracts/trainer';
 import { prizeFor } from './prizes';
@@ -96,7 +97,9 @@ export function incomeCurve(): RegionIncome[] {
     let field = 0;
     if (hasField)
       for (const [role, n] of Object.entries(FIELD_TRAINERS)) field += prize(role as TrainerRole) * (n ?? 0);
-    const hallIncome = halls * (JUNIORS_PER_HALL * prize('route') + prize('hallMaster'));
+    // Every hall won Masterful (v0.70), as natural play does: the bonus is an upper bound.
+    const gradeBonus = Math.floor((prize('hallMaster') * HALL_GRADE_BONUS_PCT) / 100);
+    const hallIncome = halls * (JUNIORS_PER_HALL * prize('route') + prize('hallMaster') + gradeBonus);
     const digs = hasField ? EXPECTED_DIGS_PER_REGION : 0;
     const finds = Math.round(digs * expectedDigValue(k < 5 ? STANDARD_EXCAVATION : ADVANCED_EXCAVATION));
     const hallLosses = halls > 0 ? (EXPECTED_LOSSES.hallMaster ?? 0) * prize('hallMaster') : 0;

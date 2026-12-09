@@ -8,11 +8,12 @@ import type Phaser from 'phaser';
 import { CONTENT } from '../../../content';
 import { COMBO_WORKSHOP_COMMAND } from '../../../content/_lib/townsfolk';
 import { FACILITIES } from '../../../content/endgame/facilities';
+import { LOAN_LADDER } from '../../../content/endgame/rentals';
 import { HORIZON_TRIGGERS } from '../../../content/hub/world/horizonScripts';
 import { HUB_TRIGGERS } from '../../../content/hub/world/scripts';
 import { HUSH_CHARM_ID } from '../../../content/items/traversal';
 import type { BattleRequest, BattleResult, TurnCommand } from '../../contracts/battle';
-import type { AreaId, FormId, ItemId, RegionId } from '../../contracts/ids';
+import type { AreaId, FlagId, FormId, ItemId, RegionId } from '../../contracts/ids';
 import { LEVEL_CAP } from '../../contracts/kindrel';
 import type { StoryState } from '../../contracts/story';
 import type { AccomplishmentKind } from '../../contracts/trainer';
@@ -23,10 +24,13 @@ import { classDigTable } from '../../engine/trainers/classes';
 import { capabilitiesFrom } from '../../engine/world/traversal';
 import { getInput } from '../../platform/input';
 import { gameAudio } from '../audio';
+import { showBattleNote } from '../battle/notes';
 import { BattleView } from '../battle/view';
 import { forfeitOpenRuns } from '../campaign/championshipRun';
 import { runTestChampionship, type TestChampionshipLog } from '../campaign/championshipTest';
 import { FAST_TRAVEL_REFUSAL_TEXT, fastTravelCheck, mendingHouseStep } from '../campaign/fastTravel';
+import { goalReadiness } from '../campaign/hallGuidance';
+import { hallReadinessById } from '../campaign/hallLobby';
 import {
   campaignAreaEntered,
   campaignWake,
@@ -35,6 +39,7 @@ import {
   registerCampaign,
   wakeGreeting,
 } from '../campaign/play';
+import { allRegionQuests } from '../campaign/regions';
 import { runShop } from '../campaign/shop';
 import { activeExpeditionSite, currentExpeditionEncounter } from '../endgame/expeditions';
 import {
@@ -58,16 +63,18 @@ import { AreaCache } from '../world/sim/areaCache';
 import type { WorldSystemsHook } from '../world/systems/host';
 import { createKitUi, setChoiceEnhancer, setSpeakerPortrait } from '../world/systems/kitUi';
 import { type WorldHost, type WorldInventory, WorldSystems } from '../world/systems/WorldSystems';
-import { WORLD_SCENE_KEY, WorldScene, type WorldSceneData } from '../world/WorldScene';
+import { EXIT_PAUSE_MS, WORLD_SCENE_KEY, WorldScene, type WorldSceneData } from '../world/WorldScene';
 import { formName } from './catalog';
 import { CLASS_OFFER_COMMAND, classOfferPending, runClassOffer } from './classOffer';
 import { runComboWorkshop } from './comboWorkshop';
 import { explorationEp, explorationEpText } from './exploreEp';
 import { type AfterBattle, PLAYER_ID, type PreparedBattle, type SliceGame } from './game';
+import { firstUse, isTermId } from './glossary';
 import { goalWay } from './goalWay';
-import { evolutionOffers } from './growth';
+import { evolutionOffers, type GrowthEntry } from './growth';
 import { createSliceHud, type SliceHud } from './menu';
-import { newCatalogEntry, offerEvolution, offerNickname } from './moments';
+import { catchSummary, offerEvolution } from './moments';
+import { openShopScreen } from './shopScreen';
 import { castPortrait } from './speakerPortrait';
 import { STARTER_PICKER_CSS, starterPicker } from './starterPicker';
 import {
@@ -90,6 +97,11 @@ export interface PlayOptions {
   quit?: () => void;
 }
 
+/**
+ * Set once the healer has greeted a player waking from a lost battle (FIX-DIALOGUE): later
+ * whiteouts say what the loss cost in one box and leave the greeting out.
+ */
+export const WAKE_GREETED_FLAG = 'hub-wake-greeted';
 /** What the browser checks read (`?test=1` builds only). */
 export interface PlayTestApi {
   state(): {
@@ -130,6 +142,12 @@ export interface PlayTestApi {
   tune(i: number, patch: { level?: number; xpFill?: number; ep?: number; epToEvolve?: number }): void;
   /** Sets a story flag (track ECON's e2e: crests already won). */
   setFlag(name: string, value: boolean | number): void;
+  /** Every region quest's id (track TOWNLIFE-CORE's e2e). */
+  questIds(): string[];
+  /** Puts a quest at a stage through the script engine's `quest` command, as a giver would. */
+  quest(id: string, stage: number): Promise<void>;
+  /** Runs script commands on the world's interpreter (track TOWNLIFE-CORE's e2e: escorts). */
+  script(cmds: readonly Record<string, unknown>[], region?: string): Promise<void>;
   /** The mastery points of party member `i`'s learned moves, by move id. */
   mastery(i: number): Record<string, number>;
   /** Party Kindrel `i` as the save holds it. */
@@ -159,6 +177,10 @@ export interface PlayTestApi {
       objective: string;
       /** The foe side gave two actions in some turn (a boss). */
       foeActedTwice: boolean;
+      /** The battle's switch-offer rule (off in facilities: set style). */
+      switchOffer: boolean;
+      /** The player side's Kindrel uids (a Loan Ladder battle fields loaned ones). */
+      playerUids: string[];
       winner: number | 'draw';
       turns: number;
     } | null;
@@ -183,6 +205,8 @@ export interface PlayTestApi {
   trainerBattle(id: string, format: 'singles' | 'doubles'): Promise<string>;
   /** The Calls and combos the player chose in the last battle, turn by turn (track gap-combos). */
   lastCommands(): { calls: string[]; combos: string[] };
+  /** The battle log of the battle on screen, else of the last one (track BATTLE-INTRO). */
+  battleLog(): string[];
 }
 
 declare global {
@@ -303,6 +327,9 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
   let lastBattleSpeed = 0;
   /** The player's commands in the last battle (a test hook reads the Calls and combos used). */
   let lastCommands: TurnCommand[] = [];
+  /** The battle on screen, and the last battle's log (the `battleLog` test hook). */
+  let shownBattle: BattleView | null = null;
+  let lastBattleLog: string[] = [];
 
   let pending: Promise<void> = Promise.resolve();
   const save = (): Promise<void> => {
@@ -336,7 +363,13 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       setup: prepared.setup,
       data: prepared.data,
       // The Options' combo cap (GDD v0.57; off by default) on top of the battle's own features.
-      features: { ...prepared.features, ...comboCapOption(prefs.comboCap) },
+      // A practice catch spares the wild Kindrel: it keeps 1 HP, so even an over-levelled partner
+      // leaves it catchable (track FIX-PROGRESS; speedrun-first-wilds bug 1).
+      features: {
+        ...prepared.features,
+        ...comboCapOption(prefs.comboCap),
+        ...(battleTip !== null && req.kind === 'wild' ? { spareSide: 1 as const } : {}),
+      },
       foe: prepared.foe,
       ...(prepared.ally ? { ally: prepared.ally } : {}),
       items: prepared.items,
@@ -347,11 +380,17 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       hints: prefs.hints,
       switchOffer: prefs.switchOffer,
       learned: learnedMatchups,
+      // A region's practice catch (track FIX-GUIDANCE): the highlight keeps the foe catchable.
+      ...(battleTip !== null ? { practice: true } : {}),
+      // First-use explanations of battle terms, once per save (track FIX-GUIDANCE).
+      firstUse: (id: string) => (isTermId(id) ? firstUse(tipFlags, id) : null),
       xp: new Map(
         g.party().map((k) => [k.uid as string, k.level >= LEVEL_CAP ? 1 : k.xpInLevel / xpToNext(k.level)]),
       ),
       confirmCommit: false,
       endChoices: 'continue',
+      // A catch ends in one summary over the world (FIX-DIALOGUE, `growthMoments`).
+      catchSummary: true,
       // The battle settles as it ends, so its growth shows before the result card (UX-W2).
       growth: (r) => {
         settled = g.afterBattle(prepared, r);
@@ -360,14 +399,21 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     });
     let settled: AfterBattle | null = null;
     let result: BattleResult;
+    /** The growth a catch left to its summary (`catchSummary`). */
+    let grown: readonly GrowthEntry[] | null = null;
     // A region's practice catch (./welcome) shows a tip; losing it is no whiteout: the guide
     // rests the partner and offers another try where the player stands.
     const practice = battleTip !== null;
     const tip = battleTip ? showBattleTip(battleTip) : null;
+    shownBattle = view;
     try {
-      result = (await view.run()).result;
+      const out = await view.run();
+      result = out.result;
+      grown = out.grown ?? null;
       lastCommands = result.commandLog.map(([own]) => own);
     } finally {
+      lastBattleLog = view.hud.logLines();
+      shownBattle = null;
       tip?.remove();
       view.dispose();
       game.scene.wake(WORLD_SCENE_KEY);
@@ -394,9 +440,17 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
           await host.fade('out', 200);
           host.place(wake.areaId, wake.x, wake.y, wake.facing);
           await host.fade('in', 200);
-          // The mending house healer says where the player is (track WD-CORE, v0.62).
+          // The mending house healer says where the player is (track WD-CORE, v0.62), after the
+          // first whiteout only (FIX-DIALOGUE: blind speedruns pressed about ten times after every
+          // loss); later losses say what they cost in one box.
           const greet = wakeGreeting(wake.areaId);
-          if (greet) await ui?.say(greet.speaker, [...greet.lines]);
+          if (greet && s && s.scripts.state.flags[WAKE_GREETED_FLAG as FlagId] !== true) {
+            await ui?.say(greet.speaker, [...greet.lines]);
+            s.scripts.setFlag(WAKE_GREETED_FLAG as FlagId, true);
+          }
+          // The player wakes facing the healer: the presses that read these boxes do not start the
+          // healer's own lines (FIX-DIALOGUE).
+          s?.holdTalk();
           systems?.requestSave();
         } finally {
           waking = false;
@@ -404,22 +458,45 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       })();
       return result;
     }
-    for (const line of after.lines) await ui?.say(undefined, [line]);
-    await growthMoments(after);
+    // A catch says everything in its one summary (FIX-DIALOGUE); other battles say their lines.
+    if (!after.caught) for (const line of after.lines) await ui?.say(undefined, [line]);
+    await growthMoments(after, grown ?? []);
     systems?.requestSave();
     return result;
   };
+  /** The first-use tips' flags (track FIX-GUIDANCE): set in place through the script engine. */
+  const tipFlags = {
+    get: () => g.flags.get(),
+    mark: (flag: FlagId) => {
+      if (systems) systems.scripts.setFlag(flag, true);
+      else (g.flags.get() as Record<string, unknown>)[flag] = true;
+    },
+  };
+  /** EP's first-use explanation, once per save (track FIX-GUIDANCE). */
+  const explainEp = () => {
+    const line = firstUse(tipFlags, 'ep');
+    if (line) uiRef?.toast(line);
+  };
   /** After a won battle or a catch (UX-W2): a new catalog entry, a nickname, evolution offers. */
-  const growthMoments = async (after: AfterBattle) => {
+  const growthMoments = async (after: AfterBattle, grown: readonly GrowthEntry[] = []) => {
     const speed = o.speed ?? 1;
     // A first sighting is a discovery (track EVO): its EP shows like the other exploration EP.
+    // EP explained the first time it shows (track FIX-GUIDANCE).
+    if (after.firstSighting || after.growth.some((e) => e.ep > 0)) explainEp();
     if (after.firstSighting) {
       uiRef?.toast(explorationEpText({ ep: after.firstSighting.ep, source: 'discovery' }));
       if (after.firstSighting.readyNow.length > 0) announceEvolvable();
     }
     if (after.caught) {
-      if (after.caught.first) await newCatalogEntry(g, after.caught.kindrel, { speed });
-      await offerNickname(g, after.caught.kindrel);
+      const { kindrel, first, to } = after.caught;
+      // The battle's own "Caught …!" line is the summary's title.
+      const lines = after.lines.filter((l) => !l.startsWith('Caught '));
+      await catchSummary(
+        g,
+        kindrel,
+        { first, to, grown, lines },
+        { speed, alwaysAskNickname: playPrefs().nicknameAsk },
+      );
     }
     for (const uid of evolutionOffers(after.growth)) await offerEvolution(g, uid, { speed });
   };
@@ -464,6 +541,11 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
   const goalData = gameGoalData(
     (id) => cache.get(id)?.meta.name,
     (id) => cache.get(id),
+    // The hall's readiness line (track FIX-GUIDANCE): main type, recommended level, eligible count.
+    (hallId) => {
+      const r = hallReadinessById(g, hallId);
+      return r ? goalReadiness(r) : undefined;
+    },
   );
   /**
    * Where the player stands now, read from the scene (track FIX3a: the goal line went stale
@@ -556,7 +638,8 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
   const playChapter0 = (s: WorldSystems, areaId: string) => {
     if (chapter0Started || !chapter0Pending(g) || regionOf(areaId) !== 'hub') return;
     chapter0Started = true;
-    hud?.guide.showHints([{ actions: ['confirm'], touch: 'Tap', label: 'Next line' }], 8000);
+    // No "Next line" hint panel (FIX-DIALOGUE; speedrun-starwell: it sat on the dock's first
+    // line): the dialogue box shows its own Confirm cue ("Enter ▼", "Tap ▼") in its corner.
     void s.scripts.run(chapter0Script(), { region: 'hub', source: CHAPTER_0_SOURCE }).then((r) => {
       if (r === 'done' && systems === s) teachControls(s);
       // Chapter 0's end is saved at once (a reload must not replay it).
@@ -607,6 +690,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
   /** Exploration EP (track EVO): each gain is shown, and a Kindrel it readies is named. */
   const exploring = explorationEp(g, (gain) => {
     uiRef?.toast(explorationEpText(gain));
+    explainEp();
     if (gain.readyNow.length > 0) announceEvolvable();
   });
 
@@ -615,6 +699,9 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     start,
     playerLook: playerLookIndex(g.playerLook()),
     wanderSeed: g.save.seed,
+    // Track FIX-MOVEMENT: the "Always run" option, read live, and the exit brake.
+    alwaysRun: () => playPrefs().alwaysRun,
+    exitPauseMs: EXIT_PAUSE_MS,
     caps,
     flags: () => g.flags.get(),
     systems: (host) => {
@@ -671,7 +758,15 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
             gameAudio().heal();
             await host.wait(300);
           },
-          shop: () => runShop(g, ui),
+          // The shop's own screen over the world (FIX-MENUS), on the HUD's kit.
+          shop: () => {
+            const h0 = hud;
+            return runShop(
+              g,
+              ui,
+              h0 ? (m) => openShopScreen(h0.kit, m, (hidden) => h0.setVisible(!hidden)) : undefined,
+            );
+          },
         },
         // A rare expedition's site (track ENDGAME): its own encounters replace the wild rolls.
         stepEncounter: (e) => {
@@ -772,7 +867,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         extras: () => storyPlay.menuExtras(),
         goal: () => {
           const at = standing();
-          const goal = gameGoal(g, goalData, regionOf(at.areaId));
+          const goal = gameGoal(g, goalData, regionOf(at.areaId), at.areaId);
           const way = goal.target ? wayTo(at, goal.target) : null;
           return way ? { ...goal, way } : goal;
         },
@@ -934,6 +1029,19 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
         flags[name] = value;
         g.flags.set(flags as never);
       },
+      questIds: () => allRegionQuests().map((q) => q.id),
+      quest: async (id, stage) => {
+        await systems?.scripts.run([{ cmd: 'quest', quest: id, stage }], {
+          region: 'hub',
+          source: 'test:quest',
+        });
+      },
+      script: async (cmds, region) => {
+        await systems?.scripts.run(cmds as never, {
+          region: (region ?? 'hub') as never,
+          source: 'test:script',
+        });
+      },
       mastery: (i) => Object.fromEntries((g.party()[i]?.library ?? []).map((e) => [e.moveId, e.masteryPts])),
       tune: (i, patch) => {
         const party = g.party();
@@ -975,7 +1083,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       endgame: () => {
         const e = lastEndgame;
         const facilities: Record<string, { runs: number; totalWins: number; streak: number | null }> = {};
-        for (const def of FACILITIES) {
+        for (const def of [...FACILITIES, LOAN_LADDER]) {
           const r = spireRecord(g, def);
           facilities[def.id] = { runs: r.runs, totalWins: r.totalWins, streak: r.run?.streak ?? null };
         }
@@ -987,6 +1095,8 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
                 actionsPerTurn: e.prepared.setup.rules.actionsPerTurn,
                 objective: e.prepared.setup.rules.objective.kind,
                 foeActedTwice: e.result.commandLog.some(([, foe]) => foe.actions.length >= 2),
+                switchOffer: e.prepared.setup.rules.switchOffer !== false,
+                playerUids: e.prepared.setup.sides[0].roster.map((k) => k.uid as string),
                 winner: e.result.winner,
                 turns: e.result.turns,
               }
@@ -1036,6 +1146,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       }),
       trainerBattle: (id, format) =>
         systems ? systems.trainerBattle(id, 'trainer', format) : Promise.resolve('no world'),
+      battleLog: () => shownBattle?.hud.logLines() ?? [...lastBattleLog],
     };
 
   for (const s of game.scene.getScenes(true)) game.scene.stop(s.scene.key);
@@ -1052,47 +1163,9 @@ function storyTestStart(g: SliceGame): { areaId?: string; endgame?: boolean } | 
   return applyStoryTestHooks(g, readStoryTestHooks(location.search));
 }
 
-/** A tip over the battle screen (the practice catch): never takes input. */
+/** A tip over the battle screen (the practice catch): never takes input (`../battle/notes`). */
 function showBattleTip(text: string): HTMLElement {
-  const el = document.createElement('div');
-  el.className = 'kr-battle-tip';
-  el.dataset.guide = 'battle-tip';
-  el.setAttribute('role', 'note');
-  el.textContent = text;
-  Object.assign(el.style, {
-    // Top right, small (UX-W2): over the centre it covered the foe and the result card.
-    position: 'fixed',
-    top: 'calc(var(--kr-safe-top, 0px) + 8px)',
-    right: 'calc(var(--kr-safe-right, 0px) + 8px)',
-    maxWidth: 'min(40vw, 300px)',
-    fontFamily: "Nunito, 'Fredoka', system-ui, sans-serif",
-    background: 'rgba(244, 239, 230, 0.95)',
-    color: '#1b1712',
-    border: '2px solid #c9a24a',
-    borderRadius: '10px',
-    padding: '4px 10px',
-    fontSize: '13px',
-    lineHeight: '1.3',
-    textAlign: 'left',
-    zIndex: '20',
-    pointerEvents: 'none',
-  });
-  // The battle's banners ("Broke free!", "Captured!") show over the field where the tip sits:
-  // the tip steps aside while one plays (FIX2; playtest hplay-2 048/050).
-  if (!document.getElementById('kr-battle-tip-css')) {
-    const style = document.createElement('style');
-    style.id = 'kr-battle-tip-css';
-    // It also steps aside for the result card, the growth card and any dialog (UX-W2).
-    style.textContent = [
-      'body:has(.kb-callout) .kr-battle-tip',
-      'body:has(.kb-grow) .kr-battle-tip',
-      'body:has(.kr-scrim) .kr-battle-tip',
-      'body:has(.kb-commands[data-mode="end"]) .kr-battle-tip{visibility:hidden}',
-    ].join(',');
-    document.head.append(style);
-  }
-  document.body.append(el);
-  return el;
+  return showBattleNote(text, { kind: 'tip' });
 }
 
 /** The starter cards' styles, once per page. */

@@ -7,9 +7,9 @@
  *   cards, the permanent-choice hold) on a shell model built from the game, and a confirmed
  *   evolution plays its animation and sound and is written back to the save.
  *   `openEvolution` is the call the Kindrel details (track UX-W1) can make to reach it later.
- * - **A first catch**: a "New catalog entry!" card with the art, name and types.
- * - **A nickname** for every catch, optional: Skip, or the kit's text editor (keyboard, the
- *   phone's keyboard, or its on-screen keyboard for the D-pad and touch).
+ * - **A catch** (FIX-DIALOGUE): one summary panel with the Kindrel, a "New catalog entry"
+ *   ribbon on a first catch, every Kindrel that grew in the battle, and an optional nickname
+ *   (the kit's text editor: keyboard, the phone's keyboard, or its on-screen keyboard).
  *
  * Every step works by keyboard, mouse and touch: each is a kit dialog or screen with its own
  * focus layer. Battle speed scales the evolution animation (0 skips it); reduced motion keeps
@@ -20,7 +20,7 @@ import type { Kindrel } from '../../contracts/kindrel';
 import { getInput } from '../../platform/input';
 import { getViewport } from '../../platform/viewport';
 import { growthAudio } from '../audio/hooks';
-import { reducedMotion } from '../battle/growth';
+import { growthEntryHeading, growthPanelBody, reducedMotion } from '../battle/growth';
 import { createKit, h, type Kit, openDialog } from '../ui/kit';
 import { editText } from '../ui/kit/keyboard';
 import { formPortrait } from '../ui/screens/art';
@@ -31,6 +31,7 @@ import { ensureScreenStyles } from '../ui/screens/styles';
 import { typeChip } from '../ui/types';
 import { formName } from './catalog';
 import { NICKNAME_MAX, type SliceGame } from './game';
+import type { GrowthEntry } from './growth';
 import { placeOf } from './shellScreens';
 
 /** The evolution animation's length at speed 1, ms (before the reveal). */
@@ -53,6 +54,11 @@ const MOMENT_CSS = `
 .kr-entry__name{font-family:Fredoka,Nunito,sans-serif;font-weight:700;font-size:26px;margin:0}
 .kr-entry__no{font-size:14px;opacity:.75}
 .kr-entry__types{display:flex;gap:6px;justify-content:center}
+.kr-catch__note{margin:0;font-size:15px}
+.kr-catch__growth{align-self:stretch;text-align:left;max-height:40vh;overflow:auto}
+.kr-catch__growth .kb-grow__stats{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 16px}
+.kr-catch__growth .kb-grow__entryTitle{margin:6px 0 4px;font-size:16px;font-weight:800}
+.kr-catch__growth .kb-grow__stat{display:flex;gap:8px}
 .kr-entry .kr-portrait{filter:drop-shadow(0 6px 0 rgba(27,23,18,.18))}
 .kr-evo{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
   background:radial-gradient(circle at 50% 45%,#2a3a6a 0,#141a2e 70%);pointer-events:auto;z-index:1}
@@ -110,6 +116,8 @@ function ask(
     body: HTMLElement;
     actions: { label: string; primary?: boolean; key: string }[];
     cancel: number;
+    /** Classes on the dialog. */
+    panelClass?: string;
   },
 ): Promise<number> {
   return new Promise((resolve) => {
@@ -130,6 +138,7 @@ function ask(
       })),
       onCancel: () => finish(o.cancel),
     });
+    if (o.panelClass) d.el.classList.add(...o.panelClass.split(' '));
     d.el.querySelectorAll<HTMLElement>('.kr-dialog__actions > button').forEach((b, i) => {
       const key = o.actions[i]?.key;
       if (key) b.dataset.moment = key;
@@ -302,57 +311,94 @@ export async function offerEvolution(
   }
 }
 
-/** The "New catalog entry!" card for a first catch: art, name, number and types; Continue. */
-export async function newCatalogEntry(g: SliceGame, k: Kindrel, o: MomentOptions = {}): Promise<void> {
+/** What a catch summary shows besides the Kindrel itself. */
+export interface CatchSummary {
+  /** A first catch of its form: a new catalog entry. */
+  first: boolean;
+  /** Where it went. */
+  to: 'party' | 'storage';
+  /** The player's Kindrels that grew in the battle (levels, stats, moves learned). */
+  grown: readonly GrowthEntry[];
+  /** Other lines the battle left (marks found). */
+  lines: readonly string[];
+}
+
+/**
+ * One panel after a catch (FIX-DIALOGUE; blind speedrun canopy: the result card, the level-up
+ * panel, the catalog entry and the nickname offer came as four pop-ups in a row): the Kindrel
+ * caught, a "New catalog entry" ribbon on a first catch, where it went, every Kindrel that grew,
+ * and the battle's other lines. Continue is focused; "Nickname" is there for those who want one.
+ * With the "Ask for a nickname" setting on (`nicknameAsk`), the name editor opens after it.
+ * Resolves with the nickname given, or null.
+ */
+export async function catchSummary(
+  g: SliceGame,
+  k: Kindrel,
+  c: CatchSummary,
+  o: MomentOptions & { alwaysAskNickname?: boolean } = {},
+): Promise<string | null> {
   const form = g.db.forms.get(k.formId);
-  const name = form?.name ?? String(k.formId);
+  const species = form?.name ?? String(k.formId);
   const m = momentKit();
   try {
-    if ((o.speed ?? 1) > 0) growthAudio.newEntry();
-    await ask(m.kit, {
-      title: 'New catalog entry!',
-      body: h(
-        'div',
-        { class: 'kr-entry', dataset: { entry: k.formId } },
-        h('span', { class: 'kr-entry__ribbon' }, 'Registered'),
-        formPortrait(k.formId, { name, types: form?.types ?? [], sizeDp: 140 }),
-        h('p', { class: 'kr-entry__name' }, name),
-        form ? h('span', { class: 'kr-entry__no' }, `No. ${String(form.index).padStart(3, '0')}`) : null,
-        h('div', { class: 'kr-entry__types' }, ...(form?.types ?? []).map((t) => typeChip(t))),
-      ),
-      actions: [{ label: 'Continue', primary: true, key: 'entry-continue' }],
+    if (c.first && (o.speed ?? 1) > 0) growthAudio.newEntry();
+    const body = h(
+      'div',
+      {
+        class: 'kr-entry kr-catch',
+        dataset: c.first ? { catch: k.formId, entry: k.formId } : { catch: k.formId },
+      },
+      c.first
+        ? h('span', { class: 'kr-entry__ribbon', dataset: { ribbon: 'entry' } }, 'New catalog entry')
+        : null,
+      formPortrait(k.formId, { name: species, types: form?.types ?? [], sizeDp: 120 }),
+      form ? h('span', { class: 'kr-entry__no' }, `No. ${String(form.index).padStart(3, '0')}`) : null,
+      h('div', { class: 'kr-entry__types' }, ...(form?.types ?? []).map((t) => typeChip(t))),
+      c.to === 'storage'
+        ? h('p', { class: 'kr-catch__note' }, 'Your party is full, so it went to storage.')
+        : null,
+      ...c.lines.map((line) => h('p', { class: 'kr-catch__note' }, line)),
+      c.grown.length
+        ? h(
+            'div',
+            { class: 'kr-catch__growth', dataset: { growth: c.grown.map((x) => x.uid).join(' ') } },
+            ...c.grown.map((x) =>
+              h(
+                'section',
+                { class: 'kb-grow__entry' },
+                h('h3', { class: 'kb-grow__entryTitle' }, growthEntryHeading(x)),
+                growthPanelBody(x),
+              ),
+            ),
+          )
+        : null,
+    );
+    const choice = await ask(m.kit, {
+      title: `Caught ${species}!`,
+      body,
+      actions: [
+        { label: 'Continue', primary: true, key: 'catch-continue' },
+        { label: 'Nickname', key: 'nickname' },
+      ],
       cancel: 0,
+      panelClass: 'kr-catch__panel',
     });
+    if (choice !== 1 && !o.alwaysAskNickname) return null;
+    return await nameKindrel(g, k, m.kit, species);
   } finally {
     m.dispose();
   }
 }
 
-/** Offers a nickname for a caught Kindrel; returns the name given, or null when skipped. */
-export async function offerNickname(g: SliceGame, k: Kindrel): Promise<string | null> {
-  const species = formName(g.db, k.formId);
-  const m = momentKit();
-  try {
-    const choice = await ask(m.kit, {
-      title: `Give ${species} a nickname?`,
-      body: h('p', {}, 'You can name it now, or keep its own name.'),
-      actions: [
-        { label: 'Skip', key: 'nickname-skip' },
-        { label: 'Nickname', primary: true, key: 'nickname' },
-      ],
-      cancel: 0,
-    });
-    if (choice !== 1) return null;
-    const name = await editText(m.kit, {
-      title: `Nickname for ${species}`,
-      value: '',
-      maxLength: NICKNAME_MAX,
-    });
-    const clean = name?.trim() ?? '';
-    if (!clean || clean === species) return null;
-    g.setNickname(k.uid, clean);
-    return clean;
-  } finally {
-    m.dispose();
-  }
+/** The name editor for a caught Kindrel; null when left empty, unchanged or cancelled. */
+async function nameKindrel(g: SliceGame, k: Kindrel, kit: Kit, species: string): Promise<string | null> {
+  const name = await editText(kit, {
+    title: `Nickname for ${species}`,
+    value: '',
+    maxLength: NICKNAME_MAX,
+  });
+  const clean = name?.trim() ?? '';
+  if (!clean || clean === species) return null;
+  g.setNickname(k.uid, clean);
+  return clean;
 }

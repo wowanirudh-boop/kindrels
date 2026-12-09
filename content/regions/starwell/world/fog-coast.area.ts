@@ -87,6 +87,8 @@ export const AREA = defineArea({
     // A catalyst find (track EVO): kindling-core for a catalyst evolution of a family living here.
     pickup(49, 3, 'kindling-core'),
     pickup(1, 19, 'deep-salve', { hidden: true }),
+    // TOWNLIFE-starwell: the fisher's daughter on the far beach (`./quests.ts`).
+    { kind: 'npc', id: 'driftwood-girl', x: 47, y: 19, facing: 'down' },
   ],
   habitats: [
     { habitatId: 'fog-coast-dunegrass', rect: [6, 4, 16, 9] },

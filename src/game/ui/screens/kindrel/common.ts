@@ -9,6 +9,14 @@ import { conditionMet, type EvoContext } from '../../../../engine/progression/ev
 import { libraryEntry, masteryRank, toEquippedMove } from '../../../../engine/progression/library';
 import { st } from '../strings';
 
+/**
+ * EP for display: one decimal at most, no float noise (FIX-PROGRESS; speedrun-canopy bug C:
+ * "101.7 − 100 = 1.7000000000000028 EP carries over").
+ */
+export function epText(ep: number): number {
+  return Math.round(ep * 10) / 10;
+}
+
 const NO_COUNTERS = { guardChain: 0, healUses: 0 };
 
 /** A move's stamina cost now, with its mastery and variant (combat derives it from the tier). */
@@ -57,7 +65,7 @@ export function edgeChecks(
   evo: EvoContext,
 ): CheckLine[] {
   return [
-    { label: st('evo.cond.ep', { ep: edge.ep, have: k.ep }), ok: k.ep >= edge.ep },
+    { label: st('evo.cond.ep', { ep: epText(edge.ep), have: epText(k.ep) }), ok: k.ep >= edge.ep },
     ...edge.conditions.map((c) => ({ label: conditionText(c, db), ok: conditionMet(k, c, evo) })),
   ];
 }

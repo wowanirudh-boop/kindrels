@@ -44,12 +44,12 @@ export const AREA = defineArea({
     '#NNNnnnnnnnnnnNN________NNNNnnnnnnnnnnNNNNN#',
     '#NNNnnnnnnnnnnNN________NNNNnnnnnnnnnnNNNNN#',
     '#NNNnnnnnnnnnnNN________NNNNnnnnnnnnnnNNNNN#',
-    '#NNNnnnnnnnnnnNN________NNNNnnnnnnnnnnNNNNN#',
-    '#NNNnnnnnnnnnnNN________NNNNnnnnnnnnnnCNNNN#',
-    '#NNNnnnnnnnnnnNN________NNNNnnnnnnnnnnNNNNN#',
-    '#NNNNNNNNNNNNNNN________NNNNCNNNNNNNNNNNNNN#',
-    '#NNNNNNNNNNNNNNN________NNNNNNNNNNNNNNNNNNN#',
-    '#NNNNNNCCNNNNNNN________NNNNNNNNNNNNNNNNNNN#',
+    '#NNNnnnnnnnnnnNN________NNNNnnnnnnnnnnCCCCC#',
+    '#NNNnnnnnnnnnnNN________NNNNnnnnnnnnnnCNNNC#',
+    '#NNNnnnnnnnnnnNN________NNNNnnnnnnnnnnCNNNC#',
+    '#NNNNNNNNNNNNNNN________NNNNCNNNNNNNNNNNNNC#',
+    '#NNNNNNNNNNNNNNN________NNNNNNNNNNNNNNCNNNC#',
+    '#NNNNNNCCNNNNNNN________NNNNNNNNNNNNNNCCCCC#',
     '################________####################',
   ],
   seams: [
@@ -57,6 +57,9 @@ export const AREA = defineArea({
     { edge: 'right', areaId: 'caldera-rim', offset: 2, range: [8, 12] },
   ],
   objects: [
+    // TOWNLIFE-canopy: a hidden hollow in the east rocks, where the snow-watcher shelters.
+    { kind: 'npc', id: 'frostcap-watcher', x: 40, y: 31, facing: 'left' },
+    pickup(41, 33, 'remedy-tonic', { hidden: true }),
     // NPC-REGION: living NPCs, pickups.
     pickup(41, 3, 'frost-orb', { qty: 2 }),
     pickup(1, 34, 'deep-salve', { hidden: true }),

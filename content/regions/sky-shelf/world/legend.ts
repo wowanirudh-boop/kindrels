@@ -51,4 +51,25 @@ export const SKY_SHELF_LEGEND: Legend = {
   m: { tile: 'mat', color: 0xb08a8a },
   e: { tile: 'energy-plate', color: 0xa890e8 },
   y: { tile: 'updraft-vent', color: 0xb8e0f0 },
+  // Town furniture (track TOWNLIFE-sky-shelf): what gives each town its own look. Tiles come from
+  // the shared environment set (content/art/environment/materials.ts); nothing new is drawn.
+  O: { tile: 'standing-stone', flags: ['SOLID'], color: 0x8a8296 },
+  F: { tile: 'fence', flags: ['SOLID'], color: 0x8a6a48 },
+  R: { tile: 'prayer-flags', flags: ['SOLID'], color: 0xd8a040 },
+  w: { tile: 'flowerbed', flags: ['SOLID'], color: 0x6aa050 },
+  u: { tile: 'fountain', flags: ['SOLID'], color: 0x7ac0d8 },
+  j: { tile: 'stairs', color: 0xb4aec0 },
+  p: { tile: 'boardwalk', color: 0x9a7a58 },
+  // Houses by town: orchard cottages (green roofs), brick blocks in Lattice, stilt houses on the
+  // Undershore boardwalk. Plain `H` stays the Wardens' timber house.
+  z: { tile: 'house', flags: ['SOLID'], color: 0x5f8a48 },
+  B: { tile: 'brick-building', flags: ['SOLID'], color: 0x8a5a4a },
+  Z: { tile: 'stilt-house', flags: ['SOLID'], color: 0x7a8a9a },
+  // Landmark props: smokestacks and the ore crane by the Works, ore heaps, the lighthouse at the
+  // end of the Undershore pier, the academy's observatory domes.
+  X: { tile: 'smokestack', flags: ['SOLID'], color: 0x6a6070 },
+  V: { tile: 'crane', flags: ['SOLID'], color: 0x8a7a50 },
+  E: { tile: 'ore-heap', flags: ['SOLID'], color: 0x6a5a6a },
+  l: { tile: 'lighthouse', flags: ['SOLID'], color: 0xe8e0d0 },
+  M: { tile: 'observatory-dome', flags: ['SOLID'], color: 0xc8c8e0 },
 };

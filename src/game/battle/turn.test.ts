@@ -11,7 +11,7 @@ import { createRng } from '../../engine/rng';
 import { BattleDriver } from './driver';
 import { FIXTURE_FEATURES, FIXTURE_ITEM_MAP, fixtureBattle, nameOfForm } from './fixtures';
 import type { CommandOption, OptionContext } from './options';
-import { fightOptions } from './options';
+import { fightOptions, itemOptions } from './options';
 import { TurnBuilder } from './turn';
 
 const DATA: BattleData = {
@@ -145,4 +145,31 @@ describe('TurnBuilder', () => {
     expect(open.disabledReason).toBeUndefined();
     expect(optionOf(withCombo({ comboLocked: recipe.id })).disabledReason).toBe('Used last turn');
   });
+});
+
+describe('healing items target only the player’s own Kindrels (FIX-MENUS; speedrun-tidewater)', () => {
+  for (const format of ['singles', 'doubles'] as const)
+    it(`${format}: no foe among the targets, and the first is the player's lead`, () => {
+      const { setup } = fixtureBattle({ format, kind: 'wild', seed: 3 }, DATA);
+      const driver = new BattleDriver(setup, DATA, {
+        createRng,
+        features: FIXTURE_FEATURES,
+        foe: () => greedyAgent('npc', DATA),
+      });
+      const step = driver.start();
+      if (step.prompt.kind === 'end') throw new Error('the battle ended at once');
+      const view = step.prompt.view as SideView;
+      const bag: Partial<Record<string, number>> = {};
+      for (const [id, def] of FIXTURE_ITEM_MAP) if (def.kind === 'healing') bag[id] = 2;
+      const opts = itemOptions(view, ctxOf(bag));
+      expect(opts.length).toBeGreaterThan(0);
+      for (const o of opts) {
+        if (o.targets.kind !== 'one') continue;
+        for (const c of o.targets.choices)
+          if (typeof c.ref !== 'number') expect(c.ref.side, `${o.id} → ${c.label}`).toBe(view.side);
+        const first = o.targets.choices[0];
+        if (first && typeof first.ref !== 'number' && !o.disabledReason)
+          expect(first.ref).toEqual({ side: view.side, slot: 0 });
+      }
+    });
 });

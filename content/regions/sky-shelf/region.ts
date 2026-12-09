@@ -61,10 +61,24 @@ export const SKY_SHELF_SERVICE_AREAS = [SKY_SHELF_GATE_VILLAGE, ...SKY_SHELF_TOW
   `${t}-store` as const,
 ]);
 
+/**
+ * One more enterable building per town (track TOWNLIFE-sky-shelf): a home, a guild room or a
+ * landmark, each with its own interior (`world/interiors.ts`).
+ */
+export const SKY_SHELF_HOME_AREAS = [
+  'tethergreen-kite-loft',
+  'anchorrest-watch-house',
+  'driftmere-cider-press',
+  'lattice-bunkhouse',
+  'undershore-net-loft',
+  'halo-spire-lecture-hall',
+] as const;
+
 export const SKY_SHELF_AREAS = [
   SKY_SHELF_GATE_VILLAGE,
   ...SKY_SHELF_TOWNS,
   ...SKY_SHELF_SERVICE_AREAS,
+  ...SKY_SHELF_HOME_AREAS,
   ...SKY_SHELF_ROUTES,
   ...SKY_SHELF_HALL_AREAS,
   ...SKY_SHELF_LAB_AREAS,

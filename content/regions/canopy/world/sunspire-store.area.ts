@@ -1,5 +1,5 @@
-/** Sunspire's store (track WD-CANOPY): the shared interior, with a regular by the west shelves. */
+/** Sunspire's store (track TOWNLIFE-canopy): the town's own room, planned in `./rooms.ts`. */
 import { defineArea } from '../../../_lib';
-import { canopyStore } from './store-regular';
+import { SUNSPIRE_STORE } from './rooms';
 
-export const AREA = defineArea(canopyStore('sunspire', 'Sunspire'));
+export const AREA = defineArea(SUNSPIRE_STORE);

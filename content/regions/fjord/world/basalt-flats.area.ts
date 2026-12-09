@@ -53,6 +53,8 @@ export const AREA = defineArea({
   objects: [
     { kind: 'sign', id: 'route-sign', x: 3, y: 11, text: 'Basalt Flats. The mountains keep the rain off.' },
     // NPC-REGION: living NPCs and pickups.
+    // TOWNLIFE: the arena stands' timber wagon, stuck in the black sand.
+    { kind: 'npc', id: 'carter-frode', x: 30, y: 11, facing: 'down' },
     pickup(2, 2, 'keen-orb', { qty: 2 }),
     // A catalyst find (track EVO): halo-prism for a catalyst evolution of a family living here.
     pickup(2, 3, 'halo-prism'),

@@ -1,5 +1,6 @@
 /**
  * Quarry Hall (track R7): the poison hall (T24), interior and door only. Its trainers and hall master are track T24's; the dais at the north end is where the master will stand. The door opens on quarrytown.
+ * Layout (track TOWNLIFE-iron-capital): sunken vats of water and ore heaps either side of a split mat floor.
  */
 import { defineArea } from '../../../_lib';
 import { ironHallLegend } from './legend';
@@ -12,17 +13,17 @@ export const AREA = defineArea({
   legend: ironHallLegend('poison'),
   ground: [
     '||||||||||||||||||',
-    '|oooooovvvvoooooo|',
-    '|oooooovvvvoooooo|',
+    '|OOoooovvvvvoooOO|',
+    '|ooooowvvvvwooooo|',
+    '|oowwoooooooowwoo|',
+    '|oowwoooooooowwoo|',
     '|oooooooooooooooo|',
-    '|ooloolommolooloo|',
-    '|ooooooommooooooo|',
-    '|ooooooommooooooo|',
-    '|ooooooommooooooo|',
-    '|ooloolommolooloo|',
-    '|ooooooommooooooo|',
-    '|ooooooommooooooo|',
-    '|ooooooommooooooo|',
+    '|ooooooowwooooooo|',
+    '|ommmmmmooommmmmo|',
+    '|oooooooooooooooo|',
+    '|wwooooooooooooww|',
+    '|wwoooooxxooooooo|',
+    '|oooooooooooooooo|',
     '|oooooooooooooooo|',
     '|||||||||D||||||||',
   ],

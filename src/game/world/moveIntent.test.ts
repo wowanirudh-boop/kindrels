@@ -1,0 +1,68 @@
+import { describe, expect, it } from 'vitest';
+import type { Direction } from '../../engine/world/format';
+import { type MoveInputs, MoveIntent, TAP_BUFFER_MS } from './moveIntent';
+
+const inputs = (held: Direction[], now: number, extra: Partial<MoveInputs> = {}): MoveInputs => ({
+  held: (d) => held.includes(d),
+  runHeld: false,
+  alwaysRun: false,
+  stick: null,
+  now,
+  ...extra,
+});
+
+describe('MoveIntent (track FIX-MOVEMENT)', () => {
+  it('steps once on a tap whose key-up came before the next frame', () => {
+    const m = new MoveIntent();
+    m.press('right', 1000);
+    expect(m.next(inputs([], 1010)).dir).toBe('right');
+    // Used up: the next boundary asks for nothing.
+    expect(m.next(inputs([], 1020)).dir).toBe(null);
+  });
+
+  it('keeps a tap made during a step for the next boundary, but not for ever', () => {
+    const m = new MoveIntent();
+    m.press('up', 0);
+    expect(m.next(inputs([], TAP_BUFFER_MS)).dir).toBe('up');
+    m.press('up', 0);
+    expect(m.next(inputs([], TAP_BUFFER_MS + 1)).dir).toBe(null);
+  });
+
+  it('a held key is not also a tap once released', () => {
+    const m = new MoveIntent();
+    m.press('left', 0);
+    expect(m.next(inputs(['left'], 16)).dir).toBe('left');
+    expect(m.next(inputs([], 120)).dir).toBe(null);
+  });
+
+  it('keeps the first held direction and offers the others as alternatives, newest first', () => {
+    const m = new MoveIntent();
+    m.press('right', 0);
+    expect(m.next(inputs(['right'], 16))).toMatchObject({ dir: 'right', alt: [] });
+    m.press('up', 30);
+    m.press('down', 40);
+    expect(m.next(inputs(['right', 'up', 'down'], 50))).toMatchObject({ dir: 'right', alt: ['down', 'up'] });
+  });
+
+  it('a new two-key hold is led by the newer press', () => {
+    const m = new MoveIntent();
+    m.press('down', 0);
+    m.press('left', 5);
+    expect(m.next(inputs(['down', 'left'], 16))).toMatchObject({ dir: 'left', alt: ['down'] });
+  });
+
+  it('runs with Run held or with Always run, and Run walks when Always run is on', () => {
+    const m = new MoveIntent();
+    expect(m.next(inputs(['up'], 0)).run).toBe(false);
+    expect(m.next(inputs(['up'], 0, { runHeld: true })).run).toBe(true);
+    expect(m.next(inputs(['up'], 0, { alwaysRun: true })).run).toBe(true);
+    expect(m.next(inputs(['up'], 0, { alwaysRun: true, runHeld: true })).run).toBe(false);
+  });
+
+  it('reset drops a pending tap', () => {
+    const m = new MoveIntent();
+    m.press('down', 0);
+    m.reset();
+    expect(m.next(inputs([], 10)).dir).toBe(null);
+  });
+});

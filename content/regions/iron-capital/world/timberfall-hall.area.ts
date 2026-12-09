@@ -1,5 +1,6 @@
 /**
  * Timberfall Hall (track R7): the fire endurance hall (T24, the charcoal kilns), interior and door only. Its trainers and hall master are track T24's; the dais at the north end is where the master will stand. The door opens on timberfall.
+ * Layout (track TOWNLIFE-iron-capital): charcoal kilns along the walls and fire vents in the floor.
  */
 import { defineArea } from '../../../_lib';
 import { ironHallLegend } from './legend';
@@ -12,17 +13,17 @@ export const AREA = defineArea({
   legend: ironHallLegend('fire'),
   ground: [
     '||||||||||||||||||',
+    '|LLooovvvvvvoooLL|',
     '|oooooovvvvoooooo|',
-    '|oooooovvvvoooooo|',
     '|oooooooooooooooo|',
-    '|oommmoooooommmoo|',
-    '|oommmoooooommmoo|',
-    '|oommmoooooommmoo|',
+    '|ooiooooooooooioo|',
     '|oooooooooooooooo|',
-    '|oommmoooooommmoo|',
-    '|oommmoooooommmoo|',
-    '|oommmoooooommmoo|',
+    '|LLooommmmmmoooLL|',
     '|oooooooooooooooo|',
+    '|oooooooooooooooo|',
+    '|ooiooooooooooioo|',
+    '|oooooooooooooooo|',
+    '|Loooommmmooooooo|',
     '|oooooooooooooooo|',
     '|||||||||D||||||||',
   ],

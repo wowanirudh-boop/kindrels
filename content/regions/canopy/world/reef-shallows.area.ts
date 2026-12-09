@@ -51,6 +51,15 @@ export const AREA = defineArea({
   ],
   seams: [{ edge: 'left', areaId: 'reefmouth', offset: -2, range: [12, 16] }],
   objects: [
+    // TOWNLIFE-canopy: the pilot whose skiff turned over.
+    { kind: 'npc', id: 'reef-pilot', x: 8, y: 16, facing: 'down' },
+    {
+      kind: 'sign',
+      id: 'skiff-sign',
+      x: 9,
+      y: 16,
+      text: 'An overturned skiff. Its hull is scored with long scratches.',
+    },
     // NPC-REGION: living NPCs, pickups.
     pickup(51, 15, 'shore-orb'),
     pickup(30, 23, 'sight-lens', { hidden: true }),

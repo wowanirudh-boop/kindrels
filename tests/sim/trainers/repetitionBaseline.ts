@@ -14,7 +14,7 @@ export const REPETITION_BASELINE = {
     fjord: 72,
     canopy: 65,
     'sky-shelf': 69,
-    'iron-capital': 68, // LEADERS-iron-capital: hall juniors re-cast (was 83)
+    'iron-capital': 83,
     'first-wilds': 81,
   } as Readonly<Record<string, number>>,
   /** Families above the cap, with the most trainers each may have. */

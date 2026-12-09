@@ -13,11 +13,17 @@ import type {
   FamilyId,
   FormId,
   ItemId,
+  MoveId,
   RegionId,
   TrainerId,
 } from '../../../../src/contracts/ids';
 import type { Provenance } from '../../../../src/contracts/provenance';
-import type { TeamMemberTemplate, TrainerDef, TrainerRole } from '../../../../src/contracts/trainer';
+import type {
+  TeamMemberTemplate,
+  TrainerDef,
+  TrainerPlan,
+  TrainerRole,
+} from '../../../../src/contracts/trainer';
 
 export const TRAINER_PROVENANCE: Provenance = {
   method: 'hand-written',
@@ -56,11 +62,18 @@ export interface MemberSpec {
   item?: string;
   /** Level offset in per mille of the band (`TeamMemberTemplate.offset`). */
   offset?: number;
+  /**
+   * Authored moves (track LEADERS-tidewater): the leader's game plan. Fielded from kit tier 2
+   * (`KIT_UNLOCK.authoredMoves`), so at k = 0 from hall masters up. Each must be one the form
+   * learns by its k = 0 level, or a manual could teach it then (the player's own rule).
+   */
+  moves?: readonly string[];
 }
 
 /**
  * Member shorthand: `'boughkin'`, or `'tarnewtle>tarwarden'` to pin the form, `@item` for a held
- * item, `~-60` for a level offset in per mille of the band (track T25c).
+ * item, `~-60` for a level offset in per mille of the band (track T25c), and `:move,move` for
+ * authored moves (track LEADERS-tidewater), always last.
  */
 export type Member = string | MemberSpec;
 
@@ -68,7 +81,8 @@ function member(m: Member): TeamMemberTemplate {
   const spec: MemberSpec =
     typeof m === 'string'
       ? (() => {
-          const [body = '', off] = m.split('~');
+          const [spec = '', moves] = m.split(':');
+          const [body = '', off] = spec.split('~');
           const [head = '', item] = body.split('@');
           const [family = '', form] = head.split('>');
           return {
@@ -76,6 +90,7 @@ function member(m: Member): TeamMemberTemplate {
             ...(form ? { form } : {}),
             ...(item ? { item } : {}),
             ...(off ? { offset: Number(off) } : {}),
+            ...(moves ? { moves: moves.split(',') } : {}),
           };
         })()
       : m;
@@ -84,6 +99,7 @@ function member(m: Member): TeamMemberTemplate {
     ...(spec.form ? { formOverride: spec.form as FormId } : {}),
     ...(spec.item ? { heldItem: spec.item as ItemId } : {}),
     ...(spec.offset ? { offset: spec.offset } : {}),
+    ...(spec.moves ? { moves: spec.moves.map((x) => x as MoveId) } : {}),
   };
 }
 
@@ -103,6 +119,8 @@ export interface TrainerSpec {
   format?: BattleFormat;
   classId?: string;
   archetype?: string;
+  /** The game plan (track LEADERS-CORE's contract), written by LEADERS-tidewater for the leaders. */
+  plan?: TrainerPlan;
   factionId?: string;
   at?: [area: string, x: number, y: number, facing: Facing];
 }
@@ -119,6 +137,7 @@ export function trainer(s: TrainerSpec): TrainerSpot {
     storyPos: s.story,
     ...(s.classId ? { classId: s.classId as ClassId } : {}),
     aiProfile: s.ai,
+    ...(s.plan ? { plan: s.plan } : {}),
     team: {
       members: s.team.map(member),
       ...(s.archetype ? { archetype: s.archetype } : {}),

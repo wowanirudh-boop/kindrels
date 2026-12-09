@@ -1,78 +1,97 @@
 /**
- * Pinecrest (track R4): the pine-forest town on the edge of the moor, where the island hops
- * begin. The climbers' hut keeps the Grapple Line. The ghost hall stands north of the main
- * street. A trail north climbs a cliff wall onto the glacier field; the east dock reaches the
- * pine islands.
+ * Pinecrest (track R4; laid out again by track TOWNLIFE-fjord): the forest town. A ring road
+ * runs round the old grove at its heart, and the ghost hall stands inside the grove between two
+ * great pines, so every visit to the hall is a walk in under the trees. Treehouses on stilts
+ * stand among the pines outside the ring. The moor road comes in from the west, the glacier trail
+ * leaves north past the climbers' hut (the Grapple Line hangs at its door), and a pier on the
+ * lake to the east is where skiffs leave for the Pine Isles.
  */
-import { defineArea, withServices } from '../../../_lib';
+import { defineArea } from '../../../_lib';
 import { pickup } from '../../../_lib/pickups';
-import { FJORD_LEGEND } from './legend';
+import { fjordTownLegend } from './legend';
 
-const TOWN = defineArea({
+const door = (id: string, x: number, y: number, areaId: string) => ({
+  id,
+  x,
+  y,
+  to: { areaId, warpId: 'entrance' },
+  exit: 'down' as const,
+});
+
+export const AREA = defineArea({
   id: 'pinecrest',
   regionId: 'fjord',
   kind: 'town',
   name: 'Pinecrest',
   climate: 'forest',
-  legend: FJORD_LEGEND,
+  // Moss-green roofs under the pines.
+  legend: fjordTownLegend(0x2f5a30),
   ground: [
     'TTTTTTTTTTTTTTTTTT_____TTTTTTTTTTTTTTTTT',
-    'TnnnnnnnTnnnnnnTnn_____nnTnnnnnTTnTnnnnT',
-    'TnTnnnnnnnnTTTTTTT_____nnTTTnTnnTnnnnnTT',
-    'TnnnnTnnnnnnnnnnnn_____nLLLLLLLLLLnnTTTT',
-    'TnnHHHHHnTHHHHHnnn_____nLLLLLLLLLLTTnTnT',
-    'TnTHHHHHTnHHHHHnnn_____nLLLLLLLLLLTnnTnT',
-    'TnnHHHHHTnHHHHHnTn_____nLLLLLLLLLLnnTnTT',
-    'TnnHHHHHnnHHHHHnnn_____nLLLLLLLLLLnnTTTT',
-    'TTnnnnnnnnnnnnTnnn_____nLLLLLDLLLLnTnnnT',
-    'TnnnTnnnnnnTnnnTnn_____TnnTnn_nnnnnnnnnT',
-    'TnnnnnnnnnTnnTnnnn_____Tnnnnn_nnnnnnTnnT',
-    '___nnnnnnnnTTnTnTT_____TnTTnn_nTTnTnn___',
-    '________________________________________',
-    '________________________________________',
-    '___TnnnTnnnnnnnnnTTTnnnnnnnTnnnnnTnTn___',
-    'TnnnnTnnnnnTnnnnTnnTnnnnnTnnnnnTnnTTnnnT',
-    'TnTHHHHHTnnnnnnnTnnnnnnnTTHHHHHnTHHHHHnT',
-    'TTnHHHHHnnHHHHHHHHHHnnTnTnHHHHHnnHHHHHnT',
-    'TnnHHHHHTTHHHHHHHHHHTnnTTnHHHHHnnHHHHHTT',
-    'TnnHHHHHnnHHHHHHHHHHnnTTnnHHHHHnnHHHHHnT',
-    'TnnnnnnnnnHHHHHHHHHHnTnnnTnnTnnnnnTnnTTT',
-    'TnnnTTnnnnnnnTnnnTTnnnnTnTnTTnTTTnnnnnTT',
-    'TnnnnnnTnnTTnnnnnnnnnnTnnnnnnnnnnTnnnnnT',
-    'TnnnnnnnnnnTTTnnnnnnTnnnnTTnTnTTnTnnnnnT',
-    'TnnnnnnnnnnnTnnTnnnTnnnnnnTnnTnTnnnnnnnT',
+    'TnnnnnnTnnn6666nnn_____nHHHHHHnn6666nnnT',
+    'TnnnnTnnnnn6666nTn_____nHHHHHHnn6666nnnT',
+    'Tnnnnnnnnnn6666nnn_____nHHDHHHnnnnnnnnnT',
+    'TnnnnnnnnnnnnnnnTn_____Tnnnnnnnnn~~~~~~T',
+    'Tn111111nnnnnnnnnn_____nnnnnnnnnn~~~~~~T',
+    'Tn111111________________________n~~~~~~T',
+    'Tn111111________________________n~~~~~~T',
+    'Tn115111__TTnTnnnnnnnnnnnnTnTT__n~~~~~~T',
+    'Tnnnnnnn__nnTnnLLLLLLLLLLnnTnT__n~~~~~~T',
+    'TTnnnnnn__TnnnnLLLLLLLLLLnnnnn__n~~~~~~T',
+    '__________nnnnnLLLLLLLLLLnnnnn______====',
+    '__________nnnnnLLLLLLLLLLnnnnT______====',
+    '__________TnnnnLLLLLDLLLLnnnnn______====',
+    '__________nnnnnnnnnn_nnnnnnnnn______====',
+    'TnnnnnTn__nnnTTnnnnn_nnnnTTnnn__n~~~~~~T',
+    'Tnnnnnnn__nnnTTnnnnn_nnnnTTnnT__n~~~~~~T',
+    'Tn6666nn__Tnnnnnnnnn_nnnnnnnnT__n~~~~~~T',
+    'Tn6666nn__nTTnnnnnnn_nnnnnnnTn__n~~~~~~T',
+    'Tn6666nn________________________n~~~~~~T',
+    'TTnnnnnn________________________n~~~~~~T',
+    'TnnnnnnnnnnnnnnnnnnnnnnnnnTnnnnnn~~~~~~T',
+    'Tn66666nnnnnn33333nnn6666nnnnnnnn~~~~~~T',
+    'Tn66666nnnnnn33333nnn6666nn6666nnnnnnnnT',
+    'Tn66D66nnTnnn33333nnn6666nn6666TnnnnnnnT',
+    'Tnnnnnnnnnnnn33533nTnnnnnnn6666nnnnTnnnT',
+    'TnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnT',
     'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
   ],
   overhead: [
     '                                        ',
+    '           rrrr         rrrrrr  rrrr    ',
+    '           rrrr         rrrrrr          ',
     '                                        ',
     '                                        ',
-    '                        rrrrrrrrrr      ',
-    '   rrrrr  rrrrr         rrrrrrrrrr      ',
-    '   rrrrr  rrrrr         rrrrrrrrrr      ',
-    '   rrrrr  rrrrr         rrrrrrrrrr      ',
-    '                        rrrrrrrrrr      ',
-    '                                        ',
-    '                                        ',
-    '                                        ',
+    '  222222                                ',
+    '  222222                                ',
+    '  222222                                ',
     '                                        ',
     '                                        ',
     '                                        ',
     '                                        ',
     '                                        ',
-    '   rrrrr                  rrrrr  rrrrr  ',
-    '   rrrrr  rrrrrrrrrr      rrrrr  rrrrr  ',
-    '   rrrrr  rrrrrrrrrr      rrrrr  rrrrr  ',
-    '   rrrrr  rrrrrrrrrr      rrrrr  rrrrr  ',
-    '          rrrrrrrrrr                    ',
     '                                        ',
     '                                        ',
+    '                                        ',
+    '                                        ',
+    '  rrrr                                  ',
+    '  rrrr                                  ',
+    '                                        ',
+    '                                        ',
+    '                                        ',
+    '  rrrrr      44444   rrrr               ',
+    '  rrrrr      44444   rrrr  rrrr         ',
+    '             44444         rrrr         ',
     '                                        ',
     '                                        ',
     '                                        ',
   ],
   warps: [
-    { id: 'hall-door', x: 29, y: 8, to: { areaId: 'pinecrest-hall', warpId: 'entrance' }, exit: 'down' },
+    { id: 'hall-door', x: 20, y: 13, to: { areaId: 'pinecrest-hall', warpId: 'entrance' }, exit: 'down' },
+    door('mending-door', 4, 8, 'pinecrest-mending-house'),
+    door('store-door', 15, 25, 'pinecrest-store'),
+    door('hut-door', 26, 3, 'pinecrest-hut'),
+    door('sigga-door', 4, 24, 'pinecrest-sigga'),
   ],
   seams: [
     { edge: 'up', areaId: 'glacier-field', offset: 0, range: [18, 23] },
@@ -80,26 +99,42 @@ const TOWN = defineArea({
     { edge: 'left', areaId: 'heather-moor', offset: 1, range: [11, 15] },
   ],
   objects: [
-    { kind: 'item', id: 'grapple-line-pickup', x: 21, y: 15, itemId: 'grapple-line' },
-    { kind: 'sign', id: 'town-sign', x: 2, y: 11, text: 'Pinecrest. Climbers welcome.' },
-    { kind: 'sign', id: 'hut-sign', x: 20, y: 16, text: 'Climbers hut: grapple lines for the cliffs.' },
-    { kind: 'sign', id: 'hall-sign', x: 27, y: 10, text: 'Pinecrest Hall: ghost.' },
-    { kind: 'sign', id: 'trail-sign', x: 17, y: 10, text: 'North: the glacier field. Bring a line.' },
-    // Townsfolk (track ENTRY-fjord). The mending house (red roof) and the store (blue roof)
-    // are stamped on below (track WD-fjord).
-    { kind: 'npc', id: 'climber', x: 22, y: 16, facing: 'left' },
-    { kind: 'npc', id: 'woodcutter', x: 2, y: 15, facing: 'right', wander: { radius: 1 } },
-    { kind: 'npc', id: 'lantern-kid', x: 31, y: 9, facing: 'left' },
-    { kind: 'npc', id: 'tea-seller', x: 15, y: 15, facing: 'up' },
-    { kind: 'npc', id: 'resin-tapper', x: 34, y: 10, facing: 'down', wander: { radius: 1 } },
-    { kind: 'npc', id: 'glacier-guide', x: 16, y: 10, facing: 'right' },
-    { kind: 'npc', id: 'old-climber', x: 28, y: 22, facing: 'up', wander: { radius: 2 } },
+    { kind: 'item', id: 'grapple-line-pickup', x: 28, y: 4, itemId: 'grapple-line' },
+    {
+      kind: 'sign',
+      id: 'town-sign',
+      x: 2,
+      y: 10,
+      text: 'Pinecrest. Climbers welcome. The ring road goes all the way round.',
+    },
+    { kind: 'sign', id: 'hut-sign', x: 24, y: 4, text: 'Climbers’ hut: grapple lines for the cliffs.' },
+    {
+      kind: 'sign',
+      id: 'hall-sign',
+      x: 21,
+      y: 15,
+      text: 'Pinecrest Hall: ghost. Walk in under the old pines.',
+    },
+    { kind: 'sign', id: 'trail-sign', x: 17, y: 5, text: 'North: the glacier field. Bring a line.' },
+    {
+      kind: 'sign',
+      id: 'mending-house-sign',
+      x: 5,
+      y: 9,
+      text: 'Pinecrest mending house. Free rest for every Kindrel.',
+    },
+    { kind: 'sign', id: 'store-house-sign', x: 16, y: 26, text: 'Pinecrest store. Orbs, salves and charms.' },
+    { kind: 'sign', id: 'pier-sign', x: 32, y: 10, text: 'Skiff pier. The Pine Isles are across the lake.' },
+    { kind: 'npc', id: 'climber', x: 25, y: 5, facing: 'up' },
+    { kind: 'npc', id: 'woodcutter', x: 3, y: 15, facing: 'right', wander: { radius: 1 } },
+    { kind: 'npc', id: 'lantern-kid', x: 18, y: 15, facing: 'right' },
+    { kind: 'npc', id: 'tea-seller', x: 12, y: 21, facing: 'up' },
+    { kind: 'npc', id: 'resin-tapper', x: 32, y: 8, facing: 'down', wander: { radius: 1 } },
+    { kind: 'npc', id: 'glacier-guide', x: 17, y: 3, facing: 'right' },
+    { kind: 'npc', id: 'old-climber', x: 24, y: 25, facing: 'up', wander: { radius: 2 } },
     // NPC-REGION: living NPCs and pickups.
-    { kind: 'npc', id: 'wise-sigga', x: 24, y: 13, facing: 'down' },
-    pickup(36, 4, 'field-orb', { qty: 2 }),
+    { kind: 'npc', id: 'wise-sigga', x: 6, y: 25, facing: 'down' },
+    pickup(36, 26, 'field-orb', { qty: 2 }),
   ],
-  spawn: { x: 2, y: 12, facing: 'right' },
+  spawn: { x: 1, y: 12, facing: 'right' },
 });
-
-/** The mending house and the store (track WD-fjord, `content/_lib/services.ts`). */
-export const AREA = withServices(TOWN, { care: { x: 3, y: 4 }, store: { x: 10, y: 4 } });

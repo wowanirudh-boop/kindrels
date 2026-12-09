@@ -6,6 +6,7 @@
 import { defineArea } from '../../../_lib';
 import { pickup } from '../../../_lib/pickups';
 import { CANOPY_LEGEND } from './legend';
+import { FOSSIL_QUEST_PICKUP } from './quests';
 
 export const AREA = defineArea({
   id: 'scrubreach',
@@ -49,6 +50,16 @@ export const AREA = defineArea({
     { edge: 'left', areaId: 'sinkward', offset: 0, range: [12, 16] },
   ],
   objects: [
+    // TOWNLIFE-canopy: the dig's porter, the Ministry's stakes and the student's lost fossil.
+    { kind: 'npc', id: 'scrubreach-porter', x: 32, y: 9, facing: 'down' },
+    {
+      kind: 'sign',
+      id: 'stake-sign',
+      x: 33,
+      y: 9,
+      text: 'A survey stake, painted with a Ministry of Works number.',
+    },
+    FOSSIL_QUEST_PICKUP,
     // NPC-REGION: living NPCs, pickups.
     pickup(54, 1, 'dune-orb', { qty: 2 }),
     pickup(54, 26, 'remedy-tonic', { hidden: true }),

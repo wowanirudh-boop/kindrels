@@ -40,6 +40,11 @@ export class ConfirmBurst {
     this.until = this.now() + this.gapMs;
   }
 
+  /** Holds Confirm back for one more gap from now, but only while it is held back already. */
+  extend(): void {
+    if (this.held()) this.hold();
+  }
+
   /** Whether Confirm is held back now. */
   held(): boolean {
     return this.now() < this.until;
@@ -72,7 +77,17 @@ export function confirmedRecently(now = clock()): boolean {
 }
 
 /**
+ * The pause (ms) that ends a burst after a conversation closes, before Confirm may open the same
+ * conversation again (FIX-DIALOGUE). Longer than `BURST_GAP_MS`: the blind speedruns
+ * (canopy, iron-capital, starwell) pressed Enter about every half second through a healer's and a
+ * trader's lines and looped them, so a press within this pause of the last one still belongs to
+ * the burst. A player who means to talk again pauses for a moment, or turns to someone else.
+ */
+export const TALK_REOPEN_GAP_MS = 900;
+
+/**
  * Held for one gap whenever a dialogue box closes. The world asks it before Confirm re-opens the
  * conversation that just ended (FIX3b: Enter on a healer's last line started the speech again).
+ * Presses while the conversation's script is still finishing extend it too (`extend`).
  */
-export const afterDialogue = new ConfirmBurst();
+export const afterDialogue = new ConfirmBurst(clock, TALK_REOPEN_GAP_MS);

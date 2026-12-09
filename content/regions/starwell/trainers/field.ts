@@ -248,7 +248,7 @@ export const STARWELL_ROUTE_TRAINERS: readonly TrainerDef[] = [
     rel: [260, 300],
     story: 280,
     ai: 'opportunist',
-    team: ['noxfuzz', 'zirbud', 'oasthatch'],
+    team: ['noxfuzz', 'zirbud', 'cymbolt'],
     intro: 'One push of the pole and we cross. One battle and you can ride.',
     defeat: 'Hop in. I will pole us both.',
   }),

@@ -85,6 +85,15 @@ export const AREA = defineArea({
     // NPC-REGION: new people and pickups.
     pickup(25, 11, 'ember-orb', { qty: 2 }),
     pickup(40, 7, 'remedy-tonic', { hidden: true }),
+    // Track TOWNLIFE-first-wilds: the route event.
+    { kind: 'npc', id: 'cinderfall-cart-counter', x: 36, y: 8, facing: 'up' },
+    {
+      kind: 'sign',
+      id: 'rut-sign',
+      x: 31,
+      y: 14,
+      text: 'Fresh cart ruts in the ash, all turning north to the climb.',
+    },
   ],
   habitats: [
     { habitatId: 'cinderfall-ashscrub', rect: [5, 18, 13, 9] },

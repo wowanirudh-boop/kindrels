@@ -10,6 +10,7 @@ import { FJORD_SCENES, FJORD_TRAINERS } from './spine';
 export * from './hooks';
 export { speakerName } from './names';
 export { FJORD_FLAVOUR } from './rivals';
+export * from './routes';
 export { FJORD_SPEAKERS } from './speakers';
 export * from './spine';
 export * from './world';

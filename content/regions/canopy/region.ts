@@ -57,6 +57,18 @@ export const CANOPY_SERVICE_AREAS = [
   'sunspire-store',
 ] as const;
 
+/**
+ * The other rooms a player can walk into (track TOWNLIFE-canopy, `world/rooms.ts`): homes, a
+ * guild room and landmarks, one in each town past the gate village.
+ */
+export const CANOPY_HOME_AREAS = [
+  'rootfall-honey-house',
+  'highbough-carvers-house',
+  'reefmouth-boathouse',
+  'sinkward-dig-office',
+  'sunspire-lodge',
+] as const;
+
 /** The six hall buildings, in the story order of the sketch: bug/grass, ruin dragon, electric, stealth/status, terra, terrain control. */
 export const CANOPY_HALL_AREAS = [
   'rootfall-hall',

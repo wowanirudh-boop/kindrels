@@ -7,6 +7,7 @@ import { expect, test } from '@playwright/test';
 import {
   CANOPY_AREAS,
   CANOPY_HALL_AREAS,
+  CANOPY_HOME_AREAS,
   CANOPY_SERVICE_AREAS,
 } from '../../../content/regions/canopy/region';
 
@@ -15,7 +16,7 @@ test('every Canopy Ruins area opens and renders without page errors', async ({ p
   test.setTimeout(300_000);
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
-  for (const id of [...CANOPY_AREAS, ...CANOPY_SERVICE_AREAS, ...CANOPY_HALL_AREAS]) {
+  for (const id of [...CANOPY_AREAS, ...CANOPY_SERVICE_AREAS, ...CANOPY_HOME_AREAS, ...CANOPY_HALL_AREAS]) {
     await page.goto(`/?scene=slice&quiet=1&area=${id}`);
     await page.waitForFunction(
       (want) => window.__kindrelsWorld?.state().areaId === want && !!window.__kindrelsSlice,

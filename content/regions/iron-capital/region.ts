@@ -12,6 +12,14 @@
  */
 import type { AreaId, HallId, ItemId } from '../../../src/contracts/ids';
 import type { RegionDef } from '../../../src/contracts/world';
+import { CANAL_WARD_ROOM_AREAS } from './world/rooms-canal-ward';
+import { CINDER_GATE_ROOM_AREAS } from './world/rooms-cinder-gate';
+import { FOUNDRY_WARD_ROOM_AREAS } from './world/rooms-foundry-ward';
+import { GRAINHOLD_ROOM_AREAS } from './world/rooms-grainhold';
+import { OLD_QUARTER_ROOM_AREAS } from './world/rooms-old-quarter';
+import { PORTWATCH_ROOM_AREAS } from './world/rooms-portwatch';
+import { QUARRYTOWN_ROOM_AREAS } from './world/rooms-quarrytown';
+import { TIMBERFALL_ROOM_AREAS } from './world/rooms-timberfall';
 
 const area = (id: string) => id as AreaId;
 const item = (id: string) => id as ItemId;
@@ -63,6 +71,15 @@ export const IRON_CAPITAL_AREAS = [
   'portwatch-store',
   'timberfall-mending-house',
   'timberfall-store',
+  // Homes, workshops and landmarks (track TOWNLIFE-iron-capital), one list per town.
+  ...CINDER_GATE_ROOM_AREAS,
+  ...FOUNDRY_WARD_ROOM_AREAS,
+  ...CANAL_WARD_ROOM_AREAS,
+  ...OLD_QUARTER_ROOM_AREAS,
+  ...GRAINHOLD_ROOM_AREAS,
+  ...QUARRYTOWN_ROOM_AREAS,
+  ...PORTWATCH_ROOM_AREAS,
+  ...TIMBERFALL_ROOM_AREAS,
 ] as const;
 
 /**

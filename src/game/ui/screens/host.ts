@@ -15,10 +15,12 @@ import {
   h,
   type Kit,
   kindrelPicker,
+  kindrelPortrait,
   openDialog,
   textBox,
   toast,
 } from '../kit';
+import { formPortrait } from './art';
 import { hideCoveredCanvases } from './cover';
 import { kindrelName, type ShellModel } from './model';
 import { st } from './strings';
@@ -27,6 +29,11 @@ import { st } from './strings';
 export interface ScreenView {
   el: HTMLElement;
   initial?: HTMLElement;
+  /**
+   * The control to focus after this redraw, over the kept focus (FIX-MENUS: after Storage's "Add to
+   * team" the kept focus sat on the next Kindrel's Add button, so a second Enter added another).
+   */
+  focus?: HTMLElement;
   /** Cancel (Esc, B, Back) on this screen; defaults to closing it. */
   onCancel?(): void;
   dispose?(): void;
@@ -216,7 +223,8 @@ export class ScreenHost implements UiService {
     const byKey = keyed ? view.el.querySelector<HTMLElement>(`[data-key="${CSS.escape(keyed)}"]`) : null;
     const keepId =
       (byKey && focusId(byKey)) ?? (index >= 0 ? list[Math.min(index, list.length - 1)]?.id : undefined);
-    const initialId = keepId ?? (view.initial ? (focusId(view.initial) ?? undefined) : undefined);
+    const forcedId = view.focus ? (focusId(view.focus) ?? undefined) : undefined;
+    const initialId = forcedId ?? keepId ?? (view.initial ? (focusId(view.initial) ?? undefined) : undefined);
     e.layer = domLayer(this.kit.focus, view.el, {
       name: `screen:${e.id}`,
       onCancel: () => (view.onCancel ? view.onCancel() : this.closeEntry(e)),
@@ -258,6 +266,13 @@ export class ScreenHost implements UiService {
             level: k.level,
             types: db.forms.get(k.formId)?.types ?? [],
           })),
+          // The real art, as on the Team screen (FIX-MENUS).
+          portrait: (p, sizeDp) => {
+            const k = this.model.state.party.find((x) => x.uid === p.uid);
+            return k
+              ? formPortrait(k.formId, { name: p.name, types: p.types, sizeDp })
+              : kindrelPortrait(p, sizeDp);
+          },
           ...(o.filter ? { filter: (u: string) => o.filter?.(u as KindrelUid) ?? null } : {}),
           onPick: (uid) => {
             d.close();

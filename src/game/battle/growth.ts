@@ -82,8 +82,24 @@ export function growthPanelBody(g: GrowthEntry): HTMLElement {
   );
 }
 
-/** Opens the level-up panel and resolves when it is dismissed. */
-export function showGrowthPanel(kit: Kit, g: GrowthEntry): Promise<void> {
+/** The panel's title: one Kindrel's new level, or how many grew. */
+export function growthPanelTitle(grown: readonly GrowthEntry[]): string {
+  const [one] = grown;
+  if (grown.length === 1 && one) {
+    return one.toLevel > one.fromLevel
+      ? bt('grow.title', { name: one.name, level: one.toLevel })
+      : bt('grow.learnedTitle', { name: one.name });
+  }
+  return bt('grow.titleMany', { count: grown.length });
+}
+
+/**
+ * The level-up panel (FIX-DIALOGUE; blind speedrun starwell: a confirm for every level and every
+ * Kindrel): every Kindrel that grew in the battle, each with its levels, stats old → new and moves
+ * learned, in one panel with one Continue. Resolves when it is dismissed.
+ */
+export function showGrowthPanel(kit: Kit, grown: GrowthEntry | readonly GrowthEntry[]): Promise<void> {
+  const list: readonly GrowthEntry[] = Array.isArray(grown) ? grown : [grown as GrowthEntry];
   return new Promise((resolve) => {
     let done = false;
     const close = () => {
@@ -92,16 +108,41 @@ export function showGrowthPanel(kit: Kit, g: GrowthEntry): Promise<void> {
       d.close();
       resolve();
     };
+    const body =
+      list.length === 1 && list[0]
+        ? growthPanelBody(list[0])
+        : h(
+            'div',
+            { class: 'kb-grow__many' },
+            ...list.map((g) =>
+              h(
+                'section',
+                { class: 'kb-grow__entry', dataset: { growth: g.uid } },
+                h('h3', { class: 'kb-grow__entryTitle' }, growthEntryHeading(g)),
+                growthPanelBody(g),
+              ),
+            ),
+          );
     const d = openDialog(kit, {
-      title: bt('grow.title', { name: g.name, level: g.toLevel }),
-      body: growthPanelBody(g),
+      title: growthPanelTitle(list),
+      body,
       actions: [{ label: bt('grow.continue'), variant: 'primary', onPress: close }],
       onCancel: close,
     });
     d.el.classList.add('kb-grow__panel');
-    d.el.dataset.growth = g.uid;
+    d.el.dataset.growth = list.map((g) => g.uid).join(' ');
   });
 }
+
+/** One Kindrel's line in the panel: "Name  Lv 5 → 8" (or its name alone without a level-up). */
+export function growthEntryHeading(g: GrowthEntry): string {
+  return g.toLevel > g.fromLevel
+    ? bt('grow.entryHeading', { name: g.name, from: g.fromLevel, to: g.toLevel })
+    : g.name;
+}
+
+/** Whether an entry has something for the level-up panel (levels or moves learned). */
+export const grewIn = (g: GrowthEntry): boolean => g.toLevel > g.fromLevel || g.moves.length > 0;
 
 /** One card over the field: name, level, types, the labelled XP bar, the XP and the EP gained. */
 function card(g: GrowthEntry): {
@@ -197,36 +238,54 @@ const sleep = (win: Window, ms: number) =>
   ms > 0 ? new Promise<void>((r) => win.setTimeout(r, ms)) : Promise.resolve();
 
 /**
- * Plays the growth of each entry in turn: the XP bar fills, every level-up bursts with its sound,
- * and the stat panel waits for Confirm. Entries without XP (only newly ready to evolve) are
- * skipped here; the evolution offer comes after the battle.
+ * Plays the growth of each entry in turn: the XP bar fills and every level-up bursts with its
+ * sound. Then one panel lists every Kindrel that grew and waits for Confirm (FIX-DIALOGUE), unless
+ * `panel` is false: a catch shows the growth in its own summary (../slice/moments). Entries
+ * without XP (only newly ready to evolve) are skipped here; the evolution offer comes after the
+ * battle. Resolves with the entries that grew.
  */
-export async function playGrowth(d: GrowthDeps, entries: readonly GrowthEntry[]): Promise<void> {
+export async function playGrowth(
+  d: GrowthDeps,
+  entries: readonly GrowthEntry[],
+  o: { panel?: boolean } = {},
+): Promise<GrowthEntry[]> {
+  const grown: GrowthEntry[] = [];
   const win = d.kit.root.ownerDocument.defaultView as Window;
   const still = reducedMotion(d.kit);
-  for (const g of entries) {
-    if (g.xp <= 0 || g.segments.length === 0) continue;
-    const c = card(g);
-    c.el.dataset.motion = still ? 'reduced' : 'full';
-    d.frame.append(c.el);
-    try {
-      setFill(c.fill, g.segments[0]?.from ?? 0);
-      for (const seg of g.segments) {
-        await fillSegment(win, c.fill, seg, d.speed, still);
-        if (!seg.levelUp) continue;
-        c.level.textContent = bt('grow.level', { level: seg.level + 1 });
-        c.burst.replaceChildren(h('span', { class: 'kb-grow__burstText' }, bt('grow.levelUp')));
-        c.el.classList.remove('kb-grow--up');
-        void c.el.offsetWidth;
-        c.el.classList.add('kb-grow--up');
-        growthAudio.levelUp();
-        await sleep(win, d.speed > 0 ? LEVEL_UP_MS / d.speed : 0);
-        setFill(c.fill, 0);
+  /** The last card stays under the panel until it is dismissed. */
+  let shown: HTMLElement | null = null;
+  try {
+    for (const g of entries) {
+      if (g.xp <= 0 || g.segments.length === 0) continue;
+      shown?.remove();
+      const c = card(g);
+      shown = c.el;
+      c.el.dataset.motion = still ? 'reduced' : 'full';
+      d.frame.append(c.el);
+      try {
+        setFill(c.fill, g.segments[0]?.from ?? 0);
+        for (const seg of g.segments) {
+          await fillSegment(win, c.fill, seg, d.speed, still);
+          if (!seg.levelUp) continue;
+          c.level.textContent = bt('grow.level', { level: seg.level + 1 });
+          c.burst.replaceChildren(h('span', { class: 'kb-grow__burstText' }, bt('grow.levelUp')));
+          c.el.classList.remove('kb-grow--up');
+          void c.el.offsetWidth;
+          c.el.classList.add('kb-grow--up');
+          growthAudio.levelUp();
+          await sleep(win, d.speed > 0 ? LEVEL_UP_MS / d.speed : 0);
+          setFill(c.fill, 0);
+        }
+        if (grewIn(g)) grown.push(g);
+        await sleep(win, d.speed > 0 ? XP_HOLD_MS / d.speed : 0);
+      } catch (e) {
+        c.el.remove();
+        throw e;
       }
-      if (g.toLevel > g.fromLevel || g.moves.length > 0) await showGrowthPanel(d.kit, g);
-      else await sleep(win, d.speed > 0 ? XP_HOLD_MS / d.speed : 0);
-    } finally {
-      c.el.remove();
     }
+    if (grown.length && o.panel !== false) await showGrowthPanel(d.kit, grown);
+  } finally {
+    shown?.remove();
   }
+  return grown;
 }

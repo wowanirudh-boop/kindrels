@@ -52,6 +52,8 @@ export const AREA = defineArea({
     { edge: 'right', areaId: 'quarrytown', offset: 0, range: [13, 18] },
   ],
   objects: [
+    // TOWNLIFE: a stone convoy for the Citadel walls, stuck in the deep sand.
+    { kind: 'npc', id: 'quarry-carter', x: 11, y: 12, facing: 'left' },
     // NPC-REGION: living NPCs and pickups.
     pickup(54, 1, 'dune-orb', { qty: 2 }),
     pickup(54, 23, 'remedy-tonic', { hidden: true }),

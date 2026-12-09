@@ -28,6 +28,10 @@ export const AREA = defineArea({
     '||||||||D|||||||',
   ],
   warps: [{ id: 'entrance', x: 8, y: 13, to: { areaId: 'upriver-mill', warpId: 'hall-door' }, exit: 'up' }],
-  objects: [{ kind: 'sign', id: 'hall-sign', x: 5, y: 11, text: 'Upriver Mill Hall: doubles.' }],
+  objects: [
+    // The hall's trial guide (track LEADERS-tidewater, `./hall-trials.ts`).
+    { kind: 'npc', id: 'trial-guide', x: 11, y: 11, facing: 'left' },
+    { kind: 'sign', id: 'hall-sign', x: 5, y: 11, text: 'Upriver Mill Hall: doubles.' },
+  ],
   spawn: { x: 8, y: 12, facing: 'up' },
 });

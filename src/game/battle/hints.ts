@@ -35,6 +35,8 @@ export interface MoveCandidate {
   power: number;
   /** The card's tag against the foes on the field; absent when none shows. */
   kind?: HintKind;
+  /** Rest (restores stamina): the default when no damaging Move is affordable. */
+  rest?: boolean;
 }
 
 const FACTOR: Record<HintKind, number> = { strong: 2, even: 1, weak: 0.5, none: 0 };
@@ -42,17 +44,21 @@ const FACTOR: Record<HintKind, number> = { strong: 2, even: 1, weak: 0.5, none: 
 /**
  * The option the Fight list focuses first (FIX2, PERFBAL): the last chosen Move while it is still
  * usable and its tag is not Weak or No effect (speedrun-g: holding Enter repeated a Weak move into
- * a new foe), else the strongest damaging Move weighed by its tag, else the last Move still usable.
+ * a new foe; a status Move is never repeated), else the strongest damaging Move weighed by its tag,
+ * else Rest, else the last Move still usable.
  * Undefined: the list's first option.
  */
 export function defaultMoveId(options: readonly MoveCandidate[], last?: string): string | undefined {
   const lastOpt = last === undefined ? undefined : options.find((o) => o.id === last);
-  if (lastOpt && lastOpt.kind !== 'weak' && lastOpt.kind !== 'none') return lastOpt.id;
+  // Only a damaging last Move is repeated (FIX-MENUS; speedrun-iron-capital: at 0 stamina the
+  // default became a status Move, and holding Enter stalled the fight).
+  if (lastOpt && lastOpt.power > 0 && lastOpt.kind !== 'weak' && lastOpt.kind !== 'none') return lastOpt.id;
   let best: { id: string; score: number } | undefined;
   for (const o of options) {
     if (o.power <= 0) continue;
     const score = o.power * (o.kind ? FACTOR[o.kind] : 1);
     if (!best || score > best.score) best = { id: o.id, score };
   }
-  return best?.id ?? lastOpt?.id;
+  // Nothing damaging is affordable: Rest, which restores stamina, then the last Move still usable.
+  return best?.id ?? options.find((o) => o.rest)?.id ?? lastOpt?.id;
 }

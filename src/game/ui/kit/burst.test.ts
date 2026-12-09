@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { BURST_ARM_MS, BURST_GAP_MS, ConfirmBurst, confirmedRecently, noteDialogueConfirm } from './burst';
+import {
+  afterDialogue,
+  BURST_ARM_MS,
+  BURST_GAP_MS,
+  ConfirmBurst,
+  confirmedRecently,
+  noteDialogueConfirm,
+  setBurstClock,
+  TALK_REOPEN_GAP_MS,
+} from './burst';
 
 describe('ConfirmBurst', () => {
   it('passes Confirm when not held', () => {
@@ -39,5 +48,38 @@ describe('dialogue Confirm memory', () => {
     noteDialogueConfirm(5000);
     expect(confirmedRecently(5000 + BURST_ARM_MS - 1)).toBe(true);
     expect(confirmedRecently(5000 + BURST_ARM_MS)).toBe(false);
+  });
+});
+
+describe('the talk re-open guard (FIX-DIALOGUE)', () => {
+  it('extend() only lengthens a guard that is held', () => {
+    let t = 0;
+    const b = new ConfirmBurst(() => t, 100);
+    b.extend();
+    expect(b.held()).toBe(false);
+    b.hold();
+    t = 90;
+    b.extend();
+    t = 180;
+    expect(b.held()).toBe(true);
+    t = 191;
+    expect(b.held()).toBe(false);
+  });
+
+  it('presses every half second (the speedruns’ rhythm) never re-open the conversation', () => {
+    let t = 10_000;
+    setBurstClock(() => t);
+    try {
+      expect(TALK_REOPEN_GAP_MS).toBeGreaterThan(500);
+      afterDialogue.hold();
+      for (let i = 0; i < 20; i++) {
+        t += 500;
+        expect(afterDialogue.pass()).toBe(false);
+      }
+      t += TALK_REOPEN_GAP_MS;
+      expect(afterDialogue.pass()).toBe(true);
+    } finally {
+      setBurstClock(null);
+    }
   });
 });
