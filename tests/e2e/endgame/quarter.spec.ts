@@ -14,6 +14,11 @@ const SLOW = { timeout: 30_000 };
 async function startEndgame(page: Page, errors: string[]): Promise<void> {
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  // Battles play at the player's own "skip animations" and instant-text preferences: what this
+  // checks is the flow, not the staging, and it has to fit the time limit on a slow runner.
+  await page.addInitScript(() => {
+    localStorage.setItem('kindrels.prefs.v1', JSON.stringify({ battleSpeed: 'skip', textSpeed: 3 }));
+  });
   await page.goto('/?test=1&speed=0&endgame=1');
   await page.locator('[data-title="new"]').click(SLOW);
   await page.waitForFunction(() => !!window.__kindrelsStory, null, SLOW);

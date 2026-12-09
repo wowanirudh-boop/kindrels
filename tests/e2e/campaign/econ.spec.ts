@@ -63,6 +63,24 @@ async function readUntil(page: Page, text: string): Promise<void> {
   await expect(box).toContainText(text);
 }
 
+/**
+ * Advances the clerk's dialogue (its first choice opens the shop) until the shop screen shows
+ * (track FIX-MENUS: the shop has its own screen; selling still runs in the dialogue box).
+ */
+async function untilShop(page: Page): Promise<void> {
+  const shop = page.locator('[data-slice="shop"]');
+  for (let i = 0; i < 80 && !(await shop.count()); i++) {
+    if (await page.locator('.kr-textbox__choices button').count()) await page.waitForTimeout(CHOICE_PAUSE_MS);
+    if (await page.locator('.kr-textbox').count()) await page.keyboard.press('Enter');
+    await page.waitForTimeout(150);
+  }
+  await expect(shop).toBeVisible();
+}
+
+/** A button of the shop screen's dialog by its label. */
+const shopButton = (page: Page, label: string) =>
+  page.locator('.kr-shop-dialog .kr-dialog__actions button', { hasText: label });
+
 /** Reads any dialogue away (fighting a story battle on the way) until the world stays free. */
 async function readAway(page: Page): Promise<void> {
   const box = page.locator('.kr-textbox');
@@ -112,8 +130,8 @@ test('sell finds at the store: list, quantity, confirm, the +N marks toast', asy
   await expect(page.locator('[data-screen="bag"]')).toHaveCount(0);
   await expect(page.locator('[data-slice="party"]')).toHaveCount(0);
   await talk(page, 'ArrowUp');
-  await readUntil(page, 'What would you like?');
-  await pick(page, info, 'Sell finds');
+  await untilShop(page);
+  await press(info, shopButton(page, 'Sell finds'));
   await expect(page.locator('.kr-textbox__text')).toContainText('Which find would you like to sell?');
   await expect(choice(page, 'Raw Quartz')).toContainText('Raw Quartz ×7 · 10 marks each');
   await pick(page, info, 'Raw Quartz');
@@ -124,13 +142,14 @@ test('sell finds at the store: list, quantity, confirm, the +N marks toast', asy
   const after = await play(page);
   expect(after?.marks).toBe((before?.marks ?? 0) + 70);
   expect(after?.items['raw-quartz'] ?? 0).toBe(0);
-  // Nothing left to sell: the clerk says so and the shop list comes back.
-  await readUntil(page, 'What would you like?');
+  // Nothing left to sell: the clerk says so and the shop screen comes back.
+  await readUntil(page, 'no finds to sell');
+  await untilShop(page);
   await info.attach(`econ-sell-${info.project.name}.png`, {
     body: await page.screenshot(),
     contentType: 'image/png',
   });
-  await pick(page, info, 'Done');
+  await press(info, shopButton(page, 'Done'));
   await expect(page.locator('.kr-textbox__text')).toContainText('Come back any time', SLOW);
   expect(errors).toEqual([]);
 });

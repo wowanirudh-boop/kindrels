@@ -65,6 +65,8 @@ export const AREA = defineArea({
   ],
   seams: [{ edge: 'down', areaId: 'depot-row', offset: 0, range: [20, 25] }],
   objects: [
+    // TOWNLIFE: a conscript who walked away from the depots, behind the rocks.
+    { kind: 'npc', id: 'frost-deserter', x: 39, y: 23, facing: 'left' },
     // NPC-REGION: living NPCs and pickups.
     pickup(1, 38, 'deep-salve'),
     pickup(42, 1, 'whole-tonic', { hidden: true }),

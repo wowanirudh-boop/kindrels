@@ -6,19 +6,29 @@
  */
 import Phaser from 'phaser';
 import type { CharacterLook } from '../../../content/art/characters/types';
+import { TILE_FLAGS } from '../../contracts/area';
 import type { AreaId } from '../../contracts/ids';
 import type { InputService } from '../../contracts/input';
 import type { Capability, FlagState } from '../../contracts/world';
 import { evalScriptExpr } from '../../engine/script';
-import { type CompiledArea, DIR_DELTA, type Direction, seamShift } from '../../engine/world/format';
+import {
+  type CompiledArea,
+  DIR_DELTA,
+  type Direction,
+  flagsAt,
+  inBounds,
+  seamShift,
+} from '../../engine/world/format';
 import { trainerDefeatedFlag } from '../../engine/world/travel';
 import { createInputScope, getInput } from '../../platform/input';
 import { getViewport, safeSize } from '../../platform/viewport';
 import { worldAudio } from '../audio/hooks';
+import { MoveIntent } from './moveIntent';
 import { ActorSprite, PLAYER_MOTIONS } from './render/actors/ActorSprite';
 import { playerLook } from './render/actors/resolve';
 import { ActorStage } from './render/actors/stage';
 import { AreaView, actorDepth, OVERHEAD_DEPTH } from './render/areaView';
+import { SkiffSprite } from './render/skiff';
 import { TILE_PX } from './render/tileset';
 import type { AreaCache } from './sim/areaCache';
 import { avoidVoid, type Bounds, DEADZONE_TILES, easeJump, followCamera, worldZoom } from './sim/camera';
@@ -56,7 +66,17 @@ export interface WorldSceneData {
   playerLook?: number;
   /** The seed of the wandering NPCs' strolls (track NPC-CORE); 0 when absent. */
   wanderSeed?: number;
+  /** The "Always run" option (track FIX-MOVEMENT): run unless Run is held. Off when absent. */
+  alwaysRun?: () => boolean;
+  /**
+   * The exit brake (track FIX-MOVEMENT): a carried run stops this long on the last tile before
+   * a seam, a gate or an edge warp. The campaign sets it; absent, runs carry across (engine default).
+   */
+  exitPauseMs?: number;
 }
+
+/** The campaign's exit brake (ms): long enough to see the edge, short enough to hold through. */
+export const EXIT_PAUSE_MS = 350;
 
 /**
  * The world-systems fixture (`?systems=<seed>` with `?scene=world-fixture`), loaded on demand
@@ -70,6 +90,14 @@ function fixtureSystemsFromUrl(): WorldSystemsFactory | undefined {
 }
 
 const DIRS: readonly Direction[] = ['up', 'down', 'left', 'right'];
+
+/** The tile behind a facing (an escort starts there, track TOWNLIFE-CORE). */
+const BEHIND: Readonly<Record<Direction, Direction>> = {
+  up: 'down',
+  down: 'up',
+  left: 'right',
+  right: 'left',
+};
 
 export class WorldScene extends Phaser.Scene {
   private areas!: AreaCache;
@@ -100,7 +128,12 @@ export class WorldScene extends Phaser.Scene {
   } | null = null;
   /** Camera pans run (tests): where to, and when. */
   readonly pans: { to: string; at: number }[] = [];
-  private lastDir: Direction | null = null;
+  /** Taps, held directions and run (track FIX-MOVEMENT, ./moveIntent). */
+  private moveIntent = new MoveIntent();
+  private alwaysRun: () => boolean = () => false;
+  /** The Reed Skiff placeholder (track FIX-MOVEMENT), and the water tile being offered. */
+  private skiff!: SkiffSprite;
+  private boardAt: { areaId: AreaId; x: number; y: number; asked: boolean } | null = null;
   /** Time since the area objects were last refreshed (ms). */
   private objectsMs = 0;
   private warm: { images: Phaser.GameObjects.Image[]; frame: number } | null = null;
@@ -124,7 +157,8 @@ export class WorldScene extends Phaser.Scene {
     this.views = new Map();
     this.warm = null;
     this.systems = null;
-    this.lastDir = null;
+    this.moveIntent = new MoveIntent();
+    this.alwaysRun = data.alwaysRun ?? (() => false);
     this.objectsMs = 0;
     this.stride = { dist: 0, x: 0, y: 0, movedAt: -1e9 };
     this.camCentre = { x: 0, y: 0 };
@@ -141,6 +175,8 @@ export class WorldScene extends Phaser.Scene {
     const scope = createInputScope(this.input0, this.events);
     scope.pushContext('overworld');
     scope.onPress('confirm', () => this.confirm());
+    // Every direction press is remembered briefly, so a tap shorter than a frame still steps.
+    for (const d of DIRS) scope.onPress(d, () => this.moveIntent.press(d, performance.now()));
 
     this.sim = new WorldSim({
       lookup: this.areas.lookup,
@@ -152,6 +188,7 @@ export class WorldScene extends Phaser.Scene {
         this.systems
           ? this.systems.gateOpen(g, this.sim.area)
           : !g.opensWhen || Boolean(data.flags?.()[g.opensWhen]),
+      ...(data.exitPauseMs ? { exitPauseMs: () => data.exitPauseMs ?? 0 } : {}),
       // With the systems attached, stepping onto water asks "Board the skiff?" first (PERFBAL).
       askBoard: () => this.systems !== null,
       // A wandering NPC in the way swaps places with the player (track NPC-CORE).
@@ -159,6 +196,7 @@ export class WorldScene extends Phaser.Scene {
         !this.systems?.busy() && this.walks.yieldTo(area.meta.id, x, y, from.x, from.y, ms),
       listeners: {
         stepStart: (e) => {
+          this.followStep(e);
           this.steps.push(e);
           worldAudio.step(e);
           if (this.steps.length > 4000) this.steps.splice(0, 1000);
@@ -170,6 +208,15 @@ export class WorldScene extends Phaser.Scene {
           this.systems?.onAreaChange(e);
         },
         blocked: (e) => {
+          if (e.reason === 'board') {
+            const d = DIR_DELTA[e.dir];
+            this.boardAt = {
+              areaId: this.sim.area.meta.id,
+              x: this.sim.x + d.dx,
+              y: this.sim.y + d.dy,
+              asked: false,
+            };
+          }
           worldAudio.blocked(e);
           this.systems?.onBlocked(e);
         },
@@ -184,7 +231,9 @@ export class WorldScene extends Phaser.Scene {
       // Wanderers hold still while anything runs (a dialogue, a script, a battle) or mid-warp.
       paused: () => this.systems?.busy() === true || this.warm !== null,
       // A beaten trainer steps aside like a wanderer (PERFBAL; speedrun-g: one stood on a 1-tile path).
-      mayYield: (_area, id) => Boolean(this.flagsNow?.()[trainerDefeatedFlag(id)]),
+      // An escort walking behind swaps places too (track TOWNLIFE-CORE).
+      mayYield: (_area, id) =>
+        id === this.follower?.id || Boolean(this.flagsNow?.()[trainerDefeatedFlag(id)]),
       // People with a `when` (track TOWNLIFE-CORE) are there only while it holds.
       present: (areaId, id) => {
         const a = this.areas.lookup(areaId);
@@ -199,6 +248,8 @@ export class WorldScene extends Phaser.Scene {
 
     this.look = playerLook(data.playerLook ?? 0);
     this.player = new ActorSprite(this, this.look, PLAYER_MOTIONS);
+    this.skiff = new SkiffSprite(this);
+    this.boardAt = null;
     this.actors = new ActorStage(this);
     this.events.once('shutdown', () => this.actors.destroy());
 
@@ -254,6 +305,8 @@ export class WorldScene extends Phaser.Scene {
       camera: (c) => this.panCamera(c),
       enterActor: (id, from, steps) => this.enterActor(id, from, steps),
       leaveActor: (id, steps, dir) => this.leaveActor(id, steps, dir),
+      follow: (id) => this.follow(id),
+      unfollow: () => this.unfollow(),
       facePlayer: (dir) => this.sim.turn(dir),
       wait: (ms) => new Promise((resolve) => void this.time.delayedCall(ms, resolve)),
       fade: (to, ms) =>
@@ -427,6 +480,92 @@ export class WorldScene extends Phaser.Scene {
     this.removeActor(areaId, id);
   }
 
+  /**
+   * An escort walking behind the player (track TOWNLIFE-CORE): it takes the tile the player has
+   * just left at each step; when it falls behind (a run, a door, a seam) it reappears there.
+   */
+  private follower: { id: string; areaId: AreaId } | null = null;
+
+  private follow(id: string): void {
+    this.unfollow();
+    const area = this.sim.area;
+    const back = DIR_DELTA[BEHIND[this.sim.facing]];
+    const free = (x: number, y: number) =>
+      inBounds(area, x, y) &&
+      (flagsAt(area, x, y) & (TILE_FLAGS.SOLID | TILE_FLAGS.WATER)) === 0 &&
+      !this.sim.blockedAt(area, x, y);
+    const spots = [back, ...Object.values(DIR_DELTA)].map((d) => ({
+      x: this.sim.x + d.dx,
+      y: this.sim.y + d.dy,
+    }));
+    const at = spots.find((p) => free(p.x, p.y));
+    this.follower = { id, areaId: area.meta.id };
+    if (at) this.placeFollower(area, at.x, at.y);
+  }
+
+  private unfollow(): void {
+    if (!this.follower) return;
+    this.removeActor(this.follower.areaId, this.follower.id);
+    this.follower = null;
+    this.escortTarget = null;
+  }
+
+  private placeFollower(area: CompiledArea, x: number, y: number): void {
+    const f = this.follower;
+    if (!f) return;
+    this.removeActor(f.areaId, f.id);
+    const facing: Direction =
+      this.sim.x > x ? 'right' : this.sim.x < x ? 'left' : this.sim.y > y ? 'down' : 'up';
+    this.walks.spawn(area, f.id, x, y, facing);
+    this.actors.spawn(area.meta.id, f.id, x, y, facing);
+    f.areaId = area.meta.id;
+  }
+
+  /** The tile the escort is heading for (the one the player last left), and whether it walks. */
+  private escortTarget: { areaId: AreaId; x: number; y: number } | null = null;
+  private followBusy = false;
+
+  private followStep(e: {
+    areaId: AreaId;
+    from: { x: number; y: number };
+    to: { x: number; y: number };
+  }): void {
+    if (!this.follower || (e.from.x === e.to.x && e.from.y === e.to.y)) return;
+    this.escortTarget = { areaId: e.areaId, x: e.from.x, y: e.from.y };
+    this.followPump();
+  }
+
+  /**
+   * Moves the escort one tile towards its target; once that step ends it looks again, so a
+   * player stepping faster than it walks never leaves it more than a step behind. Too far
+   * behind (a run, a door, a seam), it reappears on the target tile.
+   */
+  private followPump(): void {
+    const f = this.follower;
+    const t = this.escortTarget;
+    if (!f || !t || this.followBusy) return;
+    const area = this.areas.lookup(t.areaId);
+    if (!area) return;
+    const at = f.areaId === t.areaId ? this.walks.place(t.areaId, f.id) : undefined;
+    if (at && at.x === t.x && at.y === t.y) return;
+    const dx = t.x - (at?.x ?? Number.NaN);
+    const dy = t.y - (at?.y ?? Number.NaN);
+    const dir = (Object.keys(DIR_DELTA) as Direction[]).find(
+      (d) => DIR_DELTA[d].dx === dx && DIR_DELTA[d].dy === dy,
+    );
+    const walk =
+      at && dir && !this.walks.isWalking(t.areaId, f.id) ? this.walks.move(t.areaId, f.id, [dir]) : null;
+    if (!walk) {
+      this.placeFollower(area, t.x, t.y);
+      return;
+    }
+    this.followBusy = true;
+    void walk.then(() => {
+      this.followBusy = false;
+      this.followPump();
+    });
+  }
+
   /** Removes a story actor. */
   private removeActor(areaId: AreaId, id: string): void {
     this.walks.remove(areaId, id);
@@ -452,6 +591,8 @@ export class WorldScene extends Phaser.Scene {
       look: this.look.id,
       /** The warm-up is over and the player's area has a live view (it is being drawn). */
       drawn: this.warm === null && this.views.has(this.sim.area.meta.id),
+      /** The Reed Skiff placeholder: 'offered' (on the water, while asked), 'afloat', or null. */
+      skiff: this.skiff?.shown ?? null,
     };
   }
 
@@ -473,6 +614,9 @@ export class WorldScene extends Phaser.Scene {
     }
     this.frameMs.push(delta);
     if (this.frameMs.length > 1200) this.frameMs.splice(0, 600);
+    // A press made while the world is busy (a script walking the player asks for no input) is
+    // not stepped on afterwards.
+    if (this.systems?.busy()) this.moveIntent.reset();
     // A long stall (tab in background) must not teleport the player across the map.
     this.sim.update(Math.min(delta, 250), () => this.intent());
     this.walks.update(Math.min(delta, 250));
@@ -484,6 +628,7 @@ export class WorldScene extends Phaser.Scene {
       this.refreshPresence();
     }
     this.drawPlayer();
+    this.drawSkiff();
     if (!this.systems?.busy()) this.actors.release(this.time.now);
     this.actors.update(this.time.now);
     if (!this.stepPan()) this.followPlayer();
@@ -533,25 +678,24 @@ export class WorldScene extends Phaser.Scene {
 
   private intent(): Intent {
     const input = this.input0;
-    const run = input.held('run');
+    const now = performance.now();
+    const runHeld = input.held('run');
     // No movement while a battle, a dialogue, a ride or a script runs.
     if (this.systems?.busy()) {
-      this.lastDir = null;
-      return { dir: null, run };
+      this.moveIntent.reset();
+      return { dir: null, run: MoveIntent.run({ runHeld, alwaysRun: this.alwaysRun() }) };
     }
-    let dir: Direction | null =
-      this.lastDir && input.held(this.lastDir) ? this.lastDir : (DIRS.find((d) => input.held(d)) ?? null);
-    if (!dir) {
-      const v = input.stickVector();
-      if (Math.max(Math.abs(v.x), Math.abs(v.y)) > 0.5)
-        dir = Math.abs(v.x) > Math.abs(v.y) ? (v.x > 0 ? 'right' : 'left') : v.y > 0 ? 'down' : 'up';
-    }
+    let stick: Direction | null = null;
+    const v = input.stickVector();
+    if (Math.max(Math.abs(v.x), Math.abs(v.y)) > 0.5)
+      stick = Math.abs(v.x) > Math.abs(v.y) ? (v.x > 0 ? 'right' : 'left') : v.y > 0 ? 'down' : 'up';
     // The touch stick walks one tile per short drag, and on only once held (FIX3b, ./stickGate).
     const gesture = getInput().touchGesture();
     const fromStick = gesture?.endedAt === null && input.lastDevice() === 'touch';
-    dir = this.stickGate.filter(gesture, performance.now(), dir, fromStick);
-    this.lastDir = dir;
-    return { dir, run };
+    return this.moveIntent.next(
+      { held: (d) => input.held(d), runHeld, alwaysRun: this.alwaysRun(), stick, now },
+      (dir) => this.stickGate.filter(gesture, now, dir, fromStick),
+    );
   }
 
   private onAreaChange(e: AreaChangeEvent): void {
@@ -705,6 +849,28 @@ export class WorldScene extends Phaser.Scene {
     // Two frames per tile: one full stride over two tiles.
     const frame = motion === 'idle' ? Math.floor(this.time.now / 900) % 2 : Math.floor(st.dist * 2 + 0.5);
     this.player.show(this.sim.facing, motion, frame).place(c.x, footY - 3, actorDepth(footY, p.z));
+  }
+
+  /** The skiff: on the offered water tile while "Board the skiff?" is open, under the player afloat. */
+  private drawSkiff(): void {
+    const area = this.sim.area;
+    const p = this.sim.position();
+    const wet = (x: number, y: number) =>
+      (flagsAt(area, Math.round(x), Math.round(y)) & TILE_FLAGS.WATER) !== 0;
+    const b = this.boardAt;
+    if (b) {
+      const busy = this.systems?.busy() === true;
+      if (busy) b.asked = true;
+      else if (b.asked || b.areaId !== area.meta.id) this.boardAt = null;
+    }
+    const offered = this.boardAt;
+    if (wet(p.x, p.y)) {
+      const footY = p.y * TILE_PX + TILE_PX;
+      this.skiff.show('afloat', p.x, p.y, actorDepth(footY, p.z) - 0.5);
+    } else if (offered && offered.areaId === area.meta.id) {
+      const footY = offered.y * TILE_PX + TILE_PX;
+      this.skiff.show('offered', offered.x, offered.y, actorDepth(footY, p.z) - 0.5);
+    } else this.skiff.hide();
   }
 
   private view(): { w: number; h: number } {

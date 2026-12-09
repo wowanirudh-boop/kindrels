@@ -259,7 +259,9 @@ export function naiveLeg(
     } as BattleSetup;
     const sim = play(setup, [naiveAgent('player'), foeAgent], errors);
     if (!sim) return null;
-    const prog = applyBattle(able, sim.result, CONTENT, { side: 0, regionId, gameDay: 0 });
+    // The whole leg is the first region's first leg (k = 0, before the first crest): the game
+    // gives active participants the full XP share there (v0.70).
+    const prog = applyBattle(able, sim.result, CONTENT, { side: 0, regionId, gameDay: 0, firstLeg: true });
     const byUid = new Map(prog.party.map((k) => [k.uid, k]));
     party = party.map((k) => byUid.get(k.uid) ?? k);
     return sim.result;

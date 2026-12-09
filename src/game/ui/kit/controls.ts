@@ -4,6 +4,7 @@
  * takes `disabledReason`: a disabled control stays focusable and shows why.
  */
 import { t } from '../strings';
+import { hintGlyph } from './display';
 import { h, svgIcon, uid } from './dom';
 import type { Dir } from './focus';
 import { focusable } from './focusDom';
@@ -265,6 +266,12 @@ export interface HoldButtonOptions extends Disableable {
   label: string;
   onConfirm: () => void;
   holdMs?: number;
+  /**
+   * A Confirm still held from the press that opened this button's dialog starts the hold at once,
+   * so press-and-hold on "Choose" runs straight through (FIX-MENUS). Let go early and nothing is
+   * armed: only a fresh press arms the tap alternative.
+   */
+  continueHeld?: boolean;
 }
 
 /** Hold to confirm. The tap alternative: a short press arms it, a second press confirms. */
@@ -273,7 +280,14 @@ export const HOLD_MS = 900;
 export function holdButton(kit: Kit, o: HoldButtonOptions): HTMLButtonElement {
   const holdMs = o.holdMs ?? HOLD_MS;
   const fill = h('span', { class: 'kr-hold__fill' });
-  const hint = h('span', { class: 'kr-hold__hint' }, t('kit.holdToConfirm'));
+  // Name the key (FIX-MENUS; playtest: "not discoverable without a mouse").
+  const idleHint = () => {
+    const device = kit.input.lastDevice();
+    return device === 'touch'
+      ? t('kit.holdTouch')
+      : t('kit.holdKey', { key: hintGlyph(kit, 'confirm', device) });
+  };
+  const hint = h('span', { class: 'kr-hold__hint' }, idleHint());
   const reasonId = uid('kr-reason');
   const el = h(
     'button',
@@ -289,6 +303,7 @@ export function holdButton(kit: Kit, o: HoldButtonOptions): HTMLButtonElement {
     reasonNode(o.disabledReason, reasonId),
   );
   let armed = false;
+  let run = 0;
   let pointerDown = false;
   let frame = 0;
   const win = () => el.ownerDocument.defaultView as Window;
@@ -302,20 +317,25 @@ export function holdButton(kit: Kit, o: HoldButtonOptions): HTMLButtonElement {
   const confirmNow = () => {
     reset();
     armed = false;
-    hint.textContent = t('kit.holdToConfirm');
+    hint.textContent = idleHint();
     o.onConfirm();
   };
-  const start = (stillHeld: () => boolean) => {
+  const start = (stillHeld: () => boolean, armOnRelease = true) => {
     if (o.disabledReason) return;
     if (armed) {
       confirmNow();
       return;
     }
+    // Each hold has its own token: an older hold's loop (a carried-over Confirm) never cancels or
+    // arms a newer one.
+    const id = ++run;
     const t0 = win().performance.now();
     const tick = () => {
+      if (id !== run) return;
       const f = (win().performance.now() - t0) / holdMs;
       if (!stillHeld()) {
         reset();
+        if (!armOnRelease) return;
         armed = true;
         hint.textContent = t('kit.pressAgain');
         return;
@@ -339,9 +359,15 @@ export function holdButton(kit: Kit, o: HoldButtonOptions): HTMLButtonElement {
   el.addEventListener('pointercancel', up);
   el.addEventListener('pointerleave', up);
   el.addEventListener('blur', () => {
+    run++;
     armed = false;
-    hint.textContent = t('kit.holdToConfirm');
+    hint.textContent = idleHint();
     reset();
   });
+  if (o.continueHeld && kit.input.held('confirm'))
+    win().requestAnimationFrame(() => {
+      if (el.isConnected && el.ownerDocument.activeElement === el)
+        start(() => kit.input.held('confirm') && el.ownerDocument.activeElement === el, false);
+    });
   return focusable(el, { activate: () => start(() => kit.input.held('confirm')) });
 }

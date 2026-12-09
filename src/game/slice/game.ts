@@ -94,7 +94,7 @@ import type { EvoPlace } from '../../engine/world/encounters';
 import { initialWorldState, isTrainerDefeated, playerLookOf, regionBand } from '../../engine/world/travel';
 import { titledName } from '../battle/describe';
 import { battleDataFrom, buildBattleSetup } from '../battle/launcher';
-import { hallDef, hallParty } from '../campaign/halls';
+import { crestsOf, hallDef, hallParty } from '../campaign/halls';
 import {
   allRegionStarterForms,
   allRegionTrainers,
@@ -643,6 +643,7 @@ export class SliceGame {
       controllers: [controller],
       callIds: team.callIds,
       items: team.items,
+      ...(team.cpBonus ? { cpBonus: team.cpBonus } : {}),
       ...(team.classId !== undefined ? { classId: team.classId } : {}),
     };
     const agent = () =>
@@ -654,6 +655,33 @@ export class SliceGame {
         forms: this.db.forms,
       });
     return { side, agent };
+  }
+
+  /**
+   * True in the first region's first leg: k = 0 and no crest of the active region won yet (v0.70:
+   * active participants keep the full XP share there, `activeXpShare`).
+   */
+  inFirstLeg(): boolean {
+    const region = this.world.get().activeRegion;
+    return this.k() === 0 && (!region || crestsOf(this.flags.get(), region).length === 0);
+  }
+
+  /**
+   * The highest level in a trainer's team as this save would field it now (track NO-GRIND: the
+   * hall grade compares the hall team with the master's ace).
+   */
+  trainerTeamTop(id: TrainerId | string): number {
+    const { side } = this.trainerSide(id as TrainerId);
+    return Math.max(0, ...side.roster.map((k) => k.level));
+  }
+
+  /**
+   * A trainer's team as this save would field it now: how many Kindrels and their types (track
+   * FIX-GUIDANCE: the hall lobby names the master's team size and main type).
+   */
+  trainerTeam(id: TrainerId | string): { size: number; types: TypeId[][] } {
+    const { side } = this.trainerSide(id as TrainerId);
+    return { size: side.roster.length, types: side.roster.map((k) => [...k.types]) };
   }
 
   /** Sets up the battle a world request asks for. */
@@ -773,6 +801,7 @@ export class SliceGame {
       regionId,
       gameDay: this.world.get().gameDay,
       evo: this.evoContext(),
+      firstLeg: this.inFirstLeg(),
     });
     // Level-up moves join the library; one the Kindrel can use fills a free slot (UX-W2 D2).
     const equipped = new Map<KindrelUid, Set<MoveId>>();

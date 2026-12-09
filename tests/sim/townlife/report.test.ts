@@ -5,6 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import {
+  blockedDoors,
   cloneCount,
   GATE_SIMILARITY_MAX,
   hallsAtTop,
@@ -83,5 +84,14 @@ describe('town-life report (passes; prints offenders)', () => {
       groups.map((g) => `${g.room} × ${g.towns.length}: ${g.towns.join(', ')}`),
     );
     expect(Array.isArray(groups)).toBe(true);
+  });
+
+  it('doors, arrivals and quest givers cut off by signs, NPCs or trainers', () => {
+    const blocked = blockedDoors();
+    log(
+      'cut-off doors and givers',
+      blocked.map((b) => `${b.area} ${b.what} (${b.x}, ${b.y})`),
+    );
+    expect(Array.isArray(blocked)).toBe(true);
   });
 });

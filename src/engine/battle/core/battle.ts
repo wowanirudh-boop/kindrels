@@ -368,7 +368,10 @@ class CoreBattle {
           });
         } else this.emit({ kind: 'noTarget', who: this.who(ks) });
         if (!isAble(ks)) return;
-        const recoil = Math.min(ks.k.hp, Math.max(1, Math.floor(maxHp(ks) / STRAIN_RECOIL_DIVISOR)));
+        const recoil = Math.min(
+          Math.max(0, ks.k.hp - this.features.hpFloor(ks)),
+          Math.max(1, Math.floor(maxHp(ks) / STRAIN_RECOIL_DIVISOR)),
+        );
         ks.k.hp -= recoil;
         this.emit({ kind: 'recoil', who: this.who(ks), amount: recoil, hp: ks.k.hp });
         if (ks.k.hp === 0) this.faint(ks, null);
@@ -626,7 +629,7 @@ class CoreBattle {
       screens: mods.screens,
       hook: featureMul === 1 ? mods.hook * spec.guard : mods.hook * spec.guard * featureMul,
     });
-    const applied = Math.min(damage, target.k.hp);
+    const applied = Math.min(damage, Math.max(0, target.k.hp - this.features.hpFloor(target)));
     target.k.hp -= applied;
     if (user.side !== target.side) {
       this.pair(user, target).dealt += applied;
@@ -1023,7 +1026,7 @@ function initSide(setup: BattleSetup, side: SideId, activePerSide: number): Side
     side,
     active: Array.from({ length: activePerSide }, () => null),
     switches: 0,
-    cp: setup.rules.cp.start,
+    cp: Math.min(setup.rules.cp.max, setup.rules.cp.start + Math.max(0, setup.sides[side].cpBonus ?? 0)),
     ...(setup.sides[side].owners ? { owners: [...(setup.sides[side].owners as number[])] } : {}),
     roster: setup.sides[side].roster.map((bk, rosterIndex) => {
       const k = structuredClone(bk);

@@ -19,6 +19,7 @@ import {
 } from '../../../../src/contracts/ids';
 import type { TrainerDef } from '../../../../src/contracts/trainer';
 import { CLASS, trainer } from './common';
+import { leaderPlan } from './plans';
 
 export const IRON_CAPITAL_COUNCIL_TRAINERS: readonly TrainerDef[] = [
   trainer({
@@ -123,11 +124,17 @@ export const IRON_CAPITAL_CHAMPION: TrainerDef = trainer({
   rel: [930, 930],
   s: 1000,
   cls: CLASS.combat,
-  ai: 'adaptive',
+  ai: 'comboSpecialist',
+  // Plan (LEADERS-iron-capital): combo-driven (`plans.ts`). Her key moves (Drowsy Pollen,
+  // Searing Brand, Iron Stance, Calm Focus) are slotted into the kit by the team builder and
+  // pair with her strikes into recipes; Focus is her class's enhanced Call. Authored combo kits
+  // were measured too strong for champion8 (STATUS.md), which takes precedence.
   team: ['sunpray', 'silkchime', 'sablepinch', 'sheenink', 'sloethorn', 'sparkflue'],
-  // Integrator ruling P6 (provisional, T25c): the normal 30‰ spread, no top-of-band stacking.
-  ladder: 30,
-  archetype: 'balanced',
+  // Integrator ruling P6 (provisional, T25c) set the normal 30‰ spread; LEADERS-iron-capital
+  // steepens it to 60‰ so the combo holders before the ace sit lower (measured, STATUS.md).
+  ladder: 60,
+  archetype: 'combo-driven',
+  plan: leaderPlan('ic-champion-stahl'),
   intro: 'The records say you have never lost here. Records are only paper. Show me.',
   defeat: 'The title stays with me a while longer, by the rules. The win is yours for good.',
 });

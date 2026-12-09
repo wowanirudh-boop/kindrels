@@ -438,6 +438,11 @@ export class NpcWalks {
     this.world.pose?.(area.meta.id, id, n);
   }
 
+  /** Whether NPC `id` of `areaId` is mid-walk now. */
+  isWalking(areaId: AreaId, id: string): boolean {
+    return Boolean(this.live.get(areaId)?.get(id)?.walk);
+  }
+
   /** Takes a spawned story actor away again (its walk, if any, ends at once). */
   remove(areaId: AreaId, id: string): boolean {
     const byId = this.live.get(areaId);

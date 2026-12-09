@@ -197,13 +197,25 @@ export function bagScreen(ctx: ScreenCtx): ScreenView {
         label: st('bag.pockets'),
         value: (ctx.state.pocket as string) ?? 'recovery',
         onChange: (id) => {
+          const was = ctx.state.pocket ?? 'recovery';
           ctx.state.pocket = id;
+          // Redraw so a pocket switched with Q/E from the list puts the focus on its first item
+          // (the old item left the page); on the tab bar the focus stays on the bar.
+          if (id !== was) queueMicrotask(() => ctx.redraw());
         },
         tabs: shown.map((p) => ({ id: p, label: st(`bag.pocket.${p}`), render: pocketView(p) })),
       }),
     ],
   });
-  return { el };
+  // Keyboard and gamepad start on the chosen item (FIX-MENUS: focus started on Back, then the tab
+  // bar, and players could not tell how to reach the list); Q/E still switch pockets.
+  const bar = el.querySelector<HTMLElement>('[role="tablist"]');
+  if (bar) bar.dataset.key = 'pockets';
+  const initial =
+    el.querySelector<HTMLElement>('.kr-bag__list [aria-pressed="true"]') ??
+    el.querySelector<HTMLElement>('[role="tablist"]') ??
+    undefined;
+  return initial ? { el, initial } : { el };
 }
 
 // ---- Options ------------------------------------------------------------------------------

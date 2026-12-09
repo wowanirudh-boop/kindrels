@@ -27,6 +27,9 @@ export const AREA = defineArea({
     '||||||||D|||||||',
   ],
   warps: [{ id: 'entrance', x: 8, y: 13, to: { areaId: 'lianaway', warpId: 'pyramid-door' }, exit: 'up' }],
-  objects: [{ kind: 'sign', id: 'hall-sign', x: 5, y: 11, text: 'Pyramid Hall: ruin dragons.' }],
+  objects: [
+    { kind: 'sign', id: 'hall-sign', x: 5, y: 11, text: 'Pyramid Hall: ruin dragons.' },
+    { kind: 'npc', id: 'pyramid-trial-steward', x: 11, y: 11, facing: 'left' },
+  ],
   spawn: { x: 8, y: 12, facing: 'up' },
 });

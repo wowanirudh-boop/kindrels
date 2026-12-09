@@ -1,6 +1,5 @@
-/** Reefmouth's mending house (track WD-CANOPY): the shared interior from `content/_lib/services.ts`. */
-import { defineArea, mendingHouseArea } from '../../../_lib';
+/** Reefmouth's mending house (track TOWNLIFE-canopy): the town's own room, planned in `./rooms.ts`. */
+import { defineArea } from '../../../_lib';
+import { REEFMOUTH_CARE } from './rooms';
 
-export const AREA = defineArea(
-  mendingHouseArea({ town: 'reefmouth', regionId: 'canopy', name: 'Reefmouth' }),
-);
+export const AREA = defineArea(REEFMOUTH_CARE);

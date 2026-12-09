@@ -27,6 +27,9 @@ export const AREA = defineArea({
     '||||||||D|||||||',
   ],
   warps: [{ id: 'entrance', x: 8, y: 13, to: { areaId: 'caldera-rim', warpId: 'hall-door' }, exit: 'up' }],
-  objects: [{ kind: 'sign', id: 'hall-sign', x: 5, y: 11, text: 'Caldera Hall: terrain control.' }],
+  objects: [
+    { kind: 'sign', id: 'hall-sign', x: 5, y: 11, text: 'Caldera Hall: terrain control.' },
+    { kind: 'npc', id: 'caldera-trial-steward', x: 11, y: 11, facing: 'left' },
+  ],
   spawn: { x: 8, y: 12, facing: 'up' },
 });

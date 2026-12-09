@@ -99,7 +99,8 @@ describe('Tidewater: the hall across the water', () => {
     expect(g.route.exit?.kind).toBe('door');
     expect(g.route.exit?.toAreaId).toBe('stiltmoor-hall');
     const text = wayFrom(onBoardwalk, target, g, { area: (id) => lookup(id)?.meta.name, item: (id) => id });
-    expect(text).toMatch(/steps north.*to the door of Stiltmoor Hall/);
+    // The hall island lies south-west of the square (stiltmoor.area.ts, track TOWNLIFE-tidewater).
+    expect(text).toMatch(/steps south.*to the door of Stiltmoor Hall/);
   });
 
   test('the goal for an expedition in the region carries the hall as its target', () => {
@@ -143,7 +144,7 @@ describe('the way line as the player walks (goalWay)', () => {
     const first = way(start, target);
     const next = way({ ...start, x: start.x + 1 }, target);
     const n = (s: string | null) => Number(/(\d+) steps/.exec(s ?? '')?.[1]);
-    expect(first).toMatch(/^First take the Reed Skiff: → \d+ steps east, toward Stiltmoor$/);
+    expect(first).toMatch(/^First take the Reed Skiff in Stiltmoor: → \d+ steps east, toward Stiltmoor$/);
     expect(n(next)).toBe(n(first) - 1);
   });
 });

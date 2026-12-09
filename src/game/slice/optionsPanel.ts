@@ -115,6 +115,23 @@ export function optionsPanel(o: OptionsPanelOptions = {}): HTMLElement {
     ],
     (v) => setPlayPrefs({ hints: v }),
   );
+  // What the two battle rows add up to, in words (FIX-MENUS; playtest: "Battle animations is still
+  // On after I tried to switch it off blind"). Skip animations on Battle speed also turns them off.
+  const animsNote = h('p', {
+    class: 'kr-slice-note',
+    role: 'status',
+    'aria-live': 'polite',
+    dataset: { setting: 'battleAnims-state' },
+  });
+  const sayAnims = () => {
+    const now = playPrefs();
+    animsNote.textContent =
+      now.battleSpeed === 'skip'
+        ? 'Now: animations off, because Battle speed is set to Skip animations.'
+        : now.battleAnims
+          ? 'Now: moves play their animations.'
+          : 'Now: animations off, so battles run faster.';
+  };
   const battleSpeed = setting<string>(
     'battleSpeed',
     'Battle speed',
@@ -124,10 +141,12 @@ export function optionsPanel(o: OptionsPanelOptions = {}): HTMLElement {
       { value: '2', label: '2×' },
       { value: 'skip', label: 'Skip animations' },
     ],
-    (v) =>
+    (v) => {
       setPlayPrefs({
         battleSpeed: v === 'skip' ? 'skip' : (Number(v) as 1 | 2),
-      }),
+      });
+      sayAnims();
+    },
   );
   const battleAnims = setting<string>(
     'battleAnims',
@@ -137,8 +156,12 @@ export function optionsPanel(o: OptionsPanelOptions = {}): HTMLElement {
       { value: 'on', label: 'On' },
       { value: 'off', label: 'Off' },
     ],
-    (v) => setPlayPrefs({ battleAnims: v === 'on' }),
+    (v) => {
+      setPlayPrefs({ battleAnims: v === 'on' });
+      sayAnims();
+    },
   );
+  sayAnims();
   const offer = setting<string>(
     'switchOffer',
     'Switch offer',
@@ -149,6 +172,17 @@ export function optionsPanel(o: OptionsPanelOptions = {}): HTMLElement {
     ],
     (v) => setPlayPrefs({ switchOffer: v === 'on' }),
   );
+  // After a catch (FIX-DIALOGUE): the summary offers a nickname; "Always" opens the name editor.
+  const nickname = setting<string>(
+    'nicknameAsk',
+    'Nickname after a catch',
+    p.nicknameAsk ? 'always' : 'offer',
+    [
+      { value: 'offer', label: 'Offer' },
+      { value: 'always', label: 'Always ask' },
+    ],
+    (v) => setPlayPrefs({ nicknameAsk: v === 'always' }),
+  );
   // The per-battle combo cap (GDD v0.57: a switch, off by default; track gap-combos).
   const comboCap = setting<string>(
     'comboCap',
@@ -156,6 +190,17 @@ export function optionsPanel(o: OptionsPanelOptions = {}): HTMLElement {
     String(p.comboCap),
     COMBO_CAP_CHOICES.map((n) => ({ value: String(n), label: n === 0 ? 'Off' : `${n} per battle` })),
     (v) => setPlayPrefs({ comboCap: Number(v) as ComboCapPref }),
+  );
+  // A persistent run toggle (track FIX-MOVEMENT; speedrun-canopy: "no run toggle").
+  const alwaysRun = setting<string>(
+    'alwaysRun',
+    'Always run',
+    p.alwaysRun ? 'on' : 'off',
+    [
+      { value: 'off', label: 'Off' },
+      { value: 'on', label: 'On' },
+    ],
+    (v) => setPlayPrefs({ alwaysRun: v === 'on' }),
   );
   const anim = setting<AnimationPref>(
     'animations',
@@ -187,6 +232,7 @@ export function optionsPanel(o: OptionsPanelOptions = {}): HTMLElement {
     ),
     battleSpeed,
     battleAnims,
+    animsNote,
     offer,
     h(
       'p',
@@ -195,6 +241,14 @@ export function optionsPanel(o: OptionsPanelOptions = {}): HTMLElement {
     ),
     comboCap,
     h('p', { class: 'kr-slice-note' }, 'The most combos each side may use in one battle.'),
+    alwaysRun,
+    h('p', { class: 'kr-slice-note' }, 'Run without holding Shift. While it is on, hold Shift to walk.'),
+    nickname,
+    h(
+      'p',
+      { class: 'kr-slice-note' },
+      'Offer: a Nickname button on the catch summary. Always ask: the name editor opens.',
+    ),
     anim,
     soundPanel(),
   );

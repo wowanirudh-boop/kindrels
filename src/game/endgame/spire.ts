@@ -100,12 +100,25 @@ export interface SpireBattle extends EndgameBattle {
 }
 
 /**
- * The rule changes a facility's style makes (§17 v0.35 formats; track ENDGAME): the boss's
- * actions per turn, the survive and guard objectives, the endurance carry, a restriction.
+ * Set style in every facility (owner decision 2026-12-09, GDD v0.70): no switch offer when a
+ * foe sends in its next Kindrel. It overrides the v0.64 offer inside the facilities only; the
+ * campaign, halls, championships, tournaments, trials and expeditions keep it.
+ */
+export const FACILITY_SET_STYLE: Readonly<Pick<BattleRules, 'switchOffer'>> = Object.freeze({
+  switchOffer: false,
+});
+
+/** The hub's line for the set-style rule. */
+export const SET_STYLE_RULE = 'Set style: no free switch when a foe sends in its next Kindrel.';
+
+/**
+ * The rule changes a facility makes (§17 v0.35 formats; track ENDGAME): set style everywhere,
+ * then by style the boss's actions per turn, the survive and guard objectives, the endurance
+ * carry, a restriction.
  */
 export function facilityRules(def: FacilityDef, opponent: FacilityOpponent): Partial<BattleRules> {
   const st = def.style;
-  const out: Partial<BattleRules> = {};
+  const out: Partial<BattleRules> = { ...FACILITY_SET_STYLE };
   if (st?.kind === 'boss') out.actionsPerTurn = st.actionsPerTurn;
   if (st?.kind === 'survive') out.objective = { kind: 'survive', turns: st.turns, side: 0 };
   if (st?.kind === 'guard')

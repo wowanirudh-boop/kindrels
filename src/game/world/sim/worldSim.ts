@@ -52,6 +52,8 @@ export function boards(
 export interface Intent {
   dir: Direction | null;
   run: boolean;
+  /** Other held directions, taken in order when `dir` is blocked (track FIX-MOVEMENT). */
+  alt?: readonly Direction[];
 }
 
 export type TransitionKind = 'seam' | 'warp' | 'gate';
@@ -81,7 +83,8 @@ export interface WorldSimListeners {
   /** A finished step (the `step` world event: distance in tiles). */
   stepEnd?(e: { areaId: AreaId; x: number; y: number; distance: number }): void;
   areaChange?(e: AreaChangeEvent): void;
-  blocked?(e: { dir: Direction; reason: WorldBlock; gate?: CompiledGate }): void;
+  /** `capability`: the travel capability a `capability` block needs (FIX-PROGRESS: the block says why). */
+  blocked?(e: { dir: Direction; reason: WorldBlock; gate?: CompiledGate; capability?: Capability }): void;
 }
 
 export interface WorldSimOptions {
@@ -114,6 +117,14 @@ export interface WorldSimOptions {
     from: { x: number; y: number },
     durationMs: number,
   ) => boolean;
+  /**
+   * The exit brake (track FIX-MOVEMENT; speedrun-iron-capital: "running overshoots map exits").
+   * When set, a run held from earlier steps stops on the last tile before it would leave the
+   * area (a seam, a region gate, or a warp on the map edge) for this many ms; still held, it
+   * goes on, and a fresh press crosses at once. Doors inside a map and walks are never braked.
+   * Absent or 0: no brake (the engine default; held runs carry across every transition).
+   */
+  exitPauseMs?: () => number;
   listeners?: WorldSimListeners;
 }
 
@@ -122,6 +133,14 @@ export interface WorldSimOptions {
  * a tap only turns the player to face it (to talk), short enough that a road is never blocked.
  */
 export const YIELD_AFTER_MS = 300;
+
+/**
+ * Boarding from a carried walk (track FIX-MOVEMENT; speedrun-tidewater: "Board the skiff?" opened
+ * on every walk out of Stiltmoor's healer and along the boardwalk edge): a walk or run that
+ * reaches the water's edge stops there silently, and asks only if the player keeps pushing toward
+ * the water this long (ms). A fresh press or tap toward the water from standing still asks at once.
+ */
+export const BOARD_PUSH_MS = 450;
 
 interface Step {
   fromX: number;
@@ -174,6 +193,12 @@ export class WorldSim {
   /** The NPC tile the player is pushing into, and since when (sim ms). */
   private pushing: { areaId: AreaId; x: number; y: number; sinceMs: number } | null = null;
   private readonly opts: WorldSimOptions;
+  /** Input steps taken since the player last stood idle (no direction wanted). */
+  private chain = 0;
+  /** A push toward the water: where, since when, and whether it came from a carried walk. */
+  private boardPush: { key: string; sinceMs: number; carried: boolean } | null = null;
+  /** Where a run is held at an exit, and since when (sim ms). */
+  private exitWait: { key: string; sinceMs: number } | null = null;
 
   constructor(opts: WorldSimOptions) {
     this.opts = opts;
@@ -340,11 +365,84 @@ export class WorldSim {
         continue;
       }
       const want = intent();
-      if (!want.dir || !this.startStep(want.dir, want.run)) break;
+      if (!want.dir) {
+        this.chain = 0;
+        this.exitWait = null;
+        this.boardPush = null;
+        break;
+      }
+      const dir = this.pickDir(want);
+      if (this.holdAtExit(dir, want.run)) break;
+      if (!this.startStep(dir, want.run)) {
+        this.chain = 0;
+        break;
+      }
+      this.chain++;
       started++;
     }
     // Idle time is not banked: the next press starts a fresh step.
     this.clockMs += remaining;
+  }
+
+  /**
+   * The wanted direction, or the first alternative held with it when that one is blocked and
+   * the alternative is open (a hold along a wall slides instead of stopping).
+   */
+  private pickDir(want: Intent): Direction {
+    const dir = want.dir as Direction;
+    if (!want.alt?.length || this.stepOpen(dir)) return dir;
+    return want.alt.find((d) => this.stepOpen(d)) ?? dir;
+  }
+
+  /** Would a step `dir` start now? No side effects (no turn, no listener, no NPC push). */
+  private stepOpen(dir: Direction): boolean {
+    let area = this.area;
+    let fx = this.x;
+    let fy = this.y;
+    const crossing = seamCrossing(area, fx, fy, dir, this.opts.lookup);
+    if (crossing) {
+      area = crossing.area;
+      fx = crossing.x;
+      fy = crossing.y;
+    }
+    const blockers = area === this.area ? this.blockers : this.blockersOf(area);
+    const occupied = (ox: number, oy: number) => blockers.has(oy * area.width + ox);
+    const r = tryStep(area, fx, fy, this.z, dir, { caps: this.caps(), occupied });
+    if (!r.ok) return false;
+    const gate = gateAt(area, r.x, r.y);
+    if (gate && !this.isGateOpen(gate)) return false;
+    return !(this.opts.askBoard?.() && boards(this.area, this.x, this.y, area, r.x, r.y));
+  }
+
+  /** Does the step `dir` leave the area by an exit (a seam, a gate, a warp on the map edge)? */
+  private leavesArea(dir: Direction): boolean {
+    if (seamCrossing(this.area, this.x, this.y, dir, this.opts.lookup)) return true;
+    const tx = this.x + DIR_DELTA[dir].dx;
+    const ty = this.y + DIR_DELTA[dir].dy;
+    if (gateAt(this.area, tx, ty)) return true;
+    if (!warpAt(this.area, tx, ty)) return false;
+    return tx <= 0 || ty <= 0 || tx >= this.area.width - 1 || ty >= this.area.height - 1;
+  }
+
+  /**
+   * The exit brake (`exitPauseMs`): true while a run carried from earlier steps waits on the
+   * last tile before an exit. The player faces the exit meanwhile.
+   */
+  private holdAtExit(dir: Direction, run: boolean): boolean {
+    const pause = this.opts.exitPauseMs?.() ?? 0;
+    if (pause <= 0 || !run || this.chain === 0 || !this.leavesArea(dir) || !this.stepOpen(dir)) {
+      this.exitWait = null;
+      return false;
+    }
+    const key = `${this.area.meta.id}:${this.x},${this.y}:${dir}`;
+    if (this.exitWait?.key !== key) {
+      this.exitWait = { key, sinceMs: this.clockMs };
+      this.facing = dir;
+      return true;
+    }
+    if (this.clockMs - this.exitWait.sinceMs < pause) return true;
+    this.exitWait = null;
+    return false;
   }
 
   /** Places the player (new game, respawn, script warp) and cancels any step. */
@@ -358,6 +456,8 @@ export class WorldSim {
     this.z = elevationAt(area, x, y);
     if (facing) this.facing = facing;
     this.step = null;
+    this.chain = 0;
+    this.exitWait = null;
     const sc = this.scripted;
     this.scripted = null;
     sc?.done();
@@ -412,7 +512,9 @@ export class WorldSim {
     }
     if (!r.ok) {
       this.lastBlock = r.reason;
-      listeners?.blocked?.({ dir, reason: r.reason });
+      listeners?.blocked?.(
+        r.capability ? { dir, reason: r.reason, capability: r.capability } : { dir, reason: r.reason },
+      );
       return false;
     }
     const gate = gateAt(area, r.x, r.y);
@@ -428,10 +530,16 @@ export class WorldSim {
       boards(this.area, this.x, this.y, area, r.x, r.y)
     ) {
       this.lastBlock = 'board';
-      if (this.boardDeclined !== this.boardKey(dir)) listeners?.blocked?.({ dir, reason: 'board' });
+      const key = this.boardKey(dir);
+      if (this.boardPush?.key !== key)
+        this.boardPush = { key, sinceMs: this.clockMs, carried: this.chain > 0 };
+      const push = this.boardPush;
+      const asks = !push.carried || this.clockMs - push.sinceMs >= BOARD_PUSH_MS;
+      if (this.boardDeclined !== key && asks) listeners?.blocked?.({ dir, reason: 'board' });
       return false;
     }
     this.boardDeclined = null;
+    this.boardPush = null;
 
     if (crossing) {
       const from = this.area.meta.id;

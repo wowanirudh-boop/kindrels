@@ -16,12 +16,21 @@ import type {
   FactionId,
   FamilyId,
   FormId,
+  ItemId,
+  MoveId,
   RegionId,
   RivalId,
   TrainerId,
 } from '../../../../src/contracts/ids';
 import type { Provenance } from '../../../../src/contracts/provenance';
-import type { TeamMemberTemplate, TrainerDef, TrainerRole } from '../../../../src/contracts/trainer';
+import type {
+  PlanArchetype,
+  PlanSwitchRule,
+  TeamMemberTemplate,
+  TrainerDef,
+  TrainerPlan,
+  TrainerRole,
+} from '../../../../src/contracts/trainer';
 import { FIRST_WILDS_AFTER } from './after';
 
 export const REGION: RegionId = 'first-wilds';
@@ -56,7 +65,20 @@ export interface PlacedTrainer {
  * this region's catalog, and a few times to pick the branch that suits the team. A pinned form
  * is always a catalog form of exactly that stage (a validator checks it).
  */
-export type Member = string | readonly [family: string, form: string];
+export type Member = string | readonly [family: string, form: string] | KitMember;
+
+/**
+ * A member with an authored kit (track LEADERS-first-wilds): the moves it equips (only moves its
+ * form learns by the trainer's level; a test checks it) and its held item. `f` is the family as
+ * in the short forms (`family~offset` allowed); `form` pins a branch as `[family, form]` does.
+ * Authored moves and items apply from the kit tiers `KIT_UNLOCK` names (k = 7 leaders have them).
+ */
+export interface KitMember {
+  f: string;
+  form?: string;
+  moves?: readonly string[];
+  item?: string;
+}
 
 export interface TrainerRow {
   /** Slug; the id is `first-wilds-<slug>`. */
@@ -72,6 +94,8 @@ export interface TrainerRow {
   format?: BattleFormat;
   faction?: string;
   team: readonly Member[];
+  /** The trainer's game plan (track LEADERS-first-wilds; `TrainerDef.plan`). */
+  plan?: PlanRow;
   intro: string;
   defeat: string;
   /** Said when talked to after a win (track NPC-REGION); default: `FIRST_WILDS_AFTER[id]`. */
@@ -82,12 +106,43 @@ export interface TrainerRow {
 
 export const trainerIdOf = (slug: string) => `first-wilds-${slug}` as TrainerId;
 
+/**
+ * A game plan as authored (owner decision 2026-12-09, "1+2"; the contract is LEADERS-CORE's
+ * `TrainerPlan`): plain strings, branded by `planOf`. `counter` is what the hall's trial teaches.
+ */
+export interface PlanRow {
+  archetype: PlanArchetype;
+  lead?: string;
+  win?: readonly string[];
+  keys?: readonly string[];
+  setup?: number;
+  switch?: PlanSwitchRule;
+  calls?: readonly string[];
+  counter: string;
+}
+
+export function planOf(p: PlanRow): TrainerPlan {
+  return {
+    archetype: p.archetype,
+    ...(p.lead !== undefined ? { lead: p.lead as FamilyId } : {}),
+    ...(p.win ? { winCondition: p.win.map((f) => f as FamilyId) } : {}),
+    ...(p.keys ? { keyMoves: p.keys.map((m) => m as MoveId) } : {}),
+    ...(p.setup !== undefined ? { setupStages: p.setup } : {}),
+    ...(p.switch !== undefined ? { switchRule: p.switch } : {}),
+    ...(p.calls ? { keyCalls: p.calls.map((c) => c as CallId) } : {}),
+    counter: p.counter,
+  };
+}
+
 /** A `~-60` suffix on the family adds a level offset in per mille of the band (track T25c). */
 function memberOf(m: Member): TeamMemberTemplate {
-  const [family = '', off] = (typeof m === 'string' ? m : m[0]).split('~');
+  const k: KitMember = typeof m === 'string' ? { f: m } : 'f' in m ? m : { f: m[0], form: m[1] };
+  const [family = '', off] = k.f.split('~');
   return {
     familyId: family as FamilyId,
-    ...(typeof m === 'string' ? {} : { formOverride: m[1] as FormId }),
+    ...(k.form !== undefined ? { formOverride: k.form as FormId } : {}),
+    ...(k.moves ? { moves: k.moves.map((id) => id as MoveId) } : {}),
+    ...(k.item !== undefined ? { heldItem: k.item as ItemId } : {}),
     ...(off ? { offset: Number(off) } : {}),
   };
 }
@@ -107,6 +162,7 @@ export function row(r: TrainerRow): PlacedTrainer {
     ...(r.cls !== undefined ? { classId: r.cls as ClassId } : {}),
     aiProfile: r.ai,
     team: { members: r.team.map(memberOf) },
+    ...(r.plan !== undefined ? { plan: planOf(r.plan) } : {}),
     format: r.format ?? 'singles',
     ...(r.faction !== undefined ? { factionId: r.faction as FactionId } : {}),
     intro: [r.intro],

@@ -336,7 +336,7 @@ export const FIRST_WILDS_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     story: 400,
     cls: 'beastmaster',
     ai: 'opportunist',
-    team: ['velkit', 'ulubell', 'tuskpup'],
+    team: ['velkit', 'ulubell', 'algiloth'],
     intro: 'Echoes carry. Everyone down here heard you coming.',
     defeat: 'They heard that too.',
     at: ['cavern-hollows', 11, 9, 'left'],

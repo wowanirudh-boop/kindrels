@@ -11,7 +11,11 @@ import type { RegionId } from '../../../../src/contracts/ids';
 import type { EventCmd } from '../../../../src/contracts/story';
 import { sideQuest } from '../../../_lib/sideQuest';
 import { hallWon, react, type TownTrigger, townsfolkFor } from '../../../_lib/townsfolk';
+import { FIRST_WILDS_ROUTE_BEATS } from './beats';
 import { TOWNLIFE_QUEST_FOLK, TOWNLIFE_QUESTS } from './quests';
+
+// The hall trials (track LEADERS-first-wilds): re-exported so the region loader picks them up.
+export { FIRST_WILDS_HALL_TRIALS } from './hall-trials';
 
 export interface EnterAreaHook {
   id: string;
@@ -200,10 +204,7 @@ export const FIRST_WILDS_TOWNSFOLK: readonly TownTrigger[] = [
   T.folk('wayhearth', FIRST_WILDS_GREETER, GREETER_NAME, {
     flag: NEST_HELD,
     before: [
-      [
-        'The red roof right by the gate is the mending house.',
-        'The blue roof north-east of the plaza is the store.',
-      ],
+      ['The red roof right by the gate is the mending house.', 'The blue roof past the bridge is the store.'],
       ['Emberroot is next door, east. Its hall trains Fire.', 'Water, Terra or Rock types do well there.'],
       [
         'Wild Kindrels live on Cinderfall Road, past Emberroot.',
@@ -295,7 +296,7 @@ export const FIRST_WILDS_TOWNSFOLK: readonly TownTrigger[] = [
       {
         flag: CREST.emberroot,
         emote: '!',
-        lines: [['You got a crest from Elder Imre?!', 'Go show Gran. She’s by the south path.']],
+        lines: [['You got a crest from Elder Imre?!', 'Go show Gran. She’s down by the pools.']],
       },
       {
         flag: NEST_HELD,
@@ -1719,3 +1720,9 @@ export const FIRST_WILDS_TOWNLIFE_FOLK: readonly TownTrigger[] = [
     ),
   ),
 ];
+
+/**
+ * The route beats (track TOWNLIFE-first-wilds, `./beats`): the region loader reads `enterArea`
+ * triggers from arrays named `*_BEATS` (track TOWNLIFE-CORE).
+ */
+export const FIRST_WILDS_BEATS = [...FIRST_WILDS_ROUTE_BEATS];

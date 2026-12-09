@@ -13,9 +13,12 @@
 import type { AreaSource } from '../../../src/contracts/area';
 import type { AreaId } from '../../../src/contracts/ids';
 import type { EventCmd } from '../../../src/contracts/story';
-import { type CompiledArea, TILE_FLAGS } from '../../../src/engine/world/format';
+import type { Capability } from '../../../src/contracts/world';
+import { type CompiledArea, compileArea, DIR_DELTA, TILE_FLAGS } from '../../../src/engine/world/format';
+import { floodFill } from '../../../src/engine/world/validate/reach';
 import { campaignWorldInputs } from '../../../src/game/campaign/play';
 import { regionPacks } from '../../../src/game/campaign/regions';
+import { withCampaignPlacements } from '../../../src/game/campaign/world';
 import { gameStoryTriggers } from '../../../src/game/story/triggers';
 import { allAreas } from '../world/allAreas';
 
@@ -180,7 +183,7 @@ export function allCmds(script: readonly unknown[]): EventCmd[] {
       if (typeof c !== 'object' || c === null) continue;
       const cmd = c as EventCmd & Record<string, unknown>;
       out.push(cmd);
-      for (const key of ['then', 'else', 'script']) {
+      for (const key of ['then', 'else', 'script', 'win', 'lose', 'caught', 'fled']) {
         const v = cmd[key];
         if (Array.isArray(v)) walk(v);
       }
@@ -468,4 +471,129 @@ export function hallsAtTop(list: readonly CompiledArea[] = towns()): string[] {
     .filter((t) => hallZone(t).startsWith('top-'))
     .map((t) => t.meta.id as string)
     .sort();
+}
+
+// ---- 5. Reachable doors ---------------------------------------------------------------------
+
+const allSourceMods = import.meta.glob<{ AREA: AreaSource }>(
+  ['../../../content/hub/world/*.area.ts', '../../../content/regions/*/world/*.area.ts'],
+  { eager: true },
+);
+
+let placedCache: Map<AreaId, CompiledArea> | undefined;
+
+/**
+ * Every area as the game lays it out: authored objects plus the placed region trainers and
+ * championship staff (`withCampaignPlacements`), so a trainer standing in a doorway counts.
+ */
+export function placedAreas(): ReadonlyMap<AreaId, CompiledArea> {
+  if (placedCache) return placedCache;
+  const sources = new Map<string, AreaSource>();
+  for (const m of Object.values(allSourceMods)) sources.set(m.AREA.id, m.AREA);
+  const out = new Map<AreaId, CompiledArea>();
+  for (const [id, src] of withCampaignPlacements(sources)) {
+    const { area } = compileArea(src);
+    if (area) out.set(id as AreaId, area);
+  }
+  placedCache = out;
+  return out;
+}
+
+const ALL_CAPS = new Set<Capability>(['water', 'climb', 'light', 'sand', 'dig', 'dive']);
+
+export interface BlockedDoor {
+  area: string;
+  /** What is cut off: `warp <id>`, `gate <id>`, `arrival <id>` or `giver <npc>`. */
+  what: string;
+  x: number;
+  y: number;
+}
+
+/**
+ * Doors and people the player cannot get to once every sign, NPC and trainer stands in place
+ * (track TOWNLIFE-CORE, after Highbough Hall's door was boxed in by its sign and a trainer):
+ *
+ * - in every town and route, each warp (hall, service and house doors, stairs) and gate must be
+ *   reached from the region's gate village (all travel capabilities held);
+ * - arriving through a warp must not leave the player boxed in: from its arrival tile, the area
+ *   must lead somewhere else (another warp or gate, or a map edge);
+ * - every quest giver (in a town, route or interior) must have a reached tile beside it.
+ */
+export function blockedDoors(areas: ReadonlyMap<AreaId, CompiledArea> = placedAreas()): BlockedDoor[] {
+  const out: BlockedDoor[] = [];
+  for (const pack of regionPacks().values()) {
+    const region = pack.id as string;
+    const hub = areas.get(pack.def.hubArea as AreaId);
+    if (!hub) continue;
+    const reached = floodFill(
+      { areaId: hub.meta.id as AreaId, x: hub.spawn.x, y: hub.spawn.y },
+      areas,
+      ALL_CAPS,
+      (a) => a.meta.regionId === region,
+    );
+    const has = (a: CompiledArea, x: number, y: number) =>
+      reached.get(a.meta.id as AreaId)?.has(y * a.width + x) ?? false;
+    const beside = (a: CompiledArea, x: number, y: number) =>
+      [
+        [1, 0],
+        [-1, 0],
+        [0, 1],
+        [0, -1],
+      ].some(([dx, dy]) => has(a, x + (dx as number), y + (dy as number)));
+    for (const a of areas.values()) {
+      if (a.meta.regionId !== region || (a.meta.kind !== 'town' && a.meta.kind !== 'route')) continue;
+      const id = a.meta.id as string;
+      for (const w of a.warps) {
+        if (!has(a, w.x, w.y)) out.push({ area: id, what: `warp ${w.id}`, x: w.x, y: w.y });
+        const arrival = { x: w.x + DIR_DELTA[w.exit].dx, y: w.y + DIR_DELTA[w.exit].dy };
+        if (!leadsOn(a, arrival, w.id, areas))
+          out.push({ area: id, what: `arrival ${w.id}`, x: arrival.x, y: arrival.y });
+      }
+      for (const g of a.gates) {
+        const [gx, gy, gw, gh] = g.rect;
+        let ok = false;
+        for (let y = gy; y < gy + gh && !ok; y++)
+          for (let x = gx; x < gx + gw && !ok; x++) ok = has(a, x, y) || beside(a, x, y);
+        if (!ok) out.push({ area: id, what: `gate ${g.id}`, x: gx, y: gy });
+      }
+    }
+    for (const t of gameTriggers()) {
+      if (t.on !== 'interact' || t.region !== region || !startsQuest(t) || !t.areaId || !t.target) continue;
+      const a = areas.get(t.areaId as AreaId);
+      const o = a?.objects.find((x) => x.kind === 'npc' && x.id === t.target);
+      if (!a || !o || (o.kind === 'npc' && o.when !== undefined)) continue;
+      if (!beside(a, o.x, o.y)) out.push({ area: t.areaId, what: `giver ${t.target}`, x: o.x, y: o.y });
+    }
+  }
+  return out.sort((x, y) => (x.area < y.area ? -1 : x.area > y.area ? 1 : x.what < y.what ? -1 : 1));
+}
+
+/**
+ * Whether a player arriving on `at` can get anywhere: within the area alone, they reach another
+ * warp or a gate, or a map edge (a seam), or the area's spawn.
+ */
+function leadsOn(
+  a: CompiledArea,
+  at: { x: number; y: number },
+  via: string,
+  areas: ReadonlyMap<AreaId, CompiledArea>,
+): boolean {
+  if (at.x < 0 || at.y < 0 || at.x >= a.width || at.y >= a.height) return false;
+  const set =
+    floodFill(
+      { areaId: a.meta.id as AreaId, x: at.x, y: at.y },
+      areas,
+      ALL_CAPS,
+      (b) => b.meta.id === a.meta.id,
+    ).get(a.meta.id as AreaId) ?? new Set<number>();
+  const hit = (x: number, y: number) => set.has(y * a.width + x);
+  if (hit(a.spawn.x, a.spawn.y)) return true;
+  if (a.warps.some((w) => w.id !== via && hit(w.x, w.y))) return true;
+  if (a.gates.some((g) => hit(g.rect[0], g.rect[1]))) return true;
+  for (const i of set) {
+    const x = i % a.width;
+    const y = Math.floor(i / a.width);
+    if (x === 0 || y === 0 || x === a.width - 1 || y === a.height - 1) return true;
+  }
+  return false;
 }

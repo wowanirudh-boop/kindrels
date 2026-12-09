@@ -122,7 +122,7 @@ export const STARWELL_FACTION_TRAINERS: readonly TrainerDef[] = [
     factionId: CLAIM,
     ai: 'strategist',
     format: 'doubles',
-    team: ['cogwhorl', 'gravebat', 'jagscale'],
+    team: ['cogwhorl', 'gravebat', 'cuspecter'],
     intro: 'My chart says the seam runs right under you. Step aside.',
     defeat: 'My chart did not mention you.',
   }),
@@ -194,8 +194,22 @@ export const STARWELL_FACTION_TRAINERS: readonly TrainerDef[] = [
     story: 660,
     factionId: CLAIM,
     classId: 'beastmaster',
-    ai: 'aggressor',
-    team: [{ family: 'hailcub', held: 'rock-charm' }, 'gulpuff', 'outcrag', 'jotquoll', 'hearthorn'],
+    // Plan (LEADERS-starwell; `plan` below): claim stakes. He switches between bulky Rock, Terra
+    // and Metal Kindrels so each of your attacks meets a resisting one; the entry hazards
+    // (Shard Scatter, Jagged Ground) wait for LEADERS-CORE's TrainerPlan. Counter: strong neutral
+    // coverage and pressure on the Kindrel that is in, not chasing his switches.
+    ai: 'counterSpecialist',
+    archetype: 'claim stakes',
+    plan: {
+      archetype: 'pivot',
+      lead: 'hailcub',
+      winCondition: ['outcrag'],
+      keyMoves: ['jagged-ground', 'shard-scatter', 'plate-up', 'searing-brand', 'iron-stance'],
+      keyCalls: ['withdraw'],
+      switchRule: 'pivot',
+      counter: 'Strong neutral coverage and pressure on the Kindrel that is in; do not chase his switches.',
+    },
+    team: [{ family: 'hailcub', held: 'rock-charm' }, 'gritfluff', 'outcrag', 'irnscute', 'hearthorn'],
     intro:
       'The towns out here are poor, and that stone is the first luck they have had. Convince me otherwise.',
     defeat: 'You fight like the Observatory talks. Fine. Let us write it down properly.',

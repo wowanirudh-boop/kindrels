@@ -9,6 +9,7 @@ import { storeId } from '../../../_lib/services';
 import { sideQuest } from '../../../_lib/sideQuest';
 import { hallWon, react, type TownTrigger, townsfolkFor } from '../../../_lib/townsfolk';
 import type { InteractTrigger } from '../../../hub/world/scripts';
+import { FJORD_HALL_TRIALS } from './hall-trials';
 import { FJORD_STORE_BUYER } from './store-buyer';
 import { FJORD_TOWNLIFE_QUEST_FOLK, FJORD_TOWNLIFE_QUESTS } from './townlife';
 
@@ -43,6 +44,7 @@ export const FJORD_TRIGGERS: readonly InteractTrigger[] = [
       },
     ],
   },
+  ...FJORD_HALL_TRIALS,
 ];
 
 /** What a story hook marks. The story track attaches scripts to these ids; none has content yet. */

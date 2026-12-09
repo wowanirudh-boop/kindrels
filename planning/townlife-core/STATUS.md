@@ -58,4 +58,37 @@ Round 1 (read 2026-12-08 late; branches canopy, fjord, starwell, terrace had nee
 | Roof colour per building | fjord | Yes: five roof keys |
 | Other service footprints | starwell, terrace | Yes: `w`, `h` on `withServices` spots |
 | GDD note: battle, catch and story-gated quests | terrace | Yes: §7 v0.69 wording |
-| A real follower escort | terrace (implied) | No: escort uses `stage.enter` on arrival; a follower system is a larger engine change, not asked yet |
+| A real follower escort | terrace, tidewater (round 2) | Yes (round 2): `townlife.follow` / `townlife.unfollow`; escort step `pickup` |
+
+Round 2 (polled 2026-12-08 23:44 UTC; all eight branches have a needs list now):
+
+| Need | From | Done |
+|---|---|---|
+| Follow command for escorts | tidewater (terrace) | Yes: `townlife.follow { actor }` / `townlife.unfollow` (`WorldSystems`, `WorldScene`): the escort walks one tile behind, swaps places if the player turns into it, reappears behind after a door or a seam; not saved (after a reload the arrival scene walks them in). Escort steps take `pickup: { area, npc, speaker, lines }`. E2E: `tests/e2e/world/escort.spec.ts`. |
+| Checker: battle and catch branches count as beats | iron-capital | Yes: `allCmds` walks `win`, `lose`, `caught`, `fled` |
+| Entry test counts quest givers as townsfolk | first-wilds | Yes: `tests/sim/world/first-wilds-entry.test.ts` counts every interact trigger of the region pack |
+| Copy minor decisions to `planning/DECISIONS.md` | tidewater | Yes: one row (TOWNLIFE-TIDEWATER) |
+| Second store visitor | iron-capital | Yes (round 1): a store plan with two `folk` spots gets `shopper-2`; `T.store` takes two folk lines |
+| Service exteriors: footprint and roof or wall variant | first-wilds, sky-shelf, tidewater, iron-capital | Footprint and walls yes (round 1). Roof tint per building: no. The red and blue service roofs are what make the buildings findable (v0.62); towns vary walls, size and placement instead. |
+| Hand-drawn service rooms in `content/_lib` | tidewater, iron-capital, terrace | Yes (round 1): `style.plan` takes a region's own `InteriorPlan`; region kits can move onto it |
+| A catch event or party predicate | sky-shelf | Yes: `show` step (`caughtIn`, form, family, type) and `catch` step; no separate caught event |
+| GDD: battle, catch and story-gated quests | terrace | Yes (round 1) |
+
+## Integrator message (2026-12-09, 00:13): reachable doors
+
+Highbough Hall's door was boxed in by its sign and a route trainer after the Canopy redraw (fixed in integ-w33 by moving the trainer). New check, `blockedDoors` in `tests/sim/townlife/analysis.ts`, enforced at zero from the start (not behind `TOWNLIFE_ENFORCE`: a door nobody can reach is a bug):
+
+- every area is laid out as the game does it, with the placed region trainers and championship staff (`withCampaignPlacements`);
+- the region is flood-filled from its gate village with every travel capability; every warp and gate of every town and route must be reached;
+- arriving through a warp must not box the player in: from the arrival tile the area must lead to another warp, a gate, a map edge or its spawn;
+- every quest giver (town, route or interior) must have a reached tile beside it (NPCs with `when` are skipped).
+
+`tests/sim/townlife/doors.test.ts` boxes in a real hall door's front with signs and walls in a quest giver, and checks both are caught. `claude/integ-w33` was not on the remote when this was written, so the check ran on this branch (0 offenders); on integ-w33 before commit 3a04cd84 it should list `highbough warp hall-door` and its arrival.
+
+## Integrator messages (2026-12-08, 22:34 and 22:35)
+
+Answered by the API table above (DONE head 02b1b96d). A reply by session message failed (the integrator session needs a trusted device), so this section is the reply.
+
+- Trainer post-battle line: already exists, `TrainerDef.after` (track NPC-CORE); rematch lines are the trainers track's.
+- Per-store local stock: not built. It changes what stores sell, which is the economy's ruling (track ECON), and no region has asked for it yet. It can be added on request as an optional `stock` list on `T.store` that the shop command reads.
+- Follower escort: not built (see the needs table).

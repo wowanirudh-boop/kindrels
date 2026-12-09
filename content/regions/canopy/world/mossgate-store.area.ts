@@ -1,5 +1,5 @@
-/** Mossgate's store (track WD-CANOPY): the shared interior, with a regular by the west shelves. */
+/** Mossgate's store (track TOWNLIFE-canopy): the town's own room, planned in `./rooms.ts`. */
 import { defineArea } from '../../../_lib';
-import { canopyStore } from './store-regular';
+import { MOSSGATE_STORE } from './rooms';
 
-export const AREA = defineArea(canopyStore('mossgate', 'Mossgate'));
+export const AREA = defineArea(MOSSGATE_STORE);

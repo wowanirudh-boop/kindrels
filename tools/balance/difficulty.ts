@@ -326,6 +326,11 @@ export interface CurveOptions {
   difficulty: Difficulty;
   /** Battles per opponent (each with a fresh player team and opponent team). */
   runs: number;
+  /**
+   * The index of the first of those battles (default 0). A battle's seed comes from its index, so
+   * runs 0..n-1 measured in pieces (`runs: 1, firstRun: i`) play exactly the same games.
+   */
+  firstRun?: number;
   seed: number;
   /** Authored region trainers where they exist (default), or T25's generated stand-ins. */
   opponents?: OpponentSource;
@@ -405,7 +410,8 @@ export function difficultyCurve(o: CurveOptions): CurveRun {
         authored: opp.def !== undefined || opp.round !== undefined,
       };
       const tiers: Partial<Record<string, number>> = {};
-      for (let r = 0; r < o.runs; r++) {
+      const first = o.firstRun ?? 0;
+      for (let r = first; r < first + o.runs; r++) {
         const s = deriveSeed(base, k * 100_000 + j * 1000 + r);
         const rng = createRng(s);
         try {

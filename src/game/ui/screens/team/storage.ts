@@ -22,7 +22,14 @@ const keyed = (el: HTMLElement, key: string): HTMLElement => {
 
 export function storageScreen(ctx: ScreenCtx): ScreenView {
   const { model, host } = ctx;
-  const st0 = ctx.state as { region?: RegionId | 'all'; type?: TypeId | 'all'; band?: number; page?: number };
+  const st0 = ctx.state as {
+    region?: RegionId | 'all';
+    type?: TypeId | 'all';
+    band?: number;
+    page?: number;
+    /** After "Add to team": the position the added Kindrel's card held (see `focus` below). */
+    added?: number;
+  };
   const region = st0.region ?? 'all';
   const type = st0.type ?? 'all';
   const band = st0.band ?? -1;
@@ -45,9 +52,13 @@ export function storageScreen(ctx: ScreenCtx): ScreenView {
     Object.assign(st0, patch, 'page' in patch ? {} : { page: 0 });
     ctx.redraw();
   };
-  const presentRegions = REGION_IDS.filter((r) => model.state.storage.some((k) => k.capture.regionId === r));
-  const presentTypes = TYPE_IDS.filter((t) =>
-    model.state.storage.some((k) => formOf(db, k.formId).types.includes(t)),
+  // The chosen filter stays listed even when its last match has left storage, so the filter on
+  // screen is the one applied (FIX-MENUS: it read "All" while still filtering).
+  const presentRegions = REGION_IDS.filter(
+    (r) => r === region || model.state.storage.some((k) => k.capture.regionId === r),
+  );
+  const presentTypes = TYPE_IDS.filter(
+    (t) => t === type || model.state.storage.some((k) => formOf(db, k.formId).types.includes(t)),
   );
   const filters = h(
     'div',
@@ -80,19 +91,30 @@ export function storageScreen(ctx: ScreenCtx): ScreenView {
       onChange: (v) => set({ band: v }),
     }),
   );
-  const cards = list.slice(page * STORAGE_PAGE, (page + 1) * STORAGE_PAGE).map((k) =>
+  const shownList = list.slice(page * STORAGE_PAGE, (page + 1) * STORAGE_PAGE);
+  const cards = shownList.map((k, at) =>
     kindrelCard(k, db, {
       key: `s-${k.uid}`,
       onPress: () => void host.open('kindrel', { uid: k.uid }),
       extra: [
-        button({
-          label: st('storage.withdraw'),
-          disabledReason: problem,
-          onPress: () => {
-            const r = model.withdraw(k.uid);
-            host.toast(r.ok ? st('storage.withdrawn') : r.error.text, r.ok ? 'success' : 'warn');
-          },
-        }),
+        keyed(
+          button({
+            label: st('storage.withdraw'),
+            disabledReason: problem,
+            onPress: () => {
+              st0.added = at;
+              const r = model.withdraw(k.uid);
+              if (!r.ok) st0.added = undefined;
+              host.toast(
+                r.ok
+                  ? st('storage.withdrawnNamed', { name: kindrelName(k, db), level: k.level })
+                  : r.error.text,
+                r.ok ? 'success' : 'warn',
+              );
+            },
+          }),
+          `add-${k.uid}`,
+        ),
         keyed(
           button({
             label: st('storage.swap'),
@@ -145,5 +167,16 @@ export function storageScreen(ctx: ScreenCtx): ScreenView {
       pager,
     ],
   });
-  return { el };
+  // After "Add to team" the focus goes to the card that took the added one's place (Enter opens its
+  // details, it adds nothing), or to the filters when none is left.
+  let focus: HTMLElement | undefined;
+  if (st0.added !== undefined) {
+    const next = shownList[Math.min(st0.added, shownList.length - 1)];
+    st0.added = undefined;
+    focus =
+      (next && el.querySelector<HTMLElement>(`[data-key="s-${CSS.escape(String(next.uid))}"]`)) ||
+      filters.querySelector<HTMLElement>('[data-kr-f]') ||
+      undefined;
+  }
+  return focus ? { el, focus } : { el };
 }

@@ -14,6 +14,7 @@ export * from './championship';
 export * from './common';
 export * from './factions';
 export * from './halls';
+export * from './plans';
 export * from './routes';
 export * from './story';
 

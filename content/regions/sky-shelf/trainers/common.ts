@@ -11,9 +11,25 @@
  */
 import type { RelLevel } from '../../../../src/contracts/bands';
 import type { BattleFormat } from '../../../../src/contracts/battle';
-import type { AreaId, ClassId, FactionId, FamilyId, FormId, TrainerId } from '../../../../src/contracts/ids';
+import type {
+  AreaId,
+  CallId,
+  ClassId,
+  FactionId,
+  FamilyId,
+  FormId,
+  ItemId,
+  MoveId,
+  TalentId,
+  TrainerId,
+} from '../../../../src/contracts/ids';
 import type { Provenance } from '../../../../src/contracts/provenance';
-import type { TeamMemberTemplate, TrainerDef, TrainerRole } from '../../../../src/contracts/trainer';
+import type {
+  TeamMemberTemplate,
+  TrainerDef,
+  TrainerPlan,
+  TrainerRole,
+} from '../../../../src/contracts/trainer';
 import { SKY_SHELF_AFTER_LINES } from './after';
 
 export const SKY_SHELF_TRAINER_PROVENANCE: Provenance = {
@@ -48,6 +64,31 @@ export function member(familyId: string, formOverride?: string, offset?: number)
   };
 }
 
+/**
+ * A member with an authored kit (track LEADERS-sky-shelf): the moves that carry the trainer's plan,
+ * and optionally a held item and talents. Moves must be in the form's learnset at or below the
+ * level the member fields when the region is first entered (k = 5); the region tests check it.
+ * The engine equips authored moves from kit tier 2 and held items from kit tier 3, which every
+ * leader reaches at k ≥ 5.
+ */
+export function kitted(
+  familyId: string,
+  moves: readonly string[],
+  o: { form?: string; item?: string; talents?: readonly string[]; offset?: number } = {},
+): TeamMemberTemplate {
+  return {
+    ...member(familyId, o.form, o.offset),
+    moves: moves.map((m) => m as MoveId),
+    ...(o.item !== undefined ? { heldItem: o.item as ItemId } : {}),
+    ...(o.talents !== undefined ? { talents: o.talents.map((t) => t as TalentId) } : {}),
+  };
+}
+
+/** Typed ids for plans. */
+export const fam = (id: string) => id as FamilyId;
+export const mv = (...ids: string[]) => ids.map((id) => id as MoveId);
+export const call = (id: string) => id as CallId;
+
 export interface TrainerSpec {
   id: string;
   name: string;
@@ -63,6 +104,8 @@ export interface TrainerSpec {
   classId?: string;
   archetype?: string;
   factionId?: FactionId;
+  /** The trainer's game plan (LEADERS-CORE's contract; track LEADERS-sky-shelf). */
+  plan?: TrainerPlan;
 }
 
 /** A Sky Shelf trainer definition from its spec. */
@@ -77,6 +120,7 @@ export function trainer(s: TrainerSpec): TrainerDef {
     storyPos: s.storyPos,
     ...(s.classId !== undefined ? { classId: s.classId as ClassId } : {}),
     aiProfile: s.aiProfile,
+    ...(s.plan !== undefined ? { plan: s.plan } : {}),
     team: { members: s.members, ...(s.archetype !== undefined ? { archetype: s.archetype } : {}) },
     format: s.format ?? 'singles',
     ...(s.factionId !== undefined ? { factionId: s.factionId } : {}),

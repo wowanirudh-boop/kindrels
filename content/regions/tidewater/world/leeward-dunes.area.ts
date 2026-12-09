@@ -54,6 +54,14 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'route-sign', x: 3, y: 9, text: 'Leeward Dunes. Soft sand slows the unshod.' },
     // Track ENTRY-tidewater: a traveller with tips.
     { kind: 'npc', id: 'dune-traveller', x: 6, y: 12, facing: 'down' },
+    // TOWNLIFE-tidewater: the sea reached this far once; the silt built the land since.
+    {
+      kind: 'sign',
+      id: 'old-marker',
+      x: 45,
+      y: 10,
+      text: 'An old channel marker, half buried. The delta mouth was here once, before the silt built the land.',
+    },
     // NPC-REGION: living NPCs and pickups (track NPC-REGION).
     pickup(20, 20, 'mending-salve', { qty: 2 }),
     pickup(58, 1, 'summit-orb', { hidden: true }),

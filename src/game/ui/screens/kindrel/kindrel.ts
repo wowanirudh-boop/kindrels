@@ -19,7 +19,7 @@ import type { ScreenCtx, ScreenView } from '../host';
 import { kindrelName, NICKNAME_MAX } from '../model';
 import { st } from '../strings';
 import { facts, regionMark, subhead } from '../widgets';
-import { edgeChecks } from './common';
+import { edgeChecks, epText } from './common';
 import { combosTab, movesTab } from './moves';
 import { talentsTab } from './talents';
 
@@ -100,8 +100,8 @@ function overviewTab(ctx: ScreenCtx, k: Kindrel): HTMLElement {
         subhead(st('kindrel.progress')),
         bar({ kind: 'xp', value: k.xpInLevel, max: xpToNext(k.level), numbers: true }),
         form.evolutions.length
-          ? bar({ kind: 'ep', value: k.ep, max: nextEp, numbers: true })
-          : h('p', { class: 'kr-muted' }, st('evo.final', { ep: k.ep })),
+          ? bar({ kind: 'ep', value: epText(k.ep), max: nextEp, numbers: true })
+          : h('p', { class: 'kr-muted' }, st('evo.final', { ep: epText(k.ep) })),
         facts([
           [
             st('kindrel.held'),
@@ -346,7 +346,22 @@ export function kindrelScreen(ctx: ScreenCtx): ScreenView {
       { id: 'record', label: st('kindrel.tab.record'), render: () => recordTab(ctx, k) },
     ],
   });
-  const el = screen({ title: name, onBack: () => ctx.close(), body: [header, tabEl] });
+  // Ready to evolve: an Evolve button in the header, in view at once (FIX-MENUS; playtest: the
+  // Overview's Evolve button sat below the fold and the keyboard could not scroll to it).
+  const evolveNow = ctx.model.canEvolve(k)
+    ? button({
+        label: st('evo.open'),
+        variant: 'primary',
+        onPress: () => void ctx.host.open('evolution', { uid: k.uid }),
+      })
+    : null;
+  if (evolveNow) evolveNow.dataset.key = 'evolve-top';
+  const el = screen({
+    title: name,
+    onBack: () => ctx.close(),
+    ...(evolveNow ? { actions: [evolveNow] } : {}),
+    body: [header, tabEl],
+  });
   el.dataset.uid = k.uid;
   const bar0 = el.querySelector<HTMLElement>('.kr-tabs__bar') ?? undefined;
   return { el, ...(bar0 ? { initial: bar0 } : {}) };

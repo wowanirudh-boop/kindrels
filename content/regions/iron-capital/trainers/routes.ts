@@ -10,6 +10,7 @@ import type { RelLevel } from '../../../../src/contracts/bands';
 import type { ClassId } from '../../../../src/contracts/ids';
 import type { TrainerDef } from '../../../../src/contracts/trainer';
 import { type AiProfile, CLASS, type MemberSpec, spot, type TrainerSpot, trainer } from './common';
+import { IRON_CAPITAL_ROUTE_TAGS } from './route-tags';
 
 /** One area's trainer placement: story position and band position for everyone in it. */
 export interface AreaPlacement {
@@ -66,7 +67,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       intro: 'New in the capital? The shift whistle means a battle. That was the whistle.',
       defeat: 'Fine. Clock in, clock out. Welcome to the Ward.',
       after: 'Cinder Gate has a tutor by the notice board. Ask her about Strong and Weak hits.',
-      at: [22, 15, 'left'],
+      at: [32, 18, 'left'],
     },
   ],
   'smelter-road': [
@@ -77,7 +78,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       cls: CLASS.warden,
       ai: 'defensive',
       team: ['lycespin', 'ignitad'],
-      intro: 'Careful on the ash. It is warmer than it looks.',
+      intro: 'The crier reads the draw notice at every post. Battle me before he starts again.',
       defeat: 'Hot ground, cool head. Good.',
       after: 'The ash is warmest by the vents. That is where the fire Kindrels nap.',
       at: [24, 9, 'down'],
@@ -115,7 +116,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       cls: CLASS.beastmaster,
       ai: 'aggressor',
       team: ['sedgejab', 'snugcheek'],
-      intro: 'Bale, stack, battle. In that order, every day.',
+      intro: 'The courier’s horn scattered my bales again. Bale, stack, battle. From the top.',
       defeat: 'Knocked over like a bad stack.',
       after: 'Grainhold is east. The co-op folk are kind to travellers.',
       at: [28, 15, 'down'],
@@ -255,7 +256,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       cls: CLASS.naturalist,
       ai: 'strategist',
       team: ['jotquoll', 'jetwisp'],
-      intro: 'I measure everything twice. Let me measure you once.',
+      intro: 'The Citadel convoy sank in the sand again. I measure everything twice. You, once.',
       defeat: 'Off by quite a lot.',
       after: 'My maps say Quarrytown is due east. My maps are always right.',
       at: [26, 13, 'right'],
@@ -284,7 +285,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       intro: 'Half the capital is built from this pit. Test the foundations.',
       defeat: 'Solid work. Yours, not mine.',
       after: 'Every stone in this town was cut by hand. Mine are the straight ones.',
-      at: [29, 7, 'down'],
+      at: [29, 7, 'left'],
     },
   ],
   'metro-concourse': [
@@ -336,7 +337,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       intro: 'Grind slow, grind fine. Let us see how fine you are.',
       defeat: 'Fine flour. Very fine.',
       after: 'Flour on the floor, battles on the mat. That is Grainhold.',
-      at: [31, 10, 'left'],
+      at: [40, 28, 'left'],
     },
   ],
   'old-quarter': [
@@ -361,7 +362,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       cls: CLASS.naturalist,
       ai: 'adaptive',
       team: ['tinsbill', 'cowlwhip'],
-      intro: 'The tide gives me an hour. You get half of it.',
+      intro: 'Fleet tenders own the channel at night. The tide gives me an hour. You get half.',
       defeat: 'The tide is turning anyway.',
       after: 'The quays out here hold more than shells. Look on each one.',
       at: [29, 17, 'down'],
@@ -402,7 +403,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       intro: 'Anything to declare? Your team, for instance.',
       defeat: 'Declared and cleared.',
       after: 'Nothing to declare? Good. Portwatch’s hall is past the docks.',
-      at: [32, 10, 'left'],
+      at: [24, 15, 'left'],
     },
   ],
   'sawmill-trail': [
@@ -425,7 +426,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       cls: CLASS.naturalist,
       ai: 'strategist',
       team: ['tickeen', 'sloethorn'],
-      intro: 'Every tree cut here is one we planted. We give back. Do you?',
+      intro: 'Ministry nets in our ferns now. Every tree here is one we planted. Do you give back?',
       defeat: 'You gave back plenty.',
       after: 'Forest Kindrels hide in the ferns. Canopy Orbs catch them best.',
       at: [27, 16, 'right'],
@@ -454,7 +455,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       intro: 'The kiln hall up the hill burns my charcoal. Warm up with me first.',
       defeat: 'You are warm enough. Go up.',
       after: 'Charcoal from these kilns heats half the city. Bring water moves.',
-      at: [14, 9, 'right'],
+      at: [13, 8, 'right'],
     },
   ],
   'deep-mines': [
@@ -502,8 +503,8 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       title: 'Pass ranger',
       cls: CLASS.warden,
       ai: 'defensive',
-      team: ['jamkit', 'twillow', 'lithgaze>lithglyph'],
-      intro: 'Nobody crosses in this weather without proving they can.',
+      team: ['jamkit', 'silkchime', 'lithgaze>lithglyph'],
+      intro: 'Depot patrols are up here hunting someone. Nobody crosses without proving they can.',
       defeat: 'You can. Go carefully.',
       after: 'The hatch on this pass drops into the bunkers. Go warm.',
       at: [18, 13, 'down'],
@@ -578,6 +579,9 @@ export const IRON_CAPITAL_ROUTE_TRAINERS: readonly TrainerDef[] = IRON_CAPITAL_T
       intro: t.intro,
       defeat: t.defeat,
       ...(t.after ? { after: t.after } : {}),
+      ...(IRON_CAPITAL_ROUTE_TAGS[trainerIdOf(a.area, t.id)]
+        ? { plan: IRON_CAPITAL_ROUTE_TAGS[trainerIdOf(a.area, t.id)] }
+        : {}),
     }),
   ),
 );

@@ -246,7 +246,7 @@ const ROWS: readonly RouteRow[] = [
     area: 'cloudwood',
     at: [20, 20, 'left'],
     rel: [230, 250],
-    team: ['flitglow', 'fifecada'],
+    team: ['fanemoth', 'fifecada'],
     aiProfile: 'opportunist',
     intro: 'You scared off a very rare one. You owe me a battle.',
     defeat: 'Debt paid.',
