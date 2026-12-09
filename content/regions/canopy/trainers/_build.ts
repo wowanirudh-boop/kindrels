@@ -16,7 +16,12 @@ import type {
   TalentId,
   TrainerId,
 } from '../../../../src/contracts/ids';
-import type { TeamMemberTemplate, TrainerDef, TrainerRole } from '../../../../src/contracts/trainer';
+import type {
+  TeamMemberTemplate,
+  TrainerDef,
+  TrainerPlan,
+  TrainerRole,
+} from '../../../../src/contracts/trainer';
 
 export const REGION: RegionId = 'canopy';
 
@@ -73,6 +78,8 @@ export interface TrainerSpec {
   format?: BattleFormat;
   faction?: string;
   archetype?: string;
+  /** The game plan the AI plays (LEADERS-CORE's `TrainerPlan`; track LEADERS-canopy). */
+  plan?: TrainerPlan;
 }
 
 export function trainer(s: TrainerSpec): TrainerDef {
@@ -86,6 +93,7 @@ export function trainer(s: TrainerSpec): TrainerDef {
     storyPos: s.story,
     classId: s.cls as ClassId,
     aiProfile: s.ai,
+    ...(s.plan !== undefined ? { plan: s.plan } : {}),
     team: { members: s.team, ...(s.archetype !== undefined ? { archetype: s.archetype } : {}) },
     format: s.format ?? 'singles',
     ...(s.faction !== undefined ? { factionId: s.faction as FactionId } : {}),
