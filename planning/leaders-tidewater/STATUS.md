@@ -13,6 +13,53 @@ Plan and per-leader design: [PLAN.md](PLAN.md). Decisions: `planning/DECISIONS.m
 - **Hall trials** (`content/regions/tidewater/world/hall-trials.ts`): a trial guide inside each hall door explains the master's plan and asks how to beat it; the right answer sets `tidewater-trial-<area>-passed`. One import and one spread in `world/scripts.ts`; one NPC object per hall area file. The hall trainers' lines now name a piece of the counter.
 - **Skill-gap harness of this track** (`tests/sim/regions/tidewater/skillgap.ts`) and a CI pin (`skillgap.test.ts`); LEADERS-CORE's harness used for the final numbers below.
 
+## Hard and Master content (GDD v0.76, owner decision, 2026-12-09)
+
+Merged `claude/integ-w38` (4a7f31c5: the `difficulties` contract on trainers and team members). Content: `content/regions/tidewater/trainers/difficulty.ts`; checks: `tests/sim/regions/tidewater/difficulty.test.ts`.
+
+**Not live yet.** The engine does not filter by `difficulties` until DIFFICULTY's milestone 1, so a tagged member would also be fielded on Casual and Normal. The content is applied only when `TIDEWATER_DIFFICULTY_CONTENT_LIVE` (in `difficulty.ts`) is true; it is false. Casual and Normal are unchanged: every authored team and the trainer list are as before. The Hard and Master trainers are behind a function (`tidewaterHardTrainers()`), because the campaign reads every trainer-shaped value a region module exports. **When milestone 1 lands: set the switch to true, run DIFFICULTY's per-difficulty size and content-only checks, adjust the trainer count to its table, and unpin Tidewater.**
+
+The tests apply the content and filter it by difficulty as the contract says (a filtered-out member leaves no gap: the alternate takes its base member's place in the order, so its level is the base member's on the ladder). They check: the Casual and Normal view equals today's teams exactly; Hard masters field 6, 6, 6, 6, 8, 8 and Master 8; the lieutenant and champion keep their size; one to three alternates per leader, never a plan member, each sharing a type with what it replaces; every difficulty's team builds, with every authored move learnable at the member's level (k 0, 1, 4); the Hard and Master trainers stand on open, free tiles with catalog-safe families; and Tidewater stays within its repetition baseline (70 overlapping teams) and every family under its cap, with all of this content counted.
+
+### Alternates (authored member on Casual and Normal → stronger member on Hard and Master)
+
+| Leader | Alternates | Why stronger |
+|---|---|---|
+| Garrow (hall 1) | bobspin → brewdash | water; base total 342 → 351 at stage 1 |
+| Vane (hall 2) | bilgewig → brookskip (keeps Hold Fast, the second guard) | bug; 439 → 516 |
+| Pask (hall 3) | tinsbill → conduray; flitglow → beamwhelk | electric 492 → 507; light 425 → 516 |
+| Quayle (hall 4) | bowreed → brookskip (keeps Silk Snare and Hold Fast); bilgewig → nivisnout | bug 415 → 516; bug 439 → 514 |
+| Kerrow (hall 5) | cobblecalf → beamwhelk | rock-side wall; 501 → 516 |
+| Wickett (hall 6) | roastork → cindrime | fire; 481 → 521 |
+| Teague (lieutenant) | coronip → chimarrow (keeps the poison set); bitternook → cowlwhip | poison 499 → 502; dark 496 → 509 |
+| Sallow (champion) | bowreed → bilgewig; brazflit → boilcalf | bug 515 → 539; fire 513 → 517 |
+
+No plan had to refuse an alternate: every leader has at least one non-core member.
+
+### Extra members (halls 1–4)
+
+| Master | Hard (`hard`, `master`) | Master only |
+|---|---|---|
+| Garrow | usnipede, elmsprig, bowreed (→ 6) | boughkin, brookskip (→ 8) |
+| Vane | bellowpip, brawlkin, bristlepig (→ 6) | crestwyrm, cirrip (→ 8) |
+| Pask | (already 6) | aurapuff, cuspecter (→ 8) |
+| Quayle | (already 6) | brazflit, usnipede (→ 8) |
+
+### Hard- and Master-only route trainers (three Kindrels each)
+
+An estimate until DIFFICULTY's per-hall table lands: one before halls 3 and 4, two before halls 5 and 6.
+
+| Trainer | Before | Where | Team |
+|---|---|---|---|
+| Sabine, night trader | hall 3 (Lantern Market) | Lantern Market (19, 4) | chasmole, conduray, bloomote |
+| Oren, pan foreman | hall 4 (Saltreach) | Saltreach (19, 26) | cindrime, cloakit, bogwhelp |
+| Ailsa, cliff warden | hall 5 (Headwater) | Headwater Pass (31, 13) | clackpip, cogwhorl, boughkin |
+| Dunstan, sluice mechanic | hall 5 (Headwater) | Headwater Pass (33, 27) | eavehang, ridgetusk, aurapuff |
+| Maren, vent watcher | hall 6 (Cinderfen) | Cinderfen (23, 17) | bonfox, crestwyrm, tombcarp |
+| Ivo, tube runner | hall 6 (Cinderfen) | Steamvent Tubes (9, 17) | cuspecter, thrasaur, boughkin |
+
+None of them repeats another Tidewater team (each shares at most one family with any team, none with a two-member team).
+
 ## Hall masters grow through the region: 3, 3, 6, 6, 8, 8 (GDD v0.72, owner decision, 2026-12-09)
 
 Merged `claude/integ-w37` (00d327fb). v0.72 replaces v0.71's eight. Tidewater's masters now field, in hall order:
@@ -127,6 +174,8 @@ Random team for every player. This track's harness, party 8, 60 runs (masher / e
 - **Hall 1's signature mechanic:** Garrow keeps a real speed-control plan (Tide Pull, Sticky Sap, Burnish); see the table for the targets.
 
 ## Checks
+
+- After v0.76 content (not live): `npm run check` exit 0, 357 files, 5,811 tests passed, 46 expected fail, 14 skipped. The halls engine region check passes again (`integ-w38` lowered the master minimum).
 
 - After v0.72 (3, 3, 6, 6, 8, 8): typecheck, layers, purity and namescan pass. Vitest: 355 files, 1 failed, 5,771 passed, 47 expected fail, 14 skipped; the one failure is the halls engine region check (`HALL_LEADER_TEAM_MIN` still 4, see above). `npm run check`'s lint step fails on the formatting of `tests/sim/trainers/hall-masters-eight.test.ts` as it arrived from `integ-w37` (LEADERS-CORE's file, left untouched). No-grind: 6 of 6 pass.
 

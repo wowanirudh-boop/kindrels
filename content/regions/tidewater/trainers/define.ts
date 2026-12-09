@@ -19,6 +19,7 @@ import type {
 } from '../../../../src/contracts/ids';
 import type { Provenance } from '../../../../src/contracts/provenance';
 import type {
+  Difficulty,
   TeamMemberTemplate,
   TrainerDef,
   TrainerPlan,
@@ -68,12 +69,15 @@ export interface MemberSpec {
    * learns by its k = 0 level, or a manual could teach it then (the player's own rule).
    */
   moves?: readonly string[];
+  /** Owner decision v0.76: the difficulties the member is fielded on (absent: all). */
+  difficulties?: readonly Difficulty[];
 }
 
 /**
  * Member shorthand: `'boughkin'`, or `'tarnewtle>tarwarden'` to pin the form, `@item` for a held
  * item, `~-60` for a level offset in per mille of the band (track T25c), and `:move,move` for
- * authored moves (track LEADERS-tidewater), always last.
+ * authored moves (track LEADERS-tidewater), then `|hard,master` for the difficulties the member
+ * is fielded on (GDD v0.76), always last.
  */
 export type Member = string | MemberSpec;
 
@@ -81,7 +85,8 @@ function member(m: Member): TeamMemberTemplate {
   const spec: MemberSpec =
     typeof m === 'string'
       ? (() => {
-          const [spec = '', moves] = m.split(':');
+          const [full = '', diffs] = m.split('|');
+          const [spec = '', moves] = full.split(':');
           const [body = '', off] = spec.split('~');
           const [head = '', item] = body.split('@');
           const [family = '', form] = head.split('>');
@@ -91,6 +96,7 @@ function member(m: Member): TeamMemberTemplate {
             ...(item ? { item } : {}),
             ...(off ? { offset: Number(off) } : {}),
             ...(moves ? { moves: moves.split(',') } : {}),
+            ...(diffs ? { difficulties: diffs.split(',') as Difficulty[] } : {}),
           };
         })()
       : m;
@@ -100,6 +106,7 @@ function member(m: Member): TeamMemberTemplate {
     ...(spec.item ? { heldItem: spec.item as ItemId } : {}),
     ...(spec.offset ? { offset: spec.offset } : {}),
     ...(spec.moves ? { moves: spec.moves.map((x) => x as MoveId) } : {}),
+    ...(spec.difficulties ? { difficulties: [...spec.difficulties] } : {}),
   };
 }
 
@@ -121,6 +128,8 @@ export interface TrainerSpec {
   archetype?: string;
   /** The game plan (track LEADERS-CORE's contract), written by LEADERS-tidewater for the leaders. */
   plan?: TrainerPlan;
+  /** Owner decision v0.76: the difficulties the trainer exists on (absent: all). */
+  difficulties?: readonly Difficulty[];
   factionId?: string;
   at?: [area: string, x: number, y: number, facing: Facing];
 }
@@ -143,6 +152,7 @@ export function trainer(s: TrainerSpec): TrainerSpot {
       ...(s.archetype ? { archetype: s.archetype } : {}),
     },
     format: s.format ?? 'singles',
+    ...(s.difficulties ? { difficulties: [...s.difficulties] } : {}),
     ...(s.factionId ? { factionId: s.factionId as FactionId } : {}),
     intro: [s.intro],
     defeat: [s.defeat],
