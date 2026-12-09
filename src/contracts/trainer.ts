@@ -65,6 +65,13 @@ export interface TeamMemberTemplate {
   heldItem?: ItemId;
   /** Level offset in per mille of the band, added to the trainer's position. */
   offset?: number;
+  /**
+   * Owner decision v0.76: the member is fielded only on these difficulties (absent: every
+   * difficulty). A stronger alternate on Hard and Master is two members, one with
+   * `['casual', 'normal']` and one with `['hard', 'master']`; a master's extra members for the
+   * bigger Hard and Master teams carry `['hard', 'master']` or `['master']`.
+   */
+  difficulties?: Difficulty[];
 }
 
 export interface TeamTemplate {
@@ -190,6 +197,11 @@ export interface TrainerDef {
   /** The trainer's game plan (track LEADERS-CORE); absent: the profile alone. */
   plan?: TrainerPlan;
   team: TeamTemplate;
+  /**
+   * Owner decision v0.76: the trainer exists only on these difficulties (absent: every
+   * difficulty). Hard- and Master-only trainers bring a non-grinding player to level there.
+   */
+  difficulties?: Difficulty[];
   format: BattleFormat;
   factionId?: FactionId;
   rivalId?: RivalId;
