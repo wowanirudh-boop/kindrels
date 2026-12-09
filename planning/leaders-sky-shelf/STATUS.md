@@ -33,7 +33,48 @@ because this track uses its `TrainerPlan` contract and skill-gap harness). Plan:
   `skill-gap.test.ts` (owner targets, CI-sized), `tests/e2e/world/sky-shelf-trials.spec.ts`
   (talk to the Starstone guide, wrong answer explained, all three projects).
 
-## Results: current convention (integrator ruling; branch merged with integ-w35)
+## Hall masters at eight (owner decision, GDD v0.71; branch at integ-w37 7b6d0714)
+
+Every hall master now fields eight; levels, plans and leads are unchanged, and each added member
+fits its plan and hall type with moves its form already learns at k = 5:
+
+| Master | Plan | Added (all under the family cap) |
+|---|---|---|
+| Orla | weather | Heedkit, Rusefist, Hailcub (astra hitters for the Starfall turns) |
+| Ilka | speedControl | Peachflit, Uplume (wind riders), Plasmeda (paralysis and Jolt Dash priority) |
+| Aldo | setupSweeper | Ponderlet and Ulushroud (Calm Focus), Lindhelm (Plate Up, Bulwark), Cuspecter |
+| Marit | combo (doubles) | Rheostorm, Pugstilt, Pyrepray, Lazepup |
+| Wyn | pivot | Jaspermaw, Ponderlet, Rheostorm (dragon strikers), Cuspecter (second metal wall) |
+
+Lockantler was tried for Aldo but is at its game-wide cap; Lindhelm took the slot. Sky Shelf's
+overlap count stays 68 (baseline 69, unchanged); no family is over its cap. LEADERS-CORE's
+"masters field eight" pin is not on this base yet, so there was no Sky Shelf pin to remove.
+
+**Re-measured** (party-8 convention, k = 5, 30 battles, seed 20261209; not tuned afterwards):
+
+| Leader | masher (random 8) | tier 4 (counter 8) | curve expert (8, tier 3) |
+|---|---:|---:|---:|
+| Orla (hall 1) | **0.10** (≤ 0.50) | **1.00** (≥ 0.80) | 0.67 ✗ |
+| Ilka | **0.03** | **0.97** | 0.20 ✗ |
+| Aldo | **0.00** | 0.00 ✗ | 0.07 ✗ |
+| Marit | **0.00** | 0.03 ✗ | 0.00 ✗ |
+| Wyn | **0.03** | 0.08 ✗ | 0.23 ✗ |
+| Liesl, Strand, Brask, Aurel | unchanged: 0.50, 0.77, 0.80, 0.33 ✗ | unchanged: 1.00 | — |
+
+- **The masher target is now met by all five hall masters** (it is still open for the three faction
+  bosses and the champion, whose teams did not change). Those five rows are plain tests again.
+- **Tier 4 with a counter-picked eight now loses to Aldo, Marit and Wyn** (0.00, 0.03, 0.08), and
+  **curve1's expert band (≥ 0.87) fails for every hall** (0.00–0.67). At eight against eight on equal
+  levels, the later masters' bulky set-up, combo and pivot cores simply outlast the player. All are
+  pinned with `it.fails` in `skill-gap.test.ts`; nothing was tuned (no levels, items or extra members),
+  as instructed. Bringing these back means choosing lighter eighth members or retuning the AI's plan
+  play, which is a balance call for the owner and LEADERS-CORE.
+- `tests/sim/no-grind/no-grind.test.ts`: passes; Masterful stays 42 of 47 (all five Sky Shelf halls
+  Masterful). Arrival levels do not depend on the masters' team size, so it did not move.
+- `npm run check`: 350 files green (5751 passed, 31 expected failures). `sky-shelf-trials.spec.ts`
+  after `npm run build:e2e`: 3 of 3 passed (desktop, phone-portrait, phone-landscape).
+
+## Before v0.71: masters of 4–6 (integrator convention; branch merged with integ-w35)
 
 Party of 8; the masher plays a **random** team, tier 4 a **counter-picked** team (best type
 matchups from the regions played; for a hall master, its own region's families). Hall 1 targets:

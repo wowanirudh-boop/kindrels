@@ -29,6 +29,8 @@ Baseline (this track's harness, 8 runs per cell, band level; masher = AI tier 1,
 
 ## The plans
 
+**v0.71 (owner decision 2026-12-09): every master fields eight.** The teams below are the pre-v0.71 cores; the members added to reach eight, and their roles, are in STATUS.md.
+
 Archetypes in First Wilds: status stall, entry hazards, speed control, weather, set-up sweeper (the halls), layered doctrine (the faction boss) and pivot-and-Calls (the champion). No two halls share a plan. Across the eight regions, the other LEADERS tracks pick their own; this region covers five of the owner's list for halls, and the finale and the champion add pivoting, Calls and doubles synergy. Each plan is written so today's AI plays it: four authored moves per member (only moves the form learns by its level), an AI profile that values the plan's moves, and lower levels than before where the plan carries the threat.
 
 ### Elder Imre Vaskel, Emberroot (fire, singles): status stall

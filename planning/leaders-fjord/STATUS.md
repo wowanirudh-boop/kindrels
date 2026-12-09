@@ -178,3 +178,63 @@ All six are now inside the band.
 - **The masher still beats every hall (50–100%)** with a random team of 8, against masters of 4–6 at the same level.
 - **Held items moved the masher by about 8 points** and cut the expert's margin, so they were reverted. They are numbers, not a plan.
 - **Closing the masher gap without leaving the expert band** needs either smaller player parties at the hall (the hall rule) or more AI plan depth. An integrator or owner ruling is needed.
+
+## Hall masters field eight (owner decision, GDD v0.71; integrator 2026-12-09)
+
+Base: `claude/integ-w37` at 7b6d0714. My branch is a fast-forward of it (no force-push).
+
+### The eight
+
+Every Fjord hall master now fields exactly eight Kindrels, and the test in `leaders.test.ts` checks it.
+
+- **What is unchanged:**
+  - levels (`relLevel`);
+  - the lead, the win condition and every key member and move of each plan.
+- **How the new members get their moves:** the level moveset, plus the plan's key moves where the form learns them (`planKitMoves`). No held items were added.
+- **How they were chosen:** each fits the hall's plan and type, and each family stays under the cap of 12.
+- **Repetition:** Fjord's overlap count stays at its baseline of 72, and the family caps hold (`repetition.test.ts`).
+
+| Hall | Plan | Added |
+|---|---|---|
+| Harrowhaven | rain | Nacrab (Water/Rock, Rain Chant), Newtflick (Water/Ghost), Eiderpuff (Ice/Air), Hoarsprig (Ice) |
+| Pinecrest | stall | Inkwisp, Jinxnip, Limbopus (Ghost), Quobwrack (Grass; sleep, heals) |
+| Windroost | speed | Tizzhawk, Lullmoth, Aerosilk (fliers with Favouring Wind) |
+| Beaconholm | hazards and walls | Clackpip, Cogwhorl (Metal walls), Cragpup (Rock, Shard Scatter) |
+| Steamholt | Kindle sweeper | Knotnymph (Kindle, Furnace Breath), Quagback (Terra; Fire moves) |
+| Northsound | doubles | Lunswell (Water), Quidstorm (Normal), Foliscythe (Air/Grass, immune to Fault Line) |
+
+- **Steamholt:** no Fire family has room under the family cap (Charlug 27, Oasthatch 21, Logcub 17). The two additions carry Fire moves, and Knotnymph also carries Kindle.
+
+### Measured
+
+Settings: LEADERS-CORE harness, party of 8, k = 3, 30 battles per row, seed 20261209.
+
+| Leader | Masher, random (≤ 25%; hall 1 ≤ 50%) | Tier 4, counter-picked (≥ 70%; hall 1 ≥ 80%) | Curve expert, tier 3, party of 8 (≥ 87%) |
+|---|---:|---:|---:|
+| Sigrun Vale (hall 1) | 60% ✗ | 100% ✓ | 100% ✓ |
+| Halvard Mott | 13% ✓ | 93% ✓ | 27% ✗ |
+| Brynja Fell | 3% ✓ | 97% ✓ | 7% ✗ |
+| Torvald Rask | 33% ✗ | 100% ✓ | 43% ✗ |
+| Ottilie Brann | 23% ✓ | 37% ✗ | 43% ✗ |
+| Jens and Maren Arvik | 0% ✓ | 57% ✗ | 13% ✗ |
+| Tamsin Hale | 20% ✓ | 97% ✓ | n/a |
+| Ragna Solberg (champion) | 3% ✓ | 33% ✗ (champion8 wins the conflict) | n/a |
+
+**What moved:**
+- **Eight members fixed the masher side,** as expected: it is now met at six of eight leaders (before: one).
+- **Both skill targets (masher and tier 4) are met at Pinecrest, Windroost and Hale.**
+- **The curve's expert** (tier 3, a random party of 8) now falls below curve1's 87% band at five of six halls. Before the change it was 87–100% at every hall.
+  - The curve band was set when masters fielded 4–6.
+  - The owner's decision makes every hall an even fight of eight on eight at the same level. A random team at tier 3 now loses most of them.
+  - Per the integrator's rule, I did not offset this with levels, items or members. Whether curve1's 87% band still applies to an eight-on-eight hall is a question for the integrator or the owner.
+
+**Pinned:** every miss is an `it.fails` row in `tests/sim/regions/fjord/skill-gap-*.test.ts`, with the ids listed in `skillGapRows.ts`. A row that starts to pass fails its `it.fails`; move its id to the meeting list.
+
+**Other checks:**
+- `tests/sim/no-grind/no-grind.test.ts` passes, with Masterful at 42 of 47, the same as without this change.
+- champion8 passes.
+- First-time player at k = 0, Fjord first: hall 1 won within two tries 97%, first try 78%. Before this change it was 97% / 88%.
+  - The first-leg cut still fields three Kindrels.
+  - It now picks from eight, keeping the ace and the hall's type, so the three can be stronger.
+  - Still inside curve1's target of 87–100% within two tries.
+- LEADERS-CORE's shared "every master fields eight" check has not landed on this base, so there was no Fjord pin to remove. The region test checks eight in the meantime.
