@@ -1026,7 +1026,7 @@ function initSide(setup: BattleSetup, side: SideId, activePerSide: number): Side
     side,
     active: Array.from({ length: activePerSide }, () => null),
     switches: 0,
-    cp: setup.rules.cp.start,
+    cp: Math.min(setup.rules.cp.max, setup.rules.cp.start + Math.max(0, setup.sides[side].cpBonus ?? 0)),
     ...(setup.sides[side].owners ? { owners: [...(setup.sides[side].owners as number[])] } : {}),
     roster: setup.sides[side].roster.map((bk, rosterIndex) => {
       const k = structuredClone(bk);

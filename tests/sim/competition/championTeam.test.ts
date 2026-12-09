@@ -11,6 +11,7 @@ import type { TrainerDef } from '../../../src/contracts/trainer';
 import {
   CHAMPION_ADDED_OFFSET,
   CHAMPION_EXTRA_SPREAD_PER_MILLE,
+  CHAMPION_PLAN_CORE_MAX,
   CHAMPION_SPREAD_FLOOR,
   championIdentity,
   championOfEight,
@@ -119,6 +120,20 @@ describe('championSpread (v4 balance)', () => {
     expect(out[2]?.offset).toBe(100);
     expect(out[0]?.offset).toBe(-90); // rank 1
     expect(out[1]?.offset).toBe(-180); // rank 2
+  });
+
+  test('the plan core (lead and win condition, at most coreMax) keeps its authored position', () => {
+    const d = def(['a', 'b', 'c', 'd', 'e']);
+    d.plan = { archetype: 'weather', lead: 'c' as never, winCondition: ['e', 'd'] as never };
+    const three = championSpread(d, 5, 90, 0, 300).team.members;
+    expect(three[1]?.offset).toBe(-90);
+    expect(three[2]?.offset).toBeUndefined();
+    expect(three[3]?.offset).toBeUndefined();
+    expect(three[4]?.offset).toBeUndefined();
+    const one = championSpread(d, 5, 90, 0, 300, 1).team.members;
+    expect(one[2]?.offset).toBeUndefined();
+    expect(one[4]?.offset).toBe(-360);
+    expect(CHAMPION_PLAN_CORE_MAX).toBe(3);
   });
 
   test('the shipped values', () => {

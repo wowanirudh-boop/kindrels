@@ -141,7 +141,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = [
     story: H2.story,
     ai: 'comboSpecialist',
     format: 'doubles',
-    team: ['bellowpip', 'charlug'],
+    team: ['bellowpip', 'axomere'],
     intro: 'Two at once. Like millstones.',
     defeat: 'Ground down. Fair enough.',
     after: 'One of the twins always holds fast. Hit the other one.',

@@ -249,6 +249,7 @@ function trainerSide(
     controllers: [controller],
     callIds: team.callIds,
     items: team.items,
+    ...(team.cpBonus ? { cpBonus: team.cpBonus } : {}),
     ...(team.classId !== undefined ? { classId: team.classId } : {}),
   };
   const agent = () =>

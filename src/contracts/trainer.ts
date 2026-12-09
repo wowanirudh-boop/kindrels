@@ -145,6 +145,35 @@ export interface TrainerPlan {
   counter?: string;
 }
 
+/**
+ * Roles that carry a full plan (win condition, switch rule, key Calls and combos). Every other
+ * role (route and hall trainers, story trainers, faction grunts, bracket entrants) may carry a
+ * light **plan tag**: a `TrainerPlan` with only `PLAN_TAG_FIELDS`, so each route trainer can show one
+ * trick (SKILL-AUDIT fix 1b). The validator in `tests/sim/ai/plan-content.test.ts` enforces it.
+ */
+export const PLAN_BOSS_ROLES: readonly TrainerRole[] = [
+  'hallMaster',
+  'factionAdmin',
+  'factionLeader',
+  'councillor',
+  'champion',
+  'rival',
+];
+/** The fields a plan tag (a non-boss trainer's plan) may use. */
+export const PLAN_TAG_FIELDS = ['archetype', 'lead', 'keyMoves', 'counter'] as const;
+/**
+ * The fields a hall trial trainer's plan may use (integrator ruling, 2026-12-09): a hall's own
+ * trainers preview their master's mechanic (the owner-approved "hall trials teach the counter"),
+ * so they may add `winCondition`, `setupStages` and `switchRule` to the tag fields. Key Calls and
+ * combos stay boss-only.
+ */
+export const PLAN_HALL_TRIAL_FIELDS = [
+  ...PLAN_TAG_FIELDS,
+  'winCondition',
+  'setupStages',
+  'switchRule',
+] as const;
+
 export interface TrainerDef {
   id: TrainerId;
   name: string;
