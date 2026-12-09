@@ -1,4 +1,7 @@
 /**
+ * Owner decision v0.74: the three advanced regions field eight at every hall; the ladder below is
+ * for the five standard regions.
+ *
  * Owner decision v0.72 (GDD §17, 2026-12-09): within each region, in the region's hall order
  * (`RegionDef.hallIds`, never the order of `pack.halls`), hall masters field 3, 3, 6, 6, 8, 8
  * Kindrels, and every hall past the sixth fields eight (`hallMasterTeamSize`). Levels stay on the
@@ -27,7 +30,10 @@ const ctx = { k: 1, band: bandFor(1), difficulty: 'normal' as const, saveSeed: 1
 
 describe('hall masters grow 3, 3, 6, 6, 8, 8 within each region (v0.72)', () => {
   it('the ladder', () => {
-    expect([0, 1, 2, 3, 4, 5, 6, 7].map(hallMasterTeamSize)).toEqual([3, 3, 6, 6, 8, 8, 8, 8]);
+    expect([0, 1, 2, 3, 4, 5, 6, 7].map((p) => hallMasterTeamSize(p))).toEqual([3, 3, 6, 6, 8, 8, 8, 8]);
+    expect([0, 1, 2, 3, 4, 5, 6].map((p) => hallMasterTeamSize(p, 'advanced'))).toEqual([
+      8, 8, 8, 8, 8, 8, 8,
+    ]);
     expect(HALL_LEADER_TEAM_MIN).toBe(3);
     expect(HALL_LEADER_TEAM_MAX).toBe(8);
   });
@@ -43,7 +49,7 @@ describe('hall masters grow 3, 3, 6, 6, 8, 8 within each region (v0.72)', () => 
         if (!h) throw new Error(`${pack.id}: hall ${hallId} in the order but not defined`);
         const master = pack.trainers.find((t) => t.id === h.hallMasterId);
         if (!master) throw new Error(`${h.id}: no master ${h.hallMasterId}`);
-        const want = hallMasterTeamSize(pos);
+        const want = hallMasterTeamSize(pos, pack.def.tier);
         const authored = master.team.members.length;
         const built = buildNpcTeam(master, ctx, { db: CONTENT }).kindrels.length;
         if (authored !== want || built !== want)

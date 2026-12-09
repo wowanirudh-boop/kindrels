@@ -27,7 +27,8 @@
  *
  * Targets: masher on the random team ≤ 0.25, tier 4 on the counter team ≥ 0.70
  * (`SKILL_GAP_TARGETS`); hall 1 of each region ≤ 0.50 and ≥ 0.80 (`SKILL_GAP_TARGETS_HALL1`).
- * Owner decision v0.73: halls 1–2 are easy openers, so against a three-member master (the
+ * Owner decision v0.73 (standard regions; v0.74 gives advanced regions eight at every hall):
+ * halls 1–2 are easy openers, so against a three-member master (the
  * result's `foeSize` under `MASHER_TARGET_MIN_FOE`) the masher target does not apply; tier 4's
  * does. `meetsTargets(result, hall1)` checks them; `overLevelGain(result)` reports what +5 levels bought
  * the masher (random team). The champion pins (`champion8.test.ts`, tier 3, party 8) are a
