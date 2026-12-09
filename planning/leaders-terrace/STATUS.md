@@ -117,3 +117,8 @@ Run at k = 1 (the band the balance harness plays the Terrace at), 24 paired batt
 4. **Weather and hazard moves arrive late.** Sun Call, Thread Trap and Hollowing Gaze are not learned by k = 4. The Cinder and Icefall plans rely on the hall weather and Shard Scatter instead.
 5. **Hold Fast.** Both the NPC and the tier-4 player overuse Hold Fast (hundreds of uses per few battles in traces). Plans here avoid it as a key move except for Ropehang. That is for the AI owner.
 6. **The council** was left to LEADERS-CORE (its plans apply to the Terrace council unchanged).
+
+`npm run check` on the v0.72 head: lint, layers, purity and name scan pass. Tests: 5765 passed, 47 expected failures, 3 failed:
+- `tests/sim/no-grind/no-grind.test.ts`: Saltstair arrives 1 level over the Solid limit (above).
+- `tests/sim/regions/terrace/validators.test.ts` ("pass the engine's hall rules"): `HALL_LEADER_TEAM_MIN` is still 4 for the 3-member masters (above; LEADERS-CORE asked).
+- `tools/budget/budget.test.ts` ("meets the transfer budgets"): times out at 5 s in this container, alone as well. That test is not touched by this track and reads no Terrace data.
