@@ -24,9 +24,7 @@ const PINNED = new Set<string>([
   'terrace',
   'starwell',
   'canopy',
-  'sky-shelf',
   'iron-capital',
-  'first-wilds',
 ]);
 
 describe('hall masters field eight (v0.71)', () => {
