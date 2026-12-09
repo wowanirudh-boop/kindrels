@@ -29,7 +29,12 @@ import type { AreaId, ClassId, FormId, HallId, RivalId } from '../../../../src/c
 import type { TrainerDef } from '../../../../src/contracts/trainer';
 import { isArchetype } from '../../../../src/engine/ai/profiles';
 import { prizeFor } from '../../../../src/engine/economy/prizes';
-import { doctrineCtx, type FactionDoctrine, validateRegionHalls } from '../../../../src/engine/halls';
+import {
+  doctrineCtx,
+  type FactionDoctrine,
+  HALL_LEADER_TEAM_MIN,
+  validateRegionHalls,
+} from '../../../../src/engine/halls';
 import { npcStage } from '../../../../src/engine/scaling';
 import { TILE_FLAGS } from '../../../../src/engine/world/format';
 import { floodFill } from '../../../../src/engine/world/validate';
@@ -163,7 +168,19 @@ describe('First Wilds halls', () => {
 
   it('passes the hall engine’s validator with the owner’s count of five', () => {
     expect(FIRST_WILDS_REGION_WITH_HALLS.hallIds).toEqual(FIRST_WILDS_HALL_IDS);
-    expect(validateRegionHalls(FIRST_WILDS_REGION_WITH_HALLS, halls, FIRST_WILDS_TRAINER_MAP)).toEqual([]);
+    // GDD v0.72 (owner decision 2026-12-09): the first two masters field three. The hall engine's
+    // floor (`HALL_LEADER_TEAM_MIN`, LEADERS-CORE's) is still four, so exactly those two halls are
+    // reported until it drops to three; then nothing may be reported, as before.
+    const expected =
+      HALL_LEADER_TEAM_MIN > 3
+        ? ['first-wilds-emberroot', 'first-wilds-stonecircle'].map((id) => ({
+            code: 'leaderTeamSize',
+            message: `hall ${id} leader fields 3`,
+          }))
+        : [];
+    expect(validateRegionHalls(FIRST_WILDS_REGION_WITH_HALLS, halls, FIRST_WILDS_TRAINER_MAP)).toEqual(
+      expected,
+    );
     expect(FIRST_WILDS_HALL_IDS).toHaveLength(5);
   });
 
