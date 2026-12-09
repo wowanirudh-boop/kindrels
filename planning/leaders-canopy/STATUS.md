@@ -1,48 +1,57 @@
 # LEADERS-canopy: status
 
-Branch `claude/leaders-canopy`, merged with `claude/integ-w35`. (`claude/leaders-canopy-w33` is a superseded copy built on integ-w33; ignore it.) Plan and baseline: [PLAN.md](PLAN.md).
+Branch `claude/leaders-canopy`, merged with `claude/integ-w37` (00d327fb, includes GDD v0.72: hall masters 3, 3, 6, 6, 8, 8). (`claude/leaders-canopy-w33` is a superseded copy; ignore it.) Plan and baseline: [PLAN.md](PLAN.md).
 
 - [x] PLAN.md: baseline measured with LEADERS-CORE's harness, eight distinct plans.
-- [x] Teams: six hall masters, Chief Surveyor Hask and the champion carry a `TrainerPlan`, pinned moves, order, profile and, where needed, offsets. Every hall trainer carries one piece of its master's plan (18 junior plans); each survey guard leans on one Call.
+- [x] Teams: six hall masters, Chief Surveyor Hask and the champion carry a `TrainerPlan`, pinned moves, order and profile; hall masters field 3, 3, 6, 6, 8, 8 in hall order (GDD v0.72) and Chief Hask eight, with no level offsets. Every hall trainer carries one piece of its master's plan (18 junior plans); each survey guard leans on one Call.
 - [x] Hall trials: `content/regions/canopy/world/hall-trials.ts` (six stewards: lesson, one quiz, a prize that supports the counter, flag `canopy-trial-<hall>`), the steward objects in the six hall areas, one hook line in `world/scripts.ts`.
 - [x] Tests: `tests/sim/regions/canopy/leader-plans.test.ts` (distinct archetypes, plan consistency, pinned moves legal at k = 4, trials) and `leader-skill.test.ts` / `leader-skill-champion.test.ts` (the k = 4 skill gap; conflicts as `it.fails`).
-- [ ] `npm run check` on the integ-w35 merge: 342 files, 5417 passed, 12 expected fails, **4 failed, all failing on integ-w35 itself**: champion8's mean (0.667 on integ-w35 alone; this branch leaves it at 0.667) and the three repetition counts the integrator listed as known (Tidewater 71 > 70, First Wilds 82 > 81, Tuskpup 15 > 14). Canopy's own repetition counts are within baseline. `tests/sim/no-grind/no-grind.test.ts` passes (Masterful ≥ 42 of 47).
-- [x] e2e (fresh `build:e2e`, stale `vite preview` killed): `campaign/canopy-grapple.spec.ts`, `world/canopy.spec.ts`, `world/canopy-entry.spec.ts`, `campaign/regions.spec.ts`, `campaign/championship.spec.ts` on desktop, phone-portrait and phone-landscape: 31 passed, 44 skipped by the specs' own rules (long walks are desktop-only), 0 failed.
+- [x] `npm run check` on the v0.72 merge: typecheck, lint, layers, purity, namescan pass; tests 355 files, 5774 passed, 45 expected fails, 0 failed. integ-w37's `tests/sim/trainers/hall-masters-eight.test.ts` failed lint as it came (its `PINNED` list was not formatted); this branch applies the formatter to that file only, with no other change (Canopy stays pinned there).
+- [x] e2e on the integ-w37 merge (fresh `build:e2e`, stale `vite preview` killed): `campaign/canopy-grapple.spec.ts`, `world/canopy.spec.ts`, `world/canopy-entry.spec.ts`, `campaign/regions.spec.ts`, `campaign/championship.spec.ts` on desktop, phone-portrait and phone-landscape: 31 passed, 44 skipped by the specs' own rules (long walks are desktop-only), 0 failed.
 - [x] The k = 0 problem (pins above a leader's level) is fixed by LEADERS-CORE milestone 4, merged here.
 
 Research: `planning/research/leader-archetypes.md` (branch `claude/genre-research`) was read after the teams were drafted. Its strongest pattern, a trial whose rule is the master's mechanic in a smaller, safer form, is what the hall trainers do here (each carries one piece of the master's plan, and Caldera's are doubles pairs before the doubles master); the stewards' quizzes name the counter. Its A10 (rotating types) and A11 (scouting) are not used in Canopy. No franchise team, name or event is copied. `planning/skill-audit/REPORT.md` (`claude/skill-audit`) landed at the end: at par it agrees with this track's direction (tier 4 beats leaders far more often than the masher), and it finds that natural XP puts a non-grinding player about 21 levels above hall leaders at the door. Every number here is at par (the player at the leader's band position); the over-levelling is NO-GRIND's to fix, and until it is, these plans matter less in the real walk than the table suggests.
 
-## Results at k = 4 (harness convention of LEADERS-CORE 565ecd78 and later)
+## Results at k = 4, masters 3, 3, 6, 6, 8, 8 (GDD v0.72)
 
-Branch merged with `claude/integ-w35` (8062b1c5: integ-w34 plus `claude/leaders-core-w33`, LEADERS-CORE milestones 2–5 on the integration line); the shared core files are integ-w35's, and only Canopy files differ from it. The Highbough plank walker stays at (24, 13) by the redrawn hall door. Figures below re-measured on that merge (identical to the run before it). Convention: party of eight; the **masher** plays a random team (for a hall master, families of the hall's own region), **tier 4** a counter-picked team; targets masher ≤ 25%, tier 4 ≥ 70% (hall 1: ≤ 50% and ≥ 80%); champion8 wins any conflict. Seed 20261209, 24 battles (±20 points at 95%).
+Owner decision v0.72 replaces v0.71's eight for every master: in hall order Rootfall 3, Pyramid 3, Highbough 6, Reefmouth 6, Sinkward 8, Caldera 8. Chief Hask (faction boss) and the champion keep eight. Levels on the approved ladder, no offsets; each plan keeps its lead, win condition and key pieces:
 
-| Leader | Plan | Masher (random) | Tier 4 (counter) | Tier 4 (random) | Masher (counter) |
-|---|---|---:|---:|---:|---:|
-| Briony Marrow, Rootfall (hall 1) | pivot | 92% ✗ | **100%** | 100% | 100% |
-| Osric Teal, Pyramid | setupSweeper | 63% ✗ | **100%** | 96% | 100% |
-| Vesna Calloway, Highbough | speedControl | 63% ✗ | **100%** | 88% | 100% |
-| Sabine Moor, Reefmouth | stall | 71% ✗ | **96%** | 96% | 54% |
-| Garrick Dunn, Sinkward | hazards | 54% ✗ | **83%** | 92% | 42% |
-| Mireille Okon, Caldera (doubles) | terrain | 67% ✗ | **100%** | 100% | 100% |
-| Chief Surveyor Hask (doubles) | callDriven | 58% ✗ | **100%** | 100% | 75% |
-| Solenne Aro, champion (eight) | combo | **4%** | 58% ✗ | 54% | 0% |
+| Hall (size) | Team | Plan core kept |
+|---|---|---|
+| Rootfall (3) | Mulchip, Oakshoot, Noxfuzz | Pivot: bug, grass/metal and poison/bug cover each other. **Changed core** (see Conflicts 1): lead Mulchip, win condition Oakshoot; Oxsickle left out. |
+| Pyramid (3) | Marblenip, Moxidart, Threnwhelp | Set-up sweeper: the slowing wall, a dragon that roars (Battle Cry), the sweeper (Regal Poise). |
+| Highbough (6) | Micaflit, Thrumbit, Riftspin, Noctkit, Tinsbill, Mesmit | Speed control: wind lead, paralysis and priority carriers, the closer. |
+| Reefmouth (6) | Icequill, Mizzlet, Mortwig, Nettlepuff, Eeriefoal, Chasmseer | Stall: venom, sleep, Goad, poison, heals. |
+| Sinkward (8) | as v0.71 | Hazards. |
+| Caldera (8) | as v0.71 | Terrain. |
 
-- **Tier-4 target met by every hall master and the chief.** The champion's plan core is now one (lead Moxidart only, no win condition): tier 4 58% (counter team). A core of two gave 50%, three gave 21%; LEADERS-CORE's no-plan baseline was 33%.
-- **champion8 on integ-w35:** the mean is 0.667 on integ-w35 itself (below 0.70, before any Canopy change). With a core of two this branch made it 0.625; with the core of one it is 0.667, the base's own figure, so Canopy no longer moves it. The shortfall is the base's (other regions' champions); reported, not loosened.
-- **The masher target is not met by any hall**, as the integrator's ruling expects: a masher with a random party of eight beats a master of 4–6 at the same level. Per that ruling this was not chased with levels, items or members. It is an owner question (hall party size).
-- **k = 0** (12 battles): tier 4 with a counter team wins 100% against all six halls; the masher 58–100%. The level-scaled pins (LEADERS-CORE milestone 4) removed the k = 0 problem this track reported earlier (tier 4 had dropped to 8% at Highbough).
-- Earlier convention (party of six, both personas on random teams, 48 battles), kept for reference: masher 25 / 40 / 25 / 17 / 23 / 31 / 25 / 2%, tier 4 83 / 73 / 69 / 75 / 81 / 77 / 79 / 60% (Rootfall … champion).
+Harness (LEADERS-CORE): masher on a random party of eight, tier 4 on a counter-picked party of eight; targets masher ≤ 25%, tier 4 ≥ 70% (hall 1: ≤ 50%, ≥ 80%). Seed 20261209, 24 battles (±20 points). Expert curve: `difficultyCurve`, expert persona, k = 4, 24 battles (curve1 band 87–100%).
 
-Other targets:
-- **curve1 hall bands** (expert, `difficultyCurve`, k = 4, 24 battles, measured before the merge): 100 / 92 / 96 / 92 / 92 / 100% (target 87–100%; before this track Caldera was 71%).
-- **Naive first hall** (`first-halls.test.ts`, k = 0) and **champion8**: pass on the merged branch.
-- **Plan tags and repetition** (LEADERS-CORE milestone 5): hall trainers and survey guards carry light plan tags only (`archetype`, `lead`, `keyMoves`, `counter`); `plan-content.test.ts` and `repetition.test.ts` pass within Canopy's baselines (Onyxcoil was taken back out of Pyramid and Sinkward; Lys fields three).
+| Hall (size) | Plan | Masher (random) | Tier 4 (counter) | Expert curve | v0.71 (eight): masher / tier 4 / curve |
+|---|---|---:|---:|---:|---|
+| Rootfall (3) | pivot | 100% ✗ | **100%** | **100%** | 50 / 100 / 71% |
+| Pyramid (3) | setupSweeper | 96% ✗ | **100%** | **100%** | 17 / 100 / 50% |
+| Highbough (6) | speedControl | **8%** | **79%** (67% in CI) | 67% | 0 / 50 / 29% |
+| Reefmouth (6) | stall | 46% ✗ | **92%** | **88%** | 0 / 29 / 8% |
+| Sinkward (8) | hazards | **8%** | **71%** (67% in CI) | 67% | 8 / 71 / 67% |
+| Caldera (8) | terrain | **4%** | **100%** | 42% | 4 / 100 / 42% |
+| Chief Hask (8) | callDriven | 0% | 100% | — | unchanged |
+| Champion (8) | combo | 4% | 58% ✗ | — | unchanged |
+
+- **Tier 4 (counter) meets its target at every hall** at 24 battles; Highbough and Sinkward sit just over the line and miss in the 12-battle CI sample, so they are pinned there.
+- **The masher wins the three- and six-member halls** (Rootfall 100%, Pyramid 96%, Reefmouth 46%): three or six Kindrels against a random party of eight. Highbough (6), Sinkward and Caldera (8) hold the masher to 4–8%.
+- **curve1's expert band** holds at halls 1, 2 and 4; halls 3, 5 and 6 sit at 67 / 67 / 42%.
+- CI pins (`leader-skill.test.ts`, 12 battles): masher misses at Rootfall, Pyramid, Reefmouth; tier-4 misses at Highbough and Sinkward. The champion's tier-4 pin is unchanged. Nothing was tuned to move them.
+- **No-grind** (`tests/sim/no-grind/no-grind.test.ts`): passes, Masterful ≥ 42 of 47. **champion8** and the **naive first hall** pass. **Repetition**: within the baseline.
+- **Shared checks not on integ-w37 yet**: `tests/sim/trainers/hall-masters-eight.test.ts` still checks v0.71's eight, so Canopy stays in its `PINNED` list (its `it.fails` still holds); and `HALL_LEADER_TEAM_MIN` in `src/engine/halls` is still 4, so Canopy's validator case in `trainers.test.ts` is pinned until LEADERS-CORE allows three.
 
 ## Conflicts (reported, no test loosened)
 
-1. **Masher target, every hall and the chief** (structural; owner question on hall party size). Documented as `it.fails` in `leader-skill.test.ts`.
-2. **Champion, tier 4 58%** (counter team), plan core of one. champion8 wins the conflict; `it.fails` in `leader-skill-champion.test.ts`. champion8 itself fails on integ-w35 (0.667) without this branch's help.
-3. **Hall 1 (Rootfall), masher 92%** against hall 1's own ≤ 50%: at k = 4 the swarm is five first-stage bugs against eight; at k = 0 the first-leg cut keeps it at three, as curve1 requires.
+1. **Rootfall's plan core in three.** With the v0.71 core (lead Oakshoot, win condition Oxsickle) the naive first-hall check (curve1, ≥ 87%) fell to 43%, and to 77–82% with other orders of the same species. curve1's own trio (Mulchip, Oakshoot, Noxfuzz), with Mulchip leading, passes; the pivot plan keeps working (three types that cover each other), but its lead and win condition changed. Oxsickle no longer appears in hall 1.
+2. **Masher at the small halls**: Rootfall 100%, Pyramid 96%, Reefmouth 46%. Inherent in three or six against eight; pinned.
+3. **Tier 4 at the line** at Highbough (79%, 67% in CI) and Sinkward (71%, 67% in CI); pinned in CI.
+4. **Shared checks lag v0.72** (above): the validator pin and the `PINNED` entry come off when LEADERS-CORE lands its v0.72 sizes.
+5. **Champion, tier 4 58%**: unchanged; champion8 wins (`leader-skill-champion.test.ts`).
 
 ## Integrator's scope additions (2026-12-09 messages)
 
