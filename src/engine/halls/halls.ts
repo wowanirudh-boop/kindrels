@@ -35,6 +35,12 @@ export const HALL_PARTY_MAX = 8;
 /** A hall master fields 4 to 8 Kindrels (draft §3.5). */
 export const HALL_LEADER_TEAM_MIN = 4;
 export const HALL_LEADER_TEAM_MAX = 8;
+/**
+ * Owner decision v0.71 (2026-12-09): every hall master fields eight Kindrels, the player's party.
+ * `tests/sim/trainers/hall-masters-eight.test.ts` checks it region by region. The validator's
+ * 4–8 range (`HALL_LEADER_TEAM_MIN`) stays until every region has filled its masters to eight.
+ */
+export const HALL_MASTER_TEAM_SIZE = 8;
 
 /** The owner's hall count for a region, or undefined for an advanced region without an order. */
 export function expectedHallCount(region: Pick<RegionDef, 'tier' | 'order'>): number | undefined {
