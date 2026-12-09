@@ -60,7 +60,7 @@ import { AreaCache } from '../world/sim/areaCache';
 import type { WorldSystemsHook } from '../world/systems/host';
 import { createKitUi, setChoiceEnhancer, setSpeakerPortrait } from '../world/systems/kitUi';
 import { type WorldHost, type WorldInventory, WorldSystems } from '../world/systems/WorldSystems';
-import { WORLD_SCENE_KEY, WorldScene, type WorldSceneData } from '../world/WorldScene';
+import { EXIT_PAUSE_MS, WORLD_SCENE_KEY, WorldScene, type WorldSceneData } from '../world/WorldScene';
 import { formName } from './catalog';
 import { CLASS_OFFER_COMMAND, classOfferPending, runClassOffer } from './classOffer';
 import { runComboWorkshop } from './comboWorkshop';
@@ -641,6 +641,9 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     start,
     playerLook: playerLookIndex(g.playerLook()),
     wanderSeed: g.save.seed,
+    // Track FIX-MOVEMENT: the "Always run" option, read live, and the exit brake.
+    alwaysRun: () => playPrefs().alwaysRun,
+    exitPauseMs: EXIT_PAUSE_MS,
     caps,
     flags: () => g.flags.get(),
     systems: (host) => {
