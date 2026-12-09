@@ -4,28 +4,20 @@
  *
  * - **Stronger alternates:** a non-core member of a hall master, the faction boss or the champion
  *   is fielded on Casual and Normal only, and a stronger member on the same plan and type takes
- *   its place on Hard and Master.
+ *   its place, right next to it, on Hard and Master.
  * - **Bigger masters** (a standard region): Hard fields 6, 6, 6, 6, 8, 8 and Master 8 at every
- *   hall, through extra members tagged `['hard', 'master']` or `['master']`.
- * - **Hard- and Master-only route trainers:** levels rise 5% on Hard and 10% on Master, and these
- *   trainers keep a non-grinding player near each raised hall ace.
+ *   hall, through extra members tagged `['hard', 'master']` or `['master']`, listed after the
+ *   members every difficulty fields.
  *
- * **Not live yet.** Until track DIFFICULTY's engine filters members and trainers by difficulty,
- * a tagged member would be fielded on every difficulty and a Hard-only trainer would stand on
- * Normal. So nothing here reaches the region pack: `./index.ts` does not import this module
- * (the region loader collects every `TrainerDef` reachable from its exports), and
- * `TERRACE_DIFFICULTY_LIVE` stays false. Going live is one switch in `./index.ts`: build the
- * masters, Ness and the champion through `withDifficultyMembers`, and add the trainers and
- * spots below. The data is checked now by `tests/sim/regions/terrace/difficulty.test.ts`.
+ * No Hard- or Master-only route trainers: DIFFICULTY's content-only table (planning/difficulty/
+ * STATUS.md) finds the Terrace short on neither difficulty, and its Hard natural run already
+ * arrives over the Solid limit at Saltstair, so more trainers would only add XP.
+ *
+ * `./halls.ts`, `./factions.ts` and `./championship.ts` build their masters, Ness and the
+ * champion through `withDifficultyMembers`.
  */
-import type { Direction } from '../../../../src/contracts/area';
-import type { AreaId, RegionId, TrainerId } from '../../../../src/contracts/ids';
 import type { Difficulty, TeamMemberTemplate, TrainerDef } from '../../../../src/contracts/trainer';
-import { type StoryArea, TERRACE_AREA_STORY } from './story';
-import { type PlannedMember, type TrainerPlacement, team } from './types';
-
-/** False until DIFFICULTY's engine filters by difficulty (see the module note). */
-export const TERRACE_DIFFICULTY_LIVE = false;
+import { type PlannedMember, team } from './types';
 
 const HARD: Difficulty[] = ['hard', 'master'];
 const MASTER: Difficulty[] = ['master'];
@@ -86,18 +78,13 @@ export const TERRACE_DIFFICULTY_CHANGES: readonly DifficultyChange[] = [
   alt(
     'te-hall-mistcloister-master',
     'ignitad',
-    'asterfist',
-    'Fighting and astra: Battle Cry and Iron Stance.',
+    'oldbrowse',
+    'Normal and dragon: Battle Cry, a fully grown second sweeper.',
   ),
   extra('te-hall-mistcloister-master', 'dashember', HARD, 'Fire and fighting: Battle Cry, Iron Stance.'),
   extra('te-hall-mistcloister-master', 'humdrom', HARD, 'Psychic: Calm Focus, the second sweeper line.'),
   extra('te-hall-mistcloister-master', 'dimnook', HARD, 'Dark and normal: Battle Cry, Cheap Shot priority.'),
-  extra(
-    'te-hall-mistcloister-master',
-    'ridgetusk',
-    MASTER,
-    'Terra and fighting: Battle Cry and Iron Stance.',
-  ),
+  extra('te-hall-mistcloister-master', 'ferrumble', MASTER, 'Metal: Burnish and Plate Up, a set-up wall.'),
   extra('te-hall-mistcloister-master', 'dartmite', MASTER, 'Bug and metal: Burnish and Swarm Signal.'),
   // Icefall (hazards, ice; lead tuskpup, win condition denrime): 6 → 6 → 8.
   alt(
@@ -143,7 +130,12 @@ export const TERRACE_DIFFICULTY_CHANGES: readonly DifficultyChange[] = [
     'Normal and dragon: a sturdier normal wall to buy Disrupt its turns.',
   ),
   // Tomas Hallin (combo; win condition dukehop): 8.
-  alt('te-champion-hallin', 'tombcarp', 'lockantler', 'Metal: Plate Up and Biting Chill into a strike.'),
+  alt(
+    'te-champion-hallin',
+    'tombcarp',
+    'oldbrowse',
+    'Normal and dragon: Battle Cry into a strike, fully grown.',
+  ),
 ];
 
 /** The member template of a shorthand entry, tagged. */
@@ -158,7 +150,7 @@ function tagged(entry: string | PlannedMember, difficulties: Difficulty[]): Team
  */
 export function withDifficultyMembers(def: TrainerDef): TrainerDef {
   const changes = TERRACE_DIFFICULTY_CHANGES.filter((c) => c.trainerId === def.id);
-  if (changes.length === 0) return def;
+  if (changes.length === 0 || def.team.members.some((m) => m.difficulties)) return def;
   const members: TeamMemberTemplate[] = [];
   for (const m of def.team.members) {
     const c = changes.find((x) => x.replaces === m.familyId);
@@ -171,146 +163,3 @@ export function withDifficultyMembers(def: TrainerDef): TrainerDef {
   for (const c of changes) if (!c.replaces) members.push(tagged(c.add, c.difficulties));
   return { ...def, team: { ...def.team, members } };
 }
-
-// ---- Hard- and Master-only route trainers -------------------------------------------------------
-
-const region: RegionId = 'terrace';
-
-interface HardRow {
-  id: string;
-  name: string;
-  title: string;
-  area: StoryArea;
-  at: [number, number, Direction];
-  rel: readonly [number, number];
-  team: string[];
-  aiProfile: string;
-  /** The hall the trainer brings the player up to. */
-  beforeHall: string;
-  intro: string;
-  defeat: string;
-  after: string;
-}
-
-/**
- * One trainer of three before halls 3 and 4, two before halls 5 and 6 (DIFFICULTY's per-hall
- * table replaces this estimate when it lands). Each stands off the path in an area before its hall.
- */
-const HARD_ROWS: readonly HardRow[] = [
-  {
-    id: 'te-hard-icefall-ilse',
-    name: 'Ilse',
-    title: 'Ice Climber',
-    area: 'icefall-pass',
-    at: [8, 21, 'right'],
-    rel: [370, 390],
-    team: ['dipotter', 'lycespin', 'itchspin'],
-    aiProfile: 'aggressor',
-    beforeHall: 'terrace-icefall',
-    intro: 'I climb the hard way up. You look like you take the easy one.',
-    defeat: 'Fine. The hard way suits you too.',
-    after: 'The hall floor is ice. Count your switches in there.',
-  },
-  {
-    id: 'te-hard-icefall-sander',
-    name: 'Sander',
-    title: 'Rope Tester',
-    area: 'icefall-pass',
-    at: [28, 33, 'left'],
-    rel: [380, 400],
-    team: ['orbwade', 'draftkite', 'dingwhelk'],
-    aiProfile: 'opportunist',
-    beforeHall: 'terrace-ropehang',
-    intro: 'Every rope I test, I test twice. Same with trainers.',
-    defeat: 'You held. Both times.',
-    after: 'The bridge hall has wind. Slow them, or wait it out.',
-  },
-  {
-    id: 'te-hard-cinder-maja',
-    name: 'Maja',
-    title: 'Ash Walker',
-    area: 'cinder-gorge',
-    at: [29, 7, 'down'],
-    rel: [440, 460],
-    team: ['dauntfang', 'fossipinch', 'frostbur'],
-    aiProfile: 'strategist',
-    beforeHall: 'terrace-cinder',
-    intro: 'The ash shows every footprint. Let us see yours.',
-    defeat: 'A clean track. Well walked.',
-    after: 'Hesper keeps her forge hot all year. Bring rock.',
-  },
-  {
-    id: 'te-hard-dustwind-ottar',
-    name: 'Ottar',
-    title: 'Dune Scout',
-    area: 'dustwind-plateau',
-    at: [25, 22, 'up'],
-    rel: [490, 510],
-    team: ['ferrumble', 'fumarax', 'inkwisp'],
-    aiProfile: 'defensive',
-    beforeHall: 'terrace-cinder',
-    intro: 'The sand eats careless feet. I am here to check yours.',
-    defeat: 'Steady feet. You will do.',
-    after: 'Water fizzles in the fire hall. Lead with something sturdy.',
-  },
-  {
-    id: 'te-hard-glacier-agneta',
-    name: 'Agneta',
-    title: 'Ice Fisher',
-    area: 'glacier-lake',
-    at: [11, 30, 'right'],
-    rel: [550, 570],
-    team: ['fissurefang', 'cuspecter', 'lockantler'],
-    aiProfile: 'attrition',
-    beforeHall: 'terrace-saltstair',
-    intro: 'The fish bite slow out here. So do I, at first.',
-    defeat: 'You reeled me in.',
-    after: 'Master Vasque switches a lot. Do not chase him.',
-  },
-  {
-    id: 'te-hard-mirrormere-bjarne',
-    name: 'Bjarne',
-    title: 'Court Usher',
-    area: 'mirrormere',
-    at: [32, 16, 'left'],
-    rel: [590, 610],
-    team: ['dimnook', 'oldbrowse', 'irnscute'],
-    aiProfile: 'counterSpecialist',
-    beforeHall: 'terrace-saltstair',
-    intro: 'The court admits the ready. Show me you are.',
-    defeat: 'Ready enough. Go on through.',
-    after: 'Saltstair is the last hall. Hit what he cannot dodge.',
-  },
-];
-
-/** The Hard- and Master-only route trainers (not live: see the module note). */
-export const TERRACE_HARD_ROUTE_DEFS: readonly TrainerDef[] = HARD_ROWS.map((r) => ({
-  id: r.id as TrainerId,
-  name: r.name,
-  title: r.title,
-  role: 'route',
-  regionId: region,
-  relLevel: r.rel,
-  storyPos: TERRACE_AREA_STORY[r.area],
-  aiProfile: r.aiProfile,
-  team: team(...r.team),
-  difficulties: HARD,
-  format: 'singles',
-  intro: [r.intro],
-  defeat: [r.defeat],
-  after: [r.after],
-}));
-
-/** Where they stand. */
-export const TERRACE_HARD_ROUTE_SPOTS: readonly TrainerPlacement[] = HARD_ROWS.map((r) => ({
-  trainerId: r.id as TrainerId,
-  areaId: r.area as AreaId,
-  x: r.at[0],
-  y: r.at[1],
-  facing: r.at[2],
-}));
-
-/** The hall each Hard-only trainer prepares for (for the report and DIFFICULTY's table). */
-export const TERRACE_HARD_ROUTE_HALLS: Readonly<Record<string, string>> = Object.fromEntries(
-  HARD_ROWS.map((r) => [r.id, r.beforeHall]),
-);

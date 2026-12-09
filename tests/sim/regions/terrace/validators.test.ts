@@ -47,6 +47,7 @@ import { ARCHETYPES } from '../../../../src/engine/ai/profiles';
 import { CHAMPIONSHIP_STORY_POS } from '../../../../src/engine/competition/entrant';
 import { COUNCIL_BAND_POS, REGIONAL_CHAMPION_BAND_POS } from '../../../../src/engine/competition/finalStage';
 import { doctrineCtx, type FactionDoctrine, validateRegionHalls } from '../../../../src/engine/halls';
+import { teamOnDifficulty } from '../../../../src/engine/trainers';
 import { TILE_FLAGS } from '../../../../src/engine/world/format';
 import { floodFill, validateRegion } from '../../../../src/engine/world/validate';
 import { regionPack } from '../../../../src/game/campaign/regions';
@@ -301,7 +302,7 @@ describe('Terrace halls', () => {
   it('have 2–4 juniors in the hall’s format, a team the size the hall says, and distinct identities', () => {
     for (const h of TERRACE_HALLS) {
       const master = TERRACE_TRAINERS_BY_ID.get(h.hallMasterId) as TrainerDef;
-      expect(master.team.members.length, h.id).toBe(h.leaderTeamSize);
+      expect(teamOnDifficulty(master, 'normal').length, h.id).toBe(h.leaderTeamSize);
       expect(h.juniorTrainerIds.length, h.id).toBeGreaterThanOrEqual(2);
       expect(h.juniorTrainerIds.length, h.id).toBeLessThanOrEqual(4);
       for (const j of h.juniorTrainerIds) {
@@ -374,8 +375,8 @@ describe('Terrace championship', () => {
     expect(TERRACE_CHAMPION.role).toBe('champion');
     expect(TERRACE_CHAMPION.relLevel).toEqual([REGIONAL_CHAMPION_BAND_POS, REGIONAL_CHAMPION_BAND_POS]);
     for (const t of [...TERRACE_COUNCIL, TERRACE_CHAMPION]) {
-      expect(t.team.members.length, t.id).toBeGreaterThanOrEqual(6);
-      expect(t.team.members.length, t.id).toBeLessThanOrEqual(8);
+      expect(teamOnDifficulty(t, 'normal').length, t.id).toBeGreaterThanOrEqual(6);
+      expect(teamOnDifficulty(t, 'normal').length, t.id).toBeLessThanOrEqual(8);
       expect(t.classId, t.id).toBeDefined();
     }
   });
