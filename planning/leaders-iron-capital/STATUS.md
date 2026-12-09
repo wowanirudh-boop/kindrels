@@ -41,6 +41,48 @@ Other rows: tier 4 with a random team is 63–80% for the halls and Kael, and 37
 - First pass, my own harness (tier 1 masher with Calls; random team for both): 2 of 9 met both targets. Notes in git history.
 - The integrator's convention (tier 4 counter-picks; a masher without Calls or items) moved most leaders inside the targets once they were made stronger.
 
+## Hall masters field eight (GDD v0.71, integ-w37)
+
+Brand already fielded eight. The other six masters got 14 members in total, each placed before the ace (the plan's lead and win condition keep their places). Each fits the plan and the hall, uses moves the form learns at its level, and carries no held item. No level changed.
+
+| Master | Added | Why |
+|---|---|---|
+| Kessel (hazards) | tuffcub, fieldbore, furlcoil | a second hazard (Shard Scatter), Jagged Ground and Quicksand, a Plate Up wall; metal stays 4 of 8 |
+| Voss (speed control) | shockbarb, zoltpillar, eavehang | paralysis and priority (Numbing Pulse, Jolt Dash, Quick Step); 7 of 8 electric |
+| Fenk (stall) | sumpcrawl, tongpinch | Venom Dose and Purge Draught; a fighting-typed staller (Iron Stance, Second Wind) that keeps psychic as the counter |
+| Pflug (set-up sweeper) | sunpray, lunspur (lunbrute) | Iron Stance, Battle Cry, Radiant Mend and Second Wind; fighting 5 of 8 |
+| Graue (pivoting) | tanglewisp (tanglemurk), ulubell (ulushroud) | Sneer and Goad; a psychic/ghost pivot that fighting moves cannot touch |
+| Marrows (doubles synergy) | orbwade, illumite | support: Star Alignment and Hold Fast; Lumen Ward and Radiant Mend on an ally |
+
+- Repetition: Iron Capital's overlap count went from 68 to 77, under its baseline of 83. No family is over the cap.
+- LEADERS-CORE's shared check that every master fields eight is not on integ-w37 yet, so there was no Iron Capital pin to remove.
+- no-grind: Masterful 42 of 47, unchanged; all seven Iron Capital halls are Masterful. `npm run check` passes (350 files).
+
+### Skill gap with eight (30 battles per row; masher with a random party of 8, tier 4 with a counter-picked party of 8)
+
+| Leader | masher | tier 4 (counter) | tier 4 (random) | Before (5–6 members): masher / tier 4 counter |
+|---|---|---|---|---|
+| Kessel (hall 1: ≤ 50 / ≥ 80) | 7% | 43% | 33% | 27% / 77% |
+| Voss | 0% | 0% | 13% | 23% / 93% |
+| Fenk | 0% | 47% | 67% | 10% / 67% |
+| Pflug | 3% | 43% | 3% | 23% / 100% |
+| Graue | 3% | 97% | 40% | 23% / 100% |
+| Marrows | 0% | 47% | 0% | 13% / 100% |
+| Brand (unchanged, already 8) | 17% | 87% | 80% | 17% / 87% |
+| Kael (faction leader, unchanged) | 20% | 100% | 63% | 20% / 100% |
+| Stahl (champion, unchanged) | 10% | 33% | 40% | 7% / 23% |
+
+Every masher row now meets its target. With eight members at unchanged levels, tier 4 misses for Kessel, Voss, Fenk, Pflug and the Marrows. Graue, Brand and Kael meet both targets. Per the ruling, nothing was tuned to chase these numbers. In `skill-gap.test.ts` (6 battles per row) the misses are pinned with `it.fails`: tier 4 for Kessel 0.17, Voss 0.00, Fenk 0.67, Pflug 0.33, the Marrows 0.33 and Stahl 0.50. Every masher row is a plain `it`.
+
+**Voss at 0%.** The type-based counter-pick no longer picks terra, the counter his trial teaches. His electric members' second types (bug, light, normal, ghost) outweigh terra in the summed type score, and ghosts come out on top. Swapping the two added members (shockbarb and eavehang) for lodestride and tektibun, types terra beats, still picked no terra and measured 0%. So I kept the on-plan members. This is a limit of the heuristic as much as of the team: it ignores moves and Electric's immunity. A terra-led party is the real counter, and the harness doesn't build one.
+
+**Stahl (owner balance question).** Her team does not change with this rule: she is a champion and already fields eight (the champion builder pads to eight). Her tier-4 counter rate is 33% at 30 battles (0.50 in the 6-battle pin, 0.17 before integ-w37 at the same 6 battles, so the change came from other integration, not her team). What makes a counter party lose:
+1. Her plan core keeps her lead and ace at full level (sunsabre 297, smeltflue 320); the other six are spread down to 269.
+2. Her team covers many types: fighting/light, psychic, metal/dark, psychic/water, dragon/grass, fire, normal/electric, bug/ice. So the summed type score favours one type everywhere, and the "counter" party is eight fire families (for example meltlantern, dashbrawler, gulcrater).
+3. Against a mono-fire party she has two Deluge Beams (sigilink, ohmgulper), Tremor Stomp (sabletrap), a fire-resistant ace (smeltflue) and Drowsy Pollen sleep. The counter party is a one-type team her coverage was built to beat, not a prepared one.
+
+The balance question for the owner is twofold: should the harness's counter-pick allow mono-type parties against a wide champion, and is a full-level plan core plus eight members right at k = 6?
+
 ## After the integ-w35 merge
 
 - **Stahl's kit comes from her plan.** The team builder slots her key moves (Drowsy Pollen, Searing Brand, Iron Stance, Calm Focus); the authored combo kits and items are gone. With them, champion8's k = 6 sample fell from 1/3 (integ-w35) to 0/3, lowering the mean from 0.667 to 0.625. Without them it is 1/3 again, so this branch leaves champion8 exactly as integ-w35 has it. `leader-plans.test.ts` now asks authored moves of hall masters and Kael, and key moves in the plan of all nine.
