@@ -108,6 +108,22 @@ async function walk(page: Page, dir: Dir, n: number, until?: () => Promise<boole
 }
 
 /**
+ * Walks to a tile by single taps, rows first, then columns, and corrects an overshoot: on a slow
+ * runner one short tap can carry the player two tiles (seen in CI: 14 to 12).
+ */
+async function goTo(page: Page, x: number, y: number): Promise<void> {
+  for (let i = 0; i < 24; i++) {
+    const at = await here(page);
+    if (at.x === x && at.y === y) return;
+    const dir: Dir = at.y > y ? 'ArrowUp' : at.y < y ? 'ArrowDown' : at.x > x ? 'ArrowLeft' : 'ArrowRight';
+    await tapUntil(page, dir, async () => {
+      const now = await here(page);
+      return now.x !== at.x || now.y !== at.y;
+    });
+  }
+}
+
+/**
  * Steps one tile at a time (the key held just long enough to start one step, as in
  * world/characters.spec.ts) until `done` holds.
  */
@@ -168,8 +184,8 @@ test('Canopy, crest 2 to Highbough Hall: the Grapple Line, the ladder, the hall'
   const first = Number(/(\d+) steps/.exec(await goalWay(page))?.[1]);
   // One tile at a time to the ladder head: a held key can carry the player past it on a slow
   // runner (two steps between reads), which moved the route's start and broke the count check.
-  await tapUntil(page, 'ArrowUp', async () => (await here(page)).y <= 14);
-  expect((await here(page)).y).toBe(14);
+  await goTo(page, 22, 14);
+  expect(await here(page)).toMatchObject({ areaId: 'highbough', x: 22, y: 14 });
   expect(await page.locator('.kr-textbox').count()).toBe(0);
   // The count fell as the player climbed. The goal line refreshes on its own tick after a step,
   // so read it until it has caught up with the climb.
@@ -178,10 +194,8 @@ test('Canopy, crest 2 to Highbough Hall: the Grapple Line, the ladder, the hall'
     .toBeLessThan(first);
   // The hall stands west of the ladder head since the town redraw (door at 18,12): up onto the
   // plaza's front row, west along it to the door, then in.
-  await tapUntil(page, 'ArrowUp', async () => (await here(page)).y <= 13);
-  expect((await here(page)).y).toBe(13);
-  await tapUntil(page, 'ArrowLeft', async () => (await here(page)).x <= 18);
-  expect((await here(page)).x).toBe(18);
+  await goTo(page, 18, 13);
+  expect(await here(page)).toMatchObject({ areaId: 'highbough', x: 18, y: 13 });
   await walk(page, 'ArrowUp', 3, async () => (await here(page)).areaId === 'highbough-hall');
   await expect.poll(async () => (await here(page)).areaId, SLOW).toBe('highbough-hall');
   await dismissMoments(page);
