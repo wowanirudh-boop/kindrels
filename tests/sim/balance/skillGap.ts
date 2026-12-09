@@ -58,7 +58,13 @@ import { outcome, play, Tally } from '../../../tools/balance/sims';
 import { agent, BALANCE_DATA, balanceSetup, battleRoster, npcTeam } from '../../../tools/balance/teams';
 
 export const SKILL_GAP_PLAYERS = ['masher', 'masherOver', 'smart', 'master'] as const;
-export type SkillGapPlayer = (typeof SKILL_GAP_PLAYERS)[number];
+/**
+ * Extra personas, played only when asked for: `masterNoSwitch` is tier 4 with every switch by
+ * choice replaced by the masher's best hit for that slot (SKILL-AUDIT's `noSwitch` ablation), to
+ * measure what switching is worth.
+ */
+export const SKILL_GAP_EXTRA_PLAYERS = ['masterNoSwitch'] as const;
+export type SkillGapPlayer = (typeof SKILL_GAP_PLAYERS)[number] | (typeof SKILL_GAP_EXTRA_PLAYERS)[number];
 /**
  * The player's team (integrator ruling, provisional, 2026-12-09): `random` is a casual player's
  * team; `counter` is a prepared player's, the families that match up best against the trainer's
@@ -174,6 +180,31 @@ export function masherAgent(id: string, mode: 'strongest' | 'first' = 'strongest
     },
     chooseReplacements: (view: SideView, req: ReplacementRequest) =>
       replacementOptions(view).slice(0, req.slots.length),
+  };
+}
+
+/** `inner` with every switch by choice replaced by the masher's best hit for that slot. */
+export function noSwitchAgent(inner: BattleAgent): BattleAgent {
+  const masher = masherAgent(inner.id);
+  return {
+    id: inner.id,
+    chooseTurn(view, req, rng) {
+      const cmd = inner.chooseTurn(view, req, rng);
+      const withdraw = cmd.call?.withdraw !== undefined;
+      if (!withdraw && !cmd.actions.some((a) => a.kind === 'switch')) return cmd;
+      const g = masher.chooseTurn(view, req, rng);
+      const out: TurnCommand = {
+        ...cmd,
+        actions: cmd.actions.map((a, i) => (a.kind === 'switch' ? (g.actions[i] ?? a) : a)),
+      };
+      if (withdraw) {
+        delete out.call;
+        out.actions = g.actions;
+      }
+      return out;
+    },
+    chooseReplacements: (view, req, rng) => inner.chooseReplacements(view, req, rng),
+    observe: (events) => inner.observe?.(events),
   };
 }
 
@@ -332,7 +363,9 @@ export function skillGap(o: SkillGapOptions): SkillGapResult {
       const playerAgent =
         r.player === 'masher' || r.player === 'masherOver'
           ? masherAgent('player', o.masher)
-          : agent(PERSONA_TIER[r.player], 'player', s + 2);
+          : r.player === 'masterNoSwitch'
+            ? noSwitchAgent(agent(4, 'player', s + 2))
+            : agent(PERSONA_TIER[r.player], 'player', s + 2);
       const npc = agent(foe.aiTier, 'npc', s + 3, r.def.aiProfile, r.def.plan);
       const agents: [BattleAgent, BattleAgent] = side === 0 ? [playerAgent, npc] : [npc, playerAgent];
       const setup = balanceSetup(side === 0 ? p : f, side === 0 ? f : p, s, {
