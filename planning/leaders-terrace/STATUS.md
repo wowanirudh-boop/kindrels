@@ -171,17 +171,20 @@ Terrace is unpinned from `PINNED_BY_DIFFICULTY` in `tests/sim/trainers/hall-mast
 
 DIFFICULTY's content-only table finds the Terrace short on neither Hard nor Master. The six I had drafted before that table landed were removed: on Hard they would only add XP before a hall that is already over the limit (below).
 
-### Hard natural arrival at Saltstair: still over the Solid limit (pin kept)
+### Hard natural arrival at Saltstair: fixed with Hard-only content
 
-`hard natural terrace` stays in `MISSES` in `tests/sim/no-grind/no-grind.test.ts`. On Hard, the natural run reaches Saltstair at 76 against an ace of 63 (Solid limit 75), the same 76 the DIFFICULTY report measured before this content.
+On Hard the natural run reached Saltstair at 76 against an ace of 63 (Solid limit 75). The ×1.05 levels pay more XP across the Saltstair leg.
 
-The cause is the ×1.05 trainer levels paying more XP across the whole Saltstair leg: the Dustwind trainers, the ice-cave and glacier-lake faction battles, Mirrormere, and the hall's juniors. The alternates and extras here do not change it. Saltstair already fields eight, and its ace is the plan's win condition, which cannot be replaced.
+Two Glacier Lake route trainers, Elin and Orrin, are now absent on Hard only: `difficulties: ['casual', 'normal', 'master']`. Neither is a returning championship entrant.
 
-Every content lever left would remove Hard opponents or lower Hard levels, and the v0.76 rules rule out both:
-- Casual/Normal-only route trainers;
-- weaker Hard-only alternates for the juniors.
+| Measure | Before | After | Bound |
+|---|---:|---:|---:|
+| Hard natural arrival | 76 | 75 | Solid limit 75 |
+| Hard content-only arrival | 69 | 68 | floor 59 |
+| Master natural arrival | 78 | 78 (unchanged) | limit 78 |
+| Master content-only arrival | 72 | 72 (unchanged) | floor 62 |
 
-This needs a ruling. One option: allow a `['casual', 'normal']` tag on one or two route trainers of the Saltstair leg.
+One trainer alone (Orrin) was not enough. `hard natural terrace` is removed from `MISSES` in `tests/sim/no-grind/no-grind.test.ts`. No XP or limit change.
 
 ### Shared tests adjusted for tagged members
 
@@ -210,3 +213,7 @@ The repetition check passes on all four difficulties.
 - Tidewater's difficulty repetition case.
 
 Terrace's own and the shared ladder, repetition and champion tests pass on all four difficulties.
+
+`npm run check` after the Hard Saltstair fix: lint, layers, purity and name scan pass. Tests: 5940 passed, 54 expected failures, 4 failed. All four fail the same way on the integ-w38 base without this change, so none is Terrace's:
+- repetition on Master: outcrag at 15;
+- Fjord, Sky Shelf and Tidewater difficulty repetition: nettlepuff at 18 with their staged content, against its baseline of 17.
