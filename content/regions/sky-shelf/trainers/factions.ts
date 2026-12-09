@@ -21,6 +21,7 @@ import {
 } from '../../../../src/contracts/ids';
 import type { TrainerDef, TrainerPlan } from '../../../../src/contracts/trainer';
 import { area, call, fam, kitted, member, mv, type TrainerPlacement, tid, trainer } from './common';
+import { withDifficultyAlternates } from './difficulty';
 
 export const ASCENDANCY: FactionId = factionId('ascendancy');
 export const DOMINION: FactionId = factionId('dominion');
@@ -257,12 +258,12 @@ const STRAND = asc(
   'factionLeader',
   [680, 720],
   700,
-  [
+  withDifficultyAlternates('sky-shelf-asc-strand', [
     kitted('ponderlet', ['skyrend-dive', 'telekinetic-slam', 'vortex-lance', 'quick-step']),
     kitted('pugstilt', ['mountain-breaker', 'crag-crash', 'second-wind', 'iron-stance']),
     kitted('pebblume', ['pulsar-burst', 'radiant-rush', 'crystal-ray', 'quick-step']),
     kitted('purlgob', ['riptide-rush', 'crystal-ray', 'tidal-mend', 'rain-chant']),
-  ],
+  ]),
   'Your professor and I asked the same question. She stopped asking. I did not.',
   'Brittle, yes. Blank, sometimes. I thought we could fix that later. I was wrong about later.',
   {
