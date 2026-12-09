@@ -44,9 +44,10 @@ export const BATTLE_CSS = `
 .kb-opt__info{flex-basis:100%;font-weight:600;color:var(--kr-ink-soft);font-size:var(--kr-fs-xs);line-height:1.25}
 /* Party pickers (gap-party8): a party of eight shows at once, as compact one-line cards in rows */
 .kb-frame[data-picker] .kb-panel,.kb-frame[data-picker] .kb-ticker,.kb-frame[data-picker] .kb-strip--player,.kb-frame[data-picker] .kb-commands{z-index:2}
-.kb-frame[data-picker] .kb-commands .kb-opt{flex-wrap:nowrap;min-width:0}
-.kb-frame[data-picker] .kb-commands .kb-opt__label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.kb-frame[data-picker] .kb-commands .kb-opt__meta{flex-basis:auto;flex-wrap:nowrap;white-space:nowrap}
+.kb-frame[data-picker] .kb-commands .kb-opt{flex-wrap:wrap;min-width:0;align-content:center}
+.kb-frame[data-picker] .kb-commands .kb-opt__label{flex-basis:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kb-frame[data-picker] .kb-commands .kb-opt__meta{flex-basis:100%;flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
+.kb-frame[data-picker] .kb-commands .kb-opt .kr-reason{flex-basis:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kb-frame[data-layout="wide"][data-picker] .kb-commands>.kb-opts{grid-template-columns:repeat(auto-fill,minmax(min(100%,${dp(190)}),1fr));grid-auto-rows:minmax(var(--kr-hit),auto)}
 .kb-frame[data-layout="phoneLandscape"][data-picker] .kb-commands .kb-opts{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-columns:auto;overflow:visible}
 .kb-commands[data-group="capture"] .kb-opts,.kb-commands[data-group="bag"] .kb-opts{grid-template-columns:${dp(110)} repeat(auto-fill,minmax(min(100%,${dp(280)}),1fr))}
@@ -66,6 +67,7 @@ export const BATTLE_CSS = `
 .kb-summary{display:grid;gap:${dp(6)};grid-template-columns:repeat(auto-fill,minmax(min(100%,${dp(200)}),1fr))}
 .kb-plate{background:var(--kr-card);border:var(--kr-line-w) solid var(--kr-ink);border-radius:${dp(10)};padding:${dp(4)} ${dp(8)};
   display:flex;flex-direction:column;justify-content:space-between;gap:${dp(2)};overflow:hidden;cursor:pointer;line-height:1.15}
+.kb-plate:has(> .kb-plate__xp){padding-bottom:${dp(10)}}
 .kb-plate__xp{position:absolute;left:${dp(8)};right:${dp(8)};bottom:${dp(1)};height:${dp(8)};display:flex;align-items:center;gap:${dp(4)}}
 .kb-plate__xplabel{font-size:${dp(8)};font-weight:800;line-height:1;color:#1f5fa8;flex:none}
 .kb-plate__xptrack{flex:1;height:${dp(4)};border-radius:${dp(2)};background:var(--kr-paper-deep);overflow:hidden}
@@ -169,6 +171,11 @@ export const BATTLE_CSS = `
 .kb-fx[data-motion="minimal"]>*{animation:none}
 @media (prefers-reduced-motion:reduce){.kb-pop,.kb-callout{animation-name:kb-fade}.kb-orb--pulse,.kb-plate--hit{animation:none}}
 @keyframes kb-fade{0%{opacity:0}15%{opacity:1}80%{opacity:1}100%{opacity:0}}
+.kb-opt__hp{display:inline-flex;align-items:center;gap:${dp(6)};font-variant-numeric:tabular-nums}
+.kb-opt__hpbar{display:inline-block;width:${dp(48)};height:${dp(6)};border-radius:${dp(3)};background:var(--kr-paper-deep);overflow:hidden;border:1px solid var(--kr-line)}
+.kb-opt__hpfill{display:block;height:100%;background:var(--kr-hp-good)}
+.kb-opt__hpfill--mid{background:var(--kr-hp-mid)}.kb-opt__hpfill--low{background:var(--kr-hp-low)}
+.kb-switch-note{flex-basis:100%;grid-column:1/-1}
 `;
 
 const STYLE_ID = 'kb-battle-styles';

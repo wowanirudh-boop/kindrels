@@ -9,7 +9,7 @@ import { afterDialogue, ConfirmBurst, confirmedRecently, noteDialogueConfirm } f
 import { button, holdButton, iconButton } from './controls';
 import { keyHint } from './display';
 import { h, uid } from './dom';
-import { domLayer, focusable, focusId } from './focusDom';
+import { domLayer, focusable, focusablesIn, focusId } from './focusDom';
 import { ICONS } from './icons';
 import { type Kit, toastRegion } from './kit';
 import { fillTextTokens } from './textTokens';
@@ -32,7 +32,10 @@ export interface DialogOptions {
   /** Cancel (Esc, B, the scrim, the close button). Omit to make the dialog uncancellable. */
   onCancel?: () => void;
   kind?: 'dialog' | 'sheet';
-  /** The control to focus first. */
+  /**
+   * The control to focus first. Default: the first control in the body, else the first action
+   * (FIX-MENUS: Options opened on its Back button, scrolled to the bottom, title out of view).
+   */
   initial?: HTMLElement;
 }
 
@@ -93,10 +96,15 @@ export function openDialog(kit: Kit, o: DialogOptions): DialogHandle {
   );
   kit.overlay.append(wrap);
   const undoInert = inertOthers(kit, wrap);
+  const body = panel.querySelector<HTMLElement>('.kr-dialog__body');
+  const firstInBody = body ? focusablesIn(body)[0] : undefined;
+  const bodyEl = firstInBody
+    ? (body?.querySelector<HTMLElement>(`[data-kr-f="${firstInBody.id}"]`) ?? undefined)
+    : undefined;
   const layer = domLayer(kit.focus, panel, {
     name: kind,
     onCancel: o.onCancel,
-    initialEl: o.initial ?? actions[0] ?? undefined,
+    initialEl: o.initial ?? bodyEl ?? actions[0] ?? undefined,
   });
   let open = true;
   return {

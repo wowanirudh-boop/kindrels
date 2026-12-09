@@ -55,6 +55,7 @@ export const KIT_CSS = `
 .kr-seg__opt{min-height:var(--kr-hit);min-width:var(--kr-hit);display:inline-flex;align-items:center;justify-content:center;padding:0 ${dp(12)};background:var(--kr-card)}
 .kr-seg__opt+.kr-seg__opt{border-left:var(--kr-line-w) solid var(--kr-ink)}
 .kr-seg__opt[aria-checked="true"]{background:var(--kr-ink);color:var(--kr-paper);font-weight:700}
+.kr-seg__opt[aria-checked="true"]::before{content:"✓";margin-right:${dp(6)}}
 .kr-slider{display:inline-flex;align-items:center;gap:${dp(12)};min-height:var(--kr-hit);min-width:${dp(200)};touch-action:none;cursor:pointer;border-radius:${dp(8)};padding:0 ${dp(8)}}
 .kr-slider__track{position:relative;flex:1;height:${dp(8)};border-radius:${dp(4)};background:var(--kr-paper-deep);border:1px solid var(--kr-line)}
 .kr-slider__fill{position:absolute;inset:0 auto 0 0;background:var(--kr-accent);border-radius:inherit}
@@ -125,7 +126,9 @@ export const KIT_CSS = `
 .kr-overlay>*{pointer-events:auto}
 .kr-scrim{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:max(var(--kr-safe-top),${dp(12)}) max(var(--kr-safe-right),${dp(12)}) max(var(--kr-safe-bottom),${dp(12)}) max(var(--kr-safe-left),${dp(12)})}
 .kr-scrim__shade{position:absolute;inset:0;background:var(--kr-scrim);opacity:calc(var(--kr-alpha) * .7)}
-.kr-dialog,.kr-sheet{position:relative;background:var(--kr-paper);border:var(--kr-line-w) solid var(--kr-ink);border-radius:${dp(14)};padding:${dp(16)};display:flex;flex-direction:column;gap:${dp(12)};max-height:100%;overflow:auto;width:min(100%,${dp(520)})}
+.kr-dialog,.kr-sheet{position:relative;background:var(--kr-paper);border:var(--kr-line-w) solid var(--kr-ink);border-radius:${dp(14)};padding:${dp(16)};display:flex;flex-direction:column;gap:${dp(12)};max-height:100%;overflow:hidden;min-height:0;width:min(100%,${dp(520)})}
+.kr-dialog__body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;margin:-${dp(6)};padding:${dp(6)}}
+.kr-dialog__head,.kr-dialog__actions{flex:none}
 .kr-scrim--sheet{align-items:flex-end;justify-content:flex-end}
 .kr-root[data-kr-layout="portrait"] .kr-scrim--sheet .kr-sheet{width:100%;border-radius:${dp(14)} ${dp(14)} 0 0}
 .kr-root:not([data-kr-layout="portrait"]) .kr-scrim--sheet{align-items:stretch}

@@ -65,6 +65,8 @@ export const EN = {
   'kit.labelWithReason': '{label}: {reason}',
   'kit.holdToConfirm': 'Hold to confirm',
   'kit.pressAgain': 'Press again to confirm',
+  'kit.holdKey': 'Hold {key} to confirm, or press {key} twice',
+  'kit.holdTouch': 'Hold to confirm, or tap twice',
   'kit.spokenLine': '{speaker}: {text}',
   'kit.charsLeft': { one: '{count} character left', other: '{count} characters left' },
   'kit.shift': 'Shift',

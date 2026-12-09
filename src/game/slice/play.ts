@@ -70,6 +70,7 @@ import { goalWay } from './goalWay';
 import { evolutionOffers, type GrowthEntry } from './growth';
 import { createSliceHud, type SliceHud } from './menu';
 import { catchSummary, offerEvolution } from './moments';
+import { openShopScreen } from './shopScreen';
 import { castPortrait } from './speakerPortrait';
 import { STARTER_PICKER_CSS, starterPicker } from './starterPicker';
 import {
@@ -728,7 +729,15 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
             gameAudio().heal();
             await host.wait(300);
           },
-          shop: () => runShop(g, ui),
+          // The shop's own screen over the world (FIX-MENUS), on the HUD's kit.
+          shop: () => {
+            const h0 = hud;
+            return runShop(
+              g,
+              ui,
+              h0 ? (m) => openShopScreen(h0.kit, m, (hidden) => h0.setVisible(!hidden)) : undefined,
+            );
+          },
         },
         // A rare expedition's site (track ENDGAME): its own encounters replace the wild rolls.
         stepEncounter: (e) => {

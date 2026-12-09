@@ -102,6 +102,8 @@ function confirmEvolve(ctx: ScreenCtx, k: Kindrel, b: BranchPreview): void {
   const hold = holdButton(kit, {
     label: st('evo.confirmHold', { form: b.name }),
     holdMs: EVOLVE_HOLD_MS,
+    // Press and hold Confirm on "Choose" runs straight into the hold (FIX-MENUS).
+    continueHeld: true,
     onConfirm: () => {
       d?.close();
       const r = model.evolveTo(k.uid as KindrelUid, b.to);
