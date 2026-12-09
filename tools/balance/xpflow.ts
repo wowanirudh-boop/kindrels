@@ -22,7 +22,7 @@ import { CONTENT } from '../../content/index';
 import { bandFor, levelAt } from '../../src/contracts/bands';
 import type { RegionId, TypeId } from '../../src/contracts/ids';
 import type { Rng } from '../../src/contracts/rng';
-import type { Difficulty, TrainerDef } from '../../src/contracts/trainer';
+import { type Difficulty, type TrainerDef, trainerOnDifficulty } from '../../src/contracts/trainer';
 import type { HabitatDef } from '../../src/contracts/world';
 import { type HallGrade, hallGrade } from '../../src/engine/halls';
 import {
@@ -42,7 +42,7 @@ import {
 } from '../../src/engine/progression/xp/xp';
 import { createRng, deriveSeed, fnv1a32 } from '../../src/engine/rng';
 import { buildNpcTeam } from '../../src/engine/trainers';
-import { hallOfTrainer, regionPacks } from '../../src/game/campaign/regions';
+import { hallOfTrainer, regionPacks, teamSizeDeps } from '../../src/game/campaign/regions';
 import { REGION_BY_K } from './difficulty';
 import { NATURAL_WILD } from './naive';
 
@@ -236,7 +236,8 @@ function trainerFoes(def: TrainerDef, k: number, seed: number, difficulty: Diffi
   const t = buildNpcTeam(
     def,
     { k, band: bandFor(k), difficulty, saveSeed: seed },
-    { db: CONTENT, ...keepTypeOf(def.id) },
+    // A hall master fields its hall's size on this difficulty (owner decision v0.76).
+    { db: CONTENT, ...keepTypeOf(def.id), ...teamSizeDeps(def.id, difficulty) },
   );
   const foes = t.kindrels.map((x) => ({ level: x.level, yield: yieldOf(x.formId) }));
   // What-if (v0.74 before the advanced regions land their teams): pad advanced masters to `n`
@@ -299,6 +300,8 @@ export function naturalRegion(
     .filter(
       (t) =>
         placed.has(t.id) &&
+        // A difficulty-only trainer (owner decision v0.76) is met only on its difficulties.
+        trainerOnDifficulty(t, difficulty) &&
         !hallStaff.has(t.id) &&
         !['hallMaster', 'champion', 'councillor'].includes(t.role),
     )
@@ -340,7 +343,7 @@ export function naturalRegion(
       fight(field[next] as TrainerDef);
     for (const j of hall.juniorTrainerIds) {
       const def = byId.get(j);
-      if (def) fight(def);
+      if (def && trainerOnDifficulty(def, difficulty)) fight(def);
     }
     const master = byId.get(hall.hallMasterId);
     if (!master) continue;

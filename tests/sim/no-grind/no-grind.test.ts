@@ -105,32 +105,80 @@ describe('owner decision v0.75: content alone brings the player to each hall (co
 });
 
 describe('the arrival checks on every difficulty', () => {
-  // Levels do not scale with difficulty (DIFFICULTY_LEVEL_FACTOR is 1000‰ for all four); casual and
-  // normal ease the first leg (levels ×0.9, smaller teams), hard and master field the authored
-  // teams. A miss is pinned with it.fails in MISSES and reported in STATUS.md, not tuned.
-  const MISSES: ReadonlySet<string> = new Set([]);
+  // Owner decision v0.76: trainer levels rise 5% on Hard and 10% on Master
+  // (DIFFICULTY_LEVEL_FACTOR), hall masters field the difficulty's size, and difficulty-only
+  // trainers count only on their difficulties. Casual and normal ease the first leg (levels ×0.9,
+  // smaller teams). Casual and normal run as one case each; hard and master run per region, and a
+  // region that misses is pinned with it.fails in `MISSES` and briefed in
+  // planning/difficulty/STATUS.md (more trainers on Hard and Master, not more XP). Region tracks:
+  // remove your pin when your region passes. A miss is never tuned away here.
+  const MISSES: ReadonlySet<string> = new Set([
+    'hard natural fjord',
+    'hard natural canopy',
+    'hard natural sky-shelf',
+    'hard natural iron-capital',
+    'hard natural first-wilds',
+    'hard natural terrace',
+    'hard content fjord',
+    'hard content canopy',
+    'hard content sky-shelf',
+    'hard content iron-capital',
+    'hard content first-wilds',
+    'master natural fjord',
+    'master natural canopy',
+    'master natural sky-shelf',
+    'master natural iron-capital',
+    'master natural first-wilds',
+    'master content starwell',
+    'master content fjord',
+    'master content canopy',
+    'master content sky-shelf',
+    'master content iron-capital',
+    'master content first-wilds',
+  ]);
+  const naturalOk = (xs: readonly HallArrival[]) => {
+    for (const a of xs) {
+      expect(a.top, `${a.hall}`).toBeGreaterThanOrEqual(a.masterAce - 4);
+      expect(a.top - a.masterAce, a.hall).toBeLessThanOrEqual(4 * levelStep(a.masterAce));
+    }
+  };
+  const contentOk = (xs: readonly HallArrival[]) => {
+    for (const a of xs) expect(a.top, `${a.hall}`).toBeGreaterThanOrEqual(a.masterAce - 4);
+  };
   for (const difficulty of DIFFICULTIES) {
     const natural = naturalCampaign('current', SEED, BENCH_XP_SHARE, NATURAL_WILD, difficulty);
     const content = contentOnlyCampaign(SEED, difficulty);
-    const cases: [string, () => void][] = [
-      [
-        `${difficulty}: natural arrival from ace − 4 to the Solid limit`,
-        () => {
-          for (const a of natural) {
-            expect(a.top, `${a.hall}`).toBeGreaterThanOrEqual(a.masterAce - 4);
-            expect(a.top - a.masterAce, a.hall).toBeLessThanOrEqual(4 * levelStep(a.masterAce));
-          }
-        },
-      ],
-      [
-        `${difficulty}: content-only arrival at least ace − 4`,
-        () => {
-          for (const a of content) expect(a.top, `${a.hall}`).toBeGreaterThanOrEqual(a.masterAce - 4);
-        },
-      ],
-    ];
-    for (const [name, check] of cases) (MISSES.has(name) ? it.fails : it)(name, check);
+    if (difficulty === 'casual' || difficulty === 'normal') {
+      it(`${difficulty}: natural arrival from ace − 4 to the Solid limit`, () => naturalOk(natural));
+      it(`${difficulty}: content-only arrival at least ace − 4`, () => contentOk(content));
+      continue;
+    }
+    for (const regionId of new Set(natural.map((a) => a.regionId))) {
+      const cases: [string, string, () => void][] = [
+        [
+          `${difficulty} natural ${regionId}`,
+          `${difficulty} ${regionId}: natural arrival from ace − 4 to the Solid limit`,
+          () => naturalOk(natural.filter((a) => a.regionId === regionId)),
+        ],
+        [
+          `${difficulty} content ${regionId}`,
+          `${difficulty} ${regionId}: content-only arrival at least ace − 4`,
+          () => contentOk(content.filter((a) => a.regionId === regionId)),
+        ],
+      ];
+      for (const [key, name, check] of cases) (MISSES.has(key) ? it.fails : it)(name, check);
+    }
   }
+
+  it('every pinned miss names a difficulty, a check and a region', () => {
+    const regions = new Set(naturalCampaign('current', SEED).map((a) => a.regionId as string));
+    for (const m of MISSES) {
+      const [d, kind, r] = m.split(' ');
+      expect(['hard', 'master'], m).toContain(d);
+      expect(['natural', 'content'], m).toContain(kind);
+      expect(regions.has(r as string), m).toBe(true);
+    }
+  });
 });
 
 describe('grinding over-levelled: less XP, still a viable path', () => {

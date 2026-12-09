@@ -30,12 +30,17 @@ import { leaderTeam, SKY_SHELF_K } from './skillGap';
 
 const BY_ID = new Map(SKY_SHELF_TRAINERS.map((t) => [t.id as string, t]));
 
-/** A leader as Hard fields it: alternates applied, then the Hard members. */
+/**
+ * A leader as Hard fields it: alternates applied, then the Hard members, without their
+ * `difficulties` (the team builder filters by them since track DIFFICULTY, and `kitProblems`
+ * builds this team at Normal levels).
+ */
 function onHard(t: TrainerDef): TrainerDef {
-  return {
-    ...t,
-    team: { ...t.team, members: membersOn(withDifficultyAlternates(t.id, t.team.members), 'hard') },
-  };
+  const members = membersOn(withDifficultyAlternates(t.id, t.team.members), 'hard').map((m) => {
+    const { difficulties: _d, ...rest } = m;
+    return rest;
+  });
+  return { ...t, team: { ...t.team, members } };
 }
 
 /** Problems with a built team: forms outside the catalog or legendary, moves not learned at level. */

@@ -1,8 +1,9 @@
 /**
  * Master difficulty escalates a planned trainer's plan, not its stats (track LEADERS-CORE;
  * SKILL-AUDIT fix 4a): every member holds an item, the side starts with more CP, the plan's key
- * Calls are in its list. Levels are the same as Hard. An unplanned trainer is unchanged. The
- * extra CP reaches the battle through `SideSetup.cpBonus`.
+ * Calls are in its list. Levels are Hard's raised by the difficulty factors (owner decision v0.76:
+ * +5% on Hard, +10% on Master). An unplanned trainer gets no CP bonus. The extra CP reaches the
+ * battle through `SideSetup.cpBonus`.
  */
 import { describe, expect, it } from 'vitest';
 import { CONTENT } from '../../../content/index';
@@ -12,6 +13,7 @@ import type { TrainerDef } from '../../../src/contracts/trainer';
 import { simulateBattle } from '../../../src/engine/battle/core';
 import { presetIdFor, rulesFor } from '../../../src/engine/battle/features';
 import { createRng } from '../../../src/engine/rng';
+import { scaleLevel } from '../../../src/engine/scaling';
 import { buildNpcTeam, MASTER_PLAN_CP_BONUS } from '../../../src/engine/trainers';
 import { regionPacks } from '../../../src/game/campaign/regions';
 import { DATA, kindrelOf } from '../ai/fixtures';
@@ -35,12 +37,18 @@ describe('Master escalates the plan (LEADERS-CORE, fix 4a)', () => {
     for (const c of def.plan?.keyCalls ?? []) expect(m.callIds).toContain(c);
   });
 
-  it('levels match Hard, and Hard gets no CP bonus', () => {
+  it('levels are Normal’s raised by 5% on Hard and 10% on Master (v0.76), and Hard gets no CP bonus', () => {
     const def = councillor();
+    const n = buildNpcTeam(
+      def,
+      { k: 3, band: bandFor(3), difficulty: 'normal', saveSeed: 4 },
+      { db: CONTENT },
+    );
     const h = build(def, 'hard');
     const m = build(def, 'master');
     expect(h.cpBonus).toBeUndefined();
-    expect(m.kindrels.map((k) => k.level)).toEqual(h.kindrels.map((k) => k.level));
+    expect(h.kindrels.map((k) => k.level)).toEqual(n.kindrels.map((k) => scaleLevel(k.level, 1050)));
+    expect(m.kindrels.map((k) => k.level)).toEqual(n.kindrels.map((k) => scaleLevel(k.level, 1100)));
   });
 
   it('an unplanned trainer is the same on Master as before (no CP bonus, no added items)', () => {
