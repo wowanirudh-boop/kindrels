@@ -318,6 +318,7 @@ async function openByFlag(
 describe.each([...REGION_IDS])('%s: the main route has a source before every block', (region) => {
   it('reaches every hall master and the registrar, fetching what the goal line names', async () => {
     const legs = await walkMainRoute(region);
+    if (process.env.PRINT_ROUTE) console.log(region, JSON.stringify(legs));
     expect(legs.length).toBe(
       (regionPack(region)?.def.hallIds.length ?? 0) + (legs.at(-1)?.target.includes('registrar') ? 1 : 0),
     );
