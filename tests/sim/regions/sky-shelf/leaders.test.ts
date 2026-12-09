@@ -166,6 +166,11 @@ describe('Sky Shelf hall trials', () => {
       expect(partner.storyPos).toBe(hall?.storyPos);
       for (const k of leaderTeam(partner, SKY_SHELF_K, 'normal', 1).kindrels)
         expect(CATALOG_FORMS.has(k.formId), `${partner.id} ${k.formId}`).toBe(true);
+      for (const m of partner.team.members) {
+        const fam = CONTENT.families.get(m.familyId);
+        const legendary = fam?.forms.some((f) => CONTENT.forms.get(f)?.legendary) ?? true;
+        expect(legendary, `${partner.id} ${m.familyId} is legendary`).toBe(false);
+      }
     }
   });
 });

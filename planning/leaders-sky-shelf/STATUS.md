@@ -33,7 +33,33 @@ because this track uses its `TrainerPlan` contract and skill-gap harness). Plan:
   `skill-gap.test.ts` (owner targets, CI-sized), `tests/e2e/world/sky-shelf-trials.spec.ts`
   (talk to the Starstone guide, wrong answer explained, all three projects).
 
-## Results (LEADERS-CORE harness, k = 5, Normal, 30 battles per row, seed 20261209)
+## Results: current convention (integrator ruling, LEADERS-CORE c28c4109)
+
+Party of 8; the masher plays a **random** team, tier 4 a **counter-picked** team (best type
+matchups from the regions played; for a hall master, its own region's families). Hall 1 targets:
+masher ≤ 0.50, tier 4 ≥ 0.80; others ≤ 0.25 and ≥ 0.70. k = 5, Normal, 30 battles, seed 20261209.
+
+| Leader | masher (random 8) | tier 4 (counter 8) | curve expert (8, tier 3) |
+|---|---:|---:|---:|
+| Orla (hall 1) | 0.67 ✗ (≤ 0.50) | **1.00** | 0.90 |
+| Ilka | 0.47 ✗ | **1.00** | 0.867 ✗ |
+| Aldo | 0.43 ✗ | **0.90** | 0.93 |
+| Marit | 0.80 ✗ | **1.00** | 0.90 |
+| Wyn | 0.83 ✗ | **1.00** | 1.00 |
+| Liesl | 0.50 ✗ | **1.00** | — |
+| Strand | 0.77 ✗ | **1.00** | — |
+| Brask | 0.80 ✗ | **1.00** | — |
+| Aurel (champion) | **0.23** | **1.00** | — |
+
+- **Tier 4 with a counter team meets the target for all nine**, hall 1 included.
+- **The masher target is open for eight of nine.** The integrator ruled it structural (a random
+  party of 8 against 4–6 at equal level) and asked tracks not to chase it with levels, items or
+  extra members until the owner answers the hall party-size question. None was added; the rows
+  are expected failures in `skill-gap.test.ts`. The champion meets it (0.23): his hazards charge
+  every one of eight entries.
+- champion8 (`tests/sim/balance/champion8.test.ts`) passes.
+
+### Earlier convention (party 6, random team for both), kept for comparison
 
 | Leader | masher | masher +5 | smart (t2) | master (t4) | masher, no plan | curve expert (8, t3) |
 |---|---:|---:|---:|---:|---:|---:|
@@ -51,7 +77,7 @@ Baseline before this track (12 battles): master 0.75 / 0.58 / 0.25 / 0.17 / 0.83
 0.92 / 0.33 and masher 0.33 / 0.08 / 0.00 / 0.00 / 0.42 / 0.00 / 0.00 / 0.83 / 0.00 in the same
 order. Six of nine now meet both owner targets; four of five halls keep curve1's expert band (Ilka is one battle short).
 
-## Not met: reported, no test loosened
+## Not met (earlier convention), kept for the record
 
 1. **Aldo: tier-4 wins 0.60 (target 0.70).** Every set-up team tried (about 200 screened: two or
    one win conditions, screens or none, `setupStages` 1–3, five profiles) plateaued at 0.50–0.63
@@ -76,6 +102,18 @@ order. Six of nine now meet both owner targets; four of five halls keep curve1's
    gates) need world-engine support owned by other tracks; PLAN.md's trial column describes the
    intent.
 
+## Integrator scope additions (SKILL-AUDIT)
+
+- **(a) Hall 1 signature mechanic:** Orla's Starfall weather, telegraphed by the Starstone trial.
+- **(b) Light plan tags:** all fifteen hall juniors carry a tag previewing their master's plan
+  (setter, user, full loop). **Route trainers are not tagged yet** (31 placed route trainers; left
+  for a follow-up so this branch can be integrated).
+- **(c) De-duplication:** Sky Shelf's overlapping-team count is 68, down from the baseline 69 (and
+  73 mid-track); `repetitionBaseline.ts` lowered to 68. The only unused non-legendary families went
+  to Rue and Hal and gate 3 (the other unused families are legendaries); gate 3, Kiln Ostrom, Core Sten, Corin, Brask, Aurel and
+  Marit swapped families so no family exceeds its game-wide cap. Trials battle with the player's
+  own party (no loaned teams; owner decision 2026-12-09).
+
 ## History (before LEADERS-CORE landed)
 
 The first harness (`skillGap.ts` here, 8-member player, tier-1 Basic as "masher" with combos) found
@@ -85,15 +123,17 @@ serves only the curve-expert column.
 
 ## Checks
 
-- `npm run check`: 301 test files, 4463 passed, 5 expected failures (this track's four known gaps
-  and one older one), 14 skipped; `tests/sim/balance/champion8.test.ts` passes.
+- `npm run check` (after merging LEADERS-CORE c28c4109): 305 test files, 4905 passed, 10 expected
+  failures (this track's open masher rows and Ilka's curve band, plus older ones), 14 skipped;
+  `tests/sim/balance/champion8.test.ts` and the repetition check pass.
 - e2e (`npm run build:e2e`, stale `vite preview` killed first), all three projects:
   `world/sky-shelf-trials.spec.ts`, `world/sky-shelf.spec.ts`, `campaign/regions.spec.ts`:
   23 passed, 40 skipped by the specs' own project and region rules, 0 failed.
 
 ## For the integrator
 
-- This branch contains `claude/leaders-core` (merged, unchanged). Merge leaders-core first; this
+- This branch contains `claude/leaders-core` up to c28c4109 (merged, unchanged except Sky Shelf's
+  repetition baseline, lowered 69 → 68). Merge leaders-core first; this
   branch then merges cleanly on top.
 - `world/scripts.ts` (TOWNLIFE-sky-shelf's file) changes by one re-export line only.
 - Owner input that would close the gaps: AI depth that punishes a boost turn (Aldo), and whether a

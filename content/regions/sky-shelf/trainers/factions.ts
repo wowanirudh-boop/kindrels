@@ -161,7 +161,7 @@ const GATE_3 = asc(
   'factionGrunt',
   [460, 490],
   450,
-  [member('pugstilt'), member('plushid'), member('phosella')],
+  [member('pugstilt'), member('eavehang'), member('usnipede')],
   'Results, not visitors. Ours evolve on schedule.',
   'On schedule, and still beaten. I will log that.',
 );
@@ -309,10 +309,8 @@ const ENGINE_CAPTAIN = dom(
   740,
   [
     kitted('rimspark', ['storm-call', 'arc-lance', 'monolith-drop', 'jolt-dash']),
-    kitted('jagscale', ['bulwark-plating', 'monolith-drop', 'arc-lance', 'crag-crash'], {
-      form: 'jagbastion',
-    }),
-    kitted('tinsbill', ['arc-lance', 'surge-ram', 'radiant-rush', 'radiant-mend']),
+    kitted('lockantler', ['bulwark-plating', 'forge-hammer', 'magnetic-lance', 'glacier-glide']),
+    kitted('plasmeda', ['arc-lance', 'surge-ram', 'numbing-pulse', 'radiant-mend']),
     kitted('hailcub', ['monolith-drop', 'bolide-crash', 'hold-fast', 'crystal-ray']),
     kitted('riftspin', ['storm-call', 'arc-lance', 'locust-storm', 'dawn-ray'], { item: 'focus-prism' }),
     kitted('rockpika', ['crystal-ward', 'monolith-drop', 'crag-crash', 'glacier-glide']),

@@ -128,7 +128,7 @@ export const SKY_SHELF_CHAMPION: TrainerDef = trainer({
   },
   members: [
     kitted('rockpika', ['shard-scatter', 'monolith-drop', 'frost-lance', 'glacier-glide']),
-    kitted('rubbun', ['jagged-ground', 'tremor-stomp', 'crag-crash', 'quick-step']),
+    kitted('umbersnout', ['jagged-ground', 'tremor-stomp', 'fault-line', 'quick-step']),
     kitted('purlgob', ['riptide-rush', 'crystal-ray', 'tidal-mend', 'steady-breath']),
     kitted('jotquoll', ['jagged-ground', 'pulsar-burst', 'bedrock-pulse', 'quick-step']),
     kitted('oozeskip', ['jagged-ground', 'riptide-rush', 'bedrock-pulse', 'hold-fast'], {

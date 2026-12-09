@@ -13,7 +13,7 @@ export const REPETITION_BASELINE = {
     starwell: 74,
     fjord: 72,
     canopy: 65,
-    'sky-shelf': 69,
+    'sky-shelf': 68,
     'iron-capital': 83,
     'first-wilds': 81,
   } as Readonly<Record<string, number>>,

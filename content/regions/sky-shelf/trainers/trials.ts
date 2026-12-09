@@ -35,7 +35,7 @@ export const SKY_SHELF_TRIAL_UPDRAFT: TrainerDef = trainer({
   storyPos: 260,
   aiProfile: 'opportunist',
   members: [
-    kitted('jetwisp', ['favouring-wind', 'vortex-lance', 'talon-dive', 'quick-step']),
+    kitted('rushpip', ['favouring-wind', 'vortex-lance', 'talon-dive', 'hold-fast']),
     kitted('peachflit', ['vortex-lance', 'talon-dive', 'echo-burst', 'glacier-glide']),
   ],
   intro: 'The gate opens with the gust. Can you move before my wind?',
