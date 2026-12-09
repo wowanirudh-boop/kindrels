@@ -1,0 +1,74 @@
+# FIX-MOVEMENT status
+
+Branch `claude/fix-movement`, from `main` c9126585. Source: the blind speedrun reports on `claude/speedrun-canopy`, `claude/speedrun-iron-capital` and `claude/speedrun-starwell` (`planning/playtest/speedrun-*/REPORT.md`).
+
+## 1. Taps and holds: FIXED
+
+**Cause (reproduced in Chromium on `?scene=world-fixture`).** The overworld only polled held keys once per frame (`WorldScene.intent`). A tap whose key-down and key-up both landed between two frames was never seen: no step and no turn. A tap held for 30 ms or longer already stepped. There was no turn-in-place delay to tune. The "Left presses only turned the character" in the Starwell report was a blocked step (the exit was one row off), which turns the player by design.
+
+**Fix.** `src/game/world/moveIntent.ts` (pure, unit-tested) now decides the step at each boundary:
+- Every direction press (an `onPress` edge in the overworld context) is buffered for `TAP_BUFFER_MS` = 250 ms. If no direction is held at the next step boundary, the buffered press takes one step (or turns the player when the tile is blocked) and is then used up. One press made during a step is kept for the next boundary. Taps are not queued, so they cannot overshoot.
+- **Holds absorbed by walls.** The first held direction keeps priority (unchanged). The other held directions are now passed to the sim as `alt`, newest first. When the first direction is blocked and an alternative is open, the sim takes the alternative (`WorldSim.pickDir`, a probe with no side effects). Holding Right + Up against a wall now slides up instead of standing still. A new two-key hold is led by the newer press, not by the fixed up/down/left/right order.
+- The battle, dialogue and script guard (`systems.busy()`) resets the buffer, so a press made during a dialogue never walks afterwards.
+
+**Not changed.** Single-key holds into a prop still stop. The sign and tree corridor near the Rootfall ranger post (canopy report J) is region layout, owned by TOWNLIFE.
+
+## 2. Run: FIXED
+
+- **Persistent toggle.** A new Options setting, **Always run** (Off by default, stored with the other play preferences in `kindrels.prefs.v1`). With it on, the player runs without Shift, and holding Shift (or pad B, or the touch Run toggle) walks. The world reads it live, so changing it in the menu applies at once.
+- **Exit brake.** In the campaign, a run carried over from earlier steps stops on the last tile before the player would leave the area (a seam, a region gate, or a warp on the map edge) for `EXIT_PAUSE_MS` = 350 ms. The player faces the exit during the stop. Still holding, the player crosses and keeps running. A fresh press, a walk, a scripted walk, and doors inside a map are never braked.
+- The brake is a `WorldSim` option (`exitPauseMs`) that `src/game/slice/play.ts` sets. The engine default and the world fixture stay unbraked, so the T6 acceptance test ("a held Run carries across a seam, a door and a gate", unit and e2e) is unchanged and passes. The fixture takes `&exitPause=<ms>` and `&alwaysRun=1` for the new e2e checks. The reasoning is in `planning/DECISIONS.md`.
+
+## 3. Whiteout recovery: NOT CHANGED (owner rule), reported
+
+`design/GDD.md` §4, **OWNER DIRECTION (v0.62), ruling 2**, says: "The respawn is the last care house. Healing in a care house, or first entering one, makes it the respawn point; a beaten player wakes inside the last care house reached, and the healer says so." This is an owner rule, so per the brief neither change was made:
+- respawning at a hall's entrance after a loss inside the hall, and
+- respawning at the nearest visited mending house by walking distance instead of the last one reached.
+
+The code implements the rule as written: `campaignAreaEntered` sets the respawn when the player enters a mending house or a region's arrival town, and `campaignWake` wakes the player there. The loss fee (v0.62 ruling 3: the prize, at most 10% of the wallet and at most 200 marks) is untouched.
+
+**What the reports show (for the owner):**
+- **Starwell.** The tester lost at Canyonmouth Hall and woke at Wayspring (about 100 tiles away), but **Canyonmouth has its own mending house** (`canyonmouth-mending-house`). They had never stepped inside it, so it was never their respawn.
+- **Iron Capital.** The tester woke at Cinder Gate or Old Quarter, 2–5 minutes from Foundry Hall, but **Foundry Ward has its own mending house** (`foundry-ward-mending-house`). Same cause.
+- **Canopy.** Pyramid Hall is in Lianaway, a route node with no mending house. The nearest is Rootfall (about 100–110 steps). A layout question for TOWNLIFE-canopy or LEADERS, not a respawn rule.
+
+**Options for the owner (major decision: changes an approved rule):**
+- (a) Keep the rule. Guidance (FIX-GUIDANCE) points new arrivals into each town's mending house, and a hall town's mending house becomes the respawn on the way in.
+- (b) Amend ruling 2: a loss inside a hall wakes the player at the hall's entrance, healed. The steward already heals between hall trainers, so this matches the hall's own care. This is the brief's proposal.
+- (c) Amend ruling 2: wake at the nearest mending house the player has entered, by walking distance from where they lost.
+
+(b) and (c) can be combined. Either is small to build once approved: `campaignWake` takes the loss area, and `afterBattle` already knows whether the battle was a hall battle.
+
+## 4. Early wild levels: MEASURED, reported per region (no change)
+
+Full table: `planning/fix-movement/ENCOUNTER-LEVELS.md`, generated by `WRITE_LEVELS=1 npx vitest run tests/sim/world/early-levels.test.ts`. The test checks all eight regions and the Starwell dunes case.
+
+**Where the numbers live.** A wild level is `levelAt(bandFor(k), relLevel)`. The band table (`src/contracts/bands.ts`) is a FROZEN contract, and every `relLevel` is set per slot in each region's `content/regions/<r>/habitats/*.ts`. There is no engine-wide offset table, so per the brief nothing was changed.
+
+**First walking habitats at k = 0, against the Lv 5 first partners** ("above" is the chance a wild met there is above Lv 5, using slot weights and a uniform per-mille draw):
+
+| Region | Nearest walking habitats | Levels | Above Lv 5 |
+|---|---|---|---|
+| Canopy Ruins | Fernroot Trail | 3–5 | 0% |
+| First Wilds | Cinderfall Road | 3–6 | 6% |
+| Fjord Isles | Harrow Strand | 3–6 | 6% |
+| Iron Capital | Smelter Road | 3–5 | 0% |
+| Sky Shelf | Meadow Steps (both) | 1–6 | 4% |
+| Starwell Desert | Glass Dunes (both) | 3–6 | 6% |
+| Starwell Desert | Steppe Road (both) | 3–6 | 31% |
+| Starwell Desert | **Salt Lake Shore** | **6–9** | **100%** |
+| Terrace Highlands | Barley Terraces | 3–6 | 6% / 31% |
+| Terrace Highlands | **Broken Aqueduct** | **4–7** | **56%** |
+| Tidewater Delta | Glasswater Flats | 3–6 | 6% |
+
+**Reading.** Against the Lv 5 starter, the nearest habitats are fair in every region: a wild above Lv 5 is at most a 6% chance, except Starwell's Steppe Road and Terrace's lower meadow (31%). The Starwell report's "Lv 6 wild against a Lv 4 party" comes from Glass Dunes (Lv 3–6, where Hurlbur, Gnashnip and Heedkit live). The tester's Lv 6 Hurlbur faced *caught* partners at Lv 3–4, not the Lv 5 starter. Catches in the same habitat roll Lv 3–6 too, so a new catch is often below the wilds around it. Outliers for the region tracks: **Starwell `salt-lake-crust`** (`STARWELL_LEVELS.saltCrust` [120, 200] gives Lv 6–9, 2 hops from Wayspring like the dunes) and **Terrace `aqueduct-shingle`** (Lv 4–7). The region tracks own these numbers.
+
+## Tests
+
+- Unit: `src/game/world/moveIntent.test.ts` (taps, buffer expiry, held priority and alternatives, Always run), `src/game/world/sim/worldSim.test.ts` (exit brake on a carried run; no brake for walks, fresh presses or without the option; wall slide).
+- Measurement: `tests/sim/world/early-levels.test.ts`.
+- e2e, desktop and both phone viewports: `tests/e2e/world/fix-movement.spec.ts` (a one-frame tap steps one tile and three taps walk three tiles; Always run runs and Shift walks; the exit brake stops at a seam and then crosses). The T6 held-run test, the 60 fps world test, the audio perf gates, the held-Run restart tests and the touch-stick tests were re-run against this branch (see the commit log).
+
+## Owned files touched
+
+`src/game/world/{moveIntent.ts, WorldScene.ts, fixtureEntry.ts, sim/worldSim.ts}`, `src/game/ui/prefs.ts` (`alwaysRun`), `src/game/slice/optionsPanel.ts` (one setting row, shared with FIX-MENUS: a small additive change), `src/game/slice/play.ts` (two `WorldSceneData` fields).
