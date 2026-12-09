@@ -14,8 +14,9 @@
 import { describe, expect, it } from 'vitest';
 import { bandFor, levelAt } from '../../../src/contracts/bands';
 import type { RegionId } from '../../../src/contracts/ids';
-import { levelStep, xpToNext } from '../../../src/engine/progression/xp/xp';
-import { FIRST_REGIONS } from '../../../tools/balance/naive';
+import { DIFFICULTIES } from '../../../src/contracts/trainer';
+import { BENCH_XP_SHARE, levelStep, xpToNext } from '../../../src/engine/progression/xp/xp';
+import { FIRST_REGIONS, NATURAL_WILD } from '../../../tools/balance/naive';
 import {
   contentOnlyCampaign,
   grindEarlyRoutes,
@@ -100,6 +101,35 @@ describe('owner decision v0.75: content alone brings the player to each hall (co
     };
     if (SHORT.has(regionId)) it.fails(`${regionId} (short: see STATUS.md)`, check);
     else it(regionId, check);
+  }
+});
+
+describe('the arrival checks on every difficulty', () => {
+  // Levels do not scale with difficulty (DIFFICULTY_LEVEL_FACTOR is 1000‰ for all four); casual and
+  // normal ease the first leg (levels ×0.9, smaller teams), hard and master field the authored
+  // teams. A miss is pinned with it.fails in MISSES and reported in STATUS.md, not tuned.
+  const MISSES: ReadonlySet<string> = new Set([]);
+  for (const difficulty of DIFFICULTIES) {
+    const natural = naturalCampaign('current', SEED, BENCH_XP_SHARE, NATURAL_WILD, difficulty);
+    const content = contentOnlyCampaign(SEED, difficulty);
+    const cases: [string, () => void][] = [
+      [
+        `${difficulty}: natural arrival from ace − 4 to the Solid limit`,
+        () => {
+          for (const a of natural) {
+            expect(a.top, `${a.hall}`).toBeGreaterThanOrEqual(a.masterAce - 4);
+            expect(a.top - a.masterAce, a.hall).toBeLessThanOrEqual(4 * levelStep(a.masterAce));
+          }
+        },
+      ],
+      [
+        `${difficulty}: content-only arrival at least ace − 4`,
+        () => {
+          for (const a of content) expect(a.top, `${a.hall}`).toBeGreaterThanOrEqual(a.masterAce - 4);
+        },
+      ],
+    ];
+    for (const [name, check] of cases) (MISSES.has(name) ? it.fails : it)(name, check);
   }
 });
 
