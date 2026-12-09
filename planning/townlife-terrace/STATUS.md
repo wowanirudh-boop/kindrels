@@ -109,8 +109,8 @@ Terrace's number is now 8, the trainers placed in the two healers' areas: Dustwi
 `te-continuum-tove`. None is on Terrace's first leg (Stepvale, Barley Terraces, Broken Aqueduct,
 Saltstair), so the first hall's balance numbers do not move.
 
-Pre-existing, not this track's: `tests/sim/no-grind/no-grind.test.ts` ("Masterful at 42 of
-47") fails on `claude/integ-w37` @ b589d2f3 itself (41 of 42), with or without these changes.
+`npm run check` on integ-w37 @ 5e41aaa3 plus this work: exit 0; 356 files, 5788 passed,
+47 expected fail, 14 skipped. (The no-grind failure seen on b589d2f3 is gone on 5e41aaa3.)
 
 ## Layout patterns avoided
 
