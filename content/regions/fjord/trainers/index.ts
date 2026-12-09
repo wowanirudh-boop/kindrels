@@ -14,6 +14,7 @@ import { FJORD_ROUTE_TRAINERS } from './route';
 
 export * from './championship';
 export * from './define';
+export * from './difficulty';
 export * from './factions';
 export * from './halls';
 export * from './places';
