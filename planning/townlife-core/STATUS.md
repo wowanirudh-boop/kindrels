@@ -83,7 +83,9 @@ Highbough Hall's door was boxed in by its sign and a route trainer after the Can
 - arriving through a warp must not box the player in: from the arrival tile the area must lead to another warp, a gate, a map edge or its spawn;
 - every quest giver (town, route or interior) must have a reached tile beside it (NPCs with `when` are skipped).
 
-`tests/sim/townlife/doors.test.ts` boxes in a real hall door's front with signs and walls in a quest giver, and checks both are caught. `claude/integ-w33` was not on the remote when this was written, so the check ran on this branch (0 offenders); on integ-w33 before commit 3a04cd84 it should list `highbough warp hall-door` and its arrival.
+`tests/sim/townlife/doors.test.ts` boxes in a real hall door's front with signs and walls in a quest giver, and checks both are caught. Verified on `claude/integ-w33` (207bdb23) merged with this branch: 0 offenders, all 57 town-life tests pass. With the integrator's fix 3a04cd84 reverted, the check reports exactly `highbough warp hall-door (18, 12)` and `highbough arrival hall-door (18, 13)`, and the enforcing test fails, so it would have caught the bug.
+
+Round 3 poll (2026-12-09 00:48 UTC): no new needs on any region branch; every open item is covered by rounds 1–2 (canopy notes it has not moved onto the CORE APIs yet).
 
 ## Integrator messages (2026-12-08, 22:34 and 22:35)
 
