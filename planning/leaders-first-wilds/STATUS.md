@@ -49,4 +49,4 @@ Before this track (main at 9e8795e, 8 runs, this track's first harness): every l
 
 ## e2e
 
-`tests/e2e/world/first-wilds.spec.ts` and `tests/e2e/campaign/regions.spec.ts` on desktop, phone-portrait and phone-landscape: see the final commit message.
+`tests/e2e/world/first-wilds.spec.ts` and `tests/e2e/campaign/regions.spec.ts` on desktop, phone-portrait and phone-landscape: 21 passed, 42 skipped by the specs' own rules (the campaign walkthrough runs on desktop only), 0 failed.
