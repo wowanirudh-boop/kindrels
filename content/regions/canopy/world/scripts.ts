@@ -1085,3 +1085,4 @@ const QUESTS = [
 ] as const;
 export const CANOPY_QUESTS = QUESTS.map((q) => q.quest);
 export const CANOPY_QUEST_FOLK: readonly TownTrigger[] = QUESTS.flatMap((q) => q.triggers);
+export { CANOPY_TRIAL_TRIGGERS } from './hall-trials';

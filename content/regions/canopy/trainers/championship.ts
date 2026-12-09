@@ -132,7 +132,6 @@ export const CANOPY_CHAMPION: TrainerDef = trainer({
   plan: {
     archetype: 'combo',
     lead: 'moxidart' as FamilyId,
-    winCondition: ['rheokit' as FamilyId],
     keyMoves: ['drowsy-pollen', 'numbing-pulse', 'venom-dose', 'swarm-signal'] as MoveId[],
     switchRule: 'threatened',
     counter:
