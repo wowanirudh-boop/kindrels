@@ -110,9 +110,9 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
       slot('dashember', 15, L.ridge), // fire, fighting
       slot('draftkite', 15, L.ridge, { weather: ['wind'] }), // dragon
       slot('rivglim', 12, L.ridge), // metal, light
-      slot('tombcarp', 10, L.ridge, night), // ghost
+      slot('tombcarp', 4, L.ridge, { ...night, ...rare }), // ghost (v0.78: a rare early find, at most 5%)
       slot('threnwhelp', 6, L.ridge, rare), // dragon, ghost
-      slot('cuspecter', 5, L.ridge, rare), // metal, ghost
+      slot('cuspecter', 4, L.ridge, rare), // metal, ghost (v0.78: a rare early find, at most 5%)
     ],
   },
   // ---- coast: the escarpment shingle and the harbour -------------------------------------
