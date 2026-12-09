@@ -31,13 +31,7 @@ import {
   stageLevelAllows,
   trainedAheadMoves,
 } from '../../../src/engine/scaling';
-import {
-  altApplies,
-  buildNpcTeam,
-  isPlanMember,
-  teamOnDifficulty,
-  trainedAheadKit,
-} from '../../../src/engine/trainers';
+import { buildNpcTeam, isPlanMember, teamOnDifficulty, trainedAheadKit } from '../../../src/engine/trainers';
 import {
   difficultyFlag,
   difficultyFlags,
@@ -65,18 +59,15 @@ const build = (t: TrainerDef, difficulty: Difficulty, k = 3) =>
   buildNpcTeam(t, { k, band: bandFor(k), difficulty, saveSeed: 9 }, { db: CONTENT });
 
 describe('difficulty helpers', () => {
-  it('orders the difficulties and reads `from` and `difficulties`', () => {
+  it('orders the difficulties and reads member and trainer `difficulties`', () => {
     expect(atLeastDifficulty('master', 'hard')).toBe(true);
     expect(atLeastDifficulty('normal', 'hard')).toBe(false);
     const m: TeamMemberTemplate = { familyId: 'x' as FamilyId };
     for (const d of DIFFICULTIES) expect(memberOnDifficulty(m, d)).toBe(true);
-    expect(DIFFICULTIES.map((d) => memberOnDifficulty({ ...m, from: 'hard' }, d))).toEqual([
-      false,
-      false,
-      true,
-      true,
-    ]);
-    expect(DIFFICULTIES.map((d) => memberOnDifficulty({ ...m, from: 'master' }, d))).toEqual([
+    expect(
+      DIFFICULTIES.map((d) => memberOnDifficulty({ ...m, difficulties: ['hard', 'master'] }, d)),
+    ).toEqual([false, false, true, true]);
+    expect(DIFFICULTIES.map((d) => memberOnDifficulty({ ...m, difficulties: ['master'] }, d))).toEqual([
       false,
       false,
       false,
@@ -153,47 +144,40 @@ describe('more powerful Kindrels', () => {
     for (const f of plan) expect(m.get(f), f).toBe(n.get(f));
   });
 
-  it('applies an authored `hardAlt` on Hard and Master, not on a plan member, keeping the slot’s level', () => {
+  it('fields a stronger alternate as two members with complementary difficulty lists, in the same slot', () => {
     const base = unplanned();
     const taken = new Set(base.team.members.map((m) => m.familyId));
     const other = (fjord?.trainers ?? [])
       .flatMap((t) => t.team.members.map((m) => m.familyId))
       .find((f) => !taken.has(f)) as FamilyId;
+    const [first, ...rest] = base.team.members;
+    if (!first) throw new Error('no member');
     const t: TrainerDef = {
       ...base,
       team: {
         ...base.team,
-        members: base.team.members.map((m, i) =>
-          i === 0
-            ? { ...m, hardAlt: { familyId: other } }
-            : i === 1
-              ? { ...m, hardAlt: { familyId: other, from: 'master' } }
-              : m,
-        ),
+        members: [
+          { ...first, difficulties: ['casual', 'normal'] },
+          { familyId: other, difficulties: ['hard', 'master'] },
+          ...rest,
+        ],
       },
     };
     const fams = (d: Difficulty) => teamOnDifficulty(t, d).map((m) => m.familyId);
     expect(fams('normal')).toEqual(base.team.members.map((m) => m.familyId));
     expect(fams('casual')).toEqual(base.team.members.map((m) => m.familyId));
-    expect(teamOnDifficulty(t, 'hard')[0]?.familyId).toBe(other);
-    expect(teamOnDifficulty(t, 'hard')[1]?.familyId).toBe(base.team.members[1]?.familyId);
-    expect(teamOnDifficulty(t, 'master')[1]?.familyId).toBe(other);
-    const fam = (k: { formId: FormId }) => CONTENT.forms.get(k.formId)?.familyId;
-    const n = build(t, 'normal');
-    const h = build({ ...t, team: { ...t.team, members: t.team.members.slice(0, 1) } }, 'hard');
-    expect(fam(h.kindrels[0] as never)).toBe(other);
-    expect(fam(n.kindrels[0] as never)).toBe(base.team.members[0]?.familyId);
-    // A plan member never takes its alternate.
-    const p = planned();
-    const lead = p.team.members.findIndex((m) => isPlanMember(p, m));
-    const withAlt = {
-      ...p.team.members[lead],
-      hardAlt: { familyId: other },
-    } as (typeof p.team.members)[number];
-    expect(altApplies(p, withAlt, 'master')).toBe(false);
+    expect(fams('hard')).toEqual([other, ...rest.map((m) => m.familyId)]);
+    // Normal builds exactly as the trainer without the alternate.
+    expect(build(t, 'normal')).toEqual(build(base, 'normal'));
+    const fam = (k: { formId: FormId } | undefined) =>
+      k ? CONTENT.forms.get(k.formId)?.familyId : undefined;
+    const h = build(t, 'hard').kindrels;
+    expect(h.some((k) => fam(k) === other)).toBe(true);
+    expect(h.some((k) => fam(k) === first.familyId)).toBe(false);
+    expect(h).toHaveLength(base.team.members.length);
   });
 
-  it('fields `from` members only from their difficulty, after the members every difficulty fields', () => {
+  it('fields extra members only on their difficulties, after the members every difficulty fields', () => {
     const base = unplanned();
     const extra = (fjord?.trainers ?? [])
       .flatMap((t) => t.team.members)
@@ -205,8 +189,8 @@ describe('more powerful Kindrels', () => {
         ...base.team,
         members: [
           ...base.team.members,
-          { familyId: extra[0]?.familyId as FamilyId, from: 'hard' },
-          { familyId: extra[1]?.familyId as FamilyId, from: 'master' },
+          { familyId: extra[0]?.familyId as FamilyId, difficulties: ['hard', 'master'] },
+          { familyId: extra[1]?.familyId as FamilyId, difficulties: ['master'] },
         ],
       },
     };
@@ -215,7 +199,6 @@ describe('more powerful Kindrels', () => {
     expect(build(t, 'casual').kindrels).toHaveLength(n);
     expect(build(t, 'hard').kindrels).toHaveLength(n + 1);
     expect(build(t, 'master').kindrels).toHaveLength(n + 2);
-    // Normal is exactly the authored trainer without the extra members.
     expect(build(t, 'normal')).toEqual(build(base, 'normal'));
   });
 
@@ -323,11 +306,10 @@ describe('difficulty-only trainers in the world', () => {
     expect(g.flags.get()['difficulty-hard' as never]).toBe(false);
   });
 
-  it('every difficulty-only trainer lists only Hard or Master, stands as its own NPC and is not a hall master', () => {
+  it('every difficulty-only trainer lists a difficulty, stands as its own NPC and is not a hall master', () => {
     for (const p of packs)
       for (const t of p.trainers.filter((x) => x.difficulties !== undefined)) {
         expect(t.difficulties?.length, t.id).toBeGreaterThan(0);
-        for (const d of t.difficulties ?? []) expect(['hard', 'master'], t.id).toContain(d);
         // The world hides it through its own NPC's `when`; a person the world placed cannot be hidden.
         for (const pl of p.placements.filter((x) => x.trainerId === t.id))
           expect(pl.npcId, t.id).toBeUndefined();
@@ -338,15 +320,22 @@ describe('difficulty-only trainers in the world', () => {
       }
   });
 
-  it('no `hardAlt` on a plan member, and no alternate or extra member repeats a form', () => {
-    const bad: string[] = [];
+  it('fields every plan member (lead, win condition, key pieces) on every difficulty the trainer exists on', () => {
+    const missing: string[] = [];
     for (const p of packs)
-      for (const t of p.trainers)
-        for (const m of t.team.members)
-          if (m.hardAlt && isPlanMember(t, m)) bad.push(`${t.id}: ${m.familyId}`);
-    expect(bad).toEqual([]);
+      for (const t of p.trainers.filter((x) => x.plan))
+        for (const d of DIFFICULTIES.filter((x) => trainerOnDifficulty(t, x))) {
+          const on = new Set(teamOnDifficulty(t, d).map((m) => m.familyId));
+          for (const m of t.team.members.filter((x) => isPlanMember(t, x) && memberOnDifficulty(x, 'normal')))
+            if (!on.has(m.familyId)) missing.push(`${t.id} ${d}: ${m.familyId}`);
+        }
+    expect(missing).toEqual([]);
+  });
+
+  it('builds every trainer with difficulty-specific members on all four difficulties', () => {
     for (const p of packs)
-      for (const t of p.trainers.filter((x) => x.team.members.some((m) => m.hardAlt || m.from)))
-        for (const d of DIFFICULTIES) expect(() => build(t, d), `${t.id} ${d}`).not.toThrow();
+      for (const t of p.trainers.filter((x) => x.team.members.some((m) => m.difficulties)))
+        for (const d of DIFFICULTIES.filter((x) => trainerOnDifficulty(t, x)))
+          expect(() => build(t, d), `${t.id} ${d}`).not.toThrow();
   });
 });

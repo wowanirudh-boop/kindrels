@@ -442,8 +442,9 @@ export function keptMembers(
 
 /**
  * A plan member (owner decision v0.76, track DIFFICULTY): the plan's lead, a win condition, or a
- * member whose authored moves carry a plan key move. Hard and Master field plan members exactly as
- * authored (no alternate, no extra stage); their moves may still train ahead (never over a key move).
+ * member whose authored moves carry a plan key move. Hard and Master field plan members as
+ * authored: never evolved past their Normal stage (their moves may still train ahead, never over
+ * a key move), and the shared check holds that each is fielded on every difficulty.
  */
 export function isPlanMember(trainer: Pick<TrainerDef, 'plan'>, m: TeamMemberTemplate): boolean {
   const plan = trainer.plan;
@@ -454,26 +455,15 @@ export function isPlanMember(trainer: Pick<TrainerDef, 'plan'>, m: TeamMemberTem
   return (m.moves ?? []).some((id) => keys.has(id));
 }
 
-/** True when `m`'s Hard and Master alternate applies on `difficulty`. */
-export function altApplies(trainer: Pick<TrainerDef, 'plan'>, m: TeamMemberTemplate, d: Difficulty): boolean {
-  const alt = m.hardAlt;
-  return alt !== undefined && atLeastDifficulty(d, alt.from ?? 'hard') && !isPlanMember(trainer, m);
-}
-
 /**
- * The team a trainer fields on `difficulty` (owner decision v0.76): the members of that
- * difficulty (`from`), each replaced by its alternate where one applies (`hardAlt`; the level
- * offset stays). Casual and Normal never apply an alternate; content without `from` or `hardAlt`
- * is unchanged on every difficulty.
+ * The team a trainer fields on `difficulty` (owner decision v0.76): the members whose
+ * `difficulties` include it (absent: every difficulty). A stronger alternate on Hard and Master is
+ * two members with complementary lists, listed next to each other so the alternate takes the
+ * slot's place in the level spread; a master's extra members carry `['hard', 'master']` or
+ * `['master']` and come after the members every difficulty fields.
  */
 export function teamOnDifficulty(trainer: TrainerDef, difficulty: Difficulty): TeamMemberTemplate[] {
-  return trainer.team.members
-    .filter((m) => memberOnDifficulty(m, difficulty))
-    .map((m) => {
-      if (!altApplies(trainer, m, difficulty) || !m.hardAlt) return m;
-      const { from: _from, ...alt } = m.hardAlt;
-      return { ...alt, ...(m.offset !== undefined ? { offset: m.offset } : {}) };
-    });
+  return trainer.team.members.filter((m) => memberOnDifficulty(m, difficulty));
 }
 
 /** The trainer with its team as fielded on `difficulty` (`teamOnDifficulty`). */
@@ -579,8 +569,8 @@ export function npcDifficultyTalents(
  */
 export function buildNpcTeam(authoredTrainer: TrainerDef, ctx: ScalingCtx, deps: NpcTeamDeps): NpcTeam {
   const { db } = deps;
-  // Owner decision v0.76: the members of this difficulty, alternates applied (unchanged on Casual
-  // and Normal). Plan members are kept as authored.
+  // Owner decision v0.76: the members of this difficulty (`difficulties`). Content without the
+  // field is unchanged on every difficulty.
   const trainer = trainerOnDifficultyTeam(authoredTrainer, ctx.difficulty);
   const raised = atLeastDifficulty(ctx.difficulty, 'hard');
   const moveset = deps.moveset ?? makeLevelMoveset(db);

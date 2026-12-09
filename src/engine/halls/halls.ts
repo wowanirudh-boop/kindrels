@@ -61,18 +61,19 @@ export const HALL_MASTER_TEAM_LADDERS: Readonly<Record<Difficulty, readonly numb
 });
 
 /**
- * The team size of the hall master at 0-based `position` in its region's hall order on
- * `difficulty`: the difficulty's ladder in a standard region (v0.72, v0.76), eight in an advanced
+ * The team size of the hall master at 0-based `position` in its region's hall order (the region,
+ * or its tier) on `difficulty`: the difficulty's ladder in a standard region (v0.72, v0.76), eight in an advanced
  * one (v0.74). The team builder fields this many from the authored team (`hallMasterSizeOf` in
  * the campaign; `NpcTeamDeps.teamSize`); on Hard and Master the authored team carries the extra
  * members as `from: 'hard'` / `from: 'master'`.
  */
 export function hallMasterTeamSize(
   position: number,
-  tier: 'standard' | 'advanced' = 'standard',
+  region: 'standard' | 'advanced' | Pick<RegionDef, 'tier'> = 'standard',
   difficulty: Difficulty = 'normal',
 ): number {
   if (!Number.isInteger(position) || position < 0) throw new RangeError(`bad hall position ${position}`);
+  const tier = typeof region === 'string' ? region : region.tier;
   if (tier === 'advanced') return ADVANCED_HALL_MASTER_TEAM;
   const ladder = HALL_MASTER_TEAM_LADDERS[difficulty];
   return ladder[position] ?? ladder[ladder.length - 1] ?? HALL_LEADER_TEAM_MAX;

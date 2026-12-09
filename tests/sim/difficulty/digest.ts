@@ -6,7 +6,7 @@
  */
 import { bandFor } from '../../../src/contracts/bands';
 import type { RegionId, TypeId } from '../../../src/contracts/ids';
-import type { Difficulty, TrainerDef } from '../../../src/contracts/trainer';
+import { type Difficulty, memberOnDifficulty, type TrainerDef } from '../../../src/contracts/trainer';
 import { fnv1a32 } from '../../../src/engine/rng';
 import { buildNpcTeam, NpcTeamError } from '../../../src/engine/trainers';
 import { hallOfTrainer } from '../../../src/game/campaign/regions';
@@ -37,6 +37,28 @@ const DB = () => {
 
 const hex = (s: string) => fnv1a32(s).toString(16).padStart(8, '0');
 
+/**
+ * The definition as difficulty `d` sees it (owner decision v0.76): only the members fielded on `d`,
+ * without the `difficulties` fields. Before v0.76 every view was the definition itself, so a
+ * trainer whose Casual or Normal view still hashes to the recorded `def` must build as it did,
+ * however much Hard and Master content a region has staged on it since.
+ */
+export function defView(t: TrainerDef, d: Difficulty): TrainerDef {
+  const { difficulties: _t, ...rest } = t;
+  return {
+    ...rest,
+    team: {
+      ...t.team,
+      members: t.team.members
+        .filter((m) => memberOnDifficulty(m, d))
+        .map((m) => {
+          const { difficulties: _m, ...mm } = m;
+          return mm;
+        }),
+    },
+  };
+}
+
 /** The k values a trainer is built at: 0, its region's k and 8. */
 function ksOf(t: TrainerDef): number[] {
   const own = t.regionId === 'global' ? -1 : REGION_BY_K.indexOf(t.regionId as RegionId);
@@ -46,6 +68,11 @@ function ksOf(t: TrainerDef): number[] {
 export interface TrainerDigest {
   /** The trainer definition's hash: a changed definition is not comparable. */
   def: string;
+  /**
+   * Per difficulty, the hash of the definition as that difficulty sees it (`defView`). Not in the
+   * fixture (recorded before `difficulties` existed, when every view equalled `def`).
+   */
+  views?: Partial<Record<Difficulty, string>>;
   /** `<difficulty>@k<k>` → the built team's hash. */
   teams: Record<string, string>;
 }
@@ -70,7 +97,9 @@ export function trainerDigest(t: TrainerDef, db = DB()): TrainerDigest {
         teams[`${difficulty}@k${k}`] = `error:${hex(e.message)}`;
       }
     }
-  return { def: hex(stable(t)), teams };
+  const views: Partial<Record<Difficulty, string>> = {};
+  for (const d of UNCHANGED_DIFFICULTIES) views[d] = hex(stable(defView(t, d)));
+  return { def: hex(stable(t)), views, teams };
 }
 
 /** Every content trainer's digest, by id. */
