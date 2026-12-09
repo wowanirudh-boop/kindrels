@@ -21,6 +21,9 @@ Source: the blind speedrun reports on `claude/speedrun-canopy`, `claude/speedrun
 | speedrun-fjord 3 | Hall master's loss line is generic | FIX-GUIDANCE's; this branch does not touch that line. |
 | speedrun-first-wilds 1 | Re-trigger with healer, shop and gate warden | The guard covers every object a Confirm opens (scripts and signs), not only healers. |
 | speedrun-first-wilds 3 | The crest manual gift is a chain of boxes | All manuals given at once are named in one box (`giveCrestManuals`). |
+| speedrun-terrace 1 | "registered as a Artificer" | `withArticle` (`src/game/ui/article.ts`, unit test). The only player-facing "a + name" template was the class offer; item and pickup lines name items without an article. |
+| speedrun-terrace 2 | Re-trigger with the hall steward, healer heals again | Covered by the guard (every object). |
+| speedrun-terrace 3 | "Hey, you! Let's battle!" before every trainer's own intro | Already fixed on `main` by BATTLE-INTRO (9798301e, after the playtest's build 9e8795e5): the generic line stands in only for a trainer with no intro. No change here. |
 
 ## Scope notes
 
