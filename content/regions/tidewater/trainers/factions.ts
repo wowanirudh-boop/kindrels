@@ -16,6 +16,7 @@
  */
 import type { CallId, FactionId, TrainerId } from '../../../../src/contracts/ids';
 import { placementsOf, type TrainerSpot, trainer } from './define';
+import { TIDEWATER_LEADER_PLANS } from './leader-plans';
 
 export const PRESERVATION_ORDER: FactionId = 'preservation-order' as FactionId;
 
@@ -81,7 +82,7 @@ export const TIDEWATER_FACTION_TRAINERS: readonly TrainerSpot[] = [
     story: 350,
     ai: 'disruptor',
     factionId: ORDER,
-    team: ['tarnewtle', 'nettlepuff', 'cowlwhip'],
+    team: ['nettlepuff', 'hazepod', 'tarnewtle'],
     intro: 'Lieutenant says you go. My Kindrels agree.',
     defeat: 'Go on, then. Talk to her.',
   }),
@@ -147,6 +148,10 @@ export const TIDEWATER_FACTION_TRAINERS: readonly TrainerSpot[] = [
     after: 'Nothing left to jam. Just reeds now.',
     at: ['eveningtide-flats', 46, 26, 'up'],
   }),
+  // LEADERS-tidewater: disruption, "muddy the water". Every Kindrel spoils the challenger's
+  // aim, speed or special attack (Buffeting Wind, Foul Mist, Tide Pull, Dim Thoughts), poisons,
+  // and guards; from kit 4 (k ≥ 2) the Disrupt Call too. The counter: switch to clear the
+  // drops, Focus, and knock out the disrupter first.
   trainer({
     id: 'tidewater-teague',
     name: 'Bram Teague',
@@ -155,16 +160,17 @@ export const TIDEWATER_FACTION_TRAINERS: readonly TrainerSpot[] = [
     rel: [620, 660],
     story: 700,
     ai: 'disruptor',
+    plan: TIDEWATER_LEADER_PLANS.teague,
     classId: 'naturalist',
     factionId: ORDER,
-    archetype: 'delta-way',
+    archetype: 'muddy-water',
     team: [
-      'tarnewtle>tarwarden@poison-charm',
-      'nimbdip>nimbstorm',
-      'coronip',
-      'langlet>langrampart',
-      'nacrab>nacrestone',
-      'boughkin',
+      'tarnewtle>tarwarden@poison-charm:venom-prick,foul-mist,hold-fast,sly-nip',
+      'nimbdip>nimbstorm:buffeting-wind,current-ram,hold-fast,breeze-cut',
+      'coronip:bile-spit,thought-lance,dim-thoughts,hold-fast',
+      'langlet>langrampart:tide-pull,current-ram,hold-fast,frost-nip',
+      'bitternook:buffeting-wind,cheap-shot,hold-fast,breeze-cut',
+      'boughkin:sticky-sap,leaf-dart,hold-fast,mud-fling',
     ],
     intro: 'Then we settle it the delta way. On the water.',
     defeat: 'You battle like someone who read the channels. All right. Show Marsh.',

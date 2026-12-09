@@ -6,6 +6,7 @@
 import { sideQuest } from '../../../_lib/sideQuest';
 import { hallWon, react, type TownTrigger, townsfolkFor } from '../../../_lib/townsfolk';
 import type { InteractTrigger } from '../../../hub/world/scripts';
+import { TIDEWATER_TRIAL_TRIGGERS } from './hall-trials';
 
 export const TIDEWATER_TRIGGERS: readonly InteractTrigger[] = [
   {
@@ -59,6 +60,8 @@ export const TIDEWATER_TRIGGERS: readonly InteractTrigger[] = [
       },
     ],
   },
+  // Hall trials (track LEADERS-tidewater).
+  ...TIDEWATER_TRIAL_TRIGGERS,
 ];
 
 /** A tile rectangle [x, y, w, h]. */
