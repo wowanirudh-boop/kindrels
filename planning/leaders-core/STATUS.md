@@ -7,7 +7,84 @@ Owner decision 2026-12-09 ("1+2"): the game is skill-based. Every hall master, r
 - Contract and harness (milestone 1): `1247345a`.
 - Rival and council plans, plan kits, weather renewal (milestone 2): `a3ef28c8`.
 - Brace protection (milestone 3): `7d196b22`.
-- Authored moves as a priority list (milestone 4): the head after `7d196b22` on `claude/leaders-core`.
+- Authored moves as a priority list (milestone 4): `5feb99af`.
+- Harness convention, party 8 with random and counter teams: `565ecd78`.
+- Milestone 5 (route tier, plan tags, repetition check, Master escalation, switching): `6942208c`.
+- Champion plan core: the head after `6942208c`.
+
+## Champion plan core (integrator ruling, provisional, 2026-12-09)
+
+`championSpread` (`src/engine/competition/championTeam.ts`) no longer spreads a champion's **plan core**: the plan's `lead`, then its `winCondition` families, at most `CHAMPION_PLAN_CORE_MAX` = 3 (`championPlanCore`). They keep their authored band position, and only the other members are spread as before. A champion without a plan is unchanged. No champion has a plan on this branch yet (the region tracks author them), so nothing in the game moves until they land.
+
+Each regional champion, harness convention (party 8; seed 31, 6 runs; masher with the random team, tier 4 with the counter team; the other two rows for reference):
+
+| Champion | k | masher (random) | tier 4 (counter) | tier 4 (random) | masher (counter) |
+|---|---|---|---|---|---|
+| tidewater-champion-sallow | 0 | 1.00 | 1.00 | 1.00 | 1.00 |
+| te-champion-hallin | 1 | 0.50 | 1.00 | 1.00 | 0.17 |
+| starwell-champion | 2 | 0.67 | 1.00 | 1.00 | 1.00 |
+| fjord-champion-ragna | 3 | 0.50 | 0.83 | 0.83 | 1.00 |
+| canopy-champion | 4 | 0.00 | 0.33 | 0.33 | 0.00 |
+| sky-shelf-champion-aurel | 5 | 0.00 | 1.00 | 0.67 | 0.00 |
+| ic-champion-stahl | 6 | 0.17 | 1.00 | 0.83 | 0.17 |
+| first-wilds-seren | 7 | 0.00 | 0.33 | 0.83 | 0.00 |
+
+Projection with a synthetic plan core of 3 (the first three authored families as lead and win condition; a temporary patch, not committed):
+
+| Champion | k | masher (random) | tier 4 (counter) | tier 4 (random) | masher (counter) |
+|---|---|---|---|---|---|
+| tidewater-champion-sallow | 0 | 1.00 | 1.00 | 1.00 | 1.00 |
+| te-champion-hallin | 1 | 0.00 | 0.33 | 0.00 | 0.00 |
+| starwell-champion | 2 | 0.67 | 1.00 | 0.67 | 0.83 |
+| fjord-champion-ragna | 3 | 0.17 | 0.67 | 0.83 | 0.67 |
+| canopy-champion | 4 | 0.00 | 0.17 | 0.33 | 0.00 |
+| sky-shelf-champion-aurel | 5 | 0.00 | 0.50 | 0.67 | 0.00 |
+| ic-champion-stahl | 6 | 0.00 | 0.83 | 0.67 | 0.00 |
+| first-wilds-seren | 7 | 0.00 | 0.00 | 0.50 | 0.00 |
+
+champion8's measurement (expert tier 3, 3 runs per region, seed 20261208) with the same synthetic plan: mean 0.792 with no plan (today), 0.667 with core 1, 0.750 with core 2, 0.708 with core 3. Core 3 stays inside 0.70–0.80 but at the edge. The synthetic plan also changes how the champion's AI plays, which is why core 1 differs from no plan. With 3 runs a region, ±0.1 between sizes is noise.
+
+**The Tidewater champion stays at 1.00 for the masher even with the core.** Its whole team, ace included, sits low at k 0 (ace level 37, below its Council's 38–40, SKILL-AUDIT 3c). Keeping the core at full level cannot fix a low ace. Raising the champion's `relLevel` above the Council is region content (LEADERS-TIDEWATER).
+
+When a region lands a champion plan, run `tests/sim/balance/champion8.test.ts`. If the mean leaves 0.70–0.80, lower `CHAMPION_PLAN_CORE_MAX` to 2, then 1, and report.
+
+## Milestone 5: integrator batch from SKILL-AUDIT (route tier, plan tags, repetition, Master, switching)
+
+API for region tracks:
+
+- **Plan tags for non-boss trainers.** Route, hall, story, faction-grunt and entrant trainers may carry a light `plan` with only `archetype`, `lead`, `keyMoves` and `counter` (`PLAN_TAG_FIELDS`). The full plan stays for the `PLAN_BOSS_ROLES`: hall master, faction admin and leader, councillor, champion, rival. Tags work like plans: the builder slots the key moves and sends the lead first, and the AI plays them. `tests/sim/ai/plan-content.test.ts` checks every tagged trainer: ids, team, a key move in a kit at its band, tag fields only.
+- **Route AI tier** (`ROUTE_AI_TIER_BONUS` = 1, `npcAiTierOf`): route-role trainers (including hall trainers) past a region's first leg (story position above 200) play one AI tier higher, from k 1 on. Not in the first region played (k 0), which keeps its gentle opener: the regions' own tests pin tier 1 there. Region tests that compare a built tier with the raw table should compare with `npcAiTierOf(trainer, ctx)`. I changed Sky Shelf's test to do so, with the same exact equality.
+- **Repetition check** (`tests/sim/trainers/repetition.ts`, `repetition.test.ts`, `repetitionBaseline.ts`), in report mode with a ceiling like TOWNLIFE-CORE's:
+  - It counts teams (2+ families, rivals excluded) that overlap another team in the same region by 50% or more (shared families ÷ the smaller team), and families fielded by more than 12 trainers in the game.
+  - The counts may fall, never rise. **Lower your region's baseline as you fix teams.**
+  - Baseline 2026-12-09: overlapping teams per region 65–83 (tidewater 70, terrace 67, starwell 74, fjord 72, canopy 65, sky-shelf 69, iron-capital 83, first-wilds 81). 33 families are above 12 trainers (most-used: hailcub 30, jotquoll 28, charlug 27).
+- **Master escalates plans, not stats** (`MASTER_PLAN_CP_BONUS`, `masterHeldItem`). On Master, a trainer with a plan (or tag):
+  - every member holds a distinct item (its type charm, else the first free held item);
+  - the side starts with 2 more CP, one more Call (new additive `SideSetup.cpBonus` and `NpcTeam.cpBonus`, capped at the CP maximum);
+  - the plan's key Calls are in its Call list;
+  - its key moves are slotted even over an authored move list (still only moves the form has learned by its level).
+
+  Levels match Hard (tested). No level factor above 1000‰ (fix 4b not done, per the approved policy). An unplanned trainer is unchanged on Master, so this only separates Hard and Master once bosses carry plans.
+
+Measurements (`tests/sim/balance/skillGap.ts`, random team, 3 route trainers per region with story position above 200 and 2+ members, 24 trainers, 4 runs each, n = 96 per row):
+
+| Route trainers | masher | tier 4 | tier 4, no switching |
+|---|---|---|---|
+| Before the tier rule, party 8 | 1.000 | 1.000 | 1.000 |
+| After the tier rule, party 8 | 0.990 | 1.000 | 1.000 |
+| Before, party 3 (sensitivity) | 0.698 | 0.844 | 0.833 |
+| After, party 3 (sensitivity) | 0.677 | 0.833 | 0.823 |
+
+**The tier rule does not make route battles need decisions.** A route team of 2–3 Kindrels against a party of 8 at equal level is won by anyone. Even with a party of 3 the rule moves the masher by 2 points (within noise). What would move it: fewer, stronger route trainers with plan tags (fix 1b), doubles or objective battles (1c), or teams the size of the player's party. That is content and design for the region tracks and the owner, not a shared-code change. (The "after" rows were measured with the rule also active at k 0. The 3 k 0 trainers were 1.00 either way.)
+
+Switching (tier 4 against tier 4 with every switch by choice replaced by the masher's hit, `masterNoSwitch`; 5 starwell rivals at preChampionship plus one planned councillor per region, 6 runs each, n = 78 per row):
+
+| | random team | counter team |
+|---|---|---|
+| tier 4 | 0.782 | 0.987 |
+| tier 4, no switching | 0.756 | 0.962 |
+
+Switching is worth about 2.5 points (noise about ±10). It is still worth almost nothing after the plans landed. Counter-picking the team is worth about 20 points. Report only. Making switching matter needs content (hazards and charge moves that reward it) or a rule change on the switch limits, which is the owner's call.
 
 ## Harness convention (integrator ruling, provisional, 2026-12-09)
 

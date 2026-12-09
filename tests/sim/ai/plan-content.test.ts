@@ -11,7 +11,13 @@ import { COUNCIL_PLANS } from '../../../content/story/councilPlans';
 import { RIVAL_TEAMS, rivalTrainerDefs } from '../../../content/story/rivalTeams';
 import { bandFor } from '../../../src/contracts/bands';
 import { STANDARD_REGION_IDS } from '../../../src/contracts/ids';
-import { PLAN_ARCHETYPES, PLAN_SWITCH_RULES, type TrainerDef } from '../../../src/contracts/trainer';
+import {
+  PLAN_ARCHETYPES,
+  PLAN_BOSS_ROLES,
+  PLAN_SWITCH_RULES,
+  PLAN_TAG_FIELDS,
+  type TrainerDef,
+} from '../../../src/contracts/trainer';
 import { buildNpcTeam } from '../../../src/engine/trainers';
 import { regionPacks } from '../../../src/game/campaign/regions';
 import { REGION_BY_K } from '../../../tools/balance/difficulty';
@@ -59,6 +65,12 @@ describe('authored game plans (LEADERS-CORE)', () => {
       const families = c.def.team.members.map((m) => m.familyId as string);
       if (p.lead) expect(families, `lead ${p.lead}`).toContain(p.lead);
       for (const w of p.winCondition ?? []) expect(families, `win condition ${w}`).toContain(w);
+      // A non-boss trainer carries a light plan tag only (SKILL-AUDIT fix 1b).
+      if (!PLAN_BOSS_ROLES.includes(c.def.role))
+        for (const field of Object.keys(p))
+          expect(PLAN_TAG_FIELDS as readonly string[], `${c.def.role} plan tag field ${field}`).toContain(
+            field,
+          );
     },
   );
 

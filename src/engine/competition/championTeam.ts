@@ -46,6 +46,27 @@ export const CHAMPION_ADDED_OFFSET = 0;
  * 300), so a champion's back line is never far below the region's first hall master.
  */
 export const CHAMPION_SPREAD_FLOOR = 250;
+/**
+ * The most members of a champion's plan core (integrator ruling, provisional, 2026-12-09; track
+ * LEADERS-CORE): the plan's `lead` and `winCondition` families, in that order, keep their
+ * authored band position and are not spread down. Reduce to 2, then 1, if the champion pins fail.
+ */
+export const CHAMPION_PLAN_CORE_MAX = 3;
+
+/** The member indexes of the champion's plan core: lead, then win condition, at most `max`. */
+export function championPlanCore(def: TrainerDef, max = CHAMPION_PLAN_CORE_MAX): Set<number> {
+  const out = new Set<number>();
+  const plan = def.plan;
+  if (!plan) return out;
+  const names = [...(plan.lead ? [plan.lead] : []), ...(plan.winCondition ?? [])];
+  for (const f of names) {
+    if (out.size >= max) break;
+    const i = def.team.members.findIndex((m, j) => m.familyId === f && !out.has(j));
+    if (i >= 0) out.add(i);
+  }
+  return out;
+}
+
 /** Members sharing a type that make it the champion's identity. */
 export const DOMINANT_TYPE_MIN = 3;
 
@@ -110,7 +131,9 @@ export function championOfEight(
  * never moves. The other members, ranked by their authored position, sit `extra · rank` per
  * mille lower (rank 1 is the next strongest), members from index `authored` on (the added ones)
  * a further `added`, and no one is pushed below `floor` by the spread (an authored position
- * already under it is kept). Authored offsets are kept and added to.
+ * already under it is kept). Authored offsets are kept and added to. The plan core
+ * (`championPlanCore`: lead and win condition, at most `coreMax`) keeps its authored position too;
+ * the others' ranks are unchanged.
  */
 export function championSpread(
   def: TrainerDef,
@@ -118,13 +141,15 @@ export function championSpread(
   extra = CHAMPION_EXTRA_SPREAD_PER_MILLE,
   added = CHAMPION_ADDED_OFFSET,
   floor = CHAMPION_SPREAD_FLOOR,
+  coreMax = CHAMPION_PLAN_CORE_MAX,
 ): TrainerDef {
+  const core = championPlanCore(def, coreMax);
   const pos = def.team.members.map((m, i) => -TEAM_SPREAD_PER_MILLE * i + (m.offset ?? 0));
   const order = pos.map((p, i) => ({ p, i })).sort((a, b) => b.p - a.p || a.i - b.i);
   const rank = new Map(order.map((x, r) => [x.i, r]));
   const members = def.team.members.map((m, i) => {
     const r = rank.get(i) ?? 0;
-    if (r === 0) return m;
+    if (r === 0 || core.has(i)) return m;
     const base = (def.relLevel[1] ?? REGIONAL_CHAMPION_BAND_POS) + (pos[i] ?? 0);
     const wanted = base - extra * r + (i >= authored ? added : 0);
     const target = Math.max(Math.min(base, floor), wanted);
