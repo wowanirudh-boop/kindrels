@@ -116,10 +116,10 @@ Base: `claude/integ-w38` c072c45e (DIFFICULTY's milestone 1 merged: the engine f
 | Leader | Alternates |
 |---|---|
 | Canyonmouth, Grassreach | none: all three members are plan core |
-| Nightwatch | Gravebat → Jinxnip (Ghost); Leerpine → Twillow@taupillow (Dark/Terra) |
+| Nightwatch | Gravebat → Jinxnip (Ghost); Leerpine → Gnawchick@gnawcondor (Normal/Poison, 532 over Leersable's 528 after v0.77) |
 | Fogwharf | none: no stronger Water or Electric form at this story position fits under the family caps |
 | Ember | none: Fire must stay half, and its Fire members are already the strongest non-legendary Fire forms |
-| Starwell Dome | Glimbush → Clackpip@clacknova (Metal/Astra) |
+| Starwell Dome | Glimbush → Heedkit@heedwatch (Normal/Astra); Clackpip@clacknova took Heedkit's Normal slot (v0.77) |
 | Moreno | Irnscute → Zincoil (Bug/Metal) |
 | Champion | none: the champion's expansion to eight (`championTeam`) counts the authored six, so a seventh authored member left it fielding seven and was read as an added member (`tests/sim/competition/championTeam.test.ts`). The engine's Hard and Master changes (levels, stages, moves) still apply. |
 
@@ -129,8 +129,8 @@ Changed by the merged repetition counts: Jaspling (Nightwatch) would have been f
 
 | Hall | `['hard','master']` | `['master']` |
 |---|---|---|
-| Canyonmouth | Nacrab, Gritfluff, Ferrumble | Jagscale, Irnscute |
-| Grassreach | Ferrumble, Twillow, Cogwhorl | Clackpip, Hopleaf |
+| Canyonmouth | Nacrab, Gritfluff, Glintnip | Jagscale, Irnscute |
+| Grassreach | Glintnip, Twillow, Cogwhorl | Clackpip, Gnashnip |
 | Nightwatch | — | Usnipede, Hauntmite |
 | Fogwharf | — | Gourdsprout, Gillsprig |
 
@@ -138,7 +138,7 @@ Changed by the merged repetition counts: Jaspling (Nightwatch) would have been f
 
 | Trainer | Tile | Team |
 |---|---|---|
-| Hadley, Scree Scout | Canyonmouth (36, 25) | Fifecada, Cuspecter, Hoarsprig |
+| Hadley, Scree Scout | Canyonmouth (36, 25) | Tizzfly, Lurewisp, Hoarsprig |
 | Ondrej, Wall Runner | Canyonmouth (32, 4) | Jawdash, Hazepod, Zirbud |
 
 NO-GRIND's "master content starwell" passes and is removed from `MISSES`. The five Hard trainers of the earlier draft (before halls 3–6) are dropped: the table shows Hard is not short anywhere in Starwell, and extra XP there could push a later hall over its limit.
@@ -148,6 +148,32 @@ NO-GRIND's "master content starwell" passes and is removed from `MISSES`. The fi
 - The same file's v0.72 case counts the authored list, so Starwell is pinned there with the same note as Iron Capital.
 - Its level-spread case now counts the Normal team (`teamOnDifficulty`), as DIFFICULTY's notes say region tests must.
 - `tests/sim/no-grind/no-grind.test.ts`: "master content starwell" unpinned.
+
+## GDD v0.77: final forms 500–549 and the "Early" rule
+
+Base: `claude/integ-w39` f6bdb6f3, merged. Stats are the integrator's; no stat, target, cap or baseline is changed here.
+
+**No never-evolving final before hall 3** (Canyonmouth and Grassreach legs, every difficulty). Each listed form is replaced by a form of the same type that is not final:
+
+| Where (story) | Was | Now |
+|---|---|---|
+| Grassreach Timekeeper (hall 2 junior) | Ferrumble (Metal) | Glintnip (Water/Metal) |
+| Canyonmouth master, Hard/Master extra | Ferrumble | Glintnip |
+| Grassreach master, Hard/Master extra | Ferrumble | Glintnip |
+| Grassreach master, Master extra | Hopleaf (Grass/Bug) | Gnashnip (Bug) |
+| Scree Scout, Master only (140) | Fifecada (Bug), Cuspecter (Metal/Ghost) | Tizzfly (Air/Bug), Lurewisp (Grass/Ghost) |
+| Lamp Apprentice (200) | Aurapuff (Light) | Jadebud (Light/Grass) |
+| Canyon Hermit (300) | Hearthorn (Fire) | Hexember (Fire) |
+| Claim Surveyor Brin (370) | Cuspecter (Metal/Ghost) | Hazepod (Ghost) |
+
+The first picks (Rivglim, Threnwhelp, Jagscale, Usnipede) would have taken those families over their repetition ceilings on some difficulty, so they were swapped as above.
+
+**Wild** (`habitats/wild.ts`): Hearthorn's Slot Canyon rim slot is removed (it stays in the Ember Fields). Lockantler (from the west Gallery Forest) and Fifecada (from the Steppe Road) move to the Observatory Range drifts, a Cold habitat after hall 4 that both briefs allow. Aurapuff (Fog Coast) and Lodestride (Ember Fields, Observatory Range) were already later. **Still early, blocked:** Ferrumble (Salt Lake crust; briefs Arid and Plains), and Hopleaf, Tombcarp, Hourshell and Cuspecter (Steppe Road; briefs Plains only). Starwell has no Arid or Plains habitat after hall 2, and `wild.test.ts` requires every one of the 82 wild catalog forms to be placed in a climate its brief lists. Moving them needs one of two integrator or owner changes: drop them from Starwell's catalog plan (`content/catalog/plan.json`), or widen their family briefs' climates.
+
+**Failing tests fixed with content:**
+- Nightwatch alternate: see the alternates table.
+- The Dome's tier-4 counter row (0.625 on the CI sample after v0.77) is fixed by Clackpip@clacknova (Metal/Astra, pinned to the catalog branch) replacing Heedkit in the Normal team, which changes the counter team the harness picks. The CI sample now reads 0.75 (masher 0); a 32-run check on another seed reads 0.94 (masher 0.125). Astra stays five of eight.
+- The champion's masher now loses in the CI sample (v0.77 raised its finals). Its case moves from an expected failure to `MASHER_MEETS`.
 
 ## Checks
 
@@ -168,3 +194,5 @@ NO-GRIND's "master content starwell" passes and is removed from `MISSES`. The fi
 
 
 Last run (2026-12-09, on `integ-w38` 6038c562, head before this commit): `npm run check` exit 1. 364 test files: 5,940 passed, 55 expected failures, 14 skipped, 3 failed. The three are Fjord's, Sky Shelf's and Tidewater's repetition checks, on Nettlepuff (18 > 17) and Fifecada (13 > 12), which First Wilds is fixing (integrator). Starwell fields one of each: Fifecada in the Master-only Scree Scout, and Nettlepuff in a route trainer from T23b, left as they are per the integrator. Starwell's own tests, the ladder and NO-GRIND pass. Browser checks: the "placed trainer" case fails for Starwell and Fjord from `trainerSpot` picking difficulty-only trainers on Normal (shared game code).
+
+Last run (2026-12-09, on `integ-w39` f6bdb6f3 merged): `npm run check` exit 1. 364 test files: 5,949 passed, 43 expected failures, 14 skipped, 5 failed, all outside Starwell and all failing on `integ-w39` itself: Terrace (cinder master skill gap; difficulty alternates), Canopy (Sinkward tier 4), Iron Capital (Fire Brand tier 4), Sky Shelf (champion masher). `npx vitest run tests/sim/regions/starwell`: 87 passed, 4 expected failures. Repetition, the hall ladder, NO-GRIND and balance: pass.

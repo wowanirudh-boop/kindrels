@@ -7,7 +7,8 @@
  * planning/leaders-starwell/STATUS.md.
  *
  * Team sizes follow GDD v0.72 (in hall order 3, 3, 6, 6, 8, 8). Open in this sample: the masher
- * target at the three-member halls, Fogwharf and the champion, and the tier-4 target at Nightwatch.
+ * target at the three-member halls and Fogwharf, and the tier-4 target at Nightwatch (the champion's
+ * masher target is met since v0.77).
  * Misses are pinned as expected failures, not loosened: a change that meets one turns its case
  * red until it moves to `MASHER_MEETS` or `MASTER_MEETS`.
  */
@@ -28,6 +29,7 @@ const MASHER_MEETS = new Set<string>([
   'starwell-ember-master',
   'starwell-starwell-master',
   'starwell-claim-boss-moreno',
+  'starwell-champion',
 ]);
 
 /** Leaders whose tier-4 counter rate meets the target in this sample (team sizes of GDD v0.72). */

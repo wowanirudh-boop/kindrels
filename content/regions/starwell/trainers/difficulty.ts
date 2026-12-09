@@ -42,24 +42,26 @@ const m = (spec: MemberSpec) => ({ spec, on: MASTER });
 export const STARWELL_DIFFICULTY_CONTENT: Readonly<Record<string, DifficultyContent>> = {
   // Hall 1, walls behind shards (3 → Hard 6, Master 8): more walls, Rock stays at least half.
   'starwell-canyonmouth-master': {
-    extra: [hm('nacrab'), hm('gritfluff'), hm('ferrumble'), m('jagscale'), m('irnscute')],
+    extra: [hm('nacrab'), hm('gritfluff'), hm('glintnip'), m('jagscale'), m('irnscute')],
   },
   // Hall 2, speed control (3 → 6, 8): Metal anchors and a second fast Kindrel.
   'starwell-grassreach-master': {
-    extra: [hm('ferrumble'), hm('twillow'), hm('cogwhorl'), m('clackpip'), m('hopleaf')],
+    extra: [hm('glintnip'), hm('twillow'), hm('cogwhorl'), m('clackpip'), m('gnashnip')],
   },
   // Hall 3, sleep and confusion (6 → 6, 8). Gravebat → Jinxnip (Ghost, Lingering Dread),
-  // Leerpine → Twillow@taupillow (Dark/Terra, Goad); both stage-2 forms are allowed here.
+  // Leerpine → Gnawchick@gnawcondor (Normal/Poison, 532 over Leersable's 528 after v0.77);
+  // both stage-2 forms are allowed here.
   'starwell-nightwatch-master': {
-    alternates: { gravebat: 'jinxnip', leerpine: 'twillow@taupillow' },
+    alternates: { gravebat: 'jinxnip', leerpine: 'gnawchick@gnawcondor' },
     extra: [m('usnipede'), m('hauntmite')],
   },
   // Hall 4, rain and thunder pairs (6 → 6, 8). No alternate: no Water form stronger than
   // Ebbpinch's and no Electric form stronger than Gristkit's at this story position has room under
   // the family caps (Jagscale and Glintnip were weaker).
   'starwell-fogwharf-master': { extra: [m('gourdsprout'), m('gillsprig')] },
-  // Hall 6, set-up sweeper (8). Glimbush → Clackpip@clacknova (Metal/Astra), Astra stays half.
-  'starwell-starwell-master': { alternates: { glimbush: 'clackpip@clacknova' } },
+  // Hall 6, set-up sweeper (8). Glimbush → Heedkit@heedwatch (Normal/Astra, 541), Astra stays
+  // half. Clackpip took Heedkit's Normal slot after v0.77 (the tier-4 counter row).
+  'starwell-starwell-master': { alternates: { glimbush: 'heedkit@heedwatch' } },
   // The Claim Boss. Irnscute → Zincoil (Bug/Metal, Plate Up, Jagged Ground).
   'starwell-claim-boss-moreno': { alternates: { irnscute: 'zincoil' } },
 };
@@ -99,7 +101,7 @@ export const STARWELL_DIFFICULTY_TRAINERS: readonly TrainerDef[] = [
       rel: [170, 190],
       story: 140,
       ai: 'opportunist',
-      team: ['fifecada', 'cuspecter', 'hoarsprig'],
+      team: ['tizzfly', 'lurewisp', 'hoarsprig'],
       intro: 'Loose stone up here. One wrong step and down you go.',
       defeat: 'Down I go, then.',
       after: 'The hall’s Kindrels guard and heal. Hit them where Defence does not help.',

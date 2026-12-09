@@ -370,7 +370,9 @@ export const STARWELL_HABITATS: readonly HabitatDef[] = [
       slot('icequill', 20, L.range), // poison/ice
       slot('jamkit', 15, L.range), // ice/terra
       slot('irnscute', 5, L.range, rare), // metal/dark
-      slot('lockantler', 5, L.range, rare), // metal: the high pass (v0.77: not before the third hall)
+      // Never-evolving finals moved past hall 3 (GDD v0.77 "Early"; track LEADERS-starwell).
+      slot('lockantler', 5, L.range, rare), // metal
+      slot('fifecada', 5, L.range, rare), // bug
       slot('lurewisp', 30, L.range), // grass/ghost
     ],
   },
@@ -389,7 +391,6 @@ export const STARWELL_HABITATS: readonly HabitatDef[] = [
       slot('twigjab', 25, L.range), // bug/fighting
       slot('thrasaur', 5, L.range, rare), // dragon
       slot('glimbush', 20, L.range), // astra/normal
-      slot('fifecada', 5, L.range, rare), // bug (v0.77: not before the third hall)
       slot('lodestride', 8, L.range, rare), // metal/astra
     ],
   },
