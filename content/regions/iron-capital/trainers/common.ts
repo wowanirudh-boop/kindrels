@@ -22,7 +22,12 @@ import {
   trainerId,
 } from '../../../../src/contracts/ids';
 import type { Provenance } from '../../../../src/contracts/provenance';
-import type { TeamMemberTemplate, TrainerDef, TrainerRole } from '../../../../src/contracts/trainer';
+import type {
+  TeamMemberTemplate,
+  TrainerDef,
+  TrainerPlan,
+  TrainerRole,
+} from '../../../../src/contracts/trainer';
 
 export const IRON_CAPITAL_TRAINER_PROVENANCE: Provenance = {
   method: 'hand-written',
@@ -121,6 +126,8 @@ export interface TrainerSpec {
   defeat: string;
   /** Said when talked to after being beaten (track NPC-REGION). */
   after?: string;
+  /** The trainer's game plan (LEADERS-CORE's contract; track LEADERS-iron-capital). */
+  plan?: TrainerPlan;
 }
 
 export function trainer(t: TrainerSpec): TrainerDef {
@@ -146,6 +153,7 @@ export function trainer(t: TrainerSpec): TrainerDef {
     intro: [t.intro],
     defeat: [t.defeat],
     ...(t.after ? { after: [t.after] } : {}),
+    ...(t.plan ? { plan: t.plan } : {}),
   };
 }
 

@@ -19,6 +19,7 @@ import {
 } from '../../../../src/contracts/ids';
 import type { TrainerDef } from '../../../../src/contracts/trainer';
 import { CLASS, plan, trainer } from './common';
+import { leaderPlan } from './plans';
 
 export const IRON_CAPITAL_COUNCIL_TRAINERS: readonly TrainerDef[] = [
   trainer({
@@ -139,6 +140,7 @@ export const IRON_CAPITAL_CHAMPION: TrainerDef = trainer({
   // steepens it to 60‰ so the combo holders before the ace sit lower (measured, STATUS.md).
   ladder: 60,
   archetype: 'combo-driven',
+  plan: leaderPlan('ic-champion-stahl'),
   intro: 'The records say you have never lost here. Records are only paper. Show me.',
   defeat: 'The title stays with me a while longer, by the rules. The win is yours for good.',
 });

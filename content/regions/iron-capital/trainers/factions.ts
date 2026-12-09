@@ -21,8 +21,9 @@ import {
   rivalId,
   type TrainerId,
 } from '../../../../src/contracts/ids';
-import type { TrainerDef, TrainerRole } from '../../../../src/contracts/trainer';
+import type { TrainerDef, TrainerPlan, TrainerRole } from '../../../../src/contracts/trainer';
 import { type AiProfile, CLASS, type MemberSpec, plan, spot, type TrainerSpot, trainer } from './common';
+import { leaderPlan } from './plans';
 
 export const DOMINION: FactionId = factionId('dominion');
 
@@ -78,6 +79,7 @@ interface Grunt {
   format: BattleFormat;
   team: MemberSpec[];
   ai?: AiProfile;
+  plan?: TrainerPlan;
   intro: string;
   defeat: string;
   after?: string;
@@ -267,6 +269,7 @@ const KAEL = dominion({
     plan('threnwhelp', ['hollowing-gaze', 'skyrend-dive', 'wraith-raid', 'regal-poise'], 'sight-lens'),
     plan('turrivet', ['piston-drive', 'crushing-hug', 'plate-up', 'steady-breath'], 'weighted-band'),
   ],
+  plan: leaderPlan('ic-dominion-marshal-kael'),
   intro: 'You read the ledger aloud. Good. Now show me the strength to make the city listen.',
   defeat: 'You fought well. I note it. I have planned for this, too.',
 });
