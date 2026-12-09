@@ -94,6 +94,8 @@ export const AREA = defineArea({
       y: 14,
       text: 'Fresh cart ruts in the ash, all turning north to the climb.',
     },
+    // Roadside healer (owner decision v0.73): heals, never a wake-up point.
+    { kind: 'npc', id: 'cinderfall-cairn-medic', x: 32, y: 10, facing: 'left' },
   ],
   habitats: [
     { habitatId: 'cinderfall-ashscrub', rect: [5, 18, 13, 9] },
