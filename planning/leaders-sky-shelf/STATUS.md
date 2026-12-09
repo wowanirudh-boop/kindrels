@@ -85,4 +85,16 @@ serves only the curve-expert column.
 
 ## Checks
 
-`npm run check` and the e2e runs are recorded in the final commit message.
+- `npm run check`: 301 test files, 4463 passed, 5 expected failures (this track's four known gaps
+  and one older one), 14 skipped; `tests/sim/balance/champion8.test.ts` passes.
+- e2e (`npm run build:e2e`, stale `vite preview` killed first), all three projects:
+  `world/sky-shelf-trials.spec.ts`, `world/sky-shelf.spec.ts`, `campaign/regions.spec.ts`:
+  23 passed, 40 skipped by the specs' own project and region rules, 0 failed.
+
+## For the integrator
+
+- This branch contains `claude/leaders-core` (merged, unchanged). Merge leaders-core first; this
+  branch then merges cleanly on top.
+- `world/scripts.ts` (TOWNLIFE-sky-shelf's file) changes by one re-export line only.
+- Owner input that would close the gaps: AI depth that punishes a boost turn (Aldo), and whether a
+  champion may drop further below the champion8 pin (Aurel).
