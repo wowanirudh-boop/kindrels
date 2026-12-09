@@ -14,6 +14,7 @@
  *   forced-evolved Kindrel met as a boss under Sinkward and never captured in the story. Its
  *   form is Canopy's legendary Mournloom.
  */
+import type { CallId, FamilyId } from '../../../../src/contracts/ids';
 import type { TrainerDef } from '../../../../src/contracts/trainer';
 import { m, trainer } from './_build';
 
@@ -44,6 +45,7 @@ export const CANOPY_FACTION_TRAINERS: readonly TrainerDef[] = [
     format: 'doubles',
     faction: DOMINION,
     team: crew(),
+    plan: { archetype: 'callDriven', counter: 'Watch what each Call does.' },
     intro: 'Ministry of Works. The tripods are delicate; please step around. Or step up.',
     after: 'We are only mapping. The ministry likes maps.',
     defeat: 'Very good. Please do not touch the equipment.',
@@ -60,6 +62,7 @@ export const CANOPY_FACTION_TRAINERS: readonly TrainerDef[] = [
     format: 'doubles',
     faction: DOMINION,
     team: crew(),
+    plan: { archetype: 'callDriven', counter: 'Watch what each Call does.' },
     intro: 'This line is being measured. You are standing on it.',
     after: 'The chief went ahead to Sinkward. Something about old stones.',
     defeat: 'Noted. Moving on.',
@@ -76,6 +79,7 @@ export const CANOPY_FACTION_TRAINERS: readonly TrainerDef[] = [
     format: 'doubles',
     faction: DOMINION,
     team: crew(),
+    plan: { archetype: 'callDriven', counter: 'Watch what each Call does.' },
     intro: 'The lower chamber is closed for survey. By order of the Ministry.',
     after: 'The chamber past here is off limits. For your safety, of course.',
     defeat: 'The order stands. I just cannot enforce it.',
@@ -92,6 +96,7 @@ export const CANOPY_FACTION_TRAINERS: readonly TrainerDef[] = [
     format: 'doubles',
     faction: DOMINION,
     team: crew(),
+    plan: { archetype: 'callDriven', counter: 'Watch what each Call does.' },
     intro: 'We have counted every stone in this chamber. Twice.',
     after: 'I follow orders. I don’t always like them.',
     defeat: 'Three times, then.',
@@ -104,10 +109,25 @@ export const CANOPY_FACTION_TRAINERS: readonly TrainerDef[] = [
     rel: [480, 510],
     story: 750,
     cls: 'tactician',
-    ai: 'strategist',
     format: 'doubles',
     faction: DOMINION,
-    team: [m('riftspin'), m('onyxcoil'), m('micaflit'), m('lodestride')],
+    ai: 'disruptor',
+    // Call-driven (track LEADERS-canopy): Coordinate on his strikers' turns, Brace on yours,
+    // Disrupt your big moves, Rally his lead. Watch his CP; bait the Brace; spend your own.
+    team: [
+      m('riftspin', { item: 'thrift-knot' }),
+      m('onyxcoil'),
+      m('micaflit'),
+      m('hailcub'),
+      m('lodestride'),
+    ],
+    plan: {
+      archetype: 'callDriven',
+      lead: 'riftspin' as FamilyId,
+      keyCalls: ['coordinate', 'brace', 'disrupt', 'rally'] as CallId[],
+      counter:
+        'Watch his CP: bait the Brace with a cheap move, Disrupt his striker, and spend your own Calls.',
+    },
     intro: 'The Ministry likes to know where things are. Including challengers.',
     after: 'The ministry will finish this survey. With or without you.',
     defeat: 'Thorough. We will remember the name.',

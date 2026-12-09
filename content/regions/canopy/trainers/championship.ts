@@ -9,7 +9,7 @@
  * family fields its final stage; branches outside the Canopy catalog are pinned.
  */
 import type { ContentDb } from '../../../../src/contracts/content';
-import type { FamilyId, FormId, TrainerId, TypeId } from '../../../../src/contracts/ids';
+import type { FamilyId, FormId, MoveId, TrainerId, TypeId } from '../../../../src/contracts/ids';
 import type { TrainerDef } from '../../../../src/contracts/trainer';
 import { CANOPY_CATALOG } from '../habitats/wild';
 import { m, trainer } from './_build';
@@ -113,16 +113,30 @@ export const CANOPY_CHAMPION: TrainerDef = trainer({
   story: 1000,
   cls: 'beastmaster',
   ai: 'adaptive',
+  // Combo-driven (track LEADERS-canopy): her kit (6 + k) pairs each member's two strongest
+  // moves into a combo; the openers (sleep, paralysis, venom) set up the conditional combos
+  // her kit adds from tier 7, which fire on a foe that already has a status.
   team: [
-    m('moxidart'),
-    m('oakshoot'),
-    m('rheokit', { form: 'rheostorm' }),
-    m('mudlid'),
+    m('moxidart', { moves: ['quick-step', 'rolling-charge', 'horncrest-charge', 'guard-breaker'] }),
+    m('oakshoot', { moves: ['drowsy-pollen', 'timber-fall', 'forge-hammer', 'steady-breath'] }),
+    m('rheokit', {
+      form: 'rheostorm',
+      moves: ['numbing-pulse', 'coil-lash', 'horncrest-charge', 'blaze-rush'],
+    }),
+    m('mudlid', { moves: ['swarm-signal', 'swarm-darts', 'fault-line', 'hold-fast'] }),
     m('langlet', { form: 'langrampart' }),
-    m('noxfuzz', { form: 'noxdread' }),
+    m('noxfuzz', { form: 'noxdread', moves: ['venom-dose', 'miasma-wave', 'corroding-claw', 'blaze-rush'] }),
   ],
   intro: 'I have climbed every vine in this region. You climbed all the way here. Show me.',
   defeat: 'The canopy has a new story to tell. Well fought.',
+  plan: {
+    archetype: 'combo',
+    lead: 'moxidart' as FamilyId,
+    keyMoves: ['drowsy-pollen', 'numbing-pulse', 'venom-dose', 'swarm-signal'] as MoveId[],
+    switchRule: 'threatened',
+    counter:
+      'Combos cost both moves’ stamina: Disrupt and stamina pressure starve them, curing the status breaks the conditional ones, and Brace takes the big turn.',
+  },
 });
 
 /** The championship's NPC staff in battle order: the High Council, then the champion. */
