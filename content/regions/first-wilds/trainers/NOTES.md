@@ -5,14 +5,14 @@ Plain data: `index.ts` exports every trainer (`FIRST_WILDS_TRAINERS`), its tile
 the faction battles, the High Council and champion, and what the 64-entrant draw needs.
 Checks: `tests/sim/regions/first-wilds/`.
 
-| Group                   | Count   | Where                                                                                 |
-| ----------------------- | ------- | ------------------------------------------------------------------------------------- |
-| Route and town trainers | 41      | 8 routes, 3 landmarks, 3 caverns, 5 towns (`routes.ts`)                               |
+| Group                   | Count   | Where                                                                                           |
+| ----------------------- | ------- | ----------------------------------------------------------------------------------------------- |
+| Route and town trainers | 41      | 8 routes, 3 landmarks, 3 caverns, 5 towns (`routes.ts`)                                         |
 | Halls                   | 5       | one per hall building; masters 8 Kindrels (GDD v0.71), 2–4 hall trainers each (16) (`halls.ts`) |
-| Faction trainers        | 12      | Iron Fleet: 8 grunts, 3 commanders, Marshal Kael (`factions.ts`)                      |
-| Faction battles         | 7       | guard, single ×2, endurance, two-on-one, co-op with Cassia, boss                      |
-| Championship            | 4 + 1   | High Council and champion; 12 returning trainers; 58 names (`championship.ts`)        |
-| Wild forms              | 82 / 82 | every wild catalog form spawns; 113 evolved by evolution; 5 legendaries by event      |
+| Faction trainers        | 12      | Iron Fleet: 8 grunts, 3 commanders, Marshal Kael (`factions.ts`)                                |
+| Faction battles         | 7       | guard, single ×2, endurance, two-on-one, co-op with Cassia, boss                                |
+| Championship            | 4 + 1   | High Council and champion; 12 returning trainers; 58 names (`championship.ts`)                  |
+| Wild forms              | 82 / 82 | every wild catalog form spawns; 113 evolved by evolution; 5 legendaries by event                |
 
 ## Halls
 
