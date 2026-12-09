@@ -76,3 +76,19 @@ Ladder is a `FacilityDef` (`LOAN_LADDER`, content/endgame/rentals.ts) that is **
   (1 expected fail, 14 skipped: unchanged from main).
 - `tests/e2e/endgame/frontier.spec.ts`: 6/6 passed (desktop, phone portrait, phone landscape).
 - Existing `tests/e2e/endgame/hub.spec.ts` and `quarter.spec.ts`: 5/5 passed on desktop.
+
+## Follow-up after integration (integ-w33, PR #127)
+
+Rebased on `claude/integ-w33`, which already carries the integrator's two spec edits (skip-animation
+and instant-text prefs; a take whose name is new to the team).
+- **Deterministic browser check.** `tests/e2e/endgame/frontier.spec.ts` now starts the save with a
+  fixed seed (`&seed=41`). The seed fixes the loaned team, every opponent and every battle seed, and
+  the browser's play is deterministic, so both tests take the same path every time: the Loan Ladder's
+  first battle is won, then a swap. 12 of 12 local runs (three viewports, twice each) took 11–15 s
+  (set style) and 23–26 s (Loan Ladder) against the 60 s limit; the timeout is unchanged. Seed 32,
+  the sims' shortest greedy win, loses in the browser on every viewport, so it was not used. The loss
+  path and random draws stay covered by `tests/sim/endgame/loan.test.ts`.
+- **No same-family take.** `loanSwapOffer` leaves out a beaten Kindrel whose family the loaned team
+  already has (with one Kindrel per family in the pool, that is the same Kindrel): it could only
+  replace its own slot, which changes nothing. When every beaten Kindrel is of that kind, no swap is
+  offered. `loanSwapIssues` refuses it with "Your loaned team already has that family."
