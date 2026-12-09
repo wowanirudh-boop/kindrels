@@ -189,7 +189,7 @@ const pinecrest = {
       storyPos: 250,
       aiProfile: 'disruptor',
       members: [
-        mk('limbopus', { moves: ['soul-siphon', 'steady-breath', 'undertow', 'hold-fast'] }),
+        mk('newtflick', { moves: ['soul-siphon', 'steady-breath', 'undertow', 'eerie-whisper'] }),
         mk('jinxnip', { moves: ['soul-siphon', 'steady-breath', 'halo-strike', 'dig-in'] }),
       ],
       intro: ['You cannot hit what you cannot see.'],

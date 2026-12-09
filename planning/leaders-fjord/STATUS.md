@@ -462,3 +462,59 @@ These are in `tests/sim/trainers/hall-master-ladder.test.ts`:
 1. **`tests/sim/difficulty/v076.test.ts`, "fields every plan member on every difficulty":** four Iron Capital trainers (Kael, Kessel, Fenk, Marrow) on Hard and Master. It is red on c072c45e without my changes.
 2. **Terrace's and Tidewater's `difficulty.test.ts` cap checks:** Ridgetusk at 13. Live content alone fields it 12 times on Hard and Master, with or without my changes. The thirteenth comes from those regions' own Hard content. Before this commit, my misplaced trainers' Aurapuff and Asterfist were the first offenders there.
 3. **Iron Capital's `leader-plans.test.ts` (two cases) and `trainers.test.ts` (story-position stage):** red on the base.
+
+## Never-evolving finals kept out of the early legs (owner decision v0.77, GDD §12; integrator)
+
+Base: `claude/integ-w39` f6bdb6f3, merged; no force-push.
+
+**Rule:** the integrator's provisional reading (`planning/decisions/integrator.md`, "Early"). None of the 33 listed forms may be caught in the wild, gifted, or fielded by a trainer before Fjord's third hall: the legs to Harrowhaven and Pinecrest (story position 250 or less), on any difficulty.
+
+**Found:** eight trainer slots and two wild slots.
+
+### Wild
+
+| Family | Before | After |
+|---|---|---|
+| Aurapuff | Strand tide pools | Kelp Sound's open water (`kelp-water`, coast; after the second hall) |
+| Ridgetusk | Moor peat | Pine Isles' forest floor (`pine-floor`; its brief allows forest and plains, not underground) |
+
+Weights and rarity are kept.
+
+### Trainers
+
+| Where | Before | After |
+|---|---|---|
+| Tora, a Pinecrest hall trainer (every difficulty) | Limbopus | Newtflick: a Ghost, not final, with the same Soul Siphon and Steady Breath lesson |
+| Halvard Mott, Hard extra | Limbopus | Newtflick |
+| Harrow Strand trainers (Hard/Master only): Ragnvald, Hallgeir, Signy, Audun | Lindhelm, Lodestride, Fifecada | Families searched under the repetition rules (below) |
+
+The strand teams are now:
+
+| Trainer | Team |
+|---|---|
+| Ragnvald | Zirbud, Itchspin, Kizzgrub |
+| Hallgeir | Itchspin, Aerofuzz, Knotnymph |
+| Signy | Itchspin, Lyngdrone, Jadebud |
+| Audun | Thrasaur, Aerofuzz, Kizzgrub |
+
+**Constraints the search kept:**
+- at most one shared family with any team of three or more;
+- none shared with a two-family team;
+- each family at 10 or fewer uses game-wide on Master.
+
+### Kept
+
+- Hall sizes on all four difficulties: 3, 3, 6, 6, 8, 8 on Normal; 6, 6, 6, 6, 8, 8 on Hard; 8 on Master.
+- No-grind, every difficulty.
+- The repetition baseline, and every family under its cap.
+- No stat, target, cap or baseline changed, and no test skipped.
+
+### Checks
+
+- **Scan:** no listed form appears before Pinecrest Hall on any difficulty.
+- **Full `npm run check`:** 8 failures, all in other regions:
+  - Canopy, Iron Capital and Sky Shelf skill-gap rows;
+  - Starwell's skill-gap rows and alternate strength;
+  - Terrace's leader and alternate rows.
+  
+  The same 8 fail on the merged base without my changes (most likely the v0.77 stat changes).
