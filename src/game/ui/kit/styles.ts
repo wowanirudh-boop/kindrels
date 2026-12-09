@@ -148,8 +148,13 @@ export const KIT_CSS = `
   font-family:Fredoka,sans-serif;font-weight:600;font-size:var(--kr-fs-m);color:var(--kr-accent-ink);background:var(--kr-accent);
   border:${dp(3)} solid var(--kr-ink);border-radius:${dp(10)};padding:${dp(1)} ${dp(14)};pointer-events:none}
 .kr-textbox__text{margin:${dp(4)} 0;font-size:var(--kr-fs-l);line-height:1.4;position:relative;pointer-events:none}
-.kr-textbox__more{position:absolute;right:${dp(14)};bottom:${dp(8)};display:inline-flex;align-items:center;gap:${dp(6)};pointer-events:none;font-weight:800}
-.kr-textbox__more[hidden]{display:none}
+/* The Confirm cue sits under the text in the box's flow, so it never covers a line (FIX-DIALOGUE;
+   speedrun-starwell); hidden while a line types, its space is kept so the box does not jump. */
+.kr-textbox__more{position:relative;display:flex;justify-content:flex-end;align-items:center;gap:${dp(6)};pointer-events:none;font-weight:800}
+.kr-textbox__more[hidden]{display:flex;visibility:hidden}
+.kr-textbox--choices .kr-textbox__more{display:none}
+.kr-textbox__skip{position:absolute;left:${dp(12)};bottom:${dp(5)};display:inline-flex;align-items:center;background:var(--kr-paper);color:var(--kr-ink);border:${dp(2)} solid var(--kr-ink);border-radius:${dp(999)};padding:${dp(2)} ${dp(10)};min-height:${dp(26)};font:inherit;font-size:var(--kr-fs-xs);font-weight:800;cursor:pointer}
+.kr-textbox__skip .kr-keyhint__glyph{font-size:var(--kr-fs-xs)}
 .kr-textbox__more .kr-keyhint__glyph{font-size:var(--kr-fs-xs)}
 .kr-textbox__arrow{display:inline-block;color:var(--kr-accent);animation:kr-bob 900ms ease-in-out infinite}
 @keyframes kr-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(${dp(4)})}}

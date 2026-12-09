@@ -7,6 +7,7 @@
  */
 import type { ClassId } from '../../contracts/ids';
 import { CLASS_BLURBS } from '../trainer/playerClass';
+import { withArticle } from '../ui/article';
 import type { WorldUi } from '../world/systems/ui';
 import type { SliceGame } from './game';
 
@@ -66,7 +67,7 @@ export async function runClassOffer(g: SliceGame, ui: WorldUi): Promise<ClassId 
     if (yes !== 0) continue;
     g.setPrimaryClass(c.id);
     await ui.say(CLASS_OFFER_SPEAKER, [
-      `You are registered as a ${c.name}. Your Calls now follow your class.`,
+      `You are registered as ${withArticle(c.name)}. Your Calls now follow your class.`,
     ]);
     return c.id;
   }

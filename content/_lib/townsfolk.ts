@@ -61,6 +61,12 @@ export const WOKE_HERE_BOX: Box = [
 export const healerMetFlag = (region: RegionId | string): string => `${region}-healer-met`;
 /** The first healer's greeting by name. */
 export const FIRST_HEALER_BOX: readonly string[] = ['Oh, a new face! Welcome, {player}.'];
+/**
+ * Set once a region's healer has said where a lost battle leaves the player (`WAKE_HERE_BOX`;
+ * FIX-DIALOGUE, blind speedruns: a repeat heal was three or four boxes every time). Later heals
+ * in the region say the house's greeting and farewell only.
+ */
+export const healerWakeToldFlag = (region: RegionId | string): string => `${region}-healer-wake-told`;
 
 /** One dialogue box: 1–3 lines. */
 export type Box = readonly string[];
@@ -236,6 +242,10 @@ export function townsfolkFor(region: RegionId) {
       const speaker = o.healer ?? 'Healer';
       // Shorthand `then` (a `then:` key reads as a thenable): nothing once the region's healer is met.
       const then: EventCmd[] = [];
+      const wakeTold: EventCmd[] = [
+        say(speaker, WAKE_HERE_BOX),
+        { cmd: 'setFlag', flag: healerWakeToldFlag(region) },
+      ];
       const healer: TownTrigger = {
         id: `${areaId}-${SERVICE_NPCS.healer}`,
         on: 'interact',
@@ -254,7 +264,7 @@ export function townsfolkFor(region: RegionId) {
           { cmd: TOWN_HEAL_COMMAND },
           { cmd: 'setRespawn', area: areaId },
           say(speaker, o.farewell),
-          say(speaker, WAKE_HERE_BOX),
+          ifCmd(healerWakeToldFlag(region), [], wakeTold),
         ],
       };
       // One trigger per visitor line; past the two fixed ids they are `visitor-3`… (a plan with

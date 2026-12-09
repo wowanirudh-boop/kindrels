@@ -149,6 +149,17 @@ export function optionsPanel(o: OptionsPanelOptions = {}): HTMLElement {
     ],
     (v) => setPlayPrefs({ switchOffer: v === 'on' }),
   );
+  // After a catch (FIX-DIALOGUE): the summary offers a nickname; "Always" opens the name editor.
+  const nickname = setting<string>(
+    'nicknameAsk',
+    'Nickname after a catch',
+    p.nicknameAsk ? 'always' : 'offer',
+    [
+      { value: 'offer', label: 'Offer' },
+      { value: 'always', label: 'Always ask' },
+    ],
+    (v) => setPlayPrefs({ nicknameAsk: v === 'always' }),
+  );
   // The per-battle combo cap (GDD v0.57: a switch, off by default; track gap-combos).
   const comboCap = setting<string>(
     'comboCap',
@@ -208,6 +219,12 @@ export function optionsPanel(o: OptionsPanelOptions = {}): HTMLElement {
     h('p', { class: 'kr-slice-note' }, 'The most combos each side may use in one battle.'),
     alwaysRun,
     h('p', { class: 'kr-slice-note' }, 'Run without holding Shift. While it is on, hold Shift to walk.'),
+    nickname,
+    h(
+      'p',
+      { class: 'kr-slice-note' },
+      'Offer: a Nickname button on the catch summary. Always ask: the name editor opens.',
+    ),
     anim,
     soundPanel(),
   );

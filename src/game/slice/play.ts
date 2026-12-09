@@ -13,7 +13,7 @@ import { HORIZON_TRIGGERS } from '../../../content/hub/world/horizonScripts';
 import { HUB_TRIGGERS } from '../../../content/hub/world/scripts';
 import { HUSH_CHARM_ID } from '../../../content/items/traversal';
 import type { BattleRequest, BattleResult, TurnCommand } from '../../contracts/battle';
-import type { AreaId, FormId, ItemId, RegionId } from '../../contracts/ids';
+import type { AreaId, FlagId, FormId, ItemId, RegionId } from '../../contracts/ids';
 import { LEVEL_CAP } from '../../contracts/kindrel';
 import type { StoryState } from '../../contracts/story';
 import type { AccomplishmentKind } from '../../contracts/trainer';
@@ -67,9 +67,9 @@ import { runComboWorkshop } from './comboWorkshop';
 import { explorationEp, explorationEpText } from './exploreEp';
 import { type AfterBattle, PLAYER_ID, type PreparedBattle, type SliceGame } from './game';
 import { goalWay } from './goalWay';
-import { evolutionOffers } from './growth';
+import { evolutionOffers, type GrowthEntry } from './growth';
 import { createSliceHud, type SliceHud } from './menu';
-import { newCatalogEntry, offerEvolution, offerNickname } from './moments';
+import { catchSummary, offerEvolution } from './moments';
 import { castPortrait } from './speakerPortrait';
 import { STARTER_PICKER_CSS, starterPicker } from './starterPicker';
 import {
@@ -92,6 +92,11 @@ export interface PlayOptions {
   quit?: () => void;
 }
 
+/**
+ * Set once the healer has greeted a player waking from a lost battle (FIX-DIALOGUE): later
+ * whiteouts say what the loss cost in one box and leave the greeting out.
+ */
+export const WAKE_GREETED_FLAG = 'hub-wake-greeted';
 /** What the browser checks read (`?test=1` builds only). */
 export interface PlayTestApi {
   state(): {
@@ -375,6 +380,8 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       ),
       confirmCommit: false,
       endChoices: 'continue',
+      // A catch ends in one summary over the world (FIX-DIALOGUE, `growthMoments`).
+      catchSummary: true,
       // The battle settles as it ends, so its growth shows before the result card (UX-W2).
       growth: (r) => {
         settled = g.afterBattle(prepared, r);
@@ -383,13 +390,17 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     });
     let settled: AfterBattle | null = null;
     let result: BattleResult;
+    /** The growth a catch left to its summary (`catchSummary`). */
+    let grown: readonly GrowthEntry[] | null = null;
     // A region's practice catch (./welcome) shows a tip; losing it is no whiteout: the guide
     // rests the partner and offers another try where the player stands.
     const practice = battleTip !== null;
     const tip = battleTip ? showBattleTip(battleTip) : null;
     shownBattle = view;
     try {
-      result = (await view.run()).result;
+      const out = await view.run();
+      result = out.result;
+      grown = out.grown ?? null;
       lastCommands = result.commandLog.map(([own]) => own);
     } finally {
       lastBattleLog = view.hud.logLines();
@@ -420,9 +431,17 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
           await host.fade('out', 200);
           host.place(wake.areaId, wake.x, wake.y, wake.facing);
           await host.fade('in', 200);
-          // The mending house healer says where the player is (track WD-CORE, v0.62).
+          // The mending house healer says where the player is (track WD-CORE, v0.62), after the
+          // first whiteout only (FIX-DIALOGUE: blind speedruns pressed about ten times after every
+          // loss); later losses say what they cost in one box.
           const greet = wakeGreeting(wake.areaId);
-          if (greet) await ui?.say(greet.speaker, [...greet.lines]);
+          if (greet && s && s.scripts.state.flags[WAKE_GREETED_FLAG as FlagId] !== true) {
+            await ui?.say(greet.speaker, [...greet.lines]);
+            s.scripts.setFlag(WAKE_GREETED_FLAG as FlagId, true);
+          }
+          // The player wakes facing the healer: the presses that read these boxes do not start the
+          // healer's own lines (FIX-DIALOGUE).
+          s?.holdTalk();
           systems?.requestSave();
         } finally {
           waking = false;
@@ -430,13 +449,14 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       })();
       return result;
     }
-    for (const line of after.lines) await ui?.say(undefined, [line]);
-    await growthMoments(after);
+    // A catch says everything in its one summary (FIX-DIALOGUE); other battles say their lines.
+    if (!after.caught) for (const line of after.lines) await ui?.say(undefined, [line]);
+    await growthMoments(after, grown ?? []);
     systems?.requestSave();
     return result;
   };
   /** After a won battle or a catch (UX-W2): a new catalog entry, a nickname, evolution offers. */
-  const growthMoments = async (after: AfterBattle) => {
+  const growthMoments = async (after: AfterBattle, grown: readonly GrowthEntry[] = []) => {
     const speed = o.speed ?? 1;
     // A first sighting is a discovery (track EVO): its EP shows like the other exploration EP.
     if (after.firstSighting) {
@@ -444,8 +464,15 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       if (after.firstSighting.readyNow.length > 0) announceEvolvable();
     }
     if (after.caught) {
-      if (after.caught.first) await newCatalogEntry(g, after.caught.kindrel, { speed });
-      await offerNickname(g, after.caught.kindrel);
+      const { kindrel, first, to } = after.caught;
+      // The battle's own "Caught …!" line is the summary's title.
+      const lines = after.lines.filter((l) => !l.startsWith('Caught '));
+      await catchSummary(
+        g,
+        kindrel,
+        { first, to, grown, lines },
+        { speed, alwaysAskNickname: playPrefs().nicknameAsk },
+      );
     }
     for (const uid of evolutionOffers(after.growth)) await offerEvolution(g, uid, { speed });
   };
@@ -582,7 +609,8 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
   const playChapter0 = (s: WorldSystems, areaId: string) => {
     if (chapter0Started || !chapter0Pending(g) || regionOf(areaId) !== 'hub') return;
     chapter0Started = true;
-    hud?.guide.showHints([{ actions: ['confirm'], touch: 'Tap', label: 'Next line' }], 8000);
+    // No "Next line" hint panel (FIX-DIALOGUE; speedrun-starwell: it sat on the dock's first
+    // line): the dialogue box shows its own Confirm cue ("Enter ▼", "Tap ▼") in its corner.
     void s.scripts.run(chapter0Script(), { region: 'hub', source: CHAPTER_0_SOURCE }).then((r) => {
       if (r === 'done' && systems === s) teachControls(s);
       // Chapter 0's end is saved at once (a reload must not replay it).

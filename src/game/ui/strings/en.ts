@@ -60,6 +60,7 @@ export const EN = {
   'kit.cancel': 'Cancel',
   'kit.done': 'Done',
   'kit.next': 'Next',
+  'kit.skipScene': 'Skip scene',
   'kit.empty': 'Empty',
   'kit.labelWithReason': '{label}: {reason}',
   'kit.holdToConfirm': 'Hold to confirm',

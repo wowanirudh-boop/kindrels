@@ -17,6 +17,7 @@ import { regionName } from '../campaign/play';
 import { allRegionQuests, regionPack } from '../campaign/regions';
 import {
   button,
+  confirmDialog,
   createKit,
   type DialogHandle,
   h,
@@ -125,6 +126,12 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
   }
   const g = deps.game;
   let dialog: DialogHandle | null = null;
+  /**
+   * The player pressed Save since the menu opened (FIX-DIALOGUE; speedrun-starwell: a blind
+   * Down×4 + Right + Enter left the game). The world stands still while the menu is open, so
+   * nothing has changed since that save and "Save and leave" needs no second question.
+   */
+  let savedThisVisit = false;
   /** The screen open over the world (Catalog, Map, Team, Storage or Bag), if any. */
   let screenOpen: string | null = null;
 
@@ -590,17 +597,31 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
       ),
       tile('save', 'Save', 'Keep your progress', MENU_ICONS.save, '#2f8f8a', () => {
         void deps.save().then(
-          () => toast(kit, 'Saved.', 'success'),
+          () => {
+            savedThisVisit = true;
+            toast(kit, 'Saved.', 'success');
+          },
           (e) => toast(kit, `Could not save: ${String((e as Error).message ?? e)}`, 'warn'),
         );
       }),
     ];
     if (deps.quit) {
       const quit = tile('save-and-quit', 'Title screen', 'Save and leave', MENU_ICONS.door, '#7d6b5d', () => {
-        void deps.save().then(() => {
+        void (async () => {
+          // Asked first unless the game was just saved; the focus starts on "Keep playing".
+          if (!savedThisVisit) {
+            const ok = await confirmDialog(kit, {
+              title: 'Leave to the title screen?',
+              body: 'Your game is saved first. You can continue from the title screen.',
+              confirmLabel: 'Save and leave',
+              cancelLabel: 'Keep playing',
+            });
+            if (!ok) return;
+          }
+          await deps.save();
           close();
           deps.quit?.();
-        });
+        })();
       });
       tiles.push(quit);
     }
@@ -645,6 +666,7 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
 
   function open() {
     if (dialog || screenOpen || deps.busy()) return;
+    savedThisVisit = false;
     mainView();
   }
 
