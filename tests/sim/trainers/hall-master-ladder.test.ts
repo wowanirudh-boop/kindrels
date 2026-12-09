@@ -24,7 +24,6 @@ import { regionPacks } from '../../../src/game/campaign/regions';
 const PINNED = new Set<string>([
   'tidewater',
   'terrace',
-  'starwell',
   'fjord',
   'canopy',
   'iron-capital',
