@@ -236,6 +236,10 @@ owner should confirm this (see "Rulings").
     - a mix of quest kinds (fetch, trainer battle, catch, wild battle, find a person);
     - no manuals or sellable finds as rewards.
   - The own-flags rule is widened as described above.
+- `tests/sim/world/hall-way.test.ts`: the guide line to Stiltmoor Hall now reads "steps south".
+  The hall island moved south-west, out of the top third, for TOWNLIFE-CORE's hall-position
+  check. The rest of the assertion is unchanged.
+- `tests/sim/townlife/config.ts`: the baselines are lowered (see "Merged from TOWNLIFE-CORE").
 - `tests/e2e/slice/play.spec.ts` ("a real wild battle in the flats"). The test used to cross
   Stiltmoor by holding Right along the old straight street. It now walks the crooked pier: a
   shortest path on the compiled map, planned again after every step. Fixed people are walls;
@@ -254,4 +258,26 @@ owner should confirm this (see "Rulings").
 
 ## Tests run
 
-(Filled in at DONE.)
+All of the following ran on the final branch, which includes the merge of `claude/townlife-core`:
+
+- **Baseline:** on `main` at `9e8795e`, before any change: 297 test files passed (4429 tests, 1
+  expected failure, 14 skipped).
+- **`npm run check`:** passed (typecheck, lint, layers, purity, name scan, unit tests). 304 test
+  files passed: 4504 tests, 1 expected failure, 14 skipped. This includes `tests/sim/townlife`
+  (52 tests).
+- **`TOWNLIFE_ENFORCE=1`:** no check names a Tidewater town or route. The one exception is the
+  hall-position rule, which is global: two of Tidewater's four hall towns have the hall at the
+  top, within the half allowed.
+- **E2E, on desktop, phone-portrait and phone-landscape** (`npm run build:e2e`, then
+  `playwright test --trace off`): 183 passed, 0 failed, 93 skipped (tests that run on one project
+  only). Specs:
+  - `world/`: tidewater, npc-core, skiff-board, fast-travel, characters;
+  - `campaign/`: econ, sightCue, regions (the `?test=1&region=tidewater` starts);
+  - `slice/`: saveQuit, play, combos, fix3a, fix3b, classes;
+  - `story/slice-story`;
+  - `screens/`: catalog-map, shell, kindrel, quest-log;
+  - `audio/render`.
+- **The Stiltmoor crossing in `slice/play.spec.ts`,** under a two-worker load: 4 runs out of 4
+  passed.
+- **Frame rate:** no system code changed. The new rooms are small, and the towns hold about as
+  many props as before (a few lanterns, trees and stacks each).
