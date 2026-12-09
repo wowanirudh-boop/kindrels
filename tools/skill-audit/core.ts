@@ -30,7 +30,7 @@ import { greedyAgent } from '../../src/engine/battle/view';
 import { statsAt } from '../../src/engine/progression/stats/stats';
 import { createRng } from '../../src/engine/rng';
 import { buildNpcTeam, FIRST_LEG_STORY_POS, type NpcTeam } from '../../src/engine/trainers';
-import { hallOfTrainer } from '../../src/game/campaign/regions';
+import { hallOfTrainer, teamSizeDeps } from '../../src/game/campaign/regions';
 import { play } from '../balance/sims';
 import { agent, BALANCE_DATA, bag, battleRoster, npcTeam } from '../balance/teams';
 
@@ -263,7 +263,7 @@ export function trainerTeam(def: TrainerDef, k: number, difficulty: Difficulty, 
   return buildNpcTeam(
     def,
     { k, band: bandFor(k), difficulty, saveSeed: seed, regionId: def.regionId as RegionId },
-    { db: CONTENT, ...(keepType ? { keepType } : {}) },
+    { db: CONTENT, ...(keepType ? { keepType } : {}), ...teamSizeDeps(def.id, difficulty) },
   );
 }
 

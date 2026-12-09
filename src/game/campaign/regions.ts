@@ -28,9 +28,10 @@ import {
   type TrainerId,
   type TypeId,
 } from '../../contracts/ids';
-import type { HallDef, TrainerDef } from '../../contracts/trainer';
+import { type Difficulty, type HallDef, type TrainerDef, trainerOnDifficulty } from '../../contracts/trainer';
 import type { Climate, HabitatDef, RegionCatalog, RegionDef } from '../../contracts/world';
 import { championOfEight, championSpread } from '../../engine/competition/championTeam';
+import { hallMasterTeamSize } from '../../engine/halls';
 import { EVOLVED_SPAWN_RULES, withEvolvedSlots } from '../../engine/world/encounters/evolved';
 import { extractTrainerData } from './extract';
 import type { ReturningEntrant, RosterFamilyLike, TrainerPlacement } from './types';
@@ -444,6 +445,34 @@ export function allHalls(): HallDef[] {
 /** The hall a trainer belongs to (master or hall trainer), if any. */
 export function hallOfTrainer(id: TrainerId | string): HallDef | undefined {
   return allHalls().find((h) => h.hallMasterId === id || (h.juniorTrainerIds as string[]).includes(id));
+}
+
+/**
+ * Owner decision v0.76 (GDD §17, §20): a hall master's team size on `difficulty`, from its hall's
+ * place in its region's hall order and the region's tier (`hallMasterTeamSize`). Undefined for a
+ * trainer that masters no hall.
+ */
+export function hallMasterSizeOf(id: TrainerId | string, difficulty: Difficulty): number | undefined {
+  const hall = hallOfTrainer(id);
+  if (hall?.hallMasterId !== id) return undefined;
+  const pack = regionPack(hall.regionId);
+  const pos = (pack?.def.hallIds ?? []).indexOf(hall.id);
+  if (!pack || pos < 0) return undefined;
+  return hallMasterTeamSize(pos, pack.def.tier, difficulty);
+}
+
+/** `NpcTeamDeps.teamSize` for a trainer on `difficulty`: a hall master's size, else nothing. */
+export function teamSizeDeps(id: TrainerId | string, difficulty: Difficulty): { teamSize?: number } {
+  const n = hallMasterSizeOf(id, difficulty);
+  return n === undefined ? {} : { teamSize: n };
+}
+
+/**
+ * A region's trainers that exist on `difficulty` (owner decision v0.76: `TrainerDef.difficulties`).
+ * Story and XP models and the no-grind checks count only these.
+ */
+export function trainersOn(pack: Pick<RegionPack, 'trainers'>, difficulty: Difficulty): TrainerDef[] {
+  return pack.trainers.filter((t) => trainerOnDifficulty(t, difficulty));
 }
 
 /** True when the region has its own trainers from T24 (the slice's stand-ins then step aside). */

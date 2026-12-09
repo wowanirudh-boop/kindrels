@@ -160,11 +160,15 @@ describe('levels', () => {
     expect(memberPosition(990, 0, 50)).toBe(1000);
   });
 
-  it('change with difficulty only through the build-time factor, which m6 set to 1 everywhere', () => {
-    expect(Object.values(DIFFICULTY_LEVEL_FACTOR)).toEqual([1000, 1000, 1000, 1000]);
+  it('change with difficulty only through the build-time factor: 1 on Casual and Normal (m6), +5% Hard, +10% Master (v0.76)', () => {
+    expect(Object.values(DIFFICULTY_LEVEL_FACTOR)).toEqual([1000, 1000, 1050, 1100]);
     expect(scaleLevel(122, DRAFT_CASUAL_LEVEL_FACTOR)).toBe(116);
     expect(scaleLevel(1, DRAFT_CASUAL_LEVEL_FACTOR)).toBe(1);
-    expect(() => scaleLevel(10, 1050)).toThrow(RangeError);
+    expect(scaleLevel(10, 1050)).toBe(11);
+    expect(scaleLevel(100, 1100)).toBe(110);
+    expect(scaleLevel(460, 1100)).toBe(506);
+    expect(() => scaleLevel(10, 2001)).toThrow(RangeError);
+    expect(() => scaleLevel(10, 0)).toThrow(RangeError);
   });
 });
 

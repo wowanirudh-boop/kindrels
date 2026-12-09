@@ -11,6 +11,7 @@ import {
   FIRST_LEG_OPENING_POS,
   FIRST_LEG_ROUTE_TEAM_MAX,
   FIRST_LEG_TEAM_MAX,
+  teamOnDifficulty,
 } from '../../../src/engine/trainers';
 import { hallOfTrainer, regionPacks } from '../../../src/game/campaign/regions';
 
@@ -69,8 +70,9 @@ describe('first leg at k = 0', () => {
     });
 
     it(`${id}: Hard fields the authored team`, () => {
+      // The authored team as Hard fields it (v0.76: with its `from: 'hard'` members).
       for (const t of [...route, ...hallTrainers])
-        expect(build(t, 'hard').kindrels.length, t.id).toBe(t.team.members.length);
+        expect(build(t, 'hard').kindrels.length, t.id).toBe(teamOnDifficulty(t, 'hard').length);
     });
   }
 });

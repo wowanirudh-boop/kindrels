@@ -46,7 +46,7 @@ import {
 } from '../../src/engine/competition';
 import { combine32, createRng, deriveSeed, fnv1a32 } from '../../src/engine/rng';
 import { buildNpcTeam } from '../../src/engine/trainers';
-import { hallOfTrainer, type RegionPack, regionPacks } from '../../src/game/campaign/regions';
+import { hallOfTrainer, type RegionPack, regionPacks, teamSizeDeps } from '../../src/game/campaign/regions';
 import { outcome, play, Tally } from './sims';
 import { agent, balanceSetup, battleRoster, npcTeam } from './teams';
 
@@ -361,7 +361,7 @@ function teamFromDef(def: TrainerDef, k: number, difficulty: Difficulty, seed: n
   return buildNpcTeam(
     def,
     { k, band: bandFor(k), difficulty, saveSeed: seed },
-    { db: CONTENT, ...(keepType ? { keepType } : {}) },
+    { db: CONTENT, ...(keepType ? { keepType } : {}), ...teamSizeDeps(def.id, difficulty) },
   );
 }
 

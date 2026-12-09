@@ -11,16 +11,19 @@ export const TEAM_SPREAD_PER_MILLE = 30;
 
 /**
  * NPC level factor per difficulty, in per mille, applied at team build. The draft's Casual
- * ×0.95 was removed (REVIEW.md N6, minor resolution m6, logged in DECISIONS.md), so every
- * factor is 1000; the hook stays so the value is one edit away. Hard and Master never raise
- * levels (§20).
+ * ×0.95 was removed (REVIEW.md N6, minor resolution m6, logged in DECISIONS.md), so Casual and
+ * Normal are 1000. Owner decision v0.76 (GDD §20): trainer levels are raised by 5% on Hard and
+ * 10% on Master (owner chose this over +3%/+6% and over a flat +2/+4).
  */
 export const DIFFICULTY_LEVEL_FACTOR: Readonly<Record<Difficulty, number>> = Object.freeze({
   casual: 1000,
   normal: 1000,
-  hard: 1000,
-  master: 1000,
+  hard: 1050,
+  master: 1100,
 });
+
+/** The largest level factor `scaleLevel` accepts, in per mille (twice the level). */
+export const MAX_LEVEL_FACTOR = 2000;
 
 /** The draft's Casual factor, kept for reference and for the build-only test. */
 export const DRAFT_CASUAL_LEVEL_FACTOR = 950;
@@ -34,8 +37,10 @@ export function memberPosition(acePos: PerMille, index: number, offset = 0): Per
 
 /** A level scaled by a per-mille factor, halves up, never below 1. */
 export function scaleLevel(level: number, factorPerMille: number): number {
-  if (!Number.isInteger(factorPerMille) || factorPerMille <= 0 || factorPerMille > 1000)
-    throw new RangeError(`level factor must be an integer per mille in 1..1000, got ${factorPerMille}`);
+  if (!Number.isInteger(factorPerMille) || factorPerMille <= 0 || factorPerMille > MAX_LEVEL_FACTOR)
+    throw new RangeError(
+      `level factor must be an integer per mille in 1..${MAX_LEVEL_FACTOR}, got ${factorPerMille}`,
+    );
   return Math.max(1, Math.floor((level * factorPerMille + 500) / 1000));
 }
 
