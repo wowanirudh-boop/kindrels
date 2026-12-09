@@ -48,7 +48,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     rel: [110, 140],
     story: 80,
     ai: 'adaptive',
-    team: ['bullfry', 'elmsprig'],
+    team: ['bullfry', 'brookskip'],
     intro: 'The lagoon is biting today. Let us see if you are.',
     defeat: 'Off the hook. Nicely done.',
     after: 'Arlo lost his lucky float out here. It always washes up by the lagoon.',

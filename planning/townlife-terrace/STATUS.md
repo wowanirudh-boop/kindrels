@@ -83,6 +83,35 @@ Trainers moved for the new maps: Dena (Mistcloister, now at the moss court's edg
 (Saltstair, now on the east jetty), Petra (Mirrormere, now on the court stair). New trainers:
 `te-barley-bastian`, `te-glacier-orrin` (`trainers/routes.ts`).
 
+## Roadside healers (owner decision GDD v0.73)
+
+Base merged: `claude/integ-w37` @ b589d2f3. Two roadside healers (`T.healFolk`: they heal and
+never set the respawn), `TERRACE_ROADSIDE_HEALERS` in `world/scripts.ts`, bring every Terrace
+route tile within `LONG_STRETCH_STEPS` (110) of a heal:
+
+| Route | Healer | Where | Covers |
+|---|---|---|---|
+| Dustwind Plateau | Herders’ medic Sanna | The herders' camp mid-plateau (22, 18), on the open sand, off the grass | the whole dead-end plateau (was 158 steps) |
+| Icefall Pass | Climbers’ nurse Aksel | The rest ledge below the frozen falls (15, 24), a 14 × 2 open floor | the pass (was 152), and with it Prayer-Flag Ridge (124) and Glacier Lake (117) |
+
+Barley Terraces was 113 steps only at its far south-east corner (6 tiles). A healer there
+failed the heal-hint check (from the route's entry, Stepvale's mending house is nearer) and
+would have changed the first leg's balance, so instead a rockfall (rock tiles) now fills that
+corner; the farthest tile is within 110.
+
+`tests/sim/campaign/heal-coverage.test.ts`: Terrace's case unpinned (`it.fails` → `it`), green.
+`tests/sim/world/terrace-entry.test.ts` also lints the healers' lines.
+
+First-leg count (`tests/sim/balance/starwell-first-hall.test.ts`, base integ-w37 @ 5e41aaa3):
+Terrace's number is now 8, the trainers placed in the two healers' areas: Dustwind Plateau
+`te-dustwind-zora`, `te-dustwind-caspar`, `te-dustwind-leif`; Icefall Pass `te-icefall-frode`,
+`te-icefall-alba`, `te-icefall-vasil`, and the Continuum's `te-continuum-brenn` and
+`te-continuum-tove`. None is on Terrace's first leg (Stepvale, Barley Terraces, Broken Aqueduct,
+Saltstair), so the first hall's balance numbers do not move.
+
+`npm run check` on integ-w37 @ 5e41aaa3 plus this work: exit 0; 356 files, 5788 passed,
+47 expected fail, 14 skipped. (The no-grind failure seen on b589d2f3 is gone on 5e41aaa3.)
+
 ## Layout patterns avoided
 
 The integrator's audit (main 9e8795e) found that halls sit in the top third with a straight path

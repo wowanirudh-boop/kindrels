@@ -98,6 +98,15 @@ export const AREA = defineArea({
     { edge: 'up', areaId: 'frostline-pass', offset: 0, range: [20, 25] },
   ],
   objects: [
+    // Roadside healer (owner decision v0.73): the warming hut at the foot of the cliff climb.
+    { kind: 'npc', id: 'depot-hut-medic', x: 24, y: 10, facing: 'left' },
+    {
+      kind: 'sign',
+      id: 'hut-sign',
+      x: 25,
+      y: 11,
+      text: 'Warming hut. Tea, blankets, and a medic for the climb.',
+    },
     // NPC-REGION: living NPCs and pickups.
     { kind: 'npc', id: 'depot-keeper', x: 13, y: 11, facing: 'up' },
     pickup(41, 5, 'frost-orb', { qty: 2 }),

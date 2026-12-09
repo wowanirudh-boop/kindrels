@@ -37,7 +37,7 @@ import {
   masteryRank,
   roundMastery,
 } from '../kindrel/mastery';
-import { activeXpShare, addXp, BENCH_XP_SHARE, xpReward } from '../xp/xp';
+import { activeXpShare, addXp, BENCH_XP_SHARE, hallMasterXp, xpReward } from '../xp/xp';
 
 export interface BattleProgressContext {
   /** The side the party fought on. */
@@ -146,6 +146,8 @@ export function applyBattle(
           trainerOwned,
           share,
         });
+      // A hall master's battle pays as if the master fielded at most `HALL_MASTER_XP_MEMBERS`.
+      if (result.kind === 'hall') xp = hallMasterXp(xp, defeated.length);
     }
     const pos = addXp({ level: k.level, xpInLevel: k.xpInLevel }, xp);
     const movesLearned = learnsetUpTo(form, pos.level, k.level).filter(

@@ -851,6 +851,14 @@ export const CANOPY_TOWNSFOLK: readonly TownTrigger[] = [
     qty: 3,
     after: [['The herd crossed the river this morning, every last one.']],
   }),
+  // A roadside healer at the drovers' camp (owner decision v0.73): heals, never a wake-up point.
+  T.healFolk(
+    'broadgrass-savanna',
+    'savanna-camp-medic',
+    'Drovers’ medic Hesper',
+    ['Sit by the fire a while. The herd is waiting, so you can too.'],
+    ['There, all patched up. Highbough’s mending house is east,', 'past Lianaway. Rootfall’s is back west.'],
+  ),
   T.folk(
     'scrubreach',
     'scrubreach-porter',

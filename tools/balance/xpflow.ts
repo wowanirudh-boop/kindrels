@@ -31,9 +31,12 @@ import {
   BENCH_XP_SHARE,
   baseXp,
   FIRST_LEG_ACTIVE_XP_SHARE,
+  HALL_MASTER_XP_MEMBERS,
+  hallMasterXp,
   levelStep,
   RELATIVE_XP_CAP,
   RELATIVE_XP_EXPONENT,
+  totalXpTo,
   type XpPosition,
   xpReward,
 } from '../../src/engine/progression/xp/xp';
@@ -69,6 +72,18 @@ export interface XpParams {
 }
 
 let flowParams: XpParams | null = null;
+let flowHallMembers = HALL_MASTER_XP_MEMBERS;
+let padAdvancedMasters = 0;
+
+/** What-if: pads every advanced-region (k ≥ 5) hall master to `n` members (0: as authored). */
+export function setFlowPadAdvancedMasters(n = 0): void {
+  padAdvancedMasters = n;
+}
+
+/** Sets the hall-master XP team size the `current` rule uses (lever searches); default the engine's. */
+export function setFlowHallMembers(n: number = HALL_MASTER_XP_MEMBERS): void {
+  flowHallMembers = n;
+}
 
 /** Sets (or clears, with null) the tunables the `current` rule uses in this module. */
 export function setFlowParams(p: XpParams | null): void {
@@ -161,6 +176,7 @@ function award(
   rule: XpRule,
   bench: number = BENCH_XP_SHARE,
   firstLeg = false,
+  hallMaster = false,
 ): Member[] {
   const order = [...team].sort((a, b) => b.level - a.level || (a.id < b.id ? -1 : 1));
   const active = new Set(order.slice(0, foes.length >= 2 ? 2 : 1).map((m) => m.id));
@@ -178,6 +194,8 @@ function award(
         : bench;
     let xp = 0;
     for (const f of foes) xp += rewardUnder(rule, m.level, f.level, f.yield, trainer, share);
+    // v0.70 (after v0.72): a hall master's battle pays as if it fielded at most four. Not in v0.12.
+    if (hallMaster && rule === 'current') xp = hallMasterXp(xp, foes.length, flowHallMembers);
     const p = addXp(m, xp);
     return { id: m.id, level: p.level, xpInLevel: p.xpInLevel };
   });
@@ -220,7 +238,14 @@ function trainerFoes(def: TrainerDef, k: number, seed: number, difficulty: Diffi
     { k, band: bandFor(k), difficulty, saveSeed: seed },
     { db: CONTENT, ...keepTypeOf(def.id) },
   );
-  return t.kindrels.map((x) => ({ level: x.level, yield: yieldOf(x.formId) }));
+  const foes = t.kindrels.map((x) => ({ level: x.level, yield: yieldOf(x.formId) }));
+  // What-if (v0.74 before the advanced regions land their teams): pad advanced masters to `n`
+  // with copies of their own members, strongest first.
+  if (padAdvancedMasters > foes.length && def.role === 'hallMaster' && k >= 5) {
+    const byLevel = [...foes].sort((a, b) => b.level - a.level);
+    for (let i = 0; foes.length < padAdvancedMasters; i++) foes.push(byLevel[i % byLevel.length] as Foe);
+  }
+  return foes;
 }
 
 export interface HallArrival {
@@ -238,6 +263,16 @@ export interface HallArrival {
   grade: HallGrade;
   /** The hall team's mean level at the door. */
   mean: number;
+  /** XP the whole team earned in the region before this door, from wild battles and from content. */
+  wildXp: number;
+  contentXp: number;
+  /** The top member's XP into its level at the door. */
+  topXpInLevel: number;
+}
+
+/** The team's total XP on the curve. */
+function teamXp(team: readonly Member[]): number {
+  return team.reduce((s, m) => s + totalXpTo(m.level) + m.xpInLevel, 0);
 }
 
 /** One natural run through region k under `rule`: the hall team's level at every hall door. */
@@ -247,6 +282,7 @@ export function naturalRegion(
   seed: number,
   difficulty: Difficulty = 'normal',
   bench: number = BENCH_XP_SHARE,
+  wildPerTrainer: number = NATURAL_WILD,
 ): HallArrival[] {
   const regionId = REGION_BY_K[k] as RegionId;
   const pack = regionPacks().get(regionId);
@@ -270,6 +306,9 @@ export function naturalRegion(
   const walk = pack.habitats.filter((h) => h.method === 'walk');
   const visited = new Set<string>();
   let team: Member[] = [{ id: 'starter', level: FLOW_STARTER_LEVEL, xpInLevel: 0 }];
+  // XP the team earned from wild battles and from content (trainers, halls) so far.
+  let wildXp = 0;
+  let contentXp = 0;
   // The first region's first leg (k = 0, before its first crest) keeps the full active share (v0.70).
   let firstLeg = k === 0;
 
@@ -281,12 +320,17 @@ export function naturalRegion(
       if (team.length < FLOW_TEAM_MAX)
         team.push({ id: `c${team.length}`, level: levelAt(band, lowOf(h)), xpInLevel: 0 });
     }
-    for (let i = 0; i < NATURAL_WILD; i++)
+    for (let i = 0; i < wildPerTrainer; i++) {
+      const was = teamXp(team);
       team = award(team, [wildFoe(h, k, rng)], false, rule, bench, firstLeg);
+      wildXp += teamXp(team) - was;
+    }
   };
   const fight = (def: TrainerDef) => {
     wilds(def.relLevel[0]);
+    const was = teamXp(team);
     team = award(team, trainerFoes(def, k, seed, difficulty), true, rule, bench, firstLeg);
+    contentXp += teamXp(team) - was;
   };
 
   const out: HallArrival[] = [];
@@ -313,16 +357,87 @@ export function naturalRegion(
       bandHi: levelAt(band, master.relLevel[1]),
       grade: gradeUnder(t, ace),
       mean: team.reduce((x, m) => x + m.level, 0) / team.length,
+      wildXp,
+      contentXp,
+      topXpInLevel:
+        [...team].sort((x, y) => y.level - x.level || y.xpInLevel - x.xpInLevel)[0]?.xpInLevel ?? 0,
     });
-    team = award(team, trainerFoes(master, k, seed, difficulty), true, rule, bench, firstLeg);
+    const was = teamXp(team);
+    team = award(team, trainerFoes(master, k, seed, difficulty), true, rule, bench, firstLeg, true);
+    contentXp += teamXp(team) - was;
     firstLeg = false;
   }
   return out;
 }
 
 /** Natural arrivals for every region at its k, under `rule`. */
-export function naturalCampaign(rule: XpRule, seed: number, bench: number = BENCH_XP_SHARE): HallArrival[] {
-  return REGION_BY_K.flatMap((_, k) => naturalRegion(k, rule, seed, 'normal', bench));
+export function naturalCampaign(
+  rule: XpRule,
+  seed: number,
+  bench: number = BENCH_XP_SHARE,
+  wildPerTrainer: number = NATURAL_WILD,
+): HallArrival[] {
+  return REGION_BY_K.flatMap((_, k) => naturalRegion(k, rule, seed, 'normal', bench, wildPerTrainer));
+}
+
+/**
+ * Owner decision v0.75 (content, not wild battles, brings the player to level): the content-only
+ * run. No optional wild battles; catches are kept (a catch is not a grind battle), so each walking
+ * habitat still adds its first catch to the hall team.
+ */
+export function contentOnlyCampaign(seed: number): HallArrival[] {
+  return naturalCampaign('current', seed, BENCH_XP_SHARE, 0);
+}
+
+/** A trainer of the content brief: this many Kindrels at the target level (route trainers field 1–3). */
+export const BRIEF_TRAINER_SIZE = 3;
+
+export interface ContentShortfall {
+  hall: string;
+  k: number;
+  regionId: RegionId;
+  /** The content-only arrival, the floor (ace − 4) and the levels missing. */
+  top: number;
+  floor: number;
+  levels: number;
+  /** XP the top member still needs, and trainer battles of the brief's shape that give it. */
+  xp: number;
+  trainerLevel: number;
+  battles: number;
+}
+
+/**
+ * What content a hall still needs for its content-only arrival to reach ace − 4: the XP the
+ * top member is missing, and how many extra trainer battles (`BRIEF_TRAINER_SIZE` Kindrels at the
+ * floor level, won with the top member active) give it, fought before the hall. Cumulative from
+ * the region's start: an earlier hall's extra battles count toward later ones.
+ */
+export function contentShortfall(a: HallArrival): ContentShortfall | null {
+  const floor = a.masterAce - 4;
+  if (a.top >= floor) return null;
+  const xp = totalXpTo(floor) - (totalXpTo(a.top) + a.topXpInLevel);
+  const mid = Math.round((a.top + floor) / 2);
+  const per =
+    BRIEF_TRAINER_SIZE *
+    xpReward({
+      recipientLevel: mid,
+      foeLevel: floor,
+      foeYield: 1,
+      trainerOwned: true,
+      // The active share after the first leg (conservative for a first hall, which pays the full share).
+      share: ACTIVE_XP_SHARE,
+    });
+  return {
+    hall: a.hall,
+    k: a.k,
+    regionId: a.regionId,
+    top: a.top,
+    floor,
+    levels: floor - a.top,
+    xp,
+    trainerLevel: floor,
+    battles: Math.ceil(xp / Math.max(1, per)),
+  };
 }
 
 export interface GrindRun {

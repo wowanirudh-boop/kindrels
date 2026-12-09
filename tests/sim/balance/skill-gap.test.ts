@@ -9,6 +9,8 @@ import type { TrainerDef } from '../../../src/contracts/trainer';
 import { regionPacks } from '../../../src/game/campaign/regions';
 import {
   counterFamilies,
+  MASHER_TARGET_MIN_FOE,
+  meetsTargets,
   overLevelGain,
   rateOf,
   renderSkillGap,
@@ -84,4 +86,23 @@ describe('skill-gap harness', () => {
     expect(types.has('water') || types.has('rock') || types.has('terra')).toBe(true);
     expect(SKILL_GAP_PARTY).toBe(8);
   });
+
+  it('v0.73: no masher target against a three-member master; tier 4 still applies', () => {
+    const tally = (wins: number, games: number) => ({ wins, games, rate: wins / games }) as never;
+    const res = (foeSize: number) => ({
+      rows: { masher: tally(6, 6), 'master@counter': tally(6, 6) },
+      errors: [],
+      foeSize,
+    });
+    expect(meetsTargets(res(3), true)).toEqual({ masher: true, master: true, masherTargeted: false });
+    expect(meetsTargets(res(6))).toEqual({ masher: false, master: true, masherTargeted: true });
+    const weak = { ...res(3), rows: { masher: tally(6, 6), 'master@counter': tally(0, 6) } };
+    expect(meetsTargets(weak, true).master).toBe(false);
+    expect(MASHER_TARGET_MIN_FOE).toBe(4);
+  });
+
+  it('records the built team size of the trainer', () => {
+    const r = skillGap({ def, k: 2, runs: 1, seed: 5, players: ['masher'], teams: ['random'] });
+    expect(r.foeSize).toBeGreaterThan(0);
+  }, 120_000);
 });

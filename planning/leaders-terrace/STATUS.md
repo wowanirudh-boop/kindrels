@@ -14,7 +14,53 @@ Branch `claude/leaders-terrace`, on main 9e8795e with `claude/leaders-core` (565
   - `tests/sim/regions/terrace/leaders.test.ts`: kits, plans, weather zones, trials (lint, box sizes, rewards, flag), and a CI skill-gap sample.
   - `tests/e2e/world/terrace-halls.spec.ts`: each hall's trial in the browser, on all three projects.
 
-## Measured
+## Masters 3, 3, 6, 6, 8, 8 (GDD v0.72, owner decision; replaces v0.71's eight)
+
+Sizes in hall order: Stepvale 3, Mistcloister 3, Icefall 6, Ropehang 6, Cinder 8, Saltstair 8. Faction boss and champion unchanged. Levels are on the approved ladder: no offsets added or removed; Saltstair keeps the ones it had on main.
+
+| Hall | Team | Notes |
+|---|---|---|
+| Stepvale (3) | furlcoil, fodderpip, dawnsprig | The plan's core: the lead and win condition, the Attack-lowerer, the healer. The same three the eased first leg already kept at k = 0. |
+| Mistcloister (3) | dukehop, axomere, ignitad | The win condition (dukehop) and the two Calm Focus users. Stare Down added as a key move: at k = 0 none of the three knows a set-up move yet. |
+| Icefall (6) | tuskpup, denrime, hoarsprig, loamsnout, chillcurl, delfkid | delfkid added: a second Shard Scatter setter. |
+| Ropehang (6) | dreylift, firnfinch, flitglow, folihop, nettlepuff, draftkite | The six it had before v0.71. |
+| Cinder (8) | torchkin, dazfume, charlug, roastork, fumarax, ignitad, dashember, aurapuff | dashember: fire, Searing Brand. aurapuff: a light special attacker the heat does not halve. |
+| Saltstair (8) | its seven, plus ferrumble | Metal, Quick Step. |
+
+- **Repetition:** every added family is under the 12-trainer cap, and Terrace's overlap count stays at 67, the baseline. Two picks were swapped while filling to eight: fanemoth for dimnook, and fifecada for ferrumble. Both had made route trainer Anouk overlap.
+- **Shared size check:** `tests/sim/trainers/hall-masters-eight.test.ts` on integ-w37 (690699d0) still checks v0.71's eight per master, so Terrace stays in its `PINNED` list.
+  - **Not on integ-w37 yet:** the v0.72 version of that check, and a lower hall-leader minimum. `src/engine/halls/halls.ts` still has `HALL_LEADER_TEAM_MIN = 4`, so `validateRegionHalls` rejects the two 3-member masters.
+  - The Terrace validators case "pass the engine's hall rules" fails for that reason. Both pieces belong to LEADERS-CORE, and I asked them for the change.
+
+### Measured (k = 1, 24 paired runs, party of 8, hall weather; curve expert from the difficulty curve, k = 1, 24 runs, no hall weather)
+
+| Leader | Masher (random) | Tier 4 (counter) | Curve expert | Masher, no plan | Tier 4 counter, no plan |
+|---|---:|---:|---:|---:|---:|
+| Marta Selkirk (hall 1: ≤50% / ≥80%) | 100% ✗ | 100% | 100% | 100% | 100% |
+| Sorrel Vane | 71% ✗ | 100% | 96% | 88% | 100% |
+| Ruta Kell | 4% | 100% | 46% | 4% | 100% |
+| Wil Harrow | 13% | 100% | 67% | 0% | 100% |
+| Hesper Coale | 0% | 75% | 42% | 0% | 63% |
+| Corin Vasque | 58% ✗ | 100% | 75% | 54% | 100% |
+| Halvard Ness | 21% | 100% | — | 13% | 96% |
+| Tomas Hallin (champion) | 79% ✗ | 100% | — | 88% | 96% |
+
+- **Tier 4 with a counter team:** meets its target against all eight.
+- **Masher, met:** Ruta, Wil, Hesper and Ness.
+- **Masher, open:**
+  - **Marta and Sorrel:** three Kindrels each, and a random party of eight beats three by numbers. Both plans still cut the masher's wins against no plan (Sorrel 88% to 71%).
+  - **Corin:** unchanged.
+  - **The champion:** the spread floor.
+- **CI rows:** Stepvale and Mistcloister are pinned again with `it.fails`; Icefall, Ropehang, Cinder and Ness are plain tests. Nothing was tuned.
+- **The 3-member plans still work:** Stepvale keeps its lead, its Attack-lowerer and its healer; Mistcloister keeps its sweeper and two Calm Focus users. They are thinner, not broken.
+
+### no-grind (`tests/sim/no-grind/no-grind.test.ts`)
+
+It still fails, by one level. The player reaches Saltstair at 73 against an ace of 60, one over the Solid limit (12 over). The causes are Cinder's two added members (6 to 8) and Saltstair's eighth. On main the arrival is 72, exactly at the limit.
+
+Cinder is back to Masterful (61), so the Masterful count is back to 42 of 47. The test was not touched. Fixing it needs fewer levels or less XP from the halls, which v0.72 rules out for this track. This is the owner's v0.72 sizes against v0.70's arrival band, for NO-GRIND or the integrator.
+
+## Measured before v0.71 and v0.72 (masters of 5–7)
 
 LEADERS-CORE's harness convention (integrator ruling, 2026-12-09), with each hall's standing weather (`tests/sim/regions/terrace/skillGapTerrace.ts`):
 - the player fields a party of 8;
@@ -72,4 +118,14 @@ Run at k = 1 (the band the balance harness plays the Terrace at), 24 paired batt
 5. **Hold Fast.** Both the NPC and the tier-4 player overuse Hold Fast (hundreds of uses per few battles in traces). Plans here avoid it as a key move except for Ropehang. That is for the AI owner.
 6. **The council** was left to LEADERS-CORE (its plans apply to the Terrace council unchanged).
 
-`npm run check` on the final commit: 302 files, 4886 tests passed, 4 expected failures (3 of them this track's open masher cases), 0 failed.
+
+## Resolved on integ-w37 (integrator, 2026-12-09)
+
+The three failures reported above are resolved on `claude/integ-w37` (e47c032f), now merged here:
+- **Engine minimum:** the hall-leader minimum is now 3 (LEADERS-CORE). The Terrace validators case passes.
+- **Team-size check:** the shared size check is now `tests/sim/trainers/hall-master-ladder.test.ts` (3, 3, 6, 6, 8, 8), and Terrace is unpinned there. The old eight check is gone.
+- **No-grind:** NO-GRIND capped hall-master XP at six members. Saltstair is back within the Solid limit, and Masterful is 42 of 47.
+
+The art budget timeout did not recur.
+
+`npm run check` on the final commit: 356 files, 5797 tests passed, 46 expected failures (4 of them this track's open masher cases: Stepvale, Mistcloister, Saltstair, champion), 0 failed.

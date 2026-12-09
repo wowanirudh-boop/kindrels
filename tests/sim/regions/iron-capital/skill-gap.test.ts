@@ -3,7 +3,7 @@
  * 2026-12-09): party 8; the masher with a random team; tier 4 with a counter-picked team; hall 1
  * at masher ≤ 0.50 and tier 4 ≥ 0.80, the others at ≤ 0.25 and ≥ 0.70. A CI-sized sample (6
  * battles per row, fixed seed, so deterministic); the 30-battle figures are in
- * planning/leaders-iron-capital/STATUS.md. The masher target is structural (an open owner
+ * planning/leaders-iron-capital/STATUS.md. An advanced region: every hall master fields eight (GDD v0.74). The masher target is structural (an open owner
  * question on hall party size), so a miss is pinned with `it.fails`, never chased with numbers.
  */
 import { describe, expect, it } from 'vitest';
@@ -36,15 +36,15 @@ function gap(id: string): SkillGapResult {
 
 /** [trainer, hall 1, masher meets, tier 4 meets] at this sample (pinned). */
 const ROWS: readonly [string, boolean, boolean, boolean][] = [
-  ['ic-hall-metal-kessel', true, true, false], // masher 0.17, tier 4 counter 0.67
-  ['ic-hall-electric-voss', false, true, true], // masher 0.17, tier 4 counter 1.00
+  ['ic-hall-metal-kessel', true, true, false], // masher 0.17, tier 4 counter 0.17
+  ['ic-hall-electric-voss', false, true, false], // masher 0.00, tier 4 counter 0.00
   ['ic-hall-poison-fenk', false, true, false], // masher 0.00, tier 4 counter 0.67
-  ['ic-hall-fighting-pflug', false, true, true], // masher 0.17, tier 4 counter 1.00
-  ['ic-hall-dark-graue', false, true, true], // masher 0.17, tier 4 counter 1.00
-  ['ic-hall-doubles-marrow', false, true, true], // masher 0.00, tier 4 counter 1.00
+  ['ic-hall-fighting-pflug', false, true, false], // masher 0.00, tier 4 counter 0.33
+  ['ic-hall-dark-graue', false, true, true], // masher 0.00, tier 4 counter 1.00
+  ['ic-hall-doubles-marrow', false, true, false], // masher 0.00, tier 4 counter 0.33
   ['ic-hall-fire-brand', false, true, true], // masher 0.17, tier 4 counter 0.83
   ['ic-dominion-marshal-kael', false, true, true], // masher 0.00, tier 4 counter 1.00
-  ['ic-champion-stahl', false, true, false], // masher 0.17, tier 4 counter 0.17
+  ['ic-champion-stahl', false, true, false], // masher 0.17, tier 4 counter 0.50
 ];
 
 describe('Iron Capital leaders: skill gap (LEADERS-CORE harness)', () => {

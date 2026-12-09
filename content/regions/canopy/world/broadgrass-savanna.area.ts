@@ -49,6 +49,9 @@ export const AREA = defineArea({
   ],
   objects: [
     // TOWNLIFE-canopy: the stalled herd's drover.
+    // The drovers' camp medic (owner decision v0.73): a roadside healer, not a wake-up point.
+    { kind: 'npc', id: 'savanna-camp-medic', x: 22, y: 12, facing: 'down' },
+    { kind: 'sign', id: 'camp-sign', x: 23, y: 12, text: 'Drovers’ camp. Water, shade and a medic.' },
     { kind: 'npc', id: 'savanna-drover', x: 20, y: 12, facing: 'right' },
     {
       kind: 'sign',

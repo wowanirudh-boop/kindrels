@@ -728,6 +728,28 @@ export const TERRACE_TOWNSFOLK: readonly TownTrigger[] = [
   ]),
 ];
 
+/**
+ * Roadside healers (owner decision v0.73): on every long route stretch between mending houses, a
+ * person who rests the team. They heal but never set the respawn (`T.healFolk`, not
+ * `T.healer`); the game's heal hints find them on their own.
+ */
+export const TERRACE_ROADSIDE_HEALERS: readonly TownTrigger[] = [
+  T.healFolk(
+    'dustwind-plateau',
+    'camp-healer',
+    'Herders’ medic Sanna',
+    ['Sit by the fire. The plateau wind takes it out of them.'],
+    ['Rested. The next mending house is back in Ropehang.'],
+  ),
+  T.healFolk(
+    'icefall-pass',
+    'ledge-healer',
+    'Climbers’ nurse Aksel',
+    ['Cold hands? Let me see your team, out of the wind.'],
+    ['All warm again. Mirrormere is over the lake, north.'],
+  ),
+];
+
 /** Travellers on the routes: a tip each, not a battle. */
 export const TERRACE_TRAVELLERS: readonly TownTrigger[] = [
   T.folk(

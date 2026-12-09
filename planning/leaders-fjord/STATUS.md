@@ -178,3 +178,195 @@ All six are now inside the band.
 - **The masher still beats every hall (50–100%)** with a random team of 8, against masters of 4–6 at the same level.
 - **Held items moved the masher by about 8 points** and cut the expert's margin, so they were reverted. They are numbers, not a plan.
 - **Closing the masher gap without leaving the expert band** needs either smaller player parties at the hall (the hall rule) or more AI plan depth. An integrator or owner ruling is needed.
+
+## Hall masters field eight (owner decision, GDD v0.71; integrator 2026-12-09)
+
+Base: `claude/integ-w37` at 7b6d0714. My branch is a fast-forward of it (no force-push).
+
+### The eight
+
+Every Fjord hall master now fields exactly eight Kindrels, and the test in `leaders.test.ts` checks it.
+
+- **What is unchanged:**
+  - levels (`relLevel`);
+  - the lead, the win condition and every key member and move of each plan.
+- **How the new members get their moves:** the level moveset, plus the plan's key moves where the form learns them (`planKitMoves`). No held items were added.
+- **How they were chosen:** each fits the hall's plan and type, and each family stays under the cap of 12.
+- **Repetition:** Fjord's overlap count stays at its baseline of 72, and the family caps hold (`repetition.test.ts`).
+
+| Hall | Plan | Added |
+|---|---|---|
+| Harrowhaven | rain | Nacrab (Water/Rock, Rain Chant), Newtflick (Water/Ghost), Eiderpuff (Ice/Air), Hoarsprig (Ice) |
+| Pinecrest | stall | Inkwisp, Jinxnip, Limbopus (Ghost), Quobwrack (Grass; sleep, heals) |
+| Windroost | speed | Tizzhawk, Lullmoth, Aerosilk (fliers with Favouring Wind) |
+| Beaconholm | hazards and walls | Clackpip, Cogwhorl (Metal walls), Cragpup (Rock, Shard Scatter) |
+| Steamholt | Kindle sweeper | Knotnymph (Kindle, Furnace Breath), Quagback (Terra; Fire moves) |
+| Northsound | doubles | Lunswell (Water), Quidstorm (Normal), Foliscythe (Air/Grass, immune to Fault Line) |
+
+- **Steamholt:** no Fire family has room under the family cap (Charlug 27, Oasthatch 21, Logcub 17). The two additions carry Fire moves, and Knotnymph also carries Kindle.
+
+### Measured
+
+Settings: LEADERS-CORE harness, party of 8, k = 3, 30 battles per row, seed 20261209.
+
+| Leader | Masher, random (≤ 25%; hall 1 ≤ 50%) | Tier 4, counter-picked (≥ 70%; hall 1 ≥ 80%) | Curve expert, tier 3, party of 8 (≥ 87%) |
+|---|---:|---:|---:|
+| Sigrun Vale (hall 1) | 60% ✗ | 100% ✓ | 100% ✓ |
+| Halvard Mott | 13% ✓ | 93% ✓ | 27% ✗ |
+| Brynja Fell | 3% ✓ | 97% ✓ | 7% ✗ |
+| Torvald Rask | 33% ✗ | 100% ✓ | 43% ✗ |
+| Ottilie Brann | 23% ✓ | 37% ✗ | 43% ✗ |
+| Jens and Maren Arvik | 0% ✓ | 57% ✗ | 13% ✗ |
+| Tamsin Hale | 20% ✓ | 97% ✓ | n/a |
+| Ragna Solberg (champion) | 3% ✓ | 33% ✗ (champion8 wins the conflict) | n/a |
+
+**What moved:**
+- **Eight members fixed the masher side,** as expected: it is now met at six of eight leaders (before: one).
+- **Both skill targets (masher and tier 4) are met at Pinecrest, Windroost and Hale.**
+- **The curve's expert** (tier 3, a random party of 8) now falls below curve1's 87% band at five of six halls. Before the change it was 87–100% at every hall.
+  - The curve band was set when masters fielded 4–6.
+  - The owner's decision makes every hall an even fight of eight on eight at the same level. A random team at tier 3 now loses most of them.
+  - Per the integrator's rule, I did not offset this with levels, items or members. Whether curve1's 87% band still applies to an eight-on-eight hall is a question for the integrator or the owner.
+
+**Pinned:** every miss is an `it.fails` row in `tests/sim/regions/fjord/skill-gap-*.test.ts`, with the ids listed in `skillGapRows.ts`. A row that starts to pass fails its `it.fails`; move its id to the meeting list.
+
+**Other checks:**
+- `tests/sim/no-grind/no-grind.test.ts` passes, with Masterful at 42 of 47, the same as without this change.
+- champion8 passes.
+- First-time player at k = 0, Fjord first: hall 1 won within two tries 97%, first try 78%. Before this change it was 97% / 88%.
+  - The first-leg cut still fields three Kindrels.
+  - It now picks from eight, keeping the ace and the hall's type, so the three can be stronger.
+  - Still inside curve1's target of 87–100% within two tries.
+- LEADERS-CORE's shared check, `tests/sim/trainers/hall-masters-eight.test.ts` (on `claude/integ-w37` eaefac68, merged), now passes for the Fjord Isles. Fjord is removed from its `PINNED` list.
+- Provisional integrator ruling: the eased first leg still cuts the first region's hall-1 master to three at k = 0 on Casual and Normal. Masters are measured at k ≥ 1; all the rates above are at k = 3.
+
+## Masters grow 3, 3, 6, 6, 8, 8 (owner decision, GDD v0.72; supersedes the eight above)
+
+Base: `claude/integ-w37` 00d327fb (contains 690699d0), merged; no force-push. Levels, plans and the champion's and Hale's sizes are unchanged.
+
+### Sizes
+
+| Hall | Size | Team | Plan core kept |
+|---|---:|---|---|
+| Harrowhaven | 3 | Kelpcalf, Kvalfin, Kipscut | Yes: the rain caller lead and both Kindrels the plan wins with. Langlet and the v0.71 additions are out. |
+| Pinecrest | 3 | Lurewisp, Threnwhelp, Kirkskate | Yes. Lurewisp leads with sleep and confusion; Threnwhelp is the Kindrel the plan wins with; Kirkskate drains and heals. All three key moves stay. Newtflick and Limbopus are out. |
+| Windroost | 6 | The original five + Tizzhawk | Yes. |
+| Beaconholm | 6 | The original five + Cragpup | Yes. |
+| Steamholt | 8 | Unchanged from v0.71 | Yes. |
+| Northsound | 8 | Unchanged from v0.71 | Yes. |
+
+Both three-member plans still work. No plan had to be reported as unworkable at three.
+
+### One shared-code change
+
+**What changed:** `HALL_LEADER_TEAM_MIN` 4 → 3 in `src/engine/halls/halls.ts`.
+
+**Why:** the hall validator's old 4–8 range contradicted the owner's three-member halls. This is the rule itself, not a loosened test.
+
+**For LEADERS-CORE:** please confirm it, or take it over.
+
+### The shared eight-member check
+
+**What it does now:** `tests/sim/trainers/hall-masters-eight.test.ts` on this base still checks for eight. LEADERS-CORE's v0.72 version had not landed.
+
+**What I did:** pinned the Fjord Isles there again. Unpin Fjord once the check follows v0.72.
+
+**Region test:** `leaders.test.ts` checks 3, 3, 6, 6, 8, 8.
+
+### Measured
+
+Settings: party of 8, k = 3, 30 battles per row, seed 20261209.
+
+| Leader | Size | Masher, random | Tier 4, counter | Curve expert (tier 3, party of 8) |
+|---|---:|---:|---:|---:|
+| Sigrun Vale | 3 | 100% ✗ (≤ 50%) | 100% ✓ | 100% ✓ |
+| Halvard Mott | 3 | 97% ✗ | 100% ✓ | 100% ✓ |
+| Brynja Fell | 6 | 37% ✗ | 100% ✓ | 63% ✗ |
+| Torvald Rask | 6 | 60% ✗ | 100% ✓ | 83% ✗ |
+| Ottilie Brann | 8 | 23% ✓ | 37% ✗ | 43% ✗ |
+| Jens and Maren Arvik | 8 | 0% ✓ | 57% ✗ | 13% ✗ |
+| Tamsin Hale | 5 | 20% ✓ | 97% ✓ | n/a |
+| Ragna Solberg | 8 | 3% ✓ | 33% ✗ | n/a |
+
+**What it shows:** the ladder trades one target for the other. Three-member halls are won by anyone. Eight-member halls stop the masher but also stop the counter-picked tier 4 at Steamholt and Northsound, and the curve's expert. As instructed, nothing was tuned.
+
+### Pins
+
+**`it.fails` rows** (`skillGapRows.ts`):
+- **Masher:** halls 1–4.
+- **Tier 4:** Steamholt, Northsound and the champion.
+- **Curve expert:** halls 3–6.
+
+**Changed sides since v0.71:** Pinecrest's curve-expert row now passes (unpinned). Pinecrest's masher row now misses (pinned), as do the masher rows of Windroost and Beaconholm.
+
+### Other checks
+
+- **no-grind:** passes, Masterful at 42 of 47 (unchanged).
+- **First-time player at k = 0:** won within two tries 97%, first try 78%.
+- **npm run check:** passes.
+
+## Route trainers for the content-only no-grind check (owner decision v0.75; integrator)
+
+Base: `claude/integ-w37` 3ca2e760 or newer, merged; no force-push.
+
+**Merge housekeeping:**
+- `hall-masters-eight.test.ts` was replaced upstream by `hall-master-ladder.test.ts`.
+- The Fjord Isles are now unpinned there: their masters match 3, 3, 6, 6, 8, 8.
+- The `HALL_LEADER_TEAM_MIN = 3` conflict resolved to the upstream version.
+
+### New route trainers
+
+| Trainer | Where | Band position | Team |
+|---|---|---|---|
+| Ragnfrid, Herbalist | Pinecrest town | 250–260 | Kalfrost, Aerofuzz, Zirbud |
+| Torbjorn, Lamp Mender | Pinecrest town | 250–260 | Lullmoth |
+| Eyvind, Rope Maker | Cliff Walk | 320–355 | Hoopcoil |
+
+Ragnfrid and Torbjorn come between Harrowhaven and Pinecrest. Eyvind comes before Windroost and Beaconholm.
+
+**What did not change:** existing teams, XP rates and hall levels.
+
+**Repetition:** Fjord stays at its baseline of 72.
+- No family nears the cap of 12. The highest new use is Zirbud, now 7 trainers.
+- Ragnfrid's families appear elsewhere in Fjord only in teams of three or more, so no two-Kindrel team is flagged.
+- The two single-Kindrel trainers are not counted by the check.
+
+**First attempt, reverted:** five unused families in the catalog (Quillumen, Kragtitan, Quallveil, Kystglim, Kaurelle) turned out to be story legendaries, which route trainers may not field (`legendaries.test.ts`).
+
+**Placement:** trainers are placed by area. The game puts each on a free tile there (`src/game/campaign/trainers.ts`); I did not pick tiles, since the area files are TOWNLIFE-fjord's.
+
+### One placement band widened
+
+**What changed:** Pinecrest town's trainer band went from [170, 240] to [170, 260] (`places.ts`).
+
+**Why:** the content-only player's top Kindrel already reaches level 114, the old ceiling (band position 240). Under the XP rules, foes at or below its level give it next to nothing.
+
+**What I tried first:**
+- Trainers inside the old band raised the team's mean level (96.7 → 97.7), but Pinecrest stayed at +0.
+- Single Kindrels at 250–260 reached only +1.
+
+**Where the new band sits:**
+- below the Pinecrest hall trainers (230–270);
+- below the master (300);
+- below Pine Isles (up to 280).
+
+**Revert option:** if the integrator prefers not to widen it, revert `places.ts` and the two Pinecrest trainers' bands. Pinecrest then returns to +0 or +1.
+
+### Content-only gaps
+
+Measured with `contentOnlyCampaign`, seed 20261209. Gap = content-only arrival minus (ace − 4).
+
+| Hall | Arrival | Ace | Gap before | Gap after |
+|---|---:|---:|---:|---:|
+| Harrowhaven | 109 | 111 | +2 | +2 |
+| Pinecrest | 116 | 118 | +0 | **+2** |
+| Windroost | 123 | 125 | +1 | **+2** |
+| Beaconholm | 129 | 131 | +1 | **+2** |
+| Steamholt | 144 | 142 | +6 | +6 |
+| Northsound | 151 | 147 | +7 | +8 |
+
+### Checks
+
+- **No-grind's natural upper side holds:** no hall is over the Solid limit, and Masterful stays at 42 of 47.
+- **Heal coverage:** the campaign tests pass, including `heal-coverage.test.ts` and `healPoints.test.ts`.
+- **The first-time player's hall 1** is unchanged: 97% within two tries.

@@ -46,8 +46,42 @@ describe('Starwell first hall (naive first-time player, k = 0)', () => {
     const { medicBefore } = firstLeg(REGION);
     for (const id of ['starwell-dunes-runner', 'starwell-dunes-sand-skier', 'starwell-dunes-oasis-angler'])
       expect(medicBefore.has(id), id).toBe(true);
-    // Other regions have no route medic: their numbers do not move.
-    for (const r of ['tidewater', 'terrace', 'fjord', 'canopy'] as RegionId[])
-      expect(firstLeg(r).medicBefore.size, r).toBe(0);
+    // Roadside healers elsewhere (GDD v0.73) change a region's first-leg numbers; each one is
+    // listed here when it lands, so the change is reviewed. Fjord: the Pine Isles healer comes
+    // before three first-leg trainers (integrator, integ-w37). Terrace: the Dustwind Plateau and
+    // Icefall Pass healers share their areas with eight trainers, none of them on the first leg
+    // (TOWNLIFE-terrace, planning/townlife-terrace/STATUS.md). Tidewater: the Fogreed Maze and
+    // Cinderfen healers share their areas with five trainers (maze: Ash, Bree; Cinderfen: Hamid,
+    // Corwen, Tess), none of them on the first leg (TOWNLIFE-tidewater, its STATUS.md).
+    const expected: Partial<Record<RegionId, number>> = { tidewater: 5, terrace: 8, fjord: 3 };
+    for (const [r, n] of Object.entries(expected) as [RegionId, number][])
+      expect(firstLeg(r).medicBefore.size, r).toBe(n);
+    // Outside Fjord, no roadside healer rests a first-leg trainer: the first leg's numbers do not move.
+    for (const r of ['tidewater', 'terrace', 'canopy'] as RegionId[]) {
+      const { route, medicBefore } = firstLeg(r);
+      expect(
+        route.filter((t) => medicBefore.has(t.id)).map((t) => t.id),
+        r,
+      ).toEqual([]);
+    }
+    // Canopy's roadside healer (owner decision v0.73) stands on Broadgrass Savanna, past the first
+    // hall: she rests the team before the savanna trainers, and the first leg's numbers do not move.
+    const canopy = firstLeg('canopy' as RegionId);
+    expect([...canopy.medicBefore].sort()).toEqual([
+      'canopy-savanna-burner',
+      'canopy-savanna-herder',
+      'canopy-savanna-kiteflyer',
+      'canopy-savanna-wrestler',
+    ]);
+    for (const t of canopy.route) expect(canopy.medicBefore.has(t.id as string), t.id).toBe(false);
+    const tidewater = firstLeg('tidewater' as RegionId);
+    expect([...tidewater.medicBefore].sort()).toEqual([
+      'tidewater-cinderfen-corwen',
+      'tidewater-cinderfen-hamid',
+      'tidewater-cinderfen-tess',
+      'tidewater-maze-ash',
+      'tidewater-maze-bree',
+    ]);
+    for (const t of tidewater.route) expect(tidewater.medicBefore.has(t.id as string), t.id).toBe(false);
   });
 });

@@ -186,7 +186,11 @@ describe('Sky Shelf halls', () => {
   it('passes the halls engine’s region checks with the five hall ids', () => {
     const halls = new Map<HallId, (typeof SKY_SHELF_HALLS)[number]>(SKY_SHELF_HALLS.map((h) => [h.id, h]));
     const region = { ...REGION, hallIds: [...SKY_SHELF_HALL_IDS] };
+    // Owner decision v0.74 (GDD §17): advanced regions field eight at every hall. The halls
+    // engine's ladder (`hallMasterTeamSize`, LEADERS-CORE's) is not advanced-aware yet, so the
+    // region checks its own sizes exactly.
     expect(validateRegionHalls(region, halls, BY_ID)).toEqual([]);
+    expect(SKY_SHELF_HALLS.map((h) => h.leaderTeamSize)).toEqual([8, 8, 8, 8, 8]);
     expect(SKY_SHELF_HALL_IDS).toHaveLength(5);
   });
 
@@ -436,7 +440,7 @@ describe('Sky Shelf championship', () => {
       halls: 5,
       hallMasters: 5,
       hallJuniors: 15,
-      routeAndTown: 32,
+      routeAndTown: 37, // 32 + five route trainers for v0.75 (content brings the player to Updraft Hall)
       factionTrainers: 13,
       factionBattles: 9,
       council: 4,

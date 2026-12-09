@@ -40,7 +40,7 @@ export const FJORD_PLACES: readonly FjordPlace[] = [
   place('harrowhaven', 50, [60, 120]),
   place('harrow-strand', 80, [70, 140], ['strand-shore', 'strand-tide']),
   place('heather-moor', 150, [120, 200], ['moor-heath', 'moor-peat']),
-  place('pinecrest', 220, [170, 240]),
+  place('pinecrest', 220, [170, 260]),
   place('pine-isles', 280, [180, 280], ['pine-floor', 'pine-sound']),
   place('kelp-sound', 330, [220, 320], ['kelp-water', 'kelp-dive', 'kelp-islet']),
   place('cliff-walk', 380, [260, 360], ['cliff-thrift']),

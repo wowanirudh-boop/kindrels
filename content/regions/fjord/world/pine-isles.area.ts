@@ -56,6 +56,8 @@ export const AREA = defineArea({
     // NPC-REGION: living NPCs and pickups.
     // TOWNLIFE: the hermit on the far isle, and the hut warden's amber (a quest find).
     { kind: 'npc', id: 'hermit-bergljot', x: 44, y: 8, facing: 'down' },
+    // Roadside healer (owner decision v0.73): at the hermit's landing, the far end of the isles.
+    { kind: 'npc', id: 'herb-keeper-gyda', x: 42, y: 8, facing: 'left' },
     AMBER_QUEST_PICKUP,
     pickup(25, 3, 'field-orb', { qty: 2 }),
     pickup(8, 8, 'remedy-tonic', { hidden: true }),

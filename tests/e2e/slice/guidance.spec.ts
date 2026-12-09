@@ -73,6 +73,10 @@ async function readUntil(page: Page, text: string): Promise<string[]> {
     const now = (await box.count()) ? ((await box.textContent()) ?? '') : '';
     if (now && seen.at(-1) !== now) seen.push(now);
     if (now.includes(text)) return seen;
+    if (await page.locator('.kb-commands [data-opt="fight"]').count()) {
+      await fightToEnd(page);
+      continue;
+    }
     if (await page.locator('.kr-textbox__choices button').count()) await page.waitForTimeout(CHOICE_PAUSE_MS);
     if (await page.locator('.kr-textbox').count()) await page.keyboard.press('Enter');
     await page.waitForTimeout(150);
@@ -184,5 +188,48 @@ test('a wild battle shows honest capture and run odds and first-use notes; Party
   for (const t of ['lead', 'stamina', 'calls', 'cp', 'settling', 'capture', 'run', 'ep'])
     await expect(list.locator(`[data-term="${t}"]`)).toHaveCount(1);
   await shot(page, info, 'guidance-glossary');
+  expect(errors).toEqual([]);
+});
+
+// Owner decision v0.71: a beaten player wakes at the last mending house; roadside healers are
+// signposted. While the team is hurt, "Next:" names the nearest heal; after a loss near a roadside
+// healer, the wake-up text names the mending house and the nearer heal.
+test('a hurt team sees the nearest heal; after a loss the wake-up text names a nearer roadside healer', async ({
+  page,
+}, info) => {
+  test.setTimeout(150_000);
+  const errors = watch(page);
+  await boot(page, '&region=starwell&k=0');
+  await readAway(page);
+  const dunes = (await import('../../../content/regions/starwell/world/glass-dunes.area')).AREA;
+  await page.evaluate(([a, x, y]) => window.__kindrelsPlay?.place(a as string, x as number, y as number), [
+    dunes.id,
+    dunes.spawn?.x ?? 0,
+    dunes.spawn?.y ?? 0,
+  ] as const);
+  await expect
+    .poll(async () => (await page.evaluate(() => window.__kindrelsWorld?.state().areaId)) as string, SLOW)
+    .toBe(dunes.id);
+  await readAway(page);
+  const size = (await page.evaluate(() => window.__kindrelsPlay?.state().party.length)) ?? 0;
+  await page.evaluate((n) => {
+    for (let i = 0; i < n; i++) window.__kindrelsPlay?.hurt(i, 1);
+  }, size);
+  // Step once so the HUD reads the hurt team.
+  await page.keyboard.down('ArrowLeft');
+  await page.waitForTimeout(300);
+  await page.keyboard.up('ArrowLeft');
+  await expect(page.locator('.kr-guide__goal-detail')).toContainText(
+    'Team hurt? Nearest heal: Caravan medic Idris',
+    SLOW,
+  );
+  await shot(page, info, 'guidance-heal-hint');
+
+  // A loss on the dunes: the team at 1 HP against a strong wild Kindrel.
+  void page.evaluate(() => window.__kindrelsPlay?.wild('nutgrub', 60)).catch(() => undefined);
+  await page.locator('.kb-commands [data-opt="fight"]').waitFor(SLOW);
+  const seen = await readUntil(page, 'Nearer heal for next time: Caravan medic Idris');
+  expect(seen.join(' | ')).toMatch(/You woke in .+, the last mending house you used\./);
+  await shot(page, info, 'guidance-wake');
   expect(errors).toEqual([]);
 });

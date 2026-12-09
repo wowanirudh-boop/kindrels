@@ -12,6 +12,102 @@ Owner decision 2026-12-09 ("1+2"): the game is skill-based. Every hall master, r
 - Milestone 5 (route tier, plan tags, repetition check, Master escalation, switching): `6942208c`.
 - Milestone 5 and the champion plan core, rebased onto `claude/integ-w33`, with the fixes above: branch `claude/leaders-core-w33`.
 
+## Advanced regions field eight at every hall (owner decision v0.74; on integ-w37 @ 4a1aae88)
+
+- `hallMasterTeamSize(position, tier)`: `'advanced'` gives 8 at every hall (`ADVANCED_HALL_MASTER_TEAM`); `'standard'` (the default) gives the 3, 3, 6, 6, 8, 8 ladder. The ladder test passes `pack.def.tier`.
+- `hall-master-ladder.test.ts` re-pins **sky-shelf** and **first-wilds** (iron-capital was still pinned). Their masters follow the ladder today and must go back to eight. Those tracks unpin. Pinned now: terrace, fjord, sky-shelf, iron-capital, first-wilds.
+- The v0.73 masher exemption stays keyed on a built team of three, so it now applies only to the standard regions' halls 1–2. The Sky Shelf and First Wilds hall 1–2 masher rows listed below become targeted again once those masters field eight.
+
+## Easy openers at halls 1–2 (owner decision v0.73; on integ-w37 @ 45b33e60)
+
+The masher target does not apply to a three-member master. The tier-4 target still does.
+
+- `SkillGapResult.foeSize`: the trainer's built team size.
+- `MASHER_TARGET_MIN_FOE` = 4.
+- `meetsTargets(result, hall1)` now also returns `masherTargeted`. When the built team has three or fewer Kindrels, `masherTargeted` is false and `masher` reads true. `master` (tier 4 with the counter team) is unchanged.
+- A region loop that builds its own result without `foeSize` keeps the masher target, so nothing changes silently.
+
+Rows this affects, the first two masters in each region's hall order; authored sizes are as on integ-w37 @ 45b33e60:
+
+| Region | Hall | Master | Authored |
+|---|---|---|---|
+| tidewater | 1 | `tidewater-master-garrow` | 4 |
+| tidewater | 2 | `tidewater-master-vane` | 4 |
+| terrace | 1 | `te-hall-stepvale-master` | 7 |
+| terrace | 2 | `te-hall-mistcloister-master` | 5 |
+| starwell | 1 | `starwell-canyonmouth-master` | 4 |
+| starwell | 2 | `starwell-grassreach-master` | 5 |
+| fjord | 1 | `fjord-hall-harrow-master` | 8 |
+| fjord | 2 | `fjord-hall-pinecrest-master` | 8 |
+| canopy | 1 | `canopy-hall-rootfall-master` | 5 |
+| canopy | 2 | `canopy-hall-pyramid-master` | 5 |
+| sky-shelf | 1 | `sky-shelf-master-orla` | 3 |
+| sky-shelf | 2 | `sky-shelf-master-ilka` | 3 |
+| iron-capital | 1 | `ic-hall-metal-kessel` | 5 |
+| iron-capital | 2 | `ic-hall-electric-voss` | 5 |
+| first-wilds | 1 | `first-wilds-imre` | 3 |
+| first-wilds | 2 | `first-wilds-halma` | 3 |
+
+Once a region's hall 1–2 masters field three (v0.72), their masher rows become untargeted. Each region track drops its masher pins for them:
+- **Sky Shelf** (`orla`, `ilka`) and **First Wilds** (`imre`) already field three.
+- Masher rows for halls 1–2 appear in these tests:
+  - tidewater/skillgap.test.ts (`vane`);
+  - terrace/leaders.test.ts (`stepvale`, `mistcloister`), which uses `meetsTargets` and gets the exemption automatically once the masters field three;
+  - starwell/skillGap.test.ts (`grassreach`);
+  - fjord/skillGapRows.ts (`harrow`, `pinecrest`);
+  - canopy/leader-skill.test.ts (`rootfall`, `pyramid`);
+  - sky-shelf/skill-gap.test.ts (`orla`, `ilka`);
+  - iron-capital/skill-gap.test.ts (`kessel`, `voss`).
+- Region tests that compare the `masher` rate with `masherMax` directly need the same rule: skip the masher check when the built team has three.
+
+The hall-1 targets (`SKILL_GAP_TARGETS_HALL1`) stay as they are. Their masher half now applies only to a hall 1 master with four or more members, which v0.72 no longer has.
+
+## Hall masters grow 3, 3, 6, 6, 8, 8 (owner decision v0.72; on integ-w37 @ 690699d0)
+
+Replaces the v0.71 section below for team size. Its level, plan and repetition conditions still apply.
+
+- **Engine:**
+  - `hallMasterTeamSize(position)` (`src/engine/halls/halls.ts`). `position` is the 0-based index in the region's hall order (`RegionDef.hallIds`, the pack's `def.hallIds`), never in `pack.halls`. It returns 3, 3, 6, 6, 8, 8, then 8 for every hall past the sixth (`HALL_MASTER_TEAM_LADDER`). `HALL_MASTER_TEAM_SIZE` is gone.
+  - `HALL_LEADER_TEAM_MIN` is 3 (was 4), so `validateRegionHalls` accepts three-member masters. The maximum stays 8.
+  - No level rule changed: the approved ladder (`TEAM_SPREAD_PER_MILLE`) places every member.
+- **Check:** `tests/sim/trainers/hall-master-ladder.test.ts` replaces `hall-masters-eight.test.ts`.
+  - One case per region checks each master's authored size and built size (k 1, Normal) against its position's size, in hall order.
+  - All eight regions are pinned with `it.fails`. **Each region track removes its own region from `PINNED`** when its masters match. A passing `it.fails` turns red, so it must then become a plain `it`.
+  - The "adding members changes no member's level" test stays. It now compares three members with six or eight.
+- **First leg:** the eased first leg's cut to three at k 0 now agrees with hall 1 (three). No conflict remains.
+
+**Hall 1 at three versus eight (item 4; targets unchanged).** Each region's hall 1 master was cut to three members (plan lead and win condition kept first) and played at the region's own k. Masher with a random party of 8; tier 4 with a counter party of 8; 6 runs each, seed 41:
+
+| Hall 1 master | k | authored now | masher (random) | tier 4 (counter) |
+|---|---|---|---|---|
+| tidewater-master-garrow | 0 | 4 | 1.00 | 1.00 |
+| te-hall-stepvale-master | 1 | 7 | 1.00 | 1.00 |
+| starwell-canyonmouth-master | 2 | 4 | 1.00 | 1.00 |
+| fjord-hall-harrow-master | 3 | 8 | 1.00 | 1.00 |
+| canopy-hall-rootfall-master | 4 | 5 | 1.00 | 1.00 |
+| sky-shelf-master-orla | 5 | 8 | 1.00 | 1.00 |
+| ic-hall-metal-kessel | 6 | 5 | 0.17 | 0.50 |
+| first-wilds-imre | 7 | 8 | 1.00 | 1.00 |
+
+**The hall 1 target masher ≤ 0.50 is not realistic at three against eight.** The masher wins 7 of 8 regions' hall 1 every time. Only Iron Capital's (k 6, a strong metal team) holds it to 0.17. This matches the route measurement (route teams of 2–3 against 8: masher 0.99, n 96). The tier-4 target (≥ 0.80) is met wherever the masher is. A three-member hall 1 can test skill only through something other than numbers: a format (doubles), a rule (a hall trial restriction), or a much higher ladder position. The first two are content, the third a level change v0.72 rules out. The targets are not changed here; whether to keep `SKILL_GAP_TARGETS_HALL1.masherMax` = 0.50 is the integrator's or owner's call.
+
+**What else assumes four or more members (item 5):** nothing in the engine or AI breaks with three. Details:
+- AI plan code: the win condition is held back while the plan has "alternatives", and with three there are two at most. The plan replacement term and the plan kit work per member. Basic, Smart, Expert and Master take any roster size.
+- Doubles: a doubles master needs two active, so three leaves one in reserve. Tidewater hall 2 is a doubles hall in a three-slot position. Its `doublesSynergy` plan names two families, so it fits, but it has only one replacement.
+- Plans that name three families (lead plus win conditions) at hall 1 or 2: Fjord hall 1 (weather), Iron Capital hall 1 (hazards), First Wilds hall 1 (stall). They fill all three slots, leaving no room for a separate setter or key piece. Starwell hall 3 also names three, but sits at a six slot. Region tracks report any plan that cannot fit in three, as v0.72 asks.
+- Champion code (`championSpread`, the plan core) only touches champions, which stay at eight. The skill-gap harness and the repetition check have no size assumption.
+- Region tests that compare `leaderTeamSize` with the master's team, or require non-decreasing sizes in hall order, still hold for 3, 3, 6, 6, 8, 8. Fjord's test reads the validator's constants, so it follows the new minimum.
+
+## Hall masters field eight (owner decision v0.71; on integ-w37)
+
+Shared part, done here. The region tracks fill their own masters.
+
+- **Content check** `tests/sim/trainers/hall-masters-eight.test.ts`: every hall master of each region has eight authored members, and the team builder fields all eight at k 1 on Normal. One case per region. All eight regions start pinned in `PINNED` and run as `it.fails`. **Each region track removes its own region from `PINNED`** when its masters field eight. Vitest fails an `it.fails` that passes, so a finished region that stays pinned turns red until its pin is removed. When all are unpinned, the integrator can raise `HALL_LEADER_TEAM_MIN` (the hall validator's 4–8 range) to 8.
+- **Engine:** `HALL_MASTER_TEAM_SIZE` = 8 (`src/engine/halls/halls.ts`). No level rule was added or changed. The approved ladder already places member *i* 30‰ of the band below the ace (`TEAM_SPREAD_PER_MILLE`), plus its authored offset, so members 5–8 sit 120–210‰ below without any new rule. A test checks, on a master that already fields eight, that adding members changes no member's level: the first four have the same levels with four or with eight. No `championSpread`-like step is needed: the ladder does not call for one for masters.
+- **Repetition:** the baseline does not change. Added members must use families under their cap (`REPETITION_BASELINE.overused`, else 12), and a region whose overlap count rises fixes teams, never the baseline. `tests/sim/trainers/repetition.test.ts` enforces it.
+- **Skill-gap convention (update):** the structural test the owner chose is the masher with a random party of 8 against a master of 8: `skillGap({ def, k })`, row `masher`, target `SKILL_GAP_TARGETS.masherMax` (hall 1: `SKILL_GAP_TARGETS_HALL1`). Tier 4 with the counter team (`master@counter`) is the skill side. A target a region cannot meet yet stays pinned as `it.fails`, with the gap reported. An `it.fails` that starts passing must be turned back into a plain `it` (Vitest fails it until then).
+- **Needs a ruling (not changed here):** the eased first leg (`FIRST_LEG_TEAM_MAX` = 3, owner direction after the blind playtests) still cuts every non-route trainer to three at k 0 on Casual and Normal. That includes the first region's hall-1 master, who therefore fields three, not eight, when that region is played first. v0.71 says "every hall master fields eight". Whether the first-leg cut should spare hall masters reverses or narrows an approved rule, so it is the owner's or integrator's call. The content check builds at k 1 to stay out of this.
+
 ## integ-w35 repetition fixes (integrator, 2026-12-09)
 
 On `claude/integ-w35` (8062b1c5), the first-wilds Stonecircle hall trainer keeps LEADERS-FIRST-WILDS' planned team (tuskpup leading a hazards plan, plus rubbun). This branch's earlier swap there was dropped in the merge. Three repetition checks then failed by one each: tidewater overlap 71 > 70, first-wilds overlap 82 > 81, tuskpup 15 > 14. **The baseline is unchanged.** Two members were swapped in route and hall-junior teams without plans, in regions no rebasing leader track owns, under the same rules as before (region catalog, a shared type, hall type and levels kept):

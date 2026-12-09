@@ -32,9 +32,31 @@ export const HALL_COUNTS = Object.freeze({
 });
 /** The hall party is at most the full party size. */
 export const HALL_PARTY_MAX = 8;
-/** A hall master fields 4 to 8 Kindrels (draft §3.5). */
-export const HALL_LEADER_TEAM_MIN = 4;
+/** A hall master fields 3 to 8 Kindrels (draft §3.5; 3 from v0.72, `hallMasterTeamSize`). */
+export const HALL_LEADER_TEAM_MIN = 3;
 export const HALL_LEADER_TEAM_MAX = 8;
+/**
+ * Owner decision v0.72 (2026-12-09; replaces v0.71's eight for every master): within each standard
+ * region, in the region's hall order (`RegionDef.hallIds`), hall masters field 3, 3, 6, 6, 8, 8
+ * Kindrels, and every hall past the sixth fields eight (integrator reading). Owner decision v0.74:
+ * the three advanced regions field eight at every hall. Champions, faction bosses and the league
+ * keep eight. `tests/sim/trainers/hall-master-ladder.test.ts` checks it region by region.
+ */
+export const HALL_MASTER_TEAM_LADDER: readonly number[] = Object.freeze([3, 3, 6, 6, 8, 8]);
+/** An advanced region's hall master team size (v0.74). */
+export const ADVANCED_HALL_MASTER_TEAM = 8;
+
+/**
+ * The team size of the hall master at 0-based `position` in its region's hall order: the ladder
+ * in a standard region (v0.72), eight in an advanced one (v0.74).
+ */
+export function hallMasterTeamSize(position: number, tier: 'standard' | 'advanced' = 'standard'): number {
+  if (!Number.isInteger(position) || position < 0) throw new RangeError(`bad hall position ${position}`);
+  if (tier === 'advanced') return ADVANCED_HALL_MASTER_TEAM;
+  return (
+    HALL_MASTER_TEAM_LADDER[position] ?? HALL_MASTER_TEAM_LADDER[HALL_MASTER_TEAM_LADDER.length - 1] ?? 8
+  );
+}
 
 /** The owner's hall count for a region, or undefined for an advanced region without an order. */
 export function expectedHallCount(region: Pick<RegionDef, 'tier' | 'order'>): number | undefined {

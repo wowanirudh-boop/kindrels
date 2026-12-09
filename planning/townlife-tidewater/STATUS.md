@@ -281,3 +281,57 @@ All of the following ran on the final branch, which includes the merge of `claud
   passed.
 - **Frame rate:** no system code changed. The new rooms are small, and the towns hold about as
   many props as before (a few lanterns, trees and stacks each).
+
+## Roadside healers (owner decision v0.73), after merging `claude/integ-w37` at `b589d2f3`
+
+The integrator asked each region for a roadside healer on every route stretch more than 110
+steps from a heal (`LONG_STRETCH_STEPS`). Tidewater had two: Fogreed Maze (188 steps) and
+Cinderfen (128 steps). Two healers now bring every Tidewater route tile within reach. The worst
+walk is now 105 steps. Both use `T.healFolk`, so they heal but are never a wake-up point.
+
+| Route | Healer | Where | Rest spot |
+|---|---|---|---|
+| Fogreed Maze | Camp nurse Linnet (`camp-nurse`) | (14, 29) | The reed cutters' camp: six reed tiles at x 12–14, rows 28–29, cleared to mud, so she does not stand in the wild grass. She stands in its corner nook, which blocks no corridor. |
+| Cinderfen | Spring medic Tovah (`spring-medic`) | (24, 16) | The warm ash between the mud cones and the springs: open ground, not hot mud, and no path's only lane. |
+
+Each healer has a greeting and a farewell that points to the nearest mending house (Lantern
+Market's, Upriver Mill's).
+
+Both places were chosen by measuring, not by eye: for every open tile of each route, the region's
+heal coverage was computed with a healer standing there, and the best rest spot was taken.
+
+### Tests
+
+- **`tests/sim/campaign/heal-coverage.test.ts`:** Tidewater's case is unpinned (`it.fails` →
+  `it`) and passes.
+- **`tests/sim/balance/starwell-first-hall.test.ts` (changed).** The test asserted that the
+  other regions have no route medic at all (`medicBefore.size === 0`). Its comment says what
+  it means: their first-leg numbers do not move. `firstLeg().medicBefore` counts trainers in any
+  area with a medic, so Tidewater's later-route healers tripped it. It now asserts exactly the
+  stated intent: no medic rests a trainer of that region's first leg. The assertion is no looser
+  for the first leg, and it holds as every region adds v0.73 healers.
+- **`npm run check`:** one failure,
+  `tests/sim/no-grind/no-grind.test.ts` › "brings the hall team to every hall…" (41 Masterful
+  arrivals, at least 42 wanted).
+  - It fails the same way on `claude/integ-w37` (`b589d2f3`) itself, without these changes.
+  - Roadside healers give no XP, so they cannot change it.
+  - It belongs to the no-grind/balance track. **Integrator: please route it there.**
+
+  Everything else passes: 355 of 356 test files, including the townlife checks.
+- **E2E on desktop, phone-portrait and phone-landscape** (`world/tidewater`, which starts every
+  Tidewater area including the cleared maze; `campaign/regions`; `world/fast-travel`): 29 passed,
+  0 failed, 40 skipped by design.
+
+### Addendum: merged `claude/integ-w37` at `5e41aaa3`
+
+- **`starwell-first-hall.test.ts`:** I took the integrator's version, which lists per region how
+  many trainers share an area with a roadside healer. That makes my earlier edit of this test
+  obsolete. **Tidewater's count is now 5** (it was 0):
+  - Fogreed Maze: Ash (`tidewater-maze-ash`) and Bree (`tidewater-maze-bree`);
+  - Cinderfen: Hamid, Corwen and Tess (`tidewater-cinderfen-hamid`, `-corwen`, `-tess`).
+
+  None of them is on Tidewater's first leg; the first leg ends at Stiltmoor's hall, story 100.
+  The test now also lists those five ids and checks that no first-leg trainer is among them, as
+  it does for Canopy.
+- **`npm run check` on this merge:** it passes in full, 356 of 356 test files (5796 tests, 47
+  expected failures, 14 skipped). The no-grind failure noted above is fixed on the new base.

@@ -1266,6 +1266,15 @@ export const STARWELL_NPC_LIFE: readonly TownTrigger[] = [
   T.folk('salt-lake-shore', 'wagon-driver', 'Driver Yusuf', [
     ['Duneward’s wagons need new axles every move.', 'And we move a lot, now.'],
   ]),
+  // Roadside healer (owner decision v0.73; planning/fix-guidance/STATUS.md): heals, never a
+  // wake-up point. The claim camp's medic patches up diggers and passers-by alike.
+  T.healFolk(
+    'ember-fields',
+    'camp-medic',
+    'Claim medic Saffi',
+    ['Cinder burns, blast ears, sore Kindrels. I see them all.', 'Sit down. This won’t take long.'],
+    ['There. Good as new, near enough.', 'Canyonmouth has the nearest mending house, back west.'],
+  ),
   T.folk(
     'ember-fields',
     'blast-lookout',
