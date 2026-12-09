@@ -31,12 +31,12 @@ Merged `claude/integ-w38` at c072c45e (DIFFICULTY's milestone 1: the builder rea
 | Bryn, plain keeper | Dawnstep Plain (2, 12) | Hard, Master | 150–160 | orbwade, crinoplume, zenorbit, vigilpod, velkit, veerpip, wallowmud |
 | Isla, dawn rider | Dawnstep Plain (8, 12) | Hard, Master | 150–160 | whambud, algiloth, oldbrowse, wispaw, zodiweb, voidhatch, zastrino, vanacurl |
 | Cael, grass reader | Dawnstep Plain (14, 12) | Master | 190–200 | vowpetal, arcfledge, noctkit, nubhowl, rungkin, xylonip, nivisnout, rakulit |
-| Dagmar, plain wanderer | Dawnstep Plain (20, 12) | Master | 190–200 | whirnymph, exojab, revclick, urslow, fifecada, hexember, eavehang, eeriefoal |
-| Ferris, dawn herald | Dawnstep Plain (26, 12) | Master | 190–200 | fenstilt, lunspur, ulubell, orbwade, roastork, nettlepuff, crinoplume |
+| Dagmar, plain wanderer | Dawnstep Plain (20, 12) | Master | 190–200 | whirnymph, exojab, revclick, urslow, velkit, hexember, eavehang, eeriefoal |
+| Ferris, dawn herald | Dawnstep Plain (26, 12) | Master | 190–200 | fenstilt, lunspur, ulubell, orbwade, roastork, nubhowl, crinoplume |
 | Hale, hearth guard | Emberroot (7, 12) | Hard, Master | 150–160 | zoltpillar, zenorbit, vigilpod, whambud, velkit, wispaw, zodiweb, rungkin |
 | Ione, ember keeper | Emberroot (13, 12) | Hard, Master | 150–160 | algiloth, oldbrowse, vowpetal, veerpip, wallowmud, noctkit, nubhowl, exojab |
 
-(See `trainers/hard.ts` for the authoritative list.) Families were chosen by a search: no team in the region overlaps another by half or more, and every family stays within its cap on every difficulty (rheokit, aurapuff and jaspling were dropped from four teams, and Wren's tektibun became algiloth: they would have pushed Canopy's or Sky Shelf's counts over, or Wren's overlap with Imre to half).
+(See `trainers/hard.ts` for the authoritative list. After every region's v0.76 content merged at integ-w38 6038c562, nettlepuff (18 of 17) and fifecada (13 of 12) were one over: Ferris's nettlepuff became nubhowl and Dagmar's fifecada became velkit, both under cap on all four difficulties and adding no overlap.) Families were chosen by a search: no team in the region overlaps another by half or more, and every family stays within its cap on every difficulty (rheokit, aurapuff and jaspling were dropped from four teams, and Wren's tektibun became algiloth: they would have pushed Canopy's or Sky Shelf's counts over, or Wren's overlap with Imre to half).
 
 **Arrivals** (content-only / natural, top member vs the raised floor, ace − 4):
 
