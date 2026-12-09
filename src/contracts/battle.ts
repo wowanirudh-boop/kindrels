@@ -220,6 +220,11 @@ export interface SideSetup {
   /** Actions per turn for this side's single active Kindrel; overrides `BattleRules.actionsPerTurn`. */
   actionsPerTurn?: number;
   /**
+   * CP added to this side's start (capped at `CpRules.max`): a Master-difficulty planned trainer's
+   * extra Call (track LEADERS-CORE). Absent: 0.
+   */
+  cpBonus?: number;
+  /**
    * A cooperative side (two trainers): per roster index, the index in `controllers` of the
    * trainer who owns that Kindrel. Each trainer switches in and replaces only its own Kindrels
    * (§17 v0.35; track ENDGAME). Absent: one trainer owns the whole roster.

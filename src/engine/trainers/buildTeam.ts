@@ -8,6 +8,7 @@ import { bandFor, type LevelBand, levelAt } from '../../contracts/bands';
 import type { ContentDb } from '../../contracts/content';
 import type { FormDef } from '../../contracts/form';
 import {
+  type CallId,
   type FormId,
   type ItemId,
   type MoveId,
@@ -32,6 +33,7 @@ import { makeLevelMoveset } from '../progression/learnsets';
 import { combine32, createRng, fnv1a32 } from '../rng';
 import { mintKindrelUid } from '../save';
 import {
+  AI_TIER_MAX,
   aiTierFor,
   KIT_UNLOCK,
   KIT0_MOVE_COUNT,
@@ -57,7 +59,35 @@ export type NpcTeamDb = Pick<
   'families' | 'forms' | 'moves' | 'archetypes' | 'calls' | 'typeChart'
 > &
   // The basic combo recipes NPC kits draw on (track gap-combos); without them only custom ones.
-  Partial<Pick<ContentDb, 'combos'>>;
+  Partial<Pick<ContentDb, 'combos'>> &
+  // Held items, for a Master planned trainer's kit (track LEADERS-CORE); without them, none added.
+  Partial<Pick<ContentDb, 'items'>>;
+
+/**
+ * Master difficulty escalates a planned trainer's plan, not its stats (SKILL-AUDIT fix 4a,
+ * integrator 2026-12-09; the approved policy is difficulty from the AI, never a level factor):
+ * every member holds an item, the side starts with this much more CP (one more Call), the plan's
+ * key Calls are in its Call list, and its key moves are slotted even over an authored list.
+ */
+export const MASTER_PLAN_CP_BONUS = 2;
+
+/** A Master planned trainer's held item for a form: its type charm, else the first free held item. */
+export function masterHeldItem(
+  form: FormDef,
+  used: ReadonlySet<ItemId>,
+  items: NpcTeamDb['items'],
+): ItemId | undefined {
+  if (!items) return undefined;
+  const free = (id: string) => {
+    const def = items.get(id as ItemId);
+    return def !== undefined && def.kind === 'held' && !used.has(def.id);
+  };
+  for (const t of form.types) if (free(`${t}-charm`)) return `${t}-charm` as ItemId;
+  return [...items.values()]
+    .filter((d) => d.kind === 'held' && !used.has(d.id))
+    .map((d) => d.id)
+    .sort()[0];
+}
 
 export interface NpcTeamDeps {
   db: NpcTeamDb;
@@ -306,12 +336,32 @@ export function isFirstLeg(
   );
 }
 
-/** The AI tier a trainer's built team gets: the scaling table's, capped in the first leg. */
+/**
+ * Route trainers (and hall trainers, which have the route role) past a region's first leg (story
+ * position above `FIRST_LEG_STORY_POS`) play this many AI tiers higher (SKILL-AUDIT fix 1a,
+ * integrator, 2026-12-09: about 88% of battles needed no decisions). Not in the first region
+ * played (k = 0), which opens gently on tier 1 (the regions' own tests pin this).
+ */
+export const ROUTE_AI_TIER_BONUS = 1;
+
+/** The Call list with the plan's key Calls that are legal in the trainer's format added, sorted. */
+function withKeyCalls(ids: readonly CallId[], trainer: TrainerDef, calls: NpcTeamDb['calls']): CallId[] {
+  const out = new Set(ids);
+  for (const id of trainer.plan?.keyCalls ?? []) {
+    const def = calls.get(id);
+    if (def?.formats.includes(trainer.format)) out.add(id);
+  }
+  return [...out].sort();
+}
+
+/** The AI tier a trainer's built team gets: the scaling table's, raised for later route trainers, capped in the first leg. */
 export function npcAiTierOf(
   trainer: Pick<TrainerDef, 'role' | 'storyPos'>,
   ctx: Pick<ScalingCtx, 'k' | 'difficulty'>,
 ): NpcAiTier {
-  const t = aiTierFor(trainer.role, ctx.k, ctx.difficulty);
+  const base = aiTierFor(trainer.role, ctx.k, ctx.difficulty);
+  const later = trainer.role === 'route' && ctx.k >= 1 && trainer.storyPos > FIRST_LEG_STORY_POS;
+  const t = later ? Math.min(AI_TIER_MAX, base + ROUTE_AI_TIER_BONUS) : base;
   return (isFirstLeg(trainer, ctx) ? Math.min(t, FIRST_LEG_AI_TIER_MAX) : t) as NpcAiTier;
 }
 
@@ -382,6 +432,7 @@ export function buildNpcTeam(trainer: TrainerDef, ctx: ScalingCtx, deps: NpcTeam
   const firstLeg = isFirstLeg(trainer, ctx);
   const aiTier = npcAiTierOf(trainer, ctx);
   const kit = kitTierFor(trainer.role, ctx.k, ctx.difficulty);
+  const masterPlan = ctx.difficulty === 'master' && trainer.plan !== undefined;
   const regionId = trainer.regionId === 'global' ? ctx.regionId : trainer.regionId;
   if (regionId === undefined) throw new NpcTeamError(`trainer "${trainer.id}" needs ctx.regionId`);
   if (trainer.team.members.length === 0) throw new NpcTeamError(`trainer "${trainer.id}" has no team`);
@@ -407,6 +458,10 @@ export function buildNpcTeam(trainer: TrainerDef, ctx: ScalingCtx, deps: NpcTeam
     if (kit >= KIT_UNLOCK.heldItems && m.heldItem !== undefined && !usedItems.has(m.heldItem)) {
       heldItem = m.heldItem;
       usedItems.add(heldItem);
+    }
+    if (masterPlan && heldItem === undefined) {
+      heldItem = masterHeldItem(form, usedItems, db.items);
+      if (heldItem !== undefined) usedItems.add(heldItem);
     }
     const uid = mintKindrelUid(uidRng, uids);
     uids.add(uid);
@@ -436,7 +491,9 @@ export function buildNpcTeam(trainer: TrainerDef, ctx: ScalingCtx, deps: NpcTeam
     const isWin = !win || win.length === 0 || win.includes(m.familyId);
     k = equip(
       k,
-      authored || keys.length === 0 ? kitMoves : planKitMoves(kitMoves, form, level, keys, db.moves, isWin),
+      (authored && !masterPlan) || keys.length === 0
+        ? kitMoves
+        : planKitMoves(kitMoves, form, level, keys, db.moves, isWin),
     );
     k = { ...k, talents: npcTalents(db, form, level, m.talents ?? [], kit) };
     // Combos by kit tier (track gap-combos: `KIT_UNLOCK.predefinedCombos` and up); the eased
@@ -473,7 +530,10 @@ export function buildNpcTeam(trainer: TrainerDef, ctx: ScalingCtx, deps: NpcTeam
     aiTier,
     kitTier: kit,
     ...(classId !== undefined ? { classId } : {}),
-    callIds: npcCallIds(kit, trainer.format, db.calls),
+    callIds: masterPlan
+      ? withKeyCalls(npcCallIds(kit, trainer.format, db.calls), trainer, db.calls)
+      : npcCallIds(kit, trainer.format, db.calls),
+    ...(masterPlan ? { cpBonus: MASTER_PLAN_CP_BONUS } : {}),
     items,
     expertisePoints,
     threats,
