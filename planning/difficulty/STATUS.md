@@ -137,4 +137,6 @@ Total new Master trainers per region (the largest cumulative count): starwell 2,
 
 ## Verification
 
-- `npm run check` (typecheck, lint, layers, purity, name scan, all tests) before the DONE commit; result in the commit message's track log below.
+- `npm run check` on the merged branch (87d80da0): typecheck, lint, layers, purity and name scan pass; tests 360 files, 5,901 passed, 78 expected failures (`it.fails` pins, this track's and earlier ones), 14 skipped, 0 failed.
+- The shortfall table above was recomputed on the merged content and is identical (94 Hard and Master halls).
+- Not run here: the Playwright browser tests (`npm run e2e`, not part of `npm run check`). The world change only adds a `when` to difficulty-only trainers' NPCs, and none are loaded into a region pack yet.
