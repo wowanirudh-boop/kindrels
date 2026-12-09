@@ -479,10 +479,14 @@ export class WorldSystems {
   private askBoard(dir: Direction | undefined): void {
     if (!dir || this.busy()) return;
     void this.during(async () => {
+      // Cancel (Esc, B) means No; the focus starts on Yes; Confirm presses from just before the
+      // prompt do not answer it (track FIX-MOVEMENT; speedrun-tidewater).
       const i = await this.o.ui.choose(
         undefined,
         [WORLD_TEXT.boardAsk],
         [WORLD_TEXT.boardYes, WORLD_TEXT.boardNo],
+        1,
+        { initial: 0, guard: true },
       );
       if (i === 0) await this.walkPlayer([dir]);
       else this.o.host.declineBoard?.(dir);

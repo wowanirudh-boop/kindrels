@@ -155,3 +155,75 @@ test('the campaign brakes a run at the edge of Cradlewater before Stiltmoor', as
   }
   expect(errors).toEqual([]);
 });
+
+test.describe('the Reed Skiff at Stiltmoor (speedrun-tidewater)', () => {
+  // South of the boardwalk at (16, 16) is open water (see skiff-board.spec.ts); the player holds the skiff.
+  const START = '/?test=1&speed=0&seed=5&start=stiltmoor,16,16&partner=puffwick&items=reed-skiff:1';
+  const prompt = (page: Page) => page.locator('.kr-textbox', { hasText: 'Board the skiff?' });
+  const world = (page: Page) =>
+    page.evaluate(() => {
+      const s = window.__kindrelsWorld?.state();
+      return { x: Number(s?.x), y: Number(s?.y), moving: s?.moving, skiff: s?.skiff ?? null };
+    });
+
+  async function inWorld(page: Page, start = START): Promise<void> {
+    await page.goto(start);
+    await page.locator('[data-title="new"]').click();
+    await page.waitForFunction(
+      () => !!window.__kindrelsWorld?.state().areaId && !document.querySelector('.kr-textbox'),
+      null,
+      { timeout: 30_000 },
+    );
+    await frames(page, 10);
+  }
+
+  test('a walk to the edge does not ask; a fresh press asks on Yes with the skiff shown; Esc is No', async ({
+    page,
+  }) => {
+    test.setTimeout(90_000);
+    // Two rows up the boardwalk: (16, 16) is the edge, (16, 17) water.
+    await inWorld(page, START.replace('stiltmoor,16,16', 'stiltmoor,16,14'));
+    // Walk down to the water's edge and let go: no question.
+    await page.keyboard.down('ArrowDown');
+    // A held walk never rests between steps, so the first rest below the start is the edge.
+    await page.waitForFunction(
+      () => {
+        const s = window.__kindrelsWorld?.state();
+        return s?.moving === false && Number(s?.y) === 16;
+      },
+      null,
+      { timeout: 20_000, polling: 'raf' },
+    );
+    await page.keyboard.up('ArrowDown');
+    const edge = await world(page);
+    await page.waitForTimeout(700);
+    await expect(prompt(page)).toHaveCount(0);
+    // A fresh press toward the water asks, with the focus on Yes and the skiff on the water.
+    await page.keyboard.press('ArrowDown');
+    await expect(prompt(page)).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator('.kr-textbox__choices button').first()).toHaveText('Yes');
+    await expect.poll(() => page.evaluate(() => document.activeElement?.textContent?.trim())).toBe('Yes');
+    expect((await world(page)).skiff).toBe('offered');
+    // Esc means No: the prompt closes and the player stays ashore.
+    await page.keyboard.press('Escape');
+    await expect(prompt(page)).toHaveCount(0);
+    await page.waitForTimeout(300);
+    const after = await world(page);
+    expect([after.x, after.y]).toEqual([edge.x, edge.y]);
+    expect(after.skiff).toBe(null);
+  });
+
+  test('Yes boards, and the skiff is drawn under the player afloat', async ({ page }) => {
+    test.setTimeout(90_000);
+    await inWorld(page);
+    for (let i = 0; i < 12 && !(await prompt(page).count()); i++) {
+      await page.keyboard.press('ArrowDown');
+      await page.waitForTimeout(400);
+    }
+    await expect(prompt(page)).toBeVisible({ timeout: 10_000 });
+    const ashore = await world(page);
+    await page.locator('.kr-textbox__choices button', { hasText: /^Yes$/ }).click();
+    await expect.poll(async () => (await world(page)).y, { timeout: 30_000 }).toBe(ashore.y + 1);
+    await expect.poll(async () => (await world(page)).skiff).toBe('afloat');
+  });
+});

@@ -133,6 +133,14 @@ export interface WorldSimOptions {
  */
 export const YIELD_AFTER_MS = 300;
 
+/**
+ * Boarding from a carried walk (track FIX-MOVEMENT; speedrun-tidewater: "Board the skiff?" opened
+ * on every walk out of Stiltmoor's healer and along the boardwalk edge): a walk or run that
+ * reaches the water's edge stops there silently, and asks only if the player keeps pushing toward
+ * the water this long (ms). A fresh press or tap toward the water from standing still asks at once.
+ */
+export const BOARD_PUSH_MS = 450;
+
 interface Step {
   fromX: number;
   fromY: number;
@@ -186,6 +194,8 @@ export class WorldSim {
   private readonly opts: WorldSimOptions;
   /** Input steps taken since the player last stood idle (no direction wanted). */
   private chain = 0;
+  /** A push toward the water: where, since when, and whether it came from a carried walk. */
+  private boardPush: { key: string; sinceMs: number; carried: boolean } | null = null;
   /** Where a run is held at an exit, and since when (sim ms). */
   private exitWait: { key: string; sinceMs: number } | null = null;
 
@@ -357,6 +367,7 @@ export class WorldSim {
       if (!want.dir) {
         this.chain = 0;
         this.exitWait = null;
+        this.boardPush = null;
         break;
       }
       const dir = this.pickDir(want);
@@ -516,10 +527,16 @@ export class WorldSim {
       boards(this.area, this.x, this.y, area, r.x, r.y)
     ) {
       this.lastBlock = 'board';
-      if (this.boardDeclined !== this.boardKey(dir)) listeners?.blocked?.({ dir, reason: 'board' });
+      const key = this.boardKey(dir);
+      if (this.boardPush?.key !== key)
+        this.boardPush = { key, sinceMs: this.clockMs, carried: this.chain > 0 };
+      const push = this.boardPush;
+      const asks = !push.carried || this.clockMs - push.sinceMs >= BOARD_PUSH_MS;
+      if (this.boardDeclined !== key && asks) listeners?.blocked?.({ dir, reason: 'board' });
       return false;
     }
     this.boardDeclined = null;
+    this.boardPush = null;
 
     if (crossing) {
       const from = this.area.meta.id;

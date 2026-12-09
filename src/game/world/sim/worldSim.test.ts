@@ -8,6 +8,7 @@ import { AreaCache } from './areaCache';
 import { followCamera, worldZoom } from './camera';
 import {
   type AreaChangeEvent,
+  BOARD_PUSH_MS,
   type Intent,
   type StepStartEvent,
   WorldSim,
@@ -269,6 +270,53 @@ describe('boarding the skiff asks first (PERFBAL; speedrun-g bug 6)', () => {
     runFor(s, 600, hold('down'));
     expect(blocked.filter((b) => b === 'board')).toHaveLength(1);
     expect([s.x, s.y]).toEqual([at.x, at.y]);
+  });
+
+  it('a walk carried to the edge stops silently, and asks only after a deliberate push (FIX-MOVEMENT)', () => {
+    // A shore tile with two dry tiles behind it in some direction (a walk up to the water's edge).
+    const { s: map } = sim({ areaId: 'fx-meadow' as AreaId, x: 2, y: 7 });
+    const a = map.area;
+    const wet = (x: number, y: number) => ((a.flags[y * a.width + x] ?? 0) & TILE_FLAGS.WATER) !== 0;
+    const D = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] } as const;
+    let found: { x: number; y: number; dir: keyof typeof D } | null = null;
+    for (let y = 0; y < a.height && !found; y++)
+      for (let x = 0; x < a.width && !found; x++)
+        for (const dir of Object.keys(D) as (keyof typeof D)[]) {
+          const [dx, dy] = D[dir];
+          if (wet(x, y) || !wet(x + dx, y + dy)) continue;
+          const probe = sim(
+            { areaId: 'fx-meadow' as AreaId, x: x - 2 * dx, y: y - 2 * dy },
+            { caps: () => new Set() },
+          );
+          runFor(probe.s, 1500, hold(dir));
+          if (probe.s.x === x && probe.s.y === y && probe.steps.length === 2) {
+            found = { x, y, dir };
+            break;
+          }
+        }
+    if (!found) throw new Error('no shore tile with a run-up in fx-meadow');
+    const at = found;
+    const [dx, dy] = D[at.dir];
+    const { s, steps, blocked } = sim(
+      { areaId: 'fx-meadow' as AreaId, x: at.x - 2 * dx, y: at.y - 2 * dy },
+      { caps: () => caps, askBoard: () => true },
+    );
+    for (let t = 0; t < 2000 && !(s.x === at.x && s.y === at.y && !s.moving); t += FRAME)
+      s.update(FRAME, hold(at.dir));
+    expect([s.x, s.y]).toEqual([at.x, at.y]);
+    expect(steps.length).toBe(2);
+    runFor(s, BOARD_PUSH_MS - 3 * FRAME, hold(at.dir));
+    expect(blocked).not.toContain('board');
+    runFor(s, 6 * FRAME, hold(at.dir));
+    expect(blocked).toContain('board');
+    // Released and pressed again from standing still: asks at once.
+    const again = sim(
+      { areaId: 'fx-meadow' as AreaId, x: at.x, y: at.y },
+      { caps: () => caps, askBoard: () => true },
+    );
+    again.s.update(FRAME, hold(null));
+    again.s.update(FRAME, hold(at.dir));
+    expect(again.blocked).toEqual(['board']);
   });
 
   it('Yes: the host walks the one step onto the water, which is never asked', () => {

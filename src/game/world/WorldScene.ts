@@ -6,11 +6,12 @@
  */
 import Phaser from 'phaser';
 import type { CharacterLook } from '../../../content/art/characters/types';
+import { TILE_FLAGS } from '../../contracts/area';
 import type { AreaId } from '../../contracts/ids';
 import type { InputService } from '../../contracts/input';
 import type { Capability, FlagState } from '../../contracts/world';
 import { evalScriptExpr } from '../../engine/script';
-import { type CompiledArea, DIR_DELTA, type Direction, seamShift } from '../../engine/world/format';
+import { type CompiledArea, DIR_DELTA, type Direction, flagsAt, seamShift } from '../../engine/world/format';
 import { trainerDefeatedFlag } from '../../engine/world/travel';
 import { createInputScope, getInput } from '../../platform/input';
 import { getViewport, safeSize } from '../../platform/viewport';
@@ -20,6 +21,7 @@ import { ActorSprite, PLAYER_MOTIONS } from './render/actors/ActorSprite';
 import { playerLook } from './render/actors/resolve';
 import { ActorStage } from './render/actors/stage';
 import { AreaView, actorDepth, OVERHEAD_DEPTH } from './render/areaView';
+import { SkiffSprite } from './render/skiff';
 import { TILE_PX } from './render/tileset';
 import type { AreaCache } from './sim/areaCache';
 import { avoidVoid, type Bounds, DEADZONE_TILES, easeJump, followCamera, worldZoom } from './sim/camera';
@@ -114,6 +116,9 @@ export class WorldScene extends Phaser.Scene {
   /** Taps, held directions and run (track FIX-MOVEMENT, ./moveIntent). */
   private moveIntent = new MoveIntent();
   private alwaysRun: () => boolean = () => false;
+  /** The Reed Skiff placeholder (track FIX-MOVEMENT), and the water tile being offered. */
+  private skiff!: SkiffSprite;
+  private boardAt: { areaId: AreaId; x: number; y: number; asked: boolean } | null = null;
   /** Time since the area objects were last refreshed (ms). */
   private objectsMs = 0;
   private warm: { images: Phaser.GameObjects.Image[]; frame: number } | null = null;
@@ -187,6 +192,15 @@ export class WorldScene extends Phaser.Scene {
           this.systems?.onAreaChange(e);
         },
         blocked: (e) => {
+          if (e.reason === 'board') {
+            const d = DIR_DELTA[e.dir];
+            this.boardAt = {
+              areaId: this.sim.area.meta.id,
+              x: this.sim.x + d.dx,
+              y: this.sim.y + d.dy,
+              asked: false,
+            };
+          }
           worldAudio.blocked(e);
           this.systems?.onBlocked(e);
         },
@@ -216,6 +230,8 @@ export class WorldScene extends Phaser.Scene {
 
     this.look = playerLook(data.playerLook ?? 0);
     this.player = new ActorSprite(this, this.look, PLAYER_MOTIONS);
+    this.skiff = new SkiffSprite(this);
+    this.boardAt = null;
     this.actors = new ActorStage(this);
     this.events.once('shutdown', () => this.actors.destroy());
 
@@ -469,6 +485,8 @@ export class WorldScene extends Phaser.Scene {
       look: this.look.id,
       /** The warm-up is over and the player's area has a live view (it is being drawn). */
       drawn: this.warm === null && this.views.has(this.sim.area.meta.id),
+      /** The Reed Skiff placeholder: 'offered' (on the water, while asked), 'afloat', or null. */
+      skiff: this.skiff?.shown ?? null,
     };
   }
 
@@ -501,6 +519,7 @@ export class WorldScene extends Phaser.Scene {
       this.refreshPresence();
     }
     this.drawPlayer();
+    this.drawSkiff();
     if (!this.systems?.busy()) this.actors.release(this.time.now);
     this.actors.update(this.time.now);
     if (!this.stepPan()) this.followPlayer();
@@ -721,6 +740,28 @@ export class WorldScene extends Phaser.Scene {
     // Two frames per tile: one full stride over two tiles.
     const frame = motion === 'idle' ? Math.floor(this.time.now / 900) % 2 : Math.floor(st.dist * 2 + 0.5);
     this.player.show(this.sim.facing, motion, frame).place(c.x, footY - 3, actorDepth(footY, p.z));
+  }
+
+  /** The skiff: on the offered water tile while "Board the skiff?" is open, under the player afloat. */
+  private drawSkiff(): void {
+    const area = this.sim.area;
+    const p = this.sim.position();
+    const wet = (x: number, y: number) =>
+      (flagsAt(area, Math.round(x), Math.round(y)) & TILE_FLAGS.WATER) !== 0;
+    const b = this.boardAt;
+    if (b) {
+      const busy = this.systems?.busy() === true;
+      if (busy) b.asked = true;
+      else if (b.asked || b.areaId !== area.meta.id) this.boardAt = null;
+    }
+    const offered = this.boardAt;
+    if (wet(p.x, p.y)) {
+      const footY = p.y * TILE_PX + TILE_PX;
+      this.skiff.show('afloat', p.x, p.y, actorDepth(footY, p.z) - 0.5);
+    } else if (offered && offered.areaId === area.meta.id) {
+      const footY = offered.y * TILE_PX + TILE_PX;
+      this.skiff.show('offered', offered.x, offered.y, actorDepth(footY, p.z) - 0.5);
+    } else this.skiff.hide();
   }
 
   private view(): { w: number; h: number } {
