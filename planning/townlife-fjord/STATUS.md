@@ -142,3 +142,30 @@ engine (a catch quest that is only won does not finish; story-step quests wait f
 - Not verified in a real play-through: the scripted wild battles of the catch and battle quests
   in the browser (covered in the script engine by the townlife test), and the church-porch warp
   while sailing.
+
+## Roadside healer (owner decision GDD v0.73; integrator, 2026-12-09)
+
+Merged `claude/integ-w37` (b589d2f3). The only Fjord stretch over `LONG_STRETCH_STEPS` (110) was
+the Pine Isles' far north-east corner (112 steps, 3 tiles). One roadside healer covers it:
+**Herb keeper Gyda** at the hermit's landing on the far isle (`pine-isles`, (42, 8), on needles
+beside the skiff landing, off the thrift and not on a single lane), scripted with
+`T.healFolk` (heals, no `setRespawn`), two short boxes, the farewell pointing back to Pinecrest's
+mending hut. `tests/sim/campaign/heal-coverage.test.ts`: Fjord's case unpinned (`it.fails` → `it`)
+and passing. `npm run check` re-run after the merge (result below).
+
+**`npm run check` after the merge: 2 failures, neither in Fjord's own checks** (356 files;
+5780 passed, 51 expected fail, 14 skipped):
+
+1. `tests/sim/no-grind/no-grind.test.ts` › "brings the hall team to every hall …" (expected 41
+   ≥ 42): fails the same way on a clean `claude/integ-w37` (b589d2f3). Pre-existing; not this track.
+2. `tests/sim/balance/starwell-first-hall.test.ts` › "a camp medic on the Glass Dunes …": its guard
+   `expect(firstLeg('fjord').medicBefore.size).toBe(0)` now reads 3, **because of Herb keeper
+   Gyda**. `firstLeg` (`tools/balance/naive.ts`) puts every placed trainer in any area with a
+   `healFolk` trigger into `medicBefore`, not only the first leg's route trainers, so the three
+   Pine Isles trainers count although the Pine Isles lie past Fjord's first hall. The naive
+   first-leg simulation itself does not change. The guard predates owner decision v0.73
+   (roadside healers in every region), so every region adding a healer will trip it.
+
+**Needs from CORE (6):** in `firstLeg`, keep `medicBefore` to the leg's own route trainers
+(`route`), or restate that guard for v0.73. Not changed here: it is shared code outside this
+track's paths, and loosening the assertion is not this track's call.
