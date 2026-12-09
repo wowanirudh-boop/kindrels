@@ -19,6 +19,8 @@ export function teamScreen(ctx: ScreenCtx): ScreenView {
   const moving = ctx.state.moving as number | undefined;
   const hall = s.ctx.hallRegion;
 
+  // The lead (track FIX-GUIDANCE): the first Kindrel able to battle is sent out first.
+  const leadIndex = s.party.findIndex((k) => k && k.hp > 0);
   const slots: HTMLElement[] = [];
   for (let i = 0; i < model.partySize; i++) {
     const k = s.party[i];
@@ -49,6 +51,7 @@ export function teamScreen(ctx: ScreenCtx): ScreenView {
       key: `open-${i}`,
       dimReason: dim,
       ready: model.canEvolve(k),
+      lead: i === leadIndex,
       onPress: () => void host.open('kindrel', { uid: k.uid }),
       extra: [
         moveBtn,
@@ -147,7 +150,9 @@ export function teamScreen(ctx: ScreenCtx): ScreenView {
         : h('span', { hidden: true }),
       moving !== undefined
         ? h('p', { class: 'kr-note', role: 'status' }, st('team.moveHint'))
-        : h('span', { hidden: true }),
+        : s.party.length > 1
+          ? h('p', { class: 'kr-note', dataset: { note: 'lead' } }, st('team.leadNote'))
+          : h('span', { hidden: true }),
       tabEl,
     ],
   });

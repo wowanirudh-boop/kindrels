@@ -12,7 +12,7 @@ import { HORIZON_TRIGGERS } from '../../../content/hub/world/horizonScripts';
 import { HUB_TRIGGERS } from '../../../content/hub/world/scripts';
 import { HUSH_CHARM_ID } from '../../../content/items/traversal';
 import type { BattleRequest, BattleResult, TurnCommand } from '../../contracts/battle';
-import type { AreaId, FormId, ItemId, RegionId } from '../../contracts/ids';
+import type { AreaId, FlagId, FormId, ItemId, RegionId } from '../../contracts/ids';
 import { LEVEL_CAP } from '../../contracts/kindrel';
 import type { StoryState } from '../../contracts/story';
 import type { AccomplishmentKind } from '../../contracts/trainer';
@@ -23,6 +23,7 @@ import { classDigTable } from '../../engine/trainers/classes';
 import { capabilitiesFrom } from '../../engine/world/traversal';
 import { getInput } from '../../platform/input';
 import { gameAudio } from '../audio';
+import { showBattleNote } from '../battle/notes';
 import { BattleView } from '../battle/view';
 import { forfeitOpenRuns } from '../campaign/championshipRun';
 import { runTestChampionship, type TestChampionshipLog } from '../campaign/championshipTest';
@@ -67,6 +68,7 @@ import { CLASS_OFFER_COMMAND, classOfferPending, runClassOffer } from './classOf
 import { runComboWorkshop } from './comboWorkshop';
 import { explorationEp, explorationEpText } from './exploreEp';
 import { type AfterBattle, PLAYER_ID, type PreparedBattle, type SliceGame } from './game';
+import { firstUse, isTermId } from './glossary';
 import { goalWay } from './goalWay';
 import { evolutionOffers } from './growth';
 import { createSliceHud, type SliceHud } from './menu';
@@ -361,6 +363,8 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       learned: learnedMatchups,
       // A region's practice catch (track FIX-GUIDANCE): the highlight keeps the foe catchable.
       ...(battleTip !== null ? { practice: true } : {}),
+      // First-use explanations of battle terms, once per save (track FIX-GUIDANCE).
+      firstUse: (id: string) => (isTermId(id) ? firstUse(tipFlags, id) : null),
       xp: new Map(
         g.party().map((k) => [k.uid as string, k.level >= LEVEL_CAP ? 1 : k.xpInLevel / xpToNext(k.level)]),
       ),
@@ -426,10 +430,25 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
     systems?.requestSave();
     return result;
   };
+  /** The first-use tips' flags (track FIX-GUIDANCE): set in place through the script engine. */
+  const tipFlags = {
+    get: () => g.flags.get(),
+    mark: (flag: FlagId) => {
+      if (systems) systems.scripts.setFlag(flag, true);
+      else (g.flags.get() as Record<string, unknown>)[flag] = true;
+    },
+  };
+  /** EP's first-use explanation, once per save (track FIX-GUIDANCE). */
+  const explainEp = () => {
+    const line = firstUse(tipFlags, 'ep');
+    if (line) uiRef?.toast(line);
+  };
   /** After a won battle or a catch (UX-W2): a new catalog entry, a nickname, evolution offers. */
   const growthMoments = async (after: AfterBattle) => {
     const speed = o.speed ?? 1;
     // A first sighting is a discovery (track EVO): its EP shows like the other exploration EP.
+    // EP explained the first time it shows (track FIX-GUIDANCE).
+    if (after.firstSighting || after.growth.some((e) => e.ep > 0)) explainEp();
     if (after.firstSighting) {
       uiRef?.toast(explorationEpText({ ep: after.firstSighting.ep, source: 'discovery' }));
       if (after.firstSighting.readyNow.length > 0) announceEvolvable();
@@ -629,6 +648,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
   /** Exploration EP (track EVO): each gain is shown, and a Kindrel it readies is named. */
   const exploring = explorationEp(g, (gain) => {
     uiRef?.toast(explorationEpText(gain));
+    explainEp();
     if (gain.readyNow.length > 0) announceEvolvable();
   });
 
@@ -1082,47 +1102,9 @@ function storyTestStart(g: SliceGame): { areaId?: string; endgame?: boolean } | 
   return applyStoryTestHooks(g, readStoryTestHooks(location.search));
 }
 
-/** A tip over the battle screen (the practice catch): never takes input. */
+/** A tip over the battle screen (the practice catch): never takes input (`../battle/notes`). */
 function showBattleTip(text: string): HTMLElement {
-  const el = document.createElement('div');
-  el.className = 'kr-battle-tip';
-  el.dataset.guide = 'battle-tip';
-  el.setAttribute('role', 'note');
-  el.textContent = text;
-  Object.assign(el.style, {
-    // Top right, small (UX-W2): over the centre it covered the foe and the result card.
-    position: 'fixed',
-    top: 'calc(var(--kr-safe-top, 0px) + 8px)',
-    right: 'calc(var(--kr-safe-right, 0px) + 8px)',
-    maxWidth: 'min(40vw, 300px)',
-    fontFamily: "Nunito, 'Fredoka', system-ui, sans-serif",
-    background: 'rgba(244, 239, 230, 0.95)',
-    color: '#1b1712',
-    border: '2px solid #c9a24a',
-    borderRadius: '10px',
-    padding: '4px 10px',
-    fontSize: '13px',
-    lineHeight: '1.3',
-    textAlign: 'left',
-    zIndex: '20',
-    pointerEvents: 'none',
-  });
-  // The battle's banners ("Broke free!", "Captured!") show over the field where the tip sits:
-  // the tip steps aside while one plays (FIX2; playtest hplay-2 048/050).
-  if (!document.getElementById('kr-battle-tip-css')) {
-    const style = document.createElement('style');
-    style.id = 'kr-battle-tip-css';
-    // It also steps aside for the result card, the growth card and any dialog (UX-W2).
-    style.textContent = [
-      'body:has(.kb-callout) .kr-battle-tip',
-      'body:has(.kb-grow) .kr-battle-tip',
-      'body:has(.kr-scrim) .kr-battle-tip',
-      'body:has(.kb-commands[data-mode="end"]) .kr-battle-tip{visibility:hidden}',
-    ].join(',');
-    document.head.append(style);
-  }
-  document.body.append(el);
-  return el;
+  return showBattleNote(text, { kind: 'tip' });
 }
 
 /** The starter cards' styles, once per page. */

@@ -65,6 +65,8 @@ export interface PanelDeps {
    * move least likely to knock the foe out, and the commands open on Capture once it is weakened.
    */
   practice?: boolean;
+  /** A term shows up on the panel (track FIX-GUIDANCE): its first-use note, once per save. */
+  term?(id: string): void;
 }
 
 type Mode =
@@ -650,6 +652,10 @@ export class CommandPanel {
           : undefined;
     const capture = b.options(i, 'capture');
     const run = b.runOption();
+    // First-use notes for what this panel shows (track FIX-GUIDANCE).
+    if (switchReason?.includes('settling in')) this.d.term?.('settling');
+    if (capture.length) this.d.term?.('capture');
+    if (run) this.d.term?.('run');
     const calls = b.callOptions();
     const call = b.call();
     const cp = b.view.own.cp;
@@ -794,6 +800,8 @@ export class CommandPanel {
 
   private renderCalls(m: Extract<Mode, { m: 'calls' }>): HTMLElement[] {
     const b = this.builder as TurnBuilder;
+    this.d.term?.('calls');
+    this.d.term?.('cp');
     const current = b.call();
     const nodes: (HTMLElement | null)[] = [
       this.backBtn(),

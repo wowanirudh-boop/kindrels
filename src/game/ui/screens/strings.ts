@@ -51,6 +51,11 @@ export const SCREENS_EN = {
   'team.cardLabel': '{name}, Lv {level}: open',
   'team.ready': 'Ready to evolve',
   'team.readyShort': 'Can evolve',
+  // Track FIX-GUIDANCE: the party lead, explained where it shows.
+  'team.lead': 'Lead',
+  'team.leadTitle': 'Leads: sent out first in every battle',
+  'team.leadNote':
+    'Your lead (marked Lead) is sent out first in every battle. Use Move to put a different Kindrel first.',
   'team.fainted': 'Fainted',
   'team.empty': 'Empty slot',
   'team.move': 'Move',

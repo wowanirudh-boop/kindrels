@@ -83,6 +83,9 @@ export const SLICE_MENU_CSS = `
 .kr-slice-tile__sub{font-size:var(--kr-fs-s);font-weight:600;color:var(--kr-ink-soft)}
 .kr-slice-tile:hover,.kr-slice-tile[data-kr-ring],.kr-slice-tile:focus-visible{background:color-mix(in srgb,var(--tile,#ffd23f) 14%,#fffaf0);transform:translateY(${dp(-2)})}
 .kr-slice-list{display:flex;flex-direction:column;gap:${dp(8)}}
+.kr-glossary{margin:0;max-height:min(64vh,${dp(560)});overflow:auto;padding-right:${dp(4)}}
+.kr-glossary dt{font-weight:700;margin-top:${dp(8)}}
+.kr-glossary dd{margin:${dp(2)} 0 0 0}
 .kr-quests{display:flex;flex-direction:column;gap:${dp(10)};max-height:min(64vh,${dp(560)});overflow:auto;padding-right:${dp(4)}}
 .kr-quest{border:1px solid rgba(27,23,18,.18);border-radius:${dp(10)};padding:${dp(10)} ${dp(12)};background:rgba(255,255,255,.55)}
 .kr-quest__title{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:var(--kr-fs-l);margin:0 0 ${dp(2)};overflow-wrap:anywhere}
