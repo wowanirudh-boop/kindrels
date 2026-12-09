@@ -29,6 +29,8 @@ export const AREA = defineArea({
   ],
   warps: [{ id: 'entrance', x: 8, y: 13, to: { areaId: 'rootgather', warpId: 'hall-door' }, exit: 'up' }],
   objects: [
+    // The hall's trial keeper (track LEADERS-first-wilds; script in ./hall-trials.ts).
+    { kind: 'npc', id: 'rootgather-hall-trial-keeper', x: 10, y: 11, facing: 'left' },
     {
       kind: 'sign',
       id: 'hall-sign',

@@ -84,26 +84,24 @@ export const FIRST_WILDS_CHAMPION: PlacedTrainer = row({
   ai: 'counterSpecialist',
   // Pivot and Calls (track LEADERS-first-wilds): resist-switches on Withdraw, Brace and Recover,
   // then a fast finisher. Six authored (ruling P6); the region pack adds two from the catalog.
-  plan: 'pivot-calls',
+  // No authored moves: the team builder slots the plan's key moves into its own kits, which keeps
+  // the champion near the CHAMP v4 balance that tests/sim/balance/champion8.test.ts pins.
+  plan: {
+    archetype: 'pivot',
+    lead: 'oozeskip',
+    win: ['rheokit'],
+    keys: ['regal-poise', 'hold-fast', 'purge-draught', 'bulwark-plating', 'favouring-wind', 'shard-scatter'],
+    switch: 'pivot',
+    calls: ['withdraw', 'brace', 'recover'],
+    counter: 'Do not chase her switches: lay hazards so every pivot pays, and answer the sweeper early.',
+  },
   team: [
-    {
-      f: 'oozeskip',
-      form: 'oozebarrow',
-      moves: ['hold-fast', 'purge-draught', 'maelstrom-crush', 'tremor-stomp'],
-    },
-    {
-      f: 'rheokit',
-      form: 'rheostorm',
-      moves: ['regal-poise', 'overload-crash', 'skyrend-dive', 'jolt-dash'],
-    },
-    { f: 'oakshoot', moves: ['bulwark-plating', 'steady-breath', 'ironbark-ram', 'anvil-drop'] },
-    {
-      f: 'firnfinch',
-      form: 'firnlammer',
-      moves: ['favouring-wind', 'cold-snap', 'jetstream-burst', 'glacier-glide'],
-    },
-    { f: 'wickwing', moves: ['searing-brand', 'blaze-rush', 'skyfall-strike', 'magma-surge'] },
-    { f: 'wardnub', moves: ['shard-scatter', 'anvil-drop', 'monolith-drop', 'second-wind'] },
+    ['oozeskip', 'oozebarrow'],
+    ['rheokit', 'rheostorm'],
+    'oakshoot',
+    ['firnfinch', 'firnlammer'],
+    'wickwing',
+    'wardnub',
   ],
   intro: 'Everything began here. So does the last climb. Show me all of it.',
   defeat: 'Then it is yours to carry on. Well fought.',

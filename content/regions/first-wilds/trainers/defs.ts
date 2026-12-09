@@ -23,7 +23,14 @@ import type {
   TrainerId,
 } from '../../../../src/contracts/ids';
 import type { Provenance } from '../../../../src/contracts/provenance';
-import type { TeamMemberTemplate, TrainerDef, TrainerRole } from '../../../../src/contracts/trainer';
+import type {
+  PlanArchetype,
+  PlanSwitchRule,
+  TeamMemberTemplate,
+  TrainerDef,
+  TrainerPlan,
+  TrainerRole,
+} from '../../../../src/contracts/trainer';
 import { FIRST_WILDS_AFTER } from './after';
 
 export const REGION: RegionId = 'first-wilds';
@@ -87,11 +94,8 @@ export interface TrainerRow {
   format?: BattleFormat;
   faction?: string;
   team: readonly Member[];
-  /**
-   * The trainer's game plan (track LEADERS-first-wilds; owner decision 2026-12-09): an archetype
-   * id kept on `TeamTemplate.archetype`, e.g. `status-stall`. See planning/leaders-first-wilds/PLAN.md.
-   */
-  plan?: string;
+  /** The trainer's game plan (track LEADERS-first-wilds; `TrainerDef.plan`). */
+  plan?: PlanRow;
   intro: string;
   defeat: string;
   /** Said when talked to after a win (track NPC-REGION); default: `FIRST_WILDS_AFTER[id]`. */
@@ -101,6 +105,34 @@ export interface TrainerRow {
 }
 
 export const trainerIdOf = (slug: string) => `first-wilds-${slug}` as TrainerId;
+
+/**
+ * A game plan as authored (owner decision 2026-12-09, "1+2"; the contract is LEADERS-CORE's
+ * `TrainerPlan`): plain strings, branded by `planOf`. `counter` is what the hall's trial teaches.
+ */
+export interface PlanRow {
+  archetype: PlanArchetype;
+  lead?: string;
+  win?: readonly string[];
+  keys?: readonly string[];
+  setup?: number;
+  switch?: PlanSwitchRule;
+  calls?: readonly string[];
+  counter: string;
+}
+
+export function planOf(p: PlanRow): TrainerPlan {
+  return {
+    archetype: p.archetype,
+    ...(p.lead !== undefined ? { lead: p.lead as FamilyId } : {}),
+    ...(p.win ? { winCondition: p.win.map((f) => f as FamilyId) } : {}),
+    ...(p.keys ? { keyMoves: p.keys.map((m) => m as MoveId) } : {}),
+    ...(p.setup !== undefined ? { setupStages: p.setup } : {}),
+    ...(p.switch !== undefined ? { switchRule: p.switch } : {}),
+    ...(p.calls ? { keyCalls: p.calls.map((c) => c as CallId) } : {}),
+    counter: p.counter,
+  };
+}
 
 /** A `~-60` suffix on the family adds a level offset in per mille of the band (track T25c). */
 function memberOf(m: Member): TeamMemberTemplate {
@@ -129,7 +161,8 @@ export function row(r: TrainerRow): PlacedTrainer {
     storyPos: r.story,
     ...(r.cls !== undefined ? { classId: r.cls as ClassId } : {}),
     aiProfile: r.ai,
-    team: { members: r.team.map(memberOf), ...(r.plan !== undefined ? { archetype: r.plan } : {}) },
+    team: { members: r.team.map(memberOf) },
+    ...(r.plan !== undefined ? { plan: planOf(r.plan) } : {}),
     format: r.format ?? 'singles',
     ...(r.faction !== undefined ? { factionId: r.faction as FactionId } : {}),
     intro: [r.intro],

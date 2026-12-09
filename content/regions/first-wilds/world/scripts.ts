@@ -12,6 +12,9 @@ import type { EventCmd } from '../../../../src/contracts/story';
 import { sideQuest } from '../../../_lib/sideQuest';
 import { hallWon, react, type TownTrigger, townsfolkFor } from '../../../_lib/townsfolk';
 
+// The hall trials (track LEADERS-first-wilds): re-exported so the region loader picks them up.
+export { FIRST_WILDS_HALL_TRIALS } from './hall-trials';
+
 export interface EnterAreaHook {
   id: string;
   on: 'enterArea';
