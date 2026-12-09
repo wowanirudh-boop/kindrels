@@ -4,8 +4,8 @@
  * centre of everything: the houses and the street hug its north and east lip in a crescent, the
  * old square's paving rims the drop, and the south side is a broken slope of fallen stone. The
  * cellar stair on the north lip goes down into the sinkhole, by the lamplighter's rack (the Glow
- * Lantern). The university's dig office stands alone on the west lip; the terra hall in the
- * north-east. Scrubreach's road comes in from the east; the mountain road leaves north.
+ * Lantern). The university's dig office stands alone on the west lip; the terra hall on the
+ * east lip, below the road from the scrub. Scrubreach's road comes in from the east; the mountain road leaves north.
  */
 import { defineArea, withServices } from '../../../_lib';
 import { pickup } from '../../../_lib/pickups';
@@ -14,25 +14,25 @@ import { townLegend } from './townkit';
 
 const GROUND = [
   'TTTTTTTTTTTTTTTTT____TTTTTTTTTTTTTTTTTTT',
-  'T;;;;;;;;;;;;;;;;____;;;;;;;;;;LLLLLLL;T',
-  'T;T;;;;;;;;;;T;;;____;;;;;;;;;;LLLLLLL;T',
-  'T;;;;;;;;;;;;;;;;____;;;;;;;;;;LLLLLLL;T',
-  'T;;;;;;;;;;;;;;;;____;;;;;;;;;;LLLDLLL;T',
+  'T;;;;;;;;;;;;;;;;____;;;;;;;;;;;HHHHHH;T',
+  'T;T;;;;;;;;;;T;;;____;;;;;;;;;;;HHHHHH;T',
+  'T;;;;;;;;;;;;;;;;____;;;;;;;;;;;HHHHHH;T',
+  'T;;;;;;;;;;;;;;;;____;;;;;;;;;;;;;;;;;;T',
   'T;;__________________________________;;T',
   'T;___________________________________;;T',
-  'T;___;;;;;;;;;;uuiuu;;;;;;;;;___;;;;;;;T',
-  'T;___;;;;;;;uuuuuuuuuuu;;;;;;___;;;;;;TT',
+  'T;___;;U;;U;;;;uuiuu;;;;;;;;;___;;;;U;;T',
+  'T;___;U;;;;;uuuuuuuuuuu;;;;;;___;;;U;;TT',
   'T;___;;;;;;uuuXXXXXXXuuu;;;;;___;;;;;;;T',
   'T;___;;;;;uuXXXXXXXXXXXuu;;;;___;;;;T;;T',
   'T;___;;;;uuXXXXXXXXXXXXXuu;;;___;;;;;;;T',
   'T;___;;;uuXXXXXXXXXXXXXXXuu;;___________',
   'T;___;;;uuXXXXXXXXXXXXXXXuu;;___________',
   'Thhhhh;;uuXXXXXXXXXXXXXXXuu;;___________',
-  'Thhhhh;uuXXXXXXXXXXXXXXXXXuu;___________',
-  'ThhDhh;;uuXXXXXXXXXXXXXXXuu;;;;;;;;;;;;T',
-  'T;___;;;uuXXXXXXXXXXXXXXXuu;;;;;;HHHHH;T',
-  'T;___;;;uuXXXXXXXXXXXXXXXuu;;;;;;HHHHH;T',
-  'T;;;;;;T;uuXXXXXXXXXXXXXuu;;;;;;;HHHHH;T',
+  'Thhhhh;uuXXXXXXXXXXXXXXXXXuu;___LLLLLLL_',
+  'ThhDhh;;uuXXXXXXXXXXXXXXXuu;;;;;LLLLLLLT',
+  'T;___;;;uuXXXXXXXXXXXXXXXuu;;;;;LLLLLLLT',
+  'T;___;;;uuXXXXXXXXXXXXXXXuu;;;;;LLLDLLLT',
+  'T;;;;;;T;uuXXXXXXXXXXXXXuu;;;;;;;;;;;;;T',
   'T;;;;;;;;;uuXXXXXXXXXXXuu;;;;;;;;;;;;;;T',
   'T;;;;;;;;CCCCCXXXXXXXCCCCC;;;;;;;;;;;;;T',
   'Thhhh;;CCCCCCCCCCCCCCCCCCCCC;;;;;;HHHHHT',
@@ -66,7 +66,7 @@ const TOWN = defineArea({
       to: { areaId: 'great-sinkhole', warpId: 'sinkward-stair' },
       exit: 'down',
     },
-    { id: 'hall-door', x: 34, y: 4, to: { areaId: 'sinkward-hall', warpId: 'entrance' }, exit: 'down' },
+    { id: 'hall-door', x: 35, y: 18, to: { areaId: 'sinkward-hall', warpId: 'entrance' }, exit: 'down' },
     { id: HOME_DOOR, x: 3, y: 16, to: { areaId: 'sinkward-dig-office', warpId: 'entrance' }, exit: 'down' },
   ],
   seams: [
@@ -79,7 +79,7 @@ const TOWN = defineArea({
     { kind: 'item', id: 'rack-lantern', x: 21, y: 7, itemId: 'glow-lantern', via: 'npc' },
     { kind: 'npc', id: 'sinkward-lamplighter', x: 20, y: 7, facing: 'left' },
     { kind: 'sign', id: 'town-sign', x: 36, y: 11, text: 'Sinkward. Do not lean over the edge.' },
-    { kind: 'sign', id: 'hall-sign', x: 37, y: 5, text: 'Sinkward Hall: terra.' },
+    { kind: 'sign', id: 'hall-sign', x: 33, y: 19, text: 'Sinkward Hall: terra.' },
     { kind: 'sign', id: 'stair-sign', x: 15, y: 7, text: 'Cellar stair: lamps required below.' },
     { kind: 'sign', id: 'lamp-sign', x: 22, y: 7, text: 'Lamplighter.' },
     {

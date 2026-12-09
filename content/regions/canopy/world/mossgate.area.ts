@@ -33,7 +33,7 @@ const GROUND = [
   'T.HHHH..._..............._.......T',
   'T........_________________.......T',
   'T....T.........T.........T.....T.T',
-  'T..........HHHH....HHHHH.........T',
+  'T........TTHHHH....HHHHHT........T',
   'T.T........HHHH....HHHHH......T..T',
   'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
 ];

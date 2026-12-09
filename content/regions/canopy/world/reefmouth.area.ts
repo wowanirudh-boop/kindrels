@@ -3,8 +3,8 @@
  * a town that faces the water. The road from the aqueduct drops onto the quay, built of the old
  * aqueduct's stones, and wooden piers run out into the river with stilt houses beside them; the
  * boatwright works at the end of the long middle pier, where the skiffs tie up. Behind the quay
- * the dune hill rises, with sand-walled houses, the stealth and status hall on the crest and the
- * north road winding up into the scrub. The boathouse, where the changed skiff-pullers rest by
+ * the dune hill rises, with sand-walled houses and the north road winding up into the scrub; the
+ * stealth and status hall stands on the hill's east shoulder, over the road to the reef. The boathouse, where the changed skiff-pullers rest by
  * the stove, opens onto the quay. The road east climbs to the reef.
  */
 import { defineArea, withServices } from '../../../_lib';
@@ -15,21 +15,21 @@ import { townLegend } from './townkit';
 const GROUND = [
   'TTTTTTTT____TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
   'Tqqqqqqq____qqqqqqqqqqqqqqqqqqqqqqqqqqqqTqqT',
-  'Tqhhhhqq____qqqqqqqqqqqqLLLLLLLLLqhhhhhqqqqT',
-  'Tqhhhhqq_____qqqqqTqqqqqLLLLLLLLLqhhhhhqqqqT',
-  'Tqhhhhqqq_____qqqqqqqqqqLLLLLLLLLqhhhhhqqTqT',
-  'Tqqqqqqqqq___T_qqqq;;qqqLLLLDLLLLqqqqqqqqqqT',
-  'Tqqqqq;;qqq_____qqqqqqqqqqq___qqqqqhhhh;;qqT',
-  'TqqqTqqqqqqq_____qqqqqqqqqq___qqqqqhhhhqqqqT',
-  'TTqqqqqqqqqqq__________________qqqqhhhhqqqTT',
-  'Tqqqqqqqqqqqqq_________________qqqqqqqqqqqqT',
-  '______qqqqqqqqqqqqqqq___qqqqqqqqqqqqqqq_____',
+  'Tqhhhhqq____qqqqqqqqqqqqqhhhhhhqqqhhhhhqqqqT',
+  'Tqhhhhqq_____qqqqqTqqqqqqhhhhhhqqqhhhhhqqqqT',
+  'Tqhhhhqqq_____qqqqqqqqqqqhhhhhhqqqhhhhhqqTqT',
+  'Tqqqqqqqqq___T_qqqq;;qqqqqqqqqqqqqqqqqqqqqqT',
+  'Tqqqqq;;qqq_____qqqqqqqqqqq___qqqqqqqqq;;qqT',
+  'TqqqTqqqqqqq_____qqqqqqqqqq___qqqqLLLLLLLLqT',
+  'TTqqqqqqqqqqq__________________qqqLLLLLLLLTT',
+  'TqqTqqqqTqqqqq_________________qqqLLLLLLLLqT',
+  '______qqqqqqqqqqqqqqq___qqqqqqqqqqLLLDLLLL__',
   '______qqqqqqqqqqqqqqq___qqqqqqqqqqqqqq______',
   '________qqqqqqqqqqqqT___qqTqqHHHHHHq________',
   '__________qqqqqqqqqqq___qqqqqHHHHHH_________',
   'Tqqq_______qqqqqqqqqq___qqqqqHHDHHH_____qqqT',
-  'Taaaaa_____aaaaaaaaaaaaaaaaaaaaaaa____aaaaaT',
-  'Taaaaaaa___aaaaaaaaaaaaaaaaaaaaaaa___aaaaaaT',
+  'TaAaaa_____aaaaaaAaaaaaaaaaaaaaaaa____aaaAaT',
+  'TaAaaaaa___aaaaaaaaaaaaaaaaaAaaaaa___aaaaAaT',
   '~~~~~~~~~++~~~~~~~+++~~~~~~~++~~~~~~~++~~~~~',
   '~~~~~~~~~++~~~~~~~+++~~~~~~~++HHHH~~~++~~~~~',
   '~~~~HHHH~++HHHH~~~+++~~~~~~~++HHHH~~~++HHHH~',
@@ -89,7 +89,7 @@ const TOWN = defineArea({
     '............................................',
   ],
   warps: [
-    { id: 'hall-door', x: 28, y: 5, to: { areaId: 'reefmouth-hall', warpId: 'entrance' }, exit: 'down' },
+    { id: 'hall-door', x: 37, y: 10, to: { areaId: 'reefmouth-hall', warpId: 'entrance' }, exit: 'down' },
     { id: HOME_DOOR, x: 31, y: 14, to: { areaId: 'reefmouth-boathouse', warpId: 'entrance' }, exit: 'down' },
   ],
   seams: [
@@ -109,7 +109,7 @@ const TOWN = defineArea({
       y: 11,
       text: 'Reefmouth. The quay, the piers and the river mouth.',
     },
-    { kind: 'sign', id: 'hall-sign', x: 26, y: 6, text: 'Reefmouth Hall: stealth and status.' },
+    { kind: 'sign', id: 'hall-sign', x: 35, y: 11, text: 'Reefmouth Hall: stealth and status.' },
     { kind: 'sign', id: 'boat-sign', x: 18, y: 22, text: 'Boatwright: skiffs for the river and the reef.' },
     {
       kind: 'sign',

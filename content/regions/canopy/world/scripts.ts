@@ -321,7 +321,7 @@ export const CANOPY_TOWNSFOLK: readonly TownTrigger[] = [
       {
         lines: [
           [
-            'The hall is up on the root shelf, past the store.',
+            'The hall is down in the honey meadow, under the root.',
             'Its master keeps hives in there. Bug and Grass.',
           ],
         ],
@@ -442,7 +442,7 @@ export const CANOPY_TOWNSFOLK: readonly TownTrigger[] = [
     react(
       {
         lines: [
-          ['The hall is on the canopy plaza, right at the top. Electric types.'],
+          ['The hall is up on the canopy plaza, by the ladder. Electric types.'],
           ['Terra types are safe from Electric moves, and hit back hard.'],
         ],
       },
@@ -527,7 +527,7 @@ export const CANOPY_TOWNSFOLK: readonly TownTrigger[] = [
       {
         lines: [
           [
-            'The hall is up on the dune hill, above the quay.',
+            'The hall is on the hill’s east shoulder, by the reef road.',
             'Its master fights with tricks and bad status. Bring tonics.',
           ],
         ],
@@ -556,7 +556,10 @@ export const CANOPY_TOWNSFOLK: readonly TownTrigger[] = [
       {
         speaker: 'Visitor Teo',
         lines: [
-          ['The hall is north-east, past the store. Terra types.', 'Water and Grass moves wash them out.'],
+          [
+            'The hall is on the east lip, by the scrub road. Terra types.',
+            'Water and Grass moves wash them out.',
+          ],
         ],
       },
       {
@@ -820,11 +823,9 @@ export const CANOPY_TOWNSFOLK: readonly TownTrigger[] = [
     ['The rope slopes need a grapple line.', 'Past the summit, the pass runs east to the caldera.'],
   ]),
   // ---- Things happening on the routes (track TOWNLIFE-canopy): the Loom's marks on the way.
-  T.folk(
-    'broadgrass-savanna',
-    'savanna-drover',
-    'Drover Kasi',
-    react(
+  // The drover's herd will not cross until the Loom stops; then the drover gives thanks.
+  T.gift('broadgrass-savanna', 'savanna-drover', 'Drover Kasi', {
+    before: react(
       {
         emote: '!',
         lines: [
@@ -836,9 +837,20 @@ export const CANOPY_TOWNSFOLK: readonly TownTrigger[] = [
         flag: HELP_ASKED,
         lines: [['They say the hum comes up from Sinkward.', 'My herd heard it before any of us.']],
       },
-      { flag: LOOM_STOPPED, emote: '♪', lines: [['They crossed this morning! Every last one, no fuss.']] },
+      {
+        flag: LOOM_STOPPED,
+        emote: '♪',
+        lines: [
+          ['They’re crossing! Look at them go!'],
+          ['Here, salves from my saddlebag. For whoever fixed it.'],
+        ],
+      },
     ),
-  ),
+    when: LOOM_STOPPED,
+    item: 'deep-salve',
+    qty: 3,
+    after: [['The herd crossed the river this morning, every last one.']],
+  }),
   T.folk(
     'scrubreach',
     'scrubreach-porter',

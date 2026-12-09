@@ -1,8 +1,11 @@
 /**
- * Highbough (track R5): the canopy town. The ground level (elevation 0) holds the trail from Lianaway,
- * the mending house, the store and a vine-ladder column at x = 22. Climbing it (Grapple Line) reaches the lower walkway
+ * Highbough (track R5; layout track TOWNLIFE-canopy): the canopy town, in three tiers. Its idea:
+ * a town that lives up the trunk. The ground floor is a round plank market under the boughs,
+ * around the foot tree, ringed by treehouses on stilts; the trail from Lianaway comes in from
+ * the west. The vine-ladder trunk at x = 22 (Grapple Line) climbs to the lower walkway
  * (elevation 2: a lookout to the west and the warden lodge to the east) and the canopy plaza
- * (elevation 3) with the electric hall. The east deck at elevation 3 continues into the aqueduct.
+ * (elevation 3), where the electric hall stands by the head of the ladder and the council's
+ * sky garden opens north of it. The east deck at elevation 3 continues into the aqueduct.
  */
 import { defineArea, withServices } from '../../../_lib';
 import { pickup } from '../../../_lib/pickups';
@@ -12,37 +15,37 @@ import { townLegend } from './townkit';
 const GROUND = [
   'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
   'T..........................................T',
-  'T..T..............LLLLLLLLL................T',
-  'T........T........LLLLLLLLL................T',
-  'T...T.............LLLLLLLLL................T',
-  'T..........T......LLLLDLLLLT......T........T',
+  'T..T........T.....+++++++++.....T..........T',
+  'T........T........+++++++++................T',
+  'T...T.............+++++++++................T',
+  'T..........T......+++++++++T......T........T',
   'TT.T...T...T..+++++++++++++++++...T........T',
   'T.............+++++++++++++++++T...........T',
-  'T....T........+++++++++++++++++............T',
-  'T.........T...+++++++++++++++++=============',
-  'T.............+++++++++++++++++=============',
-  'T.............+++++++++++++++++............T',
-  'T............T+++++++++++++++++........T...T',
-  'T.............+++++++++++++++++.....+++++..T',
-  'T.....+++.........T...W.....T.......+++++..T',
-  'T.....+++=============W=============+++++..T',
+  'T.T..T..T.....+++++++++++++++++............T',
+  'T..T..T...T.T.+LLLLLLL+++++++++=============',
+  'T.T..T..T..T..+LLLLLLL+++++++++=============',
+  'T.T...T.......+LLLLLLL+++++++++.........T..T',
+  'T..T.........T+LLLDLLL+++++++++........T...T',
+  'T.T...T...T...+++++++++++++++++.....+++++..T',
+  'T..T..+++.........T...W.....T.......+++++..T',
+  'T.T.T.+++=============W=============+++++.TT',
   'T.....+++...........T.W.T........T..+++++..T',
-  'T....T...............___............+++++..T',
+  'T.T..T....T..........___............+++++..T',
   'T....................___.T..HHHH...........T',
   'T.T..........T.......___....HHHH.........T.T',
   '____________........+++++.........hhhhh....T',
   '______________..+++++++++++++.....hhhhh....T',
   '________________+++++++++++++++...hhDhh....T',
-  '________________++++++++++++++++...........T',
+  '________________++++++++++++++++T.T...T...TT',
   'T...........____++++++++++++++++..........TT',
   'T...........+++++++++TTT+++++++++..........T',
   'T............+++++++TTTTT+++++++...........T',
   'T............++++++++TTT++++++++.........T.T',
   'T.......HHHH..+++++++++++++++++............T',
   'T..T....HHHH....+++++++++++++..............T',
-  'T.......HHHH..HHHHH.+++++.HHHHH.....HHHHH..T',
+  'T.......HHHHT.HHHHH.+++++.HHHHH.T...HHHHH..T',
   'T....T........HHHHH.......HHHHH.....HHHHH..T',
-  'T...................T............T.........T',
+  'T...................T....T.......T.........T',
   'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
 ];
 
@@ -137,7 +140,7 @@ const TOWN = defineArea({
   ],
   overhead: CANOPY_OVERHEAD,
   warps: [
-    { id: 'hall-door', x: 22, y: 5, to: { areaId: 'highbough-hall', warpId: 'entrance' }, exit: 'down' },
+    { id: 'hall-door', x: 18, y: 12, to: { areaId: 'highbough-hall', warpId: 'entrance' }, exit: 'down' },
     {
       id: HOME_DOOR,
       x: 36,
@@ -154,7 +157,7 @@ const TOWN = defineArea({
     // NPC-REGION: living NPCs, pickups.
     pickup(42, 32, 'deep-salve', { hidden: true }),
     { kind: 'sign', id: 'town-sign', x: 3, y: 18, text: 'Highbough. Ladders on the great trunk.' },
-    { kind: 'sign', id: 'hall-sign', x: 20, y: 6, text: 'Highbough Hall: electric.' },
+    { kind: 'sign', id: 'hall-sign', x: 16, y: 13, text: 'Highbough Hall: electric.' },
     { kind: 'sign', id: 'lookout-sign', x: 7, y: 15, text: 'Lookout.' },
     { kind: 'npc', id: 'warden-lodge-keeper', x: 38, y: 15, facing: 'left' },
     { kind: 'sign', id: 'lodge-sign', x: 37, y: 14, text: 'Warden lodge.' },

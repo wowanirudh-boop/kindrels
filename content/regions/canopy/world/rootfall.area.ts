@@ -2,10 +2,10 @@
  * Rootfall (track R5; layout track TOWNLIFE-canopy): the forest town at the foot of the Great
  * Root, a knot of giant trees older than the ruins, ringed by the builders' footings. Its idea:
  * one street that climbs over the root's shoulder. It comes in from Mossgate in the west, climbs
- * the root's west flank, runs along the top past the Bug and Grass hall on the root shelf, and
- * comes down the east flank to Fernroot Trail. A side lane drops south, under the root, to the
- * honey meadow, where the hives and the honey house stand (the hall master's swarm comes from
- * here). Homes of ruin stone are built into the root's edge; timber homes line the street.
+ * the root's west flank, runs along the top past the honey house on the root shelf, and comes
+ * down the east flank to Fernroot Trail. A side lane drops south, under the root, to the honey
+ * meadow, where the Bug and Grass hall stands among the hives (the hall master's swarm comes
+ * from here). Homes of ruin stone are built into the root's edge; timber homes line the street.
  * The ranger's rack (the Grapple Line) is by the west gate.
  */
 import { defineArea, withServices } from '../../../_lib';
@@ -15,32 +15,32 @@ import { townLegend } from './townkit';
 
 const GROUND = [
   'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
-  'T.......................LLLLLLLLL....T.....T',
-  'T..THHHHH...........T...LLLLLLLLL....HHHHH.T',
-  'T...HHHHH...hhhh........LLLLLLLLL....HHHHH.T',
-  'T...HHHHH...hhhh........LLLLDLLLL....HHHHH.T',
+  'T....................................T.....T',
+  'T..THHHHH...........T....HHHHHH......HHHHH.T',
+  'T...HHHHH...hhhh.........HHHHHH......HHHHH.T',
+  'T...HHHHH...hhhh.........HHDHHH......HHHHH.T',
   'T..........................___.............T',
   'T.....T..T......_____________________......T',
-  'T.............._______________________.....T',
-  'Thhhh........__________________________....T',
+  'T..T....T......_______________________..T..T',
+  'Thhhh......T.__________________________..T.T',
   'Thhhh.......______................._____...T',
-  'Thhhh......______...................____...T',
-  'T........._____......UUUUUUU.........____..T',
+  'ThhhhT.....______.........T.........____T..T',
+  'T........._____......UUUUUUU..T......____..T',
   'T.......______....UUUTTTTTTTUUU......_____.T',
   'T......______..T.UTTTTTTTTTTTTTU......______',
   '____________....UTTTTTTTTTTTTTTTU......_____',
   '__________.....UTTTTTTTTTTTTTTTTTU....._____',
-  '_________......UTTTTTTTTTTTTTTTTTU....._____',
-  'T....___......UTTTTTTTTTTTTTTTTTTTU........T',
-  'T....___.......UTTTTTTTTTTTTTTTTTU.........T',
-  'T....___.......UTTTTTTTTTTTTTTTTTUHHHHHH...T',
-  'T.T..___........UTTTTTTTTTTTTTTTU.HHHHHH.T.T',
-  'T....___.........UTTTTTTTTTTTTTU..HHDHHH...T',
-  'Thhh.___..........UUUTTTTTTTUUUP.........P.T',
-  'Thhh.__________________________.........P..T',
-  'Thhh.__________________________..B...B.....T',
+  '_________......UTTTTTTTTTTTTTTTTTU..T.._____',
+  'T..T.___......UTTTTTTTTTTTTTTTTTTTU........T',
+  'T.T..___.......UTTTTTTTTTTTTTTTTTLLLLLLLLL.T',
+  'T....___.......UTTTTTTTTTTTTTTTTTLLLLLLLLL.T',
+  'T.T..___........UTTTTTTTTTTTTTTTULLLLLLLLL.T',
+  'T....___.........UTTTTTTTTTTTTTU.LLLLDLLLL.T',
+  'Thhh.___..........UUUTTTTTTTUUUP...........T',
+  'Thhh.__________________________..........P.T',
+  'Thhh.__________________________..B......P..T',
   'T....__________________________............T',
-  'T.............HHHHH.hhhh...........B...B..TT',
+  'T.............HHHHH.hhhh...........B...B.BTT',
   'T...T.......T.HHHHH.hhhh......P.P.B...B....T',
   'T.....................T....................T',
   'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
@@ -68,8 +68,8 @@ const TOWN = defineArea({
   ),
   ground: GROUND,
   warps: [
-    { id: 'hall-door', x: 28, y: 4, to: { areaId: 'rootfall-hall', warpId: 'entrance' }, exit: 'down' },
-    { id: HOME_DOOR, x: 36, y: 21, to: { areaId: 'rootfall-honey-house', warpId: 'entrance' }, exit: 'down' },
+    { id: 'hall-door', x: 37, y: 21, to: { areaId: 'rootfall-hall', warpId: 'entrance' }, exit: 'down' },
+    { id: HOME_DOOR, x: 27, y: 4, to: { areaId: 'rootfall-honey-house', warpId: 'entrance' }, exit: 'down' },
   ],
   seams: [
     { edge: 'left', areaId: 'mossgate', offset: -3, range: [14, 17] },
@@ -81,8 +81,8 @@ const TOWN = defineArea({
     pickup(42, 1, 'field-orb', { qty: 2, hidden: true }),
     { kind: 'item', id: 'rack-grapple', x: 2, y: 12, itemId: 'grapple-line', via: 'npc' },
     { kind: 'npc', id: 'rootfall-ranger', x: 3, y: 12, facing: 'down' },
-    { kind: 'sign', id: 'town-sign', x: 3, y: 13, text: 'Rootfall. The hall is up on the root shelf.' },
-    { kind: 'sign', id: 'hall-sign', x: 26, y: 5, text: 'Rootfall Hall: bug and grass.' },
+    { kind: 'sign', id: 'town-sign', x: 3, y: 13, text: 'Rootfall. The hall is down in the honey meadow.' },
+    { kind: 'sign', id: 'hall-sign', x: 35, y: 22, text: 'Rootfall Hall: bug and grass. Mind the hives.' },
     { kind: 'sign', id: 'ranger-sign', x: 1, y: 12, text: 'Ranger post: lines and hooks.' },
     {
       kind: 'sign',
