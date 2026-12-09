@@ -12,6 +12,42 @@ Owner decision 2026-12-09 ("1+2"): the game is skill-based. Every hall master, r
 - Milestone 5 (route tier, plan tags, repetition check, Master escalation, switching): `6942208c`.
 - Milestone 5 and the champion plan core, rebased onto `claude/integ-w33`, with the fixes above: branch `claude/leaders-core-w33`.
 
+## Hall masters grow 3, 3, 6, 6, 8, 8 (owner decision v0.72; on integ-w37 @ 690699d0)
+
+Replaces the v0.71 section below for team size. Its level, plan and repetition conditions still apply.
+
+- **Engine:**
+  - `hallMasterTeamSize(position)` (`src/engine/halls/halls.ts`). `position` is the 0-based index in the region's hall order (`RegionDef.hallIds`, the pack's `def.hallIds`), never in `pack.halls`. It returns 3, 3, 6, 6, 8, 8, then 8 for every hall past the sixth (`HALL_MASTER_TEAM_LADDER`). `HALL_MASTER_TEAM_SIZE` is gone.
+  - `HALL_LEADER_TEAM_MIN` is 3 (was 4), so `validateRegionHalls` accepts three-member masters. The maximum stays 8.
+  - No level rule changed: the approved ladder (`TEAM_SPREAD_PER_MILLE`) places every member.
+- **Check:** `tests/sim/trainers/hall-master-ladder.test.ts` replaces `hall-masters-eight.test.ts`.
+  - One case per region checks each master's authored size and built size (k 1, Normal) against its position's size, in hall order.
+  - All eight regions are pinned with `it.fails`. **Each region track removes its own region from `PINNED`** when its masters match. A passing `it.fails` turns red, so it must then become a plain `it`.
+  - The "adding members changes no member's level" test stays. It now compares three members with six or eight.
+- **First leg:** the eased first leg's cut to three at k 0 now agrees with hall 1 (three). No conflict remains.
+
+**Hall 1 at three versus eight (item 4; targets unchanged).** Each region's hall 1 master was cut to three members (plan lead and win condition kept first) and played at the region's own k. Masher with a random party of 8; tier 4 with a counter party of 8; 6 runs each, seed 41:
+
+| Hall 1 master | k | authored now | masher (random) | tier 4 (counter) |
+|---|---|---|---|---|
+| tidewater-master-garrow | 0 | 4 | 1.00 | 1.00 |
+| te-hall-stepvale-master | 1 | 7 | 1.00 | 1.00 |
+| starwell-canyonmouth-master | 2 | 4 | 1.00 | 1.00 |
+| fjord-hall-harrow-master | 3 | 8 | 1.00 | 1.00 |
+| canopy-hall-rootfall-master | 4 | 5 | 1.00 | 1.00 |
+| sky-shelf-master-orla | 5 | 8 | 1.00 | 1.00 |
+| ic-hall-metal-kessel | 6 | 5 | 0.17 | 0.50 |
+| first-wilds-imre | 7 | 8 | 1.00 | 1.00 |
+
+**The hall 1 target masher ≤ 0.50 is not realistic at three against eight.** The masher wins 7 of 8 regions' hall 1 every time. Only Iron Capital's (k 6, a strong metal team) holds it to 0.17. This matches the route measurement (route teams of 2–3 against 8: masher 0.99, n 96). The tier-4 target (≥ 0.80) is met wherever the masher is. A three-member hall 1 can test skill only through something other than numbers: a format (doubles), a rule (a hall trial restriction), or a much higher ladder position. The first two are content, the third a level change v0.72 rules out. The targets are not changed here; whether to keep `SKILL_GAP_TARGETS_HALL1.masherMax` = 0.50 is the integrator's or owner's call.
+
+**What else assumes four or more members (item 5):** nothing in the engine or AI breaks with three. Details:
+- AI plan code: the win condition is held back while the plan has "alternatives", and with three there are two at most. The plan replacement term and the plan kit work per member. Basic, Smart, Expert and Master take any roster size.
+- Doubles: a doubles master needs two active, so three leaves one in reserve. Tidewater hall 2 is a doubles hall in a three-slot position. Its `doublesSynergy` plan names two families, so it fits, but it has only one replacement.
+- Plans that name three families (lead plus win conditions) at hall 1 or 2: Fjord hall 1 (weather), Iron Capital hall 1 (hazards), First Wilds hall 1 (stall). They fill all three slots, leaving no room for a separate setter or key piece. Starwell hall 3 also names three, but sits at a six slot. Region tracks report any plan that cannot fit in three, as v0.72 asks.
+- Champion code (`championSpread`, the plan core) only touches champions, which stay at eight. The skill-gap harness and the repetition check have no size assumption.
+- Region tests that compare `leaderTeamSize` with the master's team, or require non-decreasing sizes in hall order, still hold for 3, 3, 6, 6, 8, 8. Fjord's test reads the validator's constants, so it follows the new minimum.
+
 ## Hall masters field eight (owner decision v0.71; on integ-w37)
 
 Shared part, done here. The region tracks fill their own masters.
