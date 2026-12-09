@@ -42,7 +42,7 @@ const m = (spec: MemberSpec) => ({ spec, on: MASTER });
 export const STARWELL_DIFFICULTY_CONTENT: Readonly<Record<string, DifficultyContent>> = {
   // Hall 1, walls behind shards (3 → Hard 6, Master 8): more walls, Rock stays at least half.
   'starwell-canyonmouth-master': {
-    extra: [hm('nacrab'), hm('outcrag'), hm('ferrumble'), m('gritfluff'), m('jagscale')],
+    extra: [hm('nacrab'), hm('gritfluff'), hm('ferrumble'), m('jagscale'), m('irnscute')],
   },
   // Hall 2, speed control (3 → 6, 8): Metal anchors and a second fast Kindrel.
   'starwell-grassreach-master': {

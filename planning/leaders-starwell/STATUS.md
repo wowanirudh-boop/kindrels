@@ -123,13 +123,13 @@ Base: `claude/integ-w38` c072c45e (DIFFICULTY's milestone 1 merged: the engine f
 | Moreno | Irnscute → Zincoil (Bug/Metal) |
 | Champion | none: the champion's expansion to eight (`championTeam`) counts the authored six, so a seventh authored member left it fielding seven and was read as an added member (`tests/sim/competition/championTeam.test.ts`). The engine's Hard and Master changes (levels, stages, moves) still apply. |
 
-Changed by the merged repetition counts: Jaspling (Nightwatch) would have been fielded by 15 trainers against 14 on Hard and Master, so it became Twillow. Lockantler (two extras) would have been 14 against 12, so it was replaced.
+Changed by the merged repetition counts: Jaspling (Nightwatch) would have been fielded by 15 trainers against 14 on Hard and Master, so it became Twillow. Lockantler (two extras) would have been 14 against 12, so it was replaced. After the integrator merged more regions, Outcrag (a Canyonmouth extra) would have been 15 against 14 on Master, so it was replaced too.
 
 **Extra members** (Hard 6, 6, 6, 6, 8, 8; Master 8; DIFFICULTY's per-difficulty ladder check passes, and Starwell is removed from `PINNED_BY_DIFFICULTY`):
 
 | Hall | `['hard','master']` | `['master']` |
 |---|---|---|
-| Canyonmouth | Nacrab, Outcrag, Ferrumble | Gritfluff, Jagscale |
+| Canyonmouth | Nacrab, Gritfluff, Ferrumble | Jagscale, Irnscute |
 | Grassreach | Ferrumble, Twillow, Cogwhorl | Clackpip, Hopleaf |
 | Nightwatch | — | Usnipede, Hauntmite |
 | Fogwharf | — | Gourdsprout, Gillsprig |
@@ -165,4 +165,5 @@ NO-GRIND's "master content starwell" passes and is removed from `MISSES`. The fi
 - `planning/DECISIONS.md` gains four LEADERS-starwell rows.
 
 
-Last run (2026-12-09, on `integ-w38` c072c45e, head before this commit): `npm run check` exit 1. 365 test files: 5,930 passed, 77 expected failures, 14 skipped, 6 failed. All six also fail on a clean `integ-w38`: Iron Capital (four, including `v076.test.ts`'s plan-member check), Terrace (asterfist) and Tidewater (aurapuff). Browser checks: 19 passed, 42 skipped by design, **2 failed**: "starwell: a trainer battle with a placed trainer" and the same case for Fjord. Cause: `trainerSpot` in `src/game/campaign/testStart.ts` ranks every placed route trainer without checking `TrainerDef.difficulties`, so on Normal it picks a Master-only trainer (here in Canyonmouth) that the world does not place, and no battle starts. Fix (shared game code, not this track's): skip trainers that do not exist on the current difficulty.
+
+Last run (2026-12-09, on `integ-w38` 14715202, head before this commit): `npm run check` exit 0 (364 test files, 5,937 passed, 67 expected failures, 14 skipped). Browser checks: 19 passed, 42 skipped by design, 2 failed: the "placed trainer" case for Starwell and for Fjord. Cause: `trainerSpot` in `src/game/campaign/testStart.ts` picks difficulty-only trainers on Normal, where the world does not place them. Fix belongs in shared game code (skip trainers not on the current difficulty).
