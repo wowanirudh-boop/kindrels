@@ -1,0 +1,217 @@
+/**
+ * Track FIX-GUIDANCE, items 1 and 2: the hall lobby and the master's challenge say the
+ * local-capture rule with the player's count (more strongly when short-handed, with where to
+ * catch), the juniors' rule the same way everywhere, and "Next:" carries a readiness line (the
+ * master's main type and the recommended level, NO-GRIND's master ace).
+ */
+import { describe, expect, it } from 'vitest';
+import type { FormId, RegionId, TypeId } from '../../../src/contracts/ids';
+import type { Kindrel } from '../../../src/contracts/kindrel';
+import type { HallDef } from '../../../src/contracts/trainer';
+import { createKindrel } from '../../../src/engine/progression/kindrel/create';
+import {
+  eligibilityLine,
+  goalReadiness,
+  hallReadiness,
+  JUNIOR_RULE,
+  lobbyLines,
+  mainTypeOf,
+  preBattleLines,
+  shortHanded,
+} from '../../../src/game/campaign/hallGuidance';
+import {
+  catchPlaces,
+  gameHallReadiness,
+  HALL_LOBBY_COMMAND,
+  hallLobbyTriggers,
+  registerHallLobby,
+} from '../../../src/game/campaign/hallLobby';
+import { hallDef, hallWonFlag } from '../../../src/game/campaign/halls';
+import { allHalls } from '../../../src/game/campaign/regions';
+import { createSliceSaveSystem, SliceGame } from '../../../src/game/slice/game';
+import { currentGoal, type GoalData } from '../../../src/game/story/goal';
+import { createMemoryStorage } from '../../../src/platform/storage';
+
+const IRON = 'iron-capital' as RegionId;
+
+function newGame(): SliceGame {
+  const g = SliceGame.create(createSliceSaveSystem(createMemoryStorage()), 7, { now: () => 1 });
+  g.flags.set({ ...g.flags.get(), 'hub-chapter-0-done': true } as never);
+  return g;
+}
+
+let uid = 0;
+function kin(g: SliceGame, region: RegionId, level = 30): Kindrel {
+  const formId = [...g.db.forms.keys()][0] as FormId;
+  return createKindrel(
+    {
+      uid: `k${uid++}` as Kindrel['uid'],
+      formId,
+      level,
+      capture: {
+        method: 'beam',
+        regionId: region,
+        areaId: 'x' as never,
+        habitatId: 'x' as never,
+        gameDay: 0,
+        realTime: 0,
+        level,
+        formId,
+        orbId: 'field-orb' as never,
+        originalTrainer: 'p' as never,
+      },
+    },
+    g.db,
+  );
+}
+
+const metalHall = () => hallDef('iron-capital-metal') as HallDef;
+
+describe('the hall rule, said with the count', () => {
+  it('counts only party members caught in the hall region, and storage separately', () => {
+    const g = newGame();
+    const hall = metalHall();
+    g.setParty([kin(g, IRON), kin(g, 'canopy' as RegionId), kin(g, 'fjord' as RegionId)]);
+    g.setStored([kin(g, IRON), kin(g, 'canopy' as RegionId)]);
+    const r = gameHallReadiness(g, hall, 'Foundry Hall');
+    expect(r.eligible).toBe(1);
+    expect(r.storedEligible).toBe(1);
+    expect(r.teamSize).toBe(g.trainerTeam(hall.hallMasterId).size);
+    expect(r.teamSize).toBeGreaterThan(1);
+    expect(r.mainType).toBe('metal');
+    expect(r.recommended).toBe(g.trainerTeamTop(hall.hallMasterId));
+    expect(eligibilityLine(r)).toBe(
+      'Only Kindrels caught in the Iron Capital may battle the master: you have 1.',
+    );
+  });
+
+  it('warns more strongly when short-handed, names storage and where to catch', () => {
+    const g = newGame();
+    const hall = metalHall();
+    g.setParty([kin(g, IRON)]);
+    g.setStored([kin(g, IRON), kin(g, IRON)]);
+    const r = gameHallReadiness(g, hall, 'Foundry Hall');
+    expect(shortHanded(r)).toBe(true);
+    const places = catchPlaces(g.db, IRON, r.mainType);
+    expect(places.length).toBeGreaterThan(0);
+    const lines = preBattleLines(r, places);
+    expect(lines[0]).toContain('you have 1');
+    expect(lines[1]).toMatch(/^Warning: the master fields \d+ and you can bring only 1\./);
+    expect(lines[2]).toBe('2 caught here wait in storage: add them to your party from Menu, Storage.');
+    expect(lines[3]).toContain('Catch more in the Iron Capital, ideally ones strong against Metal,');
+    expect(lines[3]).toContain(`Try ${places[0]}`);
+  });
+
+  it('says no warning when the party holds enough local Kindrels', () => {
+    const g = newGame();
+    const hall = metalHall();
+    const size = g.trainerTeam(hall.hallMasterId).size;
+    g.setParty(Array.from({ length: Math.min(8, size) }, () => kin(g, IRON)));
+    const r = gameHallReadiness(g, hall);
+    expect(shortHanded(r)).toBe(false);
+    expect(preBattleLines(r, ['Anywhere'])).toEqual([eligibilityLine(r)]);
+  });
+
+  it('suggests areas with a wild Kindrel strong against the master type, in the hall region', () => {
+    const g = newGame();
+    const places = catchPlaces(g.db, IRON, 'metal' as TypeId);
+    expect(places.length).toBeGreaterThan(0);
+    const any = catchPlaces(g.db, IRON, undefined);
+    for (const p of places) expect(any).toContain(p);
+  });
+});
+
+describe('the lobby', () => {
+  it('has one enterArea trigger per hall, guarded by the crest', () => {
+    const ts = hallLobbyTriggers();
+    expect(ts).toHaveLength(allHalls().length);
+    const t = ts.find((x) => x.areaId === 'foundry-hall');
+    expect(t?.on).toBe('enterArea');
+    expect(t?.when).toContain(`!${hallWonFlag('iron-capital-metal')}`);
+    expect(t?.script[0]).toEqual({ cmd: HALL_LOBBY_COMMAND, hall: 'iron-capital-metal' });
+  });
+
+  it('says type, recommended level, the rule with the count, the warning and the juniors rule', async () => {
+    const g = newGame();
+    g.setParty([kin(g, IRON), kin(g, 'canopy' as RegionId)]);
+    const cmds = new Map<string, (c: Record<string, unknown>) => unknown>();
+    const said: string[][] = [];
+    registerHallLobby({
+      game: g,
+      systems: { scripts: { registerCommand: (id: string, f: never) => cmds.set(id, f) } } as never,
+      ui: { say: async (_s: unknown, l: readonly string[]) => void said.push([...l]) } as never,
+    });
+    const run = cmds.get(HALL_LOBBY_COMMAND) as (c: Record<string, unknown>) => Promise<void>;
+    await run({ hall: 'iron-capital-metal' });
+    const lines = said[0] ?? [];
+    const ace = g.trainerTeamTop(metalHall().hallMasterId);
+    expect(lines[0]).toBe(`Foundry Hall. Metal master; recommended level ${ace}.`);
+    expect(lines[1]).toBe('Only Kindrels caught in the Iron Capital may battle the master: you have 1.');
+    expect(lines.some((l) => l.startsWith('Warning:'))).toBe(true);
+    expect(lines.at(-1)).toBe(JUNIOR_RULE);
+    // Short-handed: it says it again on the next entry; once enough, only the first entry speaks.
+    await run({ hall: 'iron-capital-metal' });
+    expect(said).toHaveLength(2);
+    g.setParty(Array.from({ length: 8 }, () => kin(g, IRON)));
+    await run({ hall: 'iron-capital-metal' });
+    expect(said).toHaveLength(2);
+    // A won hall says nothing.
+    g.flags.set({ ...g.flags.get(), [hallWonFlag('iron-capital-electric')]: true } as never);
+    await run({ hall: 'iron-capital-electric' });
+    expect(said).toHaveLength(2);
+  });
+
+  it('keeps the juniors rule: their battles are ordinary trainer battles that field the whole party', () => {
+    const g = newGame();
+    const hall = metalHall();
+    const party = [kin(g, IRON), kin(g, 'canopy' as RegionId)];
+    g.setParty(party);
+    const junior = hall.juniorTrainerIds[0] as string;
+    expect(g.battleParty({ kind: 'trainer', trainerIds: [junior] } as never)).toHaveLength(2);
+    expect(g.battleParty({ kind: 'hall', trainerIds: [hall.hallMasterId] } as never)).toHaveLength(1);
+    expect(lobbyLines(gameHallReadiness(g, hall), [])).toContain(JUNIOR_RULE);
+  });
+});
+
+describe('readiness', () => {
+  it('names the main type from the hall identity, else the team commonest type', () => {
+    expect(mainTypeOf({ identity: 'fire' as TypeId }, { types: [['water' as TypeId]] })).toBe('fire');
+    expect(mainTypeOf({}, { types: [['water', 'ice'], ['ice'], ['rock']] as unknown as TypeId[][] })).toBe(
+      'ice',
+    );
+  });
+
+  it('adds a readiness line to the "Next:" hall goal', () => {
+    const r = hallReadiness(
+      { id: 'h' as never, regionId: IRON, identity: 'metal' as TypeId },
+      { hall: 'Foundry Hall', region: 'Iron Capital' },
+      { size: 5, types: [], ace: 262 },
+      [],
+      [],
+    );
+    const line = goalReadiness(r);
+    expect(line).toBe(
+      'Ready? Metal master; recommended level 262. Eligible: 0 of 5 (catch more in the Iron Capital).',
+    );
+    const data: GoalData = {
+      regionName: () => 'Iron Capital',
+      gateTo: () => undefined,
+      areaName: (id) => (id === 'foundry-hall' ? 'Foundry Hall' : undefined),
+      halls: () => [{ id: 'iron-capital-metal', areaId: 'foundry-hall', won: false }],
+      hallReadiness: () => line,
+      venue: () => undefined,
+      objectives: () => [],
+    };
+    const goal = currentGoal(
+      {
+        flags: { 'hub-chapter-0-done': true } as never,
+        world: { activeRegion: IRON, regions: {} } as never,
+        hasPartner: true,
+        here: IRON,
+      },
+      data,
+    );
+    expect(goal.text).toBe('Win the crest at Foundry Hall.');
+    expect(goal.detail?.startsWith(line)).toBe(true);
+  });
+});

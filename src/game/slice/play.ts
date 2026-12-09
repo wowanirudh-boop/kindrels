@@ -27,6 +27,8 @@ import { BattleView } from '../battle/view';
 import { forfeitOpenRuns } from '../campaign/championshipRun';
 import { runTestChampionship, type TestChampionshipLog } from '../campaign/championshipTest';
 import { FAST_TRAVEL_REFUSAL_TEXT, fastTravelCheck, mendingHouseStep } from '../campaign/fastTravel';
+import { goalReadiness } from '../campaign/hallGuidance';
+import { hallReadinessById } from '../campaign/hallLobby';
 import {
   campaignAreaEntered,
   campaignWake,
@@ -477,6 +479,11 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
   const goalData = gameGoalData(
     (id) => cache.get(id)?.meta.name,
     (id) => cache.get(id),
+    // The hall's readiness line (track FIX-GUIDANCE): main type, recommended level, eligible count.
+    (hallId) => {
+      const r = hallReadinessById(g, hallId);
+      return r ? goalReadiness(r) : undefined;
+    },
   );
   /**
    * Where the player stands now, read from the scene (track FIX3a: the goal line went stale

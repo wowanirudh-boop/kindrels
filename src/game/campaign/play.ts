@@ -30,6 +30,7 @@ import { registerTrainers } from '../world/render/actors/stage';
 import { trainerInfo } from '../world/render/actors/trainerIndex';
 import { deskTriggers, registerDesk } from './desk';
 import { gradeHallWin, gradeLines, hallGradeFlag, hallTeamTop, recommendedLine } from './hallGrade';
+import { hallLobbyTriggers, hallPreBattleLines, registerHallLobby } from './hallLobby';
 import { crestCount, crestName, hallDef, hallRefusal, hallsComplete, hallWonFlag } from './halls';
 import { allHabitats, allRegionQuests, hallOfTrainer as hallOf, regionPack, regionPacks } from './regions';
 import { registerTownLife } from './townlife';
@@ -72,6 +73,8 @@ export function campaignWorldInputs(db?: Pick<ContentDb, 'forms'>): CampaignWorl
       ...allRegionTriggers(),
       ...campaignTrainerTriggers(),
       ...championshipTriggers(),
+      // The hall lobby (track FIX-GUIDANCE).
+      ...hallLobbyTriggers(),
     ] as unknown as TriggerDef[],
     hubTriggers: (hub) => {
       const over = deskTriggers();
@@ -136,7 +139,9 @@ export function registerHallCommand(d: CampaignDeps): void {
     // The hall grade (owner decision v0.70): the master's ace, the recommended level, and the hall
     // team's top level as the battle starts.
     const masterAce = g.trainerTeamTop(hall.hallMasterId);
-    await ui.say(undefined, [recommendedLine(masterAce)]);
+    // The local-capture rule with the player's count, and the warning when short-handed (track
+    // FIX-GUIDANCE), said with the recommended level before the challenge.
+    await ui.say(undefined, [recommendedLine(masterAce), ...hallPreBattleLines(g, hall)]);
     await ui.say(speaker, master.intro);
     const teamTop = hallTeamTop(hall, g.party());
     const r = await s.trainerBattle(hall.hallMasterId, 'hall', hall.format);
@@ -295,6 +300,8 @@ export function registerCampaign(d: CampaignDeps): void {
   // The mending house coach (track ECON).
   registerTraining(d);
   registerChampionship(d);
+  // The hall lobby's card (track FIX-GUIDANCE).
+  registerHallLobby(d);
   // Town quests' "show a Kindrel" step (track TOWNLIFE-CORE).
   registerTownLife(d);
 }

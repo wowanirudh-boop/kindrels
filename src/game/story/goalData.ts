@@ -21,8 +21,10 @@ import { currentGoal, type Goal, type GoalData } from './goal';
 export function gameGoalData(
   areaName: (id: string) => string | undefined,
   area?: (id: string) => CompiledArea | undefined,
+  hallReadiness?: (hallId: string) => string | undefined,
 ): GoalData {
   return {
+    ...(hallReadiness ? { hallReadiness } : {}),
     regionName: (id) => regionPack(id)?.def.name ?? id,
     gateTo: (id) => HUB_GATE_NAMES[id],
     gateWhere: (id) => HUB_GATE_WHERE[id],
