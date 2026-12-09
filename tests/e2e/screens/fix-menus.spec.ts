@@ -379,7 +379,8 @@ test('1. menu by gamepad: Start opens with the ring shown, the D-pad moves, A op
   await padPress(page, PAD.start);
   await expect(page.locator('[data-slice="party"]')).toBeFocused();
   expect((await focused(page)).ring).toBe(true);
-  await padPress(page, PAD.down);
+  // Down reaches the Bag (one column in portrait, two elsewhere).
+  for (let i = 0; i < 4 && (await focused(page)).id !== 'bag'; i++) await padPress(page, PAD.down);
   await expect(page.locator('[data-slice="bag"]')).toBeFocused();
   await padPress(page, PAD.a);
   await expect(page.locator('[data-key="item-mending-salve"]')).toBeFocused();
@@ -387,5 +388,77 @@ test('1. menu by gamepad: Start opens with the ring shown, the D-pad moves, A op
   await expect(page.locator('[data-slice="party"]')).toBeVisible();
   await padPress(page, PAD.b);
   await expect.poll(() => menuOpen(page)).toBe(false);
+  expect(errors).toEqual([]);
+});
+
+test('team: Move names who moves, Back cancels it, and the focus follows the moved Kindrel', async ({
+  page,
+}) => {
+  const errors = await startGame(page);
+  await page.evaluate(() => window.__kindrelsPlay?.give('dripseed', 5, 'party'));
+  await key(page, 'KeyM');
+  await page.locator('[data-slice="party"]').focus();
+  await key(page, 'Enter');
+  const team = page.locator('[data-screen="team"]');
+  await expect(team).toBeVisible();
+  await page.locator('[data-key="move-0"]').focus();
+  await key(page, 'Enter');
+  await expect(team.locator('.kr-note[role="status"]')).toContainText(/Moving Puffwick/);
+  await expect(page.locator('[data-key="move-1"]')).toContainText('Swap Puffwick here');
+  // Back cancels the move and stays on the Team screen.
+  await key(page, 'Escape');
+  await expect(team).toBeVisible();
+  await expect(page.locator('[data-key="move-1"]')).toHaveText(/^Move$/);
+  // Move, then swap into slot 2: the focus lands on Puffwick's card in its new slot.
+  await page.locator('[data-key="move-0"]').focus();
+  await key(page, 'Enter');
+  await page.locator('[data-key="move-1"]').focus();
+  await key(page, 'Enter');
+  await expect
+    .poll(async () => (await play(page))?.party.map((k) => k.formId))
+    .toEqual(['dripseed', 'puffwick']);
+  await expect(page.locator('[data-key="open-1"]')).toBeFocused();
+  await expect(page.locator('[data-key="open-1"]')).toContainText(/Puffwick/i);
+  expect(errors).toEqual([]);
+});
+
+test('7. after Run, the result panel holds the focus on Continue; Enter continues, no card opens', async ({
+  page,
+}) => {
+  const errors = await startGame(page);
+  await page.evaluate(() => {
+    void window.__kindrelsPlay?.wild('dripseed', 2);
+  });
+  await page.locator('.kb-commands[data-mode="root"]').waitFor(SLOW);
+  const run = page.locator('.kb-commands [data-opt="run"]');
+  for (let i = 0; i < 8 && (await run.count()); i++) {
+    await run.focus();
+    await key(page, 'Enter');
+    await page.locator('.kb-commands[data-mode="root"], .kb-commands[data-mode="end"]').first().waitFor(SLOW);
+    if (await page.locator('.kb-commands[data-mode="end"]').count()) break;
+  }
+  await expect(page.locator('.kb-commands[data-mode="end"]')).toBeVisible(SLOW);
+  await expect(page.locator('.kb-commands [data-opt="continue"]')).toBeFocused();
+  await key(page, 'Enter');
+  await expect.poll(async () => (await play(page))?.inBattle, SLOW).toBe(false);
+  await expect(page.locator('.kr-sheet')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test('battle plate: the expertise chip clears the XP strip (speedrun-first-wilds)', async ({ page }) => {
+  test.setTimeout(120_000);
+  const errors = await startGame(page, '&region=iron-capital&k=6&veteran=1');
+  await page.evaluate(() => {
+    void window.__kindrelsPlay?.wild('dripseed', 260);
+  });
+  await page.locator('.kb-commands[data-mode="root"]').waitFor({ timeout: 60_000 });
+  const plate = page.locator('.kb-plate:has(.kb-plate__xp)').first();
+  await expect(plate.locator('.kr-expertise')).toBeVisible();
+  const gap = await plate.evaluate((el) => {
+    const chip = (el.querySelector('.kr-expertise') as HTMLElement).getBoundingClientRect();
+    const xp = (el.querySelector('.kb-plate__xp') as HTMLElement).getBoundingClientRect();
+    return xp.top - chip.bottom;
+  });
+  expect(gap).toBeGreaterThanOrEqual(0);
   expect(errors).toEqual([]);
 });

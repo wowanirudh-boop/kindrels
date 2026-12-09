@@ -67,6 +67,7 @@ export const BATTLE_CSS = `
 .kb-summary{display:grid;gap:${dp(6)};grid-template-columns:repeat(auto-fill,minmax(min(100%,${dp(200)}),1fr))}
 .kb-plate{background:var(--kr-card);border:var(--kr-line-w) solid var(--kr-ink);border-radius:${dp(10)};padding:${dp(4)} ${dp(8)};
   display:flex;flex-direction:column;justify-content:space-between;gap:${dp(2)};overflow:hidden;cursor:pointer;line-height:1.15}
+.kb-plate:has(> .kb-plate__xp){padding-bottom:${dp(10)}}
 .kb-plate__xp{position:absolute;left:${dp(8)};right:${dp(8)};bottom:${dp(1)};height:${dp(8)};display:flex;align-items:center;gap:${dp(4)}}
 .kb-plate__xplabel{font-size:${dp(8)};font-weight:800;line-height:1;color:#1f5fa8;flex:none}
 .kb-plate__xptrack{flex:1;height:${dp(4)};border-radius:${dp(2)};background:var(--kr-paper-deep);overflow:hidden}

@@ -18,17 +18,38 @@ Every item was reproduced in the built game (`npm run build:e2e`, `vite preview`
 | 8 | Item target picker | The picker shows each Kindrel's art (the Storage swap picker too). In battle, an item's targets say "Your team" with level and HP. | e2e 2 and 8 |
 | 9 | Evolution | The hold's hint names the key ("Hold Enter to confirm, or press Enter twice"). A Confirm held from the press on "Choose" runs straight into the hold; letting go early arms nothing. The Kindrel page shows Evolve in its header when ready. Up and Down scroll a long page before jumping when the jump would skip content taller than the view. | e2e 9 (two checks) |
 
+### Added from the later reports (integrator messages, fjord, tidewater, first-wilds, terrace)
+
+| Finding | What changed | Tests |
+|---|---|---|
+| Battle Call list cut at 720p | The Call list and an item's target list get the picker's height fitting. | (layout as item 2) |
+| "Escaped"/result panel focused a stat card | See item 7: the battle layer resumes on the mode's first choice. | e2e "after Run…" |
+| Mending Salve "healed the opponent" | Item targets were already own side only (now a unit test, singles and doubles, lead first); the target cards say "Your team" with level and HP, since the tester's own Kindrel shared the wild one's name. | `turn.test.ts` |
+| Capture hidden with no orbs, no hint | "Needs an orb: town shops sell them". | — |
+| Team "Move" → "Swap here" swapped the wrong Kindrel | The hint and the buttons name who is moving ("Swap Puffwick here"), Back cancels a move instead of leaving the screen, and the focus follows the moved Kindrel. | e2e "team: Move…" |
+| XP bar over the expertise chip | The plate reserves the XP strip's height. | e2e "battle plate…" |
+
 Decisions: `planning/DECISIONS.md`, rows marked FIX-MENUS.
+
+## For the integrator (a reply could not be sent: the integrator session needs a trusted device)
+
+1. Play-time clock running slow (tidewater, starwell): not UI; suggest FIX-PROGRESS.
+2. One level-up pop-up per party member (first-wilds): pop-ups belong to FIX-DIALOGUE.
+3. Class pick with no description and no confirm (fjord, terrace, canopy): runs in the dialogue choice box (`src/game/slice/classOffer.ts`), so FIX-DIALOGUE.
+4. Capture label vs real odds (first-wilds, iron-capital): the panel sees only the foe's HP% and status; the odds also use resistance, orb, class, capability, stamina and knowledge. Matching them needs the battle view or `BattleData` to carry the odds, a contract change for you to route.
+5. No "Continue" on the title (first-wilds): Continue shows whenever a save exists (`src/game/boot/title.ts`). Those runs started from `?test=1…&veteran=1`, where the prepared save loads through "New game": a test-harness artefact.
+6. Battle speed: Options already has Battle speed (1×, 2×, Skip animations); a line now says what is in effect. A "this battle is long, try 2×" hint was not added.
 
 ## Checks run
 
 - `npm run check`: passes (typecheck, lint, layers, purity, name scan, 310 unit test files).
 - `tests/e2e/screens/fix-menus.spec.ts` at all three viewports: passes.
-- Browser suites touched by the kit changes (screens, battle, slice, touch, campaign/econ, smoke, saves) at all three viewports: see the final commit; the rest of the e2e suite runs in CI on the pull request.
+- Browser suites touched by the kit changes (screens, battle, slice, touch, campaign/econ, smoke, saves) at all three viewports, 4 workers: 423 passed, 3 failed. The three failures, rerun on a quiet machine after the fix below: all pass. One was a real bug (a carried-over evolve hold cancelled a newer press's hold loop; fixed with a per-hold token). The other two (a 55 fps fling gate, a 6-Enter timing check) failed only while `npm run check` ran alongside; no gate was changed.
+- The rest of the e2e suite (world, story, campaign, endgame, art, audio) runs in CI on the pull request; it was not run locally (about two hours on this machine).
 
 ## Left for other tracks, or not done
 
 - Class pick: "Enter on 'See the others' confirm registered the highlighted class" (speedrun-canopy) and "one Enter registers with no confirm" (speedrun-terrace) run through the dialogue choice box: FIX-DIALOGUE.
 - Dialogue re-opening on a last Enter beside an NPC, and the "Board the skiff?" prompt: FIX-DIALOGUE.
 - The evolution float text (`1.7000000000000028 EP`): FIX-PROGRESS.
-- Not done here (not in the brief): the Team screen's Move / Swap here reorder flow (speedrun-tidewater, -first-wilds), the Type chart table needing a scroll at 720p (speedrun-terrace; the dialog now scrolls, but the table has no focus stop for arrow keys), and explaining what each Call does (speedrun-tidewater).
+- Not done here (not in the brief): the Type chart table needing a scroll at 720p (speedrun-terrace; the dialog now scrolls, but the table has no focus stop for arrow keys), a "make lead" shortcut on Team cards (speedrun-first-wilds), and explaining what each Call does (speedrun-tidewater).

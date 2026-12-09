@@ -57,6 +57,8 @@ export const SCREENS_EN = {
   'team.moveHere': 'Swap here',
   'team.moveCancel': 'Cancel move',
   'team.moveHint': 'Choose the slot to swap with.',
+  'team.moveHintNamed': 'Moving {name}: press “Swap here” on the slot it goes to. Back cancels.',
+  'team.moveHereNamed': 'Swap {name} here',
   'team.deposit': 'To storage',
   'team.needsOne': 'Needs at least one Kindrel in the team',
   'team.outsideRegion': 'Caught outside this Region',

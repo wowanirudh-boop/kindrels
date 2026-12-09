@@ -71,7 +71,7 @@ export const BATTLE_EN = {
   'why.oneCall': 'One Call per turn',
   'why.noCapture': 'Only wild Kindrels can be captured',
   'why.noRun': 'Cannot run from this battle',
-  'why.noOrbs': 'Needs an orb',
+  'why.noOrbs': 'Needs an orb: town shops sell them',
   'why.noBench': 'No one to switch in',
   'why.settling': {
     one: '{name} is settling in: {count} more turn',
