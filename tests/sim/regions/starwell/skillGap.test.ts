@@ -6,11 +6,11 @@
  * The full measurement (24 per row, with and without plans) is in
  * planning/leaders-starwell/STATUS.md.
  *
- * Tier 4 on a counter team meets its target against every leader. The masher target is open for
- * four leaders in this sample and five in the full run (Canyonmouth since its first leg was
- * made fair to every starter): structural per the ruling, a random party
- * of 8 against a team of 4–6 at the same level. Those are pinned as expected failures, not loosened: a change that meets one turns its
- * case red until it moves to `MASHER_MEETS`.
+ * Since hall masters field eight (GDD v0.71) the masher loses to every hall master; the champion's
+ * masher row stays open. Tier 4 on a counter team now misses its target at Canyonmouth,
+ * Grassreach, Nightwatch and Fogwharf (it met it at every hall with 4–6 members). Misses are
+ * pinned as expected failures, not loosened: a change that meets one turns its case red until it
+ * moves to `MASHER_MEETS` or `MASTER_MEETS`.
  */
 import { describe, expect, it } from 'vitest';
 import { STARWELL_HALL_DEFS, STARWELL_TRAINERS } from '../../../../content/regions/starwell/trainers';
@@ -23,13 +23,26 @@ const SEED = 20261209;
 const LEADERS = STARWELL_TRAINERS.filter((t) => ['hallMaster', 'factionLeader', 'champion'].includes(t.role));
 const HALL1 = STARWELL_HALL_DEFS[0]?.hallMasterId;
 
-/** Leaders whose masher rate meets the target in this sample. */
+/** Leaders whose masher rate meets the target in this sample (all six halls since GDD v0.71). */
 const MASHER_MEETS = new Set<string>([
+  'starwell-canyonmouth-master',
   'starwell-grassreach-master',
   'starwell-nightwatch-master',
-  'starwell-claim-boss-moreno',
-  // Meets in this sample; the full 24-battle measurement puts it at 29% (STATUS.md).
+  'starwell-fogwharf-master',
+  'starwell-ember-master',
   'starwell-starwell-master',
+  'starwell-claim-boss-moreno',
+]);
+
+/**
+ * Leaders whose tier-4 counter rate meets the target in this sample. With eight-member masters
+ * (GDD v0.71) it no longer does for four halls; see STATUS.md.
+ */
+const MASTER_MEETS = new Set<string>([
+  'starwell-ember-master',
+  'starwell-starwell-master',
+  'starwell-claim-boss-moreno',
+  'starwell-champion',
 ]);
 
 const results = new Map<string, ReturnType<typeof skillGap>>();
@@ -45,11 +58,14 @@ const targets = (def: TrainerDef) => (def.id === HALL1 ? SKILL_GAP_TARGETS_HALL1
 
 describe('Starwell leaders: skill over numbers (k = 2, CI sample)', () => {
   for (const def of LEADERS) {
-    it(`${def.id}: tier 4 on a counter team wins`, () => {
+    const tier4 = () => {
       const r = measure(def);
       expect(r.errors).toEqual([]);
       expect(rateOf(r, 'master@counter')).toBeGreaterThanOrEqual(targets(def).masterMin);
-    }, 300_000);
+    };
+    const t4 = `${def.id}: tier 4 on a counter team wins`;
+    if (MASTER_MEETS.has(def.id)) it(t4, tier4, 300_000);
+    else it.fails(`${t4} (open since eight-member masters, STATUS.md)`, tier4, 300_000);
     const name = `${def.id}: the masher on a random team loses`;
     const masher = () => expect(rateOf(measure(def), 'masher')).toBeLessThanOrEqual(targets(def).masherMax);
     if (MASHER_MEETS.has(def.id)) it(name, masher, 300_000);

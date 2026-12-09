@@ -66,6 +66,37 @@ Targets: masher ≤ 25%, tier 4 on a counter team ≥ 70% (hall 1: ≤ 50% and �
 - **Light plan tags for route trainers:** the hall juniors have them; the route trainers in `field.ts` do not yet.
 - **Starter-scrub wild levels** (speedrun: level-6 wilds against a level-4 party): world files, not this track's; not checked or changed.
 
+## Eight-member hall masters (GDD v0.71, 2026-12-09)
+
+Base: `claude/integ-w37` (already containing this track's w35 DONE). Every Starwell hall master now fields eight. The lead, the win condition and the plan's pieces stay; each added member fits the plan and the hall's type, uses its catalog form at the story stage (validator), and comes from a family under the repetition cap:
+
+| Hall | Added (in order, after the existing team) | Element count |
+|---|---|---|
+| Canyonmouth | Outcrag (Iron Stance), Jagscale (Hold Fast, Shard Scatter), Gritfluff (Dig In), Nacrab (wall) | Rock 6 of 8 |
+| Grassreach | Twillow (fast), Clackpip (Gravity Tug), Cogwhorl (Metal anchor) | — |
+| Nightwatch | Leerpine (Goad, Drowsy Pollen), Usnipede (Drowsy Pollen), Lurewisp (Lingering Dread) | — |
+| Fogwharf | Glintnip, Gourdsprout (Water, Rain Chant) | Water 5 of 8 |
+| Ember | Gulpuff (Venom Dose), Hearthorn (Searing Brand) | Fire 5 of 8 |
+| Starwell Dome | Heedkit, Glimbush (Star Alignment) | Astra 5 of 8 |
+
+Levels, held items and the k = 0 first leg are unchanged (Canyonmouth's first three are still the first-leg trio, so every starter still wins the first hall; `starwell-first-hall.test.ts` and `first-halls.test.ts` pass). Repetition: no Starwell family over its ceiling; Starwell's overlap count within its baseline. The Claim Boss and the champion are not hall masters and are unchanged.
+
+**Skill gap with eight** (shared harness, k = 2, 24 paired battles per row, seed 20261209):
+
+| Hall | Masher | Masher +5 | Tier 4 (random) | Masher (counter) | **Tier 4 (counter)** | Masher, no plan | Masher +5, no plan | Tier 4 counter, no plan | Before (4–6 members): masher / tier 4 counter |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| Canyonmouth (hall 1) | **8** | 42 | 54 | 0 | **33** | 13 | 29 | 25 | 58 / 96 |
+| Grassreach | **0** | 0 | 0 | 0 | **0** | 0 | 0 | 4 | 0 / 88 |
+| Nightwatch | **0** | 0 | 0 | 0 | **8** | 0 | 0 | 0 | 0 / 96 |
+| Fogwharf | **8** | 42 | 63 | 0 | **38** | 13 | 29 | 25 | 50 / 79 |
+| Ember | **13** | 38 | 88 | 38 | **100** | 38 | 58 | 100 | 38 / 100 |
+| Starwell Dome | **8** | 13 | 50 | 13 | **75** | 0 | 13 | 67 | 29 / 79 |
+
+- The masher target is now met at every hall (hall 1: ≤ 50).
+- **Tier 4 on a counter team now misses at Canyonmouth (33, hall-1 target ≥ 80), Grassreach (0), Nightwatch (8) and Fogwharf (38).** At equal levels, eight full-strength Kindrels with a plan beat even a prepared tier-4 player of eight. Without the plans the same halls are about as hard (25, 4, 0, 25), so the plans are not the cause; the team size at the approved levels is. Pinned with `it.fails` in `tests/sim/regions/starwell/skillGap.test.ts`, not chased: v0.71 forbids moving levels to offset the larger team. Owner question: halls a prepared skilled player wins about a third of the time or less.
+
+**NO-GRIND (`tests/sim/no-grind/no-grind.test.ts`): fails, Masterful 41 of 47 (needs 42).** The hall that drops is again the Starwell Dome at k = 2: the natural route arrives at 111 (610 of 720 XP towards 112) against an ace of 100, one over the Masterful limit (ace + 10). Why: beating eight-member masters pays about a third more XP, so the route reaches each later hall higher (Ember's door: 106 against 105 before). Not fixed: the levers that would close about 600 XP are a level change to the Dome or its master, or cutting route trainers further, and v0.71 says no level moves to offset the larger teams. Lower-yield added members were tried (Hexember for Hearthorn): not enough. This needs a ruling (NO-GRIND's limits for eight-member masters, or a ladder adjustment).
+
 ## Checks
 
 - `tests/sim/balance/starwell-first-hall.test.ts` (curve1, naive first hall ≥ 87%) and `tests/sim/balance/first-halls.test.ts`: pass.
@@ -83,4 +114,5 @@ Targets: masher ≤ 25%, tier 4 on a counter team ≥ 70% (hall 1: ≤ 50% and �
 
 
 
-Last run (2026-12-09, on `integ-w35` merged, head before this commit): `npm run check` ran 342 test files: 5,426 passed, 8 expected failures, 14 skipped, and 4 failed, all four also failing on `integ-w35` alone (tidewater and first-wilds overlap, tuskpup, champion8 mean). NO-GRIND passes. Browser checks 21 passed, 0 failed, 42 skipped by design on desktop, phone-portrait and phone-landscape.
+
+Last run (2026-12-09, on `integ-w37`, head before this commit): `npm run check` ran 350 test files: 5,751 passed, 30 expected failures, 14 skipped, 1 failed (NO-GRIND, Masterful 41 of 47, see above). Browser checks 21 passed, 0 failed, 42 skipped by design on desktop, phone-portrait and phone-landscape.

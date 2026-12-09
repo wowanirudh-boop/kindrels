@@ -56,7 +56,16 @@ export const CANYONMOUTH_MASTER: TrainerDef = trainer({
   // The first three are the first leg's trio (k = 0 cuts the team to three, curve1). None resists
   // every move a starter knows at levels 5–9 (the blind speedrun's wall was Outcrag against
   // Gusherpup), so the Metal wall Lockantler joins from k = 1.
-  team: [{ family: 'hailcub', held: 'rock-charm' }, 'fossipinch', 'halnip', 'lockantler'],
+  team: [
+    { family: 'hailcub', held: 'rock-charm' },
+    'fossipinch',
+    'halnip',
+    'lockantler',
+    'outcrag',
+    'jagscale',
+    'gritfluff',
+    'nacrab',
+  ],
   intro: 'These walls have stood a thousand storms. Let us see if you can move them.',
   defeat: 'You found the crack in the stone. The crest of the canyon is yours.',
 });
@@ -131,7 +140,16 @@ export const GRASSREACH_MASTER: TrainerDef = trainer({
     counter:
       'Cure the paralysis or switch the slowed Kindrel out; priority moves; lead with a bulky Kindrel.',
   },
-  team: [{ family: 'gelmoth', held: 'sight-lens' }, 'ferrumble', 'jetwisp', 'lockantler', 'gristkit'],
+  team: [
+    { family: 'gelmoth', held: 'sight-lens' },
+    'ferrumble',
+    'jetwisp',
+    'lockantler',
+    'gristkit',
+    'twillow',
+    'clackpip',
+    'cogwhorl',
+  ],
   intro: 'The pillars cast a shadow on the hour. You have until it moves.',
   defeat: 'Right on time. The crest of the pillars is yours.',
 });
@@ -207,7 +225,16 @@ export const NIGHTWATCH_MASTER: TrainerDef = trainer({
     counter:
       'Switch a sleeping Kindrel out or cure it, give the lead a Bell Earring, knock out the sleeper first.',
   },
-  team: [{ family: 'hurlbur', held: 'sight-lens' }, 'gloamray', 'gravebat', 'cloakit', 'hopleaf'],
+  team: [
+    { family: 'hurlbur', held: 'sight-lens' },
+    'gloamray',
+    'gravebat',
+    'cloakit',
+    'hopleaf',
+    'leerpine',
+    'usnipede',
+    'lurewisp',
+  ],
   intro: 'The oasis sleeps. My Kindrels do not. Shall we begin?',
   defeat: 'You see well in the dark. The crest of the night watch is yours.',
 });
@@ -280,7 +307,16 @@ export const FOGWHARF_MASTER: TrainerDef = trainer({
     counter: 'Focus both Kindrels on the rain caller; lead with Grass, which resists Water and Electric.',
   },
   format: 'doubles',
-  team: [{ family: 'halnip', held: 'water-charm' }, 'gelmoth', 'cymbolt', 'galafin', 'ebbpinch', 'gristkit'],
+  team: [
+    { family: 'halnip', held: 'water-charm' },
+    'gelmoth',
+    'cymbolt',
+    'galafin',
+    'ebbpinch',
+    'gristkit',
+    'glintnip',
+    'gourdsprout',
+  ],
   intro: 'Two at a time, the way the tide comes in. Can you see through the fog?',
   defeat: 'The fog lifts for you. The crest of the wharf is yours.',
 });
@@ -367,6 +403,8 @@ export const EMBER_MASTER: TrainerDef = trainer({
     'gusherpup',
     'oasthatch@oastcrown',
     'lampip',
+    'gulpuff',
+    'hearthorn',
   ],
   intro: 'The crater does not hurry. It just keeps burning. So do we.',
   defeat: 'You outlasted the heat. The crest of the fields is yours.',
@@ -447,6 +485,8 @@ export const STARWELL_MASTER: TrainerDef = trainer({
     'jemscope',
     'jotquoll',
     'chasmole@chasmseer',
+    'heedkit',
+    'glimbush',
   ],
   intro: 'The roof is open and the stars are watching. Show them something worth seeing.',
   defeat: 'A bright fight. The crest of the dome is yours.',
