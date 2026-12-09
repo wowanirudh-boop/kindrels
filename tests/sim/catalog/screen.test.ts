@@ -5,6 +5,7 @@
  * region's.
  */
 import { describe, expect, it } from 'vitest';
+import { CATALOG_EXTRA_FAMILIES } from '../../../content/catalog/regions';
 import { CONTENT } from '../../../content/index';
 import type { FormId } from '../../../src/contracts/ids';
 import { REGION_IDS } from '../../../src/contracts/ids';
@@ -41,16 +42,58 @@ describe('catalog screen data over the regional catalogs', () => {
     for (const id of nationalForms(src)) expect(outside.has(id)).toBe(false);
   });
 
-  it('adds a seen form outside the catalogs to the national view only', () => {
+  it('adds a seen form outside the catalogs to the national view only, not to its total', () => {
     const extra = [...outsideForms()][0] as FormId;
     const form = CONTENT.forms.get(extra);
     if (!form) throw new Error('no extra form');
     const seen = catalogSource(CONTENT, [], { seen: withBits('', [form.index]), caught: '' });
-    expect(overallTally(seen).total).toBe(801);
-    expect(overallTally(seen).seen).toBe(1);
+    // Listed (integrator ruling 3), but no wild table, gift or starter offers it: counting it
+    // would put the national total out of reach (planning/pilot-obtain/REPORT.md).
+    expect(overallTally(seen)).toEqual({ seen: 0, caught: 0, total: 800 });
     expect(filterForms(seen, NO_FILTER).some((f) => f.id === extra)).toBe(true);
     for (const r of REGION_IDS)
       expect(filterForms(seen, { ...NO_FILTER, region: r }).some((f) => f.id === extra)).toBe(false);
+  });
+
+  it('never counts a form outside the catalogs that was only seen, even all of them', () => {
+    const all = [...outsideForms()].map((id) => CONTENT.forms.get(id)?.index as number);
+    const seen = catalogSource(CONTENT, [], { seen: withBits('', all), caught: '' });
+    expect(overallTally(seen).total).toBe(800);
+    expect(filterForms(seen, NO_FILTER)).toHaveLength(800 + all.length);
+    for (const r of REGION_IDS) expect(regionTally(seen, r).forms.total, r).toBe(200);
+  });
+
+  it('counts a caught form outside the catalogs (an old campus partner), so it never blocks the total', () => {
+    const extra = [...outsideForms()][0] as FormId;
+    const form = CONTENT.forms.get(extra);
+    if (!form) throw new Error('no extra form');
+    const bits = withBits('', [form.index]);
+    const owned = catalogSource(CONTENT, [], { seen: bits, caught: bits });
+    expect(overallTally(owned)).toEqual({ seen: 1, caught: 1, total: 801 });
+  });
+
+  it('counts in each region only the home families its catalogs list, never a pilot extra', () => {
+    const outsideFamilies = new Set<string>(CATALOG_EXTRA_FAMILIES);
+    const listed = new Set<string>(
+      [...CONTENT.catalogs.values()].flatMap((c) => [...c.exclusive, ...c.shared]),
+    );
+    for (const r of REGION_IDS) {
+      const want = [...CONTENT.families.values()].filter(
+        (fam) =>
+          fam.homeRegion === r &&
+          !CONTENT.forms.get(fam.root)?.legendary &&
+          !outsideFamilies.has(fam.id) &&
+          fam.forms.some((f) => listed.has(f)),
+      ).length;
+      expect(regionTally(src, r).families.total, r).toBe(want);
+    }
+    // Catching every pilot form adds no family and no form to any region's count.
+    const all = [...outsideForms()].map((id) => CONTENT.forms.get(id)?.index as number);
+    const caught = catalogSource(CONTENT, [], { seen: withBits('', all), caught: withBits('', all) });
+    for (const r of REGION_IDS) {
+      expect(regionTally(caught, r).families.caught, r).toBe(0);
+      expect(regionTally(caught, r).forms.caught, r).toBe(0);
+    }
   });
 
   it('offers only families the player has met, named by a known form', () => {
