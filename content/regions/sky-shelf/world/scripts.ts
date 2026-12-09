@@ -15,6 +15,9 @@ import { hallWon, react, type TownTrigger, townsfolkFor } from '../../../_lib/to
 import { STORE_REGULAR } from './services';
 import { TOWNLIFE_BEATS, TOWNLIFE_QUESTS, TOWNLIFE_TRIGGERS } from './townlife';
 
+/** The hall trials' guides (track LEADERS-sky-shelf), collected with the region's other triggers. */
+export { SKY_SHELF_HALL_TRIALS } from './hall-trials';
+
 interface HookBase {
   id: string;
   region: 'sky-shelf';

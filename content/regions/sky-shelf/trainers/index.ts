@@ -5,6 +5,7 @@ export * from './factions';
 export * from './halls';
 export * from './routes';
 export * from './story';
+export * from './trials';
 
 import type { TrainerDef } from '../../../../src/contracts/trainer';
 import { SKY_SHELF_CHAMPION, SKY_SHELF_COUNCIL } from './championship';
