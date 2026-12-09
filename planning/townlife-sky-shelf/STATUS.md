@@ -163,3 +163,11 @@ route tile within range:
 Both use `T.healFolk` (heal, no `setRespawn`), so neither is a wake-up point. The triggers are in
 `ROADSIDE_HEALERS` in `world/townlife.ts`. Sky Shelf's case in
 `tests/sim/campaign/heal-coverage.test.ts` is unpinned (`it.fails` → `it`) and passes.
+
+`npm run check` after the integ-w37 merge: typecheck, lint, layers, purity and namescan pass.
+Of 5,847 tests, 5,781 passed, 51 were expected fails, 14 were skipped and **1 failed**:
+`tests/sim/no-grind/no-grind.test.ts` › "brings the hall team to every hall…" (41 halls Masterful,
+42 expected). **The same test fails the same way on the base `claude/integ-w37` b589d2f3 without
+this track's changes.** It counts all 47 halls in every region, and its comment points at late
+Tidewater and Terrace halls. Not fixed here and not loosened: for the integrator or the no-grind
+owner.
