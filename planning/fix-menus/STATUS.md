@@ -42,7 +42,8 @@ Decisions: `planning/DECISIONS.md`, rows marked FIX-MENUS.
 
 ## Checks run
 
-- `npm run check`: passes (typecheck, lint, layers, purity, name scan, 310 unit test files).
+- `npm run check`: passes (typecheck, lint, layers, purity, name scan, 310 unit test files, 4610 tests).
+- `npm run build`: passes.
 - `tests/e2e/screens/fix-menus.spec.ts` at all three viewports: passes.
 - Browser suites touched by the kit changes (screens, battle, slice, touch, campaign/econ, smoke, saves) at all three viewports, 4 workers: 423 passed, 3 failed. The three failures, rerun on a quiet machine after the fix below: all pass. One was a real bug (a carried-over evolve hold cancelled a newer press's hold loop; fixed with a per-hold token). The other two (a 55 fps fling gate, a 6-Enter timing check) failed only while `npm run check` ran alongside; no gate was changed.
 - The rest of the e2e suite (world, story, campaign, endgame, art, audio) runs in CI on the pull request; it was not run locally (about two hours on this machine).
