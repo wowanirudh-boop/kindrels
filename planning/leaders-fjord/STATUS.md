@@ -304,3 +304,69 @@ Settings: party of 8, k = 3, 30 battles per row, seed 20261209.
 - **no-grind:** passes, Masterful at 42 of 47 (unchanged).
 - **First-time player at k = 0:** won within two tries 97%, first try 78%.
 - **npm run check:** passes.
+
+## Route trainers for the content-only no-grind check (owner decision v0.75; integrator)
+
+Base: `claude/integ-w37` 3ca2e760 or newer, merged; no force-push.
+
+**Merge housekeeping:**
+- `hall-masters-eight.test.ts` was replaced upstream by `hall-master-ladder.test.ts`.
+- The Fjord Isles are now unpinned there: their masters match 3, 3, 6, 6, 8, 8.
+- The `HALL_LEADER_TEAM_MIN = 3` conflict resolved to the upstream version.
+
+### New route trainers
+
+| Trainer | Where | Band position | Team |
+|---|---|---|---|
+| Ragnfrid, Herbalist | Pinecrest town | 250–260 | Kalfrost, Aerofuzz, Zirbud |
+| Torbjorn, Lamp Mender | Pinecrest town | 250–260 | Lullmoth |
+| Eyvind, Rope Maker | Cliff Walk | 320–355 | Hoopcoil |
+
+Ragnfrid and Torbjorn come between Harrowhaven and Pinecrest. Eyvind comes before Windroost and Beaconholm.
+
+**What did not change:** existing teams, XP rates and hall levels.
+
+**Repetition:** Fjord stays at its baseline of 72.
+- No family nears the cap of 12. The highest new use is Zirbud, now 7 trainers.
+- Ragnfrid's families appear elsewhere in Fjord only in teams of three or more, so no two-Kindrel team is flagged.
+- The two single-Kindrel trainers are not counted by the check.
+
+**First attempt, reverted:** five unused families in the catalog (Quillumen, Kragtitan, Quallveil, Kystglim, Kaurelle) turned out to be story legendaries, which route trainers may not field (`legendaries.test.ts`).
+
+**Placement:** trainers are placed by area. The game puts each on a free tile there (`src/game/campaign/trainers.ts`); I did not pick tiles, since the area files are TOWNLIFE-fjord's.
+
+### One placement band widened
+
+**What changed:** Pinecrest town's trainer band went from [170, 240] to [170, 260] (`places.ts`).
+
+**Why:** the content-only player's top Kindrel already reaches level 114, the old ceiling (band position 240). Under the XP rules, foes at or below its level give it next to nothing.
+
+**What I tried first:**
+- Trainers inside the old band raised the team's mean level (96.7 → 97.7), but Pinecrest stayed at +0.
+- Single Kindrels at 250–260 reached only +1.
+
+**Where the new band sits:**
+- below the Pinecrest hall trainers (230–270);
+- below the master (300);
+- below Pine Isles (up to 280).
+
+**Revert option:** if the integrator prefers not to widen it, revert `places.ts` and the two Pinecrest trainers' bands. Pinecrest then returns to +0 or +1.
+
+### Content-only gaps
+
+Measured with `contentOnlyCampaign`, seed 20261209. Gap = content-only arrival minus (ace − 4).
+
+| Hall | Arrival | Ace | Gap before | Gap after |
+|---|---:|---:|---:|---:|
+| Harrowhaven | 109 | 111 | +2 | +2 |
+| Pinecrest | 116 | 118 | +0 | **+2** |
+| Windroost | 123 | 125 | +1 | **+2** |
+| Beaconholm | 129 | 131 | +1 | **+2** |
+| Steamholt | 144 | 142 | +6 | +6 |
+| Northsound | 151 | 147 | +7 | +8 |
+
+### Checks
+
+- **No-grind's natural upper side holds:** no hall is over the Solid limit, and Masterful stays at 42 of 47.
+- **Heal coverage:** the campaign tests pass, including `heal-coverage.test.ts` and `healPoints.test.ts`.
+- **The first-time player's hall 1** is unchanged: 97% within two tries.

@@ -107,6 +107,28 @@ export const FJORD_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     defeat: ['You carved right through it.'],
     after: ['I carve bells for the hall. Halvard is fussy about the tone.'],
   }),
+  at('pinecrest', {
+    id: 'fjord-pinecrest-ragnfrid',
+    name: 'Ragnfrid',
+    title: 'Herbalist',
+    relLevel: [250, 260],
+    aiProfile: 'disruptor',
+    members: [m('kalfrost'), m('aerofuzz'), m('zirbud')],
+    intro: ['I gather moss by the hall steps. You are standing on it.'],
+    defeat: ['Fine. The moss will grow back.'],
+    after: ['Halvard’s ghosts put you to sleep. A sharp Kindrel wakes the team up.'],
+  }),
+  at('pinecrest', {
+    id: 'fjord-pinecrest-torbjorn',
+    name: 'Torbjorn',
+    title: 'Lamp Mender',
+    relLevel: [250, 260],
+    aiProfile: 'opportunist',
+    members: [m('lullmoth')],
+    intro: ['I carry lamp glass over the moor to the hall. Mind it while we battle.'],
+    defeat: ['Not a pane cracked. Only my pride.'],
+    after: ['Pinecrest Hall is dim inside. Bring Kindrels that can see in the dark.'],
+  }),
   // ---- Pine Isles (story 280)
   at('pine-isles', {
     id: 'fjord-pine-vidar',
@@ -210,6 +232,17 @@ export const FJORD_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     intro: ['The wind is perfect today. For kites and for battles!'],
     defeat: ['My kite string snapped. And my team.'],
     after: ['My kite caught a wild Kindrel once. Not on purpose.'],
+  }),
+  at('cliff-walk', {
+    id: 'fjord-cliff-eyvind',
+    name: 'Eyvind',
+    title: 'Rope Maker',
+    relLevel: [320, 355],
+    aiProfile: 'adaptive',
+    members: [m('hoopcoil')],
+    intro: ['Every rope on this cliff is mine. Test one with a battle.'],
+    defeat: ['Held, but only just.'],
+    after: ['The wind on the top ledge is Brynja’s. It drops after four turns.'],
   }),
   // ---- Beaconholm (story 460)
   at('beaconholm', {
