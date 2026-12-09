@@ -122,7 +122,8 @@ export const CANOPY_FACTION_TRAINERS: readonly TrainerDef[] = [
       m('rivglim', { form: 'rivlantern' }),
       m('orbwade'),
       m('mythroll'),
-      m('lodestride'),
+      m('lodestride', { difficulties: ['casual', 'normal'] }),
+      m('oxsickle', { difficulties: ['hard', 'master'] }),
     ],
     plan: {
       archetype: 'callDriven',

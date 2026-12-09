@@ -23,10 +23,18 @@ import type {
   TrainerId,
   TypeId,
 } from '../../../../src/contracts/ids';
-import type { HallDef, TrainerDef } from '../../../../src/contracts/trainer';
+import type { Difficulty, HallDef, TrainerDef } from '../../../../src/contracts/trainer';
 import { m, REGION, trainer } from './_build';
 
 const fam = (s: string) => s as FamilyId;
+
+/**
+ * Owner decision v0.76 (track LEADERS-canopy): on Hard and Master a non-core member gives way to
+ * a stronger alternate in the same slot, and halls 1–4 add members (Hard 6, Master 8).
+ */
+const EASY: Difficulty[] = ['casual', 'normal'];
+const HM: Difficulty[] = ['hard', 'master'];
+const MO: Difficulty[] = ['master'];
 const mv = (s: string) => s as MoveId;
 const call = (s: string) => s as CallId;
 
@@ -61,7 +69,17 @@ const rootfallMaster = trainer({
   // This is curve1's own trio; with Oxsickle as the win condition the naive first-hall check
   // fell to 43-77%, so the grass/metal wall Oakshoot, which the swarm swaps to, is the win
   // condition now (planning/leaders-canopy/STATUS.md).
-  team: [m('mulchip'), m('oakshoot'), m('noxfuzz')],
+  team: [
+    m('mulchip'),
+    m('oakshoot'),
+    m('noxfuzz', { difficulties: EASY }),
+    m('oxsickle', { difficulties: HM }),
+    m('mudlid', { difficulties: HM }),
+    m('meltbead', { difficulties: HM }),
+    m('lyngdrone', { difficulties: HM }),
+    m('mazemite', { difficulties: MO }),
+    m('fifecada', { difficulties: MO }),
+  ],
   plan: {
     archetype: 'pivot',
     lead: fam('mulchip'),
@@ -138,8 +156,14 @@ const pyramidMaster = trainer({
   // Three (GDD v0.72, hall 2): the slowing wall, a dragon that roars, and the sweeper.
   team: [
     m('marblenip', { moves: ['silk-snare', 'crag-crash', 'granite-set', 'steady-breath'] }),
-    m('moxidart'),
+    m('moxidart', { difficulties: EASY }),
+    m('oldbrowse', { difficulties: HM }),
     m('threnwhelp', { moves: ['regal-poise', 'ancestral-blast', 'soul-siphon', 'wisp-bolt'] }),
+    m('mossnip', { difficulties: HM }),
+    m('jaspling', { form: 'jaspling', difficulties: HM }),
+    m('nacrab', { difficulties: HM }),
+    m('tuskpup', { form: 'tuskpup', difficulties: MO }),
+    m('outcrag', { difficulties: MO }),
   ],
   plan: {
     archetype: 'setupSweeper',
@@ -244,9 +268,12 @@ const highboughMaster = trainer({
     m('micaflit', { moves: ['favouring-wind', 'gale-slice', 'crystal-ray', 'shard-scatter'] }),
     m('thrumbit', { moves: ['numbing-pulse', 'jolt-dash', 'arc-lance', 'husk-breaker'] }),
     m('riftspin', { moves: ['jolt-dash', 'numbing-pulse', 'arc-lance', 'crystal-ray'] }),
-    m('noctkit'),
+    m('noctkit', { difficulties: EASY }),
+    m('rheokit', { form: 'rheowyrm', difficulties: HM }),
     m('tinsbill'),
     m('mesmit', { moves: ['arc-lance', 'mind-spike', 'calm-focus', 'jolt-dash'] }),
+    m('cirrip', { difficulties: MO }),
+    m('tanglewisp', { form: 'tanglewisp', difficulties: MO }),
   ],
   plan: {
     archetype: 'speedControl',
@@ -334,9 +361,12 @@ const reefmouthMaster = trainer({
     m('icequill', { moves: ['venom-dose', 'blight-pulse', 'frost-lance', 'frost-armour'] }),
     m('mizzlet', { moves: ['drowsy-pollen', 'deluge-beam', 'gale-slice', 'crushing-hug'] }),
     m('mortwig', { moves: ['goad', 'ambush-maul', 'drone-wave', 'gloom-pulse'] }),
-    m('nettlepuff'),
+    m('nettlepuff', { difficulties: EASY }),
+    m('maltap', { difficulties: HM }),
     m('eeriefoal', { moves: ['steady-breath', 'soul-siphon', 'wraith-raid', 'lingering-dread'] }),
     m('chasmole', { form: 'chasmseer', moves: ['steady-breath', 'mind-spike', 'umbral-wave', 'calm-focus'] }),
+    m('cowlwhip', { difficulties: MO }),
+    m('muckdrift', { difficulties: MO }),
   ],
   plan: {
     archetype: 'stall',
@@ -428,7 +458,8 @@ const sinkwardMaster = trainer({
     m('loamsnout', { form: 'loamhulk' }),
     m('clodskip', { form: 'clodcrater' }),
     m('ridgetusk'),
-    m('marblenip'),
+    m('marblenip', { difficulties: EASY }),
+    m('mythroll', { difficulties: HM }),
     m('mudlid'),
   ],
   plan: {
@@ -528,7 +559,8 @@ const calderaMaster = trainer({
       moves: ['mind-spike', 'umbral-wave', 'steady-breath', 'mindfield-weave'],
     }),
     m('mythroll', { moves: ['mind-spike', 'crystal-ray', 'steady-breath', 'calm-focus'] }),
-    m('tickeen'),
+    m('tickeen', { difficulties: EASY }),
+    m('nebulmoth', { difficulties: HM }),
     m('nectwade'),
     m('jadebud', { form: 'jadefrond' }),
   ],
@@ -642,7 +674,9 @@ function hall(s: HallSpec): HallDef {
     ...(s.identity !== undefined ? { identity: s.identity } : {}),
     philosophy: s.philosophy,
     format: s.master.format,
-    leaderTeamSize: s.master.team.members.length,
+    // The team on Casual and Normal (v0.76 Hard and Master members sit on their own difficulties).
+    leaderTeamSize: s.master.team.members.filter((x) => !x.difficulties || x.difficulties.includes('normal'))
+      .length,
     hallMasterId: s.master.id,
     juniorTrainerIds: s.juniors.map((j) => j.id as TrainerId),
     crestId: s.crest as CrestId,

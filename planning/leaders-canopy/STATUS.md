@@ -74,35 +74,43 @@ Harness (LEADERS-CORE): masher on a random party of eight, tier 4 on a counter-p
 - Edited only `content/regions/canopy/trainers/` (halls, faction: Hask and the guards' plans, championship: the champion only, `_build.ts`), the six hall areas (one steward object each), a new `world/hall-trials.ts`, one line in `world/scripts.ts`, new tests under `tests/sim/regions/canopy/`, `planning/leaders-canopy/` and `planning/DECISIONS.md` (four minor decisions). No engine, contract, species, stat or learnset change; no High Council or rival change.
 - Not done: an e2e that talks to a steward (the trigger shape is checked in sim); trials do not gate the master (decision recorded).
 
-## Hard and Master content (owner decision GDD v0.76; merged `claude/integ-w38` @ 4a7f31c5)
+## Hard and Master content (owner decision GDD v0.76; wired on `claude/integ-w38` @ c072c45e)
 
-**Staged, not wired.** DIFFICULTY's milestone 1 (the builder and the world reading `difficulties`) is not on `claude/difficulty` yet (1dbc5773 only records the Casual/Normal digests). Until it is, the engine fields every member and every trainer on every difficulty, so any tagged member or Hard-only trainer added to the live data would change Casual and Normal. The data is therefore in `content/regions/canopy/trainers/hardMaster.ts`, which neither `trainers/index.ts` nor the region loader reads: Casual and Normal are untouched (the live trainer files did not change). `tests/sim/regions/canopy/hard-master.test.ts` checks it now, difficulty by difficulty. Wiring when milestone 1 lands: install `CANOPY_HARD_MASTER_TEAMS[id]` as each leader's team, append `CANOPY_HARD_MASTER_ROUTE` and `CANOPY_HARD_MASTER_PLACEMENTS`, then run DIFFICULTY's size and content-only checks, adjust the trainer count to its table, and unpin.
+DIFFICULTY's milestone 1 is merged, so the Hard and Master content is now in the live trainer data (the earlier staging module is gone). Casual and Normal field exactly what they did: `teamOnDifficulty(t, 'normal')` of every leader equals its v0.72 team.
 
-**Alternates** (a Casual/Normal member and a Hard/Master member in the same slot; plan members untouched; each alternate's fielded form has a higher base total at k = 4, checked):
+**Leaders** (alternates listed directly beside the slot they replace, never on a plan member; extra members after every-difficulty members):
 
-| Leader | Normal → Hard/Master | Extra on Hard and Master | Extra on Master only | Built size Hard / Master |
+| Leader | Casual/Normal → Hard/Master | Extra on Hard and Master | Extra on Master only | Size Normal / Hard / Master |
 |---|---|---|---|---|
-| Rootfall (hall 1) | Noxfuzz → Oxsickle | Mudlid, Meltbead, Lyngdrone | Mazemite, Fifecada | 6 / 8 |
-| Pyramid (hall 2) | Moxidart → Oldbrowse | Mossnip, Jaspling, Nacrab | Tuskboulder, Outcrag | 6 / 8 |
-| Highbough (hall 3) | Noctkit → Rheowyrm | — | Cirrip, Tanglewisp | 6 / 8 |
-| Reefmouth (hall 4) | Nettlepuff → Maltap | — | Cowlwhip, Newtflick | 6 / 8 |
-| Sinkward (hall 5) | Marblenip → Hailcub | — | — | 8 / 8 |
-| Caldera (hall 6) | Tickeen → Nebulmoth | — | — | 8 / 8 |
-| Chief Hask | Lodestride → Oxsickle | — | — | 8 / 8 |
+| Rootfall (hall 1) | Noxfuzz → Oxsickle | Mudlid, Meltbead, Lyngdrone | Mazemite, Fifecada | 3 / 6 / 8 |
+| Pyramid (hall 2) | Moxidart → Oldbrowse | Mossnip, Jaspling, Nacrab | Tuskpup, Outcrag | 3 / 6 / 8 |
+| Highbough (hall 3) | Noctkit → Rheowyrm | — | Cirrip, Tanglewisp | 6 / 6 / 8 |
+| Reefmouth (hall 4) | Nettlepuff → Maltap | — | Cowlwhip, Muckdrift | 6 / 6 / 8 |
+| Sinkward (hall 5) | Marblenip → Mythseer | — | — | 8 / 8 / 8 |
+| Caldera (hall 6) | Tickeen → Nebulmoth | — | — | 8 / 8 / 8 |
+| Chief Hask | Lodestride → Oxsickle | — | — | 8 / 8 / 8 |
 | Champion Aro | **none** | — | — | 6 authored (+2 by the championship) |
 
-- **No alternate for the champion:** her only non-core member, Langrampart (base total 530), is stronger than every non-legendary Canopy family with repetition room; on Hard and Master she relies on the raised levels, Expertise and talents. (Moonwisp, Meandrel and Mantlegrip would be stronger but are legendary.)
-- Type identity holds on Hard and Master (bug at Rootfall, dragon at Pyramid, electric at Highbough, terra at Sinkward: at least half the built team). Every built form is in the Canopy catalog at its story stage, with no legendaries.
+- Each alternate's form has a higher base total than the member it replaces (checked by hand at k = 4 when chosen).
+- **No alternate for the champion:** her only non-core member, Langrampart (base total 530), is stronger than every non-legendary Canopy family with repetition room (the three stronger ones, Moonwisp, Meandrel and Mantlegrip, are legendary). On Hard and Master she relies on the raised levels, Expertise and talents.
+- `tests/sim/trainers/hall-master-ladder.test.ts`: Canopy removed from `PINNED_BY_DIFFICULTY` (Hard and Master pass).
 
-**Trainers on Hard and Master only** (three Kindrels each, inside their area's story and level windows, below their hall's level, on checked tiles off the main paths; the integrator's estimate of one per hall from mid-region on, until DIFFICULTY's per-hall table):
+**Trainers on Hard and Master only.** DIFFICULTY's content-only table puts Canopy's whole shortfall before Rootfall Hall: 5 trainer battles on Hard, 12 on Master, none later. So twelve route trainers stand in Rootfall town and on Fernroot Trail (three Kindrels each, `relLevel` 70–80 per mille, story 90–95, all before the hall): five with `['hard', 'master']`, seven with `['master']`.
 
-| Trainer | Area, tile | Before | Team |
-|---|---|---|---|
-| Ilse Varga, Canopy runner | Highbough (10, 18) | Highbough Hall (3) | Lyngdrone, Cirrip, Tumbhare |
-| Oskar Dunmore, Tide reader | Reefmouth (40, 11) | Reefmouth Hall (4) | Mimleaf, Lunspur, Obsipede |
-| Petra Holm, Rim watcher | Sinkward (33, 23) | Sinkward Hall (5) | Nightgape, Oxsickle, Lockantler |
-| Tomas Reyne, Ash guide | Caldera Rim (45, 21) | Caldera Hall (6) | Nivisnout, Nebulmoth, Lockantler |
+| Trainers | Where | Difficulties |
+|---|---|---|
+| Hive scout, Root carver, Moss picker, Lantern maker, Bark reader | Rootfall | Hard and Master |
+| Seed keeper | Rootfall | Master |
+| Fern guide, Trail mender, Beetle tracker, Spore watcher, Canopy climber, Root runner | Fernroot Trail | Master |
 
-**Repetition** on Hard and on Master (every family within its baseline or the cap; Canopy's overlap count at or under 65): checked in `hard-master.test.ts`. Two first picks were changed for it (the runner's Maulbruin and the watcher's Orbwade, Fifecada and Meltbead overlapped two-member teams or Rootfall's Master team).
+The four later trainers proposed in the staged version (before halls 3–6) were dropped: the table shows no shortfall there, and more battles would only push arrival over the Solid limit.
 
-The Highbough plank walker stays at (24, 13); the new Highbough trainer stands at (10, 18), away from the hall door.
+- `tests/sim/no-grind/no-grind.test.ts`: Canopy's four `MISSES` (Hard and Master, natural and content-only) now pass and are removed.
+- Repetition: every family within its baseline or the cap, and Canopy's overlap at or under 65, on all four difficulties (`repetition.test.ts`). Teams were chosen with a search that keeps each new team sharing at most one family with any three-member team and none with a two-member one.
+
+**Shared files touched (integrator, please review):**
+- `tests/sim/trainers/hall-master-ladder.test.ts`: the v0.72 case and the level-ladder case counted `team.members.length`, which counts Hard/Master members too; both now count `teamOnDifficulty(master, 'normal')`, as DIFFICULTY's authoring notes ask of region tests. The level-ladder case failed on integ-w38 itself for that reason. With it, Iron Capital's v0.72 pin (its comment: "unpin when milestone 1 reads `difficulties`") passed and failed as `it.fails`, so that pin was removed. Canopy's pins in `PINNED_BY_DIFFICULTY` were removed.
+- `tests/sim/no-grind/no-grind.test.ts`: Canopy's four `MISSES` removed.
+- Repetition is also counted the way other regions' tests count it (a trainer counts a family once if any difficulty fields it): three first picks went over a cap that way and were changed (Sinkward's alternate Hailcub, then Outcrag, now Mythseer; a route trainer's Oasthatch, now Illumite; Reefmouth's Master-only Newtflick, now Muckdrift).
+- Failures that are not Canopy's (all fail on integ-w38 c072c45e alone): `tests/sim/difficulty/v076.test.ts` (Iron Capital plan members: Kael, Kessel, Fenk, Marrow); `tests/sim/regions/iron-capital/leader-plans.test.ts` (two cases) and `iron-capital/trainers.test.ts` (Fenk's Tongpinch stage); `tests/sim/regions/terrace/difficulty.test.ts` (Asterfist 13 > 12) and `tests/sim/regions/tidewater/difficulty.test.ts` (Aurapuff 13 > 12), both Iron Capital's overage.
+- `npm run check` on this merge: typecheck, lint (one warning), layers, purity, namescan pass; tests 363 files, 5921 passed, 72 expected fails, 6 failed, all six failing on integ-w38 alone (listed above). e2e: `canopy-grapple`, `world/canopy`, `world/canopy-entry` and the Canopy cases of `campaign/regions` pass on all three projects; `regions.spec.ts` "fjord: a trainer battle with a placed trainer" fails on desktop, also on integ-w38 alone (not Canopy's).
