@@ -282,3 +282,22 @@ The masher target depends on a hall party-size rule that is now an owner questio
 - The High Council is LEADERS-CORE's and is unchanged.
 - The remaining overlap (68 teams) is mostly the Dominion's conscript teams, which all field scrapmutt (a story motif), and route teams of two that share one family. Cutting it further means re-casting route and faction teams, which TOWNLIFE and the story may want a say in.
 - `tests/sim/regions/iron-capital/skillGap.ts` (my first harness) is superseded by LEADERS-CORE's. It is kept only for `IRON_CAPITAL_K`.
+
+## Family cap after integ-w38 (2026-12-09)
+
+After merging integ-w38 (ad96c623), with all regions' content merged, the Sky Shelf, Fjord and Tidewater difficulty tests printed five families over the game-wide cap of 12. My Hard/Master-only trainers contributed to all five: eavehang, eeriefoal, nivisnout, fenstilt and lodestride. I changed only my Hard/Master-only trainers in `trainers/hard.ts`, six of nine teams. I made no baseline or cap changes, and other regions, routes and leaders are untouched. The replacements were chosen with a script that keeps every family under its cap (one below the cap for families that started under it) and lowers Iron Capital's overlap count.
+
+| Trainer | Removed | Added |
+|---|---|---|
+| Branka | eavehang, lodestride, nivisnout | slinkpaw, asterfist, illumite |
+| Ctibor | eavehang, fenstilt | tongpinch, lithgaze |
+| Dagmar | nivisnout, eeriefoal | turrivet, conduray |
+| Gustl | fenstilt | tanglewisp |
+| Ignaz | eeriefoal | sunpray |
+| Jarka | fenstilt | tongpinch |
+
+- Counting every authored member of every pack, plus Sky Shelf's out-of-pack Hard routes, gives eavehang 12 and eeriefoal 11, and the over-cap list is empty.
+- Iron Capital overlap, counted over all members: 80 (it was 87 with the first-pass swaps). The repetition test passes on all four difficulties.
+- no-grind content-only shortfall on Hard and Master: every hall is ok, and natural runs are within the limit.
+- `tests/sim/trainers`, `tests/sim/regions`, `tests/sim/no-grind` and `tests/sim/difficulty` all pass: 69 files, 822 tests, plus 50 expected fails.
+- `npm run check`: 364 files, 5947 tests pass, plus 51 expected fails and 14 skipped. No failures.
