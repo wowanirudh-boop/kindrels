@@ -25,6 +25,8 @@ const PINNED = new Set<string>([
   'starwell',
   'canopy',
   'iron-capital',
+  // GDD v0.72: First Wilds' masters field 3, 3, 6, 6, 8; pinned until this check uses the ladder.
+  'first-wilds',
 ]);
 
 describe('hall masters field eight (v0.71)', () => {
