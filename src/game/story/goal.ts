@@ -275,11 +275,18 @@ function bearing(from: Spot, x: number, y: number): { arrow: string; word: strin
   return { arrow: ARROWS[i] as string, word: WORDS[i] as string };
 }
 
-/** "↑ 9 steps north" (real steps, the bearing as the crow flies), or "Right here". */
-function leg(from: Spot, x: number, y: number, steps: number): string {
+/**
+ * "↑ 9 steps north" (real steps, the bearing as the crow flies), or "Right here". `shown`, when
+ * given, is the number shown instead (the steps left to the destination, FIX-PROGRESS), while the
+ * bearing still points at (x, y), the next exit; standing on that exit shows the count alone.
+ */
+function leg(from: Spot, x: number, y: number, steps: number, shown?: number): string {
   const b = bearing(from, x, y);
-  if (steps <= 1 || !b) return 'Right here';
-  return `${b.arrow} ${steps} steps ${b.word}`;
+  const n = shown ?? steps;
+  if (n <= 1) return 'Right here';
+  if (!b) return steps <= 1 && shown !== undefined ? `${n} steps` : 'Right here';
+  if (steps <= 1 && shown === undefined) return 'Right here';
+  return `${b.arrow} ${n} steps ${b.word}`;
 }
 
 /**
@@ -292,6 +299,8 @@ export function wayFrom(
   target: Target,
   g: Guidance,
   name: { area(id: string): string | undefined; item(id: string): string },
+  /** The steps left to the destination, shown in place of the steps to the next exit. */
+  total?: number,
 ): string {
   const route = g.route;
   const dest = g.kind === 'item' ? g.at : target;
@@ -305,7 +314,7 @@ export function wayFrom(
         : toName
           ? `toward ${toName}`
           : 'to the exit';
-    text = `${leg(here, e.x, e.y, e.steps)}, ${into}`;
+    text = `${leg(here, e.x, e.y, e.steps, total)}, ${into}`;
   } else {
     const x = dest.x ?? route.end.x;
     const y = dest.y ?? route.end.y;
@@ -313,5 +322,9 @@ export function wayFrom(
     const l = leg(here, x, y, route.steps);
     text = label && l !== 'Right here' ? `${l}, to ${label}` : l;
   }
-  return g.kind === 'item' ? `First take the ${name.item(g.itemId)}: ${text}` : text;
+  if (g.kind !== 'item') return text;
+  // Where the item lies, so walking away from the goal to fetch it makes sense (FIX-PROGRESS;
+  // speedrun-canopy bug B: the count rose as the player walked toward the hall).
+  const where = name.area(g.at.areaId);
+  return `First take the ${name.item(g.itemId)}${where ? ` in ${where}` : ''}: ${text}`;
 }

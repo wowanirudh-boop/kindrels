@@ -19,7 +19,7 @@ import type { ScreenCtx, ScreenView } from '../host';
 import { kindrelName, NICKNAME_MAX } from '../model';
 import { st } from '../strings';
 import { facts, regionMark, subhead } from '../widgets';
-import { edgeChecks } from './common';
+import { edgeChecks, epText } from './common';
 import { combosTab, movesTab } from './moves';
 import { talentsTab } from './talents';
 
@@ -100,8 +100,8 @@ function overviewTab(ctx: ScreenCtx, k: Kindrel): HTMLElement {
         subhead(st('kindrel.progress')),
         bar({ kind: 'xp', value: k.xpInLevel, max: xpToNext(k.level), numbers: true }),
         form.evolutions.length
-          ? bar({ kind: 'ep', value: k.ep, max: nextEp, numbers: true })
-          : h('p', { class: 'kr-muted' }, st('evo.final', { ep: k.ep })),
+          ? bar({ kind: 'ep', value: epText(k.ep), max: nextEp, numbers: true })
+          : h('p', { class: 'kr-muted' }, st('evo.final', { ep: epText(k.ep) })),
         facts([
           [
             st('kindrel.held'),
