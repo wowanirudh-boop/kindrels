@@ -41,6 +41,22 @@ Other rows: tier 4 with a random team is 63–80% for the halls and Kael, and 37
 - First pass, my own harness (tier 1 masher with Calls; random team for both): 2 of 9 met both targets. Notes in git history.
 - The integrator's convention (tier 4 counter-picks; a masher without Calls or items) moved most leaders inside the targets once they were made stronger.
 
+## DIFFICULTY's engine merged (integ-w38 @ c072c45e)
+
+The builder now reads `difficulties`. Changes for its checks:
+
+- **Alternates moved off plan members** (`v076.test.ts`: a plan member is the lead, a win condition, or any member whose authored moves carry a plan key move; it must be fielded on every difficulty):
+  - Kessel: the key moves are now Jagged Ground, Bulwark Plating and Quicksand Trap. Plate Up was on nearly every member, and the plan's real pieces are the hazards and Barrier. Furlcoil's slot is now non-plan.
+  - Fenk: the key moves are now Venom Dose, Hold Fast and Purge Draught. The alternate (eonfern) moved from sumpcrawl's slot to tongpinch's.
+  - Kael: the alternate (jamkit, jamlodge) moved from sablepinch's slot (Goad, Quicksand Trap) to lodestride's.
+  - The Marrows: the orbwade-slot alternate was dropped. Every non-plan slot there is already at least as strong as the cap-safe support option, so one alternate remains (tuskfloe → twigwader).
+  - No alternate carries a plan key move: zoltpillar without Jagged Ground, eonfern without Hold Fast, twigwader without Rain Chant, spurbrawl and shockbarb without Iron Stance (Battle Cry still sets them up).
+- **Tests on each difficulty's team.** `leader-plans.test.ts` checks move legality on Normal and Hard, and equipped moves on Normal: on Hard the builder may evolve a non-plan member, as DIFFICULTY's STATUS says. The stage test builds Normal's team. Both use `fieldedOn`, the content-side twin of `teamOnDifficulty`.
+- **`hall-master-ladder.test.ts`** compared built teams with `team.members.length` and sliced authored members. Two cases now use `teamOnDifficulty(master, ctx.difficulty)`, which DIFFICULTY's STATUS asks region tests to use. Same strictness; it only stops counting an alternate and its twin twice. Iron Capital is unpinned there.
+- `npx vitest run tests/sim` passes on the merged tree (253 files, 4495 tests).
+
+**Open: Hard and Master trainer counts.** DIFFICULTY's content-only table asks Iron Capital for **16 new Hard trainers** and **28 new Master trainers**, all before hall 1 (metal): its ace rises 270 → 284 on Hard and → 297 on Master, and the content-only arrival is 268 and 270. The five Hard/Master trainers placed before halls 4–7 cover the later halls, not hall 1. Placing 16 to 28 trainers before the first hall is a larger content and design question (Cinder Gate to Foundry Ward is a short walk), so it is not done here. Iron Capital's Hard and Master content-only cases stay in no-grind's `MISSES`.
+
 ## Hard and Master (GDD v0.76, integ-w38 @ 4a7f31c5)
 
 Casual and Normal keep their teams; Hard and Master get stronger Kindrels and more trainers. Authored with the v0.76 contract (`difficulties` on members and trainers). Iron Capital is advanced, so its masters already field eight (item 2 skipped).
