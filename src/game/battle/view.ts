@@ -11,8 +11,10 @@ import type {
   BattleEvent,
   BattleResult,
   BattleSetup,
+  PublicKindrelView,
   SideId,
   SideSetup,
+  SideView,
 } from '../../contracts/battle';
 import type { CallId, FormId, ItemId, KindrelUid, MoveId, TypeId } from '../../contracts/ids';
 import type { Unsubscribe } from '../../contracts/input';
@@ -37,6 +39,8 @@ import { playGrowth } from './growth';
 import { BattleHud } from './hud';
 import { PLAYER_CONTROLLER } from './launcher';
 import { type BattleLayout, battleLayout } from './layout';
+import { NOTE_MS, showBattleNote } from './notes';
+import { catchChance, foeTarget, runOdds } from './odds';
 import type { OptionContext } from './options';
 import { portraitTrainers } from './portrait';
 import { TrainerPortraits } from './portraitArt';
@@ -86,7 +90,20 @@ export interface BattleViewOptions {
    * (`BattleOutcome.grown`). The XP bars still fill over the field.
    */
   catchSummary?: boolean;
+  /** A practice catch (track FIX-GUIDANCE): the panel's highlight keeps the foe catchable. */
+  practice?: boolean;
+  /**
+   * A term's first-use line, once per save (track FIX-GUIDANCE, `../slice/glossary`): returns the
+   * line and marks it seen, or null when it has shown before. Without it no term notes show.
+   */
+  firstUse?: (term: string) => string | null;
 }
+
+/** Terms explained as a battle starts, in order; at most `START_TERMS` show per battle. */
+const START_TERM_ORDER = ['lead', 'stamina', 'calls', 'cp'] as const;
+const START_TERMS = 2;
+/** At most this many term notes on screen at once; a term not shown waits for a later battle. */
+const MAX_TERM_NOTES = 2;
 
 export interface BattleOutcome {
   result: BattleResult;
@@ -161,6 +178,18 @@ export class BattleView {
       learned: this.learned,
       nameOf: (uid) => this.roster.name(uid),
       ...(o.endChoices ? { endChoices: o.endChoices } : {}),
+      // Honest odds (track FIX-GUIDANCE): capture from the formula, Run from the engine's rule.
+      ...(o.features.capture
+        ? {
+            catchChance: (orbId: ItemId, foe: PublicKindrelView) => {
+              const target = foeTarget(o.setup, foe.uid);
+              return target ? catchChance(o.features, target, foe, orbId) : null;
+            },
+          }
+        : {}),
+      runOdds: (view: SideView) => runOdds(view, this.runFails()),
+      term: (id: string) => this.term(id),
+      ...(o.practice ? { practice: true } : {}),
     });
   }
 
@@ -231,6 +260,34 @@ export class BattleView {
     await portraits?.ready;
   }
 
+  /** Term notes shown in this battle (track FIX-GUIDANCE). */
+  private readonly termNotes: HTMLElement[] = [];
+
+  /** Shows a term's first-use note when it has not shown before and there is room. */
+  private term(id: string): boolean {
+    const live = this.termNotes.filter((el) => el.isConnected);
+    if (!this.o.firstUse || live.length >= MAX_TERM_NOTES) return false;
+    const line = this.o.firstUse(id);
+    if (!line) return false;
+    this.termNotes.push(showBattleNote(line, { kind: 'term', term: id, ms: NOTE_MS }));
+    return true;
+  }
+
+  /** The terms a battle opens with: the lead, stamina, then Calls and CP (not in a practice catch). */
+  private startTerms(): void {
+    if (this.o.practice) return;
+    let shown = 0;
+    for (const id of START_TERM_ORDER) {
+      if (shown >= START_TERMS) break;
+      if (this.term(id)) shown++;
+    }
+  }
+
+  /** The player's failed Run tries so far (each raises the next try's chance; `runRun`). */
+  private runFails(): number {
+    return this.events.filter((e) => e.kind === 'run' && e.side === 0 && !e.escaped).length;
+  }
+
   /** Bookkeeping the view needs from events: the bag, combo recovery and learned matchups. */
   private observe(events: readonly BattleEvent[]): void {
     this.comboMemory.observe(events);
@@ -269,6 +326,7 @@ export class BattleView {
   async run(): Promise<BattleOutcome> {
     await this.mount();
     gameAudio().battleStart(this.o.setup.kind);
+    this.startTerms();
     let step: Step = this.driver.start();
     for (;;) {
       this.panel.idle();
@@ -328,6 +386,7 @@ export class BattleView {
   }
 
   dispose(): void {
+    for (const el of this.termNotes) el.remove();
     gameAudio().battleLeave();
     for (const u of this.unsubs) u();
     this.unsubs = [];

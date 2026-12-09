@@ -13,15 +13,17 @@
 import type {
   BattleData,
   BattleResult,
+  PublicKindrelView,
   ReplacementRequest,
   SideView,
   SlotRef,
   TurnCommand,
 } from '../../contracts/battle';
-import type { KindrelUid, TypeId } from '../../contracts/ids';
+import type { ItemId, KindrelUid, MoveId, TypeId } from '../../contracts/ids';
 import type { Settings } from '../../contracts/ui';
 import { switchBlockFromView } from '../../engine/battle/core';
 import { effectiveness } from '../../engine/battle/types';
+import { CAPTURE_LOW_HP_SHARE } from '../../engine/progression/capture/odds';
 import { ConfirmBurst } from '../ui/kit/burst';
 import { pips } from '../ui/kit/display';
 import { h } from '../ui/kit/dom';
@@ -32,6 +34,7 @@ import { typeChip } from '../ui/types/chip';
 import { TYPE_STYLES } from '../ui/types/typeStyle';
 import { combineHints, defaultMoveId, type HintKind } from './hints';
 import type { BattleHud } from './hud';
+import { catchBand, gentleMoveId, pct, type RunOdds } from './odds';
 import { type CommandOption, slotLabel, switchLimitReason, type TargetChoice } from './options';
 import type { BattleScene } from './scene';
 import { bt } from './strings';
@@ -51,6 +54,20 @@ export interface PanelDeps {
   nameOf(uid: KindrelUid, formId: string): string;
   /** The end panel: the fixture's replay choices (default), or one Continue button (the game). */
   endChoices?: 'fixture' | 'continue';
+  /**
+   * One throw's chance (0–1) of an orb on a foe, from the capture formula (track FIX-GUIDANCE);
+   * null when the orb cannot be used on it. Without it the label falls back to HP and status.
+   */
+  catchChance?(orbId: ItemId, foe: PublicKindrelView): number | null;
+  /** The Run button's odds now (track FIX-GUIDANCE); without it Run shows none. */
+  runOdds?(view: SideView): RunOdds;
+  /**
+   * A practice catch (the regional welcome; track FIX-GUIDANCE): the Fight list opens on the
+   * move least likely to knock the foe out, and the commands open on Capture once it is weakened.
+   */
+  practice?: boolean;
+  /** A term shows up on the panel (track FIX-GUIDANCE): its first-use note, once per save. */
+  term?(id: string): void;
 }
 
 type Mode =
@@ -526,7 +543,7 @@ export class CommandPanel {
         ? h('span', {}, bt('cmd.priority', { p: o.priority > 0 ? `+${o.priority}` : `${o.priority}` }))
         : null,
       o.targets.kind === 'none' && o.targets.note ? h('span', {}, o.targets.note) : null,
-      o.group === 'capture' ? this.catchHint() : null,
+      o.group === 'capture' ? this.catchHint(o.itemId) : null,
       // Items, orbs, Rest, Strain and Calls explain themselves (UX1); moves use the ticker line.
       !o.moveId && (o.info ?? this.callInfo(o))
         ? h('span', { class: 'kb-opt__info' }, (o.info ?? this.callInfo(o)) as string)
@@ -539,21 +556,65 @@ export class CommandPanel {
    * full HP with no feedback): the foe's HP and status, the terms of the capture odds
    * (src/engine/progression/capture/odds.ts) the screen shows. Null with no single live foe.
    */
-  private catchHint(): HTMLElement | null {
+  private catchHint(orbId?: ItemId): HTMLElement | null {
     const foes = this.builder?.view.foe.active.filter((f) => f && f.hpPct > 0) ?? [];
     const foe = foes.length === 1 ? foes[0] : undefined;
     if (!foe) return null;
-    const statusBonus = foe.status !== null;
-    const kind =
-      foe.hpPct <= 30 || (statusBonus && foe.hpPct <= 60)
-        ? 'good'
-        : foe.hpPct <= 60 || statusBonus
-          ? 'fair'
-          : 'low';
+    const p = this.catchChanceOf(foe, orbId);
+    if (p === null) return null;
+    const kind = catchBand(p);
+    // "Weaken it more" only while weakening still helps (above the low-HP share).
+    const text =
+      kind === 'low' && foe.hpPct <= CAPTURE_LOW_HP_SHARE * 100
+        ? bt('catch.lowWeak', { pct: pct(p) })
+        : bt(`catch.${kind}`, { pct: pct(p) });
     return h(
       'span',
-      { class: `kb-opt__catch kb-opt__catch--${kind}`, dataset: { catch: kind } },
-      bt(`catch.${kind}`),
+      {
+        class: `kb-opt__catch kb-opt__catch--${kind}`,
+        dataset: { catch: kind, catchPct: String(pct(p)) },
+      },
+      text,
+    );
+  }
+
+  /**
+   * One throw's chance on the foe: of `orbId`, or of the best usable orb in the bag (the Capture
+   * button), from the capture formula; null when the battle gives no odds.
+   */
+  private catchChanceOf(foe: PublicKindrelView, orbId?: ItemId): number | null {
+    const b = this.builder;
+    if (!b || !this.d.catchChance) return null;
+    const orbs = orbId
+      ? [orbId]
+      : b
+          .options(0, 'capture')
+          .filter((o) => !o.disabledReason && o.itemId)
+          .map((o) => o.itemId as ItemId);
+    let best: number | null = null;
+    for (const id of orbs) {
+      const p = this.d.catchChance(id, foe);
+      if (p !== null && (best === null || p > best)) best = p;
+    }
+    return best;
+  }
+
+  /** True when the single live foe is at or under half HP (a practice catch's cue to throw). */
+  private foeWeakened(): boolean {
+    const foes = this.builder?.view.foe.active.filter((f) => f && f.hpPct > 0) ?? [];
+    return foes.length === 1 && (foes[0]?.hpPct ?? 100) <= 50;
+  }
+
+  /** The Run button's odds line (track FIX-GUIDANCE), or null. */
+  private runHint(): HTMLElement | null {
+    const b = this.builder;
+    if (!b || !this.d.runOdds) return null;
+    const r = this.d.runOdds(b.view);
+    const sure = r.faster || r.pct >= 100;
+    return h(
+      'span',
+      { class: 'kb-opt__catch', dataset: { run: sure ? '100' : String(r.pct) } },
+      sure ? bt('run.faster') : bt('run.odds', { pct: r.pct }),
     );
   }
 
@@ -650,6 +711,10 @@ export class CommandPanel {
     const bagReason = bagButtonReason(b.ctx.rules.itemPolicy.kind, items);
     const capture = b.options(i, 'capture');
     const run = b.runOption();
+    // First-use notes for what this panel shows (track FIX-GUIDANCE).
+    if (switchReason?.includes('settling in')) this.d.term?.('settling');
+    if (capture.length) this.d.term?.('capture');
+    if (run) this.d.term?.('run');
     const calls = b.callOptions();
     const call = b.call();
     const cp = b.view.own.cp;
@@ -685,10 +750,16 @@ export class CommandPanel {
               ? { reason: bt('why.noOrbs') }
               : { meta: [this.catchHint()] }),
             chosen: kind === 'capture',
+            // A practice catch opens on Capture once the foe is weakened (track FIX-GUIDANCE).
+            initial: this.d.practice === true && this.foeWeakened(),
           })
         : null,
       run
-        ? this.btn(bt('cmd.run'), () => this.pickOption(i, run, self), { id: 'run', chosen: kind === 'run' })
+        ? this.btn(bt('cmd.run'), () => this.pickOption(i, run, self), {
+            id: 'run',
+            chosen: kind === 'run',
+            meta: [this.runHint()],
+          })
         : null,
       this.btn(bt('cmd.call'), () => this.go({ m: 'calls', from: self }), {
         id: 'call',
@@ -797,11 +868,29 @@ export class CommandPanel {
         const kind = this.cardHint(o.type, foeTypes)?.kind;
         return { id: o.id, power, ...(kind ? { kind } : {}), ...(o.group === 'rest' ? { rest: true } : {}) };
       });
+    if (this.d.practice) return this.gentleMove(i, candidates) ?? defaultMoveId(candidates, last);
     return defaultMoveId(candidates, last);
+  }
+
+  /**
+   * A practice catch's highlight (track FIX-GUIDANCE; speedrun-starwell: following the highlighted
+   * best move knocked the practice Kindrel out and failed the tutorial): the damaging Move least
+   * likely to knock the foe out, the hardest-hitting of those; undefined when nothing hurts.
+   */
+  private gentleMove(i: number, candidates: readonly { id: string; power: number }[]): string | undefined {
+    const b = this.builder as TurnBuilder;
+    const ids = new Set(candidates.filter((c) => c.power > 0).map((c) => c.id));
+    const moves = b
+      .options(i, 'fight')
+      .filter((o) => ids.has(o.id) && o.moveId)
+      .map((o) => ({ id: o.id, moveId: o.moveId as MoveId }));
+    return gentleMoveId(b.view, b.slotOf(i), moves, this.d.data);
   }
 
   private renderCalls(m: Extract<Mode, { m: 'calls' }>): HTMLElement[] {
     const b = this.builder as TurnBuilder;
+    this.d.term?.('calls');
+    this.d.term?.('cp');
     const current = b.call();
     const nodes: (HTMLElement | null)[] = [
       this.backBtn(),

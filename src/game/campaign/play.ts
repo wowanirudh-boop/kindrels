@@ -30,6 +30,15 @@ import { registerTrainers } from '../world/render/actors/stage';
 import { trainerInfo } from '../world/render/actors/trainerIndex';
 import { deskTriggers, registerDesk } from './desk';
 import { gradeHallWin, gradeLines, hallGradeFlag, hallTeamTop, recommendedLine } from './hallGrade';
+import { FIRST_CREST_EVOLVE_TIP } from './hallGuidance';
+import {
+  confirmShortHanded,
+  gameHallReadiness,
+  hallLobbyTriggers,
+  hallLossLines,
+  hallPreBattleLines,
+  registerHallLobby,
+} from './hallLobby';
 import { crestCount, crestName, hallDef, hallRefusal, hallsComplete, hallWonFlag } from './halls';
 import { allHabitats, allRegionQuests, hallOfTrainer as hallOf, regionPack, regionPacks } from './regions';
 import { registerTownLife } from './townlife';
@@ -72,6 +81,8 @@ export function campaignWorldInputs(db?: Pick<ContentDb, 'forms'>): CampaignWorl
       ...allRegionTriggers(),
       ...campaignTrainerTriggers(),
       ...championshipTriggers(),
+      // The hall lobby (track FIX-GUIDANCE).
+      ...hallLobbyTriggers(),
     ] as unknown as TriggerDef[],
     hubTriggers: (hub) => {
       const over = deskTriggers();
@@ -150,12 +161,16 @@ export function registerHallCommand(d: CampaignDeps): void {
     // The hall grade (owner decision v0.70): the master's ace, the recommended level, and the hall
     // team's top level as the battle starts.
     const masterAce = g.trainerTeamTop(hall.hallMasterId);
-    await ui.say(undefined, [recommendedLine(masterAce)]);
+    // The local-capture rule with the player's count, and the warning when short-handed (track
+    // FIX-GUIDANCE), said with the recommended level before the challenge.
+    await ui.say(undefined, [recommendedLine(masterAce), ...hallPreBattleLines(g, hall)]);
+    // Short-handed: say it plainly and offer to leave (track FIX-GUIDANCE).
+    if (!(await confirmShortHanded(gameHallReadiness(g, hall), ui))) return;
     await ui.say(speaker, master.intro);
     const teamTop = hallTeamTop(hall, g.party());
     const r = await s.trainerBattle(hall.hallMasterId, 'hall', hall.format);
     if (r !== 'won') {
-      await ui.say(speaker, ['Train and come back. The hall will be here.']);
+      await ui.say(speaker, hallLossLines(g, hall));
       return;
     }
     s.scripts.setFlag(hallWonFlag(hall.id), true);
@@ -169,6 +184,8 @@ export function registerHallCommand(d: CampaignDeps): void {
       ui.toast(walletDeltaText(before, g.marks()) ?? `+${graded.bonus} marks`);
     }
     await ui.say(undefined, gradeLines(graded));
+    // The first crest of the game: evolution, the biggest power jump (track FIX-GUIDANCE).
+    if (crestCount(g.flags.get()) === 1) await ui.say(undefined, [FIRST_CREST_EVOLVE_TIP]);
     await giveCrestManuals(d, speaker);
     if (hallsComplete(g.flags.get(), hall.regionId)) {
       const venue = regionPack(hall.regionId)?.def.venueArea;
@@ -309,6 +326,8 @@ export function registerCampaign(d: CampaignDeps): void {
   // The mending house coach (track ECON).
   registerTraining(d);
   registerChampionship(d);
+  // The hall lobby's card (track FIX-GUIDANCE).
+  registerHallLobby(d);
   // Town quests' "show a Kindrel" step (track TOWNLIFE-CORE).
   registerTownLife(d);
 }

@@ -40,6 +40,7 @@ import { ensureScreenStyles } from '../ui/screens/styles';
 import { typeChip } from '../ui/types/chip';
 import { formName } from './catalog';
 import type { SliceGame } from './game';
+import { glossaryEntries } from './glossary';
 import { createGuide, type GoalView, type Guide, isTouch as touchInUse } from './guide';
 import { MENU_ICONS, SLICE_MENU_CSS } from './menuStyles';
 import { optionsPanel } from './optionsPanel';
@@ -413,6 +414,19 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
     show('Quests', body, mainView);
   };
 
+  /** The glossary (track FIX-GUIDANCE): every game term the screens use, one line each. */
+  const glossaryView = () => {
+    const body = h(
+      'dl',
+      { class: 'kr-glossary', dataset: { slice: 'glossary-list' }, tabindex: '0' },
+      ...glossaryEntries().flatMap((t) => [
+        h('dt', { dataset: { term: t.id } }, t.term),
+        h('dd', {}, t.line),
+      ]),
+    );
+    show('Glossary', body, mainView);
+  };
+
   /** The type chart (UX1): attack types down the side, defending types across, as symbols. */
   const typeChartView = () => {
     const types = TYPE_IDS;
@@ -590,6 +604,7 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
       tile('map', 'Map', mapAreaName(area), MENU_ICONS.map, '#c99a1e', () => openScreen('map')),
       tile('quests', 'Quests', questsSummary(), MENU_ICONS.quests, '#a0522d', questsView),
       tile('types', 'Type chart', 'What beats what', MENU_ICONS.chart, '#8a5cc7', typeChartView),
+      tile('glossary', 'Glossary', 'EP, ST, CP, Calls…', MENU_ICONS.star, '#4f7c5a', glossaryView),
       tile(
         'options',
         'Options',
