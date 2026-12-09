@@ -10,6 +10,7 @@ import type { RelLevel } from '../../../../src/contracts/bands';
 import type { ClassId } from '../../../../src/contracts/ids';
 import type { TrainerDef } from '../../../../src/contracts/trainer';
 import { type AiProfile, CLASS, type MemberSpec, spot, type TrainerSpot, trainer } from './common';
+import { IRON_CAPITAL_ROUTE_TAGS } from './route-tags';
 
 /** One area's trainer placement: story position and band position for everyone in it. */
 export interface AreaPlacement {
@@ -578,6 +579,9 @@ export const IRON_CAPITAL_ROUTE_TRAINERS: readonly TrainerDef[] = IRON_CAPITAL_T
       intro: t.intro,
       defeat: t.defeat,
       ...(t.after ? { after: t.after } : {}),
+      ...(IRON_CAPITAL_ROUTE_TAGS[trainerIdOf(a.area, t.id)]
+        ? { plan: IRON_CAPITAL_ROUTE_TAGS[trainerIdOf(a.area, t.id)] }
+        : {}),
     }),
   ),
 );
