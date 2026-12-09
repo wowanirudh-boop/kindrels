@@ -106,8 +106,7 @@ const payWhen = (id: string, g: Giver, ready: FlagExpr, reminder: EventCmd[], p:
   ifCmd(ready, payCmds(id, g, p), reminder),
 ];
 
-function questDef(id: string, title: string, g: Giver, stages: SideQuestDef['stages']): SideQuestDef {
-  const giver = { area: g.area, npc: g.npc, speaker: g.speaker };
+function questDef(id: string, title: string, giver: Giver, stages: SideQuestDef['stages']): SideQuestDef {
   return { id: `${REGION}-${id}`, region: REGION, side: true, title, giver, stages };
 }
 
