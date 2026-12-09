@@ -14,6 +14,16 @@ Branch `claude/fix-movement`, from `main` c9126585. Source: the blind speedrun r
 
 **Later reports, same cause.** First Wilds: "stepping left into the elder from his right side did not interact until I approached from below. The sprite does not visibly turn". A one-frame tap toward a blocked tile was lost, so the player never turned to face the elder and Enter talked to nothing. Such a tap now turns the player in place (e2e test). Fjord: "walking by held keys was unreliable in my driver (timing)".
 
+- **Follow-up 2 (integrator, integ-w35 CI, `canopy-grapple.spec.ts` at the Highbough ladder head).**
+  - **The report.** The player ended at (22, 14) instead of (18, 13), twice, on one slow 1-worker run with 486b1a64. Two other runs passed. The artifact screenshot could not be fetched here (the network policy blocks the artifact host).
+  - **Hypothesis "busy flickers there": not confirmed.** A frame-by-frame trace of `busy()` through the climb and the plaza walk, at 1×, 6× and 20× CPU throttling, showed no busy frame. Highbough has no tile or area script at the ladder head, and the same trace at the Cradlewater → Stiltmoor seam showed none either.
+  - **What the CI log does show.** The test took 1.1 min, so `goTo`'s 24 rounds of 12 taps did not all go unanswered (that would take over 2 min). The player was moving. Ending on (22, 14), next to the target row, fits a back-and-forth (14 → 12 → 14) of two tiles per tap, the overshoot the spec's own comment reports from CI.
+  - **A race that produces two tiles per tap, which my fix made more likely.** A tap whose key-down and key-up fall between two frames is buffered. Until the next frame, `moving` read false, so a check waiting for `moving === false` could pass, read the old tile and tap again. The second tap then lands during the first step. It is now always kept, whereas the old 250 ms limit often dropped it on a slow runner.
+  - **Fixes.** The world test state's `moving` is now also true while a buffered tap waits for its step (at most one frame). The new check "right after a tap the world already reads as moving, before any frame has run" sends key-down and key-up in one task and reads at once. It fails against the old definition and passes on all three viewports.
+  - **Busy handling (question 2).** The per-frame reset no longer fires on any busy frame. A press made while the world is busy is dropped. A tap survives a busy spell of up to `BUSY_GRACE_MS` = 250 ms (a one-frame script or an autosave). A longer spell clears it (`MoveIntent.frame`, unit-tested).
+  - **New checks "a tap right after arriving somewhere is not eaten"** (three viewports): the first tap in Stiltmoor straight after the seam from Cradlewater, and the first tap at the Highbough ladder head straight after the climb (22, 14 → 22, 13).
+  - **Results.** Both existing movement specs are unchanged. `canopy-grapple.spec.ts` passes on all three viewports. The CI failure itself was not reproduced here, so whether this fixes it will only show on CI.
+
 **Not changed.** Single-key holds into a prop still stop. The sign and tree corridor near the Rootfall ranger post (canopy report J) is region layout, owned by TOWNLIFE.
 
 ## 2. Run: FIXED
