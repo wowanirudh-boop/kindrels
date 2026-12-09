@@ -32,3 +32,10 @@ Source: the blind speedrun reports on `claude/speedrun-canopy`, `claude/speedrun
 
 - Battle text has no hold-to-fast-forward (the battle's own text runs on the battle speed setting).
 - A "forget read dialogue" option in Options, if testers want the first-time experience again.
+
+## Verification (2026-12-09)
+
+- `npm run check`: pass (310 test files, 4,602 tests).
+- Desktop, full e2e suite: 223 passed, 31 skipped, 2 failed under load. Both passed when re-run alone: `npc-core.spec.ts` (its re-talk pause raised from 500 ms to 1,100 ms for the new 900 ms guard) and `battle.spec.ts` "motion minimal" (a timeout under load; the code it covers was not changed).
+- Phone portrait and landscape: the touched specs (`fixDialogue`, `growth`, `party8`, `play`, `fix3b`, `saveQuit`, `touch/*`): 52 passed, 12 skipped (desktop-only checks).
+- The full e2e suite was not run on the phone projects; CI covers that.
