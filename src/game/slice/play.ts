@@ -359,6 +359,8 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       hints: prefs.hints,
       switchOffer: prefs.switchOffer,
       learned: learnedMatchups,
+      // A region's practice catch (track FIX-GUIDANCE): the highlight keeps the foe catchable.
+      ...(battleTip !== null ? { practice: true } : {}),
       xp: new Map(
         g.party().map((k) => [k.uid as string, k.level >= LEVEL_CAP ? 1 : k.xpInLevel / xpToNext(k.level)]),
       ),

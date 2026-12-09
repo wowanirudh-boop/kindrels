@@ -11,8 +11,10 @@ import type {
   BattleEvent,
   BattleResult,
   BattleSetup,
+  PublicKindrelView,
   SideId,
   SideSetup,
+  SideView,
 } from '../../contracts/battle';
 import type { CallId, FormId, ItemId, KindrelUid, MoveId, TypeId } from '../../contracts/ids';
 import type { Unsubscribe } from '../../contracts/input';
@@ -37,6 +39,7 @@ import { playGrowth } from './growth';
 import { BattleHud } from './hud';
 import { PLAYER_CONTROLLER } from './launcher';
 import { type BattleLayout, battleLayout } from './layout';
+import { catchChance, foeTarget, runOdds } from './odds';
 import type { OptionContext } from './options';
 import { portraitTrainers } from './portrait';
 import { TrainerPortraits } from './portraitArt';
@@ -80,6 +83,8 @@ export interface BattleViewOptions {
   growth?: (result: BattleResult) => readonly GrowthEntry[];
   /** Ask the switch offer when the foe trainer sends in its next Kindrel (v0.64; default on). */
   switchOffer?: boolean;
+  /** A practice catch (track FIX-GUIDANCE): the panel's highlight keeps the foe catchable. */
+  practice?: boolean;
 }
 
 export interface BattleOutcome {
@@ -153,6 +158,17 @@ export class BattleView {
       learned: this.learned,
       nameOf: (uid) => this.roster.name(uid),
       ...(o.endChoices ? { endChoices: o.endChoices } : {}),
+      // Honest odds (track FIX-GUIDANCE): capture from the formula, Run from the engine's rule.
+      ...(o.features.capture
+        ? {
+            catchChance: (orbId: ItemId, foe: PublicKindrelView) => {
+              const target = foeTarget(o.setup, foe.uid);
+              return target ? catchChance(o.features, target, foe, orbId) : null;
+            },
+          }
+        : {}),
+      runOdds: (view: SideView) => runOdds(view, this.runFails()),
+      ...(o.practice ? { practice: true } : {}),
     });
   }
 
@@ -221,6 +237,11 @@ export class BattleView {
     });
     // The busts' looks come from the trainer data, loaded on demand; the intro waits for them.
     await portraits?.ready;
+  }
+
+  /** The player's failed Run tries so far (each raises the next try's chance; `runRun`). */
+  private runFails(): number {
+    return this.events.filter((e) => e.kind === 'run' && e.side === 0 && !e.escaped).length;
   }
 
   /** Bookkeeping the view needs from events: the bag, combo recovery and learned matchups. */
