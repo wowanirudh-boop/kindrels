@@ -102,11 +102,12 @@ corner; the farthest tile is within 110.
 `tests/sim/campaign/heal-coverage.test.ts`: Terrace's case unpinned (`it.fails` → `it`), green.
 `tests/sim/world/terrace-entry.test.ts` also lints the healers' lines.
 
-Shared tool fix: `tools/balance/naive.ts` `firstLeg().medicBefore` counted every placed trainer
-in any area with a roadside healer, so any region's late-route healer broke
-`tests/sim/balance/starwell-first-hall.test.ts` ("other regions have no route medic"). It now
-counts only the first leg's route trainers, which is what its doc comment and the Starwell test
-mean. Starwell's dune medic is still found; the other regions' first legs still have none.
+First-leg count (`tests/sim/balance/starwell-first-hall.test.ts`, base integ-w37 @ 5e41aaa3):
+Terrace's number is now 8, the trainers placed in the two healers' areas: Dustwind Plateau
+`te-dustwind-zora`, `te-dustwind-caspar`, `te-dustwind-leif`; Icefall Pass `te-icefall-frode`,
+`te-icefall-alba`, `te-icefall-vasil`, and the Continuum's `te-continuum-brenn` and
+`te-continuum-tove`. None is on Terrace's first leg (Stepvale, Barley Terraces, Broken Aqueduct,
+Saltstair), so the first hall's balance numbers do not move.
 
 Pre-existing, not this track's: `tests/sim/no-grind/no-grind.test.ts` ("Masterful at 42 of
 47") fails on `claude/integ-w37` @ b589d2f3 itself (41 of 42), with or without these changes.

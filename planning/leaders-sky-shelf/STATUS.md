@@ -33,7 +33,39 @@ because this track uses its `TrainerPlan` contract and skill-gap harness). Plan:
   `skill-gap.test.ts` (owner targets, CI-sized), `tests/e2e/world/sky-shelf-trials.spec.ts`
   (talk to the Starstone guide, wrong answer explained, all three projects).
 
-## Hall masters on the v0.72 ladder: 3, 3, 6, 6, 8 (branch at integ-w37 00d327fb, incl. 690699d0)
+## Hall masters at eight again (owner decision GDD v0.74; branch at integ-w37 4a1aae88)
+
+v0.74: the advanced regions field eight at every hall. The v0.72 trim (3, 3, 6, 6, 8) is undone by
+restoring the v0.71 eights (commit 5d9664d2; see the members table in the superseded v0.71 section
+below). Re-checked on current integ-w37: Sky Shelf overlap 68 (baseline 69, unchanged), no family
+over its cap; levels, leads, win conditions and key pieces unchanged; nothing tuned.
+
+- **Shared check:** LEADERS-CORE's `tests/sim/trainers/hall-master-ladder.test.ts` still expects the
+  v0.72 ladder (3, 3, 6, 6, 8) for every region; the advanced-region eight is **not on integ-w37 yet**.
+  Sky Shelf is pinned in its `PINNED`. The region's own `trainers.test.ts` checks [8, 8, 8, 8, 8] exactly.
+  Unpin Sky Shelf once the shared check gives advanced regions eight.
+
+**Re-measured** (party-8 convention, k = 5, 30 battles, seed 20261209), identical to v0.71:
+
+| Master | masher (random 8) | tier 4 (counter 8) | curve expert (8, tier 3) |
+|---|---:|---:|---:|
+| Orla (hall 1) | **0.10** (≤ 0.50) | **1.00** (≥ 0.80) | 0.67 ✗ |
+| Ilka | **0.03** | **0.97** | 0.20 ✗ |
+| Aldo | **0.00** | 0.00 ✗ | 0.07 ✗ |
+| Marit | **0.00** | 0.03 ✗ | 0.00 ✗ |
+| Wyn | **0.03** | 0.08 ✗ | 0.23 ✗ |
+| Liesl, Strand, Brask, Aurel | 0.50, 0.77, 0.80, 0.33 ✗ | **1.00** | — |
+
+Pins in `skill-gap.test.ts` are back to the v0.71 set: masher misses only for the bosses and the
+champion; tier 4 misses at Aldo, Marit and Wyn; the curve band misses at all five halls.
+
+- **no-grind:** Sky Shelf's five halls all arrive Masterful (grade 3). The game-wide count is 41 of 47,
+  under the test's 42; integ-w37 alone gives the same 41 (the Starwell regression NO-GRIND is fixing),
+  so it is not from this region. `tests/sim/no-grind/no-grind.test.ts` fails on that one assertion.
+- `npm run check`: 354 of 355 files green; the only failure is that no-grind assertion.
+  `sky-shelf-trials.spec.ts` after `npm run build:e2e`: 3 of 3 passed on all three projects.
+
+## Superseded: hall masters on the v0.72 ladder: 3, 3, 6, 6, 8 (branch at integ-w37 00d327fb, incl. 690699d0)
 
 The v0.71 eights were trimmed to the owner's ladder. Each plan keeps its lead, win condition and
 key pieces; levels unchanged; no member added beyond the ladder:

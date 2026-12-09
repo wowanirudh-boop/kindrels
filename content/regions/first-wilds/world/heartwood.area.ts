@@ -83,6 +83,8 @@ export const AREA = defineArea({
     pickup(58, 7, 'summit-orb', { qty: 2, hidden: true }),
     // Track TOWNLIFE-first-wilds: the route event.
     { kind: 'npc', id: 'heartwood-straggler', x: 14, y: 12, facing: 'up' },
+    // Roadside healer (owner decision v0.73): heals, never a wake-up point.
+    { kind: 'npc', id: 'heartwood-root-warden', x: 31, y: 4, facing: 'left' },
   ],
   habitats: [
     { habitatId: 'heartwood-pools', rect: [8, 5, 12, 7] },
