@@ -1563,6 +1563,38 @@ export const FIRST_WILDS_TOWNLIFE_FOLK: readonly TownTrigger[] = [
     ['Canopy Orbs catch best under the big trees.'],
   ]),
 
+  // Roadside healers (owner decision v0.73): `T.healFolk` heals but never sets the wake-up
+  // point. One per long stretch: the cairn covers Cinderfall Road, the First Nest and the west
+  // of Dawnstep Plain; the root warden covers Heartwood and the Origin Tree.
+  T.healFolk(
+    'cinderfall-road',
+    'cinderfall-cairn-medic',
+    'Cairn medic Esme',
+    ['The Order keeps a kettle by the cairn for climbers.', 'Sit. Your Kindrels first, then you.'],
+    ['Rested. The nest is up the rope-holds, north.', 'Emberroot’s mending house is back west.'],
+  ),
+  T.healFolk(
+    'glacier-steps',
+    'glacier-steps-hut-nurse',
+    'Ice-hut nurse Liv',
+    ['Cold gets into a Kindrel faster than you’d think.', 'Come by the stove a moment.'],
+    ['Warm again. Mirror Lake’s mending house is down the path, south.'],
+  ),
+  T.healFolk(
+    'fossil-cliffs',
+    'fossil-cliffs-camp-medic',
+    'Dig-camp medic Tomas',
+    ['The warden’s dig camp patches up anyone who climbs this far.', 'Hold still.'],
+    ['Done. Stonecircle is the nearest mending house, back north.'],
+  ),
+  T.healFolk(
+    'heartwood',
+    'heartwood-root-warden',
+    'Root warden Orrin',
+    ['The Order keeps a rest under these roots for travellers.', 'Let me see your team.'],
+    ['All mended. The Origin Tree is north; Rootgather rests you too.'],
+  ),
+
   // Route events: people the region's trouble has put on the road.
   T.folk(
     'dawnstep-plain',

@@ -29,7 +29,7 @@ Baseline (this track's harness, 8 runs per cell, band level; masher = AI tier 1,
 
 ## The plans
 
-**v0.72 (owner decision 2026-12-09): masters field 3, 3, 6, 6, 8 in hall order** (replacing v0.71's eight). The current teams are listed in STATUS.md; the descriptions below are the plans' fuller pre-v0.71 teams.
+**v0.74 (owner decision 2026-12-09): advanced regions, First Wilds among them, field eight at every hall.** The teams below are the pre-v0.71 cores; the members added to reach eight, and their roles, are in STATUS.md.
 
 Archetypes in First Wilds: status stall, entry hazards, speed control, weather, set-up sweeper (the halls), layered doctrine (the faction boss) and pivot-and-Calls (the champion). No two halls share a plan. Across the eight regions, the other LEADERS tracks pick their own; this region covers five of the owner's list for halls, and the finale and the champion add pivoting, Calls and doubles synergy. Each plan is written so today's AI plays it: four authored moves per member (only moves the form learns by its level), an AI profile that values the plan's moves, and lower levels than before where the plan carries the threat.
 

@@ -12,6 +12,12 @@ Owner decision 2026-12-09 ("1+2"): the game is skill-based. Every hall master, r
 - Milestone 5 (route tier, plan tags, repetition check, Master escalation, switching): `6942208c`.
 - Milestone 5 and the champion plan core, rebased onto `claude/integ-w33`, with the fixes above: branch `claude/leaders-core-w33`.
 
+## Advanced regions field eight at every hall (owner decision v0.74; on integ-w37 @ 4a1aae88)
+
+- `hallMasterTeamSize(position, tier)`: `'advanced'` gives 8 at every hall (`ADVANCED_HALL_MASTER_TEAM`); `'standard'` (the default) gives the 3, 3, 6, 6, 8, 8 ladder. The ladder test passes `pack.def.tier`.
+- `hall-master-ladder.test.ts` re-pins **sky-shelf** and **first-wilds** (iron-capital was still pinned). Their masters follow the ladder today and must go back to eight. Those tracks unpin. Pinned now: terrace, fjord, sky-shelf, iron-capital, first-wilds.
+- The v0.73 masher exemption stays keyed on a built team of three, so it now applies only to the standard regions' halls 1–2. The Sky Shelf and First Wilds hall 1–2 masher rows listed below become targeted again once those masters field eight.
+
 ## Easy openers at halls 1–2 (owner decision v0.73; on integ-w37 @ 45b33e60)
 
 The masher target does not apply to a three-member master. The tier-4 target still does.

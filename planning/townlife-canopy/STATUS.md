@@ -88,6 +88,29 @@ Economy: every reward is a shop good, which cannot be sold back, so no sale cap 
 manual, none of `CREST_MANUALS`. The fetch quest's fossil is a find (sellable), but the giver
 takes it back, so the quest adds none to the economy.
 
+## Roadside healer (owner decision v0.73)
+
+Merged `claude/integ-w37` (b589d2f3, then 5e41aaa3), which keeps Highbough's plank walker at (24, 13). Canopy had
+two long stretches (more than `LONG_STRETCH_STEPS` = 110 steps from any heal): Broadgrass
+Savanna (132 steps, 642 tiles over) and Fernroot Trail's east end (117 steps, 47 tiles over).
+One roadside healer covers both: **Drovers' medic Hesper** at the drovers' camp on the savanna
+(22, 12), beside the drover and the camp sign, on the dry ground north of the four-tile road (not
+on wild grass, not on a lane). `T.healFolk`, so she heals but is never a wake-up point. With her,
+the savanna's worst tile is 49 steps and Fernroot's 76; Canopy's worst route tile anywhere is
+104. Canopy's case in `tests/sim/campaign/heal-coverage.test.ts` is unpinned (`it.fails` → `it`).
+I tried candidate spots along the road first, in a throwaway test against the same measure; any
+one of them fixed both stretches, so one healer is the minimum.
+
+`tests/sim/balance/starwell-first-hall.test.ts` (integrator's per-region count, base
+`claude/integ-w37` 5e41aaa3): Canopy is now **4**. The count is the route trainers in an area with a
+roadside healer, and Hesper shares Broadgrass Savanna with four: the savanna herder, kite-flyer,
+wrestler and burner. All four come after Rootfall's hall, so none of them is on Canopy's first
+leg, and the first-leg numbers do not move. The test also checks that by name (the four ids, and
+no first-leg trainer among them).
+
+`npm run check` after merging 5e41aaa3: pass, 356 files, 5788 passed, 47 expected fail, 14
+skipped (the no-grind failure seen on b589d2f3 is fixed on the new base).
+
 ## Needs from CORE
 
 Written before TOWNLIFE-CORE landed. Its HOWTO (`planning/townlife-core/HOWTO.md`) now covers

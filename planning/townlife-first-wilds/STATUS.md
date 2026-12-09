@@ -76,6 +76,32 @@ Economy: healing items and one held item each; no crest manual, no catalyst, no 
 (`trainers/quests.ts`), unplaced, battled from the quest NPC's script, band [100, 140] at
 story 60 like Cinderfall Road's trainers.
 
+## Roadside healers (owner decision GDD v0.73)
+
+Merged `claude/integ-w37` (b589d2f, a fast-forward). Four roadside healers (`T.healFolk`: they
+heal, never set the wake-up point), each beside a path at a rest spot, off grass and single lanes:
+
+| Healer | Where | Covers |
+|---|---|---|
+| Cairn medic Esme | Cinderfall Road (32, 10), by the cairn at the foot of the climb | Cinderfall Road (130 → 53 steps), the First Nest (162 → 77), Dawnstep Plain (120 → 86) |
+| Ice-hut nurse Liv | Glacier Steps (28, 17), on the tarn shore | Glacier Steps (178 → 44) |
+| Dig-camp medic Tomas | Fossil Cliffs (10, 11), by the warden's dig camp | Fossil Cliffs (138 → 55) |
+| Root warden Orrin | Heartwood (31, 4), beside the path north to the Origin Tree | Heartwood (120 → 61), the Origin Tree (133 → 51) |
+
+Worst route tile in the region now: 96 steps (Rimewind Pass), against the limit of 110. Glacier
+Steps, the Fossil Cliffs and the forest end are too far apart to share a healer, so four is the
+fewest. First Wilds' case in `tests/sim/campaign/heal-coverage.test.ts` is unpinned
+(`it.fails` → `it`) and passes.
+
+Checks on this tree: `npm run check` has one failure, and it is not this track's:
+`tests/sim/no-grind/no-grind.test.ts` › "brings the hall team to every hall … (never
+Overpowered)" expects 42 Masterful arrivals of 47 and gets 41. It fails the same way on the
+integrator's base `b589d2f3` without this change (checked in a clean worktree). All five First
+Wilds halls are Masterful (grade 3); the halls short of it are Tidewater's, Terrace's and
+Starwell's. Left as is for the integrator: never loosen an assertion. Everything else passes
+(356 files, 5781 tests). Region e2e on all three projects: 54 passed, 42 skipped (desktop-only
+specs on the phone projects), 0 failed.
+
 ## TOWNLIFE-CORE merged
 
 `claude/townlife-core` (625082d) is merged in. Every quest definition carries its `giver`; the

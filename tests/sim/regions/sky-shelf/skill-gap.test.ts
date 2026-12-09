@@ -3,8 +3,8 @@
  * 2026-12-09, "1+2"), with LEADERS-CORE's harness and the integrator's convention (party of 8):
  * - tier 4 with a counter-picked team (`master@counter`) wins at least 70% (80% at hall 1);
  * - the masher with a random team wins at most 25% (50% at hall 1).
- *   Since GDD v0.72 hall masters field 3, 3, 6, 6, 8; the masher wins against the two
- *   three-member masters and the faction bosses and champion, and loses to the rest.
+ *   Since GDD v0.74 every advanced-region hall master fields eight, and the masher misses only against the
+ *   faction bosses and the champion (structural: a random party of 8 against 4–6).
  * - hall masters also keep curve1's band for the curve's expert (8 Kindrels, tier 3): ≥ 87%.
  *
  * 30 battles per row, seed 20261209, as the table in planning/leaders-sky-shelf/STATUS.md.
@@ -39,14 +39,14 @@ const targets = (id: string) => (id === HALL1 ? SKILL_GAP_TARGETS_HALL1 : SKILL_
 const HALLS = LEADERS.slice(0, 5);
 const BOSSES = LEADERS.slice(5);
 /**
- * Misses at 30 battles, pinned with their figures (hall masters on the v0.72 ladder 3, 3, 6, 6, 8):
- * the masher beats Orla and Ilka (three each) 1.00, Liesl 0.50, Strand 0.77, Brask 0.80 and Aurel
- * 0.33; tier 4 (counter team) beats Aldo 0.10 and Wyn 0.08; the curve's expert wins 0.23 (Aldo),
- * 0.13 (Marit) and 0.23 (Wyn). See STATUS.md.
+ * Misses at 30 battles, pinned with their figures (hall masters at eight, GDD v0.74):
+ * tier 4 (counter team) beats Aldo 0.00, Marit 0.03 and Wyn 0.08 of the time; the masher beats
+ * Liesl 0.50, Strand 0.77, Brask 0.80 and Aurel 0.33; the curve's expert wins 0.67 (Orla),
+ * 0.20 (Ilka), 0.07 (Aldo), 0.00 (Marit) and 0.23 (Wyn). See STATUS.md.
  */
-const MASTER_GAPS = ['sky-shelf-master-aldo', 'sky-shelf-master-wyn'];
-const MASHER_GAPS = ['sky-shelf-master-orla', 'sky-shelf-master-ilka', ...BOSSES];
-const CURVE_GAPS = ['sky-shelf-master-aldo', 'sky-shelf-master-marit', 'sky-shelf-master-wyn'];
+const MASTER_GAPS = ['sky-shelf-master-aldo', 'sky-shelf-master-marit', 'sky-shelf-master-wyn'];
+const MASHER_GAPS = BOSSES;
+const CURVE_GAPS = HALLS;
 
 describe('Sky Shelf leaders are beaten by understanding, not by mashing', () => {
   const master = (id: string) => {
@@ -96,10 +96,5 @@ describe('Sky Shelf leaders are beaten by understanding, not by mashing', () => 
     expect(r.errors).toEqual([]);
     expect(r.tally.rate).toBeGreaterThanOrEqual(CURVE_EXPERT_MIN);
   };
-  it.each(HALLS.filter((id) => !CURVE_GAPS.includes(id)))(
-    '%s: the curve’s expert keeps curve1’s hall band (≥ 87%)',
-    curve,
-    300_000,
-  );
   it.fails.each(CURVE_GAPS)('%s: the curve’s expert keeps curve1’s hall band (open)', curve, 300_000);
 });

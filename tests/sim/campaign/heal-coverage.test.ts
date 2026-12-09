@@ -54,19 +54,16 @@ describe('heal coverage on routes (owner decision v0.73)', () => {
   // Each TOWNLIFE region track unpins its own line once its roadside healers are placed.
   it('tidewater: no route tile is a long walk from a heal', () =>
     expect(longStretches('tidewater')).toEqual([]));
-  it.fails('terrace: no route tile is a long walk from a heal', () =>
-    expect(longStretches('terrace')).toEqual([]));
-  it.fails('starwell: no route tile is a long walk from a heal', () =>
+  it('terrace: no route tile is a long walk from a heal', () => expect(longStretches('terrace')).toEqual([]));
+  it('starwell: no route tile is a long walk from a heal', () =>
     expect(longStretches('starwell')).toEqual([]));
-  it.fails('fjord: no route tile is a long walk from a heal', () =>
-    expect(longStretches('fjord')).toEqual([]));
-  it.fails('canopy: no route tile is a long walk from a heal', () =>
-    expect(longStretches('canopy')).toEqual([]));
-  it.fails('sky-shelf: no route tile is a long walk from a heal', () =>
+  it('fjord: no route tile is a long walk from a heal', () => expect(longStretches('fjord')).toEqual([]));
+  it('canopy: no route tile is a long walk from a heal', () => expect(longStretches('canopy')).toEqual([]));
+  it('sky-shelf: no route tile is a long walk from a heal', () =>
     expect(longStretches('sky-shelf')).toEqual([]));
-  it.fails('iron-capital: no route tile is a long walk from a heal', () =>
+  it('iron-capital: no route tile is a long walk from a heal', () =>
     expect(longStretches('iron-capital')).toEqual([]));
-  it.fails('first-wilds: no route tile is a long walk from a heal', () =>
+  it('first-wilds: no route tile is a long walk from a heal', () =>
     expect(longStretches('first-wilds')).toEqual([]));
 });
 
