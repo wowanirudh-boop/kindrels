@@ -251,7 +251,13 @@ function trainerSide(
     ...(team.classId !== undefined ? { classId: team.classId } : {}),
   };
   const agent = () =>
-    createAiAgent(controller, { tier: aiTier, data: g.data, profile: def.aiProfile, forms: g.db.forms });
+    createAiAgent(controller, {
+      tier: aiTier,
+      data: g.data,
+      profile: def.aiProfile,
+      forms: g.db.forms,
+      ...(def.plan ? { plan: def.plan } : {}),
+    });
   return { side, agent };
 }
 

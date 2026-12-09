@@ -8,6 +8,7 @@ import type {
   AreaId,
   CallId,
   ClassId,
+  ComboId,
   CrestId,
   FactionId,
   FamilyId,
@@ -71,6 +72,79 @@ export interface TeamTemplate {
   archetype?: string;
 }
 
+/**
+ * The game plans a named trainer can run (owner decision 2026-12-09, "1+2": every hall master,
+ * rival, faction leader, councillor and champion plays a distinct, readable plan, and the hall's
+ * trial teaches the counter).
+ * - weather: the lead sets weather, the team abuses it, the setter comes back to renew it;
+ * - terrain: the same with a terrain;
+ * - hazards: the lead lays entry hazards and the team forces switches;
+ * - setupSweeper: the win condition raises its stats when it is safe, then sweeps;
+ * - stall: status, recovery and guarding wear the player down;
+ * - doublesSynergy: two partners cover each other (guard an ally, cooperative combos, Coordinate);
+ * - speedControl: tailwind-like side conditions, paralysis and Speed drops let the team move first;
+ * - pivot: Withdraw switches keep the right Kindrel in front and preserve the win condition;
+ * - callDriven: Calls are part of the plan, not a habit;
+ * - combo: the team builds toward its combos.
+ */
+export const PLAN_ARCHETYPES = [
+  'weather',
+  'terrain',
+  'hazards',
+  'setupSweeper',
+  'stall',
+  'doublesSynergy',
+  'speedControl',
+  'pivot',
+  'callDriven',
+  'combo',
+] as const;
+export type PlanArchetype = (typeof PLAN_ARCHETYPES)[number];
+
+/**
+ * When a planned trainer switches by choice. None of them loosens the AI switch gate (owner
+ * direction v0.64): a switch by choice still has to answer a real threat.
+ * - stay: never by choice (a stall wall, a sweeper that commits);
+ * - threatened: the gate alone (today's behaviour);
+ * - preserveWinCondition: the gate, and the win condition is pulled out of a likely knockout and
+ *   held back as a replacement until its checks are worn down;
+ * - pivot: the gate, with switching preferred over staying in (Withdraw where the side has it).
+ */
+export const PLAN_SWITCH_RULES = ['stay', 'threatened', 'preserveWinCondition', 'pivot'] as const;
+export type PlanSwitchRule = (typeof PLAN_SWITCH_RULES)[number];
+
+/**
+ * A named trainer's game plan (track LEADERS-CORE). Optional and additive: a trainer without one
+ * battles exactly as before. The AI tiers read it (Basic opens with its key move; Smart, Expert
+ * and Master value it in every payoff and replacement); it never changes stats, levels or kit.
+ */
+export interface TrainerPlan {
+  archetype: PlanArchetype;
+  /**
+   * The lead's family: the setter or opener. The team builder sends it out first, wherever the
+   * team lists it (levels follow the listed order).
+   */
+  lead?: FamilyId;
+  /** The family or families the plan wins with: protected, set up and kept for the sweep. */
+  winCondition?: FamilyId[];
+  /**
+   * The moves the plan runs on, most important first: weather or terrain setters, hazards,
+   * setup moves, speed control, status, recovery. A member uses one only if it knows it, so pin
+   * them in the team's `moves`.
+   */
+  keyMoves?: MoveId[];
+  /** Stat stages the win condition gathers before it attacks (default 2). */
+  setupStages?: number;
+  /** When it switches by choice (default 'threatened'). */
+  switchRule?: PlanSwitchRule;
+  /** Calls the plan spends CP on. */
+  keyCalls?: CallId[];
+  /** Combos the plan builds toward. */
+  keyCombos?: ComboId[];
+  /** The counter the hall's trial teaches (one sentence; documentation for designers and tests). */
+  counter?: string;
+}
+
 export interface TrainerDef {
   id: TrainerId;
   name: string;
@@ -84,6 +158,8 @@ export interface TrainerDef {
   storyPos: number;
   classId?: ClassId;
   aiProfile: string;
+  /** The trainer's game plan (track LEADERS-CORE); absent: the profile alone. */
+  plan?: TrainerPlan;
   team: TeamTemplate;
   format: BattleFormat;
   factionId?: FactionId;
