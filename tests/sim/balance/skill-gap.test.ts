@@ -100,6 +100,7 @@ describe('skill-gap harness', () => {
       'terra',
     ]);
     expect(counterHintTypes(undefined)).toEqual([]);
+    expect(counterHintTypes('hit the light one with dark moves')).toEqual([]);
     const pack = regionPacks().get('iron-capital');
     const voss = pack?.trainers.find((t) => t.id === 'ic-hall-electric-voss');
     if (!pack || !voss) throw new Error('no Voss');

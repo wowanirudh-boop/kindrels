@@ -291,10 +291,19 @@ export interface CounterOptions {
   typeCap?: number;
 }
 
-/** The types named in a counter text, as whole words ("Terra Kindrels ignore Electric" → terra, electric). */
+/**
+ * The types named in a counter text, as capitalized whole words ("Terra Kindrels ignore Electric"
+ * → terra, electric). Only capitalized names count, so prose like "the light" or "dark moves" is
+ * not read as a type; the plans write type names capitalized.
+ */
 export function counterHintTypes(text: string | undefined): TypeId[] {
   if (!text) return [];
-  const words = new Set(text.toLowerCase().split(/[^a-z]+/));
+  const words = new Set(
+    text
+      .split(/[^A-Za-z]+/)
+      .filter((w) => /^[A-Z][a-z]+$/.test(w))
+      .map((w) => w.toLowerCase()),
+  );
   return TYPE_IDS.filter((t) => words.has(t));
 }
 
