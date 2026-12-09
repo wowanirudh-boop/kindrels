@@ -215,10 +215,7 @@ describe('Canopy halls', () => {
     }
   });
 
-  // Pinned (LEADERS-canopy): GDD v0.72 gives halls 1 and 2 three Kindrels, below the engine's
-  // `HALL_LEADER_TEAM_MIN` of 4 (src/engine/halls, LEADERS-CORE is changing it). Unpin when it
-  // allows three; the other checks of the validator (count, region, roles, format) still apply.
-  it.fails('passes the halls engine’s validator with the owner’s count of six', () => {
+  it('passes the halls engine’s validator with the owner’s count of six', () => {
     expect(validateRegionHalls(CANOPY_REGION, halls, BY_ID as ReadonlyMap<string, TrainerDef>)).toEqual([]);
   });
 
