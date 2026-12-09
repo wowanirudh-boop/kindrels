@@ -19,13 +19,7 @@ import { buildNpcTeam } from '../../../src/engine/trainers';
 import { regionPacks } from '../../../src/game/campaign/regions';
 
 /** Regions whose masters do not field eight yet. Region tracks: remove yours when it passes. */
-const PINNED = new Set<string>([
-  'tidewater',
-  'terrace',
-  'starwell',
-  'canopy',
-  'iron-capital',
-]);
+const PINNED = new Set<string>(['tidewater', 'terrace', 'starwell', 'canopy', 'sky-shelf', 'iron-capital']);
 
 describe('hall masters field eight (v0.71)', () => {
   for (const pack of regionPacks().values()) {
