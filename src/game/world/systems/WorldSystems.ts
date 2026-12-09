@@ -87,9 +87,14 @@ import {
   type TravelItemRef,
 } from '../../../engine/world/traversal';
 import { afterDialogue } from '../../ui/kit/burst';
+import { resetScenes, sceneBegin, sceneEnd } from '../../ui/seenLines';
+
 import { type BattleLauncherPort, WILD_RULES_PRESET } from './launcher';
 import { pickupFlag } from './pickupFlag';
 import type { WorldUi } from './ui';
+
+/** `lastTalk` when the re-open guard covers every object (`holdTalk`). */
+const ANY_TALK = '*';
 
 /** What the systems need from the scene. */
 export interface WorldHost {
@@ -298,6 +303,7 @@ export class WorldSystems {
       opts.flags.set(legacy.flags);
     }
     this.flags = opts.flags.get();
+    resetScenes();
     this.scripts = new ScriptEngine({
       runtime: this.runtime(),
       flags: this.flags,
@@ -310,7 +316,12 @@ export class WorldSystems {
           this.updateWorld((w) => ({ ...w, quests: { ...w.quests, [e.questId]: e.stage } }));
           opts.events?.questStage?.(e);
         },
-        scriptEnd: () => this.checkCompletion(),
+        // "Skip scene" covers one script's read boxes (FIX-DIALOGUE, ../../ui/seenLines).
+        scriptStart: () => sceneBegin(),
+        scriptEnd: () => {
+          sceneEnd();
+          this.checkCompletion();
+        },
       },
     });
     this.registerTravelCommands();
@@ -320,6 +331,16 @@ export class WorldSystems {
 
   /** The object whose dialogue Confirm opened last (`area/object`). */
   private lastTalk: string | null = null;
+
+  /**
+   * The Confirm burst that read the last box of a scene the world did not start from an object
+   * (a whiteout's wake at the healer) opens nothing until the player pauses (FIX-DIALOGUE;
+   * speedruns fjord and first-wilds: a stray Enter replayed the healer facing the player).
+   */
+  holdTalk(): void {
+    this.lastTalk = ANY_TALK;
+    afterDialogue.hold();
+  }
 
   busy(): boolean {
     return this.busyCount > 0 || this.scripts.running;
@@ -379,6 +400,9 @@ export class WorldSystems {
       return await f();
     } finally {
       this.busyCount--;
+      // The conversation's re-open guard counts from when the world is free again, not from its
+      // last box (FIX-DIALOGUE: a healer's heal and glow ran on after the last line).
+      afterDialogue.extend();
     }
   }
 
@@ -530,10 +554,14 @@ export class WorldSystems {
   private askBoard(dir: Direction | undefined): void {
     if (!dir || this.busy()) return;
     void this.during(async () => {
+      // Cancel (Esc, B) means No; the focus starts on Yes; Confirm presses from just before the
+      // prompt do not answer it (track FIX-MOVEMENT; speedrun-tidewater).
       const i = await this.o.ui.choose(
         undefined,
         [WORLD_TEXT.boardAsk],
         [WORLD_TEXT.boardYes, WORLD_TEXT.boardNo],
+        1,
+        { initial: 0, guard: true },
       );
       if (i === 0) await this.walkPlayer([dir]);
       else this.o.host.declineBoard?.(dir);
@@ -544,7 +572,11 @@ export class WorldSystems {
 
   /** Confirm on the overworld: the object, stop or dig spot in front (or underfoot). */
   interact(): void {
-    if (this.busy()) return;
+    if (this.busy()) {
+      // A press while a conversation finishes is part of the burst that closed it (FIX-DIALOGUE).
+      afterDialogue.extend();
+      return;
+    }
     const area = this.o.host.area();
     const p = this.o.host.player();
     const { dx, dy } = DIR_DELTA[p.facing];
@@ -568,10 +600,13 @@ export class WorldSystems {
     // The Confirm burst that closed this object's dialogue does not open it again (FIX3b: Enter on
     // the healer's last line started the speech over); a pause, or another object, does.
     const key = obj ? `${area.meta.id}/${obj.id}` : null;
-    if (key !== null && key === this.lastTalk && !afterDialogue.pass()) return;
+    if (key !== null && (key === this.lastTalk || this.lastTalk === ANY_TALK) && !afterDialogue.pass())
+      return;
     if (obj && this.scripts.interact(area.meta.id, obj.id) > 0) {
       this.lastTalk = key;
       if (obj.kind === 'npc') void this.handOver(area, obj.id);
+      // The re-open guard counts from the script's end (FIX-DIALOGUE; see `during`).
+      void this.scripts.idle().then(() => afterDialogue.extend());
       return;
     }
     if (obj?.kind === 'npc') void this.handOver(area, obj.id);

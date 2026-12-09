@@ -502,7 +502,7 @@ const BY_AREA: Readonly<Record<string, RouteSpec[]>> = {
       title: 'Pass ranger',
       cls: CLASS.warden,
       ai: 'defensive',
-      team: ['jamkit', 'twillow', 'lithgaze>lithglyph'],
+      team: ['jamkit', 'silkchime', 'lithgaze>lithglyph'],
       intro: 'Depot patrols are up here hunting someone. Nobody crosses without proving they can.',
       defeat: 'You can. Go carefully.',
       after: 'The hatch on this pass drops into the bunkers. Go warm.',

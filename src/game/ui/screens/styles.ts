@@ -61,6 +61,7 @@ export const SCREEN_CSS = `
 .kr-tcard__extra{display:flex;gap:${dp(6)};flex-wrap:wrap}
 .kr-tcard__extra .kr-btn{flex:1}
 .kr-ready-dot{display:inline-flex;align-items:center;padding:0 ${dp(6)};border-radius:${dp(999)};background:var(--kr-ep);color:var(--kr-light);font-size:var(--kr-fs-xs)}
+.kr-lead{background:var(--kr-accent);color:var(--kr-accent-ink);margin-right:${dp(4)}}
 .kr-fainted{background:var(--kr-ink);color:var(--kr-paper)}
 .kr-portrait__img,.kr-stage-art__img{display:block;width:100%;height:100%}
 .kr-portrait__img svg{display:block}

@@ -96,3 +96,27 @@ What each region's main route fetched (no region needed a data edit; the engine 
 
 - `npm run check` passes (307 files, 4537 tests, run before the final commit).
 - I pushed the first interim commit before running `npm run check`. The later check found only the lint items above and the harness import order, all fixed in the next commit.
+
+## Round 2 (integrator, 2026-12-09)
+
+1. **Autosave (speedrun-fjord issue 12): already in the game; nothing changed.**
+   - The play loop saves on every area change, after every battle, after a whiteout and at the end of every script, including a healer's.
+   - It writes the slot Continue loads (`SLICE_SAVE_SLOT`, slot 1).
+   - A save asked for during a scripted battle waits until the script ends, and saves hold no battle state, so a game cannot resume mid-turn.
+   - Browser probe: a test start in Canopy, then a move to Highbough, then a reload and Continue brought the player back in Highbough at the same tile.
+   - The tester's run ended when their worker process restarted. If that browser profile was not persistent, as the Canopy tester's harness note says of theirs, any save was lost with it.
+   - **Open, for the owner:** the save menu labels slot 0 "Autosave", but the game never writes slot 0. Its autosave goes to slot 1, shown as "Slot 1". A player who checks the menu would think there is no autosave. Which slot autosaves, and which one Continue loads, is a player-facing choice with old saves in slot 1, so it was not changed here.
+2. **Whiteout return point (speedrun-fjord issue 5): works as the GDD says; nothing changed.**
+   - All 50 healers that set a respawn set their own mending house, and a whiteout wakes the player there (checked with `campaignWake` for each).
+   - Pinecrest's "Hut mender" is that town's mending-house healer, so entering or healing there makes it the return point.
+   - The tester's road defeats came before they had reached Pinecrest, so Gullwick was correctly the last care house.
+   - Making every healer a return point, route medics such as the Glass Dunes dune medic included, would reverse GDD v0.62 ruling 2 ("the respawn is the last care house"). That is an owner decision.
+   - The real gap is signposting Pinecrest's mending house from the road, which belongs to FIX-GUIDANCE.
+3. **Practice-catch loop (speedrun-first-wilds bug 1): fixed.**
+   - New engine option `spareSide`: that side's Kindrels never drop below 1 HP. The game sets it only for the region welcome's practice battle.
+   - All eight regions share that welcome (`src/game/slice/welcome.ts`), so one rule covers every region. The other scripted wild battles are quest catch steps, not tutorials, and are unchanged.
+   - The practice already offered "That's enough" after each failed try, so it was not strictly a soft-lock. But "Try again" is the focused default, and the practice could never be caught by an over-levelled partner.
+   - Test `tests/sim/progress/practice-spare.test.ts`:
+     - a level-band-top single against a band-bottom single faints without the option;
+     - with it, the spared side is hit but never below 1 HP and never faints;
+     - sparing the other side still lets the weak side be knocked out.

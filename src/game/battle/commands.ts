@@ -13,14 +13,17 @@
 import type {
   BattleData,
   BattleResult,
+  PublicKindrelView,
   ReplacementRequest,
   SideView,
   SlotRef,
   TurnCommand,
 } from '../../contracts/battle';
-import type { KindrelUid, TypeId } from '../../contracts/ids';
+import type { ItemId, KindrelUid, MoveId, TypeId } from '../../contracts/ids';
 import type { Settings } from '../../contracts/ui';
+import { switchBlockFromView } from '../../engine/battle/core';
 import { effectiveness } from '../../engine/battle/types';
+import { CAPTURE_LOW_HP_SHARE } from '../../engine/progression/capture/odds';
 import { ConfirmBurst } from '../ui/kit/burst';
 import { pips } from '../ui/kit/display';
 import { h } from '../ui/kit/dom';
@@ -31,6 +34,7 @@ import { typeChip } from '../ui/types/chip';
 import { TYPE_STYLES } from '../ui/types/typeStyle';
 import { combineHints, defaultMoveId, type HintKind } from './hints';
 import type { BattleHud } from './hud';
+import { catchBand, gentleMoveId, pct, type RunOdds } from './odds';
 import { type CommandOption, slotLabel, switchLimitReason, type TargetChoice } from './options';
 import type { BattleScene } from './scene';
 import { bt } from './strings';
@@ -50,6 +54,20 @@ export interface PanelDeps {
   nameOf(uid: KindrelUid, formId: string): string;
   /** The end panel: the fixture's replay choices (default), or one Continue button (the game). */
   endChoices?: 'fixture' | 'continue';
+  /**
+   * One throw's chance (0–1) of an orb on a foe, from the capture formula (track FIX-GUIDANCE);
+   * null when the orb cannot be used on it. Without it the label falls back to HP and status.
+   */
+  catchChance?(orbId: ItemId, foe: PublicKindrelView): number | null;
+  /** The Run button's odds now (track FIX-GUIDANCE); without it Run shows none. */
+  runOdds?(view: SideView): RunOdds;
+  /**
+   * A practice catch (the regional welcome; track FIX-GUIDANCE): the Fight list opens on the
+   * move least likely to knock the foe out, and the commands open on Capture once it is weakened.
+   */
+  practice?: boolean;
+  /** A term shows up on the panel (track FIX-GUIDANCE): its first-use note, once per save. */
+  term?(id: string): void;
 }
 
 type Mode =
@@ -75,6 +93,23 @@ export type EndChoice = 'again' | 'format' | 'continue';
  */
 export const GUARD_ARM_MS = 1000;
 export const GUARD_MS = 350;
+
+/**
+ * Why the root's Bag button is disabled, or undefined (FIX-MENUS; playtests: "None left" in
+ * trainer battles read as either "items are banned here" or "you have none"). It says which:
+ * items are not allowed in this battle, the player has no healing items, or (from the items) the
+ * per-battle limit or that no one can be helped.
+ */
+export function bagButtonReason(
+  policy: string,
+  items: readonly Pick<CommandOption, 'count' | 'disabledReason'>[],
+): string | undefined {
+  if (policy === 'none') return bt('why.noItems');
+  if (items.every((o) => (o.count ?? 0) <= 0)) return bt('why.noBattleItems');
+  if (items.every((o) => o.disabledReason))
+    return items.find((o) => o.disabledReason)?.disabledReason ?? bt('why.noBattleItems');
+  return undefined;
+}
 
 const matchupKey = (attack: TypeId, def: readonly TypeId[]) => `${attack}>${[...def].sort().join('/')}`;
 
@@ -128,10 +163,21 @@ export class CommandPanel {
 
   /** Opens the HUD's focus layer. */
   attach(): void {
-    this.layer ??= domLayer(this.d.kit.focus, this.d.hud.frame, {
-      name: 'battle',
-      onCancel: () => this.back(),
-    });
+    if (!this.layer) {
+      this.layer = domLayer(this.d.kit.focus, this.d.hud.frame, {
+        name: 'battle',
+        onCancel: () => this.back(),
+        ring: false,
+        wrap: false,
+        // A sheet over the battle closed: back to the mode's first choice (Fight, Continue), never
+        // a stat plate (speedrun-fjord, speedrun-tidewater: Enter on the result opened a Kindrel
+        // card).
+        onResume: () => this.focusFirst(this.d.hud.commands),
+      });
+      // Nothing holds the focus until the commands appear (FIX-MENUS; playtests: entering a
+      // battle from grass put the focus on a stat box, so the first Enter opened a stat sheet).
+      this.focusFirst(this.d.hud.commands);
+    }
     // Subscribed after the layer is pushed, so it belongs to the battle's input context.
     this.offConfirm ??= this.d.kit.input.onPress('confirm', () => {
       if (this.mode.m === 'idle') this.idleConfirmAt = this.now();
@@ -357,8 +403,14 @@ export class CommandPanel {
     // The list's group, for the layout of the Bag and Capture cards (FIX3b).
     root.dataset.group = m.m === 'list' ? m.group : '';
     // A party picker shows all of a party of eight at once (gap-party8).
+    // The battle Bag and the orbs too (FIX-MENUS; playtests: the Bag was clipped in battle).
     this.d.hud.fitCommands(
-      (m.m === 'list' && m.group === 'switch') || m.m === 'replace' || (m.m === 'offer' && m.picking),
+      (m.m === 'list' && (m.group === 'switch' || m.group === 'bag' || m.group === 'capture')) ||
+        // The Call list too (speedrun-fjord, speedrun-tidewater: its second row was cut at 720p).
+        m.m === 'calls' ||
+        (m.m === 'target' && m.option.group === 'item') ||
+        m.m === 'replace' ||
+        (m.m === 'offer' && m.picking),
     );
     this.focusFirst(root);
   }
@@ -491,7 +543,7 @@ export class CommandPanel {
         ? h('span', {}, bt('cmd.priority', { p: o.priority > 0 ? `+${o.priority}` : `${o.priority}` }))
         : null,
       o.targets.kind === 'none' && o.targets.note ? h('span', {}, o.targets.note) : null,
-      o.group === 'capture' ? this.catchHint() : null,
+      o.group === 'capture' ? this.catchHint(o.itemId) : null,
       // Items, orbs, Rest, Strain and Calls explain themselves (UX1); moves use the ticker line.
       !o.moveId && (o.info ?? this.callInfo(o))
         ? h('span', { class: 'kb-opt__info' }, (o.info ?? this.callInfo(o)) as string)
@@ -504,22 +556,95 @@ export class CommandPanel {
    * full HP with no feedback): the foe's HP and status, the terms of the capture odds
    * (src/engine/progression/capture/odds.ts) the screen shows. Null with no single live foe.
    */
-  private catchHint(): HTMLElement | null {
+  private catchHint(orbId?: ItemId): HTMLElement | null {
     const foes = this.builder?.view.foe.active.filter((f) => f && f.hpPct > 0) ?? [];
     const foe = foes.length === 1 ? foes[0] : undefined;
     if (!foe) return null;
-    const statusBonus = foe.status !== null;
-    const kind =
-      foe.hpPct <= 30 || (statusBonus && foe.hpPct <= 60)
-        ? 'good'
-        : foe.hpPct <= 60 || statusBonus
-          ? 'fair'
-          : 'low';
+    const p = this.catchChanceOf(foe, orbId);
+    if (p === null) return null;
+    const kind = catchBand(p);
+    // "Weaken it more" only while weakening still helps (above the low-HP share).
+    const text =
+      kind === 'low' && foe.hpPct <= CAPTURE_LOW_HP_SHARE * 100
+        ? bt('catch.lowWeak', { pct: pct(p) })
+        : bt(`catch.${kind}`, { pct: pct(p) });
     return h(
       'span',
-      { class: `kb-opt__catch kb-opt__catch--${kind}`, dataset: { catch: kind } },
-      bt(`catch.${kind}`),
+      {
+        class: `kb-opt__catch kb-opt__catch--${kind}`,
+        dataset: { catch: kind, catchPct: String(pct(p)) },
+      },
+      text,
     );
+  }
+
+  /**
+   * One throw's chance on the foe: of `orbId`, or of the best usable orb in the bag (the Capture
+   * button), from the capture formula; null when the battle gives no odds.
+   */
+  private catchChanceOf(foe: PublicKindrelView, orbId?: ItemId): number | null {
+    const b = this.builder;
+    if (!b || !this.d.catchChance) return null;
+    const orbs = orbId
+      ? [orbId]
+      : b
+          .options(0, 'capture')
+          .filter((o) => !o.disabledReason && o.itemId)
+          .map((o) => o.itemId as ItemId);
+    let best: number | null = null;
+    for (const id of orbs) {
+      const p = this.d.catchChance(id, foe);
+      if (p !== null && (best === null || p > best)) best = p;
+    }
+    return best;
+  }
+
+  /** True when the single live foe is at or under half HP (a practice catch's cue to throw). */
+  private foeWeakened(): boolean {
+    const foes = this.builder?.view.foe.active.filter((f) => f && f.hpPct > 0) ?? [];
+    return foes.length === 1 && (foes[0]?.hpPct ?? 100) <= 50;
+  }
+
+  /** The Run button's odds line (track FIX-GUIDANCE), or null. */
+  private runHint(): HTMLElement | null {
+    const b = this.builder;
+    if (!b || !this.d.runOdds) return null;
+    const r = this.d.runOdds(b.view);
+    const sure = r.faster || r.pct >= 100;
+    return h(
+      'span',
+      { class: 'kb-opt__catch', dataset: { run: sure ? '100' : String(r.pct) } },
+      sure ? bt('run.faster') : bt('run.odds', { pct: r.pct }),
+    );
+  }
+
+  /**
+   * A bench Kindrel's types, level and HP for the switch list, the replacement pick and the switch
+   * offer (FIX-MENUS; playtests: the switch list showed names only).
+   */
+  private benchMeta(rosterIndex: number | undefined, view?: SideView): (Node | null)[] {
+    const v = view ?? this.builder?.view;
+    const k = v?.own.bench.find((x) => x.rosterIndex === rosterIndex);
+    if (!k) return [];
+    const max = k.kindrel.stats.hp;
+    const f = max > 0 ? Math.max(0, Math.min(1, k.kindrel.hp / max)) : 0;
+    return [
+      ...k.types.map((t) => typeChip(t)),
+      h('span', {}, bt('plate.level', { level: k.level })),
+      h(
+        'span',
+        { class: 'kb-opt__hp', dataset: { hp: String(k.kindrel.hp) } },
+        h(
+          'span',
+          { class: 'kb-opt__hpbar', 'aria-hidden': 'true' },
+          h('span', {
+            class: `kb-opt__hpfill kb-opt__hpfill--${f > 0.5 ? 'good' : f > 0.2 ? 'mid' : 'low'}`,
+            style: { width: `${Math.round(f * 100)}%` },
+          }),
+        ),
+        bt('switch.hp', { hp: k.kindrel.hp, max }),
+      ),
+    ];
   }
 
   /** What a Call does, from its effects (UX1: the Call list had names and costs only). */
@@ -583,14 +708,13 @@ export class CommandPanel {
           (limit && switches.some((o) => o.disabledReason === limit) ? limit : bt('why.noBench')))
         : undefined;
     const items = b.options(i, 'bag');
-    const bagReason =
-      b.ctx.rules.itemPolicy.kind === 'none'
-        ? bt('why.noItems')
-        : items.length === 0 || items.every((o) => o.disabledReason)
-          ? (items.find((o) => o.disabledReason)?.disabledReason ?? bt('why.noneLeft'))
-          : undefined;
+    const bagReason = bagButtonReason(b.ctx.rules.itemPolicy.kind, items);
     const capture = b.options(i, 'capture');
     const run = b.runOption();
+    // First-use notes for what this panel shows (track FIX-GUIDANCE).
+    if (switchReason?.includes('settling in')) this.d.term?.('settling');
+    if (capture.length) this.d.term?.('capture');
+    if (run) this.d.term?.('run');
     const calls = b.callOptions();
     const call = b.call();
     const cp = b.view.own.cp;
@@ -598,11 +722,20 @@ export class CommandPanel {
     const nodes: (HTMLElement | null)[] = [
       this.btn(bt('cmd.fight'), () => this.go({ m: 'list', i, group: 'fight', from: self }), {
         id: 'fight',
+        // The turn always opens on Fight (FIX-MENUS: a blind Enter must never land on a disabled
+        // Switch or the Log).
+        initial: true,
         chosen: kind === 'move' || kind === 'combo' || kind === 'rest' || kind === 'strain',
       }),
       this.btn(bt('cmd.switch'), () => this.go({ m: 'list', i, group: 'switch', from: self }), {
         id: 'switch',
-        ...(switchReason ? { reason: switchReason } : {}),
+        // A settle-in or switch-cap lock still opens the list, which explains the rule and shows the
+        // bench (FIX-MENUS; playtests: "settling in" blocked Switch with no reason on first view).
+        ...(switchReason && !(limit && switchReason === limit && switches.length)
+          ? { reason: switchReason }
+          : switchReason
+            ? { meta: [h('span', { class: 'kr-reason', dataset: { limit: '1' } }, switchReason)] }
+            : {}),
         chosen: kind === 'switch',
       }),
       this.btn(bt('cmd.bag'), () => this.go({ m: 'list', i, group: 'bag', from: self }), {
@@ -617,10 +750,16 @@ export class CommandPanel {
               ? { reason: bt('why.noOrbs') }
               : { meta: [this.catchHint()] }),
             chosen: kind === 'capture',
+            // A practice catch opens on Capture once the foe is weakened (track FIX-GUIDANCE).
+            initial: this.d.practice === true && this.foeWeakened(),
           })
         : null,
       run
-        ? this.btn(bt('cmd.run'), () => this.pickOption(i, run, self), { id: 'run', chosen: kind === 'run' })
+        ? this.btn(bt('cmd.run'), () => this.pickOption(i, run, self), {
+            id: 'run',
+            chosen: kind === 'run',
+            meta: [this.runHint()],
+          })
         : null,
       this.btn(bt('cmd.call'), () => this.go({ m: 'calls', from: self }), {
         id: 'call',
@@ -648,14 +787,19 @@ export class CommandPanel {
     const foeTypes = this.liveFoeTypes();
     const slot = b.slotOf(m.i);
     const prompt = this.d.hud.currentPrompt();
+    const switchLimit = m.group === 'switch' ? switchLimitReason(b.view, slot, b.ctx) : undefined;
+    const shortReason = (o: CommandOption): string | undefined =>
+      switchLimit && o.disabledReason === switchLimit
+        ? bt(switchBlockFromView(b.view, slot)?.kind === 'cap' ? 'why.switchCapShort' : 'why.settlingShort')
+        : o.disabledReason;
     const make = (o: CommandOption) => {
       // Moves explain themselves in the ticker; items and orbs too (FIX3b), so their card may clamp
       // its description where the panel is short and nothing is lost.
       const line = this.moveLine(o) ?? (o.moveId ? null : (o.info ?? null));
       const el = this.btn(o.label, () => this.pickOption(m.i, o, m), {
         id: o.id,
-        meta: this.optionMeta(o, foeTypes),
-        ...(o.disabledReason ? { reason: o.disabledReason } : {}),
+        meta: o.group === 'switch' ? this.benchMeta(o.rosterIndex) : this.optionMeta(o, foeTypes),
+        ...(o.disabledReason ? { reason: shortReason(o) ?? o.disabledReason } : {}),
         chosen: o.id === chosen,
         initial: o.id === first,
         ...(o.cost !== undefined || line
@@ -677,8 +821,24 @@ export class CommandPanel {
     const moves = options.filter((o) => o.group === 'move');
     const combos = options.filter((o) => o.group === 'combo');
     const rest = options.filter((o) => o.group !== 'move' && o.group !== 'combo');
-    const first = chosen ?? this.defaultMove(m.i, [...moves, ...combos], foeTypes);
+    const first =
+      chosen ??
+      this.defaultMove(m.i, [...moves, ...combos, ...rest.filter((o) => o.group === 'rest')], foeTypes);
     const nodes: (HTMLElement | null)[] = [this.backBtn(), ...moves.map(make)];
+    if (m.group === 'switch') {
+      const limit = switchLimit;
+      if (limit) {
+        const rule =
+          switchBlockFromView(b.view, slot)?.kind === 'cap' ? bt('help.switchCap') : bt('help.settling');
+        nodes.push(
+          h(
+            'p',
+            { class: 'kb-offer kb-switch-note', dataset: { note: 'switch-limit' } },
+            `${limit}. ${rule}`,
+          ),
+        );
+      }
+    }
     if (combos.length)
       nodes.push(h('div', { class: 'kb-opt--divider' }, bt('cmd.combos')), ...combos.map(make));
     nodes.push(...rest.map(make));
@@ -706,13 +866,31 @@ export class CommandPanel {
         const move = o.moveId ? this.d.data.moves.get(o.moveId) : undefined;
         const power = move && move.category !== 'status' ? move.power : 0;
         const kind = this.cardHint(o.type, foeTypes)?.kind;
-        return { id: o.id, power, ...(kind ? { kind } : {}) };
+        return { id: o.id, power, ...(kind ? { kind } : {}), ...(o.group === 'rest' ? { rest: true } : {}) };
       });
+    if (this.d.practice) return this.gentleMove(i, candidates) ?? defaultMoveId(candidates, last);
     return defaultMoveId(candidates, last);
+  }
+
+  /**
+   * A practice catch's highlight (track FIX-GUIDANCE; speedrun-starwell: following the highlighted
+   * best move knocked the practice Kindrel out and failed the tutorial): the damaging Move least
+   * likely to knock the foe out, the hardest-hitting of those; undefined when nothing hurts.
+   */
+  private gentleMove(i: number, candidates: readonly { id: string; power: number }[]): string | undefined {
+    const b = this.builder as TurnBuilder;
+    const ids = new Set(candidates.filter((c) => c.power > 0).map((c) => c.id));
+    const moves = b
+      .options(i, 'fight')
+      .filter((o) => ids.has(o.id) && o.moveId)
+      .map((o) => ({ id: o.id, moveId: o.moveId as MoveId }));
+    return gentleMoveId(b.view, b.slotOf(i), moves, this.d.data);
   }
 
   private renderCalls(m: Extract<Mode, { m: 'calls' }>): HTMLElement[] {
     const b = this.builder as TurnBuilder;
+    this.d.term?.('calls');
+    this.d.term?.('cp');
     const current = b.call();
     const nodes: (HTMLElement | null)[] = [
       this.backBtn(),
@@ -748,7 +926,17 @@ export class CommandPanel {
       const ref = typeof c.ref === 'number' ? null : c.ref;
       const foe = ref ? (ref.side === b.view.side ? undefined : b.view.foe.active[ref.slot]) : undefined;
       const hint = damaging && foe ? this.hint(m.option.type, foe.types) : null;
-      return { c, hint };
+      // An item's targets are the player's own: say so, with their HP (speedrun-tidewater: a
+      // Kindrel sharing the wild one's name read as healing the foe).
+      const own =
+        m.option.group === 'item'
+          ? typeof c.ref === 'number'
+            ? b.view.own.bench.find((k) => k.rosterIndex === c.ref)
+            : c.ref.side === b.view.side
+              ? b.view.own.active[c.ref.slot]
+              : undefined
+          : undefined;
+      return { c, hint, own };
     });
     // A damaging Move's pick starts on the foe its visible hint rates best (FIX2: fewer presses
     // in doubles); ties keep the first.
@@ -761,11 +949,17 @@ export class CommandPanel {
       : undefined;
     const nodes = [
       this.backBtn(),
-      ...rows.map(({ c, hint }) =>
+      ...rows.map(({ c, hint, own }) =>
         this.btn(c.label, () => this.chooseTarget(m, c), {
           id: `target:${c.key}`,
           initial: best?.c === c,
-          meta: [hint ? h('span', { class: `kb-opt__hint kb-opt__hint--${hint.kind}` }, hint.text) : null],
+          meta: own
+            ? [
+                h('span', { class: 'kb-opt__own' }, bt('target.yours')),
+                h('span', {}, bt('plate.level', { level: own.level })),
+                h('span', {}, bt('switch.hp', { hp: own.kindrel.hp, max: own.kindrel.stats.hp })),
+              ]
+            : [hint ? h('span', { class: `kb-opt__hint kb-opt__hint--${hint.kind}` }, hint.text) : null],
         }),
       ),
     ];
@@ -826,10 +1020,7 @@ export class CommandPanel {
           },
           {
             id: `bench:${k.rosterIndex}`,
-            meta: [
-              h('span', {}, bt('plate.level', { level: k.level })),
-              h('span', {}, `${k.kindrel.hp}/${k.kindrel.stats.hp}`),
-            ],
+            meta: this.benchMeta(k.rosterIndex, ctx.view),
             ...(reason ? { reason } : {}),
           },
         );
@@ -862,10 +1053,7 @@ export class CommandPanel {
     const bench = ctx.view.own.bench.map((k) =>
       this.btn(this.d.nameOf(k.uid, k.formId), () => done(k.rosterIndex), {
         id: `bench:${k.rosterIndex}`,
-        meta: [
-          h('span', {}, bt('plate.level', { level: k.level })),
-          h('span', {}, `${k.kindrel.hp}/${k.kindrel.stats.hp}`),
-        ],
+        meta: this.benchMeta(k.rosterIndex, ctx.view),
         ...(k.kindrel.hp <= 0 ? { reason: bt('why.fainted') } : {}),
       }),
     );

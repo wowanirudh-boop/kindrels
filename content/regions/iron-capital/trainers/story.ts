@@ -34,7 +34,7 @@ export const IRON_CAPITAL_DEPOT_SERGEANT: TrainerDef = trainer({
   ai: 'strategist',
   format: 'singles',
   faction: DOMINION,
-  team: ['scrapmutt', 'tizzfly', 'sablepinch', 'tenebrit'],
+  team: ['eavehang', 'tizzfly', 'sablepinch', 'tenebrit'],
   intro: 'Orders are orders. If you want the trains held, you will have to go through me.',
   defeat: 'Fine. The trains wait.',
 });
@@ -50,7 +50,7 @@ export const IRON_CAPITAL_DEPOT_GUARD: TrainerDef = trainer({
   ai: 'strategist',
   format: 'singles',
   faction: DOMINION,
-  team: ['logcub', 'scrapmutt', 'threnwhelp'],
+  team: ['eonfern', 'eavehang', 'threnwhelp'],
   intro: 'Nobody told us to stop. We load until somebody does.',
   defeat: 'Somebody did. I will stop the loaders.',
 });

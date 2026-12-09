@@ -45,6 +45,8 @@ export interface KindrelCardOptions {
   extra?: Node[];
   /** EP-ready dot: the Kindrel can evolve now. */
   ready?: boolean;
+  /** The party lead: sent out first in every battle (track FIX-GUIDANCE). */
+  lead?: boolean;
   key?: string;
 }
 
@@ -69,6 +71,13 @@ export function kindrelCard(k: Kindrel, db: ContentDb, o: KindrelCardOptions = {
         'span',
         { class: 'kr-tcard__name' },
         name,
+        o.lead
+          ? h(
+              'span',
+              { class: 'kr-ready-dot kr-lead', title: st('team.leadTitle'), dataset: { lead: '1' } },
+              st('team.lead'),
+            )
+          : null,
         o.ready ? h('span', { class: 'kr-ready-dot', title: st('team.ready') }, st('team.readyShort')) : null,
       ),
       h('span', { class: 'kr-tcard__lv' }, st('kindrel.level', { level: k.level })),

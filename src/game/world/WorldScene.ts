@@ -6,6 +6,7 @@
  */
 import Phaser from 'phaser';
 import type { CharacterLook } from '../../../content/art/characters/types';
+import { TILE_FLAGS } from '../../contracts/area';
 import type { AreaId } from '../../contracts/ids';
 import type { InputService } from '../../contracts/input';
 import type { Capability, FlagState } from '../../contracts/world';
@@ -17,16 +18,17 @@ import {
   flagsAt,
   inBounds,
   seamShift,
-  TILE_FLAGS,
 } from '../../engine/world/format';
 import { trainerDefeatedFlag } from '../../engine/world/travel';
 import { createInputScope, getInput } from '../../platform/input';
 import { getViewport, safeSize } from '../../platform/viewport';
 import { worldAudio } from '../audio/hooks';
+import { MoveIntent } from './moveIntent';
 import { ActorSprite, PLAYER_MOTIONS } from './render/actors/ActorSprite';
 import { playerLook } from './render/actors/resolve';
 import { ActorStage } from './render/actors/stage';
 import { AreaView, actorDepth, OVERHEAD_DEPTH } from './render/areaView';
+import { SkiffSprite } from './render/skiff';
 import { TILE_PX } from './render/tileset';
 import type { AreaCache } from './sim/areaCache';
 import { avoidVoid, type Bounds, DEADZONE_TILES, easeJump, followCamera, worldZoom } from './sim/camera';
@@ -64,7 +66,17 @@ export interface WorldSceneData {
   playerLook?: number;
   /** The seed of the wandering NPCs' strolls (track NPC-CORE); 0 when absent. */
   wanderSeed?: number;
+  /** The "Always run" option (track FIX-MOVEMENT): run unless Run is held. Off when absent. */
+  alwaysRun?: () => boolean;
+  /**
+   * The exit brake (track FIX-MOVEMENT): a carried run stops this long on the last tile before
+   * a seam, a gate or an edge warp. The campaign sets it; absent, runs carry across (engine default).
+   */
+  exitPauseMs?: number;
 }
+
+/** The campaign's exit brake (ms): long enough to see the edge, short enough to hold through. */
+export const EXIT_PAUSE_MS = 350;
 
 /**
  * The world-systems fixture (`?systems=<seed>` with `?scene=world-fixture`), loaded on demand
@@ -116,7 +128,12 @@ export class WorldScene extends Phaser.Scene {
   } | null = null;
   /** Camera pans run (tests): where to, and when. */
   readonly pans: { to: string; at: number }[] = [];
-  private lastDir: Direction | null = null;
+  /** Taps, held directions and run (track FIX-MOVEMENT, ./moveIntent). */
+  private moveIntent = new MoveIntent();
+  private alwaysRun: () => boolean = () => false;
+  /** The Reed Skiff placeholder (track FIX-MOVEMENT), and the water tile being offered. */
+  private skiff!: SkiffSprite;
+  private boardAt: { areaId: AreaId; x: number; y: number; asked: boolean } | null = null;
   /** Time since the area objects were last refreshed (ms). */
   private objectsMs = 0;
   private warm: { images: Phaser.GameObjects.Image[]; frame: number } | null = null;
@@ -140,7 +157,8 @@ export class WorldScene extends Phaser.Scene {
     this.views = new Map();
     this.warm = null;
     this.systems = null;
-    this.lastDir = null;
+    this.moveIntent = new MoveIntent();
+    this.alwaysRun = data.alwaysRun ?? (() => false);
     this.objectsMs = 0;
     this.stride = { dist: 0, x: 0, y: 0, movedAt: -1e9 };
     this.camCentre = { x: 0, y: 0 };
@@ -157,6 +175,8 @@ export class WorldScene extends Phaser.Scene {
     const scope = createInputScope(this.input0, this.events);
     scope.pushContext('overworld');
     scope.onPress('confirm', () => this.confirm());
+    // Every direction press is remembered briefly, so a tap shorter than a frame still steps.
+    for (const d of DIRS) scope.onPress(d, () => this.moveIntent.press(d, performance.now()));
 
     this.sim = new WorldSim({
       lookup: this.areas.lookup,
@@ -168,6 +188,7 @@ export class WorldScene extends Phaser.Scene {
         this.systems
           ? this.systems.gateOpen(g, this.sim.area)
           : !g.opensWhen || Boolean(data.flags?.()[g.opensWhen]),
+      ...(data.exitPauseMs ? { exitPauseMs: () => data.exitPauseMs ?? 0 } : {}),
       // With the systems attached, stepping onto water asks "Board the skiff?" first (PERFBAL).
       askBoard: () => this.systems !== null,
       // A wandering NPC in the way swaps places with the player (track NPC-CORE).
@@ -187,6 +208,15 @@ export class WorldScene extends Phaser.Scene {
           this.systems?.onAreaChange(e);
         },
         blocked: (e) => {
+          if (e.reason === 'board') {
+            const d = DIR_DELTA[e.dir];
+            this.boardAt = {
+              areaId: this.sim.area.meta.id,
+              x: this.sim.x + d.dx,
+              y: this.sim.y + d.dy,
+              asked: false,
+            };
+          }
           worldAudio.blocked(e);
           this.systems?.onBlocked(e);
         },
@@ -218,6 +248,8 @@ export class WorldScene extends Phaser.Scene {
 
     this.look = playerLook(data.playerLook ?? 0);
     this.player = new ActorSprite(this, this.look, PLAYER_MOTIONS);
+    this.skiff = new SkiffSprite(this);
+    this.boardAt = null;
     this.actors = new ActorStage(this);
     this.events.once('shutdown', () => this.actors.destroy());
 
@@ -559,6 +591,8 @@ export class WorldScene extends Phaser.Scene {
       look: this.look.id,
       /** The warm-up is over and the player's area has a live view (it is being drawn). */
       drawn: this.warm === null && this.views.has(this.sim.area.meta.id),
+      /** The Reed Skiff placeholder: 'offered' (on the water, while asked), 'afloat', or null. */
+      skiff: this.skiff?.shown ?? null,
     };
   }
 
@@ -591,6 +625,7 @@ export class WorldScene extends Phaser.Scene {
       this.refreshPresence();
     }
     this.drawPlayer();
+    this.drawSkiff();
     if (!this.systems?.busy()) this.actors.release(this.time.now);
     this.actors.update(this.time.now);
     if (!this.stepPan()) this.followPlayer();
@@ -640,25 +675,24 @@ export class WorldScene extends Phaser.Scene {
 
   private intent(): Intent {
     const input = this.input0;
-    const run = input.held('run');
+    const now = performance.now();
+    const runHeld = input.held('run');
     // No movement while a battle, a dialogue, a ride or a script runs.
     if (this.systems?.busy()) {
-      this.lastDir = null;
-      return { dir: null, run };
+      this.moveIntent.reset();
+      return { dir: null, run: MoveIntent.run({ runHeld, alwaysRun: this.alwaysRun() }) };
     }
-    let dir: Direction | null =
-      this.lastDir && input.held(this.lastDir) ? this.lastDir : (DIRS.find((d) => input.held(d)) ?? null);
-    if (!dir) {
-      const v = input.stickVector();
-      if (Math.max(Math.abs(v.x), Math.abs(v.y)) > 0.5)
-        dir = Math.abs(v.x) > Math.abs(v.y) ? (v.x > 0 ? 'right' : 'left') : v.y > 0 ? 'down' : 'up';
-    }
+    let stick: Direction | null = null;
+    const v = input.stickVector();
+    if (Math.max(Math.abs(v.x), Math.abs(v.y)) > 0.5)
+      stick = Math.abs(v.x) > Math.abs(v.y) ? (v.x > 0 ? 'right' : 'left') : v.y > 0 ? 'down' : 'up';
     // The touch stick walks one tile per short drag, and on only once held (FIX3b, ./stickGate).
     const gesture = getInput().touchGesture();
     const fromStick = gesture?.endedAt === null && input.lastDevice() === 'touch';
-    dir = this.stickGate.filter(gesture, performance.now(), dir, fromStick);
-    this.lastDir = dir;
-    return { dir, run };
+    return this.moveIntent.next(
+      { held: (d) => input.held(d), runHeld, alwaysRun: this.alwaysRun(), stick, now },
+      (dir) => this.stickGate.filter(gesture, now, dir, fromStick),
+    );
   }
 
   private onAreaChange(e: AreaChangeEvent): void {
@@ -812,6 +846,28 @@ export class WorldScene extends Phaser.Scene {
     // Two frames per tile: one full stride over two tiles.
     const frame = motion === 'idle' ? Math.floor(this.time.now / 900) % 2 : Math.floor(st.dist * 2 + 0.5);
     this.player.show(this.sim.facing, motion, frame).place(c.x, footY - 3, actorDepth(footY, p.z));
+  }
+
+  /** The skiff: on the offered water tile while "Board the skiff?" is open, under the player afloat. */
+  private drawSkiff(): void {
+    const area = this.sim.area;
+    const p = this.sim.position();
+    const wet = (x: number, y: number) =>
+      (flagsAt(area, Math.round(x), Math.round(y)) & TILE_FLAGS.WATER) !== 0;
+    const b = this.boardAt;
+    if (b) {
+      const busy = this.systems?.busy() === true;
+      if (busy) b.asked = true;
+      else if (b.asked || b.areaId !== area.meta.id) this.boardAt = null;
+    }
+    const offered = this.boardAt;
+    if (wet(p.x, p.y)) {
+      const footY = p.y * TILE_PX + TILE_PX;
+      this.skiff.show('afloat', p.x, p.y, actorDepth(footY, p.z) - 0.5);
+    } else if (offered && offered.areaId === area.meta.id) {
+      const footY = offered.y * TILE_PX + TILE_PX;
+      this.skiff.show('offered', offered.x, offered.y, actorDepth(footY, p.z) - 0.5);
+    } else this.skiff.hide();
   }
 
   private view(): { w: number; h: number } {

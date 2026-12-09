@@ -9,7 +9,7 @@ import { afterDialogue, ConfirmBurst, confirmedRecently, noteDialogueConfirm } f
 import { button, holdButton, iconButton } from './controls';
 import { keyHint } from './display';
 import { h, uid } from './dom';
-import { domLayer, focusable, focusId } from './focusDom';
+import { domLayer, focusable, focusablesIn, focusId } from './focusDom';
 import { ICONS } from './icons';
 import { type Kit, toastRegion } from './kit';
 import { fillTextTokens } from './textTokens';
@@ -32,7 +32,10 @@ export interface DialogOptions {
   /** Cancel (Esc, B, the scrim, the close button). Omit to make the dialog uncancellable. */
   onCancel?: () => void;
   kind?: 'dialog' | 'sheet';
-  /** The control to focus first. */
+  /**
+   * The control to focus first. Default: the first control in the body, else the first action
+   * (FIX-MENUS: Options opened on its Back button, scrolled to the bottom, title out of view).
+   */
   initial?: HTMLElement;
 }
 
@@ -93,10 +96,15 @@ export function openDialog(kit: Kit, o: DialogOptions): DialogHandle {
   );
   kit.overlay.append(wrap);
   const undoInert = inertOthers(kit, wrap);
+  const body = panel.querySelector<HTMLElement>('.kr-dialog__body');
+  const firstInBody = body ? focusablesIn(body)[0] : undefined;
+  const bodyEl = firstInBody
+    ? (body?.querySelector<HTMLElement>(`[data-kr-f="${firstInBody.id}"]`) ?? undefined)
+    : undefined;
   const layer = domLayer(kit.focus, panel, {
     name: kind,
     onCancel: o.onCancel,
-    initialEl: o.initial ?? actions[0] ?? undefined,
+    initialEl: o.initial ?? bodyEl ?? actions[0] ?? undefined,
   });
   let open = true;
   return {
@@ -228,6 +236,49 @@ export interface TextBoxOptions {
   guardChoices?: boolean;
   /** The choice the focus starts on (default the first). */
   initialChoice?: number;
+  /**
+   * Offers "Skip scene" (FIX-DIALOGUE): a button on the box and the Menu key (Esc, M, Start).
+   * Called when the player skips; the box then closes and resolves with null.
+   */
+  onSkip?: () => void;
+}
+
+/**
+ * Hold to fast-forward (FIX-DIALOGUE): Confirm held this long (or a finger held down on the
+ * screen for `TAP_MS`) finishes the line and then advances one box every `FAST_FORWARD_STEP_MS`.
+ * It never answers a choice; a held key that reaches the next box keeps going at once.
+ */
+export const FAST_FORWARD_HOLD_MS = 350;
+export const FAST_FORWARD_STEP_MS = 90;
+/** Whether a hold is fast-forwarding now (it carries over to the next box while still held). */
+let fastForwarding = false;
+/** Since when a finger (or the mouse) is held down on the page outside a control, or null. */
+let pointerDownSince: number | null = null;
+let pointerWatched: Document | null = null;
+/**
+ * Watches presses on the page once, for the hold: a box that opens while the finger is still
+ * down (the hold just closed the box before it) keeps fast-forwarding.
+ */
+function watchPointer(doc: Document): void {
+  if (pointerWatched === doc) return;
+  pointerWatched = doc;
+  const win = doc.defaultView as Window;
+  doc.addEventListener(
+    'pointerdown',
+    (e) => {
+      const el = e.target instanceof Element ? e.target : null;
+      const control = !!el?.closest(
+        '.kr-textbox__choices, .kr-textbox__skip, .kr-dialog, .kr-touch, .kr-scrim',
+      );
+      pointerDownSince = control ? null : win.performance.now();
+    },
+    true,
+  );
+  const up = () => {
+    pointerDownSince = null;
+  };
+  doc.addEventListener('pointerup', up, true);
+  doc.addEventListener('pointercancel', up, true);
 }
 
 /**
@@ -262,6 +313,28 @@ export function textBox(kit: Kit, o: TextBoxOptions): Promise<number | null> {
   const burst = new ConfirmBurst();
   advance.addEventListener('click', () => next());
   box.prepend(advance);
+  // "Skip scene" (FIX-DIALOGUE): a plain button, no focus stop, so arrows and Enter keep to the
+  // dialogue; the Menu key does the same.
+  const skipBtn = o.onSkip
+    ? h(
+        'button',
+        { type: 'button', class: 'kr-textbox__skip', tabindex: '-1', dataset: { textbox: 'skip' } },
+        keyHint(kit, 'menu', t('kit.skipScene')),
+      )
+    : null;
+  const skip = () => {
+    if (!o.onSkip) return;
+    o.onSkip();
+    close();
+    resolveFn(null);
+  };
+  if (skipBtn) {
+    skipBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      skip();
+    });
+    box.append(skipBtn);
+  }
   kit.overlay.append(box);
   const win = kit.root.ownerDocument.defaultView as Window;
   let resolveFn: (v: number | null) => void = () => undefined;
@@ -278,6 +351,7 @@ export function textBox(kit: Kit, o: TextBoxOptions): Promise<number | null> {
       next();
     },
   });
+  if (o.onSkip) kit.input.onPress('menu', () => skip());
   let i = -1;
   let shown = 0;
   let full = '';
@@ -314,6 +388,7 @@ export function textBox(kit: Kit, o: TextBoxOptions): Promise<number | null> {
       }),
     );
     if (o.guardChoices && (confirmedRecently() || kit.input.held('confirm'))) burst.hold();
+    box.classList.add('kr-textbox--choices');
     if (o.choicesClass) box.classList.add(o.choicesClass);
     // While choices wait, the box-wide advance control is no focus stop (FIX2: arrow keys moved
     // focus onto it, so the ring vanished and Enter did nothing).
@@ -324,6 +399,7 @@ export function textBox(kit: Kit, o: TextBoxOptions): Promise<number | null> {
   };
   const close = () => {
     win.clearInterval(timer);
+    win.clearInterval(ffTimer);
     win.document.removeEventListener('pointerdown', tapDown, true);
     win.document.removeEventListener('pointerup', tapUp, true);
     layer.pop();
@@ -354,6 +430,7 @@ export function textBox(kit: Kit, o: TextBoxOptions): Promise<number | null> {
     }
     box.classList.toggle('kr-textbox--speaker', !!line.speaker);
     choices.replaceChildren();
+    box.classList.remove('kr-textbox--choices');
     advance.hidden = false;
     more.hidden = true;
     full = fillTextTokens(line.text);
@@ -406,6 +483,28 @@ export function textBox(kit: Kit, o: TextBoxOptions): Promise<number | null> {
   };
   win.document.addEventListener('pointerdown', tapDown, true);
   win.document.addEventListener('pointerup', tapUp, true);
+  // Hold to fast-forward: Confirm (keyboard, gamepad) or a finger held down past a tap.
+  let heldSince: number | null = null;
+  let lastStep = Number.NEGATIVE_INFINITY;
+  watchPointer(win.document);
+  const ffTimer = win.setInterval(() => {
+    const now = win.performance.now();
+    const finger = pointerDownSince !== null && now - pointerDownSince >= TAP_MS;
+    if (!kit.input.held('confirm') && !finger) {
+      heldSince = null;
+      fastForwarding = false;
+      return;
+    }
+    heldSince ??= now;
+    if (!fastForwarding && now - heldSince < FAST_FORWARD_HOLD_MS) return;
+    fastForwarding = true;
+    if (o.lines[i]?.choices?.length && !typing()) return;
+    if (now - lastStep < FAST_FORWARD_STEP_MS) return;
+    lastStep = now;
+    // A finger's hold must not also count as a tap when it lifts.
+    if (finger) down = null;
+    next();
+  }, 30);
   return new Promise((resolve) => {
     resolveFn = resolve;
     next();

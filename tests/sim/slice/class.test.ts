@@ -42,7 +42,14 @@ import { runShop, shopLines } from '../../../src/game/campaign/shop';
 import { regionForms } from '../../../src/game/campaign/testStart';
 import { runTraining } from '../../../src/game/campaign/training';
 import { habitatFoundFlag } from '../../../src/game/slice/accomplish';
-import { CLASS_OFFER_LATER_FLAG, classOfferPending, runClassOffer } from '../../../src/game/slice/classOffer';
+import {
+  CLASS_OFFER_LATER_FLAG,
+  CLASS_PICK_TEXT,
+  classChoiceLabel,
+  classOfferPending,
+  classRoster,
+  runClassOffer,
+} from '../../../src/game/slice/classOffer';
 import {
   createSliceSaveSystem,
   PLAYER_CALLS,
@@ -605,5 +612,37 @@ describe('the Artificer and Warden field perks (owner decision v0.68)', () => {
     for (const c of tidewaterGame().db.classes.values())
       expect(c.fieldPerk).not.toMatch(/craft|field-hazard/i);
     expect(masteryRulesOf({ id: 'artificer' as never }).map((r) => r.kind)).not.toContain('itemCrafted');
+  });
+});
+
+// Track FIX-GUIDANCE, item 5: each class says what it is good at on the choice itself, in plain
+// words, before the pick; the confirm page's description uses no unexplained term.
+describe('the class choice shows each description before the pick', () => {
+  test('labels every class with its plain summary, and the confirm page with a plain description', async () => {
+    const g = SliceGame.create(createSliceSaveSystem(createMemoryStorage()), 3);
+    g.chooseStarter(STARTER_FORMS[0] as FormId, 'tidewater' as RegionId);
+    const asked: { lines: string[]; options: string[] }[] = [];
+    const answers = [0, 0];
+    const ui = {
+      say: async () => {},
+      choose: async (_s: string | undefined, lines: readonly string[], options: readonly string[]) => {
+        asked.push({ lines: [...lines], options: [...options] });
+        return answers.shift() ?? 0;
+      },
+      toast: () => {},
+    };
+    await runClassOffer(g, ui);
+    const first = asked[0];
+    const roster = classRoster(g);
+    expect(first?.options).toEqual(roster.map(classChoiceLabel));
+    for (const c of roster) {
+      expect(CLASS_PICK_TEXT[c.id], c.id).toBeDefined();
+      expect(classChoiceLabel(c)).toBe(`${c.name}: ${CLASS_PICK_TEXT[c.id]?.short}`);
+      // No unexplained battle jargon in the plain text.
+      expect(CLASS_PICK_TEXT[c.id]?.plain, c.id).not.toMatch(
+        /\b(Rally|Recover|Brace|Focus|Disrupt|Withdraw\w*|actives|CP)\b/,
+      );
+    }
+    expect(asked[1]?.lines[0]).toBe(CLASS_PICK_TEXT[roster[0]?.id as string]?.plain);
   });
 });

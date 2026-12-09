@@ -7,6 +7,7 @@ import { getInput } from '../../../platform/input';
 import { getViewport } from '../../../platform/viewport';
 import { createKit, h, textBox, toast } from '../../ui/kit';
 import { playPrefs } from '../../ui/prefs';
+import { endSkip, inScene, lineSeen, markLineSeen, skipActive, startSkip } from '../../ui/seenLines';
 import { noteSpoken } from '../../ui/spoken';
 import type { WorldUi } from './ui';
 
@@ -50,14 +51,24 @@ export function createKitUi(doc: Document = document): WorldUi {
   let last: { speaker?: string; text: string } | null = null;
   return {
     async say(speaker, lines) {
-      last = { ...(speaker ? { speaker } : {}), text: one(lines) };
+      const text = one(lines);
+      last = { ...(speaker ? { speaker } : {}), text };
       // A battle that starts next leaves out an opening line the player has just read here.
-      noteSpoken(one(lines));
+      noteSpoken(text);
+      // "Skip scene" (FIX-DIALOGUE): a box read before passes at once while a skip runs; the
+      // first box not read before ends the skip and is shown.
+      const read = lineSeen(speaker, text);
+      if (skipActive()) {
+        if (read) return;
+        endSkip();
+      }
       await textBox(kit, {
-        lines: [{ ...(speaker ? { speaker } : {}), text: one(lines) }],
+        lines: [{ ...(speaker ? { speaker } : {}), text }],
         speed: playPrefs().textSpeed,
         ...withPortrait(),
+        ...(read && inScene() ? { onSkip: startSkip } : {}),
       });
+      markLineSeen(speaker, text);
     },
     async choose(speaker, lines, options, cancel, how) {
       const own = one(lines).trim();
@@ -86,6 +97,7 @@ export function createKitUi(doc: Document = document): WorldUi {
               }
             : {}),
         });
+        if (own) markLineSeen(speaker, own);
         const ask = e && i !== null ? e.confirm?.(i) : null;
         if (!ask) return i ?? 0;
         const yes = await textBox(kit, {

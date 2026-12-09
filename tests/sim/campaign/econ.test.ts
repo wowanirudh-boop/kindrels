@@ -8,7 +8,17 @@ import { TOWN_TRAIN_COMMAND } from '../../../content/_lib/townsfolk';
 import { FIND_SALES_CAP_BY_K, TRAINING_FEE_BY_RANK } from '../../../content/economy/prices';
 import type { ItemId } from '../../../src/contracts/ids';
 import { masteryRank } from '../../../src/engine/progression/library';
-import { findsSold, runShop, SELL_OPTION, sellLines, shopLines } from '../../../src/game/campaign/shop';
+import {
+  findsSold,
+  maxBuyable,
+  runShop,
+  SELL_OPTION,
+  SHOP_MAX_QTY,
+  type ShopScreenModel,
+  sellLines,
+  shopLines,
+  shopSections,
+} from '../../../src/game/campaign/shop';
 import { runTraining } from '../../../src/game/campaign/training';
 import { allRegionTriggers } from '../../../src/game/campaign/world';
 import { createSliceSaveSystem, SliceGame, STARTER_FORMS } from '../../../src/game/slice/game';
@@ -113,5 +123,54 @@ describe('the mending house coach', () => {
     expect(s.toasts).toEqual([`−${TRAINING_FEE_BY_RANK[1]} marks`, `−${TRAINING_FEE_BY_RANK[2]} marks`]);
     expect(s.asked[1]?.[1]).toMatch(/rank 0 → 1 · 100 marks$/);
     expect(s.asked[3]?.[1]).toMatch(/rank 1 → 2 · 250 marks$/);
+  });
+});
+
+describe('the shop screen (FIX-MENUS)', () => {
+  it('buys 1 up to what the player can afford, never more than 99', () => {
+    expect(maxBuyable(150, 1000)).toBe(6);
+    expect(maxBuyable(150, 149)).toBe(0);
+    expect(maxBuyable(1, 1_000_000)).toBe(SHOP_MAX_QTY);
+    expect(SHOP_MAX_QTY).toBe(99);
+  });
+
+  it('groups the stock into sections by kind, every item once, healing first', () => {
+    const g = newGame();
+    const lines = shopLines(g);
+    const sections = shopSections(g, lines);
+    expect(sections[0]?.id).toBe('healing');
+    expect(sections.flatMap((s) => s.lines.map((l) => l.id)).sort()).toEqual(lines.map((l) => l.id).sort());
+    for (const s of sections) expect(s.lines.length).toBeGreaterThan(0);
+    const orbs = sections.find((s) => s.id === 'orbs');
+    for (const l of orbs?.lines ?? []) expect(g.db.items.get(l.id)?.kind).toBe('orb');
+  });
+
+  it('a screen buys any quantity at once, sells through the dialogue, and Done says goodbye', async () => {
+    const g = newGame();
+    g.wallet.set({ ...g.wallet.get(), marks: 2000 });
+    const orb = shopLines(g).find((l) => l.id === 'field-orb');
+    if (!orb) throw new Error('no orb');
+    const before = g.items()['field-orb' as ItemId] ?? 0;
+    const s = scripted([sellLines(g).length]);
+    const visits: string[] = [];
+    let seen: ShopScreenModel | null = null;
+    await runShop(g, s.ui, async (m) => {
+      seen = m;
+      visits.push(visits.length === 0 ? 'sell' : 'done');
+      if (visits.length === 1) {
+        expect(m.buy('field-orb' as ItemId, 13)).toBeNull();
+        expect(m.owned('field-orb' as ItemId)).toBe(before + 13);
+        expect(m.marks()).toBe(2000 - 13 * orb.price);
+        expect(m.buy('field-orb' as ItemId, 99)).toMatch(/enough marks/);
+        return 'sell';
+      }
+      return 'done';
+    });
+    expect(seen).not.toBeNull();
+    expect(visits).toEqual(['sell', 'done']);
+    expect(g.items()['field-orb' as ItemId]).toBe(before + 13);
+    expect(s.toasts).toEqual(['You bought 13 Field Orbs.']);
+    expect(s.said.some((l) => l.includes('no finds to sell'))).toBe(true);
+    expect(s.said.at(-1)).toContain('Come back any time');
   });
 });

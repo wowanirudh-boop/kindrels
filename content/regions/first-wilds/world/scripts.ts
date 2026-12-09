@@ -14,6 +14,9 @@ import { hallWon, react, type TownTrigger, townsfolkFor } from '../../../_lib/to
 import { FIRST_WILDS_ROUTE_BEATS } from './beats';
 import { TOWNLIFE_QUEST_FOLK, TOWNLIFE_QUESTS } from './quests';
 
+// The hall trials (track LEADERS-first-wilds): re-exported so the region loader picks them up.
+export { FIRST_WILDS_HALL_TRIALS } from './hall-trials';
+
 export interface EnterAreaHook {
   id: string;
   on: 'enterArea';

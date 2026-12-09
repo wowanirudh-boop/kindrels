@@ -347,7 +347,21 @@ export function loanSwapOffer(g: SliceGame): { battle: number; members: string[]
   if (!run || run.suspended || run.inBattle || run.streak === 0) return null;
   const battle = run.streak - 1;
   if (run.entry.some((s) => loanTakenFrom(s) === battle)) return null;
-  return { battle, members: loanOpponentIds(g.save.seed, run.number, battle, familyOfIn(g)) };
+  // A beaten Kindrel of a family the team already has is not offered: it could only replace
+  // its own family's slot, which changes nothing (the pool holds one Kindrel per family).
+  const fam = familyOfIn(g);
+  const have = new Set(run.entry.map((s) => fam(poolDef(loanPoolId(s)).formId)));
+  const members = loanOpponentIds(g.save.seed, run.number, battle, fam).filter(
+    (id) => !have.has(fam(poolDef(id).formId)),
+  );
+  return members.length > 0 ? { battle, members } : null;
+}
+
+/** Every Kindrel of the team just beaten, offered or not (the swap's whole field). */
+export function loanBeatenTeam(g: SliceGame): string[] | null {
+  const run = loanRecord(g).run;
+  if (!run || run.suspended || run.inBattle || run.streak === 0) return null;
+  return loanOpponentIds(g.save.seed, run.number, run.streak - 1, familyOfIn(g));
 }
 
 /** Why a swap is refused (empty when it may be made). */
@@ -356,7 +370,10 @@ export function loanSwapIssues(g: SliceGame, give: number, take: string): EntryI
   const offer = loanSwapOffer(g);
   if (!run || !offer) return 'No swap is on offer.';
   if (!Number.isInteger(give) || give < 0 || give >= run.entry.length) return 'No such loaned Kindrel.';
-  if (!offer.members.includes(take)) return 'That Kindrel was not on the team you beat.';
+  if (!offer.members.includes(take))
+    return loanBeatenTeam(g)?.includes(take)
+      ? 'Your loaned team already has that family.'
+      : 'That Kindrel was not on the team you beat.';
   const next = run.entry.map((s, i) => (i === give ? `${take}@${offer.battle}` : s));
   return checkEntry(LOAN_LADDER, entrants(g, next));
 }

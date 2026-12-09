@@ -99,7 +99,8 @@ describe('Tidewater: the hall across the water', () => {
     expect(g.route.exit?.kind).toBe('door');
     expect(g.route.exit?.toAreaId).toBe('stiltmoor-hall');
     const text = wayFrom(onBoardwalk, target, g, { area: (id) => lookup(id)?.meta.name, item: (id) => id });
-    expect(text).toMatch(/steps north.*to the door of Stiltmoor Hall/);
+    // The hall island lies south-west of the square (stiltmoor.area.ts, track TOWNLIFE-tidewater).
+    expect(text).toMatch(/steps south.*to the door of Stiltmoor Hall/);
   });
 
   test('the goal for an expedition in the region carries the hall as its target', () => {

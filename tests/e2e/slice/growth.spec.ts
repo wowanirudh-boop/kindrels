@@ -55,10 +55,16 @@ async function fight(page: Page, capture = false): Promise<void> {
   const cmd = (sel: string) => page.locator(`.kb-commands [data-opt${sel}]`);
   for (let t = 0; t < 40; t++) {
     await page
-      .locator('.kb-commands [data-opt="fight"], .kb-commands [data-opt="continue"], .kb-grow__panel')
+      .locator(
+        '.kb-commands [data-opt="fight"], .kb-commands [data-opt="continue"], .kb-grow__panel, [data-moment="catch-continue"]',
+      )
       .first()
       .waitFor(SLOW);
-    if ((await page.locator('.kb-grow__panel').count()) || (await cmd('="continue"').count())) return;
+    if (
+      (await page.locator('.kb-grow__panel, [data-moment="catch-continue"]').count()) ||
+      (await cmd('="continue"').count())
+    )
+      return;
     const foe = await page.evaluate(() => {
       const el = document.querySelector('.kb-plate--foe .kr-bar--hp');
       return el ? Number(el.getAttribute('aria-valuenow')) / Number(el.getAttribute('aria-valuemax')) : 1;
@@ -74,8 +80,12 @@ async function fight(page: Page, capture = false): Promise<void> {
   throw new Error('the battle did not end');
 }
 
-/** Dismisses any level-up panels, then the result card. */
+/**
+ * Dismisses the level-up panel, then the result card. A catch has neither (FIX-DIALOGUE): the
+ * battle ends into the catch summary, which is left for the test.
+ */
 async function finishBattle(page: Page): Promise<void> {
+  const caught = page.locator('[data-moment="catch-continue"]');
   for (let i = 0; i < 6; i++) {
     const panel = page.locator('.kb-grow__panel');
     if (await panel.count()) {
@@ -84,7 +94,13 @@ async function finishBattle(page: Page): Promise<void> {
     }
     break;
   }
-  await page.locator('.kb-commands [data-opt="continue"]').click(SLOW);
+  if (!(await caught.count())) {
+    await page
+      .locator('.kb-commands [data-opt="continue"], [data-moment="catch-continue"]')
+      .first()
+      .waitFor(SLOW);
+    if (!(await caught.count())) await page.locator('.kb-commands [data-opt="continue"]').click(SLOW);
+  }
   await expect.poll(async () => (await play(page))?.inBattle, SLOW).toBe(false);
 }
 
@@ -191,30 +207,34 @@ test('an eligible Kindrel is offered evolution: Not now keeps it; Evolve changes
   expect(errors).toEqual([]);
 });
 
-test('a first catch shows the new catalog entry, then the nickname offer can be skipped', async ({
+test('a first catch shows one summary: the entry, the types, Continue skips the nickname', async ({
   page,
 }, info) => {
   test.setTimeout(150_000);
   const errors = await open(page);
+  const summary = page.locator('[data-moment="catch-continue"]');
   for (let n = 0; n < 6 && (await play(page))?.party.length === 1; n++) {
     await page.evaluate(() => window.__kindrelsPlay?.tune(0, { xpFill: 0 }));
     await startWild(page, 'puffwick', 2);
     await fight(page, true);
     await finishBattle(page);
+    if (await summary.count()) break;
     await settleWorld(page);
-    if ((await play(page))?.party.length === 2) break;
-    await page.evaluate(() => window.__kindrelsPlay?.state());
   }
-  const entry = page.locator('[data-moment="entry-continue"]');
-  await expect(entry).toBeVisible(SLOW);
-  await expect(page.locator('.kr-entry__name')).toHaveText(/\S/);
-  await expect(page.locator('.kr-entry__types .kr-chip, .kr-entry__types > *').first()).toBeVisible();
-  await shot(page, info, 'new-entry');
-  await entry.click();
-  const skip = page.locator('[data-moment="nickname-skip"]');
-  await expect(skip).toBeVisible(SLOW);
-  await shot(page, info, 'nickname');
-  await skip.click();
+  // FIX-DIALOGUE: one panel instead of the result card, the catalog card and the nickname offer.
+  await expect(summary).toBeVisible(SLOW);
+  const panel = page.locator('.kr-catch__panel');
+  await expect(panel).toContainText('Caught Puffwick!');
+  await expect(panel.locator('[data-ribbon="entry"]')).toHaveText('New catalog entry');
+  await expect(panel.locator('.kr-entry__types .kr-chip, .kr-entry__types > *').first()).toBeVisible();
+  await expect(page.locator('[data-moment="nickname-skip"], [data-moment="entry-continue"]')).toHaveCount(0);
+  await shot(page, info, 'catch-summary');
+  // Continue is focused: Enter (or a tap) goes on with no nickname.
+  if (info.project.name === 'desktop') {
+    await expect(summary).toBeFocused();
+    await page.keyboard.press('Enter');
+  } else await summary.tap();
+  await expect(summary).toHaveCount(0);
   await expect.poll(async () => (await play(page))?.busy, SLOW).toBe(false);
   const caught = await page.evaluate(() => window.__kindrelsPlay?.kindrel(1));
   expect(caught?.formId).toBe('puffwick');

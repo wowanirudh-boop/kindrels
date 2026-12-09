@@ -21,8 +21,10 @@ import { currentGoal, type Goal, type GoalData } from './goal';
 export function gameGoalData(
   areaName: (id: string) => string | undefined,
   area?: (id: string) => CompiledArea | undefined,
+  hallReadiness?: (hallId: string) => string | undefined,
 ): GoalData {
   return {
+    ...(hallReadiness ? { hallReadiness } : {}),
     regionName: (id) => regionPack(id)?.def.name ?? id,
     gateTo: (id) => HUB_GATE_NAMES[id],
     gateWhere: (id) => HUB_GATE_WHERE[id],
@@ -55,6 +57,20 @@ export function gameGoalData(
 }
 
 /** The goal for the game as it stands, with the player in `here`. */
-export function gameGoal(g: SliceGame, data: GoalData, here: RegionId | 'hub' | undefined): Goal {
-  return currentGoal({ flags: g.flags.get(), world: g.world.get(), hasPartner: g.hasStarter(), here }, data);
+export function gameGoal(
+  g: SliceGame,
+  data: GoalData,
+  here: RegionId | 'hub' | undefined,
+  areaId?: string,
+): Goal {
+  return currentGoal(
+    {
+      flags: g.flags.get(),
+      world: g.world.get(),
+      hasPartner: g.hasStarter(),
+      here,
+      ...(areaId !== undefined ? { areaId } : {}),
+    },
+    data,
+  );
 }

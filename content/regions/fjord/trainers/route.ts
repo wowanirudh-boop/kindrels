@@ -218,7 +218,7 @@ export const FJORD_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     title: 'Lighthouse Keeper',
     relLevel: [330, 380],
     aiProfile: 'defensive',
-    members: [m('leamling'), m('rivglim'), m('tinsbill')],
+    members: [m('leamling'), m('aurapuff'), m('tinsbill')],
     intro: ['My lamp guides ships home. Let it guide you to a loss.'],
     defeat: ['Bright one, aren’t you.'],
     after: ['Keeper Morrow knows the lamp. Ask her, by the tower door.'],

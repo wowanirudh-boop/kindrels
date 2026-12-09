@@ -16,13 +16,17 @@ Checks: `tests/sim/regions/first-wilds/`.
 
 ## Halls
 
-| Hall        | Element | Format  | Philosophy                         | Master                 | Band (per mille) | Story |
-| ----------- | ------- | ------- | ---------------------------------- | ---------------------- | ---------------- | ----- |
-| Emberroot   | fire    | singles | kindling: heat that waits          | Elder Imre Vaskel, 5   | 180–200          | 150   |
-| Stonecircle | terra   | singles | endurance and memory               | Elder Halma Grist, 6   | 300–320          | 300   |
-| Mirror Lake | ice     | doubles | reflection: adapt or be carried    | Elder Ylva Morrow, 6   | 420–440          | 450   |
-| Reedmouth   | water   | singles | patience: the tide always comes    | Elder Oswin Tarrant, 7 | 520–540          | 600   |
-| Rootgather  | grass   | doubles | origin: change earned, never given | Elder Maelis Thorne, 8 | 640–660          | 750   |
+Each master has a game plan (`TrainerDef.plan`, track LEADERS-first-wilds; owner decision 2026-12-09) and its hall a trial keeper (`world/hall-trials.ts`). Plans, counters and measurements: `planning/leaders-first-wilds/`.
+
+| Hall        | Element | Format  | Plan           | Master                 | Band (per mille) | Story |
+| ----------- | ------- | ------- | -------------- | ---------------------- | ---------------- | ----- |
+| Emberroot   | fire    | singles | status stall   | Elder Imre Vaskel, 5   | 180–200          | 150   |
+| Stonecircle | terra   | singles | entry hazards  | Elder Halma Grist, 5   | 300–320          | 300   |
+| Mirror Lake | ice     | doubles | speed control  | Elder Ylva Morrow, 5   | 420–440          | 450   |
+| Reedmouth   | water   | singles | weather (rain) | Elder Oswin Tarrant, 6 | 520–540          | 600   |
+| Rootgather  | grass   | doubles | set-up sweeper | Elder Maelis Thorne, 8 | 640–660          | 750   |
+
+Marshal Kael plays a layered plan (every hall's lesson in one team); Champion Seren pivots on Calls.
 
 ## Open points
 

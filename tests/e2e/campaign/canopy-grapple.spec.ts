@@ -166,12 +166,16 @@ test('Canopy, crest 2 to Highbough Hall: the Grapple Line, the ladder, the hall'
   await placeAt(page, 'highbough', 22, 18);
   await expect.poll(() => goalWay(page), SLOW).toMatch(/to the door of Highbough Hall$/);
   const first = Number(/(\d+) steps/.exec(await goalWay(page))?.[1]);
-  await walk(page, 'ArrowUp', 4);
-  expect((await here(page)).y).toBeLessThanOrEqual(14);
+  // One tile at a time to the ladder head: a held key can carry the player past it on a slow
+  // runner (two steps between reads), which moved the route's start and broke the count check.
+  await tapUntil(page, 'ArrowUp', async () => (await here(page)).y <= 14);
+  expect((await here(page)).y).toBe(14);
   expect(await page.locator('.kr-textbox').count()).toBe(0);
-  // The count fell as the player climbed.
-  const after = Number(/(\d+) steps/.exec(await goalWay(page))?.[1]);
-  expect(after).toBeLessThan(first);
+  // The count fell as the player climbed. The goal line refreshes on its own tick after a step,
+  // so read it until it has caught up with the climb.
+  await expect
+    .poll(async () => Number(/(\d+) steps/.exec(await goalWay(page))?.[1] ?? Number.NaN), SLOW)
+    .toBeLessThan(first);
   // The hall stands west of the ladder head since the town redraw (door at 18,12): up onto the
   // plaza's front row, west along it to the door, then in.
   await tapUntil(page, 'ArrowUp', async () => (await here(page)).y <= 13);

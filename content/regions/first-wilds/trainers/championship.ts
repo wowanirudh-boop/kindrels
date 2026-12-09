@@ -81,14 +81,27 @@ export const FIRST_WILDS_CHAMPION: PlacedTrainer = row({
   rel: [930, 930],
   story: 900,
   cls: 'warden',
-  ai: 'adaptive',
+  ai: 'counterSpecialist',
+  // Pivot and Calls (track LEADERS-first-wilds): resist-switches on Withdraw, Brace and Recover,
+  // then a fast finisher. Six authored (ruling P6); the region pack adds two from the catalog.
+  // No authored moves: the team builder slots the plan's key moves into its own kits, which keeps
+  // the champion near the CHAMP v4 balance that tests/sim/balance/champion8.test.ts pins.
+  plan: {
+    archetype: 'pivot',
+    lead: 'oozeskip',
+    win: ['rheokit'],
+    keys: ['regal-poise', 'hold-fast', 'purge-draught', 'bulwark-plating', 'favouring-wind', 'shard-scatter'],
+    switch: 'pivot',
+    calls: ['withdraw', 'brace', 'recover'],
+    counter: 'Do not chase her switches: lay hazards so every pivot pays, and answer the sweeper early.',
+  },
   team: [
-    'wardnub',
+    ['oozeskip', 'oozebarrow'],
     ['rheokit', 'rheostorm'],
     'oakshoot',
     ['firnfinch', 'firnlammer'],
     'wickwing',
-    ['oozeskip', 'oozebarrow'],
+    'wardnub',
   ],
   intro: 'Everything began here. So does the last climb. Show me all of it.',
   defeat: 'Then it is yours to carry on. Well fought.',

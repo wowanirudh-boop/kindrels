@@ -62,6 +62,11 @@ export interface GoalState {
   hasPartner: boolean;
   /** The region of the area the player stands in ('hub' on campus). */
   here: RegionId | 'hub' | undefined;
+  /**
+   * The area the player stands in (track FIX-GUIDANCE; speedrun-terrace: "head to Mistcloister"
+   * stayed up after the player got there). Optional: without it the story step reads as before.
+   */
+  areaId?: string;
 }
 
 /** What the goal reads from the game's data; injected so the goal stays pure. */
@@ -78,6 +83,11 @@ export interface GoalData {
   areaName(id: string): string | undefined;
   /** The region's halls in story order, with the area each stands in. */
   halls(id: RegionId, flags: FlagState): readonly { id: string; areaId: string; won: boolean }[];
+  /**
+   * A hall's readiness line (track FIX-GUIDANCE): the master's main type, the recommended level and
+   * the player's eligible count. Optional: no readiness line without it.
+   */
+  hallReadiness?(hallId: string): string | undefined;
   /** Where a hall's master stands (track FIX3a: the goal line points inside the region too). */
   hallSpot?(hallId: string): Target | undefined;
   venue(id: RegionId): string | undefined;
@@ -113,6 +123,8 @@ export function storyStep(s: GoalState, d: GoalData, region: RegionId): string |
   if (!o || /\.(championship|handoff)$/.test(o.text)) return undefined;
   const where = o.at ? d.areaName(o.at) : undefined;
   if (!where) return undefined;
+  // Already there: the step is to look around, not to travel (track FIX-GUIDANCE).
+  if (s.areaId !== undefined && s.areaId === o.at) return `you are in ${where}: talk to the people here.`;
   return /\.arrive$/.test(o.text) ? `arrive in ${where}.` : `head to ${where}.`;
 }
 
@@ -226,14 +238,16 @@ export function currentGoal(s: GoalState, d: GoalData): Goal {
   if (next) {
     const won = halls.filter((h) => h.won).length;
     const where = d.areaName(next.areaId) ?? 'the next hall';
+    const ready = d.hallReadiness?.(next.id);
+    const more =
+      story ??
+      `Crests: ${won} of ${halls.length}. Halls are taken in order; a hall's master gives its crest, its other trainers are optional.`;
     return withSide(
       at(
         {
           key: `hall-${next.id}`,
           text: `Win the crest at ${where}.`,
-          detail:
-            story ??
-            `Crests: ${won} of ${halls.length}. Halls are taken in order; a hall's master gives its crest, its other trainers are optional.`,
+          detail: ready ? `${ready} ${more}` : more,
         },
         d.hallSpot?.(next.id) ?? { areaId: next.areaId },
       ),

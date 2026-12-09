@@ -1,6 +1,6 @@
 # LEADERS-starwell status
 
-Branch `claude/leaders-starwell` (base `main` 9e8795e, with `claude/leaders-core` merged in for the `TrainerPlan` contract and the skill-gap harness). Plan: [`PLAN.md`](PLAN.md).
+Branch `claude/leaders-starwell`, with `claude/integ-w35` merged in (integrator's request, 2026-12-09). Every file outside this track's paths is exactly as on `integ-w35`, LEADERS-CORE's included. (`claude/leaders-starwell-w33` was an earlier rebuild on `integ-w33`; this branch supersedes it.)
 
 ## Done
 
@@ -82,4 +82,5 @@ Targets: masher ≤ 25%, tier 4 on a counter team ≥ 70% (hall 1: ≤ 50% and �
 - `planning/DECISIONS.md` gains four LEADERS-starwell rows.
 
 
-Last run (2026-12-09, head before this commit): `npm run check` exit 0 (306 test files, 4,907 passed, 5 expected failures, 14 skipped); browser checks 21 passed, 0 failed, 42 skipped by design (desktop-only specs) on desktop, phone-portrait and phone-landscape.
+
+Last run (2026-12-09, on `integ-w35` merged, head before this commit): `npm run check` ran 342 test files: 5,426 passed, 8 expected failures, 14 skipped, and 4 failed, all four also failing on `integ-w35` alone (tidewater and first-wilds overlap, tuskpup, champion8 mean). NO-GRIND passes. Browser checks 21 passed, 0 failed, 42 skipped by design on desktop, phone-portrait and phone-landscape.

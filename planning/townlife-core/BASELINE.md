@@ -10,6 +10,7 @@ Measured on `main` at 9e8795e (plus this track's checks), with `npm run townlife
 | Towns in a plan template (hall zone and road band) shared by more than 3 towns | 37 | 47 towns |
 | Gate-village pairs with layout similarity above 0.40 | 21 | 28 pairs of 8 gate villages |
 | Towns with the hall in the top third, beyond half of the towns with a hall | 18 (36 of 37 at the top) | 37 towns with a hall |
+| Doors, warp arrivals and quest givers cut off once every sign, NPC and trainer is placed (enforced at 0 from the start) | 0 | every town and route warp and gate, every quest giver |
 | Towns whose mending house or store is the same room as another town's (counted once per room) | 100 | 50 mending houses, 50 stores |
 
 ## How each check measures

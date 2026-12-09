@@ -37,6 +37,17 @@ export const TIDEWATER_AREAS = {
   underground: ['drowned-catacombs', 'customs-cellars', 'steamvent-tubes'],
   landmarks: ['tidal-lighthouse'],
   /**
+   * Rooms behind other town doors (track TOWNLIFE-tidewater): the tide office, the guild barge's
+   * council room, the pan reeve's house, the mill house and the Ministry's survey office.
+   */
+  rooms: [
+    'stiltmoor-tide-office',
+    'lantern-market-guild',
+    'saltreach-panhouse',
+    'upriver-mill-millhouse',
+    'delta-crown-survey-office',
+  ],
+  /**
    * The mending house and the store of every town (track WD-CORE, owner direction v0.62):
    * interiors from `content/_lib/services.ts`, entered through a door on the town map.
    */
