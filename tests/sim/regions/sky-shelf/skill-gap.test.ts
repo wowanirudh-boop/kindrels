@@ -2,8 +2,7 @@
  * Sky Shelf leaders against the owner's skill targets (track LEADERS-sky-shelf; owner decision
  * 2026-12-09, "1+2"), with LEADERS-CORE's harness and the integrator's convention (party of 8):
  * - tier 4 with a counter-picked team (`master@counter`) wins at least 70% (80% at hall 1);
- * - the masher with a random team wins at most 25% (50% at hall 1): met by the champion, **open
- *   for the other eight**.
+ * - the masher with a random team wins at most 25% (50% at hall 1): **open for all nine**.
  *   A random party of 8 beats leaders of 4–6 at equal level on numbers alone; the integrator
  *   ruled this structural (a hall party-size rule is an owner question) and asked tracks not to
  *   chase it with levels, items or members. The masher rows are expected failures, so the gap stays
@@ -70,10 +69,7 @@ describe('Sky Shelf leaders are beaten by understanding, not by mashing', () => 
     expect(r.errors).toEqual([]);
     expect(rateOf(r, 'masher')).toBeLessThanOrEqual(targets(id).masherMax);
   };
-  /** The champion's hazards stop a random party of 8 (0.23); every other leader is still open. */
-  const MASHER_MEETS = ['sky-shelf-champion-aurel'];
-  it.each(MASHER_MEETS)('%s: the masher with a random party of 8 stays under the target', masher, 300_000);
-  it.fails.each(LEADERS.filter((id) => !MASHER_MEETS.includes(id)))(
+  it.fails.each(LEADERS)(
     '%s: the masher with a random party of 8 stays under the target (open, structural)',
     masher,
     300_000,

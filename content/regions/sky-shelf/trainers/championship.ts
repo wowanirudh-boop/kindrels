@@ -117,7 +117,7 @@ export const SKY_SHELF_CHAMPION: TrainerDef = trainer({
   relLevel: [930, 930],
   storyPos: STORY,
   classId: 'beastmaster',
-  aiProfile: 'strategist',
+  aiProfile: 'adaptive',
   archetype: 'sky-hazards',
   plan: {
     archetype: 'hazards',
