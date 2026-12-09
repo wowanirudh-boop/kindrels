@@ -2,7 +2,43 @@
 
 Done. Branch `claude/leaders-first-wilds` (merges `claude/leaders-core` at 565ecd78, then `claude/integ-w37` at 7b6d0714).
 
-## v0.74: advanced regions field eight at every hall (owner decision 2026-12-09, GDD §17; current)
+## v0.76: harder Hard and Master (owner decision 2026-12-09, GDD §20; current)
+
+Merged `claude/integ-w38` at 4a7f31c5 (the `difficulties` contract on trainers and team members). First Wilds is an advanced region (masters already field eight), so item 2 (bigger Hard and Master teams) does not apply.
+
+**Staged, not wired in.** The team builder does not read `difficulties` yet (`grep` finds no reader in `src/`; track DIFFICULTY's milestone 1 is not on `claude/difficulty` at 1dbc5773). Wired in today, every alternate pair and every Hard-only trainer would also appear on Casual and Normal, and the masters would field nine or ten (failing the hall engine's maximum of eight, the size check and the champion's six-authored pin). So the content lives in `content/regions/first-wilds/trainers/hard.ts`, which `trainers/index.ts` does not re-export: **Casual and Normal are byte-for-byte unchanged**, and every trainer the region loader sees is as before. When milestone 1 lands, wiring is two steps: apply `withHardAlternates(def, slug)` to the authored leaders and add `FIRST_WILDS_HARD_ONLY` to `FIRST_WILDS_PLACED`. `tests/sim/regions/first-wilds/hard.test.ts` checks the staged content today, including the repetition and family caps as they will be once wired.
+
+**1. Stronger alternates (Hard and Master; the authored member stays on Casual and Normal):**
+
+| Leader | Casual, Normal | Hard, Master | Why |
+|---|---|---|---|
+| Imre | eeriefoal | crinoplume | a full-strength stall wall in place of a first-stage ghost |
+| Imre | oasthatch | aurapuff | a single-stage healer-guard in place of a first-stage burner (fire stays 5 of 8) |
+| Halma | veerpip (veercrag) | hailcub (hailbrawn) | a bulkier rock stone-layer with its own Star Alignment |
+| Ylva | whirnymph (whirdart) | zoltpillar | a single-stage paralyser |
+| Maelis | hopleaf | twigjab (twigmaul) | a third-stage grower (grass stays 6 of 8) |
+| Kael | rivglim (rivlantern) | vanacurl (vanaguard) | a sturdier screen-setter that also Goads |
+
+Plan members (lead, win condition) are never swapped (tested). Every alternate is in the region's catalog, at its story stage, at least as strong by base total as the member it replaces, with moves its form learns at its level on Hard and Master (tested).
+
+**Leaders that take no alternate:**
+- **Oswin:** the region's catalog has no stronger Water or rain family under the repetition caps (all Water families are on his team already or branch out of the region; noctvolt was weaker than rushgale by base total).
+- **Champion Seren:** the region test pins her six authored members (ruling P6), and the region pack fills the champion to eight by counting members without reading `difficulties`, so an alternate pair would leave her at seven on Casual and Normal. It needs a `difficulties`-aware padding (LEADERS-CORE or DIFFICULTY) first.
+
+**3. Hard- and Master-only route trainers** (`difficulties: ['hard', 'master']`, three Kindrels each, no authored kits). The count is the integrator's estimate (one per hall from mid-region on, more before the late halls) until DIFFICULTY's per-hall table lands:
+
+| Trainer | Area, tile | Before hall | Team | Band, story |
+|---|---|---|---|---|
+| Sigrun, glacier climber | Glacier Steps (35, 16) | Mirror Lake | crinoplume, zenorbit, vigilpod | 380–410, 380 |
+| Orrin, root warden | Greatroot Fringe (30, 15) | Reedmouth | whambud, algiloth, oldbrowse | 500–530, 520 |
+| Maren, Heartwood ranger | Heartwood (22, 16) | Rootgather | velkit, vowpetal, veerpip | 620–650, 650 |
+| Tolle, Glowroot delver | Cavern Glowroot (20, 4) | Rootgather | arcfledge, wallowmud, wispaw | 630–660, 700 |
+
+Their families were chosen by a search so that, once wired, no team in the region overlaps another by half or more: First Wilds stays at 81 overlapping teams (baseline 81) and every family within its cap (tested). They stand on free, walkable, reachable tiles off the path, outside the halls (tested).
+
+**Not done until DIFFICULTY milestone 1:** the wiring, the per-difficulty size and content-only checks, the trainer count against DIFFICULTY's table, and unpinning. No XP rate, Normal team or other region's file changed.
+
+## v0.74: advanced regions field eight at every hall (owner decision 2026-12-09, GDD §17)
 
 Merged `claude/integ-w37` at 4a1aae88. First Wilds is an advanced region, so all five masters field eight again: the v0.71 teams (commit 44e1f239) restored unchanged (members, kits, levels; the added members and their roles are in the v0.71 section below). Repetition re-checked on this integ-w37: First Wilds' overlap count is 81 (baseline 81), no family over its cap.
 

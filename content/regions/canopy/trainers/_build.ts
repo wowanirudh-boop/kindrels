@@ -17,6 +17,7 @@ import type {
   TrainerId,
 } from '../../../../src/contracts/ids';
 import type {
+  Difficulty,
   TeamMemberTemplate,
   TrainerDef,
   TrainerPlan,
@@ -49,7 +50,15 @@ export type CanopyProfile =
 /** A team member: a family, optionally a pinned form (for a branch outside the catalog) and an offset. */
 export function m(
   family: string,
-  opts: { form?: string; offset?: number; moves?: string[]; item?: string; talents?: string[] } = {},
+  opts: {
+    form?: string;
+    offset?: number;
+    moves?: string[];
+    item?: string;
+    talents?: string[];
+    /** Owner decision v0.76: fielded only on these difficulties. */
+    difficulties?: Difficulty[];
+  } = {},
 ): TeamMemberTemplate {
   return {
     familyId: family as FamilyId,
@@ -58,6 +67,7 @@ export function m(
     ...(opts.moves !== undefined ? { moves: opts.moves as MoveId[] } : {}),
     ...(opts.item !== undefined ? { heldItem: opts.item as ItemId } : {}),
     ...(opts.talents !== undefined ? { talents: opts.talents as TalentId[] } : {}),
+    ...(opts.difficulties !== undefined ? { difficulties: opts.difficulties } : {}),
   };
 }
 
@@ -80,6 +90,8 @@ export interface TrainerSpec {
   archetype?: string;
   /** The game plan the AI plays (LEADERS-CORE's `TrainerPlan`; track LEADERS-canopy). */
   plan?: TrainerPlan;
+  /** Owner decision v0.76: the trainer exists only on these difficulties. */
+  difficulties?: Difficulty[];
 }
 
 export function trainer(s: TrainerSpec): TrainerDef {
@@ -94,6 +106,7 @@ export function trainer(s: TrainerSpec): TrainerDef {
     classId: s.cls as ClassId,
     aiProfile: s.ai,
     ...(s.plan !== undefined ? { plan: s.plan } : {}),
+    ...(s.difficulties !== undefined ? { difficulties: s.difficulties } : {}),
     team: { members: s.team, ...(s.archetype !== undefined ? { archetype: s.archetype } : {}) },
     format: s.format ?? 'singles',
     ...(s.faction !== undefined ? { factionId: s.faction as FactionId } : {}),

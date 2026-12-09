@@ -370,3 +370,80 @@ Measured with `contentOnlyCampaign`, seed 20261209. Gap = content-only arrival m
 - **No-grind's natural upper side holds:** no hall is over the Solid limit, and Masterful stays at 42 of 47.
 - **Heal coverage:** the campaign tests pass, including `heal-coverage.test.ts` and `healPoints.test.ts`.
 - **The first-time player's hall 1** is unchanged: 97% within two tries.
+
+## Hard and Master (owner decision GDD v0.76, section 20; integrator)
+
+Base: `claude/integ-w38` 4a7f31c5 or newer, merged; no force-push. Data: `content/regions/fjord/trainers/difficulty.ts`. Checks: `tests/sim/regions/fjord/difficulty.test.ts`.
+
+### Staged, not live
+
+The engine does not apply `difficulties` yet (`buildNpcTeam` on this base reads every member), so wiring Hard/Master members into the region's teams now would change Casual and Normal.
+
+**How it's held back:** the content is authored with the contract's fields and kept behind `FJORD_DIFFICULTY_LIVE = false`. No Fjord trainer carries `difficulties` today, so Casual and Normal are unchanged; a test checks this. The other checks read the staged data per difficulty with the contract's rule (`membersOn`).
+
+**When DIFFICULTY milestone 1 lands:**
+1. Flip the switch.
+2. Route `withDifficulties` through `trainers/index.ts`.
+3. Add `FJORD_HM_ROUTE_TRAINERS` to the placed trainers.
+4. Run DIFFICULTY's per-difficulty size and content-only checks.
+5. Adjust the trainer count to its per-hall table.
+6. Unpin the region.
+
+### Stronger alternates
+
+The left member stays on Casual and Normal; the right one replaces it on Hard and Master.
+
+| Leader | Casual / Normal → Hard / Master | Base total |
+|---|---|---|
+| Torvald Rask (Beaconholm) | Cragmantle → Kuprocoil (a Terra wall for the hazard plan) | 497 → 521 |
+| Jens and Maren Arvik (Northsound) | Kvaldrake → Kryofang | 497 → 539 |
+| | Quidstorm → Cogsage | 513 → 547 |
+| Tamsin Hale | Lithmurk → Kolossaur (a Terra pivot) | 517 → 543 |
+| Ragna Solberg (champion) | Quidstorm → Cablemaw | 513 → 535 |
+
+**Plans that cannot take an alternate (reported):**
+- **Sigrun Vale and Halvard Mott:** each fields three, all of them plan members (the lead, win condition and key-move holders).
+- **Brynja Fell:** every member but Tizzhawk carries the plan, and no stronger Air family has room under the family cap (Foliscythe is at 12).
+- **Ottilie Brann:** no stronger Fire family has room under the cap (Charlug, Oasthatch and Logcub are over it), and her non-core members are already final forms.
+
+### Extra members (halls 1–4)
+
+| Hall | Normal | Hard: + `['hard','master']` | Master: + `['master']` |
+|---|---:|---|---|
+| Harrowhaven | 3 | Nacrab, Hoarsprig, Kryokit (6) | Eiderpuff, Newtflick (8) |
+| Pinecrest | 3 | Limbopus, Jinxnip, Inkwisp (6) | Quobwrack, Newtflick (8) |
+| Windroost | 6 | none (6) | Aerosilk, Lulliris (8) |
+| Beaconholm | 6 | none (6) | Clackpip, Cogwhorl (8) |
+| Steamholt, Northsound | 8 | 8 | 8 |
+
+Per difficulty, the halls field:
+- Casual and Normal: 3, 3, 6, 6, 8, 8.
+- Hard: 6, 6, 6, 6, 8, 8.
+- Master: 8 at every hall.
+
+Hale and the champion keep their sizes.
+
+### Hard- and Master-only route trainers
+
+These use `difficulties: ['hard', 'master']`, three Kindrels each, at the top of their area's band.
+
+| Trainer | Area | Band position | Team | Before |
+|---|---|---|---|---|
+| Solvor, Ledge Runner | Cliff Walk | 330–360 | Lulliris, Asterfist, Cablebarb | Windroost |
+| Halldis, Lamp Polisher | Beaconholm | 390–420 | Lodestride, Chasmseer, Fifecada | Beaconholm |
+| Arnfinn, Ice Cutter | Glacier Field | 550–580 | Quarrox, Zirbud, Kizzgrub | Steamholt |
+| Gudbrand, Vent Watcher | Vent Fields | 630–660 | Knotscythe, Itchweaver, Aurapuff | Steamholt |
+| Sigbjorn, Column Climber | Basalt Flats | 730–760 | Thrasaur, Lycespin, Kalfrost | Northsound |
+| Herdis, Ferry Clerk | Northsound | 750–780 | Leamstorm, Jadefrond, Twigmaul | Northsound |
+
+- **Count:** six, following the integrator's estimate of one per hall from mid-region and two before the late halls. None are before halls 1 and 2, where the content-only margin is +2 on Normal. DIFFICULTY's per-hall table will set the final count.
+- **Raised-level margin:** I did not measure the margin at Hard and Master's raised levels; that needs DIFFICULTY's engine.
+
+### Repetition and validity, every difficulty
+
+- **Overlap:** Fjord's overlapping-team count stays at 72 on Casual, Normal, Hard and Master. On Hard, the first choices would have reached 74; two picks were changed to hold it at 72.
+- **Family cap:** no family exceeds the cap on any difficulty.
+- **Forms:** every member fields a Fjord catalog form at the stage story position picks. No legendaries.
+- **Moves:** members without authored moves take the level moveset, plus their plan's key moves where they learn them.
+
+Not changed: XP rates, Normal teams, and other regions' files.
