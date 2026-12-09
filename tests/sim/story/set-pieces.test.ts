@@ -55,11 +55,21 @@ function playSmart(g: SliceGame, p: PreparedBattle): BattleResult {
 }
 
 describe('campaign set pieces (ENDGAME)', () => {
-  it('every story boss battle the game can stage is a two-action boss battle, and winnable', () => {
-    const g = fresh();
-    const bosses = all.filter((b) => b.c.kind === 'boss' && g.db.trainers.has(b.c.trainer as TrainerId));
+  // One boss per case, so each stays well inside the default time on a slow runner; each starts
+  // from a fresh late save (the old single case healed one save between bosses).
+  const bosses = (() => {
+    const db = fresh().db;
+    return all.filter((b) => b.c.kind === 'boss' && db.trainers.has(b.c.trainer as TrainerId));
+  })();
+
+  it('the game stages at least three story boss battles', () => {
     expect(bosses.length).toBeGreaterThanOrEqual(3);
-    for (const { scene, c } of bosses) {
+  });
+
+  it.each(bosses.map((b) => [b.scene, b] as const))(
+    '%s: a two-action boss battle, and winnable',
+    (scene, { c }) => {
+      const g = fresh();
       const p = g.prepare(requestOf(c));
       expect(p.setup.kind, scene).toBe('boss');
       expect(p.setup.rules.actionsPerTurn, scene).toBe(2);
@@ -77,9 +87,8 @@ describe('campaign set pieces (ENDGAME)', () => {
         won = playSmart(h, h.prepare(requestOf(c))).winner === 0;
       }
       expect(won, `${scene}: a smart late-save player should beat the boss`).toBe(true);
-      g.healAll();
-    }
-  });
+    },
+  );
 
   it('the Canopy council warden’s test is a survive battle the player can last', () => {
     const warden = all.find((b) => b.c.trainer === 'canopy-council-warden');
