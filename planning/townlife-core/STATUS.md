@@ -74,6 +74,10 @@ Round 2 (polled 2026-12-08 23:44 UTC; all eight branches have a needs list now):
 | A catch event or party predicate | sky-shelf | Yes: `show` step (`caughtIn`, form, family, type) and `catch` step; no separate caught event |
 | GDD: battle, catch and story-gated quests | terrace | Yes (round 1) |
 
+## Roadside healers (2026-12-09 06:45 UTC)
+
+Six region branches added roadside healers (fix-guidance, GDD v0.73): first-wilds e851dbbc, fjord 82f2aeee, iron-capital 8c25e084, sky-shelf cb6f5613, starwell 25ca63fd, terrace 69aac03f (interim). Each branch passes all 57 town-life tests; no healer cuts off a door, a warp arrival or a quest giver. Their "Needs from CORE" are unchanged. Routes without a beat stay at 3 (Terrace's barley-terraces, broken-aqueduct, glacier-lake): a healer that only heals is not a beat.
+
 ## Pre-enforcement report: claude/integ-w35 (5f39740… / c44c406c) merged with this branch, 2026-12-09 02:35 UTC
 
 `claude/integ-w35` does not yet contain this branch's last heads (675b954c, cb17222c), and `main` does not yet contain round 2. With this branch merged in, all 57 town-life tests pass in baseline mode. With `TOWNLIFE_ENFORCE=1`, four checks still fail:

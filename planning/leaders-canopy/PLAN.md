@@ -47,6 +47,8 @@ A controlled sweep (Rootfall's species, default moves, sizes 4 to 8) shows how t
 
 ## The eight plans
 
+GDD v0.71 (owner, 2026-12-09): every hall master fields eight; the additions per hall are listed in STATUS.md.
+
 Archetypes are the contract's (`PlanArchetype`); no two repeat in the region. Across the regions: Canopy uses pivot, setupSweeper, speedControl, stall, hazards, terrain, callDriven and combo; it leaves weather and doublesSynergy to other regions.
 
 | # | Leader | Archetype | Plan | Win condition | Counter the player must find | Trial that teaches it |

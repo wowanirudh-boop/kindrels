@@ -3,7 +3,7 @@
  * 2026-12-09, "1+2"), with LEADERS-CORE's harness and the integrator's convention (party of 8):
  * - tier 4 with a counter-picked team (`master@counter`) wins at least 70% (80% at hall 1);
  * - the masher with a random team wins at most 25% (50% at hall 1).
- *   Since GDD v0.71 every hall master fields eight, and the masher misses only against the
+ *   Since GDD v0.74 every advanced-region hall master fields eight, and the masher misses only against the
  *   faction bosses and the champion (structural: a random party of 8 against 4–6).
  * - hall masters also keep curve1's band for the curve's expert (8 Kindrels, tier 3): ≥ 87%.
  *
@@ -39,7 +39,7 @@ const targets = (id: string) => (id === HALL1 ? SKILL_GAP_TARGETS_HALL1 : SKILL_
 const HALLS = LEADERS.slice(0, 5);
 const BOSSES = LEADERS.slice(5);
 /**
- * Misses at 30 battles, pinned with their figures (hall masters at eight, GDD v0.71):
+ * Misses at 30 battles, pinned with their figures (hall masters at eight, GDD v0.74):
  * tier 4 (counter team) beats Aldo 0.00, Marit 0.03 and Wyn 0.08 of the time; the masher beats
  * Liesl 0.50, Strand 0.77, Brask 0.80 and Aurel 0.33; the curve's expert wins 0.67 (Orla),
  * 0.20 (Ilka), 0.07 (Aldo), 0.00 (Marit) and 0.23 (Wyn). See STATUS.md.

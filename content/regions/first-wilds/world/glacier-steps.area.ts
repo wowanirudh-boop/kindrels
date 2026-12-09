@@ -70,6 +70,8 @@ export const AREA = defineArea({
     pickup(54, 11, 'bright-rekindle', { hidden: true }),
     // Track TOWNLIFE-first-wilds: the route event.
     AMBER_QUEST.pickup,
+    // Roadside healer (owner decision v0.73): heals, never a wake-up point.
+    { kind: 'npc', id: 'glacier-steps-hut-nurse', x: 28, y: 17, facing: 'down' },
   ],
   habitats: [
     { habitatId: 'glacier-tarn', rect: [32, 7, 16, 11] },

@@ -2,7 +2,53 @@
 
 Done. Branch `claude/leaders-first-wilds` (merges `claude/leaders-core` at 565ecd78, then `claude/integ-w37` at 7b6d0714).
 
-## v0.71: hall masters field eight (owner decision 2026-12-09, GDD §17)
+## v0.74: advanced regions field eight at every hall (owner decision 2026-12-09, GDD §17; current)
+
+Merged `claude/integ-w37` at 4a1aae88. First Wilds is an advanced region, so all five masters field eight again: the v0.71 teams (commit 44e1f239) restored unchanged (members, kits, levels; the added members and their roles are in the v0.71 section below). Repetition re-checked on this integ-w37: First Wilds' overlap count is 81 (baseline 81), no family over its cap.
+
+**Measured** (party of 8, k = 7, Normal, seed 20261209, 48 runs; nothing tuned):
+
+| Master | masher (random) | tier 4 (counter) | tier 4 (random) | expert (curve) | Targets (masher ≤ 0.25 / tier 4 counter ≥ 0.70; hall 1 ≤ 0.50 / ≥ 0.80) |
+|---|---:|---:|---:|---:|---|
+| Imre (hall 1) | 0.00 | 0.56 | 0.42 | 0.42 | tier 4 under |
+| Halma | 0.00 | 0.00 | 0.15 | 0.10 | tier 4 under |
+| Ylva | 0.04 | 0.73 | 0.13 | 0.10 | met; expert far under 0.64 |
+| Oswin | 0.00 | 0.10 | 0.27 | 0.19 | tier 4 under |
+| Maelis | 0.19 | 1.00 | 0.71 | 0.71 | met |
+
+- **Shared check:** `tests/sim/trainers/hall-master-ladder.test.ts` on this integ-w37 still expects the v0.72 ladder (3, 3, 6, 6, 8) for every region; LEADERS-CORE's change giving advanced regions eight is **not on integ-w37 yet**. First Wilds is in its `PINNED` list (an expected miss) until it is; unpin it then.
+- **Engine floor:** `HALL_LEADER_TEAM_MIN` is now 3, so the region test expects no validator reports, as before v0.72.
+- **No-grind arrival grades (First Wilds):** Emberroot, Stonecircle, Mirror Lake, Reedmouth and Rootgather all Masterful (grade 3). Game-wide on this integ-w37: 41 of 47, the separate regression NO-GRIND is fixing; First Wilds contributes none of it.
+- **`npm run check`:** one failure, `tests/sim/no-grind/no-grind.test.ts` (Masterful 41, needs ≥ 42). It fails the same way on integ-w37 at 4a1aae88 without this branch's changes (checked by running it against that tree), so it is NO-GRIND's open regression, not loosened here. Everything else passes (354 files; 5,774 tests, 45 expected fails).
+
+## v0.72 (superseded by v0.74): masters grow through the region
+
+Merged `claude/integ-w37` at 00d327fb (contains 690699d0). Masters field 3, 3, 6, 6, 8 in hall order. Levels unchanged, no other region touched, overlap count 81 (baseline 81). Every plan keeps its lead, win condition and key pieces; none needed more than its size:
+
+| Master | Size | Team | Plan core kept |
+|---|---:|---|---|
+| Imre (stall) | 3 | roastork, tombcarp, hexember | lead roastork (burn), win tombcarp (guard wall) and hexember (burn and heal) |
+| Halma (hazards) | 3 | voidhatch, oozewade, jotstalk | lead voidhatch (shards), oozewade (caltrops), win jotstalk (Star Alignment) |
+| Ylva (speed control) | 6 | firnhawk, eiderglide, zastrino, hexfrost, zircopine, algiloth | lead firnhawk (the one wind-caller), win zastrino, slows on four |
+| Oswin (weather) | 6 | wobmaw, wetlancer, ebbcleaver, zestplate, oozebarrow, whirbolt | lead wobmaw (rain), win ebbcleaver and oozebarrow, storm caller |
+| Maelis (set-up sweeper) | 8 | unchanged | unchanged |
+
+**Measured** (LEADERS-CORE harness, party of 8, k = 7, Normal, seed 20261209, 48 runs; expert = difficulty curve tier 3, random team of 8). Nothing tuned.
+
+| Master | masher (random) | tier 4 (counter) | tier 4 (random) | expert (curve) | Targets (masher ≤ 0.25 / tier 4 counter ≥ 0.70; hall 1 ≤ 0.50 / ≥ 0.80) |
+|---|---:|---:|---:|---:|---|
+| Imre (hall 1) | 0.67 | 1.00 | 0.92 | 0.85 | masher over |
+| Halma | 0.88 | 1.00 | 0.96 | 0.90 | masher over |
+| Ylva | 0.27 | 0.98 | 0.56 | 0.43 | masher just over; expert under 0.64 |
+| Oswin | 0.31 | 0.72 | 0.94 | 0.89 | masher over |
+| Maelis | 0.19 | 1.00 | 0.71 | 0.71 | met |
+
+- Tier 4 with a counter team now meets its target on every master. The masher wins more than its target on four of five: a three-member master against a random party of eight loses to plain attacking (Imre 0.67, Halma 0.88), as LEADERS-FJORD's re-measure predicted for small masters.
+- **Shared-check pin:** LEADERS-CORE's ladder version of `tests/sim/trainers/hall-masters-eight.test.ts` is **not on integ-w37 yet** (it still asserts eight). First Wilds is back in its `PINNED` list (an expected miss) until it checks the ladder; unpin it then.
+- **Engine floor:** the hall engine still requires at least four (`HALL_LEADER_TEAM_MIN = 4` in `src/engine/halls/halls.ts`, LEADERS-CORE's), so it reports Emberroot and Stonecircle ("leader fields 3"). `tests/sim/regions/first-wilds/trainers.test.ts` expects exactly those two reports while the floor is above three, and none once it drops; any other report still fails it. The floor needs lowering to three for v0.72.
+- **No-grind:** passes; Masterful 42 of 47, all five First Wilds halls Masterful (unchanged: the grade reads arrival levels, not team size).
+
+## v0.71: hall masters field eight (the teams v0.74 restores) (owner decision 2026-12-09, GDD §17)
 
 Every First Wilds master now fields eight (was 5, 5, 5, 6, 8). Plan members (lead, win condition, key pieces) are kept; levels are unchanged (no offsets on the new members); hall trainers, route trainers and the trials are unchanged. Added, each with moves its form learns at the master's level and a role in the plan:
 
@@ -31,7 +77,8 @@ Repetition: First Wilds' overlap count stays at 81 (baseline 81); every added fa
 - **No `it.fails` pins:** this track's skill-gap rows were never CI tests (measured with the harness, reported here), so there is nothing to flip or pin.
 - **First hall for a new player:** First Wilds is never a first region (the earliest booking is k = 7, `tests/e2e/campaign/regions.spec.ts`), so Imre is never a new player's first hall and no starter meets him at a starter's recommended level. At k = 7 an eight-member Imre is beaten by tier 4 with a counter team 56% of the time and never by the masher: a hard first hall for this region.
 - **No-grind:** `tests/sim/no-grind/no-grind.test.ts` passes; Masterful stays at 42 of 47 and all five First Wilds halls stay Masterful (the grade reads arrival levels, which a larger team does not change).
-- **LEADERS-CORE's "every master fields eight" pin:** not on `integ-w37` or on `claude/leaders-core` (c28c4109) when this ran, so there was no First Wilds pin to remove. First Wilds needs none: all five masters field eight.
+- **LEADERS-CORE's "every master fields eight" check** (`tests/sim/trainers/hall-masters-eight.test.ts`, merged from `integ-w37` at eaefac68): First Wilds is removed from `PINNED`; its case passes (eight authored, eight built at k = 1).
+- **First-leg ruling (provisional: three members at k = 0 on Casual and Normal):** never applies here. First Wilds is an advanced region booked only at k = 7, so Imre is never met at k = 0 and there is no three-member hall 1 to report. All masters are measured at k = 7 (≥ 1, as the shared check asks).
 - `npm run check` passes (350 files, 5,753 tests, 29 expected fails, 14 skipped).
 
 The sections below describe the plans and the measurements before v0.71.

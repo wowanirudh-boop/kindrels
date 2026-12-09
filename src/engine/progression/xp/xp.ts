@@ -167,6 +167,23 @@ export function relativeXp(recipientLevel: number, foeLevel: number): number {
   return relativeXpMicro(recipientLevel, foeLevel) / MICRO;
 }
 
+/**
+ * A hall master's battle pays XP as if the master fielded at most this many Kindrels (track
+ * NO-GRIND, after owner decision v0.72 grew masters to 3, 3, 6, 6, 8, 8 in each region): the
+ * battle's total is scaled by N / defeated when more fell, so a larger team is a harder test,
+ * not a bigger XP payout. Six is the largest leader team before v0.71, so only the eight-member
+ * masters pay less (×0.75).
+ */
+export const HALL_MASTER_XP_MEMBERS = 6;
+
+/** A hall-master battle's XP for one recipient: `total` scaled to `HALL_MASTER_XP_MEMBERS` foes. */
+export function hallMasterXp(total: number, defeated: number, members = HALL_MASTER_XP_MEMBERS): number {
+  if (!Number.isInteger(total) || total < 0)
+    throw new RangeError(`XP total must be a non-negative integer, got ${total}`);
+  if (defeated <= members) return total;
+  return Math.floor((2 * total * members + defeated) / (2 * defeated));
+}
+
 /** One XP reward to one recipient. */
 export interface XpRewardInput {
   recipientLevel: number;

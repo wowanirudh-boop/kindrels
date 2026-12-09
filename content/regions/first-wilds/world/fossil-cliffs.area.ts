@@ -77,6 +77,8 @@ export const AREA = defineArea({
     { kind: 'npc', id: 'fossil-apprentice', x: 28, y: 12, facing: 'left' },
     pickup(3, 28, 'deep-salve'),
     pickup(46, 13, 'summit-orb', { qty: 2, hidden: true }),
+    // Roadside healer (owner decision v0.73): heals, never a wake-up point.
+    { kind: 'npc', id: 'fossil-cliffs-camp-medic', x: 10, y: 11, facing: 'right' },
   ],
   habitats: [
     { habitatId: 'fossil-dig', rect: [16, 22, 8, 8] },

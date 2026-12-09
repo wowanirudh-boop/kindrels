@@ -605,6 +605,28 @@ const RESIDENTS: readonly TownTrigger[] = [
   ),
 ];
 
+/**
+ * Roadside healers (owner decision v0.73): Kiln Atoll and Lee Scrub are each a long walk from
+ * the nearest mending house, so a medic waits where travellers land, at the wind-lift pad and
+ * the gondola platform. `healFolk` heals without setting the respawn: they are not wake-up points.
+ */
+const ROADSIDE_HEALERS: readonly TownTrigger[] = [
+  T.healFolk(
+    'kiln-atoll',
+    'lift-medic',
+    'Lift medic Hesper',
+    ['The vents scald paws. Let me cool your team down.'],
+    ['All patched. The nearest mending house is back up the lift.'],
+  ),
+  T.healFolk(
+    'lee-scrub',
+    'gondola-nurse',
+    'Gondola nurse Tamsa',
+    ['Dry wind, hot sand. Here, rest your Kindrels by my barrel.'],
+    ['Fresh again. Driftmere’s mending house is back over the gondola.'],
+  ),
+];
+
 /** Every trigger this module adds: quest givers, the catch, the finds, route beats, residents. */
 export const TOWNLIFE_TRIGGERS: readonly TownTrigger[] = [
   KITE_QUEST.trigger,
@@ -615,4 +637,5 @@ export const TOWNLIFE_TRIGGERS: readonly TownTrigger[] = [
   SLOW_WAY_QUEST.trigger,
   ...ROUTE_BEATS,
   ...RESIDENTS,
+  ...ROADSIDE_HEALERS,
 ];

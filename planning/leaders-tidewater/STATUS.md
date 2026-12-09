@@ -13,7 +13,87 @@ Plan and per-leader design: [PLAN.md](PLAN.md). Decisions: `planning/DECISIONS.m
 - **Hall trials** (`content/regions/tidewater/world/hall-trials.ts`): a trial guide inside each hall door explains the master's plan and asks how to beat it; the right answer sets `tidewater-trial-<area>-passed`. One import and one spread in `world/scripts.ts`; one NPC object per hall area file. The hall trainers' lines now name a piece of the counter.
 - **Skill-gap harness of this track** (`tests/sim/regions/tidewater/skillgap.ts`) and a CI pin (`skillgap.test.ts`); LEADERS-CORE's harness used for the final numbers below.
 
-## Results (final, 2026-12-09 rulings)
+## Hall masters grow through the region: 3, 3, 6, 6, 8, 8 (GDD v0.72, owner decision, 2026-12-09)
+
+Merged `claude/integ-w37` (00d327fb). v0.72 replaces v0.71's eight. Tidewater's masters now field, in hall order:
+
+| Master | Size | Team (plan core first) |
+|---|---:|---|
+| Garrow (Stiltmoor) | 3 | bullfry (lead, Tide Pull), nookfern (win condition, Sticky Sap and Burnish), bobspin |
+| Vane (Upriver Mill, doubles) | 3 | bullfry (guard), charlug (striker, Kindle), bilgewig (guard) |
+| Pask (Lantern Market) | 6 | cymbolt (lead), tanglevolt, tinsbill, revclick, cablefry (Static Hum), flitglow |
+| Quayle (Saltreach) | 6 | spurbrawl (lead), chimarrow, bowreed, coronip, nettlepuff, bilgewig |
+| Kerrow (Headwater) | 8 | as under v0.71 |
+| Wickett (Cinderfen) | 8 | as under v0.71 |
+
+- Every plan keeps its lead, win condition and key pieces; both three-member plans still work (speed control: two Speed droppers and the Burnish win condition; guard and strike: two guards and a striker).
+- Garrow returns as a championship entrant again (three members, all catalog-safe); Merle goes back to being a route trainer only.
+- Pask's sixth is Flitglow: Lampip, picked first, is now over its family cap (23 against 22, after other regions' additions).
+- Repetition: Tidewater stays at 70 overlapping teams (the baseline); no family over its cap.
+- Levels on the ladder's default spread; no compensating change. The k 0 first-leg cut no longer changes Garrow (he fields three anyway).
+
+### Measurements (40 runs each, k 0 Normal unless stated)
+
+| Master (size) | Tier 4, counter-picked team (≥ 70%) | Masher, random party of 8 (reported) | Difficulty curve, expert, per try |
+|---|---:|---:|---:|
+| Garrow (3) | 100% | 100% | 100% |
+| Garrow (3), k 1 | 100% | 100% | |
+| Vane (3) | **33% (misses; pinned `it.fails`)** | 35% | 75% |
+| Vane (3), k 1 | 100% | 70% | |
+| Pask (6) | 80% | 10% | **28%** |
+| Quayle (6) | 100% | 75% | 93% |
+| Kerrow (8) | 100% | 55% | 85% |
+| Wickett (8) | 100% | 68% | 90% |
+
+Teague (faction boss) and Sallow (champion) keep their sizes and are not re-measured.
+
+- **Vane misses the tier-4 target at k 0** with three members in doubles (33%); at k 1 it is 100%. Pinned with `it.fails` in `skillgap.test.ts`. Nothing tuned.
+- **Pask's expert curve rate is 28% per try**, below curve1's band (87–100% within two tries, about 64% per try). Tier 4 with a counter team wins 80%. Reported; nothing tuned.
+- **No-grind passes** (6 of 6): natural play reaches Headwater at 32 (limit 33), Masterful unchanged. The v0.71 conflict reported below is gone.
+
+### Shared checks not yet on v0.72
+
+- **`HALL_LEADER_TEAM_MIN` is still 4** in `src/engine/halls/halls.ts` (LEADERS-CORE's), so the halls engine's region check rejects Stiltmoor's and Upriver Mill's declared size of three. `tests/sim/regions/tidewater/trainers.test.ts` ("passes the halls engine's region checks") fails on this until the minimum is three. The data declares the true size rather than four.
+- **`tests/sim/trainers/hall-masters-eight.test.ts`** still expects eight; Tidewater stays in its `PINNED` list (its known-miss case still fails, as it should) until LEADERS-CORE moves it to the v0.72 sizes.
+
+## Superseded: hall masters field eight (GDD v0.71)
+
+Merged `claude/integ-w37` (7b6d0714). Every Tidewater master now fields exactly eight; levels stay on the ladder (default spread, no added offsets); the plan members keep their places; hall trainers and route trainers keep their sizes; the k 0 first-leg ease is unchanged (Garrow is cut to three at k 0 Casual/Normal).
+
+| Master | Added (fits the plan and hall type) | Hall type after |
+|---|---|---|
+| Garrow (Stiltmoor) | brewdash, nacrab (water), usnipede, elmsprig (grass) | water 4 of 8 |
+| Vane (Upriver Mill, doubles) | bellowpip, bristlepig (bulky partners), brawlkin, crestwyrm (strikers) | doubles |
+| Pask (Lantern Market) | lampip, aurapuff, flitglow (light answers that punish a stay-in) | electric 5 of 8 |
+| Quayle (Saltreach) | bilgewig, brazflit, usnipede (bugs) | poison 4 of 8 |
+| Kerrow (Headwater) | chillcurl, cobblecalf (wall) | ice 7 of 8 |
+| Wickett (Cinderfen) | roastork, brazflit | fire 8 of 8 |
+
+- **Garrow no longer returns as a championship entrant; Merle (tier C) does.** Only three Water families stay in the catalog at an entrant's final stage (bullfry, bobspin, brewdash), so four Water of eight needed Nacrab, which branches out. Swapping the returning trainer keeps Stiltmoor a Water hall (its art and sign unchanged) and the returning list at twelve. The first-leg cut now keeps bullfry, bobspin and brewdash; the curve1 first-halls pin passes.
+- **Repetition:** Tidewater stays at 70 overlapping teams (the baseline). Vane's first striker pick (bladedart) newly flagged Greer, so it is crestwyrm. Elmsprig is at its cap, so the route trainer Merle's elmsprig became brookskip to make room for Garrow's. No family goes over its cap.
+- **LEADERS-CORE's shared "every master fields eight" check** is not on this branch yet, so there is no Tidewater pin to remove.
+
+### Skill gap with eight (this track's harness, 40 runs, k 0 Normal; masher with a random party of 8, tier 4 with a counter-picked team)
+
+| Leader | Tier 4, counter-picked (≥ 70%) | Masher, random (reported) | Before (4–6 members) |
+|---|---:|---:|---|
+| Garrow, k 0 Normal (eased: three) | 100% | 100% | 100 / 100 |
+| Garrow, Hard (eight) | 100% | 50% (meets hall 1's ≤ 50%) | 100 / 80 |
+| Vane | **63% (misses; pinned `it.fails`)** | 0% | 90 / 20 |
+| Pask | 93% | 8% | 100 / 13 |
+| Quayle | 98% | 45% | 100 / 88 |
+| Kerrow | 100% | 55% | 100 / 83 |
+| Wickett | 100% | 68% | 100 / 85 |
+| Teague (not a master; unchanged) | 100% | 35% | 100 / 35 |
+| Sallow (champion) | 100% | 100% | unchanged (revised champion spread pending) |
+
+Eight members cut the masher's wins at every hall master (by 13 to 100 points) and cost the prepared player only at Vane (doubles: 90% → 63%). Vane is pinned with `it.fails` in `skillgap.test.ts`; nothing was added to fix it.
+
+### No-grind check: one assertion fails (v0.71 conflict, needs a ruling)
+
+`tests/sim/no-grind/no-grind.test.ts`: Masterful is not the problem (Tidewater's halls grade 3, 3, 3, 2, 1, 2, as before except Headwater). **"Brings the hall team to every hall from 4 under the ace to the Solid limit" fails at Headwater: natural play arrives at 34 against Kerrow's ace of 25, one over the limit of 33** (it was 32 before the eight). Lantern Market and Saltreach rise by one as well. Cause: the hall team now beats eight Kindrels at each of halls 2–4 instead of four or five, at levels the ladder fixes, so the route's XP rises. Swapping added members for lower-yield forms (middle stages) did not move it. Levels may not be lowered and masters must field eight, so this is left for the integrator and the NO-GRIND owner (for example, the XP the extra members yield, or Headwater's position on the ladder). `npm run check` fails on this one assertion only (350 files: 1 failed, 5,751 passed, 30 expected fail, 14 skipped). Masterful (the 42-of-47 assertion) still passes.
+
+## Results before v0.71 (masters of 4–6)
 
 **Rulings applied.** The hall masher target is structural: a random party of eight beats masters of four to six at equal level whatever the plan (LEADERS-FJORD's re-measure; hall party size is an owner question). Until it is answered: do not chase the masher with numbers; meet the tier-4 target with a counter-picked team; keep the curve1 bands and `champion8`; make plans readable with trials that teach the counter; report the masher honestly. Hall 1 is measured off the eased first leg.
 
@@ -47,6 +127,10 @@ Random team for every player. This track's harness, party 8, 60 runs (masher / e
 - **Hall 1's signature mechanic:** Garrow keeps a real speed-control plan (Tide Pull, Sticky Sap, Burnish); see the table for the targets.
 
 ## Checks
+
+- After v0.72 (3, 3, 6, 6, 8, 8): typecheck, layers, purity and namescan pass. Vitest: 355 files, 1 failed, 5,771 passed, 47 expected fail, 14 skipped; the one failure is the halls engine region check (`HALL_LEADER_TEAM_MIN` still 4, see above). `npm run check`'s lint step fails on the formatting of `tests/sim/trainers/hall-masters-eight.test.ts` as it arrived from `integ-w37` (LEADERS-CORE's file, left untouched). No-grind: 6 of 6 pass.
+
+- After v0.71 (eight per master): `npm run check` fails only on the no-grind Headwater assertion above; the Tidewater world and regions e2e specs pass on all three projects (26 passed, 40 skipped, 0 failed).
 
 - `npm run check` on the final head: exit 0, 303 files, 4,846 tests passed, 1 expected fail, 14 skipped. Includes `champion8`, the Tidewater region tests, LEADERS-CORE's plan-content validator, and this track's leader, trial and skill-gap tests.
 - E2E after `npm run build:e2e` (stale `vite preview` killed): `tests/e2e/world/tidewater.spec.ts` and `tests/e2e/campaign/regions.spec.ts` on desktop, phone-portrait and phone-landscape: 26 passed, 40 skipped (per-viewport skips in the specs), 0 failed.

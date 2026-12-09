@@ -33,7 +33,81 @@ because this track uses its `TrainerPlan` contract and skill-gap harness). Plan:
   `skill-gap.test.ts` (owner targets, CI-sized), `tests/e2e/world/sky-shelf-trials.spec.ts`
   (talk to the Starstone guide, wrong answer explained, all three projects).
 
-## Hall masters at eight (owner decision, GDD v0.71; branch at integ-w37 7b6d0714)
+## Hall masters at eight again (owner decision GDD v0.74; branch at integ-w37 4a1aae88)
+
+v0.74: the advanced regions field eight at every hall. The v0.72 trim (3, 3, 6, 6, 8) is undone by
+restoring the v0.71 eights (commit 5d9664d2; see the members table in the superseded v0.71 section
+below). Re-checked on current integ-w37: Sky Shelf overlap 68 (baseline 69, unchanged), no family
+over its cap; levels, leads, win conditions and key pieces unchanged; nothing tuned.
+
+- **Shared check:** LEADERS-CORE's `tests/sim/trainers/hall-master-ladder.test.ts` still expects the
+  v0.72 ladder (3, 3, 6, 6, 8) for every region; the advanced-region eight is **not on integ-w37 yet**.
+  Sky Shelf is pinned in its `PINNED`. The region's own `trainers.test.ts` checks [8, 8, 8, 8, 8] exactly.
+  Unpin Sky Shelf once the shared check gives advanced regions eight.
+
+**Re-measured** (party-8 convention, k = 5, 30 battles, seed 20261209), identical to v0.71:
+
+| Master | masher (random 8) | tier 4 (counter 8) | curve expert (8, tier 3) |
+|---|---:|---:|---:|
+| Orla (hall 1) | **0.10** (≤ 0.50) | **1.00** (≥ 0.80) | 0.67 ✗ |
+| Ilka | **0.03** | **0.97** | 0.20 ✗ |
+| Aldo | **0.00** | 0.00 ✗ | 0.07 ✗ |
+| Marit | **0.00** | 0.03 ✗ | 0.00 ✗ |
+| Wyn | **0.03** | 0.08 ✗ | 0.23 ✗ |
+| Liesl, Strand, Brask, Aurel | 0.50, 0.77, 0.80, 0.33 ✗ | **1.00** | — |
+
+Pins in `skill-gap.test.ts` are back to the v0.71 set: masher misses only for the bosses and the
+champion; tier 4 misses at Aldo, Marit and Wyn; the curve band misses at all five halls.
+
+- **no-grind:** Sky Shelf's five halls all arrive Masterful (grade 3). The game-wide count is 41 of 47,
+  under the test's 42; integ-w37 alone gives the same 41 (the Starwell regression NO-GRIND is fixing),
+  so it is not from this region. `tests/sim/no-grind/no-grind.test.ts` fails on that one assertion.
+- `npm run check`: 354 of 355 files green; the only failure is that no-grind assertion.
+  `sky-shelf-trials.spec.ts` after `npm run build:e2e`: 3 of 3 passed on all three projects.
+
+## Superseded: hall masters on the v0.72 ladder: 3, 3, 6, 6, 8 (branch at integ-w37 00d327fb, incl. 690699d0)
+
+The v0.71 eights were trimmed to the owner's ladder. Each plan keeps its lead, win condition and
+key pieces; levels unchanged; no member added beyond the ladder:
+
+| Hall | Master | Size | Kept (plan core first) |
+|---|---|---:|---|
+| 1 Starstone | Orla | 3 | Tektibun (Starfall lead), Asterfist (win condition), Pebblume |
+| 2 Updraft | Ilka | 3 | Rushpip (Favouring Wind lead), Jetwisp and Nimbdip (wind riders, both carry the wind) |
+| 3 Mindforge | Aldo | 6 | Pangroll (screen lead), Humseer (win condition), Irnscute, Oakshoot, Ponderlet, Ulushroud |
+| 4 Twinstep | Marit | 6 | Plasmeda (lead), Purlfount (rain), Zestoxin, Oozebarrow, Rheostorm, Pugstilt |
+| 5 Wyrmrest | Wyn | 8 | unchanged |
+
+- **Both three-member plans still work** (setter, win condition and one more user); nothing broken.
+- **Marit's doubles plan works with six**: two on the field and four to rotate in; tier 4 wins 0.87.
+- Sky Shelf's overlap count stays 68 (baseline 69, unchanged); no family over its cap.
+- **Shared check:** LEADERS-CORE's ladder change is **not on integ-w37 yet**:
+  `tests/sim/trainers/hall-masters-eight.test.ts` still checks eight, and the halls engine still bounds a
+  leader team at 4–8 (`HALL_LEADER_TEAM_MIN`). Sky Shelf is pinned again in that test's `PINNED`
+  (its masters no longer field eight), and the region's own `trainers.test.ts` checks the exact ladder
+  [3, 3, 6, 6, 8] in place of the engine's 4–8 issue. Unpin Sky Shelf once the shared check reads the ladder.
+
+**Re-measured** (party-8 convention, k = 5, 30 battles, seed 20261209; nothing tuned):
+
+| Master | Size | masher (random 8) | tier 4 (counter 8) | curve expert (8, tier 3) |
+|---|---:|---:|---:|---:|
+| Orla (hall 1) | 3 | 1.00 ✗ (≤ 0.50) | **1.00** (≥ 0.80) | **1.00** |
+| Ilka | 3 | 1.00 ✗ | **1.00** | **1.00** |
+| Aldo | 6 | **0.03** | 0.10 ✗ | 0.23 ✗ |
+| Marit | 6 | **0.03** | **0.87** | 0.13 ✗ |
+| Wyn | 8 | **0.03** | 0.08 ✗ | 0.23 ✗ |
+| Liesl, Strand, Brask, Aurel | (unchanged) | 0.50, 0.77, 0.80, 0.33 ✗ | **1.00** | — |
+
+- Three-member masters fall to anyone with a party of eight, the masher included; six and eight stop the
+  masher, and from six up the later plans (set-up, pivot) also beat the counter-picked tier-4 player and
+  the curve's expert. Every miss is pinned with `it.fails` and its figure in `skill-gap.test.ts`;
+  rows that now pass (Orla's and Ilka's tier 4 and curve, Marit's tier 4, the masher rows of Aldo,
+  Marit and Wyn) are plain tests.
+- `no-grind.test.ts`: passes; Masterful stays 42 of 47 (all five Sky Shelf halls Masterful).
+- `npm run check`: 355 files green (5773 passed, 46 expected failures). `sky-shelf-trials.spec.ts`
+  after `npm run build:e2e`: 3 of 3 passed (desktop, phone-portrait, phone-landscape).
+
+## Superseded: hall masters at eight (owner decision, GDD v0.71; branch at integ-w37 7b6d0714)
 
 Every hall master now fields eight; levels, plans and leads are unchanged, and each added member
 fits its plan and hall type with moves its form already learns at k = 5:
@@ -47,8 +121,10 @@ fits its plan and hall type with moves its form already learns at k = 5:
 | Wyn | pivot | Jaspermaw, Ponderlet, Rheostorm (dragon strikers), Cuspecter (second metal wall) |
 
 Lockantler was tried for Aldo but is at its game-wide cap; Lindhelm took the slot. Sky Shelf's
-overlap count stays 68 (baseline 69, unchanged); no family is over its cap. LEADERS-CORE's
-"masters field eight" pin is not on this base yet, so there was no Sky Shelf pin to remove.
+overlap count stays 68 (baseline 69, unchanged); no family is over its cap. After merging
+integ-w37 (eaefac68), Sky Shelf is removed from `PINNED` in LEADERS-CORE's
+`tests/sim/trainers/hall-masters-eight.test.ts`; its case passes as a plain test (eight authored,
+eight built at k = 1 on Normal).
 
 **Re-measured** (party-8 convention, k = 5, 30 battles, seed 20261209; not tuned afterwards):
 
@@ -71,7 +147,7 @@ overlap count stays 68 (baseline 69, unchanged); no family is over its cap. LEAD
   play, which is a balance call for the owner and LEADERS-CORE.
 - `tests/sim/no-grind/no-grind.test.ts`: passes; Masterful stays 42 of 47 (all five Sky Shelf halls
   Masterful). Arrival levels do not depend on the masters' team size, so it did not move.
-- `npm run check`: 350 files green (5751 passed, 31 expected failures). `sky-shelf-trials.spec.ts`
+- `npm run check`: 351 files green (5754 passed, 38 expected failures). `sky-shelf-trials.spec.ts`
   after `npm run build:e2e`: 3 of 3 passed (desktop, phone-portrait, phone-landscape).
 
 ## Before v0.71: masters of 4–6 (integrator convention; branch merged with integ-w35)

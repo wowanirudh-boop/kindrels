@@ -27,7 +27,10 @@
  *
  * Targets: masher on the random team ≤ 0.25, tier 4 on the counter team ≥ 0.70
  * (`SKILL_GAP_TARGETS`); hall 1 of each region ≤ 0.50 and ≥ 0.80 (`SKILL_GAP_TARGETS_HALL1`).
- * `meetsTargets(result, hall1)` checks them; `overLevelGain(result)` reports what +5 levels bought
+ * Owner decision v0.73 (standard regions; v0.74 gives advanced regions eight at every hall):
+ * halls 1–2 are easy openers, so against a three-member master (the
+ * result's `foeSize` under `MASHER_TARGET_MIN_FOE`) the masher target does not apply; tier 4's
+ * does. `meetsTargets(result, hall1)` checks them; `overLevelGain(result)` reports what +5 levels bought
  * the masher (random team). The champion pins (`champion8.test.ts`, tier 3, party 8) are a
  * separate metric and stay as they are.
  * See planning/leaders-core/STATUS.md for how to call it from a region track's tests.
@@ -124,7 +127,18 @@ export interface SkillGapOptions {
 export interface SkillGapResult {
   rows: Partial<Record<SkillGapRow, Tally>>;
   errors: string[];
+  /**
+   * The trainer's built team size (the largest seen over the runs; 0 when no team was built).
+   * Optional for region loops that build their own results: unknown keeps the masher target.
+   */
+  foeSize?: number;
 }
+
+/**
+ * Owner decision v0.73 (2026-12-09): halls 1–2 are easy openers. The masher target does not apply
+ * to a master whose built team has this many Kindrels or fewer; the tier-4 target still does.
+ */
+export const MASHER_TARGET_MIN_FOE = 4;
 
 const beliefs = makeBeliefs(BALANCE_DATA, CONTENT.forms);
 
@@ -302,7 +316,7 @@ interface RowPlan {
 
 /** Plays the skill-gap battles for one trainer. Deterministic for the same options. */
 export function skillGap(o: SkillGapOptions): SkillGapResult {
-  const out: SkillGapResult = { rows: {}, errors: [] };
+  const out: SkillGapResult = { rows: {}, errors: [], foeSize: 0 };
   const players = o.players ?? SKILL_GAP_PLAYERS;
   const teams = o.teams ?? SKILL_GAP_TEAMS;
   const over = o.overLevel ?? SKILL_GAP_TARGETS.overLevel;
@@ -328,6 +342,7 @@ export function skillGap(o: SkillGapOptions): SkillGapResult {
     const mine = new Map<SkillGapTeam, NpcTeam>();
     try {
       foe = trainerTeam(o.def, o.k, difficulty, s);
+      out.foeSize = Math.max(out.foeSize ?? 0, foe.kindrels.length);
       const left = [...pool];
       const random: FamilyDef[] = [];
       while (random.length < size && left.length > 0)
@@ -387,12 +402,20 @@ export function skillGap(o: SkillGapOptions): SkillGapResult {
 /**
  * Whether the result meets the targets for this trainer: the masher on the random team at most
  * `masherMax`, tier 4 on the counter team at least `masterMin` (hall 1's pair when `hall1`).
+ * Owner decision v0.73: against a three-member master (built team under `MASHER_TARGET_MIN_FOE`,
+ * the easy openers of halls 1–2) the masher target does not apply: `masherTargeted` is false and
+ * `masher` reads true. The tier-4 target always applies.
  */
-export function meetsTargets(res: SkillGapResult, hall1 = false): { masher: boolean; master: boolean } {
+export function meetsTargets(
+  res: SkillGapResult,
+  hall1 = false,
+): { masher: boolean; master: boolean; masherTargeted: boolean } {
   const t = hall1 ? SKILL_GAP_TARGETS_HALL1 : SKILL_GAP_TARGETS;
+  const masherTargeted = (res.foeSize ?? MASHER_TARGET_MIN_FOE) >= MASHER_TARGET_MIN_FOE;
   return {
-    masher: rateOf(res, 'masher') <= t.masherMax,
+    masher: !masherTargeted || rateOf(res, 'masher') <= t.masherMax,
     master: rateOf(res, 'master@counter') >= t.masterMin,
+    masherTargeted,
   };
 }
 
