@@ -44,10 +44,17 @@ are appended to the region's trainers and placements. Casual and Normal teams ar
   shared champion-of-eight fill (`championOfEight`, CHAMP) and `championTeam.test.ts` count team
   entries, not slots, so an in-place alternate leaves the champion at seven. Aurel's Master game is
   the adaptive profile, as before. If CHAMP counts slots per difficulty later, it can come back.
-- **Hard/Master trainers: 24** (15 Hard and Master, 9 Master-only), all under their hall's band.
-  Ten Hard and Master and nine Master-only stand before Starstone; the other five are the
-  hand-authored Maelis, Sigrun, Tamsen, Ingram and Oriel. That is fewer than the DIFFICULTY table's
-  estimate (12 and 24 cumulative battles), and the arrivals below still clear ace − 4 at every hall.
+- **Hard/Master trainers: 26** (14 Hard and Master, 12 Master-only), all under their hall's band.
+  Nine Hard and Master and twelve Master-only stand before Starstone; the other five are the
+  hand-authored Maelis, Sigrun, Tamsen, Ingram and Oriel. Six of the Master-only ones field a single
+  Kindrel (Peatsnail, Puddlop, Plushid, Pinnabud, Phosella, Uplume: each at 4 or fewer trainers on
+  Master). A one-family team is outside the overlap rule, and no three-family team fits the pool.
+- **Integrator fix (integ-w38 d25e77b7, Master counts with every region's v0.76 content):**
+  Fifecada 15, Revclick, Roastork, Rungkin and Usnipede 13 (cap 12). A swap of any single member
+  created a new overlap, so I removed Pell, Linnet and Stellan (Fifecada ×3, Rungkin) and Ilsabet
+  (Revclick, Usnipede), and swapped Morwen's Roastork for Rootbarrow. Those removals left Master
+  Starstone at 221 against a floor of 223. The six single-Kindrel trainers bring it back to 223,
+  exactly on the floor.
 - **Family caps across regions.** Other regions' staged tests count their own content on top of
   Sky Shelf's live content, and Tidewater's check counts every trainer and raw team entry on any
   difficulty, not per difficulty. My first picks pushed them over: Aurapuff (First Wilds), Newtflick
@@ -65,11 +72,11 @@ are appended to the region's trainers and placements. Casual and Normal teams ar
 
   | Hall | Hard | Master |
   |---|---|---|
-  | Starstone | 214 / 219, ace 216 | 225 / 231, ace 227 |
-  | Updraft | 227 / 234, ace 227 | 239 / 246, ace 238 |
-  | Mindforge | 238 / 245, ace 239 | 250 / 257, ace 251 |
-  | Twinstep | 254 / 263, ace 251 | 266 / 274, ace 263 |
-  | Wyrmrest | 266 / 275, ace 261 | 278 / 286, ace 274 |
+  | Starstone | 213 / 218, ace 216 | 223 / 229, ace 227 |
+  | Updraft | 227 / 233, ace 227 | 237 / 245, ace 238 |
+  | Mindforge | 237 / 245, ace 239 | 248 / 256, ace 251 |
+  | Twinstep | 254 / 263, ace 251 | 265 / 274, ace 263 |
+  | Wyrmrest | 265 / 274, ace 261 | 277 / 286, ace 274 |
 
   Sky Shelf's four entries are removed from `MISSES` in `tests/sim/no-grind/no-grind.test.ts`; its
   Hard and Master natural and content-only cases pass. No XP rate changed.

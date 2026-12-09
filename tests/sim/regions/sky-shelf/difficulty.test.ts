@@ -109,18 +109,24 @@ describe('Sky Shelf on Hard and Master: Hard- and Master-only route trainers', (
   it('exist only on Hard and Master, are loaded with the region, and come before their hall', () => {
     const loaded = new Set(regionPack(REGION_ID)?.trainers.map((t) => t.id as string));
     const counts = { hardAndMaster: 0, masterOnly: 0 };
+    let loneCount = 0;
     for (const t of SKY_SHELF_HARD_ROUTE_DEFS) {
       expect(['hard,master', 'master']).toContain(t.difficulties?.join(','));
       if (t.difficulties?.includes('hard')) counts.hardAndMaster++;
       else counts.masterOnly++;
       expect(loaded.has(t.id), t.id).toBe(true);
-      expect(t.team.members).toHaveLength(3);
+      // Three Kindrels each, except six Master-only lone trainers (one Kindrel, outside the overlap
+      // rule) added when the Sky Shelf family pool ran out for three-family teams (integ-w38 d25e77b7).
+      const lone = t.team.members.length === 1;
+      expect(lone ? t.difficulties : t.team.members.length, t.id).toEqual(lone ? ['master'] : 3);
+      if (lone) loneCount++;
       const hall = SKY_SHELF_HALLS.find((h) => h.id === SKY_SHELF_HARD_ROUTE_HALL[t.id]);
       const master = BY_ID.get(hall?.hallMasterId as string) as TrainerDef;
       expect(t.storyPos, t.id).toBeLessThan(hall?.storyPos ?? 0);
       expect(t.relLevel[1], `${t.id} under ${master.id}`).toBeLessThanOrEqual(master.relLevel[0]);
     }
-    expect(counts).toEqual({ hardAndMaster: 15, masterOnly: 9 });
+    expect(counts).toEqual({ hardAndMaster: 14, masterOnly: 12 });
+    expect(loneCount).toBe(6);
   });
 
   it('field catalog forms with the moves they learn', () => {
