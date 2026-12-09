@@ -33,9 +33,9 @@ import { buildNpcTeam, teamOnDifficulty } from '../../../src/engine/trainers';
 import { hallMasterSizeOf, regionPacks, teamSizeDeps } from '../../../src/game/campaign/regions';
 
 /** Regions whose masters do not match the ladder yet. Region tracks: remove yours when it passes. */
-// iron-capital: v0.76 Hard and Master alternates are authored beside their Casual and Normal
-// twins; the builder fields both until DIFFICULTY's milestone 1 reads `difficulties`. Unpin then.
-const PINNED = new Set<string>(['iron-capital']);
+// iron-capital was pinned until DIFFICULTY's milestone 1 read `difficulties`; with it merged and
+// the authored count taken from the Normal team (`teamOnDifficulty`), it passes (LEADERS-tidewater).
+const PINNED = new Set<string>([]);
 
 const ctx = { k: 1, band: bandFor(1), difficulty: 'normal' as const, saveSeed: 1 };
 
@@ -61,7 +61,8 @@ describe('hall masters grow 3, 3, 6, 6, 8, 8 within each region (v0.72)', () => 
         const master = pack.trainers.find((t) => t.id === h.hallMasterId);
         if (!master) throw new Error(`${h.id}: no master ${h.hallMasterId}`);
         const want = hallMasterTeamSize(pos, pack.def.tier);
-        const authored = master.team.members.length;
+        // GDD v0.76: Hard and Master members are counted on their own difficulties (below).
+        const authored = teamOnDifficulty(master, 'normal').length;
         const built = buildNpcTeam(master, ctx, { db: CONTENT }).kindrels.length;
         if (authored !== want || built !== want)
           wrong.push(`hall ${pos + 1} ${master.id}: wants ${want}, ${authored} authored, ${built} built`);
@@ -74,7 +75,10 @@ describe('hall masters grow 3, 3, 6, 6, 8, 8 within each region (v0.72)', () => 
     const masters = [...regionPacks().values()].flatMap((p) =>
       p.halls
         .map((h) => p.trainers.find((t) => t.id === h.hallMasterId))
-        .filter((t) => t !== undefined && t.team.members.length >= 6),
+        .filter((t) => t !== undefined)
+        // The team every difficulty fields (GDD v0.76: Hard and Master members come after it).
+        .map((t) => ({ ...t, team: { ...t.team, members: teamOnDifficulty(t, 'normal') } }))
+        .filter((t) => t.team.members.length >= 6),
     );
     expect(masters.length).toBeGreaterThan(0);
     for (const m of masters) {
@@ -102,8 +106,8 @@ describe('hall masters grow 3, 3, 6, 6, 8, 8 within each region (v0.72)', () => 
 const PINNED_BY_DIFFICULTY: Readonly<Record<Difficulty, ReadonlySet<string>>> = {
   casual: new Set([]),
   normal: new Set([]),
-  hard: new Set(['tidewater', 'terrace', 'starwell', 'fjord', 'canopy']),
-  master: new Set(['tidewater', 'terrace', 'starwell', 'fjord', 'canopy']),
+  hard: new Set(['terrace', 'starwell', 'fjord', 'canopy']),
+  master: new Set(['terrace', 'starwell', 'fjord', 'canopy']),
 };
 
 describe('hall master sizes per difficulty (v0.76)', () => {

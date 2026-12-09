@@ -19,12 +19,14 @@ import type { EventCmd } from '../../../../src/contracts/story';
 import type { Difficulty, TrainerDef } from '../../../../src/contracts/trainer';
 import { teachProblem } from '../../../../src/engine/progression/items/use';
 import { KIT_UNLOCK, kitTierFor } from '../../../../src/engine/scaling';
-import { buildNpcTeam } from '../../../../src/engine/trainers';
+import { buildNpcTeam, trainerOnDifficultyTeam } from '../../../../src/engine/trainers';
 import { AREAS, CONTENT } from './fixture';
 
 /** Every authored move a trainer's built team would field that the member could not know. */
-function illegalMoves(def: TrainerDef, k: number, difficulty: Difficulty, seed: number): string[] {
-  if (kitTierFor(def.role, k, difficulty) < KIT_UNLOCK.authoredMoves) return [];
+function illegalMoves(full: TrainerDef, k: number, difficulty: Difficulty, seed: number): string[] {
+  if (kitTierFor(full.role, k, difficulty) < KIT_UNLOCK.authoredMoves) return [];
+  // The team as this difficulty fields it (GDD v0.76).
+  const def = trainerOnDifficultyTeam(full, difficulty);
   const team = buildNpcTeam(
     def,
     { k, band: bandFor(k), difficulty, saveSeed: seed },

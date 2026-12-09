@@ -13,7 +13,21 @@ Plan and per-leader design: [PLAN.md](PLAN.md). Decisions: `planning/DECISIONS.m
 - **Hall trials** (`content/regions/tidewater/world/hall-trials.ts`): a trial guide inside each hall door explains the master's plan and asks how to beat it; the right answer sets `tidewater-trial-<area>-passed`. One import and one spread in `world/scripts.ts`; one NPC object per hall area file. The hall trainers' lines now name a piece of the counter.
 - **Skill-gap harness of this track** (`tests/sim/regions/tidewater/skillgap.ts`) and a CI pin (`skillgap.test.ts`); LEADERS-CORE's harness used for the final numbers below.
 
-## Hard and Master content (GDD v0.76, owner decision, 2026-12-09)
+## Hard and Master content: live (DIFFICULTY milestone 1, 2026-12-09)
+
+Merged `claude/integ-w38` with DIFFICULTY's v0.76 engine (c072c45e). `TIDEWATER_DIFFICULTY_CONTENT_LIVE` is true; the masters carry their content where they are exported (`halls.ts`). Changes from the first pass below, by DIFFICULTY's authoring rules (`planning/difficulty/STATUS.md`):
+
+- **Alternates only on non-plan members.** A plan member is the lead, a win condition, or a member whose authored moves carry a plan key move. That rules out the earlier alternates for Vane (Bilgewig carries Hold Fast), Quayle's Bowreed (Silk Snare, Hold Fast), Teague (every member carries Hold Fast) and the champion (every member is the lead, the win condition or carries a key move). **Vane, Teague and the champion take no stronger alternate** (reported, nothing changed on Normal); Vane and the early masters still grow on Hard and Master through their extra members.
+- Final alternates: Garrow bobspin → brewdash; Pask tinsbill → conduray, flitglow → beamwhelk; Quayle bilgewig → nivisnout; Kerrow cobblecalf → beamwhelk; Wickett roastork → cindrime.
+- Extra members (Hard 6, 6, 6, 6, 8, 8; Master 8), after the every-difficulty members. Garrow's Elmsprig became Brookskip and his Master-only Brookskip became Cosmoflare: Elmsprig was at its cap (14 against 13 with other regions' v0.76 additions).
+- **No Hard- or Master-only trainers.** DIFFICULTY's content-only table shows no Tidewater shortfall on Hard or Master; the six estimated earlier are removed.
+- Tidewater removed from `PINNED_BY_DIFFICULTY` in `tests/sim/trainers/hall-master-ladder.test.ts`.
+- **Shared test fixed, not loosened:** `hall-master-ladder.test.ts` counted every authored member as the master's size, so a master with Hard and Master members failed the Casual/Normal ladder. It now counts the Normal team (`teamOnDifficulty(master, 'normal')`, as DIFFICULTY's STATUS asks of region tests), in the ladder case and the "adding members changes no level" case. With that, Iron Capital's pin there (waiting for milestone 1) passed as an `it.fails`, so it is removed.
+- Region tests read the Normal team (`trainers.test.ts`: `trainerOnDifficultyTeam(d, 'normal')`); the move-legality check builds each difficulty's own team.
+- Casual and Normal: DIFFICULTY's digests (`tests/sim/difficulty/casual-normal.test.ts`) pass.
+- Still red in `tests/sim`, not Tidewater: `tests/sim/difficulty/v076.test.ts` "fields every plan member … on every difficulty" fails on Iron Capital's alternates (being fixed there).
+
+## Hard and Master content, first pass (before milestone 1)
 
 Merged `claude/integ-w38` (4a7f31c5: the `difficulties` contract on trainers and team members). Content: `content/regions/tidewater/trainers/difficulty.ts`; checks: `tests/sim/regions/tidewater/difficulty.test.ts`.
 
@@ -40,7 +54,7 @@ No plan had to refuse an alternate: every leader has at least one non-core membe
 
 | Master | Hard (`hard`, `master`) | Master only |
 |---|---|---|
-| Garrow | usnipede, elmsprig, bowreed (→ 6) | boughkin, brookskip (→ 8) |
+| Garrow | usnipede, brookskip, bowreed (→ 6) | boughkin, cosmoflare (→ 8) |
 | Vane | bellowpip, brawlkin, bristlepig (→ 6) | crestwyrm, cirrip (→ 8) |
 | Pask | (already 6) | aurapuff, cuspecter (→ 8) |
 | Quayle | (already 6) | brazflit, usnipede (→ 8) |
