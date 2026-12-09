@@ -150,9 +150,7 @@ export const TIDEWATER_CHAMPIONSHIP = {
    * final stages, where the engine would draw a branch at random.
    */
   returning: [
-    // Garrow's eight include Nacrab, whose final stage leaves the catalog (LEADERS-tidewater, GDD
-    // v0.71); Merle returns in the first hall master's place.
-    back('tidewater-flats-merle', 'C'),
+    back('tidewater-master-garrow', 'C'),
     back('tidewater-master-vane', 'B'),
     back('tidewater-master-pask', 'B'),
     back('tidewater-master-quayle', 'B'),
