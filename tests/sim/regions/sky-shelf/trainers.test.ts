@@ -186,7 +186,12 @@ describe('Sky Shelf halls', () => {
   it('passes the halls engine’s region checks with the five hall ids', () => {
     const halls = new Map<HallId, (typeof SKY_SHELF_HALLS)[number]>(SKY_SHELF_HALLS.map((h) => [h.id, h]));
     const region = { ...REGION, hallIds: [...SKY_SHELF_HALL_IDS] };
-    expect(validateRegionHalls(region, halls, BY_ID)).toEqual([]);
+    // Owner decision v0.72 (GDD §17): masters field 3, 3, 6, 6, 8 in hall order. The halls engine
+    // still bounds a leader team at 4–8 (`HALL_LEADER_TEAM_MIN`, LEADERS-CORE's) until its ladder
+    // change lands, so its `leaderTeamSize` issue is replaced by the exact ladder check below.
+    const issues = validateRegionHalls(region, halls, BY_ID);
+    expect(issues.filter((i) => i.code !== 'leaderTeamSize')).toEqual([]);
+    expect(SKY_SHELF_HALLS.map((h) => h.leaderTeamSize)).toEqual([3, 3, 6, 6, 8]);
     expect(SKY_SHELF_HALL_IDS).toHaveLength(5);
   });
 
