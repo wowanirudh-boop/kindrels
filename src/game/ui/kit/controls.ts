@@ -364,10 +364,16 @@ export function holdButton(kit: Kit, o: HoldButtonOptions): HTMLButtonElement {
     hint.textContent = idleHint();
     reset();
   });
-  if (o.continueHeld && kit.input.held('confirm'))
+  if (o.continueHeld && kit.input.held('confirm')) {
+    // Only the press that opened the control carries over: if Confirm was released, or a newer
+    // press already started a hold before this frame, starting here would cancel that hold and
+    // its press-again arming (a quick press on the control within one frame was lost).
+    const opened = run;
     win().requestAnimationFrame(() => {
+      if (run !== opened || !kit.input.held('confirm')) return;
       if (el.isConnected && el.ownerDocument.activeElement === el)
         start(() => kit.input.held('confirm') && el.ownerDocument.activeElement === el, false);
     });
+  }
   return focusable(el, { activate: () => start(() => kit.input.held('confirm')) });
 }

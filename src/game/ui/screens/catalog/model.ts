@@ -124,12 +124,15 @@ export function tallyForms(src: Pick<CatalogSource, 'seen' | 'caught'>, ids: Ite
 
 export function regionTally(src: CatalogSource, regionId: RegionId): RegionTally {
   const ids = regionForms(src, regionId);
-  // Families: those whose home is the region (45 per region in the full game), legendaries aside;
-  // a family counts as caught when any of its forms is.
+  // Families: those whose home is the region, legendaries aside; a family counts as caught when
+  // any of its forms is. With regional catalogs, a family none of them lists (a pilot extra outside
+  // the catalog) is left out: the forms count leaves its forms out too, and it cannot be caught.
+  const listed = catalogedForms(src.db);
   let total = 0;
   let caught = 0;
   for (const fam of src.db.families.values()) {
     if (fam.homeRegion !== regionId || src.db.forms.get(fam.root)?.legendary) continue;
+    if (listed && !fam.forms.some((f) => listed.has(f))) continue;
     total++;
     if (fam.forms.some((f) => src.caught.has(f))) caught++;
   }
@@ -144,17 +147,34 @@ export function regionTally(src: CatalogSource, regionId: RegionId): RegionTally
  */
 export function nationalForms(src: Pick<CatalogSource, 'db' | 'seen' | 'caught'>): Set<FormId> {
   const { db } = src;
-  if (db.catalogs.size === 0) return new Set(db.forms.keys());
-  const out = new Set<FormId>();
-  for (const c of db.catalogs.values())
-    for (const id of [...c.exclusive, ...c.shared]) if (db.forms.has(id)) out.add(id);
+  const out = catalogedForms(db);
+  if (!out) return new Set(db.forms.keys());
   for (const id of [...src.seen, ...src.caught]) if (db.forms.has(id)) out.add(id);
   return out;
 }
 
-/** Totals over the national catalog (x/800 in the full game). */
+/**
+ * Every form some regional catalog lists (800 in the full game), or null when the database has no
+ * regional catalogs.
+ */
+export function catalogedForms(db: Pick<CatalogDb, 'catalogs' | 'forms'>): Set<FormId> | null {
+  if (db.catalogs.size === 0) return null;
+  const out = new Set<FormId>();
+  for (const c of db.catalogs.values())
+    for (const id of [...c.exclusive, ...c.shared]) if (db.forms.has(id)) out.add(id);
+  return out;
+}
+
+/**
+ * Totals over the national catalog (x/800 in the full game). A form outside the catalogs counts
+ * only once caught: the national view also lists one that was only seen (a pilot extra on a rival's
+ * team), but no wild table, gift or starter offers it, so counting it would put a total out of reach.
+ */
 export function overallTally(src: CatalogSource): Tally {
-  return tallyForms(src, nationalForms(src));
+  const listed = catalogedForms(src.db);
+  if (!listed) return tallyForms(src, src.db.forms.keys());
+  for (const id of src.caught) if (src.db.forms.has(id)) listed.add(id);
+  return tallyForms(src, listed);
 }
 
 /** The forms that pass the filter, in index order. */
