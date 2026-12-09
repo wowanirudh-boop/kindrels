@@ -1,0 +1,7649 @@
+{
+ "canopy-aqueduct-birder": {
+  "def": "7e431aa0",
+  "teams": {
+   "casual@k0": "585cb871",
+   "casual@k4": "5a102d6e",
+   "casual@k8": "7c439112",
+   "normal@k0": "c7629c16",
+   "normal@k4": "00384d2d",
+   "normal@k8": "95d37d54"
+  }
+ },
+ "canopy-aqueduct-mason": {
+  "def": "21c3ef22",
+  "teams": {
+   "casual@k0": "a064d489",
+   "casual@k4": "ea9b01ea",
+   "casual@k8": "b61aab97",
+   "normal@k0": "a66ed61c",
+   "normal@k4": "91cc74a1",
+   "normal@k8": "9e649ed7"
+  }
+ },
+ "canopy-aqueduct-skiffer": {
+  "def": "bd8c43cf",
+  "teams": {
+   "casual@k0": "b7e69867",
+   "casual@k4": "48e702a5",
+   "casual@k8": "b1f392f9",
+   "normal@k0": "57182ffc",
+   "normal@k4": "65e12866",
+   "normal@k8": "06249d5f"
+  }
+ },
+ "canopy-caldera-ashwalker": {
+  "def": "3122e113",
+  "teams": {
+   "casual@k0": "8aa7e52d",
+   "casual@k4": "1dd61049",
+   "casual@k8": "fa60cf89",
+   "normal@k0": "88cab5c0",
+   "normal@k4": "c1d4bca2",
+   "normal@k8": "793ade83"
+  }
+ },
+ "canopy-caldera-firedancer": {
+  "def": "f4d35e8f",
+  "teams": {
+   "casual@k0": "ee37caab",
+   "casual@k4": "ef1959dc",
+   "casual@k8": "767c93f2",
+   "normal@k0": "264c5020",
+   "normal@k4": "f3f3b127",
+   "normal@k8": "41ab6a6e"
+  }
+ },
+ "canopy-caldera-geologist": {
+  "def": "6679f1ba",
+  "teams": {
+   "casual@k0": "ba9de04f",
+   "casual@k4": "153fcb13",
+   "casual@k8": "350613d3",
+   "normal@k0": "608d59b6",
+   "normal@k4": "456cb05c",
+   "normal@k8": "2e740ab5"
+  }
+ },
+ "canopy-caves-pooltender": {
+  "def": "75bf10fe",
+  "teams": {
+   "casual@k0": "c5c94d26",
+   "casual@k4": "b77a6b29",
+   "casual@k8": "52228fcb",
+   "normal@k0": "c6326fcf",
+   "normal@k4": "4dcb2364",
+   "normal@k8": "647ac5c1"
+  }
+ },
+ "canopy-caves-spelunker": {
+  "def": "5bcb8024",
+  "teams": {
+   "casual@k0": "a5cda36b",
+   "casual@k4": "48d1f58b",
+   "casual@k8": "32aa1b1c",
+   "normal@k0": "29cd2e66",
+   "normal@k4": "35b57b74",
+   "normal@k8": "464fb7dc"
+  }
+ },
+ "canopy-champion": {
+  "def": "55858b0c",
+  "teams": {
+   "casual@k0": "3291bb48",
+   "casual@k4": "7cbc8cda",
+   "casual@k8": "2718d18c",
+   "normal@k0": "6a288a69",
+   "normal@k4": "d62193ad",
+   "normal@k8": "2718d18c"
+  }
+ },
+ "canopy-council-1": {
+  "def": "60c401a1",
+  "teams": {
+   "casual@k0": "77113be7",
+   "casual@k4": "db228a4c",
+   "casual@k8": "cf5ac925",
+   "normal@k0": "9a39bb3f",
+   "normal@k4": "f22ba8de",
+   "normal@k8": "cf5ac925"
+  }
+ },
+ "canopy-council-2": {
+  "def": "c301a0cf",
+  "teams": {
+   "casual@k0": "a005e387",
+   "casual@k4": "c5fc9b19",
+   "casual@k8": "5ab49f89",
+   "normal@k0": "e42aaa97",
+   "normal@k4": "eba3f8e1",
+   "normal@k8": "5ab49f89"
+  }
+ },
+ "canopy-council-3": {
+  "def": "22715170",
+  "teams": {
+   "casual@k0": "d783826c",
+   "casual@k4": "28ca58aa",
+   "casual@k8": "61f27887",
+   "normal@k0": "848b458e",
+   "normal@k4": "5f5dc2de",
+   "normal@k8": "61f27887"
+  }
+ },
+ "canopy-council-4": {
+  "def": "7767e918",
+  "teams": {
+   "casual@k0": "b4674bc3",
+   "casual@k4": "75183dec",
+   "casual@k8": "820b5836",
+   "normal@k0": "87646125",
+   "normal@k4": "9fd9052c",
+   "normal@k8": "820b5836"
+  }
+ },
+ "canopy-council-warden": {
+  "def": "67e5fa46",
+  "teams": {
+   "casual@k0": "9b1b6887",
+   "casual@k4": "5e4a93c5",
+   "casual@k8": "3d570414",
+   "normal@k0": "2833f28d",
+   "normal@k4": "5dda4299",
+   "normal@k8": "5a65d3cf"
+  }
+ },
+ "canopy-fernroot-beetler": {
+  "def": "7794bf33",
+  "teams": {
+   "casual@k0": "c6990653",
+   "casual@k4": "b9cad80f",
+   "casual@k8": "7e72d330",
+   "normal@k0": "976b8666",
+   "normal@k4": "b7bffd40",
+   "normal@k8": "0573c5a8"
+  }
+ },
+ "canopy-fernroot-forager": {
+  "def": "792dc9e2",
+  "teams": {
+   "casual@k0": "fd043ebb",
+   "casual@k4": "a57510a0",
+   "casual@k8": "ba360e5c",
+   "normal@k0": "d5d9222a",
+   "normal@k4": "cf479b41",
+   "normal@k8": "e10e866a"
+  }
+ },
+ "canopy-fernroot-nightwalker": {
+  "def": "d744b965",
+  "teams": {
+   "casual@k0": "2c0d20ca",
+   "casual@k4": "65a60c7b",
+   "casual@k8": "501d9bcf",
+   "normal@k0": "69d9f197",
+   "normal@k4": "03902f0e",
+   "normal@k8": "2a12054b"
+  }
+ },
+ "canopy-fernroot-scholar": {
+  "def": "b6b59b93",
+  "teams": {
+   "casual@k0": "78819bdf",
+   "casual@k4": "fb0af8bb",
+   "casual@k8": "898e20fd",
+   "normal@k0": "2627e92a",
+   "normal@k4": "72a01a80",
+   "normal@k8": "d28c32e5"
+  }
+ },
+ "canopy-frostcap-climber": {
+  "def": "ba1ade2a",
+  "teams": {
+   "casual@k0": "3f258ff8",
+   "casual@k4": "53fe420f",
+   "casual@k8": "311297db",
+   "normal@k0": "c58cef4f",
+   "normal@k4": "f87066a6",
+   "normal@k8": "86c2a7ef"
+  }
+ },
+ "canopy-frostcap-hermit": {
+  "def": "64919aa6",
+  "teams": {
+   "casual@k0": "7c15012b",
+   "casual@k4": "0a1eb849",
+   "casual@k8": "b8cc1183",
+   "normal@k0": "0c8ae786",
+   "normal@k4": "17162500",
+   "normal@k8": "cdf1025f"
+  }
+ },
+ "canopy-frostcap-stormchaser": {
+  "def": "7c9380d2",
+  "teams": {
+   "casual@k0": "e7873a69",
+   "casual@k4": "909dbeaf",
+   "casual@k8": "fa02e937",
+   "normal@k0": "4e8f9556",
+   "normal@k4": "7648d150",
+   "normal@k8": "a5ee984d"
+  }
+ },
+ "canopy-hall-caldera-1": {
+  "def": "29b8d324",
+  "teams": {
+   "casual@k0": "0894476c",
+   "casual@k4": "b757e47b",
+   "casual@k8": "8c5dc7d8",
+   "normal@k0": "2726368d",
+   "normal@k4": "ca5cb288",
+   "normal@k8": "aa674a00"
+  }
+ },
+ "canopy-hall-caldera-2": {
+  "def": "f574ad2a",
+  "teams": {
+   "casual@k0": "e69f8d59",
+   "casual@k4": "be79871f",
+   "casual@k8": "0364b19f",
+   "normal@k0": "9fcd1cee",
+   "normal@k4": "ab91c102",
+   "normal@k8": "ca47f339"
+  }
+ },
+ "canopy-hall-caldera-3": {
+  "def": "3aa7868e",
+  "teams": {
+   "casual@k0": "1a3d6562",
+   "casual@k4": "46944d0f",
+   "casual@k8": "40105c0c",
+   "normal@k0": "a04af9cd",
+   "normal@k4": "4ae78662",
+   "normal@k8": "bf5bcfd8"
+  }
+ },
+ "canopy-hall-caldera-master": {
+  "def": "716cda48",
+  "teams": {
+   "casual@k0": "a95838df",
+   "casual@k4": "7e8c7b2b",
+   "casual@k8": "9b532552",
+   "normal@k0": "3a470a21",
+   "normal@k4": "dc44e824",
+   "normal@k8": "2f3d25cf"
+  }
+ },
+ "canopy-hall-highbough-1": {
+  "def": "021837e9",
+  "teams": {
+   "casual@k0": "2bd8e344",
+   "casual@k4": "b39aad23",
+   "casual@k8": "a199f2ff",
+   "normal@k0": "1c876ee9",
+   "normal@k4": "933d5644",
+   "normal@k8": "b6b1f731"
+  }
+ },
+ "canopy-hall-highbough-2": {
+  "def": "77132c4d",
+  "teams": {
+   "casual@k0": "f8be4b08",
+   "casual@k4": "a6b639c9",
+   "casual@k8": "a105ca7c",
+   "normal@k0": "199de781",
+   "normal@k4": "33111303",
+   "normal@k8": "6ca44d30"
+  }
+ },
+ "canopy-hall-highbough-3": {
+  "def": "223fa476",
+  "teams": {
+   "casual@k0": "b2e24df9",
+   "casual@k4": "fdeebd52",
+   "casual@k8": "de004b22",
+   "normal@k0": "b03b2dd8",
+   "normal@k4": "a3d1fee7",
+   "normal@k8": "f5618d36"
+  }
+ },
+ "canopy-hall-highbough-master": {
+  "def": "91b37cf5",
+  "teams": {
+   "casual@k0": "819c24db",
+   "casual@k4": "a875a232",
+   "casual@k8": "b83da07e",
+   "normal@k0": "c9202e05",
+   "normal@k4": "118c600b",
+   "normal@k8": "c3040373"
+  }
+ },
+ "canopy-hall-pyramid-1": {
+  "def": "d97f3f9a",
+  "teams": {
+   "casual@k0": "85ccd5ae",
+   "casual@k4": "a7efb5bb",
+   "casual@k8": "db372397",
+   "normal@k0": "b3baf86b",
+   "normal@k4": "ec308668",
+   "normal@k8": "0b133c15"
+  }
+ },
+ "canopy-hall-pyramid-2": {
+  "def": "5ebd4610",
+  "teams": {
+   "casual@k0": "d08f4dd2",
+   "casual@k4": "49d53925",
+   "casual@k8": "3206ba6a",
+   "normal@k0": "04b9f397",
+   "normal@k4": "eca4df3a",
+   "normal@k8": "8953cc1a"
+  }
+ },
+ "canopy-hall-pyramid-3": {
+  "def": "500e89f8",
+  "teams": {
+   "casual@k0": "931accf5",
+   "casual@k4": "8ec75908",
+   "casual@k8": "31369d38",
+   "normal@k0": "9dbc5422",
+   "normal@k4": "50b5be87",
+   "normal@k8": "a735a1de"
+  }
+ },
+ "canopy-hall-pyramid-master": {
+  "def": "d970887c",
+  "teams": {
+   "casual@k0": "ac1f54e4",
+   "casual@k4": "1163e60f",
+   "casual@k8": "6fcac2a6",
+   "normal@k0": "f417233a",
+   "normal@k4": "1ed4da0b",
+   "normal@k8": "180e9af7"
+  }
+ },
+ "canopy-hall-reefmouth-1": {
+  "def": "8bb579a0",
+  "teams": {
+   "casual@k0": "514af301",
+   "casual@k4": "033f2b56",
+   "casual@k8": "96f76bc7",
+   "normal@k0": "299d9458",
+   "normal@k4": "ae338d27",
+   "normal@k8": "22d777cb"
+  }
+ },
+ "canopy-hall-reefmouth-2": {
+  "def": "d573c43f",
+  "teams": {
+   "casual@k0": "924ab22e",
+   "casual@k4": "3687c94c",
+   "casual@k8": "bb819b0c",
+   "normal@k0": "d182f145",
+   "normal@k4": "f86e5ecd",
+   "normal@k8": "a1cf190c"
+  }
+ },
+ "canopy-hall-reefmouth-3": {
+  "def": "73905a39",
+  "teams": {
+   "casual@k0": "bd51acec",
+   "casual@k4": "8df87b43",
+   "casual@k8": "762c1214",
+   "normal@k0": "1a631d97",
+   "normal@k4": "cc8b61b6",
+   "normal@k8": "80062c7a"
+  }
+ },
+ "canopy-hall-reefmouth-master": {
+  "def": "344295bf",
+  "teams": {
+   "casual@k0": "8d72fb0a",
+   "casual@k4": "75cdab71",
+   "casual@k8": "89dba996",
+   "normal@k0": "b0d76f17",
+   "normal@k4": "7568e4ed",
+   "normal@k8": "55f76efd"
+  }
+ },
+ "canopy-hall-rootfall-1": {
+  "def": "a8b1e462",
+  "teams": {
+   "casual@k0": "9369d46c",
+   "casual@k4": "c8c6caa2",
+   "casual@k8": "f226c9cb",
+   "normal@k0": "bd42d2d3",
+   "normal@k4": "99583065",
+   "normal@k8": "f11ea663"
+  }
+ },
+ "canopy-hall-rootfall-2": {
+  "def": "07ad1b9f",
+  "teams": {
+   "casual@k0": "bfef756b",
+   "casual@k4": "f657076f",
+   "casual@k8": "eb0d1a1f",
+   "normal@k0": "aee85514",
+   "normal@k4": "27742110",
+   "normal@k8": "d983ac65"
+  }
+ },
+ "canopy-hall-rootfall-3": {
+  "def": "22adae0b",
+  "teams": {
+   "casual@k0": "0dab026e",
+   "casual@k4": "73968804",
+   "casual@k8": "2549d2d8",
+   "normal@k0": "0568be09",
+   "normal@k4": "03c78659",
+   "normal@k8": "81841002"
+  }
+ },
+ "canopy-hall-rootfall-master": {
+  "def": "42e3d34f",
+  "teams": {
+   "casual@k0": "11d3857b",
+   "casual@k4": "3d3eba28",
+   "casual@k8": "53c288e7",
+   "normal@k0": "2982865e",
+   "normal@k4": "d0d654ef",
+   "normal@k8": "b8d55168"
+  }
+ },
+ "canopy-hall-sinkward-1": {
+  "def": "2b3f848c",
+  "teams": {
+   "casual@k0": "2ff4b6b9",
+   "casual@k4": "b8ea786d",
+   "casual@k8": "f0b8153a",
+   "normal@k0": "03ea67e8",
+   "normal@k4": "78c07ace",
+   "normal@k8": "3732df78"
+  }
+ },
+ "canopy-hall-sinkward-2": {
+  "def": "262e7b6e",
+  "teams": {
+   "casual@k0": "2a52e57a",
+   "casual@k4": "a3b3d35d",
+   "casual@k8": "15530d07",
+   "normal@k0": "5da3e473",
+   "normal@k4": "b12adf22",
+   "normal@k8": "758d915b"
+  }
+ },
+ "canopy-hall-sinkward-3": {
+  "def": "7d7ef54b",
+  "teams": {
+   "casual@k0": "848d7d10",
+   "casual@k4": "53d9f6be",
+   "casual@k8": "6d27a451",
+   "normal@k0": "bb4de63f",
+   "normal@k4": "5e30a4f1",
+   "normal@k8": "1a61af9d"
+  }
+ },
+ "canopy-hall-sinkward-master": {
+  "def": "83a76c64",
+  "teams": {
+   "casual@k0": "9974a082",
+   "casual@k4": "2f2cae9d",
+   "casual@k8": "7c1c4385",
+   "normal@k0": "2ed9a034",
+   "normal@k4": "de70eba6",
+   "normal@k8": "df85cc00"
+  }
+ },
+ "canopy-highbough-lookout": {
+  "def": "ef6b010a",
+  "teams": {
+   "casual@k0": "403b786f",
+   "casual@k4": "9d715bb4",
+   "casual@k8": "5d312efd",
+   "normal@k0": "ef17f4d6",
+   "normal@k4": "f57fa53f",
+   "normal@k8": "63423779"
+  }
+ },
+ "canopy-highbough-plankwalker": {
+  "def": "f9ea8f47",
+  "teams": {
+   "casual@k0": "4b6352fd",
+   "casual@k4": "d7a5626d",
+   "casual@k8": "7159babc",
+   "normal@k0": "1335bc96",
+   "normal@k4": "8bf697ba",
+   "normal@k8": "b1ebb2aa"
+  }
+ },
+ "canopy-lianaway-orchidist": {
+  "def": "0b5e4095",
+  "teams": {
+   "casual@k0": "e83080de",
+   "casual@k4": "6823856b",
+   "casual@k8": "d95aec26",
+   "normal@k0": "7aa1ed19",
+   "normal@k4": "a06bab2c",
+   "normal@k8": "96e9a1d4"
+  }
+ },
+ "canopy-lianaway-relicseeker": {
+  "def": "e7929fb3",
+  "teams": {
+   "casual@k0": "7b30b728",
+   "casual@k4": "c6318651",
+   "casual@k8": "2445070d",
+   "normal@k0": "137bd1a7",
+   "normal@k4": "1c7d9d2a",
+   "normal@k8": "b24a1829"
+  }
+ },
+ "canopy-lianaway-stonecutter": {
+  "def": "5ab185b9",
+  "teams": {
+   "casual@k0": "b87ea4de",
+   "casual@k4": "a4613d16",
+   "casual@k8": "e402a0de",
+   "normal@k0": "500419d9",
+   "normal@k4": "310d497f",
+   "normal@k8": "7bc3c78e"
+  }
+ },
+ "canopy-lianaway-vinerunner": {
+  "def": "f34486db",
+  "teams": {
+   "casual@k0": "c9c6fa66",
+   "casual@k4": "58aa8e43",
+   "casual@k8": "69a8a4e1",
+   "normal@k0": "ecacbe47",
+   "normal@k4": "a262bb74",
+   "normal@k8": "ec7c66ef"
+  }
+ },
+ "canopy-loom-guardian": {
+  "def": "e6c43abb",
+  "teams": {
+   "casual@k0": "8ff24147",
+   "casual@k4": "8ca706a7",
+   "casual@k8": "1ebade26",
+   "normal@k0": "a28b292b",
+   "normal@k4": "dc6b087b",
+   "normal@k8": "41bb1cf5"
+  }
+ },
+ "canopy-reef-beachcomber": {
+  "def": "4e4b7b9e",
+  "teams": {
+   "casual@k0": "8d3942ef",
+   "casual@k4": "142e5362",
+   "casual@k8": "96d2dbf0",
+   "normal@k0": "9938f546",
+   "normal@k4": "60ff9afb",
+   "normal@k8": "abb83626"
+  }
+ },
+ "canopy-reef-diver": {
+  "def": "f6e41be7",
+  "teams": {
+   "casual@k0": "a1c87490",
+   "casual@k4": "da1dfca7",
+   "casual@k8": "37045539",
+   "normal@k0": "6443d879",
+   "normal@k4": "0f939246",
+   "normal@k8": "5f95cf81"
+  }
+ },
+ "canopy-reef-mangrove": {
+  "def": "2deb1e3a",
+  "teams": {
+   "casual@k0": "0942819a",
+   "casual@k4": "4a0fd570",
+   "casual@k8": "3b8ecd52",
+   "normal@k0": "90a0d339",
+   "normal@k4": "149eeefd",
+   "normal@k8": "539c1818"
+  }
+ },
+ "canopy-reefmouth-boatwright": {
+  "def": "641d4c25",
+  "teams": {
+   "casual@k0": "793d423a",
+   "casual@k4": "314cd52a",
+   "casual@k8": "8eb494aa",
+   "normal@k0": "67bb350f",
+   "normal@k4": "7e676765",
+   "normal@k8": "a0475484"
+  }
+ },
+ "canopy-rival-cassia-arrival": {
+  "def": "877ea5ab",
+  "teams": {
+   "casual@k0": "e582d6ba",
+   "casual@k4": "c80aa857",
+   "casual@k8": "f883a626",
+   "normal@k0": "219fb457",
+   "normal@k4": "bd41fe62",
+   "normal@k8": "f883a626"
+  }
+ },
+ "canopy-rival-cassia-mid": {
+  "def": "97153ce6",
+  "teams": {
+   "casual@k0": "b6416d12",
+   "casual@k4": "4d943b41",
+   "casual@k8": "e8530aa2",
+   "normal@k0": "11f77449",
+   "normal@k4": "b35ab850",
+   "normal@k8": "e8530aa2"
+  }
+ },
+ "canopy-rival-cassia-preChampionship": {
+  "def": "1651897b",
+  "teams": {
+   "casual@k0": "bc8c203c",
+   "casual@k4": "0e3909db",
+   "casual@k8": "a9f91752",
+   "normal@k0": "5de58407",
+   "normal@k4": "31202822",
+   "normal@k8": "a9f91752"
+  }
+ },
+ "canopy-rival-kasimir-arrival": {
+  "def": "3474191a",
+  "teams": {
+   "casual@k0": "434674f0",
+   "casual@k4": "e2389ee2",
+   "casual@k8": "9a779c30",
+   "normal@k0": "bd353f03",
+   "normal@k4": "442a7953",
+   "normal@k8": "9a779c30"
+  }
+ },
+ "canopy-rival-kasimir-mid": {
+  "def": "a805cbab",
+  "teams": {
+   "casual@k0": "bcbdb3d8",
+   "casual@k4": "12f405af",
+   "casual@k8": "69064517",
+   "normal@k0": "6324316b",
+   "normal@k4": "3316fd10",
+   "normal@k8": "69064517"
+  }
+ },
+ "canopy-rival-kasimir-preChampionship": {
+  "def": "c992a226",
+  "teams": {
+   "casual@k0": "3997984e",
+   "casual@k4": "66f5354d",
+   "casual@k8": "f2368464",
+   "normal@k0": "befb9d64",
+   "normal@k4": "3b7abc68",
+   "normal@k8": "f2368464"
+  }
+ },
+ "canopy-rival-nadia-arrival": {
+  "def": "d7592ea2",
+  "teams": {
+   "casual@k0": "7b83b319",
+   "casual@k4": "1d1a2905",
+   "casual@k8": "d661031a",
+   "normal@k0": "2e7f885c",
+   "normal@k4": "04a2fb5a",
+   "normal@k8": "d661031a"
+  }
+ },
+ "canopy-rival-nadia-mid": {
+  "def": "fb54042e",
+  "teams": {
+   "casual@k0": "31c5d7aa",
+   "casual@k4": "8b1006e9",
+   "casual@k8": "04d03cbc",
+   "normal@k0": "2e44ff30",
+   "normal@k4": "eaec53f8",
+   "normal@k8": "04d03cbc"
+  }
+ },
+ "canopy-rival-nadia-preChampionship": {
+  "def": "1f0cfc5b",
+  "teams": {
+   "casual@k0": "49b25fb3",
+   "casual@k4": "09743004",
+   "casual@k8": "077993a0",
+   "normal@k0": "7d90ad6f",
+   "normal@k4": "5569158f",
+   "normal@k8": "077993a0"
+  }
+ },
+ "canopy-rival-rafe-arrival": {
+  "def": "97911e27",
+  "teams": {
+   "casual@k0": "3ae5c1b3",
+   "casual@k4": "9378cfe6",
+   "casual@k8": "71c8a7c8",
+   "normal@k0": "2c94bb06",
+   "normal@k4": "dd7b712d",
+   "normal@k8": "71c8a7c8"
+  }
+ },
+ "canopy-rival-rafe-mid": {
+  "def": "8090f7f0",
+  "teams": {
+   "casual@k0": "a07e9acc",
+   "casual@k4": "9dd7c8ec",
+   "casual@k8": "281a4bbc",
+   "normal@k0": "222f8943",
+   "normal@k4": "fbfae113",
+   "normal@k8": "281a4bbc"
+  }
+ },
+ "canopy-rival-rafe-preChampionship": {
+  "def": "528c50ea",
+  "teams": {
+   "casual@k0": "e2ec90b4",
+   "casual@k4": "4d7fc34f",
+   "casual@k8": "91e87fc4",
+   "normal@k0": "bffa8a5d",
+   "normal@k4": "f5075732",
+   "normal@k8": "91e87fc4"
+  }
+ },
+ "canopy-rival-theo-arrival": {
+  "def": "1d84004b",
+  "teams": {
+   "casual@k0": "4a0947b4",
+   "casual@k4": "23396d4b",
+   "casual@k8": "cb40b8e6",
+   "normal@k0": "03d35af7",
+   "normal@k4": "f3fa3f82",
+   "normal@k8": "cb40b8e6"
+  }
+ },
+ "canopy-rival-theo-mid": {
+  "def": "39e1011b",
+  "teams": {
+   "casual@k0": "54b9ef3a",
+   "casual@k4": "cea0100d",
+   "casual@k8": "6c5f3da8",
+   "normal@k0": "c6180d6a",
+   "normal@k4": "869fa782",
+   "normal@k8": "6c5f3da8"
+  }
+ },
+ "canopy-rival-theo-preChampionship": {
+  "def": "304f257d",
+  "teams": {
+   "casual@k0": "e31258ad",
+   "casual@k4": "05b3d021",
+   "casual@k8": "44344634",
+   "normal@k0": "ddf4fb7f",
+   "normal@k4": "929af872",
+   "normal@k8": "44344634"
+  }
+ },
+ "canopy-rootfall-gatehand": {
+  "def": "e6e89c18",
+  "teams": {
+   "casual@k0": "1c694b83",
+   "casual@k4": "600cc088",
+   "casual@k8": "5358ee48",
+   "normal@k0": "436fc7d8",
+   "normal@k4": "7e37022f",
+   "normal@k8": "60ae1112"
+  }
+ },
+ "canopy-rootfall-ranger": {
+  "def": "e6de2819",
+  "teams": {
+   "casual@k0": "e9303dd4",
+   "casual@k4": "10fa6b41",
+   "casual@k8": "36aa07a7",
+   "normal@k0": "a0d161f9",
+   "normal@k4": "2523fe02",
+   "normal@k8": "b1b3051d"
+  }
+ },
+ "canopy-savanna-burner": {
+  "def": "349edeca",
+  "teams": {
+   "casual@k0": "d0a3334b",
+   "casual@k4": "5416ea6b",
+   "casual@k8": "b172c940",
+   "normal@k0": "75858d0a",
+   "normal@k4": "ad0de396",
+   "normal@k8": "55b51780"
+  }
+ },
+ "canopy-savanna-herder": {
+  "def": "f13f8b41",
+  "teams": {
+   "casual@k0": "dfbe371f",
+   "casual@k4": "bbbff738",
+   "casual@k8": "db8bd16e",
+   "normal@k0": "cc9fa2e2",
+   "normal@k4": "93f3216f",
+   "normal@k8": "37b2d556"
+  }
+ },
+ "canopy-savanna-kiteflyer": {
+  "def": "d65196a4",
+  "teams": {
+   "casual@k0": "fec4e034",
+   "casual@k4": "2ceffd30",
+   "casual@k8": "2ed0ea3e",
+   "normal@k0": "aca3cf19",
+   "normal@k4": "95e1fd93",
+   "normal@k8": "6d021784"
+  }
+ },
+ "canopy-savanna-wrestler": {
+  "def": "c50eacbf",
+  "teams": {
+   "casual@k0": "aa131f81",
+   "casual@k4": "806928c5",
+   "casual@k8": "ba79f575",
+   "normal@k0": "921a9b22",
+   "normal@k4": "ac7b7b64",
+   "normal@k8": "d38ae1f7"
+  }
+ },
+ "canopy-scrub-canyoneer": {
+  "def": "4c88e26f",
+  "teams": {
+   "casual@k0": "d4b8d4ab",
+   "casual@k4": "3e1408b2",
+   "casual@k8": "4ebe0a87",
+   "normal@k0": "074bf7da",
+   "normal@k4": "f27120e9",
+   "normal@k8": "c69f7ba1"
+  }
+ },
+ "canopy-scrub-nomad": {
+  "def": "df96944d",
+  "teams": {
+   "casual@k0": "4311b91b",
+   "casual@k4": "b31d0150",
+   "casual@k8": "3905fabe",
+   "normal@k0": "db597f92",
+   "normal@k4": "60e90d07",
+   "normal@k8": "0c62e210"
+  }
+ },
+ "canopy-scrub-stargazer": {
+  "def": "6932a8e6",
+  "teams": {
+   "casual@k0": "72fbb1df",
+   "casual@k4": "5fa3d452",
+   "casual@k8": "d31d2e7b",
+   "normal@k0": "5cadb0c0",
+   "normal@k4": "d201ea57",
+   "normal@k8": "ae7cb317"
+  }
+ },
+ "canopy-sinkhole-digger": {
+  "def": "71acc434",
+  "teams": {
+   "casual@k0": "e52f9766",
+   "casual@k4": "4c2509c0",
+   "casual@k8": "6b781363",
+   "normal@k0": "bea29e01",
+   "normal@k4": "aa4b5535",
+   "normal@k8": "43096c91"
+  }
+ },
+ "canopy-sinkward-lamplighter": {
+  "def": "d756ea53",
+  "teams": {
+   "casual@k0": "32ef8513",
+   "casual@k4": "2b7ab399",
+   "casual@k8": "5425e9e3",
+   "normal@k0": "eb4baff2",
+   "normal@k4": "502386e6",
+   "normal@k8": "dc8b96c3"
+  }
+ },
+ "canopy-survey-chief": {
+  "def": "a1a43f32",
+  "teams": {
+   "casual@k0": "a3f9bd0c",
+   "casual@k4": "c14ba380",
+   "casual@k8": "2ff36d07",
+   "normal@k0": "42c114a5",
+   "normal@k4": "f45fd2df",
+   "normal@k8": "49254672"
+  }
+ },
+ "canopy-survey-guard-1": {
+  "def": "43a2c057",
+  "teams": {
+   "casual@k0": "6569c3d4",
+   "casual@k4": "69002cbd",
+   "casual@k8": "ded5400c",
+   "normal@k0": "2096b1e3",
+   "normal@k4": "5f3aeacc",
+   "normal@k8": "7c1f758a"
+  }
+ },
+ "canopy-survey-guard-2": {
+  "def": "eeec2363",
+  "teams": {
+   "casual@k0": "761698ed",
+   "casual@k4": "93e8b24d",
+   "casual@k8": "97725c6f",
+   "normal@k0": "2a732dee",
+   "normal@k4": "728cd8fc",
+   "normal@k8": "92164de5"
+  }
+ },
+ "canopy-survey-guard-3": {
+  "def": "74847a26",
+  "teams": {
+   "casual@k0": "b1e4afcb",
+   "casual@k4": "359a53e0",
+   "casual@k8": "c5055c7e",
+   "normal@k0": "69fa5aa8",
+   "normal@k4": "e9e7d019",
+   "normal@k8": "d968b712"
+  }
+ },
+ "canopy-survey-guard-4": {
+  "def": "2cf0c3c6",
+  "teams": {
+   "casual@k0": "887fee34",
+   "casual@k4": "6fcff010",
+   "casual@k8": "3dccf2c0",
+   "normal@k0": "1f2b9ca5",
+   "normal@k4": "f4732df1",
+   "normal@k8": "d71790b8"
+  }
+ },
+ "canopy-tubes-explorer": {
+  "def": "1889986d",
+  "teams": {
+   "casual@k0": "8a7eceac",
+   "casual@k4": "696de428",
+   "casual@k8": "ecc42143",
+   "normal@k0": "24a9185f",
+   "normal@k4": "0ffbe54d",
+   "normal@k8": "b25ffe05"
+  }
+ },
+ "canopy-tubes-veteran": {
+  "def": "c48a9f0f",
+  "teams": {
+   "casual@k0": "3afd4235",
+   "casual@k4": "d5918a0e",
+   "casual@k8": "5d4df859",
+   "normal@k0": "9b1e888e",
+   "normal@k4": "45dfa227",
+   "normal@k8": "252e81d7"
+  }
+ },
+ "first-wilds-ada": {
+  "def": "a9f6bac0",
+  "teams": {
+   "casual@k0": "45613b62",
+   "casual@k7": "7dfef1cd",
+   "casual@k8": "6db51cd4",
+   "normal@k0": "d16b6bc7",
+   "normal@k7": "b525ef01",
+   "normal@k8": "56b572a2"
+  }
+ },
+ "first-wilds-agathe": {
+  "def": "89a6f715",
+  "teams": {
+   "casual@k0": "8949476c",
+   "casual@k7": "0ef38f78",
+   "casual@k8": "095601f1",
+   "normal@k0": "d1bfd33d",
+   "normal@k7": "751883d7",
+   "normal@k8": "046ed3f7"
+  }
+ },
+ "first-wilds-ambrose": {
+  "def": "4e2a020a",
+  "teams": {
+   "casual@k0": "d7de9888",
+   "casual@k7": "f4102e93",
+   "casual@k8": "2ab3dcf3",
+   "normal@k0": "7d0912d4",
+   "normal@k7": "f4102e93",
+   "normal@k8": "2ab3dcf3"
+  }
+ },
+ "first-wilds-anneke": {
+  "def": "decd1816",
+  "teams": {
+   "casual@k0": "a7a9b45f",
+   "casual@k7": "56f472ed",
+   "casual@k8": "794a871e",
+   "normal@k0": "f5c9bb18",
+   "normal@k7": "dbd0d628",
+   "normal@k8": "e1a5be5e"
+  }
+ },
+ "first-wilds-annika": {
+  "def": "f96a1656",
+  "teams": {
+   "casual@k0": "d7158e42",
+   "casual@k7": "b2deee16",
+   "casual@k8": "d2a2c3d1",
+   "normal@k0": "15b58091",
+   "normal@k7": "0e9122ad",
+   "normal@k8": "e500d9ab"
+  }
+ },
+ "first-wilds-anouk": {
+  "def": "8b779361",
+  "teams": {
+   "casual@k0": "9aeb3b74",
+   "casual@k7": "5835e662",
+   "casual@k8": "d8319457",
+   "normal@k0": "f9d35aa3",
+   "normal@k7": "a5d4aae9",
+   "normal@k8": "efd275bb"
+  }
+ },
+ "first-wilds-ansel": {
+  "def": "a12185c0",
+  "teams": {
+   "casual@k0": "575c883e",
+   "casual@k7": "e5f91ffb",
+   "casual@k8": "06b9e296",
+   "normal@k0": "5454a9f3",
+   "normal@k7": "f27a2e7b",
+   "normal@k8": "a267ef58"
+  }
+ },
+ "first-wilds-ardo": {
+  "def": "b21bfe77",
+  "teams": {
+   "casual@k0": "18e255cd",
+   "casual@k7": "8282693f",
+   "casual@k8": "7bfbdcdb",
+   "normal@k0": "6bfb3b76",
+   "normal@k7": "9af5a621",
+   "normal@k8": "77426747"
+  }
+ },
+ "first-wilds-aurelie": {
+  "def": "15d7ccd5",
+  "teams": {
+   "casual@k0": "85b834ca",
+   "casual@k7": "2694cb23",
+   "casual@k8": "bb62cb4e",
+   "normal@k0": "a44d4af5",
+   "normal@k7": "48a6a8a7",
+   "normal@k8": "291edc16"
+  }
+ },
+ "first-wilds-bastian": {
+  "def": "489226f7",
+  "teams": {
+   "casual@k0": "e927db13",
+   "casual@k7": "ccea4a1c",
+   "casual@k8": "7fd5418a",
+   "normal@k0": "0fc59772",
+   "normal@k7": "4a91d0a2",
+   "normal@k8": "2d6648b8"
+  }
+ },
+ "first-wilds-bjarni": {
+  "def": "064bf4d3",
+  "teams": {
+   "casual@k0": "12bca0d2",
+   "casual@k7": "d239e196",
+   "casual@k8": "5483a7b4",
+   "normal@k0": "ef8844b9",
+   "normal@k7": "941fd31a",
+   "normal@k8": "ee74ccce"
+  }
+ },
+ "first-wilds-brae": {
+  "def": "c80e1854",
+  "teams": {
+   "casual@k0": "135f3083",
+   "casual@k7": "5d3d01c9",
+   "casual@k8": "0124e757",
+   "normal@k0": "342d0938",
+   "normal@k7": "4744879b",
+   "normal@k8": "7a1273e6"
+  }
+ },
+ "first-wilds-bram": {
+  "def": "e32929b3",
+  "teams": {
+   "casual@k0": "e7baaaf9",
+   "casual@k7": "b4429e0d",
+   "casual@k8": "5882b1e4",
+   "normal@k0": "f65007ce",
+   "normal@k7": "304927a9",
+   "normal@k8": "dd060e22"
+  }
+ },
+ "first-wilds-brann": {
+  "def": "dcbcb9c6",
+  "teams": {
+   "casual@k0": "12cac6ae",
+   "casual@k7": "c6f554dc",
+   "casual@k8": "3c9e2f4f",
+   "normal@k0": "1f386345",
+   "normal@k7": "ef672cb3",
+   "normal@k8": "253fd175"
+  }
+ },
+ "first-wilds-brisk": {
+  "def": "e2ee6eb5",
+  "teams": {
+   "casual@k0": "dd797737",
+   "casual@k7": "846fc049",
+   "casual@k8": "963aeed3",
+   "normal@k0": "64ccf572",
+   "normal@k7": "47920319",
+   "normal@k8": "da63fd4f"
+  }
+ },
+ "first-wilds-caspar": {
+  "def": "95d782da",
+  "teams": {
+   "casual@k0": "624a2f81",
+   "casual@k7": "43ae61c9",
+   "casual@k8": "f24366af",
+   "normal@k0": "d009494c",
+   "normal@k7": "421c4e3d",
+   "normal@k8": "08eb1ad5"
+  }
+ },
+ "first-wilds-ceren": {
+  "def": "8a96a06e",
+  "teams": {
+   "casual@k0": "710e4f53",
+   "casual@k7": "b174cf6e",
+   "casual@k8": "24f1e3d4",
+   "normal@k0": "3db0f004",
+   "normal@k7": "b167da20",
+   "normal@k8": "13385912"
+  }
+ },
+ "first-wilds-clem": {
+  "def": "c71a1569",
+  "teams": {
+   "casual@k0": "37da68a9",
+   "casual@k7": "d63702f3",
+   "casual@k8": "5f0b73d1",
+   "normal@k0": "06e3183e",
+   "normal@k7": "87c56cf9",
+   "normal@k8": "2484deb1"
+  }
+ },
+ "first-wilds-commander-hask": {
+  "def": "e19c67cd",
+  "teams": {
+   "casual@k0": "482b1118",
+   "casual@k7": "5c80ac42",
+   "casual@k8": "265ff8c3",
+   "normal@k0": "1406619b",
+   "normal@k7": "16f07ca2",
+   "normal@k8": "b5b0fbb4"
+  }
+ },
+ "first-wilds-commander-orlo": {
+  "def": "7affbd69",
+  "teams": {
+   "casual@k0": "897d9d1a",
+   "casual@k7": "e233fd22",
+   "casual@k8": "c455f660",
+   "normal@k0": "15580432",
+   "normal@k7": "b0396432",
+   "normal@k8": "72686d6b"
+  }
+ },
+ "first-wilds-commander-vell": {
+  "def": "8d91470c",
+  "teams": {
+   "casual@k0": "6ff618bd",
+   "casual@k7": "2ba76e32",
+   "casual@k8": "5e43633e",
+   "normal@k0": "68684584",
+   "normal@k7": "691ad61e",
+   "normal@k8": "581f83cd"
+  }
+ },
+ "first-wilds-corin": {
+  "def": "fdc424a5",
+  "teams": {
+   "casual@k0": "02a06117",
+   "casual@k7": "bbec6dab",
+   "casual@k8": "8ea03681",
+   "normal@k0": "dbf9734a",
+   "normal@k7": "952bea35",
+   "normal@k8": "3784a193"
+  }
+ },
+ "first-wilds-corwin": {
+  "def": "4497e8ff",
+  "teams": {
+   "casual@k0": "ed221a9d",
+   "casual@k7": "adbe065e",
+   "casual@k8": "e3b67650",
+   "normal@k0": "36024980",
+   "normal@k7": "55e5225f",
+   "normal@k8": "6aa1e29a"
+  }
+ },
+ "first-wilds-dagny": {
+  "def": "b7d498b3",
+  "teams": {
+   "casual@k0": "29115fa8",
+   "casual@k7": "7a1c4b8f",
+   "casual@k8": "81f343a8",
+   "normal@k0": "7cfe16b9",
+   "normal@k7": "c1796abc",
+   "normal@k8": "00dc9b1c"
+  }
+ },
+ "first-wilds-dalia": {
+  "def": "154145bf",
+  "teams": {
+   "casual@k0": "ec5c1ec4",
+   "casual@k7": "0552bcf9",
+   "casual@k8": "445bfaa8",
+   "normal@k0": "e1a4dffb",
+   "normal@k7": "b77dce3b",
+   "normal@k8": "a201a402"
+  }
+ },
+ "first-wilds-dov": {
+  "def": "964c94a4",
+  "teams": {
+   "casual@k0": "1a0dfdc6",
+   "casual@k7": "4ee1b86e",
+   "casual@k8": "c39cd02d",
+   "normal@k0": "884dc459",
+   "normal@k7": "aa604ec1",
+   "normal@k8": "744d5f9b"
+  }
+ },
+ "first-wilds-edda": {
+  "def": "41b145bd",
+  "teams": {
+   "casual@k0": "0817b367",
+   "casual@k7": "247cfa87",
+   "casual@k8": "dcbd9886",
+   "normal@k0": "48ec6df6",
+   "normal@k7": "904847c0",
+   "normal@k8": "16a96a5c"
+  }
+ },
+ "first-wilds-esker": {
+  "def": "36f53632",
+  "teams": {
+   "casual@k0": "a4694742",
+   "casual@k7": "3511eabd",
+   "casual@k8": "fc74c755",
+   "normal@k0": "41463d81",
+   "normal@k7": "abb809e8",
+   "normal@k8": "92155109"
+  }
+ },
+ "first-wilds-fenn": {
+  "def": "53439cfc",
+  "teams": {
+   "casual@k0": "ad4c1d06",
+   "casual@k7": "2b8f908b",
+   "casual@k8": "a511ac8c",
+   "normal@k0": "ac6442d5",
+   "normal@k7": "f2315b7e",
+   "normal@k8": "9adba678"
+  }
+ },
+ "first-wilds-ferrow": {
+  "def": "7e7ad3b4",
+  "teams": {
+   "casual@k0": "7bcf6a69",
+   "casual@k7": "042a47dd",
+   "casual@k8": "409d6a33",
+   "normal@k0": "807c2562",
+   "normal@k7": "96fcf59f",
+   "normal@k8": "77a6484e"
+  }
+ },
+ "first-wilds-firstborn": {
+  "def": "2a806689",
+  "teams": {
+   "casual@k0": "5a2ffb4f",
+   "casual@k7": "1e11c2c2",
+   "casual@k8": "a5a5b959",
+   "normal@k0": "f59f93b1",
+   "normal@k7": "9112e818",
+   "normal@k8": "adde8b60"
+  }
+ },
+ "first-wilds-galen": {
+  "def": "e2575193",
+  "teams": {
+   "casual@k0": "89eff8d3",
+   "casual@k7": "8225b75c",
+   "casual@k8": "72b2eb4a",
+   "normal@k0": "650a42c6",
+   "normal@k7": "a1f7df63",
+   "normal@k8": "d7832d9c"
+  }
+ },
+ "first-wilds-haldor": {
+  "def": "6ed09665",
+  "teams": {
+   "casual@k0": "ae56ddea",
+   "casual@k7": "968e77a5",
+   "casual@k8": "677fbc87",
+   "normal@k0": "3f959fbb",
+   "normal@k7": "60a431cb",
+   "normal@k8": "57dd55b5"
+  }
+ },
+ "first-wilds-halma": {
+  "def": "7705c9f3",
+  "teams": {
+   "casual@k0": "0f3e52e2",
+   "casual@k7": "9594be25",
+   "casual@k8": "cc1f0f34",
+   "normal@k0": "0528d6ae",
+   "normal@k7": "65b8c51b",
+   "normal@k8": "64ca2f13"
+  }
+ },
+ "first-wilds-hesketh": {
+  "def": "5a2e52d0",
+  "teams": {
+   "casual@k0": "23e51e60",
+   "casual@k7": "051d8ee9",
+   "casual@k8": "54d44777",
+   "normal@k0": "e5d07121",
+   "normal@k7": "86509ea1",
+   "normal@k8": "939b59c5"
+  }
+ },
+ "first-wilds-hollis": {
+  "def": "0b947991",
+  "teams": {
+   "casual@k0": "4e94671d",
+   "casual@k7": "2f8c0091",
+   "casual@k8": "c94ceee2",
+   "normal@k0": "cfec0e6e",
+   "normal@k7": "88c79239",
+   "normal@k8": "b5ceb5a2"
+  }
+ },
+ "first-wilds-holt": {
+  "def": "2ad8e3d7",
+  "teams": {
+   "casual@k0": "e8b2fa40",
+   "casual@k7": "bd311687",
+   "casual@k8": "0ae0cceb",
+   "normal@k0": "fe6155a3",
+   "normal@k7": "5b71286d",
+   "normal@k8": "a23e4a46"
+  }
+ },
+ "first-wilds-ilka": {
+  "def": "881b6e75",
+  "teams": {
+   "casual@k0": "fb55f6b8",
+   "casual@k7": "b9e8411c",
+   "casual@k8": "020527fa",
+   "normal@k0": "e9ea2aa3",
+   "normal@k7": "79c7098a",
+   "normal@k8": "5ad4c61a"
+  }
+ },
+ "first-wilds-imre": {
+  "def": "704d41eb",
+  "teams": {
+   "casual@k0": "35cc8afa",
+   "casual@k7": "06319a78",
+   "casual@k8": "554b853e",
+   "normal@k0": "8708c767",
+   "normal@k7": "982cba72",
+   "normal@k8": "9e95fa8b"
+  }
+ },
+ "first-wilds-ines": {
+  "def": "ae28d215",
+  "teams": {
+   "casual@k0": "eeea5e2c",
+   "casual@k7": "5044b5e8",
+   "casual@k8": "1e19e9f8",
+   "normal@k0": "732cd729",
+   "normal@k7": "2e98bbe6",
+   "normal@k8": "f54f2f20"
+  }
+ },
+ "first-wilds-iver": {
+  "def": "95a32083",
+  "teams": {
+   "casual@k0": "c7721c27",
+   "casual@k7": "89603f92",
+   "casual@k8": "260e7f51",
+   "normal@k0": "ec4a00e6",
+   "normal@k7": "f2c7448f",
+   "normal@k8": "5b230ef3"
+  }
+ },
+ "first-wilds-joris": {
+  "def": "7f811408",
+  "teams": {
+   "casual@k0": "6856760a",
+   "casual@k7": "c45f43af",
+   "casual@k8": "d784bcfa",
+   "normal@k0": "b769f2a5",
+   "normal@k7": "fb98177e",
+   "normal@k8": "f1874f48"
+  }
+ },
+ "first-wilds-juno": {
+  "def": "7108f7ee",
+  "teams": {
+   "casual@k0": "02f6e678",
+   "casual@k7": "d5ee47a2",
+   "casual@k8": "af6ad5ca",
+   "normal@k0": "3118af23",
+   "normal@k7": "9d6d3a6c",
+   "normal@k8": "a07a7062"
+  }
+ },
+ "first-wilds-kael": {
+  "def": "c78bd03c",
+  "teams": {
+   "casual@k0": "b2f82191",
+   "casual@k7": "8eae65ee",
+   "casual@k8": "332a23d3",
+   "normal@k0": "dedbc58d",
+   "normal@k7": "8eae65ee",
+   "normal@k8": "332a23d3"
+  }
+ },
+ "first-wilds-kit": {
+  "def": "46627bb0",
+  "teams": {
+   "casual@k0": "d7fe78f7",
+   "casual@k7": "ddaaebcf",
+   "casual@k8": "a6c1016d",
+   "normal@k0": "b80a3778",
+   "normal@k7": "fb50db4c",
+   "normal@k8": "7874140d"
+  }
+ },
+ "first-wilds-kofi": {
+  "def": "1682d3df",
+  "teams": {
+   "casual@k0": "ba45bd3a",
+   "casual@k7": "9befdc82",
+   "casual@k8": "17a2e0c6",
+   "normal@k0": "979c268d",
+   "normal@k7": "0f048fc7",
+   "normal@k8": "60f103ac"
+  }
+ },
+ "first-wilds-liesel": {
+  "def": "5a42bf61",
+  "teams": {
+   "casual@k0": "6c5bc8cf",
+   "casual@k7": "1492c673",
+   "casual@k8": "15240195",
+   "normal@k0": "5e3ac92a",
+   "normal@k7": "d92c3923",
+   "normal@k8": "20e3bb2d"
+  }
+ },
+ "first-wilds-linnea": {
+  "def": "92d9e267",
+  "teams": {
+   "casual@k0": "beecca84",
+   "casual@k7": "76361b70",
+   "casual@k8": "1a179618",
+   "normal@k0": "f29ebbe7",
+   "normal@k7": "1d8c8b52",
+   "normal@k8": "5a012e32"
+  }
+ },
+ "first-wilds-lorne": {
+  "def": "457f5bb0",
+  "teams": {
+   "casual@k0": "f0efa0c2",
+   "casual@k7": "f18ad5b6",
+   "casual@k8": "c31da5ec",
+   "normal@k0": "df986c29",
+   "normal@k7": "88bb7215",
+   "normal@k8": "6a3ec01c"
+  }
+ },
+ "first-wilds-lukas": {
+  "def": "101b96c5",
+  "teams": {
+   "casual@k0": "918a4125",
+   "casual@k7": "8be4faa1",
+   "casual@k8": "bbf0eb42",
+   "normal@k0": "158e4bc2",
+   "normal@k7": "05907daf",
+   "normal@k8": "fdd0699c"
+  }
+ },
+ "first-wilds-maelis": {
+  "def": "65ba12e2",
+  "teams": {
+   "casual@k0": "d9a9368a",
+   "casual@k7": "d797adb4",
+   "casual@k8": "4a5ab75a",
+   "normal@k0": "7d1b84f4",
+   "normal@k7": "70ec9d68",
+   "normal@k8": "c4b9c94f"
+  }
+ },
+ "first-wilds-maren": {
+  "def": "47b237a2",
+  "teams": {
+   "casual@k0": "b8ad611e",
+   "casual@k7": "f15012fd",
+   "casual@k8": "0aac2efc",
+   "normal@k0": "07d4e6cf",
+   "normal@k7": "e27a66a2",
+   "normal@k8": "aaf87026"
+  }
+ },
+ "first-wilds-marr": {
+  "def": "cfb6df97",
+  "teams": {
+   "casual@k0": "9c1c0d50",
+   "casual@k7": "7d01cfd1",
+   "casual@k8": "131162ef",
+   "normal@k0": "2a138150",
+   "normal@k7": "ccfbadab",
+   "normal@k8": "f0d87ade"
+  }
+ },
+ "first-wilds-matteo": {
+  "def": "b3612a98",
+  "teams": {
+   "casual@k0": "95441ca2",
+   "casual@k7": "1684b630",
+   "casual@k8": "a62bc335",
+   "normal@k0": "5f0be601",
+   "normal@k7": "cd25d959",
+   "normal@k8": "11b8862f"
+  }
+ },
+ "first-wilds-mira": {
+  "def": "a297b0ff",
+  "teams": {
+   "casual@k0": "e3d7bac5",
+   "casual@k7": "0fec8ec3",
+   "casual@k8": "69e87907",
+   "normal@k0": "464d780e",
+   "normal@k7": "310e4991",
+   "normal@k8": "6875f725"
+  }
+ },
+ "first-wilds-nils": {
+  "def": "70c833d9",
+  "teams": {
+   "casual@k0": "3b9758ac",
+   "casual@k7": "e8c4cfee",
+   "casual@k8": "6c71280b",
+   "normal@k0": "9ce95b65",
+   "normal@k7": "3767f9bf",
+   "normal@k8": "7c2be877"
+  }
+ },
+ "first-wilds-noor": {
+  "def": "52308304",
+  "teams": {
+   "casual@k0": "433a6ad0",
+   "casual@k7": "49ca7b2b",
+   "casual@k8": "e477cec4",
+   "normal@k0": "0c592e39",
+   "normal@k7": "b3bf59c6",
+   "normal@k8": "9da44286"
+  }
+ },
+ "first-wilds-odette": {
+  "def": "2bf3c1aa",
+  "teams": {
+   "casual@k0": "379b5c2e",
+   "casual@k7": "920a2aa4",
+   "casual@k8": "e7d43a9a",
+   "normal@k0": "40cc99c3",
+   "normal@k7": "5de5e8d5",
+   "normal@k8": "1adaebfe"
+  }
+ },
+ "first-wilds-odo": {
+  "def": "8402009f",
+  "teams": {
+   "casual@k0": "98b2543e",
+   "casual@k7": "da473cb9",
+   "casual@k8": "c9ca935a",
+   "normal@k0": "5b2d5fa3",
+   "normal@k7": "b8eee7c9",
+   "normal@k8": "3019a49c"
+  }
+ },
+ "first-wilds-oren": {
+  "def": "de343f56",
+  "teams": {
+   "casual@k0": "33f4d4b6",
+   "casual@k7": "a48c77c6",
+   "casual@k8": "bad96738",
+   "normal@k0": "b6102c5d",
+   "normal@k7": "b58ea91c",
+   "normal@k8": "5d1f403e"
+  }
+ },
+ "first-wilds-ossian": {
+  "def": "50cea922",
+  "teams": {
+   "casual@k0": "a36ed720",
+   "casual@k7": "74d4ba84",
+   "casual@k8": "241b94ff",
+   "normal@k0": "58373d11",
+   "normal@k7": "a354d142",
+   "normal@k8": "0e277f83"
+  }
+ },
+ "first-wilds-oswin": {
+  "def": "72157701",
+  "teams": {
+   "casual@k0": "efcf1a43",
+   "casual@k7": "58d0a908",
+   "casual@k8": "9789b50f",
+   "normal@k0": "aa635388",
+   "normal@k7": "0180a9cc",
+   "normal@k8": "51c2a6ac"
+  }
+ },
+ "first-wilds-ottilie": {
+  "def": "92a97fb8",
+  "teams": {
+   "casual@k0": "b11d82d4",
+   "casual@k7": "fe11ad26",
+   "casual@k8": "46371e76",
+   "normal@k0": "aa493850",
+   "normal@k7": "fe11ad26",
+   "normal@k8": "46371e76"
+  }
+ },
+ "first-wilds-petra": {
+  "def": "68908dc5",
+  "teams": {
+   "casual@k0": "ddcd73da",
+   "casual@k7": "fb011f81",
+   "casual@k8": "61b0d340",
+   "normal@k0": "56c3d58f",
+   "normal@k7": "07147104",
+   "normal@k8": "cdb8eafe"
+  }
+ },
+ "first-wilds-pim": {
+  "def": "11944cc9",
+  "teams": {
+   "casual@k0": "6ca0704e",
+   "casual@k7": "5dc9608c",
+   "casual@k8": "83be4644",
+   "normal@k0": "b80e092f",
+   "normal@k7": "77ede523",
+   "normal@k8": "bab5806c"
+  }
+ },
+ "first-wilds-rasmus": {
+  "def": "06744125",
+  "teams": {
+   "casual@k0": "69049989",
+   "casual@k7": "435a2655",
+   "casual@k8": "ce9df59e",
+   "normal@k0": "bcfb93a8",
+   "normal@k7": "fbe9fb72",
+   "normal@k8": "b1ce6ace"
+  }
+ },
+ "first-wilds-ressa": {
+  "def": "36cc68d3",
+  "teams": {
+   "casual@k0": "61c23f89",
+   "casual@k7": "4e24d4c6",
+   "casual@k8": "91005ad8",
+   "normal@k0": "7686bfba",
+   "normal@k7": "24b64d42",
+   "normal@k8": "fab57946"
+  }
+ },
+ "first-wilds-rhea": {
+  "def": "90a83ee0",
+  "teams": {
+   "casual@k0": "67a77ac7",
+   "casual@k7": "99f2ef49",
+   "casual@k8": "58e5c045",
+   "normal@k0": "efd4e1d0",
+   "normal@k7": "bf81d968",
+   "normal@k8": "ae75506b"
+  }
+ },
+ "first-wilds-ruben": {
+  "def": "b796b05b",
+  "teams": {
+   "casual@k0": "0488f1e3",
+   "casual@k7": "91075b63",
+   "casual@k8": "963e1b6c",
+   "normal@k0": "d1f855d0",
+   "normal@k7": "3bd37dea",
+   "normal@k8": "dba6c654"
+  }
+ },
+ "first-wilds-rurik": {
+  "def": "82719c30",
+  "teams": {
+   "casual@k0": "63d0e18a",
+   "casual@k7": "bec2a747",
+   "casual@k8": "6946227c",
+   "normal@k0": "42c730c8",
+   "normal@k7": "bec2a747",
+   "normal@k8": "6946227c"
+  }
+ },
+ "first-wilds-sabine": {
+  "def": "a24dcfb8",
+  "teams": {
+   "casual@k0": "aba7b50c",
+   "casual@k7": "d819b9bd",
+   "casual@k8": "05b1ddda",
+   "normal@k0": "0fc87d47",
+   "normal@k7": "3f134ed5",
+   "normal@k8": "3e9686da"
+  }
+ },
+ "first-wilds-sefa": {
+  "def": "349081f7",
+  "teams": {
+   "casual@k0": "ab143329",
+   "casual@k7": "51c8c0a6",
+   "casual@k8": "7ec6a669",
+   "normal@k0": "13aad2ea",
+   "normal@k7": "f92e256e",
+   "normal@k8": "8de38a27"
+  }
+ },
+ "first-wilds-seren": {
+  "def": "d65fb13a",
+  "teams": {
+   "casual@k0": "f962eabd",
+   "casual@k7": "506e49d9",
+   "casual@k8": "4b833098",
+   "normal@k0": "588e462e",
+   "normal@k7": "506e49d9",
+   "normal@k8": "4b833098"
+  }
+ },
+ "first-wilds-sunniva": {
+  "def": "629b81ac",
+  "teams": {
+   "casual@k0": "4b481d5b",
+   "casual@k7": "eebb4b6e",
+   "casual@k8": "4fe4ba17",
+   "normal@k0": "06bae50a",
+   "normal@k7": "ae119f81",
+   "normal@k8": "77bd7baf"
+  }
+ },
+ "first-wilds-surveyor-pell": {
+  "def": "df1eaa42",
+  "teams": {
+   "casual@k0": "307a5f2c",
+   "casual@k7": "79589975",
+   "casual@k8": "ccd2d68a",
+   "normal@k0": "062f2be5",
+   "normal@k7": "3b2b4eb6",
+   "normal@k8": "7b15a370"
+  }
+ },
+ "first-wilds-talia": {
+  "def": "d9d34acf",
+  "teams": {
+   "casual@k0": "996c34f9",
+   "casual@k7": "68bf76dc",
+   "casual@k8": "8fa364ca",
+   "normal@k0": "6bd19494",
+   "normal@k7": "b7a9161d",
+   "normal@k8": "144e564a"
+  }
+ },
+ "first-wilds-teo": {
+  "def": "52081503",
+  "teams": {
+   "casual@k0": "83e3be07",
+   "casual@k7": "3268c952",
+   "casual@k8": "4ce1f89c",
+   "normal@k0": "5247eb6e",
+   "normal@k7": "45efee3a",
+   "normal@k8": "e9e2b004"
+  }
+ },
+ "first-wilds-tobias": {
+  "def": "3a52a99e",
+  "teams": {
+   "casual@k0": "4c3d0ec1",
+   "casual@k7": "d2f72e01",
+   "casual@k8": "d5811a27",
+   "normal@k0": "72fbaf78",
+   "normal@k7": "fc1c9deb",
+   "normal@k8": "bfd01c09"
+  }
+ },
+ "first-wilds-varga": {
+  "def": "b4aeb476",
+  "teams": {
+   "casual@k0": "210149ce",
+   "casual@k7": "8363f018",
+   "casual@k8": "69116ed9",
+   "normal@k0": "30c3b3c7",
+   "normal@k7": "52b6651c",
+   "normal@k8": "f551152b"
+  }
+ },
+ "first-wilds-wenna": {
+  "def": "c4a7b7b2",
+  "teams": {
+   "casual@k0": "d64e5bb3",
+   "casual@k7": "c4923bea",
+   "casual@k8": "a0ee88ff",
+   "normal@k0": "19d96e25",
+   "normal@k7": "c4923bea",
+   "normal@k8": "a0ee88ff"
+  }
+ },
+ "first-wilds-wilma": {
+  "def": "177a3abd",
+  "teams": {
+   "casual@k0": "303a3c82",
+   "casual@k7": "0ab3e56d",
+   "casual@k8": "4ab3687e",
+   "normal@k0": "4d800e7d",
+   "normal@k7": "539630e3",
+   "normal@k8": "30966f5c"
+  }
+ },
+ "first-wilds-wynne": {
+  "def": "c5113723",
+  "teams": {
+   "casual@k0": "7a1c387c",
+   "casual@k7": "31701974",
+   "casual@k8": "4edc4928",
+   "normal@k0": "0320ee81",
+   "normal@k7": "81471e23",
+   "normal@k8": "b5caf006"
+  }
+ },
+ "first-wilds-ylva": {
+  "def": "e340ffa1",
+  "teams": {
+   "casual@k0": "d22903d2",
+   "casual@k7": "7df75609",
+   "casual@k8": "d62c0726",
+   "normal@k0": "8fe6fdab",
+   "normal@k7": "5fcfea4b",
+   "normal@k8": "4e5248c5"
+  }
+ },
+ "first-wilds-yrsa": {
+  "def": "ed7f255d",
+  "teams": {
+   "casual@k0": "d7b36c89",
+   "casual@k7": "e884f530",
+   "casual@k8": "94829dba",
+   "normal@k0": "e5c8a410",
+   "normal@k7": "7218d52d",
+   "normal@k8": "7c2178ce"
+  }
+ },
+ "first-wilds-zara": {
+  "def": "085f326a",
+  "teams": {
+   "casual@k0": "7e7e99f1",
+   "casual@k7": "af8d9476",
+   "casual@k8": "d6c30560",
+   "normal@k0": "744cb11e",
+   "normal@k7": "8f208d8c",
+   "normal@k8": "c8117578"
+  }
+ },
+ "fjord-basalt-hakon": {
+  "def": "f7522461",
+  "teams": {
+   "casual@k0": "cd30cd03",
+   "casual@k3": "46304a59",
+   "casual@k8": "8ce27337",
+   "normal@k0": "7a4a63be",
+   "normal@k3": "d6f507f3",
+   "normal@k8": "e9bfae51"
+  }
+ },
+ "fjord-basalt-inga": {
+  "def": "b16fe908",
+  "teams": {
+   "casual@k0": "64996f1a",
+   "casual@k3": "98003f94",
+   "casual@k8": "b261fcdd",
+   "normal@k0": "122c6233",
+   "normal@k3": "5e85372a",
+   "normal@k8": "a91d4269"
+  }
+ },
+ "fjord-basalt-sverre": {
+  "def": "2d30c4f7",
+  "teams": {
+   "casual@k0": "58490bfd",
+   "casual@k3": "153cd2f1",
+   "casual@k8": "26d8a275",
+   "normal@k0": "ea54e17e",
+   "normal@k3": "9406888f",
+   "normal@k8": "124100c5"
+  }
+ },
+ "fjord-beaconholm-gro": {
+  "def": "c6af03c9",
+  "teams": {
+   "casual@k0": "b9b87a40",
+   "casual@k3": "aba481c2",
+   "casual@k8": "590baabc",
+   "normal@k0": "5890b219",
+   "normal@k3": "20187ebe",
+   "normal@k8": "80c32bc2"
+  }
+ },
+ "fjord-beaconholm-petter": {
+  "def": "c6c31f09",
+  "teams": {
+   "casual@k0": "9bc72791",
+   "casual@k3": "6c00f49b",
+   "casual@k8": "7d6b219c",
+   "normal@k0": "09dbf93c",
+   "normal@k3": "17b792c3",
+   "normal@k8": "ba7ed74e"
+  }
+ },
+ "fjord-caves-brage": {
+  "def": "364ddf51",
+  "teams": {
+   "casual@k0": "0c7e1816",
+   "casual@k3": "d8fe7bfc",
+   "casual@k8": "ce4f6c00",
+   "normal@k0": "6e6ea031",
+   "normal@k3": "d44c13e0",
+   "normal@k8": "c1d88abc"
+  }
+ },
+ "fjord-caves-siv": {
+  "def": "7093293c",
+  "teams": {
+   "casual@k0": "18fa35c3",
+   "casual@k3": "5e709028",
+   "casual@k8": "eda2573c",
+   "normal@k0": "ead8f672",
+   "normal@k3": "d8cc68c8",
+   "normal@k8": "943eddba"
+  }
+ },
+ "fjord-champion-ragna": {
+  "def": "9487fb87",
+  "teams": {
+   "casual@k0": "21756782",
+   "casual@k3": "312c9a43",
+   "casual@k8": "b3e4730a",
+   "normal@k0": "5e67e60a",
+   "normal@k3": "0d0d8081",
+   "normal@k8": "b3e4730a"
+  }
+ },
+ "fjord-cliff-eyvind": {
+  "def": "8f75c190",
+  "teams": {
+   "casual@k0": "75aebb3e",
+   "casual@k3": "29a8de06",
+   "casual@k8": "8ade6586",
+   "normal@k0": "4c595c0f",
+   "normal@k3": "6f90e45a",
+   "normal@k8": "6da5adc4"
+  }
+ },
+ "fjord-cliff-maja": {
+  "def": "6fc408b8",
+  "teams": {
+   "casual@k0": "62880ec5",
+   "casual@k3": "70bb4946",
+   "casual@k8": "8c499697",
+   "normal@k0": "d9182dcc",
+   "normal@k3": "bf86d8f0",
+   "normal@k8": "b543dc6b"
+  }
+ },
+ "fjord-cliff-oddvar": {
+  "def": "57ee1a49",
+  "teams": {
+   "casual@k0": "0b3e84ac",
+   "casual@k3": "ae36bd85",
+   "casual@k8": "a6919ec1",
+   "normal@k0": "7ffef927",
+   "normal@k3": "054db29b",
+   "normal@k8": "e7b5ed8b"
+  }
+ },
+ "fjord-cliff-ragnhild": {
+  "def": "56e0d5dd",
+  "teams": {
+   "casual@k0": "a779e4b9",
+   "casual@k3": "fc4f6346",
+   "casual@k8": "580fb3ae",
+   "normal@k0": "b8fb210c",
+   "normal@k3": "8e73bd22",
+   "normal@k8": "40c3242a"
+  }
+ },
+ "fjord-copperhold-brede": {
+  "def": "e9fd1497",
+  "teams": {
+   "casual@k0": "57861554",
+   "casual@k3": "174ab078",
+   "casual@k8": "6e083b76",
+   "normal@k0": "e582ca7f",
+   "normal@k3": "e8205000",
+   "normal@k8": "6fcc2b26"
+  }
+ },
+ "fjord-copperhold-gunnar-slag": {
+  "def": "b538d253",
+  "teams": {
+   "casual@k0": "6bb24965",
+   "casual@k3": "f8431cf3",
+   "casual@k8": "96e0baa9",
+   "normal@k0": "a0743bd7",
+   "normal@k3": "72dd2161",
+   "normal@k8": "73afc36c"
+  }
+ },
+ "fjord-copperhold-jostein": {
+  "def": "387a23ef",
+  "teams": {
+   "casual@k0": "7caa4a99",
+   "casual@k3": "ef62d1cf",
+   "casual@k8": "9154588b",
+   "normal@k0": "e0350946",
+   "normal@k3": "f337ae93",
+   "normal@k8": "27f2131f"
+  }
+ },
+ "fjord-copperhold-ottar": {
+  "def": "7f4fc728",
+  "teams": {
+   "casual@k0": "ed6051fd",
+   "casual@k3": "b8c12aa1",
+   "casual@k8": "1f5691a5",
+   "normal@k0": "84ee0e4e",
+   "normal@k3": "fc02628f",
+   "normal@k8": "a221a2d7"
+  }
+ },
+ "fjord-copperhold-vigdis": {
+  "def": "7763f9bb",
+  "teams": {
+   "casual@k0": "29a2d28b",
+   "casual@k3": "9a77d724",
+   "casual@k8": "4b5136a8",
+   "normal@k0": "537e4d46",
+   "normal@k3": "96a0f58a",
+   "normal@k8": "74a7aa60"
+  }
+ },
+ "fjord-council-ansgar": {
+  "def": "36451fd7",
+  "teams": {
+   "casual@k0": "edfc8877",
+   "casual@k3": "9221ae2d",
+   "casual@k8": "176fc9e9",
+   "normal@k0": "60c79705",
+   "normal@k3": "6f9344c9",
+   "normal@k8": "176fc9e9"
+  }
+ },
+ "fjord-council-eskil": {
+  "def": "b784ae01",
+  "teams": {
+   "casual@k0": "a324b0bd",
+   "casual@k3": "02329e20",
+   "casual@k8": "da3bd32c",
+   "normal@k0": "f3aaec03",
+   "normal@k3": "1880fd6c",
+   "normal@k8": "da3bd32c"
+  }
+ },
+ "fjord-council-runa": {
+  "def": "c125420a",
+  "teams": {
+   "casual@k0": "49330573",
+   "casual@k3": "b8ac43dd",
+   "casual@k8": "86a28e83",
+   "normal@k0": "fb217f6f",
+   "normal@k3": "b05ea129",
+   "normal@k8": "86a28e83"
+  }
+ },
+ "fjord-council-tyra": {
+  "def": "fb3d2e09",
+  "teams": {
+   "casual@k0": "a718cf0b",
+   "casual@k3": "457fe7bc",
+   "casual@k8": "7df945d7",
+   "normal@k0": "6edcc547",
+   "normal@k3": "8c3b9772",
+   "normal@k8": "7df945d7"
+  }
+ },
+ "fjord-front-edda-krag": {
+  "def": "9765cf94",
+  "teams": {
+   "casual@k0": "c4e5a062",
+   "casual@k3": "e1c59be0",
+   "casual@k8": "e00c6b47",
+   "normal@k0": "5bdcc9f2",
+   "normal@k3": "65749994",
+   "normal@k8": "3517b54c"
+  }
+ },
+ "fjord-front-edvin": {
+  "def": "b64f477a",
+  "teams": {
+   "casual@k0": "cb925bac",
+   "casual@k3": "e599757b",
+   "casual@k8": "38c804a5",
+   "normal@k0": "30d9e60d",
+   "normal@k3": "8e2bc21f",
+   "normal@k8": "02e3783d"
+  }
+ },
+ "fjord-front-hale": {
+  "def": "04658296",
+  "teams": {
+   "casual@k0": "850d8a07",
+   "casual@k3": "e71800ba",
+   "casual@k8": "7ed7d24a",
+   "normal@k0": "5d103403",
+   "normal@k3": "681fcdd6",
+   "normal@k8": "7ed7d24a"
+  }
+ },
+ "fjord-front-hege": {
+  "def": "6f97f53e",
+  "teams": {
+   "casual@k0": "2f829760",
+   "casual@k3": "0a3b48ef",
+   "casual@k8": "bad0a3f4",
+   "normal@k0": "3cc1b187",
+   "normal@k3": "60e23951",
+   "normal@k8": "113980c4"
+  }
+ },
+ "fjord-front-mads": {
+  "def": "4d431b60",
+  "teams": {
+   "casual@k0": "f51f0eaa",
+   "casual@k3": "0ff83eb2",
+   "casual@k8": "bba4c609",
+   "normal@k0": "477ec773",
+   "normal@k3": "721c584c",
+   "normal@k8": "8682c931"
+  }
+ },
+ "fjord-front-pernille": {
+  "def": "85541186",
+  "teams": {
+   "casual@k0": "82e06427",
+   "casual@k3": "e9e7133e",
+   "casual@k8": "8944c2c0",
+   "normal@k0": "a28f787c",
+   "normal@k3": "dddbc34e",
+   "normal@k8": "31edf13e"
+  }
+ },
+ "fjord-front-rolf-siri": {
+  "def": "cae73844",
+  "teams": {
+   "casual@k0": "8632d3b6",
+   "casual@k3": "1411892b",
+   "casual@k8": "e2889366",
+   "normal@k0": "9ef50a51",
+   "normal@k3": "cfbf60e5",
+   "normal@k8": "dd964546"
+  }
+ },
+ "fjord-front-tuva": {
+  "def": "0e2889f1",
+  "teams": {
+   "casual@k0": "e3152674",
+   "casual@k3": "bfa96a30",
+   "casual@k8": "fdf0a6f4",
+   "normal@k0": "297dc07b",
+   "normal@k3": "df2cb7a4",
+   "normal@k8": "c907cf6e"
+  }
+ },
+ "fjord-glacier-frida": {
+  "def": "93012c3d",
+  "teams": {
+   "casual@k0": "bc59a470",
+   "casual@k3": "5d0c5b91",
+   "casual@k8": "bd992dd7",
+   "normal@k0": "cbd65e4f",
+   "normal@k3": "7f28c313",
+   "normal@k8": "86cec5ed"
+  }
+ },
+ "fjord-glacier-gudrun": {
+  "def": "730e6ee1",
+  "teams": {
+   "casual@k0": "1ae82465",
+   "casual@k3": "bfbc33f5",
+   "casual@k8": "cd0d0feb",
+   "normal@k0": "7ec16510",
+   "normal@k3": "b77ae245",
+   "normal@k8": "d7daffed"
+  }
+ },
+ "fjord-glacier-stian": {
+  "def": "5d8a3806",
+  "teams": {
+   "casual@k0": "9569f45e",
+   "casual@k3": "0c911e2c",
+   "casual@k8": "c0707638",
+   "normal@k0": "45038933",
+   "normal@k3": "270971da",
+   "normal@k8": "4cdf82d8"
+  }
+ },
+ "fjord-hall-beaconholm-1": {
+  "def": "9e16df39",
+  "teams": {
+   "casual@k0": "48890cd9",
+   "casual@k3": "3b7d65fe",
+   "casual@k8": "efbea4dd",
+   "normal@k0": "3f503862",
+   "normal@k3": "92c3754c",
+   "normal@k8": "a939f80b"
+  }
+ },
+ "fjord-hall-beaconholm-2": {
+  "def": "09e52bc8",
+  "teams": {
+   "casual@k0": "29685c2c",
+   "casual@k3": "e1cc2a69",
+   "casual@k8": "56ef056b",
+   "normal@k0": "69bf495b",
+   "normal@k3": "c0d51471",
+   "normal@k8": "a3fa3ffb"
+  }
+ },
+ "fjord-hall-beaconholm-3": {
+  "def": "64e3a007",
+  "teams": {
+   "casual@k0": "8e5d4e9c",
+   "casual@k3": "ffd839c2",
+   "casual@k8": "ef86d3b0",
+   "normal@k0": "b8356c99",
+   "normal@k3": "925e41fa",
+   "normal@k8": "17cbf2d0"
+  }
+ },
+ "fjord-hall-beaconholm-master": {
+  "def": "4b76d38d",
+  "teams": {
+   "casual@k0": "45f288f3",
+   "casual@k3": "d1c78b69",
+   "casual@k8": "3de9d55e",
+   "normal@k0": "29088fa1",
+   "normal@k3": "61b963ab",
+   "normal@k8": "e4c980a1"
+  }
+ },
+ "fjord-hall-harrow-1": {
+  "def": "abc65b02",
+  "teams": {
+   "casual@k0": "23b8ed4a",
+   "casual@k3": "5c14a26e",
+   "casual@k8": "d5fd54ae",
+   "normal@k0": "ed334a99",
+   "normal@k3": "391a1fe8",
+   "normal@k8": "08b918ee"
+  }
+ },
+ "fjord-hall-harrow-2": {
+  "def": "45926b4f",
+  "teams": {
+   "casual@k0": "a43da7f7",
+   "casual@k3": "fe6a603d",
+   "casual@k8": "cde813c3",
+   "normal@k0": "f6307ea6",
+   "normal@k3": "f611f0cb",
+   "normal@k8": "03d3308b"
+  }
+ },
+ "fjord-hall-harrow-3": {
+  "def": "befeb725",
+  "teams": {
+   "casual@k0": "0b947503",
+   "casual@k3": "1646139e",
+   "casual@k8": "3b574fd2",
+   "normal@k0": "9611aea2",
+   "normal@k3": "ef37a77e",
+   "normal@k8": "1e54fb0c"
+  }
+ },
+ "fjord-hall-harrow-master": {
+  "def": "a14c92f6",
+  "teams": {
+   "casual@k0": "38a1a883",
+   "casual@k3": "62a3bed9",
+   "casual@k8": "b7ee969c",
+   "normal@k0": "59f9545c",
+   "normal@k3": "613e62c1",
+   "normal@k8": "846409f5"
+  }
+ },
+ "fjord-hall-northsound-1": {
+  "def": "76b1f3f3",
+  "teams": {
+   "casual@k0": "0670c562",
+   "casual@k3": "fa74b954",
+   "casual@k8": "97cb6d7f",
+   "normal@k0": "be281317",
+   "normal@k3": "f5136340",
+   "normal@k8": "a2f395ed"
+  }
+ },
+ "fjord-hall-northsound-2": {
+  "def": "6c690902",
+  "teams": {
+   "casual@k0": "14762e8b",
+   "casual@k3": "c644ce21",
+   "casual@k8": "0a9ca110",
+   "normal@k0": "51caa420",
+   "normal@k3": "46e6da81",
+   "normal@k8": "d970c6f4"
+  }
+ },
+ "fjord-hall-northsound-3": {
+  "def": "931b619a",
+  "teams": {
+   "casual@k0": "88974a85",
+   "casual@k3": "e938befc",
+   "casual@k8": "de16e4d1",
+   "normal@k0": "c9f1b854",
+   "normal@k3": "3667428a",
+   "normal@k8": "2b8b7df3"
+  }
+ },
+ "fjord-hall-northsound-master": {
+  "def": "09be849f",
+  "teams": {
+   "casual@k0": "736306ce",
+   "casual@k3": "f23dbe51",
+   "casual@k8": "c45b96ee",
+   "normal@k0": "e2065563",
+   "normal@k3": "026a68bf",
+   "normal@k8": "207b9c53"
+  }
+ },
+ "fjord-hall-pinecrest-1": {
+  "def": "1c1bc80b",
+  "teams": {
+   "casual@k0": "89659fac",
+   "casual@k3": "20b50191",
+   "casual@k8": "ee91c036",
+   "normal@k0": "b42105af",
+   "normal@k3": "5e9597a9",
+   "normal@k8": "a099025e"
+  }
+ },
+ "fjord-hall-pinecrest-2": {
+  "def": "0cddaa62",
+  "teams": {
+   "casual@k0": "fc46c7b7",
+   "casual@k3": "eb9c4612",
+   "casual@k8": "054822f4",
+   "normal@k0": "3fa77a40",
+   "normal@k3": "956cf842",
+   "normal@k8": "70e00f20"
+  }
+ },
+ "fjord-hall-pinecrest-3": {
+  "def": "d3f60068",
+  "teams": {
+   "casual@k0": "06ac46df",
+   "casual@k3": "2c0ade99",
+   "casual@k8": "37b09bd7",
+   "normal@k0": "4cdf1fac",
+   "normal@k3": "c04303cb",
+   "normal@k8": "3218a63b"
+  }
+ },
+ "fjord-hall-pinecrest-master": {
+  "def": "c95214b9",
+  "teams": {
+   "casual@k0": "991cd738",
+   "casual@k3": "2052666d",
+   "casual@k8": "5c9f933f",
+   "normal@k0": "94173936",
+   "normal@k3": "e4e0e6f9",
+   "normal@k8": "bc361efa"
+  }
+ },
+ "fjord-hall-steamholt-1": {
+  "def": "b69c99d5",
+  "teams": {
+   "casual@k0": "57aba304",
+   "casual@k3": "4c86eefb",
+   "casual@k8": "a5435c2e",
+   "normal@k0": "0274fb4d",
+   "normal@k3": "b15954d9",
+   "normal@k8": "39d1a7f0"
+  }
+ },
+ "fjord-hall-steamholt-2": {
+  "def": "8c9b4e1c",
+  "teams": {
+   "casual@k0": "48afcd0e",
+   "casual@k3": "ebe55312",
+   "casual@k8": "40c13622",
+   "normal@k0": "1371d309",
+   "normal@k3": "a21c541e",
+   "normal@k8": "ce8b7e8e"
+  }
+ },
+ "fjord-hall-steamholt-3": {
+  "def": "a0be7bd3",
+  "teams": {
+   "casual@k0": "ec102d14",
+   "casual@k3": "514fbb3e",
+   "casual@k8": "226de202",
+   "normal@k0": "c8814ba7",
+   "normal@k3": "d756f572",
+   "normal@k8": "65ac8a40"
+  }
+ },
+ "fjord-hall-steamholt-master": {
+  "def": "dd3b8d1c",
+  "teams": {
+   "casual@k0": "ba6ebde3",
+   "casual@k3": "48bf321f",
+   "casual@k8": "b01d3da7",
+   "normal@k0": "397e0ad0",
+   "normal@k3": "74f9c4b9",
+   "normal@k8": "64fb5dd2"
+  }
+ },
+ "fjord-hall-windroost-1": {
+  "def": "56cbb819",
+  "teams": {
+   "casual@k0": "4d3715d7",
+   "casual@k3": "cf245323",
+   "casual@k8": "968a53d8",
+   "normal@k0": "b7ce12a4",
+   "normal@k3": "189ebdc5",
+   "normal@k8": "e0493046"
+  }
+ },
+ "fjord-hall-windroost-2": {
+  "def": "78114795",
+  "teams": {
+   "casual@k0": "4d416a99",
+   "casual@k3": "edf67e65",
+   "casual@k8": "27c0b23f",
+   "normal@k0": "69b12d3c",
+   "normal@k3": "7ed57aa9",
+   "normal@k8": "29cbbfab"
+  }
+ },
+ "fjord-hall-windroost-3": {
+  "def": "e303802b",
+  "teams": {
+   "casual@k0": "9ec9cd9e",
+   "casual@k3": "cda88985",
+   "casual@k8": "4aa5a31b",
+   "normal@k0": "cf20f6d5",
+   "normal@k3": "39a262c7",
+   "normal@k8": "87cd6d4b"
+  }
+ },
+ "fjord-hall-windroost-master": {
+  "def": "0925be04",
+  "teams": {
+   "casual@k0": "fb7b89fa",
+   "casual@k3": "6471824f",
+   "casual@k8": "8d977c5e",
+   "normal@k0": "43ae161d",
+   "normal@k3": "92eac31f",
+   "normal@k8": "04fab5c7"
+  }
+ },
+ "fjord-harrowhaven-ola": {
+  "def": "9268d1b4",
+  "teams": {
+   "casual@k0": "ad7b4c56",
+   "casual@k3": "aa9644cf",
+   "casual@k8": "4d6b1970",
+   "normal@k0": "396b49ef",
+   "normal@k3": "e5c2cc89",
+   "normal@k8": "401b65cc"
+  }
+ },
+ "fjord-kelp-haldor": {
+  "def": "291eb027",
+  "teams": {
+   "casual@k0": "f8645f75",
+   "casual@k3": "e1f1e8ad",
+   "casual@k8": "b7e9117a",
+   "normal@k0": "bda8ff5e",
+   "normal@k3": "b555aded",
+   "normal@k8": "b0900b50"
+  }
+ },
+ "fjord-kelp-signe": {
+  "def": "be70b1b4",
+  "teams": {
+   "casual@k0": "7cdf55f0",
+   "casual@k3": "1f4fd507",
+   "casual@k8": "cd53a29b",
+   "normal@k0": "d9e582d5",
+   "normal@k3": "04e30b0d",
+   "normal@k8": "2ebe9ab7"
+  }
+ },
+ "fjord-kelp-ulrik": {
+  "def": "fbff8637",
+  "teams": {
+   "casual@k0": "bb5445f3",
+   "casual@k3": "fa1c681c",
+   "casual@k8": "ac592d0e",
+   "normal@k0": "129ba402",
+   "normal@k3": "b1b2d82a",
+   "normal@k8": "d908f968"
+  }
+ },
+ "fjord-mine-knut": {
+  "def": "a73402c0",
+  "teams": {
+   "casual@k0": "2382f50b",
+   "casual@k3": "1032db72",
+   "casual@k8": "49fa927f",
+   "normal@k0": "4e6ce488",
+   "normal@k3": "8ec6677e",
+   "normal@k8": "a617311b"
+  }
+ },
+ "fjord-mine-ylva": {
+  "def": "6e04ad10",
+  "teams": {
+   "casual@k0": "30843848",
+   "casual@k3": "80415f6a",
+   "casual@k8": "60b898f4",
+   "normal@k0": "025f820d",
+   "normal@k3": "6bfdbbbe",
+   "normal@k8": "ef7f98b0"
+  }
+ },
+ "fjord-moor-bjarne": {
+  "def": "17c498a0",
+  "teams": {
+   "casual@k0": "dca0c642",
+   "casual@k3": "961ec00a",
+   "casual@k8": "6f187799",
+   "normal@k0": "7944afc5",
+   "normal@k3": "98d90b00",
+   "normal@k8": "f2372659"
+  }
+ },
+ "fjord-moor-hedda": {
+  "def": "c6785608",
+  "teams": {
+   "casual@k0": "66d48ae6",
+   "casual@k3": "ced8c7a6",
+   "casual@k8": "19dfb009",
+   "normal@k0": "6c121403",
+   "normal@k3": "82a679dc",
+   "normal@k8": "bd6cc53b"
+  }
+ },
+ "fjord-moor-rasmus": {
+  "def": "e52b1f83",
+  "teams": {
+   "casual@k0": "8a330e85",
+   "casual@k3": "8e5b6537",
+   "casual@k8": "a3c39053",
+   "normal@k0": "84f3fd4c",
+   "normal@k3": "919630f7",
+   "normal@k8": "f2fb71f1"
+  }
+ },
+ "fjord-northsound-nils": {
+  "def": "e4d27c43",
+  "teams": {
+   "casual@k0": "398900e1",
+   "casual@k3": "8d43f5f3",
+   "casual@k8": "eafb2d09",
+   "normal@k0": "7c574f64",
+   "normal@k3": "02a936ff",
+   "normal@k8": "3d9264d1"
+  }
+ },
+ "fjord-pine-embla": {
+  "def": "fbf5b389",
+  "teams": {
+   "casual@k0": "c038b351",
+   "casual@k3": "2022f177",
+   "casual@k8": "9c3b3528",
+   "normal@k0": "465bf594",
+   "normal@k3": "871beaff",
+   "normal@k8": "a4319dca"
+  }
+ },
+ "fjord-pine-solveig": {
+  "def": "df3b030c",
+  "teams": {
+   "casual@k0": "41eb2e63",
+   "casual@k3": "749e3536",
+   "casual@k8": "b53e0411",
+   "normal@k0": "9aadccca",
+   "normal@k3": "1fc49b72",
+   "normal@k8": "96f880db"
+  }
+ },
+ "fjord-pine-vidar": {
+  "def": "10343724",
+  "teams": {
+   "casual@k0": "330a5880",
+   "casual@k3": "d78da68e",
+   "casual@k8": "fa18ee35",
+   "normal@k0": "18750435",
+   "normal@k3": "abaef3c0",
+   "normal@k8": "08467453"
+  }
+ },
+ "fjord-pinecrest-liv": {
+  "def": "87e473d9",
+  "teams": {
+   "casual@k0": "6fce73cf",
+   "casual@k3": "e2bd51c9",
+   "casual@k8": "6b7c454e",
+   "normal@k0": "36453fac",
+   "normal@k3": "3364ff8b",
+   "normal@k8": "510d31e6"
+  }
+ },
+ "fjord-pinecrest-ragnfrid": {
+  "def": "1fd03c6e",
+  "teams": {
+   "casual@k0": "f60d4c5d",
+   "casual@k3": "96796f1b",
+   "casual@k8": "9210064e",
+   "normal@k0": "ff2acffa",
+   "normal@k3": "85703105",
+   "normal@k8": "f4df11f8"
+  }
+ },
+ "fjord-pinecrest-torbjorn": {
+  "def": "ac0cb607",
+  "teams": {
+   "casual@k0": "c52ff91e",
+   "casual@k3": "a70ec1d6",
+   "casual@k8": "04fd2f28",
+   "normal@k0": "2f9670af",
+   "normal@k3": "36b55878",
+   "normal@k8": "9315a4fa"
+  }
+ },
+ "fjord-rival-cassia-arrival": {
+  "def": "c484a8c5",
+  "teams": {
+   "casual@k0": "02bf14c7",
+   "casual@k3": "d7729003",
+   "casual@k8": "0855e877",
+   "normal@k0": "661f148c",
+   "normal@k3": "54211ca9",
+   "normal@k8": "0855e877"
+  }
+ },
+ "fjord-rival-cassia-mid": {
+  "def": "50c9c272",
+  "teams": {
+   "casual@k0": "86edfd03",
+   "casual@k3": "e47647d9",
+   "casual@k8": "112be571",
+   "normal@k0": "8bb10710",
+   "normal@k3": "a9e256fd",
+   "normal@k8": "112be571"
+  }
+ },
+ "fjord-rival-cassia-preChampionship": {
+  "def": "562584af",
+  "teams": {
+   "casual@k0": "6a7f7eed",
+   "casual@k3": "adce7c5a",
+   "casual@k8": "e20b06c6",
+   "normal@k0": "a63a7d60",
+   "normal@k3": "ce1ff63a",
+   "normal@k8": "e20b06c6"
+  }
+ },
+ "fjord-rival-kasimir-arrival": {
+  "def": "1fa82c54",
+  "teams": {
+   "casual@k0": "19b897fd",
+   "casual@k3": "7b554b45",
+   "casual@k8": "01e9db35",
+   "normal@k0": "35fef454",
+   "normal@k3": "de22a42f",
+   "normal@k8": "01e9db35"
+  }
+ },
+ "fjord-rival-kasimir-mid": {
+  "def": "54aafc17",
+  "teams": {
+   "casual@k0": "5cf68c91",
+   "casual@k3": "818c1842",
+   "casual@k8": "527e3d70",
+   "normal@k0": "ba496cff",
+   "normal@k3": "f694be82",
+   "normal@k8": "527e3d70"
+  }
+ },
+ "fjord-rival-kasimir-preChampionship": {
+  "def": "95c1ba06",
+  "teams": {
+   "casual@k0": "71813951",
+   "casual@k3": "c954c8ae",
+   "casual@k8": "02a6bca8",
+   "normal@k0": "b6f02749",
+   "normal@k3": "83adf298",
+   "normal@k8": "02a6bca8"
+  }
+ },
+ "fjord-rival-nadia-arrival": {
+  "def": "46815f6e",
+  "teams": {
+   "casual@k0": "d8d4a927",
+   "casual@k3": "90fa4f9e",
+   "casual@k8": "39701f06",
+   "normal@k0": "b7cc46d4",
+   "normal@k3": "d2c63e5e",
+   "normal@k8": "39701f06"
+  }
+ },
+ "fjord-rival-nadia-mid": {
+  "def": "4439b406",
+  "teams": {
+   "casual@k0": "86dc0822",
+   "casual@k3": "c53aaf9a",
+   "casual@k8": "ef0d0ec0",
+   "normal@k0": "3981df0c",
+   "normal@k3": "9abb50b2",
+   "normal@k8": "ef0d0ec0"
+  }
+ },
+ "fjord-rival-nadia-preChampionship": {
+  "def": "fb3e1ec5",
+  "teams": {
+   "casual@k0": "dc4c4b2d",
+   "casual@k3": "42314045",
+   "casual@k8": "c10649c9",
+   "normal@k0": "6bbba2fd",
+   "normal@k3": "dd28ccd5",
+   "normal@k8": "c10649c9"
+  }
+ },
+ "fjord-rival-rafe-arrival": {
+  "def": "4114b627",
+  "teams": {
+   "casual@k0": "ef6a0eee",
+   "casual@k3": "3f28d1f9",
+   "casual@k8": "34bb7095",
+   "normal@k0": "825c4909",
+   "normal@k3": "c7b5b2d1",
+   "normal@k8": "34bb7095"
+  }
+ },
+ "fjord-rival-rafe-mid": {
+  "def": "626dd8ec",
+  "teams": {
+   "casual@k0": "82d93c68",
+   "casual@k3": "7d19d718",
+   "casual@k8": "e5d4f54a",
+   "normal@k0": "29d868bd",
+   "normal@k3": "dffa77ec",
+   "normal@k8": "e5d4f54a"
+  }
+ },
+ "fjord-rival-rafe-preChampionship": {
+  "def": "9847bbbe",
+  "teams": {
+   "casual@k0": "72cf8dbc",
+   "casual@k3": "aa076dc4",
+   "casual@k8": "d92bec3d",
+   "normal@k0": "e08e66a1",
+   "normal@k3": "74f7c892",
+   "normal@k8": "d92bec3d"
+  }
+ },
+ "fjord-rival-theo-arrival": {
+  "def": "46bfefab",
+  "teams": {
+   "casual@k0": "85c0c1a0",
+   "casual@k3": "50856069",
+   "casual@k8": "5e4a7a59",
+   "normal@k0": "1824c76d",
+   "normal@k3": "f61726ef",
+   "normal@k8": "5e4a7a59"
+  }
+ },
+ "fjord-rival-theo-mid": {
+  "def": "2bca2d29",
+  "teams": {
+   "casual@k0": "2f649197",
+   "casual@k3": "87abd997",
+   "casual@k8": "a5c4bb78",
+   "normal@k0": "0eff6353",
+   "normal@k3": "6dcfebc7",
+   "normal@k8": "a5c4bb78"
+  }
+ },
+ "fjord-rival-theo-preChampionship": {
+  "def": "416cfd33",
+  "teams": {
+   "casual@k0": "7f7ab9b7",
+   "casual@k3": "438fb6af",
+   "casual@k8": "7ece093a",
+   "normal@k0": "cee21cf5",
+   "normal@k3": "bf41223f",
+   "normal@k8": "7ece093a"
+  }
+ },
+ "fjord-steamholt-mette": {
+  "def": "d8aa2b89",
+  "teams": {
+   "casual@k0": "7a3b5f11",
+   "casual@k3": "9bae6efb",
+   "casual@k8": "edeb16df",
+   "normal@k0": "47ce237a",
+   "normal@k3": "bc60bc63",
+   "normal@k8": "2078e8cd"
+  }
+ },
+ "fjord-strand-arne": {
+  "def": "a58b9d82",
+  "teams": {
+   "casual@k0": "64876be9",
+   "casual@k3": "b6f99d7b",
+   "casual@k8": "cc53ccc9",
+   "normal@k0": "e98bfa1e",
+   "normal@k3": "9aee6117",
+   "normal@k8": "c1893565"
+  }
+ },
+ "fjord-strand-kari": {
+  "def": "5c9046e2",
+  "teams": {
+   "casual@k0": "6071b50c",
+   "casual@k3": "6aa59c25",
+   "casual@k8": "5d0bf7b9",
+   "normal@k0": "4d93b587",
+   "normal@k3": "ec0b7deb",
+   "normal@k8": "de37657f"
+  }
+ },
+ "fjord-strand-tove": {
+  "def": "dbe2fe0d",
+  "teams": {
+   "casual@k0": "67d20308",
+   "casual@k3": "be6b0e79",
+   "casual@k8": "cdb880c7",
+   "normal@k0": "725573ed",
+   "normal@k3": "528f74fd",
+   "normal@k8": "7fa397a1"
+  }
+ },
+ "fjord-vents-asbjorn": {
+  "def": "6d0927fe",
+  "teams": {
+   "casual@k0": "7b14c20e",
+   "casual@k3": "74ed6d66",
+   "casual@k8": "18375ebd",
+   "normal@k0": "9ac9c7c7",
+   "normal@k3": "969f9a0a",
+   "normal@k8": "e2c20857"
+  }
+ },
+ "fjord-vents-lars": {
+  "def": "9c66a43a",
+  "teams": {
+   "casual@k0": "d1ca9391",
+   "casual@k3": "781d6ee4",
+   "casual@k8": "af4f9886",
+   "normal@k0": "75b1587e",
+   "normal@k3": "86d86416",
+   "normal@k8": "a7b864d6"
+  }
+ },
+ "fjord-vents-trine": {
+  "def": "9d11f3f1",
+  "teams": {
+   "casual@k0": "703e24bd",
+   "casual@k3": "3b9fb952",
+   "casual@k8": "bbbdd7fa",
+   "normal@k0": "3a122620",
+   "normal@k3": "71ee5d5e",
+   "normal@k8": "43d62d3a"
+  }
+ },
+ "ic-bunker-complex-johanna": {
+  "def": "4966014f",
+  "teams": {
+   "casual@k0": "077b509b",
+   "casual@k6": "cf68c0b3",
+   "casual@k8": "83867269",
+   "normal@k0": "34577808",
+   "normal@k6": "b07fcbf5",
+   "normal@k8": "2641db3f"
+  }
+ },
+ "ic-bunker-complex-leopold": {
+  "def": "6d17c719",
+  "teams": {
+   "casual@k0": "4541d8de",
+   "casual@k6": "425c8be3",
+   "casual@k8": "da119b2c",
+   "normal@k0": "28890399",
+   "normal@k6": "5062deb9",
+   "normal@k8": "e6616404"
+  }
+ },
+ "ic-canal-ward-lotte": {
+  "def": "ce77b260",
+  "teams": {
+   "casual@k0": "5dad0355",
+   "casual@k6": "ae247137",
+   "casual@k8": "3ab0c95d",
+   "normal@k0": "c10cea4e",
+   "normal@k6": "b1f982fc",
+   "normal@k8": "0a291abb"
+  }
+ },
+ "ic-champion-stahl": {
+  "def": "586561eb",
+  "teams": {
+   "casual@k0": "f09d4035",
+   "casual@k6": "9a7f061f",
+   "casual@k8": "575c86f3",
+   "normal@k0": "257cad10",
+   "normal@k6": "9a7f061f",
+   "normal@k8": "575c86f3"
+  }
+ },
+ "ic-council-lohr": {
+  "def": "2c596203",
+  "teams": {
+   "casual@k0": "2685bd09",
+   "casual@k6": "552caa60",
+   "casual@k8": "6ff39213",
+   "normal@k0": "3fe2595f",
+   "normal@k6": "552caa60",
+   "normal@k8": "6ff39213"
+  }
+ },
+ "ic-council-mahl": {
+  "def": "3b3a4ddc",
+  "teams": {
+   "casual@k0": "da6c0c71",
+   "casual@k6": "c820a437",
+   "casual@k8": "8aef9f62",
+   "normal@k0": "67cda169",
+   "normal@k6": "c820a437",
+   "normal@k8": "8aef9f62"
+  }
+ },
+ "ic-council-rauch": {
+  "def": "844d14d2",
+  "teams": {
+   "casual@k0": "42e31af3",
+   "casual@k6": "32fd4135",
+   "casual@k8": "ec4dd72e",
+   "normal@k0": "5305f5f7",
+   "normal@k6": "32fd4135",
+   "normal@k8": "ec4dd72e"
+  }
+ },
+ "ic-council-zink": {
+  "def": "1627345e",
+  "teams": {
+   "casual@k0": "9cadabf9",
+   "casual@k6": "041ee5c6",
+   "casual@k8": "cf16e36d",
+   "normal@k0": "949ef527",
+   "normal@k6": "041ee5c6",
+   "normal@k8": "cf16e36d"
+  }
+ },
+ "ic-deep-mines-magda": {
+  "def": "8fcde818",
+  "teams": {
+   "casual@k0": "c93c3662",
+   "casual@k6": "32281cc8",
+   "casual@k8": "5cc703ac",
+   "normal@k0": "4e73bf0b",
+   "normal@k6": "6156a088",
+   "normal@k8": "954cdbc6"
+  }
+ },
+ "ic-deep-mines-stanislav": {
+  "def": "3c3bc5e3",
+  "teams": {
+   "casual@k0": "a8ddf811",
+   "casual@k6": "fdb468da",
+   "casual@k8": "dabe2efc",
+   "normal@k0": "03125d84",
+   "normal@k6": "f23b6fb4",
+   "normal@k8": "8a96df90"
+  }
+ },
+ "ic-deep-mines-zoltan": {
+  "def": "351d2527",
+  "teams": {
+   "casual@k0": "35543f2b",
+   "casual@k6": "fd7d67d2",
+   "casual@k8": "6a23c37b",
+   "normal@k0": "a6cd1b90",
+   "normal@k6": "63bf27cd",
+   "normal@k8": "27dca53d"
+  }
+ },
+ "ic-depot-row-hedwig": {
+  "def": "2b95d9bc",
+  "teams": {
+   "casual@k0": "49019cf1",
+   "casual@k6": "f896c834",
+   "casual@k8": "efb57484",
+   "normal@k0": "00cbe4d4",
+   "normal@k6": "0319c5ad",
+   "normal@k8": "10be0144"
+  }
+ },
+ "ic-depot-row-jiri": {
+  "def": "97eba49f",
+  "teams": {
+   "casual@k0": "049ca954",
+   "casual@k6": "70896c5f",
+   "casual@k8": "4be590f0",
+   "normal@k0": "09e1e347",
+   "normal@k6": "eb7aa373",
+   "normal@k8": "ca245f5a"
+  }
+ },
+ "ic-depot-row-kristof": {
+  "def": "9c84227e",
+  "teams": {
+   "casual@k0": "7f247fce",
+   "casual@k6": "dff3534b",
+   "casual@k8": "d0b4ffbc",
+   "normal@k0": "10f18f83",
+   "normal@k6": "b9b2c83b",
+   "normal@k8": "c3260f5c"
+  }
+ },
+ "ic-dominion-adjutant-aide": {
+  "def": "d9a907b0",
+  "teams": {
+   "casual@k0": "383236f4",
+   "casual@k6": "0b479ff6",
+   "casual@k8": "63a2923f",
+   "normal@k0": "0a2f2bdd",
+   "normal@k6": "42e73cd4",
+   "normal@k8": "4d9a9aa1"
+  }
+ },
+ "ic-dominion-adjutant-stoll": {
+  "def": "df2ed717",
+  "teams": {
+   "casual@k0": "79292ca4",
+   "casual@k6": "6a0124e9",
+   "casual@k8": "54315e04",
+   "normal@k0": "f1a1f018",
+   "normal@k6": "c3a37065",
+   "normal@k8": "cb0e9c4d"
+  }
+ },
+ "ic-dominion-depot-officer-a": {
+  "def": "d1a57846",
+  "teams": {
+   "casual@k0": "ced76cf4",
+   "casual@k6": "9acc2cfc",
+   "casual@k8": "c1ae6c5b",
+   "normal@k0": "4a81ea5d",
+   "normal@k6": "bc65dc26",
+   "normal@k8": "e6884a51"
+  }
+ },
+ "ic-dominion-depot-officer-b": {
+  "def": "888c4cf6",
+  "teams": {
+   "casual@k0": "91b3f881",
+   "casual@k6": "fe34c52b",
+   "casual@k8": "56179f74",
+   "normal@k0": "94c32b5c",
+   "normal@k6": "80e0c265",
+   "normal@k8": "bc7e0af8"
+  }
+ },
+ "ic-dominion-depot-officer-c": {
+  "def": "7b5aa6cf",
+  "teams": {
+   "casual@k0": "4e0e78d5",
+   "casual@k6": "842d4c62",
+   "casual@k8": "a38219fb",
+   "normal@k0": "2cdda12a",
+   "normal@k6": "727f2ba1",
+   "normal@k8": "779b56ef"
+  }
+ },
+ "ic-dominion-drill-a": {
+  "def": "ce2c3813",
+  "teams": {
+   "casual@k0": "5b01b8dc",
+   "casual@k6": "8781e43a",
+   "casual@k8": "082523ba",
+   "normal@k0": "c0a07d9d",
+   "normal@k6": "2f4f1d12",
+   "normal@k8": "83ee0426"
+  }
+ },
+ "ic-dominion-drill-b": {
+  "def": "1e459fe7",
+  "teams": {
+   "casual@k0": "e0d84dac",
+   "casual@k6": "8697d10b",
+   "casual@k8": "7cdeb3ba",
+   "normal@k0": "45bc13cd",
+   "normal@k6": "bcd38d43",
+   "normal@k8": "af5200ec"
+  }
+ },
+ "ic-dominion-handler-a": {
+  "def": "00c9406a",
+  "teams": {
+   "casual@k0": "6edf3227",
+   "casual@k6": "dd705699",
+   "casual@k8": "d51d5462",
+   "normal@k0": "42806cf8",
+   "normal@k6": "4737ce62",
+   "normal@k8": "087e349a"
+  }
+ },
+ "ic-dominion-handler-b": {
+  "def": "0ec5ab78",
+  "teams": {
+   "casual@k0": "63228ece",
+   "casual@k6": "c13206bb",
+   "casual@k8": "2ab54233",
+   "normal@k0": "f06663db",
+   "normal@k6": "9bf21ffd",
+   "normal@k8": "b00f32ad"
+  }
+ },
+ "ic-dominion-marshal-kael": {
+  "def": "f3c3a412",
+  "teams": {
+   "casual@k0": "21b0bdb3",
+   "casual@k6": "a2f3ae26",
+   "casual@k8": "811d03d7",
+   "normal@k0": "64e7678f",
+   "normal@k6": "a2f3ae26",
+   "normal@k8": "811d03d7"
+  }
+ },
+ "ic-dominion-tower-a": {
+  "def": "1ddcb7bf",
+  "teams": {
+   "casual@k0": "89b7903f",
+   "casual@k6": "1d3cff7f",
+   "casual@k8": "cd372f97",
+   "normal@k0": "ada650c0",
+   "normal@k6": "0316a3e2",
+   "normal@k8": "b764491d"
+  }
+ },
+ "ic-dominion-tower-b": {
+  "def": "51461dac",
+  "teams": {
+   "casual@k0": "f32e2724",
+   "casual@k6": "ccb8e41d",
+   "casual@k8": "87afb278",
+   "normal@k0": "d0ac0a1b",
+   "normal@k6": "a7979834",
+   "normal@k8": "d87c045c"
+  }
+ },
+ "ic-foundry-ward-milos": {
+  "def": "0b995124",
+  "teams": {
+   "casual@k0": "8654b3e6",
+   "casual@k6": "0de43ff4",
+   "casual@k8": "69ce4185",
+   "normal@k0": "9689c82f",
+   "normal@k6": "609677e3",
+   "normal@k8": "42dc4027"
+  }
+ },
+ "ic-frostline-pass-agata": {
+  "def": "f9d54aad",
+  "teams": {
+   "casual@k0": "d54c0555",
+   "casual@k6": "832209f7",
+   "casual@k8": "32880708",
+   "normal@k0": "b1997f6c",
+   "normal@k6": "7212e46f",
+   "normal@k8": "ccb5343e"
+  }
+ },
+ "ic-frostline-pass-benedikt": {
+  "def": "5fb9bec8",
+  "teams": {
+   "casual@k0": "0c8bf63c",
+   "casual@k6": "92e69e83",
+   "casual@k8": "0ffc3aab",
+   "normal@k0": "9d8bacc7",
+   "normal@k6": "342dce2f",
+   "normal@k8": "81efe08f"
+  }
+ },
+ "ic-frostline-pass-irena": {
+  "def": "497b9bf4",
+  "teams": {
+   "casual@k0": "7a29f837",
+   "casual@k6": "1bf439ae",
+   "casual@k8": "1c527caf",
+   "normal@k0": "2e01e06e",
+   "normal@k6": "a65d4344",
+   "normal@k8": "e42aef69"
+  }
+ },
+ "ic-grainhold-ottokar": {
+  "def": "c3bd5d52",
+  "teams": {
+   "casual@k0": "8e720335",
+   "casual@k6": "0fcdab58",
+   "casual@k8": "2af8a919",
+   "normal@k0": "ba4aa582",
+   "normal@k6": "4392cb6a",
+   "normal@k8": "5f1767f7"
+  }
+ },
+ "ic-hall-dark-graue": {
+  "def": "416f57ee",
+  "teams": {
+   "casual@k0": "1357fa48",
+   "casual@k6": "50fbf65f",
+   "casual@k8": "80819bbe",
+   "normal@k0": "92a656b0",
+   "normal@k6": "7a5ee96d",
+   "normal@k8": "120c12d9"
+  }
+ },
+ "ic-hall-dark-nela": {
+  "def": "14af248a",
+  "teams": {
+   "casual@k0": "c7ce2b9d",
+   "casual@k6": "f1813f50",
+   "casual@k8": "8126aed1",
+   "normal@k0": "8dd3f108",
+   "normal@k6": "ee24c716",
+   "normal@k8": "20fabe45"
+  }
+ },
+ "ic-hall-dark-oskar": {
+  "def": "80aa680e",
+  "teams": {
+   "casual@k0": "fa586f42",
+   "casual@k6": "375ef3cf",
+   "casual@k8": "93a280b0",
+   "normal@k0": "bd49a2f3",
+   "normal@k6": "5e13b14b",
+   "normal@k8": "ff91c3be"
+  }
+ },
+ "ic-hall-dark-petra": {
+  "def": "214f3e34",
+  "teams": {
+   "casual@k0": "3c893155",
+   "casual@k6": "a71b70f8",
+   "casual@k8": "7a852461",
+   "normal@k0": "1b78458a",
+   "normal@k6": "f20ce221",
+   "normal@k8": "5a435577"
+  }
+ },
+ "ic-hall-doubles-hedda": {
+  "def": "8d2098a6",
+  "teams": {
+   "casual@k0": "85a744d6",
+   "casual@k6": "3dd1a08c",
+   "casual@k8": "6174a889",
+   "normal@k0": "44bd9a59",
+   "normal@k6": "f2031a2c",
+   "normal@k8": "38dfafa1"
+  }
+ },
+ "ic-hall-doubles-kuba": {
+  "def": "eb05e35a",
+  "teams": {
+   "casual@k0": "344f270a",
+   "casual@k6": "9104118a",
+   "casual@k8": "3964bbe1",
+   "normal@k0": "c3a5aa6f",
+   "normal@k6": "6cafec06",
+   "normal@k8": "f8b97943"
+  }
+ },
+ "ic-hall-doubles-lenz": {
+  "def": "4bdb4138",
+  "teams": {
+   "casual@k0": "be9fef0d",
+   "casual@k6": "481b46f2",
+   "casual@k8": "195afab6",
+   "normal@k0": "f6ba231a",
+   "normal@k6": "ff230607",
+   "normal@k8": "3592d238"
+  }
+ },
+ "ic-hall-doubles-marrow": {
+  "def": "455d253c",
+  "teams": {
+   "casual@k0": "2ad5a82b",
+   "casual@k6": "776a6109",
+   "casual@k8": "6f48086d",
+   "normal@k0": "10bac57e",
+   "normal@k6": "ae8fb069",
+   "normal@k8": "88525380"
+  }
+ },
+ "ic-hall-electric-arno": {
+  "def": "cc376c42",
+  "teams": {
+   "casual@k0": "bd1288b5",
+   "casual@k6": "738c9151",
+   "casual@k8": "99be3efe",
+   "normal@k0": "794df234",
+   "normal@k6": "85640a26",
+   "normal@k8": "6c320f8c"
+  }
+ },
+ "ic-hall-electric-tibor": {
+  "def": "a59ad287",
+  "teams": {
+   "casual@k0": "4e6ecd1c",
+   "casual@k6": "b1f6bdb3",
+   "casual@k8": "351efe3a",
+   "normal@k0": "86a204ef",
+   "normal@k6": "fdb65b83",
+   "normal@k8": "e48a1ede"
+  }
+ },
+ "ic-hall-electric-voss": {
+  "def": "80ed25b4",
+  "teams": {
+   "casual@k0": "e9701e0a",
+   "casual@k6": "5d5c563d",
+   "casual@k8": "0d061bf6",
+   "normal@k0": "adbb7690",
+   "normal@k6": "146b9c8b",
+   "normal@k8": "ddffcf07"
+  }
+ },
+ "ic-hall-electric-ysolde": {
+  "def": "1ee93353",
+  "teams": {
+   "casual@k0": "695df7c2",
+   "casual@k6": "c227d2b3",
+   "casual@k8": "2621d0eb",
+   "normal@k0": "dc94a68f",
+   "normal@k6": "972d2da8",
+   "normal@k8": "5a21d155"
+  }
+ },
+ "ic-hall-fighting-agnes": {
+  "def": "f24071ba",
+  "teams": {
+   "casual@k0": "8786d7f8",
+   "casual@k6": "507cbacb",
+   "casual@k8": "462a94cc",
+   "normal@k0": "156efba5",
+   "normal@k6": "201bdd81",
+   "normal@k8": "619aab98"
+  }
+ },
+ "ic-hall-fighting-bogdan": {
+  "def": "efa5ff7e",
+  "teams": {
+   "casual@k0": "eefeeb78",
+   "casual@k6": "2faa8d2e",
+   "casual@k8": "e76e1a9b",
+   "normal@k0": "fffcbeaf",
+   "normal@k6": "d44f651d",
+   "normal@k8": "dd29e53d"
+  }
+ },
+ "ic-hall-fighting-pflug": {
+  "def": "7ab2602f",
+  "teams": {
+   "casual@k0": "93dfc723",
+   "casual@k6": "ad1416fe",
+   "casual@k8": "128f103a",
+   "normal@k0": "7bd7098f",
+   "normal@k6": "3f7011c6",
+   "normal@k8": "6385b811"
+  }
+ },
+ "ic-hall-fighting-wenzel": {
+  "def": "531eca50",
+  "teams": {
+   "casual@k0": "bc12b96d",
+   "casual@k6": "250bde93",
+   "casual@k8": "6c6358f1",
+   "normal@k0": "681275d6",
+   "normal@k6": "049e424c",
+   "normal@k8": "b6d2033f"
+  }
+ },
+ "ic-hall-fire-brand": {
+  "def": "93748210",
+  "teams": {
+   "casual@k0": "1b73236e",
+   "casual@k6": "683bf734",
+   "casual@k8": "68012398",
+   "normal@k0": "ec08fd4b",
+   "normal@k6": "58b9f4a0",
+   "normal@k8": "5b3f02eb"
+  }
+ },
+ "ic-hall-fire-elsbeth": {
+  "def": "96c92b02",
+  "teams": {
+   "casual@k0": "3f23bf8d",
+   "casual@k6": "cbd7fd2d",
+   "casual@k8": "6ec55917",
+   "normal@k0": "7c94eb02",
+   "normal@k6": "3ad65f09",
+   "normal@k8": "44e26149"
+  }
+ },
+ "ic-hall-fire-ida": {
+  "def": "02f593af",
+  "teams": {
+   "casual@k0": "26a77108",
+   "casual@k6": "579c6d01",
+   "casual@k8": "8dfec34c",
+   "normal@k0": "4effe88b",
+   "normal@k6": "e27da0b5",
+   "normal@k8": "1f627c86"
+  }
+ },
+ "ic-hall-fire-mateusz": {
+  "def": "22ae1bc4",
+  "teams": {
+   "casual@k0": "d2d1cf55",
+   "casual@k6": "41ee2cb8",
+   "casual@k8": "2298f588",
+   "normal@k0": "96f2d8e0",
+   "normal@k6": "56c9e56e",
+   "normal@k8": "deae0c5a"
+  }
+ },
+ "ic-hall-fire-ruprecht": {
+  "def": "e5250820",
+  "teams": {
+   "casual@k0": "645eced5",
+   "casual@k6": "ec16b48c",
+   "casual@k8": "643cdd5a",
+   "normal@k0": "7eb0e9b0",
+   "normal@k6": "7353c09e",
+   "normal@k8": "c0f264f8"
+  }
+ },
+ "ic-hall-metal-hanne": {
+  "def": "07b188ea",
+  "teams": {
+   "casual@k0": "1a9523be",
+   "casual@k6": "df6a49b8",
+   "casual@k8": "11bb4379",
+   "normal@k0": "22625d6d",
+   "normal@k6": "9059df54",
+   "normal@k8": "f70185b3"
+  }
+ },
+ "ic-hall-metal-joska": {
+  "def": "260868f8",
+  "teams": {
+   "casual@k0": "2455e6d3",
+   "casual@k6": "b116045d",
+   "casual@k8": "24e67ffd",
+   "normal@k0": "f82229f8",
+   "normal@k6": "0f51f341",
+   "normal@k8": "a2ad85a3"
+  }
+ },
+ "ic-hall-metal-kessel": {
+  "def": "9a9cb30b",
+  "teams": {
+   "casual@k0": "1a667dd1",
+   "casual@k6": "372ac68a",
+   "casual@k8": "f220d3b0",
+   "normal@k0": "7927af38",
+   "normal@k6": "637820b0",
+   "normal@k8": "9f600f77"
+  }
+ },
+ "ic-hall-metal-pim": {
+  "def": "3f1ec57a",
+  "teams": {
+   "casual@k0": "1d6ef983",
+   "casual@k6": "ec55f0cf",
+   "casual@k8": "70a60152",
+   "normal@k0": "7e6e8a7e",
+   "normal@k6": "061af2b9",
+   "normal@k8": "2249300c"
+  }
+ },
+ "ic-hall-poison-bettina": {
+  "def": "b035c989",
+  "teams": {
+   "casual@k0": "bed076d4",
+   "casual@k6": "f93a3dd4",
+   "casual@k8": "36653d99",
+   "normal@k0": "7c05b5cb",
+   "normal@k6": "8e656465",
+   "normal@k8": "4b2c7789"
+  }
+ },
+ "ic-hall-poison-fenk": {
+  "def": "08084708",
+  "teams": {
+   "casual@k0": "0fa2b532",
+   "casual@k6": "45fb6d22",
+   "casual@k8": "30505447",
+   "normal@k0": "3a2eef30",
+   "normal@k6": "efed09c0",
+   "normal@k8": "ab2a8986"
+  }
+ },
+ "ic-hall-poison-liesl": {
+  "def": "53b898a6",
+  "teams": {
+   "casual@k0": "73f036d7",
+   "casual@k6": "7a4b832d",
+   "casual@k8": "a92dbe85",
+   "normal@k0": "5cc7dc48",
+   "normal@k6": "59459c9b",
+   "normal@k8": "49ff3239"
+  }
+ },
+ "ic-hall-poison-radomir": {
+  "def": "a05aec0d",
+  "teams": {
+   "casual@k0": "fafddd88",
+   "casual@k6": "eca14c54",
+   "casual@k8": "bf294247",
+   "normal@k0": "67401bb7",
+   "normal@k6": "b81994f6",
+   "normal@k8": "13eb9945"
+  }
+ },
+ "ic-harvest-lane-franz": {
+  "def": "f43ca41a",
+  "teams": {
+   "casual@k0": "9bb0ba26",
+   "casual@k6": "98b85be5",
+   "casual@k8": "2fbabac5",
+   "normal@k0": "8508a72f",
+   "normal@k6": "6bb0a028",
+   "normal@k8": "e0598f35"
+  }
+ },
+ "ic-harvest-lane-mirka": {
+  "def": "797653cc",
+  "teams": {
+   "casual@k0": "6abded9b",
+   "casual@k6": "683501c4",
+   "casual@k8": "ebce8319",
+   "normal@k0": "2cb83790",
+   "normal@k6": "0ecf4f80",
+   "normal@k8": "1da903d3"
+  }
+ },
+ "ic-harvest-lane-tadeas": {
+  "def": "f36fcd9f",
+  "teams": {
+   "casual@k0": "01c3815e",
+   "casual@k6": "575ba63a",
+   "casual@k8": "9d953ac7",
+   "normal@k0": "f256154f",
+   "normal@k6": "25b3e544",
+   "normal@k8": "30a72dff"
+  }
+ },
+ "ic-metro-concourse-dusan": {
+  "def": "c7a0cab9",
+  "teams": {
+   "casual@k0": "b920f34f",
+   "casual@k6": "2e0228c2",
+   "casual@k8": "221e0118",
+   "normal@k0": "6d41a554",
+   "normal@k6": "a3ee5128",
+   "normal@k8": "f5aa38fc"
+  }
+ },
+ "ic-metro-concourse-sabine": {
+  "def": "afea7696",
+  "teams": {
+   "casual@k0": "0073f51b",
+   "casual@k6": "099e11e9",
+   "casual@k8": "68513213",
+   "normal@k0": "39ed25a6",
+   "normal@k6": "9e72a251",
+   "normal@k8": "6bac185f"
+  }
+ },
+ "ic-metro-concourse-wanda": {
+  "def": "b6a1cc82",
+  "teams": {
+   "casual@k0": "0e40415d",
+   "casual@k6": "54b67470",
+   "casual@k8": "a1972c97",
+   "normal@k0": "d64598a0",
+   "normal@k6": "5296f430",
+   "normal@k8": "bcc3ac93"
+  }
+ },
+ "ic-old-quarter-ludmila": {
+  "def": "da967c51",
+  "teams": {
+   "casual@k0": "61d64f6e",
+   "casual@k6": "2ce2c2aa",
+   "casual@k8": "49f1e745",
+   "normal@k0": "d518d925",
+   "normal@k6": "193b4cf5",
+   "normal@k8": "9dd5a81d"
+  }
+ },
+ "ic-portwatch-ferenc": {
+  "def": "aff4d1ed",
+  "teams": {
+   "casual@k0": "ee4fb5ae",
+   "casual@k6": "382a4682",
+   "casual@k8": "a5ac2121",
+   "normal@k0": "42953e73",
+   "normal@k6": "cf3923a2",
+   "normal@k8": "f9a932a5"
+  }
+ },
+ "ic-quarry-track-greta": {
+  "def": "e52f5bec",
+  "teams": {
+   "casual@k0": "7b53a6f1",
+   "casual@k6": "810b9fcb",
+   "casual@k8": "b55256d8",
+   "normal@k0": "6a9c3144",
+   "normal@k6": "f8b44b13",
+   "normal@k8": "58d82816"
+  }
+ },
+ "ic-quarry-track-ilse": {
+  "def": "e148bf22",
+  "teams": {
+   "casual@k0": "83f5ee5c",
+   "casual@k6": "3506c566",
+   "casual@k8": "a7ef440f",
+   "normal@k0": "e1f33be7",
+   "normal@k6": "32b51ea2",
+   "normal@k8": "a84b462b"
+  }
+ },
+ "ic-quarry-track-vaclav": {
+  "def": "ebd4dfe1",
+  "teams": {
+   "casual@k0": "6acfae69",
+   "casual@k6": "867ec798",
+   "casual@k8": "de3d93ea",
+   "normal@k0": "261853dc",
+   "normal@k6": "9c65dd0c",
+   "normal@k8": "906fda1e"
+  }
+ },
+ "ic-quarrytown-anton": {
+  "def": "dc6b3966",
+  "teams": {
+   "casual@k0": "2fa0010c",
+   "casual@k6": "7afd093f",
+   "casual@k8": "d15c4794",
+   "normal@k0": "4c12ad3b",
+   "normal@k6": "b3014e2d",
+   "normal@k8": "f8a6d56e"
+  }
+ },
+ "ic-sawmill-trail-elske": {
+  "def": "c66e9e90",
+  "teams": {
+   "casual@k0": "a6f4420b",
+   "casual@k6": "68dd9aa2",
+   "casual@k8": "b58a5794",
+   "normal@k0": "3617f446",
+   "normal@k6": "f3f415c2",
+   "normal@k8": "11bf110c"
+  }
+ },
+ "ic-sawmill-trail-radek": {
+  "def": "4b2f5cf2",
+  "teams": {
+   "casual@k0": "80cd744a",
+   "casual@k6": "cf8db08f",
+   "casual@k8": "13128591",
+   "normal@k0": "6c12cdc5",
+   "normal@k6": "a71242e7",
+   "normal@k8": "4e247333"
+  }
+ },
+ "ic-sawmill-trail-tomas": {
+  "def": "b978cae4",
+  "teams": {
+   "casual@k0": "b0c1f2c0",
+   "casual@k6": "7f6f9bcd",
+   "casual@k8": "3f772bc4",
+   "normal@k0": "fd468655",
+   "normal@k6": "49129eb1",
+   "normal@k8": "256b37c4"
+  }
+ },
+ "ic-slagfield-berta": {
+  "def": "86ada59a",
+  "teams": {
+   "casual@k0": "c333edef",
+   "casual@k6": "2d4271b4",
+   "casual@k8": "acd246f5",
+   "normal@k0": "310439b0",
+   "normal@k6": "b1c38018",
+   "normal@k8": "18f452df"
+  }
+ },
+ "ic-slagfield-havel": {
+  "def": "dc054c66",
+  "teams": {
+   "casual@k0": "59cfb495",
+   "casual@k6": "e212c7c5",
+   "casual@k8": "e1212309",
+   "normal@k0": "6dec6442",
+   "normal@k6": "9226cbc4",
+   "normal@k8": "32645663"
+  }
+ },
+ "ic-slagfield-zdenek": {
+  "def": "9489d9e7",
+  "teams": {
+   "casual@k0": "f91a13de",
+   "casual@k6": "0e35162d",
+   "casual@k8": "e63d2715",
+   "normal@k0": "64827d75",
+   "normal@k6": "dd409959",
+   "normal@k8": "8fccae9f"
+  }
+ },
+ "ic-smelter-road-emil": {
+  "def": "4646ba42",
+  "teams": {
+   "casual@k0": "7b211a18",
+   "casual@k6": "db93f00c",
+   "casual@k8": "5597e088",
+   "normal@k0": "f652c651",
+   "normal@k6": "4cb874b1",
+   "normal@k8": "7c301308"
+  }
+ },
+ "ic-smelter-road-ruzena": {
+  "def": "7eb193ca",
+  "teams": {
+   "casual@k0": "d96e7ee7",
+   "casual@k6": "3243bc0e",
+   "casual@k8": "aab986f7",
+   "normal@k0": "4cbf83ee",
+   "normal@k6": "fbe78388",
+   "normal@k8": "2b4f76dd"
+  }
+ },
+ "ic-smelter-road-vlasta": {
+  "def": "ed353002",
+  "teams": {
+   "casual@k0": "db4fb591",
+   "casual@k6": "1cd923a0",
+   "casual@k8": "9783094a",
+   "normal@k0": "dbd96e6c",
+   "normal@k6": "dad69e8c",
+   "normal@k8": "f10771b2"
+  }
+ },
+ "ic-tideway-cut-brigitte": {
+  "def": "56a5f280",
+  "teams": {
+   "casual@k0": "f5e3ba76",
+   "casual@k6": "6f732df1",
+   "casual@k8": "5a34c5e9",
+   "normal@k0": "03c77a17",
+   "normal@k6": "7812adc3",
+   "normal@k8": "c8702d95"
+  }
+ },
+ "ic-tideway-cut-kamil": {
+  "def": "7fa15bb5",
+  "teams": {
+   "casual@k0": "186596f7",
+   "casual@k6": "19837ceb",
+   "casual@k8": "aed7cf1a",
+   "normal@k0": "fc2052fc",
+   "normal@k6": "4ec2615e",
+   "normal@k8": "40f143a0"
+  }
+ },
+ "ic-tideway-cut-renata": {
+  "def": "0f883048",
+  "teams": {
+   "casual@k0": "4f32aa43",
+   "casual@k6": "82946ef4",
+   "casual@k8": "71c76bb9",
+   "normal@k0": "7f0cfa5c",
+   "normal@k6": "14b4687c",
+   "normal@k8": "fb6d976d"
+  }
+ },
+ "ic-timberfall-ursel": {
+  "def": "982deb8a",
+  "teams": {
+   "casual@k0": "d7d465d6",
+   "casual@k6": "c367827e",
+   "casual@k8": "b469d9da",
+   "normal@k0": "190ed81b",
+   "normal@k6": "8d4a41e9",
+   "normal@k8": "c2a59da8"
+  }
+ },
+ "iron-capital-depot-guard": {
+  "def": "e45818e4",
+  "teams": {
+   "casual@k0": "cd5700f0",
+   "casual@k6": "07efb862",
+   "casual@k8": "0cbbae70",
+   "normal@k0": "1de37c93",
+   "normal@k6": "774c618b",
+   "normal@k8": "5d95fdaa"
+  }
+ },
+ "iron-capital-depot-sergeant": {
+  "def": "439237e9",
+  "teams": {
+   "casual@k0": "dad47b33",
+   "casual@k6": "91a988e8",
+   "casual@k8": "8836e1fb",
+   "normal@k0": "b6e495fc",
+   "normal@k6": "897aa1c8",
+   "normal@k8": "1619a9a5"
+  }
+ },
+ "iron-capital-inspector-rauch": {
+  "def": "c4ea0933",
+  "teams": {
+   "casual@k0": "b020c839",
+   "casual@k6": "985885ec",
+   "casual@k8": "9e2052c7",
+   "normal@k0": "8d2f3e3e",
+   "normal@k6": "0f785cfc",
+   "normal@k8": "09944031"
+  }
+ },
+ "iron-capital-kasimir": {
+  "def": "6263eb5f",
+  "teams": {
+   "casual@k0": "23402090",
+   "casual@k6": "bc01415a",
+   "casual@k8": "5a1ff409",
+   "normal@k0": "786d0fe9",
+   "normal@k6": "bc01415a",
+   "normal@k8": "5a1ff409"
+  }
+ },
+ "iron-capital-requisitioner-pech": {
+  "def": "966582c6",
+  "teams": {
+   "casual@k0": "0bc80531",
+   "casual@k6": "5ff17f82",
+   "casual@k8": "b79cefbb",
+   "normal@k0": "e47ef0f2",
+   "normal@k6": "761b52d5",
+   "normal@k8": "af772f79"
+  }
+ },
+ "sky-shelf-anchorrest-hobb": {
+  "def": "ea5a25b6",
+  "teams": {
+   "casual@k0": "298798a2",
+   "casual@k5": "6330e482",
+   "casual@k8": "be942276",
+   "normal@k0": "65147c4d",
+   "normal@k5": "c824bf62",
+   "normal@k8": "2300c76e"
+  }
+ },
+ "sky-shelf-asc-core-cutter": {
+  "def": "35718674",
+  "teams": {
+   "casual@k0": "becb6739",
+   "casual@k5": "f772fa57",
+   "casual@k8": "7164e442",
+   "normal@k0": "2e33d7b8",
+   "normal@k5": "05c4952b",
+   "normal@k8": "e442bac6"
+  }
+ },
+ "sky-shelf-asc-gate-1": {
+  "def": "854cbafd",
+  "teams": {
+   "casual@k0": "37e6a157",
+   "casual@k5": "f69cfb6c",
+   "casual@k8": "dd590ff0",
+   "normal@k0": "3e950f18",
+   "normal@k5": "5d58fb28",
+   "normal@k8": "ecce1d0e"
+  }
+ },
+ "sky-shelf-asc-gate-2": {
+  "def": "e317e799",
+  "teams": {
+   "casual@k0": "4495d074",
+   "casual@k5": "6688c4e2",
+   "casual@k8": "91c847c5",
+   "normal@k0": "c485073b",
+   "normal@k5": "b6d068be",
+   "normal@k8": "4b36d035"
+  }
+ },
+ "sky-shelf-asc-gate-3": {
+  "def": "32a60e21",
+  "teams": {
+   "casual@k0": "5af48164",
+   "casual@k5": "fe89584e",
+   "casual@k8": "ffd7cf72",
+   "normal@k0": "fa3132a9",
+   "normal@k5": "f6ecc594",
+   "normal@k8": "a8e1f466"
+  }
+ },
+ "sky-shelf-asc-heart-warden": {
+  "def": "13633798",
+  "teams": {
+   "casual@k0": "78d8191e",
+   "casual@k5": "9934330c",
+   "casual@k8": "c83b14fc",
+   "normal@k0": "2ad9c023",
+   "normal@k5": "a4ed67e8",
+   "normal@k8": "c2113110"
+  }
+ },
+ "sky-shelf-asc-provost-liesl": {
+  "def": "c92d5134",
+  "teams": {
+   "casual@k0": "3250d2d3",
+   "casual@k5": "894b7b50",
+   "casual@k8": "111718a9",
+   "normal@k0": "fb3704b4",
+   "normal@k5": "678803db",
+   "normal@k8": "4503b698"
+  }
+ },
+ "sky-shelf-asc-root-cutter": {
+  "def": "c796eed5",
+  "teams": {
+   "casual@k0": "f998b25f",
+   "casual@k5": "d20708db",
+   "casual@k8": "8d376104",
+   "normal@k0": "c1e386fc",
+   "normal@k5": "aaaeeb2d",
+   "normal@k8": "777f1d28"
+  }
+ },
+ "sky-shelf-asc-strand": {
+  "def": "815e32d0",
+  "teams": {
+   "casual@k0": "158d4ba3",
+   "casual@k5": "77b966b4",
+   "casual@k8": "aa2504b5",
+   "normal@k0": "09982bfb",
+   "normal@k5": "07ce7ea5",
+   "normal@k8": "aa2504b5"
+  }
+ },
+ "sky-shelf-asc-twin-a": {
+  "def": "fb2b73fe",
+  "teams": {
+   "casual@k0": "4afd127a",
+   "casual@k5": "6b320213",
+   "casual@k8": "7bbed78a",
+   "normal@k0": "9b7fc431",
+   "normal@k5": "3cc7b7b7",
+   "normal@k8": "403f6aa6"
+  }
+ },
+ "sky-shelf-asc-twin-b": {
+  "def": "94dc181d",
+  "teams": {
+   "casual@k0": "08dfdee9",
+   "casual@k5": "f5cbd355",
+   "casual@k8": "81c9dd8e",
+   "normal@k0": "4b2d83be",
+   "normal@k5": "3593b1d1",
+   "normal@k8": "7c7e3164"
+  }
+ },
+ "sky-shelf-cassia": {
+  "def": "864a28b2",
+  "teams": {
+   "casual@k0": "94e44c57",
+   "casual@k5": "83999209",
+   "casual@k8": "aad9525b",
+   "normal@k0": "c97d211e",
+   "normal@k5": "7c8626fa",
+   "normal@k8": "aad9525b"
+  }
+ },
+ "sky-shelf-champion-aurel": {
+  "def": "c8bd2217",
+  "teams": {
+   "casual@k0": "5719f1f9",
+   "casual@k5": "50aa348b",
+   "casual@k8": "a1569bc4",
+   "normal@k0": "6dcd61dc",
+   "normal@k5": "f5d50300",
+   "normal@k8": "a1569bc4"
+  }
+ },
+ "sky-shelf-core-heart-vida": {
+  "def": "7e00f7bb",
+  "teams": {
+   "casual@k0": "9bd1bfb9",
+   "casual@k5": "5dee0b5c",
+   "casual@k8": "db33d1bd",
+   "normal@k0": "df7e75fa",
+   "normal@k5": "270375dc",
+   "normal@k8": "3753b0e7"
+  }
+ },
+ "sky-shelf-core-root-colm": {
+  "def": "f2d6110b",
+  "teams": {
+   "casual@k0": "21cf6e7d",
+   "casual@k5": "0fb833b9",
+   "casual@k8": "88c3366f",
+   "normal@k0": "d264225c",
+   "normal@k5": "c9c6260d",
+   "normal@k8": "cf813161"
+  }
+ },
+ "sky-shelf-core-upper-sten": {
+  "def": "e1d18671",
+  "teams": {
+   "casual@k0": "6acec516",
+   "casual@k5": "516afd49",
+   "casual@k8": "dc47eef4",
+   "normal@k0": "c7b80e4f",
+   "normal@k5": "69c65ec7",
+   "normal@k8": "44a862b8"
+  }
+ },
+ "sky-shelf-council-frida": {
+  "def": "f663e536",
+  "teams": {
+   "casual@k0": "0628fce9",
+   "casual@k5": "10f16dbb",
+   "casual@k8": "f09af02b",
+   "normal@k0": "a3f3ca05",
+   "normal@k5": "3243c57a",
+   "normal@k8": "f09af02b"
+  }
+ },
+ "sky-shelf-council-ruan": {
+  "def": "f3b29e42",
+  "teams": {
+   "casual@k0": "e4a73d6e",
+   "casual@k5": "3bd41ba9",
+   "casual@k8": "ab19e63c",
+   "normal@k0": "a3648a4c",
+   "normal@k5": "3742af78",
+   "normal@k8": "ab19e63c"
+  }
+ },
+ "sky-shelf-council-sabine": {
+  "def": "9cb27c2d",
+  "teams": {
+   "casual@k0": "3ab12a78",
+   "casual@k5": "7ef5873d",
+   "casual@k8": "1b5c933c",
+   "normal@k0": "8b9189fc",
+   "normal@k5": "9bb607e8",
+   "normal@k8": "1b5c933c"
+  }
+ },
+ "sky-shelf-council-tor": {
+  "def": "137cca16",
+  "teams": {
+   "casual@k0": "58d413b3",
+   "casual@k5": "e1256148",
+   "casual@k8": "8502321d",
+   "normal@k0": "5b8350d3",
+   "normal@k5": "fbd25081",
+   "normal@k8": "8502321d"
+  }
+ },
+ "sky-shelf-dom-captain-brask": {
+  "def": "7c568fd9",
+  "teams": {
+   "casual@k0": "fecd46c9",
+   "casual@k5": "e7f853a4",
+   "casual@k8": "2a9d3792",
+   "normal@k0": "130b7784",
+   "normal@k5": "640cdec2",
+   "normal@k8": "56de718b"
+  }
+ },
+ "sky-shelf-dom-crew-hand": {
+  "def": "a7388235",
+  "teams": {
+   "casual@k0": "f99cae3c",
+   "casual@k5": "ce4d28ea",
+   "casual@k8": "4aa36cd7",
+   "normal@k0": "211922cd",
+   "normal@k5": "8086d9f4",
+   "normal@k8": "c8134033"
+  }
+ },
+ "sky-shelf-dom-engine-hand": {
+  "def": "715b5613",
+  "teams": {
+   "casual@k0": "361ae0ad",
+   "casual@k5": "1dc01f8f",
+   "casual@k8": "f64c7883",
+   "normal@k0": "259942a4",
+   "normal@k5": "ec1c4c85",
+   "normal@k8": "1e935fdd"
+  }
+ },
+ "sky-shelf-driftmere-corwen": {
+  "def": "37a2940a",
+  "teams": {
+   "casual@k0": "e746b701",
+   "casual@k5": "95e22e49",
+   "casual@k8": "4cbdcd8d",
+   "normal@k0": "72611e88",
+   "normal@k5": "37d6e679",
+   "normal@k8": "1c73a859"
+  }
+ },
+ "sky-shelf-driftmere-elsie": {
+  "def": "6905c173",
+  "teams": {
+   "casual@k0": "ac32d8dc",
+   "casual@k5": "0f47742a",
+   "casual@k8": "2add5227",
+   "normal@k0": "335bdb1d",
+   "normal@k5": "5cda6a18",
+   "normal@k8": "756862eb"
+  }
+ },
+ "sky-shelf-driftmere-ottoline": {
+  "def": "a590d41d",
+  "teams": {
+   "casual@k0": "6f4c6da8",
+   "casual@k5": "18dd8555",
+   "casual@k8": "18e179bf",
+   "normal@k0": "f224ef31",
+   "normal@k5": "c23782c7",
+   "normal@k8": "73e7a4bf"
+  }
+ },
+ "sky-shelf-falls-jory": {
+  "def": "b7b33eef",
+  "teams": {
+   "casual@k0": "c2b945f4",
+   "casual@k5": "c417e1ca",
+   "casual@k8": "0c98f984",
+   "normal@k0": "a2256f39",
+   "normal@k5": "adf37282",
+   "normal@k8": "3e259068"
+  }
+ },
+ "sky-shelf-falls-orrin": {
+  "def": "f170fcab",
+  "teams": {
+   "casual@k0": "f764e9f0",
+   "casual@k5": "56081577",
+   "casual@k8": "ca027bed",
+   "normal@k0": "9112915f",
+   "normal@k5": "20d1f603",
+   "normal@k8": "f3d14519"
+  }
+ },
+ "sky-shelf-falls-tilde": {
+  "def": "738688da",
+  "teams": {
+   "casual@k0": "3f2c2a98",
+   "casual@k5": "da6b306c",
+   "casual@k8": "dd813c41",
+   "normal@k0": "53fd3083",
+   "normal@k5": "b6346cea",
+   "normal@k8": "0d95f093"
+  }
+ },
+ "sky-shelf-frost-brenna": {
+  "def": "1627c861",
+  "teams": {
+   "casual@k0": "ec49e6da",
+   "casual@k5": "d391e097",
+   "casual@k8": "c1abbeb6",
+   "normal@k0": "20953027",
+   "normal@k5": "65ef62dd",
+   "normal@k8": "bf565288"
+  }
+ },
+ "sky-shelf-frost-kell": {
+  "def": "d4418dc9",
+  "teams": {
+   "casual@k0": "8a2d3449",
+   "casual@k5": "6d986393",
+   "casual@k8": "fd91f427",
+   "normal@k0": "b333b37a",
+   "normal@k5": "5967e951",
+   "normal@k8": "9f145e3f"
+  }
+ },
+ "sky-shelf-frost-ruth-and-rod": {
+  "def": "87de9e0b",
+  "teams": {
+   "casual@k0": "69a79401",
+   "casual@k5": "65049fb8",
+   "casual@k8": "e8ae08d1",
+   "normal@k0": "717201ec",
+   "normal@k5": "eb828e0a",
+   "normal@k8": "4f3878e1"
+  }
+ },
+ "sky-shelf-frost-ysolde": {
+  "def": "751a1de8",
+  "teams": {
+   "casual@k0": "da243ddf",
+   "casual@k5": "9d278fa4",
+   "casual@k8": "872cd99f",
+   "normal@k0": "cb4d6f0c",
+   "normal@k5": "36285c6e",
+   "normal@k8": "c967670d"
+  }
+ },
+ "sky-shelf-hall1-bram": {
+  "def": "479f5f70",
+  "teams": {
+   "casual@k0": "f668e65f",
+   "casual@k5": "f168f826",
+   "casual@k8": "e258ae44",
+   "normal@k0": "605bfd60",
+   "normal@k5": "4dbaa082",
+   "normal@k8": "c9cc5a88"
+  }
+ },
+ "sky-shelf-hall1-tamsin": {
+  "def": "22e17902",
+  "teams": {
+   "casual@k0": "9bec74c2",
+   "casual@k5": "826456b8",
+   "casual@k8": "507e5013",
+   "normal@k0": "7e9e86f1",
+   "normal@k5": "b941c7bc",
+   "normal@k8": "32183101"
+  }
+ },
+ "sky-shelf-hall1-wenna": {
+  "def": "a2e8f99e",
+  "teams": {
+   "casual@k0": "09040c20",
+   "casual@k5": "eae7afd1",
+   "casual@k8": "781efc89",
+   "normal@k0": "377e858b",
+   "normal@k5": "2f4b1ce1",
+   "normal@k8": "3f38f5a7"
+  }
+ },
+ "sky-shelf-hall2-corin": {
+  "def": "20c0495b",
+  "teams": {
+   "casual@k0": "6e3fb593",
+   "casual@k5": "07781ac9",
+   "casual@k8": "ccec41fb",
+   "normal@k0": "90c6d3ec",
+   "normal@k5": "27ad3ca7",
+   "normal@k8": "6e70b7cf"
+  }
+ },
+ "sky-shelf-hall2-dov": {
+  "def": "ac333fe1",
+  "teams": {
+   "casual@k0": "8de88211",
+   "casual@k5": "5b03d64a",
+   "casual@k8": "af239947",
+   "normal@k0": "846e0e66",
+   "normal@k5": "3ef9d9e0",
+   "normal@k8": "a8c37675"
+  }
+ },
+ "sky-shelf-hall2-sabeth": {
+  "def": "9063c7bb",
+  "teams": {
+   "casual@k0": "2023debd",
+   "casual@k5": "2e977d53",
+   "casual@k8": "c2e85a3b",
+   "normal@k0": "ad693d86",
+   "normal@k5": "9f4c8b89",
+   "normal@k8": "7443e5e5"
+  }
+ },
+ "sky-shelf-hall3-nell": {
+  "def": "75c84591",
+  "teams": {
+   "casual@k0": "33dd89c2",
+   "casual@k5": "01b9bce6",
+   "casual@k8": "dc87f41e",
+   "normal@k0": "223de633",
+   "normal@k5": "5413d09a",
+   "normal@k8": "591015ea"
+  }
+ },
+ "sky-shelf-hall3-oskar": {
+  "def": "d718dbc0",
+  "teams": {
+   "casual@k0": "8363d170",
+   "casual@k5": "71c70d64",
+   "casual@k8": "090787ff",
+   "normal@k0": "d3d38f6b",
+   "normal@k5": "86c31b68",
+   "normal@k8": "f0c9d339"
+  }
+ },
+ "sky-shelf-hall3-petra": {
+  "def": "0a32e6b3",
+  "teams": {
+   "casual@k0": "c29abe36",
+   "casual@k5": "3a7d51cf",
+   "casual@k8": "eaa6f43a",
+   "normal@k0": "368bad0d",
+   "normal@k5": "3e365205",
+   "normal@k8": "f2056d28"
+  }
+ },
+ "sky-shelf-hall4-gus-and-fen": {
+  "def": "b621b1e3",
+  "teams": {
+   "casual@k0": "a2c64575",
+   "casual@k5": "1ace59b1",
+   "casual@k8": "5696ce61",
+   "normal@k0": "a93f750c",
+   "normal@k5": "0ed4272f",
+   "normal@k8": "71b03b49"
+  }
+ },
+ "sky-shelf-hall4-ide-and-ola": {
+  "def": "8b20dabd",
+  "teams": {
+   "casual@k0": "88e348a7",
+   "casual@k5": "6fc3e129",
+   "casual@k8": "0ea97ea4",
+   "normal@k0": "99808e22",
+   "normal@k5": "3f03e255",
+   "normal@k8": "1523b400"
+  }
+ },
+ "sky-shelf-hall4-rue-and-hal": {
+  "def": "62ab011f",
+  "teams": {
+   "casual@k0": "53d6420f",
+   "casual@k5": "3a32679b",
+   "casual@k8": "0bb57dcb",
+   "normal@k0": "e5da22a6",
+   "normal@k5": "b60b8663",
+   "normal@k8": "fbb9da13"
+  }
+ },
+ "sky-shelf-hall5-esk": {
+  "def": "ecc67979",
+  "teams": {
+   "casual@k0": "7da4984a",
+   "casual@k5": "093d1d62",
+   "casual@k8": "da9e8eb8",
+   "normal@k0": "d1ee74b5",
+   "normal@k5": "c59855c4",
+   "normal@k8": "d550e734"
+  }
+ },
+ "sky-shelf-hall5-merrow": {
+  "def": "706323a3",
+  "teams": {
+   "casual@k0": "80be8ec3",
+   "casual@k5": "cf7110f8",
+   "casual@k8": "edba5e14",
+   "normal@k0": "448b67a4",
+   "normal@k5": "54f58892",
+   "normal@k8": "927908c4"
+  }
+ },
+ "sky-shelf-hall5-sefa": {
+  "def": "eae52c76",
+  "teams": {
+   "casual@k0": "b6d5ef03",
+   "casual@k5": "08814fc3",
+   "casual@k8": "2754a13d",
+   "normal@k0": "04bd05c2",
+   "normal@k5": "32c92979",
+   "normal@k8": "8ba292cb"
+  }
+ },
+ "sky-shelf-halo-celandine": {
+  "def": "e4a7ac50",
+  "teams": {
+   "casual@k0": "e79b5b42",
+   "casual@k5": "7ea0ab3b",
+   "casual@k8": "f4386d4e",
+   "normal@k0": "f4df5301",
+   "normal@k5": "7eb3873b",
+   "normal@k8": "d301bb18"
+  }
+ },
+ "sky-shelf-kiln-cinder": {
+  "def": "7bd139f8",
+  "teams": {
+   "casual@k0": "9e85deb1",
+   "casual@k5": "e8deab12",
+   "casual@k8": "20f2acc6",
+   "normal@k0": "8fbf1900",
+   "normal@k5": "8d308198",
+   "normal@k8": "7efc90a8"
+  }
+ },
+ "sky-shelf-kiln-ostrom": {
+  "def": "009d822a",
+  "teams": {
+   "casual@k0": "950c85ce",
+   "casual@k5": "11801f5c",
+   "casual@k8": "4a892095",
+   "normal@k0": "51bdbf6f",
+   "normal@k5": "8df255b8",
+   "normal@k8": "03e186a9"
+  }
+ },
+ "sky-shelf-kiln-varn": {
+  "def": "d9dfb2df",
+  "teams": {
+   "casual@k0": "881e62ca",
+   "casual@k5": "c14dd65b",
+   "casual@k8": "dc79e17e",
+   "normal@k0": "9c02698d",
+   "normal@k5": "aaf8b041",
+   "normal@k8": "1a277008"
+  }
+ },
+ "sky-shelf-lattice-gerda": {
+  "def": "1dd617c9",
+  "teams": {
+   "casual@k0": "5e903048",
+   "casual@k5": "312b1ae7",
+   "casual@k8": "6806c6b9",
+   "normal@k0": "66fe2c7d",
+   "normal@k5": "0e40c5fb",
+   "normal@k8": "e12a9bcd"
+  }
+ },
+ "sky-shelf-lee-dusa": {
+  "def": "7fb053e9",
+  "teams": {
+   "casual@k0": "ce489be4",
+   "casual@k5": "6059f3fd",
+   "casual@k8": "3c09f551",
+   "normal@k0": "be8401a1",
+   "normal@k5": "d9d237af",
+   "normal@k8": "1a044209"
+  }
+ },
+ "sky-shelf-lee-harl": {
+  "def": "08dfab87",
+  "teams": {
+   "casual@k0": "7a843ec7",
+   "casual@k5": "cfb4247a",
+   "casual@k8": "e2016cbc",
+   "normal@k0": "2da5702a",
+   "normal@k5": "a0de27de",
+   "normal@k8": "f8170d3c"
+  }
+ },
+ "sky-shelf-lee-saffi": {
+  "def": "c64bc62a",
+  "teams": {
+   "casual@k0": "f992c39e",
+   "casual@k5": "08d47ce6",
+   "casual@k8": "767a0b22",
+   "normal@k0": "df767049",
+   "normal@k5": "732a795a",
+   "normal@k8": "630cf1f2"
+  }
+ },
+ "sky-shelf-master-aldo": {
+  "def": "17896095",
+  "teams": {
+   "casual@k0": "81bb7f93",
+   "casual@k5": "b57c33f6",
+   "casual@k8": "e150212d",
+   "normal@k0": "fefddcc9",
+   "normal@k5": "cbe1961c",
+   "normal@k8": "2ccb0f76"
+  }
+ },
+ "sky-shelf-master-ilka": {
+  "def": "0e469679",
+  "teams": {
+   "casual@k0": "6e257c07",
+   "casual@k5": "ce9e1e88",
+   "casual@k8": "bffe1ab5",
+   "normal@k0": "80e50a26",
+   "normal@k5": "6b6f97f3",
+   "normal@k8": "986d51de"
+  }
+ },
+ "sky-shelf-master-marit": {
+  "def": "6f6bb371",
+  "teams": {
+   "casual@k0": "bacf6da3",
+   "casual@k5": "3a58e7cc",
+   "casual@k8": "c031025e",
+   "normal@k0": "870809ba",
+   "normal@k5": "5aaacecc",
+   "normal@k8": "24a5ea77"
+  }
+ },
+ "sky-shelf-master-orla": {
+  "def": "f0b3c22a",
+  "teams": {
+   "casual@k0": "f85968df",
+   "casual@k5": "256577fd",
+   "casual@k8": "c75c926c",
+   "normal@k0": "a407e292",
+   "normal@k5": "df07bb1c",
+   "normal@k8": "6db1df29"
+  }
+ },
+ "sky-shelf-master-wyn": {
+  "def": "4e85cd2f",
+  "teams": {
+   "casual@k0": "79bdf40e",
+   "casual@k5": "2856b5f6",
+   "casual@k8": "2d22761e",
+   "normal@k0": "1f5ff37a",
+   "normal@k5": "c983b8d5",
+   "normal@k8": "4dc76abb"
+  }
+ },
+ "sky-shelf-meadow-aster": {
+  "def": "dfdebf27",
+  "teams": {
+   "casual@k0": "390b8982",
+   "casual@k5": "59128049",
+   "casual@k8": "44598e7c",
+   "normal@k0": "a9e5f0eb",
+   "normal@k5": "83e90675",
+   "normal@k8": "c338423a"
+  }
+ },
+ "sky-shelf-meadow-garrick": {
+  "def": "6f093653",
+  "teams": {
+   "casual@k0": "2427b42b",
+   "casual@k5": "0893eb45",
+   "casual@k8": "56f98d48",
+   "normal@k0": "540c57de",
+   "normal@k5": "baf53199",
+   "normal@k8": "4128f7ee"
+  }
+ },
+ "sky-shelf-meadow-hollin": {
+  "def": "c80779bc",
+  "teams": {
+   "casual@k0": "17593abc",
+   "casual@k5": "e9a3e881",
+   "casual@k8": "44acf0fa",
+   "normal@k0": "c281f0b3",
+   "normal@k5": "6b86f45f",
+   "normal@k8": "a61a8cb2"
+  }
+ },
+ "sky-shelf-meadow-lark": {
+  "def": "99567a0e",
+  "teams": {
+   "casual@k0": "e8a4e3c5",
+   "casual@k5": "feb00491",
+   "casual@k8": "eaa8adfb",
+   "normal@k0": "d2ecbe94",
+   "normal@k5": "5506b943",
+   "normal@k8": "49dd3b0f"
+  }
+ },
+ "sky-shelf-meadow-quill": {
+  "def": "25ce9503",
+  "teams": {
+   "casual@k0": "d75371b4",
+   "casual@k5": "2234a423",
+   "casual@k8": "21ce514e",
+   "normal@k0": "a4cc2c57",
+   "normal@k5": "4f862085",
+   "normal@k8": "5a2578ae"
+  }
+ },
+ "sky-shelf-meadow-tobin": {
+  "def": "d29a837c",
+  "teams": {
+   "casual@k0": "a61c8b77",
+   "casual@k5": "4c1733af",
+   "casual@k8": "b752b389",
+   "normal@k0": "923c2da8",
+   "normal@k5": "c57f370d",
+   "normal@k8": "8612f793"
+  }
+ },
+ "sky-shelf-meadow-wynne": {
+  "def": "660698ff",
+  "teams": {
+   "casual@k0": "fc6647d0",
+   "casual@k5": "f0f70421",
+   "casual@k8": "609a1bf1",
+   "normal@k0": "43cb9dbb",
+   "normal@k5": "9a2da9cb",
+   "normal@k8": "c186f9e3"
+  }
+ },
+ "sky-shelf-orchard-fenn": {
+  "def": "440125c4",
+  "teams": {
+   "casual@k0": "038407e7",
+   "casual@k5": "fc66715f",
+   "casual@k8": "0b30a6e5",
+   "normal@k0": "26fc0050",
+   "normal@k5": "ea4733b5",
+   "normal@k8": "fd47524f"
+  }
+ },
+ "sky-shelf-orchard-ivy": {
+  "def": "3caf4a4d",
+  "teams": {
+   "casual@k0": "28d57e0b",
+   "casual@k5": "fb82d1db",
+   "casual@k8": "fe051856",
+   "normal@k0": "f079ec5a",
+   "normal@k5": "7d13d39f",
+   "normal@k8": "7643b2ac"
+  }
+ },
+ "sky-shelf-orchard-moss": {
+  "def": "f557d306",
+  "teams": {
+   "casual@k0": "6a7505db",
+   "casual@k5": "65f1b89f",
+   "casual@k8": "65cc2ac3",
+   "normal@k0": "7f9a31e4",
+   "normal@k5": "8808b767",
+   "normal@k8": "a9f5a53b"
+  }
+ },
+ "sky-shelf-orchard-pip-and-pell": {
+  "def": "3a6c8496",
+  "teams": {
+   "casual@k0": "7d4f88bb",
+   "casual@k5": "02338eae",
+   "casual@k8": "8eaa80dd",
+   "normal@k0": "7f510768",
+   "normal@k5": "60d5e23c",
+   "normal@k8": "9a49433d"
+  }
+ },
+ "sky-shelf-rig-boss": {
+  "def": "1e07bf93",
+  "teams": {
+   "casual@k0": "121e0ecb",
+   "casual@k5": "53a381bc",
+   "casual@k8": "c3d592f4",
+   "normal@k0": "b8714875",
+   "normal@k5": "cfe0a677",
+   "normal@k8": "cd1b63b1"
+  }
+ },
+ "sky-shelf-shatter-alder": {
+  "def": "31a1af0b",
+  "teams": {
+   "casual@k0": "8a450ee5",
+   "casual@k5": "f1a4e73f",
+   "casual@k8": "bc56dece",
+   "normal@k0": "6de1ee86",
+   "normal@k5": "6dce9799",
+   "normal@k8": "429be826"
+  }
+ },
+ "sky-shelf-shatter-bastian": {
+  "def": "6cc2479f",
+  "teams": {
+   "casual@k0": "7ff41e9e",
+   "casual@k5": "2e63babd",
+   "casual@k8": "edd58d34",
+   "normal@k0": "3098d947",
+   "normal@k5": "d92795a5",
+   "normal@k8": "0cdaa416"
+  }
+ },
+ "sky-shelf-shatter-noor": {
+  "def": "da8b482d",
+  "teams": {
+   "casual@k0": "374dd95e",
+   "casual@k5": "f38a58fd",
+   "casual@k8": "4e785fad",
+   "normal@k0": "91b245f7",
+   "normal@k5": "ad8918a3",
+   "normal@k8": "c7cff341"
+  }
+ },
+ "sky-shelf-trial-mindforge": {
+  "def": "c1de9a0b",
+  "teams": {
+   "casual@k0": "0e17d00f",
+   "casual@k5": "b881f661",
+   "casual@k8": "31e6a645",
+   "normal@k0": "e90a8020",
+   "normal@k5": "448e3267",
+   "normal@k8": "6bdb7887"
+  }
+ },
+ "sky-shelf-trial-starstone": {
+  "def": "8ce76e33",
+  "teams": {
+   "casual@k0": "ba9e2ea8",
+   "casual@k5": "ab760169",
+   "casual@k8": "f96cfd13",
+   "normal@k0": "218e0281",
+   "normal@k5": "82f64693",
+   "normal@k8": "edbc6fa7"
+  }
+ },
+ "sky-shelf-trial-twinstep": {
+  "def": "ff509bf2",
+  "teams": {
+   "casual@k0": "2b056971",
+   "casual@k5": "c0bf7e98",
+   "casual@k8": "e38575e5",
+   "normal@k0": "c886e660",
+   "normal@k5": "f25099a2",
+   "normal@k8": "427b4a05"
+  }
+ },
+ "sky-shelf-trial-updraft": {
+  "def": "5280f6f7",
+  "teams": {
+   "casual@k0": "2f41ac71",
+   "casual@k5": "fdf4bd01",
+   "casual@k8": "fcb723b0",
+   "normal@k0": "0550fbf4",
+   "normal@k5": "0f86cb91",
+   "normal@k8": "feffc524"
+  }
+ },
+ "sky-shelf-trial-wyrmrest": {
+  "def": "0b0627e1",
+  "teams": {
+   "casual@k0": "64345767",
+   "casual@k5": "52c5f65f",
+   "casual@k8": "a962d869",
+   "normal@k0": "5560b896",
+   "normal@k5": "9f3d6d4f",
+   "normal@k8": "dc804b63"
+  }
+ },
+ "sky-shelf-undershore-maeve": {
+  "def": "876ab93d",
+  "teams": {
+   "casual@k0": "01f78a15",
+   "casual@k5": "07629674",
+   "casual@k8": "83b9aaf5",
+   "normal@k0": "5e7ea000",
+   "normal@k5": "49f36480",
+   "normal@k8": "fada3c09"
+  }
+ },
+ "starwell-canyon-hermit": {
+  "def": "471d9671",
+  "teams": {
+   "casual@k0": "f52b3fd8",
+   "casual@k2": "f1adcf16",
+   "casual@k8": "5194ff30",
+   "normal@k0": "94313ac7",
+   "normal@k2": "4ce94efe",
+   "normal@k8": "9549938a"
+  }
+ },
+ "starwell-canyon-ledge-runner": {
+  "def": "0d5ffff8",
+  "teams": {
+   "casual@k0": "7e98b302",
+   "casual@k2": "a59b0a48",
+   "casual@k8": "532f2742",
+   "normal@k0": "9debf7af",
+   "normal@k2": "4b3fbf6c",
+   "normal@k8": "bb9959b8"
+  }
+ },
+ "starwell-canyonmouth-climber": {
+  "def": "1fc136c7",
+  "teams": {
+   "casual@k0": "3ce37578",
+   "casual@k2": "ea213511",
+   "casual@k8": "533599ec",
+   "normal@k0": "b410d76f",
+   "normal@k2": "c733b08f",
+   "normal@k8": "7714f594"
+  }
+ },
+ "starwell-canyonmouth-mason": {
+  "def": "55e6e853",
+  "teams": {
+   "casual@k0": "9318d5a6",
+   "casual@k2": "6962c3cb",
+   "casual@k8": "774b0206",
+   "normal@k0": "97fa450d",
+   "normal@k2": "13810b3b",
+   "normal@k8": "861d6420"
+  }
+ },
+ "starwell-canyonmouth-master": {
+  "def": "af66fac1",
+  "teams": {
+   "casual@k0": "9cad325f",
+   "casual@k2": "e3ded605",
+   "casual@k8": "aab09bb9",
+   "normal@k0": "0f3b6454",
+   "normal@k2": "cc420ff7",
+   "normal@k8": "bcc450e8"
+  }
+ },
+ "starwell-canyonmouth-rockhound": {
+  "def": "e02e752b",
+  "teams": {
+   "casual@k0": "d4c3651d",
+   "casual@k2": "173789cd",
+   "casual@k8": "65bb0cee",
+   "normal@k0": "b304013e",
+   "normal@k2": "340445cd",
+   "normal@k8": "f44862fa"
+  }
+ },
+ "starwell-canyonmouth-rope-hand": {
+  "def": "10be4fc1",
+  "teams": {
+   "casual@k0": "c915ff03",
+   "casual@k2": "de95f834",
+   "casual@k8": "52d51dc6",
+   "normal@k0": "43684a62",
+   "normal@k2": "1483e308",
+   "normal@k8": "75e106c8"
+  }
+ },
+ "starwell-canyonmouth-wallguard": {
+  "def": "66018801",
+  "teams": {
+   "casual@k0": "1bcc305d",
+   "casual@k2": "b963d586",
+   "casual@k8": "f3c25127",
+   "normal@k0": "83fe3c60",
+   "normal@k2": "db6ddb90",
+   "normal@k8": "15cd0759"
+  }
+ },
+ "starwell-champion": {
+  "def": "187aea1e",
+  "teams": {
+   "casual@k0": "ebc69bcc",
+   "casual@k2": "8ccc12bf",
+   "casual@k8": "d040cd15",
+   "normal@k0": "ba77f1a5",
+   "normal@k2": "b53da999",
+   "normal@k8": "d040cd15"
+  }
+ },
+ "starwell-claim-boss-moreno": {
+  "def": "8d721a91",
+  "teams": {
+   "casual@k0": "93160c3e",
+   "casual@k2": "32adcfbf",
+   "casual@k8": "585c6e47",
+   "normal@k0": "c4ae44aa",
+   "normal@k2": "cf13efeb",
+   "normal@k8": "585c6e47"
+  }
+ },
+ "starwell-claim-digger-corrie": {
+  "def": "1d12df32",
+  "teams": {
+   "casual@k0": "f73160ca",
+   "casual@k2": "41e5637b",
+   "casual@k8": "9201c354",
+   "normal@k0": "755b5409",
+   "normal@k2": "b4eb611d",
+   "normal@k8": "46370bce"
+  }
+ },
+ "starwell-claim-digger-haska": {
+  "def": "0af319ba",
+  "teams": {
+   "casual@k0": "077e19a7",
+   "casual@k2": "96237e2d",
+   "casual@k8": "39bc152d",
+   "normal@k0": "089c33c8",
+   "normal@k2": "d4bb2b5f",
+   "normal@k8": "4ec9d31b"
+  }
+ },
+ "starwell-claim-digger-hosk": {
+  "def": "39c1eea7",
+  "teams": {
+   "casual@k0": "4286eab3",
+   "casual@k2": "d02d767d",
+   "casual@k8": "da3765f0",
+   "normal@k0": "0207160c",
+   "normal@k2": "0decc5df",
+   "normal@k8": "071f8896"
+  }
+ },
+ "starwell-claim-digger-lusk": {
+  "def": "61e6fcb6",
+  "teams": {
+   "casual@k0": "dd9f6a73",
+   "casual@k2": "ff048328",
+   "casual@k8": "8e2bf8c4",
+   "normal@k0": "809c5fbc",
+   "normal@k2": "a265c372",
+   "normal@k8": "bdf30e7c"
+  }
+ },
+ "starwell-claim-digger-mabb": {
+  "def": "dfe475b9",
+  "teams": {
+   "casual@k0": "72bfb018",
+   "casual@k2": "f03d4d92",
+   "casual@k8": "1f1bb041",
+   "normal@k0": "a39d01fb",
+   "normal@k2": "e4ad80b6",
+   "normal@k8": "d0622777"
+  }
+ },
+ "starwell-claim-digger-petra": {
+  "def": "16b071ff",
+  "teams": {
+   "casual@k0": "5ce34d40",
+   "casual@k2": "f347fddd",
+   "casual@k8": "c80fc6ac",
+   "normal@k0": "f4f4b397",
+   "normal@k2": "2eb17de3",
+   "normal@k8": "11be1a5c"
+  }
+ },
+ "starwell-claim-digger-venna": {
+  "def": "75dbff81",
+  "teams": {
+   "casual@k0": "7d3de118",
+   "casual@k2": "275397a9",
+   "casual@k8": "58b6d7ef",
+   "normal@k0": "4ae913f9",
+   "normal@k2": "85780aeb",
+   "normal@k8": "5f4edb5d"
+  }
+ },
+ "starwell-claim-foreman-dace": {
+  "def": "ee0b8021",
+  "teams": {
+   "casual@k0": "c304e0eb",
+   "casual@k2": "966ad063",
+   "casual@k8": "4052732a",
+   "normal@k0": "73590ddd",
+   "normal@k2": "484dcb78",
+   "normal@k8": "108b4ddb"
+  }
+ },
+ "starwell-claim-foreman-rusk": {
+  "def": "277c1529",
+  "teams": {
+   "casual@k0": "a29637ff",
+   "casual@k2": "9cec5ebb",
+   "casual@k8": "fda3d3bd",
+   "normal@k0": "8daacfbf",
+   "normal@k2": "e8195727",
+   "normal@k8": "5565c2a0"
+  }
+ },
+ "starwell-claim-hauler-tib": {
+  "def": "ad784970",
+  "teams": {
+   "casual@k0": "e9d28acd",
+   "casual@k2": "01a1b4e5",
+   "casual@k8": "5a523f33",
+   "normal@k0": "36307f6c",
+   "normal@k2": "d6e1f72f",
+   "normal@k8": "ad4433b9"
+  }
+ },
+ "starwell-claim-runner-vik": {
+  "def": "f0b4976d",
+  "teams": {
+   "casual@k0": "280cb652",
+   "casual@k2": "22f6a72c",
+   "casual@k8": "800f6202",
+   "normal@k0": "1c3e5663",
+   "normal@k2": "ef5b4696",
+   "normal@k8": "ff95b756"
+  }
+ },
+ "starwell-claim-surveyor-brin": {
+  "def": "b942d166",
+  "teams": {
+   "casual@k0": "3bf19e8b",
+   "casual@k2": "f61bb084",
+   "casual@k8": "eebe8966",
+   "normal@k0": "2d59fc06",
+   "normal@k2": "dab4f780",
+   "normal@k8": "3ba5de7a"
+  }
+ },
+ "starwell-coast-beachcomber": {
+  "def": "8ce3861d",
+  "teams": {
+   "casual@k0": "535dcbe3",
+   "casual@k2": "e626c255",
+   "casual@k8": "ca950909",
+   "normal@k0": "d34a50b2",
+   "normal@k2": "016c4641",
+   "normal@k8": "01c55e29"
+  }
+ },
+ "starwell-coast-reed-cutter": {
+  "def": "70074cae",
+  "teams": {
+   "casual@k0": "72645dc0",
+   "casual@k2": "1f17f717",
+   "casual@k8": "7022ecf0",
+   "normal@k0": "c0b8b2d3",
+   "normal@k2": "23b3d1bd",
+   "normal@k8": "ce26514a"
+  }
+ },
+ "starwell-coast-shore-fisher": {
+  "def": "47bdfd2f",
+  "teams": {
+   "casual@k0": "86dc5ce0",
+   "casual@k2": "0203c875",
+   "casual@k8": "1b8a2b17",
+   "normal@k0": "0390f123",
+   "normal@k2": "11aeff2d",
+   "normal@k8": "5a5754a9"
+  }
+ },
+ "starwell-council-mirage": {
+  "def": "635b2f0a",
+  "teams": {
+   "casual@k0": "05c53429",
+   "casual@k2": "64865dd8",
+   "casual@k8": "0b48ae2b",
+   "normal@k0": "a7dbbcbf",
+   "normal@k2": "c400861a",
+   "normal@k8": "0b48ae2b"
+  }
+ },
+ "starwell-council-oasis": {
+  "def": "b4315575",
+  "teams": {
+   "casual@k0": "3658dbf0",
+   "casual@k2": "11d5509f",
+   "casual@k8": "5674bc26",
+   "normal@k0": "34f18024",
+   "normal@k2": "6895c9e6",
+   "normal@k8": "5674bc26"
+  }
+ },
+ "starwell-council-sandwright": {
+  "def": "c3b0a317",
+  "teams": {
+   "casual@k0": "2911e047",
+   "casual@k2": "60116a9c",
+   "casual@k8": "86f6fed6",
+   "normal@k0": "5ebf4bf1",
+   "normal@k2": "92e7fdaa",
+   "normal@k8": "86f6fed6"
+  }
+ },
+ "starwell-council-stormcaller": {
+  "def": "96180859",
+  "teams": {
+   "casual@k0": "eb64c0a2",
+   "casual@k2": "2dedff6a",
+   "casual@k8": "a29c6906",
+   "normal@k0": "b95934fa",
+   "normal@k2": "12bab477",
+   "normal@k8": "a29c6906"
+  }
+ },
+ "starwell-dunes-oasis-angler": {
+  "def": "8d51f731",
+  "teams": {
+   "casual@k0": "388b328d",
+   "casual@k2": "904727e4",
+   "casual@k8": "43caf7cf",
+   "normal@k0": "a0af7be8",
+   "normal@k2": "86eec2d4",
+   "normal@k8": "2c1b0d1b"
+  }
+ },
+ "starwell-dunes-runner": {
+  "def": "ca9c928a",
+  "teams": {
+   "casual@k0": "046d5608",
+   "casual@k2": "1a073be3",
+   "casual@k8": "a5632cdd",
+   "normal@k0": "daef19d3",
+   "normal@k2": "5ff117dd",
+   "normal@k8": "94a0699b"
+  }
+ },
+ "starwell-dunes-sand-skier": {
+  "def": "795e37ea",
+  "teams": {
+   "casual@k0": "d398f097",
+   "casual@k2": "7a7309af",
+   "casual@k8": "6ee3d869",
+   "normal@k0": "9edee6d6",
+   "normal@k2": "3dd41411",
+   "normal@k8": "32919693"
+  }
+ },
+ "starwell-ember-ash-walker": {
+  "def": "30b08093",
+  "teams": {
+   "casual@k0": "7a27cdec",
+   "casual@k2": "0311e3cb",
+   "casual@k8": "cbb519e5",
+   "normal@k0": "31821fad",
+   "normal@k2": "20344d0f",
+   "normal@k8": "0bba5ce9"
+  }
+ },
+ "starwell-ember-ashwalker": {
+  "def": "a26934f3",
+  "teams": {
+   "casual@k0": "ebe673ba",
+   "casual@k2": "3f446c83",
+   "casual@k8": "1fe64241",
+   "normal@k0": "d52f4313",
+   "normal@k2": "6e55259f",
+   "normal@k8": "8572c14f"
+  }
+ },
+ "starwell-ember-cinderrunner": {
+  "def": "6d1de592",
+  "teams": {
+   "casual@k0": "ec962f35",
+   "casual@k2": "f7f93ed8",
+   "casual@k8": "9f827997",
+   "normal@k0": "8a4e7c36",
+   "normal@k2": "9b506272",
+   "normal@k8": "e659b453"
+  }
+ },
+ "starwell-ember-kiln-worker": {
+  "def": "511cff4e",
+  "teams": {
+   "casual@k0": "338da55a",
+   "casual@k2": "75a0774d",
+   "casual@k8": "8f58067c",
+   "normal@k0": "dc8bc5df",
+   "normal@k2": "ffe43b0d",
+   "normal@k8": "160fdc6c"
+  }
+ },
+ "starwell-ember-kilnhand": {
+  "def": "fe131279",
+  "teams": {
+   "casual@k0": "5278de87",
+   "casual@k2": "84165c13",
+   "casual@k8": "12a83ba1",
+   "normal@k0": "1cf7686c",
+   "normal@k2": "31e23947",
+   "normal@k8": "1679f551"
+  }
+ },
+ "starwell-ember-master": {
+  "def": "fbbb101b",
+  "teams": {
+   "casual@k0": "eb14e833",
+   "casual@k2": "3935c7af",
+   "casual@k8": "bd92bcbc",
+   "normal@k0": "0093d945",
+   "normal@k2": "3e588534",
+   "normal@k8": "e186c751"
+  }
+ },
+ "starwell-fogwharf-dockhand": {
+  "def": "f857cc58",
+  "teams": {
+   "casual@k0": "d1a104dd",
+   "casual@k2": "a4df96d6",
+   "casual@k8": "6ed70020",
+   "normal@k0": "7a30539c",
+   "normal@k2": "50bde144",
+   "normal@k8": "2f371856"
+  }
+ },
+ "starwell-fogwharf-fisher": {
+  "def": "1c5885ff",
+  "teams": {
+   "casual@k0": "d8208f12",
+   "casual@k2": "84532a8c",
+   "casual@k8": "bc94df20",
+   "normal@k0": "b56cc7e1",
+   "normal@k2": "59ce5e5a",
+   "normal@k8": "45d16f2a"
+  }
+ },
+ "starwell-fogwharf-master": {
+  "def": "48a9835d",
+  "teams": {
+   "casual@k0": "f5db08ec",
+   "casual@k2": "450fe102",
+   "casual@k8": "82bd69b9",
+   "normal@k0": "762a1763",
+   "normal@k2": "c317c1c7",
+   "normal@k8": "2a7b9dc8"
+  }
+ },
+ "starwell-fogwharf-netmender": {
+  "def": "390846a1",
+  "teams": {
+   "casual@k0": "3b40799f",
+   "casual@k2": "a5fe70b3",
+   "casual@k8": "8a74912f",
+   "normal@k0": "4473269a",
+   "normal@k2": "f88b9f17",
+   "normal@k8": "66c6db57"
+  }
+ },
+ "starwell-fogwharf-pilot": {
+  "def": "498ff2a7",
+  "teams": {
+   "casual@k0": "af5f3f05",
+   "casual@k2": "fc32fd16",
+   "casual@k8": "b7c0d517",
+   "normal@k0": "1a88427a",
+   "normal@k2": "530d7f1a",
+   "normal@k8": "8496be09"
+  }
+ },
+ "starwell-fogwharf-sailor": {
+  "def": "9f730c0e",
+  "teams": {
+   "casual@k0": "363a3ef5",
+   "casual@k2": "560ceb6a",
+   "casual@k8": "dcc45d31",
+   "normal@k0": "735ad41e",
+   "normal@k2": "3e40c1b4",
+   "normal@k8": "75d91fe9"
+  }
+ },
+ "starwell-forest-bark-reader": {
+  "def": "d1e104e7",
+  "teams": {
+   "casual@k0": "e88771e6",
+   "casual@k2": "b8214802",
+   "casual@k8": "02c83059",
+   "normal@k0": "78efc3d7",
+   "normal@k2": "f089e344",
+   "normal@k8": "dac673d7"
+  }
+ },
+ "starwell-forest-ranger": {
+  "def": "de863514",
+  "teams": {
+   "casual@k0": "c8e3ec35",
+   "casual@k2": "66f95ed7",
+   "casual@k8": "be6c1f43",
+   "normal@k0": "e8f07510",
+   "normal@k2": "2e074f87",
+   "normal@k8": "671f76b9"
+  }
+ },
+ "starwell-forest-river-poler": {
+  "def": "5538e0f2",
+  "teams": {
+   "casual@k0": "a8d60a92",
+   "casual@k2": "8baf339c",
+   "casual@k8": "c1bedf1b",
+   "normal@k0": "70fd8755",
+   "normal@k2": "ec5411ee",
+   "normal@k8": "2e5093b7"
+  }
+ },
+ "starwell-grassreach-drover": {
+  "def": "660a6d00",
+  "teams": {
+   "casual@k0": "10b9dfdc",
+   "casual@k2": "cbe7ae88",
+   "casual@k8": "a388220f",
+   "normal@k0": "bd8be145",
+   "normal@k2": "01aeb794",
+   "normal@k8": "fca80c1f"
+  }
+ },
+ "starwell-grassreach-lamp-apprentice": {
+  "def": "2e832753",
+  "teams": {
+   "casual@k0": "51165f34",
+   "casual@k2": "af3a360e",
+   "casual@k8": "b0077368",
+   "normal@k0": "32694643",
+   "normal@k2": "1ee871fa",
+   "normal@k8": "253c0d08"
+  }
+ },
+ "starwell-grassreach-master": {
+  "def": "3eb2a51d",
+  "teams": {
+   "casual@k0": "697d20d6",
+   "casual@k2": "4c5c3423",
+   "casual@k8": "9d0ef328",
+   "normal@k0": "80e79496",
+   "normal@k2": "1b8cbd78",
+   "normal@k8": "6549592b"
+  }
+ },
+ "starwell-grassreach-pacer": {
+  "def": "c8da0c1b",
+  "teams": {
+   "casual@k0": "d7532d2c",
+   "casual@k2": "23fc42d0",
+   "casual@k8": "d3896467",
+   "normal@k0": "41343991",
+   "normal@k2": "c072ea72",
+   "normal@k8": "dddc6691"
+  }
+ },
+ "starwell-grassreach-sundial": {
+  "def": "13a80bee",
+  "teams": {
+   "casual@k0": "f935a1a5",
+   "casual@k2": "0e0e556c",
+   "casual@k8": "a03f05ec",
+   "normal@k0": "5f533cce",
+   "normal@k2": "795156a0",
+   "normal@k8": "3373f3dc"
+  }
+ },
+ "starwell-grassreach-timekeeper": {
+  "def": "08e80dd0",
+  "teams": {
+   "casual@k0": "16a596de",
+   "casual@k2": "94b92e11",
+   "casual@k8": "a4848711",
+   "normal@k0": "f6d93a45",
+   "normal@k2": "5fee0ae5",
+   "normal@k8": "d6f85c29"
+  }
+ },
+ "starwell-nightwatch-master": {
+  "def": "fb20b9dd",
+  "teams": {
+   "casual@k0": "1dc63abe",
+   "casual@k2": "08645752",
+   "casual@k8": "c651859d",
+   "normal@k0": "5ce3d7d6",
+   "normal@k2": "9b61b6c5",
+   "normal@k8": "7f868564"
+  }
+ },
+ "starwell-nightwatch-sentry": {
+  "def": "a2d6fab1",
+  "teams": {
+   "casual@k0": "104a27b8",
+   "casual@k2": "2ba4689e",
+   "casual@k8": "b99c3dc1",
+   "normal@k0": "0845c333",
+   "normal@k2": "df5303a0",
+   "normal@k8": "56f6465d"
+  }
+ },
+ "starwell-nightwatch-snuffer": {
+  "def": "326aef0c",
+  "teams": {
+   "casual@k0": "02b09528",
+   "casual@k2": "6e4fb28d",
+   "casual@k8": "f07b0759",
+   "normal@k0": "78ff642d",
+   "normal@k2": "115cff6b",
+   "normal@k8": "747efc67"
+  }
+ },
+ "starwell-nightwatch-watcher": {
+  "def": "9ac92a22",
+  "teams": {
+   "casual@k0": "459ee5b6",
+   "casual@k2": "b4c88d83",
+   "casual@k8": "869b040c",
+   "normal@k0": "6643eff9",
+   "normal@k2": "9dcb383d",
+   "normal@k8": "eccde35a"
+  }
+ },
+ "starwell-oasis-caravan-kid": {
+  "def": "09c98680",
+  "teams": {
+   "casual@k0": "2843f794",
+   "casual@k2": "62bf42d9",
+   "casual@k8": "d677c242",
+   "normal@k0": "cf2b0fa9",
+   "normal@k2": "1df1233d",
+   "normal@k8": "19f494fc"
+  }
+ },
+ "starwell-oasis-well-tender": {
+  "def": "60db411b",
+  "teams": {
+   "casual@k0": "78817160",
+   "casual@k2": "0ce47e23",
+   "casual@k8": "d251d3ab",
+   "normal@k0": "9e4ee237",
+   "normal@k2": "f7427d7b",
+   "normal@k8": "891a305f"
+  }
+ },
+ "starwell-observatory-archivist": {
+  "def": "b3b804ec",
+  "teams": {
+   "casual@k0": "2a46b1de",
+   "casual@k2": "63a509d0",
+   "casual@k8": "033b6fc7",
+   "normal@k0": "60adacb2",
+   "normal@k2": "f62dd885",
+   "normal@k8": "0a2d59c6"
+  }
+ },
+ "starwell-observatory-astronomer": {
+  "def": "19281967",
+  "teams": {
+   "casual@k0": "2a565eba",
+   "casual@k2": "07a39dea",
+   "casual@k8": "bb090148",
+   "normal@k0": "b291da18",
+   "normal@k2": "b51829e9",
+   "normal@k8": "3c76c433"
+  }
+ },
+ "starwell-observatory-tomb-recorder": {
+  "def": "d4b9c085",
+  "teams": {
+   "casual@k0": "c19d50a2",
+   "casual@k2": "d35b9a38",
+   "casual@k8": "2ef1efe8",
+   "normal@k0": "6526d95e",
+   "normal@k2": "0ed39f0e",
+   "normal@k8": "59d3f6fb"
+  }
+ },
+ "starwell-range-ridge-climber": {
+  "def": "252f6e96",
+  "teams": {
+   "casual@k0": "46e1af9a",
+   "casual@k2": "cb4cd179",
+   "casual@k8": "91c2e0b0",
+   "normal@k0": "0a5ec263",
+   "normal@k2": "9c7a3fc5",
+   "normal@k8": "dee58844"
+  }
+ },
+ "starwell-range-snow-walker": {
+  "def": "265c2f03",
+  "teams": {
+   "casual@k0": "7e1d835e",
+   "casual@k2": "8b239107",
+   "casual@k8": "8dc3fb21",
+   "normal@k0": "a8f515c7",
+   "normal@k2": "590778bb",
+   "normal@k8": "d2e529e7"
+  }
+ },
+ "starwell-rival-cassia-arrival": {
+  "def": "2289db9b",
+  "teams": {
+   "casual@k0": "98dd185c",
+   "casual@k2": "83d2bda9",
+   "casual@k8": "e81db8d1",
+   "normal@k0": "a872f935",
+   "normal@k2": "468596bd",
+   "normal@k8": "e81db8d1"
+  }
+ },
+ "starwell-rival-cassia-mid": {
+  "def": "6087f5be",
+  "teams": {
+   "casual@k0": "2bda7444",
+   "casual@k2": "a7d345a2",
+   "casual@k8": "20d3fef2",
+   "normal@k0": "8a4b4221",
+   "normal@k2": "1036b9dc",
+   "normal@k8": "20d3fef2"
+  }
+ },
+ "starwell-rival-cassia-preChampionship": {
+  "def": "ba687bdb",
+  "teams": {
+   "casual@k0": "a8d5cc65",
+   "casual@k2": "c071803d",
+   "casual@k8": "da779784",
+   "normal@k0": "4638d182",
+   "normal@k2": "5283d8dd",
+   "normal@k8": "da779784"
+  }
+ },
+ "starwell-rival-kasimir-arrival": {
+  "def": "fb5145ba",
+  "teams": {
+   "casual@k0": "a1879df2",
+   "casual@k2": "0d893664",
+   "casual@k8": "8a48569b",
+   "normal@k0": "726da279",
+   "normal@k2": "4791661e",
+   "normal@k8": "8a48569b"
+  }
+ },
+ "starwell-rival-kasimir-mid": {
+  "def": "652e0b4b",
+  "teams": {
+   "casual@k0": "ad2b1e53",
+   "casual@k2": "06f09fa8",
+   "casual@k8": "48e40fae",
+   "normal@k0": "0c22ce66",
+   "normal@k2": "228ab5e8",
+   "normal@k8": "48e40fae"
+  }
+ },
+ "starwell-rival-kasimir-preChampionship": {
+  "def": "c64071de",
+  "teams": {
+   "casual@k0": "15e3126f",
+   "casual@k2": "53191c42",
+   "casual@k8": "246cab1c",
+   "normal@k0": "1bce1db7",
+   "normal@k2": "ed1f540c",
+   "normal@k8": "246cab1c"
+  }
+ },
+ "starwell-rival-nadia-arrival": {
+  "def": "1876830a",
+  "teams": {
+   "casual@k0": "46bc5ae9",
+   "casual@k2": "b6b712e7",
+   "casual@k8": "ab0731ec",
+   "normal@k0": "6adf22d4",
+   "normal@k2": "0c07b1c9",
+   "normal@k8": "ab0731ec"
+  }
+ },
+ "starwell-rival-nadia-mid": {
+  "def": "6aa6fa4e",
+  "teams": {
+   "casual@k0": "86c999b3",
+   "casual@k2": "86b41a4d",
+   "casual@k8": "f2b20fbb",
+   "normal@k0": "54a1e5af",
+   "normal@k2": "a79ac681",
+   "normal@k8": "f2b20fbb"
+  }
+ },
+ "starwell-rival-nadia-preChampionship": {
+  "def": "c16665b3",
+  "teams": {
+   "casual@k0": "7b5f562f",
+   "casual@k2": "1fee4dc8",
+   "casual@k8": "e452b136",
+   "normal@k0": "636070e9",
+   "normal@k2": "f4dbd36c",
+   "normal@k8": "e452b136"
+  }
+ },
+ "starwell-rival-rafe-arrival": {
+  "def": "8ac4416f",
+  "teams": {
+   "casual@k0": "70fed2b3",
+   "casual@k2": "dcfc94e9",
+   "casual@k8": "25fcaedf",
+   "normal@k0": "fcf07ede",
+   "normal@k2": "1b7de67b",
+   "normal@k8": "25fcaedf"
+  }
+ },
+ "starwell-rival-rafe-mid": {
+  "def": "b45b9830",
+  "teams": {
+   "casual@k0": "f80ea555",
+   "casual@k2": "72613b5c",
+   "casual@k8": "829218d2",
+   "normal@k0": "ee559696",
+   "normal@k2": "64894364",
+   "normal@k8": "829218d2"
+  }
+ },
+ "starwell-rival-rafe-preChampionship": {
+  "def": "37ac52fa",
+  "teams": {
+   "casual@k0": "29fef07b",
+   "casual@k2": "b8a8b1eb",
+   "casual@k8": "623de06a",
+   "normal@k0": "8e4ac655",
+   "normal@k2": "7a55af97",
+   "normal@k8": "623de06a"
+  }
+ },
+ "starwell-rival-theo-arrival": {
+  "def": "83e79a7b",
+  "teams": {
+   "casual@k0": "9aec3f0f",
+   "casual@k2": "32c868ad",
+   "casual@k8": "d56b64dd",
+   "normal@k0": "f799191c",
+   "normal@k2": "7a16cc53",
+   "normal@k8": "d56b64dd"
+  }
+ },
+ "starwell-rival-theo-mid": {
+  "def": "a28c4d8b",
+  "teams": {
+   "casual@k0": "f3207cd7",
+   "casual@k2": "69765ab0",
+   "casual@k8": "68c7bbb7",
+   "normal@k0": "66e27747",
+   "normal@k2": "5fe50360",
+   "normal@k8": "68c7bbb7"
+  }
+ },
+ "starwell-rival-theo-preChampionship": {
+  "def": "739174fd",
+  "teams": {
+   "casual@k0": "f026a77b",
+   "casual@k2": "919cd234",
+   "casual@k8": "e34c06a5",
+   "normal@k0": "42527797",
+   "normal@k2": "81600a48",
+   "normal@k8": "e34c06a5"
+  }
+ },
+ "starwell-salt-brine-diver": {
+  "def": "4ba8ccea",
+  "teams": {
+   "casual@k0": "de2d4f9e",
+   "casual@k2": "44cdd747",
+   "casual@k8": "83329a77",
+   "normal@k0": "66a16f65",
+   "normal@k2": "6c898421",
+   "normal@k8": "6f9c35b3"
+  }
+ },
+ "starwell-salt-caravan-guard": {
+  "def": "7331dcdc",
+  "teams": {
+   "casual@k0": "a64b045b",
+   "casual@k2": "b0d94334",
+   "casual@k8": "9585d0f2",
+   "normal@k0": "dcf42680",
+   "normal@k2": "17339658",
+   "normal@k8": "bbda621e"
+  }
+ },
+ "starwell-salt-raker": {
+  "def": "625f8019",
+  "teams": {
+   "casual@k0": "6c1411ba",
+   "casual@k2": "8172b8bd",
+   "casual@k8": "27744d38",
+   "normal@k0": "2e7ebc35",
+   "normal@k2": "f39deb5d",
+   "normal@k8": "b3214190"
+  }
+ },
+ "starwell-starwell-domekeeper": {
+  "def": "5b1fa257",
+  "teams": {
+   "casual@k0": "1a6e8dd1",
+   "casual@k2": "4eeb0b48",
+   "casual@k8": "fff8250c",
+   "normal@k0": "7eca545e",
+   "normal@k2": "60ee809e",
+   "normal@k8": "d6547b2a"
+  }
+ },
+ "starwell-starwell-lensgrinder": {
+  "def": "2fee1b02",
+  "teams": {
+   "casual@k0": "f636d73b",
+   "casual@k2": "0a8a9e53",
+   "casual@k8": "dd3105ed",
+   "normal@k0": "16ac24d2",
+   "normal@k2": "1dd38285",
+   "normal@k8": "4b5274c5"
+  }
+ },
+ "starwell-starwell-master": {
+  "def": "7747b40e",
+  "teams": {
+   "casual@k0": "b78ebc89",
+   "casual@k2": "1f273c8c",
+   "casual@k8": "36bedf03",
+   "normal@k0": "b38336a3",
+   "normal@k2": "d82761a5",
+   "normal@k8": "3288df56"
+  }
+ },
+ "starwell-starwell-stargazer": {
+  "def": "8e6fcebb",
+  "teams": {
+   "casual@k0": "5632c97d",
+   "casual@k2": "5a99eb43",
+   "casual@k8": "a7ac5272",
+   "normal@k0": "5737e794",
+   "normal@k2": "23668715",
+   "normal@k8": "f6998c16"
+  }
+ },
+ "starwell-starwell-telescope-tech": {
+  "def": "b72fa796",
+  "teams": {
+   "casual@k0": "14aa5114",
+   "casual@k2": "600c9eca",
+   "casual@k8": "e8c12be7",
+   "normal@k0": "bd486a2b",
+   "normal@k2": "7de960bc",
+   "normal@k8": "83923b93"
+  }
+ },
+ "starwell-steppe-herder": {
+  "def": "3df19dd2",
+  "teams": {
+   "casual@k0": "9d3f64ae",
+   "casual@k2": "4faa681f",
+   "casual@k8": "ba82bc23",
+   "normal@k0": "774ea6a9",
+   "normal@k2": "ccf7c593",
+   "normal@k8": "ac2f6891"
+  }
+ },
+ "starwell-steppe-kite-flier": {
+  "def": "c2cf181a",
+  "teams": {
+   "casual@k0": "2c7e5b21",
+   "casual@k2": "cde23031",
+   "casual@k8": "c3493245",
+   "normal@k0": "683c6a6a",
+   "normal@k2": "beaa0145",
+   "normal@k8": "c826b3cf"
+  }
+ },
+ "starwell-steppe-meadow-walker": {
+  "def": "d303d192",
+  "teams": {
+   "casual@k0": "0dc2993e",
+   "casual@k2": "d1aa0ab3",
+   "casual@k8": "8ab9df8e",
+   "normal@k0": "e2861f7d",
+   "normal@k2": "47c67943",
+   "normal@k8": "5d58bb06"
+  }
+ },
+ "starwell-tomb-guardian": {
+  "def": "af57f455",
+  "teams": {
+   "casual@k0": "04e1e6b6",
+   "casual@k2": "8e82a1ba",
+   "casual@k8": "0947a875",
+   "normal@k0": "c4759582",
+   "normal@k2": "27692873",
+   "normal@k8": "d6912cac"
+  }
+ },
+ "starwell-tombs-lantern-bearer": {
+  "def": "ae0ec724",
+  "teams": {
+   "casual@k0": "1aa10b06",
+   "casual@k2": "f9f248b1",
+   "casual@k8": "f6b5ec11",
+   "normal@k0": "1ec36c05",
+   "normal@k2": "514e122d",
+   "normal@k8": "d0f106b1"
+  }
+ },
+ "te-aqueduct-ferro": {
+  "def": "e43fe272",
+  "teams": {
+   "casual@k0": "4c517fdf",
+   "casual@k1": "f3d8905f",
+   "casual@k8": "34fba238",
+   "normal@k0": "3036fa28",
+   "normal@k1": "d2b548f1",
+   "normal@k8": "2bca7d7a"
+  }
+ },
+ "te-aqueduct-hamm": {
+  "def": "1ea04bfa",
+  "teams": {
+   "casual@k0": "d43827cc",
+   "casual@k1": "ae85052e",
+   "casual@k8": "ad8ee2e1",
+   "normal@k0": "9f9b052d",
+   "normal@k1": "bfa41ee2",
+   "normal@k8": "6d669557"
+  }
+ },
+ "te-aqueduct-liesl": {
+  "def": "cc181ac1",
+  "teams": {
+   "casual@k0": "b27ed879",
+   "casual@k1": "ab3669f0",
+   "casual@k8": "3e380a25",
+   "normal@k0": "9d7498cc",
+   "normal@k1": "d28ae94a",
+   "normal@k8": "d56aa00f"
+  }
+ },
+ "te-barley-ada-bea": {
+  "def": "4fc484e1",
+  "teams": {
+   "casual@k0": "078fd5c8",
+   "casual@k1": "67d8466f",
+   "casual@k8": "0a7d5219",
+   "normal@k0": "c7628107",
+   "normal@k1": "8866ec39",
+   "normal@k8": "31178937"
+  }
+ },
+ "te-barley-bastian": {
+  "def": "a174bc13",
+  "teams": {
+   "casual@k0": "e5e275be",
+   "casual@k1": "d3af7c2e",
+   "casual@k8": "77836749",
+   "normal@k0": "3ae28799",
+   "normal@k1": "0ef83dc0",
+   "normal@k8": "dff940a9"
+  }
+ },
+ "te-barley-gudrun": {
+  "def": "aa333f9e",
+  "teams": {
+   "casual@k0": "e11121e5",
+   "casual@k1": "44667b25",
+   "casual@k8": "734c66c3",
+   "normal@k0": "257c0036",
+   "normal@k1": "6629f6c1",
+   "normal@k8": "5e4c81bb"
+  }
+ },
+ "te-barley-ilo": {
+  "def": "b41e1c54",
+  "teams": {
+   "casual@k0": "e07cfe4e",
+   "casual@k1": "2e0a6476",
+   "casual@k8": "3119f33b",
+   "normal@k0": "13b01427",
+   "normal@k1": "de7aa65c",
+   "normal@k8": "09b27aa7"
+  }
+ },
+ "te-barley-tamo": {
+  "def": "86e93541",
+  "teams": {
+   "casual@k0": "d46ada44",
+   "casual@k1": "748318cf",
+   "casual@k8": "b737b602",
+   "normal@k0": "8fe9b6f7",
+   "normal@k1": "f17a3d57",
+   "normal@k8": "6d97e03c"
+  }
+ },
+ "te-cellars-bel": {
+  "def": "52a5b2d0",
+  "teams": {
+   "casual@k0": "7760e3c0",
+   "casual@k1": "83379662",
+   "casual@k8": "c2cb860d",
+   "normal@k0": "da3aab81",
+   "normal@k1": "01c68a00",
+   "normal@k8": "585dbedb"
+  }
+ },
+ "te-champion-hallin": {
+  "def": "3d653221",
+  "teams": {
+   "casual@k0": "2db0dc81",
+   "casual@k1": "26e1e72e",
+   "casual@k8": "05f6dcc0",
+   "normal@k0": "d35f9312",
+   "normal@k1": "72a5d614",
+   "normal@k8": "05f6dcc0"
+  }
+ },
+ "te-cinder-brin": {
+  "def": "c31e3910",
+  "teams": {
+   "casual@k0": "316a755f",
+   "casual@k1": "9a9eb91d",
+   "casual@k8": "5a3e712b",
+   "normal@k0": "54a6ea06",
+   "normal@k1": "59e96013",
+   "normal@k8": "b8cd3479"
+  }
+ },
+ "te-cinder-otto": {
+  "def": "f19098aa",
+  "teams": {
+   "casual@k0": "eb917cf3",
+   "casual@k1": "aa980304",
+   "casual@k8": "70faaa89",
+   "normal@k0": "5a1c35c8",
+   "normal@k1": "075bcb04",
+   "normal@k8": "44fa687f"
+  }
+ },
+ "te-cinder-rhea": {
+  "def": "83b997e0",
+  "teams": {
+   "casual@k0": "1856e9d9",
+   "casual@k1": "95689e1b",
+   "casual@k8": "8538111d",
+   "normal@k0": "c9371368",
+   "normal@k1": "717f1753",
+   "normal@k8": "8fa70a5b"
+  }
+ },
+ "te-cloudwood-anouk": {
+  "def": "15d5cba6",
+  "teams": {
+   "casual@k0": "28845f4d",
+   "casual@k1": "92892840",
+   "casual@k8": "e7172542",
+   "normal@k0": "0fab40c0",
+   "normal@k1": "9474dfbc",
+   "normal@k8": "f551ba64"
+  }
+ },
+ "te-cloudwood-gert": {
+  "def": "52168d9d",
+  "teams": {
+   "casual@k0": "c7d92b4b",
+   "casual@k1": "3b690529",
+   "casual@k8": "4122c114",
+   "normal@k0": "dae2ef26",
+   "normal@k1": "8f11ea53",
+   "normal@k8": "654dbfa2"
+  }
+ },
+ "te-cloudwood-mirela": {
+  "def": "492bf02b",
+  "teams": {
+   "casual@k0": "f888443f",
+   "casual@k1": "b790c90a",
+   "casual@k8": "7d25c05e",
+   "normal@k0": "e55328e6",
+   "normal@k1": "fcd126b4",
+   "normal@k8": "1c62723a"
+  }
+ },
+ "te-cloudwood-teodor": {
+  "def": "4f9916b9",
+  "teams": {
+   "casual@k0": "206242f3",
+   "casual@k1": "0a9f7324",
+   "casual@k8": "db4aaf76",
+   "normal@k0": "21369986",
+   "normal@k1": "aae7d68c",
+   "normal@k8": "ea137b64"
+  }
+ },
+ "te-continuum-brenn": {
+  "def": "95a2959c",
+  "teams": {
+   "casual@k0": "28ad7841",
+   "casual@k1": "807b0fc5",
+   "casual@k8": "8d08a185",
+   "normal@k0": "6112246e",
+   "normal@k1": "bc35ca5b",
+   "normal@k8": "b9a30df3"
+  }
+ },
+ "te-continuum-coll": {
+  "def": "bff3c31e",
+  "teams": {
+   "casual@k0": "fbdc7d4d",
+   "casual@k1": "6654ba70",
+   "casual@k8": "9036ca95",
+   "normal@k0": "fd108b7f",
+   "normal@k1": "97e32e5a",
+   "normal@k8": "06534998"
+  }
+ },
+ "te-continuum-dena": {
+  "def": "842675b8",
+  "teams": {
+   "casual@k0": "a2ab14b1",
+   "casual@k1": "2871954c",
+   "casual@k8": "37608536",
+   "normal@k0": "66f214d8",
+   "normal@k1": "77019c78",
+   "normal@k8": "91b4c564"
+  }
+ },
+ "te-continuum-gale": {
+  "def": "26247e38",
+  "teams": {
+   "casual@k0": "c48b2e15",
+   "casual@k1": "5f936d3d",
+   "casual@k8": "35d29bf1",
+   "normal@k0": "1efe7398",
+   "normal@k1": "2fa369f9",
+   "normal@k8": "e2d6dd11"
+  }
+ },
+ "te-continuum-halm": {
+  "def": "3f82f772",
+  "teams": {
+   "casual@k0": "a03fb727",
+   "casual@k1": "9d2f3c8b",
+   "casual@k8": "a4dcfc36",
+   "normal@k0": "b60465b6",
+   "normal@k1": "c6ba935b",
+   "normal@k8": "4bc7cb6e"
+  }
+ },
+ "te-continuum-ivo": {
+  "def": "3e33e151",
+  "teams": {
+   "casual@k0": "dd0e7cc7",
+   "casual@k1": "1782e9ca",
+   "casual@k8": "61744af9",
+   "normal@k0": "9353b2f6",
+   "normal@k1": "470d7756",
+   "normal@k8": "293e7345"
+  }
+ },
+ "te-continuum-maren": {
+  "def": "662d5382",
+  "teams": {
+   "casual@k0": "16813311",
+   "casual@k1": "2cebfaba",
+   "casual@k8": "c8b27838",
+   "normal@k0": "6dad5cdb",
+   "normal@k1": "540a551c",
+   "normal@k8": "c67277dd"
+  }
+ },
+ "te-continuum-ness": {
+  "def": "830b529f",
+  "teams": {
+   "casual@k0": "4b715a9c",
+   "casual@k1": "69460ced",
+   "casual@k8": "5cf8996d",
+   "normal@k0": "ab7e6f72",
+   "normal@k1": "3ff0ff42",
+   "normal@k8": "5cf8996d"
+  }
+ },
+ "te-continuum-orsa": {
+  "def": "089cc428",
+  "teams": {
+   "casual@k0": "9b3dc948",
+   "casual@k1": "7fc5c274",
+   "casual@k8": "975d2784",
+   "normal@k0": "cb728c85",
+   "normal@k1": "ddb1a21e",
+   "normal@k8": "4ad56758"
+  }
+ },
+ "te-continuum-sile": {
+  "def": "34b2b9a1",
+  "teams": {
+   "casual@k0": "e5e49dc7",
+   "casual@k1": "673d31e9",
+   "casual@k8": "5b929e6f",
+   "normal@k0": "95ddd9a4",
+   "normal@k1": "cd846045",
+   "normal@k8": "00cb3e37"
+  }
+ },
+ "te-continuum-tove": {
+  "def": "b80943b7",
+  "teams": {
+   "casual@k0": "5e92e838",
+   "casual@k1": "3daf63d1",
+   "casual@k8": "51e4f7e0",
+   "normal@k0": "83dbc06f",
+   "normal@k1": "3895266b",
+   "normal@k8": "9bfacba6"
+  }
+ },
+ "te-continuum-ulla": {
+  "def": "f381bb72",
+  "teams": {
+   "casual@k0": "ead10eb6",
+   "casual@k1": "c740b70a",
+   "casual@k8": "7012be24",
+   "normal@k0": "4db38525",
+   "normal@k1": "43740e98",
+   "normal@k8": "2ea82390"
+  }
+ },
+ "te-continuum-varn": {
+  "def": "58aa5096",
+  "teams": {
+   "casual@k0": "d8addd1a",
+   "casual@k1": "09af94ea",
+   "casual@k8": "bb94590c",
+   "normal@k0": "61263431",
+   "normal@k1": "4652856a",
+   "normal@k8": "45ccbf38"
+  }
+ },
+ "te-council-crane": {
+  "def": "5f3bc2d6",
+  "teams": {
+   "casual@k0": "ec89af3b",
+   "casual@k1": "638e40e9",
+   "casual@k8": "62162e10",
+   "normal@k0": "4512ba6f",
+   "normal@k1": "a149fc04",
+   "normal@k8": "62162e10"
+  }
+ },
+ "te-council-orrow": {
+  "def": "4f1c896c",
+  "teams": {
+   "casual@k0": "7fa59ce2",
+   "casual@k1": "f596136b",
+   "casual@k8": "3b84a512",
+   "normal@k0": "3bfbc476",
+   "normal@k1": "3e70a02c",
+   "normal@k8": "3b84a512"
+  }
+ },
+ "te-council-stelt": {
+  "def": "1180d459",
+  "teams": {
+   "casual@k0": "cca3c1c2",
+   "casual@k1": "93c68eac",
+   "casual@k8": "1a92659b",
+   "normal@k0": "ee411f10",
+   "normal@k1": "13291f77",
+   "normal@k8": "1a92659b"
+  }
+ },
+ "te-council-thale": {
+  "def": "18f19901",
+  "teams": {
+   "casual@k0": "e12ebb3c",
+   "casual@k1": "ba4bdd0c",
+   "casual@k8": "2bed6fce",
+   "normal@k0": "7b575af4",
+   "normal@k1": "199ef8a9",
+   "normal@k8": "2bed6fce"
+  }
+ },
+ "te-dustwind-caspar": {
+  "def": "4b1fb294",
+  "teams": {
+   "casual@k0": "92925afe",
+   "casual@k1": "ad26b47e",
+   "casual@k8": "2e2f8ec3",
+   "normal@k0": "252ca5d7",
+   "normal@k1": "2f2ea0d2",
+   "normal@k8": "6190b1a5"
+  }
+ },
+ "te-dustwind-leif": {
+  "def": "ecd360fd",
+  "teams": {
+   "casual@k0": "cce24e72",
+   "casual@k1": "b136199d",
+   "casual@k8": "c44ebe10",
+   "normal@k0": "c141edf5",
+   "normal@k1": "acf4ba1f",
+   "normal@k8": "f63de6c8"
+  }
+ },
+ "te-dustwind-zora": {
+  "def": "35763f88",
+  "teams": {
+   "casual@k0": "75575b27",
+   "casual@k1": "c142918f",
+   "casual@k8": "ee2e3a26",
+   "normal@k0": "a4334040",
+   "normal@k1": "b13fd333",
+   "normal@k8": "8c8509b0"
+  }
+ },
+ "te-glacier-elin": {
+  "def": "c3ea72cf",
+  "teams": {
+   "casual@k0": "cbb284c5",
+   "casual@k1": "3057a8be",
+   "casual@k8": "78ee1557",
+   "normal@k0": "85b4fa12",
+   "normal@k1": "8aca5dbc",
+   "normal@k8": "73308a35"
+  }
+ },
+ "te-glacier-haakon": {
+  "def": "4babff67",
+  "teams": {
+   "casual@k0": "4ec9c774",
+   "casual@k1": "3f79a8b4",
+   "casual@k8": "c3e11b11",
+   "normal@k0": "2b7393c7",
+   "normal@k1": "4e187890",
+   "normal@k8": "0361ca67"
+  }
+ },
+ "te-glacier-orrin": {
+  "def": "7e67e72f",
+  "teams": {
+   "casual@k0": "5a12d34a",
+   "casual@k1": "742bafed",
+   "casual@k8": "f38eb527",
+   "normal@k0": "2da41d6d",
+   "normal@k1": "08aa5cc5",
+   "normal@k8": "c2b4f227"
+  }
+ },
+ "te-hall-cinder-1": {
+  "def": "791fc5d4",
+  "teams": {
+   "casual@k0": "329422eb",
+   "casual@k1": "d20cef2f",
+   "casual@k8": "4a5c4ae4",
+   "normal@k0": "2ae39770",
+   "normal@k1": "8cf99ae7",
+   "normal@k8": "3204b276"
+  }
+ },
+ "te-hall-cinder-2": {
+  "def": "8a99c078",
+  "teams": {
+   "casual@k0": "6927b81a",
+   "casual@k1": "08ef53a7",
+   "casual@k8": "811516fc",
+   "normal@k0": "c1261fc7",
+   "normal@k1": "2bf02701",
+   "normal@k8": "3f86f190"
+  }
+ },
+ "te-hall-cinder-3": {
+  "def": "dc552cc9",
+  "teams": {
+   "casual@k0": "9ad845d6",
+   "casual@k1": "4ae89373",
+   "casual@k8": "50827ead",
+   "normal@k0": "d2c5939d",
+   "normal@k1": "2b9043d9",
+   "normal@k8": "24910289"
+  }
+ },
+ "te-hall-cinder-master": {
+  "def": "922f80c8",
+  "teams": {
+   "casual@k0": "1ca528b4",
+   "casual@k1": "ea6618f3",
+   "casual@k8": "11f6d54b",
+   "normal@k0": "3fc9fa4e",
+   "normal@k1": "3509cf07",
+   "normal@k8": "906525e8"
+  }
+ },
+ "te-hall-icefall-1": {
+  "def": "b98bb2a9",
+  "teams": {
+   "casual@k0": "a6bd9460",
+   "casual@k1": "b02747db",
+   "casual@k8": "ef1a9e18",
+   "normal@k0": "93d24821",
+   "normal@k1": "8ca67ad1",
+   "normal@k8": "8558a30a"
+  }
+ },
+ "te-hall-icefall-2": {
+  "def": "6ea7ae94",
+  "teams": {
+   "casual@k0": "31ee6360",
+   "casual@k1": "47f09d27",
+   "casual@k8": "515d9240",
+   "normal@k0": "34d23129",
+   "normal@k1": "0b30c80b",
+   "normal@k8": "fa750114"
+  }
+ },
+ "te-hall-icefall-3": {
+  "def": "d2438191",
+  "teams": {
+   "casual@k0": "47807e4e",
+   "casual@k1": "4f5c0935",
+   "casual@k8": "defb25c2",
+   "normal@k0": "e72865d9",
+   "normal@k1": "a2a098d3",
+   "normal@k8": "2bbf037c"
+  }
+ },
+ "te-hall-icefall-master": {
+  "def": "c6b7e569",
+  "teams": {
+   "casual@k0": "4e0f7de3",
+   "casual@k1": "0c259234",
+   "casual@k8": "3743011b",
+   "normal@k0": "9e9d745b",
+   "normal@k1": "9f5b729b",
+   "normal@k8": "a24eb02a"
+  }
+ },
+ "te-hall-mistcloister-1": {
+  "def": "2ba47255",
+  "teams": {
+   "casual@k0": "6f1b5f35",
+   "casual@k1": "84d17acb",
+   "casual@k8": "e2e34be4",
+   "normal@k0": "63780cce",
+   "normal@k1": "5292c0c9",
+   "normal@k8": "a5fdfc36"
+  }
+ },
+ "te-hall-mistcloister-2": {
+  "def": "04f564be",
+  "teams": {
+   "casual@k0": "6421d27d",
+   "casual@k1": "e5dedbf3",
+   "casual@k8": "0acc1dba",
+   "normal@k0": "eb74d45c",
+   "normal@k1": "f6f4289d",
+   "normal@k8": "673ff48c"
+  }
+ },
+ "te-hall-mistcloister-3": {
+  "def": "ca4f5640",
+  "teams": {
+   "casual@k0": "aad5f10f",
+   "casual@k1": "3ea4af34",
+   "casual@k8": "2e64ac86",
+   "normal@k0": "9627fe58",
+   "normal@k1": "1e957a1e",
+   "normal@k8": "347171d6"
+  }
+ },
+ "te-hall-mistcloister-master": {
+  "def": "6a802fa4",
+  "teams": {
+   "casual@k0": "256bf054",
+   "casual@k1": "2c92b3d1",
+   "casual@k8": "0f85296d",
+   "normal@k0": "8ea547f0",
+   "normal@k1": "3a2897e9",
+   "normal@k8": "045ee602"
+  }
+ },
+ "te-hall-ropehang-1": {
+  "def": "968b0eea",
+  "teams": {
+   "casual@k0": "c45199a5",
+   "casual@k1": "3f55f006",
+   "casual@k8": "41f023dc",
+   "normal@k0": "5e012cb8",
+   "normal@k1": "f8e45a7e",
+   "normal@k8": "51aa75b6"
+  }
+ },
+ "te-hall-ropehang-2": {
+  "def": "b6b296d1",
+  "teams": {
+   "casual@k0": "200bc06f",
+   "casual@k1": "d51b6ff6",
+   "casual@k8": "7afb54a8",
+   "normal@k0": "12fb6892",
+   "normal@k1": "5cb87d0e",
+   "normal@k8": "d258c7dc"
+  }
+ },
+ "te-hall-ropehang-3": {
+  "def": "af178990",
+  "teams": {
+   "casual@k0": "6ed62b68",
+   "casual@k1": "59f091ab",
+   "casual@k8": "fe7b3179",
+   "normal@k0": "cfebbabf",
+   "normal@k1": "327f54bf",
+   "normal@k8": "17012acf"
+  }
+ },
+ "te-hall-ropehang-master": {
+  "def": "d5abbd9b",
+  "teams": {
+   "casual@k0": "be3280de",
+   "casual@k1": "56541f4a",
+   "casual@k8": "b1252c3f",
+   "normal@k0": "9211a057",
+   "normal@k1": "02ee1f74",
+   "normal@k8": "a5566f3e"
+  }
+ },
+ "te-hall-saltstair-1": {
+  "def": "b7834e7f",
+  "teams": {
+   "casual@k0": "88e646df",
+   "casual@k1": "3195aa56",
+   "casual@k8": "41d73b49",
+   "normal@k0": "e9c7d89e",
+   "normal@k1": "fbba6006",
+   "normal@k8": "c6acf025"
+  }
+ },
+ "te-hall-saltstair-2": {
+  "def": "a363b1ce",
+  "teams": {
+   "casual@k0": "3f0a5a00",
+   "casual@k1": "57cc9ea9",
+   "casual@k8": "95f042b2",
+   "normal@k0": "dcf98d87",
+   "normal@k1": "d922ae33",
+   "normal@k8": "166ab8a8"
+  }
+ },
+ "te-hall-saltstair-3": {
+  "def": "d1f582ff",
+  "teams": {
+   "casual@k0": "0318c974",
+   "casual@k1": "14eaa3d0",
+   "casual@k8": "2a7002a5",
+   "normal@k0": "cb518b9b",
+   "normal@k1": "9a055682",
+   "normal@k8": "1f3f3d21"
+  }
+ },
+ "te-hall-saltstair-master": {
+  "def": "50f92c64",
+  "teams": {
+   "casual@k0": "8e4b1226",
+   "casual@k1": "df56420d",
+   "casual@k8": "569c75e3",
+   "normal@k0": "b7f02c67",
+   "normal@k1": "2b760d45",
+   "normal@k8": "94652a94"
+  }
+ },
+ "te-hall-stepvale-1": {
+  "def": "2db60728",
+  "teams": {
+   "casual@k0": "4a3ae5db",
+   "casual@k1": "374890fa",
+   "casual@k8": "51a41cc8",
+   "normal@k0": "39eff23c",
+   "normal@k1": "effdd39a",
+   "normal@k8": "602fec4c"
+  }
+ },
+ "te-hall-stepvale-2": {
+  "def": "af05f3db",
+  "teams": {
+   "casual@k0": "609a5b20",
+   "casual@k1": "2db74123",
+   "casual@k8": "7fd04b99",
+   "normal@k0": "73f3bceb",
+   "normal@k1": "51732bf1",
+   "normal@k8": "68d8de77"
+  }
+ },
+ "te-hall-stepvale-3": {
+  "def": "24e34735",
+  "teams": {
+   "casual@k0": "e97db6e0",
+   "casual@k1": "242b29f5",
+   "casual@k8": "2b15091a",
+   "normal@k0": "196c0a27",
+   "normal@k1": "442ad61d",
+   "normal@k8": "913c3e7c"
+  }
+ },
+ "te-hall-stepvale-master": {
+  "def": "1dae3c86",
+  "teams": {
+   "casual@k0": "16e58582",
+   "casual@k1": "35186912",
+   "casual@k8": "4263c329",
+   "normal@k0": "a98de687",
+   "normal@k1": "c738c13e",
+   "normal@k8": "4d7d197e"
+  }
+ },
+ "te-icefall-alba": {
+  "def": "76a3d9c5",
+  "teams": {
+   "casual@k0": "5de06866",
+   "casual@k1": "d9dc60ae",
+   "casual@k8": "b2a9c236",
+   "normal@k0": "d2945af1",
+   "normal@k1": "f62a0d86",
+   "normal@k8": "92f7bd4e"
+  }
+ },
+ "te-icefall-frode": {
+  "def": "b7583c84",
+  "teams": {
+   "casual@k0": "f6ef9544",
+   "casual@k1": "dda77994",
+   "casual@k8": "410db743",
+   "normal@k0": "40729ca3",
+   "normal@k1": "69a1d1aa",
+   "normal@k8": "bc10835d"
+  }
+ },
+ "te-icefall-vasil": {
+  "def": "aa21da78",
+  "teams": {
+   "casual@k0": "acc7ae25",
+   "casual@k1": "13bfde1d",
+   "casual@k8": "40777b48",
+   "normal@k0": "9dfd5f78",
+   "normal@k1": "40b8f435",
+   "normal@k8": "6dbf70f6"
+  }
+ },
+ "te-mirrormere-petra": {
+  "def": "420a96dc",
+  "teams": {
+   "casual@k0": "91cffac3",
+   "casual@k1": "1351874f",
+   "casual@k8": "851fad5f",
+   "normal@k0": "bb17395e",
+   "normal@k1": "e8ee6463",
+   "normal@k8": "6966252b"
+  }
+ },
+ "te-mistcloister-rilla": {
+  "def": "7c66ef9b",
+  "teams": {
+   "casual@k0": "cfe4c707",
+   "casual@k1": "820c2578",
+   "casual@k8": "cb903588",
+   "normal@k0": "1d7c335e",
+   "normal@k1": "bc7e757c",
+   "normal@k8": "aac7d024"
+  }
+ },
+ "te-ridge-kasha": {
+  "def": "78fc89d2",
+  "teams": {
+   "casual@k0": "9060b5a0",
+   "casual@k1": "e209cd70",
+   "casual@k8": "e93be98b",
+   "normal@k0": "7fd276e5",
+   "normal@k1": "963a2824",
+   "normal@k8": "9e247a6b"
+  }
+ },
+ "te-ridge-oden": {
+  "def": "59ffe3c2",
+  "teams": {
+   "casual@k0": "6c1bfc5b",
+   "casual@k1": "5b409e73",
+   "casual@k8": "91d30ba1",
+   "normal@k0": "70143cac",
+   "normal@k1": "bae72761",
+   "normal@k8": "eb57b187"
+  }
+ },
+ "te-ridge-sunniva": {
+  "def": "bd016424",
+  "teams": {
+   "casual@k0": "18048c50",
+   "casual@k1": "5d029a87",
+   "casual@k8": "24b7a407",
+   "normal@k0": "007ce895",
+   "normal@k1": "11a34a7d",
+   "normal@k8": "bd7bc5b7"
+  }
+ },
+ "te-ropehang-hild": {
+  "def": "529ef126",
+  "teams": {
+   "casual@k0": "0d82187d",
+   "casual@k1": "a73a90f4",
+   "casual@k8": "660aa548",
+   "normal@k0": "c1b36c82",
+   "normal@k1": "cf540c0a",
+   "normal@k8": "27f6d9b2"
+  }
+ },
+ "te-saltstair-moss": {
+  "def": "f060f28c",
+  "teams": {
+   "casual@k0": "1134b018",
+   "casual@k1": "58c9f708",
+   "casual@k8": "69999115",
+   "normal@k0": "6e0fe8f1",
+   "normal@k1": "f3fc5cd0",
+   "normal@k8": "0e4fe5d7"
+  }
+ },
+ "te-saltstair-wen": {
+  "def": "095ff29e",
+  "teams": {
+   "casual@k0": "635d98bd",
+   "casual@k1": "bb42d83d",
+   "casual@k8": "44ca0b24",
+   "normal@k0": "ee6932a6",
+   "normal@k1": "9f4d73c7",
+   "normal@k8": "e2227354"
+  }
+ },
+ "te-stepvale-pip": {
+  "def": "0c20f55b",
+  "teams": {
+   "casual@k0": "7958340c",
+   "casual@k1": "20e005dc",
+   "casual@k8": "fc647fce",
+   "normal@k0": "79c69071",
+   "normal@k1": "690f6f40",
+   "normal@k8": "890b27ec"
+  }
+ },
+ "terrace-elder": {
+  "def": "3023b522",
+  "teams": {
+   "casual@k0": "6436ab7a",
+   "casual@k1": "e2ee1f90",
+   "casual@k8": "984bb4a0",
+   "normal@k0": "d215490c",
+   "normal@k1": "d11d1212",
+   "normal@k8": "6ce4e011"
+  }
+ },
+ "terrace-rival-cassia-arrival": {
+  "def": "ca3a265b",
+  "teams": {
+   "casual@k0": "24a0b648",
+   "casual@k1": "4682ba92",
+   "casual@k8": "c882d58d",
+   "normal@k0": "cd3a5c83",
+   "normal@k1": "ac0267ae",
+   "normal@k8": "c882d58d"
+  }
+ },
+ "terrace-rival-cassia-mid": {
+  "def": "6ed62b96",
+  "teams": {
+   "casual@k0": "7596381e",
+   "casual@k1": "914e728c",
+   "casual@k8": "2b2e5964",
+   "normal@k0": "05eade9d",
+   "normal@k1": "22ecfd43",
+   "normal@k8": "2b2e5964"
+  }
+ },
+ "terrace-rival-cassia-preChampionship": {
+  "def": "f92555cb",
+  "teams": {
+   "casual@k0": "894d2bd6",
+   "casual@k1": "be67e630",
+   "casual@k8": "00bee2d3",
+   "normal@k0": "40cdc5a9",
+   "normal@k1": "53f5a366",
+   "normal@k8": "00bee2d3"
+  }
+ },
+ "terrace-rival-kasimir-arrival": {
+  "def": "3300e656",
+  "teams": {
+   "casual@k0": "64bad46a",
+   "casual@k1": "9b8a2e70",
+   "casual@k8": "8c55e0d2",
+   "normal@k0": "9971ee87",
+   "normal@k1": "4b00cb75",
+   "normal@k8": "8c55e0d2"
+  }
+ },
+ "terrace-rival-kasimir-mid": {
+  "def": "ecb5df4b",
+  "teams": {
+   "casual@k0": "d8b82089",
+   "casual@k1": "8fc68e3e",
+   "casual@k8": "d406df44",
+   "normal@k0": "ee1bdd63",
+   "normal@k1": "32d303b4",
+   "normal@k8": "d406df44"
+  }
+ },
+ "terrace-rival-kasimir-preChampionship": {
+  "def": "fddec1ee",
+  "teams": {
+   "casual@k0": "07a834d4",
+   "casual@k1": "68a1db69",
+   "casual@k8": "b3f61142",
+   "normal@k0": "41f3f896",
+   "normal@k1": "68942dc4",
+   "normal@k8": "b3f61142"
+  }
+ },
+ "terrace-rival-nadia-arrival": {
+  "def": "1f3b8f6a",
+  "teams": {
+   "casual@k0": "689a9f74",
+   "casual@k1": "118dde0d",
+   "casual@k8": "82101b1e",
+   "normal@k0": "603c3dcb",
+   "normal@k1": "57fa0dfa",
+   "normal@k8": "82101b1e"
+  }
+ },
+ "terrace-rival-nadia-mid": {
+  "def": "3eac340e",
+  "teams": {
+   "casual@k0": "640fd23b",
+   "casual@k1": "e14ea2f9",
+   "casual@k8": "dde32e46",
+   "normal@k0": "665398d9",
+   "normal@k1": "7a20b88e",
+   "normal@k8": "dde32e46"
+  }
+ },
+ "terrace-rival-nadia-preChampionship": {
+  "def": "c49638d5",
+  "teams": {
+   "casual@k0": "eb71baa9",
+   "casual@k1": "18e4782a",
+   "casual@k8": "8ba9911e",
+   "normal@k0": "56752d83",
+   "normal@k1": "8d86869b",
+   "normal@k8": "8ba9911e"
+  }
+ },
+ "terrace-rival-rafe-arrival": {
+  "def": "b392f611",
+  "teams": {
+   "casual@k0": "6f3866da",
+   "casual@k1": "7bd28628",
+   "casual@k8": "1712e513",
+   "normal@k0": "f2cc41ed",
+   "normal@k1": "04ef5a1f",
+   "normal@k8": "1712e513"
+  }
+ },
+ "terrace-rival-rafe-mid": {
+  "def": "847d9cfc",
+  "teams": {
+   "casual@k0": "60059069",
+   "casual@k1": "7cb50998",
+   "casual@k8": "79c72eed",
+   "normal@k0": "8f8023fa",
+   "normal@k1": "18aa1f3b",
+   "normal@k8": "79c72eed"
+  }
+ },
+ "terrace-rival-rafe-preChampionship": {
+  "def": "7903ef4e",
+  "teams": {
+   "casual@k0": "36e9d793",
+   "casual@k1": "79db2338",
+   "casual@k8": "46b4b950",
+   "normal@k0": "dc7cf881",
+   "normal@k1": "a136ed21",
+   "normal@k8": "46b4b950"
+  }
+ },
+ "terrace-rival-theo-arrival": {
+  "def": "27f5b53d",
+  "teams": {
+   "casual@k0": "410eb7d8",
+   "casual@k1": "6d75a9ef",
+   "casual@k8": "a9402284",
+   "normal@k0": "977813a1",
+   "normal@k1": "1161960b",
+   "normal@k8": "a9402284"
+  }
+ },
+ "terrace-rival-theo-mid": {
+  "def": "1ac89c01",
+  "teams": {
+   "casual@k0": "f5084f5d",
+   "casual@k1": "6b77287f",
+   "casual@k8": "29ea7203",
+   "normal@k0": "8c697e3f",
+   "normal@k1": "d7018162",
+   "normal@k8": "29ea7203"
+  }
+ },
+ "terrace-rival-theo-preChampionship": {
+  "def": "0605309d",
+  "teams": {
+   "casual@k0": "95c5bee8",
+   "casual@k1": "19a37d36",
+   "casual@k8": "8afeeb95",
+   "normal@k0": "07ce81b8",
+   "normal@k1": "49e3f65f",
+   "normal@k8": "8afeeb95"
+  }
+ },
+ "tidewater-catacombs-hettie": {
+  "def": "b6345f55",
+  "teams": {
+   "casual@k0": "fce00878",
+   "casual@k8": "913d940f",
+   "normal@k0": "ad22789b",
+   "normal@k8": "0ba1e785"
+  }
+ },
+ "tidewater-cellars-prosper": {
+  "def": "139724fc",
+  "teams": {
+   "casual@k0": "0222e1c1",
+   "casual@k8": "df1fdc3b",
+   "normal@k0": "737b3b4a",
+   "normal@k8": "b01dcfd7"
+  }
+ },
+ "tidewater-champion-sallow": {
+  "def": "34f5ce78",
+  "teams": {
+   "casual@k0": "cc33ccd7",
+   "casual@k8": "0fdbf0af",
+   "normal@k0": "7e9640a6",
+   "normal@k8": "0fdbf0af"
+  }
+ },
+ "tidewater-cinderfen-corwen": {
+  "def": "31444b55",
+  "teams": {
+   "casual@k0": "d2154739",
+   "casual@k8": "e2ddb143",
+   "normal@k0": "c3eb7396",
+   "normal@k8": "722f92b3"
+  }
+ },
+ "tidewater-cinderfen-hamid": {
+  "def": "4505b79f",
+  "teams": {
+   "casual@k0": "a04e25f4",
+   "casual@k8": "7425bac2",
+   "normal@k0": "66172c33",
+   "normal@k8": "b5f27c00"
+  }
+ },
+ "tidewater-cinderfen-tess": {
+  "def": "698c9e83",
+  "teams": {
+   "casual@k0": "e7a3f304",
+   "casual@k8": "dc782a2d",
+   "normal@k0": "10e13f89",
+   "normal@k8": "a338d83b"
+  }
+ },
+ "tidewater-council-ashcombe": {
+  "def": "057ba56b",
+  "teams": {
+   "casual@k0": "5d1f2562",
+   "casual@k8": "224d3e0e",
+   "normal@k0": "a983c9d0",
+   "normal@k8": "224d3e0e"
+  }
+ },
+ "tidewater-council-fenwick": {
+  "def": "261f665a",
+  "teams": {
+   "casual@k0": "ff5184be",
+   "casual@k8": "ff892ede",
+   "normal@k0": "18b7d5e4",
+   "normal@k8": "ff892ede"
+  }
+ },
+ "tidewater-council-marlowe": {
+  "def": "823a3db1",
+  "teams": {
+   "casual@k0": "60d7cd84",
+   "casual@k8": "ea957b92",
+   "normal@k0": "a3362aa6",
+   "normal@k8": "ea957b92"
+  }
+ },
+ "tidewater-council-wade": {
+  "def": "75b060b1",
+  "teams": {
+   "casual@k0": "f3ed3e1b",
+   "casual@k8": "55116b7d",
+   "normal@k0": "365430e1",
+   "normal@k8": "55116b7d"
+  }
+ },
+ "tidewater-crown-corin": {
+  "def": "34fd53fd",
+  "teams": {
+   "casual@k0": "d44fe240",
+   "casual@k8": "ab95f9d0",
+   "normal@k0": "735c4481",
+   "normal@k8": "14171fc4"
+  }
+ },
+ "tidewater-crown-rosamund": {
+  "def": "208a1073",
+  "teams": {
+   "casual@k0": "26b06c0f",
+   "casual@k8": "1b473b7d",
+   "normal@k0": "bad79188",
+   "normal@k8": "d191b877"
+  }
+ },
+ "tidewater-dunes-lorne": {
+  "def": "26c1bf11",
+  "teams": {
+   "casual@k0": "9ccf6765",
+   "casual@k8": "aa23d12c",
+   "normal@k0": "b889151e",
+   "normal@k8": "791d67a0"
+  }
+ },
+ "tidewater-dunes-mira": {
+  "def": "db946e92",
+  "teams": {
+   "casual@k0": "7977000d",
+   "casual@k8": "9a819ca9",
+   "normal@k0": "fdcb5ec2",
+   "normal@k8": "ae0b5b19"
+  }
+ },
+ "tidewater-dunes-zainab": {
+  "def": "27451019",
+  "teams": {
+   "casual@k0": "246f9201",
+   "casual@k8": "2269191b",
+   "normal@k0": "fbabd35c",
+   "normal@k8": "0c519757"
+  }
+ },
+ "tidewater-eveningtide-cole": {
+  "def": "74679ebc",
+  "teams": {
+   "casual@k0": "857164e1",
+   "casual@k8": "155ed22a",
+   "normal@k0": "0a111400",
+   "normal@k8": "546c82e0"
+  }
+ },
+ "tidewater-eveningtide-gage": {
+  "def": "315b5537",
+  "teams": {
+   "casual@k0": "94909b1a",
+   "casual@k8": "9e6c9455",
+   "normal@k0": "c811729d",
+   "normal@k8": "2e43a5cf"
+  }
+ },
+ "tidewater-eveningtide-ottilie": {
+  "def": "3db26389",
+  "teams": {
+   "casual@k0": "e754cc8f",
+   "casual@k8": "23287c33",
+   "normal@k0": "7665d11e",
+   "normal@k8": "ad2ebd15"
+  }
+ },
+ "tidewater-eveningtide-wynn": {
+  "def": "a7a65563",
+  "teams": {
+   "casual@k0": "510144e6",
+   "casual@k8": "576a4205",
+   "normal@k0": "95c7d8f1",
+   "normal@k8": "bc09d44f"
+  }
+ },
+ "tidewater-flats-hob": {
+  "def": "6dd5ca0d",
+  "teams": {
+   "casual@k0": "efe41644",
+   "casual@k8": "85074bac",
+   "normal@k0": "d7f9dc51",
+   "normal@k8": "6d1f8b62"
+  }
+ },
+ "tidewater-flats-merle": {
+  "def": "6ed6fb6f",
+  "teams": {
+   "casual@k0": "5ac1315e",
+   "casual@k8": "ac527acf",
+   "normal@k0": "78cead0d",
+   "normal@k8": "1a040519"
+  }
+ },
+ "tidewater-flats-pim": {
+  "def": "6815a17d",
+  "teams": {
+   "casual@k0": "1bc062df",
+   "casual@k8": "4d8a09bb",
+   "normal@k0": "8eb6f81a",
+   "normal@k8": "b22d6a67"
+  }
+ },
+ "tidewater-floodplain-greer": {
+  "def": "6a873de0",
+  "teams": {
+   "casual@k0": "4168817c",
+   "casual@k8": "073be68c",
+   "normal@k0": "00b5c0c7",
+   "normal@k8": "d4e17d50"
+  }
+ },
+ "tidewater-floodplain-noor": {
+  "def": "3b577dce",
+  "teams": {
+   "casual@k0": "a40b3574",
+   "casual@k8": "ab624f0e",
+   "normal@k0": "3b095d3b",
+   "normal@k8": "db3c70e6"
+  }
+ },
+ "tidewater-floodplain-yusuf": {
+  "def": "ce08a36e",
+  "teams": {
+   "casual@k0": "c4be5cef",
+   "casual@k8": "0d289f0d",
+   "normal@k0": "655c90f8",
+   "normal@k8": "2b5232a3"
+  }
+ },
+ "tidewater-hall1-lio": {
+  "def": "6e62b76b",
+  "teams": {
+   "casual@k0": "e60a31b6",
+   "casual@k8": "ddbcc7de",
+   "normal@k0": "f69351b3",
+   "normal@k8": "bb8aaf64"
+  }
+ },
+ "tidewater-hall1-mags": {
+  "def": "f78f674c",
+  "teams": {
+   "casual@k0": "7b271696",
+   "casual@k8": "b45cdbe7",
+   "normal@k0": "b6a0620f",
+   "normal@k8": "e782890b"
+  }
+ },
+ "tidewater-hall1-osk": {
+  "def": "12714597",
+  "teams": {
+   "casual@k0": "2acb5485",
+   "casual@k8": "cadea212",
+   "normal@k0": "e151a758",
+   "normal@k8": "c9745cae"
+  }
+ },
+ "tidewater-hall2-rook": {
+  "def": "c734f992",
+  "teams": {
+   "casual@k0": "cb44fa7e",
+   "casual@k8": "d0a467d2",
+   "normal@k0": "4505b2c7",
+   "normal@k8": "0a3d195a"
+  }
+ },
+ "tidewater-hall2-sorrel": {
+  "def": "b6e60024",
+  "teams": {
+   "casual@k0": "58260bad",
+   "casual@k8": "8b1588b0",
+   "normal@k0": "cac23e18",
+   "normal@k8": "89d87be4"
+  }
+ },
+ "tidewater-hall2-wick": {
+  "def": "119363a0",
+  "teams": {
+   "casual@k0": "e1f350ca",
+   "casual@k8": "52859f46",
+   "normal@k0": "b319ee0f",
+   "normal@k8": "98bf702a"
+  }
+ },
+ "tidewater-hall3-dory": {
+  "def": "b36c47dd",
+  "teams": {
+   "casual@k0": "3141964e",
+   "casual@k8": "2fc490c9",
+   "normal@k0": "738a6a57",
+   "normal@k8": "dd5f393f"
+  }
+ },
+ "tidewater-hall3-fen": {
+  "def": "d30ac29c",
+  "teams": {
+   "casual@k0": "b151462f",
+   "casual@k8": "d524faf9",
+   "normal@k0": "0f91dbf2",
+   "normal@k8": "bbb29581"
+  }
+ },
+ "tidewater-hall3-quill": {
+  "def": "0251c72c",
+  "teams": {
+   "casual@k0": "95d66cdb",
+   "casual@k8": "7b9e38c2",
+   "normal@k0": "bc80eaee",
+   "normal@k8": "5dbe1a9e"
+  }
+ },
+ "tidewater-hall4-adeline": {
+  "def": "da879ad0",
+  "teams": {
+   "casual@k0": "d5af3fbc",
+   "casual@k8": "eae797d6",
+   "normal@k0": "d2331c9b",
+   "normal@k8": "2229de98"
+  }
+ },
+ "tidewater-hall4-brine": {
+  "def": "acf0b346",
+  "teams": {
+   "casual@k0": "83de9535",
+   "casual@k8": "ea31d668",
+   "normal@k0": "f9bfee32",
+   "normal@k8": "22fb7850"
+  }
+ },
+ "tidewater-hall4-cobb": {
+  "def": "c48cb8c0",
+  "teams": {
+   "casual@k0": "c218a573",
+   "casual@k8": "49cf7cd4",
+   "normal@k0": "d1b803c8",
+   "normal@k8": "47e40fc0"
+  }
+ },
+ "tidewater-hall5-anselm": {
+  "def": "9fb51e1b",
+  "teams": {
+   "casual@k0": "ef67f48b",
+   "casual@k8": "3d56a774",
+   "normal@k0": "937f796e",
+   "normal@k8": "7a372a92"
+  }
+ },
+ "tidewater-hall5-hask": {
+  "def": "1ffc5b8e",
+  "teams": {
+   "casual@k0": "eeb410ac",
+   "casual@k8": "2da01966",
+   "normal@k0": "5bc46a39",
+   "normal@k8": "de3b2894"
+  }
+ },
+ "tidewater-hall5-ivy": {
+  "def": "a6e9667f",
+  "teams": {
+   "casual@k0": "d60bc697",
+   "casual@k8": "bd9c02a6",
+   "normal@k0": "a76e625a",
+   "normal@k8": "6b129816"
+  }
+ },
+ "tidewater-hall6-cinder": {
+  "def": "6e979e96",
+  "teams": {
+   "casual@k0": "1114c62b",
+   "casual@k8": "8dd885ad",
+   "normal@k0": "4903aeca",
+   "normal@k8": "c53abdc1"
+  }
+ },
+ "tidewater-hall6-ember": {
+  "def": "4ebea7ab",
+  "teams": {
+   "casual@k0": "2a384eb2",
+   "casual@k8": "387316c8",
+   "normal@k0": "21dac8ad",
+   "normal@k8": "f0bd506c"
+  }
+ },
+ "tidewater-hall6-sloane": {
+  "def": "fca21eb3",
+  "teams": {
+   "casual@k0": "2471e040",
+   "casual@k8": "973548b2",
+   "normal@k0": "d3624d03",
+   "normal@k8": "a57de3a2"
+  }
+ },
+ "tidewater-mangrove-calder": {
+  "def": "d34353aa",
+  "teams": {
+   "casual@k0": "d3e1d7d7",
+   "casual@k8": "ed3abb22",
+   "normal@k0": "ea3358da",
+   "normal@k8": "2c2c32ba"
+  }
+ },
+ "tidewater-mangrove-juno": {
+  "def": "eb9018fd",
+  "teams": {
+   "casual@k0": "15b1f71c",
+   "casual@k8": "1e761cdf",
+   "normal@k0": "2c94014d",
+   "normal@k8": "7178cf35"
+  }
+ },
+ "tidewater-mangrove-perrin": {
+  "def": "1ce892c4",
+  "teams": {
+   "casual@k0": "d032d96a",
+   "casual@k8": "198b4da0",
+   "normal@k0": "167f68d5",
+   "normal@k8": "f9a45210"
+  }
+ },
+ "tidewater-market-ilka": {
+  "def": "18559ceb",
+  "teams": {
+   "casual@k0": "cdd06e36",
+   "casual@k8": "c4b0feb3",
+   "normal@k0": "09231c8f",
+   "normal@k8": "ee2fe597"
+  }
+ },
+ "tidewater-market-tobiah": {
+  "def": "b28234ee",
+  "teams": {
+   "casual@k0": "996d8770",
+   "casual@k8": "d3ad284b",
+   "normal@k0": "8b0be7a3",
+   "normal@k8": "9e5cf715"
+  }
+ },
+ "tidewater-master-garrow": {
+  "def": "c18ff2fd",
+  "teams": {
+   "casual@k0": "b4500f16",
+   "casual@k8": "3a84a992",
+   "normal@k0": "0caa65b3",
+   "normal@k8": "a294b489"
+  }
+ },
+ "tidewater-master-kerrow": {
+  "def": "55a36b02",
+  "teams": {
+   "casual@k0": "0773b928",
+   "casual@k8": "50e81f11",
+   "normal@k0": "2327dd12",
+   "normal@k8": "c2ad3f6e"
+  }
+ },
+ "tidewater-master-pask": {
+  "def": "73704eea",
+  "teams": {
+   "casual@k0": "6f9eb585",
+   "casual@k8": "d4157851",
+   "normal@k0": "0e9b7104",
+   "normal@k8": "ff62ccda"
+  }
+ },
+ "tidewater-master-quayle": {
+  "def": "859e3f98",
+  "teams": {
+   "casual@k0": "3ed93a3b",
+   "casual@k8": "0c92482c",
+   "normal@k0": "f8a17609",
+   "normal@k8": "0693e5f9"
+  }
+ },
+ "tidewater-master-vane": {
+  "def": "3f8f4be0",
+  "teams": {
+   "casual@k0": "c8b09900",
+   "casual@k8": "b00f1df8",
+   "normal@k0": "b47bec5a",
+   "normal@k8": "6f61016f"
+  }
+ },
+ "tidewater-master-wickett": {
+  "def": "d7156070",
+  "teams": {
+   "casual@k0": "b63487d0",
+   "casual@k8": "f6d3138a",
+   "normal@k0": "ffd234dd",
+   "normal@k8": "3a8bec4f"
+  }
+ },
+ "tidewater-maze-ash": {
+  "def": "88b5ac4e",
+  "teams": {
+   "casual@k0": "6e6b0a66",
+   "casual@k8": "d6c9e2f5",
+   "normal@k0": "a7610449",
+   "normal@k8": "aa461f9d"
+  }
+ },
+ "tidewater-maze-bree": {
+  "def": "01e4b80f",
+  "teams": {
+   "casual@k0": "8fbf8456",
+   "casual@k8": "67f9d485",
+   "normal@k0": "b95ca3b5",
+   "normal@k8": "8d0e3f03"
+  }
+ },
+ "tidewater-mill-bertil": {
+  "def": "95d110c4",
+  "teams": {
+   "casual@k0": "54d98348",
+   "casual@k8": "9c5fd564",
+   "normal@k0": "9780a219",
+   "normal@k8": "feecdd70"
+  }
+ },
+ "tidewater-order-diver-one": {
+  "def": "8d3c0130",
+  "teams": {
+   "casual@k0": "a8dbc08b",
+   "casual@k8": "6b845fdd",
+   "normal@k0": "325a199c",
+   "normal@k8": "2a9261b7"
+  }
+ },
+ "tidewater-order-diver-two": {
+  "def": "9994c5f0",
+  "teams": {
+   "casual@k0": "e7556374",
+   "casual@k8": "5173e483",
+   "normal@k0": "564b3187",
+   "normal@k8": "9b665e6d"
+  }
+ },
+ "tidewater-order-lookout": {
+  "def": "2304ce50",
+  "teams": {
+   "casual@k0": "6be57fac",
+   "casual@k8": "c3e5bedf",
+   "normal@k0": "6cd0fdbd",
+   "normal@k8": "ef511f95"
+  }
+ },
+ "tidewater-order-scout": {
+  "def": "a4780b18",
+  "teams": {
+   "casual@k0": "629d969f",
+   "casual@k8": "50c32006",
+   "normal@k0": "f3f80788",
+   "normal@k8": "332dbe82"
+  }
+ },
+ "tidewater-order-sentry": {
+  "def": "64a03c40",
+  "teams": {
+   "casual@k0": "fc1170b7",
+   "casual@k8": "807905f5",
+   "normal@k0": "c224296c",
+   "normal@k8": "34d1f983"
+  }
+ },
+ "tidewater-order-weir-reed": {
+  "def": "52ec4266",
+  "teams": {
+   "casual@k0": "e7bbef7b",
+   "casual@k8": "8fdf97a0",
+   "normal@k0": "3875f980",
+   "normal@k8": "aa906ad8"
+  }
+ },
+ "tidewater-order-weir-sedge": {
+  "def": "a55a2840",
+  "teams": {
+   "casual@k0": "2a4a7998",
+   "casual@k8": "8f03ecba",
+   "normal@k0": "a399473b",
+   "normal@k8": "b42b0b74"
+  }
+ },
+ "tidewater-pass-brannagh": {
+  "def": "7990a15c",
+  "teams": {
+   "casual@k0": "99608e82",
+   "casual@k8": "df151308",
+   "normal@k0": "8cee09c9",
+   "normal@k8": "c53789ee"
+  }
+ },
+ "tidewater-pass-edvin": {
+  "def": "26a62cf4",
+  "teams": {
+   "casual@k0": "16361d64",
+   "casual@k8": "eaff3951",
+   "normal@k0": "ed109cdb",
+   "normal@k8": "100b0b61"
+  }
+ },
+ "tidewater-pass-solveig": {
+  "def": "28b9bad9",
+  "teams": {
+   "casual@k0": "aad7f4c0",
+   "casual@k8": "98f1c3cd",
+   "normal@k0": "e7ed2335",
+   "normal@k8": "271f23e3"
+  }
+ },
+ "tidewater-rival-cassia-arrival": {
+  "def": "510db555",
+  "teams": {
+   "casual@k0": "978332c5",
+   "casual@k8": "e32c95dc",
+   "normal@k0": "6a3e3476",
+   "normal@k8": "e32c95dc"
+  }
+ },
+ "tidewater-rival-cassia-mid": {
+  "def": "dbc59672",
+  "teams": {
+   "casual@k0": "aa4ce220",
+   "casual@k8": "5e3356f1",
+   "normal@k0": "2a31bc45",
+   "normal@k8": "5e3356f1"
+  }
+ },
+ "tidewater-rival-cassia-preChampionship": {
+  "def": "d5afb037",
+  "teams": {
+   "casual@k0": "2c87ad78",
+   "casual@k8": "175516bc",
+   "normal@k0": "b658a719",
+   "normal@k8": "175516bc"
+  }
+ },
+ "tidewater-rival-kasimir-arrival": {
+  "def": "ab7f15dc",
+  "teams": {
+   "casual@k0": "9ef565ae",
+   "casual@k8": "e052d8b1",
+   "normal@k0": "ca37a673",
+   "normal@k8": "e052d8b1"
+  }
+ },
+ "tidewater-rival-kasimir-mid": {
+  "def": "1caad5f7",
+  "teams": {
+   "casual@k0": "14cbb80c",
+   "casual@k8": "9c19bb77",
+   "normal@k0": "ec5ed13d",
+   "normal@k8": "9c19bb77"
+  }
+ },
+ "tidewater-rival-kasimir-preChampionship": {
+  "def": "2ebab2e6",
+  "teams": {
+   "casual@k0": "0ee2f8a8",
+   "casual@k8": "3092e6f7",
+   "normal@k0": "d2e49b1a",
+   "normal@k8": "3092e6f7"
+  }
+ },
+ "tidewater-rival-nadia-arrival": {
+  "def": "4f45bec6",
+  "teams": {
+   "casual@k0": "795173d3",
+   "casual@k8": "6a58f837",
+   "normal@k0": "fc5c7758",
+   "normal@k8": "6a58f837"
+  }
+ },
+ "tidewater-rival-nadia-mid": {
+  "def": "d6f0a37e",
+  "teams": {
+   "casual@k0": "5f57e1b4",
+   "casual@k8": "046faa84",
+   "normal@k0": "83b6ec70",
+   "normal@k8": "046faa84"
+  }
+ },
+ "tidewater-rival-nadia-preChampionship": {
+  "def": "6bc1b34d",
+  "teams": {
+   "casual@k0": "001e22e0",
+   "casual@k8": "0d73d260",
+   "normal@k0": "228ac83c",
+   "normal@k8": "0d73d260"
+  }
+ },
+ "tidewater-rival-rafe-arrival": {
+  "def": "34442987",
+  "teams": {
+   "casual@k0": "8f7d6917",
+   "casual@k8": "797fd172",
+   "normal@k0": "5cee76c8",
+   "normal@k8": "797fd172"
+  }
+ },
+ "tidewater-rival-rafe-mid": {
+  "def": "4f251314",
+  "teams": {
+   "casual@k0": "b8ed3ebc",
+   "casual@k8": "a030cc6c",
+   "normal@k0": "16eaac7d",
+   "normal@k8": "a030cc6c"
+  }
+ },
+ "tidewater-rival-rafe-preChampionship": {
+  "def": "643666ee",
+  "teams": {
+   "casual@k0": "d7a4ddbe",
+   "casual@k8": "24aa6388",
+   "normal@k0": "68e02554",
+   "normal@k8": "24aa6388"
+  }
+ },
+ "tidewater-rival-theo-arrival": {
+  "def": "d2e1ab33",
+  "teams": {
+   "casual@k0": "3b827ad3",
+   "casual@k8": "50c8c2db",
+   "normal@k0": "efc6eeda",
+   "normal@k8": "50c8c2db"
+  }
+ },
+ "tidewater-rival-theo-mid": {
+  "def": "eff4c2c9",
+  "teams": {
+   "casual@k0": "33f1153b",
+   "casual@k8": "ceb81b6b",
+   "normal@k0": "f246972d",
+   "normal@k8": "ceb81b6b"
+  }
+ },
+ "tidewater-rival-theo-preChampionship": {
+  "def": "6aff649b",
+  "teams": {
+   "casual@k0": "83b49575",
+   "casual@k8": "806fbd97",
+   "normal@k0": "6efb1487",
+   "normal@k8": "806fbd97"
+  }
+ },
+ "tidewater-saltreach-petronel": {
+  "def": "b296d26b",
+  "teams": {
+   "casual@k0": "5e55e1d8",
+   "casual@k8": "88f75f50",
+   "normal@k0": "f1da8769",
+   "normal@k8": "898608b8"
+  }
+ },
+ "tidewater-stiltmoor-ada": {
+  "def": "760b9687",
+  "teams": {
+   "casual@k0": "07eda51d",
+   "casual@k8": "d52d8c1a",
+   "normal@k0": "cfb35f3a",
+   "normal@k8": "b6203636"
+  }
+ },
+ "tidewater-teague": {
+  "def": "d4d08c51",
+  "teams": {
+   "casual@k0": "208fd1cc",
+   "casual@k8": "a0107255",
+   "normal@k0": "6cd0b860",
+   "normal@k8": "cfd45e58"
+  }
+ },
+ "tidewater-tubes-garnet": {
+  "def": "1352a419",
+  "teams": {
+   "casual@k0": "8b5583fa",
+   "casual@k8": "547307d5",
+   "normal@k0": "be74349d",
+   "normal@k8": "4b6f86e7"
+  }
+ },
+ "tidewater-tubes-vik": {
+  "def": "9e1fb19a",
+  "teams": {
+   "casual@k0": "3f316afc",
+   "casual@k8": "3b116531",
+   "normal@k0": "d00a6297",
+   "normal@k8": "09c7c6df"
+  }
+ }
+}
