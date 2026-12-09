@@ -53,10 +53,10 @@ Casual and Normal keep their teams; Hard and Master get stronger Kindrels and mo
 |---|---|---|---|
 | Kessel (hazards) | furlcoil (297) | zoltpillar (483) | a second Jagged Ground setter with Hold Fast and Steady Breath |
 | Fenk (stall) | sumpcrawl (354) | eonfern (eonsprint, 445) | Drowsy Pollen, Hold Fast, Steady Breath |
-| Pflug (set-up sweeper) | sedgejab (scythejab, 427) | ridgetusk (475) | Iron Stance, Quicksand Trap |
-| Pflug | tuffcub (tuffdigger, 436) | asterfist (483) | Iron Stance, Battle Cry |
+| Pflug (set-up sweeper) | sedgejab (scythejab, 427) | spurbrawl (478) | Iron Stance, Battle Cry; fighting (ridgetusk went over the game-wide cap after the integ-w38 merge) |
+| Pflug | tuffcub (tuffdigger, 436) | shockbarb (shockveil, 522) | Iron Stance, Battle Cry; fighting (asterfist went over the game-wide cap on Hard after the merge) |
 | Marrows (doubles) | tuskpup (tuskfloe, 492) | twigjab (twigwader, 542) | Rain Chant, Tide Pull; water |
-| Marrows | orbwade (orbcrescent, 518) | aurapuff (497, better Special Attack and support) | Lumen Ward, Radiant Mend on an ally, Hold Fast |
+| Marrows | orbwade (orbcrescent, 518) | speckshell (sphereback, 520) | Star Alignment, Hold Fast (aurapuff went over the cap on Hard after the merge) |
 | Kael (Call-driven) | sablepinch (sabletrap, 493) | jamkit (jamlodge, 528) | keeps his key pieces Goad and Quicksand Trap |
 
 Plan members (lead, win condition, key pieces) are unchanged. Every alternate is non-legendary, in the region's catalog at its stage (branching forms pinned), and under the 12-trainer family cap. Its moves are learned by its level at k = 6 (`leader-plans.test.ts`).
@@ -67,6 +67,8 @@ Plan members (lead, win condition, key pieces) are unchanged. Every alternate is
 - **Brand**: every catalog fire family is on his team or weaker than its members.
 - **Stahl**: blocked. A champion is padded to eight by `championOfEight` (`src/engine/competition/championTeam.ts`, LEADERS-CORE's), which counts authored members and the types they cover. An authored alternate takes a padding slot, so her Normal team changed: her pinned tier-4 miss started passing, which I checked. Her alternate waits until the padding counts per difficulty. Then the first pick is twigjab (twigmaul, 542) for sablepinch.
 - The first picks (strataclaw, slushtusk, squallow, sheafwyrm) are legendary. The catalog test caught it, and I replaced them.
+
+After integ-w38 @ 38e3c75f merged every region's Hard and Master content, asterfist, aurapuff and ridgetusk went over the game-wide cap of 12 (the Tidewater and Terrace difficulty checks failed). Pflug's alternates are now shockbarb and spurbrawl, and the Marrows' is speckshell. All on plan and type, no cap raised. The full suite passes on the merged tree.
 
 ### Hard- and Master-only route trainers
 
