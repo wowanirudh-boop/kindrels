@@ -31,6 +31,8 @@ import {
   BENCH_XP_SHARE,
   baseXp,
   FIRST_LEG_ACTIVE_XP_SHARE,
+  HALL_MASTER_XP_MEMBERS,
+  hallMasterXp,
   levelStep,
   RELATIVE_XP_CAP,
   RELATIVE_XP_EXPONENT,
@@ -69,6 +71,12 @@ export interface XpParams {
 }
 
 let flowParams: XpParams | null = null;
+let flowHallMembers = HALL_MASTER_XP_MEMBERS;
+
+/** Sets the hall-master XP team size the `current` rule uses (lever searches); default the engine's. */
+export function setFlowHallMembers(n: number = HALL_MASTER_XP_MEMBERS): void {
+  flowHallMembers = n;
+}
 
 /** Sets (or clears, with null) the tunables the `current` rule uses in this module. */
 export function setFlowParams(p: XpParams | null): void {
@@ -161,6 +169,7 @@ function award(
   rule: XpRule,
   bench: number = BENCH_XP_SHARE,
   firstLeg = false,
+  hallMaster = false,
 ): Member[] {
   const order = [...team].sort((a, b) => b.level - a.level || (a.id < b.id ? -1 : 1));
   const active = new Set(order.slice(0, foes.length >= 2 ? 2 : 1).map((m) => m.id));
@@ -178,6 +187,8 @@ function award(
         : bench;
     let xp = 0;
     for (const f of foes) xp += rewardUnder(rule, m.level, f.level, f.yield, trainer, share);
+    // v0.70 (after v0.72): a hall master's battle pays as if it fielded at most four. Not in v0.12.
+    if (hallMaster && rule === 'current') xp = hallMasterXp(xp, foes.length, flowHallMembers);
     const p = addXp(m, xp);
     return { id: m.id, level: p.level, xpInLevel: p.xpInLevel };
   });
@@ -314,7 +325,7 @@ export function naturalRegion(
       grade: gradeUnder(t, ace),
       mean: team.reduce((x, m) => x + m.level, 0) / team.length,
     });
-    team = award(team, trainerFoes(master, k, seed, difficulty), true, rule, bench, firstLeg);
+    team = award(team, trainerFoes(master, k, seed, difficulty), true, rule, bench, firstLeg, true);
     firstLeg = false;
   }
   return out;
