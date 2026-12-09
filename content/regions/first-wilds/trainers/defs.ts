@@ -24,6 +24,7 @@ import type {
 } from '../../../../src/contracts/ids';
 import type { Provenance } from '../../../../src/contracts/provenance';
 import type {
+  Difficulty,
   PlanArchetype,
   PlanSwitchRule,
   TeamMemberTemplate,
@@ -78,6 +79,8 @@ export interface KitMember {
   form?: string;
   moves?: readonly string[];
   item?: string;
+  /** Owner decision v0.76: fielded only on these difficulties (absent: every difficulty). */
+  difficulties?: readonly Difficulty[];
 }
 
 export interface TrainerRow {
@@ -96,6 +99,8 @@ export interface TrainerRow {
   team: readonly Member[];
   /** The trainer's game plan (track LEADERS-first-wilds; `TrainerDef.plan`). */
   plan?: PlanRow;
+  /** Owner decision v0.76: the trainer exists only on these difficulties (absent: every one). */
+  difficulties?: readonly Difficulty[];
   intro: string;
   defeat: string;
   /** Said when talked to after a win (track NPC-REGION); default: `FIRST_WILDS_AFTER[id]`. */
@@ -135,7 +140,7 @@ export function planOf(p: PlanRow): TrainerPlan {
 }
 
 /** A `~-60` suffix on the family adds a level offset in per mille of the band (track T25c). */
-function memberOf(m: Member): TeamMemberTemplate {
+export function memberOf(m: Member): TeamMemberTemplate {
   const k: KitMember = typeof m === 'string' ? { f: m } : 'f' in m ? m : { f: m[0], form: m[1] };
   const [family = '', off] = k.f.split('~');
   return {
@@ -143,6 +148,7 @@ function memberOf(m: Member): TeamMemberTemplate {
     ...(k.form !== undefined ? { formOverride: k.form as FormId } : {}),
     ...(k.moves ? { moves: k.moves.map((id) => id as MoveId) } : {}),
     ...(k.item !== undefined ? { heldItem: k.item as ItemId } : {}),
+    ...(k.difficulties ? { difficulties: [...k.difficulties] } : {}),
     ...(off ? { offset: Number(off) } : {}),
   };
 }
@@ -163,6 +169,7 @@ export function row(r: TrainerRow): PlacedTrainer {
     aiProfile: r.ai,
     team: { members: r.team.map(memberOf) },
     ...(r.plan !== undefined ? { plan: planOf(r.plan) } : {}),
+    ...(r.difficulties ? { difficulties: [...r.difficulties] } : {}),
     format: r.format ?? 'singles',
     ...(r.faction !== undefined ? { factionId: r.faction as FactionId } : {}),
     intro: [r.intro],
