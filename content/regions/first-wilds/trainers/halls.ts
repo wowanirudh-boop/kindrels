@@ -137,7 +137,7 @@ export const FIRST_WILDS_HALLS: readonly FirstWildsHall[] = [
         rel: [250, 290],
         cls: 'warden',
         ai: 'defensive',
-        team: ['rubbun', 'tuskpup'],
+        team: ['rubbun', 'algiloth'],
         intro: 'Set your feet. This hall does not hurry.',
         defeat: 'You stood firm.',
         at: ['stonecircle-hall', 5, 9, 'right'],

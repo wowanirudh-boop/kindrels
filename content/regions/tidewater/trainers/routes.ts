@@ -237,7 +237,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     rel: [300, 330],
     story: 320,
     ai: 'opportunist',
-    team: ['elmsprig', 'nettlepuff'],
+    team: ['axomere', 'nettlepuff'],
     intro: 'Lost? Me neither. Battle while we work it out.',
     defeat: 'Left, left, right. Or was it right?',
     after: 'The way out is east. Keep the mangrove at your back.',

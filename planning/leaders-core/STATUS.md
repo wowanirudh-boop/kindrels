@@ -10,7 +10,41 @@ Owner decision 2026-12-09 ("1+2"): the game is skill-based. Every hall master, r
 - Authored moves as a priority list (milestone 4): `5feb99af`.
 - Harness convention, party 8 with random and counter teams: `565ecd78`.
 - Milestone 5 (route tier, plan tags, repetition check, Master escalation, switching): `6942208c`.
-- Champion plan core: the head after `6942208c`.
+- Milestone 5 and the champion plan core, rebased onto `claude/integ-w33`, with the fixes above: branch `claude/leaders-core-w33`.
+
+## Rebase onto integ-w33 and repetition fixes (integrator, 2026-12-09)
+
+Milestone 5 and the champion plan core were rebased onto `claude/integ-w33` (1eb532ac) and pushed as **`claude/leaders-core-w33`**. Rewriting `claude/leaders-core` itself would need a force push, which was not done. Two fixes for the combined code:
+
+1. **Hall trial plans** (integrator ruling): `PLAN_HALL_TRIAL_FIELDS` (the tag fields plus `winCondition`, `setupStages`, `switchRule`) in `src/contracts/trainer.ts`. The plan validator allows them for trainers `hallOfTrainer` finds, other than the master. Key Calls and combos stay boss-only. Terrace's loop (`tests/sim/regions/terrace/skillGapTerrace.ts`) now plays `masterNoSwitch` through `noSwitchAgent`.
+2. **Repetition baseline kept; offenders fixed.** The combined code exceeded the baseline: terrace 70 (67), iron-capital 85 (83), first-wilds 82 (81), and 11 families above their counts. **The baseline numbers are unchanged.** Instead, 19 team members were swapped for a family that shares a type with the old one:
+   - Each new family comes from the region's own families, with every form in the region's catalog, and stays under its own cap.
+   - The trainer's hall type is kept, and levels and offsets are unchanged.
+   - Untouched: bosses, plan leads and win conditions, trainers with a plan, members with authored moves or a pinned form, and first-leg trainers (story position 200 or below).
+
+   Owning tracks, please check these:
+
+| Trainer | File | Was | Now |
+|---|---|---|---|
+| first-wilds hall junior `joris` (Stonecircle) | first-wilds/trainers/halls.ts | tuskpup | algiloth |
+| fjord-beaconholm-petter | fjord/trainers/route.ts | rivglim | aurapuff |
+| ic-hall-dark-nela | iron-capital/trainers/halls.ts | slinkpaw | tanglewisp |
+| iron-capital-depot-guard | iron-capital/trainers/story.ts | scrapmutt, logcub | eavehang, eonfern |
+| iron-capital-depot-sergeant | iron-capital/trainers/story.ts | scrapmutt | eavehang |
+| starwell claim-surveyor-brin | starwell/trainers/factions.ts | jagscale | cuspecter |
+| starwell forest-river-poler | starwell/trainers/field.ts | oasthatch | cymbolt |
+| te-continuum-dena | terrace/trainers/factions.ts | impkin | aurapuff |
+| te-continuum-varn | terrace/trainers/factions.ts | elmsprig | axomere |
+| te-continuum-brenn | terrace/trainers/factions.ts | dartmite, loamsnout | chillcurl, axomere |
+| te-continuum-gale | terrace/trainers/factions.ts | hoarsprig | frostbur |
+| te-continuum-ivo | terrace/trainers/factions.ts | ebbpinch | dawnsprig |
+| te-cloudwood-anouk | terrace/trainers/routes.ts | flitglow | fanemoth |
+| tidewater-hall2-rook | tidewater/trainers/halls.ts | charlug | axomere |
+| tidewater-maze-ash | tidewater/trainers/routes.ts | elmsprig | axomere |
+
+   The trainers the integrator named as new offenders (te-barley-bastian, te-glacier-elin and te-glacier-orrin, iron-capital-inspector-rauch, iron-capital-requisitioner-pech, first-wilds-surveyor-pell) were **not** edited, so the town quests' teams are as their tracks wrote them. Other teams in the same regions were changed so the counts fall back under the baseline. Two swaps were tried and reverted after region tests caught them: `ic-hall-dark-nela` → lithgaze (its evolution is outside Iron Capital's catalog), and `te-hall-mistcloister-1` humdrom → oldbrowse (humdrom is the member that learns its plan's calm-focus).
+
+`npm run check` passes on the combined code (5222 tests), including champion8, the skill-gap harness tests, the plan validator and the repetition check.
 
 ## Champion plan core (integrator ruling, provisional, 2026-12-09)
 

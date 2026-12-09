@@ -24,6 +24,7 @@ import { agent, balanceSetup, battleRoster, npcTeam } from '../../../../tools/ba
 import {
   counterFamilies,
   masherAgent,
+  noSwitchAgent,
   overLevelled,
   SKILL_GAP_PARTY,
   SKILL_GAP_PLAYERS,
@@ -142,7 +143,9 @@ export function terraceSkillGap(o: TerraceGapOptions): SkillGapResult {
       const playerAgent =
         r.player === 'masher' || r.player === 'masherOver'
           ? masherAgent('player')
-          : agent(PERSONA_TIER[r.player], 'player', s + 2);
+          : r.player === 'masterNoSwitch'
+            ? noSwitchAgent(agent(4, 'player', s + 2))
+            : agent(PERSONA_TIER[r.player], 'player', s + 2);
       const npc = agent(foe.aiTier, 'npc', s + 3, r.def.aiProfile, r.def.plan);
       const agents: [BattleAgent, BattleAgent] = side === 0 ? [playerAgent, npc] : [npc, playerAgent];
       const setup = balanceSetup(side === 0 ? p : f, side === 0 ? f : p, s, {
