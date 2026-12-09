@@ -54,7 +54,8 @@ async function readAway(page: Page): Promise<string[]> {
     if (open) {
       const t = (await page.locator('.kr-textbox__text').textContent()) ?? '';
       if (t && seen.at(-1) !== t) seen.push(t);
-      if (await page.locator('.kr-textbox__choices button').count()) await page.waitForTimeout(CHOICE_PAUSE_MS);
+      if (await page.locator('.kr-textbox__choices button').count())
+        await page.waitForTimeout(CHOICE_PAUSE_MS);
       await page.keyboard.press('Enter');
     }
     quiet = !busy && !open ? quiet + 1 : 0;
@@ -89,7 +90,10 @@ test('the hall lobby and the master say the local-capture rule with the count; N
   await readAway(page);
   // "Next:" names the master's type and the recommended level for the first hall.
   const detail = page.locator('.kr-guide__goal-detail');
-  await expect(detail).toContainText(/Ready\? \w+ master; recommended level \d+\. Eligible: \d+ of \d+/, SLOW);
+  await expect(detail).toContainText(
+    /Ready\? \w+ master; recommended level \d+\. Eligible: \d+ of \d+/,
+    SLOW,
+  );
   await shot(page, info, 'guidance-next');
 
   const hall = TIDEWATER_HALLS[0] as (typeof TIDEWATER_HALLS)[number];
