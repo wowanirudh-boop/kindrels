@@ -90,7 +90,7 @@ takes it back, so the quest adds none to the economy.
 
 ## Roadside healer (owner decision v0.73)
 
-Merged `claude/integ-w37` (b589d2f3), which keeps Highbough's plank walker at (24, 13). Canopy had
+Merged `claude/integ-w37` (b589d2f3, then 5e41aaa3), which keeps Highbough's plank walker at (24, 13). Canopy had
 two long stretches (more than `LONG_STRETCH_STEPS` = 110 steps from any heal): Broadgrass
 Savanna (132 steps, 642 tiles over) and Fernroot Trail's east end (117 steps, 47 tiles over).
 One roadside healer covers both: **Drovers' medic Hesper** at the drovers' camp on the savanna
@@ -101,15 +101,15 @@ the savanna's worst tile is 49 steps and Fernroot's 76; Canopy's worst route til
 I tried candidate spots along the road first, in a throwaway test against the same measure; any
 one of them fixed both stretches, so one healer is the minimum.
 
-`tests/sim/balance/starwell-first-hall.test.ts` asserted that no other region has a route medic
-(the premise owner decision v0.73 reverses). Its Canopy line now checks what it protects: the
-medic precedes exactly the four savanna trainers, none of them on Canopy's first leg, so the
-first-leg numbers do not move. Tidewater, Terrace and Fjord keep the old check.
+`tests/sim/balance/starwell-first-hall.test.ts` (integrator's per-region count, base
+`claude/integ-w37` 5e41aaa3): Canopy is now **4**. The count is the route trainers in an area with a
+roadside healer, and Hesper shares Broadgrass Savanna with four: the savanna herder, kite-flyer,
+wrestler and burner. All four come after Rootfall's hall, so none of them is on Canopy's first
+leg, and the first-leg numbers do not move. The test also checks that by name (the four ids, and
+no first-leg trainer among them).
 
-`npm run check` after the merge: everything passes except
-`tests/sim/no-grind/no-grind.test.ts` › "brings the hall team to every hall…" ("expected 41 to
-be greater than or equal to 42"), which fails the same way on `claude/integ-w37` b589d2f3
-without this track's changes. Not touched here.
+`npm run check` after merging 5e41aaa3: pass, 356 files, 5788 passed, 47 expected fail, 14
+skipped (the no-grind failure seen on b589d2f3 is fixed on the new base).
 
 ## Needs from CORE
 

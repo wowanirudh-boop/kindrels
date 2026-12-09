@@ -147,3 +147,27 @@ Each beat is a person whose lines change with the story flags (`ROUTE_BEATS` in 
   runs of the same build is about ±5 fps, so I see no regression, but this sample cannot rule out
   a small one (medium confidence).
 - Screenshots of the six towns and four interiors: no page errors, and the new tiles render.
+
+## Roadside healers (owner decision GDD v0.73; merged claude/integ-w37 at b589d2f3)
+
+Two routes had tiles more than 110 steps from the nearest heal. Their only heal was back in
+Driftmere, over a lift or a gondola: Kiln Atoll was 129 steps at (52,9) and Lee Scrub 122 steps
+at (52,10). One healer on each route's arrival platform, where travellers land, brings every
+route tile within range:
+
+| Route | Healer | Tile | Why there |
+|---|---|---|---|
+| `kiln-atoll` | Lift medic Hesper (`lift-medic`) | (1, 12), corner of the wind-lift pad | The paved landing is the route's only rest spot. The tile is off the walking lane and out of the basalt trainers' sight lines. |
+| `lee-scrub` | Gondola nurse Tamsa (`gondola-nurse`) | (2, 13), on the gondola platform | Off the two-tile path east. Not on scrub (a habitat). |
+
+Both use `T.healFolk` (heal, no `setRespawn`), so neither is a wake-up point. The triggers are in
+`ROADSIDE_HEALERS` in `world/townlife.ts`. Sky Shelf's case in
+`tests/sim/campaign/heal-coverage.test.ts` is unpinned (`it.fails` → `it`) and passes.
+
+`npm run check` after the integ-w37 merge: typecheck, lint, layers, purity and namescan pass.
+Of 5,847 tests, 5,781 passed, 51 were expected fails, 14 were skipped and **1 failed**:
+`tests/sim/no-grind/no-grind.test.ts` › "brings the hall team to every hall…" (41 halls Masterful,
+42 expected). **The same test fails the same way on the base `claude/integ-w37` b589d2f3 without
+this track's changes.** It counts all 47 halls in every region, and its comment points at late
+Tidewater and Terrace halls. Not fixed here and not loosened: for the integrator or the no-grind
+owner.

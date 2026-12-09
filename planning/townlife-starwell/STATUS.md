@@ -174,3 +174,18 @@ Run after `npm run build:e2e`, with stale `vite preview` servers killed first. C
 **Screens.** I looked at screenshots of the six towns and two rooms in the real renderer (1280 × 720). They had no page errors and nothing visibly broken: Wayspring's courtyard, gates and spring; Fogwharf's quay and piers; Canyonmouth's mending house in the rock.
 
 **Frame rate.** No new per-frame work: the changes are map data, rooms and triggers.
+
+## Roadside healers (owner decision v0.73; integrator request on base `claude/integ-w37` @ b589d2f3)
+
+- **Merge.** `claude/integ-w37` is merged into this branch. The merge was clean.
+- **Before.** Starwell's only long stretch was the Ember Fields: 153 steps at the far south-east corner, and 793 of 1036 tiles over `LONG_STRETCH_STEPS` (110).
+- **One healer added:** Claim medic Saffi (`camp-medic`, `T.healFolk`).
+  - She stands on the basalt beside the claim camp at (43,20): open ground, not cinder grass, and not on a single lane.
+  - Her farewell points back west to Canyonmouth's mending house.
+  - She heals but is not a wake-up point (no `setRespawn`).
+- **Unpinned.** Starwell's case in `tests/sim/campaign/heal-coverage.test.ts` is now `it`, and it passes. Glass Dunes was already covered by Caravan medic Idris.
+- **`npm run check`.** Typecheck, lint, layers, purity and namescan pass. Tests: 355 of 356 files pass; 5781 tests passed, 51 expected fail, 14 skipped, 1 failed.
+- **The one failure is not from this branch.**
+  - Test: `tests/sim/no-grind/no-grind.test.ts`, "brings the hall team to every hall … (never Overpowered)". It expects at least 42 Masterful halls and gets 41.
+  - It fails the same way on a clean checkout of `claude/integ-w37` @ b589d2f3 without this branch.
+  - It is outside this track's folders, so I left it for the integrator.

@@ -52,6 +52,8 @@ export const AREA = defineArea({
   ],
   objects: [
     // NPC-REGION: living NPCs (gifts, the tutor, the quest, pickups)
+    // Roadside healer (owner decision v0.73): heals, never a wake-up point.
+    { kind: 'npc', id: 'lift-medic', x: 1, y: 12, facing: 'right' },
     // TOWNLIFE: the route's story beat (content/regions/sky-shelf/world/townlife.ts).
     { kind: 'npc', id: 'core-cutter', x: 47, y: 16, facing: 'left' },
     {

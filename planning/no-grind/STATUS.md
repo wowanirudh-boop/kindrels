@@ -1,5 +1,22 @@
 # Track NO-GRIND: status
 
+## v0.72 regression (integ-w37): hall-master XP paid as if at most six
+
+With v0.72's hall-master sizes (3, 3, 6, 6, 8, 8 in each region), the arrival check fell to 41 Masterful of 47 (needs 42): Ember Hall's eight-member team pushed the Starwell Dome's arrival to 111 against an ace of 100 (Masterful up to 110). Fix, general and not Starwell-only: a hall master's battle pays XP as if the master fielded at most six (`HALL_MASTER_XP_MEMBERS` = 6 in `src/engine/progression/xp/xp.ts`, applied in `applyBattle` for `kind: 'hall'` and in the XP-flow model). No owner rule changed: the 50% floor, the grades and the hall ladder are untouched, and no master's levels, size or forms.
+
+| Hall-master XP cap | Masterful | Overpowered | Mean over the ace | Arrival window |
+|---|---|---|---|---|
+| none (8) | 41 | 0 | 6.3% | holds |
+| **6 (built)** | **42** | 0 | 6.2% | holds |
+| 5 | 42 | 0 | 6.2% | holds |
+| 4 | 42 | 0 | 6.1% | holds |
+| 3 | 42 | 0 | 5.9% | holds |
+
+**v0.74 (advanced regions field eight at every hall):** on integ-w37 at b589d2f3 the advanced masters are not yet eight (Sky Shelf 3,3,6,6,8; Iron Capital 4,4,6,6,8,8,8; First Wilds 3,3,6,6,8), so the sim pads every advanced master to eight with copies of its own members (`setFlowPadAdvancedMasters`; a no-op once they land). With the cap at 6: 42 Masterful, 0 Overpowered, the window holds, all 17 advanced halls Masterful with at least 15 levels to the limit. Without the cap: 41. Caps 5 and 4: also 42. A test in `tests/sim/no-grind` keeps this checked.
+
+Solid at 6: Tidewater's Saltreach, Headwater, Cinderfen; Terrace's Icefall, Saltstair. **Watch:** the Starwell Dome (110 vs 100), Terrace's Mistcloister and Cinder sit exactly on the Masterful limit at every cap from 6 down, so a later region change that adds XP before them can tip them; a smaller cap does not help those three, because their margin comes from route trainers, not masters.
+
+
 ## Built now (integrator ruling, 05:40 IST): owner's 50% floor, factor 1.25, active share 0.6 after the first leg
 
 `src/engine/progression/xp/xp.ts`: `OVERLEVEL_XP_FLOOR` 0.5 (owner), `TRAINER_XP_FACTOR` 1.25, `ACTIVE_XP_SHARE` 0.6, `FIRST_LEG_ACTIVE_XP_SHARE` 1 (k = 0 until the region's first crest; `SliceGame.inFirstLeg()` → `applyBattle(..., { firstLeg })`), `BENCH_XP_SHARE` 0.3. The arrival-level check uses the integrator's window: from 4 levels under the master's ace to the Solid limit over it (an integrator ruling on the owner's "near the hall ace's level"; written today, it replaces this track's own stricter "never under the ace").

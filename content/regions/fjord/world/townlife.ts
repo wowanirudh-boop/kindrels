@@ -520,6 +520,14 @@ export const FJORD_ROOM_FOLK: readonly TownTrigger[] = [
 // ---- People on the routes ------------------------------------------------------------------
 
 export const FJORD_ROUTE_FOLK: readonly TownTrigger[] = [
+  // Roadside healer (owner decision v0.73): heals, never a wake-up point.
+  T.healFolk(
+    'pine-isles',
+    'herb-keeper-gyda',
+    'Herb keeper Gyda',
+    ['Long paddle out here. Sit on the landing a moment.', 'Pine resin and warm moss. Your team first.'],
+    ['There. Rested. The mending hut in Pinecrest is back across the lake.'],
+  ),
   T.folk(
     'harrow-strand',
     'passenger-ruth',

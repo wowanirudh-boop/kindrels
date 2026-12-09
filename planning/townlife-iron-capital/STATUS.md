@@ -151,3 +151,19 @@ script-only Dominion trainers (`IRON_CAPITAL_QUEST_TRAINERS`, `trainers/story.ts
   catch (fled then caught), petition and talk quests played through the script engine.
 - Once, under parallel load, `endgame-tournament.test.ts` hit its 5 s timeout; it passes alone
   and in the full `npm run check`.
+
+## Roadside healer (owner decision v0.73; merged `claude/integ-w37` @ b589d2f3)
+
+- One roadside healer covers all three long stretches: Hut medic Irena (`depot-hut-medic`,
+  Depot Row (24, 10)), at a warming hut where the depot road meets the north road to the cliff
+  climb, beside the three-wide road, off the snowdrift habitat, with a `hut-sign`. Trigger
+  `T.healFolk` in `world/roads.ts` (heals, never a wake-up point).
+- Worst route tile after it: 88 steps (Slagfield, Smelter Road via Irena; Sawmill Trail,
+  Tideway Cut via their towns), under `LONG_STRETCH_STEPS` = 110. Frostline Pass needed no
+  second healer. Iron Capital's case in `tests/sim/campaign/heal-coverage.test.ts` is unpinned
+  (`it.fails` → `it`) and passes.
+- `npm run check`: typecheck, lint, layers, purity, namescan pass; tests 5781 passed, 51 expected
+  fail, 14 skipped, **1 failed**: `tests/sim/no-grind/no-grind.test.ts` "brings the hall team to
+  every hall … (never Overpowered)" (41 Masterful halls, wants 42). It fails the same way on a
+  clean checkout of `claude/integ-w37` @ b589d2f3 with none of this track's changes, so it is
+  pre-existing in the base; not touched here (balance is another track's).
