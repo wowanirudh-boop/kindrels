@@ -22,6 +22,7 @@ import type {
   TypeId,
 } from '../../../../src/contracts/ids';
 import type { HallDef, TrainerDef, TrainerPlan, TrainerRole } from '../../../../src/contracts/trainer';
+import { withDifficultyMembers } from './difficulty';
 import { TERRACE_HALL_ORDER } from './story';
 import { type HallTrainers, type TrainerPlacement, team } from './types';
 
@@ -570,7 +571,7 @@ export const TERRACE_HALL_TRAINERS: readonly HallTrainers[] = SPECS.map((s, i) =
   if (!at || at.area !== `${s.slug}-hall`) throw new Error(`hall order mismatch at ${s.slug}`);
   return {
     hallId: hallIdOf(s.slug),
-    master: def(s.master, 'hallMaster', [at.ace, at.ace], at.storyPos, s.format),
+    master: withDifficultyMembers(def(s.master, 'hallMaster', [at.ace, at.ace], at.storyPos, s.format)),
     juniors: s.juniors.map((j, n) => {
       const p = at.ace - (JUNIOR_GAPS[n] ?? 20);
       return def(j, 'route', [p - 10, p], at.storyPos, s.format);

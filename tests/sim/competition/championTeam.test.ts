@@ -21,7 +21,7 @@ import {
   type RosterFamily,
 } from '../../../src/engine/competition';
 import { memberPosition, npcMemberLevel } from '../../../src/engine/scaling/level';
-import { buildNpcTeam } from '../../../src/engine/trainers';
+import { buildNpcTeam, teamOnDifficulty } from '../../../src/engine/trainers';
 import { regionPacks } from '../../../src/game/campaign/regions';
 import { PLACEHOLDER_CHAMPION_TEAM, placeholderStaff } from '../../../src/game/endgame/global';
 import { createSliceSaveSystem, SliceGame } from '../../../src/game/slice/game';
@@ -156,7 +156,8 @@ describe('every regional champion fields eight (v0.67)', () => {
     for (const p of packs) {
       const champ = p.trainers.find((x) => x.id === p.championId);
       if (!champ) throw new Error(`${p.id}: no champion`);
-      const ids = champ.team.members.map((m) => m.familyId);
+      // The members Normal fields (v0.76: Hard and Master alternates are tagged).
+      const ids = teamOnDifficulty(champ, 'normal').map((m) => m.familyId);
       expect(ids, p.id).toHaveLength(8);
       expect(new Set(ids).size, p.id).toBe(8);
       const pool = new Set((p.rosterFamilies?.(CONTENT) ?? []).map((x) => x.familyId as string));

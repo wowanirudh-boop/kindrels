@@ -14,6 +14,7 @@
  */
 import type { CallId, FamilyId, MoveId, RegionId, TrainerId } from '../../../../src/contracts/ids';
 import type { TrainerDef, TrainerPlan, TrainerRole } from '../../../../src/contracts/trainer';
+import { withDifficultyMembers } from './difficulty';
 import { type PlannedMember, type ReturningEntrant, team } from './types';
 
 const region: RegionId = 'terrace';
@@ -175,7 +176,7 @@ const toDef = (r: Row): TrainerDef => ({
 
 /** The High Council in battle order (the championship's `councilIds`). */
 export const TERRACE_COUNCIL: readonly TrainerDef[] = COUNCIL.map(toDef);
-export const TERRACE_CHAMPION: TrainerDef = toDef(CHAMPION);
+export const TERRACE_CHAMPION: TrainerDef = withDifficultyMembers(toDef(CHAMPION));
 
 /** Named trainers who return as championship entrants (draft §3.8: about 12). */
 export const TERRACE_RETURNING: readonly ReturningEntrant[] = (

@@ -26,7 +26,7 @@ import {
 } from '../../../../content/regions/first-wilds/trainers';
 import { BATTLE_FORMATS } from '../../../../src/contracts/battle';
 import type { AreaId, ClassId, FormId, HallId, RivalId } from '../../../../src/contracts/ids';
-import type { TrainerDef } from '../../../../src/contracts/trainer';
+import { DIFFICULTIES, type TrainerDef } from '../../../../src/contracts/trainer';
 import { isArchetype } from '../../../../src/engine/ai/profiles';
 import { prizeFor } from '../../../../src/engine/economy/prizes';
 import {
@@ -36,6 +36,7 @@ import {
   validateRegionHalls,
 } from '../../../../src/engine/halls';
 import { npcStage } from '../../../../src/engine/scaling';
+import { teamOnDifficulty } from '../../../../src/engine/trainers';
 import { TILE_FLAGS } from '../../../../src/engine/world/format';
 import { floodFill } from '../../../../src/engine/world/validate';
 import { CATALOG, compileAreas, FAMILIES, form, stageCount } from './region';
@@ -192,7 +193,8 @@ describe('First Wilds halls', () => {
     for (const [i, h] of FIRST_WILDS_HALLS.entries()) {
       expect(h.juniors.length, h.def.id).toBeGreaterThanOrEqual(2);
       expect(h.juniors.length, h.def.id).toBeLessThanOrEqual(4);
-      expect(h.def.leaderTeamSize).toBe(h.master.def.team.members.length);
+      // v0.76: Hard and Master alternates are listed beside their slot; the hall's size is Normal's.
+      expect(h.def.leaderTeamSize).toBe(teamOnDifficulty(h.master.def, 'normal').length);
       expect(h.def.relLevel).toEqual(h.master.def.relLevel);
       expect(h.def.storyPos).toBe(h.master.def.storyPos);
       for (const j of h.juniors) {
@@ -205,12 +207,15 @@ describe('First Wilds halls', () => {
         expect(h.def.storyPos, h.def.id).toBeGreaterThan(prev.def.storyPos);
         expect(h.def.leaderTeamSize, h.def.id).toBeGreaterThanOrEqual(prev.def.leaderTeamSize);
       }
-      // Most of the master's team carries the hall's element.
-      const typed = h.master.def.team.members.filter((m) => {
-        const fam = CONTENT.families.get(m.familyId);
-        return fam?.forms.some((id) => form(id).types.includes(h.def.identity as never));
-      });
-      expect(typed.length * 2, h.def.id).toBeGreaterThan(h.master.def.team.members.length);
+      // Most of the master's team carries the hall's element, on every difficulty.
+      for (const d of DIFFICULTIES) {
+        const team = teamOnDifficulty(h.master.def, d);
+        const typed = team.filter((m) => {
+          const fam = CONTENT.families.get(m.familyId);
+          return fam?.forms.some((id) => form(id).types.includes(h.def.identity as never));
+        });
+        expect(typed.length * 2, `${h.def.id} ${d}`).toBeGreaterThan(team.length);
+      }
     }
   });
 });

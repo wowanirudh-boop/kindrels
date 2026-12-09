@@ -131,65 +131,82 @@ The art budget timeout did not recur.
 `npm run check` on the final commit: 356 files, 5797 tests passed, 46 expected failures (4 of them this track's open masher cases: Stepvale, Mistcloister, Saltstair, champion), 0 failed.
 
 
-## Hard and Master content (GDD v0.76, §20)
+## Hard and Master content (GDD v0.76, §20), live with DIFFICULTY milestone 1
 
-Integrator task of 2026-12-09, on `claude/integ-w38` (4a7f31c5, contract `difficulties` on trainers and team members). Casual and Normal do not change.
+Merged `claude/integ-w38` at c072c45e, which carries DIFFICULTY's engine: level factors 1050 and 1100, `difficulties` filtering, and the Hard and Master master sizes. Casual and Normal do not change.
 
-**Not live yet.** The engine does not read `difficulties` until track DIFFICULTY's milestone 1. A tagged member would therefore be fielded on every difficulty, and a Hard-only trainer would stand on Normal. So:
-- the content sits in `content/regions/terrace/trainers/difficulty.ts`, which `./index.ts` does not import (the region loader collects every `TrainerDef` reachable from index's exports);
-- it has a `TERRACE_DIFFICULTY_LIVE = false` switch;
-- `tests/sim/regions/terrace/difficulty.test.ts` checks it as it will play.
-
-**Going live** (when milestone 1 lands):
-- build the six masters, Ness and the champion through `withDifficultyMembers`;
-- add `TERRACE_HARD_ROUTE_DEFS` and `TERRACE_HARD_ROUTE_SPOTS` to `./index.ts`;
-- set the switch;
-- adjust the trainer count to DIFFICULTY's per-hall table;
-- unpin the region.
+The content is in `content/regions/terrace/trainers/difficulty.ts`. The masters, Ness and the champion are built through `withDifficultyMembers`:
+- alternates sit directly after the slot they replace (that member becomes `['casual', 'normal']`);
+- extras come after every member all difficulties field;
+- no plan member (lead, win condition) is ever replaced.
 
 ### Stronger alternates (Casual/Normal member → Hard/Master member)
 
 | Trainer | Alternate |
 |---|---|
 | Marta Selkirk | fodderpip → fellstride |
-| Sorrel Vane | ignitad → asterfist |
+| Sorrel Vane | ignitad → oldbrowse (Battle Cry) |
 | Ruta Kell | delfkid → rockpika |
 | Wil Harrow | draftkite → fenstilt as fengale (air) |
-| Hesper Coale | **none** (see below) |
+| Hesper Coale | **none**: every Terrace fire family is already on her eight, and the other fire form (impkin as impcinder) belongs to a family over the 12-trainer cap |
 | Corin Vasque | tuskpup → fissurefang; irnscute → oldbrowse (same offsets) |
 | Halvard Ness | fellstride → oldbrowse |
-| Tomas Hallin | tombcarp → lockantler |
+| Tomas Hallin | tombcarp → oldbrowse |
 
-**Hesper (Cinder) takes no stronger alternate.** Every fire family of the Terrace catalog is already on her eight, and the only other fire form (impkin as impcinder) belongs to a family over the 12-trainer cap. A stronger non-fire member would break the hall's type.
-
-Every alternate replaces a non-core member (never the lead or win condition). At the trainer's story stage it is a stronger form (higher base total) than the member it replaces.
+Each alternate is a stronger form (higher base total) at the trainer's story stage than the member it replaces.
 
 ### Extra members (Hard 6, 6, 6, 6, 8, 8; Master 8 everywhere)
 
 | Hall | Hard and Master | Master only |
 |---|---|---|
 | Stepvale | cloakit, dingwhelk, jinxnip | fossipinch, drumspade |
-| Mistcloister | dashember, humdrom, dimnook | ridgetusk, dartmite |
+| Mistcloister | dashember, humdrom, dimnook | ferrumble, dartmite |
 | Icefall | | frostbur, drippoda |
 | Ropehang | | dunlurk, dynaflit |
 | Cinder, Saltstair | already 8 | |
 
-### Hard- and Master-only route trainers (three Kindrels each)
+Terrace is unpinned from `PINNED_BY_DIFFICULTY` in `tests/sim/trainers/hall-master-ladder.test.ts`; Hard and Master pass there.
 
-| Trainer | Area | Before hall | Band position |
-|---|---|---|---|
-| Ilse, Ice Climber | Icefall Pass | Icefall | 370–390 |
-| Sander, Rope Tester | Icefall Pass | Ropehang | 380–400 |
-| Maja, Ash Walker | Cinder Gorge | Cinder | 440–460 |
-| Ottar, Dune Scout | Dustwind Plateau | Cinder | 490–510 |
-| Agneta, Ice Fisher | Glacier Lake | Saltstair | 550–570 |
-| Bjarne, Court Usher | Mirrormere | Saltstair | 590–610 |
+### Hard- and Master-only route trainers: none
 
-This follows the integrator's estimate (one from mid-region, two before the late halls) until DIFFICULTY's per-hall table lands.
+DIFFICULTY's content-only table finds the Terrace short on neither Hard nor Master. The six I had drafted before that table landed were removed: on Hard they would only add XP before a hall that is already over the limit (below).
 
-**Repetition, on every difficulty as it will play:**
-- Terrace's overlap count stays at 67.
-- Every added family stays under the 12-trainer cap.
-- The Hard-only teams share at most one family with any other Terrace team.
+### Hard natural arrival at Saltstair: still over the Solid limit (pin kept)
 
-`npm run check` with the v0.76 content: 357 files, 5816 tests passed, 46 expected failures, 0 failed.
+`hard natural terrace` stays in `MISSES` in `tests/sim/no-grind/no-grind.test.ts`. On Hard, the natural run reaches Saltstair at 76 against an ace of 63 (Solid limit 75), the same 76 the DIFFICULTY report measured before this content.
+
+The cause is the ×1.05 trainer levels paying more XP across the whole Saltstair leg: the Dustwind trainers, the ice-cave and glacier-lake faction battles, Mirrormere, and the hall's juniors. The alternates and extras here do not change it. Saltstair already fields eight, and its ace is the plan's win condition, which cannot be replaced.
+
+Every content lever left would remove Hard opponents or lower Hard levels, and the v0.76 rules rule out both:
+- Casual/Normal-only route trainers;
+- weaker Hard-only alternates for the juniors.
+
+This needs a ruling. One option: allow a `['casual', 'normal']` tag on one or two route trainers of the Saltstair leg.
+
+### Shared tests adjusted for tagged members
+
+- `tests/sim/trainers/hall-master-ladder.test.ts` (v0.72 ladder) counted authored members. It now counts `teamOnDifficulty(master, 'normal')`, as DIFFICULTY's authoring notes prescribe.
+  - That also made Iron Capital's v0.72 case pass. Its `PINNED` entry there failed only because of its tagged members, so it was removed (an `it.fails` that passes would turn red).
+- `tests/sim/regions/terrace/sim.test.ts` and `validators.test.ts` compare sizes with `teamOnDifficulty(t, 'normal')`.
+
+- `tests/sim/competition/championTeam.test.ts` ("eight members") counts `teamOnDifficulty(champion, 'normal')`: the Terrace champion's Hard alternate is a ninth authored member.
+
+### Repetition
+
+The integrator's note put the asterfist cap failure (13) on Iron Capital, but on this base asterfist sat at 12. It was this track's Mistcloister alternate that made 13. Fixed here:
+- the Mistcloister alternate is now oldbrowse (ridgetusk also reached 13 on Hard, and dauntfang is unevolved at that story position);
+- the Master-only extra is ferrumble;
+- the champion's alternate is oldbrowse.
+
+Tuffcub and lockantler, tried first, reach 13 once other regions' staged Hard content counts.
+
+The repetition check passes on all four difficulties.
+
+`tests/sim/difficulty/v076.test.ts` (plan members on every difficulty) and the Iron Capital and Tidewater difficulty cases fail on the integ-w38 base without this track's changes: not Terrace's.
+
+`npm run check` on this head: lint, layers, purity and name scan pass. Tests: 5923 passed, 76 expected failures, 5 failed. All five also fail on the integ-w38 base (c072c45e) without this track's changes, and none involves a Terrace trainer:
+- `tests/sim/difficulty/v076.test.ts`: plan members, Iron Capital trainers only;
+- three Iron Capital cases;
+- Tidewater's difficulty repetition case.
+
+Terrace's own and the shared ladder, repetition and champion tests pass on all four difficulties.

@@ -14,6 +14,7 @@ import { FIRST_WILDS_CHAMPION, FIRST_WILDS_COUNCIL } from './championship';
 import type { PlacedTrainer, TrainerSpot } from './defs';
 import { FIRST_WILDS_FACTION_TRAINERS } from './factions';
 import { FIRST_WILDS_HALL_IDS, FIRST_WILDS_HALLS } from './halls';
+import { FIRST_WILDS_HARD_ONLY } from './hard';
 import { FIRST_WILDS_QUEST_TRAINER_DEFS } from './quests';
 import { FIRST_WILDS_ROUTE_TRAINERS } from './routes';
 import { FIRST_WILDS_STORY_TRAINER_DEFS } from './story';
@@ -29,6 +30,8 @@ export * from './story';
 /** Every placed trainer: routes and towns, halls (master first), the faction, the staff. */
 export const FIRST_WILDS_PLACED: readonly PlacedTrainer[] = [
   ...FIRST_WILDS_ROUTE_TRAINERS,
+  // Hard- and Master-only route trainers (owner decision v0.76).
+  ...FIRST_WILDS_HARD_ONLY,
   ...FIRST_WILDS_HALLS.flatMap((h) => [h.master, ...h.juniors]),
   ...FIRST_WILDS_FACTION_TRAINERS,
   ...FIRST_WILDS_COUNCIL,

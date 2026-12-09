@@ -23,11 +23,17 @@ import {
 import { bandFor, levelAt } from '../../../../src/contracts/bands';
 import type { AreaId } from '../../../../src/contracts/ids';
 import type { NpcTeam } from '../../../../src/contracts/npcTeam';
-import type { ScalingCtx, TrainerDef } from '../../../../src/contracts/trainer';
+import { type ScalingCtx, type TrainerDef, trainerOnDifficulty } from '../../../../src/contracts/trainer';
 import { COUNCIL_BAND_POS, REGIONAL_CHAMPION_BAND_POS } from '../../../../src/engine/competition';
 import { doctrineCtx } from '../../../../src/engine/halls';
 import { kitTierFor, npcStage } from '../../../../src/engine/scaling';
-import { buildNpcTeam, npcAiTierOf, npcLevelAt, npcTeamSize } from '../../../../src/engine/trainers';
+import {
+  buildNpcTeam,
+  npcAiTierOf,
+  npcLevelAt,
+  npcTeamSize,
+  trainerOnDifficultyTeam,
+} from '../../../../src/engine/trainers';
 import { CATALOG, compileAreas, form, stageCount } from './region';
 
 const SEEDS = [1, 77];
@@ -61,8 +67,13 @@ for (const k of [0, 7])
     it('builds every team inside the band, at its stage, tier and kit, from catalog forms', () => {
       for (const seed of SEEDS)
         for (const t of FIRST_WILDS_TRAINERS) {
+          // v0.76: a Hard- or Master-only trainer does not exist on Normal, and a Normal team is
+          // the members fielded there (Hard and Master alternates are listed beside their slots).
+          if (!trainerOnDifficulty(t, 'normal')) continue;
           const team = build(t, k, seed);
-          expect(team.kindrels).toHaveLength(npcTeamSize(t, { k, difficulty: 'normal' }));
+          expect(team.kindrels).toHaveLength(
+            npcTeamSize(trainerOnDifficultyTeam(t, 'normal'), { k, difficulty: 'normal' }),
+          );
           expect(team.aiTier, t.id).toBe(npcAiTierOf(t, { k, difficulty: 'normal' }));
           expect(team.kitTier, t.id).toBe(kitTierFor(t.role, k, 'normal'));
           const bias = t.factionId === DOMINION ? DOMINION_DOCTRINE.stageBias : 0;
