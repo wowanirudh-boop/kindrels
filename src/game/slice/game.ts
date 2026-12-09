@@ -49,6 +49,7 @@ import {
   type AccomplishmentKind,
   type AccomplishmentLedger,
   atLeastDifficulty,
+  DIFFICULTIES,
   type Difficulty,
   type TrainerDef,
 } from '../../contracts/trainer';
@@ -95,7 +96,7 @@ import type { EvoPlace } from '../../engine/world/encounters';
 import { initialWorldState, isTrainerDefeated, playerLookOf, regionBand } from '../../engine/world/travel';
 import { titledName } from '../battle/describe';
 import { battleDataFrom, buildBattleSetup } from '../battle/launcher';
-import { difficultyFlags, difficultyFlagsMatch } from '../campaign/difficultyFlags';
+import { difficultyFlag, difficultyFlags, difficultyFlagsMatch } from '../campaign/difficultyFlags';
 import { crestsOf, hallDef, hallParty } from '../campaign/halls';
 import {
   allRegionStarterForms,
@@ -438,11 +439,17 @@ export class SliceGame {
     this.syncDifficultyFlags();
   }
 
-  /** Mirrors the difficulty into the `difficulty-<d>` flags when they differ (v0.76). */
+  /**
+   * Mirrors the difficulty into the `difficulty-<d>` flags when they differ (v0.76). On Casual and
+   * Normal with no difficulty flag set, nothing is written: a missing flag reads false, which
+   * already hides every difficulty-only trainer, so such a save stays as it was.
+   */
   syncDifficultyFlags(): void {
     const d = this.difficulty();
     const flags = this.flags.get();
-    if (!difficultyFlagsMatch(flags, d)) this.flags.set({ ...flags, ...difficultyFlags(d) });
+    if (difficultyFlagsMatch(flags, d)) return;
+    if (!atLeastDifficulty(d, 'hard') && !DIFFICULTIES.some((x) => flags[difficultyFlag(x)])) return;
+    this.flags.set({ ...flags, ...difficultyFlags(d) });
   }
 
   /** Play time in seconds: the saved total plus this session's. */

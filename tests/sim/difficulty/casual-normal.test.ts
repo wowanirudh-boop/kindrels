@@ -18,7 +18,7 @@ describe('Casual and Normal build every trainer as before v0.76', () => {
   it('matches the recorded digests', () => {
     const now = allDigests();
     if (process.env.UPDATE_DIFFICULTY_SNAPSHOT === '1' || !existsSync(FIXTURE)) {
-      writeFileSync(FIXTURE, `${JSON.stringify(now, null, 1)}\n`);
+      writeFileSync(FIXTURE, `${JSON.stringify(now, null, 2)}\n`);
       if (process.env.UPDATE_DIFFICULTY_SNAPSHOT !== '1') throw new Error(`${FIXTURE} was missing; recorded`);
     }
     const was = JSON.parse(readFileSync(FIXTURE, 'utf8')) as Record<string, TrainerDigest>;

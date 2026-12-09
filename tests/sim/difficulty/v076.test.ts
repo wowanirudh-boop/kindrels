@@ -45,6 +45,8 @@ import {
   trainerWhen,
 } from '../../../src/game/campaign/difficultyFlags';
 import { regionPacks, trainersOn } from '../../../src/game/campaign/regions';
+import { createSliceSaveSystem, SliceGame } from '../../../src/game/slice/game';
+import { createMemoryStorage } from '../../../src/platform/storage';
 import { movesReport } from './moves';
 
 const packs = [...regionPacks().values()];
@@ -306,6 +308,19 @@ describe('difficulty-only trainers in the world', () => {
     expect(trainerWhen({})).toBeUndefined();
     expect(trainerWhen({ difficulties: ['hard', 'master'] })).toBe('difficulty-hard || difficulty-master');
     expect(trainerWhen({ difficulties: ['master'] })).toBe('difficulty-master');
+  });
+
+  it('the game keeps the flags in step with the difficulty, and leaves a plain Normal game alone', () => {
+    const g = SliceGame.create(createSliceSaveSystem(createMemoryStorage()), 11);
+    g.setDifficulty('normal');
+    expect(Object.keys(g.flags.get()).filter((f) => f.startsWith('difficulty-'))).toEqual([]);
+    g.setDifficulty('hard');
+    expect(difficultyFlagsMatch(g.flags.get(), 'hard')).toBe(true);
+    g.setDifficulty('normal');
+    expect(difficultyFlagsMatch(g.flags.get(), 'normal')).toBe(true);
+    g.setDifficulty('master');
+    expect(g.flags.get()['difficulty-master' as never]).toBe(true);
+    expect(g.flags.get()['difficulty-hard' as never]).toBe(false);
   });
 
   it('every difficulty-only trainer lists only Hard or Master, stands as its own NPC and is not a hall master', () => {
