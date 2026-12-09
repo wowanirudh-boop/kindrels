@@ -41,7 +41,7 @@ import {
 import { CHAMPIONSHIP_STORY_POS } from '../../../../src/engine/competition/entrant';
 import { doctrineCtx, validateRegionHalls } from '../../../../src/engine/halls';
 import { aiTierFor, kitTierFor, npcStage } from '../../../../src/engine/scaling';
-import { buildNpcTeam, type ScalingCtx } from '../../../../src/engine/trainers';
+import { buildNpcTeam, npcAiTierOf, type ScalingCtx } from '../../../../src/engine/trainers';
 import { checkReachability, floodFill } from '../../../../src/engine/world/validate';
 import {
   AREA_SOURCES,
@@ -144,7 +144,7 @@ describe('Sky Shelf trainer data', () => {
           for (const kin of team.kindrels)
             expect(CATALOG_FORMS.has(kin.formId), `${t.id}: ${kin.formId}`).toBe(true);
           // AI tier and kit by completed-region count (validator).
-          expect(team.aiTier, t.id).toBe(aiTierFor(t.role, k, difficulty));
+          expect(team.aiTier, t.id).toBe(npcAiTierOf(t, { k, difficulty }));
           expect(team.kitTier, t.id).toBe(kitTierFor(t.role, k, difficulty));
           // Stage by story position (validator), member by member.
           team.kindrels.forEach((kin, i) => {
