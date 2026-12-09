@@ -353,7 +353,13 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       setup: prepared.setup,
       data: prepared.data,
       // The Options' combo cap (GDD v0.57; off by default) on top of the battle's own features.
-      features: { ...prepared.features, ...comboCapOption(prefs.comboCap) },
+      // A practice catch spares the wild Kindrel: it keeps 1 HP, so even an over-levelled partner
+      // leaves it catchable (track FIX-PROGRESS; speedrun-first-wilds bug 1).
+      features: {
+        ...prepared.features,
+        ...comboCapOption(prefs.comboCap),
+        ...(battleTip !== null && req.kind === 'wild' ? { spareSide: 1 as const } : {}),
+      },
       foe: prepared.foe,
       ...(prepared.ally ? { ally: prepared.ally } : {}),
       items: prepared.items,

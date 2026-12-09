@@ -124,6 +124,11 @@ export class EffectRuntime implements EffectHost {
     return this.port.features ?? NO_FEATURES;
   }
 
+  /** HP `ks` can lose: down to 0, or to 1 on a spared side (track FIX-PROGRESS). */
+  private room(ks: KindrelState): number {
+    return Math.max(0, ks.k.hp - (this.features.hpFloor?.(ks) ?? 0));
+  }
+
   private who(ks: KindrelState): Who {
     return { side: ks.side, slot: slotOf(this.state, ks), uid: ks.k.uid };
   }
@@ -221,7 +226,7 @@ export class EffectRuntime implements EffectHost {
         crit: false,
         roll: this.rng.int(ROLL_MIN, ROLL_MAX),
       });
-      const amount = Math.min(dmg, ks.k.hp);
+      const amount = Math.min(dmg, this.room(ks));
       ks.k.hp -= amount;
       this.emit({ kind: 'confusedHit', who, amount, hp: ks.k.hp });
       if (ks.k.hp === 0) this.port.faint(ks, null);
@@ -399,7 +404,7 @@ export class EffectRuntime implements EffectHost {
 
   recoil(user: KindrelState, amount: number): void {
     if (!isAble(user)) return;
-    const lost = Math.min(amount, user.k.hp);
+    const lost = Math.min(amount, this.room(user));
     user.k.hp -= lost;
     this.emit({ kind: 'recoil', who: this.who(user), amount: lost, hp: user.k.hp });
     if (user.k.hp === 0) this.port.faint(user, null);
@@ -523,7 +528,7 @@ export class EffectRuntime implements EffectHost {
 
   private residual(ks: KindrelState, amount: number, cause: EffectDamageCause): void {
     if (amount <= 0 || !isAble(ks)) return;
-    const lost = Math.min(amount, ks.k.hp);
+    const lost = Math.min(amount, this.room(ks));
     ks.k.hp -= lost;
     this.emit({ kind: 'effectDamage', who: this.who(ks), amount: lost, hp: ks.k.hp, cause });
     if (ks.k.hp === 0) this.port.faint(ks, null);
@@ -531,7 +536,7 @@ export class EffectRuntime implements EffectHost {
 
   private statusDamage(ks: KindrelState, status: MajorStatusId | 'bound', amount: number): void {
     if (!isAble(ks)) return;
-    const lost = Math.min(amount, ks.k.hp);
+    const lost = Math.min(amount, this.room(ks));
     ks.k.hp -= lost;
     this.emit({ kind: 'statusDamage', who: this.who(ks), status, amount: lost, hp: ks.k.hp });
     if (ks.k.hp === 0) this.port.faint(ks, null);
