@@ -28,8 +28,6 @@ const MISSES: Readonly<Record<string, readonly ('masher' | 'master')[]>> = {
   'canopy-hall-highbough-master': ['master'],
   // Six: masher 58% here, 46% at 24 battles.
   'canopy-hall-reefmouth-master': ['masher'],
-  // Eight: tier 4 (counter) 67% here, 71% at 24 battles (borderline).
-  'canopy-hall-sinkward-master': ['master'],
 };
 
 describe('Canopy leaders: the skill gap at k = 4', () => {
