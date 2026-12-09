@@ -176,7 +176,8 @@ export class WorldScene extends Phaser.Scene {
     scope.pushContext('overworld');
     scope.onPress('confirm', () => this.confirm());
     // Every direction press is remembered briefly, so a tap shorter than a frame still steps.
-    for (const d of DIRS) scope.onPress(d, () => this.moveIntent.press(d, performance.now()));
+    for (const d of DIRS)
+      scope.onPress(d, () => this.moveIntent.press(d, performance.now(), this.systems?.busy() === true));
 
     this.sim = new WorldSim({
       lookup: this.areas.lookup,
@@ -583,7 +584,9 @@ export class WorldScene extends Phaser.Scene {
       px: p.x,
       py: p.y,
       facing: this.sim.facing,
-      moving: this.sim.moving,
+      // A buffered tap is a step about to start (at most a frame away): a check that waits for
+      // `moving === false` must not read the tile before that step has even begun.
+      moving: this.sim.moving || this.moveIntent.pending,
       mode: this.sim.mode,
       simMs: this.sim.timeMs,
       zoom: this.cameras.main.zoom,
@@ -614,9 +617,8 @@ export class WorldScene extends Phaser.Scene {
     }
     this.frameMs.push(delta);
     if (this.frameMs.length > 1200) this.frameMs.splice(0, 600);
-    // A press made while the world is busy (a script walking the player asks for no input) is
-    // not stepped on afterwards.
-    if (this.systems?.busy()) this.moveIntent.reset();
+    // A tap survives a short busy blip but not a dialogue or a script (./moveIntent, BUSY_GRACE_MS).
+    this.moveIntent.frame(this.systems?.busy() === true, performance.now());
     // A long stall (tab in background) must not teleport the player across the map.
     this.sim.update(Math.min(delta, 250), () => this.intent());
     this.walks.update(Math.min(delta, 250));
@@ -681,8 +683,8 @@ export class WorldScene extends Phaser.Scene {
     const now = performance.now();
     const runHeld = input.held('run');
     // No movement while a battle, a dialogue, a ride or a script runs.
+    // The buffered tap is kept through a short busy blip (`frame` clears it after a longer one).
     if (this.systems?.busy()) {
-      this.moveIntent.reset();
       return { dir: null, run: MoveIntent.run({ runHeld, alwaysRun: this.alwaysRun() }) };
     }
     let stick: Direction | null = null;
