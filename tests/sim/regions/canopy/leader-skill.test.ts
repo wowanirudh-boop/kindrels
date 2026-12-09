@@ -2,7 +2,7 @@
  * The Canopy leaders are won by understanding, not numbers (track LEADERS-canopy; owner decision
  * 2026-12-09 "1+2"). LEADERS-CORE's harness convention at k = 4: the masher plays a random party
  * of eight, tier 4 a counter-picked party of eight; hall 1 has its own pair of targets. Every hall
- * master fields eight (GDD v0.71). Misses are `it.fails` with their rates, so they turn red the
+ * master grows through the region, 3, 3, 6, 6, 8, 8 (GDD v0.72). Misses are `it.fails` with their rates, so they turn red the
  * day they are fixed; numbers and reasons: planning/leaders-canopy/STATUS.md.
  */
 import { describe, it } from 'vitest';
@@ -20,11 +20,15 @@ const LEADERS = [
 
 /** Rows that miss their target at this sample (STATUS.md, "Conflicts"). */
 const MISSES: Readonly<Record<string, readonly ('masher' | 'master')[]>> = {
-  // Tier 4 (counter) 58% here, 50% at 24 battles: eight fast attackers out-race even a counter team.
+  // Three Kindrels (GDD v0.72) against a party of eight: masher 100% here and at 24 battles.
+  'canopy-hall-rootfall-master': ['masher'],
+  // Three Kindrels: masher 92% here, 96% at 24 battles.
+  'canopy-hall-pyramid-master': ['masher'],
+  // Six: tier 4 (counter) 67% here, 79% at 24 battles (borderline).
   'canopy-hall-highbough-master': ['master'],
-  // Tier 4 (counter) 50% here, 29% at 24 battles: eight status-and-heal bodies outlast it.
-  'canopy-hall-reefmouth-master': ['master'],
-  // Tier 4 (counter) 67% here, 71% at 24 battles: borderline.
+  // Six: masher 58% here, 46% at 24 battles.
+  'canopy-hall-reefmouth-master': ['masher'],
+  // Eight: tier 4 (counter) 67% here, 71% at 24 battles (borderline).
   'canopy-hall-sinkward-master': ['master'],
 };
 
