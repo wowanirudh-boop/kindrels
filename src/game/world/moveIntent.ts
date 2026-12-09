@@ -39,15 +39,41 @@ export interface MoveInputs {
   now: number;
 }
 
+/**
+ * A tap survives a busy spell this short (ms): a one-frame script or an autosave at the tile the
+ * player just reached must not eat the tap that follows. A longer spell (a dialogue, a cutscene)
+ * clears it, so nothing walks on after the world was taken over.
+ */
+export const BUSY_GRACE_MS = 250;
+
 export class MoveIntent {
   private lastDir: Direction | null = null;
   private tap: { dir: Direction; at: number } | null = null;
   private readonly pressedAt = new Map<Direction, number>();
+  private busySince: number | null = null;
 
-  /** A direction was pressed (an edge, not a repeat). */
-  press(dir: Direction, now: number): void {
-    this.tap = { dir, at: now };
+  /** A direction was pressed (an edge, not a repeat). A press while the world is busy is dropped. */
+  press(dir: Direction, now: number, busy = false): void {
     this.pressedAt.set(dir, now);
+    if (!busy) this.tap = { dir, at: now };
+  }
+
+  /** A tap waits for the next step boundary (the next frame when standing still). */
+  get pending(): boolean {
+    return this.tap !== null;
+  }
+
+  /**
+   * Called every frame with the world's busy state: a busy spell longer than `BUSY_GRACE_MS`
+   * clears the buffer; a shorter one keeps it.
+   */
+  frame(busy: boolean, now: number): void {
+    if (!busy) {
+      this.busySince = null;
+      return;
+    }
+    this.busySince ??= now;
+    if (now - this.busySince > BUSY_GRACE_MS) this.reset();
   }
 
   /** Forgets everything (a dialogue or a battle took over; a new scene). */

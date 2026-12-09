@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Direction } from '../../engine/world/format';
-import { type MoveInputs, MoveIntent } from './moveIntent';
+import { BUSY_GRACE_MS, type MoveInputs, MoveIntent } from './moveIntent';
 
 const inputs = (held: Direction[], now: number, extra: Partial<MoveInputs> = {}): MoveInputs => ({
   held: (d) => held.includes(d),
@@ -64,5 +64,35 @@ describe('MoveIntent (track FIX-MOVEMENT)', () => {
     m.press('down', 0);
     m.reset();
     expect(m.next(inputs([], 10)).dir).toBe(null);
+  });
+
+  it('a tap is pending until a boundary takes it', () => {
+    const m = new MoveIntent();
+    expect(m.pending).toBe(false);
+    m.press('left', 0);
+    expect(m.pending).toBe(true);
+    m.next(inputs([], 16));
+    expect(m.pending).toBe(false);
+  });
+
+  it('keeps a tap through a short busy blip, and clears it after a longer busy spell', () => {
+    const m = new MoveIntent();
+    m.press('up', 0);
+    m.frame(true, 10);
+    m.frame(true, 10 + BUSY_GRACE_MS);
+    m.frame(false, 20 + BUSY_GRACE_MS);
+    expect(m.next(inputs([], 30 + BUSY_GRACE_MS)).dir).toBe('up');
+    m.press('up', 1000);
+    m.frame(true, 1010);
+    m.frame(true, 1011 + BUSY_GRACE_MS);
+    expect(m.pending).toBe(false);
+    expect(m.next(inputs([], 1300 + BUSY_GRACE_MS)).dir).toBe(null);
+  });
+
+  it('drops a press made while the world is busy', () => {
+    const m = new MoveIntent();
+    m.press('down', 0, true);
+    expect(m.pending).toBe(false);
+    expect(m.next(inputs([], 16)).dir).toBe(null);
   });
 });

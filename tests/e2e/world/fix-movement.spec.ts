@@ -80,6 +80,29 @@ test('under CPU throttling, a tap during a step always takes the next step', asy
   expect(errors).toEqual([]);
 });
 
+// Integrator, integ-w35 CI (canopy-grapple): a check that waited for `moving === false` could pass
+// in the frame gap before a buffered tap's step began, read the old tile and tap again, so one
+// "tap" walked two tiles. The world now reads as moving while a tap waits for its step.
+test('right after a tap the world already reads as moving, before any frame has run', async ({ page }) => {
+  const errors = await openWorld(page);
+  await settle(page);
+  for (let t = 0; t < 10; t++) {
+    await page.waitForFunction(() => window.__kindrelsWorld?.state().moving === false);
+    const n = await page.evaluate(() => window.__kindrelsWorld?.steps().length ?? 0);
+    // Key-down and key-up in one task: no frame can run between them and the read.
+    const code = t % 2 ? 'ArrowUp' : 'ArrowDown';
+    const moving = await page.evaluate((c) => {
+      window.dispatchEvent(new KeyboardEvent('keydown', { code: c, key: c }));
+      window.dispatchEvent(new KeyboardEvent('keyup', { code: c, key: c }));
+      return window.__kindrelsWorld?.state().moving;
+    }, code);
+    expect(moving, `trial ${t}: reads as moving before the tap's step has begun`).toBe(true);
+    // And the tap takes its one step.
+    await page.waitForFunction((m) => (window.__kindrelsWorld?.steps().length ?? 0) >= m, n + 1);
+  }
+  expect(errors).toEqual([]);
+});
+
 test('a tap toward a blocked tile turns the player in place (to talk)', async ({ page }) => {
   // (1, 7) on the meadow: the map's wall is to the left (speedrun-first-wilds: a tap toward the
   // hall elder did not turn the player, so Enter talked to nothing).
@@ -261,5 +284,84 @@ test.describe('the Reed Skiff at Stiltmoor (speedrun-tidewater)', () => {
     await page.locator('.kr-textbox__choices button', { hasText: /^Yes$/ }).click();
     await expect.poll(async () => (await world(page)).y, { timeout: 30_000 }).toBe(ashore.y + 1);
     await expect.poll(async () => (await world(page)).skiff).toBe('afloat');
+  });
+});
+
+test.describe('a tap right after arriving somewhere is not eaten (integ-w35)', () => {
+  const settled = (page: Page) =>
+    page.waitForFunction(() => window.__kindrelsWorld?.state().moving === false, null, { timeout: 30_000 });
+  const at = (page: Page) =>
+    page.evaluate(() => {
+      const s = window.__kindrelsWorld?.state();
+      return { areaId: String(s?.areaId), x: Number(s?.x), y: Number(s?.y) };
+    });
+
+  test('the first tap in Stiltmoor, straight after the seam from Cradlewater', async ({ page }) => {
+    test.setTimeout(120_000);
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(String(e)));
+    await page.goto('/?test=1&speed=0&seed=7&partner=brimbub&start=cradlewater,22,10');
+    await page.locator('[data-title="new"]').click({ timeout: 30_000 });
+    await page.waitForFunction(
+      () => !!window.__kindrelsPlay && !!window.__kindrelsWorld?.state().areaId,
+      null,
+      {
+        timeout: 30_000,
+      },
+    );
+    await frames(page, 10);
+    await readAway(page);
+    await page.keyboard.down('ArrowRight');
+    await page.waitForFunction(() => window.__kindrelsWorld?.state().areaId === 'stiltmoor', null, {
+      timeout: 30_000,
+    });
+    await page.keyboard.up('ArrowRight');
+    await settled(page);
+    const arrived = await at(page);
+    await page.keyboard.press('ArrowRight');
+    await settled(page);
+    expect(await at(page)).toEqual({ ...arrived, x: arrived.x + 1 });
+    expect(errors).toEqual([]);
+  });
+
+  test('the first tap at the Highbough ladder head, straight after the climb', async ({ page }) => {
+    test.setTimeout(120_000);
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(String(e)));
+    await page.goto('/?test=1&speed=0&seed=7&region=canopy&items=grapple-line:1');
+    await page.locator('[data-title="new"]').click({ timeout: 30_000 });
+    await page.waitForFunction(
+      () => !!window.__kindrelsPlay && !!window.__kindrelsWorld?.state().areaId,
+      null,
+      {
+        timeout: 30_000,
+      },
+    );
+    await frames(page, 10);
+    await readAway(page);
+    // As canopy-grapple.spec.ts: crests 1 and 2 won, the route trainers on the way beaten.
+    await page.evaluate(() => {
+      for (const f of [
+        'hall-canopy-rootfall-won',
+        'hall-canopy-pyramid-won',
+        'trainer-canopy-highbough-lookout-defeated',
+        'trainer-canopy-highbough-plankwalker-defeated',
+      ])
+        window.__kindrelsPlay?.setFlag(f, true);
+      window.__kindrelsPlay?.place('highbough', 22, 18);
+    });
+    await page.waitForFunction(() => window.__kindrelsWorld?.state().y === 18, null, { timeout: 30_000 });
+    await readAway(page);
+    // Climb tap by tap: 18 → 14, the ladder head.
+    for (let y = 17; y >= 14; y--) {
+      await page.keyboard.press('ArrowUp');
+      await settled(page);
+      expect((await at(page)).y).toBe(y);
+    }
+    // The very next tap steps onto the plaza.
+    await page.keyboard.press('ArrowUp');
+    await settled(page);
+    expect(await at(page)).toEqual({ areaId: 'highbough', x: 22, y: 13 });
+    expect(errors).toEqual([]);
   });
 });
