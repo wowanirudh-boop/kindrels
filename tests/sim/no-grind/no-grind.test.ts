@@ -113,21 +113,17 @@ describe('the arrival checks on every difficulty', () => {
   // planning/difficulty/STATUS.md (more trainers on Hard and Master, not more XP). Region tracks:
   // remove your pin when your region passes. A miss is never tuned away here.
   const MISSES: ReadonlySet<string> = new Set([
-    'hard natural fjord',
     'hard natural sky-shelf',
     'hard natural iron-capital',
     'hard natural first-wilds',
     'hard natural terrace',
-    'hard content fjord',
     'hard content sky-shelf',
     'hard content iron-capital',
     'hard content first-wilds',
-    'master natural fjord',
     'master natural sky-shelf',
     'master natural iron-capital',
     'master natural first-wilds',
     'master content starwell',
-    'master content fjord',
     'master content sky-shelf',
     'master content iron-capital',
     'master content first-wilds',

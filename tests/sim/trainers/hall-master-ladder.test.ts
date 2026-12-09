@@ -70,6 +70,7 @@ describe('hall masters grow 3, 3, 6, 6, 8, 8 within each region (v0.72)', () => 
   }
 
   it('adding members to a master changes no member’s level (the approved ladder)', () => {
+    // v0.76: on Normal, the members fielded there (`teamOnDifficulty`).
     const masters = [...regionPacks().values()].flatMap((p) =>
       p.halls
         .map((h) => p.trainers.find((t) => t.id === h.hallMasterId))
@@ -106,8 +107,8 @@ describe('hall masters grow 3, 3, 6, 6, 8, 8 within each region (v0.72)', () => 
 const PINNED_BY_DIFFICULTY: Readonly<Record<Difficulty, ReadonlySet<string>>> = {
   casual: new Set([]),
   normal: new Set([]),
-  hard: new Set(['terrace', 'starwell', 'fjord']),
-  master: new Set(['terrace', 'starwell', 'fjord']),
+  hard: new Set(['terrace', 'starwell']),
+  master: new Set(['terrace', 'starwell']),
 };
 
 describe('hall master sizes per difficulty (v0.76)', () => {

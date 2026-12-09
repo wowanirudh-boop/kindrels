@@ -28,6 +28,7 @@ import {
   FJORD_ROUTE_TRAINERS,
   FJORD_TRAINERS,
   FJORD_TRAINERS_BY_ID,
+  membersOn,
 } from '../../../../content/regions/fjord/trainers';
 import { FACTIONS } from '../../../../content/story/factions';
 import { STORY_BANNED_WORDS } from '../../../../content/story/tone';
@@ -167,7 +168,8 @@ describe('Fjord Isles halls', () => {
       expect(h.areaId).toBe(h.id);
       const master = FJORD_TRAINERS_BY_ID.get(h.hallMasterId);
       expect(master?.role, h.id).toBe('hallMaster');
-      expect(master?.team.members.length).toBe(h.leaderTeamSize);
+      // Owner decision v0.76: the HallDef's size is the Normal team's (Hard and Master add members).
+      expect(master ? membersOn(master, 'normal').length : 0).toBe(h.leaderTeamSize);
       expect(h.leaderTeamSize).toBeGreaterThanOrEqual(HALL_LEADER_TEAM_MIN);
       expect(h.leaderTeamSize).toBeLessThanOrEqual(HALL_LEADER_TEAM_MAX);
       expect(h.juniorTrainerIds.length).toBeGreaterThanOrEqual(2);
