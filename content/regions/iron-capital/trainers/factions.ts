@@ -264,9 +264,9 @@ const KAEL = dominion({
   team: [
     plan('scrapmutt', ['bulwark-plating', 'piston-drive', 'fault-line', 'steady-breath'], 'bark-vest'),
     plan('sablepinch', ['goad', 'quicksand-trap', 'eclipse-rend', 'forge-hammer'], 'thrift-knot'),
-    alt(plan('jamkit', ['goad', 'quicksand-trap', 'tremor-stomp', 'eclipse-rend'])),
     plan('jaspling>jaspermaw', ['tyrant-crush', 'skyrend-dive', 'ambush-maul', 'hoard-guard'], 'breath-bead'),
     plan('lodestride', ['pulsar-burst', 'magma-surge', 'crystal-ray', 'plate-up'], 'focus-prism'),
+    alt(plan('jamkit', ['goad', 'tremor-stomp', 'eclipse-rend', 'frost-lance'])),
     plan('threnwhelp', ['hollowing-gaze', 'skyrend-dive', 'wraith-raid', 'regal-poise'], 'sight-lens'),
     plan('turrivet', ['piston-drive', 'crushing-hug', 'plate-up', 'steady-breath'], 'weighted-band'),
   ],
