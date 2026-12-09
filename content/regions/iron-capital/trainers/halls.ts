@@ -17,7 +17,15 @@
  */
 import type { RelLevel } from '../../../../src/contracts/bands';
 import type { BattleFormat } from '../../../../src/contracts/battle';
-import { type AreaId, crestId, hallId, type TrainerId, type TypeId } from '../../../../src/contracts/ids';
+import {
+  type AreaId,
+  crestId,
+  type FamilyId,
+  hallId,
+  type MoveId,
+  type TrainerId,
+  type TypeId,
+} from '../../../../src/contracts/ids';
 import type { HallDef, TrainerDef } from '../../../../src/contracts/trainer';
 import { CLASS, plan, REGION, spot, type TrainerSpot, trainer } from './common';
 import { leaderPlan } from './plans';
@@ -105,11 +113,14 @@ const SPECS: HallSpec[] = [];
         s,
         cls: CLASS.artificer,
         ai: 'defensive',
-        // Shows the first piece: caltrops, then a wall to make the player switch.
-        team: [
-          plan('fieldbore', ['jagged-ground', 'fault-line', 'steady-breath', 'frost-lance']),
-          plan('rivglim', ['plate-up', 'steady-breath', 'magnetic-lance', 'dawn-ray']),
-        ],
+        team: ['zoltpillar', 'seedgaze', 'turrivet'],
+        // A plan tag (LEADERS-CORE): previews one piece of the master's plan.
+        plan: {
+          archetype: 'hazards',
+          lead: 'zoltpillar' as FamilyId,
+          keyMoves: ['jagged-ground' as MoveId],
+          counter: 'Lead with your answer and switch only with purpose.',
+        },
         intro: 'I sweep the floor and fight the visitors. Today, mostly the second.',
         defeat: 'Back to the broom, then.',
         after: 'The mistress made me sweep for a year first. It helped.',
@@ -123,11 +134,14 @@ const SPECS: HallSpec[] = [];
         s,
         cls: CLASS.warden,
         ai: 'attrition',
-        // Walls: Barrier and Plate Up; hit the soft special side.
-        team: [
-          plan('scrapmutt', ['bulwark-plating', 'plate-up', 'steady-breath', 'fault-line']),
-          plan('sablepinch', ['plate-up', 'goad', 'crushing-hug', 'magnetic-lance']),
-        ],
+        team: ['furlcoil', 'tapermoth', 'turrivet'],
+        // A plan tag (LEADERS-CORE): previews one piece of the master's plan.
+        plan: {
+          archetype: 'hazards',
+          lead: 'furlcoil' as FamilyId,
+          keyMoves: ['plate-up' as MoveId],
+          counter: 'Lead with your answer and switch only with purpose.',
+        },
         intro: 'Heat, strike, quench. Let us see which step you skip.',
         defeat: 'Clean work. The mistress will like that.',
         after: 'Metal laughs at grass and ice. Fire makes it sweat.',
@@ -208,11 +222,14 @@ const SPECS: HallSpec[] = [];
         s,
         cls: CLASS.combat,
         ai: 'aggressor',
-        // Paralysis first, then the Stun Coil recipe.
-        team: [
-          plan('thrumbit', ['numbing-pulse', 'jolt-dash', 'arc-lance', 'husk-breaker']),
-          plan('ohmbarb', ['numbing-pulse', 'coil-lash', 'jolt-dash', 'arc-lance']),
-        ],
+        team: ['ohmbarb', 'thatchgeck', 'zoltpillar'],
+        // A plan tag (LEADERS-CORE): previews one piece of the master's plan.
+        plan: {
+          archetype: 'speedControl',
+          lead: 'ohmbarb' as FamilyId,
+          keyMoves: ['numbing-pulse' as MoveId],
+          counter: 'Cure paralysis and answer priority with priority.',
+        },
         intro: 'I climb poles for a living. This is the restful part of my day.',
         defeat: 'Fuse blown. My fault.',
         after: 'Terra types shrug off a shock. Remember that.',
@@ -226,11 +243,14 @@ const SPECS: HallSpec[] = [];
         s,
         cls: CLASS.naturalist,
         ai: 'opportunist',
-        // Quicksand Trap: two Speed stages down, and they stay while you stay in.
-        team: [
-          plan('conduray', ['quicksand-trap', 'arc-lance', 'jolt-dash', 'static-hum']),
-          plan('tinsbill', ['numbing-pulse', 'arc-lance', 'dawn-ray', 'quick-step']),
-        ],
+        team: ['illumite', 'trellshade', 'zoltpillar'],
+        // A plan tag (LEADERS-CORE): previews one piece of the master's plan.
+        plan: {
+          archetype: 'speedControl',
+          lead: 'illumite' as FamilyId,
+          keyMoves: ['quicksand-trap' as MoveId],
+          counter: 'Cure paralysis and answer priority with priority.',
+        },
         intro: 'Every lamp on the towpath is mine. Mind the glare.',
         defeat: 'You walked straight through the light.',
         after: 'I light the ward lamps at dusk. Come and watch some time.',
@@ -244,11 +264,14 @@ const SPECS: HallSpec[] = [];
         s,
         cls: CLASS.tactician,
         ai: 'counterSpecialist',
-        // Priority: Jolt Dash and Quick Step finish what is left.
-        team: [
-          plan('shockbarb', ['jolt-dash', 'quick-step', 'coil-lash', 'sweep-kick']),
-          plan('tanglewisp', ['jolt-dash', 'numbing-pulse', 'phantom-surge', 'umbral-wave']),
-        ],
+        team: ['eavehang', 'ohmbarb', 'tapermoth'],
+        // A plan tag (LEADERS-CORE): previews one piece of the master's plan.
+        plan: {
+          archetype: 'speedControl',
+          lead: 'eavehang' as FamilyId,
+          keyMoves: ['quick-step' as MoveId],
+          counter: 'Cure paralysis and answer priority with priority.',
+        },
         intro: 'I log every surge. You will be a short entry.',
         defeat: 'A longer entry than planned.',
         after: 'Entry noted: one challenger, one win. Yours.',
@@ -314,11 +337,14 @@ const SPECS: HallSpec[] = [];
         s,
         cls: CLASS.artificer,
         ai: 'disruptor',
-        // Venom Dose: damage that grows every turn.
-        team: [
-          plan('sumpcrawl', ['venom-dose', 'corroding-claw', 'steady-breath', 'foul-mist']),
-          plan('zestink', ['venom-dose', 'blight-pulse', 'hold-fast', 'purge-draught']),
-        ],
+        team: ['zestink', 'thatchgeck', 'trellshade'],
+        // A plan tag (LEADERS-CORE): previews one piece of the master's plan.
+        plan: {
+          archetype: 'stall',
+          lead: 'zestink' as FamilyId,
+          keyMoves: ['venom-dose' as MoveId],
+          counter: 'Do not strike into a guard twice; poison cannot touch metal.',
+        },
         intro: 'Gloves on. Not for me. For you.',
         defeat: 'I will write that one down.',
         after: 'Remedy Tonics clear poison. Carry a few.',
@@ -332,11 +358,14 @@ const SPECS: HallSpec[] = [];
         s,
         cls: CLASS.warden,
         ai: 'attrition',
-        // Hold Fast and heal: do not attack into a guard twice.
-        team: [
-          plan('nettlepuff', ['hold-fast', 'steady-breath', 'blight-pulse', 'buffeting-wind']),
-          plan('tenebrit', ['venom-dose', 'cheap-shot', 'corroding-claw', 'foul-mist']),
-        ],
+        team: ['eavehang', 'seedgaze', 'zestink'],
+        // A plan tag (LEADERS-CORE): previews one piece of the master's plan.
+        plan: {
+          archetype: 'stall',
+          lead: 'eavehang' as FamilyId,
+          keyMoves: ['hold-fast' as MoveId],
+          counter: 'Do not strike into a guard twice; poison cannot touch metal.',
+        },
         intro: 'Breathe shallow in here. Fight however you like.',
         defeat: 'Fair. Slow, but fair.',
         after: 'Poison does nothing to metal types. Use that.',
@@ -350,11 +379,14 @@ const SPECS: HallSpec[] = [];
         s,
         cls: CLASS.naturalist,
         ai: 'strategist',
-        // Goad: no set-up while she stalls.
-        team: [
-          plan('tarnewtle', ['goad', 'venom-dose', 'ambush-maul', 'second-wind']),
-          plan('spurbrawl', ['venom-dose', 'purge-draught', 'blight-pulse', 'iron-stance']),
-        ],
+        team: ['eavehang', 'silkchime', 'spurbrawl'],
+        // A plan tag (LEADERS-CORE): previews one piece of the master's plan.
+        plan: {
+          archetype: 'stall',
+          lead: 'eavehang' as FamilyId,
+          keyMoves: ['goad' as MoveId],
+          counter: 'Do not strike into a guard twice; poison cannot touch metal.',
+        },
         intro: 'I grade ore by its weight. Let me grade you.',
         defeat: 'High grade. Annoyingly high.',
         after: 'Assay done. You are high grade.',
@@ -420,11 +452,14 @@ const SPECS: HallSpec[] = [];
         s,
         cls: CLASS.combat,
         ai: 'aggressor',
-        // Battle Cry, then swing.
-        team: [
-          plan('sedgejab', ['battle-cry', 'mountain-breaker', 'sweep-kick', 'steady-breath']),
-          plan('tongpinch', ['battle-cry', 'mountain-breaker', 'blaze-rush', 'steady-breath']),
-        ],
+        team: ['asterfist', 'spurbrawl', 'tongpinch'],
+        // A plan tag (LEADERS-CORE): previews one piece of the master's plan.
+        plan: {
+          archetype: 'setupSweeper',
+          lead: 'asterfist' as FamilyId,
+          keyMoves: ['battle-cry' as MoveId],
+          counter: 'Hit it on the turn it sets up.',
+        },
         intro: 'Up at four, fighting by five. You are late.',
         defeat: 'Back to the barn.',
         after: 'Air moves knock fighters flat. I learned that today.',
@@ -438,11 +473,14 @@ const SPECS: HallSpec[] = [];
         s,
         cls: CLASS.beastmaster,
         ai: 'adaptive',
-        // Iron Stance stacks Attack and Defence.
-        team: [
-          plan('lunspur', ['iron-stance', 'second-wind', 'talon-dive', 'deluge-beam']),
-          plan('sunpray', ['iron-stance', 'radiant-mend', 'mountain-breaker', 'dawn-ray']),
-        ],
+        team: ['ridgetusk', 'sunpray', 'tongpinch'],
+        // A plan tag (LEADERS-CORE): previews one piece of the master's plan.
+        plan: {
+          archetype: 'setupSweeper',
+          lead: 'ridgetusk' as FamilyId,
+          keyMoves: ['iron-stance' as MoveId],
+          counter: 'Hit it on the turn it sets up.',
+        },
         intro: 'My Kindrels carry milk churns. They can carry a fight.',
         defeat: 'They will want extra feed after that.',
         after: 'Fresh milk at the co-op. Best after a battle.',
@@ -456,11 +494,14 @@ const SPECS: HallSpec[] = [];
         s,
         cls: CLASS.warden,
         ai: 'attrition',
-        // Swarm Signal: +2 Speed, then outrun the player.
-        team: [
-          plan('twigjab', ['swarm-signal', 'iron-stance', 'mountain-breaker', 'bolide-crash']),
-          plan('shockbarb', ['iron-stance', 'mountain-breaker', 'coil-lash', 'jolt-dash']),
-        ],
+        team: ['nivisnout', 'lunspur', 'tongpinch'],
+        // A plan tag (LEADERS-CORE): previews one piece of the master's plan.
+        plan: {
+          archetype: 'setupSweeper',
+          lead: 'nivisnout' as FamilyId,
+          keyMoves: ['swarm-signal' as MoveId],
+          counter: 'Hit it on the turn it sets up.',
+        },
         intro: 'Long rows, long days, long fights.',
         defeat: 'Shorter than I hoped.',
         after: 'Psychic moves rattle us. Do not tell Pflug I said so.',
@@ -531,11 +572,14 @@ const SPECS: HallSpec[] = [];
         s,
         cls: CLASS.tactician,
         ai: 'opportunist',
-        // Two dark Kindrels with different coverage: watch which one comes in.
-        team: [
-          plan('slinkpaw', ['cheap-shot', 'ambush-maul', 'bolide-crash', 'sneer']),
-          plan('cowlwhip', ['cheap-shot', 'riptide-rush', 'eclipse-rend', 'goad']),
-        ],
+        team: ['slinkpaw', 'eonfern', 'furlcoil'],
+        // A plan tag (LEADERS-CORE): previews one piece of the master's plan.
+        plan: {
+          archetype: 'pivot',
+          lead: 'slinkpaw' as FamilyId,
+          keyMoves: ['cheap-shot' as MoveId],
+          counter: 'Pick moves that hit the whole team, not only the one in front.',
+        },
         intro: 'I carry letters nobody reads twice. You first.',
         defeat: 'Delivered. To the wrong door.',
         after: 'Fighting moves beat dark types. So does a steady head.',
@@ -549,11 +593,14 @@ const SPECS: HallSpec[] = [];
         s,
         cls: CLASS.artificer,
         ai: 'counterSpecialist',
-        // Switches to the resist: metal takes poison, poison takes fighting.
-        team: [
-          plan('sablepinch', ['cheap-shot', 'magnetic-lance', 'umbral-wave', 'goad']),
-          plan('tenebrit', ['cheap-shot', 'corroding-claw', 'eclipse-rend', 'foul-mist']),
-        ],
+        team: ['slinkpaw', 'jamkit', 'rushpip'],
+        // A plan tag (LEADERS-CORE): previews one piece of the master's plan.
+        plan: {
+          archetype: 'pivot',
+          lead: 'slinkpaw' as FamilyId,
+          keyMoves: ['sneer' as MoveId],
+          counter: 'Pick moves that hit the whole team, not only the one in front.',
+        },
         intro: 'Every plan has a keyhole. Let me find yours.',
         defeat: 'You changed the lock mid-turn. Clever.',
         after: 'Every lock has a trick. Every team does too.',
@@ -567,12 +614,14 @@ const SPECS: HallSpec[] = [];
         s,
         cls: CLASS.tactician,
         ai: 'counterSpecialist',
-        // Three-way pivot with priority finishes.
-        team: [
-          plan('tanglewisp>tanglemurk', ['sneer', 'umbral-wave', 'arc-lance', 'inner-force']),
-          plan('twillow>taupillow', ['cheap-shot', 'tremor-stomp', 'permafrost-maul', 'ambush-maul']),
-          plan('impkin>impshade', ['cheap-shot', 'grapple-throw', 'eclipse-rend', 'frost-lance']),
-        ],
+        team: ['furlcoil', 'aurapuff', 'sablepinch'],
+        // A plan tag (LEADERS-CORE): previews one piece of the master's plan.
+        plan: {
+          archetype: 'pivot',
+          lead: 'furlcoil' as FamilyId,
+          keyMoves: ['stare-down' as MoveId],
+          counter: 'Pick moves that hit the whole team, not only the one in front.',
+        },
         intro: 'Your moves are a code. I have broken harder.',
         defeat: 'Not this one, it seems.',
         after: 'Psychic moves do nothing to us. Bring something else.',
@@ -644,12 +693,14 @@ const SPECS: HallSpec[] = [];
         cls: CLASS.warden,
         ai: 'defensive',
         format: 'doubles',
-        // A guard and a striker: one holds fast while the other hits.
-        team: [
-          plan('ebbpinch', ['tide-pull', 'breaker-slam', 'steady-breath', 'quicksand-trap']),
-          plan('lunspur>lunbrute', ['mountain-breaker', 'talon-dive', 'deluge-beam', 'battle-cry']),
-          plan('tuskpup>tuskfloe', ['hold-fast', 'crag-crash', 'riptide-rush', 'frost-armour']),
-        ],
+        team: ['shoalgill', 'sheenink', 'snugcheek'],
+        // A plan tag (LEADERS-CORE): previews one piece of the master's plan.
+        plan: {
+          archetype: 'doublesSynergy',
+          lead: 'shoalgill' as FamilyId,
+          keyMoves: ['hold-fast' as MoveId],
+          counter: 'Both of yours on the support first.',
+        },
         intro: 'Two crates at once or none at all. Same with Kindrels.',
         defeat: 'Dropped one. Then the other.',
         after: 'Two at once is hard. You lift like a pro.',
@@ -664,12 +715,14 @@ const SPECS: HallSpec[] = [];
         cls: CLASS.naturalist,
         ai: 'comboSpecialist',
         format: 'doubles',
-        // A setter and a sweeper: Rain and Following Wind, then water from both sides.
-        team: [
-          plan('nimbdip', ['rain-chant', 'favouring-wind', 'riptide-rush', 'talon-dive']),
-          plan('orbwade', ['nebula-ray', 'gravity-tug', 'star-alignment', 'deluge-beam']),
-          plan('shoalgill', ['hold-fast', 'deluge-beam', 'locust-storm', 'tidal-mend']),
-        ],
+        team: ['sheenink', 'scaldwade', 'shoalgill'],
+        // A plan tag (LEADERS-CORE): previews one piece of the master's plan.
+        plan: {
+          archetype: 'doublesSynergy',
+          lead: 'sheenink' as FamilyId,
+          keyMoves: ['rain-chant' as MoveId],
+          counter: 'Both of yours on the support first.',
+        },
         intro: 'I bring ships in two at a time. Watch the channel.',
         defeat: 'Run aground. Fair enough.',
         after: 'Watch both sides of the field. Like steering a ship.',
@@ -684,12 +737,14 @@ const SPECS: HallSpec[] = [];
         cls: CLASS.combat,
         ai: 'aggressor',
         format: 'doubles',
-        // Spread and focus: both hit one target, then a spread move.
-        team: [
-          plan('tinsbill', ['numbing-pulse', 'arc-lance', 'dawn-ray', 'quick-step']),
-          plan('shockbarb', ['coil-lash', 'mountain-breaker', 'jolt-dash', 'numbing-pulse']),
-          plan('ohmbarb>ohmgulper', ['miasma-wave', 'arc-lance', 'hold-fast', 'deluge-beam']),
-        ],
+        team: ['conduray', 'sedgejab', 'sheenink'],
+        // A plan tag (LEADERS-CORE): previews one piece of the master's plan.
+        plan: {
+          archetype: 'doublesSynergy',
+          lead: 'conduray' as FamilyId,
+          keyMoves: ['numbing-pulse' as MoveId],
+          counter: 'Both of yours on the support first.',
+        },
         intro: 'Left lever, right lever. Both at once. Ready?',
         defeat: 'You worked the levers better.',
         after: 'Pick one target and lift together. That is doubles.',
@@ -758,11 +813,14 @@ const SPECS: HallSpec[] = [];
         s,
         cls: CLASS.warden,
         ai: 'attrition',
-        // The first kiln: plain fire. Note what a heal-less run costs.
-        team: [
-          plan('charlug>chartusk', ['blaze-rush', 'flare-lash', 'furrow-charge', 'ash-cloud']),
-          plan('logcub', ['blaze-rush', 'fault-line', 'steady-breath', 'bramble-swipe']),
-        ],
+        team: ['charlug>chartusk', 'logcub'],
+        // A plan tag (LEADERS-CORE): previews one piece of the master's plan.
+        plan: {
+          archetype: 'weather',
+          lead: 'charlug' as FamilyId,
+          keyMoves: ['searing-brand' as MoveId],
+          counter: 'Change the sky, or hit with rock and terra.',
+        },
         intro: 'First kiln. The easy one. Do not get used to it.',
         defeat: 'On to the second. It is hotter.',
         after: 'Each kiln is hotter than the last. Rest when you can.',
@@ -776,11 +834,14 @@ const SPECS: HallSpec[] = [];
         s,
         cls: CLASS.naturalist,
         ai: 'disruptor',
-        // Smoke: burns and stamina drain.
-        team: [
-          plan('sootflit', ['searing-brand', 'hollowing-gaze', 'magma-surge', 'phantom-surge']),
-          plan('tektibun>tektiflare', ['searing-brand', 'magma-surge', 'pulsar-burst', 'kindle']),
-        ],
+        team: ['scaldwade', 'sootflit', 'sparkflue'],
+        // A plan tag (LEADERS-CORE): previews one piece of the master's plan.
+        plan: {
+          archetype: 'weather',
+          lead: 'scaldwade' as FamilyId,
+          keyMoves: ['searing-brand' as MoveId],
+          counter: 'Change the sky, or hit with rock and terra.',
+        },
         intro: 'Smoke first, then flame. Hold your breath.',
         defeat: 'Burned clean. Go on.',
         after: 'Water and terra moves put out fires. Rock too.',
@@ -794,11 +855,14 @@ const SPECS: HallSpec[] = [];
         s,
         cls: CLASS.combat,
         ai: 'aggressor',
-        // The sun comes up: Sun Call, then boosted fire.
-        team: [
-          plan('scaldwade', ['sun-call', 'furnace-breath', 'crystal-ray', 'searing-brand']),
-          plan('torchkin', ['kindle', 'magma-surge', 'dawn-ray', 'steady-breath']),
-        ],
+        team: ['sparkflue', 'ridgetusk', 'sootflit'],
+        // A plan tag (LEADERS-CORE): previews one piece of the master's plan.
+        plan: {
+          archetype: 'weather',
+          lead: 'sparkflue' as FamilyId,
+          keyMoves: ['sun-call' as MoveId],
+          counter: 'Change the sky, or hit with rock and terra.',
+        },
         intro: 'More coal! Oh, you are the coal. Hello.',
         defeat: 'Fire is out. One more door.',
         after: 'You did not flinch. The master will notice.',
@@ -812,11 +876,14 @@ const SPECS: HallSpec[] = [];
         s,
         cls: CLASS.warden,
         ai: 'defensive',
-        // Sun and Kindle together, as the master plays it.
-        team: [
-          plan('ignitad>ignaugur', ['calm-focus', 'searing-brand', 'magma-surge', 'mind-spike']),
-          plan('sparkflue', ['sun-call', 'blaze-rush', 'eclipse-rend', 'rising-knee']),
-        ],
+        team: ['torchkin', 'asterfist', 'tombcarp'],
+        // A plan tag (LEADERS-CORE): previews one piece of the master's plan.
+        plan: {
+          archetype: 'weather',
+          lead: 'torchkin' as FamilyId,
+          keyMoves: ['sun-call' as MoveId, 'kindle' as MoveId],
+          counter: 'Change the sky, or hit with rock and terra.',
+        },
         intro: 'Last kiln before the master. Most turn back here.',
         defeat: 'You did not turn back. He is waiting.',
         after: 'He is just ahead. Keep your fire banked.',
