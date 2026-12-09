@@ -25,7 +25,6 @@ const PINNED = new Set<string>([
   'starwell',
   'fjord',
   'canopy',
-  'sky-shelf',
   'iron-capital',
   'first-wilds',
 ]);

@@ -47,8 +47,10 @@ fits its plan and hall type with moves its form already learns at k = 5:
 | Wyn | pivot | Jaspermaw, Ponderlet, Rheostorm (dragon strikers), Cuspecter (second metal wall) |
 
 Lockantler was tried for Aldo but is at its game-wide cap; Lindhelm took the slot. Sky Shelf's
-overlap count stays 68 (baseline 69, unchanged); no family is over its cap. LEADERS-CORE's
-"masters field eight" pin is not on this base yet, so there was no Sky Shelf pin to remove.
+overlap count stays 68 (baseline 69, unchanged); no family is over its cap. After merging
+integ-w37 (eaefac68), Sky Shelf is removed from `PINNED` in LEADERS-CORE's
+`tests/sim/trainers/hall-masters-eight.test.ts`; its case passes as a plain test (eight authored,
+eight built at k = 1 on Normal).
 
 **Re-measured** (party-8 convention, k = 5, 30 battles, seed 20261209; not tuned afterwards):
 
@@ -71,7 +73,7 @@ overlap count stays 68 (baseline 69, unchanged); no family is over its cap. LEAD
   play, which is a balance call for the owner and LEADERS-CORE.
 - `tests/sim/no-grind/no-grind.test.ts`: passes; Masterful stays 42 of 47 (all five Sky Shelf halls
   Masterful). Arrival levels do not depend on the masters' team size, so it did not move.
-- `npm run check`: 350 files green (5751 passed, 31 expected failures). `sky-shelf-trials.spec.ts`
+- `npm run check`: 351 files green (5754 passed, 38 expected failures). `sky-shelf-trials.spec.ts`
   after `npm run build:e2e`: 3 of 3 passed (desktop, phone-portrait, phone-landscape).
 
 ## Before v0.71: masters of 4–6 (integrator convention; branch merged with integ-w35)
