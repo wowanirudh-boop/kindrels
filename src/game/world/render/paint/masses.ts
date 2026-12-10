@@ -1118,28 +1118,46 @@ export interface SpecialArgs extends MassArgs {
   toward: number;
 }
 
-/** Steps up a slope: lit treads, dark risers. */
+/** Steps up a slope: lit treads, dark risers, curbs only on the outer sides of a staircase. */
 function stairs(ctx: Ctx, a: SpecialArgs): void {
-  const c = mix(a.color, a.style.stone, 0.3);
+  const c = mix(a.color, a.style.stone, 0.35);
+  const leftCurb = a.sideways ? (a.conn & N) === 0 : (a.conn & W) === 0;
+  const rightCurb = a.sideways ? (a.conn & S) === 0 : (a.conn & E) === 0;
+  const x0 = leftCurb ? 3 : 0;
+  const x1 = rightCurb ? T - 3 : T;
+  const w = x1 - x0;
   ctx.save();
   if (a.sideways) {
     ctx.translate(T, 0);
     ctx.rotate(Math.PI / 2);
   }
-  ctx.fillStyle = css(darken(c, 0.35));
+  ctx.fillStyle = css(darken(c, 0.32));
   ctx.fillRect(0, 0, T, T);
   for (let i = 0; i < 4; i++) {
     const y = i * 8;
-    ctx.fillStyle = css(lighten(c, 0.1 - i * 0.02));
-    ctx.fillRect(2, y, T - 4, 5);
-    ctx.fillStyle = css(lighten(c, 0.3));
-    ctx.fillRect(2, y, T - 4, 1);
-    ctx.fillStyle = css(darken(c, 0.3));
-    ctx.fillRect(2, y + 5, T - 4, 3);
+    ctx.fillStyle = css(lighten(c, 0.14 - i * 0.02));
+    ctx.fillRect(x0, y, w, 5);
+    ctx.fillStyle = css(lighten(c, 0.34));
+    ctx.fillRect(x0, y, w, 1);
+    ctx.fillStyle = css(darken(c, 0.32));
+    ctx.fillRect(x0, y + 5, w, 3);
+    ctx.fillStyle = css(INK, 0.35);
+    ctx.fillRect(x0, y + 7, w, 1);
   }
-  ctx.fillStyle = css(INK, 0.8);
-  ctx.fillRect(0, 0, 2, T);
-  ctx.fillRect(T - 2, 0, 2, T);
+  if (leftCurb) {
+    ctx.fillStyle = css(darken(c, 0.12));
+    ctx.fillRect(0, 0, 3, T);
+    ctx.fillStyle = css(INK, 0.78);
+    ctx.fillRect(0, 0, 1, T);
+    ctx.fillRect(2, 0, 1, T);
+  }
+  if (rightCurb) {
+    ctx.fillStyle = css(darken(c, 0.12));
+    ctx.fillRect(T - 3, 0, 3, T);
+    ctx.fillStyle = css(INK, 0.78);
+    ctx.fillRect(T - 3, 0, 1, T);
+    ctx.fillRect(T - 1, 0, 1, T);
+  }
   ctx.restore();
 }
 

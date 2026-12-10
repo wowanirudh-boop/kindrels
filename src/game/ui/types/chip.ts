@@ -12,6 +12,7 @@ export interface TypeChipOptions {
 export function typeChip(type: TypeId, o: TypeChipOptions = {}): HTMLElement {
   const s = TYPE_STYLES[type];
   const name = t(`type.${type}`);
+  const full = o.size === 'full';
   return h(
     'span',
     {
@@ -21,8 +22,8 @@ export function typeChip(type: TypeId, o: TypeChipOptions = {}): HTMLElement {
       dataset: { type },
     },
     svgIcon(s.icon),
-    h('span', { class: 'kr-type-chip__abbr', 'aria-hidden': 'true' }, s.abbr),
-    h('span', { class: o.size === 'full' ? 'kr-type-chip__name' : 'kr-sr' }, name),
+    full ? null : h('span', { class: 'kr-type-chip__abbr', 'aria-hidden': 'true' }, s.abbr),
+    h('span', { class: full ? 'kr-type-chip__name' : 'kr-sr' }, name),
   );
 }
 

@@ -476,7 +476,7 @@ export const MATERIALS: Readonly<Record<string, MaterialSpec>> = {
   'roof-copper': s('roof'),
   // Ways in, out, up and down.
   door: s('door'),
-  stair: s('stairs-down'),
+  stair: s('stairs'),
   stairs: s('stairs'),
   'cellar-stair': s('stairs-down'),
   'vine-ladder': s('ladder', 'vine'),

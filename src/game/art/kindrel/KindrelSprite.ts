@@ -200,7 +200,7 @@ export class PhaserKindrelSprite implements KindrelSprite {
     }
     const pose = poseAt({
       layout: rig,
-      motion: this.art?.motion ?? { idle: 'breathe', tempo: 1, amp: 1, attack: 'lunge' },
+      motion: this.art?.motion ?? { idle: 'breathe', tempo: 0.45, amp: 0.025, attack: 'lunge' },
       t,
       idle: this.idle,
       status: this.status,

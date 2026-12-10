@@ -70,7 +70,8 @@ export function kindrelCard(k: Kindrel, db: ContentDb, o: KindrelCardOptions = {
       h(
         'span',
         { class: 'kr-tcard__name' },
-        name,
+        h('span', { class: 'kr-tcard__title' }, name),
+        h('span', { class: 'kr-tcard__lv' }, st('kindrel.level', { level: k.level })),
         o.lead
           ? h(
               'span',
@@ -80,8 +81,7 @@ export function kindrelCard(k: Kindrel, db: ContentDb, o: KindrelCardOptions = {
           : null,
         o.ready ? h('span', { class: 'kr-ready-dot', title: st('team.ready') }, st('team.readyShort')) : null,
       ),
-      h('span', { class: 'kr-tcard__lv' }, st('kindrel.level', { level: k.level })),
-      h('span', { class: 'kr-tcard__types' }, ...form.types.map((t) => typeChip(t))),
+      h('span', { class: 'kr-tcard__types' }, ...form.types.map((t) => typeChip(t, { size: 'full' }))),
     ),
   );
   if (o.onPress) main.addEventListener('click', () => o.onPress?.());

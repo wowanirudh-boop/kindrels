@@ -79,7 +79,7 @@ export function plateContent(
     { class: 'kb-plate__head' },
     h('span', { class: 'kb-plate__name' }, d.name),
     h('span', { class: 'kb-plate__lv' }, bt('plate.level', { level: d.level })),
-    h('span', { class: 'kb-plate__types' }, ...d.types.map((ty) => typeChip(ty))),
+    h('span', { class: 'kb-plate__types' }, ...d.types.map((ty) => typeChip(ty, { size: 'full' }))),
     d.status ? statusChip(d.status) : null,
   );
   const hp = bar({ kind: 'hp', value: Math.max(0, d.hp), max: d.maxHp, numbers: own });

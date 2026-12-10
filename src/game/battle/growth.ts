@@ -173,7 +173,7 @@ function card(g: GrowthEntry): {
       { class: 'kb-grow__head' },
       h('span', { class: 'kb-grow__name' }, g.name),
       level,
-      h('span', { class: 'kb-grow__types' }, ...g.types.map((ty) => typeChip(ty))),
+      h('span', { class: 'kb-grow__types' }, ...g.types.map((ty) => typeChip(ty, { size: 'full' }))),
     ),
     h(
       'div',

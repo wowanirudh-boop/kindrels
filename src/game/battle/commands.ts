@@ -540,7 +540,7 @@ export class CommandPanel {
     const hint = damaging ? this.cardHint(o.type, foes) : null;
     const power = move && move.category !== 'status' && move.power ? move.power : null;
     return [
-      o.type ? typeChip(o.type) : null,
+      o.type ? typeChip(o.type, { size: 'full' }) : null,
       hint ? h('span', { class: `kb-opt__hint kb-opt__hint--${hint.kind}` }, hint.text) : null,
       power ? h('span', { class: 'kb-opt__power' }, bt('hint.power', { power })) : null,
       o.cost !== undefined ? h('span', {}, bt('cmd.cost', { cost: o.cost })) : null,

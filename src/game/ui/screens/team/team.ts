@@ -175,6 +175,7 @@ export function teamScreen(ctx: ScreenCtx): ScreenView {
       tabEl,
     ],
   });
+  el.classList.add('kr-screen--team');
   const first = el.querySelector<HTMLElement>('.kr-tcard__main') ?? undefined;
   const focus =
     landed !== undefined
