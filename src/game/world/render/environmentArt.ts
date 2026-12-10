@@ -236,7 +236,9 @@ export class EnvironmentArt {
       if (r.kind !== 'mass' || (r.spec.paint !== 'building' && r.spec.paint !== 'hall-wall')) continue;
       const x = i % area.width;
       const y = Math.floor(i / area.width);
-      if (this.below(x, y, (o) => o.key === r.key && o.kind === 'mass') === 0) this.overRes[i] = 0;
+      const isBuildingTile = (o: Resolved) =>
+        (o.key === r.key && o.kind === 'mass') || (o.kind === 'special' && o.spec.paint === 'door');
+      if (this.below(x, y, isBuildingTile) === 0) this.overRes[i] = 0;
     }
     // Props, masses and over-ground specials take the ground of their neighbours.
     for (let i = 0; i < n; i++) if (this.tileGround[i] === -1) this.tileGround[i] = this.groundBeneath(i);
@@ -666,7 +668,9 @@ export class EnvironmentArt {
   }
 
   private massSprite(r: Resolved, rid: number, x: number, y: number): HTMLCanvasElement {
-    const same = (o: Resolved) => o.key === r.key && o.kind === 'mass';
+    const isBldg = r.spec.paint === 'building' || r.spec.paint === 'hall-wall';
+    const same = (o: Resolved) =>
+      (o.key === r.key && o.kind === 'mass') || (isBldg && o.kind === 'special' && o.spec.paint === 'door');
     const conn = this.conn(x, y, same);
     const below = Math.min(2, this.below(x, y, same));
     const win = (x * 7 + y * 3) % 5 !== 0 ? 1 : 0;
@@ -710,19 +714,29 @@ export class EnvironmentArt {
     const a = this.area;
     const edges = [y, a.width - 1 - x, a.height - 1 - y, x];
     const toward = painter === 'gate' ? edges.indexOf(Math.min(...edges)) : 0;
-    // A roof over a battle hall takes the hall's colours.
+    // A roof over a battle hall takes the hall's colours; a door inherits its building's variant.
     const feature = painter === 'roof' && hash(x, y, 17) % 5 === 0;
     const hallRoof = overhead && painter === 'roof' && this.res(this.idx(x, y)).spec.paint === 'hall-wall';
+    let doorVariant: string | undefined;
+    if (painter === 'door') {
+      for (const dx of [-1, 1]) {
+        if (!this.inside(x + dx, y)) continue;
+        const nr = this.res(this.idx(x + dx, y));
+        if (nr.kind !== 'mass') continue;
+        doorVariant = nr.spec.paint === 'hall-wall' ? 'hall' : nr.spec.variant;
+        break;
+      }
+    }
     const v = hash(x, y) % 2;
     return this.sprite(
-      `x:${rid}:${conn}:${sideways ? 1 : 0}:${v}:${overhead ? 1 : 0}:${toward}:${hallRoof ? 1 : 0}:${feature ? 1 : 0}`,
+      `x:${rid}:${conn}:${sideways ? 1 : 0}:${v}:${overhead ? 1 : 0}:${toward}:${hallRoof ? 1 : 0}:${feature ? 1 : 0}:${doorVariant ?? ''}`,
       T,
       T,
       (ctx) => {
         const args: SpecialArgs = {
           color: r.color,
           rng: new Rng(hash(rid, conn, v)),
-          variant: hallRoof ? 'hall' : r.spec.variant,
+          variant: hallRoof ? 'hall' : (doorVariant ?? r.spec.variant),
           style: this.style,
           conn,
           below: 0,
@@ -1065,19 +1079,28 @@ export class EnvironmentArt {
     if (z > zS && r.kind !== 'mass' && !stairsHere && !stairsS && this.known(x, y + 1)) {
       ctx.drawImage(this.elevationFace(this.tileGround[i] ?? 0), px, py + T - ELEV_FACE);
     }
-    // Shadows cast by higher ground or a wall to the north and west (light from the upper left).
+    // Shadows cast by higher ground or a wall/building to the north and west (light from upper left).
     const zN = this.zAt(x, y - 1);
     const nRes = this.resAt(x, y - 1);
     const northWall = this.known(x, y - 1) && nRes.kind === 'mass' && this.inside(x, y) && r.kind !== 'mass';
     if ((zN > z && !stairsHere) || northWall) {
-      const grad = ctx.createLinearGradient(0, py, 0, py + 7);
-      grad.addColorStop(0, css(INK, 0.38));
+      const sh = northWall ? 10 : 7;
+      const grad = ctx.createLinearGradient(0, py, 0, py + sh);
+      grad.addColorStop(0, css(INK, northWall ? 0.44 : 0.38));
       grad.addColorStop(1, css(INK, 0));
       ctx.fillStyle = grad;
-      ctx.fillRect(px, py, T, 7);
+      ctx.fillRect(px, py, T, sh);
     }
     const zW = this.zAt(x - 1, y);
-    if (zW > z && !stairsHere && r.kind !== 'mass') {
+    const wRes = this.resAt(x - 1, y);
+    const westWall = this.known(x - 1, y) && wRes.kind === 'mass' && this.inside(x, y) && r.kind !== 'mass';
+    if (westWall) {
+      const grad = ctx.createLinearGradient(px, 0, px + 8, 0);
+      grad.addColorStop(0, css(INK, 0.34));
+      grad.addColorStop(1, css(INK, 0));
+      ctx.fillStyle = grad;
+      ctx.fillRect(px, py, 8, T);
+    } else if (zW > z && !stairsHere && r.kind !== 'mass') {
       ctx.fillStyle = css(INK, 0.22);
       ctx.fillRect(px, py, 4, T);
     }

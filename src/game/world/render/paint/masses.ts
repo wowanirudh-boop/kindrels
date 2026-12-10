@@ -309,26 +309,112 @@ function buildingStyle(a: MassArgs): RegionArtStyle['building'] {
 
 function windowAt(ctx: Ctx, x: number, y: number, w: number, h: number, a: MassArgs, arched = false): void {
   const frame = a.style.trim;
+  // Subtle drop shadow under the window and projecting sill.
+  ctx.fillStyle = css(INK, 0.28);
+  ctx.fillRect(x - 1, y + h + 2, w + 2, 2);
+  // Outer ink border + frame.
   ctx.fillStyle = css(INK, 0.9);
-  ctx.fillRect(x - 1, y - 1, w + 2, h + 2);
+  if (arched) {
+    ctx.beginPath();
+    ctx.arc(x + w / 2, y + 2, w / 2 + 1, Math.PI, 0);
+    ctx.lineTo(x + w + 1, y + h + 1);
+    ctx.lineTo(x - 1, y + h + 1);
+    ctx.closePath();
+    ctx.fill();
+  } else {
+    ctx.fillRect(x - 1, y - 1, w + 2, h + 2);
+  }
   ctx.fillStyle = css(frame);
-  ctx.fillRect(x, y, w, h);
+  if (arched) {
+    ctx.beginPath();
+    ctx.arc(x + w / 2, y + 2, w / 2, Math.PI, 0);
+    ctx.lineTo(x + w, y + h);
+    ctx.lineTo(x, y + h);
+    ctx.closePath();
+    ctx.fill();
+  } else {
+    ctx.fillRect(x, y, w, h);
+  }
+  // Warm sunlit/amber-lit glass pane with cool sky glint at upper left.
   const glass = ctx.createLinearGradient(x, y, x + w, y + h);
-  glass.addColorStop(0, css(0xbfe0f0));
-  glass.addColorStop(0.5, css(0x4a6a8a));
-  glass.addColorStop(1, css(0x2a3a5a));
+  glass.addColorStop(0, css(0xdaf0ff));
+  glass.addColorStop(0.35, css(0x88b0c8));
+  glass.addColorStop(0.7, css(0xe8c47a));
+  glass.addColorStop(1, css(0xc48b3e));
   ctx.fillStyle = glass;
   ctx.fillRect(x + 1, y + 1, w - 2, h - 2);
+  // Crisp glass reflection streak.
+  ctx.fillStyle = 'rgba(255,255,255,0.65)';
+  ctx.fillRect(x + 2, y + 2, 2, 3);
+  ctx.fillRect(x + 4, y + 2, 1, 1);
+  // Muntin crossbars (vertical + horizontal).
   ctx.fillStyle = css(frame);
   ctx.fillRect(x + Math.floor(w / 2), y, 1, h);
-  if (arched) {
-    ctx.fillStyle = css(frame);
-    ctx.beginPath();
-    ctx.arc(x + w / 2, y, w / 2, Math.PI, 0);
-    ctx.fill();
+  ctx.fillRect(x + 1, y + Math.floor(h / 2), w - 2, 1);
+  // Header lintel + projecting stone/wood sill.
+  ctx.fillStyle = css(darken(frame, 0.25));
+  ctx.fillRect(x - 1, y - 2, w + 2, 1);
+  ctx.fillStyle = css(INK, 0.85);
+  ctx.fillRect(x - 2, y + h, w + 4, 3);
+  ctx.fillStyle = css(lighten(frame, 0.25));
+  ctx.fillRect(x - 1, y + h, w + 2, 2);
+}
+
+/** Corner structural trim (timber posts or dressed stone quoins) on outer facade edges. */
+function cornerPilasters(ctx: Ctx, a: MassArgs, c: number, st: RegionArtStyle['building']): void {
+  const left = !(a.conn & W);
+  const right = !(a.conn & E);
+  if (!left && !right) return;
+  const isStone = st === 'brick' || st === 'carved' || st === 'campus' || st === 'primal';
+  const post = isStone
+    ? lighten(mix(c, a.style.stone, 0.5), 0.14)
+    : darken(mix(a.style.trim, 0x5c3e26, 0.5), 0.08);
+  const drawSide = (sx: number, isLeft: boolean) => {
+    ctx.fillStyle = css(post);
+    ctx.fillRect(sx, 0, 4, T);
+    if (isStone) {
+      // Alternating dressed stone quoins.
+      for (let y = 0; y < T; y += 6) {
+        const w = (y / 6) % 2 === 0 ? 5 : 3;
+        const qx = isLeft ? 1 : T - 1 - w;
+        ctx.fillStyle = css(lighten(post, 0.12));
+        ctx.fillRect(qx, y + 1, w, 4);
+        ctx.fillStyle = css(darken(post, 0.3));
+        ctx.fillRect(qx, y + 5, w, 1);
+      }
+    } else {
+      ctx.fillStyle = css(lighten(post, 0.22));
+      ctx.fillRect(isLeft ? sx + 1 : sx, 0, 1, T);
+      ctx.fillStyle = css(darken(post, 0.35));
+      ctx.fillRect(isLeft ? sx + 3 : sx + 2, 0, 1, T);
+    }
+  };
+  if (left) drawSide(1, true);
+  if (right) drawSide(T - 5, false);
+}
+
+/** Scalloped striped fabric awning for service buildings (Mending House / Store). */
+function serviceAwning(ctx: Ctx, band: number): void {
+  // Drop shadow cast by the scalloped awning onto the wall below.
+  ctx.fillStyle = css(INK, 0.32);
+  ctx.fillRect(0, 7, T, 3);
+  for (let x = 0; x < T; x += 8) {
+    const stripe = (x / 8) % 2 ? 0xfaf4e6 : band;
+    ctx.fillStyle = css(stripe);
+    ctx.fillRect(x, 0, 8, 6);
+    // Bright top fold highlight + shaded lower scallop.
+    ctx.fillStyle = css(lighten(stripe, 0.22));
+    ctx.fillRect(x, 1, 8, 1);
+    ctx.fillStyle = css(darken(stripe, 0.18));
+    ctx.fillRect(x, 5, 8, 2);
+    // Scalloped rounded bottom edge.
+    ctx.fillStyle = css(INK, 0.85);
+    ctx.fillRect(x, 7, 8, 1);
+    ctx.fillStyle = css(darken(stripe, 0.28));
+    ctx.fillRect(x + 1, 6, 6, 1);
   }
-  ctx.fillStyle = 'rgba(255,255,255,0.7)';
-  ctx.fillRect(x + 1, y + 1, 1, 2);
+  ctx.fillStyle = css(INK, 0.85);
+  ctx.fillRect(0, 0, T, 1);
 }
 
 function facade(ctx: Ctx, a: MassArgs): void {
@@ -340,13 +426,22 @@ function facade(ctx: Ctx, a: MassArgs): void {
   switch (st) {
     case 'stilt':
     case 'timber': {
-      // Boards (horizontal on stilts, vertical tarred boards in the fjords).
+      // Boards (horizontal clapboard on stilts, vertical tarred boards in the fjords).
       const vertical = st === 'timber';
       for (let i = 0; i < T; i += 4) {
-        const tone = mix(c, r.next() < 0.5 ? 0xffffff : INK, r.range(0.02, 0.1));
+        const tone = mix(c, r.next() < 0.5 ? 0xffffff : INK, r.range(0.02, 0.09));
         ctx.fillStyle = css(tone);
-        if (vertical) ctx.fillRect(i, 0, 3, T);
-        else ctx.fillRect(0, i, T, 3);
+        if (vertical) {
+          ctx.fillRect(i, 0, 3, T);
+          ctx.fillStyle = css(darken(c, 0.28));
+          ctx.fillRect(i + 3, 0, 1, T);
+        } else {
+          ctx.fillRect(0, i, T, 3);
+          ctx.fillStyle = css(darken(c, 0.25));
+          ctx.fillRect(0, i + 3, T, 1);
+          ctx.fillStyle = css(lighten(tone, 0.12));
+          ctx.fillRect(0, i, T, 1);
+        }
       }
       break;
     }
@@ -366,7 +461,11 @@ function facade(ctx: Ctx, a: MassArgs): void {
             ctx.beginPath();
             ctx.ellipse(x + 4, y + 4, 4.5, 3.6, 0, 0, Math.PI * 2);
             ctx.fill();
-          } else ctx.fillRect(x, y, 11, 7);
+          } else {
+            ctx.fillRect(x, y, 11, 7);
+            ctx.fillStyle = css(lighten(tone, 0.14));
+            ctx.fillRect(x, y, 11, 1);
+          }
         }
       if (st === 'carved') {
         ctx.fillStyle = css(0x4a7a32, 0.85);
@@ -376,56 +475,77 @@ function facade(ctx: Ctx, a: MassArgs): void {
       break;
     }
     case 'lab': {
-      ctx.fillStyle = css(darken(c, 0.12));
+      ctx.fillStyle = css(darken(c, 0.14));
       ctx.fillRect(0, 15, T, 1);
+      ctx.fillStyle = css(lighten(c, 0.16));
+      ctx.fillRect(0, 16, T, 1);
       ctx.fillStyle = css(a.style.trim);
-      ctx.fillRect(0, 2, T, 1);
+      ctx.fillRect(0, 2, T, 2);
       break;
     }
     default: {
-      // Plaster (monastery, adobe, campus): a soft mottle.
+      // Plaster (monastery, adobe, campus): warm mottle + subtle horizontal cornice trim.
       for (let i = 0; i < 4; i++) {
-        ctx.fillStyle = css(i % 2 ? lighten(c, 0.06) : darken(c, 0.06), 0.8);
+        ctx.fillStyle = css(i % 2 ? lighten(c, 0.05) : darken(c, 0.06), 0.75);
         ctx.beginPath();
         ctx.ellipse(r.range(0, T), r.range(0, T), r.range(4, 8), r.range(3, 5), 0, 0, Math.PI * 2);
         ctx.fill();
       }
+      ctx.fillStyle = css(darken(c, 0.14), 0.6);
+      ctx.fillRect(0, 6, T, 1);
     }
   }
-  // A window on most facade tiles (never on a tile whose neighbours both end the wall).
+  // Structural corner pilasters/quoins on outer wall edges.
+  cornerPilasters(ctx, a, c, st);
+  // A window on most interior/edge facade tiles (never on a single-tile isolated post).
   const showWindow = (a.x * 7 + a.y * 3) % 5 !== 0 && (a.conn & (E | W)) !== 0;
   if (showWindow) {
     if (st === 'lab') {
-      const glass = ctx.createLinearGradient(0, 5, 0, 24);
-      glass.addColorStop(0, css(0xd8f0ff));
-      glass.addColorStop(1, css(0x5a8ac0));
+      const glass = ctx.createLinearGradient(0, 7, 0, 23);
+      glass.addColorStop(0, css(0xe0f5ff));
+      glass.addColorStop(0.6, css(0x6ea6d8));
+      glass.addColorStop(1, css(0x3a6494));
       ctx.fillStyle = css(INK, 0.9);
-      ctx.fillRect(3, 5, 26, 18);
+      ctx.fillRect(4, 7, 24, 16);
       ctx.fillStyle = glass;
-      ctx.fillRect(4, 6, 24, 16);
+      ctx.fillRect(5, 8, 22, 14);
       ctx.fillStyle = css(a.style.trim);
-      ctx.fillRect(15, 6, 1, 16);
-      ctx.fillStyle = 'rgba(255,255,255,0.6)';
-      ctx.fillRect(6, 8, 6, 1);
+      ctx.fillRect(15, 8, 2, 14);
+      ctx.fillStyle = 'rgba(255,255,255,0.65)';
+      ctx.fillRect(7, 10, 6, 1);
     } else if (st === 'adobe') {
-      ctx.fillStyle = css(darken(c, 0.45));
-      ctx.fillRect(10, 8, 12, 11);
-      ctx.fillStyle = css(darken(c, 0.25));
-      ctx.fillRect(10, 8, 12, 2);
+      ctx.fillStyle = css(INK, 0.85);
+      ctx.fillRect(9, 9, 14, 12);
+      ctx.fillStyle = css(darken(c, 0.55));
+      ctx.fillRect(10, 10, 12, 10);
+      ctx.fillStyle = css(0xe8be70, 0.45);
+      ctx.fillRect(11, 13, 10, 6);
       ctx.fillStyle = css(a.style.trim);
-      ctx.fillRect(10, 19, 12, 2);
+      ctx.fillRect(9, 20, 14, 2);
     } else if (st === 'primal') {
-      ctx.fillStyle = css(INK, 0.8);
+      ctx.fillStyle = css(INK, 0.85);
       ctx.beginPath();
-      ctx.ellipse(16, 14, 5, 5, 0, 0, Math.PI * 2);
+      ctx.ellipse(16, 15, 5.5, 5.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = css(0xe8b860, 0.65);
+      ctx.beginPath();
+      ctx.ellipse(16, 16, 3.5, 3.5, 0, 0, Math.PI * 2);
       ctx.fill();
     } else {
-      windowAt(ctx, 10, 9, 12, 11, a, st === 'monastery' || st === 'carved');
+      windowAt(ctx, 10, 10, 12, 11, a, st === 'monastery' || st === 'carved');
       if (st !== 'brick' && st !== 'campus') {
-        // Shutters.
+        // Louvered wooden shutters framing the window.
+        ctx.fillStyle = css(INK, 0.85);
+        ctx.fillRect(5, 9, 4, 13);
+        ctx.fillRect(23, 9, 4, 13);
         ctx.fillStyle = css(a.style.trim);
-        ctx.fillRect(6, 8, 3, 13);
-        ctx.fillRect(23, 8, 3, 13);
+        ctx.fillRect(6, 10, 2, 11);
+        ctx.fillRect(24, 10, 2, 11);
+        ctx.fillStyle = css(darken(a.style.trim, 0.3));
+        for (const sy of [12, 15, 18]) {
+          ctx.fillRect(6, sy, 2, 1);
+          ctx.fillRect(24, sy, 2, 1);
+        }
       }
     }
   }
@@ -433,57 +553,66 @@ function facade(ctx: Ctx, a: MassArgs): void {
     // Roof beam ends (vigas) along the top.
     for (let x = 4; x < T; x += 10) {
       ctx.fillStyle = css(INK, 0.85);
-      ctx.fillRect(x - 1, 0, 5, 5);
+      ctx.fillRect(x - 1, 1, 5, 5);
       ctx.fillStyle = css(0x7a5a3a);
-      ctx.fillRect(x, 1, 3, 3);
+      ctx.fillRect(x, 2, 3, 3);
     }
   }
   if (st === 'monastery') {
     // Whitewash between timber posts, bound with rope bands under a red beam.
     ctx.fillStyle = css(a.style.trim);
     ctx.fillRect(0, 0, T, 3);
-    const post = 0x6a4a32;
-    for (const x of a.conn & W ? [] : [0]) {
-      ctx.fillStyle = css(post);
-      ctx.fillRect(x, 0, 4, T);
-    }
-    if (!(a.conn & E)) {
-      ctx.fillStyle = css(post);
-      ctx.fillRect(T - 4, 0, 4, T);
-    }
     ctx.fillStyle = css(0xc8b07a);
-    for (const y of [8, 22]) {
-      if (!(a.conn & W)) ctx.fillRect(0, y, 4, 2);
-      if (!(a.conn & E)) ctx.fillRect(T - 4, y, 4, 2);
+    for (const y of [9, 21]) {
+      if (!(a.conn & W)) ctx.fillRect(1, y, 4, 2);
+      if (!(a.conn & E)) ctx.fillRect(T - 5, y, 4, 2);
     }
   }
   const service = serviceOf(a.variant);
   if (service) {
-    // A striped awning band along the top of the facade.
-    for (let x = 0; x < T; x += 8) {
-      ctx.fillStyle = css((x / 8) % 2 ? 0xfaf6ee : service.band);
-      ctx.fillRect(x, 0, 8, 6);
-    }
-    ctx.fillStyle = css(INK, 0.85);
-    ctx.fillRect(0, 6, T, 1);
-  }
-  // Plinth and shading.
-  const grad = ctx.createLinearGradient(0, 0, 0, T);
-  grad.addColorStop(0, 'rgba(0,0,0,0)');
-  grad.addColorStop(1, css(INK, 0.22));
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, T, T);
-  if (st === 'stilt') {
-    // Piles under the floor, standing in the water.
-    ctx.fillStyle = css(darken(c, 0.6));
-    ctx.fillRect(0, T - 6, T, 6);
-    ctx.fillStyle = css(0x5a3e28);
-    for (const x of [3, 15, 27]) ctx.fillRect(x, T - 6, 3, 6);
-    ctx.fillStyle = 'rgba(255,255,255,0.5)';
-    for (const x of [2, 14, 26]) ctx.fillRect(x, T - 1, 5, 1);
+    serviceAwning(ctx, service.band);
   } else {
-    ctx.fillStyle = css(darken(c, 0.3));
-    ctx.fillRect(0, T - 3, T, 3);
+    // Deep eave overhang shadow cast by the roof above onto the top of the facade.
+    const eaveShadow = ctx.createLinearGradient(0, 0, 0, 7);
+    eaveShadow.addColorStop(0, css(INK, 0.44));
+    eaveShadow.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = eaveShadow;
+    ctx.fillRect(0, 0, T, 7);
+  }
+  // Subtle vertical ambient shading toward the base.
+  const grad = ctx.createLinearGradient(0, 12, 0, T);
+  grad.addColorStop(0, 'rgba(0,0,0,0)');
+  grad.addColorStop(1, css(INK, 0.2));
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 12, T, T - 12);
+  if (st === 'stilt') {
+    // Sturdy cross-braced stilt subfloor standing above the water/sand.
+    ctx.fillStyle = css(INK, 0.85);
+    ctx.fillRect(0, T - 7, T, 1);
+    ctx.fillStyle = css(darken(c, 0.58));
+    ctx.fillRect(0, T - 6, T, 6);
+    ctx.fillStyle = css(0x6a492e);
+    for (const x of [3, 14, 25]) {
+      ctx.fillRect(x, T - 6, 4, 6);
+      ctx.fillStyle = css(0x886240);
+      ctx.fillRect(x, T - 6, 1, 6);
+      ctx.fillStyle = css(0x6a492e);
+    }
+    ctx.fillStyle = 'rgba(255,255,255,0.45)';
+    for (const x of [2, 13, 24]) ctx.fillRect(x, T - 1, 6, 1);
+  } else {
+    // Dressed stone foundation plinth with mortar joints and top bevel.
+    const plinth = mix(darken(c, 0.22), a.style.stone, 0.55);
+    ctx.fillStyle = css(INK, 0.8);
+    ctx.fillRect(0, T - 6, T, 1);
+    ctx.fillStyle = css(plinth);
+    ctx.fillRect(0, T - 5, T, 5);
+    ctx.fillStyle = css(lighten(plinth, 0.18));
+    ctx.fillRect(0, T - 5, T, 1);
+    ctx.fillStyle = css(darken(plinth, 0.35));
+    for (let x = 7; x < T; x += 8) ctx.fillRect(x, T - 5, 1, 5);
+    ctx.fillStyle = css(INK, 0.85);
+    ctx.fillRect(0, T - 1, T, 1);
   }
   edgeLines(ctx, a.conn, c, 0, T);
 }
@@ -596,44 +725,77 @@ export function paintRoof(
       break;
     }
   }
-  // Light falls on the upper courses; the lower ones darken toward the eave.
+  // Continuous 3/4 pitched roof slope shading (sunlit ridge → smooth mid-pitch → shaded eave).
+  const isRidge = !(conn & N);
+  const isEave = !(conn & S);
   const grad = ctx.createLinearGradient(0, 0, 0, T);
-  grad.addColorStop(0, 'rgba(255,255,255,0.08)');
-  grad.addColorStop(1, css(INK, 0.12));
+  if (isRidge && isEave) {
+    grad.addColorStop(0, 'rgba(255,255,255,0.22)');
+    grad.addColorStop(0.5, 'rgba(255,255,255,0.03)');
+    grad.addColorStop(1, css(INK, 0.24));
+  } else if (isRidge) {
+    grad.addColorStop(0, 'rgba(255,255,255,0.24)');
+    grad.addColorStop(0.45, 'rgba(255,255,255,0.08)');
+    grad.addColorStop(1, 'rgba(255,255,255,0)');
+  } else if (isEave) {
+    grad.addColorStop(0, 'rgba(0,0,0,0.04)');
+    grad.addColorStop(1, css(INK, 0.28));
+  } else {
+    grad.addColorStop(0, 'rgba(255,255,255,0.04)');
+    grad.addColorStop(1, css(INK, 0.06));
+  }
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, T, T);
-  if (!(conn & N)) {
-    // Ridge cap.
-    ctx.fillStyle = css(INK, 0.85);
+  if (isRidge) {
+    // Sculpted pitched ridge beam with bright sunlit top edge and drop shadow below.
+    ctx.fillStyle = css(INK, 0.88);
     ctx.fillRect(0, 0, T, 2);
-    ctx.fillStyle = css(darken(c, 0.25));
-    ctx.fillRect(0, 2, T, 3);
-    ctx.fillStyle = css(lighten(c, 0.3));
-    ctx.fillRect(0, 2, T, 1);
+    ctx.fillStyle = css(lighten(c, 0.34));
+    ctx.fillRect(0, 2, T, 2);
+    ctx.fillStyle = css(darken(c, 0.26));
+    ctx.fillRect(0, 4, T, 2);
+    ctx.fillStyle = css(INK, 0.22);
+    ctx.fillRect(0, 6, T, 2);
   }
-  if (!(conn & S)) {
-    // Eave: a lit edge, an ink line and the shadow under the overhang.
-    ctx.fillStyle = css(lighten(c, 0.25));
-    ctx.fillRect(0, T - 6, T, 1);
-    ctx.fillStyle = css(darken(c, 0.25));
-    ctx.fillRect(0, T - 5, T, 3);
-    ctx.fillStyle = css(INK, 0.9);
+  if (isEave) {
+    // Sculpted overhanging eave: lit roof lip, recessed fascia board, bold ink underside.
+    ctx.fillStyle = css(lighten(c, 0.28));
+    ctx.fillRect(0, T - 7, T, 1);
+    ctx.fillStyle = css(darken(c, 0.26));
+    ctx.fillRect(0, T - 6, T, 4);
+    ctx.fillStyle = css(darken(c, 0.42));
+    ctx.fillRect(0, T - 3, T, 1);
+    ctx.fillStyle = css(INK, 0.92);
     ctx.fillRect(0, T - 2, T, 2);
     if (roof === 'thatch') {
-      ctx.fillStyle = css(darken(c, 0.2));
+      ctx.fillStyle = css(darken(c, 0.22));
       for (let x = 0; x < T; x += 3) ctx.fillRect(x, T - 2, 2, 2 + (x % 2));
     }
   }
   if (!(conn & W)) {
-    ctx.fillStyle = css(INK, 0.85);
+    // Sunlit gable/hipped bargeboard on the West edge.
+    const wGrad = ctx.createLinearGradient(0, 0, 8, 0);
+    wGrad.addColorStop(0, 'rgba(255,255,255,0.22)');
+    wGrad.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = wGrad;
+    ctx.fillRect(2, 0, 6, T);
+    ctx.fillStyle = css(INK, 0.88);
     ctx.fillRect(0, 0, 2, T);
-    ctx.fillStyle = css(lighten(c, 0.25));
+    ctx.fillStyle = css(lighten(c, 0.34));
     ctx.fillRect(2, 0, 2, T);
+    ctx.fillStyle = css(darken(c, 0.24));
+    ctx.fillRect(4, 0, 1, T);
   }
   if (!(conn & E)) {
-    ctx.fillStyle = css(darken(c, 0.3));
-    ctx.fillRect(T - 4, 0, 2, T);
-    ctx.fillStyle = css(INK, 0.85);
+    // Shaded gable/hipped slope on the East edge.
+    const eGrad = ctx.createLinearGradient(T - 9, 0, T, 0);
+    eGrad.addColorStop(0, 'rgba(0,0,0,0)');
+    eGrad.addColorStop(1, css(INK, 0.28));
+    ctx.fillStyle = eGrad;
+    ctx.fillRect(T - 9, 0, 7, T);
+    ctx.fillStyle = css(darken(c, 0.34));
+    ctx.fillRect(T - 5, 0, 3, T);
+    ctx.fillStyle = css(INK, 0.88);
     ctx.fillRect(T - 2, 0, 2, T);
   }
   roofCharacter(ctx, c, style, conn, feature);
@@ -850,11 +1012,13 @@ const building: MassFn = (ctx, a) => {
 };
 
 function paintRoofEave(ctx: Ctx, c: number): void {
-  ctx.fillStyle = css(lighten(c, 0.25));
-  ctx.fillRect(0, T - 6, T, 1);
-  ctx.fillStyle = css(darken(c, 0.25));
-  ctx.fillRect(0, T - 5, T, 3);
-  ctx.fillStyle = css(INK, 0.9);
+  ctx.fillStyle = css(lighten(c, 0.28));
+  ctx.fillRect(0, T - 7, T, 1);
+  ctx.fillStyle = css(darken(c, 0.26));
+  ctx.fillRect(0, T - 6, T, 4);
+  ctx.fillStyle = css(darken(c, 0.42));
+  ctx.fillRect(0, T - 3, T, 1);
+  ctx.fillStyle = css(INK, 0.92);
   ctx.fillRect(0, T - 2, T, 2);
 }
 
@@ -999,22 +1163,99 @@ function stairsDown(ctx: Ctx, a: SpecialArgs): void {
 }
 
 function door(ctx: Ctx, a: SpecialArgs): void {
-  const wood = mix(a.color, 0x6a4028, 0.3);
-  ctx.fillStyle = css(INK, 0.9);
-  ctx.fillRect(7, 3, 18, 29);
+  const serviceKey = a.variant?.split(':')[0];
+  const service = serviceOf(a.variant);
+  const isHall = a.variant === 'hall';
+  const wood = mix(a.color, 0x6a4028, 0.35);
+  // Start below any service awning (y=8) or regular eave shadow (y=7) so the roofline stays intact.
+  const top = service ? 8 : isHall ? 5 : 7;
+  const dw = isHall ? 20 : 16;
+  const dx = Math.floor((T - dw) / 2);
+  const dh = T - top - 2;
+
+  // Frame shadow + dark recessed doorway frame.
+  ctx.fillStyle = css(INK, 0.92);
+  ctx.fillRect(dx - 1, top - 1, dw + 2, dh + 2);
   ctx.fillStyle = css(a.style.trim);
-  ctx.fillRect(8, 4, 16, 28);
-  ctx.fillStyle = css(wood);
-  ctx.fillRect(10, 6, 12, 26);
-  ctx.fillStyle = css(darken(wood, 0.25));
-  ctx.fillRect(15, 6, 1, 26);
-  ctx.fillStyle = css(lighten(wood, 0.2));
-  ctx.fillRect(10, 6, 12, 1);
-  ctx.fillStyle = css(0xe0c060);
-  ctx.fillRect(19, 19, 2, 2);
-  // A worn step in front.
-  ctx.fillStyle = css(mix(a.style.stone, 0xffffff, 0.2));
-  ctx.fillRect(6, T - 3, 20, 3);
+  ctx.fillRect(dx, top, dw, dh);
+  // Recessed inner door leaf.
+  const innerX = dx + 2;
+  const innerY = top + 2;
+  const innerW = dw - 4;
+  const innerH = dh - 2;
+  if (serviceKey === 'store') {
+    // Welcoming glass-paned shop door with warm interior glow.
+    ctx.fillStyle = css(darken(wood, 0.15));
+    ctx.fillRect(innerX, innerY, innerW, innerH);
+    const glass = ctx.createLinearGradient(innerX, innerY, innerX, innerY + 11);
+    glass.addColorStop(0, css(0xffeab8));
+    glass.addColorStop(1, css(0xd29c4c));
+    ctx.fillStyle = glass;
+    ctx.fillRect(innerX + 1, innerY + 1, innerW - 2, 10);
+    ctx.fillStyle = css(a.style.trim);
+    ctx.fillRect(innerX + Math.floor(innerW / 2), innerY + 1, 1, 10);
+    ctx.fillStyle = 'rgba(255,255,255,0.65)';
+    ctx.fillRect(innerX + 2, innerY + 2, 2, 3);
+  } else if (isHall) {
+    // Grand double Battle Hall doors with gold crest trim.
+    ctx.fillStyle = css(darken(a.style.accent, 0.45));
+    ctx.fillRect(innerX, innerY, innerW, innerH);
+    ctx.fillStyle = css(a.style.accent);
+    ctx.fillRect(innerX + 1, innerY + 2, innerW - 2, 2);
+    ctx.fillStyle = css(INK, 0.8);
+    ctx.fillRect(dx + Math.floor(dw / 2), innerY, 1, innerH);
+    ctx.fillStyle = css(0xf2d06b);
+    ctx.fillRect(dx + Math.floor(dw / 2) - 3, innerY + 10, 2, 3);
+    ctx.fillRect(dx + Math.floor(dw / 2) + 2, innerY + 10, 2, 3);
+  } else {
+    // Panelled wood door with recessed upper/lower panels and subtle top shadow.
+    ctx.fillStyle = css(wood);
+    ctx.fillRect(innerX, innerY, innerW, innerH);
+    ctx.fillStyle = css(darken(wood, 0.25));
+    ctx.fillRect(innerX + 1, innerY + 2, innerW - 2, 7);
+    ctx.fillRect(innerX + 1, innerY + 11, innerW - 2, 7);
+    ctx.fillStyle = css(lighten(wood, 0.14));
+    ctx.fillRect(innerX + 2, innerY + 3, innerW - 4, 5);
+    ctx.fillRect(innerX + 2, innerY + 12, innerW - 4, 5);
+    // Warm transom light or brass handle.
+    ctx.fillStyle = css(0xf0cc6a);
+    ctx.fillRect(innerX + innerW - 3, innerY + 10, 2, 2);
+  }
+  // Projecting lintel header above regular doors, or crisp service emblem badge on the awning.
+  if (serviceKey === 'care') {
+    // Mending House emblem (cream badge with coral healing cross) centered on awning.
+    ctx.fillStyle = css(INK, 0.9);
+    ctx.fillRect(10, 0, 12, 9);
+    ctx.fillStyle = css(0xfaf4e6);
+    ctx.fillRect(11, 1, 10, 7);
+    ctx.fillStyle = css(0xd0524a);
+    ctx.fillRect(15, 2, 2, 5);
+    ctx.fillRect(13, 4, 6, 1);
+  } else if (serviceKey === 'store') {
+    // Store emblem (cream badge with cobalt tag/coin mark) centered on awning.
+    ctx.fillStyle = css(INK, 0.9);
+    ctx.fillRect(10, 0, 12, 9);
+    ctx.fillStyle = css(0xfaf4e6);
+    ctx.fillRect(11, 1, 10, 7);
+    ctx.fillStyle = css(0x3a74c0);
+    ctx.fillRect(13, 3, 6, 4);
+    ctx.fillStyle = css(0xf2c95c);
+    ctx.fillRect(15, 2, 2, 2);
+  } else if (!isHall) {
+    ctx.fillStyle = css(INK, 0.85);
+    ctx.fillRect(dx - 2, top - 2, dw + 4, 3);
+    ctx.fillStyle = css(lighten(a.style.trim, 0.25));
+    ctx.fillRect(dx - 1, top - 1, dw + 2, 1);
+  }
+  // Worn stone doorstep + welcoming threshold mat.
+  ctx.fillStyle = css(INK, 0.8);
+  ctx.fillRect(dx - 2, T - 3, dw + 4, 3);
+  ctx.fillStyle = css(mix(a.style.stone, 0xffffff, 0.22));
+  ctx.fillRect(dx - 1, T - 3, dw + 2, 2);
+  if (service) {
+    ctx.fillStyle = css(service.band);
+    ctx.fillRect(dx + 2, T - 2, dw - 4, 2);
+  }
 }
 
 function gate(ctx: Ctx, a: SpecialArgs): void {
