@@ -13,21 +13,18 @@ function fill(ctx: Ctx, c: number): void {
   ctx.fillRect(0, 0, T, T);
 }
 
-/** Soft mottling: paired light/dark low-alpha blobs so neighbouring tile variants stay luminance-balanced. */
-function mottle(ctx: Ctx, c: number, rng: Rng, n = 6, amount = 0.055, size = 9): void {
+/** Soft interior mottling: kept inside tile margins so different variants share identical edge colour (zero 32×32 grid seams). */
+function mottle(ctx: Ctx, c: number, rng: Rng, n = 6, amount = 0.04, size = 7): void {
   const count = n % 2 === 0 ? n : n + 1;
   for (let i = 0; i < count; i++) {
-    const x = rng.range(0, T);
-    const y = rng.range(0, T);
-    const r = rng.range(size * 0.75, size * 1.15);
+    const r = Math.min(8, rng.range(size * 0.65, size * 0.95));
+    const pad = r + 1.5;
+    const x = rng.range(pad, Math.max(pad, T - pad));
+    const y = rng.range(pad, Math.max(pad, T - pad));
     const tone = i % 2 === 0 ? lighten(c, amount) : darken(c, amount);
-    const seed = rng.int(1e9);
-    wrapped(ctx, () => {
-      ctx.fillStyle = css(tone, 0.36);
-      const local = new Rng(seed);
-      blobPath(ctx, x, y, r, r * 0.8, local, 0.22);
-      ctx.fill();
-    });
+    ctx.fillStyle = css(tone, 0.28);
+    blobPath(ctx, x, y, r, r * 0.8, rng, 0.2);
+    ctx.fill();
   }
 }
 
@@ -624,11 +621,7 @@ const planks: GroundFn = (ctx, c, rng, v) => {
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, T, T);
   }
-  if (v === 'dock') {
-    ctx.fillStyle = css(darken(c, 0.35));
-    ctx.fillRect(0, 0, 3, T);
-    ctx.fillRect(T - 3, 0, 3, T);
-  }
+  // Bridge/dock railings are drawn contextually on water-facing sides by EnvironmentArt.paintHardEdges.
 };
 
 const carpet: GroundFn = (ctx, c, rng, v) => {
