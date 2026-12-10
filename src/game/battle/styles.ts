@@ -38,15 +38,16 @@ export const BATTLE_CSS = `
   background:#2B3A48;border-radius:0 0 ${dp(11)} ${dp(11)};border-top:${dp(2.5)} solid var(--kr-ink);
   box-shadow:inset 0 ${dp(2)} 0 rgba(255,255,255,.12)}
 .kb-frame[data-layout="wide"][data-mode="root"] .kb-commands{
-  border-top:0;border-left:${dp(3)} solid var(--kr-ink);border-radius:0 ${dp(11)} ${dp(11)} 0;padding:${dp(10)} ${dp(12)}}
+  border-top:0;border-left:${dp(3)} solid var(--kr-ink);border-radius:0 ${dp(11)} ${dp(11)} 0;padding:${dp(6)} ${dp(10)}}
 .kb-frame[data-layout="wide"]:not([data-mode="root"]) .kb-commands{
   border-top:${dp(2)} solid rgba(255,255,255,.12);background:transparent;box-shadow:none}
 .kb-frame[data-layout="wide"] .kb-commands>.kb-opts{flex:1 1 auto;grid-auto-rows:minmax(var(--kr-hit),1fr)}
-.kb-frame[data-layout="wide"] .kb-commands[data-mode="root"]>.kb-opts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kb-frame[data-layout="wide"] .kb-commands[data-mode="root"]>.kb-opts{grid-template-columns:repeat(2,minmax(0,1fr));gap:${dp(6)}}
 .kb-frame[data-layout="wide"] .kb-commands[data-mode="root"]>.kb-opts:has(> :nth-child(5)){grid-template-columns:repeat(3,minmax(0,1fr))}
+.kb-frame[data-layout="wide"] .kb-commands[data-mode="list"][data-group="fight"]>.kb-opts{grid-template-columns:repeat(auto-fit,minmax(min(100%,${dp(130)}),1fr))}
 .kb-frame[data-layout="portrait"] .kb-commands[data-mode="root"]>.kb-opts{grid-template-columns:repeat(2,minmax(0,1fr))}
-.kb-commands[data-mode="root"] .kb-opt{justify-content:center;text-align:center;flex-direction:column;flex-wrap:nowrap;gap:${dp(2)};padding:${dp(4)} ${dp(10)}}
-.kb-commands[data-mode="root"] .kb-opt__label{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:var(--kr-fs-l);letter-spacing:.01em;line-height:1.1}
+.kb-commands[data-mode="root"] .kb-opt{justify-content:center;text-align:center;flex-direction:column;flex-wrap:nowrap;gap:${dp(2)};padding:${dp(2)} ${dp(8)}}
+.kb-commands[data-mode="root"] .kb-opt__label{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:var(--kr-fs-l);letter-spacing:.01em;line-height:1.08}
 .kb-commands[data-mode="root"] .kb-opt__meta{justify-content:center;flex-basis:auto;max-width:100%;overflow:hidden}
 .kb-commands[data-mode="root"] .kr-reason{flex-basis:auto;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* MVP tactile command colours */
@@ -63,7 +64,7 @@ export const BATTLE_CSS = `
 .kb-commands[data-mode="root"] .kb-opt[data-opt="call"]:not([aria-disabled="true"]) .kb-opt__power{color:rgba(255,255,255,.92)}
 .kb-commands[data-mode="root"] .kb-opt[data-opt="call"]:not([aria-disabled="true"]) .kr-pip{border-color:#FFFDF8}
 .kb-commands[data-mode="root"] .kb-opt[data-opt="call"]:not([aria-disabled="true"]) .kr-pip--on{background:#FFD23F}
-.kb-commands[data-mode="root"] .kb-opt:not([aria-disabled="true"]) .kb-opt__catch{background:rgba(20,30,40,.42);color:#FFFDF8;text-shadow:none}
+.kb-commands[data-mode="root"] .kb-opt:not([aria-disabled="true"]) .kb-opt__catch{background:rgba(20,30,40,.42);color:#FFFDF8;text-shadow:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;line-height:1.15}
 .kb-commands[data-mode="root"] .kb-opt:not([aria-disabled="true"]) .kr-reason{color:rgba(255,255,255,.92);text-shadow:none}
 .kb-commands .kb-opt[aria-disabled="true"]{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.32);color:#CBD6E0;box-shadow:none;text-shadow:none}
 .kb-commands .kb-opt[aria-disabled="true"] .kr-reason{color:#A8BAC9}

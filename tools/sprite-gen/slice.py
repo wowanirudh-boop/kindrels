@@ -105,6 +105,7 @@ def find_components(mask: np.ndarray):
 
 
 def split_into_n(arr: np.ndarray, n: int):
+    """Returns list of (bbox, optional_mask) tuples, masking out neighbor stages so overlapping bboxes never bleed."""
     h, w, _ = arr.shape
     alpha = arr[:, :, 3] > 18
     if not np.any(alpha):
@@ -112,7 +113,7 @@ def split_into_n(arr: np.ndarray, n: int):
 
     if n == 1:
         ys, xs = np.where(alpha)
-        return [(int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1)]
+        return [((int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1), None)]
 
     # Downsample 4x for fast component detection
     scale = 4
@@ -122,15 +123,45 @@ def split_into_n(arr: np.ndarray, n: int):
         Image.fromarray((alpha.astype(np.uint8) * 255)).resize((sw, sh), Image.Resampling.BILINEAR)
     ) > 16
 
-    comps = find_components(small)
-    # Filter out tiny noise specks (< 0.05% of image area)
+    # Label components on downsampled mask
+    labels = np.zeros((sh, sw), dtype=np.int32)
+    comps = []
+    cur = 0
+    for y in range(sh):
+        for x in range(sw):
+            if not small[y, x] or labels[y, x] != 0:
+                continue
+            cur += 1
+            q = deque([(y, x)])
+            labels[y, x] = cur
+            min_x = max_x = x
+            min_y = max_y = y
+            area = 0
+            sum_x = 0
+            while q:
+                cy, cx = q.popleft()
+                area += 1
+                sum_x += cx
+                if cx < min_x: min_x = cx
+                if cx > max_x: max_x = cx
+                if cy < min_y: min_y = cy
+                if cy > max_y: max_y = cy
+                for ny, nx in ((cy - 1, cx), (cy + 1, cx), (cy, cx - 1), (cy, cx + 1)):
+                    if 0 <= ny < sh and 0 <= nx < sw and small[ny, nx] and labels[ny, nx] == 0:
+                        labels[ny, nx] = cur
+                        q.append((ny, nx))
+            comps.append({
+                "id": cur,
+                "area": area,
+                "cx": sum_x / area,
+                "box": [min_x, min_y, max_x, max_y],
+            })
+
     min_speck = max(4, int(sw * sh * 0.0003))
     comps = [c for c in comps if c["area"] >= min_speck]
 
-    # Pick the N largest components as main creature bodies if >= N exist
     if len(comps) >= n:
         by_area = sorted(comps, key=lambda c: c["area"], reverse=True)
-        # Ensure chosen N anchors aren't just parts of the same creature by checking x-separation
         anchors = []
         min_gap = sw / (n * 3.2)
         for c in by_area:
@@ -145,24 +176,36 @@ def split_into_n(arr: np.ndarray, n: int):
             for c in comps:
                 if c["id"] in anchor_ids:
                     continue
-                # Assign floating bits (flames, sparks, wisps) to nearest anchor by x
                 idx = min(range(n), key=lambda i: abs(c["cx"] - anchors[i]["cx"]))
                 groups[idx].append(c)
-            boxes = []
+
+            results = []
             for grp in groups:
+                grp_ids = np.array([c["id"] for c in grp], dtype=np.int32)
+                grp_small = np.isin(labels, grp_ids)
+                # Dilate small mask by 1px (4px full-res) to preserve anti-aliased edge pixels
+                dil = grp_small.copy()
+                dil[1:, :] |= grp_small[:-1, :]
+                dil[:-1, :] |= grp_small[1:, :]
+                dil[:, 1:] |= grp_small[:, :-1]
+                dil[:, :-1] |= grp_small[:, 1:]
+                # Upsample mask to full res
+                full_mask = np.array(
+                    Image.fromarray((dil.astype(np.uint8) * 255)).resize((w, h), Image.Resampling.NEAREST)
+                ) > 0
                 x0 = max(0, min(c["box"][0] for c in grp) * scale - 4)
                 y0 = max(0, min(c["box"][1] for c in grp) * scale - 4)
                 x1 = min(w, (max(c["box"][2] for c in grp) + 1) * scale + 4)
                 y1 = min(h, (max(c["box"][3] for c in grp) + 1) * scale + 4)
-                # Refine tightly against full-res alpha
-                sub = alpha[y0:y1, x0:x1]
+                sub = alpha[y0:y1, x0:x1] & full_mask[y0:y1, x0:x1]
                 ys, xs = np.where(sub)
                 if len(xs) == 0:
                     raise ValueError("Empty group crop")
-                boxes.append((x0 + int(xs.min()), y0 + int(ys.min()), x0 + int(xs.max()) + 1, y0 + int(ys.max()) + 1))
-            return boxes
+                bx0, by0, bx1, by1 = x0 + int(xs.min()), y0 + int(ys.min()), x0 + int(xs.max()) + 1, y0 + int(ys.max()) + 1
+                results.append(((bx0, by0, bx1, by1), full_mask[by0:by1, bx0:bx1]))
+            return results
 
-    # Fallback: find the N-1 lowest-density vertical valleys in horizontal projection
+    # Fallback: vertical projection valleys
     col_counts = alpha.sum(axis=0)
     cuts = [0]
     for i in range(1, n):
@@ -174,15 +217,15 @@ def split_into_n(arr: np.ndarray, n: int):
         cuts.append(cut)
     cuts.append(w)
 
-    boxes = []
+    results = []
     for i in range(n):
         x0, x1 = cuts[i], cuts[i + 1]
         sub = alpha[:, x0:x1]
         ys, xs = np.where(sub)
         if len(xs) == 0:
             raise ValueError(f"Empty slice {i}")
-        boxes.append((x0 + int(xs.min()), int(ys.min()), x0 + int(xs.max()) + 1, int(ys.max()) + 1))
-    return boxes
+        results.append(((x0 + int(xs.min()), int(ys.min()), x0 + int(xs.max()) + 1, int(ys.max()) + 1), None))
+    return results
 
 
 def save_resized(crop: Image.Image, out_path: str, max_dim: int, pad: int, quality: int):
@@ -207,11 +250,14 @@ def main():
     img = Image.open(in_path).convert("RGBA")
     arr = remove_solid_bg_if_needed(np.array(img))
     clean = Image.fromarray(arr, "RGBA")
-    boxes = split_into_n(arr, len(forms))
+    slices = split_into_n(arr, len(forms))
 
     result = {}
-    for form_id, (x0, y0, x1, y1) in zip(forms, boxes):
-        crop = clean.crop((x0, y0, x1, y1))
+    for form_id, ((x0, y0, x1, y1), mask) in zip(forms, slices):
+        sub_arr = arr[y0:y1, x0:x1].copy()
+        if mask is not None:
+            sub_arr[~mask, 3] = 0
+        crop = Image.fromarray(sub_arr, "RGBA")
         bw, bh = save_resized(crop, os.path.join(sprites_dir, f"{form_id}.webp"), 384, 4, 88)
         save_resized(crop, os.path.join(icons_dir, f"{form_id}.webp"), 96, 2, 85)
         result[form_id] = [bw, bh]

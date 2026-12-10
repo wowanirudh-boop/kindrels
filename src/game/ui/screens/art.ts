@@ -38,7 +38,7 @@ function paint(host: HTMLElement, id: FormId, lod: 'icon' | 'card', boxPx: numbe
       style: {
         width: '100%',
         height: '100%',
-        objectFit: 'contain',
+        'object-fit': 'contain',
         display: 'block',
         ...(mirror ? { transform: 'scaleX(-1)' } : {}),
       },

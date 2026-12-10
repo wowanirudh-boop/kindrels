@@ -68,7 +68,7 @@ export const SCREEN_CSS = `
 .kr-lead{background:var(--kr-accent);color:var(--kr-accent-ink);margin-right:${dp(4)}}
 .kr-fainted{background:var(--kr-ink);color:var(--kr-paper)}
 .kr-portrait__img,.kr-stage-art__img{display:block;width:100%;height:100%}
-.kr-portrait__img svg{display:block}
+.kr-portrait__img svg,.kr-portrait__img img,.kr-stage-art__img img{display:block;width:100%;height:100%;object-fit:contain}
 .kr-stage-art{display:inline-flex;align-items:center;justify-content:center;width:calc(var(--kr-dp) * var(--kr-frame));height:calc(var(--kr-dp) * var(--kr-frame));
   border-radius:${dp(14)};background:var(--kr-paper-deep);border:var(--kr-line-w) solid var(--kr-line);flex:none;overflow:hidden}
 .kr-stage-art__img{width:calc(var(--kr-dp) * var(--kr-box));height:calc(var(--kr-dp) * var(--kr-box));max-width:100%;max-height:100%}
