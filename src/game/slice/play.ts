@@ -902,7 +902,8 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
           const way = goal.target ? wayTo(at, goal.target) : null;
           const heal = healHint(at);
           const withHeal = heal ? { ...goal, detail: goal.detail ? `${heal} ${goal.detail}` : heal } : goal;
-          return way ? { ...withHeal, way } : withHeal;
+          const areaId = goal.target?.areaId;
+          return { ...withHeal, ...(way ? { way } : {}), ...(areaId ? { areaId } : {}) };
         },
         areaName: (id) => cache.get(id as AreaId)?.meta.name,
         here: () => standing().areaId,

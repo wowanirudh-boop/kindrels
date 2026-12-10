@@ -105,7 +105,7 @@ const STANDIN_SPOTS: readonly TrainerSpot[] = [
       'Wren',
       'Sparring student',
       ['nutgrub'],
-      'You just got your first Kindrel? Let us spar. Losing costs you the prize, so mind your marks.',
+      'You just got your first Kindrel? Let us spar. Losing costs you the prize, so mind your coins.',
       'Good match. The prize is yours.',
       [40, 80],
     ),

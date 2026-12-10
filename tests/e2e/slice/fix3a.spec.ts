@@ -137,9 +137,9 @@ test('the welcome’s practice uses the guide’s orbs: 5 to throw however few y
   await page.locator('.kb-commands [data-opt="fight"]').waitFor(SLOW);
   await expect(page.locator('.kb-commands [data-opt="capture"]')).toHaveCount(1);
   expect((await play(page))?.items['field-orb']).toBe(5);
-  // Run, and stop the practice.
+  // Run, and stop the practice (v0.81: returns straight to overworld after Run).
   await page.locator('.kb-commands [data-opt="run"]').click();
-  await page.locator('.kb-commands [data-opt="continue"]').click(SLOW);
+  await expect.poll(async () => (await play(page))?.inBattle, SLOW).toBe(false);
   await through(page, /^That’s enough/);
   // The player's own orb, plus the welcome's five.
   expect((await play(page))?.items['field-orb']).toBe(6);

@@ -179,7 +179,8 @@ test('map: the region schematic with position, visited areas and the hub link', 
   const errors = await openShell(page, '&screen=map&region=tidewater', '.kr-map-grid');
   await expect(page.locator('.kr-map-node[data-kind="hub"]')).toHaveCount(1);
   await expect(page.locator('.kr-map-node[data-here="1"]')).toHaveCount(1);
-  for (const kind of ['town', 'route', 'hall', 'underground', 'interior', 'venue'])
+  // Owner decision v0.81: interior rooms fold into their parent town's info panel.
+  for (const kind of ['town', 'route', 'hall', 'underground', 'venue'])
     expect(await page.locator(`.kr-map-node[data-kind="${kind}"]`).count(), kind).toBeGreaterThan(0);
   expect(await page.locator('.kr-map-node[data-visited="1"]').count()).toBeGreaterThan(1);
   expect(await page.locator('.kr-map-node[data-visited="0"]').count()).toBeGreaterThan(0);

@@ -78,7 +78,7 @@ export function gradeLines(r: HallGradeResult): string[] {
   const name = HALL_GRADE_NAMES[r.grade];
   const levels = `Your strongest Kindrel was level ${r.teamTop}; the master's ace was level ${r.masterAce}.`;
   if (r.grade === 3)
-    return [`Crest grade: ${name}. ${levels}`, `A win this close earns a bonus of ${r.bonus} marks.`];
+    return [`Crest grade: ${name}. ${levels}`, `A win this close earns a bonus of ${r.bonus} coins.`];
   if (r.grade === 2)
     return [`Crest grade: ${name}. ${levels}`, 'Win nearer the master’s level for the top grade.'];
   return [`Crest grade: ${name}. ${levels}`, 'A team this far over the master earns no bonus.'];

@@ -124,7 +124,8 @@ test('sell finds at the store: list, quantity, confirm, the +N marks toast', asy
   const bag = page.locator('[data-screen="bag"]');
   await press(info, bag.locator('[role="tab"]', { hasText: 'Finds' }));
   await expect(bag.locator('.kr-bag__detail')).toHaveAttribute('data-item', 'raw-quartz');
-  await expect(bag.locator('.kr-bag__sell')).toHaveText('Sells for 10 marks each at a store');
+  // Owner decision v0.81: currency renamed from marks to coins.
+  await expect(bag.locator('.kr-bag__sell')).toHaveText('Sells for 10 coins each at a store');
   await page.keyboard.press('Escape');
   await page.keyboard.press('Escape');
   await expect(page.locator('[data-screen="bag"]')).toHaveCount(0);
@@ -133,12 +134,12 @@ test('sell finds at the store: list, quantity, confirm, the +N marks toast', asy
   await untilShop(page);
   await press(info, shopButton(page, 'Sell finds'));
   await expect(page.locator('.kr-textbox__text')).toContainText('Which find would you like to sell?');
-  await expect(choice(page, 'Raw Quartz')).toContainText('Raw Quartz ×7 · 10 marks each');
+  await expect(choice(page, 'Raw Quartz')).toContainText('Raw Quartz ×7 · 10 coins each');
   await pick(page, info, 'Raw Quartz');
-  await pick(page, info, 'All 7 for 70 marks');
-  await expect(page.locator('.kr-textbox__text')).toContainText('Sell 7 Raw Quartz for 70 marks?');
+  await pick(page, info, 'All 7 for 70 coins');
+  await expect(page.locator('.kr-textbox__text')).toContainText('Sell 7 Raw Quartz for 70 coins?');
   await pick(page, info, 'Sell');
-  await expect(page.locator('.kr-toasts', { hasText: '+70 marks' }).first()).toBeVisible();
+  await expect(page.locator('.kr-toasts', { hasText: '+70 coins' }).first()).toBeVisible();
   const after = await play(page);
   expect(after?.marks).toBe((before?.marks ?? 0) + 70);
   expect(after?.items['raw-quartz'] ?? 0).toBe(0);
@@ -169,10 +170,10 @@ test('train mastery with the mending house coach, for its fee', async ({ page },
   await page.waitForTimeout(CHOICE_PAUSE_MS);
   await press(info, page.locator('.kr-textbox__choices button').first());
   await expect(page.locator('.kr-textbox__text')).toContainText('moves?');
-  await expect(page.locator('.kr-textbox__choices button').first()).toContainText('rank 0 → 1 · 100 marks');
+  await expect(page.locator('.kr-textbox__choices button').first()).toContainText('rank 0 → 1 · 100 coins');
   await page.waitForTimeout(CHOICE_PAUSE_MS);
   await press(info, page.locator('.kr-textbox__choices button').first());
-  await expect(page.locator('.kr-toasts', { hasText: '−100 marks' }).first()).toBeVisible();
+  await expect(page.locator('.kr-toasts', { hasText: '−100 coins' }).first()).toBeVisible();
   await expect(page.locator('.kr-textbox__text')).toContainText('reached mastery rank 1');
   const after = await play(page);
   expect(after?.marks).toBe((before?.marks ?? 0) - 100);

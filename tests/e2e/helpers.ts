@@ -191,7 +191,28 @@ export async function fightToEnd(page: Page): Promise<void> {
   for (let t = 0; t < 120; t++) {
     // UX-W2's growth moments (level-up panel, new entry, evolution offer) can stand in the way.
     if (await dismissMoments(page)) continue;
-    await any.first().waitFor({ timeout: 30_000 });
+    // Owner decision v0.81: live battles return straight to the overworld after win/run (no Continue panel).
+    const ended = await page.evaluate(() => {
+      const p = window.__kindrelsPlay;
+      return !!p && !p.state().inBattle;
+    });
+    if (ended) return;
+    await Promise.race([
+      any.first().waitFor({ timeout: 30_000 }),
+      page.waitForFunction(
+        () => {
+          const p = window.__kindrelsPlay;
+          return !!p && !p.state().inBattle;
+        },
+        undefined,
+        { timeout: 30_000 },
+      ),
+    ]);
+    const doneNow = await page.evaluate(() => {
+      const p = window.__kindrelsPlay;
+      return !!p && !p.state().inBattle;
+    });
+    if (doneNow) return;
     const cont = page.locator('.kb-commands [data-opt="continue"]');
     if (await cont.count()) {
       await cont.click();

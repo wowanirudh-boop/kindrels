@@ -33,7 +33,8 @@ describe('map data', () => {
       expect(L.nodes[0]?.id).toBe(HUB_NODE);
       expect(L.edges).toContainEqual([HUB_NODE, r.hubArea]);
       const own = [...data.areas.values()].filter((a) => a.regionId === r.id);
-      expect(L.nodes.length).toBe(own.length + 1);
+      // Owner decision v0.81: interior rooms fold into their parent town/area on the map.
+      expect(L.nodes.length + L.parentOf.size).toBe(own.length + 1);
       // Every area is reachable from the arrival town (no stray column needed today).
       const town = L.nodes.find((n) => n.id === r.hubArea);
       expect(town?.col).toBe(1);

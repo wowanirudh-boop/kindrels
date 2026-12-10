@@ -22,9 +22,9 @@ const moveName = (g: Pick<SliceGame, 'db'>, id: string): string => g.db.moves.ge
 const kindrelName = (g: Pick<SliceGame, 'db'>, k: { nickname?: string; formId: string }): string =>
   k.nickname || g.db.forms.get(k.formId as never)?.name || k.formId;
 
-/** "Ember · rank 0 → 1 · 100 marks" */
+/** "Ember · rank 0 → 1 · 100 coins" */
 export function trainingLine(name: string, rank: number, fee: number): string {
-  return `${name} · rank ${rank} → ${rank + 1} · ${fee} marks`;
+  return `${name} · rank ${rank} → ${rank + 1} · ${fee} coins`;
 }
 
 /** Runs the coach in the dialogue box until the player is done. */
@@ -50,7 +50,7 @@ export async function runTraining(
     }
     const who = await ui.choose(
       COACH_SPEAKER,
-      [`${note}You have ${g.marks()} marks. Whose moves shall we drill?`],
+      [`${note}You have ${g.marks()} coins. Whose moves shall we drill?`],
       [
         ...party.map((k) => {
           const n = trainableMoves(k).length;
@@ -87,7 +87,7 @@ export async function runTraining(
     if (!r.ok) {
       note =
         r.reason === 'cannotAfford'
-          ? 'You don’t have enough marks for that drill. '
+          ? 'You don’t have enough coins for that drill. '
           : 'That move can’t be drilled here. ';
       continue;
     }

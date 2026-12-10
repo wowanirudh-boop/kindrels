@@ -26,6 +26,8 @@ export const MENU_ICONS = {
   quests: stroke(
     'M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7M7 4a2 2 0 0 0-2 2v1h4V6a2 2 0 0 0-2-2zM9 9h7M9 13h7M9 17h4',
   ),
+  /** Clean 3-bar menu glyph for the world HUD button (v0.81). */
+  menu: stroke('M4 7h16M4 12h16M4 17h16', 2.4),
 } as const;
 
 export const SLICE_MENU_CSS = `
@@ -98,6 +100,12 @@ export const SLICE_MENU_CSS = `
 .kr-quests__head{margin:${dp(4)} 0 0;font-size:var(--kr-fs-m);font-weight:700}
 .kr-quests__done{margin:0;list-style:none;padding-left:${dp(4)};font-size:var(--kr-fs-s);color:var(--kr-ink-soft)}
 .kr-slice-note{margin:0;color:var(--kr-ink-soft);font-size:var(--kr-fs-s)}
+.kr-btn.kr-slice-menubtn{background:#2B3A48;color:#FFFDF8;border:${dp(2.5)} solid #1F2D3A;border-radius:${dp(12)};
+  padding:${dp(6)} ${dp(12)};gap:${dp(8)};font-family:Fredoka,Nunito,sans-serif;font-weight:600;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.16) 44%,transparent 44%);
+  box-shadow:0 ${dp(4)} 0 rgba(15,24,33,.48);text-shadow:0 ${dp(1.5)} 0 rgba(0,0,0,.3)}
+.kr-btn.kr-slice-menubtn:hover{background:#344759}
+.kr-slice-menubtn .kr-keyhint__key{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);color:#FFFDF8;text-shadow:none}
 .kr-slice-wallet{margin:0;font-weight:800}
 .kr-slice-kindrel{display:flex;gap:${dp(12)};align-items:center;padding:${dp(8)} ${dp(10)};border-radius:${dp(12)};
   background:var(--kr-card);border:var(--kr-line-w) solid var(--kr-line)}

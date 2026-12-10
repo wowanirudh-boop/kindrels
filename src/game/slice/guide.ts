@@ -22,6 +22,8 @@ export interface GoalView {
   detail?: string;
   /** Which way to walk, e.g. "↗ 6 steps north-east" (track STORY1 round 2). */
   way?: string;
+  /** Target area id for the map's objective marker (v0.81). */
+  areaId?: string;
 }
 
 /** One row of control hints: keyboard keys and the touch control that do the same. */

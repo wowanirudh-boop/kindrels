@@ -6,8 +6,8 @@
 import type { StringTable } from '../ui/strings';
 
 export const ECONOMY_STRINGS = {
-  'economy.currency': { one: 'mark', other: 'marks' },
-  'economy.amount': { one: '{count} mark', other: '{count} marks' },
+  'economy.currency': { one: 'coin', other: 'coins' },
+  'economy.amount': { one: '{count} coin', other: '{count} coins' },
   'economy.prize': 'You won {amount}.',
   'economy.penalty': 'You paid {amount} for the loss.',
   'economy.penaltyNothing': 'You had nothing left to pay.',

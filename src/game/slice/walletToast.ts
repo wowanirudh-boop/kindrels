@@ -4,11 +4,11 @@
  * source (a win, a sale, a purchase, a loss fee) is covered without code at each call site.
  */
 
-/** "+120 marks" or "−40 marks" for a change of balance, or null when it did not change. */
+/** "+120 coins" or "−40 coins" for a change of balance, or null when it did not change. */
 export function walletDeltaText(before: number, after: number): string | null {
   const d = after - before;
   if (d === 0) return null;
-  return `${d > 0 ? '+' : '−'}${Math.abs(d)} mark${Math.abs(d) === 1 ? '' : 's'}`;
+  return `${d > 0 ? '+' : '−'}${Math.abs(d)} coin${Math.abs(d) === 1 ? '' : 's'}`;
 }
 
 /**

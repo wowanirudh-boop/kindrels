@@ -1146,7 +1146,7 @@ export class FeatureRuntime implements FeatureHost {
     const mine = this.fastest(side);
     const theirs = this.fastest(foeOf(side));
     const faster =
-      !theirs || (mine !== null && this.port.effects.speedOf(mine) > this.port.effects.speedOf(theirs));
+      !theirs || (mine !== null && this.port.effects.speedOf(mine) >= this.port.effects.speedOf(theirs));
     const pct = RUN_BASE_PCT + RUN_STEP_PCT * this.runAttempts[side];
     this.runAttempts[side]++;
     const escaped = faster || pct >= 100 || this.rngRun.chance(pct, 100);

@@ -51,10 +51,11 @@ async function shot(page: Page, info: TestInfo, name: string): Promise<void> {
 test('no money counter in the world; the menu card and the bag show the balance', async ({ page }, info) => {
   const errors = await start(page);
   const marks = (await play(page))?.marks ?? -1;
+  // Owner decision v0.81: no money counter in the world or on the pause menu card (shown in Bag/stores).
   await expect(page.locator('.kr-slice-marks')).toHaveCount(0);
   if (phone(info)) await expect(page.locator('.kr-slice-bar')).toHaveCount(0);
   await openMenu(page);
-  await expect(page.locator('.kr-card')).toContainText(`Marks${marks}`);
+  await expect(page.locator('.kr-card')).not.toContainText(`Marks${marks}`);
   expect(errors).toEqual([]);
 });
 

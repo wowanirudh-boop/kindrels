@@ -73,6 +73,7 @@ describe('wallet slice', () => {
   });
 
   it('names the currency through one string id', () => {
-    expect(ECONOMY_STRINGS['economy.currency']).toEqual({ one: 'mark', other: 'marks' });
+    // Owner decision v0.81: currency renamed from marks to coins.
+    expect(ECONOMY_STRINGS['economy.currency']).toEqual({ one: 'coin', other: 'coins' });
   });
 });

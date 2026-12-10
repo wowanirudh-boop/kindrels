@@ -94,12 +94,9 @@ async function finishBattle(page: Page): Promise<void> {
     }
     break;
   }
-  if (!(await caught.count())) {
-    await page
-      .locator('.kb-commands [data-opt="continue"], [data-moment="catch-continue"]')
-      .first()
-      .waitFor(SLOW);
-    if (!(await caught.count())) await page.locator('.kb-commands [data-opt="continue"]').click(SLOW);
+  // Owner decision v0.81: won battles return straight to the overworld once growth closes.
+  if (!(await caught.count()) && (await page.locator('.kb-commands [data-opt="continue"]').count())) {
+    await page.locator('.kb-commands [data-opt="continue"]').click(SLOW);
   }
   await expect.poll(async () => (await play(page))?.inBattle, SLOW).toBe(false);
 }
@@ -146,7 +143,7 @@ test('a won battle fills the XP bar and shows the level-up panel before the resu
   if (info.project.name === 'desktop') await page.keyboard.press('Enter');
   else await panel.locator('.kr-btn--primary').tap();
   await expect(panel).toHaveCount(0);
-  await page.locator('.kb-commands [data-opt="continue"]').click(SLOW);
+  // Owner decision v0.81: won battles return straight to the overworld after the level-up panel closes.
   await settleWorld(page);
   expect((await partner(page))?.level).toBe((before?.level ?? 0) + 1);
   expect(errors).toEqual([]);

@@ -181,7 +181,7 @@ export function registerHallCommand(d: CampaignDeps): void {
     if (graded.bonus > 0) {
       const before = g.marks();
       g.wallet.set(credit(g.wallet.get(), graded.bonus));
-      ui.toast(walletDeltaText(before, g.marks()) ?? `+${graded.bonus} marks`);
+      ui.toast(walletDeltaText(before, g.marks()) ?? `+${graded.bonus} coins`);
     }
     await ui.say(undefined, gradeLines(graded));
     // The first crest of the game: evolution, the biggest power jump (track FIX-GUIDANCE).

@@ -201,7 +201,7 @@ async function runSell(g: SliceGame, ui: Pick<WorldUi, 'say' | 'choose' | 'toast
     const pick = await ui.choose(
       SHOP_SPEAKER,
       [`${note}Which find would you like to sell?`],
-      [...lines.map((l) => `${l.name} ×${l.held} · ${l.each} marks each`), 'Back'],
+      [...lines.map((l) => `${l.name} ×${l.held} · ${l.each} coins each`), 'Back'],
       lines.length, // Cancel (Esc) is Back
       { initial: last !== undefined && last < lines.length ? last : 0, instant: true },
     );
@@ -213,7 +213,7 @@ async function runSell(g: SliceGame, ui: Pick<WorldUi, 'say' | 'choose' | 'toast
     if (!def) continue;
     const most = maxSellable(g.items(), def, left);
     if (most <= 0) {
-      note = `I can only pay ${left} more marks for finds in this region. `;
+      note = `I can only pay ${left} more coins for finds in this region. `;
       continue;
     }
     const amounts = [...new Set([1, Math.min(5, most), most])].filter((a) => a >= 1 && a <= most);
@@ -221,7 +221,7 @@ async function runSell(g: SliceGame, ui: Pick<WorldUi, 'say' | 'choose' | 'toast
       SHOP_SPEAKER,
       [`${line.name}. How many?`],
       [
-        ...amounts.map((a) => `${a === most && a > 1 ? `All ${a}` : `${a}`} for ${a * line.each} marks`),
+        ...amounts.map((a) => `${a === most && a > 1 ? `All ${a}` : `${a}`} for ${a * line.each} coins`),
         'Back',
       ],
       amounts.length, // Cancel (Esc) is Back
@@ -231,7 +231,7 @@ async function runSell(g: SliceGame, ui: Pick<WorldUi, 'say' | 'choose' | 'toast
     if (count === undefined) continue;
     const ok = await ui.choose(
       SHOP_SPEAKER,
-      [`Sell ${count} ${line.name} for ${count * line.each} marks?`],
+      [`Sell ${count} ${line.name} for ${count * line.each} coins?`],
       ['Sell', 'Back'],
       1,
       { instant: true },
@@ -256,7 +256,7 @@ async function runSell(g: SliceGame, ui: Pick<WorldUi, 'say' | 'choose' | 'toast
 export const MARKS_INTRO_FLAG = 'shop-marks-explained';
 /** The clerk's one-time explanation of marks (UX-W1: the HUD no longer shows a wallet). */
 export const MARKS_INTRO_LINE =
-  'Marks are what we trade in here. You earn them by beating trainers and selling finds.';
+  'Coins are what we trade in here. You earn them by beating trainers and selling finds.';
 
 /** "You bought 5 Field Orbs." */
 export function boughtLine(count: number, name: string): string {
@@ -292,8 +292,8 @@ export async function runShop(
   for (;;) {
     const pick = await ui.choose(
       SHOP_SPEAKER,
-      [`${note}You have ${g.marks()} marks. What would you like?`],
-      [...lines.map((l) => `${l.name} · ${l.price} marks`), SELL_OPTION, 'Done'],
+      [`${note}You have ${g.marks()} coins. What would you like?`],
+      [...lines.map((l) => `${l.name} · ${l.price} coins`), SELL_OPTION, 'Done'],
       lines.length + 1, // Cancel (Esc) is Done (FIX2)
       last === undefined ? undefined : { initial: last, instant: true },
     );
@@ -312,7 +312,7 @@ export async function runShop(
     const n = await ui.choose(
       SHOP_SPEAKER,
       [`${line.name}. How many?`],
-      [...AMOUNTS.map((a) => `${a} for ${a * line.price} marks`), 'Back'],
+      [...AMOUNTS.map((a) => `${a} for ${a * line.price} coins`), 'Back'],
       AMOUNTS.length, // Cancel (Esc) is Back
       { instant: true },
     );
@@ -324,7 +324,7 @@ export async function runShop(
     if (!r.ok) {
       note =
         r.reason === 'cannotAfford'
-          ? 'You don’t have enough marks for that. '
+          ? 'You don’t have enough coins for that. '
           : 'Sorry, that’s not for sale. ';
       continue;
     }
@@ -338,7 +338,7 @@ export async function runShop(
 
 /** The error line for a failed purchase. */
 const buyError = (reason: string): string =>
-  reason === 'cannotAfford' ? 'You don’t have enough marks for that.' : 'Sorry, that’s not for sale.';
+  reason === 'cannotAfford' ? 'You don’t have enough coins for that.' : 'Sorry, that’s not for sale.';
 
 /**
  * The shop on its own screen (FIX-MENUS): sections, a quantity of 1 up to what the player can

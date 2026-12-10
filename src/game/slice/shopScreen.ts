@@ -54,7 +54,7 @@ export function openShopScreen(
     const qty = new Map<ItemId, number>();
     const balance = h('span', { class: 'kr-shop__balance', dataset: { marks: String(m.marks()) } });
     const sayBalance = () => {
-      balance.textContent = `You have ${m.marks()} marks`;
+      balance.textContent = `You have ${m.marks()} coins`;
       balance.dataset.marks = String(m.marks());
     };
     sayBalance();
@@ -134,11 +134,11 @@ export function openShopScreen(
         n.textContent = String(count());
         el.dataset.qty = String(count());
         el.dataset.max = String(most());
-        meta.textContent = `${line.price} marks each · You have ${m.owned(line.id)}`;
-        buyLabel.textContent = can ? `Buy ${count()} · ${count() * line.price} marks` : 'Buy';
+        meta.textContent = `${line.price} coins each · You have ${m.owned(line.id)}`;
+        buyLabel.textContent = can ? `Buy ${count()} · ${count() * line.price} coins` : 'Buy';
         el.setAttribute('aria-disabled', String(!can));
         buyBtn.setAttribute('aria-disabled', String(!can));
-        reason.textContent = can ? '' : 'Not enough marks';
+        reason.textContent = can ? '' : 'Not enough coins';
       };
       render();
       rows.push({ line, render });

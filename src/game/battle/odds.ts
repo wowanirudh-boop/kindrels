@@ -104,7 +104,7 @@ export function runOdds(view: SideView, tries: number): RunOdds {
   const other = own === 0 ? 1 : 0;
   const mine = best(own, view.own.active.length);
   const theirs = best(other, view.foe.active.length);
-  const faster = theirs === null || (mine !== null && mine > theirs);
+  const faster = theirs === null || (mine !== null && mine >= theirs);
   return { pct: Math.min(100, RUN_BASE_PCT + RUN_STEP_PCT * Math.max(0, tries)), faster };
 }
 

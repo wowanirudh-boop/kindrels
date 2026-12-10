@@ -25,6 +25,7 @@ import {
   keyHint,
   openDialog,
   setSharedTextScale,
+  svgIcon,
   toast,
 } from '../ui/kit';
 import { type TouchControls, touchControls } from '../ui/kit/touch';
@@ -144,7 +145,9 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
     variant: 'secondary',
     onPress: () => open(),
   });
+  menuBtn.classList.add('kr-slice-menubtn');
   menuBtn.dataset.slice = 'menu';
+  menuBtn.prepend(svgIcon(MENU_ICONS.menu));
   menuBtn.append(h('span', { class: 'kr-slice-keyhint' }, keyHint(kit, 'menu', '')));
   const bar0 = h(
     'div',
@@ -152,16 +155,12 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
       class: 'kr-slice-bar',
       style: {
         position: 'absolute',
-        top: 'calc(var(--kr-safe-top, 0px) + 8px)',
-        right: 'calc(var(--kr-safe-right, 0px) + 8px)',
+        top: 'calc(var(--kr-safe-top, 0px) + 10px)',
+        right: 'calc(var(--kr-safe-right, 0px) + 10px)',
         display: 'flex',
         gap: '8px',
         'align-items': 'center',
         'pointer-events': 'auto',
-        background: 'rgba(244, 239, 230, 0.92)',
-        color: '#1b1712',
-        padding: '4px 8px',
-        'border-radius': '8px',
       },
     },
     menuBtn,
@@ -270,15 +269,37 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
     draw();
   };
 
-  /** The Map's world, with the player's live area as "You are here" (FIX3a). */
+  /** The Map's world, with the player's live area, main goal, and active quest pins (FIX3a, v0.81). */
   const liveMapWorld = () => {
-    const w = mapWorldFrom(g.world.get());
+    const ws = g.world.get();
+    const w = mapWorldFrom(ws);
     const here = deps.here?.();
-    if (!here) return w;
+    const gv = deps.goal?.();
+    const progress = (ws.quests ?? {}) as Record<string, number | undefined>;
+    const quests = allRegionQuests().flatMap((q) => {
+      const stage = progress[q.id];
+      if (stage === undefined || stage >= q.stages.length || !q.giver?.area) return [];
+      const step = q.stages[stage]?.label;
+      return [
+        {
+          id: q.id,
+          title: q.title,
+          areaId: q.giver.area,
+          ...(step ? { step } : {}),
+          ...(q.giver.speaker ? { giver: q.giver.speaker } : {}),
+        },
+      ];
+    });
     return {
       ...w,
-      areaId: here,
-      visited: w.visited.includes(here) ? w.visited : [...w.visited, here],
+      ...(here
+        ? {
+            areaId: here,
+            visited: w.visited.includes(here) ? w.visited : [...w.visited, here],
+          }
+        : {}),
+      ...(gv ? { goal: { text: gv.text, ...(gv.areaId ? { areaId: gv.areaId } : {}) } } : {}),
+      ...(quests.length ? { quests } : {}),
     };
   };
 
@@ -517,8 +538,7 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
         h('h3', { class: 'kr-card__name', dataset: { slice: 'player-name' } }, g.playerName()),
         h('span', { class: 'kr-card__where' }, region ? regionName(region) : 'University'),
       ),
-      row('Marks', `${g.marks()}`),
-      // Track CLASS: the trainer rank and class on the card.
+      // Track CLASS: the trainer rank and class on the card (money removed from menu per v0.81).
       row('Rank', h('span', { dataset: { slice: 'card-rank' } }, `${g.trainerRank()}`)),
       row('Class', h('span', { dataset: { slice: 'card-class' } }, className(g, g.classes().primary))),
       row('Crests won', `${crestCount(flags)}`),

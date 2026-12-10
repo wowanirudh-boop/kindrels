@@ -342,6 +342,11 @@ export class BattleView {
         const deps = { kit: this.kit, frame: this.hud.frame, speed: this.o.speed };
         const grown = growth.length ? await playGrowth(deps, growth, { panel: !quiet }) : [];
         if (quiet) return { result: p.result, choice: 'continue', grown };
+        // Owner decision v0.81: live battles return straight to the overworld after Run or Victory
+        // once the final battle message / XP growth finishes (no extra Continue summary card).
+        if (this.o.endChoices === 'continue' && (p.result.endReason === 'run' || p.result.winner === 0)) {
+          return { result: p.result, choice: 'continue', grown };
+        }
         const choice = await this.panel.askEnd(p.result);
         return { result: p.result, choice };
       }

@@ -422,9 +422,8 @@ test('team: Move names who moves, Back cancels it, and the focus follows the mov
   expect(errors).toEqual([]);
 });
 
-test('7. after Run, the result panel holds the focus on Continue; Enter continues, no card opens', async ({
-  page,
-}) => {
+// Owner decision v0.81: running from a wild battle returns straight to the overworld with no Continue card.
+test('7. after Run, battle returns straight to the overworld and no card opens', async ({ page }) => {
   const errors = await startGame(page);
   await page.evaluate(() => {
     void window.__kindrelsPlay?.wild('dripseed', 2);
@@ -434,12 +433,9 @@ test('7. after Run, the result panel holds the focus on Continue; Enter continue
   for (let i = 0; i < 8 && (await run.count()); i++) {
     await run.focus();
     await key(page, 'Enter');
-    await page.locator('.kb-commands[data-mode="root"], .kb-commands[data-mode="end"]').first().waitFor(SLOW);
-    if (await page.locator('.kb-commands[data-mode="end"]').count()) break;
+    await page.waitForTimeout(250);
+    if (!(await play(page))?.inBattle) break;
   }
-  await expect(page.locator('.kb-commands[data-mode="end"]')).toBeVisible(SLOW);
-  await expect(page.locator('.kb-commands [data-opt="continue"]')).toBeFocused();
-  await key(page, 'Enter');
   await expect.poll(async () => (await play(page))?.inBattle, SLOW).toBe(false);
   await expect(page.locator('.kr-sheet')).toHaveCount(0);
   expect(errors).toEqual([]);

@@ -19,17 +19,16 @@ import { createKindrel } from '../kindrel/create';
 export const CAPTURE_ODDS_SCALE = 1_000_000;
 /** Floor on the odds, so no attempt is hopeless (0.1%). */
 export const CAPTURE_MIN_ODDS = 1_000;
-/** At full HP the HP factor is 1 − this (a third); near 0 HP it approaches 1. */
-export const CAPTURE_HP_WEIGHT = 2 / 3;
-/** At full stamina the stamina factor is 1 − this; an exhausted creature resists less. */
-export const CAPTURE_STAMINA_WEIGHT = 1 / 4;
+/** At full HP the HP factor is 1 − this (0.45); near 0 HP it approaches 1 (v0.81). */
+export const CAPTURE_HP_WEIGHT = 0.55;
+/** At full stamina the stamina factor is 1 − this (0.85); an exhausted creature resists less (v0.81). */
+export const CAPTURE_STAMINA_WEIGHT = 0.15;
 /**
- * A creature at or below this share of its HP is easier to hold (track curve1: first-time
- * players threw orbs and failed; the low-HP reward is now clearer).
+ * A creature at or below this share of its HP is easier to hold (owner decision v0.81).
  */
-export const CAPTURE_LOW_HP_SHARE = 0.25;
-/** The multiplier at or below `CAPTURE_LOW_HP_SHARE`. */
-export const CAPTURE_LOW_HP_MUL = 1.3;
+export const CAPTURE_LOW_HP_SHARE = 0.3;
+/** The multiplier at or below `CAPTURE_LOW_HP_SHARE` (v0.81). */
+export const CAPTURE_LOW_HP_MUL = 1.6;
 /** Major-status multipliers: immobilising statuses help most. */
 export const CAPTURE_STATUS_MUL: Readonly<Record<MajorStatusId, number>> = Object.freeze({
   sleep: 2,

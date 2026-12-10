@@ -3,9 +3,10 @@ import { walletDeltaText, walletWatcher } from './walletToast';
 
 describe('wallet toast (UX-W1)', () => {
   it('says the change with a sign', () => {
-    expect(walletDeltaText(1000, 1120)).toBe('+120 marks');
-    expect(walletDeltaText(1000, 960)).toBe('−40 marks');
-    expect(walletDeltaText(5, 6)).toBe('+1 mark');
+    // Owner decision v0.81: currency renamed from marks to coins.
+    expect(walletDeltaText(1000, 1120)).toBe('+120 coins');
+    expect(walletDeltaText(1000, 960)).toBe('−40 coins');
+    expect(walletDeltaText(5, 6)).toBe('+1 coin');
     expect(walletDeltaText(7, 7)).toBeNull();
   });
 
@@ -23,9 +24,9 @@ describe('wallet toast (UX-W1)', () => {
     expect(shown).toEqual([]);
     w.check(true);
     w.check(true);
-    expect(shown).toEqual([['+120 marks', true]]);
+    expect(shown).toEqual([['+120 coins', true]]);
     marks = 1080;
     w.check(true);
-    expect(shown[1]).toEqual(['−40 marks', false]);
+    expect(shown[1]).toEqual(['−40 coins', false]);
   });
 });

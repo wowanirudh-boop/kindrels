@@ -349,7 +349,7 @@ export const SCREENS_EN = {
   'bag.orbHint': 'Used in a wild battle',
   'bag.noUse': 'Not used from the bag',
   'bag.money': 'Money',
-  'bag.sellsFor': 'Sells for {n} marks each at a store',
+  'bag.sellsFor': 'Sells for {n} coins each at a store',
   'bag.notSold': 'Can’t be sold',
 
   // Options

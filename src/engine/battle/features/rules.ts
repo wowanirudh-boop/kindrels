@@ -61,10 +61,10 @@ export const REACTIVE_COMBO_COST_MUL = 0.8;
 export const COOP_COMBO_POWER_MUL = 1.2;
 
 /**
- * D15, running from a wild battle: certain when the runner is faster than every foe on the
- * field, else 50% plus 25% per earlier attempt in this battle.
+ * D15 (updated by owner decision v0.81), running from a wild battle: certain when the runner is
+ * at least as fast as every foe on the field, else 75% plus 25% per earlier attempt in this battle.
  */
-export const RUN_BASE_PCT = 50;
+export const RUN_BASE_PCT = 75;
 export const RUN_STEP_PCT = 25;
 
 /**

@@ -24,10 +24,12 @@ import { facts, subhead } from '../widgets';
 import {
   HUB_NODE,
   type MapNode,
+  type MapQuestPin,
   type MapWorld,
   type RegionLayout,
   regionAccess,
   regionLayout,
+  resolveMapNodeId,
   visitedCount,
 } from './model';
 import { type MapArea, orderedRegions, worldData } from './regions';
@@ -80,9 +82,30 @@ export function mapFixture(q: Record<string, string>): { world: MapWorld; region
   for (const r of regions)
     status[r.id] =
       r.id === regionId ? 'active' : q.open === 'all' || r.tier === 'standard' ? 'available' : 'locked';
+  const hallNode = layout?.nodes.find((n) => n.area?.kind === 'hall');
+  const townNode = layout?.nodes.find((n) => n.area?.kind === 'town' && n.id !== here);
   return {
     regionId,
-    world: { areaId: here, visited: here ? [...new Set([...visited, here])] : visited, regionStatus: status },
+    world: {
+      areaId: here,
+      visited: here ? [...new Set([...visited, here])] : visited,
+      regionStatus: status,
+      ...(hallNode?.area
+        ? { goal: { text: `Win the crest at ${hallNode.area.name}.`, areaId: hallNode.id } }
+        : {}),
+      ...(townNode?.area
+        ? {
+            quests: [
+              {
+                id: 'fixture-quest',
+                title: `Errand in ${townNode.area.name}`,
+                step: `Speak with the elder in ${townNode.area.name}.`,
+                areaId: townNode.id,
+              },
+            ],
+          }
+        : {}),
+    },
   };
 }
 
@@ -195,15 +218,118 @@ function regionView(ctx: ScreenCtx, s: MapState, world: MapWorld, region: Region
   const visited = new Set(world.visited);
   const portrait = ctx.kit.root.dataset.krLayout === 'portrait';
   const nodeEls = new Map<string, HTMLElement>();
+  const hereNodeId = resolveMapNodeId(layout, world.areaId);
+  const goalNodeId = resolveMapNodeId(layout, world.goal?.areaId);
+  const questsByNode = new Map<string, MapQuestPin[]>();
+  for (const q of world.quests ?? []) {
+    const nid = resolveMapNodeId(layout, q.areaId);
+    if (!nid) continue;
+    const list = questsByNode.get(nid) ?? [];
+    list.push(q);
+    questsByNode.set(nid, list);
+  }
+  const isNodeVisited = (n: MapNode): boolean => {
+    if (!n.area) return true;
+    if (visited.has(n.id)) return true;
+    if (n.buildings?.some((b) => visited.has(b.id))) return true;
+    return n.area.kind === 'town' && !!s.travel?.check(n.id).ok;
+  };
+
+  const infoPane = h('aside', { class: 'kr-map-info', 'aria-live': 'polite' });
+  const renderInfo = (n: MapNode) => {
+    const a = n.area;
+    const been = isNodeVisited(n);
+    const isHere = hereNodeId === n.id;
+    const isGoal = goalNodeId === n.id;
+    const nodeQuests = questsByNode.get(n.id) ?? [];
+    const travelCheck = a?.kind === 'town' && s.travel ? s.travel.check(n.id) : null;
+    const title = !a ? tr('map.hubLink') : been ? a.name : tr('map.unexplored', { kind: kindLabel(a) });
+    const knownHab = new Set(world.habitats ?? []);
+    const habitatList = (a?.habitats ?? [])
+      .map((id) => data.habitats.get(id))
+      .filter((x): x is NonNullable<typeof x> => !!x && (been || knownHab.has(x.id)));
+    const questBlock =
+      isGoal || nodeQuests.length
+        ? h(
+            'div',
+            { class: 'kr-map-info__quests' },
+            isGoal && world.goal
+              ? h(
+                  'p',
+                  { class: 'kr-map-info__quest kr-map-info__quest--goal' },
+                  h('span', { class: 'kr-map-qpin kr-map-qpin--goal', 'aria-hidden': 'true' }, '★'),
+                  h('span', {}, world.goal.text),
+                )
+              : null,
+            ...nodeQuests.map((q) =>
+              h(
+                'p',
+                { class: 'kr-map-info__quest' },
+                h('span', { class: 'kr-map-qpin', 'aria-hidden': 'true' }, '!'),
+                h('span', {}, h('strong', {}, q.title), q.step ? ` — ${q.step}` : ''),
+              ),
+            ),
+          )
+        : null;
+    const buildingsBlock =
+      been && n.buildings?.length
+        ? h(
+            'p',
+            { class: 'kr-map-info__sub' },
+            h('strong', {}, 'Places: '),
+            n.buildings.map((b) => b.name).join(', '),
+          )
+        : null;
+    const habBlock =
+      a && habitatList.length
+        ? h(
+            'p',
+            { class: 'kr-map-info__sub' },
+            h('strong', {}, `${tr('map.habitats')}: `),
+            habitatList.map((x) => `${x.biome} (${tr(`method.${x.method}`)})`).join(', '),
+          )
+        : null;
+    const travelBtn = travelCheck?.ok
+      ? button({
+          label: tr('map.travelYes'),
+          variant: 'primary',
+          onPress: () => areaSheet(ctx, n, layout, world, s.travel, questsByNode, goalNodeId),
+        })
+      : null;
+    infoPane.replaceChildren(
+      h(
+        'div',
+        { class: 'kr-map-info__head' },
+        h('h3', { class: 'kr-map-info__name' }, title),
+        h('span', { class: 'kr-map-info__kind', dataset: { kind: a?.kind ?? 'hub' } }, kindLabel(a)),
+      ),
+      h(
+        'p',
+        { class: 'kr-map-info__state' },
+        isHere ? tr('map.you') : been ? tr('map.visited') : tr('map.unvisited'),
+        a?.climate && been ? ` · ${tr(`climate.${a.climate}`)}` : '',
+      ),
+      questBlock ?? h('span', { hidden: true }),
+      buildingsBlock ?? h('span', { hidden: true }),
+      habBlock ?? h('span', { hidden: true }),
+      travelBtn ?? h('span', { hidden: true }),
+      h(
+        'p',
+        { class: 'kr-map-info__legend' },
+        '★ Objective · ! Active quest · Red pin = You · Select a place for details',
+      ),
+    );
+  };
 
   const nodeButton = (n: MapNode): HTMLElement => {
     const a = n.area;
     const isHub = !a;
     const travel = !!a && a.kind === 'town' && !!s.travel?.check(n.id).ok;
-    // A town whose mending house the player entered was visited, even if the save never
-    // recorded the town itself (a game started or woken inside it).
-    const been = isHub || visited.has(n.id) || travel;
-    const here = !!a && world.areaId === n.id;
+    const been = isNodeVisited(n);
+    const here = !!a && hereNodeId === n.id;
+    const isGoal = goalNodeId === n.id;
+    const nodeQuests = questsByNode.get(n.id) ?? [];
+    const hasQuest = nodeQuests.length > 0;
     const name = isHub ? tr('map.hubLink') : been ? a.name : tr('map.unexplored', { kind: kindLabel(a) });
     const state = here ? tr('map.you') : been ? tr('map.visited') : tr('map.unvisited');
     const el = h(
@@ -211,7 +337,7 @@ function regionView(ctx: ScreenCtx, s: MapState, world: MapWorld, region: Region
       {
         type: 'button',
         class: 'kr-map-node',
-        'aria-label': `${tr('map.areaLabel', { name, kind: kindLabel(a), state })}${travel ? `, ${tr('map.travelBadge')}` : ''}`,
+        'aria-label': `${tr('map.areaLabel', { name, kind: kindLabel(a), state })}${travel ? `, ${tr('map.travelBadge')}` : ''}${isGoal ? ', Active objective' : ''}${hasQuest ? `, ${nodeQuests.length} active quest` : ''}`,
         style: portrait
           ? { 'grid-row': String(n.col + 1), 'grid-column': String(n.row + 1) }
           : { 'grid-column': String(n.col + 1), 'grid-row': String(n.row + 1) },
@@ -222,13 +348,36 @@ function regionView(ctx: ScreenCtx, s: MapState, world: MapWorld, region: Region
           visited: been ? '1' : '0',
           here: here ? '1' : '0',
           travel: travel ? '1' : '0',
+          goal: isGoal ? '1' : '0',
+          quest: hasQuest ? '1' : '0',
         },
-        onclick: () => areaSheet(ctx, n, layout, world, s.travel),
+        onfocus: () => renderInfo(n),
+        onmouseenter: () => renderInfo(n),
+        onclick: () => {
+          renderInfo(n);
+          areaSheet(ctx, n, layout, world, s.travel, questsByNode, goalNodeId);
+        },
       },
       h('span', { class: 'kr-map-node__name' }, name),
-      h('span', { class: 'kr-map-node__kind' }, kindLabel(a)),
+      h(
+        'span',
+        { class: 'kr-map-node__meta' },
+        h('span', { class: 'kr-map-node__kind' }, kindLabel(a)),
+        travel ? h('span', { class: 'kr-map-travel' }, `⇢ ${tr('map.travelBadge')}`) : null,
+      ),
       here ? h('span', { class: 'kr-map-here' }, tr('map.you')) : null,
-      travel ? h('span', { class: 'kr-map-travel' }, `⇢ ${tr('map.travelBadge')}`) : null,
+      isGoal || hasQuest
+        ? h(
+            'span',
+            { class: 'kr-map-pins', 'aria-hidden': 'true' },
+            isGoal
+              ? h('span', { class: 'kr-map-pin kr-map-pin--goal', title: world.goal?.text ?? '' }, '★')
+              : null,
+            hasQuest
+              ? h('span', { class: 'kr-map-pin kr-map-pin--quest', title: nodeQuests[0]?.title ?? '' }, '!')
+              : null,
+          )
+        : null,
     );
     nodeEls.set(n.id, el);
     return el;
@@ -250,6 +399,7 @@ function regionView(ctx: ScreenCtx, s: MapState, world: MapWorld, region: Region
   );
   grid.prepend(svg);
   const scroller = h('div', { class: 'kr-map-scroll', dataset: { region: region.id, scroll: '1' } }, grid);
+  const stage = h('div', { class: 'kr-map-stage' }, scroller, infoPane);
 
   const drawLines = () => {
     svg.setAttribute('width', String(grid.scrollWidth));
@@ -271,7 +421,9 @@ function regionView(ctx: ScreenCtx, s: MapState, world: MapWorld, region: Region
   };
 
   const counts = visitedCount(layout, world);
-  const hereArea = world.areaId ? layout.nodes.find((n) => n.id === world.areaId)?.area : undefined;
+  const hereNode = layout.nodes.find((n) => n.id === hereNodeId) ?? layout.nodes[0];
+  if (hereNode) renderInfo(hereNode);
+  const hereArea = hereNode?.area;
   const regionsBtn = button({
     label: tr('map.world'),
     variant: 'secondary',
@@ -281,26 +433,32 @@ function regionView(ctx: ScreenCtx, s: MapState, world: MapWorld, region: Region
     },
   });
   regionsBtn.dataset.key = 'regions';
+  const goalStrip = world.goal
+    ? h(
+        'div',
+        { class: 'kr-map-goal', dataset: { area: goalNodeId ?? '' } },
+        h('span', { class: 'kr-map-qpin kr-map-qpin--goal', 'aria-hidden': 'true' }, '★'),
+        h('span', { class: 'kr-map-goal__text' }, world.goal.text),
+      )
+    : null;
   const body: Node[] = [
     h(
       'div',
       { class: 'kr-map-bar' },
       h('p', { class: 'kr-map-bar__name' }, regionName(region.id)),
+      h(
+        'p',
+        {
+          class: 'kr-map-counts',
+          dataset: { visited: String(counts.visited), total: String(counts.total) },
+        },
+        tr('map.counts', counts),
+        hereArea ? ` ${tr('map.youAt', { area: hereArea.name })}` : '',
+      ),
       regionsBtn,
     ),
-    h(
-      'p',
-      {
-        class: 'kr-muted kr-map-counts',
-        dataset: { visited: String(counts.visited), total: String(counts.total) },
-      },
-      tr('map.counts', counts),
-      // Where the player stands, in words too (FIX3a; playtest speedrun-g: "the Map has no
-      // player marker").
-      hereArea ? ` ${tr('map.youAt', { area: hereArea.name })}` : '',
-    ),
-    layout.nodes.length > 1 ? scroller : h('p', { class: 'kr-note' }, tr('map.noData')),
-    h('p', { class: 'kr-muted kr-map-legend' }, tr('map.legend')),
+    ...(goalStrip ? [goalStrip] : []),
+    layout.nodes.length > 1 ? stage : h('p', { class: 'kr-note' }, tr('map.noData')),
   ];
   const el = screen({ title: tr('map.title'), onBack: () => ctx.close(), body });
   el.classList.add('kr-map');
@@ -314,13 +472,13 @@ function regionView(ctx: ScreenCtx, s: MapState, world: MapWorld, region: Region
     raf = win.requestAnimationFrame(() => {
       drawLines();
       // Centre the player's area (or the hub link) in the scroller.
-      const focus = (world.areaId && nodeEls.get(world.areaId)) || nodeEls.get(HUB_NODE);
+      const focus = (hereNodeId && nodeEls.get(hereNodeId)) || nodeEls.get(HUB_NODE);
       if (focus) {
         scroller.scrollLeft = Math.max(0, focus.offsetLeft - (scroller.clientWidth - focus.offsetWidth) / 2);
         scroller.scrollTop = Math.max(0, focus.offsetTop - (scroller.clientHeight - focus.offsetHeight) / 2);
       }
     });
-  const initial = (world.areaId && nodeEls.get(world.areaId)) || nodeEls.get(HUB_NODE);
+  const initial = (hereNodeId && nodeEls.get(hereNodeId)) || nodeEls.get(HUB_NODE);
   return {
     el,
     ...(initial ? { initial } : {}),
@@ -337,6 +495,8 @@ function areaSheet(
   layout: RegionLayout,
   world: MapWorld,
   travel: MapTravel | undefined,
+  questsByNode?: ReadonlyMap<string, MapQuestPin[]>,
+  goalNodeId?: string | null,
 ): void {
   const data = worldData();
   const a = n.area;
@@ -351,9 +511,11 @@ function areaSheet(
     return;
   }
   const check = a.kind === 'town' && travel ? travel.check(a.id) : null;
-  const been = visited.has(a.id) || !!check?.ok;
+  const been = visited.has(a.id) || !!n.buildings?.some((b) => visited.has(b.id)) || !!check?.ok;
   const title = been ? a.name : tr('map.unexplored', { kind: kindLabel(a) });
-  const here = world.areaId === a.id;
+  const here = resolveMapNodeId(layout, world.areaId) === a.id;
+  const nodeQuests = questsByNode?.get(a.id) ?? [];
+  const isGoal = goalNodeId === a.id;
   const known = new Set(world.habitats ?? []);
   const habitatList = a.habitats
     .map((id) => data.habitats.get(id))
@@ -371,8 +533,18 @@ function areaSheet(
       [tr('map.kind'), kindLabel(a)],
       ...(a.climate && been ? [[tr('map.climate'), tr(`climate.${a.climate}`)] as const] : []),
       [tr('map.state'), here ? tr('map.you') : been ? tr('map.visited') : tr('map.unvisited')],
+      ...(been && n.buildings?.length
+        ? [['Places', n.buildings.map((b) => b.name).join(', ')] as const]
+        : []),
       ...(links.length ? [[tr('map.links'), links.join(', ')] as const] : []),
     ]),
+    ...(isGoal && world.goal ? [subhead('Main objective'), h('p', {}, `★ ${world.goal.text}`)] : []),
+    ...(nodeQuests.length
+      ? [
+          subhead('Active quests'),
+          h('ul', {}, ...nodeQuests.map((q) => h('li', {}, `! ${q.title}${q.step ? ` — ${q.step}` : ''}`))),
+        ]
+      : []),
     subhead(tr('map.habitats')),
     !been && !habitatList.length
       ? h('p', { class: 'kr-muted' }, tr('map.habitatsHidden'))
