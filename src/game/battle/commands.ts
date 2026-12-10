@@ -481,6 +481,16 @@ export class CommandPanel {
     }
     // Keyboard and gamepad Confirm reaches a control through `activate`; pointers click it.
     return focusable(el, {
+      nav: (dir) => {
+        if (dir !== 'left') return false;
+        const my = el.getBoundingClientRect();
+        const others = [...this.d.hud.commands.querySelectorAll<HTMLElement>('[data-kr-f]')];
+        return !others.some((other) => {
+          if (other === el) return false;
+          const r = other.getBoundingClientRect();
+          return r.width > 0 && r.right <= my.left + 4;
+        });
+      },
       activate: () => {
         if (this.guarded()) return;
         if (this.mode.m === 'offer' && !this.offerBurst.pass()) return;
