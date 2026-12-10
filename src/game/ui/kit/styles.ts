@@ -152,7 +152,7 @@ export const KIT_CSS = `
 .kr-dialog__title{flex:1;font-size:var(--kr-fs-l)}
 .kr-dialog__actions{display:flex;flex-wrap:wrap;gap:${dp(8)};justify-content:flex-end}
 .kr-tooltip{position:absolute;transform:translate(-50%,calc(-100% - ${dp(8)}));background:var(--kr-ink);color:var(--kr-paper);padding:${dp(4)} ${dp(8)};border-radius:${dp(6)};font-size:var(--kr-fs-s);z-index:var(--kr-z-tooltip);max-width:${dp(280)};pointer-events:none}
-.kr-toasts{position:absolute;top:max(var(--kr-safe-top),${dp(12)});left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:${dp(8)};z-index:var(--kr-z-toast);pointer-events:none}
+.kr-toasts{position:absolute;top:calc(max(var(--kr-safe-top),${dp(12)}) + ${dp(64)});left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:${dp(8)};z-index:var(--kr-z-toast);pointer-events:none}
 .kr-toast{background:var(--kr-ink);color:var(--kr-paper);padding:${dp(8)} ${dp(16)};border-radius:${dp(8)};border-left:${dp(6)} solid var(--kr-focus);transition:opacity var(--kr-dur-base)}
 .kr-toast--success{border-left-color:var(--kr-hp-good)}.kr-toast--warn{border-left-color:var(--kr-hp-low)}
 .kr-toast--out{opacity:0}

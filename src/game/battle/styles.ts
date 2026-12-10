@@ -98,6 +98,7 @@ export const BATTLE_CSS = `
 .kb-frame[data-layout="phoneLandscape"][data-picker] .kb-commands .kb-opts{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-columns:auto;overflow:visible}
 .kb-commands[data-group="capture"] .kb-opts,.kb-commands[data-group="bag"] .kb-opts{grid-template-columns:${dp(110)} repeat(auto-fill,minmax(min(100%,${dp(280)}),1fr))}
 .kb-commands[data-group="capture"] .kb-opt__info,.kb-commands[data-group="bag"] .kb-opt__info{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kb-frame[data-layout="wide"] .kb-commands[data-group="capture"] .kb-opt__info,.kb-frame[data-layout="wide"] .kb-commands[data-group="bag"] .kb-opt__info{display:none}
 .kb-frame[data-layout="phoneLandscape"] .kb-commands[data-group="capture"] .kb-opts,.kb-frame[data-layout="phoneLandscape"] .kb-commands[data-group="bag"] .kb-opts{grid-template-columns:none}
 .kb-frame[data-layout="phoneLandscape"] .kb-commands[data-group="capture"] .kb-opt__info,.kb-frame[data-layout="phoneLandscape"] .kb-commands[data-group="bag"] .kb-opt__info{display:none}
 .kb-frame[data-layout="portrait"] .kb-commands[data-group="capture"] .kb-opt__info,.kb-frame[data-layout="portrait"] .kb-commands[data-group="bag"] .kb-opt__info{display:block}
