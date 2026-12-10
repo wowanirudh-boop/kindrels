@@ -78,9 +78,9 @@ const MASS_SET = new Set<string>(MASS_PAINTERS);
 const SPECIAL_SET = new Set<string>(SPECIAL_PAINTERS);
 
 /** Ground variants per kind (picked per tile by hash). */
-const GROUND_VARIANTS = 4;
+const GROUND_VARIANTS = 8;
 /** Depth of an edge transition band, in pixels. */
-const FRINGE = 7;
+const FRINGE = 5;
 /** Height of the rock face under a raised tile whose south neighbour is lower. */
 const ELEV_FACE = 10;
 
@@ -492,7 +492,7 @@ export class EnvironmentArt {
       ctx.fill();
       ctx.globalCompositeOperation = 'source-over';
       // A soft dark lip along the edge, so the higher ground reads as lying on top.
-      ctx.strokeStyle = css(darken(info.color, 0.35), 0.45);
+      ctx.strokeStyle = css(darken(info.color, 0.35), 0.26);
       ctx.lineWidth = 1;
       fringeEdge(ctx, dir, 0.5);
       ctx.stroke();
@@ -509,7 +509,7 @@ export class EnvironmentArt {
       diagPath(ctx, corner, 2, true);
       ctx.fill();
       ctx.globalCompositeOperation = 'source-over';
-      ctx.strokeStyle = css(darken(info.color, 0.35), 0.45);
+      ctx.strokeStyle = css(darken(info.color, 0.35), 0.26);
       ctx.lineWidth = 1;
       diagPath(ctx, corner, 1.5, false);
       ctx.stroke();
@@ -554,12 +554,12 @@ export class EnvironmentArt {
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, T, 14);
       if (info.painter === 'water') {
-        ctx.strokeStyle = 'rgba(255,255,255,0.8)';
+        ctx.strokeStyle = 'rgba(255,255,255,0.72)';
         ctx.lineWidth = 1.2;
         ctx.beginPath();
         const depth = hard ? 2 : FRINGE + 1.5;
         for (let x = 0; x <= T; x += 2) {
-          const y = depth + Math.sin((x / 16) * Math.PI * 2) * 1.6;
+          const y = depth + Math.sin((x / T) * Math.PI * 2) * 1.1;
           if (x === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
@@ -982,14 +982,19 @@ export class EnvironmentArt {
         covered.add(a);
         covered.add(b);
       }
-    // Shore light and foam on liquids, toward any land (or a mass).
-    if (liquid)
+    // Shore light and foam on liquids, toward any land (or a mass), plus deep-water tint in the interior.
+    if (liquid) {
+      let landTouch = 0;
       for (const [dx, dy, d] of dirs) {
-        if (covered.has(d)) continue;
+        if (covered.has(d)) {
+          landTouch++;
+          continue;
+        }
         const nr = this.resAt(x + dx, y + dy);
         const ng = this.groundAt(x + dx, y + dy);
         const o = this.grounds[ng] as GroundInfo;
         const land = nr.kind === 'mass' || !LIQUID_GROUND.has(o.painter);
+        if (land) landTouch++;
         if (land && me.painter === 'void' && d === 0) {
           // Land above a chasm or the open sky: its rock underside hangs into the void.
           ctx.drawImage(this.undersideSprite(ng, x % 3), px, py);
@@ -1007,6 +1012,42 @@ export class EnvironmentArt {
           }
         }
       }
+      if (me.painter === 'water' && landTouch === 0) {
+        const isWater = (dx: number, dy: number) => {
+          const nr = this.resAt(x + dx, y + dy);
+          const o = this.grounds[this.groundAt(x + dx, y + dy)] as GroundInfo;
+          return nr.kind !== 'mass' && LIQUID_GROUND.has(o.painter);
+        };
+        const isDeep = (dx: number, dy: number) =>
+          isWater(dx, dy) &&
+          isWater(dx, dy - 1) &&
+          isWater(dx + 1, dy) &&
+          isWater(dx, dy + 1) &&
+          isWater(dx - 1, dy);
+        // Softly feather edges that border shallow water so deep water never shows a hard square rim.
+        const gN = isDeep(0, -1) ? 0 : 12;
+        const gS = isDeep(0, 1) ? 0 : 12;
+        const gW = isDeep(-1, 0) ? 0 : 12;
+        const gE = isDeep(1, 0) ? 0 : 12;
+        if (!gN && !gS && !gW && !gE) {
+          ctx.fillStyle = 'rgba(10,32,70,0.13)';
+          ctx.fillRect(px, py, T, T);
+        } else {
+          const rad = ctx.createRadialGradient(
+            px + T / 2 + (gW - gE) * 0.25,
+            py + T / 2 + (gN - gS) * 0.25,
+            2,
+            px + T / 2,
+            py + T / 2,
+            T * 0.72,
+          );
+          rad.addColorStop(0, 'rgba(10,32,70,0.13)');
+          rad.addColorStop(1, 'rgba(10,32,70,0.03)');
+          ctx.fillStyle = rad;
+          ctx.fillRect(px, py, T, T);
+        }
+      }
+    }
     for (const { corner, ground } of diag) {
       if (liquid) ctx.drawImage(this.diagShoreSprite(g, corner), px, py);
       ctx.drawImage(this.diagSprite(ground, corner), px, py);
@@ -1234,9 +1275,11 @@ function diagPath(ctx: Ctx, corner: number, out: number, closed: boolean): void 
   };
   ctx.beginPath();
   if (closed) {
-    const [cx, cy] = turn([0, 0]);
-    ctx.moveTo(cx, cy);
+    // Include the outer corner edges (0,0) -> (T,0) and (0,T) -> (0,0) so positive `out` never leaves a hairline gap.
+    ctx.moveTo(...turn([0, 0]));
+    ctx.lineTo(...turn([T, 0]));
     for (const p of pts) ctx.lineTo(...turn(p));
+    ctx.lineTo(...turn([0, T]));
     ctx.closePath();
   } else
     pts.forEach((p, i) => {
@@ -1253,6 +1296,12 @@ function rotateTo(ctx: Ctx, dir: number): void {
   ctx.translate(-T / 2, -T / 2);
 }
 
+/** Gentle organic wave for a ground transition edge (continuous across tile seams). */
+function fringeWave(x: number): number {
+  const a = (x / T) * Math.PI * 2;
+  return FRINGE + Math.sin(a) * 1.15 + Math.sin(a * 2) * 0.35;
+}
+
 /** The wavy band (or corner blob) a neighbouring ground covers, as the current path. */
 function fringeMask(ctx: Ctx, dir: number): void {
   ctx.beginPath();
@@ -1261,14 +1310,14 @@ function fringeMask(ctx: Ctx, dir: number): void {
     rotateTo(ctx, dir);
     ctx.moveTo(0, 0);
     ctx.lineTo(T, 0);
-    for (let x = T; x >= 0; x -= 2) ctx.lineTo(x, FRINGE + Math.sin((x / 16) * Math.PI * 2) * 2);
+    for (let x = T; x >= 0; x -= 2) ctx.lineTo(x, fringeWave(x));
     ctx.closePath();
     ctx.restore();
     return;
   }
   const cx = dir === 4 || dir === 5 ? T : 0;
   const cy = dir === 4 || dir === 7 ? 0 : T;
-  ctx.arc(cx, cy, FRINGE + 2, 0, Math.PI * 2);
+  ctx.arc(cx, cy, FRINGE + 1.5, 0, Math.PI * 2);
 }
 
 /** The inner edge of the fringe band, as the current path (for its lip line). */
@@ -1278,7 +1327,7 @@ function fringeEdge(ctx: Ctx, dir: number, off: number): void {
     ctx.save();
     rotateTo(ctx, dir);
     for (let x = 0; x <= T; x += 2) {
-      const y = FRINGE + Math.sin((x / 16) * Math.PI * 2) * 2 - off;
+      const y = fringeWave(x) - off;
       if (x === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }
@@ -1287,5 +1336,5 @@ function fringeEdge(ctx: Ctx, dir: number, off: number): void {
   }
   const cx = dir === 4 || dir === 5 ? T : 0;
   const cy = dir === 4 || dir === 7 ? 0 : T;
-  ctx.arc(cx, cy, FRINGE + 2 - off, 0, Math.PI * 2);
+  ctx.arc(cx, cy, FRINGE + 1.5 - off, 0, Math.PI * 2);
 }

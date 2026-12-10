@@ -13,18 +13,19 @@ function fill(ctx: Ctx, c: number): void {
   ctx.fillRect(0, 0, T, T);
 }
 
-/** Soft mottling: a few large low-alpha blobs, lighter and darker. */
-function mottle(ctx: Ctx, c: number, rng: Rng, n = 5, amount = 0.08, size = 7): void {
-  for (let i = 0; i < n; i++) {
+/** Soft mottling: paired light/dark low-alpha blobs so neighbouring tile variants stay luminance-balanced. */
+function mottle(ctx: Ctx, c: number, rng: Rng, n = 6, amount = 0.055, size = 9): void {
+  const count = n % 2 === 0 ? n : n + 1;
+  for (let i = 0; i < count; i++) {
     const x = rng.range(0, T);
     const y = rng.range(0, T);
-    const r = rng.range(size * 0.6, size * 1.3);
-    const tone = i % 2 === 0 ? lighten(c, amount * 1.2) : darken(c, amount);
+    const r = rng.range(size * 0.75, size * 1.15);
+    const tone = i % 2 === 0 ? lighten(c, amount) : darken(c, amount);
     const seed = rng.int(1e9);
     wrapped(ctx, () => {
-      ctx.fillStyle = css(tone, 0.55);
+      ctx.fillStyle = css(tone, 0.36);
       const local = new Rng(seed);
-      blobPath(ctx, x, y, r, r * 0.8, local, 0.25);
+      blobPath(ctx, x, y, r, r * 0.8, local, 0.22);
       ctx.fill();
     });
   }
@@ -89,8 +90,8 @@ function slab(ctx: Ctx, x: number, y: number, w: number, h: number, c: number, j
 const grass: GroundFn = (ctx, c0, rng, v) => {
   const c = v === 'dry' ? warm(c0, 0.15) : c0;
   fill(ctx, c);
-  mottle(ctx, c, rng, 6, 0.09, 8);
-  blades(ctx, c, rng, v === 'lawn' ? 10 : 22, v === 'lawn' ? 2 : 3);
+  mottle(ctx, c, rng, 6, 0.05, 10);
+  blades(ctx, c, rng, v === 'lawn' ? 10 : 18, v === 'lawn' ? 2 : 3);
   if (v === 'flowers' || v === 'coast') {
     const cols = v === 'coast' ? [0xf0a0c0, 0xffffff] : [0xf4e070, 0xffffff, 0xe890c0, 0xa0b8f0];
     for (let i = 0; i < 5; i++) {
@@ -105,7 +106,7 @@ const grass: GroundFn = (ctx, c0, rng, v) => {
   if (v === 'heath') specks(ctx, rng, 10, [css(mix(c, 0xa05a9a, 0.5))], 2, 1);
   if (v === 'terrace') {
     // Terrace grass: faint contour lines of the cultivated steps.
-    ctx.fillStyle = css(darken(c, 0.12), 0.6);
+    ctx.fillStyle = css(darken(c, 0.12), 0.24);
     ctx.fillRect(0, 10, T, 1);
     ctx.fillRect(0, 26, T, 1);
   }
@@ -171,24 +172,25 @@ const sand: GroundFn = (ctx, c0, rng, v) => {
   // Large soft patches at low contrast; detail stays sparse (a ripple, a pebble, a shell).
   mottle(ctx, c, rng, 3, 0.035, 15);
   if (v === 'ripples' || v === 'red' || v === undefined || v === 'beach') {
-    const rows = v === 'ripples' ? 4 : 2;
-    const phase = rng.range(0, Math.PI * 2);
+    const rows = v === 'ripples' ? 3 : 2;
+    // Fixed phase per row so sand ripples connect seamlessly across adjacent tile borders.
     for (let i = 0; i < rows; i++) {
       const y0 = (i + 0.5) * (T / rows);
+      const phase = i * 1.4;
       wrapped(ctx, () => {
-        ctx.strokeStyle = css(darken(c, 0.1), 0.45);
+        ctx.strokeStyle = css(darken(c, 0.1), 0.24);
         ctx.lineWidth = 1;
         ctx.beginPath();
         for (let x = 0; x <= T; x += 2) {
-          const y = y0 + Math.sin((x / T) * Math.PI * 2 + phase + i) * 2;
+          const y = y0 + Math.sin((x / T) * Math.PI * 2 + phase) * 1.6;
           if (x === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
         ctx.stroke();
-        ctx.strokeStyle = css(lighten(c, 0.18), 0.45);
+        ctx.strokeStyle = css(lighten(c, 0.16), 0.24);
         ctx.beginPath();
         for (let x = 0; x <= T; x += 2) {
-          const y = y0 - 1 + Math.sin((x / T) * Math.PI * 2 + phase + i) * 2;
+          const y = y0 - 1 + Math.sin((x / T) * Math.PI * 2 + phase) * 1.6;
           if (x === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
@@ -504,9 +506,11 @@ const paving: GroundFn = (ctx, c0, rng, v) => {
     }
   }
   if (v === 'astra') {
-    ctx.fillStyle = css(0xe8c860, 0.8);
-    ctx.fillRect(0, 15, T, 1);
-    ctx.fillRect(15, 0, 1, T);
+    // Subtle brass inlay accents at block intersections instead of a loud full-tile cross grid.
+    ctx.fillStyle = css(0xe0be60, 0.35);
+    ctx.fillRect(14, 14, 3, 3);
+    ctx.fillStyle = css(0xf6e6a8, 0.45);
+    ctx.fillRect(15, 15, 1, 1);
   }
 };
 
@@ -725,7 +729,7 @@ const water: GroundFn = (ctx, c0, rng, v) => {
           : c0;
   fill(ctx, c);
   mottle(ctx, c, rng, 3, 0.04, 10);
-  // Wavelets: short light arcs with a dark underside.
+  // Gentle organic wavelets: soft light arcs with subtle underside.
   const n = v === 'deep' ? 2 : 3;
   for (let i = 0; i < n; i++) {
     const x = rng.range(0, T);
@@ -733,12 +737,12 @@ const water: GroundFn = (ctx, c0, rng, v) => {
     const w = rng.range(5, 9);
     wrapped(ctx, () => {
       ctx.lineWidth = 1;
-      ctx.strokeStyle = css(lighten(c, 0.35), 0.8);
+      ctx.strokeStyle = css(lighten(c, 0.32), 0.45);
       ctx.beginPath();
       ctx.moveTo(x - w / 2, y);
-      ctx.quadraticCurveTo(x, y - 2.5, x + w / 2, y);
+      ctx.quadraticCurveTo(x, y - 2, x + w / 2, y);
       ctx.stroke();
-      ctx.strokeStyle = css(darken(c, 0.2), 0.5);
+      ctx.strokeStyle = css(darken(c, 0.2), 0.22);
       ctx.beginPath();
       ctx.moveTo(x - w / 2 + 1, y + 1.5);
       ctx.quadraticCurveTo(x, y - 0.5, x + w / 2 - 1, y + 1.5);
