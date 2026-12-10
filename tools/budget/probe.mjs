@@ -37,6 +37,7 @@ export async function buildProbe(outDir) {
   await build({
     plugins: [chunkMap(outDir)],
     root: ROOT,
+    publicDir: false,
     configFile: false,
     base: './',
     logLevel: 'error',

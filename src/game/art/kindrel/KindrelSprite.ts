@@ -9,6 +9,8 @@ import type { FormId, TypeId } from '../../../contracts/ids';
 import { REFERENCE_SCREEN_H } from '../../../engine/art-render';
 import type { BakedArt, FormArtBakery } from '../bake/bakery';
 import { bakeryFor } from '../bake/phaser';
+import type { RigLayout } from '../bake/rig';
+import { ensureRasterTexture, type RasterSpriteInfo, rasterSpriteOf } from '../rasterSprites';
 import { displayHeightOf } from './display';
 import { CAST_AT, CLIP_MS, type ClipState, HIDING_CLIPS, poseAt } from './pose';
 
@@ -29,6 +31,8 @@ export interface KindrelSpriteOptions {
   refH?: number;
   /** The bakery (default: the scene's texture manager's). */
   bakery?: FormArtBakery;
+  /** Force the SVG rig bakery (used by the T11 SVG-rig acceptance probe). */
+  preferSvg?: boolean;
 }
 
 let nextSeed = 1;
@@ -42,6 +46,8 @@ export class PhaserKindrelSprite implements KindrelSprite {
   private readonly bakery: FormArtBakery;
   private art: FormArt | undefined;
   private baked: BakedArt | undefined;
+  private raster: RasterSpriteInfo | null = null;
+  private rasterRig: RigLayout | undefined;
   private images: Phaser.GameObjects.Image[] = [];
   private placeholder: Phaser.GameObjects.Ellipse | undefined;
   private idle = true;
@@ -70,12 +76,68 @@ export class PhaserKindrelSprite implements KindrelSprite {
     this.container.add(this.placeholder);
     this.bakery.pin(formId);
     scene.events.on(Phaser.Scenes.Events.UPDATE, this.onUpdate);
-    this.ready = this.bakery.ensure([formId], 'rig').then(() => this.build());
+    const raster = o.preferSvg ? null : rasterSpriteOf(formId);
+    if (raster) {
+      this.ready = ensureRasterTexture(scene.textures, raster).then((ok) => {
+        if (this.destroyed) return;
+        if (ok) {
+          this.raster = raster;
+          this.buildRaster(raster);
+          return;
+        }
+        return this.bakery.ensure([formId], 'rig').then(() => this.build());
+      });
+    } else {
+      this.ready = this.bakery.ensure([formId], 'rig').then(() => this.build());
+    }
   }
 
   /** Puts the ground point at the bottom centre of a box whose top-left is (x, y). */
   placeInBox(x: number, y: number): this {
     return this.setPosition(x + this.o.box.w / 2, y + this.o.box.h);
+  }
+
+  private buildRaster(r: RasterSpriteInfo): void {
+    if (this.destroyed) return;
+    this.placeholder?.destroy();
+    this.placeholder = undefined;
+    const cx = r.width / 2;
+    const cy = r.height;
+    this.rasterRig = {
+      frameW: r.width,
+      frameH: r.height,
+      pxPerUnit: 1,
+      artH: r.height,
+      ground: [cx, cy],
+      sockets: {
+        ground: [cx, cy],
+        center: [cx, cy / 2],
+        head: [cx, cy * 0.25],
+        mouth: [cx * 1.35, cy * 0.3],
+        cast: [cx * 1.4, cy * 0.45],
+        status: [cx, cy * 0.1],
+      },
+      layers: [
+        {
+          id: 'body',
+          bone: 'body',
+          x: 0,
+          y: 0,
+          w: r.width,
+          h: r.height,
+          pivot: [cx, cy],
+          sx: 0,
+          sy: 0,
+        },
+      ],
+      sheetW: r.width,
+      sheetH: r.height,
+    };
+    const img = this.scene.add.image(0, 0, r.textureKey);
+    img.setOrigin(0.5, 1);
+    this.images = [img];
+    this.container.add(img);
+    this.update();
   }
 
   private build(): void {
@@ -120,16 +182,20 @@ export class PhaserKindrelSprite implements KindrelSprite {
         c.done();
       }
     }
-    const rig = this.baked?.rig;
-    const k = rig ? this.displayH / rig.artH : 1;
+    const rig = this.rasterRig ?? this.baked?.rig;
+    const k = this.raster && rig
+      ? Math.min(this.displayH / rig.artH, this.o.box.w / Math.max(1, this.raster.width), this.o.box.h / Math.max(1, rig.artH))
+      : rig
+        ? this.displayH / rig.artH
+        : 1;
     this.container.setVisible(!this.hidden || this.clip !== undefined);
-    if (!rig || !this.art) {
+    if (!rig || (!this.art && !this.raster)) {
       this.container.setScale(this.o.facing, 1);
       return;
     }
     const pose = poseAt({
       layout: rig,
-      motion: this.art.motion,
+      motion: this.art?.motion ?? { idle: 'breathe', tempo: 1, amp: 1, attack: 'lunge' },
       t,
       idle: this.idle,
       status: this.status,
@@ -143,11 +209,11 @@ export class PhaserKindrelSprite implements KindrelSprite {
     this.container.setAlpha(r.alpha);
     // dx, dy are in frame px: scale them to the screen.
     this.container.setPosition(this.anchor[0] + r.dx * k * this.o.facing, this.anchor[1] + r.dy * k);
-    const inv = 1 / (this.baked?.scale ?? 1);
+    const inv = this.raster ? 1 : 1 / (this.baked?.scale ?? 1);
     pose.layers.forEach((lp, i) => {
       const img = this.images[i];
       if (!img) return;
-      img.setPosition(lp.x - gx, lp.y - gy);
+      img.setPosition(this.raster ? 0 : lp.x - gx, this.raster ? 0 : lp.y - gy);
       img.setRotation(lp.rot);
       img.setScale(inv * lp.sx, inv * lp.sy);
       if (r.flash) {
@@ -175,7 +241,7 @@ export class PhaserKindrelSprite implements KindrelSprite {
     this.clip?.done();
     if (clip === 'enter') this.hidden = false;
     return new Promise<void>((done) => {
-      const rig = this.baked?.rig;
+      const rig = this.rasterRig ?? this.baked?.rig;
       const k = rig ? this.displayH / rig.artH : 1;
       const target: [number, number] | undefined = o.target
         ? [(o.target[0] - this.anchor[0]) / (k * this.o.facing), (o.target[1] - this.anchor[1]) / k]

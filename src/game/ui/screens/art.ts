@@ -11,6 +11,7 @@ import { formArtToSvg, LOD_BOX_PX, OUTLINE_PX, SCALE_RANGE } from '../../../engi
 import { gameArtLibrary, gameArtManifest } from '../../art/bake/library';
 import type { ManifestEntry } from '../../art/bake/manifest';
 import { classDisplayPx, displayHeightOf } from '../../art/kindrel/display';
+import { rasterSpriteOf } from '../../art/rasterSprites';
 import { h, kindrelPortrait } from '../kit';
 
 /** The manifest entry of a form, or undefined (fixture forms without art). */
@@ -25,8 +26,27 @@ export function tallestDisplayPx(): number {
 
 let svgSeq = 0;
 
-/** Fills `host` with the form's SVG once its family art has loaded. */
+/** Fills `host` with the form's pre-rendered WebP sprite if available, else its SVG once loaded. */
 function paint(host: HTMLElement, id: FormId, lod: 'icon' | 'card', boxPx: number, mirror = false): void {
+  const raster = rasterSpriteOf(id);
+  if (raster) {
+    const img = h('img', {
+      src: lod === 'icon' ? raster.iconUrl : raster.url,
+      alt: '',
+      'aria-hidden': 'true',
+      decoding: 'async',
+      style: {
+        width: '100%',
+        height: '100%',
+        objectFit: 'contain',
+        display: 'block',
+        ...(mirror ? { transform: 'scaleX(-1)' } : {}),
+      },
+    });
+    host.replaceChildren(img);
+    host.dataset.loaded = '1';
+    return;
+  }
   const lib = gameArtLibrary();
   const draw = () => {
     const art = lib.art(id);

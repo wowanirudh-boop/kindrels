@@ -95,6 +95,7 @@ const api = {
       facing: -1,
       box: { w: 220, h: 170 },
       format: 'singles',
+      preferSvg: true,
     });
     sprites.push(s);
     s.setPosition(900, 330);
@@ -116,6 +117,7 @@ const api = {
       facing: -1,
       box: { w: box.w, h: box.h },
       format: 'singles',
+      preferSvg: true,
     });
     sprites.push(s);
     s.placeInBox(box.x, box.y);
