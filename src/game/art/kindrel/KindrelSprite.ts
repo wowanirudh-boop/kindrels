@@ -183,11 +183,16 @@ export class PhaserKindrelSprite implements KindrelSprite {
       }
     }
     const rig = this.rasterRig ?? this.baked?.rig;
-    const k = this.raster && rig
-      ? Math.min(this.displayH / rig.artH, this.o.box.w / Math.max(1, this.raster.width), this.o.box.h / Math.max(1, rig.artH))
-      : rig
-        ? this.displayH / rig.artH
-        : 1;
+    const k =
+      this.raster && rig
+        ? Math.min(
+            this.displayH / rig.artH,
+            this.o.box.w / Math.max(1, this.raster.width),
+            this.o.box.h / Math.max(1, rig.artH),
+          )
+        : rig
+          ? this.displayH / rig.artH
+          : 1;
     this.container.setVisible(!this.hidden || this.clip !== undefined);
     if (!rig || (!this.art && !this.raster)) {
       this.container.setScale(this.o.facing, 1);
