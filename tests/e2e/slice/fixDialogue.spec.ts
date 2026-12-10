@@ -210,8 +210,14 @@ const ENDED = '.kb-commands [data-opt="continue"], .kb-grow__panel, [data-moment
 /** Fights (and with `capture`, throws orbs once the foe is low) until the battle's end shows. */
 async function fight(page: Page, capture: boolean): Promise<void> {
   for (let t = 0; t < 40; t++) {
-    await page.locator(`.kb-commands [data-opt="fight"], ${ENDED}`).first().waitFor(SLOW);
+    // Owner decision v0.81: live battles return straight to the overworld on win (no Continue panel).
+    if (!(await page.evaluate(() => window.__kindrelsPlay?.state().inBattle ?? true))) return;
+    await Promise.race([
+      page.locator(`.kb-commands [data-opt="fight"], ${ENDED}`).first().waitFor(SLOW),
+      page.waitForFunction(() => !window.__kindrelsPlay?.state().inBattle, undefined, SLOW),
+    ]);
     if (await page.locator(ENDED).count()) return;
+    if (!(await page.evaluate(() => window.__kindrelsPlay?.state().inBattle ?? true))) return;
     const foe = await page.evaluate(() => {
       const el = document.querySelector('.kb-plate--foe .kr-bar--hp');
       return el ? Number(el.getAttribute('aria-valuenow')) / Number(el.getAttribute('aria-valuemax')) : 1;
@@ -238,7 +244,7 @@ async function catchOne(page: Page, fill = 0): Promise<void> {
     const panel = page.locator('.kb-grow__panel');
     if (await panel.count()) await panel.locator('.kr-btn--primary').click();
     if (await summary.count()) return;
-    await cmd(page, '="continue"').click(SLOW);
+    if (await cmd(page, '="continue"').count()) await cmd(page, '="continue"').click(SLOW);
     await settle(page);
   }
   throw new Error('no catch in 8 battles');
@@ -279,7 +285,10 @@ test('a catch is one summary; Nickname names it; two Kindrels growing share one 
   if (isPhone(info)) await grow.locator('.kr-btn--primary').tap();
   else await page.keyboard.press('Enter');
   await expect(grow).toHaveCount(0);
-  await expect(cmd(page, '="continue"')).toBeVisible(SLOW);
+  // Owner decision v0.81: won battles return straight to the overworld after growth closes.
+  await expect
+    .poll(async () => await page.evaluate(() => window.__kindrelsPlay?.state().inBattle), SLOW)
+    .toBe(false);
   expect(pageErrors(page)).toEqual([]);
 });
 

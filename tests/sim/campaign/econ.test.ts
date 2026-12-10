@@ -65,11 +65,12 @@ describe('the store sells finds', () => {
     const s = scripted([lines.length, quartz, 1, 0, sell.length, lines.length + 1]);
     await runShop(g, s.ui);
     expect(s.asked[0]?.slice(-2)).toEqual([SELL_OPTION, 'Done']);
-    expect(s.asked[2]?.slice(1)).toEqual(['1 for 10 marks', '5 for 50 marks', 'All 7 for 70 marks', 'Back']);
-    expect(s.asked[3]?.[0]).toBe('Sell 5 Raw Quartz for 50 marks?');
+    // Owner decision v0.81: currency renamed from marks to coins.
+    expect(s.asked[2]?.slice(1)).toEqual(['1 for 10 coins', '5 for 50 coins', 'All 7 for 70 coins', 'Back']);
+    expect(s.asked[3]?.[0]).toBe('Sell 5 Raw Quartz for 50 coins?');
     expect(g.marks()).toBe(marks + 50);
     expect(g.items()['raw-quartz' as ItemId]).toBe(2);
-    expect(s.toasts).toEqual(['+50 marks']);
+    expect(s.toasts).toEqual(['+50 coins']);
     expect(findsSold(g)).toBe(50);
   });
 
@@ -89,7 +90,7 @@ describe('the store sells finds', () => {
     // Sell finds → Glow Amber → the most it offers → Sell → (allowance spent) → Done.
     const s = scripted([lines.length, 0, 1, 0, lines.length + 1]);
     await runShop(g, s.ui);
-    expect(s.asked[2]?.slice(1)).toEqual(['1 for 40 marks', 'All 2 for 80 marks', 'Back']);
+    expect(s.asked[2]?.slice(1)).toEqual(['1 for 40 coins', 'All 2 for 80 coins', 'Back']);
     expect(g.marks()).toBe(marks + 80);
     expect(s.said.some((l) => l.includes('bought all the finds I can use'))).toBe(true);
   });
@@ -120,9 +121,9 @@ describe('the mending house coach', () => {
     const after = g.party()[0]?.library.find((e) => e.moveId === first?.moveId);
     expect(masteryRank(after?.masteryPts ?? 0)).toBe(2);
     expect(g.marks()).toBe(marks - (TRAINING_FEE_BY_RANK[1] ?? 0) - (TRAINING_FEE_BY_RANK[2] ?? 0));
-    expect(s.toasts).toEqual([`−${TRAINING_FEE_BY_RANK[1]} marks`, `−${TRAINING_FEE_BY_RANK[2]} marks`]);
-    expect(s.asked[1]?.[1]).toMatch(/rank 0 → 1 · 100 marks$/);
-    expect(s.asked[3]?.[1]).toMatch(/rank 1 → 2 · 250 marks$/);
+    expect(s.toasts).toEqual([`−${TRAINING_FEE_BY_RANK[1]} coins`, `−${TRAINING_FEE_BY_RANK[2]} coins`]);
+    expect(s.asked[1]?.[1]).toMatch(/rank 0 → 1 · 100 coins$/);
+    expect(s.asked[3]?.[1]).toMatch(/rank 1 → 2 · 250 coins$/);
   });
 });
 
@@ -161,7 +162,7 @@ describe('the shop screen (FIX-MENUS)', () => {
         expect(m.buy('field-orb' as ItemId, 13)).toBeNull();
         expect(m.owned('field-orb' as ItemId)).toBe(before + 13);
         expect(m.marks()).toBe(2000 - 13 * orb.price);
-        expect(m.buy('field-orb' as ItemId, 99)).toMatch(/enough marks/);
+        expect(m.buy('field-orb' as ItemId, 99)).toMatch(/enough coins/);
         return 'sell';
       }
       return 'done';

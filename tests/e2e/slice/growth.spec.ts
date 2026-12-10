@@ -54,15 +54,21 @@ async function settleWorld(page: Page): Promise<void> {
 async function fight(page: Page, capture = false): Promise<void> {
   const cmd = (sel: string) => page.locator(`.kb-commands [data-opt${sel}]`);
   for (let t = 0; t < 40; t++) {
-    await page
-      .locator(
-        '.kb-commands [data-opt="fight"], .kb-commands [data-opt="continue"], .kb-grow__panel, [data-moment="catch-continue"]',
-      )
-      .first()
-      .waitFor(SLOW);
+    // Owner decision v0.81: live battles return straight to the overworld on win (no Continue panel).
+    if (!(await play(page))?.inBattle) return;
+    await Promise.race([
+      page
+        .locator(
+          '.kb-commands [data-opt="fight"], .kb-commands [data-opt="continue"], .kb-grow__panel, [data-moment="catch-continue"]',
+        )
+        .first()
+        .waitFor(SLOW),
+      page.waitForFunction(() => !window.__kindrelsPlay?.state().inBattle, undefined, SLOW),
+    ]);
     if (
       (await page.locator('.kb-grow__panel, [data-moment="catch-continue"]').count()) ||
-      (await cmd('="continue"').count())
+      (await cmd('="continue"').count()) ||
+      !(await play(page))?.inBattle
     )
       return;
     const foe = await page.evaluate(() => {

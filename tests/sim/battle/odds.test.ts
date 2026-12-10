@@ -130,13 +130,13 @@ function practiceView(r: RegionId, starter: string) {
 }
 
 describe('the Run chance', () => {
-  it('follows the engine: 50%, then 25% more per failed try, capped at 100', () => {
+  it('follows the engine: 75%, then 25% more per failed try, capped at 100 (v0.81)', () => {
     const { view } = practiceView(
       'tidewater' as RegionId,
       regionStarters('tidewater' as RegionId).choices[0],
     );
-    expect(runOdds(view, 0).pct).toBe(50);
-    expect(runOdds(view, 1).pct).toBe(75);
+    expect(runOdds(view, 0).pct).toBe(75);
+    expect(runOdds(view, 1).pct).toBe(100);
     expect(runOdds(view, 5).pct).toBe(100);
   });
 });

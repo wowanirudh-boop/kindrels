@@ -25,7 +25,13 @@ async function fight(page: Page): Promise<void> {
   );
   for (let t = 0; t < 200; t++) {
     if (await dismissMoments(page)) continue;
-    await any.first().waitFor(SLOW);
+    // Owner decision v0.81: Win returns straight to the overworld with no Continue panel.
+    if (!(await state(page))?.inBattle) return;
+    await Promise.race([
+      any.first().waitFor(SLOW),
+      page.waitForFunction(() => !window.__kindrelsPlay?.state().inBattle, undefined, SLOW),
+    ]);
+    if (!(await state(page))?.inBattle) return;
     const cont = page.locator('.kb-commands [data-opt="continue"]');
     if (await cont.count()) {
       await cont.click();
@@ -56,7 +62,13 @@ async function flee(page: Page): Promise<void> {
   );
   for (let t = 0; t < 100; t++) {
     if (await dismissMoments(page)) continue;
-    await any.first().waitFor(SLOW);
+    // Owner decision v0.81: Run returns straight to the overworld with no Continue panel.
+    if (!(await state(page))?.inBattle) return;
+    await Promise.race([
+      any.first().waitFor(SLOW),
+      page.waitForFunction(() => !window.__kindrelsPlay?.state().inBattle, undefined, SLOW),
+    ]);
+    if (!(await state(page))?.inBattle) return;
     const cont = page.locator('.kb-commands [data-opt="continue"]');
     if (await cont.count()) {
       await cont.click();

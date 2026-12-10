@@ -325,7 +325,8 @@ describe('the town shop', () => {
     // FIX3b: no box of its own; a notice, and the list comes back saying so with the new balance.
     expect(toasts).toEqual(['You bought 5 Field Orbs.']);
     expect(said).not.toContain('You bought 5 Field Orbs.');
-    expect(asked[2]).toBe(`You bought 5 Field Orbs. You have ${g.marks()} marks. What would you like?`);
+    // Owner decision v0.81: currency renamed from marks to coins.
+    expect(asked[2]).toBe(`You bought 5 Field Orbs. You have ${g.marks()} coins. What would you like?`);
   });
 });
 

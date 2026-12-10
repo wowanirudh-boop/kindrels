@@ -190,8 +190,8 @@ test('the pause menu player card shows the name; a test start takes `&name`', as
   await page.keyboard.press('KeyM');
   await expect(page.locator('[data-slice="player-name"]')).toHaveText('Ines', SLOW);
   const card = page.locator('[data-slice="player-card"]');
-  for (const label of ['Marks', 'Crests won', 'Play time', 'Caught · Seen'])
-    await expect(card).toContainText(label);
+  // Owner decision v0.81: money removed from pause menu card (shown in Bag and stores).
+  for (const label of ['Crests won', 'Play time', 'Caught · Seen']) await expect(card).toContainText(label);
   await info.attach(`player-card-${info.project.name}.png`, {
     body: await page.screenshot(),
     contentType: 'image/png',

@@ -153,16 +153,22 @@ async function walkToBattle(page: Page): Promise<void> {
 async function battle(page: Page, settle = true): Promise<void> {
   const cmd = (opt: string) => page.locator(`.kb-commands [data-opt${opt}]`);
   for (let t = 0; t < 60; t++) {
-    await page
-      .locator(
-        '.kb-commands [data-opt="fight"], .kb-commands [data-opt="continue"], .kb-grow__panel, [data-moment="catch-continue"]',
-      )
-      .first()
-      .waitFor(SLOW);
+    // Owner decision v0.81: live battles return straight to the overworld on win (no Continue panel).
+    if (!(await play(page))?.inBattle) break;
+    await Promise.race([
+      page
+        .locator(
+          '.kb-commands [data-opt="fight"], .kb-commands [data-opt="continue"], .kb-grow__panel, [data-moment="catch-continue"]',
+        )
+        .first()
+        .waitFor(SLOW),
+      page.waitForFunction(() => !window.__kindrelsPlay?.state().inBattle, undefined, SLOW),
+    ]);
     // A catch ends the battle straight into its summary (FIX-DIALOGUE): no result card.
     if (await page.locator('[data-moment="catch-continue"]').count()) break;
     if (await dismissMoments(page)) continue;
     if (await cmd('="continue"').count()) break;
+    if (!(await play(page))?.inBattle) break;
     const foe = await page.evaluate(() => {
       const el = document.querySelector('.kb-plate--foe .kr-bar--hp');
       return el ? Number(el.getAttribute('aria-valuenow')) / Number(el.getAttribute('aria-valuemax')) : 1;
