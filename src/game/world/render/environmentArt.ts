@@ -28,6 +28,7 @@ import {
   type Tuft,
 } from '../../../../content/art/environment';
 import { type CompiledArea, LEDGE_MASK, TILE_FLAGS } from '../../../engine/world/format';
+import { type BuildingSpec, paintWholeBuilding } from './paint/buildings';
 import { GROUND_PRIORITY, HARD_GROUND, LIQUID_GROUND, paintGround } from './paint/ground';
 import { paintFloorDecal, paintHallInlay } from './paint/interiors';
 import { paintMass, paintSpecial, SPECIAL_OVER_GROUND, type SpecialArgs } from './paint/masses';
@@ -163,6 +164,9 @@ export class EnvironmentArt {
   private readonly tileGround: Int16Array;
   /** Per tile: overhead resolved index + 1, or 0. */
   private readonly overRes: Uint16Array;
+  /** Whole rectangular buildings detected in this area, and per-tile index (-1 if none). */
+  private readonly buildings: (BuildingSpec & { x0: number; y0: number })[] = [];
+  private readonly buildingTile: Int16Array;
   private readonly sprites = new Map<string, HTMLCanvasElement>();
   /** Tile keys no table entry or rule knew (for the coverage test and the review). */
   readonly fallbacks = new Set<string>();
@@ -173,6 +177,7 @@ export class EnvironmentArt {
     this.tileRes = new Uint16Array(n);
     this.tileGround = new Int16Array(n).fill(-1);
     this.overRes = new Uint16Array(n);
+    this.buildingTile = new Int16Array(n).fill(-1);
     const resKey = new Map<string, number>();
     const overrides = REGION_OVERRIDES[area.meta.regionId] ?? {};
     const resolve = (entry: number, flags: number, clustered = false): number => {
@@ -242,6 +247,99 @@ export class EnvironmentArt {
     }
     // Props, masses and over-ground specials take the ground of their neighbours.
     for (let i = 0; i < n; i++) if (this.tileGround[i] === -1) this.tileGround[i] = this.groundBeneath(i);
+    // Detect whole rectangular exterior buildings so each is painted as one unified 3/4 structure.
+    this.detectBuildings();
+  }
+
+  private detectBuildings(): void {
+    if (this.style.hall) return;
+    const a = this.area;
+    const n = a.width * a.height;
+    const visited = new Uint8Array(n);
+    const isBldg = (r: Resolved) =>
+      r.kind === 'mass' && (r.spec.paint === 'building' || r.spec.paint === 'hall-wall');
+
+    for (let i = 0; i < n; i++) {
+      if (visited[i]) continue;
+      const r0 = this.res(i);
+      if (!isBldg(r0)) continue;
+      const queue = [i];
+      visited[i] = 1;
+      const cells: number[] = [];
+      let minX = a.width;
+      let maxX = -1;
+      let minY = a.height;
+      let maxY = -1;
+      for (let q = 0; q < queue.length; q++) {
+        const cur = queue[q] as number;
+        cells.push(cur);
+        const cx = cur % a.width;
+        const cy = Math.floor(cur / a.width);
+        if (cx < minX) minX = cx;
+        if (cx > maxX) maxX = cx;
+        if (cy < minY) minY = cy;
+        if (cy > maxY) maxY = cy;
+        for (const [dx, dy] of [
+          [1, 0],
+          [-1, 0],
+          [0, 1],
+          [0, -1],
+        ] as const) {
+          const nx = cx + dx;
+          const ny = cy + dy;
+          if (!this.inside(nx, ny)) continue;
+          const ni = this.idx(nx, ny);
+          if (visited[ni]) continue;
+          const nr = this.res(ni);
+          if (nr.kind === 'mass' && nr.key === r0.key) {
+            visited[ni] = 1;
+            queue.push(ni);
+          }
+        }
+      }
+      const w = maxX - minX + 1;
+      const h = maxY - minY + 1;
+      if (w < 2 || h < 2) continue;
+      // Verify the bounding box consists strictly of this building's mass tiles + bottom-row doors.
+      const doors: number[] = [];
+      let rectOk = true;
+      for (let y = minY; y <= maxY && rectOk; y++) {
+        for (let x = minX; x <= maxX; x++) {
+          const ci = this.idx(x, y);
+          const cr = this.res(ci);
+          if (cr.kind === 'mass' && cr.key === r0.key) continue;
+          if (y === maxY && cr.kind === 'special' && cr.spec.paint === 'door') {
+            doors.push(x - minX);
+            continue;
+          }
+          rectOk = false;
+          break;
+        }
+      }
+      if (!rectOk) continue;
+      const bid = this.buildings.length;
+      this.buildings.push({
+        x0: minX,
+        y0: minY,
+        w,
+        h,
+        color: r0.color,
+        variant: r0.spec.variant,
+        isHall: r0.spec.paint === 'hall-wall',
+        style: this.style,
+        doors,
+        seed: hash(minX, minY, hashStr(r0.key)),
+      });
+      for (let y = minY; y <= maxY; y++) {
+        for (let x = minX; x <= maxX; x++) {
+          const ci = this.idx(x, y);
+          this.buildingTile[ci] = bid;
+          // Suppress tile-by-tile overhead roof on tiles already covered by our whole-building roof.
+          const ov = this.overRes[ci] ?? 0;
+          if (ov > 0 && this.resolved[ov - 1]?.spec.paint === 'roof') this.overRes[ci] = 0;
+        }
+      }
+    }
   }
 
   private res(i: number): Resolved {
@@ -524,8 +622,9 @@ export class EnvironmentArt {
       ctx.translate(T / 2, T / 2);
       ctx.rotate(((corner === 7 ? 0 : corner - 3) * Math.PI) / 2);
       ctx.translate(-T / 2, -T / 2);
-      // Drawn for the north-west corner: light fading away from the diagonal toward the south-east.
-      const grad = ctx.createLinearGradient(T / 2, T / 2, T, T);
+      // Drawn for the north-west corner: shallow light fading over 14px perpendicular to the diagonal
+      // (matching shoreSprite's 14px shallow band so diagonal and straight shore tiles blend seamlessly).
+      const grad = ctx.createLinearGradient(T / 2, T / 2, T / 2 + 11, T / 2 + 11);
       const light = lighten(info.color, 0.35);
       grad.addColorStop(0, css(light, 0.55));
       grad.addColorStop(1, css(light, 0));
@@ -667,6 +766,11 @@ export class EnvironmentArt {
     );
   }
 
+  private buildingSprite(b: BuildingSpec & { x0: number; y0: number }): HTMLCanvasElement {
+    const key = `wb:${b.w}:${b.h}:${b.color}:${b.variant ?? ''}:${b.isHall ? 1 : 0}:${b.doors.join(',')}:${b.seed}`;
+    return this.sprite(key, b.w * T, b.h * T, (ctx) => paintWholeBuilding(ctx, b));
+  }
+
   private massSprite(r: Resolved, rid: number, x: number, y: number): HTMLCanvasElement {
     const isBldg = r.spec.paint === 'building' || r.spec.paint === 'hall-wall';
     const same = (o: Resolved) =>
@@ -802,11 +906,13 @@ export class EnvironmentArt {
         const i = this.idx(x, y);
         const rid = this.tileRes[i] ?? 0;
         const r = this.res(i);
+        const inWholeBldg = (this.buildingTile[i] ?? -1) >= 0;
         const fills =
-          r.kind === 'mass' ||
-          (r.kind === 'special' && !SPECIAL_OVER_GROUND.has(r.spec.paint as SpecialPainter)) ||
-          (r.kind === 'prop' && FULL_PROPS.has(r.spec.paint as PropPainter));
-        // Cliffs draw their ground too: their rounded corners show it.
+          !inWholeBldg &&
+          (r.kind === 'mass' ||
+            (r.kind === 'special' && !SPECIAL_OVER_GROUND.has(r.spec.paint as SpecialPainter)) ||
+            (r.kind === 'prop' && FULL_PROPS.has(r.spec.paint as PropPainter)));
+        // Cliffs and whole buildings draw their ground too: rounded/tapered corners show it cleanly.
         if (!fills || (r.kind === 'mass' && r.spec.paint === 'cliff'))
           ctx.drawImage(this.groundSprite(this.tileGround[i] ?? 0, hash(x, y, 5) % GROUND_VARIANTS), px, py);
         if (this.style.cave && r.kind === 'ground' && !r.tuft) this.paintFloorDetail(ctx, x, y, px, py, r);
@@ -816,6 +922,7 @@ export class EnvironmentArt {
             px,
             py,
           );
+        if (inWholeBldg) continue;
         if (r.kind === 'mass') ctx.drawImage(this.massSprite(r, rid, x, y), px, py);
         else if (r.kind === 'special') {
           if (r.spec.paint === 'door') this.paintDoorWall(ctx, x, y, px, py);
@@ -828,6 +935,11 @@ export class EnvironmentArt {
     // 3. Elevation, ledges and cast shadows.
     for (let y = ty0; y < ty0 + h; y++)
       for (let x = tx0; x < tx0 + w; x++) this.paintRelief(ctx, x, y, (x - tx0) * T, (y - ty0) * T);
+    // 3b. Whole unified buildings (drawn after ground shadows so shadows sit cleanly beneath them).
+    for (const b of this.buildings) {
+      if (b.x0 + b.w <= tx0 || b.x0 >= tx0 + w || b.y0 + b.h <= ty0 || b.y0 >= ty0 + h) continue;
+      ctx.drawImage(this.buildingSprite(b), (b.x0 - tx0) * T, (b.y0 - ty0) * T);
+    }
     // 4. Bridges, tufts and props in row order (with the rows around, for overhangs). Beyond an
     // area edge the neighbour across the seam draws its own tufts and props into this chunk.
     for (let y = ty0 - 1; y <= ty0 + h; y++)
@@ -1074,33 +1186,84 @@ export class EnvironmentArt {
     }
   }
 
-  /** Built floors end with a crisp edge; decks over water show their thickness and posts. */
+  /** Built floors end with a crisp edge; decks and bridges over water show rails on water-facing sides. */
   private paintHardEdges(ctx: Ctx, x: number, y: number, px: number, py: number, g: number): void {
     const me = this.grounds[g] as GroundInfo;
     const other = (dx: number, dy: number) =>
       this.groundAt(x + dx, y + dy) !== g || !['ground', 'prop'].includes(this.resAt(x + dx, y + dy).kind);
+    const isLiquidSide = (dx: number, dy: number) => {
+      if (!other(dx, dy)) return false;
+      const nb = this.grounds[this.groundAt(x + dx, y + dy)] as GroundInfo;
+      return LIQUID_GROUND.has(nb.painter);
+    };
     const dark = css(darken(me.color, 0.45));
+    const railWood = css(darken(me.color, 0.32));
+    const railTop = css(lighten(me.color, 0.16));
+    const isBridge = me.painter === 'planks' && me.variant === 'dock';
+
     if (other(0, 1)) {
-      const below = this.grounds[this.groundAt(x, y + 1)] as GroundInfo;
-      if (me.painter === 'planks' && LIQUID_GROUND.has(below.painter)) {
-        // The deck's fascia board: a lit top edge, a dark face, an ink line where it meets the water.
+      if (me.painter === 'planks' && isLiquidSide(0, 1)) {
+        // The deck/bridge fascia board + bottom curb rail where it meets water.
         ctx.fillStyle = dark;
         ctx.fillRect(px, py + T - 5, T, 5);
-        ctx.fillStyle = css(lighten(me.color, 0.1));
+        ctx.fillStyle = railTop;
         ctx.fillRect(px, py + T - 5, T, 1);
-        ctx.fillStyle = css(INK, 0.8);
+        ctx.fillStyle = css(INK, 0.85);
         ctx.fillRect(px, py + T - 1, T, 1);
+        if (isBridge) {
+          ctx.fillStyle = css(INK, 0.75);
+          ctx.fillRect(px + 2, py + T - 8, 4, 4);
+          ctx.fillRect(px + T - 6, py + T - 8, 4, 4);
+          ctx.fillStyle = railTop;
+          ctx.fillRect(px + 3, py + T - 7, 2, 2);
+          ctx.fillRect(px + T - 5, py + T - 7, 2, 2);
+        }
       } else {
         ctx.fillStyle = dark;
         ctx.fillRect(px, py + T - 2, T, 2);
       }
     }
-    ctx.fillStyle = css(INK, 0.45);
-    if (other(-1, 0)) ctx.fillRect(px, py, 1, T);
-    if (other(1, 0)) ctx.fillRect(px + T - 1, py, 1, T);
     if (other(0, -1)) {
-      ctx.fillStyle = css(lighten(me.color, 0.3), 0.8);
-      ctx.fillRect(px, py, T, 1);
+      if (isBridge && isLiquidSide(0, -1)) {
+        // North bridge railing facing the water.
+        ctx.fillStyle = css(INK, 0.85);
+        ctx.fillRect(px, py, T, 5);
+        ctx.fillStyle = railWood;
+        ctx.fillRect(px, py + 1, T, 3);
+        ctx.fillStyle = railTop;
+        ctx.fillRect(px, py + 1, T, 1);
+        ctx.fillStyle = css(INK, 0.8);
+        ctx.fillRect(px + 2, py, 4, 6);
+        ctx.fillRect(px + T - 6, py, 4, 6);
+        ctx.fillStyle = railTop;
+        ctx.fillRect(px + 3, py + 1, 2, 4);
+        ctx.fillRect(px + T - 5, py + 1, 2, 4);
+      } else {
+        ctx.fillStyle = css(lighten(me.color, 0.3), 0.8);
+        ctx.fillRect(px, py, T, 1);
+      }
+    }
+    if (other(-1, 0)) {
+      if (isBridge && isLiquidSide(-1, 0)) {
+        ctx.fillStyle = css(INK, 0.85);
+        ctx.fillRect(px, py, 4, T);
+        ctx.fillStyle = railWood;
+        ctx.fillRect(px + 1, py, 2, T);
+      } else {
+        ctx.fillStyle = css(INK, 0.45);
+        ctx.fillRect(px, py, 1, T);
+      }
+    }
+    if (other(1, 0)) {
+      if (isBridge && isLiquidSide(1, 0)) {
+        ctx.fillStyle = css(INK, 0.85);
+        ctx.fillRect(px + T - 4, py, 4, T);
+        ctx.fillStyle = railWood;
+        ctx.fillRect(px + T - 3, py, 2, T);
+      } else {
+        ctx.fillStyle = css(INK, 0.45);
+        ctx.fillRect(px + T - 1, py, 1, T);
+      }
     }
   }
 
@@ -1120,10 +1283,12 @@ export class EnvironmentArt {
     if (z > zS && r.kind !== 'mass' && !stairsHere && !stairsS && this.known(x, y + 1)) {
       ctx.drawImage(this.elevationFace(this.tileGround[i] ?? 0), px, py + T - ELEV_FACE);
     }
-    // Shadows cast by higher ground or a wall/building to the north and west (light from upper left).
+    // Shadows cast by higher ground or a wall/building (including its door) to the north and west.
+    const isSolidStruct = (res: Resolved) =>
+      res.kind === 'mass' || (res.kind === 'special' && res.spec.paint === 'door');
     const zN = this.zAt(x, y - 1);
     const nRes = this.resAt(x, y - 1);
-    const northWall = this.known(x, y - 1) && nRes.kind === 'mass' && this.inside(x, y) && r.kind !== 'mass';
+    const northWall = this.known(x, y - 1) && isSolidStruct(nRes) && this.inside(x, y) && !isSolidStruct(r);
     if ((zN > z && !stairsHere) || northWall) {
       const sh = northWall ? 10 : 7;
       const grad = ctx.createLinearGradient(0, py, 0, py + sh);
@@ -1134,14 +1299,22 @@ export class EnvironmentArt {
     }
     const zW = this.zAt(x - 1, y);
     const wRes = this.resAt(x - 1, y);
-    const westWall = this.known(x - 1, y) && wRes.kind === 'mass' && this.inside(x, y) && r.kind !== 'mass';
+    let westWall = this.known(x - 1, y) && isSolidStruct(wRes) && this.inside(x, y) && !isSolidStruct(r);
+    // For whole buildings with tapered hipped roofs, only cast the east shadow from the wall/eave rows.
+    if (westWall && this.inside(x - 1, y)) {
+      const wb = this.buildingTile[this.idx(x - 1, y)] ?? -1;
+      if (wb >= 0) {
+        const b = this.buildings[wb];
+        if (b && y < b.y0 + b.h - 2) westWall = false;
+      }
+    }
     if (westWall) {
       const grad = ctx.createLinearGradient(px, 0, px + 8, 0);
       grad.addColorStop(0, css(INK, 0.34));
       grad.addColorStop(1, css(INK, 0));
       ctx.fillStyle = grad;
       ctx.fillRect(px, py, 8, T);
-    } else if (zW > z && !stairsHere && r.kind !== 'mass') {
+    } else if (zW > z && !stairsHere && !isSolidStruct(r)) {
       ctx.fillStyle = css(INK, 0.22);
       ctx.fillRect(px, py, 4, T);
     }
