@@ -7,8 +7,8 @@
 import type { DrumHit, Envelope, PulseDuty, SfxLayer, VoiceDef } from '../../contracts/audio';
 import { freqOf } from './score';
 
-/** Harmonics in the band-limited pulse tables (enough for brightness, no aliasing at the top). */
-const PULSE_HARMONICS = 40;
+/** Harmonics in the band-limited pulse tables (warm classic handheld chip character, no harsh upper buzz). */
+const PULSE_HARMONICS = 18;
 
 const pulseCache = new WeakMap<BaseAudioContext, Map<number, PeriodicWave>>();
 const noiseCache = new WeakMap<BaseAudioContext, AudioBuffer>();
@@ -139,34 +139,73 @@ export function playVoice(
   let sink: AudioNode = amp;
   if (voice.wave === 'pad') {
     const second = oscillator(ctx, voice, freq);
-    const spread = voice.detune ?? 8;
+    const spread = voice.detune ?? 7;
     (oscs[0] as OscillatorNode).detune.value = -spread;
     second.detune.value = spread;
     oscs.push(second);
     const lp = ctx.createBiquadFilter();
     lp.type = 'lowpass';
-    lp.frequency.value = voice.cutoff ?? 1800;
-    lp.Q.value = 0.3;
+    lp.frequency.value = voice.cutoff ?? 1200;
+    lp.Q.value = 0.4;
     lp.connect(amp);
     nodes.push(lp);
-    sink = lp;
-    // Two saws are loud: halve each.
-    const half = ctx.createGain();
-    half.gain.value = 0.5;
-    half.connect(sink);
-    nodes.push(half);
-    sink = half;
-  } else if (voice.detune) {
-    const second = oscillator(ctx, voice, freq);
-    second.detune.value = voice.detune;
-    oscs.push(second);
-    const half = ctx.createGain();
-    half.gain.value = 0.5;
-    half.connect(amp);
-    nodes.push(half);
-    sink = half;
+    // Spread the two detuned pad oscillators slightly left/right for warm stereo width.
+    if (typeof ctx.createStereoPanner === 'function') {
+      const pL = ctx.createStereoPanner();
+      const pR = ctx.createStereoPanner();
+      pL.pan.value = -0.35;
+      pR.pan.value = 0.35;
+      const gL = ctx.createGain();
+      const gR = ctx.createGain();
+      gL.gain.value = 0.45;
+      gR.gain.value = 0.45;
+      (oscs[0] as OscillatorNode).connect(gL).connect(pL).connect(lp);
+      second.connect(gR).connect(pR).connect(lp);
+      nodes.push(pL, pR, gL, gR);
+      sink = lp;
+    } else {
+      const half = ctx.createGain();
+      half.gain.value = 0.45;
+      half.connect(lp);
+      nodes.push(half);
+      for (const o of oscs) o.connect(half);
+      sink = half;
+    }
+  } else {
+    // Warm pitch-tracking low-pass filter on pulse waves (emulates classic handheld speaker/DAC warmth
+    // and removes piercing 4–14 kHz ear fatigue on high notes).
+    if (voice.wave === 'pulse') {
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      const baseCut = voice.cutoff ?? Math.min(3200, Math.max(1450, freq * 3.6));
+      lp.frequency.setValueAtTime(Math.min(4800, baseCut * 1.4), t);
+      lp.frequency.exponentialRampToValueAtTime(baseCut, t + Math.min(0.06, Math.max(0.02, dur * 0.35)));
+      lp.Q.value = 0.5;
+      lp.connect(amp);
+      nodes.push(lp);
+      sink = lp;
+    } else if (voice.wave === 'triangle' && freq < 160) {
+      // Gentle bass warmth: tame upper triangle overtones slightly so bass stays round and supportive.
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = Math.max(480, freq * 5.5);
+      lp.Q.value = 0.35;
+      lp.connect(amp);
+      nodes.push(lp);
+      sink = lp;
+    }
+    if (voice.detune) {
+      const second = oscillator(ctx, voice, freq);
+      second.detune.value = voice.detune;
+      oscs.push(second);
+      const half = ctx.createGain();
+      half.gain.value = 0.5;
+      half.connect(sink);
+      nodes.push(half);
+      sink = half;
+    }
+    for (const o of oscs) o.connect(sink);
   }
-  for (const o of oscs) o.connect(sink);
 
   const vib = voice.vibrato;
   if (vib && dur > (vib.delay ?? 0)) {
@@ -197,11 +236,11 @@ export function playDrum(ctx: BaseAudioContext, out: AudioNode, hit: DrumHit, t:
   if (hit === 'k' || hit === 't') {
     const osc = ctx.createOscillator();
     osc.type = 'sine';
-    const [f0, f1, len] = hit === 'k' ? [140, 42, 0.16] : [210, 110, 0.2];
+    const [f0, f1, len] = hit === 'k' ? [135, 46, 0.15] : [200, 108, 0.17];
     osc.frequency.setValueAtTime(f0, t);
-    osc.frequency.exponentialRampToValueAtTime(f1, t + len * 0.8);
+    osc.frequency.exponentialRampToValueAtTime(f1, t + len * 0.78);
     amp.gain.setValueAtTime(0.0001, t);
-    amp.gain.linearRampToValueAtTime(vel * (hit === 'k' ? 1 : 0.7), t + 0.004);
+    amp.gain.linearRampToValueAtTime(vel * (hit === 'k' ? 0.85 : 0.58), t + 0.004);
     amp.gain.exponentialRampToValueAtTime(0.0005, t + len);
     osc.connect(amp);
     osc.start(t);
@@ -211,15 +250,16 @@ export function playDrum(ctx: BaseAudioContext, out: AudioNode, hit: DrumHit, t:
   }
   const src = noiseSource(ctx, t);
   const filter = ctx.createBiquadFilter();
-  const [type, cut, len, level] =
+  // Softened, band-shaped GBC-inspired noise percussion (avoids piercing raw white-noise highs).
+  const [type, cut, q, len, level] =
     hit === 's'
-      ? (['bandpass', 1800, 0.13, 0.55] as const)
+      ? (['bandpass', 1450, 0.85, 0.11, 0.34] as const)
       : hit === 'h'
-        ? (['highpass', 7000, 0.04, 0.28] as const)
-        : (['highpass', 6000, 0.22, 0.22] as const);
+        ? (['bandpass', 5200, 1.3, 0.028, 0.14] as const)
+        : (['bandpass', 4600, 1.1, 0.14, 0.13] as const);
   filter.type = type;
   filter.frequency.value = cut;
-  if (type === 'bandpass') filter.Q.value = 0.7;
+  filter.Q.value = q;
   amp.gain.setValueAtTime(0.0001, t);
   amp.gain.linearRampToValueAtTime(vel * level, t + 0.002);
   amp.gain.exponentialRampToValueAtTime(0.0005, t + len);
@@ -227,17 +267,17 @@ export function playDrum(ctx: BaseAudioContext, out: AudioNode, hit: DrumHit, t:
   src.stop(t + len + 0.02);
   const nodes: AudioNode[] = [src, filter, amp];
   if (hit === 's') {
-    // A short tonal body under the snare's noise.
+    // A warm tonal body under the snare's noise.
     const body = ctx.createOscillator();
     body.type = 'triangle';
-    body.frequency.setValueAtTime(190, t);
-    body.frequency.exponentialRampToValueAtTime(120, t + 0.06);
+    body.frequency.setValueAtTime(175, t);
+    body.frequency.exponentialRampToValueAtTime(105, t + 0.055);
     const bg = ctx.createGain();
-    bg.gain.setValueAtTime(vel * 0.35, t);
-    bg.gain.exponentialRampToValueAtTime(0.0005, t + 0.07);
+    bg.gain.setValueAtTime(vel * 0.28, t);
+    bg.gain.exponentialRampToValueAtTime(0.0005, t + 0.065);
     body.connect(bg).connect(out);
     body.start(t);
-    body.stop(t + 0.09);
+    body.stop(t + 0.085);
     cleanup(body, [body, bg]);
   }
   cleanup(src, nodes);

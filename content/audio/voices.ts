@@ -5,54 +5,58 @@
 import type { VoiceDef } from '../../src/contracts/audio';
 
 /** A struck, fast-decaying bar: the marimba-like mallet of Tidewater. */
-export const MALLET: VoiceDef = { wave: 'triangle', env: { a: 0.003, d: 0.32, s: 0, r: 0.08 }, gain: 0.55 };
+export const MALLET: VoiceDef = { wave: 'triangle', env: { a: 0.004, d: 0.28, s: 0, r: 0.1 }, gain: 0.5 };
 
-/** A bright chip lead (25% pulse) with a late, gentle vibrato. */
+/** A warm classic handheld lead (25% pulse) with natural decay and gentle late vibrato. */
 export const LEAD: VoiceDef = {
   wave: 'pulse',
   duty: 0.25,
-  env: { a: 0.01, d: 0.12, s: 0.6, r: 0.08 },
-  gain: 0.22,
-  vibrato: { rate: 5.5, depth: 12, delay: 0.18 },
+  env: { a: 0.012, d: 0.18, s: 0.42, r: 0.11 },
+  gain: 0.2,
+  cutoff: 2600,
+  vibrato: { rate: 5.2, depth: 10, delay: 0.2 },
 };
 
-/** A square lead, hollow and round (50% pulse). */
+/** A hollow, round square lead (50% pulse) for warm counter-melodies. */
 export const SQUARE: VoiceDef = {
   wave: 'pulse',
   duty: 0.5,
-  env: { a: 0.008, d: 0.1, s: 0.55, r: 0.07 },
-  gain: 0.18,
+  env: { a: 0.01, d: 0.16, s: 0.36, r: 0.1 },
+  gain: 0.16,
+  cutoff: 2300,
 };
 
-/** A thin, buzzy pulse (12.5%) for arpeggios and counter-lines. */
+/** A light, plucked 12.5% pulse for sparkling arpeggios and counter-lines. */
 export const THIN: VoiceDef = {
   wave: 'pulse',
   duty: 0.125,
-  env: { a: 0.004, d: 0.08, s: 0.4, r: 0.04 },
-  gain: 0.13,
+  env: { a: 0.005, d: 0.11, s: 0.2, r: 0.06 },
+  gain: 0.11,
+  cutoff: 2400,
 };
 
-/** Off-beat chord stabs. */
+/** Crisp, warm off-beat chord stabs. */
 export const STAB: VoiceDef = {
   wave: 'pulse',
   duty: 0.25,
-  env: { a: 0.004, d: 0.1, s: 0.25, r: 0.05 },
-  gain: 0.09,
+  env: { a: 0.005, d: 0.11, s: 0.14, r: 0.07 },
+  gain: 0.085,
+  cutoff: 2000,
 };
 
-/** The triangle bass. */
-export const BASS: VoiceDef = { wave: 'triangle', env: { a: 0.005, d: 0.08, s: 0.8, r: 0.04 }, gain: 0.6 };
+/** A round, supportive triangle bass with clean decay. */
+export const BASS: VoiceDef = { wave: 'triangle', env: { a: 0.006, d: 0.14, s: 0.58, r: 0.07 }, gain: 0.52 };
 
-/** A soft, slow pad. */
+/** A soft, wide stereo pad that breathes underneath without droning. */
 export const PAD: VoiceDef = {
   wave: 'pad',
-  env: { a: 0.35, d: 0.4, s: 0.7, r: 0.6 },
-  gain: 0.16,
-  cutoff: 1400,
+  env: { a: 0.4, d: 0.5, s: 0.5, r: 0.7 },
+  gain: 0.11,
+  cutoff: 1050,
 };
 
-/** The noise-and-thump kit. */
-export const KIT: VoiceDef = { wave: 'drums', env: { a: 0, d: 0, s: 1, r: 0 }, gain: 0.45 };
+/** The softened noise-and-thump kit. */
+export const KIT: VoiceDef = { wave: 'drums', env: { a: 0, d: 0, s: 1, r: 0 }, gain: 0.36 };
 
 /** Repeats a note pattern `n` times (a readable shorthand for ostinatos and arpeggios). */
 export function rep(pattern: string, n: number): string {

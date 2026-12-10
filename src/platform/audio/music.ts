@@ -83,12 +83,14 @@ export class MusicPlayer {
       gain.gain.linearRampToValueAtTime(1, now + fade);
     } else gain.gain.value = 1;
     const channels = new Map<string, AudioNode>();
+    let auxIdx = 0;
     for (const [name, v] of Object.entries(song.voices)) {
       const ch = this.ctx.createGain();
       ch.gain.value = v.gain;
-      if (v.pan && typeof this.ctx.createStereoPanner === 'function') {
+      const pan = channelPan(name, v.wave, v.pan, auxIdx++);
+      if (pan !== 0 && typeof this.ctx.createStereoPanner === 'function') {
         const p = this.ctx.createStereoPanner();
-        p.pan.value = v.pan;
+        p.pan.value = pan;
         ch.connect(p).connect(gain);
       } else ch.connect(gain);
       channels.set(name, ch);
@@ -159,8 +161,22 @@ export class MusicPlayer {
         const out = t.channels.get(n.channel);
         if (!voice || !out) continue;
         const start = Math.max(n.time, now);
-        if (n.drum) playVoice(this.ctx, out, voice, { drum: n.drum }, start, n.dur);
-        else for (const m of n.midi) playVoice(this.ctx, out, voice, { midi: m }, start, n.dur);
+        if (n.drum) {
+          playVoice(this.ctx, out, voice, { drum: n.drum }, start, n.dur);
+        } else {
+          // Gentle note breathing (slight gate separation on non-pad voices) so phrases articulate
+          // crisply like classic handheld RPG scores instead of droning continuously.
+          const gate = voice.wave === 'pad' ? n.dur : Math.max(0.035, n.dur * 0.88 - 0.008);
+          // Scale chord note velocity by 1/sqrt(count) so 3-note chords never blast 3x louder,
+          // and add a subtle 7ms micro-strum for warm polyphonic shimmer.
+          const count = n.midi.length;
+          const vel = count > 1 ? 1 / Math.sqrt(count) : 1;
+          for (let i = 0; i < count; i++) {
+            const m = n.midi[i] as number;
+            const strum = count > 1 && voice.wave !== 'pad' ? i * 0.007 : 0;
+            playVoice(this.ctx, out, voice, { midi: m }, start + strum, Math.max(0.03, gate - strum), vel);
+          }
+        }
       }
     }
     const keep: Track[] = [];
@@ -188,4 +204,23 @@ export class MusicPlayer {
     for (const t of this.tracks) t.gain.disconnect();
     this.tracks = [];
   }
+}
+
+/**
+ * Stereo placement for a song channel: widens subtle explicit pans and gives unpanned melodic,
+ * harmonic and arpeggio voices natural L/R separation while keeping bass, drums and stereo pads
+ * anchored in the centre.
+ */
+function channelPan(name: string, wave: string, explicit: number | undefined, idx: number): number {
+  if (explicit !== undefined && explicit !== 0) {
+    return Math.max(-0.62, Math.min(0.62, explicit * 1.45));
+  }
+  if (wave === 'drums' || wave === 'pad') return 0;
+  const low = name.toLowerCase();
+  if (low.includes('bass') || low.includes('sub') || low.includes('drum') || low.includes('kit')) return 0;
+  if (low.includes('lead') || low.includes('melody') || low.includes('main')) return 0.16;
+  if (low.includes('echo') || low.includes('counter') || low.includes('harm')) return -0.36;
+  if (low.includes('arp') || low.includes('bell') || low.includes('chime')) return 0.36;
+  if (low.includes('chord') || low.includes('stab') || low.includes('comp')) return -0.3;
+  return idx % 2 === 0 ? 0.24 : -0.24;
 }
