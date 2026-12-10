@@ -111,11 +111,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'sweep-kick',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
-            moveId: 'swoop',
+            moveId: 'sweep-kick',
           },
           {
             level: 50,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'timber-fall',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -155,7 +155,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'canopy-beam',
+            moveId: 'umbral-wave',
           },
           {
             level: 175,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'gale-call',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'ironbark-ram',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -220,8 +220,8 @@ export const FAMILY = defineFamily(
           'swarm-darts',
           'quick-step',
           'chitter',
+          'cheap-shot',
           'sweep-kick',
-          'swoop',
           'iron-stance',
           'rolling-charge',
           'gale-slice',
@@ -229,19 +229,19 @@ export const FAMILY = defineFamily(
           'swarm-signal',
           'crushing-hug',
           'drone-wave',
-          'timber-fall',
+          'ambush-maul',
           'guard-breaker',
-          'canopy-beam',
+          'umbral-wave',
           'husk-breaker',
           'second-wind',
           'bracing-stance',
           'mountain-breaker',
-          'gale-call',
+          'dark-scheme',
           'locust-storm',
           'titan-press',
           'hive-onslaught',
           'chrysalis-flare',
-          'ironbark-ram',
+          'grim-reckoning',
           'thread-trap',
           'zenith-plunge',
           'vanguard-smash',
@@ -344,11 +344,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'sweep-kick',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
-            moveId: 'swoop',
+            moveId: 'sweep-kick',
           },
           {
             level: 50,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'talon-dive',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -388,7 +388,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'canopy-beam',
+            moveId: 'umbral-wave',
           },
           {
             level: 175,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'gale-call',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'ironbark-ram',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -453,8 +453,8 @@ export const FAMILY = defineFamily(
           'swarm-darts',
           'quick-step',
           'chitter',
+          'cheap-shot',
           'sweep-kick',
-          'swoop',
           'iron-stance',
           'rolling-charge',
           'gale-slice',
@@ -462,19 +462,19 @@ export const FAMILY = defineFamily(
           'swarm-signal',
           'crushing-hug',
           'drone-wave',
-          'talon-dive',
+          'ambush-maul',
           'guard-breaker',
-          'canopy-beam',
+          'umbral-wave',
           'husk-breaker',
           'second-wind',
           'bracing-stance',
           'mountain-breaker',
-          'gale-call',
+          'dark-scheme',
           'locust-storm',
           'titan-press',
           'hive-onslaught',
           'chrysalis-flare',
-          'ironbark-ram',
+          'grim-reckoning',
           'thread-trap',
           'zenith-plunge',
           'vanguard-smash',
@@ -587,11 +587,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'sweep-kick',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
-            moveId: 'swoop',
+            moveId: 'sweep-kick',
           },
           {
             level: 50,
@@ -623,7 +623,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'talon-dive',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -631,7 +631,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'canopy-beam',
+            moveId: 'umbral-wave',
           },
           {
             level: 175,
@@ -651,7 +651,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'gale-call',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -671,7 +671,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'ironbark-ram',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -696,8 +696,8 @@ export const FAMILY = defineFamily(
           'swarm-darts',
           'quick-step',
           'chitter',
+          'cheap-shot',
           'sweep-kick',
-          'swoop',
           'iron-stance',
           'rolling-charge',
           'gale-slice',
@@ -705,19 +705,19 @@ export const FAMILY = defineFamily(
           'swarm-signal',
           'crushing-hug',
           'drone-wave',
-          'talon-dive',
+          'ambush-maul',
           'guard-breaker',
-          'canopy-beam',
+          'umbral-wave',
           'husk-breaker',
           'second-wind',
           'bracing-stance',
           'mountain-breaker',
-          'gale-call',
+          'dark-scheme',
           'locust-storm',
           'titan-press',
           'hive-onslaught',
           'chrysalis-flare',
-          'ironbark-ram',
+          'grim-reckoning',
           'thread-trap',
           'zenith-plunge',
           'vanguard-smash',

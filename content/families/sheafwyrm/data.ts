@@ -110,7 +110,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'gear-grind',
+            moveId: 'current-ram',
           },
           {
             level: 42,
@@ -130,7 +130,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'alloy-lash',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'forge-hammer',
+            moveId: 'talon-dive',
           },
           {
             level: 142,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'bulwark-plating',
+            moveId: 'gale-call',
           },
           {
             level: 275,
@@ -190,11 +190,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'anvil-drop',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'cataclysm-breath',
+            moveId: 'tyrant-crush',
           },
           {
             level: 400,
@@ -202,11 +202,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'zenith-plunge',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 460,
-            moveId: 'tyrant-crush',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
@@ -219,31 +219,31 @@ export const FAMILY = defineFamily(
           'tail-sweep',
           'quick-step',
           'leaf-dart',
-          'gear-grind',
+          'current-ram',
           'sap-sip',
           'bramble-swipe',
           'steady-breath',
           'talon-rend',
-          'alloy-lash',
+          'breaker-slam',
           'drowsy-pollen',
           'crushing-hug',
           'ancestral-blast',
-          'forge-hammer',
+          'talon-dive',
           'canopy-beam',
           'horncrest-charge',
           'favouring-wind',
           'hoard-guard',
           'all-in-rush',
           'skyrend-dive',
-          'bulwark-plating',
+          'gale-call',
           'verdant-siphon',
           'titan-press',
           'ironbark-ram',
-          'anvil-drop',
-          'cataclysm-breath',
-          'wildwood-rite',
-          'zenith-plunge',
+          'abyss-geyser',
           'tyrant-crush',
+          'wildwood-rite',
+          'maelstrom-crush',
+          'grand-clamour',
         ],
         teachable: [
           'bite',

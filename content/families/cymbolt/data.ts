@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'cheap-shot',
+            moveId: 'gear-grind',
           },
           {
             level: 42,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'ambush-maul',
+            moveId: 'forge-hammer',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'umbral-wave',
+            moveId: 'magnetic-lance',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'eclipse-rend',
+            moveId: 'piston-drive',
           },
           {
             level: 275,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'cataclysm-breath',
+            moveId: 'anvil-drop',
           },
           {
             level: 373,
-            moveId: 'grim-reckoning',
+            moveId: 'cataclysm-breath',
           },
           {
             level: 400,
@@ -220,7 +220,7 @@ export const FAMILY = defineFamily(
           'jolt-dash',
           'quick-step',
           'scaleflare',
-          'cheap-shot',
+          'gear-grind',
           'tail-sweep',
           'numbing-pulse',
           'rolling-charge',
@@ -229,19 +229,19 @@ export const FAMILY = defineFamily(
           'regal-poise',
           'crushing-hug',
           'ancestral-blast',
-          'ambush-maul',
+          'forge-hammer',
           'storm-call',
           'horncrest-charge',
-          'umbral-wave',
+          'magnetic-lance',
           'charged-field',
           'all-in-rush',
           'hoard-guard',
-          'eclipse-rend',
+          'piston-drive',
           'skyrend-dive',
           'grand-clamour',
           'overload-crash',
+          'anvil-drop',
           'cataclysm-breath',
-          'grim-reckoning',
           'tyrant-crush',
           'bracing-stance',
           'tempest-arc',
@@ -265,12 +265,12 @@ export const FAMILY = defineFamily(
         name: 'Cymbastorm',
         types: ['dragon', 'electric'],
         base: {
-          hp: 68,
+          hp: 67,
           atk: 132,
-          def: 80,
+          def: 81,
           spa: 90,
-          spd: 66,
-          spe: 97,
+          spd: 67,
+          spe: 96,
         },
         anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
         captureResistance: 65,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'cheap-shot',
+            moveId: 'gear-grind',
           },
           {
             level: 42,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'ambush-maul',
+            moveId: 'forge-hammer',
           },
           {
             level: 142,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'umbral-wave',
+            moveId: 'magnetic-lance',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'eclipse-rend',
+            moveId: 'piston-drive',
           },
           {
             level: 275,
@@ -424,11 +424,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'cataclysm-breath',
+            moveId: 'anvil-drop',
           },
           {
             level: 373,
-            moveId: 'grim-reckoning',
+            moveId: 'cataclysm-breath',
           },
           {
             level: 400,
@@ -453,7 +453,7 @@ export const FAMILY = defineFamily(
           'jolt-dash',
           'quick-step',
           'scaleflare',
-          'cheap-shot',
+          'gear-grind',
           'tail-sweep',
           'numbing-pulse',
           'rolling-charge',
@@ -462,19 +462,19 @@ export const FAMILY = defineFamily(
           'regal-poise',
           'crushing-hug',
           'ancestral-blast',
-          'ambush-maul',
+          'forge-hammer',
           'storm-call',
           'horncrest-charge',
-          'umbral-wave',
+          'magnetic-lance',
           'charged-field',
           'all-in-rush',
           'hoard-guard',
-          'eclipse-rend',
+          'piston-drive',
           'skyrend-dive',
           'grand-clamour',
           'overload-crash',
+          'anvil-drop',
           'cataclysm-breath',
-          'grim-reckoning',
           'tyrant-crush',
           'bracing-stance',
           'tempest-arc',

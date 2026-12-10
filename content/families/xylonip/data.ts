@@ -581,7 +581,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'swarm-darts',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -597,11 +597,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'regal-poise',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'chitter',
+            moveId: 'regal-poise',
           },
           {
             level: 88,
@@ -625,7 +625,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'canopy-beam',
+            moveId: 'drone-wave',
           },
           {
             level: 175,
@@ -645,7 +645,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'thread-trap',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -665,7 +665,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'hive-onslaught',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -690,28 +690,28 @@ export const FAMILY = defineFamily(
           'inner-force',
           'quick-step',
           'scaleflare',
-          'swarm-darts',
+          'cheap-shot',
           'sweep-kick',
           'iron-stance',
           'rolling-charge',
+          'gloom-pulse',
           'regal-poise',
-          'chitter',
           'rising-knee',
           'crushing-hug',
           'ancestral-blast',
           'husk-breaker',
           'grapple-throw',
-          'canopy-beam',
+          'drone-wave',
           'guard-breaker',
           'hoard-guard',
           'bracing-stance',
           'mountain-breaker',
-          'thread-trap',
+          'dark-scheme',
           'skyrend-dive',
           'grand-clamour',
           'tyrant-crush',
           'cataclysm-breath',
-          'hive-onslaught',
+          'grim-reckoning',
           'second-wind',
           'titan-press',
           'vanguard-smash',

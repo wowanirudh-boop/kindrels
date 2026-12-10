@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'buffeting-wind',
+            moveId: 'foul-mist',
           },
           {
             level: 1,
@@ -87,7 +87,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'sly-nip',
+            moveId: 'pebble-shot',
           },
           {
             level: 9,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'halo-strike',
+            moveId: 'gall-strike',
           },
           {
             level: 42,
@@ -123,7 +123,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'gale-slice',
+            moveId: 'gloom-pulse',
           },
           {
             level: 67,
@@ -135,7 +135,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'favouring-wind',
+            moveId: 'goad',
           },
           {
             level: 100,
@@ -147,19 +147,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'silver-mist',
+            moveId: 'corroding-claw',
           },
           {
             level: 142,
-            moveId: 'fault-line',
-          },
-          {
-            level: 158,
             moveId: 'echo-burst',
           },
           {
+            level: 158,
+            moveId: 'fault-line',
+          },
+          {
             level: 175,
-            moveId: 'talon-dive',
+            moveId: 'shard-scatter',
           },
           {
             level: 193,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'daystar-smite',
+            moveId: 'grand-clamour',
           },
           {
             level: 373,
-            moveId: 'grand-clamour',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'grim-reckoning',
+            moveId: 'landslip-barrage',
           },
           {
             level: 460,
@@ -212,27 +212,27 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'shoulder-bump',
-          'buffeting-wind',
+          'foul-mist',
           'mud-fling',
-          'sly-nip',
+          'pebble-shot',
           'dig-in',
           'stare-down',
           'clod-hurl',
           'cheap-shot',
           'dust-spiral',
-          'halo-strike',
+          'gall-strike',
           'quick-step',
           'quicksand-trap',
-          'gale-slice',
+          'gloom-pulse',
           'furrow-charge',
           'rolling-charge',
-          'favouring-wind',
+          'goad',
           'crushing-hug',
           'bedrock-pulse',
-          'silver-mist',
-          'fault-line',
+          'corroding-claw',
           'echo-burst',
-          'talon-dive',
+          'fault-line',
+          'shard-scatter',
           'bracing-stance',
           'all-in-rush',
           'dark-scheme',
@@ -240,10 +240,10 @@ export const FAMILY = defineFamily(
           'eclipse-rend',
           'core-eruption',
           'tectonic-crush',
-          'daystar-smite',
           'grand-clamour',
-          'jagged-ground',
           'grim-reckoning',
+          'jagged-ground',
+          'landslip-barrage',
           'titan-press',
         ],
         teachable: [
@@ -323,7 +323,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'buffeting-wind',
+            moveId: 'foul-mist',
           },
           {
             level: 1,
@@ -331,7 +331,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'sly-nip',
+            moveId: 'pebble-shot',
           },
           {
             level: 9,
@@ -355,7 +355,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'halo-strike',
+            moveId: 'gall-strike',
           },
           {
             level: 42,
@@ -367,7 +367,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'gale-slice',
+            moveId: 'gloom-pulse',
           },
           {
             level: 67,
@@ -379,7 +379,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'favouring-wind',
+            moveId: 'goad',
           },
           {
             level: 100,
@@ -391,19 +391,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'silver-mist',
+            moveId: 'corroding-claw',
           },
           {
             level: 142,
-            moveId: 'fault-line',
-          },
-          {
-            level: 158,
             moveId: 'echo-burst',
           },
           {
+            level: 158,
+            moveId: 'fault-line',
+          },
+          {
             level: 175,
-            moveId: 'talon-dive',
+            moveId: 'shard-scatter',
           },
           {
             level: 193,
@@ -435,11 +435,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'daystar-smite',
+            moveId: 'grand-clamour',
           },
           {
             level: 373,
-            moveId: 'grand-clamour',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -447,7 +447,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'grim-reckoning',
+            moveId: 'landslip-barrage',
           },
           {
             level: 460,
@@ -456,27 +456,27 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'shoulder-bump',
-          'buffeting-wind',
+          'foul-mist',
           'mud-fling',
-          'sly-nip',
+          'pebble-shot',
           'dig-in',
           'stare-down',
           'clod-hurl',
           'cheap-shot',
           'dust-spiral',
-          'halo-strike',
+          'gall-strike',
           'quick-step',
           'quicksand-trap',
-          'gale-slice',
+          'gloom-pulse',
           'furrow-charge',
           'rolling-charge',
-          'favouring-wind',
+          'goad',
           'crushing-hug',
           'bedrock-pulse',
-          'silver-mist',
-          'fault-line',
+          'corroding-claw',
           'echo-burst',
-          'talon-dive',
+          'fault-line',
+          'shard-scatter',
           'bracing-stance',
           'all-in-rush',
           'dark-scheme',
@@ -484,10 +484,10 @@ export const FAMILY = defineFamily(
           'eclipse-rend',
           'core-eruption',
           'tectonic-crush',
-          'daystar-smite',
           'grand-clamour',
-          'jagged-ground',
           'grim-reckoning',
+          'jagged-ground',
+          'landslip-barrage',
           'titan-press',
         ],
         teachable: [

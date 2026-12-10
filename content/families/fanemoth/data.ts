@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mandible-nip',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -106,35 +106,35 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'chitter',
+            moveId: 'gravity-tug',
           },
           {
             level: 35,
-            moveId: 'inner-force',
-          },
-          {
-            level: 42,
             moveId: 'hold-fast',
           },
           {
-            level: 50,
-            moveId: 'radiant-mend',
+            level: 42,
+            moveId: 'whistling-wind',
           },
           {
-            level: 58,
+            level: 50,
             moveId: 'gleam-lance',
           },
           {
+            level: 58,
+            moveId: 'radiant-mend',
+          },
+          {
             level: 67,
-            moveId: 'steady-breath',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'rolling-charge',
           },
           {
             level: 88,
-            moveId: 'iron-stance',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -146,19 +146,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'echo-burst',
+            moveId: 'nebula-ray',
           },
           {
             level: 142,
-            moveId: 'drone-wave',
+            moveId: 'echo-burst',
           },
           {
             level: 158,
-            moveId: 'crushing-hug',
+            moveId: 'vortex-lance',
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'bolide-crash',
           },
           {
             level: 193,
@@ -170,7 +170,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'locust-storm',
+            moveId: 'pulsar-burst',
           },
           {
             level: 253,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'chrysalis-flare',
+            moveId: 'jetstream-burst',
           },
           {
             level: 373,
@@ -198,11 +198,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'nova-collapse',
           },
           {
             level: 430,
-            moveId: 'second-wind',
+            moveId: 'gale-call',
           },
           {
             level: 460,
@@ -211,38 +211,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'glimmer',
-          'battle-cry',
+          'buffeting-wind',
           'shoulder-bump',
           'gentle-glow',
-          'mandible-nip',
+          'breeze-cut',
           'stare-down',
           'prism-dart',
           'halo-strike',
-          'chitter',
-          'inner-force',
+          'gravity-tug',
           'hold-fast',
-          'radiant-mend',
+          'whistling-wind',
           'gleam-lance',
+          'radiant-mend',
+          'gale-slice',
+          'rolling-charge',
           'steady-breath',
-          'rising-knee',
-          'iron-stance',
           'dawn-ray',
           'silver-mist',
+          'nebula-ray',
           'echo-burst',
-          'drone-wave',
-          'crushing-hug',
-          'guard-breaker',
+          'vortex-lance',
+          'bolide-crash',
           'lumen-ward',
           'radiant-rush',
-          'locust-storm',
+          'pulsar-burst',
           'bracing-stance',
           'all-in-rush',
           'zenith-radiance',
           'daystar-smite',
-          'chrysalis-flare',
+          'jetstream-burst',
           'grand-clamour',
-          'spirit-cannon',
-          'second-wind',
+          'nova-collapse',
+          'gale-call',
           'titan-press',
         ],
         teachable: ['beam', 'charge', 'contact', 'guard', 'heal', 'powder', 'weather'],

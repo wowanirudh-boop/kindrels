@@ -78,19 +78,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'mud-fling',
+            moveId: 'sly-nip',
           },
           {
             level: 1,
-            moveId: 'frost-nip',
+            moveId: 'granite-set',
           },
           {
             level: 5,
-            moveId: 'stare-down',
+            moveId: 'shoulder-bump',
           },
           {
             level: 9,
-            moveId: 'pebble-shot',
+            moveId: 'frost-nip',
           },
           {
             level: 13,
@@ -106,7 +106,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'dust-spiral',
+            moveId: 'inner-force',
           },
           {
             level: 35,
@@ -118,23 +118,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 50,
-            moveId: 'frost-armour',
+            moveId: 'gloom-pulse',
           },
           {
             level: 58,
-            moveId: 'inner-force',
+            moveId: 'frost-armour',
           },
           {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
-            moveId: 'shard-scatter',
+            moveId: 'boulder-roll',
           },
           {
             level: 88,
-            moveId: 'boulder-roll',
+            moveId: 'shard-scatter',
           },
           {
             level: 100,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'umbral-wave',
           },
           {
             level: 142,
@@ -158,7 +158,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'guard-breaker',
           },
           {
             level: 193,
@@ -174,11 +174,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
-            moveId: 'sand-call',
+            moveId: 'monolith-drop',
           },
           {
             level: 298,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'midnight-requiem',
           },
           {
             level: 373,
@@ -202,7 +202,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'landslip-barrage',
+            moveId: 'sand-call',
           },
           {
             level: 460,
@@ -211,38 +211,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'biting-chill',
-          'mud-fling',
+          'sly-nip',
+          'granite-set',
+          'shoulder-bump',
           'frost-nip',
-          'stare-down',
-          'pebble-shot',
           'battle-cry',
           'geode-glint',
           'rime-dart',
-          'dust-spiral',
+          'inner-force',
           'hold-fast',
           'glacier-glide',
+          'gloom-pulse',
           'frost-armour',
-          'inner-force',
-          'rolling-charge',
-          'shard-scatter',
+          'steady-breath',
           'boulder-roll',
+          'shard-scatter',
           'echo-burst',
           'crystal-ray',
-          'bedrock-pulse',
+          'umbral-wave',
           'frost-lance',
           'crag-crash',
-          'iron-stance',
+          'guard-breaker',
           'cold-snap',
           'bracing-stance',
           'crystal-ward',
-          'mountain-breaker',
-          'sand-call',
+          'dark-scheme',
+          'monolith-drop',
           'grand-clamour',
           'whiteout',
-          'core-eruption',
+          'midnight-requiem',
           'spirit-cannon',
           'glacier-drop',
-          'landslip-barrage',
+          'sand-call',
           'titan-press',
         ],
         teachable: ['beam', 'charge', 'contact', 'guard', 'hazard', 'recoil', 'weather'],

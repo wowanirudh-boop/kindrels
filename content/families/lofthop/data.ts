@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'buffeting-wind',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -87,7 +87,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'rivet-tap',
+            moveId: 'pebble-shot',
           },
           {
             level: 9,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'mud-fling',
+            moveId: 'snap-jab',
           },
           {
             level: 18,
@@ -107,15 +107,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'geode-glint',
           },
           {
             level: 35,
-            moveId: 'gear-grind',
+            moveId: 'rubble-toss',
           },
           {
             level: 42,
-            moveId: 'swoop',
+            moveId: 'sweep-kick',
           },
           {
             level: 50,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'alloy-lash',
+            moveId: 'boulder-roll',
           },
           {
             level: 88,
@@ -147,19 +147,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'crag-crash',
           },
           {
             level: 142,
-            moveId: 'bedrock-pulse',
+            moveId: 'crystal-ray',
           },
           {
             level: 158,
-            moveId: 'forge-hammer',
+            moveId: 'guard-breaker',
           },
           {
             level: 175,
-            moveId: 'plate-up',
+            moveId: 'iron-stance',
           },
           {
             level: 193,
@@ -171,15 +171,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'bulwark-plating',
+            moveId: 'gale-call',
           },
           {
             level: 253,
-            moveId: 'piston-drive',
+            moveId: 'monolith-drop',
           },
           {
             level: 275,
-            moveId: 'skyfall-strike',
+            moveId: 'mountain-breaker',
           },
           {
             level: 298,
@@ -191,19 +191,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'anvil-drop',
+            moveId: 'jetstream-burst',
           },
           {
             level: 373,
-            moveId: 'coilgun-blast',
+            moveId: 'landslip-barrage',
           },
           {
             level: 400,
-            moveId: 'gale-call',
+            moveId: 'sand-call',
           },
           {
             level: 430,
-            moveId: 'tectonic-crush',
+            moveId: 'vanguard-smash',
           },
           {
             level: 460,
@@ -212,38 +212,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'shoulder-bump',
-          'buffeting-wind',
+          'battle-cry',
           'stare-down',
-          'rivet-tap',
+          'pebble-shot',
           'breeze-cut',
-          'mud-fling',
+          'snap-jab',
           'quick-step',
           'hold-fast',
-          'clod-hurl',
-          'gear-grind',
-          'swoop',
+          'geode-glint',
+          'rubble-toss',
+          'sweep-kick',
           'steady-breath',
           'rolling-charge',
           'gale-slice',
-          'alloy-lash',
+          'boulder-roll',
           'favouring-wind',
           'crushing-hug',
           'echo-burst',
-          'fault-line',
-          'bedrock-pulse',
-          'forge-hammer',
-          'plate-up',
+          'crag-crash',
+          'crystal-ray',
+          'guard-breaker',
+          'iron-stance',
           'bracing-stance',
           'all-in-rush',
-          'bulwark-plating',
-          'piston-drive',
-          'skyfall-strike',
+          'gale-call',
+          'monolith-drop',
+          'mountain-breaker',
           'grand-clamour',
           'titan-press',
-          'anvil-drop',
-          'coilgun-blast',
-          'gale-call',
-          'tectonic-crush',
+          'jetstream-burst',
+          'landslip-barrage',
+          'sand-call',
+          'vanguard-smash',
           'zenith-plunge',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'sound'],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'burnish',
+            moveId: 'sneer',
           },
           {
             level: 1,
@@ -320,7 +320,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'rivet-tap',
+            moveId: 'sly-nip',
           },
           {
             level: 9,
@@ -336,7 +336,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 29,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'gear-grind',
+            moveId: 'current-ram',
           },
           {
             level: 42,
@@ -356,19 +356,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'alloy-lash',
+            moveId: 'gloom-pulse',
           },
           {
             level: 67,
-            moveId: 'gale-slice',
-          },
-          {
-            level: 77,
             moveId: 'rolling-charge',
           },
           {
+            level: 77,
+            moveId: 'steady-breath',
+          },
+          {
             level: 88,
-            moveId: 'drowsy-pollen',
+            moveId: 'breaker-slam',
           },
           {
             level: 100,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'storm-call',
           },
           {
             level: 142,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'plate-up',
+            moveId: 'coil-lash',
           },
           {
             level: 193,
@@ -404,7 +404,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'bulwark-plating',
+            moveId: 'charged-field',
           },
           {
             level: 253,
@@ -412,7 +412,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'piston-drive',
+            moveId: 'eclipse-rend',
           },
           {
             level: 298,
@@ -424,11 +424,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'anvil-drop',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'jetstream-burst',
+            moveId: 'zenith-plunge',
           },
           {
             level: 400,
@@ -436,48 +436,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'ironbark-ram',
+            moveId: 'grim-reckoning',
           },
           {
             level: 460,
-            moveId: 'zenith-plunge',
+            moveId: 'jetstream-burst',
           },
         ],
         movePlan: [
           'shoulder-bump',
-          'burnish',
+          'sneer',
           'breeze-cut',
-          'rivet-tap',
+          'sly-nip',
           'buffeting-wind',
           'stare-down',
           'quick-step',
-          'clod-hurl',
+          'cheap-shot',
           'whistling-wind',
-          'gear-grind',
+          'current-ram',
           'swoop',
           'favouring-wind',
-          'alloy-lash',
-          'gale-slice',
+          'gloom-pulse',
           'rolling-charge',
-          'drowsy-pollen',
+          'steady-breath',
+          'breaker-slam',
           'crushing-hug',
           'echo-burst',
-          'fault-line',
+          'storm-call',
           'talon-dive',
           'vortex-lance',
-          'plate-up',
+          'coil-lash',
           'bracing-stance',
           'all-in-rush',
-          'bulwark-plating',
+          'charged-field',
           'skyfall-strike',
-          'piston-drive',
+          'eclipse-rend',
           'grand-clamour',
           'titan-press',
-          'anvil-drop',
-          'jetstream-burst',
-          'gale-call',
-          'ironbark-ram',
+          'abyss-geyser',
           'zenith-plunge',
+          'gale-call',
+          'grim-reckoning',
+          'jetstream-burst',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'powder', 'sound', 'weather'],
         evolutions: [],

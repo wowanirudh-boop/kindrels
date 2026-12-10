@@ -30,12 +30,7 @@ export const IRON_CAPITAL_ROUTE_TAGS: Readonly<Record<string, TrainerPlan>> = {
     'hold-fast',
     'Cure the status and do not strike into a guard twice.',
   ),
-  'ic-harvest-lane-franz': tag(
-    'weather',
-    'sedgejab',
-    'gale-call',
-    'Change the sky, or wait out its five turns.',
-  ),
+  'ic-harvest-lane-franz': tag('setupSweeper', 'sedgejab', 'iron-stance', 'Hit it on the turn it sets up.'),
   'ic-harvest-lane-mirka': tag(
     'speedControl',
     'furlcoil',
@@ -61,10 +56,10 @@ export const IRON_CAPITAL_ROUTE_TAGS: Readonly<Record<string, TrainerPlan>> = {
     'Lead with your answer; every switch costs HP on this floor.',
   ),
   'ic-depot-row-jiri': tag(
-    'speedControl',
+    'terrain',
     'lampip',
-    'biting-chill',
-    'Slowed or paralysed: switch out, cure it, or use priority.',
+    'silver-mist',
+    'The field favours its user: outlast it or switch to what it does not help.',
   ),
   'ic-canal-ward-lotte': tag('setupSweeper', 'shoalgill', 'battle-cry', 'Hit it on the turn it sets up.'),
   'ic-slagfield-zdenek': tag(
@@ -79,12 +74,7 @@ export const IRON_CAPITAL_ROUTE_TAGS: Readonly<Record<string, TrainerPlan>> = {
     'thread-trap',
     'Lead with your answer; every switch costs HP on this floor.',
   ),
-  'ic-slagfield-havel': tag(
-    'weather',
-    'impkin',
-    'starfall-rite',
-    'Change the sky, or wait out its five turns.',
-  ),
+  'ic-slagfield-havel': tag('setupSweeper', 'impkin', 'battle-cry', 'Hit it on the turn it sets up.'),
   'ic-quarry-track-greta': tag(
     'speedControl',
     'rubbun',
@@ -161,10 +151,10 @@ export const IRON_CAPITAL_ROUTE_TAGS: Readonly<Record<string, TrainerPlan>> = {
     'Cure the status and do not strike into a guard twice.',
   ),
   'ic-sawmill-trail-tomas': tag(
-    'hazards',
+    'speedControl',
     'elmsprig',
-    'jagged-ground',
-    'Lead with your answer; every switch costs HP on this floor.',
+    'sticky-sap',
+    'Slowed or paralysed: switch out, cure it, or use priority.',
   ),
   'ic-timberfall-ursel': tag(
     'terrain',
@@ -192,12 +182,7 @@ export const IRON_CAPITAL_ROUTE_TAGS: Readonly<Record<string, TrainerPlan>> = {
     'hold-fast',
     'Cure the status and do not strike into a guard twice.',
   ),
-  'ic-frostline-pass-agata': tag(
-    'hazards',
-    'logcub',
-    'jagged-ground',
-    'Lead with your answer; every switch costs HP on this floor.',
-  ),
+  'ic-frostline-pass-agata': tag('setupSweeper', 'logcub', 'kindle', 'Hit it on the turn it sets up.'),
   'ic-bunker-complex-leopold': tag(
     'terrain',
     'silkchime',

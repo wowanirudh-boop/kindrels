@@ -79,19 +79,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'breeze-cut',
+            moveId: 'sly-nip',
           },
           {
             level: 1,
-            moveId: 'spectral-tap',
-          },
-          {
-            level: 5,
             moveId: 'stare-down',
           },
           {
+            level: 5,
+            moveId: 'spectral-tap',
+          },
+          {
             level: 9,
-            moveId: 'spray-shot',
+            moveId: 'sneer',
           },
           {
             level: 13,
@@ -103,19 +103,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'fade-out',
+            moveId: 'leaf-dart',
           },
           {
             level: 29,
-            moveId: 'undertow',
+            moveId: 'fade-out',
           },
           {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'sap-sip',
           },
           {
             level: 42,
-            moveId: 'whistling-wind',
+            moveId: 'hold-fast',
           },
           {
             level: 50,
@@ -123,7 +123,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'gale-slice',
+            moveId: 'gloom-pulse',
           },
           {
             level: 67,
@@ -131,11 +131,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'breaker-slam',
+            moveId: 'steady-breath',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'drowsy-pollen',
           },
           {
             level: 100,
@@ -151,11 +151,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'deluge-beam',
+            moveId: 'canopy-beam',
           },
           {
             level: 158,
-            moveId: 'vortex-lance',
+            moveId: 'umbral-wave',
           },
           {
             level: 175,
@@ -171,15 +171,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'gale-call',
+            moveId: 'verdant-siphon',
           },
           {
             level: 253,
-            moveId: 'bracing-stance',
+            moveId: 'all-in-rush',
           },
           {
             level: 275,
-            moveId: 'riptide-rush',
+            moveId: 'dark-scheme',
           },
           {
             level: 298,
@@ -195,11 +195,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'abyss-geyser',
+            moveId: 'forest-fury',
           },
           {
             level: 400,
-            moveId: 'jetstream-burst',
+            moveId: 'midnight-requiem',
           },
           {
             level: 430,
@@ -207,44 +207,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'tidal-mend',
+            moveId: 'bracing-stance',
           },
         ],
         movePlan: [
           'eerie-whisper',
-          'breeze-cut',
-          'spectral-tap',
+          'sly-nip',
           'stare-down',
-          'spray-shot',
+          'spectral-tap',
+          'sneer',
           'shoulder-bump',
           'wisp-bolt',
+          'leaf-dart',
           'fade-out',
-          'undertow',
+          'sap-sip',
           'hold-fast',
-          'whistling-wind',
           'lingering-dread',
-          'gale-slice',
+          'gloom-pulse',
           'rolling-charge',
-          'breaker-slam',
           'steady-breath',
+          'drowsy-pollen',
           'soul-siphon',
           'wraith-raid',
           'echo-burst',
-          'deluge-beam',
-          'vortex-lance',
+          'canopy-beam',
+          'umbral-wave',
           'crushing-hug',
           'phantom-surge',
           'hollowing-gaze',
-          'gale-call',
-          'bracing-stance',
-          'riptide-rush',
+          'verdant-siphon',
+          'all-in-rush',
+          'dark-scheme',
           'wailing-tide',
           'spectre-crash',
           'grand-clamour',
-          'abyss-geyser',
-          'jetstream-burst',
+          'forest-fury',
+          'midnight-requiem',
           'titan-press',
-          'tidal-mend',
+          'bracing-stance',
         ],
         teachable: ['beam', 'bite', 'contact', 'drain', 'guard', 'powder', 'sound', 'weather'],
         evolutions: [
@@ -312,19 +312,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'breeze-cut',
+            moveId: 'sly-nip',
           },
           {
             level: 1,
-            moveId: 'spectral-tap',
-          },
-          {
-            level: 5,
             moveId: 'stare-down',
           },
           {
+            level: 5,
+            moveId: 'spectral-tap',
+          },
+          {
             level: 9,
-            moveId: 'spray-shot',
+            moveId: 'sneer',
           },
           {
             level: 13,
@@ -336,19 +336,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'fade-out',
+            moveId: 'leaf-dart',
           },
           {
             level: 29,
-            moveId: 'undertow',
+            moveId: 'fade-out',
           },
           {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'sap-sip',
           },
           {
             level: 42,
-            moveId: 'whistling-wind',
+            moveId: 'hold-fast',
           },
           {
             level: 50,
@@ -356,7 +356,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'gale-slice',
+            moveId: 'gloom-pulse',
           },
           {
             level: 67,
@@ -364,11 +364,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'breaker-slam',
+            moveId: 'steady-breath',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'drowsy-pollen',
           },
           {
             level: 100,
@@ -384,11 +384,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'deluge-beam',
+            moveId: 'canopy-beam',
           },
           {
             level: 158,
-            moveId: 'vortex-lance',
+            moveId: 'umbral-wave',
           },
           {
             level: 175,
@@ -404,15 +404,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'gale-call',
+            moveId: 'verdant-siphon',
           },
           {
             level: 253,
-            moveId: 'bracing-stance',
+            moveId: 'all-in-rush',
           },
           {
             level: 275,
-            moveId: 'riptide-rush',
+            moveId: 'dark-scheme',
           },
           {
             level: 298,
@@ -428,11 +428,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'abyss-geyser',
+            moveId: 'forest-fury',
           },
           {
             level: 400,
-            moveId: 'jetstream-burst',
+            moveId: 'midnight-requiem',
           },
           {
             level: 430,
@@ -440,44 +440,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'tidal-mend',
+            moveId: 'bracing-stance',
           },
         ],
         movePlan: [
           'eerie-whisper',
-          'breeze-cut',
-          'spectral-tap',
+          'sly-nip',
           'stare-down',
-          'spray-shot',
+          'spectral-tap',
+          'sneer',
           'shoulder-bump',
           'wisp-bolt',
+          'leaf-dart',
           'fade-out',
-          'undertow',
+          'sap-sip',
           'hold-fast',
-          'whistling-wind',
           'lingering-dread',
-          'gale-slice',
+          'gloom-pulse',
           'rolling-charge',
-          'breaker-slam',
           'steady-breath',
+          'drowsy-pollen',
           'soul-siphon',
           'wraith-raid',
           'echo-burst',
-          'deluge-beam',
-          'vortex-lance',
+          'canopy-beam',
+          'umbral-wave',
           'crushing-hug',
           'phantom-surge',
           'hollowing-gaze',
-          'gale-call',
-          'bracing-stance',
-          'riptide-rush',
+          'verdant-siphon',
+          'all-in-rush',
+          'dark-scheme',
           'wailing-tide',
           'spectre-crash',
           'grand-clamour',
-          'abyss-geyser',
-          'jetstream-burst',
+          'forest-fury',
+          'midnight-requiem',
           'titan-press',
-          'tidal-mend',
+          'bracing-stance',
         ],
         teachable: ['beam', 'bite', 'contact', 'drain', 'guard', 'powder', 'sound', 'weather'],
         evolutions: [
@@ -545,19 +545,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'breeze-cut',
+            moveId: 'sly-nip',
           },
           {
             level: 1,
-            moveId: 'spectral-tap',
-          },
-          {
-            level: 5,
             moveId: 'stare-down',
           },
           {
+            level: 5,
+            moveId: 'spectral-tap',
+          },
+          {
             level: 9,
-            moveId: 'spray-shot',
+            moveId: 'sneer',
           },
           {
             level: 13,
@@ -569,19 +569,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'fade-out',
+            moveId: 'leaf-dart',
           },
           {
             level: 29,
-            moveId: 'undertow',
+            moveId: 'fade-out',
           },
           {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'sap-sip',
           },
           {
             level: 42,
-            moveId: 'whistling-wind',
+            moveId: 'hold-fast',
           },
           {
             level: 50,
@@ -589,7 +589,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'gale-slice',
+            moveId: 'gloom-pulse',
           },
           {
             level: 67,
@@ -597,11 +597,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'breaker-slam',
+            moveId: 'steady-breath',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'drowsy-pollen',
           },
           {
             level: 100,
@@ -617,11 +617,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'deluge-beam',
+            moveId: 'canopy-beam',
           },
           {
             level: 158,
-            moveId: 'vortex-lance',
+            moveId: 'umbral-wave',
           },
           {
             level: 175,
@@ -637,15 +637,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'gale-call',
+            moveId: 'verdant-siphon',
           },
           {
             level: 253,
-            moveId: 'bracing-stance',
+            moveId: 'all-in-rush',
           },
           {
             level: 275,
-            moveId: 'riptide-rush',
+            moveId: 'dark-scheme',
           },
           {
             level: 298,
@@ -661,11 +661,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'abyss-geyser',
+            moveId: 'forest-fury',
           },
           {
             level: 400,
-            moveId: 'jetstream-burst',
+            moveId: 'midnight-requiem',
           },
           {
             level: 430,
@@ -673,44 +673,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'tidal-mend',
+            moveId: 'bracing-stance',
           },
         ],
         movePlan: [
           'eerie-whisper',
-          'breeze-cut',
-          'spectral-tap',
+          'sly-nip',
           'stare-down',
-          'spray-shot',
+          'spectral-tap',
+          'sneer',
           'shoulder-bump',
           'wisp-bolt',
+          'leaf-dart',
           'fade-out',
-          'undertow',
+          'sap-sip',
           'hold-fast',
-          'whistling-wind',
           'lingering-dread',
-          'gale-slice',
+          'gloom-pulse',
           'rolling-charge',
-          'breaker-slam',
           'steady-breath',
+          'drowsy-pollen',
           'soul-siphon',
           'wraith-raid',
           'echo-burst',
-          'deluge-beam',
-          'vortex-lance',
+          'canopy-beam',
+          'umbral-wave',
           'crushing-hug',
           'phantom-surge',
           'hollowing-gaze',
-          'gale-call',
-          'bracing-stance',
-          'riptide-rush',
+          'verdant-siphon',
+          'all-in-rush',
+          'dark-scheme',
           'wailing-tide',
           'spectre-crash',
           'grand-clamour',
-          'abyss-geyser',
-          'jetstream-burst',
+          'forest-fury',
+          'midnight-requiem',
           'titan-press',
-          'tidal-mend',
+          'bracing-stance',
         ],
         teachable: ['beam', 'bite', 'contact', 'drain', 'guard', 'powder', 'sound', 'weather'],
         evolutions: [],

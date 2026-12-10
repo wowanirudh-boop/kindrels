@@ -91,15 +91,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'cinder-flick',
-          },
-          {
-            level: 13,
             moveId: 'burnish',
           },
           {
+            level: 13,
+            moveId: 'sly-nip',
+          },
+          {
             level: 18,
-            moveId: 'gear-grind',
+            moveId: 'chime-pulse',
           },
           {
             level: 23,
@@ -107,15 +107,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'chime-pulse',
+            moveId: 'geode-glint',
           },
           {
             level: 35,
-            moveId: 'hot-paw',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
-            moveId: 'rubble-toss',
+            moveId: 'gear-grind',
           },
           {
             level: 50,
@@ -127,19 +127,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'shard-scatter',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'flare-lash',
-          },
-          {
-            level: 88,
             moveId: 'alloy-lash',
           },
           {
+            level: 88,
+            moveId: 'shard-scatter',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'blaze-rush',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'second-wind',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'kiln-crash',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -215,33 +215,33 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'rivet-tap',
           'stare-down',
-          'cinder-flick',
           'burnish',
-          'gear-grind',
-          'quick-step',
+          'sly-nip',
           'chime-pulse',
-          'hot-paw',
-          'rubble-toss',
+          'quick-step',
+          'geode-glint',
+          'cheap-shot',
+          'gear-grind',
           'plate-up',
           'rolling-charge',
-          'shard-scatter',
-          'flare-lash',
+          'gloom-pulse',
           'alloy-lash',
-          'echo-burst',
+          'shard-scatter',
+          'crushing-hug',
           'crystal-ray',
-          'blaze-rush',
+          'ambush-maul',
           'crag-crash',
           'magnetic-lance',
-          'iron-stance',
+          'goad',
           'bulwark-plating',
           'all-in-rush',
           'monolith-drop',
-          'second-wind',
+          'dark-scheme',
           'piston-drive',
           'grand-clamour',
           'anvil-drop',
           'coilgun-blast',
-          'kiln-crash',
+          'grim-reckoning',
           'sand-call',
           'titan-press',
           'landslip-barrage',
@@ -324,15 +324,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'cinder-flick',
-          },
-          {
-            level: 13,
             moveId: 'burnish',
           },
           {
+            level: 13,
+            moveId: 'sly-nip',
+          },
+          {
             level: 18,
-            moveId: 'gear-grind',
+            moveId: 'chime-pulse',
           },
           {
             level: 23,
@@ -340,15 +340,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'chime-pulse',
+            moveId: 'geode-glint',
           },
           {
             level: 35,
-            moveId: 'hot-paw',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
-            moveId: 'rubble-toss',
+            moveId: 'gear-grind',
           },
           {
             level: 50,
@@ -360,19 +360,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'shard-scatter',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'flare-lash',
-          },
-          {
-            level: 88,
             moveId: 'alloy-lash',
           },
           {
+            level: 88,
+            moveId: 'shard-scatter',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'blaze-rush',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'second-wind',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'kiln-crash',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -448,33 +448,33 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'rivet-tap',
           'stare-down',
-          'cinder-flick',
           'burnish',
-          'gear-grind',
-          'quick-step',
+          'sly-nip',
           'chime-pulse',
-          'hot-paw',
-          'rubble-toss',
+          'quick-step',
+          'geode-glint',
+          'cheap-shot',
+          'gear-grind',
           'plate-up',
           'rolling-charge',
-          'shard-scatter',
-          'flare-lash',
+          'gloom-pulse',
           'alloy-lash',
-          'echo-burst',
+          'shard-scatter',
+          'crushing-hug',
           'crystal-ray',
-          'blaze-rush',
+          'ambush-maul',
           'crag-crash',
           'magnetic-lance',
-          'iron-stance',
+          'goad',
           'bulwark-plating',
           'all-in-rush',
           'monolith-drop',
-          'second-wind',
+          'dark-scheme',
           'piston-drive',
           'grand-clamour',
           'anvil-drop',
           'coilgun-blast',
-          'kiln-crash',
+          'grim-reckoning',
           'sand-call',
           'titan-press',
           'landslip-barrage',
@@ -557,15 +557,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'cinder-flick',
-          },
-          {
-            level: 13,
             moveId: 'burnish',
           },
           {
+            level: 13,
+            moveId: 'sly-nip',
+          },
+          {
             level: 18,
-            moveId: 'gear-grind',
+            moveId: 'chime-pulse',
           },
           {
             level: 23,
@@ -573,15 +573,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'chime-pulse',
+            moveId: 'geode-glint',
           },
           {
             level: 35,
-            moveId: 'hot-paw',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
-            moveId: 'rubble-toss',
+            moveId: 'gear-grind',
           },
           {
             level: 50,
@@ -593,19 +593,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'shard-scatter',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'flare-lash',
-          },
-          {
-            level: 88,
             moveId: 'alloy-lash',
           },
           {
+            level: 88,
+            moveId: 'shard-scatter',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -613,7 +613,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'blaze-rush',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -625,7 +625,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -641,7 +641,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'second-wind',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -661,7 +661,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'kiln-crash',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -681,33 +681,33 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'rivet-tap',
           'stare-down',
-          'cinder-flick',
           'burnish',
-          'gear-grind',
-          'quick-step',
+          'sly-nip',
           'chime-pulse',
-          'hot-paw',
-          'rubble-toss',
+          'quick-step',
+          'geode-glint',
+          'cheap-shot',
+          'gear-grind',
           'plate-up',
           'rolling-charge',
-          'shard-scatter',
-          'flare-lash',
+          'gloom-pulse',
           'alloy-lash',
-          'echo-burst',
+          'shard-scatter',
+          'crushing-hug',
           'crystal-ray',
-          'blaze-rush',
+          'ambush-maul',
           'crag-crash',
           'magnetic-lance',
-          'iron-stance',
+          'goad',
           'bulwark-plating',
           'all-in-rush',
           'monolith-drop',
-          'second-wind',
+          'dark-scheme',
           'piston-drive',
           'grand-clamour',
           'anvil-drop',
           'coilgun-blast',
-          'kiln-crash',
+          'grim-reckoning',
           'sand-call',
           'titan-press',
           'landslip-barrage',

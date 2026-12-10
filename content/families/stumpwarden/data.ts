@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'snap-jab',
+            moveId: 'mud-fling',
           },
           {
             level: 13,
@@ -106,7 +106,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'sweep-kick',
+            moveId: 'clod-hurl',
           },
           {
             level: 35,
@@ -126,7 +126,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rising-knee',
+            moveId: 'furrow-charge',
           },
           {
             level: 77,
@@ -134,7 +134,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'inner-force',
+            moveId: 'lingering-dread',
           },
           {
             level: 100,
@@ -150,7 +150,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'guard-breaker',
+            moveId: 'fault-line',
           },
           {
             level: 158,
@@ -170,7 +170,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'mountain-breaker',
+            moveId: 'tremor-stomp',
           },
           {
             level: 253,
@@ -198,52 +198,52 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'bracing-stance',
+            moveId: 'tectonic-crush',
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'grand-clamour',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'bracing-stance',
           },
         ],
         movePlan: [
           'thorn-flick',
-          'battle-cry',
+          'dig-in',
           'shoulder-bump',
           'sticky-sap',
-          'snap-jab',
+          'mud-fling',
           'stare-down',
           'leaf-dart',
           'sap-sip',
-          'sweep-kick',
+          'clod-hurl',
           'quick-step',
           'fade-out',
           'drowsy-pollen',
           'rolling-charge',
-          'rising-knee',
+          'furrow-charge',
           'steady-breath',
-          'inner-force',
+          'lingering-dread',
           'timber-fall',
           'canopy-beam',
           'crushing-hug',
-          'guard-breaker',
+          'fault-line',
           'wraith-raid',
           'echo-burst',
           'wildwood-rite',
           'verdant-siphon',
-          'mountain-breaker',
+          'tremor-stomp',
           'all-in-rush',
           'hollowing-gaze',
           'ironbark-ram',
           'forest-fury',
           'titan-press',
           'spectre-crash',
-          'bracing-stance',
-          'vanguard-smash',
+          'tectonic-crush',
           'grand-clamour',
+          'bracing-stance',
         ],
         teachable: [
           'bite',

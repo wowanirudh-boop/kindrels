@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -91,15 +91,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
-          },
-          {
-            level: 13,
             moveId: 'burnish',
           },
           {
+            level: 13,
+            moveId: 'pebble-shot',
+          },
+          {
             level: 18,
-            moveId: 'cheap-shot',
+            moveId: 'chime-pulse',
           },
           {
             level: 23,
@@ -107,11 +107,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'chime-pulse',
+            moveId: 'cheap-shot',
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'geode-glint',
           },
           {
             level: 42,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
+            moveId: 'boulder-roll',
           },
           {
             level: 88,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bolide-crash',
+            moveId: 'crag-crash',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'quicksand-trap',
+            moveId: 'iron-stance',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'tremor-stomp',
+            moveId: 'monolith-drop',
           },
           {
             level: 275,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'singularity-crush',
+            moveId: 'landslip-barrage',
           },
           {
             level: 400,
@@ -212,36 +212,36 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'rivet-tap',
-          'dig-in',
+          'battle-cry',
           'sly-nip',
           'stare-down',
-          'mud-fling',
           'burnish',
-          'cheap-shot',
-          'quick-step',
+          'pebble-shot',
           'chime-pulse',
-          'clod-hurl',
+          'quick-step',
+          'cheap-shot',
+          'geode-glint',
           'gear-grind',
           'goad',
           'rolling-charge',
           'gloom-pulse',
-          'ecliptic-swing',
+          'boulder-roll',
           'plate-up',
           'crushing-hug',
           'magnetic-lance',
-          'bolide-crash',
+          'crag-crash',
           'forge-hammer',
           'umbral-wave',
-          'quicksand-trap',
+          'iron-stance',
           'bulwark-plating',
           'all-in-rush',
           'dark-scheme',
-          'tremor-stomp',
+          'monolith-drop',
           'eclipse-rend',
           'grand-clamour',
           'anvil-drop',
           'coilgun-blast',
-          'singularity-crush',
+          'landslip-barrage',
           'grim-reckoning',
           'bracing-stance',
           'midnight-requiem',
@@ -266,9 +266,9 @@ export const FAMILY = defineFamily(
         types: ['metal', 'dark'],
         base: {
           hp: 74,
-          atk: 112,
+          atk: 113,
           def: 128,
-          spa: 69,
+          spa: 68,
           spd: 69,
           spe: 77,
         },
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -324,15 +324,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
-          },
-          {
-            level: 13,
             moveId: 'burnish',
           },
           {
+            level: 13,
+            moveId: 'pebble-shot',
+          },
+          {
             level: 18,
-            moveId: 'cheap-shot',
+            moveId: 'chime-pulse',
           },
           {
             level: 23,
@@ -340,11 +340,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'chime-pulse',
+            moveId: 'cheap-shot',
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'geode-glint',
           },
           {
             level: 42,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
+            moveId: 'boulder-roll',
           },
           {
             level: 88,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bolide-crash',
+            moveId: 'crag-crash',
           },
           {
             level: 142,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'quicksand-trap',
+            moveId: 'iron-stance',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'tremor-stomp',
+            moveId: 'monolith-drop',
           },
           {
             level: 275,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'singularity-crush',
+            moveId: 'landslip-barrage',
           },
           {
             level: 400,
@@ -445,36 +445,36 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'rivet-tap',
-          'dig-in',
+          'battle-cry',
           'sly-nip',
           'stare-down',
-          'mud-fling',
           'burnish',
-          'cheap-shot',
-          'quick-step',
+          'pebble-shot',
           'chime-pulse',
-          'clod-hurl',
+          'quick-step',
+          'cheap-shot',
+          'geode-glint',
           'gear-grind',
           'goad',
           'rolling-charge',
           'gloom-pulse',
-          'ecliptic-swing',
+          'boulder-roll',
           'plate-up',
           'crushing-hug',
           'magnetic-lance',
-          'bolide-crash',
+          'crag-crash',
           'forge-hammer',
           'umbral-wave',
-          'quicksand-trap',
+          'iron-stance',
           'bulwark-plating',
           'all-in-rush',
           'dark-scheme',
-          'tremor-stomp',
+          'monolith-drop',
           'eclipse-rend',
           'grand-clamour',
           'anvil-drop',
           'coilgun-blast',
-          'singularity-crush',
+          'landslip-barrage',
           'grim-reckoning',
           'bracing-stance',
           'midnight-requiem',

@@ -33,8 +33,8 @@ export const FAMILY = defineFamily(
         types: ['ice'],
         base: {
           hp: 87,
-          atk: 119,
-          def: 88,
+          atk: 118,
+          def: 89,
           spa: 88,
           spd: 75,
           spe: 58,
@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'burnish',
+            moveId: 'granite-set',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'pebble-shot',
           },
           {
             level: 13,
@@ -98,15 +98,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'glacier-glide',
-          },
-          {
-            level: 23,
             moveId: 'rime-dart',
           },
           {
+            level: 23,
+            moveId: 'glacier-glide',
+          },
+          {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'geode-glint',
           },
           {
             level: 35,
@@ -114,7 +114,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'gear-grind',
+            moveId: 'cheap-shot',
           },
           {
             level: 50,
@@ -130,35 +130,35 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'alloy-lash',
+            moveId: 'gloom-pulse',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'boulder-roll',
           },
           {
             level: 100,
-            moveId: 'frost-lance',
-          },
-          {
-            level: 113,
             moveId: 'permafrost-maul',
           },
           {
-            level: 127,
-            moveId: 'bedrock-pulse',
+            level: 113,
+            moveId: 'frost-lance',
           },
           {
-            level: 142,
+            level: 127,
             moveId: 'crushing-hug',
           },
           {
+            level: 142,
+            moveId: 'ambush-maul',
+          },
+          {
             level: 158,
-            moveId: 'fault-line',
+            moveId: 'echo-burst',
           },
           {
             level: 175,
-            moveId: 'magnetic-lance',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'piston-drive',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'anvil-drop',
+            moveId: 'grim-reckoning',
           },
           {
             level: 373,
@@ -198,11 +198,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'bulwark-plating',
+            moveId: 'dark-scheme',
           },
           {
             level: 430,
-            moveId: 'tectonic-crush',
+            moveId: 'landslip-barrage',
           },
           {
             level: 460,
@@ -211,38 +211,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'frost-nip',
-          'burnish',
+          'granite-set',
           'shoulder-bump',
           'biting-chill',
-          'mud-fling',
+          'pebble-shot',
           'stare-down',
-          'glacier-glide',
           'rime-dart',
-          'clod-hurl',
+          'glacier-glide',
+          'geode-glint',
           'quick-step',
-          'gear-grind',
+          'cheap-shot',
           'frost-armour',
           'snow-song',
           'rolling-charge',
-          'alloy-lash',
-          'steady-breath',
-          'frost-lance',
+          'gloom-pulse',
+          'boulder-roll',
           'permafrost-maul',
-          'bedrock-pulse',
+          'frost-lance',
           'crushing-hug',
-          'fault-line',
-          'magnetic-lance',
+          'ambush-maul',
+          'echo-burst',
+          'goad',
           'crystal-ward',
           'cold-snap',
           'all-in-rush',
-          'piston-drive',
+          'eclipse-rend',
           'bracing-stance',
           'glacier-drop',
           'whiteout',
-          'anvil-drop',
+          'grim-reckoning',
           'titan-press',
-          'bulwark-plating',
-          'tectonic-crush',
+          'dark-scheme',
+          'landslip-barrage',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'weather'],

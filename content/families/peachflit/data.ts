@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'frost-nip',
+            moveId: 'static-nip',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'battle-cry',
+            moveId: 'static-hum',
           },
           {
             level: 13,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'glacier-glide',
+            moveId: 'current-ram',
           },
           {
             level: 35,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'jolt-dash',
           },
           {
             level: 50,
@@ -131,11 +131,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -147,27 +147,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crushing-hug',
+            moveId: 'storm-call',
           },
           {
             level: 142,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'arc-lance',
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'deluge-beam',
           },
           {
             level: 193,
-            moveId: 'gale-call',
+            moveId: 'skyfall-strike',
           },
           {
             level: 212,
-            moveId: 'skyfall-strike',
+            moveId: 'gale-call',
           },
           {
             level: 232,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'riptide-rush',
           },
           {
             level: 275,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 373,
@@ -199,11 +199,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'charged-field',
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'overload-crash',
           },
           {
             level: 460,
@@ -212,38 +212,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'buffeting-wind',
-          'frost-nip',
+          'static-nip',
           'breeze-cut',
           'shoulder-bump',
-          'battle-cry',
+          'static-hum',
           'stare-down',
           'swoop',
           'whistling-wind',
-          'glacier-glide',
+          'current-ram',
           'quick-step',
-          'sweep-kick',
+          'jolt-dash',
           'favouring-wind',
           'gale-slice',
           'rolling-charge',
-          'frost-armour',
-          'rising-knee',
+          'breaker-slam',
+          'steady-breath',
           'talon-dive',
           'vortex-lance',
+          'storm-call',
           'crushing-hug',
-          'echo-burst',
-          'guard-breaker',
-          'iron-stance',
-          'gale-call',
+          'arc-lance',
+          'deluge-beam',
           'skyfall-strike',
+          'gale-call',
           'all-in-rush',
-          'crystal-ward',
+          'riptide-rush',
           'bracing-stance',
           'zenith-plunge',
           'jetstream-burst',
-          'glacier-drop',
+          'maelstrom-crush',
           'titan-press',
-          'spirit-cannon',
-          'vanguard-smash',
+          'charged-field',
+          'overload-crash',
           'grand-clamour',
         ],
         teachable: [
@@ -323,7 +323,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'frost-nip',
+            moveId: 'static-nip',
           },
           {
             level: 1,
@@ -335,7 +335,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'battle-cry',
+            moveId: 'static-hum',
           },
           {
             level: 13,
@@ -351,7 +351,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'glacier-glide',
+            moveId: 'current-ram',
           },
           {
             level: 35,
@@ -359,7 +359,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'jolt-dash',
           },
           {
             level: 50,
@@ -375,11 +375,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -391,19 +391,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crushing-hug',
+            moveId: 'storm-call',
           },
           {
             level: 142,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'arc-lance',
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'coil-lash',
           },
           {
             level: 193,
@@ -419,7 +419,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'charged-field',
           },
           {
             level: 275,
@@ -435,7 +435,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 373,
@@ -443,11 +443,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'abyss-geyser',
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'overload-crash',
           },
           {
             level: 460,
@@ -456,38 +456,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'buffeting-wind',
-          'frost-nip',
+          'static-nip',
           'breeze-cut',
           'shoulder-bump',
-          'battle-cry',
+          'static-hum',
           'stare-down',
           'swoop',
           'whistling-wind',
-          'glacier-glide',
+          'current-ram',
           'quick-step',
-          'sweep-kick',
+          'jolt-dash',
           'favouring-wind',
           'gale-slice',
           'rolling-charge',
-          'frost-armour',
-          'rising-knee',
+          'breaker-slam',
+          'steady-breath',
           'talon-dive',
           'vortex-lance',
+          'storm-call',
           'crushing-hug',
-          'echo-burst',
-          'guard-breaker',
-          'iron-stance',
+          'arc-lance',
+          'coil-lash',
           'gale-call',
           'skyfall-strike',
           'all-in-rush',
-          'crystal-ward',
+          'charged-field',
           'bracing-stance',
           'zenith-plunge',
           'jetstream-burst',
-          'glacier-drop',
+          'maelstrom-crush',
           'titan-press',
-          'spirit-cannon',
-          'vanguard-smash',
+          'abyss-geyser',
+          'overload-crash',
           'grand-clamour',
         ],
         teachable: [

@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'burnish',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'pebble-shot',
           },
           {
             level: 13,
@@ -106,15 +106,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'dust-spiral',
+            moveId: 'chime-pulse',
           },
           {
             level: 35,
-            moveId: 'quick-step',
+            moveId: 'geode-glint',
           },
           {
             level: 42,
-            moveId: 'clod-hurl',
+            moveId: 'quick-step',
           },
           {
             level: 50,
@@ -130,7 +130,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'alloy-lash',
           },
           {
             level: 88,
@@ -150,15 +150,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'bedrock-pulse',
-          },
-          {
-            level: 158,
             moveId: 'crushing-hug',
           },
           {
+            level: 158,
+            moveId: 'crystal-ray',
+          },
+          {
             level: 175,
-            moveId: 'quicksand-trap',
+            moveId: 'plate-up',
           },
           {
             level: 193,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'bulwark-plating',
           },
           {
             level: 275,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'landslip-barrage',
+            moveId: 'anvil-drop',
           },
           {
             level: 373,
@@ -198,11 +198,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'core-eruption',
+            moveId: 'coilgun-blast',
           },
           {
             level: 430,
-            moveId: 'tectonic-crush',
+            moveId: 'landslip-barrage',
           },
           {
             level: 460,
@@ -211,38 +211,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'sly-nip',
-          'dig-in',
+          'burnish',
           'shoulder-bump',
           'sneer',
-          'mud-fling',
+          'pebble-shot',
           'stare-down',
           'cheap-shot',
           'shade-swipe',
-          'dust-spiral',
+          'chime-pulse',
+          'geode-glint',
           'quick-step',
-          'clod-hurl',
           'goad',
           'gloom-pulse',
           'rolling-charge',
-          'boulder-roll',
+          'alloy-lash',
           'steady-breath',
           'ambush-maul',
           'umbral-wave',
           'crag-crash',
-          'bedrock-pulse',
           'crushing-hug',
-          'quicksand-trap',
+          'crystal-ray',
+          'plate-up',
           'dark-scheme',
           'eclipse-rend',
           'all-in-rush',
-          'jagged-ground',
+          'bulwark-plating',
           'bracing-stance',
           'grim-reckoning',
           'midnight-requiem',
-          'landslip-barrage',
+          'anvil-drop',
           'titan-press',
-          'core-eruption',
-          'tectonic-crush',
+          'coilgun-blast',
+          'landslip-barrage',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound'],

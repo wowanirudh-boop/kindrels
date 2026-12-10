@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -87,7 +87,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'thorn-flick',
+            moveId: 'sly-nip',
           },
           {
             level: 9,
@@ -103,7 +103,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 29,
@@ -123,7 +123,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'bramble-swipe',
+            moveId: 'gloom-pulse',
           },
           {
             level: 67,
@@ -139,11 +139,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'blaze-rush',
           },
           {
             level: 113,
-            moveId: 'blaze-rush',
+            moveId: 'crushing-hug',
           },
           {
             level: 127,
@@ -151,35 +151,35 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'crushing-hug',
+            moveId: 'echo-burst',
           },
           {
             level: 158,
-            moveId: 'furnace-breath',
+            moveId: 'ambush-maul',
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'furnace-breath',
           },
           {
             level: 193,
-            moveId: 'bracing-stance',
-          },
-          {
-            level: 212,
             moveId: 'all-in-rush',
           },
           {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
             level: 232,
-            moveId: 'jagged-ground',
+            moveId: 'eclipse-rend',
           },
           {
             level: 253,
-            moveId: 'magma-surge',
+            moveId: 'sun-call',
           },
           {
             level: 275,
-            moveId: 'radiant-rush',
+            moveId: 'mountain-breaker',
           },
           {
             level: 298,
@@ -195,56 +195,56 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'sun-call',
-          },
-          {
-            level: 400,
-            moveId: 'daystar-smite',
-          },
-          {
-            level: 430,
             moveId: 'grand-clamour',
           },
           {
-            level: 460,
+            level: 400,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 430,
             moveId: 'pyre-burst',
+          },
+          {
+            level: 460,
+            moveId: 'tectonic-crush',
           },
         ],
         movePlan: [
           'shoulder-bump',
-          'dig-in',
+          'battle-cry',
           'cinder-flick',
-          'thorn-flick',
+          'sly-nip',
           'kindle',
           'stare-down',
           'hot-paw',
-          'clod-hurl',
+          'cheap-shot',
           'quick-step',
           'dust-spiral',
           'ash-cloud',
           'rolling-charge',
-          'bramble-swipe',
+          'gloom-pulse',
           'searing-brand',
           'furrow-charge',
           'steady-breath',
-          'echo-burst',
           'blaze-rush',
-          'bedrock-pulse',
           'crushing-hug',
+          'bedrock-pulse',
+          'echo-burst',
+          'ambush-maul',
           'furnace-breath',
-          'fault-line',
-          'bracing-stance',
           'all-in-rush',
-          'jagged-ground',
-          'magma-surge',
-          'radiant-rush',
+          'bracing-stance',
+          'eclipse-rend',
+          'sun-call',
+          'mountain-breaker',
           'kiln-crash',
           'titan-press',
           'core-eruption',
-          'sun-call',
-          'daystar-smite',
           'grand-clamour',
+          'grim-reckoning',
           'pyre-burst',
+          'tectonic-crush',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'sound', 'weather'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -320,7 +320,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'thorn-flick',
+            moveId: 'sly-nip',
           },
           {
             level: 9,
@@ -336,7 +336,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 29,
@@ -356,7 +356,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'bramble-swipe',
+            moveId: 'gloom-pulse',
           },
           {
             level: 67,
@@ -372,11 +372,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'blaze-rush',
           },
           {
             level: 113,
-            moveId: 'blaze-rush',
+            moveId: 'crushing-hug',
           },
           {
             level: 127,
@@ -384,35 +384,35 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'crushing-hug',
+            moveId: 'echo-burst',
           },
           {
             level: 158,
-            moveId: 'furnace-breath',
+            moveId: 'ambush-maul',
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'furnace-breath',
           },
           {
             level: 193,
-            moveId: 'bracing-stance',
-          },
-          {
-            level: 212,
             moveId: 'all-in-rush',
           },
           {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
             level: 232,
-            moveId: 'jagged-ground',
+            moveId: 'eclipse-rend',
           },
           {
             level: 253,
-            moveId: 'magma-surge',
+            moveId: 'sun-call',
           },
           {
             level: 275,
-            moveId: 'radiant-rush',
+            moveId: 'mountain-breaker',
           },
           {
             level: 298,
@@ -428,56 +428,56 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'sun-call',
-          },
-          {
-            level: 400,
-            moveId: 'daystar-smite',
-          },
-          {
-            level: 430,
             moveId: 'grand-clamour',
           },
           {
-            level: 460,
+            level: 400,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 430,
             moveId: 'pyre-burst',
+          },
+          {
+            level: 460,
+            moveId: 'tectonic-crush',
           },
         ],
         movePlan: [
           'shoulder-bump',
-          'dig-in',
+          'battle-cry',
           'cinder-flick',
-          'thorn-flick',
+          'sly-nip',
           'kindle',
           'stare-down',
           'hot-paw',
-          'clod-hurl',
+          'cheap-shot',
           'quick-step',
           'dust-spiral',
           'ash-cloud',
           'rolling-charge',
-          'bramble-swipe',
+          'gloom-pulse',
           'searing-brand',
           'furrow-charge',
           'steady-breath',
-          'echo-burst',
           'blaze-rush',
-          'bedrock-pulse',
           'crushing-hug',
+          'bedrock-pulse',
+          'echo-burst',
+          'ambush-maul',
           'furnace-breath',
-          'fault-line',
-          'bracing-stance',
           'all-in-rush',
-          'jagged-ground',
-          'magma-surge',
-          'radiant-rush',
+          'bracing-stance',
+          'eclipse-rend',
+          'sun-call',
+          'mountain-breaker',
           'kiln-crash',
           'titan-press',
           'core-eruption',
-          'sun-call',
-          'daystar-smite',
           'grand-clamour',
+          'grim-reckoning',
           'pyre-burst',
+          'tectonic-crush',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'sound', 'weather'],
         evolutions: [
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -553,7 +553,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'thorn-flick',
+            moveId: 'sly-nip',
           },
           {
             level: 9,
@@ -569,7 +569,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 29,
@@ -589,7 +589,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'bramble-swipe',
+            moveId: 'gloom-pulse',
           },
           {
             level: 67,
@@ -605,11 +605,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'blaze-rush',
           },
           {
             level: 113,
-            moveId: 'blaze-rush',
+            moveId: 'crushing-hug',
           },
           {
             level: 127,
@@ -617,35 +617,35 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'crushing-hug',
+            moveId: 'echo-burst',
           },
           {
             level: 158,
-            moveId: 'furnace-breath',
+            moveId: 'ambush-maul',
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'furnace-breath',
           },
           {
             level: 193,
-            moveId: 'bracing-stance',
-          },
-          {
-            level: 212,
             moveId: 'all-in-rush',
           },
           {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
             level: 232,
-            moveId: 'jagged-ground',
+            moveId: 'eclipse-rend',
           },
           {
             level: 253,
-            moveId: 'magma-surge',
+            moveId: 'sun-call',
           },
           {
             level: 275,
-            moveId: 'radiant-rush',
+            moveId: 'mountain-breaker',
           },
           {
             level: 298,
@@ -661,56 +661,56 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'sun-call',
-          },
-          {
-            level: 400,
-            moveId: 'daystar-smite',
-          },
-          {
-            level: 430,
             moveId: 'grand-clamour',
           },
           {
-            level: 460,
+            level: 400,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 430,
             moveId: 'pyre-burst',
+          },
+          {
+            level: 460,
+            moveId: 'tectonic-crush',
           },
         ],
         movePlan: [
           'shoulder-bump',
-          'dig-in',
+          'battle-cry',
           'cinder-flick',
-          'thorn-flick',
+          'sly-nip',
           'kindle',
           'stare-down',
           'hot-paw',
-          'clod-hurl',
+          'cheap-shot',
           'quick-step',
           'dust-spiral',
           'ash-cloud',
           'rolling-charge',
-          'bramble-swipe',
+          'gloom-pulse',
           'searing-brand',
           'furrow-charge',
           'steady-breath',
-          'echo-burst',
           'blaze-rush',
-          'bedrock-pulse',
           'crushing-hug',
+          'bedrock-pulse',
+          'echo-burst',
+          'ambush-maul',
           'furnace-breath',
-          'fault-line',
-          'bracing-stance',
           'all-in-rush',
-          'jagged-ground',
-          'magma-surge',
-          'radiant-rush',
+          'bracing-stance',
+          'eclipse-rend',
+          'sun-call',
+          'mountain-breaker',
           'kiln-crash',
           'titan-press',
           'core-eruption',
-          'sun-call',
-          'daystar-smite',
           'grand-clamour',
+          'grim-reckoning',
           'pyre-burst',
+          'tectonic-crush',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'sound', 'weather'],
         evolutions: [],

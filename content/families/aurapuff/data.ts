@@ -34,10 +34,10 @@ export const FAMILY = defineFamily(
         base: {
           hp: 75,
           atk: 85,
-          def: 66,
+          def: 67,
           spa: 129,
           spd: 92,
-          spe: 86,
+          spe: 85,
         },
         anatomy: ['fins', 'floating', 'jaws', 'tail'],
         captureResistance: 55,
@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'orbit-shift',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
@@ -106,15 +106,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'dust-spiral',
-          },
-          {
-            level: 35,
             moveId: 'gravity-tug',
           },
           {
-            level: 42,
+            level: 35,
             moveId: 'hold-fast',
+          },
+          {
+            level: 42,
+            moveId: 'undertow',
           },
           {
             level: 50,
@@ -130,11 +130,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'quicksand-trap',
+            moveId: 'rain-chant',
           },
           {
             level: 88,
-            moveId: 'ecliptic-swing',
+            moveId: 'breaker-slam',
           },
           {
             level: 100,
@@ -150,7 +150,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'bedrock-pulse',
+            moveId: 'deluge-beam',
           },
           {
             level: 158,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
@@ -202,7 +202,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'jagged-ground',
+            moveId: 'starfall-rite',
           },
           {
             level: 460,
@@ -211,25 +211,25 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'glimmer',
-          'dig-in',
+          'orbit-shift',
           'shoulder-bump',
           'gentle-glow',
-          'mud-fling',
+          'spray-shot',
           'stare-down',
           'prism-dart',
           'halo-strike',
-          'dust-spiral',
           'gravity-tug',
           'hold-fast',
+          'undertow',
           'gleam-lance',
           'radiant-mend',
           'rolling-charge',
-          'quicksand-trap',
-          'ecliptic-swing',
+          'rain-chant',
+          'breaker-slam',
           'dawn-ray',
           'silver-mist',
           'echo-burst',
-          'bedrock-pulse',
+          'deluge-beam',
           'nebula-ray',
           'crushing-hug',
           'lumen-ward',
@@ -239,10 +239,10 @@ export const FAMILY = defineFamily(
           'all-in-rush',
           'zenith-radiance',
           'daystar-smite',
-          'core-eruption',
+          'abyss-geyser',
           'grand-clamour',
           'nova-collapse',
-          'jagged-ground',
+          'starfall-rite',
           'titan-press',
         ],
         teachable: ['beam', 'bite', 'contact', 'guard', 'heal', 'sound'],

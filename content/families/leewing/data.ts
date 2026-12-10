@@ -78,19 +78,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'frost-nip',
-          },
-          {
-            level: 1,
-            moveId: 'breeze-cut',
-          },
-          {
-            level: 5,
             moveId: 'shoulder-bump',
           },
           {
+            level: 1,
+            moveId: 'glimmer',
+          },
+          {
+            level: 5,
+            moveId: 'breeze-cut',
+          },
+          {
             level: 9,
-            moveId: 'biting-chill',
+            moveId: 'gentle-glow',
           },
           {
             level: 13,
@@ -106,7 +106,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'glacier-glide',
+            moveId: 'current-ram',
           },
           {
             level: 35,
@@ -114,7 +114,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'rubble-toss',
+            moveId: 'halo-strike',
           },
           {
             level: 50,
@@ -130,7 +130,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crag-crash',
+            moveId: 'silver-mist',
           },
           {
             level: 142,
@@ -154,19 +154,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'crystal-ray',
+            moveId: 'gleam-lance',
           },
           {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'dawn-ray',
           },
           {
             level: 193,
-            moveId: 'gale-call',
+            moveId: 'skyfall-strike',
           },
           {
             level: 212,
-            moveId: 'skyfall-strike',
+            moveId: 'gale-call',
           },
           {
             level: 232,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'radiant-rush',
           },
           {
             level: 275,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'daystar-smite',
           },
           {
             level: 373,
@@ -198,11 +198,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'whiteout',
+            moveId: 'lumen-ward',
           },
           {
             level: 430,
-            moveId: 'landslip-barrage',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 460,
@@ -211,38 +211,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'buffeting-wind',
-          'frost-nip',
-          'breeze-cut',
           'shoulder-bump',
-          'biting-chill',
+          'glimmer',
+          'breeze-cut',
+          'gentle-glow',
           'stare-down',
           'swoop',
           'whistling-wind',
-          'glacier-glide',
+          'current-ram',
           'quick-step',
-          'rubble-toss',
+          'halo-strike',
           'favouring-wind',
           'gale-slice',
           'rolling-charge',
-          'boulder-roll',
+          'breaker-slam',
           'steady-breath',
           'talon-dive',
           'vortex-lance',
-          'crag-crash',
+          'silver-mist',
           'crushing-hug',
-          'crystal-ray',
-          'frost-armour',
-          'gale-call',
+          'gleam-lance',
+          'dawn-ray',
           'skyfall-strike',
+          'gale-call',
           'all-in-rush',
-          'crystal-ward',
+          'radiant-rush',
           'bracing-stance',
           'zenith-plunge',
           'jetstream-burst',
-          'glacier-drop',
+          'daystar-smite',
           'titan-press',
-          'whiteout',
-          'landslip-barrage',
+          'lumen-ward',
+          'maelstrom-crush',
           'grand-clamour',
         ],
         teachable: [

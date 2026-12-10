@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -94,7 +94,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'rivet-tap',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -110,7 +110,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'gear-grind',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -126,19 +126,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rain-chant',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
-            moveId: 'alloy-lash',
-          },
-          {
-            level: 88,
             moveId: 'breaker-slam',
           },
           {
+            level: 88,
+            moveId: 'rain-chant',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'forge-hammer',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -158,7 +158,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'favouring-wind',
           },
           {
             level: 193,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'bulwark-plating',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -194,7 +194,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'anvil-drop',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -202,7 +202,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'zenith-plunge',
           },
           {
             level: 460,
@@ -211,38 +211,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'frost-nip',
-          'battle-cry',
+          'buffeting-wind',
           'spray-shot',
           'shoulder-bump',
           'biting-chill',
-          'rivet-tap',
+          'sly-nip',
           'current-ram',
           'hold-fast',
           'rime-dart',
-          'gear-grind',
+          'cheap-shot',
           'glacier-glide',
           'frost-armour',
           'rolling-charge',
-          'rain-chant',
-          'alloy-lash',
+          'gale-slice',
           'breaker-slam',
-          'echo-burst',
+          'rain-chant',
+          'crushing-hug',
           'deluge-beam',
-          'forge-hammer',
+          'ambush-maul',
           'fin-blade',
           'frost-lance',
-          'iron-stance',
+          'favouring-wind',
           'crystal-ward',
           'all-in-rush',
           'riptide-rush',
-          'bulwark-plating',
+          'dark-scheme',
           'cold-snap',
           'titan-press',
           'glacier-drop',
           'abyss-geyser',
-          'anvil-drop',
+          'grim-reckoning',
           'tidal-mend',
-          'vanguard-smash',
+          'zenith-plunge',
           'maelstrom-crush',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'heal', 'sound', 'weather'],

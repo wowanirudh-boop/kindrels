@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'buffeting-wind',
+            moveId: 'granite-set',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'breeze-cut',
+            moveId: 'pebble-shot',
           },
           {
             level: 13,
@@ -99,15 +99,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'sweep-kick',
-          },
-          {
-            level: 23,
             moveId: 'inner-force',
           },
           {
+            level: 23,
+            moveId: 'sweep-kick',
+          },
+          {
             level: 29,
-            moveId: 'rubble-toss',
+            moveId: 'geode-glint',
           },
           {
             level: 35,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'swoop',
+            moveId: 'cheap-shot',
           },
           {
             level: 50,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'gale-slice',
+            moveId: 'gloom-pulse',
           },
           {
             level: 88,
@@ -151,11 +151,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'crag-crash',
+            moveId: 'ambush-maul',
           },
           {
             level: 158,
-            moveId: 'vortex-lance',
+            moveId: 'umbral-wave',
           },
           {
             level: 175,
@@ -171,7 +171,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'gale-call',
+            moveId: 'dark-scheme',
           },
           {
             level: 253,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'landslip-barrage',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'zenith-plunge',
+            moveId: 'landslip-barrage',
           },
           {
             level: 460,
@@ -212,38 +212,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'snap-jab',
-          'buffeting-wind',
+          'granite-set',
           'shoulder-bump',
           'battle-cry',
-          'breeze-cut',
+          'pebble-shot',
           'stare-down',
-          'sweep-kick',
           'inner-force',
-          'rubble-toss',
+          'sweep-kick',
+          'geode-glint',
           'quick-step',
-          'swoop',
+          'cheap-shot',
           'iron-stance',
           'rising-knee',
           'steady-breath',
-          'gale-slice',
+          'gloom-pulse',
           'rolling-charge',
           'guard-breaker',
           'crystal-ray',
           'crushing-hug',
-          'crag-crash',
-          'vortex-lance',
+          'ambush-maul',
+          'umbral-wave',
           'echo-burst',
           'second-wind',
           'mountain-breaker',
-          'gale-call',
+          'dark-scheme',
           'all-in-rush',
           'sand-call',
           'vanguard-smash',
           'spirit-cannon',
           'titan-press',
-          'landslip-barrage',
+          'grim-reckoning',
           'bracing-stance',
-          'zenith-plunge',
+          'landslip-barrage',
           'grand-clamour',
         ],
         teachable: ['charge', 'contact', 'guard', 'recoil'],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'buffeting-wind',
+            moveId: 'granite-set',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'breeze-cut',
+            moveId: 'pebble-shot',
           },
           {
             level: 13,
@@ -332,15 +332,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'sweep-kick',
-          },
-          {
-            level: 23,
             moveId: 'inner-force',
           },
           {
+            level: 23,
+            moveId: 'sweep-kick',
+          },
+          {
             level: 29,
-            moveId: 'rubble-toss',
+            moveId: 'geode-glint',
           },
           {
             level: 35,
@@ -348,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'swoop',
+            moveId: 'cheap-shot',
           },
           {
             level: 50,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'gale-slice',
+            moveId: 'gloom-pulse',
           },
           {
             level: 88,
@@ -384,11 +384,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'crag-crash',
+            moveId: 'ambush-maul',
           },
           {
             level: 158,
-            moveId: 'vortex-lance',
+            moveId: 'umbral-wave',
           },
           {
             level: 175,
@@ -404,7 +404,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'gale-call',
+            moveId: 'dark-scheme',
           },
           {
             level: 253,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'landslip-barrage',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -436,7 +436,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'zenith-plunge',
+            moveId: 'landslip-barrage',
           },
           {
             level: 460,
@@ -445,38 +445,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'snap-jab',
-          'buffeting-wind',
+          'granite-set',
           'shoulder-bump',
           'battle-cry',
-          'breeze-cut',
+          'pebble-shot',
           'stare-down',
-          'sweep-kick',
           'inner-force',
-          'rubble-toss',
+          'sweep-kick',
+          'geode-glint',
           'quick-step',
-          'swoop',
+          'cheap-shot',
           'iron-stance',
           'rising-knee',
           'steady-breath',
-          'gale-slice',
+          'gloom-pulse',
           'rolling-charge',
           'guard-breaker',
           'crystal-ray',
           'crushing-hug',
-          'crag-crash',
-          'vortex-lance',
+          'ambush-maul',
+          'umbral-wave',
           'echo-burst',
           'second-wind',
           'mountain-breaker',
-          'gale-call',
+          'dark-scheme',
           'all-in-rush',
           'sand-call',
           'vanguard-smash',
           'spirit-cannon',
           'titan-press',
-          'landslip-barrage',
+          'grim-reckoning',
           'bracing-stance',
-          'zenith-plunge',
+          'landslip-barrage',
           'grand-clamour',
         ],
         teachable: ['charge', 'contact', 'guard', 'recoil'],
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'buffeting-wind',
+            moveId: 'granite-set',
           },
           {
             level: 1,
@@ -557,7 +557,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'breeze-cut',
+            moveId: 'pebble-shot',
           },
           {
             level: 13,
@@ -565,15 +565,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'sweep-kick',
-          },
-          {
-            level: 23,
             moveId: 'inner-force',
           },
           {
+            level: 23,
+            moveId: 'sweep-kick',
+          },
+          {
             level: 29,
-            moveId: 'rubble-toss',
+            moveId: 'geode-glint',
           },
           {
             level: 35,
@@ -581,7 +581,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'swoop',
+            moveId: 'cheap-shot',
           },
           {
             level: 50,
@@ -597,7 +597,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'gale-slice',
+            moveId: 'gloom-pulse',
           },
           {
             level: 88,
@@ -617,11 +617,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'crag-crash',
+            moveId: 'ambush-maul',
           },
           {
             level: 158,
-            moveId: 'vortex-lance',
+            moveId: 'umbral-wave',
           },
           {
             level: 175,
@@ -637,7 +637,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'gale-call',
+            moveId: 'dark-scheme',
           },
           {
             level: 253,
@@ -661,7 +661,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'landslip-barrage',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -669,7 +669,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'zenith-plunge',
+            moveId: 'landslip-barrage',
           },
           {
             level: 460,
@@ -678,38 +678,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'snap-jab',
-          'buffeting-wind',
+          'granite-set',
           'shoulder-bump',
           'battle-cry',
-          'breeze-cut',
+          'pebble-shot',
           'stare-down',
-          'sweep-kick',
           'inner-force',
-          'rubble-toss',
+          'sweep-kick',
+          'geode-glint',
           'quick-step',
-          'swoop',
+          'cheap-shot',
           'iron-stance',
           'rising-knee',
           'steady-breath',
-          'gale-slice',
+          'gloom-pulse',
           'rolling-charge',
           'guard-breaker',
           'crystal-ray',
           'crushing-hug',
-          'crag-crash',
-          'vortex-lance',
+          'ambush-maul',
+          'umbral-wave',
           'echo-burst',
           'second-wind',
           'mountain-breaker',
-          'gale-call',
+          'dark-scheme',
           'all-in-rush',
           'sand-call',
           'vanguard-smash',
           'spirit-cannon',
           'titan-press',
-          'landslip-barrage',
+          'grim-reckoning',
           'bracing-stance',
-          'zenith-plunge',
+          'landslip-barrage',
           'grand-clamour',
         ],
         teachable: ['charge', 'contact', 'guard', 'recoil'],

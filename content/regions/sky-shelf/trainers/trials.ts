@@ -19,8 +19,8 @@ export const SKY_SHELF_TRIAL_STARSTONE: TrainerDef = trainer({
   storyPos: 120,
   aiProfile: 'defensive',
   members: [
-    kitted('tektibun', ['starfall-rite', 'nebula-ray', 'furnace-breath', 'quick-step']),
-    kitted('pebblume', ['nebula-ray', 'dawn-ray', 'crystal-ray', 'radiant-mend']),
+    kitted('tektibun', ['star-alignment', 'nebula-ray', 'furnace-breath', 'magma-surge']),
+    kitted('pebblume', ['nebula-ray', 'dawn-ray', 'vortex-lance', 'radiant-mend']),
   ],
   intro: 'The sky turns first. Count the turns while it falls.',
   defeat: 'You counted well. Five turns, and the sky clears.',
@@ -36,7 +36,7 @@ export const SKY_SHELF_TRIAL_UPDRAFT: TrainerDef = trainer({
   aiProfile: 'opportunist',
   members: [
     kitted('rushpip', ['favouring-wind', 'vortex-lance', 'talon-dive', 'hold-fast']),
-    kitted('peachflit', ['vortex-lance', 'talon-dive', 'echo-burst', 'glacier-glide']),
+    kitted('peachflit', ['vortex-lance', 'talon-dive', 'arc-lance', 'jolt-dash']),
   ],
   intro: 'The gate opens with the gust. Can you move before my wind?',
   defeat: 'A quick strike beats a fast wind. Remember that up there.',
@@ -68,7 +68,9 @@ export const SKY_SHELF_TRIAL_TWINSTEP: TrainerDef = trainer({
   aiProfile: 'comboSpecialist',
   members: [
     kitted('plasmeda', ['storm-call', 'arc-lance', 'jolt-dash', 'hold-fast']),
-    kitted('rheokit', ['coil-lash', 'horncrest-charge', 'jolt-dash', 'deluge-beam'], { form: 'rheostorm' }),
+    kitted('rheokit', ['coil-lash', 'horncrest-charge', 'jolt-dash', 'furnace-breath'], {
+      form: 'rheostorm',
+    }),
   ],
   intro: 'One of us sets the storm, the other rides it. Break us up if you can.',
   defeat: 'You split us. Do that to Marit and she will smile.',
@@ -83,8 +85,8 @@ export const SKY_SHELF_TRIAL_WYRMREST: TrainerDef = trainer({
   storyPos: 780,
   aiProfile: 'counterSpecialist',
   members: [
-    kitted('lindhelm', ['horncrest-charge', 'forge-hammer', 'frost-lance', 'glacier-glide']),
-    kitted('jaspling', ['skyrend-dive', 'ambush-maul', 'crag-crash', 'quick-step'], { form: 'jaspermaw' }),
+    kitted('lindhelm', ['horncrest-charge', 'forge-hammer', 'ancestral-blast', 'quick-step']),
+    kitted('jaspling', ['skyrend-dive', 'ambush-maul', 'crushing-hug', 'quick-step'], { form: 'jaspermaw' }),
   ],
   intro: 'I step to the door you look at. Look at both.',
   defeat: 'You hit the pair, not the one. Wyn will see that.',

@@ -19,21 +19,15 @@ import { canUse } from '../../../src/engine/progression/library/library';
 import { coverageIssues } from '../../../tools/balance/static';
 import { poolOf } from '../../../tools/balance/teams';
 
+// Shrunk from 16 to 9 on claude/thematic-learnsets (2026-12-10, owner-approved).
 const EXCEPTIONS = [
-  'bitternight',
   'bladehawker',
-  'boughkin',
-  'boughnose',
-  'drimelash',
   'impshade',
-  'irnscute',
   'kavelurk',
   'micaglide',
   'noxdread',
   'oozecrust',
   'tarwarden',
-  'usnigrove',
-  'veerspire',
   'voidcradle',
   'xylonip',
 ];

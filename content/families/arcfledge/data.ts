@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'granite-set',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'stardust-flick',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'geode-glint',
+            moveId: 'gravity-tug',
           },
           {
             level: 42,
@@ -123,11 +123,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'steady-breath',
+            moveId: 'gale-slice',
           },
           {
             level: 67,
-            moveId: 'gravity-tug',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crystal-ray',
+            moveId: 'nebula-ray',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'nebula-ray',
+            moveId: 'vortex-lance',
           },
           {
             level: 193,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'nova-collapse',
+            moveId: 'jetstream-burst',
           },
           {
             level: 373,
@@ -203,36 +203,36 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'titan-press',
+            moveId: 'nova-collapse',
           },
           {
             level: 460,
-            moveId: 'lumen-ward',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
           'glimmer',
-          'granite-set',
+          'buffeting-wind',
           'static-nip',
           'stare-down',
-          'stardust-flick',
+          'breeze-cut',
           'gentle-glow',
           'prism-dart',
           'spark-arc',
           'quick-step',
-          'geode-glint',
+          'gravity-tug',
           'halo-strike',
           'numbing-pulse',
+          'gale-slice',
           'steady-breath',
-          'gravity-tug',
           'gleam-lance',
           'radiant-mend',
           'echo-burst',
           'arc-lance',
-          'crystal-ray',
+          'nebula-ray',
           'dawn-ray',
           'silver-mist',
-          'nebula-ray',
+          'vortex-lance',
           'radiant-rush',
           'bracing-stance',
           'pulsar-burst',
@@ -240,11 +240,11 @@ export const FAMILY = defineFamily(
           'charged-field',
           'grand-clamour',
           'tempest-arc',
-          'nova-collapse',
+          'jetstream-burst',
           'zenith-radiance',
           'daystar-smite',
+          'nova-collapse',
           'titan-press',
-          'lumen-ward',
         ],
         teachable: [
           'beam',
@@ -325,7 +325,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'granite-set',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -337,7 +337,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'stardust-flick',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -357,7 +357,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'geode-glint',
+            moveId: 'gravity-tug',
           },
           {
             level: 42,
@@ -369,11 +369,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'steady-breath',
+            moveId: 'gale-slice',
           },
           {
             level: 67,
-            moveId: 'gravity-tug',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
@@ -393,7 +393,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crystal-ray',
+            moveId: 'nebula-ray',
           },
           {
             level: 142,
@@ -405,7 +405,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'nebula-ray',
+            moveId: 'vortex-lance',
           },
           {
             level: 193,
@@ -437,7 +437,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'nova-collapse',
+            moveId: 'jetstream-burst',
           },
           {
             level: 373,
@@ -449,36 +449,36 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'titan-press',
+            moveId: 'nova-collapse',
           },
           {
             level: 460,
-            moveId: 'lumen-ward',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
           'glimmer',
-          'granite-set',
+          'buffeting-wind',
           'static-nip',
           'stare-down',
-          'stardust-flick',
+          'breeze-cut',
           'gentle-glow',
           'prism-dart',
           'spark-arc',
           'quick-step',
-          'geode-glint',
+          'gravity-tug',
           'halo-strike',
           'numbing-pulse',
+          'gale-slice',
           'steady-breath',
-          'gravity-tug',
           'gleam-lance',
           'radiant-mend',
           'echo-burst',
           'arc-lance',
-          'crystal-ray',
+          'nebula-ray',
           'dawn-ray',
           'silver-mist',
-          'nebula-ray',
+          'vortex-lance',
           'radiant-rush',
           'bracing-stance',
           'pulsar-burst',
@@ -486,11 +486,11 @@ export const FAMILY = defineFamily(
           'charged-field',
           'grand-clamour',
           'tempest-arc',
-          'nova-collapse',
+          'jetstream-burst',
           'zenith-radiance',
           'daystar-smite',
+          'nova-collapse',
           'titan-press',
-          'lumen-ward',
         ],
         teachable: [
           'beam',

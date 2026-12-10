@@ -33,11 +33,11 @@ export const FAMILY = defineFamily(
         types: ['poison', 'electric'],
         base: {
           hp: 75,
-          atk: 86,
+          atk: 85,
           def: 82,
           spa: 102,
           spd: 86,
-          spe: 88,
+          spe: 89,
         },
         anatomy: ['legs', 'jaws'],
         captureResistance: 55,
@@ -78,23 +78,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'mud-fling',
+            moveId: 'mandible-nip',
           },
           {
             level: 1,
-            moveId: 'static-nip',
+            moveId: 'static-hum',
           },
           {
             level: 5,
-            moveId: 'stare-down',
+            moveId: 'shoulder-bump',
           },
           {
             level: 9,
-            moveId: 'venom-prick',
+            moveId: 'static-nip',
           },
           {
             level: 13,
-            moveId: 'battle-cry',
+            moveId: 'silk-snare',
           },
           {
             level: 18,
@@ -106,7 +106,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'dust-spiral',
+            moveId: 'chitter',
           },
           {
             level: 35,
@@ -122,11 +122,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'steady-breath',
+            moveId: 'gloom-pulse',
           },
           {
             level: 67,
-            moveId: 'inner-force',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
@@ -134,51 +134,51 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'rolling-charge',
+            moveId: 'venom-dose',
           },
           {
             level: 100,
-            moveId: 'arc-lance',
-          },
-          {
-            level: 113,
-            moveId: 'blight-pulse',
-          },
-          {
-            level: 127,
-            moveId: 'bedrock-pulse',
-          },
-          {
-            level: 142,
-            moveId: 'corroding-claw',
-          },
-          {
-            level: 158,
             moveId: 'echo-burst',
           },
           {
+            level: 113,
+            moveId: 'arc-lance',
+          },
+          {
+            level: 127,
+            moveId: 'drone-wave',
+          },
+          {
+            level: 142,
+            moveId: 'blight-pulse',
+          },
+          {
+            level: 158,
+            moveId: 'umbral-wave',
+          },
+          {
             level: 175,
-            moveId: 'storm-call',
+            moveId: 'corroding-claw',
           },
           {
             level: 193,
-            moveId: 'jagged-ground',
-          },
-          {
-            level: 212,
-            moveId: 'rot-crush',
-          },
-          {
-            level: 232,
             moveId: 'charged-field',
           },
           {
+            level: 212,
+            moveId: 'locust-storm',
+          },
+          {
+            level: 232,
+            moveId: 'all-in-rush',
+          },
+          {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'purge-draught',
           },
           {
             level: 275,
-            moveId: 'purge-draught',
+            moveId: 'rot-crush',
           },
           {
             level: 298,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 373,
@@ -198,7 +198,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'midnight-requiem',
           },
           {
             level: 430,
@@ -206,44 +206,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'bracing-stance',
           },
         ],
         movePlan: [
           'foul-mist',
-          'mud-fling',
+          'mandible-nip',
+          'static-hum',
+          'shoulder-bump',
           'static-nip',
-          'stare-down',
-          'venom-prick',
-          'battle-cry',
+          'silk-snare',
           'bile-spit',
           'spark-arc',
-          'dust-spiral',
+          'chitter',
           'hold-fast',
           'gall-strike',
           'miasma-wave',
+          'gloom-pulse',
           'steady-breath',
-          'inner-force',
           'numbing-pulse',
-          'rolling-charge',
-          'arc-lance',
-          'blight-pulse',
-          'bedrock-pulse',
-          'corroding-claw',
+          'venom-dose',
           'echo-burst',
-          'storm-call',
-          'jagged-ground',
-          'rot-crush',
+          'arc-lance',
+          'drone-wave',
+          'blight-pulse',
+          'umbral-wave',
+          'corroding-claw',
           'charged-field',
-          'mountain-breaker',
+          'locust-storm',
+          'all-in-rush',
           'purge-draught',
+          'rot-crush',
           'grand-clamour',
           'tempest-arc',
-          'core-eruption',
+          'chrysalis-flare',
           'venom-deluge',
-          'spirit-cannon',
+          'midnight-requiem',
           'acid-maw',
-          'titan-press',
+          'bracing-stance',
         ],
         teachable: [
           'beam',

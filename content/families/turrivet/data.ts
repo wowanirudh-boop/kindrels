@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'pebble-shot',
           },
           {
             level: 13,
@@ -98,15 +98,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'gear-grind',
-          },
-          {
-            level: 23,
             moveId: 'chime-pulse',
           },
           {
+            level: 23,
+            moveId: 'gear-grind',
+          },
+          {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'geode-glint',
           },
           {
             level: 35,
@@ -114,7 +114,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'rubble-toss',
           },
           {
             level: 50,
@@ -126,11 +126,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'frost-armour',
+            moveId: 'iron-stance',
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'boulder-roll',
           },
           {
             level: 88,
@@ -150,11 +150,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'fault-line',
+            moveId: 'crag-crash',
           },
           {
             level: 158,
-            moveId: 'permafrost-maul',
+            moveId: 'guard-breaker',
           },
           {
             level: 175,
@@ -170,15 +170,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'cold-snap',
+            moveId: 'sand-call',
           },
           {
             level: 253,
-            moveId: 'bracing-stance',
+            moveId: 'all-in-rush',
           },
           {
             level: 275,
-            moveId: 'tremor-stomp',
+            moveId: 'second-wind',
           },
           {
             level: 298,
@@ -194,7 +194,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'landslip-barrage',
           },
           {
             level: 400,
@@ -202,48 +202,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'crystal-ward',
+            moveId: 'spirit-cannon',
           },
           {
             level: 460,
-            moveId: 'tectonic-crush',
+            moveId: 'bracing-stance',
           },
         ],
         movePlan: [
           'rivet-tap',
-          'biting-chill',
+          'battle-cry',
           'shoulder-bump',
           'burnish',
-          'mud-fling',
+          'pebble-shot',
           'stare-down',
-          'gear-grind',
           'chime-pulse',
-          'clod-hurl',
+          'gear-grind',
+          'geode-glint',
           'quick-step',
-          'glacier-glide',
+          'rubble-toss',
           'plate-up',
           'rolling-charge',
-          'frost-armour',
-          'furrow-charge',
+          'iron-stance',
+          'boulder-roll',
           'steady-breath',
           'magnetic-lance',
           'forge-hammer',
           'echo-burst',
-          'fault-line',
-          'permafrost-maul',
+          'crag-crash',
+          'guard-breaker',
           'crushing-hug',
           'bulwark-plating',
           'piston-drive',
-          'cold-snap',
-          'bracing-stance',
-          'tremor-stomp',
+          'sand-call',
+          'all-in-rush',
+          'second-wind',
           'coilgun-blast',
           'anvil-drop',
           'grand-clamour',
-          'glacier-drop',
+          'landslip-barrage',
           'titan-press',
-          'crystal-ward',
-          'tectonic-crush',
+          'spirit-cannon',
+          'bracing-stance',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'recoil', 'sound'],
         evolutions: [],

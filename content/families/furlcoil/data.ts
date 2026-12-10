@@ -782,7 +782,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'granite-set',
           },
           {
             level: 1,
@@ -794,7 +794,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'pebble-shot',
           },
           {
             level: 13,
@@ -802,15 +802,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'gear-grind',
-          },
-          {
-            level: 23,
             moveId: 'chime-pulse',
           },
           {
+            level: 23,
+            moveId: 'gear-grind',
+          },
+          {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'geode-glint',
           },
           {
             level: 35,
@@ -818,7 +818,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'dust-spiral',
+            moveId: 'rubble-toss',
           },
           {
             level: 50,
@@ -830,31 +830,31 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'furrow-charge',
-          },
-          {
-            level: 77,
-            moveId: 'steady-breath',
-          },
-          {
-            level: 88,
             moveId: 'drowsy-pollen',
           },
           {
-            level: 100,
-            moveId: 'forge-hammer',
+            level: 77,
+            moveId: 'boulder-roll',
           },
           {
-            level: 113,
+            level: 88,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 100,
             moveId: 'magnetic-lance',
           },
           {
+            level: 113,
+            moveId: 'forge-hammer',
+          },
+          {
             level: 127,
-            moveId: 'crushing-hug',
+            moveId: 'echo-burst',
           },
           {
             level: 142,
-            moveId: 'fault-line',
+            moveId: 'crag-crash',
           },
           {
             level: 158,
@@ -862,7 +862,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 193,
@@ -874,27 +874,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'jagged-ground',
-          },
-          {
-            level: 253,
-            moveId: 'all-in-rush',
-          },
-          {
-            level: 275,
             moveId: 'verdant-siphon',
           },
           {
-            level: 298,
-            moveId: 'anvil-drop',
+            level: 253,
+            moveId: 'bracing-stance',
           },
           {
-            level: 322,
+            level: 275,
+            moveId: 'monolith-drop',
+          },
+          {
+            level: 298,
             moveId: 'coilgun-blast',
           },
           {
+            level: 322,
+            moveId: 'anvil-drop',
+          },
+          {
             level: 347,
-            moveId: 'titan-press',
+            moveId: 'grand-clamour',
           },
           {
             level: 373,
@@ -902,52 +902,52 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'bracing-stance',
+            moveId: 'titan-press',
           },
           {
             level: 430,
-            moveId: 'tectonic-crush',
+            moveId: 'sand-call',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'landslip-barrage',
           },
         ],
         movePlan: [
           'rivet-tap',
-          'dig-in',
+          'granite-set',
           'shoulder-bump',
           'burnish',
-          'mud-fling',
+          'pebble-shot',
           'stare-down',
-          'gear-grind',
           'chime-pulse',
-          'clod-hurl',
+          'gear-grind',
+          'geode-glint',
           'quick-step',
-          'dust-spiral',
+          'rubble-toss',
           'plate-up',
           'rolling-charge',
-          'furrow-charge',
-          'steady-breath',
           'drowsy-pollen',
-          'forge-hammer',
+          'boulder-roll',
+          'steady-breath',
           'magnetic-lance',
-          'crushing-hug',
-          'fault-line',
-          'timber-fall',
+          'forge-hammer',
           'echo-burst',
+          'crag-crash',
+          'timber-fall',
+          'crushing-hug',
           'bulwark-plating',
           'piston-drive',
-          'jagged-ground',
-          'all-in-rush',
           'verdant-siphon',
-          'anvil-drop',
-          'coilgun-blast',
-          'titan-press',
-          'ironbark-ram',
           'bracing-stance',
-          'tectonic-crush',
+          'monolith-drop',
+          'coilgun-blast',
+          'anvil-drop',
           'grand-clamour',
+          'ironbark-ram',
+          'titan-press',
+          'sand-call',
+          'landslip-barrage',
         ],
         teachable: ['contact', 'guard', 'hazard', 'recoil'],
         evolutions: [],

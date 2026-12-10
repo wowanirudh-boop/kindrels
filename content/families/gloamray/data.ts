@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'sly-nip',
           },
           {
             level: 13,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'dust-spiral',
+            moveId: 'whistling-wind',
           },
           {
             level: 35,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'whistling-wind',
+            moveId: 'cheap-shot',
           },
           {
             level: 50,
@@ -127,15 +127,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'rolling-charge',
           },
           {
             level: 100,
@@ -151,7 +151,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'bedrock-pulse',
+            moveId: 'umbral-wave',
           },
           {
             level: 158,
@@ -171,7 +171,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'gale-call',
+            moveId: 'dark-scheme',
           },
           {
             level: 253,
@@ -179,7 +179,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'skyfall-strike',
+            moveId: 'gale-call',
           },
           {
             level: 298,
@@ -195,11 +195,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'core-eruption',
+            moveId: 'jetstream-burst',
           },
           {
             level: 400,
-            moveId: 'jetstream-burst',
+            moveId: 'midnight-requiem',
           },
           {
             level: 430,
@@ -207,7 +207,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'jagged-ground',
+            moveId: 'grim-reckoning',
           },
         ],
         movePlan: [
@@ -215,36 +215,36 @@ export const FAMILY = defineFamily(
           'breeze-cut',
           'spectral-tap',
           'stare-down',
-          'mud-fling',
+          'sly-nip',
           'shoulder-bump',
           'wisp-bolt',
           'fade-out',
-          'dust-spiral',
-          'hold-fast',
           'whistling-wind',
+          'hold-fast',
+          'cheap-shot',
           'lingering-dread',
           'gale-slice',
-          'rolling-charge',
-          'furrow-charge',
+          'gloom-pulse',
           'steady-breath',
+          'rolling-charge',
           'soul-siphon',
           'wraith-raid',
           'echo-burst',
-          'bedrock-pulse',
+          'umbral-wave',
           'vortex-lance',
           'crushing-hug',
           'phantom-surge',
           'hollowing-gaze',
-          'gale-call',
+          'dark-scheme',
           'bracing-stance',
-          'skyfall-strike',
+          'gale-call',
           'wailing-tide',
           'spectre-crash',
           'grand-clamour',
-          'core-eruption',
           'jetstream-burst',
+          'midnight-requiem',
           'titan-press',
-          'jagged-ground',
+          'grim-reckoning',
         ],
         teachable: ['beam', 'contact', 'drain', 'guard', 'interrupt', 'priority'],
         evolutions: [
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'sly-nip',
           },
           {
             level: 13,
@@ -340,7 +340,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'dust-spiral',
+            moveId: 'whistling-wind',
           },
           {
             level: 35,
@@ -348,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'whistling-wind',
+            moveId: 'cheap-shot',
           },
           {
             level: 50,
@@ -360,15 +360,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'rolling-charge',
           },
           {
             level: 100,
@@ -384,7 +384,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'bedrock-pulse',
+            moveId: 'umbral-wave',
           },
           {
             level: 158,
@@ -404,7 +404,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'gale-call',
+            moveId: 'dark-scheme',
           },
           {
             level: 253,
@@ -412,7 +412,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'skyfall-strike',
+            moveId: 'gale-call',
           },
           {
             level: 298,
@@ -428,11 +428,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'core-eruption',
+            moveId: 'jetstream-burst',
           },
           {
             level: 400,
-            moveId: 'jetstream-burst',
+            moveId: 'midnight-requiem',
           },
           {
             level: 430,
@@ -440,7 +440,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'jagged-ground',
+            moveId: 'grim-reckoning',
           },
         ],
         movePlan: [
@@ -448,36 +448,36 @@ export const FAMILY = defineFamily(
           'breeze-cut',
           'spectral-tap',
           'stare-down',
-          'mud-fling',
+          'sly-nip',
           'shoulder-bump',
           'wisp-bolt',
           'fade-out',
-          'dust-spiral',
-          'hold-fast',
           'whistling-wind',
+          'hold-fast',
+          'cheap-shot',
           'lingering-dread',
           'gale-slice',
-          'rolling-charge',
-          'furrow-charge',
+          'gloom-pulse',
           'steady-breath',
+          'rolling-charge',
           'soul-siphon',
           'wraith-raid',
           'echo-burst',
-          'bedrock-pulse',
+          'umbral-wave',
           'vortex-lance',
           'crushing-hug',
           'phantom-surge',
           'hollowing-gaze',
-          'gale-call',
+          'dark-scheme',
           'bracing-stance',
-          'skyfall-strike',
+          'gale-call',
           'wailing-tide',
           'spectre-crash',
           'grand-clamour',
-          'core-eruption',
           'jetstream-burst',
+          'midnight-requiem',
           'titan-press',
-          'jagged-ground',
+          'grim-reckoning',
         ],
         teachable: ['beam', 'contact', 'drain', 'guard'],
         evolutions: [],

@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'gentle-glow',
+            moveId: 'kindle',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'glimmer',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'halo-strike',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -127,11 +127,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'swarm-signal',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'swarm-signal',
           },
           {
             level: 88,
@@ -143,15 +143,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'drone-wave',
+            moveId: 'forge-hammer',
           },
           {
             level: 127,
-            moveId: 'silver-mist',
+            moveId: 'blaze-rush',
           },
           {
             level: 142,
-            moveId: 'forge-hammer',
+            moveId: 'drone-wave',
           },
           {
             level: 158,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'crystal-ray',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'lumen-ward',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'daystar-smite',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'landslip-barrage',
+            moveId: 'kiln-crash',
           },
           {
             level: 460,
@@ -212,38 +212,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'mandible-nip',
-          'gentle-glow',
+          'kindle',
           'rivet-tap',
           'stare-down',
-          'glimmer',
+          'cinder-flick',
           'burnish',
           'gear-grind',
           'quick-step',
           'chime-pulse',
-          'halo-strike',
+          'cheap-shot',
           'swarm-darts',
           'plate-up',
           'rolling-charge',
+          'gloom-pulse',
           'swarm-signal',
-          'boulder-roll',
           'chitter',
           'crushing-hug',
-          'drone-wave',
-          'silver-mist',
           'forge-hammer',
+          'blaze-rush',
+          'drone-wave',
           'husk-breaker',
-          'crystal-ray',
+          'goad',
           'bulwark-plating',
           'all-in-rush',
           'piston-drive',
-          'lumen-ward',
+          'dark-scheme',
           'locust-storm',
           'titan-press',
           'anvil-drop',
           'chrysalis-flare',
-          'daystar-smite',
+          'grim-reckoning',
           'thread-trap',
-          'landslip-barrage',
+          'kiln-crash',
           'hive-onslaught',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound'],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'gentle-glow',
+            moveId: 'kindle',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'glimmer',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'halo-strike',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -360,11 +360,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'swarm-signal',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'swarm-signal',
           },
           {
             level: 88,
@@ -376,15 +376,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'drone-wave',
+            moveId: 'forge-hammer',
           },
           {
             level: 127,
-            moveId: 'silver-mist',
+            moveId: 'blaze-rush',
           },
           {
             level: 142,
-            moveId: 'forge-hammer',
+            moveId: 'drone-wave',
           },
           {
             level: 158,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'crystal-ray',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'lumen-ward',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'daystar-smite',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -436,7 +436,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'landslip-barrage',
+            moveId: 'kiln-crash',
           },
           {
             level: 460,
@@ -445,38 +445,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'mandible-nip',
-          'gentle-glow',
+          'kindle',
           'rivet-tap',
           'stare-down',
-          'glimmer',
+          'cinder-flick',
           'burnish',
           'gear-grind',
           'quick-step',
           'chime-pulse',
-          'halo-strike',
+          'cheap-shot',
           'swarm-darts',
           'plate-up',
           'rolling-charge',
+          'gloom-pulse',
           'swarm-signal',
-          'boulder-roll',
           'chitter',
           'crushing-hug',
-          'drone-wave',
-          'silver-mist',
           'forge-hammer',
+          'blaze-rush',
+          'drone-wave',
           'husk-breaker',
-          'crystal-ray',
+          'goad',
           'bulwark-plating',
           'all-in-rush',
           'piston-drive',
-          'lumen-ward',
+          'dark-scheme',
           'locust-storm',
           'titan-press',
           'anvil-drop',
           'chrysalis-flare',
-          'daystar-smite',
+          'grim-reckoning',
           'thread-trap',
-          'landslip-barrage',
+          'kiln-crash',
           'hive-onslaught',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound'],
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'gentle-glow',
+            moveId: 'kindle',
           },
           {
             level: 1,
@@ -557,7 +557,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'glimmer',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -577,7 +577,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'halo-strike',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -593,11 +593,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'swarm-signal',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'swarm-signal',
           },
           {
             level: 88,
@@ -609,15 +609,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'drone-wave',
+            moveId: 'forge-hammer',
           },
           {
             level: 127,
-            moveId: 'silver-mist',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
-            moveId: 'forge-hammer',
+            moveId: 'drone-wave',
           },
           {
             level: 158,
@@ -625,7 +625,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'crystal-ray',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -641,7 +641,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'lumen-ward',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -661,7 +661,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'daystar-smite',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -669,7 +669,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'landslip-barrage',
+            moveId: 'kiln-crash',
           },
           {
             level: 460,
@@ -678,38 +678,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'mandible-nip',
-          'gentle-glow',
+          'kindle',
           'rivet-tap',
           'stare-down',
-          'glimmer',
+          'cinder-flick',
           'burnish',
           'gear-grind',
           'quick-step',
           'chime-pulse',
-          'halo-strike',
+          'cheap-shot',
           'swarm-darts',
           'plate-up',
           'rolling-charge',
+          'gloom-pulse',
           'swarm-signal',
-          'boulder-roll',
           'chitter',
           'crushing-hug',
-          'drone-wave',
-          'silver-mist',
           'forge-hammer',
+          'ambush-maul',
+          'drone-wave',
           'husk-breaker',
-          'crystal-ray',
+          'goad',
           'bulwark-plating',
           'all-in-rush',
           'piston-drive',
-          'lumen-ward',
+          'dark-scheme',
           'locust-storm',
           'titan-press',
           'anvil-drop',
           'chrysalis-flare',
-          'daystar-smite',
+          'grim-reckoning',
           'thread-trap',
-          'landslip-barrage',
+          'kiln-crash',
           'hive-onslaught',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound'],

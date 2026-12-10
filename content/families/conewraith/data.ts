@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'glimmer',
+            moveId: 'stardust-flick',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'sly-nip',
           },
           {
             level: 13,
@@ -106,7 +106,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'dust-spiral',
+            moveId: 'gravity-tug',
           },
           {
             level: 35,
@@ -114,7 +114,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'prism-dart',
+            moveId: 'cheap-shot',
           },
           {
             level: 50,
@@ -122,19 +122,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'rolling-charge',
+            moveId: 'gloom-pulse',
           },
           {
             level: 67,
-            moveId: 'furrow-charge',
-          },
-          {
-            level: 77,
             moveId: 'steady-breath',
           },
           {
+            level: 77,
+            moveId: 'rolling-charge',
+          },
+          {
             level: 88,
-            moveId: 'gleam-lance',
+            moveId: 'goad',
           },
           {
             level: 100,
@@ -150,15 +150,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'bedrock-pulse',
+            moveId: 'nebula-ray',
           },
           {
             level: 158,
-            moveId: 'dawn-ray',
+            moveId: 'umbral-wave',
           },
           {
             level: 175,
-            moveId: 'silver-mist',
+            moveId: 'crushing-hug',
           },
           {
             level: 193,
@@ -170,15 +170,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'bracing-stance',
+            moveId: 'pulsar-burst',
           },
           {
             level: 253,
-            moveId: 'all-in-rush',
+            moveId: 'bracing-stance',
           },
           {
             level: 275,
-            moveId: 'jagged-ground',
+            moveId: 'dark-scheme',
           },
           {
             level: 298,
@@ -194,11 +194,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'core-eruption',
+            moveId: 'midnight-requiem',
           },
           {
             level: 400,
-            moveId: 'zenith-radiance',
+            moveId: 'nova-collapse',
           },
           {
             level: 430,
@@ -206,44 +206,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'lumen-ward',
+            moveId: 'starfall-rite',
           },
         ],
         movePlan: [
           'eerie-whisper',
-          'glimmer',
+          'stardust-flick',
           'spectral-tap',
           'stare-down',
-          'mud-fling',
+          'sly-nip',
           'shoulder-bump',
           'wisp-bolt',
           'fade-out',
-          'dust-spiral',
+          'gravity-tug',
           'hold-fast',
-          'prism-dart',
+          'cheap-shot',
           'lingering-dread',
-          'rolling-charge',
-          'furrow-charge',
+          'gloom-pulse',
           'steady-breath',
-          'gleam-lance',
+          'rolling-charge',
+          'goad',
           'soul-siphon',
           'wraith-raid',
           'echo-burst',
-          'bedrock-pulse',
-          'dawn-ray',
-          'silver-mist',
+          'nebula-ray',
+          'umbral-wave',
+          'crushing-hug',
           'phantom-surge',
           'hollowing-gaze',
+          'pulsar-burst',
           'bracing-stance',
-          'all-in-rush',
-          'jagged-ground',
+          'dark-scheme',
           'wailing-tide',
           'spectre-crash',
           'grand-clamour',
-          'core-eruption',
-          'zenith-radiance',
+          'midnight-requiem',
+          'nova-collapse',
           'titan-press',
-          'lumen-ward',
+          'starfall-rite',
         ],
         teachable: ['beam', 'contact', 'drain', 'guard', 'recoil'],
         evolutions: [],

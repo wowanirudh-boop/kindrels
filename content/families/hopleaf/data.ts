@@ -35,9 +35,9 @@ export const FAMILY = defineFamily(
           hp: 77,
           atk: 94,
           def: 72,
-          spa: 70,
+          spa: 69,
           spd: 90,
-          spe: 122,
+          spe: 123,
         },
         anatomy: ['legs', 'jaws', 'wings'],
         captureResistance: 55,
@@ -110,7 +110,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'starshard-toss',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -126,27 +126,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'ecliptic-swing',
-          },
-          {
-            level: 77,
             moveId: 'swarm-signal',
           },
           {
+            level: 77,
+            moveId: 'gale-slice',
+          },
+          {
             level: 88,
-            moveId: 'sap-sip',
+            moveId: 'shade-swipe',
           },
           {
             level: 100,
-            moveId: 'crushing-hug',
-          },
-          {
-            level: 113,
             moveId: 'husk-breaker',
           },
           {
+            level: 113,
+            moveId: 'timber-fall',
+          },
+          {
             level: 127,
-            moveId: 'bolide-crash',
+            moveId: 'crushing-hug',
           },
           {
             level: 142,
@@ -154,11 +154,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'timber-fall',
+            moveId: 'talon-dive',
           },
           {
             level: 175,
-            moveId: 'favouring-wind',
+            moveId: 'drone-wave',
           },
           {
             level: 193,
@@ -166,7 +166,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'all-in-rush',
+            moveId: 'bracing-stance',
           },
           {
             level: 232,
@@ -174,19 +174,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'skyfall-strike',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
-            moveId: 'locust-storm',
+            moveId: 'all-in-rush',
           },
           {
             level: 298,
-            moveId: 'titan-press',
+            moveId: 'hive-onslaught',
           },
           {
             level: 322,
-            moveId: 'hive-onslaught',
+            moveId: 'ironbark-ram',
           },
           {
             level: 347,
@@ -194,19 +194,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'singularity-crush',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
-            moveId: 'ironbark-ram',
+            moveId: 'titan-press',
           },
           {
             level: 430,
-            moveId: 'bracing-stance',
+            moveId: 'forest-fury',
           },
           {
             level: 460,
-            moveId: 'forest-fury',
+            moveId: 'dark-scheme',
           },
         ],
         movePlan: [
@@ -219,31 +219,31 @@ export const FAMILY = defineFamily(
           'swarm-darts',
           'quick-step',
           'chitter',
-          'starshard-toss',
+          'cheap-shot',
           'leaf-dart',
           'drowsy-pollen',
           'rolling-charge',
-          'ecliptic-swing',
           'swarm-signal',
-          'sap-sip',
-          'crushing-hug',
+          'gale-slice',
+          'shade-swipe',
           'husk-breaker',
-          'bolide-crash',
-          'canopy-beam',
           'timber-fall',
-          'favouring-wind',
+          'crushing-hug',
+          'canopy-beam',
+          'talon-dive',
+          'drone-wave',
           'thread-trap',
-          'all-in-rush',
-          'wildwood-rite',
-          'skyfall-strike',
-          'locust-storm',
-          'titan-press',
-          'hive-onslaught',
-          'chrysalis-flare',
-          'singularity-crush',
-          'ironbark-ram',
           'bracing-stance',
+          'wildwood-rite',
+          'eclipse-rend',
+          'all-in-rush',
+          'hive-onslaught',
+          'ironbark-ram',
+          'chrysalis-flare',
+          'grim-reckoning',
+          'titan-press',
           'forest-fury',
+          'dark-scheme',
         ],
         teachable: [
           'bite',

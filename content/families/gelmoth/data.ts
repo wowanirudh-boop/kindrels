@@ -91,11 +91,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'static-nip',
+            moveId: 'mind-prod',
           },
           {
             level: 13,
-            moveId: 'battle-cry',
+            moveId: 'static-nip',
           },
           {
             level: 18,
@@ -107,11 +107,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'hold-fast',
           },
           {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'thought-lance',
           },
           {
             level: 42,
@@ -119,15 +119,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 50,
-            moveId: 'gale-slice',
-          },
-          {
-            level: 58,
             moveId: 'frost-armour',
           },
           {
+            level: 58,
+            moveId: 'gale-slice',
+          },
+          {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
@@ -135,7 +135,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'whistling-wind',
+            moveId: 'rolling-charge',
           },
           {
             level: 100,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'echo-burst',
+            moveId: 'mind-spike',
           },
           {
             level: 142,
@@ -159,23 +159,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'crushing-hug',
+            moveId: 'echo-burst',
           },
           {
             level: 193,
-            moveId: 'cold-snap',
-          },
-          {
-            level: 212,
-            moveId: 'charged-field',
-          },
-          {
-            level: 232,
             moveId: 'surge-ram',
           },
           {
+            level: 212,
+            moveId: 'cold-snap',
+          },
+          {
+            level: 232,
+            moveId: 'charged-field',
+          },
+          {
             level: 253,
-            moveId: 'gale-call',
+            moveId: 'skyfall-strike',
           },
           {
             level: 275,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'spirit-cannon',
+            moveId: 'mind-tempest',
           },
           {
             level: 460,
@@ -215,35 +215,35 @@ export const FAMILY = defineFamily(
           'breeze-cut',
           'frost-nip',
           'stare-down',
+          'mind-prod',
           'static-nip',
-          'battle-cry',
           'rime-dart',
           'spark-arc',
-          'inner-force',
           'hold-fast',
+          'thought-lance',
           'glacier-glide',
-          'gale-slice',
           'frost-armour',
-          'rolling-charge',
+          'gale-slice',
+          'steady-breath',
           'numbing-pulse',
-          'whistling-wind',
+          'rolling-charge',
           'arc-lance',
           'frost-lance',
-          'echo-burst',
+          'mind-spike',
           'storm-call',
           'vortex-lance',
-          'crushing-hug',
+          'echo-burst',
+          'surge-ram',
           'cold-snap',
           'charged-field',
-          'surge-ram',
-          'gale-call',
+          'skyfall-strike',
           'crystal-ward',
           'grand-clamour',
           'tempest-arc',
           'jetstream-burst',
           'whiteout',
           'glacier-drop',
-          'spirit-cannon',
+          'mind-tempest',
           'titan-press',
         ],
         teachable: ['beam', 'charge', 'contact', 'guard', 'hazard', 'powder', 'terrain', 'weather'],
@@ -324,11 +324,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'static-nip',
+            moveId: 'mind-prod',
           },
           {
             level: 13,
-            moveId: 'battle-cry',
+            moveId: 'static-nip',
           },
           {
             level: 18,
@@ -340,11 +340,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'hold-fast',
           },
           {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'thought-lance',
           },
           {
             level: 42,
@@ -352,15 +352,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 50,
-            moveId: 'gale-slice',
-          },
-          {
-            level: 58,
             moveId: 'frost-armour',
           },
           {
+            level: 58,
+            moveId: 'gale-slice',
+          },
+          {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
@@ -368,7 +368,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'whistling-wind',
+            moveId: 'rolling-charge',
           },
           {
             level: 100,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'echo-burst',
+            moveId: 'mind-spike',
           },
           {
             level: 142,
@@ -392,23 +392,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'crushing-hug',
+            moveId: 'echo-burst',
           },
           {
             level: 193,
-            moveId: 'cold-snap',
-          },
-          {
-            level: 212,
-            moveId: 'charged-field',
-          },
-          {
-            level: 232,
             moveId: 'surge-ram',
           },
           {
+            level: 212,
+            moveId: 'cold-snap',
+          },
+          {
+            level: 232,
+            moveId: 'charged-field',
+          },
+          {
             level: 253,
-            moveId: 'gale-call',
+            moveId: 'skyfall-strike',
           },
           {
             level: 275,
@@ -436,7 +436,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'spirit-cannon',
+            moveId: 'mind-tempest',
           },
           {
             level: 460,
@@ -448,35 +448,35 @@ export const FAMILY = defineFamily(
           'breeze-cut',
           'frost-nip',
           'stare-down',
+          'mind-prod',
           'static-nip',
-          'battle-cry',
           'rime-dart',
           'spark-arc',
-          'inner-force',
           'hold-fast',
+          'thought-lance',
           'glacier-glide',
-          'gale-slice',
           'frost-armour',
-          'rolling-charge',
+          'gale-slice',
+          'steady-breath',
           'numbing-pulse',
-          'whistling-wind',
+          'rolling-charge',
           'arc-lance',
           'frost-lance',
-          'echo-burst',
+          'mind-spike',
           'storm-call',
           'vortex-lance',
-          'crushing-hug',
+          'echo-burst',
+          'surge-ram',
           'cold-snap',
           'charged-field',
-          'surge-ram',
-          'gale-call',
+          'skyfall-strike',
           'crystal-ward',
           'grand-clamour',
           'tempest-arc',
           'jetstream-burst',
           'whiteout',
           'glacier-drop',
-          'spirit-cannon',
+          'mind-tempest',
           'titan-press',
         ],
         teachable: ['beam', 'charge', 'contact', 'guard', 'hazard', 'powder', 'terrain', 'weather'],

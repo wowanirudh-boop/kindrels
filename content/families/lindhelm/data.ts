@@ -35,8 +35,8 @@ export const FAMILY = defineFamily(
           hp: 104,
           atk: 127,
           def: 87,
-          spa: 81,
-          spd: 68,
+          spa: 82,
+          spd: 67,
           spe: 63,
         },
         anatomy: ['legs', 'tail', 'jaws', 'fins', 'horns'],
@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -110,7 +110,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'jolt-dash',
           },
           {
             level: 42,
@@ -146,11 +146,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'forge-hammer',
+            moveId: 'storm-call',
           },
           {
             level: 142,
-            moveId: 'frost-lance',
+            moveId: 'forge-hammer',
           },
           {
             level: 158,
@@ -158,7 +158,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'favouring-wind',
+            moveId: 'arc-lance',
           },
           {
             level: 193,
@@ -194,7 +194,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'overload-crash',
           },
           {
             level: 400,
@@ -211,7 +211,7 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'rivet-tap',
-          'biting-chill',
+          'buffeting-wind',
           'scale-swipe',
           'stare-down',
           'breeze-cut',
@@ -219,7 +219,7 @@ export const FAMILY = defineFamily(
           'gear-grind',
           'quick-step',
           'chime-pulse',
-          'glacier-glide',
+          'jolt-dash',
           'tail-sweep',
           'plate-up',
           'rolling-charge',
@@ -228,10 +228,10 @@ export const FAMILY = defineFamily(
           'regal-poise',
           'crushing-hug',
           'ancestral-blast',
+          'storm-call',
           'forge-hammer',
-          'frost-lance',
           'horncrest-charge',
-          'favouring-wind',
+          'arc-lance',
           'bulwark-plating',
           'all-in-rush',
           'hoard-guard',
@@ -240,7 +240,7 @@ export const FAMILY = defineFamily(
           'grand-clamour',
           'anvil-drop',
           'cataclysm-breath',
-          'glacier-drop',
+          'overload-crash',
           'tyrant-crush',
           'bracing-stance',
           'coilgun-blast',

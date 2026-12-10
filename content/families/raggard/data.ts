@@ -250,7 +250,12 @@ export const FAMILY = defineFamily(
           {
             to: 'pennantom',
             ep: 160,
-            conditions: [{ kind: 'catalyst', itemId: 'gloam-feather' }],
+            conditions: [
+              {
+                kind: 'catalyst',
+                itemId: 'gloam-feather',
+              },
+            ],
           },
         ],
         obtain: ['wild'],

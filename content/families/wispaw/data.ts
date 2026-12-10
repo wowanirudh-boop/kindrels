@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'snap-jab',
+            moveId: 'sly-nip',
           },
           {
             level: 13,
@@ -107,15 +107,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
-          },
-          {
-            level: 35,
             moveId: 'prism-dart',
           },
           {
-            level: 42,
+            level: 35,
             moveId: 'hold-fast',
+          },
+          {
+            level: 42,
+            moveId: 'cheap-shot',
           },
           {
             level: 50,
@@ -127,15 +127,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'steady-breath',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'gleam-lance',
+            moveId: 'steady-breath',
           },
           {
             level: 88,
-            moveId: 'iron-stance',
+            moveId: 'goad',
           },
           {
             level: 100,
@@ -155,11 +155,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'crushing-hug',
+            moveId: 'umbral-wave',
           },
           {
             level: 175,
-            moveId: 'silver-mist',
+            moveId: 'crushing-hug',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'spirit-cannon',
+            moveId: 'midnight-requiem',
           },
           {
             level: 373,
@@ -215,32 +215,32 @@ export const FAMILY = defineFamily(
           'glimmer',
           'spectral-tap',
           'stare-down',
-          'snap-jab',
+          'sly-nip',
           'shoulder-bump',
           'wisp-bolt',
           'fade-out',
-          'inner-force',
           'prism-dart',
           'hold-fast',
+          'cheap-shot',
           'lingering-dread',
           'grave-grasp',
+          'gloom-pulse',
           'steady-breath',
-          'gleam-lance',
-          'iron-stance',
+          'goad',
           'soul-siphon',
           'wraith-raid',
           'echo-burst',
           'dawn-ray',
+          'umbral-wave',
           'crushing-hug',
-          'silver-mist',
           'phantom-surge',
           'hollowing-gaze',
           'bracing-stance',
-          'mountain-breaker',
+          'dark-scheme',
           'all-in-rush',
           'wailing-tide',
           'spectre-crash',
-          'spirit-cannon',
+          'midnight-requiem',
           'grand-clamour',
           'zenith-radiance',
           'lumen-ward',
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'snap-jab',
+            moveId: 'sly-nip',
           },
           {
             level: 13,
@@ -340,15 +340,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
-          },
-          {
-            level: 35,
             moveId: 'prism-dart',
           },
           {
-            level: 42,
+            level: 35,
             moveId: 'hold-fast',
+          },
+          {
+            level: 42,
+            moveId: 'cheap-shot',
           },
           {
             level: 50,
@@ -360,15 +360,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'steady-breath',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'gleam-lance',
+            moveId: 'steady-breath',
           },
           {
             level: 88,
-            moveId: 'iron-stance',
+            moveId: 'goad',
           },
           {
             level: 100,
@@ -388,11 +388,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'crushing-hug',
+            moveId: 'umbral-wave',
           },
           {
             level: 175,
-            moveId: 'silver-mist',
+            moveId: 'crushing-hug',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'spirit-cannon',
+            moveId: 'midnight-requiem',
           },
           {
             level: 373,
@@ -448,32 +448,32 @@ export const FAMILY = defineFamily(
           'glimmer',
           'spectral-tap',
           'stare-down',
-          'snap-jab',
+          'sly-nip',
           'shoulder-bump',
           'wisp-bolt',
           'fade-out',
-          'inner-force',
           'prism-dart',
           'hold-fast',
+          'cheap-shot',
           'lingering-dread',
           'grave-grasp',
+          'gloom-pulse',
           'steady-breath',
-          'gleam-lance',
-          'iron-stance',
+          'goad',
           'soul-siphon',
           'wraith-raid',
           'echo-burst',
           'dawn-ray',
+          'umbral-wave',
           'crushing-hug',
-          'silver-mist',
           'phantom-surge',
           'hollowing-gaze',
           'bracing-stance',
-          'mountain-breaker',
+          'dark-scheme',
           'all-in-rush',
           'wailing-tide',
           'spectre-crash',
-          'spirit-cannon',
+          'midnight-requiem',
           'grand-clamour',
           'zenith-radiance',
           'lumen-ward',

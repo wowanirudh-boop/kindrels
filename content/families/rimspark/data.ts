@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'burnish',
           },
           {
             level: 1,
@@ -94,7 +94,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'sly-nip',
+            moveId: 'rivet-tap',
           },
           {
             level: 18,
@@ -158,7 +158,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'umbral-wave',
+            moveId: 'magnetic-lance',
           },
           {
             level: 193,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'dark-scheme',
+            moveId: 'bulwark-plating',
           },
           {
             level: 275,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'grim-reckoning',
+            moveId: 'anvil-drop',
           },
           {
             level: 373,
@@ -211,11 +211,11 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'pebble-shot',
-          'battle-cry',
+          'burnish',
           'static-nip',
           'stare-down',
           'granite-set',
-          'sly-nip',
+          'rivet-tap',
           'geode-glint',
           'quick-step',
           'spark-arc',
@@ -231,15 +231,15 @@ export const FAMILY = defineFamily(
           'ambush-maul',
           'storm-call',
           'crag-crash',
-          'umbral-wave',
+          'magnetic-lance',
           'charged-field',
           'all-in-rush',
           'monolith-drop',
-          'dark-scheme',
+          'bulwark-plating',
           'surge-ram',
           'grand-clamour',
           'landslip-barrage',
-          'grim-reckoning',
+          'anvil-drop',
           'tempest-arc',
           'sand-call',
           'titan-press',

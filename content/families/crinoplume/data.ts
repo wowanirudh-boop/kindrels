@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'granite-set',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
@@ -106,15 +106,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'dust-spiral',
-          },
-          {
-            level: 35,
             moveId: 'geode-glint',
           },
           {
-            level: 42,
+            level: 35,
             moveId: 'hold-fast',
+          },
+          {
+            level: 42,
+            moveId: 'undertow',
           },
           {
             level: 50,
@@ -130,7 +130,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'quicksand-trap',
+            moveId: 'rain-chant',
           },
           {
             level: 88,
@@ -150,11 +150,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'bedrock-pulse',
+            moveId: 'crystal-ray',
           },
           {
             level: 158,
-            moveId: 'crystal-ray',
+            moveId: 'deluge-beam',
           },
           {
             level: 175,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
@@ -198,11 +198,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'jagged-ground',
+            moveId: 'sand-call',
           },
           {
             level: 430,
-            moveId: 'sand-call',
+            moveId: 'tidal-mend',
           },
           {
             level: 460,
@@ -211,26 +211,26 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'stardust-flick',
-          'dig-in',
+          'granite-set',
           'shoulder-bump',
           'orbit-shift',
-          'mud-fling',
+          'spray-shot',
           'stare-down',
           'gravity-tug',
           'starshard-toss',
-          'dust-spiral',
           'geode-glint',
           'hold-fast',
+          'undertow',
           'ecliptic-swing',
           'star-alignment',
           'rolling-charge',
-          'quicksand-trap',
+          'rain-chant',
           'boulder-roll',
           'nebula-ray',
           'bolide-crash',
           'echo-burst',
-          'bedrock-pulse',
           'crystal-ray',
+          'deluge-beam',
           'steady-breath',
           'pulsar-burst',
           'starfall-rite',
@@ -239,10 +239,10 @@ export const FAMILY = defineFamily(
           'all-in-rush',
           'nova-collapse',
           'singularity-crush',
-          'core-eruption',
+          'abyss-geyser',
           'grand-clamour',
-          'jagged-ground',
           'sand-call',
+          'tidal-mend',
           'titan-press',
         ],
         teachable: ['beam', 'contact', 'guard', 'recoil', 'weather'],

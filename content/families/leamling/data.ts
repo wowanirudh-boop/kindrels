@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'rivet-tap',
+            moveId: 'scale-swipe',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'burnish',
+            moveId: 'buffeting-wind',
           },
           {
             level: 13,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'gear-grind',
+            moveId: 'swoop',
           },
           {
             level: 35,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'alloy-lash',
+            moveId: 'gale-slice',
           },
           {
             level: 88,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'ancestral-blast',
+            moveId: 'horncrest-charge',
           },
           {
             level: 142,
@@ -155,11 +155,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'forge-hammer',
+            moveId: 'talon-dive',
           },
           {
             level: 175,
-            moveId: 'magnetic-lance',
+            moveId: 'ancestral-blast',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'bulwark-plating',
+            moveId: 'gale-call',
           },
           {
             level: 275,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'anvil-drop',
+            moveId: 'tyrant-crush',
           },
           {
             level: 373,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'tyrant-crush',
+            moveId: 'zenith-plunge',
           },
           {
             level: 460,
@@ -212,38 +212,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'gentle-glow',
-          'rivet-tap',
+          'scale-swipe',
           'glimmer',
           'shoulder-bump',
-          'burnish',
+          'buffeting-wind',
           'stare-down',
           'halo-strike',
           'prism-dart',
-          'gear-grind',
+          'swoop',
           'quick-step',
           'tail-sweep',
           'radiant-mend',
           'gleam-lance',
           'steady-breath',
-          'alloy-lash',
+          'gale-slice',
           'rolling-charge',
           'dawn-ray',
           'silver-mist',
-          'ancestral-blast',
+          'horncrest-charge',
           'crushing-hug',
-          'forge-hammer',
-          'magnetic-lance',
+          'talon-dive',
+          'ancestral-blast',
           'lumen-ward',
           'radiant-rush',
           'all-in-rush',
-          'bulwark-plating',
+          'gale-call',
           'bracing-stance',
           'daystar-smite',
           'zenith-radiance',
-          'anvil-drop',
+          'tyrant-crush',
           'titan-press',
           'cataclysm-breath',
-          'tyrant-crush',
+          'zenith-plunge',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'powder', 'sound', 'weather'],
@@ -322,7 +322,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'burnish',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -334,7 +334,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'rivet-tap',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -350,35 +350,35 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'chime-pulse',
-          },
-          {
-            level: 35,
             moveId: 'scaleflare',
           },
           {
-            level: 42,
+            level: 35,
             moveId: 'hold-fast',
           },
           {
-            level: 50,
-            moveId: 'radiant-mend',
+            level: 42,
+            moveId: 'whistling-wind',
           },
           {
-            level: 58,
+            level: 50,
             moveId: 'gleam-lance',
           },
           {
+            level: 58,
+            moveId: 'radiant-mend',
+          },
+          {
             level: 67,
-            moveId: 'steady-breath',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
-            moveId: 'alloy-lash',
+            moveId: 'rolling-charge',
           },
           {
             level: 88,
-            moveId: 'plate-up',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -390,19 +390,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'echo-burst',
-          },
-          {
-            level: 142,
             moveId: 'ancestral-blast',
           },
           {
+            level: 142,
+            moveId: 'echo-burst',
+          },
+          {
             level: 158,
-            moveId: 'magnetic-lance',
+            moveId: 'vortex-lance',
           },
           {
             level: 175,
-            moveId: 'crushing-hug',
+            moveId: 'horncrest-charge',
           },
           {
             level: 193,
@@ -418,7 +418,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'piston-drive',
+            moveId: 'skyfall-strike',
           },
           {
             level: 275,
@@ -442,11 +442,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'coilgun-blast',
+            moveId: 'jetstream-burst',
           },
           {
             level: 430,
-            moveId: 'bulwark-plating',
+            moveId: 'gale-call',
           },
           {
             level: 460,
@@ -455,38 +455,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'glimmer',
-          'burnish',
+          'buffeting-wind',
           'shoulder-bump',
           'gentle-glow',
-          'rivet-tap',
+          'breeze-cut',
           'stare-down',
           'prism-dart',
           'halo-strike',
-          'chime-pulse',
           'scaleflare',
           'hold-fast',
-          'radiant-mend',
+          'whistling-wind',
           'gleam-lance',
+          'radiant-mend',
+          'gale-slice',
+          'rolling-charge',
           'steady-breath',
-          'alloy-lash',
-          'plate-up',
           'dawn-ray',
           'silver-mist',
-          'echo-burst',
           'ancestral-blast',
-          'magnetic-lance',
-          'crushing-hug',
+          'echo-burst',
+          'vortex-lance',
+          'horncrest-charge',
           'lumen-ward',
           'radiant-rush',
           'bracing-stance',
-          'piston-drive',
+          'skyfall-strike',
           'all-in-rush',
           'zenith-radiance',
           'daystar-smite',
           'cataclysm-breath',
           'grand-clamour',
-          'coilgun-blast',
-          'bulwark-plating',
+          'jetstream-burst',
+          'gale-call',
           'titan-press',
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'heal', 'powder', 'sound', 'weather'],
@@ -549,7 +549,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'burnish',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -561,7 +561,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'glimmer',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -581,7 +581,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'gear-grind',
+            moveId: 'halo-strike',
           },
           {
             level: 42,
@@ -597,19 +597,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'regal-poise',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
-            moveId: 'alloy-lash',
-          },
-          {
-            level: 88,
             moveId: 'coil-lash',
           },
           {
+            level: 88,
+            moveId: 'regal-poise',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -629,7 +629,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'forge-hammer',
+            moveId: 'talon-dive',
           },
           {
             level: 193,
@@ -645,7 +645,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'piston-drive',
+            moveId: 'radiant-rush',
           },
           {
             level: 275,
@@ -661,7 +661,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'anvil-drop',
+            moveId: 'daystar-smite',
           },
           {
             level: 373,
@@ -682,35 +682,35 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'scale-swipe',
-          'burnish',
+          'buffeting-wind',
           'static-nip',
           'stare-down',
-          'glimmer',
+          'breeze-cut',
           'elder-gaze',
           'jolt-dash',
           'quick-step',
           'scaleflare',
-          'gear-grind',
+          'halo-strike',
           'tail-sweep',
           'numbing-pulse',
           'rolling-charge',
-          'regal-poise',
-          'alloy-lash',
+          'gale-slice',
           'coil-lash',
-          'echo-burst',
+          'regal-poise',
+          'crushing-hug',
           'ancestral-blast',
           'silver-mist',
           'horncrest-charge',
           'storm-call',
-          'forge-hammer',
+          'talon-dive',
           'skyrend-dive',
           'bracing-stance',
           'surge-ram',
-          'piston-drive',
+          'radiant-rush',
           'charged-field',
           'grand-clamour',
           'cataclysm-breath',
-          'anvil-drop',
+          'daystar-smite',
           'overload-crash',
           'tempest-arc',
           'titan-press',

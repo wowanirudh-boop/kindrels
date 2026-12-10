@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'sneer',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'clod-hurl',
+            moveId: 'current-ram',
           },
           {
             level: 50,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
@@ -151,11 +151,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'bedrock-pulse',
+            moveId: 'crushing-hug',
           },
           {
             level: 158,
-            moveId: 'crushing-hug',
+            moveId: 'deluge-beam',
           },
           {
             level: 175,
@@ -199,11 +199,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'core-eruption',
+            moveId: 'abyss-geyser',
           },
           {
             level: 430,
-            moveId: 'tectonic-crush',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 460,
@@ -212,26 +212,26 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'venom-prick',
-          'dig-in',
+          'sneer',
           'shoulder-bump',
           'foul-mist',
-          'mud-fling',
+          'spray-shot',
           'stare-down',
           'gall-strike',
           'bile-spit',
           'cheap-shot',
           'quick-step',
-          'clod-hurl',
+          'current-ram',
           'venom-dose',
           'miasma-wave',
           'rolling-charge',
-          'furrow-charge',
+          'breaker-slam',
           'steady-breath',
           'corroding-claw',
           'blight-pulse',
           'ambush-maul',
-          'bedrock-pulse',
           'crushing-hug',
+          'deluge-beam',
           'goad',
           'purge-draught',
           'rot-crush',
@@ -242,8 +242,8 @@ export const FAMILY = defineFamily(
           'venom-deluge',
           'grim-reckoning',
           'titan-press',
-          'core-eruption',
-          'tectonic-crush',
+          'abyss-geyser',
+          'maelstrom-crush',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound'],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'sneer',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
@@ -348,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'clod-hurl',
+            moveId: 'current-ram',
           },
           {
             level: 50,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
@@ -384,11 +384,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'bedrock-pulse',
+            moveId: 'crushing-hug',
           },
           {
             level: 158,
-            moveId: 'crushing-hug',
+            moveId: 'deluge-beam',
           },
           {
             level: 175,
@@ -432,11 +432,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'core-eruption',
+            moveId: 'abyss-geyser',
           },
           {
             level: 430,
-            moveId: 'tectonic-crush',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 460,
@@ -445,26 +445,26 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'venom-prick',
-          'dig-in',
+          'sneer',
           'shoulder-bump',
           'foul-mist',
-          'mud-fling',
+          'spray-shot',
           'stare-down',
           'gall-strike',
           'bile-spit',
           'cheap-shot',
           'quick-step',
-          'clod-hurl',
+          'current-ram',
           'venom-dose',
           'miasma-wave',
           'rolling-charge',
-          'furrow-charge',
+          'breaker-slam',
           'steady-breath',
           'corroding-claw',
           'blight-pulse',
           'ambush-maul',
-          'bedrock-pulse',
           'crushing-hug',
+          'deluge-beam',
           'goad',
           'purge-draught',
           'rot-crush',
@@ -475,8 +475,8 @@ export const FAMILY = defineFamily(
           'venom-deluge',
           'grim-reckoning',
           'titan-press',
-          'core-eruption',
-          'tectonic-crush',
+          'abyss-geyser',
+          'maelstrom-crush',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound'],
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'sneer',
           },
           {
             level: 1,
@@ -557,7 +557,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
@@ -581,7 +581,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'clod-hurl',
+            moveId: 'current-ram',
           },
           {
             level: 50,
@@ -597,7 +597,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
@@ -617,11 +617,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'bedrock-pulse',
+            moveId: 'crushing-hug',
           },
           {
             level: 158,
-            moveId: 'crushing-hug',
+            moveId: 'deluge-beam',
           },
           {
             level: 175,
@@ -665,11 +665,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'core-eruption',
+            moveId: 'abyss-geyser',
           },
           {
             level: 430,
-            moveId: 'tectonic-crush',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 460,
@@ -678,26 +678,26 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'venom-prick',
-          'dig-in',
+          'sneer',
           'shoulder-bump',
           'foul-mist',
-          'mud-fling',
+          'spray-shot',
           'stare-down',
           'gall-strike',
           'bile-spit',
           'cheap-shot',
           'quick-step',
-          'clod-hurl',
+          'current-ram',
           'venom-dose',
           'miasma-wave',
           'rolling-charge',
-          'furrow-charge',
+          'breaker-slam',
           'steady-breath',
           'corroding-claw',
           'blight-pulse',
           'ambush-maul',
-          'bedrock-pulse',
           'crushing-hug',
+          'deluge-beam',
           'goad',
           'purge-draught',
           'rot-crush',
@@ -708,8 +708,8 @@ export const FAMILY = defineFamily(
           'venom-deluge',
           'grim-reckoning',
           'titan-press',
-          'core-eruption',
-          'tectonic-crush',
+          'abyss-geyser',
+          'maelstrom-crush',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound'],

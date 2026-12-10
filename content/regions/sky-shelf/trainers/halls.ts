@@ -75,24 +75,24 @@ const STARSTONE = hall({
       archetype: 'weather',
       lead: fam('tektibun'),
       winCondition: [fam('asterfist')],
-      keyMoves: mv('starfall-rite'),
+      keyMoves: mv('star-alignment'),
       switchRule: 'preserveWinCondition',
       counter: 'Count the five turns of Starfall: guard or Brace through them, or bring an astra resister.',
     },
     archetype: 'astra-wall',
     members: withDifficultyAlternates('sky-shelf-master-orla', [
-      kitted('tektibun', ['starfall-rite', 'nebula-ray', 'magnetic-lance', 'quick-step'], {
+      kitted('tektibun', ['star-alignment', 'nebula-ray', 'magnetic-lance', 'magma-surge'], {
         item: 'focus-prism',
       }),
       kitted('asterfist', ['bolide-crash', 'nebula-ray', 'crushing-hug', 'iron-stance']),
-      kitted('pebblume', ['nebula-ray', 'dawn-ray', 'crystal-ray', 'star-alignment'], {
+      kitted('pebblume', ['nebula-ray', 'dawn-ray', 'vortex-lance', 'star-alignment'], {
         item: 'astra-charm',
       }),
-      kitted('urslow', ['nebula-ray', 'bolide-crash', 'vortex-lance', 'echo-burst']),
+      kitted('urslow', ['nebula-ray', 'bolide-crash', 'mind-spike', 'echo-burst']),
       kitted('jotquoll', ['nebula-ray', 'bedrock-pulse', 'star-alignment', 'steady-breath']),
-      kitted('heedkit', ['nebula-ray', 'umbral-wave', 'bolide-crash', 'quick-step']),
-      kitted('rusefist', ['bolide-crash', 'nebula-ray', 'guard-breaker', 'quick-step']),
-      kitted('hailcub', ['bolide-crash', 'crystal-ray', 'fault-line', 'hold-fast']),
+      kitted('heedkit', ['nebula-ray', 'gloom-pulse', 'bolide-crash', 'quick-step']),
+      kitted('rusefist', ['bolide-crash', 'nebula-ray', 'guard-breaker', 'cheap-shot']),
+      kitted('hailcub', ['bolide-crash', 'crystal-ray', 'boulder-roll', 'hold-fast']),
     ]),
     intro: 'This island has floated longer than anyone remembers. Let us see if you can move it.',
     defeat: 'You moved it. Take the Starstone crest, and keep your feet.',
@@ -113,8 +113,8 @@ const STARSTONE = hall({
         counter: 'Hit the aligner before its boost lands, or guard the boosted hit.',
       },
       members: [
-        kitted('urslow', ['nebula-ray', 'bolide-crash', 'vortex-lance', 'echo-burst']),
-        kitted('rusefist', ['star-alignment', 'bolide-crash', 'nebula-ray', 'quick-step']),
+        kitted('urslow', ['nebula-ray', 'bolide-crash', 'mind-spike', 'echo-burst']),
+        kitted('rusefist', ['star-alignment', 'bolide-crash', 'nebula-ray', 'cheap-shot']),
       ],
       intro: 'Every visitor scuffs the floor. You will not scuff mine.',
       defeat: 'Fine. Mind the dais steps.',
@@ -135,7 +135,7 @@ const STARSTONE = hall({
       },
       members: [
         kitted('asterfist', ['bolide-crash', 'nebula-ray', 'crushing-hug', 'iron-stance']),
-        kitted('heedkit', ['nebula-ray', 'umbral-wave', 'bolide-crash', 'quick-step']),
+        kitted('heedkit', ['nebula-ray', 'gloom-pulse', 'bolide-crash', 'quick-step']),
       ],
       intro: 'The stone glows when it is pleased. It is not glowing yet.',
       defeat: 'There. Now it glows.',
@@ -151,12 +151,12 @@ const STARSTONE = hall({
       plan: {
         archetype: 'weather',
         lead: fam('tektibun'),
-        keyMoves: mv('starfall-rite'),
+        keyMoves: mv('star-alignment'),
         counter: 'Knock out the Starfall caller first, then the sky stays clear.',
       },
       members: [
-        kitted('tektibun', ['starfall-rite', 'nebula-ray', 'magnetic-lance', 'quick-step']),
-        kitted('hailcub', ['bolide-crash', 'crystal-ray', 'fault-line', 'hold-fast']),
+        kitted('tektibun', ['star-alignment', 'nebula-ray', 'magnetic-lance', 'magma-surge']),
+        kitted('hailcub', ['bolide-crash', 'crystal-ray', 'boulder-roll', 'hold-fast']),
       ],
       intro: 'Orla let me guard the last step. Do not make her regret it.',
       defeat: 'She will forgive me. Go on up.',
@@ -196,10 +196,10 @@ const UPDRAFT = hall({
       kitted('jetwisp', ['favouring-wind', 'talon-dive', 'crushing-hug', 'quick-step'], {
         item: 'air-charm',
       }),
-      kitted('folihop', ['talon-dive', 'timber-fall', 'guard-breaker', 'crushing-hug']),
-      kitted('nettlepuff', ['vortex-lance', 'blight-pulse', 'frost-lance', 'favouring-wind']),
+      kitted('folihop', ['talon-dive', 'timber-fall', 'husk-breaker', 'wraith-raid']),
+      kitted('nettlepuff', ['gale-slice', 'blight-pulse', 'deluge-beam', 'favouring-wind']),
       kitted('nimbdip', ['favouring-wind', 'vortex-lance', 'deluge-beam', 'talon-dive']),
-      kitted('peachflit', ['vortex-lance', 'talon-dive', 'echo-burst', 'glacier-glide']),
+      kitted('peachflit', ['vortex-lance', 'talon-dive', 'arc-lance', 'jolt-dash']),
       kitted('uplume', ['vortex-lance', 'drone-wave', 'deluge-beam', 'quick-step']),
       kitted('plasmeda', ['numbing-pulse', 'arc-lance', 'jolt-dash', 'hold-fast']),
     ]),
@@ -239,12 +239,12 @@ const UPDRAFT = hall({
       plan: {
         archetype: 'speedControl',
         lead: fam('twillow'),
-        keyMoves: mv('glacier-glide'),
+        keyMoves: mv('jolt-dash'),
         counter: 'Her quick strike is weak: take it and hit back hard.',
       },
       members: [
-        kitted('twillow', ['vortex-lance', 'frost-lance', 'fault-line', 'echo-burst']),
-        kitted('peachflit', ['vortex-lance', 'talon-dive', 'echo-burst', 'glacier-glide']),
+        kitted('twillow', ['vortex-lance', 'ancestral-blast', 'fault-line', 'echo-burst']),
+        kitted('peachflit', ['vortex-lance', 'talon-dive', 'arc-lance', 'jolt-dash']),
       ],
       intro: 'Wind first, questions later.',
       defeat: 'Fair wind to you.',
@@ -266,7 +266,7 @@ const UPDRAFT = hall({
       members: [
         kitted('rushpip', ['favouring-wind', 'vortex-lance', 'deluge-beam', 'echo-burst']),
         kitted('jetwisp', ['vortex-lance', 'talon-dive', 'crushing-hug', 'quick-step']),
-        kitted('folihop', ['talon-dive', 'timber-fall', 'guard-breaker', 'crushing-hug']),
+        kitted('folihop', ['talon-dive', 'timber-fall', 'husk-breaker', 'wraith-raid']),
       ],
       intro: 'Ilka trained me on the evening run. Let us see what that is worth.',
       defeat: 'Worth less than I hoped. Go, she is waiting.',
@@ -304,13 +304,13 @@ const MINDFORGE = hall({
     archetype: 'psychic-metal-setup',
     members: [
       kitted('pangroll', ['bulwark-plating', 'plate-up', 'magnetic-lance', 'quick-step']),
-      kitted('humdrom', ['calm-focus', 'mind-spike', 'bedrock-pulse', 'ancestral-blast'], {
+      kitted('humdrom', ['calm-focus', 'mind-spike', 'nebula-ray', 'ancestral-blast'], {
         form: 'humseer',
       }),
-      kitted('irnscute', ['umbral-wave', 'magnetic-lance', 'flare-lash', 'cheap-shot']),
-      kitted('oakshoot', ['forge-hammer', 'timber-fall', 'deluge-beam', 'drowsy-pollen']),
-      kitted('ponderlet', ['calm-focus', 'steady-breath', 'ancestral-blast', 'deluge-beam']),
-      kitted('lindhelm', ['plate-up', 'bulwark-plating', 'forge-hammer', 'frost-lance']),
+      kitted('irnscute', ['umbral-wave', 'magnetic-lance', 'blaze-rush', 'cheap-shot']),
+      kitted('oakshoot', ['forge-hammer', 'timber-fall', 'fault-line', 'drowsy-pollen']),
+      kitted('ponderlet', ['calm-focus', 'clear-mind', 'ancestral-blast', 'furnace-breath']),
+      kitted('lindhelm', ['plate-up', 'bulwark-plating', 'forge-hammer', 'horncrest-charge']),
       kitted('cuspecter', ['wraith-raid', 'forge-hammer', 'magnetic-lance', 'lingering-dread']),
       kitted('ulubell', ['calm-focus', 'steady-breath', 'mind-spike', 'phantom-surge'], {
         form: 'ulushroud',
@@ -356,8 +356,8 @@ const MINDFORGE = hall({
         counter: 'Hit the focuser before its second boost.',
       },
       members: [
-        kitted('humdrom', ['calm-focus', 'mind-spike', 'bedrock-pulse', 'quick-step']),
-        kitted('irnscute', ['plate-up', 'gloom-pulse', 'magnetic-lance', 'cheap-shot']),
+        kitted('humdrom', ['calm-focus', 'mind-spike', 'nebula-ray', 'quick-step']),
+        kitted('irnscute', ['bulwark-plating', 'gloom-pulse', 'magnetic-lance', 'cheap-shot']),
       ],
       intro: 'I can tell what you will do. Mostly.',
       defeat: 'Mostly is not enough. I see that now.',
@@ -378,7 +378,7 @@ const MINDFORGE = hall({
       },
       members: [
         kitted('pangroll', ['bulwark-plating', 'piston-drive', 'magnetic-lance', 'quick-step']),
-        kitted('ponderlet', ['calm-focus', 'steady-breath', 'ancestral-blast', 'deluge-beam']),
+        kitted('ponderlet', ['calm-focus', 'clear-mind', 'ancestral-blast', 'furnace-breath']),
         kitted('cuspecter', ['wraith-raid', 'forge-hammer', 'magnetic-lance', 'lingering-dread']),
       ],
       intro: 'Metal does not tire. Do you?',
@@ -414,14 +414,16 @@ const TWINSTEP = hall({
     },
     archetype: 'doubles-combo',
     members: withDifficultyAlternates('sky-shelf-master-marit', [
-      kitted('plasmeda', ['numbing-pulse', 'arc-lance', 'dawn-ray', 'hold-fast']),
+      kitted('plasmeda', ['numbing-pulse', 'arc-lance', 'vortex-lance', 'hold-fast']),
       kitted('purlgob', ['rain-chant', 'deluge-beam', 'crystal-ray', 'tidal-mend']),
-      kitted('zestink', ['venom-dose', 'blight-pulse', 'riptide-rush', 'hold-fast'], { form: 'zestoxin' }),
+      kitted('zestink', ['purge-draught', 'blight-pulse', 'riptide-rush', 'hold-fast'], { form: 'zestoxin' }),
       kitted('oozeskip', ['deluge-beam', 'bedrock-pulse', 'fault-line', 'hold-fast'], { form: 'oozebarrow' }),
-      kitted('rheokit', ['coil-lash', 'horncrest-charge', 'jolt-dash', 'deluge-beam'], { form: 'rheostorm' }),
-      kitted('pugstilt', ['mountain-breaker', 'crag-crash', 'guard-breaker', 'quick-step']),
-      kitted('pyrepray', ['blaze-rush', 'husk-breaker', 'timber-fall', 'hold-fast']),
-      kitted('lazepup', ['crag-crash', 'rising-knee', 'crushing-hug', 'quick-step']),
+      kitted('rheokit', ['coil-lash', 'horncrest-charge', 'jolt-dash', 'furnace-breath'], {
+        form: 'rheostorm',
+      }),
+      kitted('pugstilt', ['mountain-breaker', 'ambush-maul', 'guard-breaker', 'quick-step']),
+      kitted('pyrepray', ['blaze-rush', 'husk-breaker', 'furrow-charge', 'hold-fast']),
+      kitted('lazepup', ['crag-crash', 'ambush-maul', 'crushing-hug', 'quick-step']),
     ]),
     intro: 'Down here the tide and the storm work together. Show me your pair, and your timing.',
     defeat: 'Clean timing. The Twinstep crest is yours, both halves of it.',
@@ -465,8 +467,8 @@ const TWINSTEP = hall({
         counter: 'Recover cures paralysis; focus the paralyser first.',
       },
       members: [
-        kitted('tinsbill', ['arc-lance', 'radiant-rush', 'deluge-beam', 'numbing-pulse']),
-        kitted('lazepup', ['crag-crash', 'rising-knee', 'crushing-hug', 'quick-step']),
+        kitted('tinsbill', ['arc-lance', 'radiant-rush', 'dawn-ray', 'numbing-pulse']),
+        kitted('lazepup', ['crag-crash', 'ambush-maul', 'crushing-hug', 'quick-step']),
       ],
       intro: 'We haul nets together all day. This is easier.',
       defeat: 'Not easier. Not at all.',
@@ -523,19 +525,23 @@ const WYRMREST = hall({
     },
     archetype: 'dragon-counter',
     members: [
-      kitted('lindhelm', ['horncrest-charge', 'forge-hammer', 'frost-lance', 'glacier-glide'], {
+      kitted('lindhelm', ['horncrest-charge', 'forge-hammer', 'ancestral-blast', 'quick-step'], {
         item: 'metal-charm',
       }),
       kitted('pangroll', ['plate-up', 'piston-drive', 'magnetic-lance', 'quick-step']),
-      kitted('threnwhelp', ['wraith-raid', 'ancestral-blast', 'forge-hammer', 'magnetic-lance'], {
+      kitted('threnwhelp', ['wraith-raid', 'ancestral-blast', 'horncrest-charge', 'dawn-ray'], {
         item: 'dragon-charm',
       }),
-      kitted('twillow', ['ancestral-blast', 'mind-spike', 'frost-lance', 'bedrock-pulse'], {
+      kitted('twillow', ['ancestral-blast', 'mind-spike', 'vortex-lance', 'bedrock-pulse'], {
         form: 'twyrmillow',
       }),
-      kitted('jaspling', ['skyrend-dive', 'ambush-maul', 'crag-crash', 'quick-step'], { form: 'jaspermaw' }),
-      kitted('ponderlet', ['skyrend-dive', 'ancestral-blast', 'deluge-beam', 'vortex-lance']),
-      kitted('rheokit', ['ancestral-blast', 'coil-lash', 'deluge-beam', 'jolt-dash'], { form: 'rheostorm' }),
+      kitted('jaspling', ['skyrend-dive', 'ambush-maul', 'crushing-hug', 'quick-step'], {
+        form: 'jaspermaw',
+      }),
+      kitted('ponderlet', ['horncrest-charge', 'ancestral-blast', 'furnace-breath', 'ambush-maul']),
+      kitted('rheokit', ['ancestral-blast', 'coil-lash', 'furnace-breath', 'jolt-dash'], {
+        form: 'rheostorm',
+      }),
       kitted('cuspecter', ['wraith-raid', 'forge-hammer', 'magnetic-lance', 'lingering-dread']),
     ],
     intro: 'The academy calls this its champion hall. I call it a fair fight. Begin.',
@@ -557,7 +563,7 @@ const WYRMREST = hall({
         counter: 'Read the switch: hit the one coming in, not the one leaving.',
       },
       members: [
-        kitted('jaspling', ['skyrend-dive', 'ambush-maul', 'crag-crash', 'quick-step'], {
+        kitted('jaspling', ['skyrend-dive', 'ambush-maul', 'crushing-hug', 'quick-step'], {
           form: 'jaspermaw',
         }),
         kitted('rimspark', ['monolith-drop', 'arc-lance', 'granite-set', 'cheap-shot']),
@@ -580,8 +586,8 @@ const WYRMREST = hall({
         counter: 'The metal wall takes the hit; aim past it at the dragon.',
       },
       members: [
-        kitted('lockantler', ['plate-up', 'bulwark-plating', 'forge-hammer', 'frost-lance']),
-        kitted('threnwhelp', ['wraith-raid', 'ancestral-blast', 'magnetic-lance', 'horncrest-charge']),
+        kitted('lockantler', ['plate-up', 'bulwark-plating', 'forge-hammer', 'crag-crash']),
+        kitted('threnwhelp', ['wraith-raid', 'ancestral-blast', 'dawn-ray', 'horncrest-charge']),
       ],
       intro: 'Old dragons remember old battles. This one will remember you.',
       defeat: 'Kindly, I think.',
@@ -601,8 +607,8 @@ const WYRMREST = hall({
         counter: 'Carry a move that hurts both dragon and metal.',
       },
       members: [
-        kitted('lindhelm', ['plate-up', 'horncrest-charge', 'forge-hammer', 'glacier-glide']),
-        kitted('ponderlet', ['skyrend-dive', 'ancestral-blast', 'deluge-beam', 'vortex-lance']),
+        kitted('lindhelm', ['plate-up', 'horncrest-charge', 'forge-hammer', 'quick-step']),
+        kitted('ponderlet', ['horncrest-charge', 'ancestral-blast', 'furnace-breath', 'ambush-maul']),
         kitted('riftspin', ['arc-lance', 'crystal-ray', 'locust-storm', 'jolt-dash']),
       ],
       intro: 'Wyn watches every match. Make this one worth watching.',

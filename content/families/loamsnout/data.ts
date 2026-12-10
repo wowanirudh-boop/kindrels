@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'frost-nip',
+            moveId: 'pebble-shot',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'biting-chill',
+            moveId: 'foul-mist',
           },
           {
             level: 13,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'rubble-toss',
           },
           {
             level: 50,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'shard-scatter',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'purge-draught',
           },
           {
             level: 275,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'glacier-drop',
+            moveId: 'landslip-barrage',
           },
           {
             level: 460,
@@ -212,16 +212,16 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'dig-in',
-          'frost-nip',
+          'pebble-shot',
           'mud-fling',
           'shoulder-bump',
-          'biting-chill',
+          'foul-mist',
           'stare-down',
           'clod-hurl',
           'dust-spiral',
           'gall-strike',
           'quick-step',
-          'glacier-glide',
+          'rubble-toss',
           'quicksand-trap',
           'furrow-charge',
           'steady-breath',
@@ -232,18 +232,18 @@ export const FAMILY = defineFamily(
           'corroding-claw',
           'blight-pulse',
           'crushing-hug',
-          'frost-armour',
+          'shard-scatter',
           'jagged-ground',
           'tremor-stomp',
           'all-in-rush',
-          'crystal-ward',
+          'purge-draught',
           'bracing-stance',
           'tectonic-crush',
           'core-eruption',
           'acid-maw',
           'titan-press',
           'venom-deluge',
-          'glacier-drop',
+          'landslip-barrage',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'terrain'],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'frost-nip',
+            moveId: 'pebble-shot',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'biting-chill',
+            moveId: 'foul-mist',
           },
           {
             level: 13,
@@ -348,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'rubble-toss',
           },
           {
             level: 50,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'shard-scatter',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'purge-draught',
           },
           {
             level: 275,
@@ -436,7 +436,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'glacier-drop',
+            moveId: 'landslip-barrage',
           },
           {
             level: 460,
@@ -445,16 +445,16 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'dig-in',
-          'frost-nip',
+          'pebble-shot',
           'mud-fling',
           'shoulder-bump',
-          'biting-chill',
+          'foul-mist',
           'stare-down',
           'clod-hurl',
           'dust-spiral',
           'gall-strike',
           'quick-step',
-          'glacier-glide',
+          'rubble-toss',
           'quicksand-trap',
           'furrow-charge',
           'steady-breath',
@@ -465,18 +465,18 @@ export const FAMILY = defineFamily(
           'corroding-claw',
           'blight-pulse',
           'crushing-hug',
-          'frost-armour',
+          'shard-scatter',
           'jagged-ground',
           'tremor-stomp',
           'all-in-rush',
-          'crystal-ward',
+          'purge-draught',
           'bracing-stance',
           'tectonic-crush',
           'core-eruption',
           'acid-maw',
           'titan-press',
           'venom-deluge',
-          'glacier-drop',
+          'landslip-barrage',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'terrain'],
@@ -555,7 +555,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'frost-nip',
+            moveId: 'pebble-shot',
           },
           {
             level: 1,
@@ -567,7 +567,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'biting-chill',
+            moveId: 'foul-mist',
           },
           {
             level: 13,
@@ -591,7 +591,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'rubble-toss',
           },
           {
             level: 50,
@@ -635,7 +635,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'shard-scatter',
           },
           {
             level: 193,
@@ -651,7 +651,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'purge-draught',
           },
           {
             level: 275,
@@ -679,7 +679,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'glacier-drop',
+            moveId: 'landslip-barrage',
           },
           {
             level: 460,
@@ -688,16 +688,16 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'dig-in',
-          'frost-nip',
+          'pebble-shot',
           'mud-fling',
           'shoulder-bump',
-          'biting-chill',
+          'foul-mist',
           'stare-down',
           'clod-hurl',
           'dust-spiral',
           'gall-strike',
           'quick-step',
-          'glacier-glide',
+          'rubble-toss',
           'quicksand-trap',
           'furrow-charge',
           'steady-breath',
@@ -708,18 +708,18 @@ export const FAMILY = defineFamily(
           'corroding-claw',
           'blight-pulse',
           'crushing-hug',
-          'frost-armour',
+          'shard-scatter',
           'jagged-ground',
           'tremor-stomp',
           'all-in-rush',
-          'crystal-ward',
+          'purge-draught',
           'bracing-stance',
           'tectonic-crush',
           'core-eruption',
           'acid-maw',
           'titan-press',
           'venom-deluge',
-          'glacier-drop',
+          'landslip-barrage',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'terrain'],
@@ -782,7 +782,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -810,7 +810,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 35,
@@ -818,7 +818,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'clod-hurl',
           },
           {
             level: 50,
@@ -834,11 +834,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'furrow-charge',
           },
           {
             level: 88,
-            moveId: 'furrow-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -850,7 +850,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crushing-hug',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -858,11 +858,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'steady-breath',
+            moveId: 'crushing-hug',
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -878,7 +878,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -894,7 +894,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'grim-reckoning',
           },
           {
             level: 373,
@@ -915,35 +915,35 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'venom-prick',
-          'biting-chill',
+          'dig-in',
           'shoulder-bump',
           'foul-mist',
           'mud-fling',
           'stare-down',
           'gall-strike',
           'bile-spit',
-          'clod-hurl',
+          'cheap-shot',
           'quick-step',
-          'glacier-glide',
+          'clod-hurl',
           'venom-dose',
           'miasma-wave',
           'rolling-charge',
-          'frost-armour',
           'furrow-charge',
+          'steady-breath',
           'corroding-claw',
           'blight-pulse',
-          'crushing-hug',
+          'ambush-maul',
           'bedrock-pulse',
-          'steady-breath',
-          'fault-line',
+          'crushing-hug',
+          'goad',
           'purge-draught',
           'rot-crush',
           'all-in-rush',
-          'crystal-ward',
+          'dark-scheme',
           'bracing-stance',
           'acid-maw',
           'venom-deluge',
-          'glacier-drop',
+          'grim-reckoning',
           'titan-press',
           'core-eruption',
           'tectonic-crush',

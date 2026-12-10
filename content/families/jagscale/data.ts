@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -91,15 +91,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
-          },
-          {
-            level: 13,
             moveId: 'burnish',
           },
           {
+            level: 13,
+            moveId: 'snap-jab',
+          },
+          {
             level: 18,
-            moveId: 'gear-grind',
+            moveId: 'chime-pulse',
           },
           {
             level: 23,
@@ -107,15 +107,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'chime-pulse',
+            moveId: 'geode-glint',
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'gear-grind',
           },
           {
             level: 42,
-            moveId: 'rubble-toss',
+            moveId: 'jolt-dash',
           },
           {
             level: 50,
@@ -212,16 +212,16 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'pebble-shot',
-          'dig-in',
+          'battle-cry',
           'rivet-tap',
           'stare-down',
-          'mud-fling',
           'burnish',
-          'gear-grind',
-          'quick-step',
+          'snap-jab',
           'chime-pulse',
-          'clod-hurl',
-          'rubble-toss',
+          'quick-step',
+          'geode-glint',
+          'gear-grind',
+          'jolt-dash',
           'plate-up',
           'rolling-charge',
           'shard-scatter',
@@ -322,7 +322,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -334,15 +334,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
-          },
-          {
-            level: 13,
             moveId: 'burnish',
           },
           {
+            level: 13,
+            moveId: 'snap-jab',
+          },
+          {
             level: 18,
-            moveId: 'gear-grind',
+            moveId: 'chime-pulse',
           },
           {
             level: 23,
@@ -350,15 +350,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'chime-pulse',
+            moveId: 'geode-glint',
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'gear-grind',
           },
           {
             level: 42,
-            moveId: 'rubble-toss',
+            moveId: 'jolt-dash',
           },
           {
             level: 50,
@@ -455,16 +455,16 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'pebble-shot',
-          'dig-in',
+          'battle-cry',
           'rivet-tap',
           'stare-down',
-          'mud-fling',
           'burnish',
-          'gear-grind',
-          'quick-step',
+          'snap-jab',
           'chime-pulse',
-          'clod-hurl',
-          'rubble-toss',
+          'quick-step',
+          'geode-glint',
+          'gear-grind',
+          'jolt-dash',
           'plate-up',
           'rolling-charge',
           'shard-scatter',

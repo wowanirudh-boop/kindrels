@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dim-thoughts',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'spray-shot',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'current-ram',
+            moveId: 'hot-paw',
           },
           {
             level: 42,
@@ -131,11 +131,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'breaker-slam',
+            moveId: 'calm-focus',
           },
           {
             level: 88,
-            moveId: 'numbing-pulse',
+            moveId: 'coil-lash',
           },
           {
             level: 100,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'mindfield-weave',
           },
           {
             level: 142,
@@ -155,15 +155,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'umbral-wave',
+            moveId: 'blaze-rush',
           },
           {
             level: 175,
-            moveId: 'rising-knee',
+            moveId: 'umbral-wave',
           },
           {
             level: 193,
-            moveId: 'charged-field',
+            moveId: 'eclipse-rend',
           },
           {
             level: 212,
@@ -171,15 +171,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'dark-scheme',
+            moveId: 'charged-field',
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'telekinetic-slam',
           },
           {
             level: 275,
-            moveId: 'eclipse-rend',
+            moveId: 'surge-ram',
           },
           {
             level: 298,
@@ -191,60 +191,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'abyss-geyser',
+            moveId: 'kiln-crash',
           },
           {
             level: 373,
-            moveId: 'overload-crash',
-          },
-          {
-            level: 400,
-            moveId: 'bracing-stance',
-          },
-          {
-            level: 430,
             moveId: 'midnight-requiem',
           },
           {
+            level: 400,
+            moveId: 'dark-scheme',
+          },
+          {
+            level: 430,
+            moveId: 'titan-press',
+          },
+          {
             level: 460,
-            moveId: 'maelstrom-crush',
+            moveId: 'overload-crash',
           },
         ],
         movePlan: [
           'sly-nip',
-          'battle-cry',
+          'dim-thoughts',
           'static-nip',
           'stare-down',
-          'spray-shot',
+          'cinder-flick',
           'sneer',
           'cheap-shot',
           'quick-step',
           'spark-arc',
-          'current-ram',
+          'hot-paw',
           'jolt-dash',
           'goad',
           'rolling-charge',
           'gloom-pulse',
-          'breaker-slam',
-          'numbing-pulse',
+          'calm-focus',
+          'coil-lash',
           'crushing-hug',
           'arc-lance',
-          'guard-breaker',
+          'mindfield-weave',
           'storm-call',
+          'blaze-rush',
           'umbral-wave',
-          'rising-knee',
-          'charged-field',
-          'all-in-rush',
-          'dark-scheme',
-          'mountain-breaker',
           'eclipse-rend',
+          'all-in-rush',
+          'charged-field',
+          'telekinetic-slam',
+          'surge-ram',
           'grand-clamour',
           'grim-reckoning',
-          'abyss-geyser',
-          'overload-crash',
-          'bracing-stance',
+          'kiln-crash',
           'midnight-requiem',
-          'maelstrom-crush',
+          'dark-scheme',
+          'titan-press',
+          'overload-crash',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound', 'terrain'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dim-thoughts',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'spray-shot',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'current-ram',
+            moveId: 'hot-paw',
           },
           {
             level: 42,
@@ -364,11 +364,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'breaker-slam',
+            moveId: 'calm-focus',
           },
           {
             level: 88,
-            moveId: 'numbing-pulse',
+            moveId: 'coil-lash',
           },
           {
             level: 100,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'mindfield-weave',
           },
           {
             level: 142,
@@ -388,15 +388,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'umbral-wave',
+            moveId: 'blaze-rush',
           },
           {
             level: 175,
-            moveId: 'rising-knee',
+            moveId: 'umbral-wave',
           },
           {
             level: 193,
-            moveId: 'charged-field',
+            moveId: 'eclipse-rend',
           },
           {
             level: 212,
@@ -404,15 +404,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'dark-scheme',
+            moveId: 'charged-field',
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'telekinetic-slam',
           },
           {
             level: 275,
-            moveId: 'eclipse-rend',
+            moveId: 'surge-ram',
           },
           {
             level: 298,
@@ -424,60 +424,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'abyss-geyser',
+            moveId: 'kiln-crash',
           },
           {
             level: 373,
-            moveId: 'overload-crash',
-          },
-          {
-            level: 400,
-            moveId: 'bracing-stance',
-          },
-          {
-            level: 430,
             moveId: 'midnight-requiem',
           },
           {
+            level: 400,
+            moveId: 'dark-scheme',
+          },
+          {
+            level: 430,
+            moveId: 'titan-press',
+          },
+          {
             level: 460,
-            moveId: 'maelstrom-crush',
+            moveId: 'overload-crash',
           },
         ],
         movePlan: [
           'sly-nip',
-          'battle-cry',
+          'dim-thoughts',
           'static-nip',
           'stare-down',
-          'spray-shot',
+          'cinder-flick',
           'sneer',
           'cheap-shot',
           'quick-step',
           'spark-arc',
-          'current-ram',
+          'hot-paw',
           'jolt-dash',
           'goad',
           'rolling-charge',
           'gloom-pulse',
-          'breaker-slam',
-          'numbing-pulse',
+          'calm-focus',
+          'coil-lash',
           'crushing-hug',
           'arc-lance',
-          'guard-breaker',
+          'mindfield-weave',
           'storm-call',
+          'blaze-rush',
           'umbral-wave',
-          'rising-knee',
-          'charged-field',
-          'all-in-rush',
-          'dark-scheme',
-          'mountain-breaker',
           'eclipse-rend',
+          'all-in-rush',
+          'charged-field',
+          'telekinetic-slam',
+          'surge-ram',
           'grand-clamour',
           'grim-reckoning',
-          'abyss-geyser',
-          'overload-crash',
-          'bracing-stance',
+          'kiln-crash',
           'midnight-requiem',
-          'maelstrom-crush',
+          'dark-scheme',
+          'titan-press',
+          'overload-crash',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound', 'terrain'],
         evolutions: [],

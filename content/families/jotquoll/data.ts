@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'buffeting-wind',
+            moveId: 'granite-set',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'breeze-cut',
+            moveId: 'pebble-shot',
           },
           {
             level: 18,
@@ -103,15 +103,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'quick-step',
-          },
-          {
-            level: 29,
             moveId: 'gravity-tug',
           },
           {
+            level: 29,
+            moveId: 'hold-fast',
+          },
+          {
             level: 35,
-            moveId: 'chime-pulse',
+            moveId: 'geode-glint',
           },
           {
             level: 42,
@@ -123,19 +123,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'steady-breath',
+            moveId: 'gloom-pulse',
           },
           {
             level: 67,
-            moveId: 'gale-slice',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
-            moveId: 'star-alignment',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 88,
-            moveId: 'ecliptic-swing',
+            moveId: 'star-alignment',
           },
           {
             level: 100,
@@ -147,19 +147,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'magnetic-lance',
+            moveId: 'crystal-ray',
           },
           {
             level: 142,
-            moveId: 'bolide-crash',
-          },
-          {
-            level: 158,
             moveId: 'nebula-ray',
           },
           {
+            level: 158,
+            moveId: 'bolide-crash',
+          },
+          {
             level: 175,
-            moveId: 'favouring-wind',
+            moveId: 'umbral-wave',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'piston-drive',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'coilgun-blast',
+            moveId: 'midnight-requiem',
           },
           {
             level: 373,
@@ -203,48 +203,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'jetstream-burst',
+            moveId: 'titan-press',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'dark-scheme',
           },
         ],
         movePlan: [
           'mud-fling',
-          'buffeting-wind',
+          'granite-set',
           'shoulder-bump',
           'stardust-flick',
           'dig-in',
-          'breeze-cut',
+          'pebble-shot',
           'dust-spiral',
-          'quick-step',
           'gravity-tug',
-          'chime-pulse',
+          'hold-fast',
+          'geode-glint',
           'clod-hurl',
           'quicksand-trap',
+          'gloom-pulse',
           'steady-breath',
-          'gale-slice',
-          'star-alignment',
           'ecliptic-swing',
+          'star-alignment',
           'echo-burst',
           'bedrock-pulse',
-          'magnetic-lance',
-          'bolide-crash',
+          'crystal-ray',
           'nebula-ray',
-          'favouring-wind',
+          'bolide-crash',
+          'umbral-wave',
           'jagged-ground',
           'bracing-stance',
           'pulsar-burst',
-          'piston-drive',
+          'eclipse-rend',
           'starfall-rite',
           'grand-clamour',
           'core-eruption',
-          'coilgun-blast',
+          'midnight-requiem',
           'nova-collapse',
           'singularity-crush',
-          'jetstream-burst',
           'titan-press',
+          'dark-scheme',
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'terrain', 'weather'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'buffeting-wind',
+            moveId: 'granite-set',
           },
           {
             level: 1,
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'breeze-cut',
+            moveId: 'pebble-shot',
           },
           {
             level: 18,
@@ -336,15 +336,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'quick-step',
-          },
-          {
-            level: 29,
             moveId: 'gravity-tug',
           },
           {
+            level: 29,
+            moveId: 'hold-fast',
+          },
+          {
             level: 35,
-            moveId: 'chime-pulse',
+            moveId: 'geode-glint',
           },
           {
             level: 42,
@@ -356,19 +356,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'steady-breath',
+            moveId: 'gloom-pulse',
           },
           {
             level: 67,
-            moveId: 'gale-slice',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
-            moveId: 'star-alignment',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 88,
-            moveId: 'ecliptic-swing',
+            moveId: 'star-alignment',
           },
           {
             level: 100,
@@ -380,19 +380,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'magnetic-lance',
+            moveId: 'crystal-ray',
           },
           {
             level: 142,
-            moveId: 'bolide-crash',
-          },
-          {
-            level: 158,
             moveId: 'nebula-ray',
           },
           {
+            level: 158,
+            moveId: 'bolide-crash',
+          },
+          {
             level: 175,
-            moveId: 'favouring-wind',
+            moveId: 'umbral-wave',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'piston-drive',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'coilgun-blast',
+            moveId: 'midnight-requiem',
           },
           {
             level: 373,
@@ -436,48 +436,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'jetstream-burst',
+            moveId: 'titan-press',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'dark-scheme',
           },
         ],
         movePlan: [
           'mud-fling',
-          'buffeting-wind',
+          'granite-set',
           'shoulder-bump',
           'stardust-flick',
           'dig-in',
-          'breeze-cut',
+          'pebble-shot',
           'dust-spiral',
-          'quick-step',
           'gravity-tug',
-          'chime-pulse',
+          'hold-fast',
+          'geode-glint',
           'clod-hurl',
           'quicksand-trap',
+          'gloom-pulse',
           'steady-breath',
-          'gale-slice',
-          'star-alignment',
           'ecliptic-swing',
+          'star-alignment',
           'echo-burst',
           'bedrock-pulse',
-          'magnetic-lance',
-          'bolide-crash',
+          'crystal-ray',
           'nebula-ray',
-          'favouring-wind',
+          'bolide-crash',
+          'umbral-wave',
           'jagged-ground',
           'bracing-stance',
           'pulsar-burst',
-          'piston-drive',
+          'eclipse-rend',
           'starfall-rite',
           'grand-clamour',
           'core-eruption',
-          'coilgun-blast',
+          'midnight-requiem',
           'nova-collapse',
           'singularity-crush',
-          'jetstream-burst',
           'titan-press',
+          'dark-scheme',
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'terrain', 'weather'],
         evolutions: [
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'buffeting-wind',
+            moveId: 'granite-set',
           },
           {
             level: 1,
@@ -561,7 +561,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'breeze-cut',
+            moveId: 'pebble-shot',
           },
           {
             level: 18,
@@ -569,15 +569,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'quick-step',
-          },
-          {
-            level: 29,
             moveId: 'gravity-tug',
           },
           {
+            level: 29,
+            moveId: 'hold-fast',
+          },
+          {
             level: 35,
-            moveId: 'chime-pulse',
+            moveId: 'geode-glint',
           },
           {
             level: 42,
@@ -589,19 +589,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'steady-breath',
+            moveId: 'gloom-pulse',
           },
           {
             level: 67,
-            moveId: 'gale-slice',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
-            moveId: 'star-alignment',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 88,
-            moveId: 'ecliptic-swing',
+            moveId: 'star-alignment',
           },
           {
             level: 100,
@@ -613,19 +613,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'magnetic-lance',
+            moveId: 'crystal-ray',
           },
           {
             level: 142,
-            moveId: 'bolide-crash',
-          },
-          {
-            level: 158,
             moveId: 'nebula-ray',
           },
           {
+            level: 158,
+            moveId: 'bolide-crash',
+          },
+          {
             level: 175,
-            moveId: 'favouring-wind',
+            moveId: 'umbral-wave',
           },
           {
             level: 193,
@@ -641,7 +641,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'piston-drive',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
@@ -657,7 +657,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'coilgun-blast',
+            moveId: 'midnight-requiem',
           },
           {
             level: 373,
@@ -669,48 +669,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'jetstream-burst',
+            moveId: 'titan-press',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'dark-scheme',
           },
         ],
         movePlan: [
           'mud-fling',
-          'buffeting-wind',
+          'granite-set',
           'shoulder-bump',
           'stardust-flick',
           'dig-in',
-          'breeze-cut',
+          'pebble-shot',
           'dust-spiral',
-          'quick-step',
           'gravity-tug',
-          'chime-pulse',
+          'hold-fast',
+          'geode-glint',
           'clod-hurl',
           'quicksand-trap',
+          'gloom-pulse',
           'steady-breath',
-          'gale-slice',
-          'star-alignment',
           'ecliptic-swing',
+          'star-alignment',
           'echo-burst',
           'bedrock-pulse',
-          'magnetic-lance',
-          'bolide-crash',
+          'crystal-ray',
           'nebula-ray',
-          'favouring-wind',
+          'bolide-crash',
+          'umbral-wave',
           'jagged-ground',
           'bracing-stance',
           'pulsar-burst',
-          'piston-drive',
+          'eclipse-rend',
           'starfall-rite',
           'grand-clamour',
           'core-eruption',
-          'coilgun-blast',
+          'midnight-requiem',
           'nova-collapse',
           'singularity-crush',
-          'jetstream-burst',
           'titan-press',
+          'dark-scheme',
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'terrain', 'weather'],
         evolutions: [],

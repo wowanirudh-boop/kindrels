@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'granite-set',
+            moveId: 'elder-gaze',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'pebble-shot',
+            moveId: 'scale-swipe',
           },
           {
             level: 18,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'rubble-toss',
+            moveId: 'jolt-dash',
           },
           {
             level: 42,
@@ -131,11 +131,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'numbing-pulse',
           },
           {
             level: 88,
-            moveId: 'goad',
+            moveId: 'gloom-pulse',
           },
           {
             level: 100,
@@ -143,47 +143,47 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'umbral-wave',
-          },
-          {
-            level: 127,
-            moveId: 'crag-crash',
-          },
-          {
-            level: 142,
             moveId: 'talon-dive',
           },
           {
+            level: 127,
+            moveId: 'storm-call',
+          },
+          {
+            level: 142,
+            moveId: 'umbral-wave',
+          },
+          {
             level: 158,
-            moveId: 'vortex-lance',
+            moveId: 'horncrest-charge',
           },
           {
             level: 175,
-            moveId: 'drowsy-pollen',
+            moveId: 'vortex-lance',
           },
           {
             level: 193,
-            moveId: 'dark-scheme',
-          },
-          {
-            level: 212,
-            moveId: 'all-in-rush',
-          },
-          {
-            level: 232,
             moveId: 'eclipse-rend',
           },
           {
-            level: 253,
-            moveId: 'sand-call',
+            level: 212,
+            moveId: 'bracing-stance',
           },
           {
-            level: 275,
+            level: 232,
             moveId: 'skyfall-strike',
           },
           {
+            level: 253,
+            moveId: 'skyrend-dive',
+          },
+          {
+            level: 275,
+            moveId: 'dark-scheme',
+          },
+          {
             level: 298,
-            moveId: 'grand-clamour',
+            moveId: 'titan-press',
           },
           {
             level: 322,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'forest-fury',
+            moveId: 'cataclysm-breath',
           },
           {
             level: 373,
@@ -203,48 +203,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'titan-press',
+            moveId: 'overload-crash',
           },
           {
             level: 460,
-            moveId: 'jetstream-burst',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
           'sly-nip',
-          'granite-set',
+          'elder-gaze',
           'breeze-cut',
           'shoulder-bump',
           'buffeting-wind',
-          'pebble-shot',
+          'scale-swipe',
           'cheap-shot',
           'hold-fast',
           'whistling-wind',
-          'rubble-toss',
+          'jolt-dash',
           'shade-swipe',
           'favouring-wind',
           'rolling-charge',
           'gale-slice',
-          'boulder-roll',
-          'goad',
+          'numbing-pulse',
+          'gloom-pulse',
           'crushing-hug',
-          'umbral-wave',
-          'crag-crash',
           'talon-dive',
+          'storm-call',
+          'umbral-wave',
+          'horncrest-charge',
           'vortex-lance',
-          'drowsy-pollen',
-          'dark-scheme',
-          'all-in-rush',
           'eclipse-rend',
-          'sand-call',
+          'bracing-stance',
           'skyfall-strike',
-          'grand-clamour',
+          'skyrend-dive',
+          'dark-scheme',
+          'titan-press',
           'grim-reckoning',
-          'forest-fury',
+          'cataclysm-breath',
           'zenith-plunge',
           'gale-call',
-          'titan-press',
-          'jetstream-burst',
+          'overload-crash',
+          'grand-clamour',
         ],
         teachable: [
           'bite',
@@ -278,10 +278,10 @@ export const FAMILY = defineFamily(
         base: {
           hp: 72,
           atk: 92,
-          def: 106,
-          spa: 69,
-          spd: 69,
-          spe: 124,
+          def: 107,
+          spa: 68,
+          spd: 68,
+          spe: 125,
         },
         anatomy: ['beak', 'wings', 'legs'],
         captureResistance: 65,
@@ -323,7 +323,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'granite-set',
+            moveId: 'elder-gaze',
           },
           {
             level: 1,
@@ -339,7 +339,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'pebble-shot',
+            moveId: 'scale-swipe',
           },
           {
             level: 18,
@@ -355,7 +355,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'rubble-toss',
+            moveId: 'jolt-dash',
           },
           {
             level: 42,
@@ -375,11 +375,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'numbing-pulse',
           },
           {
             level: 88,
-            moveId: 'goad',
+            moveId: 'gloom-pulse',
           },
           {
             level: 100,
@@ -387,47 +387,47 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'umbral-wave',
-          },
-          {
-            level: 127,
-            moveId: 'crag-crash',
-          },
-          {
-            level: 142,
             moveId: 'talon-dive',
           },
           {
+            level: 127,
+            moveId: 'storm-call',
+          },
+          {
+            level: 142,
+            moveId: 'umbral-wave',
+          },
+          {
             level: 158,
-            moveId: 'vortex-lance',
+            moveId: 'horncrest-charge',
           },
           {
             level: 175,
-            moveId: 'drowsy-pollen',
+            moveId: 'vortex-lance',
           },
           {
             level: 193,
-            moveId: 'dark-scheme',
-          },
-          {
-            level: 212,
-            moveId: 'all-in-rush',
-          },
-          {
-            level: 232,
             moveId: 'eclipse-rend',
           },
           {
-            level: 253,
-            moveId: 'sand-call',
+            level: 212,
+            moveId: 'bracing-stance',
           },
           {
-            level: 275,
+            level: 232,
             moveId: 'skyfall-strike',
           },
           {
+            level: 253,
+            moveId: 'skyrend-dive',
+          },
+          {
+            level: 275,
+            moveId: 'dark-scheme',
+          },
+          {
             level: 298,
-            moveId: 'grand-clamour',
+            moveId: 'titan-press',
           },
           {
             level: 322,
@@ -435,7 +435,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'forest-fury',
+            moveId: 'cataclysm-breath',
           },
           {
             level: 373,
@@ -447,48 +447,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'titan-press',
+            moveId: 'overload-crash',
           },
           {
             level: 460,
-            moveId: 'jetstream-burst',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
           'sly-nip',
-          'granite-set',
+          'elder-gaze',
           'breeze-cut',
           'shoulder-bump',
           'buffeting-wind',
-          'pebble-shot',
+          'scale-swipe',
           'cheap-shot',
           'hold-fast',
           'whistling-wind',
-          'rubble-toss',
+          'jolt-dash',
           'shade-swipe',
           'favouring-wind',
           'rolling-charge',
           'gale-slice',
-          'boulder-roll',
-          'goad',
+          'numbing-pulse',
+          'gloom-pulse',
           'crushing-hug',
-          'umbral-wave',
-          'crag-crash',
           'talon-dive',
+          'storm-call',
+          'umbral-wave',
+          'horncrest-charge',
           'vortex-lance',
-          'drowsy-pollen',
-          'dark-scheme',
-          'all-in-rush',
           'eclipse-rend',
-          'sand-call',
+          'bracing-stance',
           'skyfall-strike',
-          'grand-clamour',
+          'skyrend-dive',
+          'dark-scheme',
+          'titan-press',
           'grim-reckoning',
-          'forest-fury',
+          'cataclysm-breath',
           'zenith-plunge',
           'gale-call',
-          'titan-press',
-          'jetstream-burst',
+          'overload-crash',
+          'grand-clamour',
         ],
         teachable: [
           'bite',

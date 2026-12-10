@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'granite-set',
+            moveId: 'kindle',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'pebble-shot',
+            moveId: 'thorn-flick',
           },
           {
             level: 18,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'rubble-toss',
+            moveId: 'hot-paw',
           },
           {
             level: 42,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'bramble-swipe',
           },
           {
             level: 88,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crag-crash',
+            moveId: 'blaze-rush',
           },
           {
             level: 142,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'sand-call',
+            moveId: 'sun-call',
           },
           {
             level: 275,
@@ -212,31 +212,31 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'snap-jab',
-          'granite-set',
+          'kindle',
           'glimmer',
           'shoulder-bump',
           'battle-cry',
-          'pebble-shot',
+          'thorn-flick',
           'halo-strike',
           'hold-fast',
           'inner-force',
-          'rubble-toss',
+          'hot-paw',
           'sweep-kick',
           'iron-stance',
           'rolling-charge',
           'radiant-mend',
-          'boulder-roll',
+          'bramble-swipe',
           'gleam-lance',
           'echo-burst',
           'dawn-ray',
-          'crag-crash',
+          'blaze-rush',
           'silver-mist',
           'grapple-throw',
           'canopy-beam',
           'lumen-ward',
           'all-in-rush',
           'mountain-breaker',
-          'sand-call',
+          'sun-call',
           'radiant-rush',
           'grand-clamour',
           'daystar-smite',
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'granite-set',
+            moveId: 'kindle',
           },
           {
             level: 1,
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'pebble-shot',
+            moveId: 'thorn-flick',
           },
           {
             level: 18,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'rubble-toss',
+            moveId: 'hot-paw',
           },
           {
             level: 42,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'bramble-swipe',
           },
           {
             level: 88,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crag-crash',
+            moveId: 'blaze-rush',
           },
           {
             level: 142,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'sand-call',
+            moveId: 'sun-call',
           },
           {
             level: 275,
@@ -445,31 +445,31 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'snap-jab',
-          'granite-set',
+          'kindle',
           'glimmer',
           'shoulder-bump',
           'battle-cry',
-          'pebble-shot',
+          'thorn-flick',
           'halo-strike',
           'hold-fast',
           'inner-force',
-          'rubble-toss',
+          'hot-paw',
           'sweep-kick',
           'iron-stance',
           'rolling-charge',
           'radiant-mend',
-          'boulder-roll',
+          'bramble-swipe',
           'gleam-lance',
           'echo-burst',
           'dawn-ray',
-          'crag-crash',
+          'blaze-rush',
           'silver-mist',
           'grapple-throw',
           'canopy-beam',
           'lumen-ward',
           'all-in-rush',
           'mountain-breaker',
-          'sand-call',
+          'sun-call',
           'radiant-rush',
           'grand-clamour',
           'daystar-smite',

@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'biting-chill',
           },
           {
             level: 1,
@@ -94,7 +94,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'stardust-flick',
           },
           {
             level: 18,
@@ -102,19 +102,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'undertow',
+            moveId: 'quick-step',
           },
           {
             level: 29,
-            moveId: 'hold-fast',
+            moveId: 'undertow',
           },
           {
             level: 35,
-            moveId: 'inner-force',
+            moveId: 'current-ram',
           },
           {
             level: 42,
-            moveId: 'current-ram',
+            moveId: 'gravity-tug',
           },
           {
             level: 50,
@@ -126,15 +126,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rime-dart',
+            moveId: 'rain-chant',
           },
           {
             level: 77,
-            moveId: 'breaker-slam',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 88,
-            moveId: 'rain-chant',
+            moveId: 'breaker-slam',
           },
           {
             level: 100,
@@ -158,7 +158,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'nebula-ray',
           },
           {
             level: 193,
@@ -166,19 +166,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'cold-snap',
+            moveId: 'bracing-stance',
           },
           {
             level: 232,
-            moveId: 'all-in-rush',
+            moveId: 'cold-snap',
           },
           {
             level: 253,
-            moveId: 'tidal-mend',
+            moveId: 'radiant-rush',
           },
           {
             level: 275,
-            moveId: 'radiant-rush',
+            moveId: 'tidal-mend',
           },
           {
             level: 298,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'spirit-cannon',
+            moveId: 'nova-collapse',
           },
           {
             level: 373,
@@ -198,52 +198,52 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'whiteout',
-          },
-          {
-            level: 430,
             moveId: 'daystar-smite',
           },
           {
+            level: 430,
+            moveId: 'whiteout',
+          },
+          {
             level: 460,
-            moveId: 'bracing-stance',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
           'glimmer',
-          'battle-cry',
+          'biting-chill',
           'shoulder-bump',
           'spray-shot',
           'gentle-glow',
-          'frost-nip',
+          'stardust-flick',
           'prism-dart',
+          'quick-step',
           'undertow',
-          'hold-fast',
-          'inner-force',
           'current-ram',
+          'gravity-tug',
           'radiant-mend',
           'steady-breath',
-          'rime-dart',
-          'breaker-slam',
           'rain-chant',
+          'ecliptic-swing',
+          'breaker-slam',
           'echo-burst',
           'dawn-ray',
           'frost-lance',
           'deluge-beam',
           'silver-mist',
-          'guard-breaker',
+          'nebula-ray',
           'lumen-ward',
+          'bracing-stance',
           'cold-snap',
-          'all-in-rush',
-          'tidal-mend',
           'radiant-rush',
+          'tidal-mend',
           'grand-clamour',
           'abyss-geyser',
-          'spirit-cannon',
+          'nova-collapse',
           'zenith-radiance',
-          'whiteout',
           'daystar-smite',
-          'bracing-stance',
+          'whiteout',
+          'titan-press',
         ],
         teachable: ['beam', 'contact', 'guard', 'heal', 'weather'],
         evolutions: [],

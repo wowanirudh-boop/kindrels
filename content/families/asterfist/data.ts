@@ -33,10 +33,10 @@ export const FAMILY = defineFamily(
         types: ['fighting', 'astra'],
         base: {
           hp: 88,
-          atk: 126,
-          def: 89,
-          spa: 94,
-          spd: 68,
+          atk: 125,
+          def: 90,
+          spa: 95,
+          spd: 67,
           spe: 54,
         },
         anatomy: ['legs', 'hands', 'claws', 'tail'],
@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'buffeting-wind',
+            moveId: 'granite-set',
           },
           {
             level: 1,
@@ -94,7 +94,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'breeze-cut',
+            moveId: 'pebble-shot',
           },
           {
             level: 18,
@@ -102,19 +102,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'quick-step',
+            moveId: 'hold-fast',
           },
           {
             level: 29,
-            moveId: 'sweep-kick',
+            moveId: 'gravity-tug',
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
-            moveId: 'gravity-tug',
+            moveId: 'sweep-kick',
           },
           {
             level: 50,
@@ -122,19 +122,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'steady-breath',
+            moveId: 'rolling-charge',
           },
           {
             level: 67,
-            moveId: 'ecliptic-swing',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'favouring-wind',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'star-alignment',
           },
           {
             level: 100,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -154,11 +154,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'star-alignment',
+            moveId: 'crystal-ray',
           },
           {
             level: 175,
-            moveId: 'bedrock-pulse',
+            moveId: 'grapple-throw',
           },
           {
             level: 193,
@@ -166,7 +166,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'all-in-rush',
+            moveId: 'bracing-stance',
           },
           {
             level: 232,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'gale-call',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -190,11 +190,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'grim-reckoning',
           },
           {
             level: 373,
-            moveId: 'vanguard-smash',
+            moveId: 'nova-collapse',
           },
           {
             level: 400,
@@ -202,48 +202,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'tectonic-crush',
+            moveId: 'landslip-barrage',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'vanguard-smash',
           },
         ],
         movePlan: [
           'snap-jab',
-          'buffeting-wind',
+          'granite-set',
           'stardust-flick',
           'shoulder-bump',
           'battle-cry',
-          'breeze-cut',
+          'pebble-shot',
           'starshard-toss',
-          'quick-step',
-          'sweep-kick',
-          'clod-hurl',
+          'hold-fast',
           'gravity-tug',
+          'cheap-shot',
+          'sweep-kick',
           'iron-stance',
-          'steady-breath',
+          'rolling-charge',
+          'gloom-pulse',
           'ecliptic-swing',
-          'favouring-wind',
-          'rising-knee',
+          'star-alignment',
           'crushing-hug',
           'nebula-ray',
-          'fault-line',
+          'ambush-maul',
           'bolide-crash',
-          'star-alignment',
-          'bedrock-pulse',
+          'crystal-ray',
+          'grapple-throw',
           'second-wind',
-          'all-in-rush',
+          'bracing-stance',
           'mountain-breaker',
-          'gale-call',
+          'dark-scheme',
           'pulsar-burst',
           'titan-press',
           'singularity-crush',
-          'core-eruption',
-          'vanguard-smash',
+          'grim-reckoning',
+          'nova-collapse',
           'starfall-rite',
-          'tectonic-crush',
-          'grand-clamour',
+          'landslip-barrage',
+          'vanguard-smash',
         ],
         teachable: ['charge', 'contact', 'guard', 'weather'],
         evolutions: [],

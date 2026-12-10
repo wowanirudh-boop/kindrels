@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'dust-spiral',
+            moveId: 'rime-dart',
           },
           {
             level: 35,
@@ -127,11 +127,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'goad',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
-            moveId: 'rime-dart',
+            moveId: 'goad',
           },
           {
             level: 88,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'frost-lance',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'frost-lance',
+            moveId: 'vortex-lance',
           },
           {
             level: 193,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'jetstream-burst',
           },
           {
             level: 373,
@@ -215,24 +215,24 @@ export const FAMILY = defineFamily(
           'biting-chill',
           'sly-nip',
           'stare-down',
-          'mud-fling',
+          'breeze-cut',
           'gentle-glow',
           'prism-dart',
           'quick-step',
-          'dust-spiral',
+          'rime-dart',
           'cheap-shot',
           'halo-strike',
           'gloom-pulse',
           'steady-breath',
+          'gale-slice',
           'goad',
-          'rime-dart',
           'radiant-mend',
           'echo-burst',
           'dawn-ray',
-          'bedrock-pulse',
+          'frost-lance',
           'umbral-wave',
           'silver-mist',
-          'frost-lance',
+          'vortex-lance',
           'eclipse-rend',
           'bracing-stance',
           'cold-snap',
@@ -240,7 +240,7 @@ export const FAMILY = defineFamily(
           'dark-scheme',
           'grand-clamour',
           'midnight-requiem',
-          'core-eruption',
+          'jetstream-burst',
           'zenith-radiance',
           'daystar-smite',
           'whiteout',
@@ -265,11 +265,11 @@ export const FAMILY = defineFamily(
         name: 'Wynclipse',
         types: ['light', 'dark'],
         base: {
-          hp: 77,
+          hp: 78,
           atk: 88,
           def: 78,
           spa: 104,
-          spd: 87,
+          spd: 86,
           spe: 99,
         },
         anatomy: ['wings', 'floating', 'legs'],
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -340,7 +340,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'dust-spiral',
+            moveId: 'rime-dart',
           },
           {
             level: 35,
@@ -360,11 +360,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'goad',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
-            moveId: 'rime-dart',
+            moveId: 'goad',
           },
           {
             level: 88,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'frost-lance',
           },
           {
             level: 142,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'frost-lance',
+            moveId: 'vortex-lance',
           },
           {
             level: 193,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'jetstream-burst',
           },
           {
             level: 373,
@@ -448,24 +448,24 @@ export const FAMILY = defineFamily(
           'biting-chill',
           'sly-nip',
           'stare-down',
-          'mud-fling',
+          'breeze-cut',
           'gentle-glow',
           'prism-dart',
           'quick-step',
-          'dust-spiral',
+          'rime-dart',
           'cheap-shot',
           'halo-strike',
           'gloom-pulse',
           'steady-breath',
+          'gale-slice',
           'goad',
-          'rime-dart',
           'radiant-mend',
           'echo-burst',
           'dawn-ray',
-          'bedrock-pulse',
+          'frost-lance',
           'umbral-wave',
           'silver-mist',
-          'frost-lance',
+          'vortex-lance',
           'eclipse-rend',
           'bracing-stance',
           'cold-snap',
@@ -473,7 +473,7 @@ export const FAMILY = defineFamily(
           'dark-scheme',
           'grand-clamour',
           'midnight-requiem',
-          'core-eruption',
+          'jetstream-burst',
           'zenith-radiance',
           'daystar-smite',
           'whiteout',

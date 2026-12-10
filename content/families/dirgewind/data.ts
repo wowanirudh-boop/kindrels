@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'snap-jab',
+            moveId: 'static-nip',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'battle-cry',
+            moveId: 'static-hum',
           },
           {
             level: 13,
@@ -114,7 +114,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'jolt-dash',
           },
           {
             level: 50,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'storm-call',
           },
           {
             level: 142,
@@ -154,11 +154,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'deluge-beam',
+            moveId: 'arc-lance',
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'coil-lash',
           },
           {
             level: 193,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'second-wind',
+            moveId: 'charged-field',
           },
           {
             level: 275,
@@ -202,7 +202,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'overload-crash',
           },
           {
             level: 460,
@@ -211,16 +211,16 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'buffeting-wind',
-          'snap-jab',
+          'static-nip',
           'breeze-cut',
           'shoulder-bump',
-          'battle-cry',
+          'static-hum',
           'stare-down',
           'swoop',
           'whistling-wind',
           'current-ram',
           'quick-step',
-          'sweep-kick',
+          'jolt-dash',
           'favouring-wind',
           'gale-slice',
           'rolling-charge',
@@ -228,21 +228,21 @@ export const FAMILY = defineFamily(
           'steady-breath',
           'talon-dive',
           'vortex-lance',
-          'guard-breaker',
+          'storm-call',
           'crushing-hug',
-          'deluge-beam',
-          'iron-stance',
+          'arc-lance',
+          'coil-lash',
           'gale-call',
           'skyfall-strike',
           'all-in-rush',
-          'second-wind',
+          'charged-field',
           'bracing-stance',
           'zenith-plunge',
           'jetstream-burst',
           'maelstrom-crush',
           'titan-press',
           'abyss-geyser',
-          'vanguard-smash',
+          'overload-crash',
           'grand-clamour',
         ],
         teachable: [

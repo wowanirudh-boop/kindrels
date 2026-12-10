@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'current-ram',
+            moveId: 'jolt-dash',
           },
           {
             level: 42,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'breaker-slam',
+            moveId: 'drowsy-pollen',
           },
           {
             level: 88,
@@ -143,23 +143,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'drone-wave',
-          },
-          {
-            level: 127,
-            moveId: 'storm-call',
-          },
-          {
-            level: 142,
             moveId: 'husk-breaker',
           },
           {
-            level: 158,
+            level: 127,
+            moveId: 'arc-lance',
+          },
+          {
+            level: 142,
             moveId: 'talon-dive',
           },
           {
+            level: 158,
+            moveId: 'drone-wave',
+          },
+          {
             level: 175,
-            moveId: 'arc-lance',
+            moveId: 'timber-fall',
           },
           {
             level: 193,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'abyss-geyser',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 373,
-            moveId: 'zenith-plunge',
+            moveId: 'ironbark-ram',
           },
           {
             level: 400,
@@ -203,11 +203,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'maelstrom-crush',
+            moveId: 'overload-crash',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'zenith-plunge',
           },
         ],
         movePlan: [
@@ -220,19 +220,19 @@ export const FAMILY = defineFamily(
           'swarm-darts',
           'hold-fast',
           'chitter',
-          'current-ram',
+          'jolt-dash',
           'swoop',
           'favouring-wind',
           'rolling-charge',
           'gale-slice',
-          'breaker-slam',
+          'drowsy-pollen',
           'swarm-signal',
           'crushing-hug',
-          'drone-wave',
-          'storm-call',
           'husk-breaker',
-          'talon-dive',
           'arc-lance',
+          'talon-dive',
+          'drone-wave',
+          'timber-fall',
           'gale-call',
           'all-in-rush',
           'skyfall-strike',
@@ -240,11 +240,11 @@ export const FAMILY = defineFamily(
           'locust-storm',
           'titan-press',
           'hive-onslaught',
-          'abyss-geyser',
-          'zenith-plunge',
+          'chrysalis-flare',
+          'ironbark-ram',
           'thread-trap',
-          'maelstrom-crush',
-          'grand-clamour',
+          'overload-crash',
+          'zenith-plunge',
         ],
         teachable: [
           'bite',
@@ -366,7 +366,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'current-ram',
+            moveId: 'jolt-dash',
           },
           {
             level: 42,
@@ -386,7 +386,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'breaker-slam',
+            moveId: 'bramble-swipe',
           },
           {
             level: 88,
@@ -446,11 +446,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'abyss-geyser',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 373,
-            moveId: 'zenith-plunge',
+            moveId: 'ironbark-ram',
           },
           {
             level: 400,
@@ -458,11 +458,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'maelstrom-crush',
+            moveId: 'overload-crash',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'zenith-plunge',
           },
         ],
         movePlan: [
@@ -475,12 +475,12 @@ export const FAMILY = defineFamily(
           'swarm-darts',
           'hold-fast',
           'chitter',
-          'current-ram',
+          'jolt-dash',
           'swoop',
           'favouring-wind',
           'rolling-charge',
           'gale-slice',
-          'breaker-slam',
+          'bramble-swipe',
           'swarm-signal',
           'crushing-hug',
           'drone-wave',
@@ -495,11 +495,11 @@ export const FAMILY = defineFamily(
           'locust-storm',
           'titan-press',
           'hive-onslaught',
-          'abyss-geyser',
-          'zenith-plunge',
+          'chrysalis-flare',
+          'ironbark-ram',
           'thread-trap',
-          'maelstrom-crush',
-          'grand-clamour',
+          'overload-crash',
+          'zenith-plunge',
         ],
         teachable: [
           'bite',
@@ -527,8 +527,8 @@ export const FAMILY = defineFamily(
         types: ['electric', 'normal'],
         base: {
           hp: 78,
-          atk: 95,
-          def: 67,
+          atk: 96,
+          def: 66,
           spa: 89,
           spd: 75,
           spe: 130,
@@ -597,7 +597,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'current-ram',
+            moveId: 'cheap-shot',
           },
           {
             level: 29,
@@ -609,7 +609,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'swarm-darts',
+            moveId: 'shade-swipe',
           },
           {
             level: 50,
@@ -629,7 +629,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'breaker-slam',
+            moveId: 'gloom-pulse',
           },
           {
             level: 100,
@@ -637,7 +637,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'arc-lance',
+            moveId: 'storm-call',
           },
           {
             level: 127,
@@ -645,27 +645,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'storm-call',
+            moveId: 'arc-lance',
           },
           {
             level: 158,
-            moveId: 'echo-burst',
-          },
-          {
-            level: 175,
             moveId: 'talon-dive',
           },
           {
-            level: 193,
-            moveId: 'bracing-stance',
+            level: 175,
+            moveId: 'echo-burst',
           },
           {
-            level: 212,
+            level: 193,
             moveId: 'all-in-rush',
           },
           {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
             level: 232,
-            moveId: 'gale-call',
+            moveId: 'eclipse-rend',
           },
           {
             level: 253,
@@ -673,11 +673,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'riptide-rush',
+            moveId: 'charged-field',
           },
           {
             level: 298,
-            moveId: 'grand-clamour',
+            moveId: 'grim-reckoning',
           },
           {
             level: 322,
@@ -685,7 +685,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'abyss-geyser',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 373,
@@ -693,7 +693,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'charged-field',
+            moveId: 'grand-clamour',
           },
           {
             level: 430,
@@ -712,31 +712,31 @@ export const FAMILY = defineFamily(
           'stare-down',
           'static-hum',
           'jolt-dash',
-          'current-ram',
+          'cheap-shot',
           'spark-arc',
           'quick-step',
-          'swarm-darts',
+          'shade-swipe',
           'numbing-pulse',
           'gale-slice',
           'rolling-charge',
           'steady-breath',
-          'breaker-slam',
+          'gloom-pulse',
           'crushing-hug',
-          'arc-lance',
-          'husk-breaker',
           'storm-call',
-          'echo-burst',
+          'husk-breaker',
+          'arc-lance',
           'talon-dive',
-          'bracing-stance',
+          'echo-burst',
           'all-in-rush',
-          'gale-call',
+          'bracing-stance',
+          'eclipse-rend',
           'surge-ram',
-          'riptide-rush',
-          'grand-clamour',
-          'overload-crash',
-          'abyss-geyser',
-          'titan-press',
           'charged-field',
+          'grim-reckoning',
+          'overload-crash',
+          'chrysalis-flare',
+          'titan-press',
+          'grand-clamour',
           'hive-onslaught',
           'tempest-arc',
         ],

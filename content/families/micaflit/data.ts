@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'burnish',
+            moveId: 'sneer',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'rivet-tap',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'gear-grind',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'alloy-lash',
+            moveId: 'coil-lash',
           },
           {
             level: 88,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'silver-mist',
+            moveId: 'storm-call',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'dawn-ray',
+            moveId: 'arc-lance',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'bulwark-plating',
+            moveId: 'charged-field',
           },
           {
             level: 275,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'anvil-drop',
+            moveId: 'grim-reckoning',
           },
           {
             level: 373,
@@ -212,35 +212,35 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'pebble-shot',
-          'burnish',
+          'sneer',
           'breeze-cut',
           'shoulder-bump',
           'buffeting-wind',
-          'rivet-tap',
+          'sly-nip',
           'rubble-toss',
           'hold-fast',
           'geode-glint',
-          'gear-grind',
+          'cheap-shot',
           'swoop',
           'favouring-wind',
           'rolling-charge',
           'gale-slice',
-          'alloy-lash',
+          'coil-lash',
           'shard-scatter',
           'crushing-hug',
           'crystal-ray',
-          'silver-mist',
+          'storm-call',
           'crag-crash',
           'talon-dive',
-          'dawn-ray',
+          'arc-lance',
           'gale-call',
           'all-in-rush',
           'monolith-drop',
-          'bulwark-plating',
+          'charged-field',
           'skyfall-strike',
           'grand-clamour',
           'landslip-barrage',
-          'anvil-drop',
+          'grim-reckoning',
           'jetstream-burst',
           'sand-call',
           'titan-press',
@@ -323,7 +323,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'burnish',
+            moveId: 'sneer',
           },
           {
             level: 1,
@@ -339,7 +339,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'rivet-tap',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -355,7 +355,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'gear-grind',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -375,7 +375,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'alloy-lash',
+            moveId: 'coil-lash',
           },
           {
             level: 88,
@@ -391,7 +391,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'silver-mist',
+            moveId: 'storm-call',
           },
           {
             level: 142,
@@ -403,7 +403,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'dawn-ray',
+            moveId: 'arc-lance',
           },
           {
             level: 193,
@@ -419,7 +419,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'bulwark-plating',
+            moveId: 'charged-field',
           },
           {
             level: 275,
@@ -435,7 +435,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'anvil-drop',
+            moveId: 'grim-reckoning',
           },
           {
             level: 373,
@@ -456,35 +456,35 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'pebble-shot',
-          'burnish',
+          'sneer',
           'breeze-cut',
           'shoulder-bump',
           'buffeting-wind',
-          'rivet-tap',
+          'sly-nip',
           'rubble-toss',
           'hold-fast',
           'geode-glint',
-          'gear-grind',
+          'cheap-shot',
           'swoop',
           'favouring-wind',
           'rolling-charge',
           'gale-slice',
-          'alloy-lash',
+          'coil-lash',
           'shard-scatter',
           'crushing-hug',
           'crystal-ray',
-          'silver-mist',
+          'storm-call',
           'crag-crash',
           'talon-dive',
-          'dawn-ray',
+          'arc-lance',
           'gale-call',
           'all-in-rush',
           'monolith-drop',
-          'bulwark-plating',
+          'charged-field',
           'skyfall-strike',
           'grand-clamour',
           'landslip-barrage',
-          'anvil-drop',
+          'grim-reckoning',
           'jetstream-burst',
           'sand-call',
           'titan-press',

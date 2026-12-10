@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dim-thoughts',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'spray-shot',
+            moveId: 'mind-prod',
           },
           {
             level: 18,
@@ -111,11 +111,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'current-ram',
+            moveId: 'read-intent',
           },
           {
             level: 42,
-            moveId: 'gentle-glow',
+            moveId: 'halo-strike',
           },
           {
             level: 50,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'breaker-slam',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 88,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'deluge-beam',
+            moveId: 'mind-spike',
           },
           {
             level: 142,
@@ -159,27 +159,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'nebula-ray',
           },
           {
             level: 193,
-            moveId: 'gale-call',
+            moveId: 'radiant-rush',
           },
           {
             level: 212,
-            moveId: 'all-in-rush',
+            moveId: 'bracing-stance',
           },
           {
             level: 232,
-            moveId: 'lumen-ward',
+            moveId: 'pulsar-burst',
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'skyfall-strike',
           },
           {
             level: 275,
-            moveId: 'radiant-rush',
+            moveId: 'gale-call',
           },
           {
             level: 298,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'abyss-geyser',
+            moveId: 'mind-tempest',
           },
           {
             level: 373,
@@ -199,52 +199,52 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
-          },
-          {
-            level: 430,
             moveId: 'daystar-smite',
           },
           {
+            level: 430,
+            moveId: 'neural-tide',
+          },
+          {
             level: 460,
-            moveId: 'bracing-stance',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
           'breeze-cut',
-          'battle-cry',
+          'dim-thoughts',
           'glimmer',
           'shoulder-bump',
           'buffeting-wind',
-          'spray-shot',
+          'mind-prod',
           'prism-dart',
           'quick-step',
           'whistling-wind',
-          'current-ram',
-          'gentle-glow',
+          'read-intent',
+          'halo-strike',
           'gale-slice',
           'steady-breath',
           'favouring-wind',
-          'breaker-slam',
+          'ecliptic-swing',
           'radiant-mend',
           'echo-burst',
           'dawn-ray',
-          'deluge-beam',
+          'mind-spike',
           'vortex-lance',
           'silver-mist',
-          'guard-breaker',
-          'gale-call',
-          'all-in-rush',
-          'lumen-ward',
-          'mountain-breaker',
+          'nebula-ray',
           'radiant-rush',
+          'bracing-stance',
+          'pulsar-burst',
+          'skyfall-strike',
+          'gale-call',
           'grand-clamour',
           'jetstream-burst',
-          'abyss-geyser',
+          'mind-tempest',
           'zenith-radiance',
-          'spirit-cannon',
           'daystar-smite',
-          'bracing-stance',
+          'neural-tide',
+          'titan-press',
         ],
         teachable: [
           'beam',
@@ -323,7 +323,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dim-thoughts',
           },
           {
             level: 1,
@@ -339,7 +339,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'spray-shot',
+            moveId: 'mind-prod',
           },
           {
             level: 18,
@@ -355,11 +355,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'current-ram',
+            moveId: 'read-intent',
           },
           {
             level: 42,
-            moveId: 'gentle-glow',
+            moveId: 'halo-strike',
           },
           {
             level: 50,
@@ -375,7 +375,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'breaker-slam',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 88,
@@ -391,7 +391,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'deluge-beam',
+            moveId: 'mind-spike',
           },
           {
             level: 142,
@@ -403,27 +403,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'nebula-ray',
           },
           {
             level: 193,
-            moveId: 'gale-call',
+            moveId: 'radiant-rush',
           },
           {
             level: 212,
-            moveId: 'all-in-rush',
+            moveId: 'bracing-stance',
           },
           {
             level: 232,
-            moveId: 'lumen-ward',
+            moveId: 'pulsar-burst',
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'skyfall-strike',
           },
           {
             level: 275,
-            moveId: 'radiant-rush',
+            moveId: 'gale-call',
           },
           {
             level: 298,
@@ -435,7 +435,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'abyss-geyser',
+            moveId: 'mind-tempest',
           },
           {
             level: 373,
@@ -443,52 +443,52 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
-          },
-          {
-            level: 430,
             moveId: 'daystar-smite',
           },
           {
+            level: 430,
+            moveId: 'neural-tide',
+          },
+          {
             level: 460,
-            moveId: 'bracing-stance',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
           'breeze-cut',
-          'battle-cry',
+          'dim-thoughts',
           'glimmer',
           'shoulder-bump',
           'buffeting-wind',
-          'spray-shot',
+          'mind-prod',
           'prism-dart',
           'quick-step',
           'whistling-wind',
-          'current-ram',
-          'gentle-glow',
+          'read-intent',
+          'halo-strike',
           'gale-slice',
           'steady-breath',
           'favouring-wind',
-          'breaker-slam',
+          'ecliptic-swing',
           'radiant-mend',
           'echo-burst',
           'dawn-ray',
-          'deluge-beam',
+          'mind-spike',
           'vortex-lance',
           'silver-mist',
-          'guard-breaker',
-          'gale-call',
-          'all-in-rush',
-          'lumen-ward',
-          'mountain-breaker',
+          'nebula-ray',
           'radiant-rush',
+          'bracing-stance',
+          'pulsar-burst',
+          'skyfall-strike',
+          'gale-call',
           'grand-clamour',
           'jetstream-burst',
-          'abyss-geyser',
+          'mind-tempest',
           'zenith-radiance',
-          'spirit-cannon',
           'daystar-smite',
-          'bracing-stance',
+          'neural-tide',
+          'titan-press',
         ],
         teachable: [
           'beam',
@@ -567,7 +567,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dim-thoughts',
           },
           {
             level: 1,
@@ -583,7 +583,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'spray-shot',
+            moveId: 'mind-prod',
           },
           {
             level: 18,
@@ -599,11 +599,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'current-ram',
+            moveId: 'read-intent',
           },
           {
             level: 42,
-            moveId: 'gentle-glow',
+            moveId: 'halo-strike',
           },
           {
             level: 50,
@@ -619,7 +619,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'breaker-slam',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 88,
@@ -635,7 +635,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'deluge-beam',
+            moveId: 'mind-spike',
           },
           {
             level: 142,
@@ -647,27 +647,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'nebula-ray',
           },
           {
             level: 193,
-            moveId: 'gale-call',
+            moveId: 'radiant-rush',
           },
           {
             level: 212,
-            moveId: 'all-in-rush',
+            moveId: 'bracing-stance',
           },
           {
             level: 232,
-            moveId: 'lumen-ward',
+            moveId: 'pulsar-burst',
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'skyfall-strike',
           },
           {
             level: 275,
-            moveId: 'radiant-rush',
+            moveId: 'gale-call',
           },
           {
             level: 298,
@@ -679,7 +679,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'abyss-geyser',
+            moveId: 'mind-tempest',
           },
           {
             level: 373,
@@ -687,52 +687,52 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
-          },
-          {
-            level: 430,
             moveId: 'daystar-smite',
           },
           {
+            level: 430,
+            moveId: 'neural-tide',
+          },
+          {
             level: 460,
-            moveId: 'bracing-stance',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
           'breeze-cut',
-          'battle-cry',
+          'dim-thoughts',
           'glimmer',
           'shoulder-bump',
           'buffeting-wind',
-          'spray-shot',
+          'mind-prod',
           'prism-dart',
           'quick-step',
           'whistling-wind',
-          'current-ram',
-          'gentle-glow',
+          'read-intent',
+          'halo-strike',
           'gale-slice',
           'steady-breath',
           'favouring-wind',
-          'breaker-slam',
+          'ecliptic-swing',
           'radiant-mend',
           'echo-burst',
           'dawn-ray',
-          'deluge-beam',
+          'mind-spike',
           'vortex-lance',
           'silver-mist',
-          'guard-breaker',
-          'gale-call',
-          'all-in-rush',
-          'lumen-ward',
-          'mountain-breaker',
+          'nebula-ray',
           'radiant-rush',
+          'bracing-stance',
+          'pulsar-burst',
+          'skyfall-strike',
+          'gale-call',
           'grand-clamour',
           'jetstream-burst',
-          'abyss-geyser',
+          'mind-tempest',
           'zenith-radiance',
-          'spirit-cannon',
           'daystar-smite',
-          'bracing-stance',
+          'neural-tide',
+          'titan-press',
         ],
         teachable: [
           'beam',

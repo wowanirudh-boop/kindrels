@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'granite-set',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'pebble-shot',
           },
           {
             level: 13,
@@ -102,15 +102,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'ash-cloud',
+            moveId: 'geode-glint',
           },
           {
             level: 29,
-            moveId: 'dust-spiral',
+            moveId: 'ash-cloud',
           },
           {
             level: 35,
-            moveId: 'quick-step',
+            moveId: 'hold-fast',
           },
           {
             level: 42,
@@ -126,15 +126,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'steady-breath',
-          },
-          {
-            level: 77,
             moveId: 'rolling-charge',
           },
           {
+            level: 77,
+            moveId: 'steady-breath',
+          },
+          {
             level: 88,
-            moveId: 'goad',
+            moveId: 'boulder-roll',
           },
           {
             level: 100,
@@ -150,7 +150,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'bedrock-pulse',
+            moveId: 'crystal-ray',
           },
           {
             level: 158,
@@ -178,7 +178,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'eclipse-rend',
+            moveId: 'sand-call',
           },
           {
             level: 298,
@@ -194,56 +194,56 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'core-eruption',
-          },
-          {
-            level: 400,
             moveId: 'midnight-requiem',
           },
           {
-            level: 430,
+            level: 400,
             moveId: 'titan-press',
           },
           {
+            level: 430,
+            moveId: 'grim-reckoning',
+          },
+          {
             level: 460,
-            moveId: 'jagged-ground',
+            moveId: 'landslip-barrage',
           },
         ],
         movePlan: [
           'cinder-flick',
-          'dig-in',
+          'granite-set',
           'shoulder-bump',
           'kindle',
-          'mud-fling',
+          'pebble-shot',
           'stare-down',
           'hot-paw',
+          'geode-glint',
           'ash-cloud',
-          'dust-spiral',
-          'quick-step',
+          'hold-fast',
           'cheap-shot',
           'searing-brand',
           'gloom-pulse',
-          'steady-breath',
           'rolling-charge',
-          'goad',
+          'steady-breath',
+          'boulder-roll',
           'furnace-breath',
           'blaze-rush',
           'echo-burst',
-          'bedrock-pulse',
+          'crystal-ray',
           'umbral-wave',
           'crushing-hug',
           'magma-surge',
           'sun-call',
           'dark-scheme',
           'bracing-stance',
-          'eclipse-rend',
+          'sand-call',
           'pyre-burst',
           'kiln-crash',
           'grand-clamour',
-          'core-eruption',
           'midnight-requiem',
           'titan-press',
-          'jagged-ground',
+          'grim-reckoning',
+          'landslip-barrage',
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'sound', 'weather'],
         evolutions: [],

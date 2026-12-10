@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'pebble-shot',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'favouring-wind',
           },
           {
             level: 88,
@@ -143,59 +143,59 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'blight-pulse',
-          },
-          {
-            level: 127,
-            moveId: 'crag-crash',
-          },
-          {
-            level: 142,
             moveId: 'blaze-rush',
           },
           {
+            level: 127,
+            moveId: 'umbral-wave',
+          },
+          {
+            level: 142,
+            moveId: 'corroding-claw',
+          },
+          {
             level: 158,
-            moveId: 'furnace-breath',
+            moveId: 'blight-pulse',
           },
           {
             level: 175,
-            moveId: 'quicksand-trap',
+            moveId: 'vortex-lance',
           },
           {
             level: 193,
-            moveId: 'purge-draught',
-          },
-          {
-            level: 212,
-            moveId: 'all-in-rush',
-          },
-          {
-            level: 232,
             moveId: 'rot-crush',
           },
           {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'purge-draught',
+          },
+          {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
-            moveId: 'magma-surge',
+            moveId: 'all-in-rush',
           },
           {
             level: 298,
-            moveId: 'titan-press',
-          },
-          {
-            level: 322,
             moveId: 'acid-maw',
           },
           {
+            level: 322,
+            moveId: 'kiln-crash',
+          },
+          {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'grim-reckoning',
           },
           {
             level: 373,
-            moveId: 'kiln-crash',
+            moveId: 'pyre-burst',
           },
           {
             level: 400,
@@ -203,48 +203,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'landslip-barrage',
+            moveId: 'titan-press',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'venom-deluge',
           },
         ],
         movePlan: [
           'venom-prick',
-          'dig-in',
+          'buffeting-wind',
           'cinder-flick',
           'shoulder-bump',
           'foul-mist',
-          'pebble-shot',
+          'sly-nip',
           'gall-strike',
           'hold-fast',
           'bile-spit',
-          'clod-hurl',
+          'cheap-shot',
           'hot-paw',
           'searing-brand',
           'rolling-charge',
           'miasma-wave',
-          'boulder-roll',
+          'favouring-wind',
           'venom-dose',
           'crushing-hug',
-          'blight-pulse',
-          'crag-crash',
           'blaze-rush',
-          'furnace-breath',
-          'quicksand-trap',
-          'purge-draught',
-          'all-in-rush',
+          'umbral-wave',
+          'corroding-claw',
+          'blight-pulse',
+          'vortex-lance',
           'rot-crush',
-          'jagged-ground',
-          'magma-surge',
-          'titan-press',
+          'bracing-stance',
+          'purge-draught',
+          'eclipse-rend',
+          'all-in-rush',
           'acid-maw',
-          'core-eruption',
           'kiln-crash',
+          'grim-reckoning',
+          'pyre-burst',
           'sun-call',
-          'landslip-barrage',
-          'grand-clamour',
+          'titan-press',
+          'venom-deluge',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound', 'weather'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'pebble-shot',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'favouring-wind',
           },
           {
             level: 88,
@@ -376,59 +376,59 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'blight-pulse',
-          },
-          {
-            level: 127,
-            moveId: 'crag-crash',
-          },
-          {
-            level: 142,
             moveId: 'blaze-rush',
           },
           {
+            level: 127,
+            moveId: 'umbral-wave',
+          },
+          {
+            level: 142,
+            moveId: 'corroding-claw',
+          },
+          {
             level: 158,
-            moveId: 'furnace-breath',
+            moveId: 'blight-pulse',
           },
           {
             level: 175,
-            moveId: 'quicksand-trap',
+            moveId: 'vortex-lance',
           },
           {
             level: 193,
-            moveId: 'purge-draught',
-          },
-          {
-            level: 212,
-            moveId: 'all-in-rush',
-          },
-          {
-            level: 232,
             moveId: 'rot-crush',
           },
           {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'purge-draught',
+          },
+          {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
-            moveId: 'magma-surge',
+            moveId: 'all-in-rush',
           },
           {
             level: 298,
-            moveId: 'titan-press',
-          },
-          {
-            level: 322,
             moveId: 'acid-maw',
           },
           {
+            level: 322,
+            moveId: 'kiln-crash',
+          },
+          {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'grim-reckoning',
           },
           {
             level: 373,
-            moveId: 'kiln-crash',
+            moveId: 'pyre-burst',
           },
           {
             level: 400,
@@ -436,48 +436,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'landslip-barrage',
+            moveId: 'titan-press',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'venom-deluge',
           },
         ],
         movePlan: [
           'venom-prick',
-          'dig-in',
+          'buffeting-wind',
           'cinder-flick',
           'shoulder-bump',
           'foul-mist',
-          'pebble-shot',
+          'sly-nip',
           'gall-strike',
           'hold-fast',
           'bile-spit',
-          'clod-hurl',
+          'cheap-shot',
           'hot-paw',
           'searing-brand',
           'rolling-charge',
           'miasma-wave',
-          'boulder-roll',
+          'favouring-wind',
           'venom-dose',
           'crushing-hug',
-          'blight-pulse',
-          'crag-crash',
           'blaze-rush',
-          'furnace-breath',
-          'quicksand-trap',
-          'purge-draught',
-          'all-in-rush',
+          'umbral-wave',
+          'corroding-claw',
+          'blight-pulse',
+          'vortex-lance',
           'rot-crush',
-          'jagged-ground',
-          'magma-surge',
-          'titan-press',
+          'bracing-stance',
+          'purge-draught',
+          'eclipse-rend',
+          'all-in-rush',
           'acid-maw',
-          'core-eruption',
           'kiln-crash',
+          'grim-reckoning',
+          'pyre-burst',
           'sun-call',
-          'landslip-barrage',
-          'grand-clamour',
+          'titan-press',
+          'venom-deluge',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound', 'weather'],
         evolutions: [
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -561,7 +561,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'pebble-shot',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -577,7 +577,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -597,7 +597,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'favouring-wind',
           },
           {
             level: 88,
@@ -609,59 +609,59 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'blight-pulse',
-          },
-          {
-            level: 127,
-            moveId: 'crag-crash',
-          },
-          {
-            level: 142,
             moveId: 'blaze-rush',
           },
           {
+            level: 127,
+            moveId: 'umbral-wave',
+          },
+          {
+            level: 142,
+            moveId: 'corroding-claw',
+          },
+          {
             level: 158,
-            moveId: 'furnace-breath',
+            moveId: 'blight-pulse',
           },
           {
             level: 175,
-            moveId: 'quicksand-trap',
+            moveId: 'vortex-lance',
           },
           {
             level: 193,
-            moveId: 'purge-draught',
-          },
-          {
-            level: 212,
-            moveId: 'all-in-rush',
-          },
-          {
-            level: 232,
             moveId: 'rot-crush',
           },
           {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'purge-draught',
+          },
+          {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
-            moveId: 'magma-surge',
+            moveId: 'all-in-rush',
           },
           {
             level: 298,
-            moveId: 'titan-press',
-          },
-          {
-            level: 322,
             moveId: 'acid-maw',
           },
           {
+            level: 322,
+            moveId: 'kiln-crash',
+          },
+          {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'grim-reckoning',
           },
           {
             level: 373,
-            moveId: 'kiln-crash',
+            moveId: 'pyre-burst',
           },
           {
             level: 400,
@@ -669,48 +669,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'landslip-barrage',
+            moveId: 'titan-press',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'venom-deluge',
           },
         ],
         movePlan: [
           'venom-prick',
-          'dig-in',
+          'buffeting-wind',
           'cinder-flick',
           'shoulder-bump',
           'foul-mist',
-          'pebble-shot',
+          'sly-nip',
           'gall-strike',
           'hold-fast',
           'bile-spit',
-          'clod-hurl',
+          'cheap-shot',
           'hot-paw',
           'searing-brand',
           'rolling-charge',
           'miasma-wave',
-          'boulder-roll',
+          'favouring-wind',
           'venom-dose',
           'crushing-hug',
-          'blight-pulse',
-          'crag-crash',
           'blaze-rush',
-          'furnace-breath',
-          'quicksand-trap',
-          'purge-draught',
-          'all-in-rush',
+          'umbral-wave',
+          'corroding-claw',
+          'blight-pulse',
+          'vortex-lance',
           'rot-crush',
-          'jagged-ground',
-          'magma-surge',
-          'titan-press',
+          'bracing-stance',
+          'purge-draught',
+          'eclipse-rend',
+          'all-in-rush',
           'acid-maw',
-          'core-eruption',
           'kiln-crash',
+          'grim-reckoning',
+          'pyre-burst',
           'sun-call',
-          'landslip-barrage',
-          'grand-clamour',
+          'titan-press',
+          'venom-deluge',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound', 'weather'],
         evolutions: [],

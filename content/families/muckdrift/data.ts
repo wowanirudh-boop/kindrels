@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'gentle-glow',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -127,7 +127,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'furrow-charge',
+            moveId: 'gleam-lance',
           },
           {
             level: 77,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'dawn-ray',
           },
           {
             level: 142,
@@ -159,11 +159,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'silver-mist',
           },
           {
             level: 193,
-            moveId: 'tidal-mend',
+            moveId: 'riptide-rush',
           },
           {
             level: 212,
@@ -171,11 +171,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'riptide-rush',
+            moveId: 'tidal-mend',
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'tectonic-crush',
+            moveId: 'daystar-smite',
           },
           {
             level: 400,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'grim-reckoning',
           },
           {
             level: 460,
@@ -212,38 +212,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'thorn-flick',
-          'battle-cry',
+          'gentle-glow',
           'spray-shot',
           'shoulder-bump',
           'sticky-sap',
-          'snap-jab',
+          'sly-nip',
           'current-ram',
           'hold-fast',
           'leaf-dart',
-          'clod-hurl',
+          'cheap-shot',
           'sap-sip',
           'breaker-slam',
           'steady-breath',
-          'furrow-charge',
+          'gleam-lance',
           'drowsy-pollen',
           'rain-chant',
           'crushing-hug',
           'fin-blade',
-          'bedrock-pulse',
+          'dawn-ray',
           'timber-fall',
           'canopy-beam',
-          'fault-line',
-          'tidal-mend',
-          'all-in-rush',
+          'silver-mist',
           'riptide-rush',
-          'jagged-ground',
+          'all-in-rush',
+          'tidal-mend',
+          'eclipse-rend',
           'verdant-siphon',
           'titan-press',
           'ironbark-ram',
           'abyss-geyser',
-          'tectonic-crush',
+          'daystar-smite',
           'wildwood-rite',
-          'vanguard-smash',
+          'grim-reckoning',
           'maelstrom-crush',
         ],
         teachable: ['bite', 'contact', 'drain', 'guard', 'heal', 'powder', 'sound', 'terrain', 'weather'],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'gentle-glow',
           },
           {
             level: 1,
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -360,7 +360,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'furrow-charge',
+            moveId: 'gleam-lance',
           },
           {
             level: 77,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'dawn-ray',
           },
           {
             level: 142,
@@ -392,11 +392,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'silver-mist',
           },
           {
             level: 193,
-            moveId: 'tidal-mend',
+            moveId: 'riptide-rush',
           },
           {
             level: 212,
@@ -404,11 +404,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'riptide-rush',
+            moveId: 'tidal-mend',
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'tectonic-crush',
+            moveId: 'daystar-smite',
           },
           {
             level: 400,
@@ -436,7 +436,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'grim-reckoning',
           },
           {
             level: 460,
@@ -445,38 +445,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'thorn-flick',
-          'battle-cry',
+          'gentle-glow',
           'spray-shot',
           'shoulder-bump',
           'sticky-sap',
-          'snap-jab',
+          'sly-nip',
           'current-ram',
           'hold-fast',
           'leaf-dart',
-          'clod-hurl',
+          'cheap-shot',
           'sap-sip',
           'breaker-slam',
           'steady-breath',
-          'furrow-charge',
+          'gleam-lance',
           'drowsy-pollen',
           'rain-chant',
           'crushing-hug',
           'fin-blade',
-          'bedrock-pulse',
+          'dawn-ray',
           'timber-fall',
           'canopy-beam',
-          'fault-line',
-          'tidal-mend',
-          'all-in-rush',
+          'silver-mist',
           'riptide-rush',
-          'jagged-ground',
+          'all-in-rush',
+          'tidal-mend',
+          'eclipse-rend',
           'verdant-siphon',
           'titan-press',
           'ironbark-ram',
           'abyss-geyser',
-          'tectonic-crush',
+          'daystar-smite',
           'wildwood-rite',
-          'vanguard-smash',
+          'grim-reckoning',
           'maelstrom-crush',
         ],
         teachable: ['bite', 'contact', 'drain', 'guard', 'heal', 'powder', 'sound', 'terrain', 'weather'],

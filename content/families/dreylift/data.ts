@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'sly-nip',
+            moveId: 'thorn-flick',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'sneer',
+            moveId: 'gentle-glow',
           },
           {
             level: 13,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'cheap-shot',
+            moveId: 'halo-strike',
           },
           {
             level: 35,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'shade-swipe',
+            moveId: 'leaf-dart',
           },
           {
             level: 50,
@@ -147,19 +147,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'ambush-maul',
+            moveId: 'timber-fall',
           },
           {
             level: 142,
-            moveId: 'canopy-beam',
-          },
-          {
-            level: 158,
             moveId: 'crushing-hug',
           },
           {
+            level: 158,
+            moveId: 'silver-mist',
+          },
+          {
             level: 175,
-            moveId: 'drowsy-pollen',
+            moveId: 'gleam-lance',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'dark-scheme',
+            moveId: 'lumen-ward',
           },
           {
             level: 275,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'grim-reckoning',
+            moveId: 'daystar-smite',
           },
           {
             level: 373,
@@ -212,16 +212,16 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'buffeting-wind',
-          'sly-nip',
+          'thorn-flick',
           'breeze-cut',
           'shoulder-bump',
-          'sneer',
+          'gentle-glow',
           'stare-down',
           'swoop',
           'whistling-wind',
-          'cheap-shot',
+          'halo-strike',
           'quick-step',
-          'shade-swipe',
+          'leaf-dart',
           'favouring-wind',
           'gale-slice',
           'rolling-charge',
@@ -229,18 +229,18 @@ export const FAMILY = defineFamily(
           'steady-breath',
           'talon-dive',
           'vortex-lance',
-          'ambush-maul',
-          'canopy-beam',
+          'timber-fall',
           'crushing-hug',
-          'drowsy-pollen',
+          'silver-mist',
+          'gleam-lance',
           'gale-call',
           'skyfall-strike',
           'all-in-rush',
-          'dark-scheme',
+          'lumen-ward',
           'bracing-stance',
           'zenith-plunge',
           'jetstream-burst',
-          'grim-reckoning',
+          'daystar-smite',
           'titan-press',
           'forest-fury',
           'ironbark-ram',
@@ -322,7 +322,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'sly-nip',
+            moveId: 'thorn-flick',
           },
           {
             level: 1,
@@ -334,7 +334,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'sneer',
+            moveId: 'gentle-glow',
           },
           {
             level: 13,
@@ -350,7 +350,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'cheap-shot',
+            moveId: 'halo-strike',
           },
           {
             level: 35,
@@ -358,7 +358,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'shade-swipe',
+            moveId: 'leaf-dart',
           },
           {
             level: 50,
@@ -390,19 +390,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'ambush-maul',
+            moveId: 'timber-fall',
           },
           {
             level: 142,
-            moveId: 'canopy-beam',
-          },
-          {
-            level: 158,
             moveId: 'crushing-hug',
           },
           {
+            level: 158,
+            moveId: 'silver-mist',
+          },
+          {
             level: 175,
-            moveId: 'drowsy-pollen',
+            moveId: 'gleam-lance',
           },
           {
             level: 193,
@@ -418,7 +418,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'dark-scheme',
+            moveId: 'lumen-ward',
           },
           {
             level: 275,
@@ -434,7 +434,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'grim-reckoning',
+            moveId: 'daystar-smite',
           },
           {
             level: 373,
@@ -455,16 +455,16 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'buffeting-wind',
-          'sly-nip',
+          'thorn-flick',
           'breeze-cut',
           'shoulder-bump',
-          'sneer',
+          'gentle-glow',
           'stare-down',
           'swoop',
           'whistling-wind',
-          'cheap-shot',
+          'halo-strike',
           'quick-step',
-          'shade-swipe',
+          'leaf-dart',
           'favouring-wind',
           'gale-slice',
           'rolling-charge',
@@ -472,18 +472,18 @@ export const FAMILY = defineFamily(
           'steady-breath',
           'talon-dive',
           'vortex-lance',
-          'ambush-maul',
-          'canopy-beam',
+          'timber-fall',
           'crushing-hug',
-          'drowsy-pollen',
+          'silver-mist',
+          'gleam-lance',
           'gale-call',
           'skyfall-strike',
           'all-in-rush',
-          'dark-scheme',
+          'lumen-ward',
           'bracing-stance',
           'zenith-plunge',
           'jetstream-burst',
-          'grim-reckoning',
+          'daystar-smite',
           'titan-press',
           'forest-fury',
           'ironbark-ram',

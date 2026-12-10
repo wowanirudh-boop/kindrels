@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -111,11 +111,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'swarm-darts',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'swarm-darts',
           },
           {
             level: 50,
@@ -147,15 +147,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'husk-breaker',
           },
           {
             level: 142,
-            moveId: 'drone-wave',
+            moveId: 'umbral-wave',
           },
           {
             level: 158,
-            moveId: 'husk-breaker',
+            moveId: 'drone-wave',
           },
           {
             level: 175,
@@ -163,31 +163,31 @@ export const FAMILY = defineFamily(
           },
           {
             level: 193,
-            moveId: 'thread-trap',
-          },
-          {
-            level: 212,
-            moveId: 'all-in-rush',
-          },
-          {
-            level: 232,
             moveId: 'riptide-rush',
           },
           {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'thread-trap',
+          },
+          {
             level: 253,
-            moveId: 'gale-call',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
-            moveId: 'locust-storm',
+            moveId: 'all-in-rush',
           },
           {
             level: 298,
-            moveId: 'titan-press',
+            moveId: 'hive-onslaught',
           },
           {
             level: 322,
-            moveId: 'hive-onslaught',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 347,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'vanguard-smash',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -203,25 +203,25 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'zenith-plunge',
+            moveId: 'titan-press',
           },
           {
             level: 460,
-            moveId: 'maelstrom-crush',
+            moveId: 'chrysalis-flare',
           },
         ],
         movePlan: [
           'mandible-nip',
-          'battle-cry',
+          'buffeting-wind',
           'spray-shot',
           'shoulder-bump',
           'silk-snare',
-          'snap-jab',
+          'sly-nip',
           'current-ram',
           'hold-fast',
           'chitter',
+          'cheap-shot',
           'swarm-darts',
-          'sweep-kick',
           'rain-chant',
           'rolling-charge',
           'gale-slice',
@@ -229,22 +229,22 @@ export const FAMILY = defineFamily(
           'swarm-signal',
           'crushing-hug',
           'deluge-beam',
-          'guard-breaker',
-          'drone-wave',
           'husk-breaker',
+          'umbral-wave',
+          'drone-wave',
           'favouring-wind',
-          'thread-trap',
-          'all-in-rush',
           'riptide-rush',
-          'gale-call',
-          'locust-storm',
-          'titan-press',
+          'bracing-stance',
+          'thread-trap',
+          'eclipse-rend',
+          'all-in-rush',
           'hive-onslaught',
-          'abyss-geyser',
-          'vanguard-smash',
-          'tidal-mend',
-          'zenith-plunge',
           'maelstrom-crush',
+          'abyss-geyser',
+          'grim-reckoning',
+          'tidal-mend',
+          'titan-press',
+          'chrysalis-flare',
         ],
         teachable: [
           'bite',
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -340,7 +340,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -356,11 +356,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'swarm-darts',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'swarm-darts',
           },
           {
             level: 50,
@@ -392,15 +392,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'husk-breaker',
           },
           {
             level: 142,
-            moveId: 'drone-wave',
+            moveId: 'umbral-wave',
           },
           {
             level: 158,
-            moveId: 'husk-breaker',
+            moveId: 'drone-wave',
           },
           {
             level: 175,
@@ -408,31 +408,31 @@ export const FAMILY = defineFamily(
           },
           {
             level: 193,
-            moveId: 'thread-trap',
-          },
-          {
-            level: 212,
-            moveId: 'all-in-rush',
-          },
-          {
-            level: 232,
             moveId: 'riptide-rush',
           },
           {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'thread-trap',
+          },
+          {
             level: 253,
-            moveId: 'gale-call',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
-            moveId: 'locust-storm',
+            moveId: 'all-in-rush',
           },
           {
             level: 298,
-            moveId: 'titan-press',
+            moveId: 'hive-onslaught',
           },
           {
             level: 322,
-            moveId: 'hive-onslaught',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 347,
@@ -440,7 +440,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'vanguard-smash',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -448,25 +448,25 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'zenith-plunge',
+            moveId: 'titan-press',
           },
           {
             level: 460,
-            moveId: 'maelstrom-crush',
+            moveId: 'chrysalis-flare',
           },
         ],
         movePlan: [
           'mandible-nip',
-          'battle-cry',
+          'buffeting-wind',
           'spray-shot',
           'shoulder-bump',
           'silk-snare',
-          'snap-jab',
+          'sly-nip',
           'current-ram',
           'hold-fast',
           'chitter',
+          'cheap-shot',
           'swarm-darts',
-          'sweep-kick',
           'rain-chant',
           'rolling-charge',
           'gale-slice',
@@ -474,22 +474,22 @@ export const FAMILY = defineFamily(
           'swarm-signal',
           'crushing-hug',
           'deluge-beam',
-          'guard-breaker',
-          'drone-wave',
           'husk-breaker',
+          'umbral-wave',
+          'drone-wave',
           'favouring-wind',
-          'thread-trap',
-          'all-in-rush',
           'riptide-rush',
-          'gale-call',
-          'locust-storm',
-          'titan-press',
+          'bracing-stance',
+          'thread-trap',
+          'eclipse-rend',
+          'all-in-rush',
           'hive-onslaught',
-          'abyss-geyser',
-          'vanguard-smash',
-          'tidal-mend',
-          'zenith-plunge',
           'maelstrom-crush',
+          'abyss-geyser',
+          'grim-reckoning',
+          'tidal-mend',
+          'titan-press',
+          'chrysalis-flare',
         ],
         teachable: [
           'bite',

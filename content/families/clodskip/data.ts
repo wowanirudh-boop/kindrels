@@ -794,7 +794,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'cinder-flick',
+            moveId: 'mud-fling',
           },
           {
             level: 13,
@@ -818,7 +818,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'hot-paw',
+            moveId: 'current-ram',
           },
           {
             level: 50,
@@ -834,7 +834,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'flare-lash',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
@@ -854,11 +854,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'blaze-rush',
+            moveId: 'fault-line',
           },
           {
             level: 158,
-            moveId: 'fault-line',
+            moveId: 'fin-blade',
           },
           {
             level: 175,
@@ -874,43 +874,43 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'magma-surge',
-          },
-          {
-            level: 253,
-            moveId: 'bracing-stance',
-          },
-          {
-            level: 275,
             moveId: 'jagged-ground',
           },
           {
-            level: 298,
-            moveId: 'tyrant-crush',
+            level: 253,
+            moveId: 'all-in-rush',
           },
           {
-            level: 322,
+            level: 275,
+            moveId: 'tidal-mend',
+          },
+          {
+            level: 298,
             moveId: 'cataclysm-breath',
           },
           {
+            level: 322,
+            moveId: 'tyrant-crush',
+          },
+          {
             level: 347,
-            moveId: 'titan-press',
-          },
-          {
-            level: 373,
-            moveId: 'kiln-crash',
-          },
-          {
-            level: 400,
             moveId: 'grand-clamour',
           },
           {
+            level: 373,
+            moveId: 'maelstrom-crush',
+          },
+          {
+            level: 400,
+            moveId: 'titan-press',
+          },
+          {
             level: 430,
-            moveId: 'tectonic-crush',
+            moveId: 'abyss-geyser',
           },
           {
             level: 460,
-            moveId: 'core-eruption',
+            moveId: 'bracing-stance',
           },
         ],
         movePlan: [
@@ -918,36 +918,36 @@ export const FAMILY = defineFamily(
           'dig-in',
           'shoulder-bump',
           'elder-gaze',
-          'cinder-flick',
+          'mud-fling',
           'stare-down',
           'tail-sweep',
           'scaleflare',
           'clod-hurl',
           'quick-step',
-          'hot-paw',
+          'current-ram',
           'regal-poise',
           'rolling-charge',
           'quicksand-trap',
-          'flare-lash',
+          'breaker-slam',
           'steady-breath',
           'ancestral-blast',
           'horncrest-charge',
           'echo-burst',
-          'blaze-rush',
           'fault-line',
+          'fin-blade',
           'crushing-hug',
           'hoard-guard',
           'skyrend-dive',
-          'magma-surge',
-          'bracing-stance',
           'jagged-ground',
-          'tyrant-crush',
+          'all-in-rush',
+          'tidal-mend',
           'cataclysm-breath',
-          'titan-press',
-          'kiln-crash',
+          'tyrant-crush',
           'grand-clamour',
-          'tectonic-crush',
-          'core-eruption',
+          'maelstrom-crush',
+          'titan-press',
+          'abyss-geyser',
+          'bracing-stance',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'recoil', 'sound'],
         evolutions: [],

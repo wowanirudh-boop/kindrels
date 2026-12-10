@@ -275,12 +275,12 @@ export const FAMILY = defineFamily(
         name: 'Tuskboulder',
         types: ['rock'],
         base: {
-          hp: 85,
+          hp: 84,
           atk: 99,
           def: 125,
           spa: 71,
           spd: 84,
-          spe: 64,
+          spe: 65,
         },
         anatomy: ['legs', 'tail', 'jaws'],
         captureResistance: 65,
@@ -504,9 +504,9 @@ export const FAMILY = defineFamily(
         base: {
           hp: 89,
           atk: 98,
-          def: 112,
+          def: 111,
           spa: 75,
-          spd: 90,
+          spd: 91,
           spe: 64,
         },
         anatomy: ['legs', 'tail', 'jaws'],
@@ -549,7 +549,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'burnish',
+            moveId: 'granite-set',
           },
           {
             level: 1,
@@ -581,7 +581,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'gear-grind',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -597,19 +597,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rain-chant',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'alloy-lash',
-          },
-          {
-            level: 88,
             moveId: 'breaker-slam',
           },
           {
+            level: 88,
+            moveId: 'rain-chant',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -625,11 +625,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'forge-hammer',
+            moveId: 'snow-song',
           },
           {
             level: 175,
-            moveId: 'snow-song',
+            moveId: 'boulder-roll',
           },
           {
             level: 193,
@@ -645,7 +645,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'bulwark-plating',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -665,7 +665,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'anvil-drop',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -682,7 +682,7 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'frost-nip',
-          'burnish',
+          'granite-set',
           'spray-shot',
           'shoulder-bump',
           'biting-chill',
@@ -690,28 +690,28 @@ export const FAMILY = defineFamily(
           'current-ram',
           'hold-fast',
           'rime-dart',
-          'gear-grind',
+          'cheap-shot',
           'glacier-glide',
           'frost-armour',
           'rolling-charge',
-          'rain-chant',
-          'alloy-lash',
+          'gloom-pulse',
           'breaker-slam',
-          'echo-burst',
+          'rain-chant',
+          'crushing-hug',
           'deluge-beam',
           'crag-crash',
           'frost-lance',
-          'forge-hammer',
           'snow-song',
+          'boulder-roll',
           'crystal-ward',
           'all-in-rush',
           'riptide-rush',
-          'bulwark-plating',
+          'dark-scheme',
           'cold-snap',
           'titan-press',
           'glacier-drop',
           'abyss-geyser',
-          'anvil-drop',
+          'grim-reckoning',
           'tidal-mend',
           'landslip-barrage',
           'maelstrom-crush',

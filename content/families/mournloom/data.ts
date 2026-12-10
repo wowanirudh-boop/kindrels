@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dim-thoughts',
           },
           {
             level: 1,
@@ -90,11 +90,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'orbit-shift',
+            moveId: 'mind-prod',
           },
           {
             level: 13,
-            moveId: 'pebble-shot',
+            moveId: 'orbit-shift',
           },
           {
             level: 18,
@@ -102,19 +102,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'geode-glint',
+            moveId: 'quick-step',
           },
           {
             level: 29,
-            moveId: 'cheap-shot',
+            moveId: 'geode-glint',
           },
           {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
-            moveId: 'inner-force',
+            moveId: 'shade-swipe',
           },
           {
             level: 50,
@@ -122,19 +122,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'goad',
+            moveId: 'steady-breath',
           },
           {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'goad',
           },
           {
             level: 77,
-            moveId: 'star-alignment',
+            moveId: 'thought-lance',
           },
           {
             level: 88,
-            moveId: 'ecliptic-swing',
+            moveId: 'star-alignment',
           },
           {
             level: 100,
@@ -158,11 +158,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'mind-spike',
           },
           {
             level: 193,
-            moveId: 'pulsar-burst',
+            moveId: 'dark-scheme',
           },
           {
             level: 212,
@@ -170,7 +170,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'dark-scheme',
+            moveId: 'pulsar-burst',
           },
           {
             level: 253,
@@ -190,11 +190,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'nova-collapse',
+            moveId: 'mind-tempest',
           },
           {
             level: 373,
-            moveId: 'spirit-cannon',
+            moveId: 'nova-collapse',
           },
           {
             level: 400,
@@ -202,48 +202,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'titan-press',
+            moveId: 'neural-tide',
           },
           {
             level: 460,
-            moveId: 'sand-call',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
           'stardust-flick',
-          'battle-cry',
+          'dim-thoughts',
           'sly-nip',
           'stare-down',
+          'mind-prod',
           'orbit-shift',
-          'pebble-shot',
           'gravity-tug',
+          'quick-step',
           'geode-glint',
           'cheap-shot',
-          'hold-fast',
-          'inner-force',
+          'shade-swipe',
           'gloom-pulse',
+          'steady-breath',
           'goad',
-          'rolling-charge',
+          'thought-lance',
           'star-alignment',
-          'ecliptic-swing',
           'echo-burst',
           'nebula-ray',
           'crystal-ray',
           'umbral-wave',
           'ambush-maul',
-          'iron-stance',
-          'pulsar-burst',
-          'bracing-stance',
+          'mind-spike',
           'dark-scheme',
+          'bracing-stance',
+          'pulsar-burst',
           'monolith-drop',
           'starfall-rite',
           'grand-clamour',
           'midnight-requiem',
+          'mind-tempest',
           'nova-collapse',
-          'spirit-cannon',
           'grim-reckoning',
+          'neural-tide',
           'titan-press',
-          'sand-call',
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound', 'weather'],
         evolutions: [],

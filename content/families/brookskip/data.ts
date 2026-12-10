@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'sticky-sap',
           },
           {
             level: 1,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'leaf-dart',
           },
           {
             level: 50,
@@ -127,39 +127,39 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'iron-stance',
-          },
-          {
-            level: 77,
             moveId: 'breaker-slam',
           },
           {
-            level: 88,
+            level: 77,
             moveId: 'steady-breath',
           },
           {
-            level: 100,
-            moveId: 'drone-wave',
+            level: 88,
+            moveId: 'drowsy-pollen',
           },
           {
-            level: 113,
+            level: 100,
             moveId: 'husk-breaker',
           },
           {
+            level: 113,
+            moveId: 'drone-wave',
+          },
+          {
             level: 127,
-            moveId: 'echo-burst',
-          },
-          {
-            level: 142,
-            moveId: 'guard-breaker',
-          },
-          {
-            level: 158,
             moveId: 'crushing-hug',
           },
           {
+            level: 142,
+            moveId: 'timber-fall',
+          },
+          {
+            level: 158,
+            moveId: 'canopy-beam',
+          },
+          {
             level: 175,
-            moveId: 'deluge-beam',
+            moveId: 'echo-burst',
           },
           {
             level: 193,
@@ -171,7 +171,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'mountain-breaker',
+            moveId: 'riptide-rush',
           },
           {
             level: 253,
@@ -179,7 +179,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'second-wind',
+            moveId: 'tidal-mend',
           },
           {
             level: 298,
@@ -195,24 +195,24 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'maelstrom-crush',
+            moveId: 'ironbark-ram',
           },
           {
             level: 400,
-            moveId: 'bracing-stance',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'bracing-stance',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'wildwood-rite',
           },
         ],
         movePlan: [
           'mandible-nip',
-          'battle-cry',
+          'sticky-sap',
           'shoulder-bump',
           'silk-snare',
           'spray-shot',
@@ -221,30 +221,30 @@ export const FAMILY = defineFamily(
           'chitter',
           'current-ram',
           'quick-step',
-          'sweep-kick',
+          'leaf-dart',
           'swarm-signal',
           'rolling-charge',
-          'iron-stance',
           'breaker-slam',
           'steady-breath',
-          'drone-wave',
+          'drowsy-pollen',
           'husk-breaker',
-          'echo-burst',
-          'guard-breaker',
+          'drone-wave',
           'crushing-hug',
-          'deluge-beam',
+          'timber-fall',
+          'canopy-beam',
+          'echo-burst',
           'thread-trap',
           'locust-storm',
-          'mountain-breaker',
+          'riptide-rush',
           'all-in-rush',
-          'second-wind',
+          'tidal-mend',
           'hive-onslaught',
           'chrysalis-flare',
           'titan-press',
+          'ironbark-ram',
           'maelstrom-crush',
           'bracing-stance',
-          'vanguard-smash',
-          'grand-clamour',
+          'wildwood-rite',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'sticky-sap',
           },
           {
             level: 1,
@@ -348,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'leaf-dart',
           },
           {
             level: 50,
@@ -360,39 +360,39 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'iron-stance',
-          },
-          {
-            level: 77,
             moveId: 'breaker-slam',
           },
           {
-            level: 88,
+            level: 77,
             moveId: 'steady-breath',
           },
           {
-            level: 100,
-            moveId: 'drone-wave',
+            level: 88,
+            moveId: 'drowsy-pollen',
           },
           {
-            level: 113,
+            level: 100,
             moveId: 'husk-breaker',
           },
           {
+            level: 113,
+            moveId: 'drone-wave',
+          },
+          {
             level: 127,
-            moveId: 'echo-burst',
-          },
-          {
-            level: 142,
-            moveId: 'guard-breaker',
-          },
-          {
-            level: 158,
             moveId: 'crushing-hug',
           },
           {
+            level: 142,
+            moveId: 'timber-fall',
+          },
+          {
+            level: 158,
+            moveId: 'canopy-beam',
+          },
+          {
             level: 175,
-            moveId: 'deluge-beam',
+            moveId: 'echo-burst',
           },
           {
             level: 193,
@@ -404,7 +404,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'mountain-breaker',
+            moveId: 'riptide-rush',
           },
           {
             level: 253,
@@ -412,7 +412,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'second-wind',
+            moveId: 'tidal-mend',
           },
           {
             level: 298,
@@ -428,24 +428,24 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'maelstrom-crush',
+            moveId: 'ironbark-ram',
           },
           {
             level: 400,
-            moveId: 'bracing-stance',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'bracing-stance',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'wildwood-rite',
           },
         ],
         movePlan: [
           'mandible-nip',
-          'battle-cry',
+          'sticky-sap',
           'shoulder-bump',
           'silk-snare',
           'spray-shot',
@@ -454,30 +454,30 @@ export const FAMILY = defineFamily(
           'chitter',
           'current-ram',
           'quick-step',
-          'sweep-kick',
+          'leaf-dart',
           'swarm-signal',
           'rolling-charge',
-          'iron-stance',
           'breaker-slam',
           'steady-breath',
-          'drone-wave',
+          'drowsy-pollen',
           'husk-breaker',
-          'echo-burst',
-          'guard-breaker',
+          'drone-wave',
           'crushing-hug',
-          'deluge-beam',
+          'timber-fall',
+          'canopy-beam',
+          'echo-burst',
           'thread-trap',
           'locust-storm',
-          'mountain-breaker',
+          'riptide-rush',
           'all-in-rush',
-          'second-wind',
+          'tidal-mend',
           'hive-onslaught',
           'chrysalis-flare',
           'titan-press',
+          'ironbark-ram',
           'maelstrom-crush',
           'bracing-stance',
-          'vanguard-smash',
-          'grand-clamour',
+          'wildwood-rite',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound'],
         evolutions: [],

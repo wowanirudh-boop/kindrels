@@ -32,11 +32,11 @@ export const FAMILY = defineFamily(
         name: 'Fifecada',
         types: ['bug'],
         base: {
-          hp: 79,
+          hp: 78,
           atk: 92,
           def: 87,
           spa: 75,
-          spd: 74,
+          spd: 75,
           spe: 111,
         },
         anatomy: ['legs', 'wings'],
@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -98,15 +98,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'chitter',
-          },
-          {
-            level: 23,
             moveId: 'swarm-darts',
           },
           {
+            level: 23,
+            moveId: 'chitter',
+          },
+          {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'swoop',
           },
           {
             level: 35,
@@ -114,7 +114,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'leaf-dart',
           },
           {
             level: 50,
@@ -126,11 +126,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'frost-armour',
+            moveId: 'drowsy-pollen',
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'gale-slice',
           },
           {
             level: 88,
@@ -138,27 +138,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 100,
-            moveId: 'drone-wave',
-          },
-          {
-            level: 113,
             moveId: 'husk-breaker',
           },
           {
+            level: 113,
+            moveId: 'drone-wave',
+          },
+          {
             level: 127,
-            moveId: 'echo-burst',
-          },
-          {
-            level: 142,
-            moveId: 'guard-breaker',
-          },
-          {
-            level: 158,
             moveId: 'crushing-hug',
           },
           {
+            level: 142,
+            moveId: 'talon-dive',
+          },
+          {
+            level: 158,
+            moveId: 'timber-fall',
+          },
+          {
             level: 175,
-            moveId: 'frost-lance',
+            moveId: 'echo-burst',
           },
           {
             level: 193,
@@ -170,7 +170,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'mountain-breaker',
+            moveId: 'skyfall-strike',
           },
           {
             level: 253,
@@ -178,7 +178,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'crystal-ward',
+            moveId: 'gale-call',
           },
           {
             level: 298,
@@ -194,56 +194,56 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'ironbark-ram',
           },
           {
             level: 400,
-            moveId: 'bracing-stance',
+            moveId: 'zenith-plunge',
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'bracing-stance',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'wildwood-rite',
           },
         ],
         movePlan: [
           'mandible-nip',
-          'battle-cry',
+          'buffeting-wind',
           'shoulder-bump',
           'silk-snare',
-          'frost-nip',
+          'breeze-cut',
           'stare-down',
-          'chitter',
           'swarm-darts',
-          'inner-force',
+          'chitter',
+          'swoop',
           'quick-step',
-          'glacier-glide',
+          'leaf-dart',
           'swarm-signal',
           'rolling-charge',
-          'frost-armour',
-          'rising-knee',
+          'drowsy-pollen',
+          'gale-slice',
           'steady-breath',
-          'drone-wave',
           'husk-breaker',
-          'echo-burst',
-          'guard-breaker',
+          'drone-wave',
           'crushing-hug',
-          'frost-lance',
+          'talon-dive',
+          'timber-fall',
+          'echo-burst',
           'thread-trap',
           'locust-storm',
-          'mountain-breaker',
+          'skyfall-strike',
           'all-in-rush',
-          'crystal-ward',
+          'gale-call',
           'hive-onslaught',
           'chrysalis-flare',
           'titan-press',
-          'glacier-drop',
+          'ironbark-ram',
+          'zenith-plunge',
           'bracing-stance',
-          'vanguard-smash',
-          'grand-clamour',
+          'wildwood-rite',
         ],
         teachable: [
           'charge',

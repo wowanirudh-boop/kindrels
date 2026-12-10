@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'buffeting-wind',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -106,7 +106,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'cheap-shot',
+            moveId: 'sweep-kick',
           },
           {
             level: 35,
@@ -114,7 +114,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'shade-swipe',
+            moveId: 'swoop',
           },
           {
             level: 50,
@@ -134,7 +134,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'gloom-pulse',
+            moveId: 'rising-knee',
           },
           {
             level: 100,
@@ -150,11 +150,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'ambush-maul',
+            moveId: 'guard-breaker',
           },
           {
             level: 158,
-            moveId: 'talon-dive',
+            moveId: 'vortex-lance',
           },
           {
             level: 175,
@@ -170,7 +170,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'dark-scheme',
+            moveId: 'gale-call',
           },
           {
             level: 253,
@@ -178,7 +178,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'gale-call',
+            moveId: 'second-wind',
           },
           {
             level: 298,
@@ -194,7 +194,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'grim-reckoning',
+            moveId: 'vanguard-smash',
           },
           {
             level: 400,
@@ -211,36 +211,36 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'rivet-tap',
-          'buffeting-wind',
+          'battle-cry',
           'shoulder-bump',
           'burnish',
           'breeze-cut',
           'stare-down',
           'gear-grind',
           'chime-pulse',
-          'cheap-shot',
+          'sweep-kick',
           'quick-step',
-          'shade-swipe',
+          'swoop',
           'plate-up',
           'rolling-charge',
           'gale-slice',
           'steady-breath',
-          'gloom-pulse',
+          'rising-knee',
           'forge-hammer',
           'magnetic-lance',
           'crushing-hug',
-          'ambush-maul',
-          'talon-dive',
+          'guard-breaker',
+          'vortex-lance',
           'echo-burst',
           'bulwark-plating',
           'piston-drive',
-          'dark-scheme',
-          'all-in-rush',
           'gale-call',
+          'all-in-rush',
+          'second-wind',
           'anvil-drop',
           'coilgun-blast',
           'titan-press',
-          'grim-reckoning',
+          'vanguard-smash',
           'bracing-stance',
           'zenith-plunge',
           'grand-clamour',

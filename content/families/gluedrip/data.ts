@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'orbit-shift',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'stardust-flick',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'starshard-toss',
+            moveId: 'swarm-darts',
           },
           {
             level: 42,
@@ -127,11 +127,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'ecliptic-swing',
+            moveId: 'venom-dose',
           },
           {
             level: 77,
-            moveId: 'venom-dose',
+            moveId: 'gale-slice',
           },
           {
             level: 88,
@@ -147,47 +147,47 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bolide-crash',
+            moveId: 'husk-breaker',
           },
           {
             level: 142,
-            moveId: 'blight-pulse',
-          },
-          {
-            level: 158,
             moveId: 'timber-fall',
           },
           {
+            level: 158,
+            moveId: 'blight-pulse',
+          },
+          {
             level: 175,
-            moveId: 'star-alignment',
+            moveId: 'favouring-wind',
           },
           {
             level: 193,
-            moveId: 'purge-draught',
-          },
-          {
-            level: 212,
-            moveId: 'all-in-rush',
-          },
-          {
-            level: 232,
             moveId: 'rot-crush',
           },
           {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'purge-draught',
+          },
+          {
             level: 253,
-            moveId: 'starfall-rite',
+            moveId: 'skyfall-strike',
           },
           {
             level: 275,
-            moveId: 'verdant-siphon',
+            moveId: 'all-in-rush',
           },
           {
             level: 298,
-            moveId: 'titan-press',
+            moveId: 'acid-maw',
           },
           {
             level: 322,
-            moveId: 'acid-maw',
+            moveId: 'ironbark-ram',
           },
           {
             level: 347,
@@ -195,56 +195,56 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'ironbark-ram',
-          },
-          {
-            level: 400,
             moveId: 'wildwood-rite',
           },
           {
+            level: 400,
+            moveId: 'titan-press',
+          },
+          {
             level: 430,
-            moveId: 'hive-onslaught',
+            moveId: 'forest-fury',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'hive-onslaught',
           },
         ],
         movePlan: [
           'thorn-flick',
-          'orbit-shift',
+          'buffeting-wind',
           'venom-prick',
           'stare-down',
-          'stardust-flick',
+          'breeze-cut',
           'foul-mist',
           'gall-strike',
           'quick-step',
           'bile-spit',
-          'starshard-toss',
+          'swarm-darts',
           'leaf-dart',
           'drowsy-pollen',
           'rolling-charge',
-          'ecliptic-swing',
           'venom-dose',
+          'gale-slice',
           'miasma-wave',
           'crushing-hug',
           'corroding-claw',
-          'bolide-crash',
-          'blight-pulse',
+          'husk-breaker',
           'timber-fall',
-          'star-alignment',
-          'purge-draught',
-          'all-in-rush',
+          'blight-pulse',
+          'favouring-wind',
           'rot-crush',
-          'starfall-rite',
-          'verdant-siphon',
-          'titan-press',
+          'bracing-stance',
+          'purge-draught',
+          'skyfall-strike',
+          'all-in-rush',
           'acid-maw',
-          'chrysalis-flare',
           'ironbark-ram',
+          'chrysalis-flare',
           'wildwood-rite',
+          'titan-press',
+          'forest-fury',
           'hive-onslaught',
-          'grand-clamour',
         ],
         teachable: [
           'bite',
@@ -277,10 +277,10 @@ export const FAMILY = defineFamily(
         types: ['poison', 'grass'],
         base: {
           hp: 86,
-          atk: 90,
+          atk: 89,
           def: 79,
           spa: 81,
-          spd: 108,
+          spd: 109,
           spe: 88,
         },
         anatomy: ['legs', 'jaws', 'wings'],
@@ -323,7 +323,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'orbit-shift',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -335,7 +335,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'stardust-flick',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -355,7 +355,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'starshard-toss',
+            moveId: 'swarm-darts',
           },
           {
             level: 42,
@@ -371,11 +371,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'ecliptic-swing',
+            moveId: 'venom-dose',
           },
           {
             level: 77,
-            moveId: 'venom-dose',
+            moveId: 'gale-slice',
           },
           {
             level: 88,
@@ -391,19 +391,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bolide-crash',
+            moveId: 'husk-breaker',
           },
           {
             level: 142,
-            moveId: 'blight-pulse',
-          },
-          {
-            level: 158,
             moveId: 'timber-fall',
           },
           {
+            level: 158,
+            moveId: 'talon-dive',
+          },
+          {
             level: 175,
-            moveId: 'star-alignment',
+            moveId: 'blight-pulse',
           },
           {
             level: 193,
@@ -411,7 +411,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'all-in-rush',
+            moveId: 'bracing-stance',
           },
           {
             level: 232,
@@ -419,11 +419,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'starfall-rite',
+            moveId: 'skyfall-strike',
           },
           {
             level: 275,
-            moveId: 'verdant-siphon',
+            moveId: 'wildwood-rite',
           },
           {
             level: 298,
@@ -443,7 +443,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'wildwood-rite',
+            moveId: 'forest-fury',
           },
           {
             level: 430,
@@ -456,37 +456,37 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'thorn-flick',
-          'orbit-shift',
+          'buffeting-wind',
           'venom-prick',
           'stare-down',
-          'stardust-flick',
+          'breeze-cut',
           'foul-mist',
           'gall-strike',
           'quick-step',
           'bile-spit',
-          'starshard-toss',
+          'swarm-darts',
           'leaf-dart',
           'drowsy-pollen',
           'rolling-charge',
-          'ecliptic-swing',
           'venom-dose',
+          'gale-slice',
           'miasma-wave',
           'crushing-hug',
           'corroding-claw',
-          'bolide-crash',
-          'blight-pulse',
+          'husk-breaker',
           'timber-fall',
-          'star-alignment',
+          'talon-dive',
+          'blight-pulse',
           'purge-draught',
-          'all-in-rush',
+          'bracing-stance',
           'rot-crush',
-          'starfall-rite',
-          'verdant-siphon',
+          'skyfall-strike',
+          'wildwood-rite',
           'titan-press',
           'acid-maw',
           'chrysalis-flare',
           'ironbark-ram',
-          'wildwood-rite',
+          'forest-fury',
           'hive-onslaught',
           'grand-clamour',
         ],

@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'snap-jab',
+            moveId: 'glimmer',
           },
           {
             level: 13,
@@ -107,15 +107,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'prism-dart',
           },
           {
             level: 35,
-            moveId: 'whistling-wind',
+            moveId: 'hold-fast',
           },
           {
             level: 42,
-            moveId: 'hold-fast',
+            moveId: 'whistling-wind',
           },
           {
             level: 50,
@@ -131,11 +131,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'steady-breath',
+            moveId: 'gleam-lance',
           },
           {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -151,11 +151,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'vortex-lance',
+            moveId: 'dawn-ray',
           },
           {
             level: 158,
-            moveId: 'favouring-wind',
+            moveId: 'vortex-lance',
           },
           {
             level: 175,
@@ -179,7 +179,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'mountain-breaker',
+            moveId: 'radiant-rush',
           },
           {
             level: 298,
@@ -199,7 +199,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'zenith-radiance',
           },
           {
             level: 430,
@@ -207,7 +207,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'second-wind',
+            moveId: 'lumen-ward',
           },
         ],
         movePlan: [
@@ -215,36 +215,36 @@ export const FAMILY = defineFamily(
           'breeze-cut',
           'spectral-tap',
           'stare-down',
-          'snap-jab',
+          'glimmer',
           'shoulder-bump',
           'wisp-bolt',
           'fade-out',
-          'inner-force',
-          'whistling-wind',
+          'prism-dart',
           'hold-fast',
+          'whistling-wind',
           'lingering-dread',
           'gale-slice',
           'rolling-charge',
+          'gleam-lance',
           'steady-breath',
-          'rising-knee',
           'soul-siphon',
           'wraith-raid',
           'echo-burst',
+          'dawn-ray',
           'vortex-lance',
-          'favouring-wind',
           'crushing-hug',
           'phantom-surge',
           'hollowing-gaze',
           'gale-call',
           'bracing-stance',
-          'mountain-breaker',
+          'radiant-rush',
           'wailing-tide',
           'spectre-crash',
           'grand-clamour',
           'jetstream-burst',
-          'spirit-cannon',
+          'zenith-radiance',
           'titan-press',
-          'second-wind',
+          'lumen-ward',
         ],
         teachable: ['beam', 'bite', 'contact', 'drain', 'guard', 'powder', 'sound', 'weather'],
         evolutions: [
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'snap-jab',
+            moveId: 'glimmer',
           },
           {
             level: 13,
@@ -340,15 +340,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'prism-dart',
           },
           {
             level: 35,
-            moveId: 'whistling-wind',
+            moveId: 'hold-fast',
           },
           {
             level: 42,
-            moveId: 'hold-fast',
+            moveId: 'whistling-wind',
           },
           {
             level: 50,
@@ -364,11 +364,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'steady-breath',
+            moveId: 'gleam-lance',
           },
           {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -384,11 +384,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'vortex-lance',
+            moveId: 'dawn-ray',
           },
           {
             level: 158,
-            moveId: 'favouring-wind',
+            moveId: 'vortex-lance',
           },
           {
             level: 175,
@@ -412,7 +412,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'mountain-breaker',
+            moveId: 'radiant-rush',
           },
           {
             level: 298,
@@ -432,7 +432,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'zenith-radiance',
           },
           {
             level: 430,
@@ -440,7 +440,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'second-wind',
+            moveId: 'lumen-ward',
           },
         ],
         movePlan: [
@@ -448,36 +448,36 @@ export const FAMILY = defineFamily(
           'breeze-cut',
           'spectral-tap',
           'stare-down',
-          'snap-jab',
+          'glimmer',
           'shoulder-bump',
           'wisp-bolt',
           'fade-out',
-          'inner-force',
-          'whistling-wind',
+          'prism-dart',
           'hold-fast',
+          'whistling-wind',
           'lingering-dread',
           'gale-slice',
           'rolling-charge',
+          'gleam-lance',
           'steady-breath',
-          'rising-knee',
           'soul-siphon',
           'wraith-raid',
           'echo-burst',
+          'dawn-ray',
           'vortex-lance',
-          'favouring-wind',
           'crushing-hug',
           'phantom-surge',
           'hollowing-gaze',
           'gale-call',
           'bracing-stance',
-          'mountain-breaker',
+          'radiant-rush',
           'wailing-tide',
           'spectre-crash',
           'grand-clamour',
           'jetstream-burst',
-          'spirit-cannon',
+          'zenith-radiance',
           'titan-press',
-          'second-wind',
+          'lumen-ward',
         ],
         teachable: ['beam', 'bite', 'contact', 'drain', 'guard', 'powder', 'sound', 'weather'],
         evolutions: [],

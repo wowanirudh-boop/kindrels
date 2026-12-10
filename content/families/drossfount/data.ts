@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -94,7 +94,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -110,11 +110,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'gear-grind',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'gear-grind',
           },
           {
             level: 50,
@@ -126,19 +126,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rain-chant',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
-          },
-          {
-            level: 88,
             moveId: 'alloy-lash',
           },
           {
+            level: 88,
+            moveId: 'rain-chant',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -146,11 +146,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crag-crash',
+            moveId: 'forge-hammer',
           },
           {
             level: 142,
-            moveId: 'forge-hammer',
+            moveId: 'umbral-wave',
           },
           {
             level: 158,
@@ -158,31 +158,31 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'favouring-wind',
           },
           {
             level: 193,
-            moveId: 'bulwark-plating',
-          },
-          {
-            level: 212,
-            moveId: 'all-in-rush',
-          },
-          {
-            level: 232,
             moveId: 'piston-drive',
           },
           {
-            level: 253,
-            moveId: 'crystal-ward',
+            level: 212,
+            moveId: 'bracing-stance',
           },
           {
-            level: 275,
+            level: 232,
             moveId: 'riptide-rush',
           },
           {
+            level: 253,
+            moveId: 'eclipse-rend',
+          },
+          {
+            level: 275,
+            moveId: 'bulwark-plating',
+          },
+          {
             level: 298,
-            moveId: 'grand-clamour',
+            moveId: 'titan-press',
           },
           {
             level: 322,
@@ -194,7 +194,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -202,7 +202,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'titan-press',
+            moveId: 'zenith-plunge',
           },
           {
             level: 460,
@@ -211,38 +211,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'rivet-tap',
-          'biting-chill',
+          'buffeting-wind',
           'spray-shot',
           'shoulder-bump',
           'burnish',
-          'frost-nip',
+          'sly-nip',
           'current-ram',
           'hold-fast',
           'chime-pulse',
+          'cheap-shot',
           'gear-grind',
-          'glacier-glide',
           'plate-up',
           'rolling-charge',
-          'rain-chant',
-          'boulder-roll',
+          'gale-slice',
           'alloy-lash',
-          'echo-burst',
+          'rain-chant',
+          'crushing-hug',
           'deluge-beam',
-          'crag-crash',
           'forge-hammer',
+          'umbral-wave',
           'magnetic-lance',
-          'frost-armour',
-          'bulwark-plating',
-          'all-in-rush',
+          'favouring-wind',
           'piston-drive',
-          'crystal-ward',
+          'bracing-stance',
           'riptide-rush',
-          'grand-clamour',
+          'eclipse-rend',
+          'bulwark-plating',
+          'titan-press',
           'anvil-drop',
           'abyss-geyser',
-          'glacier-drop',
+          'grim-reckoning',
           'tidal-mend',
-          'titan-press',
+          'zenith-plunge',
           'maelstrom-crush',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'heal', 'sound', 'weather'],

@@ -87,7 +87,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 9,
@@ -123,19 +123,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'furrow-charge',
+            moveId: 'gale-slice',
           },
           {
             level: 67,
-            moveId: 'gloom-pulse',
-          },
-          {
-            level: 77,
             moveId: 'rolling-charge',
           },
           {
+            level: 77,
+            moveId: 'steady-breath',
+          },
+          {
             level: 88,
-            moveId: 'frost-armour',
+            moveId: 'furrow-charge',
           },
           {
             level: 100,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'steady-breath',
+            moveId: 'gloom-pulse',
           },
           {
             level: 193,
@@ -167,27 +167,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'all-in-rush',
+            moveId: 'dark-scheme',
           },
           {
             level: 232,
-            moveId: 'crystal-ward',
-          },
-          {
-            level: 253,
-            moveId: 'eclipse-rend',
-          },
-          {
-            level: 275,
             moveId: 'mountain-breaker',
           },
           {
+            level: 253,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 275,
+            moveId: 'gale-call',
+          },
+          {
             level: 298,
-            moveId: 'grand-clamour',
+            moveId: 'grim-reckoning',
           },
           {
             level: 322,
-            moveId: 'grim-reckoning',
+            moveId: 'titan-press',
           },
           {
             level: 347,
@@ -195,15 +195,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'titan-press',
+            moveId: 'grand-clamour',
           },
           {
             level: 400,
-            moveId: 'dark-scheme',
+            moveId: 'tectonic-crush',
           },
           {
             level: 430,
-            moveId: 'glacier-drop',
+            moveId: 'eclipse-rend',
           },
           {
             level: 460,
@@ -214,7 +214,7 @@ export const FAMILY = defineFamily(
           'shoulder-bump',
           'battle-cry',
           'sly-nip',
-          'mud-fling',
+          'breeze-cut',
           'sneer',
           'stare-down',
           'cheap-shot',
@@ -223,27 +223,27 @@ export const FAMILY = defineFamily(
           'dust-spiral',
           'shade-swipe',
           'goad',
-          'furrow-charge',
-          'gloom-pulse',
+          'gale-slice',
           'rolling-charge',
-          'frost-armour',
+          'steady-breath',
+          'furrow-charge',
           'crushing-hug',
           'echo-burst',
           'fault-line',
           'umbral-wave',
           'grapple-throw',
-          'steady-breath',
+          'gloom-pulse',
           'bracing-stance',
-          'all-in-rush',
-          'crystal-ward',
-          'eclipse-rend',
-          'mountain-breaker',
-          'grand-clamour',
-          'grim-reckoning',
-          'core-eruption',
-          'titan-press',
           'dark-scheme',
-          'glacier-drop',
+          'mountain-breaker',
+          'all-in-rush',
+          'gale-call',
+          'grim-reckoning',
+          'titan-press',
+          'core-eruption',
+          'grand-clamour',
+          'tectonic-crush',
+          'eclipse-rend',
           'midnight-requiem',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'heal', 'interrupt', 'sound'],
@@ -320,7 +320,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 9,
@@ -356,19 +356,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'furrow-charge',
+            moveId: 'gale-slice',
           },
           {
             level: 67,
-            moveId: 'gloom-pulse',
-          },
-          {
-            level: 77,
             moveId: 'rolling-charge',
           },
           {
+            level: 77,
+            moveId: 'steady-breath',
+          },
+          {
             level: 88,
-            moveId: 'frost-armour',
+            moveId: 'furrow-charge',
           },
           {
             level: 100,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'steady-breath',
+            moveId: 'gloom-pulse',
           },
           {
             level: 193,
@@ -400,27 +400,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'all-in-rush',
+            moveId: 'dark-scheme',
           },
           {
             level: 232,
-            moveId: 'crystal-ward',
-          },
-          {
-            level: 253,
-            moveId: 'eclipse-rend',
-          },
-          {
-            level: 275,
             moveId: 'mountain-breaker',
           },
           {
+            level: 253,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 275,
+            moveId: 'gale-call',
+          },
+          {
             level: 298,
-            moveId: 'grand-clamour',
+            moveId: 'grim-reckoning',
           },
           {
             level: 322,
-            moveId: 'grim-reckoning',
+            moveId: 'titan-press',
           },
           {
             level: 347,
@@ -428,15 +428,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'titan-press',
+            moveId: 'grand-clamour',
           },
           {
             level: 400,
-            moveId: 'dark-scheme',
+            moveId: 'tectonic-crush',
           },
           {
             level: 430,
-            moveId: 'glacier-drop',
+            moveId: 'eclipse-rend',
           },
           {
             level: 460,
@@ -447,7 +447,7 @@ export const FAMILY = defineFamily(
           'shoulder-bump',
           'battle-cry',
           'sly-nip',
-          'mud-fling',
+          'breeze-cut',
           'sneer',
           'stare-down',
           'cheap-shot',
@@ -456,27 +456,27 @@ export const FAMILY = defineFamily(
           'dust-spiral',
           'shade-swipe',
           'goad',
-          'furrow-charge',
-          'gloom-pulse',
+          'gale-slice',
           'rolling-charge',
-          'frost-armour',
+          'steady-breath',
+          'furrow-charge',
           'crushing-hug',
           'echo-burst',
           'fault-line',
           'umbral-wave',
           'grapple-throw',
-          'steady-breath',
+          'gloom-pulse',
           'bracing-stance',
-          'all-in-rush',
-          'crystal-ward',
-          'eclipse-rend',
-          'mountain-breaker',
-          'grand-clamour',
-          'grim-reckoning',
-          'core-eruption',
-          'titan-press',
           'dark-scheme',
-          'glacier-drop',
+          'mountain-breaker',
+          'all-in-rush',
+          'gale-call',
+          'grim-reckoning',
+          'titan-press',
+          'core-eruption',
+          'grand-clamour',
+          'tectonic-crush',
+          'eclipse-rend',
           'midnight-requiem',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'heal', 'interrupt', 'sound'],

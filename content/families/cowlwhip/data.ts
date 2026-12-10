@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'orbit-shift',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'spray-shot',
+            moveId: 'mandible-nip',
           },
           {
             level: 13,
@@ -107,23 +107,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'gravity-tug',
+            moveId: 'chitter',
           },
           {
             level: 35,
-            moveId: 'quick-step',
+            moveId: 'hold-fast',
           },
           {
             level: 42,
-            moveId: 'current-ram',
+            moveId: 'inner-force',
           },
           {
             level: 50,
-            moveId: 'goad',
+            moveId: 'gloom-pulse',
           },
           {
             level: 58,
-            moveId: 'gloom-pulse',
+            moveId: 'goad',
           },
           {
             level: 67,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'breaker-slam',
+            moveId: 'rising-knee',
           },
           {
             level: 88,
@@ -143,7 +143,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'bolide-crash',
+            moveId: 'guard-breaker',
           },
           {
             level: 127,
@@ -151,11 +151,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'deluge-beam',
+            moveId: 'husk-breaker',
           },
           {
             level: 158,
-            moveId: 'rain-chant',
+            moveId: 'drone-wave',
           },
           {
             level: 175,
@@ -171,7 +171,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'riptide-rush',
+            moveId: 'mountain-breaker',
           },
           {
             level: 253,
@@ -179,7 +179,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'starfall-rite',
+            moveId: 'second-wind',
           },
           {
             level: 298,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'maelstrom-crush',
+            moveId: 'hive-onslaught',
           },
           {
             level: 400,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'singularity-crush',
+            moveId: 'vanguard-smash',
           },
           {
             level: 460,
@@ -212,38 +212,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'sly-nip',
-          'orbit-shift',
+          'battle-cry',
           'shoulder-bump',
           'sneer',
-          'spray-shot',
+          'mandible-nip',
           'stare-down',
           'cheap-shot',
           'shade-swipe',
-          'gravity-tug',
-          'quick-step',
-          'current-ram',
-          'goad',
+          'chitter',
+          'hold-fast',
+          'inner-force',
           'gloom-pulse',
+          'goad',
           'rolling-charge',
-          'breaker-slam',
+          'rising-knee',
           'steady-breath',
           'umbral-wave',
-          'bolide-crash',
+          'guard-breaker',
           'crushing-hug',
-          'deluge-beam',
-          'rain-chant',
+          'husk-breaker',
+          'drone-wave',
           'echo-burst',
           'eclipse-rend',
           'dark-scheme',
-          'riptide-rush',
+          'mountain-breaker',
           'all-in-rush',
-          'starfall-rite',
+          'second-wind',
           'grim-reckoning',
           'midnight-requiem',
           'titan-press',
-          'maelstrom-crush',
+          'hive-onslaught',
           'bracing-stance',
-          'singularity-crush',
+          'vanguard-smash',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound'],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'orbit-shift',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'spray-shot',
+            moveId: 'mandible-nip',
           },
           {
             level: 13,
@@ -340,23 +340,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'gravity-tug',
+            moveId: 'chitter',
           },
           {
             level: 35,
-            moveId: 'quick-step',
+            moveId: 'hold-fast',
           },
           {
             level: 42,
-            moveId: 'current-ram',
+            moveId: 'inner-force',
           },
           {
             level: 50,
-            moveId: 'goad',
+            moveId: 'gloom-pulse',
           },
           {
             level: 58,
-            moveId: 'gloom-pulse',
+            moveId: 'goad',
           },
           {
             level: 67,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'breaker-slam',
+            moveId: 'rising-knee',
           },
           {
             level: 88,
@@ -376,7 +376,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'bolide-crash',
+            moveId: 'guard-breaker',
           },
           {
             level: 127,
@@ -384,11 +384,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'deluge-beam',
+            moveId: 'husk-breaker',
           },
           {
             level: 158,
-            moveId: 'rain-chant',
+            moveId: 'drone-wave',
           },
           {
             level: 175,
@@ -404,7 +404,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'riptide-rush',
+            moveId: 'mountain-breaker',
           },
           {
             level: 253,
@@ -412,7 +412,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'starfall-rite',
+            moveId: 'second-wind',
           },
           {
             level: 298,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'maelstrom-crush',
+            moveId: 'hive-onslaught',
           },
           {
             level: 400,
@@ -436,7 +436,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'singularity-crush',
+            moveId: 'vanguard-smash',
           },
           {
             level: 460,
@@ -445,38 +445,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'sly-nip',
-          'orbit-shift',
+          'battle-cry',
           'shoulder-bump',
           'sneer',
-          'spray-shot',
+          'mandible-nip',
           'stare-down',
           'cheap-shot',
           'shade-swipe',
-          'gravity-tug',
-          'quick-step',
-          'current-ram',
-          'goad',
+          'chitter',
+          'hold-fast',
+          'inner-force',
           'gloom-pulse',
+          'goad',
           'rolling-charge',
-          'breaker-slam',
+          'rising-knee',
           'steady-breath',
           'umbral-wave',
-          'bolide-crash',
+          'guard-breaker',
           'crushing-hug',
-          'deluge-beam',
-          'rain-chant',
+          'husk-breaker',
+          'drone-wave',
           'echo-burst',
           'eclipse-rend',
           'dark-scheme',
-          'riptide-rush',
+          'mountain-breaker',
           'all-in-rush',
-          'starfall-rite',
+          'second-wind',
           'grim-reckoning',
           'midnight-requiem',
           'titan-press',
-          'maelstrom-crush',
+          'hive-onslaught',
           'bracing-stance',
-          'singularity-crush',
+          'vanguard-smash',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound'],

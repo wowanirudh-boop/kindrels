@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'silk-snare',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
@@ -98,15 +98,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'bile-spit',
-          },
-          {
-            level: 23,
             moveId: 'gall-strike',
           },
           {
+            level: 23,
+            moveId: 'bile-spit',
+          },
+          {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'current-ram',
           },
           {
             level: 35,
@@ -114,7 +114,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'swarm-darts',
           },
           {
             level: 50,
@@ -130,11 +130,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -146,19 +146,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crushing-hug',
+            moveId: 'husk-breaker',
           },
           {
             level: 142,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'deluge-beam',
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'rain-chant',
           },
           {
             level: 193,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'thread-trap',
           },
           {
             level: 275,
@@ -186,7 +186,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 322,
-            moveId: 'glacier-drop',
+            moveId: 'hive-onslaught',
           },
           {
             level: 347,
@@ -194,7 +194,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'vanguard-smash',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 400,
@@ -202,48 +202,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'spirit-cannon',
+            moveId: 'abyss-geyser',
           },
           {
             level: 460,
-            moveId: 'second-wind',
+            moveId: 'tidal-mend',
           },
         ],
         movePlan: [
           'venom-prick',
-          'battle-cry',
+          'silk-snare',
           'shoulder-bump',
           'foul-mist',
-          'frost-nip',
+          'spray-shot',
           'stare-down',
-          'bile-spit',
           'gall-strike',
-          'inner-force',
+          'bile-spit',
+          'current-ram',
           'quick-step',
-          'glacier-glide',
+          'swarm-darts',
           'venom-dose',
           'miasma-wave',
           'rolling-charge',
-          'frost-armour',
-          'rising-knee',
+          'breaker-slam',
+          'steady-breath',
           'corroding-claw',
           'blight-pulse',
+          'husk-breaker',
           'crushing-hug',
-          'echo-burst',
-          'guard-breaker',
-          'iron-stance',
+          'deluge-beam',
+          'rain-chant',
           'purge-draught',
           'rot-crush',
           'all-in-rush',
-          'crystal-ward',
+          'thread-trap',
           'bracing-stance',
           'venom-deluge',
-          'glacier-drop',
+          'hive-onslaught',
           'titan-press',
-          'vanguard-smash',
+          'maelstrom-crush',
           'grand-clamour',
-          'spirit-cannon',
-          'second-wind',
+          'abyss-geyser',
+          'tidal-mend',
         ],
         teachable: ['beam', 'contact', 'drain', 'guard', 'hazard', 'powder'],
         evolutions: [],

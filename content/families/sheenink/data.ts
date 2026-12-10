@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'stardust-flick',
+            moveId: 'breeze-cut',
           },
           {
             level: 18,
@@ -127,11 +127,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rain-chant',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
+            moveId: 'rain-chant',
           },
           {
             level: 88,
@@ -151,11 +151,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'mind-spike',
+            moveId: 'mindfield-weave',
           },
           {
             level: 158,
-            moveId: 'mindfield-weave',
+            moveId: 'mind-spike',
           },
           {
             level: 175,
@@ -167,19 +167,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'pulsar-burst',
-          },
-          {
-            level: 232,
             moveId: 'bracing-stance',
           },
           {
+            level: 232,
+            moveId: 'pulsar-burst',
+          },
+          {
             level: 253,
-            moveId: 'tidal-mend',
+            moveId: 'riptide-rush',
           },
           {
             level: 275,
-            moveId: 'riptide-rush',
+            moveId: 'tidal-mend',
           },
           {
             level: 298,
@@ -191,32 +191,32 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'mind-tempest',
+            moveId: 'jetstream-burst',
           },
           {
             level: 373,
-            moveId: 'nova-collapse',
+            moveId: 'mind-tempest',
           },
           {
             level: 400,
-            moveId: 'neural-tide',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 430,
-            moveId: 'spirit-cannon',
+            moveId: 'nova-collapse',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'neural-tide',
           },
         ],
         movePlan: [
           'mind-prod',
-          'battle-cry',
+          'buffeting-wind',
           'shoulder-bump',
           'spray-shot',
           'dim-thoughts',
-          'stardust-flick',
+          'breeze-cut',
           'thought-lance',
           'quick-step',
           'read-intent',
@@ -224,27 +224,27 @@ export const FAMILY = defineFamily(
           'undertow',
           'calm-focus',
           'rolling-charge',
+          'gale-slice',
           'rain-chant',
-          'ecliptic-swing',
           'breaker-slam',
           'echo-burst',
           'deluge-beam',
           'nebula-ray',
-          'mind-spike',
           'mindfield-weave',
+          'mind-spike',
           'bolide-crash',
           'clear-mind',
-          'pulsar-burst',
           'bracing-stance',
-          'tidal-mend',
+          'pulsar-burst',
           'riptide-rush',
+          'tidal-mend',
           'grand-clamour',
           'abyss-geyser',
+          'jetstream-burst',
           'mind-tempest',
+          'maelstrom-crush',
           'nova-collapse',
           'neural-tide',
-          'spirit-cannon',
-          'titan-press',
         ],
         teachable: ['beam', 'contact', 'guard', 'heal', 'interrupt', 'terrain', 'weather'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'stardust-flick',
+            moveId: 'breeze-cut',
           },
           {
             level: 18,
@@ -360,11 +360,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rain-chant',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
+            moveId: 'rain-chant',
           },
           {
             level: 88,
@@ -384,11 +384,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'mind-spike',
+            moveId: 'mindfield-weave',
           },
           {
             level: 158,
-            moveId: 'mindfield-weave',
+            moveId: 'mind-spike',
           },
           {
             level: 175,
@@ -400,19 +400,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'pulsar-burst',
-          },
-          {
-            level: 232,
             moveId: 'bracing-stance',
           },
           {
+            level: 232,
+            moveId: 'pulsar-burst',
+          },
+          {
             level: 253,
-            moveId: 'tidal-mend',
+            moveId: 'riptide-rush',
           },
           {
             level: 275,
-            moveId: 'riptide-rush',
+            moveId: 'tidal-mend',
           },
           {
             level: 298,
@@ -424,32 +424,32 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'mind-tempest',
+            moveId: 'jetstream-burst',
           },
           {
             level: 373,
-            moveId: 'nova-collapse',
+            moveId: 'mind-tempest',
           },
           {
             level: 400,
-            moveId: 'neural-tide',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 430,
-            moveId: 'spirit-cannon',
+            moveId: 'nova-collapse',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'neural-tide',
           },
         ],
         movePlan: [
           'mind-prod',
-          'battle-cry',
+          'buffeting-wind',
           'shoulder-bump',
           'spray-shot',
           'dim-thoughts',
-          'stardust-flick',
+          'breeze-cut',
           'thought-lance',
           'quick-step',
           'read-intent',
@@ -457,27 +457,27 @@ export const FAMILY = defineFamily(
           'undertow',
           'calm-focus',
           'rolling-charge',
+          'gale-slice',
           'rain-chant',
-          'ecliptic-swing',
           'breaker-slam',
           'echo-burst',
           'deluge-beam',
           'nebula-ray',
-          'mind-spike',
           'mindfield-weave',
+          'mind-spike',
           'bolide-crash',
           'clear-mind',
-          'pulsar-burst',
           'bracing-stance',
-          'tidal-mend',
+          'pulsar-burst',
           'riptide-rush',
+          'tidal-mend',
           'grand-clamour',
           'abyss-geyser',
+          'jetstream-burst',
           'mind-tempest',
+          'maelstrom-crush',
           'nova-collapse',
           'neural-tide',
-          'spirit-cannon',
-          'titan-press',
         ],
         teachable: ['beam', 'contact', 'guard', 'heal', 'interrupt', 'terrain', 'weather'],
         evolutions: [
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -561,7 +561,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'stardust-flick',
+            moveId: 'breeze-cut',
           },
           {
             level: 18,
@@ -593,11 +593,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rain-chant',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
+            moveId: 'rain-chant',
           },
           {
             level: 88,
@@ -617,11 +617,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'mind-spike',
+            moveId: 'mindfield-weave',
           },
           {
             level: 158,
-            moveId: 'mindfield-weave',
+            moveId: 'mind-spike',
           },
           {
             level: 175,
@@ -633,19 +633,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'pulsar-burst',
-          },
-          {
-            level: 232,
             moveId: 'bracing-stance',
           },
           {
+            level: 232,
+            moveId: 'pulsar-burst',
+          },
+          {
             level: 253,
-            moveId: 'tidal-mend',
+            moveId: 'riptide-rush',
           },
           {
             level: 275,
-            moveId: 'riptide-rush',
+            moveId: 'tidal-mend',
           },
           {
             level: 298,
@@ -657,32 +657,32 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'mind-tempest',
+            moveId: 'jetstream-burst',
           },
           {
             level: 373,
-            moveId: 'nova-collapse',
+            moveId: 'mind-tempest',
           },
           {
             level: 400,
-            moveId: 'neural-tide',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 430,
-            moveId: 'spirit-cannon',
+            moveId: 'nova-collapse',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'neural-tide',
           },
         ],
         movePlan: [
           'mind-prod',
-          'battle-cry',
+          'buffeting-wind',
           'shoulder-bump',
           'spray-shot',
           'dim-thoughts',
-          'stardust-flick',
+          'breeze-cut',
           'thought-lance',
           'quick-step',
           'read-intent',
@@ -690,27 +690,27 @@ export const FAMILY = defineFamily(
           'undertow',
           'calm-focus',
           'rolling-charge',
+          'gale-slice',
           'rain-chant',
-          'ecliptic-swing',
           'breaker-slam',
           'echo-burst',
           'deluge-beam',
           'nebula-ray',
-          'mind-spike',
           'mindfield-weave',
+          'mind-spike',
           'bolide-crash',
           'clear-mind',
-          'pulsar-burst',
           'bracing-stance',
-          'tidal-mend',
+          'pulsar-burst',
           'riptide-rush',
+          'tidal-mend',
           'grand-clamour',
           'abyss-geyser',
+          'jetstream-burst',
           'mind-tempest',
+          'maelstrom-crush',
           'nova-collapse',
           'neural-tide',
-          'spirit-cannon',
-          'titan-press',
         ],
         teachable: ['beam', 'contact', 'guard', 'heal', 'interrupt', 'terrain', 'weather'],
         evolutions: [],

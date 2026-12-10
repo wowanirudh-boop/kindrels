@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'orbit-shift',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'glimmer',
+            moveId: 'stardust-flick',
           },
           {
             level: 13,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'inner-force',
+            moveId: 'gravity-tug',
           },
           {
             level: 42,
@@ -123,11 +123,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'steady-breath',
+            moveId: 'gloom-pulse',
           },
           {
             level: 67,
-            moveId: 'prism-dart',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'dawn-ray',
+            moveId: 'nebula-ray',
           },
           {
             level: 142,
@@ -159,27 +159,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'umbral-wave',
           },
           {
             level: 193,
-            moveId: 'clear-mind',
+            moveId: 'monolith-drop',
           },
           {
             level: 212,
-            moveId: 'all-in-rush',
+            moveId: 'bracing-stance',
           },
           {
             level: 232,
-            moveId: 'sand-call',
+            moveId: 'pulsar-burst',
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'telekinetic-slam',
           },
           {
             level: 275,
-            moveId: 'monolith-drop',
+            moveId: 'clear-mind',
           },
           {
             level: 298,
@@ -191,60 +191,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'neural-tide',
+            moveId: 'midnight-requiem',
           },
           {
             level: 373,
-            moveId: 'spirit-cannon',
+            moveId: 'neural-tide',
           },
           {
             level: 400,
-            moveId: 'zenith-radiance',
-          },
-          {
-            level: 430,
             moveId: 'landslip-barrage',
           },
           {
+            level: 430,
+            moveId: 'nova-collapse',
+          },
+          {
             level: 460,
-            moveId: 'bracing-stance',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
           'mind-prod',
-          'battle-cry',
+          'orbit-shift',
           'pebble-shot',
           'stare-down',
-          'glimmer',
+          'stardust-flick',
           'dim-thoughts',
           'geode-glint',
           'thought-lance',
           'quick-step',
-          'inner-force',
+          'gravity-tug',
           'read-intent',
           'boulder-roll',
+          'gloom-pulse',
           'steady-breath',
-          'prism-dart',
           'kinetic-shove',
           'calm-focus',
           'echo-burst',
           'crystal-ray',
-          'dawn-ray',
+          'nebula-ray',
           'mind-spike',
           'mindfield-weave',
-          'guard-breaker',
-          'clear-mind',
-          'all-in-rush',
-          'sand-call',
-          'mountain-breaker',
+          'umbral-wave',
           'monolith-drop',
+          'bracing-stance',
+          'pulsar-burst',
+          'telekinetic-slam',
+          'clear-mind',
           'grand-clamour',
           'mind-tempest',
+          'midnight-requiem',
           'neural-tide',
-          'spirit-cannon',
-          'zenith-radiance',
           'landslip-barrage',
-          'bracing-stance',
+          'nova-collapse',
+          'titan-press',
         ],
         teachable: [
           'beam',
@@ -322,7 +322,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'orbit-shift',
           },
           {
             level: 1,
@@ -334,7 +334,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'glimmer',
+            moveId: 'stardust-flick',
           },
           {
             level: 13,
@@ -354,7 +354,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'inner-force',
+            moveId: 'gravity-tug',
           },
           {
             level: 42,
@@ -366,11 +366,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'steady-breath',
+            moveId: 'gloom-pulse',
           },
           {
             level: 67,
-            moveId: 'prism-dart',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
@@ -390,7 +390,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'dawn-ray',
+            moveId: 'nebula-ray',
           },
           {
             level: 142,
@@ -402,27 +402,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'umbral-wave',
           },
           {
             level: 193,
-            moveId: 'clear-mind',
+            moveId: 'monolith-drop',
           },
           {
             level: 212,
-            moveId: 'all-in-rush',
+            moveId: 'bracing-stance',
           },
           {
             level: 232,
-            moveId: 'sand-call',
+            moveId: 'pulsar-burst',
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'telekinetic-slam',
           },
           {
             level: 275,
-            moveId: 'monolith-drop',
+            moveId: 'clear-mind',
           },
           {
             level: 298,
@@ -434,60 +434,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'neural-tide',
+            moveId: 'midnight-requiem',
           },
           {
             level: 373,
-            moveId: 'spirit-cannon',
+            moveId: 'neural-tide',
           },
           {
             level: 400,
-            moveId: 'zenith-radiance',
-          },
-          {
-            level: 430,
             moveId: 'landslip-barrage',
           },
           {
+            level: 430,
+            moveId: 'nova-collapse',
+          },
+          {
             level: 460,
-            moveId: 'bracing-stance',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
           'mind-prod',
-          'battle-cry',
+          'orbit-shift',
           'pebble-shot',
           'stare-down',
-          'glimmer',
+          'stardust-flick',
           'dim-thoughts',
           'geode-glint',
           'thought-lance',
           'quick-step',
-          'inner-force',
+          'gravity-tug',
           'read-intent',
           'boulder-roll',
+          'gloom-pulse',
           'steady-breath',
-          'prism-dart',
           'kinetic-shove',
           'calm-focus',
           'echo-burst',
           'crystal-ray',
-          'dawn-ray',
+          'nebula-ray',
           'mind-spike',
           'mindfield-weave',
-          'guard-breaker',
-          'clear-mind',
-          'all-in-rush',
-          'sand-call',
-          'mountain-breaker',
+          'umbral-wave',
           'monolith-drop',
+          'bracing-stance',
+          'pulsar-burst',
+          'telekinetic-slam',
+          'clear-mind',
           'grand-clamour',
           'mind-tempest',
+          'midnight-requiem',
           'neural-tide',
-          'spirit-cannon',
-          'zenith-radiance',
           'landslip-barrage',
-          'bracing-stance',
+          'nova-collapse',
+          'titan-press',
         ],
         teachable: [
           'beam',

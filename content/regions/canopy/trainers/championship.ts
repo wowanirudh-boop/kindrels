@@ -34,7 +34,7 @@ export const CANOPY_COUNCIL: readonly TrainerDef[] = [
       m('nettlepuff'),
       m('mizzlet'),
       m('folihop', { form: 'foliscythe' }),
-      m('fifecada'),
+      m('fifecada', { moves: ['swarm-signal', 'husk-breaker', 'drone-wave', 'talon-dive'] }),
     ],
     intro: 'Sunspire’s first council seat. I fight from the treetops down.',
     defeat: 'The wind turned. On to the next seat.',
@@ -117,7 +117,7 @@ export const CANOPY_CHAMPION: TrainerDef = trainer({
   // moves into a combo; the openers (sleep, paralysis, venom) set up the conditional combos
   // her kit adds from tier 7, which fire on a foe that already has a status.
   team: [
-    m('moxidart', { moves: ['quick-step', 'rolling-charge', 'horncrest-charge', 'guard-breaker'] }),
+    m('moxidart', { moves: ['quick-step', 'rolling-charge', 'horncrest-charge', 'rising-knee'] }),
     m('oakshoot', { moves: ['drowsy-pollen', 'timber-fall', 'forge-hammer', 'steady-breath'] }),
     m('rheokit', {
       form: 'rheostorm',

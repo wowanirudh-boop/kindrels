@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'gentle-glow',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'gleam-lance',
+            moveId: 'furrow-charge',
           },
           {
             level: 88,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'silver-mist',
+            moveId: 'fault-line',
           },
           {
             level: 142,
@@ -155,11 +155,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'corroding-claw',
+            moveId: 'furnace-breath',
           },
           {
             level: 175,
-            moveId: 'dawn-ray',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'daystar-smite',
+            moveId: 'core-eruption',
           },
           {
             level: 373,
-            moveId: 'pyre-burst',
+            moveId: 'kiln-crash',
           },
           {
             level: 400,
@@ -207,12 +207,12 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'kiln-crash',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
           'venom-prick',
-          'gentle-glow',
+          'dig-in',
           'cinder-flick',
           'shoulder-bump',
           'foul-mist',
@@ -225,14 +225,14 @@ export const FAMILY = defineFamily(
           'searing-brand',
           'rolling-charge',
           'miasma-wave',
-          'gleam-lance',
+          'furrow-charge',
           'venom-dose',
           'crushing-hug',
           'blight-pulse',
-          'silver-mist',
+          'fault-line',
           'blaze-rush',
-          'corroding-claw',
-          'dawn-ray',
+          'furnace-breath',
+          'goad',
           'purge-draught',
           'all-in-rush',
           'rot-crush',
@@ -240,11 +240,11 @@ export const FAMILY = defineFamily(
           'magma-surge',
           'titan-press',
           'acid-maw',
-          'daystar-smite',
-          'pyre-burst',
+          'core-eruption',
+          'kiln-crash',
           'sun-call',
           'grim-reckoning',
-          'kiln-crash',
+          'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound', 'weather'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'gentle-glow',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'gleam-lance',
+            moveId: 'furrow-charge',
           },
           {
             level: 88,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'silver-mist',
+            moveId: 'fault-line',
           },
           {
             level: 142,
@@ -388,11 +388,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'corroding-claw',
+            moveId: 'furnace-breath',
           },
           {
             level: 175,
-            moveId: 'dawn-ray',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -424,11 +424,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'daystar-smite',
+            moveId: 'core-eruption',
           },
           {
             level: 373,
-            moveId: 'pyre-burst',
+            moveId: 'kiln-crash',
           },
           {
             level: 400,
@@ -440,12 +440,12 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'kiln-crash',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
           'venom-prick',
-          'gentle-glow',
+          'dig-in',
           'cinder-flick',
           'shoulder-bump',
           'foul-mist',
@@ -458,14 +458,14 @@ export const FAMILY = defineFamily(
           'searing-brand',
           'rolling-charge',
           'miasma-wave',
-          'gleam-lance',
+          'furrow-charge',
           'venom-dose',
           'crushing-hug',
           'blight-pulse',
-          'silver-mist',
+          'fault-line',
           'blaze-rush',
-          'corroding-claw',
-          'dawn-ray',
+          'furnace-breath',
+          'goad',
           'purge-draught',
           'all-in-rush',
           'rot-crush',
@@ -473,11 +473,11 @@ export const FAMILY = defineFamily(
           'magma-surge',
           'titan-press',
           'acid-maw',
-          'daystar-smite',
-          'pyre-burst',
+          'core-eruption',
+          'kiln-crash',
           'sun-call',
           'grim-reckoning',
-          'kiln-crash',
+          'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound', 'weather'],
         evolutions: [],

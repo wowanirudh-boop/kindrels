@@ -33,11 +33,11 @@ export const FAMILY = defineFamily(
         types: ['metal', 'ghost'],
         base: {
           hp: 74,
-          atk: 106,
-          def: 103,
-          spa: 81,
+          atk: 107,
+          def: 104,
+          spa: 80,
           spd: 76,
-          spe: 86,
+          spe: 85,
         },
         anatomy: ['legs', 'claws', 'jaws', 'wings'],
         captureResistance: 55,
@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'gentle-glow',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'glimmer',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -110,7 +110,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'halo-strike',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -126,7 +126,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'bramble-swipe',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
@@ -134,31 +134,31 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'wisp-bolt',
+            moveId: 'shade-swipe',
           },
           {
             level: 100,
-            moveId: 'crushing-hug',
-          },
-          {
-            level: 113,
             moveId: 'forge-hammer',
           },
           {
-            level: 127,
-            moveId: 'canopy-beam',
-          },
-          {
-            level: 142,
+            level: 113,
             moveId: 'wraith-raid',
           },
           {
-            level: 158,
+            level: 127,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 142,
             moveId: 'magnetic-lance',
           },
           {
+            level: 158,
+            moveId: 'ambush-maul',
+          },
+          {
             level: 175,
-            moveId: 'timber-fall',
+            moveId: 'crushing-hug',
           },
           {
             level: 193,
@@ -166,7 +166,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'all-in-rush',
+            moveId: 'piston-drive',
           },
           {
             level: 232,
@@ -174,15 +174,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'radiant-rush',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
-            moveId: 'piston-drive',
+            moveId: 'phantom-surge',
           },
           {
             level: 298,
-            moveId: 'grand-clamour',
+            moveId: 'titan-press',
           },
           {
             level: 322,
@@ -194,7 +194,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'daystar-smite',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -211,36 +211,36 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'rivet-tap',
-          'gentle-glow',
+          'buffeting-wind',
           'spectral-tap',
           'stare-down',
-          'glimmer',
+          'breeze-cut',
           'burnish',
           'gear-grind',
           'quick-step',
           'chime-pulse',
-          'halo-strike',
+          'cheap-shot',
           'fade-out',
           'rolling-charge',
           'lingering-dread',
-          'bramble-swipe',
+          'gale-slice',
           'plate-up',
-          'wisp-bolt',
-          'crushing-hug',
+          'shade-swipe',
           'forge-hammer',
-          'canopy-beam',
           'wraith-raid',
+          'echo-burst',
           'magnetic-lance',
-          'timber-fall',
+          'ambush-maul',
+          'crushing-hug',
           'bulwark-plating',
-          'all-in-rush',
-          'hollowing-gaze',
-          'radiant-rush',
           'piston-drive',
-          'grand-clamour',
+          'hollowing-gaze',
+          'eclipse-rend',
+          'phantom-surge',
+          'titan-press',
           'anvil-drop',
           'coilgun-blast',
-          'daystar-smite',
+          'grim-reckoning',
           'spectre-crash',
           'bracing-stance',
           'wailing-tide',

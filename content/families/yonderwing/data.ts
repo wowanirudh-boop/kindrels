@@ -78,19 +78,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'snap-jab',
-          },
-          {
-            level: 1,
-            moveId: 'breeze-cut',
-          },
-          {
-            level: 5,
             moveId: 'shoulder-bump',
           },
           {
+            level: 1,
+            moveId: 'glimmer',
+          },
+          {
+            level: 5,
+            moveId: 'breeze-cut',
+          },
+          {
             level: 9,
-            moveId: 'battle-cry',
+            moveId: 'gentle-glow',
           },
           {
             level: 13,
@@ -114,7 +114,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'halo-strike',
           },
           {
             level: 50,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'silver-mist',
           },
           {
             level: 142,
@@ -154,19 +154,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'deluge-beam',
+            moveId: 'gleam-lance',
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'dawn-ray',
           },
           {
             level: 193,
-            moveId: 'gale-call',
+            moveId: 'skyfall-strike',
           },
           {
             level: 212,
-            moveId: 'skyfall-strike',
+            moveId: 'gale-call',
           },
           {
             level: 232,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'second-wind',
+            moveId: 'radiant-rush',
           },
           {
             level: 275,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'maelstrom-crush',
+            moveId: 'daystar-smite',
           },
           {
             level: 373,
@@ -198,11 +198,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'abyss-geyser',
+            moveId: 'lumen-ward',
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 460,
@@ -211,16 +211,16 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'buffeting-wind',
-          'snap-jab',
-          'breeze-cut',
           'shoulder-bump',
-          'battle-cry',
+          'glimmer',
+          'breeze-cut',
+          'gentle-glow',
           'stare-down',
           'swoop',
           'whistling-wind',
           'current-ram',
           'quick-step',
-          'sweep-kick',
+          'halo-strike',
           'favouring-wind',
           'gale-slice',
           'rolling-charge',
@@ -228,21 +228,21 @@ export const FAMILY = defineFamily(
           'steady-breath',
           'talon-dive',
           'vortex-lance',
-          'guard-breaker',
+          'silver-mist',
           'crushing-hug',
-          'deluge-beam',
-          'iron-stance',
-          'gale-call',
+          'gleam-lance',
+          'dawn-ray',
           'skyfall-strike',
+          'gale-call',
           'all-in-rush',
-          'second-wind',
+          'radiant-rush',
           'bracing-stance',
           'zenith-plunge',
           'jetstream-burst',
-          'maelstrom-crush',
+          'daystar-smite',
           'titan-press',
-          'abyss-geyser',
-          'vanguard-smash',
+          'lumen-ward',
+          'maelstrom-crush',
           'grand-clamour',
         ],
         teachable: [

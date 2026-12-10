@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'granite-set',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -90,11 +90,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'orbit-shift',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
-            moveId: 'mandible-nip',
+            moveId: 'orbit-shift',
           },
           {
             level: 18,
@@ -106,11 +106,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'chitter',
+            moveId: 'quick-step',
           },
           {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'geode-glint',
           },
           {
             level: 42,
@@ -118,31 +118,31 @@ export const FAMILY = defineFamily(
           },
           {
             level: 50,
-            moveId: 'ecliptic-swing',
-          },
-          {
-            level: 58,
-            moveId: 'steady-breath',
-          },
-          {
-            level: 67,
-            moveId: 'geode-glint',
-          },
-          {
-            level: 77,
             moveId: 'drowsy-pollen',
           },
           {
-            level: 88,
+            level: 58,
             moveId: 'rolling-charge',
           },
           {
+            level: 67,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 77,
+            moveId: 'star-alignment',
+          },
+          {
+            level: 88,
+            moveId: 'ecliptic-swing',
+          },
+          {
             level: 100,
-            moveId: 'canopy-beam',
+            moveId: 'echo-burst',
           },
           {
             level: 113,
-            moveId: 'nebula-ray',
+            moveId: 'canopy-beam',
           },
           {
             level: 127,
@@ -154,11 +154,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'drone-wave',
+            moveId: 'nebula-ray',
           },
           {
             level: 175,
-            moveId: 'echo-burst',
+            moveId: 'favouring-wind',
           },
           {
             level: 193,
@@ -166,19 +166,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'pulsar-burst',
+            moveId: 'bracing-stance',
           },
           {
             level: 232,
-            moveId: 'verdant-siphon',
+            moveId: 'pulsar-burst',
           },
           {
             level: 253,
-            moveId: 'sand-call',
+            moveId: 'verdant-siphon',
           },
           {
             level: 275,
-            moveId: 'wildwood-rite',
+            moveId: 'monolith-drop',
           },
           {
             level: 298,
@@ -186,19 +186,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 322,
-            moveId: 'ironbark-ram',
-          },
-          {
-            level: 347,
-            moveId: 'chrysalis-flare',
-          },
-          {
-            level: 373,
             moveId: 'forest-fury',
           },
           {
+            level: 347,
+            moveId: 'ironbark-ram',
+          },
+          {
+            level: 373,
+            moveId: 'jetstream-burst',
+          },
+          {
             level: 400,
-            moveId: 'singularity-crush',
+            moveId: 'wildwood-rite',
           },
           {
             level: 430,
@@ -211,37 +211,37 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'stardust-flick',
-          'granite-set',
+          'buffeting-wind',
           'thorn-flick',
           'stare-down',
+          'breeze-cut',
           'orbit-shift',
-          'mandible-nip',
           'gravity-tug',
           'leaf-dart',
-          'chitter',
-          'hold-fast',
-          'sap-sip',
-          'ecliptic-swing',
-          'steady-breath',
+          'quick-step',
           'geode-glint',
+          'sap-sip',
           'drowsy-pollen',
           'rolling-charge',
+          'gale-slice',
+          'star-alignment',
+          'ecliptic-swing',
+          'echo-burst',
           'canopy-beam',
-          'nebula-ray',
           'crystal-ray',
           'bolide-crash',
-          'drone-wave',
-          'echo-burst',
+          'nebula-ray',
+          'favouring-wind',
           'starfall-rite',
+          'bracing-stance',
           'pulsar-burst',
           'verdant-siphon',
-          'sand-call',
-          'wildwood-rite',
+          'monolith-drop',
           'grand-clamour',
-          'ironbark-ram',
-          'chrysalis-flare',
           'forest-fury',
-          'singularity-crush',
+          'ironbark-ram',
+          'jetstream-burst',
+          'wildwood-rite',
           'nova-collapse',
           'titan-press',
         ],

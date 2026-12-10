@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'mandible-nip',
+            moveId: 'frost-nip',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'gentle-glow',
+            moveId: 'biting-chill',
           },
           {
             level: 13,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'halo-strike',
+            moveId: 'glacier-glide',
           },
           {
             level: 35,
@@ -115,59 +115,59 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'swarm-darts',
+            moveId: 'leaf-dart',
           },
           {
             level: 50,
-            moveId: 'rain-chant',
-          },
-          {
-            level: 58,
             moveId: 'breaker-slam',
           },
           {
+            level: 58,
+            moveId: 'rain-chant',
+          },
+          {
             level: 67,
-            moveId: 'steady-breath',
-          },
-          {
-            level: 77,
-            moveId: 'gleam-lance',
-          },
-          {
-            level: 88,
             moveId: 'rolling-charge',
           },
           {
-            level: 100,
-            moveId: 'deluge-beam',
+            level: 77,
+            moveId: 'drowsy-pollen',
           },
           {
-            level: 113,
+            level: 88,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 100,
             moveId: 'fin-blade',
           },
           {
+            level: 113,
+            moveId: 'deluge-beam',
+          },
+          {
             level: 127,
-            moveId: 'dawn-ray',
+            moveId: 'timber-fall',
           },
           {
             level: 142,
-            moveId: 'silver-mist',
-          },
-          {
-            level: 158,
             moveId: 'crushing-hug',
           },
           {
+            level: 158,
+            moveId: 'canopy-beam',
+          },
+          {
             level: 175,
-            moveId: 'drone-wave',
+            moveId: 'frost-lance',
           },
           {
             level: 193,
-            moveId: 'tidal-mend',
+            moveId: 'riptide-rush',
           },
           {
             level: 212,
-            moveId: 'riptide-rush',
+            moveId: 'tidal-mend',
           },
           {
             level: 232,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'lumen-ward',
+            moveId: 'crystal-ward',
           },
           {
             level: 275,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'daystar-smite',
+            moveId: 'glacier-drop',
           },
           {
             level: 373,
@@ -199,52 +199,52 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'chrysalis-flare',
+            moveId: 'ironbark-ram',
           },
           {
             level: 430,
-            moveId: 'hive-onslaught',
+            moveId: 'grand-clamour',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'wildwood-rite',
           },
         ],
         movePlan: [
           'tide-pull',
-          'mandible-nip',
+          'frost-nip',
           'spray-shot',
           'shoulder-bump',
-          'gentle-glow',
+          'biting-chill',
           'stare-down',
           'current-ram',
           'undertow',
-          'halo-strike',
+          'glacier-glide',
           'quick-step',
-          'swarm-darts',
-          'rain-chant',
+          'leaf-dart',
           'breaker-slam',
-          'steady-breath',
-          'gleam-lance',
+          'rain-chant',
           'rolling-charge',
-          'deluge-beam',
+          'drowsy-pollen',
+          'steady-breath',
           'fin-blade',
-          'dawn-ray',
-          'silver-mist',
+          'deluge-beam',
+          'timber-fall',
           'crushing-hug',
-          'drone-wave',
-          'tidal-mend',
+          'canopy-beam',
+          'frost-lance',
           'riptide-rush',
+          'tidal-mend',
           'all-in-rush',
-          'lumen-ward',
+          'crystal-ward',
           'bracing-stance',
           'maelstrom-crush',
           'abyss-geyser',
-          'daystar-smite',
+          'glacier-drop',
           'titan-press',
-          'chrysalis-flare',
-          'hive-onslaught',
+          'ironbark-ram',
           'grand-clamour',
+          'wildwood-rite',
         ],
         teachable: ['bite', 'contact', 'guard', 'heal', 'sound', 'weather'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'mandible-nip',
+            moveId: 'frost-nip',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'gentle-glow',
+            moveId: 'biting-chill',
           },
           {
             level: 13,
@@ -340,7 +340,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'halo-strike',
+            moveId: 'glacier-glide',
           },
           {
             level: 35,
@@ -348,59 +348,59 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'swarm-darts',
+            moveId: 'leaf-dart',
           },
           {
             level: 50,
-            moveId: 'rain-chant',
-          },
-          {
-            level: 58,
             moveId: 'breaker-slam',
           },
           {
+            level: 58,
+            moveId: 'rain-chant',
+          },
+          {
             level: 67,
-            moveId: 'steady-breath',
-          },
-          {
-            level: 77,
-            moveId: 'gleam-lance',
-          },
-          {
-            level: 88,
             moveId: 'rolling-charge',
           },
           {
-            level: 100,
-            moveId: 'deluge-beam',
+            level: 77,
+            moveId: 'drowsy-pollen',
           },
           {
-            level: 113,
+            level: 88,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 100,
             moveId: 'fin-blade',
           },
           {
+            level: 113,
+            moveId: 'deluge-beam',
+          },
+          {
             level: 127,
-            moveId: 'dawn-ray',
+            moveId: 'timber-fall',
           },
           {
             level: 142,
-            moveId: 'silver-mist',
-          },
-          {
-            level: 158,
             moveId: 'crushing-hug',
           },
           {
+            level: 158,
+            moveId: 'canopy-beam',
+          },
+          {
             level: 175,
-            moveId: 'drone-wave',
+            moveId: 'frost-lance',
           },
           {
             level: 193,
-            moveId: 'tidal-mend',
+            moveId: 'riptide-rush',
           },
           {
             level: 212,
-            moveId: 'riptide-rush',
+            moveId: 'tidal-mend',
           },
           {
             level: 232,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'lumen-ward',
+            moveId: 'crystal-ward',
           },
           {
             level: 275,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'daystar-smite',
+            moveId: 'glacier-drop',
           },
           {
             level: 373,
@@ -432,52 +432,52 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'chrysalis-flare',
+            moveId: 'ironbark-ram',
           },
           {
             level: 430,
-            moveId: 'hive-onslaught',
+            moveId: 'grand-clamour',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'wildwood-rite',
           },
         ],
         movePlan: [
           'tide-pull',
-          'mandible-nip',
+          'frost-nip',
           'spray-shot',
           'shoulder-bump',
-          'gentle-glow',
+          'biting-chill',
           'stare-down',
           'current-ram',
           'undertow',
-          'halo-strike',
+          'glacier-glide',
           'quick-step',
-          'swarm-darts',
-          'rain-chant',
+          'leaf-dart',
           'breaker-slam',
-          'steady-breath',
-          'gleam-lance',
+          'rain-chant',
           'rolling-charge',
-          'deluge-beam',
+          'drowsy-pollen',
+          'steady-breath',
           'fin-blade',
-          'dawn-ray',
-          'silver-mist',
+          'deluge-beam',
+          'timber-fall',
           'crushing-hug',
-          'drone-wave',
-          'tidal-mend',
+          'canopy-beam',
+          'frost-lance',
           'riptide-rush',
+          'tidal-mend',
           'all-in-rush',
-          'lumen-ward',
+          'crystal-ward',
           'bracing-stance',
           'maelstrom-crush',
           'abyss-geyser',
-          'daystar-smite',
+          'glacier-drop',
           'titan-press',
-          'chrysalis-flare',
-          'hive-onslaught',
+          'ironbark-ram',
           'grand-clamour',
+          'wildwood-rite',
         ],
         teachable: ['bite', 'contact', 'guard', 'heal', 'sound', 'weather'],
         evolutions: [
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'mandible-nip',
+            moveId: 'frost-nip',
           },
           {
             level: 1,
@@ -557,7 +557,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'gentle-glow',
+            moveId: 'biting-chill',
           },
           {
             level: 13,
@@ -573,7 +573,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'halo-strike',
+            moveId: 'glacier-glide',
           },
           {
             level: 35,
@@ -581,59 +581,59 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'swarm-darts',
+            moveId: 'leaf-dart',
           },
           {
             level: 50,
-            moveId: 'rain-chant',
-          },
-          {
-            level: 58,
             moveId: 'breaker-slam',
           },
           {
+            level: 58,
+            moveId: 'rain-chant',
+          },
+          {
             level: 67,
-            moveId: 'steady-breath',
-          },
-          {
-            level: 77,
-            moveId: 'gleam-lance',
-          },
-          {
-            level: 88,
             moveId: 'rolling-charge',
           },
           {
-            level: 100,
-            moveId: 'deluge-beam',
+            level: 77,
+            moveId: 'drowsy-pollen',
           },
           {
-            level: 113,
+            level: 88,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 100,
             moveId: 'fin-blade',
           },
           {
+            level: 113,
+            moveId: 'deluge-beam',
+          },
+          {
             level: 127,
-            moveId: 'dawn-ray',
+            moveId: 'timber-fall',
           },
           {
             level: 142,
-            moveId: 'silver-mist',
-          },
-          {
-            level: 158,
             moveId: 'crushing-hug',
           },
           {
+            level: 158,
+            moveId: 'canopy-beam',
+          },
+          {
             level: 175,
-            moveId: 'drone-wave',
+            moveId: 'frost-lance',
           },
           {
             level: 193,
-            moveId: 'tidal-mend',
+            moveId: 'riptide-rush',
           },
           {
             level: 212,
-            moveId: 'riptide-rush',
+            moveId: 'tidal-mend',
           },
           {
             level: 232,
@@ -641,7 +641,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'lumen-ward',
+            moveId: 'crystal-ward',
           },
           {
             level: 275,
@@ -657,7 +657,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'daystar-smite',
+            moveId: 'glacier-drop',
           },
           {
             level: 373,
@@ -665,52 +665,52 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'chrysalis-flare',
+            moveId: 'ironbark-ram',
           },
           {
             level: 430,
-            moveId: 'hive-onslaught',
+            moveId: 'grand-clamour',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'wildwood-rite',
           },
         ],
         movePlan: [
           'tide-pull',
-          'mandible-nip',
+          'frost-nip',
           'spray-shot',
           'shoulder-bump',
-          'gentle-glow',
+          'biting-chill',
           'stare-down',
           'current-ram',
           'undertow',
-          'halo-strike',
+          'glacier-glide',
           'quick-step',
-          'swarm-darts',
-          'rain-chant',
+          'leaf-dart',
           'breaker-slam',
-          'steady-breath',
-          'gleam-lance',
+          'rain-chant',
           'rolling-charge',
-          'deluge-beam',
+          'drowsy-pollen',
+          'steady-breath',
           'fin-blade',
-          'dawn-ray',
-          'silver-mist',
+          'deluge-beam',
+          'timber-fall',
           'crushing-hug',
-          'drone-wave',
-          'tidal-mend',
+          'canopy-beam',
+          'frost-lance',
           'riptide-rush',
+          'tidal-mend',
           'all-in-rush',
-          'lumen-ward',
+          'crystal-ward',
           'bracing-stance',
           'maelstrom-crush',
           'abyss-geyser',
-          'daystar-smite',
+          'glacier-drop',
           'titan-press',
-          'chrysalis-flare',
-          'hive-onslaught',
+          'ironbark-ram',
           'grand-clamour',
+          'wildwood-rite',
         ],
         teachable: ['bite', 'contact', 'guard', 'heal', 'sound', 'weather'],
         evolutions: [],

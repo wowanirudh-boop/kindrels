@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'pebble-shot',
+            moveId: 'mandible-nip',
           },
           {
             level: 18,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bolide-crash',
+            moveId: 'crag-crash',
           },
           {
             level: 142,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 373,
-            moveId: 'landslip-barrage',
+            moveId: 'tectonic-crush',
           },
           {
             level: 400,
@@ -207,7 +207,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'tectonic-crush',
+            moveId: 'core-eruption',
           },
         ],
         movePlan: [
@@ -216,7 +216,7 @@ export const FAMILY = defineFamily(
           'mud-fling',
           'shoulder-bump',
           'dig-in',
-          'pebble-shot',
+          'mandible-nip',
           'cheap-shot',
           'hold-fast',
           'dust-spiral',
@@ -229,7 +229,7 @@ export const FAMILY = defineFamily(
           'quicksand-trap',
           'crushing-hug',
           'bedrock-pulse',
-          'bolide-crash',
+          'crag-crash',
           'fault-line',
           'umbral-wave',
           'shard-scatter',
@@ -240,11 +240,11 @@ export const FAMILY = defineFamily(
           'tremor-stomp',
           'grand-clamour',
           'grim-reckoning',
-          'core-eruption',
-          'landslip-barrage',
+          'chrysalis-flare',
+          'tectonic-crush',
           'jagged-ground',
           'titan-press',
-          'tectonic-crush',
+          'core-eruption',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'interrupt', 'sound', 'terrain'],
         evolutions: [
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'pebble-shot',
+            moveId: 'mandible-nip',
           },
           {
             level: 18,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bolide-crash',
+            moveId: 'crag-crash',
           },
           {
             level: 142,
@@ -424,11 +424,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 373,
-            moveId: 'landslip-barrage',
+            moveId: 'tectonic-crush',
           },
           {
             level: 400,
@@ -440,7 +440,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'tectonic-crush',
+            moveId: 'core-eruption',
           },
         ],
         movePlan: [
@@ -449,7 +449,7 @@ export const FAMILY = defineFamily(
           'mud-fling',
           'shoulder-bump',
           'dig-in',
-          'pebble-shot',
+          'mandible-nip',
           'cheap-shot',
           'hold-fast',
           'dust-spiral',
@@ -462,7 +462,7 @@ export const FAMILY = defineFamily(
           'quicksand-trap',
           'crushing-hug',
           'bedrock-pulse',
-          'bolide-crash',
+          'crag-crash',
           'fault-line',
           'umbral-wave',
           'shard-scatter',
@@ -473,11 +473,11 @@ export const FAMILY = defineFamily(
           'tremor-stomp',
           'grand-clamour',
           'grim-reckoning',
-          'core-eruption',
-          'landslip-barrage',
+          'chrysalis-flare',
+          'tectonic-crush',
           'jagged-ground',
           'titan-press',
-          'tectonic-crush',
+          'core-eruption',
         ],
         teachable: [
           'bite',

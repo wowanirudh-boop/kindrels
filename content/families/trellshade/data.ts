@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'gentle-glow',
           },
           {
             level: 1,
@@ -106,7 +106,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 35,
@@ -130,7 +130,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'gleam-lance',
           },
           {
             level: 88,
@@ -158,7 +158,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'bedrock-pulse',
+            moveId: 'dawn-ray',
           },
           {
             level: 193,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'radiant-rush',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
@@ -190,60 +190,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'daystar-smite',
           },
           {
             level: 373,
-            moveId: 'spectre-crash',
-          },
-          {
-            level: 400,
-            moveId: 'bracing-stance',
-          },
-          {
-            level: 430,
             moveId: 'forest-fury',
           },
           {
+            level: 400,
+            moveId: 'spectre-crash',
+          },
+          {
+            level: 430,
+            moveId: 'bracing-stance',
+          },
+          {
             level: 460,
-            moveId: 'daystar-smite',
+            moveId: 'wailing-tide',
           },
         ],
         movePlan: [
           'spectral-tap',
-          'dig-in',
+          'gentle-glow',
           'thorn-flick',
           'stare-down',
           'glimmer',
           'eerie-whisper',
           'quick-step',
           'leaf-dart',
-          'clod-hurl',
+          'cheap-shot',
           'fade-out',
           'sap-sip',
           'bramble-swipe',
           'rolling-charge',
           'grave-grasp',
-          'furrow-charge',
+          'gleam-lance',
           'drowsy-pollen',
           'crushing-hug',
           'canopy-beam',
           'silver-mist',
           'timber-fall',
           'wraith-raid',
-          'bedrock-pulse',
+          'dawn-ray',
           'hollowing-gaze',
           'all-in-rush',
           'wildwood-rite',
-          'radiant-rush',
+          'eclipse-rend',
           'phantom-surge',
           'titan-press',
           'ironbark-ram',
-          'core-eruption',
+          'daystar-smite',
+          'forest-fury',
           'spectre-crash',
           'bracing-stance',
-          'forest-fury',
-          'daystar-smite',
+          'wailing-tide',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'heal', 'powder', 'sound', 'terrain'],
         evolutions: [],

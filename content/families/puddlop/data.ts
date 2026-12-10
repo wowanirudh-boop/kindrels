@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'rivet-tap',
+            moveId: 'pebble-shot',
           },
           {
             level: 1,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'forge-hammer',
+            moveId: 'crag-crash',
           },
           {
             level: 142,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'bulwark-plating',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'anvil-drop',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -212,7 +212,7 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'dig-in',
-          'rivet-tap',
+          'pebble-shot',
           'mud-fling',
           'shoulder-bump',
           'tide-pull',
@@ -229,19 +229,19 @@ export const FAMILY = defineFamily(
           'rain-chant',
           'crushing-hug',
           'bedrock-pulse',
-          'forge-hammer',
+          'crag-crash',
           'deluge-beam',
           'fault-line',
           'goad',
           'jagged-ground',
           'all-in-rush',
           'riptide-rush',
-          'bulwark-plating',
+          'dark-scheme',
           'tremor-stomp',
           'grand-clamour',
           'maelstrom-crush',
           'abyss-geyser',
-          'anvil-drop',
+          'grim-reckoning',
           'tidal-mend',
           'titan-press',
           'tectonic-crush',
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'rivet-tap',
+            moveId: 'pebble-shot',
           },
           {
             level: 1,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'forge-hammer',
+            moveId: 'crag-crash',
           },
           {
             level: 142,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'bulwark-plating',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'anvil-drop',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -445,7 +445,7 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'dig-in',
-          'rivet-tap',
+          'pebble-shot',
           'mud-fling',
           'shoulder-bump',
           'tide-pull',
@@ -462,19 +462,19 @@ export const FAMILY = defineFamily(
           'rain-chant',
           'crushing-hug',
           'bedrock-pulse',
-          'forge-hammer',
+          'crag-crash',
           'deluge-beam',
           'fault-line',
           'goad',
           'jagged-ground',
           'all-in-rush',
           'riptide-rush',
-          'bulwark-plating',
+          'dark-scheme',
           'tremor-stomp',
           'grand-clamour',
           'maelstrom-crush',
           'abyss-geyser',
-          'anvil-drop',
+          'grim-reckoning',
           'tidal-mend',
           'titan-press',
           'tectonic-crush',

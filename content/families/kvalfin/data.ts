@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'buffeting-wind',
+            moveId: 'biting-chill',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'pebble-shot',
+            moveId: 'frost-nip',
           },
           {
             level: 18,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'rubble-toss',
+            moveId: 'glacier-glide',
           },
           {
             level: 42,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crag-crash',
+            moveId: 'permafrost-maul',
           },
           {
             level: 142,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'gale-call',
+            moveId: 'crystal-ward',
           },
           {
             level: 275,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'landslip-barrage',
+            moveId: 'glacier-drop',
           },
           {
             level: 400,
@@ -212,15 +212,15 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'scale-swipe',
-          'buffeting-wind',
+          'biting-chill',
           'spray-shot',
           'shoulder-bump',
           'elder-gaze',
-          'pebble-shot',
+          'frost-nip',
           'current-ram',
           'hold-fast',
           'scaleflare',
-          'rubble-toss',
+          'glacier-glide',
           'tail-sweep',
           'rain-chant',
           'rolling-charge',
@@ -229,19 +229,19 @@ export const FAMILY = defineFamily(
           'regal-poise',
           'crushing-hug',
           'ancestral-blast',
-          'crag-crash',
+          'permafrost-maul',
           'deluge-beam',
           'fin-blade',
           'favouring-wind',
           'hoard-guard',
           'all-in-rush',
           'riptide-rush',
-          'gale-call',
+          'crystal-ward',
           'skyrend-dive',
           'grand-clamour',
           'maelstrom-crush',
           'abyss-geyser',
-          'landslip-barrage',
+          'glacier-drop',
           'tidal-mend',
           'titan-press',
           'tyrant-crush',
@@ -265,12 +265,12 @@ export const FAMILY = defineFamily(
         name: 'Kvaldrake',
         types: ['dragon', 'water'],
         base: {
-          hp: 71,
-          atk: 145,
+          hp: 70,
+          atk: 144,
           def: 69,
-          spa: 81,
+          spa: 82,
           spd: 76,
-          spe: 91,
+          spe: 92,
         },
         anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'fins', 'horns'],
         captureResistance: 65,
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'buffeting-wind',
+            moveId: 'biting-chill',
           },
           {
             level: 1,
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'pebble-shot',
+            moveId: 'frost-nip',
           },
           {
             level: 18,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'rubble-toss',
+            moveId: 'glacier-glide',
           },
           {
             level: 42,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crag-crash',
+            moveId: 'permafrost-maul',
           },
           {
             level: 142,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'gale-call',
+            moveId: 'crystal-ward',
           },
           {
             level: 275,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'landslip-barrage',
+            moveId: 'glacier-drop',
           },
           {
             level: 400,
@@ -445,15 +445,15 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'scale-swipe',
-          'buffeting-wind',
+          'biting-chill',
           'spray-shot',
           'shoulder-bump',
           'elder-gaze',
-          'pebble-shot',
+          'frost-nip',
           'current-ram',
           'hold-fast',
           'scaleflare',
-          'rubble-toss',
+          'glacier-glide',
           'tail-sweep',
           'rain-chant',
           'rolling-charge',
@@ -462,19 +462,19 @@ export const FAMILY = defineFamily(
           'regal-poise',
           'crushing-hug',
           'ancestral-blast',
-          'crag-crash',
+          'permafrost-maul',
           'deluge-beam',
           'fin-blade',
           'favouring-wind',
           'hoard-guard',
           'all-in-rush',
           'riptide-rush',
-          'gale-call',
+          'crystal-ward',
           'skyrend-dive',
           'grand-clamour',
           'maelstrom-crush',
           'abyss-geyser',
-          'landslip-barrage',
+          'glacier-drop',
           'tidal-mend',
           'titan-press',
           'tyrant-crush',

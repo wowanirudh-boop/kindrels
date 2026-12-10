@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'whistling-wind',
+            moveId: 'gravity-tug',
           },
           {
             level: 35,
@@ -115,15 +115,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'cheap-shot',
+            moveId: 'whistling-wind',
           },
           {
             level: 50,
-            moveId: 'calm-focus',
+            moveId: 'kinetic-shove',
           },
           {
             level: 58,
-            moveId: 'kinetic-shove',
+            moveId: 'calm-focus',
           },
           {
             level: 67,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'gloom-pulse',
+            moveId: 'rolling-charge',
           },
           {
             level: 88,
@@ -147,19 +147,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'echo-burst',
+            moveId: 'nebula-ray',
           },
           {
             level: 142,
-            moveId: 'umbral-wave',
+            moveId: 'echo-burst',
           },
           {
             level: 158,
-            moveId: 'crushing-hug',
+            moveId: 'vortex-lance',
           },
           {
             level: 175,
-            moveId: 'vortex-lance',
+            moveId: 'bolide-crash',
           },
           {
             level: 193,
@@ -171,11 +171,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'bracing-stance',
+            moveId: 'pulsar-burst',
           },
           {
             level: 253,
-            moveId: 'eclipse-rend',
+            moveId: 'bracing-stance',
           },
           {
             level: 275,
@@ -199,15 +199,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'midnight-requiem',
+            moveId: 'nova-collapse',
           },
           {
             level: 430,
-            moveId: 'dark-scheme',
+            moveId: 'titan-press',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'gale-call',
           },
         ],
         movePlan: [
@@ -219,32 +219,32 @@ export const FAMILY = defineFamily(
           'stare-down',
           'thought-lance',
           'read-intent',
-          'whistling-wind',
+          'gravity-tug',
           'quick-step',
-          'cheap-shot',
-          'calm-focus',
+          'whistling-wind',
           'kinetic-shove',
+          'calm-focus',
           'gale-slice',
-          'gloom-pulse',
+          'rolling-charge',
           'steady-breath',
           'mind-spike',
           'mindfield-weave',
+          'nebula-ray',
           'echo-burst',
-          'umbral-wave',
-          'crushing-hug',
           'vortex-lance',
+          'bolide-crash',
           'clear-mind',
           'telekinetic-slam',
+          'pulsar-burst',
           'bracing-stance',
-          'eclipse-rend',
           'all-in-rush',
           'mind-tempest',
           'neural-tide',
           'jetstream-burst',
           'grand-clamour',
-          'midnight-requiem',
-          'dark-scheme',
+          'nova-collapse',
           'titan-press',
+          'gale-call',
         ],
         teachable: ['beam', 'charge', 'contact', 'guard', 'interrupt', 'powder', 'terrain', 'weather'],
         evolutions: [
@@ -340,7 +340,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'whistling-wind',
+            moveId: 'gravity-tug',
           },
           {
             level: 35,
@@ -348,15 +348,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'cheap-shot',
+            moveId: 'whistling-wind',
           },
           {
             level: 50,
-            moveId: 'calm-focus',
+            moveId: 'kinetic-shove',
           },
           {
             level: 58,
-            moveId: 'kinetic-shove',
+            moveId: 'calm-focus',
           },
           {
             level: 67,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'gloom-pulse',
+            moveId: 'rolling-charge',
           },
           {
             level: 88,
@@ -380,19 +380,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'echo-burst',
+            moveId: 'nebula-ray',
           },
           {
             level: 142,
-            moveId: 'umbral-wave',
+            moveId: 'echo-burst',
           },
           {
             level: 158,
-            moveId: 'crushing-hug',
+            moveId: 'vortex-lance',
           },
           {
             level: 175,
-            moveId: 'vortex-lance',
+            moveId: 'bolide-crash',
           },
           {
             level: 193,
@@ -404,11 +404,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'bracing-stance',
+            moveId: 'pulsar-burst',
           },
           {
             level: 253,
-            moveId: 'eclipse-rend',
+            moveId: 'bracing-stance',
           },
           {
             level: 275,
@@ -432,15 +432,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'midnight-requiem',
+            moveId: 'nova-collapse',
           },
           {
             level: 430,
-            moveId: 'dark-scheme',
+            moveId: 'titan-press',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'gale-call',
           },
         ],
         movePlan: [
@@ -452,32 +452,32 @@ export const FAMILY = defineFamily(
           'stare-down',
           'thought-lance',
           'read-intent',
-          'whistling-wind',
+          'gravity-tug',
           'quick-step',
-          'cheap-shot',
-          'calm-focus',
+          'whistling-wind',
           'kinetic-shove',
+          'calm-focus',
           'gale-slice',
-          'gloom-pulse',
+          'rolling-charge',
           'steady-breath',
           'mind-spike',
           'mindfield-weave',
+          'nebula-ray',
           'echo-burst',
-          'umbral-wave',
-          'crushing-hug',
           'vortex-lance',
+          'bolide-crash',
           'clear-mind',
           'telekinetic-slam',
+          'pulsar-burst',
           'bracing-stance',
-          'eclipse-rend',
           'all-in-rush',
           'mind-tempest',
           'neural-tide',
           'jetstream-burst',
           'grand-clamour',
-          'midnight-requiem',
-          'dark-scheme',
+          'nova-collapse',
           'titan-press',
+          'gale-call',
         ],
         teachable: ['beam', 'charge', 'contact', 'guard', 'interrupt', 'powder', 'terrain', 'weather'],
         evolutions: [
@@ -573,7 +573,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'whistling-wind',
+            moveId: 'gravity-tug',
           },
           {
             level: 35,
@@ -581,15 +581,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'cheap-shot',
+            moveId: 'whistling-wind',
           },
           {
             level: 50,
-            moveId: 'calm-focus',
+            moveId: 'kinetic-shove',
           },
           {
             level: 58,
-            moveId: 'kinetic-shove',
+            moveId: 'calm-focus',
           },
           {
             level: 67,
@@ -597,7 +597,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'gloom-pulse',
+            moveId: 'rolling-charge',
           },
           {
             level: 88,
@@ -613,19 +613,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'echo-burst',
+            moveId: 'nebula-ray',
           },
           {
             level: 142,
-            moveId: 'umbral-wave',
+            moveId: 'echo-burst',
           },
           {
             level: 158,
-            moveId: 'crushing-hug',
+            moveId: 'vortex-lance',
           },
           {
             level: 175,
-            moveId: 'vortex-lance',
+            moveId: 'bolide-crash',
           },
           {
             level: 193,
@@ -637,11 +637,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'bracing-stance',
+            moveId: 'pulsar-burst',
           },
           {
             level: 253,
-            moveId: 'eclipse-rend',
+            moveId: 'bracing-stance',
           },
           {
             level: 275,
@@ -665,15 +665,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'midnight-requiem',
+            moveId: 'nova-collapse',
           },
           {
             level: 430,
-            moveId: 'dark-scheme',
+            moveId: 'titan-press',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'gale-call',
           },
         ],
         movePlan: [
@@ -685,32 +685,32 @@ export const FAMILY = defineFamily(
           'stare-down',
           'thought-lance',
           'read-intent',
-          'whistling-wind',
+          'gravity-tug',
           'quick-step',
-          'cheap-shot',
-          'calm-focus',
+          'whistling-wind',
           'kinetic-shove',
+          'calm-focus',
           'gale-slice',
-          'gloom-pulse',
+          'rolling-charge',
           'steady-breath',
           'mind-spike',
           'mindfield-weave',
+          'nebula-ray',
           'echo-burst',
-          'umbral-wave',
-          'crushing-hug',
           'vortex-lance',
+          'bolide-crash',
           'clear-mind',
           'telekinetic-slam',
+          'pulsar-burst',
           'bracing-stance',
-          'eclipse-rend',
           'all-in-rush',
           'mind-tempest',
           'neural-tide',
           'jetstream-burst',
           'grand-clamour',
-          'midnight-requiem',
-          'dark-scheme',
+          'nova-collapse',
           'titan-press',
+          'gale-call',
         ],
         teachable: ['beam', 'charge', 'contact', 'guard', 'interrupt', 'powder', 'terrain', 'weather'],
         evolutions: [],

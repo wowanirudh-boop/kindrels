@@ -36,8 +36,8 @@ export const FAMILY = defineFamily(
           atk: 76,
           def: 67,
           spa: 122,
-          spd: 86,
-          spe: 59,
+          spd: 85,
+          spe: 60,
         },
         anatomy: ['fins', 'tail', 'noLegs', 'floating'],
         captureResistance: 55,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'rivet-tap',
+            moveId: 'glimmer',
           },
           {
             level: 13,
@@ -106,15 +106,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'chime-pulse',
+            moveId: 'prism-dart',
           },
           {
             level: 35,
-            moveId: 'whistling-wind',
+            moveId: 'hold-fast',
           },
           {
             level: 42,
-            moveId: 'hold-fast',
+            moveId: 'whistling-wind',
           },
           {
             level: 50,
@@ -130,11 +130,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'steady-breath',
+            moveId: 'gleam-lance',
           },
           {
             level: 88,
-            moveId: 'alloy-lash',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -150,7 +150,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'magnetic-lance',
+            moveId: 'dawn-ray',
           },
           {
             level: 158,
@@ -170,7 +170,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'bulwark-plating',
+            moveId: 'gale-call',
           },
           {
             level: 253,
@@ -178,7 +178,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'gale-call',
+            moveId: 'radiant-rush',
           },
           {
             level: 298,
@@ -194,11 +194,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'coilgun-blast',
+            moveId: 'jetstream-burst',
           },
           {
             level: 400,
-            moveId: 'jetstream-burst',
+            moveId: 'zenith-radiance',
           },
           {
             level: 430,
@@ -206,7 +206,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'anvil-drop',
+            moveId: 'lumen-ward',
           },
         ],
         movePlan: [
@@ -214,36 +214,36 @@ export const FAMILY = defineFamily(
           'breeze-cut',
           'spectral-tap',
           'stare-down',
-          'rivet-tap',
+          'glimmer',
           'shoulder-bump',
           'wisp-bolt',
           'fade-out',
-          'chime-pulse',
-          'whistling-wind',
+          'prism-dart',
           'hold-fast',
+          'whistling-wind',
           'lingering-dread',
           'gale-slice',
           'rolling-charge',
+          'gleam-lance',
           'steady-breath',
-          'alloy-lash',
           'soul-siphon',
           'wraith-raid',
           'echo-burst',
-          'magnetic-lance',
+          'dawn-ray',
           'vortex-lance',
           'crushing-hug',
           'phantom-surge',
           'hollowing-gaze',
-          'bulwark-plating',
-          'bracing-stance',
           'gale-call',
+          'bracing-stance',
+          'radiant-rush',
           'wailing-tide',
           'spectre-crash',
           'grand-clamour',
-          'coilgun-blast',
           'jetstream-burst',
+          'zenith-radiance',
           'titan-press',
-          'anvil-drop',
+          'lumen-ward',
         ],
         teachable: ['beam', 'contact', 'drain', 'guard'],
         evolutions: [],

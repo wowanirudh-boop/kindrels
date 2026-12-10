@@ -171,17 +171,17 @@ export const FJORD_FACTION_TRAINERS: readonly (PlacedTrainer & { beat: FjordFact
     },
     members: [
       mk('lindhelm', {
-        moves: ['forge-hammer', 'ancestral-blast', 'plate-up', 'crushing-hug'],
+        moves: ['alloy-lash', 'ancestral-blast', 'plate-up', 'crushing-hug'],
       }),
       mk('leamling', {
         form: 'leamstorm',
         moves: ['coil-lash', 'ancestral-blast', 'numbing-pulse', 'jolt-dash'],
       }),
       mk('kvalfin', {
-        moves: ['breaker-slam', 'crag-crash', 'regal-poise', 'hold-fast'],
+        moves: ['breaker-slam', 'permafrost-maul', 'regal-poise', 'hold-fast'],
       }),
-      mk('lithgaze', { form: 'lithmurk', moves: ['venom-dose', 'blight-pulse', 'goad', 'crag-crash'] }),
-      mk('lampip', { moves: ['dawn-ray', 'radiant-mend', 'breaker-slam', 'hold-fast'] }),
+      mk('lithgaze', { form: 'lithmurk', moves: ['venom-dose', 'blight-pulse', 'goad', 'boulder-roll'] }),
+      mk('lampip', { moves: ['dawn-ray', 'radiant-mend', 'nebula-ray', 'hold-fast'] }),
     ],
     intro: ['I held the title at Northsound once. I gave it back.', 'Show me why you still want it.'],
     defeat: ['You fight like they chose you.', 'Maybe they did.'],

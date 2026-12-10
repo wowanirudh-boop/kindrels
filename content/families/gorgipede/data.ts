@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'pebble-shot',
+            moveId: 'sly-nip',
           },
           {
             level: 13,
@@ -106,7 +106,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'geode-glint',
+            moveId: 'wisp-bolt',
           },
           {
             level: 35,
@@ -114,7 +114,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'rubble-toss',
+            moveId: 'cheap-shot',
           },
           {
             level: 50,
@@ -130,11 +130,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'goad',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'gloom-pulse',
           },
           {
             level: 100,
@@ -146,27 +146,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crag-crash',
-          },
-          {
-            level: 142,
             moveId: 'crushing-hug',
           },
           {
+            level: 142,
+            moveId: 'wraith-raid',
+          },
+          {
             level: 158,
-            moveId: 'crystal-ray',
+            moveId: 'steady-breath',
           },
           {
             level: 175,
-            moveId: 'lingering-dread',
+            moveId: 'soul-siphon',
           },
           {
             level: 193,
-            moveId: 'purge-draught',
+            moveId: 'rot-crush',
           },
           {
             level: 212,
-            moveId: 'rot-crush',
+            moveId: 'purge-draught',
           },
           {
             level: 232,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'hollowing-gaze',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'landslip-barrage',
+            moveId: 'grim-reckoning',
           },
           {
             level: 373,
@@ -198,7 +198,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'wailing-tide',
+            moveId: 'dark-scheme',
           },
           {
             level: 430,
@@ -214,34 +214,34 @@ export const FAMILY = defineFamily(
           'eerie-whisper',
           'shoulder-bump',
           'foul-mist',
-          'pebble-shot',
+          'sly-nip',
           'stare-down',
           'bile-spit',
           'gall-strike',
-          'geode-glint',
+          'wisp-bolt',
           'quick-step',
-          'rubble-toss',
+          'cheap-shot',
           'venom-dose',
           'miasma-wave',
           'rolling-charge',
-          'boulder-roll',
-          'steady-breath',
+          'goad',
+          'gloom-pulse',
           'corroding-claw',
           'blight-pulse',
-          'crag-crash',
           'crushing-hug',
-          'crystal-ray',
-          'lingering-dread',
-          'purge-draught',
+          'wraith-raid',
+          'steady-breath',
+          'soul-siphon',
           'rot-crush',
+          'purge-draught',
           'all-in-rush',
-          'hollowing-gaze',
+          'eclipse-rend',
           'bracing-stance',
           'acid-maw',
           'venom-deluge',
-          'landslip-barrage',
+          'grim-reckoning',
           'titan-press',
-          'wailing-tide',
+          'dark-scheme',
           'spectre-crash',
           'grand-clamour',
         ],

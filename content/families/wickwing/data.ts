@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'glimmer',
+            moveId: 'static-nip',
           },
           {
             level: 18,
@@ -103,11 +103,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'quick-step',
+            moveId: 'hold-fast',
           },
           {
             level: 29,
-            moveId: 'ash-cloud',
+            moveId: 'whistling-wind',
           },
           {
             level: 35,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'gleam-lance',
+            moveId: 'coil-lash',
           },
           {
             level: 88,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'silver-mist',
+            moveId: 'storm-call',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'dawn-ray',
+            moveId: 'arc-lance',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'dark-scheme',
+            moveId: 'charged-field',
           },
           {
             level: 275,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'daystar-smite',
+            moveId: 'grim-reckoning',
           },
           {
             level: 373,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'grim-reckoning',
+            moveId: 'overload-crash',
           },
           {
             level: 460,
@@ -216,34 +216,34 @@ export const FAMILY = defineFamily(
           'breeze-cut',
           'shoulder-bump',
           'kindle',
-          'glimmer',
+          'static-nip',
           'hot-paw',
-          'quick-step',
-          'ash-cloud',
+          'hold-fast',
+          'whistling-wind',
           'cheap-shot',
           'swoop',
           'favouring-wind',
           'rolling-charge',
           'gale-slice',
-          'gleam-lance',
+          'coil-lash',
           'searing-brand',
           'crushing-hug',
           'furnace-breath',
-          'silver-mist',
+          'storm-call',
           'blaze-rush',
           'talon-dive',
-          'dawn-ray',
+          'arc-lance',
           'gale-call',
           'all-in-rush',
           'skyfall-strike',
-          'dark-scheme',
+          'charged-field',
           'magma-surge',
           'titan-press',
           'kiln-crash',
-          'daystar-smite',
+          'grim-reckoning',
           'jetstream-burst',
           'sun-call',
-          'grim-reckoning',
+          'overload-crash',
           'zenith-plunge',
         ],
         teachable: [
@@ -338,7 +338,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'glimmer',
+            moveId: 'static-nip',
           },
           {
             level: 18,
@@ -346,11 +346,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'quick-step',
+            moveId: 'hold-fast',
           },
           {
             level: 29,
-            moveId: 'ash-cloud',
+            moveId: 'whistling-wind',
           },
           {
             level: 35,
@@ -374,7 +374,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'gleam-lance',
+            moveId: 'coil-lash',
           },
           {
             level: 88,
@@ -390,7 +390,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'silver-mist',
+            moveId: 'storm-call',
           },
           {
             level: 142,
@@ -402,7 +402,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'dawn-ray',
+            moveId: 'arc-lance',
           },
           {
             level: 193,
@@ -418,7 +418,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'dark-scheme',
+            moveId: 'charged-field',
           },
           {
             level: 275,
@@ -434,7 +434,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'daystar-smite',
+            moveId: 'grim-reckoning',
           },
           {
             level: 373,
@@ -446,7 +446,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'grim-reckoning',
+            moveId: 'overload-crash',
           },
           {
             level: 460,
@@ -459,34 +459,34 @@ export const FAMILY = defineFamily(
           'breeze-cut',
           'shoulder-bump',
           'kindle',
-          'glimmer',
+          'static-nip',
           'hot-paw',
-          'quick-step',
-          'ash-cloud',
+          'hold-fast',
+          'whistling-wind',
           'cheap-shot',
           'swoop',
           'favouring-wind',
           'rolling-charge',
           'gale-slice',
-          'gleam-lance',
+          'coil-lash',
           'searing-brand',
           'crushing-hug',
           'furnace-breath',
-          'silver-mist',
+          'storm-call',
           'blaze-rush',
           'talon-dive',
-          'dawn-ray',
+          'arc-lance',
           'gale-call',
           'all-in-rush',
           'skyfall-strike',
-          'dark-scheme',
+          'charged-field',
           'magma-surge',
           'titan-press',
           'kiln-crash',
-          'daystar-smite',
+          'grim-reckoning',
           'jetstream-burst',
           'sun-call',
-          'grim-reckoning',
+          'overload-crash',
           'zenith-plunge',
         ],
         teachable: [

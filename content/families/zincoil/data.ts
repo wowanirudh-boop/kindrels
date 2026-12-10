@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -127,19 +127,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'swarm-signal',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'swarm-signal',
           },
           {
             level: 88,
-            moveId: 'chitter',
+            moveId: 'furrow-charge',
           },
           {
             level: 100,
-            moveId: 'crushing-hug',
+            moveId: 'forge-hammer',
           },
           {
             level: 113,
@@ -147,11 +147,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'crushing-hug',
           },
           {
             level: 142,
-            moveId: 'forge-hammer',
+            moveId: 'husk-breaker',
           },
           {
             level: 158,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'drowsy-pollen',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'ironbark-ram',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -220,28 +220,28 @@ export const FAMILY = defineFamily(
           'gear-grind',
           'quick-step',
           'chime-pulse',
-          'clod-hurl',
+          'cheap-shot',
           'swarm-darts',
           'plate-up',
           'rolling-charge',
+          'gloom-pulse',
           'swarm-signal',
           'furrow-charge',
-          'chitter',
-          'crushing-hug',
-          'drone-wave',
-          'fault-line',
           'forge-hammer',
+          'drone-wave',
+          'crushing-hug',
+          'husk-breaker',
           'magnetic-lance',
-          'drowsy-pollen',
+          'goad',
           'bulwark-plating',
           'all-in-rush',
           'piston-drive',
-          'jagged-ground',
+          'dark-scheme',
           'locust-storm',
           'titan-press',
           'anvil-drop',
           'chrysalis-flare',
-          'ironbark-ram',
+          'grim-reckoning',
           'thread-trap',
           'tectonic-crush',
           'hive-onslaught',
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -360,19 +360,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'swarm-signal',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'swarm-signal',
           },
           {
             level: 88,
-            moveId: 'chitter',
+            moveId: 'furrow-charge',
           },
           {
             level: 100,
-            moveId: 'crushing-hug',
+            moveId: 'forge-hammer',
           },
           {
             level: 113,
@@ -380,11 +380,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'crushing-hug',
           },
           {
             level: 142,
-            moveId: 'forge-hammer',
+            moveId: 'husk-breaker',
           },
           {
             level: 158,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'drowsy-pollen',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'ironbark-ram',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -453,28 +453,28 @@ export const FAMILY = defineFamily(
           'gear-grind',
           'quick-step',
           'chime-pulse',
-          'clod-hurl',
+          'cheap-shot',
           'swarm-darts',
           'plate-up',
           'rolling-charge',
+          'gloom-pulse',
           'swarm-signal',
           'furrow-charge',
-          'chitter',
-          'crushing-hug',
-          'drone-wave',
-          'fault-line',
           'forge-hammer',
+          'drone-wave',
+          'crushing-hug',
+          'husk-breaker',
           'magnetic-lance',
-          'drowsy-pollen',
+          'goad',
           'bulwark-plating',
           'all-in-rush',
           'piston-drive',
-          'jagged-ground',
+          'dark-scheme',
           'locust-storm',
           'titan-press',
           'anvil-drop',
           'chrysalis-flare',
-          'ironbark-ram',
+          'grim-reckoning',
           'thread-trap',
           'tectonic-crush',
           'hive-onslaught',
@@ -577,7 +577,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -593,19 +593,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'swarm-signal',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'swarm-signal',
           },
           {
             level: 88,
-            moveId: 'chitter',
+            moveId: 'furrow-charge',
           },
           {
             level: 100,
-            moveId: 'crushing-hug',
+            moveId: 'forge-hammer',
           },
           {
             level: 113,
@@ -613,11 +613,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'crushing-hug',
           },
           {
             level: 142,
-            moveId: 'forge-hammer',
+            moveId: 'husk-breaker',
           },
           {
             level: 158,
@@ -625,7 +625,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'drowsy-pollen',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -641,7 +641,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -661,7 +661,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'ironbark-ram',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -686,28 +686,28 @@ export const FAMILY = defineFamily(
           'gear-grind',
           'quick-step',
           'chime-pulse',
-          'clod-hurl',
+          'cheap-shot',
           'swarm-darts',
           'plate-up',
           'rolling-charge',
+          'gloom-pulse',
           'swarm-signal',
           'furrow-charge',
-          'chitter',
-          'crushing-hug',
-          'drone-wave',
-          'fault-line',
           'forge-hammer',
+          'drone-wave',
+          'crushing-hug',
+          'husk-breaker',
           'magnetic-lance',
-          'drowsy-pollen',
+          'goad',
           'bulwark-plating',
           'all-in-rush',
           'piston-drive',
-          'jagged-ground',
+          'dark-scheme',
           'locust-storm',
           'titan-press',
           'anvil-drop',
           'chrysalis-flare',
-          'ironbark-ram',
+          'grim-reckoning',
           'thread-trap',
           'tectonic-crush',
           'hive-onslaught',

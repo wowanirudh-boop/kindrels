@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'glimmer',
           },
           {
             level: 13,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'glacier-glide',
+            moveId: 'clod-hurl',
           },
           {
             level: 35,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'halo-strike',
           },
           {
             level: 50,
@@ -127,39 +127,39 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'frost-armour',
+            moveId: 'furrow-charge',
           },
           {
             level: 77,
-            moveId: 'rising-knee',
-          },
-          {
-            level: 88,
             moveId: 'steady-breath',
           },
           {
-            level: 100,
-            moveId: 'canopy-beam',
+            level: 88,
+            moveId: 'gleam-lance',
           },
           {
-            level: 113,
+            level: 100,
             moveId: 'timber-fall',
           },
           {
+            level: 113,
+            moveId: 'canopy-beam',
+          },
+          {
             level: 127,
-            moveId: 'echo-burst',
+            moveId: 'silver-mist',
           },
           {
             level: 142,
-            moveId: 'guard-breaker',
-          },
-          {
-            level: 158,
             moveId: 'crushing-hug',
           },
           {
+            level: 158,
+            moveId: 'fault-line',
+          },
+          {
             level: 175,
-            moveId: 'frost-lance',
+            moveId: 'echo-burst',
           },
           {
             level: 193,
@@ -171,7 +171,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'mountain-breaker',
+            moveId: 'radiant-rush',
           },
           {
             level: 253,
@@ -179,7 +179,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'crystal-ward',
+            moveId: 'jagged-ground',
           },
           {
             level: 298,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'daystar-smite',
           },
           {
             level: 400,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'tectonic-crush',
           },
           {
             level: 460,
@@ -212,38 +212,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'thorn-flick',
-          'battle-cry',
+          'dig-in',
           'shoulder-bump',
           'sticky-sap',
-          'frost-nip',
+          'glimmer',
           'stare-down',
           'leaf-dart',
           'sap-sip',
-          'glacier-glide',
+          'clod-hurl',
           'quick-step',
-          'sweep-kick',
+          'halo-strike',
           'drowsy-pollen',
           'rolling-charge',
-          'frost-armour',
-          'rising-knee',
+          'furrow-charge',
           'steady-breath',
-          'canopy-beam',
+          'gleam-lance',
           'timber-fall',
-          'echo-burst',
-          'guard-breaker',
+          'canopy-beam',
+          'silver-mist',
           'crushing-hug',
-          'frost-lance',
+          'fault-line',
+          'echo-burst',
           'wildwood-rite',
           'verdant-siphon',
-          'mountain-breaker',
+          'radiant-rush',
           'all-in-rush',
-          'crystal-ward',
+          'jagged-ground',
           'ironbark-ram',
           'forest-fury',
           'titan-press',
-          'glacier-drop',
+          'daystar-smite',
           'bracing-stance',
-          'vanguard-smash',
+          'tectonic-crush',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'heal', 'powder', 'sound', 'terrain'],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'glimmer',
           },
           {
             level: 13,
@@ -340,7 +340,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'glacier-glide',
+            moveId: 'clod-hurl',
           },
           {
             level: 35,
@@ -348,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'halo-strike',
           },
           {
             level: 50,
@@ -360,39 +360,39 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'frost-armour',
+            moveId: 'furrow-charge',
           },
           {
             level: 77,
-            moveId: 'rising-knee',
-          },
-          {
-            level: 88,
             moveId: 'steady-breath',
           },
           {
-            level: 100,
-            moveId: 'canopy-beam',
+            level: 88,
+            moveId: 'gleam-lance',
           },
           {
-            level: 113,
+            level: 100,
             moveId: 'timber-fall',
           },
           {
+            level: 113,
+            moveId: 'canopy-beam',
+          },
+          {
             level: 127,
-            moveId: 'echo-burst',
+            moveId: 'silver-mist',
           },
           {
             level: 142,
-            moveId: 'guard-breaker',
-          },
-          {
-            level: 158,
             moveId: 'crushing-hug',
           },
           {
+            level: 158,
+            moveId: 'fault-line',
+          },
+          {
             level: 175,
-            moveId: 'frost-lance',
+            moveId: 'echo-burst',
           },
           {
             level: 193,
@@ -404,7 +404,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'mountain-breaker',
+            moveId: 'radiant-rush',
           },
           {
             level: 253,
@@ -412,7 +412,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'crystal-ward',
+            moveId: 'jagged-ground',
           },
           {
             level: 298,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'daystar-smite',
           },
           {
             level: 400,
@@ -436,7 +436,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'tectonic-crush',
           },
           {
             level: 460,
@@ -445,38 +445,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'thorn-flick',
-          'battle-cry',
+          'dig-in',
           'shoulder-bump',
           'sticky-sap',
-          'frost-nip',
+          'glimmer',
           'stare-down',
           'leaf-dart',
           'sap-sip',
-          'glacier-glide',
+          'clod-hurl',
           'quick-step',
-          'sweep-kick',
+          'halo-strike',
           'drowsy-pollen',
           'rolling-charge',
-          'frost-armour',
-          'rising-knee',
+          'furrow-charge',
           'steady-breath',
-          'canopy-beam',
+          'gleam-lance',
           'timber-fall',
-          'echo-burst',
-          'guard-breaker',
+          'canopy-beam',
+          'silver-mist',
           'crushing-hug',
-          'frost-lance',
+          'fault-line',
+          'echo-burst',
           'wildwood-rite',
           'verdant-siphon',
-          'mountain-breaker',
+          'radiant-rush',
           'all-in-rush',
-          'crystal-ward',
+          'jagged-ground',
           'ironbark-ram',
           'forest-fury',
           'titan-press',
-          'glacier-drop',
+          'daystar-smite',
           'bracing-stance',
-          'vanguard-smash',
+          'tectonic-crush',
           'grand-clamour',
         ],
         teachable: [

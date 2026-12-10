@@ -33,8 +33,8 @@ export const FAMILY = defineFamily(
         types: ['astra', 'bug'],
         base: {
           hp: 68,
-          atk: 100,
-          def: 65,
+          atk: 99,
+          def: 66,
           spa: 120,
           spd: 81,
           spe: 100,
@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'kindle',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'cinder-flick',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -110,7 +110,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'leaf-dart',
+            moveId: 'prism-dart',
           },
           {
             level: 42,
@@ -122,11 +122,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'steady-breath',
+            moveId: 'gale-slice',
           },
           {
             level: 67,
-            moveId: 'sap-sip',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'canopy-beam',
+            moveId: 'dawn-ray',
           },
           {
             level: 142,
@@ -158,7 +158,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'furnace-breath',
+            moveId: 'vortex-lance',
           },
           {
             level: 193,
@@ -174,15 +174,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'magma-surge',
-          },
-          {
-            level: 275,
             moveId: 'pulsar-burst',
           },
           {
+            level: 275,
+            moveId: 'radiant-rush',
+          },
+          {
             level: 298,
-            moveId: 'titan-press',
+            moveId: 'grand-clamour',
           },
           {
             level: 322,
@@ -190,11 +190,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'forest-fury',
+            moveId: 'daystar-smite',
           },
           {
             level: 373,
-            moveId: 'hive-onslaught',
+            moveId: 'nova-collapse',
           },
           {
             level: 400,
@@ -202,48 +202,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'grand-clamour',
+            moveId: 'jetstream-burst',
           },
           {
             level: 460,
-            moveId: 'nova-collapse',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
           'stardust-flick',
-          'kindle',
+          'buffeting-wind',
           'mandible-nip',
           'stare-down',
-          'cinder-flick',
+          'breeze-cut',
           'orbit-shift',
           'chitter',
           'gravity-tug',
           'quick-step',
-          'leaf-dart',
+          'prism-dart',
           'starshard-toss',
           'star-alignment',
+          'gale-slice',
           'steady-breath',
-          'sap-sip',
           'ecliptic-swing',
           'swarm-signal',
           'echo-burst',
           'drone-wave',
-          'canopy-beam',
+          'dawn-ray',
           'nebula-ray',
           'bolide-crash',
-          'furnace-breath',
+          'vortex-lance',
           'starfall-rite',
           'bracing-stance',
           'locust-storm',
-          'magma-surge',
           'pulsar-burst',
-          'titan-press',
-          'chrysalis-flare',
-          'forest-fury',
-          'hive-onslaught',
-          'thread-trap',
+          'radiant-rush',
           'grand-clamour',
+          'chrysalis-flare',
+          'daystar-smite',
           'nova-collapse',
+          'thread-trap',
+          'jetstream-burst',
+          'titan-press',
         ],
         teachable: [
           'beam',

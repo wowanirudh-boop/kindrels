@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -110,7 +110,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'inner-force',
+            moveId: 'whistling-wind',
           },
           {
             level: 42,
@@ -134,7 +134,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'rolling-charge',
+            moveId: 'gloom-pulse',
           },
           {
             level: 100,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'vortex-lance',
+            moveId: 'crushing-hug',
           },
           {
             level: 142,
@@ -154,19 +154,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'echo-burst',
+            moveId: 'umbral-wave',
           },
           {
             level: 175,
-            moveId: 'wraith-raid',
+            moveId: 'echo-burst',
           },
           {
             level: 193,
-            moveId: 'phantom-surge',
+            moveId: 'hollowing-gaze',
           },
           {
             level: 212,
-            moveId: 'gale-call',
+            moveId: 'phantom-surge',
           },
           {
             level: 232,
@@ -174,11 +174,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'second-wind',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
-            moveId: 'hollowing-gaze',
+            moveId: 'starfall-rite',
           },
           {
             level: 298,
@@ -186,7 +186,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 322,
-            moveId: 'nova-collapse',
+            moveId: 'singularity-crush',
           },
           {
             level: 347,
@@ -194,24 +194,24 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'wailing-tide',
+            moveId: 'nova-collapse',
           },
           {
             level: 400,
-            moveId: 'singularity-crush',
+            moveId: 'spectre-crash',
           },
           {
             level: 430,
-            moveId: 'spirit-cannon',
+            moveId: 'midnight-requiem',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'wailing-tide',
           },
         ],
         movePlan: [
           'stardust-flick',
-          'battle-cry',
+          'buffeting-wind',
           'spectral-tap',
           'stare-down',
           'breeze-cut',
@@ -219,31 +219,31 @@ export const FAMILY = defineFamily(
           'gravity-tug',
           'wisp-bolt',
           'quick-step',
-          'inner-force',
+          'whistling-wind',
           'fade-out',
           'ecliptic-swing',
           'gale-slice',
           'steady-breath',
           'lingering-dread',
-          'rolling-charge',
+          'gloom-pulse',
           'nebula-ray',
           'soul-siphon',
-          'vortex-lance',
+          'crushing-hug',
           'bolide-crash',
+          'umbral-wave',
           'echo-burst',
-          'wraith-raid',
-          'phantom-surge',
-          'gale-call',
-          'pulsar-burst',
-          'second-wind',
           'hollowing-gaze',
+          'phantom-surge',
+          'pulsar-burst',
+          'dark-scheme',
+          'starfall-rite',
           'grand-clamour',
-          'nova-collapse',
-          'jetstream-burst',
-          'wailing-tide',
           'singularity-crush',
-          'spirit-cannon',
-          'titan-press',
+          'jetstream-burst',
+          'nova-collapse',
+          'spectre-crash',
+          'midnight-requiem',
+          'wailing-tide',
         ],
         teachable: ['beam', 'drain', 'guard', 'powder', 'weather'],
         evolutions: [],

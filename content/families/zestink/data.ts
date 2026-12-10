@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -131,11 +131,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'goad',
           },
           {
             level: 88,
-            moveId: 'venom-dose',
+            moveId: 'breaker-slam',
           },
           {
             level: 100,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'forge-hammer',
           },
           {
             level: 142,
@@ -220,16 +220,16 @@ export const FAMILY = defineFamily(
           'current-ram',
           'hold-fast',
           'bile-spit',
-          'clod-hurl',
+          'cheap-shot',
           'gall-strike',
           'rain-chant',
           'rolling-charge',
           'miasma-wave',
-          'furrow-charge',
-          'venom-dose',
+          'goad',
+          'breaker-slam',
           'crushing-hug',
           'blight-pulse',
-          'fault-line',
+          'forge-hammer',
           'corroding-claw',
           'deluge-beam',
           'plate-up',
@@ -354,7 +354,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -374,11 +374,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'goad',
           },
           {
             level: 88,
-            moveId: 'venom-dose',
+            moveId: 'breaker-slam',
           },
           {
             level: 100,
@@ -390,7 +390,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'forge-hammer',
           },
           {
             level: 142,
@@ -463,16 +463,16 @@ export const FAMILY = defineFamily(
           'current-ram',
           'hold-fast',
           'bile-spit',
-          'clod-hurl',
+          'cheap-shot',
           'gall-strike',
           'rain-chant',
           'rolling-charge',
           'miasma-wave',
-          'furrow-charge',
-          'venom-dose',
+          'goad',
+          'breaker-slam',
           'crushing-hug',
           'blight-pulse',
-          'fault-line',
+          'forge-hammer',
           'corroding-claw',
           'deluge-beam',
           'plate-up',
@@ -549,7 +549,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'foul-mist',
           },
           {
             level: 1,
@@ -565,7 +565,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'venom-prick',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -581,7 +581,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -597,7 +597,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'miasma-wave',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
@@ -629,7 +629,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'quicksand-trap',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -645,7 +645,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -665,7 +665,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'tectonic-crush',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -682,19 +682,19 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'rivet-tap',
-          'dig-in',
+          'foul-mist',
           'spray-shot',
           'shoulder-bump',
           'burnish',
-          'venom-prick',
+          'sly-nip',
           'current-ram',
           'hold-fast',
           'chime-pulse',
-          'clod-hurl',
+          'cheap-shot',
           'gear-grind',
           'plate-up',
           'rolling-charge',
-          'miasma-wave',
+          'gloom-pulse',
           'breaker-slam',
           'rain-chant',
           'crushing-hug',
@@ -702,16 +702,16 @@ export const FAMILY = defineFamily(
           'corroding-claw',
           'fin-blade',
           'magnetic-lance',
-          'quicksand-trap',
+          'goad',
           'bulwark-plating',
           'all-in-rush',
           'piston-drive',
-          'jagged-ground',
+          'dark-scheme',
           'riptide-rush',
           'grand-clamour',
           'anvil-drop',
           'abyss-geyser',
-          'tectonic-crush',
+          'grim-reckoning',
           'tidal-mend',
           'titan-press',
           'maelstrom-crush',

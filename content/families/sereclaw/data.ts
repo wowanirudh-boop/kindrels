@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -91,15 +91,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'silk-snare',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'silk-snare',
           },
           {
             level: 18,
-            moveId: 'chitter',
+            moveId: 'cheap-shot',
           },
           {
             level: 23,
@@ -107,11 +107,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'cheap-shot',
+            moveId: 'chitter',
           },
           {
             level: 35,
-            moveId: 'inner-force',
+            moveId: 'gall-strike',
           },
           {
             level: 42,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'bramble-swipe',
+            moveId: 'favouring-wind',
           },
           {
             level: 88,
@@ -143,23 +143,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'drone-wave',
-          },
-          {
-            level: 127,
-            moveId: 'guard-breaker',
-          },
-          {
-            level: 142,
             moveId: 'ambush-maul',
           },
           {
+            level: 127,
+            moveId: 'blight-pulse',
+          },
+          {
+            level: 142,
+            moveId: 'husk-breaker',
+          },
+          {
             level: 158,
-            moveId: 'umbral-wave',
+            moveId: 'drone-wave',
           },
           {
             level: 175,
-            moveId: 'drowsy-pollen',
+            moveId: 'corroding-claw',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'second-wind',
+            moveId: 'gale-call',
           },
           {
             level: 275,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'chrysalis-flare',
+            moveId: 'acid-maw',
           },
           {
             level: 373,
-            moveId: 'ironbark-ram',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 400,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'zenith-plunge',
           },
           {
             level: 460,
@@ -212,38 +212,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'mandible-nip',
-          'battle-cry',
+          'buffeting-wind',
           'sly-nip',
           'stare-down',
+          'breeze-cut',
           'silk-snare',
-          'snap-jab',
-          'chitter',
-          'quick-step',
           'cheap-shot',
-          'inner-force',
+          'quick-step',
+          'chitter',
+          'gall-strike',
           'shade-swipe',
           'goad',
           'rolling-charge',
           'gloom-pulse',
-          'bramble-swipe',
+          'favouring-wind',
           'swarm-signal',
           'crushing-hug',
-          'drone-wave',
-          'guard-breaker',
           'ambush-maul',
-          'umbral-wave',
-          'drowsy-pollen',
+          'blight-pulse',
+          'husk-breaker',
+          'drone-wave',
+          'corroding-claw',
           'dark-scheme',
           'all-in-rush',
           'eclipse-rend',
-          'second-wind',
+          'gale-call',
           'locust-storm',
           'titan-press',
           'grim-reckoning',
+          'acid-maw',
           'chrysalis-flare',
-          'ironbark-ram',
           'thread-trap',
-          'vanguard-smash',
+          'zenith-plunge',
           'hive-onslaught',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'interrupt', 'powder', 'sound'],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -324,15 +324,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'silk-snare',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'silk-snare',
           },
           {
             level: 18,
-            moveId: 'chitter',
+            moveId: 'cheap-shot',
           },
           {
             level: 23,
@@ -340,11 +340,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'cheap-shot',
+            moveId: 'chitter',
           },
           {
             level: 35,
-            moveId: 'inner-force',
+            moveId: 'gall-strike',
           },
           {
             level: 42,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'bramble-swipe',
+            moveId: 'favouring-wind',
           },
           {
             level: 88,
@@ -376,23 +376,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'drone-wave',
-          },
-          {
-            level: 127,
-            moveId: 'guard-breaker',
-          },
-          {
-            level: 142,
             moveId: 'ambush-maul',
           },
           {
+            level: 127,
+            moveId: 'blight-pulse',
+          },
+          {
+            level: 142,
+            moveId: 'husk-breaker',
+          },
+          {
             level: 158,
-            moveId: 'umbral-wave',
+            moveId: 'drone-wave',
           },
           {
             level: 175,
-            moveId: 'drowsy-pollen',
+            moveId: 'corroding-claw',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'second-wind',
+            moveId: 'gale-call',
           },
           {
             level: 275,
@@ -424,11 +424,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'chrysalis-flare',
+            moveId: 'acid-maw',
           },
           {
             level: 373,
-            moveId: 'ironbark-ram',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 400,
@@ -436,7 +436,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'zenith-plunge',
           },
           {
             level: 460,
@@ -445,38 +445,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'mandible-nip',
-          'battle-cry',
+          'buffeting-wind',
           'sly-nip',
           'stare-down',
+          'breeze-cut',
           'silk-snare',
-          'snap-jab',
-          'chitter',
-          'quick-step',
           'cheap-shot',
-          'inner-force',
+          'quick-step',
+          'chitter',
+          'gall-strike',
           'shade-swipe',
           'goad',
           'rolling-charge',
           'gloom-pulse',
-          'bramble-swipe',
+          'favouring-wind',
           'swarm-signal',
           'crushing-hug',
-          'drone-wave',
-          'guard-breaker',
           'ambush-maul',
-          'umbral-wave',
-          'drowsy-pollen',
+          'blight-pulse',
+          'husk-breaker',
+          'drone-wave',
+          'corroding-claw',
           'dark-scheme',
           'all-in-rush',
           'eclipse-rend',
-          'second-wind',
+          'gale-call',
           'locust-storm',
           'titan-press',
           'grim-reckoning',
+          'acid-maw',
           'chrysalis-flare',
-          'ironbark-ram',
           'thread-trap',
-          'vanguard-smash',
+          'zenith-plunge',
           'hive-onslaught',
         ],
         teachable: [

@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'snap-jab',
+            moveId: 'sly-nip',
           },
           {
             level: 1,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'sweep-kick',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'timber-fall',
           },
           {
             level: 142,
@@ -155,35 +155,35 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'timber-fall',
-          },
-          {
-            level: 175,
             moveId: 'rain-chant',
           },
           {
+            level: 175,
+            moveId: 'canopy-beam',
+          },
+          {
             level: 193,
-            moveId: 'gale-call',
-          },
-          {
-            level: 212,
-            moveId: 'all-in-rush',
-          },
-          {
-            level: 232,
             moveId: 'riptide-rush',
           },
           {
-            level: 253,
-            moveId: 'second-wind',
+            level: 212,
+            moveId: 'bracing-stance',
           },
           {
-            level: 275,
+            level: 232,
             moveId: 'skyfall-strike',
           },
           {
+            level: 253,
+            moveId: 'eclipse-rend',
+          },
+          {
+            level: 275,
+            moveId: 'gale-call',
+          },
+          {
             level: 298,
-            moveId: 'grand-clamour',
+            moveId: 'titan-press',
           },
           {
             level: 322,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'ironbark-ram',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'titan-press',
+            moveId: 'ironbark-ram',
           },
           {
             level: 460,
@@ -212,7 +212,7 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'buffeting-wind',
-          'snap-jab',
+          'sly-nip',
           'breeze-cut',
           'shoulder-bump',
           'tide-pull',
@@ -220,7 +220,7 @@ export const FAMILY = defineFamily(
           'current-ram',
           'hold-fast',
           'undertow',
-          'sweep-kick',
+          'cheap-shot',
           'swoop',
           'favouring-wind',
           'rolling-charge',
@@ -229,21 +229,21 @@ export const FAMILY = defineFamily(
           'breaker-slam',
           'crushing-hug',
           'deluge-beam',
-          'guard-breaker',
-          'vortex-lance',
           'timber-fall',
+          'vortex-lance',
           'rain-chant',
-          'gale-call',
-          'all-in-rush',
+          'canopy-beam',
           'riptide-rush',
-          'second-wind',
+          'bracing-stance',
           'skyfall-strike',
-          'grand-clamour',
+          'eclipse-rend',
+          'gale-call',
+          'titan-press',
           'maelstrom-crush',
           'abyss-geyser',
-          'ironbark-ram',
+          'grim-reckoning',
           'tidal-mend',
-          'titan-press',
+          'ironbark-ram',
           'zenith-plunge',
         ],
         teachable: [
@@ -322,7 +322,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'snap-jab',
+            moveId: 'sly-nip',
           },
           {
             level: 1,
@@ -354,7 +354,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'sweep-kick',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -390,7 +390,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'grapple-throw',
+            moveId: 'timber-fall',
           },
           {
             level: 142,
@@ -398,35 +398,35 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'guard-breaker',
-          },
-          {
-            level: 175,
             moveId: 'rain-chant',
           },
           {
+            level: 175,
+            moveId: 'canopy-beam',
+          },
+          {
             level: 193,
-            moveId: 'gale-call',
-          },
-          {
-            level: 212,
-            moveId: 'all-in-rush',
-          },
-          {
-            level: 232,
             moveId: 'riptide-rush',
           },
           {
-            level: 253,
-            moveId: 'second-wind',
+            level: 212,
+            moveId: 'bracing-stance',
           },
           {
-            level: 275,
+            level: 232,
             moveId: 'skyfall-strike',
           },
           {
+            level: 253,
+            moveId: 'eclipse-rend',
+          },
+          {
+            level: 275,
+            moveId: 'gale-call',
+          },
+          {
             level: 298,
-            moveId: 'grand-clamour',
+            moveId: 'titan-press',
           },
           {
             level: 322,
@@ -438,7 +438,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'ironbark-ram',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -446,7 +446,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'titan-press',
+            moveId: 'ironbark-ram',
           },
           {
             level: 460,
@@ -455,7 +455,7 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'buffeting-wind',
-          'snap-jab',
+          'sly-nip',
           'breeze-cut',
           'shoulder-bump',
           'tide-pull',
@@ -463,7 +463,7 @@ export const FAMILY = defineFamily(
           'current-ram',
           'hold-fast',
           'undertow',
-          'sweep-kick',
+          'cheap-shot',
           'swoop',
           'favouring-wind',
           'rolling-charge',
@@ -472,21 +472,21 @@ export const FAMILY = defineFamily(
           'breaker-slam',
           'crushing-hug',
           'deluge-beam',
-          'grapple-throw',
+          'timber-fall',
           'vortex-lance',
-          'guard-breaker',
           'rain-chant',
-          'gale-call',
-          'all-in-rush',
+          'canopy-beam',
           'riptide-rush',
-          'second-wind',
+          'bracing-stance',
           'skyfall-strike',
-          'grand-clamour',
+          'eclipse-rend',
+          'gale-call',
+          'titan-press',
           'maelstrom-crush',
           'abyss-geyser',
-          'ironbark-ram',
+          'grim-reckoning',
           'tidal-mend',
-          'titan-press',
+          'ironbark-ram',
           'zenith-plunge',
         ],
         teachable: [
@@ -565,7 +565,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'snap-jab',
+            moveId: 'sly-nip',
           },
           {
             level: 1,
@@ -597,7 +597,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'sweep-kick',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -633,7 +633,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'grapple-throw',
+            moveId: 'timber-fall',
           },
           {
             level: 142,
@@ -641,35 +641,35 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'guard-breaker',
-          },
-          {
-            level: 175,
             moveId: 'rain-chant',
           },
           {
+            level: 175,
+            moveId: 'canopy-beam',
+          },
+          {
             level: 193,
-            moveId: 'gale-call',
-          },
-          {
-            level: 212,
-            moveId: 'all-in-rush',
-          },
-          {
-            level: 232,
             moveId: 'riptide-rush',
           },
           {
-            level: 253,
-            moveId: 'second-wind',
+            level: 212,
+            moveId: 'bracing-stance',
           },
           {
-            level: 275,
+            level: 232,
             moveId: 'skyfall-strike',
           },
           {
+            level: 253,
+            moveId: 'eclipse-rend',
+          },
+          {
+            level: 275,
+            moveId: 'gale-call',
+          },
+          {
             level: 298,
-            moveId: 'grand-clamour',
+            moveId: 'titan-press',
           },
           {
             level: 322,
@@ -681,7 +681,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'ironbark-ram',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -689,7 +689,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'titan-press',
+            moveId: 'ironbark-ram',
           },
           {
             level: 460,
@@ -698,7 +698,7 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'buffeting-wind',
-          'snap-jab',
+          'sly-nip',
           'breeze-cut',
           'shoulder-bump',
           'tide-pull',
@@ -706,7 +706,7 @@ export const FAMILY = defineFamily(
           'current-ram',
           'hold-fast',
           'undertow',
-          'sweep-kick',
+          'cheap-shot',
           'swoop',
           'favouring-wind',
           'rolling-charge',
@@ -715,21 +715,21 @@ export const FAMILY = defineFamily(
           'breaker-slam',
           'crushing-hug',
           'deluge-beam',
-          'grapple-throw',
+          'timber-fall',
           'vortex-lance',
-          'guard-breaker',
           'rain-chant',
-          'gale-call',
-          'all-in-rush',
+          'canopy-beam',
           'riptide-rush',
-          'second-wind',
+          'bracing-stance',
           'skyfall-strike',
-          'grand-clamour',
+          'eclipse-rend',
+          'gale-call',
+          'titan-press',
           'maelstrom-crush',
           'abyss-geyser',
-          'ironbark-ram',
+          'grim-reckoning',
           'tidal-mend',
-          'titan-press',
+          'ironbark-ram',
           'zenith-plunge',
         ],
         teachable: [

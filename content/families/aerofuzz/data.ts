@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'granite-set',
+            moveId: 'gentle-glow',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'stardust-flick',
+            moveId: 'glimmer',
           },
           {
             level: 13,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'geode-glint',
+            moveId: 'gravity-tug',
           },
           {
             level: 42,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 88,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crystal-ray',
+            moveId: 'dawn-ray',
           },
           {
             level: 142,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'hive-onslaught',
+            moveId: 'daystar-smite',
           },
           {
             level: 373,
-            moveId: 'nova-collapse',
+            moveId: 'jetstream-burst',
           },
           {
             level: 400,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'jetstream-burst',
+            moveId: 'nova-collapse',
           },
           {
             level: 460,
@@ -212,24 +212,24 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'breeze-cut',
-          'granite-set',
+          'gentle-glow',
           'mandible-nip',
           'stare-down',
-          'stardust-flick',
+          'glimmer',
           'buffeting-wind',
           'chitter',
           'whistling-wind',
           'quick-step',
-          'geode-glint',
+          'gravity-tug',
           'swarm-darts',
           'gale-slice',
           'steady-breath',
           'favouring-wind',
-          'boulder-roll',
+          'ecliptic-swing',
           'swarm-signal',
           'echo-burst',
           'drone-wave',
-          'crystal-ray',
+          'dawn-ray',
           'vortex-lance',
           'husk-breaker',
           'nebula-ray',
@@ -240,10 +240,10 @@ export const FAMILY = defineFamily(
           'skyfall-strike',
           'grand-clamour',
           'chrysalis-flare',
-          'hive-onslaught',
-          'nova-collapse',
-          'thread-trap',
+          'daystar-smite',
           'jetstream-burst',
+          'thread-trap',
+          'nova-collapse',
           'titan-press',
         ],
         teachable: ['beam', 'drain', 'guard', 'hazard', 'interrupt', 'powder', 'priority', 'weather'],
@@ -275,11 +275,11 @@ export const FAMILY = defineFamily(
         name: 'Aerosilk',
         types: ['bug', 'air'],
         base: {
-          hp: 69,
-          atk: 92,
+          hp: 68,
+          atk: 93,
           def: 69,
-          spa: 102,
-          spd: 72,
+          spa: 101,
+          spd: 73,
           spe: 127,
         },
         anatomy: ['wings', 'floating'],
@@ -322,7 +322,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'granite-set',
+            moveId: 'gentle-glow',
           },
           {
             level: 1,
@@ -334,7 +334,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'stardust-flick',
+            moveId: 'glimmer',
           },
           {
             level: 13,
@@ -354,7 +354,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'geode-glint',
+            moveId: 'gravity-tug',
           },
           {
             level: 42,
@@ -374,7 +374,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 88,
@@ -390,7 +390,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crystal-ray',
+            moveId: 'dawn-ray',
           },
           {
             level: 142,
@@ -434,11 +434,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'hive-onslaught',
+            moveId: 'daystar-smite',
           },
           {
             level: 373,
-            moveId: 'nova-collapse',
+            moveId: 'jetstream-burst',
           },
           {
             level: 400,
@@ -446,7 +446,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'jetstream-burst',
+            moveId: 'nova-collapse',
           },
           {
             level: 460,
@@ -455,24 +455,24 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'breeze-cut',
-          'granite-set',
+          'gentle-glow',
           'mandible-nip',
           'stare-down',
-          'stardust-flick',
+          'glimmer',
           'buffeting-wind',
           'chitter',
           'whistling-wind',
           'quick-step',
-          'geode-glint',
+          'gravity-tug',
           'swarm-darts',
           'gale-slice',
           'steady-breath',
           'favouring-wind',
-          'boulder-roll',
+          'ecliptic-swing',
           'swarm-signal',
           'echo-burst',
           'drone-wave',
-          'crystal-ray',
+          'dawn-ray',
           'vortex-lance',
           'husk-breaker',
           'nebula-ray',
@@ -483,10 +483,10 @@ export const FAMILY = defineFamily(
           'skyfall-strike',
           'grand-clamour',
           'chrysalis-flare',
-          'hive-onslaught',
-          'nova-collapse',
-          'thread-trap',
+          'daystar-smite',
           'jetstream-burst',
+          'thread-trap',
+          'nova-collapse',
           'titan-press',
         ],
         teachable: ['beam', 'drain', 'guard', 'hazard', 'interrupt', 'powder', 'priority', 'weather'],
@@ -502,12 +502,12 @@ export const FAMILY = defineFamily(
         name: 'Aerolumen',
         types: ['astra', 'light'],
         base: {
-          hp: 67,
+          hp: 68,
           atk: 86,
-          def: 69,
+          def: 68,
           spa: 118,
-          spd: 78,
-          spe: 113,
+          spd: 79,
+          spe: 112,
         },
         anatomy: ['wings', 'floating'],
         captureResistance: 65,

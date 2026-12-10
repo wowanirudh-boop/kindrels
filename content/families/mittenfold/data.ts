@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'leaf-dart',
+            moveId: 'gravity-tug',
           },
           {
             level: 42,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'canopy-beam',
+            moveId: 'nebula-ray',
           },
           {
             level: 142,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'verdant-siphon',
+            moveId: 'pulsar-burst',
           },
           {
             level: 275,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'forest-fury',
+            moveId: 'jetstream-burst',
           },
           {
             level: 373,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'jetstream-burst',
+            moveId: 'nova-collapse',
           },
           {
             level: 460,
@@ -220,7 +220,7 @@ export const FAMILY = defineFamily(
           'prism-dart',
           'rime-dart',
           'quick-step',
-          'leaf-dart',
+          'gravity-tug',
           'glacier-glide',
           'frost-armour',
           'gale-slice',
@@ -229,21 +229,21 @@ export const FAMILY = defineFamily(
           'radiant-mend',
           'echo-burst',
           'dawn-ray',
-          'canopy-beam',
+          'nebula-ray',
           'frost-lance',
           'silver-mist',
           'vortex-lance',
           'radiant-rush',
           'bracing-stance',
           'cold-snap',
-          'verdant-siphon',
+          'pulsar-burst',
           'crystal-ward',
           'grand-clamour',
           'daystar-smite',
-          'forest-fury',
+          'jetstream-burst',
           'whiteout',
           'glacier-drop',
-          'jetstream-burst',
+          'nova-collapse',
           'zenith-radiance',
         ],
         teachable: [
@@ -355,7 +355,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'leaf-dart',
+            moveId: 'gravity-tug',
           },
           {
             level: 42,
@@ -391,7 +391,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'canopy-beam',
+            moveId: 'nebula-ray',
           },
           {
             level: 142,
@@ -419,7 +419,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'verdant-siphon',
+            moveId: 'pulsar-burst',
           },
           {
             level: 275,
@@ -435,7 +435,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'forest-fury',
+            moveId: 'jetstream-burst',
           },
           {
             level: 373,
@@ -447,7 +447,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'jetstream-burst',
+            moveId: 'nova-collapse',
           },
           {
             level: 460,
@@ -464,7 +464,7 @@ export const FAMILY = defineFamily(
           'prism-dart',
           'rime-dart',
           'quick-step',
-          'leaf-dart',
+          'gravity-tug',
           'glacier-glide',
           'frost-armour',
           'gale-slice',
@@ -473,21 +473,21 @@ export const FAMILY = defineFamily(
           'radiant-mend',
           'echo-burst',
           'dawn-ray',
-          'canopy-beam',
+          'nebula-ray',
           'frost-lance',
           'silver-mist',
           'vortex-lance',
           'radiant-rush',
           'bracing-stance',
           'cold-snap',
-          'verdant-siphon',
+          'pulsar-burst',
           'crystal-ward',
           'grand-clamour',
           'daystar-smite',
-          'forest-fury',
+          'jetstream-burst',
           'whiteout',
           'glacier-drop',
-          'jetstream-burst',
+          'nova-collapse',
           'zenith-radiance',
         ],
         teachable: [

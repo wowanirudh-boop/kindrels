@@ -155,10 +155,10 @@ const pyramidMaster = trainer({
   // (Regal Poise) and sweeps. Light takes no Dragon damage; Ice, Astra, Dragon hit it 2×.
   // Three (GDD v0.72, hall 2): the slowing wall, a dragon that roars, and the sweeper.
   team: [
-    m('marblenip', { moves: ['silk-snare', 'crag-crash', 'granite-set', 'steady-breath'] }),
+    m('marblenip', { moves: ['shard-scatter', 'crag-crash', 'granite-set', 'steady-breath'] }),
     m('moxidart', { difficulties: EASY }),
     m('oldbrowse', { difficulties: HM }),
-    m('threnwhelp', { moves: ['regal-poise', 'ancestral-blast', 'soul-siphon', 'wisp-bolt'] }),
+    m('threnwhelp', { moves: ['steady-breath', 'ancestral-blast', 'soul-siphon', 'wisp-bolt'] }),
     m('mossnip', { difficulties: HM }),
     m('jaspling', { form: 'jaspling', difficulties: HM }),
     m('nacrab', { difficulties: HM }),
@@ -169,7 +169,7 @@ const pyramidMaster = trainer({
     archetype: 'setupSweeper',
     lead: fam('marblenip'),
     winCondition: [fam('threnwhelp')],
-    keyMoves: [mv('regal-poise'), mv('silk-snare')],
+    keyMoves: [mv('steady-breath'), mv('shard-scatter')],
     setupStages: 2,
     switchRule: 'preserveWinCondition',
     counter: 'Strike the dragon while it bows; Light walls its dragon moves, Ice and Astra hit it 2×.',
@@ -215,11 +215,11 @@ const pyramidJuniors = [
     ai: 'counterSpecialist',
     team: [
       m('mythroll'),
-      m('threnwhelp', { moves: ['ancestral-blast', 'soul-siphon', 'echo-burst', 'regal-poise'] }),
+      m('threnwhelp', { moves: ['ancestral-blast', 'soul-siphon', 'dawn-ray', 'steady-breath'] }),
     ],
     plan: {
       archetype: 'setupSweeper',
-      keyMoves: [mv('regal-poise')],
+      keyMoves: [mv('steady-breath')],
       counter: 'Do not let it bow twice.',
     },
     intro: 'The glyphs say a challenger falls here. They are often wrong.',
@@ -237,7 +237,7 @@ const pyramidJuniors = [
     ai: 'aggressor',
     team: [
       m('marblenip'),
-      m('jaspling', { moves: ['horncrest-charge', 'ambush-maul', 'crag-crash', 'regal-poise'] }),
+      m('jaspling', { moves: ['horncrest-charge', 'ambush-maul', 'crushing-hug', 'regal-poise'] }),
     ],
     plan: {
       archetype: 'setupSweeper',
@@ -271,7 +271,7 @@ const highboughMaster = trainer({
     m('noctkit', { difficulties: EASY }),
     m('rheokit', { form: 'rheowyrm', difficulties: HM }),
     m('tinsbill'),
-    m('mesmit', { moves: ['arc-lance', 'mind-spike', 'calm-focus', 'jolt-dash'] }),
+    m('mesmit', { moves: ['arc-lance', 'mind-spike', 'calm-focus', 'dawn-ray'] }),
     m('cirrip', { difficulties: MO }),
     m('tanglewisp', { form: 'tanglewisp', difficulties: MO }),
   ],
@@ -298,7 +298,10 @@ const highboughJuniors = [
     story: 330,
     cls: 'artificer',
     ai: 'aggressor',
-    team: [m('mesmit', { moves: ['numbing-pulse', 'mind-spike', 'arc-lance', 'echo-burst'] }), m('ohmbarb')],
+    team: [
+      m('mesmit', { moves: ['calm-focus', 'mind-spike', 'arc-lance', 'dawn-ray'] }),
+      m('ohmbarb', { moves: ['numbing-pulse', 'jolt-dash', 'arc-lance', 'echo-burst'] }),
+    ],
     plan: { archetype: 'speedControl', keyMoves: [mv('numbing-pulse')], counter: 'Cure the numbing.' },
     intro: 'Hair standing up? That is the hall saying hello. Now hold still.',
     after: 'Terra types laugh at Electric moves. Smart pick.',
@@ -336,7 +339,7 @@ const highboughJuniors = [
     story: 345,
     cls: 'naturalist',
     ai: 'adaptive',
-    team: [m('noctkit', { moves: ['jolt-dash', 'arc-lance', 'umbral-wave', 'crushing-hug'] }), m('riftspin')],
+    team: [m('noctkit', { moves: ['jolt-dash', 'arc-lance', 'gloom-pulse', 'crushing-hug'] }), m('riftspin')],
     plan: { archetype: 'speedControl', keyMoves: [mv('jolt-dash')], counter: 'Priority strikes first.' },
     intro: 'I count the seconds between flash and boom. Shall we count yours?',
     after: 'Fast Kindrels move first. Count speed, not just power.',
@@ -358,7 +361,7 @@ const reefmouthMaster = trainer({
   // Stall: venom, sleep and Goad, then guards and heals while the status ticks. Cure it
   // (Recover, Clearwater Drops), switch the sleeper out, and hit between her guards.
   team: [
-    m('icequill', { moves: ['venom-dose', 'blight-pulse', 'frost-lance', 'frost-armour'] }),
+    m('icequill', { moves: ['hold-fast', 'blight-pulse', 'frost-lance', 'frost-armour'] }),
     m('mizzlet', { moves: ['drowsy-pollen', 'deluge-beam', 'gale-slice', 'crushing-hug'] }),
     m('mortwig', { moves: ['goad', 'ambush-maul', 'drone-wave', 'gloom-pulse'] }),
     m('nettlepuff', { difficulties: EASY }),
@@ -372,7 +375,7 @@ const reefmouthMaster = trainer({
     archetype: 'stall',
     lead: fam('icequill'),
     winCondition: [fam('chasmole')],
-    keyMoves: [mv('venom-dose'), mv('drowsy-pollen'), mv('goad'), mv('steady-breath')],
+    keyMoves: [mv('hold-fast'), mv('drowsy-pollen'), mv('goad'), mv('steady-breath')],
     switchRule: 'threatened',
     counter: 'Cure the status (Recover, Clearwater Drops), switch the sleeper out, hit between her guards.',
   },
@@ -393,9 +396,9 @@ const reefmouthJuniors = [
     ai: 'disruptor',
     team: [
       m('maltap'),
-      m('newtflick', { moves: ['deluge-beam', 'wraith-raid', 'hold-fast', 'lingering-dread'] }),
+      m('newtflick', { moves: ['deluge-beam', 'wraith-raid', 'fade-out', 'lingering-dread'] }),
     ],
-    plan: { archetype: 'stall', keyMoves: [mv('hold-fast')], counter: 'Never hit into a guard twice.' },
+    plan: { archetype: 'stall', keyMoves: [mv('fade-out')], counter: 'Never hit into a guard twice.' },
     intro: 'Quiet now. The tide is listening, and my Kindrels guard while it does.',
     after: 'Clearwater Drops fix most bad status. Carry a few, always.',
     defeat: 'Caught in my own net.',
@@ -551,9 +554,9 @@ const calderaMaster = trainer({
   // Terrain, two at a time: the lead paints a mind field (psychic ×1.3) while a partner strikes,
   // and a silver mist answers status and dragons. Dark ignores psychic; hit the painter first.
   team: [
-    m('mesmit', { moves: ['mindfield-weave', 'mind-spike', 'arc-lance', 'jolt-dash'] }),
+    m('mesmit', { moves: ['mindfield-weave', 'mind-spike', 'arc-lance', 'dawn-ray'] }),
     m('mittenfold', { moves: ['silver-mist', 'frost-lance', 'dawn-ray', 'radiant-mend'] }),
-    m('mindstomp', { moves: ['mind-spike', 'guard-breaker', 'rising-knee', 'steady-breath'] }),
+    m('mindstomp', { moves: ['mind-spike', 'guard-breaker', 'rising-knee', 'hold-fast'] }),
     m('chasmole', {
       form: 'chasmseer',
       moves: ['mind-spike', 'umbral-wave', 'steady-breath', 'mindfield-weave'],
@@ -589,7 +592,7 @@ const calderaJuniors = [
     ai: 'comboSpecialist',
     format: 'doubles',
     team: [
-      m('mesmit', { moves: ['mindfield-weave', 'mind-spike', 'arc-lance', 'jolt-dash'] }),
+      m('mesmit', { moves: ['mindfield-weave', 'mind-spike', 'arc-lance', 'dawn-ray'] }),
       m('mindstomp'),
     ],
     plan: {
@@ -639,12 +642,12 @@ const calderaJuniors = [
     format: 'doubles',
     team: [
       m('hailcub'),
-      m('micaflit', { moves: ['silver-mist', 'talon-dive', 'crag-crash', 'hold-fast'] }),
+      m('micaflit', { moves: ['favouring-wind', 'talon-dive', 'crag-crash', 'hold-fast'] }),
       m('outcrag'),
     ],
     plan: {
       archetype: 'terrain',
-      keyMoves: [mv('silver-mist'), mv('hold-fast')],
+      keyMoves: [mv('favouring-wind'), mv('hold-fast')],
       counter: 'Focus one target.',
     },
     intro: 'I lay the stones; Mireille moves them. Today I hold them.',

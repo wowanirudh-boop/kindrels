@@ -35,8 +35,8 @@ export const FAMILY = defineFamily(
           hp: 102,
           atk: 72,
           def: 73,
-          spa: 115,
-          spd: 80,
+          spa: 114,
+          spd: 81,
           spe: 90,
         },
         anatomy: ['wings', 'floating'],
@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'burnish',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -86,7 +86,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'cinder-flick',
+            moveId: 'breeze-cut',
           },
           {
             level: 9,
@@ -102,7 +102,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'chime-pulse',
+            moveId: 'thought-lance',
           },
           {
             level: 29,
@@ -110,7 +110,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'thought-lance',
+            moveId: 'whistling-wind',
           },
           {
             level: 42,
@@ -122,19 +122,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'calm-focus',
+            moveId: 'gale-slice',
           },
           {
             level: 67,
-            moveId: 'rolling-charge',
-          },
-          {
-            level: 77,
             moveId: 'radiant-mend',
           },
           {
+            level: 77,
+            moveId: 'rolling-charge',
+          },
+          {
             level: 88,
-            moveId: 'kinetic-shove',
+            moveId: 'calm-focus',
           },
           {
             level: 100,
@@ -150,35 +150,35 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'magnetic-lance',
-          },
-          {
-            level: 158,
-            moveId: 'silver-mist',
-          },
-          {
-            level: 175,
             moveId: 'crushing-hug',
           },
           {
-            level: 193,
-            moveId: 'magma-surge',
-          },
-          {
-            level: 212,
-            moveId: 'bracing-stance',
-          },
-          {
-            level: 232,
-            moveId: 'lumen-ward',
-          },
-          {
-            level: 253,
+            level: 158,
             moveId: 'mind-spike',
           },
           {
-            level: 275,
+            level: 175,
+            moveId: 'silver-mist',
+          },
+          {
+            level: 193,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 212,
+            moveId: 'magma-surge',
+          },
+          {
+            level: 232,
             moveId: 'all-in-rush',
+          },
+          {
+            level: 253,
+            moveId: 'lumen-ward',
+          },
+          {
+            level: 275,
+            moveId: 'vortex-lance',
           },
           {
             level: 298,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'coilgun-blast',
+            moveId: 'jetstream-burst',
           },
           {
             level: 373,
@@ -211,35 +211,35 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'glimmer',
-          'burnish',
+          'buffeting-wind',
           'shoulder-bump',
-          'cinder-flick',
+          'breeze-cut',
           'gentle-glow',
           'stare-down',
           'prism-dart',
-          'chime-pulse',
-          'halo-strike',
           'thought-lance',
+          'halo-strike',
+          'whistling-wind',
           'hold-fast',
           'gleam-lance',
-          'calm-focus',
-          'rolling-charge',
+          'gale-slice',
           'radiant-mend',
-          'kinetic-shove',
+          'rolling-charge',
+          'calm-focus',
           'dawn-ray',
           'echo-burst',
           'furnace-breath',
-          'magnetic-lance',
-          'silver-mist',
           'crushing-hug',
-          'magma-surge',
-          'bracing-stance',
-          'lumen-ward',
           'mind-spike',
+          'silver-mist',
+          'bracing-stance',
+          'magma-surge',
           'all-in-rush',
+          'lumen-ward',
+          'vortex-lance',
           'grand-clamour',
           'zenith-radiance',
-          'coilgun-blast',
+          'jetstream-burst',
           'daystar-smite',
           'mind-tempest',
           'titan-press',

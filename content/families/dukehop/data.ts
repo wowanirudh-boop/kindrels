@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'kindle',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'breeze-cut',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -127,7 +127,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'gale-slice',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
@@ -147,11 +147,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'storm-call',
+            moveId: 'blaze-rush',
           },
           {
             level: 142,
-            moveId: 'frost-lance',
+            moveId: 'storm-call',
           },
           {
             level: 158,
@@ -159,11 +159,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'furnace-breath',
           },
           {
             level: 193,
-            moveId: 'crystal-ward',
+            moveId: 'charged-field',
           },
           {
             level: 212,
@@ -171,15 +171,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'charged-field',
+            moveId: 'mountain-breaker',
           },
           {
             level: 253,
-            moveId: 'skyfall-strike',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
-            moveId: 'mountain-breaker',
+            moveId: 'surge-ram',
           },
           {
             level: 298,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'grim-reckoning',
           },
           {
             level: 373,
@@ -212,35 +212,35 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'snap-jab',
-          'biting-chill',
+          'kindle',
           'static-nip',
           'stare-down',
-          'breeze-cut',
+          'cinder-flick',
           'battle-cry',
           'jolt-dash',
           'quick-step',
           'inner-force',
-          'glacier-glide',
+          'cheap-shot',
           'sweep-kick',
           'iron-stance',
           'rolling-charge',
-          'gale-slice',
+          'gloom-pulse',
           'numbing-pulse',
           'rising-knee',
           'crushing-hug',
           'arc-lance',
+          'blaze-rush',
           'storm-call',
-          'frost-lance',
           'grapple-throw',
-          'guard-breaker',
-          'crystal-ward',
-          'all-in-rush',
+          'furnace-breath',
           'charged-field',
-          'skyfall-strike',
+          'all-in-rush',
           'mountain-breaker',
+          'dark-scheme',
+          'surge-ram',
           'grand-clamour',
           'overload-crash',
-          'glacier-drop',
+          'grim-reckoning',
           'spirit-cannon',
           'second-wind',
           'titan-press',
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'kindle',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'breeze-cut',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -360,7 +360,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'gale-slice',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
@@ -380,11 +380,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'storm-call',
+            moveId: 'blaze-rush',
           },
           {
             level: 142,
-            moveId: 'frost-lance',
+            moveId: 'storm-call',
           },
           {
             level: 158,
@@ -392,11 +392,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'furnace-breath',
           },
           {
             level: 193,
-            moveId: 'crystal-ward',
+            moveId: 'charged-field',
           },
           {
             level: 212,
@@ -404,15 +404,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'charged-field',
+            moveId: 'mountain-breaker',
           },
           {
             level: 253,
-            moveId: 'skyfall-strike',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
-            moveId: 'mountain-breaker',
+            moveId: 'surge-ram',
           },
           {
             level: 298,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'grim-reckoning',
           },
           {
             level: 373,
@@ -445,35 +445,35 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'snap-jab',
-          'biting-chill',
+          'kindle',
           'static-nip',
           'stare-down',
-          'breeze-cut',
+          'cinder-flick',
           'battle-cry',
           'jolt-dash',
           'quick-step',
           'inner-force',
-          'glacier-glide',
+          'cheap-shot',
           'sweep-kick',
           'iron-stance',
           'rolling-charge',
-          'gale-slice',
+          'gloom-pulse',
           'numbing-pulse',
           'rising-knee',
           'crushing-hug',
           'arc-lance',
+          'blaze-rush',
           'storm-call',
-          'frost-lance',
           'grapple-throw',
-          'guard-breaker',
-          'crystal-ward',
-          'all-in-rush',
+          'furnace-breath',
           'charged-field',
-          'skyfall-strike',
+          'all-in-rush',
           'mountain-breaker',
+          'dark-scheme',
+          'surge-ram',
           'grand-clamour',
           'overload-crash',
-          'glacier-drop',
+          'grim-reckoning',
           'spirit-cannon',
           'second-wind',
           'titan-press',
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'kindle',
           },
           {
             level: 1,
@@ -557,7 +557,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'breeze-cut',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -577,7 +577,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -593,7 +593,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'gale-slice',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
@@ -613,11 +613,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'storm-call',
+            moveId: 'blaze-rush',
           },
           {
             level: 142,
-            moveId: 'frost-lance',
+            moveId: 'storm-call',
           },
           {
             level: 158,
@@ -625,11 +625,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'furnace-breath',
           },
           {
             level: 193,
-            moveId: 'crystal-ward',
+            moveId: 'charged-field',
           },
           {
             level: 212,
@@ -637,15 +637,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'charged-field',
+            moveId: 'mountain-breaker',
           },
           {
             level: 253,
-            moveId: 'skyfall-strike',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
-            moveId: 'mountain-breaker',
+            moveId: 'surge-ram',
           },
           {
             level: 298,
@@ -657,7 +657,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'grim-reckoning',
           },
           {
             level: 373,
@@ -678,35 +678,35 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'snap-jab',
-          'biting-chill',
+          'kindle',
           'static-nip',
           'stare-down',
-          'breeze-cut',
+          'cinder-flick',
           'battle-cry',
           'jolt-dash',
           'quick-step',
           'inner-force',
-          'glacier-glide',
+          'cheap-shot',
           'sweep-kick',
           'iron-stance',
           'rolling-charge',
-          'gale-slice',
+          'gloom-pulse',
           'numbing-pulse',
           'rising-knee',
           'crushing-hug',
           'arc-lance',
+          'blaze-rush',
           'storm-call',
-          'frost-lance',
           'grapple-throw',
-          'guard-breaker',
-          'crystal-ward',
-          'all-in-rush',
+          'furnace-breath',
           'charged-field',
-          'skyfall-strike',
+          'all-in-rush',
           'mountain-breaker',
+          'dark-scheme',
+          'surge-ram',
           'grand-clamour',
           'overload-crash',
-          'glacier-drop',
+          'grim-reckoning',
           'spirit-cannon',
           'second-wind',
           'titan-press',

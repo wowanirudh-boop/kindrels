@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'mud-fling',
+            moveId: 'cinder-flick',
           },
           {
             level: 1,
@@ -87,7 +87,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'stardust-flick',
+            moveId: 'glimmer',
           },
           {
             level: 9,
@@ -103,7 +103,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'dust-spiral',
+            moveId: 'prism-dart',
           },
           {
             level: 29,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'gravity-tug',
+            moveId: 'ash-cloud',
           },
           {
             level: 42,
@@ -119,23 +119,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 50,
-            moveId: 'numbing-pulse',
+            moveId: 'gloom-pulse',
           },
           {
             level: 58,
-            moveId: 'inner-force',
+            moveId: 'numbing-pulse',
           },
           {
             level: 67,
-            moveId: 'steady-breath',
-          },
-          {
-            level: 77,
             moveId: 'coil-lash',
           },
           {
+            level: 77,
+            moveId: 'steady-breath',
+          },
+          {
             level: 88,
-            moveId: 'iron-stance',
+            moveId: 'flare-lash',
           },
           {
             level: 100,
@@ -147,104 +147,104 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'dawn-ray',
           },
           {
             level: 142,
-            moveId: 'crushing-hug',
+            moveId: 'furnace-breath',
           },
           {
             level: 158,
-            moveId: 'nebula-ray',
-          },
-          {
-            level: 175,
             moveId: 'storm-call',
           },
           {
+            level: 175,
+            moveId: 'crushing-hug',
+          },
+          {
             level: 193,
-            moveId: 'bracing-stance',
+            moveId: 'magma-surge',
           },
           {
             level: 212,
-            moveId: 'pulsar-burst',
+            moveId: 'bracing-stance',
           },
           {
             level: 232,
-            moveId: 'all-in-rush',
-          },
-          {
-            level: 253,
             moveId: 'charged-field',
           },
           {
+            level: 253,
+            moveId: 'umbral-wave',
+          },
+          {
             level: 275,
-            moveId: 'surge-ram',
+            moveId: 'all-in-rush',
           },
           {
             level: 298,
-            moveId: 'core-eruption',
-          },
-          {
-            level: 322,
             moveId: 'grand-clamour',
           },
           {
-            level: 347,
-            moveId: 'nova-collapse',
-          },
-          {
-            level: 373,
+            level: 322,
             moveId: 'tempest-arc',
           },
           {
-            level: 400,
-            moveId: 'spirit-cannon',
+            level: 347,
+            moveId: 'midnight-requiem',
           },
           {
-            level: 430,
+            level: 373,
             moveId: 'overload-crash',
           },
           {
-            level: 460,
+            level: 400,
+            moveId: 'pyre-burst',
+          },
+          {
+            level: 430,
             moveId: 'titan-press',
+          },
+          {
+            level: 460,
+            moveId: 'zenith-radiance',
           },
         ],
         movePlan: [
           'stare-down',
-          'mud-fling',
+          'cinder-flick',
           'shoulder-bump',
-          'stardust-flick',
+          'glimmer',
           'static-hum',
           'static-nip',
           'spark-arc',
-          'dust-spiral',
+          'prism-dart',
           'hold-fast',
-          'gravity-tug',
+          'ash-cloud',
           'jolt-dash',
+          'gloom-pulse',
           'numbing-pulse',
-          'inner-force',
-          'steady-breath',
           'coil-lash',
-          'iron-stance',
+          'steady-breath',
+          'flare-lash',
           'arc-lance',
           'echo-burst',
-          'bedrock-pulse',
-          'crushing-hug',
-          'nebula-ray',
+          'dawn-ray',
+          'furnace-breath',
           'storm-call',
+          'crushing-hug',
+          'magma-surge',
           'bracing-stance',
-          'pulsar-burst',
-          'all-in-rush',
           'charged-field',
-          'surge-ram',
-          'core-eruption',
+          'umbral-wave',
+          'all-in-rush',
           'grand-clamour',
-          'nova-collapse',
           'tempest-arc',
-          'spirit-cannon',
+          'midnight-requiem',
           'overload-crash',
+          'pyre-burst',
           'titan-press',
+          'zenith-radiance',
         ],
         teachable: ['beam', 'charge', 'contact', 'guard', 'heal', 'terrain'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'mud-fling',
+            moveId: 'cinder-flick',
           },
           {
             level: 1,
@@ -320,7 +320,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'stardust-flick',
+            moveId: 'glimmer',
           },
           {
             level: 9,
@@ -336,7 +336,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'dust-spiral',
+            moveId: 'prism-dart',
           },
           {
             level: 29,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'gravity-tug',
+            moveId: 'ash-cloud',
           },
           {
             level: 42,
@@ -352,23 +352,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 50,
-            moveId: 'numbing-pulse',
+            moveId: 'gloom-pulse',
           },
           {
             level: 58,
-            moveId: 'inner-force',
+            moveId: 'numbing-pulse',
           },
           {
             level: 67,
-            moveId: 'steady-breath',
-          },
-          {
-            level: 77,
             moveId: 'coil-lash',
           },
           {
+            level: 77,
+            moveId: 'steady-breath',
+          },
+          {
             level: 88,
-            moveId: 'iron-stance',
+            moveId: 'flare-lash',
           },
           {
             level: 100,
@@ -380,104 +380,104 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'dawn-ray',
           },
           {
             level: 142,
-            moveId: 'crushing-hug',
+            moveId: 'furnace-breath',
           },
           {
             level: 158,
-            moveId: 'nebula-ray',
-          },
-          {
-            level: 175,
             moveId: 'storm-call',
           },
           {
+            level: 175,
+            moveId: 'crushing-hug',
+          },
+          {
             level: 193,
-            moveId: 'bracing-stance',
+            moveId: 'magma-surge',
           },
           {
             level: 212,
-            moveId: 'pulsar-burst',
+            moveId: 'bracing-stance',
           },
           {
             level: 232,
-            moveId: 'all-in-rush',
-          },
-          {
-            level: 253,
             moveId: 'charged-field',
           },
           {
+            level: 253,
+            moveId: 'umbral-wave',
+          },
+          {
             level: 275,
-            moveId: 'surge-ram',
+            moveId: 'all-in-rush',
           },
           {
             level: 298,
-            moveId: 'core-eruption',
-          },
-          {
-            level: 322,
             moveId: 'grand-clamour',
           },
           {
-            level: 347,
-            moveId: 'nova-collapse',
-          },
-          {
-            level: 373,
+            level: 322,
             moveId: 'tempest-arc',
           },
           {
-            level: 400,
-            moveId: 'spirit-cannon',
+            level: 347,
+            moveId: 'midnight-requiem',
           },
           {
-            level: 430,
+            level: 373,
             moveId: 'overload-crash',
           },
           {
-            level: 460,
+            level: 400,
+            moveId: 'pyre-burst',
+          },
+          {
+            level: 430,
             moveId: 'titan-press',
+          },
+          {
+            level: 460,
+            moveId: 'zenith-radiance',
           },
         ],
         movePlan: [
           'stare-down',
-          'mud-fling',
+          'cinder-flick',
           'shoulder-bump',
-          'stardust-flick',
+          'glimmer',
           'static-hum',
           'static-nip',
           'spark-arc',
-          'dust-spiral',
+          'prism-dart',
           'hold-fast',
-          'gravity-tug',
+          'ash-cloud',
           'jolt-dash',
+          'gloom-pulse',
           'numbing-pulse',
-          'inner-force',
-          'steady-breath',
           'coil-lash',
-          'iron-stance',
+          'steady-breath',
+          'flare-lash',
           'arc-lance',
           'echo-burst',
-          'bedrock-pulse',
-          'crushing-hug',
-          'nebula-ray',
+          'dawn-ray',
+          'furnace-breath',
           'storm-call',
+          'crushing-hug',
+          'magma-surge',
           'bracing-stance',
-          'pulsar-burst',
-          'all-in-rush',
           'charged-field',
-          'surge-ram',
-          'core-eruption',
+          'umbral-wave',
+          'all-in-rush',
           'grand-clamour',
-          'nova-collapse',
           'tempest-arc',
-          'spirit-cannon',
+          'midnight-requiem',
           'overload-crash',
+          'pyre-burst',
           'titan-press',
+          'zenith-radiance',
         ],
         teachable: ['beam', 'charge', 'contact', 'guard', 'heal', 'terrain'],
         evolutions: [],

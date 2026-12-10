@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'granite-set',
+            moveId: 'biting-chill',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'pebble-shot',
+            moveId: 'mind-prod',
           },
           {
             level: 13,
@@ -107,23 +107,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'geode-glint',
+            moveId: 'rime-dart',
           },
           {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'quick-step',
           },
           {
             level: 42,
-            moveId: 'leaf-dart',
+            moveId: 'glacier-glide',
           },
           {
             level: 50,
-            moveId: 'gloom-pulse',
+            moveId: 'goad',
           },
           {
             level: 58,
-            moveId: 'goad',
+            moveId: 'gloom-pulse',
           },
           {
             level: 67,
@@ -131,11 +131,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'calm-focus',
           },
           {
             level: 88,
-            moveId: 'bramble-swipe',
+            moveId: 'kinetic-shove',
           },
           {
             level: 100,
@@ -151,15 +151,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'canopy-beam',
+            moveId: 'mindfield-weave',
           },
           {
             level: 158,
-            moveId: 'steady-breath',
+            moveId: 'echo-burst',
           },
           {
             level: 175,
-            moveId: 'crag-crash',
+            moveId: 'permafrost-maul',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'sand-call',
+            moveId: 'clear-mind',
           },
           {
             level: 275,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'ironbark-ram',
+            moveId: 'glacier-drop',
           },
           {
             level: 373,
@@ -199,52 +199,52 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'forest-fury',
+            moveId: 'mind-tempest',
           },
           {
             level: 430,
-            moveId: 'landslip-barrage',
+            moveId: 'grand-clamour',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'crystal-ward',
           },
         ],
         movePlan: [
           'sly-nip',
-          'granite-set',
+          'biting-chill',
           'shoulder-bump',
           'sneer',
-          'pebble-shot',
+          'mind-prod',
           'stare-down',
           'cheap-shot',
           'shade-swipe',
-          'geode-glint',
-          'hold-fast',
-          'leaf-dart',
-          'gloom-pulse',
+          'rime-dart',
+          'quick-step',
+          'glacier-glide',
           'goad',
+          'gloom-pulse',
           'rolling-charge',
-          'boulder-roll',
-          'bramble-swipe',
+          'calm-focus',
+          'kinetic-shove',
           'ambush-maul',
           'umbral-wave',
           'crushing-hug',
-          'canopy-beam',
-          'steady-breath',
-          'crag-crash',
+          'mindfield-weave',
+          'echo-burst',
+          'permafrost-maul',
           'dark-scheme',
           'eclipse-rend',
           'all-in-rush',
-          'sand-call',
+          'clear-mind',
           'bracing-stance',
           'grim-reckoning',
           'midnight-requiem',
-          'ironbark-ram',
+          'glacier-drop',
           'titan-press',
-          'forest-fury',
-          'landslip-barrage',
+          'mind-tempest',
           'grand-clamour',
+          'crystal-ward',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'granite-set',
+            moveId: 'biting-chill',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'pebble-shot',
+            moveId: 'mind-prod',
           },
           {
             level: 13,
@@ -340,23 +340,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'geode-glint',
+            moveId: 'rime-dart',
           },
           {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'quick-step',
           },
           {
             level: 42,
-            moveId: 'leaf-dart',
+            moveId: 'glacier-glide',
           },
           {
             level: 50,
-            moveId: 'gloom-pulse',
+            moveId: 'goad',
           },
           {
             level: 58,
-            moveId: 'goad',
+            moveId: 'gloom-pulse',
           },
           {
             level: 67,
@@ -364,11 +364,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'calm-focus',
           },
           {
             level: 88,
-            moveId: 'bramble-swipe',
+            moveId: 'kinetic-shove',
           },
           {
             level: 100,
@@ -384,15 +384,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'canopy-beam',
+            moveId: 'mindfield-weave',
           },
           {
             level: 158,
-            moveId: 'steady-breath',
+            moveId: 'echo-burst',
           },
           {
             level: 175,
-            moveId: 'crag-crash',
+            moveId: 'permafrost-maul',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'sand-call',
+            moveId: 'clear-mind',
           },
           {
             level: 275,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'ironbark-ram',
+            moveId: 'glacier-drop',
           },
           {
             level: 373,
@@ -432,52 +432,52 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'forest-fury',
+            moveId: 'mind-tempest',
           },
           {
             level: 430,
-            moveId: 'landslip-barrage',
+            moveId: 'grand-clamour',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'crystal-ward',
           },
         ],
         movePlan: [
           'sly-nip',
-          'granite-set',
+          'biting-chill',
           'shoulder-bump',
           'sneer',
-          'pebble-shot',
+          'mind-prod',
           'stare-down',
           'cheap-shot',
           'shade-swipe',
-          'geode-glint',
-          'hold-fast',
-          'leaf-dart',
-          'gloom-pulse',
+          'rime-dart',
+          'quick-step',
+          'glacier-glide',
           'goad',
+          'gloom-pulse',
           'rolling-charge',
-          'boulder-roll',
-          'bramble-swipe',
+          'calm-focus',
+          'kinetic-shove',
           'ambush-maul',
           'umbral-wave',
           'crushing-hug',
-          'canopy-beam',
-          'steady-breath',
-          'crag-crash',
+          'mindfield-weave',
+          'echo-burst',
+          'permafrost-maul',
           'dark-scheme',
           'eclipse-rend',
           'all-in-rush',
-          'sand-call',
+          'clear-mind',
           'bracing-stance',
           'grim-reckoning',
           'midnight-requiem',
-          'ironbark-ram',
+          'glacier-drop',
           'titan-press',
-          'forest-fury',
-          'landslip-barrage',
+          'mind-tempest',
           'grand-clamour',
+          'crystal-ward',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound'],
         evolutions: [],

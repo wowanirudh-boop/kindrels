@@ -100,7 +100,7 @@ const SPECS: readonly HallSpec[] = [
         winCondition: [fam('furlcoil')],
         keyMoves: moves(
           'stare-down',
-          'gentle-glow',
+          'buffeting-wind',
           'steady-breath',
           'drowsy-pollen',
           'sticky-sap',
@@ -136,7 +136,11 @@ const SPECS: readonly HallSpec[] = [
         name: 'Ysa',
         title: 'Harvest Hand',
         aiProfile: 'defensive',
-        plan: { archetype: 'stall', keyMoves: moves('steady-breath', 'gentle-glow'), switchRule: 'stay' },
+        plan: {
+          archetype: 'stall',
+          keyMoves: moves('steady-breath', 'buffeting-wind', 'stare-down'),
+          switchRule: 'stay',
+        },
         team: team('dawnsprig', 'fenstilt'),
         intro: 'Slow and steady fills the barn.',
         defeat: 'Not steady enough, it seems.',
@@ -149,7 +153,7 @@ const SPECS: readonly HallSpec[] = [
         aiProfile: 'attrition',
         plan: {
           archetype: 'stall',
-          keyMoves: moves('drowsy-pollen', 'steady-breath', 'gentle-glow'),
+          keyMoves: moves('drowsy-pollen', 'steady-breath', 'dig-in', 'granite-set'),
           switchRule: 'stay',
         },
         team: team('ryefawn', 'eonfern'),
@@ -174,7 +178,7 @@ const SPECS: readonly HallSpec[] = [
       plan: {
         archetype: 'setupSweeper',
         winCondition: [fam('dukehop')],
-        keyMoves: moves('battle-cry', 'iron-stance', 'calm-focus', 'burnish', 'jolt-dash', 'stare-down'),
+        keyMoves: moves('battle-cry', 'iron-stance', 'calm-focus', 'kindle', 'jolt-dash', 'stare-down'),
         setupStages: 2,
         switchRule: 'preserveWinCondition',
         counter: 'Strike the sweeper before its second boost, or cripple it with a status or a priority hit.',
@@ -294,7 +298,7 @@ const SPECS: readonly HallSpec[] = [
         plan: {
           archetype: 'speedControl',
           lead: fam('loamsnout'),
-          keyMoves: moves('quicksand-trap', 'biting-chill'),
+          keyMoves: moves('quicksand-trap', 'foul-mist', 'stare-down'),
         },
         team: team('loamsnout', 'fieldbore'),
         intro: 'Every slope has a weak layer. Let me find yours.',
@@ -550,7 +554,7 @@ const SPECS: readonly HallSpec[] = [
         name: 'Amos',
         title: 'Tide Clerk',
         aiProfile: 'opportunist',
-        plan: { archetype: 'pivot', keyMoves: moves('quick-step', 'cheap-shot'), switchRule: 'pivot' },
+        plan: { archetype: 'pivot', keyMoves: moves('hold-fast', 'cheap-shot'), switchRule: 'pivot' },
         team: team('axomere@axoglow', 'cowlwhip'),
         intro: 'I log every battle the master fights. Yours is next.',
         defeat: 'I will write that one down twice.',

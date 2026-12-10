@@ -33,9 +33,9 @@ export const FAMILY = defineFamily(
         types: ['normal'],
         base: {
           hp: 90,
-          atk: 114,
+          atk: 115,
           def: 94,
-          spa: 70,
+          spa: 69,
           spd: 70,
           spe: 70,
         },
@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'burnish',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -86,7 +86,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'rivet-tap',
+            moveId: 'pebble-shot',
           },
           {
             level: 9,
@@ -94,7 +94,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'static-nip',
+            moveId: 'snap-jab',
           },
           {
             level: 18,
@@ -106,11 +106,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'chime-pulse',
+            moveId: 'geode-glint',
           },
           {
             level: 35,
-            moveId: 'spark-arc',
+            moveId: 'inner-force',
           },
           {
             level: 42,
@@ -130,11 +130,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'goad',
+            moveId: 'boulder-roll',
           },
           {
             level: 88,
-            moveId: 'numbing-pulse',
+            moveId: 'goad',
           },
           {
             level: 100,
@@ -150,35 +150,35 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'forge-hammer',
+            moveId: 'crag-crash',
           },
           {
             level: 158,
-            moveId: 'storm-call',
+            moveId: 'crystal-ray',
           },
           {
             level: 175,
-            moveId: 'arc-lance',
+            moveId: 'iron-stance',
           },
           {
             level: 193,
-            moveId: 'all-in-rush',
-          },
-          {
-            level: 212,
             moveId: 'bracing-stance',
           },
           {
+            level: 212,
+            moveId: 'all-in-rush',
+          },
+          {
             level: 232,
-            moveId: 'eclipse-rend',
+            moveId: 'dark-scheme',
           },
           {
             level: 253,
-            moveId: 'piston-drive',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
-            moveId: 'surge-ram',
+            moveId: 'monolith-drop',
           },
           {
             level: 298,
@@ -190,60 +190,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'anvil-drop',
-          },
-          {
-            level: 373,
-            moveId: 'coilgun-blast',
-          },
-          {
-            level: 400,
-            moveId: 'bulwark-plating',
-          },
-          {
-            level: 430,
             moveId: 'grim-reckoning',
           },
           {
+            level: 373,
+            moveId: 'midnight-requiem',
+          },
+          {
+            level: 400,
+            moveId: 'sand-call',
+          },
+          {
+            level: 430,
+            moveId: 'landslip-barrage',
+          },
+          {
             level: 460,
-            moveId: 'overload-crash',
+            moveId: 'vanguard-smash',
           },
         ],
         movePlan: [
           'shoulder-bump',
-          'burnish',
+          'battle-cry',
           'stare-down',
-          'rivet-tap',
+          'pebble-shot',
           'sly-nip',
-          'static-nip',
+          'snap-jab',
           'hold-fast',
           'quick-step',
-          'chime-pulse',
-          'spark-arc',
+          'geode-glint',
+          'inner-force',
           'cheap-shot',
           'steady-breath',
           'rolling-charge',
           'gloom-pulse',
+          'boulder-roll',
           'goad',
-          'numbing-pulse',
           'crushing-hug',
           'echo-burst',
           'ambush-maul',
-          'forge-hammer',
-          'storm-call',
-          'arc-lance',
-          'all-in-rush',
+          'crag-crash',
+          'crystal-ray',
+          'iron-stance',
           'bracing-stance',
+          'all-in-rush',
+          'dark-scheme',
           'eclipse-rend',
-          'piston-drive',
-          'surge-ram',
+          'monolith-drop',
           'grand-clamour',
           'titan-press',
-          'anvil-drop',
-          'coilgun-blast',
-          'bulwark-plating',
           'grim-reckoning',
-          'overload-crash',
+          'midnight-requiem',
+          'sand-call',
+          'landslip-barrage',
+          'vanguard-smash',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'sound'],
         evolutions: [],

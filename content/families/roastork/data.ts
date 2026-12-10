@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -106,15 +106,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'dust-spiral',
+            moveId: 'whistling-wind',
           },
           {
             level: 35,
-            moveId: 'inner-force',
+            moveId: 'quick-step',
           },
           {
             level: 42,
-            moveId: 'quick-step',
+            moveId: 'cheap-shot',
           },
           {
             level: 50,
@@ -122,19 +122,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'rolling-charge',
+            moveId: 'gale-slice',
           },
           {
             level: 67,
-            moveId: 'iron-stance',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'rolling-charge',
           },
           {
             level: 100,
@@ -150,11 +150,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'bedrock-pulse',
+            moveId: 'umbral-wave',
           },
           {
             level: 158,
-            moveId: 'fault-line',
+            moveId: 'vortex-lance',
           },
           {
             level: 175,
@@ -170,7 +170,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'jagged-ground',
+            moveId: 'dark-scheme',
           },
           {
             level: 253,
@@ -178,7 +178,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'second-wind',
+            moveId: 'gale-call',
           },
           {
             level: 298,
@@ -194,11 +194,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'core-eruption',
+            moveId: 'jetstream-burst',
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'midnight-requiem',
           },
           {
             level: 430,
@@ -206,44 +206,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'tectonic-crush',
+            moveId: 'grim-reckoning',
           },
         ],
         movePlan: [
           'cinder-flick',
-          'battle-cry',
+          'buffeting-wind',
           'shoulder-bump',
           'kindle',
-          'mud-fling',
+          'breeze-cut',
           'stare-down',
           'hot-paw',
           'ash-cloud',
-          'dust-spiral',
-          'inner-force',
+          'whistling-wind',
           'quick-step',
+          'cheap-shot',
           'searing-brand',
-          'rolling-charge',
-          'iron-stance',
-          'furrow-charge',
+          'gale-slice',
+          'gloom-pulse',
           'steady-breath',
+          'rolling-charge',
           'furnace-breath',
           'blaze-rush',
           'echo-burst',
-          'bedrock-pulse',
-          'fault-line',
+          'umbral-wave',
+          'vortex-lance',
           'crushing-hug',
           'magma-surge',
           'sun-call',
-          'jagged-ground',
+          'dark-scheme',
           'bracing-stance',
-          'second-wind',
+          'gale-call',
           'pyre-burst',
           'kiln-crash',
           'grand-clamour',
-          'core-eruption',
-          'spirit-cannon',
+          'jetstream-burst',
+          'midnight-requiem',
           'titan-press',
-          'tectonic-crush',
+          'grim-reckoning',
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'powder', 'sound', 'weather'],
         evolutions: [],

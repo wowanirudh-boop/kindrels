@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'buffeting-wind',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'breeze-cut',
+            moveId: 'mud-fling',
           },
           {
             level: 13,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'corroding-claw',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'gale-call',
+            moveId: 'jagged-ground',
           },
           {
             level: 275,
@@ -212,10 +212,10 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'snap-jab',
-          'buffeting-wind',
+          'dig-in',
           'thorn-flick',
           'stare-down',
-          'breeze-cut',
+          'mud-fling',
           'battle-cry',
           'sweep-kick',
           'quick-step',
@@ -232,11 +232,11 @@ export const FAMILY = defineFamily(
           'bedrock-pulse',
           'timber-fall',
           'canopy-beam',
-          'fault-line',
+          'corroding-claw',
           'second-wind',
           'all-in-rush',
           'mountain-breaker',
-          'gale-call',
+          'jagged-ground',
           'verdant-siphon',
           'titan-press',
           'ironbark-ram',
@@ -323,7 +323,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'buffeting-wind',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -335,7 +335,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'breeze-cut',
+            moveId: 'mud-fling',
           },
           {
             level: 13,
@@ -403,7 +403,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'corroding-claw',
           },
           {
             level: 193,
@@ -419,7 +419,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'gale-call',
+            moveId: 'jagged-ground',
           },
           {
             level: 275,
@@ -456,10 +456,10 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'snap-jab',
-          'buffeting-wind',
+          'dig-in',
           'thorn-flick',
           'stare-down',
-          'breeze-cut',
+          'mud-fling',
           'battle-cry',
           'sweep-kick',
           'quick-step',
@@ -476,11 +476,11 @@ export const FAMILY = defineFamily(
           'bedrock-pulse',
           'timber-fall',
           'canopy-beam',
-          'fault-line',
+          'corroding-claw',
           'second-wind',
           'all-in-rush',
           'mountain-breaker',
-          'gale-call',
+          'jagged-ground',
           'verdant-siphon',
           'titan-press',
           'ironbark-ram',
@@ -567,7 +567,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'buffeting-wind',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -579,7 +579,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'breeze-cut',
+            moveId: 'mud-fling',
           },
           {
             level: 13,
@@ -647,7 +647,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'corroding-claw',
           },
           {
             level: 193,
@@ -663,7 +663,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'gale-call',
+            moveId: 'jagged-ground',
           },
           {
             level: 275,
@@ -700,10 +700,10 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'snap-jab',
-          'buffeting-wind',
+          'dig-in',
           'thorn-flick',
           'stare-down',
-          'breeze-cut',
+          'mud-fling',
           'battle-cry',
           'sweep-kick',
           'quick-step',
@@ -720,11 +720,11 @@ export const FAMILY = defineFamily(
           'bedrock-pulse',
           'timber-fall',
           'canopy-beam',
-          'fault-line',
+          'corroding-claw',
           'second-wind',
           'all-in-rush',
           'mountain-breaker',
-          'gale-call',
+          'jagged-ground',
           'verdant-siphon',
           'titan-press',
           'ironbark-ram',

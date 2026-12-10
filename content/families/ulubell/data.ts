@@ -549,7 +549,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'dim-thoughts',
           },
           {
             level: 1,
@@ -581,7 +581,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'rime-dart',
+            moveId: 'leaf-dart',
           },
           {
             level: 42,
@@ -597,7 +597,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'thought-lance',
+            moveId: 'sap-sip',
           },
           {
             level: 77,
@@ -617,7 +617,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'canopy-beam',
           },
           {
             level: 142,
@@ -645,7 +645,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'cold-snap',
+            moveId: 'verdant-siphon',
           },
           {
             level: 275,
@@ -661,7 +661,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'forest-fury',
           },
           {
             level: 373,
@@ -669,20 +669,20 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'grand-clamour',
+            moveId: 'bracing-stance',
           },
           {
             level: 430,
-            moveId: 'mind-tempest',
+            moveId: 'tectonic-crush',
           },
           {
             level: 460,
-            moveId: 'tectonic-crush',
+            moveId: 'mind-tempest',
           },
         ],
         movePlan: [
           'mud-fling',
-          'biting-chill',
+          'dim-thoughts',
           'spectral-tap',
           'stare-down',
           'mind-prod',
@@ -690,31 +690,31 @@ export const FAMILY = defineFamily(
           'dust-spiral',
           'wisp-bolt',
           'quick-step',
-          'rime-dart',
+          'leaf-dart',
           'fade-out',
           'furrow-charge',
           'steady-breath',
-          'thought-lance',
+          'sap-sip',
           'lingering-dread',
           'rolling-charge',
           'bedrock-pulse',
           'soul-siphon',
-          'frost-lance',
+          'canopy-beam',
           'fault-line',
           'mind-spike',
           'echo-burst',
           'hollowing-gaze',
           'phantom-surge',
           'jagged-ground',
-          'cold-snap',
+          'verdant-siphon',
           'all-in-rush',
           'core-eruption',
           'wailing-tide',
-          'glacier-drop',
+          'forest-fury',
           'spectre-crash',
-          'grand-clamour',
-          'mind-tempest',
+          'bracing-stance',
           'tectonic-crush',
+          'mind-tempest',
         ],
         teachable: ['beam', 'contact', 'drain', 'guard', 'hazard', 'terrain'],
         evolutions: [],

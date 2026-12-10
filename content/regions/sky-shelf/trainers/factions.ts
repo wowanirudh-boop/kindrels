@@ -231,12 +231,12 @@ const PROVOST = asc(
   [600, 640],
   640,
   [
-    kitted('prowlasp', ['drowsy-pollen', 'rot-crush', 'guard-breaker', 'steady-breath'], {
+    kitted('prowlasp', ['drowsy-pollen', 'rot-crush', 'timber-fall', 'steady-breath'], {
       item: 'poison-charm',
     }),
     kitted('pinnabud', ['drowsy-pollen', 'verdant-siphon', 'talon-dive', 'steady-breath']),
     kitted('tenebrit', ['venom-dose', 'goad', 'corroding-claw', 'gloom-pulse']),
-    kitted('itchspin', ['venom-dose', 'drowsy-pollen', 'rot-crush', 'crag-crash'], { form: 'itchweaver' }),
+    kitted('itchspin', ['venom-dose', 'steady-breath', 'rot-crush', 'husk-breaker'], { form: 'itchweaver' }),
   ],
   'Every Kindrel in this hall was given a better body. You only came to take that away.',
   'Better bodies, blank eyes. Perhaps you have a point. I will not say so twice.',
@@ -259,9 +259,9 @@ const STRAND = asc(
   [680, 720],
   700,
   withDifficultyAlternates('sky-shelf-asc-strand', [
-    kitted('ponderlet', ['skyrend-dive', 'telekinetic-slam', 'vortex-lance', 'quick-step']),
-    kitted('pugstilt', ['mountain-breaker', 'crag-crash', 'second-wind', 'iron-stance']),
-    kitted('pebblume', ['pulsar-burst', 'radiant-rush', 'crystal-ray', 'quick-step']),
+    kitted('ponderlet', ['horncrest-charge', 'kinetic-shove', 'furnace-breath', 'cheap-shot']),
+    kitted('pugstilt', ['mountain-breaker', 'ambush-maul', 'second-wind', 'iron-stance']),
+    kitted('pebblume', ['pulsar-burst', 'radiant-rush', 'vortex-lance', 'quick-step']),
     kitted('purlgob', ['riptide-rush', 'crystal-ray', 'tidal-mend', 'rain-chant']),
   ]),
   'Your professor and I asked the same question. She stopped asking. I did not.',
@@ -310,11 +310,11 @@ const ENGINE_CAPTAIN = dom(
   740,
   [
     kitted('rimspark', ['storm-call', 'arc-lance', 'monolith-drop', 'jolt-dash']),
-    kitted('lockantler', ['bulwark-plating', 'forge-hammer', 'magnetic-lance', 'glacier-glide']),
-    kitted('plasmeda', ['arc-lance', 'surge-ram', 'numbing-pulse', 'radiant-mend']),
+    kitted('lockantler', ['bulwark-plating', 'forge-hammer', 'magnetic-lance', 'quick-step']),
+    kitted('plasmeda', ['arc-lance', 'surge-ram', 'numbing-pulse', 'steady-breath']),
     kitted('hailcub', ['monolith-drop', 'bolide-crash', 'hold-fast', 'crystal-ray']),
-    kitted('riftspin', ['storm-call', 'arc-lance', 'locust-storm', 'dawn-ray'], { item: 'focus-prism' }),
-    kitted('rockpika', ['crystal-ward', 'monolith-drop', 'crag-crash', 'glacier-glide']),
+    kitted('riftspin', ['storm-call', 'arc-lance', 'locust-storm', 'crystal-ray'], { item: 'focus-prism' }),
+    kitted('rockpika', ['granite-set', 'monolith-drop', 'crag-crash', 'quick-step']),
   ],
   'The Marshal holds these engines. I hold them for him. Two of you changes nothing.',
   'Report it as you like. The Marshal plans for losses.',
@@ -324,7 +324,7 @@ const ENGINE_CAPTAIN = dom(
     plan: {
       archetype: 'doublesSynergy',
       lead: fam('rimspark'),
-      keyMoves: mv('storm-call', 'bulwark-plating', 'crystal-ward', 'radiant-mend'),
+      keyMoves: mv('storm-call', 'bulwark-plating', 'granite-set', 'steady-breath'),
       keyCalls: [call('coordinate')],
       counter: 'Break the engine: knock out the storm caller first, or guard until the storm ends.',
     },

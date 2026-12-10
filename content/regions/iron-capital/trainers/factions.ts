@@ -262,8 +262,8 @@ const KAEL = dominion({
   // Plan (LEADERS-iron-capital): Call-driven. Heavy, costly moves kept swinging by Rally, Brace
   // on the turn the player swings, Disrupt on the player's big move, Withdraw out of bad trades.
   team: [
-    plan('scrapmutt', ['bulwark-plating', 'piston-drive', 'fault-line', 'steady-breath'], 'bark-vest'),
-    plan('sablepinch', ['goad', 'quicksand-trap', 'eclipse-rend', 'forge-hammer'], 'thrift-knot'),
+    plan('scrapmutt', ['bracing-stance', 'piston-drive', 'eclipse-rend', 'plate-up'], 'bark-vest'),
+    plan('sablepinch', ['goad', 'bulwark-plating', 'eclipse-rend', 'forge-hammer'], 'thrift-knot'),
     plan('jaspling>jaspermaw', ['tyrant-crush', 'skyrend-dive', 'ambush-maul', 'hoard-guard'], 'breath-bead'),
     plan('lodestride', ['pulsar-burst', 'magma-surge', 'crystal-ray', 'plate-up'], 'focus-prism'),
     alt(plan('jamkit', ['goad', 'tremor-stomp', 'eclipse-rend', 'frost-lance'])),

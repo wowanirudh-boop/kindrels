@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'snap-jab',
           },
           {
             level: 13,
@@ -107,23 +107,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'dust-spiral',
+            moveId: 'bile-spit',
           },
           {
             level: 35,
-            moveId: 'quick-step',
+            moveId: 'hold-fast',
           },
           {
             level: 42,
-            moveId: 'clod-hurl',
+            moveId: 'inner-force',
           },
           {
             level: 50,
-            moveId: 'goad',
+            moveId: 'gloom-pulse',
           },
           {
             level: 58,
-            moveId: 'gloom-pulse',
+            moveId: 'goad',
           },
           {
             level: 67,
@@ -131,11 +131,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'rising-knee',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'miasma-wave',
           },
           {
             level: 100,
@@ -147,19 +147,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crag-crash',
-          },
-          {
-            level: 142,
-            moveId: 'bedrock-pulse',
-          },
-          {
-            level: 158,
             moveId: 'crushing-hug',
           },
           {
+            level: 142,
+            moveId: 'corroding-claw',
+          },
+          {
+            level: 158,
+            moveId: 'steady-breath',
+          },
+          {
             level: 175,
-            moveId: 'quicksand-trap',
+            moveId: 'guard-breaker',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'purge-draught',
           },
           {
             level: 275,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'landslip-barrage',
+            moveId: 'acid-maw',
           },
           {
             level: 373,
@@ -199,11 +199,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'core-eruption',
+            moveId: 'spirit-cannon',
           },
           {
             level: 430,
-            moveId: 'tectonic-crush',
+            moveId: 'vanguard-smash',
           },
           {
             level: 460,
@@ -212,38 +212,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'sly-nip',
-          'dig-in',
+          'battle-cry',
           'shoulder-bump',
           'sneer',
-          'mud-fling',
+          'snap-jab',
           'stare-down',
           'cheap-shot',
           'shade-swipe',
-          'dust-spiral',
-          'quick-step',
-          'clod-hurl',
-          'goad',
+          'bile-spit',
+          'hold-fast',
+          'inner-force',
           'gloom-pulse',
+          'goad',
           'rolling-charge',
-          'boulder-roll',
-          'steady-breath',
+          'rising-knee',
+          'miasma-wave',
           'ambush-maul',
           'umbral-wave',
-          'crag-crash',
-          'bedrock-pulse',
           'crushing-hug',
-          'quicksand-trap',
+          'corroding-claw',
+          'steady-breath',
+          'guard-breaker',
           'dark-scheme',
           'eclipse-rend',
           'all-in-rush',
-          'jagged-ground',
+          'purge-draught',
           'bracing-stance',
           'grim-reckoning',
           'midnight-requiem',
-          'landslip-barrage',
+          'acid-maw',
           'titan-press',
-          'core-eruption',
-          'tectonic-crush',
+          'spirit-cannon',
+          'vanguard-smash',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound'],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'snap-jab',
           },
           {
             level: 13,
@@ -340,23 +340,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'dust-spiral',
+            moveId: 'bile-spit',
           },
           {
             level: 35,
-            moveId: 'quick-step',
+            moveId: 'hold-fast',
           },
           {
             level: 42,
-            moveId: 'clod-hurl',
+            moveId: 'inner-force',
           },
           {
             level: 50,
-            moveId: 'goad',
+            moveId: 'gloom-pulse',
           },
           {
             level: 58,
-            moveId: 'gloom-pulse',
+            moveId: 'goad',
           },
           {
             level: 67,
@@ -364,11 +364,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'rising-knee',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'miasma-wave',
           },
           {
             level: 100,
@@ -380,19 +380,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crag-crash',
-          },
-          {
-            level: 142,
-            moveId: 'bedrock-pulse',
-          },
-          {
-            level: 158,
             moveId: 'crushing-hug',
           },
           {
+            level: 142,
+            moveId: 'corroding-claw',
+          },
+          {
+            level: 158,
+            moveId: 'steady-breath',
+          },
+          {
             level: 175,
-            moveId: 'quicksand-trap',
+            moveId: 'guard-breaker',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'purge-draught',
           },
           {
             level: 275,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'landslip-barrage',
+            moveId: 'acid-maw',
           },
           {
             level: 373,
@@ -432,11 +432,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'core-eruption',
+            moveId: 'spirit-cannon',
           },
           {
             level: 430,
-            moveId: 'tectonic-crush',
+            moveId: 'vanguard-smash',
           },
           {
             level: 460,
@@ -445,38 +445,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'sly-nip',
-          'dig-in',
+          'battle-cry',
           'shoulder-bump',
           'sneer',
-          'mud-fling',
+          'snap-jab',
           'stare-down',
           'cheap-shot',
           'shade-swipe',
-          'dust-spiral',
-          'quick-step',
-          'clod-hurl',
-          'goad',
+          'bile-spit',
+          'hold-fast',
+          'inner-force',
           'gloom-pulse',
+          'goad',
           'rolling-charge',
-          'boulder-roll',
-          'steady-breath',
+          'rising-knee',
+          'miasma-wave',
           'ambush-maul',
           'umbral-wave',
-          'crag-crash',
-          'bedrock-pulse',
           'crushing-hug',
-          'quicksand-trap',
+          'corroding-claw',
+          'steady-breath',
+          'guard-breaker',
           'dark-scheme',
           'eclipse-rend',
           'all-in-rush',
-          'jagged-ground',
+          'purge-draught',
           'bracing-stance',
           'grim-reckoning',
           'midnight-requiem',
-          'landslip-barrage',
+          'acid-maw',
           'titan-press',
-          'core-eruption',
-          'tectonic-crush',
+          'spirit-cannon',
+          'vanguard-smash',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound'],
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -557,7 +557,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'snap-jab',
           },
           {
             level: 13,
@@ -573,23 +573,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'dust-spiral',
+            moveId: 'bile-spit',
           },
           {
             level: 35,
-            moveId: 'quick-step',
+            moveId: 'hold-fast',
           },
           {
             level: 42,
-            moveId: 'clod-hurl',
+            moveId: 'inner-force',
           },
           {
             level: 50,
-            moveId: 'goad',
+            moveId: 'gloom-pulse',
           },
           {
             level: 58,
-            moveId: 'gloom-pulse',
+            moveId: 'goad',
           },
           {
             level: 67,
@@ -597,11 +597,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'rising-knee',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'miasma-wave',
           },
           {
             level: 100,
@@ -613,19 +613,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crag-crash',
-          },
-          {
-            level: 142,
-            moveId: 'bedrock-pulse',
-          },
-          {
-            level: 158,
             moveId: 'crushing-hug',
           },
           {
+            level: 142,
+            moveId: 'corroding-claw',
+          },
+          {
+            level: 158,
+            moveId: 'steady-breath',
+          },
+          {
             level: 175,
-            moveId: 'quicksand-trap',
+            moveId: 'guard-breaker',
           },
           {
             level: 193,
@@ -641,7 +641,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'purge-draught',
           },
           {
             level: 275,
@@ -657,7 +657,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'landslip-barrage',
+            moveId: 'acid-maw',
           },
           {
             level: 373,
@@ -665,11 +665,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'core-eruption',
+            moveId: 'spirit-cannon',
           },
           {
             level: 430,
-            moveId: 'tectonic-crush',
+            moveId: 'vanguard-smash',
           },
           {
             level: 460,
@@ -678,38 +678,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'sly-nip',
-          'dig-in',
+          'battle-cry',
           'shoulder-bump',
           'sneer',
-          'mud-fling',
+          'snap-jab',
           'stare-down',
           'cheap-shot',
           'shade-swipe',
-          'dust-spiral',
-          'quick-step',
-          'clod-hurl',
-          'goad',
+          'bile-spit',
+          'hold-fast',
+          'inner-force',
           'gloom-pulse',
+          'goad',
           'rolling-charge',
-          'boulder-roll',
-          'steady-breath',
+          'rising-knee',
+          'miasma-wave',
           'ambush-maul',
           'umbral-wave',
-          'crag-crash',
-          'bedrock-pulse',
           'crushing-hug',
-          'quicksand-trap',
+          'corroding-claw',
+          'steady-breath',
+          'guard-breaker',
           'dark-scheme',
           'eclipse-rend',
           'all-in-rush',
-          'jagged-ground',
+          'purge-draught',
           'bracing-stance',
           'grim-reckoning',
           'midnight-requiem',
-          'landslip-barrage',
+          'acid-maw',
           'titan-press',
-          'core-eruption',
-          'tectonic-crush',
+          'spirit-cannon',
+          'vanguard-smash',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound'],

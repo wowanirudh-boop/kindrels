@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -111,11 +111,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'shade-swipe',
           },
           {
             level: 42,
-            moveId: 'shade-swipe',
+            moveId: 'swoop',
           },
           {
             level: 50,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'bramble-swipe',
+            moveId: 'calm-focus',
           },
           {
             level: 88,
@@ -143,27 +143,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'drone-wave',
-          },
-          {
-            level: 127,
-            moveId: 'fault-line',
-          },
-          {
-            level: 142,
             moveId: 'ambush-maul',
           },
           {
+            level: 127,
+            moveId: 'mind-spike',
+          },
+          {
+            level: 142,
+            moveId: 'husk-breaker',
+          },
+          {
             level: 158,
-            moveId: 'umbral-wave',
+            moveId: 'drone-wave',
           },
           {
             level: 175,
-            moveId: 'drowsy-pollen',
+            moveId: 'mindfield-weave',
           },
           {
             level: 193,
-            moveId: 'dark-scheme',
+            moveId: 'eclipse-rend',
           },
           {
             level: 212,
@@ -171,11 +171,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'eclipse-rend',
+            moveId: 'dark-scheme',
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'skyfall-strike',
           },
           {
             level: 275,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'ironbark-ram',
+            moveId: 'zenith-plunge',
           },
           {
             level: 400,
@@ -203,48 +203,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'tectonic-crush',
+            moveId: 'hive-onslaught',
           },
           {
             level: 460,
-            moveId: 'hive-onslaught',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
           'mandible-nip',
-          'dig-in',
+          'buffeting-wind',
           'sly-nip',
           'stare-down',
-          'mud-fling',
+          'breeze-cut',
           'silk-snare',
           'cheap-shot',
           'quick-step',
           'chitter',
-          'clod-hurl',
           'shade-swipe',
+          'swoop',
           'goad',
           'rolling-charge',
           'gloom-pulse',
-          'bramble-swipe',
+          'calm-focus',
           'swarm-signal',
           'crushing-hug',
-          'drone-wave',
-          'fault-line',
           'ambush-maul',
-          'umbral-wave',
-          'drowsy-pollen',
-          'dark-scheme',
-          'all-in-rush',
+          'mind-spike',
+          'husk-breaker',
+          'drone-wave',
+          'mindfield-weave',
           'eclipse-rend',
-          'jagged-ground',
+          'all-in-rush',
+          'dark-scheme',
+          'skyfall-strike',
           'locust-storm',
           'titan-press',
           'grim-reckoning',
           'chrysalis-flare',
-          'ironbark-ram',
+          'zenith-plunge',
           'thread-trap',
-          'tectonic-crush',
           'hive-onslaught',
+          'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'interrupt', 'powder', 'sound'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -344,11 +344,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'shade-swipe',
           },
           {
             level: 42,
-            moveId: 'shade-swipe',
+            moveId: 'swoop',
           },
           {
             level: 50,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'bramble-swipe',
+            moveId: 'calm-focus',
           },
           {
             level: 88,
@@ -376,23 +376,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'drone-wave',
-          },
-          {
-            level: 127,
-            moveId: 'fault-line',
-          },
-          {
-            level: 142,
             moveId: 'ambush-maul',
           },
           {
+            level: 127,
+            moveId: 'mind-spike',
+          },
+          {
+            level: 142,
+            moveId: 'husk-breaker',
+          },
+          {
             level: 158,
-            moveId: 'umbral-wave',
+            moveId: 'drone-wave',
           },
           {
             level: 175,
-            moveId: 'drowsy-pollen',
+            moveId: 'talon-dive',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'clear-mind',
           },
           {
             level: 275,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'ironbark-ram',
+            moveId: 'zenith-plunge',
           },
           {
             level: 400,
@@ -436,48 +436,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'tectonic-crush',
+            moveId: 'hive-onslaught',
           },
           {
             level: 460,
-            moveId: 'hive-onslaught',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
           'mandible-nip',
-          'dig-in',
+          'buffeting-wind',
           'sly-nip',
           'stare-down',
-          'mud-fling',
+          'breeze-cut',
           'silk-snare',
           'cheap-shot',
           'quick-step',
           'chitter',
-          'clod-hurl',
           'shade-swipe',
+          'swoop',
           'goad',
           'rolling-charge',
           'gloom-pulse',
-          'bramble-swipe',
+          'calm-focus',
           'swarm-signal',
           'crushing-hug',
-          'drone-wave',
-          'fault-line',
           'ambush-maul',
-          'umbral-wave',
-          'drowsy-pollen',
+          'mind-spike',
+          'husk-breaker',
+          'drone-wave',
+          'talon-dive',
           'dark-scheme',
           'all-in-rush',
           'eclipse-rend',
-          'jagged-ground',
+          'clear-mind',
           'locust-storm',
           'titan-press',
           'grim-reckoning',
           'chrysalis-flare',
-          'ironbark-ram',
+          'zenith-plunge',
           'thread-trap',
-          'tectonic-crush',
           'hive-onslaught',
+          'grand-clamour',
         ],
         teachable: [
           'bite',
@@ -556,7 +556,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -568,7 +568,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -588,11 +588,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'shade-swipe',
           },
           {
             level: 42,
-            moveId: 'shade-swipe',
+            moveId: 'swoop',
           },
           {
             level: 50,
@@ -608,7 +608,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'bramble-swipe',
+            moveId: 'calm-focus',
           },
           {
             level: 88,
@@ -620,23 +620,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'drone-wave',
-          },
-          {
-            level: 127,
-            moveId: 'fault-line',
-          },
-          {
-            level: 142,
             moveId: 'ambush-maul',
           },
           {
+            level: 127,
+            moveId: 'mind-spike',
+          },
+          {
+            level: 142,
+            moveId: 'husk-breaker',
+          },
+          {
             level: 158,
-            moveId: 'umbral-wave',
+            moveId: 'drone-wave',
           },
           {
             level: 175,
-            moveId: 'drowsy-pollen',
+            moveId: 'talon-dive',
           },
           {
             level: 193,
@@ -652,7 +652,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'clear-mind',
           },
           {
             level: 275,
@@ -672,7 +672,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'ironbark-ram',
+            moveId: 'zenith-plunge',
           },
           {
             level: 400,
@@ -680,48 +680,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'tectonic-crush',
+            moveId: 'hive-onslaught',
           },
           {
             level: 460,
-            moveId: 'hive-onslaught',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
           'mandible-nip',
-          'dig-in',
+          'buffeting-wind',
           'sly-nip',
           'stare-down',
-          'mud-fling',
+          'breeze-cut',
           'silk-snare',
           'cheap-shot',
           'quick-step',
           'chitter',
-          'clod-hurl',
           'shade-swipe',
+          'swoop',
           'goad',
           'rolling-charge',
           'gloom-pulse',
-          'bramble-swipe',
+          'calm-focus',
           'swarm-signal',
           'crushing-hug',
-          'drone-wave',
-          'fault-line',
           'ambush-maul',
-          'umbral-wave',
-          'drowsy-pollen',
+          'mind-spike',
+          'husk-breaker',
+          'drone-wave',
+          'talon-dive',
           'dark-scheme',
           'all-in-rush',
           'eclipse-rend',
-          'jagged-ground',
+          'clear-mind',
           'locust-storm',
           'titan-press',
           'grim-reckoning',
           'chrysalis-flare',
-          'ironbark-ram',
+          'zenith-plunge',
           'thread-trap',
-          'tectonic-crush',
           'hive-onslaught',
+          'grand-clamour',
         ],
         teachable: [
           'bite',

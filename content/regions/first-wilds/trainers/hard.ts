@@ -38,7 +38,7 @@ export const FIRST_WILDS_HARD_ALTERNATES: Readonly<Record<string, readonly HardS
   ylva: [
     {
       out: 'whirnymph',
-      in: { f: 'zoltpillar', moves: ['numbing-pulse', 'arc-lance', 'blight-pulse', 'storm-call'] },
+      in: { f: 'zoltpillar', moves: ['numbing-pulse', 'arc-lance', 'blight-pulse', 'charged-field'] },
       why: 'a single-stage paralyser in place of a middle-stage one',
     },
   ],

@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'snap-jab',
+            moveId: 'rivet-tap',
           },
           {
             level: 13,
@@ -103,7 +103,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'inner-force',
+            moveId: 'chime-pulse',
           },
           {
             level: 29,
@@ -127,7 +127,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'iron-stance',
+            moveId: 'plate-up',
           },
           {
             level: 77,
@@ -155,7 +155,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'magnetic-lance',
           },
           {
             level: 175,
@@ -171,15 +171,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'lumen-ward',
+            moveId: 'bulwark-plating',
           },
           {
             level: 253,
-            moveId: 'bracing-stance',
+            moveId: 'all-in-rush',
           },
           {
             level: 275,
-            moveId: 'mountain-breaker',
+            moveId: 'lumen-ward',
           },
           {
             level: 298,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'spirit-cannon',
+            moveId: 'coilgun-blast',
           },
           {
             level: 400,
@@ -207,7 +207,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'second-wind',
+            moveId: 'bracing-stance',
           },
         ],
         movePlan: [
@@ -215,36 +215,36 @@ export const FAMILY = defineFamily(
           'glimmer',
           'static-nip',
           'stare-down',
-          'snap-jab',
+          'rivet-tap',
           'shoulder-bump',
           'spark-arc',
-          'inner-force',
+          'chime-pulse',
           'jolt-dash',
           'hold-fast',
           'prism-dart',
           'numbing-pulse',
           'steady-breath',
-          'iron-stance',
+          'plate-up',
           'rolling-charge',
           'radiant-mend',
           'arc-lance',
           'storm-call',
           'echo-burst',
           'dawn-ray',
-          'guard-breaker',
+          'magnetic-lance',
           'crushing-hug',
           'charged-field',
           'surge-ram',
+          'bulwark-plating',
+          'all-in-rush',
           'lumen-ward',
-          'bracing-stance',
-          'mountain-breaker',
           'tempest-arc',
           'overload-crash',
           'grand-clamour',
-          'spirit-cannon',
+          'coilgun-blast',
           'zenith-radiance',
           'titan-press',
-          'second-wind',
+          'bracing-stance',
         ],
         teachable: ['beam', 'charge', 'contact', 'guard', 'terrain'],
         evolutions: [
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'snap-jab',
+            moveId: 'rivet-tap',
           },
           {
             level: 13,
@@ -336,7 +336,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'inner-force',
+            moveId: 'chime-pulse',
           },
           {
             level: 29,
@@ -360,7 +360,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'iron-stance',
+            moveId: 'plate-up',
           },
           {
             level: 77,
@@ -388,7 +388,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'magnetic-lance',
           },
           {
             level: 175,
@@ -404,15 +404,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'lumen-ward',
+            moveId: 'bulwark-plating',
           },
           {
             level: 253,
-            moveId: 'bracing-stance',
+            moveId: 'all-in-rush',
           },
           {
             level: 275,
-            moveId: 'mountain-breaker',
+            moveId: 'lumen-ward',
           },
           {
             level: 298,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'spirit-cannon',
+            moveId: 'coilgun-blast',
           },
           {
             level: 400,
@@ -440,7 +440,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'second-wind',
+            moveId: 'bracing-stance',
           },
         ],
         movePlan: [
@@ -448,36 +448,36 @@ export const FAMILY = defineFamily(
           'glimmer',
           'static-nip',
           'stare-down',
-          'snap-jab',
+          'rivet-tap',
           'shoulder-bump',
           'spark-arc',
-          'inner-force',
+          'chime-pulse',
           'jolt-dash',
           'hold-fast',
           'prism-dart',
           'numbing-pulse',
           'steady-breath',
-          'iron-stance',
+          'plate-up',
           'rolling-charge',
           'radiant-mend',
           'arc-lance',
           'storm-call',
           'echo-burst',
           'dawn-ray',
-          'guard-breaker',
+          'magnetic-lance',
           'crushing-hug',
           'charged-field',
           'surge-ram',
+          'bulwark-plating',
+          'all-in-rush',
           'lumen-ward',
-          'bracing-stance',
-          'mountain-breaker',
           'tempest-arc',
           'overload-crash',
           'grand-clamour',
-          'spirit-cannon',
+          'coilgun-blast',
           'zenith-radiance',
           'titan-press',
-          'second-wind',
+          'bracing-stance',
         ],
         teachable: ['beam', 'charge', 'contact', 'guard', 'terrain'],
         evolutions: [],

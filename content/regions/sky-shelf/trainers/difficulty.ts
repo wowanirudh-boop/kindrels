@@ -33,7 +33,7 @@ export const SKY_SHELF_DIFFICULTY_ALTERNATES: Readonly<Record<string, readonly D
   'sky-shelf-master-orla': [
     {
       replaces: 'hailcub',
-      with: kitted('rockpika', ['crag-crash', 'crystal-ray', 'rising-knee', 'quick-step']),
+      with: kitted('rockpika', ['crag-crash', 'crystal-ray', 'guard-breaker', 'quick-step']),
       why: 'a single-stage rock wall (BST 499) in place of a stage-1 rock-astra cub (314)',
     },
     {
@@ -45,7 +45,7 @@ export const SKY_SHELF_DIFFICULTY_ALTERNATES: Readonly<Record<string, readonly D
   'sky-shelf-master-ilka': [
     {
       replaces: 'peachflit',
-      with: kitted('lindhelm', ['favouring-wind', 'horncrest-charge', 'forge-hammer', 'glacier-glide']),
+      with: kitted('lindhelm', ['regal-poise', 'horncrest-charge', 'forge-hammer', 'quick-step']),
       why: 'a second wind caller with a dragon-metal body (494) in place of a stage-1 flier (348)',
     },
     {
@@ -479,7 +479,7 @@ const HARD_SPECS: readonly HardSpec[] = [
     before: 'twinstep-hall',
     members: [
       kitted('rillseal', ['deluge-beam', 'fin-blade', 'tidal-mend', 'rain-chant']),
-      kitted('pugstilt', ['mountain-breaker', 'crag-crash', 'guard-breaker', 'quick-step']),
+      kitted('pugstilt', ['mountain-breaker', 'ambush-maul', 'guard-breaker', 'quick-step']),
       kitted('revclick', ['arc-lance', 'drone-wave', 'jolt-dash', 'numbing-pulse']),
     ],
     intro: 'The tide and the storm pair up down here. So do I, with whoever I find.',
@@ -496,7 +496,7 @@ const HARD_SPECS: readonly HardSpec[] = [
     ai: 'counterSpecialist',
     before: 'wyrmrest-hall',
     members: [
-      kitted('jotquoll', ['pulsar-burst', 'bedrock-pulse', 'jagged-ground', 'quick-step']),
+      kitted('jotquoll', ['pulsar-burst', 'bedrock-pulse', 'jagged-ground', 'crystal-ray']),
       kitted('revclick', ['arc-lance', 'drone-wave', 'jolt-dash', 'numbing-pulse']),
       kitted('eavehang', ['ambush-maul', 'echo-burst', 'cheap-shot', 'steady-breath']),
     ],

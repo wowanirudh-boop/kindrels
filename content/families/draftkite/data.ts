@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'sweep-kick',
+            moveId: 'starshard-toss',
           },
           {
             level: 35,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'bolide-crash',
           },
           {
             level: 142,
@@ -155,7 +155,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'vortex-lance',
+            moveId: 'nebula-ray',
           },
           {
             level: 175,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'vanguard-smash',
+            moveId: 'singularity-crush',
           },
           {
             level: 373,
@@ -212,14 +212,14 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'scale-swipe',
-          'battle-cry',
+          'buffeting-wind',
           'shoulder-bump',
           'elder-gaze',
           'breeze-cut',
           'stare-down',
           'tail-sweep',
           'scaleflare',
-          'sweep-kick',
+          'starshard-toss',
           'quick-step',
           'swoop',
           'regal-poise',
@@ -229,9 +229,9 @@ export const FAMILY = defineFamily(
           'rolling-charge',
           'horncrest-charge',
           'ancestral-blast',
-          'guard-breaker',
+          'bolide-crash',
           'crushing-hug',
-          'vortex-lance',
+          'nebula-ray',
           'favouring-wind',
           'hoard-guard',
           'skyrend-dive',
@@ -240,7 +240,7 @@ export const FAMILY = defineFamily(
           'bracing-stance',
           'tyrant-crush',
           'cataclysm-breath',
-          'vanguard-smash',
+          'singularity-crush',
           'titan-press',
           'jetstream-burst',
           'zenith-plunge',
@@ -267,9 +267,9 @@ export const FAMILY = defineFamily(
         base: {
           hp: 70,
           atk: 146,
-          def: 65,
+          def: 66,
           spa: 87,
-          spd: 74,
+          spd: 73,
           spe: 90,
         },
         anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -340,7 +340,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'sweep-kick',
+            moveId: 'starshard-toss',
           },
           {
             level: 35,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'bolide-crash',
           },
           {
             level: 142,
@@ -388,7 +388,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'vortex-lance',
+            moveId: 'nebula-ray',
           },
           {
             level: 175,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'vanguard-smash',
+            moveId: 'singularity-crush',
           },
           {
             level: 373,
@@ -445,14 +445,14 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'scale-swipe',
-          'battle-cry',
+          'buffeting-wind',
           'shoulder-bump',
           'elder-gaze',
           'breeze-cut',
           'stare-down',
           'tail-sweep',
           'scaleflare',
-          'sweep-kick',
+          'starshard-toss',
           'quick-step',
           'swoop',
           'regal-poise',
@@ -462,9 +462,9 @@ export const FAMILY = defineFamily(
           'rolling-charge',
           'horncrest-charge',
           'ancestral-blast',
-          'guard-breaker',
+          'bolide-crash',
           'crushing-hug',
-          'vortex-lance',
+          'nebula-ray',
           'favouring-wind',
           'hoard-guard',
           'skyrend-dive',
@@ -473,7 +473,7 @@ export const FAMILY = defineFamily(
           'bracing-stance',
           'tyrant-crush',
           'cataclysm-breath',
-          'vanguard-smash',
+          'singularity-crush',
           'titan-press',
           'jetstream-burst',
           'zenith-plunge',

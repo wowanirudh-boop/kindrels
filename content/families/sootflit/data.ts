@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'leaf-dart',
+            moveId: 'gravity-tug',
           },
           {
             level: 35,
@@ -135,7 +135,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'sap-sip',
+            moveId: 'whistling-wind',
           },
           {
             level: 100,
@@ -155,7 +155,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'canopy-beam',
+            moveId: 'nebula-ray',
           },
           {
             level: 175,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'verdant-siphon',
+            moveId: 'pulsar-burst',
           },
           {
             level: 275,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'forest-fury',
+            moveId: 'jetstream-burst',
           },
           {
             level: 373,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'jetstream-burst',
+            moveId: 'nova-collapse',
           },
           {
             level: 460,
@@ -219,31 +219,31 @@ export const FAMILY = defineFamily(
           'eerie-whisper',
           'wisp-bolt',
           'quick-step',
-          'leaf-dart',
+          'gravity-tug',
           'ash-cloud',
           'hot-paw',
           'gale-slice',
           'lingering-dread',
           'rolling-charge',
           'searing-brand',
-          'sap-sip',
+          'whistling-wind',
           'furnace-breath',
           'soul-siphon',
           'echo-burst',
           'blaze-rush',
-          'canopy-beam',
+          'nebula-ray',
           'wraith-raid',
           'magma-surge',
           'bracing-stance',
           'phantom-surge',
-          'verdant-siphon',
+          'pulsar-burst',
           'hollowing-gaze',
           'grand-clamour',
           'pyre-burst',
-          'forest-fury',
+          'jetstream-burst',
           'kiln-crash',
           'sun-call',
-          'jetstream-burst',
+          'nova-collapse',
           'wailing-tide',
         ],
         teachable: ['beam', 'bite', 'contact', 'drain', 'guard', 'powder', 'sound', 'weather'],
@@ -340,7 +340,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'leaf-dart',
+            moveId: 'gravity-tug',
           },
           {
             level: 35,
@@ -368,7 +368,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'sap-sip',
+            moveId: 'whistling-wind',
           },
           {
             level: 100,
@@ -388,7 +388,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'canopy-beam',
+            moveId: 'nebula-ray',
           },
           {
             level: 175,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'verdant-siphon',
+            moveId: 'pulsar-burst',
           },
           {
             level: 275,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'forest-fury',
+            moveId: 'jetstream-burst',
           },
           {
             level: 373,
@@ -436,7 +436,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'jetstream-burst',
+            moveId: 'nova-collapse',
           },
           {
             level: 460,
@@ -452,31 +452,31 @@ export const FAMILY = defineFamily(
           'eerie-whisper',
           'wisp-bolt',
           'quick-step',
-          'leaf-dart',
+          'gravity-tug',
           'ash-cloud',
           'hot-paw',
           'gale-slice',
           'lingering-dread',
           'rolling-charge',
           'searing-brand',
-          'sap-sip',
+          'whistling-wind',
           'furnace-breath',
           'soul-siphon',
           'echo-burst',
           'blaze-rush',
-          'canopy-beam',
+          'nebula-ray',
           'wraith-raid',
           'magma-surge',
           'bracing-stance',
           'phantom-surge',
-          'verdant-siphon',
+          'pulsar-burst',
           'hollowing-gaze',
           'grand-clamour',
           'pyre-burst',
-          'forest-fury',
+          'jetstream-burst',
           'kiln-crash',
           'sun-call',
-          'jetstream-burst',
+          'nova-collapse',
           'wailing-tide',
         ],
         teachable: ['beam', 'bite', 'contact', 'drain', 'guard', 'powder', 'sound', 'weather'],

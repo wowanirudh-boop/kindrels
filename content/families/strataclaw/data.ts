@@ -94,7 +94,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'mandible-nip',
+            moveId: 'pebble-shot',
           },
           {
             level: 18,
@@ -110,11 +110,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'gear-grind',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
-            moveId: 'rubble-toss',
+            moveId: 'gear-grind',
           },
           {
             level: 50,
@@ -126,19 +126,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'quicksand-trap',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
-          },
-          {
-            level: 88,
             moveId: 'alloy-lash',
           },
           {
+            level: 88,
+            moveId: 'quicksand-trap',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crag-crash',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -158,7 +158,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'shard-scatter',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'monolith-drop',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
@@ -190,23 +190,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'chrysalis-flare',
-          },
-          {
-            level: 373,
-            moveId: 'tectonic-crush',
-          },
-          {
-            level: 400,
-            moveId: 'bracing-stance',
-          },
-          {
-            level: 430,
             moveId: 'coilgun-blast',
           },
           {
+            level: 373,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 400,
+            moveId: 'tectonic-crush',
+          },
+          {
+            level: 430,
+            moveId: 'bracing-stance',
+          },
+          {
             level: 460,
-            moveId: 'hive-onslaught',
+            moveId: 'core-eruption',
           },
         ],
         movePlan: [
@@ -215,35 +215,35 @@ export const FAMILY = defineFamily(
           'mud-fling',
           'shoulder-bump',
           'burnish',
-          'mandible-nip',
+          'pebble-shot',
           'clod-hurl',
           'hold-fast',
           'chime-pulse',
+          'cheap-shot',
           'gear-grind',
-          'rubble-toss',
           'plate-up',
           'rolling-charge',
-          'quicksand-trap',
-          'boulder-roll',
+          'gloom-pulse',
           'alloy-lash',
-          'echo-burst',
+          'quicksand-trap',
+          'crushing-hug',
           'bedrock-pulse',
-          'crag-crash',
+          'ambush-maul',
           'fault-line',
           'magnetic-lance',
-          'shard-scatter',
+          'goad',
           'bulwark-plating',
           'all-in-rush',
           'jagged-ground',
-          'monolith-drop',
+          'eclipse-rend',
           'piston-drive',
           'grand-clamour',
           'anvil-drop',
-          'chrysalis-flare',
+          'coilgun-blast',
+          'grim-reckoning',
           'tectonic-crush',
           'bracing-stance',
-          'coilgun-blast',
-          'hive-onslaught',
+          'core-eruption',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'terrain'],
         evolutions: [],

@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'kindle',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'cinder-flick',
+            moveId: 'mind-prod',
           },
           {
             level: 13,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'leaf-dart',
+            moveId: 'inner-force',
           },
           {
             level: 35,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'hot-paw',
+            moveId: 'sweep-kick',
           },
           {
             level: 50,
@@ -131,11 +131,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'bramble-swipe',
+            moveId: 'calm-focus',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'kinetic-shove',
           },
           {
             level: 100,
@@ -147,19 +147,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'blaze-rush',
-          },
-          {
-            level: 142,
-            moveId: 'canopy-beam',
-          },
-          {
-            level: 158,
             moveId: 'crushing-hug',
           },
           {
+            level: 142,
+            moveId: 'mindfield-weave',
+          },
+          {
+            level: 158,
+            moveId: 'echo-burst',
+          },
+          {
             level: 175,
-            moveId: 'drowsy-pollen',
+            moveId: 'grapple-throw',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'sun-call',
+            moveId: 'clear-mind',
           },
           {
             level: 275,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'ironbark-ram',
+            moveId: 'vanguard-smash',
           },
           {
             level: 373,
@@ -199,52 +199,52 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'forest-fury',
+            moveId: 'mind-tempest',
           },
           {
             level: 430,
-            moveId: 'kiln-crash',
+            moveId: 'grand-clamour',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'second-wind',
           },
         ],
         movePlan: [
           'sly-nip',
-          'kindle',
+          'battle-cry',
           'shoulder-bump',
           'sneer',
-          'cinder-flick',
+          'mind-prod',
           'stare-down',
           'cheap-shot',
           'shade-swipe',
-          'leaf-dart',
+          'inner-force',
           'quick-step',
-          'hot-paw',
+          'sweep-kick',
           'goad',
           'gloom-pulse',
           'rolling-charge',
-          'bramble-swipe',
-          'steady-breath',
+          'calm-focus',
+          'kinetic-shove',
           'ambush-maul',
           'umbral-wave',
-          'blaze-rush',
-          'canopy-beam',
           'crushing-hug',
-          'drowsy-pollen',
+          'mindfield-weave',
+          'echo-burst',
+          'grapple-throw',
           'dark-scheme',
           'eclipse-rend',
           'all-in-rush',
-          'sun-call',
+          'clear-mind',
           'bracing-stance',
           'grim-reckoning',
           'midnight-requiem',
-          'ironbark-ram',
+          'vanguard-smash',
           'titan-press',
-          'forest-fury',
-          'kiln-crash',
+          'mind-tempest',
           'grand-clamour',
+          'second-wind',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'kindle',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'cinder-flick',
+            moveId: 'mind-prod',
           },
           {
             level: 13,
@@ -340,7 +340,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'leaf-dart',
+            moveId: 'inner-force',
           },
           {
             level: 35,
@@ -348,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'hot-paw',
+            moveId: 'sweep-kick',
           },
           {
             level: 50,
@@ -364,11 +364,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'bramble-swipe',
+            moveId: 'calm-focus',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'kinetic-shove',
           },
           {
             level: 100,
@@ -380,19 +380,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'blaze-rush',
-          },
-          {
-            level: 142,
-            moveId: 'canopy-beam',
-          },
-          {
-            level: 158,
             moveId: 'crushing-hug',
           },
           {
+            level: 142,
+            moveId: 'mindfield-weave',
+          },
+          {
+            level: 158,
+            moveId: 'echo-burst',
+          },
+          {
             level: 175,
-            moveId: 'drowsy-pollen',
+            moveId: 'grapple-throw',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'sun-call',
+            moveId: 'clear-mind',
           },
           {
             level: 275,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'ironbark-ram',
+            moveId: 'vanguard-smash',
           },
           {
             level: 373,
@@ -432,52 +432,52 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'forest-fury',
+            moveId: 'mind-tempest',
           },
           {
             level: 430,
-            moveId: 'kiln-crash',
+            moveId: 'grand-clamour',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'second-wind',
           },
         ],
         movePlan: [
           'sly-nip',
-          'kindle',
+          'battle-cry',
           'shoulder-bump',
           'sneer',
-          'cinder-flick',
+          'mind-prod',
           'stare-down',
           'cheap-shot',
           'shade-swipe',
-          'leaf-dart',
+          'inner-force',
           'quick-step',
-          'hot-paw',
+          'sweep-kick',
           'goad',
           'gloom-pulse',
           'rolling-charge',
-          'bramble-swipe',
-          'steady-breath',
+          'calm-focus',
+          'kinetic-shove',
           'ambush-maul',
           'umbral-wave',
-          'blaze-rush',
-          'canopy-beam',
           'crushing-hug',
-          'drowsy-pollen',
+          'mindfield-weave',
+          'echo-burst',
+          'grapple-throw',
           'dark-scheme',
           'eclipse-rend',
           'all-in-rush',
-          'sun-call',
+          'clear-mind',
           'bracing-stance',
           'grim-reckoning',
           'midnight-requiem',
-          'ironbark-ram',
+          'vanguard-smash',
           'titan-press',
-          'forest-fury',
-          'kiln-crash',
+          'mind-tempest',
           'grand-clamour',
+          'second-wind',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound'],
         evolutions: [
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'kindle',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -557,7 +557,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'cinder-flick',
+            moveId: 'mind-prod',
           },
           {
             level: 13,
@@ -573,7 +573,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'leaf-dart',
+            moveId: 'inner-force',
           },
           {
             level: 35,
@@ -581,7 +581,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'hot-paw',
+            moveId: 'sweep-kick',
           },
           {
             level: 50,
@@ -597,11 +597,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'bramble-swipe',
+            moveId: 'calm-focus',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'kinetic-shove',
           },
           {
             level: 100,
@@ -613,19 +613,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'blaze-rush',
-          },
-          {
-            level: 142,
-            moveId: 'canopy-beam',
-          },
-          {
-            level: 158,
             moveId: 'crushing-hug',
           },
           {
+            level: 142,
+            moveId: 'mindfield-weave',
+          },
+          {
+            level: 158,
+            moveId: 'echo-burst',
+          },
+          {
             level: 175,
-            moveId: 'drowsy-pollen',
+            moveId: 'grapple-throw',
           },
           {
             level: 193,
@@ -641,7 +641,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'sun-call',
+            moveId: 'clear-mind',
           },
           {
             level: 275,
@@ -657,7 +657,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'ironbark-ram',
+            moveId: 'vanguard-smash',
           },
           {
             level: 373,
@@ -665,52 +665,52 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'forest-fury',
+            moveId: 'mind-tempest',
           },
           {
             level: 430,
-            moveId: 'kiln-crash',
+            moveId: 'grand-clamour',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'second-wind',
           },
         ],
         movePlan: [
           'sly-nip',
-          'kindle',
+          'battle-cry',
           'shoulder-bump',
           'sneer',
-          'cinder-flick',
+          'mind-prod',
           'stare-down',
           'cheap-shot',
           'shade-swipe',
-          'leaf-dart',
+          'inner-force',
           'quick-step',
-          'hot-paw',
+          'sweep-kick',
           'goad',
           'gloom-pulse',
           'rolling-charge',
-          'bramble-swipe',
-          'steady-breath',
+          'calm-focus',
+          'kinetic-shove',
           'ambush-maul',
           'umbral-wave',
-          'blaze-rush',
-          'canopy-beam',
           'crushing-hug',
-          'drowsy-pollen',
+          'mindfield-weave',
+          'echo-burst',
+          'grapple-throw',
           'dark-scheme',
           'eclipse-rend',
           'all-in-rush',
-          'sun-call',
+          'clear-mind',
           'bracing-stance',
           'grim-reckoning',
           'midnight-requiem',
-          'ironbark-ram',
+          'vanguard-smash',
           'titan-press',
-          'forest-fury',
-          'kiln-crash',
+          'mind-tempest',
           'grand-clamour',
+          'second-wind',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound'],
         evolutions: [],

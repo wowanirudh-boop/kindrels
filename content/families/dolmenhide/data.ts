@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'snap-jab',
+            moveId: 'sly-nip',
           },
           {
             level: 13,
@@ -114,7 +114,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'cheap-shot',
           },
           {
             level: 50,
@@ -130,7 +130,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'gloom-pulse',
           },
           {
             level: 88,
@@ -138,15 +138,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 100,
-            moveId: 'crystal-ray',
-          },
-          {
-            level: 113,
             moveId: 'crag-crash',
           },
           {
+            level: 113,
+            moveId: 'crystal-ray',
+          },
+          {
             level: 127,
-            moveId: 'canopy-beam',
+            moveId: 'guard-breaker',
           },
           {
             level: 142,
@@ -154,11 +154,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'drowsy-pollen',
+            moveId: 'umbral-wave',
           },
           {
             level: 175,
-            moveId: 'echo-burst',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -170,15 +170,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'mountain-breaker',
+            moveId: 'all-in-rush',
           },
           {
             level: 253,
-            moveId: 'second-wind',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
-            moveId: 'all-in-rush',
+            moveId: 'bracing-stance',
           },
           {
             level: 298,
@@ -190,23 +190,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'forest-fury',
+            moveId: 'midnight-requiem',
           },
           {
             level: 373,
-            moveId: 'grand-clamour',
-          },
-          {
-            level: 400,
-            moveId: 'wildwood-rite',
-          },
-          {
-            level: 430,
             moveId: 'titan-press',
           },
           {
+            level: 400,
+            moveId: 'spirit-cannon',
+          },
+          {
+            level: 430,
+            moveId: 'grim-reckoning',
+          },
+          {
             level: 460,
-            moveId: 'ironbark-ram',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
@@ -214,36 +214,36 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'shoulder-bump',
           'granite-set',
-          'snap-jab',
+          'sly-nip',
           'stare-down',
           'geode-glint',
           'rubble-toss',
           'inner-force',
           'quick-step',
-          'sweep-kick',
+          'cheap-shot',
           'shard-scatter',
           'boulder-roll',
           'steady-breath',
-          'rising-knee',
+          'gloom-pulse',
           'rolling-charge',
-          'crystal-ray',
           'crag-crash',
-          'canopy-beam',
+          'crystal-ray',
+          'guard-breaker',
           'crushing-hug',
-          'drowsy-pollen',
-          'echo-burst',
+          'umbral-wave',
+          'goad',
           'sand-call',
           'monolith-drop',
-          'mountain-breaker',
-          'second-wind',
           'all-in-rush',
+          'dark-scheme',
+          'bracing-stance',
           'landslip-barrage',
           'obsidian-ram',
-          'forest-fury',
-          'grand-clamour',
-          'wildwood-rite',
+          'midnight-requiem',
           'titan-press',
-          'ironbark-ram',
+          'spirit-cannon',
+          'grim-reckoning',
+          'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'recoil', 'sound', 'weather'],
         evolutions: [],

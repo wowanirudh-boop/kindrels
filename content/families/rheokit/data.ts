@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'kindle',
+            moveId: 'burnish',
           },
           {
             level: 1,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'current-ram',
+            moveId: 'gear-grind',
           },
           {
             level: 42,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'breaker-slam',
+            moveId: 'alloy-lash',
           },
           {
             level: 88,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'deluge-beam',
+            moveId: 'furnace-breath',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'riptide-rush',
+            moveId: 'piston-drive',
           },
           {
             level: 275,
@@ -191,28 +191,28 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'abyss-geyser',
+            moveId: 'anvil-drop',
           },
           {
             level: 373,
-            moveId: 'tyrant-crush',
-          },
-          {
-            level: 400,
-            moveId: 'bracing-stance',
-          },
-          {
-            level: 430,
             moveId: 'cataclysm-breath',
           },
           {
+            level: 400,
+            moveId: 'tyrant-crush',
+          },
+          {
+            level: 430,
+            moveId: 'bracing-stance',
+          },
+          {
             level: 460,
-            moveId: 'kiln-crash',
+            moveId: 'tempest-arc',
           },
         ],
         movePlan: [
           'scale-swipe',
-          'kindle',
+          'burnish',
           'static-nip',
           'stare-down',
           'cinder-flick',
@@ -220,31 +220,31 @@ export const FAMILY = defineFamily(
           'jolt-dash',
           'quick-step',
           'scaleflare',
-          'current-ram',
+          'gear-grind',
           'tail-sweep',
           'numbing-pulse',
           'rolling-charge',
           'regal-poise',
-          'breaker-slam',
+          'alloy-lash',
           'coil-lash',
           'echo-burst',
           'ancestral-blast',
           'blaze-rush',
           'storm-call',
           'horncrest-charge',
-          'deluge-beam',
+          'furnace-breath',
           'charged-field',
           'all-in-rush',
           'hoard-guard',
-          'riptide-rush',
+          'piston-drive',
           'skyrend-dive',
           'grand-clamour',
           'overload-crash',
-          'abyss-geyser',
+          'anvil-drop',
+          'cataclysm-breath',
           'tyrant-crush',
           'bracing-stance',
-          'cataclysm-breath',
-          'kiln-crash',
+          'tempest-arc',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'powder', 'recoil', 'sound', 'terrain', 'weather'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'kindle',
+            moveId: 'burnish',
           },
           {
             level: 1,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'current-ram',
+            moveId: 'gear-grind',
           },
           {
             level: 42,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'breaker-slam',
+            moveId: 'alloy-lash',
           },
           {
             level: 88,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'deluge-beam',
+            moveId: 'furnace-breath',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'riptide-rush',
+            moveId: 'piston-drive',
           },
           {
             level: 275,
@@ -424,28 +424,28 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'abyss-geyser',
+            moveId: 'anvil-drop',
           },
           {
             level: 373,
-            moveId: 'tyrant-crush',
-          },
-          {
-            level: 400,
-            moveId: 'bracing-stance',
-          },
-          {
-            level: 430,
             moveId: 'cataclysm-breath',
           },
           {
+            level: 400,
+            moveId: 'tyrant-crush',
+          },
+          {
+            level: 430,
+            moveId: 'bracing-stance',
+          },
+          {
             level: 460,
-            moveId: 'kiln-crash',
+            moveId: 'tempest-arc',
           },
         ],
         movePlan: [
           'scale-swipe',
-          'kindle',
+          'burnish',
           'static-nip',
           'stare-down',
           'cinder-flick',
@@ -453,31 +453,31 @@ export const FAMILY = defineFamily(
           'jolt-dash',
           'quick-step',
           'scaleflare',
-          'current-ram',
+          'gear-grind',
           'tail-sweep',
           'numbing-pulse',
           'rolling-charge',
           'regal-poise',
-          'breaker-slam',
+          'alloy-lash',
           'coil-lash',
           'echo-burst',
           'ancestral-blast',
           'blaze-rush',
           'storm-call',
           'horncrest-charge',
-          'deluge-beam',
+          'furnace-breath',
           'charged-field',
           'all-in-rush',
           'hoard-guard',
-          'riptide-rush',
+          'piston-drive',
           'skyrend-dive',
           'grand-clamour',
           'overload-crash',
-          'abyss-geyser',
+          'anvil-drop',
+          'cataclysm-breath',
           'tyrant-crush',
           'bracing-stance',
-          'cataclysm-breath',
-          'kiln-crash',
+          'tempest-arc',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'powder', 'recoil', 'sound', 'terrain', 'weather'],
         evolutions: [
@@ -555,7 +555,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'kindle',
+            moveId: 'burnish',
           },
           {
             level: 1,
@@ -587,7 +587,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'current-ram',
+            moveId: 'gear-grind',
           },
           {
             level: 42,
@@ -607,7 +607,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'breaker-slam',
+            moveId: 'alloy-lash',
           },
           {
             level: 88,
@@ -635,7 +635,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'deluge-beam',
+            moveId: 'furnace-breath',
           },
           {
             level: 193,
@@ -651,7 +651,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'riptide-rush',
+            moveId: 'piston-drive',
           },
           {
             level: 275,
@@ -667,28 +667,28 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'abyss-geyser',
+            moveId: 'anvil-drop',
           },
           {
             level: 373,
-            moveId: 'tyrant-crush',
-          },
-          {
-            level: 400,
-            moveId: 'bracing-stance',
-          },
-          {
-            level: 430,
             moveId: 'cataclysm-breath',
           },
           {
+            level: 400,
+            moveId: 'tyrant-crush',
+          },
+          {
+            level: 430,
+            moveId: 'bracing-stance',
+          },
+          {
             level: 460,
-            moveId: 'kiln-crash',
+            moveId: 'tempest-arc',
           },
         ],
         movePlan: [
           'scale-swipe',
-          'kindle',
+          'burnish',
           'static-nip',
           'stare-down',
           'cinder-flick',
@@ -696,31 +696,31 @@ export const FAMILY = defineFamily(
           'jolt-dash',
           'quick-step',
           'scaleflare',
-          'current-ram',
+          'gear-grind',
           'tail-sweep',
           'numbing-pulse',
           'rolling-charge',
           'regal-poise',
-          'breaker-slam',
+          'alloy-lash',
           'coil-lash',
           'echo-burst',
           'ancestral-blast',
           'blaze-rush',
           'storm-call',
           'horncrest-charge',
-          'deluge-beam',
+          'furnace-breath',
           'charged-field',
           'all-in-rush',
           'hoard-guard',
-          'riptide-rush',
+          'piston-drive',
           'skyrend-dive',
           'grand-clamour',
           'overload-crash',
-          'abyss-geyser',
+          'anvil-drop',
+          'cataclysm-breath',
           'tyrant-crush',
           'bracing-stance',
-          'cataclysm-breath',
-          'kiln-crash',
+          'tempest-arc',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'powder', 'recoil', 'sound', 'terrain', 'weather'],
         evolutions: [],

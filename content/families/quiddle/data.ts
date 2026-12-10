@@ -87,7 +87,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'pebble-shot',
+            moveId: 'snap-jab',
           },
           {
             level: 9,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'spray-shot',
           },
           {
             level: 18,
@@ -107,15 +107,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'geode-glint',
+            moveId: 'current-ram',
           },
           {
             level: 35,
-            moveId: 'rubble-toss',
+            moveId: 'sweep-kick',
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'swoop',
           },
           {
             level: 50,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
@@ -147,15 +147,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crag-crash',
+            moveId: 'guard-breaker',
           },
           {
             level: 142,
-            moveId: 'crystal-ray',
+            moveId: 'deluge-beam',
           },
           {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'talon-dive',
           },
           {
             level: 175,
@@ -175,11 +175,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'monolith-drop',
+            moveId: 'mountain-breaker',
           },
           {
             level: 275,
-            moveId: 'mountain-breaker',
+            moveId: 'riptide-rush',
           },
           {
             level: 298,
@@ -191,15 +191,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'jetstream-burst',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'landslip-barrage',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 400,
-            moveId: 'sand-call',
+            moveId: 'second-wind',
           },
           {
             level: 430,
@@ -214,35 +214,35 @@ export const FAMILY = defineFamily(
           'shoulder-bump',
           'battle-cry',
           'stare-down',
-          'pebble-shot',
-          'breeze-cut',
           'snap-jab',
+          'breeze-cut',
+          'spray-shot',
           'quick-step',
           'hold-fast',
-          'geode-glint',
-          'rubble-toss',
+          'current-ram',
           'sweep-kick',
+          'swoop',
           'steady-breath',
           'rolling-charge',
           'gale-slice',
-          'boulder-roll',
+          'breaker-slam',
           'favouring-wind',
           'crushing-hug',
           'echo-burst',
-          'crag-crash',
-          'crystal-ray',
           'guard-breaker',
+          'deluge-beam',
+          'talon-dive',
           'iron-stance',
           'bracing-stance',
           'all-in-rush',
           'gale-call',
-          'monolith-drop',
           'mountain-breaker',
+          'riptide-rush',
           'grand-clamour',
           'titan-press',
-          'jetstream-burst',
-          'landslip-barrage',
-          'sand-call',
+          'abyss-geyser',
+          'maelstrom-crush',
+          'second-wind',
           'vanguard-smash',
           'zenith-plunge',
         ],
@@ -331,7 +331,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'pebble-shot',
+            moveId: 'snap-jab',
           },
           {
             level: 9,
@@ -339,7 +339,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'spray-shot',
           },
           {
             level: 18,
@@ -351,15 +351,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'geode-glint',
+            moveId: 'current-ram',
           },
           {
             level: 35,
-            moveId: 'rubble-toss',
+            moveId: 'sweep-kick',
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'swoop',
           },
           {
             level: 50,
@@ -375,7 +375,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
@@ -391,15 +391,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crag-crash',
+            moveId: 'guard-breaker',
           },
           {
             level: 142,
-            moveId: 'crystal-ray',
+            moveId: 'deluge-beam',
           },
           {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'talon-dive',
           },
           {
             level: 175,
@@ -419,11 +419,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'monolith-drop',
+            moveId: 'mountain-breaker',
           },
           {
             level: 275,
-            moveId: 'mountain-breaker',
+            moveId: 'riptide-rush',
           },
           {
             level: 298,
@@ -435,15 +435,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'jetstream-burst',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'landslip-barrage',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 400,
-            moveId: 'sand-call',
+            moveId: 'second-wind',
           },
           {
             level: 430,
@@ -458,35 +458,35 @@ export const FAMILY = defineFamily(
           'shoulder-bump',
           'battle-cry',
           'stare-down',
-          'pebble-shot',
-          'breeze-cut',
           'snap-jab',
+          'breeze-cut',
+          'spray-shot',
           'quick-step',
           'hold-fast',
-          'geode-glint',
-          'rubble-toss',
+          'current-ram',
           'sweep-kick',
+          'swoop',
           'steady-breath',
           'rolling-charge',
           'gale-slice',
-          'boulder-roll',
+          'breaker-slam',
           'favouring-wind',
           'crushing-hug',
           'echo-burst',
-          'crag-crash',
-          'crystal-ray',
           'guard-breaker',
+          'deluge-beam',
+          'talon-dive',
           'iron-stance',
           'bracing-stance',
           'all-in-rush',
           'gale-call',
-          'monolith-drop',
           'mountain-breaker',
+          'riptide-rush',
           'grand-clamour',
           'titan-press',
-          'jetstream-burst',
-          'landslip-barrage',
-          'sand-call',
+          'abyss-geyser',
+          'maelstrom-crush',
+          'second-wind',
           'vanguard-smash',
           'zenith-plunge',
         ],
@@ -564,7 +564,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'pebble-shot',
+            moveId: 'snap-jab',
           },
           {
             level: 9,
@@ -572,7 +572,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'spray-shot',
           },
           {
             level: 18,
@@ -584,15 +584,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'geode-glint',
+            moveId: 'current-ram',
           },
           {
             level: 35,
-            moveId: 'rubble-toss',
+            moveId: 'sweep-kick',
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'swoop',
           },
           {
             level: 50,
@@ -608,7 +608,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
@@ -624,15 +624,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crag-crash',
+            moveId: 'guard-breaker',
           },
           {
             level: 142,
-            moveId: 'crystal-ray',
+            moveId: 'deluge-beam',
           },
           {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'talon-dive',
           },
           {
             level: 175,
@@ -652,11 +652,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'monolith-drop',
+            moveId: 'mountain-breaker',
           },
           {
             level: 275,
-            moveId: 'mountain-breaker',
+            moveId: 'riptide-rush',
           },
           {
             level: 298,
@@ -668,15 +668,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'jetstream-burst',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'landslip-barrage',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 400,
-            moveId: 'sand-call',
+            moveId: 'second-wind',
           },
           {
             level: 430,
@@ -691,35 +691,35 @@ export const FAMILY = defineFamily(
           'shoulder-bump',
           'battle-cry',
           'stare-down',
-          'pebble-shot',
-          'breeze-cut',
           'snap-jab',
+          'breeze-cut',
+          'spray-shot',
           'quick-step',
           'hold-fast',
-          'geode-glint',
-          'rubble-toss',
+          'current-ram',
           'sweep-kick',
+          'swoop',
           'steady-breath',
           'rolling-charge',
           'gale-slice',
-          'boulder-roll',
+          'breaker-slam',
           'favouring-wind',
           'crushing-hug',
           'echo-burst',
-          'crag-crash',
-          'crystal-ray',
           'guard-breaker',
+          'deluge-beam',
+          'talon-dive',
           'iron-stance',
           'bracing-stance',
           'all-in-rush',
           'gale-call',
-          'monolith-drop',
           'mountain-breaker',
+          'riptide-rush',
           'grand-clamour',
           'titan-press',
-          'jetstream-burst',
-          'landslip-barrage',
-          'sand-call',
+          'abyss-geyser',
+          'maelstrom-crush',
+          'second-wind',
           'vanguard-smash',
           'zenith-plunge',
         ],

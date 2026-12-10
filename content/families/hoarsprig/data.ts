@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'sweep-kick',
+            moveId: 'rubble-toss',
           },
           {
             level: 35,
@@ -135,7 +135,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'boulder-roll',
           },
           {
             level: 100,
@@ -151,11 +151,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'echo-burst',
+            moveId: 'crag-crash',
           },
           {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'echo-burst',
           },
           {
             level: 175,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'monolith-drop',
           },
           {
             level: 275,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'vanguard-smash',
+            moveId: 'landslip-barrage',
           },
           {
             level: 373,
@@ -212,35 +212,35 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'frost-nip',
-          'battle-cry',
+          'buffeting-wind',
           'shoulder-bump',
           'biting-chill',
           'breeze-cut',
           'stare-down',
           'glacier-glide',
           'rime-dart',
-          'sweep-kick',
+          'rubble-toss',
           'quick-step',
           'swoop',
           'frost-armour',
           'snow-song',
           'rolling-charge',
           'gale-slice',
-          'rising-knee',
+          'boulder-roll',
           'permafrost-maul',
           'frost-lance',
           'crushing-hug',
+          'crag-crash',
           'echo-burst',
-          'guard-breaker',
           'favouring-wind',
           'crystal-ward',
           'cold-snap',
           'all-in-rush',
-          'mountain-breaker',
+          'monolith-drop',
           'bracing-stance',
           'glacier-drop',
           'whiteout',
-          'vanguard-smash',
+          'landslip-barrage',
           'titan-press',
           'gale-call',
           'zenith-plunge',
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -340,7 +340,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'sweep-kick',
+            moveId: 'rubble-toss',
           },
           {
             level: 35,
@@ -368,7 +368,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'boulder-roll',
           },
           {
             level: 100,
@@ -384,11 +384,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'echo-burst',
+            moveId: 'crag-crash',
           },
           {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'echo-burst',
           },
           {
             level: 175,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'monolith-drop',
           },
           {
             level: 275,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'vanguard-smash',
+            moveId: 'landslip-barrage',
           },
           {
             level: 373,
@@ -445,35 +445,35 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'frost-nip',
-          'battle-cry',
+          'buffeting-wind',
           'shoulder-bump',
           'biting-chill',
           'breeze-cut',
           'stare-down',
           'glacier-glide',
           'rime-dart',
-          'sweep-kick',
+          'rubble-toss',
           'quick-step',
           'swoop',
           'frost-armour',
           'snow-song',
           'rolling-charge',
           'gale-slice',
-          'rising-knee',
+          'boulder-roll',
           'permafrost-maul',
           'frost-lance',
           'crushing-hug',
+          'crag-crash',
           'echo-burst',
-          'guard-breaker',
           'favouring-wind',
           'crystal-ward',
           'cold-snap',
           'all-in-rush',
-          'mountain-breaker',
+          'monolith-drop',
           'bracing-stance',
           'glacier-drop',
           'whiteout',
-          'vanguard-smash',
+          'landslip-barrage',
           'titan-press',
           'gale-call',
           'zenith-plunge',

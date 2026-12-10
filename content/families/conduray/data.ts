@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'mud-fling',
+            moveId: 'cinder-flick',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'snap-jab',
+            moveId: 'rivet-tap',
           },
           {
             level: 13,
@@ -102,7 +102,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'dust-spiral',
+            moveId: 'chime-pulse',
           },
           {
             level: 29,
@@ -114,7 +114,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'inner-force',
+            moveId: 'ash-cloud',
           },
           {
             level: 50,
@@ -130,11 +130,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'iron-stance',
+            moveId: 'plate-up',
           },
           {
             level: 88,
-            moveId: 'quicksand-trap',
+            moveId: 'rolling-charge',
           },
           {
             level: 100,
@@ -146,19 +146,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'echo-burst',
+            moveId: 'furnace-breath',
           },
           {
             level: 142,
-            moveId: 'bedrock-pulse',
+            moveId: 'echo-burst',
           },
           {
             level: 158,
-            moveId: 'crushing-hug',
+            moveId: 'magnetic-lance',
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'blaze-rush',
           },
           {
             level: 193,
@@ -170,11 +170,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'bracing-stance',
+            moveId: 'magma-surge',
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'bracing-stance',
           },
           {
             level: 275,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'coilgun-blast',
           },
           {
             level: 373,
@@ -198,11 +198,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'pyre-burst',
           },
           {
             level: 430,
-            moveId: 'second-wind',
+            moveId: 'bulwark-plating',
           },
           {
             level: 460,
@@ -211,38 +211,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'static-hum',
-          'mud-fling',
+          'cinder-flick',
           'static-nip',
           'stare-down',
-          'snap-jab',
+          'rivet-tap',
           'shoulder-bump',
           'spark-arc',
-          'dust-spiral',
+          'chime-pulse',
           'jolt-dash',
           'hold-fast',
-          'inner-force',
+          'ash-cloud',
           'numbing-pulse',
           'coil-lash',
           'steady-breath',
-          'iron-stance',
-          'quicksand-trap',
+          'plate-up',
+          'rolling-charge',
           'arc-lance',
           'storm-call',
+          'furnace-breath',
           'echo-burst',
-          'bedrock-pulse',
-          'crushing-hug',
-          'fault-line',
+          'magnetic-lance',
+          'blaze-rush',
           'charged-field',
           'surge-ram',
+          'magma-surge',
           'bracing-stance',
-          'jagged-ground',
           'all-in-rush',
           'tempest-arc',
           'overload-crash',
-          'core-eruption',
+          'coilgun-blast',
           'grand-clamour',
-          'spirit-cannon',
-          'second-wind',
+          'pyre-burst',
+          'bulwark-plating',
           'titan-press',
         ],
         teachable: ['beam', 'contact', 'guard', 'terrain'],

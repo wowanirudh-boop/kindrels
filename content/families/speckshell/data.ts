@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'buffeting-wind',
+            moveId: 'burnish',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'breeze-cut',
+            moveId: 'pebble-shot',
           },
           {
             level: 13,
@@ -107,35 +107,35 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'dust-spiral',
+            moveId: 'chime-pulse',
           },
           {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'geode-glint',
           },
           {
             level: 42,
-            moveId: 'whistling-wind',
+            moveId: 'hold-fast',
           },
           {
             level: 50,
-            moveId: 'ecliptic-swing',
-          },
-          {
-            level: 58,
             moveId: 'star-alignment',
           },
           {
+            level: 58,
+            moveId: 'ecliptic-swing',
+          },
+          {
             level: 67,
-            moveId: 'gale-slice',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
-            moveId: 'rolling-charge',
+            moveId: 'boulder-roll',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'plate-up',
           },
           {
             level: 100,
@@ -147,19 +147,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
-          },
-          {
-            level: 142,
             moveId: 'echo-burst',
           },
           {
+            level: 142,
+            moveId: 'crystal-ray',
+          },
+          {
             level: 158,
-            moveId: 'vortex-lance',
+            moveId: 'magnetic-lance',
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'crushing-hug',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'gale-call',
+            moveId: 'bulwark-plating',
           },
           {
             level: 275,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'coilgun-blast',
           },
           {
             level: 373,
@@ -199,52 +199,52 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'jetstream-burst',
+            moveId: 'sand-call',
           },
           {
             level: 430,
-            moveId: 'jagged-ground',
+            moveId: 'titan-press',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'anvil-drop',
           },
         ],
         movePlan: [
           'stardust-flick',
-          'buffeting-wind',
+          'burnish',
           'shoulder-bump',
           'orbit-shift',
-          'breeze-cut',
+          'pebble-shot',
           'stare-down',
           'gravity-tug',
           'starshard-toss',
-          'dust-spiral',
+          'chime-pulse',
+          'geode-glint',
           'hold-fast',
-          'whistling-wind',
-          'ecliptic-swing',
           'star-alignment',
-          'gale-slice',
-          'rolling-charge',
+          'ecliptic-swing',
           'steady-breath',
+          'boulder-roll',
+          'plate-up',
           'nebula-ray',
           'bolide-crash',
-          'bedrock-pulse',
           'echo-burst',
-          'vortex-lance',
-          'fault-line',
+          'crystal-ray',
+          'magnetic-lance',
+          'crushing-hug',
           'pulsar-burst',
           'starfall-rite',
           'bracing-stance',
-          'gale-call',
+          'bulwark-plating',
           'all-in-rush',
           'nova-collapse',
           'singularity-crush',
-          'core-eruption',
+          'coilgun-blast',
           'grand-clamour',
-          'jetstream-burst',
-          'jagged-ground',
+          'sand-call',
           'titan-press',
+          'anvil-drop',
         ],
         teachable: ['beam', 'charge', 'contact', 'guard', 'recoil', 'weather'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'buffeting-wind',
+            moveId: 'burnish',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'breeze-cut',
+            moveId: 'pebble-shot',
           },
           {
             level: 13,
@@ -340,35 +340,35 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'dust-spiral',
+            moveId: 'chime-pulse',
           },
           {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'geode-glint',
           },
           {
             level: 42,
-            moveId: 'whistling-wind',
+            moveId: 'hold-fast',
           },
           {
             level: 50,
-            moveId: 'ecliptic-swing',
-          },
-          {
-            level: 58,
             moveId: 'star-alignment',
           },
           {
+            level: 58,
+            moveId: 'ecliptic-swing',
+          },
+          {
             level: 67,
-            moveId: 'gale-slice',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
-            moveId: 'rolling-charge',
+            moveId: 'boulder-roll',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'plate-up',
           },
           {
             level: 100,
@@ -380,19 +380,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
-          },
-          {
-            level: 142,
             moveId: 'echo-burst',
           },
           {
+            level: 142,
+            moveId: 'crystal-ray',
+          },
+          {
             level: 158,
-            moveId: 'vortex-lance',
+            moveId: 'magnetic-lance',
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'crushing-hug',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'gale-call',
+            moveId: 'bulwark-plating',
           },
           {
             level: 275,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'coilgun-blast',
           },
           {
             level: 373,
@@ -432,52 +432,52 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'jetstream-burst',
+            moveId: 'sand-call',
           },
           {
             level: 430,
-            moveId: 'jagged-ground',
+            moveId: 'titan-press',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'anvil-drop',
           },
         ],
         movePlan: [
           'stardust-flick',
-          'buffeting-wind',
+          'burnish',
           'shoulder-bump',
           'orbit-shift',
-          'breeze-cut',
+          'pebble-shot',
           'stare-down',
           'gravity-tug',
           'starshard-toss',
-          'dust-spiral',
+          'chime-pulse',
+          'geode-glint',
           'hold-fast',
-          'whistling-wind',
-          'ecliptic-swing',
           'star-alignment',
-          'gale-slice',
-          'rolling-charge',
+          'ecliptic-swing',
           'steady-breath',
+          'boulder-roll',
+          'plate-up',
           'nebula-ray',
           'bolide-crash',
-          'bedrock-pulse',
           'echo-burst',
-          'vortex-lance',
-          'fault-line',
+          'crystal-ray',
+          'magnetic-lance',
+          'crushing-hug',
           'pulsar-burst',
           'starfall-rite',
           'bracing-stance',
-          'gale-call',
+          'bulwark-plating',
           'all-in-rush',
           'nova-collapse',
           'singularity-crush',
-          'core-eruption',
+          'coilgun-blast',
           'grand-clamour',
-          'jetstream-burst',
-          'jagged-ground',
+          'sand-call',
           'titan-press',
+          'anvil-drop',
         ],
         teachable: ['beam', 'charge', 'contact', 'guard', 'recoil', 'weather'],
         evolutions: [],

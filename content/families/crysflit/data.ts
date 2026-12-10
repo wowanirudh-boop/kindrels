@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 18,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'chime-pulse',
           },
           {
             level: 35,
@@ -155,7 +155,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'vortex-lance',
+            moveId: 'magnetic-lance',
           },
           {
             level: 175,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'gale-call',
+            moveId: 'vortex-lance',
           },
           {
             level: 275,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'jetstream-burst',
+            moveId: 'coilgun-blast',
           },
           {
             level: 373,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'spirit-cannon',
+            moveId: 'jetstream-burst',
           },
           {
             level: 460,
@@ -216,10 +216,10 @@ export const FAMILY = defineFamily(
           'frost-nip',
           'stare-down',
           'static-nip',
-          'battle-cry',
+          'buffeting-wind',
           'rime-dart',
           'spark-arc',
-          'inner-force',
+          'chime-pulse',
           'hold-fast',
           'glacier-glide',
           'gale-slice',
@@ -231,19 +231,19 @@ export const FAMILY = defineFamily(
           'frost-lance',
           'echo-burst',
           'storm-call',
-          'vortex-lance',
+          'magnetic-lance',
           'crushing-hug',
           'cold-snap',
           'charged-field',
           'surge-ram',
-          'gale-call',
+          'vortex-lance',
           'crystal-ward',
           'grand-clamour',
           'tempest-arc',
-          'jetstream-burst',
+          'coilgun-blast',
           'whiteout',
           'glacier-drop',
-          'spirit-cannon',
+          'jetstream-burst',
           'titan-press',
         ],
         teachable: [
@@ -339,7 +339,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 18,
@@ -351,7 +351,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'chime-pulse',
           },
           {
             level: 35,
@@ -399,7 +399,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'vortex-lance',
+            moveId: 'magnetic-lance',
           },
           {
             level: 175,
@@ -419,7 +419,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'gale-call',
+            moveId: 'vortex-lance',
           },
           {
             level: 275,
@@ -435,7 +435,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'jetstream-burst',
+            moveId: 'coilgun-blast',
           },
           {
             level: 373,
@@ -447,7 +447,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'spirit-cannon',
+            moveId: 'jetstream-burst',
           },
           {
             level: 460,
@@ -460,10 +460,10 @@ export const FAMILY = defineFamily(
           'frost-nip',
           'stare-down',
           'static-nip',
-          'battle-cry',
+          'buffeting-wind',
           'rime-dart',
           'spark-arc',
-          'inner-force',
+          'chime-pulse',
           'hold-fast',
           'glacier-glide',
           'gale-slice',
@@ -475,19 +475,19 @@ export const FAMILY = defineFamily(
           'frost-lance',
           'echo-burst',
           'storm-call',
-          'vortex-lance',
+          'magnetic-lance',
           'crushing-hug',
           'cold-snap',
           'charged-field',
           'surge-ram',
-          'gale-call',
+          'vortex-lance',
           'crystal-ward',
           'grand-clamour',
           'tempest-arc',
-          'jetstream-burst',
+          'coilgun-blast',
           'whiteout',
           'glacier-drop',
-          'spirit-cannon',
+          'jetstream-burst',
           'titan-press',
         ],
         teachable: [

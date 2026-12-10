@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'sly-nip',
+            moveId: 'pebble-shot',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'glimmer',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -103,11 +103,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'quick-step',
+            moveId: 'hold-fast',
           },
           {
             level: 29,
-            moveId: 'ash-cloud',
+            moveId: 'undertow',
           },
           {
             level: 35,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'silver-mist',
+            moveId: 'crag-crash',
           },
           {
             level: 142,
@@ -155,11 +155,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'fin-blade',
+            moveId: 'furnace-breath',
           },
           {
             level: 175,
-            moveId: 'dawn-ray',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'daystar-smite',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'grim-reckoning',
+            moveId: 'landslip-barrage',
           },
           {
             level: 460,
@@ -212,14 +212,14 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'kindle',
-          'sly-nip',
+          'pebble-shot',
           'cinder-flick',
           'shoulder-bump',
           'tide-pull',
-          'glimmer',
+          'sly-nip',
           'current-ram',
-          'quick-step',
-          'ash-cloud',
+          'hold-fast',
+          'undertow',
           'cheap-shot',
           'hot-paw',
           'rain-chant',
@@ -229,10 +229,10 @@ export const FAMILY = defineFamily(
           'searing-brand',
           'crushing-hug',
           'deluge-beam',
-          'silver-mist',
+          'crag-crash',
           'blaze-rush',
-          'fin-blade',
-          'dawn-ray',
+          'furnace-breath',
+          'goad',
           'sun-call',
           'all-in-rush',
           'riptide-rush',
@@ -241,9 +241,9 @@ export const FAMILY = defineFamily(
           'titan-press',
           'kiln-crash',
           'abyss-geyser',
-          'daystar-smite',
-          'tidal-mend',
           'grim-reckoning',
+          'tidal-mend',
+          'landslip-barrage',
           'maelstrom-crush',
         ],
         teachable: ['bite', 'contact', 'guard', 'heal', 'sound', 'weather'],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'sly-nip',
+            moveId: 'pebble-shot',
           },
           {
             level: 1,
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'glimmer',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -336,11 +336,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'quick-step',
+            moveId: 'hold-fast',
           },
           {
             level: 29,
-            moveId: 'ash-cloud',
+            moveId: 'undertow',
           },
           {
             level: 35,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'silver-mist',
+            moveId: 'crag-crash',
           },
           {
             level: 142,
@@ -388,11 +388,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'fin-blade',
+            moveId: 'furnace-breath',
           },
           {
             level: 175,
-            moveId: 'dawn-ray',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'daystar-smite',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -436,7 +436,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'grim-reckoning',
+            moveId: 'landslip-barrage',
           },
           {
             level: 460,
@@ -445,14 +445,14 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'kindle',
-          'sly-nip',
+          'pebble-shot',
           'cinder-flick',
           'shoulder-bump',
           'tide-pull',
-          'glimmer',
+          'sly-nip',
           'current-ram',
-          'quick-step',
-          'ash-cloud',
+          'hold-fast',
+          'undertow',
           'cheap-shot',
           'hot-paw',
           'rain-chant',
@@ -462,10 +462,10 @@ export const FAMILY = defineFamily(
           'searing-brand',
           'crushing-hug',
           'deluge-beam',
-          'silver-mist',
+          'crag-crash',
           'blaze-rush',
-          'fin-blade',
-          'dawn-ray',
+          'furnace-breath',
+          'goad',
           'sun-call',
           'all-in-rush',
           'riptide-rush',
@@ -474,9 +474,9 @@ export const FAMILY = defineFamily(
           'titan-press',
           'kiln-crash',
           'abyss-geyser',
-          'daystar-smite',
-          'tidal-mend',
           'grim-reckoning',
+          'tidal-mend',
+          'landslip-barrage',
           'maelstrom-crush',
         ],
         teachable: ['bite', 'contact', 'guard', 'heal', 'sound', 'weather'],
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'sly-nip',
+            moveId: 'pebble-shot',
           },
           {
             level: 1,
@@ -561,7 +561,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'glimmer',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -569,11 +569,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'quick-step',
+            moveId: 'hold-fast',
           },
           {
             level: 29,
-            moveId: 'ash-cloud',
+            moveId: 'undertow',
           },
           {
             level: 35,
@@ -613,7 +613,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'silver-mist',
+            moveId: 'crag-crash',
           },
           {
             level: 142,
@@ -621,11 +621,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'fin-blade',
+            moveId: 'furnace-breath',
           },
           {
             level: 175,
-            moveId: 'dawn-ray',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -661,7 +661,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'daystar-smite',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -669,7 +669,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'grim-reckoning',
+            moveId: 'landslip-barrage',
           },
           {
             level: 460,
@@ -678,14 +678,14 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'kindle',
-          'sly-nip',
+          'pebble-shot',
           'cinder-flick',
           'shoulder-bump',
           'tide-pull',
-          'glimmer',
+          'sly-nip',
           'current-ram',
-          'quick-step',
-          'ash-cloud',
+          'hold-fast',
+          'undertow',
           'cheap-shot',
           'hot-paw',
           'rain-chant',
@@ -695,10 +695,10 @@ export const FAMILY = defineFamily(
           'searing-brand',
           'crushing-hug',
           'deluge-beam',
-          'silver-mist',
+          'crag-crash',
           'blaze-rush',
-          'fin-blade',
-          'dawn-ray',
+          'furnace-breath',
+          'goad',
           'sun-call',
           'all-in-rush',
           'riptide-rush',
@@ -707,9 +707,9 @@ export const FAMILY = defineFamily(
           'titan-press',
           'kiln-crash',
           'abyss-geyser',
-          'daystar-smite',
-          'tidal-mend',
           'grim-reckoning',
+          'tidal-mend',
+          'landslip-barrage',
           'maelstrom-crush',
         ],
         teachable: ['bite', 'contact', 'guard', 'heal', 'sound', 'weather'],

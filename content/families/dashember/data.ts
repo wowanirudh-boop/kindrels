@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'gentle-glow',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'silver-mist',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -155,11 +155,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 175,
-            moveId: 'dawn-ray',
+            moveId: 'guard-breaker',
           },
           {
             level: 193,
@@ -167,7 +167,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'all-in-rush',
+            moveId: 'bracing-stance',
           },
           {
             level: 232,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'daystar-smite',
+            moveId: 'core-eruption',
           },
           {
             level: 373,
-            moveId: 'pyre-burst',
+            moveId: 'vanguard-smash',
           },
           {
             level: 400,
@@ -207,12 +207,12 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'vanguard-smash',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
           'snap-jab',
-          'gentle-glow',
+          'dig-in',
           'cinder-flick',
           'shoulder-bump',
           'battle-cry',
@@ -229,22 +229,22 @@ export const FAMILY = defineFamily(
           'searing-brand',
           'crushing-hug',
           'furnace-breath',
-          'silver-mist',
+          'ambush-maul',
           'blaze-rush',
+          'bedrock-pulse',
           'guard-breaker',
-          'dawn-ray',
           'second-wind',
-          'all-in-rush',
+          'bracing-stance',
           'mountain-breaker',
           'dark-scheme',
           'magma-surge',
           'titan-press',
           'kiln-crash',
-          'daystar-smite',
-          'pyre-burst',
+          'core-eruption',
+          'vanguard-smash',
           'sun-call',
           'grim-reckoning',
-          'vanguard-smash',
+          'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'sound', 'weather'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'gentle-glow',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'silver-mist',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -388,11 +388,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'grapple-throw',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 175,
-            moveId: 'dawn-ray',
+            moveId: 'grapple-throw',
           },
           {
             level: 193,
@@ -400,7 +400,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'all-in-rush',
+            moveId: 'bracing-stance',
           },
           {
             level: 232,
@@ -424,11 +424,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'daystar-smite',
+            moveId: 'core-eruption',
           },
           {
             level: 373,
-            moveId: 'pyre-burst',
+            moveId: 'vanguard-smash',
           },
           {
             level: 400,
@@ -440,12 +440,12 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'vanguard-smash',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
           'snap-jab',
-          'gentle-glow',
+          'dig-in',
           'cinder-flick',
           'shoulder-bump',
           'battle-cry',
@@ -462,22 +462,22 @@ export const FAMILY = defineFamily(
           'searing-brand',
           'crushing-hug',
           'furnace-breath',
-          'silver-mist',
+          'ambush-maul',
           'blaze-rush',
+          'bedrock-pulse',
           'grapple-throw',
-          'dawn-ray',
           'second-wind',
-          'all-in-rush',
+          'bracing-stance',
           'mountain-breaker',
           'dark-scheme',
           'magma-surge',
           'titan-press',
           'kiln-crash',
-          'daystar-smite',
-          'pyre-burst',
+          'core-eruption',
+          'vanguard-smash',
           'sun-call',
           'grim-reckoning',
-          'vanguard-smash',
+          'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'sound', 'weather'],
         evolutions: [],

@@ -79,23 +79,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'sly-nip',
+            moveId: 'mind-prod',
           },
           {
             level: 1,
-            moveId: 'static-hum',
-          },
-          {
-            level: 5,
-            moveId: 'shoulder-bump',
-          },
-          {
-            level: 9,
             moveId: 'spectral-tap',
           },
           {
+            level: 5,
+            moveId: 'stare-down',
+          },
+          {
+            level: 9,
+            moveId: 'static-nip',
+          },
+          {
             level: 13,
-            moveId: 'battle-cry',
+            moveId: 'dim-thoughts',
           },
           {
             level: 18,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'thought-lance',
           },
           {
             level: 35,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'fade-out',
+            moveId: 'jolt-dash',
           },
           {
             level: 50,
@@ -135,23 +135,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'jolt-dash',
+            moveId: 'kinetic-shove',
           },
           {
             level: 100,
-            moveId: 'echo-burst',
-          },
-          {
-            level: 113,
             moveId: 'arc-lance',
           },
           {
+            level: 113,
+            moveId: 'soul-siphon',
+          },
+          {
             level: 127,
-            moveId: 'umbral-wave',
+            moveId: 'echo-burst',
           },
           {
             level: 142,
-            moveId: 'soul-siphon',
+            moveId: 'mind-spike',
           },
           {
             level: 158,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'wraith-raid',
           },
           {
             level: 193,
@@ -171,15 +171,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'surge-ram',
+            moveId: 'umbral-wave',
           },
           {
             level: 253,
-            moveId: 'dark-scheme',
+            moveId: 'charged-field',
           },
           {
             level: 275,
-            moveId: 'charged-field',
+            moveId: 'surge-ram',
           },
           {
             level: 298,
@@ -199,7 +199,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'mind-tempest',
           },
           {
             level: 430,
@@ -207,44 +207,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'hollowing-gaze',
           },
         ],
         movePlan: [
           'eerie-whisper',
-          'sly-nip',
-          'static-hum',
-          'shoulder-bump',
+          'mind-prod',
           'spectral-tap',
-          'battle-cry',
+          'stare-down',
+          'static-nip',
+          'dim-thoughts',
           'spark-arc',
           'wisp-bolt',
-          'inner-force',
+          'thought-lance',
           'hold-fast',
-          'fade-out',
+          'jolt-dash',
           'gloom-pulse',
           'lingering-dread',
           'rolling-charge',
           'numbing-pulse',
-          'jolt-dash',
-          'echo-burst',
+          'kinetic-shove',
           'arc-lance',
-          'umbral-wave',
           'soul-siphon',
+          'echo-burst',
+          'mind-spike',
           'storm-call',
-          'guard-breaker',
+          'wraith-raid',
           'phantom-surge',
           'bracing-stance',
-          'surge-ram',
-          'dark-scheme',
+          'umbral-wave',
           'charged-field',
+          'surge-ram',
           'grand-clamour',
           'tempest-arc',
           'midnight-requiem',
           'wailing-tide',
-          'spirit-cannon',
+          'mind-tempest',
           'overload-crash',
-          'titan-press',
+          'hollowing-gaze',
         ],
         teachable: ['beam', 'contact', 'drain', 'guard', 'terrain'],
         evolutions: [
@@ -322,23 +322,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'sly-nip',
+            moveId: 'mind-prod',
           },
           {
             level: 1,
-            moveId: 'static-hum',
-          },
-          {
-            level: 5,
-            moveId: 'shoulder-bump',
-          },
-          {
-            level: 9,
             moveId: 'spectral-tap',
           },
           {
+            level: 5,
+            moveId: 'stare-down',
+          },
+          {
+            level: 9,
+            moveId: 'static-nip',
+          },
+          {
             level: 13,
-            moveId: 'battle-cry',
+            moveId: 'dim-thoughts',
           },
           {
             level: 18,
@@ -350,7 +350,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'thought-lance',
           },
           {
             level: 35,
@@ -358,7 +358,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'fade-out',
+            moveId: 'jolt-dash',
           },
           {
             level: 50,
@@ -378,23 +378,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'jolt-dash',
+            moveId: 'kinetic-shove',
           },
           {
             level: 100,
-            moveId: 'echo-burst',
-          },
-          {
-            level: 113,
             moveId: 'arc-lance',
           },
           {
+            level: 113,
+            moveId: 'soul-siphon',
+          },
+          {
             level: 127,
-            moveId: 'umbral-wave',
+            moveId: 'echo-burst',
           },
           {
             level: 142,
-            moveId: 'soul-siphon',
+            moveId: 'mind-spike',
           },
           {
             level: 158,
@@ -402,7 +402,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'wraith-raid',
           },
           {
             level: 193,
@@ -414,15 +414,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'surge-ram',
+            moveId: 'umbral-wave',
           },
           {
             level: 253,
-            moveId: 'dark-scheme',
+            moveId: 'charged-field',
           },
           {
             level: 275,
-            moveId: 'charged-field',
+            moveId: 'surge-ram',
           },
           {
             level: 298,
@@ -442,7 +442,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'mind-tempest',
           },
           {
             level: 430,
@@ -450,44 +450,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'hollowing-gaze',
           },
         ],
         movePlan: [
           'eerie-whisper',
-          'sly-nip',
-          'static-hum',
-          'shoulder-bump',
+          'mind-prod',
           'spectral-tap',
-          'battle-cry',
+          'stare-down',
+          'static-nip',
+          'dim-thoughts',
           'spark-arc',
           'wisp-bolt',
-          'inner-force',
+          'thought-lance',
           'hold-fast',
-          'fade-out',
+          'jolt-dash',
           'gloom-pulse',
           'lingering-dread',
           'rolling-charge',
           'numbing-pulse',
-          'jolt-dash',
-          'echo-burst',
+          'kinetic-shove',
           'arc-lance',
-          'umbral-wave',
           'soul-siphon',
+          'echo-burst',
+          'mind-spike',
           'storm-call',
-          'guard-breaker',
+          'wraith-raid',
           'phantom-surge',
           'bracing-stance',
-          'surge-ram',
-          'dark-scheme',
+          'umbral-wave',
           'charged-field',
+          'surge-ram',
           'grand-clamour',
           'tempest-arc',
           'midnight-requiem',
           'wailing-tide',
-          'spirit-cannon',
+          'mind-tempest',
           'overload-crash',
-          'titan-press',
+          'hollowing-gaze',
         ],
         teachable: ['beam', 'contact', 'drain', 'guard', 'terrain'],
         evolutions: [],
@@ -577,7 +577,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'spark-arc',
+            moveId: 'wisp-bolt',
           },
           {
             level: 35,
@@ -613,7 +613,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'arc-lance',
+            moveId: 'soul-siphon',
           },
           {
             level: 127,
@@ -625,7 +625,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'storm-call',
+            moveId: 'lingering-dread',
           },
           {
             level: 175,
@@ -641,15 +641,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'bracing-stance',
+            moveId: 'phantom-surge',
           },
           {
             level: 253,
-            moveId: 'charged-field',
+            moveId: 'bracing-stance',
           },
           {
             level: 275,
-            moveId: 'all-in-rush',
+            moveId: 'hollowing-gaze',
           },
           {
             level: 298,
@@ -661,23 +661,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'spirit-cannon',
-          },
-          {
-            level: 373,
             moveId: 'grand-clamour',
           },
           {
+            level: 373,
+            moveId: 'spirit-cannon',
+          },
+          {
             level: 400,
-            moveId: 'tempest-arc',
+            moveId: 'wailing-tide',
           },
           {
             level: 430,
-            moveId: 'second-wind',
+            moveId: 'titan-press',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'second-wind',
           },
         ],
         movePlan: [
@@ -689,7 +689,7 @@ export const FAMILY = defineFamily(
           'shoulder-bump',
           'inner-force',
           'cheap-shot',
-          'spark-arc',
+          'wisp-bolt',
           'shade-swipe',
           'hold-fast',
           'gloom-pulse',
@@ -698,23 +698,23 @@ export const FAMILY = defineFamily(
           'iron-stance',
           'rolling-charge',
           'umbral-wave',
-          'arc-lance',
+          'soul-siphon',
           'ambush-maul',
           'echo-burst',
-          'storm-call',
+          'lingering-dread',
           'guard-breaker',
           'dark-scheme',
           'eclipse-rend',
+          'phantom-surge',
           'bracing-stance',
-          'charged-field',
-          'all-in-rush',
+          'hollowing-gaze',
           'midnight-requiem',
           'grim-reckoning',
-          'spirit-cannon',
           'grand-clamour',
-          'tempest-arc',
-          'second-wind',
+          'spirit-cannon',
+          'wailing-tide',
           'titan-press',
+          'second-wind',
         ],
         teachable: ['beam', 'contact', 'drain', 'guard', 'interrupt'],
         evolutions: [],

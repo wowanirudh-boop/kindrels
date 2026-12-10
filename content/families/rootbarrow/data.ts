@@ -78,19 +78,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'shoulder-bump',
+            moveId: 'snap-jab',
           },
           {
             level: 1,
-            moveId: 'breeze-cut',
-          },
-          {
-            level: 5,
             moveId: 'mud-fling',
           },
           {
+            level: 5,
+            moveId: 'shoulder-bump',
+          },
+          {
             level: 9,
-            moveId: 'buffeting-wind',
+            moveId: 'battle-cry',
           },
           {
             level: 13,
@@ -106,7 +106,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'current-ram',
+            moveId: 'sweep-kick',
           },
           {
             level: 35,
@@ -114,7 +114,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'swoop',
+            moveId: 'inner-force',
           },
           {
             level: 50,
@@ -130,7 +130,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'breaker-slam',
+            moveId: 'bramble-swipe',
           },
           {
             level: 88,
@@ -146,27 +146,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'deluge-beam',
+            moveId: 'guard-breaker',
           },
           {
             level: 142,
-            moveId: 'crushing-hug',
+            moveId: 'canopy-beam',
           },
           {
             level: 158,
-            moveId: 'favouring-wind',
+            moveId: 'crushing-hug',
           },
           {
             level: 175,
-            moveId: 'vortex-lance',
+            moveId: 'drowsy-pollen',
           },
           {
             level: 193,
-            moveId: 'tremor-stomp',
+            moveId: 'jagged-ground',
           },
           {
             level: 212,
-            moveId: 'jagged-ground',
+            moveId: 'tremor-stomp',
           },
           {
             level: 232,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'riptide-rush',
+            moveId: 'second-wind',
           },
           {
             level: 275,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'maelstrom-crush',
+            moveId: 'ironbark-ram',
           },
           {
             level: 373,
@@ -198,11 +198,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'gale-call',
+            moveId: 'forest-fury',
           },
           {
             level: 430,
-            moveId: 'zenith-plunge',
+            moveId: 'vanguard-smash',
           },
           {
             level: 460,
@@ -211,38 +211,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'dig-in',
-          'shoulder-bump',
-          'breeze-cut',
+          'snap-jab',
           'mud-fling',
-          'buffeting-wind',
+          'shoulder-bump',
+          'battle-cry',
           'stare-down',
           'clod-hurl',
           'dust-spiral',
-          'current-ram',
+          'sweep-kick',
           'quick-step',
-          'swoop',
+          'inner-force',
           'furrow-charge',
           'quicksand-trap',
           'rolling-charge',
-          'breaker-slam',
+          'bramble-swipe',
           'steady-breath',
           'fault-line',
           'bedrock-pulse',
-          'deluge-beam',
+          'guard-breaker',
+          'canopy-beam',
           'crushing-hug',
-          'favouring-wind',
-          'vortex-lance',
-          'tremor-stomp',
+          'drowsy-pollen',
           'jagged-ground',
+          'tremor-stomp',
           'all-in-rush',
-          'riptide-rush',
+          'second-wind',
           'bracing-stance',
           'tectonic-crush',
           'core-eruption',
-          'maelstrom-crush',
+          'ironbark-ram',
           'titan-press',
-          'gale-call',
-          'zenith-plunge',
+          'forest-fury',
+          'vanguard-smash',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'terrain'],

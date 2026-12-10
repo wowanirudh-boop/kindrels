@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'snap-jab',
+            moveId: 'scale-swipe',
           },
           {
             level: 13,
@@ -103,7 +103,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'inner-force',
+            moveId: 'scaleflare',
           },
           {
             level: 29,
@@ -151,15 +151,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'vortex-lance',
+            moveId: 'ancestral-blast',
           },
           {
             level: 158,
-            moveId: 'crushing-hug',
+            moveId: 'vortex-lance',
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'crushing-hug',
           },
           {
             level: 193,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'jetstream-burst',
+            moveId: 'cataclysm-breath',
           },
           {
             level: 373,
@@ -199,11 +199,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'jetstream-burst',
           },
           {
             level: 430,
-            moveId: 'second-wind',
+            moveId: 'hoard-guard',
           },
           {
             level: 460,
@@ -215,10 +215,10 @@ export const FAMILY = defineFamily(
           'breeze-cut',
           'static-nip',
           'stare-down',
-          'snap-jab',
+          'scale-swipe',
           'shoulder-bump',
           'spark-arc',
-          'inner-force',
+          'scaleflare',
           'jolt-dash',
           'hold-fast',
           'whistling-wind',
@@ -230,9 +230,9 @@ export const FAMILY = defineFamily(
           'arc-lance',
           'storm-call',
           'echo-burst',
+          'ancestral-blast',
           'vortex-lance',
           'crushing-hug',
-          'guard-breaker',
           'charged-field',
           'surge-ram',
           'bracing-stance',
@@ -240,10 +240,10 @@ export const FAMILY = defineFamily(
           'all-in-rush',
           'tempest-arc',
           'overload-crash',
-          'jetstream-burst',
+          'cataclysm-breath',
           'grand-clamour',
-          'spirit-cannon',
-          'second-wind',
+          'jetstream-burst',
+          'hoard-guard',
           'titan-press',
         ],
         teachable: [
@@ -336,7 +336,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'snap-jab',
+            moveId: 'scale-swipe',
           },
           {
             level: 13,
@@ -348,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'inner-force',
+            moveId: 'scaleflare',
           },
           {
             level: 29,
@@ -396,15 +396,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'vortex-lance',
+            moveId: 'ancestral-blast',
           },
           {
             level: 158,
-            moveId: 'crushing-hug',
+            moveId: 'vortex-lance',
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'crushing-hug',
           },
           {
             level: 193,
@@ -436,7 +436,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'jetstream-burst',
+            moveId: 'cataclysm-breath',
           },
           {
             level: 373,
@@ -444,11 +444,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'jetstream-burst',
           },
           {
             level: 430,
-            moveId: 'second-wind',
+            moveId: 'hoard-guard',
           },
           {
             level: 460,
@@ -460,10 +460,10 @@ export const FAMILY = defineFamily(
           'breeze-cut',
           'static-nip',
           'stare-down',
-          'snap-jab',
+          'scale-swipe',
           'shoulder-bump',
           'spark-arc',
-          'inner-force',
+          'scaleflare',
           'jolt-dash',
           'hold-fast',
           'whistling-wind',
@@ -475,9 +475,9 @@ export const FAMILY = defineFamily(
           'arc-lance',
           'storm-call',
           'echo-burst',
+          'ancestral-blast',
           'vortex-lance',
           'crushing-hug',
-          'guard-breaker',
           'charged-field',
           'surge-ram',
           'bracing-stance',
@@ -485,10 +485,10 @@ export const FAMILY = defineFamily(
           'all-in-rush',
           'tempest-arc',
           'overload-crash',
-          'jetstream-burst',
+          'cataclysm-breath',
           'grand-clamour',
-          'spirit-cannon',
-          'second-wind',
+          'jetstream-burst',
+          'hoard-guard',
           'titan-press',
         ],
         teachable: [
@@ -581,7 +581,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'snap-jab',
+            moveId: 'scale-swipe',
           },
           {
             level: 13,
@@ -593,7 +593,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'inner-force',
+            moveId: 'scaleflare',
           },
           {
             level: 29,
@@ -641,15 +641,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'vortex-lance',
+            moveId: 'ancestral-blast',
           },
           {
             level: 158,
-            moveId: 'crushing-hug',
+            moveId: 'vortex-lance',
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'crushing-hug',
           },
           {
             level: 193,
@@ -681,7 +681,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'jetstream-burst',
+            moveId: 'cataclysm-breath',
           },
           {
             level: 373,
@@ -689,11 +689,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'jetstream-burst',
           },
           {
             level: 430,
-            moveId: 'second-wind',
+            moveId: 'hoard-guard',
           },
           {
             level: 460,
@@ -705,10 +705,10 @@ export const FAMILY = defineFamily(
           'breeze-cut',
           'static-nip',
           'stare-down',
-          'snap-jab',
+          'scale-swipe',
           'shoulder-bump',
           'spark-arc',
-          'inner-force',
+          'scaleflare',
           'jolt-dash',
           'hold-fast',
           'whistling-wind',
@@ -720,9 +720,9 @@ export const FAMILY = defineFamily(
           'arc-lance',
           'storm-call',
           'echo-burst',
+          'ancestral-blast',
           'vortex-lance',
           'crushing-hug',
-          'guard-breaker',
           'charged-field',
           'surge-ram',
           'bracing-stance',
@@ -730,10 +730,10 @@ export const FAMILY = defineFamily(
           'all-in-rush',
           'tempest-arc',
           'overload-crash',
-          'jetstream-burst',
+          'cataclysm-breath',
           'grand-clamour',
-          'spirit-cannon',
-          'second-wind',
+          'jetstream-burst',
+          'hoard-guard',
           'titan-press',
         ],
         teachable: [

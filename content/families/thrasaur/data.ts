@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'stardust-flick',
           },
           {
             level: 13,
@@ -106,7 +106,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'glacier-glide',
           },
           {
             level: 35,
@@ -114,7 +114,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'starshard-toss',
           },
           {
             level: 50,
@@ -130,7 +130,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 88,
@@ -146,15 +146,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'frost-lance',
           },
           {
             level: 142,
-            moveId: 'crushing-hug',
+            moveId: 'bolide-crash',
           },
           {
             level: 158,
-            moveId: 'frost-lance',
+            moveId: 'echo-burst',
           },
           {
             level: 175,
@@ -198,11 +198,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'core-eruption',
+            moveId: 'nova-collapse',
           },
           {
             level: 430,
-            moveId: 'tectonic-crush',
+            moveId: 'singularity-crush',
           },
           {
             level: 460,
@@ -214,23 +214,23 @@ export const FAMILY = defineFamily(
           'biting-chill',
           'shoulder-bump',
           'elder-gaze',
-          'mud-fling',
+          'stardust-flick',
           'stare-down',
           'tail-sweep',
           'scaleflare',
-          'clod-hurl',
-          'quick-step',
           'glacier-glide',
+          'quick-step',
+          'starshard-toss',
           'regal-poise',
           'talon-rend',
           'steady-breath',
-          'furrow-charge',
+          'ecliptic-swing',
           'rolling-charge',
           'ancestral-blast',
           'horncrest-charge',
-          'bedrock-pulse',
-          'crushing-hug',
           'frost-lance',
+          'bolide-crash',
+          'echo-burst',
           'frost-armour',
           'hoard-guard',
           'skyrend-dive',
@@ -241,8 +241,8 @@ export const FAMILY = defineFamily(
           'cataclysm-breath',
           'glacier-drop',
           'titan-press',
-          'core-eruption',
-          'tectonic-crush',
+          'nova-collapse',
+          'singularity-crush',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'recoil', 'sound'],

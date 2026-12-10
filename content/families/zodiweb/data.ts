@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'static-hum',
+            moveId: 'dim-thoughts',
           },
           {
             level: 1,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'current-ram',
+            moveId: 'jolt-dash',
           },
           {
             level: 42,
@@ -131,11 +131,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'breaker-slam',
+            moveId: 'calm-focus',
           },
           {
             level: 88,
-            moveId: 'star-alignment',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 100,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'storm-call',
+            moveId: 'mindfield-weave',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'arc-lance',
+            moveId: 'storm-call',
           },
           {
             level: 193,
@@ -167,7 +167,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'bracing-stance',
+            moveId: 'all-in-rush',
           },
           {
             level: 232,
@@ -175,44 +175,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'riptide-rush',
+            moveId: 'surge-ram',
           },
           {
             level: 275,
-            moveId: 'all-in-rush',
+            moveId: 'pulsar-burst',
           },
           {
             level: 298,
-            moveId: 'grim-reckoning',
-          },
-          {
-            level: 322,
-            moveId: 'singularity-crush',
-          },
-          {
-            level: 347,
-            moveId: 'abyss-geyser',
-          },
-          {
-            level: 373,
-            moveId: 'starfall-rite',
-          },
-          {
-            level: 400,
             moveId: 'titan-press',
           },
           {
-            level: 430,
+            level: 322,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 347,
             moveId: 'midnight-requiem',
           },
           {
+            level: 373,
+            moveId: 'overload-crash',
+          },
+          {
+            level: 400,
+            moveId: 'starfall-rite',
+          },
+          {
+            level: 430,
+            moveId: 'singularity-crush',
+          },
+          {
             level: 460,
-            moveId: 'maelstrom-crush',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
           'sly-nip',
-          'static-hum',
+          'dim-thoughts',
           'stardust-flick',
           'shoulder-bump',
           'orbit-shift',
@@ -220,31 +220,31 @@ export const FAMILY = defineFamily(
           'cheap-shot',
           'hold-fast',
           'gravity-tug',
-          'current-ram',
+          'jolt-dash',
           'shade-swipe',
           'goad',
           'rolling-charge',
           'gloom-pulse',
-          'breaker-slam',
-          'star-alignment',
+          'calm-focus',
+          'ecliptic-swing',
           'crushing-hug',
           'nebula-ray',
-          'storm-call',
+          'mindfield-weave',
           'bolide-crash',
           'umbral-wave',
-          'arc-lance',
+          'storm-call',
           'eclipse-rend',
-          'bracing-stance',
-          'dark-scheme',
-          'riptide-rush',
           'all-in-rush',
-          'grim-reckoning',
-          'singularity-crush',
-          'abyss-geyser',
-          'starfall-rite',
+          'dark-scheme',
+          'surge-ram',
+          'pulsar-burst',
           'titan-press',
+          'grim-reckoning',
           'midnight-requiem',
-          'maelstrom-crush',
+          'overload-crash',
+          'starfall-rite',
+          'singularity-crush',
+          'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound', 'weather'],
         evolutions: [
@@ -322,7 +322,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'static-hum',
+            moveId: 'dim-thoughts',
           },
           {
             level: 1,
@@ -354,7 +354,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'current-ram',
+            moveId: 'jolt-dash',
           },
           {
             level: 42,
@@ -374,11 +374,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'breaker-slam',
+            moveId: 'calm-focus',
           },
           {
             level: 88,
-            moveId: 'star-alignment',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 100,
@@ -390,7 +390,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'storm-call',
+            moveId: 'mindfield-weave',
           },
           {
             level: 142,
@@ -402,7 +402,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'arc-lance',
+            moveId: 'storm-call',
           },
           {
             level: 193,
@@ -410,7 +410,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'bracing-stance',
+            moveId: 'all-in-rush',
           },
           {
             level: 232,
@@ -418,44 +418,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'riptide-rush',
+            moveId: 'surge-ram',
           },
           {
             level: 275,
-            moveId: 'all-in-rush',
+            moveId: 'pulsar-burst',
           },
           {
             level: 298,
-            moveId: 'grim-reckoning',
-          },
-          {
-            level: 322,
-            moveId: 'singularity-crush',
-          },
-          {
-            level: 347,
-            moveId: 'abyss-geyser',
-          },
-          {
-            level: 373,
-            moveId: 'starfall-rite',
-          },
-          {
-            level: 400,
             moveId: 'titan-press',
           },
           {
-            level: 430,
+            level: 322,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 347,
             moveId: 'midnight-requiem',
           },
           {
+            level: 373,
+            moveId: 'overload-crash',
+          },
+          {
+            level: 400,
+            moveId: 'starfall-rite',
+          },
+          {
+            level: 430,
+            moveId: 'singularity-crush',
+          },
+          {
             level: 460,
-            moveId: 'maelstrom-crush',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
           'sly-nip',
-          'static-hum',
+          'dim-thoughts',
           'stardust-flick',
           'shoulder-bump',
           'orbit-shift',
@@ -463,31 +463,31 @@ export const FAMILY = defineFamily(
           'cheap-shot',
           'hold-fast',
           'gravity-tug',
-          'current-ram',
+          'jolt-dash',
           'shade-swipe',
           'goad',
           'rolling-charge',
           'gloom-pulse',
-          'breaker-slam',
-          'star-alignment',
+          'calm-focus',
+          'ecliptic-swing',
           'crushing-hug',
           'nebula-ray',
-          'storm-call',
+          'mindfield-weave',
           'bolide-crash',
           'umbral-wave',
-          'arc-lance',
+          'storm-call',
           'eclipse-rend',
-          'bracing-stance',
-          'dark-scheme',
-          'riptide-rush',
           'all-in-rush',
-          'grim-reckoning',
-          'singularity-crush',
-          'abyss-geyser',
-          'starfall-rite',
+          'dark-scheme',
+          'surge-ram',
+          'pulsar-burst',
           'titan-press',
+          'grim-reckoning',
           'midnight-requiem',
-          'maelstrom-crush',
+          'overload-crash',
+          'starfall-rite',
+          'singularity-crush',
+          'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound', 'weather'],
         evolutions: [],
@@ -561,7 +561,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'spray-shot',
+            moveId: 'stardust-flick',
           },
           {
             level: 13,
@@ -581,11 +581,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'current-ram',
+            moveId: 'jolt-dash',
           },
           {
             level: 42,
-            moveId: 'jolt-dash',
+            moveId: 'starshard-toss',
           },
           {
             level: 50,
@@ -601,7 +601,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'breaker-slam',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 88,
@@ -629,7 +629,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'ecliptic-swing',
+            moveId: 'husk-breaker',
           },
           {
             level: 193,
@@ -645,15 +645,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'riptide-rush',
-          },
-          {
-            level: 275,
             moveId: 'eclipse-rend',
           },
           {
+            level: 275,
+            moveId: 'locust-storm',
+          },
+          {
             level: 298,
-            moveId: 'grand-clamour',
+            moveId: 'titan-press',
           },
           {
             level: 322,
@@ -661,7 +661,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'abyss-geyser',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 373,
@@ -677,7 +677,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'maelstrom-crush',
+            moveId: 'hive-onslaught',
           },
         ],
         movePlan: [
@@ -685,36 +685,36 @@ export const FAMILY = defineFamily(
           'orbit-shift',
           'static-nip',
           'stare-down',
-          'spray-shot',
+          'stardust-flick',
           'sneer',
           'cheap-shot',
           'quick-step',
           'spark-arc',
-          'current-ram',
           'jolt-dash',
+          'starshard-toss',
           'goad',
           'rolling-charge',
           'gloom-pulse',
-          'breaker-slam',
+          'ecliptic-swing',
           'numbing-pulse',
           'crushing-hug',
           'arc-lance',
           'bolide-crash',
           'storm-call',
           'umbral-wave',
-          'ecliptic-swing',
+          'husk-breaker',
           'charged-field',
           'all-in-rush',
           'dark-scheme',
-          'riptide-rush',
           'eclipse-rend',
-          'grand-clamour',
+          'locust-storm',
+          'titan-press',
           'grim-reckoning',
-          'abyss-geyser',
+          'chrysalis-flare',
           'overload-crash',
           'bracing-stance',
           'midnight-requiem',
-          'maelstrom-crush',
+          'hive-onslaught',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound', 'terrain'],
         evolutions: [],

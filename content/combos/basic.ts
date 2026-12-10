@@ -118,4 +118,6 @@ export const BASIC_COMBOS = defineContent('combo', PROVENANCE, [
   c('mocking-nip', 'Mocking Nip', 'sneer', 'sly-nip'),
   c('orbit-flick', 'Orbit Flick', 'orbit-shift', 'stardust-flick'),
   c('riveting-stare', 'Riveting Stare', 'stare-down', 'rivet-tap'),
+  c('glaring-swipe', 'Glaring Swipe', 'stare-down', 'scale-swipe'),
+  c('squall-cut', 'Squall Cut', 'buffeting-wind', 'breeze-cut'),
 ]);

@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'sneer',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'spray-shot',
+            moveId: 'mud-fling',
           },
           {
             level: 13,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'current-ram',
+            moveId: 'clod-hurl',
           },
           {
             level: 50,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'breaker-slam',
+            moveId: 'furrow-charge',
           },
           {
             level: 88,
@@ -147,27 +147,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'deluge-beam',
+            moveId: 'fault-line',
           },
           {
             level: 142,
-            moveId: 'crushing-hug',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 158,
-            moveId: 'goad',
+            moveId: 'crushing-hug',
           },
           {
             level: 175,
-            moveId: 'umbral-wave',
+            moveId: 'goad',
           },
           {
             level: 193,
-            moveId: 'rot-crush',
+            moveId: 'purge-draught',
           },
           {
             level: 212,
-            moveId: 'purge-draught',
+            moveId: 'rot-crush',
           },
           {
             level: 232,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'eclipse-rend',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -199,11 +199,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'dark-scheme',
+            moveId: 'core-eruption',
           },
           {
             level: 430,
-            moveId: 'maelstrom-crush',
+            moveId: 'tectonic-crush',
           },
           {
             level: 460,
@@ -212,38 +212,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'venom-prick',
-          'sneer',
+          'dig-in',
           'shoulder-bump',
           'foul-mist',
-          'spray-shot',
+          'mud-fling',
           'stare-down',
           'gall-strike',
           'bile-spit',
           'cheap-shot',
           'quick-step',
-          'current-ram',
+          'clod-hurl',
           'venom-dose',
           'miasma-wave',
           'rolling-charge',
-          'breaker-slam',
+          'furrow-charge',
           'steady-breath',
           'corroding-claw',
           'blight-pulse',
-          'deluge-beam',
+          'fault-line',
+          'bedrock-pulse',
           'crushing-hug',
           'goad',
-          'umbral-wave',
-          'rot-crush',
           'purge-draught',
+          'rot-crush',
           'all-in-rush',
-          'eclipse-rend',
+          'dark-scheme',
           'bracing-stance',
           'acid-maw',
           'venom-deluge',
           'grim-reckoning',
           'titan-press',
-          'dark-scheme',
-          'maelstrom-crush',
+          'core-eruption',
+          'tectonic-crush',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound'],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'sneer',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'spray-shot',
+            moveId: 'mud-fling',
           },
           {
             level: 13,
@@ -348,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'current-ram',
+            moveId: 'clod-hurl',
           },
           {
             level: 50,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'breaker-slam',
+            moveId: 'furrow-charge',
           },
           {
             level: 88,
@@ -380,27 +380,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'deluge-beam',
+            moveId: 'fault-line',
           },
           {
             level: 142,
-            moveId: 'crushing-hug',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 158,
-            moveId: 'goad',
+            moveId: 'crushing-hug',
           },
           {
             level: 175,
-            moveId: 'umbral-wave',
+            moveId: 'goad',
           },
           {
             level: 193,
-            moveId: 'rot-crush',
+            moveId: 'purge-draught',
           },
           {
             level: 212,
-            moveId: 'purge-draught',
+            moveId: 'rot-crush',
           },
           {
             level: 232,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'eclipse-rend',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -432,11 +432,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'dark-scheme',
+            moveId: 'core-eruption',
           },
           {
             level: 430,
-            moveId: 'maelstrom-crush',
+            moveId: 'tectonic-crush',
           },
           {
             level: 460,
@@ -445,38 +445,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'venom-prick',
-          'sneer',
+          'dig-in',
           'shoulder-bump',
           'foul-mist',
-          'spray-shot',
+          'mud-fling',
           'stare-down',
           'gall-strike',
           'bile-spit',
           'cheap-shot',
           'quick-step',
-          'current-ram',
+          'clod-hurl',
           'venom-dose',
           'miasma-wave',
           'rolling-charge',
-          'breaker-slam',
+          'furrow-charge',
           'steady-breath',
           'corroding-claw',
           'blight-pulse',
-          'deluge-beam',
+          'fault-line',
+          'bedrock-pulse',
           'crushing-hug',
           'goad',
-          'umbral-wave',
-          'rot-crush',
           'purge-draught',
+          'rot-crush',
           'all-in-rush',
-          'eclipse-rend',
+          'dark-scheme',
           'bracing-stance',
           'acid-maw',
           'venom-deluge',
           'grim-reckoning',
           'titan-press',
-          'dark-scheme',
-          'maelstrom-crush',
+          'core-eruption',
+          'tectonic-crush',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound'],

@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'burnish',
+            moveId: 'sneer',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'rivet-tap',
+            moveId: 'sly-nip',
           },
           {
             level: 13,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'chime-pulse',
+            moveId: 'leaf-dart',
           },
           {
             level: 35,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'gear-grind',
+            moveId: 'cheap-shot',
           },
           {
             level: 50,
@@ -127,39 +127,39 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'drowsy-pollen',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'bramble-swipe',
-          },
-          {
-            level: 88,
             moveId: 'steady-breath',
           },
           {
-            level: 100,
-            moveId: 'drone-wave',
+            level: 88,
+            moveId: 'bramble-swipe',
           },
           {
-            level: 113,
+            level: 100,
             moveId: 'husk-breaker',
           },
           {
+            level: 113,
+            moveId: 'drone-wave',
+          },
+          {
             level: 127,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 142,
-            moveId: 'forge-hammer',
+            moveId: 'ambush-maul',
           },
           {
             level: 158,
-            moveId: 'timber-fall',
+            moveId: 'canopy-beam',
           },
           {
             level: 175,
-            moveId: 'crushing-hug',
+            moveId: 'echo-burst',
           },
           {
             level: 193,
@@ -171,7 +171,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'bulwark-plating',
+            moveId: 'dark-scheme',
           },
           {
             level: 253,
@@ -179,72 +179,72 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'piston-drive',
+            moveId: 'eclipse-rend',
           },
           {
             level: 298,
-            moveId: 'chrysalis-flare',
-          },
-          {
-            level: 322,
             moveId: 'hive-onslaught',
           },
           {
+            level: 322,
+            moveId: 'chrysalis-flare',
+          },
+          {
             level: 347,
-            moveId: 'grand-clamour',
+            moveId: 'titan-press',
           },
           {
             level: 373,
-            moveId: 'anvil-drop',
+            moveId: 'wildwood-rite',
           },
           {
             level: 400,
-            moveId: 'bracing-stance',
+            moveId: 'grim-reckoning',
           },
           {
             level: 430,
-            moveId: 'ironbark-ram',
+            moveId: 'bracing-stance',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'ironbark-ram',
           },
         ],
         movePlan: [
           'mandible-nip',
-          'burnish',
+          'sneer',
           'shoulder-bump',
           'silk-snare',
-          'rivet-tap',
+          'sly-nip',
           'stare-down',
           'chitter',
           'swarm-darts',
-          'chime-pulse',
+          'leaf-dart',
           'quick-step',
-          'gear-grind',
+          'cheap-shot',
           'swarm-signal',
           'rolling-charge',
-          'drowsy-pollen',
-          'bramble-swipe',
+          'gloom-pulse',
           'steady-breath',
-          'drone-wave',
+          'bramble-swipe',
           'husk-breaker',
-          'echo-burst',
-          'forge-hammer',
-          'timber-fall',
+          'drone-wave',
           'crushing-hug',
+          'ambush-maul',
+          'canopy-beam',
+          'echo-burst',
           'thread-trap',
           'locust-storm',
-          'bulwark-plating',
+          'dark-scheme',
           'all-in-rush',
-          'piston-drive',
-          'chrysalis-flare',
+          'eclipse-rend',
           'hive-onslaught',
-          'grand-clamour',
-          'anvil-drop',
+          'chrysalis-flare',
+          'titan-press',
+          'wildwood-rite',
+          'grim-reckoning',
           'bracing-stance',
           'ironbark-ram',
-          'titan-press',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'burnish',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'rivet-tap',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -332,15 +332,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'chitter',
-          },
-          {
-            level: 23,
             moveId: 'swarm-darts',
           },
           {
+            level: 23,
+            moveId: 'chitter',
+          },
+          {
             level: 29,
-            moveId: 'chime-pulse',
+            moveId: 'swoop',
           },
           {
             level: 35,
@@ -348,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'gear-grind',
+            moveId: 'leaf-dart',
           },
           {
             level: 50,
@@ -360,31 +360,31 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'drowsy-pollen',
-          },
-          {
-            level: 77,
             moveId: 'bramble-swipe',
           },
           {
-            level: 88,
+            level: 77,
             moveId: 'steady-breath',
           },
           {
-            level: 100,
-            moveId: 'drone-wave',
+            level: 88,
+            moveId: 'gale-slice',
           },
           {
-            level: 113,
+            level: 100,
             moveId: 'husk-breaker',
           },
           {
+            level: 113,
+            moveId: 'drone-wave',
+          },
+          {
             level: 127,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 142,
-            moveId: 'forge-hammer',
+            moveId: 'talon-dive',
           },
           {
             level: 158,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'crushing-hug',
+            moveId: 'echo-burst',
           },
           {
             level: 193,
@@ -404,7 +404,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'bulwark-plating',
+            moveId: 'gale-call',
           },
           {
             level: 253,
@@ -412,72 +412,72 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'piston-drive',
+            moveId: 'skyfall-strike',
           },
           {
             level: 298,
-            moveId: 'chrysalis-flare',
-          },
-          {
-            level: 322,
             moveId: 'hive-onslaught',
           },
           {
+            level: 322,
+            moveId: 'chrysalis-flare',
+          },
+          {
             level: 347,
-            moveId: 'grand-clamour',
+            moveId: 'titan-press',
           },
           {
             level: 373,
-            moveId: 'anvil-drop',
+            moveId: 'wildwood-rite',
           },
           {
             level: 400,
-            moveId: 'bracing-stance',
-          },
-          {
-            level: 430,
             moveId: 'ironbark-ram',
           },
           {
+            level: 430,
+            moveId: 'bracing-stance',
+          },
+          {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'zenith-plunge',
           },
         ],
         movePlan: [
           'mandible-nip',
-          'burnish',
+          'buffeting-wind',
           'shoulder-bump',
           'silk-snare',
-          'rivet-tap',
+          'breeze-cut',
           'stare-down',
-          'chitter',
           'swarm-darts',
-          'chime-pulse',
+          'chitter',
+          'swoop',
           'quick-step',
-          'gear-grind',
+          'leaf-dart',
           'swarm-signal',
           'rolling-charge',
-          'drowsy-pollen',
           'bramble-swipe',
           'steady-breath',
-          'drone-wave',
+          'gale-slice',
           'husk-breaker',
-          'echo-burst',
-          'forge-hammer',
-          'timber-fall',
+          'drone-wave',
           'crushing-hug',
+          'talon-dive',
+          'timber-fall',
+          'echo-burst',
           'thread-trap',
           'locust-storm',
-          'bulwark-plating',
+          'gale-call',
           'all-in-rush',
-          'piston-drive',
-          'chrysalis-flare',
+          'skyfall-strike',
           'hive-onslaught',
-          'grand-clamour',
-          'anvil-drop',
-          'bracing-stance',
-          'ironbark-ram',
+          'chrysalis-flare',
           'titan-press',
+          'wildwood-rite',
+          'ironbark-ram',
+          'bracing-stance',
+          'zenith-plunge',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound', 'weather'],
         evolutions: [
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'burnish',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -557,7 +557,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'rivet-tap',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -565,15 +565,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'chitter',
-          },
-          {
-            level: 23,
             moveId: 'swarm-darts',
           },
           {
+            level: 23,
+            moveId: 'chitter',
+          },
+          {
             level: 29,
-            moveId: 'chime-pulse',
+            moveId: 'swoop',
           },
           {
             level: 35,
@@ -581,7 +581,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'gear-grind',
+            moveId: 'leaf-dart',
           },
           {
             level: 50,
@@ -593,31 +593,31 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'drowsy-pollen',
-          },
-          {
-            level: 77,
             moveId: 'bramble-swipe',
           },
           {
-            level: 88,
+            level: 77,
             moveId: 'steady-breath',
           },
           {
-            level: 100,
-            moveId: 'drone-wave',
+            level: 88,
+            moveId: 'gale-slice',
           },
           {
-            level: 113,
+            level: 100,
             moveId: 'husk-breaker',
           },
           {
+            level: 113,
+            moveId: 'drone-wave',
+          },
+          {
             level: 127,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 142,
-            moveId: 'forge-hammer',
+            moveId: 'talon-dive',
           },
           {
             level: 158,
@@ -625,7 +625,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'crushing-hug',
+            moveId: 'echo-burst',
           },
           {
             level: 193,
@@ -637,7 +637,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'bulwark-plating',
+            moveId: 'gale-call',
           },
           {
             level: 253,
@@ -645,72 +645,72 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'piston-drive',
+            moveId: 'skyfall-strike',
           },
           {
             level: 298,
-            moveId: 'chrysalis-flare',
-          },
-          {
-            level: 322,
             moveId: 'hive-onslaught',
           },
           {
+            level: 322,
+            moveId: 'chrysalis-flare',
+          },
+          {
             level: 347,
-            moveId: 'grand-clamour',
+            moveId: 'titan-press',
           },
           {
             level: 373,
-            moveId: 'anvil-drop',
+            moveId: 'wildwood-rite',
           },
           {
             level: 400,
-            moveId: 'bracing-stance',
-          },
-          {
-            level: 430,
             moveId: 'ironbark-ram',
           },
           {
+            level: 430,
+            moveId: 'bracing-stance',
+          },
+          {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'zenith-plunge',
           },
         ],
         movePlan: [
           'mandible-nip',
-          'burnish',
+          'buffeting-wind',
           'shoulder-bump',
           'silk-snare',
-          'rivet-tap',
+          'breeze-cut',
           'stare-down',
-          'chitter',
           'swarm-darts',
-          'chime-pulse',
+          'chitter',
+          'swoop',
           'quick-step',
-          'gear-grind',
+          'leaf-dart',
           'swarm-signal',
           'rolling-charge',
-          'drowsy-pollen',
           'bramble-swipe',
           'steady-breath',
-          'drone-wave',
+          'gale-slice',
           'husk-breaker',
-          'echo-burst',
-          'forge-hammer',
-          'timber-fall',
+          'drone-wave',
           'crushing-hug',
+          'talon-dive',
+          'timber-fall',
+          'echo-burst',
           'thread-trap',
           'locust-storm',
-          'bulwark-plating',
+          'gale-call',
           'all-in-rush',
-          'piston-drive',
-          'chrysalis-flare',
+          'skyfall-strike',
           'hive-onslaught',
-          'grand-clamour',
-          'anvil-drop',
-          'bracing-stance',
-          'ironbark-ram',
+          'chrysalis-flare',
           'titan-press',
+          'wildwood-rite',
+          'ironbark-ram',
+          'bracing-stance',
+          'zenith-plunge',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound', 'weather'],
         evolutions: [],

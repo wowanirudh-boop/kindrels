@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'granite-set',
+            moveId: 'sneer',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'pebble-shot',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'geode-glint',
+            moveId: 'leaf-dart',
           },
           {
             level: 35,
@@ -123,11 +123,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'steady-breath',
+            moveId: 'gloom-pulse',
           },
           {
             level: 67,
-            moveId: 'leaf-dart',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
@@ -155,7 +155,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'crystal-ray',
+            moveId: 'umbral-wave',
           },
           {
             level: 175,
@@ -212,26 +212,26 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'breeze-cut',
-          'granite-set',
+          'sneer',
           'mandible-nip',
           'stare-down',
           'buffeting-wind',
-          'pebble-shot',
+          'sly-nip',
           'chitter',
           'whistling-wind',
-          'geode-glint',
+          'leaf-dart',
           'hold-fast',
           'swarm-darts',
           'gale-slice',
+          'gloom-pulse',
           'steady-breath',
-          'leaf-dart',
           'favouring-wind',
           'rolling-charge',
           'drone-wave',
           'vortex-lance',
           'canopy-beam',
           'husk-breaker',
-          'crystal-ray',
+          'umbral-wave',
           'echo-burst',
           'gale-call',
           'locust-storm',
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'granite-set',
+            moveId: 'sneer',
           },
           {
             level: 1,
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'pebble-shot',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -340,7 +340,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'geode-glint',
+            moveId: 'leaf-dart',
           },
           {
             level: 35,
@@ -356,11 +356,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'steady-breath',
+            moveId: 'gloom-pulse',
           },
           {
             level: 67,
-            moveId: 'leaf-dart',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
@@ -388,7 +388,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'crystal-ray',
+            moveId: 'umbral-wave',
           },
           {
             level: 175,
@@ -445,26 +445,26 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'breeze-cut',
-          'granite-set',
+          'sneer',
           'mandible-nip',
           'stare-down',
           'buffeting-wind',
-          'pebble-shot',
+          'sly-nip',
           'chitter',
           'whistling-wind',
-          'geode-glint',
+          'leaf-dart',
           'hold-fast',
           'swarm-darts',
           'gale-slice',
+          'gloom-pulse',
           'steady-breath',
-          'leaf-dart',
           'favouring-wind',
           'rolling-charge',
           'drone-wave',
           'vortex-lance',
           'canopy-beam',
           'husk-breaker',
-          'crystal-ray',
+          'umbral-wave',
           'echo-burst',
           'gale-call',
           'locust-storm',

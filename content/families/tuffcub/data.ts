@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'burnish',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'gear-grind',
+            moveId: 'hot-paw',
           },
           {
             level: 50,
@@ -151,15 +151,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'crushing-hug',
+            moveId: 'blaze-rush',
           },
           {
             level: 158,
-            moveId: 'magnetic-lance',
+            moveId: 'echo-burst',
           },
           {
             level: 175,
-            moveId: 'plate-up',
+            moveId: 'quicksand-trap',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'bulwark-plating',
+            moveId: 'jagged-ground',
           },
           {
             level: 275,
@@ -187,7 +187,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 322,
-            moveId: 'coilgun-blast',
+            moveId: 'core-eruption',
           },
           {
             level: 347,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'anvil-drop',
+            moveId: 'kiln-crash',
           },
           {
             level: 400,
@@ -207,21 +207,21 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'core-eruption',
+            moveId: 'pyre-burst',
           },
         ],
         movePlan: [
           'pebble-shot',
-          'burnish',
+          'dig-in',
           'shoulder-bump',
           'granite-set',
-          'mud-fling',
+          'cinder-flick',
           'stare-down',
           'rubble-toss',
           'geode-glint',
           'clod-hurl',
           'quick-step',
-          'gear-grind',
+          'hot-paw',
           'shard-scatter',
           'boulder-roll',
           'steady-breath',
@@ -230,21 +230,21 @@ export const FAMILY = defineFamily(
           'crystal-ray',
           'crag-crash',
           'bedrock-pulse',
-          'crushing-hug',
-          'magnetic-lance',
-          'plate-up',
+          'blaze-rush',
+          'echo-burst',
+          'quicksand-trap',
           'sand-call',
           'monolith-drop',
           'all-in-rush',
-          'bulwark-plating',
+          'jagged-ground',
           'bracing-stance',
           'landslip-barrage',
-          'coilgun-blast',
+          'core-eruption',
           'titan-press',
-          'anvil-drop',
+          'kiln-crash',
           'grand-clamour',
           'tectonic-crush',
-          'core-eruption',
+          'pyre-burst',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'weather'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'burnish',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -348,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'gear-grind',
+            moveId: 'hot-paw',
           },
           {
             level: 50,
@@ -384,15 +384,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'crushing-hug',
+            moveId: 'blaze-rush',
           },
           {
             level: 158,
-            moveId: 'magnetic-lance',
+            moveId: 'echo-burst',
           },
           {
             level: 175,
-            moveId: 'plate-up',
+            moveId: 'quicksand-trap',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'bulwark-plating',
+            moveId: 'jagged-ground',
           },
           {
             level: 275,
@@ -420,7 +420,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 322,
-            moveId: 'coilgun-blast',
+            moveId: 'core-eruption',
           },
           {
             level: 347,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'anvil-drop',
+            moveId: 'kiln-crash',
           },
           {
             level: 400,
@@ -440,21 +440,21 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'core-eruption',
+            moveId: 'pyre-burst',
           },
         ],
         movePlan: [
           'pebble-shot',
-          'burnish',
+          'dig-in',
           'shoulder-bump',
           'granite-set',
-          'mud-fling',
+          'cinder-flick',
           'stare-down',
           'rubble-toss',
           'geode-glint',
           'clod-hurl',
           'quick-step',
-          'gear-grind',
+          'hot-paw',
           'shard-scatter',
           'boulder-roll',
           'steady-breath',
@@ -463,21 +463,21 @@ export const FAMILY = defineFamily(
           'crystal-ray',
           'crag-crash',
           'bedrock-pulse',
-          'crushing-hug',
-          'magnetic-lance',
-          'plate-up',
+          'blaze-rush',
+          'echo-burst',
+          'quicksand-trap',
           'sand-call',
           'monolith-drop',
           'all-in-rush',
-          'bulwark-plating',
+          'jagged-ground',
           'bracing-stance',
           'landslip-barrage',
-          'coilgun-blast',
+          'core-eruption',
           'titan-press',
-          'anvil-drop',
+          'kiln-crash',
           'grand-clamour',
           'tectonic-crush',
-          'core-eruption',
+          'pyre-burst',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'weather'],
         evolutions: [
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'burnish',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -557,7 +557,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -581,7 +581,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'gear-grind',
+            moveId: 'hot-paw',
           },
           {
             level: 50,
@@ -617,15 +617,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'crushing-hug',
+            moveId: 'blaze-rush',
           },
           {
             level: 158,
-            moveId: 'magnetic-lance',
+            moveId: 'echo-burst',
           },
           {
             level: 175,
-            moveId: 'plate-up',
+            moveId: 'quicksand-trap',
           },
           {
             level: 193,
@@ -641,7 +641,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'bulwark-plating',
+            moveId: 'jagged-ground',
           },
           {
             level: 275,
@@ -653,7 +653,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 322,
-            moveId: 'coilgun-blast',
+            moveId: 'core-eruption',
           },
           {
             level: 347,
@@ -661,7 +661,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'anvil-drop',
+            moveId: 'kiln-crash',
           },
           {
             level: 400,
@@ -673,21 +673,21 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'core-eruption',
+            moveId: 'pyre-burst',
           },
         ],
         movePlan: [
           'pebble-shot',
-          'burnish',
+          'dig-in',
           'shoulder-bump',
           'granite-set',
-          'mud-fling',
+          'cinder-flick',
           'stare-down',
           'rubble-toss',
           'geode-glint',
           'clod-hurl',
           'quick-step',
-          'gear-grind',
+          'hot-paw',
           'shard-scatter',
           'boulder-roll',
           'steady-breath',
@@ -696,21 +696,21 @@ export const FAMILY = defineFamily(
           'crystal-ray',
           'crag-crash',
           'bedrock-pulse',
-          'crushing-hug',
-          'magnetic-lance',
-          'plate-up',
+          'blaze-rush',
+          'echo-burst',
+          'quicksand-trap',
           'sand-call',
           'monolith-drop',
           'all-in-rush',
-          'bulwark-plating',
+          'jagged-ground',
           'bracing-stance',
           'landslip-barrage',
-          'coilgun-blast',
+          'core-eruption',
           'titan-press',
-          'anvil-drop',
+          'kiln-crash',
           'grand-clamour',
           'tectonic-crush',
-          'core-eruption',
+          'pyre-burst',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'weather'],
         evolutions: [],
