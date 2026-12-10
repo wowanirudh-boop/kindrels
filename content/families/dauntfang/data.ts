@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'granite-set',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'pebble-shot',
+            moveId: 'stardust-flick',
           },
           {
             level: 13,
@@ -99,15 +99,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'scaleflare',
-          },
-          {
-            level: 23,
             moveId: 'tail-sweep',
           },
           {
+            level: 23,
+            moveId: 'scaleflare',
+          },
+          {
             level: 29,
-            moveId: 'geode-glint',
+            moveId: 'rubble-toss',
           },
           {
             level: 35,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'rubble-toss',
+            moveId: 'starshard-toss',
           },
           {
             level: 50,
@@ -151,7 +151,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'crag-crash',
+            moveId: 'bolide-crash',
           },
           {
             level: 158,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'shard-scatter',
           },
           {
             level: 193,
@@ -199,7 +199,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'nova-collapse',
           },
           {
             level: 430,
@@ -212,16 +212,16 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'scale-swipe',
-          'battle-cry',
+          'granite-set',
           'shoulder-bump',
           'elder-gaze',
-          'pebble-shot',
+          'stardust-flick',
           'stare-down',
-          'scaleflare',
           'tail-sweep',
-          'geode-glint',
-          'quick-step',
+          'scaleflare',
           'rubble-toss',
+          'quick-step',
+          'starshard-toss',
           'regal-poise',
           'talon-rend',
           'steady-breath',
@@ -230,9 +230,9 @@ export const FAMILY = defineFamily(
           'ancestral-blast',
           'horncrest-charge',
           'crystal-ray',
-          'crag-crash',
+          'bolide-crash',
           'echo-burst',
-          'iron-stance',
+          'shard-scatter',
           'hoard-guard',
           'skyrend-dive',
           'all-in-rush',
@@ -242,7 +242,7 @@ export const FAMILY = defineFamily(
           'cataclysm-breath',
           'landslip-barrage',
           'titan-press',
-          'spirit-cannon',
+          'nova-collapse',
           'obsidian-ram',
           'grand-clamour',
         ],
@@ -266,11 +266,11 @@ export const FAMILY = defineFamily(
         types: ['dragon'],
         base: {
           hp: 69,
-          atk: 156,
+          atk: 157,
           def: 81,
           spa: 85,
           spd: 70,
-          spe: 70,
+          spe: 69,
         },
         anatomy: ['legs', 'tail', 'jaws', 'claws', 'horns'],
         captureResistance: 65,
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'granite-set',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'pebble-shot',
+            moveId: 'stardust-flick',
           },
           {
             level: 13,
@@ -332,15 +332,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'scaleflare',
-          },
-          {
-            level: 23,
             moveId: 'tail-sweep',
           },
           {
+            level: 23,
+            moveId: 'scaleflare',
+          },
+          {
             level: 29,
-            moveId: 'geode-glint',
+            moveId: 'rubble-toss',
           },
           {
             level: 35,
@@ -348,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'rubble-toss',
+            moveId: 'starshard-toss',
           },
           {
             level: 50,
@@ -384,7 +384,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'crag-crash',
+            moveId: 'bolide-crash',
           },
           {
             level: 158,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'shard-scatter',
           },
           {
             level: 193,
@@ -432,7 +432,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'nova-collapse',
           },
           {
             level: 430,
@@ -445,16 +445,16 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'scale-swipe',
-          'battle-cry',
+          'granite-set',
           'shoulder-bump',
           'elder-gaze',
-          'pebble-shot',
+          'stardust-flick',
           'stare-down',
-          'scaleflare',
           'tail-sweep',
-          'geode-glint',
-          'quick-step',
+          'scaleflare',
           'rubble-toss',
+          'quick-step',
+          'starshard-toss',
           'regal-poise',
           'talon-rend',
           'steady-breath',
@@ -463,9 +463,9 @@ export const FAMILY = defineFamily(
           'ancestral-blast',
           'horncrest-charge',
           'crystal-ray',
-          'crag-crash',
+          'bolide-crash',
           'echo-burst',
-          'iron-stance',
+          'shard-scatter',
           'hoard-guard',
           'skyrend-dive',
           'all-in-rush',
@@ -475,7 +475,7 @@ export const FAMILY = defineFamily(
           'cataclysm-breath',
           'landslip-barrage',
           'titan-press',
-          'spirit-cannon',
+          'nova-collapse',
           'obsidian-ram',
           'grand-clamour',
         ],

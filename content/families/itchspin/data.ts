@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'granite-set',
+            moveId: 'silk-snare',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'pebble-shot',
+            moveId: 'mandible-nip',
           },
           {
             level: 13,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'geode-glint',
+            moveId: 'chitter',
           },
           {
             level: 35,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'rubble-toss',
+            moveId: 'cheap-shot',
           },
           {
             level: 50,
@@ -131,11 +131,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'goad',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'stinger-thrust',
           },
           {
             level: 100,
@@ -147,19 +147,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crag-crash',
-          },
-          {
-            level: 142,
-            moveId: 'canopy-beam',
-          },
-          {
-            level: 158,
             moveId: 'crushing-hug',
           },
           {
+            level: 142,
+            moveId: 'drone-wave',
+          },
+          {
+            level: 158,
+            moveId: 'steady-breath',
+          },
+          {
             level: 175,
-            moveId: 'drowsy-pollen',
+            moveId: 'husk-breaker',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'sand-call',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'ironbark-ram',
+            moveId: 'grim-reckoning',
           },
           {
             level: 373,
@@ -199,11 +199,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'forest-fury',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 430,
-            moveId: 'landslip-barrage',
+            moveId: 'hive-onslaught',
           },
           {
             level: 460,
@@ -212,38 +212,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'venom-prick',
-          'granite-set',
+          'silk-snare',
           'shoulder-bump',
           'foul-mist',
-          'pebble-shot',
+          'mandible-nip',
           'stare-down',
           'bile-spit',
           'gall-strike',
-          'geode-glint',
+          'chitter',
           'quick-step',
-          'rubble-toss',
+          'cheap-shot',
           'venom-dose',
           'miasma-wave',
           'rolling-charge',
-          'boulder-roll',
-          'steady-breath',
+          'goad',
+          'stinger-thrust',
           'corroding-claw',
           'blight-pulse',
-          'crag-crash',
-          'canopy-beam',
           'crushing-hug',
-          'drowsy-pollen',
+          'drone-wave',
+          'steady-breath',
+          'husk-breaker',
           'purge-draught',
           'rot-crush',
           'all-in-rush',
-          'sand-call',
+          'dark-scheme',
           'bracing-stance',
           'acid-maw',
           'venom-deluge',
-          'ironbark-ram',
+          'grim-reckoning',
           'titan-press',
-          'forest-fury',
-          'landslip-barrage',
+          'chrysalis-flare',
+          'hive-onslaught',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound'],
@@ -322,7 +322,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'granite-set',
+            moveId: 'silk-snare',
           },
           {
             level: 1,
@@ -334,7 +334,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'pebble-shot',
+            moveId: 'mandible-nip',
           },
           {
             level: 13,
@@ -350,7 +350,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'geode-glint',
+            moveId: 'chitter',
           },
           {
             level: 35,
@@ -358,7 +358,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'rubble-toss',
+            moveId: 'cheap-shot',
           },
           {
             level: 50,
@@ -374,11 +374,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'goad',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'stinger-thrust',
           },
           {
             level: 100,
@@ -390,19 +390,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crag-crash',
-          },
-          {
-            level: 142,
-            moveId: 'canopy-beam',
-          },
-          {
-            level: 158,
             moveId: 'crushing-hug',
           },
           {
+            level: 142,
+            moveId: 'drone-wave',
+          },
+          {
+            level: 158,
+            moveId: 'steady-breath',
+          },
+          {
             level: 175,
-            moveId: 'drowsy-pollen',
+            moveId: 'husk-breaker',
           },
           {
             level: 193,
@@ -418,7 +418,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'sand-call',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -434,7 +434,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'ironbark-ram',
+            moveId: 'grim-reckoning',
           },
           {
             level: 373,
@@ -442,11 +442,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'forest-fury',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 430,
-            moveId: 'landslip-barrage',
+            moveId: 'hive-onslaught',
           },
           {
             level: 460,
@@ -455,38 +455,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'venom-prick',
-          'granite-set',
+          'silk-snare',
           'shoulder-bump',
           'foul-mist',
-          'pebble-shot',
+          'mandible-nip',
           'stare-down',
           'bile-spit',
           'gall-strike',
-          'geode-glint',
+          'chitter',
           'quick-step',
-          'rubble-toss',
+          'cheap-shot',
           'venom-dose',
           'miasma-wave',
           'rolling-charge',
-          'boulder-roll',
-          'steady-breath',
+          'goad',
+          'stinger-thrust',
           'corroding-claw',
           'blight-pulse',
-          'crag-crash',
-          'canopy-beam',
           'crushing-hug',
-          'drowsy-pollen',
+          'drone-wave',
+          'steady-breath',
+          'husk-breaker',
           'purge-draught',
           'rot-crush',
           'all-in-rush',
-          'sand-call',
+          'dark-scheme',
           'bracing-stance',
           'acid-maw',
           'venom-deluge',
-          'ironbark-ram',
+          'grim-reckoning',
           'titan-press',
-          'forest-fury',
-          'landslip-barrage',
+          'chrysalis-flare',
+          'hive-onslaught',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound'],
@@ -549,7 +549,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'granite-set',
+            moveId: 'silk-snare',
           },
           {
             level: 1,
@@ -561,7 +561,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'pebble-shot',
+            moveId: 'mandible-nip',
           },
           {
             level: 13,
@@ -577,7 +577,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'geode-glint',
+            moveId: 'chitter',
           },
           {
             level: 35,
@@ -585,7 +585,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'rubble-toss',
+            moveId: 'cheap-shot',
           },
           {
             level: 50,
@@ -601,11 +601,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'goad',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'stinger-thrust',
           },
           {
             level: 100,
@@ -617,19 +617,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crag-crash',
-          },
-          {
-            level: 142,
-            moveId: 'canopy-beam',
-          },
-          {
-            level: 158,
             moveId: 'crushing-hug',
           },
           {
+            level: 142,
+            moveId: 'drone-wave',
+          },
+          {
+            level: 158,
+            moveId: 'steady-breath',
+          },
+          {
             level: 175,
-            moveId: 'drowsy-pollen',
+            moveId: 'husk-breaker',
           },
           {
             level: 193,
@@ -645,7 +645,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'sand-call',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -661,7 +661,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'ironbark-ram',
+            moveId: 'grim-reckoning',
           },
           {
             level: 373,
@@ -669,11 +669,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'forest-fury',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 430,
-            moveId: 'landslip-barrage',
+            moveId: 'hive-onslaught',
           },
           {
             level: 460,
@@ -682,38 +682,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'venom-prick',
-          'granite-set',
+          'silk-snare',
           'shoulder-bump',
           'foul-mist',
-          'pebble-shot',
+          'mandible-nip',
           'stare-down',
           'bile-spit',
           'gall-strike',
-          'geode-glint',
+          'chitter',
           'quick-step',
-          'rubble-toss',
+          'cheap-shot',
           'venom-dose',
           'miasma-wave',
           'rolling-charge',
-          'boulder-roll',
-          'steady-breath',
+          'goad',
+          'stinger-thrust',
           'corroding-claw',
           'blight-pulse',
-          'crag-crash',
-          'canopy-beam',
           'crushing-hug',
-          'drowsy-pollen',
+          'drone-wave',
+          'steady-breath',
+          'husk-breaker',
           'purge-draught',
           'rot-crush',
           'all-in-rush',
-          'sand-call',
+          'dark-scheme',
           'bracing-stance',
           'acid-maw',
           'venom-deluge',
-          'ironbark-ram',
+          'grim-reckoning',
           'titan-press',
-          'forest-fury',
-          'landslip-barrage',
+          'chrysalis-flare',
+          'hive-onslaught',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound'],

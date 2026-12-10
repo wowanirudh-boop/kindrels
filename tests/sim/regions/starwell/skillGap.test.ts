@@ -23,21 +23,19 @@ const SEED = 20261209;
 const LEADERS = STARWELL_TRAINERS.filter((t) => ['hallMaster', 'factionLeader', 'champion'].includes(t.role));
 const HALL1 = STARWELL_HALL_DEFS[0]?.hallMasterId;
 
-/** Leaders whose masher rate meets the target in this sample (team sizes of GDD v0.72). */
+/** Leaders whose masher rate meets the target in this sample (updated 2026-12-10, owner-approved, for thematic learnsets). */
 const MASHER_MEETS = new Set<string>([
   'starwell-nightwatch-master',
   'starwell-ember-master',
   'starwell-starwell-master',
   'starwell-claim-boss-moreno',
-  'starwell-champion',
 ]);
 
-/** Leaders whose tier-4 counter rate meets the target in this sample (team sizes of GDD v0.72). */
+/** Leaders whose tier-4 counter rate meets the target in this sample (updated 2026-12-10, owner-approved, for thematic learnsets). */
 const MASTER_MEETS = new Set<string>([
   'starwell-canyonmouth-master',
   'starwell-grassreach-master',
   'starwell-fogwharf-master',
-  'starwell-ember-master',
   'starwell-starwell-master',
   'starwell-claim-boss-moreno',
   'starwell-champion',

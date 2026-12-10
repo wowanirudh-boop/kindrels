@@ -94,7 +94,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'breeze-cut',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -102,15 +102,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'quick-step',
+            moveId: 'hold-fast',
           },
           {
             level: 29,
-            moveId: 'ash-cloud',
+            moveId: 'scaleflare',
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'gale-call',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -194,7 +194,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'tectonic-crush',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -215,11 +215,11 @@ export const FAMILY = defineFamily(
           'cinder-flick',
           'shoulder-bump',
           'elder-gaze',
-          'breeze-cut',
+          'sly-nip',
           'hot-paw',
-          'quick-step',
-          'ash-cloud',
-          'clod-hurl',
+          'hold-fast',
+          'scaleflare',
+          'cheap-shot',
           'tail-sweep',
           'regal-poise',
           'rolling-charge',
@@ -228,19 +228,19 @@ export const FAMILY = defineFamily(
           'searing-brand',
           'crushing-hug',
           'ancestral-blast',
-          'fault-line',
+          'ambush-maul',
           'blaze-rush',
           'furnace-breath',
           'favouring-wind',
           'hoard-guard',
           'all-in-rush',
           'skyrend-dive',
-          'gale-call',
+          'dark-scheme',
           'magma-surge',
           'titan-press',
           'kiln-crash',
           'cataclysm-breath',
-          'tectonic-crush',
+          'grim-reckoning',
           'sun-call',
           'zenith-plunge',
           'tyrant-crush',

@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'stardust-flick',
+            moveId: 'snap-jab',
           },
           {
             level: 13,
@@ -107,23 +107,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'gravity-tug',
+            moveId: 'bile-spit',
           },
           {
             level: 35,
-            moveId: 'quick-step',
+            moveId: 'hold-fast',
           },
           {
             level: 42,
-            moveId: 'starshard-toss',
+            moveId: 'inner-force',
           },
           {
             level: 50,
-            moveId: 'goad',
+            moveId: 'gloom-pulse',
           },
           {
             level: 58,
-            moveId: 'gloom-pulse',
+            moveId: 'goad',
           },
           {
             level: 67,
@@ -131,11 +131,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
+            moveId: 'rising-knee',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'miasma-wave',
           },
           {
             level: 100,
@@ -147,19 +147,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bolide-crash',
-          },
-          {
-            level: 142,
             moveId: 'crushing-hug',
           },
           {
+            level: 142,
+            moveId: 'corroding-claw',
+          },
+          {
             level: 158,
-            moveId: 'nebula-ray',
+            moveId: 'steady-breath',
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'grapple-throw',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'second-wind',
+            moveId: 'purge-draught',
           },
           {
             level: 275,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'singularity-crush',
+            moveId: 'acid-maw',
           },
           {
             level: 373,
@@ -199,7 +199,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'nova-collapse',
+            moveId: 'spirit-cannon',
           },
           {
             level: 430,
@@ -215,34 +215,34 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'shoulder-bump',
           'sneer',
-          'stardust-flick',
+          'snap-jab',
           'stare-down',
           'cheap-shot',
           'shade-swipe',
-          'gravity-tug',
-          'quick-step',
-          'starshard-toss',
-          'goad',
+          'bile-spit',
+          'hold-fast',
+          'inner-force',
           'gloom-pulse',
+          'goad',
           'rolling-charge',
-          'ecliptic-swing',
-          'steady-breath',
+          'rising-knee',
+          'miasma-wave',
           'ambush-maul',
           'umbral-wave',
-          'bolide-crash',
           'crushing-hug',
-          'nebula-ray',
-          'iron-stance',
+          'corroding-claw',
+          'steady-breath',
+          'grapple-throw',
           'dark-scheme',
           'eclipse-rend',
           'all-in-rush',
-          'second-wind',
+          'purge-draught',
           'bracing-stance',
           'grim-reckoning',
           'midnight-requiem',
-          'singularity-crush',
+          'acid-maw',
           'titan-press',
-          'nova-collapse',
+          'spirit-cannon',
           'vanguard-smash',
           'grand-clamour',
         ],
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'stardust-flick',
+            moveId: 'snap-jab',
           },
           {
             level: 13,
@@ -340,23 +340,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'gravity-tug',
+            moveId: 'bile-spit',
           },
           {
             level: 35,
-            moveId: 'quick-step',
+            moveId: 'hold-fast',
           },
           {
             level: 42,
-            moveId: 'starshard-toss',
+            moveId: 'inner-force',
           },
           {
             level: 50,
-            moveId: 'goad',
+            moveId: 'gloom-pulse',
           },
           {
             level: 58,
-            moveId: 'gloom-pulse',
+            moveId: 'goad',
           },
           {
             level: 67,
@@ -364,11 +364,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
+            moveId: 'rising-knee',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'miasma-wave',
           },
           {
             level: 100,
@@ -380,19 +380,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bolide-crash',
-          },
-          {
-            level: 142,
             moveId: 'crushing-hug',
           },
           {
+            level: 142,
+            moveId: 'corroding-claw',
+          },
+          {
             level: 158,
-            moveId: 'nebula-ray',
+            moveId: 'steady-breath',
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'grapple-throw',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'second-wind',
+            moveId: 'purge-draught',
           },
           {
             level: 275,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'singularity-crush',
+            moveId: 'acid-maw',
           },
           {
             level: 373,
@@ -432,7 +432,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'nova-collapse',
+            moveId: 'spirit-cannon',
           },
           {
             level: 430,
@@ -448,34 +448,34 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'shoulder-bump',
           'sneer',
-          'stardust-flick',
+          'snap-jab',
           'stare-down',
           'cheap-shot',
           'shade-swipe',
-          'gravity-tug',
-          'quick-step',
-          'starshard-toss',
-          'goad',
+          'bile-spit',
+          'hold-fast',
+          'inner-force',
           'gloom-pulse',
+          'goad',
           'rolling-charge',
-          'ecliptic-swing',
-          'steady-breath',
+          'rising-knee',
+          'miasma-wave',
           'ambush-maul',
           'umbral-wave',
-          'bolide-crash',
           'crushing-hug',
-          'nebula-ray',
-          'iron-stance',
+          'corroding-claw',
+          'steady-breath',
+          'grapple-throw',
           'dark-scheme',
           'eclipse-rend',
           'all-in-rush',
-          'second-wind',
+          'purge-draught',
           'bracing-stance',
           'grim-reckoning',
           'midnight-requiem',
-          'singularity-crush',
+          'acid-maw',
           'titan-press',
-          'nova-collapse',
+          'spirit-cannon',
           'vanguard-smash',
           'grand-clamour',
         ],

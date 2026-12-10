@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'pebble-shot',
+            moveId: 'sly-nip',
           },
           {
             level: 1,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'rubble-toss',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'bramble-swipe',
           },
           {
             level: 88,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crag-crash',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'monolith-drop',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
@@ -207,12 +207,12 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'sand-call',
+            moveId: 'dark-scheme',
           },
         ],
         movePlan: [
           'buffeting-wind',
-          'pebble-shot',
+          'sly-nip',
           'breeze-cut',
           'shoulder-bump',
           'dim-thoughts',
@@ -220,23 +220,23 @@ export const FAMILY = defineFamily(
           'swoop',
           'hold-fast',
           'thought-lance',
-          'rubble-toss',
+          'cheap-shot',
           'read-intent',
           'kinetic-shove',
           'rolling-charge',
           'gale-slice',
-          'boulder-roll',
+          'bramble-swipe',
           'calm-focus',
           'crushing-hug',
           'mind-spike',
-          'crag-crash',
+          'ambush-maul',
           'mindfield-weave',
           'talon-dive',
           'canopy-beam',
           'clear-mind',
           'all-in-rush',
           'gale-call',
-          'monolith-drop',
+          'eclipse-rend',
           'skyfall-strike',
           'grand-clamour',
           'zenith-plunge',
@@ -244,7 +244,7 @@ export const FAMILY = defineFamily(
           'jetstream-burst',
           'titan-press',
           'telekinetic-slam',
-          'sand-call',
+          'dark-scheme',
         ],
         teachable: [
           'bite',
@@ -276,11 +276,11 @@ export const FAMILY = defineFamily(
         name: 'Vowzephyr',
         types: ['air', 'psychic'],
         base: {
-          hp: 65,
+          hp: 66,
           atk: 101,
           def: 76,
           spa: 93,
-          spd: 72,
+          spd: 71,
           spe: 126,
         },
         anatomy: ['legs', 'claws', 'jaws', 'wings'],
@@ -323,7 +323,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'pebble-shot',
+            moveId: 'sly-nip',
           },
           {
             level: 1,
@@ -355,7 +355,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'rubble-toss',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -375,7 +375,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'bramble-swipe',
           },
           {
             level: 88,
@@ -391,7 +391,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crag-crash',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -419,7 +419,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'monolith-drop',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
@@ -451,12 +451,12 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'sand-call',
+            moveId: 'dark-scheme',
           },
         ],
         movePlan: [
           'buffeting-wind',
-          'pebble-shot',
+          'sly-nip',
           'breeze-cut',
           'shoulder-bump',
           'dim-thoughts',
@@ -464,23 +464,23 @@ export const FAMILY = defineFamily(
           'swoop',
           'hold-fast',
           'thought-lance',
-          'rubble-toss',
+          'cheap-shot',
           'read-intent',
           'kinetic-shove',
           'rolling-charge',
           'gale-slice',
-          'boulder-roll',
+          'bramble-swipe',
           'calm-focus',
           'crushing-hug',
           'mind-spike',
-          'crag-crash',
+          'ambush-maul',
           'mindfield-weave',
           'talon-dive',
           'canopy-beam',
           'clear-mind',
           'all-in-rush',
           'gale-call',
-          'monolith-drop',
+          'eclipse-rend',
           'skyfall-strike',
           'grand-clamour',
           'zenith-plunge',
@@ -488,7 +488,7 @@ export const FAMILY = defineFamily(
           'jetstream-burst',
           'titan-press',
           'telekinetic-slam',
-          'sand-call',
+          'dark-scheme',
         ],
         teachable: [
           'bite',

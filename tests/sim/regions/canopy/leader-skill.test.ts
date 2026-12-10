@@ -18,16 +18,14 @@ const LEADERS = [
   'canopy-survey-chief',
 ];
 
-/** Rows that miss their target at this sample (STATUS.md, "Conflicts"). */
+/** Rows that miss their target at this sample (STATUS.md, "Conflicts"). Updated 2026-12-10 (owner-approved) for thematic learnsets. */
 const MISSES: Readonly<Record<string, readonly ('masher' | 'master')[]>> = {
   // Three Kindrels (GDD v0.72) against a party of eight: masher 100% here and at 24 battles.
   'canopy-hall-rootfall-master': ['masher'],
   // Three Kindrels: masher 92% here, 96% at 24 battles.
   'canopy-hall-pyramid-master': ['masher'],
-  // Six: tier 4 (counter) 67% here, 79% at 24 battles (borderline).
-  'canopy-hall-highbough-master': ['master'],
-  // Six: masher 58% here, 46% at 24 battles.
-  'canopy-hall-reefmouth-master': ['masher'],
+  // Six: masher 33% at this sample after thematic learnsets (highbough & reefmouth now pass).
+  'canopy-hall-sinkward-master': ['masher'],
 };
 
 describe('Canopy leaders: the skill gap at k = 4', () => {

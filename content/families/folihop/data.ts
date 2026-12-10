@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'eerie-whisper',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'mandible-nip',
           },
           {
             level: 18,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'sweep-kick',
+            moveId: 'swarm-darts',
           },
           {
             level: 42,
@@ -127,11 +127,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rising-knee',
+            moveId: 'drowsy-pollen',
           },
           {
             level: 77,
-            moveId: 'drowsy-pollen',
+            moveId: 'rolling-charge',
           },
           {
             level: 88,
@@ -139,7 +139,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 100,
-            moveId: 'crushing-hug',
+            moveId: 'husk-breaker',
           },
           {
             level: 113,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'wraith-raid',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'lingering-dread',
           },
           {
             level: 193,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'forest-fury',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 373,
-            moveId: 'spectre-crash',
+            moveId: 'zenith-plunge',
           },
           {
             level: 400,
@@ -203,36 +203,36 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'hive-onslaught',
           },
           {
             level: 460,
-            moveId: 'zenith-plunge',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
           'thorn-flick',
-          'battle-cry',
+          'eerie-whisper',
           'breeze-cut',
           'shoulder-bump',
           'buffeting-wind',
-          'snap-jab',
+          'mandible-nip',
           'swoop',
           'hold-fast',
           'leaf-dart',
-          'sweep-kick',
+          'swarm-darts',
           'sap-sip',
           'bramble-swipe',
           'steady-breath',
-          'rising-knee',
           'drowsy-pollen',
+          'rolling-charge',
           'gale-slice',
-          'crushing-hug',
+          'husk-breaker',
           'talon-dive',
-          'guard-breaker',
+          'wraith-raid',
           'canopy-beam',
           'timber-fall',
-          'iron-stance',
+          'lingering-dread',
           'gale-call',
           'all-in-rush',
           'skyfall-strike',
@@ -240,11 +240,11 @@ export const FAMILY = defineFamily(
           'verdant-siphon',
           'titan-press',
           'ironbark-ram',
-          'forest-fury',
-          'spectre-crash',
-          'wildwood-rite',
-          'vanguard-smash',
+          'chrysalis-flare',
           'zenith-plunge',
+          'wildwood-rite',
+          'hive-onslaught',
+          'grand-clamour',
         ],
         teachable: [
           'bite',
@@ -335,7 +335,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'eerie-whisper',
           },
           {
             level: 1,
@@ -351,7 +351,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'mandible-nip',
           },
           {
             level: 18,
@@ -367,7 +367,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'sweep-kick',
+            moveId: 'swarm-darts',
           },
           {
             level: 42,
@@ -383,11 +383,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rising-knee',
+            moveId: 'drowsy-pollen',
           },
           {
             level: 77,
-            moveId: 'drowsy-pollen',
+            moveId: 'rolling-charge',
           },
           {
             level: 88,
@@ -395,7 +395,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 100,
-            moveId: 'crushing-hug',
+            moveId: 'husk-breaker',
           },
           {
             level: 113,
@@ -403,7 +403,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'wraith-raid',
           },
           {
             level: 142,
@@ -415,7 +415,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'lingering-dread',
           },
           {
             level: 193,
@@ -447,11 +447,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'forest-fury',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 373,
-            moveId: 'spectre-crash',
+            moveId: 'zenith-plunge',
           },
           {
             level: 400,
@@ -459,36 +459,36 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'hive-onslaught',
           },
           {
             level: 460,
-            moveId: 'zenith-plunge',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
           'thorn-flick',
-          'battle-cry',
+          'eerie-whisper',
           'breeze-cut',
           'shoulder-bump',
           'buffeting-wind',
-          'snap-jab',
+          'mandible-nip',
           'swoop',
           'hold-fast',
           'leaf-dart',
-          'sweep-kick',
+          'swarm-darts',
           'sap-sip',
           'bramble-swipe',
           'steady-breath',
-          'rising-knee',
           'drowsy-pollen',
+          'rolling-charge',
           'gale-slice',
-          'crushing-hug',
+          'husk-breaker',
           'talon-dive',
-          'guard-breaker',
+          'wraith-raid',
           'canopy-beam',
           'timber-fall',
-          'iron-stance',
+          'lingering-dread',
           'gale-call',
           'all-in-rush',
           'skyfall-strike',
@@ -496,11 +496,11 @@ export const FAMILY = defineFamily(
           'verdant-siphon',
           'titan-press',
           'ironbark-ram',
-          'forest-fury',
-          'spectre-crash',
-          'wildwood-rite',
-          'vanguard-smash',
+          'chrysalis-flare',
           'zenith-plunge',
+          'wildwood-rite',
+          'hive-onslaught',
+          'grand-clamour',
         ],
         teachable: [
           'bite',

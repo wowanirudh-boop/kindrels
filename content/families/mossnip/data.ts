@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'burnish',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -91,15 +91,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'elder-gaze',
+            moveId: 'mud-fling',
           },
           {
             level: 13,
-            moveId: 'pebble-shot',
+            moveId: 'elder-gaze',
           },
           {
             level: 18,
-            moveId: 'leaf-dart',
+            moveId: 'tail-sweep',
           },
           {
             level: 23,
@@ -107,39 +107,39 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'sap-sip',
+            moveId: 'leaf-dart',
           },
           {
             level: 35,
-            moveId: 'gear-grind',
+            moveId: 'clod-hurl',
           },
           {
             level: 42,
-            moveId: 'tail-sweep',
+            moveId: 'sap-sip',
           },
           {
             level: 50,
-            moveId: 'drowsy-pollen',
-          },
-          {
-            level: 58,
-            moveId: 'rolling-charge',
-          },
-          {
-            level: 67,
-            moveId: 'regal-poise',
-          },
-          {
-            level: 77,
-            moveId: 'alloy-lash',
-          },
-          {
-            level: 88,
             moveId: 'bramble-swipe',
           },
           {
+            level: 58,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 67,
+            moveId: 'talon-rend',
+          },
+          {
+            level: 77,
+            moveId: 'furrow-charge',
+          },
+          {
+            level: 88,
+            moveId: 'drowsy-pollen',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crag-crash',
+            moveId: 'fault-line',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'plate-up',
+            moveId: 'quicksand-trap',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'bulwark-plating',
+            moveId: 'jagged-ground',
           },
           {
             level: 275,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'anvil-drop',
+            moveId: 'cataclysm-breath',
           },
           {
             level: 373,
-            moveId: 'cataclysm-breath',
+            moveId: 'hive-onslaught',
           },
           {
             level: 400,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'landslip-barrage',
+            moveId: 'tectonic-crush',
           },
           {
             level: 460,
@@ -212,38 +212,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'scale-swipe',
-          'burnish',
+          'dig-in',
           'thorn-flick',
           'stare-down',
+          'mud-fling',
           'elder-gaze',
-          'pebble-shot',
-          'leaf-dart',
-          'quick-step',
-          'sap-sip',
-          'gear-grind',
           'tail-sweep',
-          'drowsy-pollen',
-          'rolling-charge',
-          'regal-poise',
-          'alloy-lash',
+          'quick-step',
+          'leaf-dart',
+          'clod-hurl',
+          'sap-sip',
           'bramble-swipe',
-          'echo-burst',
+          'steady-breath',
+          'talon-rend',
+          'furrow-charge',
+          'drowsy-pollen',
+          'crushing-hug',
           'ancestral-blast',
-          'crag-crash',
+          'fault-line',
           'canopy-beam',
           'horncrest-charge',
-          'plate-up',
+          'quicksand-trap',
           'hoard-guard',
           'all-in-rush',
           'skyrend-dive',
-          'bulwark-plating',
+          'jagged-ground',
           'verdant-siphon',
           'titan-press',
           'ironbark-ram',
-          'anvil-drop',
           'cataclysm-breath',
+          'hive-onslaught',
           'wildwood-rite',
-          'landslip-barrage',
+          'tectonic-crush',
           'tyrant-crush',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'heal', 'powder', 'sound', 'terrain'],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'burnish',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -324,15 +324,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'elder-gaze',
+            moveId: 'mud-fling',
           },
           {
             level: 13,
-            moveId: 'pebble-shot',
+            moveId: 'elder-gaze',
           },
           {
             level: 18,
-            moveId: 'leaf-dart',
+            moveId: 'tail-sweep',
           },
           {
             level: 23,
@@ -340,39 +340,39 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'sap-sip',
+            moveId: 'leaf-dart',
           },
           {
             level: 35,
-            moveId: 'gear-grind',
+            moveId: 'clod-hurl',
           },
           {
             level: 42,
-            moveId: 'tail-sweep',
+            moveId: 'sap-sip',
           },
           {
             level: 50,
-            moveId: 'drowsy-pollen',
-          },
-          {
-            level: 58,
-            moveId: 'rolling-charge',
-          },
-          {
-            level: 67,
-            moveId: 'regal-poise',
-          },
-          {
-            level: 77,
-            moveId: 'alloy-lash',
-          },
-          {
-            level: 88,
             moveId: 'bramble-swipe',
           },
           {
+            level: 58,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 67,
+            moveId: 'talon-rend',
+          },
+          {
+            level: 77,
+            moveId: 'furrow-charge',
+          },
+          {
+            level: 88,
+            moveId: 'drowsy-pollen',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crag-crash',
+            moveId: 'fault-line',
           },
           {
             level: 142,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'plate-up',
+            moveId: 'quicksand-trap',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'bulwark-plating',
+            moveId: 'jagged-ground',
           },
           {
             level: 275,
@@ -424,11 +424,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'anvil-drop',
+            moveId: 'cataclysm-breath',
           },
           {
             level: 373,
-            moveId: 'cataclysm-breath',
+            moveId: 'hive-onslaught',
           },
           {
             level: 400,
@@ -436,7 +436,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'landslip-barrage',
+            moveId: 'tectonic-crush',
           },
           {
             level: 460,
@@ -445,38 +445,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'scale-swipe',
-          'burnish',
+          'dig-in',
           'thorn-flick',
           'stare-down',
+          'mud-fling',
           'elder-gaze',
-          'pebble-shot',
-          'leaf-dart',
-          'quick-step',
-          'sap-sip',
-          'gear-grind',
           'tail-sweep',
-          'drowsy-pollen',
-          'rolling-charge',
-          'regal-poise',
-          'alloy-lash',
+          'quick-step',
+          'leaf-dart',
+          'clod-hurl',
+          'sap-sip',
           'bramble-swipe',
-          'echo-burst',
+          'steady-breath',
+          'talon-rend',
+          'furrow-charge',
+          'drowsy-pollen',
+          'crushing-hug',
           'ancestral-blast',
-          'crag-crash',
+          'fault-line',
           'canopy-beam',
           'horncrest-charge',
-          'plate-up',
+          'quicksand-trap',
           'hoard-guard',
           'all-in-rush',
           'skyrend-dive',
-          'bulwark-plating',
+          'jagged-ground',
           'verdant-siphon',
           'titan-press',
           'ironbark-ram',
-          'anvil-drop',
           'cataclysm-breath',
+          'hive-onslaught',
           'wildwood-rite',
-          'landslip-barrage',
+          'tectonic-crush',
           'tyrant-crush',
         ],
         teachable: [

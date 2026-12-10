@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -91,15 +91,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'spray-shot',
-          },
-          {
-            level: 13,
             moveId: 'burnish',
           },
           {
+            level: 13,
+            moveId: 'sly-nip',
+          },
+          {
             level: 18,
-            moveId: 'gall-strike',
+            moveId: 'bile-spit',
           },
           {
             level: 23,
@@ -107,15 +107,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'bile-spit',
+            moveId: 'chime-pulse',
           },
           {
             level: 35,
-            moveId: 'current-ram',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
-            moveId: 'gear-grind',
+            moveId: 'gall-strike',
           },
           {
             level: 50,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'breaker-slam',
+            moveId: 'goad',
           },
           {
             level: 88,
@@ -143,23 +143,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'blight-pulse',
-          },
-          {
-            level: 127,
             moveId: 'corroding-claw',
           },
           {
-            level: 142,
-            moveId: 'deluge-beam',
+            level: 127,
+            moveId: 'umbral-wave',
           },
           {
-            level: 158,
+            level: 142,
             moveId: 'forge-hammer',
           },
           {
+            level: 158,
+            moveId: 'blight-pulse',
+          },
+          {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'guard-breaker',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'abyss-geyser',
+            moveId: 'anvil-drop',
           },
           {
             level: 373,
-            moveId: 'anvil-drop',
+            moveId: 'midnight-requiem',
           },
           {
             level: 400,
@@ -212,36 +212,36 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'rivet-tap',
-          'biting-chill',
+          'battle-cry',
           'venom-prick',
           'stare-down',
-          'spray-shot',
           'burnish',
-          'gall-strike',
-          'quick-step',
+          'sly-nip',
           'bile-spit',
-          'current-ram',
-          'gear-grind',
+          'quick-step',
+          'chime-pulse',
+          'cheap-shot',
+          'gall-strike',
           'plate-up',
           'rolling-charge',
           'miasma-wave',
-          'breaker-slam',
+          'goad',
           'venom-dose',
           'crushing-hug',
-          'blight-pulse',
           'corroding-claw',
-          'deluge-beam',
+          'umbral-wave',
           'forge-hammer',
-          'frost-armour',
+          'blight-pulse',
+          'guard-breaker',
           'bulwark-plating',
           'all-in-rush',
           'piston-drive',
-          'crystal-ward',
+          'dark-scheme',
           'rot-crush',
           'grand-clamour',
           'acid-maw',
-          'abyss-geyser',
           'anvil-drop',
+          'midnight-requiem',
           'purge-draught',
           'titan-press',
           'coilgun-blast',
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -324,15 +324,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'spray-shot',
-          },
-          {
-            level: 13,
             moveId: 'burnish',
           },
           {
+            level: 13,
+            moveId: 'sly-nip',
+          },
+          {
             level: 18,
-            moveId: 'gall-strike',
+            moveId: 'bile-spit',
           },
           {
             level: 23,
@@ -340,15 +340,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'bile-spit',
+            moveId: 'chime-pulse',
           },
           {
             level: 35,
-            moveId: 'current-ram',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
-            moveId: 'gear-grind',
+            moveId: 'gall-strike',
           },
           {
             level: 50,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'breaker-slam',
+            moveId: 'goad',
           },
           {
             level: 88,
@@ -376,23 +376,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'blight-pulse',
-          },
-          {
-            level: 127,
             moveId: 'corroding-claw',
           },
           {
-            level: 142,
-            moveId: 'deluge-beam',
+            level: 127,
+            moveId: 'umbral-wave',
           },
           {
-            level: 158,
+            level: 142,
             moveId: 'forge-hammer',
           },
           {
+            level: 158,
+            moveId: 'blight-pulse',
+          },
+          {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'guard-breaker',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -424,11 +424,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'abyss-geyser',
+            moveId: 'anvil-drop',
           },
           {
             level: 373,
-            moveId: 'anvil-drop',
+            moveId: 'midnight-requiem',
           },
           {
             level: 400,
@@ -445,36 +445,36 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'rivet-tap',
-          'biting-chill',
+          'battle-cry',
           'venom-prick',
           'stare-down',
-          'spray-shot',
           'burnish',
-          'gall-strike',
-          'quick-step',
+          'sly-nip',
           'bile-spit',
-          'current-ram',
-          'gear-grind',
+          'quick-step',
+          'chime-pulse',
+          'cheap-shot',
+          'gall-strike',
           'plate-up',
           'rolling-charge',
           'miasma-wave',
-          'breaker-slam',
+          'goad',
           'venom-dose',
           'crushing-hug',
-          'blight-pulse',
           'corroding-claw',
-          'deluge-beam',
+          'umbral-wave',
           'forge-hammer',
-          'frost-armour',
+          'blight-pulse',
+          'guard-breaker',
           'bulwark-plating',
           'all-in-rush',
           'piston-drive',
-          'crystal-ward',
+          'dark-scheme',
           'rot-crush',
           'grand-clamour',
           'acid-maw',
-          'abyss-geyser',
           'anvil-drop',
+          'midnight-requiem',
           'purge-draught',
           'titan-press',
           'coilgun-blast',

@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'stardust-flick',
+            moveId: 'breeze-cut',
           },
           {
             level: 1,
@@ -91,11 +91,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'static-nip',
+            moveId: 'stardust-flick',
           },
           {
             level: 13,
-            moveId: 'battle-cry',
+            moveId: 'static-nip',
           },
           {
             level: 18,
@@ -107,11 +107,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'gravity-tug',
+            moveId: 'hold-fast',
           },
           {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'gravity-tug',
           },
           {
             level: 42,
@@ -123,11 +123,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'inner-force',
+            moveId: 'gale-slice',
           },
           {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
@@ -135,15 +135,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'swarm-darts',
+            moveId: 'rolling-charge',
           },
           {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'arc-lance',
           },
           {
             level: 113,
-            moveId: 'arc-lance',
+            moveId: 'drone-wave',
           },
           {
             level: 127,
@@ -151,15 +151,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'drone-wave',
+            moveId: 'husk-breaker',
           },
           {
             level: 158,
-            moveId: 'storm-call',
+            moveId: 'vortex-lance',
           },
           {
             level: 175,
-            moveId: 'bolide-crash',
+            moveId: 'storm-call',
           },
           {
             level: 193,
@@ -167,19 +167,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'pulsar-burst',
-          },
-          {
-            level: 232,
             moveId: 'bracing-stance',
           },
           {
+            level: 232,
+            moveId: 'pulsar-burst',
+          },
+          {
             level: 253,
-            moveId: 'charged-field',
+            moveId: 'surge-ram',
           },
           {
             level: 275,
-            moveId: 'surge-ram',
+            moveId: 'charged-field',
           },
           {
             level: 298,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'nova-collapse',
+            moveId: 'jetstream-burst',
           },
           {
             level: 373,
@@ -199,52 +199,52 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
-          },
-          {
-            level: 430,
             moveId: 'hive-onslaught',
           },
           {
+            level: 430,
+            moveId: 'nova-collapse',
+          },
+          {
             level: 460,
-            moveId: 'thread-trap',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
           'silk-snare',
-          'stardust-flick',
+          'breeze-cut',
           'mandible-nip',
           'stare-down',
+          'stardust-flick',
           'static-nip',
-          'battle-cry',
           'chitter',
           'spark-arc',
-          'gravity-tug',
           'hold-fast',
+          'gravity-tug',
           'jolt-dash',
           'numbing-pulse',
-          'inner-force',
-          'rolling-charge',
+          'gale-slice',
+          'steady-breath',
           'swarm-signal',
-          'swarm-darts',
-          'echo-burst',
+          'rolling-charge',
           'arc-lance',
-          'nebula-ray',
           'drone-wave',
+          'nebula-ray',
+          'husk-breaker',
+          'vortex-lance',
           'storm-call',
-          'bolide-crash',
           'locust-storm',
-          'pulsar-burst',
           'bracing-stance',
-          'charged-field',
+          'pulsar-burst',
           'surge-ram',
+          'charged-field',
           'grand-clamour',
           'chrysalis-flare',
-          'nova-collapse',
+          'jetstream-burst',
           'tempest-arc',
-          'spirit-cannon',
           'hive-onslaught',
-          'thread-trap',
+          'nova-collapse',
+          'titan-press',
         ],
         teachable: [
           'beam',
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'stardust-flick',
+            moveId: 'breeze-cut',
           },
           {
             level: 1,
@@ -336,11 +336,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'static-nip',
+            moveId: 'stardust-flick',
           },
           {
             level: 13,
-            moveId: 'battle-cry',
+            moveId: 'static-nip',
           },
           {
             level: 18,
@@ -352,11 +352,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'gravity-tug',
+            moveId: 'hold-fast',
           },
           {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'gravity-tug',
           },
           {
             level: 42,
@@ -368,11 +368,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'inner-force',
+            moveId: 'gale-slice',
           },
           {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
@@ -380,15 +380,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'swarm-darts',
+            moveId: 'rolling-charge',
           },
           {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'arc-lance',
           },
           {
             level: 113,
-            moveId: 'arc-lance',
+            moveId: 'drone-wave',
           },
           {
             level: 127,
@@ -396,15 +396,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'drone-wave',
+            moveId: 'husk-breaker',
           },
           {
             level: 158,
-            moveId: 'storm-call',
+            moveId: 'vortex-lance',
           },
           {
             level: 175,
-            moveId: 'bolide-crash',
+            moveId: 'storm-call',
           },
           {
             level: 193,
@@ -412,19 +412,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'pulsar-burst',
-          },
-          {
-            level: 232,
             moveId: 'bracing-stance',
           },
           {
+            level: 232,
+            moveId: 'pulsar-burst',
+          },
+          {
             level: 253,
-            moveId: 'charged-field',
+            moveId: 'surge-ram',
           },
           {
             level: 275,
-            moveId: 'surge-ram',
+            moveId: 'charged-field',
           },
           {
             level: 298,
@@ -436,7 +436,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'nova-collapse',
+            moveId: 'jetstream-burst',
           },
           {
             level: 373,
@@ -444,52 +444,52 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
-          },
-          {
-            level: 430,
             moveId: 'hive-onslaught',
           },
           {
+            level: 430,
+            moveId: 'nova-collapse',
+          },
+          {
             level: 460,
-            moveId: 'thread-trap',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
           'silk-snare',
-          'stardust-flick',
+          'breeze-cut',
           'mandible-nip',
           'stare-down',
+          'stardust-flick',
           'static-nip',
-          'battle-cry',
           'chitter',
           'spark-arc',
-          'gravity-tug',
           'hold-fast',
+          'gravity-tug',
           'jolt-dash',
           'numbing-pulse',
-          'inner-force',
-          'rolling-charge',
+          'gale-slice',
+          'steady-breath',
           'swarm-signal',
-          'swarm-darts',
-          'echo-burst',
+          'rolling-charge',
           'arc-lance',
-          'nebula-ray',
           'drone-wave',
+          'nebula-ray',
+          'husk-breaker',
+          'vortex-lance',
           'storm-call',
-          'bolide-crash',
           'locust-storm',
-          'pulsar-burst',
           'bracing-stance',
-          'charged-field',
+          'pulsar-burst',
           'surge-ram',
+          'charged-field',
           'grand-clamour',
           'chrysalis-flare',
-          'nova-collapse',
+          'jetstream-burst',
           'tempest-arc',
-          'spirit-cannon',
           'hive-onslaught',
-          'thread-trap',
+          'nova-collapse',
+          'titan-press',
         ],
         teachable: [
           'beam',
@@ -569,7 +569,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'stardust-flick',
+            moveId: 'breeze-cut',
           },
           {
             level: 1,
@@ -581,11 +581,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'static-nip',
+            moveId: 'stardust-flick',
           },
           {
             level: 13,
-            moveId: 'battle-cry',
+            moveId: 'static-nip',
           },
           {
             level: 18,
@@ -597,11 +597,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'gravity-tug',
+            moveId: 'hold-fast',
           },
           {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'gravity-tug',
           },
           {
             level: 42,
@@ -613,11 +613,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'inner-force',
+            moveId: 'gale-slice',
           },
           {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
@@ -625,15 +625,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'swarm-darts',
+            moveId: 'rolling-charge',
           },
           {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'arc-lance',
           },
           {
             level: 113,
-            moveId: 'arc-lance',
+            moveId: 'drone-wave',
           },
           {
             level: 127,
@@ -641,15 +641,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'drone-wave',
+            moveId: 'husk-breaker',
           },
           {
             level: 158,
-            moveId: 'storm-call',
+            moveId: 'vortex-lance',
           },
           {
             level: 175,
-            moveId: 'bolide-crash',
+            moveId: 'storm-call',
           },
           {
             level: 193,
@@ -657,19 +657,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'pulsar-burst',
-          },
-          {
-            level: 232,
             moveId: 'bracing-stance',
           },
           {
+            level: 232,
+            moveId: 'pulsar-burst',
+          },
+          {
             level: 253,
-            moveId: 'charged-field',
+            moveId: 'surge-ram',
           },
           {
             level: 275,
-            moveId: 'surge-ram',
+            moveId: 'charged-field',
           },
           {
             level: 298,
@@ -681,7 +681,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'nova-collapse',
+            moveId: 'jetstream-burst',
           },
           {
             level: 373,
@@ -689,52 +689,52 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
-          },
-          {
-            level: 430,
             moveId: 'hive-onslaught',
           },
           {
+            level: 430,
+            moveId: 'nova-collapse',
+          },
+          {
             level: 460,
-            moveId: 'thread-trap',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
           'silk-snare',
-          'stardust-flick',
+          'breeze-cut',
           'mandible-nip',
           'stare-down',
+          'stardust-flick',
           'static-nip',
-          'battle-cry',
           'chitter',
           'spark-arc',
-          'gravity-tug',
           'hold-fast',
+          'gravity-tug',
           'jolt-dash',
           'numbing-pulse',
-          'inner-force',
-          'rolling-charge',
+          'gale-slice',
+          'steady-breath',
           'swarm-signal',
-          'swarm-darts',
-          'echo-burst',
+          'rolling-charge',
           'arc-lance',
-          'nebula-ray',
           'drone-wave',
+          'nebula-ray',
+          'husk-breaker',
+          'vortex-lance',
           'storm-call',
-          'bolide-crash',
           'locust-storm',
-          'pulsar-burst',
           'bracing-stance',
-          'charged-field',
+          'pulsar-burst',
           'surge-ram',
+          'charged-field',
           'grand-clamour',
           'chrysalis-flare',
-          'nova-collapse',
+          'jetstream-burst',
           'tempest-arc',
-          'spirit-cannon',
           'hive-onslaught',
-          'thread-trap',
+          'nova-collapse',
+          'titan-press',
         ],
         teachable: [
           'beam',

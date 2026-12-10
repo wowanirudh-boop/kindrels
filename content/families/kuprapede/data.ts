@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'gear-grind',
+            moveId: 'cheap-shot',
           },
           {
             level: 35,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'hot-paw',
+            moveId: 'gear-grind',
           },
           {
             level: 50,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'chime-pulse',
+            moveId: 'gloom-pulse',
           },
           {
             level: 88,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'blaze-rush',
+            moveId: 'forge-hammer',
           },
           {
             level: 142,
@@ -155,11 +155,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'furnace-breath',
+            moveId: 'magnetic-lance',
           },
           {
             level: 175,
-            moveId: 'plate-up',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'kiln-crash',
+            moveId: 'grim-reckoning',
           },
           {
             level: 460,
@@ -219,20 +219,20 @@ export const FAMILY = defineFamily(
           'stare-down',
           'clod-hurl',
           'dust-spiral',
-          'gear-grind',
+          'cheap-shot',
           'quick-step',
-          'hot-paw',
+          'gear-grind',
           'quicksand-trap',
           'furrow-charge',
           'steady-breath',
-          'chime-pulse',
+          'gloom-pulse',
           'rolling-charge',
           'fault-line',
           'bedrock-pulse',
-          'blaze-rush',
+          'forge-hammer',
           'crushing-hug',
-          'furnace-breath',
-          'plate-up',
+          'magnetic-lance',
+          'goad',
           'jagged-ground',
           'tremor-stomp',
           'all-in-rush',
@@ -243,7 +243,7 @@ export const FAMILY = defineFamily(
           'anvil-drop',
           'titan-press',
           'coilgun-blast',
-          'kiln-crash',
+          'grim-reckoning',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'terrain'],
@@ -340,7 +340,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'gear-grind',
+            moveId: 'cheap-shot',
           },
           {
             level: 35,
@@ -348,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'hot-paw',
+            moveId: 'gear-grind',
           },
           {
             level: 50,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'chime-pulse',
+            moveId: 'gloom-pulse',
           },
           {
             level: 88,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'blaze-rush',
+            moveId: 'forge-hammer',
           },
           {
             level: 142,
@@ -388,11 +388,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'furnace-breath',
+            moveId: 'magnetic-lance',
           },
           {
             level: 175,
-            moveId: 'plate-up',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -436,7 +436,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'kiln-crash',
+            moveId: 'grim-reckoning',
           },
           {
             level: 460,
@@ -452,20 +452,20 @@ export const FAMILY = defineFamily(
           'stare-down',
           'clod-hurl',
           'dust-spiral',
-          'gear-grind',
+          'cheap-shot',
           'quick-step',
-          'hot-paw',
+          'gear-grind',
           'quicksand-trap',
           'furrow-charge',
           'steady-breath',
-          'chime-pulse',
+          'gloom-pulse',
           'rolling-charge',
           'fault-line',
           'bedrock-pulse',
-          'blaze-rush',
+          'forge-hammer',
           'crushing-hug',
-          'furnace-breath',
-          'plate-up',
+          'magnetic-lance',
+          'goad',
           'jagged-ground',
           'tremor-stomp',
           'all-in-rush',
@@ -476,7 +476,7 @@ export const FAMILY = defineFamily(
           'anvil-drop',
           'titan-press',
           'coilgun-blast',
-          'kiln-crash',
+          'grim-reckoning',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'terrain'],

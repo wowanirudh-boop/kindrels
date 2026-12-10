@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'buffeting-wind',
+            moveId: 'kindle',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'breeze-cut',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -111,11 +111,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'gall-strike',
           },
           {
             level: 42,
-            moveId: 'gall-strike',
+            moveId: 'hot-paw',
           },
           {
             level: 50,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'favouring-wind',
+            moveId: 'searing-brand',
           },
           {
             level: 88,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'blaze-rush',
           },
           {
             level: 142,
@@ -155,11 +155,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'venom-dose',
+            moveId: 'husk-breaker',
           },
           {
             level: 175,
-            moveId: 'furrow-charge',
+            moveId: 'venom-dose',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'gale-call',
+            moveId: 'sun-call',
           },
           {
             level: 275,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 373,
@@ -212,35 +212,35 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'sly-nip',
-          'buffeting-wind',
+          'kindle',
           'venom-prick',
           'stare-down',
-          'breeze-cut',
+          'cinder-flick',
           'foul-mist',
           'cheap-shot',
           'quick-step',
           'bile-spit',
-          'clod-hurl',
           'gall-strike',
+          'hot-paw',
           'goad',
           'rolling-charge',
           'gloom-pulse',
-          'favouring-wind',
+          'searing-brand',
           'miasma-wave',
           'crushing-hug',
           'corroding-claw',
-          'fault-line',
+          'blaze-rush',
           'blight-pulse',
+          'husk-breaker',
           'venom-dose',
-          'furrow-charge',
           'dark-scheme',
           'all-in-rush',
           'eclipse-rend',
-          'gale-call',
+          'sun-call',
           'rot-crush',
           'grand-clamour',
           'acid-maw',
-          'core-eruption',
+          'chrysalis-flare',
           'grim-reckoning',
           'purge-draught',
           'titan-press',
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'buffeting-wind',
+            moveId: 'kindle',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'breeze-cut',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -344,11 +344,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'gall-strike',
           },
           {
             level: 42,
-            moveId: 'gall-strike',
+            moveId: 'hot-paw',
           },
           {
             level: 50,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'favouring-wind',
+            moveId: 'searing-brand',
           },
           {
             level: 88,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'blaze-rush',
           },
           {
             level: 142,
@@ -388,11 +388,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'venom-dose',
+            moveId: 'husk-breaker',
           },
           {
             level: 175,
-            moveId: 'furrow-charge',
+            moveId: 'venom-dose',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'gale-call',
+            moveId: 'sun-call',
           },
           {
             level: 275,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 373,
@@ -445,35 +445,35 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'sly-nip',
-          'buffeting-wind',
+          'kindle',
           'venom-prick',
           'stare-down',
-          'breeze-cut',
+          'cinder-flick',
           'foul-mist',
           'cheap-shot',
           'quick-step',
           'bile-spit',
-          'clod-hurl',
           'gall-strike',
+          'hot-paw',
           'goad',
           'rolling-charge',
           'gloom-pulse',
-          'favouring-wind',
+          'searing-brand',
           'miasma-wave',
           'crushing-hug',
           'corroding-claw',
-          'fault-line',
+          'blaze-rush',
           'blight-pulse',
+          'husk-breaker',
           'venom-dose',
-          'furrow-charge',
           'dark-scheme',
           'all-in-rush',
           'eclipse-rend',
-          'gale-call',
+          'sun-call',
           'rot-crush',
           'grand-clamour',
           'acid-maw',
-          'core-eruption',
+          'chrysalis-flare',
           'grim-reckoning',
           'purge-draught',
           'titan-press',

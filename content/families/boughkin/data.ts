@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'swarm-darts',
           },
           {
             level: 50,
@@ -135,7 +135,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'quicksand-trap',
           },
           {
             level: 100,
@@ -151,11 +151,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'bedrock-pulse',
+            moveId: 'fault-line',
           },
           {
             level: 158,
-            moveId: 'fault-line',
+            moveId: 'husk-breaker',
           },
           {
             level: 175,
@@ -171,7 +171,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'jagged-ground',
+            moveId: 'tremor-stomp',
           },
           {
             level: 253,
@@ -179,7 +179,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'mountain-breaker',
+            moveId: 'jagged-ground',
           },
           {
             level: 298,
@@ -195,24 +195,24 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'second-wind',
+            moveId: 'hive-onslaught',
           },
           {
             level: 400,
-            moveId: 'tectonic-crush',
-          },
-          {
-            level: 430,
             moveId: 'bracing-stance',
           },
           {
+            level: 430,
+            moveId: 'tectonic-crush',
+          },
+          {
             level: 460,
-            moveId: 'vanguard-smash',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
           'thorn-flick',
-          'battle-cry',
+          'dig-in',
           'shoulder-bump',
           'sticky-sap',
           'mud-fling',
@@ -221,30 +221,30 @@ export const FAMILY = defineFamily(
           'sap-sip',
           'clod-hurl',
           'quick-step',
-          'sweep-kick',
+          'swarm-darts',
           'drowsy-pollen',
           'rolling-charge',
           'furrow-charge',
           'steady-breath',
-          'rising-knee',
+          'quicksand-trap',
           'timber-fall',
           'canopy-beam',
           'crushing-hug',
-          'bedrock-pulse',
           'fault-line',
+          'husk-breaker',
           'echo-burst',
           'wildwood-rite',
           'verdant-siphon',
-          'jagged-ground',
+          'tremor-stomp',
           'all-in-rush',
-          'mountain-breaker',
+          'jagged-ground',
           'ironbark-ram',
           'forest-fury',
           'titan-press',
-          'second-wind',
-          'tectonic-crush',
+          'hive-onslaught',
           'bracing-stance',
-          'vanguard-smash',
+          'tectonic-crush',
+          'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'heal', 'powder', 'sound', 'terrain'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -348,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'swarm-darts',
           },
           {
             level: 50,
@@ -368,7 +368,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'quicksand-trap',
           },
           {
             level: 100,
@@ -384,11 +384,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'bedrock-pulse',
+            moveId: 'fault-line',
           },
           {
             level: 158,
-            moveId: 'fault-line',
+            moveId: 'husk-breaker',
           },
           {
             level: 175,
@@ -404,7 +404,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'jagged-ground',
+            moveId: 'tremor-stomp',
           },
           {
             level: 253,
@@ -412,7 +412,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'mountain-breaker',
+            moveId: 'jagged-ground',
           },
           {
             level: 298,
@@ -428,24 +428,24 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'second-wind',
+            moveId: 'hive-onslaught',
           },
           {
             level: 400,
-            moveId: 'tectonic-crush',
-          },
-          {
-            level: 430,
             moveId: 'bracing-stance',
           },
           {
+            level: 430,
+            moveId: 'tectonic-crush',
+          },
+          {
             level: 460,
-            moveId: 'vanguard-smash',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
           'thorn-flick',
-          'battle-cry',
+          'dig-in',
           'shoulder-bump',
           'sticky-sap',
           'mud-fling',
@@ -454,30 +454,30 @@ export const FAMILY = defineFamily(
           'sap-sip',
           'clod-hurl',
           'quick-step',
-          'sweep-kick',
+          'swarm-darts',
           'drowsy-pollen',
           'rolling-charge',
           'furrow-charge',
           'steady-breath',
-          'rising-knee',
+          'quicksand-trap',
           'timber-fall',
           'canopy-beam',
           'crushing-hug',
-          'bedrock-pulse',
           'fault-line',
+          'husk-breaker',
           'echo-burst',
           'wildwood-rite',
           'verdant-siphon',
-          'jagged-ground',
+          'tremor-stomp',
           'all-in-rush',
-          'mountain-breaker',
+          'jagged-ground',
           'ironbark-ram',
           'forest-fury',
           'titan-press',
-          'second-wind',
-          'tectonic-crush',
+          'hive-onslaught',
           'bracing-stance',
-          'vanguard-smash',
+          'tectonic-crush',
+          'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'heal', 'powder', 'sound', 'terrain'],
         evolutions: [
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -581,7 +581,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'swarm-darts',
           },
           {
             level: 50,
@@ -601,7 +601,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'quicksand-trap',
           },
           {
             level: 100,
@@ -617,11 +617,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'bedrock-pulse',
+            moveId: 'fault-line',
           },
           {
             level: 158,
-            moveId: 'fault-line',
+            moveId: 'husk-breaker',
           },
           {
             level: 175,
@@ -637,7 +637,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'jagged-ground',
+            moveId: 'tremor-stomp',
           },
           {
             level: 253,
@@ -645,7 +645,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'mountain-breaker',
+            moveId: 'jagged-ground',
           },
           {
             level: 298,
@@ -661,24 +661,24 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'second-wind',
+            moveId: 'hive-onslaught',
           },
           {
             level: 400,
-            moveId: 'tectonic-crush',
-          },
-          {
-            level: 430,
             moveId: 'bracing-stance',
           },
           {
+            level: 430,
+            moveId: 'tectonic-crush',
+          },
+          {
             level: 460,
-            moveId: 'vanguard-smash',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
           'thorn-flick',
-          'battle-cry',
+          'dig-in',
           'shoulder-bump',
           'sticky-sap',
           'mud-fling',
@@ -687,30 +687,30 @@ export const FAMILY = defineFamily(
           'sap-sip',
           'clod-hurl',
           'quick-step',
-          'sweep-kick',
+          'swarm-darts',
           'drowsy-pollen',
           'rolling-charge',
           'furrow-charge',
           'steady-breath',
-          'rising-knee',
+          'quicksand-trap',
           'timber-fall',
           'canopy-beam',
           'crushing-hug',
-          'bedrock-pulse',
           'fault-line',
+          'husk-breaker',
           'echo-burst',
           'wildwood-rite',
           'verdant-siphon',
-          'jagged-ground',
+          'tremor-stomp',
           'all-in-rush',
-          'mountain-breaker',
+          'jagged-ground',
           'ironbark-ram',
           'forest-fury',
           'titan-press',
-          'second-wind',
-          'tectonic-crush',
+          'hive-onslaught',
           'bracing-stance',
-          'vanguard-smash',
+          'tectonic-crush',
+          'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'heal', 'powder', 'sound', 'terrain'],
         evolutions: [],

@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'gear-grind',
+            moveId: 'clod-hurl',
           },
           {
             level: 35,
@@ -127,7 +127,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'alloy-lash',
+            moveId: 'furrow-charge',
           },
           {
             level: 77,
@@ -151,7 +151,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'forge-hammer',
+            moveId: 'fault-line',
           },
           {
             level: 158,
@@ -171,7 +171,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'piston-drive',
+            moveId: 'skyfall-strike',
           },
           {
             level: 253,
@@ -179,7 +179,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'skyfall-strike',
+            moveId: 'tremor-stomp',
           },
           {
             level: 298,
@@ -195,11 +195,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'bulwark-plating',
+            moveId: 'gale-call',
           },
           {
             level: 400,
-            moveId: 'anvil-drop',
+            moveId: 'tectonic-crush',
           },
           {
             level: 430,
@@ -219,30 +219,30 @@ export const FAMILY = defineFamily(
           'stare-down',
           'leaf-dart',
           'sap-sip',
-          'gear-grind',
+          'clod-hurl',
           'quick-step',
           'swoop',
           'drowsy-pollen',
           'rolling-charge',
-          'alloy-lash',
+          'furrow-charge',
           'steady-breath',
           'gale-slice',
           'timber-fall',
           'canopy-beam',
           'crushing-hug',
-          'forge-hammer',
+          'fault-line',
           'favouring-wind',
           'echo-burst',
           'wildwood-rite',
           'verdant-siphon',
-          'piston-drive',
-          'all-in-rush',
           'skyfall-strike',
+          'all-in-rush',
+          'tremor-stomp',
           'ironbark-ram',
           'forest-fury',
           'titan-press',
-          'bulwark-plating',
-          'anvil-drop',
+          'gale-call',
+          'tectonic-crush',
           'bracing-stance',
           'zenith-plunge',
         ],
@@ -352,7 +352,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'gear-grind',
+            moveId: 'swarm-darts',
           },
           {
             level: 35,
@@ -372,15 +372,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'alloy-lash',
+            moveId: 'favouring-wind',
           },
           {
             level: 77,
-            moveId: 'steady-breath',
+            moveId: 'gale-slice',
           },
           {
             level: 88,
-            moveId: 'gale-slice',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -396,7 +396,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'forge-hammer',
+            moveId: 'husk-breaker',
           },
           {
             level: 158,
@@ -416,7 +416,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'bulwark-plating',
+            moveId: 'skyfall-strike',
           },
           {
             level: 253,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'piston-drive',
+            moveId: 'gale-call',
           },
           {
             level: 298,
@@ -440,11 +440,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'gale-call',
+            moveId: 'hive-onslaught',
           },
           {
             level: 400,
-            moveId: 'anvil-drop',
+            moveId: 'zenith-plunge',
           },
           {
             level: 430,
@@ -452,7 +452,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'zenith-plunge',
+            moveId: 'thread-trap',
           },
         ],
         movePlan: [
@@ -464,32 +464,32 @@ export const FAMILY = defineFamily(
           'stare-down',
           'leaf-dart',
           'sap-sip',
-          'gear-grind',
+          'swarm-darts',
           'quick-step',
           'swoop',
           'drowsy-pollen',
           'rolling-charge',
-          'alloy-lash',
-          'steady-breath',
+          'favouring-wind',
           'gale-slice',
+          'steady-breath',
           'timber-fall',
           'canopy-beam',
           'crushing-hug',
-          'forge-hammer',
+          'husk-breaker',
           'talon-dive',
           'echo-burst',
           'wildwood-rite',
           'verdant-siphon',
-          'bulwark-plating',
+          'skyfall-strike',
           'all-in-rush',
-          'piston-drive',
+          'gale-call',
           'ironbark-ram',
           'forest-fury',
           'titan-press',
-          'gale-call',
-          'anvil-drop',
-          'bracing-stance',
+          'hive-onslaught',
           'zenith-plunge',
+          'bracing-stance',
+          'thread-trap',
         ],
         teachable: [
           'bite',
@@ -598,7 +598,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'gear-grind',
+            moveId: 'swarm-darts',
           },
           {
             level: 35,
@@ -618,15 +618,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'alloy-lash',
+            moveId: 'favouring-wind',
           },
           {
             level: 77,
-            moveId: 'steady-breath',
+            moveId: 'gale-slice',
           },
           {
             level: 88,
-            moveId: 'gale-slice',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -642,7 +642,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'forge-hammer',
+            moveId: 'husk-breaker',
           },
           {
             level: 158,
@@ -662,7 +662,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'bulwark-plating',
+            moveId: 'skyfall-strike',
           },
           {
             level: 253,
@@ -670,7 +670,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'piston-drive',
+            moveId: 'gale-call',
           },
           {
             level: 298,
@@ -686,11 +686,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'gale-call',
+            moveId: 'hive-onslaught',
           },
           {
             level: 400,
-            moveId: 'anvil-drop',
+            moveId: 'zenith-plunge',
           },
           {
             level: 430,
@@ -698,7 +698,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'zenith-plunge',
+            moveId: 'thread-trap',
           },
         ],
         movePlan: [
@@ -710,32 +710,32 @@ export const FAMILY = defineFamily(
           'stare-down',
           'leaf-dart',
           'sap-sip',
-          'gear-grind',
+          'swarm-darts',
           'quick-step',
           'swoop',
           'drowsy-pollen',
           'rolling-charge',
-          'alloy-lash',
-          'steady-breath',
+          'favouring-wind',
           'gale-slice',
+          'steady-breath',
           'timber-fall',
           'canopy-beam',
           'crushing-hug',
-          'forge-hammer',
+          'husk-breaker',
           'talon-dive',
           'echo-burst',
           'wildwood-rite',
           'verdant-siphon',
-          'bulwark-plating',
+          'skyfall-strike',
           'all-in-rush',
-          'piston-drive',
+          'gale-call',
           'ironbark-ram',
           'forest-fury',
           'titan-press',
-          'gale-call',
-          'anvil-drop',
-          'bracing-stance',
+          'hive-onslaught',
           'zenith-plunge',
+          'bracing-stance',
+          'thread-trap',
         ],
         teachable: [
           'bite',

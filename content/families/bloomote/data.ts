@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'orbit-shift',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'stardust-flick',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'inner-force',
+            moveId: 'undertow',
           },
           {
             level: 50,
@@ -131,11 +131,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'iron-stance',
+            moveId: 'rain-chant',
           },
           {
             level: 88,
-            moveId: 'ecliptic-swing',
+            moveId: 'breaker-slam',
           },
           {
             level: 100,
@@ -151,15 +151,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'nebula-ray',
+            moveId: 'deluge-beam',
           },
           {
             level: 158,
-            moveId: 'crushing-hug',
+            moveId: 'nebula-ray',
           },
           {
             level: 175,
-            moveId: 'bolide-crash',
+            moveId: 'crushing-hug',
           },
           {
             level: 193,
@@ -179,7 +179,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'second-wind',
+            moveId: 'all-in-rush',
           },
           {
             level: 298,
@@ -191,60 +191,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'grand-clamour',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'nova-collapse',
+            moveId: 'grand-clamour',
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'nova-collapse',
           },
           {
             level: 430,
-            moveId: 'titan-press',
+            moveId: 'starfall-rite',
           },
           {
             level: 460,
-            moveId: 'all-in-rush',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
           'mind-prod',
-          'battle-cry',
+          'orbit-shift',
           'shoulder-bump',
           'dim-thoughts',
-          'stardust-flick',
+          'spray-shot',
           'stare-down',
           'thought-lance',
           'read-intent',
           'gravity-tug',
           'quick-step',
-          'inner-force',
+          'undertow',
           'kinetic-shove',
           'calm-focus',
           'rolling-charge',
-          'iron-stance',
-          'ecliptic-swing',
+          'rain-chant',
+          'breaker-slam',
           'mind-spike',
           'mindfield-weave',
           'echo-burst',
+          'deluge-beam',
           'nebula-ray',
           'crushing-hug',
-          'bolide-crash',
           'clear-mind',
           'telekinetic-slam',
           'pulsar-burst',
           'bracing-stance',
-          'second-wind',
+          'all-in-rush',
           'mind-tempest',
           'neural-tide',
+          'abyss-geyser',
           'grand-clamour',
           'nova-collapse',
-          'spirit-cannon',
+          'starfall-rite',
           'titan-press',
-          'all-in-rush',
         ],
         teachable: ['beam', 'contact', 'guard', 'interrupt', 'terrain'],
         evolutions: [
@@ -266,11 +266,11 @@ export const FAMILY = defineFamily(
         types: ['psychic'],
         base: {
           hp: 73,
-          atk: 78,
+          atk: 79,
           def: 78,
           spa: 146,
           spd: 86,
-          spe: 71,
+          spe: 70,
         },
         anatomy: ['floating', 'noLegs', 'tentacles'],
         captureResistance: 65,
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'orbit-shift',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'stardust-flick',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
@@ -348,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'inner-force',
+            moveId: 'undertow',
           },
           {
             level: 50,
@@ -364,11 +364,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'iron-stance',
+            moveId: 'rain-chant',
           },
           {
             level: 88,
-            moveId: 'ecliptic-swing',
+            moveId: 'breaker-slam',
           },
           {
             level: 100,
@@ -384,15 +384,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'nebula-ray',
+            moveId: 'deluge-beam',
           },
           {
             level: 158,
-            moveId: 'crushing-hug',
+            moveId: 'nebula-ray',
           },
           {
             level: 175,
-            moveId: 'bolide-crash',
+            moveId: 'crushing-hug',
           },
           {
             level: 193,
@@ -412,7 +412,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'second-wind',
+            moveId: 'all-in-rush',
           },
           {
             level: 298,
@@ -424,60 +424,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'grand-clamour',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'nova-collapse',
+            moveId: 'grand-clamour',
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'nova-collapse',
           },
           {
             level: 430,
-            moveId: 'titan-press',
+            moveId: 'starfall-rite',
           },
           {
             level: 460,
-            moveId: 'all-in-rush',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
           'mind-prod',
-          'battle-cry',
+          'orbit-shift',
           'shoulder-bump',
           'dim-thoughts',
-          'stardust-flick',
+          'spray-shot',
           'stare-down',
           'thought-lance',
           'read-intent',
           'gravity-tug',
           'quick-step',
-          'inner-force',
+          'undertow',
           'kinetic-shove',
           'calm-focus',
           'rolling-charge',
-          'iron-stance',
-          'ecliptic-swing',
+          'rain-chant',
+          'breaker-slam',
           'mind-spike',
           'mindfield-weave',
           'echo-burst',
+          'deluge-beam',
           'nebula-ray',
           'crushing-hug',
-          'bolide-crash',
           'clear-mind',
           'telekinetic-slam',
           'pulsar-burst',
           'bracing-stance',
-          'second-wind',
+          'all-in-rush',
           'mind-tempest',
           'neural-tide',
+          'abyss-geyser',
           'grand-clamour',
           'nova-collapse',
-          'spirit-cannon',
+          'starfall-rite',
           'titan-press',
-          'all-in-rush',
         ],
         teachable: ['beam', 'contact', 'guard', 'interrupt', 'terrain'],
         evolutions: [],
@@ -504,7 +504,7 @@ export const FAMILY = defineFamily(
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   bloomote:
-    'A moon jellyfish that drifts through the reed fog above the water; the ring of four glowing crescents seen through its bell looks like a dreaming eye and lulls whatever watches it.',
+    'A moon jellyfish that drifts through the reed fog above the water; the glowing five-petal star on its coral bell looks like a dreaming eye and lulls whatever watches it.',
   bloomjelly:
     'The bell flattens into a much wider moon-jelly saucer, tilted in a gliding pulse. Reed cutters who stare too long at a Bloomjelly wake up on the bank at noon with a full basket and no memory of cutting.',
 };

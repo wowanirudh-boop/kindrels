@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'sweep-kick',
+            moveId: 'clod-hurl',
           },
           {
             level: 42,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'vortex-lance',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'fault-line',
           },
           {
             level: 193,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'vanguard-smash',
+            moveId: 'tectonic-crush',
           },
           {
             level: 400,
@@ -212,7 +212,7 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'scale-swipe',
-          'battle-cry',
+          'buffeting-wind',
           'thorn-flick',
           'stare-down',
           'breeze-cut',
@@ -220,7 +220,7 @@ export const FAMILY = defineFamily(
           'tail-sweep',
           'quick-step',
           'leaf-dart',
-          'sweep-kick',
+          'clod-hurl',
           'sap-sip',
           'bramble-swipe',
           'steady-breath',
@@ -229,10 +229,10 @@ export const FAMILY = defineFamily(
           'drowsy-pollen',
           'crushing-hug',
           'horncrest-charge',
-          'vortex-lance',
+          'bedrock-pulse',
           'timber-fall',
           'ancestral-blast',
-          'guard-breaker',
+          'fault-line',
           'hoard-guard',
           'all-in-rush',
           'skyrend-dive',
@@ -241,7 +241,7 @@ export const FAMILY = defineFamily(
           'titan-press',
           'ironbark-ram',
           'cataclysm-breath',
-          'vanguard-smash',
+          'tectonic-crush',
           'wildwood-rite',
           'zenith-plunge',
           'tyrant-crush',
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'sweep-kick',
+            moveId: 'clod-hurl',
           },
           {
             level: 42,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'vortex-lance',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 142,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'fault-line',
           },
           {
             level: 193,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'vanguard-smash',
+            moveId: 'tectonic-crush',
           },
           {
             level: 400,
@@ -445,7 +445,7 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'scale-swipe',
-          'battle-cry',
+          'buffeting-wind',
           'thorn-flick',
           'stare-down',
           'breeze-cut',
@@ -453,7 +453,7 @@ export const FAMILY = defineFamily(
           'tail-sweep',
           'quick-step',
           'leaf-dart',
-          'sweep-kick',
+          'clod-hurl',
           'sap-sip',
           'bramble-swipe',
           'steady-breath',
@@ -462,10 +462,10 @@ export const FAMILY = defineFamily(
           'drowsy-pollen',
           'crushing-hug',
           'horncrest-charge',
-          'vortex-lance',
+          'bedrock-pulse',
           'timber-fall',
           'ancestral-blast',
-          'guard-breaker',
+          'fault-line',
           'hoard-guard',
           'all-in-rush',
           'skyrend-dive',
@@ -474,7 +474,7 @@ export const FAMILY = defineFamily(
           'titan-press',
           'ironbark-ram',
           'cataclysm-breath',
-          'vanguard-smash',
+          'tectonic-crush',
           'wildwood-rite',
           'zenith-plunge',
           'tyrant-crush',

@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 18,
@@ -111,11 +111,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'fade-out',
           },
           {
             level: 42,
-            moveId: 'orbit-shift',
+            moveId: 'halo-strike',
           },
           {
             level: 50,
@@ -123,11 +123,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'steady-breath',
+            moveId: 'gale-slice',
           },
           {
             level: 67,
-            moveId: 'dust-spiral',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'soul-siphon',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'crystal-ray',
+            moveId: 'vortex-lance',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'monolith-drop',
+            moveId: 'phantom-surge',
           },
           {
             level: 275,
@@ -187,64 +187,64 @@ export const FAMILY = defineFamily(
           },
           {
             level: 322,
-            moveId: 'nova-collapse',
-          },
-          {
-            level: 347,
-            moveId: 'core-eruption',
-          },
-          {
-            level: 373,
-            moveId: 'zenith-radiance',
-          },
-          {
-            level: 400,
             moveId: 'daystar-smite',
           },
           {
+            level: 347,
+            moveId: 'jetstream-burst',
+          },
+          {
+            level: 373,
+            moveId: 'nova-collapse',
+          },
+          {
+            level: 400,
+            moveId: 'singularity-crush',
+          },
+          {
             level: 430,
-            moveId: 'titan-press',
+            moveId: 'wailing-tide',
           },
           {
             level: 460,
-            moveId: 'starfall-rite',
+            moveId: 'zenith-radiance',
           },
         ],
         movePlan: [
           'glimmer',
-          'dig-in',
+          'buffeting-wind',
           'shoulder-bump',
           'stardust-flick',
           'gentle-glow',
-          'mud-fling',
+          'breeze-cut',
           'gravity-tug',
           'quick-step',
           'prism-dart',
-          'clod-hurl',
-          'orbit-shift',
+          'fade-out',
+          'halo-strike',
           'radiant-mend',
+          'gale-slice',
           'steady-breath',
-          'dust-spiral',
           'ecliptic-swing',
           'star-alignment',
           'echo-burst',
           'dawn-ray',
-          'bedrock-pulse',
+          'soul-siphon',
           'nebula-ray',
           'silver-mist',
-          'crystal-ray',
+          'vortex-lance',
           'radiant-rush',
           'bracing-stance',
           'pulsar-burst',
-          'monolith-drop',
+          'phantom-surge',
           'lumen-ward',
           'grand-clamour',
-          'nova-collapse',
-          'core-eruption',
-          'zenith-radiance',
           'daystar-smite',
-          'titan-press',
-          'starfall-rite',
+          'jetstream-burst',
+          'nova-collapse',
+          'singularity-crush',
+          'wailing-tide',
+          'zenith-radiance',
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'heal', 'sound', 'weather'],
         evolutions: [
@@ -268,8 +268,8 @@ export const FAMILY = defineFamily(
           hp: 70,
           atk: 104,
           def: 90,
-          spa: 123,
-          spd: 81,
+          spa: 124,
+          spd: 80,
           spe: 65,
         },
         anatomy: ['legs', 'claws', 'jaws'],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 18,
@@ -344,11 +344,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'fade-out',
           },
           {
             level: 42,
-            moveId: 'orbit-shift',
+            moveId: 'halo-strike',
           },
           {
             level: 50,
@@ -356,11 +356,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'steady-breath',
+            moveId: 'gale-slice',
           },
           {
             level: 67,
-            moveId: 'dust-spiral',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'soul-siphon',
           },
           {
             level: 142,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'crystal-ray',
+            moveId: 'vortex-lance',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'monolith-drop',
+            moveId: 'phantom-surge',
           },
           {
             level: 275,
@@ -420,64 +420,64 @@ export const FAMILY = defineFamily(
           },
           {
             level: 322,
-            moveId: 'nova-collapse',
-          },
-          {
-            level: 347,
-            moveId: 'core-eruption',
-          },
-          {
-            level: 373,
-            moveId: 'zenith-radiance',
-          },
-          {
-            level: 400,
             moveId: 'daystar-smite',
           },
           {
+            level: 347,
+            moveId: 'jetstream-burst',
+          },
+          {
+            level: 373,
+            moveId: 'nova-collapse',
+          },
+          {
+            level: 400,
+            moveId: 'singularity-crush',
+          },
+          {
             level: 430,
-            moveId: 'titan-press',
+            moveId: 'wailing-tide',
           },
           {
             level: 460,
-            moveId: 'starfall-rite',
+            moveId: 'zenith-radiance',
           },
         ],
         movePlan: [
           'glimmer',
-          'dig-in',
+          'buffeting-wind',
           'shoulder-bump',
           'stardust-flick',
           'gentle-glow',
-          'mud-fling',
+          'breeze-cut',
           'gravity-tug',
           'quick-step',
           'prism-dart',
-          'clod-hurl',
-          'orbit-shift',
+          'fade-out',
+          'halo-strike',
           'radiant-mend',
+          'gale-slice',
           'steady-breath',
-          'dust-spiral',
           'ecliptic-swing',
           'star-alignment',
           'echo-burst',
           'dawn-ray',
-          'bedrock-pulse',
+          'soul-siphon',
           'nebula-ray',
           'silver-mist',
-          'crystal-ray',
+          'vortex-lance',
           'radiant-rush',
           'bracing-stance',
           'pulsar-burst',
-          'monolith-drop',
+          'phantom-surge',
           'lumen-ward',
           'grand-clamour',
-          'nova-collapse',
-          'core-eruption',
-          'zenith-radiance',
           'daystar-smite',
-          'titan-press',
-          'starfall-rite',
+          'jetstream-burst',
+          'nova-collapse',
+          'singularity-crush',
+          'wailing-tide',
+          'zenith-radiance',
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'heal', 'sound', 'weather'],
         evolutions: [],

@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'granite-set',
+            moveId: 'sneer',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'pebble-shot',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'current-ram',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -127,19 +127,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'swarm-signal',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
-          },
-          {
-            level: 88,
             moveId: 'furrow-charge',
           },
           {
+            level: 88,
+            moveId: 'swarm-signal',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crag-crash',
+            moveId: 'timber-fall',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'rain-chant',
+            moveId: 'drowsy-pollen',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'monolith-drop',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
@@ -191,60 +191,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'abyss-geyser',
-          },
-          {
-            level: 373,
-            moveId: 'tectonic-crush',
-          },
-          {
-            level: 400,
-            moveId: 'bracing-stance',
-          },
-          {
-            level: 430,
             moveId: 'chrysalis-flare',
           },
           {
+            level: 373,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 400,
+            moveId: 'tectonic-crush',
+          },
+          {
+            level: 430,
+            moveId: 'bracing-stance',
+          },
+          {
             level: 460,
-            moveId: 'landslip-barrage',
+            moveId: 'core-eruption',
           },
         ],
         movePlan: [
           'mandible-nip',
-          'granite-set',
+          'sneer',
           'mud-fling',
           'shoulder-bump',
           'dig-in',
-          'pebble-shot',
+          'sly-nip',
           'clod-hurl',
           'hold-fast',
           'chitter',
-          'current-ram',
+          'cheap-shot',
           'swarm-darts',
           'quicksand-trap',
           'rolling-charge',
-          'swarm-signal',
-          'boulder-roll',
+          'gloom-pulse',
           'furrow-charge',
-          'echo-burst',
+          'swarm-signal',
+          'crushing-hug',
           'bedrock-pulse',
-          'crag-crash',
+          'timber-fall',
           'drone-wave',
           'fault-line',
-          'rain-chant',
+          'drowsy-pollen',
           'jagged-ground',
           'all-in-rush',
           'thread-trap',
-          'monolith-drop',
+          'eclipse-rend',
           'tremor-stomp',
           'grand-clamour',
           'hive-onslaught',
-          'abyss-geyser',
+          'chrysalis-flare',
+          'grim-reckoning',
           'tectonic-crush',
           'bracing-stance',
-          'chrysalis-flare',
-          'landslip-barrage',
+          'core-eruption',
         ],
         teachable: [
           'bite',
@@ -323,7 +323,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'granite-set',
+            moveId: 'sneer',
           },
           {
             level: 1,
@@ -339,7 +339,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'pebble-shot',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -355,7 +355,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'current-ram',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -371,19 +371,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'swarm-signal',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
-          },
-          {
-            level: 88,
             moveId: 'furrow-charge',
           },
           {
+            level: 88,
+            moveId: 'swarm-signal',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -391,7 +391,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crag-crash',
+            moveId: 'timber-fall',
           },
           {
             level: 142,
@@ -403,7 +403,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'rain-chant',
+            moveId: 'drowsy-pollen',
           },
           {
             level: 193,
@@ -419,7 +419,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'monolith-drop',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
@@ -435,60 +435,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'abyss-geyser',
-          },
-          {
-            level: 373,
-            moveId: 'tectonic-crush',
-          },
-          {
-            level: 400,
-            moveId: 'bracing-stance',
-          },
-          {
-            level: 430,
             moveId: 'chrysalis-flare',
           },
           {
+            level: 373,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 400,
+            moveId: 'tectonic-crush',
+          },
+          {
+            level: 430,
+            moveId: 'bracing-stance',
+          },
+          {
             level: 460,
-            moveId: 'landslip-barrage',
+            moveId: 'core-eruption',
           },
         ],
         movePlan: [
           'mandible-nip',
-          'granite-set',
+          'sneer',
           'mud-fling',
           'shoulder-bump',
           'dig-in',
-          'pebble-shot',
+          'sly-nip',
           'clod-hurl',
           'hold-fast',
           'chitter',
-          'current-ram',
+          'cheap-shot',
           'swarm-darts',
           'quicksand-trap',
           'rolling-charge',
-          'swarm-signal',
-          'boulder-roll',
+          'gloom-pulse',
           'furrow-charge',
-          'echo-burst',
+          'swarm-signal',
+          'crushing-hug',
           'bedrock-pulse',
-          'crag-crash',
+          'timber-fall',
           'drone-wave',
           'fault-line',
-          'rain-chant',
+          'drowsy-pollen',
           'jagged-ground',
           'all-in-rush',
           'thread-trap',
-          'monolith-drop',
+          'eclipse-rend',
           'tremor-stomp',
           'grand-clamour',
           'hive-onslaught',
-          'abyss-geyser',
+          'chrysalis-flare',
+          'grim-reckoning',
           'tectonic-crush',
           'bracing-stance',
-          'chrysalis-flare',
-          'landslip-barrage',
+          'core-eruption',
         ],
         teachable: [
           'bite',
@@ -567,7 +567,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'granite-set',
+            moveId: 'sneer',
           },
           {
             level: 1,
@@ -583,7 +583,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'pebble-shot',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -599,7 +599,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'current-ram',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -615,19 +615,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'swarm-signal',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
-          },
-          {
-            level: 88,
             moveId: 'furrow-charge',
           },
           {
+            level: 88,
+            moveId: 'swarm-signal',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -635,7 +635,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crag-crash',
+            moveId: 'timber-fall',
           },
           {
             level: 142,
@@ -647,7 +647,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'rain-chant',
+            moveId: 'drowsy-pollen',
           },
           {
             level: 193,
@@ -663,7 +663,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'monolith-drop',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
@@ -679,60 +679,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'abyss-geyser',
-          },
-          {
-            level: 373,
-            moveId: 'tectonic-crush',
-          },
-          {
-            level: 400,
-            moveId: 'bracing-stance',
-          },
-          {
-            level: 430,
             moveId: 'chrysalis-flare',
           },
           {
+            level: 373,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 400,
+            moveId: 'tectonic-crush',
+          },
+          {
+            level: 430,
+            moveId: 'bracing-stance',
+          },
+          {
             level: 460,
-            moveId: 'landslip-barrage',
+            moveId: 'core-eruption',
           },
         ],
         movePlan: [
           'mandible-nip',
-          'granite-set',
+          'sneer',
           'mud-fling',
           'shoulder-bump',
           'dig-in',
-          'pebble-shot',
+          'sly-nip',
           'clod-hurl',
           'hold-fast',
           'chitter',
-          'current-ram',
+          'cheap-shot',
           'swarm-darts',
           'quicksand-trap',
           'rolling-charge',
-          'swarm-signal',
-          'boulder-roll',
+          'gloom-pulse',
           'furrow-charge',
-          'echo-burst',
+          'swarm-signal',
+          'crushing-hug',
           'bedrock-pulse',
-          'crag-crash',
+          'timber-fall',
           'drone-wave',
           'fault-line',
-          'rain-chant',
+          'drowsy-pollen',
           'jagged-ground',
           'all-in-rush',
           'thread-trap',
-          'monolith-drop',
+          'eclipse-rend',
           'tremor-stomp',
           'grand-clamour',
           'hive-onslaught',
-          'abyss-geyser',
+          'chrysalis-flare',
+          'grim-reckoning',
           'tectonic-crush',
           'bracing-stance',
-          'chrysalis-flare',
-          'landslip-barrage',
+          'core-eruption',
         ],
         teachable: [
           'bite',

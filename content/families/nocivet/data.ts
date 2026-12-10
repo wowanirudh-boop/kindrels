@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'eerie-whisper',
           },
           {
             level: 1,
@@ -561,7 +561,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'spectral-tap',
           },
           {
             level: 18,
@@ -577,11 +577,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'shade-swipe',
+            moveId: 'gall-strike',
           },
           {
             level: 42,
-            moveId: 'starshard-toss',
+            moveId: 'shade-swipe',
           },
           {
             level: 50,
@@ -597,11 +597,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
+            moveId: 'lingering-dread',
           },
           {
             level: 88,
-            moveId: 'goad',
+            moveId: 'kinetic-shove',
           },
           {
             level: 100,
@@ -613,7 +613,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bolide-crash',
+            moveId: 'corroding-claw',
           },
           {
             level: 142,
@@ -625,7 +625,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'wraith-raid',
           },
           {
             level: 193,
@@ -641,7 +641,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'rot-crush',
           },
           {
             level: 275,
@@ -657,11 +657,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'midnight-requiem',
+            moveId: 'acid-maw',
           },
           {
             level: 373,
-            moveId: 'singularity-crush',
+            moveId: 'midnight-requiem',
           },
           {
             level: 400,
@@ -673,44 +673,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'vanguard-smash',
+            moveId: 'spectre-crash',
           },
         ],
         movePlan: [
           'sly-nip',
-          'battle-cry',
+          'eerie-whisper',
           'mind-prod',
           'shoulder-bump',
           'dim-thoughts',
-          'snap-jab',
+          'spectral-tap',
           'cheap-shot',
           'hold-fast',
           'thought-lance',
+          'gall-strike',
           'shade-swipe',
-          'starshard-toss',
           'calm-focus',
           'rolling-charge',
           'gloom-pulse',
-          'ecliptic-swing',
-          'goad',
+          'lingering-dread',
+          'kinetic-shove',
           'crushing-hug',
           'mind-spike',
-          'bolide-crash',
+          'corroding-claw',
           'mindfield-weave',
           'umbral-wave',
-          'guard-breaker',
+          'wraith-raid',
           'clear-mind',
           'all-in-rush',
           'dark-scheme',
-          'mountain-breaker',
+          'rot-crush',
           'eclipse-rend',
           'grand-clamour',
           'grim-reckoning',
+          'acid-maw',
           'midnight-requiem',
-          'singularity-crush',
           'bracing-stance',
           'mind-tempest',
-          'vanguard-smash',
+          'spectre-crash',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound', 'terrain'],
         evolutions: [],

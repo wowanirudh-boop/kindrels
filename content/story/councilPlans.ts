@@ -84,7 +84,7 @@ export const COUNCIL_PLANS: Readonly<Record<string, TrainerPlan>> = {
   'te-council-orrow': {
     archetype: 'setupSweeper',
     winCondition: fam('draftkite', 'dauntfang'),
-    keyMoves: mv('battle-cry'),
+    keyMoves: mv('regal-poise', 'battle-cry', 'iron-stance'),
     setupStages: 2,
     switchRule: 'preserveWinCondition',
     keyCalls: calls('focus'),
@@ -102,7 +102,7 @@ export const COUNCIL_PLANS: Readonly<Record<string, TrainerPlan>> = {
   'starwell-council-mirage': {
     archetype: 'speedControl',
     winCondition: fam('hauntmite'),
-    keyMoves: mv('favouring-wind', 'quicksand-trap'),
+    keyMoves: mv('regal-poise', 'silver-mist'),
     setupStages: 1,
     switchRule: 'threatened',
     counter:
@@ -165,7 +165,7 @@ export const COUNCIL_PLANS: Readonly<Record<string, TrainerPlan>> = {
   'canopy-council-1': {
     archetype: 'setupSweeper',
     winCondition: fam('folihop', 'rushpip'),
-    keyMoves: mv('battle-cry'),
+    keyMoves: mv('swarm-signal'),
     setupStages: 2,
     switchRule: 'preserveWinCondition',
     keyCalls: calls('focus'),
@@ -246,7 +246,7 @@ export const COUNCIL_PLANS: Readonly<Record<string, TrainerPlan>> = {
     archetype: 'terrain',
     lead: 'eonfern' as FamilyId,
     winCondition: fam('loamsnout'),
-    keyMoves: mv('silver-mist', 'favouring-wind'),
+    keyMoves: mv('sand-call', 'jagged-ground', 'shard-scatter'),
     setupStages: 2,
     switchRule: 'preserveWinCondition',
     counter: 'The terrain powers the sweeper: wait it out, or knock out the setter when it returns.',

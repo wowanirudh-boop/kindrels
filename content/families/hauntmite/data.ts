@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mind-prod',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'dust-spiral',
+            moveId: 'thought-lance',
           },
           {
             level: 42,
@@ -123,11 +123,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'steady-breath',
+            moveId: 'gale-slice',
           },
           {
             level: 67,
-            moveId: 'thought-lance',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'mind-spike',
           },
           {
             level: 142,
@@ -155,7 +155,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'mind-spike',
+            moveId: 'vortex-lance',
           },
           {
             level: 175,
@@ -183,7 +183,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 298,
-            moveId: 'core-eruption',
+            moveId: 'jetstream-burst',
           },
           {
             level: 322,
@@ -212,33 +212,33 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'glimmer',
-          'dig-in',
+          'buffeting-wind',
           'spectral-tap',
           'stare-down',
-          'mind-prod',
+          'breeze-cut',
           'eerie-whisper',
           'prism-dart',
           'wisp-bolt',
           'quick-step',
-          'dust-spiral',
+          'thought-lance',
           'fade-out',
           'gleam-lance',
+          'gale-slice',
           'steady-breath',
-          'thought-lance',
           'lingering-dread',
           'rolling-charge',
           'dawn-ray',
           'soul-siphon',
-          'bedrock-pulse',
-          'silver-mist',
           'mind-spike',
+          'silver-mist',
+          'vortex-lance',
           'wraith-raid',
           'phantom-surge',
           'bracing-stance',
           'radiant-rush',
           'echo-burst',
           'hollowing-gaze',
-          'core-eruption',
+          'jetstream-burst',
           'wailing-tide',
           'mind-tempest',
           'zenith-radiance',
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mind-prod',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'dust-spiral',
+            moveId: 'thought-lance',
           },
           {
             level: 42,
@@ -356,11 +356,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'steady-breath',
+            moveId: 'gale-slice',
           },
           {
             level: 67,
-            moveId: 'thought-lance',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'mind-spike',
           },
           {
             level: 142,
@@ -388,7 +388,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'mind-spike',
+            moveId: 'vortex-lance',
           },
           {
             level: 175,
@@ -416,7 +416,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 298,
-            moveId: 'core-eruption',
+            moveId: 'jetstream-burst',
           },
           {
             level: 322,
@@ -445,33 +445,33 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'glimmer',
-          'dig-in',
+          'buffeting-wind',
           'spectral-tap',
           'stare-down',
-          'mind-prod',
+          'breeze-cut',
           'eerie-whisper',
           'prism-dart',
           'wisp-bolt',
           'quick-step',
-          'dust-spiral',
+          'thought-lance',
           'fade-out',
           'gleam-lance',
+          'gale-slice',
           'steady-breath',
-          'thought-lance',
           'lingering-dread',
           'rolling-charge',
           'dawn-ray',
           'soul-siphon',
-          'bedrock-pulse',
-          'silver-mist',
           'mind-spike',
+          'silver-mist',
+          'vortex-lance',
           'wraith-raid',
           'phantom-surge',
           'bracing-stance',
           'radiant-rush',
           'echo-burst',
           'hollowing-gaze',
-          'core-eruption',
+          'jetstream-burst',
           'wailing-tide',
           'mind-tempest',
           'zenith-radiance',
@@ -555,7 +555,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -567,7 +567,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mind-prod',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -587,7 +587,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'dust-spiral',
+            moveId: 'thought-lance',
           },
           {
             level: 42,
@@ -599,11 +599,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'steady-breath',
+            moveId: 'gale-slice',
           },
           {
             level: 67,
-            moveId: 'thought-lance',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
@@ -623,7 +623,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'mind-spike',
           },
           {
             level: 142,
@@ -631,7 +631,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'mind-spike',
+            moveId: 'vortex-lance',
           },
           {
             level: 175,
@@ -659,7 +659,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 298,
-            moveId: 'core-eruption',
+            moveId: 'jetstream-burst',
           },
           {
             level: 322,
@@ -688,33 +688,33 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'glimmer',
-          'dig-in',
+          'buffeting-wind',
           'spectral-tap',
           'stare-down',
-          'mind-prod',
+          'breeze-cut',
           'eerie-whisper',
           'prism-dart',
           'wisp-bolt',
           'quick-step',
-          'dust-spiral',
+          'thought-lance',
           'fade-out',
           'gleam-lance',
+          'gale-slice',
           'steady-breath',
-          'thought-lance',
           'lingering-dread',
           'rolling-charge',
           'dawn-ray',
           'soul-siphon',
-          'bedrock-pulse',
-          'silver-mist',
           'mind-spike',
+          'silver-mist',
+          'vortex-lance',
           'wraith-raid',
           'phantom-surge',
           'bracing-stance',
           'radiant-rush',
           'echo-burst',
           'hollowing-gaze',
-          'core-eruption',
+          'jetstream-burst',
           'wailing-tide',
           'mind-tempest',
           'zenith-radiance',
@@ -782,7 +782,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'eerie-whisper',
           },
           {
             level: 1,
@@ -794,7 +794,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'glimmer',
           },
           {
             level: 13,
@@ -810,7 +810,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'dust-spiral',
+            moveId: 'prism-dart',
           },
           {
             level: 35,
@@ -850,7 +850,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'dawn-ray',
           },
           {
             level: 142,
@@ -894,11 +894,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'mind-tempest',
           },
           {
             level: 373,
-            moveId: 'mind-tempest',
+            moveId: 'wailing-tide',
           },
           {
             level: 400,
@@ -906,7 +906,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'wailing-tide',
+            moveId: 'zenith-radiance',
           },
           {
             level: 460,
@@ -915,14 +915,14 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'mind-prod',
-          'dig-in',
+          'eerie-whisper',
           'sly-nip',
           'stare-down',
-          'mud-fling',
+          'glimmer',
           'dim-thoughts',
           'thought-lance',
           'quick-step',
-          'dust-spiral',
+          'prism-dart',
           'cheap-shot',
           'read-intent',
           'gloom-pulse',
@@ -932,7 +932,7 @@ export const FAMILY = defineFamily(
           'calm-focus',
           'echo-burst',
           'mind-spike',
-          'bedrock-pulse',
+          'dawn-ray',
           'umbral-wave',
           'mindfield-weave',
           'soul-siphon',
@@ -943,10 +943,10 @@ export const FAMILY = defineFamily(
           'clear-mind',
           'grand-clamour',
           'midnight-requiem',
-          'core-eruption',
           'mind-tempest',
-          'grim-reckoning',
           'wailing-tide',
+          'grim-reckoning',
+          'zenith-radiance',
           'neural-tide',
         ],
         teachable: [

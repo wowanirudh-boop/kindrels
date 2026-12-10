@@ -206,7 +206,7 @@ export const STARWELL_FACTION_TRAINERS: readonly TrainerDef[] = [
         archetype: 'pivot',
         lead: 'hailcub',
         winCondition: ['outcrag'],
-        keyMoves: ['jagged-ground', 'shard-scatter', 'plate-up', 'searing-brand', 'iron-stance'],
+        keyMoves: ['jagged-ground', 'shard-scatter', 'bulwark-plating', 'searing-brand', 'iron-stance'],
         keyCalls: ['withdraw'],
         switchRule: 'pivot',
         counter: 'Strong neutral coverage and pressure on the Kindrel that is in; do not chase his switches.',

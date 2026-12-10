@@ -265,7 +265,12 @@ export const FAMILY = defineFamily(
           {
             to: 'seedroller',
             ep: 100,
-            conditions: [{ kind: 'catalyst', itemId: 'verdant-seed' }],
+            conditions: [
+              {
+                kind: 'catalyst',
+                itemId: 'verdant-seed',
+              },
+            ],
           },
         ],
         obtain: ['wild'],

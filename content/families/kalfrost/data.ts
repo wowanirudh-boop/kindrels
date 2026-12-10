@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'granite-set',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'mandible-nip',
+            moveId: 'pebble-shot',
           },
           {
             level: 18,
@@ -111,11 +111,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
-            moveId: 'swarm-darts',
+            moveId: 'glacier-glide',
           },
           {
             level: 50,
@@ -127,11 +127,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'frost-armour',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'frost-armour',
           },
           {
             level: 88,
@@ -139,7 +139,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'drone-wave',
+            moveId: 'crystal-ray',
           },
           {
             level: 142,
@@ -155,96 +155,96 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'crag-crash',
           },
           {
             level: 175,
-            moveId: 'crushing-hug',
+            moveId: 'frost-lance',
           },
           {
             level: 193,
-            moveId: 'crystal-ward',
-          },
-          {
-            level: 212,
-            moveId: 'wildwood-rite',
-          },
-          {
-            level: 232,
-            moveId: 'mountain-breaker',
-          },
-          {
-            level: 253,
-            moveId: 'cold-snap',
-          },
-          {
-            level: 275,
             moveId: 'all-in-rush',
           },
           {
+            level: 212,
+            moveId: 'crystal-ward',
+          },
+          {
+            level: 232,
+            moveId: 'wildwood-rite',
+          },
+          {
+            level: 253,
+            moveId: 'eclipse-rend',
+          },
+          {
+            level: 275,
+            moveId: 'cold-snap',
+          },
+          {
             level: 298,
-            moveId: 'glacier-drop',
-          },
-          {
-            level: 322,
-            moveId: 'ironbark-ram',
-          },
-          {
-            level: 347,
-            moveId: 'chrysalis-flare',
-          },
-          {
-            level: 373,
-            moveId: 'forest-fury',
-          },
-          {
-            level: 400,
             moveId: 'titan-press',
           },
           {
+            level: 322,
+            moveId: 'glacier-drop',
+          },
+          {
+            level: 347,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 373,
+            moveId: 'ironbark-ram',
+          },
+          {
+            level: 400,
+            moveId: 'bracing-stance',
+          },
+          {
             level: 430,
-            moveId: 'hive-onslaught',
+            moveId: 'forest-fury',
           },
           {
             level: 460,
-            moveId: 'whiteout',
+            moveId: 'landslip-barrage',
           },
         ],
         movePlan: [
           'frost-nip',
-          'battle-cry',
+          'granite-set',
           'thorn-flick',
           'stare-down',
           'biting-chill',
-          'mandible-nip',
+          'pebble-shot',
           'leaf-dart',
           'quick-step',
           'rime-dart',
+          'cheap-shot',
           'glacier-glide',
-          'swarm-darts',
           'drowsy-pollen',
           'rolling-charge',
+          'gloom-pulse',
           'frost-armour',
-          'rising-knee',
           'snow-song',
-          'echo-burst',
-          'timber-fall',
-          'drone-wave',
-          'canopy-beam',
-          'guard-breaker',
           'crushing-hug',
+          'timber-fall',
+          'crystal-ray',
+          'canopy-beam',
+          'crag-crash',
+          'frost-lance',
+          'all-in-rush',
           'crystal-ward',
           'wildwood-rite',
-          'mountain-breaker',
+          'eclipse-rend',
           'cold-snap',
-          'all-in-rush',
-          'glacier-drop',
-          'ironbark-ram',
-          'chrysalis-flare',
-          'forest-fury',
           'titan-press',
-          'hive-onslaught',
-          'whiteout',
+          'glacier-drop',
+          'grim-reckoning',
+          'ironbark-ram',
+          'bracing-stance',
+          'forest-fury',
+          'landslip-barrage',
         ],
         teachable: [
           'bite',
@@ -325,7 +325,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'granite-set',
           },
           {
             level: 1,
@@ -341,7 +341,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'mandible-nip',
+            moveId: 'pebble-shot',
           },
           {
             level: 18,
@@ -357,11 +357,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
-            moveId: 'swarm-darts',
+            moveId: 'glacier-glide',
           },
           {
             level: 50,
@@ -373,11 +373,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'frost-armour',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'rising-knee',
+            moveId: 'frost-armour',
           },
           {
             level: 88,
@@ -385,7 +385,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -393,7 +393,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'drone-wave',
+            moveId: 'crystal-ray',
           },
           {
             level: 142,
@@ -401,96 +401,96 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'crag-crash',
           },
           {
             level: 175,
-            moveId: 'crushing-hug',
+            moveId: 'frost-lance',
           },
           {
             level: 193,
-            moveId: 'crystal-ward',
-          },
-          {
-            level: 212,
-            moveId: 'wildwood-rite',
-          },
-          {
-            level: 232,
-            moveId: 'mountain-breaker',
-          },
-          {
-            level: 253,
-            moveId: 'cold-snap',
-          },
-          {
-            level: 275,
             moveId: 'all-in-rush',
           },
           {
+            level: 212,
+            moveId: 'crystal-ward',
+          },
+          {
+            level: 232,
+            moveId: 'wildwood-rite',
+          },
+          {
+            level: 253,
+            moveId: 'eclipse-rend',
+          },
+          {
+            level: 275,
+            moveId: 'cold-snap',
+          },
+          {
             level: 298,
-            moveId: 'glacier-drop',
-          },
-          {
-            level: 322,
-            moveId: 'ironbark-ram',
-          },
-          {
-            level: 347,
-            moveId: 'chrysalis-flare',
-          },
-          {
-            level: 373,
-            moveId: 'forest-fury',
-          },
-          {
-            level: 400,
             moveId: 'titan-press',
           },
           {
+            level: 322,
+            moveId: 'glacier-drop',
+          },
+          {
+            level: 347,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 373,
+            moveId: 'ironbark-ram',
+          },
+          {
+            level: 400,
+            moveId: 'bracing-stance',
+          },
+          {
             level: 430,
-            moveId: 'hive-onslaught',
+            moveId: 'forest-fury',
           },
           {
             level: 460,
-            moveId: 'whiteout',
+            moveId: 'landslip-barrage',
           },
         ],
         movePlan: [
           'frost-nip',
-          'battle-cry',
+          'granite-set',
           'thorn-flick',
           'stare-down',
           'biting-chill',
-          'mandible-nip',
+          'pebble-shot',
           'leaf-dart',
           'quick-step',
           'rime-dart',
+          'cheap-shot',
           'glacier-glide',
-          'swarm-darts',
           'drowsy-pollen',
           'rolling-charge',
+          'gloom-pulse',
           'frost-armour',
-          'rising-knee',
           'snow-song',
-          'echo-burst',
-          'timber-fall',
-          'drone-wave',
-          'canopy-beam',
-          'guard-breaker',
           'crushing-hug',
+          'timber-fall',
+          'crystal-ray',
+          'canopy-beam',
+          'crag-crash',
+          'frost-lance',
+          'all-in-rush',
           'crystal-ward',
           'wildwood-rite',
-          'mountain-breaker',
+          'eclipse-rend',
           'cold-snap',
-          'all-in-rush',
-          'glacier-drop',
-          'ironbark-ram',
-          'chrysalis-flare',
-          'forest-fury',
           'titan-press',
-          'hive-onslaught',
-          'whiteout',
+          'glacier-drop',
+          'grim-reckoning',
+          'ironbark-ram',
+          'bracing-stance',
+          'forest-fury',
+          'landslip-barrage',
         ],
         teachable: [
           'bite',

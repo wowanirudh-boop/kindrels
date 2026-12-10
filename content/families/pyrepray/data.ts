@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'gentle-glow',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'thorn-flick',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'halo-strike',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -127,39 +127,39 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'swarm-signal',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'bramble-swipe',
+            moveId: 'swarm-signal',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'furrow-charge',
           },
           {
             level: 100,
-            moveId: 'drone-wave',
-          },
-          {
-            level: 113,
             moveId: 'blaze-rush',
           },
           {
+            level: 113,
+            moveId: 'drone-wave',
+          },
+          {
             level: 127,
-            moveId: 'canopy-beam',
+            moveId: 'crushing-hug',
           },
           {
             level: 142,
-            moveId: 'husk-breaker',
-          },
-          {
-            level: 158,
             moveId: 'furnace-breath',
           },
           {
+            level: 158,
+            moveId: 'husk-breaker',
+          },
+          {
             level: 175,
-            moveId: 'timber-fall',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'radiant-rush',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'daystar-smite',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -212,36 +212,36 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'mandible-nip',
-          'gentle-glow',
+          'dig-in',
           'cinder-flick',
           'shoulder-bump',
           'kindle',
-          'thorn-flick',
+          'sly-nip',
           'hot-paw',
           'hold-fast',
           'chitter',
-          'halo-strike',
+          'cheap-shot',
           'swarm-darts',
           'searing-brand',
           'rolling-charge',
+          'gloom-pulse',
           'swarm-signal',
-          'bramble-swipe',
-          'steady-breath',
-          'drone-wave',
+          'furrow-charge',
           'blaze-rush',
-          'canopy-beam',
-          'husk-breaker',
+          'drone-wave',
+          'crushing-hug',
           'furnace-breath',
-          'timber-fall',
+          'husk-breaker',
+          'goad',
           'sun-call',
           'all-in-rush',
           'thread-trap',
-          'radiant-rush',
+          'eclipse-rend',
           'locust-storm',
           'titan-press',
           'hive-onslaught',
           'chrysalis-flare',
-          'daystar-smite',
+          'grim-reckoning',
           'kiln-crash',
           'bracing-stance',
           'pyre-burst',
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'gentle-glow',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'thorn-flick',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'halo-strike',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -360,39 +360,39 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'swarm-signal',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'bramble-swipe',
+            moveId: 'swarm-signal',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'furrow-charge',
           },
           {
             level: 100,
-            moveId: 'drone-wave',
-          },
-          {
-            level: 113,
             moveId: 'blaze-rush',
           },
           {
+            level: 113,
+            moveId: 'drone-wave',
+          },
+          {
             level: 127,
-            moveId: 'canopy-beam',
+            moveId: 'crushing-hug',
           },
           {
             level: 142,
-            moveId: 'husk-breaker',
-          },
-          {
-            level: 158,
             moveId: 'furnace-breath',
           },
           {
+            level: 158,
+            moveId: 'husk-breaker',
+          },
+          {
             level: 175,
-            moveId: 'timber-fall',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'radiant-rush',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'daystar-smite',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -445,36 +445,36 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'mandible-nip',
-          'gentle-glow',
+          'dig-in',
           'cinder-flick',
           'shoulder-bump',
           'kindle',
-          'thorn-flick',
+          'sly-nip',
           'hot-paw',
           'hold-fast',
           'chitter',
-          'halo-strike',
+          'cheap-shot',
           'swarm-darts',
           'searing-brand',
           'rolling-charge',
+          'gloom-pulse',
           'swarm-signal',
-          'bramble-swipe',
-          'steady-breath',
-          'drone-wave',
+          'furrow-charge',
           'blaze-rush',
-          'canopy-beam',
-          'husk-breaker',
+          'drone-wave',
+          'crushing-hug',
           'furnace-breath',
-          'timber-fall',
+          'husk-breaker',
+          'goad',
           'sun-call',
           'all-in-rush',
           'thread-trap',
-          'radiant-rush',
+          'eclipse-rend',
           'locust-storm',
           'titan-press',
           'hive-onslaught',
           'chrysalis-flare',
-          'daystar-smite',
+          'grim-reckoning',
           'kiln-crash',
           'bracing-stance',
           'pyre-burst',

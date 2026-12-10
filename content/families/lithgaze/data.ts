@@ -571,7 +571,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'dim-thoughts',
           },
           {
             level: 1,
@@ -583,7 +583,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'mind-prod',
           },
           {
             level: 13,
@@ -603,11 +603,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'gall-strike',
           },
           {
             level: 42,
-            moveId: 'gall-strike',
+            moveId: 'rubble-toss',
           },
           {
             level: 50,
@@ -639,7 +639,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crag-crash',
+            moveId: 'mindfield-weave',
           },
           {
             level: 142,
@@ -647,11 +647,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'umbral-wave',
+            moveId: 'corroding-claw',
           },
           {
             level: 175,
-            moveId: 'quicksand-trap',
+            moveId: 'crystal-ray',
           },
           {
             level: 193,
@@ -667,7 +667,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'clear-mind',
           },
           {
             level: 275,
@@ -683,11 +683,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'grim-reckoning',
           },
           {
             level: 373,
-            moveId: 'grim-reckoning',
+            moveId: 'mind-tempest',
           },
           {
             level: 400,
@@ -704,16 +704,16 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'sly-nip',
-          'dig-in',
+          'dim-thoughts',
           'venom-prick',
           'stare-down',
-          'mud-fling',
+          'mind-prod',
           'foul-mist',
           'cheap-shot',
           'quick-step',
           'bile-spit',
-          'clod-hurl',
           'gall-strike',
+          'rubble-toss',
           'goad',
           'rolling-charge',
           'gloom-pulse',
@@ -721,19 +721,19 @@ export const FAMILY = defineFamily(
           'venom-dose',
           'crushing-hug',
           'blight-pulse',
-          'crag-crash',
+          'mindfield-weave',
           'ambush-maul',
-          'umbral-wave',
-          'quicksand-trap',
+          'corroding-claw',
+          'crystal-ray',
           'dark-scheme',
           'all-in-rush',
           'eclipse-rend',
-          'jagged-ground',
+          'clear-mind',
           'rot-crush',
           'grand-clamour',
           'acid-maw',
-          'core-eruption',
           'grim-reckoning',
+          'mind-tempest',
           'purge-draught',
           'titan-press',
           'midnight-requiem',

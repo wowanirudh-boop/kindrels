@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'sneer',
           },
           {
             level: 1,
@@ -91,11 +91,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'buffeting-wind',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'buffeting-wind',
           },
           {
             level: 18,
@@ -107,11 +107,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'quick-step',
           },
           {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'undertow',
           },
           {
             level: 42,
@@ -123,15 +123,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'miasma-wave',
-          },
-          {
-            level: 67,
             moveId: 'steady-breath',
           },
           {
+            level: 67,
+            moveId: 'miasma-wave',
+          },
+          {
             level: 77,
-            moveId: 'rime-dart',
+            moveId: 'gloom-pulse',
           },
           {
             level: 88,
@@ -143,39 +143,39 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'blight-pulse',
-          },
-          {
-            level: 127,
-            moveId: 'guard-breaker',
-          },
-          {
-            level: 142,
-            moveId: 'vortex-lance',
-          },
-          {
-            level: 158,
             moveId: 'corroding-claw',
           },
           {
+            level: 127,
+            moveId: 'deluge-beam',
+          },
+          {
+            level: 142,
+            moveId: 'blight-pulse',
+          },
+          {
+            level: 158,
+            moveId: 'venom-dose',
+          },
+          {
             level: 175,
-            moveId: 'frost-lance',
+            moveId: 'crushing-hug',
           },
           {
             level: 193,
-            moveId: 'gale-call',
+            moveId: 'dark-scheme',
           },
           {
             level: 212,
-            moveId: 'bracing-stance',
+            moveId: 'gale-call',
           },
           {
             level: 232,
-            moveId: 'cold-snap',
+            moveId: 'rot-crush',
           },
           {
             level: 253,
-            moveId: 'rot-crush',
+            moveId: 'umbral-wave',
           },
           {
             level: 275,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'spirit-cannon',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'whiteout',
+            moveId: 'midnight-requiem',
           },
           {
             level: 460,
@@ -212,38 +212,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'breeze-cut',
-          'battle-cry',
+          'sneer',
           'venom-prick',
           'stare-down',
+          'spray-shot',
           'buffeting-wind',
-          'frost-nip',
           'bile-spit',
           'whistling-wind',
-          'inner-force',
-          'hold-fast',
+          'quick-step',
+          'undertow',
           'gall-strike',
           'gale-slice',
-          'miasma-wave',
           'steady-breath',
-          'rime-dart',
+          'miasma-wave',
+          'gloom-pulse',
           'favouring-wind',
           'echo-burst',
-          'blight-pulse',
-          'guard-breaker',
-          'vortex-lance',
           'corroding-claw',
-          'frost-lance',
+          'deluge-beam',
+          'blight-pulse',
+          'venom-dose',
+          'crushing-hug',
+          'dark-scheme',
           'gale-call',
-          'bracing-stance',
-          'cold-snap',
           'rot-crush',
+          'umbral-wave',
           'purge-draught',
           'grand-clamour',
           'jetstream-burst',
-          'spirit-cannon',
+          'abyss-geyser',
           'venom-deluge',
           'zenith-plunge',
-          'whiteout',
+          'midnight-requiem',
           'titan-press',
         ],
         teachable: [
@@ -322,7 +322,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'sneer',
           },
           {
             level: 1,
@@ -334,11 +334,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'buffeting-wind',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'buffeting-wind',
           },
           {
             level: 18,
@@ -350,11 +350,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'quick-step',
           },
           {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'undertow',
           },
           {
             level: 42,
@@ -366,15 +366,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'miasma-wave',
-          },
-          {
-            level: 67,
             moveId: 'steady-breath',
           },
           {
+            level: 67,
+            moveId: 'miasma-wave',
+          },
+          {
             level: 77,
-            moveId: 'rime-dart',
+            moveId: 'gloom-pulse',
           },
           {
             level: 88,
@@ -386,39 +386,39 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'blight-pulse',
-          },
-          {
-            level: 127,
-            moveId: 'guard-breaker',
-          },
-          {
-            level: 142,
-            moveId: 'vortex-lance',
-          },
-          {
-            level: 158,
             moveId: 'corroding-claw',
           },
           {
+            level: 127,
+            moveId: 'deluge-beam',
+          },
+          {
+            level: 142,
+            moveId: 'blight-pulse',
+          },
+          {
+            level: 158,
+            moveId: 'venom-dose',
+          },
+          {
             level: 175,
-            moveId: 'frost-lance',
+            moveId: 'crushing-hug',
           },
           {
             level: 193,
-            moveId: 'gale-call',
+            moveId: 'dark-scheme',
           },
           {
             level: 212,
-            moveId: 'bracing-stance',
+            moveId: 'gale-call',
           },
           {
             level: 232,
-            moveId: 'cold-snap',
+            moveId: 'rot-crush',
           },
           {
             level: 253,
-            moveId: 'rot-crush',
+            moveId: 'umbral-wave',
           },
           {
             level: 275,
@@ -434,7 +434,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'spirit-cannon',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
@@ -446,7 +446,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'whiteout',
+            moveId: 'midnight-requiem',
           },
           {
             level: 460,
@@ -455,38 +455,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'breeze-cut',
-          'battle-cry',
+          'sneer',
           'venom-prick',
           'stare-down',
+          'spray-shot',
           'buffeting-wind',
-          'frost-nip',
           'bile-spit',
           'whistling-wind',
-          'inner-force',
-          'hold-fast',
+          'quick-step',
+          'undertow',
           'gall-strike',
           'gale-slice',
-          'miasma-wave',
           'steady-breath',
-          'rime-dart',
+          'miasma-wave',
+          'gloom-pulse',
           'favouring-wind',
           'echo-burst',
-          'blight-pulse',
-          'guard-breaker',
-          'vortex-lance',
           'corroding-claw',
-          'frost-lance',
+          'deluge-beam',
+          'blight-pulse',
+          'venom-dose',
+          'crushing-hug',
+          'dark-scheme',
           'gale-call',
-          'bracing-stance',
-          'cold-snap',
           'rot-crush',
+          'umbral-wave',
           'purge-draught',
           'grand-clamour',
           'jetstream-burst',
-          'spirit-cannon',
+          'abyss-geyser',
           'venom-deluge',
           'zenith-plunge',
-          'whiteout',
+          'midnight-requiem',
           'titan-press',
         ],
         teachable: [

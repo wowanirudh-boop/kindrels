@@ -127,10 +127,10 @@ export const SKY_SHELF_CHAMPION: TrainerDef = trainer({
     counter: 'Switch less and lead strong: knock out the setter, then trade one for one.',
   },
   members: [
-    kitted('rockpika', ['shard-scatter', 'monolith-drop', 'frost-lance', 'glacier-glide']),
+    kitted('rockpika', ['shard-scatter', 'monolith-drop', 'guard-breaker', 'quick-step']),
     kitted('umbersnout', ['jagged-ground', 'tremor-stomp', 'fault-line', 'quick-step']),
     kitted('purlgob', ['riptide-rush', 'crystal-ray', 'tidal-mend', 'steady-breath']),
-    kitted('jotquoll', ['jagged-ground', 'pulsar-burst', 'bedrock-pulse', 'quick-step']),
+    kitted('jotquoll', ['jagged-ground', 'pulsar-burst', 'bedrock-pulse', 'crystal-ray']),
     kitted('oozeskip', ['jagged-ground', 'riptide-rush', 'bedrock-pulse', 'hold-fast'], {
       form: 'oozebarrow',
     }),

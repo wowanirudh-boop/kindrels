@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'rivet-tap',
+            moveId: 'sly-nip',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'burnish',
+            moveId: 'battle-cry',
           },
           {
             level: 13,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'gear-grind',
+            moveId: 'cheap-shot',
           },
           {
             level: 35,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'halo-strike',
+            moveId: 'shade-swipe',
           },
           {
             level: 50,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'gleam-lance',
+            moveId: 'gloom-pulse',
           },
           {
             level: 88,
@@ -139,27 +139,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 100,
-            moveId: 'bedrock-pulse',
-          },
-          {
-            level: 113,
             moveId: 'fault-line',
           },
           {
+            level: 113,
+            moveId: 'bedrock-pulse',
+          },
+          {
             level: 127,
-            moveId: 'dawn-ray',
+            moveId: 'guard-breaker',
           },
           {
             level: 142,
-            moveId: 'silver-mist',
-          },
-          {
-            level: 158,
             moveId: 'crushing-hug',
           },
           {
+            level: 158,
+            moveId: 'umbral-wave',
+          },
+          {
             level: 175,
-            moveId: 'magnetic-lance',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'bulwark-plating',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'anvil-drop',
+            moveId: 'grim-reckoning',
           },
           {
             level: 373,
@@ -199,11 +199,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'coilgun-blast',
+            moveId: 'midnight-requiem',
           },
           {
             level: 430,
-            moveId: 'daystar-smite',
+            moveId: 'vanguard-smash',
           },
           {
             level: 460,
@@ -212,38 +212,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'dig-in',
-          'rivet-tap',
+          'sly-nip',
           'mud-fling',
           'shoulder-bump',
-          'burnish',
+          'battle-cry',
           'stare-down',
           'clod-hurl',
           'dust-spiral',
-          'gear-grind',
+          'cheap-shot',
           'quick-step',
-          'halo-strike',
+          'shade-swipe',
           'quicksand-trap',
           'furrow-charge',
           'steady-breath',
-          'gleam-lance',
+          'gloom-pulse',
           'rolling-charge',
-          'bedrock-pulse',
           'fault-line',
-          'dawn-ray',
-          'silver-mist',
+          'bedrock-pulse',
+          'guard-breaker',
           'crushing-hug',
-          'magnetic-lance',
+          'umbral-wave',
+          'goad',
           'jagged-ground',
           'tremor-stomp',
           'all-in-rush',
-          'bulwark-plating',
+          'dark-scheme',
           'bracing-stance',
           'tectonic-crush',
           'core-eruption',
-          'anvil-drop',
+          'grim-reckoning',
           'titan-press',
-          'coilgun-blast',
-          'daystar-smite',
+          'midnight-requiem',
+          'vanguard-smash',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'terrain'],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'rivet-tap',
+            moveId: 'sly-nip',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'burnish',
+            moveId: 'battle-cry',
           },
           {
             level: 13,
@@ -340,7 +340,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'gear-grind',
+            moveId: 'cheap-shot',
           },
           {
             level: 35,
@@ -348,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'halo-strike',
+            moveId: 'shade-swipe',
           },
           {
             level: 50,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'gleam-lance',
+            moveId: 'gloom-pulse',
           },
           {
             level: 88,
@@ -372,27 +372,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 100,
-            moveId: 'bedrock-pulse',
-          },
-          {
-            level: 113,
             moveId: 'fault-line',
           },
           {
+            level: 113,
+            moveId: 'bedrock-pulse',
+          },
+          {
             level: 127,
-            moveId: 'dawn-ray',
+            moveId: 'guard-breaker',
           },
           {
             level: 142,
-            moveId: 'silver-mist',
-          },
-          {
-            level: 158,
             moveId: 'crushing-hug',
           },
           {
+            level: 158,
+            moveId: 'umbral-wave',
+          },
+          {
             level: 175,
-            moveId: 'magnetic-lance',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'bulwark-plating',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'anvil-drop',
+            moveId: 'grim-reckoning',
           },
           {
             level: 373,
@@ -432,11 +432,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'coilgun-blast',
+            moveId: 'midnight-requiem',
           },
           {
             level: 430,
-            moveId: 'daystar-smite',
+            moveId: 'vanguard-smash',
           },
           {
             level: 460,
@@ -445,38 +445,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'dig-in',
-          'rivet-tap',
+          'sly-nip',
           'mud-fling',
           'shoulder-bump',
-          'burnish',
+          'battle-cry',
           'stare-down',
           'clod-hurl',
           'dust-spiral',
-          'gear-grind',
+          'cheap-shot',
           'quick-step',
-          'halo-strike',
+          'shade-swipe',
           'quicksand-trap',
           'furrow-charge',
           'steady-breath',
-          'gleam-lance',
+          'gloom-pulse',
           'rolling-charge',
-          'bedrock-pulse',
           'fault-line',
-          'dawn-ray',
-          'silver-mist',
+          'bedrock-pulse',
+          'guard-breaker',
           'crushing-hug',
-          'magnetic-lance',
+          'umbral-wave',
+          'goad',
           'jagged-ground',
           'tremor-stomp',
           'all-in-rush',
-          'bulwark-plating',
+          'dark-scheme',
           'bracing-stance',
           'tectonic-crush',
           'core-eruption',
-          'anvil-drop',
+          'grim-reckoning',
           'titan-press',
-          'coilgun-blast',
-          'daystar-smite',
+          'midnight-requiem',
+          'vanguard-smash',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'recoil', 'sound', 'terrain'],

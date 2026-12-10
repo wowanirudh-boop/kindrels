@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'buffeting-wind',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -103,7 +103,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 29,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'starshard-toss',
+            moveId: 'shade-swipe',
           },
           {
             level: 50,
@@ -135,7 +135,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'ecliptic-swing',
+            moveId: 'rising-knee',
           },
           {
             level: 100,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bolide-crash',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -171,7 +171,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'gale-call',
+            moveId: 'dark-scheme',
           },
           {
             level: 253,
@@ -179,7 +179,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'skyfall-strike',
+            moveId: 'eclipse-rend',
           },
           {
             level: 298,
@@ -191,60 +191,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'grim-reckoning',
           },
           {
             level: 373,
-            moveId: 'purge-draught',
-          },
-          {
-            level: 400,
-            moveId: 'singularity-crush',
-          },
-          {
-            level: 430,
             moveId: 'venom-deluge',
           },
           {
+            level: 400,
+            moveId: 'purge-draught',
+          },
+          {
+            level: 430,
+            moveId: 'vanguard-smash',
+          },
+          {
             level: 460,
-            moveId: 'tectonic-crush',
+            moveId: 'zenith-plunge',
           },
         ],
         movePlan: [
           'shoulder-bump',
-          'buffeting-wind',
+          'battle-cry',
           'venom-prick',
           'breeze-cut',
           'foul-mist',
           'stare-down',
           'gall-strike',
-          'clod-hurl',
+          'cheap-shot',
           'bile-spit',
           'quick-step',
-          'starshard-toss',
+          'shade-swipe',
           'steady-breath',
           'gale-slice',
           'rolling-charge',
           'venom-dose',
-          'ecliptic-swing',
+          'rising-knee',
           'corroding-claw',
           'blight-pulse',
-          'bolide-crash',
+          'ambush-maul',
           'crushing-hug',
           'echo-burst',
           'favouring-wind',
           'bracing-stance',
           'all-in-rush',
-          'gale-call',
+          'dark-scheme',
           'rot-crush',
-          'skyfall-strike',
+          'eclipse-rend',
           'grand-clamour',
           'titan-press',
-          'core-eruption',
-          'purge-draught',
-          'singularity-crush',
+          'grim-reckoning',
           'venom-deluge',
-          'tectonic-crush',
+          'purge-draught',
+          'vanguard-smash',
+          'zenith-plunge',
         ],
         teachable: [
           'bite',
@@ -323,7 +323,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'buffeting-wind',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -347,7 +347,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 29,
@@ -359,7 +359,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'starshard-toss',
+            moveId: 'shade-swipe',
           },
           {
             level: 50,
@@ -379,7 +379,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'ecliptic-swing',
+            moveId: 'rising-knee',
           },
           {
             level: 100,
@@ -391,7 +391,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bolide-crash',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -415,7 +415,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'gale-call',
+            moveId: 'dark-scheme',
           },
           {
             level: 253,
@@ -423,7 +423,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'skyfall-strike',
+            moveId: 'eclipse-rend',
           },
           {
             level: 298,
@@ -435,60 +435,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'grim-reckoning',
           },
           {
             level: 373,
-            moveId: 'purge-draught',
-          },
-          {
-            level: 400,
-            moveId: 'singularity-crush',
-          },
-          {
-            level: 430,
             moveId: 'venom-deluge',
           },
           {
+            level: 400,
+            moveId: 'purge-draught',
+          },
+          {
+            level: 430,
+            moveId: 'vanguard-smash',
+          },
+          {
             level: 460,
-            moveId: 'tectonic-crush',
+            moveId: 'zenith-plunge',
           },
         ],
         movePlan: [
           'shoulder-bump',
-          'buffeting-wind',
+          'battle-cry',
           'venom-prick',
           'breeze-cut',
           'foul-mist',
           'stare-down',
           'gall-strike',
-          'clod-hurl',
+          'cheap-shot',
           'bile-spit',
           'quick-step',
-          'starshard-toss',
+          'shade-swipe',
           'steady-breath',
           'gale-slice',
           'rolling-charge',
           'venom-dose',
-          'ecliptic-swing',
+          'rising-knee',
           'corroding-claw',
           'blight-pulse',
-          'bolide-crash',
+          'ambush-maul',
           'crushing-hug',
           'echo-burst',
           'favouring-wind',
           'bracing-stance',
           'all-in-rush',
-          'gale-call',
+          'dark-scheme',
           'rot-crush',
-          'skyfall-strike',
+          'eclipse-rend',
           'grand-clamour',
           'titan-press',
-          'core-eruption',
-          'purge-draught',
-          'singularity-crush',
+          'grim-reckoning',
           'venom-deluge',
-          'tectonic-crush',
+          'purge-draught',
+          'vanguard-smash',
+          'zenith-plunge',
         ],
         teachable: [
           'bite',

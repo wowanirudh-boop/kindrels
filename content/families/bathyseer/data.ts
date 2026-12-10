@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'orbit-shift',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'breeze-cut',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
@@ -106,7 +106,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'gravity-tug',
           },
           {
             level: 35,
@@ -114,7 +114,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'whistling-wind',
+            moveId: 'undertow',
           },
           {
             level: 50,
@@ -126,15 +126,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'gale-slice',
-          },
-          {
-            level: 77,
             moveId: 'rolling-charge',
           },
           {
+            level: 77,
+            moveId: 'rain-chant',
+          },
+          {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'breaker-slam',
           },
           {
             level: 100,
@@ -146,15 +146,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'vortex-lance',
-          },
-          {
-            level: 142,
             moveId: 'echo-burst',
           },
           {
+            level: 142,
+            moveId: 'deluge-beam',
+          },
+          {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'nebula-ray',
           },
           {
             level: 175,
@@ -170,11 +170,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'gale-call',
+            moveId: 'pulsar-burst',
           },
           {
             level: 253,
-            moveId: 'second-wind',
+            moveId: 'bracing-stance',
           },
           {
             level: 275,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'jetstream-burst',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
@@ -198,52 +198,52 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'nova-collapse',
           },
           {
             level: 430,
-            moveId: 'titan-press',
+            moveId: 'starfall-rite',
           },
           {
             level: 460,
-            moveId: 'vanguard-smash',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
           'mind-prod',
-          'battle-cry',
+          'orbit-shift',
           'shoulder-bump',
           'dim-thoughts',
-          'breeze-cut',
+          'spray-shot',
           'stare-down',
           'thought-lance',
           'read-intent',
-          'inner-force',
+          'gravity-tug',
           'quick-step',
-          'whistling-wind',
+          'undertow',
           'kinetic-shove',
           'calm-focus',
-          'gale-slice',
           'rolling-charge',
-          'steady-breath',
+          'rain-chant',
+          'breaker-slam',
           'mind-spike',
           'mindfield-weave',
-          'vortex-lance',
           'echo-burst',
-          'guard-breaker',
+          'deluge-beam',
+          'nebula-ray',
           'crushing-hug',
           'clear-mind',
           'telekinetic-slam',
-          'gale-call',
-          'second-wind',
+          'pulsar-burst',
+          'bracing-stance',
           'all-in-rush',
           'mind-tempest',
           'neural-tide',
-          'jetstream-burst',
+          'abyss-geyser',
           'grand-clamour',
-          'spirit-cannon',
+          'nova-collapse',
+          'starfall-rite',
           'titan-press',
-          'vanguard-smash',
         ],
         teachable: ['beam', 'contact', 'guard', 'interrupt', 'terrain'],
         evolutions: [],

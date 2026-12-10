@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -103,7 +103,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'current-ram',
+            moveId: 'cheap-shot',
           },
           {
             level: 29,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'sweep-kick',
+            moveId: 'current-ram',
           },
           {
             level: 42,
@@ -155,11 +155,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'echo-burst',
           },
           {
             level: 175,
-            moveId: 'echo-burst',
+            moveId: 'favouring-wind',
           },
           {
             level: 193,
@@ -167,19 +167,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'bracing-stance',
+            moveId: 'eclipse-rend',
           },
           {
             level: 232,
-            moveId: 'mountain-breaker',
+            moveId: 'bracing-stance',
           },
           {
             level: 253,
-            moveId: 'wildwood-rite',
+            moveId: 'riptide-rush',
           },
           {
             level: 275,
-            moveId: 'riptide-rush',
+            moveId: 'wildwood-rite',
           },
           {
             level: 298,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'abyss-geyser',
+            moveId: 'grim-reckoning',
           },
           {
             level: 373,
@@ -207,20 +207,20 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'vanguard-smash',
+            moveId: 'zenith-plunge',
           },
         ],
         movePlan: [
           'shoulder-bump',
-          'battle-cry',
+          'buffeting-wind',
           'thorn-flick',
           'breeze-cut',
           'stare-down',
           'sticky-sap',
           'quick-step',
-          'current-ram',
+          'cheap-shot',
           'leaf-dart',
-          'sweep-kick',
+          'current-ram',
           'hold-fast',
           'rolling-charge',
           'gale-slice',
@@ -231,20 +231,20 @@ export const FAMILY = defineFamily(
           'timber-fall',
           'deluge-beam',
           'canopy-beam',
-          'guard-breaker',
           'echo-burst',
+          'favouring-wind',
           'all-in-rush',
+          'eclipse-rend',
           'bracing-stance',
-          'mountain-breaker',
-          'wildwood-rite',
           'riptide-rush',
+          'wildwood-rite',
           'ironbark-ram',
           'titan-press',
-          'abyss-geyser',
+          'grim-reckoning',
           'forest-fury',
           'maelstrom-crush',
           'grand-clamour',
-          'vanguard-smash',
+          'zenith-plunge',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'heal', 'powder', 'sound', 'terrain'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -336,7 +336,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'current-ram',
+            moveId: 'cheap-shot',
           },
           {
             level: 29,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'sweep-kick',
+            moveId: 'current-ram',
           },
           {
             level: 42,
@@ -388,11 +388,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'echo-burst',
           },
           {
             level: 175,
-            moveId: 'echo-burst',
+            moveId: 'favouring-wind',
           },
           {
             level: 193,
@@ -400,19 +400,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'bracing-stance',
+            moveId: 'eclipse-rend',
           },
           {
             level: 232,
-            moveId: 'mountain-breaker',
+            moveId: 'bracing-stance',
           },
           {
             level: 253,
-            moveId: 'wildwood-rite',
+            moveId: 'riptide-rush',
           },
           {
             level: 275,
-            moveId: 'riptide-rush',
+            moveId: 'wildwood-rite',
           },
           {
             level: 298,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'abyss-geyser',
+            moveId: 'grim-reckoning',
           },
           {
             level: 373,
@@ -440,20 +440,20 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'vanguard-smash',
+            moveId: 'zenith-plunge',
           },
         ],
         movePlan: [
           'shoulder-bump',
-          'battle-cry',
+          'buffeting-wind',
           'thorn-flick',
           'breeze-cut',
           'stare-down',
           'sticky-sap',
           'quick-step',
-          'current-ram',
+          'cheap-shot',
           'leaf-dart',
-          'sweep-kick',
+          'current-ram',
           'hold-fast',
           'rolling-charge',
           'gale-slice',
@@ -464,20 +464,20 @@ export const FAMILY = defineFamily(
           'timber-fall',
           'deluge-beam',
           'canopy-beam',
-          'guard-breaker',
           'echo-burst',
+          'favouring-wind',
           'all-in-rush',
+          'eclipse-rend',
           'bracing-stance',
-          'mountain-breaker',
-          'wildwood-rite',
           'riptide-rush',
+          'wildwood-rite',
           'ironbark-ram',
           'titan-press',
-          'abyss-geyser',
+          'grim-reckoning',
           'forest-fury',
           'maelstrom-crush',
           'grand-clamour',
-          'vanguard-smash',
+          'zenith-plunge',
         ],
         teachable: [
           'bite',
@@ -556,7 +556,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -580,7 +580,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'current-ram',
+            moveId: 'cheap-shot',
           },
           {
             level: 29,
@@ -588,7 +588,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'sweep-kick',
+            moveId: 'current-ram',
           },
           {
             level: 42,
@@ -632,11 +632,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'echo-burst',
           },
           {
             level: 175,
-            moveId: 'echo-burst',
+            moveId: 'favouring-wind',
           },
           {
             level: 193,
@@ -644,19 +644,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'bracing-stance',
+            moveId: 'eclipse-rend',
           },
           {
             level: 232,
-            moveId: 'mountain-breaker',
+            moveId: 'bracing-stance',
           },
           {
             level: 253,
-            moveId: 'wildwood-rite',
+            moveId: 'riptide-rush',
           },
           {
             level: 275,
-            moveId: 'riptide-rush',
+            moveId: 'wildwood-rite',
           },
           {
             level: 298,
@@ -668,7 +668,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'abyss-geyser',
+            moveId: 'grim-reckoning',
           },
           {
             level: 373,
@@ -684,20 +684,20 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'vanguard-smash',
+            moveId: 'zenith-plunge',
           },
         ],
         movePlan: [
           'shoulder-bump',
-          'battle-cry',
+          'buffeting-wind',
           'thorn-flick',
           'breeze-cut',
           'stare-down',
           'sticky-sap',
           'quick-step',
-          'current-ram',
+          'cheap-shot',
           'leaf-dart',
-          'sweep-kick',
+          'current-ram',
           'hold-fast',
           'rolling-charge',
           'gale-slice',
@@ -708,20 +708,20 @@ export const FAMILY = defineFamily(
           'timber-fall',
           'deluge-beam',
           'canopy-beam',
-          'guard-breaker',
           'echo-burst',
+          'favouring-wind',
           'all-in-rush',
+          'eclipse-rend',
           'bracing-stance',
-          'mountain-breaker',
-          'wildwood-rite',
           'riptide-rush',
+          'wildwood-rite',
           'ironbark-ram',
           'titan-press',
-          'abyss-geyser',
+          'grim-reckoning',
           'forest-fury',
           'maelstrom-crush',
           'grand-clamour',
-          'vanguard-smash',
+          'zenith-plunge',
         ],
         teachable: [
           'bite',

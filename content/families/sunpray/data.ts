@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'orbit-shift',
+            moveId: 'dim-thoughts',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'mandible-nip',
+            moveId: 'thorn-flick',
           },
           {
             level: 18,
@@ -111,15 +111,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'starshard-toss',
-          },
-          {
-            level: 42,
             moveId: 'sweep-kick',
           },
           {
+            level: 42,
+            moveId: 'read-intent',
+          },
+          {
             level: 50,
-            moveId: 'iron-stance',
+            moveId: 'gleam-lance',
           },
           {
             level: 58,
@@ -127,15 +127,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'radiant-mend',
+            moveId: 'iron-stance',
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
+            moveId: 'bramble-swipe',
           },
           {
             level: 88,
-            moveId: 'gleam-lance',
+            moveId: 'rising-knee',
           },
           {
             level: 100,
@@ -147,104 +147,104 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bolide-crash',
+            moveId: 'mindfield-weave',
           },
           {
             level: 142,
-            moveId: 'silver-mist',
-          },
-          {
-            level: 158,
             moveId: 'guard-breaker',
           },
           {
+            level: 158,
+            moveId: 'silver-mist',
+          },
+          {
             level: 175,
-            moveId: 'drone-wave',
+            moveId: 'timber-fall',
           },
           {
             level: 193,
-            moveId: 'lumen-ward',
-          },
-          {
-            level: 212,
-            moveId: 'all-in-rush',
-          },
-          {
-            level: 232,
             moveId: 'mountain-breaker',
           },
           {
-            level: 253,
-            moveId: 'starfall-rite',
+            level: 212,
+            moveId: 'bracing-stance',
           },
           {
-            level: 275,
+            level: 232,
             moveId: 'radiant-rush',
           },
           {
+            level: 253,
+            moveId: 'verdant-siphon',
+          },
+          {
+            level: 275,
+            moveId: 'lumen-ward',
+          },
+          {
             level: 298,
-            moveId: 'grand-clamour',
-          },
-          {
-            level: 322,
-            moveId: 'daystar-smite',
-          },
-          {
-            level: 347,
-            moveId: 'chrysalis-flare',
-          },
-          {
-            level: 373,
-            moveId: 'vanguard-smash',
-          },
-          {
-            level: 400,
-            moveId: 'second-wind',
-          },
-          {
-            level: 430,
             moveId: 'titan-press',
           },
           {
-            level: 460,
+            level: 322,
             moveId: 'spirit-cannon',
+          },
+          {
+            level: 347,
+            moveId: 'daystar-smite',
+          },
+          {
+            level: 373,
+            moveId: 'ironbark-ram',
+          },
+          {
+            level: 400,
+            moveId: 'zenith-radiance',
+          },
+          {
+            level: 430,
+            moveId: 'vanguard-smash',
+          },
+          {
+            level: 460,
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
           'snap-jab',
-          'orbit-shift',
+          'dim-thoughts',
           'glimmer',
           'shoulder-bump',
           'battle-cry',
-          'mandible-nip',
+          'thorn-flick',
           'halo-strike',
           'hold-fast',
           'inner-force',
-          'starshard-toss',
           'sweep-kick',
-          'iron-stance',
-          'rolling-charge',
-          'radiant-mend',
-          'ecliptic-swing',
+          'read-intent',
           'gleam-lance',
+          'rolling-charge',
+          'iron-stance',
+          'bramble-swipe',
+          'rising-knee',
           'echo-burst',
           'dawn-ray',
-          'bolide-crash',
-          'silver-mist',
+          'mindfield-weave',
           'guard-breaker',
-          'drone-wave',
-          'lumen-ward',
-          'all-in-rush',
+          'silver-mist',
+          'timber-fall',
           'mountain-breaker',
-          'starfall-rite',
+          'bracing-stance',
           'radiant-rush',
-          'grand-clamour',
-          'daystar-smite',
-          'chrysalis-flare',
-          'vanguard-smash',
-          'second-wind',
+          'verdant-siphon',
+          'lumen-ward',
           'titan-press',
           'spirit-cannon',
+          'daystar-smite',
+          'ironbark-ram',
+          'zenith-radiance',
+          'vanguard-smash',
+          'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'powder', 'sound', 'weather'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'orbit-shift',
+            moveId: 'dim-thoughts',
           },
           {
             level: 1,
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'mandible-nip',
+            moveId: 'thorn-flick',
           },
           {
             level: 18,
@@ -344,15 +344,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'starshard-toss',
-          },
-          {
-            level: 42,
             moveId: 'sweep-kick',
           },
           {
+            level: 42,
+            moveId: 'read-intent',
+          },
+          {
             level: 50,
-            moveId: 'iron-stance',
+            moveId: 'gleam-lance',
           },
           {
             level: 58,
@@ -360,15 +360,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'radiant-mend',
+            moveId: 'iron-stance',
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
+            moveId: 'bramble-swipe',
           },
           {
             level: 88,
-            moveId: 'gleam-lance',
+            moveId: 'rising-knee',
           },
           {
             level: 100,
@@ -380,104 +380,104 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bolide-crash',
+            moveId: 'mindfield-weave',
           },
           {
             level: 142,
-            moveId: 'silver-mist',
-          },
-          {
-            level: 158,
             moveId: 'guard-breaker',
           },
           {
+            level: 158,
+            moveId: 'silver-mist',
+          },
+          {
             level: 175,
-            moveId: 'drone-wave',
+            moveId: 'timber-fall',
           },
           {
             level: 193,
-            moveId: 'lumen-ward',
-          },
-          {
-            level: 212,
-            moveId: 'all-in-rush',
-          },
-          {
-            level: 232,
             moveId: 'mountain-breaker',
           },
           {
-            level: 253,
-            moveId: 'starfall-rite',
+            level: 212,
+            moveId: 'bracing-stance',
           },
           {
-            level: 275,
+            level: 232,
             moveId: 'radiant-rush',
           },
           {
+            level: 253,
+            moveId: 'verdant-siphon',
+          },
+          {
+            level: 275,
+            moveId: 'lumen-ward',
+          },
+          {
             level: 298,
-            moveId: 'grand-clamour',
-          },
-          {
-            level: 322,
-            moveId: 'daystar-smite',
-          },
-          {
-            level: 347,
-            moveId: 'chrysalis-flare',
-          },
-          {
-            level: 373,
-            moveId: 'vanguard-smash',
-          },
-          {
-            level: 400,
-            moveId: 'second-wind',
-          },
-          {
-            level: 430,
             moveId: 'titan-press',
           },
           {
-            level: 460,
+            level: 322,
             moveId: 'spirit-cannon',
+          },
+          {
+            level: 347,
+            moveId: 'daystar-smite',
+          },
+          {
+            level: 373,
+            moveId: 'ironbark-ram',
+          },
+          {
+            level: 400,
+            moveId: 'zenith-radiance',
+          },
+          {
+            level: 430,
+            moveId: 'vanguard-smash',
+          },
+          {
+            level: 460,
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
           'snap-jab',
-          'orbit-shift',
+          'dim-thoughts',
           'glimmer',
           'shoulder-bump',
           'battle-cry',
-          'mandible-nip',
+          'thorn-flick',
           'halo-strike',
           'hold-fast',
           'inner-force',
-          'starshard-toss',
           'sweep-kick',
-          'iron-stance',
-          'rolling-charge',
-          'radiant-mend',
-          'ecliptic-swing',
+          'read-intent',
           'gleam-lance',
+          'rolling-charge',
+          'iron-stance',
+          'bramble-swipe',
+          'rising-knee',
           'echo-burst',
           'dawn-ray',
-          'bolide-crash',
-          'silver-mist',
+          'mindfield-weave',
           'guard-breaker',
-          'drone-wave',
-          'lumen-ward',
-          'all-in-rush',
+          'silver-mist',
+          'timber-fall',
           'mountain-breaker',
-          'starfall-rite',
+          'bracing-stance',
           'radiant-rush',
-          'grand-clamour',
-          'daystar-smite',
-          'chrysalis-flare',
-          'vanguard-smash',
-          'second-wind',
+          'verdant-siphon',
+          'lumen-ward',
           'titan-press',
           'spirit-cannon',
+          'daystar-smite',
+          'ironbark-ram',
+          'zenith-radiance',
+          'vanguard-smash',
+          'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'powder', 'sound', 'weather'],
         evolutions: [],

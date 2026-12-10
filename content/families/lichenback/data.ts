@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mind-prod',
+            moveId: 'mud-fling',
           },
           {
             level: 13,
@@ -110,7 +110,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -126,7 +126,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'kinetic-shove',
+            moveId: 'furrow-charge',
           },
           {
             level: 77,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'frost-lance',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 142,
@@ -158,11 +158,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'mindfield-weave',
+            moveId: 'fault-line',
           },
           {
             level: 193,
-            moveId: 'monolith-drop',
+            moveId: 'sand-call',
           },
           {
             level: 212,
@@ -170,11 +170,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'sand-call',
+            moveId: 'monolith-drop',
           },
           {
             level: 253,
-            moveId: 'telekinetic-slam',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -190,11 +190,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'forest-fury',
+            moveId: 'core-eruption',
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'landslip-barrage',
           },
           {
             level: 400,
@@ -202,7 +202,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'landslip-barrage',
+            moveId: 'grim-reckoning',
           },
           {
             level: 460,
@@ -211,38 +211,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'pebble-shot',
-          'biting-chill',
+          'dig-in',
           'thorn-flick',
           'stare-down',
-          'mind-prod',
+          'mud-fling',
           'granite-set',
           'rubble-toss',
           'quick-step',
           'geode-glint',
-          'glacier-glide',
+          'cheap-shot',
           'leaf-dart',
           'boulder-roll',
           'steady-breath',
-          'kinetic-shove',
+          'furrow-charge',
           'drowsy-pollen',
           'shard-scatter',
           'crushing-hug',
           'crag-crash',
-          'frost-lance',
+          'bedrock-pulse',
           'timber-fall',
           'canopy-beam',
-          'mindfield-weave',
-          'monolith-drop',
-          'all-in-rush',
+          'fault-line',
           'sand-call',
-          'telekinetic-slam',
+          'all-in-rush',
+          'monolith-drop',
+          'dark-scheme',
           'verdant-siphon',
           'titan-press',
           'ironbark-ram',
-          'forest-fury',
-          'glacier-drop',
-          'wildwood-rite',
+          'core-eruption',
           'landslip-barrage',
+          'wildwood-rite',
+          'grim-reckoning',
           'grand-clamour',
         ],
         teachable: [

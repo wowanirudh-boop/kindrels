@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'buffeting-wind',
+            moveId: 'burnish',
           },
           {
             level: 1,
@@ -91,15 +91,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'breeze-cut',
-          },
-          {
-            level: 13,
             moveId: 'battle-cry',
           },
           {
+            level: 13,
+            moveId: 'rivet-tap',
+          },
+          {
             level: 18,
-            moveId: 'jolt-dash',
+            moveId: 'inner-force',
           },
           {
             level: 23,
@@ -107,15 +107,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'spark-arc',
           },
           {
             level: 35,
-            moveId: 'starshard-toss',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'jolt-dash',
           },
           {
             level: 50,
@@ -127,7 +127,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'gale-slice',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bolide-crash',
+            moveId: 'forge-hammer',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'nebula-ray',
+            moveId: 'magnetic-lance',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'gale-call',
+            moveId: 'bulwark-plating',
           },
           {
             level: 275,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'jetstream-burst',
+            moveId: 'anvil-drop',
           },
           {
             level: 373,
-            moveId: 'vanguard-smash',
+            moveId: 'spirit-cannon',
           },
           {
             level: 400,
@@ -207,44 +207,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'spirit-cannon',
+            moveId: 'vanguard-smash',
           },
         ],
         movePlan: [
           'snap-jab',
-          'buffeting-wind',
+          'burnish',
           'static-nip',
           'stare-down',
-          'breeze-cut',
           'battle-cry',
-          'jolt-dash',
-          'quick-step',
+          'rivet-tap',
           'inner-force',
-          'starshard-toss',
-          'sweep-kick',
+          'quick-step',
+          'spark-arc',
+          'cheap-shot',
+          'jolt-dash',
           'iron-stance',
           'rolling-charge',
-          'gale-slice',
+          'gloom-pulse',
           'coil-lash',
           'numbing-pulse',
           'crushing-hug',
           'arc-lance',
-          'bolide-crash',
+          'forge-hammer',
           'storm-call',
           'guard-breaker',
-          'nebula-ray',
+          'magnetic-lance',
           'charged-field',
           'all-in-rush',
           'mountain-breaker',
-          'gale-call',
+          'bulwark-plating',
           'surge-ram',
           'grand-clamour',
           'overload-crash',
-          'jetstream-burst',
-          'vanguard-smash',
+          'anvil-drop',
+          'spirit-cannon',
           'second-wind',
           'titan-press',
-          'spirit-cannon',
+          'vanguard-smash',
         ],
         teachable: ['bite', 'contact', 'guard', 'sound', 'terrain'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'buffeting-wind',
+            moveId: 'burnish',
           },
           {
             level: 1,
@@ -324,15 +324,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'breeze-cut',
-          },
-          {
-            level: 13,
             moveId: 'battle-cry',
           },
           {
+            level: 13,
+            moveId: 'rivet-tap',
+          },
+          {
             level: 18,
-            moveId: 'jolt-dash',
+            moveId: 'inner-force',
           },
           {
             level: 23,
@@ -340,15 +340,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'spark-arc',
           },
           {
             level: 35,
-            moveId: 'starshard-toss',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'jolt-dash',
           },
           {
             level: 50,
@@ -360,7 +360,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'gale-slice',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bolide-crash',
+            moveId: 'forge-hammer',
           },
           {
             level: 142,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'nebula-ray',
+            moveId: 'magnetic-lance',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'gale-call',
+            moveId: 'bulwark-plating',
           },
           {
             level: 275,
@@ -424,11 +424,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'jetstream-burst',
+            moveId: 'anvil-drop',
           },
           {
             level: 373,
-            moveId: 'vanguard-smash',
+            moveId: 'spirit-cannon',
           },
           {
             level: 400,
@@ -440,44 +440,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'spirit-cannon',
+            moveId: 'vanguard-smash',
           },
         ],
         movePlan: [
           'snap-jab',
-          'buffeting-wind',
+          'burnish',
           'static-nip',
           'stare-down',
-          'breeze-cut',
           'battle-cry',
-          'jolt-dash',
-          'quick-step',
+          'rivet-tap',
           'inner-force',
-          'starshard-toss',
-          'sweep-kick',
+          'quick-step',
+          'spark-arc',
+          'cheap-shot',
+          'jolt-dash',
           'iron-stance',
           'rolling-charge',
-          'gale-slice',
+          'gloom-pulse',
           'coil-lash',
           'numbing-pulse',
           'crushing-hug',
           'arc-lance',
-          'bolide-crash',
+          'forge-hammer',
           'storm-call',
           'guard-breaker',
-          'nebula-ray',
+          'magnetic-lance',
           'charged-field',
           'all-in-rush',
           'mountain-breaker',
-          'gale-call',
+          'bulwark-plating',
           'surge-ram',
           'grand-clamour',
           'overload-crash',
-          'jetstream-burst',
-          'vanguard-smash',
+          'anvil-drop',
+          'spirit-cannon',
           'second-wind',
           'titan-press',
-          'spirit-cannon',
+          'vanguard-smash',
         ],
         teachable: ['bite', 'contact', 'guard', 'sound', 'terrain'],
         evolutions: [],

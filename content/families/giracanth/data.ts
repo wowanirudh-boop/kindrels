@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'kindle',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -86,7 +86,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'cinder-flick',
+            moveId: 'glimmer',
           },
           {
             level: 9,
@@ -110,7 +110,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'current-ram',
+            moveId: 'clod-hurl',
           },
           {
             level: 42,
@@ -130,7 +130,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'breaker-slam',
+            moveId: 'furrow-charge',
           },
           {
             level: 88,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'deluge-beam',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 142,
@@ -154,7 +154,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'blaze-rush',
+            moveId: 'fault-line',
           },
           {
             level: 175,
@@ -178,7 +178,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'riptide-rush',
+            moveId: 'radiant-rush',
           },
           {
             level: 298,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'abyss-geyser',
+            moveId: 'core-eruption',
           },
           {
             level: 373,
@@ -198,7 +198,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'grim-reckoning',
+            moveId: 'daystar-smite',
           },
           {
             level: 430,
@@ -206,44 +206,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'kiln-crash',
+            moveId: 'grim-reckoning',
           },
         ],
         movePlan: [
           'shoulder-bump',
-          'kindle',
+          'dig-in',
           'thorn-flick',
-          'cinder-flick',
+          'glimmer',
           'stare-down',
           'sticky-sap',
           'quick-step',
           'cheap-shot',
           'leaf-dart',
-          'current-ram',
+          'clod-hurl',
           'hold-fast',
           'rolling-charge',
           'gloom-pulse',
           'drowsy-pollen',
-          'breaker-slam',
+          'furrow-charge',
           'steady-breath',
           'crushing-hug',
           'timber-fall',
-          'deluge-beam',
+          'bedrock-pulse',
           'canopy-beam',
-          'blaze-rush',
+          'fault-line',
           'echo-burst',
           'all-in-rush',
           'bracing-stance',
           'eclipse-rend',
           'wildwood-rite',
-          'riptide-rush',
+          'radiant-rush',
           'ironbark-ram',
           'titan-press',
-          'abyss-geyser',
+          'core-eruption',
           'forest-fury',
-          'grim-reckoning',
+          'daystar-smite',
           'grand-clamour',
-          'kiln-crash',
+          'grim-reckoning',
         ],
         teachable: [
           'bite',

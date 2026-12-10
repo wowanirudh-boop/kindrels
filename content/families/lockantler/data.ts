@@ -35,9 +35,9 @@ export const FAMILY = defineFamily(
           hp: 73,
           atk: 126,
           def: 126,
-          spa: 67,
+          spa: 66,
           spd: 66,
-          spe: 66,
+          spe: 67,
         },
         anatomy: ['legs', 'tail', 'jaws', 'horns'],
         captureResistance: 55,
@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'pebble-shot',
           },
           {
             level: 13,
@@ -106,7 +106,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'chitter',
+            moveId: 'geode-glint',
           },
           {
             level: 35,
@@ -114,7 +114,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'rubble-toss',
           },
           {
             level: 50,
@@ -130,7 +130,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'boulder-roll',
           },
           {
             level: 88,
@@ -146,19 +146,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'drone-wave',
+            moveId: 'crystal-ray',
           },
           {
             level: 142,
-            moveId: 'crushing-hug',
+            moveId: 'crag-crash',
           },
           {
             level: 158,
-            moveId: 'husk-breaker',
+            moveId: 'echo-burst',
           },
           {
             level: 175,
-            moveId: 'frost-lance',
+            moveId: 'iron-stance',
           },
           {
             level: 193,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'sand-call',
           },
           {
             level: 275,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'landslip-barrage',
           },
           {
             level: 373,
@@ -198,11 +198,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'chrysalis-flare',
+            moveId: 'spirit-cannon',
           },
           {
             level: 430,
-            moveId: 'hive-onslaught',
+            moveId: 'obsidian-ram',
           },
           {
             level: 460,
@@ -211,38 +211,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'rivet-tap',
-          'biting-chill',
+          'battle-cry',
           'shoulder-bump',
           'burnish',
-          'frost-nip',
+          'pebble-shot',
           'stare-down',
           'chime-pulse',
           'gear-grind',
-          'chitter',
+          'geode-glint',
           'quick-step',
-          'glacier-glide',
+          'rubble-toss',
           'plate-up',
           'alloy-lash',
           'steady-breath',
-          'frost-armour',
+          'boulder-roll',
           'rolling-charge',
           'magnetic-lance',
           'forge-hammer',
-          'drone-wave',
-          'crushing-hug',
-          'husk-breaker',
-          'frost-lance',
+          'crystal-ray',
+          'crag-crash',
+          'echo-burst',
+          'iron-stance',
           'bulwark-plating',
           'piston-drive',
           'all-in-rush',
-          'crystal-ward',
+          'sand-call',
           'bracing-stance',
           'anvil-drop',
           'coilgun-blast',
-          'glacier-drop',
+          'landslip-barrage',
           'titan-press',
-          'chrysalis-flare',
-          'hive-onslaught',
+          'spirit-cannon',
+          'obsidian-ram',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'recoil', 'sound'],

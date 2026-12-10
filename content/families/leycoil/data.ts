@@ -36,8 +36,8 @@ export const FAMILY = defineFamily(
           atk: 81,
           def: 94,
           spa: 101,
-          spd: 66,
-          spe: 91,
+          spd: 65,
+          spe: 92,
         },
         anatomy: ['legs', 'jaws'],
         captureResistance: 55,
@@ -78,19 +78,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'stardust-flick',
+            moveId: 'mandible-nip',
           },
           {
             level: 1,
-            moveId: 'static-nip',
-          },
-          {
-            level: 5,
             moveId: 'stare-down',
           },
           {
+            level: 5,
+            moveId: 'static-nip',
+          },
+          {
             level: 9,
-            moveId: 'snap-jab',
+            moveId: 'burnish',
           },
           {
             level: 13,
@@ -102,7 +102,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'gravity-tug',
+            moveId: 'chime-pulse',
           },
           {
             level: 29,
@@ -110,11 +110,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'chitter',
           },
           {
             level: 42,
-            moveId: 'inner-force',
+            moveId: 'hold-fast',
           },
           {
             level: 50,
@@ -126,7 +126,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'iron-stance',
+            moveId: 'plate-up',
           },
           {
             level: 77,
@@ -134,7 +134,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'star-alignment',
+            moveId: 'swarm-signal',
           },
           {
             level: 100,
@@ -150,11 +150,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'nebula-ray',
+            moveId: 'drone-wave',
           },
           {
             level: 158,
-            moveId: 'bolide-crash',
+            moveId: 'magnetic-lance',
           },
           {
             level: 175,
@@ -162,23 +162,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 193,
-            moveId: 'charged-field',
-          },
-          {
-            level: 212,
             moveId: 'surge-ram',
           },
           {
+            level: 212,
+            moveId: 'charged-field',
+          },
+          {
             level: 232,
-            moveId: 'pulsar-burst',
+            moveId: 'locust-storm',
           },
           {
             level: 253,
-            moveId: 'bracing-stance',
+            moveId: 'all-in-rush',
           },
           {
             level: 275,
-            moveId: 'second-wind',
+            moveId: 'bulwark-plating',
           },
           {
             level: 298,
@@ -194,11 +194,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'nova-collapse',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'coilgun-blast',
           },
           {
             level: 430,
@@ -206,44 +206,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'starfall-rite',
+            moveId: 'bracing-stance',
           },
         ],
         movePlan: [
           'static-hum',
-          'stardust-flick',
-          'static-nip',
+          'mandible-nip',
           'stare-down',
-          'snap-jab',
+          'static-nip',
+          'burnish',
           'shoulder-bump',
           'spark-arc',
-          'gravity-tug',
+          'chime-pulse',
           'jolt-dash',
+          'chitter',
           'hold-fast',
-          'inner-force',
           'numbing-pulse',
           'steady-breath',
-          'iron-stance',
+          'plate-up',
           'rolling-charge',
-          'star-alignment',
+          'swarm-signal',
           'arc-lance',
           'storm-call',
           'echo-burst',
-          'nebula-ray',
-          'bolide-crash',
+          'drone-wave',
+          'magnetic-lance',
           'crushing-hug',
-          'charged-field',
           'surge-ram',
-          'pulsar-burst',
-          'bracing-stance',
-          'second-wind',
+          'charged-field',
+          'locust-storm',
+          'all-in-rush',
+          'bulwark-plating',
           'tempest-arc',
           'overload-crash',
           'grand-clamour',
-          'nova-collapse',
-          'spirit-cannon',
+          'chrysalis-flare',
+          'coilgun-blast',
           'titan-press',
-          'starfall-rite',
+          'bracing-stance',
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'sound', 'terrain'],
         evolutions: [],

@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'dust-spiral',
+            moveId: 'whistling-wind',
           },
           {
             level: 42,
@@ -135,31 +135,31 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'swarm-signal',
+            moveId: 'gloom-pulse',
           },
           {
             level: 100,
-            moveId: 'echo-burst',
-          },
-          {
-            level: 113,
             moveId: 'drone-wave',
           },
           {
-            level: 127,
-            moveId: 'bedrock-pulse',
-          },
-          {
-            level: 142,
+            level: 113,
             moveId: 'nebula-ray',
           },
           {
-            level: 158,
+            level: 127,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 142,
             moveId: 'bolide-crash',
           },
           {
+            level: 158,
+            moveId: 'umbral-wave',
+          },
+          {
             level: 175,
-            moveId: 'vortex-lance',
+            moveId: 'swarm-signal',
           },
           {
             level: 193,
@@ -179,7 +179,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'skyfall-strike',
+            moveId: 'eclipse-rend',
           },
           {
             level: 298,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'grim-reckoning',
           },
           {
             level: 373,
-            moveId: 'hive-onslaught',
+            moveId: 'nova-collapse',
           },
           {
             level: 400,
@@ -207,7 +207,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'nova-collapse',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
@@ -220,31 +220,31 @@ export const FAMILY = defineFamily(
           'chitter',
           'gravity-tug',
           'quick-step',
-          'dust-spiral',
+          'whistling-wind',
           'starshard-toss',
           'star-alignment',
           'gale-slice',
           'steady-breath',
           'ecliptic-swing',
-          'swarm-signal',
-          'echo-burst',
+          'gloom-pulse',
           'drone-wave',
-          'bedrock-pulse',
           'nebula-ray',
+          'echo-burst',
           'bolide-crash',
-          'vortex-lance',
+          'umbral-wave',
+          'swarm-signal',
           'starfall-rite',
           'bracing-stance',
           'locust-storm',
           'pulsar-burst',
-          'skyfall-strike',
+          'eclipse-rend',
           'grand-clamour',
           'chrysalis-flare',
-          'core-eruption',
-          'hive-onslaught',
+          'grim-reckoning',
+          'nova-collapse',
           'thread-trap',
           'jetstream-burst',
-          'nova-collapse',
+          'titan-press',
         ],
         teachable: [
           'beam',
@@ -355,7 +355,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'dust-spiral',
+            moveId: 'whistling-wind',
           },
           {
             level: 42,
@@ -379,31 +379,31 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'swarm-signal',
+            moveId: 'gloom-pulse',
           },
           {
             level: 100,
-            moveId: 'echo-burst',
-          },
-          {
-            level: 113,
             moveId: 'drone-wave',
           },
           {
-            level: 127,
-            moveId: 'bedrock-pulse',
-          },
-          {
-            level: 142,
+            level: 113,
             moveId: 'nebula-ray',
           },
           {
-            level: 158,
+            level: 127,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 142,
             moveId: 'bolide-crash',
           },
           {
+            level: 158,
+            moveId: 'umbral-wave',
+          },
+          {
             level: 175,
-            moveId: 'vortex-lance',
+            moveId: 'swarm-signal',
           },
           {
             level: 193,
@@ -423,7 +423,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'skyfall-strike',
+            moveId: 'eclipse-rend',
           },
           {
             level: 298,
@@ -435,11 +435,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'grim-reckoning',
           },
           {
             level: 373,
-            moveId: 'hive-onslaught',
+            moveId: 'nova-collapse',
           },
           {
             level: 400,
@@ -451,7 +451,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'nova-collapse',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
@@ -464,31 +464,31 @@ export const FAMILY = defineFamily(
           'chitter',
           'gravity-tug',
           'quick-step',
-          'dust-spiral',
+          'whistling-wind',
           'starshard-toss',
           'star-alignment',
           'gale-slice',
           'steady-breath',
           'ecliptic-swing',
-          'swarm-signal',
-          'echo-burst',
+          'gloom-pulse',
           'drone-wave',
-          'bedrock-pulse',
           'nebula-ray',
+          'echo-burst',
           'bolide-crash',
-          'vortex-lance',
+          'umbral-wave',
+          'swarm-signal',
           'starfall-rite',
           'bracing-stance',
           'locust-storm',
           'pulsar-burst',
-          'skyfall-strike',
+          'eclipse-rend',
           'grand-clamour',
           'chrysalis-flare',
-          'core-eruption',
-          'hive-onslaught',
+          'grim-reckoning',
+          'nova-collapse',
           'thread-trap',
           'jetstream-burst',
-          'nova-collapse',
+          'titan-press',
         ],
         teachable: [
           'beam',

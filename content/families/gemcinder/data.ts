@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'burnish',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -94,7 +94,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'rivet-tap',
+            moveId: 'breeze-cut',
           },
           {
             level: 18,
@@ -102,15 +102,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'hold-fast',
+            moveId: 'quick-step',
           },
           {
             level: 29,
-            moveId: 'chitter',
+            moveId: 'ash-cloud',
           },
           {
             level: 35,
-            moveId: 'gear-grind',
+            moveId: 'starshard-toss',
           },
           {
             level: 42,
@@ -126,39 +126,39 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'swarm-signal',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
-            moveId: 'gleam-lance',
+            moveId: 'swarm-signal',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 100,
-            moveId: 'drone-wave',
-          },
-          {
-            level: 113,
             moveId: 'blaze-rush',
           },
           {
+            level: 113,
+            moveId: 'drone-wave',
+          },
+          {
             level: 127,
-            moveId: 'dawn-ray',
+            moveId: 'crushing-hug',
           },
           {
             level: 142,
-            moveId: 'husk-breaker',
-          },
-          {
-            level: 158,
             moveId: 'furnace-breath',
           },
           {
+            level: 158,
+            moveId: 'husk-breaker',
+          },
+          {
             level: 175,
-            moveId: 'forge-hammer',
+            moveId: 'favouring-wind',
           },
           {
             level: 193,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'piston-drive',
+            moveId: 'skyfall-strike',
           },
           {
             level: 275,
@@ -190,11 +190,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'anvil-drop',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 373,
-            moveId: 'chrysalis-flare',
+            moveId: 'singularity-crush',
           },
           {
             level: 400,
@@ -211,36 +211,36 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'mandible-nip',
-          'burnish',
+          'buffeting-wind',
           'cinder-flick',
           'shoulder-bump',
           'kindle',
-          'rivet-tap',
+          'breeze-cut',
           'hot-paw',
-          'hold-fast',
-          'chitter',
-          'gear-grind',
+          'quick-step',
+          'ash-cloud',
+          'starshard-toss',
           'swarm-darts',
           'searing-brand',
           'rolling-charge',
+          'gale-slice',
           'swarm-signal',
-          'gleam-lance',
-          'steady-breath',
-          'drone-wave',
+          'ecliptic-swing',
           'blaze-rush',
-          'dawn-ray',
-          'husk-breaker',
+          'drone-wave',
+          'crushing-hug',
           'furnace-breath',
-          'forge-hammer',
+          'husk-breaker',
+          'favouring-wind',
           'sun-call',
           'all-in-rush',
           'thread-trap',
-          'piston-drive',
+          'skyfall-strike',
           'locust-storm',
           'titan-press',
           'hive-onslaught',
-          'anvil-drop',
           'chrysalis-flare',
+          'singularity-crush',
           'kiln-crash',
           'bracing-stance',
           'pyre-burst',

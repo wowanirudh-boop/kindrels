@@ -91,7 +91,7 @@ export const FIRST_WILDS_HALLS: readonly FirstWildsHall[] = [
       team: [
         { f: 'roastork', moves: ['searing-brand', 'magma-surge', 'steady-breath', 'furnace-breath'] },
         { f: 'tombcarp', moves: ['hold-fast', 'soul-siphon', 'eerie-whisper', 'phantom-surge'] },
-        { f: 'oasthatch', moves: ['searing-brand', 'magma-surge', 'blaze-rush', 'crushing-hug'] },
+        { f: 'oasthatch', moves: ['searing-brand', 'magma-surge', 'blaze-rush', 'all-in-rush'] },
         { f: 'hexember', moves: ['steady-breath', 'searing-brand', 'quicksand-trap', 'magma-surge'] },
         { f: 'tektibun', moves: ['searing-brand', 'nebula-ray', 'magma-surge', 'pulsar-burst'] },
         { f: 'rakulit', moves: ['searing-brand', 'quicksand-trap', 'blaze-rush', 'tremor-stomp'] },
@@ -175,11 +175,11 @@ export const FIRST_WILDS_HALLS: readonly FirstWildsHall[] = [
       team: [
         { f: 'voidhatch', moves: ['shard-scatter', 'tremor-stomp', 'eclipse-rend', 'cheap-shot'] },
         { f: 'oozeskip', moves: ['jagged-ground', 'riptide-rush', 'tremor-stomp', 'fault-line'] },
-        { f: 'eonfern', moves: ['jagged-ground', 'timber-fall', 'tremor-stomp', 'crystal-ray'] },
-        { f: 'wallowmud', moves: ['tremor-stomp', 'tectonic-crush', 'bulwark-plating', 'fault-line'] },
+        { f: 'eonfern', moves: ['jagged-ground', 'ironbark-ram', 'tremor-stomp', 'bolide-crash'] },
+        { f: 'wallowmud', moves: ['tremor-stomp', 'tectonic-crush', 'bracing-stance', 'fault-line'] },
         { f: 'jotquoll', moves: ['star-alignment', 'bedrock-pulse', 'nebula-ray', 'bolide-crash'] },
         { f: 'rubbun', moves: ['jagged-ground', 'tremor-stomp', 'crag-crash', 'quicksand-trap'] },
-        { f: 'tuffcub', moves: ['shard-scatter', 'plate-up', 'crag-crash', 'monolith-drop'] },
+        { f: 'tuffcub', moves: ['shard-scatter', 'bracing-stance', 'crag-crash', 'monolith-drop'] },
         { f: 'veerpip', moves: ['crag-crash', 'talon-dive', 'monolith-drop', 'hold-fast'] },
       ],
       intro: 'Every battle in this circle is remembered. Make yours worth keeping.',
@@ -223,7 +223,7 @@ export const FIRST_WILDS_HALLS: readonly FirstWildsHall[] = [
         },
         team: [
           { f: 'jotquoll', moves: ['jagged-ground', 'star-alignment', 'core-eruption', 'steady-breath'] },
-          { f: 'wakefoal', moves: ['jagged-ground', 'radiant-mend', 'tremor-stomp', 'dawn-ray'] },
+          { f: 'wakefoal', moves: ['jagged-ground', 'radiant-mend', 'bedrock-pulse', 'dawn-ray'] },
         ],
         intro: 'I write down every battle here. Give me a good page.',
         defeat: 'A good page. Thank you.',
@@ -244,7 +244,7 @@ export const FIRST_WILDS_HALLS: readonly FirstWildsHall[] = [
         },
         team: [
           { f: 'voidhatch', moves: ['shard-scatter', 'goad', 'tremor-stomp', 'hold-fast'] },
-          { f: 'wallowmud', moves: ['jagged-ground', 'steady-breath', 'tectonic-crush', 'bulwark-plating'] },
+          { f: 'wallowmud', moves: ['jagged-ground', 'steady-breath', 'tectonic-crush', 'bracing-stance'] },
           { f: 'onyxcoil', moves: ['shard-scatter', 'steady-breath', 'crag-crash', 'sand-call'] },
         ],
         intro: 'Dig in. The elder will.',
@@ -279,7 +279,7 @@ export const FIRST_WILDS_HALLS: readonly FirstWildsHall[] = [
       team: [
         { f: 'firnfinch', moves: ['favouring-wind', 'cold-snap', 'vortex-lance', 'frost-armour'] },
         { f: 'eiderpuff', moves: ['biting-chill', 'cold-snap', 'jetstream-burst', 'vortex-lance'] },
-        { f: 'zastrino', moves: ['glacier-drop', 'mountain-breaker', 'biting-chill', 'timber-fall'] },
+        { f: 'zastrino', moves: ['glacier-drop', 'monolith-drop', 'biting-chill', 'all-in-rush'] },
         {
           f: 'hexember',
           form: 'hexfrost',
@@ -352,9 +352,9 @@ export const FIRST_WILDS_HALLS: readonly FirstWildsHall[] = [
           counter: 'Guard the turn the wind rises.',
         },
         team: [
-          { f: 'zastrino', moves: ['glacier-glide', 'glacier-drop', 'biting-chill', 'mountain-breaker'] },
+          { f: 'zastrino', moves: ['glacier-glide', 'glacier-drop', 'biting-chill', 'monolith-drop'] },
           { f: 'eiderpuff', moves: ['favouring-wind', 'cold-snap', 'jetstream-burst', 'biting-chill'] },
-          { f: 'axomere', moves: ['calm-focus', 'mind-spike', 'canopy-beam', 'steady-breath'] },
+          { f: 'axomere', moves: ['calm-focus', 'mind-spike', 'dawn-ray', 'soul-siphon'] },
         ],
         intro: 'The frost forms the same way twice. You will not.',
         defeat: 'You did not.',
@@ -386,9 +386,9 @@ export const FIRST_WILDS_HALLS: readonly FirstWildsHall[] = [
         counter: 'Rain lasts five turns: resist Water, bring your own weather, or stop the callers.',
       },
       team: [
-        { f: 'woblobe', moves: ['rain-chant', 'maelstrom-crush', 'riptide-rush', 'tidal-mend'] },
-        { f: 'wetwader~-80', moves: ['rain-chant', 'tidal-mend', 'riptide-rush', 'tide-pull'] },
-        { f: 'ebbpinch~-80', moves: ['maelstrom-crush', 'fin-blade', 'drone-wave', 'bedrock-pulse'] },
+        { f: 'woblobe', moves: ['rain-chant', 'maelstrom-crush', 'riptide-rush', 'bracing-stance'] },
+        { f: 'wetwader~-80', moves: ['rain-chant', 'steady-breath', 'riptide-rush', 'tide-pull'] },
+        { f: 'ebbpinch~-80', moves: ['maelstrom-crush', 'fin-blade', 'tidal-mend', 'ambush-maul'] },
         {
           f: 'zestink~-100',
           form: 'zestplate',
@@ -405,7 +405,7 @@ export const FIRST_WILDS_HALLS: readonly FirstWildsHall[] = [
           form: 'rushgale',
           moves: ['deluge-beam', 'jetstream-burst', 'vortex-lance', 'undertow'],
         },
-        { f: 'lampip', moves: ['rain-chant', 'deluge-beam', 'radiant-mend', 'zenith-radiance'] },
+        { f: 'lampip', moves: ['lumen-ward', 'vortex-lance', 'radiant-mend', 'zenith-radiance'] },
       ],
       intro: 'Sit. Listen to the water. Now, when you are ready, begin.',
       defeat: 'You waited for your tide. The Tide Crest is yours.',
@@ -426,7 +426,7 @@ export const FIRST_WILDS_HALLS: readonly FirstWildsHall[] = [
           counter: 'Rain makes Water strike half again as hard.',
         },
         team: [
-          { f: 'woblobe', moves: ['rain-chant', 'riptide-rush', 'deluge-beam', 'tidal-mend'] },
+          { f: 'woblobe', moves: ['rain-chant', 'riptide-rush', 'deluge-beam', 'bracing-stance'] },
           { f: 'ebbpinch', moves: ['rain-chant', 'fin-blade', 'deluge-beam', 'tide-pull'] },
         ],
         intro: 'The tide is turning. Hope you noticed.',
@@ -443,11 +443,11 @@ export const FIRST_WILDS_HALLS: readonly FirstWildsHall[] = [
         plan: {
           archetype: 'weather',
           lead: 'wetwader',
-          keys: ['rain-chant', 'tidal-mend'],
+          keys: ['rain-chant', 'steady-breath'],
           counter: 'Outlast five turns of rain.',
         },
         team: [
-          { f: 'wetwader', moves: ['rain-chant', 'riptide-rush', 'tidal-mend', 'tide-pull'] },
+          { f: 'wetwader', moves: ['rain-chant', 'riptide-rush', 'steady-breath', 'tide-pull'] },
           {
             f: 'zestink',
             form: 'zestoxin',
@@ -468,11 +468,11 @@ export const FIRST_WILDS_HALLS: readonly FirstWildsHall[] = [
         plan: {
           archetype: 'weather',
           lead: 'voltmite',
-          keys: ['storm-call'],
+          keys: ['rain-chant', 'charged-field'],
           counter: 'Storm Electric never misses.',
         },
         team: [
-          { f: 'voltmite', moves: ['storm-call', 'arc-lance', 'numbing-pulse', 'purge-draught'] },
+          { f: 'voltmite', moves: ['charged-field', 'arc-lance', 'numbing-pulse', 'purge-draught'] },
           { f: 'oozeskip', moves: ['rain-chant', 'riptide-rush', 'tremor-stomp', 'hold-fast'] },
         ],
         intro: 'The lock stays shut until I say so.',
@@ -494,7 +494,7 @@ export const FIRST_WILDS_HALLS: readonly FirstWildsHall[] = [
           counter: 'Stop the caller, and the sweeper loses its rain.',
         },
         team: [
-          { f: 'woblobe', moves: ['rain-chant', 'riptide-rush', 'deluge-beam', 'tidal-mend'] },
+          { f: 'woblobe', moves: ['rain-chant', 'riptide-rush', 'deluge-beam', 'bracing-stance'] },
           { f: 'rushpip', moves: ['deluge-beam', 'undertow', 'vortex-lance', 'favouring-wind'] },
           { f: 'ebbpinch', moves: ['rain-chant', 'fin-blade', 'riptide-rush', 'tidal-mend'] },
         ],
@@ -527,7 +527,7 @@ export const FIRST_WILDS_HALLS: readonly FirstWildsHall[] = [
         keys: [
           'bulwark-plating',
           'drowsy-pollen',
-          'crystal-ward',
+          'silver-mist',
           'wildwood-rite',
           'iron-stance',
           'swarm-signal',
@@ -537,21 +537,21 @@ export const FIRST_WILDS_HALLS: readonly FirstWildsHall[] = [
         counter: 'Both of you strike the grower the turn it starts, and ignore the screens.',
       },
       team: [
-        { f: 'nookfern', moves: ['bulwark-plating', 'drowsy-pollen', 'wildwood-rite', 'timber-fall'] },
-        { f: 'yewcurl', moves: ['iron-stance', 'timber-fall', 'ironbark-ram', 'mountain-breaker'] },
-        { f: 'ryefawn', moves: ['crystal-ward', 'drowsy-pollen', 'timber-fall', 'steady-breath'] },
+        { f: 'nookfern', moves: ['steady-breath', 'drowsy-pollen', 'wildwood-rite', 'timber-fall'] },
+        { f: 'yewcurl', moves: ['bracing-stance', 'timber-fall', 'ironbark-ram', 'fault-line'] },
+        { f: 'ryefawn', moves: ['silver-mist', 'drowsy-pollen', 'timber-fall', 'steady-breath'] },
         {
           f: 'exojab',
           form: 'exopummel',
           moves: ['swarm-signal', 'iron-stance', 'hive-onslaught', 'mountain-breaker'],
         },
         { f: 'hopleaf', moves: ['swarm-signal', 'timber-fall', 'hive-onslaught', 'drowsy-pollen'] },
-        { f: 'elmsprig', moves: ['plate-up', 'wildwood-rite', 'ironbark-ram', 'timber-fall'] },
-        { f: 'oakshoot', moves: ['bulwark-plating', 'drowsy-pollen', 'anvil-drop', 'ironbark-ram'] },
+        { f: 'elmsprig', moves: ['bracing-stance', 'wildwood-rite', 'ironbark-ram', 'timber-fall'] },
+        { f: 'oakshoot', moves: ['bulwark-plating', 'drowsy-pollen', 'anvil-drop', 'timber-fall'] },
         {
           f: 'eonfern',
           form: 'eonterran',
-          moves: ['hold-fast', 'ironbark-ram', 'tremor-stomp', 'timber-fall'],
+          moves: ['hold-fast', 'ironbark-ram', 'tremor-stomp', 'verdant-siphon'],
         },
       ],
       intro: 'You have come a long way to stand among roots. Show me what you grew.',
@@ -570,12 +570,12 @@ export const FIRST_WILDS_HALLS: readonly FirstWildsHall[] = [
           archetype: 'setupSweeper',
           lead: 'nookfern',
           win: ['ryefawn'],
-          keys: ['bulwark-plating', 'battle-cry'],
+          keys: ['wildwood-rite', 'drowsy-pollen'],
           counter: 'Screens buy the grower time.',
         },
         team: [
-          { f: 'nookfern', moves: ['bulwark-plating', 'drowsy-pollen', 'timber-fall', 'wildwood-rite'] },
-          { f: 'ryefawn', moves: ['battle-cry', 'timber-fall', 'mountain-breaker', 'drowsy-pollen'] },
+          { f: 'nookfern', moves: ['steady-breath', 'drowsy-pollen', 'timber-fall', 'wildwood-rite'] },
+          { f: 'ryefawn', moves: ['silver-mist', 'timber-fall', 'fault-line', 'drowsy-pollen'] },
         ],
         intro: 'Seeds wait a long time. I have waited for you.',
         defeat: 'Worth the wait.',
@@ -592,11 +592,11 @@ export const FIRST_WILDS_HALLS: readonly FirstWildsHall[] = [
           archetype: 'setupSweeper',
           lead: 'hopleaf',
           win: ['yewcurl'],
-          keys: ['drowsy-pollen', 'iron-stance'],
+          keys: ['drowsy-pollen', 'bracing-stance'],
           counter: 'Sleep buys the grower time.',
         },
         team: [
-          { f: 'yewcurl', moves: ['iron-stance', 'timber-fall', 'ironbark-ram', 'steady-breath'] },
+          { f: 'yewcurl', moves: ['bracing-stance', 'timber-fall', 'ironbark-ram', 'steady-breath'] },
           { f: 'hopleaf', moves: ['drowsy-pollen', 'timber-fall', 'hive-onslaught', 'swarm-signal'] },
         ],
         intro: 'My grove, my rules: two at a time.',
@@ -618,7 +618,7 @@ export const FIRST_WILDS_HALLS: readonly FirstWildsHall[] = [
           counter: 'Hit the grower before it is fast.',
         },
         team: [
-          { f: 'elmsprig', moves: ['plate-up', 'timber-fall', 'ironbark-ram', 'steady-breath'] },
+          { f: 'elmsprig', moves: ['bracing-stance', 'timber-fall', 'ironbark-ram', 'steady-breath'] },
           {
             f: 'aerofuzz',
             form: 'aerosilk',

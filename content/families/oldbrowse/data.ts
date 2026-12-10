@@ -86,7 +86,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'breeze-cut',
+            moveId: 'spray-shot',
           },
           {
             level: 9,
@@ -102,7 +102,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'sweep-kick',
+            moveId: 'current-ram',
           },
           {
             level: 29,
@@ -110,7 +110,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'swoop',
+            moveId: 'sweep-kick',
           },
           {
             level: 42,
@@ -122,15 +122,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'gale-slice',
+            moveId: 'breaker-slam',
           },
           {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
-            moveId: 'steady-breath',
+            moveId: 'rolling-charge',
           },
           {
             level: 88,
@@ -138,11 +138,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 100,
-            moveId: 'crushing-hug',
+            moveId: 'ancestral-blast',
           },
           {
             level: 113,
-            moveId: 'ancestral-blast',
+            moveId: 'echo-burst',
           },
           {
             level: 127,
@@ -150,15 +150,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 158,
-            moveId: 'horncrest-charge',
+            moveId: 'canopy-beam',
           },
           {
             level: 175,
-            moveId: 'drowsy-pollen',
+            moveId: 'horncrest-charge',
           },
           {
             level: 193,
@@ -166,19 +166,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'all-in-rush',
+            moveId: 'hoard-guard',
           },
           {
             level: 232,
-            moveId: 'gale-call',
+            moveId: 'mountain-breaker',
           },
           {
             level: 253,
-            moveId: 'skyrend-dive',
+            moveId: 'all-in-rush',
           },
           {
             level: 275,
-            moveId: 'mountain-breaker',
+            moveId: 'second-wind',
           },
           {
             level: 298,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'forest-fury',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
@@ -198,7 +198,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'hoard-guard',
+            moveId: 'grand-clamour',
           },
           {
             level: 430,
@@ -206,44 +206,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'skyrend-dive',
           },
         ],
         movePlan: [
           'scale-swipe',
           'battle-cry',
           'shoulder-bump',
-          'breeze-cut',
+          'spray-shot',
           'elder-gaze',
           'stare-down',
           'quick-step',
-          'sweep-kick',
+          'current-ram',
           'scaleflare',
-          'swoop',
+          'sweep-kick',
           'tail-sweep',
           'regal-poise',
-          'gale-slice',
-          'rolling-charge',
+          'breaker-slam',
           'steady-breath',
+          'rolling-charge',
           'rising-knee',
-          'crushing-hug',
           'ancestral-blast',
-          'guard-breaker',
           'echo-burst',
+          'guard-breaker',
+          'crushing-hug',
+          'canopy-beam',
           'horncrest-charge',
-          'drowsy-pollen',
           'bracing-stance',
-          'all-in-rush',
-          'gale-call',
-          'skyrend-dive',
+          'hoard-guard',
           'mountain-breaker',
+          'all-in-rush',
+          'second-wind',
           'cataclysm-breath',
           'titan-press',
-          'forest-fury',
+          'abyss-geyser',
           'tyrant-crush',
-          'hoard-guard',
-          'ironbark-ram',
           'grand-clamour',
+          'ironbark-ram',
+          'skyrend-dive',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'recoil', 'sound'],
         evolutions: [],

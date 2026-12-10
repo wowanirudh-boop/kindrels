@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'glimmer',
+            moveId: 'mud-fling',
           },
           {
             level: 13,
@@ -111,11 +111,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'prism-dart',
+            moveId: 'quick-step',
           },
           {
             level: 42,
-            moveId: 'quick-step',
+            moveId: 'cheap-shot',
           },
           {
             level: 50,
@@ -127,15 +127,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'steady-breath',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 88,
-            moveId: 'quicksand-trap',
+            moveId: 'goad',
           },
           {
             level: 100,
@@ -155,7 +155,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'dawn-ray',
+            moveId: 'umbral-wave',
           },
           {
             level: 175,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -199,11 +199,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'zenith-radiance',
+            moveId: 'midnight-requiem',
           },
           {
             level: 430,
-            moveId: 'lumen-ward',
+            moveId: 'jagged-ground',
           },
           {
             level: 460,
@@ -215,35 +215,35 @@ export const FAMILY = defineFamily(
           'dig-in',
           'shoulder-bump',
           'kindle',
-          'glimmer',
+          'mud-fling',
           'stare-down',
           'hot-paw',
           'ash-cloud',
           'dust-spiral',
-          'prism-dart',
           'quick-step',
+          'cheap-shot',
           'searing-brand',
           'flare-lash',
+          'gloom-pulse',
           'steady-breath',
-          'furrow-charge',
-          'quicksand-trap',
+          'goad',
           'furnace-breath',
           'blaze-rush',
           'echo-burst',
           'bedrock-pulse',
-          'dawn-ray',
+          'umbral-wave',
           'crushing-hug',
           'magma-surge',
           'sun-call',
           'bracing-stance',
-          'jagged-ground',
+          'dark-scheme',
           'all-in-rush',
           'pyre-burst',
           'kiln-crash',
           'core-eruption',
           'grand-clamour',
-          'zenith-radiance',
-          'lumen-ward',
+          'midnight-requiem',
+          'jagged-ground',
           'titan-press',
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'sound', 'weather'],
@@ -251,7 +251,12 @@ export const FAMILY = defineFamily(
           {
             to: 'kilnthorn',
             ep: 160,
-            conditions: [{ kind: 'catalyst', itemId: 'kindling-core' }],
+            conditions: [
+              {
+                kind: 'catalyst',
+                itemId: 'kindling-core',
+              },
+            ],
           },
         ],
         obtain: ['wild'],
@@ -328,7 +333,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'glimmer',
+            moveId: 'snap-jab',
           },
           {
             level: 18,
@@ -336,11 +341,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'quick-step',
+            moveId: 'hold-fast',
           },
           {
             level: 29,
-            moveId: 'ash-cloud',
+            moveId: 'dust-spiral',
           },
           {
             level: 35,
@@ -380,7 +385,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'silver-mist',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -388,11 +393,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'fault-line',
+            moveId: 'furnace-breath',
           },
           {
             level: 175,
-            moveId: 'dawn-ray',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -428,7 +433,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'daystar-smite',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -449,10 +454,10 @@ export const FAMILY = defineFamily(
           'cinder-flick',
           'shoulder-bump',
           'kindle',
-          'glimmer',
+          'snap-jab',
           'clod-hurl',
-          'quick-step',
-          'ash-cloud',
+          'hold-fast',
+          'dust-spiral',
           'cheap-shot',
           'hot-paw',
           'quicksand-trap',
@@ -462,10 +467,10 @@ export const FAMILY = defineFamily(
           'searing-brand',
           'crushing-hug',
           'bedrock-pulse',
-          'silver-mist',
+          'ambush-maul',
           'blaze-rush',
-          'fault-line',
-          'dawn-ray',
+          'furnace-breath',
+          'goad',
           'jagged-ground',
           'all-in-rush',
           'sun-call',
@@ -474,7 +479,7 @@ export const FAMILY = defineFamily(
           'grand-clamour',
           'kiln-crash',
           'core-eruption',
-          'daystar-smite',
+          'grim-reckoning',
           'tectonic-crush',
           'bracing-stance',
           'pyre-burst',

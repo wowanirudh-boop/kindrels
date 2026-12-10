@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'granite-set',
+            moveId: 'battle-cry',
           },
           {
             level: 13,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'hot-paw',
+            moveId: 'rubble-toss',
           },
           {
             level: 35,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'rubble-toss',
+            moveId: 'sweep-kick',
           },
           {
             level: 50,
@@ -151,7 +151,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'blaze-rush',
+            moveId: 'crag-crash',
           },
           {
             level: 158,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'searing-brand',
+            moveId: 'iron-stance',
           },
           {
             level: 193,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'kiln-crash',
+            moveId: 'landslip-barrage',
           },
           {
             level: 373,
@@ -199,11 +199,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'pyre-burst',
+            moveId: 'spirit-cannon',
           },
           {
             level: 430,
-            moveId: 'landslip-barrage',
+            moveId: 'vanguard-smash',
           },
           {
             level: 460,
@@ -215,13 +215,13 @@ export const FAMILY = defineFamily(
           'pebble-shot',
           'mud-fling',
           'shoulder-bump',
-          'granite-set',
+          'battle-cry',
           'stare-down',
           'clod-hurl',
           'dust-spiral',
-          'hot-paw',
-          'quick-step',
           'rubble-toss',
+          'quick-step',
+          'sweep-kick',
           'quicksand-trap',
           'furrow-charge',
           'steady-breath',
@@ -230,9 +230,9 @@ export const FAMILY = defineFamily(
           'bedrock-pulse',
           'fault-line',
           'crystal-ray',
-          'blaze-rush',
+          'crag-crash',
           'echo-burst',
-          'searing-brand',
+          'iron-stance',
           'jagged-ground',
           'tremor-stomp',
           'all-in-rush',
@@ -240,10 +240,10 @@ export const FAMILY = defineFamily(
           'bracing-stance',
           'tectonic-crush',
           'core-eruption',
-          'kiln-crash',
-          'titan-press',
-          'pyre-burst',
           'landslip-barrage',
+          'titan-press',
+          'spirit-cannon',
+          'vanguard-smash',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'terrain'],
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'granite-set',
+            moveId: 'battle-cry',
           },
           {
             level: 13,
@@ -340,7 +340,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'hot-paw',
+            moveId: 'rubble-toss',
           },
           {
             level: 35,
@@ -348,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'rubble-toss',
+            moveId: 'sweep-kick',
           },
           {
             level: 50,
@@ -384,7 +384,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'blaze-rush',
+            moveId: 'crag-crash',
           },
           {
             level: 158,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'searing-brand',
+            moveId: 'iron-stance',
           },
           {
             level: 193,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'kiln-crash',
+            moveId: 'landslip-barrage',
           },
           {
             level: 373,
@@ -432,11 +432,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'pyre-burst',
+            moveId: 'spirit-cannon',
           },
           {
             level: 430,
-            moveId: 'landslip-barrage',
+            moveId: 'vanguard-smash',
           },
           {
             level: 460,
@@ -448,13 +448,13 @@ export const FAMILY = defineFamily(
           'pebble-shot',
           'mud-fling',
           'shoulder-bump',
-          'granite-set',
+          'battle-cry',
           'stare-down',
           'clod-hurl',
           'dust-spiral',
-          'hot-paw',
-          'quick-step',
           'rubble-toss',
+          'quick-step',
+          'sweep-kick',
           'quicksand-trap',
           'furrow-charge',
           'steady-breath',
@@ -463,9 +463,9 @@ export const FAMILY = defineFamily(
           'bedrock-pulse',
           'fault-line',
           'crystal-ray',
-          'blaze-rush',
+          'crag-crash',
           'echo-burst',
-          'searing-brand',
+          'iron-stance',
           'jagged-ground',
           'tremor-stomp',
           'all-in-rush',
@@ -473,10 +473,10 @@ export const FAMILY = defineFamily(
           'bracing-stance',
           'tectonic-crush',
           'core-eruption',
-          'kiln-crash',
-          'titan-press',
-          'pyre-burst',
           'landslip-barrage',
+          'titan-press',
+          'spirit-cannon',
+          'vanguard-smash',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'terrain'],
@@ -557,7 +557,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'granite-set',
+            moveId: 'battle-cry',
           },
           {
             level: 13,
@@ -573,7 +573,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'hot-paw',
+            moveId: 'rubble-toss',
           },
           {
             level: 35,
@@ -581,7 +581,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'rubble-toss',
+            moveId: 'sweep-kick',
           },
           {
             level: 50,
@@ -617,7 +617,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'blaze-rush',
+            moveId: 'crag-crash',
           },
           {
             level: 158,
@@ -625,7 +625,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'searing-brand',
+            moveId: 'iron-stance',
           },
           {
             level: 193,
@@ -657,7 +657,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'kiln-crash',
+            moveId: 'landslip-barrage',
           },
           {
             level: 373,
@@ -665,11 +665,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'pyre-burst',
+            moveId: 'spirit-cannon',
           },
           {
             level: 430,
-            moveId: 'landslip-barrage',
+            moveId: 'vanguard-smash',
           },
           {
             level: 460,
@@ -681,13 +681,13 @@ export const FAMILY = defineFamily(
           'pebble-shot',
           'mud-fling',
           'shoulder-bump',
-          'granite-set',
+          'battle-cry',
           'stare-down',
           'clod-hurl',
           'dust-spiral',
-          'hot-paw',
-          'quick-step',
           'rubble-toss',
+          'quick-step',
+          'sweep-kick',
           'quicksand-trap',
           'furrow-charge',
           'steady-breath',
@@ -696,9 +696,9 @@ export const FAMILY = defineFamily(
           'bedrock-pulse',
           'fault-line',
           'crystal-ray',
-          'blaze-rush',
+          'crag-crash',
           'echo-burst',
-          'searing-brand',
+          'iron-stance',
           'jagged-ground',
           'tremor-stomp',
           'all-in-rush',
@@ -706,10 +706,10 @@ export const FAMILY = defineFamily(
           'bracing-stance',
           'tectonic-crush',
           'core-eruption',
-          'kiln-crash',
-          'titan-press',
-          'pyre-burst',
           'landslip-barrage',
+          'titan-press',
+          'spirit-cannon',
+          'vanguard-smash',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'terrain'],

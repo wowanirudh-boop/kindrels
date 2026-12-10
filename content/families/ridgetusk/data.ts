@@ -35,8 +35,8 @@ export const FAMILY = defineFamily(
           hp: 84,
           atk: 138,
           def: 106,
-          spa: 63,
-          spd: 65,
+          spa: 64,
+          spd: 64,
           spe: 55,
         },
         anatomy: ['legs', 'tail', 'jaws', 'horns'],
@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'buffeting-wind',
+            moveId: 'foul-mist',
           },
           {
             level: 1,
@@ -94,7 +94,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'breeze-cut',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -102,19 +102,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'quick-step',
+            moveId: 'hold-fast',
           },
           {
             level: 29,
-            moveId: 'sweep-kick',
+            moveId: 'dust-spiral',
           },
           {
             level: 35,
-            moveId: 'current-ram',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
-            moveId: 'dust-spiral',
+            moveId: 'sweep-kick',
           },
           {
             level: 50,
@@ -122,15 +122,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'steady-breath',
+            moveId: 'rolling-charge',
           },
           {
             level: 67,
-            moveId: 'furrow-charge',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'breaker-slam',
+            moveId: 'furrow-charge',
           },
           {
             level: 88,
@@ -146,19 +146,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'corroding-claw',
           },
           {
             level: 142,
-            moveId: 'deluge-beam',
+            moveId: 'fault-line',
           },
           {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'blight-pulse',
           },
           {
             level: 175,
-            moveId: 'favouring-wind',
+            moveId: 'guard-breaker',
           },
           {
             level: 193,
@@ -166,7 +166,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'all-in-rush',
+            moveId: 'bracing-stance',
           },
           {
             level: 232,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'gale-call',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -190,11 +190,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'abyss-geyser',
+            moveId: 'acid-maw',
           },
           {
             level: 373,
-            moveId: 'vanguard-smash',
+            moveId: 'core-eruption',
           },
           {
             level: 400,
@@ -206,44 +206,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'core-eruption',
+            moveId: 'vanguard-smash',
           },
         ],
         movePlan: [
           'snap-jab',
-          'buffeting-wind',
+          'foul-mist',
           'mud-fling',
           'shoulder-bump',
           'battle-cry',
-          'breeze-cut',
+          'sly-nip',
           'clod-hurl',
-          'quick-step',
-          'sweep-kick',
-          'current-ram',
+          'hold-fast',
           'dust-spiral',
+          'cheap-shot',
+          'sweep-kick',
           'iron-stance',
-          'steady-breath',
+          'rolling-charge',
+          'gloom-pulse',
           'furrow-charge',
-          'breaker-slam',
           'quicksand-trap',
           'crushing-hug',
           'bedrock-pulse',
+          'corroding-claw',
           'fault-line',
-          'deluge-beam',
+          'blight-pulse',
           'guard-breaker',
-          'favouring-wind',
           'jagged-ground',
-          'all-in-rush',
+          'bracing-stance',
           'mountain-breaker',
-          'gale-call',
+          'dark-scheme',
           'tremor-stomp',
           'grand-clamour',
           'tectonic-crush',
-          'abyss-geyser',
-          'vanguard-smash',
+          'acid-maw',
+          'core-eruption',
           'second-wind',
           'titan-press',
-          'core-eruption',
+          'vanguard-smash',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'recoil', 'sound', 'terrain'],
         evolutions: [],

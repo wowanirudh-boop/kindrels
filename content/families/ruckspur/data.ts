@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'gentle-glow',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'glimmer',
+            moveId: 'thorn-flick',
           },
           {
             level: 18,
@@ -103,15 +103,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'quick-step',
+            moveId: 'hold-fast',
           },
           {
             level: 29,
-            moveId: 'ash-cloud',
+            moveId: 'inner-force',
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'halo-strike',
           },
           {
             level: 42,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'bramble-swipe',
           },
           {
             level: 88,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'bedrock-pulse',
+            moveId: 'canopy-beam',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'lumen-ward',
           },
           {
             level: 275,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'daystar-smite',
           },
           {
             level: 373,
-            moveId: 'vanguard-smash',
+            moveId: 'pyre-burst',
           },
           {
             level: 400,
@@ -203,48 +203,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'daystar-smite',
+            moveId: 'ironbark-ram',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'vanguard-smash',
           },
         ],
         movePlan: [
           'snap-jab',
-          'dig-in',
+          'gentle-glow',
           'cinder-flick',
           'shoulder-bump',
           'battle-cry',
-          'glimmer',
+          'thorn-flick',
           'hot-paw',
-          'quick-step',
-          'ash-cloud',
-          'clod-hurl',
+          'hold-fast',
+          'inner-force',
+          'halo-strike',
           'sweep-kick',
           'iron-stance',
           'rolling-charge',
           'searing-brand',
-          'furrow-charge',
+          'bramble-swipe',
           'flare-lash',
           'echo-burst',
           'furnace-breath',
           'silver-mist',
           'blaze-rush',
           'guard-breaker',
-          'bedrock-pulse',
+          'canopy-beam',
           'second-wind',
           'all-in-rush',
           'mountain-breaker',
-          'jagged-ground',
+          'lumen-ward',
           'magma-surge',
           'titan-press',
           'kiln-crash',
-          'core-eruption',
-          'vanguard-smash',
-          'sun-call',
           'daystar-smite',
-          'grand-clamour',
+          'pyre-burst',
+          'sun-call',
+          'ironbark-ram',
+          'vanguard-smash',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'sound', 'weather'],
         evolutions: [
@@ -322,7 +322,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'gentle-glow',
           },
           {
             level: 1,
@@ -338,7 +338,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'glimmer',
+            moveId: 'thorn-flick',
           },
           {
             level: 18,
@@ -346,15 +346,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'quick-step',
+            moveId: 'hold-fast',
           },
           {
             level: 29,
-            moveId: 'ash-cloud',
+            moveId: 'inner-force',
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'halo-strike',
           },
           {
             level: 42,
@@ -374,7 +374,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'bramble-swipe',
           },
           {
             level: 88,
@@ -402,7 +402,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'bedrock-pulse',
+            moveId: 'canopy-beam',
           },
           {
             level: 193,
@@ -418,7 +418,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'lumen-ward',
           },
           {
             level: 275,
@@ -434,11 +434,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'daystar-smite',
           },
           {
             level: 373,
-            moveId: 'vanguard-smash',
+            moveId: 'pyre-burst',
           },
           {
             level: 400,
@@ -446,48 +446,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'daystar-smite',
+            moveId: 'ironbark-ram',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'vanguard-smash',
           },
         ],
         movePlan: [
           'snap-jab',
-          'dig-in',
+          'gentle-glow',
           'cinder-flick',
           'shoulder-bump',
           'battle-cry',
-          'glimmer',
+          'thorn-flick',
           'hot-paw',
-          'quick-step',
-          'ash-cloud',
-          'clod-hurl',
+          'hold-fast',
+          'inner-force',
+          'halo-strike',
           'sweep-kick',
           'iron-stance',
           'rolling-charge',
           'searing-brand',
-          'furrow-charge',
+          'bramble-swipe',
           'flare-lash',
           'echo-burst',
           'furnace-breath',
           'silver-mist',
           'blaze-rush',
           'guard-breaker',
-          'bedrock-pulse',
+          'canopy-beam',
           'second-wind',
           'all-in-rush',
           'mountain-breaker',
-          'jagged-ground',
+          'lumen-ward',
           'magma-surge',
           'titan-press',
           'kiln-crash',
-          'core-eruption',
-          'vanguard-smash',
-          'sun-call',
           'daystar-smite',
-          'grand-clamour',
+          'pyre-burst',
+          'sun-call',
+          'ironbark-ram',
+          'vanguard-smash',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'sound', 'weather'],
         evolutions: [],

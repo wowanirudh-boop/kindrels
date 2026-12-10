@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'kindle',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'cinder-flick',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -106,7 +106,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'current-ram',
+            moveId: 'gall-strike',
           },
           {
             level: 35,
@@ -114,7 +114,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'hot-paw',
+            moveId: 'swoop',
           },
           {
             level: 50,
@@ -130,7 +130,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'breaker-slam',
+            moveId: 'gale-slice',
           },
           {
             level: 88,
@@ -138,27 +138,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 100,
-            moveId: 'drone-wave',
-          },
-          {
-            level: 113,
             moveId: 'husk-breaker',
           },
           {
+            level: 113,
+            moveId: 'drone-wave',
+          },
+          {
             level: 127,
-            moveId: 'deluge-beam',
+            moveId: 'corroding-claw',
           },
           {
             level: 142,
-            moveId: 'blaze-rush',
+            moveId: 'blight-pulse',
           },
           {
             level: 158,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 175,
-            moveId: 'rain-chant',
+            moveId: 'favouring-wind',
           },
           {
             level: 193,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'riptide-rush',
+            moveId: 'rot-crush',
           },
           {
             level: 275,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'kiln-crash',
+            moveId: 'zenith-plunge',
           },
           {
             level: 373,
@@ -198,52 +198,52 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'sun-call',
+            moveId: 'gale-call',
           },
           {
             level: 430,
-            moveId: 'maelstrom-crush',
+            moveId: 'grand-clamour',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'purge-draught',
           },
         ],
         movePlan: [
           'mandible-nip',
-          'kindle',
+          'buffeting-wind',
           'shoulder-bump',
           'silk-snare',
-          'cinder-flick',
+          'breeze-cut',
           'stare-down',
           'swarm-darts',
           'chitter',
-          'current-ram',
+          'gall-strike',
           'quick-step',
-          'hot-paw',
+          'swoop',
           'swarm-signal',
           'stinger-thrust',
           'steady-breath',
-          'breaker-slam',
+          'gale-slice',
           'rolling-charge',
-          'drone-wave',
           'husk-breaker',
-          'deluge-beam',
-          'blaze-rush',
-          'echo-burst',
-          'rain-chant',
+          'drone-wave',
+          'corroding-claw',
+          'blight-pulse',
+          'crushing-hug',
+          'favouring-wind',
           'thread-trap',
           'locust-storm',
           'all-in-rush',
-          'riptide-rush',
+          'rot-crush',
           'bracing-stance',
           'hive-onslaught',
           'chrysalis-flare',
-          'kiln-crash',
+          'zenith-plunge',
           'titan-press',
-          'sun-call',
-          'maelstrom-crush',
+          'gale-call',
           'grand-clamour',
+          'purge-draught',
         ],
         teachable: [
           'beam',

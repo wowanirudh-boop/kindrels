@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'granite-set',
           },
           {
             level: 1,
@@ -87,23 +87,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'frost-nip',
-          },
-          {
-            level: 9,
             moveId: 'pebble-shot',
           },
           {
+            level: 9,
+            moveId: 'spray-shot',
+          },
+          {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
-            moveId: 'hold-fast',
+            moveId: 'quick-step',
           },
           {
             level: 23,
-            moveId: 'quick-step',
+            moveId: 'hold-fast',
           },
           {
             level: 29,
@@ -111,11 +111,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'inner-force',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'current-ram',
           },
           {
             level: 50,
@@ -127,7 +127,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'frost-armour',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
@@ -135,19 +135,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'goad',
           },
           {
             level: 100,
-            moveId: 'echo-burst',
-          },
-          {
-            level: 113,
             moveId: 'crushing-hug',
           },
           {
+            level: 113,
+            moveId: 'echo-burst',
+          },
+          {
             level: 127,
-            moveId: 'crystal-ray',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -155,11 +155,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'frost-lance',
+            moveId: 'crystal-ray',
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'rain-chant',
           },
           {
             level: 193,
@@ -171,15 +171,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'crystal-ward',
+            moveId: 'dark-scheme',
           },
           {
             level: 253,
-            moveId: 'monolith-drop',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
-            moveId: 'mountain-breaker',
+            moveId: 'monolith-drop',
           },
           {
             level: 298,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'spirit-cannon',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -207,44 +207,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'vanguard-smash',
+            moveId: 'maelstrom-crush',
           },
         ],
         movePlan: [
           'shoulder-bump',
-          'battle-cry',
+          'granite-set',
           'stare-down',
-          'frost-nip',
           'pebble-shot',
-          'snap-jab',
-          'hold-fast',
+          'spray-shot',
+          'sly-nip',
           'quick-step',
+          'hold-fast',
           'geode-glint',
-          'inner-force',
-          'glacier-glide',
+          'cheap-shot',
+          'current-ram',
           'steady-breath',
           'rolling-charge',
-          'frost-armour',
+          'gloom-pulse',
           'boulder-roll',
-          'rising-knee',
-          'echo-burst',
+          'goad',
           'crushing-hug',
-          'crystal-ray',
+          'echo-burst',
+          'ambush-maul',
           'crag-crash',
-          'frost-lance',
-          'iron-stance',
+          'crystal-ray',
+          'rain-chant',
           'bracing-stance',
           'all-in-rush',
-          'crystal-ward',
+          'dark-scheme',
+          'eclipse-rend',
           'monolith-drop',
-          'mountain-breaker',
           'grand-clamour',
           'titan-press',
-          'glacier-drop',
-          'spirit-cannon',
+          'abyss-geyser',
+          'grim-reckoning',
           'sand-call',
           'landslip-barrage',
-          'vanguard-smash',
+          'maelstrom-crush',
         ],
         teachable: ['bite', 'contact', 'guard', 'heal', 'sound'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'granite-set',
           },
           {
             level: 1,
@@ -320,23 +320,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'frost-nip',
-          },
-          {
-            level: 9,
             moveId: 'pebble-shot',
           },
           {
+            level: 9,
+            moveId: 'spray-shot',
+          },
+          {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
-            moveId: 'hold-fast',
+            moveId: 'quick-step',
           },
           {
             level: 23,
-            moveId: 'quick-step',
+            moveId: 'hold-fast',
           },
           {
             level: 29,
@@ -344,11 +344,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'inner-force',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'current-ram',
           },
           {
             level: 50,
@@ -360,7 +360,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'frost-armour',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
@@ -368,19 +368,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'goad',
           },
           {
             level: 100,
-            moveId: 'echo-burst',
-          },
-          {
-            level: 113,
             moveId: 'crushing-hug',
           },
           {
+            level: 113,
+            moveId: 'echo-burst',
+          },
+          {
             level: 127,
-            moveId: 'crystal-ray',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -388,11 +388,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'frost-lance',
+            moveId: 'crystal-ray',
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'rain-chant',
           },
           {
             level: 193,
@@ -404,15 +404,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'crystal-ward',
+            moveId: 'dark-scheme',
           },
           {
             level: 253,
-            moveId: 'monolith-drop',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
-            moveId: 'mountain-breaker',
+            moveId: 'monolith-drop',
           },
           {
             level: 298,
@@ -424,11 +424,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'spirit-cannon',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -440,44 +440,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'vanguard-smash',
+            moveId: 'maelstrom-crush',
           },
         ],
         movePlan: [
           'shoulder-bump',
-          'battle-cry',
+          'granite-set',
           'stare-down',
-          'frost-nip',
           'pebble-shot',
-          'snap-jab',
-          'hold-fast',
+          'spray-shot',
+          'sly-nip',
           'quick-step',
+          'hold-fast',
           'geode-glint',
-          'inner-force',
-          'glacier-glide',
+          'cheap-shot',
+          'current-ram',
           'steady-breath',
           'rolling-charge',
-          'frost-armour',
+          'gloom-pulse',
           'boulder-roll',
-          'rising-knee',
-          'echo-burst',
+          'goad',
           'crushing-hug',
-          'crystal-ray',
+          'echo-burst',
+          'ambush-maul',
           'crag-crash',
-          'frost-lance',
-          'iron-stance',
+          'crystal-ray',
+          'rain-chant',
           'bracing-stance',
           'all-in-rush',
-          'crystal-ward',
+          'dark-scheme',
+          'eclipse-rend',
           'monolith-drop',
-          'mountain-breaker',
           'grand-clamour',
           'titan-press',
-          'glacier-drop',
-          'spirit-cannon',
+          'abyss-geyser',
+          'grim-reckoning',
           'sand-call',
           'landslip-barrage',
-          'vanguard-smash',
+          'maelstrom-crush',
         ],
         teachable: ['bite', 'contact', 'guard', 'heal', 'sound'],
         evolutions: [
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'granite-set',
           },
           {
             level: 1,
@@ -553,23 +553,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'frost-nip',
-          },
-          {
-            level: 9,
             moveId: 'pebble-shot',
           },
           {
+            level: 9,
+            moveId: 'spray-shot',
+          },
+          {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
-            moveId: 'hold-fast',
+            moveId: 'quick-step',
           },
           {
             level: 23,
-            moveId: 'quick-step',
+            moveId: 'hold-fast',
           },
           {
             level: 29,
@@ -577,11 +577,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'inner-force',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'current-ram',
           },
           {
             level: 50,
@@ -593,7 +593,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'frost-armour',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
@@ -601,19 +601,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'goad',
           },
           {
             level: 100,
-            moveId: 'echo-burst',
-          },
-          {
-            level: 113,
             moveId: 'crushing-hug',
           },
           {
+            level: 113,
+            moveId: 'echo-burst',
+          },
+          {
             level: 127,
-            moveId: 'crystal-ray',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -621,11 +621,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'frost-lance',
+            moveId: 'crystal-ray',
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'rain-chant',
           },
           {
             level: 193,
@@ -637,15 +637,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'crystal-ward',
+            moveId: 'dark-scheme',
           },
           {
             level: 253,
-            moveId: 'monolith-drop',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
-            moveId: 'mountain-breaker',
+            moveId: 'monolith-drop',
           },
           {
             level: 298,
@@ -657,11 +657,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'spirit-cannon',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -673,44 +673,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'vanguard-smash',
+            moveId: 'maelstrom-crush',
           },
         ],
         movePlan: [
           'shoulder-bump',
-          'battle-cry',
+          'granite-set',
           'stare-down',
-          'frost-nip',
           'pebble-shot',
-          'snap-jab',
-          'hold-fast',
+          'spray-shot',
+          'sly-nip',
           'quick-step',
+          'hold-fast',
           'geode-glint',
-          'inner-force',
-          'glacier-glide',
+          'cheap-shot',
+          'current-ram',
           'steady-breath',
           'rolling-charge',
-          'frost-armour',
+          'gloom-pulse',
           'boulder-roll',
-          'rising-knee',
-          'echo-burst',
+          'goad',
           'crushing-hug',
-          'crystal-ray',
+          'echo-burst',
+          'ambush-maul',
           'crag-crash',
-          'frost-lance',
-          'iron-stance',
+          'crystal-ray',
+          'rain-chant',
           'bracing-stance',
           'all-in-rush',
-          'crystal-ward',
+          'dark-scheme',
+          'eclipse-rend',
           'monolith-drop',
-          'mountain-breaker',
           'grand-clamour',
           'titan-press',
-          'glacier-drop',
-          'spirit-cannon',
+          'abyss-geyser',
+          'grim-reckoning',
           'sand-call',
           'landslip-barrage',
-          'vanguard-smash',
+          'maelstrom-crush',
         ],
         teachable: ['bite', 'contact', 'guard', 'heal', 'sound'],
         evolutions: [],

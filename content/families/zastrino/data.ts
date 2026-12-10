@@ -86,7 +86,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'breeze-cut',
+            moveId: 'spray-shot',
           },
           {
             level: 9,
@@ -102,7 +102,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'sweep-kick',
+            moveId: 'current-ram',
           },
           {
             level: 29,
@@ -114,7 +114,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'swoop',
+            moveId: 'rubble-toss',
           },
           {
             level: 50,
@@ -122,43 +122,43 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'gale-slice',
+            moveId: 'boulder-roll',
           },
           {
             level: 67,
-            moveId: 'rolling-charge',
-          },
-          {
-            level: 77,
             moveId: 'snow-song',
           },
           {
+            level: 77,
+            moveId: 'rolling-charge',
+          },
+          {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'breaker-slam',
           },
           {
             level: 100,
-            moveId: 'crushing-hug',
-          },
-          {
-            level: 113,
             moveId: 'echo-burst',
           },
           {
-            level: 127,
-            moveId: 'guard-breaker',
-          },
-          {
-            level: 142,
+            level: 113,
             moveId: 'frost-lance',
           },
           {
+            level: 127,
+            moveId: 'crag-crash',
+          },
+          {
+            level: 142,
+            moveId: 'crushing-hug',
+          },
+          {
             level: 158,
-            moveId: 'timber-fall',
+            moveId: 'steady-breath',
           },
           {
             level: 175,
-            moveId: 'steady-breath',
+            moveId: 'crystal-ray',
           },
           {
             level: 193,
@@ -170,39 +170,39 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'gale-call',
+            moveId: 'monolith-drop',
           },
           {
             level: 253,
-            moveId: 'cold-snap',
-          },
-          {
-            level: 275,
-            moveId: 'mountain-breaker',
-          },
-          {
-            level: 298,
-            moveId: 'glacier-drop',
-          },
-          {
-            level: 322,
-            moveId: 'titan-press',
-          },
-          {
-            level: 347,
-            moveId: 'forest-fury',
-          },
-          {
-            level: 373,
             moveId: 'crystal-ward',
           },
           {
+            level: 275,
+            moveId: 'cold-snap',
+          },
+          {
+            level: 298,
+            moveId: 'landslip-barrage',
+          },
+          {
+            level: 322,
+            moveId: 'glacier-drop',
+          },
+          {
+            level: 347,
+            moveId: 'abyss-geyser',
+          },
+          {
+            level: 373,
+            moveId: 'titan-press',
+          },
+          {
             level: 400,
-            moveId: 'ironbark-ram',
+            moveId: 'grand-clamour',
           },
           {
             level: 430,
-            moveId: 'grand-clamour',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 460,
@@ -213,36 +213,36 @@ export const FAMILY = defineFamily(
           'frost-nip',
           'battle-cry',
           'shoulder-bump',
-          'breeze-cut',
+          'spray-shot',
           'biting-chill',
           'stare-down',
           'glacier-glide',
-          'sweep-kick',
+          'current-ram',
           'rime-dart',
           'quick-step',
-          'swoop',
+          'rubble-toss',
           'frost-armour',
-          'gale-slice',
-          'rolling-charge',
+          'boulder-roll',
           'snow-song',
-          'rising-knee',
-          'crushing-hug',
+          'rolling-charge',
+          'breaker-slam',
           'echo-burst',
-          'guard-breaker',
           'frost-lance',
-          'timber-fall',
+          'crag-crash',
+          'crushing-hug',
           'steady-breath',
+          'crystal-ray',
           'bracing-stance',
           'all-in-rush',
-          'gale-call',
-          'cold-snap',
-          'mountain-breaker',
-          'glacier-drop',
-          'titan-press',
-          'forest-fury',
+          'monolith-drop',
           'crystal-ward',
-          'ironbark-ram',
+          'cold-snap',
+          'landslip-barrage',
+          'glacier-drop',
+          'abyss-geyser',
+          'titan-press',
           'grand-clamour',
+          'maelstrom-crush',
           'whiteout',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'heal', 'recoil', 'sound', 'weather'],

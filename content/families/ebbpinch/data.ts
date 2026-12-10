@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'mandible-nip',
+            moveId: 'frost-nip',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'dig-in',
+            moveId: 'biting-chill',
           },
           {
             level: 13,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 35,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'swarm-darts',
+            moveId: 'glacier-glide',
           },
           {
             level: 50,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'gloom-pulse',
           },
           {
             level: 88,
@@ -139,15 +139,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 100,
-            moveId: 'deluge-beam',
-          },
-          {
-            level: 113,
             moveId: 'fin-blade',
           },
           {
+            level: 113,
+            moveId: 'deluge-beam',
+          },
+          {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -155,11 +155,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'drone-wave',
+            moveId: 'frost-lance',
           },
           {
             level: 175,
-            moveId: 'quicksand-trap',
+            moveId: 'frost-armour',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'crystal-ward',
           },
           {
             level: 275,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'hive-onslaught',
+            moveId: 'glacier-drop',
           },
           {
             level: 373,
@@ -199,11 +199,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'chrysalis-flare',
+            moveId: 'midnight-requiem',
           },
           {
             level: 430,
-            moveId: 'tectonic-crush',
+            moveId: 'grim-reckoning',
           },
           {
             level: 460,
@@ -212,38 +212,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'tide-pull',
-          'mandible-nip',
+          'frost-nip',
           'spray-shot',
           'shoulder-bump',
-          'dig-in',
+          'biting-chill',
           'stare-down',
           'current-ram',
           'undertow',
-          'clod-hurl',
+          'cheap-shot',
           'quick-step',
-          'swarm-darts',
+          'glacier-glide',
           'rain-chant',
           'breaker-slam',
           'steady-breath',
-          'furrow-charge',
+          'gloom-pulse',
           'rolling-charge',
-          'deluge-beam',
           'fin-blade',
-          'bedrock-pulse',
+          'deluge-beam',
+          'ambush-maul',
           'crushing-hug',
-          'drone-wave',
-          'quicksand-trap',
+          'frost-lance',
+          'frost-armour',
           'tidal-mend',
           'riptide-rush',
           'all-in-rush',
-          'jagged-ground',
+          'crystal-ward',
           'bracing-stance',
           'maelstrom-crush',
           'abyss-geyser',
-          'hive-onslaught',
+          'glacier-drop',
           'titan-press',
-          'chrysalis-flare',
-          'tectonic-crush',
+          'midnight-requiem',
+          'grim-reckoning',
           'grand-clamour',
         ],
         teachable: ['charge', 'contact', 'guard', 'heal', 'recoil', 'weather'],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'mandible-nip',
+            moveId: 'frost-nip',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'dig-in',
+            moveId: 'biting-chill',
           },
           {
             level: 13,
@@ -340,7 +340,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 35,
@@ -348,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'swarm-darts',
+            moveId: 'glacier-glide',
           },
           {
             level: 50,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'gloom-pulse',
           },
           {
             level: 88,
@@ -372,15 +372,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 100,
-            moveId: 'deluge-beam',
-          },
-          {
-            level: 113,
             moveId: 'fin-blade',
           },
           {
+            level: 113,
+            moveId: 'deluge-beam',
+          },
+          {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -388,11 +388,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'drone-wave',
+            moveId: 'frost-lance',
           },
           {
             level: 175,
-            moveId: 'quicksand-trap',
+            moveId: 'frost-armour',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'crystal-ward',
           },
           {
             level: 275,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'hive-onslaught',
+            moveId: 'glacier-drop',
           },
           {
             level: 373,
@@ -432,11 +432,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'chrysalis-flare',
+            moveId: 'midnight-requiem',
           },
           {
             level: 430,
-            moveId: 'tectonic-crush',
+            moveId: 'grim-reckoning',
           },
           {
             level: 460,
@@ -445,38 +445,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'tide-pull',
-          'mandible-nip',
+          'frost-nip',
           'spray-shot',
           'shoulder-bump',
-          'dig-in',
+          'biting-chill',
           'stare-down',
           'current-ram',
           'undertow',
-          'clod-hurl',
+          'cheap-shot',
           'quick-step',
-          'swarm-darts',
+          'glacier-glide',
           'rain-chant',
           'breaker-slam',
           'steady-breath',
-          'furrow-charge',
+          'gloom-pulse',
           'rolling-charge',
-          'deluge-beam',
           'fin-blade',
-          'bedrock-pulse',
+          'deluge-beam',
+          'ambush-maul',
           'crushing-hug',
-          'drone-wave',
-          'quicksand-trap',
+          'frost-lance',
+          'frost-armour',
           'tidal-mend',
           'riptide-rush',
           'all-in-rush',
-          'jagged-ground',
+          'crystal-ward',
           'bracing-stance',
           'maelstrom-crush',
           'abyss-geyser',
-          'hive-onslaught',
+          'glacier-drop',
           'titan-press',
-          'chrysalis-flare',
-          'tectonic-crush',
+          'midnight-requiem',
+          'grim-reckoning',
           'grand-clamour',
         ],
         teachable: ['charge', 'contact', 'guard', 'heal', 'recoil', 'weather'],

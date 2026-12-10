@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'leaf-dart',
+            moveId: 'gravity-tug',
           },
           {
             level: 35,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sap-sip',
+            moveId: 'thought-lance',
           },
           {
             level: 50,
@@ -127,15 +127,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'thought-lance',
-          },
-          {
-            level: 77,
             moveId: 'rolling-charge',
           },
           {
+            level: 77,
+            moveId: 'calm-focus',
+          },
+          {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 100,
@@ -147,19 +147,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'canopy-beam',
-          },
-          {
-            level: 142,
             moveId: 'echo-burst',
           },
           {
-            level: 158,
+            level: 142,
             moveId: 'mind-spike',
           },
           {
+            level: 158,
+            moveId: 'nebula-ray',
+          },
+          {
             level: 175,
-            moveId: 'timber-fall',
+            moveId: 'crushing-hug',
           },
           {
             level: 193,
@@ -171,7 +171,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'verdant-siphon',
+            moveId: 'pulsar-burst',
           },
           {
             level: 253,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'forest-fury',
+            moveId: 'mind-tempest',
           },
           {
             level: 373,
@@ -199,11 +199,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'mind-tempest',
+            moveId: 'neural-tide',
           },
           {
             level: 430,
-            moveId: 'neural-tide',
+            moveId: 'nova-collapse',
           },
           {
             level: 460,
@@ -219,31 +219,31 @@ export const FAMILY = defineFamily(
           'stare-down',
           'prism-dart',
           'halo-strike',
-          'leaf-dart',
+          'gravity-tug',
           'hold-fast',
-          'sap-sip',
+          'thought-lance',
           'gleam-lance',
           'radiant-mend',
-          'thought-lance',
           'rolling-charge',
-          'steady-breath',
+          'calm-focus',
+          'ecliptic-swing',
           'dawn-ray',
           'silver-mist',
-          'canopy-beam',
           'echo-burst',
           'mind-spike',
-          'timber-fall',
+          'nebula-ray',
+          'crushing-hug',
           'lumen-ward',
           'radiant-rush',
-          'verdant-siphon',
+          'pulsar-burst',
           'bracing-stance',
           'all-in-rush',
           'zenith-radiance',
           'daystar-smite',
-          'forest-fury',
-          'grand-clamour',
           'mind-tempest',
+          'grand-clamour',
           'neural-tide',
+          'nova-collapse',
           'titan-press',
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'heal', 'sound'],

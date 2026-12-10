@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'gentle-glow',
+            moveId: 'burnish',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'glimmer',
+            moveId: 'rivet-tap',
           },
           {
             level: 13,
@@ -99,15 +99,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'sweep-kick',
-          },
-          {
-            level: 23,
             moveId: 'inner-force',
           },
           {
+            level: 23,
+            moveId: 'sweep-kick',
+          },
+          {
             level: 29,
-            moveId: 'halo-strike',
+            moveId: 'chime-pulse',
           },
           {
             level: 35,
@@ -115,27 +115,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'leaf-dart',
+            moveId: 'cheap-shot',
           },
           {
             level: 50,
-            moveId: 'rising-knee',
-          },
-          {
-            level: 58,
             moveId: 'iron-stance',
           },
           {
+            level: 58,
+            moveId: 'rising-knee',
+          },
+          {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
-            moveId: 'bramble-swipe',
+            moveId: 'gloom-pulse',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'rolling-charge',
           },
           {
             level: 100,
@@ -143,19 +143,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'canopy-beam',
+            moveId: 'magnetic-lance',
           },
           {
             level: 127,
-            moveId: 'silver-mist',
-          },
-          {
-            level: 142,
             moveId: 'crushing-hug',
           },
           {
+            level: 142,
+            moveId: 'ambush-maul',
+          },
+          {
             level: 158,
-            moveId: 'timber-fall',
+            moveId: 'umbral-wave',
           },
           {
             level: 175,
@@ -171,7 +171,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'lumen-ward',
+            moveId: 'bulwark-plating',
           },
           {
             level: 253,
@@ -179,23 +179,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'radiant-rush',
+            moveId: 'dark-scheme',
           },
           {
             level: 298,
-            moveId: 'spirit-cannon',
-          },
-          {
-            level: 322,
             moveId: 'vanguard-smash',
           },
           {
+            level: 322,
+            moveId: 'spirit-cannon',
+          },
+          {
             level: 347,
-            moveId: 'grand-clamour',
+            moveId: 'titan-press',
           },
           {
             level: 373,
-            moveId: 'daystar-smite',
+            moveId: 'anvil-drop',
           },
           {
             level: 400,
@@ -203,48 +203,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'ironbark-ram',
+            moveId: 'grim-reckoning',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
           'snap-jab',
-          'gentle-glow',
+          'burnish',
           'shoulder-bump',
           'battle-cry',
-          'glimmer',
+          'rivet-tap',
           'stare-down',
-          'sweep-kick',
           'inner-force',
-          'halo-strike',
+          'sweep-kick',
+          'chime-pulse',
           'quick-step',
-          'leaf-dart',
-          'rising-knee',
+          'cheap-shot',
           'iron-stance',
-          'rolling-charge',
-          'bramble-swipe',
+          'rising-knee',
           'steady-breath',
+          'gloom-pulse',
+          'rolling-charge',
           'guard-breaker',
-          'canopy-beam',
-          'silver-mist',
+          'magnetic-lance',
           'crushing-hug',
-          'timber-fall',
+          'ambush-maul',
+          'umbral-wave',
           'echo-burst',
           'second-wind',
           'mountain-breaker',
-          'lumen-ward',
+          'bulwark-plating',
           'all-in-rush',
-          'radiant-rush',
-          'spirit-cannon',
+          'dark-scheme',
           'vanguard-smash',
-          'grand-clamour',
-          'daystar-smite',
-          'bracing-stance',
-          'ironbark-ram',
+          'spirit-cannon',
           'titan-press',
+          'anvil-drop',
+          'bracing-stance',
+          'grim-reckoning',
+          'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'powder', 'sound', 'weather'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'gentle-glow',
+            moveId: 'burnish',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'glimmer',
+            moveId: 'rivet-tap',
           },
           {
             level: 13,
@@ -332,15 +332,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'sweep-kick',
-          },
-          {
-            level: 23,
             moveId: 'inner-force',
           },
           {
+            level: 23,
+            moveId: 'sweep-kick',
+          },
+          {
             level: 29,
-            moveId: 'halo-strike',
+            moveId: 'chime-pulse',
           },
           {
             level: 35,
@@ -348,27 +348,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'leaf-dart',
+            moveId: 'cheap-shot',
           },
           {
             level: 50,
-            moveId: 'rising-knee',
-          },
-          {
-            level: 58,
             moveId: 'iron-stance',
           },
           {
+            level: 58,
+            moveId: 'rising-knee',
+          },
+          {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
-            moveId: 'bramble-swipe',
+            moveId: 'gloom-pulse',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'rolling-charge',
           },
           {
             level: 100,
@@ -376,19 +376,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'canopy-beam',
+            moveId: 'magnetic-lance',
           },
           {
             level: 127,
-            moveId: 'silver-mist',
-          },
-          {
-            level: 142,
             moveId: 'crushing-hug',
           },
           {
+            level: 142,
+            moveId: 'ambush-maul',
+          },
+          {
             level: 158,
-            moveId: 'timber-fall',
+            moveId: 'umbral-wave',
           },
           {
             level: 175,
@@ -404,7 +404,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'lumen-ward',
+            moveId: 'bulwark-plating',
           },
           {
             level: 253,
@@ -412,23 +412,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'radiant-rush',
+            moveId: 'dark-scheme',
           },
           {
             level: 298,
-            moveId: 'spirit-cannon',
-          },
-          {
-            level: 322,
             moveId: 'vanguard-smash',
           },
           {
+            level: 322,
+            moveId: 'spirit-cannon',
+          },
+          {
             level: 347,
-            moveId: 'grand-clamour',
+            moveId: 'titan-press',
           },
           {
             level: 373,
-            moveId: 'daystar-smite',
+            moveId: 'anvil-drop',
           },
           {
             level: 400,
@@ -436,48 +436,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'ironbark-ram',
+            moveId: 'grim-reckoning',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
           'snap-jab',
-          'gentle-glow',
+          'burnish',
           'shoulder-bump',
           'battle-cry',
-          'glimmer',
+          'rivet-tap',
           'stare-down',
-          'sweep-kick',
           'inner-force',
-          'halo-strike',
+          'sweep-kick',
+          'chime-pulse',
           'quick-step',
-          'leaf-dart',
-          'rising-knee',
+          'cheap-shot',
           'iron-stance',
-          'rolling-charge',
-          'bramble-swipe',
+          'rising-knee',
           'steady-breath',
+          'gloom-pulse',
+          'rolling-charge',
           'guard-breaker',
-          'canopy-beam',
-          'silver-mist',
+          'magnetic-lance',
           'crushing-hug',
-          'timber-fall',
+          'ambush-maul',
+          'umbral-wave',
           'echo-burst',
           'second-wind',
           'mountain-breaker',
-          'lumen-ward',
+          'bulwark-plating',
           'all-in-rush',
-          'radiant-rush',
-          'spirit-cannon',
+          'dark-scheme',
           'vanguard-smash',
-          'grand-clamour',
-          'daystar-smite',
-          'bracing-stance',
-          'ironbark-ram',
+          'spirit-cannon',
           'titan-press',
+          'anvil-drop',
+          'bracing-stance',
+          'grim-reckoning',
+          'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'powder', 'sound', 'weather'],
         evolutions: [
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'gentle-glow',
+            moveId: 'burnish',
           },
           {
             level: 1,
@@ -557,7 +557,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'glimmer',
+            moveId: 'rivet-tap',
           },
           {
             level: 13,
@@ -565,15 +565,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'sweep-kick',
-          },
-          {
-            level: 23,
             moveId: 'inner-force',
           },
           {
+            level: 23,
+            moveId: 'sweep-kick',
+          },
+          {
             level: 29,
-            moveId: 'halo-strike',
+            moveId: 'chime-pulse',
           },
           {
             level: 35,
@@ -581,27 +581,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'leaf-dart',
+            moveId: 'cheap-shot',
           },
           {
             level: 50,
-            moveId: 'rising-knee',
-          },
-          {
-            level: 58,
             moveId: 'iron-stance',
           },
           {
+            level: 58,
+            moveId: 'rising-knee',
+          },
+          {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
-            moveId: 'bramble-swipe',
+            moveId: 'gloom-pulse',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'rolling-charge',
           },
           {
             level: 100,
@@ -609,19 +609,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'canopy-beam',
+            moveId: 'magnetic-lance',
           },
           {
             level: 127,
-            moveId: 'silver-mist',
-          },
-          {
-            level: 142,
             moveId: 'crushing-hug',
           },
           {
+            level: 142,
+            moveId: 'ambush-maul',
+          },
+          {
             level: 158,
-            moveId: 'timber-fall',
+            moveId: 'umbral-wave',
           },
           {
             level: 175,
@@ -637,7 +637,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'lumen-ward',
+            moveId: 'bulwark-plating',
           },
           {
             level: 253,
@@ -645,23 +645,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'radiant-rush',
+            moveId: 'dark-scheme',
           },
           {
             level: 298,
-            moveId: 'spirit-cannon',
-          },
-          {
-            level: 322,
             moveId: 'vanguard-smash',
           },
           {
+            level: 322,
+            moveId: 'spirit-cannon',
+          },
+          {
             level: 347,
-            moveId: 'grand-clamour',
+            moveId: 'titan-press',
           },
           {
             level: 373,
-            moveId: 'daystar-smite',
+            moveId: 'anvil-drop',
           },
           {
             level: 400,
@@ -669,48 +669,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'ironbark-ram',
+            moveId: 'grim-reckoning',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
           'snap-jab',
-          'gentle-glow',
+          'burnish',
           'shoulder-bump',
           'battle-cry',
-          'glimmer',
+          'rivet-tap',
           'stare-down',
-          'sweep-kick',
           'inner-force',
-          'halo-strike',
+          'sweep-kick',
+          'chime-pulse',
           'quick-step',
-          'leaf-dart',
-          'rising-knee',
+          'cheap-shot',
           'iron-stance',
-          'rolling-charge',
-          'bramble-swipe',
+          'rising-knee',
           'steady-breath',
+          'gloom-pulse',
+          'rolling-charge',
           'guard-breaker',
-          'canopy-beam',
-          'silver-mist',
+          'magnetic-lance',
           'crushing-hug',
-          'timber-fall',
+          'ambush-maul',
+          'umbral-wave',
           'echo-burst',
           'second-wind',
           'mountain-breaker',
-          'lumen-ward',
+          'bulwark-plating',
           'all-in-rush',
-          'radiant-rush',
-          'spirit-cannon',
+          'dark-scheme',
           'vanguard-smash',
-          'grand-clamour',
-          'daystar-smite',
-          'bracing-stance',
-          'ironbark-ram',
+          'spirit-cannon',
           'titan-press',
+          'anvil-drop',
+          'bracing-stance',
+          'grim-reckoning',
+          'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'powder', 'sound', 'weather'],
         evolutions: [],

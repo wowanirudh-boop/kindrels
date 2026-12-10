@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'snap-jab',
+            moveId: 'static-nip',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'battle-cry',
+            moveId: 'static-hum',
           },
           {
             level: 13,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'jolt-dash',
+            moveId: 'current-ram',
           },
           {
             level: 35,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'jolt-dash',
           },
           {
             level: 50,
@@ -131,11 +131,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'iron-stance',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -147,27 +147,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crushing-hug',
-          },
-          {
-            level: 142,
             moveId: 'storm-call',
           },
           {
+            level: 142,
+            moveId: 'crushing-hug',
+          },
+          {
             level: 158,
-            moveId: 'echo-burst',
+            moveId: 'arc-lance',
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'deluge-beam',
           },
           {
             level: 193,
-            moveId: 'gale-call',
+            moveId: 'skyfall-strike',
           },
           {
             level: 212,
-            moveId: 'skyfall-strike',
+            moveId: 'gale-call',
           },
           {
             level: 232,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'charged-field',
+            moveId: 'riptide-rush',
           },
           {
             level: 275,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'overload-crash',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 373,
@@ -199,11 +199,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'charged-field',
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'overload-crash',
           },
           {
             level: 460,
@@ -212,38 +212,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'buffeting-wind',
-          'snap-jab',
+          'static-nip',
           'breeze-cut',
           'shoulder-bump',
-          'battle-cry',
+          'static-hum',
           'stare-down',
           'swoop',
           'whistling-wind',
-          'jolt-dash',
+          'current-ram',
           'quick-step',
-          'sweep-kick',
+          'jolt-dash',
           'favouring-wind',
           'gale-slice',
           'rolling-charge',
-          'iron-stance',
-          'rising-knee',
+          'breaker-slam',
+          'steady-breath',
           'talon-dive',
           'vortex-lance',
-          'crushing-hug',
           'storm-call',
-          'echo-burst',
-          'guard-breaker',
-          'gale-call',
+          'crushing-hug',
+          'arc-lance',
+          'deluge-beam',
           'skyfall-strike',
+          'gale-call',
           'all-in-rush',
-          'charged-field',
+          'riptide-rush',
           'bracing-stance',
           'zenith-plunge',
           'jetstream-burst',
-          'overload-crash',
+          'maelstrom-crush',
           'titan-press',
-          'spirit-cannon',
-          'vanguard-smash',
+          'charged-field',
+          'overload-crash',
           'grand-clamour',
         ],
         teachable: [
@@ -322,7 +322,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'snap-jab',
+            moveId: 'static-nip',
           },
           {
             level: 1,
@@ -334,7 +334,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'battle-cry',
+            moveId: 'static-hum',
           },
           {
             level: 13,
@@ -350,7 +350,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'jolt-dash',
+            moveId: 'current-ram',
           },
           {
             level: 35,
@@ -358,7 +358,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'jolt-dash',
           },
           {
             level: 50,
@@ -374,11 +374,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'iron-stance',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -390,27 +390,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crushing-hug',
-          },
-          {
-            level: 142,
             moveId: 'storm-call',
           },
           {
+            level: 142,
+            moveId: 'crushing-hug',
+          },
+          {
             level: 158,
-            moveId: 'echo-burst',
+            moveId: 'arc-lance',
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'deluge-beam',
           },
           {
             level: 193,
-            moveId: 'gale-call',
+            moveId: 'skyfall-strike',
           },
           {
             level: 212,
-            moveId: 'skyfall-strike',
+            moveId: 'gale-call',
           },
           {
             level: 232,
@@ -418,7 +418,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'charged-field',
+            moveId: 'riptide-rush',
           },
           {
             level: 275,
@@ -434,7 +434,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'overload-crash',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 373,
@@ -442,11 +442,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'charged-field',
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'overload-crash',
           },
           {
             level: 460,
@@ -455,38 +455,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'buffeting-wind',
-          'snap-jab',
+          'static-nip',
           'breeze-cut',
           'shoulder-bump',
-          'battle-cry',
+          'static-hum',
           'stare-down',
           'swoop',
           'whistling-wind',
-          'jolt-dash',
+          'current-ram',
           'quick-step',
-          'sweep-kick',
+          'jolt-dash',
           'favouring-wind',
           'gale-slice',
           'rolling-charge',
-          'iron-stance',
-          'rising-knee',
+          'breaker-slam',
+          'steady-breath',
           'talon-dive',
           'vortex-lance',
-          'crushing-hug',
           'storm-call',
-          'echo-burst',
-          'guard-breaker',
-          'gale-call',
+          'crushing-hug',
+          'arc-lance',
+          'deluge-beam',
           'skyfall-strike',
+          'gale-call',
           'all-in-rush',
-          'charged-field',
+          'riptide-rush',
           'bracing-stance',
           'zenith-plunge',
           'jetstream-burst',
-          'overload-crash',
+          'maelstrom-crush',
           'titan-press',
-          'spirit-cannon',
-          'vanguard-smash',
+          'charged-field',
+          'overload-crash',
           'grand-clamour',
         ],
         teachable: [
@@ -565,7 +565,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'snap-jab',
+            moveId: 'static-nip',
           },
           {
             level: 1,
@@ -577,7 +577,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'battle-cry',
+            moveId: 'static-hum',
           },
           {
             level: 13,
@@ -593,7 +593,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'jolt-dash',
+            moveId: 'current-ram',
           },
           {
             level: 35,
@@ -601,7 +601,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'jolt-dash',
           },
           {
             level: 50,
@@ -617,11 +617,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'iron-stance',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -633,27 +633,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crushing-hug',
-          },
-          {
-            level: 142,
             moveId: 'storm-call',
           },
           {
+            level: 142,
+            moveId: 'crushing-hug',
+          },
+          {
             level: 158,
-            moveId: 'echo-burst',
+            moveId: 'arc-lance',
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'deluge-beam',
           },
           {
             level: 193,
-            moveId: 'gale-call',
+            moveId: 'skyfall-strike',
           },
           {
             level: 212,
-            moveId: 'skyfall-strike',
+            moveId: 'gale-call',
           },
           {
             level: 232,
@@ -661,7 +661,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'charged-field',
+            moveId: 'riptide-rush',
           },
           {
             level: 275,
@@ -677,7 +677,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'overload-crash',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 373,
@@ -685,11 +685,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'charged-field',
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'overload-crash',
           },
           {
             level: 460,
@@ -698,38 +698,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'buffeting-wind',
-          'snap-jab',
+          'static-nip',
           'breeze-cut',
           'shoulder-bump',
-          'battle-cry',
+          'static-hum',
           'stare-down',
           'swoop',
           'whistling-wind',
-          'jolt-dash',
+          'current-ram',
           'quick-step',
-          'sweep-kick',
+          'jolt-dash',
           'favouring-wind',
           'gale-slice',
           'rolling-charge',
-          'iron-stance',
-          'rising-knee',
+          'breaker-slam',
+          'steady-breath',
           'talon-dive',
           'vortex-lance',
-          'crushing-hug',
           'storm-call',
-          'echo-burst',
-          'guard-breaker',
-          'gale-call',
+          'crushing-hug',
+          'arc-lance',
+          'deluge-beam',
           'skyfall-strike',
+          'gale-call',
           'all-in-rush',
-          'charged-field',
+          'riptide-rush',
           'bracing-stance',
           'zenith-plunge',
           'jetstream-burst',
-          'overload-crash',
+          'maelstrom-crush',
           'titan-press',
-          'spirit-cannon',
-          'vanguard-smash',
+          'charged-field',
+          'overload-crash',
           'grand-clamour',
         ],
         teachable: [

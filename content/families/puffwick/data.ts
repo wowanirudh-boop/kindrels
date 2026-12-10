@@ -263,7 +263,12 @@ export const FAMILY = defineFamily(
           {
             to: 'beaconbill',
             ep: 160,
-            conditions: [{ kind: 'catalyst', itemId: 'halo-prism' }],
+            conditions: [
+              {
+                kind: 'catalyst',
+                itemId: 'halo-prism',
+              },
+            ],
           },
         ],
         obtain: ['wild'],

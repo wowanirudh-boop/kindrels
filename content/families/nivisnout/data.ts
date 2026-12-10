@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -110,7 +110,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -126,11 +126,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'snow-song',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'snow-song',
           },
           {
             level: 88,
@@ -138,7 +138,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'umbral-wave',
           },
           {
             level: 142,
@@ -154,31 +154,31 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'fault-line',
+            moveId: 'frost-lance',
           },
           {
             level: 175,
-            moveId: 'crushing-hug',
+            moveId: 'favouring-wind',
           },
           {
             level: 193,
-            moveId: 'crystal-ward',
+            moveId: 'all-in-rush',
           },
           {
             level: 212,
-            moveId: 'thread-trap',
+            moveId: 'crystal-ward',
           },
           {
             level: 232,
-            moveId: 'mountain-breaker',
+            moveId: 'eclipse-rend',
           },
           {
             level: 253,
-            moveId: 'cold-snap',
+            moveId: 'thread-trap',
           },
           {
             level: 275,
-            moveId: 'all-in-rush',
+            moveId: 'skyfall-strike',
           },
           {
             level: 298,
@@ -190,15 +190,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'chrysalis-flare',
+            moveId: 'titan-press',
           },
           {
             level: 373,
-            moveId: 'tectonic-crush',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 400,
-            moveId: 'bracing-stance',
+            moveId: 'grim-reckoning',
           },
           {
             level: 430,
@@ -206,44 +206,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'vanguard-smash',
+            moveId: 'bracing-stance',
           },
         ],
         movePlan: [
           'frost-nip',
-          'battle-cry',
+          'buffeting-wind',
           'mandible-nip',
           'stare-down',
-          'mud-fling',
+          'breeze-cut',
           'biting-chill',
           'glacier-glide',
           'quick-step',
           'chitter',
-          'clod-hurl',
+          'cheap-shot',
           'swarm-darts',
           'frost-armour',
           'rolling-charge',
+          'gale-slice',
           'snow-song',
-          'furrow-charge',
           'swarm-signal',
-          'echo-burst',
-          'husk-breaker',
-          'bedrock-pulse',
-          'drone-wave',
-          'fault-line',
           'crushing-hug',
-          'crystal-ward',
-          'thread-trap',
-          'mountain-breaker',
-          'cold-snap',
+          'husk-breaker',
+          'umbral-wave',
+          'drone-wave',
+          'frost-lance',
+          'favouring-wind',
           'all-in-rush',
+          'crystal-ward',
+          'eclipse-rend',
+          'thread-trap',
+          'skyfall-strike',
           'glacier-drop',
           'hive-onslaught',
+          'titan-press',
           'chrysalis-flare',
-          'tectonic-crush',
-          'bracing-stance',
+          'grim-reckoning',
           'whiteout',
-          'vanguard-smash',
+          'bracing-stance',
         ],
         teachable: [
           'bite',

@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'burnish',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'pebble-shot',
+            moveId: 'mud-fling',
           },
           {
             level: 13,
@@ -99,7 +99,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'chitter',
+            moveId: 'swarm-darts',
           },
           {
             level: 23,
@@ -107,15 +107,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'leaf-dart',
+            moveId: 'chitter',
           },
           {
             level: 35,
-            moveId: 'gear-grind',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
-            moveId: 'swarm-darts',
+            moveId: 'leaf-dart',
           },
           {
             level: 50,
@@ -127,11 +127,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'swarm-signal',
+            moveId: 'furrow-charge',
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'swarm-signal',
           },
           {
             level: 88,
@@ -143,23 +143,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'canopy-beam',
-          },
-          {
-            level: 127,
-            moveId: 'crag-crash',
-          },
-          {
-            level: 142,
-            moveId: 'drone-wave',
-          },
-          {
-            level: 158,
             moveId: 'husk-breaker',
           },
           {
+            level: 127,
+            moveId: 'fault-line',
+          },
+          {
+            level: 142,
+            moveId: 'canopy-beam',
+          },
+          {
+            level: 158,
+            moveId: 'timber-fall',
+          },
+          {
             level: 175,
-            moveId: 'plate-up',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'monolith-drop',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'anvil-drop',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 373,
-            moveId: 'chrysalis-flare',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -212,36 +212,36 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'mandible-nip',
-          'burnish',
+          'dig-in',
           'thorn-flick',
           'stare-down',
-          'pebble-shot',
+          'mud-fling',
           'silk-snare',
-          'chitter',
-          'quick-step',
-          'leaf-dart',
-          'gear-grind',
           'swarm-darts',
+          'quick-step',
+          'chitter',
+          'cheap-shot',
+          'leaf-dart',
           'drowsy-pollen',
           'rolling-charge',
+          'furrow-charge',
           'swarm-signal',
-          'boulder-roll',
           'sap-sip',
           'crushing-hug',
-          'canopy-beam',
-          'crag-crash',
-          'drone-wave',
           'husk-breaker',
-          'plate-up',
+          'fault-line',
+          'canopy-beam',
+          'timber-fall',
+          'goad',
           'thread-trap',
           'all-in-rush',
           'wildwood-rite',
-          'monolith-drop',
+          'eclipse-rend',
           'locust-storm',
           'titan-press',
           'hive-onslaught',
-          'anvil-drop',
           'chrysalis-flare',
+          'grim-reckoning',
           'ironbark-ram',
           'bracing-stance',
           'forest-fury',
@@ -323,7 +323,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'burnish',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -335,7 +335,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'pebble-shot',
+            moveId: 'mud-fling',
           },
           {
             level: 13,
@@ -343,7 +343,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'chitter',
+            moveId: 'swarm-darts',
           },
           {
             level: 23,
@@ -351,15 +351,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'leaf-dart',
+            moveId: 'chitter',
           },
           {
             level: 35,
-            moveId: 'gear-grind',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
-            moveId: 'swarm-darts',
+            moveId: 'leaf-dart',
           },
           {
             level: 50,
@@ -371,11 +371,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'swarm-signal',
+            moveId: 'furrow-charge',
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'swarm-signal',
           },
           {
             level: 88,
@@ -387,23 +387,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'canopy-beam',
-          },
-          {
-            level: 127,
-            moveId: 'crag-crash',
-          },
-          {
-            level: 142,
-            moveId: 'drone-wave',
-          },
-          {
-            level: 158,
             moveId: 'husk-breaker',
           },
           {
+            level: 127,
+            moveId: 'fault-line',
+          },
+          {
+            level: 142,
+            moveId: 'canopy-beam',
+          },
+          {
+            level: 158,
+            moveId: 'timber-fall',
+          },
+          {
             level: 175,
-            moveId: 'plate-up',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -419,7 +419,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'monolith-drop',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
@@ -435,11 +435,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'anvil-drop',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 373,
-            moveId: 'chrysalis-flare',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -456,36 +456,36 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'mandible-nip',
-          'burnish',
+          'dig-in',
           'thorn-flick',
           'stare-down',
-          'pebble-shot',
+          'mud-fling',
           'silk-snare',
-          'chitter',
-          'quick-step',
-          'leaf-dart',
-          'gear-grind',
           'swarm-darts',
+          'quick-step',
+          'chitter',
+          'cheap-shot',
+          'leaf-dart',
           'drowsy-pollen',
           'rolling-charge',
+          'furrow-charge',
           'swarm-signal',
-          'boulder-roll',
           'sap-sip',
           'crushing-hug',
-          'canopy-beam',
-          'crag-crash',
-          'drone-wave',
           'husk-breaker',
-          'plate-up',
+          'fault-line',
+          'canopy-beam',
+          'timber-fall',
+          'goad',
           'thread-trap',
           'all-in-rush',
           'wildwood-rite',
-          'monolith-drop',
+          'eclipse-rend',
           'locust-storm',
           'titan-press',
           'hive-onslaught',
-          'anvil-drop',
           'chrysalis-flare',
+          'grim-reckoning',
           'ironbark-ram',
           'bracing-stance',
           'forest-fury',

@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'cinder-flick',
+            moveId: 'breeze-cut',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'glimmer',
+            moveId: 'rivet-tap',
           },
           {
             level: 13,
@@ -103,11 +103,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'jolt-dash',
+            moveId: 'chime-pulse',
           },
           {
             level: 29,
-            moveId: 'prism-dart',
+            moveId: 'jolt-dash',
           },
           {
             level: 35,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'ash-cloud',
+            moveId: 'whistling-wind',
           },
           {
             level: 50,
@@ -123,19 +123,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'rolling-charge',
+            moveId: 'gale-slice',
           },
           {
             level: 67,
-            moveId: 'radiant-mend',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
-            moveId: 'gleam-lance',
+            moveId: 'favouring-wind',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'rolling-charge',
           },
           {
             level: 100,
@@ -151,11 +151,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'dawn-ray',
+            moveId: 'magnetic-lance',
           },
           {
             level: 158,
-            moveId: 'furnace-breath',
+            moveId: 'vortex-lance',
           },
           {
             level: 175,
@@ -171,7 +171,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'magma-surge',
+            moveId: 'bulwark-plating',
           },
           {
             level: 253,
@@ -179,7 +179,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'radiant-rush',
+            moveId: 'piston-drive',
           },
           {
             level: 298,
@@ -195,11 +195,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'pyre-burst',
+            moveId: 'coilgun-blast',
           },
           {
             level: 400,
-            moveId: 'zenith-radiance',
+            moveId: 'jetstream-burst',
           },
           {
             level: 430,
@@ -207,44 +207,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'lumen-ward',
+            moveId: 'gale-call',
           },
         ],
         movePlan: [
           'static-hum',
-          'cinder-flick',
+          'breeze-cut',
           'static-nip',
           'stare-down',
-          'glimmer',
+          'rivet-tap',
           'shoulder-bump',
           'spark-arc',
+          'chime-pulse',
           'jolt-dash',
-          'prism-dart',
           'hold-fast',
-          'ash-cloud',
+          'whistling-wind',
           'numbing-pulse',
-          'rolling-charge',
-          'radiant-mend',
-          'gleam-lance',
+          'gale-slice',
           'steady-breath',
+          'favouring-wind',
+          'rolling-charge',
           'arc-lance',
           'storm-call',
           'echo-burst',
-          'dawn-ray',
-          'furnace-breath',
+          'magnetic-lance',
+          'vortex-lance',
           'crushing-hug',
           'charged-field',
           'surge-ram',
-          'magma-surge',
+          'bulwark-plating',
           'bracing-stance',
-          'radiant-rush',
+          'piston-drive',
           'tempest-arc',
           'overload-crash',
           'grand-clamour',
-          'pyre-burst',
-          'zenith-radiance',
+          'coilgun-blast',
+          'jetstream-burst',
           'titan-press',
-          'lumen-ward',
+          'gale-call',
         ],
         teachable: ['beam', 'contact', 'guard', 'terrain'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'cinder-flick',
+            moveId: 'breeze-cut',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'glimmer',
+            moveId: 'rivet-tap',
           },
           {
             level: 13,
@@ -336,11 +336,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'jolt-dash',
+            moveId: 'chime-pulse',
           },
           {
             level: 29,
-            moveId: 'prism-dart',
+            moveId: 'jolt-dash',
           },
           {
             level: 35,
@@ -348,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'ash-cloud',
+            moveId: 'whistling-wind',
           },
           {
             level: 50,
@@ -356,19 +356,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'rolling-charge',
+            moveId: 'gale-slice',
           },
           {
             level: 67,
-            moveId: 'radiant-mend',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
-            moveId: 'gleam-lance',
+            moveId: 'favouring-wind',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'rolling-charge',
           },
           {
             level: 100,
@@ -384,11 +384,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'dawn-ray',
+            moveId: 'magnetic-lance',
           },
           {
             level: 158,
-            moveId: 'furnace-breath',
+            moveId: 'vortex-lance',
           },
           {
             level: 175,
@@ -404,7 +404,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'magma-surge',
+            moveId: 'bulwark-plating',
           },
           {
             level: 253,
@@ -412,7 +412,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'radiant-rush',
+            moveId: 'piston-drive',
           },
           {
             level: 298,
@@ -428,11 +428,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'pyre-burst',
+            moveId: 'coilgun-blast',
           },
           {
             level: 400,
-            moveId: 'zenith-radiance',
+            moveId: 'jetstream-burst',
           },
           {
             level: 430,
@@ -440,44 +440,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'lumen-ward',
+            moveId: 'gale-call',
           },
         ],
         movePlan: [
           'static-hum',
-          'cinder-flick',
+          'breeze-cut',
           'static-nip',
           'stare-down',
-          'glimmer',
+          'rivet-tap',
           'shoulder-bump',
           'spark-arc',
+          'chime-pulse',
           'jolt-dash',
-          'prism-dart',
           'hold-fast',
-          'ash-cloud',
+          'whistling-wind',
           'numbing-pulse',
-          'rolling-charge',
-          'radiant-mend',
-          'gleam-lance',
+          'gale-slice',
           'steady-breath',
+          'favouring-wind',
+          'rolling-charge',
           'arc-lance',
           'storm-call',
           'echo-burst',
-          'dawn-ray',
-          'furnace-breath',
+          'magnetic-lance',
+          'vortex-lance',
           'crushing-hug',
           'charged-field',
           'surge-ram',
-          'magma-surge',
+          'bulwark-plating',
           'bracing-stance',
-          'radiant-rush',
+          'piston-drive',
           'tempest-arc',
           'overload-crash',
           'grand-clamour',
-          'pyre-burst',
-          'zenith-radiance',
+          'coilgun-blast',
+          'jetstream-burst',
           'titan-press',
-          'lumen-ward',
+          'gale-call',
         ],
         teachable: ['beam', 'contact', 'guard', 'terrain'],
         evolutions: [],

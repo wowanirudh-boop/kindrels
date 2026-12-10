@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'snap-jab',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -99,15 +99,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'bile-spit',
-          },
-          {
-            level: 23,
             moveId: 'gall-strike',
           },
           {
+            level: 23,
+            moveId: 'bile-spit',
+          },
+          {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'swoop',
           },
           {
             level: 35,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'leaf-dart',
           },
           {
             level: 50,
@@ -135,7 +135,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -147,27 +147,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crushing-hug',
+            moveId: 'timber-fall',
           },
           {
             level: 142,
-            moveId: 'canopy-beam',
+            moveId: 'crushing-hug',
           },
           {
             level: 158,
-            moveId: 'steady-breath',
+            moveId: 'canopy-beam',
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'favouring-wind',
           },
           {
             level: 193,
-            moveId: 'purge-draught',
+            moveId: 'rot-crush',
           },
           {
             level: 212,
-            moveId: 'rot-crush',
+            moveId: 'purge-draught',
           },
           {
             level: 232,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'second-wind',
+            moveId: 'skyfall-strike',
           },
           {
             level: 275,
@@ -199,52 +199,52 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'forest-fury',
+            moveId: 'zenith-plunge',
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'grand-clamour',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'gale-call',
           },
         ],
         movePlan: [
           'venom-prick',
-          'battle-cry',
+          'buffeting-wind',
           'shoulder-bump',
           'foul-mist',
-          'snap-jab',
+          'breeze-cut',
           'stare-down',
-          'bile-spit',
           'gall-strike',
-          'inner-force',
+          'bile-spit',
+          'swoop',
           'quick-step',
-          'sweep-kick',
+          'leaf-dart',
           'venom-dose',
           'miasma-wave',
           'rolling-charge',
           'drowsy-pollen',
-          'rising-knee',
+          'steady-breath',
           'corroding-claw',
           'blight-pulse',
+          'timber-fall',
           'crushing-hug',
           'canopy-beam',
-          'steady-breath',
-          'guard-breaker',
-          'purge-draught',
+          'favouring-wind',
           'rot-crush',
+          'purge-draught',
           'all-in-rush',
-          'second-wind',
+          'skyfall-strike',
           'bracing-stance',
           'acid-maw',
           'venom-deluge',
           'ironbark-ram',
           'titan-press',
-          'forest-fury',
-          'vanguard-smash',
+          'zenith-plunge',
           'grand-clamour',
+          'gale-call',
         ],
         teachable: ['bite', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'snap-jab',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -332,15 +332,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'bile-spit',
-          },
-          {
-            level: 23,
             moveId: 'gall-strike',
           },
           {
+            level: 23,
+            moveId: 'bile-spit',
+          },
+          {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'swoop',
           },
           {
             level: 35,
@@ -348,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'leaf-dart',
           },
           {
             level: 50,
@@ -368,7 +368,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'rising-knee',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -380,27 +380,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crushing-hug',
+            moveId: 'timber-fall',
           },
           {
             level: 142,
-            moveId: 'canopy-beam',
+            moveId: 'crushing-hug',
           },
           {
             level: 158,
-            moveId: 'steady-breath',
+            moveId: 'canopy-beam',
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'favouring-wind',
           },
           {
             level: 193,
-            moveId: 'purge-draught',
+            moveId: 'rot-crush',
           },
           {
             level: 212,
-            moveId: 'rot-crush',
+            moveId: 'purge-draught',
           },
           {
             level: 232,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'second-wind',
+            moveId: 'skyfall-strike',
           },
           {
             level: 275,
@@ -432,52 +432,52 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'forest-fury',
+            moveId: 'zenith-plunge',
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'grand-clamour',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'gale-call',
           },
         ],
         movePlan: [
           'venom-prick',
-          'battle-cry',
+          'buffeting-wind',
           'shoulder-bump',
           'foul-mist',
-          'snap-jab',
+          'breeze-cut',
           'stare-down',
-          'bile-spit',
           'gall-strike',
-          'inner-force',
+          'bile-spit',
+          'swoop',
           'quick-step',
-          'sweep-kick',
+          'leaf-dart',
           'venom-dose',
           'miasma-wave',
           'rolling-charge',
           'drowsy-pollen',
-          'rising-knee',
+          'steady-breath',
           'corroding-claw',
           'blight-pulse',
+          'timber-fall',
           'crushing-hug',
           'canopy-beam',
-          'steady-breath',
-          'guard-breaker',
-          'purge-draught',
+          'favouring-wind',
           'rot-crush',
+          'purge-draught',
           'all-in-rush',
-          'second-wind',
+          'skyfall-strike',
           'bracing-stance',
           'acid-maw',
           'venom-deluge',
           'ironbark-ram',
           'titan-press',
-          'forest-fury',
-          'vanguard-smash',
+          'zenith-plunge',
           'grand-clamour',
+          'gale-call',
         ],
         teachable: ['bite', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound'],
         evolutions: [],

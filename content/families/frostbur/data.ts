@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'gear-grind',
+            moveId: 'rubble-toss',
           },
           {
             level: 42,
@@ -127,83 +127,83 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'drowsy-pollen',
+            moveId: 'boulder-roll',
           },
           {
             level: 77,
-            moveId: 'gale-slice',
+            moveId: 'drowsy-pollen',
           },
           {
             level: 88,
-            moveId: 'rolling-charge',
-          },
-          {
-            level: 100,
-            moveId: 'permafrost-maul',
-          },
-          {
-            level: 113,
-            moveId: 'timber-fall',
-          },
-          {
-            level: 127,
-            moveId: 'forge-hammer',
-          },
-          {
-            level: 142,
-            moveId: 'canopy-beam',
-          },
-          {
-            level: 158,
             moveId: 'frost-armour',
           },
           {
-            level: 175,
+            level: 100,
             moveId: 'crushing-hug',
           },
           {
-            level: 193,
-            moveId: 'bulwark-plating',
+            level: 113,
+            moveId: 'permafrost-maul',
           },
           {
-            level: 212,
+            level: 127,
+            moveId: 'crystal-ray',
+          },
+          {
+            level: 142,
+            moveId: 'timber-fall',
+          },
+          {
+            level: 158,
+            moveId: 'canopy-beam',
+          },
+          {
+            level: 175,
+            moveId: 'crag-crash',
+          },
+          {
+            level: 193,
             moveId: 'crystal-ward',
           },
           {
-            level: 232,
-            moveId: 'piston-drive',
-          },
-          {
-            level: 253,
-            moveId: 'cold-snap',
-          },
-          {
-            level: 275,
+            level: 212,
             moveId: 'all-in-rush',
           },
           {
-            level: 298,
-            moveId: 'glacier-drop',
-          },
-          {
-            level: 322,
-            moveId: 'ironbark-ram',
-          },
-          {
-            level: 347,
-            moveId: 'anvil-drop',
-          },
-          {
-            level: 373,
-            moveId: 'forest-fury',
-          },
-          {
-            level: 400,
+            level: 232,
             moveId: 'wildwood-rite',
           },
           {
-            level: 430,
+            level: 253,
+            moveId: 'monolith-drop',
+          },
+          {
+            level: 275,
+            moveId: 'cold-snap',
+          },
+          {
+            level: 298,
             moveId: 'titan-press',
+          },
+          {
+            level: 322,
+            moveId: 'glacier-drop',
+          },
+          {
+            level: 347,
+            moveId: 'forest-fury',
+          },
+          {
+            level: 373,
+            moveId: 'landslip-barrage',
+          },
+          {
+            level: 400,
+            moveId: 'ironbark-ram',
+          },
+          {
+            level: 430,
+            moveId: 'bracing-stance',
           },
           {
             level: 460,
@@ -220,30 +220,30 @@ export const FAMILY = defineFamily(
           'glacier-glide',
           'quick-step',
           'leaf-dart',
-          'gear-grind',
+          'rubble-toss',
           'rime-dart',
           'bramble-swipe',
           'steady-breath',
+          'boulder-roll',
           'drowsy-pollen',
-          'gale-slice',
-          'rolling-charge',
-          'permafrost-maul',
-          'timber-fall',
-          'forge-hammer',
-          'canopy-beam',
           'frost-armour',
           'crushing-hug',
-          'bulwark-plating',
+          'permafrost-maul',
+          'crystal-ray',
+          'timber-fall',
+          'canopy-beam',
+          'crag-crash',
           'crystal-ward',
-          'piston-drive',
-          'cold-snap',
           'all-in-rush',
-          'glacier-drop',
-          'ironbark-ram',
-          'anvil-drop',
-          'forest-fury',
           'wildwood-rite',
+          'monolith-drop',
+          'cold-snap',
           'titan-press',
+          'glacier-drop',
+          'forest-fury',
+          'landslip-barrage',
+          'ironbark-ram',
+          'bracing-stance',
           'whiteout',
         ],
         teachable: [
@@ -356,7 +356,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'gear-grind',
+            moveId: 'rubble-toss',
           },
           {
             level: 42,
@@ -372,83 +372,83 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'drowsy-pollen',
+            moveId: 'boulder-roll',
           },
           {
             level: 77,
-            moveId: 'gale-slice',
+            moveId: 'drowsy-pollen',
           },
           {
             level: 88,
-            moveId: 'rolling-charge',
-          },
-          {
-            level: 100,
-            moveId: 'permafrost-maul',
-          },
-          {
-            level: 113,
-            moveId: 'timber-fall',
-          },
-          {
-            level: 127,
-            moveId: 'forge-hammer',
-          },
-          {
-            level: 142,
-            moveId: 'canopy-beam',
-          },
-          {
-            level: 158,
             moveId: 'frost-armour',
           },
           {
-            level: 175,
+            level: 100,
             moveId: 'crushing-hug',
           },
           {
-            level: 193,
-            moveId: 'bulwark-plating',
+            level: 113,
+            moveId: 'permafrost-maul',
           },
           {
-            level: 212,
+            level: 127,
+            moveId: 'crystal-ray',
+          },
+          {
+            level: 142,
+            moveId: 'timber-fall',
+          },
+          {
+            level: 158,
+            moveId: 'canopy-beam',
+          },
+          {
+            level: 175,
+            moveId: 'crag-crash',
+          },
+          {
+            level: 193,
             moveId: 'crystal-ward',
           },
           {
-            level: 232,
-            moveId: 'piston-drive',
-          },
-          {
-            level: 253,
-            moveId: 'cold-snap',
-          },
-          {
-            level: 275,
+            level: 212,
             moveId: 'all-in-rush',
           },
           {
-            level: 298,
-            moveId: 'glacier-drop',
-          },
-          {
-            level: 322,
-            moveId: 'ironbark-ram',
-          },
-          {
-            level: 347,
-            moveId: 'anvil-drop',
-          },
-          {
-            level: 373,
-            moveId: 'forest-fury',
-          },
-          {
-            level: 400,
+            level: 232,
             moveId: 'wildwood-rite',
           },
           {
-            level: 430,
+            level: 253,
+            moveId: 'monolith-drop',
+          },
+          {
+            level: 275,
+            moveId: 'cold-snap',
+          },
+          {
+            level: 298,
             moveId: 'titan-press',
+          },
+          {
+            level: 322,
+            moveId: 'glacier-drop',
+          },
+          {
+            level: 347,
+            moveId: 'forest-fury',
+          },
+          {
+            level: 373,
+            moveId: 'landslip-barrage',
+          },
+          {
+            level: 400,
+            moveId: 'ironbark-ram',
+          },
+          {
+            level: 430,
+            moveId: 'bracing-stance',
           },
           {
             level: 460,
@@ -465,30 +465,30 @@ export const FAMILY = defineFamily(
           'glacier-glide',
           'quick-step',
           'leaf-dart',
-          'gear-grind',
+          'rubble-toss',
           'rime-dart',
           'bramble-swipe',
           'steady-breath',
+          'boulder-roll',
           'drowsy-pollen',
-          'gale-slice',
-          'rolling-charge',
-          'permafrost-maul',
-          'timber-fall',
-          'forge-hammer',
-          'canopy-beam',
           'frost-armour',
           'crushing-hug',
-          'bulwark-plating',
+          'permafrost-maul',
+          'crystal-ray',
+          'timber-fall',
+          'canopy-beam',
+          'crag-crash',
           'crystal-ward',
-          'piston-drive',
-          'cold-snap',
           'all-in-rush',
-          'glacier-drop',
-          'ironbark-ram',
-          'anvil-drop',
-          'forest-fury',
           'wildwood-rite',
+          'monolith-drop',
+          'cold-snap',
           'titan-press',
+          'glacier-drop',
+          'forest-fury',
+          'landslip-barrage',
+          'ironbark-ram',
+          'bracing-stance',
           'whiteout',
         ],
         teachable: [
@@ -601,7 +601,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'gear-grind',
+            moveId: 'rubble-toss',
           },
           {
             level: 42,
@@ -617,83 +617,83 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'drowsy-pollen',
+            moveId: 'boulder-roll',
           },
           {
             level: 77,
-            moveId: 'gale-slice',
+            moveId: 'drowsy-pollen',
           },
           {
             level: 88,
-            moveId: 'rolling-charge',
-          },
-          {
-            level: 100,
-            moveId: 'permafrost-maul',
-          },
-          {
-            level: 113,
-            moveId: 'timber-fall',
-          },
-          {
-            level: 127,
-            moveId: 'forge-hammer',
-          },
-          {
-            level: 142,
-            moveId: 'canopy-beam',
-          },
-          {
-            level: 158,
             moveId: 'frost-armour',
           },
           {
-            level: 175,
+            level: 100,
             moveId: 'crushing-hug',
           },
           {
-            level: 193,
-            moveId: 'bulwark-plating',
+            level: 113,
+            moveId: 'permafrost-maul',
           },
           {
-            level: 212,
+            level: 127,
+            moveId: 'crystal-ray',
+          },
+          {
+            level: 142,
+            moveId: 'timber-fall',
+          },
+          {
+            level: 158,
+            moveId: 'canopy-beam',
+          },
+          {
+            level: 175,
+            moveId: 'crag-crash',
+          },
+          {
+            level: 193,
             moveId: 'crystal-ward',
           },
           {
-            level: 232,
-            moveId: 'piston-drive',
-          },
-          {
-            level: 253,
-            moveId: 'cold-snap',
-          },
-          {
-            level: 275,
+            level: 212,
             moveId: 'all-in-rush',
           },
           {
-            level: 298,
-            moveId: 'glacier-drop',
-          },
-          {
-            level: 322,
-            moveId: 'ironbark-ram',
-          },
-          {
-            level: 347,
-            moveId: 'anvil-drop',
-          },
-          {
-            level: 373,
-            moveId: 'forest-fury',
-          },
-          {
-            level: 400,
+            level: 232,
             moveId: 'wildwood-rite',
           },
           {
-            level: 430,
+            level: 253,
+            moveId: 'monolith-drop',
+          },
+          {
+            level: 275,
+            moveId: 'cold-snap',
+          },
+          {
+            level: 298,
             moveId: 'titan-press',
+          },
+          {
+            level: 322,
+            moveId: 'glacier-drop',
+          },
+          {
+            level: 347,
+            moveId: 'forest-fury',
+          },
+          {
+            level: 373,
+            moveId: 'landslip-barrage',
+          },
+          {
+            level: 400,
+            moveId: 'ironbark-ram',
+          },
+          {
+            level: 430,
+            moveId: 'bracing-stance',
           },
           {
             level: 460,
@@ -710,30 +710,30 @@ export const FAMILY = defineFamily(
           'glacier-glide',
           'quick-step',
           'leaf-dart',
-          'gear-grind',
+          'rubble-toss',
           'rime-dart',
           'bramble-swipe',
           'steady-breath',
+          'boulder-roll',
           'drowsy-pollen',
-          'gale-slice',
-          'rolling-charge',
-          'permafrost-maul',
-          'timber-fall',
-          'forge-hammer',
-          'canopy-beam',
           'frost-armour',
           'crushing-hug',
-          'bulwark-plating',
+          'permafrost-maul',
+          'crystal-ray',
+          'timber-fall',
+          'canopy-beam',
+          'crag-crash',
           'crystal-ward',
-          'piston-drive',
-          'cold-snap',
           'all-in-rush',
-          'glacier-drop',
-          'ironbark-ram',
-          'anvil-drop',
-          'forest-fury',
           'wildwood-rite',
+          'monolith-drop',
+          'cold-snap',
           'titan-press',
+          'glacier-drop',
+          'forest-fury',
+          'landslip-barrage',
+          'ironbark-ram',
+          'bracing-stance',
           'whiteout',
         ],
         teachable: [

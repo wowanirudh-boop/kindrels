@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'stardust-flick',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -114,7 +114,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'swoop',
           },
           {
             level: 50,
@@ -126,15 +126,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'iron-stance',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
+            moveId: 'steady-breath',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 100,
@@ -154,7 +154,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'nebula-ray',
+            moveId: 'talon-dive',
           },
           {
             level: 175,
@@ -162,15 +162,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 193,
-            moveId: 'surge-ram',
-          },
-          {
-            level: 212,
             moveId: 'charged-field',
           },
           {
+            level: 212,
+            moveId: 'surge-ram',
+          },
+          {
             level: 232,
-            moveId: 'mountain-breaker',
+            moveId: 'gale-call',
           },
           {
             level: 253,
@@ -178,19 +178,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'pulsar-burst',
+            moveId: 'skyfall-strike',
           },
           {
             level: 298,
-            moveId: 'overload-crash',
-          },
-          {
-            level: 322,
             moveId: 'tempest-arc',
           },
           {
+            level: 322,
+            moveId: 'overload-crash',
+          },
+          {
             level: 347,
-            moveId: 'titan-press',
+            moveId: 'grand-clamour',
           },
           {
             level: 373,
@@ -202,48 +202,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'zenith-plunge',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'titan-press',
           },
         ],
         movePlan: [
           'static-nip',
-          'battle-cry',
+          'buffeting-wind',
           'shoulder-bump',
           'static-hum',
-          'stardust-flick',
+          'breeze-cut',
           'stare-down',
           'jolt-dash',
           'spark-arc',
           'starshard-toss',
           'quick-step',
-          'sweep-kick',
+          'swoop',
           'numbing-pulse',
           'rolling-charge',
-          'iron-stance',
-          'ecliptic-swing',
+          'gale-slice',
           'steady-breath',
+          'ecliptic-swing',
           'arc-lance',
           'storm-call',
           'crushing-hug',
           'bolide-crash',
-          'nebula-ray',
+          'talon-dive',
           'echo-burst',
-          'surge-ram',
           'charged-field',
-          'mountain-breaker',
+          'surge-ram',
+          'gale-call',
           'all-in-rush',
-          'pulsar-burst',
-          'overload-crash',
+          'skyfall-strike',
           'tempest-arc',
-          'titan-press',
+          'overload-crash',
+          'grand-clamour',
           'singularity-crush',
           'bracing-stance',
-          'vanguard-smash',
-          'grand-clamour',
+          'zenith-plunge',
+          'titan-press',
         ],
         teachable: [
           'bite',

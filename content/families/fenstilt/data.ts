@@ -87,7 +87,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'glimmer',
+            moveId: 'spray-shot',
           },
           {
             level: 9,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'prism-dart',
+            moveId: 'undertow',
           },
           {
             level: 42,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'dawn-ray',
+            moveId: 'deluge-beam',
           },
           {
             level: 142,
@@ -155,11 +155,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'silver-mist',
+            moveId: 'guard-breaker',
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'rain-chant',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'lumen-ward',
+            moveId: 'second-wind',
           },
           {
             level: 275,
@@ -191,36 +191,36 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'jetstream-burst',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'spirit-cannon',
+            moveId: 'jetstream-burst',
           },
           {
             level: 400,
-            moveId: 'zenith-radiance',
+            moveId: 'spirit-cannon',
           },
           {
             level: 430,
-            moveId: 'second-wind',
+            moveId: 'tidal-mend',
           },
           {
             level: 460,
-            moveId: 'daystar-smite',
+            moveId: 'maelstrom-crush',
           },
         ],
         movePlan: [
           'stare-down',
           'breeze-cut',
           'shoulder-bump',
-          'glimmer',
+          'spray-shot',
           'battle-cry',
           'snap-jab',
           'hold-fast',
           'quick-step',
           'inner-force',
-          'prism-dart',
+          'undertow',
           'whistling-wind',
           'steady-breath',
           'rolling-charge',
@@ -229,22 +229,22 @@ export const FAMILY = defineFamily(
           'iron-stance',
           'echo-burst',
           'crushing-hug',
-          'dawn-ray',
+          'deluge-beam',
           'vortex-lance',
-          'silver-mist',
           'guard-breaker',
+          'rain-chant',
           'bracing-stance',
           'all-in-rush',
           'gale-call',
-          'lumen-ward',
+          'second-wind',
           'mountain-breaker',
           'grand-clamour',
           'titan-press',
+          'abyss-geyser',
           'jetstream-burst',
           'spirit-cannon',
-          'zenith-radiance',
-          'second-wind',
-          'daystar-smite',
+          'tidal-mend',
+          'maelstrom-crush',
         ],
         teachable: [
           'beam',
@@ -342,7 +342,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'glimmer',
+            moveId: 'spray-shot',
           },
           {
             level: 9,
@@ -366,7 +366,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'prism-dart',
+            moveId: 'undertow',
           },
           {
             level: 42,
@@ -402,7 +402,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'dawn-ray',
+            moveId: 'deluge-beam',
           },
           {
             level: 142,
@@ -410,11 +410,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'silver-mist',
+            moveId: 'guard-breaker',
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'rain-chant',
           },
           {
             level: 193,
@@ -430,7 +430,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'lumen-ward',
+            moveId: 'second-wind',
           },
           {
             level: 275,
@@ -446,36 +446,36 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'jetstream-burst',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
-            moveId: 'spirit-cannon',
+            moveId: 'jetstream-burst',
           },
           {
             level: 400,
-            moveId: 'zenith-radiance',
+            moveId: 'spirit-cannon',
           },
           {
             level: 430,
-            moveId: 'second-wind',
+            moveId: 'tidal-mend',
           },
           {
             level: 460,
-            moveId: 'daystar-smite',
+            moveId: 'maelstrom-crush',
           },
         ],
         movePlan: [
           'stare-down',
           'breeze-cut',
           'shoulder-bump',
-          'glimmer',
+          'spray-shot',
           'battle-cry',
           'snap-jab',
           'hold-fast',
           'quick-step',
           'inner-force',
-          'prism-dart',
+          'undertow',
           'whistling-wind',
           'steady-breath',
           'rolling-charge',
@@ -484,22 +484,22 @@ export const FAMILY = defineFamily(
           'iron-stance',
           'echo-burst',
           'crushing-hug',
-          'dawn-ray',
+          'deluge-beam',
           'vortex-lance',
-          'silver-mist',
           'guard-breaker',
+          'rain-chant',
           'bracing-stance',
           'all-in-rush',
           'gale-call',
-          'lumen-ward',
+          'second-wind',
           'mountain-breaker',
           'grand-clamour',
           'titan-press',
+          'abyss-geyser',
           'jetstream-burst',
           'spirit-cannon',
-          'zenith-radiance',
-          'second-wind',
-          'daystar-smite',
+          'tidal-mend',
+          'maelstrom-crush',
         ],
         teachable: [
           'beam',
@@ -573,7 +573,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'gentle-glow',
           },
           {
             level: 1,
@@ -601,7 +601,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'prism-dart',
           },
           {
             level: 35,
@@ -609,7 +609,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'prism-dart',
+            moveId: 'undertow',
           },
           {
             level: 50,
@@ -625,7 +625,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'gleam-lance',
+            moveId: 'breaker-slam',
           },
           {
             level: 88,
@@ -645,15 +645,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'echo-burst',
+            moveId: 'deluge-beam',
           },
           {
             level: 158,
-            moveId: 'silver-mist',
+            moveId: 'echo-burst',
           },
           {
             level: 175,
-            moveId: 'guard-breaker',
+            moveId: 'silver-mist',
           },
           {
             level: 193,
@@ -669,7 +669,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'lumen-ward',
+            moveId: 'radiant-rush',
           },
           {
             level: 275,
@@ -685,7 +685,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'spirit-cannon',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
@@ -697,7 +697,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'second-wind',
+            moveId: 'lumen-ward',
           },
           {
             level: 460,
@@ -706,38 +706,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'breeze-cut',
-          'battle-cry',
+          'gentle-glow',
           'shoulder-bump',
           'buffeting-wind',
           'glimmer',
           'stare-down',
           'whistling-wind',
           'swoop',
-          'inner-force',
-          'hold-fast',
           'prism-dart',
+          'hold-fast',
+          'undertow',
           'gale-slice',
           'favouring-wind',
           'rolling-charge',
-          'gleam-lance',
+          'breaker-slam',
           'steady-breath',
           'vortex-lance',
           'talon-dive',
           'dawn-ray',
+          'deluge-beam',
           'echo-burst',
           'silver-mist',
-          'guard-breaker',
           'gale-call',
           'skyfall-strike',
           'bracing-stance',
-          'lumen-ward',
+          'radiant-rush',
           'all-in-rush',
           'jetstream-burst',
           'zenith-plunge',
-          'spirit-cannon',
+          'abyss-geyser',
           'grand-clamour',
           'zenith-radiance',
-          'second-wind',
+          'lumen-ward',
           'titan-press',
         ],
         teachable: [

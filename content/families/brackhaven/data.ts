@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'gentle-glow',
+            moveId: 'buffeting-wind',
           },
           {
             level: 13,
@@ -106,7 +106,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'halo-strike',
+            moveId: 'swoop',
           },
           {
             level: 35,
@@ -134,7 +134,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'gleam-lance',
+            moveId: 'gale-slice',
           },
           {
             level: 100,
@@ -150,23 +150,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'silver-mist',
-          },
-          {
-            level: 158,
-            moveId: 'echo-burst',
-          },
-          {
-            level: 175,
             moveId: 'timber-fall',
           },
           {
+            level: 158,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 175,
+            moveId: 'canopy-beam',
+          },
+          {
             level: 193,
-            moveId: 'tidal-mend',
+            moveId: 'riptide-rush',
           },
           {
             level: 212,
-            moveId: 'riptide-rush',
+            moveId: 'tidal-mend',
           },
           {
             level: 232,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'lumen-ward',
+            moveId: 'skyfall-strike',
           },
           {
             level: 275,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'daystar-smite',
+            moveId: 'ironbark-ram',
           },
           {
             level: 373,
@@ -198,11 +198,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'forest-fury',
+            moveId: 'gale-call',
           },
           {
             level: 430,
-            moveId: 'ironbark-ram',
+            moveId: 'zenith-plunge',
           },
           {
             level: 460,
@@ -214,35 +214,35 @@ export const FAMILY = defineFamily(
           'thorn-flick',
           'spray-shot',
           'shoulder-bump',
-          'gentle-glow',
+          'buffeting-wind',
           'stare-down',
           'current-ram',
           'undertow',
-          'halo-strike',
+          'swoop',
           'quick-step',
           'leaf-dart',
           'breaker-slam',
           'rain-chant',
           'rolling-charge',
           'drowsy-pollen',
-          'gleam-lance',
+          'gale-slice',
           'fin-blade',
           'deluge-beam',
           'crushing-hug',
-          'silver-mist',
-          'echo-burst',
           'timber-fall',
-          'tidal-mend',
+          'steady-breath',
+          'canopy-beam',
           'riptide-rush',
+          'tidal-mend',
           'all-in-rush',
-          'lumen-ward',
+          'skyfall-strike',
           'bracing-stance',
           'maelstrom-crush',
           'abyss-geyser',
-          'daystar-smite',
-          'titan-press',
-          'forest-fury',
           'ironbark-ram',
+          'titan-press',
+          'gale-call',
+          'zenith-plunge',
           'grand-clamour',
         ],
         teachable: ['bite', 'contact', 'guard', 'hazard', 'heal', 'sound', 'terrain', 'weather'],

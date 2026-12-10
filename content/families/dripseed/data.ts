@@ -265,7 +265,12 @@ export const FAMILY = defineFamily(
           {
             to: 'stiltsprout',
             ep: 100,
-            conditions: [{ kind: 'catalyst', itemId: 'brine-pearl' }],
+            conditions: [
+              {
+                kind: 'catalyst',
+                itemId: 'brine-pearl',
+              },
+            ],
           },
         ],
         obtain: ['wild'],

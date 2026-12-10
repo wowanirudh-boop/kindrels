@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'burnish',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'spray-shot',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -106,7 +106,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'chime-pulse',
+            moveId: 'gravity-tug',
           },
           {
             level: 35,
@@ -114,7 +114,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'undertow',
+            moveId: 'whistling-wind',
           },
           {
             level: 50,
@@ -126,15 +126,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
-            moveId: 'plate-up',
+            moveId: 'rolling-charge',
           },
           {
             level: 88,
-            moveId: 'alloy-lash',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -146,19 +146,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'echo-burst',
+            moveId: 'nebula-ray',
           },
           {
             level: 142,
-            moveId: 'deluge-beam',
+            moveId: 'echo-burst',
           },
           {
             level: 158,
-            moveId: 'magnetic-lance',
+            moveId: 'vortex-lance',
           },
           {
             level: 175,
-            moveId: 'crushing-hug',
+            moveId: 'bolide-crash',
           },
           {
             level: 193,
@@ -170,11 +170,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'bracing-stance',
+            moveId: 'pulsar-burst',
           },
           {
             level: 253,
-            moveId: 'bulwark-plating',
+            moveId: 'bracing-stance',
           },
           {
             level: 275,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'abyss-geyser',
+            moveId: 'jetstream-burst',
           },
           {
             level: 373,
@@ -198,11 +198,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'coilgun-blast',
+            moveId: 'nova-collapse',
           },
           {
             level: 430,
-            moveId: 'tidal-mend',
+            moveId: 'gale-call',
           },
           {
             level: 460,
@@ -211,38 +211,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'glimmer',
-          'burnish',
+          'buffeting-wind',
           'shoulder-bump',
           'gentle-glow',
-          'spray-shot',
+          'breeze-cut',
           'stare-down',
           'prism-dart',
           'halo-strike',
-          'chime-pulse',
+          'gravity-tug',
           'hold-fast',
-          'undertow',
+          'whistling-wind',
           'gleam-lance',
           'radiant-mend',
+          'gale-slice',
           'rolling-charge',
-          'plate-up',
-          'alloy-lash',
+          'steady-breath',
           'dawn-ray',
           'silver-mist',
+          'nebula-ray',
           'echo-burst',
-          'deluge-beam',
-          'magnetic-lance',
-          'crushing-hug',
+          'vortex-lance',
+          'bolide-crash',
           'lumen-ward',
           'radiant-rush',
+          'pulsar-burst',
           'bracing-stance',
-          'bulwark-plating',
           'all-in-rush',
           'zenith-radiance',
           'daystar-smite',
-          'abyss-geyser',
+          'jetstream-burst',
           'grand-clamour',
-          'coilgun-blast',
-          'tidal-mend',
+          'nova-collapse',
+          'gale-call',
           'titan-press',
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'heal', 'recoil', 'sound'],

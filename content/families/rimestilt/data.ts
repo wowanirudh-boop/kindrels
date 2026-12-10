@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'snap-jab',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
@@ -103,11 +103,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'inner-force',
+            moveId: 'glacier-glide',
           },
           {
             level: 29,
-            moveId: 'glacier-glide',
+            moveId: 'undertow',
           },
           {
             level: 35,
@@ -131,11 +131,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'steady-breath',
+            moveId: 'rolling-charge',
           },
           {
             level: 88,
-            moveId: 'rolling-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -143,7 +143,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'vortex-lance',
+            moveId: 'deluge-beam',
           },
           {
             level: 127,
@@ -151,11 +151,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'guard-breaker',
+            moveId: 'vortex-lance',
           },
           {
             level: 158,
-            moveId: 'favouring-wind',
+            moveId: 'talon-dive',
           },
           {
             level: 175,
@@ -179,7 +179,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'mountain-breaker',
+            moveId: 'riptide-rush',
           },
           {
             level: 298,
@@ -195,11 +195,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'jetstream-burst',
+            moveId: 'abyss-geyser',
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'jetstream-burst',
           },
           {
             level: 430,
@@ -207,7 +207,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'second-wind',
+            moveId: 'tidal-mend',
           },
         ],
         movePlan: [
@@ -215,43 +215,48 @@ export const FAMILY = defineFamily(
           'breeze-cut',
           'frost-nip',
           'stare-down',
-          'snap-jab',
+          'spray-shot',
           'shoulder-bump',
           'rime-dart',
-          'inner-force',
           'glacier-glide',
+          'undertow',
           'hold-fast',
           'whistling-wind',
           'frost-armour',
           'snow-song',
           'gale-slice',
-          'steady-breath',
           'rolling-charge',
+          'steady-breath',
           'frost-lance',
-          'vortex-lance',
+          'deluge-beam',
           'echo-burst',
-          'guard-breaker',
-          'favouring-wind',
+          'vortex-lance',
+          'talon-dive',
           'crushing-hug',
           'cold-snap',
           'crystal-ward',
           'gale-call',
           'bracing-stance',
-          'mountain-breaker',
+          'riptide-rush',
           'whiteout',
           'glacier-drop',
           'grand-clamour',
+          'abyss-geyser',
           'jetstream-burst',
-          'spirit-cannon',
           'titan-press',
-          'second-wind',
+          'tidal-mend',
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'hazard', 'powder', 'sound', 'weather'],
         evolutions: [
           {
             to: 'rimeheron',
             ep: 160,
-            conditions: [{ kind: 'catalyst', itemId: 'rime-crystal' }],
+            conditions: [
+              {
+                kind: 'catalyst',
+                itemId: 'rime-crystal',
+              },
+            ],
           },
         ],
         obtain: ['wild'],
@@ -312,7 +317,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'sneer',
           },
           {
             level: 1,
@@ -324,11 +329,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'biting-chill',
+            moveId: 'spray-shot',
           },
           {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'biting-chill',
           },
           {
             level: 18,
@@ -340,11 +345,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'quick-step',
           },
           {
             level: 35,
-            moveId: 'hold-fast',
+            moveId: 'undertow',
           },
           {
             level: 42,
@@ -360,7 +365,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'leaf-dart',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
@@ -368,19 +373,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'rolling-charge',
+            moveId: 'frost-armour',
           },
           {
             level: 100,
-            moveId: 'frost-lance',
+            moveId: 'echo-burst',
           },
           {
             level: 113,
-            moveId: 'vortex-lance',
+            moveId: 'frost-lance',
           },
           {
             level: 127,
-            moveId: 'canopy-beam',
+            moveId: 'deluge-beam',
           },
           {
             level: 142,
@@ -388,15 +393,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'echo-burst',
+            moveId: 'vortex-lance',
           },
           {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'crushing-hug',
           },
           {
             level: 193,
-            moveId: 'verdant-siphon',
+            moveId: 'dark-scheme',
           },
           {
             level: 212,
@@ -408,7 +413,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
@@ -424,7 +429,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'forest-fury',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
@@ -436,7 +441,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'spirit-cannon',
+            moveId: 'midnight-requiem',
           },
           {
             level: 460,
@@ -445,38 +450,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'breeze-cut',
-          'battle-cry',
+          'sneer',
           'frost-nip',
           'stare-down',
+          'spray-shot',
           'biting-chill',
-          'snap-jab',
           'rime-dart',
           'whistling-wind',
-          'inner-force',
-          'hold-fast',
+          'quick-step',
+          'undertow',
           'glacier-glide',
           'gale-slice',
           'steady-breath',
-          'leaf-dart',
+          'gloom-pulse',
           'favouring-wind',
-          'rolling-charge',
-          'frost-lance',
-          'vortex-lance',
-          'canopy-beam',
-          'talon-dive',
-          'echo-burst',
           'frost-armour',
-          'verdant-siphon',
+          'echo-burst',
+          'frost-lance',
+          'deluge-beam',
+          'talon-dive',
+          'vortex-lance',
+          'crushing-hug',
+          'dark-scheme',
           'cold-snap',
           'crystal-ward',
-          'mountain-breaker',
+          'eclipse-rend',
           'gale-call',
           'grand-clamour',
           'jetstream-burst',
-          'forest-fury',
+          'abyss-geyser',
           'whiteout',
           'glacier-drop',
-          'spirit-cannon',
+          'midnight-requiem',
           'titan-press',
         ],
         teachable: [

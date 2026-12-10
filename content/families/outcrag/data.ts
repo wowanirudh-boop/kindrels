@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'kindle',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'cinder-flick',
+            moveId: 'mud-fling',
           },
           {
             level: 13,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'hot-paw',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -127,19 +127,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'shard-scatter',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
-          },
-          {
-            level: 88,
             moveId: 'boulder-roll',
           },
           {
+            level: 88,
+            moveId: 'shard-scatter',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'blaze-rush',
+            moveId: 'fault-line',
           },
           {
             level: 142,
@@ -155,7 +155,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'furnace-breath',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 175,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'starfall-rite',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'kiln-crash',
+            moveId: 'core-eruption',
           },
           {
             level: 373,
-            moveId: 'spirit-cannon',
+            moveId: 'vanguard-smash',
           },
           {
             level: 400,
@@ -207,44 +207,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'vanguard-smash',
+            moveId: 'spirit-cannon',
           },
         ],
         movePlan: [
           'pebble-shot',
-          'kindle',
+          'dig-in',
           'snap-jab',
           'stare-down',
-          'cinder-flick',
+          'mud-fling',
           'battle-cry',
           'rubble-toss',
           'quick-step',
           'geode-glint',
-          'hot-paw',
+          'cheap-shot',
           'sweep-kick',
           'iron-stance',
           'rolling-charge',
-          'shard-scatter',
-          'ecliptic-swing',
+          'gloom-pulse',
           'boulder-roll',
-          'echo-burst',
+          'shard-scatter',
+          'crushing-hug',
           'crystal-ray',
-          'blaze-rush',
+          'fault-line',
           'crag-crash',
-          'furnace-breath',
+          'bedrock-pulse',
           'grapple-throw',
           'sand-call',
           'bracing-stance',
           'monolith-drop',
-          'starfall-rite',
+          'dark-scheme',
           'mountain-breaker',
           'grand-clamour',
           'landslip-barrage',
-          'kiln-crash',
-          'spirit-cannon',
+          'core-eruption',
+          'vanguard-smash',
           'second-wind',
           'titan-press',
-          'vanguard-smash',
+          'spirit-cannon',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'weather'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'kindle',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'cinder-flick',
+            moveId: 'mud-fling',
           },
           {
             level: 13,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'hot-paw',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -360,19 +360,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'shard-scatter',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
-          },
-          {
-            level: 88,
             moveId: 'boulder-roll',
           },
           {
+            level: 88,
+            moveId: 'shard-scatter',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'blaze-rush',
+            moveId: 'fault-line',
           },
           {
             level: 142,
@@ -388,7 +388,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'furnace-breath',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 175,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'starfall-rite',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -424,11 +424,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'kiln-crash',
+            moveId: 'core-eruption',
           },
           {
             level: 373,
-            moveId: 'spirit-cannon',
+            moveId: 'vanguard-smash',
           },
           {
             level: 400,
@@ -440,44 +440,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'vanguard-smash',
+            moveId: 'spirit-cannon',
           },
         ],
         movePlan: [
           'pebble-shot',
-          'kindle',
+          'dig-in',
           'snap-jab',
           'stare-down',
-          'cinder-flick',
+          'mud-fling',
           'battle-cry',
           'rubble-toss',
           'quick-step',
           'geode-glint',
-          'hot-paw',
+          'cheap-shot',
           'sweep-kick',
           'iron-stance',
           'rolling-charge',
-          'shard-scatter',
-          'ecliptic-swing',
+          'gloom-pulse',
           'boulder-roll',
-          'echo-burst',
+          'shard-scatter',
+          'crushing-hug',
           'crystal-ray',
-          'blaze-rush',
+          'fault-line',
           'crag-crash',
-          'furnace-breath',
+          'bedrock-pulse',
           'grapple-throw',
           'sand-call',
           'bracing-stance',
           'monolith-drop',
-          'starfall-rite',
+          'dark-scheme',
           'mountain-breaker',
           'grand-clamour',
           'landslip-barrage',
-          'kiln-crash',
-          'spirit-cannon',
+          'core-eruption',
+          'vanguard-smash',
           'second-wind',
           'titan-press',
-          'vanguard-smash',
+          'spirit-cannon',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'weather'],
         evolutions: [],

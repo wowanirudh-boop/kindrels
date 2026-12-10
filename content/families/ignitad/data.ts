@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'burnish',
+            moveId: 'eerie-whisper',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'rivet-tap',
+            moveId: 'spray-shot',
           },
           {
             level: 18,
@@ -103,39 +103,39 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'hold-fast',
+            moveId: 'quick-step',
           },
           {
             level: 29,
-            moveId: 'chime-pulse',
-          },
-          {
-            level: 35,
             moveId: 'ash-cloud',
           },
           {
+            level: 35,
+            moveId: 'undertow',
+          },
+          {
             level: 42,
-            moveId: 'hot-paw',
+            moveId: 'read-intent',
           },
           {
             level: 50,
-            moveId: 'calm-focus',
+            moveId: 'flare-lash',
           },
           {
             level: 58,
-            moveId: 'wisp-bolt',
+            moveId: 'steady-breath',
           },
           {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'wisp-bolt',
           },
           {
             level: 77,
-            moveId: 'searing-brand',
+            moveId: 'kinetic-shove',
           },
           {
             level: 88,
-            moveId: 'flare-lash',
+            moveId: 'calm-focus',
           },
           {
             level: 100,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'magnetic-lance',
+            moveId: 'deluge-beam',
           },
           {
             level: 142,
@@ -155,15 +155,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'soul-siphon',
-          },
-          {
-            level: 175,
             moveId: 'mindfield-weave',
           },
           {
+            level: 175,
+            moveId: 'soul-siphon',
+          },
+          {
             level: 193,
-            moveId: 'magma-surge',
+            moveId: 'telekinetic-slam',
           },
           {
             level: 212,
@@ -171,11 +171,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'phantom-surge',
+            moveId: 'magma-surge',
           },
           {
             level: 253,
-            moveId: 'telekinetic-slam',
+            moveId: 'phantom-surge',
           },
           {
             level: 275,
@@ -187,23 +187,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 322,
-            moveId: 'mind-tempest',
-          },
-          {
-            level: 347,
-            moveId: 'coilgun-blast',
-          },
-          {
-            level: 373,
-            moveId: 'neural-tide',
-          },
-          {
-            level: 400,
             moveId: 'kiln-crash',
           },
           {
+            level: 347,
+            moveId: 'abyss-geyser',
+          },
+          {
+            level: 373,
+            moveId: 'mind-tempest',
+          },
+          {
+            level: 400,
+            moveId: 'neural-tide',
+          },
+          {
             level: 430,
-            moveId: 'wailing-tide',
+            moveId: 'titan-press',
           },
           {
             level: 460,
@@ -212,38 +212,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'cinder-flick',
-          'burnish',
+          'eerie-whisper',
           'mind-prod',
           'shoulder-bump',
           'dim-thoughts',
-          'rivet-tap',
+          'spray-shot',
           'thought-lance',
-          'hold-fast',
-          'chime-pulse',
+          'quick-step',
           'ash-cloud',
-          'hot-paw',
-          'calm-focus',
-          'wisp-bolt',
-          'rolling-charge',
-          'searing-brand',
+          'undertow',
+          'read-intent',
           'flare-lash',
+          'steady-breath',
+          'wisp-bolt',
+          'kinetic-shove',
+          'calm-focus',
           'echo-burst',
           'furnace-breath',
-          'magnetic-lance',
+          'deluge-beam',
           'mind-spike',
-          'soul-siphon',
           'mindfield-weave',
-          'magma-surge',
-          'bracing-stance',
-          'phantom-surge',
+          'soul-siphon',
           'telekinetic-slam',
+          'bracing-stance',
+          'magma-surge',
+          'phantom-surge',
           'clear-mind',
           'grand-clamour',
-          'mind-tempest',
-          'coilgun-blast',
-          'neural-tide',
           'kiln-crash',
-          'wailing-tide',
+          'abyss-geyser',
+          'mind-tempest',
+          'neural-tide',
+          'titan-press',
           'pyre-burst',
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'interrupt', 'sound', 'terrain', 'weather'],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'burnish',
+            moveId: 'eerie-whisper',
           },
           {
             level: 1,
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'rivet-tap',
+            moveId: 'spray-shot',
           },
           {
             level: 18,
@@ -336,39 +336,39 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'hold-fast',
+            moveId: 'quick-step',
           },
           {
             level: 29,
-            moveId: 'chime-pulse',
-          },
-          {
-            level: 35,
             moveId: 'ash-cloud',
           },
           {
+            level: 35,
+            moveId: 'undertow',
+          },
+          {
             level: 42,
-            moveId: 'hot-paw',
+            moveId: 'read-intent',
           },
           {
             level: 50,
-            moveId: 'calm-focus',
+            moveId: 'flare-lash',
           },
           {
             level: 58,
-            moveId: 'wisp-bolt',
+            moveId: 'steady-breath',
           },
           {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'wisp-bolt',
           },
           {
             level: 77,
-            moveId: 'searing-brand',
+            moveId: 'kinetic-shove',
           },
           {
             level: 88,
-            moveId: 'flare-lash',
+            moveId: 'calm-focus',
           },
           {
             level: 100,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'magnetic-lance',
+            moveId: 'deluge-beam',
           },
           {
             level: 142,
@@ -388,15 +388,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'soul-siphon',
-          },
-          {
-            level: 175,
             moveId: 'mindfield-weave',
           },
           {
+            level: 175,
+            moveId: 'soul-siphon',
+          },
+          {
             level: 193,
-            moveId: 'magma-surge',
+            moveId: 'telekinetic-slam',
           },
           {
             level: 212,
@@ -404,11 +404,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'phantom-surge',
+            moveId: 'magma-surge',
           },
           {
             level: 253,
-            moveId: 'telekinetic-slam',
+            moveId: 'phantom-surge',
           },
           {
             level: 275,
@@ -420,23 +420,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 322,
-            moveId: 'mind-tempest',
-          },
-          {
-            level: 347,
-            moveId: 'coilgun-blast',
-          },
-          {
-            level: 373,
-            moveId: 'neural-tide',
-          },
-          {
-            level: 400,
             moveId: 'kiln-crash',
           },
           {
+            level: 347,
+            moveId: 'abyss-geyser',
+          },
+          {
+            level: 373,
+            moveId: 'mind-tempest',
+          },
+          {
+            level: 400,
+            moveId: 'neural-tide',
+          },
+          {
             level: 430,
-            moveId: 'wailing-tide',
+            moveId: 'titan-press',
           },
           {
             level: 460,
@@ -445,38 +445,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'cinder-flick',
-          'burnish',
+          'eerie-whisper',
           'mind-prod',
           'shoulder-bump',
           'dim-thoughts',
-          'rivet-tap',
+          'spray-shot',
           'thought-lance',
-          'hold-fast',
-          'chime-pulse',
+          'quick-step',
           'ash-cloud',
-          'hot-paw',
-          'calm-focus',
-          'wisp-bolt',
-          'rolling-charge',
-          'searing-brand',
+          'undertow',
+          'read-intent',
           'flare-lash',
+          'steady-breath',
+          'wisp-bolt',
+          'kinetic-shove',
+          'calm-focus',
           'echo-burst',
           'furnace-breath',
-          'magnetic-lance',
+          'deluge-beam',
           'mind-spike',
-          'soul-siphon',
           'mindfield-weave',
-          'magma-surge',
-          'bracing-stance',
-          'phantom-surge',
+          'soul-siphon',
           'telekinetic-slam',
+          'bracing-stance',
+          'magma-surge',
+          'phantom-surge',
           'clear-mind',
           'grand-clamour',
-          'mind-tempest',
-          'coilgun-blast',
-          'neural-tide',
           'kiln-crash',
-          'wailing-tide',
+          'abyss-geyser',
+          'mind-tempest',
+          'neural-tide',
+          'titan-press',
           'pyre-burst',
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'interrupt', 'sound', 'terrain', 'weather'],
@@ -555,7 +555,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'burnish',
+            moveId: 'eerie-whisper',
           },
           {
             level: 1,
@@ -571,7 +571,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'rivet-tap',
+            moveId: 'spray-shot',
           },
           {
             level: 18,
@@ -579,39 +579,39 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'hold-fast',
+            moveId: 'quick-step',
           },
           {
             level: 29,
-            moveId: 'chime-pulse',
-          },
-          {
-            level: 35,
             moveId: 'ash-cloud',
           },
           {
+            level: 35,
+            moveId: 'undertow',
+          },
+          {
             level: 42,
-            moveId: 'hot-paw',
+            moveId: 'read-intent',
           },
           {
             level: 50,
-            moveId: 'calm-focus',
+            moveId: 'flare-lash',
           },
           {
             level: 58,
-            moveId: 'wisp-bolt',
+            moveId: 'steady-breath',
           },
           {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'wisp-bolt',
           },
           {
             level: 77,
-            moveId: 'searing-brand',
+            moveId: 'kinetic-shove',
           },
           {
             level: 88,
-            moveId: 'flare-lash',
+            moveId: 'calm-focus',
           },
           {
             level: 100,
@@ -623,7 +623,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'magnetic-lance',
+            moveId: 'deluge-beam',
           },
           {
             level: 142,
@@ -631,15 +631,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'soul-siphon',
-          },
-          {
-            level: 175,
             moveId: 'mindfield-weave',
           },
           {
+            level: 175,
+            moveId: 'soul-siphon',
+          },
+          {
             level: 193,
-            moveId: 'magma-surge',
+            moveId: 'telekinetic-slam',
           },
           {
             level: 212,
@@ -647,11 +647,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'phantom-surge',
+            moveId: 'magma-surge',
           },
           {
             level: 253,
-            moveId: 'telekinetic-slam',
+            moveId: 'phantom-surge',
           },
           {
             level: 275,
@@ -663,23 +663,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 322,
-            moveId: 'mind-tempest',
-          },
-          {
-            level: 347,
-            moveId: 'coilgun-blast',
-          },
-          {
-            level: 373,
-            moveId: 'neural-tide',
-          },
-          {
-            level: 400,
             moveId: 'kiln-crash',
           },
           {
+            level: 347,
+            moveId: 'abyss-geyser',
+          },
+          {
+            level: 373,
+            moveId: 'mind-tempest',
+          },
+          {
+            level: 400,
+            moveId: 'neural-tide',
+          },
+          {
             level: 430,
-            moveId: 'wailing-tide',
+            moveId: 'titan-press',
           },
           {
             level: 460,
@@ -688,38 +688,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'cinder-flick',
-          'burnish',
+          'eerie-whisper',
           'mind-prod',
           'shoulder-bump',
           'dim-thoughts',
-          'rivet-tap',
+          'spray-shot',
           'thought-lance',
-          'hold-fast',
-          'chime-pulse',
+          'quick-step',
           'ash-cloud',
-          'hot-paw',
-          'calm-focus',
-          'wisp-bolt',
-          'rolling-charge',
-          'searing-brand',
+          'undertow',
+          'read-intent',
           'flare-lash',
+          'steady-breath',
+          'wisp-bolt',
+          'kinetic-shove',
+          'calm-focus',
           'echo-burst',
           'furnace-breath',
-          'magnetic-lance',
+          'deluge-beam',
           'mind-spike',
-          'soul-siphon',
           'mindfield-weave',
-          'magma-surge',
-          'bracing-stance',
-          'phantom-surge',
+          'soul-siphon',
           'telekinetic-slam',
+          'bracing-stance',
+          'magma-surge',
+          'phantom-surge',
           'clear-mind',
           'grand-clamour',
-          'mind-tempest',
-          'coilgun-blast',
-          'neural-tide',
           'kiln-crash',
-          'wailing-tide',
+          'abyss-geyser',
+          'mind-tempest',
+          'neural-tide',
+          'titan-press',
           'pyre-burst',
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'interrupt', 'sound', 'terrain', 'weather'],
@@ -782,7 +782,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'burnish',
+            moveId: 'dim-thoughts',
           },
           {
             level: 1,
@@ -794,7 +794,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mind-prod',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -814,7 +814,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'chime-pulse',
+            moveId: 'thought-lance',
           },
           {
             level: 42,
@@ -830,11 +830,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'thought-lance',
+            moveId: 'grave-grasp',
           },
           {
             level: 77,
-            moveId: 'grave-grasp',
+            moveId: 'calm-focus',
           },
           {
             level: 88,
@@ -850,7 +850,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'magnetic-lance',
+            moveId: 'furnace-breath',
           },
           {
             level: 142,
@@ -858,15 +858,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'fin-blade',
-          },
-          {
-            level: 175,
             moveId: 'mind-spike',
           },
           {
+            level: 175,
+            moveId: 'fin-blade',
+          },
+          {
             level: 193,
-            moveId: 'hollowing-gaze',
+            moveId: 'phantom-surge',
           },
           {
             level: 212,
@@ -874,15 +874,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'phantom-surge',
+            moveId: 'magma-surge',
           },
           {
             level: 253,
-            moveId: 'piston-drive',
+            moveId: 'riptide-rush',
           },
           {
             level: 275,
-            moveId: 'tidal-mend',
+            moveId: 'hollowing-gaze',
           },
           {
             level: 298,
@@ -894,7 +894,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'coilgun-blast',
+            moveId: 'mind-tempest',
           },
           {
             level: 373,
@@ -906,7 +906,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'mind-tempest',
+            moveId: 'neural-tide',
           },
           {
             level: 460,
@@ -915,38 +915,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'spray-shot',
-          'burnish',
+          'dim-thoughts',
           'spectral-tap',
           'stare-down',
-          'mind-prod',
+          'cinder-flick',
           'eerie-whisper',
           'undertow',
           'wisp-bolt',
           'quick-step',
-          'chime-pulse',
+          'thought-lance',
           'fade-out',
           'breaker-slam',
           'steady-breath',
-          'thought-lance',
           'grave-grasp',
+          'calm-focus',
           'lingering-dread',
           'echo-burst',
           'deluge-beam',
-          'magnetic-lance',
+          'furnace-breath',
           'soul-siphon',
-          'fin-blade',
           'mind-spike',
-          'hollowing-gaze',
-          'bracing-stance',
+          'fin-blade',
           'phantom-surge',
-          'piston-drive',
-          'tidal-mend',
+          'bracing-stance',
+          'magma-surge',
+          'riptide-rush',
+          'hollowing-gaze',
           'grand-clamour',
           'abyss-geyser',
-          'coilgun-blast',
+          'mind-tempest',
           'wailing-tide',
           'maelstrom-crush',
-          'mind-tempest',
+          'neural-tide',
           'titan-press',
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'drain', 'guard', 'heal', 'sound', 'weather'],

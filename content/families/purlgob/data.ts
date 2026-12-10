@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'battle-cry',
+            moveId: 'dim-thoughts',
           },
           {
             level: 13,
@@ -115,19 +115,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'read-intent',
           },
           {
             level: 50,
-            moveId: 'rain-chant',
-          },
-          {
-            level: 58,
             moveId: 'breaker-slam',
           },
           {
+            level: 58,
+            moveId: 'rain-chant',
+          },
+          {
             level: 67,
-            moveId: 'steady-breath',
+            moveId: 'rolling-charge',
           },
           {
             level: 77,
@@ -135,7 +135,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'rolling-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -155,19 +155,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'mindfield-weave',
           },
           {
             level: 193,
-            moveId: 'tidal-mend',
+            moveId: 'riptide-rush',
           },
           {
             level: 212,
-            moveId: 'riptide-rush',
+            moveId: 'tidal-mend',
           },
           {
             level: 232,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'sand-call',
+            moveId: 'monolith-drop',
           },
           {
             level: 275,
@@ -183,15 +183,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 298,
-            moveId: 'maelstrom-crush',
-          },
-          {
-            level: 322,
             moveId: 'abyss-geyser',
           },
           {
+            level: 322,
+            moveId: 'maelstrom-crush',
+          },
+          {
             level: 347,
-            moveId: 'landslip-barrage',
+            moveId: 'mind-tempest',
           },
           {
             level: 373,
@@ -199,11 +199,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'neural-tide',
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'landslip-barrage',
           },
           {
             level: 460,
@@ -215,35 +215,35 @@ export const FAMILY = defineFamily(
           'pebble-shot',
           'spray-shot',
           'shoulder-bump',
-          'battle-cry',
+          'dim-thoughts',
           'stare-down',
           'current-ram',
           'undertow',
           'rubble-toss',
           'quick-step',
-          'sweep-kick',
-          'rain-chant',
+          'read-intent',
           'breaker-slam',
-          'steady-breath',
-          'boulder-roll',
+          'rain-chant',
           'rolling-charge',
+          'boulder-roll',
+          'steady-breath',
           'deluge-beam',
           'fin-blade',
           'crystal-ray',
           'crag-crash',
-          'echo-burst',
-          'iron-stance',
-          'tidal-mend',
+          'crushing-hug',
+          'mindfield-weave',
           'riptide-rush',
+          'tidal-mend',
           'all-in-rush',
-          'sand-call',
+          'monolith-drop',
           'bracing-stance',
-          'maelstrom-crush',
           'abyss-geyser',
-          'landslip-barrage',
+          'maelstrom-crush',
+          'mind-tempest',
           'titan-press',
-          'spirit-cannon',
-          'vanguard-smash',
+          'neural-tide',
+          'landslip-barrage',
           'grand-clamour',
         ],
         teachable: ['bite', 'contact', 'guard', 'heal', 'sound', 'weather'],
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'battle-cry',
+            moveId: 'dim-thoughts',
           },
           {
             level: 13,
@@ -348,19 +348,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'read-intent',
           },
           {
             level: 50,
-            moveId: 'rain-chant',
-          },
-          {
-            level: 58,
             moveId: 'breaker-slam',
           },
           {
+            level: 58,
+            moveId: 'rain-chant',
+          },
+          {
             level: 67,
-            moveId: 'steady-breath',
+            moveId: 'rolling-charge',
           },
           {
             level: 77,
@@ -368,7 +368,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'rolling-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -388,19 +388,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'mindfield-weave',
           },
           {
             level: 193,
-            moveId: 'tidal-mend',
+            moveId: 'riptide-rush',
           },
           {
             level: 212,
-            moveId: 'riptide-rush',
+            moveId: 'tidal-mend',
           },
           {
             level: 232,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'sand-call',
+            moveId: 'monolith-drop',
           },
           {
             level: 275,
@@ -416,15 +416,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 298,
-            moveId: 'maelstrom-crush',
-          },
-          {
-            level: 322,
             moveId: 'abyss-geyser',
           },
           {
+            level: 322,
+            moveId: 'maelstrom-crush',
+          },
+          {
             level: 347,
-            moveId: 'landslip-barrage',
+            moveId: 'mind-tempest',
           },
           {
             level: 373,
@@ -432,11 +432,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'neural-tide',
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'landslip-barrage',
           },
           {
             level: 460,
@@ -448,35 +448,35 @@ export const FAMILY = defineFamily(
           'pebble-shot',
           'spray-shot',
           'shoulder-bump',
-          'battle-cry',
+          'dim-thoughts',
           'stare-down',
           'current-ram',
           'undertow',
           'rubble-toss',
           'quick-step',
-          'sweep-kick',
-          'rain-chant',
+          'read-intent',
           'breaker-slam',
-          'steady-breath',
-          'boulder-roll',
+          'rain-chant',
           'rolling-charge',
+          'boulder-roll',
+          'steady-breath',
           'deluge-beam',
           'fin-blade',
           'crystal-ray',
           'crag-crash',
-          'echo-burst',
-          'iron-stance',
-          'tidal-mend',
+          'crushing-hug',
+          'mindfield-weave',
           'riptide-rush',
+          'tidal-mend',
           'all-in-rush',
-          'sand-call',
+          'monolith-drop',
           'bracing-stance',
-          'maelstrom-crush',
           'abyss-geyser',
-          'landslip-barrage',
+          'maelstrom-crush',
+          'mind-tempest',
           'titan-press',
-          'spirit-cannon',
-          'vanguard-smash',
+          'neural-tide',
+          'landslip-barrage',
           'grand-clamour',
         ],
         teachable: ['bite', 'contact', 'guard', 'heal', 'sound', 'weather'],
@@ -557,7 +557,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'battle-cry',
+            moveId: 'dim-thoughts',
           },
           {
             level: 13,
@@ -581,19 +581,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'read-intent',
           },
           {
             level: 50,
-            moveId: 'rain-chant',
-          },
-          {
-            level: 58,
             moveId: 'breaker-slam',
           },
           {
+            level: 58,
+            moveId: 'rain-chant',
+          },
+          {
             level: 67,
-            moveId: 'steady-breath',
+            moveId: 'rolling-charge',
           },
           {
             level: 77,
@@ -601,7 +601,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'rolling-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -621,19 +621,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'mindfield-weave',
           },
           {
             level: 193,
-            moveId: 'tidal-mend',
+            moveId: 'riptide-rush',
           },
           {
             level: 212,
-            moveId: 'riptide-rush',
+            moveId: 'tidal-mend',
           },
           {
             level: 232,
@@ -641,7 +641,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'sand-call',
+            moveId: 'monolith-drop',
           },
           {
             level: 275,
@@ -649,15 +649,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 298,
-            moveId: 'maelstrom-crush',
-          },
-          {
-            level: 322,
             moveId: 'abyss-geyser',
           },
           {
+            level: 322,
+            moveId: 'maelstrom-crush',
+          },
+          {
             level: 347,
-            moveId: 'landslip-barrage',
+            moveId: 'mind-tempest',
           },
           {
             level: 373,
@@ -665,11 +665,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'neural-tide',
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'landslip-barrage',
           },
           {
             level: 460,
@@ -681,35 +681,35 @@ export const FAMILY = defineFamily(
           'pebble-shot',
           'spray-shot',
           'shoulder-bump',
-          'battle-cry',
+          'dim-thoughts',
           'stare-down',
           'current-ram',
           'undertow',
           'rubble-toss',
           'quick-step',
-          'sweep-kick',
-          'rain-chant',
+          'read-intent',
           'breaker-slam',
-          'steady-breath',
-          'boulder-roll',
+          'rain-chant',
           'rolling-charge',
+          'boulder-roll',
+          'steady-breath',
           'deluge-beam',
           'fin-blade',
           'crystal-ray',
           'crag-crash',
-          'echo-burst',
-          'iron-stance',
-          'tidal-mend',
+          'crushing-hug',
+          'mindfield-weave',
           'riptide-rush',
+          'tidal-mend',
           'all-in-rush',
-          'sand-call',
+          'monolith-drop',
           'bracing-stance',
-          'maelstrom-crush',
           'abyss-geyser',
-          'landslip-barrage',
+          'maelstrom-crush',
+          'mind-tempest',
           'titan-press',
-          'spirit-cannon',
-          'vanguard-smash',
+          'neural-tide',
+          'landslip-barrage',
           'grand-clamour',
         ],
         teachable: ['bite', 'contact', 'guard', 'heal', 'sound', 'weather'],

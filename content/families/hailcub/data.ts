@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'burnish',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'rivet-tap',
           },
           {
             level: 18,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -127,19 +127,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'star-alignment',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
-          },
-          {
-            level: 88,
             moveId: 'boulder-roll',
           },
           {
+            level: 88,
+            moveId: 'star-alignment',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'bulwark-plating',
           },
           {
             level: 275,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'anvil-drop',
           },
           {
             level: 373,
-            moveId: 'singularity-crush',
+            moveId: 'nova-collapse',
           },
           {
             level: 400,
@@ -203,48 +203,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'glacier-drop',
+            moveId: 'grim-reckoning',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'singularity-crush',
           },
         ],
         movePlan: [
           'pebble-shot',
-          'biting-chill',
+          'burnish',
           'stardust-flick',
           'shoulder-bump',
           'granite-set',
-          'frost-nip',
+          'rivet-tap',
           'rubble-toss',
           'hold-fast',
           'geode-glint',
-          'clod-hurl',
+          'cheap-shot',
           'starshard-toss',
           'shard-scatter',
           'rolling-charge',
-          'star-alignment',
-          'furrow-charge',
+          'gloom-pulse',
           'boulder-roll',
-          'echo-burst',
+          'star-alignment',
+          'crushing-hug',
           'crystal-ray',
-          'fault-line',
+          'ambush-maul',
           'bolide-crash',
           'nebula-ray',
-          'frost-armour',
+          'goad',
           'sand-call',
           'all-in-rush',
           'monolith-drop',
-          'crystal-ward',
+          'bulwark-plating',
           'pulsar-burst',
           'titan-press',
           'landslip-barrage',
-          'core-eruption',
-          'singularity-crush',
+          'anvil-drop',
+          'nova-collapse',
           'starfall-rite',
-          'glacier-drop',
-          'grand-clamour',
+          'grim-reckoning',
+          'singularity-crush',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'weather'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'burnish',
           },
           {
             level: 1,
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'rivet-tap',
           },
           {
             level: 18,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -360,19 +360,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'star-alignment',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
-          },
-          {
-            level: 88,
             moveId: 'boulder-roll',
           },
           {
+            level: 88,
+            moveId: 'star-alignment',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'bulwark-plating',
           },
           {
             level: 275,
@@ -424,11 +424,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'anvil-drop',
           },
           {
             level: 373,
-            moveId: 'singularity-crush',
+            moveId: 'nova-collapse',
           },
           {
             level: 400,
@@ -436,48 +436,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'glacier-drop',
+            moveId: 'grim-reckoning',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'singularity-crush',
           },
         ],
         movePlan: [
           'pebble-shot',
-          'biting-chill',
+          'burnish',
           'stardust-flick',
           'shoulder-bump',
           'granite-set',
-          'frost-nip',
+          'rivet-tap',
           'rubble-toss',
           'hold-fast',
           'geode-glint',
-          'clod-hurl',
+          'cheap-shot',
           'starshard-toss',
           'shard-scatter',
           'rolling-charge',
-          'star-alignment',
-          'furrow-charge',
+          'gloom-pulse',
           'boulder-roll',
-          'echo-burst',
+          'star-alignment',
+          'crushing-hug',
           'crystal-ray',
-          'fault-line',
+          'ambush-maul',
           'bolide-crash',
           'nebula-ray',
-          'frost-armour',
+          'goad',
           'sand-call',
           'all-in-rush',
           'monolith-drop',
-          'crystal-ward',
+          'bulwark-plating',
           'pulsar-burst',
           'titan-press',
           'landslip-barrage',
-          'core-eruption',
-          'singularity-crush',
+          'anvil-drop',
+          'nova-collapse',
           'starfall-rite',
-          'glacier-drop',
-          'grand-clamour',
+          'grim-reckoning',
+          'singularity-crush',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'weather'],
         evolutions: [
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'burnish',
           },
           {
             level: 1,
@@ -561,7 +561,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'frost-nip',
+            moveId: 'rivet-tap',
           },
           {
             level: 18,
@@ -577,7 +577,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -593,19 +593,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'star-alignment',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
-          },
-          {
-            level: 88,
             moveId: 'boulder-roll',
           },
           {
+            level: 88,
+            moveId: 'star-alignment',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -613,7 +613,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -625,7 +625,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -641,7 +641,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'crystal-ward',
+            moveId: 'bulwark-plating',
           },
           {
             level: 275,
@@ -657,11 +657,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'anvil-drop',
           },
           {
             level: 373,
-            moveId: 'singularity-crush',
+            moveId: 'nova-collapse',
           },
           {
             level: 400,
@@ -669,48 +669,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'glacier-drop',
+            moveId: 'grim-reckoning',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'singularity-crush',
           },
         ],
         movePlan: [
           'pebble-shot',
-          'biting-chill',
+          'burnish',
           'stardust-flick',
           'shoulder-bump',
           'granite-set',
-          'frost-nip',
+          'rivet-tap',
           'rubble-toss',
           'hold-fast',
           'geode-glint',
-          'clod-hurl',
+          'cheap-shot',
           'starshard-toss',
           'shard-scatter',
           'rolling-charge',
-          'star-alignment',
-          'furrow-charge',
+          'gloom-pulse',
           'boulder-roll',
-          'echo-burst',
+          'star-alignment',
+          'crushing-hug',
           'crystal-ray',
-          'fault-line',
+          'ambush-maul',
           'bolide-crash',
           'nebula-ray',
-          'frost-armour',
+          'goad',
           'sand-call',
           'all-in-rush',
           'monolith-drop',
-          'crystal-ward',
+          'bulwark-plating',
           'pulsar-burst',
           'titan-press',
           'landslip-barrage',
-          'core-eruption',
-          'singularity-crush',
+          'anvil-drop',
+          'nova-collapse',
           'starfall-rite',
-          'glacier-drop',
-          'grand-clamour',
+          'grim-reckoning',
+          'singularity-crush',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'weather'],
         evolutions: [],

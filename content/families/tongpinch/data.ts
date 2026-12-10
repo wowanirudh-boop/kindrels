@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'kindle',
+            moveId: 'burnish',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'cinder-flick',
+            moveId: 'pebble-shot',
           },
           {
             level: 13,
@@ -99,15 +99,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'sweep-kick',
-          },
-          {
-            level: 23,
             moveId: 'inner-force',
           },
           {
+            level: 23,
+            moveId: 'sweep-kick',
+          },
+          {
             level: 29,
-            moveId: 'hot-paw',
+            moveId: 'chime-pulse',
           },
           {
             level: 35,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'starshard-toss',
+            moveId: 'gear-grind',
           },
           {
             level: 50,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
+            moveId: 'boulder-roll',
           },
           {
             level: 88,
@@ -143,7 +143,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'furnace-breath',
+            moveId: 'crystal-ray',
           },
           {
             level: 127,
@@ -151,11 +151,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'blaze-rush',
+            moveId: 'crag-crash',
           },
           {
             level: 158,
-            moveId: 'nebula-ray',
+            moveId: 'magnetic-lance',
           },
           {
             level: 175,
@@ -171,7 +171,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'starfall-rite',
+            moveId: 'bulwark-plating',
           },
           {
             level: 253,
@@ -179,72 +179,72 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'magma-surge',
+            moveId: 'monolith-drop',
           },
           {
             level: 298,
-            moveId: 'vanguard-smash',
-          },
-          {
-            level: 322,
             moveId: 'spirit-cannon',
           },
           {
+            level: 322,
+            moveId: 'vanguard-smash',
+          },
+          {
             level: 347,
-            moveId: 'titan-press',
-          },
-          {
-            level: 373,
-            moveId: 'kiln-crash',
-          },
-          {
-            level: 400,
             moveId: 'grand-clamour',
           },
           {
+            level: 373,
+            moveId: 'anvil-drop',
+          },
+          {
+            level: 400,
+            moveId: 'titan-press',
+          },
+          {
             level: 430,
-            moveId: 'singularity-crush',
+            moveId: 'sand-call',
           },
           {
             level: 460,
-            moveId: 'sun-call',
+            moveId: 'landslip-barrage',
           },
         ],
         movePlan: [
           'snap-jab',
-          'kindle',
+          'burnish',
           'shoulder-bump',
           'battle-cry',
-          'cinder-flick',
+          'pebble-shot',
           'stare-down',
-          'sweep-kick',
           'inner-force',
-          'hot-paw',
+          'sweep-kick',
+          'chime-pulse',
           'quick-step',
-          'starshard-toss',
+          'gear-grind',
           'iron-stance',
           'rising-knee',
           'steady-breath',
-          'ecliptic-swing',
+          'boulder-roll',
           'rolling-charge',
           'guard-breaker',
-          'furnace-breath',
+          'crystal-ray',
           'echo-burst',
-          'blaze-rush',
-          'nebula-ray',
+          'crag-crash',
+          'magnetic-lance',
           'crushing-hug',
           'second-wind',
           'mountain-breaker',
-          'starfall-rite',
+          'bulwark-plating',
           'bracing-stance',
-          'magma-surge',
-          'vanguard-smash',
+          'monolith-drop',
           'spirit-cannon',
-          'titan-press',
-          'kiln-crash',
+          'vanguard-smash',
           'grand-clamour',
-          'singularity-crush',
-          'sun-call',
+          'anvil-drop',
+          'titan-press',
+          'sand-call',
+          'landslip-barrage',
         ],
         teachable: ['charge', 'contact', 'guard', 'recoil'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'kindle',
+            moveId: 'burnish',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'cinder-flick',
+            moveId: 'pebble-shot',
           },
           {
             level: 13,
@@ -332,15 +332,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'sweep-kick',
-          },
-          {
-            level: 23,
             moveId: 'inner-force',
           },
           {
+            level: 23,
+            moveId: 'sweep-kick',
+          },
+          {
             level: 29,
-            moveId: 'hot-paw',
+            moveId: 'chime-pulse',
           },
           {
             level: 35,
@@ -348,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'starshard-toss',
+            moveId: 'gear-grind',
           },
           {
             level: 50,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
+            moveId: 'boulder-roll',
           },
           {
             level: 88,
@@ -376,7 +376,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'furnace-breath',
+            moveId: 'crystal-ray',
           },
           {
             level: 127,
@@ -384,11 +384,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'blaze-rush',
+            moveId: 'crag-crash',
           },
           {
             level: 158,
-            moveId: 'nebula-ray',
+            moveId: 'magnetic-lance',
           },
           {
             level: 175,
@@ -404,7 +404,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'starfall-rite',
+            moveId: 'bulwark-plating',
           },
           {
             level: 253,
@@ -412,72 +412,72 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'magma-surge',
+            moveId: 'monolith-drop',
           },
           {
             level: 298,
-            moveId: 'vanguard-smash',
-          },
-          {
-            level: 322,
             moveId: 'spirit-cannon',
           },
           {
+            level: 322,
+            moveId: 'vanguard-smash',
+          },
+          {
             level: 347,
-            moveId: 'titan-press',
-          },
-          {
-            level: 373,
-            moveId: 'kiln-crash',
-          },
-          {
-            level: 400,
             moveId: 'grand-clamour',
           },
           {
+            level: 373,
+            moveId: 'anvil-drop',
+          },
+          {
+            level: 400,
+            moveId: 'titan-press',
+          },
+          {
             level: 430,
-            moveId: 'singularity-crush',
+            moveId: 'sand-call',
           },
           {
             level: 460,
-            moveId: 'sun-call',
+            moveId: 'landslip-barrage',
           },
         ],
         movePlan: [
           'snap-jab',
-          'kindle',
+          'burnish',
           'shoulder-bump',
           'battle-cry',
-          'cinder-flick',
+          'pebble-shot',
           'stare-down',
-          'sweep-kick',
           'inner-force',
-          'hot-paw',
+          'sweep-kick',
+          'chime-pulse',
           'quick-step',
-          'starshard-toss',
+          'gear-grind',
           'iron-stance',
           'rising-knee',
           'steady-breath',
-          'ecliptic-swing',
+          'boulder-roll',
           'rolling-charge',
           'guard-breaker',
-          'furnace-breath',
+          'crystal-ray',
           'echo-burst',
-          'blaze-rush',
-          'nebula-ray',
+          'crag-crash',
+          'magnetic-lance',
           'crushing-hug',
           'second-wind',
           'mountain-breaker',
-          'starfall-rite',
+          'bulwark-plating',
           'bracing-stance',
-          'magma-surge',
-          'vanguard-smash',
+          'monolith-drop',
           'spirit-cannon',
-          'titan-press',
-          'kiln-crash',
+          'vanguard-smash',
           'grand-clamour',
-          'singularity-crush',
-          'sun-call',
+          'anvil-drop',
+          'titan-press',
+          'sand-call',
+          'landslip-barrage',
         ],
         teachable: ['charge', 'contact', 'guard', 'recoil'],
         evolutions: [],

@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -91,15 +91,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'biting-chill',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
-            moveId: 'pebble-shot',
+            moveId: 'biting-chill',
           },
           {
             level: 18,
-            moveId: 'rime-dart',
+            moveId: 'glacier-glide',
           },
           {
             level: 23,
@@ -107,15 +107,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'scaleflare',
+            moveId: 'rime-dart',
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'rubble-toss',
           },
           {
             level: 42,
-            moveId: 'rubble-toss',
+            moveId: 'tail-sweep',
           },
           {
             level: 50,
@@ -127,11 +127,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'regal-poise',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'regal-poise',
           },
           {
             level: 88,
@@ -139,7 +139,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'favouring-wind',
           },
           {
             level: 193,
@@ -212,27 +212,27 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'frost-nip',
-          'battle-cry',
+          'buffeting-wind',
           'scale-swipe',
           'stare-down',
+          'breeze-cut',
           'biting-chill',
-          'pebble-shot',
-          'rime-dart',
-          'quick-step',
-          'scaleflare',
           'glacier-glide',
+          'quick-step',
+          'rime-dart',
           'rubble-toss',
+          'tail-sweep',
           'frost-armour',
           'rolling-charge',
+          'gale-slice',
           'regal-poise',
-          'boulder-roll',
           'talon-rend',
-          'echo-burst',
+          'crushing-hug',
           'ancestral-blast',
           'crag-crash',
           'frost-lance',
           'horncrest-charge',
-          'iron-stance',
+          'favouring-wind',
           'crystal-ward',
           'all-in-rush',
           'hoard-guard',
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -324,15 +324,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'biting-chill',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
-            moveId: 'pebble-shot',
+            moveId: 'biting-chill',
           },
           {
             level: 18,
-            moveId: 'rime-dart',
+            moveId: 'glacier-glide',
           },
           {
             level: 23,
@@ -340,15 +340,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'scaleflare',
+            moveId: 'rime-dart',
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'rubble-toss',
           },
           {
             level: 42,
-            moveId: 'rubble-toss',
+            moveId: 'tail-sweep',
           },
           {
             level: 50,
@@ -360,11 +360,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'regal-poise',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'regal-poise',
           },
           {
             level: 88,
@@ -372,7 +372,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'favouring-wind',
           },
           {
             level: 193,
@@ -445,27 +445,27 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'frost-nip',
-          'battle-cry',
+          'buffeting-wind',
           'scale-swipe',
           'stare-down',
+          'breeze-cut',
           'biting-chill',
-          'pebble-shot',
-          'rime-dart',
-          'quick-step',
-          'scaleflare',
           'glacier-glide',
+          'quick-step',
+          'rime-dart',
           'rubble-toss',
+          'tail-sweep',
           'frost-armour',
           'rolling-charge',
+          'gale-slice',
           'regal-poise',
-          'boulder-roll',
           'talon-rend',
-          'echo-burst',
+          'crushing-hug',
           'ancestral-blast',
           'crag-crash',
           'frost-lance',
           'horncrest-charge',
-          'iron-stance',
+          'favouring-wind',
           'crystal-ward',
           'all-in-rush',
           'hoard-guard',
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -557,15 +557,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'biting-chill',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
-            moveId: 'pebble-shot',
+            moveId: 'biting-chill',
           },
           {
             level: 18,
-            moveId: 'rime-dart',
+            moveId: 'glacier-glide',
           },
           {
             level: 23,
@@ -573,15 +573,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'scaleflare',
+            moveId: 'rime-dart',
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'rubble-toss',
           },
           {
             level: 42,
-            moveId: 'rubble-toss',
+            moveId: 'tail-sweep',
           },
           {
             level: 50,
@@ -593,11 +593,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'regal-poise',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'regal-poise',
           },
           {
             level: 88,
@@ -605,7 +605,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -625,7 +625,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'favouring-wind',
           },
           {
             level: 193,
@@ -678,27 +678,27 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'frost-nip',
-          'battle-cry',
+          'buffeting-wind',
           'scale-swipe',
           'stare-down',
+          'breeze-cut',
           'biting-chill',
-          'pebble-shot',
-          'rime-dart',
-          'quick-step',
-          'scaleflare',
           'glacier-glide',
+          'quick-step',
+          'rime-dart',
           'rubble-toss',
+          'tail-sweep',
           'frost-armour',
           'rolling-charge',
+          'gale-slice',
           'regal-poise',
-          'boulder-roll',
           'talon-rend',
-          'echo-burst',
+          'crushing-hug',
           'ancestral-blast',
           'crag-crash',
           'frost-lance',
           'horncrest-charge',
-          'iron-stance',
+          'favouring-wind',
           'crystal-ward',
           'all-in-rush',
           'hoard-guard',

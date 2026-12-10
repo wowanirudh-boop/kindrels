@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'orbit-shift',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'stardust-flick',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'starshard-toss',
+            moveId: 'swoop',
           },
           {
             level: 35,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'gravity-tug',
+            moveId: 'leaf-dart',
           },
           {
             level: 50,
@@ -127,15 +127,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'ecliptic-swing',
+            moveId: 'drowsy-pollen',
           },
           {
             level: 77,
-            moveId: 'steady-breath',
+            moveId: 'gale-slice',
           },
           {
             level: 88,
-            moveId: 'drowsy-pollen',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -151,11 +151,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'bolide-crash',
+            moveId: 'timber-fall',
           },
           {
             level: 158,
-            moveId: 'timber-fall',
+            moveId: 'canopy-beam',
           },
           {
             level: 175,
@@ -171,15 +171,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'all-in-rush',
+            moveId: 'skyfall-strike',
           },
           {
             level: 253,
-            moveId: 'starfall-rite',
+            moveId: 'all-in-rush',
           },
           {
             level: 275,
-            moveId: 'wildwood-rite',
+            moveId: 'gale-call',
           },
           {
             level: 298,
@@ -199,52 +199,52 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'singularity-crush',
+            moveId: 'zenith-plunge',
           },
           {
             level: 430,
-            moveId: 'grand-clamour',
+            moveId: 'bracing-stance',
           },
           {
             level: 460,
-            moveId: 'bracing-stance',
+            moveId: 'wildwood-rite',
           },
         ],
         movePlan: [
           'mandible-nip',
-          'orbit-shift',
+          'buffeting-wind',
           'shoulder-bump',
           'silk-snare',
-          'stardust-flick',
+          'breeze-cut',
           'stare-down',
           'swarm-darts',
           'chitter',
-          'starshard-toss',
+          'swoop',
           'quick-step',
-          'gravity-tug',
+          'leaf-dart',
           'swarm-signal',
           'rolling-charge',
-          'ecliptic-swing',
-          'steady-breath',
           'drowsy-pollen',
+          'gale-slice',
+          'steady-breath',
           'husk-breaker',
           'drone-wave',
           'crushing-hug',
-          'bolide-crash',
           'timber-fall',
+          'canopy-beam',
           'echo-burst',
           'thread-trap',
           'locust-storm',
+          'skyfall-strike',
           'all-in-rush',
-          'starfall-rite',
-          'wildwood-rite',
+          'gale-call',
           'hive-onslaught',
           'chrysalis-flare',
           'titan-press',
           'ironbark-ram',
-          'singularity-crush',
-          'grand-clamour',
+          'zenith-plunge',
           'bracing-stance',
+          'wildwood-rite',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'orbit-shift',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'stardust-flick',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -340,7 +340,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'starshard-toss',
+            moveId: 'swoop',
           },
           {
             level: 35,
@@ -348,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'gravity-tug',
+            moveId: 'leaf-dart',
           },
           {
             level: 50,
@@ -360,15 +360,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'ecliptic-swing',
+            moveId: 'drowsy-pollen',
           },
           {
             level: 77,
-            moveId: 'steady-breath',
+            moveId: 'gale-slice',
           },
           {
             level: 88,
-            moveId: 'drowsy-pollen',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -384,11 +384,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'bolide-crash',
+            moveId: 'timber-fall',
           },
           {
             level: 158,
-            moveId: 'timber-fall',
+            moveId: 'canopy-beam',
           },
           {
             level: 175,
@@ -404,15 +404,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'all-in-rush',
+            moveId: 'skyfall-strike',
           },
           {
             level: 253,
-            moveId: 'starfall-rite',
+            moveId: 'all-in-rush',
           },
           {
             level: 275,
-            moveId: 'wildwood-rite',
+            moveId: 'gale-call',
           },
           {
             level: 298,
@@ -432,52 +432,52 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'singularity-crush',
+            moveId: 'zenith-plunge',
           },
           {
             level: 430,
-            moveId: 'grand-clamour',
+            moveId: 'bracing-stance',
           },
           {
             level: 460,
-            moveId: 'bracing-stance',
+            moveId: 'wildwood-rite',
           },
         ],
         movePlan: [
           'mandible-nip',
-          'orbit-shift',
+          'buffeting-wind',
           'shoulder-bump',
           'silk-snare',
-          'stardust-flick',
+          'breeze-cut',
           'stare-down',
           'swarm-darts',
           'chitter',
-          'starshard-toss',
+          'swoop',
           'quick-step',
-          'gravity-tug',
+          'leaf-dart',
           'swarm-signal',
           'rolling-charge',
-          'ecliptic-swing',
-          'steady-breath',
           'drowsy-pollen',
+          'gale-slice',
+          'steady-breath',
           'husk-breaker',
           'drone-wave',
           'crushing-hug',
-          'bolide-crash',
           'timber-fall',
+          'canopy-beam',
           'echo-burst',
           'thread-trap',
           'locust-storm',
+          'skyfall-strike',
           'all-in-rush',
-          'starfall-rite',
-          'wildwood-rite',
+          'gale-call',
           'hive-onslaught',
           'chrysalis-flare',
           'titan-press',
           'ironbark-ram',
-          'singularity-crush',
-          'grand-clamour',
+          'zenith-plunge',
           'bracing-stance',
+          'wildwood-rite',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound'],
         evolutions: [
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'orbit-shift',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -557,7 +557,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'stardust-flick',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -573,7 +573,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'starshard-toss',
+            moveId: 'swoop',
           },
           {
             level: 35,
@@ -581,7 +581,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'gravity-tug',
+            moveId: 'leaf-dart',
           },
           {
             level: 50,
@@ -593,15 +593,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'ecliptic-swing',
+            moveId: 'drowsy-pollen',
           },
           {
             level: 77,
-            moveId: 'steady-breath',
+            moveId: 'gale-slice',
           },
           {
             level: 88,
-            moveId: 'drowsy-pollen',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -617,7 +617,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'bolide-crash',
+            moveId: 'talon-dive',
           },
           {
             level: 158,
@@ -637,15 +637,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'all-in-rush',
+            moveId: 'skyfall-strike',
           },
           {
             level: 253,
-            moveId: 'starfall-rite',
+            moveId: 'all-in-rush',
           },
           {
             level: 275,
-            moveId: 'wildwood-rite',
+            moveId: 'gale-call',
           },
           {
             level: 298,
@@ -665,52 +665,52 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'singularity-crush',
+            moveId: 'zenith-plunge',
           },
           {
             level: 430,
-            moveId: 'grand-clamour',
+            moveId: 'bracing-stance',
           },
           {
             level: 460,
-            moveId: 'bracing-stance',
+            moveId: 'wildwood-rite',
           },
         ],
         movePlan: [
           'mandible-nip',
-          'orbit-shift',
+          'buffeting-wind',
           'shoulder-bump',
           'silk-snare',
-          'stardust-flick',
+          'breeze-cut',
           'stare-down',
           'swarm-darts',
           'chitter',
-          'starshard-toss',
+          'swoop',
           'quick-step',
-          'gravity-tug',
+          'leaf-dart',
           'swarm-signal',
           'rolling-charge',
-          'ecliptic-swing',
-          'steady-breath',
           'drowsy-pollen',
+          'gale-slice',
+          'steady-breath',
           'husk-breaker',
           'drone-wave',
           'crushing-hug',
-          'bolide-crash',
+          'talon-dive',
           'timber-fall',
           'echo-burst',
           'thread-trap',
           'locust-storm',
+          'skyfall-strike',
           'all-in-rush',
-          'starfall-rite',
-          'wildwood-rite',
+          'gale-call',
           'hive-onslaught',
           'chrysalis-flare',
           'titan-press',
           'ironbark-ram',
-          'singularity-crush',
-          'grand-clamour',
+          'zenith-plunge',
           'bracing-stance',
+          'wildwood-rite',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound', 'weather'],
         evolutions: [],

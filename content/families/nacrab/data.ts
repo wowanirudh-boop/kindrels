@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -111,11 +111,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'rubble-toss',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
-            moveId: 'starshard-toss',
+            moveId: 'rubble-toss',
           },
           {
             level: 50,
@@ -127,19 +127,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'shard-scatter',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
-          },
-          {
-            level: 88,
             moveId: 'boulder-roll',
           },
           {
+            level: 88,
+            moveId: 'shard-scatter',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bolide-crash',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'second-wind',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'singularity-crush',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -216,32 +216,32 @@ export const FAMILY = defineFamily(
           'spray-shot',
           'shoulder-bump',
           'granite-set',
-          'snap-jab',
+          'sly-nip',
           'current-ram',
           'hold-fast',
           'geode-glint',
+          'cheap-shot',
           'rubble-toss',
-          'starshard-toss',
           'rain-chant',
           'rolling-charge',
-          'shard-scatter',
-          'ecliptic-swing',
+          'gloom-pulse',
           'boulder-roll',
-          'echo-burst',
+          'shard-scatter',
+          'crushing-hug',
           'crystal-ray',
-          'bolide-crash',
+          'ambush-maul',
           'crag-crash',
           'deluge-beam',
-          'iron-stance',
+          'goad',
           'sand-call',
           'all-in-rush',
           'monolith-drop',
-          'second-wind',
+          'dark-scheme',
           'riptide-rush',
           'grand-clamour',
           'landslip-barrage',
           'abyss-geyser',
-          'singularity-crush',
+          'grim-reckoning',
           'tidal-mend',
           'titan-press',
           'maelstrom-crush',
@@ -276,9 +276,9 @@ export const FAMILY = defineFamily(
         types: ['water', 'rock'],
         base: {
           hp: 98,
-          atk: 96,
+          atk: 97,
           def: 134,
-          spa: 68,
+          spa: 67,
           spd: 80,
           spe: 58,
         },
@@ -338,7 +338,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'snap-jab',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -354,11 +354,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'rubble-toss',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
-            moveId: 'starshard-toss',
+            moveId: 'rubble-toss',
           },
           {
             level: 50,
@@ -370,19 +370,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'shard-scatter',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
-          },
-          {
-            level: 88,
             moveId: 'boulder-roll',
           },
           {
+            level: 88,
+            moveId: 'shard-scatter',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -390,7 +390,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bolide-crash',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -402,7 +402,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -418,7 +418,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'second-wind',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -438,7 +438,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'singularity-crush',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -459,32 +459,32 @@ export const FAMILY = defineFamily(
           'spray-shot',
           'shoulder-bump',
           'granite-set',
-          'snap-jab',
+          'sly-nip',
           'current-ram',
           'hold-fast',
           'geode-glint',
+          'cheap-shot',
           'rubble-toss',
-          'starshard-toss',
           'rain-chant',
           'rolling-charge',
-          'shard-scatter',
-          'ecliptic-swing',
+          'gloom-pulse',
           'boulder-roll',
-          'echo-burst',
+          'shard-scatter',
+          'crushing-hug',
           'crystal-ray',
-          'bolide-crash',
+          'ambush-maul',
           'crag-crash',
           'deluge-beam',
-          'iron-stance',
+          'goad',
           'sand-call',
           'all-in-rush',
           'monolith-drop',
-          'second-wind',
+          'dark-scheme',
           'riptide-rush',
           'grand-clamour',
           'landslip-barrage',
           'abyss-geyser',
-          'singularity-crush',
+          'grim-reckoning',
           'tidal-mend',
           'titan-press',
           'maelstrom-crush',
@@ -503,11 +503,11 @@ export const FAMILY = defineFamily(
         types: ['fighting'],
         base: {
           hp: 93,
-          atk: 110,
+          atk: 111,
           def: 128,
           spa: 68,
           spd: 76,
-          spe: 59,
+          spe: 58,
         },
         anatomy: ['claws', 'legs', 'shell'],
         captureResistance: 65,

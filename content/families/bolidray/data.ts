@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -106,7 +106,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'inner-force',
+            moveId: 'undertow',
           },
           {
             level: 35,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'vortex-lance',
+            moveId: 'deluge-beam',
           },
           {
             level: 142,
@@ -154,11 +154,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'vortex-lance',
           },
           {
             level: 175,
-            moveId: 'favouring-wind',
+            moveId: 'fin-blade',
           },
           {
             level: 193,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'gale-call',
           },
           {
             level: 275,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'jetstream-burst',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
@@ -198,11 +198,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'jetstream-burst',
           },
           {
             level: 430,
-            moveId: 'gale-call',
+            moveId: 'tidal-mend',
           },
           {
             level: 460,
@@ -211,14 +211,14 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'stardust-flick',
-          'battle-cry',
+          'buffeting-wind',
           'shoulder-bump',
           'orbit-shift',
           'breeze-cut',
           'stare-down',
           'gravity-tug',
           'starshard-toss',
-          'inner-force',
+          'undertow',
           'hold-fast',
           'whistling-wind',
           'ecliptic-swing',
@@ -228,21 +228,21 @@ export const FAMILY = defineFamily(
           'steady-breath',
           'nebula-ray',
           'bolide-crash',
-          'vortex-lance',
+          'deluge-beam',
           'echo-burst',
-          'guard-breaker',
-          'favouring-wind',
+          'vortex-lance',
+          'fin-blade',
           'pulsar-burst',
           'starfall-rite',
           'bracing-stance',
-          'mountain-breaker',
+          'gale-call',
           'all-in-rush',
           'nova-collapse',
           'singularity-crush',
-          'jetstream-burst',
+          'abyss-geyser',
           'grand-clamour',
-          'spirit-cannon',
-          'gale-call',
+          'jetstream-burst',
+          'tidal-mend',
           'titan-press',
         ],
         teachable: ['beam', 'bite', 'contact', 'guard', 'powder', 'sound', 'weather'],

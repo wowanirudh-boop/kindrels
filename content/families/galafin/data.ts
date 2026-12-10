@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -111,11 +111,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'current-ram',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
-            moveId: 'inner-force',
+            moveId: 'tide-pull',
           },
           {
             level: 50,
@@ -123,31 +123,31 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'steady-breath',
-          },
-          {
-            level: 67,
             moveId: 'gale-slice',
           },
           {
-            level: 77,
-            moveId: 'star-alignment',
+            level: 67,
+            moveId: 'steady-breath',
           },
           {
-            level: 88,
+            level: 77,
             moveId: 'breaker-slam',
           },
           {
-            level: 100,
-            moveId: 'echo-burst',
+            level: 88,
+            moveId: 'gloom-pulse',
           },
           {
-            level: 113,
+            level: 100,
             moveId: 'deluge-beam',
           },
           {
+            level: 113,
+            moveId: 'nebula-ray',
+          },
+          {
             level: 127,
-            moveId: 'vortex-lance',
+            moveId: 'echo-burst',
           },
           {
             level: 142,
@@ -155,11 +155,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'nebula-ray',
+            moveId: 'umbral-wave',
           },
           {
             level: 175,
-            moveId: 'favouring-wind',
+            moveId: 'star-alignment',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'spirit-cannon',
+            moveId: 'midnight-requiem',
           },
           {
             level: 460,
@@ -212,7 +212,7 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'spray-shot',
-          'battle-cry',
+          'buffeting-wind',
           'shoulder-bump',
           'stardust-flick',
           'orbit-shift',
@@ -220,30 +220,30 @@ export const FAMILY = defineFamily(
           'gravity-tug',
           'quick-step',
           'undertow',
-          'current-ram',
-          'inner-force',
+          'cheap-shot',
+          'tide-pull',
           'rain-chant',
-          'steady-breath',
           'gale-slice',
-          'star-alignment',
+          'steady-breath',
           'breaker-slam',
-          'echo-burst',
+          'gloom-pulse',
           'deluge-beam',
-          'vortex-lance',
-          'bolide-crash',
           'nebula-ray',
-          'favouring-wind',
+          'echo-burst',
+          'bolide-crash',
+          'umbral-wave',
+          'star-alignment',
           'starfall-rite',
           'bracing-stance',
           'pulsar-burst',
-          'mountain-breaker',
+          'eclipse-rend',
           'tidal-mend',
           'grand-clamour',
           'abyss-geyser',
           'jetstream-burst',
           'nova-collapse',
           'maelstrom-crush',
-          'spirit-cannon',
+          'midnight-requiem',
           'titan-press',
         ],
         teachable: ['beam', 'bite', 'contact', 'guard', 'heal', 'sound', 'weather'],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -344,11 +344,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'current-ram',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
-            moveId: 'inner-force',
+            moveId: 'tide-pull',
           },
           {
             level: 50,
@@ -356,31 +356,31 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'steady-breath',
-          },
-          {
-            level: 67,
             moveId: 'gale-slice',
           },
           {
-            level: 77,
-            moveId: 'star-alignment',
+            level: 67,
+            moveId: 'steady-breath',
           },
           {
-            level: 88,
+            level: 77,
             moveId: 'breaker-slam',
           },
           {
-            level: 100,
-            moveId: 'echo-burst',
+            level: 88,
+            moveId: 'gloom-pulse',
           },
           {
-            level: 113,
+            level: 100,
             moveId: 'deluge-beam',
           },
           {
+            level: 113,
+            moveId: 'nebula-ray',
+          },
+          {
             level: 127,
-            moveId: 'vortex-lance',
+            moveId: 'echo-burst',
           },
           {
             level: 142,
@@ -388,11 +388,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'nebula-ray',
+            moveId: 'umbral-wave',
           },
           {
             level: 175,
-            moveId: 'favouring-wind',
+            moveId: 'star-alignment',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
@@ -436,7 +436,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'spirit-cannon',
+            moveId: 'midnight-requiem',
           },
           {
             level: 460,
@@ -445,7 +445,7 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'spray-shot',
-          'battle-cry',
+          'buffeting-wind',
           'shoulder-bump',
           'stardust-flick',
           'orbit-shift',
@@ -453,30 +453,30 @@ export const FAMILY = defineFamily(
           'gravity-tug',
           'quick-step',
           'undertow',
-          'current-ram',
-          'inner-force',
+          'cheap-shot',
+          'tide-pull',
           'rain-chant',
-          'steady-breath',
           'gale-slice',
-          'star-alignment',
+          'steady-breath',
           'breaker-slam',
-          'echo-burst',
+          'gloom-pulse',
           'deluge-beam',
-          'vortex-lance',
-          'bolide-crash',
           'nebula-ray',
-          'favouring-wind',
+          'echo-burst',
+          'bolide-crash',
+          'umbral-wave',
+          'star-alignment',
           'starfall-rite',
           'bracing-stance',
           'pulsar-burst',
-          'mountain-breaker',
+          'eclipse-rend',
           'tidal-mend',
           'grand-clamour',
           'abyss-geyser',
           'jetstream-burst',
           'nova-collapse',
           'maelstrom-crush',
-          'spirit-cannon',
+          'midnight-requiem',
           'titan-press',
         ],
         teachable: ['beam', 'bite', 'contact', 'guard', 'heal', 'sound', 'weather'],

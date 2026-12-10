@@ -479,44 +479,106 @@ export function catalogText(brief: FamilyBrief, s: StageBrief): string {
 /** The most coverage types tried when the default count cannot fill the schedule. */
 export const MAX_COVERAGE_TYPES = 8;
 
-/** Words in a brief that tie a family to a coverage type (concept, inspiration, habitats, lore). */
+/** Words in a brief that tie a family to a coverage type (tightened to avoid false positives). */
 export const TYPE_WORDS: Readonly<Record<TypeId, RegExp>> = {
   normal: /$^/,
-  fire: /\b(fire|flame|ember|ash|lava|magma|kiln|forge|smoulder|smolder|spark|scorch|burn|hot|heat|volcan|cinder|blaze)/i,
+  fire: /\b(fire|flame|ember|ash|lava|magma|kiln|forge|smoulder|smolder|scorch|burn|volcan|cinder|blaze|furnace|soot)/i,
   water:
-    /\b(water|river|sea|ocean|tide|lake|pond|marsh|swamp|wave|rain|kelp|reef|brine|stream|delta|spring)/i,
+    /\b(water|river|sea|ocean|tide|tidal|lake|pond|marsh|swamp|wave|rain|kelp|reef|brine|stream|delta|estuar|lagoon|puffer|whale|narwhal|otter|fish|squid|cuttlefish|salamander|heron|egret|tern|seal)/i,
   grass:
-    /\b(leaf|leaves|moss|grass|fern|flower|bloom|petal|vine|root|seed|sprout|bud|sapling|tree|bark|reed|lichen)/i,
-  electric: /\b(electric|lightning|storm|static|charge|thunder|volt|spark|current|magnet)/i,
-  ice: /\b(ice|icy|frost|snow|glacier|cold|rime|hail|frozen|winter|sleet|fjord|floe)/i,
-  poison: /\b(poison|venom|toxic|toxin|sting|stinger|spore|ooze|sludge|bile|nettle|rot)/i,
-  bug: /\b(beetle|insect|bug|larva|grub|moth|mantis|ant|silk|chitin|hive|swarm|weevil|cricket)/i,
-  fighting: /\b(fight|fighter|brawl|box|boxer|wrestl|punch|kick|strik|club|fist|martial|duel|spar)/i,
+    /\b(leaf|leaves|moss|grass|fern|flower|bloom|petal|vine|root|seed|sprout|bud|sapling|tree|bark|reed|lichen|kelp)/i,
+  electric: /\b(electric|lightning|thunder|static|volt|magnet|storm\s*cloud|storm\s*egret|thunderhead)/i,
+  ice: /\b(ice|icy|frost|snow|glacier|cold|rime|hail|frozen|winter|sleet|fjord|floe|tundra)/i,
+  poison: /\b(poison|venom|toxic|toxin|sting|stinger|spore|ooze|sludge|bile|nettle|rot|puffer)/i,
+  bug: /\b(beetle|insect|bug|larva|grub|moth|mantis|ant|silk|chitin|hive|swarm|weevil|cricket|spider|wasp)/i,
+  fighting: /\b(fight|fighter|brawl|box|boxer|wrestl|punch|kick|martial|duel|spar|grappl|pummel|knuckle)/i,
   psychic: /\b(psychic|mind|dream|trance|hypno|thought|oracle|seer|eye-?spot|telepath|omen)/i,
-  dark: /\b(dark|night|shadow|dusk|gloom|moonless|ambush|thief|sly|cunning|nocturnal)/i,
+  dark: /\b(shadow|dusk|gloom|moonless|ambush|thief|sly|cunning|nocturnal|night\s+raider|lurk|prowl|ink|hooded|alley)/i,
   ghost: /\b(ghost|spirit|haunt|wisp|phantom|grave|tomb|shroud|lost soul|wraith|spectral)/i,
   dragon: /\b(dragon|drake|wyrm|wyvern|serpent king|ancient scale)/i,
-  terra: /\b(earth|mud|soil|burrow|dig|dune|sand|clay|loam|tunnel|peat|cave|ground)/i,
-  rock: /\b(rock|stone|boulder|pebble|crag|cliff|slate|granite|basalt|mineral|crystal|cairn)/i,
-  air: /\b(air|wind|gale|sky|cloud|breeze|glid|soar|flight|flying|wing|feather|kite|gust)/i,
-  metal: /\b(metal|iron|steel|copper|bronze|tin|chrome|rivet|blade|armou?r|plate|foundry|alloy)/i,
-  light: /\b(light|glow|shine|lantern|beacon|sun|dawn|radian|lumin|bright|halo|gleam)/i,
+  terra: /\b(earth|mud|soil|burrow|dig|dune|sand|clay|loam|tunnel|peat|wallow|silt|mire)/i,
+  rock: /\b(rock|stone|boulder|pebble|crag|cliff|slate|granite|basalt|mineral|crystal|cairn|geode|gravel)/i,
+  air: /\b(air|wind|gale|sky|cloud|breeze|glid|soar|flight|flying|wing|feather|kite|gust|updraft|thermal|bird|hawk|owl|tern)/i,
+  metal:
+    /\b(metal|iron|steel|copper|bronze|chrome|rivet|blade|foundry|alloy|forge|tongs|cog|gear|clockwork|anvil|wire|cable)/i,
+  light:
+    /\b(lantern|beacon|radiant|radiance|lumin|halo|gleam|prism|sunbeam|dawnlight|sunlit|shimmer|luminous)/i,
   astra: /\b(star|astral|comet|meteor|cosmic|constellation|orbit|moon|nebula|celestial|void)/i,
 };
 
-/** Coverage pairs that read as contradictions for a creature of the first type. */
-const COVERAGE_CLASH: Partial<Record<TypeId, readonly TypeId[]>> = {
-  fire: ['ice', 'water'],
-  ice: ['fire'],
-  water: ['fire'],
-  light: ['dark'],
-  dark: ['light'],
+/** Thematic natural-neighbor coverage types for each primary/secondary type. */
+const TYPE_NATURAL_NEIGHBORS: Readonly<Record<TypeId, readonly TypeId[]>> = {
+  normal: ['fighting', 'dark', 'terra', 'air'],
+  fire: ['terra', 'rock', 'dark', 'dragon'],
+  water: ['ice', 'dark', 'air', 'poison'],
+  grass: ['terra', 'poison', 'bug', 'light'],
+  electric: ['air', 'metal', 'light', 'fire'],
+  ice: ['water', 'air', 'rock', 'dark'],
+  poison: ['dark', 'bug', 'terra', 'water'],
+  bug: ['poison', 'grass', 'air', 'dark'],
+  fighting: ['rock', 'terra', 'dark', 'metal'],
+  psychic: ['light', 'ghost', 'astra', 'dark'],
+  dark: ['poison', 'ghost', 'fighting', 'psychic'],
+  ghost: ['dark', 'psychic', 'poison', 'astra'],
+  dragon: ['fire', 'air', 'electric', 'astra'],
+  terra: ['rock', 'fighting', 'dark', 'poison'],
+  rock: ['terra', 'metal', 'fighting', 'dark'],
+  air: ['water', 'electric', 'light', 'dragon'],
+  metal: ['rock', 'terra', 'electric', 'fighting'],
+  light: ['psychic', 'air', 'astra', 'grass'],
+  astra: ['psychic', 'light', 'dragon', 'ghost'],
 };
 
+/** Coverage pairs that contradict a creature's type (only allowed if another stage in the line has that type). */
+const COVERAGE_CLASH: Partial<Record<TypeId, readonly TypeId[]>> = {
+  fire: ['ice', 'water', 'grass', 'bug', 'light'],
+  ice: ['fire', 'grass', 'bug', 'terra'],
+  water: ['fire', 'metal', 'terra', 'fighting', 'bug'],
+  grass: ['fire', 'ice', 'metal', 'electric', 'fighting'],
+  bug: ['ice', 'metal', 'rock', 'dragon', 'fighting'],
+  air: ['terra', 'rock', 'metal', 'fighting'],
+  rock: ['water', 'ice', 'air', 'grass', 'light'],
+  terra: ['air', 'ice', 'water', 'light', 'astra'],
+  light: ['dark', 'poison', 'terra', 'rock', 'bug'],
+  dark: ['light', 'water', 'grass', 'astra'],
+  normal: ['astra', 'ghost', 'dragon', 'metal', 'ice'],
+  poison: ['metal', 'ice', 'light', 'astra', 'rock'],
+  ghost: ['rock', 'terra', 'metal', 'fighting', 'water'],
+  fighting: ['water', 'ice', 'light', 'astra', 'ghost', 'air'],
+  electric: ['terra', 'rock', 'water', 'grass', 'ice', 'fighting'],
+  psychic: ['fighting', 'rock', 'terra', 'metal', 'bug'],
+  metal: ['grass', 'water', 'bug', 'poison', 'ice'],
+  astra: ['fighting', 'bug', 'poison', 'terra', 'grass'],
+};
+
+/** Anatomy-based thematic type pull (species-connected coverage). */
+function anatomyAffinity(anatomy: readonly AnatomyTag[], t: TypeId): number {
+  if (t === 'water' && has(anatomy, 'fins', 'tentacles')) return 5;
+  if (t === 'air' && has(anatomy, 'wings', 'beak')) return 5;
+  if (t === 'grass' && has(anatomy, 'roots')) return 5;
+  if ((t === 'bug' || t === 'poison') && has(anatomy, 'stinger')) return 4;
+  if (t === 'rock' && has(anatomy, 'shell')) return 4;
+  if (
+    (t === 'dark' || t === 'fighting') &&
+    has(anatomy, 'claws', 'jaws', 'horns') &&
+    !has(anatomy, 'floating', 'fins')
+  )
+    return 2;
+  if ((t === 'psychic' || t === 'ghost' || t === 'astra') && has(anatomy, 'floating')) return 3;
+  return 0;
+}
+
+/** Anatomy-based contradictions (e.g., floating moths/fish shouldn't learn Dig In or Granite Set). */
+function anatomyClashes(anatomy: readonly AnatomyTag[], t: TypeId): boolean {
+  if ((t === 'terra' || t === 'rock') && has(anatomy, 'floating', 'wings', 'fins')) return true;
+  if (t === 'fighting' && has(anatomy, 'fins', 'tentacles', 'noLegs')) return true;
+  return false;
+}
+
 /**
- * Coverage types for a form: type-chart reach, plus a strong pull towards types its brief's
- * words name, the line's other types, no contradictions (a fire creature learns no ice), and a
- * per-family tie-break so equal choices spread across the catalog instead of always the same two.
+ * Coverage types for a form: strongly prioritizes species brief words, evolution-line types,
+ * anatomy fit, and natural thematic neighbors over raw type-chart reach, while blocking
+ * nonsensical contradictions (unless explicitly named in the brief).
  */
 export function briefCoverageTypes(
   own: readonly TypeId[],
@@ -525,22 +587,40 @@ export function briefCoverageTypes(
   text: string,
   lineTypes: readonly TypeId[],
   key: string,
+  anatomy: readonly AnatomyTag[] = [],
 ): TypeId[] {
   const hitsHard = (t: TypeId) => new Set(TYPE_IDS.filter((d) => chart?.[t]?.[d] === 2));
   const covered = new Set<TypeId>();
   for (const t of own) for (const d of hitsHard(t)) covered.add(d);
-  const banned = new Set(own.flatMap((t) => COVERAGE_CLASH[t] ?? []));
+  const explicitWord = (t: TypeId) => TYPE_WORDS[t].test(text);
+  const isLineType = (t: TypeId) => lineTypes.includes(t) && !own.includes(t);
+  const hardBanned = new Set<TypeId>();
+  for (const t of own) {
+    for (const c of COVERAGE_CLASH[t] ?? []) {
+      if (!isLineType(c)) hardBanned.add(c);
+    }
+  }
+  const naturalSet = new Set(own.flatMap((t) => TYPE_NATURAL_NEIGHBORS[t] ?? []));
   const affinity = (t: TypeId) =>
-    (TYPE_WORDS[t].test(text) ? 3 : 0) + (lineTypes.includes(t) && !own.includes(t) ? 4 : 0);
-  const candidates = TYPE_IDS.filter((t) => !own.includes(t) && t !== 'normal' && !banned.has(t));
+    (isLineType(t) ? 12 : 0) +
+    (explicitWord(t) ? 8 : 0) +
+    anatomyAffinity(anatomy, t) +
+    (naturalSet.has(t) ? 4 : 0) -
+    (anatomyClashes(anatomy, t) && !explicitWord(t) && !isLineType(t) ? 10 : 0);
+
+  const preferredCandidates = TYPE_IDS.filter(
+    (t) => !own.includes(t) && t !== 'normal' && !hardBanned.has(t),
+  );
+  const fallbackCandidates = TYPE_IDS.filter((t) => !own.includes(t) && t !== 'normal');
   const out: TypeId[] = [];
   while (out.length < n) {
+    const pool = preferredCandidates.some((t) => !out.includes(t)) ? preferredCandidates : fallbackCandidates;
     let best: TypeId | null = null;
-    let bestScore = -1;
-    for (const t of candidates) {
+    let bestScore = -999;
+    for (const t of pool) {
       if (out.includes(t)) continue;
       const gain = [...hitsHard(t)].filter((d) => !covered.has(d)).length;
-      const score = gain + affinity(t) + 1.5 * unit(`${key}:${t}`);
+      const score = affinity(t) + 0.5 * gain + 0.4 * unit(`${key}:${t}`);
       if (score > bestScore) {
         best = t;
         bestScore = score;
@@ -568,11 +648,11 @@ export function learnPlan(
 ): ReturnType<typeof generatePlan> {
   const own = [...form.types] as TypeId[];
   const first = DEFAULT_COVERAGE_TYPES + (own.includes('normal') ? 1 : 0);
-  const text = brief ? [brief.concept, ...brief.inspiration, ...brief.habitats, brief.lore].join(' ') : '';
+  const text = brief ? [brief.concept, brief.hook, ...Object.values(brief.shapeCues ?? {})].join(' ') : '';
   const lineTypes = brief ? [...new Set(brief.stages.flatMap((s) => s.types))] : [];
   const coverage = (n: number) =>
     brief
-      ? briefCoverageTypes(own, chart, n, text, lineTypes, seedId(brief.familyId as string))
+      ? briefCoverageTypes(own, chart, n, text, lineTypes, seedId(brief.familyId as string), form.anatomy)
       : chooseCoverageTypes(own, chart, n);
   let last: Error | null = null;
   for (let n = first; n <= MAX_COVERAGE_TYPES; n++) {

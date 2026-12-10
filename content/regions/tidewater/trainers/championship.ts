@@ -118,10 +118,10 @@ export const TIDEWATER_CHAMPION: TrainerSpot = trainer({
   team: [
     'brawlkin@fighting-charm:battle-cry,sweep-kick,current-ram,hold-fast',
     'boughkin@grass-charm:sticky-sap,leaf-dart,sap-sip,battle-cry',
-    'bullfry@water-charm:hold-fast,gentle-glow,undertow,current-ram',
+    'bullfry@water-charm:hold-fast,tide-pull,undertow,current-ram',
     'bowreed@bug-charm:silk-snare,chitter,hold-fast,rivet-tap',
-    'brazflit@fire-charm:kindle,chitter,cinder-flick,leaf-dart',
-    'bellowpip:gentle-glow,stare-down,hold-fast,quick-step',
+    'brazflit@fire-charm:kindle,chitter,cinder-flick,thought-lance',
+    'bellowpip:battle-cry,stare-down,hold-fast,quick-step',
   ],
   intro: 'Every Kindrel on my team was born somewhere in this delta. So, I hear, was yours.',
   defeat: 'The tide has turned. The delta is yours to keep.',

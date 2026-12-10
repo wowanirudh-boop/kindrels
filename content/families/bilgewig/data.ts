@@ -103,7 +103,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'current-ram',
+            moveId: 'clod-hurl',
           },
           {
             level: 29,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'gear-grind',
+            moveId: 'current-ram',
           },
           {
             level: 42,
@@ -135,7 +135,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'alloy-lash',
+            moveId: 'breaker-slam',
           },
           {
             level: 100,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'forge-hammer',
+            moveId: 'fault-line',
           },
           {
             level: 142,
@@ -171,7 +171,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'bulwark-plating',
+            moveId: 'gale-call',
           },
           {
             level: 253,
@@ -179,7 +179,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'piston-drive',
+            moveId: 'riptide-rush',
           },
           {
             level: 298,
@@ -199,7 +199,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'anvil-drop',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 430,
@@ -218,31 +218,31 @@ export const FAMILY = defineFamily(
           'silk-snare',
           'stare-down',
           'quick-step',
-          'current-ram',
+          'clod-hurl',
           'chitter',
-          'gear-grind',
+          'current-ram',
           'swarm-darts',
           'steady-breath',
           'gale-slice',
           'rolling-charge',
           'swarm-signal',
-          'alloy-lash',
+          'breaker-slam',
           'crushing-hug',
           'drone-wave',
-          'forge-hammer',
+          'fault-line',
           'echo-burst',
           'husk-breaker',
           'favouring-wind',
           'bracing-stance',
           'all-in-rush',
-          'bulwark-plating',
+          'gale-call',
           'locust-storm',
-          'piston-drive',
+          'riptide-rush',
           'hive-onslaught',
           'titan-press',
           'abyss-geyser',
           'thread-trap',
-          'anvil-drop',
+          'maelstrom-crush',
           'chrysalis-flare',
           'grand-clamour',
         ],
@@ -336,7 +336,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'current-ram',
+            moveId: 'clod-hurl',
           },
           {
             level: 29,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'gear-grind',
+            moveId: 'current-ram',
           },
           {
             level: 42,
@@ -368,7 +368,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'alloy-lash',
+            moveId: 'breaker-slam',
           },
           {
             level: 100,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'forge-hammer',
+            moveId: 'fault-line',
           },
           {
             level: 142,
@@ -404,7 +404,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'bulwark-plating',
+            moveId: 'gale-call',
           },
           {
             level: 253,
@@ -412,7 +412,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'piston-drive',
+            moveId: 'riptide-rush',
           },
           {
             level: 298,
@@ -432,7 +432,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'anvil-drop',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 430,
@@ -451,31 +451,31 @@ export const FAMILY = defineFamily(
           'silk-snare',
           'stare-down',
           'quick-step',
-          'current-ram',
+          'clod-hurl',
           'chitter',
-          'gear-grind',
+          'current-ram',
           'swarm-darts',
           'steady-breath',
           'gale-slice',
           'rolling-charge',
           'swarm-signal',
-          'alloy-lash',
+          'breaker-slam',
           'crushing-hug',
           'drone-wave',
-          'forge-hammer',
+          'fault-line',
           'echo-burst',
           'husk-breaker',
           'favouring-wind',
           'bracing-stance',
           'all-in-rush',
-          'bulwark-plating',
+          'gale-call',
           'locust-storm',
-          'piston-drive',
+          'riptide-rush',
           'hive-onslaught',
           'titan-press',
           'abyss-geyser',
           'thread-trap',
-          'anvil-drop',
+          'maelstrom-crush',
           'chrysalis-flare',
           'grand-clamour',
         ],
@@ -569,7 +569,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'current-ram',
+            moveId: 'clod-hurl',
           },
           {
             level: 29,
@@ -577,7 +577,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'gear-grind',
+            moveId: 'current-ram',
           },
           {
             level: 42,
@@ -601,7 +601,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'alloy-lash',
+            moveId: 'breaker-slam',
           },
           {
             level: 100,
@@ -613,7 +613,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'forge-hammer',
+            moveId: 'fault-line',
           },
           {
             level: 142,
@@ -637,7 +637,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'bulwark-plating',
+            moveId: 'gale-call',
           },
           {
             level: 253,
@@ -645,7 +645,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'piston-drive',
+            moveId: 'riptide-rush',
           },
           {
             level: 298,
@@ -665,7 +665,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'anvil-drop',
+            moveId: 'maelstrom-crush',
           },
           {
             level: 430,
@@ -684,31 +684,31 @@ export const FAMILY = defineFamily(
           'silk-snare',
           'stare-down',
           'quick-step',
-          'current-ram',
+          'clod-hurl',
           'chitter',
-          'gear-grind',
+          'current-ram',
           'swarm-darts',
           'steady-breath',
           'gale-slice',
           'rolling-charge',
           'swarm-signal',
-          'alloy-lash',
+          'breaker-slam',
           'crushing-hug',
           'drone-wave',
-          'forge-hammer',
+          'fault-line',
           'echo-burst',
           'husk-breaker',
           'favouring-wind',
           'bracing-stance',
           'all-in-rush',
-          'bulwark-plating',
+          'gale-call',
           'locust-storm',
-          'piston-drive',
+          'riptide-rush',
           'hive-onslaught',
           'titan-press',
           'abyss-geyser',
           'thread-trap',
-          'anvil-drop',
+          'maelstrom-crush',
           'chrysalis-flare',
           'grand-clamour',
         ],

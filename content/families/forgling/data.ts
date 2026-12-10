@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'elder-gaze',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'hot-paw',
           },
           {
             level: 35,
@@ -127,11 +127,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'quicksand-trap',
+            moveId: 'regal-poise',
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'talon-rend',
           },
           {
             level: 88,
@@ -151,7 +151,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'fault-line',
+            moveId: 'blaze-rush',
           },
           {
             level: 158,
@@ -171,15 +171,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'hoard-guard',
+            moveId: 'magma-surge',
           },
           {
             level: 253,
-            moveId: 'all-in-rush',
+            moveId: 'bracing-stance',
           },
           {
             level: 275,
-            moveId: 'jagged-ground',
+            moveId: 'skyrend-dive',
           },
           {
             level: 298,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'tectonic-crush',
+            moveId: 'kiln-crash',
           },
           {
             level: 400,
@@ -203,48 +203,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'cataclysm-breath',
+            moveId: 'hoard-guard',
           },
           {
             level: 460,
-            moveId: 'bracing-stance',
+            moveId: 'tyrant-crush',
           },
         ],
         movePlan: [
           'rivet-tap',
-          'dig-in',
+          'elder-gaze',
           'shoulder-bump',
           'burnish',
-          'mud-fling',
+          'cinder-flick',
           'stare-down',
           'gear-grind',
           'chime-pulse',
-          'clod-hurl',
+          'hot-paw',
           'quick-step',
           'tail-sweep',
           'plate-up',
           'rolling-charge',
-          'quicksand-trap',
-          'furrow-charge',
+          'regal-poise',
+          'talon-rend',
           'steady-breath',
           'magnetic-lance',
           'forge-hammer',
           'echo-burst',
-          'fault-line',
+          'blaze-rush',
           'horncrest-charge',
           'crushing-hug',
           'bulwark-plating',
           'piston-drive',
-          'hoard-guard',
-          'all-in-rush',
-          'jagged-ground',
+          'magma-surge',
+          'bracing-stance',
+          'skyrend-dive',
           'coilgun-blast',
           'anvil-drop',
           'grand-clamour',
-          'tectonic-crush',
+          'kiln-crash',
           'titan-press',
-          'cataclysm-breath',
-          'bracing-stance',
+          'hoard-guard',
+          'tyrant-crush',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'sound'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'elder-gaze',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -340,7 +340,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'hot-paw',
           },
           {
             level: 35,
@@ -360,11 +360,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'quicksand-trap',
+            moveId: 'regal-poise',
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'talon-rend',
           },
           {
             level: 88,
@@ -384,7 +384,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'fault-line',
+            moveId: 'blaze-rush',
           },
           {
             level: 158,
@@ -404,15 +404,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'hoard-guard',
+            moveId: 'magma-surge',
           },
           {
             level: 253,
-            moveId: 'all-in-rush',
+            moveId: 'bracing-stance',
           },
           {
             level: 275,
-            moveId: 'jagged-ground',
+            moveId: 'skyrend-dive',
           },
           {
             level: 298,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'tectonic-crush',
+            moveId: 'kiln-crash',
           },
           {
             level: 400,
@@ -436,55 +436,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'cataclysm-breath',
+            moveId: 'hoard-guard',
           },
           {
             level: 460,
-            moveId: 'bracing-stance',
+            moveId: 'tyrant-crush',
           },
         ],
         movePlan: [
           'rivet-tap',
-          'dig-in',
+          'elder-gaze',
           'shoulder-bump',
           'burnish',
-          'mud-fling',
+          'cinder-flick',
           'stare-down',
           'gear-grind',
           'chime-pulse',
-          'clod-hurl',
+          'hot-paw',
           'quick-step',
           'tail-sweep',
           'plate-up',
           'rolling-charge',
-          'quicksand-trap',
-          'furrow-charge',
+          'regal-poise',
+          'talon-rend',
           'steady-breath',
           'magnetic-lance',
           'forge-hammer',
           'echo-burst',
-          'fault-line',
+          'blaze-rush',
           'horncrest-charge',
           'crushing-hug',
           'bulwark-plating',
           'piston-drive',
-          'hoard-guard',
-          'all-in-rush',
-          'jagged-ground',
+          'magma-surge',
+          'bracing-stance',
+          'skyrend-dive',
           'coilgun-blast',
           'anvil-drop',
           'grand-clamour',
-          'tectonic-crush',
+          'kiln-crash',
           'titan-press',
-          'cataclysm-breath',
-          'bracing-stance',
+          'hoard-guard',
+          'tyrant-crush',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'sound'],
         evolutions: [
           {
             to: 'forgewyrm',
             ep: 450,
-            conditions: [{ kind: 'catalyst', itemId: 'wyrmhide-flake' }],
+            conditions: [
+              {
+                kind: 'catalyst',
+                itemId: 'wyrmhide-flake',
+              },
+            ],
           },
         ],
         obtain: ['evolution'],
@@ -545,7 +550,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -557,7 +562,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'cinder-flick',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -577,7 +582,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'hot-paw',
           },
           {
             level: 42,
@@ -593,19 +598,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'regal-poise',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
-            moveId: 'flare-lash',
-          },
-          {
-            level: 88,
             moveId: 'alloy-lash',
           },
           {
+            level: 88,
+            moveId: 'regal-poise',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -625,7 +630,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'quicksand-trap',
+            moveId: 'favouring-wind',
           },
           {
             level: 193,
@@ -641,7 +646,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'tremor-stomp',
+            moveId: 'skyfall-strike',
           },
           {
             level: 275,
@@ -678,31 +683,31 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'rivet-tap',
-          'dig-in',
+          'buffeting-wind',
           'scale-swipe',
           'stare-down',
-          'cinder-flick',
+          'breeze-cut',
           'burnish',
           'gear-grind',
           'quick-step',
           'chime-pulse',
-          'clod-hurl',
+          'hot-paw',
           'tail-sweep',
           'plate-up',
           'rolling-charge',
-          'regal-poise',
-          'flare-lash',
+          'gale-slice',
           'alloy-lash',
-          'echo-burst',
+          'regal-poise',
+          'crushing-hug',
           'ancestral-blast',
           'blaze-rush',
           'forge-hammer',
           'magnetic-lance',
-          'quicksand-trap',
+          'favouring-wind',
           'bulwark-plating',
           'all-in-rush',
           'hoard-guard',
-          'tremor-stomp',
+          'skyfall-strike',
           'piston-drive',
           'grand-clamour',
           'anvil-drop',

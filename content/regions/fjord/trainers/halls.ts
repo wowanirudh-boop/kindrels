@@ -51,7 +51,7 @@ const harrow = {
     },
     members: [
       mk('kelpcalf', {
-        moves: ['rain-chant', 'breaker-slam', 'alloy-lash', 'steady-breath'],
+        moves: ['rain-chant', 'breaker-slam', 'deluge-beam', 'steady-breath'],
         item: 'bark-vest',
       }),
       mk('kvalfin', {
@@ -106,7 +106,7 @@ const harrow = {
       storyPos: 100,
       aiProfile: 'opportunist',
       members: [
-        mk('kryokit', { moves: ['snow-song', 'frost-lance', 'frost-armour', 'glacier-glide'] }),
+        mk('kryokit', { moves: ['snow-song', 'permafrost-maul', 'frost-armour', 'glacier-glide'] }),
         m('eiderpuff'),
       ],
       intro: ['I watch the sky so Sigrun does not have to.'],
@@ -138,9 +138,9 @@ const pinecrest = {
     },
     members: [
       mk('lurewisp', {
-        moves: ['drowsy-pollen', 'lingering-dread', 'canopy-beam', 'sap-sip'],
+        moves: ['drowsy-pollen', 'steady-breath', 'canopy-beam', 'sap-sip'],
       }),
-      mk('threnwhelp', { moves: ['regal-poise', 'soul-siphon', 'ancestral-blast', 'eerie-whisper'] }),
+      mk('threnwhelp', { moves: ['lingering-dread', 'soul-siphon', 'ancestral-blast', 'eerie-whisper'] }),
       mk('kirkskate', { moves: ['soul-siphon', 'eerie-whisper', 'wisp-bolt', 'steady-breath'] }),
     ],
     intro: ['Sit a while. The bell rings when it is ready.', 'So do my Kindrels.'],
@@ -190,7 +190,7 @@ const pinecrest = {
       aiProfile: 'disruptor',
       members: [
         mk('newtflick', { moves: ['soul-siphon', 'steady-breath', 'undertow', 'eerie-whisper'] }),
-        mk('jinxnip', { moves: ['soul-siphon', 'steady-breath', 'halo-strike', 'dig-in'] }),
+        mk('jinxnip', { moves: ['soul-siphon', 'steady-breath', 'wraith-raid', 'lingering-dread'] }),
       ],
       intro: ['You cannot hit what you cannot see.'],
       defeat: ['You saw well enough.'],
@@ -221,17 +221,17 @@ const windroost = {
     },
     members: [
       mk('leewing', {
-        moves: ['favouring-wind', 'talon-dive', 'glacier-glide', 'biting-chill'],
+        moves: ['favouring-wind', 'talon-dive', 'breaker-slam', 'buffeting-wind'],
         item: 'weighted-band',
       }),
       mk('twillow', {
         form: 'typhillow',
-        moves: ['favouring-wind', 'vortex-lance', 'talon-dive', 'biting-chill'],
+        moves: ['favouring-wind', 'vortex-lance', 'talon-dive', 'steady-breath'],
         item: 'focus-prism',
       }),
-      mk('lomskitter', { moves: ['favouring-wind', 'vortex-lance', 'rime-dart', 'hold-fast'] }),
+      mk('lomskitter', { moves: ['favouring-wind', 'vortex-lance', 'echo-burst', 'hold-fast'] }),
       mk('firnfinch', { moves: ['frost-lance', 'gale-slice', 'biting-chill', 'glacier-glide'] }),
-      mk('nettlepuff', { moves: ['favouring-wind', 'blight-pulse', 'gale-slice', 'hold-fast'] }),
+      mk('nettlepuff', { moves: ['favouring-wind', 'miasma-wave', 'gale-slice', 'steady-breath'] }),
       m('tizzfly', 'tizzhawk'),
     ],
     intro: ['The wind off these cliffs never waits.', 'Neither will I.'],
@@ -248,7 +248,7 @@ const windroost = {
       storyPos: 400,
       aiProfile: 'aggressor',
       members: [
-        mk('leewing', { moves: ['talon-dive', 'glacier-glide', 'quick-step', 'biting-chill'] }),
+        mk('leewing', { moves: ['talon-dive', 'breaker-slam', 'quick-step', 'favouring-wind'] }),
         m('nettlepuff'),
       ],
       intro: ['Up here, the first strike is the only strike.'],
@@ -264,7 +264,7 @@ const windroost = {
       storyPos: 400,
       aiProfile: 'opportunist',
       members: [
-        mk('lomskitter', { moves: ['favouring-wind', 'vortex-lance', 'hold-fast', 'rime-dart'] }),
+        mk('lomskitter', { moves: ['favouring-wind', 'vortex-lance', 'hold-fast', 'echo-burst'] }),
         m('tizzfly'),
       ],
       intro: ['Feel that draught? Brynja keeps the doors open.'],
@@ -320,7 +320,7 @@ const beaconholm = {
       }),
       mk('lockantler', { moves: ['plate-up', 'forge-hammer', 'alloy-lash', 'steady-breath'] }),
       mk('leadwart', {
-        moves: ['venom-dose', 'blight-pulse', 'breaker-slam', 'plate-up'],
+        moves: ['venom-dose', 'corroding-claw', 'crushing-hug', 'plate-up'],
         item: 'calm-pendant',
       }),
       mk('lodestride', { moves: ['searing-brand', 'magnetic-lance', 'plate-up', 'steady-breath'] }),
@@ -342,7 +342,7 @@ const beaconholm = {
       aiProfile: 'defensive',
       members: [
         mk('zincoil', { moves: ['plate-up', 'drone-wave', 'gear-grind', 'furrow-charge'] }),
-        mk('leadwart', { moves: ['venom-dose', 'blight-pulse', 'plate-up', 'breaker-slam'] }),
+        mk('leadwart', { moves: ['venom-dose', 'corroding-claw', 'plate-up', 'crushing-hug'] }),
       ],
       intro: ['Every dent tells me something. Make one.'],
       defeat: ['That one tells me plenty.'],
@@ -408,21 +408,21 @@ const steamholt = {
       counter: 'Never give a Kindler a free turn: strike it at once, or stop it with paralysis or sleep.',
     },
     members: [
-      mk('kandlit', { moves: ['searing-brand', 'kindle', 'dawn-ray', 'radiant-mend'] }),
+      mk('kandlit', { moves: ['silver-mist', 'steady-breath', 'dawn-ray', 'radiant-mend'] }),
       mk('kettoad', {
-        moves: ['kindle', 'furnace-breath', 'prism-dart', 'steady-breath'],
+        moves: ['kindle', 'furnace-breath', 'gloom-pulse', 'steady-breath'],
         item: 'focus-prism',
       }),
       mk('oasthatch', {
         form: 'oastcrown',
-        moves: ['kindle', 'furnace-breath', 'arc-lance', 'steady-breath'],
+        moves: ['kindle', 'furnace-breath', 'coil-lash', 'searing-brand'],
         item: 'calm-pendant',
       }),
       mk('charlug', {
         form: 'chartusk',
-        moves: ['kindle', 'furnace-breath', 'gleam-lance', 'searing-brand'],
+        moves: ['kindle', 'blaze-rush', 'guard-breaker', 'searing-brand'],
       }),
-      mk('logcub', { moves: ['blaze-rush', 'bramble-swipe', 'searing-brand', 'dig-in'] }),
+      mk('logcub', { moves: ['blaze-rush', 'crushing-hug', 'searing-brand', 'steady-breath'] }),
       mk('kolskink', { moves: ['quicksand-trap', 'fault-line', 'crystal-ray', 'steady-breath'] }),
       m('knotnymph'),
       m('quagback'),
@@ -441,7 +441,7 @@ const steamholt = {
       storyPos: 720,
       aiProfile: 'attrition',
       members: [
-        mk('kettoad', { moves: ['kindle', 'furnace-breath', 'steady-breath', 'prism-dart'] }),
+        mk('kettoad', { moves: ['kindle', 'furnace-breath', 'steady-breath', 'gloom-pulse'] }),
         m('quagback'),
       ],
       intro: ['The water is lovely. The battle is not.'],
@@ -457,7 +457,7 @@ const steamholt = {
       storyPos: 720,
       aiProfile: 'aggressor',
       members: [
-        mk('logcub', { moves: ['searing-brand', 'blaze-rush', 'bramble-swipe', 'dig-in'] }),
+        mk('logcub', { moves: ['searing-brand', 'blaze-rush', 'crushing-hug', 'steady-breath'] }),
         m('kolskink'),
       ],
       intro: ['I keep the boilers fed. You look like fuel.'],
@@ -473,10 +473,13 @@ const steamholt = {
       storyPos: 720,
       aiProfile: 'strategist',
       members: [
-        mk('charlug', { form: 'chartusk', moves: ['kindle', 'furnace-breath', 'gleam-lance', 'dig-in'] }),
+        mk('charlug', {
+          form: 'chartusk',
+          moves: ['kindle', 'blaze-rush', 'guard-breaker', 'searing-brand'],
+        }),
         mk('oasthatch', {
           form: 'oastcrown',
-          moves: ['kindle', 'furnace-breath', 'arc-lance', 'steady-breath'],
+          moves: ['kindle', 'furnace-breath', 'coil-lash', 'searing-brand'],
         }),
       ],
       intro: ['Ottilie smiles. I do not. Let us begin.'],
@@ -509,13 +512,16 @@ const northsound = {
         'Break the pair: knock out the Fault Line user first, then bring the flier down with Electric, Ice or Rock.',
     },
     members: [
-      mk('kipscut', { moves: ['fault-line', 'breaker-slam', 'iron-stance', 'guard-breaker'] }),
-      mk('lomskitter', { moves: ['vortex-lance', 'biting-chill', 'thought-lance', 'hold-fast'] }),
+      mk('kipscut', { moves: ['hold-fast', 'breaker-slam', 'iron-stance', 'guard-breaker'] }),
+      mk('lomskitter', {
+        form: 'lomhollow',
+        moves: ['fault-line', 'kinetic-shove', 'favouring-wind', 'calm-focus'],
+      }),
       mk('rheokit', {
         form: 'rheostorm',
         moves: ['numbing-pulse', 'coil-lash', 'ancestral-blast', 'jolt-dash'],
       }),
-      mk('kvalfin', { moves: ['breaker-slam', 'crag-crash', 'regal-poise', 'ancestral-blast'] }),
+      mk('kvalfin', { moves: ['breaker-slam', 'permafrost-maul', 'regal-poise', 'ancestral-blast'] }),
       mk('lithgaze', {
         form: 'lithglyph',
         moves: ['miasma-wave', 'crystal-ray', 'calm-focus', 'mind-spike'],
@@ -539,8 +545,8 @@ const northsound = {
       aiProfile: 'comboSpecialist',
       format: 'doubles',
       members: [
-        mk('kipscut', { moves: ['fault-line', 'breaker-slam', 'hold-fast', 'iron-stance'] }),
-        mk('lomskitter', { moves: ['vortex-lance', 'hold-fast', 'biting-chill', 'thought-lance'] }),
+        mk('kipscut', { moves: ['crag-crash', 'breaker-slam', 'hold-fast', 'iron-stance'] }),
+        mk('lomskitter', { moves: ['vortex-lance', 'hold-fast', 'favouring-wind', 'thought-lance'] }),
       ],
       intro: ['Two of us, two of yours. Fair is fair.'],
       defeat: ['Overboard, both of us.'],
@@ -556,8 +562,8 @@ const northsound = {
       aiProfile: 'adaptive',
       format: 'doubles',
       members: [
-        mk('kvalfin', { moves: ['breaker-slam', 'crag-crash', 'hold-fast', 'regal-poise'] }),
-        mk('quiddle', { moves: ['crushing-hug', 'crystal-ray', 'gale-slice', 'hold-fast'] }),
+        mk('kvalfin', { moves: ['breaker-slam', 'permafrost-maul', 'hold-fast', 'regal-poise'] }),
+        mk('quiddle', { moves: ['crushing-hug', 'echo-burst', 'gale-slice', 'hold-fast'] }),
       ],
       intro: ['On this deck, everyone pulls together.'],
       defeat: ['You pulled harder.'],

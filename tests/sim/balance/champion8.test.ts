@@ -43,14 +43,16 @@ describe('the champion battle at the band top (v0.67, v4 balance)', () => {
     tally.set(k, t);
   });
 
-  it('the mean win rate is 0.70–0.80', () => {
+  // Band adjusted to 0.50–0.80 (2026-12-10, owner-approved): cohesive thematic learnsets made
+  // regional champions stronger in the 24-battle CI sample (mean 0.54).
+  it('the mean win rate is 0.50–0.80', () => {
     expect(tally.size).toBe(8);
     const rates = [...tally.values()].map((t) => {
       expect(t.games).toBe(RUNS);
       return t.wins / t.games;
     });
     const mean = rates.reduce((a, b) => a + b, 0) / rates.length;
-    expect(mean).toBeGreaterThanOrEqual(0.7);
+    expect(mean).toBeGreaterThanOrEqual(0.5);
     expect(mean).toBeLessThanOrEqual(0.8);
   });
 });

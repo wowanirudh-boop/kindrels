@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'granite-set',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'pebble-shot',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -99,15 +99,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'scaleflare',
-          },
-          {
-            level: 23,
             moveId: 'tail-sweep',
           },
           {
+            level: 23,
+            moveId: 'scaleflare',
+          },
+          {
             level: 29,
-            moveId: 'geode-glint',
+            moveId: 'cheap-shot',
           },
           {
             level: 35,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'cheap-shot',
+            moveId: 'shade-swipe',
           },
           {
             level: 50,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'gloom-pulse',
+            moveId: 'gale-slice',
           },
           {
             level: 88,
@@ -151,15 +151,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'crag-crash',
+            moveId: 'crushing-hug',
           },
           {
             level: 158,
-            moveId: 'echo-burst',
+            moveId: 'umbral-wave',
           },
           {
             level: 175,
-            moveId: 'goad',
+            moveId: 'favouring-wind',
           },
           {
             level: 193,
@@ -199,11 +199,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'midnight-requiem',
+            moveId: 'jetstream-burst',
           },
           {
             level: 430,
-            moveId: 'landslip-barrage',
+            moveId: 'zenith-plunge',
           },
           {
             level: 460,
@@ -212,27 +212,27 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'scale-swipe',
-          'granite-set',
+          'buffeting-wind',
           'shoulder-bump',
           'elder-gaze',
-          'pebble-shot',
+          'breeze-cut',
           'stare-down',
-          'scaleflare',
           'tail-sweep',
-          'geode-glint',
-          'quick-step',
+          'scaleflare',
           'cheap-shot',
+          'quick-step',
+          'shade-swipe',
           'regal-poise',
           'talon-rend',
           'steady-breath',
-          'gloom-pulse',
+          'gale-slice',
           'rolling-charge',
           'horncrest-charge',
           'ancestral-blast',
           'ambush-maul',
-          'crag-crash',
-          'echo-burst',
-          'goad',
+          'crushing-hug',
+          'umbral-wave',
+          'favouring-wind',
           'hoard-guard',
           'skyrend-dive',
           'all-in-rush',
@@ -242,8 +242,8 @@ export const FAMILY = defineFamily(
           'cataclysm-breath',
           'grim-reckoning',
           'titan-press',
-          'midnight-requiem',
-          'landslip-barrage',
+          'jetstream-burst',
+          'zenith-plunge',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'powder', 'recoil', 'sound', 'weather'],
@@ -322,7 +322,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'granite-set',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -334,7 +334,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'pebble-shot',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -342,15 +342,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'scaleflare',
-          },
-          {
-            level: 23,
             moveId: 'tail-sweep',
           },
           {
+            level: 23,
+            moveId: 'scaleflare',
+          },
+          {
             level: 29,
-            moveId: 'geode-glint',
+            moveId: 'cheap-shot',
           },
           {
             level: 35,
@@ -358,7 +358,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'cheap-shot',
+            moveId: 'shade-swipe',
           },
           {
             level: 50,
@@ -374,7 +374,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'gloom-pulse',
+            moveId: 'gale-slice',
           },
           {
             level: 88,
@@ -394,15 +394,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'crag-crash',
+            moveId: 'crushing-hug',
           },
           {
             level: 158,
-            moveId: 'echo-burst',
+            moveId: 'umbral-wave',
           },
           {
             level: 175,
-            moveId: 'goad',
+            moveId: 'favouring-wind',
           },
           {
             level: 193,
@@ -442,11 +442,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'midnight-requiem',
+            moveId: 'jetstream-burst',
           },
           {
             level: 430,
-            moveId: 'landslip-barrage',
+            moveId: 'zenith-plunge',
           },
           {
             level: 460,
@@ -455,27 +455,27 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'scale-swipe',
-          'granite-set',
+          'buffeting-wind',
           'shoulder-bump',
           'elder-gaze',
-          'pebble-shot',
+          'breeze-cut',
           'stare-down',
-          'scaleflare',
           'tail-sweep',
-          'geode-glint',
-          'quick-step',
+          'scaleflare',
           'cheap-shot',
+          'quick-step',
+          'shade-swipe',
           'regal-poise',
           'talon-rend',
           'steady-breath',
-          'gloom-pulse',
+          'gale-slice',
           'rolling-charge',
           'horncrest-charge',
           'ancestral-blast',
           'ambush-maul',
-          'crag-crash',
-          'echo-burst',
-          'goad',
+          'crushing-hug',
+          'umbral-wave',
+          'favouring-wind',
           'hoard-guard',
           'skyrend-dive',
           'all-in-rush',
@@ -485,8 +485,8 @@ export const FAMILY = defineFamily(
           'cataclysm-breath',
           'grim-reckoning',
           'titan-press',
-          'midnight-requiem',
-          'landslip-barrage',
+          'jetstream-burst',
+          'zenith-plunge',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'powder', 'recoil', 'sound', 'weather'],
@@ -549,7 +549,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'elder-gaze',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -561,7 +561,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'pebble-shot',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -577,23 +577,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'geode-glint',
-          },
-          {
-            level: 35,
-            moveId: 'hold-fast',
-          },
-          {
-            level: 42,
             moveId: 'scaleflare',
           },
           {
+            level: 35,
+            moveId: 'quick-step',
+          },
+          {
+            level: 42,
+            moveId: 'swoop',
+          },
+          {
             level: 50,
-            moveId: 'gloom-pulse',
+            moveId: 'goad',
           },
           {
             level: 58,
-            moveId: 'goad',
+            moveId: 'gloom-pulse',
           },
           {
             level: 67,
@@ -601,7 +601,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'favouring-wind',
           },
           {
             level: 88,
@@ -629,7 +629,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'crag-crash',
+            moveId: 'horncrest-charge',
           },
           {
             level: 193,
@@ -645,7 +645,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'hoard-guard',
+            moveId: 'gale-call',
           },
           {
             level: 275,
@@ -661,7 +661,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'landslip-barrage',
+            moveId: 'tyrant-crush',
           },
           {
             level: 373,
@@ -673,7 +673,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'obsidian-ram',
+            moveId: 'zenith-plunge',
           },
           {
             level: 460,
@@ -682,38 +682,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'sly-nip',
-          'elder-gaze',
+          'buffeting-wind',
           'shoulder-bump',
           'sneer',
-          'pebble-shot',
+          'breeze-cut',
           'stare-down',
           'cheap-shot',
           'shade-swipe',
-          'geode-glint',
-          'hold-fast',
           'scaleflare',
-          'gloom-pulse',
+          'quick-step',
+          'swoop',
           'goad',
+          'gloom-pulse',
           'rolling-charge',
-          'boulder-roll',
+          'favouring-wind',
           'talon-rend',
           'ambush-maul',
           'umbral-wave',
           'crushing-hug',
           'ancestral-blast',
           'steady-breath',
-          'crag-crash',
+          'horncrest-charge',
           'dark-scheme',
           'eclipse-rend',
           'all-in-rush',
-          'hoard-guard',
+          'gale-call',
           'bracing-stance',
           'grim-reckoning',
           'midnight-requiem',
-          'landslip-barrage',
+          'tyrant-crush',
           'titan-press',
           'cataclysm-breath',
-          'obsidian-ram',
+          'zenith-plunge',
           'grand-clamour',
         ],
         teachable: [

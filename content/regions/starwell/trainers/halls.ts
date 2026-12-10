@@ -94,7 +94,7 @@ const CANYONMOUTH_JUNIORS: TrainerDef[] = [
     id: 'canyonmouth-wallguard',
     plan: {
       archetype: 'hazards',
-      keyMoves: ['shard-scatter', 'iron-stance', 'hold-fast'],
+      keyMoves: ['shard-scatter', 'granite-set', 'hold-fast'],
     },
     after: 'The master’s Kindrels heal. Hit hard enough to beat the healing.',
     name: 'Saba',
@@ -130,7 +130,7 @@ export const GRASSREACH_MASTER: TrainerDef = applyDifficultyContent(
       archetype: 'speedControl',
       lead: 'gelmoth',
       winCondition: ['jetwisp'],
-      keyMoves: ['numbing-pulse', 'gravity-tug', 'favouring-wind', 'biting-chill'],
+      keyMoves: ['numbing-pulse', 'jolt-dash', 'favouring-wind', 'biting-chill'],
       switchRule: 'threatened',
       counter:
         'Cure the paralysis or switch the slowed Kindrel out; priority moves; lead with a bulky Kindrel.',
@@ -172,7 +172,7 @@ const GRASSREACH_JUNIORS: TrainerDef[] = [
     id: 'grassreach-pacer',
     plan: {
       archetype: 'speedControl',
-      keyMoves: ['gravity-tug', 'quick-step', 'jolt-dash'],
+      keyMoves: ['numbing-pulse', 'quick-step', 'jolt-dash'],
     },
     after: 'The master slows you, then outpaces you. Do not let it do both.',
     name: 'Tove',
@@ -461,7 +461,7 @@ export const STARWELL_MASTER: TrainerDef = applyDifficultyContent(
       archetype: 'setupSweeper',
       lead: 'gelmoth',
       winCondition: ['galafin', 'jotquoll', 'chasmole'],
-      keyMoves: ['numbing-pulse', 'star-alignment', 'calm-focus', 'goad', 'radiant-mend'],
+      keyMoves: ['numbing-pulse', 'star-alignment', 'calm-focus', 'dim-thoughts', 'radiant-mend'],
       setupStages: 2,
       switchRule: 'preserveWinCondition',
       counter: 'Give no free turns: hit the set-up Kindrel at once, physically, or Goad it.',
@@ -516,7 +516,7 @@ const STARWELL_JUNIORS: TrainerDef[] = [
     id: 'starwell-domekeeper',
     plan: {
       archetype: 'setupSweeper',
-      keyMoves: ['goad', 'calm-focus', 'star-alignment'],
+      keyMoves: ['dim-thoughts', 'calm-focus', 'star-alignment'],
     },
     after: 'Under the open roof, every free turn makes the master stronger.',
     name: 'Halima',

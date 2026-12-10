@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'buffeting-wind',
+            moveId: 'foul-mist',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'breeze-cut',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -103,19 +103,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'quick-step',
+            moveId: 'hold-fast',
           },
           {
             level: 29,
-            moveId: 'read-intent',
+            moveId: 'inner-force',
           },
           {
             level: 35,
-            moveId: 'starshard-toss',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
-            moveId: 'inner-force',
+            moveId: 'read-intent',
           },
           {
             level: 50,
@@ -123,19 +123,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'steady-breath',
+            moveId: 'rolling-charge',
           },
           {
             level: 67,
-            moveId: 'rising-knee',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
+            moveId: 'calm-focus',
           },
           {
             level: 88,
-            moveId: 'calm-focus',
+            moveId: 'rising-knee',
           },
           {
             level: 100,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bolide-crash',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'nebula-ray',
+            moveId: 'blight-pulse',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'gale-call',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -191,60 +191,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'jetstream-burst',
+            moveId: 'grim-reckoning',
           },
           {
             level: 373,
-            moveId: 'second-wind',
-          },
-          {
-            level: 400,
-            moveId: 'titan-press',
-          },
-          {
-            level: 430,
             moveId: 'mind-tempest',
           },
           {
+            level: 400,
+            moveId: 'second-wind',
+          },
+          {
+            level: 430,
+            moveId: 'titan-press',
+          },
+          {
             level: 460,
-            moveId: 'singularity-crush',
+            moveId: 'neural-tide',
           },
         ],
         movePlan: [
           'snap-jab',
-          'buffeting-wind',
+          'foul-mist',
           'mind-prod',
           'shoulder-bump',
           'battle-cry',
-          'breeze-cut',
+          'sly-nip',
           'sweep-kick',
-          'quick-step',
-          'read-intent',
-          'starshard-toss',
+          'hold-fast',
           'inner-force',
+          'cheap-shot',
+          'read-intent',
           'kinetic-shove',
-          'steady-breath',
-          'rising-knee',
-          'ecliptic-swing',
+          'rolling-charge',
+          'gloom-pulse',
           'calm-focus',
+          'rising-knee',
           'crushing-hug',
           'mind-spike',
-          'bolide-crash',
+          'ambush-maul',
           'mindfield-weave',
           'guard-breaker',
-          'nebula-ray',
+          'blight-pulse',
           'clear-mind',
           'all-in-rush',
           'mountain-breaker',
-          'gale-call',
+          'dark-scheme',
           'telekinetic-slam',
           'grand-clamour',
           'vanguard-smash',
-          'jetstream-burst',
+          'grim-reckoning',
+          'mind-tempest',
           'second-wind',
           'titan-press',
-          'mind-tempest',
-          'singularity-crush',
+          'neural-tide',
         ],
         teachable: [
           'bite',
@@ -322,7 +322,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'buffeting-wind',
+            moveId: 'foul-mist',
           },
           {
             level: 1,
@@ -338,7 +338,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'breeze-cut',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -346,19 +346,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'quick-step',
+            moveId: 'hold-fast',
           },
           {
             level: 29,
-            moveId: 'read-intent',
+            moveId: 'inner-force',
           },
           {
             level: 35,
-            moveId: 'starshard-toss',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
-            moveId: 'inner-force',
+            moveId: 'read-intent',
           },
           {
             level: 50,
@@ -366,19 +366,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'steady-breath',
+            moveId: 'rolling-charge',
           },
           {
             level: 67,
-            moveId: 'rising-knee',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
+            moveId: 'calm-focus',
           },
           {
             level: 88,
-            moveId: 'calm-focus',
+            moveId: 'rising-knee',
           },
           {
             level: 100,
@@ -390,7 +390,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bolide-crash',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -402,7 +402,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'nebula-ray',
+            moveId: 'blight-pulse',
           },
           {
             level: 193,
@@ -418,7 +418,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'gale-call',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -434,60 +434,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'jetstream-burst',
+            moveId: 'grim-reckoning',
           },
           {
             level: 373,
-            moveId: 'second-wind',
-          },
-          {
-            level: 400,
-            moveId: 'titan-press',
-          },
-          {
-            level: 430,
             moveId: 'mind-tempest',
           },
           {
+            level: 400,
+            moveId: 'second-wind',
+          },
+          {
+            level: 430,
+            moveId: 'titan-press',
+          },
+          {
             level: 460,
-            moveId: 'singularity-crush',
+            moveId: 'neural-tide',
           },
         ],
         movePlan: [
           'snap-jab',
-          'buffeting-wind',
+          'foul-mist',
           'mind-prod',
           'shoulder-bump',
           'battle-cry',
-          'breeze-cut',
+          'sly-nip',
           'sweep-kick',
-          'quick-step',
-          'read-intent',
-          'starshard-toss',
+          'hold-fast',
           'inner-force',
+          'cheap-shot',
+          'read-intent',
           'kinetic-shove',
-          'steady-breath',
-          'rising-knee',
-          'ecliptic-swing',
+          'rolling-charge',
+          'gloom-pulse',
           'calm-focus',
+          'rising-knee',
           'crushing-hug',
           'mind-spike',
-          'bolide-crash',
+          'ambush-maul',
           'mindfield-weave',
           'guard-breaker',
-          'nebula-ray',
+          'blight-pulse',
           'clear-mind',
           'all-in-rush',
           'mountain-breaker',
-          'gale-call',
+          'dark-scheme',
           'telekinetic-slam',
           'grand-clamour',
           'vanguard-smash',
-          'jetstream-burst',
+          'grim-reckoning',
+          'mind-tempest',
           'second-wind',
           'titan-press',
-          'mind-tempest',
-          'singularity-crush',
+          'neural-tide',
         ],
         teachable: [
           'bite',

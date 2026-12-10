@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'cinder-flick',
+            moveId: 'glimmer',
           },
           {
             level: 1,
@@ -91,11 +91,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'glimmer',
+            moveId: 'thorn-flick',
           },
           {
             level: 13,
-            moveId: 'thorn-flick',
+            moveId: 'gentle-glow',
           },
           {
             level: 18,
@@ -107,11 +107,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'hold-fast',
+            moveId: 'chitter',
           },
           {
             level: 35,
-            moveId: 'prism-dart',
+            moveId: 'hold-fast',
           },
           {
             level: 42,
@@ -119,31 +119,31 @@ export const FAMILY = defineFamily(
           },
           {
             level: 50,
-            moveId: 'drowsy-pollen',
-          },
-          {
-            level: 58,
             moveId: 'rolling-charge',
           },
           {
+            level: 58,
+            moveId: 'drowsy-pollen',
+          },
+          {
             level: 67,
-            moveId: 'numbing-pulse',
+            moveId: 'prism-dart',
           },
           {
             level: 77,
-            moveId: 'gleam-lance',
+            moveId: 'numbing-pulse',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'jolt-dash',
           },
           {
             level: 100,
-            moveId: 'arc-lance',
+            moveId: 'echo-burst',
           },
           {
             level: 113,
-            moveId: 'canopy-beam',
+            moveId: 'arc-lance',
           },
           {
             level: 127,
@@ -151,19 +151,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'storm-call',
+            moveId: 'canopy-beam',
           },
           {
             level: 158,
-            moveId: 'furnace-breath',
+            moveId: 'storm-call',
           },
           {
             level: 175,
-            moveId: 'timber-fall',
+            moveId: 'drone-wave',
           },
           {
             level: 193,
-            moveId: 'verdant-siphon',
+            moveId: 'surge-ram',
           },
           {
             level: 212,
@@ -171,11 +171,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'magma-surge',
+            moveId: 'verdant-siphon',
           },
           {
             level: 253,
-            moveId: 'surge-ram',
+            moveId: 'locust-storm',
           },
           {
             level: 275,
@@ -187,19 +187,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 322,
-            moveId: 'forest-fury',
+            moveId: 'ironbark-ram',
           },
           {
             level: 347,
-            moveId: 'pyre-burst',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 373,
-            moveId: 'tempest-arc',
+            moveId: 'forest-fury',
           },
           {
             level: 400,
-            moveId: 'ironbark-ram',
+            moveId: 'overload-crash',
           },
           {
             level: 430,
@@ -207,44 +207,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'tempest-arc',
           },
         ],
         movePlan: [
           'static-hum',
-          'cinder-flick',
+          'glimmer',
           'static-nip',
           'stare-down',
-          'glimmer',
           'thorn-flick',
+          'gentle-glow',
           'leaf-dart',
           'sap-sip',
+          'chitter',
           'hold-fast',
-          'prism-dart',
           'spark-arc',
-          'drowsy-pollen',
           'rolling-charge',
+          'drowsy-pollen',
+          'prism-dart',
           'numbing-pulse',
-          'gleam-lance',
-          'steady-breath',
+          'jolt-dash',
+          'echo-burst',
           'arc-lance',
-          'canopy-beam',
           'dawn-ray',
+          'canopy-beam',
           'storm-call',
-          'furnace-breath',
-          'timber-fall',
-          'verdant-siphon',
-          'bracing-stance',
-          'magma-surge',
+          'drone-wave',
           'surge-ram',
+          'bracing-stance',
+          'verdant-siphon',
+          'locust-storm',
           'charged-field',
           'grand-clamour',
-          'forest-fury',
-          'pyre-burst',
-          'tempest-arc',
           'ironbark-ram',
+          'chrysalis-flare',
+          'forest-fury',
+          'overload-crash',
           'zenith-radiance',
-          'titan-press',
+          'tempest-arc',
         ],
         teachable: [
           'beam',
@@ -323,7 +323,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'cinder-flick',
+            moveId: 'glimmer',
           },
           {
             level: 1,
@@ -335,11 +335,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'glimmer',
+            moveId: 'thorn-flick',
           },
           {
             level: 13,
-            moveId: 'thorn-flick',
+            moveId: 'gentle-glow',
           },
           {
             level: 18,
@@ -351,11 +351,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'hold-fast',
+            moveId: 'chitter',
           },
           {
             level: 35,
-            moveId: 'prism-dart',
+            moveId: 'hold-fast',
           },
           {
             level: 42,
@@ -363,31 +363,31 @@ export const FAMILY = defineFamily(
           },
           {
             level: 50,
-            moveId: 'drowsy-pollen',
-          },
-          {
-            level: 58,
             moveId: 'rolling-charge',
           },
           {
+            level: 58,
+            moveId: 'drowsy-pollen',
+          },
+          {
             level: 67,
-            moveId: 'numbing-pulse',
+            moveId: 'prism-dart',
           },
           {
             level: 77,
-            moveId: 'gleam-lance',
+            moveId: 'numbing-pulse',
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'jolt-dash',
           },
           {
             level: 100,
-            moveId: 'arc-lance',
+            moveId: 'echo-burst',
           },
           {
             level: 113,
-            moveId: 'canopy-beam',
+            moveId: 'arc-lance',
           },
           {
             level: 127,
@@ -395,19 +395,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'storm-call',
+            moveId: 'canopy-beam',
           },
           {
             level: 158,
-            moveId: 'furnace-breath',
+            moveId: 'storm-call',
           },
           {
             level: 175,
-            moveId: 'timber-fall',
+            moveId: 'drone-wave',
           },
           {
             level: 193,
-            moveId: 'verdant-siphon',
+            moveId: 'surge-ram',
           },
           {
             level: 212,
@@ -415,11 +415,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'magma-surge',
+            moveId: 'verdant-siphon',
           },
           {
             level: 253,
-            moveId: 'surge-ram',
+            moveId: 'locust-storm',
           },
           {
             level: 275,
@@ -431,19 +431,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 322,
-            moveId: 'forest-fury',
+            moveId: 'ironbark-ram',
           },
           {
             level: 347,
-            moveId: 'pyre-burst',
+            moveId: 'chrysalis-flare',
           },
           {
             level: 373,
-            moveId: 'tempest-arc',
+            moveId: 'forest-fury',
           },
           {
             level: 400,
-            moveId: 'ironbark-ram',
+            moveId: 'overload-crash',
           },
           {
             level: 430,
@@ -451,44 +451,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'tempest-arc',
           },
         ],
         movePlan: [
           'static-hum',
-          'cinder-flick',
+          'glimmer',
           'static-nip',
           'stare-down',
-          'glimmer',
           'thorn-flick',
+          'gentle-glow',
           'leaf-dart',
           'sap-sip',
+          'chitter',
           'hold-fast',
-          'prism-dart',
           'spark-arc',
-          'drowsy-pollen',
           'rolling-charge',
+          'drowsy-pollen',
+          'prism-dart',
           'numbing-pulse',
-          'gleam-lance',
-          'steady-breath',
+          'jolt-dash',
+          'echo-burst',
           'arc-lance',
-          'canopy-beam',
           'dawn-ray',
+          'canopy-beam',
           'storm-call',
-          'furnace-breath',
-          'timber-fall',
-          'verdant-siphon',
-          'bracing-stance',
-          'magma-surge',
+          'drone-wave',
           'surge-ram',
+          'bracing-stance',
+          'verdant-siphon',
+          'locust-storm',
           'charged-field',
           'grand-clamour',
-          'forest-fury',
-          'pyre-burst',
-          'tempest-arc',
           'ironbark-ram',
+          'chrysalis-flare',
+          'forest-fury',
+          'overload-crash',
           'zenith-radiance',
-          'titan-press',
+          'tempest-arc',
         ],
         teachable: [
           'beam',

@@ -103,7 +103,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'dust-spiral',
+            moveId: 'thought-lance',
           },
           {
             level: 29,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'mindfield-weave',
           },
           {
             level: 142,
@@ -155,39 +155,39 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'umbral-wave',
+            moveId: 'mind-spike',
           },
           {
             level: 175,
-            moveId: 'steady-breath',
+            moveId: 'crushing-hug',
           },
           {
             level: 193,
-            moveId: 'bracing-stance',
-          },
-          {
-            level: 212,
             moveId: 'pulsar-burst',
           },
           {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
             level: 232,
-            moveId: 'dark-scheme',
+            moveId: 'clear-mind',
           },
           {
             level: 253,
-            moveId: 'all-in-rush',
-          },
-          {
-            level: 275,
             moveId: 'starfall-rite',
           },
           {
+            level: 275,
+            moveId: 'umbral-wave',
+          },
+          {
             level: 298,
-            moveId: 'core-eruption',
+            moveId: 'grand-clamour',
           },
           {
             level: 322,
-            moveId: 'grand-clamour',
+            moveId: 'nova-collapse',
           },
           {
             level: 347,
@@ -195,19 +195,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'nova-collapse',
-          },
-          {
-            level: 400,
             moveId: 'singularity-crush',
           },
           {
-            level: 430,
+            level: 400,
             moveId: 'midnight-requiem',
           },
           {
-            level: 460,
+            level: 430,
             moveId: 'titan-press',
+          },
+          {
+            level: 460,
+            moveId: 'mind-tempest',
           },
         ],
         movePlan: [
@@ -218,7 +218,7 @@ export const FAMILY = defineFamily(
           'orbit-shift',
           'stare-down',
           'gravity-tug',
-          'dust-spiral',
+          'thought-lance',
           'quick-step',
           'whistling-wind',
           'hold-fast',
@@ -229,22 +229,22 @@ export const FAMILY = defineFamily(
           'rolling-charge',
           'echo-burst',
           'nebula-ray',
-          'bedrock-pulse',
+          'mindfield-weave',
           'bolide-crash',
-          'umbral-wave',
-          'steady-breath',
-          'bracing-stance',
+          'mind-spike',
+          'crushing-hug',
           'pulsar-burst',
-          'dark-scheme',
-          'all-in-rush',
+          'bracing-stance',
+          'clear-mind',
           'starfall-rite',
-          'core-eruption',
+          'umbral-wave',
           'grand-clamour',
-          'jetstream-burst',
           'nova-collapse',
+          'jetstream-burst',
           'singularity-crush',
           'midnight-requiem',
           'titan-press',
+          'mind-tempest',
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'heal', 'sound', 'weather'],
         evolutions: [
@@ -336,7 +336,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'dust-spiral',
+            moveId: 'thought-lance',
           },
           {
             level: 29,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'mindfield-weave',
           },
           {
             level: 142,
@@ -388,39 +388,39 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'umbral-wave',
+            moveId: 'mind-spike',
           },
           {
             level: 175,
-            moveId: 'steady-breath',
+            moveId: 'crushing-hug',
           },
           {
             level: 193,
-            moveId: 'bracing-stance',
-          },
-          {
-            level: 212,
             moveId: 'pulsar-burst',
           },
           {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
             level: 232,
-            moveId: 'dark-scheme',
+            moveId: 'clear-mind',
           },
           {
             level: 253,
-            moveId: 'all-in-rush',
-          },
-          {
-            level: 275,
             moveId: 'starfall-rite',
           },
           {
+            level: 275,
+            moveId: 'umbral-wave',
+          },
+          {
             level: 298,
-            moveId: 'core-eruption',
+            moveId: 'grand-clamour',
           },
           {
             level: 322,
-            moveId: 'grand-clamour',
+            moveId: 'nova-collapse',
           },
           {
             level: 347,
@@ -428,19 +428,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'nova-collapse',
-          },
-          {
-            level: 400,
             moveId: 'singularity-crush',
           },
           {
-            level: 430,
+            level: 400,
             moveId: 'midnight-requiem',
           },
           {
-            level: 460,
+            level: 430,
             moveId: 'titan-press',
+          },
+          {
+            level: 460,
+            moveId: 'mind-tempest',
           },
         ],
         movePlan: [
@@ -451,7 +451,7 @@ export const FAMILY = defineFamily(
           'orbit-shift',
           'stare-down',
           'gravity-tug',
-          'dust-spiral',
+          'thought-lance',
           'quick-step',
           'whistling-wind',
           'hold-fast',
@@ -462,22 +462,22 @@ export const FAMILY = defineFamily(
           'rolling-charge',
           'echo-burst',
           'nebula-ray',
-          'bedrock-pulse',
+          'mindfield-weave',
           'bolide-crash',
-          'umbral-wave',
-          'steady-breath',
-          'bracing-stance',
+          'mind-spike',
+          'crushing-hug',
           'pulsar-burst',
-          'dark-scheme',
-          'all-in-rush',
+          'bracing-stance',
+          'clear-mind',
           'starfall-rite',
-          'core-eruption',
+          'umbral-wave',
           'grand-clamour',
-          'jetstream-burst',
           'nova-collapse',
+          'jetstream-burst',
           'singularity-crush',
           'midnight-requiem',
           'titan-press',
+          'mind-tempest',
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'heal', 'sound', 'weather'],
         evolutions: [
@@ -569,7 +569,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'dust-spiral',
+            moveId: 'thought-lance',
           },
           {
             level: 29,
@@ -613,7 +613,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'mindfield-weave',
           },
           {
             level: 142,
@@ -621,39 +621,39 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'umbral-wave',
+            moveId: 'mind-spike',
           },
           {
             level: 175,
-            moveId: 'steady-breath',
+            moveId: 'crushing-hug',
           },
           {
             level: 193,
-            moveId: 'bracing-stance',
-          },
-          {
-            level: 212,
             moveId: 'pulsar-burst',
           },
           {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
             level: 232,
-            moveId: 'dark-scheme',
+            moveId: 'clear-mind',
           },
           {
             level: 253,
-            moveId: 'all-in-rush',
-          },
-          {
-            level: 275,
             moveId: 'starfall-rite',
           },
           {
+            level: 275,
+            moveId: 'umbral-wave',
+          },
+          {
             level: 298,
-            moveId: 'core-eruption',
+            moveId: 'grand-clamour',
           },
           {
             level: 322,
-            moveId: 'grand-clamour',
+            moveId: 'nova-collapse',
           },
           {
             level: 347,
@@ -661,19 +661,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'nova-collapse',
-          },
-          {
-            level: 400,
             moveId: 'singularity-crush',
           },
           {
-            level: 430,
+            level: 400,
             moveId: 'midnight-requiem',
           },
           {
-            level: 460,
+            level: 430,
             moveId: 'titan-press',
+          },
+          {
+            level: 460,
+            moveId: 'mind-tempest',
           },
         ],
         movePlan: [
@@ -684,7 +684,7 @@ export const FAMILY = defineFamily(
           'orbit-shift',
           'stare-down',
           'gravity-tug',
-          'dust-spiral',
+          'thought-lance',
           'quick-step',
           'whistling-wind',
           'hold-fast',
@@ -695,22 +695,22 @@ export const FAMILY = defineFamily(
           'rolling-charge',
           'echo-burst',
           'nebula-ray',
-          'bedrock-pulse',
+          'mindfield-weave',
           'bolide-crash',
-          'umbral-wave',
-          'steady-breath',
-          'bracing-stance',
+          'mind-spike',
+          'crushing-hug',
           'pulsar-burst',
-          'dark-scheme',
-          'all-in-rush',
+          'bracing-stance',
+          'clear-mind',
           'starfall-rite',
-          'core-eruption',
+          'umbral-wave',
           'grand-clamour',
-          'jetstream-burst',
           'nova-collapse',
+          'jetstream-burst',
           'singularity-crush',
           'midnight-requiem',
           'titan-press',
+          'mind-tempest',
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'heal', 'sound', 'weather'],
         evolutions: [],

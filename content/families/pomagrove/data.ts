@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'gentle-glow',
+            moveId: 'granite-set',
           },
           {
             level: 1,
@@ -94,7 +94,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'cinder-flick',
+            moveId: 'pebble-shot',
           },
           {
             level: 18,
@@ -102,7 +102,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'quick-step',
+            moveId: 'hold-fast',
           },
           {
             level: 29,
@@ -110,7 +110,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'ash-cloud',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -122,43 +122,43 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'rolling-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 67,
-            moveId: 'drowsy-pollen',
-          },
-          {
-            level: 77,
-            moveId: 'gleam-lance',
-          },
-          {
-            level: 88,
             moveId: 'furrow-charge',
           },
           {
+            level: 77,
+            moveId: 'boulder-roll',
+          },
+          {
+            level: 88,
+            moveId: 'drowsy-pollen',
+          },
+          {
             level: 100,
-            moveId: 'silver-mist',
-          },
-          {
-            level: 113,
-            moveId: 'fault-line',
-          },
-          {
-            level: 127,
             moveId: 'crushing-hug',
           },
           {
-            level: 142,
+            level: 113,
             moveId: 'bedrock-pulse',
           },
           {
+            level: 127,
+            moveId: 'ambush-maul',
+          },
+          {
+            level: 142,
+            moveId: 'canopy-beam',
+          },
+          {
             level: 158,
-            moveId: 'timber-fall',
+            moveId: 'fault-line',
           },
           {
             level: 175,
-            moveId: 'radiant-mend',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'lumen-ward',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -194,7 +194,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'daystar-smite',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -202,7 +202,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'kiln-crash',
+            moveId: 'landslip-barrage',
           },
           {
             level: 460,
@@ -211,38 +211,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'thorn-flick',
-          'gentle-glow',
+          'granite-set',
           'mud-fling',
           'shoulder-bump',
           'dig-in',
-          'cinder-flick',
+          'pebble-shot',
           'clod-hurl',
-          'quick-step',
+          'hold-fast',
           'dust-spiral',
-          'ash-cloud',
+          'cheap-shot',
           'leaf-dart',
           'bramble-swipe',
-          'rolling-charge',
-          'drowsy-pollen',
-          'gleam-lance',
+          'steady-breath',
           'furrow-charge',
-          'silver-mist',
-          'fault-line',
+          'boulder-roll',
+          'drowsy-pollen',
           'crushing-hug',
           'bedrock-pulse',
-          'timber-fall',
-          'radiant-mend',
+          'ambush-maul',
+          'canopy-beam',
+          'fault-line',
+          'goad',
           'jagged-ground',
           'all-in-rush',
           'tremor-stomp',
-          'lumen-ward',
+          'dark-scheme',
           'verdant-siphon',
           'titan-press',
           'ironbark-ram',
           'core-eruption',
-          'daystar-smite',
+          'grim-reckoning',
           'wildwood-rite',
-          'kiln-crash',
+          'landslip-barrage',
           'tectonic-crush',
         ],
         teachable: [

@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'granite-set',
           },
           {
             level: 1,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -127,19 +127,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rain-chant',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
-          },
-          {
-            level: 88,
             moveId: 'breaker-slam',
           },
           {
+            level: 88,
+            moveId: 'rain-chant',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crag-crash',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'quicksand-trap',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'landslip-barrage',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -212,7 +212,7 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'rivet-tap',
-          'dig-in',
+          'granite-set',
           'spray-shot',
           'shoulder-bump',
           'burnish',
@@ -220,28 +220,28 @@ export const FAMILY = defineFamily(
           'current-ram',
           'hold-fast',
           'chime-pulse',
-          'clod-hurl',
+          'cheap-shot',
           'gear-grind',
           'plate-up',
           'rolling-charge',
-          'rain-chant',
-          'boulder-roll',
+          'gloom-pulse',
           'breaker-slam',
-          'echo-burst',
+          'rain-chant',
+          'crushing-hug',
           'deluge-beam',
-          'crag-crash',
+          'ambush-maul',
           'forge-hammer',
           'magnetic-lance',
-          'quicksand-trap',
+          'goad',
           'bulwark-plating',
           'all-in-rush',
           'piston-drive',
-          'jagged-ground',
+          'dark-scheme',
           'riptide-rush',
           'grand-clamour',
           'anvil-drop',
           'abyss-geyser',
-          'landslip-barrage',
+          'grim-reckoning',
           'tidal-mend',
           'titan-press',
           'maelstrom-crush',
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'granite-set',
           },
           {
             level: 1,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -360,19 +360,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rain-chant',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
-          },
-          {
-            level: 88,
             moveId: 'breaker-slam',
           },
           {
+            level: 88,
+            moveId: 'rain-chant',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crag-crash',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'quicksand-trap',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'landslip-barrage',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -445,7 +445,7 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'rivet-tap',
-          'dig-in',
+          'granite-set',
           'spray-shot',
           'shoulder-bump',
           'burnish',
@@ -453,28 +453,28 @@ export const FAMILY = defineFamily(
           'current-ram',
           'hold-fast',
           'chime-pulse',
-          'clod-hurl',
+          'cheap-shot',
           'gear-grind',
           'plate-up',
           'rolling-charge',
-          'rain-chant',
-          'boulder-roll',
+          'gloom-pulse',
           'breaker-slam',
-          'echo-burst',
+          'rain-chant',
+          'crushing-hug',
           'deluge-beam',
-          'crag-crash',
+          'ambush-maul',
           'forge-hammer',
           'magnetic-lance',
-          'quicksand-trap',
+          'goad',
           'bulwark-plating',
           'all-in-rush',
           'piston-drive',
-          'jagged-ground',
+          'dark-scheme',
           'riptide-rush',
           'grand-clamour',
           'anvil-drop',
           'abyss-geyser',
-          'landslip-barrage',
+          'grim-reckoning',
           'tidal-mend',
           'titan-press',
           'maelstrom-crush',
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'granite-set',
           },
           {
             level: 1,
@@ -577,7 +577,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -593,19 +593,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rain-chant',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
-          },
-          {
-            level: 88,
             moveId: 'breaker-slam',
           },
           {
+            level: 88,
+            moveId: 'rain-chant',
+          },
+          {
             level: 100,
-            moveId: 'echo-burst',
+            moveId: 'crushing-hug',
           },
           {
             level: 113,
@@ -613,7 +613,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crag-crash',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -625,7 +625,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'quicksand-trap',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -641,7 +641,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -661,7 +661,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'landslip-barrage',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -678,7 +678,7 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'rivet-tap',
-          'dig-in',
+          'granite-set',
           'spray-shot',
           'shoulder-bump',
           'burnish',
@@ -686,28 +686,28 @@ export const FAMILY = defineFamily(
           'current-ram',
           'hold-fast',
           'chime-pulse',
-          'clod-hurl',
+          'cheap-shot',
           'gear-grind',
           'plate-up',
           'rolling-charge',
-          'rain-chant',
-          'boulder-roll',
+          'gloom-pulse',
           'breaker-slam',
-          'echo-burst',
+          'rain-chant',
+          'crushing-hug',
           'deluge-beam',
-          'crag-crash',
+          'ambush-maul',
           'forge-hammer',
           'magnetic-lance',
-          'quicksand-trap',
+          'goad',
           'bulwark-plating',
           'all-in-rush',
           'piston-drive',
-          'jagged-ground',
+          'dark-scheme',
           'riptide-rush',
           'grand-clamour',
           'anvil-drop',
           'abyss-geyser',
-          'landslip-barrage',
+          'grim-reckoning',
           'tidal-mend',
           'titan-press',
           'maelstrom-crush',

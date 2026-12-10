@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -111,11 +111,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'dust-spiral',
+            moveId: 'sap-sip',
           },
           {
             level: 42,
-            moveId: 'sap-sip',
+            moveId: 'whistling-wind',
           },
           {
             level: 50,
@@ -127,11 +127,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'radiant-mend',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'radiant-mend',
           },
           {
             level: 88,
@@ -147,19 +147,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'soul-siphon',
           },
           {
             level: 142,
-            moveId: 'dawn-ray',
-          },
-          {
-            level: 158,
             moveId: 'silver-mist',
           },
           {
+            level: 158,
+            moveId: 'dawn-ray',
+          },
+          {
             level: 175,
-            moveId: 'soul-siphon',
+            moveId: 'wraith-raid',
           },
           {
             level: 193,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'daystar-smite',
           },
           {
             level: 373,
-            moveId: 'daystar-smite',
+            moveId: 'jetstream-burst',
           },
           {
             level: 400,
@@ -212,27 +212,27 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'glimmer',
-          'dig-in',
+          'buffeting-wind',
           'thorn-flick',
           'stare-down',
-          'mud-fling',
+          'breeze-cut',
           'gentle-glow',
           'leaf-dart',
           'prism-dart',
           'quick-step',
-          'dust-spiral',
           'sap-sip',
+          'whistling-wind',
           'drowsy-pollen',
           'rolling-charge',
+          'gale-slice',
           'radiant-mend',
-          'furrow-charge',
           'gleam-lance',
           'echo-burst',
           'canopy-beam',
-          'bedrock-pulse',
-          'dawn-ray',
-          'silver-mist',
           'soul-siphon',
+          'silver-mist',
+          'dawn-ray',
+          'wraith-raid',
           'lumen-ward',
           'bracing-stance',
           'verdant-siphon',
@@ -240,8 +240,8 @@ export const FAMILY = defineFamily(
           'radiant-rush',
           'grand-clamour',
           'forest-fury',
-          'core-eruption',
           'daystar-smite',
+          'jetstream-burst',
           'wildwood-rite',
           'wailing-tide',
           'zenith-radiance',
@@ -323,7 +323,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -335,7 +335,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -355,11 +355,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'dust-spiral',
+            moveId: 'sap-sip',
           },
           {
             level: 42,
-            moveId: 'sap-sip',
+            moveId: 'whistling-wind',
           },
           {
             level: 50,
@@ -371,11 +371,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'radiant-mend',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'radiant-mend',
           },
           {
             level: 88,
@@ -391,19 +391,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'soul-siphon',
           },
           {
             level: 142,
-            moveId: 'dawn-ray',
-          },
-          {
-            level: 158,
             moveId: 'silver-mist',
           },
           {
+            level: 158,
+            moveId: 'dawn-ray',
+          },
+          {
             level: 175,
-            moveId: 'soul-siphon',
+            moveId: 'talon-dive',
           },
           {
             level: 193,
@@ -435,11 +435,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'daystar-smite',
           },
           {
             level: 373,
-            moveId: 'daystar-smite',
+            moveId: 'jetstream-burst',
           },
           {
             level: 400,
@@ -456,27 +456,27 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'glimmer',
-          'dig-in',
+          'buffeting-wind',
           'thorn-flick',
           'stare-down',
-          'mud-fling',
+          'breeze-cut',
           'gentle-glow',
           'leaf-dart',
           'prism-dart',
           'quick-step',
-          'dust-spiral',
           'sap-sip',
+          'whistling-wind',
           'drowsy-pollen',
           'rolling-charge',
+          'gale-slice',
           'radiant-mend',
-          'furrow-charge',
           'gleam-lance',
           'echo-burst',
           'canopy-beam',
-          'bedrock-pulse',
-          'dawn-ray',
-          'silver-mist',
           'soul-siphon',
+          'silver-mist',
+          'dawn-ray',
+          'talon-dive',
           'lumen-ward',
           'bracing-stance',
           'verdant-siphon',
@@ -484,8 +484,8 @@ export const FAMILY = defineFamily(
           'radiant-rush',
           'grand-clamour',
           'forest-fury',
-          'core-eruption',
           'daystar-smite',
+          'jetstream-burst',
           'wildwood-rite',
           'wailing-tide',
           'zenith-radiance',
@@ -578,7 +578,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -590,7 +590,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -610,11 +610,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'dust-spiral',
+            moveId: 'sap-sip',
           },
           {
             level: 42,
-            moveId: 'sap-sip',
+            moveId: 'whistling-wind',
           },
           {
             level: 50,
@@ -626,11 +626,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'radiant-mend',
+            moveId: 'gale-slice',
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'radiant-mend',
           },
           {
             level: 88,
@@ -646,19 +646,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'soul-siphon',
           },
           {
             level: 142,
-            moveId: 'dawn-ray',
-          },
-          {
-            level: 158,
             moveId: 'silver-mist',
           },
           {
+            level: 158,
+            moveId: 'dawn-ray',
+          },
+          {
             level: 175,
-            moveId: 'soul-siphon',
+            moveId: 'talon-dive',
           },
           {
             level: 193,
@@ -690,11 +690,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'daystar-smite',
           },
           {
             level: 373,
-            moveId: 'daystar-smite',
+            moveId: 'jetstream-burst',
           },
           {
             level: 400,
@@ -711,27 +711,27 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'glimmer',
-          'dig-in',
+          'buffeting-wind',
           'thorn-flick',
           'stare-down',
-          'mud-fling',
+          'breeze-cut',
           'gentle-glow',
           'leaf-dart',
           'prism-dart',
           'quick-step',
-          'dust-spiral',
           'sap-sip',
+          'whistling-wind',
           'drowsy-pollen',
           'rolling-charge',
+          'gale-slice',
           'radiant-mend',
-          'furrow-charge',
           'gleam-lance',
           'echo-burst',
           'canopy-beam',
-          'bedrock-pulse',
-          'dawn-ray',
-          'silver-mist',
           'soul-siphon',
+          'silver-mist',
+          'dawn-ray',
+          'talon-dive',
           'lumen-ward',
           'bracing-stance',
           'verdant-siphon',
@@ -739,8 +739,8 @@ export const FAMILY = defineFamily(
           'radiant-rush',
           'grand-clamour',
           'forest-fury',
-          'core-eruption',
           'daystar-smite',
+          'jetstream-burst',
           'wildwood-rite',
           'wailing-tide',
           'zenith-radiance',
@@ -817,7 +817,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'glimmer',
+            moveId: 'stardust-flick',
           },
           {
             level: 1,
@@ -845,11 +845,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'leaf-dart',
+            moveId: 'gravity-tug',
           },
           {
             level: 35,
-            moveId: 'prism-dart',
+            moveId: 'leaf-dart',
           },
           {
             level: 42,
@@ -873,7 +873,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'gleam-lance',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 100,
@@ -893,11 +893,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'dawn-ray',
+            moveId: 'nebula-ray',
           },
           {
             level: 175,
-            moveId: 'silver-mist',
+            moveId: 'crushing-hug',
           },
           {
             level: 193,
@@ -909,15 +909,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'bracing-stance',
+            moveId: 'pulsar-burst',
           },
           {
             level: 253,
-            moveId: 'verdant-siphon',
+            moveId: 'bracing-stance',
           },
           {
             level: 275,
-            moveId: 'all-in-rush',
+            moveId: 'verdant-siphon',
           },
           {
             level: 298,
@@ -937,7 +937,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'zenith-radiance',
+            moveId: 'nova-collapse',
           },
           {
             level: 430,
@@ -945,44 +945,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'lumen-ward',
+            moveId: 'starfall-rite',
           },
         ],
         movePlan: [
           'eerie-whisper',
-          'glimmer',
+          'stardust-flick',
           'spectral-tap',
           'stare-down',
           'thorn-flick',
           'shoulder-bump',
           'wisp-bolt',
           'fade-out',
+          'gravity-tug',
           'leaf-dart',
-          'prism-dart',
           'hold-fast',
           'lingering-dread',
           'sap-sip',
           'rolling-charge',
           'steady-breath',
-          'gleam-lance',
+          'ecliptic-swing',
           'soul-siphon',
           'wraith-raid',
           'echo-burst',
           'canopy-beam',
-          'dawn-ray',
-          'silver-mist',
+          'nebula-ray',
+          'crushing-hug',
           'phantom-surge',
           'hollowing-gaze',
+          'pulsar-burst',
           'bracing-stance',
           'verdant-siphon',
-          'all-in-rush',
           'wailing-tide',
           'spectre-crash',
           'grand-clamour',
           'forest-fury',
-          'zenith-radiance',
+          'nova-collapse',
           'titan-press',
-          'lumen-ward',
+          'starfall-rite',
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'drain', 'guard', 'powder', 'sound', 'weather'],
         evolutions: [],

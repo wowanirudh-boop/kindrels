@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'gentle-glow',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'sly-nip',
+            moveId: 'pebble-shot',
           },
           {
             level: 18,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'cheap-shot',
+            moveId: 'rubble-toss',
           },
           {
             level: 42,
@@ -127,7 +127,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'gleam-lance',
+            moveId: 'boulder-roll',
           },
           {
             level: 77,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'dawn-ray',
+            moveId: 'crystal-ray',
           },
           {
             level: 142,
@@ -155,7 +155,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'silver-mist',
+            moveId: 'crag-crash',
           },
           {
             level: 175,
@@ -167,7 +167,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'all-in-rush',
+            moveId: 'bracing-stance',
           },
           {
             level: 232,
@@ -175,76 +175,76 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'eclipse-rend',
+            moveId: 'monolith-drop',
           },
           {
             level: 275,
-            moveId: 'wildwood-rite',
+            moveId: 'all-in-rush',
           },
           {
             level: 298,
-            moveId: 'titan-press',
-          },
-          {
-            level: 322,
             moveId: 'ironbark-ram',
           },
           {
-            level: 347,
-            moveId: 'daystar-smite',
-          },
-          {
-            level: 373,
+            level: 322,
             moveId: 'maelstrom-crush',
           },
           {
-            level: 400,
+            level: 347,
             moveId: 'abyss-geyser',
           },
           {
+            level: 373,
+            moveId: 'landslip-barrage',
+          },
+          {
+            level: 400,
+            moveId: 'wildwood-rite',
+          },
+          {
             level: 430,
-            moveId: 'grim-reckoning',
+            moveId: 'titan-press',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'forest-fury',
           },
         ],
         movePlan: [
           'thorn-flick',
-          'gentle-glow',
+          'buffeting-wind',
           'spray-shot',
           'shoulder-bump',
           'sticky-sap',
-          'sly-nip',
+          'pebble-shot',
           'current-ram',
           'hold-fast',
           'leaf-dart',
-          'cheap-shot',
+          'rubble-toss',
           'sap-sip',
           'breaker-slam',
           'steady-breath',
-          'gleam-lance',
+          'boulder-roll',
           'drowsy-pollen',
           'rain-chant',
           'crushing-hug',
           'timber-fall',
-          'dawn-ray',
+          'crystal-ray',
           'canopy-beam',
-          'silver-mist',
+          'crag-crash',
           'deluge-beam',
           'riptide-rush',
-          'all-in-rush',
+          'bracing-stance',
           'tidal-mend',
-          'eclipse-rend',
-          'wildwood-rite',
-          'titan-press',
+          'monolith-drop',
+          'all-in-rush',
           'ironbark-ram',
-          'daystar-smite',
           'maelstrom-crush',
           'abyss-geyser',
-          'grim-reckoning',
-          'grand-clamour',
+          'landslip-barrage',
+          'wildwood-rite',
+          'titan-press',
+          'forest-fury',
         ],
         teachable: [
           'bite',
@@ -323,7 +323,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'gentle-glow',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -339,7 +339,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'sly-nip',
+            moveId: 'pebble-shot',
           },
           {
             level: 18,
@@ -355,7 +355,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'cheap-shot',
+            moveId: 'rubble-toss',
           },
           {
             level: 42,
@@ -371,7 +371,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'gleam-lance',
+            moveId: 'boulder-roll',
           },
           {
             level: 77,
@@ -391,7 +391,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'dawn-ray',
+            moveId: 'crystal-ray',
           },
           {
             level: 142,
@@ -399,7 +399,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'silver-mist',
+            moveId: 'crag-crash',
           },
           {
             level: 175,
@@ -411,7 +411,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'all-in-rush',
+            moveId: 'bracing-stance',
           },
           {
             level: 232,
@@ -419,76 +419,76 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'eclipse-rend',
+            moveId: 'monolith-drop',
           },
           {
             level: 275,
-            moveId: 'wildwood-rite',
+            moveId: 'all-in-rush',
           },
           {
             level: 298,
-            moveId: 'titan-press',
-          },
-          {
-            level: 322,
             moveId: 'ironbark-ram',
           },
           {
-            level: 347,
-            moveId: 'daystar-smite',
-          },
-          {
-            level: 373,
+            level: 322,
             moveId: 'maelstrom-crush',
           },
           {
-            level: 400,
+            level: 347,
             moveId: 'abyss-geyser',
           },
           {
+            level: 373,
+            moveId: 'landslip-barrage',
+          },
+          {
+            level: 400,
+            moveId: 'wildwood-rite',
+          },
+          {
             level: 430,
-            moveId: 'grim-reckoning',
+            moveId: 'titan-press',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'forest-fury',
           },
         ],
         movePlan: [
           'thorn-flick',
-          'gentle-glow',
+          'buffeting-wind',
           'spray-shot',
           'shoulder-bump',
           'sticky-sap',
-          'sly-nip',
+          'pebble-shot',
           'current-ram',
           'hold-fast',
           'leaf-dart',
-          'cheap-shot',
+          'rubble-toss',
           'sap-sip',
           'breaker-slam',
           'steady-breath',
-          'gleam-lance',
+          'boulder-roll',
           'drowsy-pollen',
           'rain-chant',
           'crushing-hug',
           'timber-fall',
-          'dawn-ray',
+          'crystal-ray',
           'canopy-beam',
-          'silver-mist',
+          'crag-crash',
           'deluge-beam',
           'riptide-rush',
-          'all-in-rush',
+          'bracing-stance',
           'tidal-mend',
-          'eclipse-rend',
-          'wildwood-rite',
-          'titan-press',
+          'monolith-drop',
+          'all-in-rush',
           'ironbark-ram',
-          'daystar-smite',
           'maelstrom-crush',
           'abyss-geyser',
-          'grim-reckoning',
-          'grand-clamour',
+          'landslip-barrage',
+          'wildwood-rite',
+          'titan-press',
+          'forest-fury',
         ],
         teachable: [
           'bite',

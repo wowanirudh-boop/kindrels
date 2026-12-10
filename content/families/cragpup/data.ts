@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'glimmer',
+            moveId: 'rivet-tap',
           },
           {
             level: 13,
@@ -99,15 +99,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'rubble-toss',
-          },
-          {
-            level: 23,
             moveId: 'geode-glint',
           },
           {
+            level: 23,
+            moveId: 'rubble-toss',
+          },
+          {
             level: 29,
-            moveId: 'gear-grind',
+            moveId: 'chime-pulse',
           },
           {
             level: 35,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'halo-strike',
+            moveId: 'cheap-shot',
           },
           {
             level: 50,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'alloy-lash',
+            moveId: 'gloom-pulse',
           },
           {
             level: 88,
@@ -139,27 +139,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 100,
-            moveId: 'crystal-ray',
-          },
-          {
-            level: 113,
             moveId: 'crag-crash',
           },
           {
+            level: 113,
+            moveId: 'crystal-ray',
+          },
+          {
             level: 127,
-            moveId: 'dawn-ray',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
-            moveId: 'silver-mist',
-          },
-          {
-            level: 158,
             moveId: 'crushing-hug',
           },
           {
-            level: 175,
+            level: 158,
             moveId: 'magnetic-lance',
+          },
+          {
+            level: 175,
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -203,11 +203,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'daystar-smite',
+            moveId: 'grim-reckoning',
           },
           {
             level: 460,
-            moveId: 'zenith-radiance',
+            moveId: 'midnight-requiem',
           },
         ],
         movePlan: [
@@ -215,24 +215,24 @@ export const FAMILY = defineFamily(
           'burnish',
           'shoulder-bump',
           'granite-set',
-          'glimmer',
+          'rivet-tap',
           'stare-down',
-          'rubble-toss',
           'geode-glint',
-          'gear-grind',
+          'rubble-toss',
+          'chime-pulse',
           'quick-step',
-          'halo-strike',
+          'cheap-shot',
           'shard-scatter',
           'boulder-roll',
           'steady-breath',
-          'alloy-lash',
+          'gloom-pulse',
           'rolling-charge',
-          'crystal-ray',
           'crag-crash',
-          'dawn-ray',
-          'silver-mist',
+          'crystal-ray',
+          'ambush-maul',
           'crushing-hug',
           'magnetic-lance',
+          'goad',
           'sand-call',
           'monolith-drop',
           'all-in-rush',
@@ -243,8 +243,8 @@ export const FAMILY = defineFamily(
           'titan-press',
           'anvil-drop',
           'grand-clamour',
-          'daystar-smite',
-          'zenith-radiance',
+          'grim-reckoning',
+          'midnight-requiem',
         ],
         teachable: ['bite', 'contact', 'guard', 'hazard', 'sound', 'weather'],
         evolutions: [
@@ -267,9 +267,9 @@ export const FAMILY = defineFamily(
         base: {
           hp: 97,
           atk: 91,
-          def: 125,
+          def: 126,
           spa: 74,
-          spd: 75,
+          spd: 74,
           spe: 71,
         },
         anatomy: ['fins', 'jaws', 'tail', 'claws'],
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'glimmer',
+            moveId: 'rivet-tap',
           },
           {
             level: 13,
@@ -332,15 +332,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'rubble-toss',
-          },
-          {
-            level: 23,
             moveId: 'geode-glint',
           },
           {
+            level: 23,
+            moveId: 'rubble-toss',
+          },
+          {
             level: 29,
-            moveId: 'gear-grind',
+            moveId: 'chime-pulse',
           },
           {
             level: 35,
@@ -348,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'halo-strike',
+            moveId: 'cheap-shot',
           },
           {
             level: 50,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'alloy-lash',
+            moveId: 'gloom-pulse',
           },
           {
             level: 88,
@@ -372,27 +372,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 100,
-            moveId: 'crystal-ray',
-          },
-          {
-            level: 113,
             moveId: 'crag-crash',
           },
           {
+            level: 113,
+            moveId: 'crystal-ray',
+          },
+          {
             level: 127,
-            moveId: 'dawn-ray',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
-            moveId: 'silver-mist',
-          },
-          {
-            level: 158,
             moveId: 'crushing-hug',
           },
           {
-            level: 175,
+            level: 158,
             moveId: 'magnetic-lance',
+          },
+          {
+            level: 175,
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -436,11 +436,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'daystar-smite',
+            moveId: 'grim-reckoning',
           },
           {
             level: 460,
-            moveId: 'zenith-radiance',
+            moveId: 'midnight-requiem',
           },
         ],
         movePlan: [
@@ -448,24 +448,24 @@ export const FAMILY = defineFamily(
           'burnish',
           'shoulder-bump',
           'granite-set',
-          'glimmer',
+          'rivet-tap',
           'stare-down',
-          'rubble-toss',
           'geode-glint',
-          'gear-grind',
+          'rubble-toss',
+          'chime-pulse',
           'quick-step',
-          'halo-strike',
+          'cheap-shot',
           'shard-scatter',
           'boulder-roll',
           'steady-breath',
-          'alloy-lash',
+          'gloom-pulse',
           'rolling-charge',
-          'crystal-ray',
           'crag-crash',
-          'dawn-ray',
-          'silver-mist',
+          'crystal-ray',
+          'ambush-maul',
           'crushing-hug',
           'magnetic-lance',
+          'goad',
           'sand-call',
           'monolith-drop',
           'all-in-rush',
@@ -476,8 +476,8 @@ export const FAMILY = defineFamily(
           'titan-press',
           'anvil-drop',
           'grand-clamour',
-          'daystar-smite',
-          'zenith-radiance',
+          'grim-reckoning',
+          'midnight-requiem',
         ],
         teachable: ['bite', 'contact', 'guard', 'hazard', 'sound', 'weather'],
         evolutions: [],

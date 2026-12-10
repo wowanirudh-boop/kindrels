@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 35,
@@ -115,27 +115,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'dust-spiral',
+            moveId: 'clod-hurl',
           },
           {
             level: 50,
-            moveId: 'boulder-roll',
-          },
-          {
-            level: 58,
             moveId: 'shard-scatter',
           },
           {
+            level: 58,
+            moveId: 'boulder-roll',
+          },
+          {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
-            moveId: 'drowsy-pollen',
+            moveId: 'gloom-pulse',
           },
           {
             level: 88,
-            moveId: 'furrow-charge',
+            moveId: 'rolling-charge',
           },
           {
             level: 100,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crushing-hug',
+            moveId: 'fault-line',
           },
           {
             level: 142,
@@ -155,11 +155,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'steady-breath',
+            moveId: 'crushing-hug',
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'ironbark-ram',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -207,7 +207,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'forest-fury',
+            moveId: 'midnight-requiem',
           },
         ],
         movePlan: [
@@ -219,32 +219,32 @@ export const FAMILY = defineFamily(
           'stare-down',
           'rubble-toss',
           'geode-glint',
-          'clod-hurl',
+          'cheap-shot',
           'quick-step',
-          'dust-spiral',
-          'boulder-roll',
+          'clod-hurl',
           'shard-scatter',
+          'boulder-roll',
+          'steady-breath',
+          'gloom-pulse',
           'rolling-charge',
-          'drowsy-pollen',
-          'furrow-charge',
           'crag-crash',
           'crystal-ray',
-          'crushing-hug',
-          'bedrock-pulse',
-          'steady-breath',
           'fault-line',
+          'bedrock-pulse',
+          'crushing-hug',
+          'goad',
           'sand-call',
           'monolith-drop',
           'all-in-rush',
-          'jagged-ground',
+          'dark-scheme',
           'bracing-stance',
           'landslip-barrage',
           'core-eruption',
           'titan-press',
-          'ironbark-ram',
+          'grim-reckoning',
           'grand-clamour',
           'tectonic-crush',
-          'forest-fury',
+          'midnight-requiem',
         ],
         teachable: ['contact', 'guard', 'hazard', 'recoil', 'weather'],
         evolutions: [
@@ -340,7 +340,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 35,
@@ -348,27 +348,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'dust-spiral',
+            moveId: 'clod-hurl',
           },
           {
             level: 50,
-            moveId: 'boulder-roll',
-          },
-          {
-            level: 58,
             moveId: 'shard-scatter',
           },
           {
+            level: 58,
+            moveId: 'boulder-roll',
+          },
+          {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
-            moveId: 'drowsy-pollen',
+            moveId: 'gloom-pulse',
           },
           {
             level: 88,
-            moveId: 'furrow-charge',
+            moveId: 'rolling-charge',
           },
           {
             level: 100,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crushing-hug',
+            moveId: 'fault-line',
           },
           {
             level: 142,
@@ -388,11 +388,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'steady-breath',
+            moveId: 'crushing-hug',
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'ironbark-ram',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -440,7 +440,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'forest-fury',
+            moveId: 'midnight-requiem',
           },
         ],
         movePlan: [
@@ -452,32 +452,32 @@ export const FAMILY = defineFamily(
           'stare-down',
           'rubble-toss',
           'geode-glint',
-          'clod-hurl',
+          'cheap-shot',
           'quick-step',
-          'dust-spiral',
-          'boulder-roll',
+          'clod-hurl',
           'shard-scatter',
+          'boulder-roll',
+          'steady-breath',
+          'gloom-pulse',
           'rolling-charge',
-          'drowsy-pollen',
-          'furrow-charge',
           'crag-crash',
           'crystal-ray',
-          'crushing-hug',
-          'bedrock-pulse',
-          'steady-breath',
           'fault-line',
+          'bedrock-pulse',
+          'crushing-hug',
+          'goad',
           'sand-call',
           'monolith-drop',
           'all-in-rush',
-          'jagged-ground',
+          'dark-scheme',
           'bracing-stance',
           'landslip-barrage',
           'core-eruption',
           'titan-press',
-          'ironbark-ram',
+          'grim-reckoning',
           'grand-clamour',
           'tectonic-crush',
-          'forest-fury',
+          'midnight-requiem',
         ],
         teachable: ['contact', 'guard', 'hazard', 'recoil', 'weather'],
         evolutions: [
@@ -573,7 +573,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'cheap-shot',
           },
           {
             level: 35,
@@ -581,27 +581,27 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'dust-spiral',
+            moveId: 'clod-hurl',
           },
           {
             level: 50,
-            moveId: 'boulder-roll',
-          },
-          {
-            level: 58,
             moveId: 'shard-scatter',
           },
           {
+            level: 58,
+            moveId: 'boulder-roll',
+          },
+          {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
-            moveId: 'drowsy-pollen',
+            moveId: 'gloom-pulse',
           },
           {
             level: 88,
-            moveId: 'furrow-charge',
+            moveId: 'rolling-charge',
           },
           {
             level: 100,
@@ -613,7 +613,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crushing-hug',
+            moveId: 'fault-line',
           },
           {
             level: 142,
@@ -621,11 +621,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'steady-breath',
+            moveId: 'crushing-hug',
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'goad',
           },
           {
             level: 193,
@@ -641,7 +641,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -661,7 +661,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'ironbark-ram',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -673,7 +673,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'forest-fury',
+            moveId: 'midnight-requiem',
           },
         ],
         movePlan: [
@@ -685,32 +685,32 @@ export const FAMILY = defineFamily(
           'stare-down',
           'rubble-toss',
           'geode-glint',
-          'clod-hurl',
+          'cheap-shot',
           'quick-step',
-          'dust-spiral',
-          'boulder-roll',
+          'clod-hurl',
           'shard-scatter',
+          'boulder-roll',
+          'steady-breath',
+          'gloom-pulse',
           'rolling-charge',
-          'drowsy-pollen',
-          'furrow-charge',
           'crag-crash',
           'crystal-ray',
-          'crushing-hug',
-          'bedrock-pulse',
-          'steady-breath',
           'fault-line',
+          'bedrock-pulse',
+          'crushing-hug',
+          'goad',
           'sand-call',
           'monolith-drop',
           'all-in-rush',
-          'jagged-ground',
+          'dark-scheme',
           'bracing-stance',
           'landslip-barrage',
           'core-eruption',
           'titan-press',
-          'ironbark-ram',
+          'grim-reckoning',
           'grand-clamour',
           'tectonic-crush',
-          'forest-fury',
+          'midnight-requiem',
         ],
         teachable: ['contact', 'guard', 'hazard', 'recoil', 'weather'],
         evolutions: [],

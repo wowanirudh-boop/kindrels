@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'buffeting-wind',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'sweep-kick',
           },
           {
             level: 35,
@@ -147,15 +147,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'guard-breaker',
           },
           {
             level: 142,
-            moveId: 'bedrock-pulse',
+            moveId: 'crushing-hug',
           },
           {
             level: 158,
-            moveId: 'crushing-hug',
+            moveId: 'vortex-lance',
           },
           {
             level: 175,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'tectonic-crush',
+            moveId: 'vanguard-smash',
           },
           {
             level: 373,
@@ -199,7 +199,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'core-eruption',
+            moveId: 'jetstream-burst',
           },
           {
             level: 430,
@@ -212,14 +212,14 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'rivet-tap',
-          'buffeting-wind',
+          'battle-cry',
           'shoulder-bump',
           'burnish',
           'breeze-cut',
           'stare-down',
           'gear-grind',
           'chime-pulse',
-          'clod-hurl',
+          'sweep-kick',
           'quick-step',
           'swoop',
           'plate-up',
@@ -229,9 +229,9 @@ export const FAMILY = defineFamily(
           'rolling-charge',
           'forge-hammer',
           'magnetic-lance',
-          'fault-line',
-          'bedrock-pulse',
+          'guard-breaker',
           'crushing-hug',
+          'vortex-lance',
           'favouring-wind',
           'bulwark-plating',
           'piston-drive',
@@ -240,9 +240,9 @@ export const FAMILY = defineFamily(
           'bracing-stance',
           'anvil-drop',
           'coilgun-blast',
-          'tectonic-crush',
+          'vanguard-smash',
           'titan-press',
-          'core-eruption',
+          'jetstream-burst',
           'zenith-plunge',
           'grand-clamour',
         ],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'buffeting-wind',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -340,7 +340,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'sweep-kick',
           },
           {
             level: 35,
@@ -380,15 +380,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'guard-breaker',
           },
           {
             level: 142,
-            moveId: 'bedrock-pulse',
+            moveId: 'crushing-hug',
           },
           {
             level: 158,
-            moveId: 'crushing-hug',
+            moveId: 'vortex-lance',
           },
           {
             level: 175,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'tectonic-crush',
+            moveId: 'vanguard-smash',
           },
           {
             level: 373,
@@ -432,7 +432,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'core-eruption',
+            moveId: 'jetstream-burst',
           },
           {
             level: 430,
@@ -445,14 +445,14 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'rivet-tap',
-          'buffeting-wind',
+          'battle-cry',
           'shoulder-bump',
           'burnish',
           'breeze-cut',
           'stare-down',
           'gear-grind',
           'chime-pulse',
-          'clod-hurl',
+          'sweep-kick',
           'quick-step',
           'swoop',
           'plate-up',
@@ -462,9 +462,9 @@ export const FAMILY = defineFamily(
           'rolling-charge',
           'forge-hammer',
           'magnetic-lance',
-          'fault-line',
-          'bedrock-pulse',
+          'guard-breaker',
           'crushing-hug',
+          'vortex-lance',
           'favouring-wind',
           'bulwark-plating',
           'piston-drive',
@@ -473,9 +473,9 @@ export const FAMILY = defineFamily(
           'bracing-stance',
           'anvil-drop',
           'coilgun-blast',
-          'tectonic-crush',
+          'vanguard-smash',
           'titan-press',
-          'core-eruption',
+          'jetstream-burst',
           'zenith-plunge',
           'grand-clamour',
         ],

@@ -34,10 +34,10 @@ export const FAMILY = defineFamily(
         base: {
           hp: 72,
           atk: 115,
-          def: 69,
-          spa: 106,
-          spd: 70,
-          spe: 89,
+          def: 68,
+          spa: 107,
+          spd: 69,
+          spe: 90,
         },
         anatomy: ['legs', 'tail', 'jaws', 'claws'],
         captureResistance: 55,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'granite-set',
+            moveId: 'gentle-glow',
           },
           {
             level: 13,
@@ -106,7 +106,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'rubble-toss',
+            moveId: 'halo-strike',
           },
           {
             level: 35,
@@ -114,19 +114,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'geode-glint',
+            moveId: 'rubble-toss',
           },
           {
             level: 50,
-            moveId: 'ecliptic-swing',
-          },
-          {
-            level: 58,
             moveId: 'star-alignment',
           },
           {
+            level: 58,
+            moveId: 'ecliptic-swing',
+          },
+          {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 77,
@@ -134,23 +134,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'steady-breath',
+            moveId: 'rolling-charge',
           },
           {
             level: 100,
-            moveId: 'bolide-crash',
-          },
-          {
-            level: 113,
             moveId: 'nebula-ray',
           },
           {
+            level: 113,
+            moveId: 'bolide-crash',
+          },
+          {
             level: 127,
-            moveId: 'crag-crash',
+            moveId: 'crystal-ray',
           },
           {
             level: 142,
-            moveId: 'canopy-beam',
+            moveId: 'silver-mist',
           },
           {
             level: 158,
@@ -158,7 +158,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'drowsy-pollen',
+            moveId: 'dawn-ray',
           },
           {
             level: 193,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'ironbark-ram',
+            moveId: 'daystar-smite',
           },
           {
             level: 373,
@@ -198,7 +198,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'sand-call',
+            moveId: 'lumen-ward',
           },
           {
             level: 430,
@@ -214,24 +214,24 @@ export const FAMILY = defineFamily(
           'pebble-shot',
           'stardust-flick',
           'shoulder-bump',
-          'granite-set',
+          'gentle-glow',
           'stare-down',
           'starshard-toss',
           'gravity-tug',
-          'rubble-toss',
+          'halo-strike',
           'quick-step',
-          'geode-glint',
-          'ecliptic-swing',
+          'rubble-toss',
           'star-alignment',
-          'rolling-charge',
-          'boulder-roll',
+          'ecliptic-swing',
           'steady-breath',
-          'bolide-crash',
+          'boulder-roll',
+          'rolling-charge',
           'nebula-ray',
-          'crag-crash',
-          'canopy-beam',
+          'bolide-crash',
+          'crystal-ray',
+          'silver-mist',
           'crushing-hug',
-          'drowsy-pollen',
+          'dawn-ray',
           'starfall-rite',
           'pulsar-burst',
           'all-in-rush',
@@ -239,9 +239,9 @@ export const FAMILY = defineFamily(
           'bracing-stance',
           'singularity-crush',
           'nova-collapse',
-          'ironbark-ram',
+          'daystar-smite',
           'titan-press',
-          'sand-call',
+          'lumen-ward',
           'landslip-barrage',
           'grand-clamour',
         ],

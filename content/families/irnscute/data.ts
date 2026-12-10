@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'dim-thoughts',
           },
           {
             level: 1,
@@ -114,7 +114,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'glacier-glide',
+            moveId: 'hot-paw',
           },
           {
             level: 50,
@@ -130,11 +130,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'flare-lash',
+            moveId: 'calm-focus',
           },
           {
             level: 88,
-            moveId: 'plate-up',
+            moveId: 'alloy-lash',
           },
           {
             level: 100,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'blaze-rush',
+            moveId: 'mindfield-weave',
           },
           {
             level: 142,
@@ -158,7 +158,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'frost-armour',
+            moveId: 'blaze-rush',
           },
           {
             level: 193,
@@ -174,15 +174,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'eclipse-rend',
+            moveId: 'telekinetic-slam',
           },
           {
             level: 275,
-            moveId: 'cold-snap',
+            moveId: 'eclipse-rend',
           },
           {
             level: 298,
-            moveId: 'titan-press',
+            moveId: 'grand-clamour',
           },
           {
             level: 322,
@@ -194,7 +194,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'kiln-crash',
           },
           {
             level: 400,
@@ -211,7 +211,7 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'rivet-tap',
-          'biting-chill',
+          'dim-thoughts',
           'sly-nip',
           'stare-down',
           'cinder-flick',
@@ -220,27 +220,27 @@ export const FAMILY = defineFamily(
           'quick-step',
           'chime-pulse',
           'gear-grind',
-          'glacier-glide',
+          'hot-paw',
           'goad',
           'rolling-charge',
           'gloom-pulse',
-          'flare-lash',
-          'plate-up',
+          'calm-focus',
+          'alloy-lash',
           'crushing-hug',
           'magnetic-lance',
-          'blaze-rush',
+          'mindfield-weave',
           'forge-hammer',
           'umbral-wave',
-          'frost-armour',
+          'blaze-rush',
           'bulwark-plating',
           'all-in-rush',
           'dark-scheme',
+          'telekinetic-slam',
           'eclipse-rend',
-          'cold-snap',
-          'titan-press',
+          'grand-clamour',
           'anvil-drop',
           'coilgun-blast',
-          'glacier-drop',
+          'kiln-crash',
           'grim-reckoning',
           'bracing-stance',
           'midnight-requiem',

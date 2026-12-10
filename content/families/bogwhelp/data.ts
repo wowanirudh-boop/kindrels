@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'burnish',
+            moveId: 'kindle',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'spray-shot',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'current-ram',
+            moveId: 'hot-paw',
           },
           {
             level: 35,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'gear-grind',
+            moveId: 'starshard-toss',
           },
           {
             level: 50,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'alloy-lash',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 88,
@@ -147,19 +147,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'deluge-beam',
+            moveId: 'furnace-breath',
           },
           {
             level: 142,
-            moveId: 'crushing-hug',
+            moveId: 'blaze-rush',
           },
           {
             level: 158,
-            moveId: 'magnetic-lance',
+            moveId: 'echo-burst',
           },
           {
             level: 175,
-            moveId: 'plate-up',
+            moveId: 'searing-brand',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'bulwark-plating',
+            moveId: 'starfall-rite',
           },
           {
             level: 275,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'anvil-drop',
+            moveId: 'kiln-crash',
           },
           {
             level: 373,
@@ -199,11 +199,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'abyss-geyser',
+            moveId: 'nova-collapse',
           },
           {
             level: 430,
-            moveId: 'maelstrom-crush',
+            moveId: 'singularity-crush',
           },
           {
             level: 460,
@@ -212,38 +212,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'scale-swipe',
-          'burnish',
+          'kindle',
           'shoulder-bump',
           'elder-gaze',
-          'spray-shot',
+          'cinder-flick',
           'stare-down',
           'tail-sweep',
           'scaleflare',
-          'current-ram',
+          'hot-paw',
           'quick-step',
-          'gear-grind',
+          'starshard-toss',
           'regal-poise',
           'talon-rend',
           'steady-breath',
-          'alloy-lash',
+          'ecliptic-swing',
           'rolling-charge',
           'ancestral-blast',
           'horncrest-charge',
-          'deluge-beam',
-          'crushing-hug',
-          'magnetic-lance',
-          'plate-up',
+          'furnace-breath',
+          'blaze-rush',
+          'echo-burst',
+          'searing-brand',
           'hoard-guard',
           'skyrend-dive',
           'all-in-rush',
-          'bulwark-plating',
+          'starfall-rite',
           'bracing-stance',
           'tyrant-crush',
           'cataclysm-breath',
-          'anvil-drop',
+          'kiln-crash',
           'titan-press',
-          'abyss-geyser',
-          'maelstrom-crush',
+          'nova-collapse',
+          'singularity-crush',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'sound'],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'burnish',
+            moveId: 'kindle',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'spray-shot',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -340,7 +340,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'current-ram',
+            moveId: 'hot-paw',
           },
           {
             level: 35,
@@ -348,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'gear-grind',
+            moveId: 'starshard-toss',
           },
           {
             level: 50,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'alloy-lash',
+            moveId: 'ecliptic-swing',
           },
           {
             level: 88,
@@ -380,19 +380,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'deluge-beam',
+            moveId: 'furnace-breath',
           },
           {
             level: 142,
-            moveId: 'crushing-hug',
+            moveId: 'blaze-rush',
           },
           {
             level: 158,
-            moveId: 'magnetic-lance',
+            moveId: 'echo-burst',
           },
           {
             level: 175,
-            moveId: 'plate-up',
+            moveId: 'searing-brand',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'bulwark-plating',
+            moveId: 'starfall-rite',
           },
           {
             level: 275,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'anvil-drop',
+            moveId: 'kiln-crash',
           },
           {
             level: 373,
@@ -432,11 +432,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'abyss-geyser',
+            moveId: 'nova-collapse',
           },
           {
             level: 430,
-            moveId: 'maelstrom-crush',
+            moveId: 'singularity-crush',
           },
           {
             level: 460,
@@ -445,38 +445,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'scale-swipe',
-          'burnish',
+          'kindle',
           'shoulder-bump',
           'elder-gaze',
-          'spray-shot',
+          'cinder-flick',
           'stare-down',
           'tail-sweep',
           'scaleflare',
-          'current-ram',
+          'hot-paw',
           'quick-step',
-          'gear-grind',
+          'starshard-toss',
           'regal-poise',
           'talon-rend',
           'steady-breath',
-          'alloy-lash',
+          'ecliptic-swing',
           'rolling-charge',
           'ancestral-blast',
           'horncrest-charge',
-          'deluge-beam',
-          'crushing-hug',
-          'magnetic-lance',
-          'plate-up',
+          'furnace-breath',
+          'blaze-rush',
+          'echo-burst',
+          'searing-brand',
           'hoard-guard',
           'skyrend-dive',
           'all-in-rush',
-          'bulwark-plating',
+          'starfall-rite',
           'bracing-stance',
           'tyrant-crush',
           'cataclysm-breath',
-          'anvil-drop',
+          'kiln-crash',
           'titan-press',
-          'abyss-geyser',
-          'maelstrom-crush',
+          'nova-collapse',
+          'singularity-crush',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'sound'],

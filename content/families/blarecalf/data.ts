@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -320,7 +320,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'frost-nip',
+            moveId: 'sly-nip',
           },
           {
             level: 9,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'glacier-glide',
+            moveId: 'gall-strike',
           },
           {
             level: 42,
@@ -356,7 +356,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'gloom-pulse',
+            moveId: 'gale-slice',
           },
           {
             level: 67,
@@ -368,7 +368,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'frost-armour',
+            moveId: 'favouring-wind',
           },
           {
             level: 100,
@@ -404,7 +404,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'crystal-ward',
+            moveId: 'dark-scheme',
           },
           {
             level: 253,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'glacier-drop',
+            moveId: 'acid-maw',
           },
           {
             level: 373,
@@ -445,21 +445,21 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'shoulder-bump',
-          'battle-cry',
+          'buffeting-wind',
           'spray-shot',
-          'frost-nip',
+          'sly-nip',
           'stare-down',
           'tide-pull',
           'current-ram',
           'cheap-shot',
           'undertow',
-          'glacier-glide',
+          'gall-strike',
           'quick-step',
           'rain-chant',
-          'gloom-pulse',
+          'gale-slice',
           'breaker-slam',
           'rolling-charge',
-          'frost-armour',
+          'favouring-wind',
           'crushing-hug',
           'deluge-beam',
           'ambush-maul',
@@ -468,12 +468,12 @@ export const FAMILY = defineFamily(
           'goad',
           'bracing-stance',
           'all-in-rush',
-          'crystal-ward',
+          'dark-scheme',
           'riptide-rush',
           'eclipse-rend',
           'abyss-geyser',
           'maelstrom-crush',
-          'glacier-drop',
+          'acid-maw',
           'grand-clamour',
           'tidal-mend',
           'grim-reckoning',

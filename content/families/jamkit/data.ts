@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'burnish',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'rivet-tap',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'anvil-drop',
+            moveId: 'core-eruption',
           },
           {
             level: 373,
-            moveId: 'core-eruption',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -212,11 +212,11 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'frost-nip',
-          'burnish',
+          'battle-cry',
           'mud-fling',
           'shoulder-bump',
           'biting-chill',
-          'rivet-tap',
+          'sly-nip',
           'clod-hurl',
           'hold-fast',
           'dust-spiral',
@@ -240,8 +240,8 @@ export const FAMILY = defineFamily(
           'tremor-stomp',
           'grand-clamour',
           'glacier-drop',
-          'anvil-drop',
           'core-eruption',
+          'grim-reckoning',
           'tectonic-crush',
           'bracing-stance',
           'whiteout',
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'burnish',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'rivet-tap',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -424,11 +424,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'anvil-drop',
+            moveId: 'core-eruption',
           },
           {
             level: 373,
-            moveId: 'core-eruption',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -445,11 +445,11 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'frost-nip',
-          'burnish',
+          'battle-cry',
           'mud-fling',
           'shoulder-bump',
           'biting-chill',
-          'rivet-tap',
+          'sly-nip',
           'clod-hurl',
           'hold-fast',
           'dust-spiral',
@@ -473,8 +473,8 @@ export const FAMILY = defineFamily(
           'tremor-stomp',
           'grand-clamour',
           'glacier-drop',
-          'anvil-drop',
           'core-eruption',
+          'grim-reckoning',
           'tectonic-crush',
           'bracing-stance',
           'whiteout',
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'burnish',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -561,7 +561,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'rivet-tap',
+            moveId: 'sly-nip',
           },
           {
             level: 18,
@@ -657,11 +657,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'anvil-drop',
+            moveId: 'core-eruption',
           },
           {
             level: 373,
-            moveId: 'core-eruption',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -678,11 +678,11 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'frost-nip',
-          'burnish',
+          'battle-cry',
           'mud-fling',
           'shoulder-bump',
           'biting-chill',
-          'rivet-tap',
+          'sly-nip',
           'clod-hurl',
           'hold-fast',
           'dust-spiral',
@@ -706,8 +706,8 @@ export const FAMILY = defineFamily(
           'tremor-stomp',
           'grand-clamour',
           'glacier-drop',
-          'anvil-drop',
           'core-eruption',
+          'grim-reckoning',
           'tectonic-crush',
           'bracing-stance',
           'whiteout',

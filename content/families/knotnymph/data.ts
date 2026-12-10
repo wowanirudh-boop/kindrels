@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'kindle',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'cinder-flick',
+            moveId: 'mud-fling',
           },
           {
             level: 13,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'hot-paw',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -127,7 +127,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'ecliptic-swing',
+            moveId: 'furrow-charge',
           },
           {
             level: 77,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'furnace-breath',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'blaze-rush',
+            moveId: 'ambush-maul',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'magma-surge',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
@@ -191,60 +191,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'ironbark-ram',
-          },
-          {
-            level: 373,
-            moveId: 'kiln-crash',
-          },
-          {
-            level: 400,
-            moveId: 'bracing-stance',
-          },
-          {
-            level: 430,
             moveId: 'chrysalis-flare',
           },
           {
+            level: 373,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 400,
+            moveId: 'ironbark-ram',
+          },
+          {
+            level: 430,
+            moveId: 'bracing-stance',
+          },
+          {
             level: 460,
-            moveId: 'singularity-crush',
+            moveId: 'forest-fury',
           },
         ],
         movePlan: [
           'mandible-nip',
-          'kindle',
+          'dig-in',
           'thorn-flick',
           'stare-down',
-          'cinder-flick',
+          'mud-fling',
           'silk-snare',
           'swarm-darts',
           'quick-step',
           'chitter',
-          'hot-paw',
+          'cheap-shot',
           'leaf-dart',
           'bramble-swipe',
           'steady-breath',
-          'ecliptic-swing',
+          'furrow-charge',
           'drowsy-pollen',
           'swarm-signal',
           'crushing-hug',
           'husk-breaker',
-          'furnace-breath',
+          'bedrock-pulse',
           'timber-fall',
           'canopy-beam',
-          'blaze-rush',
+          'ambush-maul',
           'thread-trap',
           'all-in-rush',
           'wildwood-rite',
-          'magma-surge',
+          'eclipse-rend',
           'locust-storm',
           'titan-press',
           'hive-onslaught',
-          'ironbark-ram',
-          'kiln-crash',
-          'bracing-stance',
           'chrysalis-flare',
-          'singularity-crush',
+          'grim-reckoning',
+          'ironbark-ram',
+          'bracing-stance',
+          'forest-fury',
         ],
         teachable: [
           'bite',
@@ -323,7 +323,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'kindle',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -335,7 +335,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'cinder-flick',
+            moveId: 'mud-fling',
           },
           {
             level: 13,
@@ -355,7 +355,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'hot-paw',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -371,7 +371,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'ecliptic-swing',
+            moveId: 'furrow-charge',
           },
           {
             level: 77,
@@ -391,7 +391,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'furnace-breath',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 142,
@@ -403,7 +403,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'blaze-rush',
+            moveId: 'ambush-maul',
           },
           {
             level: 193,
@@ -419,7 +419,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'magma-surge',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
@@ -435,60 +435,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'ironbark-ram',
-          },
-          {
-            level: 373,
-            moveId: 'kiln-crash',
-          },
-          {
-            level: 400,
-            moveId: 'bracing-stance',
-          },
-          {
-            level: 430,
             moveId: 'chrysalis-flare',
           },
           {
+            level: 373,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 400,
+            moveId: 'ironbark-ram',
+          },
+          {
+            level: 430,
+            moveId: 'bracing-stance',
+          },
+          {
             level: 460,
-            moveId: 'singularity-crush',
+            moveId: 'forest-fury',
           },
         ],
         movePlan: [
           'mandible-nip',
-          'kindle',
+          'dig-in',
           'thorn-flick',
           'stare-down',
-          'cinder-flick',
+          'mud-fling',
           'silk-snare',
           'swarm-darts',
           'quick-step',
           'chitter',
-          'hot-paw',
+          'cheap-shot',
           'leaf-dart',
           'bramble-swipe',
           'steady-breath',
-          'ecliptic-swing',
+          'furrow-charge',
           'drowsy-pollen',
           'swarm-signal',
           'crushing-hug',
           'husk-breaker',
-          'furnace-breath',
+          'bedrock-pulse',
           'timber-fall',
           'canopy-beam',
-          'blaze-rush',
+          'ambush-maul',
           'thread-trap',
           'all-in-rush',
           'wildwood-rite',
-          'magma-surge',
+          'eclipse-rend',
           'locust-storm',
           'titan-press',
           'hive-onslaught',
-          'ironbark-ram',
-          'kiln-crash',
-          'bracing-stance',
           'chrysalis-flare',
-          'singularity-crush',
+          'grim-reckoning',
+          'ironbark-ram',
+          'bracing-stance',
+          'forest-fury',
         ],
         teachable: [
           'bite',
@@ -567,7 +567,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'kindle',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -579,7 +579,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'cinder-flick',
+            moveId: 'mud-fling',
           },
           {
             level: 13,
@@ -599,7 +599,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'hot-paw',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -615,7 +615,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'ecliptic-swing',
+            moveId: 'furrow-charge',
           },
           {
             level: 77,
@@ -635,7 +635,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'furnace-breath',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 142,
@@ -647,7 +647,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'blaze-rush',
+            moveId: 'ambush-maul',
           },
           {
             level: 193,
@@ -663,7 +663,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'magma-surge',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
@@ -679,60 +679,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'ironbark-ram',
-          },
-          {
-            level: 373,
-            moveId: 'kiln-crash',
-          },
-          {
-            level: 400,
-            moveId: 'bracing-stance',
-          },
-          {
-            level: 430,
             moveId: 'chrysalis-flare',
           },
           {
+            level: 373,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 400,
+            moveId: 'ironbark-ram',
+          },
+          {
+            level: 430,
+            moveId: 'bracing-stance',
+          },
+          {
             level: 460,
-            moveId: 'singularity-crush',
+            moveId: 'forest-fury',
           },
         ],
         movePlan: [
           'mandible-nip',
-          'kindle',
+          'dig-in',
           'thorn-flick',
           'stare-down',
-          'cinder-flick',
+          'mud-fling',
           'silk-snare',
           'swarm-darts',
           'quick-step',
           'chitter',
-          'hot-paw',
+          'cheap-shot',
           'leaf-dart',
           'bramble-swipe',
           'steady-breath',
-          'ecliptic-swing',
+          'furrow-charge',
           'drowsy-pollen',
           'swarm-signal',
           'crushing-hug',
           'husk-breaker',
-          'furnace-breath',
+          'bedrock-pulse',
           'timber-fall',
           'canopy-beam',
-          'blaze-rush',
+          'ambush-maul',
           'thread-trap',
           'all-in-rush',
           'wildwood-rite',
-          'magma-surge',
+          'eclipse-rend',
           'locust-storm',
           'titan-press',
           'hive-onslaught',
-          'ironbark-ram',
-          'kiln-crash',
-          'bracing-stance',
           'chrysalis-flare',
-          'singularity-crush',
+          'grim-reckoning',
+          'ironbark-ram',
+          'bracing-stance',
+          'forest-fury',
         ],
         teachable: [
           'bite',

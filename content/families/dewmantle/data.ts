@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'gentle-glow',
+            moveId: 'buffeting-wind',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'glimmer',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -106,7 +106,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'cheap-shot',
+            moveId: 'clod-hurl',
           },
           {
             level: 35,
@@ -114,7 +114,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'halo-strike',
+            moveId: 'swoop',
           },
           {
             level: 50,
@@ -126,7 +126,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'gleam-lance',
+            moveId: 'furrow-charge',
           },
           {
             level: 77,
@@ -134,7 +134,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'gloom-pulse',
+            moveId: 'gale-slice',
           },
           {
             level: 100,
@@ -150,11 +150,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 142,
-            moveId: 'silver-mist',
+            moveId: 'fault-line',
           },
           {
             level: 158,
-            moveId: 'dawn-ray',
+            moveId: 'favouring-wind',
           },
           {
             level: 175,
@@ -170,7 +170,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'eclipse-rend',
+            moveId: 'skyfall-strike',
           },
           {
             level: 253,
@@ -178,7 +178,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'radiant-rush',
+            moveId: 'tremor-stomp',
           },
           {
             level: 298,
@@ -194,56 +194,56 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'daystar-smite',
+            moveId: 'gale-call',
           },
           {
             level: 400,
-            moveId: 'bracing-stance',
+            moveId: 'tectonic-crush',
           },
           {
             level: 430,
-            moveId: 'grim-reckoning',
+            moveId: 'bracing-stance',
           },
           {
             level: 460,
-            moveId: 'dark-scheme',
+            moveId: 'zenith-plunge',
           },
         ],
         movePlan: [
           'thorn-flick',
-          'gentle-glow',
+          'buffeting-wind',
           'shoulder-bump',
           'sticky-sap',
-          'glimmer',
+          'breeze-cut',
           'stare-down',
           'leaf-dart',
           'sap-sip',
-          'cheap-shot',
+          'clod-hurl',
           'quick-step',
-          'halo-strike',
+          'swoop',
           'drowsy-pollen',
           'rolling-charge',
-          'gleam-lance',
+          'furrow-charge',
           'steady-breath',
-          'gloom-pulse',
+          'gale-slice',
           'timber-fall',
           'canopy-beam',
           'crushing-hug',
-          'silver-mist',
-          'dawn-ray',
+          'fault-line',
+          'favouring-wind',
           'echo-burst',
           'wildwood-rite',
           'verdant-siphon',
-          'eclipse-rend',
+          'skyfall-strike',
           'all-in-rush',
-          'radiant-rush',
+          'tremor-stomp',
           'ironbark-ram',
           'forest-fury',
           'titan-press',
-          'daystar-smite',
+          'gale-call',
+          'tectonic-crush',
           'bracing-stance',
-          'grim-reckoning',
-          'dark-scheme',
+          'zenith-plunge',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'heal', 'powder', 'sound', 'terrain'],
         evolutions: [],

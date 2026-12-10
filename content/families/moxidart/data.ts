@@ -103,7 +103,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'current-ram',
+            moveId: 'cheap-shot',
           },
           {
             level: 29,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'sweep-kick',
+            moveId: 'shade-swipe',
           },
           {
             level: 42,
@@ -135,7 +135,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'breaker-slam',
+            moveId: 'rising-knee',
           },
           {
             level: 100,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -171,7 +171,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'gale-call',
+            moveId: 'dark-scheme',
           },
           {
             level: 253,
@@ -179,7 +179,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'mountain-breaker',
+            moveId: 'eclipse-rend',
           },
           {
             level: 298,
@@ -191,11 +191,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'abyss-geyser',
+            moveId: 'grand-clamour',
           },
           {
             level: 373,
-            moveId: 'tyrant-crush',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -203,11 +203,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'maelstrom-crush',
+            moveId: 'vanguard-smash',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'tyrant-crush',
           },
         ],
         movePlan: [
@@ -218,33 +218,33 @@ export const FAMILY = defineFamily(
           'elder-gaze',
           'stare-down',
           'quick-step',
-          'current-ram',
+          'cheap-shot',
           'scaleflare',
-          'sweep-kick',
+          'shade-swipe',
           'tail-sweep',
           'regal-poise',
           'gale-slice',
           'rolling-charge',
           'steady-breath',
-          'breaker-slam',
+          'rising-knee',
           'crushing-hug',
           'ancestral-blast',
-          'guard-breaker',
+          'ambush-maul',
           'echo-burst',
           'horncrest-charge',
           'favouring-wind',
           'bracing-stance',
           'all-in-rush',
-          'gale-call',
+          'dark-scheme',
           'skyrend-dive',
-          'mountain-breaker',
+          'eclipse-rend',
           'cataclysm-breath',
           'titan-press',
-          'abyss-geyser',
-          'tyrant-crush',
-          'hoard-guard',
-          'maelstrom-crush',
           'grand-clamour',
+          'grim-reckoning',
+          'hoard-guard',
+          'vanguard-smash',
+          'tyrant-crush',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'sound'],
         evolutions: [
@@ -336,7 +336,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'current-ram',
+            moveId: 'cheap-shot',
           },
           {
             level: 29,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'sweep-kick',
+            moveId: 'shade-swipe',
           },
           {
             level: 42,
@@ -368,7 +368,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'breaker-slam',
+            moveId: 'rising-knee',
           },
           {
             level: 100,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -404,7 +404,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'gale-call',
+            moveId: 'dark-scheme',
           },
           {
             level: 253,
@@ -412,7 +412,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'mountain-breaker',
+            moveId: 'eclipse-rend',
           },
           {
             level: 298,
@@ -424,11 +424,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'abyss-geyser',
+            moveId: 'grand-clamour',
           },
           {
             level: 373,
-            moveId: 'tyrant-crush',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -436,11 +436,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'maelstrom-crush',
+            moveId: 'vanguard-smash',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'tyrant-crush',
           },
         ],
         movePlan: [
@@ -451,33 +451,33 @@ export const FAMILY = defineFamily(
           'elder-gaze',
           'stare-down',
           'quick-step',
-          'current-ram',
+          'cheap-shot',
           'scaleflare',
-          'sweep-kick',
+          'shade-swipe',
           'tail-sweep',
           'regal-poise',
           'gale-slice',
           'rolling-charge',
           'steady-breath',
-          'breaker-slam',
+          'rising-knee',
           'crushing-hug',
           'ancestral-blast',
-          'guard-breaker',
+          'ambush-maul',
           'echo-burst',
           'horncrest-charge',
           'favouring-wind',
           'bracing-stance',
           'all-in-rush',
-          'gale-call',
+          'dark-scheme',
           'skyrend-dive',
-          'mountain-breaker',
+          'eclipse-rend',
           'cataclysm-breath',
           'titan-press',
-          'abyss-geyser',
-          'tyrant-crush',
-          'hoard-guard',
-          'maelstrom-crush',
           'grand-clamour',
+          'grim-reckoning',
+          'hoard-guard',
+          'vanguard-smash',
+          'tyrant-crush',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'powder', 'sound', 'weather'],
         evolutions: [
@@ -569,7 +569,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 23,
-            moveId: 'current-ram',
+            moveId: 'cheap-shot',
           },
           {
             level: 29,
@@ -577,7 +577,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'sweep-kick',
+            moveId: 'shade-swipe',
           },
           {
             level: 42,
@@ -601,7 +601,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'breaker-slam',
+            moveId: 'rising-knee',
           },
           {
             level: 100,
@@ -613,7 +613,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'guard-breaker',
+            moveId: 'ambush-maul',
           },
           {
             level: 142,
@@ -637,7 +637,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'gale-call',
+            moveId: 'dark-scheme',
           },
           {
             level: 253,
@@ -645,7 +645,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'mountain-breaker',
+            moveId: 'eclipse-rend',
           },
           {
             level: 298,
@@ -657,11 +657,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'abyss-geyser',
+            moveId: 'grand-clamour',
           },
           {
             level: 373,
-            moveId: 'tyrant-crush',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -669,11 +669,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'maelstrom-crush',
+            moveId: 'vanguard-smash',
           },
           {
             level: 460,
-            moveId: 'grand-clamour',
+            moveId: 'tyrant-crush',
           },
         ],
         movePlan: [
@@ -684,33 +684,33 @@ export const FAMILY = defineFamily(
           'elder-gaze',
           'stare-down',
           'quick-step',
-          'current-ram',
+          'cheap-shot',
           'scaleflare',
-          'sweep-kick',
+          'shade-swipe',
           'tail-sweep',
           'regal-poise',
           'gale-slice',
           'rolling-charge',
           'steady-breath',
-          'breaker-slam',
+          'rising-knee',
           'crushing-hug',
           'ancestral-blast',
-          'guard-breaker',
+          'ambush-maul',
           'echo-burst',
           'horncrest-charge',
           'favouring-wind',
           'bracing-stance',
           'all-in-rush',
-          'gale-call',
+          'dark-scheme',
           'skyrend-dive',
-          'mountain-breaker',
+          'eclipse-rend',
           'cataclysm-breath',
           'titan-press',
-          'abyss-geyser',
-          'tyrant-crush',
-          'hoard-guard',
-          'maelstrom-crush',
           'grand-clamour',
+          'grim-reckoning',
+          'hoard-guard',
+          'vanguard-smash',
+          'tyrant-crush',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'powder', 'recoil', 'sound', 'weather'],
         evolutions: [],

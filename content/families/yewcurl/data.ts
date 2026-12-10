@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'glimmer',
           },
           {
             level: 13,
@@ -115,7 +115,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'halo-strike',
           },
           {
             level: 50,
@@ -147,19 +147,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'silver-mist',
           },
           {
             level: 142,
-            moveId: 'bedrock-pulse',
-          },
-          {
-            level: 158,
             moveId: 'crushing-hug',
           },
           {
+            level: 158,
+            moveId: 'fault-line',
+          },
+          {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'radiant-rush',
           },
           {
             level: 275,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'tectonic-crush',
+            moveId: 'daystar-smite',
           },
           {
             level: 373,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'tectonic-crush',
           },
           {
             level: 460,
@@ -212,16 +212,16 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'thorn-flick',
-          'battle-cry',
+          'dig-in',
           'shoulder-bump',
           'sticky-sap',
-          'mud-fling',
+          'glimmer',
           'stare-down',
           'leaf-dart',
           'sap-sip',
           'clod-hurl',
           'quick-step',
-          'sweep-kick',
+          'halo-strike',
           'bramble-swipe',
           'drowsy-pollen',
           'rolling-charge',
@@ -229,21 +229,21 @@ export const FAMILY = defineFamily(
           'steady-breath',
           'timber-fall',
           'canopy-beam',
+          'silver-mist',
+          'crushing-hug',
           'fault-line',
           'bedrock-pulse',
-          'crushing-hug',
-          'iron-stance',
           'wildwood-rite',
           'verdant-siphon',
           'all-in-rush',
-          'mountain-breaker',
+          'radiant-rush',
           'bracing-stance',
           'ironbark-ram',
           'forest-fury',
-          'tectonic-crush',
+          'daystar-smite',
           'titan-press',
           'jagged-ground',
-          'vanguard-smash',
+          'tectonic-crush',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'heal', 'powder', 'sound', 'terrain'],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'glimmer',
           },
           {
             level: 13,
@@ -348,7 +348,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'halo-strike',
           },
           {
             level: 50,
@@ -380,19 +380,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'silver-mist',
           },
           {
             level: 142,
-            moveId: 'bedrock-pulse',
-          },
-          {
-            level: 158,
             moveId: 'crushing-hug',
           },
           {
+            level: 158,
+            moveId: 'fault-line',
+          },
+          {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'radiant-rush',
           },
           {
             level: 275,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'tectonic-crush',
+            moveId: 'daystar-smite',
           },
           {
             level: 373,
@@ -436,7 +436,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'tectonic-crush',
           },
           {
             level: 460,
@@ -445,16 +445,16 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'thorn-flick',
-          'battle-cry',
+          'dig-in',
           'shoulder-bump',
           'sticky-sap',
-          'mud-fling',
+          'glimmer',
           'stare-down',
           'leaf-dart',
           'sap-sip',
           'clod-hurl',
           'quick-step',
-          'sweep-kick',
+          'halo-strike',
           'bramble-swipe',
           'drowsy-pollen',
           'rolling-charge',
@@ -462,21 +462,21 @@ export const FAMILY = defineFamily(
           'steady-breath',
           'timber-fall',
           'canopy-beam',
+          'silver-mist',
+          'crushing-hug',
           'fault-line',
           'bedrock-pulse',
-          'crushing-hug',
-          'iron-stance',
           'wildwood-rite',
           'verdant-siphon',
           'all-in-rush',
-          'mountain-breaker',
+          'radiant-rush',
           'bracing-stance',
           'ironbark-ram',
           'forest-fury',
-          'tectonic-crush',
+          'daystar-smite',
           'titan-press',
           'jagged-ground',
-          'vanguard-smash',
+          'tectonic-crush',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'heal', 'powder', 'sound', 'terrain'],
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'battle-cry',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -557,7 +557,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'glimmer',
           },
           {
             level: 13,
@@ -581,7 +581,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'halo-strike',
           },
           {
             level: 50,
@@ -613,19 +613,19 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'silver-mist',
           },
           {
             level: 142,
-            moveId: 'bedrock-pulse',
-          },
-          {
-            level: 158,
             moveId: 'crushing-hug',
           },
           {
+            level: 158,
+            moveId: 'fault-line',
+          },
+          {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 193,
@@ -641,7 +641,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'radiant-rush',
           },
           {
             level: 275,
@@ -657,7 +657,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'tectonic-crush',
+            moveId: 'daystar-smite',
           },
           {
             level: 373,
@@ -669,7 +669,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'tectonic-crush',
           },
           {
             level: 460,
@@ -678,16 +678,16 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'thorn-flick',
-          'battle-cry',
+          'dig-in',
           'shoulder-bump',
           'sticky-sap',
-          'mud-fling',
+          'glimmer',
           'stare-down',
           'leaf-dart',
           'sap-sip',
           'clod-hurl',
           'quick-step',
-          'sweep-kick',
+          'halo-strike',
           'bramble-swipe',
           'drowsy-pollen',
           'rolling-charge',
@@ -695,21 +695,21 @@ export const FAMILY = defineFamily(
           'steady-breath',
           'timber-fall',
           'canopy-beam',
+          'silver-mist',
+          'crushing-hug',
           'fault-line',
           'bedrock-pulse',
-          'crushing-hug',
-          'iron-stance',
           'wildwood-rite',
           'verdant-siphon',
           'all-in-rush',
-          'mountain-breaker',
+          'radiant-rush',
           'bracing-stance',
           'ironbark-ram',
           'forest-fury',
-          'tectonic-crush',
+          'daystar-smite',
           'titan-press',
           'jagged-ground',
-          'vanguard-smash',
+          'tectonic-crush',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'heal', 'powder', 'sound', 'terrain'],

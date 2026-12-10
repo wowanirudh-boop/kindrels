@@ -34,10 +34,10 @@ export const FAMILY = defineFamily(
         base: {
           hp: 76,
           atk: 92,
-          def: 152,
+          def: 153,
           spa: 71,
           spd: 71,
-          spe: 71,
+          spe: 70,
         },
         anatomy: ['legs', 'tail', 'shell', 'claws'],
         captureResistance: 55,
@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'orbit-shift',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'spray-shot',
+            moveId: 'pebble-shot',
           },
           {
             level: 13,
@@ -98,15 +98,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'gear-grind',
-          },
-          {
-            level: 23,
             moveId: 'chime-pulse',
           },
           {
+            level: 23,
+            moveId: 'gear-grind',
+          },
+          {
             level: 29,
-            moveId: 'current-ram',
+            moveId: 'geode-glint',
           },
           {
             level: 35,
@@ -114,7 +114,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'starshard-toss',
+            moveId: 'rubble-toss',
           },
           {
             level: 50,
@@ -130,7 +130,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'breaker-slam',
+            moveId: 'boulder-roll',
           },
           {
             level: 88,
@@ -146,11 +146,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'deluge-beam',
+            moveId: 'crystal-ray',
           },
           {
             level: 142,
-            moveId: 'bolide-crash',
+            moveId: 'crag-crash',
           },
           {
             level: 158,
@@ -158,7 +158,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'rain-chant',
+            moveId: 'iron-stance',
           },
           {
             level: 193,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'starfall-rite',
+            moveId: 'sand-call',
           },
           {
             level: 275,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'maelstrom-crush',
+            moveId: 'landslip-barrage',
           },
           {
             level: 373,
@@ -198,11 +198,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'abyss-geyser',
+            moveId: 'spirit-cannon',
           },
           {
             level: 430,
-            moveId: 'singularity-crush',
+            moveId: 'vanguard-smash',
           },
           {
             level: 460,
@@ -211,38 +211,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'rivet-tap',
-          'orbit-shift',
+          'battle-cry',
           'shoulder-bump',
           'burnish',
-          'spray-shot',
+          'pebble-shot',
           'stare-down',
-          'gear-grind',
           'chime-pulse',
-          'current-ram',
+          'gear-grind',
+          'geode-glint',
           'quick-step',
-          'starshard-toss',
+          'rubble-toss',
           'plate-up',
           'alloy-lash',
           'steady-breath',
-          'breaker-slam',
+          'boulder-roll',
           'rolling-charge',
           'magnetic-lance',
           'forge-hammer',
-          'deluge-beam',
-          'bolide-crash',
+          'crystal-ray',
+          'crag-crash',
           'echo-burst',
-          'rain-chant',
+          'iron-stance',
           'bulwark-plating',
           'piston-drive',
           'all-in-rush',
-          'starfall-rite',
+          'sand-call',
           'bracing-stance',
           'anvil-drop',
           'coilgun-blast',
-          'maelstrom-crush',
+          'landslip-barrage',
           'titan-press',
-          'abyss-geyser',
-          'singularity-crush',
+          'spirit-cannon',
+          'vanguard-smash',
           'grand-clamour',
         ],
         teachable: ['charge', 'contact', 'guard', 'hazard', 'recoil'],

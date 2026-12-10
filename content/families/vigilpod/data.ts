@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'sneer',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'mud-fling',
+            moveId: 'spray-shot',
           },
           {
             level: 18,
@@ -111,11 +111,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'dust-spiral',
+            moveId: 'thought-lance',
           },
           {
             level: 42,
-            moveId: 'thought-lance',
+            moveId: 'undertow',
           },
           {
             level: 50,
@@ -127,11 +127,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'star-alignment',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'star-alignment',
           },
           {
             level: 88,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'deluge-beam',
           },
           {
             level: 142,
@@ -159,7 +159,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'crystal-ray',
+            moveId: 'ambush-maul',
           },
           {
             level: 193,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'monolith-drop',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
@@ -191,7 +191,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
@@ -203,48 +203,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'nova-collapse',
+            moveId: 'midnight-requiem',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'nova-collapse',
           },
         ],
         movePlan: [
           'mind-prod',
-          'dig-in',
+          'sneer',
           'shoulder-bump',
           'stardust-flick',
           'dim-thoughts',
-          'mud-fling',
+          'spray-shot',
           'gravity-tug',
           'quick-step',
           'read-intent',
-          'dust-spiral',
           'thought-lance',
+          'undertow',
           'calm-focus',
           'rolling-charge',
+          'gloom-pulse',
           'star-alignment',
-          'boulder-roll',
           'ecliptic-swing',
           'echo-burst',
           'mind-spike',
-          'bedrock-pulse',
+          'deluge-beam',
           'mindfield-weave',
           'nebula-ray',
-          'crystal-ray',
+          'ambush-maul',
           'clear-mind',
           'bracing-stance',
           'pulsar-burst',
-          'monolith-drop',
+          'eclipse-rend',
           'starfall-rite',
           'grand-clamour',
           'mind-tempest',
-          'core-eruption',
+          'abyss-geyser',
           'neural-tide',
           'singularity-crush',
+          'midnight-requiem',
           'nova-collapse',
-          'titan-press',
         ],
         teachable: ['beam', 'charge', 'contact', 'guard', 'interrupt', 'recoil', 'terrain', 'weather'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'sneer',
           },
           {
             level: 1,
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'mud-fling',
+            moveId: 'spray-shot',
           },
           {
             level: 18,
@@ -344,11 +344,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'dust-spiral',
+            moveId: 'thought-lance',
           },
           {
             level: 42,
-            moveId: 'thought-lance',
+            moveId: 'undertow',
           },
           {
             level: 50,
@@ -360,11 +360,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'star-alignment',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'star-alignment',
           },
           {
             level: 88,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'deluge-beam',
           },
           {
             level: 142,
@@ -392,7 +392,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'crystal-ray',
+            moveId: 'ambush-maul',
           },
           {
             level: 193,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'monolith-drop',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
@@ -424,7 +424,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'abyss-geyser',
           },
           {
             level: 373,
@@ -436,48 +436,48 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'nova-collapse',
+            moveId: 'midnight-requiem',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'nova-collapse',
           },
         ],
         movePlan: [
           'mind-prod',
-          'dig-in',
+          'sneer',
           'shoulder-bump',
           'stardust-flick',
           'dim-thoughts',
-          'mud-fling',
+          'spray-shot',
           'gravity-tug',
           'quick-step',
           'read-intent',
-          'dust-spiral',
           'thought-lance',
+          'undertow',
           'calm-focus',
           'rolling-charge',
+          'gloom-pulse',
           'star-alignment',
-          'boulder-roll',
           'ecliptic-swing',
           'echo-burst',
           'mind-spike',
-          'bedrock-pulse',
+          'deluge-beam',
           'mindfield-weave',
           'nebula-ray',
-          'crystal-ray',
+          'ambush-maul',
           'clear-mind',
           'bracing-stance',
           'pulsar-burst',
-          'monolith-drop',
+          'eclipse-rend',
           'starfall-rite',
           'grand-clamour',
           'mind-tempest',
-          'core-eruption',
+          'abyss-geyser',
           'neural-tide',
           'singularity-crush',
+          'midnight-requiem',
           'nova-collapse',
-          'titan-press',
         ],
         teachable: ['beam', 'charge', 'contact', 'guard', 'interrupt', 'recoil', 'terrain', 'weather'],
         evolutions: [],

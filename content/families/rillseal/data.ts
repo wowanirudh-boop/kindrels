@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'pebble-shot',
+            moveId: 'frost-nip',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'battle-cry',
+            moveId: 'biting-chill',
           },
           {
             level: 13,
@@ -106,7 +106,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'rubble-toss',
+            moveId: 'cheap-shot',
           },
           {
             level: 35,
@@ -114,7 +114,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 42,
-            moveId: 'sweep-kick',
+            moveId: 'glacier-glide',
           },
           {
             level: 50,
@@ -130,7 +130,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'gloom-pulse',
           },
           {
             level: 88,
@@ -138,35 +138,35 @@ export const FAMILY = defineFamily(
           },
           {
             level: 100,
-            moveId: 'deluge-beam',
-          },
-          {
-            level: 113,
             moveId: 'fin-blade',
           },
           {
+            level: 113,
+            moveId: 'deluge-beam',
+          },
+          {
             level: 127,
-            moveId: 'crystal-ray',
+            moveId: 'frost-lance',
           },
           {
             level: 142,
-            moveId: 'crag-crash',
+            moveId: 'crushing-hug',
           },
           {
             level: 158,
-            moveId: 'echo-burst',
+            moveId: 'frost-armour',
           },
           {
             level: 175,
-            moveId: 'iron-stance',
+            moveId: 'umbral-wave',
           },
           {
             level: 193,
-            moveId: 'tidal-mend',
+            moveId: 'riptide-rush',
           },
           {
             level: 212,
-            moveId: 'riptide-rush',
+            moveId: 'tidal-mend',
           },
           {
             level: 232,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'sand-call',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
@@ -190,7 +190,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'landslip-barrage',
+            moveId: 'glacier-drop',
           },
           {
             level: 373,
@@ -198,11 +198,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 400,
-            moveId: 'spirit-cannon',
+            moveId: 'crystal-ward',
           },
           {
             level: 430,
-            moveId: 'vanguard-smash',
+            moveId: 'grim-reckoning',
           },
           {
             level: 460,
@@ -211,38 +211,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'tide-pull',
-          'pebble-shot',
+          'frost-nip',
           'spray-shot',
           'shoulder-bump',
-          'battle-cry',
+          'biting-chill',
           'stare-down',
           'current-ram',
           'undertow',
-          'rubble-toss',
+          'cheap-shot',
           'quick-step',
-          'sweep-kick',
+          'glacier-glide',
           'rain-chant',
           'breaker-slam',
           'steady-breath',
-          'boulder-roll',
+          'gloom-pulse',
           'rolling-charge',
-          'deluge-beam',
           'fin-blade',
-          'crystal-ray',
-          'crag-crash',
-          'echo-burst',
-          'iron-stance',
-          'tidal-mend',
+          'deluge-beam',
+          'frost-lance',
+          'crushing-hug',
+          'frost-armour',
+          'umbral-wave',
           'riptide-rush',
+          'tidal-mend',
           'all-in-rush',
-          'sand-call',
+          'eclipse-rend',
           'bracing-stance',
           'maelstrom-crush',
           'abyss-geyser',
-          'landslip-barrage',
+          'glacier-drop',
           'titan-press',
-          'spirit-cannon',
-          'vanguard-smash',
+          'crystal-ward',
+          'grim-reckoning',
           'grand-clamour',
         ],
         teachable: ['bite', 'contact', 'guard', 'heal', 'sound', 'weather'],

@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'orbit-shift',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'glimmer',
+            moveId: 'stardust-flick',
           },
           {
             level: 13,
@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'dust-spiral',
+            moveId: 'gravity-tug',
           },
           {
             level: 42,
@@ -127,7 +127,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'prism-dart',
+            moveId: 'spark-arc',
           },
           {
             level: 77,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'arc-lance',
           },
           {
             level: 142,
@@ -155,7 +155,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'dawn-ray',
+            moveId: 'nebula-ray',
           },
           {
             level: 175,
@@ -171,15 +171,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'piston-drive',
+            moveId: 'pulsar-burst',
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'piston-drive',
           },
           {
             level: 275,
-            moveId: 'telekinetic-slam',
+            moveId: 'clear-mind',
           },
           {
             level: 298,
@@ -191,60 +191,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
-          },
-          {
-            level: 373,
             moveId: 'mind-tempest',
           },
           {
+            level: 373,
+            moveId: 'nova-collapse',
+          },
+          {
             level: 400,
-            moveId: 'neural-tide',
+            moveId: 'anvil-drop',
           },
           {
             level: 430,
-            moveId: 'zenith-radiance',
+            moveId: 'tempest-arc',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'neural-tide',
           },
         ],
         movePlan: [
           'mind-prod',
-          'dig-in',
+          'orbit-shift',
           'rivet-tap',
           'stare-down',
-          'glimmer',
+          'stardust-flick',
           'burnish',
           'chime-pulse',
           'thought-lance',
           'quick-step',
-          'dust-spiral',
+          'gravity-tug',
           'read-intent',
           'kinetic-shove',
           'steady-breath',
-          'prism-dart',
+          'spark-arc',
           'calm-focus',
           'rolling-charge',
           'magnetic-lance',
           'mind-spike',
-          'bedrock-pulse',
+          'arc-lance',
           'forge-hammer',
-          'dawn-ray',
+          'nebula-ray',
           'mindfield-weave',
           'echo-burst',
           'bulwark-plating',
+          'pulsar-burst',
           'piston-drive',
-          'jagged-ground',
-          'telekinetic-slam',
+          'clear-mind',
           'grand-clamour',
           'coilgun-blast',
-          'core-eruption',
           'mind-tempest',
+          'nova-collapse',
+          'anvil-drop',
+          'tempest-arc',
           'neural-tide',
-          'zenith-radiance',
-          'titan-press',
         ],
         teachable: ['beam', 'contact', 'guard', 'hazard', 'interrupt', 'recoil', 'terrain'],
         evolutions: [
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'orbit-shift',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'glimmer',
+            moveId: 'stardust-flick',
           },
           {
             level: 13,
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'dust-spiral',
+            moveId: 'gravity-tug',
           },
           {
             level: 42,
@@ -360,7 +360,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'prism-dart',
+            moveId: 'spark-arc',
           },
           {
             level: 77,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'arc-lance',
           },
           {
             level: 142,
@@ -388,7 +388,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'dawn-ray',
+            moveId: 'nebula-ray',
           },
           {
             level: 175,
@@ -404,15 +404,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'piston-drive',
+            moveId: 'pulsar-burst',
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'piston-drive',
           },
           {
             level: 275,
-            moveId: 'telekinetic-slam',
+            moveId: 'clear-mind',
           },
           {
             level: 298,
@@ -424,60 +424,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
-          },
-          {
-            level: 373,
             moveId: 'mind-tempest',
           },
           {
+            level: 373,
+            moveId: 'nova-collapse',
+          },
+          {
             level: 400,
-            moveId: 'neural-tide',
+            moveId: 'anvil-drop',
           },
           {
             level: 430,
-            moveId: 'zenith-radiance',
+            moveId: 'tempest-arc',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'neural-tide',
           },
         ],
         movePlan: [
           'mind-prod',
-          'dig-in',
+          'orbit-shift',
           'rivet-tap',
           'stare-down',
-          'glimmer',
+          'stardust-flick',
           'burnish',
           'chime-pulse',
           'thought-lance',
           'quick-step',
-          'dust-spiral',
+          'gravity-tug',
           'read-intent',
           'kinetic-shove',
           'steady-breath',
-          'prism-dart',
+          'spark-arc',
           'calm-focus',
           'rolling-charge',
           'magnetic-lance',
           'mind-spike',
-          'bedrock-pulse',
+          'arc-lance',
           'forge-hammer',
-          'dawn-ray',
+          'nebula-ray',
           'mindfield-weave',
           'echo-burst',
           'bulwark-plating',
+          'pulsar-burst',
           'piston-drive',
-          'jagged-ground',
-          'telekinetic-slam',
+          'clear-mind',
           'grand-clamour',
           'coilgun-blast',
-          'core-eruption',
           'mind-tempest',
+          'nova-collapse',
+          'anvil-drop',
+          'tempest-arc',
           'neural-tide',
-          'zenith-radiance',
-          'titan-press',
         ],
         teachable: ['beam', 'contact', 'guard', 'hazard', 'interrupt', 'recoil', 'terrain'],
         evolutions: [
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'dig-in',
+            moveId: 'orbit-shift',
           },
           {
             level: 1,
@@ -557,7 +557,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'glimmer',
+            moveId: 'stardust-flick',
           },
           {
             level: 13,
@@ -577,7 +577,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'dust-spiral',
+            moveId: 'gravity-tug',
           },
           {
             level: 42,
@@ -593,7 +593,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'prism-dart',
+            moveId: 'spark-arc',
           },
           {
             level: 77,
@@ -613,7 +613,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'arc-lance',
           },
           {
             level: 142,
@@ -621,7 +621,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'dawn-ray',
+            moveId: 'nebula-ray',
           },
           {
             level: 175,
@@ -637,15 +637,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'piston-drive',
+            moveId: 'pulsar-burst',
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'piston-drive',
           },
           {
             level: 275,
-            moveId: 'telekinetic-slam',
+            moveId: 'clear-mind',
           },
           {
             level: 298,
@@ -657,60 +657,60 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
-          },
-          {
-            level: 373,
             moveId: 'mind-tempest',
           },
           {
+            level: 373,
+            moveId: 'nova-collapse',
+          },
+          {
             level: 400,
-            moveId: 'neural-tide',
+            moveId: 'anvil-drop',
           },
           {
             level: 430,
-            moveId: 'zenith-radiance',
+            moveId: 'tempest-arc',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'neural-tide',
           },
         ],
         movePlan: [
           'mind-prod',
-          'dig-in',
+          'orbit-shift',
           'rivet-tap',
           'stare-down',
-          'glimmer',
+          'stardust-flick',
           'burnish',
           'chime-pulse',
           'thought-lance',
           'quick-step',
-          'dust-spiral',
+          'gravity-tug',
           'read-intent',
           'kinetic-shove',
           'steady-breath',
-          'prism-dart',
+          'spark-arc',
           'calm-focus',
           'rolling-charge',
           'magnetic-lance',
           'mind-spike',
-          'bedrock-pulse',
+          'arc-lance',
           'forge-hammer',
-          'dawn-ray',
+          'nebula-ray',
           'mindfield-weave',
           'echo-burst',
           'bulwark-plating',
+          'pulsar-burst',
           'piston-drive',
-          'jagged-ground',
-          'telekinetic-slam',
+          'clear-mind',
           'grand-clamour',
           'coilgun-blast',
-          'core-eruption',
           'mind-tempest',
+          'nova-collapse',
+          'anvil-drop',
+          'tempest-arc',
           'neural-tide',
-          'zenith-radiance',
-          'titan-press',
         ],
         teachable: ['beam', 'contact', 'guard', 'hazard', 'interrupt', 'recoil', 'terrain'],
         evolutions: [],

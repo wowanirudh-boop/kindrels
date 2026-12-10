@@ -33,11 +33,11 @@ export const FAMILY = defineFamily(
         types: ['poison', 'fighting'],
         base: {
           hp: 89,
-          atk: 118,
+          atk: 119,
           def: 96,
           spa: 60,
           spd: 87,
-          spe: 64,
+          spe: 63,
         },
         anatomy: ['hands', 'legs', 'jaws'],
         captureResistance: 55,
@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'gentle-glow',
+            moveId: 'dig-in',
           },
           {
             level: 1,
@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'glimmer',
+            moveId: 'mud-fling',
           },
           {
             level: 13,
@@ -110,7 +110,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'halo-strike',
+            moveId: 'cheap-shot',
           },
           {
             level: 42,
@@ -130,7 +130,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'furrow-charge',
           },
           {
             level: 88,
@@ -146,7 +146,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'silver-mist',
+            moveId: 'fault-line',
           },
           {
             level: 142,
@@ -154,11 +154,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'grapple-throw',
+            moveId: 'bedrock-pulse',
           },
           {
             level: 175,
-            moveId: 'crystal-ray',
+            moveId: 'grapple-throw',
           },
           {
             level: 193,
@@ -166,7 +166,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'all-in-rush',
+            moveId: 'bracing-stance',
           },
           {
             level: 232,
@@ -174,7 +174,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'lumen-ward',
+            moveId: 'dark-scheme',
           },
           {
             level: 275,
@@ -190,11 +190,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'daystar-smite',
+            moveId: 'core-eruption',
           },
           {
             level: 373,
-            moveId: 'spirit-cannon',
+            moveId: 'vanguard-smash',
           },
           {
             level: 400,
@@ -206,44 +206,44 @@ export const FAMILY = defineFamily(
           },
           {
             level: 460,
-            moveId: 'vanguard-smash',
+            moveId: 'spirit-cannon',
           },
         ],
         movePlan: [
           'snap-jab',
-          'gentle-glow',
+          'dig-in',
           'venom-prick',
           'stare-down',
-          'glimmer',
+          'mud-fling',
           'battle-cry',
           'gall-strike',
           'quick-step',
           'bile-spit',
-          'halo-strike',
+          'cheap-shot',
           'sweep-kick',
           'iron-stance',
           'rolling-charge',
           'miasma-wave',
-          'boulder-roll',
+          'furrow-charge',
           'venom-dose',
           'crushing-hug',
           'blight-pulse',
-          'silver-mist',
+          'fault-line',
           'corroding-claw',
+          'bedrock-pulse',
           'grapple-throw',
-          'crystal-ray',
           'purge-draught',
-          'all-in-rush',
+          'bracing-stance',
           'mountain-breaker',
-          'lumen-ward',
+          'dark-scheme',
           'rot-crush',
           'grand-clamour',
           'acid-maw',
-          'daystar-smite',
-          'spirit-cannon',
+          'core-eruption',
+          'vanguard-smash',
           'second-wind',
           'titan-press',
-          'vanguard-smash',
+          'spirit-cannon',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound'],
         evolutions: [],

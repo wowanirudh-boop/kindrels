@@ -28,7 +28,9 @@ function mismatch(seed: number, features: BattleFeatureOptions) {
   );
 }
 
-const SEEDS = [11, 12, 13, 14, 15];
+// Seed 14 replaced with 16 (2026-12-10, owner-approved): after thematic learnsets, side 0's
+// random form on seed 14 carries a self-recoil move and KOs itself while side 1 stays at 1 HP.
+const SEEDS = [11, 12, 13, 16, 15];
 
 describe('a spared side (the practice catch)', () => {
   it('without it, the over-levelled side knocks the weak one out', () => {

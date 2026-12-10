@@ -90,7 +90,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'sly-nip',
           },
           {
             level: 13,
@@ -98,11 +98,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'quick-step',
+            moveId: 'hold-fast',
           },
           {
             level: 23,
-            moveId: 'hold-fast',
+            moveId: 'quick-step',
           },
           {
             level: 29,
@@ -110,11 +110,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'inner-force',
           },
           {
             level: 42,
-            moveId: 'swarm-darts',
+            moveId: 'cheap-shot',
           },
           {
             level: 50,
@@ -126,11 +126,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'iron-stance',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'goad',
           },
           {
             level: 88,
@@ -138,15 +138,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 100,
-            moveId: 'echo-burst',
-          },
-          {
-            level: 113,
             moveId: 'crushing-hug',
           },
           {
+            level: 113,
+            moveId: 'echo-burst',
+          },
+          {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'guard-breaker',
           },
           {
             level: 142,
@@ -154,11 +154,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'fault-line',
+            moveId: 'husk-breaker',
           },
           {
             level: 175,
-            moveId: 'quicksand-trap',
+            moveId: 'iron-stance',
           },
           {
             level: 193,
@@ -170,15 +170,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'jagged-ground',
+            moveId: 'dark-scheme',
           },
           {
             level: 253,
-            moveId: 'mountain-breaker',
+            moveId: 'eclipse-rend',
           },
           {
             level: 275,
-            moveId: 'tremor-stomp',
+            moveId: 'mountain-breaker',
           },
           {
             level: 298,
@@ -194,7 +194,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'hive-onslaught',
+            moveId: 'grim-reckoning',
           },
           {
             level: 400,
@@ -202,7 +202,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'tectonic-crush',
+            moveId: 'hive-onslaught',
           },
           {
             level: 460,
@@ -214,35 +214,35 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'stare-down',
           'mandible-nip',
-          'mud-fling',
+          'sly-nip',
           'snap-jab',
-          'quick-step',
           'hold-fast',
+          'quick-step',
           'chitter',
-          'clod-hurl',
-          'swarm-darts',
+          'inner-force',
+          'cheap-shot',
           'steady-breath',
           'rolling-charge',
-          'iron-stance',
-          'furrow-charge',
+          'gloom-pulse',
+          'goad',
           'rising-knee',
-          'echo-burst',
           'crushing-hug',
-          'bedrock-pulse',
+          'echo-burst',
+          'guard-breaker',
           'drone-wave',
-          'fault-line',
-          'quicksand-trap',
+          'husk-breaker',
+          'iron-stance',
           'bracing-stance',
           'all-in-rush',
-          'jagged-ground',
+          'dark-scheme',
+          'eclipse-rend',
           'mountain-breaker',
-          'tremor-stomp',
           'grand-clamour',
           'titan-press',
           'chrysalis-flare',
-          'hive-onslaught',
+          'grim-reckoning',
           'second-wind',
-          'tectonic-crush',
+          'hive-onslaught',
           'vanguard-smash',
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'sound'],

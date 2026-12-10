@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'mandible-nip',
           },
           {
             level: 13,
@@ -107,23 +107,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'dust-spiral',
+            moveId: 'chitter',
           },
           {
             level: 35,
-            moveId: 'quick-step',
+            moveId: 'hold-fast',
           },
           {
             level: 42,
-            moveId: 'clod-hurl',
+            moveId: 'inner-force',
           },
           {
             level: 50,
-            moveId: 'goad',
+            moveId: 'gloom-pulse',
           },
           {
             level: 58,
-            moveId: 'gloom-pulse',
+            moveId: 'goad',
           },
           {
             level: 67,
@@ -131,11 +131,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'rising-knee',
           },
           {
             level: 88,
-            moveId: 'furrow-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -143,23 +143,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'crushing-hug',
+            moveId: 'guard-breaker',
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'crushing-hug',
           },
           {
             level: 142,
-            moveId: 'echo-burst',
+            moveId: 'husk-breaker',
           },
           {
             level: 158,
-            moveId: 'quicksand-trap',
+            moveId: 'drone-wave',
           },
           {
             level: 175,
-            moveId: 'steady-breath',
+            moveId: 'echo-burst',
           },
           {
             level: 193,
@@ -171,7 +171,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'tremor-stomp',
+            moveId: 'mountain-breaker',
           },
           {
             level: 253,
@@ -179,7 +179,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'cold-snap',
+            moveId: 'second-wind',
           },
           {
             level: 298,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'hive-onslaught',
           },
           {
             level: 400,
@@ -203,7 +203,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'tectonic-crush',
+            moveId: 'vanguard-smash',
           },
           {
             level: 460,
@@ -212,38 +212,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'sly-nip',
-          'biting-chill',
+          'battle-cry',
           'shoulder-bump',
           'sneer',
-          'mud-fling',
+          'mandible-nip',
           'stare-down',
           'cheap-shot',
           'shade-swipe',
-          'dust-spiral',
-          'quick-step',
-          'clod-hurl',
-          'goad',
+          'chitter',
+          'hold-fast',
+          'inner-force',
           'gloom-pulse',
+          'goad',
           'rolling-charge',
-          'frost-armour',
-          'furrow-charge',
-          'umbral-wave',
-          'crushing-hug',
-          'fault-line',
-          'echo-burst',
-          'quicksand-trap',
+          'rising-knee',
           'steady-breath',
+          'umbral-wave',
+          'guard-breaker',
+          'crushing-hug',
+          'husk-breaker',
+          'drone-wave',
+          'echo-burst',
           'eclipse-rend',
           'dark-scheme',
-          'tremor-stomp',
+          'mountain-breaker',
           'all-in-rush',
-          'cold-snap',
+          'second-wind',
           'grim-reckoning',
           'midnight-requiem',
           'titan-press',
-          'glacier-drop',
+          'hive-onslaught',
           'bracing-stance',
-          'tectonic-crush',
+          'vanguard-smash',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound'],
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'biting-chill',
+            moveId: 'battle-cry',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
+            moveId: 'mandible-nip',
           },
           {
             level: 13,
@@ -340,23 +340,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'dust-spiral',
+            moveId: 'chitter',
           },
           {
             level: 35,
-            moveId: 'quick-step',
+            moveId: 'hold-fast',
           },
           {
             level: 42,
-            moveId: 'clod-hurl',
+            moveId: 'inner-force',
           },
           {
             level: 50,
-            moveId: 'goad',
+            moveId: 'gloom-pulse',
           },
           {
             level: 58,
-            moveId: 'gloom-pulse',
+            moveId: 'goad',
           },
           {
             level: 67,
@@ -364,11 +364,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'frost-armour',
+            moveId: 'rising-knee',
           },
           {
             level: 88,
-            moveId: 'furrow-charge',
+            moveId: 'steady-breath',
           },
           {
             level: 100,
@@ -376,23 +376,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 113,
-            moveId: 'crushing-hug',
+            moveId: 'guard-breaker',
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'crushing-hug',
           },
           {
             level: 142,
-            moveId: 'echo-burst',
+            moveId: 'husk-breaker',
           },
           {
             level: 158,
-            moveId: 'quicksand-trap',
+            moveId: 'drone-wave',
           },
           {
             level: 175,
-            moveId: 'steady-breath',
+            moveId: 'echo-burst',
           },
           {
             level: 193,
@@ -404,7 +404,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'tremor-stomp',
+            moveId: 'mountain-breaker',
           },
           {
             level: 253,
@@ -412,7 +412,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'cold-snap',
+            moveId: 'second-wind',
           },
           {
             level: 298,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'glacier-drop',
+            moveId: 'hive-onslaught',
           },
           {
             level: 400,
@@ -436,7 +436,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'tectonic-crush',
+            moveId: 'vanguard-smash',
           },
           {
             level: 460,
@@ -445,38 +445,38 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'sly-nip',
-          'biting-chill',
+          'battle-cry',
           'shoulder-bump',
           'sneer',
-          'mud-fling',
+          'mandible-nip',
           'stare-down',
           'cheap-shot',
           'shade-swipe',
-          'dust-spiral',
-          'quick-step',
-          'clod-hurl',
-          'goad',
+          'chitter',
+          'hold-fast',
+          'inner-force',
           'gloom-pulse',
+          'goad',
           'rolling-charge',
-          'frost-armour',
-          'furrow-charge',
-          'umbral-wave',
-          'crushing-hug',
-          'fault-line',
-          'echo-burst',
-          'quicksand-trap',
+          'rising-knee',
           'steady-breath',
+          'umbral-wave',
+          'guard-breaker',
+          'crushing-hug',
+          'husk-breaker',
+          'drone-wave',
+          'echo-burst',
           'eclipse-rend',
           'dark-scheme',
-          'tremor-stomp',
+          'mountain-breaker',
           'all-in-rush',
-          'cold-snap',
+          'second-wind',
           'grim-reckoning',
           'midnight-requiem',
           'titan-press',
-          'glacier-drop',
+          'hive-onslaught',
           'bracing-stance',
-          'tectonic-crush',
+          'vanguard-smash',
           'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound'],
