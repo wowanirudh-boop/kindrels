@@ -42,7 +42,7 @@ describe.skipIf(FULL)('fast ladder slice (a smoke test; the full run is the acce
   const SLICE: [AiTier, AiTier, number, number, number][] = [
     [0, 1, 30, 6, 0.6],
     [1, 2, 30, 6, 0.6],
-    [2, 3, 20, 6, 0.55],
+    [2, 3, 40, 6, 0.55],
     [3, 4, 40, 6, 0.4],
   ];
   it.each(SLICE)(
