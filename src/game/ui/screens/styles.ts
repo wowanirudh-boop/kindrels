@@ -156,7 +156,7 @@ export const SCREEN_CSS = `
 .kr-hud{position:absolute;left:0;right:0;top:0;pointer-events:none;z-index:var(--kr-z-hud)}
 .kr-hud__bar{display:flex;align-items:flex-start;gap:${dp(8)};padding:max(var(--kr-safe-top),${dp(8)}) max(var(--kr-safe-right),${dp(10)}) 0 max(var(--kr-safe-left),${dp(10)})}
 .kr-hud__left{display:flex;flex-direction:column;align-items:flex-start;gap:${dp(6)};flex:1;min-width:0}
-.kr-hud__area{pointer-events:none;background:linear-gradient(180deg,var(--kr-paper) 0%,var(--kr-paper) calc(100% - ${dp(6)}),var(--kr-paper-deep) calc(100% - ${dp(6)}),var(--kr-paper-deep) 100%);
+.kr-hud__area{pointer-events:none;background-color:var(--kr-paper);background-image:linear-gradient(180deg,var(--kr-paper) 0%,var(--kr-paper) calc(100% - ${dp(6)}),var(--kr-paper-deep) calc(100% - ${dp(6)}),var(--kr-paper-deep) 100%);
   border:${dp(2.5)} solid var(--kr-ink);border-left:${dp(8)} solid var(--kr-accent);border-radius:${dp(12)};
   box-shadow:inset 0 ${dp(2)} 0 rgba(255,255,255,.5),0 ${dp(4)} 0 rgba(31,45,58,.24);
   padding:${dp(4)} ${dp(14)};font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:var(--kr-fs-l)}

@@ -181,8 +181,10 @@ export class BattleHud {
     ensureBattleStyles(kit.root.ownerDocument);
     this.frame = h('div', { class: 'kb-frame' });
     this.tickerText = h('span', { class: 'kb-ticker__text', 'aria-live': 'polite', role: 'log' });
-    this.logButton = focusable(
-      h('button', { type: 'button', class: 'kb-ticker__log', onclick: () => this.openLog() }, bt('log.open')),
+    this.logButton = h(
+      'button',
+      { type: 'button', class: 'kb-ticker__log', onclick: () => this.openLog() },
+      bt('log.open'),
     );
     this.ticker = h('div', { class: 'kb-ticker' }, this.tickerText, this.logButton);
     this.playerStrip = h('div', { class: 'kb-strip kb-strip--player', 'aria-label': bt('strip.you') });
@@ -264,13 +266,23 @@ export class BattleHud {
     const p = l.panel;
     if (this.mode === 'idle') {
       const stripW = Math.min(260, Math.max(150, p.w * 0.34));
-      const playerStrip: Rect = { x: p.x + p.w - 12 - stripW, y: p.y + p.h - STRIP_H - 8, w: stripW, h: STRIP_H };
+      const playerStrip: Rect = {
+        x: p.x + p.w - 12 - stripW,
+        y: p.y + p.h - STRIP_H - 8,
+        w: stripW,
+        h: STRIP_H,
+      };
       const ticker: Rect = { x: p.x + 14, y: p.y + 8, w: p.w - 28, h: playerStrip.y - p.y - 12 };
       return { panel: p, ticker, playerStrip, commands: l.commands };
     }
     const th = tickerH(l.k);
     const stripW = Math.min(240, Math.max(150, p.w * 0.32));
-    const playerStrip: Rect = { x: p.x + p.w - 10 - stripW, y: p.y + (th - STRIP_H) / 2, w: stripW, h: STRIP_H };
+    const playerStrip: Rect = {
+      x: p.x + p.w - 10 - stripW,
+      y: p.y + (th - STRIP_H) / 2,
+      w: stripW,
+      h: STRIP_H,
+    };
     const ticker: Rect = { x: p.x + 10, y: p.y + 2, w: playerStrip.x - GAP - (p.x + 10), h: th - 4 };
     const commands: Rect = { x: p.x, y: p.y + th, w: p.w, h: p.h - th };
     return { panel: p, ticker, playerStrip, commands };

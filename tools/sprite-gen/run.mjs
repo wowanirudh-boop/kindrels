@@ -11,7 +11,7 @@
  * Usage:
  *   node tools/sprite-gen/run.mjs [--limit N] [--concurrency N] [--retry-failed]
  */
-import { spawn, execFileSync } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import { stripTypeScriptTypes } from 'node:module';
 import path from 'node:path';
@@ -47,13 +47,27 @@ const MODEL = argv.includes('--sol') ? 'gpt-6.1-sol' : 'gpt-6.1-terra';
 
 // Showcase / battle-fixture forms to prioritize first
 const PRIORITY_FORMS = new Set([
-  'glasstorm', 'spirewhal', 'boilcalf', 'elmsprig', 'bullfry',
-  'brimbub', 'kiteray', 'grovescarab', 'mangrovern', 'vaultmanta',
+  'glasstorm',
+  'spirewhal',
+  'boilcalf',
+  'elmsprig',
+  'bullfry',
+  'brimbub',
+  'kiteray',
+  'grovescarab',
+  'mangrovern',
+  'vaultmanta',
 ]);
 
 const REGION_ORDER = [
-  'tidewater', 'terrace', 'starwell', 'fjord', 'canopy',
-  'sky-shelf', 'iron-capital', 'first-wilds',
+  'tidewater',
+  'terrace',
+  'starwell',
+  'fjord',
+  'canopy',
+  'sky-shelf',
+  'iron-capital',
+  'first-wilds',
 ];
 
 function loadStarterFormIds() {
@@ -73,12 +87,16 @@ function loadStarterFormIds() {
 
 function loadBrief(familyId) {
   const p = path.join(FAMILIES_DIR, familyId, 'brief.ts');
-  const src = fs.readFileSync(p, 'utf8')
+  const src = fs
+    .readFileSync(p, 'utf8')
     .replace(/^import\s+[\s\S]*?;\s*$/gm, '')
     .replace(/export\s+const\s+brief/, 'const brief');
   const code = stripTypeScriptTypes(src);
   const fn = new Function('familyId', 'formId', `${code}\nreturn brief;`);
-  return fn((s) => s, (s) => s);
+  return fn(
+    (s) => s,
+    (s) => s,
+  );
 }
 
 /** Splits families with >3 stages (e.g. impkin's 7 branches) into <=3-stage sheets. */
@@ -126,11 +144,7 @@ function buildPrompt(job) {
   const n = stages.length;
   const size = n === 1 ? '1024x1024 square' : '1536x1024 landscape';
   const countWord = ['', 'ONE', 'TWO', 'THREE'][n] || String(n);
-  const posWords = n === 1
-    ? ['Center']
-    : n === 2
-      ? ['Left', 'Right']
-      : ['Left', 'Middle', 'Right'];
+  const posWords = n === 1 ? ['Center'] : n === 2 ? ['Left', 'Right'] : ['Left', 'Middle', 'Right'];
 
   const pal = Object.entries(brief.palette || {})
     .map(([k, v]) => `${k} ${v}`)
@@ -168,7 +182,9 @@ function buildPrompt(job) {
     avoid ? `Avoid: ${avoid}` : '',
     '',
     `After generating, copy the output PNG to ${outRel}, verify with view_image that it has transparent background, ${n > 1 ? `all ${n} creatures cleanly separated left-to-right` : 'the creature cleanly centered'}, facing right, and zero text. If it fails any check, regenerate once. Reply OK.`,
-  ].filter(Boolean).join('\n');
+  ]
+    .filter(Boolean)
+    .join('\n');
 }
 
 function chooseAnchor(brief) {
@@ -181,10 +197,14 @@ function runCodex(promptText, anchorPath) {
   return new Promise((resolve) => {
     const args = [
       'exec',
-      '-m', MODEL,
-      '-c', 'model_reasoning_effort="medium"',
-      '--sandbox', 'danger-full-access',
-      '-i', anchorPath,
+      '-m',
+      MODEL,
+      '-c',
+      'model_reasoning_effort="medium"',
+      '--sandbox',
+      'danger-full-access',
+      '-i',
+      anchorPath,
       '-',
     ];
     const child = spawn('codex', args, {
@@ -194,8 +214,12 @@ function runCodex(promptText, anchorPath) {
     });
     let out = '';
     let err = '';
-    child.stdout.on('data', (d) => { out += d.toString(); });
-    child.stderr.on('data', (d) => { err += d.toString(); });
+    child.stdout.on('data', (d) => {
+      out += d.toString();
+    });
+    child.stderr.on('data', (d) => {
+      err += d.toString();
+    });
     child.on('error', (e) => {
       clearTimeout(timer);
       resolve({ ok: false, rateLimited: false, error: `spawn error: ${e.message}` });
@@ -235,9 +259,9 @@ function rebuildIndex() {
 
 async function main() {
   const starters = loadStarterFormIds();
-  const familyIds = fs.readdirSync(FAMILIES_DIR).filter((d) =>
-    fs.existsSync(path.join(FAMILIES_DIR, d, 'brief.ts')),
-  );
+  const familyIds = fs
+    .readdirSync(FAMILIES_DIR)
+    .filter((d) => fs.existsSync(path.join(FAMILIES_DIR, d, 'brief.ts')));
 
   const briefs = [];
   for (const id of familyIds) {
@@ -282,14 +306,18 @@ async function main() {
     rebuildIndex();
   }
 
-  const todo = jobs.filter((job) => {
-    const st = progress[job.jobId]?.status;
-    if (st === 'done' && allFormsExist(job.stages)) return false;
-    if (st === 'failed' && !RETRY_FAILED) return false;
-    return true;
-  }).slice(0, LIMIT);
+  const todo = jobs
+    .filter((job) => {
+      const st = progress[job.jobId]?.status;
+      if (st === 'done' && allFormsExist(job.stages)) return false;
+      if (st === 'failed' && !RETRY_FAILED) return false;
+      return true;
+    })
+    .slice(0, LIMIT);
 
-  console.log(`Sprite pipeline: ${briefs.length} families (${jobs.length} sheets), ${Object.values(progress).filter((p) => p.status === 'done').length} done, ${todo.length} queued (model=${MODEL}, concurrency=${CONCURRENCY}).`);
+  console.log(
+    `Sprite pipeline: ${briefs.length} families (${jobs.length} sheets), ${Object.values(progress).filter((p) => p.status === 'done').length} done, ${todo.length} queued (model=${MODEL}, concurrency=${CONCURRENCY}).`,
+  );
   if (todo.length === 0) {
     rebuildIndex();
     return;
@@ -308,7 +336,9 @@ async function main() {
       const prompt = buildPrompt(job);
       fs.writeFileSync(path.join(PROMPTS_DIR, `${job.jobId}.txt`), prompt, 'utf8');
       const anchor = chooseAnchor(job.brief);
-      console.log(`[w${wid}] (${myIdx + 1}/${todo.length}) Generating ${job.jobId} (${job.stages.length} stages)...`);
+      console.log(
+        `[w${wid}] (${myIdx + 1}/${todo.length}) Generating ${job.jobId} (${job.stages.length} stages)...`,
+      );
 
       const res = await runCodex(prompt, anchor);
       const rawPath = path.join(RAW_DIR, `${job.jobId}.png`);
@@ -339,12 +369,20 @@ async function main() {
             rebuildIndex();
           }
         } catch (e) {
-          progress[job.jobId] = { status: 'failed', error: `slice: ${e.message}`, updatedAt: new Date().toISOString() };
+          progress[job.jobId] = {
+            status: 'failed',
+            error: `slice: ${e.message}`,
+            updatedAt: new Date().toISOString(),
+          };
           saveProgress(progress);
           console.error(`[w${wid}] Slice failed for ${job.jobId}:`, e.message);
         }
       } else {
-        progress[job.jobId] = { status: 'failed', error: res.error || 'no PNG produced', updatedAt: new Date().toISOString() };
+        progress[job.jobId] = {
+          status: 'failed',
+          error: res.error || 'no PNG produced',
+          updatedAt: new Date().toISOString(),
+        };
         saveProgress(progress);
         console.error(`[w${wid}] Failed ${job.jobId}: ${(res.error || 'no PNG').slice(0, 160)}`);
       }

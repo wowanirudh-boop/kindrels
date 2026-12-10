@@ -29,7 +29,7 @@ export const COLOR = {
   stamina: '#3695C9',
   xp: '#4AA8F0',
   ep: '#E8A92C',
-  expertise: '#2E9E6A',
+  expertise: '#1D754B',
   /** Text on dark chips and the dark text candidate on light ones. */
   light: '#FFFDF8',
   dark: '#1F2D3A',
