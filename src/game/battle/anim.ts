@@ -200,6 +200,7 @@ export class Animator {
           this.feedback(() =>
             hud.callout(bt(e.caught ? 'fx.caught' : 'fx.free'), e.caught ? 'caught' : 'free'),
           );
+          if (!e.caught) await wait(420 * this.fxScale());
         }
         await this.say(lines);
         return;

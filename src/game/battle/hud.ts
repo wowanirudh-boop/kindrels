@@ -89,6 +89,7 @@ export function plateContent(
     kind: 'stamina',
     value: d.stamina,
     max: d.staminaMax,
+    numbers: own,
     ...(ghost !== undefined ? { ghost } : {}),
   });
   stamina.classList.add('kb-plate__stamina');

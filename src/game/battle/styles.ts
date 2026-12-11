@@ -245,6 +245,8 @@ export const BATTLE_CSS = `
 .kb-opt__hpfill{display:block;height:100%;background:var(--kr-hp-good)}
 .kb-opt__hpfill--mid{background:var(--kr-hp-mid)}.kb-opt__hpfill--low{background:var(--kr-hp-low)}
 .kb-switch-note{flex-basis:100%;grid-column:1/-1}
+.kb-opt--practice{box-shadow:0 0 0 ${dp(3)} #ffd23f,0 ${dp(4)} 0 rgba(27,23,18,.32)}
+.kb-opt__practice{display:inline-flex;align-items:center;padding:${dp(1)} ${dp(7)};border-radius:${dp(999)};background:#ffd23f;color:#1b1712;font-size:var(--kr-fs-xs);font-weight:800;margin-top:${dp(2)};align-self:flex-start}
 `;
 
 const STYLE_ID = 'kb-battle-styles';

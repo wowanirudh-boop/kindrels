@@ -43,6 +43,7 @@ export const BATTLE_EN = {
   'cmd.noCall': 'No Call',
   'cmd.callChosen': 'Call: {call}',
   'cmd.clearCall': 'No Call this turn',
+  'cmd.practiceMove': '★ Practice move',
   'cmd.slotA': 'A',
   'cmd.slotB': 'B',
   'cmd.switchTo': 'Switch → {name}',
@@ -118,6 +119,8 @@ export const BATTLE_EN = {
   'hint.noneOne': '✕ No effect',
   'help.stamina': 'Stamina: moves spend it, Rest restores it',
   'help.cp': 'Call points: spend them on Calls (the Call button)',
+  'help.callsRule':
+    'Calls spend Call Points (CP) and pair with your Kindrel’s move — they don’t cost a turn.',
   'help.settling':
     'A Kindrel that has just come in settles in: it must stay in for a few turns before you can switch it out.',
   'help.switchCap': 'This battle allows a set number of switches by choice; they are used up.',

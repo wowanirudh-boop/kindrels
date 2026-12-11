@@ -828,6 +828,10 @@ export class CommandPanel {
         el.style.setProperty('--kb-type', TYPE_STYLES[o.type].color);
         el.style.setProperty('--kb-type-ink', TYPE_STYLES[o.type].ink);
       }
+      if (this.d.practice && m.group === 'fight' && o.id === first && o.group === 'move') {
+        el.classList.add('kb-opt--practice');
+        el.append(h('span', { class: 'kb-opt__practice' }, bt('cmd.practiceMove')));
+      }
       return el;
     };
     const moves = options.filter((o) => o.group === 'move');
@@ -906,6 +910,7 @@ export class CommandPanel {
     const current = b.call();
     const nodes: (HTMLElement | null)[] = [
       this.backBtn(),
+      h('p', { class: 'kb-offer kb-switch-note', dataset: { note: 'calls-rule' } }, bt('help.callsRule')),
       current
         ? this.btn(
             bt('cmd.clearCall'),
