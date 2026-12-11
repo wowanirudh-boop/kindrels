@@ -84,59 +84,91 @@ const TILE_TONE: Readonly<Record<Difficulty, string>> = {
  */
 export const STEP_GUARD_MS = BURST_GAP_MS;
 
+const BASE_URL = () => (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
+
+/** Painted cel-shaded RPG protagonist portrait (with procedural overworld sprite fallback). */
+function playerPortrait(look: (typeof PLAYER_LOOKS)[number], size: 'card' | 'sum' = 'card'): HTMLElement {
+  const frame = h('div', { class: `kr-ng__portrait kr-ng__portrait--${size}` });
+  const img = h('img', {
+    class: 'kr-ng__portrait-img',
+    src: `${BASE_URL()}art/portraits/${look.id}.webp`,
+    alt: '',
+    'aria-hidden': 'true',
+  });
+  img.addEventListener('error', () => {
+    frame.replaceChildren(lookCanvas(look));
+  });
+  frame.append(img);
+  return frame;
+}
+
 export const NEW_GAME_CSS = `
 .kr-ng{position:absolute;inset:0;pointer-events:auto;overflow:auto;display:flex;justify-content:center;align-items:flex-start;
-  background:rgba(20,18,30,.62);padding:calc(var(--kr-safe-top,0px) + 12px) calc(var(--kr-safe-right,0px) + 12px) calc(var(--kr-safe-bottom,0px) + 12px) calc(var(--kr-safe-left,0px) + 12px);box-sizing:border-box}
-.kr-ng__card{width:min(100%,880px);margin:auto 0;background:var(--kr-paper,#f4efe6);color:var(--kr-ink,#1b1712);border:3px solid #1b1712;border-radius:18px;
-  box-shadow:0 6px 0 rgba(27,23,18,.5);padding:16px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box}
-.kr-ng__top{display:flex;align-items:center;gap:10px}
+  background:rgba(14,20,28,.72);backdrop-filter:blur(4px);padding:calc(var(--kr-safe-top,0px) + 12px) calc(var(--kr-safe-right,0px) + 12px) calc(var(--kr-safe-bottom,0px) + 12px) calc(var(--kr-safe-left,0px) + 12px);box-sizing:border-box}
+.kr-ng__card{width:min(100%,960px);margin:auto 0;background-color:#243240;color:#FFFDF8;border:3px solid #121b24;border-radius:18px;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.12),0 10px 28px rgba(0,0,0,.55);padding:18px 20px;display:flex;flex-direction:column;gap:14px;box-sizing:border-box}
+.kr-ng__top{display:flex;align-items:center;gap:12px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.14)}
 .kr-ng__top .kr-btn{flex:none}
-.kr-ng__heads{flex:1;min-width:0}
-.kr-ng__step{margin:0;font-weight:800;font-size:var(--kr-fs-s,14px);letter-spacing:.08em;text-transform:uppercase;color:var(--kr-ink-soft,#5a5048)}
-.kr-ng__title{margin:0;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:clamp(22px,4.4vmin,32px);line-height:1.15;overflow-wrap:anywhere}
-.kr-ng__dots{display:flex;gap:6px;flex:none}
-.kr-ng__dots i{width:10px;height:10px;border-radius:50%;background:var(--kr-paper-deep,#ddd3c2);border:2px solid #1b1712}
-.kr-ng__dots i.on{background:var(--kr-accent,#a8441f)}
-.kr-ng__note{margin:0;color:var(--kr-ink-soft,#5a5048);font-weight:700;text-align:center}
-.kr-ng__hint{margin:0;color:var(--kr-ink-soft,#5a5048);font-size:var(--kr-fs-s,14px);text-align:center}
+.kr-ng__heads{flex:1;min-width:0;text-align:center}
+.kr-ng__step{margin:0;font-weight:800;font-size:var(--kr-fs-s,13px);letter-spacing:.1em;text-transform:uppercase;color:#A9C0D4}
+.kr-ng__title{margin:2px 0 0;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:clamp(22px,4.2vmin,30px);line-height:1.15;overflow-wrap:anywhere;color:#FFFDF8}
+.kr-ng__dots{display:flex;gap:7px;flex:none}
+.kr-ng__dots i{width:11px;height:11px;border-radius:50%;background:#35485B;border:2px solid #121b24}
+.kr-ng__dots i.on{background:#FFD23F;box-shadow:0 0 8px rgba(255,210,63,.55)}
+.kr-ng__note{margin:0;color:#D6E3EE;font-weight:700;text-align:center;font-size:15px}
+.kr-ng__hint{margin:0;color:#A9C0D4;font-size:var(--kr-fs-s,13px);text-align:center}
 .kr-ng__error:empty{display:none}
-.kr-ng__error{margin:0;color:var(--kr-danger,#b3261e);font-weight:800;text-align:center}
+.kr-ng__error{margin:0;color:#FF8A80;font-weight:800;text-align:center}
 .kr-ng__row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
-.kr-ng__row .kr-btn{min-width:120px;font-size:18px}
-.kr-ng__tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
-.kr-ng__tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px;text-align:left;border-radius:14px;cursor:pointer;
-  border:3px solid #1b1712;background:color-mix(in srgb,var(--tone) 16%,#fffaf0);color:inherit;font:inherit;min-height:120px;position:relative;box-shadow:0 4px 0 rgba(27,23,18,.35)}
-.kr-ng__tile[aria-checked="true"]{background:color-mix(in srgb,var(--tone) 34%,#fffaf0);box-shadow:inset 0 0 0 3px var(--tone),0 4px 0 rgba(27,23,18,.35)}
-.kr-ng__tile-name{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.kr-ng__tile-name::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--tone);border:2px solid #1b1712}
-.kr-ng__tile-about{font-weight:600;line-height:1.3}
-.kr-ng__tag{background:#1b1712;color:#fff7e8;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;letter-spacing:.04em}
-.kr-ng__field{display:flex;align-items:center;gap:10px;border:3px solid #1b1712;border-radius:12px;background:#fffaf0;padding:4px 12px}
-.kr-ng__input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:28px;padding:6px 0;color:inherit;outline:none}
-.kr-ng__field:focus-within{box-shadow:0 0 0 3px var(--kr-focus,#ffcf3d)}
-.kr-ng__count{font-weight:800;color:var(--kr-ink-soft,#5a5048);white-space:nowrap}
+.kr-ng__row .kr-btn{min-width:128px;font-size:18px}
+.kr-ng__tiles{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.kr-ng__tile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:16px 12px 14px;border-radius:14px;cursor:pointer;
+  border:3px solid #121b24;border-top:7px solid var(--tone);background-color:#FFFDF8;
+  background-image:linear-gradient(180deg,#FFFDF8 0%,#FFFDF8 calc(100% - 8px),#EFE6D3 calc(100% - 8px),#EFE6D3 100%);
+  color:#1F2D3A;font:inherit;min-height:190px;position:relative;box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 4px 0 rgba(10,16,22,.45);
+  transition:transform 120ms ease,box-shadow 120ms ease}
+.kr-ng__tile:hover{transform:translateY(-2px)}
+.kr-ng__tile[aria-checked="true"]{background-color:#FFF9EB;
+  background-image:linear-gradient(180deg,color-mix(in srgb,var(--tone) 12%,#FFFDF8) 0%,#FFFDF8 calc(100% - 8px),#EFE6D3 calc(100% - 8px),#EFE6D3 100%);
+  box-shadow:0 0 0 3px #FFD23F,0 5px 0 rgba(10,16,22,.5)}
+.kr-ng__crest{width:76px;height:76px;object-fit:contain;flex:none;filter:drop-shadow(0 3px 4px rgba(18,27,36,.28))}
+.kr-ng__tile-name{font-family:Fredoka,Nunito,sans-serif;font-weight:700;font-size:21px;display:flex;flex-direction:column;align-items:center;gap:4px;color:#1F2D3A;line-height:1.15}
+.kr-ng__tile-about{font-weight:600;font-size:14px;line-height:1.35;color:#415160}
+.kr-ng__tag{background:#1F2D3A;color:#FFD23F;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.kr-ng__field{display:flex;align-items:center;gap:10px;border:3px solid #121b24;border-radius:12px;background-color:#FFFDF8;color:#1F2D3A;padding:4px 12px}
+.kr-ng__input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:28px;padding:6px 0;color:#1F2D3A;outline:none}
+.kr-ng__field:focus-within{box-shadow:0 0 0 3px var(--kr-focus,#FFD23F)}
+.kr-ng__count{font-weight:800;color:#4A5662;white-space:nowrap}
 .kr-ng__chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.kr-ng__chip{border-radius:999px;border:2px solid #1b1712;background:#fffaf0;font:inherit;font-weight:800;padding:6px 14px;min-height:44px;min-width:44px;cursor:pointer;color:inherit}
-.kr-ng__chip[aria-pressed="true"]{background:var(--kr-accent,#a8441f);color:#fff7e8}
-.kr-ng__chip--roll{background:#ffe2a8}
+.kr-ng__chip{border-radius:999px;border:2px solid #121b24;background-color:#FFFDF8;color:#1F2D3A;font:inherit;font-weight:800;padding:6px 14px;min-height:44px;min-width:44px;cursor:pointer;box-shadow:0 2px 0 rgba(10,16,22,.35)}
+.kr-ng__chip[aria-pressed="true"]{background-color:var(--kr-accent,#a8441f);color:#FFFDF8}
+.kr-ng__chip--roll{background-color:#FFE2A8;color:#1F2D3A}
 .kr-ng__keys{display:grid;gap:6px;grid-template-columns:repeat(13,minmax(0,1fr))}
-.kr-ng__key{min-height:44px;min-width:0;border-radius:8px;border:2px solid #1b1712;background:#fffaf0;font:inherit;font-weight:800;font-size:18px;cursor:pointer;color:inherit;padding:0}
+.kr-ng__key{min-height:44px;min-width:0;border-radius:8px;border:2px solid #121b24;background-color:#FFFDF8;color:#1F2D3A;font:inherit;font-weight:800;font-size:18px;cursor:pointer;padding:0;box-shadow:0 2px 0 rgba(10,16,22,.35)}
 .kr-ng__keyrow{display:grid;gap:6px;grid-template-columns:1fr 2fr 1fr 1fr}
 .kr-ng__key--wide{font-size:16px}
-.kr-ng__key--done{background:var(--kr-accent,#a8441f);color:#fff7e8}
-.kr-ng__looks{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
-.kr-ng__look{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;border-radius:12px;border:3px solid #1b1712;background:#fffaf0;cursor:pointer;font:inherit;color:inherit}
-.kr-ng__look[aria-checked="true"]{background:var(--kr-paper-deep,#ddd3c2);box-shadow:inset 0 0 0 3px var(--kr-accent,#a8441f)}
-.kr-ng__look-name{font-weight:800}
-.kr-ng__sum{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap}
-.kr-ng__sum canvas{max-height:min(30vh,180px)!important;width:auto!important}
-.kr-ng__facts{display:grid;grid-template-columns:auto auto;gap:6px 16px;margin:0;font-size:18px}
-.kr-ng__facts dt{font-weight:800;color:var(--kr-ink-soft,#5a5048)}
-.kr-ng__facts dd{margin:0;font-weight:800}
+.kr-ng__key--done{background-color:var(--kr-accent,#a8441f);color:#FFFDF8}
+.kr-ng__looks{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.kr-ng__look{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 10px 12px;border-radius:14px;border:3px solid #121b24;
+  background-color:#FFFDF8;background-image:linear-gradient(180deg,#FFFDF8 0%,#FFFDF8 calc(100% - 8px),#EFE6D3 calc(100% - 8px),#EFE6D3 100%);
+  cursor:pointer;font:inherit;color:#1F2D3A;box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 4px 0 rgba(10,16,22,.45);transition:transform 120ms ease}
+.kr-ng__look:hover{transform:translateY(-2px)}
+.kr-ng__look[aria-checked="true"]{background-color:#FFF9EB;box-shadow:0 0 0 3px #FFD23F,0 5px 0 rgba(10,16,22,.5)}
+.kr-ng__portrait{width:100%;aspect-ratio:1/1;border-radius:11px;background-color:#E4F3E2;background-image:radial-gradient(circle at 50% 35%,#F5FBF3 0%,#D7ECD3 100%);
+  border:2px solid #BDD7BA;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;padding:6px 4px 0;box-sizing:border-box}
+.kr-ng__portrait--sum{width:156px;height:156px;flex:none}
+.kr-ng__portrait-img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 3px 4px rgba(18,27,36,.22))}
+.kr-ng__look-name{font-family:Fredoka,Nunito,sans-serif;font-weight:700;font-size:17px;color:#1F2D3A;text-align:center;line-height:1.2}
+.kr-ng__sum{display:flex;gap:20px;align-items:center;justify-content:center;flex-wrap:wrap;background-color:#FFFDF8;color:#1F2D3A;border:3px solid #121b24;border-radius:14px;padding:16px 20px;box-shadow:0 4px 0 rgba(10,16,22,.35)}
+.kr-ng__sum canvas{max-height:min(28vh,160px)!important;width:auto!important}
+.kr-ng__facts{display:grid;grid-template-columns:auto auto;gap:8px 18px;margin:0;font-size:18px;color:#1F2D3A}
+.kr-ng__facts dt{font-weight:800;color:#4A5662}
+.kr-ng__facts dd{margin:0;font-weight:800;color:#1F2D3A}
 .kr-root[data-kr-layout="phone-portrait"] .kr-ng__keys,.kr-ng--narrow .kr-ng__keys{grid-template-columns:repeat(7,minmax(0,1fr))}
-@media (max-width:560px){.kr-ng__keys{grid-template-columns:repeat(7,minmax(0,1fr))}.kr-ng__tile{min-height:0}.kr-ng__card{padding:12px}}
-@media (max-height:500px){.kr-ng__tile{min-height:0;padding:10px}.kr-ng__tile-name{font-size:20px}.kr-ng__card{gap:8px;padding:10px}
-  .kr-ng__input{font-size:22px;padding:2px 0}.kr-ng__keys{grid-template-columns:repeat(13,minmax(0,1fr))}}
+@media (max-width:720px){.kr-ng__tiles,.kr-ng__looks{grid-template-columns:repeat(2,minmax(0,1fr))}.kr-ng__tile{min-height:0}.kr-ng__crest{width:56px;height:56px}}
+@media (max-width:560px){.kr-ng__keys{grid-template-columns:repeat(7,minmax(0,1fr))}.kr-ng__card{padding:12px}}
+@media (max-height:500px){.kr-ng__tile{min-height:0;padding:10px 8px;gap:4px}.kr-ng__crest{width:46px;height:46px}.kr-ng__tile-name{font-size:17px}.kr-ng__tile-about{font-size:12px}.kr-ng__card{gap:8px;padding:10px}
+  .kr-ng__portrait{max-height:110px}.kr-ng__input{font-size:22px;padding:2px 0}.kr-ng__keys{grid-template-columns:repeat(13,minmax(0,1fr))}}
 `;
 
 function ensureCss(doc: Document): void {
@@ -245,6 +277,12 @@ export function runNewGameFlow(
             dataset: { difficulty: d },
             style: { '--tone': TILE_TONE[d] },
           },
+          h('img', {
+            class: 'kr-ng__crest',
+            src: `${BASE_URL()}art/ui/diff-${d}.webp`,
+            alt: '',
+            'aria-hidden': 'true',
+          }),
           h(
             'span',
             { class: 'kr-ng__tile-name' },
@@ -455,7 +493,7 @@ export function runNewGameFlow(
             'aria-label': `${label}: ${lookDescription(look)}`,
             dataset: { look: String(i) },
           },
-          lookCanvas(look),
+          playerPortrait(look, 'card'),
           h('span', { class: 'kr-ng__look-name' }, label),
         );
         card.addEventListener('click', () => choose(i));
@@ -501,7 +539,7 @@ export function runNewGameFlow(
           h(
             'div',
             { class: 'kr-ng__sum' },
-            look ? lookCanvas(look) : null,
+            look ? playerPortrait(look, 'sum') : null,
             h(
               'dl',
               { class: 'kr-ng__facts' },
