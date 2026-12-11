@@ -97,7 +97,7 @@ export class BattleScene extends Phaser.Scene {
   private viewport: Viewport | null = null;
   private readonly sprites = new Map<string, SlotSprite>();
   private motion: Motion = 'full';
-  private backdropId: BattleBackdropId = 'plains';
+  private backdropId: BattleBackdropId | null = 'plains';
   /** Tweens and clips started (tests check `minimal` starts none). */
   effects = 0;
 
@@ -121,8 +121,8 @@ export class BattleScene extends Phaser.Scene {
     for (const s of this.sprites.values()) s.setIdle(m === 'full');
   }
 
-  /** Selects the painted cel-shaded battle backdrop for this encounter. */
-  setBackdrop(id: BattleBackdropId): void {
+  /** Selects the painted cel-shaded battle backdrop for this encounter (or null for flat fallback). */
+  setBackdrop(id: BattleBackdropId | null): void {
     if (this.backdropId === id) return;
     this.backdropId = id;
     if (this.layout && this.viewport) this.drawBackground();
@@ -175,9 +175,11 @@ export class BattleScene extends Phaser.Scene {
       const rh = Math.max(10, b.w * 0.12) * v.k;
       return { gx, gy: gy - rh * 0.15, rw, rh };
     });
-    const img = loadBackdrop(this.backdropId, () => {
-      if (this.layout && this.viewport && this.scene.isActive()) this.drawBackground();
-    });
+    const img = this.backdropId
+      ? loadBackdrop(this.backdropId, () => {
+          if (this.layout && this.viewport && this.scene.isActive()) this.drawBackground();
+        })
+      : null;
     this.bg?.destroy();
     this.bg = canvasImage(this, 'field', 0, 0, W, H, (ctx) => {
       if (img) {

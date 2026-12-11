@@ -118,6 +118,7 @@ export async function startBattleFixture(game: Phaser.Game, params: URLSearchPar
       motion,
       speed,
       hints,
+      backdrop: null,
       confirmCommit,
     });
     current = view;

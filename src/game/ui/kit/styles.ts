@@ -25,7 +25,7 @@ export const KIT_CSS = `
 .kr-screen__title{font-size:var(--kr-fs-xl);flex:1}
 .kr-screen__actions{display:flex;gap:${dp(8)};flex-wrap:wrap}
 .kr-screen__body{flex:1;padding-top:${dp(12)};display:flex;flex-direction:column;gap:${dp(16)}}
-.kr-panel{background:linear-gradient(180deg,var(--kr-card) 0%,var(--kr-card) calc(100% - ${dp(10)}),var(--kr-paper-deep) calc(100% - ${dp(10)}),var(--kr-paper-deep) 100%);
+.kr-panel{background-color:var(--kr-card);background-image:linear-gradient(180deg,var(--kr-card) 0%,var(--kr-card) calc(100% - ${dp(10)}),var(--kr-paper-deep) calc(100% - ${dp(10)}),var(--kr-paper-deep) 100%);
   border:max(${dp(2.5)},var(--kr-line-w)) solid var(--kr-ink);border-radius:${dp(14)};padding:${dp(16)};display:flex;flex-direction:column;gap:${dp(12)};
   box-shadow:inset 0 ${dp(3)} 0 rgba(255,255,255,.55),0 ${dp(5)} 0 rgba(31,45,58,.2)}
 .kr-panel__title{font-size:var(--kr-fs-l)}

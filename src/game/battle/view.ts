@@ -97,6 +97,8 @@ export interface BattleViewOptions {
    * line and marks it seen, or null when it has shown before. Without it no term notes show.
    */
   firstUse?: (term: string) => string | null;
+  /** Override painted backdrop (`null` keeps the flat Canvas 2D fallback field for fixture checks). */
+  backdrop?: BattleBackdropId | null;
 }
 
 /** Terms explained as a battle starts, in order; at most `START_TERMS` show per battle. */
@@ -281,7 +283,7 @@ export class BattleView {
     });
     this.scene = scene;
     scene.setMotion(this.o.motion);
-    scene.setBackdrop(this.backdropForSetup());
+    scene.setBackdrop(this.o.backdrop !== undefined ? this.o.backdrop : this.backdropForSetup());
     const trainers = portraitTrainers(this.o.setup);
     const portraits =
       trainers.length > 0
