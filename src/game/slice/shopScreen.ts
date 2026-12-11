@@ -11,6 +11,7 @@ import type { ItemId } from '../../contracts/ids';
 import { maxBuyable, type ShopLine, type ShopScreenModel } from '../campaign/shop';
 import { focusable, h, type Kit, keyHint, openDialog, svgIcon } from '../ui/kit';
 import { ICONS } from '../ui/kit/icons';
+import { itemIconImg } from '../ui/screens/itemIcon';
 import { isTouch } from './guide';
 
 export const SHOP_SCREEN_CSS = `
@@ -22,6 +23,7 @@ export const SHOP_SCREEN_CSS = `
 .kr-shop__row{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:calc(var(--kr-dp) * 8);padding:calc(var(--kr-dp) * 6) calc(var(--kr-dp) * 10);
   border:var(--kr-line-w) solid var(--kr-line);border-radius:calc(var(--kr-dp) * 10);background:var(--kr-card);min-height:var(--kr-hit)}
 .kr-shop__row[aria-disabled="true"]{background:var(--kr-paper-deep)}
+.kr-shop__info{display:flex;align-items:center;gap:calc(var(--kr-dp) * 10);min-width:0}
 .kr-shop__name{font-weight:800}
 .kr-shop__meta{display:block;font-size:var(--kr-fs-xs);color:var(--kr-ink-soft);font-weight:600}
 .kr-shop__qty{display:inline-flex;align-items:center;gap:calc(var(--kr-dp) * 4)}
@@ -111,6 +113,11 @@ export function openShopScreen(
         },
         buyLabel,
       );
+      const icon = itemIconImg({
+        id: line.id,
+        name: line.name,
+        kind: line.id.includes('orb') ? 'orb' : 'healing',
+      });
       const el = h(
         'div',
         {
@@ -119,7 +126,12 @@ export function openShopScreen(
           'aria-label': line.name,
           dataset: { item: line.id, key: `shop-${line.id}` },
         },
-        h('span', {}, h('span', { class: 'kr-shop__name' }, line.name), meta, reason),
+        h(
+          'span',
+          { class: 'kr-shop__info' },
+          icon,
+          h('span', {}, h('span', { class: 'kr-shop__name' }, line.name), meta, reason),
+        ),
         h(
           'span',
           { class: 'kr-shop__qty' },

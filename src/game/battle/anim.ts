@@ -11,6 +11,7 @@ import type { MoveId } from '../../contracts/ids';
 import type { InputAction } from '../../contracts/input';
 import { STATUS_LOOKS } from '../../contracts/statuses';
 import { battleEventAudio, lowHpAudio } from '../audio/hooks';
+import { TYPE_STYLES } from '../ui/types/typeStyle';
 import { type DescribeContext, describeEvent } from './describe';
 import type { BattleHud } from './hud';
 import type { BattleScene } from './scene';
@@ -138,6 +139,17 @@ export class Animator {
               ? 'attackSpecial'
               : 'status';
         display.apply(e);
+        if (clip === 'attackSpecial' && def) {
+          const nextTarget = next.find((ev) => ev.target && typeof ev.target === 'object')?.target as
+            | W
+            | undefined;
+          const dest: { side: SideId; slot: number } = nextTarget ?? {
+            side: (who.side === 0 ? 1 : 0) as SideId,
+            slot: 0,
+          };
+          const color = TYPE_STYLES[def.type].color;
+          this.feedback(() => hud.specialBeam(who, dest, color));
+        }
         await Promise.all([scene.clip(who.side, who.slot, clip, this.aim(who, next)), this.say(lines)]);
         return;
       }

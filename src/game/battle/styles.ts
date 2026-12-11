@@ -211,11 +211,12 @@ export const BATTLE_CSS = `
 .kb-callout--free{background:#e7e1d6}
 @keyframes kb-callout{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}
   28%{transform:translate(-50%,-50%) scale(1)}82%{opacity:1}100%{opacity:0;transform:translate(-50%,-60%) scale(1)}}
-.kb-beam{height:${dp(6)};transform-origin:0 50%;translate:0 -50%;border-radius:${dp(3)};
-  background:linear-gradient(90deg,rgba(255,255,255,.2),#bff3ff 40%,#fff);box-shadow:0 0 ${dp(10)} #7fdcff;animation:kb-beam 420ms ease-out forwards}
+.kb-beam{height:${dp(7)};transform-origin:0 50%;translate:0 -50%;border-radius:${dp(4)};
+  background:linear-gradient(90deg,rgba(255,255,255,.25),#bff3ff 40%,#fff);box-shadow:0 0 ${dp(12)} #7fdcff;animation:kb-beam 420ms ease-out forwards}
+.kb-beam--attack{height:${dp(10)};background:linear-gradient(90deg,rgba(255,255,255,.15),var(--kb-beam-color,#7fdcff) 45%,#fff 90%);
+  box-shadow:0 0 ${dp(16)} var(--kb-beam-color,#7fdcff),0 0 ${dp(6)} #fff}
 @keyframes kb-beam{0%{clip-path:inset(0 100% 0 0);opacity:1}55%{clip-path:inset(0 0 0 0);opacity:1}100%{opacity:0}}
-.kb-orb{width:${dp(30)};height:${dp(30)};border-radius:50%;border:${dp(3)} solid #1b1712;
-  background:radial-gradient(circle at 35% 30%,#fff 0 18%,#8fe3ff 19% 48%,#2a7fb8 49% 100%);box-shadow:0 0 ${dp(14)} #7fdcff}
+.kb-orb{width:${dp(40)};height:${dp(40)};object-fit:contain;filter:drop-shadow(0 0 ${dp(10)} #7fdcff) drop-shadow(0 ${dp(3)} 0 rgba(27,23,18,.45))}
 .kb-orb--pulse{animation:kb-orb-pulse 340ms ease-in-out}
 .kb-orb--done{animation:kb-orb-done 380ms ease-in forwards}
 @keyframes kb-orb-pulse{0%,100%{transform:translate(-50%,-50%) rotate(0)}30%{transform:translate(-50%,-50%) rotate(-18deg) scale(1.08)}

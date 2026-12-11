@@ -44,7 +44,7 @@ import { catchChance, foeTarget, runOdds } from './odds';
 import type { OptionContext } from './options';
 import { portraitTrainers } from './portrait';
 import { TrainerPortraits } from './portraitArt';
-import { BATTLE_SCENE_KEY, BattleScene, type Motion } from './scene';
+import { BATTLE_SCENE_KEY, type BattleBackdropId, BattleScene, type Motion } from './scene';
 import { BattleDisplay, Roster } from './state';
 import { bt } from './strings';
 import { TurnBuilder } from './turn';
@@ -218,6 +218,44 @@ export class BattleView {
     return id;
   }
 
+  /** Picks the best-matching painted battle backdrop from battle kind, weather, and region cues. */
+  private backdropForSetup(): BattleBackdropId {
+    const s = this.o.setup;
+    if (s.kind === 'championship') return 'championship';
+    if (s.kind === 'hall') return 'hall';
+    const w = s.environment?.weather;
+    if (w === 'snow') return 'snow';
+    const tid = (s.sides[1].trainerId ?? '').toLowerCase();
+    const tname = (this.o.trainerName ?? '').toLowerCase();
+    const terrain = (s.environment?.terrain ?? '').toLowerCase();
+    const hint = `${tid} ${tname} ${terrain}`;
+    if (hint.includes('fjord') || hint.includes('glacier') || hint.includes('frost')) return 'snow';
+    if (
+      hint.includes('tidewater') ||
+      hint.includes('coast') ||
+      hint.includes('harbour') ||
+      hint.includes('salt')
+    )
+      return 'coast';
+    if (hint.includes('canopy') || hint.includes('forest') || hint.includes('grove') || hint.includes('wood'))
+      return 'forest';
+    if (
+      hint.includes('iron-capital') ||
+      hint.includes('cave') ||
+      hint.includes('cellar') ||
+      hint.includes('mine')
+    )
+      return 'cave';
+    if (
+      hint.includes('terrace') ||
+      hint.includes('starwell') ||
+      hint.includes('sky-shelf') ||
+      hint.includes('cliff')
+    )
+      return 'mountain';
+    return 'plains';
+  }
+
   /** Starts the field scene and lays everything out. */
   private async mount(): Promise<void> {
     const game = this.game;
@@ -231,6 +269,7 @@ export class BattleView {
     });
     this.scene = scene;
     scene.setMotion(this.o.motion);
+    scene.setBackdrop(this.backdropForSetup());
     const trainers = portraitTrainers(this.o.setup);
     const portraits =
       trainers.length > 0

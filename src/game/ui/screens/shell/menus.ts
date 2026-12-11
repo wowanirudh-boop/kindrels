@@ -16,6 +16,7 @@ import { trainerRank } from '../../../../engine/trainers/ledger';
 import { gameAudio } from '../../../audio';
 import { button, h, panel, screen, segmented, slider, tabs, toggle } from '../../kit';
 import type { ScreenCtx, ScreenView } from '../host';
+import { itemIconImg } from '../itemIcon';
 import { difficultyLock, saveLock } from '../model';
 import { st } from '../strings';
 import { facts } from '../widgets';
@@ -148,6 +149,7 @@ export function bagScreen(ctx: ScreenCtx): ScreenView {
             ctx.redraw();
           },
         });
+        pick.prepend(itemIconImg(def));
         pick.dataset.key = `item-${def.id}`;
         pick.setAttribute('aria-pressed', def === chosen.def ? 'true' : 'false');
         return h('li', { class: 'kr-bag__row', dataset: { item: def.id } }, pick);
@@ -164,8 +166,17 @@ export function bagScreen(ctx: ScreenCtx): ScreenView {
     const detail = h(
       'div',
       { class: 'kr-bag__detail', role: 'region', 'aria-live': 'polite', dataset: { item: chosen.def.id } },
-      h('strong', { class: 'kr-bag__name' }, chosen.def.name),
-      h('span', { class: 'kr-list__meta' }, st('bag.count', { n: chosen.n })),
+      h(
+        'div',
+        { class: 'kr-bag__head' },
+        itemIconImg(chosen.def, true),
+        h(
+          'div',
+          {},
+          h('strong', { class: 'kr-bag__name' }, chosen.def.name),
+          h('span', { class: 'kr-list__meta' }, st('bag.count', { n: chosen.n })),
+        ),
+      ),
       h('p', { class: 'kr-bag__desc' }, chosen.def.description),
       sellNote(chosen.def),
       b,
@@ -207,6 +218,7 @@ export function bagScreen(ctx: ScreenCtx): ScreenView {
       }),
     ],
   });
+  el.classList.add('kr-screen--rpg', 'kr-screen--bag');
   // Keyboard and gamepad start on the chosen item (FIX-MENUS: focus started on Back, then the tab
   // bar, and players could not tell how to reach the list); Q/E still switch pockets.
   const bar = el.querySelector<HTMLElement>('[role="tablist"]');

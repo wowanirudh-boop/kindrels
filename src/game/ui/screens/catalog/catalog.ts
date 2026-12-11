@@ -516,7 +516,7 @@ function listView(ctx: ScreenCtx, src: CatalogSource, list: FormDef[]): ScreenVi
     onBack: () => ctx.close(),
     body: [summary, filters, vl ? vl.el : h('p', { class: 'kr-note' }, tr('cat.none'))],
   });
-  el.classList.add('kr-cat');
+  el.classList.add('kr-cat', 'kr-screen--rpg');
   el.dataset.view = 'list';
   el.dataset.scope = f.region === 'all' ? 'national' : f.region;
   el.dataset.family = f.family;
@@ -746,7 +746,7 @@ function detailView(
     onBack: back,
     body: [h('div', { class: 'kr-cat-detail', dataset: { form: form.id, status } }, ...sections)],
   });
-  el.classList.add('kr-cat');
+  el.classList.add('kr-cat', 'kr-screen--rpg');
   el.dataset.view = 'detail';
   return { el, initial: next, onCancel: back };
 }

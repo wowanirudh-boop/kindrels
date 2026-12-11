@@ -167,6 +167,7 @@ export function storageScreen(ctx: ScreenCtx): ScreenView {
       pager,
     ],
   });
+  el.classList.add('kr-screen--rpg');
   // After "Add to team" the focus goes to the card that took the added one's place (Enter opens its
   // details, it adds nothing), or to the filters when none is left.
   let focus: HTMLElement | undefined;

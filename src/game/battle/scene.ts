@@ -27,6 +27,33 @@ export const BATTLE_SCENE_KEY = 'battle';
 
 export type Motion = Settings['motion'];
 
+export type BattleBackdropId =
+  | 'plains'
+  | 'coast'
+  | 'forest'
+  | 'mountain'
+  | 'snow'
+  | 'cave'
+  | 'hall'
+  | 'championship';
+
+const BACKDROP_CACHE = new Map<BattleBackdropId, HTMLImageElement | 'failed'>();
+
+function loadBackdrop(id: BattleBackdropId, onLoad: () => void): HTMLImageElement | null {
+  const cached = BACKDROP_CACHE.get(id);
+  if (cached === 'failed') return null;
+  if (cached) return cached.complete && cached.naturalWidth > 0 ? cached : null;
+  if (typeof Image === 'undefined') return null;
+  const img = new Image();
+  const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
+  img.decoding = 'async';
+  img.onload = () => onLoad();
+  img.onerror = () => BACKDROP_CACHE.set(id, 'failed');
+  BACKDROP_CACHE.set(id, img);
+  img.src = `${base}art/backdrops/${id}.webp`;
+  return null;
+}
+
 /** Background colours: flat fills in the paper-and-ink palette (M2 defaults). */
 export const FIELD_COLOURS = {
   sky: 0xe6ece4,
@@ -68,6 +95,7 @@ export class BattleScene extends Phaser.Scene {
   private viewport: Viewport | null = null;
   private readonly sprites = new Map<string, SlotSprite>();
   private motion: Motion = 'full';
+  private backdropId: BattleBackdropId = 'plains';
   /** Tweens and clips started (tests check `minimal` starts none). */
   effects = 0;
 
@@ -89,6 +117,13 @@ export class BattleScene extends Phaser.Scene {
   setMotion(m: Motion): void {
     this.motion = m;
     for (const s of this.sprites.values()) s.setIdle(m === 'full');
+  }
+
+  /** Selects the painted cel-shaded battle backdrop for this encounter. */
+  setBackdrop(id: BattleBackdropId): void {
+    if (this.backdropId === id) return;
+    this.backdropId = id;
+    if (this.layout && this.viewport) this.drawBackground();
   }
 
   /** dp (safe-area relative) → canvas CSS px. */
@@ -138,8 +173,25 @@ export class BattleScene extends Phaser.Scene {
       const rh = Math.max(10, b.w * 0.12) * v.k;
       return { gx, gy: gy - rh * 0.15, rw, rh };
     });
+    const img = loadBackdrop(this.backdropId, () => {
+      if (this.layout && this.viewport && this.scene.isActive()) this.drawBackground();
+    });
     this.bg?.destroy();
     this.bg = canvasImage(this, 'field', 0, 0, W, H, (ctx) => {
+      if (img) {
+        // Cover-fit the 16:9 painted arena backdrop cleanly across any aspect ratio.
+        const scale = Math.max(W / img.naturalWidth, H / img.naturalHeight);
+        const dw = img.naturalWidth * scale;
+        const dh = img.naturalHeight * scale;
+        ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+        // Subtle soft ground shadows under each combatant (no harsh flat brown ovals).
+        for (const p of pads) {
+          ellipsePath(ctx, p.gx, p.gy, p.rw * 0.85, p.rh * 0.85);
+          ctx.fillStyle = 'rgba(20, 26, 34, 0.28)';
+          ctx.fill();
+        }
+        return;
+      }
       ctx.fillStyle = css(FIELD_COLOURS.sky);
       ctx.fillRect(0, 0, W, H);
       ctx.fillStyle = css(FIELD_COLOURS.skyBand);

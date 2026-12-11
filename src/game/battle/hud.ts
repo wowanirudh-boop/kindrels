@@ -431,7 +431,16 @@ export class BattleHud {
     beam.style.width = `calc(var(--kr-dp) * ${Math.hypot(dx, dy)})`;
     beam.style.transform = `rotate(${Math.atan2(dy, dx)}rad)`;
     this.place(beam, from);
-    const orb = this.place(h('div', { class: 'kb-orb' }), minimal ? to : from);
+    const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
+    const orb = this.place(
+      h('img', {
+        class: 'kb-orb',
+        src: `${base}art/items/orb-field.webp`,
+        alt: '',
+        'aria-hidden': 'true',
+      }),
+      minimal ? to : from,
+    );
     if (!minimal && typeof orb.animate === 'function') {
       orb.animate(
         [
@@ -451,6 +460,26 @@ export class BattleHud {
     }
     orb.classList.add('kb-orb--done');
     this.expire(orb, 400 * Math.max(scale, 0.25));
+  }
+
+  /** Type-colored energy beam for special attacks (Phase C VFX). */
+  specialBeam(
+    fromSlot: { side: SideId; slot: number },
+    toSlot: { side: SideId; slot: number },
+    color: string,
+  ): void {
+    if (this.kit.look().motion === 'minimal') return;
+    const from = this.stagePoint(fromSlot.side, fromSlot.slot, 0.45);
+    const to = this.stagePoint(toSlot.side, toSlot.slot, 0.45);
+    if (!from || !to) return;
+    const beam = h('div', { class: 'kb-beam kb-beam--attack' });
+    const dx = to.x - from.x;
+    const dy = to.y - from.y;
+    beam.style.width = `calc(var(--kr-dp) * ${Math.hypot(dx, dy)})`;
+    beam.style.transform = `rotate(${Math.atan2(dy, dx)}rad)`;
+    beam.style.setProperty('--kb-beam-color', color);
+    this.place(beam, from);
+    this.expire(beam, 440);
   }
 
   private plateActivated(side: SideId, slot: number): void {

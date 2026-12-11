@@ -42,13 +42,39 @@ function overviewTab(ctx: ScreenCtx, k: Kindrel): HTMLElement {
   const stats = statsAt(form.base, k.level);
   const evo = model.evoContext();
   const nextEp = form.evolutions.length ? Math.min(...form.evolutions.map((e) => e.ep)) : 0;
+  const statColors: Record<(typeof STAT_KEYS)[number], string> = {
+    hp: '#2E9E6A',
+    atk: '#E0663E',
+    def: '#D99726',
+    spa: '#7C4DBA',
+    spd: '#1F8A9C',
+    spe: '#3B7FD9',
+  };
+  const statCap = Math.max(150, ...STAT_KEYS.map((s) => stats[s]));
   const statRows = h(
     'table',
     { class: 'kr-stats' },
     h(
       'tbody',
       {},
-      ...STAT_KEYS.map((s) => h('tr', {}, h('th', {}, st(`stat.${s}`)), h('td', {}, String(stats[s])))),
+      ...STAT_KEYS.map((s) => {
+        const pctW = Math.min(100, Math.max(6, Math.round((stats[s] / statCap) * 100)));
+        return h(
+          'tr',
+          {},
+          h('th', {}, st(`stat.${s}`)),
+          h('td', { class: 'kr-stats__val' }, String(stats[s])),
+          h(
+            'td',
+            { class: 'kr-stats__barcell', 'aria-hidden': 'true' },
+            h(
+              'span',
+              { class: 'kr-stats__track' },
+              h('span', { class: 'kr-stats__fill', style: { width: `${pctW}%`, background: statColors[s] } }),
+            ),
+          ),
+        );
+      }),
     ),
   );
   const checklist = form.evolutions.map((e) => {
@@ -89,14 +115,14 @@ function overviewTab(ctx: ScreenCtx, k: Kindrel): HTMLElement {
       { class: 'kr-overview__cols' },
       h(
         'div',
-        {},
+        { class: 'kr-panel' },
         subhead(st('kindrel.stats')),
         statRows,
         h('p', { class: 'kr-muted' }, st('kindrel.noHidden')),
       ),
       h(
         'div',
-        {},
+        { class: 'kr-panel' },
         subhead(st('kindrel.progress')),
         bar({ kind: 'xp', value: k.xpInLevel, max: xpToNext(k.level), numbers: true }),
         form.evolutions.length
@@ -114,7 +140,7 @@ function overviewTab(ctx: ScreenCtx, k: Kindrel): HTMLElement {
     form.evolutions.length
       ? h(
           'div',
-          { class: 'kr-evo-ready' },
+          { class: 'kr-panel kr-evo-ready' },
           subhead(ready ? st('evo.readyTitle') : st('evo.nextTitle')),
           ...checklist,
           button({
@@ -362,6 +388,7 @@ export function kindrelScreen(ctx: ScreenCtx): ScreenView {
     ...(evolveNow ? { actions: [evolveNow] } : {}),
     body: [header, tabEl],
   });
+  el.classList.add('kr-screen--rpg', 'kr-screen--kindrel');
   el.dataset.uid = k.uid;
   const bar0 = el.querySelector<HTMLElement>('.kr-tabs__bar') ?? undefined;
   return { el, ...(bar0 ? { initial: bar0 } : {}) };

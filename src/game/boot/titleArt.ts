@@ -9,46 +9,22 @@ import { h, type Kit, keyHint } from '../ui/kit';
 import { formPortrait } from '../ui/screens/art';
 import { ensureScreenStyles } from '../ui/screens/styles';
 
-const RIDGES = ['#f6c48d', '#efb07f', '#e39b78', '#c98676', '#a87474', '#83656f', '#5f5466', '#3f425a'];
-
-/** Eight layered ridges under a dawn sky, as one SVG (scales to cover the screen). */
-function landscape(): SVGSVGElement {
-  const ns = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(ns, 'svg');
-  svg.setAttribute('viewBox', '0 0 1600 900');
-  svg.setAttribute('preserveAspectRatio', 'xMidYMax slice');
-  svg.setAttribute('aria-hidden', 'true');
-  svg.setAttribute('class', 'kr-title-art__svg');
-  const ridges = RIDGES.map((c, i) => {
-    const base = 430 + i * 52;
-    const amp = 26 + i * 9;
-    const phase = i * 1.7;
-    const pts: string[] = [];
-    for (let x = 0; x <= 1600; x += 40) {
-      const y = base - amp * Math.sin(x / (170 + i * 23) + phase) - (amp / 2) * Math.sin(x / 61 + phase * 2);
-      pts.push(`${x},${y.toFixed(1)}`);
-    }
-    return `<polygon points="0,900 ${pts.join(' ')} 1600,900" fill="${c}"/>`;
-  }).join('');
-  svg.innerHTML = [
-    '<defs><linearGradient id="kr-title-sky" x1="0" y1="0" x2="0" y2="1">',
-    '<stop offset="0" stop-color="#28345a"/><stop offset=".45" stop-color="#7b6c9a"/>',
-    '<stop offset=".75" stop-color="#f2a98a"/><stop offset="1" stop-color="#ffd9a0"/></linearGradient>',
-    '<radialGradient id="kr-title-sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6d8"/>',
-    '<stop offset=".55" stop-color="#ffd98a"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs>',
-    '<rect width="1600" height="900" fill="url(#kr-title-sky)"/>',
-    '<circle cx="800" cy="470" r="230" fill="url(#kr-title-sun)"/>',
-    '<g fill="#fff" opacity=".7"><circle cx="190" cy="90" r="2"/><circle cx="420" cy="160" r="1.5"/>',
-    '<circle cx="1180" cy="70" r="2"/><circle cx="1420" cy="180" r="1.5"/><circle cx="980" cy="120" r="1.2"/>',
-    '<circle cx="640" cy="60" r="1.4"/><circle cx="1320" cy="300" r="1"/><circle cx="90" cy="260" r="1.2"/></g>',
-    ridges,
-  ].join('');
-  return svg;
+/** Painted Eight Horizons dawn landscape backdrop (WebP, with CSS gradient fallback). */
+function landscape(): HTMLElement {
+  const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
+  return h('img', {
+    class: 'kr-title-art__svg',
+    src: `${base}art/title/horizons.webp`,
+    alt: '',
+    'aria-hidden': 'true',
+    decoding: 'async',
+  });
 }
 
 export const TITLE_CSS = `
-.kr-title-art{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:#28345a}
-.kr-title-art__svg{position:absolute;inset:0;width:100%;height:100%}
+.kr-title-art{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#28345a 0%,#7b6c9a 48%,#f2a98a 78%,#ffd9a0 100%)}
+.kr-title-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,26,44,.22) 0%,transparent 35%,transparent 65%,rgba(16,22,34,.45) 100%)}
+.kr-title-art__svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%}
 .kr-title-art__head{position:absolute;left:50%;top:max(9vh,calc(var(--kr-safe-top,0px) + 24px));transform:translateX(-50%);text-align:center;width:min(92vw,900px);
   animation:kr-title-in 900ms cubic-bezier(.2,.8,.3,1) both}
 .kr-title-art__name{margin:0;font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:.95;color:#fff7e8;

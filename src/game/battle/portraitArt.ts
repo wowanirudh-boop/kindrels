@@ -32,6 +32,83 @@ const CARD = { fill: 0xf4efe2, edge: 0x1b1712, band: 0xe2d8bf } as const;
 /** Busts draw above the field's background and below the Kindrels (whose depth is their ground y). */
 const DEPTH = -2;
 
+export type TrainerPortraitKey =
+  | 'rival-friendly'
+  | 'rival-strategist'
+  | 'mentor'
+  | 'hall-bold'
+  | 'hall-tactical'
+  | 'villain'
+  | 'angler'
+  | 'hiker'
+  | 'scout'
+  | 'scholar'
+  | 'miner'
+  | 'champion';
+
+/** Maps a trainer id and resolved look to one of the 12 cel-shaded WebP battle portraits. */
+export function portraitKeyFor(trainerId: string, look: CharacterLook): TrainerPortraitKey {
+  const id = trainerId.toLowerCase();
+  if (id.includes('champ') || look.rank === 'council') return 'champion';
+  if (id.includes('rival')) {
+    return id.includes('sable') || id.includes('verne') || id.includes('strateg')
+      ? 'rival-strategist'
+      : 'rival-friendly';
+  }
+  if (id.includes('prof') || id.includes('mentor') || id.includes('dean') || id.includes('elder'))
+    return 'mentor';
+  if (
+    id.includes('villain') ||
+    id.includes('cult') ||
+    id.includes('syndicate') ||
+    id.includes('starfall') ||
+    id.includes('agent')
+  )
+    return 'villain';
+  if (look.rank === 'master' || id.includes('master') || id.includes('hall')) {
+    return id.includes('tide') || id.includes('fjord') || id.includes('sky') || id.includes('star')
+      ? 'hall-tactical'
+      : 'hall-bold';
+  }
+  if (id.includes('angler') || id.includes('fisher') || id.includes('sailor') || id.includes('tide'))
+    return 'angler';
+  if (id.includes('hiker') || id.includes('climber') || id.includes('terrace') || id.includes('mount'))
+    return 'hiker';
+  if (id.includes('miner') || id.includes('forge') || id.includes('smith') || id.includes('iron'))
+    return 'miner';
+  if (id.includes('scholar') || id.includes('student') || id.includes('research') || id.includes('star'))
+    return 'scholar';
+  return 'scout';
+}
+
+const PORTRAIT_IMG_CACHE = new Map<TrainerPortraitKey, Promise<HTMLImageElement | null>>();
+
+function loadPortraitImg(key: TrainerPortraitKey): Promise<HTMLImageElement | null> {
+  const existing = PORTRAIT_IMG_CACHE.get(key);
+  if (existing) return existing;
+  if (typeof Image === 'undefined') return Promise.resolve(null);
+  const p = new Promise<HTMLImageElement | null>((resolve) => {
+    const img = new Image();
+    const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
+    img.decoding = 'async';
+    img.onload = () => resolve(img.naturalWidth > 0 ? img : null);
+    img.onerror = () => resolve(null);
+    img.src = `${base}art/portraits/${key}.webp`;
+  });
+  PORTRAIT_IMG_CACHE.set(key, p);
+  return p;
+}
+
+function webpBustTexture(scene: Phaser.Scene, key: TrainerPortraitKey, img: HTMLImageElement): string {
+  const texKey = `portrait-webp:${key}`;
+  if (scene.textures.exists(texKey)) return texKey;
+  const tex = scene.textures.createCanvas(texKey, img.naturalWidth, img.naturalHeight);
+  if (!tex) return texKey;
+  tex.getContext().drawImage(img, 0, 0);
+  tex.refresh();
+  return texKey;
+}
+
 /** The look a trainer wears in the overworld (the trainer index's region; `hub` for others). */
 export async function trainerLook(trainerId: string): Promise<CharacterLook | null> {
   try {
@@ -75,6 +152,8 @@ export const bakeScale = (cssH: number): number =>
 interface Bust {
   t: PortraitTrainer;
   look: CharacterLook | null;
+  webpKey: TrainerPortraitKey | null;
+  webpImg: HTMLImageElement | null;
   slot: Rect | null;
   obj: Phaser.GameObjects.Container | null;
   visible: boolean;
@@ -111,10 +190,22 @@ export class TrainerPortraits {
     private readonly d: PortraitDeps,
     trainers: readonly PortraitTrainer[],
   ) {
-    this.busts = trainers.map((t) => ({ t, look: null, slot: null, obj: null, visible: false }));
+    this.busts = trainers.map((t) => ({
+      t,
+      look: null,
+      webpKey: null,
+      webpImg: null,
+      slot: null,
+      obj: null,
+      visible: false,
+    }));
     this.ready = Promise.all(
       this.busts.map(async (b) => {
         b.look = await trainerLook(b.t.trainerId);
+        if (b.look) {
+          b.webpKey = portraitKeyFor(b.t.trainerId, b.look);
+          b.webpImg = await loadPortraitImg(b.webpKey);
+        }
       }),
     ).then(() => undefined);
   }
@@ -160,11 +251,13 @@ export class TrainerPortraits {
       ctx.fillStyle = css(CARD.band);
       ctx.fill();
     });
-    const key = bustTexture(scene, b.look, bakeScale(r.h));
-    // The texture has the card's aspect, so the cropped figure fills it edge to edge; the frame
-    // drawn over it hides the cut at the foot.
+    const key =
+      b.webpKey && b.webpImg
+        ? webpBustTexture(scene, b.webpKey, b.webpImg)
+        : bustTexture(scene, b.look, bakeScale(r.h));
     const img = scene.add.image(r.w / 2, r.h, key).setOrigin(0.5, 1);
-    img.setScale(r.h / img.height);
+    const fit = Math.min((r.w * 0.94) / Math.max(1, img.width), (r.h * 0.96) / Math.max(1, img.height));
+    img.setScale(b.webpImg ? fit : r.h / img.height);
     const frame = canvasImage(scene, 'bust-frame', 0, 0, r.w, r.h, (ctx) => {
       roundRectPath(ctx, edge / 2, edge / 2, r.w - edge, r.h - edge, Math.max(0, rad - edge / 2));
       ctx.lineWidth = edge;

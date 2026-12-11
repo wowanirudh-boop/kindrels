@@ -114,8 +114,8 @@ const BODIES: Record<CharacterLook['body'], Body> = {
 const CX = 16;
 /** Fine interior lines (between pieces): ink at this alpha. */
 const LINE_ALPHA = 0.5;
-/** The outline under the figure, in world pixels (CONVENTIONS.md: 1.5–1.8 px for small parts). */
-export const OUTLINE_PX = 1.5;
+/** The outline under the figure, in world pixels (crisp cel-shaded weight, Phase D). */
+export const OUTLINE_PX = 0.95;
 
 // ---- path helpers: each adds a subpath and returns its bounds --------------------------------
 
