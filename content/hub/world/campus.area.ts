@@ -175,6 +175,10 @@ export const AREA = defineArea({
     { kind: 'npc', id: 'travel-clerk', x: 21, y: 7, facing: 'down' },
     // Campus life (track STORY1): the professor, the store, and students with a tip each.
     { kind: 'npc', id: 'campus-ashdown', x: 19, y: 14, facing: 'down' },
+    { kind: 'npc', id: 'campus-cassia', x: 18, y: 14, facing: 'down', when: '!hub-chapter-0-done' },
+    { kind: 'npc', id: 'campus-nadia', x: 20, y: 14, facing: 'down', when: '!hub-chapter-0-done' },
+    { kind: 'npc', id: 'campus-kasimir', x: 21, y: 13, facing: 'down', when: '!hub-chapter-0-done' },
+    { kind: 'npc', id: 'campus-rafe', x: 22, y: 13, facing: 'down', when: '!hub-chapter-0-done' },
     { kind: 'npc', id: 'campus-theo', x: 11, y: 16, facing: 'right' },
     { kind: 'npc', id: 'campus-news-board', x: 23, y: 15, facing: 'down' },
     { kind: 'npc', id: 'campus-shop-clerk', x: 31, y: 6, facing: 'down' },

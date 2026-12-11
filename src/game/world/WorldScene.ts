@@ -784,7 +784,7 @@ export class WorldScene extends Phaser.Scene {
     return o?.kind === 'item' && o.when !== undefined && !evalScriptExpr(o.when, flags, area.meta.regionId);
   }
 
-  /** Draws a floating diegetic [Enter] keycap above an interactable NPC, sign, item, or dig spot. */
+  /** Draws a floating cue above an interactable NPC, sign, item, or dig spot. */
   private drawInteractCue(): void {
     const busy = this.systems?.busy() === true;
     const target = !busy && !this.sim.moving ? this.interactableTarget() : null;
@@ -794,14 +794,8 @@ export class WorldScene extends Phaser.Scene {
     }
     if (!this.interactCue) {
       const bg = this.add.graphics();
-      bg.fillStyle(0x1f2d3a, 0.94);
-      bg.fillRoundedRect(-17, -9, 34, 15, 4);
-      bg.lineStyle(1.2, 0xfffdf8, 0.95);
-      bg.strokeRoundedRect(-17, -9, 34, 15, 4);
-      bg.fillStyle(0x1f2d3a, 0.94);
-      bg.fillTriangle(-3, 6, 3, 6, 0, 10);
       const label = this.add
-        .text(0, -1.5, 'Enter', {
+        .text(0, -1.5, '', {
           fontFamily: 'Nunito, system-ui, sans-serif',
           fontSize: '9px',
           fontStyle: 'bold',
@@ -810,6 +804,20 @@ export class WorldScene extends Phaser.Scene {
         .setOrigin(0.5, 0.5);
       this.interactCue = this.add.container(0, 0, [bg, label]).setDepth(1e7);
     }
+    const bg = this.interactCue.list[0] as Phaser.GameObjects.Graphics;
+    const label = this.interactCue.list[1] as Phaser.GameObjects.Text;
+    const text = { npc: 'Talk', sign: 'Read', item: 'Take', dig: 'Dig' }[target.kind];
+    if (label.text !== text) {
+      label.setText(text);
+      const width = Math.ceil(label.width) + 12;
+      bg.clear();
+      bg.fillStyle(0x1f2d3a, 0.94);
+      bg.fillRoundedRect(-width / 2, -9, width, 15, 4);
+      bg.lineStyle(1.2, 0xfffdf8, 0.95);
+      bg.strokeRoundedRect(-width / 2, -9, width, 15, 4);
+      bg.fillStyle(0x1f2d3a, 0.94);
+      bg.fillTriangle(-3, 6, 3, 6, 0, 10);
+    }
     const view = this.views.get(this.sim.area.meta.id);
     if (!view) {
       this.interactCue.setVisible(false);
@@ -817,18 +825,18 @@ export class WorldScene extends Phaser.Scene {
     }
     const bob = Math.sin(this.time.now * 0.006) * 1.5;
     const cx = (view.origin.x + target.x + 0.5) * TILE_PX;
-    const cy = (view.origin.y + target.y) * TILE_PX - 14 + bob;
+    const cy = (view.origin.y + target.y) * TILE_PX - (target.kind === 'sign' ? 20 : 14) + bob;
     this.interactCue.setPosition(cx, cy).setVisible(true);
   }
 
   /** Tile of an interactable NPC, sign, item, or dig spot directly ahead of (or under) the player. */
-  private interactableTarget(): { x: number; y: number } | null {
+  private interactableTarget(): { x: number; y: number; kind: 'npc' | 'sign' | 'item' | 'dig' } | null {
     const area = this.sim.area;
     const { dx, dy } = DIR_DELTA[this.sim.facing];
     const fx = this.sim.x + dx;
     const fy = this.sim.y + dy;
     const npcId = this.walks.at(area.meta.id, fx, fy);
-    if (npcId !== undefined) return { x: fx, y: fy };
+    if (npcId !== undefined) return { x: fx, y: fy, kind: /board|sign/i.test(npcId) ? 'sign' : 'npc' };
     const ahead = area.objects.find(
       (o) =>
         o.x === fx &&
@@ -836,14 +844,17 @@ export class WorldScene extends Phaser.Scene {
         o.kind !== 'npc' &&
         (o.kind === 'sign' || o.kind === 'dig' || (o.kind === 'item' && !this.objectHidden(area, o.id))),
     );
-    if (ahead) return { x: fx, y: fy };
+    if (ahead && (ahead.kind === 'sign' || ahead.kind === 'item' || ahead.kind === 'dig'))
+      return { x: fx, y: fy, kind: ahead.kind };
     const under = area.objects.find(
       (o) =>
         o.x === this.sim.x &&
         o.y === this.sim.y &&
         (o.kind === 'dig' || (o.kind === 'item' && !this.objectHidden(area, o.id))),
     );
-    return under ? { x: this.sim.x, y: this.sim.y } : null;
+    return under && (under.kind === 'item' || under.kind === 'dig')
+      ? { x: this.sim.x, y: this.sim.y, kind: under.kind }
+      : null;
   }
 
   /** Confirm: an NPC in front turns to face the player, then the systems handle the interaction. */

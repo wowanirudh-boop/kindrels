@@ -228,6 +228,10 @@ const newsBoard = talk('campus-news-board', [
 export const CAMPUS_PEOPLE_TRIGGERS: readonly InteractTrigger[] = [
   ashdown,
   theo,
+  talk('campus-cassia', [by('Cassia', 'I’m Cassia. I look forward to seeing what you can do.')]),
+  talk('campus-nadia', [by('Nadia', 'I’m Nadia. I hope we meet again out there!')]),
+  talk('campus-kasimir', [by('Kasimir', 'I’m Kasimir. There’s so much to learn in the field.')]),
+  talk('campus-rafe', [by('Rafe', 'I’m Rafe. Ready for an adventure?')]),
   shop,
   newsBoard,
   ...students,
