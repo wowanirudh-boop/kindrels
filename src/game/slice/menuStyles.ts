@@ -103,9 +103,10 @@ export const SLICE_MENU_CSS = `
 .kr-btn.kr-slice-menubtn{background:#2B3A48;color:#FFFDF8;border:${dp(2.5)} solid #1F2D3A;border-radius:${dp(12)};
   padding:${dp(6)} ${dp(12)};gap:${dp(8)};font-family:Fredoka,Nunito,sans-serif;font-weight:600;
   background-image:linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.16) 44%,transparent 44%);
-  box-shadow:0 ${dp(4)} 0 rgba(15,24,33,.48);text-shadow:0 ${dp(1.5)} 0 rgba(0,0,0,.3)}
-.kr-btn.kr-slice-menubtn:hover{background:#344759}
-.kr-slice-menubtn .kr-keyhint__key{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);color:#FFFDF8;text-shadow:none}
+  box-shadow:inset 0 ${dp(2)} 0 rgba(255,255,255,.45),inset 0 ${dp(-3)} 0 rgba(18,27,36,.16),0 ${dp(4)} 0 #15202B,0 ${dp(8)} ${dp(16)} rgba(10,16,22,.28);text-shadow:0 ${dp(1.5)} 0 rgba(0,0,0,.3)}
+.kr-btn.kr-slice-menubtn:hover{background-color:#344759}
+.kr-btn.kr-slice-menubtn:active:not([aria-disabled="true"]){transform:translateY(${dp(2)});box-shadow:inset 0 ${dp(2)} 0 rgba(255,255,255,.3),inset 0 ${dp(-3)} 0 rgba(18,27,36,.16),0 ${dp(2)} 0 #15202B,0 ${dp(4)} ${dp(8)} rgba(10,16,22,.28)}
+.kr-slice-menubtn .kr-slice-keyhint .kr-keyhint__glyph{background:#18232E;border-color:#101820;color:#F5F8FA;opacity:1;box-shadow:inset 0 ${dp(1)} 0 rgba(255,255,255,.25),0 ${dp(2)} 0 #101820;text-shadow:none}
 .kr-slice-wallet{margin:0;font-weight:800}
 .kr-slice-kindrel{display:flex;gap:${dp(12)};align-items:center;padding:${dp(8)} ${dp(10)};border-radius:${dp(12)};
   background:var(--kr-card);border:var(--kr-line-w) solid var(--kr-line)}

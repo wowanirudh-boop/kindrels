@@ -55,18 +55,19 @@ const enrolment = scene('hub-chapter-0-enrolment', 'hub', 'true', [
     'Your partner waits in the region you visit first.',
     'Its guide will introduce you to three young locals.',
   ),
+  say('ashdown', 'Now, meet the five classmates setting out alongside you.'),
 ]);
 
 /** The five classmates, one short line each, and one answer. */
 const rivals = scene('hub-chapter-0-rivals', 'hub', 'true', [
-  say('cassia', 'Cassia Reyne. I don’t lose. Remember that, not my name.'),
-  say('theo', 'Theo Brandt. I help the professor, when I’m not lost.'),
-  say('nadia', 'Nadia Solis. Ignore Cassia. We’re glad you’re here.'),
-  say('kasimir', 'Kasimir Volk. Rule one: write down what you see.'),
-  say('rafe', 'Rafe Mallory. Need someone to beat? I’m very available.'),
+  say('cassia', 'Cassia Reyne. I plan to win, and I hope you will challenge me.'),
+  say('theo', 'Theo Brandt. I help the professor, and I am still learning my way around.'),
+  say('nadia', 'Nadia Solis. Welcome! It will be good to have another friend out there.'),
+  say('kasimir', 'Kasimir Volk. There is so much to discover. I keep a notebook for all of it.'),
+  say('rafe', 'Rafe Mallory. If you are looking for a friendly match, count me in.'),
   ask(
     'ashdown',
-    'Your classmates, new this term too. Anything to say?',
+    'They are new this term too. Anything to say?',
     ['Good to meet you all.', 'I’ll beat every one of you.'],
     [
       [say('nadia', 'We like this one.'), regard(nadia, 1)],
@@ -77,6 +78,11 @@ const rivals = scene('hub-chapter-0-rivals', 'hub', 'true', [
 
 /** The world, the goal, and the first step. */
 const departure = scene('hub-chapter-0-departure', 'hub', 'true', [
+  say(
+    'ashdown',
+    'The Eight Horizons are the eight regions you can explore.',
+    'Five are open now, in any order. Three advanced regions unlock as you earn crests.',
+  ),
   say(
     'ashdown',
     'Each region has halls. Win every crest and its championship opens.',

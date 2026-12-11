@@ -27,7 +27,7 @@ export const KIT_CSS = `
 .kr-screen__body{flex:1;padding-top:${dp(12)};display:flex;flex-direction:column;gap:${dp(16)}}
 .kr-panel{background-color:var(--kr-card);background-image:linear-gradient(180deg,var(--kr-card) 0%,var(--kr-card) calc(100% - ${dp(10)}),var(--kr-paper-deep) calc(100% - ${dp(10)}),var(--kr-paper-deep) 100%);
   border:max(${dp(2.5)},var(--kr-line-w)) solid var(--kr-ink);border-radius:${dp(14)};padding:${dp(16)};display:flex;flex-direction:column;gap:${dp(12)};
-  box-shadow:inset 0 ${dp(3)} 0 rgba(255,255,255,.55),0 ${dp(5)} 0 rgba(31,45,58,.2)}
+  box-shadow:inset 0 ${dp(2)} 0 rgba(255,255,255,.45),inset 0 ${dp(-3)} 0 rgba(18,27,36,.16),0 ${dp(4)} 0 #15202B,0 ${dp(8)} ${dp(16)} rgba(10,16,22,.28)}
 .kr-panel__title{font-size:var(--kr-fs-l)}
 .kr-grid{display:grid;gap:${dp(12)};grid-template-columns:repeat(auto-fill,minmax(min(100%,calc(var(--kr-dp) * var(--kr-grid-min))),1fr));align-items:start}
 .kr-row{display:flex;flex-wrap:wrap;gap:${dp(8)};align-items:center}
@@ -35,11 +35,11 @@ export const KIT_CSS = `
 /* Buttons */
 .kr-btn,.kr-icon-btn,.kr-text,.kr-kcard{min-height:var(--kr-hit);min-width:var(--kr-hit);border-radius:${dp(12)};cursor:pointer;
   border:max(${dp(2.5)},var(--kr-line-w)) solid var(--kr-ink);background:var(--kr-card);color:var(--kr-ink)}
-.kr-btn,.kr-icon-btn{box-shadow:inset 0 ${dp(2)} 0 rgba(255,255,255,.4),0 ${dp(3)} 0 rgba(31,45,58,.3);
+.kr-btn,.kr-icon-btn{box-shadow:inset 0 ${dp(2)} 0 rgba(255,255,255,.45),inset 0 ${dp(-3)} 0 rgba(18,27,36,.16),0 ${dp(4)} 0 #15202B,0 ${dp(8)} ${dp(16)} rgba(10,16,22,.28);
   transition:transform var(--kr-dur-fast),box-shadow var(--kr-dur-fast),filter var(--kr-dur-fast)}
 .kr-btn:hover:not([aria-disabled="true"]),.kr-icon-btn:hover:not([aria-disabled="true"]){filter:brightness(1.04);transform:translateY(${dp(-1)})}
 .kr-btn:active:not([aria-disabled="true"]),.kr-icon-btn:active:not([aria-disabled="true"]){transform:translateY(${dp(2)});
-  box-shadow:inset 0 ${dp(1)} 0 rgba(255,255,255,.2),0 ${dp(1)} 0 rgba(31,45,58,.3)}
+  box-shadow:inset 0 ${dp(2)} 0 rgba(255,255,255,.3),inset 0 ${dp(-3)} 0 rgba(18,27,36,.16),0 ${dp(2)} 0 #15202B,0 ${dp(4)} ${dp(8)} rgba(10,16,22,.28)}
 .kr-btn{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:${dp(4)} ${dp(8)};padding:${dp(6)} ${dp(16)};font-weight:700;position:relative;overflow:hidden}
 .kr-btn--primary{background:var(--kr-accent);border-color:var(--kr-ink);color:var(--kr-accent-ink);
   background-image:linear-gradient(180deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.22) 44%,transparent 44%);
@@ -140,7 +140,7 @@ export const KIT_CSS = `
 .kr-overlay>*{pointer-events:auto}
 .kr-scrim{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:max(var(--kr-safe-top),${dp(12)}) max(var(--kr-safe-right),${dp(12)}) max(var(--kr-safe-bottom),${dp(12)}) max(var(--kr-safe-left),${dp(12)})}
 .kr-scrim__shade{position:absolute;inset:0;background:var(--kr-scrim);opacity:calc(var(--kr-alpha) * .7)}
-.kr-dialog,.kr-sheet{position:relative;background:linear-gradient(180deg,var(--kr-paper) 0%,var(--kr-paper) calc(100% - ${dp(12)}),var(--kr-paper-deep) calc(100% - ${dp(12)}),var(--kr-paper-deep) 100%);
+.kr-dialog,.kr-sheet{position:relative;background-color:var(--kr-paper);background-image:linear-gradient(180deg,var(--kr-paper) 0%,var(--kr-paper) calc(100% - ${dp(12)}),var(--kr-paper-deep) calc(100% - ${dp(12)}),var(--kr-paper-deep) 100%);
   border:${dp(3)} solid var(--kr-ink);border-radius:${dp(14)};padding:${dp(16)};display:flex;flex-direction:column;gap:${dp(12)};max-height:100%;overflow:hidden;min-height:0;width:min(100%,${dp(520)});
   box-shadow:inset 0 ${dp(3)} 0 rgba(255,255,255,.55),0 ${dp(6)} 0 rgba(31,45,58,.32)}
 .kr-dialog__body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;margin:-${dp(6)};padding:${dp(6)}}
@@ -159,9 +159,9 @@ export const KIT_CSS = `
 /* --kr-touch-gutter-*: space reserved for on-screen touch controls (set by the touch track; 0 by default). */
 .kr-textbox{position:absolute;left:calc(max(var(--kr-safe-left),${dp(16)}) + var(--kr-touch-gutter-left,0px));right:calc(max(var(--kr-safe-right),${dp(16)}) + var(--kr-touch-gutter-right,0px));bottom:calc(max(var(--kr-safe-bottom),${dp(16)}) + var(--kr-touch-gutter-bottom,0px));
   max-width:${dp(780)};margin:0 auto;
-  background:linear-gradient(180deg,var(--kr-paper) 0%,var(--kr-paper) calc(100% - ${dp(12)}),var(--kr-paper-deep) calc(100% - ${dp(12)}),var(--kr-paper-deep) 100%);
+  background-color:var(--kr-paper);background-image:linear-gradient(180deg,var(--kr-paper) 0%,var(--kr-paper) calc(100% - ${dp(12)}),var(--kr-paper-deep) calc(100% - ${dp(12)}),var(--kr-paper-deep) 100%);
   border:${dp(3)} solid var(--kr-ink);border-radius:${dp(14)};padding:${dp(18)} ${dp(22)} ${dp(14)};min-height:${dp(124)};
-  box-shadow:inset 0 ${dp(3)} 0 rgba(255,255,255,.55),0 ${dp(6)} 0 rgba(31,45,58,.26);animation:kr-textbox-in var(--kr-dur-fast) ease-out}
+  box-shadow:inset 0 ${dp(2)} 0 rgba(255,255,255,.45),inset 0 ${dp(-3)} 0 rgba(18,27,36,.16),0 ${dp(4)} 0 #15202B,0 ${dp(8)} ${dp(16)} rgba(10,16,22,.28);animation:kr-textbox-in var(--kr-dur-fast) ease-out}
 .kr-textbox--speaker{margin-top:${dp(18)};padding-top:${dp(22)}}
 .kr-textbox__advance{position:absolute;inset:0;background:none;border:0;border-radius:inherit;cursor:pointer}
 .kr-root .kr-textbox__advance[data-kr-ring],.kr-root .kr-textbox__advance:focus-visible{box-shadow:none}
@@ -171,7 +171,7 @@ export const KIT_CSS = `
   font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:var(--kr-fs-m);color:var(--kr-accent-ink);background:var(--kr-accent);
   background-image:linear-gradient(180deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.22) 45%,transparent 45%);
   text-shadow:0 ${dp(1.5)} 0 rgba(0,0,0,.25);
-  border:${dp(3)} solid var(--kr-ink);border-radius:${dp(999)};padding:${dp(2)} ${dp(16)};pointer-events:none}
+  border:${dp(3)} solid var(--kr-ink);border-radius:${dp(999)};padding:${dp(2)} ${dp(16)};pointer-events:none;box-shadow:inset 0 ${dp(2)} 0 rgba(255,255,255,.45),inset 0 ${dp(-3)} 0 rgba(18,27,36,.16),0 ${dp(4)} 0 #15202B,0 ${dp(8)} ${dp(16)} rgba(10,16,22,.28)}
 .kr-textbox__text{margin:${dp(4)} 0;font-size:var(--kr-fs-l);font-weight:700;line-height:1.42;position:relative;pointer-events:none}
 /* The Confirm cue sits under the text in the box's flow, so it never covers a line (FIX-DIALOGUE;
    speedrun-starwell); hidden while a line types, its space is kept so the box does not jump. */

@@ -213,7 +213,7 @@ export const AREA = defineArea({
     { kind: 'sign', id: 'starwell-gate-sign', x: 2, y: 15, text: 'Starwell gate: to the Starwell Desert.' },
     { kind: 'sign', id: 'fjord-gate-sign', x: 4, y: 1, text: 'Fjord gate: to the Fjord Isles.' },
     { kind: 'sign', id: 'canopy-gate-sign', x: 15, y: 20, text: 'Canopy gate: to the Canopy Ruins.' },
-    { kind: 'sign', id: 'north-gate-sign', x: 31, y: 1, text: 'Sky Shelf gate: to the Sky Shelf.' },
+    { kind: 'sign', id: 'north-gate-sign', x: 33, y: 1, text: 'Sky Shelf gate: to the Sky Shelf.' },
     {
       kind: 'sign',
       id: 'iron-capital-gate-sign',
