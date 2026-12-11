@@ -196,7 +196,10 @@ export const FIRST_WILDS_TOWNSFOLK: readonly TownTrigger[] = [
       {
         speaker: 'Orb collector',
         lines: [
-          ['Wear a wild Kindrel down before you throw.', 'A Lull Orb works best once it’s asleep or burned.'],
+          [
+            'Wear a wild Kindrel down before you focus an orb.',
+            'A Lull Orb works best once it’s asleep or burned.',
+          ],
         ],
       },
     ],

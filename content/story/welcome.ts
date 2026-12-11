@@ -53,7 +53,7 @@ export const WELCOME = {
   practiceAsk: 'A wild one is napping by the gate. Want to practise catching it?',
   practiceOptions: ['Let’s do it!', 'I know how already'],
   practiceHow: [
-    'Weaken it with a move first, then throw an orb while it’s tired.',
+    'Weaken it with a move first, then focus an orb’s light beam while it’s tired.',
     'Use my orbs for this. Keep yours for the road.',
   ],
   practiceCaught: ['You caught it! That’s all there is to it.'],

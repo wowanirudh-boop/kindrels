@@ -65,7 +65,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['elmsprig', 'flitglow'],
     intro: 'Field trip! My notes say you should lose this.',
     defeat: 'My notes were wrong. Again.',
-    after: 'My notes say: wear them down, then throw. That part is right.',
+    after: 'My notes say: wear them down, then focus the beam. That part is right.',
     at: ['glasswater-flats', 50, 21, 'left'],
   }),
   // --- Ricegrass Floodplain (route 5) ---
@@ -108,7 +108,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     team: ['tarnewtle', 'coronip'],
     intro: 'Careful round the drains. Some of what lives there stings.',
     defeat: 'Stung by my own pond. That is a first.',
-    after: 'Put a pond Kindrel to sleep, then throw. It can’t wriggle out.',
+    after: 'Put a pond Kindrel to sleep, then focus the beam. It can’t wriggle out.',
     at: ['ricegrass-floodplain', 30, 27, 'up'],
   }),
   // --- Upriver Mill (town) ---

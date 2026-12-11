@@ -206,7 +206,7 @@ export const CANOPY_TOWNSFOLK: readonly TownTrigger[] = [
     folk: [
       {
         speaker: 'Shopper Wynn',
-        lines: [['Wear a wild one down first, then throw the orb.', 'At full health they break free.']],
+        lines: [['Wear a wild one down first, then focus the orb.', 'At full health they break free.']],
       },
     ],
   }),
@@ -789,7 +789,7 @@ export const CANOPY_TOWNSFOLK: readonly TownTrigger[] = [
 
   // ---- Travellers on the routes, with tips.
   T.folk('fernroot-trail', 'fernroot-hiker', 'Hiker Tobias', [
-    ['Walk through the ferns and wild Kindrels jump out.', 'Weaken one first, then throw an orb.'],
+    ['Walk through the ferns and wild Kindrels jump out.', 'Weaken one first, then focus an orb.'],
   ]),
   T.folk('broadgrass-savanna', 'savanna-traveller', 'Traveller Suri', [
     ['Rock and Terra types hide in the tall grass here.', 'Lianaway and its pyramid are east.'],

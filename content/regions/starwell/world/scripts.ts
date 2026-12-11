@@ -286,7 +286,7 @@ export const STARWELL_TOWNSFOLK: readonly TownTrigger[] = [
     ],
   }),
   T.folk(storeId('wayspring'), STORE_REGULAR, 'Regular Bo', [
-    ['Wear a wild Kindrel down before you throw an orb.', 'Full-strength ones break free.'],
+    ['Wear a wild Kindrel down before you focus an orb.', 'Full-strength ones break free.'],
   ]),
   T.folk('wayspring', GATE_WARDEN, 'Gate warden', [
     ['Mending house: the red roof, just north of the road.', 'Rest there free, as often as you like.'],

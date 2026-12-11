@@ -195,7 +195,7 @@ export class Animator {
           // Suspense before the result: more pulses the closer the odds came (three on a catch).
           const odds = Number(e.odds ?? 0);
           const pulses = e.caught ? 3 : Math.max(1, Math.min(2, Math.round(odds * 3)));
-          await hud.captureOrb(target, pulses, this.fxScale());
+          await hud.captureOrb(target, pulses, this.fxScale(), Boolean(e.caught));
           if (e.caught) await scene.clip(target.side, target.slot, 'capture');
           this.feedback(() =>
             hud.callout(bt(e.caught ? 'fx.caught' : 'fx.free'), e.caught ? 'caught' : 'free'),

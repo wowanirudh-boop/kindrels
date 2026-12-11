@@ -173,7 +173,7 @@ const students: InteractTrigger[] = [
     ifCmd(
       HUB_STARTER_FLAG,
       [
-        by('Ines', 'Wild Kindrels hide in tall grass. Weaken one first, then throw an orb.'),
+        by('Ines', 'Wild Kindrels hide in tall grass. Weaken one first, then focus an orb’s beam.'),
         by('Ines', 'A tired one is much easier to catch!'),
       ],
       [
@@ -209,7 +209,7 @@ const theo = talk('campus-theo', [
     [by(THEO, 'Good luck out there! Write down what you see. Kasimir will ask.')],
     [
       by(THEO, 'Hi! I’m Theo, the professor’s assistant.'),
-      by(THEO, 'Every region’s guide runs a practice catch. Weaken first, then throw an orb.'),
+      by(THEO, 'Every region’s guide runs a practice catch. Weaken first, then focus an orb.'),
     ],
   ),
 ]);

@@ -414,52 +414,75 @@ export class BattleHud {
   }
 
   /**
-   * The capture beam (GDD §22: an orb emits a beam; nothing is thrown): an orb appears by the
-   * player's Kindrel, a beam reaches the target, the orb settles over it and pulses `pulses`
-   * times. Resolves when it has finished; `scale` stretches every step (0 skips it).
+   * The capture light-beam (GDD §22 v0.82: orb stays on the player's side and captures strictly
+   * through a projected beam of light — nothing is thrown). The orb channels a sustained beam
+   * to the target, enveloping it in a pulsing light ring for `pulses` beats; on catch, a light
+   * mote is drawn back along the beam into the orb.
    */
-  async captureOrb(target: { side: SideId; slot: number }, pulses: number, scale: number): Promise<void> {
+  async captureOrb(
+    target: { side: SideId; slot: number },
+    pulses: number,
+    scale: number,
+    caught = true,
+  ): Promise<void> {
     const from = this.stagePoint(target.side === 1 ? 0 : 1, 0, 0.4);
     const to = this.stagePoint(target.side, target.slot, 0.55);
     if (!from || !to || scale <= 0) return;
     const minimal = this.kit.look().motion === 'minimal';
     const win = this.kit.root.ownerDocument.defaultView as Window;
     const sleep = (ms: number) => new Promise<void>((r) => win.setTimeout(r, ms * scale));
-    const beam = h('div', { class: 'kb-beam' });
+    const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
+    const orb = this.place(
+      h('img', {
+        class: 'kb-orb kb-orb--channel',
+        src: `${base}art/items/orb-field.webp`,
+        alt: '',
+        'aria-hidden': 'true',
+      }),
+      from,
+    );
+    const beam = h('div', { class: 'kb-beam kb-beam--capture' });
     const dx = to.x - from.x;
     const dy = to.y - from.y;
     beam.style.width = `calc(var(--kr-dp) * ${Math.hypot(dx, dy)})`;
     beam.style.transform = `rotate(${Math.atan2(dy, dx)}rad)`;
     this.place(beam, from);
-    const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
-    const orb = this.place(
-      h('img', {
-        class: 'kb-orb',
-        src: `${base}art/items/orb-field.webp`,
-        alt: '',
-        'aria-hidden': 'true',
-      }),
-      minimal ? to : from,
-    );
-    if (!minimal && typeof orb.animate === 'function') {
-      orb.animate(
-        [
-          { left: orb.style.left, top: orb.style.top },
-          { left: `calc(var(--kr-dp) * ${to.x})`, top: `calc(var(--kr-dp) * ${to.y})` },
-        ],
-        { duration: 380 * scale, easing: 'cubic-bezier(.3,.7,.4,1)', fill: 'forwards' },
-      );
-    }
-    await sleep(minimal ? 200 : 420);
-    beam.remove();
+    await sleep(minimal ? 140 : 280);
+    const ring = this.place(h('div', { class: 'kb-capture-ring' }), to);
     for (let i = 0; i < pulses; i++) {
+      ring.classList.remove('kb-capture-ring--pulse');
       orb.classList.remove('kb-orb--pulse');
-      void orb.offsetWidth;
+      void ring.offsetWidth;
+      ring.classList.add('kb-capture-ring--pulse');
       orb.classList.add('kb-orb--pulse');
-      await sleep(360);
+      await sleep(340);
     }
-    orb.classList.add('kb-orb--done');
-    this.expire(orb, 400 * Math.max(scale, 0.25));
+    if (caught) {
+      if (!minimal) {
+        const mote = this.place(h('div', { class: 'kb-capture-mote' }), to);
+        if (typeof mote.animate === 'function') {
+          mote.animate(
+            [
+              { left: `calc(var(--kr-dp) * ${to.x})`, top: `calc(var(--kr-dp) * ${to.y})`, opacity: 1 },
+              { left: `calc(var(--kr-dp) * ${from.x})`, top: `calc(var(--kr-dp) * ${from.y})`, opacity: 0.9 },
+            ],
+            { duration: 340 * scale, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' },
+          );
+        }
+        await sleep(340);
+        mote.remove();
+      }
+      ring.remove();
+      beam.remove();
+      orb.classList.add('kb-orb--done');
+      this.expire(orb, 360 * Math.max(scale, 0.25));
+    } else {
+      ring.classList.add('kb-capture-ring--break');
+      beam.remove();
+      this.expire(ring, 280 * Math.max(scale, 0.25));
+      orb.classList.add('kb-orb--done');
+      this.expire(orb, 280 * Math.max(scale, 0.25));
+    }
   }
 
   /** Type-colored energy beam for special attacks (Phase C VFX). */

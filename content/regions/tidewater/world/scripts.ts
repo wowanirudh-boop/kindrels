@@ -177,7 +177,7 @@ export const TIDEWATER_TOWNSFOLK: readonly TownTrigger[] = [
     folk: [
       {
         speaker: 'Thrifty shopper',
-        lines: [['Field Orbs are cheapest. Wear a Kindrel down first,', 'then throw.']],
+        lines: [['Field Orbs are cheapest. Wear a Kindrel down first,', 'then focus the beam.']],
       },
     ],
   }),
@@ -763,7 +763,7 @@ export const TIDEWATER_TOWNSFOLK: readonly TownTrigger[] = [
 
   // --- Route travellers ---
   T.folk('glasswater-flats', 'tide-hiker', 'Mudflat hiker', [
-    ['Walk through the saltgrass and Kindrels jump out.', 'Wear one down, then throw an orb.'],
+    ['Walk through the saltgrass and Kindrels jump out.', 'Wear one down, then focus an orb.'],
   ]),
   T.folk('glasswater-flats', 'flats-traveller', 'Flats wayfarer', [
     ['East on foot: Ricegrass Floodplain, then Upriver Mill.'],
@@ -847,7 +847,7 @@ export const TIDEWATER_LIVING_FOLK: readonly TownTrigger[] = [
     before: [['A new trainer! Here, take some Field Orbs.', 'Everyone starts with a few.']],
     item: 'field-orb',
     qty: 5,
-    after: [['Throw an orb at a worn-out wild Kindrel.', 'Fresh ones break free.']],
+    after: [['Focus an orb’s beam on a worn-out wild Kindrel.', 'Fresh ones break free.']],
   }),
   T.gift('cradlewater', 'salve-aunt', 'Auntie Mae', {
     before: [['Off to the flats? Not without these.']],

@@ -248,7 +248,7 @@ export const MEADOW_STRAY = errand({
     ['A blast shook the ground and a young Gazkin bolted.', 'It hides in the meadow on the steppe road.'],
     ['It won’t come to me. A wild one won’t be led.', 'Catch it, would you? Keep it. Just keep it safe.'],
   ],
-  reminder: [['My boy Tam is watching it, by the steppe meadow.', 'Wear it down gently, then throw an orb.']],
+  reminder: [['My boy Tam is watching it, by the steppe meadow.', 'Wear it down gently, then focus an orb.']],
   stops: [
     {
       area: 'steppe-road',

@@ -213,14 +213,26 @@ export const BATTLE_CSS = `
   28%{transform:translate(-50%,-50%) scale(1)}82%{opacity:1}100%{opacity:0;transform:translate(-50%,-60%) scale(1)}}
 .kb-beam{height:${dp(7)};transform-origin:0 50%;translate:0 -50%;border-radius:${dp(4)};
   background:linear-gradient(90deg,rgba(255,255,255,.25),#bff3ff 40%,#fff);box-shadow:0 0 ${dp(12)} #7fdcff;animation:kb-beam 420ms ease-out forwards}
+.kb-beam--capture{height:${dp(11)};background:linear-gradient(90deg,rgba(255,244,196,.95),#7fdcff 45%,#fff 85%,rgba(191,243,255,.9));
+  box-shadow:0 0 ${dp(18)} #7fdcff,0 0 ${dp(8)} #fff6c2;animation:kb-beam-hold 260ms ease-out forwards}
 .kb-beam--attack{height:${dp(10)};background:linear-gradient(90deg,rgba(255,255,255,.15),var(--kb-beam-color,#7fdcff) 45%,#fff 90%);
   box-shadow:0 0 ${dp(16)} var(--kb-beam-color,#7fdcff),0 0 ${dp(6)} #fff}
 @keyframes kb-beam{0%{clip-path:inset(0 100% 0 0);opacity:1}55%{clip-path:inset(0 0 0 0);opacity:1}100%{opacity:0}}
+@keyframes kb-beam-hold{0%{clip-path:inset(0 100% 0 0);opacity:.7}100%{clip-path:inset(0 0 0 0);opacity:.95}}
+.kb-capture-ring{width:${dp(78)};height:${dp(78)};border-radius:50%;border:${dp(4)} solid #fff6c2;
+  background:radial-gradient(circle,rgba(191,243,255,.32) 0%,rgba(127,220,255,.14) 60%,transparent 75%);
+  box-shadow:0 0 ${dp(18)} #7fdcff,inset 0 0 ${dp(14)} #fff6c2}
+.kb-capture-ring--pulse{animation:kb-ring-pulse 320ms ease-in-out}
+.kb-capture-ring--break{animation:kb-ring-break 260ms ease-out forwards}
+@keyframes kb-ring-pulse{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.95}50%{transform:translate(-50%,-50%) scale(1.18);opacity:1}}
+@keyframes kb-ring-break{to{transform:translate(-50%,-50%) scale(1.55);opacity:0}}
+.kb-capture-mote{width:${dp(26)};height:${dp(26)};border-radius:50%;background:radial-gradient(circle,#fff 0%,#fff6c2 45%,#7fdcff 100%);
+  box-shadow:0 0 ${dp(16)} #7fdcff,0 0 ${dp(8)} #fff}
 .kb-orb{width:${dp(40)};height:${dp(40)};object-fit:contain;filter:drop-shadow(0 0 ${dp(10)} #7fdcff) drop-shadow(0 ${dp(3)} 0 rgba(27,23,18,.45))}
-.kb-orb--pulse{animation:kb-orb-pulse 340ms ease-in-out}
-.kb-orb--done{animation:kb-orb-done 380ms ease-in forwards}
-@keyframes kb-orb-pulse{0%,100%{transform:translate(-50%,-50%) rotate(0)}30%{transform:translate(-50%,-50%) rotate(-18deg) scale(1.08)}
-  65%{transform:translate(-50%,-50%) rotate(14deg)}}
+.kb-orb--channel{filter:drop-shadow(0 0 ${dp(14)} #fff6c2) drop-shadow(0 0 ${dp(8)} #7fdcff)}
+.kb-orb--pulse{animation:kb-orb-pulse 320ms ease-in-out}
+.kb-orb--done{animation:kb-orb-done 340ms ease-in forwards}
+@keyframes kb-orb-pulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.14)}}
 @keyframes kb-orb-done{to{opacity:0;transform:translate(-50%,-50%) scale(1.6)}}
 .kb-plate--hit{animation:kb-plate-hit 320ms ease-out}
 @keyframes kb-plate-hit{0%,100%{translate:0 0}20%{translate:${dp(-5)} 0}45%{translate:${dp(4)} 0}70%{translate:${dp(-2)} 0}}

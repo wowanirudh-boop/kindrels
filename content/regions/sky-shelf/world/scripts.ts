@@ -168,7 +168,7 @@ export const SKY_SHELF_TOWNSFOLK: readonly TownTrigger[] = [
     folk: [
       {
         speaker: 'Shopper Rolf',
-        lines: [['Wear a wild Kindrel down before you throw an orb.', 'A tired one is far easier to catch.']],
+        lines: [['Wear a wild Kindrel down before you focus an orb.', 'A tired one is far easier to catch.']],
       },
     ],
   }),

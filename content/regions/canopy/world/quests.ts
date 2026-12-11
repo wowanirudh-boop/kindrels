@@ -293,7 +293,7 @@ export const VENT_KEEPER_QUEST = wildQuest({
   },
   spotted: [
     ['Oro sent you? I found a nest. One’s awake, right there!'],
-    ['Wear it down gently, then throw your orb.'],
+    ['Wear it down gently, then focus your orb.'],
   ],
   form: 'oasthatch',
   relLevel: [560, 600],
