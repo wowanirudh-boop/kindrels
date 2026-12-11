@@ -20,7 +20,8 @@
     "townlife-report": "vitest run tests/sim/townlife/report.test.ts --silent=false",
     "areas": "node tools/compile-areas/cli.mjs",
     "family:data": "node tools/family-data/run.mjs",
-    "family:rename": "node tools/family-rename/rename.mjs"
+    "family:rename": "node tools/family-rename/rename.mjs",
+    "field-guide": "node tools/field-guide/run.mjs"
   },
   "dependencies": {
     "@fontsource/fredoka": "5.3.1",
