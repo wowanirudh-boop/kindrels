@@ -52,10 +52,9 @@ const enrolment = scene('hub-chapter-0-enrolment', 'hub', 'true', [
   emit(HIDE_KINDREL_EVENT),
   say(
     'ashdown',
-    'Your partner waits in the region you visit first.',
-    'Its guide will introduce you to three young locals.',
+    'Your partner waits in your first region, where its guide shows three young locals.',
+    'First, meet the five classmates setting out alongside you.',
   ),
-  say('ashdown', 'Now, meet the five classmates setting out alongside you.'),
 ]);
 
 /** The five classmates, one short line each, and one answer. */
@@ -80,13 +79,8 @@ const rivals = scene('hub-chapter-0-rivals', 'hub', 'true', [
 const departure = scene('hub-chapter-0-departure', 'hub', 'true', [
   say(
     'ashdown',
-    'The Eight Horizons are the eight regions you can explore.',
-    'Five are open now, in any order. Three advanced regions unlock as you earn crests.',
-  ),
-  say(
-    'ashdown',
-    'Each region has halls. Win every crest and its championship opens.',
-    'Five regions are open to students. Pick any one.',
+    'The Eight Horizons are eight regions: five open now, three unlocked via crests.',
+    'Win every hall crest in a region and its championship opens.',
   ),
   say(
     'ashdown',
