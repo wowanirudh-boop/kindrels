@@ -133,6 +133,8 @@ export class WorldScene extends Phaser.Scene {
   private alwaysRun: () => boolean = () => false;
   /** The Reed Skiff placeholder (track FIX-MOVEMENT), and the water tile being offered. */
   private skiff!: SkiffSprite;
+  /** Floating diegetic [Enter] cue over an interactable target directly ahead of the player. */
+  private interactCue: Phaser.GameObjects.Container | null = null;
   private boardAt: { areaId: AreaId; x: number; y: number; asked: boolean } | null = null;
   /** Time since the area objects were last refreshed (ms). */
   private objectsMs = 0;
@@ -166,6 +168,8 @@ export class WorldScene extends Phaser.Scene {
     this.events.once('shutdown', () => {
       for (const v of this.views.values()) v.destroy();
       this.views.clear();
+      this.interactCue?.destroy();
+      this.interactCue = null;
       this.warm = null;
     });
     this.areas = data.cache;
@@ -631,6 +635,7 @@ export class WorldScene extends Phaser.Scene {
     }
     this.drawPlayer();
     this.drawSkiff();
+    this.drawInteractCue();
     if (!this.systems?.busy()) this.actors.release(this.time.now);
     this.actors.update(this.time.now);
     if (!this.stepPan()) this.followPlayer();
@@ -777,6 +782,68 @@ export class WorldScene extends Phaser.Scene {
     if (flags[pickupFlag(area.meta.id, objectId)]) return true;
     const o = area.objects.find((x) => x.id === objectId);
     return o?.kind === 'item' && o.when !== undefined && !evalScriptExpr(o.when, flags, area.meta.regionId);
+  }
+
+  /** Draws a floating diegetic [Enter] keycap above an interactable NPC, sign, item, or dig spot. */
+  private drawInteractCue(): void {
+    const busy = this.systems?.busy() === true;
+    const target = !busy && !this.sim.moving ? this.interactableTarget() : null;
+    if (!target) {
+      this.interactCue?.setVisible(false);
+      return;
+    }
+    if (!this.interactCue) {
+      const bg = this.add.graphics();
+      bg.fillStyle(0x1f2d3a, 0.94);
+      bg.fillRoundedRect(-17, -9, 34, 15, 4);
+      bg.lineStyle(1.2, 0xfffdf8, 0.95);
+      bg.strokeRoundedRect(-17, -9, 34, 15, 4);
+      bg.fillStyle(0x1f2d3a, 0.94);
+      bg.fillTriangle(-3, 6, 3, 6, 0, 10);
+      const label = this.add
+        .text(0, -1.5, 'Enter', {
+          fontFamily: 'Nunito, system-ui, sans-serif',
+          fontSize: '9px',
+          fontStyle: 'bold',
+          color: '#fffdf8',
+        })
+        .setOrigin(0.5, 0.5);
+      this.interactCue = this.add.container(0, 0, [bg, label]).setDepth(1e7);
+    }
+    const view = this.views.get(this.sim.area.meta.id);
+    if (!view) {
+      this.interactCue.setVisible(false);
+      return;
+    }
+    const bob = Math.sin(this.time.now * 0.006) * 1.5;
+    const cx = (view.origin.x + target.x + 0.5) * TILE_PX;
+    const cy = (view.origin.y + target.y) * TILE_PX - 14 + bob;
+    this.interactCue.setPosition(cx, cy).setVisible(true);
+  }
+
+  /** Tile of an interactable NPC, sign, item, or dig spot directly ahead of (or under) the player. */
+  private interactableTarget(): { x: number; y: number } | null {
+    const area = this.sim.area;
+    const { dx, dy } = DIR_DELTA[this.sim.facing];
+    const fx = this.sim.x + dx;
+    const fy = this.sim.y + dy;
+    const npcId = this.walks.at(area.meta.id, fx, fy);
+    if (npcId !== undefined) return { x: fx, y: fy };
+    const ahead = area.objects.find(
+      (o) =>
+        o.x === fx &&
+        o.y === fy &&
+        o.kind !== 'npc' &&
+        (o.kind === 'sign' || o.kind === 'dig' || (o.kind === 'item' && !this.objectHidden(area, o.id))),
+    );
+    if (ahead) return { x: fx, y: fy };
+    const under = area.objects.find(
+      (o) =>
+        o.x === this.sim.x &&
+        o.y === this.sim.y &&
+        (o.kind === 'dig' || (o.kind === 'item' && !this.objectHidden(area, o.id))),
+    );
+    return under ? { x: this.sim.x, y: this.sim.y } : null;
   }
 
   /** Confirm: an NPC in front turns to face the player, then the systems handle the interaction. */

@@ -910,7 +910,7 @@ export class CommandPanel {
     const current = b.call();
     const nodes: (HTMLElement | null)[] = [
       this.backBtn(),
-      h('p', { class: 'kb-offer kb-switch-note', dataset: { note: 'calls-rule' } }, bt('help.callsRule')),
+      h('span', { class: 'kb-call-bonus', title: bt('help.callsRule') }, bt('cmd.callBonus')),
       current
         ? this.btn(
             bt('cmd.clearCall'),

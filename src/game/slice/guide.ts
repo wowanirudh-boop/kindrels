@@ -121,11 +121,7 @@ export function createGuide(kit: Kit, o: { top: string }): Guide {
     goalText.textContent = folded || !current ? '' : current.text;
     goalDetail.textContent = folded || !current?.detail ? '' : current.detail;
     goalDetail.style.display = goalDetail.textContent ? '' : 'none';
-    const rawWay = folded || !current?.way ? '' : current.way;
-    goalWay.textContent =
-      rawWay === 'Right here' || rawWay.endsWith(': Right here')
-        ? `${rawWay} — face target & press Enter`
-        : rawWay;
+    goalWay.textContent = folded || !current?.way ? '' : current.way;
     goalWay.style.display = goalWay.textContent ? '' : 'none';
     goalLabel.textContent = folded ? 'Next ▸' : 'Next:';
   };
