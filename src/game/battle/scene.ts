@@ -32,6 +32,8 @@ export type BattleBackdropId =
   | 'coast'
   | 'forest'
   | 'mountain'
+  | 'desert'
+  | 'sky'
   | 'snow'
   | 'cave'
   | 'hall'

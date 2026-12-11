@@ -229,6 +229,24 @@ export class BattleView {
     const tname = (this.o.trainerName ?? '').toLowerCase();
     const terrain = (s.environment?.terrain ?? '').toLowerCase();
     const hint = `${tid} ${tname} ${terrain}`;
+    if (
+      hint.includes('sky-shelf') ||
+      hint.includes('sky') ||
+      hint.includes('cloud') ||
+      hint.includes('aether') ||
+      w === 'wind'
+    )
+      return 'sky';
+    if (
+      hint.includes('starwell') ||
+      hint.includes('desert') ||
+      hint.includes('dune') ||
+      hint.includes('canyon') ||
+      hint.includes('mesa') ||
+      w === 'sandstorm' ||
+      w === 'heat'
+    )
+      return 'desert';
     if (hint.includes('fjord') || hint.includes('glacier') || hint.includes('frost')) return 'snow';
     if (
       hint.includes('tidewater') ||
@@ -246,13 +264,7 @@ export class BattleView {
       hint.includes('mine')
     )
       return 'cave';
-    if (
-      hint.includes('terrace') ||
-      hint.includes('starwell') ||
-      hint.includes('sky-shelf') ||
-      hint.includes('cliff')
-    )
-      return 'mountain';
+    if (hint.includes('terrace') || hint.includes('cliff') || hint.includes('mountain')) return 'mountain';
     return 'plains';
   }
 
