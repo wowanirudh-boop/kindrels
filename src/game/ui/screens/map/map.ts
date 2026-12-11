@@ -321,9 +321,23 @@ function regionView(ctx: ScreenCtx, s: MapState, world: MapWorld, region: Region
     );
   };
 
+  // Center each column vertically so the region reads as an organic map rather than a top-left spreadsheet.
+  const rowsInCol = new Map<number, number>();
+  for (const n of layout.nodes) rowsInCol.set(n.col, (rowsInCol.get(n.col) ?? 0) + 1);
+  const posOf = (n: MapNode): { left: string; top: string } => {
+    const colCount = Math.max(1, layout.cols);
+    const inCol = rowsInCol.get(n.col) ?? 1;
+    const u = colCount === 1 ? 0.5 : n.col / (colCount - 1);
+    const v = inCol === 1 ? 0.5 : (n.row + 0.5) / inCol;
+    const xPct = portrait ? 10 + v * 80 : 8 + u * 84;
+    const yPct = portrait ? 8 + u * 84 : 12 + v * 76;
+    return { left: `${xPct.toFixed(2)}%`, top: `${yPct.toFixed(2)}%` };
+  };
+
   const nodeButton = (n: MapNode): HTMLElement => {
     const a = n.area;
     const isHub = !a;
+    const kind = a?.kind ?? 'hub';
     const travel = !!a && a.kind === 'town' && !!s.travel?.check(n.id).ok;
     const been = isNodeVisited(n);
     const here = !!a && hereNodeId === n.id;
@@ -332,19 +346,22 @@ function regionView(ctx: ScreenCtx, s: MapState, world: MapWorld, region: Region
     const hasQuest = nodeQuests.length > 0;
     const name = isHub ? tr('map.hubLink') : been ? a.name : tr('map.unexplored', { kind: kindLabel(a) });
     const state = here ? tr('map.you') : been ? tr('map.visited') : tr('map.unvisited');
+    // MVP TownMapScene style: only Towns, Halls, Venues, and Hub show short floating labels;
+    // routes stay clean unmarked dots (details appear in the side info panel on focus/hover).
+    const showLabel = kind !== 'route' && (been || kind === 'town' || kind === 'hall');
+    const shortLabel = isHub ? 'University' : been ? a.name : '???';
+    const pos = posOf(n);
     const el = h(
       'button',
       {
         type: 'button',
         class: 'kr-map-node',
         'aria-label': `${tr('map.areaLabel', { name, kind: kindLabel(a), state })}${travel ? `, ${tr('map.travelBadge')}` : ''}${isGoal ? ', Active objective' : ''}${hasQuest ? `, ${nodeQuests.length} active quest` : ''}`,
-        style: portrait
-          ? { 'grid-row': String(n.col + 1), 'grid-column': String(n.row + 1) }
-          : { 'grid-column': String(n.col + 1), 'grid-row': String(n.row + 1) },
+        style: { left: pos.left, top: pos.top },
         dataset: {
           key: `area-${n.id}`,
           area: n.id,
-          kind: a?.kind ?? 'hub',
+          kind,
           visited: been ? '1' : '0',
           here: here ? '1' : '0',
           travel: travel ? '1' : '0',
@@ -358,14 +375,13 @@ function regionView(ctx: ScreenCtx, s: MapState, world: MapWorld, region: Region
           areaSheet(ctx, n, layout, world, s.travel, questsByNode, goalNodeId);
         },
       },
-      h('span', { class: 'kr-map-node__name' }, name),
       h(
         'span',
-        { class: 'kr-map-node__meta' },
-        h('span', { class: 'kr-map-node__kind' }, kindLabel(a)),
-        travel ? h('span', { class: 'kr-map-travel' }, `⇢ ${tr('map.travelBadge')}`) : null,
+        { class: 'kr-map-dot', 'aria-hidden': 'true' },
+        !been && kind !== 'route' ? '?' : travel ? h('span', { class: 'kr-map-cross' }) : null,
       ),
-      here ? h('span', { class: 'kr-map-here' }, tr('map.you')) : null,
+      showLabel ? h('span', { class: 'kr-map-lbl', 'aria-hidden': 'true' }, shortLabel) : null,
+      here ? h('span', { class: 'kr-map-here', 'aria-hidden': 'true' }) : null,
       isGoal || hasQuest
         ? h(
             'span',
@@ -389,10 +405,16 @@ function regionView(ctx: ScreenCtx, s: MapState, world: MapWorld, region: Region
   const svg = doc.createElementNS(svgNs, 'svg');
   svg.setAttribute('class', 'kr-map-lines');
   svg.setAttribute('aria-hidden', 'true');
+  const minW = (portrait ? layout.rows : layout.cols) * 76;
+  const minH = (portrait ? layout.cols : layout.rows) * 72;
   const grid = h(
     'div',
     {
       class: 'kr-map-grid',
+      style: {
+        'min-width': `calc(var(--kr-dp) * ${minW})`,
+        'min-height': `calc(var(--kr-dp) * ${minH})`,
+      },
       dataset: { cols: String(layout.cols), rows: String(layout.rows), edges: String(layout.edges.length) },
     },
     ...nodes,
@@ -402,22 +424,37 @@ function regionView(ctx: ScreenCtx, s: MapState, world: MapWorld, region: Region
   const stage = h('div', { class: 'kr-map-stage' }, scroller, infoPane);
 
   const drawLines = () => {
-    svg.setAttribute('width', String(grid.scrollWidth));
-    svg.setAttribute('height', String(grid.scrollHeight));
-    const lines = layout.edges.flatMap(([a, b]) => {
+    const w = grid.clientWidth || grid.scrollWidth;
+    const hPx = grid.clientHeight || grid.scrollHeight;
+    svg.setAttribute('width', String(w));
+    svg.setAttribute('height', String(hPx));
+    const casings: SVGElement[] = [];
+    const lines: SVGElement[] = [];
+    for (const [a, b] of layout.edges) {
       const ea = nodeEls.get(a);
       const eb = nodeEls.get(b);
-      if (!ea || !eb) return [];
-      const l = doc.createElementNS(svgNs, 'line');
-      l.setAttribute('x1', String(ea.offsetLeft + ea.offsetWidth / 2));
-      l.setAttribute('y1', String(ea.offsetTop + ea.offsetHeight / 2));
-      l.setAttribute('x2', String(eb.offsetLeft + eb.offsetWidth / 2));
-      l.setAttribute('y2', String(eb.offsetTop + eb.offsetHeight / 2));
+      if (!ea || !eb) continue;
+      // `.kr-map-node` is centered via `transform: translate(-50%, -50%)`, so offsetLeft/offsetTop is its center.
+      const x1 = ea.offsetLeft;
+      const y1 = ea.offsetTop;
+      const x2 = eb.offsetLeft;
+      const y2 = eb.offsetTop;
       const known = (a === HUB_NODE || visited.has(a)) && (b === HUB_NODE || visited.has(b));
+      // Outer road casing (path) + inner road line (line) for MVP double-stroked roads.
+      const casing = doc.createElementNS(svgNs, 'path');
+      casing.setAttribute('d', `M${x1} ${y1}L${x2} ${y2}`);
+      casing.setAttribute('class', 'kr-map-road-casing');
+      casing.setAttribute('data-known', known ? '1' : '0');
+      casings.push(casing);
+      const l = doc.createElementNS(svgNs, 'line');
+      l.setAttribute('x1', String(x1));
+      l.setAttribute('y1', String(y1));
+      l.setAttribute('x2', String(x2));
+      l.setAttribute('y2', String(y2));
       l.setAttribute('data-known', known ? '1' : '0');
-      return [l];
-    });
-    svg.replaceChildren(...lines);
+      lines.push(l);
+    }
+    svg.replaceChildren(...casings, ...lines);
   };
 
   const counts = visitedCount(layout, world);

@@ -70,47 +70,63 @@ export const T26_CSS = `
 .kr-map-qpin{display:inline-flex;align-items:center;justify-content:center;width:${dp(22)};height:${dp(22)};border-radius:50%;
   background-color:#FFD23F;color:#1F2D3A;border:${dp(2)} solid #1F2D3A;font-family:Fredoka,Nunito,sans-serif;font-weight:700;font-size:var(--kr-fs-s);flex:none}
 .kr-map-qpin--goal{background-color:#F2B705}
-.kr-map-stage{display:grid;grid-template-columns:minmax(0,1fr) ${dp(290)};gap:${dp(12)};align-items:stretch;min-height:${dp(380)}}
-.kr-root[data-kr-layout="portrait"] .kr-map-stage{grid-template-columns:1fr}
+.kr-map-stage{display:grid;grid-template-columns:minmax(0,1fr) ${dp(300)};gap:${dp(12)};align-items:stretch;flex:1 1 auto;min-height:${dp(430)}}
+.kr-root[data-kr-layout="portrait"] .kr-map-stage{grid-template-columns:1fr;min-height:0}
 @media (max-width:780px){.kr-map-stage{grid-template-columns:1fr}}
-/* The padding sits on the grid, not the scroller: a scroller's own padding is not part of its scroll width (UX-W3). */
 .kr-map-scroll{position:relative;overflow:auto;overscroll-behavior:contain;border:${dp(3)} solid #1F2D3A;border-radius:${dp(14)};
-  background-color:#E4EFD6;background-image:radial-gradient(rgba(110,140,85,.12) 1px,transparent 1px);background-size:${dp(18)} ${dp(18)};
-  box-shadow:inset 0 ${dp(3)} 0 rgba(255,255,255,.45),0 ${dp(4)} 0 rgba(12,20,28,.4);padding:0;min-height:${dp(320)}}
-.kr-map-grid{position:relative;box-sizing:content-box;padding:${dp(22)};display:grid;gap:${dp(26)} ${dp(34)};grid-auto-columns:${dp(156)};grid-auto-rows:minmax(${dp(62)},auto);width:max-content}
+  background-color:#E4EFD6;background-image:radial-gradient(rgba(105,138,78,.14) 1px,transparent 1px);background-size:${dp(20)} ${dp(20)};
+  box-shadow:inset 0 ${dp(3)} 0 rgba(255,255,255,.45),0 ${dp(4)} 0 rgba(12,20,28,.4);padding:0;min-height:${dp(360)}}
+.kr-map-grid{position:relative;width:100%;height:100%;min-height:${dp(360)}}
 .kr-map-lines{position:absolute;inset:0;pointer-events:none;overflow:visible}
-.kr-map-lines line{stroke:#7A6A4A;stroke-width:${dp(5)};stroke-linecap:round}
-.kr-map-lines line[data-known="0"]{stroke:#9E9680;stroke-width:${dp(3)};stroke-dasharray:${dp(6)} ${dp(6)}}
-.kr-map-node{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:${dp(3)};
-  min-height:var(--kr-hit);padding:${dp(7)} ${dp(11)};border:${dp(2.5)} solid #1F2D3A;border-radius:${dp(12)};
-  background-color:#EEDBB3;color:#1F2D3A;box-shadow:inset 0 ${dp(2)} 0 rgba(255,255,255,.32),0 ${dp(3)} 0 rgba(31,45,58,.28);
-  text-align:left;cursor:pointer;font:inherit;width:100%}
-.kr-map-node__name{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.15}
-.kr-map-node__meta{display:flex;align-items:center;gap:${dp(6)};flex-wrap:wrap}
-.kr-map-node__kind{font-size:var(--kr-fs-xs);font-weight:700;color:#473D2B}
-.kr-map-node[data-kind="town"]{background-color:#1F6CC2;color:#FFFDF8;border-radius:${dp(14)}}
-.kr-map-node[data-kind="town"] .kr-map-node__kind{color:#E1F0FF}
-.kr-map-node[data-kind="hub"]{background-color:#186B66;color:#FFFDF8;border-radius:${dp(14)}}
-.kr-map-node[data-kind="hub"] .kr-map-node__kind{color:#DDF7F5}
-.kr-map-node[data-kind="hall"]{background-color:#8F4F00;color:#FFFDF8;box-shadow:inset 0 ${dp(5)} 0 #FFD23F,0 ${dp(3)} 0 rgba(31,45,58,.32)}
-.kr-map-node[data-kind="hall"] .kr-map-node__kind{color:#FFEBC2}
-.kr-map-node[data-kind="venue"]{background-color:#5D338F;color:#FFFDF8;box-shadow:inset 0 ${dp(5)} 0 #FFD23F,0 ${dp(3)} 0 rgba(31,45,58,.32)}
-.kr-map-node[data-kind="venue"] .kr-map-node__kind{color:#EFE3FF}
-.kr-map-node[data-kind="underground"]{background-color:#46515E;color:#FFFDF8}
-.kr-map-node[data-kind="underground"] .kr-map-node__kind{color:#DCE4EC}
-.kr-map-node[data-kind="route"]{border-radius:${dp(999)};padding:${dp(6)} ${dp(14)}}
-.kr-map-node[data-visited="0"]{border-style:dashed;background-color:#D4CEBA;color:#1F2D3A;box-shadow:none}
-.kr-map-node[data-visited="0"] .kr-map-node__kind{color:#3D454F}
-.kr-map-node[data-goal="1"]{box-shadow:0 0 0 ${dp(3)} #F2B705,0 0 0 ${dp(6)} rgba(242,183,5,.32),0 ${dp(3)} 0 rgba(31,45,58,.3)}
-.kr-map-node[data-here="1"]{outline:${dp(4)} solid #D93829;outline-offset:${dp(3)};box-shadow:0 0 0 ${dp(8)} rgba(217,56,41,.25),0 ${dp(3)} 0 rgba(31,45,58,.32)}
-.kr-map-here{font-size:var(--kr-fs-xs);font-weight:800;color:#FFFDF8;background-color:#B8281D;border-radius:${dp(999)};padding:${dp(1)} ${dp(8)}}
-.kr-map-here::before{content:'● '}
-.kr-map-pins{position:absolute;top:${dp(-10)};right:${dp(-8)};display:inline-flex;gap:${dp(4)};z-index:2;pointer-events:none}
-.kr-map-pin{display:inline-flex;align-items:center;justify-content:center;width:${dp(24)};height:${dp(24)};border-radius:50%;
-  background-color:#FFD23F;color:#1F2D3A;border:${dp(2.5)} solid #1F2D3A;font-family:Fredoka,Nunito,sans-serif;font-weight:700;font-size:var(--kr-fs-s);
+.kr-map-road-casing{stroke:#7A6A4A;stroke-width:${dp(8)};stroke-linecap:round;fill:none}
+.kr-map-road-casing[data-known="0"]{stroke:#B5AD99;stroke-width:${dp(6)}}
+.kr-map-lines line{stroke:#F2E3BD;stroke-width:${dp(4)};stroke-linecap:round}
+.kr-map-lines line[data-known="0"]{stroke:#D8D1BF;stroke-width:${dp(2.5)};stroke-dasharray:${dp(5)} ${dp(5)}}
+/* Compact MVP icon nodes: transparent 44px hit target centered at (left, top), small game icon inside */
+.kr-map-node{position:absolute;z-index:1;transform:translate(-50%,-50%);
+  width:var(--kr-hit);height:var(--kr-hit);padding:0;margin:0;border:0;background:transparent;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:50%}
+.kr-map-dot{position:relative;display:inline-flex;align-items:center;justify-content:center;
+  width:${dp(16)};height:${dp(16)};border-radius:50%;border:${dp(2.5)} solid #1F2D3A;
+  background-color:#D9B77A;color:#FFFDF8;font-family:Fredoka,Nunito,sans-serif;font-weight:700;font-size:${dp(12)};
+  box-shadow:0 ${dp(2)} 0 rgba(31,45,58,.32);transition:transform 120ms ease}
+.kr-map-node:hover .kr-map-dot,.kr-map-node:focus-visible .kr-map-dot{transform:scale(1.18)}
+.kr-map-node[data-kind="town"] .kr-map-dot{width:${dp(30)};height:${dp(30)};border-radius:${dp(8)};background-color:#3B8EEA;
+  box-shadow:inset 0 ${dp(3)} 0 rgba(255,255,255,.3),0 ${dp(3)} 0 rgba(31,45,58,.38)}
+.kr-map-node[data-kind="hub"] .kr-map-dot{width:${dp(26)};height:${dp(26)};border-radius:${dp(8)};background-color:#1E7D78;
+  box-shadow:inset 0 ${dp(3)} 0 rgba(255,255,255,.28),0 ${dp(3)} 0 rgba(31,45,58,.38)}
+.kr-map-node[data-kind="hall"] .kr-map-dot{width:${dp(24)};height:${dp(24)};border-radius:${dp(6)};background-color:#D68910;
+  box-shadow:inset 0 ${dp(3)} 0 #FFD23F,0 ${dp(3)} 0 rgba(31,45,58,.38)}
+.kr-map-node[data-kind="venue"] .kr-map-dot{width:${dp(26)};height:${dp(26)};border-radius:${dp(6)};background-color:#6E3FA3;
+  box-shadow:inset 0 ${dp(3)} 0 #FFD23F,0 ${dp(3)} 0 rgba(31,45,58,.38)}
+.kr-map-node[data-kind="underground"] .kr-map-dot{width:${dp(20)};height:${dp(20)};border-radius:${dp(5)};background-color:#707B88}
+.kr-map-node[data-visited="0"] .kr-map-dot{background-color:#B0A895;color:#1F2D3A;box-shadow:0 ${dp(1.5)} 0 rgba(31,45,58,.25)}
+.kr-map-node[data-kind="route"][data-visited="0"] .kr-map-dot{width:${dp(13)};height:${dp(13)}}
+/* White cross inside fast-travelable towns (matching MVP Haven mark) */
+.kr-map-cross{position:relative;width:${dp(12)};height:${dp(12)};display:block}
+.kr-map-cross::before,.kr-map-cross::after{content:"";position:absolute;background:#FFFDF8;border-radius:${dp(1)}}
+.kr-map-cross::before{left:${dp(4.5)};top:0;width:${dp(3)};height:${dp(12)}}
+.kr-map-cross::after{top:${dp(4.5)};left:0;width:${dp(12)};height:${dp(3)}}
+/* Floating map label with crisp parchment halo (MVP TownMapScene style) */
+.kr-map-lbl{position:absolute;top:calc(50% + ${dp(17)});left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none;
+  font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:${dp(11.5)};color:#1F2D3A;line-height:1.1;
+  text-shadow:-1.5px -1.5px 0 #F6F9EE,1.5px -1.5px 0 #F6F9EE,-1.5px 1.5px 0 #F6F9EE,1.5px 1.5px 0 #F6F9EE,0 0 3px #F6F9EE}
+.kr-map-node[data-visited="0"] .kr-map-lbl{color:#4B535C;font-size:${dp(10.5)}}
+/* Golden objective ring + WoW-style ! quest pin */
+.kr-map-node[data-goal="1"] .kr-map-dot{box-shadow:0 0 0 ${dp(3)} #F2B705,0 0 0 ${dp(6)} rgba(242,183,5,.38),0 ${dp(3)} 0 rgba(31,45,58,.35)}
+.kr-map-pins{position:absolute;top:${dp(-4)};right:${dp(-4)};display:inline-flex;gap:${dp(2)};z-index:3;pointer-events:none}
+.kr-map-pin{display:inline-flex;align-items:center;justify-content:center;width:${dp(20)};height:${dp(20)};border-radius:50%;
+  background-color:#FFD23F;color:#1F2D3A;border:${dp(2)} solid #1F2D3A;font-family:Fredoka,Nunito,sans-serif;font-weight:700;font-size:${dp(12)};
   box-shadow:0 ${dp(2)} 0 rgba(15,24,33,.45)}
 .kr-map-pin--goal{background-color:#F2B705}
-.kr-map-travel{font-size:var(--kr-fs-xs);font-weight:800;color:#1F2D3A;border:${dp(1.5)} solid #1F2D3A;border-radius:${dp(999)};padding:0 ${dp(7)};background-color:#FFFDF8}
+/* Bouncing red teardrop "You are here" map pin (MVP TownMapScene) */
+.kr-map-here{position:absolute;bottom:calc(50% + ${dp(14)});left:50%;transform:translateX(-50%);width:${dp(18)};height:${dp(18)};
+  border-radius:50% 50% 50% 0;background-color:#E8483B;border:${dp(2.5)} solid #1F2D3A;
+  transform-origin:center;transform:translateX(-50%) rotate(-45deg);pointer-events:none;z-index:4;
+  box-shadow:0 ${dp(2)} 0 rgba(15,24,33,.4);animation:kr-pin-bob 1s ease-in-out infinite}
+.kr-map-here::after{content:"";position:absolute;inset:${dp(4)};border-radius:50%;background:#FFFDF8}
+@keyframes kr-pin-bob{0%,100%{margin-bottom:0}50%{margin-bottom:${dp(4)}}}
+@media (prefers-reduced-motion:reduce){.kr-map-here{animation:none}}
 .kr-map-info{display:flex;flex-direction:column;gap:${dp(8)};padding:${dp(12)} ${dp(14)};border:${dp(2.5)} solid #1F2D3A;border-radius:${dp(14)};
   background-color:#FFFBF2;color:#1F2D3A;box-shadow:inset 0 ${dp(2)} 0 rgba(255,255,255,.55),0 ${dp(4)} 0 rgba(12,20,28,.38)}
 .kr-map-info__head{display:flex;align-items:center;justify-content:space-between;gap:${dp(8)};flex-wrap:wrap}
