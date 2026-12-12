@@ -73,7 +73,10 @@ function state(
     rosterIndex,
     k,
     stages: v ? stagesOf(v) : zeroStages(),
-    exhausted: k.stamina === 0,
+    exhausted: v ? !!v.exhausted : !!k.exhausted || k.stamina === 0,
+    ...(v?.abilityTiming?.entry !== undefined && { abilityEntry: v.abilityTiming.entry }),
+    ...(v?.abilityTiming?.lastHit !== undefined && { lastHitTurn: v.abilityTiming.lastHit }),
+    ...(v?.abilityTiming?.regrow !== undefined && { shootTurn: v.abilityTiming.regrow }),
     guardChain: 0,
     healUses: 0,
     revealedMoves: v ? [...v.revealedMoves] : [],
@@ -83,7 +86,7 @@ function state(
     activeTurn: -1,
     actedTurn: -1,
     actedTurns: 0,
-    turnsActive: 0,
+    turnsActive: v?.abilityTiming?.activeTurns ?? 0,
     kos: 0,
     koUids: [],
     moveUses: [],
@@ -118,6 +121,8 @@ function foeKindrel(
     uid: uid ?? v.uid,
     formId: v.formId,
     ...(v.ability && { ability: v.ability }),
+    ...(v.abilityUsed && { abilityUsed: true }),
+    ...(v.exhausted && { exhausted: true }),
     level: v.level,
     types: [...v.types],
     stats,
@@ -150,9 +155,12 @@ export function determinize(
     (a, b) => (a?.rosterIndex ?? 0) - (b?.rosterIndex ?? 0),
   );
   const lim = view.own.switchLimit;
-  const ownRoster = own.map((v) =>
-    state(me, v?.rosterIndex ?? 0, structuredClone(v?.kindrel) as BattleKindrel, v, rng),
-  );
+  const ownRoster = own.map((v) => {
+    const k = structuredClone(v?.kindrel) as BattleKindrel;
+    if (v?.exhausted) k.exhausted = true;
+    else delete k.exhausted;
+    return state(me, v?.rosterIndex ?? 0, k, v, rng);
+  });
   sides[me] = {
     side: me,
     roster: ownRoster,
@@ -191,7 +199,16 @@ export function determinize(
   for (let i = 0; i < unseen && seen.length > 0; i++) {
     const model = rng.pick(seen);
     const k = foeKindrel(
-      { ...model, hpPct: 100, staminaPct: 100, status: null, revealedMoves: [] },
+      {
+        ...model,
+        hpPct: 100,
+        staminaPct: 100,
+        status: null,
+        revealedMoves: [],
+        abilityUsed: false,
+        exhausted: false,
+        abilityTiming: undefined,
+      },
       rng,
       data,
       priors,

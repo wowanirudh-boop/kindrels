@@ -168,6 +168,8 @@ export interface ActiveTalent {
 /** The battle copy of a Kindrel, derived by `toBattleKindrel` (kindrel.ts). */
 export interface BattleKindrel {
   ability?: Ability;
+  abilityUsed?: boolean;
+  exhausted?: boolean;
   uid: KindrelUid;
   formId: FormId;
   level: number;
@@ -283,6 +285,10 @@ export interface SwitchOfferRequest {
 /** What anyone can see of a Kindrel on the field. */
 export interface PublicKindrelView {
   ability?: Ability;
+  abilityUsed?: boolean;
+  exhausted?: boolean;
+  /** Observable battle timing used to project abilities from this view. */
+  abilityTiming?: { entry?: number; lastHit?: number; regrow?: number; activeTurns: number };
   uid: KindrelUid;
   formId: FormId;
   level: number;

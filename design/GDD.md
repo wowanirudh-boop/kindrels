@@ -1,6 +1,6 @@
 # Creature-Collecting RPG — Living Game Design Document
 
-**Version 0.89 — 13 December 2026 | In-game controls guide | Living source of truth**
+**Version 0.90 — 13 December 2026 | Family abilities | Living source of truth**
 
 This is the authoritative working design record for **Kindrels: Eight Horizons**, a creature-collecting RPG. It is separate from the medieval RTS project. It consolidates the owner's original sixteen ideas and the assistant's design refinements from 6 December 2026. It is not yet an implementation-ready specification. (History: the earlier working names "Lumari" and "Wildbound" are superseded by the title "Kindrels: Eight Horizons"; section 26, v0.52–v0.55.)
 
@@ -237,6 +237,8 @@ This is the authoritative working design record for **Kindrels: Eight Horizons**
 **REQUIREMENT — APPROVED (v0.51):** Species expertise is removed, in the full design and in the MVP. Expertise is type expertise only, up to +30% against a given opponent, on the same eligible stats (v0.16: attack and defence stats; not HP, speed, accuracy or critical-hit chance). Against a dual-type opponent the bonus is the arithmetic mean of the creature's expertise against each of the two types (v0.15 rule, without the species add-on). All other approved principles apply unchanged to type expertise: individual active-combat acquisition and level-relative gains (v0.14), retention through evolution (v0.17), zero on capture (v0.19), and NPC initial and dynamic rival expertise under the same cap (v0.20). Rationale: reduce the number of parallel progression tracks (section 24, "Too many progression chores"). The RISK note above still applies at the same 30% total cap.
 
 ## 12. Evolution points (R05, R16)
+
+**OWNER DECISION — APPROVED (v0.90, 2026-12-13).** Assign one automatic ability to each form by family, anatomy, lore and combat role. Evolution can change it. Preserve winged Dragons’ Levitate and Terra restrictions. Other legendary finals receive individual signatures. Ongoing passives and once-per-battle reactions use the same rules on both sides and across all difficulties. Switching cannot reset a spent ability. Show the ability in the Field Guide and in battle.
 
 **OWNER DECISION — APPROVED (v0.88, 2026-12-12).** Each form has an automatic battle ability based on its anatomy and type. It follows the current form through evolution and applies equally to both sides in every difficulty. Dragons with wings have Levitate, avoid damaging Terra attacks and cannot use Terra moves. Dragons without wings have other abilities and only learn compatible Terra moves when their lore supports it. Show the ability and its effect in the Field Guide and the Kindrel summary.
 
@@ -662,6 +664,7 @@ Working name Lumari was flagged because a previously announced creature game by 
 | 2026-12-12 | 0.87 | Chose Google sign-in and Cloudflare R2 for the free 100-player cloud save trial (§23). |
 | 2026-12-12 | 0.88 | Approved form abilities and Dragon move compatibility (§12). |
 | 2026-12-13 | 0.89 | Added Controls to the in-world menu and retained existing bindings (§19). |
+| 2026-12-13 | 0.90 | Assigned form abilities by family and introduced battle reactions and legendary signatures (§12). |
 | 2026-12-12 | 0.84 | Reaffirmed fair AI at every difficulty (§20) and requested a more melodic, less abrasive original score. |
 | 2026-12-11 | 0.82 | Enforced R09 light-beam capture in battle animations and dialogue: the capture orb remains on the player's side and projects a sustained beam + resonance rings onto the target (drawing a light mote back on catch), removing all orb-throwing animations and "throw" wording (section 22). | Owner decision |
 | 2026-12-11 | 0.81 | Currency renamed from marks to Coins and removed from the pause menu card (section 19); wild escape raised to `>=` speed or `75% + 25%/try` and capture odds softened (`HP_WEIGHT 0.55`, `STAMINA_WEIGHT 0.15`, `LOW_HP_MUL 1.6` at `<=30%`); live battles skip the post-run/post-win `Continue` summary card; Map redesigned in MVP style with WoW-style active quest markers; world Menu button restyled (section 22). | Owner decision |

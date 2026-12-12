@@ -89,6 +89,14 @@ function publicView(
     uid: ks.k.uid,
     formId: ks.k.formId,
     ...(ks.k.ability && { ability: ks.k.ability }),
+    ...(ks.k.abilityUsed && { abilityUsed: true }),
+    ...(ks.exhausted && { exhausted: true }),
+    abilityTiming: {
+      ...(ks.abilityEntry !== undefined && { entry: ks.abilityEntry }),
+      ...(ks.lastHitTurn !== undefined && { lastHit: ks.lastHitTurn }),
+      ...(ks.shootTurn !== undefined && pct(ks.k.hp, maxHp(ks)) < 50 && { regrow: ks.shootTurn }),
+      activeTurns: ks.turnsActive,
+    },
     level: ks.k.level,
     types: [...ks.k.types],
     hpPct: pct(ks.k.hp, maxHp(ks)),
@@ -136,9 +144,12 @@ function ownView(
     if (cost !== null) comboCosts.push({ comboId: c.comboId, cost });
   }
   const charging = extras.charging?.(ks);
+  const kindrel = clonePlain(ks.k);
+  if (ks.exhausted) kindrel.exhausted = true;
+  else delete kindrel.exhausted;
   return {
     ...publicView(ks, opposingTypes, undefined, extras.comboLocked),
-    kindrel: extras.combosCapped ? { ...clonePlain(ks.k), combos: [] } : clonePlain(ks.k),
+    kindrel: extras.combosCapped ? { ...kindrel, combos: [] } : kindrel,
     rosterIndex: ks.rosterIndex,
     moveCosts,
     comboCosts,
