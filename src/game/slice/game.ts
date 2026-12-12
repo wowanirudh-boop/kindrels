@@ -147,8 +147,8 @@ export const SLICE_GAME_VERSION = '0.0.1-slice';
 /** Where a new game starts: the campus green, facing the travel desk. */
 export const NEW_GAME_POSITION = { areaId: 'campus' as AreaId, x: 17, y: 16, facing: 'up' as const };
 /**
- * The old campus trio (stage-1 stand-ins of three types). Since owner direction v0.63 each
- * region offers its own three (`regionStarters`); this trio stays only for old saves (their
+ * The old campus trio (stage-1 stand-ins of three types). Each region now
+ * offers its own starters (`regionStarters`); this trio stays only for old saves (their
  * campus partner), test starts (`&partner=`) and the title art.
  */
 export const STARTER_FORMS: readonly FormId[] = ['brimbub', 'dripseed', 'puffwick'] as FormId[];
@@ -535,8 +535,7 @@ export class SliceGame {
   // ---- Starter -----------------------------------------------------------------------------
 
   /**
-   * The region's first partner (owner direction v0.63: every region offers its own three, track
-   * STARTERS-CORE). It is recorded as caught in `regionId` (GDD §3), so it may battle in that
+   * The region's first partner (owner direction v0.91: every region offers its own ten). It is recorded as caught in `regionId` (GDD §3), so it may battle in that
    * region's halls. A full party sends it to storage. One per region.
    */
   chooseStarter(formId: FormId, regionId?: RegionId): Kindrel & { to: 'party' | 'storage' } {

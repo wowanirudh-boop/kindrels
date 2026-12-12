@@ -1,6 +1,17 @@
-// Regional starter trio (owner direction v0.63).
+// Regional first partners.
 export const STARTERS = {
   regionId: 'canopy',
   level: 5,
-  choices: ['cirrip', 'lunspur', 'tuskpup'],
+  choices: [
+    'cirrip',
+    'lunspur',
+    'tuskpup',
+    'oakshoot',
+    'nebulit',
+    'mazemite',
+    'nacrab',
+    'oozeskip',
+    'mittenfold',
+    'oasthatch',
+  ],
 } as const;

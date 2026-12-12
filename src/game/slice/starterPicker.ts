@@ -1,6 +1,6 @@
 /**
  * The first-partner picker (track UX1, from the blind playtest: "the starter choice is a blind
- * coin flip"). STORY1's offer still asks its question with three choices; this enhancer turns
+ * coin flip"). This enhancer turns
  * each choice button into a card (the Kindrel's art, its types, what it hits hard and what
  * hits it hard, and its main attack: its own type's first attacking move, else its first) and asks "Bring … along?" before the choice is
  * final. The buttons keep their label first, so a choice is still found by its name.
@@ -18,7 +18,12 @@ import { type SliceGame, STARTER_FORMS, STARTER_LEVEL } from './game';
 import { starterLabel } from './story';
 
 export const STARTER_PICKER_CSS = `
-.kr-textbox--cards .kr-textbox__choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(var(--kr-dp) * 220)),1fr));gap:calc(var(--kr-dp) * 10)}
+.kr-textbox--cards .kr-textbox__choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(var(--kr-dp) * 250)),1fr));gap:calc(var(--kr-dp) * 10);
+  align-content:start;max-height:min(60dvh,calc(100dvh - var(--kr-touch-gutter-bottom,0px) - var(--kr-dp) * 138));
+  overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-gutter:stable;padding:calc(var(--kr-dp) * 5);
+  scroll-padding:calc(var(--kr-dp) * 5);scrollbar-color:var(--kr-ink-soft) var(--kr-paper-deep)}
+.kr-textbox--cards .kr-textbox__text{margin-bottom:calc(var(--kr-dp) * 8)}
+.kr-textbox--cards > .kr-textbox__portrait{display:none}
 .kr-textbox--cards .kr-textbox__choices .kr-btn{display:grid;grid-template-columns:auto minmax(0,1fr);grid-auto-rows:auto;align-items:center;justify-items:start;
   text-align:left;column-gap:calc(var(--kr-dp) * 10);row-gap:calc(var(--kr-dp) * 2);padding:calc(var(--kr-dp) * 8) calc(var(--kr-dp) * 12)}
 .kr-starter__art{grid-row:1/7;grid-column:1}
@@ -55,10 +60,8 @@ export function setStarterPersonality(lines: Partial<Record<string, string>>): v
 }
 
 /**
- * The enhancer for a first-partner offer; it matches only the labels of the trio on offer (default
- * the campus trio). Nothing here is tied to the campus: any set of species gets the cards and the
- * guarded "Bring … along?" confirm (FIX3b). `offered` may be a getter, read at each match: the
- * regional welcome sets the region's own three before it asks (owner direction v0.63).
+ * Matches the labels of the first partners on offer and adds cards and a guarded confirmation.
+ * The regional welcome supplies its own choices through a getter before it asks.
  */
 export function starterPicker(
   g: SliceGame,
@@ -78,6 +81,8 @@ export function starterPicker(
       const form = id ? g.db.forms.get(id) : undefined;
       if (!id || !form) return;
       const name = formName(g.db, id);
+      const label = button.querySelector('.kr-btn__label');
+      if (label) label.textContent = name;
       // Its own type's attack when it knows one (FIX2: Dripseed's card led with Frost Nip, an Ice
       // move that comes first in its learnset, over its Grass Thorn Flick).
       const attacks = learnsetUpTo(form, STARTER_LEVEL)
@@ -88,7 +93,7 @@ export function starterPicker(
       const names = (ts: TypeId[]) => ts.map((x) => t(`type.${x}`)).join(', ');
       const line = personality[id];
       button.prepend(
-        h('span', { class: 'kr-starter__art' }, formPortrait(id, { name, types: form.types, sizeDp: 88 })),
+        h('span', { class: 'kr-starter__art' }, formPortrait(id, { name, types: form.types, sizeDp: 68 })),
       );
       button.append(
         h('span', { class: 'kr-starter__types' }, ...form.types.map((x) => typeChip(x))),

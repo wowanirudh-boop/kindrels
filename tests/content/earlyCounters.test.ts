@@ -2,7 +2,7 @@
  * Every region's first leg gives every starter an answer to the first hall (track WD-COUNTERS;
  * owner direction 2026-12-08). The rules are in `./earlyCounters.ts`.
  *
- * Each region's own starter trio (owner direction v0.63, track STARTERS-DATA); the game gives
+ * Each region's own starters (owner direction v0.63, track STARTERS-DATA); the game gives
  * these since track STARTERS-CORE, so the old run with the campus trio in every region is gone.
  */
 import { describe, expect, it } from 'vitest';
@@ -42,7 +42,7 @@ function checkReports(label: string, reports: RegionReport[]): void {
 checkReports('early counters (regional starters)', regionalEarlyCounterReports());
 
 describe('early counters: starter sets', () => {
-  it('checks the trio the game offers in each region (the region packs)', () => {
+  it('checks the choices the game offers in each region (the region packs)', () => {
     for (const r of regionalEarlyCounterReports())
       expect(
         r.starters.map((s) => s.starter),
@@ -50,7 +50,7 @@ describe('early counters: starter sets', () => {
       ).toEqual([...regionStarters(r.regionId).choices]);
   });
 
-  it("checks each region's own trio at its own level", () => {
+  it("checks each region's own starters at their starting level", () => {
     for (const r of regionalEarlyCounterReports()) {
       const own = REGION_STARTERS.get(r.regionId);
       expect(own, r.regionId).toBeDefined();

@@ -1,7 +1,7 @@
 /**
  * The playable slice (tracks I4, I5, STORY1, STARTERS-CORE): the default entry's title, a new
  * game, chapter 0 on the campus with no Kindrel, the travel desk's gate, the region's arrival and
- * its welcome (owner direction v0.63): the region's own three starter cards, the practice catch,
+ * its welcome (owner direction v0.63): the region's own ten starter cards, the practice catch,
  * five orbs; a real wild battle from the overworld and a catch; then save, reload and continue.
  */
 import { expect, type Page, test } from '@playwright/test';
@@ -234,7 +234,7 @@ test('new game → chapter 0 on campus gives no Kindrel and ends at the travel d
   expect(errors).toEqual([]);
 });
 
-test('the region’s welcome: its own three cards, a confirmed pick caught there, practice, orbs', async ({
+test('the region’s welcome: its own ten cards, a confirmed pick caught there, practice, orbs', async ({
   page,
 }, info) => {
   test.setTimeout(240_000);
@@ -247,7 +247,7 @@ test('the region’s welcome: its own three cards, a confirmed pick caught there
   });
   expect((await world(page))?.areaId).toBe('cradlewater');
   const orbs = (await play(page))?.items['field-orb'] ?? 0;
-  const label = await pickRegionStarter(page, 1);
+  const label = await pickRegionStarter(page, info.project.name === 'desktop' ? 1 : 9);
   await expect.poll(async () => (await play(page))?.party.length, SLOW).toBe(1);
   const p0 = (await play(page))?.party[0];
   expect(label.toLowerCase()).toContain(String(p0?.formId).toLowerCase());

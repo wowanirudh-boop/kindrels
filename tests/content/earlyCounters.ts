@@ -25,7 +25,7 @@
  *   `MIN_SHARE` of its habitat, and one habitat's bad walls together stay under `MAX_WALL_TOTAL`.
  *
  * Starters: `earlyCounterReports()` checks the three global starters (`STARTER_FORMS` at
- * `STARTER_LEVEL`) in every region; `regionalEarlyCounterReports()` checks each region's own trio
+ * `STARTER_LEVEL`) in every region; `regionalEarlyCounterReports()` checks each region's own starters
  * from `content/regions/<r>/starters.ts` at its level (owner direction v0.63, track STARTERS-DATA).
  */
 import { CONTENT } from '../../content';
@@ -166,7 +166,7 @@ export function earlyCounterReports(): RegionReport[] {
   return cache;
 }
 
-/** The early-counter report for every region with that region's own starter trio. */
+/** The early-counter report for every region with that region's own starters. */
 export function regionalEarlyCounterReports(): RegionReport[] {
   regionalCache ??= buildReports(REGIONAL_STARTERS);
   return regionalCache;

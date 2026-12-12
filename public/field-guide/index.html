@@ -303,6 +303,7 @@ td small{display:block;color:#687c76;margin-top:2px;font-size:.74rem;line-height
               <dt>Stage</dt><dd>${f.stage}${f.isFinal ? ' · Final' : ''}</dd>
               <dt>Home region</dt><dd>${esc(regionName(f.homeRegion))}</dd>
               <dt>In catalogs of</dt><dd>${esc(f.catalogRegions.map(regionName).join(', ') || 'None')}</dd>
+              ${f.starterRegion ? `<dt>Starter in</dt><dd>${esc(regionName(f.starterRegion))}</dd>` : ''}
               <dt>Obtained by</dt><dd>${esc(f.obtainMethods.map(cap).join(', '))}</dd>
               <dt>Capture res.</dt><dd>${f.captureResistance}</dd>
               <dt>Ability</dt><dd><strong>${esc(f.ability)}</strong> · ${esc(f.abilityText)}</dd>

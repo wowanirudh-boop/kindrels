@@ -72,7 +72,7 @@ export async function talkUntil(
  * The new opening (owner direction v0.63; track STARTERS-CORE): from a new game started beside
  * the Tidewater gate (`&start=campus,33,11&book=1`), Enter through chapter 0 (no Kindrel on
  * campus), walk east into Cradlewater and Enter through the region intro until the regional
- * welcome shows its three starter cards. Pauses on the cards, as a player would, so a Confirm
+ * welcome shows its ten starter cards. Pauses on the cards, as a player would, so a Confirm
  * guard armed by the last Enter has run out.
  */
 export async function toRegionStarterCards(page: Page): Promise<void> {
@@ -91,7 +91,7 @@ export async function toRegionStarterCards(page: Page): Promise<void> {
   if ((await st()).party !== 0) throw new Error('the campus gave a Kindrel');
   for (let i = 0; i < 600; i++) {
     const s = await st();
-    if (s.cards === 3) break;
+    if (s.cards === 10) break;
     if (s.box) await page.keyboard.press('Enter');
     else if (s.areaId === 'campus' && !s.busy) {
       await page.keyboard.down('ArrowRight');
@@ -99,7 +99,7 @@ export async function toRegionStarterCards(page: Page): Promise<void> {
       await page.keyboard.up('ArrowRight');
     } else await page.waitForTimeout(80);
   }
-  if ((await st()).cards !== 3) throw new Error('no starter cards in Cradlewater');
+  if ((await st()).cards !== 10) throw new Error('no starter cards in Cradlewater');
   await page.waitForTimeout(1200);
 }
 

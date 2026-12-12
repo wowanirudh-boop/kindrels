@@ -1,12 +1,12 @@
 /**
- * Regional starter trios (owner direction v0.63; track STARTERS-DATA). Every region's friendly
- * first town offers three starters from `content/regions/<r>/starters.ts`. The rules:
+ * Regional starters (owner direction v0.91; track STARTERS-DATA). Every region's friendly
+ * first town offers ten starters from `content/regions/<r>/starters.ts`. The rules:
  *
- * - three distinct, existing species at level 5, each the first stage of an evolving,
+ * - ten distinct, existing species at level 5, each the first stage of an evolving,
  *   non-legendary family with a brief and baked art for every form;
  * - each lives in that region's habitats (or catalog), and none is a common catch on the first
  *   leg (under `MIN_SHARE` of every first-leg habitat by day, the early-counter share);
- * - no two share a type, and they form a cyclic counter triangle in the order listed (owner
+ * - ten different primary types. The first three still form a cyclic counter triangle in the order listed (owner
  *   clarification, 2026-12-08): each starter's primary type is its slot, and each hits the next
  *   (the third hits the first) at 2× or more with a damaging move of its primary type known by
  *   level 7, against the next one's actual types;
@@ -70,6 +70,7 @@ describe('regional starters', () => {
   it('every region uses a different triangle', () => {
     const triangles = [...REGION_STARTERS.values()].map((s) =>
       s.choices
+        .slice(0, 3)
         .map((id) => formOf(id)?.types[0] ?? id)
         .sort()
         .join('/'),
@@ -83,10 +84,10 @@ describe('regional starters', () => {
     describe(regionId, () => {
       const forms = (s?.choices ?? []).map(formOf);
 
-      it('offers three distinct, existing species at level 5', () => {
+      it('offers ten distinct, existing species at level 5', () => {
         expect(s?.level).toBe(STARTER_LEVEL);
-        expect(s?.choices).toHaveLength(3);
-        expect(new Set(s?.choices).size).toBe(3);
+        expect(s?.choices).toHaveLength(10);
+        expect(new Set(s?.choices).size).toBe(10);
         for (const [i, f] of forms.entries()) expect(f, s?.choices[i]).toBeDefined();
       });
 
@@ -123,7 +124,11 @@ describe('regional starters', () => {
         }
       });
 
-      it('is a cyclic counter triangle of three different types', () => {
+      it('offers ten different primary types', () => {
+        expect(new Set(forms.map((f) => f?.types[0])).size).toBe(10);
+      });
+
+      it('keeps its original cyclic counter triangle', () => {
         const [a, b, c] = forms;
         if (!a || !b || !c) throw new Error('missing forms');
         const types = [a, b, c].flatMap((f) => f.types);

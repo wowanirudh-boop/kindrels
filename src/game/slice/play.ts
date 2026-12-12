@@ -680,7 +680,7 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
 
   /**
    * The regional welcome (owner direction v0.63, ./welcome): the first arrival in a region's
-   * first town, after the area's own scripts (the region intro), offers the region's three
+   * first town, after the area's own scripts (the region intro), offers the region's ten
    * partners, a practice catch, orbs and the first goal. Once per session per region at most;
    * the welcome's own flags carry it across sessions.
    */

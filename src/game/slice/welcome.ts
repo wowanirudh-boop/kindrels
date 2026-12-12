@@ -4,7 +4,7 @@
  * The campus gives no Kindrel. The first time the player arrives in a region, in its friendly
  * first town (`RegionDef.hubArea`) and after the region's own intro, the local guide:
  *
- * 1. offers the region's three first partners (`content/regions/<r>/starters.ts`, read through
+ * 1. offers the region's ten first partners (`content/regions/<r>/starters.ts`, read through
  *    the region packs), shown as cards with a confirm step (./starterPicker);
  * 2. runs a practice catch on a local wild Kindrel, with the guide's own orbs, refilled and the
  *    partner rested on every retry, so it can never dead-end;
@@ -171,7 +171,7 @@ export interface WelcomeDeps {
   ui: Pick<WorldUi, 'say' | 'choose'>;
   /** Shows or hides the tip over the practice battle. */
   tip(text: string | null): void;
-  /** Sets the trio the starter cards decorate (./starterPicker). */
+  /** Sets the choices the starter cards decorate (./starterPicker). */
   offer(forms: readonly FormId[] | null): void;
   /** An area's display name. */
   areaName(id: string): string | undefined;
@@ -200,7 +200,7 @@ export function registerWelcome(d: WelcomeDeps): void {
     const guide = regionGuide(r);
     const region = regionPack(r)?.def.name ?? r;
 
-    // 1. The region's three first partners.
+    // 1. The region's ten first partners.
     if (!g.hasRegionStarter(r)) {
       const offer = regionStarters(r);
       const first = g.party().length === 0 && g.stored().length === 0;

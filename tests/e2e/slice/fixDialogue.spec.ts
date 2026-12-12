@@ -128,8 +128,10 @@ test('a second new game offers "Skip scene" on read boxes only, and the skip sto
   await page.waitForTimeout(300);
   await page.reload();
   await page.locator('[data-title="new"]').click(SLOW);
-  const replace = page.getByRole('dialog').getByRole('button', { name: 'New game' });
-  if (await replace.count()) await replace.click();
+  await page
+    .getByRole('dialog', { name: 'Start a new game?' })
+    .getByRole('button', { name: 'New game' })
+    .click(SLOW);
   const skip = page.locator('[data-textbox="skip"]');
   await expect(skip).toBeVisible(SLOW);
   if (isPhone(info)) await skip.tap();

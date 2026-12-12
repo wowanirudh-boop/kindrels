@@ -135,12 +135,12 @@ const flag = (g: SliceGame, id: string) => g.flags.get()[id as never];
 const TIDEWATER = 'tidewater' as RegionId;
 const TERRACE = 'terrace' as RegionId;
 
-/** Picks the starter labelled `name` when the three are offered, else option 0. */
+/** Picks the starter labelled `name` when the starters are offered, else option 0. */
 const picking =
   (g: SliceGame, region: RegionId, i: number) =>
   (options: readonly string[]): number => {
     const labels = regionStarters(region).choices.map((id) => starterLabel(g, id));
-    return options.length === 3 && options.every((o, k) => o === labels[k]) ? i : 0;
+    return options.length === labels.length && options.every((o, k) => o === labels[k]) ? i : 0;
   };
 
 describe('chapter 0 gives no Kindrel', () => {
@@ -219,7 +219,7 @@ describe('the regional welcome (owner direction v0.63)', () => {
       'done',
     );
 
-    // The region's own trio was offered, and the pick is recorded as caught here (GDD §3).
+    // The region's own starters were offered, and the pick is recorded as caught here (GDD §3).
     const offer = regionStarters(TIDEWATER);
     expect(log.prompts).toContain(WELCOME.prompt);
     const chosen = offer.choices[1] as FormId;
@@ -256,7 +256,7 @@ describe('the regional welcome (owner direction v0.63)', () => {
     expect(log.said.length + log.prompts.length).toBe(before);
   });
 
-  test('a later region offers its own three; earlier Kindrels stay in the party', async () => {
+  test('a later region offers its own ten; earlier Kindrels stay in the party', async () => {
     const g = SliceGame.create(createSliceSaveSystem(createMemoryStorage()), 4);
     const first = regionStarters(TIDEWATER).choices[0] as FormId;
     g.chooseStarter(first, TIDEWATER);
@@ -301,7 +301,7 @@ describe('the regional welcome (owner direction v0.63)', () => {
     expect(g.story()).toEqual({ clues: [], chaptersSeen: [], rivalRegard: {} });
     expect(chapter0Pending(g)).toBe(false);
     expect(welcomePending(g, TIDEWATER, 'cradlewater')).toBe(false);
-    // Another region still welcomes the player with its own three.
+    // Another region still welcomes the player with its own ten.
     expect(welcomePending(g, TERRACE, String(regionPack(TERRACE)?.def.hubArea))).toBe(true);
 
     const log: Log = { said: [], battles: [], prompts: [] };

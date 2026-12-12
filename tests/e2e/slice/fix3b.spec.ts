@@ -111,7 +111,7 @@ test('a burst of Enter presses stops at the starter cards and never picks a part
   }
   expect(cardsAt).toBeGreaterThan(0);
   expect((await play(page))?.party.length).toBe(0);
-  await expect(page.locator('.kr-textbox--cards .kr-textbox__choices .kr-btn')).toHaveCount(3);
+  await expect(page.locator('.kr-textbox--cards .kr-textbox__choices .kr-btn')).toHaveCount(10);
   await info.attach('starter-burst-held.png', { body: await page.screenshot(), contentType: 'image/png' });
   // A pause, then Enter picks the focused card and asks again; the same burst does not answer.
   await pause(page);
