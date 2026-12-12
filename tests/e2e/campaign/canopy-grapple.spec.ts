@@ -130,7 +130,8 @@ async function goTo(page: Page, x: number, y: number): Promise<void> {
 async function tapUntil(page: Page, dir: Dir, done: () => Promise<boolean>): Promise<void> {
   for (let i = 0; i < 12 && !(await done()); i++) {
     await page.keyboard.down(dir);
-    await page.waitForTimeout(80);
+    // Release after a frame so a slow runner cannot keep bouncing across the plaza row.
+    await frames(page, 1);
     await page.keyboard.up(dir);
     await page.waitForTimeout(300);
     await page.waitForFunction(
