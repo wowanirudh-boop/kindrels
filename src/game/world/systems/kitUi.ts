@@ -81,12 +81,13 @@ export function createKitUi(doc: Document = document): WorldUi {
       const e = enhancer?.match(options) ? enhancer : null;
       // The enhanced choice (the first partner) and its "are you sure?" are lasting (FIX3b).
       const guardChoices = !!(how?.guard || e);
+      let initialChoice = how?.initial;
       for (let round = 0; ; round++) {
         const i = await textBox(kit, {
           lines: [{ ...prompt, choices: [...options] }],
           // A line repeated from the box before (or after "look again") is shown at once.
           speed: how?.instant || repeated || round > 0 ? 3 : playPrefs().textSpeed,
-          ...(how?.initial !== undefined ? { initialChoice: how.initial } : {}),
+          ...(initialChoice !== undefined ? { initialChoice } : {}),
           ...withPortrait(),
           guardChoices,
           ...(cancel !== undefined ? { cancelIndex: cancel } : {}),
@@ -112,6 +113,7 @@ export function createKitUi(doc: Document = document): WorldUi {
           guardChoices: true,
         });
         if (yes === 0) return i ?? 0;
+        initialChoice = i ?? 0;
       }
     },
     toast: (text) => void toast(kit, text, 'info'),

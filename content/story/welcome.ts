@@ -1,7 +1,7 @@
 /**
  * The regional welcome (owner direction v0.63, "a starter in every region"; track STARTERS-CORE).
  * The first time the player arrives in a region, in its friendly first town and after the
- * region's own intro, the local guide offers the region's three first partners, runs a short
+ * region's own intro, the local guide offers the region's ten first partners, runs a short
  * practice catch, gives five Field Orbs and points to the store, the mending house and the
  * first hall. Later visits skip it.
  *
@@ -34,14 +34,14 @@ export const WELCOME = {
   /** Before the offer: a first-ever partner, or one more for a seasoned student. */
   offerFirst: [
     'One more thing. Every new student gets a partner here.',
-    'Three young Kindrels from these parts want to meet you.',
+    'Ten young Kindrels from these parts want to meet you.',
   ],
   offerAgain: (region: string) => [
     `One more thing. Your partners are welcome, but our halls`,
-    `only take Kindrels caught in the ${region}. Three locals want to meet you.`,
+    `only take Kindrels caught in the ${region}. Ten locals want to meet you.`,
   ],
-  /** The question above the three cards. */
-  prompt: 'Which one will be your partner?',
+  /** The question above the starter cards. */
+  prompt: 'Choose your partner. Scroll to see all ten.',
   /** After the pick. */
   joined: (name: string, region: string) => [
     `${name} chose you back. It counts as caught here,`,

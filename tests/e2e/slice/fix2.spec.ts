@@ -9,6 +9,8 @@ import { expect, type Page, test } from '@playwright/test';
 import { toRegionStarterCards } from '../helpers';
 
 const SLOW = { timeout: 30_000 };
+// Chromium's intersection ratio can round a fully visible element down by a fraction of a pixel.
+const FULLY_IN_VIEW = { ratio: 1 - 1e-6 };
 
 const play = (page: Page) => page.evaluate(() => window.__kindrelsPlay?.state());
 
@@ -29,7 +31,7 @@ async function toStarterCards(page: Page): Promise<void> {
   await page.locator('[data-title="new"]').click();
   await page.waitForFunction(() => !!window.__kindrelsWorld?.state().areaId, null, SLOW);
   await toRegionStarterCards(page);
-  await expect(page.locator('.kr-textbox--cards .kr-textbox__choices .kr-btn')).toHaveCount(3);
+  await expect(page.locator('.kr-textbox--cards .kr-textbox__choices .kr-btn')).toHaveCount(10);
 }
 
 test('Enter on the title starts a new game with no click first', async ({ page }, info) => {
@@ -42,7 +44,7 @@ test('Enter on the title starts a new game with no click first', async ({ page }
   expect(errors).toEqual([]);
 });
 
-test('the starter cards: Right moves to the next card and Enter picks it', async ({ page }, info) => {
+test('the starter cards: keyboard focus reaches and reveals the last card', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'a keyboard check');
   test.setTimeout(90_000);
   const errors = await title(page, '&look=0&start=campus,33,11&book=1');
@@ -50,19 +52,37 @@ test('the starter cards: Right moves to the next card and Enter picks it', async
   const cards = page.locator('.kr-textbox__choices .kr-btn');
   await page.keyboard.press('ArrowRight');
   await expect(cards.nth(1)).toBeFocused();
+  for (let i = 2; i < 10; i++) await page.keyboard.press('Tab');
+  const last = cards.last();
+  await expect(last).toBeFocused();
+  await expect(last).toBeInViewport(FULLY_IN_VIEW);
+  const name = await last.locator('.kr-btn__label').textContent();
   // The cards hold back the Enter burst that brought them up (FIX3b, src/game/ui/kit/burst.ts):
   // the player pauses on them before choosing.
   await page.waitForTimeout(400);
   await page.keyboard.press('Enter');
-  await expect(page.locator('.kr-textbox__text')).toContainText(/Bring \w+ along/);
+  await expect(page.locator('.kr-textbox__text')).toContainText(`Bring ${name} along`);
+  await page.getByRole('button', { name: 'Look again' }).click();
+  await expect(last).toBeFocused();
+  await expect(last).toBeInViewport(FULLY_IN_VIEW);
   expect(errors).toEqual([]);
 });
 
-test('the starter cards: no text overflows its card on a phone in portrait', async ({ page }, info) => {
-  test.skip(info.project.name !== 'phone-portrait', 'the narrow layout');
+test('the starter cards: the list fits and the last card can be tapped on a phone', async ({
+  page,
+}, info) => {
+  test.skip(info.project.name === 'desktop', 'phone layouts');
   test.setTimeout(90_000);
   const errors = await title(page, '&look=0&start=campus,33,11&book=1');
   await toStarterCards(page);
+  const box = page.locator('.kr-textbox--cards');
+  await expect(box).toBeInViewport(FULLY_IN_VIEW);
+  const choices = box.locator('.kr-textbox__choices');
+  expect(await choices.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
+  await info.attach(`starter-picker-${info.project.name}.png`, {
+    body: await page.screenshot(),
+    contentType: 'image/png',
+  });
   const overflow = await page.evaluate(() => {
     const out: string[] = [];
     for (const card of document.querySelectorAll<HTMLElement>('.kr-textbox__choices .kr-btn')) {
@@ -79,6 +99,10 @@ test('the starter cards: no text overflows its card on a phone in portrait', asy
     return out;
   });
   expect(overflow).toEqual([]);
+  const last = choices.locator('.kr-btn').last();
+  const name = await last.locator('.kr-btn__label').textContent();
+  await last.tap();
+  await expect(page.locator('.kr-textbox__text')).toContainText(`Bring ${name} along`);
   expect(errors).toEqual([]);
 });
 

@@ -1,6 +1,17 @@
-// Regional starter trio (owner direction v0.63).
+// Regional first partners.
 export const STARTERS = {
   regionId: 'tidewater',
   level: 5,
-  choices: ['boilcalf', 'elmsprig', 'bullfry'],
+  choices: [
+    'boilcalf',
+    'elmsprig',
+    'bullfry',
+    'brookskip',
+    'cablefry',
+    'clodskip',
+    'beamwhelk',
+    'cloakit',
+    'cuspirit',
+    'cobblecalf',
+  ],
 } as const;

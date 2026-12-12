@@ -93,6 +93,7 @@ export async function buildGuide() {
         sprite: sprite(f.id),
         stats: { ...f.base, total: Object.values(f.base).reduce((a, b) => a + b, 0) },
         homeRegion: family.homeRegion,
+        starterRegion: packs.find((p) => p.starters.choices.includes(f.id))?.id,
         catalogRegions: [...CONTENT.catalogs.values()]
           .filter((c) => [...c.exclusive, ...c.shared].includes(f.id))
           .map((c) => c.regionId),
@@ -145,7 +146,7 @@ export async function buildGuide() {
   );
   const commit = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim();
   const meta = {
-    version: 'v0.88',
+    version: 'v0.89',
     commit,
     counts: {
       forms: forms.length,
