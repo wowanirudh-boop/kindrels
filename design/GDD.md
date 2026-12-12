@@ -1,6 +1,6 @@
 # Creature-Collecting RPG — Living Game Design Document
 
-**Version 0.86 — 12 December 2026 | Form abilities | Living source of truth**
+**Version 0.88 — 12 December 2026 | Form abilities | Living source of truth**
 
 This is the authoritative working design record for **Kindrels: Eight Horizons**, a creature-collecting RPG. It is separate from the medieval RTS project. It consolidates the owner's original sixteen ideas and the assistant's design refinements from 6 December 2026. It is not yet an implementation-ready specification. (History: the earlier working names "Lumari" and "Wildbound" are superseded by the title "Kindrels: Eight Horizons"; section 26, v0.52–v0.55.)
 
@@ -238,7 +238,7 @@ This is the authoritative working design record for **Kindrels: Eight Horizons**
 
 ## 12. Evolution points (R05, R16)
 
-**OWNER DECISION — APPROVED (v0.86, 2026-12-12).** Each form has an automatic battle ability based on its anatomy and type. It follows the current form through evolution and applies equally to both sides in every difficulty. Dragons with wings have Levitate, avoid damaging Terra attacks and cannot use Terra moves. Dragons without wings have other abilities and only learn compatible Terra moves when their lore supports it. Show the ability and its effect in the Field Guide and the Kindrel summary.
+**OWNER DECISION — APPROVED (v0.88, 2026-12-12).** Each form has an automatic battle ability based on its anatomy and type. It follows the current form through evolution and applies equally to both sides in every difficulty. Dragons with wings have Levitate, avoid damaging Terra attacks and cannot use Terra moves. Dragons without wings have other abilities and only learn compatible Terra moves when their lore supports it. Show the ability and its effect in the Field Guide and the Kindrel summary.
 
 **OWNER DECISION — APPROVED (v0.85, 2026-12-12).** Give every form two or three standout stats, including its established physical or special attack. Each strength reaches at least 115% of that form’s six-stat mean. Its weaker attack sits at 45–70% and the remaining stats at 80–108%. Keep every total, including legendary totals. Carry the family’s identity through evolution while allowing branch-specific strengths. This affects all difficulties.
 
@@ -448,6 +448,10 @@ Owner: "let's raise levels slightly - they can also use different and more power
 
 ## 23. Lifetime records, team synergy and endgame
 
+**OWNER DECISION — APPROVED (v0.86)** (12 December 2026). Players must be able to continue the same journey on another device through cloud saves without copying files.
+
+**OWNER DECISION — APPROVED (v0.87)** (12 December 2026). Use Google sign-in and private Cloudflare R2 storage, conditional on free operation for 100 players with 10.5 MB saves.
+
 **PROPOSAL:** Persistent individual history: capture region/level, battles, win rate, regions, titles, encountered species, active party time, evolution milestones, first gym, signature combo and noteworthy wins. No friendship stat required for emotional continuity.
 
 **SUPERSEDED PROPOSAL — REJECTED (v0.47):** Explicit creature combat-role framework (destroyer, guardian, controller, supporter, disruptor, scout, finisher, endurance specialist), including the proposed emergent-role taxonomy, is rejected because it restricts possibilities and complicates gameplay. Endgame categories approved in v0.45 below; individual implementations remain open. Deferred future scope: title defence, advanced regional leagues, higher-level revisit habitats, rival/trainer rematches and competitive seasons; consider these for New Game Plus where appropriate. Optional challenge rather than mandatory grind to cap. OPEN: detailed lifetime record schema, ranking simulation and approved endgame implementation; deferred title defence is not current scope.
@@ -651,8 +655,10 @@ Working name Lumari was flagged because a previously announced creature game by 
 | 2026-12-09 | 0.78 | Twelve early wild slots of never-evolving finals accepted as rare early finds, each rare or very rare and at most 5% of its habitat (three lowered to fit). Reason: their climates have no later habitat in the region. | Approved (owner) |
 | 2026-12-09 | 0.79 | The 32 pilot families (74 forms) become catchable as rare finds in their home regions: 874 obtainable forms, the 800-form catalog rules unchanged. A caught old-save pilot form counts toward that save's national total. Reason: 74 designed forms were unobtainable, and three appeared on rival teams. | Approved (owner) |
 | 2026-12-12 | 0.83 | Approved illustrated startup, attack specialisation, three-stage progression and early legendary catches (§12). |
-| 2026-12-12 | 0.86 | Approved form abilities and Dragon move compatibility (§12). |
 | 2026-12-12 | 0.85 | Approved distinct strengths and a clear weak attack for all forms (§12). |
+| 2026-12-12 | 0.86 | Approved cloud saves for continuing a journey across devices without manual file transfers (§23). |
+| 2026-12-12 | 0.87 | Chose Google sign-in and Cloudflare R2 for the free 100-player cloud save trial (§23). |
+| 2026-12-12 | 0.88 | Approved form abilities and Dragon move compatibility (§12). |
 | 2026-12-12 | 0.84 | Reaffirmed fair AI at every difficulty (§20) and requested a more melodic, less abrasive original score. |
 | 2026-12-11 | 0.82 | Enforced R09 light-beam capture in battle animations and dialogue: the capture orb remains on the player's side and projects a sustained beam + resonance rings onto the target (drawing a light mote back on catch), removing all orb-throwing animations and "throw" wording (section 22). | Owner decision |
 | 2026-12-11 | 0.81 | Currency renamed from marks to Coins and removed from the pause menu card (section 19); wild escape raised to `>=` speed or `75% + 25%/try` and capture odds softened (`HP_WEIGHT 0.55`, `STAMINA_WEIGHT 0.15`, `LOW_HP_MUL 1.6` at `<=30%`); live battles skip the post-run/post-win `Continue` summary card; Map redesigned in MVP style with WoW-style active quest markers; world Menu button restyled (section 22). | Owner decision |

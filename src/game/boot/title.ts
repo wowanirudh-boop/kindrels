@@ -4,7 +4,7 @@
  * on the campus with no Kindrel: chapter 0 plays there, and the first partner is offered on
  * arrival in Tidewater (story bible §3; src/game/slice/story.ts).
  *
- * Saves live in one slot in the browser's localStorage (src/platform/storage), in the save
+ * Saves live in one slot in the browser (src/platform/storage), in the save
  * envelope (src/engine/save). Test-hook builds also read `&seed=<n>`, `&speed=<n>`,
  * `&start=<area>,<x>,<y>` (a new game starts there; a Tidewater start books the expedition),
  * `&book=1` (book the Tidewater expedition from a campus start), `&items=<id>:<n>,…` (the new
@@ -34,6 +34,7 @@ import type { WorldState } from '../../contracts/world';
 import { startExpedition } from '../../engine/world/travel';
 import { getInput } from '../../platform/input';
 import { createLocalStorage, createMemoryStorage } from '../../platform/storage';
+import { campaignStorage } from '../../platform/storage/campaign';
 import { getViewport } from '../../platform/viewport';
 import { gameAudio } from '../audio';
 import { crestCount } from '../campaign/halls';
@@ -65,6 +66,7 @@ import {
   toast,
 } from '../ui/kit';
 import { playerLook } from '../world/render/actors/resolve';
+import { clientId, cloudDialog, disconnect, syncSaves } from './cloud';
 import { type NewGameChoice, runNewGameFlow } from './newGame';
 import { titleArt, titleCue } from './titleArt';
 
@@ -115,7 +117,11 @@ export function mountTitle(
   // Browser checks (`?test=1`, test-hook builds only) need a still title: no ambient motion.
   if (__TEST_HOOKS__ && params.has('test')) root.classList.add('kr-title--still');
   const { storage, persistent } = openStorage();
-  const system = createSliceSaveSystem(storage);
+  const cloud = clientId && persistent;
+  const system = createSliceSaveSystem(
+    persistent && typeof indexedDB !== 'undefined' ? campaignStorage(storage) : storage,
+  );
+  if (cloud) syncSaves(system);
   const test = __TEST_HOOKS__;
   const num = (k: string) =>
     test && params.has(k) && Number.isFinite(Number(params.get(k))) ? Number(params.get(k)) : null;
@@ -146,6 +152,7 @@ export function mountTitle(
     }
     const setup = await chooseSetup();
     if (setup === null) return;
+    disconnect();
     const seed = (num('seed') ?? Date.now()) >>> 0;
     const region = test ? params.get('region') : null;
     const g = region
@@ -345,6 +352,10 @@ export function mountTitle(
     () => void options(),
   );
   optBtn.dataset.title = 'options';
+  if (cloud) {
+    optBtn.style.minWidth = '0';
+    optBtn.querySelector<HTMLElement>('.kr-title__btnsub')?.style.setProperty('display', 'none');
+  }
   /** Continue's line: "<name> · <n> crests · <play time>". */
   const refreshContinue = async () => {
     const g = await SliceGame.load(system, SLICE_SAVE_SLOT);
@@ -371,7 +382,21 @@ export function mountTitle(
     },
     contBtn,
     newBtn,
-    optBtn,
+    cloud
+      ? h(
+          'div',
+          { style: { display: 'grid', 'grid-template-columns': '1fr 1fr', gap: '10px' } },
+          optBtn,
+          button({
+            label: 'Cloud saves',
+            onPress: () =>
+              cloudDialog(kit, system, () => {
+                showCont(true);
+                void refreshContinue();
+              }),
+          }),
+        )
+      : optBtn,
     titleCue(kit),
     h(
       'p',

@@ -1,4 +1,4 @@
-# Form abilities and readability in v0.86
+# Form abilities and readability in v0.88
 
 ## How a form gets its ability
 
