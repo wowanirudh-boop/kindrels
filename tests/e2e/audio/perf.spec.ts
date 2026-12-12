@@ -85,7 +85,8 @@ test('the music scheduler costs little main-thread time per second during a batt
     'measured on desktop and phone portrait',
   );
   await page.goto('/?test=1&audio=1');
-  await page.waitForFunction(() => !!window.__kindrelsAudio);
+  // The port exists before the opening requests its theme, which would replace the battle music.
+  await page.waitForFunction(() => window.__kindrelsAudio?.theme() === 'title');
   await page.keyboard.press('Shift');
   await page.evaluate(() => window.__kindrelsAudio?.play('battle-wild'));
   await expect.poll(() => page.evaluate(() => window.__kindrelsAudio?.playing())).toBe('battle-wild');
