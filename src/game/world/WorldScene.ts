@@ -278,6 +278,7 @@ export class WorldScene extends Phaser.Scene {
     this.game.events.on('prestep', pre);
     this.game.events.on('postrender', post);
     this.events.once('shutdown', () => {
+      if (__TEST_HOOKS__) delete window.__kindrelsWorld;
       offViewport();
       this.scale.off('resize', this.applyZoom, this);
       this.game.events.off('prestep', pre);
