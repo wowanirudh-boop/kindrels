@@ -315,6 +315,39 @@ export function specialiseBase(
   return out;
 }
 
+/** Keep the existing family and stage leanings, but give each role a clear gap above the middle stats. */
+function roleStats(base: BaseStats, root: BaseStats, primary: 'atk' | 'spa', legendary: boolean): BaseStats {
+  const total = sumStats(base);
+  const mean = total / 6;
+  const weak = primary === 'atk' ? 'spa' : 'atk';
+  const support: StatKey[] = ['hp', 'def', 'spd', 'spe'];
+  const score = (k: StatKey) => base[k] / mean + (root[k] * 6) / sumStats(root);
+  support.sort((a, b) => score(b) - score(a));
+  const strengths = new Set([primary, ...support.slice(0, score(support[1] as StatKey) >= 2.1 ? 2 : 1)]);
+  const cap = legendary ? MAX_LEGENDARY_BASE_STAT : MAX_BASE_STAT;
+  const out = { ...base };
+  const targets = STAT_KEYS.map((key) => {
+    const strong = strengths.has(key);
+    const [low, high] = key === weak ? [45, 70] : strong ? [115, 165] : [80, 108];
+    const min = Math.max(MIN_BASE_STAT, Math.ceil((total * low) / 600));
+    const max = Math.min(cap, Math.floor((total * high) / 600));
+    const ideal = key === weak ? base[key] * 0.72 : strong ? base[key] + mean * 0.08 : base[key];
+    out[key] = Math.min(max, Math.max(min, Math.round(ideal)));
+    return { key, min, max, ideal };
+  });
+  // Give each remaining point to the stat furthest from its intended value within its band.
+  const delta = total - sumStats(out);
+  const step = Math.sign(delta);
+  for (let i = 0; i < Math.abs(delta); i++) {
+    const next = targets
+      .filter(({ key, min, max }) => (step > 0 ? out[key] < max : out[key] > min))
+      .sort((a, b) => step * (b.ideal - out[b.key] - a.ideal + out[a.key]))[0];
+    if (!next) throw new FamilyDataError(`Cannot distribute ${total} points within the role bands`);
+    out[next.key] += step;
+  }
+  return out;
+}
+
 // ---- talents ---------------------------------------------------------------------------
 
 /** The element tree whose main or second type is the given type. */
@@ -983,7 +1016,7 @@ export function buildFamily(input: BuildInput): BuiltFamily {
       final: kids.length === 0,
       name: s.name,
       types: (s.types.length === 1 ? [s.types[0]] : [s.types[0], s.types[1]]) as FormDef['types'],
-      base,
+      base: FORM_OVERRIDES[s.formId]?.roleStats ?? roleStats(base, rootBase, primary, legendary),
       anatomy: [...genStage(s).anatomy],
       captureResistance: CAPTURE_RESISTANCE[role],
       xpYield: XP_YIELD[role],

@@ -807,8 +807,8 @@ const SPECS: HallSpec[] = [];
       // top, after four kilns that wear the team down without a heal.
       team: [
         plan('scaldwade', ['sun-call', 'searing-brand', 'furnace-breath', 'vortex-lance'], 'breath-bead'),
-        plan('sootflit', ['hollowing-gaze', 'searing-brand', 'magma-surge', 'eerie-whisper'], 'calm-pendant'),
         plan('charlug>chartusk', ['blaze-rush', 'flare-lash', 'all-in-rush', 'ash-cloud'], 'weighted-band'),
+        plan('sootflit', ['hollowing-gaze', 'searing-brand', 'magma-surge', 'eerie-whisper'], 'calm-pendant'),
         plan('ignitad>ignaugur', ['calm-focus', 'ash-cloud', 'magma-surge', 'mind-spike'], 'thrift-knot'),
         plan('logcub', ['blaze-rush', 'furrow-charge', 'stare-down', 'steady-breath'], 'bark-vest'),
         plan('impkin>impcinder', ['sun-call', 'kiln-crash', 'crag-crash', 'searing-brand'], 'sight-lens'),

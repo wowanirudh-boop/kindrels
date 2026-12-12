@@ -160,7 +160,7 @@ const pyramidMaster = trainer({
     m('oldbrowse', { difficulties: HM }),
     m('threnwhelp', {
       offset: -140,
-      moves: ['steady-breath', 'ancestral-blast', 'soul-siphon', 'wisp-bolt'],
+      moves: ['steady-breath', 'ancestral-blast', 'eerie-whisper', 'wisp-bolt'],
     }),
     m('mossnip', { difficulties: HM }),
     m('jaspling', { form: 'jasprout', difficulties: HM }),
