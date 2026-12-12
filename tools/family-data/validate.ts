@@ -26,9 +26,11 @@ export function validateFamilies(
     for (const f of d.forms) forms.set(f.id, f);
   }
   const view = { forms, families };
-  const out = [...validateEvolutionGraph(view), ...validateStatTotals(view), ...validateLearnsets(view)].map(
-    (i) => `${i.code}: ${i.message}${i.formId && !i.message.includes(i.formId) ? ` (${i.formId})` : ''}`,
-  );
+  const out = [
+    ...validateEvolutionGraph(view),
+    ...validateStatTotals(view, true),
+    ...validateLearnsets(view),
+  ].map((i) => `${i.code}: ${i.message}${i.formId && !i.message.includes(i.formId) ? ` (${i.formId})` : ''}`);
   for (const d of fresh.values())
     for (const f of d.forms) {
       for (const e of f.learnset) if (!db.moves.has(e.moveId)) out.push(`${f.id}: unknown move ${e.moveId}`);

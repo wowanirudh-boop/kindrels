@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   claws,
@@ -207,5 +208,5 @@ const algiloth = form({
 
 export default {
   provenance: provenance('content/families/algiloth/brief.ts', 'p16', 1),
-  arts: [algiloth],
+  arts: growingStages([algiloth], ['greenveil', 3, 0.944, 3, 0, 'm'], ['algispore', 14, 1, 7, 0, 'xs']),
 } satisfies FormArtModule;

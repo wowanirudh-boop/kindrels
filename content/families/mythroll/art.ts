@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -311,5 +312,5 @@ const mythseer = form({
 
 export default {
   provenance: provenance('content/families/mythroll/brief.ts', 'P09', 1),
-  arts: [mythroll, mythseer],
+  arts: growingStages([mythroll, mythseer], ['mythtumble', 18, 0.9401, -1, 0, 'm']),
 } satisfies FormArtModule;

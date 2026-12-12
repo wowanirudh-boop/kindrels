@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   dustKick,
@@ -293,5 +294,5 @@ const umberdelve = form({
 
 export default {
   provenance: provenance('content/families/umbersnout/brief.ts', 'art2-d', 2),
-  arts: [umbersnout, umberdelve],
+  arts: growingStages([umbersnout, umberdelve], ['umberjaw', 2, 1, -4, 0, 'm']),
 } satisfies FormArtModule;

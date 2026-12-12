@@ -57,7 +57,7 @@ export function contentCatalogReport(): string {
       'Wild sources come from habitats; gift, excavation, starter and legendary forms count as placed in every region that catalogs them.',
       'Catalysts count as available in every region until item placement has a contract.',
       'Habitats come from the region packs (content/regions/*/habitats).',
-      'Forms outside the catalog: the families bound to no catalog plan slot (pilot extras); not counted in the 800.',
+      `The ${FULL_CATALOG_RULES.totalForms} regional forms exclude pilot families, which occupy no catalog plan slot.`,
     ],
   });
 }

@@ -94,6 +94,8 @@ export function mountTitle(
   game: Phaser.Game,
   params: URLSearchParams = new URLSearchParams(location.search),
 ): void {
+  const page = document.documentElement;
+  page.dataset.krTitle = 'loading';
   const root = h('div', {
     class: 'kr-title',
     style: {
@@ -101,12 +103,15 @@ export function mountTitle(
       inset: '0',
       'z-index': '4',
       'pointer-events': 'none',
+      visibility: 'hidden',
     },
   });
+  root.inert = true;
   document.body.append(root);
   gameAudio().title();
   const kit = createKit(root, getInput(), getViewport());
-  root.prepend(titleArt());
+  const art = titleArt();
+  root.prepend(art);
   // Browser checks (`?test=1`, test-hook builds only) need a still title: no ambient motion.
   if (__TEST_HOOKS__ && params.has('test')) root.classList.add('kr-title--still');
   const { storage, persistent } = openStorage();
@@ -385,19 +390,21 @@ export function mountTitle(
   };
   showCont(false);
   let layer: ReturnType<typeof domLayer> | null = null;
-  let disposed = false;
-  void system.load(SLICE_SAVE_SLOT).then((r) => {
+  const portraits = Array.from(art.querySelectorAll('img'), (img) => img.decode().catch(() => undefined));
+  void Promise.all([system.load(SLICE_SAVE_SLOT), ...portraits]).then(async ([r]) => {
     showCont(r.status === 'ok');
-    if (r.status === 'ok') void refreshContinue();
     // With a save, Continue is the main choice: it gets the accent and the focus.
     if (r.status === 'ok') {
+      await refreshContinue();
       contBtn.classList.replace('kr-btn--secondary', 'kr-btn--primary');
       newBtn.classList.replace('kr-btn--primary', 'kr-btn--secondary');
     }
+    root.style.visibility = '';
+    root.inert = false;
+    page.dataset.krTitle = 'ready';
     // The title's own focus layer (FIX2, playtests: "Enter to begin" did nothing): the input
     // service takes Enter from the page, so only a layer turns it into a press of the focused
     // button. Dialogs and the look picker open their layers above this one.
-    if (disposed) return;
     layer = domLayer(kit.focus, panel, {
       name: 'title',
       initialEl: r.status === 'ok' ? contBtn : newBtn,
@@ -406,7 +413,7 @@ export function mountTitle(
   });
 
   function dispose() {
-    disposed = true;
+    delete page.dataset.krTitle;
     layer?.pop();
     layer = null;
     kit.dispose();

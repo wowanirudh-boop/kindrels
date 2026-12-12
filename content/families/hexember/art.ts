@@ -1,4 +1,5 @@
 import type { FormArtModule, PaletteSlot } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -1093,5 +1094,8 @@ const hexdrake = form({
 
 export default {
   provenance: provenance('content/families/hexember/brief.ts', 'P06', 1),
-  arts: [hexember, hexhorn, hexglow, hexlace, hexfrost, hexvolt, hexdrake],
+  arts: growingStages(
+    [hexember, hexhorn, hexglow, hexlace, hexfrost, hexvolt, hexdrake],
+    ['hexcoal', 1, 1, -2, 0, 'm'],
+  ),
 } satisfies FormArtModule;

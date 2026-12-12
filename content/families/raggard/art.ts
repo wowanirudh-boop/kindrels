@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ci,
   earLeaf,
@@ -255,5 +256,5 @@ const pennantom = form({
 
 export default {
   provenance: provenance('content/families/raggard/brief.ts', 'ART2-C', 5),
-  arts: [raggard, pennantom],
+  arts: growingStages([raggard, pennantom], ['ragmantle', 0, 1, -2, 35, 'm']),
 } satisfies FormArtModule;

@@ -1,14 +1,14 @@
 /**
- * The regional catalogs (track CATALOG; design document §4 v0.50), checked on the registered
+ * The regional catalogs (design document §4 and §12), checked on the registered
  * content so it cannot drift: the full validator (counts, evolution graph, stat bands,
  * obtainability, learnsets) and the membership rules the other tracks rely on.
  *
  * - A form that spawns in a region's habitats is in that region's catalog (EVO's rare evolved
  *   spawns included).
  * - A region's first partners (`content/regions/<r>/starters.ts`, when present) are in its catalog.
- * - Each legendary is exclusive to one region, five per region (LEGENDS links them).
+ * - Each legendary family is exclusive to one region, five per region.
  * - An evolved form is only in a catalog that also holds the form it evolves from.
- * - Forms outside the catalog are exactly the pilot extras (field index above 800).
+ * - Forms outside the catalog are exactly the pilot extras.
  */
 import { describe, expect, it } from 'vitest';
 import {
@@ -40,7 +40,7 @@ describe('regional catalogs: registered content', () => {
     expect(REGION_CATALOGS).toHaveLength(8);
   });
 
-  it('passes every catalog validator (200 per region, 60 exclusive; 800, 480, 320, 1,120)', () => {
+  it('passes every regional catalog and progression check', () => {
     const issues = validateCatalog(CONTENT, {
       rules: FULL_CATALOG_RULES,
       sources: contentSources(),
@@ -49,18 +49,26 @@ describe('regional catalogs: registered content', () => {
     expect(issues).toEqual([]);
   });
 
-  it('counts the design document way: 800 catalog forms plus the 74 pilot extras', () => {
+  it('lists 1,148 regional forms alongside 97 forms in pilot families', () => {
     const outside = outsideForms();
     const listed = new Set(REGION_CATALOGS.flatMap((c) => [...c.exclusive, ...c.shared]));
-    expect(listed.size).toBe(800);
-    expect(outside.size).toBe(CONTENT.forms.size - 800);
+    expect(listed.size).toBe(1148);
+    expect(outside.size).toBe(97);
+    expect(CONTENT.forms.size).toBe(1245);
+    expect(CONTENT.families.size).toBe(392);
+    expect([...CONTENT.forms.values()].filter((f) => f.final)).toHaveLength(461);
+    expect(new Set([...CONTENT.forms.values()].map((f) => f.index)).size).toBe(CONTENT.forms.size);
     expect(CATALOG_EXTRA_FAMILIES.length).toBe(32);
     for (const id of CONTENT.forms.keys()) expect(listed.has(id) !== outside.has(id)).toBe(true);
+    const originalPilotIndexes: number[] = [];
     for (const id of outside) {
       const f = CONTENT.forms.get(id);
-      expect(f?.index, id).toBeGreaterThan(FULL_CATALOG_RULES.totalForms);
+      if (!f) throw new Error(`Missing pilot form ${id}`);
+      expect(f.index, id).toBeGreaterThan(800);
+      if (f.index <= 874) originalPilotIndexes.push(f.index);
       expect(f?.legendary ?? false, id).toBe(false);
     }
+    expect(originalPilotIndexes.sort((a, b) => a - b)).toEqual(Array.from({ length: 74 }, (_, i) => 801 + i));
   });
 
   it('equals the family-data tool resolution of the plan, slot for slot', () => {
@@ -99,12 +107,15 @@ describe('regional catalogs: registered content', () => {
     expect(bad).toEqual([]);
   });
 
-  it('makes each legendary exclusive to one region, five per region', () => {
+  it('makes each legendary family exclusive to one region, five per region', () => {
     const legendaries = [...CONTENT.forms.values()].filter((f) => f.legendary);
-    expect(legendaries).toHaveLength(40);
+    expect(legendaries.filter((f) => f.final)).toHaveLength(40);
+    expect(legendaries.filter((f) => !f.final)).toHaveLength(80);
+    expect(new Set(legendaries.map((f) => f.familyId)).size).toBe(40);
     for (const c of REGION_CATALOGS) {
-      const own = c.exclusive.filter((id) => CONTENT.forms.get(id)?.legendary);
-      expect(own, c.regionId).toHaveLength(5);
+      const own = c.exclusive.map((id) => CONTENT.forms.get(id)).filter((f) => f?.legendary);
+      expect(own, c.regionId).toHaveLength(15);
+      expect(new Set(own.map((f) => f?.familyId)).size, c.regionId).toBe(5);
       expect(c.shared.filter((id) => CONTENT.forms.get(id)?.legendary)).toEqual([]);
     }
   });

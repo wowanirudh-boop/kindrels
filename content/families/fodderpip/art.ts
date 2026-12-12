@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ci,
   el,
@@ -190,5 +191,5 @@ const fodderbuck = form({
 
 export default {
   provenance: provenance('content/families/fodderpip/brief.ts', 'p04', 1),
-  arts: [fodderpip, fodderbuck],
+  arts: growingStages([fodderpip, fodderbuck], ['foddersprout', 4, 1, -3, 0, 'm']),
 } satisfies FormArtModule;

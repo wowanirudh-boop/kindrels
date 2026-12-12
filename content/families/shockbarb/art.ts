@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   el,
@@ -321,5 +322,5 @@ const shockveil = form({
 
 export default {
   provenance: provenance('content/families/shockbarb/brief.ts', batch, 4),
-  arts: [shockbarb, shockveil],
+  arts: growingStages([shockbarb, shockveil], ['shockspike', 0, 1, 3, 7, 'm']),
 } satisfies FormArtModule;

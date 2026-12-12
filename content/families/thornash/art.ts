@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -236,5 +237,5 @@ const kilnthorn = form({
 
 export default {
   provenance: provenance('content/families/thornash/brief.ts', 'pilot-b', 1),
-  arts: [thornash, kilnthorn],
+  arts: growingStages([thornash, kilnthorn], ['thorncoal', 1, 1, 10, 0, 'm']),
 } satisfies FormArtModule;

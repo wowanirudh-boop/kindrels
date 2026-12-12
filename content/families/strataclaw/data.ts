@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'strataclaw',
-      root: 'strataclaw',
-      forms: ['strataclaw'],
+      root: 'stratapip',
+      forms: ['stratapip', 'ledgeclaw', 'strataclaw'],
       homeRegion: 'iron-capital',
       branching: false,
     },
     forms: [
       {
-        id: 'strataclaw',
-        index: 329,
+        id: 'stratapip',
+        index: 1063,
         familyId: 'strataclaw',
         stage: 1,
-        final: true,
-        name: 'Strataclaw',
+        final: false,
+        name: 'Stratapip',
         types: ['terra', 'metal'],
         base: {
-          hp: 109,
-          atk: 145,
-          def: 148,
-          spa: 74,
-          spd: 75,
-          spe: 63,
+          hp: 61,
+          atk: 80,
+          def: 84,
+          spa: 34,
+          spd: 42,
+          spe: 35,
         },
         anatomy: ['legs', 'jaws', 'claws', 'tail'],
-        captureResistance: 90,
-        xpYield: 1.5,
+        captureResistance: 30,
+        xpYield: 0.8,
         talentPaths: ['stoneguard', 'stormcaller', 'bulwark'],
         talentExtras: [
           {
             id: 'strataclaw-family-grit',
-            name: 'Strataclaw Grit',
+            name: 'Stratapip Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'strataclaw-family-focus',
-            name: 'Strataclaw Focus',
+            name: 'Stratapip Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,475 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'rivet-tap',
+          },
+          {
+            level: 1,
+            moveId: 'granite-set',
+          },
+          {
+            level: 1,
+            moveId: 'mud-fling',
+          },
+          {
+            level: 5,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 9,
+            moveId: 'burnish',
+          },
+          {
+            level: 13,
+            moveId: 'pebble-shot',
+          },
+          {
+            level: 18,
+            moveId: 'clod-hurl',
+          },
+          {
+            level: 23,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 29,
+            moveId: 'chime-pulse',
+          },
+          {
+            level: 35,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 42,
+            moveId: 'gear-grind',
+          },
+          {
+            level: 50,
+            moveId: 'plate-up',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 77,
+            moveId: 'alloy-lash',
+          },
+          {
+            level: 88,
+            moveId: 'quicksand-trap',
+          },
+          {
+            level: 100,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 113,
+            moveId: 'bedrock-pulse',
+          },
+          {
+            level: 127,
+            moveId: 'ambush-maul',
+          },
+          {
+            level: 142,
+            moveId: 'fault-line',
+          },
+          {
+            level: 158,
+            moveId: 'magnetic-lance',
+          },
+          {
+            level: 175,
+            moveId: 'goad',
+          },
+          {
+            level: 193,
+            moveId: 'bulwark-plating',
+          },
+          {
+            level: 212,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 232,
+            moveId: 'jagged-ground',
+          },
+          {
+            level: 253,
+            moveId: 'eclipse-rend',
+          },
+          {
+            level: 275,
+            moveId: 'piston-drive',
+          },
+          {
+            level: 298,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 322,
+            moveId: 'anvil-drop',
+          },
+          {
+            level: 347,
+            moveId: 'coilgun-blast',
+          },
+          {
+            level: 373,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 400,
+            moveId: 'tectonic-crush',
+          },
+          {
+            level: 430,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 460,
+            moveId: 'core-eruption',
+          },
+        ],
+        movePlan: [
+          'rivet-tap',
+          'granite-set',
+          'mud-fling',
+          'shoulder-bump',
+          'burnish',
+          'pebble-shot',
+          'clod-hurl',
+          'hold-fast',
+          'chime-pulse',
+          'cheap-shot',
+          'gear-grind',
+          'plate-up',
+          'rolling-charge',
+          'gloom-pulse',
+          'alloy-lash',
+          'quicksand-trap',
+          'crushing-hug',
+          'bedrock-pulse',
+          'ambush-maul',
+          'fault-line',
+          'magnetic-lance',
+          'goad',
+          'bulwark-plating',
+          'all-in-rush',
+          'jagged-ground',
+          'eclipse-rend',
+          'piston-drive',
+          'grand-clamour',
+          'anvil-drop',
+          'coilgun-blast',
+          'grim-reckoning',
+          'tectonic-crush',
+          'bracing-stance',
+          'core-eruption',
+        ],
+        teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'terrain'],
+        evolutions: [
+          {
+            to: 'ledgeclaw',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'ledgeclaw',
+        index: 1064,
+        familyId: 'strataclaw',
+        stage: 2,
+        final: false,
+        name: 'Stratalon',
+        types: ['terra', 'metal'],
+        base: {
+          hp: 84,
+          atk: 111,
+          def: 117,
+          spa: 48,
+          spd: 57,
+          spe: 49,
+        },
+        anatomy: ['legs', 'jaws', 'claws', 'tail'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['stoneguard', 'stormcaller', 'bulwark'],
+        talentExtras: [
+          {
+            id: 'strataclaw-family-grit',
+            name: 'Stratapip Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'def',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'strataclaw-family-focus',
+            name: 'Stratapip Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'terra',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'rivet-tap',
+          },
+          {
+            level: 1,
+            moveId: 'granite-set',
+          },
+          {
+            level: 1,
+            moveId: 'mud-fling',
+          },
+          {
+            level: 5,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 9,
+            moveId: 'burnish',
+          },
+          {
+            level: 13,
+            moveId: 'pebble-shot',
+          },
+          {
+            level: 18,
+            moveId: 'clod-hurl',
+          },
+          {
+            level: 23,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 29,
+            moveId: 'chime-pulse',
+          },
+          {
+            level: 35,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 42,
+            moveId: 'gear-grind',
+          },
+          {
+            level: 50,
+            moveId: 'plate-up',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 77,
+            moveId: 'alloy-lash',
+          },
+          {
+            level: 88,
+            moveId: 'quicksand-trap',
+          },
+          {
+            level: 100,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 113,
+            moveId: 'bedrock-pulse',
+          },
+          {
+            level: 127,
+            moveId: 'ambush-maul',
+          },
+          {
+            level: 142,
+            moveId: 'fault-line',
+          },
+          {
+            level: 158,
+            moveId: 'magnetic-lance',
+          },
+          {
+            level: 175,
+            moveId: 'goad',
+          },
+          {
+            level: 193,
+            moveId: 'bulwark-plating',
+          },
+          {
+            level: 212,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 232,
+            moveId: 'jagged-ground',
+          },
+          {
+            level: 253,
+            moveId: 'eclipse-rend',
+          },
+          {
+            level: 275,
+            moveId: 'piston-drive',
+          },
+          {
+            level: 298,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 322,
+            moveId: 'anvil-drop',
+          },
+          {
+            level: 347,
+            moveId: 'coilgun-blast',
+          },
+          {
+            level: 373,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 400,
+            moveId: 'tectonic-crush',
+          },
+          {
+            level: 430,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 460,
+            moveId: 'core-eruption',
+          },
+        ],
+        movePlan: [
+          'rivet-tap',
+          'granite-set',
+          'mud-fling',
+          'shoulder-bump',
+          'burnish',
+          'pebble-shot',
+          'clod-hurl',
+          'hold-fast',
+          'chime-pulse',
+          'cheap-shot',
+          'gear-grind',
+          'plate-up',
+          'rolling-charge',
+          'gloom-pulse',
+          'alloy-lash',
+          'quicksand-trap',
+          'crushing-hug',
+          'bedrock-pulse',
+          'ambush-maul',
+          'fault-line',
+          'magnetic-lance',
+          'goad',
+          'bulwark-plating',
+          'all-in-rush',
+          'jagged-ground',
+          'eclipse-rend',
+          'piston-drive',
+          'grand-clamour',
+          'anvil-drop',
+          'coilgun-blast',
+          'grim-reckoning',
+          'tectonic-crush',
+          'bracing-stance',
+          'core-eruption',
+        ],
+        teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'terrain'],
+        evolutions: [
+          {
+            to: 'strataclaw',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'strataclaw',
+        index: 329,
+        familyId: 'strataclaw',
+        stage: 3,
+        final: true,
+        name: 'Strataclaw',
+        types: ['terra', 'metal'],
+        base: {
+          hp: 111,
+          atk: 147,
+          def: 152,
+          spa: 63,
+          spd: 77,
+          spe: 64,
+        },
+        anatomy: ['legs', 'jaws', 'claws', 'tail'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['stoneguard', 'stormcaller', 'bulwark'],
+        talentExtras: [
+          {
+            id: 'strataclaw-family-grit',
+            name: 'Stratapip Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'def',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'strataclaw-family-focus',
+            name: 'Stratapip Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'terra',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -247,11 +716,23 @@ export const FAMILY = defineFamily(
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'terrain'],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'stratapip',
+        habitats: ['the deep mines', 'quarry desert faces'],
+        climates: ['arid'],
+        underground: true,
+      },
+      {
+        formId: 'ledgeclaw',
+        habitats: ['the deep mines', 'quarry desert faces'],
+        climates: ['arid'],
+        underground: true,
+      },
       {
         formId: 'strataclaw',
         habitats: ['the deep mines', 'quarry desert faces'],
@@ -264,6 +745,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  strataclaw:
+  stratapip:
     'The mother of the mines: a colossal badger-mole whose back is a mound of banded rock strata shot with ore veins, digging with polished iron claws.',
+  ledgeclaw: 'A developing crest and the emerging markings of Strataclaw.',
+  strataclaw:
+    'Single legendary form: a mound-backed badger-mole carrying a stepped strata outcrop with ore seams and copper ore crystals, forepaws on bevelled iron blades. Miners say every seam in the deep was first traced by a Strataclaw, and that she still counts them.',
 };

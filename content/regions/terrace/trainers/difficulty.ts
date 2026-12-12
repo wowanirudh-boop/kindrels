@@ -65,7 +65,7 @@ export const TERRACE_DIFFICULTY_CHANGES: readonly DifficultyChange[] = [
   // Stepvale (stall; lead and win condition furlcoil): 3 → Hard 6 → Master 8.
   alt(
     'te-hall-stepvale-master',
-    'fodderpip',
+    'eonfern',
     'ryefawn',
     'Grass: Sticky Sap, Drowsy Pollen and Steady Breath, the stall in full.',
   ),
@@ -90,8 +90,8 @@ export const TERRACE_DIFFICULTY_CHANGES: readonly DifficultyChange[] = [
   alt(
     'te-hall-icefall-master',
     'delfkid',
-    'rockpika',
-    'Rock: Shard Scatter on a single-stage, fully grown setter.',
+    'dunlurk~150',
+    'Rock and terra: Shard Scatter on a bulkier hazard setter.',
   ),
   extra('te-hall-icefall-master', 'frostbur', MASTER, 'Grass and ice: Biting Chill and Glacier Glide.'),
   extra(
@@ -101,7 +101,7 @@ export const TERRACE_DIFFICULTY_CHANGES: readonly DifficultyChange[] = [
     'Poison and ice: Biting Chill, Frost Armour, Snow Song.',
   ),
   // Ropehang (speed control, air, doubles; lead dreylift, win condition folihop): 6 → 6 → 8.
-  alt('te-hall-ropehang-master', 'firnfinch', 'fenstilt@fengale', 'Air: Favouring Wind and Hold Fast.'),
+  alt('te-hall-ropehang-master', 'draftkite', 'fenstilt~150', 'Fast support: Favouring Wind and Hold Fast.'),
   extra(
     'te-hall-ropehang-master',
     'dunlurk',

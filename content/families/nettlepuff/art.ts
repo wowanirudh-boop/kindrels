@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ci, el, form, lf, lw, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'nettlepuff';
@@ -232,5 +233,5 @@ const nettlesail = form({
 
 export default {
   provenance: provenance('content/families/nettlepuff/brief.ts', 'ART2-C', 2),
-  arts: [nettlepuff, nettlesail],
+  arts: growingStages([nettlepuff, nettlesail], ['nettleruff', 0, 0.969, 5, -1, 'm']),
 } satisfies FormArtModule;

@@ -1,4 +1,5 @@
 import type { FormArtModule, PaletteSlot } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -376,5 +377,5 @@ const chasmspade = form({
 
 export default {
   provenance: provenance('content/families/chasmole/brief.ts', 'P02', 1),
-  arts: [chasmole, chasmseer, chasmspade],
+  arts: growingStages([chasmole, chasmseer, chasmspade], ['chasmdig', 2, 1, -14, -1, 'm']),
 } satisfies FormArtModule;

@@ -1,5 +1,6 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import { aLeg, carapace, fangs, type XY } from '../../art/plans/arachnid';
+import { growingStages } from '../../art/plans/growth';
 import { ci, el, form, lw, motion, pa, pc, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'voidhatch';
@@ -286,5 +287,5 @@ const voidcradle = form({
 
 export default {
   provenance: provenance('content/families/voidhatch/brief.ts', 'T23c', 3),
-  arts: [voidhatch, voidcradle],
+  arts: growingStages([voidhatch, voidcradle], ['voidscale', 1, 1, 2, -1, 'm']),
 } satisfies FormArtModule;

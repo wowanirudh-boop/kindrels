@@ -18,6 +18,7 @@ import { CONTENT } from '../../content/index';
 import type { FamilyData } from '../../src/contracts/form';
 import type { FormId } from '../../src/contracts/ids';
 import { FULL_CATALOG_RULES, validateCatalog } from '../../src/engine/progression/validators';
+import { addedIndexes } from './addedIndexes';
 import {
   type BuiltFamily,
   buildFamily,
@@ -52,7 +53,8 @@ export function loadPlan(root = process.cwd()): CatalogPlan {
 export function allIndexes(plan: CatalogPlan, briefs: ReadonlyMap<string, FamilyBrief>): Map<string, number> {
   const out = slotIndexes(plan);
   let next = PILOT_INDEX_START;
-  for (const fam of PILOT_FAMILIES) for (const s of briefs.get(fam)?.stages ?? []) out.set(s.formId, next++);
+  for (const fam of PILOT_FAMILIES)
+    for (const s of briefs.get(fam)?.stages ?? []) out.set(s.formId, addedIndexes[s.formId] ?? next++);
   return out;
 }
 

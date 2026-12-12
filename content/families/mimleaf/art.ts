@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -409,5 +410,5 @@ const mimfrost = form({
 
 export default {
   provenance: provenance('content/families/mimleaf/brief.ts', 'P09', 2),
-  arts: [mimleaf, mimfrost],
+  arts: growingStages([mimleaf, mimfrost], ['mimfrond', 0, 1, 0, 1, 'm']),
 } satisfies FormArtModule;

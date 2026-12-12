@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -206,5 +207,5 @@ const dirgewind = form({
 
 export default {
   provenance: provenance('content/families/dirgewind/brief.ts', 'p03', 1),
-  arts: [dirgewind],
+  arts: growingStages([dirgewind], ['gustdirge', 1, 1, -2, 68, 'm'], ['keening', 0, 1, -2, 54, 'xs']),
 } satisfies FormArtModule;

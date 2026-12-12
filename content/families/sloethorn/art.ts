@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -284,5 +285,5 @@ const shrikethorn = form({
 
 export default {
   provenance: provenance('content/families/sloethorn/brief.ts', 'P13', 1),
-  arts: [sloethorn, shrikethorn],
+  arts: growingStages([sloethorn, shrikethorn], ['sloespine', 2, 1, 12, -1, 'm']),
 } satisfies FormArtModule;

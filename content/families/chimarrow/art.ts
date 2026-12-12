@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ca, el, form, lw, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'chimarrow';
@@ -129,5 +130,5 @@ const chimarrow = form({
 
 export default {
   provenance: provenance('content/families/chimarrow/brief.ts', 'T23c', 2),
-  arts: [chimarrow],
+  arts: growingStages([chimarrow], ['charmaw', 0, 1, 0, 20, 's'], ['ashkit', 0, 1, 0, 20, 'xs']),
 } satisfies FormArtModule;

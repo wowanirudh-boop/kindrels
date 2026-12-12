@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   el,
   form,
@@ -292,5 +293,5 @@ const quarrolith = form({
 
 export default {
   provenance: provenance('content/families/quarrox/brief.ts', 'ART2-C', 1),
-  arts: [quarrox, quarrolith],
+  arts: growingStages([quarrox, quarrolith], ['quarridge', 16, 1, -7, 0, 'm']),
 } satisfies FormArtModule;

@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ca, ci, el, form, lf, limb, lw, motion, pa, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'turrivet';
@@ -136,5 +137,5 @@ const turrivet = form({
 
 export default {
   provenance: provenance('content/families/turrivet/brief.ts', 'P14', 1),
-  arts: [turrivet],
+  arts: growingStages([turrivet], ['boltkeep', 18, 0.9287, 6, -1, 'm'], ['turrip', 14, 0.9942, -2, -1, 'xs']),
 } satisfies FormArtModule;

@@ -56,7 +56,7 @@ export const TIDEWATER_DIFFICULTY_CONTENT: Readonly<Record<string, DifficultyCon
   'tidewater-master-vane': {
     alternates: {},
     extra: [
-      'bellowpip|hard,master',
+      'bellowpip:shoulder-bump,frost-nip,stare-down|hard,master',
       'brawlkin|hard,master',
       'bristlepig|hard,master',
       'bogwhelp|master',

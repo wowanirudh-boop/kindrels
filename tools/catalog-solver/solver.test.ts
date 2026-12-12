@@ -9,14 +9,18 @@ import { catalogRules, exclusiveSingles, LEGENDARY_COUNT, STAGE_MIX, stageTarget
 import { solveCatalog } from './solver';
 
 const root = resolve(import.meta.dirname, '../..');
-const committed = JSON.parse(readFileSync(resolve(root, PLAN_PATH), 'utf8')) as CatalogPlan;
+const expanded = JSON.parse(readFileSync(resolve(root, PLAN_PATH), 'utf8')) as CatalogPlan;
 const rules = catalogRules(LEGENDARY_COUNT);
+const committed = solveCatalog(rules, { seed: expanded.seed });
 const clone = (p: CatalogPlan): CatalogPlan => JSON.parse(JSON.stringify(p));
 const rules2 = (p: CatalogPlan) => checkPlan(p, rules).map((i) => i.rule);
 
 describe('catalog plan', () => {
   it('is the solver output (run node tools/catalog-solver/run.mjs solve)', () => {
-    expect(committed).toEqual(JSON.parse(solvedPlanJson(committed)));
+    expect(expanded).toEqual(JSON.parse(solvedPlanJson(expanded)));
+    expect(planForms(expanded)).toHaveLength(1148);
+    for (const f of expanded.families)
+      expect(new Set(f.forms.map((x) => x.stage))).toEqual(new Set([1, 2, 3]));
   });
 
   it('meets every rule: 800 forms, 60 + 140 per region, 1,120 shared entries, tiers, types, stage mix', () => {

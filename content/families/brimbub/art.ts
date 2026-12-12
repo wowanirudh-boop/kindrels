@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ca, ci, el, form, lw, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'brimbub';
@@ -303,5 +304,5 @@ const brimboil = form({
 
 export default {
   provenance: provenance('content/families/brimbub/brief.ts', 'T23d', 4),
-  arts: [brimbub, brimboil],
+  arts: growingStages([brimbub, brimboil], ['brimfoam', 0, 1, 0, 0, 'm']),
 } satisfies FormArtModule;

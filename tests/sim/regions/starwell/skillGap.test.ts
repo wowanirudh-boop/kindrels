@@ -6,9 +6,8 @@
  * The full measurement (24 per row, with and without plans) is in
  * planning/leaders-starwell/STATUS.md.
  *
- * Team sizes follow GDD v0.72 (in hall order 3, 3, 6, 6, 8, 8). Open in this sample: the masher
- * target at the three-member halls and Fogwharf, and the tier-4 target at Nightwatch (the champion's
- * masher target is met since v0.77).
+ * Team sizes follow GDD v0.72 (in hall order 3, 3, 6, 6, 8, 8). The masher target remains open at
+ * the two three-member halls and Fogwharf.
  * Misses are pinned as expected failures, not loosened: a change that meets one turns its case
  * red until it moves to `MASHER_MEETS` or `MASTER_MEETS`.
  */
@@ -23,19 +22,22 @@ const SEED = 20261209;
 const LEADERS = STARWELL_TRAINERS.filter((t) => ['hallMaster', 'factionLeader', 'champion'].includes(t.role));
 const HALL1 = STARWELL_HALL_DEFS[0]?.hallMasterId;
 
-/** Leaders whose masher rate meets the target in this sample (updated 2026-12-10, owner-approved, for thematic learnsets). */
+/** Leaders whose masher rate meets the existing target with the v0.83 catalog. */
 const MASHER_MEETS = new Set<string>([
   'starwell-nightwatch-master',
   'starwell-ember-master',
   'starwell-starwell-master',
   'starwell-claim-boss-moreno',
+  'starwell-champion',
 ]);
 
-/** Leaders whose tier-4 counter rate meets the target in this sample (updated 2026-12-10, owner-approved, for thematic learnsets). */
+/** Leaders whose tier-4 counter rate meets the existing target with the v0.83 catalog. */
 const MASTER_MEETS = new Set<string>([
   'starwell-canyonmouth-master',
   'starwell-grassreach-master',
+  'starwell-nightwatch-master',
   'starwell-fogwharf-master',
+  'starwell-ember-master',
   'starwell-starwell-master',
   'starwell-claim-boss-moreno',
   'starwell-champion',

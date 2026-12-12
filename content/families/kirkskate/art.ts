@@ -1,4 +1,5 @@
 import type { ArtPiece, FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   form,
   hemBand,
@@ -352,5 +353,5 @@ const kirkhaunt = form({
 
 export default {
   provenance: provenance('content/families/kirkskate/brief.ts', 'P07', 1),
-  arts: [kirkskate, kirkhaunt],
+  arts: growingStages([kirkskate, kirkhaunt], ['kirkglide', 0, 1, -4, 60, 'm']),
 } satisfies FormArtModule;

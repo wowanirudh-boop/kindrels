@@ -75,7 +75,7 @@ import {
   slotOf,
   zeroStages,
 } from './state';
-import { buildSideView } from './view';
+import { buildSideView, clonePlain } from './view';
 
 /** Active slots per side for each format (§17: no triples). */
 export const ACTIVE_PER_SIDE: Readonly<Record<BattleFormat, number>> = Object.freeze({
@@ -96,6 +96,8 @@ export interface SimulateOptions {
   effects?: EffectRegistry;
   /** Items, capture factors and scouting knowledge for the battle features (track T13). */
   features?: BattleFeatureOptions;
+  /** The full replay events for the UI, including batches before a suspended decision. */
+  onReplayEvents?: (events: readonly BattleEvent[]) => void;
 }
 
 export interface Simulation {
@@ -150,6 +152,7 @@ class CoreBattle {
   private readonly aiRng: [Rng, Rng];
   private readonly collectOrder: readonly [SideId, SideId];
   private readonly turnLimit: number;
+  private readonly onReplayEvents: SimulateOptions['onReplayEvents'];
 
   constructor(
     private readonly setup: BattleSetup,
@@ -171,6 +174,7 @@ class CoreBattle {
     };
     this.aiRng = [root.fork('ai:0'), root.fork('ai:1')];
     this.collectOrder = options.collectOrder ?? [0, 1];
+    this.onReplayEvents = options.onReplayEvents;
     const limit = setup.rules.turnLimit;
     this.turnLimit = Number.isInteger(limit) && limit > 0 ? limit : DEFAULT_TURN_LIMIT;
     this.state = {
@@ -973,7 +977,35 @@ class CoreBattle {
 
   private observe(from: number): void {
     const slice = this.events.slice(from);
-    for (const agent of this.agents) agent.observe?.(slice);
+    this.onReplayEvents?.(slice);
+    if (!this.agents.some((agent) => agent.observe)) return;
+    const visible: BattleEvent[] = [];
+    for (const event of slice) {
+      switch (event.kind) {
+        case 'battleStart':
+          visible.push({ kind: event.kind, format: event.format, battleKind: event.battleKind });
+          break;
+        case 'switchIn':
+          visible.push({ kind: event.kind, who: event.who, reason: event.reason });
+          break;
+        // The observations used for memory, as well as public turn and roster changes.
+        case 'turnStart':
+        case 'turnEnd':
+        case 'battleEnd':
+        case 'switchOut':
+        case 'faint':
+        case 'move':
+        case 'combo':
+        case 'call':
+        case 'item':
+        case 'reveal':
+        case 'weather':
+        case 'terrain':
+          visible.push(event);
+          break;
+      }
+    }
+    for (const agent of this.agents) agent.observe?.(visible.map(clonePlain));
   }
 
   private report(): BattleResult {

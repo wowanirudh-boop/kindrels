@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'thumpot',
       root: 'thumpot',
-      forms: ['thumpot', 'thumpjaw'],
+      forms: ['thumpot', 'thumpjar', 'thumpjaw'],
       homeRegion: 'tidewater',
       branching: false,
     },
@@ -32,12 +32,12 @@ export const FAMILY = defineFamily(
         name: 'Thumpot',
         types: ['fighting', 'water'],
         base: {
-          hp: 67,
-          atk: 97,
-          def: 59,
-          spa: 46,
-          spd: 51,
-          spe: 39,
+          hp: 65,
+          atk: 94,
+          def: 57,
+          spa: 37,
+          spd: 49,
+          spe: 38,
         },
         anatomy: ['legs', 'tail', 'jaws', 'claws'],
         captureResistance: 30,
@@ -249,28 +249,261 @@ export const FAMILY = defineFamily(
         teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'sound', 'weather'],
         evolutions: [
           {
-            to: 'thumpjaw',
-            ep: 160,
+            to: 'thumpjar',
+            ep: 100,
             conditions: [],
           },
         ],
         obtain: ['wild'],
       },
       {
+        id: 'thumpjar',
+        index: 1243,
+        familyId: 'thumpot',
+        stage: 2,
+        final: false,
+        name: 'Thumpurn',
+        types: ['fighting', 'water'],
+        base: {
+          hp: 85,
+          atk: 119,
+          def: 74,
+          spa: 48,
+          spd: 64,
+          spe: 49,
+        },
+        anatomy: ['legs', 'tail', 'jaws', 'claws'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['ironfist', 'tidecaller', 'bruiser'],
+        talentExtras: [
+          {
+            id: 'thumpot-family-grit',
+            name: 'Thumpot Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'thumpot-family-focus',
+            name: 'Thumpot Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'fighting',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'snap-jab',
+          },
+          {
+            level: 1,
+            moveId: 'granite-set',
+          },
+          {
+            level: 1,
+            moveId: 'spray-shot',
+          },
+          {
+            level: 5,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 9,
+            moveId: 'battle-cry',
+          },
+          {
+            level: 13,
+            moveId: 'pebble-shot',
+          },
+          {
+            level: 18,
+            moveId: 'current-ram',
+          },
+          {
+            level: 23,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 29,
+            moveId: 'inner-force',
+          },
+          {
+            level: 35,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 42,
+            moveId: 'sweep-kick',
+          },
+          {
+            level: 50,
+            moveId: 'iron-stance',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 77,
+            moveId: 'breaker-slam',
+          },
+          {
+            level: 88,
+            moveId: 'rain-chant',
+          },
+          {
+            level: 100,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 113,
+            moveId: 'deluge-beam',
+          },
+          {
+            level: 127,
+            moveId: 'ambush-maul',
+          },
+          {
+            level: 142,
+            moveId: 'guard-breaker',
+          },
+          {
+            level: 158,
+            moveId: 'crystal-ray',
+          },
+          {
+            level: 175,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 193,
+            moveId: 'second-wind',
+          },
+          {
+            level: 212,
+            moveId: 'mountain-breaker',
+          },
+          {
+            level: 232,
+            moveId: 'riptide-rush',
+          },
+          {
+            level: 253,
+            moveId: 'dark-scheme',
+          },
+          {
+            level: 275,
+            moveId: 'tidal-mend',
+          },
+          {
+            level: 298,
+            moveId: 'titan-press',
+          },
+          {
+            level: 322,
+            moveId: 'abyss-geyser',
+          },
+          {
+            level: 347,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 373,
+            moveId: 'maelstrom-crush',
+          },
+          {
+            level: 400,
+            moveId: 'spirit-cannon',
+          },
+          {
+            level: 430,
+            moveId: 'landslip-barrage',
+          },
+          {
+            level: 460,
+            moveId: 'vanguard-smash',
+          },
+        ],
+        movePlan: [
+          'snap-jab',
+          'granite-set',
+          'spray-shot',
+          'shoulder-bump',
+          'battle-cry',
+          'pebble-shot',
+          'current-ram',
+          'hold-fast',
+          'inner-force',
+          'cheap-shot',
+          'sweep-kick',
+          'iron-stance',
+          'rolling-charge',
+          'gloom-pulse',
+          'breaker-slam',
+          'rain-chant',
+          'crushing-hug',
+          'deluge-beam',
+          'ambush-maul',
+          'guard-breaker',
+          'crystal-ray',
+          'steady-breath',
+          'second-wind',
+          'mountain-breaker',
+          'riptide-rush',
+          'dark-scheme',
+          'tidal-mend',
+          'titan-press',
+          'abyss-geyser',
+          'grim-reckoning',
+          'maelstrom-crush',
+          'spirit-cannon',
+          'landslip-barrage',
+          'vanguard-smash',
+        ],
+        teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'sound', 'weather'],
+        evolutions: [
+          {
+            to: 'thumpjaw',
+            ep: 450,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution'],
+      },
+      {
         id: 'thumpjaw',
         index: 870,
         familyId: 'thumpot',
-        stage: 2,
+        stage: 3,
         final: true,
         name: 'Thumpjaw',
         types: ['fighting', 'water'],
         base: {
-          hp: 98,
-          atk: 140,
-          def: 86,
-          spa: 66,
-          spd: 73,
-          spe: 56,
+          hp: 100,
+          atk: 144,
+          def: 88,
+          spa: 56,
+          spd: 74,
+          spe: 57,
         },
         anatomy: ['legs', 'tail', 'jaws', 'claws'],
         captureResistance: 65,
@@ -492,6 +725,12 @@ export const FAMILY = defineFamily(
         underground: false,
       },
       {
+        formId: 'thumpjar',
+        habitats: ['muddy river mouths', 'tidal wallows'],
+        climates: ['plains'],
+        underground: false,
+      },
+      {
         formId: 'thumpjaw',
         habitats: ['muddy river mouths', 'tidal wallows'],
         climates: ['plains'],
@@ -505,6 +744,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   thumpot:
     'A river hippo that wrestles for its wallow: planted like a wrestler at first, then rearing up to box.',
+  thumpjar: 'A developing crest and the emerging markings of Thumpjaw.',
   thumpjaw:
     'Rears up in a three-point boxer stance: one forelimb planted, one raised forward in guard. Two Wallomaws settling a wallow can be heard across the whole estuary.',
 };

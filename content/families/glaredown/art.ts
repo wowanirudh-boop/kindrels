@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { el, form, lf, limb, lw, motion, pa, pc, provenance, px, sub, tube, tuft } from '../../art/plans/kit';
 
 const family = 'glaredown';
@@ -234,5 +235,5 @@ const glarestride = form({
 
 export default {
   provenance: provenance('content/families/glaredown/brief.ts', 'P05', 1),
-  arts: [glaredown, glarestride],
+  arts: growingStages([glaredown, glarestride], ['glaretuft', 0, 1, 1, 0, 'm']),
 } satisfies FormArtModule;

@@ -1,4 +1,5 @@
 import type { FormArt, FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ca, ci, el, form, lf, lw, motion, pc, po, provenance, px, rr, sub, tuft } from '../../art/plans/kit';
 
 const family = 'marblenip';
@@ -272,5 +273,5 @@ function eyeCap(a: FormArt): FormArt {
 
 export default {
   provenance: provenance('content/families/marblenip/brief.ts', 'ART2-C', 2),
-  arts: [eyeCap(marblenip), eyeCap(marbleclaw)],
+  arts: growingStages([eyeCap(marblenip), eyeCap(marbleclaw)], ['marblejaw', 3, 0.8666, -4, 0, 'm']),
 } satisfies FormArtModule;

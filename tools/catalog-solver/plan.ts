@@ -73,3 +73,34 @@ export function deriveCatalogs(families: readonly PlanFamily[], regions: readonl
     return { regionId, exclusive, shared };
   });
 }
+
+// The original solver allocates the 800 established slots. New stages inherit
+// their family's regions and first type pair without displacing an old slot.
+export function expandStages(plan: CatalogPlan, published: CatalogPlan): CatalogPlan {
+  const known = new Map(published.families.map((f) => [f.slot, f]));
+  for (const f of plan.families) {
+    const current = known.get(f.slot);
+    if (!current) continue;
+    const old = new Set(f.forms.map((x) => x.slot));
+    const ids = current.forms.filter((x) => !old.has(x.slot)).map((x) => x.slot);
+    const root = f.forms[0];
+    if (!root || !ids.length) continue;
+    const single = f.forms.length === 1;
+    const mid = ids.at(-1) as string;
+    const added: PlanForm[] = ids.map((slot, i) =>
+      single && i === 0
+        ? { slot, stage: 1, role: 'stage1', types: root.types }
+        : { slot, stage: 2, role: 'middle', types: root.types, from: single ? ids[0] : root.slot },
+    );
+    for (const x of f.forms.slice(single ? 0 : 1)) {
+      x.stage = 3;
+      x.from = mid;
+      x.role = f.shape === 'legendary' ? 'legendary' : 'final';
+    }
+    f.forms.splice(single ? 0 : 1, 0, ...added);
+    if (f.shape === 'single' || f.shape === 'two') f.shape = 'three';
+    for (const c of plan.catalogs)
+      for (const group of [c.exclusive, c.shared]) if (group.includes(root.slot)) group.push(...ids);
+  }
+  return plan;
+}

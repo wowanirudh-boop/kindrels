@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { el, form, lw, mk, motion, pa, provenance, px, sub, tube, wispTrail } from '../../art/plans/kit';
 
 const family = 'conewraith';
@@ -164,5 +165,5 @@ const conewraith = form({
 
 export default {
   provenance: provenance('content/families/conewraith/brief.ts', 'p15', 2),
-  arts: [conewraith],
+  arts: growingStages([conewraith], ['pinegeist', 0, 1, -12, 6, 'm'], ['coneling', 2, 0.9962, -2, 6, 'xs']),
 } satisfies FormArtModule;

@@ -8,9 +8,8 @@
  * `import.meta.glob` works under Vite and Vitest. The engine never imports this file; the
  * game passes `CONTENT` in, and tests build their own database from fixtures.
  */
-import type { FormArtModule } from '../src/contracts/art';
-import type { ArtModuleLoaders, ContentDb, ContentIssue } from '../src/contracts/content';
-import { artModuleOf, buildContentDb } from './_lib';
+import type { ContentDb, ContentIssue } from '../src/contracts/content';
+import { buildContentDb } from './_lib';
 
 const dataModules = import.meta.glob(
   [
@@ -32,20 +31,7 @@ export const CONTENT: ContentDb = build.db;
 /** Problems found while building `CONTENT`; a contract test requires none. */
 export const CONTENT_ISSUES: readonly ContentIssue[] = build.issues;
 
-const artLoaders = import.meta.glob('./**/art.ts');
-
-export const ART_MODULE_LOADERS: ArtModuleLoaders = Object.freeze(
-  Object.fromEntries(
-    Object.entries(artLoaders).map(([path, load]) => [
-      path,
-      async (): Promise<FormArtModule> => {
-        const mod = artModuleOf(await load());
-        if (!mod) throw new Error(`${path} exports no art module`);
-        return mod;
-      },
-    ]),
-  ),
-);
+export { ART_MODULE_LOADERS } from './_lib/artLoaders';
 
 /** Family briefs, on demand (art review and tools); not part of the boot. */
 export const BRIEF_LOADERS: Readonly<Record<string, () => Promise<unknown>>> = import.meta.glob(

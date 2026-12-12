@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ca, ci, el, form, jointLeg, lw, motion, pa, provenance, px, sub, tuft } from '../../art/plans/kit';
 
 const family = 'tapermoth';
@@ -160,5 +161,5 @@ const tapermoth = form({
 
 export default {
   provenance: provenance('content/families/tapermoth/brief.ts', 'P14', 1),
-  arts: [tapermoth],
+  arts: growingStages([tapermoth], ['waxflutter', 1, 1, 15, 5, 'm'], ['taperlit', 17, 1, 12, 5, 'xs']),
 } satisfies FormArtModule;

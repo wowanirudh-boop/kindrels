@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ci,
   el,
@@ -240,5 +241,5 @@ const dewmantle = form({
 
 export default {
   provenance: provenance('content/families/dewmantle/brief.ts', 'p03', 1),
-  arts: [dewmantle],
+  arts: growingStages([dewmantle], ['mistcape', 1, 0.9795, 0, -1, 'm'], ['dewdot', 18, 0.9955, 2, -1, 'xs']),
 } satisfies FormArtModule;

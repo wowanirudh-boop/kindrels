@@ -1,101 +1,45 @@
-/** Tidewater routes: a brisk 12/8 walk through reed mazes and tidal flats; mallets under a pulse lead. */
 import type { SongDef } from '../../../src/contracts/audio';
-import { BASS, bars, barsOf, KIT, LEAD, MALLET } from '../voices';
-
-/** One beat of the mallet: a rest, then a dyad for two steps. */
-const lilt = (...beats: string[]) => beats.map((d) => `r ${d}:2`).join(' ');
+import { BASS, KEYS, KIT, PLUCK, REED } from '../voices';
 
 export const ROUTE_TIDEWATER: SongDef = {
   id: 'route-tidewater',
   title: 'Reed Maze Ramble',
-  bpm: 104,
+  bpm: 112,
   beatsPerBar: 4,
-  stepsPerBeat: 3,
+  stepsPerBeat: 2,
   voices: {
-    lead: LEAD,
-    mallet: { ...MALLET, gain: 0.32, pan: -0.25 },
+    lead: REED,
+    harmony: { ...KEYS, gain: 0.085, pan: -0.18 },
     bass: BASS,
-    drums: { ...KIT, gain: 0.32 },
+    drums: KIT,
+    answer: { ...PLUCK, gain: 0.105, pan: 0.21 },
   },
   sections: {
-    intro: {
-      mallet: bars(lilt('B3+D4', 'B3+D4', 'B3+D4', 'B3+D4'), lilt('C4+E4', 'C4+E4', 'D4+F#4', 'D4+F#4')),
-      bass: bars('G2:3 D3:3 G2:3 D3:3', 'C3:3 G2:3 D3:3 A2:3'),
-      drums: bars('k h h s h h k h k s h h', 'k h h s h h k h k s s s'),
-    },
     a: {
-      lead: bars(
-        'G4:2 B4 D5:3 E5:2 D5 B4:3',
-        'C5:2 E5 G5:3 F#5:2 E5 D5:3',
-        'B4:2 D5 G5:3 A5:2 G5 E5:3',
-        'D5:6 r:3 A4:3',
-        'G4:2 B4 D5:3 E5:2 G5 E5:3',
-        'C5:2 E5 A5:3 G5:2 F#5 E5:3',
-        'D5:2 E5 F#5:3 A5:2 G5 F#5:3',
-        'G5:9 r:3',
-      ),
-      mallet: bars(
-        lilt('B3+D4', 'B3+D4', 'B3+D4', 'B3+D4'),
-        lilt('C4+E4', 'C4+E4', 'D4+F#4', 'D4+F#4'),
-        lilt('B3+E4', 'B3+E4', 'B3+D4', 'B3+D4'),
-        lilt('D4+F#4', 'D4+F#4', 'C4+F#4', 'C4+F#4'),
-        lilt('B3+D4', 'B3+D4', 'C4+E4', 'C4+E4'),
-        lilt('C4+E4', 'C4+E4', 'C4+E4', 'C4+E4'),
-        lilt('D4+F#4', 'D4+F#4', 'C4+F#4', 'C4+F#4'),
-        lilt('B3+D4', 'B3+D4', 'B3+D4', 'D4+G4'),
-      ),
-      bass: bars(
-        'G2:3 D3:3 G2:3 D3:3',
-        'C3:3 G2:3 D3:3 A2:3',
-        'E2:3 B2:3 G2:3 D3:3',
-        'D2:3 A2:3 D3:3 A2:3',
-        'G2:3 D3:3 C3:3 G2:3',
-        'A2:3 E3:3 A2:3 E3:3',
-        'D2:3 A2:3 D3:3 F#2:3',
-        'G2:3 D3:3 G2:6',
-      ),
-      drums: barsOf('k h h s h h k h k s h h', 8),
+      lead: 'G4:2 B4 A4:2 D4 G4:2 | F#4:2 A4:2 D4:2 r:2 | E4 G4:2 A4 B4:2 D5:2 | C5:3 B4 G4:2 r:2 | B4:2 A4 G4:2 D4 B4:2 | A4:2 F#4:2 D4:2 r:2 | E4:2 G4:2 C5:2 B4:2 | A4:4 r:4',
+      harmony:
+        'r G3 B3+D4:2 r D4 B3:2 | r A3 D4+F#4:2 r F#4 D4:2 | r G3 B3+E4:2 r E4 B3:2 | G3+C4+E4:8 | r G3 B3+D4:2 r D4 B3:2 | r B3 D4+F#4:2 r F#4 D4:2 | r G3 C4+E4:2 r E4 C4:2 | A3+D4+F#4:8',
+      bass: 'G2:2 r D3 r G2 D3 r | D3:2 r A3 r D3 A3 r | E2:2 r B2 r E2 B2 r | C3:3 r:5 | G2:2 r D3 r G2 D3 r | B2:2 r F#3 r B2 F#3 r | C3:2 r G3 r C3 G3 r | D3:3 r:5',
+      drums:
+        'k:3 t r:2 s:2 | k:3 t r:2 s:2 | k:3 t r:2 s:2 | k:4 r:2 t:2 | k:3 t r:2 s:2 | k:3 t r:2 s:2 | k:3 t r:2 s:2 | k:4 r:2 t:2',
+      answer: 'r:8 | r:8 | r:8 | r:4 C5:2 G4 C4 | r:8 | r:8 | r:8 | r:4 D5:2 A4 D4',
     },
     b: {
-      lead: bars(
-        'E5:3 B4:3 E5:2 F#5 G5:3',
-        'F#5:3 D5:3 A4:6',
-        'C5:3 E5:3 G5:2 F#5 E5:3',
-        'D5:9 B4:3',
-        'E5:3 G5:3 B5:2 A5 G5:3',
-        'A5:3 F#5:3 D5:6',
-        'C5:2 D5 E5:3 D5:2 C5 A4:3',
-        'D5:6 F#4:3 A4:3',
-      ),
-      mallet: bars(
-        lilt('G4+B4', 'G4+B4', 'G4+B4', 'G4+B4'),
-        lilt('F#4+A4', 'F#4+A4', 'F#4+A4', 'F#4+A4'),
-        lilt('E4+G4', 'E4+G4', 'E4+G4', 'E4+G4'),
-        lilt('D4+G4', 'D4+G4', 'D4+G4', 'D4+G4'),
-        lilt('G4+B4', 'G4+B4', 'G4+B4', 'G4+B4'),
-        lilt('F#4+A4', 'F#4+A4', 'F#4+A4', 'F#4+A4'),
-        lilt('E4+G4', 'E4+G4', 'C4+E4', 'C4+E4'),
-        lilt('D4+F#4', 'D4+F#4', 'D4+A4', 'D4+A4'),
-      ),
-      bass: bars(
-        'E2:3 B2:3 E3:3 B2:3',
-        'D2:3 A2:3 D3:3 A2:3',
-        'C2:3 G2:3 C3:3 G2:3',
-        'G2:3 D3:3 G2:3 D3:3',
-        'E2:3 B2:3 E3:3 B2:3',
-        'D2:3 A2:3 D3:3 A2:3',
-        'C3:3 G2:3 A2:3 E2:3',
-        'D2:3 A2:3 D3:3 C3:3',
-      ),
-      drums: barsOf('k h h s h h k h h s h o', 8),
+      lead: 'C4:2 E4 A4:2 G4 E4:2 | D4 F#4:2 A4 D5:3 r | B4:2 G4:2 D4:2 B4:2 | E4:3 G4 B4:2 r:2 | C5:2 B4 A4:2 G4 E4:2 | A4:3 G4 E4:2 C4:2 | D4:2 A4:2 F#4:2 D4:2 | G4:4 r:4',
+      harmony:
+        'C4+E4:4 r A3 C4 r | A3:2 D4:2 F#4:3 D4 | B3+D4:4 r G3 B3 r | G3+B3+E4:8 | C4+E4:4 r G3 C4 r | A3:2 C4:2 E4:3 C4 | D4+F#4:4 r A3 D4 r | G3+B3+D4:8',
+      bass: 'A2:4 E3:2 r E3 | D3:4 A3:2 r A3 | G2:4 D3:2 r D3 | E2:3 r:5 | C3:4 G3:2 r G3 | A2:4 E3:2 r E3 | D3:4 A3:2 r A3 | G2:3 r:5',
+      drums:
+        'k:3 t r:2 s:2 | k:3 t r:2 s:2 | k:3 t r:2 s:2 | k:4 r:2 t:2 | k:3 t r:2 s:2 | k:3 t r:2 s:2 | k:3 t r:2 s:2 | k:4 r:2 t:2',
+      answer: 'E4:3 C4 A3:3 r | r:8 | r:8 | r:4 B4:2 G4 B3 | E4:3 C4 G3:3 r | r:8 | r:8 | r:4 B4:2 G4 B3',
     },
   },
-  order: ['intro', 'a', 'b'],
-  loopFrom: 1,
+  order: ['a', 'b'],
+  loopFrom: 0,
   meta: {
-    key: 'G major (B section through E minor), 12/8',
-    motif: 'A broken G triad climbing to E and falling back (G–B–D–E–D–B), repeated a fourth higher on C.',
+    key: 'G major, 4/4',
+    motif: 'Short skips out from G and a dip to D give the reed path a springy walking rhythm.',
     originality:
-      'Composed from scratch for this game: a sequence of the same arch shape on I, IV and vi, over a walking 12/8 bass. Not transcribed or adapted from any existing piece.',
+      'Original Kindrels score. The reed line was written over G – D – Em – C, with a separate keys accompaniment.',
   },
 };

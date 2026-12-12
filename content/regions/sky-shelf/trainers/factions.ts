@@ -234,7 +234,7 @@ const PROVOST = asc(
     kitted('prowlasp', ['drowsy-pollen', 'rot-crush', 'timber-fall', 'steady-breath'], {
       item: 'poison-charm',
     }),
-    kitted('pinnabud', ['drowsy-pollen', 'verdant-siphon', 'talon-dive', 'steady-breath']),
+    kitted('pinnabud', ['drowsy-pollen', 'verdant-siphon', 'timber-fall', 'steady-breath']),
     kitted('tenebrit', ['venom-dose', 'goad', 'corroding-claw', 'gloom-pulse']),
     kitted('itchspin', ['venom-dose', 'steady-breath', 'rot-crush', 'husk-breaker'], { form: 'itchweaver' }),
   ],
@@ -311,7 +311,7 @@ const ENGINE_CAPTAIN = dom(
   [
     kitted('rimspark', ['storm-call', 'arc-lance', 'monolith-drop', 'jolt-dash']),
     kitted('lockantler', ['bulwark-plating', 'forge-hammer', 'magnetic-lance', 'quick-step']),
-    kitted('plasmeda', ['arc-lance', 'surge-ram', 'numbing-pulse', 'steady-breath']),
+    kitted('plasmeda', ['arc-lance', 'jolt-dash', 'numbing-pulse', 'steady-breath']),
     kitted('hailcub', ['monolith-drop', 'bolide-crash', 'hold-fast', 'crystal-ray']),
     kitted('riftspin', ['storm-call', 'arc-lance', 'locust-storm', 'crystal-ray'], { item: 'focus-prism' }),
     kitted('rockpika', ['granite-set', 'monolith-drop', 'crag-crash', 'quick-step']),

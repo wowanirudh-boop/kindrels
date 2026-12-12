@@ -1,4 +1,5 @@
 import type { ArtPiece, EyeSpec, FormArtModule, MotionProfile, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -745,5 +746,8 @@ const impcinder = ape({
 
 export default {
   provenance: provenance('content/families/impkin/brief.ts', 'p04', 2),
-  arts: [impkin, impolith, impugil, imprime, impulsite, impshade, impcinder],
+  arts: growingStages(
+    [impkin, impolith, impugil, imprime, impulsite, impshade, impcinder],
+    ['impward', 0, 1, 3, 0, 'm'],
+  ),
 } satisfies FormArtModule;

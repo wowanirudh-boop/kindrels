@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -195,5 +196,5 @@ const wetlancer = form({
 
 export default {
   provenance: provenance('content/families/wetwader/brief.ts', 'p15', 1),
-  arts: [wetwader, wetlancer],
+  arts: growingStages([wetwader, wetlancer], ['wetstride', 0, 1, -2, 0, 'm']),
 } satisfies FormArtModule;

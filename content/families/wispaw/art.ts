@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -288,5 +289,5 @@ const wispector = form({
 
 export default {
   provenance: provenance('content/families/wispaw/brief.ts', batch, 1),
-  arts: [wispaw, wispector],
+  arts: growingStages([wispaw, wispector], ['wiswhisk', 4, 0.9452, 1, -1, 'm']),
 } satisfies FormArtModule;

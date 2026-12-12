@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ca, el, form, lw, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'limbopus';
@@ -120,5 +121,5 @@ const limbopus = form({
 
 export default {
   provenance: provenance('content/families/limbopus/brief.ts', 'T23c', 2),
-  arts: [limbopus],
+  arts: growingStages([limbopus], ['reachbud', 0, 0.9851, 4, 2, 'm'], ['limblet', 2, 1, 4, 2, 'xs']),
 } satisfies FormArtModule;

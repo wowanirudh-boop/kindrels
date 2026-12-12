@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -207,5 +208,5 @@ const tempestmoth = form({
 
 export default {
   provenance: provenance('content/families/whirrmoth/brief.ts', 'pilot-b', 1),
-  arts: [whirrmoth, tempestmoth],
+  arts: growingStages([whirrmoth, tempestmoth], ['whirrsilk', 2, 1, -3, 11, 's']),
 } satisfies FormArtModule;

@@ -62,7 +62,7 @@ export function stagesBelow(
   return best;
 }
 
-export function validateEvolutionGraph(db: GraphView): CatalogIssue[] {
+export function validateEvolutionGraph(db: GraphView, threeStageProgression = true): CatalogIssue[] {
   const issues: CatalogIssue[] = [];
   const parents = parentsOf(db.forms);
 
@@ -89,12 +89,30 @@ export function validateEvolutionGraph(db: GraphView): CatalogIssue[] {
           formId: child.id,
           message: `${form.id} (${form.familyId}) evolves into ${child.id} of another family (${child.familyId})`,
         });
+      else if (threeStageProgression && Boolean(child.legendary) !== Boolean(form.legendary))
+        issues.push({
+          code: 'legendary-lineage-mismatch',
+          formId: child.id,
+          message: `${child.id} and its parent ${form.id} must agree on legendary lineage`,
+        });
     }
     if (form.final !== (form.evolutions.length === 0))
       issues.push({
         code: 'final-mismatch',
         formId: form.id,
         message: `${form.id} is ${form.final ? 'final but has' : 'not final but has no'} evolution edges`,
+      });
+    else if (threeStageProgression && form.final !== (form.stage === 3))
+      issues.push({
+        code: 'final-mismatch',
+        formId: form.id,
+        message: `${form.id} is stage ${form.stage}; only stage-3 forms can be final`,
+      });
+    if (threeStageProgression && form.obtain.includes('legendary') && (!form.legendary || !form.final))
+      issues.push({
+        code: 'legendary-obtain-mismatch',
+        formId: form.id,
+        message: `${form.id} names a special legendary encounter, which is reserved for legendary finals`,
       });
     if (!parents.has(form.id) && form.stage !== 1)
       issues.push({
@@ -114,6 +132,12 @@ export function validateEvolutionGraph(db: GraphView): CatalogIssue[] {
         code: 'family-mismatch',
         formId: form.id,
         message: `family ${family.id} does not list ${form.id}`,
+      });
+    else if (form.stage === 1 && form.id !== family.root)
+      issues.push({
+        code: 'orphan-form',
+        formId: form.id,
+        message: `${form.id} is a second stage-1 form in family ${family.id}, rooted at ${family.root}`,
       });
   }
 

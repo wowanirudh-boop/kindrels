@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'gaunstrike',
-      root: 'gaunstrike',
-      forms: ['gaunstrike'],
+      root: 'gauntick',
+      forms: ['gauntick', 'knucklash', 'gaunstrike'],
       homeRegion: 'starwell',
       branching: false,
     },
     forms: [
       {
-        id: 'gaunstrike',
-        index: 111,
+        id: 'gauntick',
+        index: 939,
         familyId: 'gaunstrike',
         stage: 1,
-        final: true,
-        name: 'Gaunstrike',
+        final: false,
+        name: 'Gauntick',
         types: ['electric'],
         base: {
-          hp: 109,
-          atk: 113,
-          def: 80,
-          spa: 102,
-          spd: 78,
-          spe: 118,
+          hp: 62,
+          atk: 64,
+          def: 46,
+          spa: 43,
+          spd: 44,
+          spe: 69,
         },
         anatomy: ['legs', 'claws', 'jaws', 'wings'],
-        captureResistance: 90,
-        xpYield: 1.5,
+        captureResistance: 30,
+        xpYield: 0.8,
         talentPaths: ['stormcaller', 'tempo', 'skirmisher'],
         talentExtras: [
           {
             id: 'gaunstrike-family-grit',
-            name: 'Gaunstrike Grit',
+            name: 'Gauntick Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'gaunstrike-family-focus',
-            name: 'Gaunstrike Focus',
+            name: 'Gauntick Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,497 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'static-nip',
+          },
+          {
+            level: 1,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'static-hum',
+          },
+          {
+            level: 9,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'jolt-dash',
+          },
+          {
+            level: 23,
+            moveId: 'spark-arc',
+          },
+          {
+            level: 29,
+            moveId: 'starshard-toss',
+          },
+          {
+            level: 35,
+            moveId: 'quick-step',
+          },
+          {
+            level: 42,
+            moveId: 'swoop',
+          },
+          {
+            level: 50,
+            moveId: 'numbing-pulse',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 77,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 88,
+            moveId: 'ecliptic-swing',
+          },
+          {
+            level: 100,
+            moveId: 'arc-lance',
+          },
+          {
+            level: 113,
+            moveId: 'storm-call',
+          },
+          {
+            level: 127,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 142,
+            moveId: 'bolide-crash',
+          },
+          {
+            level: 158,
+            moveId: 'talon-dive',
+          },
+          {
+            level: 175,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 193,
+            moveId: 'charged-field',
+          },
+          {
+            level: 212,
+            moveId: 'surge-ram',
+          },
+          {
+            level: 232,
+            moveId: 'gale-call',
+          },
+          {
+            level: 253,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 275,
+            moveId: 'skyfall-strike',
+          },
+          {
+            level: 298,
+            moveId: 'tempest-arc',
+          },
+          {
+            level: 322,
+            moveId: 'overload-crash',
+          },
+          {
+            level: 347,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 373,
+            moveId: 'singularity-crush',
+          },
+          {
+            level: 400,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 430,
+            moveId: 'zenith-plunge',
+          },
+          {
+            level: 460,
+            moveId: 'titan-press',
+          },
+        ],
+        movePlan: [
+          'static-nip',
+          'buffeting-wind',
+          'shoulder-bump',
+          'static-hum',
+          'breeze-cut',
+          'stare-down',
+          'jolt-dash',
+          'spark-arc',
+          'starshard-toss',
+          'quick-step',
+          'swoop',
+          'numbing-pulse',
+          'rolling-charge',
+          'gale-slice',
+          'steady-breath',
+          'ecliptic-swing',
+          'arc-lance',
+          'storm-call',
+          'crushing-hug',
+          'bolide-crash',
+          'talon-dive',
+          'echo-burst',
+          'charged-field',
+          'surge-ram',
+          'gale-call',
+          'all-in-rush',
+          'skyfall-strike',
+          'tempest-arc',
+          'overload-crash',
+          'grand-clamour',
+          'singularity-crush',
+          'bracing-stance',
+          'zenith-plunge',
+          'titan-press',
+        ],
+        teachable: [
+          'bite',
+          'charge',
+          'contact',
+          'guard',
+          'interrupt',
+          'powder',
+          'priority',
+          'sound',
+          'terrain',
+          'weather',
+        ],
+        evolutions: [
+          {
+            to: 'knucklash',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'knucklash',
+        index: 940,
+        familyId: 'gaunstrike',
+        stage: 2,
+        final: false,
+        name: 'Knucklash',
+        types: ['electric'],
+        base: {
+          hp: 91,
+          atk: 94,
+          def: 68,
+          spa: 64,
+          spd: 65,
+          spe: 101,
+        },
+        anatomy: ['legs', 'claws', 'jaws', 'wings'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['stormcaller', 'tempo', 'skirmisher'],
+        talentExtras: [
+          {
+            id: 'gaunstrike-family-grit',
+            name: 'Gauntick Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'gaunstrike-family-focus',
+            name: 'Gauntick Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'electric',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'static-nip',
+          },
+          {
+            level: 1,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'static-hum',
+          },
+          {
+            level: 9,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'jolt-dash',
+          },
+          {
+            level: 23,
+            moveId: 'spark-arc',
+          },
+          {
+            level: 29,
+            moveId: 'starshard-toss',
+          },
+          {
+            level: 35,
+            moveId: 'quick-step',
+          },
+          {
+            level: 42,
+            moveId: 'swoop',
+          },
+          {
+            level: 50,
+            moveId: 'numbing-pulse',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 77,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 88,
+            moveId: 'ecliptic-swing',
+          },
+          {
+            level: 100,
+            moveId: 'arc-lance',
+          },
+          {
+            level: 113,
+            moveId: 'storm-call',
+          },
+          {
+            level: 127,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 142,
+            moveId: 'bolide-crash',
+          },
+          {
+            level: 158,
+            moveId: 'talon-dive',
+          },
+          {
+            level: 175,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 193,
+            moveId: 'charged-field',
+          },
+          {
+            level: 212,
+            moveId: 'surge-ram',
+          },
+          {
+            level: 232,
+            moveId: 'gale-call',
+          },
+          {
+            level: 253,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 275,
+            moveId: 'skyfall-strike',
+          },
+          {
+            level: 298,
+            moveId: 'tempest-arc',
+          },
+          {
+            level: 322,
+            moveId: 'overload-crash',
+          },
+          {
+            level: 347,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 373,
+            moveId: 'singularity-crush',
+          },
+          {
+            level: 400,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 430,
+            moveId: 'zenith-plunge',
+          },
+          {
+            level: 460,
+            moveId: 'titan-press',
+          },
+        ],
+        movePlan: [
+          'static-nip',
+          'buffeting-wind',
+          'shoulder-bump',
+          'static-hum',
+          'breeze-cut',
+          'stare-down',
+          'jolt-dash',
+          'spark-arc',
+          'starshard-toss',
+          'quick-step',
+          'swoop',
+          'numbing-pulse',
+          'rolling-charge',
+          'gale-slice',
+          'steady-breath',
+          'ecliptic-swing',
+          'arc-lance',
+          'storm-call',
+          'crushing-hug',
+          'bolide-crash',
+          'talon-dive',
+          'echo-burst',
+          'charged-field',
+          'surge-ram',
+          'gale-call',
+          'all-in-rush',
+          'skyfall-strike',
+          'tempest-arc',
+          'overload-crash',
+          'grand-clamour',
+          'singularity-crush',
+          'bracing-stance',
+          'zenith-plunge',
+          'titan-press',
+        ],
+        teachable: [
+          'bite',
+          'charge',
+          'contact',
+          'guard',
+          'interrupt',
+          'powder',
+          'priority',
+          'sound',
+          'terrain',
+          'weather',
+        ],
+        evolutions: [
+          {
+            to: 'gaunstrike',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'gaunstrike',
+        index: 111,
+        familyId: 'gaunstrike',
+        stage: 3,
+        final: true,
+        name: 'Gaunstrike',
+        types: ['electric'],
+        base: {
+          hp: 113,
+          atk: 117,
+          def: 83,
+          spa: 80,
+          spd: 81,
+          spe: 126,
+        },
+        anatomy: ['legs', 'claws', 'jaws', 'wings'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['stormcaller', 'tempo', 'skirmisher'],
+        talentExtras: [
+          {
+            id: 'gaunstrike-family-grit',
+            name: 'Gauntick Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'gaunstrike-family-focus',
+            name: 'Gauntick Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'electric',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -258,11 +749,23 @@ export const FAMILY = defineFamily(
           'weather',
         ],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'gauntick',
+        habitats: ['the salt lake', 'the rim of the meteor crater'],
+        climates: ['hot'],
+        underground: false,
+      },
+      {
+        formId: 'knucklash',
+        habitats: ['the salt lake', 'the rim of the meteor crater'],
+        climates: ['hot'],
+        underground: false,
+      },
       {
         formId: 'gaunstrike',
         habitats: ['the salt lake', 'the rim of the meteor crater'],
@@ -275,6 +778,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  gaunstrike:
+  gauntick:
     'A colossal mantis of dry lightning that stalks the salt flats by the meteor crater; its raised forelegs end in forked lightning-rod spikes that call the storm down.',
+  knucklash: 'A developing crest and the emerging markings of Gaunstrike.',
+  gaunstrike:
+    'Single form: legendary; the meteor-crater pair of Gemcinder. Dry storms over the salt lake are said to be Gaunstrike calling lightning down to the crater it fell beside.',
 };

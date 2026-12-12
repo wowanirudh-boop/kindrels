@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -320,5 +321,5 @@ const solmoris = form({
 
 export default {
   provenance: provenance('content/families/lumoris/brief.ts', 'pilot-b', 1),
-  arts: [lumoris, solmoris],
+  arts: growingStages([lumoris, solmoris], ['lumiglow', 4, 1, -19, 0, 'm']),
 } satisfies FormArtModule;

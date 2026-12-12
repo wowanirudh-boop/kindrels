@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ci,
   el,
@@ -228,5 +229,5 @@ const tinselstilt = form({
 
 export default {
   provenance: provenance('content/families/tinsbill/brief.ts', 'P14', 1),
-  arts: [tinsbill, tinselstilt],
+  arts: growingStages([tinsbill, tinselstilt], ['tinstork', 0, 1, -10, 1, 'm']),
 } satisfies FormArtModule;

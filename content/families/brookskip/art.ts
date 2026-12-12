@@ -1,5 +1,6 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import { aLeg, fangs, type XY } from '../../art/plans/arachnid';
+import { growingStages } from '../../art/plans/growth';
 import { ci, el, form, lf, lw, motion, pa, pc, provenance, px, sub, tuft } from '../../art/plans/kit';
 
 const family = 'brookskip';
@@ -352,5 +353,5 @@ const brookripple = form({
 
 export default {
   provenance: provenance('content/families/brookskip/brief.ts', 'T23c', 2),
-  arts: [brookskip, brookripple],
+  arts: growingStages([brookskip, brookripple], ['brookbound', 0, 1, 1, 0, 's']),
 } satisfies FormArtModule;

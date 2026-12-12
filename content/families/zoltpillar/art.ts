@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ca, el, form, lf, lw, motion, pa, pc, po, provenance, px, sub, tuft } from '../../art/plans/kit';
 
 const family = 'zoltpillar';
@@ -163,5 +164,5 @@ const zoltpillar = form({
 
 export default {
   provenance: provenance('content/families/zoltpillar/brief.ts', 'art2-d', 4),
-  arts: [zoltpillar],
+  arts: growingStages([zoltpillar], ['sparkpost', 3, 1, -1, -1, 's'], ['zoltink', 0, 1, -1, -9, 'xs']),
 } satisfies FormArtModule;

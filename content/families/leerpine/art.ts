@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ci,
   earLeaf,
@@ -192,5 +193,5 @@ const leersable = form({
 
 export default {
   provenance: provenance('content/families/leerpine/brief.ts', 'P08', 1),
-  arts: [leerpine, leersable],
+  arts: growingStages([leerpine, leersable], ['leerbough', 1, 1, 7, 1, 'm']),
 } satisfies FormArtModule;

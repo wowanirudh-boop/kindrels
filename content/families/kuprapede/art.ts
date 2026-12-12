@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   claws,
@@ -346,5 +347,5 @@ const kuprocoil = form({
 
 export default {
   provenance: provenance('content/families/kuprapede/brief.ts', 'P07', 1),
-  arts: [kuprapede, kuprocoil],
+  arts: growingStages([kuprapede, kuprocoil], ['kupracoil', 0, 1, -1, -1, 'm']),
 } satisfies FormArtModule;

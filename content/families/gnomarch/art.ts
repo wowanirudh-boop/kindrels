@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ci,
   claws,
@@ -159,5 +160,5 @@ const gnomarch = form({
 
 export default {
   provenance: provenance('content/families/gnomarch/brief.ts', 'P05', 1),
-  arts: [gnomarch],
+  arts: growingStages([gnomarch], ['moundlord', 18, 0.9347, 0, 0, 'm'], ['gnomlet', 1, 0.995, -7, 0, 'xs']),
 } satisfies FormArtModule;

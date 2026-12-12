@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'narwee',
       root: 'narwee',
-      forms: ['narwee', 'spirewhal'],
+      forms: ['narwee', 'narcrest', 'spirewhal'],
       homeRegion: 'fjord',
       branching: false,
     },
@@ -32,12 +32,12 @@ export const FAMILY = defineFamily(
         name: 'Narwee',
         types: ['water', 'ice'],
         base: {
-          hp: 82,
-          atk: 75,
-          def: 50,
-          spa: 57,
-          spd: 61,
-          spe: 40,
+          hp: 83,
+          atk: 73,
+          def: 48,
+          spa: 38,
+          spd: 59,
+          spe: 39,
         },
         anatomy: ['fins', 'tail', 'noLegs', 'horns'],
         captureResistance: 30,
@@ -250,28 +250,261 @@ export const FAMILY = defineFamily(
         teachable: ['charge', 'contact', 'guard', 'hazard', 'heal', 'recoil', 'weather'],
         evolutions: [
           {
-            to: 'spirewhal',
-            ep: 160,
+            to: 'narcrest',
+            ep: 100,
             conditions: [],
           },
         ],
         obtain: ['wild'],
       },
       {
+        id: 'narcrest',
+        index: 1226,
+        familyId: 'narwee',
+        stage: 2,
+        final: false,
+        name: 'Narwhorl',
+        types: ['water', 'ice'],
+        base: {
+          hp: 106,
+          atk: 95,
+          def: 64,
+          spa: 51,
+          spd: 77,
+          spe: 52,
+        },
+        anatomy: ['fins', 'tail', 'noLegs', 'horns'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['tidecaller', 'marathoner', 'medic'],
+        talentExtras: [
+          {
+            id: 'narwee-family-grit',
+            name: 'Narwee Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'narwee-family-focus',
+            name: 'Narwee Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'water',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'frost-nip',
+          },
+          {
+            level: 1,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 1,
+            moveId: 'spray-shot',
+          },
+          {
+            level: 5,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 9,
+            moveId: 'biting-chill',
+          },
+          {
+            level: 13,
+            moveId: 'sly-nip',
+          },
+          {
+            level: 18,
+            moveId: 'current-ram',
+          },
+          {
+            level: 23,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 29,
+            moveId: 'rime-dart',
+          },
+          {
+            level: 35,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 42,
+            moveId: 'glacier-glide',
+          },
+          {
+            level: 50,
+            moveId: 'frost-armour',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 77,
+            moveId: 'breaker-slam',
+          },
+          {
+            level: 88,
+            moveId: 'rain-chant',
+          },
+          {
+            level: 100,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 113,
+            moveId: 'deluge-beam',
+          },
+          {
+            level: 127,
+            moveId: 'fin-blade',
+          },
+          {
+            level: 142,
+            moveId: 'umbral-wave',
+          },
+          {
+            level: 158,
+            moveId: 'snow-song',
+          },
+          {
+            level: 175,
+            moveId: 'vortex-lance',
+          },
+          {
+            level: 193,
+            moveId: 'riptide-rush',
+          },
+          {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'crystal-ward',
+          },
+          {
+            level: 253,
+            moveId: 'eclipse-rend',
+          },
+          {
+            level: 275,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 298,
+            moveId: 'glacier-drop',
+          },
+          {
+            level: 322,
+            moveId: 'maelstrom-crush',
+          },
+          {
+            level: 347,
+            moveId: 'abyss-geyser',
+          },
+          {
+            level: 373,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 400,
+            moveId: 'tidal-mend',
+          },
+          {
+            level: 430,
+            moveId: 'titan-press',
+          },
+          {
+            level: 460,
+            moveId: 'whiteout',
+          },
+        ],
+        movePlan: [
+          'frost-nip',
+          'buffeting-wind',
+          'spray-shot',
+          'shoulder-bump',
+          'biting-chill',
+          'sly-nip',
+          'current-ram',
+          'hold-fast',
+          'rime-dart',
+          'cheap-shot',
+          'glacier-glide',
+          'frost-armour',
+          'rolling-charge',
+          'gale-slice',
+          'breaker-slam',
+          'rain-chant',
+          'crushing-hug',
+          'deluge-beam',
+          'fin-blade',
+          'umbral-wave',
+          'snow-song',
+          'vortex-lance',
+          'riptide-rush',
+          'bracing-stance',
+          'crystal-ward',
+          'eclipse-rend',
+          'all-in-rush',
+          'glacier-drop',
+          'maelstrom-crush',
+          'abyss-geyser',
+          'grim-reckoning',
+          'tidal-mend',
+          'titan-press',
+          'whiteout',
+        ],
+        teachable: ['charge', 'contact', 'guard', 'hazard', 'heal', 'recoil', 'weather'],
+        evolutions: [
+          {
+            to: 'spirewhal',
+            ep: 450,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution'],
+      },
+      {
         id: 'spirewhal',
         index: 815,
         familyId: 'narwee',
-        stage: 2,
+        stage: 3,
         final: true,
         name: 'Spirewhal',
         types: ['water', 'ice'],
         base: {
-          hp: 119,
-          atk: 108,
-          def: 72,
-          spa: 82,
-          spd: 87,
-          spe: 57,
+          hp: 127,
+          atk: 112,
+          def: 76,
+          spa: 59,
+          spd: 91,
+          spe: 60,
         },
         anatomy: ['fins', 'tail', 'noLegs', 'horns'],
         captureResistance: 65,
@@ -494,6 +727,12 @@ export const FAMILY = defineFamily(
         underground: true,
       },
       {
+        formId: 'narcrest',
+        habitats: ['kelp forests', 'sea caves'],
+        climates: ['coast', 'forest'],
+        underground: true,
+      },
+      {
         formId: 'spirewhal',
         habitats: ['kelp forests', 'sea caves'],
         climates: ['coast', 'forest'],
@@ -507,6 +746,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   narwee:
     'A lean, torpedo-shaped tusked narwhal of the fjord: a dusky grey calf with a spiral ice tusk bud grows into a mottled grey-white adult that arches up through the pack ice, its long spiral tusk frozen into a tall ice spire.',
+  narcrest: 'A developing crest and the emerging markings of Spirewhal.',
   spirewhal:
     'Its long mottled body arches up out of broken pack ice. In hard winters a Spirewhal sleeps under the fjord ice and only its spire shows, like a lost steeple.',
 };

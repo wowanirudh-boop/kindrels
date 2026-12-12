@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'wintervault',
-      root: 'wintervault',
-      forms: ['wintervault'],
+      root: 'winterkit',
+      forms: ['winterkit', 'vaultfrost', 'wintervault'],
       homeRegion: 'first-wilds',
       branching: false,
     },
     forms: [
       {
-        id: 'wintervault',
-        index: 382,
+        id: 'winterkit',
+        index: 1091,
         familyId: 'wintervault',
         stage: 1,
-        final: true,
-        name: 'Wintervault',
+        final: false,
+        name: 'Winterkit',
         types: ['ice', 'rock'],
         base: {
-          hp: 109,
-          atk: 90,
-          def: 166,
-          spa: 106,
-          spd: 90,
-          spe: 69,
+          hp: 62,
+          atk: 38,
+          def: 95,
+          spa: 61,
+          spd: 51,
+          spe: 40,
         },
         anatomy: ['shell', 'legs', 'tail'],
-        captureResistance: 90,
-        xpYield: 1.5,
+        captureResistance: 30,
+        xpYield: 0.8,
         talentPaths: ['tidecaller', 'stoneguard', 'bulwark'],
         talentExtras: [
           {
             id: 'wintervault-family-grit',
-            name: 'Wintervault Grit',
+            name: 'Winterkit Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'wintervault-family-focus',
-            name: 'Wintervault Focus',
+            name: 'Winterkit Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,7 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -78,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'sly-nip',
+            moveId: 'breeze-cut',
           },
           {
             level: 1,
@@ -90,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -130,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'bile-spit',
           },
           {
             level: 88,
@@ -178,7 +179,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'monolith-drop',
+            moveId: 'ancestral-blast',
           },
           {
             level: 298,
@@ -211,10 +212,10 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'biting-chill',
-          'sly-nip',
+          'breeze-cut',
           'granite-set',
           'shoulder-bump',
-          'frost-nip',
+          'cinder-flick',
           'battle-cry',
           'geode-glint',
           'rime-dart',
@@ -224,7 +225,7 @@ export const FAMILY = defineFamily(
           'gloom-pulse',
           'frost-armour',
           'steady-breath',
-          'boulder-roll',
+          'bile-spit',
           'shard-scatter',
           'echo-burst',
           'crystal-ray',
@@ -236,7 +237,475 @@ export const FAMILY = defineFamily(
           'bracing-stance',
           'crystal-ward',
           'dark-scheme',
-          'monolith-drop',
+          'ancestral-blast',
+          'grand-clamour',
+          'whiteout',
+          'midnight-requiem',
+          'spirit-cannon',
+          'glacier-drop',
+          'sand-call',
+          'titan-press',
+        ],
+        teachable: ['beam', 'charge', 'contact', 'guard', 'hazard', 'recoil', 'weather'],
+        evolutions: [
+          {
+            to: 'vaultfrost',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'vaultfrost',
+        index: 1092,
+        familyId: 'wintervault',
+        stage: 2,
+        final: false,
+        name: 'Shiverpeak',
+        types: ['ice', 'rock'],
+        base: {
+          hp: 78,
+          atk: 49,
+          def: 122,
+          spa: 77,
+          spd: 65,
+          spe: 50,
+        },
+        anatomy: ['shell', 'legs', 'tail'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['tidecaller', 'stoneguard', 'bulwark'],
+        talentExtras: [
+          {
+            id: 'wintervault-family-grit',
+            name: 'Winterkit Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'def',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'wintervault-family-focus',
+            name: 'Winterkit Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'ice',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'biting-chill',
+          },
+          {
+            level: 1,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 1,
+            moveId: 'granite-set',
+          },
+          {
+            level: 5,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 9,
+            moveId: 'cinder-flick',
+          },
+          {
+            level: 13,
+            moveId: 'battle-cry',
+          },
+          {
+            level: 18,
+            moveId: 'geode-glint',
+          },
+          {
+            level: 23,
+            moveId: 'rime-dart',
+          },
+          {
+            level: 29,
+            moveId: 'inner-force',
+          },
+          {
+            level: 35,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 42,
+            moveId: 'glacier-glide',
+          },
+          {
+            level: 50,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 58,
+            moveId: 'frost-armour',
+          },
+          {
+            level: 67,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 77,
+            moveId: 'bile-spit',
+          },
+          {
+            level: 88,
+            moveId: 'shard-scatter',
+          },
+          {
+            level: 100,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 113,
+            moveId: 'crystal-ray',
+          },
+          {
+            level: 127,
+            moveId: 'umbral-wave',
+          },
+          {
+            level: 142,
+            moveId: 'frost-lance',
+          },
+          {
+            level: 158,
+            moveId: 'crag-crash',
+          },
+          {
+            level: 175,
+            moveId: 'guard-breaker',
+          },
+          {
+            level: 193,
+            moveId: 'cold-snap',
+          },
+          {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'crystal-ward',
+          },
+          {
+            level: 253,
+            moveId: 'dark-scheme',
+          },
+          {
+            level: 275,
+            moveId: 'ancestral-blast',
+          },
+          {
+            level: 298,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 322,
+            moveId: 'whiteout',
+          },
+          {
+            level: 347,
+            moveId: 'midnight-requiem',
+          },
+          {
+            level: 373,
+            moveId: 'spirit-cannon',
+          },
+          {
+            level: 400,
+            moveId: 'glacier-drop',
+          },
+          {
+            level: 430,
+            moveId: 'sand-call',
+          },
+          {
+            level: 460,
+            moveId: 'titan-press',
+          },
+        ],
+        movePlan: [
+          'biting-chill',
+          'breeze-cut',
+          'granite-set',
+          'shoulder-bump',
+          'cinder-flick',
+          'battle-cry',
+          'geode-glint',
+          'rime-dart',
+          'inner-force',
+          'hold-fast',
+          'glacier-glide',
+          'gloom-pulse',
+          'frost-armour',
+          'steady-breath',
+          'bile-spit',
+          'shard-scatter',
+          'echo-burst',
+          'crystal-ray',
+          'umbral-wave',
+          'frost-lance',
+          'crag-crash',
+          'guard-breaker',
+          'cold-snap',
+          'bracing-stance',
+          'crystal-ward',
+          'dark-scheme',
+          'ancestral-blast',
+          'grand-clamour',
+          'whiteout',
+          'midnight-requiem',
+          'spirit-cannon',
+          'glacier-drop',
+          'sand-call',
+          'titan-press',
+        ],
+        teachable: ['beam', 'charge', 'contact', 'guard', 'hazard', 'recoil', 'weather'],
+        evolutions: [
+          {
+            to: 'wintervault',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'wintervault',
+        index: 382,
+        familyId: 'wintervault',
+        stage: 3,
+        final: true,
+        name: 'Wintervault',
+        types: ['ice', 'rock'],
+        base: {
+          hp: 112,
+          atk: 71,
+          def: 173,
+          spa: 109,
+          spd: 93,
+          spe: 72,
+        },
+        anatomy: ['shell', 'legs', 'tail'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['tidecaller', 'stoneguard', 'bulwark'],
+        talentExtras: [
+          {
+            id: 'wintervault-family-grit',
+            name: 'Winterkit Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'def',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'wintervault-family-focus',
+            name: 'Winterkit Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'ice',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'biting-chill',
+          },
+          {
+            level: 1,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 1,
+            moveId: 'granite-set',
+          },
+          {
+            level: 5,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 9,
+            moveId: 'cinder-flick',
+          },
+          {
+            level: 13,
+            moveId: 'battle-cry',
+          },
+          {
+            level: 18,
+            moveId: 'geode-glint',
+          },
+          {
+            level: 23,
+            moveId: 'rime-dart',
+          },
+          {
+            level: 29,
+            moveId: 'inner-force',
+          },
+          {
+            level: 35,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 42,
+            moveId: 'glacier-glide',
+          },
+          {
+            level: 50,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 58,
+            moveId: 'frost-armour',
+          },
+          {
+            level: 67,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 77,
+            moveId: 'bile-spit',
+          },
+          {
+            level: 88,
+            moveId: 'shard-scatter',
+          },
+          {
+            level: 100,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 113,
+            moveId: 'crystal-ray',
+          },
+          {
+            level: 127,
+            moveId: 'umbral-wave',
+          },
+          {
+            level: 142,
+            moveId: 'frost-lance',
+          },
+          {
+            level: 158,
+            moveId: 'crag-crash',
+          },
+          {
+            level: 175,
+            moveId: 'guard-breaker',
+          },
+          {
+            level: 193,
+            moveId: 'cold-snap',
+          },
+          {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'crystal-ward',
+          },
+          {
+            level: 253,
+            moveId: 'dark-scheme',
+          },
+          {
+            level: 275,
+            moveId: 'ancestral-blast',
+          },
+          {
+            level: 298,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 322,
+            moveId: 'whiteout',
+          },
+          {
+            level: 347,
+            moveId: 'midnight-requiem',
+          },
+          {
+            level: 373,
+            moveId: 'spirit-cannon',
+          },
+          {
+            level: 400,
+            moveId: 'glacier-drop',
+          },
+          {
+            level: 430,
+            moveId: 'sand-call',
+          },
+          {
+            level: 460,
+            moveId: 'titan-press',
+          },
+        ],
+        movePlan: [
+          'biting-chill',
+          'breeze-cut',
+          'granite-set',
+          'shoulder-bump',
+          'cinder-flick',
+          'battle-cry',
+          'geode-glint',
+          'rime-dart',
+          'inner-force',
+          'hold-fast',
+          'glacier-glide',
+          'gloom-pulse',
+          'frost-armour',
+          'steady-breath',
+          'bile-spit',
+          'shard-scatter',
+          'echo-burst',
+          'crystal-ray',
+          'umbral-wave',
+          'frost-lance',
+          'crag-crash',
+          'guard-breaker',
+          'cold-snap',
+          'bracing-stance',
+          'crystal-ward',
+          'dark-scheme',
+          'ancestral-blast',
           'grand-clamour',
           'whiteout',
           'midnight-requiem',
@@ -247,11 +716,23 @@ export const FAMILY = defineFamily(
         ],
         teachable: ['beam', 'charge', 'contact', 'guard', 'hazard', 'recoil', 'weather'],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'winterkit',
+        habitats: ['First Wilds primeval glacier', 'First Wilds primordial caverns (glacier caves)'],
+        climates: ['cold'],
+        underground: true,
+      },
+      {
+        formId: 'vaultfrost',
+        habitats: ['First Wilds primeval glacier', 'First Wilds primordial caverns (glacier caves)'],
+        climates: ['cold'],
+        underground: true,
+      },
       {
         formId: 'wintervault',
         habitats: ['First Wilds primeval glacier', 'First Wilds primordial caverns (glacier caves)'],
@@ -264,6 +745,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  wintervault:
+  winterkit:
     'One of the three elders of the First Wilds, the elder of frost: a giant armoured grazer of the primeval glacier whose high domed shell of hexagonal stone plates has grown glacier-ice spires over the ages. It swings a spiked club tail and keeps the glacier from melting into the grassland.',
+  vaultfrost: 'A developing crest and the emerging markings of Wintervault.',
+  wintervault:
+    'Legendary final form: domed hex-plated shell with ice spires (hook), plated head cap and spiked club tail (features), plus a fringe of icicles under the shell rim as the legendary extra detail. The elders say Wintervault lay down on the glacier before the first summer and has not let it melt since; the spires on its back are older than the fossil cliffs.',
 };

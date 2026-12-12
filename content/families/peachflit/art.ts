@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -257,5 +258,5 @@ const peachgale = form({
 
 export default {
   provenance: provenance('content/families/peachflit/brief.ts', 'P11', 1),
-  arts: [peachflit, peachgale],
+  arts: growingStages([peachflit, peachgale], ['peachwing', 4, 1, -1, 22, 'm']),
 } satisfies FormArtModule;

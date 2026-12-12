@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   claws,
@@ -259,5 +260,5 @@ const promontyr = form({
 
 export default {
   provenance: provenance('content/families/promontyr/brief.ts', 'P11', 1),
-  arts: [promontyr],
+  arts: growingStages([promontyr], ['bluffjaw', 18, 0.8863, 10, 0, 'm'], ['promlet', 2, 0.9457, 3, 0, 'xs']),
 } satisfies FormArtModule;

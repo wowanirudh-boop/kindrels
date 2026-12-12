@@ -77,12 +77,12 @@ export class Mixer {
       lpR.frequency.value = 2100;
       const fbL = ctx.createGain();
       const fbR = ctx.createGain();
-      fbL.gain.value = 0.18;
-      fbR.gain.value = 0.18;
+      fbL.gain.value = 0.09;
+      fbR.gain.value = 0.09;
       const wetL = ctx.createGain();
       const wetR = ctx.createGain();
-      wetL.gain.value = 0.14;
-      wetR.gain.value = 0.14;
+      wetL.gain.value = 0.055;
+      wetR.gain.value = 0.055;
       const panL = ctx.createStereoPanner();
       const panR = ctx.createStereoPanner();
       panL.pan.value = -0.65;

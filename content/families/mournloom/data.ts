@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'mournloom',
-      root: 'mournloom',
-      forms: ['mournloom'],
+      root: 'mournbud',
+      forms: ['mournbud', 'veilweft', 'mournloom'],
       homeRegion: 'canopy',
       branching: false,
     },
     forms: [
       {
-        id: 'mournloom',
-        index: 219,
+        id: 'mournbud',
+        index: 999,
         familyId: 'mournloom',
         stage: 1,
-        final: true,
-        name: 'Mournloom',
+        final: false,
+        name: 'Mournbud',
         types: ['astra', 'dark'],
         base: {
-          hp: 109,
-          atk: 117,
-          def: 99,
-          spa: 134,
-          spd: 92,
-          spe: 81,
+          hp: 64,
+          atk: 48,
+          def: 58,
+          spa: 81,
+          spd: 55,
+          spe: 49,
         },
         anatomy: ['legs', 'jaws', 'claws', 'tail'],
-        captureResistance: 90,
-        xpYield: 1.5,
+        captureResistance: 30,
+        xpYield: 0.8,
         talentPaths: ['mindweaver', 'duskstalker', 'arcanist'],
         talentExtras: [
           {
             id: 'mournloom-family-grit',
-            name: 'Mournloom Grit',
+            name: 'Mournbud Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'mournloom-family-focus',
-            name: 'Mournloom Focus',
+            name: 'Mournbud Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,475 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'stardust-flick',
+          },
+          {
+            level: 1,
+            moveId: 'dim-thoughts',
+          },
+          {
+            level: 1,
+            moveId: 'sly-nip',
+          },
+          {
+            level: 5,
+            moveId: 'stare-down',
+          },
+          {
+            level: 9,
+            moveId: 'mind-prod',
+          },
+          {
+            level: 13,
+            moveId: 'orbit-shift',
+          },
+          {
+            level: 18,
+            moveId: 'gravity-tug',
+          },
+          {
+            level: 23,
+            moveId: 'quick-step',
+          },
+          {
+            level: 29,
+            moveId: 'geode-glint',
+          },
+          {
+            level: 35,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 42,
+            moveId: 'shade-swipe',
+          },
+          {
+            level: 50,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 58,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 67,
+            moveId: 'goad',
+          },
+          {
+            level: 77,
+            moveId: 'thought-lance',
+          },
+          {
+            level: 88,
+            moveId: 'star-alignment',
+          },
+          {
+            level: 100,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 113,
+            moveId: 'nebula-ray',
+          },
+          {
+            level: 127,
+            moveId: 'crystal-ray',
+          },
+          {
+            level: 142,
+            moveId: 'umbral-wave',
+          },
+          {
+            level: 158,
+            moveId: 'ambush-maul',
+          },
+          {
+            level: 175,
+            moveId: 'mind-spike',
+          },
+          {
+            level: 193,
+            moveId: 'dark-scheme',
+          },
+          {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'pulsar-burst',
+          },
+          {
+            level: 253,
+            moveId: 'monolith-drop',
+          },
+          {
+            level: 275,
+            moveId: 'starfall-rite',
+          },
+          {
+            level: 298,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 322,
+            moveId: 'midnight-requiem',
+          },
+          {
+            level: 347,
+            moveId: 'mind-tempest',
+          },
+          {
+            level: 373,
+            moveId: 'nova-collapse',
+          },
+          {
+            level: 400,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 430,
+            moveId: 'neural-tide',
+          },
+          {
+            level: 460,
+            moveId: 'titan-press',
+          },
+        ],
+        movePlan: [
+          'stardust-flick',
+          'dim-thoughts',
+          'sly-nip',
+          'stare-down',
+          'mind-prod',
+          'orbit-shift',
+          'gravity-tug',
+          'quick-step',
+          'geode-glint',
+          'cheap-shot',
+          'shade-swipe',
+          'gloom-pulse',
+          'steady-breath',
+          'goad',
+          'thought-lance',
+          'star-alignment',
+          'echo-burst',
+          'nebula-ray',
+          'crystal-ray',
+          'umbral-wave',
+          'ambush-maul',
+          'mind-spike',
+          'dark-scheme',
+          'bracing-stance',
+          'pulsar-burst',
+          'monolith-drop',
+          'starfall-rite',
+          'grand-clamour',
+          'midnight-requiem',
+          'mind-tempest',
+          'nova-collapse',
+          'grim-reckoning',
+          'neural-tide',
+          'titan-press',
+        ],
+        teachable: ['beam', 'bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound', 'weather'],
+        evolutions: [
+          {
+            to: 'veilweft',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'veilweft',
+        index: 1000,
+        familyId: 'mournloom',
+        stage: 2,
+        final: false,
+        name: 'Veilspun',
+        types: ['astra', 'dark'],
+        base: {
+          hp: 81,
+          atk: 60,
+          def: 74,
+          spa: 102,
+          spd: 69,
+          spe: 61,
+        },
+        anatomy: ['legs', 'jaws', 'claws', 'tail'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['mindweaver', 'duskstalker', 'arcanist'],
+        talentExtras: [
+          {
+            id: 'mournloom-family-grit',
+            name: 'Mournbud Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spa',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'mournloom-family-focus',
+            name: 'Mournbud Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'astra',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'stardust-flick',
+          },
+          {
+            level: 1,
+            moveId: 'dim-thoughts',
+          },
+          {
+            level: 1,
+            moveId: 'sly-nip',
+          },
+          {
+            level: 5,
+            moveId: 'stare-down',
+          },
+          {
+            level: 9,
+            moveId: 'mind-prod',
+          },
+          {
+            level: 13,
+            moveId: 'orbit-shift',
+          },
+          {
+            level: 18,
+            moveId: 'gravity-tug',
+          },
+          {
+            level: 23,
+            moveId: 'quick-step',
+          },
+          {
+            level: 29,
+            moveId: 'geode-glint',
+          },
+          {
+            level: 35,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 42,
+            moveId: 'shade-swipe',
+          },
+          {
+            level: 50,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 58,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 67,
+            moveId: 'goad',
+          },
+          {
+            level: 77,
+            moveId: 'thought-lance',
+          },
+          {
+            level: 88,
+            moveId: 'star-alignment',
+          },
+          {
+            level: 100,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 113,
+            moveId: 'nebula-ray',
+          },
+          {
+            level: 127,
+            moveId: 'crystal-ray',
+          },
+          {
+            level: 142,
+            moveId: 'umbral-wave',
+          },
+          {
+            level: 158,
+            moveId: 'ambush-maul',
+          },
+          {
+            level: 175,
+            moveId: 'mind-spike',
+          },
+          {
+            level: 193,
+            moveId: 'dark-scheme',
+          },
+          {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'pulsar-burst',
+          },
+          {
+            level: 253,
+            moveId: 'monolith-drop',
+          },
+          {
+            level: 275,
+            moveId: 'starfall-rite',
+          },
+          {
+            level: 298,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 322,
+            moveId: 'midnight-requiem',
+          },
+          {
+            level: 347,
+            moveId: 'mind-tempest',
+          },
+          {
+            level: 373,
+            moveId: 'nova-collapse',
+          },
+          {
+            level: 400,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 430,
+            moveId: 'neural-tide',
+          },
+          {
+            level: 460,
+            moveId: 'titan-press',
+          },
+        ],
+        movePlan: [
+          'stardust-flick',
+          'dim-thoughts',
+          'sly-nip',
+          'stare-down',
+          'mind-prod',
+          'orbit-shift',
+          'gravity-tug',
+          'quick-step',
+          'geode-glint',
+          'cheap-shot',
+          'shade-swipe',
+          'gloom-pulse',
+          'steady-breath',
+          'goad',
+          'thought-lance',
+          'star-alignment',
+          'echo-burst',
+          'nebula-ray',
+          'crystal-ray',
+          'umbral-wave',
+          'ambush-maul',
+          'mind-spike',
+          'dark-scheme',
+          'bracing-stance',
+          'pulsar-burst',
+          'monolith-drop',
+          'starfall-rite',
+          'grand-clamour',
+          'midnight-requiem',
+          'mind-tempest',
+          'nova-collapse',
+          'grim-reckoning',
+          'neural-tide',
+          'titan-press',
+        ],
+        teachable: ['beam', 'bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound', 'weather'],
+        evolutions: [
+          {
+            to: 'mournloom',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'mournloom',
+        index: 219,
+        familyId: 'mournloom',
+        stage: 3,
+        final: true,
+        name: 'Mournloom',
+        types: ['astra', 'dark'],
+        base: {
+          hp: 114,
+          atk: 85,
+          def: 104,
+          spa: 146,
+          spd: 97,
+          spe: 86,
+        },
+        anatomy: ['legs', 'jaws', 'claws', 'tail'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['mindweaver', 'duskstalker', 'arcanist'],
+        talentExtras: [
+          {
+            id: 'mournloom-family-grit',
+            name: 'Mournbud Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spa',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'mournloom-family-focus',
+            name: 'Mournbud Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'astra',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -247,11 +716,23 @@ export const FAMILY = defineFamily(
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound', 'weather'],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'mournbud',
+        habitats: ['the Loom chamber under the step-pyramid', 'the great sinkhole floor'],
+        climates: ['plains'],
+        underground: false,
+      },
+      {
+        formId: 'veilweft',
+        habitats: ['the Loom chamber under the step-pyramid', 'the great sinkhole floor'],
+        climates: ['plains'],
+        underground: false,
+      },
       {
         formId: 'mournloom',
         habitats: ['the Loom chamber under the step-pyramid', 'the great sinkhole floor'],
@@ -264,6 +745,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  mournloom:
+  mournbud:
     "The Loom's sad guardian under the step-pyramid: an ancient giant ground sloth, forced to evolve by the ruin-builders, with astra crystals driven through its shaggy back strung tip to tip with glowing warp-and-weft loom threads.",
+  veilweft: 'A developing crest and the emerging markings of Mournloom.',
+  mournloom:
+    'Single legendary form: a hunched giant ground sloth with a ridge of crystals and loom threads on its back. Every crystal on its back is a thread the Loom pulled through it; the ruin-builders called it the Weaver, and it still waits for them to come back.',
 };

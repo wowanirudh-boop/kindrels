@@ -9,7 +9,9 @@ import type { FormId, RegionId } from '../../src/contracts/ids';
 import type { RegionCatalog } from '../../src/contracts/world';
 import { checkPlan, type PlanIssue, planStats } from '../catalog-solver/check';
 import type { CatalogPlan as SolverPlan } from '../catalog-solver/plan';
+import { expandStages } from '../catalog-solver/plan';
 import { catalogRules } from '../catalog-solver/rules';
+import { solveCatalog } from '../catalog-solver/solver';
 import { type CatalogPlan, matchSlot } from './build';
 
 /** Slot form id → real form id, for every bound slot; problems for unbound or mismatched slots. */
@@ -65,15 +67,16 @@ export function realPlan(
       forms: fam.forms.map((f) => {
         const def = db.get(forms.get(f.slot) as FormId);
         if (!def) return f;
-        const role = def.legendary
-          ? 'legendary'
-          : fam.shape === 'single'
-            ? 'single'
-            : def.stage === 1
-              ? 'stage1'
-              : def.final
-                ? 'final'
-                : 'middle';
+        const role =
+          def.legendary && def.final
+            ? 'legendary'
+            : fam.shape === 'single'
+              ? 'single'
+              : def.stage === 1
+                ? 'stage1'
+                : def.final
+                  ? 'final'
+                  : 'middle';
         return { ...f, role, types: [...def.types] as typeof f.types };
       }),
     })),
@@ -88,5 +91,26 @@ export function checkRealPlan(
 ): { issues: PlanIssue[]; stats: ReturnType<typeof planStats> } {
   const real = realPlan(plan, forms, db);
   const rules = catalogRules(plan.legendaryCount);
-  return { issues: checkPlan(real, rules), stats: planStats(real, rules) };
+  const base = solveCatalog(rules, { seed: plan.seed });
+  const issues = checkPlan(base, rules);
+  const expected = expandStages(base, plan);
+  for (const [i, f] of real.families.entries()) {
+    const slots = expected.families[i]?.forms;
+    if (
+      f.forms.length !== slots?.length ||
+      f.forms.some((x, j) => {
+        const wanted = slots[j];
+        return (
+          !wanted ||
+          wanted.slot !== x.slot ||
+          wanted.stage !== x.stage ||
+          wanted.role !== x.role ||
+          wanted.from !== x.from ||
+          [...wanted.types].sort().join('/') !== [...x.types].sort().join('/')
+        );
+      })
+    )
+      issues.push({ rule: 'stages', message: `${f.slot} does not match the expanded allocation` });
+  }
+  return { issues, stats: planStats(real, rules) };
 }

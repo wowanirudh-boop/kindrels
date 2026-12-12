@@ -52,7 +52,7 @@ export const STARWELL_DIFFICULTY_CONTENT: Readonly<Record<string, DifficultyCont
   // Leerpine → Gnawchick@gnawcondor (Normal/Poison, 532 over Leersable's 528 after v0.77);
   // both stage-2 forms are allowed here.
   'starwell-nightwatch-master': {
-    alternates: { gravebat: 'jinxnip', leerpine: 'gnawchick@gnawcondor' },
+    alternates: { gravebat: 'jinxnip', leerpine: 'gnawchick@gnawbill' },
     extra: [m('usnipede'), m('hauntmite')],
   },
   // Hall 4, rain and thunder pairs (6 → 6, 8). No alternate: no Water form stronger than

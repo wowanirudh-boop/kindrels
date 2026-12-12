@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ca, form, lf, limb, lw, motion, pa, provenance, px, sub, tuft } from '../../art/plans/kit';
 
 const family = 'zastrino';
@@ -165,5 +166,5 @@ const zastrino = form({
 
 export default {
   provenance: provenance('content/families/zastrino/brief.ts', 'art2-d', 4),
-  arts: [zastrino],
+  arts: growingStages([zastrino], ['astrino', 18, 0.9093, 19, -1, 'm'], ['zasplet', 0, 1, 13, -1, 'xs']),
 } satisfies FormArtModule;

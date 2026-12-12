@@ -1,6 +1,6 @@
 /**
  * Conditional evolution where the player stands (track EVO, design document §12 v0.21, v0.25).
- * An Axomere with plenty of EP stands on the coast of Glasswater Flats: its plains branch
+ * An Axowave with plenty of EP stands on the coast of Glasswater Flats: its plains branch
  * (Axobrawl) is listed but locked. On the plains of the campus, one step later the game says it
  * can evolve here, and the evolution screen offers Axobrawl, while the arid branch stays locked.
  *
@@ -76,9 +76,9 @@ test('a habitat evolution opens in the right area', async ({ page }, info) => {
   await frames(page, 10);
   await settleWorld(page);
 
-  // An Axomere with enough EP for every branch, second in the party.
+  // An Axowave with enough EP for every branch, second in the party.
   await page.evaluate(() => {
-    window.__kindrelsPlay?.give('axomere', 20, 'party');
+    window.__kindrelsPlay?.give('axowave', 20, 'party');
     window.__kindrelsPlay?.tune(1, { ep: 500 });
   });
   await expect.poll(async () => (await play(page))?.party.length, SLOW).toBe(2);
@@ -89,7 +89,7 @@ test('a habitat evolution opens in the right area', async ({ page }, info) => {
   await expect(screen.locator('.kr-branch[data-to="axobrawl"] [data-ok="0"]')).toHaveCount(1);
   await closeAll(page);
 
-  // On the campus plains, one step on: the game says Axomere can evolve here.
+  // On the campus plains, one step on: the game says Axowave can evolve here.
   await page.evaluate(() => window.__kindrelsPlay?.place('campus', 17, 16));
   await settleWorld(page);
   // The toast lasts a few seconds: keep every toast text shown from here on.
@@ -112,7 +112,7 @@ test('a habitat evolution opens in the right area', async ({ page }, info) => {
       () => page.evaluate(() => (window as unknown as { __evoToasts: string[] }).__evoToasts.join('|')),
       SLOW,
     )
-    .toContain('Axomere can evolve here');
+    .toContain('Axowave can evolve here');
 
   screen = await openEvolution(page, info, 1);
   await expect(choose(screen, 'axobrawl')).not.toHaveAttribute('aria-disabled', 'true');

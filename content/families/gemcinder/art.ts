@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   claws,
   el,
@@ -179,5 +180,5 @@ const gemcinder = form({
 
 export default {
   provenance: provenance('content/families/gemcinder/brief.ts', 'P05', 1),
-  arts: [gemcinder],
+  arts: growingStages([gemcinder], ['emberfacet', 18, 0.9607, 5, 0, 'm'], ['gemcoal', 0, 1, 5, 0, 'xs']),
 } satisfies FormArtModule;

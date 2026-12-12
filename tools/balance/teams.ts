@@ -46,9 +46,13 @@ export const bag = (): Partial<Record<ItemId, number>> => ({ [HEAL_ITEM]: 1 });
 
 const byId = <T extends { id: string }>(a: T, b: T) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 
-/** Catalog forms (field index 1..800), id order. Pilot extras (801 and up) stay out. */
+export const CATALOG_FORM_IDS: ReadonlySet<FormId> = new Set(
+  [...CONTENT.catalogs.values()].flatMap((catalog) => [...catalog.exclusive, ...catalog.shared]),
+);
+
+/** Catalog forms, ordered by ID. */
 export const CATALOG_FORMS: readonly FormDef[] = [...CONTENT.forms.values()]
-  .filter((f) => f.index <= 800)
+  .filter((f) => CATALOG_FORM_IDS.has(f.id))
   .sort(byId);
 
 const ROLE_TREE_IDS = new Set(ROLE_TREES.entries.map((a) => a.id as string));

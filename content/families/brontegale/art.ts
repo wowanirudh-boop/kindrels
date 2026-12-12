@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -185,5 +186,5 @@ const brontegale = form({
 
 export default {
   provenance: provenance('content/families/brontegale/brief.ts', 'P01', 1),
-  arts: [brontegale],
+  arts: growingStages([brontegale], ['thundraft', 4, 0.9782, 0, 23, 'm'], ['drowspark', 8, 1, 0, 24, 'xs']),
 } satisfies FormArtModule;

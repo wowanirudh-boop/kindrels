@@ -33,9 +33,9 @@ export const FAMILY = defineFamily(
         types: ['dark'],
         base: {
           hp: 55,
-          atk: 78,
+          atk: 79,
           def: 43,
-          spa: 40,
+          spa: 39,
           spd: 40,
           spe: 42,
         },
@@ -266,9 +266,9 @@ export const FAMILY = defineFamily(
         types: ['dark'],
         base: {
           hp: 77,
-          atk: 110,
+          atk: 111,
           def: 60,
-          spa: 56,
+          spa: 55,
           spd: 56,
           spe: 59,
         },

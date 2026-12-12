@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'blarecalf',
       root: 'blarecalf',
-      forms: ['blarecalf', 'blarehorn'],
+      forms: ['blarecalf', 'blarebell', 'blarehorn'],
       homeRegion: 'fjord',
       branching: false,
     },
@@ -32,12 +32,12 @@ export const FAMILY = defineFamily(
         name: 'Blarecalf',
         types: ['water'],
         base: {
-          hp: 75,
+          hp: 76,
           atk: 64,
-          def: 48,
-          spa: 50,
+          def: 47,
+          spa: 46,
           spd: 60,
-          spe: 48,
+          spe: 47,
         },
         anatomy: ['fins', 'jaws', 'tail', 'claws'],
         captureResistance: 30,
@@ -249,27 +249,260 @@ export const FAMILY = defineFamily(
         teachable: ['bite', 'contact', 'guard', 'heal', 'sound', 'weather'],
         evolutions: [
           {
-            to: 'blarehorn',
-            ep: 160,
+            to: 'blarebell',
+            ep: 100,
             conditions: [],
           },
         ],
         obtain: ['wild'],
       },
       {
+        id: 'blarebell',
+        index: 1230,
+        familyId: 'blarecalf',
+        stage: 2,
+        final: false,
+        name: 'Blaringong',
+        types: ['water'],
+        base: {
+          hp: 94,
+          atk: 80,
+          def: 59,
+          spa: 58,
+          spd: 75,
+          spe: 59,
+        },
+        anatomy: ['fins', 'jaws', 'tail', 'claws'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['tidecaller', 'marathoner', 'medic'],
+        talentExtras: [
+          {
+            id: 'blarecalf-family-grit',
+            name: 'Blarecalf Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'blarecalf-family-focus',
+            name: 'Blarecalf Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'water',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'tide-pull',
+          },
+          {
+            level: 1,
+            moveId: 'frost-nip',
+          },
+          {
+            level: 1,
+            moveId: 'spray-shot',
+          },
+          {
+            level: 5,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 9,
+            moveId: 'biting-chill',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'current-ram',
+          },
+          {
+            level: 23,
+            moveId: 'undertow',
+          },
+          {
+            level: 29,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 35,
+            moveId: 'quick-step',
+          },
+          {
+            level: 42,
+            moveId: 'glacier-glide',
+          },
+          {
+            level: 50,
+            moveId: 'rain-chant',
+          },
+          {
+            level: 58,
+            moveId: 'breaker-slam',
+          },
+          {
+            level: 67,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 77,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 88,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 100,
+            moveId: 'fin-blade',
+          },
+          {
+            level: 113,
+            moveId: 'deluge-beam',
+          },
+          {
+            level: 127,
+            moveId: 'ambush-maul',
+          },
+          {
+            level: 142,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 158,
+            moveId: 'frost-lance',
+          },
+          {
+            level: 175,
+            moveId: 'frost-armour',
+          },
+          {
+            level: 193,
+            moveId: 'tidal-mend',
+          },
+          {
+            level: 212,
+            moveId: 'riptide-rush',
+          },
+          {
+            level: 232,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 253,
+            moveId: 'crystal-ward',
+          },
+          {
+            level: 275,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 298,
+            moveId: 'maelstrom-crush',
+          },
+          {
+            level: 322,
+            moveId: 'abyss-geyser',
+          },
+          {
+            level: 347,
+            moveId: 'glacier-drop',
+          },
+          {
+            level: 373,
+            moveId: 'titan-press',
+          },
+          {
+            level: 400,
+            moveId: 'midnight-requiem',
+          },
+          {
+            level: 430,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 460,
+            moveId: 'grand-clamour',
+          },
+        ],
+        movePlan: [
+          'tide-pull',
+          'frost-nip',
+          'spray-shot',
+          'shoulder-bump',
+          'biting-chill',
+          'stare-down',
+          'current-ram',
+          'undertow',
+          'cheap-shot',
+          'quick-step',
+          'glacier-glide',
+          'rain-chant',
+          'breaker-slam',
+          'steady-breath',
+          'gloom-pulse',
+          'rolling-charge',
+          'fin-blade',
+          'deluge-beam',
+          'ambush-maul',
+          'crushing-hug',
+          'frost-lance',
+          'frost-armour',
+          'tidal-mend',
+          'riptide-rush',
+          'all-in-rush',
+          'crystal-ward',
+          'bracing-stance',
+          'maelstrom-crush',
+          'abyss-geyser',
+          'glacier-drop',
+          'titan-press',
+          'midnight-requiem',
+          'grim-reckoning',
+          'grand-clamour',
+        ],
+        teachable: ['bite', 'contact', 'guard', 'heal', 'sound', 'weather'],
+        evolutions: [
+          {
+            to: 'blarehorn',
+            ep: 450,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution'],
+      },
+      {
         id: 'blarehorn',
         index: 832,
         familyId: 'blarecalf',
-        stage: 2,
+        stage: 3,
         final: true,
         name: 'Blarehorn',
         types: ['water', 'normal'],
         base: {
-          hp: 113,
-          atk: 92,
+          hp: 115,
+          atk: 93,
           def: 70,
-          spa: 73,
-          spd: 87,
+          spa: 69,
+          spd: 88,
           spe: 70,
         },
         anatomy: ['fins', 'jaws', 'tail', 'claws'],
@@ -492,6 +725,12 @@ export const FAMILY = defineFamily(
         underground: false,
       },
       {
+        formId: 'blarebell',
+        habitats: ['shingle beaches in the fjords', 'cold kelp shallows'],
+        climates: ['cold', 'coast'],
+        underground: false,
+      },
+      {
         formId: 'blarehorn',
         habitats: ['shingle beaches in the fjords', 'cold kelp shallows'],
         climates: ['cold', 'coast'],
@@ -505,6 +744,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   blarecalf:
     'A fjord elephant seal. The pups lie in fat rows on the shingle and wail for milk; the bulls rear up chest-high and inflate a trunk-like nose to bellow across the whole fjord.',
+  blarebell: 'A developing crest and the emerging markings of Blarehorn.',
   blarehorn:
     'Grows into a bull that rears chest-high. In spring a single Blarehorn can be heard on every farm along the fjord.',
 };

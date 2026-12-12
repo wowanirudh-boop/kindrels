@@ -1,134 +1,52 @@
-/** Rival battle: cheeky, bold and syncopated, in G minor at 170. */
 import type { SongDef } from '../../../src/contracts/audio';
-import { BASS, bars, KIT, LEAD, rep, SQUARE, STAB } from '../voices';
-
-/** Syncopated half-bar bass: root, a skipped beat, a push on the fifth. */
-const syn = (root: string, fifth: string) => `${root}:2 r ${root} r ${fifth}:2 ${root}`;
-/** Syncopated half-bar chord stabs. */
-const jab = (chord: string) => `r ${chord} r:2 ${chord} r ${chord}:2`;
-/** A whole bar of each. */
-const syn2 = (root: string, fifth: string) => rep(syn(root, fifth), 2);
-const jab2 = (chord: string) => rep(jab(chord), 2);
-
-const GM = 'Bb3+D4+G4';
-const EB = 'Bb3+Eb4+G4';
-const D = 'A3+D4+F#4';
-const CM = 'C4+Eb4+G4';
-const BB = 'Bb3+D4+F4';
-const AB = 'Ab3+C4+Eb4';
+import { BASS, CHIP, KEYS, KIT, PLUCK } from '../voices';
 
 export const BATTLE_RIVAL: SongDef = {
   id: 'battle-rival',
   title: 'Not You Again!',
-  bpm: 170,
+  bpm: 148,
   beatsPerBar: 4,
   stepsPerBeat: 4,
   voices: {
-    lead: { ...SQUARE, gain: 0.18, vibrato: { rate: 6, depth: 10, delay: 0.15 } },
-    counter: { ...LEAD, gain: 0.11, pan: 0.35 },
-    stabs: { ...STAB, gain: 0.1, pan: -0.3 },
-    bass: { ...BASS, gain: 0.55, env: { a: 0.003, d: 0.06, s: 0.7, r: 0.03 } },
-    drums: { ...KIT, gain: 0.4 },
+    lead: CHIP,
+    harmony: { ...KEYS, gain: 0.085, pan: -0.18 },
+    bass: BASS,
+    drums: KIT,
+    answer: { ...PLUCK, gain: 0.105, pan: 0.21 },
   },
   sections: {
     intro: {
-      lead: bars('D5 r D5 r G5:2 r:2 F#5 G5 r A5 Bb5:4', 'A5 r A5 r D6:2 r:2 C6 Bb5 A5:2 F#5:4'),
-      stabs: bars(jab2(GM), jab2(D)),
-      bass: bars('G1:2 r G2 r:2 G1 G2 r:2 G1:2 D2 F2 F#2:2', 'D2:2 r D3 r:2 D2 D3 r:2 D2:2 C3 A2 F#2:2'),
-      drums: bars('k:2 r s r:2 k k s:2 k:2 s s s:2', 'k:2 r s r:2 k k s:2 s s o:4'),
+      lead: 'D4:2 G4:3 A4 Bb4:2 r:2 A4:2 G4:4 | Eb4:2 G4:3 A4 Bb4:2 A4:4 F#4:4',
+      harmony: 'r:2 G3+D4:4 r:4 Bb3+D4:4 r:2 | Eb4:4 G4:4 D4:6 r:2',
+      bass: 'G2:4 r:2 D3:2 G2:6 r:2 | Eb3:6 r:2 D3:8',
+      drums: 'k:4 r:4 t:4 s:4 | k:4 s:4 r:4 t:4',
     },
     a: {
-      lead: bars(
-        'G5:2 r Bb5 r:2 D6:2 r C6 Bb5:2 A5 G5:3',
-        'r:2 D5 G5 Bb5:3 A5:2 G5 F#5:2 G5:4',
-        'G5:2 r Bb5 r:2 Eb6:2 r D6 C6:2 Bb5 G5:3',
-        'F#5:3 A5:3 D6:2 C6:3 A5:3 F#5:2',
-        'D6:2 r Bb5 r:2 G5:2 r A5 Bb5:2 C6 D6:3',
-        'Eb6:3 D6 C6:2 G5:2 r:2 C6 r Eb6:2 D6:2',
-        'Bb5:2 G5 Bb5 Eb6:4 A5:2 F#5 A5 D6:4',
-        'Bb5 A5 G5:2 r:2 D5 r G5:2 r:6',
-      ),
-      counter: bars('r:16', 'r:16', 'r:16', 'r:16', 'r:16', 'r:16', 'r:16', 'r:10 D6 C6 Bb5 A5 G5:2'),
-      stabs: bars(
-        jab2(GM),
-        jab2(GM),
-        jab2(EB),
-        jab2(D),
-        jab2(GM),
-        jab2(CM),
-        `${jab(EB)} ${jab(D)}`,
-        jab2(GM),
-      ),
-      bass: bars(
-        syn2('G1', 'D2'),
-        syn2('G1', 'D2'),
-        syn2('Eb2', 'Bb2'),
-        syn2('D2', 'A2'),
-        syn2('G1', 'D2'),
-        syn2('C2', 'G2'),
-        `${syn('Eb2', 'Bb2')} ${syn('D2', 'A2')}`,
-        syn2('G1', 'D2'),
-      ),
-      drums: rep('k:2 h s h k h s:2 r h k:2 s h h |', 7).concat(' k:2 h s h k h s:2 s s s s s o:2'),
+      lead: 'G4:2 D4:2 G4:4 Bb4:2 A4:2 G4:4 | F4:4 A4:4 C4:4 r:4 | G4:2 Eb4:2 G4:4 C5:2 Bb4:2 G4:4 | A4:6 F#4:2 r:8 | G4:2 D4:2 G4:4 Bb4:2 C5:2 D5:4 | F4:4 D5:4 Bb4:6 r:2 | C5:2 G4:4 Eb4:2 G4:4 C5:4 | A4:8 r:8',
+      harmony:
+        'r:2 Bb3+D4:4 G3:2 r:2 Bb3+D4:4 Bb3:2 | A3:2 C4:2 F4:4 C4:2 r:2 A3:2 C4:2 | r:2 Bb3+Eb4:4 G3:2 r:2 Bb3+Eb4:4 Bb3:2 | A3+D4+F#4:16 | r:2 Bb3+D4:4 G3:2 r:2 Bb3+D4:4 Bb3:2 | Bb3:2 D4:2 F4:4 D4:2 r:2 Bb3:2 D4:2 | r:2 C4+Eb4:4 G3:2 r:2 C4+Eb4:4 C4:2 | A3+D4+F#4:16',
+      bass: 'G2:2 r:2 D3:2 G2:4 r:2 D3:2 r:2 | F2:2 r:2 C3:2 F2:4 r:2 C3:2 r:2 | Eb2:2 r:2 Bb2:2 Eb2:4 r:2 Bb2:2 r:2 | D3:6 r:10 | G2:2 r:2 D3:2 G2:4 r:2 D3:2 r:2 | Bb2:2 r:2 F3:2 Bb2:4 r:2 F3:2 r:2 | C3:2 r:2 G3:2 C3:4 r:2 G3:2 r:2 | D3:6 r:10',
+      drums:
+        'k:4 s:4 r:2 k:2 t:4 | k:4 s:4 r:2 k:2 t:4 | k:4 s:4 r:2 k:2 t:4 | k:4 r:4 t:2 r:2 s:4 | k:4 s:4 r:2 k:2 t:4 | k:4 s:4 r:2 k:2 t:4 | k:4 s:4 r:2 k:2 t:4 | k:4 r:4 t:2 r:2 s:4',
+      answer: 'r:16 | r:16 | r:16 | r:8 D5:4 A4:2 D4:2 | r:16 | r:16 | r:16 | r:8 D5:4 A4:2 D4:2',
     },
     b: {
-      lead: bars(
-        'C6:3 Eb6:3 G6:6 F6:2 Eb6:2',
-        'D6:3 F#6:3 A6:6 G6:2 F#6:2',
-        'F6:3 D6:3 Bb5:4 C6:2 D6:2 F6:2',
-        'G6:3 Eb6:3 Bb5:10',
-        'r:2 G5 C6 Eb6:2 G5 C6 Eb6:2 G6:2 F6:2 Eb6:2',
-        'r:2 A5 D6 F#6:2 A5 D6 F#6:2 A6:2 G6:2 F#6:2',
-        'G6:3 F6:3 Eb6:2 Bb5:3 G5:3 Bb5:2',
-        'A5:3 F#5:3 D5:2 C6:4 A5:4',
-      ),
-      counter: bars(
-        'Eb5:6 G5:6 r:4',
-        'F#5:6 A5:6 r:4',
-        'D5:6 F5:6 r:4',
-        'Eb5:6 G5:6 r:4',
-        'r:4 C5:4 Eb5:4 G5:4',
-        'r:4 D5:4 F#5:4 A5:4',
-        'Eb5:6 Bb4:6 Eb5:4',
-        'F#5:6 D5:6 F#5:4',
-      ),
-      stabs: bars(jab2(CM), jab2(D), jab2(BB), jab2(EB), jab2(CM), jab2(D), jab2(EB), jab2(D)),
-      bass: bars(
-        syn2('C2', 'G2'),
-        syn2('D2', 'A2'),
-        syn2('Bb1', 'F2'),
-        syn2('Eb2', 'Bb2'),
-        syn2('C2', 'G2'),
-        syn2('D2', 'A2'),
-        syn2('Eb2', 'Bb2'),
-        syn2('D2', 'A2'),
-      ),
-      drums: rep('k:2 h:2 s:2 h k r k s:2 h:2 s h |', 7).concat(' k:2 h:2 s:2 h k r k s s s s o:2'),
-    },
-    c: {
-      lead: bars(
-        'G5 r G5 r Bb5 r G5 r D6 r C6 r Bb5 r A5 r',
-        'Ab5 r Ab5 r C6 r Ab5 r Eb6 r C6 r Ab5 r G5 r',
-        'G5 r G5 r Bb5 r G5 r D6 r Bb5 r G5 r D5 r',
-        'F#5:2 A5:2 C6:2 D6:2 r:2 D6 r D6:4',
-      ),
-      stabs: bars(jab2(GM), jab2(AB), jab2(GM), jab2(D)),
-      bass: bars(syn2('G1', 'D2'), syn2('Ab1', 'Eb2'), syn2('G1', 'D2'), syn2('D2', 'A2')),
-      drums: bars(
-        'k r h r s r h r k r h r s r h h',
-        'k r h r s r h r k r h r s r h h',
-        'k r h r s r h r k r h r s r h h',
-        'k r s r k r s r s s s s s s o:2',
-      ),
+      lead: 'Bb4:6 G4:2 Eb4:4 G4:4 | A4:4 F4:4 C5:4 A4:4 | Bb4:2 A4:2 G4:4 D4:4 Bb4:4 | A4:6 F#4:2 r:8 | F4:4 Bb4:2 A4:4 F4:2 D4:4 | Eb4:4 G4:4 C5:6 Bb4:2 | A4:4 D4:2 F#4:4 A4:2 F#4:4 | G4:10 r:6',
+      harmony:
+        'Bb3+Eb4:8 r:2 G3:2 Bb3:2 r:2 | A3:4 C4:4 F4:6 C4:2 | Bb3+D4:8 r:2 G3:2 Bb3:2 r:2 | A3+D4+F#4:16 | D4+F4:8 r:2 Bb3:2 D4:2 r:2 | G3:4 C4:4 Eb4:6 C4:2 | D4+F#4:8 r:2 A3:2 D4:2 r:2 | G3+Bb3+D4:16',
+      bass: 'Eb2:8 Bb2:4 r:2 Bb2:2 | F2:8 C3:4 r:2 C3:2 | G2:8 D3:4 r:2 D3:2 | D3:6 r:10 | Bb2:8 F3:4 r:2 F3:2 | C3:8 G3:4 r:2 G3:2 | D3:8 A3:4 r:2 A3:2 | G2:6 r:10',
+      drums:
+        'k:6 t:2 r:4 s:4 | k:6 t:2 r:4 s:4 | k:6 t:2 r:4 s:4 | k:4 r:4 t:2 r:2 s:4 | k:6 t:2 r:4 s:4 | k:6 t:2 r:4 s:4 | k:6 t:2 r:4 s:4 | k:4 r:4 t:2 r:2 s:4',
+      answer:
+        'Eb4:6 Bb3:2 G3:6 r:2 | r:16 | r:16 | r:8 D5:4 A4:2 D4:2 | F4:6 D4:2 Bb3:6 r:2 | r:16 | r:16 | r:8 Bb4:4 G4:2 Bb3:2',
     },
   },
-  order: ['intro', 'a', 'b', 'c'],
+  order: ['intro', 'a', 'b'],
   loopFrom: 1,
   meta: {
-    key: 'G minor (D major dominant, a cheeky flat-sixth A-flat in the bridge), 4/4',
-    motif:
-      'A pushed, off-beat G–Bb–D climb that lands early and tumbles back down Bb–A–G, over a bass that skips the second beat; the chorus answers with bold leaps to held high notes.',
+    key: 'G minor, 4/4',
+    motif: 'A cheeky back-and-forth between G and D climbs an extra step each time the rival answers.',
     originality:
-      'Written from scratch for this game: a i–i–VI–V verse built on anticipations and skipped beats, a iv–V–III chorus of wide leaps, and a staccato bridge that sidesteps to the flat sixth. It avoids the fast descending chromatic opening common to the genre; no existing rival theme was used as a model.',
+      'Original Kindrels score. The chip line was written over Gm – F – Eb – D, with a separate keys accompaniment.',
   },
 };

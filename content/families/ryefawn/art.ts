@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   earLeaf,
@@ -223,5 +224,5 @@ const ryeloft = form({
 
 export default {
   provenance: provenance('content/families/ryefawn/brief.ts', 'P12', 1),
-  arts: [ryefawn, ryeloft],
+  arts: growingStages([ryefawn, ryeloft], ['ryebuck', 2, 0.9674, -4, 0, 'm']),
 } satisfies FormArtModule;

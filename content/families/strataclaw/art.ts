@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   dustKick,
@@ -238,5 +239,5 @@ const strataclaw = form({
 
 export default {
   provenance: provenance('content/families/strataclaw/brief.ts', 'art2-d', 1),
-  arts: [strataclaw],
+  arts: growingStages([strataclaw], ['ledgeclaw', 2, 1, -1, 0, 'm'], ['stratapip', 14, 0.9983, -1, 0, 'xs']),
 } satisfies FormArtModule;

@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -254,5 +255,5 @@ const rimeheron = form({
 
 export default {
   provenance: provenance('content/families/rimestilt/brief.ts', batch, 2),
-  arts: [rimestilt, rimeheron],
+  arts: growingStages([rimestilt, rimeheron], ['rimecrane', 0, 0.9922, -5, 0, 'm']),
 } satisfies FormArtModule;

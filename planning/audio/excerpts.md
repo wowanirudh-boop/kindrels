@@ -7,39 +7,39 @@ Chords are joined with `+`. Bars that are all rest are intro bars where only the
 
 ## town-tidewater: "Stilts and Market Boats"
 
-92 bpm, F major (B section leans on D minor), 6/8. Sections: intro (bars 1–2), a (bars 3–8).
+76 bpm, F major, 6/8. Sections: a (bars 1–8).
 
-1. r h.
-2. r h.
-3. F5 q, A5 e, C6 q, A5 e
-4. G5 q., E5 q, C5 e
-5. D5 q, F5 e, A5 q, G5 e
-6. F5 h, r q
-7. Bb5 q, A5 e, G5 q, F5 e
-8. E5 q, G5 e, C6 q.
+1. A4 q, C4 e, F4 q, G4 e
+2. E4 q., G4 q, r e
+3. F4 q, A4 e, D5 q, C5 e
+4. Bb4 q., r q.
+5. A4 q, G4 e, F4 q, C4 e
+6. E4 q, F4 e, A4 q, r e
+7. D4 q, G4 e, Bb4 e, A4 e, G4 e
+8. E4 q., r q.
 
 ## battle-wild: "Rustle in the Grass"
 
-152 bpm, E minor (harmonic minor colour from D#), 4/4. Sections: intro (bars 1–2), a (bars 3–8).
+136 bpm, E minor, 4/4. Sections: intro (bars 1–2), a (bars 3–8).
 
-1. E5 e., E5 e., E5 e, D5 e., D5 e., G5 e
-2. F#5 e., F#5 e., F#5 e, A5 q, B5 q
-3. B4 e, E5 e, G5 e, F#5 s, E5 s, D5 e, E5 e, B4 q
-4. C5 e, E5 e, A5 e, G5 s, F#5 s, E5 q, r q
-5. D5 e, F#5 e, A5 e, B5 s, A5 s, G5 e, F#5 e, D5 q
-6. E5 q., F#5 e, G5 q, B5 q
-7. C6 e, B5 e, A5 e, G5 e, A5 q, E5 q
-8. B5 e, A5 e, G5 e, F#5 e, G5 q, D5 q
+1. r e, B4 s, E5 s, D5 e., B4 s, G4 e, A4 e, B4 q
+2. A4 e., G4 s, F#4 q, r e, B3 e, Eb4 q
+3. E4 e., B4 s, E4 q, r e, G4 e, F#4 e, E4 e
+4. G4 q., E4 e, C4 q, r q
+5. D4 q, A4 e, D4 q, F#4 e, A4 q
+6. B4 q., F#4 e, Eb4 q, r q
+7. E4 q, B4 e, E4 q, G4 e, A4 e, B4 e
+8. D5 q., B4 e, G4 q, r q
 
 ## title: "Eight Horizons"
 
-116 bpm, D major (intro passes through C major), 4/4. Sections: intro (bars 1–4), a (bars 5–8).
+102 bpm, D major, 4/4. Sections: intro (bars 1–4), a (bars 5–8).
 
-1. A4 e., E5 e., D5 e, r h
-2. G4 e., D5 e., C5 e, r h
-3. F#4 e., E5 e., D5 e, r h
-4. A4 e, B4 e, C#5 e, E5 e, G5 q, E5 q
-5. A4 e., F#5 s, E5 q, D5 e, E5 e, B4 q
-6. D5 e., B5 s, A5 q, F#5 q, G5 e, F#5 e
-7. G5 e, A5 e, B5 q, D6 q, B5 q
-8. A5 h, E5 q, C#5 q
+1. r h, A4 q, B4 q
+2. D5 q., C#5 e, B4 q, A4 q
+3. G4 q., A4 e, F#4 q, E4 q
+4. A4 h, r h
+5. F#4 q., E4 e, A4 q, F#4 e, E4 e
+6. C#4 q., D4 e, E4 q, r q
+7. D4 q, F#4 e, A4 e, B4 q., A4 e
+8. G4 h, r h

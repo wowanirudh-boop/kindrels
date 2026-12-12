@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   claws,
@@ -360,5 +361,5 @@ const threndrake = form({
 
 export default {
   provenance: provenance('content/families/threnwhelp/brief.ts', batch, 1),
-  arts: [threnwhelp, threndrake],
+  arts: growingStages([threnwhelp, threndrake], ['threnhowl', 4, 1, 0, 0, 'm']),
 } satisfies FormArtModule;

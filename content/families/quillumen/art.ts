@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -150,5 +151,5 @@ const quillumen = form({
 
 export default {
   provenance: provenance('content/families/quillumen/brief.ts', 'P07', 1),
-  arts: [quillumen],
+  arts: growingStages([quillumen], ['gleamquill', 16, 0.9917, 4, -1, 'm'], ['quillip', 0, 1, -2, -1, 'xs']),
 } satisfies FormArtModule;

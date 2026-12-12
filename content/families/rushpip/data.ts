@@ -33,11 +33,11 @@ export const FAMILY = defineFamily(
         types: ['air'],
         base: {
           hp: 41,
-          atk: 42,
+          atk: 40,
           def: 44,
           spa: 45,
           spd: 46,
-          spe: 94,
+          spe: 96,
         },
         anatomy: ['beak', 'wings', 'legs'],
         captureResistance: 30,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'breaker-slam',
+            moveId: 'bile-spit',
           },
           {
             level: 88,
@@ -167,7 +167,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'skyfall-strike',
+            moveId: 'ancestral-blast',
           },
           {
             level: 232,
@@ -225,7 +225,7 @@ export const FAMILY = defineFamily(
           'gale-slice',
           'favouring-wind',
           'rolling-charge',
-          'breaker-slam',
+          'bile-spit',
           'steady-breath',
           'vortex-lance',
           'talon-dive',
@@ -234,7 +234,7 @@ export const FAMILY = defineFamily(
           'echo-burst',
           'storm-call',
           'gale-call',
-          'skyfall-strike',
+          'ancestral-blast',
           'bracing-stance',
           'riptide-rush',
           'all-in-rush',
@@ -277,11 +277,11 @@ export const FAMILY = defineFamily(
         types: ['air'],
         base: {
           hp: 56,
-          atk: 58,
+          atk: 55,
           def: 60,
-          spa: 66,
+          spa: 67,
           spd: 62,
-          spe: 130,
+          spe: 132,
         },
         anatomy: ['beak', 'wings', 'legs', 'floating'],
         captureResistance: 50,
@@ -375,7 +375,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'breaker-slam',
+            moveId: 'bile-spit',
           },
           {
             level: 88,
@@ -411,7 +411,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'skyfall-strike',
+            moveId: 'ancestral-blast',
           },
           {
             level: 232,
@@ -469,7 +469,7 @@ export const FAMILY = defineFamily(
           'gale-slice',
           'favouring-wind',
           'rolling-charge',
-          'breaker-slam',
+          'bile-spit',
           'steady-breath',
           'vortex-lance',
           'talon-dive',
@@ -478,7 +478,7 @@ export const FAMILY = defineFamily(
           'echo-burst',
           'storm-call',
           'gale-call',
-          'skyfall-strike',
+          'ancestral-blast',
           'bracing-stance',
           'riptide-rush',
           'all-in-rush',
@@ -629,7 +629,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'breaker-slam',
+            moveId: 'bile-spit',
           },
           {
             level: 88,
@@ -665,7 +665,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'skyfall-strike',
+            moveId: 'ancestral-blast',
           },
           {
             level: 232,
@@ -723,7 +723,7 @@ export const FAMILY = defineFamily(
           'gale-slice',
           'favouring-wind',
           'rolling-charge',
-          'breaker-slam',
+          'bile-spit',
           'steady-breath',
           'vortex-lance',
           'talon-dive',
@@ -732,7 +732,7 @@ export const FAMILY = defineFamily(
           'echo-burst',
           'storm-call',
           'gale-call',
-          'skyfall-strike',
+          'ancestral-blast',
           'bracing-stance',
           'riptide-rush',
           'all-in-rush',
@@ -859,11 +859,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'breaker-slam',
+            moveId: 'gale-slice',
           },
           {
             level: 67,
-            moveId: 'gale-slice',
+            moveId: 'breaker-slam',
           },
           {
             level: 77,
@@ -903,7 +903,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'riptide-rush',
+            moveId: 'ancestral-blast',
           },
           {
             level: 232,
@@ -959,8 +959,8 @@ export const FAMILY = defineFamily(
           'hold-fast',
           'cheap-shot',
           'rain-chant',
-          'breaker-slam',
           'gale-slice',
+          'breaker-slam',
           'gloom-pulse',
           'steady-breath',
           'deluge-beam',
@@ -970,7 +970,7 @@ export const FAMILY = defineFamily(
           'vortex-lance',
           'crushing-hug',
           'tidal-mend',
-          'riptide-rush',
+          'ancestral-blast',
           'bracing-stance',
           'dark-scheme',
           'all-in-rush',

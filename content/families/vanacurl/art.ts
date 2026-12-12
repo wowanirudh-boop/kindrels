@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   claws,
@@ -314,5 +315,5 @@ const vanaguard = form({
 
 export default {
   provenance: provenance('content/families/vanacurl/brief.ts', 'art2-d', 2),
-  arts: [vanacurl, vanaguard],
+  arts: growingStages([vanacurl, vanaguard], ['vanaspire', 4, 1, 9, 0, 'm']),
 } satisfies FormArtModule;

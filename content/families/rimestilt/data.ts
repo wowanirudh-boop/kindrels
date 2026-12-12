@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'rimestilt',
       root: 'rimestilt',
-      forms: ['rimestilt', 'rimeheron'],
+      forms: ['rimestilt', 'rimecrane', 'rimeheron'],
       homeRegion: 'terrace',
       branching: false,
     },
@@ -32,12 +32,12 @@ export const FAMILY = defineFamily(
         name: 'Rimestilt',
         types: ['ice'],
         base: {
-          hp: 60,
-          atk: 58,
-          def: 55,
-          spa: 69,
-          spd: 58,
-          spe: 66,
+          hp: 57,
+          atk: 50,
+          def: 51,
+          spa: 66,
+          spd: 54,
+          spe: 62,
         },
         anatomy: ['beak', 'wings', 'legs'],
         captureResistance: 30,
@@ -179,7 +179,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'riptide-rush',
+            moveId: 'ancestral-blast',
           },
           {
             level: 298,
@@ -237,7 +237,240 @@ export const FAMILY = defineFamily(
           'crystal-ward',
           'gale-call',
           'bracing-stance',
-          'riptide-rush',
+          'ancestral-blast',
+          'whiteout',
+          'glacier-drop',
+          'grand-clamour',
+          'abyss-geyser',
+          'jetstream-burst',
+          'titan-press',
+          'tidal-mend',
+        ],
+        teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'hazard', 'powder', 'sound', 'weather'],
+        evolutions: [
+          {
+            to: 'rimecrane',
+            ep: 100,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+      },
+      {
+        id: 'rimecrane',
+        index: 1233,
+        familyId: 'rimestilt',
+        stage: 2,
+        final: false,
+        name: 'Brumecrane',
+        types: ['ice'],
+        base: {
+          hp: 74,
+          atk: 66,
+          def: 67,
+          spa: 86,
+          spd: 71,
+          spe: 82,
+        },
+        anatomy: ['beak', 'wings', 'legs'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['tidecaller', 'arcanist', 'marksman'],
+        talentExtras: [
+          {
+            id: 'rimestilt-family-grit',
+            name: 'Rimestilt Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spa',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'rimestilt-family-focus',
+            name: 'Rimestilt Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'ice',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'biting-chill',
+          },
+          {
+            level: 1,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 1,
+            moveId: 'frost-nip',
+          },
+          {
+            level: 5,
+            moveId: 'stare-down',
+          },
+          {
+            level: 9,
+            moveId: 'spray-shot',
+          },
+          {
+            level: 13,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 18,
+            moveId: 'rime-dart',
+          },
+          {
+            level: 23,
+            moveId: 'glacier-glide',
+          },
+          {
+            level: 29,
+            moveId: 'undertow',
+          },
+          {
+            level: 35,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 42,
+            moveId: 'whistling-wind',
+          },
+          {
+            level: 50,
+            moveId: 'frost-armour',
+          },
+          {
+            level: 58,
+            moveId: 'snow-song',
+          },
+          {
+            level: 67,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 77,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 88,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 100,
+            moveId: 'frost-lance',
+          },
+          {
+            level: 113,
+            moveId: 'deluge-beam',
+          },
+          {
+            level: 127,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 142,
+            moveId: 'vortex-lance',
+          },
+          {
+            level: 158,
+            moveId: 'talon-dive',
+          },
+          {
+            level: 175,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 193,
+            moveId: 'cold-snap',
+          },
+          {
+            level: 212,
+            moveId: 'crystal-ward',
+          },
+          {
+            level: 232,
+            moveId: 'gale-call',
+          },
+          {
+            level: 253,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 275,
+            moveId: 'ancestral-blast',
+          },
+          {
+            level: 298,
+            moveId: 'whiteout',
+          },
+          {
+            level: 322,
+            moveId: 'glacier-drop',
+          },
+          {
+            level: 347,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 373,
+            moveId: 'abyss-geyser',
+          },
+          {
+            level: 400,
+            moveId: 'jetstream-burst',
+          },
+          {
+            level: 430,
+            moveId: 'titan-press',
+          },
+          {
+            level: 460,
+            moveId: 'tidal-mend',
+          },
+        ],
+        movePlan: [
+          'biting-chill',
+          'breeze-cut',
+          'frost-nip',
+          'stare-down',
+          'spray-shot',
+          'shoulder-bump',
+          'rime-dart',
+          'glacier-glide',
+          'undertow',
+          'hold-fast',
+          'whistling-wind',
+          'frost-armour',
+          'snow-song',
+          'gale-slice',
+          'rolling-charge',
+          'steady-breath',
+          'frost-lance',
+          'deluge-beam',
+          'echo-burst',
+          'vortex-lance',
+          'talon-dive',
+          'crushing-hug',
+          'cold-snap',
+          'crystal-ward',
+          'gale-call',
+          'bracing-stance',
+          'ancestral-blast',
           'whiteout',
           'glacier-drop',
           'grand-clamour',
@@ -250,7 +483,7 @@ export const FAMILY = defineFamily(
         evolutions: [
           {
             to: 'rimeheron',
-            ep: 160,
+            ep: 450,
             conditions: [
               {
                 kind: 'catalyst',
@@ -259,23 +492,23 @@ export const FAMILY = defineFamily(
             ],
           },
         ],
-        obtain: ['wild'],
+        obtain: ['evolution'],
       },
       {
         id: 'rimeheron',
         index: 841,
         familyId: 'rimestilt',
-        stage: 2,
+        stage: 3,
         final: true,
         name: 'Rimeheron',
         types: ['ice', 'air'],
         base: {
-          hp: 85,
-          atk: 81,
+          hp: 86,
+          atk: 77,
           def: 78,
-          spa: 98,
+          spa: 99,
           spd: 81,
-          spe: 103,
+          spe: 105,
         },
         anatomy: ['beak', 'wings', 'legs'],
         captureResistance: 65,
@@ -509,6 +742,12 @@ export const FAMILY = defineFamily(
         underground: false,
       },
       {
+        formId: 'rimecrane',
+        habitats: ['flooded rice terraces in winter', 'reed beds below the high pass'],
+        climates: ['cold', 'plains'],
+        underground: false,
+      },
+      {
         formId: 'rimeheron',
         habitats: ['flooded rice terraces in winter', 'reed beds below the high pass'],
         climates: ['cold', 'plains'],
@@ -522,6 +761,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   rimestilt:
     'A snow heron of the terrace paddies. It fishes in water so cold that frost grows on its plumes; each crest and back plume ends in a hexagonal frost facet.',
+  rimecrane: 'A developing crest and the emerging markings of Rimeheron.',
   rimeheron:
     'The body levels out and it stalks on longer stilts with its neck thrust forward and its bill aimed at the water. Terrace farmers flood a paddy before the first frost; when a Rimestilt stands in it, the ice is thick enough by morning.',
 };

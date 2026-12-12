@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ca, el, form, limb, ln, lw, mk, motion, pa, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'phosella';
@@ -280,5 +281,5 @@ const phosmander = form({
 
 export default {
   provenance: provenance('content/families/phosella/brief.ts', 'P11', 1),
-  arts: [phosella, phosmander],
+  arts: growingStages([phosella, phosmander], ['phosglow', 0, 1, -2, 0, 'm']),
 } satisfies FormArtModule;

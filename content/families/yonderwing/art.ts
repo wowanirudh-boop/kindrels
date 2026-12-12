@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -195,5 +196,9 @@ const yonderwing = form({
 
 export default {
   provenance: provenance('content/families/yonderwing/brief.ts', 'p15', 1),
-  arts: [yonderwing],
+  arts: growingStages(
+    [yonderwing],
+    ['farplume', 19, 0.988, -14, 1, 'm'],
+    ['yondlet', 17, 0.9966, -5, 1, 'xs'],
+  ),
 } satisfies FormArtModule;

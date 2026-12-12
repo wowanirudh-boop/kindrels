@@ -15,6 +15,7 @@ import type { FamilyHabitatBrief } from '../../../../src/contracts/form';
 import type { FormId } from '../../../../src/contracts/ids';
 import type { Climate } from '../../../../src/contracts/world';
 import { checkHabitatForms, type FormFacts } from '../../../../src/engine/world/validate';
+import { regionPack } from '../../../../src/game/campaign/regions';
 import { CATALOG_FORMS, form, planCatalogsById, REGION_ID } from './fixture';
 
 const familyData = import.meta.glob<{ FAMILY: { entries: { habitats?: FamilyHabitatBrief[] }[] } }>(
@@ -26,7 +27,12 @@ for (const m of Object.values(familyData))
   for (const h of m.FAMILY.entries[0]?.habitats ?? []) BRIEF_CLIMATES.set(h.formId, h.climates);
 
 const FACTS = new Map<FormId, FormFacts>([...CONTENT.forms].map(([id, f]) => [id, { types: f.types }]));
-const WILD_FORMS = new Set(SKY_SHELF_HABITATS.flatMap((h) => h.slots.map((s) => s.formId)));
+const WILD_FORMS = new Set([
+  ...SKY_SHELF_HABITATS.flatMap((h) => h.slots.map((s) => s.formId)),
+  ...(regionPack(REGION_ID)?.habitats ?? []).flatMap((h) =>
+    h.slots.filter((s) => s.chancePerMille !== undefined).map((s) => s.formId),
+  ),
+]);
 
 describe('Sky Shelf catalog', () => {
   it('is the plan’s Sky Shelf catalog, slot for slot', () => {
@@ -110,6 +116,6 @@ describe('Sky Shelf wild tables', () => {
       else if (f.obtain.includes('evolution') && obtainable.has(id)) report.evolution++;
       else report.missing.push(`${id} (${f.obtain.join(', ')})`);
     }
-    expect(report).toEqual({ wild: 85, evolution: 110, legendary: 5, missing: [] });
+    expect(report).toEqual({ wild: 95, evolution: 181, legendary: 5, missing: [] });
   });
 });

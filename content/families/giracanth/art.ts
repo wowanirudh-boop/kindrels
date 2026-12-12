@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -196,5 +197,5 @@ const giracanth = form({
 
 export default {
   provenance: provenance('content/families/giracanth/brief.ts', 'P05', 1),
-  arts: [giracanth],
+  arts: growingStages([giracanth], ['spirethorn', 16, 1, -1, 0, 'm'], ['giraspur', 0, 1.0324, -3, 0, 'xs']),
 } satisfies FormArtModule;

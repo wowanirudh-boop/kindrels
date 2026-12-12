@@ -1,4 +1,5 @@
 import type { FormArtModule, MarkingSpec, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -265,5 +266,5 @@ const fernspire = form({
 
 export default {
   provenance: provenance('content/families/fernokap/brief.ts', 'pilot-b', 1),
-  arts: [fernokap, fernspire],
+  arts: growingStages([fernokap, fernspire], ['fernstride', 16, 1, -12, 0, 'm']),
 } satisfies FormArtModule;

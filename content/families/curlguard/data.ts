@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'curlguard',
       root: 'curlguard',
-      forms: ['curlguard', 'platefist'],
+      forms: ['curlguard', 'curlplate', 'platefist'],
       homeRegion: 'iron-capital',
       branching: false,
     },
@@ -33,11 +33,11 @@ export const FAMILY = defineFamily(
         types: ['fighting', 'metal'],
         base: {
           hp: 42,
-          atk: 98,
-          def: 72,
-          spa: 57,
-          spd: 46,
-          spe: 46,
+          atk: 97,
+          def: 70,
+          spa: 41,
+          spd: 45,
+          spe: 45,
         },
         anatomy: ['hands', 'legs', 'tail', 'claws'],
         captureResistance: 30,
@@ -264,28 +264,261 @@ export const FAMILY = defineFamily(
         teachable: ['charge', 'contact', 'guard', 'hazard'],
         evolutions: [
           {
-            to: 'platefist',
-            ep: 160,
+            to: 'curlplate',
+            ep: 100,
             conditions: [],
           },
         ],
         obtain: ['wild'],
       },
       {
+        id: 'curlplate',
+        index: 1224,
+        familyId: 'curlguard',
+        stage: 2,
+        final: false,
+        name: 'Curlplate',
+        types: ['fighting', 'metal'],
+        base: {
+          hp: 54,
+          atk: 126,
+          def: 90,
+          spa: 53,
+          spd: 59,
+          spe: 59,
+        },
+        anatomy: ['hands', 'legs', 'tail', 'claws'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['ironfist', 'stormcaller', 'bruiser'],
+        talentExtras: [
+          {
+            id: 'curlguard-family-grit',
+            name: 'Curlguard Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'curlguard-family-focus',
+            name: 'Curlguard Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'fighting',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'rivet-tap',
+          },
+          {
+            level: 1,
+            moveId: 'kindle',
+          },
+          {
+            level: 1,
+            moveId: 'snap-jab',
+          },
+          {
+            level: 5,
+            moveId: 'stare-down',
+          },
+          {
+            level: 9,
+            moveId: 'cinder-flick',
+          },
+          {
+            level: 13,
+            moveId: 'battle-cry',
+          },
+          {
+            level: 18,
+            moveId: 'gear-grind',
+          },
+          {
+            level: 23,
+            moveId: 'quick-step',
+          },
+          {
+            level: 29,
+            moveId: 'chime-pulse',
+          },
+          {
+            level: 35,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 42,
+            moveId: 'sweep-kick',
+          },
+          {
+            level: 50,
+            moveId: 'iron-stance',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 77,
+            moveId: 'alloy-lash',
+          },
+          {
+            level: 88,
+            moveId: 'plate-up',
+          },
+          {
+            level: 100,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 113,
+            moveId: 'magnetic-lance',
+          },
+          {
+            level: 127,
+            moveId: 'ambush-maul',
+          },
+          {
+            level: 142,
+            moveId: 'forge-hammer',
+          },
+          {
+            level: 158,
+            moveId: 'furnace-breath',
+          },
+          {
+            level: 175,
+            moveId: 'grapple-throw',
+          },
+          {
+            level: 193,
+            moveId: 'bulwark-plating',
+          },
+          {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'mountain-breaker',
+          },
+          {
+            level: 253,
+            moveId: 'dark-scheme',
+          },
+          {
+            level: 275,
+            moveId: 'piston-drive',
+          },
+          {
+            level: 298,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 322,
+            moveId: 'anvil-drop',
+          },
+          {
+            level: 347,
+            moveId: 'coilgun-blast',
+          },
+          {
+            level: 373,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 400,
+            moveId: 'second-wind',
+          },
+          {
+            level: 430,
+            moveId: 'titan-press',
+          },
+          {
+            level: 460,
+            moveId: 'vanguard-smash',
+          },
+        ],
+        movePlan: [
+          'rivet-tap',
+          'kindle',
+          'snap-jab',
+          'stare-down',
+          'cinder-flick',
+          'battle-cry',
+          'gear-grind',
+          'quick-step',
+          'chime-pulse',
+          'cheap-shot',
+          'sweep-kick',
+          'iron-stance',
+          'rolling-charge',
+          'gloom-pulse',
+          'alloy-lash',
+          'plate-up',
+          'crushing-hug',
+          'magnetic-lance',
+          'ambush-maul',
+          'forge-hammer',
+          'furnace-breath',
+          'grapple-throw',
+          'bulwark-plating',
+          'bracing-stance',
+          'mountain-breaker',
+          'dark-scheme',
+          'piston-drive',
+          'grand-clamour',
+          'anvil-drop',
+          'coilgun-blast',
+          'grim-reckoning',
+          'second-wind',
+          'titan-press',
+          'vanguard-smash',
+        ],
+        teachable: ['charge', 'contact', 'guard', 'hazard'],
+        evolutions: [
+          {
+            to: 'platefist',
+            ep: 450,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution'],
+      },
+      {
         id: 'platefist',
         index: 804,
         familyId: 'curlguard',
-        stage: 2,
+        stage: 3,
         final: true,
         name: 'Platefist',
         types: ['fighting', 'metal'],
         base: {
-          hp: 61,
-          atk: 141,
-          def: 103,
-          spa: 83,
-          spd: 66,
-          spe: 67,
+          hp: 64,
+          atk: 149,
+          def: 106,
+          spa: 63,
+          spd: 69,
+          spe: 70,
         },
         anatomy: ['hands', 'legs', 'tail', 'claws'],
         captureResistance: 65,
@@ -522,6 +755,12 @@ export const FAMILY = defineFamily(
         underground: false,
       },
       {
+        formId: 'curlplate',
+        habitats: ['foundry yards', 'freight docks'],
+        climates: ['plains'],
+        underground: false,
+      },
+      {
         formId: 'platefist',
         habitats: ['foundry yards', 'freight docks'],
         climates: ['plains'],
@@ -535,6 +774,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   curlguard:
     'A pangolin dockworker whose scales are forged plates; it starts as a guarded ball and grows into a brawler.',
+  curlplate: 'A developing crest and the emerging markings of Platefist.',
   platefist:
     'Stands upright on two legs with a plated barrel chest. Dock crews leave a crate out for a Curlguard; by morning it has been carried to the right ship.',
 };

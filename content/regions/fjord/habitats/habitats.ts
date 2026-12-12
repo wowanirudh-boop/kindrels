@@ -113,7 +113,7 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
       slot('rheokit', 12, L.kelp, { ...uncommon, ...STORM }), // electric/dragon: storm season
       slot('kvalfin', 6, L.kelp, rare), // dragon/water: fjords
       // v0.77: a never-evolving final form, moved from the strand tide pools to after the second hall.
-      slot('aurapuff', 20, L.kelp, uncommon), // light: sun on the open sound
+      slot('auraflit', 20, L.kelp, uncommon), // light: sun on the open sound
     ],
   },
   {
@@ -141,7 +141,7 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
       slot('kirkskate', 35, L.islet), // ghost: the drowned church
       slot('inkwisp', 30, L.islet), // ghost: sea mist
       slot('lithgaze', 15, L.islet, uncommon), // rock/psychic: old stones
-      slot('limbopus', 8, L.islet, { ...rare, ...NIGHT }), // ghost: still depths at night
+      slot('limblet', 8, L.islet, { ...rare, ...NIGHT }), // ghost: still depths at night
     ],
   },
   // ---- Coast: Cliff Walk
@@ -155,8 +155,8 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     slots: [
       slot('lomskitter', 30, L.cliffs), // air/normal: sea-stack ledges
       slot('firnfinch', 25, L.cliffs), // ice/air: sea cliffs
-      slot('lichenback', 15, L.cliffs, uncommon), // rock/grass: thrift-covered cliffs
-      slot('leewing', 15, L.cliffs, uncommon), // air: the lee of the cliffs
+      slot('mosspeck', 15, L.cliffs, uncommon), // rock/grass: thrift-covered cliffs
+      slot('leepuff', 15, L.cliffs, uncommon), // air: the lee of the cliffs
       slot('eiderpuff', 15, L.cliffs, uncommon), // ice/air: cold surf
       slot('rheokit', 8, L.cliffs, { ...rare, ...STORM }), // electric/dragon: storm ledges
     ],
@@ -251,7 +251,7 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
       slot('zincoil', 40, L.mine), // bug/metal
       slot('chasmole', 30, L.mine), // psychic/dark: peat banks
       slot('kuprapede', 30, L.mine), // terra: the old copper mine
-      slot('asterfist', 8, L.mine, rare), // fighting/astra
+      slot('asterbud', 8, L.mine, rare), // fighting/astra
     ],
   },
   {
@@ -264,7 +264,7 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     slots: [
       slot('jotquoll', 45, L.mine), // astra/terra: burrows
       slot('zincoil', 20, L.mine, uncommon), // bug/metal
-      slot('asterfist', 8, L.mine, rare), // fighting/astra
+      slot('asterbud', 8, L.mine, rare), // fighting/astra
     ],
   },
   // ---- Forest: Pine Isles
@@ -277,17 +277,17 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
     method: 'walk',
     slots: [
       // v0.77: a never-evolving final form, moved from the moor peat to after the second hall.
-      slot('ridgetusk', 15, L.pine, uncommon), // terra/fighting: root wallows under the pines
+      slot('ridgepig', 15, L.pine, uncommon), // terra/fighting: root wallows under the pines
       slot('leerpine', 30, L.pine), // normal/dark: pine islets
       slot('knotnymph', 25, L.pine), // grass/bug: pine islands
       slot('logcub', 25, L.pine), // fire/normal: pine woods
-      slot('fifecada', 20, L.pine), // bug: birch woods
+      slot('fifepip', 20, L.pine), // bug: birch woods
       slot('charlug', 15, L.pine, uncommon), // normal/fire: charcoal clearings
       slot('zirbud', 15, L.pine, uncommon), // ice/grass: pine slopes
-      slot('lyngdrone', 12, L.pine, uncommon), // bug
+      slot('lynglet', 12, L.pine, uncommon), // bug
       slot('jinxnip', 12, L.pine, { ...uncommon, ...NIGHT }), // ghost: dead-wood hollows
       slot('riftspin', 6, L.pine, rare), // electric/rock
-      slot('lockantler', 5, L.pine, rare), // metal: birch forests
+      slot('lockcalf', 5, L.pine, rare), // metal: birch forests
     ],
   },
   {
@@ -323,8 +323,8 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
       slot('twillow', 15, L.glacier, uncommon), // air: ice ledges
       slot('tizzfly', 12, L.glacier, uncommon), // air/bug: marsh edges
       slot('lullmoth', 10, L.glacier, { ...uncommon, ...NIGHT }), // air/psychic: clear nights
-      slot('leycoil', 6, L.glacier, rare), // electric: spoil heaps above the fjord
-      slot('lindhelm', 4, L.glacier, rare), // dragon/metal
+      slot('leydot', 6, L.glacier, rare), // electric: spoil heaps above the fjord
+      slot('lindlet', 4, L.glacier, rare), // dragon/metal
     ],
   },
   {
@@ -355,7 +355,7 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
       slot('kolskink', 25, L.vents), // terra: geothermal vents at Steamholt
       slot('oasthatch', 15, L.vents, uncommon), // fire
       slot('hailcub', 15, L.vents, uncommon), // rock/astra
-      slot('lodestride', 5, L.vents, rare), // metal/astra: upland craters
+      slot('lodeling', 5, L.vents, rare), // metal/astra: upland craters
     ],
   },
   {
@@ -370,7 +370,7 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
       slot('kettoad', 25, L.ventSlope), // fire: geothermal vents
       slot('oasthatch', 20, L.ventSlope, uncommon), // fire
       slot('kolskink', 15, L.ventSlope, uncommon), // terra
-      slot('lodestride', 5, L.ventSlope, rare), // metal/astra: upland craters
+      slot('lodeling', 5, L.ventSlope, rare), // metal/astra: upland craters
     ],
   },
   {
@@ -415,7 +415,7 @@ export const FJORD_HABITATS: readonly HabitatDef[] = [
       slot('lycespin', 15, L.gully), // bug
       slot('jadebud', 15, L.gully, { ...uncommon, ...NIGHT }), // light/grass: night dunes
       slot('jagscale', 15, L.gully, uncommon), // metal/rock: canyon walls
-      slot('thrasaur', 5, L.gully, rare), // dragon
+      slot('thrashlet', 5, L.gully, rare), // dragon
     ],
   },
 ];

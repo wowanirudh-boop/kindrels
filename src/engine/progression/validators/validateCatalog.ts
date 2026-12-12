@@ -21,8 +21,8 @@ export interface ValidateCatalogOptions {
 export function validateCatalog(db: CatalogView, options: ValidateCatalogOptions): CatalogIssue[] {
   return [
     ...validateCatalogCounts(db, options.rules, options.outside ? { outside: options.outside } : {}),
-    ...validateEvolutionGraph(db),
-    ...validateStatTotals(db),
+    ...validateEvolutionGraph(db, options.rules.threeStageProgression),
+    ...validateStatTotals(db, options.rules.threeStageProgression),
     ...validateObtainability(db, options.sources ?? []),
     ...(options.learnsets === false ? [] : validateLearnsets(db)),
   ];

@@ -26,8 +26,11 @@ export const CATALOG_ISSUE_CODES = [
   'family-mismatch',
   'root-mismatch',
   'orphan-form',
+  'legendary-lineage-mismatch',
+  'legendary-obtain-mismatch',
   // Base stats.
   'stat-out-of-range',
+  'attack-not-specialised',
   'total-out-of-band',
   'evolution-total-gain',
   // Obtainability.

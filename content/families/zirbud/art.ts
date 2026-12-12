@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -218,5 +219,5 @@ const zircopine = form({
 
 export default {
   provenance: provenance('content/families/zirbud/brief.ts', 'p16', 1),
-  arts: [zirbud, zircopine],
+  arts: growingStages([zirbud, zircopine], ['zirbloom', 4, 0.9601, -4, -1, 'm']),
 } satisfies FormArtModule;

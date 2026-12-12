@@ -94,7 +94,7 @@ describe('legacyOffset', () => {
     ]);
     const forms = users.flatMap((f) => {
       const s = readFileSync(`${root}/${f}/art.ts`, 'utf8');
-      return [...s.matchAll(/id: '([a-z-]+)',\n\s+legacyOffset: true/g)].map((m) => m[1]);
+      return [...s.matchAll(/id: '([a-z-]+)',\r?\n\s+legacyOffset: true/g)].map((m) => m[1]);
     });
     expect([...forms].sort()).toEqual([...LEGACY_OFFSET_FORMS].sort());
   });

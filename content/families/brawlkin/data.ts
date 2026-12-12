@@ -33,9 +33,9 @@ export const FAMILY = defineFamily(
         types: ['fighting'],
         base: {
           hp: 45,
-          atk: 81,
+          atk: 82,
           def: 75,
-          spa: 40,
+          spa: 39,
           spd: 41,
           spe: 40,
         },
@@ -499,9 +499,9 @@ export const FAMILY = defineFamily(
         types: ['fighting'],
         base: {
           hp: 76,
-          atk: 136,
+          atk: 137,
           def: 126,
-          spa: 68,
+          spa: 67,
           spd: 68,
           spe: 68,
         },

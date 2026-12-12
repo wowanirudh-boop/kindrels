@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -297,5 +298,5 @@ const scaldcrest = form({
 
 export default {
   provenance: provenance('content/families/scaldwade/brief.ts', batch, 2),
-  arts: [scaldwade, scaldcrest],
+  arts: growingStages([scaldwade, scaldcrest], ['scaldstride', 0, 0.8889, 0, 0, 'm']),
 } satisfies FormArtModule;

@@ -1,123 +1,33 @@
-/** Tidewater town: a marimba-like lilt in 6/8 for the stilt towns and floating markets. */
 import type { SongDef } from '../../../src/contracts/audio';
-import { BASS, bars, KIT, MALLET, STAB } from '../voices';
-
-// Off-beat chord pairs in 6/8: the bass takes beats 1 and 2, the chord answers after each.
-const oom = (chord: string) => `r ${chord}:2 r ${chord}:2`;
+import { BASS, KEYS, PLUCK } from '../voices';
 
 export const TOWN_TIDEWATER: SongDef = {
   id: 'town-tidewater',
   title: 'Stilts and Market Boats',
-  bpm: 92,
+  bpm: 76,
   beatsPerBar: 2,
   stepsPerBeat: 3,
-  voices: {
-    lead: { ...MALLET, pan: 0.15 },
-    echo: { ...MALLET, gain: 0.22, pan: -0.35 },
-    chords: { ...STAB, pan: -0.15 },
-    bass: BASS,
-    drums: { ...KIT, gain: 0.28 },
-  },
+  voices: { lead: KEYS, harmony: { ...PLUCK, gain: 0.085, pan: -0.18 }, bass: BASS },
   sections: {
-    intro: {
-      chords: bars(oom('F4+A4+C5'), oom('E4+G4+C5')),
-      bass: bars('F2:3 C3:3', 'C2:3 G2:3'),
-      drums: bars('k h h t h h', 'k h h t h o'),
-    },
     a: {
-      lead: bars(
-        'F5:2 A5 C6:2 A5',
-        'G5:3 E5:2 C5',
-        'D5:2 F5 A5:2 G5',
-        'F5:4 r:2',
-        'Bb5:2 A5 G5:2 F5',
-        'E5:2 G5 C6:3',
-        'A5:2 G5 F5:2 E5',
-        'F5:6',
-      ),
-      echo: bars('r:6', 'r:3 C5:3', 'r:6', 'r:3 A4 C5 D5', 'r:6', 'r:3 G4:3', 'r:6', 'r:3 C5 A4 C5'),
-      chords: bars(
-        oom('F4+A4+C5'),
-        oom('E4+G4+C5'),
-        oom('D4+F4+A4'),
-        oom('F4+A4+C5'),
-        oom('D4+F4+Bb4'),
-        oom('E4+G4+C5'),
-        oom('D4+F4+Bb4'),
-        oom('F4+A4+C5'),
-      ),
-      bass: bars(
-        'F2:3 C3:3',
-        'C2:3 G2:3',
-        'D2:3 A2:3',
-        'F2:3 C3:3',
-        'Bb1:3 F2:3',
-        'C2:3 G2:3',
-        'Bb1:3 C2:3',
-        'F2:3 C2:3',
-      ),
-      drums: bars(
-        'k h h t h h',
-        'k h h t h h',
-        'k h h t h h',
-        'k h h t h o',
-        'k h h t h h',
-        'k h h t h h',
-        'k h h t h h',
-        'k h t t h o',
-      ),
+      lead: 'A4:2 C4 F4:2 G4 | E4:3 G4:2 r | F4:2 A4 D5:2 C5 | Bb4:3 r:3 | A4:2 G4 F4:2 C4 | E4:2 F4 A4:2 r | D4:2 G4 Bb4 A4 G4 | E4:3 r:3',
+      harmony:
+        'r A3 C4 F4:2 C4 | G3 C4 E4:2 C4:2 | r A3 D4 F4:2 D4 | Bb3+D4+F4:6 | r A3 C4 F4:2 C4 | A3 C4 E4:2 C4:2 | r G3 Bb3 D4:2 Bb3 | G3+C4+E4:6',
+      bass: 'F2:2 r C3:2 r | C3:2 r G3:2 r | D3:2 r A3:2 r | Bb2:3 r:3 | F2:2 r C3:2 r | A2:2 r E3:2 r | G2:2 r D3:2 r | C3:3 r:3',
     },
     b: {
-      lead: bars(
-        'D5 E5 F5 A5:3',
-        'G5 F5 E5 C5:3',
-        'Bb4 C5 D5 F5:2 E5',
-        'D5:6',
-        'D5 E5 F5 A5:2 C6',
-        'Bb5:3 A5:2 G5',
-        'A5:2 F5 G5:2 E5',
-        'F5:3 C5:3',
-      ),
-      echo: bars('r:6', 'r:6', 'r:6', 'r:3 F4 A4 D5', 'r:6', 'r:6', 'r:6', 'r:3 A4:3'),
-      chords: bars(
-        oom('D4+F4+A4'),
-        oom('C4+E4+G4'),
-        oom('D4+F4+Bb4'),
-        oom('D4+F4+A4'),
-        oom('D4+F4+A4'),
-        oom('D4+G4+Bb4'),
-        oom('E4+G4+C5'),
-        oom('F4+A4+C5'),
-      ),
-      bass: bars(
-        'D2:3 A2:3',
-        'C2:3 G2:3',
-        'Bb1:3 F2:3',
-        'D2:3 A2:3',
-        'D2:3 F2:3',
-        'G1:3 G2:3',
-        'C2:3 C3:3',
-        'F2:3 C3:3',
-      ),
-      drums: bars(
-        'k h h k h h',
-        'k h h t h h',
-        'k h h k h h',
-        'k h h t t o',
-        'k h h k h h',
-        'k h h t h h',
-        'k h h k h h',
-        'k h t t h o',
-      ),
+      lead: 'D4 F4 Bb4 A4:2 F4 | G4:2 A4 C5:3 | C5:2 A4 E4:2 G4 | F4:3 A4:2 r | G4:2 D4 F4 G4 Bb4 | A4:2 G4 F4:2 D4 | E4 G4 C4 E4:2 G4 | F4:4 r:2',
+      harmony:
+        'r Bb3 D4 F4:2 D4 | G3 C4 E4:2 C4:2 | r A3 C4 E4:2 C4 | A3+D4+F4:6 | r G3 Bb3 D4:2 Bb3 | A3 C4 F4:2 C4:2 | r G3 C4 E4:2 C4 | A3+C4+F4:6',
+      bass: 'Bb2:2 r F3:2 r | C3:2 r G3:2 r | A2:2 r E3:2 r | D3:3 r:3 | G2:2 r D3:2 r | F2:2 r C3:2 r | C3:2 r G3:2 r | F2:3 r:3',
     },
   },
-  order: ['intro', 'a', 'b', 'a'],
-  loopFrom: 1,
+  order: ['a', 'b'],
+  loopFrom: 0,
   meta: {
-    key: 'F major (B section leans on D minor), 6/8',
-    motif:
-      'Rising F–A–C with a step back to A, answered by a falling G–E–C; mallet echoes fill each phrase end.',
+    key: 'F major, 6/8',
+    motif: 'A rocking low C pickup and two short answers trace boats pulling away from the pier.',
     originality:
-      'Written note by note for this game from a plain I–V–vi–I progression in compound time. No existing melody was consulted or adapted; the contour (leap up a third twice, then a stepwise fall) was chosen to sound like swaying boats.',
+      'Original Kindrels score. The keys line was written over F – C – Dm – Bb, with a separate pluck accompaniment.',
   },
 };

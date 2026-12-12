@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'vastmaul',
-      root: 'vastmaul',
-      forms: ['vastmaul'],
+      root: 'vastcub',
+      forms: ['vastcub', 'hammerpaw', 'vastmaul'],
       homeRegion: 'first-wilds',
       branching: false,
     },
     forms: [
       {
-        id: 'vastmaul',
-        index: 380,
+        id: 'vastcub',
+        index: 1087,
         familyId: 'vastmaul',
         stage: 1,
-        final: true,
-        name: 'Vastmaul',
+        final: false,
+        name: 'Vastcub',
         types: ['fighting'],
         base: {
-          hp: 119,
-          atk: 177,
-          def: 92,
-          spa: 88,
-          spd: 87,
-          spe: 75,
+          hp: 62,
+          atk: 94,
+          def: 48,
+          spa: 38,
+          spd: 46,
+          spe: 39,
         },
         anatomy: ['legs', 'tail', 'jaws', 'claws', 'hands'],
-        captureResistance: 90,
-        xpYield: 1.5,
+        captureResistance: 30,
+        xpYield: 0.8,
         talentPaths: ['ironfist', 'bruiser', 'predator'],
         talentExtras: [
           {
             id: 'vastmaul-family-grit',
-            name: 'Vastmaul Grit',
+            name: 'Vastcub Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'vastmaul-family-focus',
-            name: 'Vastmaul Focus',
+            name: 'Vastcub Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,475 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'snap-jab',
+          },
+          {
+            level: 1,
+            moveId: 'dig-in',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'battle-cry',
+          },
+          {
+            level: 9,
+            moveId: 'mud-fling',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'sweep-kick',
+          },
+          {
+            level: 23,
+            moveId: 'inner-force',
+          },
+          {
+            level: 29,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 35,
+            moveId: 'quick-step',
+          },
+          {
+            level: 42,
+            moveId: 'clod-hurl',
+          },
+          {
+            level: 50,
+            moveId: 'iron-stance',
+          },
+          {
+            level: 58,
+            moveId: 'rising-knee',
+          },
+          {
+            level: 67,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 77,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 88,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 100,
+            moveId: 'grapple-throw',
+          },
+          {
+            level: 113,
+            moveId: 'guard-breaker',
+          },
+          {
+            level: 127,
+            moveId: 'bedrock-pulse',
+          },
+          {
+            level: 142,
+            moveId: 'ambush-maul',
+          },
+          {
+            level: 158,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 175,
+            moveId: 'goad',
+          },
+          {
+            level: 193,
+            moveId: 'second-wind',
+          },
+          {
+            level: 212,
+            moveId: 'mountain-breaker',
+          },
+          {
+            level: 232,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 253,
+            moveId: 'dark-scheme',
+          },
+          {
+            level: 275,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 298,
+            moveId: 'vanguard-smash',
+          },
+          {
+            level: 322,
+            moveId: 'spirit-cannon',
+          },
+          {
+            level: 347,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 373,
+            moveId: 'titan-press',
+          },
+          {
+            level: 400,
+            moveId: 'core-eruption',
+          },
+          {
+            level: 430,
+            moveId: 'tectonic-crush',
+          },
+          {
+            level: 460,
+            moveId: 'grand-clamour',
+          },
+        ],
+        movePlan: [
+          'snap-jab',
+          'dig-in',
+          'shoulder-bump',
+          'battle-cry',
+          'mud-fling',
+          'stare-down',
+          'sweep-kick',
+          'inner-force',
+          'cheap-shot',
+          'quick-step',
+          'clod-hurl',
+          'iron-stance',
+          'rising-knee',
+          'steady-breath',
+          'gloom-pulse',
+          'rolling-charge',
+          'grapple-throw',
+          'guard-breaker',
+          'bedrock-pulse',
+          'ambush-maul',
+          'echo-burst',
+          'goad',
+          'second-wind',
+          'mountain-breaker',
+          'all-in-rush',
+          'dark-scheme',
+          'bracing-stance',
+          'vanguard-smash',
+          'spirit-cannon',
+          'grim-reckoning',
+          'titan-press',
+          'core-eruption',
+          'tectonic-crush',
+          'grand-clamour',
+        ],
+        teachable: ['bite', 'charge', 'contact', 'guard', 'sound'],
+        evolutions: [
+          {
+            to: 'hammerpaw',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'hammerpaw',
+        index: 1088,
+        familyId: 'vastmaul',
+        stage: 2,
+        final: false,
+        name: 'Hammerpaw',
+        types: ['fighting'],
+        base: {
+          hp: 87,
+          atk: 131,
+          def: 67,
+          spa: 53,
+          spd: 63,
+          spe: 54,
+        },
+        anatomy: ['legs', 'tail', 'jaws', 'claws', 'hands'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['ironfist', 'bruiser', 'predator'],
+        talentExtras: [
+          {
+            id: 'vastmaul-family-grit',
+            name: 'Vastcub Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'vastmaul-family-focus',
+            name: 'Vastcub Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'fighting',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'snap-jab',
+          },
+          {
+            level: 1,
+            moveId: 'dig-in',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'battle-cry',
+          },
+          {
+            level: 9,
+            moveId: 'mud-fling',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'sweep-kick',
+          },
+          {
+            level: 23,
+            moveId: 'inner-force',
+          },
+          {
+            level: 29,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 35,
+            moveId: 'quick-step',
+          },
+          {
+            level: 42,
+            moveId: 'clod-hurl',
+          },
+          {
+            level: 50,
+            moveId: 'iron-stance',
+          },
+          {
+            level: 58,
+            moveId: 'rising-knee',
+          },
+          {
+            level: 67,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 77,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 88,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 100,
+            moveId: 'grapple-throw',
+          },
+          {
+            level: 113,
+            moveId: 'guard-breaker',
+          },
+          {
+            level: 127,
+            moveId: 'bedrock-pulse',
+          },
+          {
+            level: 142,
+            moveId: 'ambush-maul',
+          },
+          {
+            level: 158,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 175,
+            moveId: 'goad',
+          },
+          {
+            level: 193,
+            moveId: 'second-wind',
+          },
+          {
+            level: 212,
+            moveId: 'mountain-breaker',
+          },
+          {
+            level: 232,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 253,
+            moveId: 'dark-scheme',
+          },
+          {
+            level: 275,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 298,
+            moveId: 'vanguard-smash',
+          },
+          {
+            level: 322,
+            moveId: 'spirit-cannon',
+          },
+          {
+            level: 347,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 373,
+            moveId: 'titan-press',
+          },
+          {
+            level: 400,
+            moveId: 'core-eruption',
+          },
+          {
+            level: 430,
+            moveId: 'tectonic-crush',
+          },
+          {
+            level: 460,
+            moveId: 'grand-clamour',
+          },
+        ],
+        movePlan: [
+          'snap-jab',
+          'dig-in',
+          'shoulder-bump',
+          'battle-cry',
+          'mud-fling',
+          'stare-down',
+          'sweep-kick',
+          'inner-force',
+          'cheap-shot',
+          'quick-step',
+          'clod-hurl',
+          'iron-stance',
+          'rising-knee',
+          'steady-breath',
+          'gloom-pulse',
+          'rolling-charge',
+          'grapple-throw',
+          'guard-breaker',
+          'bedrock-pulse',
+          'ambush-maul',
+          'echo-burst',
+          'goad',
+          'second-wind',
+          'mountain-breaker',
+          'all-in-rush',
+          'dark-scheme',
+          'bracing-stance',
+          'vanguard-smash',
+          'spirit-cannon',
+          'grim-reckoning',
+          'titan-press',
+          'core-eruption',
+          'tectonic-crush',
+          'grand-clamour',
+        ],
+        teachable: ['bite', 'charge', 'contact', 'guard', 'sound'],
+        evolutions: [
+          {
+            to: 'vastmaul',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'vastmaul',
+        index: 380,
+        familyId: 'vastmaul',
+        stage: 3,
+        final: true,
+        name: 'Vastmaul',
+        types: ['fighting'],
+        base: {
+          hp: 121,
+          atk: 181,
+          def: 94,
+          spa: 76,
+          spd: 89,
+          spe: 77,
+        },
+        anatomy: ['legs', 'tail', 'jaws', 'claws', 'hands'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['ironfist', 'bruiser', 'predator'],
+        talentExtras: [
+          {
+            id: 'vastmaul-family-grit',
+            name: 'Vastcub Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'vastmaul-family-focus',
+            name: 'Vastcub Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'fighting',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -247,11 +716,23 @@ export const FAMILY = defineFamily(
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'sound'],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'vastcub',
+        habitats: ['the giant-tree forest', 'the primeval glacier edge'],
+        climates: ['cold', 'forest'],
+        underground: false,
+      },
+      {
+        formId: 'hammerpaw',
+        habitats: ['the giant-tree forest', 'the primeval glacier edge'],
+        climates: ['cold', 'forest'],
+        underground: false,
+      },
       {
         formId: 'vastmaul',
         habitats: ['the giant-tree forest', 'the primeval glacier edge'],
@@ -264,6 +745,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  vastmaul:
+  vastcub:
     'One of the three elders, the elder of strength: a giant ground-sloth titan with shaggy rust-red fur and a massive hunched body, walking on the scarred knuckles of huge forearms that carry three great hooked claws.',
+  hammerpaw: 'A developing crest and the emerging markings of Vastmaul.',
+  vastmaul:
+    'Single legendary form: a hunched ground-sloth titan on huge clawed knuckles. The scars on a Vastmaul knuckle are counted like rings in a tree; the oldest has more than anyone has lived to count.',
 };

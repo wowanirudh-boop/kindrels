@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -269,5 +270,5 @@ const dockrivet = form({
 
 export default {
   provenance: provenance('content/families/dockpinch/brief.ts', 'T23d', 3),
-  arts: [dockpinch, dockrivet],
+  arts: growingStages([dockpinch, dockrivet], ['dockclamp', 18, 0.9338, 3, 1, 'm']),
 } satisfies FormArtModule;

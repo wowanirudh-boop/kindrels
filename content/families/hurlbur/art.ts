@@ -1,4 +1,5 @@
 import type { ArtPiece, FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ci,
   el,
@@ -321,5 +322,5 @@ const hurlbramble = form({
 
 export default {
   provenance: provenance('content/families/hurlbur/brief.ts', 'P06', 1),
-  arts: [hurlbur, hurlbramble],
+  arts: growingStages([hurlbur, hurlbramble], ['hurlspine', 14, 0.9581, -3, -1, 'm']),
 } satisfies FormArtModule;

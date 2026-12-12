@@ -84,7 +84,7 @@ export const STARWELL_HABITATS: readonly HabitatDef[] = [
       slot('hoopcoil', 30, L.dunes), // bug
       slot('jaspling', 20, L.dunes), // dragon
       slot('gloamray', 15, L.dunes, { periods: ['evening', 'night'] }), // ghost
-      slot('jawdash', 5, L.dunes, rare), // bug
+      slot('jawpip', 5, L.dunes, rare), // bug
       slot('hauntmite', 25, L.dunes), // ghost/light
     ],
   },
@@ -113,7 +113,7 @@ export const STARWELL_HABITATS: readonly HabitatDef[] = [
       slot('glaredown', 25, L.saltCrust), // normal/psychic
       slot('gnawchick', 20, L.saltCrust), // normal/poison
       slot('jadebud', 20, L.saltCrust), // light/grass
-      slot('ferrumble', 5, L.saltCrust, rare), // metal
+      slot('ferchip', 5, L.saltCrust, rare), // metal
     ],
   },
   {
@@ -154,7 +154,7 @@ export const STARWELL_HABITATS: readonly HabitatDef[] = [
       slot('humdrom', 30, L.canyonRim), // psychic
       slot('jetwisp', 30, L.canyonRim), // air
       slot('outcrag', 20, L.canyonRim), // fighting/rock
-      slot('thrasaur', 5, L.canyonRim, rare), // dragon
+      slot('thrashlet', 5, L.canyonRim, rare), // dragon
     ],
   },
   {
@@ -199,8 +199,8 @@ export const STARWELL_HABITATS: readonly HabitatDef[] = [
       slot('usnipede', 20, L.steppe), // grass/bug
       slot('cymbolt', 10, L.steppe), // dragon/electric
       slot('threnwhelp', 6, L.steppe, rare), // dragon/ghost
-      slot('hopleaf', 5, L.steppe, rare), // grass/bug
-      slot('tombcarp', 4, L.steppe, { ...rare, periods: ['evening', 'night'] }), // ghost
+      slot('hopseed', 5, L.steppe, rare), // grass/bug
+      slot('tombfry', 4, L.steppe, { ...rare, periods: ['evening', 'night'] }), // ghost
     ],
   },
   {
@@ -215,9 +215,9 @@ export const STARWELL_HABITATS: readonly HabitatDef[] = [
       slot('cloakit', 25, L.steppe), // ghost
       slot('rivglim', 20, L.steppe), // metal/light
       slot('aerofuzz', 20, L.steppe), // bug/air
-      slot('hourshell', 5, L.steppe, rare), // light
-      slot('jemscope', 5, L.steppe, rare), // astra
-      slot('cuspecter', 4, L.steppe, rare), // metal/ghost
+      slot('tickling', 5, L.steppe, rare), // light
+      slot('jemblink', 5, L.steppe, rare), // astra
+      slot('cuspirit', 4, L.steppe, rare), // metal/ghost
     ],
   },
   // ---- Forest
@@ -265,7 +265,7 @@ export const STARWELL_HABITATS: readonly HabitatDef[] = [
       slot('clackpip', 25, L.coast), // metal/astra
       slot('gluedrip', 25, L.coast), // poison/grass
       slot('rheokit', 20, L.coast), // electric/dragon
-      slot('aurapuff', 5, L.coast, rare), // light
+      slot('auraflit', 5, L.coast, rare), // light
     ],
   },
   {
@@ -311,9 +311,9 @@ export const STARWELL_HABITATS: readonly HabitatDef[] = [
       slot('gulpuff', 25, L.ember), // fire/poison
       slot('gusherpup', 20, L.ember), // fire/water
       slot('rusefist', 15, L.ember), // astra/fighting
-      slot('hearthorn', 5, L.ember, rare), // fire
+      slot('heartsprig', 5, L.ember, rare), // fire
       slot('hailcub', 20, L.ember), // rock/astra
-      slot('lodestride', 6, L.ember, rare), // metal/astra
+      slot('lodeling', 6, L.ember, rare), // metal/astra
     ],
   },
   {
@@ -369,10 +369,10 @@ export const STARWELL_HABITATS: readonly HabitatDef[] = [
       slot('crysflit', 25, L.range), // electric/ice
       slot('icequill', 20, L.range), // poison/ice
       slot('jamkit', 15, L.range), // ice/terra
-      slot('irnscute', 5, L.range, rare), // metal/dark
+      slot('irnchip', 5, L.range, rare), // metal/dark
       // Never-evolving finals moved past hall 3 (GDD v0.77 "Early"; track LEADERS-starwell).
-      slot('lockantler', 5, L.range, rare), // metal
-      slot('fifecada', 5, L.range, rare), // bug
+      slot('lockcalf', 5, L.range, rare), // metal
+      slot('fifepip', 5, L.range, rare), // bug
       slot('lurewisp', 30, L.range), // grass/ghost
     ],
   },
@@ -389,9 +389,9 @@ export const STARWELL_HABITATS: readonly HabitatDef[] = [
       slot('fossipinch', 20, L.range), // rock
       slot('aerofuzz', 15, L.range), // bug/air
       slot('twigjab', 25, L.range), // bug/fighting
-      slot('thrasaur', 5, L.range, rare), // dragon
+      slot('thrashlet', 5, L.range, rare), // dragon
       slot('glimbush', 20, L.range), // astra/normal
-      slot('lodestride', 8, L.range, rare), // metal/astra
+      slot('lodeling', 8, L.range, rare), // metal/astra
     ],
   },
   {

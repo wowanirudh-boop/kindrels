@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'puffwick',
       root: 'puffwick',
-      forms: ['puffwick', 'beaconbill'],
+      forms: ['puffwick', 'puffflame', 'beaconbill'],
       homeRegion: 'fjord',
       branching: false,
     },
@@ -33,9 +33,9 @@ export const FAMILY = defineFamily(
         types: ['water'],
         base: {
           hp: 53,
-          atk: 52,
+          atk: 50,
           def: 51,
-          spa: 62,
+          spa: 64,
           spd: 59,
           spe: 62,
         },
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -123,7 +123,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'breaker-slam',
+            moveId: 'bile-spit',
           },
           {
             level: 67,
@@ -155,7 +155,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'guard-breaker',
+            moveId: 'ancestral-blast',
           },
           {
             level: 175,
@@ -215,7 +215,7 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'shoulder-bump',
           'tide-pull',
-          'frost-nip',
+          'breeze-cut',
           'stare-down',
           'undertow',
           'current-ram',
@@ -223,7 +223,7 @@ export const FAMILY = defineFamily(
           'rime-dart',
           'hold-fast',
           'rain-chant',
-          'breaker-slam',
+          'bile-spit',
           'steady-breath',
           'rising-knee',
           'frost-armour',
@@ -231,7 +231,7 @@ export const FAMILY = defineFamily(
           'echo-burst',
           'frost-lance',
           'crushing-hug',
-          'guard-breaker',
+          'ancestral-blast',
           'iron-stance',
           'tidal-mend',
           'riptide-rush',
@@ -246,23 +246,244 @@ export const FAMILY = defineFamily(
           'titan-press',
           'crystal-ward',
         ],
-        teachable: [
-          'beam',
-          'bite',
-          'charge',
-          'contact',
-          'guard',
-          'heal',
-          'interrupt',
-          'powder',
-          'priority',
-          'sound',
-          'weather',
+        teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'heal', 'powder', 'sound', 'weather'],
+        evolutions: [
+          {
+            to: 'puffflame',
+            ep: 100,
+            conditions: [],
+          },
         ],
+        obtain: ['wild'],
+      },
+      {
+        id: 'puffflame',
+        index: 1227,
+        familyId: 'puffwick',
+        stage: 2,
+        final: false,
+        name: 'Puffkindle',
+        types: ['water'],
+        base: {
+          hp: 66,
+          atk: 63,
+          def: 64,
+          spa: 77,
+          spd: 73,
+          spe: 76,
+        },
+        anatomy: ['beak', 'wings', 'legs'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['tidecaller', 'arcanist', 'marksman'],
+        talentExtras: [
+          {
+            id: 'puffwick-family-grit',
+            name: 'Puffwick Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spa',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'puffwick-family-focus',
+            name: 'Puffwick Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'water',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'spray-shot',
+          },
+          {
+            level: 1,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'tide-pull',
+          },
+          {
+            level: 9,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'undertow',
+          },
+          {
+            level: 23,
+            moveId: 'current-ram',
+          },
+          {
+            level: 29,
+            moveId: 'whistling-wind',
+          },
+          {
+            level: 35,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 42,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 50,
+            moveId: 'rain-chant',
+          },
+          {
+            level: 58,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 67,
+            moveId: 'breaker-slam',
+          },
+          {
+            level: 77,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 88,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 100,
+            moveId: 'deluge-beam',
+          },
+          {
+            level: 113,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 127,
+            moveId: 'umbral-wave',
+          },
+          {
+            level: 142,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 158,
+            moveId: 'vortex-lance',
+          },
+          {
+            level: 175,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 193,
+            moveId: 'tidal-mend',
+          },
+          {
+            level: 212,
+            moveId: 'ancestral-blast',
+          },
+          {
+            level: 232,
+            moveId: 'dark-scheme',
+          },
+          {
+            level: 253,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 275,
+            moveId: 'gale-call',
+          },
+          {
+            level: 298,
+            moveId: 'abyss-geyser',
+          },
+          {
+            level: 322,
+            moveId: 'maelstrom-crush',
+          },
+          {
+            level: 347,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 373,
+            moveId: 'jetstream-burst',
+          },
+          {
+            level: 400,
+            moveId: 'midnight-requiem',
+          },
+          {
+            level: 430,
+            moveId: 'titan-press',
+          },
+          {
+            level: 460,
+            moveId: 'grim-reckoning',
+          },
+        ],
+        movePlan: [
+          'spray-shot',
+          'buffeting-wind',
+          'shoulder-bump',
+          'tide-pull',
+          'breeze-cut',
+          'stare-down',
+          'undertow',
+          'current-ram',
+          'whistling-wind',
+          'hold-fast',
+          'cheap-shot',
+          'rain-chant',
+          'gale-slice',
+          'breaker-slam',
+          'gloom-pulse',
+          'steady-breath',
+          'deluge-beam',
+          'echo-burst',
+          'umbral-wave',
+          'crushing-hug',
+          'vortex-lance',
+          'rolling-charge',
+          'tidal-mend',
+          'ancestral-blast',
+          'dark-scheme',
+          'bracing-stance',
+          'gale-call',
+          'abyss-geyser',
+          'maelstrom-crush',
+          'grand-clamour',
+          'jetstream-burst',
+          'midnight-requiem',
+          'titan-press',
+          'grim-reckoning',
+        ],
+        teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'heal', 'powder', 'sound', 'weather'],
         evolutions: [
           {
             to: 'beaconbill',
-            ep: 160,
+            ep: 450,
             conditions: [
               {
                 kind: 'catalyst',
@@ -271,21 +492,21 @@ export const FAMILY = defineFamily(
             ],
           },
         ],
-        obtain: ['wild'],
+        obtain: ['evolution'],
       },
       {
         id: 'beaconbill',
         index: 820,
         familyId: 'puffwick',
-        stage: 2,
+        stage: 3,
         final: true,
         name: 'Beaconbill',
         types: ['water', 'light'],
         base: {
           hp: 82,
-          atk: 81,
+          atk: 79,
           def: 80,
-          spa: 101,
+          spa: 103,
           spd: 95,
           spe: 96,
         },
@@ -509,6 +730,12 @@ export const FAMILY = defineFamily(
         underground: false,
       },
       {
+        formId: 'puffflame',
+        habitats: ['sea cliffs', 'the lighthouse headland'],
+        climates: ['coast'],
+        underground: false,
+      },
+      {
         formId: 'beaconbill',
         habitats: ['sea cliffs', 'the lighthouse headland'],
         climates: ['coast'],
@@ -522,6 +749,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   puffwick:
     'A cliff seabird whose oversized beak is striped like a lighthouse and, at the final stage, glows at dusk.',
+  puffflame: 'A developing crest and the emerging markings of Beaconbill.',
   beaconbill:
     'Stands tall with one wing raised like a signal. Fishers count Beaconbills on the cliffs at dusk; a dark cliff means a storm is coming.',
 };

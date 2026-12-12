@@ -1,4 +1,5 @@
 import type { FormArtModule, PaletteSlot, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -894,5 +895,8 @@ const axodelve = form({
 
 export default {
   provenance: provenance('content/families/axomere/brief.ts', 'p16', 1),
-  arts: [axomere, axotarn, axobrawl, axofen, axoglow, axowraith, axodelve],
+  arts: growingStages(
+    [axomere, axotarn, axobrawl, axofen, axoglow, axowraith, axodelve],
+    ['axowave', 0, 1, -1, 0, 'm'],
+  ),
 } satisfies FormArtModule;

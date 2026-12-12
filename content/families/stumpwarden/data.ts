@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'stumpwarden',
-      root: 'stumpwarden',
-      forms: ['stumpwarden'],
+      root: 'stumpip',
+      forms: ['stumpip', 'groveguard', 'stumpwarden'],
       homeRegion: 'iron-capital',
       branching: false,
     },
     forms: [
       {
-        id: 'stumpwarden',
-        index: 325,
+        id: 'stumpip',
+        index: 1055,
         familyId: 'stumpwarden',
         stage: 1,
-        final: true,
-        name: 'Stumpwarden',
+        final: false,
+        name: 'Stumpip',
         types: ['grass'],
         base: {
-          hp: 118,
-          atk: 123,
-          def: 92,
-          spa: 96,
-          spd: 125,
-          spe: 69,
+          hp: 69,
+          atk: 73,
+          def: 54,
+          spa: 40,
+          spd: 77,
+          spe: 41,
         },
         anatomy: ['legs', 'tail', 'jaws', 'horns', 'roots'],
-        captureResistance: 90,
-        xpYield: 1.5,
+        captureResistance: 30,
+        xpYield: 0.8,
         talentPaths: ['wildgrowth', 'medic', 'hexer'],
         talentExtras: [
           {
             id: 'stumpwarden-family-grit',
-            name: 'Stumpwarden Grit',
+            name: 'Stumpip Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'stumpwarden-family-focus',
-            name: 'Stumpwarden Focus',
+            name: 'Stumpip Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,7 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -98,7 +99,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'leaf-dart',
+            moveId: 'clod-hurl',
           },
           {
             level: 23,
@@ -106,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'leaf-dart',
           },
           {
             level: 35,
@@ -216,9 +217,501 @@ export const FAMILY = defineFamily(
           'sticky-sap',
           'mud-fling',
           'stare-down',
-          'leaf-dart',
-          'sap-sip',
           'clod-hurl',
+          'sap-sip',
+          'leaf-dart',
+          'quick-step',
+          'fade-out',
+          'drowsy-pollen',
+          'rolling-charge',
+          'furrow-charge',
+          'steady-breath',
+          'lingering-dread',
+          'timber-fall',
+          'canopy-beam',
+          'crushing-hug',
+          'fault-line',
+          'wraith-raid',
+          'echo-burst',
+          'wildwood-rite',
+          'verdant-siphon',
+          'tremor-stomp',
+          'all-in-rush',
+          'hollowing-gaze',
+          'ironbark-ram',
+          'forest-fury',
+          'titan-press',
+          'spectre-crash',
+          'tectonic-crush',
+          'grand-clamour',
+          'bracing-stance',
+        ],
+        teachable: [
+          'bite',
+          'charge',
+          'contact',
+          'drain',
+          'guard',
+          'hazard',
+          'heal',
+          'powder',
+          'recoil',
+          'sound',
+          'terrain',
+        ],
+        evolutions: [
+          {
+            to: 'groveguard',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'groveguard',
+        index: 1056,
+        familyId: 'stumpwarden',
+        stage: 2,
+        final: false,
+        name: 'Glenward',
+        types: ['grass'],
+        base: {
+          hp: 96,
+          atk: 100,
+          def: 75,
+          spa: 56,
+          spd: 106,
+          spe: 57,
+        },
+        anatomy: ['legs', 'tail', 'jaws', 'horns', 'roots'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['wildgrowth', 'medic', 'hexer'],
+        talentExtras: [
+          {
+            id: 'stumpwarden-family-grit',
+            name: 'Stumpip Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spd',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'stumpwarden-family-focus',
+            name: 'Stumpip Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'grass',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'thorn-flick',
+          },
+          {
+            level: 1,
+            moveId: 'dig-in',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'sticky-sap',
+          },
+          {
+            level: 9,
+            moveId: 'mud-fling',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'clod-hurl',
+          },
+          {
+            level: 23,
+            moveId: 'sap-sip',
+          },
+          {
+            level: 29,
+            moveId: 'leaf-dart',
+          },
+          {
+            level: 35,
+            moveId: 'quick-step',
+          },
+          {
+            level: 42,
+            moveId: 'fade-out',
+          },
+          {
+            level: 50,
+            moveId: 'drowsy-pollen',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'furrow-charge',
+          },
+          {
+            level: 77,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 88,
+            moveId: 'lingering-dread',
+          },
+          {
+            level: 100,
+            moveId: 'timber-fall',
+          },
+          {
+            level: 113,
+            moveId: 'canopy-beam',
+          },
+          {
+            level: 127,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 142,
+            moveId: 'fault-line',
+          },
+          {
+            level: 158,
+            moveId: 'wraith-raid',
+          },
+          {
+            level: 175,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 193,
+            moveId: 'wildwood-rite',
+          },
+          {
+            level: 212,
+            moveId: 'verdant-siphon',
+          },
+          {
+            level: 232,
+            moveId: 'tremor-stomp',
+          },
+          {
+            level: 253,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 275,
+            moveId: 'hollowing-gaze',
+          },
+          {
+            level: 298,
+            moveId: 'ironbark-ram',
+          },
+          {
+            level: 322,
+            moveId: 'forest-fury',
+          },
+          {
+            level: 347,
+            moveId: 'titan-press',
+          },
+          {
+            level: 373,
+            moveId: 'spectre-crash',
+          },
+          {
+            level: 400,
+            moveId: 'tectonic-crush',
+          },
+          {
+            level: 430,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 460,
+            moveId: 'bracing-stance',
+          },
+        ],
+        movePlan: [
+          'thorn-flick',
+          'dig-in',
+          'shoulder-bump',
+          'sticky-sap',
+          'mud-fling',
+          'stare-down',
+          'clod-hurl',
+          'sap-sip',
+          'leaf-dart',
+          'quick-step',
+          'fade-out',
+          'drowsy-pollen',
+          'rolling-charge',
+          'furrow-charge',
+          'steady-breath',
+          'lingering-dread',
+          'timber-fall',
+          'canopy-beam',
+          'crushing-hug',
+          'fault-line',
+          'wraith-raid',
+          'echo-burst',
+          'wildwood-rite',
+          'verdant-siphon',
+          'tremor-stomp',
+          'all-in-rush',
+          'hollowing-gaze',
+          'ironbark-ram',
+          'forest-fury',
+          'titan-press',
+          'spectre-crash',
+          'tectonic-crush',
+          'grand-clamour',
+          'bracing-stance',
+        ],
+        teachable: [
+          'bite',
+          'charge',
+          'contact',
+          'drain',
+          'guard',
+          'hazard',
+          'heal',
+          'powder',
+          'recoil',
+          'sound',
+          'terrain',
+        ],
+        evolutions: [
+          {
+            to: 'stumpwarden',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'stumpwarden',
+        index: 325,
+        familyId: 'stumpwarden',
+        stage: 3,
+        final: true,
+        name: 'Stumpwarden',
+        types: ['grass'],
+        base: {
+          hp: 122,
+          atk: 127,
+          def: 96,
+          spa: 72,
+          spd: 133,
+          spe: 73,
+        },
+        anatomy: ['legs', 'tail', 'jaws', 'horns', 'roots'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['wildgrowth', 'medic', 'hexer'],
+        talentExtras: [
+          {
+            id: 'stumpwarden-family-grit',
+            name: 'Stumpip Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spd',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'stumpwarden-family-focus',
+            name: 'Stumpip Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'grass',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'thorn-flick',
+          },
+          {
+            level: 1,
+            moveId: 'dig-in',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'sticky-sap',
+          },
+          {
+            level: 9,
+            moveId: 'mud-fling',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'clod-hurl',
+          },
+          {
+            level: 23,
+            moveId: 'sap-sip',
+          },
+          {
+            level: 29,
+            moveId: 'leaf-dart',
+          },
+          {
+            level: 35,
+            moveId: 'quick-step',
+          },
+          {
+            level: 42,
+            moveId: 'fade-out',
+          },
+          {
+            level: 50,
+            moveId: 'drowsy-pollen',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'furrow-charge',
+          },
+          {
+            level: 77,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 88,
+            moveId: 'lingering-dread',
+          },
+          {
+            level: 100,
+            moveId: 'timber-fall',
+          },
+          {
+            level: 113,
+            moveId: 'canopy-beam',
+          },
+          {
+            level: 127,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 142,
+            moveId: 'fault-line',
+          },
+          {
+            level: 158,
+            moveId: 'wraith-raid',
+          },
+          {
+            level: 175,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 193,
+            moveId: 'wildwood-rite',
+          },
+          {
+            level: 212,
+            moveId: 'verdant-siphon',
+          },
+          {
+            level: 232,
+            moveId: 'tremor-stomp',
+          },
+          {
+            level: 253,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 275,
+            moveId: 'hollowing-gaze',
+          },
+          {
+            level: 298,
+            moveId: 'ironbark-ram',
+          },
+          {
+            level: 322,
+            moveId: 'forest-fury',
+          },
+          {
+            level: 347,
+            moveId: 'titan-press',
+          },
+          {
+            level: 373,
+            moveId: 'spectre-crash',
+          },
+          {
+            level: 400,
+            moveId: 'tectonic-crush',
+          },
+          {
+            level: 430,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 460,
+            moveId: 'bracing-stance',
+          },
+        ],
+        movePlan: [
+          'thorn-flick',
+          'dig-in',
+          'shoulder-bump',
+          'sticky-sap',
+          'mud-fling',
+          'stare-down',
+          'clod-hurl',
+          'sap-sip',
+          'leaf-dart',
           'quick-step',
           'fade-out',
           'drowsy-pollen',
@@ -259,11 +752,23 @@ export const FAMILY = defineFamily(
           'terrain',
         ],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'stumpip',
+        habitats: ['logging forest (the oldest clear-cut)', 'northern mountains (tree line)'],
+        climates: ['forest'],
+        underground: false,
+      },
+      {
+        formId: 'groveguard',
+        habitats: ['logging forest (the oldest clear-cut)', 'northern mountains (tree line)'],
+        climates: ['forest'],
+        underground: false,
+      },
       {
         formId: 'stumpwarden',
         habitats: ['logging forest (the oldest clear-cut)', 'northern mountains (tree line)'],
@@ -276,6 +781,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  stumpwarden:
+  stumpip:
     'The spirit of the clear-cut logging forest: an ancient long-necked browser whose back carries a crown of sawn stumps, each sprouting a sapling.',
+  groveguard: 'A developing crest and the emerging markings of Stumpwarden.',
+  stumpwarden:
+    'Single legendary form. Loggers count the rings on its back stumps and leave that many trees standing.',
 };

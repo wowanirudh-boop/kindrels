@@ -18,6 +18,7 @@ import type {
 } from '../../../../src/contracts/ids';
 import type { Provenance } from '../../../../src/contracts/provenance';
 import type {
+  Difficulty,
   PlanArchetype,
   PlanSwitchRule,
   TeamMemberTemplate,
@@ -38,7 +39,9 @@ export const STARWELL_TRAINER_PROVENANCE: Provenance = {
 const REGION = 'starwell' as RegionId;
 
 /** A team member: a family id, optionally `family@form` to pin the form, and a held item. */
-export type MemberSpec = string | { family: string; form?: string; held?: string; offset?: number };
+export type MemberSpec =
+  | string
+  | { family: string; form?: string; held?: string; offset?: number; difficulties?: readonly Difficulty[] };
 
 export function member(spec: MemberSpec): TeamMemberTemplate {
   const s = typeof spec === 'string' ? { family: spec } : spec;
@@ -49,6 +52,7 @@ export function member(spec: MemberSpec): TeamMemberTemplate {
     ...(form !== undefined ? { formOverride: form as FormId } : {}),
     ...(s.held !== undefined ? { heldItem: s.held as ItemId } : {}),
     ...(s.offset !== undefined ? { offset: s.offset } : {}),
+    ...(s.difficulties ? { difficulties: [...s.difficulties] } : {}),
   };
 }
 

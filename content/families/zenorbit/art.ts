@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   claws,
@@ -202,5 +203,5 @@ const zenorbit = form({
 
 export default {
   provenance: provenance('content/families/zenorbit/brief.ts', 'p16', 1),
-  arts: [zenorbit],
+  arts: growingStages([zenorbit], ['orbitail', 4, 0.9958, 17, 0, 's'], ['zenpip', 2, 1, 17, 0, 'xs']),
 } satisfies FormArtModule;

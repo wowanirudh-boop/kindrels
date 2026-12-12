@@ -8,9 +8,11 @@
  * Band positions are the engine's (High Council 0.96–0.99, champion 1.0); story positions put
  * every member at its family's final stage.
  */
-import type { FamilyId, TrainerId } from '../../../../src/contracts/ids';
+import type { FamilyId, FormId, TrainerId } from '../../../../src/contracts/ids';
+import type { TrainerDef } from '../../../../src/contracts/trainer';
 import type { TrainerSpot } from './define';
 import { trainer } from './define';
+import { TIDEWATER_HALL_TRAINERS } from './halls';
 import { TIDEWATER_LEADER_PLANS } from './leader-plans';
 
 export const TIDEWATER_COUNCIL_TRAINERS: readonly TrainerSpot[] = [
@@ -116,12 +118,12 @@ export const TIDEWATER_CHAMPION: TrainerSpot = trainer({
   // (CHAMP v4, `championSpread`); the ace keeps its position.
   archetype: 'delta-exam',
   team: [
-    'brawlkin@fighting-charm:battle-cry,sweep-kick,current-ram,hold-fast',
-    'boughkin@grass-charm:sticky-sap,leaf-dart,sap-sip,battle-cry',
+    'brawlkin@fighting-charm:battle-cry,sweep-kick,snap-jab,hold-fast',
+    'boughkin@grass-charm:sticky-sap,thorn-flick,sap-sip,stare-down',
     'bullfry@water-charm:hold-fast,tide-pull,undertow,current-ram',
-    'bowreed@bug-charm:silk-snare,chitter,hold-fast,rivet-tap',
+    'bowreed@bug-charm:silk-snare,chitter,hold-fast,mandible-nip',
     'brazflit@fire-charm:kindle,chitter,cinder-flick,thought-lance',
-    'bellowpip:battle-cry,stare-down,hold-fast,quick-step',
+    'bellowpip:battle-cry,stare-down,hold-fast,shoulder-bump',
   ],
   intro: 'Every Kindrel on my team was born somewhere in this delta. So, I hear, was yours.',
   defeat: 'The tide has turned. The delta is yours to keep.',
@@ -131,7 +133,20 @@ export const TIDEWATER_CHAMPION: TrainerSpot = trainer({
 export interface ReturningEntrant {
   trainerId: TrainerId;
   tier: 'D' | 'C' | 'B' | 'A' | 'S';
+  trainer?: TrainerDef;
 }
+
+const pask = TIDEWATER_HALL_TRAINERS.find((spot) => spot.def.id === 'tidewater-master-pask')?.def;
+if (!pask) throw new Error('Lantern Market is missing its hall master');
+const paskEntrant: TrainerDef = {
+  ...pask,
+  team: {
+    ...pask.team,
+    members: pask.team.members.map((m) =>
+      m.familyId === 'tanglewisp' ? { ...m, formOverride: 'tanglevolt' as FormId } : m,
+    ),
+  },
+};
 
 const back = (trainerId: string, tier: ReturningEntrant['tier']): ReturningEntrant => ({
   trainerId: trainerId as TrainerId,
@@ -152,7 +167,7 @@ export const TIDEWATER_CHAMPIONSHIP = {
   returning: [
     back('tidewater-master-garrow', 'C'),
     back('tidewater-master-vane', 'B'),
-    back('tidewater-master-pask', 'B'),
+    { ...back('tidewater-master-pask', 'B'), trainer: paskEntrant },
     back('tidewater-master-quayle', 'B'),
     back('tidewater-master-kerrow', 'A'),
     back('tidewater-master-wickett', 'A'),

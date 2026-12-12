@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'quallveil',
-      root: 'quallveil',
-      forms: ['quallveil'],
+      root: 'quallip',
+      forms: ['quallip', 'rainveil', 'quallveil'],
       homeRegion: 'fjord',
       branching: false,
     },
     forms: [
       {
-        id: 'quallveil',
-        index: 163,
+        id: 'quallip',
+        index: 965,
         familyId: 'quallveil',
         stage: 1,
-        final: true,
-        name: 'Quallveil',
+        final: false,
+        name: 'Quallip',
         types: ['poison'],
         base: {
-          hp: 104,
-          atk: 108,
-          def: 98,
-          spa: 107,
-          spd: 121,
-          spe: 82,
+          hp: 60,
+          atk: 62,
+          def: 56,
+          spa: 47,
+          spd: 73,
+          spe: 48,
         },
         anatomy: ['tentacles', 'noLegs', 'floating', 'stinger'],
-        captureResistance: 90,
-        xpYield: 1.5,
+        captureResistance: 30,
+        xpYield: 0.8,
         talentPaths: ['venomist', 'medic', 'hexer'],
         talentExtras: [
           {
             id: 'quallveil-family-grit',
-            name: 'Quallveil Grit',
+            name: 'Quallip Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'quallveil-family-focus',
-            name: 'Quallveil Focus',
+            name: 'Quallip Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,475 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'venom-prick',
+          },
+          {
+            level: 1,
+            moveId: 'silk-snare',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'foul-mist',
+          },
+          {
+            level: 9,
+            moveId: 'spray-shot',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'gall-strike',
+          },
+          {
+            level: 23,
+            moveId: 'bile-spit',
+          },
+          {
+            level: 29,
+            moveId: 'current-ram',
+          },
+          {
+            level: 35,
+            moveId: 'quick-step',
+          },
+          {
+            level: 42,
+            moveId: 'swarm-darts',
+          },
+          {
+            level: 50,
+            moveId: 'venom-dose',
+          },
+          {
+            level: 58,
+            moveId: 'miasma-wave',
+          },
+          {
+            level: 67,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 77,
+            moveId: 'breaker-slam',
+          },
+          {
+            level: 88,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 100,
+            moveId: 'corroding-claw',
+          },
+          {
+            level: 113,
+            moveId: 'blight-pulse',
+          },
+          {
+            level: 127,
+            moveId: 'husk-breaker',
+          },
+          {
+            level: 142,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 158,
+            moveId: 'deluge-beam',
+          },
+          {
+            level: 175,
+            moveId: 'rain-chant',
+          },
+          {
+            level: 193,
+            moveId: 'purge-draught',
+          },
+          {
+            level: 212,
+            moveId: 'rot-crush',
+          },
+          {
+            level: 232,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 253,
+            moveId: 'thread-trap',
+          },
+          {
+            level: 275,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 298,
+            moveId: 'venom-deluge',
+          },
+          {
+            level: 322,
+            moveId: 'hive-onslaught',
+          },
+          {
+            level: 347,
+            moveId: 'titan-press',
+          },
+          {
+            level: 373,
+            moveId: 'maelstrom-crush',
+          },
+          {
+            level: 400,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 430,
+            moveId: 'abyss-geyser',
+          },
+          {
+            level: 460,
+            moveId: 'tidal-mend',
+          },
+        ],
+        movePlan: [
+          'venom-prick',
+          'silk-snare',
+          'shoulder-bump',
+          'foul-mist',
+          'spray-shot',
+          'stare-down',
+          'gall-strike',
+          'bile-spit',
+          'current-ram',
+          'quick-step',
+          'swarm-darts',
+          'venom-dose',
+          'miasma-wave',
+          'rolling-charge',
+          'breaker-slam',
+          'steady-breath',
+          'corroding-claw',
+          'blight-pulse',
+          'husk-breaker',
+          'crushing-hug',
+          'deluge-beam',
+          'rain-chant',
+          'purge-draught',
+          'rot-crush',
+          'all-in-rush',
+          'thread-trap',
+          'bracing-stance',
+          'venom-deluge',
+          'hive-onslaught',
+          'titan-press',
+          'maelstrom-crush',
+          'grand-clamour',
+          'abyss-geyser',
+          'tidal-mend',
+        ],
+        teachable: ['beam', 'contact', 'drain', 'guard', 'hazard', 'powder'],
+        evolutions: [
+          {
+            to: 'rainveil',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'rainveil',
+        index: 966,
+        familyId: 'quallveil',
+        stage: 2,
+        final: false,
+        name: 'Rainveil',
+        types: ['poison'],
+        base: {
+          hp: 80,
+          atk: 84,
+          def: 76,
+          spa: 62,
+          spd: 96,
+          spe: 64,
+        },
+        anatomy: ['tentacles', 'noLegs', 'floating', 'stinger'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['venomist', 'medic', 'hexer'],
+        talentExtras: [
+          {
+            id: 'quallveil-family-grit',
+            name: 'Quallip Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spd',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'quallveil-family-focus',
+            name: 'Quallip Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'poison',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'venom-prick',
+          },
+          {
+            level: 1,
+            moveId: 'silk-snare',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'foul-mist',
+          },
+          {
+            level: 9,
+            moveId: 'spray-shot',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'gall-strike',
+          },
+          {
+            level: 23,
+            moveId: 'bile-spit',
+          },
+          {
+            level: 29,
+            moveId: 'current-ram',
+          },
+          {
+            level: 35,
+            moveId: 'quick-step',
+          },
+          {
+            level: 42,
+            moveId: 'swarm-darts',
+          },
+          {
+            level: 50,
+            moveId: 'venom-dose',
+          },
+          {
+            level: 58,
+            moveId: 'miasma-wave',
+          },
+          {
+            level: 67,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 77,
+            moveId: 'breaker-slam',
+          },
+          {
+            level: 88,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 100,
+            moveId: 'corroding-claw',
+          },
+          {
+            level: 113,
+            moveId: 'blight-pulse',
+          },
+          {
+            level: 127,
+            moveId: 'husk-breaker',
+          },
+          {
+            level: 142,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 158,
+            moveId: 'deluge-beam',
+          },
+          {
+            level: 175,
+            moveId: 'rain-chant',
+          },
+          {
+            level: 193,
+            moveId: 'purge-draught',
+          },
+          {
+            level: 212,
+            moveId: 'rot-crush',
+          },
+          {
+            level: 232,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 253,
+            moveId: 'thread-trap',
+          },
+          {
+            level: 275,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 298,
+            moveId: 'venom-deluge',
+          },
+          {
+            level: 322,
+            moveId: 'hive-onslaught',
+          },
+          {
+            level: 347,
+            moveId: 'titan-press',
+          },
+          {
+            level: 373,
+            moveId: 'maelstrom-crush',
+          },
+          {
+            level: 400,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 430,
+            moveId: 'abyss-geyser',
+          },
+          {
+            level: 460,
+            moveId: 'tidal-mend',
+          },
+        ],
+        movePlan: [
+          'venom-prick',
+          'silk-snare',
+          'shoulder-bump',
+          'foul-mist',
+          'spray-shot',
+          'stare-down',
+          'gall-strike',
+          'bile-spit',
+          'current-ram',
+          'quick-step',
+          'swarm-darts',
+          'venom-dose',
+          'miasma-wave',
+          'rolling-charge',
+          'breaker-slam',
+          'steady-breath',
+          'corroding-claw',
+          'blight-pulse',
+          'husk-breaker',
+          'crushing-hug',
+          'deluge-beam',
+          'rain-chant',
+          'purge-draught',
+          'rot-crush',
+          'all-in-rush',
+          'thread-trap',
+          'bracing-stance',
+          'venom-deluge',
+          'hive-onslaught',
+          'titan-press',
+          'maelstrom-crush',
+          'grand-clamour',
+          'abyss-geyser',
+          'tidal-mend',
+        ],
+        teachable: ['beam', 'contact', 'drain', 'guard', 'hazard', 'powder'],
+        evolutions: [
+          {
+            to: 'quallveil',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'quallveil',
+        index: 163,
+        familyId: 'quallveil',
+        stage: 3,
+        final: true,
+        name: 'Quallveil',
+        types: ['poison'],
+        base: {
+          hp: 108,
+          atk: 112,
+          def: 102,
+          spa: 84,
+          spd: 129,
+          spe: 85,
+        },
+        anatomy: ['tentacles', 'noLegs', 'floating', 'stinger'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['venomist', 'medic', 'hexer'],
+        talentExtras: [
+          {
+            id: 'quallveil-family-grit',
+            name: 'Quallip Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spd',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'quallveil-family-focus',
+            name: 'Quallip Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'poison',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -247,11 +716,23 @@ export const FAMILY = defineFamily(
         ],
         teachable: ['beam', 'contact', 'drain', 'guard', 'hazard', 'powder'],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'quallip',
+        habitats: ['kelp forests', 'fjords', 'Harrowhaven harbour'],
+        climates: ['cold', 'coast', 'forest'],
+        underground: false,
+      },
+      {
+        formId: 'rainveil',
+        habitats: ['kelp forests', 'fjords', 'Harrowhaven harbour'],
+        climates: ['cold', 'coast', 'forest'],
+        underground: false,
+      },
       {
         formId: 'quallveil',
         habitats: ['kelp forests', 'fjords', 'Harrowhaven harbour'],
@@ -264,6 +745,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  quallveil:
+  quallip:
     'The wanderer of the Fjord Isles: a vast drifting jellyfish with a lobed bell, a frilled oral curtain, tiers of stinging tentacles and a crest of floats.',
+  rainveil: 'A developing crest and the emerging markings of Quallveil.',
+  quallveil:
+    'Single form (legendary): the wanderer. Quallveil is never in the same fjord twice. Harbours close their nets the week it drifts by, and the kelp grows twice as tall behind it.',
 };

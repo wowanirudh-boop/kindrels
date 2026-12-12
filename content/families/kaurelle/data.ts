@@ -17,17 +17,485 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'kaurelle',
-      root: 'kaurelle',
-      forms: ['kaurelle'],
+      root: 'kaurlet',
+      forms: ['kaurlet', 'aurachime', 'kaurelle'],
       homeRegion: 'fjord',
       branching: false,
     },
     forms: [
       {
+        id: 'kaurlet',
+        index: 969,
+        familyId: 'kaurelle',
+        stage: 1,
+        final: false,
+        name: 'Kaurflake',
+        types: ['astra', 'psychic'],
+        base: {
+          hp: 44,
+          atk: 41,
+          def: 44,
+          spa: 92,
+          spd: 50,
+          spe: 56,
+        },
+        anatomy: ['wings', 'floating', 'legs'],
+        captureResistance: 30,
+        xpYield: 0.8,
+        talentPaths: ['mindweaver', 'arcanist', 'marksman'],
+        talentExtras: [
+          {
+            id: 'kaurelle-family-grit',
+            name: 'Kaurflake Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spa',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'kaurelle-family-focus',
+            name: 'Kaurflake Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'astra',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'mind-prod',
+          },
+          {
+            level: 1,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'stardust-flick',
+          },
+          {
+            level: 9,
+            moveId: 'dim-thoughts',
+          },
+          {
+            level: 13,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 18,
+            moveId: 'gravity-tug',
+          },
+          {
+            level: 23,
+            moveId: 'quick-step',
+          },
+          {
+            level: 29,
+            moveId: 'read-intent',
+          },
+          {
+            level: 35,
+            moveId: 'thought-lance',
+          },
+          {
+            level: 42,
+            moveId: 'whistling-wind',
+          },
+          {
+            level: 50,
+            moveId: 'calm-focus',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 77,
+            moveId: 'star-alignment',
+          },
+          {
+            level: 88,
+            moveId: 'ecliptic-swing',
+          },
+          {
+            level: 100,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 113,
+            moveId: 'mind-spike',
+          },
+          {
+            level: 127,
+            moveId: 'soul-siphon',
+          },
+          {
+            level: 142,
+            moveId: 'mindfield-weave',
+          },
+          {
+            level: 158,
+            moveId: 'nebula-ray',
+          },
+          {
+            level: 175,
+            moveId: 'talon-dive',
+          },
+          {
+            level: 193,
+            moveId: 'clear-mind',
+          },
+          {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'pulsar-burst',
+          },
+          {
+            level: 253,
+            moveId: 'phantom-surge',
+          },
+          {
+            level: 275,
+            moveId: 'telekinetic-slam',
+          },
+          {
+            level: 298,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 322,
+            moveId: 'mind-tempest',
+          },
+          {
+            level: 347,
+            moveId: 'jetstream-burst',
+          },
+          {
+            level: 373,
+            moveId: 'singularity-crush',
+          },
+          {
+            level: 400,
+            moveId: 'starfall-rite',
+          },
+          {
+            level: 430,
+            moveId: 'wailing-tide',
+          },
+          {
+            level: 460,
+            moveId: 'neural-tide',
+          },
+        ],
+        movePlan: [
+          'mind-prod',
+          'buffeting-wind',
+          'shoulder-bump',
+          'stardust-flick',
+          'dim-thoughts',
+          'breeze-cut',
+          'gravity-tug',
+          'quick-step',
+          'read-intent',
+          'thought-lance',
+          'whistling-wind',
+          'calm-focus',
+          'rolling-charge',
+          'gale-slice',
+          'star-alignment',
+          'ecliptic-swing',
+          'echo-burst',
+          'mind-spike',
+          'soul-siphon',
+          'mindfield-weave',
+          'nebula-ray',
+          'talon-dive',
+          'clear-mind',
+          'bracing-stance',
+          'pulsar-burst',
+          'phantom-surge',
+          'telekinetic-slam',
+          'grand-clamour',
+          'mind-tempest',
+          'jetstream-burst',
+          'singularity-crush',
+          'starfall-rite',
+          'wailing-tide',
+          'neural-tide',
+        ],
+        teachable: ['beam', 'charge', 'contact', 'guard', 'interrupt', 'powder', 'terrain', 'weather'],
+        evolutions: [
+          {
+            to: 'aurachime',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'aurachime',
+        index: 970,
+        familyId: 'kaurelle',
+        stage: 2,
+        final: false,
+        name: 'Icechime',
+        types: ['astra', 'psychic'],
+        base: {
+          hp: 62,
+          atk: 59,
+          def: 62,
+          spa: 131,
+          spd: 71,
+          spe: 80,
+        },
+        anatomy: ['wings', 'floating', 'legs'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['mindweaver', 'arcanist', 'marksman'],
+        talentExtras: [
+          {
+            id: 'kaurelle-family-grit',
+            name: 'Kaurflake Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spa',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'kaurelle-family-focus',
+            name: 'Kaurflake Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'astra',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'mind-prod',
+          },
+          {
+            level: 1,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'stardust-flick',
+          },
+          {
+            level: 9,
+            moveId: 'dim-thoughts',
+          },
+          {
+            level: 13,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 18,
+            moveId: 'gravity-tug',
+          },
+          {
+            level: 23,
+            moveId: 'quick-step',
+          },
+          {
+            level: 29,
+            moveId: 'read-intent',
+          },
+          {
+            level: 35,
+            moveId: 'thought-lance',
+          },
+          {
+            level: 42,
+            moveId: 'whistling-wind',
+          },
+          {
+            level: 50,
+            moveId: 'calm-focus',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 77,
+            moveId: 'star-alignment',
+          },
+          {
+            level: 88,
+            moveId: 'ecliptic-swing',
+          },
+          {
+            level: 100,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 113,
+            moveId: 'mind-spike',
+          },
+          {
+            level: 127,
+            moveId: 'soul-siphon',
+          },
+          {
+            level: 142,
+            moveId: 'mindfield-weave',
+          },
+          {
+            level: 158,
+            moveId: 'nebula-ray',
+          },
+          {
+            level: 175,
+            moveId: 'talon-dive',
+          },
+          {
+            level: 193,
+            moveId: 'clear-mind',
+          },
+          {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'pulsar-burst',
+          },
+          {
+            level: 253,
+            moveId: 'phantom-surge',
+          },
+          {
+            level: 275,
+            moveId: 'telekinetic-slam',
+          },
+          {
+            level: 298,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 322,
+            moveId: 'mind-tempest',
+          },
+          {
+            level: 347,
+            moveId: 'jetstream-burst',
+          },
+          {
+            level: 373,
+            moveId: 'singularity-crush',
+          },
+          {
+            level: 400,
+            moveId: 'starfall-rite',
+          },
+          {
+            level: 430,
+            moveId: 'wailing-tide',
+          },
+          {
+            level: 460,
+            moveId: 'neural-tide',
+          },
+        ],
+        movePlan: [
+          'mind-prod',
+          'buffeting-wind',
+          'shoulder-bump',
+          'stardust-flick',
+          'dim-thoughts',
+          'breeze-cut',
+          'gravity-tug',
+          'quick-step',
+          'read-intent',
+          'thought-lance',
+          'whistling-wind',
+          'calm-focus',
+          'rolling-charge',
+          'gale-slice',
+          'star-alignment',
+          'ecliptic-swing',
+          'echo-burst',
+          'mind-spike',
+          'soul-siphon',
+          'mindfield-weave',
+          'nebula-ray',
+          'talon-dive',
+          'clear-mind',
+          'bracing-stance',
+          'pulsar-burst',
+          'phantom-surge',
+          'telekinetic-slam',
+          'grand-clamour',
+          'mind-tempest',
+          'jetstream-burst',
+          'singularity-crush',
+          'starfall-rite',
+          'wailing-tide',
+          'neural-tide',
+        ],
+        teachable: ['beam', 'charge', 'contact', 'guard', 'interrupt', 'powder', 'terrain', 'weather'],
+        evolutions: [
+          {
+            to: 'kaurelle',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
         id: 'kaurelle',
         index: 165,
         familyId: 'kaurelle',
-        stage: 1,
+        stage: 3,
         final: true,
         name: 'Kaurelle',
         types: ['astra', 'psychic'],
@@ -46,7 +514,7 @@ export const FAMILY = defineFamily(
         talentExtras: [
           {
             id: 'kaurelle-family-grit',
-            name: 'Kaurelle Grit',
+            name: 'Kaurflake Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +527,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'kaurelle-family-focus',
-            name: 'Kaurelle Focus',
+            name: 'Kaurflake Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +537,7 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -247,11 +716,23 @@ export const FAMILY = defineFamily(
         ],
         teachable: ['beam', 'charge', 'contact', 'guard', 'interrupt', 'powder', 'terrain', 'weather'],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'kaurlet',
+        habitats: ['glacier ice field', 'heath and moor', 'pine islands'],
+        climates: ['cold', 'plains'],
+        underground: false,
+      },
+      {
+        formId: 'aurachime',
+        habitats: ['glacier ice field', 'heath and moor', 'pine islands'],
+        climates: ['cold', 'plains'],
+        underground: false,
+      },
       {
         formId: 'kaurelle',
         habitats: ['glacier ice field', 'heath and moor', 'pine islands'],
@@ -264,6 +745,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  kaurelle:
+  kaurlet:
     'An aurora moth, the sky Keeper of the Sound: two pairs of broad indigo wings hung with green and violet curtains of light and specks of stars.',
+  aurachime: 'A developing crest and the emerging markings of Kaurelle.',
+  kaurelle:
+    'Single form (legendary): the sky Keeper of the Sound. One of the Three Keepers of the Sound. On the nights it flies the aurora comes down to the water, and the lighthouse keepers put out their lamps to watch.',
 };

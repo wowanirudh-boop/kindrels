@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ci, el, form, lf, ln, lw, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'zestink';
@@ -440,5 +441,5 @@ const zestplate = form({
 
 export default {
   provenance: provenance('content/families/zestink/brief.ts', 'p16', 1),
-  arts: [zestink, zestoxin, zestplate],
+  arts: growingStages([zestink, zestoxin, zestplate], ['zestquill', 7, 1, -2, 13, 'm']),
 } satisfies FormArtModule;

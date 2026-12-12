@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -176,5 +177,5 @@ const nivisnout = form({
 
 export default {
   provenance: provenance('content/families/nivisnout/brief.ts', 'ART2-C', 2),
-  arts: [nivisnout],
+  arts: growingStages([nivisnout], ['frostsnoot', 18, 0.865, 17, 0, 's'], ['nivipig', 1, 0.9703, 5, 0, 'xs']),
 } satisfies FormArtModule;

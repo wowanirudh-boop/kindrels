@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   claws,
@@ -193,5 +194,9 @@ const gaunstrike = form({
 
 export default {
   provenance: provenance('content/families/gaunstrike/brief.ts', 'P05', 1),
-  arts: [gaunstrike],
+  arts: growingStages(
+    [gaunstrike],
+    ['knucklash', 2, 0.9855, 4, -1, 'm'],
+    ['gauntick', 2, 0.9953, 6, -1, 'xs'],
+  ),
 } satisfies FormArtModule;

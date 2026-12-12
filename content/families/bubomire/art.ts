@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ci, el, form, limb, ln, lw, motion, pa, pc, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'bubomire';
@@ -186,5 +187,5 @@ const bubomire = form({
 
 export default {
   provenance: provenance('content/families/bubomire/brief.ts', 'P01', 1),
-  arts: [bubomire],
+  arts: growingStages([bubomire], ['boghoot', 18, 0.9875, 4, -1, 'm'], ['mirepip', 2, 1, 1, -1, 'xs']),
 } satisfies FormArtModule;

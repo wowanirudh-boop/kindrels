@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'dewmantle',
-      root: 'dewmantle',
-      forms: ['dewmantle'],
+      root: 'dewdot',
+      forms: ['dewdot', 'mistcape', 'dewmantle'],
       homeRegion: 'terrace',
       branching: false,
     },
     forms: [
       {
-        id: 'dewmantle',
-        index: 55,
+        id: 'dewdot',
+        index: 905,
         familyId: 'dewmantle',
         stage: 1,
-        final: true,
-        name: 'Dewmantle',
+        final: false,
+        name: 'Dewdot',
         types: ['grass'],
         base: {
-          hp: 115,
-          atk: 113,
-          def: 88,
-          spa: 103,
-          spd: 131,
-          spe: 102,
+          hp: 57,
+          atk: 57,
+          def: 44,
+          spa: 43,
+          spd: 68,
+          spe: 51,
         },
         anatomy: ['legs', 'tail', 'hands', 'jaws'],
-        captureResistance: 90,
-        xpYield: 1.5,
+        captureResistance: 30,
+        xpYield: 0.8,
         talentPaths: ['wildgrowth', 'medic', 'hexer'],
         talentExtras: [
           {
             id: 'dewmantle-family-grit',
-            name: 'Dewmantle Grit',
+            name: 'Dewdot Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'dewmantle-family-focus',
-            name: 'Dewmantle Focus',
+            name: 'Dewdot Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,7 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -98,7 +99,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'leaf-dart',
+            moveId: 'clod-hurl',
           },
           {
             level: 23,
@@ -106,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'leaf-dart',
           },
           {
             level: 35,
@@ -166,11 +167,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'verdant-siphon',
+            moveId: 'skyfall-strike',
           },
           {
             level: 232,
-            moveId: 'skyfall-strike',
+            moveId: 'verdant-siphon',
           },
           {
             level: 253,
@@ -216,9 +217,9 @@ export const FAMILY = defineFamily(
           'sticky-sap',
           'breeze-cut',
           'stare-down',
-          'leaf-dart',
-          'sap-sip',
           'clod-hurl',
+          'sap-sip',
+          'leaf-dart',
           'quick-step',
           'swoop',
           'drowsy-pollen',
@@ -233,8 +234,476 @@ export const FAMILY = defineFamily(
           'favouring-wind',
           'echo-burst',
           'wildwood-rite',
-          'verdant-siphon',
           'skyfall-strike',
+          'verdant-siphon',
+          'all-in-rush',
+          'tremor-stomp',
+          'ironbark-ram',
+          'forest-fury',
+          'titan-press',
+          'gale-call',
+          'tectonic-crush',
+          'bracing-stance',
+          'zenith-plunge',
+        ],
+        teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'heal', 'powder', 'sound', 'terrain'],
+        evolutions: [
+          {
+            to: 'mistcape',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'mistcape',
+        index: 906,
+        familyId: 'dewmantle',
+        stage: 2,
+        final: false,
+        name: 'Mistcape',
+        types: ['grass'],
+        base: {
+          hp: 82,
+          atk: 81,
+          def: 63,
+          spa: 62,
+          spd: 96,
+          spe: 72,
+        },
+        anatomy: ['legs', 'tail', 'hands', 'jaws'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['wildgrowth', 'medic', 'hexer'],
+        talentExtras: [
+          {
+            id: 'dewmantle-family-grit',
+            name: 'Dewdot Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spd',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'dewmantle-family-focus',
+            name: 'Dewdot Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'grass',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'thorn-flick',
+          },
+          {
+            level: 1,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'sticky-sap',
+          },
+          {
+            level: 9,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'clod-hurl',
+          },
+          {
+            level: 23,
+            moveId: 'sap-sip',
+          },
+          {
+            level: 29,
+            moveId: 'leaf-dart',
+          },
+          {
+            level: 35,
+            moveId: 'quick-step',
+          },
+          {
+            level: 42,
+            moveId: 'swoop',
+          },
+          {
+            level: 50,
+            moveId: 'drowsy-pollen',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'furrow-charge',
+          },
+          {
+            level: 77,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 88,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 100,
+            moveId: 'timber-fall',
+          },
+          {
+            level: 113,
+            moveId: 'canopy-beam',
+          },
+          {
+            level: 127,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 142,
+            moveId: 'fault-line',
+          },
+          {
+            level: 158,
+            moveId: 'favouring-wind',
+          },
+          {
+            level: 175,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 193,
+            moveId: 'wildwood-rite',
+          },
+          {
+            level: 212,
+            moveId: 'skyfall-strike',
+          },
+          {
+            level: 232,
+            moveId: 'verdant-siphon',
+          },
+          {
+            level: 253,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 275,
+            moveId: 'tremor-stomp',
+          },
+          {
+            level: 298,
+            moveId: 'ironbark-ram',
+          },
+          {
+            level: 322,
+            moveId: 'forest-fury',
+          },
+          {
+            level: 347,
+            moveId: 'titan-press',
+          },
+          {
+            level: 373,
+            moveId: 'gale-call',
+          },
+          {
+            level: 400,
+            moveId: 'tectonic-crush',
+          },
+          {
+            level: 430,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 460,
+            moveId: 'zenith-plunge',
+          },
+        ],
+        movePlan: [
+          'thorn-flick',
+          'buffeting-wind',
+          'shoulder-bump',
+          'sticky-sap',
+          'breeze-cut',
+          'stare-down',
+          'clod-hurl',
+          'sap-sip',
+          'leaf-dart',
+          'quick-step',
+          'swoop',
+          'drowsy-pollen',
+          'rolling-charge',
+          'furrow-charge',
+          'steady-breath',
+          'gale-slice',
+          'timber-fall',
+          'canopy-beam',
+          'crushing-hug',
+          'fault-line',
+          'favouring-wind',
+          'echo-burst',
+          'wildwood-rite',
+          'skyfall-strike',
+          'verdant-siphon',
+          'all-in-rush',
+          'tremor-stomp',
+          'ironbark-ram',
+          'forest-fury',
+          'titan-press',
+          'gale-call',
+          'tectonic-crush',
+          'bracing-stance',
+          'zenith-plunge',
+        ],
+        teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'heal', 'powder', 'sound', 'terrain'],
+        evolutions: [
+          {
+            to: 'dewmantle',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'dewmantle',
+        index: 55,
+        familyId: 'dewmantle',
+        stage: 3,
+        final: true,
+        name: 'Dewmantle',
+        types: ['grass'],
+        base: {
+          hp: 117,
+          atk: 115,
+          def: 90,
+          spa: 89,
+          spd: 137,
+          spe: 104,
+        },
+        anatomy: ['legs', 'tail', 'hands', 'jaws'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['wildgrowth', 'medic', 'hexer'],
+        talentExtras: [
+          {
+            id: 'dewmantle-family-grit',
+            name: 'Dewdot Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spd',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'dewmantle-family-focus',
+            name: 'Dewdot Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'grass',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'thorn-flick',
+          },
+          {
+            level: 1,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'sticky-sap',
+          },
+          {
+            level: 9,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'clod-hurl',
+          },
+          {
+            level: 23,
+            moveId: 'sap-sip',
+          },
+          {
+            level: 29,
+            moveId: 'leaf-dart',
+          },
+          {
+            level: 35,
+            moveId: 'quick-step',
+          },
+          {
+            level: 42,
+            moveId: 'swoop',
+          },
+          {
+            level: 50,
+            moveId: 'drowsy-pollen',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'furrow-charge',
+          },
+          {
+            level: 77,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 88,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 100,
+            moveId: 'timber-fall',
+          },
+          {
+            level: 113,
+            moveId: 'canopy-beam',
+          },
+          {
+            level: 127,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 142,
+            moveId: 'fault-line',
+          },
+          {
+            level: 158,
+            moveId: 'favouring-wind',
+          },
+          {
+            level: 175,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 193,
+            moveId: 'wildwood-rite',
+          },
+          {
+            level: 212,
+            moveId: 'skyfall-strike',
+          },
+          {
+            level: 232,
+            moveId: 'verdant-siphon',
+          },
+          {
+            level: 253,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 275,
+            moveId: 'tremor-stomp',
+          },
+          {
+            level: 298,
+            moveId: 'ironbark-ram',
+          },
+          {
+            level: 322,
+            moveId: 'forest-fury',
+          },
+          {
+            level: 347,
+            moveId: 'titan-press',
+          },
+          {
+            level: 373,
+            moveId: 'gale-call',
+          },
+          {
+            level: 400,
+            moveId: 'tectonic-crush',
+          },
+          {
+            level: 430,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 460,
+            moveId: 'zenith-plunge',
+          },
+        ],
+        movePlan: [
+          'thorn-flick',
+          'buffeting-wind',
+          'shoulder-bump',
+          'sticky-sap',
+          'breeze-cut',
+          'stare-down',
+          'clod-hurl',
+          'sap-sip',
+          'leaf-dart',
+          'quick-step',
+          'swoop',
+          'drowsy-pollen',
+          'rolling-charge',
+          'furrow-charge',
+          'steady-breath',
+          'gale-slice',
+          'timber-fall',
+          'canopy-beam',
+          'crushing-hug',
+          'fault-line',
+          'favouring-wind',
+          'echo-burst',
+          'wildwood-rite',
+          'skyfall-strike',
+          'verdant-siphon',
           'all-in-rush',
           'tremor-stomp',
           'ironbark-ram',
@@ -247,11 +716,23 @@ export const FAMILY = defineFamily(
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'heal', 'powder', 'sound', 'terrain'],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'dewdot',
+        habitats: ['the cloud forest above the highest terraces', 'the old tea gardens'],
+        climates: ['forest', 'plains'],
+        underground: false,
+      },
+      {
+        formId: 'mistcape',
+        habitats: ['the cloud forest above the highest terraces', 'the old tea gardens'],
+        climates: ['forest', 'plains'],
+        underground: false,
+      },
       {
         formId: 'dewmantle',
         habitats: ['the cloud forest above the highest terraces', 'the old tea gardens'],
@@ -264,6 +745,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  dewmantle:
+  dewdot:
     'A vast moss-cloaked langur sage of the cloud forest whose long curling tail is a living tea vine; said to have planted the first terraces.',
+  mistcape: 'A developing crest and the emerging markings of Dewmantle.',
+  dewmantle:
+    'Single form: a hunched long-armed sage, moss mantle, tea-vine tail, blossoms. Story anchor of the region: the terrace folk say Dewmantle planted the first terraces and the first tea, and that it still walks the cloud forest above the fields at dawn.',
 };

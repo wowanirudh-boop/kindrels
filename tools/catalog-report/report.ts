@@ -15,6 +15,7 @@ import {
   catalogMembership,
   obtainableIn,
   type RegionSources,
+  sharedCountFor,
   stagesBelow,
   validateCatalog,
 } from '../../src/engine/progression/validators';
@@ -93,16 +94,18 @@ export function buildCatalogReport(input: CatalogReportInput): string {
     const obtainable = reachable
       ? `${listed.filter((id) => reachable.has(id)).length} / ${listed.length}`
       : 'not checked';
+    const sharedTarget = sharedCountFor(rules, regionId);
+    const totalTarget = rules.exclusivePerRegion + sharedTarget;
     const ok =
-      listed.length === rules.formsPerRegion &&
+      listed.length === totalTarget &&
       catalog.exclusive.length === rules.exclusivePerRegion &&
-      catalog.shared.length === rules.sharedPerRegion;
+      catalog.shared.length === sharedTarget;
     out.push(
       row([
         regionId,
-        `${listed.length} / ${rules.formsPerRegion}`,
+        `${listed.length} / ${totalTarget}`,
         `${catalog.exclusive.length} / ${rules.exclusivePerRegion}`,
-        `${catalog.shared.length} / ${rules.sharedPerRegion}`,
+        `${catalog.shared.length} / ${sharedTarget}`,
         obtainable,
         mark(ok),
       ]),

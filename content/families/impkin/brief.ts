@@ -10,8 +10,8 @@ const branch = (
 ): StageBrief => ({
   formId: formId(id),
   name,
-  stage: 2,
-  from: formId('impkin'),
+  stage: 3,
+  from: formId('impward'),
   cls: 'm',
   scale: 1,
   types,
@@ -69,6 +69,17 @@ export const brief: FamilyBrief = {
       scale: 1,
       types: ['normal'],
       change: 'base: a hunched young macaque with a curling cream-tufted tail',
+      anatomy: ['legs', 'tail', 'hands', 'jaws'],
+    },
+    {
+      formId: formId('impward'),
+      name: 'Impward',
+      stage: 2,
+      from: formId('impkin'),
+      cls: 'm',
+      scale: 1,
+      types: ['normal'],
+      change: 'A developing crest and the emerging markings of Impolith',
       anatomy: ['legs', 'tail', 'hands', 'jaws'],
     },
     branch(

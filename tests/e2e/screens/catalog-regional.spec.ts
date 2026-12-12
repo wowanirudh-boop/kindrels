@@ -1,6 +1,6 @@
 // Track CATALOG: the in-world Catalog opens on the regional catalog of the region the player is
-// in (200 forms, design document §4 v0.50), and its scope button switches to the national
-// catalog (the 800 catalog forms, plus any form outside the catalogs the player has met) and
+// in (278 forms in Fjord, design document §12 v0.83), and its scope button switches to the national
+// catalog (the 1148 catalog forms, plus any form outside the catalogs the player has met) and
 // back. On campus, outside every region, it opens on the national catalog. Live game data, at
 // the three viewports of the config.
 import { expect, type Page, test } from '@playwright/test';
@@ -40,35 +40,35 @@ async function openCatalog(page: Page): Promise<void> {
 const cat = (page: Page) => page.locator('.kr-cat[data-view="list"]');
 const count = (page: Page) => page.locator('.kr-cat-count');
 
-test('catalog: opens on the current region, 200 forms, and switches to the national view', async ({
+test('catalog: opens on the current region, 278 forms, and switches to the national view', async ({
   page,
 }) => {
   const errors = await start(page, '&region=fjord&spot=hub');
   expect(await page.evaluate(() => window.__kindrelsWorld?.state().areaId)).toBeTruthy();
   await openCatalog(page);
 
-  // The Fjord Isles' own catalog: 200 forms, shown in full with "Show all forms".
+  // The Fjord Isles' own catalog: 278 forms, shown in full with "Show all forms".
   await expect(cat(page)).toHaveAttribute('data-scope', 'fjord');
   await expect(page.locator('.kr-cat-region')).toHaveAttribute('data-region', 'fjord');
-  await expect(page.locator('.kr-cat-region')).toHaveAttribute('data-total', '200');
+  await expect(page.locator('.kr-cat-region')).toHaveAttribute('data-total', '278');
   await page.locator('[data-key="filter-showall"]').click();
-  await expect(count(page)).toHaveAttribute('data-count', '200');
+  await expect(count(page)).toHaveAttribute('data-count', '278');
 
-  // The national catalog: every catalog form (800) plus the extras the player has met.
+  // The national catalog: every catalog form (1148) plus the extras the player has met.
   const scope = page.locator('[data-key="filter-scope"]');
   await expect(scope).toContainText('National catalog');
   await scope.click();
   await expect(cat(page)).toHaveAttribute('data-scope', 'national');
   await expect(page.locator('.kr-cat-region')).toHaveCount(0);
   const total = Number(await page.locator('.kr-cat-totals').getAttribute('data-total'));
-  expect(total).toBeGreaterThanOrEqual(800);
+  expect(total).toBeGreaterThanOrEqual(1148);
   await expect(count(page)).toHaveAttribute('data-count', String(total));
 
   // And back to the region.
   await expect(scope).toContainText('Fjord');
   await scope.click();
   await expect(cat(page)).toHaveAttribute('data-scope', 'fjord');
-  await expect(count(page)).toHaveAttribute('data-count', '200');
+  await expect(count(page)).toHaveAttribute('data-count', '278');
   await page.keyboard.press('Escape');
   await expect(page.locator('[data-slice="catalog"]')).toBeVisible();
   expect(errors).toEqual([]);
@@ -79,8 +79,8 @@ test('catalog: on campus, outside every region, opens on the national view', asy
   await openCatalog(page);
   await expect(cat(page)).toHaveAttribute('data-scope', 'national');
   await expect(page.locator('[data-key="filter-scope"]')).toHaveCount(0);
-  // The 800 catalog forms plus the campus partner, a pilot form outside the catalogs.
-  await expect(page.locator('.kr-cat-totals')).toHaveAttribute('data-total', /^8\d\d$/);
+  // The 1148 catalog forms plus the campus partner, a pilot form outside the catalogs.
+  await expect(page.locator('.kr-cat-totals')).toHaveAttribute('data-total', '1149');
   await expect(page.locator('.kr-cat-totals')).toHaveAttribute('data-caught', /^[1-9]/);
   expect(errors).toEqual([]);
 });

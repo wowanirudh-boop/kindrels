@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'gemcinder',
-      root: 'gemcinder',
-      forms: ['gemcinder'],
+      root: 'gemcoal',
+      forms: ['gemcoal', 'emberfacet', 'gemcinder'],
       homeRegion: 'starwell',
       branching: false,
     },
     forms: [
       {
-        id: 'gemcinder',
-        index: 113,
+        id: 'gemcoal',
+        index: 943,
         familyId: 'gemcinder',
         stage: 1,
-        final: true,
-        name: 'Gemcinder',
+        final: false,
+        name: 'Gemcoal',
         types: ['fire', 'bug'],
         base: {
-          hp: 88,
-          atk: 141,
-          def: 114,
-          spa: 119,
-          spd: 75,
-          spe: 73,
+          hp: 54,
+          atk: 88,
+          def: 69,
+          spa: 44,
+          spd: 46,
+          spe: 45,
         },
         anatomy: ['legs', 'jaws', 'horns', 'shell'],
-        captureResistance: 90,
-        xpYield: 1.5,
+        captureResistance: 30,
+        xpYield: 0.8,
         talentPaths: ['flamekeeper', 'wildgrowth', 'bruiser'],
         talentExtras: [
           {
             id: 'gemcinder-family-grit',
-            name: 'Gemcinder Grit',
+            name: 'Gemcoal Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'gemcinder-family-focus',
-            name: 'Gemcinder Focus',
+            name: 'Gemcoal Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,497 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'mandible-nip',
+          },
+          {
+            level: 1,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 1,
+            moveId: 'cinder-flick',
+          },
+          {
+            level: 5,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 9,
+            moveId: 'kindle',
+          },
+          {
+            level: 13,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 18,
+            moveId: 'hot-paw',
+          },
+          {
+            level: 23,
+            moveId: 'quick-step',
+          },
+          {
+            level: 29,
+            moveId: 'ash-cloud',
+          },
+          {
+            level: 35,
+            moveId: 'starshard-toss',
+          },
+          {
+            level: 42,
+            moveId: 'swarm-darts',
+          },
+          {
+            level: 50,
+            moveId: 'searing-brand',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 77,
+            moveId: 'swarm-signal',
+          },
+          {
+            level: 88,
+            moveId: 'ecliptic-swing',
+          },
+          {
+            level: 100,
+            moveId: 'blaze-rush',
+          },
+          {
+            level: 113,
+            moveId: 'drone-wave',
+          },
+          {
+            level: 127,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 142,
+            moveId: 'furnace-breath',
+          },
+          {
+            level: 158,
+            moveId: 'husk-breaker',
+          },
+          {
+            level: 175,
+            moveId: 'favouring-wind',
+          },
+          {
+            level: 193,
+            moveId: 'sun-call',
+          },
+          {
+            level: 212,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 232,
+            moveId: 'thread-trap',
+          },
+          {
+            level: 253,
+            moveId: 'skyfall-strike',
+          },
+          {
+            level: 275,
+            moveId: 'locust-storm',
+          },
+          {
+            level: 298,
+            moveId: 'titan-press',
+          },
+          {
+            level: 322,
+            moveId: 'hive-onslaught',
+          },
+          {
+            level: 347,
+            moveId: 'chrysalis-flare',
+          },
+          {
+            level: 373,
+            moveId: 'singularity-crush',
+          },
+          {
+            level: 400,
+            moveId: 'kiln-crash',
+          },
+          {
+            level: 430,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 460,
+            moveId: 'pyre-burst',
+          },
+        ],
+        movePlan: [
+          'mandible-nip',
+          'buffeting-wind',
+          'cinder-flick',
+          'shoulder-bump',
+          'kindle',
+          'breeze-cut',
+          'hot-paw',
+          'quick-step',
+          'ash-cloud',
+          'starshard-toss',
+          'swarm-darts',
+          'searing-brand',
+          'rolling-charge',
+          'gale-slice',
+          'swarm-signal',
+          'ecliptic-swing',
+          'blaze-rush',
+          'drone-wave',
+          'crushing-hug',
+          'furnace-breath',
+          'husk-breaker',
+          'favouring-wind',
+          'sun-call',
+          'all-in-rush',
+          'thread-trap',
+          'skyfall-strike',
+          'locust-storm',
+          'titan-press',
+          'hive-onslaught',
+          'chrysalis-flare',
+          'singularity-crush',
+          'kiln-crash',
+          'bracing-stance',
+          'pyre-burst',
+        ],
+        teachable: [
+          'bite',
+          'charge',
+          'contact',
+          'drain',
+          'guard',
+          'hazard',
+          'powder',
+          'recoil',
+          'sound',
+          'weather',
+        ],
+        evolutions: [
+          {
+            to: 'emberfacet',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'emberfacet',
+        index: 944,
+        familyId: 'gemcinder',
+        stage: 2,
+        final: false,
+        name: 'Cindergem',
+        types: ['fire', 'bug'],
+        base: {
+          hp: 73,
+          atk: 122,
+          def: 93,
+          spa: 60,
+          spd: 63,
+          spe: 61,
+        },
+        anatomy: ['legs', 'jaws', 'horns', 'shell'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['flamekeeper', 'wildgrowth', 'bruiser'],
+        talentExtras: [
+          {
+            id: 'gemcinder-family-grit',
+            name: 'Gemcoal Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'gemcinder-family-focus',
+            name: 'Gemcoal Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'fire',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'mandible-nip',
+          },
+          {
+            level: 1,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 1,
+            moveId: 'cinder-flick',
+          },
+          {
+            level: 5,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 9,
+            moveId: 'kindle',
+          },
+          {
+            level: 13,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 18,
+            moveId: 'hot-paw',
+          },
+          {
+            level: 23,
+            moveId: 'quick-step',
+          },
+          {
+            level: 29,
+            moveId: 'ash-cloud',
+          },
+          {
+            level: 35,
+            moveId: 'starshard-toss',
+          },
+          {
+            level: 42,
+            moveId: 'swarm-darts',
+          },
+          {
+            level: 50,
+            moveId: 'searing-brand',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 77,
+            moveId: 'swarm-signal',
+          },
+          {
+            level: 88,
+            moveId: 'ecliptic-swing',
+          },
+          {
+            level: 100,
+            moveId: 'blaze-rush',
+          },
+          {
+            level: 113,
+            moveId: 'drone-wave',
+          },
+          {
+            level: 127,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 142,
+            moveId: 'furnace-breath',
+          },
+          {
+            level: 158,
+            moveId: 'husk-breaker',
+          },
+          {
+            level: 175,
+            moveId: 'favouring-wind',
+          },
+          {
+            level: 193,
+            moveId: 'sun-call',
+          },
+          {
+            level: 212,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 232,
+            moveId: 'thread-trap',
+          },
+          {
+            level: 253,
+            moveId: 'skyfall-strike',
+          },
+          {
+            level: 275,
+            moveId: 'locust-storm',
+          },
+          {
+            level: 298,
+            moveId: 'titan-press',
+          },
+          {
+            level: 322,
+            moveId: 'hive-onslaught',
+          },
+          {
+            level: 347,
+            moveId: 'chrysalis-flare',
+          },
+          {
+            level: 373,
+            moveId: 'singularity-crush',
+          },
+          {
+            level: 400,
+            moveId: 'kiln-crash',
+          },
+          {
+            level: 430,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 460,
+            moveId: 'pyre-burst',
+          },
+        ],
+        movePlan: [
+          'mandible-nip',
+          'buffeting-wind',
+          'cinder-flick',
+          'shoulder-bump',
+          'kindle',
+          'breeze-cut',
+          'hot-paw',
+          'quick-step',
+          'ash-cloud',
+          'starshard-toss',
+          'swarm-darts',
+          'searing-brand',
+          'rolling-charge',
+          'gale-slice',
+          'swarm-signal',
+          'ecliptic-swing',
+          'blaze-rush',
+          'drone-wave',
+          'crushing-hug',
+          'furnace-breath',
+          'husk-breaker',
+          'favouring-wind',
+          'sun-call',
+          'all-in-rush',
+          'thread-trap',
+          'skyfall-strike',
+          'locust-storm',
+          'titan-press',
+          'hive-onslaught',
+          'chrysalis-flare',
+          'singularity-crush',
+          'kiln-crash',
+          'bracing-stance',
+          'pyre-burst',
+        ],
+        teachable: [
+          'bite',
+          'charge',
+          'contact',
+          'drain',
+          'guard',
+          'hazard',
+          'powder',
+          'recoil',
+          'sound',
+          'weather',
+        ],
+        evolutions: [
+          {
+            to: 'gemcinder',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'gemcinder',
+        index: 113,
+        familyId: 'gemcinder',
+        stage: 3,
+        final: true,
+        name: 'Gemcinder',
+        types: ['fire', 'bug'],
+        base: {
+          hp: 95,
+          atk: 155,
+          def: 121,
+          spa: 78,
+          spd: 82,
+          spe: 79,
+        },
+        anatomy: ['legs', 'jaws', 'horns', 'shell'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['flamekeeper', 'wildgrowth', 'bruiser'],
+        talentExtras: [
+          {
+            id: 'gemcinder-family-grit',
+            name: 'Gemcoal Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'gemcinder-family-focus',
+            name: 'Gemcoal Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'fire',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -258,11 +749,23 @@ export const FAMILY = defineFamily(
           'weather',
         ],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'gemcoal',
+        habitats: ['the meteor crater', 'the lava fields'],
+        climates: ['hot', 'plains'],
+        underground: false,
+      },
+      {
+        formId: 'emberfacet',
+        habitats: ['the meteor crater', 'the lava fields'],
+        climates: ['hot', 'plains'],
+        underground: false,
+      },
       {
         formId: 'gemcinder',
         habitats: ['the meteor crater', 'the lava fields'],
@@ -275,6 +778,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  gemcinder:
+  gemcoal:
     'A colossal jewel beetle born in the meteor crater: its wing cases are a crust of cooling meteorite iron split by glowing lava seams, and a long horn burns at the tip.',
+  emberfacet: 'A developing crest and the emerging markings of Gemcinder.',
+  gemcinder:
+    'Single form: legendary; the meteor-crater pair of Gaunstrike. The meteor crater is said to still burn because Gemcinder sleeps in its floor.',
 };

@@ -32,12 +32,12 @@ export const FAMILY = defineFamily(
         name: 'Riftspin',
         types: ['electric', 'rock'],
         base: {
-          hp: 42,
-          atk: 51,
-          def: 55,
-          spa: 66,
-          spd: 41,
-          spe: 59,
+          hp: 43,
+          atk: 41,
+          def: 57,
+          spa: 70,
+          spd: 42,
+          spe: 61,
         },
         anatomy: ['legs', 'jaws'],
         captureResistance: 30,
@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'mandible-nip',
+            moveId: 'breeze-cut',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'pebble-shot',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'bile-spit',
           },
           {
             level: 88,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'surge-ram',
+            moveId: 'ancestral-blast',
           },
           {
             level: 275,
@@ -212,10 +212,10 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'granite-set',
-          'mandible-nip',
+          'breeze-cut',
           'static-hum',
           'shoulder-bump',
-          'pebble-shot',
+          'cinder-flick',
           'silk-snare',
           'geode-glint',
           'spark-arc',
@@ -225,7 +225,7 @@ export const FAMILY = defineFamily(
           'gloom-pulse',
           'numbing-pulse',
           'steady-breath',
-          'boulder-roll',
+          'bile-spit',
           'shard-scatter',
           'echo-burst',
           'arc-lance',
@@ -236,7 +236,7 @@ export const FAMILY = defineFamily(
           'locust-storm',
           'monolith-drop',
           'bracing-stance',
-          'surge-ram',
+          'ancestral-blast',
           'charged-field',
           'grand-clamour',
           'tempest-arc',
@@ -265,12 +265,12 @@ export const FAMILY = defineFamily(
         name: 'Riftlasso',
         types: ['electric', 'rock'],
         base: {
-          hp: 58,
-          atk: 70,
-          def: 76,
-          spa: 91,
-          spd: 57,
-          spe: 82,
+          hp: 60,
+          atk: 58,
+          def: 78,
+          spa: 95,
+          spd: 59,
+          spe: 84,
         },
         anatomy: ['legs', 'jaws'],
         captureResistance: 50,
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'mandible-nip',
+            moveId: 'breeze-cut',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'pebble-shot',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -364,7 +364,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'bile-spit',
           },
           {
             level: 88,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'surge-ram',
+            moveId: 'ancestral-blast',
           },
           {
             level: 275,
@@ -445,10 +445,10 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'granite-set',
-          'mandible-nip',
+          'breeze-cut',
           'static-hum',
           'shoulder-bump',
-          'pebble-shot',
+          'cinder-flick',
           'silk-snare',
           'geode-glint',
           'spark-arc',
@@ -458,7 +458,7 @@ export const FAMILY = defineFamily(
           'gloom-pulse',
           'numbing-pulse',
           'steady-breath',
-          'boulder-roll',
+          'bile-spit',
           'shard-scatter',
           'echo-burst',
           'arc-lance',
@@ -469,7 +469,7 @@ export const FAMILY = defineFamily(
           'locust-storm',
           'monolith-drop',
           'bracing-stance',
-          'surge-ram',
+          'ancestral-blast',
           'charged-field',
           'grand-clamour',
           'tempest-arc',
@@ -498,12 +498,12 @@ export const FAMILY = defineFamily(
         name: 'Riftloom',
         types: ['electric', 'rock'],
         base: {
-          hp: 71,
-          atk: 86,
-          def: 93,
-          spa: 112,
-          spd: 71,
-          spe: 101,
+          hp: 73,
+          atk: 72,
+          def: 95,
+          spa: 118,
+          spd: 73,
+          spe: 103,
         },
         anatomy: ['legs', 'jaws'],
         captureResistance: 65,
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'mandible-nip',
+            moveId: 'breeze-cut',
           },
           {
             level: 1,
@@ -557,7 +557,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'pebble-shot',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -597,7 +597,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'bile-spit',
           },
           {
             level: 88,
@@ -641,7 +641,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'surge-ram',
+            moveId: 'ancestral-blast',
           },
           {
             level: 275,
@@ -678,10 +678,10 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'granite-set',
-          'mandible-nip',
+          'breeze-cut',
           'static-hum',
           'shoulder-bump',
-          'pebble-shot',
+          'cinder-flick',
           'silk-snare',
           'geode-glint',
           'spark-arc',
@@ -691,7 +691,7 @@ export const FAMILY = defineFamily(
           'gloom-pulse',
           'numbing-pulse',
           'steady-breath',
-          'boulder-roll',
+          'bile-spit',
           'shard-scatter',
           'echo-burst',
           'arc-lance',
@@ -702,7 +702,7 @@ export const FAMILY = defineFamily(
           'locust-storm',
           'monolith-drop',
           'bracing-stance',
-          'surge-ram',
+          'ancestral-blast',
           'charged-field',
           'grand-clamour',
           'tempest-arc',

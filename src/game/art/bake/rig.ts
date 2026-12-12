@@ -196,10 +196,11 @@ export function buildRigSheet(art: FormArt): RigSheet {
   const parts: string[] = [];
   for (const box of boxes) {
     const b = box.b;
-    const ux0 = b.minX - padUnits;
-    const uy0 = b.minY - padUnits;
-    const uw = b.maxX - b.minX + 2 * padUnits;
-    const uh = b.maxY - b.minY + 2 * padUnits;
+    // A narrow silhouette can put the extra layer padding outside the source frame.
+    const ux0 = Math.max(vx, b.minX - padUnits);
+    const uy0 = Math.max(vy, b.minY - padUnits);
+    const uw = b.maxX + padUnits - ux0;
+    const uh = b.maxY + padUnits - uy0;
     const w = Math.ceil(uw * k);
     const h = Math.ceil(uh * k);
     if (cx > 0 && cx + w > SHEET_MAX_W_PX) {

@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   el,
@@ -147,5 +148,5 @@ const gorgipede = form({
 
 export default {
   provenance: provenance('content/families/gorgipede/brief.ts', 'P05', 1),
-  arts: [gorgipede],
+  arts: growingStages([gorgipede], ['mailpede', 0, 1, -8, -1, 'm'], ['gorgling', 0, 1, -8, -8, 'xs']),
 } satisfies FormArtModule;

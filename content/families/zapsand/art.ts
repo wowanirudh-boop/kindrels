@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ca, claws, el, form, limb, ln, lw, motion, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'zapsand';
@@ -311,5 +312,5 @@ const glasstorm = form({
 
 export default {
   provenance: provenance('content/families/zapsand/brief.ts', 'pilot-b', 5),
-  arts: [zapsand, glasstorm],
+  arts: growingStages([zapsand, glasstorm], ['zapdune', 10, 1, -1, -1, 'm']),
 } satisfies FormArtModule;

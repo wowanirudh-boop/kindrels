@@ -8,7 +8,6 @@ import { bandFor, type LevelBand, levelAt } from '../../contracts/bands';
 import type { ContentDb } from '../../contracts/content';
 import type { FormDef } from '../../contracts/form';
 import {
-  type CallId,
   type FormId,
   type ItemId,
   type MoveId,
@@ -37,7 +36,7 @@ import {
   LOADOUT_MOVE_SLOTS,
   seedNpcExpertise,
 } from '../progression/kindrel';
-import { attackRankValue, makeLevelMoveset } from '../progression/learnsets';
+import { attackRankValue, attackStatFit, makeLevelMoveset } from '../progression/learnsets';
 import { autoAllocation } from '../progression/talents';
 import { combine32, createRng, fnv1a32 } from '../rng';
 import { mintKindrelUid } from '../save';
@@ -72,36 +71,8 @@ export type NpcTeamDb = Pick<
 > &
   // The basic combo recipes NPC kits draw on (track gap-combos); without them only custom ones.
   Partial<Pick<ContentDb, 'combos'>> &
-  // Held items, for a Master planned trainer's kit (track LEADERS-CORE); without them, none added.
-  Partial<Pick<ContentDb, 'items'>> &
   // Region catalogs: Hard and Master evolve a member only into its region's catalog (v0.76).
   Partial<Pick<ContentDb, 'catalogs'>>;
-
-/**
- * Master difficulty escalates a planned trainer's plan (SKILL-AUDIT fix 4a, integrator
- * 2026-12-09; on top of v0.76's level factor, stages, moves, expertise and talents, GDD §20):
- * every member holds an item, the side starts with this much more CP (one more Call), the plan's
- * key Calls are in its Call list, and its key moves are slotted even over an authored list.
- */
-export const MASTER_PLAN_CP_BONUS = 2;
-
-/** A Master planned trainer's held item for a form: its type charm, else the first free held item. */
-export function masterHeldItem(
-  form: FormDef,
-  used: ReadonlySet<ItemId>,
-  items: NpcTeamDb['items'],
-): ItemId | undefined {
-  if (!items) return undefined;
-  const free = (id: string) => {
-    const def = items.get(id as ItemId);
-    return def !== undefined && def.kind === 'held' && !used.has(def.id);
-  };
-  for (const t of form.types) if (free(`${t}-charm`)) return `${t}-charm` as ItemId;
-  return [...items.values()]
-    .filter((d) => d.kind === 'held' && !used.has(d.id))
-    .map((d) => d.id)
-    .sort()[0];
-}
 
 export interface NpcTeamDeps {
   db: NpcTeamDb;
@@ -364,16 +335,6 @@ export function isFirstLeg(
  */
 export const ROUTE_AI_TIER_BONUS = 1;
 
-/** The Call list with the plan's key Calls that are legal in the trainer's format added, sorted. */
-function withKeyCalls(ids: readonly CallId[], trainer: TrainerDef, calls: NpcTeamDb['calls']): CallId[] {
-  const out = new Set(ids);
-  for (const id of trainer.plan?.keyCalls ?? []) {
-    const def = calls.get(id);
-    if (def?.formats.includes(trainer.format)) out.add(id);
-  }
-  return [...out].sort();
-}
-
 /** The AI tier a trainer's built team gets: the scaling table's, raised for later route trainers, capped in the first leg. */
 export function npcAiTierOf(
   trainer: Pick<TrainerDef, 'role' | 'storyPos'>,
@@ -504,8 +465,8 @@ export function evolvedForm(
 /**
  * Trained-ahead moves (`KIT_UNLOCK.trainedAhead`, owner decision v0.76): the next `count` attacks of
  * the form's own learnset above `level` (anatomy allowing), each replacing the weakest attack it
- * outranks (`attackRankValue`). Status moves and `keep` (the plan's key moves) are never replaced,
- * so the number of attacks stays. No new moves, no learnset change.
+ * outranks (`attackRankValue`). Status moves and `keep` (the plan's key moves) are never replaced.
+ * An off-stat upgrade also preserves the last attack that uses the stronger stat.
  */
 export function trainedAheadKit(
   base: readonly MoveId[],
@@ -528,11 +489,18 @@ export function trainedAheadKit(
     const m = moves.get(id);
     return m && m.category !== 'status' ? attackRankValue(form, m) : Number.POSITIVE_INFINITY;
   };
+  const matchesRole = (id: MoveId) => {
+    const category = moves.get(id)?.category;
+    return category !== undefined && category !== 'status' && attackStatFit(form, category) === 1;
+  };
   for (const m of ahead.sort((a, b) => attackRankValue(form, b) - attackRankValue(form, a))) {
     if (out.includes(m.id)) continue;
+    const matching = attackStatFit(form, m.category) < 1 ? out.filter(matchesRole) : [];
+    const protectedAttack = matching.length === 1 ? matching[0] : undefined;
     let weakest = -1;
     for (const [i, id] of out.entries())
       if (
+        id !== protectedAttack &&
         !keep.has(id) &&
         rank(id) < attackRankValue(form, m) &&
         (weakest < 0 || rank(id) < rank(out[weakest] as MoveId))
@@ -628,10 +596,6 @@ export function buildNpcTeam(authoredTrainer: TrainerDef, ctx: ScalingCtx, deps:
       heldItem = m.heldItem;
       usedItems.add(heldItem);
     }
-    if (masterPlan && heldItem === undefined) {
-      heldItem = masterHeldItem(form, usedItems, db.items);
-      if (heldItem !== undefined) usedItems.add(heldItem);
-    }
     const uid = mintKindrelUid(uidRng, uids);
     uids.add(uid);
     let k = createKindrel(
@@ -706,10 +670,7 @@ export function buildNpcTeam(authoredTrainer: TrainerDef, ctx: ScalingCtx, deps:
     aiTier,
     kitTier: kit,
     ...(classId !== undefined ? { classId } : {}),
-    callIds: masterPlan
-      ? withKeyCalls(npcCallIds(kit, trainer.format, db.calls), trainer, db.calls)
-      : npcCallIds(kit, trainer.format, db.calls),
-    ...(masterPlan ? { cpBonus: MASTER_PLAN_CP_BONUS } : {}),
+    callIds: npcCallIds(kit, trainer.format, db.calls),
     items,
     expertisePoints,
     threats,

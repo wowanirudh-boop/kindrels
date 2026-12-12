@@ -8,6 +8,9 @@ import type { ItemId } from '../../src/contracts/ids';
 
 export interface FormOverride {
   base?: BaseStats;
+  primary?: 'atk' | 'spa';
+  /** An authored slot for utility or a matching attack, swapping with its current slot if present. */
+  learnAt?: readonly [level: number, move: string];
   talentPaths?: readonly [string, string, string];
   /** Conditions on the edge that evolves into this form. */
   conditions?: EvoCondition[];
@@ -21,6 +24,19 @@ const underground: EvoCondition[] = [{ kind: 'habitat', underground: true }];
 const catalyst = (itemId: string): EvoCondition[] => [{ kind: 'catalyst', itemId: itemId as ItemId }];
 
 export const FORM_OVERRIDES: Readonly<Record<string, FormOverride>> = {
+  // v0.83: resolve tied attacks from the line's moves, role trees and earlier forms.
+  kerafrill: { primary: 'atk' },
+  keraplume: { primary: 'atk' },
+  newtshade: { primary: 'spa', learnAt: [18, 'undertow'] },
+  newtwraith: { primary: 'spa' },
+  spangcrest: { primary: 'spa' },
+  thrumcoil: { primary: 'atk' },
+  // Match the early moves: Fenstilt's Normal attacks and Zodivolt's electric ranged attacks.
+  fenstilt: { primary: 'atk' },
+  fenstride: { primary: 'atk' },
+  phosmander: { learnAt: [127, 'blaze-rush'] },
+  taupillow: { conditions: underground, learnAt: [127, 'fault-line'] },
+  zenorbit: { learnAt: [142, 'silver-mist'] },
   // P04: Terrace regional branches take a climate that matches their place (Terrace habitats
   // are not registered content yet); Imprime rain → snow; Itchpounce is a jumping spider.
   fengale: { conditions: climate('cold') },
@@ -39,10 +55,9 @@ export const FORM_OVERRIDES: Readonly<Record<string, FormOverride>> = {
     base: { hp: 82, atk: 92, def: 118, spa: 70, spd: 78, spe: 76 },
     talentPaths: ['stoneguard', 'bulwark', 'tempo'],
   },
-  taupillow: { conditions: underground },
   tanglemurk: { conditions: underground },
   // P08: regional branch conditions from the briefs.
-  leamstorm: { conditions: [{ kind: 'weather', weather: 'storm' }] },
+  leamstorm: { primary: 'atk', conditions: [{ kind: 'weather', weather: 'storm' }] },
   leachmaul: { conditions: climate('hot') },
   lomhollow: { conditions: climate('plains') },
   // P11: a colossal headland dragon should not be fast and frail (30 from speed to HP).
@@ -50,7 +65,7 @@ export const FORM_OVERRIDES: Readonly<Record<string, FormOverride>> = {
   // P12: the fighting brawler is physical (atk and spa swapped).
   ursabrawl: { base: { hp: 95, atk: 115, def: 69, spa: 94, spd: 82, spe: 67 } },
   // P16: First Wilds storms, as the brief says.
-  zodivolt: { conditions: [{ kind: 'weather', weather: 'storm' }] },
+  zodivolt: { primary: 'spa', conditions: [{ kind: 'weather', weather: 'storm' }] },
   tarslink: {
     catalogText:
       'Longer, the tail raised in a warning arch, a skin-fold seam along the flank and more warts on its back ridge.',

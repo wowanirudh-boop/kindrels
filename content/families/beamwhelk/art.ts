@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -271,5 +272,5 @@ const beamspire = form({
 
 export default {
   provenance: provenance('content/families/beamwhelk/brief.ts', 'P01', 1),
-  arts: [beamwhelk, beamspire],
+  arts: growingStages([beamwhelk, beamspire], ['beamcoil', 22, 0.94, -1, 0, 'm']),
 } satisfies FormArtModule;

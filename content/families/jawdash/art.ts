@@ -1,5 +1,6 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import { aLeg, carapace, type XY } from '../../art/plans/arachnid';
+import { growingStages } from '../../art/plans/growth';
 import { ca, claws, el, form, lw, motion, pa, pc, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'jawdash';
@@ -200,5 +201,5 @@ const jawdash = form({
 
 export default {
   provenance: provenance('content/families/jawdash/brief.ts', 'T23c', 2),
-  arts: [jawdash],
+  arts: growingStages([jawdash], ['snapsprint', 16, 0.9668, -4, -1, 'm'], ['jawpip', 0, 1, -10, -1, 'xs']),
 } satisfies FormArtModule;

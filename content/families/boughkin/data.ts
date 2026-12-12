@@ -35,8 +35,8 @@ export const FAMILY = defineFamily(
           hp: 54,
           atk: 57,
           def: 45,
-          spa: 46,
-          spd: 60,
+          spa: 44,
+          spd: 62,
           spe: 45,
         },
         anatomy: ['legs', 'tail', 'hands', 'jaws'],
@@ -99,7 +99,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'leaf-dart',
+            moveId: 'clod-hurl',
           },
           {
             level: 23,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'leaf-dart',
           },
           {
             level: 35,
@@ -217,9 +217,9 @@ export const FAMILY = defineFamily(
           'sticky-sap',
           'mud-fling',
           'stare-down',
-          'leaf-dart',
-          'sap-sip',
           'clod-hurl',
+          'sap-sip',
+          'leaf-dart',
           'quick-step',
           'swarm-darts',
           'drowsy-pollen',
@@ -266,10 +266,10 @@ export const FAMILY = defineFamily(
         types: ['grass'],
         base: {
           hp: 74,
-          atk: 80,
+          atk: 81,
           def: 62,
-          spa: 64,
-          spd: 84,
+          spa: 61,
+          spd: 86,
           spe: 63,
         },
         anatomy: ['legs', 'tail', 'hands', 'jaws'],
@@ -332,7 +332,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'leaf-dart',
+            moveId: 'clod-hurl',
           },
           {
             level: 23,
@@ -340,7 +340,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'leaf-dart',
           },
           {
             level: 35,
@@ -450,9 +450,9 @@ export const FAMILY = defineFamily(
           'sticky-sap',
           'mud-fling',
           'stare-down',
-          'leaf-dart',
-          'sap-sip',
           'clod-hurl',
+          'sap-sip',
+          'leaf-dart',
           'quick-step',
           'swarm-darts',
           'drowsy-pollen',
@@ -499,10 +499,10 @@ export const FAMILY = defineFamily(
         types: ['grass'],
         base: {
           hp: 92,
-          atk: 98,
+          atk: 99,
           def: 77,
-          spa: 79,
-          spd: 103,
+          spa: 76,
+          spd: 105,
           spe: 78,
         },
         anatomy: ['legs', 'tail', 'hands', 'jaws'],
@@ -565,7 +565,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'leaf-dart',
+            moveId: 'clod-hurl',
           },
           {
             level: 23,
@@ -573,7 +573,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'leaf-dart',
           },
           {
             level: 35,
@@ -683,9 +683,9 @@ export const FAMILY = defineFamily(
           'sticky-sap',
           'mud-fling',
           'stare-down',
-          'leaf-dart',
-          'sap-sip',
           'clod-hurl',
+          'sap-sip',
+          'leaf-dart',
           'quick-step',
           'swarm-darts',
           'drowsy-pollen',

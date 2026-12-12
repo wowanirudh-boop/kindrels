@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'brontegale',
-      root: 'brontegale',
-      forms: ['brontegale'],
+      root: 'drowspark',
+      forms: ['drowspark', 'thundraft', 'brontegale'],
       homeRegion: 'tidewater',
       branching: false,
     },
     forms: [
       {
-        id: 'brontegale',
-        index: 3,
+        id: 'drowspark',
+        index: 879,
         familyId: 'brontegale',
         stage: 1,
-        final: true,
-        name: 'Brontegale',
+        final: false,
+        name: 'Drowspark',
         types: ['electric', 'air'],
         base: {
-          hp: 103,
-          atk: 73,
-          def: 85,
-          spa: 111,
-          spd: 86,
-          spe: 150,
+          hp: 56,
+          atk: 40,
+          def: 47,
+          spa: 61,
+          spd: 47,
+          spe: 83,
         },
         anatomy: ['beak', 'wings', 'legs', 'tail'],
-        captureResistance: 90,
-        xpYield: 1.5,
+        captureResistance: 30,
+        xpYield: 0.8,
         talentPaths: ['stormcaller', 'skydancer', 'tempo'],
         talentExtras: [
           {
             id: 'brontegale-family-grit',
-            name: 'Brontegale Grit',
+            name: 'Drowspark Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'brontegale-family-focus',
-            name: 'Brontegale Focus',
+            name: 'Drowspark Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,7 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -130,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'flare-lash',
+            moveId: 'bile-spit',
           },
           {
             level: 88,
@@ -224,7 +225,499 @@ export const FAMILY = defineFamily(
           'gale-slice',
           'steady-breath',
           'favouring-wind',
-          'flare-lash',
+          'bile-spit',
+          'numbing-pulse',
+          'echo-burst',
+          'arc-lance',
+          'dawn-ray',
+          'vortex-lance',
+          'storm-call',
+          'furnace-breath',
+          'skyfall-strike',
+          'bracing-stance',
+          'magma-surge',
+          'surge-ram',
+          'charged-field',
+          'grand-clamour',
+          'jetstream-burst',
+          'pyre-burst',
+          'tempest-arc',
+          'overload-crash',
+          'zenith-radiance',
+          'titan-press',
+        ],
+        teachable: [
+          'beam',
+          'bite',
+          'charge',
+          'contact',
+          'guard',
+          'interrupt',
+          'powder',
+          'priority',
+          'sound',
+          'terrain',
+          'weather',
+        ],
+        evolutions: [
+          {
+            to: 'thundraft',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'thundraft',
+        index: 880,
+        familyId: 'brontegale',
+        stage: 2,
+        final: false,
+        name: 'Thundraft',
+        types: ['electric', 'air'],
+        base: {
+          hp: 77,
+          atk: 55,
+          def: 63,
+          spa: 83,
+          spd: 65,
+          spe: 112,
+        },
+        anatomy: ['beak', 'wings', 'legs', 'tail'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['stormcaller', 'skydancer', 'tempo'],
+        talentExtras: [
+          {
+            id: 'brontegale-family-grit',
+            name: 'Drowspark Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spa',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'brontegale-family-focus',
+            name: 'Drowspark Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'electric',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 1,
+            moveId: 'gentle-glow',
+          },
+          {
+            level: 1,
+            moveId: 'static-nip',
+          },
+          {
+            level: 5,
+            moveId: 'stare-down',
+          },
+          {
+            level: 9,
+            moveId: 'cinder-flick',
+          },
+          {
+            level: 13,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 18,
+            moveId: 'spark-arc',
+          },
+          {
+            level: 23,
+            moveId: 'whistling-wind',
+          },
+          {
+            level: 29,
+            moveId: 'quick-step',
+          },
+          {
+            level: 35,
+            moveId: 'prism-dart',
+          },
+          {
+            level: 42,
+            moveId: 'jolt-dash',
+          },
+          {
+            level: 50,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 58,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 67,
+            moveId: 'favouring-wind',
+          },
+          {
+            level: 77,
+            moveId: 'bile-spit',
+          },
+          {
+            level: 88,
+            moveId: 'numbing-pulse',
+          },
+          {
+            level: 100,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 113,
+            moveId: 'arc-lance',
+          },
+          {
+            level: 127,
+            moveId: 'dawn-ray',
+          },
+          {
+            level: 142,
+            moveId: 'vortex-lance',
+          },
+          {
+            level: 158,
+            moveId: 'storm-call',
+          },
+          {
+            level: 175,
+            moveId: 'furnace-breath',
+          },
+          {
+            level: 193,
+            moveId: 'skyfall-strike',
+          },
+          {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'magma-surge',
+          },
+          {
+            level: 253,
+            moveId: 'surge-ram',
+          },
+          {
+            level: 275,
+            moveId: 'charged-field',
+          },
+          {
+            level: 298,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 322,
+            moveId: 'jetstream-burst',
+          },
+          {
+            level: 347,
+            moveId: 'pyre-burst',
+          },
+          {
+            level: 373,
+            moveId: 'tempest-arc',
+          },
+          {
+            level: 400,
+            moveId: 'overload-crash',
+          },
+          {
+            level: 430,
+            moveId: 'zenith-radiance',
+          },
+          {
+            level: 460,
+            moveId: 'titan-press',
+          },
+        ],
+        movePlan: [
+          'breeze-cut',
+          'gentle-glow',
+          'static-nip',
+          'stare-down',
+          'cinder-flick',
+          'buffeting-wind',
+          'spark-arc',
+          'whistling-wind',
+          'quick-step',
+          'prism-dart',
+          'jolt-dash',
+          'gale-slice',
+          'steady-breath',
+          'favouring-wind',
+          'bile-spit',
+          'numbing-pulse',
+          'echo-burst',
+          'arc-lance',
+          'dawn-ray',
+          'vortex-lance',
+          'storm-call',
+          'furnace-breath',
+          'skyfall-strike',
+          'bracing-stance',
+          'magma-surge',
+          'surge-ram',
+          'charged-field',
+          'grand-clamour',
+          'jetstream-burst',
+          'pyre-burst',
+          'tempest-arc',
+          'overload-crash',
+          'zenith-radiance',
+          'titan-press',
+        ],
+        teachable: [
+          'beam',
+          'bite',
+          'charge',
+          'contact',
+          'guard',
+          'interrupt',
+          'powder',
+          'priority',
+          'sound',
+          'terrain',
+          'weather',
+        ],
+        evolutions: [
+          {
+            to: 'brontegale',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'brontegale',
+        index: 3,
+        familyId: 'brontegale',
+        stage: 3,
+        final: true,
+        name: 'Brontegale',
+        types: ['electric', 'air'],
+        base: {
+          hp: 103,
+          atk: 73,
+          def: 85,
+          spa: 111,
+          spd: 86,
+          spe: 150,
+        },
+        anatomy: ['beak', 'wings', 'legs', 'tail'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['stormcaller', 'skydancer', 'tempo'],
+        talentExtras: [
+          {
+            id: 'brontegale-family-grit',
+            name: 'Drowspark Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spa',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'brontegale-family-focus',
+            name: 'Drowspark Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'electric',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 1,
+            moveId: 'gentle-glow',
+          },
+          {
+            level: 1,
+            moveId: 'static-nip',
+          },
+          {
+            level: 5,
+            moveId: 'stare-down',
+          },
+          {
+            level: 9,
+            moveId: 'cinder-flick',
+          },
+          {
+            level: 13,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 18,
+            moveId: 'spark-arc',
+          },
+          {
+            level: 23,
+            moveId: 'whistling-wind',
+          },
+          {
+            level: 29,
+            moveId: 'quick-step',
+          },
+          {
+            level: 35,
+            moveId: 'prism-dart',
+          },
+          {
+            level: 42,
+            moveId: 'jolt-dash',
+          },
+          {
+            level: 50,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 58,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 67,
+            moveId: 'favouring-wind',
+          },
+          {
+            level: 77,
+            moveId: 'bile-spit',
+          },
+          {
+            level: 88,
+            moveId: 'numbing-pulse',
+          },
+          {
+            level: 100,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 113,
+            moveId: 'arc-lance',
+          },
+          {
+            level: 127,
+            moveId: 'dawn-ray',
+          },
+          {
+            level: 142,
+            moveId: 'vortex-lance',
+          },
+          {
+            level: 158,
+            moveId: 'storm-call',
+          },
+          {
+            level: 175,
+            moveId: 'furnace-breath',
+          },
+          {
+            level: 193,
+            moveId: 'skyfall-strike',
+          },
+          {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'magma-surge',
+          },
+          {
+            level: 253,
+            moveId: 'surge-ram',
+          },
+          {
+            level: 275,
+            moveId: 'charged-field',
+          },
+          {
+            level: 298,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 322,
+            moveId: 'jetstream-burst',
+          },
+          {
+            level: 347,
+            moveId: 'pyre-burst',
+          },
+          {
+            level: 373,
+            moveId: 'tempest-arc',
+          },
+          {
+            level: 400,
+            moveId: 'overload-crash',
+          },
+          {
+            level: 430,
+            moveId: 'zenith-radiance',
+          },
+          {
+            level: 460,
+            moveId: 'titan-press',
+          },
+        ],
+        movePlan: [
+          'breeze-cut',
+          'gentle-glow',
+          'static-nip',
+          'stare-down',
+          'cinder-flick',
+          'buffeting-wind',
+          'spark-arc',
+          'whistling-wind',
+          'quick-step',
+          'prism-dart',
+          'jolt-dash',
+          'gale-slice',
+          'steady-breath',
+          'favouring-wind',
+          'bile-spit',
           'numbing-pulse',
           'echo-burst',
           'arc-lance',
@@ -259,11 +752,23 @@ export const FAMILY = defineFamily(
           'weather',
         ],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'drowspark',
+        habitats: ['squall lines over the delta', 'the tidal lighthouse gallery'],
+        climates: ['plains'],
+        underground: false,
+      },
+      {
+        formId: 'thundraft',
+        habitats: ['squall lines over the delta', 'the tidal lighthouse gallery'],
+        climates: ['plains'],
+        underground: false,
+      },
       {
         formId: 'brontegale',
         habitats: ['squall lines over the delta', 'the tidal lighthouse gallery'],
@@ -276,6 +781,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  brontegale:
+  drowspark:
     'A legendary storm frigatebird that rides the squall lines over the delta; it inflates its red-gold throat pouch until lightning crackles inside it like a lantern.',
+  thundraft: 'A developing crest and the emerging markings of Brontegale.',
+  brontegale:
+    'Legendary final form: soaring on crooked wings with a forked tail, the pouch inflated and crackling. When the lantern-light of a Brontegale is seen over the delta, barges tie up and the market closes early.',
 };

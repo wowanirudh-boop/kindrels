@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ca, ci, el, form, lf, lw, mk, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'whorlip';
@@ -262,5 +263,5 @@ const venowhorl = form({
 
 export default {
   provenance: provenance('content/families/whorlip/brief.ts', 'pilot-b', 1),
-  arts: [whorlip, venowhorl],
+  arts: growingStages([whorlip, venowhorl], ['whorlshell', 18, 0.9445, 2, -1, 'm']),
 } satisfies FormArtModule;

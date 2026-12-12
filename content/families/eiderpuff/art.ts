@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   el,
@@ -210,5 +211,5 @@ const eiderglide = form({
 
 export default {
   provenance: provenance('content/families/eiderpuff/brief.ts', 'p16', 1),
-  arts: [eiderpuff, eiderglide],
+  arts: growingStages([eiderpuff, eiderglide], ['eiderdown', 18, 0.9916, 7, 0, 'm']),
 } satisfies FormArtModule;

@@ -385,10 +385,16 @@ describe('Tidewater championship data', () => {
 
   it('returns only trainers whose teams stay in the catalog at an entrant’s final stages', () => {
     const safe = new Set<string>(TIDEWATER_ROSTER_FAMILIES);
-    for (const r of TIDEWATER_CHAMPIONSHIP.returning)
-      for (const m of trainer(r.trainerId).team.members)
-        if (!m.formOverride) expect(safe.has(m.familyId), `${r.trainerId} ${m.familyId}`).toBe(true);
-        else expect(form(m.formOverride).final, `${r.trainerId} ${m.formOverride}`).toBe(true);
+    for (const r of TIDEWATER_CHAMPIONSHIP.returning) {
+      for (const m of (r.trainer ?? trainer(r.trainerId)).team.members) {
+        if (!m.formOverride) {
+          expect(safe.has(m.familyId), `${r.trainerId} ${m.familyId}`).toBe(true);
+        } else {
+          expect(form(m.formOverride).final, `${r.trainerId} ${m.formOverride}`).toBe(true);
+          expect(CATALOG_FORMS.has(m.formOverride), `${r.trainerId} ${m.formOverride}`).toBe(true);
+        }
+      }
+    }
   });
 
   it('draws generated entrants only from families that stay inside the catalog', () => {

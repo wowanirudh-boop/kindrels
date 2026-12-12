@@ -138,10 +138,16 @@ const pinecrest = {
     },
     members: [
       mk('lurewisp', {
-        moves: ['drowsy-pollen', 'steady-breath', 'canopy-beam', 'sap-sip'],
+        moves: ['drowsy-pollen', 'leaf-dart', 'canopy-beam', 'sap-sip'],
       }),
-      mk('threnwhelp', { moves: ['lingering-dread', 'soul-siphon', 'ancestral-blast', 'eerie-whisper'] }),
-      mk('kirkskate', { moves: ['soul-siphon', 'eerie-whisper', 'wisp-bolt', 'steady-breath'] }),
+      {
+        ...mk('threnwhelp', { moves: ['lingering-dread', 'stare-down', 'wisp-bolt', 'eerie-whisper'] }),
+        offset: -235,
+      },
+      {
+        ...mk('kirkskate', { moves: ['lingering-dread', 'fade-out', 'soul-siphon', 'steady-breath'] }),
+        offset: -245,
+      },
     ],
     intro: ['Sit a while. The bell rings when it is ready.', 'So do my Kindrels.'],
     defeat: ['Patience answered patience.', 'The Hush Crest is yours.'],
@@ -191,6 +197,7 @@ const pinecrest = {
       members: [
         mk('newtflick', { moves: ['soul-siphon', 'steady-breath', 'undertow', 'eerie-whisper'] }),
         mk('jinxnip', { moves: ['soul-siphon', 'steady-breath', 'wraith-raid', 'lingering-dread'] }),
+        { ...m('limbopus'), difficulties: ['hard'] },
       ],
       intro: ['You cannot hit what you cannot see.'],
       defeat: ['You saw well enough.'],
@@ -225,14 +232,14 @@ const windroost = {
         item: 'weighted-band',
       }),
       mk('twillow', {
-        form: 'typhillow',
+        form: 'twibough',
         moves: ['favouring-wind', 'vortex-lance', 'talon-dive', 'steady-breath'],
         item: 'focus-prism',
       }),
       mk('lomskitter', { moves: ['favouring-wind', 'vortex-lance', 'echo-burst', 'hold-fast'] }),
       mk('firnfinch', { moves: ['frost-lance', 'gale-slice', 'biting-chill', 'glacier-glide'] }),
       mk('nettlepuff', { moves: ['favouring-wind', 'miasma-wave', 'gale-slice', 'steady-breath'] }),
-      m('tizzfly', 'tizzhawk'),
+      m('tizzfly', 'tizzwing'),
     ],
     intro: ['The wind off these cliffs never waits.', 'Neither will I.'],
     defeat: ['You kept your feet in my gale.', 'The Gale Crest, with my respect.'],
@@ -314,7 +321,7 @@ const beaconholm = {
     },
     members: [
       mk('jagscale', {
-        form: 'jagbastion',
+        form: 'jagcrest',
         moves: ['shard-scatter', 'plate-up', 'crystal-ray', 'alloy-lash'],
         item: 'bark-vest',
       }),
@@ -374,7 +381,7 @@ const beaconholm = {
       aiProfile: 'counterSpecialist',
       members: [
         mk('jagscale', {
-          form: 'jagbastion',
+          form: 'jagcrest',
           moves: ['shard-scatter', 'alloy-lash', 'crystal-ray', 'plate-up'],
         }),
         m('clackpip'),

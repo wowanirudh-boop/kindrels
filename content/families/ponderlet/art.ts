@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -269,5 +270,5 @@ const pondrakon = form({
 
 export default {
   provenance: provenance('content/families/ponderlet/brief.ts', 'P11', 1),
-  arts: [ponderlet, pondrakon],
+  arts: growingStages([ponderlet, pondrakon], ['ponderpaw', 16, 1, 10, 0, 'm']),
 } satisfies FormArtModule;

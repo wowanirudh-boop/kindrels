@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'yonderwing',
-      root: 'yonderwing',
-      forms: ['yonderwing'],
+      root: 'yondlet',
+      forms: ['yondlet', 'farplume', 'yonderwing'],
       homeRegion: 'first-wilds',
       branching: false,
     },
     forms: [
       {
-        id: 'yonderwing',
-        index: 381,
+        id: 'yondlet',
+        index: 1089,
         familyId: 'yonderwing',
         stage: 1,
-        final: true,
-        name: 'Yonderwing',
+        final: false,
+        name: 'Yondwisp',
         types: ['air'],
         base: {
-          hp: 85,
-          atk: 128,
-          def: 92,
-          spa: 91,
-          spd: 91,
-          spe: 161,
+          hp: 44,
+          atk: 67,
+          def: 49,
+          spa: 43,
+          spd: 47,
+          spe: 85,
         },
         anatomy: ['beak', 'wings', 'legs', 'claws', 'tail'],
-        captureResistance: 90,
-        xpYield: 1.5,
+        captureResistance: 30,
+        xpYield: 0.8,
         talentPaths: ['skydancer', 'tempo', 'skirmisher'],
         talentExtras: [
           {
             id: 'yonderwing-family-grit',
-            name: 'Yonderwing Grit',
+            name: 'Yondwisp Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'yonderwing-family-focus',
-            name: 'Yonderwing Focus',
+            name: 'Yondwisp Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,7 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -86,7 +87,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 5,
-            moveId: 'breeze-cut',
+            moveId: 'frost-nip',
           },
           {
             level: 9,
@@ -213,7 +214,495 @@ export const FAMILY = defineFamily(
           'buffeting-wind',
           'shoulder-bump',
           'glimmer',
-          'breeze-cut',
+          'frost-nip',
+          'gentle-glow',
+          'stare-down',
+          'swoop',
+          'whistling-wind',
+          'current-ram',
+          'quick-step',
+          'halo-strike',
+          'favouring-wind',
+          'gale-slice',
+          'rolling-charge',
+          'breaker-slam',
+          'steady-breath',
+          'talon-dive',
+          'vortex-lance',
+          'silver-mist',
+          'crushing-hug',
+          'gleam-lance',
+          'dawn-ray',
+          'skyfall-strike',
+          'gale-call',
+          'all-in-rush',
+          'radiant-rush',
+          'bracing-stance',
+          'zenith-plunge',
+          'jetstream-burst',
+          'daystar-smite',
+          'titan-press',
+          'lumen-ward',
+          'maelstrom-crush',
+          'grand-clamour',
+        ],
+        teachable: [
+          'bite',
+          'charge',
+          'contact',
+          'guard',
+          'interrupt',
+          'powder',
+          'priority',
+          'sound',
+          'weather',
+        ],
+        evolutions: [
+          {
+            to: 'farplume',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'farplume',
+        index: 1090,
+        familyId: 'yonderwing',
+        stage: 2,
+        final: false,
+        name: 'Farsail',
+        types: ['air'],
+        base: {
+          hp: 60,
+          atk: 90,
+          def: 65,
+          spa: 58,
+          spd: 65,
+          spe: 114,
+        },
+        anatomy: ['beak', 'wings', 'legs', 'claws', 'tail'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['skydancer', 'tempo', 'skirmisher'],
+        talentExtras: [
+          {
+            id: 'yonderwing-family-grit',
+            name: 'Yondwisp Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'yonderwing-family-focus',
+            name: 'Yondwisp Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'air',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 1,
+            moveId: 'glimmer',
+          },
+          {
+            level: 5,
+            moveId: 'frost-nip',
+          },
+          {
+            level: 9,
+            moveId: 'gentle-glow',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'swoop',
+          },
+          {
+            level: 23,
+            moveId: 'whistling-wind',
+          },
+          {
+            level: 29,
+            moveId: 'current-ram',
+          },
+          {
+            level: 35,
+            moveId: 'quick-step',
+          },
+          {
+            level: 42,
+            moveId: 'halo-strike',
+          },
+          {
+            level: 50,
+            moveId: 'favouring-wind',
+          },
+          {
+            level: 58,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 67,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 77,
+            moveId: 'breaker-slam',
+          },
+          {
+            level: 88,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 100,
+            moveId: 'talon-dive',
+          },
+          {
+            level: 113,
+            moveId: 'vortex-lance',
+          },
+          {
+            level: 127,
+            moveId: 'silver-mist',
+          },
+          {
+            level: 142,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 158,
+            moveId: 'gleam-lance',
+          },
+          {
+            level: 175,
+            moveId: 'dawn-ray',
+          },
+          {
+            level: 193,
+            moveId: 'skyfall-strike',
+          },
+          {
+            level: 212,
+            moveId: 'gale-call',
+          },
+          {
+            level: 232,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 253,
+            moveId: 'radiant-rush',
+          },
+          {
+            level: 275,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 298,
+            moveId: 'zenith-plunge',
+          },
+          {
+            level: 322,
+            moveId: 'jetstream-burst',
+          },
+          {
+            level: 347,
+            moveId: 'daystar-smite',
+          },
+          {
+            level: 373,
+            moveId: 'titan-press',
+          },
+          {
+            level: 400,
+            moveId: 'lumen-ward',
+          },
+          {
+            level: 430,
+            moveId: 'maelstrom-crush',
+          },
+          {
+            level: 460,
+            moveId: 'grand-clamour',
+          },
+        ],
+        movePlan: [
+          'buffeting-wind',
+          'shoulder-bump',
+          'glimmer',
+          'frost-nip',
+          'gentle-glow',
+          'stare-down',
+          'swoop',
+          'whistling-wind',
+          'current-ram',
+          'quick-step',
+          'halo-strike',
+          'favouring-wind',
+          'gale-slice',
+          'rolling-charge',
+          'breaker-slam',
+          'steady-breath',
+          'talon-dive',
+          'vortex-lance',
+          'silver-mist',
+          'crushing-hug',
+          'gleam-lance',
+          'dawn-ray',
+          'skyfall-strike',
+          'gale-call',
+          'all-in-rush',
+          'radiant-rush',
+          'bracing-stance',
+          'zenith-plunge',
+          'jetstream-burst',
+          'daystar-smite',
+          'titan-press',
+          'lumen-ward',
+          'maelstrom-crush',
+          'grand-clamour',
+        ],
+        teachable: [
+          'bite',
+          'charge',
+          'contact',
+          'guard',
+          'interrupt',
+          'powder',
+          'priority',
+          'sound',
+          'weather',
+        ],
+        evolutions: [
+          {
+            to: 'yonderwing',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'yonderwing',
+        index: 381,
+        familyId: 'yonderwing',
+        stage: 3,
+        final: true,
+        name: 'Yonderwing',
+        types: ['air'],
+        base: {
+          hp: 86,
+          atk: 129,
+          def: 93,
+          spa: 85,
+          spd: 92,
+          spe: 163,
+        },
+        anatomy: ['beak', 'wings', 'legs', 'claws', 'tail'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['skydancer', 'tempo', 'skirmisher'],
+        talentExtras: [
+          {
+            id: 'yonderwing-family-grit',
+            name: 'Yondwisp Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'yonderwing-family-focus',
+            name: 'Yondwisp Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'air',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 1,
+            moveId: 'glimmer',
+          },
+          {
+            level: 5,
+            moveId: 'frost-nip',
+          },
+          {
+            level: 9,
+            moveId: 'gentle-glow',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'swoop',
+          },
+          {
+            level: 23,
+            moveId: 'whistling-wind',
+          },
+          {
+            level: 29,
+            moveId: 'current-ram',
+          },
+          {
+            level: 35,
+            moveId: 'quick-step',
+          },
+          {
+            level: 42,
+            moveId: 'halo-strike',
+          },
+          {
+            level: 50,
+            moveId: 'favouring-wind',
+          },
+          {
+            level: 58,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 67,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 77,
+            moveId: 'breaker-slam',
+          },
+          {
+            level: 88,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 100,
+            moveId: 'talon-dive',
+          },
+          {
+            level: 113,
+            moveId: 'vortex-lance',
+          },
+          {
+            level: 127,
+            moveId: 'silver-mist',
+          },
+          {
+            level: 142,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 158,
+            moveId: 'gleam-lance',
+          },
+          {
+            level: 175,
+            moveId: 'dawn-ray',
+          },
+          {
+            level: 193,
+            moveId: 'skyfall-strike',
+          },
+          {
+            level: 212,
+            moveId: 'gale-call',
+          },
+          {
+            level: 232,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 253,
+            moveId: 'radiant-rush',
+          },
+          {
+            level: 275,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 298,
+            moveId: 'zenith-plunge',
+          },
+          {
+            level: 322,
+            moveId: 'jetstream-burst',
+          },
+          {
+            level: 347,
+            moveId: 'daystar-smite',
+          },
+          {
+            level: 373,
+            moveId: 'titan-press',
+          },
+          {
+            level: 400,
+            moveId: 'lumen-ward',
+          },
+          {
+            level: 430,
+            moveId: 'maelstrom-crush',
+          },
+          {
+            level: 460,
+            moveId: 'grand-clamour',
+          },
+        ],
+        movePlan: [
+          'buffeting-wind',
+          'shoulder-bump',
+          'glimmer',
+          'frost-nip',
           'gentle-glow',
           'stare-down',
           'swoop',
@@ -257,11 +746,31 @@ export const FAMILY = defineFamily(
           'weather',
         ],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'yondlet',
+        habitats: [
+          'the high winds over the First Wilds',
+          'the crown of the giant-tree forest',
+          'the fossil cliffs',
+        ],
+        climates: ['forest'],
+        underground: false,
+      },
+      {
+        formId: 'farplume',
+        habitats: [
+          'the high winds over the First Wilds',
+          'the crown of the giant-tree forest',
+          'the fossil cliffs',
+        ],
+        climates: ['forest'],
+        underground: false,
+      },
       {
         formId: 'yonderwing',
         habitats: [
@@ -278,6 +787,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  yonderwing:
+  yondlet:
     'The elder of wind among the three elders of the First Wilds, the wanderer of the sky: an ancient wind-bird with clawed fingers on its wing bend, long layered tail streamers, a hooked beak and a crest of long swept plumes.',
+  farplume: 'A developing crest and the emerging markings of Yonderwing.',
+  yonderwing:
+    'Single legendary form: both wings spread wide and high (two clawed fingers at each near wing bend), tail streamers sweeping behind (hook), a swept-back crest of cloud-white plumes, a hooked beak. The elders say the wind is only the wake of Yonderwing, still passing far overhead after a hundred thousand years.',
 };

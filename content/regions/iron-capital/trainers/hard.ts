@@ -9,7 +9,7 @@
  */
 import type { RelLevel } from '../../../../src/contracts/bands';
 import type { Difficulty, TrainerDef } from '../../../../src/contracts/trainer';
-import { CLASS, spot, type TrainerSpot, trainer } from './common';
+import { CLASS, type MemberSpec, spot, type TrainerSpot, trainer } from './common';
 
 /** Near the hall's floor once Hard (×1.05) or Master (×1.10) raise them. */
 const REL: RelLevel = [200, 230];
@@ -24,7 +24,7 @@ interface Extra {
   s: number;
   at: readonly [number, number];
   on: readonly Difficulty[];
-  team: string[];
+  team: MemberSpec[];
   intro: string;
   defeat: string;
 }
@@ -74,7 +74,15 @@ const EXTRAS: readonly Extra[] = [
     s: 150,
     at: [1, 1],
     on: HARD_MASTER,
-    team: ['nivisnout', 'spurbrawl', 'thatchgeck', 'fenstilt', 'fieldbore', 'illumite'],
+    team: [
+      'nivisnout',
+      'spurbrawl',
+      'thatchgeck',
+      'fenstilt',
+      'fieldbore',
+      'illumite',
+      { m: 'sunpray', on: ['hard'] },
+    ],
     intro: 'I buy scrap by the ton. You weigh very little.',
     defeat: 'Heavier than you look.',
   },

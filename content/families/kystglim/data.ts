@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'kystglim',
-      root: 'kystglim',
-      forms: ['kystglim'],
+      root: 'kystlet',
+      forms: ['kystlet', 'shoreglow', 'kystglim'],
       homeRegion: 'fjord',
       branching: false,
     },
     forms: [
       {
-        id: 'kystglim',
-        index: 167,
+        id: 'kystlet',
+        index: 973,
         familyId: 'kystglim',
         stage: 1,
-        final: true,
-        name: 'Kystglim',
+        final: false,
+        name: 'Kystlet',
         types: ['water', 'light'],
         base: {
-          hp: 129,
-          atk: 89,
-          def: 93,
-          spa: 117,
-          spd: 107,
-          spe: 67,
+          hp: 81,
+          atk: 41,
+          def: 58,
+          spa: 72,
+          spd: 66,
+          spe: 42,
         },
         anatomy: ['fins', 'tail', 'noLegs'],
-        captureResistance: 90,
-        xpYield: 1.5,
+        captureResistance: 30,
+        xpYield: 0.8,
         talentPaths: ['tidecaller', 'flamekeeper', 'marathoner'],
         talentExtras: [
           {
             id: 'kystglim-family-grit',
-            name: 'Kystglim Grit',
+            name: 'Kystlet Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'kystglim-family-focus',
-            name: 'Kystglim Focus',
+            name: 'Kystlet Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,7 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -130,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
+            moveId: 'rime-dart',
           },
           {
             level: 88,
@@ -224,7 +225,475 @@ export const FAMILY = defineFamily(
           'radiant-mend',
           'steady-breath',
           'rain-chant',
-          'ecliptic-swing',
+          'rime-dart',
+          'breaker-slam',
+          'echo-burst',
+          'dawn-ray',
+          'frost-lance',
+          'deluge-beam',
+          'silver-mist',
+          'nebula-ray',
+          'lumen-ward',
+          'bracing-stance',
+          'cold-snap',
+          'radiant-rush',
+          'tidal-mend',
+          'grand-clamour',
+          'abyss-geyser',
+          'nova-collapse',
+          'zenith-radiance',
+          'daystar-smite',
+          'whiteout',
+          'titan-press',
+        ],
+        teachable: ['beam', 'contact', 'guard', 'heal', 'weather'],
+        evolutions: [
+          {
+            to: 'shoreglow',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'shoreglow',
+        index: 974,
+        familyId: 'kystglim',
+        stage: 2,
+        final: false,
+        name: 'Shoreglow',
+        types: ['water', 'light'],
+        base: {
+          hp: 107,
+          atk: 54,
+          def: 75,
+          spa: 95,
+          spd: 88,
+          spe: 55,
+        },
+        anatomy: ['fins', 'tail', 'noLegs'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['tidecaller', 'flamekeeper', 'marathoner'],
+        talentExtras: [
+          {
+            id: 'kystglim-family-grit',
+            name: 'Kystlet Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spa',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'kystglim-family-focus',
+            name: 'Kystlet Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'water',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'glimmer',
+          },
+          {
+            level: 1,
+            moveId: 'biting-chill',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'spray-shot',
+          },
+          {
+            level: 9,
+            moveId: 'gentle-glow',
+          },
+          {
+            level: 13,
+            moveId: 'stardust-flick',
+          },
+          {
+            level: 18,
+            moveId: 'prism-dart',
+          },
+          {
+            level: 23,
+            moveId: 'quick-step',
+          },
+          {
+            level: 29,
+            moveId: 'undertow',
+          },
+          {
+            level: 35,
+            moveId: 'current-ram',
+          },
+          {
+            level: 42,
+            moveId: 'gravity-tug',
+          },
+          {
+            level: 50,
+            moveId: 'radiant-mend',
+          },
+          {
+            level: 58,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 67,
+            moveId: 'rain-chant',
+          },
+          {
+            level: 77,
+            moveId: 'rime-dart',
+          },
+          {
+            level: 88,
+            moveId: 'breaker-slam',
+          },
+          {
+            level: 100,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 113,
+            moveId: 'dawn-ray',
+          },
+          {
+            level: 127,
+            moveId: 'frost-lance',
+          },
+          {
+            level: 142,
+            moveId: 'deluge-beam',
+          },
+          {
+            level: 158,
+            moveId: 'silver-mist',
+          },
+          {
+            level: 175,
+            moveId: 'nebula-ray',
+          },
+          {
+            level: 193,
+            moveId: 'lumen-ward',
+          },
+          {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'cold-snap',
+          },
+          {
+            level: 253,
+            moveId: 'radiant-rush',
+          },
+          {
+            level: 275,
+            moveId: 'tidal-mend',
+          },
+          {
+            level: 298,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 322,
+            moveId: 'abyss-geyser',
+          },
+          {
+            level: 347,
+            moveId: 'nova-collapse',
+          },
+          {
+            level: 373,
+            moveId: 'zenith-radiance',
+          },
+          {
+            level: 400,
+            moveId: 'daystar-smite',
+          },
+          {
+            level: 430,
+            moveId: 'whiteout',
+          },
+          {
+            level: 460,
+            moveId: 'titan-press',
+          },
+        ],
+        movePlan: [
+          'glimmer',
+          'biting-chill',
+          'shoulder-bump',
+          'spray-shot',
+          'gentle-glow',
+          'stardust-flick',
+          'prism-dart',
+          'quick-step',
+          'undertow',
+          'current-ram',
+          'gravity-tug',
+          'radiant-mend',
+          'steady-breath',
+          'rain-chant',
+          'rime-dart',
+          'breaker-slam',
+          'echo-burst',
+          'dawn-ray',
+          'frost-lance',
+          'deluge-beam',
+          'silver-mist',
+          'nebula-ray',
+          'lumen-ward',
+          'bracing-stance',
+          'cold-snap',
+          'radiant-rush',
+          'tidal-mend',
+          'grand-clamour',
+          'abyss-geyser',
+          'nova-collapse',
+          'zenith-radiance',
+          'daystar-smite',
+          'whiteout',
+          'titan-press',
+        ],
+        teachable: ['beam', 'contact', 'guard', 'heal', 'weather'],
+        evolutions: [
+          {
+            to: 'kystglim',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'kystglim',
+        index: 167,
+        familyId: 'kystglim',
+        stage: 3,
+        final: true,
+        name: 'Kystglim',
+        types: ['water', 'light'],
+        base: {
+          hp: 137,
+          atk: 69,
+          def: 96,
+          spa: 120,
+          spd: 110,
+          spe: 70,
+        },
+        anatomy: ['fins', 'tail', 'noLegs'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['tidecaller', 'flamekeeper', 'marathoner'],
+        talentExtras: [
+          {
+            id: 'kystglim-family-grit',
+            name: 'Kystlet Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spa',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'kystglim-family-focus',
+            name: 'Kystlet Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'water',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'glimmer',
+          },
+          {
+            level: 1,
+            moveId: 'biting-chill',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'spray-shot',
+          },
+          {
+            level: 9,
+            moveId: 'gentle-glow',
+          },
+          {
+            level: 13,
+            moveId: 'stardust-flick',
+          },
+          {
+            level: 18,
+            moveId: 'prism-dart',
+          },
+          {
+            level: 23,
+            moveId: 'quick-step',
+          },
+          {
+            level: 29,
+            moveId: 'undertow',
+          },
+          {
+            level: 35,
+            moveId: 'current-ram',
+          },
+          {
+            level: 42,
+            moveId: 'gravity-tug',
+          },
+          {
+            level: 50,
+            moveId: 'radiant-mend',
+          },
+          {
+            level: 58,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 67,
+            moveId: 'rain-chant',
+          },
+          {
+            level: 77,
+            moveId: 'rime-dart',
+          },
+          {
+            level: 88,
+            moveId: 'breaker-slam',
+          },
+          {
+            level: 100,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 113,
+            moveId: 'dawn-ray',
+          },
+          {
+            level: 127,
+            moveId: 'frost-lance',
+          },
+          {
+            level: 142,
+            moveId: 'deluge-beam',
+          },
+          {
+            level: 158,
+            moveId: 'silver-mist',
+          },
+          {
+            level: 175,
+            moveId: 'nebula-ray',
+          },
+          {
+            level: 193,
+            moveId: 'lumen-ward',
+          },
+          {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'cold-snap',
+          },
+          {
+            level: 253,
+            moveId: 'radiant-rush',
+          },
+          {
+            level: 275,
+            moveId: 'tidal-mend',
+          },
+          {
+            level: 298,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 322,
+            moveId: 'abyss-geyser',
+          },
+          {
+            level: 347,
+            moveId: 'nova-collapse',
+          },
+          {
+            level: 373,
+            moveId: 'zenith-radiance',
+          },
+          {
+            level: 400,
+            moveId: 'daystar-smite',
+          },
+          {
+            level: 430,
+            moveId: 'whiteout',
+          },
+          {
+            level: 460,
+            moveId: 'titan-press',
+          },
+        ],
+        movePlan: [
+          'glimmer',
+          'biting-chill',
+          'shoulder-bump',
+          'spray-shot',
+          'gentle-glow',
+          'stardust-flick',
+          'prism-dart',
+          'quick-step',
+          'undertow',
+          'current-ram',
+          'gravity-tug',
+          'radiant-mend',
+          'steady-breath',
+          'rain-chant',
+          'rime-dart',
           'breaker-slam',
           'echo-burst',
           'dawn-ray',
@@ -247,11 +716,23 @@ export const FAMILY = defineFamily(
         ],
         teachable: ['beam', 'contact', 'guard', 'heal', 'weather'],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'kystlet',
+        habitats: ['fjords', 'kelp forests', 'the drowned church'],
+        climates: ['cold', 'forest'],
+        underground: false,
+      },
+      {
+        formId: 'shoreglow',
+        habitats: ['fjords', 'kelp forests', 'the drowned church'],
+        climates: ['cold', 'forest'],
+        underground: false,
+      },
       {
         formId: 'kystglim',
         habitats: ['fjords', 'kelp forests', 'the drowned church'],
@@ -264,6 +745,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  kystglim:
+  kystlet:
     'A vast lantern-whale of the fjord deeps, the sea Keeper of the Sound, with rows of light organs on its flanks and a glowing lure-fin on its brow.',
+  shoreglow: 'A developing crest and the emerging markings of Kystglim.',
+  kystglim:
+    'Single form (legendary): the sea Keeper of the Sound. One of the Three Keepers of the Sound. Fishers who lose their way at night follow the lights under the water home.',
 };

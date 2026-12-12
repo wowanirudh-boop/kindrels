@@ -44,10 +44,21 @@ export const brief: FamilyBrief = {
       anatomy: ['legs', 'jaws', 'wings'],
     },
     {
-      formId: formId('tizzhawk'),
-      name: 'Tizzhawk',
+      formId: formId('tizzwing'),
+      name: 'Tizzglide',
       stage: 2,
       from: formId('tizzfly'),
+      cls: 'm',
+      scale: 1,
+      types: ['air', 'bug'],
+      change: 'A developing crest and the emerging markings of Tizzhawk',
+      anatomy: ['legs', 'jaws', 'wings'],
+    },
+    {
+      formId: formId('tizzhawk'),
+      name: 'Tizzhawk',
+      stage: 3,
+      from: formId('tizzwing'),
       cls: 'm',
       scale: 1,
       types: ['air', 'bug'],
@@ -59,8 +70,8 @@ export const brief: FamilyBrief = {
     {
       formId: formId('tizzwire'),
       name: 'Tizzwire',
-      stage: 2,
-      from: formId('tizzfly'),
+      stage: 3,
+      from: formId('tizzwing'),
       cls: 'm',
       scale: 1,
       types: ['electric', 'normal'],
@@ -77,6 +88,6 @@ export const brief: FamilyBrief = {
   ],
   nameNotes:
     'Tizz (a buzz, a dither) + fly; + hawk (dragonflies that hunt on the wing are called hawkers); + wire.',
-  alternates: ['Tizzwing', 'Tazzler'],
+  alternates: ['Tizzglide', 'Tazzler'],
   lore: 'On still evenings in the capital the wires hum a little louder wherever a Tizzwire has settled.',
 };

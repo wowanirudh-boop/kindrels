@@ -10,7 +10,7 @@
  * Elder before Terrace's confrontation, the tomb guardian at Starwell's confrontation, the
  * Firstborn after the First Wilds' last boss.
  */
-import { classId, type FamilyId, type TrainerId } from '../../src/contracts/ids';
+import { classId, type FamilyId, formId, type TrainerId } from '../../src/contracts/ids';
 import type { TrainerDef } from '../../src/contracts/trainer';
 import { STORY_LEGENDARY_TRAINERS } from './legendaries';
 
@@ -34,7 +34,7 @@ function ancient(o: {
     storyPos: o.story,
     classId: classId('warden'),
     aiProfile: 'defensive',
-    team: { members: [{ familyId: o.family as FamilyId }] },
+    team: { members: [{ familyId: o.family as FamilyId, formOverride: formId(o.family) }] },
     format: 'singles',
     intro: [o.intro],
     defeat: [o.defeat],
@@ -42,7 +42,7 @@ function ancient(o: {
   return Object.freeze(def);
 }
 
-/** The legendary each story legendary trainer fields (its family; single-form families). */
+/** The final form each story legendary trainer fields, also the ID of its family. */
 export const STORY_LEGENDARY_FAMILIES = Object.freeze({
   elder: 'dewmantle',
   tombGuardian: 'gorgipede',

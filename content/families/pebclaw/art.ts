@@ -1,4 +1,5 @@
 import type { FormArt, FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ca, ci, el, form, lf, lw, motion, pc, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'pebclaw';
@@ -285,5 +286,5 @@ function eyeCap(a: FormArt): FormArt {
 
 export default {
   provenance: provenance('content/families/pebclaw/brief.ts', 'ART2-C', 2),
-  arts: [eyeCap(pebclaw), eyeCap(pebtor)],
+  arts: growingStages([eyeCap(pebclaw), eyeCap(pebtor)], ['pebgrip', 4, 1, 0, 2, 'm']),
 } satisfies FormArtModule;

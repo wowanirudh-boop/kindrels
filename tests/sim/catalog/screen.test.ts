@@ -1,6 +1,6 @@
 /**
  * The Catalog screen's data over the real regional catalogs (track CATALOG): a region's view
- * lists its 200 forms, the national view the 800 catalog forms, and a form outside the catalogs
+ * lists its regional forms, the national view the 1148 catalog forms, and a form outside the catalogs
  * (a pilot extra, such as the old campus partners) joins the national view once seen, never a
  * region's.
  */
@@ -10,6 +10,7 @@ import { CONTENT } from '../../../content/index';
 import type { FormId } from '../../../src/contracts/ids';
 import { REGION_IDS } from '../../../src/contracts/ids';
 import { withBits } from '../../../src/engine/progression/history';
+import { FULL_CATALOG_RULES, sharedCountFor } from '../../../src/engine/progression/validators/catalogCounts';
 import {
   filterForms,
   knownFamilies,
@@ -24,9 +25,9 @@ import { outsideForms } from '../../../tools/catalog-report/main';
 describe('catalog screen data over the regional catalogs', () => {
   const src = catalogSource(CONTENT, []);
 
-  it('shows each region its own 200 forms', () => {
+  it('shows each region its own regional forms', () => {
     for (const r of REGION_IDS) {
-      expect(regionTally(src, r).forms.total, r).toBe(200);
+      expect(regionTally(src, r).forms.total, r).toBe(90 + sharedCountFor(FULL_CATALOG_RULES, r));
       const listed = filterForms(src, { ...NO_FILTER, region: r });
       const cat = CONTENT.catalogs.get(r);
       expect(new Set(listed.map((f) => f.id))).toEqual(
@@ -35,9 +36,9 @@ describe('catalog screen data over the regional catalogs', () => {
     }
   });
 
-  it('shows the national catalog as the 800 catalog forms on a new game', () => {
-    expect(overallTally(src).total).toBe(800);
-    expect(filterForms(src, NO_FILTER)).toHaveLength(800);
+  it('shows the national catalog as the 1148 catalog forms on a new game', () => {
+    expect(overallTally(src).total).toBe(1148);
+    expect(filterForms(src, NO_FILTER)).toHaveLength(1148);
     const outside = outsideForms();
     for (const id of nationalForms(src)) expect(outside.has(id)).toBe(false);
   });
@@ -49,7 +50,7 @@ describe('catalog screen data over the regional catalogs', () => {
     const seen = catalogSource(CONTENT, [], { seen: withBits('', [form.index]), caught: '' });
     // Listed (integrator ruling 3), but no wild table, gift or starter offers it: counting it
     // would put the national total out of reach (planning/pilot-obtain/REPORT.md).
-    expect(overallTally(seen)).toEqual({ seen: 0, caught: 0, total: 800 });
+    expect(overallTally(seen)).toEqual({ seen: 0, caught: 0, total: 1148 });
     expect(filterForms(seen, NO_FILTER).some((f) => f.id === extra)).toBe(true);
     for (const r of REGION_IDS)
       expect(filterForms(seen, { ...NO_FILTER, region: r }).some((f) => f.id === extra)).toBe(false);
@@ -58,9 +59,10 @@ describe('catalog screen data over the regional catalogs', () => {
   it('never counts a form outside the catalogs that was only seen, even all of them', () => {
     const all = [...outsideForms()].map((id) => CONTENT.forms.get(id)?.index as number);
     const seen = catalogSource(CONTENT, [], { seen: withBits('', all), caught: '' });
-    expect(overallTally(seen).total).toBe(800);
-    expect(filterForms(seen, NO_FILTER)).toHaveLength(800 + all.length);
-    for (const r of REGION_IDS) expect(regionTally(seen, r).forms.total, r).toBe(200);
+    expect(overallTally(seen).total).toBe(1148);
+    expect(filterForms(seen, NO_FILTER)).toHaveLength(1148 + all.length);
+    for (const r of REGION_IDS)
+      expect(regionTally(seen, r).forms.total, r).toBe(90 + sharedCountFor(FULL_CATALOG_RULES, r));
   });
 
   it('counts a caught form outside the catalogs (an old campus partner), so it never blocks the total', () => {
@@ -69,7 +71,7 @@ describe('catalog screen data over the regional catalogs', () => {
     if (!form) throw new Error('no extra form');
     const bits = withBits('', [form.index]);
     const owned = catalogSource(CONTENT, [], { seen: bits, caught: bits });
-    expect(overallTally(owned)).toEqual({ seen: 1, caught: 1, total: 801 });
+    expect(overallTally(owned)).toEqual({ seen: 1, caught: 1, total: 1149 });
   });
 
   it('counts in each region only the home families its catalogs list, never a pilot extra', () => {

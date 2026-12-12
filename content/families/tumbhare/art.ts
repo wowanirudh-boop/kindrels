@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -285,5 +286,5 @@ const tumblebuck = form({
 
 export default {
   provenance: provenance('content/families/tumbhare/brief.ts', 'P14', 1),
-  arts: [tumbhare, tumblebuck],
+  arts: growingStages([tumbhare, tumblebuck], ['tumbbound', 18, 1, 2, 0, 'm']),
 } satisfies FormArtModule;

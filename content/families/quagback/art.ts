@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   el,
@@ -368,5 +369,5 @@ const quagbarrow = form({
 
 export default {
   provenance: provenance('content/families/quagback/brief.ts', 'ART2-C', 1),
-  arts: [quagback, quagbarrow],
+  arts: growingStages([quagback, quagbarrow], ['quagplate', 18, 0.9254, 1, 0, 'm']),
 } satisfies FormArtModule;

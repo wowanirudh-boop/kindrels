@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ci,
   el,
@@ -247,5 +248,5 @@ const bathyseer = form({
 
 export default {
   provenance: provenance('content/families/bathyseer/brief.ts', 'P01', 1),
-  arts: [bathyseer],
+  arts: growingStages([bathyseer], ['veilmind', 21, 0.9673, 0, 4, 'm'], ['inklet', 2, 0.9916, 3, 4, 'xs']),
 } satisfies FormArtModule;

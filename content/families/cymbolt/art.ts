@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   claws,
@@ -380,5 +381,5 @@ const cymbastorm = form({
 
 export default {
   provenance: provenance('content/families/cymbolt/brief.ts', 'T23d', 2),
-  arts: [cymbolt, cymbastorm],
+  arts: growingStages([cymbolt, cymbastorm], ['cymcharge', 18, 1, 8, -1, 'm']),
 } satisfies FormArtModule;

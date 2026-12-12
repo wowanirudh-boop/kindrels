@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -199,5 +200,5 @@ const lockantler = form({
 
 export default {
   provenance: provenance('content/families/lockantler/brief.ts', 'P08', 1),
-  arts: [lockantler],
+  arts: growingStages([lockantler], ['keytine', 16, 0.9958, 6, 0, 'm'], ['lockcalf', 1, 0.9958, 2, 0, 'xs']),
 } satisfies FormArtModule;

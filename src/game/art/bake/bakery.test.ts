@@ -115,7 +115,11 @@ describe('bakery', () => {
   it('refreshes each touched page once per batch', async () => {
     const { b, log } = bakery();
     await b.ensure(ALL, 'icon');
-    expect(log.filter((l) => l.startsWith('refresh'))).toEqual(['refresh kindrel-art-1']);
+    // The complete v0.83 roster exceeds one 2048 px sheet of 64 px icons.
+    expect(log.filter((l) => l.startsWith('refresh'))).toEqual([
+      'refresh kindrel-art-1',
+      'refresh kindrel-art-2',
+    ]);
   });
 
   it('evicts unpinned pages under a tight budget but keeps pinned forms baked', async () => {

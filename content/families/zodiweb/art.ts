@@ -1,5 +1,6 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import { carapace, fangs, type XY } from '../../art/plans/arachnid';
+import { growingStages } from '../../art/plans/growth';
 import { ca, ci, el, form, lf, lw, mk, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'zodiweb';
@@ -511,5 +512,5 @@ const zodivolt = form({
 
 export default {
   provenance: provenance('content/families/zodiweb/brief.ts', batch, 3),
-  arts: [zodiweb, zodispin, zodivolt],
+  arts: growingStages([zodiweb, zodispin, zodivolt], ['zodisilken', 0, 1, -1, 0, 'm']),
 } satisfies FormArtModule;

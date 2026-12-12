@@ -48,7 +48,7 @@ import { combine32, createRng, deriveSeed, fnv1a32 } from '../../src/engine/rng'
 import { buildNpcTeam } from '../../src/engine/trainers';
 import { hallOfTrainer, type RegionPack, regionPacks, teamSizeDeps } from '../../src/game/campaign/regions';
 import { outcome, play, Tally } from './sims';
-import { agent, balanceSetup, battleRoster, npcTeam } from './teams';
+import { agent, balanceSetup, battleRoster, CATALOG_FORM_IDS, npcTeam } from './teams';
 
 /** The region played at each k: the five standard regions, then the three advanced ones. */
 export const REGION_BY_K: readonly RegionId[] = [...STANDARD_REGION_IDS, ...ADVANCED_REGION_IDS];
@@ -287,7 +287,7 @@ const FAMILIES = [...CONTENT.families.values()].sort((a, b) => (a.id < b.id ? -1
 const typesOf = (f: FamilyDef): Set<TypeId> =>
   new Set(f.forms.flatMap((id) => [...(CONTENT.forms.get(id)?.types ?? [])]));
 const isLegendary = (f: FamilyDef) => f.forms.some((id) => CONTENT.forms.get(id)?.legendary);
-const catalogFamily = (f: FamilyDef) => f.forms.every((id) => (CONTENT.forms.get(id)?.index ?? 9999) <= 800);
+const catalogFamily = (f: FamilyDef) => f.forms.every((id) => CATALOG_FORM_IDS.has(id));
 
 /** Non-legendary catalog families whose home is the region (all of them when fewer than 12). */
 export function regionFamilies(region: RegionId): FamilyDef[] {

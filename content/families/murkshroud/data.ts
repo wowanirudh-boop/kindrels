@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'murkshroud',
-      root: 'murkshroud',
-      forms: ['murkshroud'],
+      root: 'murkmote',
+      forms: ['murkmote', 'dimcloak', 'murkshroud'],
       homeRegion: 'canopy',
       branching: false,
     },
     forms: [
       {
-        id: 'murkshroud',
-        index: 220,
+        id: 'murkmote',
+        index: 1001,
         familyId: 'murkshroud',
         stage: 1,
-        final: true,
-        name: 'Murkshroud',
+        final: false,
+        name: 'Murkmote',
         types: ['dark'],
         base: {
-          hp: 122,
-          atk: 114,
-          def: 92,
-          spa: 97,
-          spd: 83,
-          spe: 110,
+          hp: 70,
+          atk: 63,
+          def: 51,
+          spa: 45,
+          spd: 46,
+          spe: 61,
         },
         anatomy: ['wings', 'floating', 'legs'],
-        captureResistance: 90,
-        xpYield: 1.5,
+        captureResistance: 30,
+        xpYield: 0.8,
         talentPaths: ['duskstalker', 'marathoner', 'medic'],
         talentExtras: [
           {
             id: 'murkshroud-family-grit',
-            name: 'Murkshroud Grit',
+            name: 'Murkmote Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'murkshroud-family-focus',
-            name: 'Murkshroud Focus',
+            name: 'Murkmote Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,475 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'sly-nip',
+          },
+          {
+            level: 1,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'sneer',
+          },
+          {
+            level: 9,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 23,
+            moveId: 'shade-swipe',
+          },
+          {
+            level: 29,
+            moveId: 'chitter',
+          },
+          {
+            level: 35,
+            moveId: 'quick-step',
+          },
+          {
+            level: 42,
+            moveId: 'swarm-darts',
+          },
+          {
+            level: 50,
+            moveId: 'goad',
+          },
+          {
+            level: 58,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 67,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 77,
+            moveId: 'favouring-wind',
+          },
+          {
+            level: 88,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 100,
+            moveId: 'umbral-wave',
+          },
+          {
+            level: 113,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 127,
+            moveId: 'husk-breaker',
+          },
+          {
+            level: 142,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 158,
+            moveId: 'talon-dive',
+          },
+          {
+            level: 175,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 193,
+            moveId: 'eclipse-rend',
+          },
+          {
+            level: 212,
+            moveId: 'dark-scheme',
+          },
+          {
+            level: 232,
+            moveId: 'skyfall-strike',
+          },
+          {
+            level: 253,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 275,
+            moveId: 'gale-call',
+          },
+          {
+            level: 298,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 322,
+            moveId: 'midnight-requiem',
+          },
+          {
+            level: 347,
+            moveId: 'titan-press',
+          },
+          {
+            level: 373,
+            moveId: 'hive-onslaught',
+          },
+          {
+            level: 400,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 430,
+            moveId: 'zenith-plunge',
+          },
+          {
+            level: 460,
+            moveId: 'grand-clamour',
+          },
+        ],
+        movePlan: [
+          'sly-nip',
+          'buffeting-wind',
+          'shoulder-bump',
+          'sneer',
+          'breeze-cut',
+          'stare-down',
+          'cheap-shot',
+          'shade-swipe',
+          'chitter',
+          'quick-step',
+          'swarm-darts',
+          'goad',
+          'gloom-pulse',
+          'rolling-charge',
+          'favouring-wind',
+          'gale-slice',
+          'umbral-wave',
+          'crushing-hug',
+          'husk-breaker',
+          'steady-breath',
+          'talon-dive',
+          'echo-burst',
+          'eclipse-rend',
+          'dark-scheme',
+          'skyfall-strike',
+          'all-in-rush',
+          'gale-call',
+          'grim-reckoning',
+          'midnight-requiem',
+          'titan-press',
+          'hive-onslaught',
+          'bracing-stance',
+          'zenith-plunge',
+          'grand-clamour',
+        ],
+        teachable: ['beam', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'powder', 'weather'],
+        evolutions: [
+          {
+            to: 'dimcloak',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'dimcloak',
+        index: 1002,
+        familyId: 'murkshroud',
+        stage: 2,
+        final: false,
+        name: 'Dimcloak',
+        types: ['dark'],
+        base: {
+          hp: 97,
+          atk: 89,
+          def: 72,
+          spa: 63,
+          spd: 64,
+          spe: 86,
+        },
+        anatomy: ['wings', 'floating', 'legs'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['duskstalker', 'marathoner', 'medic'],
+        talentExtras: [
+          {
+            id: 'murkshroud-family-grit',
+            name: 'Murkmote Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'murkshroud-family-focus',
+            name: 'Murkmote Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'dark',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'sly-nip',
+          },
+          {
+            level: 1,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'sneer',
+          },
+          {
+            level: 9,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 23,
+            moveId: 'shade-swipe',
+          },
+          {
+            level: 29,
+            moveId: 'chitter',
+          },
+          {
+            level: 35,
+            moveId: 'quick-step',
+          },
+          {
+            level: 42,
+            moveId: 'swarm-darts',
+          },
+          {
+            level: 50,
+            moveId: 'goad',
+          },
+          {
+            level: 58,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 67,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 77,
+            moveId: 'favouring-wind',
+          },
+          {
+            level: 88,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 100,
+            moveId: 'umbral-wave',
+          },
+          {
+            level: 113,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 127,
+            moveId: 'husk-breaker',
+          },
+          {
+            level: 142,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 158,
+            moveId: 'talon-dive',
+          },
+          {
+            level: 175,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 193,
+            moveId: 'eclipse-rend',
+          },
+          {
+            level: 212,
+            moveId: 'dark-scheme',
+          },
+          {
+            level: 232,
+            moveId: 'skyfall-strike',
+          },
+          {
+            level: 253,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 275,
+            moveId: 'gale-call',
+          },
+          {
+            level: 298,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 322,
+            moveId: 'midnight-requiem',
+          },
+          {
+            level: 347,
+            moveId: 'titan-press',
+          },
+          {
+            level: 373,
+            moveId: 'hive-onslaught',
+          },
+          {
+            level: 400,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 430,
+            moveId: 'zenith-plunge',
+          },
+          {
+            level: 460,
+            moveId: 'grand-clamour',
+          },
+        ],
+        movePlan: [
+          'sly-nip',
+          'buffeting-wind',
+          'shoulder-bump',
+          'sneer',
+          'breeze-cut',
+          'stare-down',
+          'cheap-shot',
+          'shade-swipe',
+          'chitter',
+          'quick-step',
+          'swarm-darts',
+          'goad',
+          'gloom-pulse',
+          'rolling-charge',
+          'favouring-wind',
+          'gale-slice',
+          'umbral-wave',
+          'crushing-hug',
+          'husk-breaker',
+          'steady-breath',
+          'talon-dive',
+          'echo-burst',
+          'eclipse-rend',
+          'dark-scheme',
+          'skyfall-strike',
+          'all-in-rush',
+          'gale-call',
+          'grim-reckoning',
+          'midnight-requiem',
+          'titan-press',
+          'hive-onslaught',
+          'bracing-stance',
+          'zenith-plunge',
+          'grand-clamour',
+        ],
+        teachable: ['beam', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'powder', 'weather'],
+        evolutions: [
+          {
+            to: 'murkshroud',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'murkshroud',
+        index: 220,
+        familyId: 'murkshroud',
+        stage: 3,
+        final: true,
+        name: 'Murkshroud',
+        types: ['dark'],
+        base: {
+          hp: 127,
+          atk: 116,
+          def: 94,
+          spa: 84,
+          spd: 85,
+          spe: 112,
+        },
+        anatomy: ['wings', 'floating', 'legs'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['duskstalker', 'marathoner', 'medic'],
+        talentExtras: [
+          {
+            id: 'murkshroud-family-grit',
+            name: 'Murkmote Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'murkshroud-family-focus',
+            name: 'Murkmote Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'dark',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -247,11 +716,31 @@ export const FAMILY = defineFamily(
         ],
         teachable: ['beam', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'powder', 'weather'],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'murkmote',
+        habitats: [
+          'the canopy at night along the migration route',
+          'the walkway towns at dusk',
+          'the savanna forest edge',
+        ],
+        climates: ['forest', 'plains'],
+        underground: false,
+      },
+      {
+        formId: 'dimcloak',
+        habitats: [
+          'the canopy at night along the migration route',
+          'the walkway towns at dusk',
+          'the savanna forest edge',
+        ],
+        climates: ['forest', 'plains'],
+        underground: false,
+      },
       {
         formId: 'murkshroud',
         habitats: [
@@ -268,6 +757,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  murkshroud:
+  murkmote:
     'The Wanderer: a vast plum-black night moth that drifts over the canopy like a hooded cloak, with pale zig-zag bands and a pair of gold comma eye marks on its huge scalloped wings.',
+  dimcloak: 'A developing crest and the emerging markings of Murkshroud.',
+  murkshroud:
+    'Single legendary form: a vast hooded night moth with scalloped, tailed wings and comma eye marks. Walkway towns say that when Murkshroud lands on a lantern a traveller is coming home; it has flown the whole migration road since before the ruins fell.',
 };

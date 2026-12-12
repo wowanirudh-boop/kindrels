@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ca, ci, el, form, jointLeg, lw, motion, pa, pc, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'fossipinch';
@@ -286,5 +287,5 @@ const fossiclast = form({
 
 export default {
   provenance: provenance('content/families/fossipinch/brief.ts', 'T23d', 3),
-  arts: [fossipinch, fossiclast],
+  arts: growingStages([fossipinch, fossiclast], ['fossigrip', 16, 0.9707, 1, 1, 'm']),
 } satisfies FormArtModule;

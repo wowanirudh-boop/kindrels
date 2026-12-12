@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -389,5 +390,5 @@ const tektiforge = form({
 
 export default {
   provenance: provenance('content/families/tektibun/brief.ts', batch, 3),
-  arts: [tektibun, tektiflare, tektiforge],
+  arts: growingStages([tektibun, tektiflare, tektiforge], ['tektihop', 4, 1, 3, 0, 'm']),
 } satisfies FormArtModule;

@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   earLeaf,
@@ -185,5 +186,5 @@ const plodavan = form({
 
 export default {
   provenance: provenance('content/families/plodavan/brief.ts', 'P11', 1),
-  arts: [plodavan],
+  arts: growingStages([plodavan], ['caravanter', 0, 1, 2, 0, 'm'], ['plodlet', 0, 1, -5, 0, 'xs']),
 } satisfies FormArtModule;

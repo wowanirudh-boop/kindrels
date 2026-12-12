@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   el,
   form,
@@ -217,5 +218,5 @@ const crestwyrm = form({
 
 export default {
   provenance: provenance('content/families/crestwyrm/brief.ts', 'P02', 1),
-  arts: [crestwyrm],
+  arts: growingStages([crestwyrm], ['ridgecoil', 18, 0.9495, 8, 0, 'm'], ['crestel', 0, 1, -2, 0, 'xs']),
 } satisfies FormArtModule;

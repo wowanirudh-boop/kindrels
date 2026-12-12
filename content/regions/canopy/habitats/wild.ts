@@ -13,6 +13,7 @@
  * Levels: `relLevel` positions are per mille of the region's band (§3.3), rising along the
  * intended route: the first forest route at [40, 100] up to the lava tubes at [560, 640].
  */
+
 import type { RelLevel } from '../../../../src/contracts/bands';
 import type { FormId, HabitatId, RegionId } from '../../../../src/contracts/ids';
 import type { Provenance } from '../../../../src/contracts/provenance';
@@ -24,6 +25,7 @@ import type {
   Rarity,
   RegionCatalog,
 } from '../../../../src/contracts/world';
+import { regionCatalog } from '../../../catalog/regions';
 
 /** Level placement per habitat (per mille of the band). */
 export const CANOPY_LEVELS = {
@@ -121,8 +123,8 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
       slot('outcrag', 15, L.lianaway, 'uncommon'), // fighting/rock: pyramid terraces
       slot('maltap', 15, L.lianaway, 'common', { periods: NIGHT }), // dark: ruins at night
       slot('micaflit', 20, L.lianaway), // air/rock: ruin pillars, pyramid summits
-      slot('oxsickle', 4, L.lianaway, 'rare'), // bug/metal, single stage
-      slot('nebulmoth', 3, L.lianaway, 'rare', { periods: NIGHT }), // astra/ghost, single stage: pyramid tops at night
+      slot('oxbud', 4, L.lianaway, 'rare'), // bug/metal, single stage
+      slot('nebulit', 3, L.lianaway, 'rare', { periods: NIGHT }), // astra/ghost, single stage: pyramid tops at night
     ],
   },
   {
@@ -140,7 +142,7 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
       slot('maulbruin', 14, L.lianaway, 'uncommon'), // fighting/light: canopy walkways, fig trees
       slot('tickeen', 12, L.lianaway, 'uncommon'), // psychic/normal: lookout branches
       slot('nettlepuff', 10, L.lianaway, 'uncommon'), // air/poison: canopy updrafts
-      slot('lyngdrone', 4, L.lianaway, 'rare'), // bug, single stage: flower glades
+      slot('lynglet', 4, L.lianaway, 'rare'), // bug, single stage: flower glades
     ],
   },
   {
@@ -158,10 +160,10 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
       slot('riftspin', 12, L.aqueduct, 'uncommon'), // electric/rock: ruined towers
       slot('thrumbit', 12, L.aqueduct, 'uncommon'), // bug/electric: old cuttings
       slot('jetwisp', 12, L.aqueduct, 'uncommon', { weather: WIND }), // air: treetop air
-      slot('oldbrowse', 3, L.aqueduct, 'rare'), // normal/dragon, single stage: high walls
-      slot('ridgetusk', 3, L.aqueduct, 'rare'), // terra/fighting, single stage: forest edges (v0.77: not before the third hall)
-      slot('nightgape', 3, L.aqueduct, 'rare', { periods: NIGHT }), // normal, single stage: canopy hollows (v0.77: not before the third hall)
-      slot('fifecada', 4, L.aqueduct, 'rare'), // bug, single stage: treetops (v0.77: not before the third hall)
+      slot('twigcalf', 3, L.aqueduct, 'rare'), // normal/dragon, single stage: high walls
+      slot('ridgepig', 3, L.aqueduct, 'rare'), // terra/fighting, single stage: forest edges (v0.77: not before the third hall)
+      slot('nightnip', 3, L.aqueduct, 'rare', { periods: NIGHT }), // normal, single stage: canopy hollows (v0.77: not before the third hall)
+      slot('fifepip', 4, L.aqueduct, 'rare'), // bug, single stage: treetops (v0.77: not before the third hall)
     ],
   },
   {
@@ -192,7 +194,7 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
       slot('lunspur', 15, L.reef), // fighting: river stones, piers
       slot('cowlwhip', 12, L.reef, 'uncommon'), // dark: mangrove pools
       slot('lampip', 12, L.reef, 'uncommon', { periods: NIGHT }), // light: harbour lanes at night
-      slot('aurapuff', 3, L.reef, 'rare'), // light, single stage: sunny coastal shallows
+      slot('auraflit', 3, L.reef, 'rare'), // light, single stage: sunny coastal shallows
     ],
   },
   {
@@ -225,7 +227,7 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
       slot('ohmbarb', 25, L.riverCaves), // normal/electric: river caves
       slot('nacrab', 20, L.riverCaves), // water/rock: river caves
       slot('tanglewisp', 12, L.riverCaves, 'uncommon'), // electric/ghost: sea caves
-      slot('irnscute', 4, L.riverCaves, 'rare'), // metal/dark, single stage: flooded sinkholes
+      slot('irnchip', 4, L.riverCaves, 'rare'), // metal/dark, single stage: flooded sinkholes
     ],
   },
   {
@@ -239,7 +241,7 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
       slot('oozeskip', 25, L.riverCaves), // terra/water: river caves with muddy banks
       slot('chasmole', 20, L.riverCaves), // psychic/dark: flooded catacomb walls
       slot('illumite', 15, L.riverCaves, 'uncommon'), // light: ruin crypts
-      slot('nivisnout', 4, L.riverCaves, 'rare'), // bug/ice, single stage: cool river caves
+      slot('nivipig', 4, L.riverCaves, 'rare'), // bug/ice, single stage: cool river caves
     ],
   },
   {
@@ -268,7 +270,7 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
       slot('oozeskip', 25, L.sinkhole), // terra/water: sinkholes with muddy banks
       slot('mortwig', 20, L.sinkhole), // dark/bug: buried leaf litter
       slot('mazemite', 15, L.sinkhole), // bug: wet leaf litter
-      slot('asterfist', 3, L.sinkhole, 'rare'), // fighting/astra, single stage: soft burrows (v0.77: not before the third hall)
+      slot('asterbud', 3, L.sinkhole, 'rare'), // fighting/astra, single stage: soft burrows (v0.77: not before the third hall)
     ],
   },
   {
@@ -298,7 +300,7 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
       slot('logcub', 25, L.snowfield), // fire/normal: pine woods
       slot('icequill', 20, L.snowfield), // poison/ice: meltwater streams
       slot('lampip', 15, L.snowfield, 'common', { periods: DUSK }), // light: birch woods at dusk
-      slot('lockantler', 4, L.snowfield, 'rare'), // metal, single stage: mountain passes
+      slot('lockcalf', 4, L.snowfield, 'rare'), // metal, single stage: mountain passes
     ],
   },
   {
@@ -312,7 +314,7 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
       slot('mittenfold', 30, L.summit), // ice/light: misty summit meadows
       slot('mimleaf', 25, L.summit), // ice: frost-capped summit
       slot('rivglim', 12, L.summit, 'uncommon', { weather: FOG }), // metal/light: damp ledges
-      slot('lodestride', 4, L.summit, 'rare'), // metal/astra, single stage: iron-rich scree under the northern lights
+      slot('lodeling', 4, L.summit, 'rare'), // metal/astra, single stage: iron-rich scree under the northern lights
     ],
   },
   {
@@ -327,7 +329,7 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
       slot('meltbead', 20, L.caldera), // bug/fire: volcanic caldera
       slot('hailcub', 18, L.caldera), // rock/astra: crater rims
       slot('outcrag', 15, L.caldera), // fighting/rock: caldera
-      slot('obsipede', 4, L.caldera, 'rare'), // fire, single stage: lava tubes
+      slot('obsichip', 4, L.caldera, 'rare'), // fire, single stage: lava tubes
     ],
   },
   {
@@ -341,7 +343,7 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
       slot('meltbead', 30, L.tubes), // bug/fire: lava tubes
       slot('oasthatch', 25, L.tubes), // fire: lava tubes
       slot('outcrag', 15, L.tubes), // fighting/rock: lava tubes
-      slot('obsipede', 5, L.tubes, 'rare'), // fire, single stage: lava tubes
+      slot('obsichip', 5, L.tubes, 'rare'), // fire, single stage: lava tubes
     ],
   },
   {
@@ -354,44 +356,14 @@ export const CANOPY_HABITATS: readonly HabitatDef[] = [
     slots: [
       slot('clodskip', 35, L.tubes), // terra: mud-volcano fields
       slot('jotquoll', 20, L.tubes), // astra/terra: burrows
-      slot('obsipede', 4, L.tubes, 'rare'), // fire, single stage: lava tubes
-      slot('lodestride', 5, L.tubes, 'rare'), // metal/astra, single stage
+      slot('obsichip', 4, L.tubes, 'rare'), // fire, single stage: lava tubes
+      slot('lodeling', 5, L.tubes, 'rare'), // metal/astra, single stage
     ],
   },
 ];
-
-const ids = (s: string) => s.split(' ') as FormId[];
 
 /**
  * The Canopy catalog in real form ids: `content/catalog/plan.json`'s `canopy` entry with every
  * slot resolved to its bound family's form (a test checks it against the plan).
  */
-export const CANOPY_CATALOG: RegionCatalog = {
-  regionId: region,
-  exclusive: ids(
-    'mantlegrip meandrel mournloom murkshroud moonwisp mesmit mesmerhum mesmeray mulchip mulchant ' +
-      'mulcharch mudlid mudlatch mudvault mizzlet mizzlehop mizzlesail mortwig mortleaf mortcloak ' +
-      'moxidart moxiglide moxidrake meltbead meltdome meltlantern mossnip mosstalon muckdrift muckbloom ' +
-      'maltap malgloom mazemite mazeweaver mythroll mythseer micaflit micaglide marblenip marbleclaw ' +
-      'maulbruin maulshine mindstomp mindquill mimleaf mimfrost mittenfold mittenglow nectwade ' +
-      'nectopond nightgape oxsickle obsipede nebulmoth oastvolt nimbburrow noxcinder oozecrust ' +
-      'nacrebrawl ohmspine',
-  ),
-  shared: ids(
-    'impkin impolith impugil imprime impulsite impshade impcinder newtflick newtshade newtwraith ' +
-      'onyxcoil onyxwhorl onyxspire hailcub hailbrawn hailcrater heedkit heedmeer heedwatch cirrip ' +
-      'cirrotern cirrogust charlug charsnout chartusk clodskip clodfin clodcrater loamsnout loambore ' +
-      'loamhulk jotquoll jotstalk jothowler oakshoot oakshear oakglaive exojab exohook exopummel ' +
-      'logcub logsmolder logblaze nubhowl nubbellow nubthunder oasthatch oastrunner oastcrown nimbdip ' +
-      'nimbplunge nimbstorm rushpip rushwing rushgale lampip lampbeam lampcrown jadebud jadethorn ' +
-      'jadefrond langlet langclaw langrampart rheokit rheowyrm rheostorm noxfuzz noxbristle noxdread ' +
-      'jetwisp jetswift jetcyclone riftspin riftlasso riftloom thrumbit thrumcoil thrumline oozeskip ' +
-      'oozewade oozebarrow nettlepuff nettlesail tanglewisp tanglevolt illumite illumipede tinsbill ' +
-      'tinselstilt fieldbore fieldtusk cowlwhip cowlfang ebbpinch ebbcleaver folihop foliscythe ' +
-      'nookfern nookhart orbwade orbcrescent eeriefoal eeriesteed icequill icenettle rivglim ' +
-      'rivlantern threnwhelp threndrake lunspur lunbrute nacrab nacrestone outcrag outbastion ' +
-      'noctkit noctvolt jaspling jaspermaw tumbhare tumblebuck ohmbarb ohmgulper tuskpup tuskboulder ' +
-      'chasmole chasmseer tickeen ticksentry lockantler ridgetusk nivisnout aurapuff lyngdrone ' +
-      'irnscute lodestride oldbrowse asterfist fifecada',
-  ),
-};
+export const CANOPY_CATALOG: RegionCatalog = regionCatalog('canopy');

@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'brimbub',
       root: 'brimbub',
-      forms: ['brimbub', 'brimboil'],
+      forms: ['brimbub', 'brimfoam', 'brimboil'],
       homeRegion: 'starwell',
       branching: false,
     },
@@ -32,12 +32,12 @@ export const FAMILY = defineFamily(
         name: 'Brimbub',
         types: ['fire', 'poison'],
         base: {
-          hp: 58,
-          atk: 67,
-          def: 51,
-          spa: 72,
-          spd: 57,
-          spe: 45,
+          hp: 60,
+          atk: 46,
+          def: 53,
+          spa: 76,
+          spd: 58,
+          spe: 47,
         },
         anatomy: ['noLegs'],
         captureResistance: 30,
@@ -97,7 +97,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'venom-prick',
+            moveId: 'breeze-cut',
           },
           {
             level: 5,
@@ -149,7 +149,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'hot-paw',
+            moveId: 'chime-pulse',
           },
           {
             level: 100,
@@ -227,7 +227,7 @@ export const FAMILY = defineFamily(
         movePlan: [
           'cinder-flick',
           'battle-cry',
-          'venom-prick',
+          'breeze-cut',
           'stare-down',
           'foul-mist',
           'frost-nip',
@@ -240,7 +240,7 @@ export const FAMILY = defineFamily(
           'searing-brand',
           'rolling-charge',
           'venom-dose',
-          'hot-paw',
+          'chime-pulse',
           'echo-burst',
           'blight-pulse',
           'frost-lance',
@@ -263,28 +263,261 @@ export const FAMILY = defineFamily(
         teachable: ['beam', 'drain', 'guard', 'hazard', 'powder', 'weather'],
         evolutions: [
           {
-            to: 'brimboil',
-            ep: 160,
+            to: 'brimfoam',
+            ep: 100,
             conditions: [],
           },
         ],
         obtain: ['wild'],
       },
       {
+        id: 'brimfoam',
+        index: 1223,
+        familyId: 'brimbub',
+        stage: 2,
+        final: false,
+        name: 'Brimfoam',
+        types: ['fire', 'poison'],
+        base: {
+          hp: 76,
+          atk: 60,
+          def: 66,
+          spa: 95,
+          spd: 72,
+          spe: 61,
+        },
+        anatomy: ['legs', 'tail'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['flamekeeper', 'venomist', 'arcanist'],
+        talentExtras: [
+          {
+            id: 'brimbub-family-grit',
+            name: 'Brimbub Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spa',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'brimbub-family-focus',
+            name: 'Brimbub Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'fire',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'cinder-flick',
+          },
+          {
+            level: 1,
+            moveId: 'dig-in',
+          },
+          {
+            level: 1,
+            moveId: 'venom-prick',
+          },
+          {
+            level: 5,
+            moveId: 'stare-down',
+          },
+          {
+            level: 9,
+            moveId: 'mud-fling',
+          },
+          {
+            level: 13,
+            moveId: 'foul-mist',
+          },
+          {
+            level: 18,
+            moveId: 'bile-spit',
+          },
+          {
+            level: 23,
+            moveId: 'quick-step',
+          },
+          {
+            level: 29,
+            moveId: 'dust-spiral',
+          },
+          {
+            level: 35,
+            moveId: 'ash-cloud',
+          },
+          {
+            level: 42,
+            moveId: 'gall-strike',
+          },
+          {
+            level: 50,
+            moveId: 'miasma-wave',
+          },
+          {
+            level: 58,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 67,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 77,
+            moveId: 'flare-lash',
+          },
+          {
+            level: 88,
+            moveId: 'searing-brand',
+          },
+          {
+            level: 100,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 113,
+            moveId: 'blight-pulse',
+          },
+          {
+            level: 127,
+            moveId: 'bedrock-pulse',
+          },
+          {
+            level: 142,
+            moveId: 'furnace-breath',
+          },
+          {
+            level: 158,
+            moveId: 'blaze-rush',
+          },
+          {
+            level: 175,
+            moveId: 'umbral-wave',
+          },
+          {
+            level: 193,
+            moveId: 'purge-draught',
+          },
+          {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'magma-surge',
+          },
+          {
+            level: 253,
+            moveId: 'eclipse-rend',
+          },
+          {
+            level: 275,
+            moveId: 'sun-call',
+          },
+          {
+            level: 298,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 322,
+            moveId: 'pyre-burst',
+          },
+          {
+            level: 347,
+            moveId: 'core-eruption',
+          },
+          {
+            level: 373,
+            moveId: 'venom-deluge',
+          },
+          {
+            level: 400,
+            moveId: 'kiln-crash',
+          },
+          {
+            level: 430,
+            moveId: 'midnight-requiem',
+          },
+          {
+            level: 460,
+            moveId: 'titan-press',
+          },
+        ],
+        movePlan: [
+          'cinder-flick',
+          'dig-in',
+          'venom-prick',
+          'stare-down',
+          'mud-fling',
+          'foul-mist',
+          'bile-spit',
+          'quick-step',
+          'dust-spiral',
+          'ash-cloud',
+          'gall-strike',
+          'miasma-wave',
+          'gloom-pulse',
+          'steady-breath',
+          'flare-lash',
+          'searing-brand',
+          'echo-burst',
+          'blight-pulse',
+          'bedrock-pulse',
+          'furnace-breath',
+          'blaze-rush',
+          'umbral-wave',
+          'purge-draught',
+          'bracing-stance',
+          'magma-surge',
+          'eclipse-rend',
+          'sun-call',
+          'grand-clamour',
+          'pyre-burst',
+          'core-eruption',
+          'venom-deluge',
+          'kiln-crash',
+          'midnight-requiem',
+          'titan-press',
+        ],
+        teachable: ['beam', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'weather'],
+        evolutions: [
+          {
+            to: 'brimboil',
+            ep: 450,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution'],
+      },
+      {
         id: 'brimboil',
         index: 802,
         familyId: 'brimbub',
-        stage: 2,
+        stage: 3,
         final: true,
         name: 'Brimboil',
         types: ['fire', 'poison'],
         base: {
-          hp: 85,
-          atk: 97,
-          def: 75,
-          spa: 104,
-          spd: 83,
-          spe: 66,
+          hp: 90,
+          atk: 69,
+          def: 79,
+          spa: 114,
+          spd: 88,
+          spe: 70,
         },
         anatomy: ['noLegs', 'hands'],
         captureResistance: 65,
@@ -344,7 +577,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'venom-prick',
+            moveId: 'breeze-cut',
           },
           {
             level: 5,
@@ -396,7 +629,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 88,
-            moveId: 'hot-paw',
+            moveId: 'chime-pulse',
           },
           {
             level: 100,
@@ -474,7 +707,7 @@ export const FAMILY = defineFamily(
         movePlan: [
           'cinder-flick',
           'battle-cry',
-          'venom-prick',
+          'breeze-cut',
           'stare-down',
           'foul-mist',
           'frost-nip',
@@ -487,7 +720,7 @@ export const FAMILY = defineFamily(
           'searing-brand',
           'rolling-charge',
           'venom-dose',
-          'hot-paw',
+          'chime-pulse',
           'echo-burst',
           'blight-pulse',
           'frost-lance',
@@ -520,6 +753,12 @@ export const FAMILY = defineFamily(
         underground: true,
       },
       {
+        formId: 'brimfoam',
+        habitats: ['crater pools', 'underground springs (if the underground layer is approved)'],
+        climates: ['hot'],
+        underground: true,
+      },
+      {
         formId: 'brimboil',
         habitats: ['crater pools', 'underground springs (if the underground layer is approved)'],
         climates: ['hot'],
@@ -533,6 +772,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   brimbub:
     'A sulphur-gold newt of the crater hot springs: warty glossy skin, a flame-red breeding crest along its back and violet sulphur bubbles boiling off it. Grown, it rears up on its forelegs with the crest blazing.',
+  brimfoam: 'A developing crest and the emerging markings of Brimboil.',
   brimboil:
     'Grows into a big newt reared up on straight forelegs, the crest blazing tall along the whole back and more bubbles boiling off it. Travellers boil eggs in the crater pools; a Brimboil decides whose eggs are done.',
 };

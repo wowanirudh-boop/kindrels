@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -137,5 +138,5 @@ const lichenback = form({
 
 export default {
   provenance: provenance('content/families/lichenback/brief.ts', 'P08', 1),
-  arts: [lichenback],
+  arts: growingStages([lichenback], ['lichenshell', 18, 0.934, 3, 0, 'm'], ['mosspeck', 2, 1, -5, 0, 'xs']),
 } satisfies FormArtModule;

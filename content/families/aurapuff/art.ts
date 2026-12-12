@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -128,5 +129,5 @@ const aurapuff = form({
 
 export default {
   provenance: provenance('content/families/aurapuff/brief.ts', 'p16', 1),
-  arts: [aurapuff],
+  arts: growingStages([aurapuff], ['cloudtuft', 1, 1, 18, 13, 's'], ['auraflit', 2, 1, 18, 18, 'xs']),
 } satisfies FormArtModule;

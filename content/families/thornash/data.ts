@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'thornash',
       root: 'thornash',
-      forms: ['thornash', 'kilnthorn'],
+      forms: ['thornash', 'thorncoal', 'kilnthorn'],
       homeRegion: 'starwell',
       branching: false,
     },
@@ -32,12 +32,12 @@ export const FAMILY = defineFamily(
         name: 'Thornash',
         types: ['fire'],
         base: {
-          hp: 44,
-          atk: 75,
-          def: 52,
-          spa: 76,
-          spd: 44,
-          spe: 45,
+          hp: 48,
+          atk: 47,
+          def: 57,
+          spa: 86,
+          spd: 48,
+          spe: 50,
         },
         anatomy: ['legs', 'tail', 'jaws', 'claws'],
         captureResistance: 30,
@@ -123,11 +123,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'flare-lash',
+            moveId: 'gloom-pulse',
           },
           {
             level: 67,
-            moveId: 'gloom-pulse',
+            moveId: 'flare-lash',
           },
           {
             level: 77,
@@ -179,7 +179,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'all-in-rush',
+            moveId: 'ancestral-blast',
           },
           {
             level: 298,
@@ -223,8 +223,8 @@ export const FAMILY = defineFamily(
           'quick-step',
           'cheap-shot',
           'searing-brand',
-          'flare-lash',
           'gloom-pulse',
+          'flare-lash',
           'steady-breath',
           'goad',
           'furnace-breath',
@@ -237,7 +237,240 @@ export const FAMILY = defineFamily(
           'sun-call',
           'bracing-stance',
           'dark-scheme',
-          'all-in-rush',
+          'ancestral-blast',
+          'pyre-burst',
+          'kiln-crash',
+          'core-eruption',
+          'grand-clamour',
+          'midnight-requiem',
+          'jagged-ground',
+          'titan-press',
+        ],
+        teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'sound', 'weather'],
+        evolutions: [
+          {
+            to: 'thorncoal',
+            ep: 100,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+      },
+      {
+        id: 'thorncoal',
+        index: 1242,
+        familyId: 'thornash',
+        stage: 2,
+        final: false,
+        name: 'Thorncoal',
+        types: ['fire'],
+        base: {
+          hp: 60,
+          atk: 59,
+          def: 71,
+          spa: 106,
+          spd: 60,
+          spe: 60,
+        },
+        anatomy: ['legs', 'tail', 'jaws', 'claws'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['flamekeeper', 'arcanist', 'marksman'],
+        talentExtras: [
+          {
+            id: 'thornash-family-grit',
+            name: 'Thornash Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spa',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'thornash-family-focus',
+            name: 'Thornash Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'fire',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'cinder-flick',
+          },
+          {
+            level: 1,
+            moveId: 'dig-in',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'kindle',
+          },
+          {
+            level: 9,
+            moveId: 'mud-fling',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'hot-paw',
+          },
+          {
+            level: 23,
+            moveId: 'ash-cloud',
+          },
+          {
+            level: 29,
+            moveId: 'dust-spiral',
+          },
+          {
+            level: 35,
+            moveId: 'quick-step',
+          },
+          {
+            level: 42,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 50,
+            moveId: 'searing-brand',
+          },
+          {
+            level: 58,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 67,
+            moveId: 'flare-lash',
+          },
+          {
+            level: 77,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 88,
+            moveId: 'goad',
+          },
+          {
+            level: 100,
+            moveId: 'furnace-breath',
+          },
+          {
+            level: 113,
+            moveId: 'blaze-rush',
+          },
+          {
+            level: 127,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 142,
+            moveId: 'bedrock-pulse',
+          },
+          {
+            level: 158,
+            moveId: 'umbral-wave',
+          },
+          {
+            level: 175,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 193,
+            moveId: 'magma-surge',
+          },
+          {
+            level: 212,
+            moveId: 'sun-call',
+          },
+          {
+            level: 232,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 253,
+            moveId: 'dark-scheme',
+          },
+          {
+            level: 275,
+            moveId: 'ancestral-blast',
+          },
+          {
+            level: 298,
+            moveId: 'pyre-burst',
+          },
+          {
+            level: 322,
+            moveId: 'kiln-crash',
+          },
+          {
+            level: 347,
+            moveId: 'core-eruption',
+          },
+          {
+            level: 373,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 400,
+            moveId: 'midnight-requiem',
+          },
+          {
+            level: 430,
+            moveId: 'jagged-ground',
+          },
+          {
+            level: 460,
+            moveId: 'titan-press',
+          },
+        ],
+        movePlan: [
+          'cinder-flick',
+          'dig-in',
+          'shoulder-bump',
+          'kindle',
+          'mud-fling',
+          'stare-down',
+          'hot-paw',
+          'ash-cloud',
+          'dust-spiral',
+          'quick-step',
+          'cheap-shot',
+          'searing-brand',
+          'gloom-pulse',
+          'flare-lash',
+          'steady-breath',
+          'goad',
+          'furnace-breath',
+          'blaze-rush',
+          'echo-burst',
+          'bedrock-pulse',
+          'umbral-wave',
+          'crushing-hug',
+          'magma-surge',
+          'sun-call',
+          'bracing-stance',
+          'dark-scheme',
+          'ancestral-blast',
           'pyre-burst',
           'kiln-crash',
           'core-eruption',
@@ -250,7 +483,7 @@ export const FAMILY = defineFamily(
         evolutions: [
           {
             to: 'kilnthorn',
-            ep: 160,
+            ep: 450,
             conditions: [
               {
                 kind: 'catalyst',
@@ -259,23 +492,23 @@ export const FAMILY = defineFamily(
             ],
           },
         ],
-        obtain: ['wild'],
+        obtain: ['evolution'],
       },
       {
         id: 'kilnthorn',
         index: 868,
         familyId: 'thornash',
-        stage: 2,
+        stage: 3,
         final: true,
         name: 'Kilnthorn',
         types: ['fire', 'terra'],
         base: {
-          hp: 69,
-          atk: 120,
-          def: 86,
-          spa: 119,
-          spd: 69,
-          spe: 69,
+          hp: 76,
+          atk: 136,
+          def: 93,
+          spa: 75,
+          spd: 76,
+          spe: 76,
         },
         anatomy: ['legs', 'tail', 'jaws', 'claws'],
         captureResistance: 65,
@@ -497,6 +730,12 @@ export const FAMILY = defineFamily(
         underground: false,
       },
       {
+        formId: 'thorncoal',
+        habitats: ['red dune fields', 'sun-baked crater rims'],
+        climates: ['arid', 'hot', 'plains'],
+        underground: false,
+      },
+      {
         formId: 'kilnthorn',
         habitats: ['red dune fields', 'sun-baked crater rims'],
         climates: ['arid', 'hot', 'plains'],
@@ -510,6 +749,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   thornash:
     'A thorny desert lizard of the starwell dunes whose conical spines store the day heat; the tips glow like embers at dusk. It hides its real head and shows a spiny false-head knob on its neck.',
+  thorncoal: 'A developing crest and the emerging markings of Kilnthorn.',
   kilnthorn:
     'Raises its head and chest; the false-head knob grows a heat-shimmer frill of spines; heavier banded tail. Thornash drinks dew through grooves between its spines, so the coldest dawns leave its tips glowing brightest.',
 };

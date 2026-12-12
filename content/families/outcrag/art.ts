@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -240,5 +241,5 @@ const outbastion = form({
 
 export default {
   provenance: provenance('content/families/outcrag/brief.ts', 'ART2-C', 1),
-  arts: [outcrag, outbastion],
+  arts: growingStages([outcrag, outbastion], ['outcrop', 2, 0.9215, -7, -1, 'm']),
 } satisfies FormArtModule;

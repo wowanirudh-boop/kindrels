@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'zingfish',
       root: 'zingfish',
-      forms: ['zingfish', 'zingspear'],
+      forms: ['zingfish', 'zingfin', 'zingspear'],
       homeRegion: 'canopy',
       branching: false,
     },
@@ -32,12 +32,12 @@ export const FAMILY = defineFamily(
         name: 'Zingfish',
         types: ['electric', 'water'],
         base: {
-          hp: 58,
-          atk: 49,
-          def: 53,
-          spa: 72,
-          spd: 51,
-          spe: 77,
+          hp: 55,
+          atk: 46,
+          def: 50,
+          spa: 68,
+          spd: 48,
+          spe: 73,
         },
         anatomy: ['beak', 'wings', 'legs'],
         captureResistance: 30,
@@ -171,11 +171,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'surge-ram',
+            moveId: 'vortex-lance',
           },
           {
             level: 253,
-            moveId: 'vortex-lance',
+            moveId: 'surge-ram',
           },
           {
             level: 275,
@@ -235,8 +235,254 @@ export const FAMILY = defineFamily(
           'rain-chant',
           'riptide-rush',
           'bracing-stance',
-          'surge-ram',
           'vortex-lance',
+          'surge-ram',
+          'charged-field',
+          'grand-clamour',
+          'abyss-geyser',
+          'jetstream-burst',
+          'tempest-arc',
+          'maelstrom-crush',
+          'midnight-requiem',
+          'titan-press',
+        ],
+        teachable: [
+          'beam',
+          'bite',
+          'charge',
+          'contact',
+          'guard',
+          'heal',
+          'interrupt',
+          'powder',
+          'priority',
+          'sound',
+          'terrain',
+          'weather',
+        ],
+        evolutions: [
+          {
+            to: 'zingfin',
+            ep: 100,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+      },
+      {
+        id: 'zingfin',
+        index: 1245,
+        familyId: 'zingfish',
+        stage: 2,
+        final: false,
+        name: 'Zingtail',
+        types: ['electric', 'water'],
+        base: {
+          hp: 71,
+          atk: 60,
+          def: 64,
+          spa: 88,
+          spd: 62,
+          spe: 95,
+        },
+        anatomy: ['beak', 'wings', 'legs'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['stormcaller', 'tidecaller', 'tempo'],
+        talentExtras: [
+          {
+            id: 'zingfish-family-grit',
+            name: 'Zingfish Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spa',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'zingfish-family-focus',
+            name: 'Zingfish Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'electric',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'spray-shot',
+          },
+          {
+            level: 1,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 1,
+            moveId: 'static-nip',
+          },
+          {
+            level: 5,
+            moveId: 'stare-down',
+          },
+          {
+            level: 9,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 13,
+            moveId: 'static-hum',
+          },
+          {
+            level: 18,
+            moveId: 'spark-arc',
+          },
+          {
+            level: 23,
+            moveId: 'undertow',
+          },
+          {
+            level: 29,
+            moveId: 'quick-step',
+          },
+          {
+            level: 35,
+            moveId: 'whistling-wind',
+          },
+          {
+            level: 42,
+            moveId: 'current-ram',
+          },
+          {
+            level: 50,
+            moveId: 'numbing-pulse',
+          },
+          {
+            level: 58,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 67,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 77,
+            moveId: 'breaker-slam',
+          },
+          {
+            level: 88,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 100,
+            moveId: 'arc-lance',
+          },
+          {
+            level: 113,
+            moveId: 'deluge-beam',
+          },
+          {
+            level: 127,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 142,
+            moveId: 'storm-call',
+          },
+          {
+            level: 158,
+            moveId: 'umbral-wave',
+          },
+          {
+            level: 175,
+            moveId: 'rain-chant',
+          },
+          {
+            level: 193,
+            moveId: 'riptide-rush',
+          },
+          {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'vortex-lance',
+          },
+          {
+            level: 253,
+            moveId: 'surge-ram',
+          },
+          {
+            level: 275,
+            moveId: 'charged-field',
+          },
+          {
+            level: 298,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 322,
+            moveId: 'abyss-geyser',
+          },
+          {
+            level: 347,
+            moveId: 'jetstream-burst',
+          },
+          {
+            level: 373,
+            moveId: 'tempest-arc',
+          },
+          {
+            level: 400,
+            moveId: 'maelstrom-crush',
+          },
+          {
+            level: 430,
+            moveId: 'midnight-requiem',
+          },
+          {
+            level: 460,
+            moveId: 'titan-press',
+          },
+        ],
+        movePlan: [
+          'spray-shot',
+          'buffeting-wind',
+          'static-nip',
+          'stare-down',
+          'breeze-cut',
+          'static-hum',
+          'spark-arc',
+          'undertow',
+          'quick-step',
+          'whistling-wind',
+          'current-ram',
+          'numbing-pulse',
+          'gale-slice',
+          'steady-breath',
+          'breaker-slam',
+          'gloom-pulse',
+          'arc-lance',
+          'deluge-beam',
+          'echo-burst',
+          'storm-call',
+          'umbral-wave',
+          'rain-chant',
+          'riptide-rush',
+          'bracing-stance',
+          'vortex-lance',
+          'surge-ram',
           'charged-field',
           'grand-clamour',
           'abyss-geyser',
@@ -263,17 +509,17 @@ export const FAMILY = defineFamily(
         evolutions: [
           {
             to: 'zingspear',
-            ep: 160,
+            ep: 450,
             conditions: [],
           },
         ],
-        obtain: ['wild'],
+        obtain: ['evolution'],
       },
       {
         id: 'zingspear',
         index: 874,
         familyId: 'zingfish',
-        stage: 2,
+        stage: 3,
         final: true,
         name: 'Zingspear',
         types: ['electric', 'water'],
@@ -417,11 +663,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'surge-ram',
+            moveId: 'vortex-lance',
           },
           {
             level: 253,
-            moveId: 'vortex-lance',
+            moveId: 'surge-ram',
           },
           {
             level: 275,
@@ -481,8 +727,8 @@ export const FAMILY = defineFamily(
           'rain-chant',
           'riptide-rush',
           'bracing-stance',
-          'surge-ram',
           'vortex-lance',
+          'surge-ram',
           'charged-field',
           'grand-clamour',
           'abyss-geyser',
@@ -518,6 +764,12 @@ export const FAMILY = defineFamily(
         underground: false,
       },
       {
+        formId: 'zingfin',
+        habitats: ['shaded canopy rivers', 'overhanging roots above still pools'],
+        climates: ['forest'],
+        underground: false,
+      },
+      {
         formId: 'zingspear',
         habitats: ['shaded canopy rivers', 'overhanging roots above still pools'],
         climates: ['forest'],
@@ -531,6 +783,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   zingfish:
     'A canopy-river kingfisher that stuns fish with a spark as its bill breaks the water. A zigzag of spark-cyan feathers runs down its back; the adult dives like a thrown spear.',
+  zingfin: 'A developing crest and the emerging markings of Zingspear.',
   zingspear:
     'A larger streamlined diver, pitched head-down with wings swept back and a crest of zigzag feathers. Anglers on canopy rivers wait for the blue flash and the crack; where a Zingspear dives, the stunned fish float up for an hour.',
 };

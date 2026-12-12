@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ca, claws, form, jointLeg, lf, lw, motion, pc, po, provenance, px, sub } from '../../art/plans/kit';
 
 type P = [number, number];
@@ -192,5 +193,5 @@ const sereblade = form({
 
 export default {
   provenance: provenance('content/families/sereclaw/brief.ts', 'pilot-b', 1),
-  arts: [sereclaw, sereblade],
+  arts: growingStages([sereclaw, sereblade], ['sereslash', 0, 1, 10, 1, 'm']),
 } satisfies FormArtModule;

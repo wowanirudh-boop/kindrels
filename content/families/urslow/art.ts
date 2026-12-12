@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -339,5 +340,5 @@ const ursabrawl = form({
 
 export default {
   provenance: provenance('content/families/urslow/brief.ts', 'P12', 1),
-  arts: [urslow, ursorbit, ursabrawl],
+  arts: growingStages([urslow, ursorbit, ursabrawl], ['ursamble', 4, 1, 16, 0, 'm']),
 } satisfies FormArtModule;

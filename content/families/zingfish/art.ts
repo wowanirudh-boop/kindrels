@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -201,5 +202,5 @@ const zingspear = form({
 
 export default {
   provenance: provenance('content/families/zingfish/brief.ts', 'pilot-b', 1),
-  arts: [zingfish, zingspear],
+  arts: growingStages([zingfish, zingspear], ['zingfin', 3, 1, -23, 0, 's']),
 } satisfies FormArtModule;

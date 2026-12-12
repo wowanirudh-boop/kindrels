@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   el,
   form,
@@ -298,5 +299,5 @@ const inkwraith = form({
 
 export default {
   provenance: provenance('content/families/inkwisp/brief.ts', 'p04', 1),
-  arts: [inkwisp, inkwraith],
+  arts: growingStages([inkwisp, inkwraith], ['inkhaze', 2, 0.9991, -14, 35, 'm']),
 } satisfies FormArtModule;

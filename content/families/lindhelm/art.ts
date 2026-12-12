@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ci,
   el,
@@ -165,5 +166,5 @@ const lindhelm = form({
 
 export default {
   provenance: provenance('content/families/lindhelm/brief.ts', 'P08', 1),
-  arts: [lindhelm],
+  arts: growingStages([lindhelm], ['helmcrest', 0, 0.9995, 1, 1, 'm'], ['lindlet', 4, 0.9995, 1, 1, 'xs']),
 } satisfies FormArtModule;

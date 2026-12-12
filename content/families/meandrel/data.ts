@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'meandrel',
-      root: 'meandrel',
-      forms: ['meandrel'],
+      root: 'meanderling',
+      forms: ['meanderling', 'bendfin', 'meandrel'],
       homeRegion: 'canopy',
       branching: false,
     },
     forms: [
       {
-        id: 'meandrel',
-        index: 218,
+        id: 'meanderling',
+        index: 997,
         familyId: 'meandrel',
         stage: 1,
-        final: true,
-        name: 'Meandrel',
+        final: false,
+        name: 'Meanderling',
         types: ['water'],
         base: {
-          hp: 143,
-          atk: 107,
-          def: 103,
-          spa: 95,
-          spd: 114,
-          spe: 81,
+          hp: 79,
+          atk: 58,
+          def: 56,
+          spa: 43,
+          spd: 62,
+          spe: 44,
         },
         anatomy: ['fins', 'tail', 'noLegs', 'jaws'],
-        captureResistance: 90,
-        xpYield: 1.5,
+        captureResistance: 30,
+        xpYield: 0.8,
         talentPaths: ['tidecaller', 'marathoner', 'medic'],
         talentExtras: [
           {
             id: 'meandrel-family-grit',
-            name: 'Meandrel Grit',
+            name: 'Meanderling Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'meandrel-family-focus',
-            name: 'Meandrel Focus',
+            name: 'Meanderling Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,475 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'tide-pull',
+          },
+          {
+            level: 1,
+            moveId: 'frost-nip',
+          },
+          {
+            level: 1,
+            moveId: 'spray-shot',
+          },
+          {
+            level: 5,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 9,
+            moveId: 'biting-chill',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'current-ram',
+          },
+          {
+            level: 23,
+            moveId: 'undertow',
+          },
+          {
+            level: 29,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 35,
+            moveId: 'quick-step',
+          },
+          {
+            level: 42,
+            moveId: 'glacier-glide',
+          },
+          {
+            level: 50,
+            moveId: 'rain-chant',
+          },
+          {
+            level: 58,
+            moveId: 'breaker-slam',
+          },
+          {
+            level: 67,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 77,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 88,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 100,
+            moveId: 'fin-blade',
+          },
+          {
+            level: 113,
+            moveId: 'deluge-beam',
+          },
+          {
+            level: 127,
+            moveId: 'frost-lance',
+          },
+          {
+            level: 142,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 158,
+            moveId: 'frost-armour',
+          },
+          {
+            level: 175,
+            moveId: 'umbral-wave',
+          },
+          {
+            level: 193,
+            moveId: 'riptide-rush',
+          },
+          {
+            level: 212,
+            moveId: 'tidal-mend',
+          },
+          {
+            level: 232,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 253,
+            moveId: 'eclipse-rend',
+          },
+          {
+            level: 275,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 298,
+            moveId: 'maelstrom-crush',
+          },
+          {
+            level: 322,
+            moveId: 'abyss-geyser',
+          },
+          {
+            level: 347,
+            moveId: 'glacier-drop',
+          },
+          {
+            level: 373,
+            moveId: 'titan-press',
+          },
+          {
+            level: 400,
+            moveId: 'crystal-ward',
+          },
+          {
+            level: 430,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 460,
+            moveId: 'grand-clamour',
+          },
+        ],
+        movePlan: [
+          'tide-pull',
+          'frost-nip',
+          'spray-shot',
+          'shoulder-bump',
+          'biting-chill',
+          'stare-down',
+          'current-ram',
+          'undertow',
+          'cheap-shot',
+          'quick-step',
+          'glacier-glide',
+          'rain-chant',
+          'breaker-slam',
+          'steady-breath',
+          'gloom-pulse',
+          'rolling-charge',
+          'fin-blade',
+          'deluge-beam',
+          'frost-lance',
+          'crushing-hug',
+          'frost-armour',
+          'umbral-wave',
+          'riptide-rush',
+          'tidal-mend',
+          'all-in-rush',
+          'eclipse-rend',
+          'bracing-stance',
+          'maelstrom-crush',
+          'abyss-geyser',
+          'glacier-drop',
+          'titan-press',
+          'crystal-ward',
+          'grim-reckoning',
+          'grand-clamour',
+        ],
+        teachable: ['bite', 'contact', 'guard', 'heal', 'sound', 'weather'],
+        evolutions: [
+          {
+            to: 'bendfin',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'bendfin',
+        index: 998,
+        familyId: 'meandrel',
+        stage: 2,
+        final: false,
+        name: 'Bendfin',
+        types: ['water'],
+        base: {
+          hp: 102,
+          atk: 75,
+          def: 72,
+          spa: 55,
+          spd: 81,
+          spe: 56,
+        },
+        anatomy: ['fins', 'tail', 'noLegs', 'jaws'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['tidecaller', 'marathoner', 'medic'],
+        talentExtras: [
+          {
+            id: 'meandrel-family-grit',
+            name: 'Meanderling Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spd',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'meandrel-family-focus',
+            name: 'Meanderling Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'water',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'tide-pull',
+          },
+          {
+            level: 1,
+            moveId: 'frost-nip',
+          },
+          {
+            level: 1,
+            moveId: 'spray-shot',
+          },
+          {
+            level: 5,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 9,
+            moveId: 'biting-chill',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'current-ram',
+          },
+          {
+            level: 23,
+            moveId: 'undertow',
+          },
+          {
+            level: 29,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 35,
+            moveId: 'quick-step',
+          },
+          {
+            level: 42,
+            moveId: 'glacier-glide',
+          },
+          {
+            level: 50,
+            moveId: 'rain-chant',
+          },
+          {
+            level: 58,
+            moveId: 'breaker-slam',
+          },
+          {
+            level: 67,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 77,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 88,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 100,
+            moveId: 'fin-blade',
+          },
+          {
+            level: 113,
+            moveId: 'deluge-beam',
+          },
+          {
+            level: 127,
+            moveId: 'frost-lance',
+          },
+          {
+            level: 142,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 158,
+            moveId: 'frost-armour',
+          },
+          {
+            level: 175,
+            moveId: 'umbral-wave',
+          },
+          {
+            level: 193,
+            moveId: 'riptide-rush',
+          },
+          {
+            level: 212,
+            moveId: 'tidal-mend',
+          },
+          {
+            level: 232,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 253,
+            moveId: 'eclipse-rend',
+          },
+          {
+            level: 275,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 298,
+            moveId: 'maelstrom-crush',
+          },
+          {
+            level: 322,
+            moveId: 'abyss-geyser',
+          },
+          {
+            level: 347,
+            moveId: 'glacier-drop',
+          },
+          {
+            level: 373,
+            moveId: 'titan-press',
+          },
+          {
+            level: 400,
+            moveId: 'crystal-ward',
+          },
+          {
+            level: 430,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 460,
+            moveId: 'grand-clamour',
+          },
+        ],
+        movePlan: [
+          'tide-pull',
+          'frost-nip',
+          'spray-shot',
+          'shoulder-bump',
+          'biting-chill',
+          'stare-down',
+          'current-ram',
+          'undertow',
+          'cheap-shot',
+          'quick-step',
+          'glacier-glide',
+          'rain-chant',
+          'breaker-slam',
+          'steady-breath',
+          'gloom-pulse',
+          'rolling-charge',
+          'fin-blade',
+          'deluge-beam',
+          'frost-lance',
+          'crushing-hug',
+          'frost-armour',
+          'umbral-wave',
+          'riptide-rush',
+          'tidal-mend',
+          'all-in-rush',
+          'eclipse-rend',
+          'bracing-stance',
+          'maelstrom-crush',
+          'abyss-geyser',
+          'glacier-drop',
+          'titan-press',
+          'crystal-ward',
+          'grim-reckoning',
+          'grand-clamour',
+        ],
+        teachable: ['bite', 'contact', 'guard', 'heal', 'sound', 'weather'],
+        evolutions: [
+          {
+            to: 'meandrel',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'meandrel',
+        index: 218,
+        familyId: 'meandrel',
+        stage: 3,
+        final: true,
+        name: 'Meandrel',
+        types: ['water'],
+        base: {
+          hp: 148,
+          atk: 109,
+          def: 105,
+          spa: 82,
+          spd: 116,
+          spe: 83,
+        },
+        anatomy: ['fins', 'tail', 'noLegs', 'jaws'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['tidecaller', 'marathoner', 'medic'],
+        talentExtras: [
+          {
+            id: 'meandrel-family-grit',
+            name: 'Meanderling Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spd',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'meandrel-family-focus',
+            name: 'Meanderling Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'water',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -247,11 +716,31 @@ export const FAMILY = defineFamily(
         ],
         teachable: ['bite', 'contact', 'guard', 'heal', 'sound', 'weather'],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'meanderling',
+        habitats: [
+          'the flooded forest in the rainy season',
+          'the mangrove river mouth',
+          'the vine-choked aqueduct pools',
+        ],
+        climates: ['coast', 'forest'],
+        underground: false,
+      },
+      {
+        formId: 'bendfin',
+        habitats: [
+          'the flooded forest in the rainy season',
+          'the mangrove river mouth',
+          'the vine-choked aqueduct pools',
+        ],
+        climates: ['coast', 'forest'],
+        underground: false,
+      },
       {
         formId: 'meandrel',
         habitats: [
@@ -268,6 +757,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  meandrel:
+  meanderling:
     'A giant pink river dolphin of the flooded forest that brings the rains: a long toothed beak, a bulging melon, broad paddle flippers trailing river weed, and a meandering wave pattern along its flanks.',
+  bendfin: 'A developing crest and the emerging markings of Meandrel.',
+  meandrel:
+    'Single legendary form: a long pink river dolphin with a beak, a melon, paddle flippers and weed streamers. When the floods rise the ruin towns hear Meandrel singing under the walkways; the same spiral the builders carved on Mantlegrip is carved on its flank, for the dry season and the rains.',
 };

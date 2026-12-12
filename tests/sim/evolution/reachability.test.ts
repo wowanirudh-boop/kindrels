@@ -160,11 +160,15 @@ describe('every evolution edge can be taken in play', () => {
   it('gives the four versatile families six branches each, all reachable', () => {
     for (const fam of ['axomere', 'hexember', 'impkin', 'twillow']) {
       const root = CONTENT.forms.get(CONTENT.families.get(fam as FamilyId)?.root as FormId);
-      expect(root, fam).toBeDefined();
-      if (!root) continue;
-      expect(root.evolutions.length, fam).toBe(6);
-      for (const e of root.evolutions)
-        for (const c of e.conditions) expect(problem(root, c), `${fam} → ${e.to}`).toBeNull();
+      expect(root?.evolutions, fam).toHaveLength(1);
+      expect(root?.evolutions[0]?.conditions, fam).toEqual([]);
+      const target = root?.evolutions[0]?.to;
+      const middle = target && CONTENT.forms.get(target);
+      if (!middle) throw new Error(`${fam} has no shared middle stage`);
+      expect(middle.stage, fam).toBe(2);
+      expect(middle.evolutions, fam).toHaveLength(6);
+      for (const e of middle.evolutions)
+        for (const c of e.conditions) expect(problem(middle, c), `${fam} → ${e.to}`).toBeNull();
     }
   });
 

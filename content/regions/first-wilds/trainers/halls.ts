@@ -91,7 +91,7 @@ export const FIRST_WILDS_HALLS: readonly FirstWildsHall[] = [
       team: [
         { f: 'roastork', moves: ['searing-brand', 'magma-surge', 'steady-breath', 'furnace-breath'] },
         { f: 'tombcarp', moves: ['hold-fast', 'soul-siphon', 'eerie-whisper', 'phantom-surge'] },
-        { f: 'oasthatch', moves: ['searing-brand', 'magma-surge', 'blaze-rush', 'all-in-rush'] },
+        { f: 'oasthatch', moves: ['searing-brand', 'magma-surge', 'blaze-rush', 'steady-breath'] },
         { f: 'hexember', moves: ['steady-breath', 'searing-brand', 'quicksand-trap', 'magma-surge'] },
         { f: 'tektibun', moves: ['searing-brand', 'nebula-ray', 'magma-surge', 'pulsar-burst'] },
         { f: 'rakulit', moves: ['searing-brand', 'quicksand-trap', 'blaze-rush', 'tremor-stomp'] },
@@ -282,8 +282,7 @@ export const FIRST_WILDS_HALLS: readonly FirstWildsHall[] = [
         { f: 'zastrino', moves: ['glacier-drop', 'monolith-drop', 'biting-chill', 'all-in-rush'] },
         {
           f: 'hexember',
-          form: 'hexfrost',
-          moves: ['quicksand-trap', 'cold-snap', 'core-eruption', 'tremor-stomp'],
+          moves: ['quicksand-trap', 'searing-brand', 'magma-surge', 'bedrock-pulse'],
         },
         { f: 'zirbud', moves: ['biting-chill', 'cold-snap', 'forest-fury', 'hold-fast'] },
         { f: 'algiloth', moves: ['permafrost-maul', 'glacier-drop', 'biting-chill', 'frost-armour'] },
@@ -387,7 +386,7 @@ export const FIRST_WILDS_HALLS: readonly FirstWildsHall[] = [
       },
       team: [
         { f: 'woblobe', moves: ['rain-chant', 'maelstrom-crush', 'riptide-rush', 'bracing-stance'] },
-        { f: 'wetwader~-80', moves: ['rain-chant', 'steady-breath', 'riptide-rush', 'tide-pull'] },
+        { f: 'wetwader~-80', moves: ['rain-chant', 'steady-breath', 'breaker-slam', 'tide-pull'] },
         { f: 'ebbpinch~-80', moves: ['maelstrom-crush', 'fin-blade', 'tidal-mend', 'ambush-maul'] },
         {
           f: 'zestink~-100',
@@ -447,10 +446,9 @@ export const FIRST_WILDS_HALLS: readonly FirstWildsHall[] = [
           counter: 'Outlast five turns of rain.',
         },
         team: [
-          { f: 'wetwader', moves: ['rain-chant', 'riptide-rush', 'steady-breath', 'tide-pull'] },
+          { f: 'wetwader', moves: ['rain-chant', 'breaker-slam', 'steady-breath', 'tide-pull'] },
           {
             f: 'zestink',
-            form: 'zestoxin',
             moves: ['rain-chant', 'riptide-rush', 'hold-fast', 'purge-draught'],
           },
         ],

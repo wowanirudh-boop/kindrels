@@ -26,7 +26,6 @@ import type { RegionSources } from './obtainability';
 
 export const CATALOG16_RULES: CatalogRules = Object.freeze({
   regions: ['tidewater', 'terrace', 'starwell', 'fjord'] as const,
-  formsPerRegion: 6,
   exclusivePerRegion: 2,
   sharedPerRegion: 4,
   totalForms: 16,
@@ -34,6 +33,7 @@ export const CATALOG16_RULES: CatalogRules = Object.freeze({
   totalShared: 8,
   sharedEntries: 16,
   minSharedRegions: 2,
+  threeStageProgression: false,
 });
 
 /** Six base stats summing to `total`, as even as possible. */

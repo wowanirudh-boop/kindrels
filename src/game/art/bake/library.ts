@@ -1,5 +1,5 @@
 /** The game's form-art manifest and art library (eager manifest, lazy family art). */
-import { ART_MODULE_LOADERS } from '../../../../content';
+import { ART_MODULE_LOADERS } from '../../../../content/_lib/artLoaders';
 import type { FormArtManifestEntry } from '../../../contracts/art';
 import type { FormId } from '../../../contracts/ids';
 import { ArtLibrary } from './bakery';

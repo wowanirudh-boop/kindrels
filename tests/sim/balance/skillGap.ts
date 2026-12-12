@@ -61,7 +61,14 @@ import { buildNpcTeam } from '../../../src/engine/trainers';
 import { hallOfTrainer, teamSizeDeps } from '../../../src/game/campaign/regions';
 import { REGION_BY_K, regionFamilies } from '../../../tools/balance/difficulty';
 import { outcome, play, Tally } from '../../../tools/balance/sims';
-import { agent, BALANCE_DATA, balanceSetup, battleRoster, npcTeam } from '../../../tools/balance/teams';
+import {
+  agent,
+  BALANCE_DATA,
+  balanceSetup,
+  battleRoster,
+  CATALOG_FORM_IDS,
+  npcTeam,
+} from '../../../tools/balance/teams';
 
 export const SKILL_GAP_PLAYERS = ['masher', 'masherOver', 'smart', 'master'] as const;
 /**
@@ -252,7 +259,7 @@ function playerPool(k: number, def: TrainerDef): FamilyDef[] {
       seen.has(f.homeRegion) &&
       f.forms.every((id) => {
         const form = CONTENT.forms.get(id);
-        return form !== undefined && !form.legendary && form.index <= 800;
+        return form !== undefined && !form.legendary && CATALOG_FORM_IDS.has(id);
       }),
   );
   return visited.length >= 12 ? visited : regionFamilies(REGION_BY_K[k] as RegionId);

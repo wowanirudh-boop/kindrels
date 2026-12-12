@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -306,5 +307,5 @@ const bonflare = form({
 
 export default {
   provenance: provenance('content/families/bonfox/brief.ts', 'P01', 1),
-  arts: [bonfox, bonflare],
+  arts: growingStages([bonfox, bonflare], ['bonvixen', 27, 1, -6, 55, 'm']),
 } satisfies FormArtModule;

@@ -30,11 +30,7 @@ export const targets = (id: string) => (id === HALL_MASTERS[0] ? SKILL_GAP_TARGE
 
 /** Rows that miss today (30 battles, rates in STATUS.md). */
 export const MISSES = {
-  masterAtCounter: [
-    'fjord-hall-steamholt-master',
-    'fjord-hall-northsound-master',
-    FJORD_CHAMPION.id as string,
-  ],
+  masterAtCounter: ['fjord-hall-steamholt-master', FJORD_CHAMPION.id as string],
   masher: [
     'fjord-hall-harrow-master',
     'fjord-hall-pinecrest-master',
@@ -42,7 +38,6 @@ export const MISSES = {
     'fjord-hall-beaconholm-master',
   ],
   curveExpert: [
-    'fjord-hall-windroost-master',
     'fjord-hall-beaconholm-master',
     'fjord-hall-steamholt-master',
     'fjord-hall-northsound-master',

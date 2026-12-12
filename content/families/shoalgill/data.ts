@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -123,11 +123,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'breaker-slam',
+            moveId: 'gloom-pulse',
           },
           {
             level: 67,
-            moveId: 'gloom-pulse',
+            moveId: 'breaker-slam',
           },
           {
             level: 77,
@@ -215,7 +215,7 @@ export const FAMILY = defineFamily(
           'biting-chill',
           'shoulder-bump',
           'tide-pull',
-          'frost-nip',
+          'breeze-cut',
           'stare-down',
           'undertow',
           'current-ram',
@@ -223,8 +223,8 @@ export const FAMILY = defineFamily(
           'hold-fast',
           'cheap-shot',
           'rain-chant',
-          'breaker-slam',
           'gloom-pulse',
+          'breaker-slam',
           'steady-breath',
           'frost-armour',
           'deluge-beam',
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -356,11 +356,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'breaker-slam',
+            moveId: 'gloom-pulse',
           },
           {
             level: 67,
-            moveId: 'gloom-pulse',
+            moveId: 'breaker-slam',
           },
           {
             level: 77,
@@ -448,7 +448,7 @@ export const FAMILY = defineFamily(
           'biting-chill',
           'shoulder-bump',
           'tide-pull',
-          'frost-nip',
+          'breeze-cut',
           'stare-down',
           'undertow',
           'current-ram',
@@ -456,8 +456,8 @@ export const FAMILY = defineFamily(
           'hold-fast',
           'cheap-shot',
           'rain-chant',
-          'breaker-slam',
           'gloom-pulse',
+          'breaker-slam',
           'steady-breath',
           'frost-armour',
           'deluge-beam',
@@ -557,7 +557,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -589,11 +589,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'breaker-slam',
+            moveId: 'gloom-pulse',
           },
           {
             level: 67,
-            moveId: 'gloom-pulse',
+            moveId: 'breaker-slam',
           },
           {
             level: 77,
@@ -681,7 +681,7 @@ export const FAMILY = defineFamily(
           'biting-chill',
           'shoulder-bump',
           'tide-pull',
-          'frost-nip',
+          'breeze-cut',
           'stare-down',
           'undertow',
           'current-ram',
@@ -689,8 +689,8 @@ export const FAMILY = defineFamily(
           'hold-fast',
           'cheap-shot',
           'rain-chant',
-          'breaker-slam',
           'gloom-pulse',
+          'breaker-slam',
           'steady-breath',
           'frost-armour',
           'deluge-beam',

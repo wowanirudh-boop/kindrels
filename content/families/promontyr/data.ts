@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'promontyr',
-      root: 'promontyr',
-      forms: ['promontyr'],
+      root: 'promlet',
+      forms: ['promlet', 'bluffjaw', 'promontyr'],
       homeRegion: 'sky-shelf',
       branching: false,
     },
     forms: [
       {
-        id: 'promontyr',
-        index: 271,
+        id: 'promlet',
+        index: 1025,
         familyId: 'promontyr',
         stage: 1,
-        final: true,
-        name: 'Promontyr',
+        final: false,
+        name: 'Promswift',
         types: ['rock', 'dragon'],
         base: {
-          hp: 103,
-          atk: 140,
-          def: 131,
-          spa: 90,
-          spd: 81,
-          spe: 70,
+          hp: 42,
+          atk: 83,
+          def: 76,
+          spa: 41,
+          spd: 47,
+          spe: 58,
         },
         anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
-        captureResistance: 90,
-        xpYield: 1.5,
+        captureResistance: 30,
+        xpYield: 0.8,
         talentPaths: ['stoneguard', 'skydancer', 'bruiser'],
         talentExtras: [
           {
             id: 'promontyr-family-grit',
-            name: 'Promontyr Grit',
+            name: 'Promswift Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'promontyr-family-focus',
-            name: 'Promontyr Focus',
+            name: 'Promswift Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,475 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'pebble-shot',
+          },
+          {
+            level: 1,
+            moveId: 'battle-cry',
+          },
+          {
+            level: 1,
+            moveId: 'scale-swipe',
+          },
+          {
+            level: 5,
+            moveId: 'stare-down',
+          },
+          {
+            level: 9,
+            moveId: 'mud-fling',
+          },
+          {
+            level: 13,
+            moveId: 'elder-gaze',
+          },
+          {
+            level: 18,
+            moveId: 'rubble-toss',
+          },
+          {
+            level: 23,
+            moveId: 'quick-step',
+          },
+          {
+            level: 29,
+            moveId: 'geode-glint',
+          },
+          {
+            level: 35,
+            moveId: 'clod-hurl',
+          },
+          {
+            level: 42,
+            moveId: 'tail-sweep',
+          },
+          {
+            level: 50,
+            moveId: 'regal-poise',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'shard-scatter',
+          },
+          {
+            level: 77,
+            moveId: 'furrow-charge',
+          },
+          {
+            level: 88,
+            moveId: 'boulder-roll',
+          },
+          {
+            level: 100,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 113,
+            moveId: 'ancestral-blast',
+          },
+          {
+            level: 127,
+            moveId: 'fault-line',
+          },
+          {
+            level: 142,
+            moveId: 'crag-crash',
+          },
+          {
+            level: 158,
+            moveId: 'crystal-ray',
+          },
+          {
+            level: 175,
+            moveId: 'iron-stance',
+          },
+          {
+            level: 193,
+            moveId: 'hoard-guard',
+          },
+          {
+            level: 212,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 232,
+            moveId: 'monolith-drop',
+          },
+          {
+            level: 253,
+            moveId: 'jagged-ground',
+          },
+          {
+            level: 275,
+            moveId: 'skyrend-dive',
+          },
+          {
+            level: 298,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 322,
+            moveId: 'landslip-barrage',
+          },
+          {
+            level: 347,
+            moveId: 'cataclysm-breath',
+          },
+          {
+            level: 373,
+            moveId: 'tectonic-crush',
+          },
+          {
+            level: 400,
+            moveId: 'sand-call',
+          },
+          {
+            level: 430,
+            moveId: 'titan-press',
+          },
+          {
+            level: 460,
+            moveId: 'obsidian-ram',
+          },
+        ],
+        movePlan: [
+          'pebble-shot',
+          'battle-cry',
+          'scale-swipe',
+          'stare-down',
+          'mud-fling',
+          'elder-gaze',
+          'rubble-toss',
+          'quick-step',
+          'geode-glint',
+          'clod-hurl',
+          'tail-sweep',
+          'regal-poise',
+          'rolling-charge',
+          'shard-scatter',
+          'furrow-charge',
+          'boulder-roll',
+          'echo-burst',
+          'ancestral-blast',
+          'fault-line',
+          'crag-crash',
+          'crystal-ray',
+          'iron-stance',
+          'hoard-guard',
+          'all-in-rush',
+          'monolith-drop',
+          'jagged-ground',
+          'skyrend-dive',
+          'grand-clamour',
+          'landslip-barrage',
+          'cataclysm-breath',
+          'tectonic-crush',
+          'sand-call',
+          'titan-press',
+          'obsidian-ram',
+        ],
+        teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'powder', 'recoil', 'sound', 'weather'],
+        evolutions: [
+          {
+            to: 'bluffjaw',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'bluffjaw',
+        index: 1026,
+        familyId: 'promontyr',
+        stage: 2,
+        final: false,
+        name: 'Bluffjaw',
+        types: ['rock', 'dragon'],
+        base: {
+          hp: 59,
+          atk: 115,
+          def: 105,
+          spa: 58,
+          spd: 66,
+          spe: 81,
+        },
+        anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['stoneguard', 'skydancer', 'bruiser'],
+        talentExtras: [
+          {
+            id: 'promontyr-family-grit',
+            name: 'Promswift Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'promontyr-family-focus',
+            name: 'Promswift Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'rock',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'pebble-shot',
+          },
+          {
+            level: 1,
+            moveId: 'battle-cry',
+          },
+          {
+            level: 1,
+            moveId: 'scale-swipe',
+          },
+          {
+            level: 5,
+            moveId: 'stare-down',
+          },
+          {
+            level: 9,
+            moveId: 'mud-fling',
+          },
+          {
+            level: 13,
+            moveId: 'elder-gaze',
+          },
+          {
+            level: 18,
+            moveId: 'rubble-toss',
+          },
+          {
+            level: 23,
+            moveId: 'quick-step',
+          },
+          {
+            level: 29,
+            moveId: 'geode-glint',
+          },
+          {
+            level: 35,
+            moveId: 'clod-hurl',
+          },
+          {
+            level: 42,
+            moveId: 'tail-sweep',
+          },
+          {
+            level: 50,
+            moveId: 'regal-poise',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'shard-scatter',
+          },
+          {
+            level: 77,
+            moveId: 'furrow-charge',
+          },
+          {
+            level: 88,
+            moveId: 'boulder-roll',
+          },
+          {
+            level: 100,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 113,
+            moveId: 'ancestral-blast',
+          },
+          {
+            level: 127,
+            moveId: 'fault-line',
+          },
+          {
+            level: 142,
+            moveId: 'crag-crash',
+          },
+          {
+            level: 158,
+            moveId: 'crystal-ray',
+          },
+          {
+            level: 175,
+            moveId: 'iron-stance',
+          },
+          {
+            level: 193,
+            moveId: 'hoard-guard',
+          },
+          {
+            level: 212,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 232,
+            moveId: 'monolith-drop',
+          },
+          {
+            level: 253,
+            moveId: 'jagged-ground',
+          },
+          {
+            level: 275,
+            moveId: 'skyrend-dive',
+          },
+          {
+            level: 298,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 322,
+            moveId: 'landslip-barrage',
+          },
+          {
+            level: 347,
+            moveId: 'cataclysm-breath',
+          },
+          {
+            level: 373,
+            moveId: 'tectonic-crush',
+          },
+          {
+            level: 400,
+            moveId: 'sand-call',
+          },
+          {
+            level: 430,
+            moveId: 'titan-press',
+          },
+          {
+            level: 460,
+            moveId: 'obsidian-ram',
+          },
+        ],
+        movePlan: [
+          'pebble-shot',
+          'battle-cry',
+          'scale-swipe',
+          'stare-down',
+          'mud-fling',
+          'elder-gaze',
+          'rubble-toss',
+          'quick-step',
+          'geode-glint',
+          'clod-hurl',
+          'tail-sweep',
+          'regal-poise',
+          'rolling-charge',
+          'shard-scatter',
+          'furrow-charge',
+          'boulder-roll',
+          'echo-burst',
+          'ancestral-blast',
+          'fault-line',
+          'crag-crash',
+          'crystal-ray',
+          'iron-stance',
+          'hoard-guard',
+          'all-in-rush',
+          'monolith-drop',
+          'jagged-ground',
+          'skyrend-dive',
+          'grand-clamour',
+          'landslip-barrage',
+          'cataclysm-breath',
+          'tectonic-crush',
+          'sand-call',
+          'titan-press',
+          'obsidian-ram',
+        ],
+        teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'powder', 'recoil', 'sound', 'weather'],
+        evolutions: [
+          {
+            to: 'promontyr',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'promontyr',
+        index: 271,
+        familyId: 'promontyr',
+        stage: 3,
+        final: true,
+        name: 'Promontyr',
+        types: ['rock', 'dragon'],
+        base: {
+          hp: 106,
+          atk: 146,
+          def: 134,
+          spa: 72,
+          spd: 84,
+          spe: 73,
+        },
+        anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['stoneguard', 'skydancer', 'bruiser'],
+        talentExtras: [
+          {
+            id: 'promontyr-family-grit',
+            name: 'Promswift Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'promontyr-family-focus',
+            name: 'Promswift Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'rock',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -247,11 +716,23 @@ export const FAMILY = defineFamily(
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'powder', 'recoil', 'sound', 'weather'],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'promlet',
+        habitats: ['the shattered island', 'the hollow core of the Astra stone'],
+        climates: ['plains'],
+        underground: false,
+      },
+      {
+        formId: 'bluffjaw',
+        habitats: ['the shattered island', 'the hollow core of the Astra stone'],
+        climates: ['plains'],
+        underground: false,
+      },
       {
         formId: 'promontyr',
         habitats: ['the shattered island', 'the hollow core of the Astra stone'],
@@ -264,6 +745,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  promontyr:
+  promlet:
     'The story-anchor legendary of the Sky Shelf: a great dragon whose back is a headland of Astra stone broken off the shelf, its spine plates rising into a crag from which a thread of water falls upwards.',
+  bluffjaw: 'A developing crest and the emerging markings of Promontyr.',
+  promontyr:
+    "Single form: a low, wide-standing wyvern whose spine plates rise into a jagged headland peak with an up-falling water ribbon. Islanders say the Sky Shelf broke from Promontyr's back; when it sleeps on the sea, its crag is taken for one more island, and the water above it falls upward into the clouds.",
 };

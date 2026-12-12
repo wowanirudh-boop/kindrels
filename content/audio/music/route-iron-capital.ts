@@ -1,108 +1,45 @@
-/** Iron Capital routes: a fast D-minor drive through the hinterland, mines and metro, on a sixteenth-note engine bass. */
 import type { SongDef } from '../../../src/contracts/audio';
-import { BASS, bars, KIT, LEAD, rep, STAB } from '../voices';
-
-/** The engine: root, octave and fifth in sixteenths, a full bar. */
-const engine = (r: string, f: string, o: string) => rep(`${r} ${r} ${o} ${r} ${f} ${r} ${o} ${r}`, 2);
-/** Half a bar of the engine. */
-const halfEngine = (r: string, f: string, o: string) => `${r} ${r} ${o} ${r} ${f} ${r} ${o} ${r}`;
-/** Off-beat chord stabs for `n` beats. */
-const hiss = (chord: string, n = 4) => Array.from({ length: n }, () => `r:2 ${chord}:2`).join(' ');
-
-const RAIL = 'k r h r s r h k r k h r s r t t';
-const RAIL_END = 'k r h r s r h k r k t r s s o t';
+import { BASS, CHIP, HORN, KIT, PLUCK } from '../voices';
 
 export const ROUTE_IRON_CAPITAL: SongDef = {
   id: 'route-iron-capital',
   title: 'Ore Carts on the Night Line',
-  bpm: 136,
+  bpm: 119,
   beatsPerBar: 4,
-  stepsPerBeat: 4,
+  stepsPerBeat: 2,
   voices: {
-    lead: { ...LEAD, gain: 0.2, pan: 0.1 },
-    stabs: { ...STAB, gain: 0.09, pan: -0.3 },
-    bass: { ...BASS, gain: 0.56, env: { a: 0.003, d: 0.05, s: 0.6, r: 0.02 } },
-    drums: { ...KIT, gain: 0.42 },
+    lead: CHIP,
+    harmony: { ...PLUCK, gain: 0.085, pan: -0.18 },
+    bass: BASS,
+    drums: KIT,
+    answer: { ...HORN, gain: 0.105, pan: 0.21 },
   },
   sections: {
-    intro: {
-      bass: bars(engine('D2', 'A2', 'D3'), engine('D2', 'A2', 'D3')),
-      drums: bars(RAIL, 'k r h r s r h k t t t t s s s o'),
-    },
     a: {
-      lead: bars(
-        'A4:2 D5:2 F5:4 E5:2 F5:2 A5:4',
-        'Bb5:6 A5:2 F5:4 D5:4',
-        'G5:4 E5:2 F5:2 G5:4 C6:4',
-        'C#6:6 A5:2 E5:8',
-        'D6:4 A5:2 F5:2 D5:4 F5:4',
-        'G5:4 Bb5:4 D6:4 Bb5:4',
-        'A5:4 G5:2 E5:2 C#5:4 E5:4',
-        'D5:12 r:4',
-      ),
-      stabs: bars(
-        hiss('D4+F4+A4'),
-        hiss('D4+F4+Bb4'),
-        hiss('C4+E4+G4'),
-        hiss('C#4+E4+A4'),
-        hiss('D4+F4+A4'),
-        hiss('D4+G4+Bb4'),
-        hiss('C#4+E4+G4'),
-        hiss('D4+F4+A4'),
-      ),
-      bass: bars(
-        engine('D2', 'A2', 'D3'),
-        engine('Bb1', 'F2', 'Bb2'),
-        engine('C2', 'G2', 'C3'),
-        engine('A1', 'E2', 'A2'),
-        engine('D2', 'A2', 'D3'),
-        engine('G1', 'D2', 'G2'),
-        engine('A1', 'E2', 'A2'),
-        engine('D2', 'A2', 'D3'),
-      ),
-      drums: bars(RAIL, RAIL, RAIL, RAIL_END, RAIL, RAIL, RAIL, RAIL_END),
+      lead: 'D4 D4 A4:2 F4:2 E4 D4 | C4:2 E4:2 G4:3 r | F4 F4 D4:2 Bb4:2 A4 F4 | E4:4 r:4 | A4:2 F4 D4:2 F4 A4:2 | G4:2 D4:2 Bb4:2 G4:2 | F4 A4 C5:2 A4 G4 F4:2 | E4:4 r:4',
+      harmony:
+        'r:2 A3+D4+F4 r:2 D4 D4+F4 r | r:2 G3+C4+E4 r:2 C4 C4+E4 r | r:2 Bb3+D4+F4 r:2 D4 D4+F4 r | A3+C#4+E4:8 | r:2 A3+D4+F4 r:2 D4 D4+F4 r | r:2 G3+Bb3+D4 r:2 Bb3 Bb3+D4 r | r:2 A3+C4+F4 r:2 C4 C4+F4 r | A3+C#4+E4:8',
+      bass: 'D3:2 A3 r D3:2 A3 r | C3:2 G3 r C3:2 G3 r | Bb2:2 F3 r Bb2:2 F3 r | A2:3 r:5 | D3:2 A3 r D3:2 A3 r | G2:2 D3 r G2:2 D3 r | F2:2 C3 r F2:2 C3 r | A2:3 r:5',
+      drums:
+        'k:2 s:2 k:2 t:2 | k:2 s:2 k:2 t:2 | k:2 s:2 k:2 t:2 | k:4 r:2 t:2 | k:2 s:2 k:2 t:2 | k:2 s:2 k:2 t:2 | k:2 s:2 k:2 t:2 | k:4 r:2 t:2',
+      answer: 'r:8 | r:8 | r:8 | r:4 C#5:2 A4 C#4 | r:8 | r:8 | r:8 | r:4 C#5:2 A4 C#4',
     },
     b: {
-      lead: bars(
-        'D5:4 G5:4 Bb5:6 A5:2',
-        'A5:4 F5:4 D5:8',
-        'Eb5:4 G5:4 Bb5:6 G5:2',
-        'A5:4 C#6:4 E6:8',
-        'D6:6 C6:2 Bb5:8',
-        'C6:6 Bb5:2 G5:8',
-        'Bb5:4 A5:2 G5:2 D5:4 G5:4',
-        'E5:4 A5:4 C#6:8',
-      ),
-      stabs: bars(
-        hiss('D4+G4+Bb4'),
-        hiss('D4+F4+A4'),
-        hiss('Eb4+G4+Bb4'),
-        hiss('C#4+E4+A4'),
-        hiss('D4+F4+Bb4'),
-        hiss('C4+E4+G4'),
-        hiss('D4+G4+Bb4'),
-        `${hiss('C#4+E4+A4', 2)} ${hiss('C#4+E4+G4', 2)}`,
-      ),
-      bass: bars(
-        engine('G1', 'D2', 'G2'),
-        engine('D2', 'A2', 'D3'),
-        engine('Eb2', 'Bb2', 'Eb3'),
-        engine('A1', 'E2', 'A2'),
-        engine('Bb1', 'F2', 'Bb2'),
-        engine('C2', 'G2', 'C3'),
-        engine('G1', 'D2', 'G2'),
-        `${halfEngine('A1', 'E2', 'A2')} A1:2 A2:2 C#3:2 E3:2`,
-      ),
-      drums: bars(RAIL, RAIL, RAIL, RAIL_END, RAIL, RAIL, RAIL, 'k r h r s r h k t r t r t t s s'),
+      lead: 'D4:3 F4 Bb4:2 A4:2 | C5:3 A4 F4:2 r:2 | E4:2 G4:2 C5:2 Bb4:2 | A4:4 r:4 | Bb4:2 G4 D4:2 G4 A4:2 | F4 D4:2 F4 Bb4:2 A4:2 | A4:2 E4:2 C#4:2 E4:2 | D4:5 r:3',
+      harmony:
+        'D4+F4:4 r Bb3 D4 r | A3:2 C4:2 F4:3 C4 | C4+E4:4 r G3 C4 r | A3+D4+F4:8 | Bb3+D4:4 r G3 Bb3 r | Bb3:2 D4:2 F4:3 D4 | C#4+E4:4 r A3 C#4 r | A3+D4+F4:8',
+      bass: 'Bb2:4 F3:2 r F3 | F2:4 C3:2 r C3 | C3:4 G3:2 r G3 | D3:3 r:5 | G2:4 D3:2 r D3 | Bb2:4 F3:2 r F3 | A2:4 E3:2 r E3 | D3:3 r:5',
+      drums:
+        'k:2 s:2 k:2 t:2 | k:2 s:2 k:2 t:2 | k:2 s:2 k:2 t:2 | k:4 r:2 t:2 | k:2 s:2 k:2 t:2 | k:2 s:2 k:2 t:2 | k:2 s:2 k:2 t:2 | k:4 r:2 t:2',
+      answer: 'F4:3 D4 Bb3:3 r | r:8 | r:8 | r:4 D5:2 A4 D4 | D4:3 Bb3 G3:3 r | r:8 | r:8 | r:4 D5:2 A4 D4',
     },
   },
-  order: ['intro', 'a', 'b', 'a'],
-  loopFrom: 1,
+  order: ['a', 'b'],
+  loopFrom: 0,
   meta: {
-    key: 'D minor (B section through G minor and an E-flat Neapolitan, ending on the dominant)',
-    motif:
-      'A–D–F rising to an E–F turn and up to A: a minor triad climbed like a ladder, over a sixteenth-note engine bass.',
+    key: 'D minor, 4/4',
+    motif: 'A double tap and a held fifth turn the rail rhythm into a clipped tune for the night shift.',
     originality:
-      'Composed from scratch for this game: a i – bVI – bVII – V / i – iv – V – i progression, then a B section through iv and a Neapolitan bII to a half cadence that hands back to the A theme. The melody is an original ladder-like triadic climb; it is not derived from any existing piece and avoids the common minecart-level cliché of a galloping chromatic riff.',
+      'Original Kindrels score. The chip line was written over Dm – C – Bb – A, with a separate pluck accompaniment.',
   },
 };

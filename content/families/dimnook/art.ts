@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ci, el, form, limb, ln, lw, motion, pc, provenance, px, sub, tuft } from '../../art/plans/kit';
 
 const family = 'dimnook';
@@ -189,5 +190,5 @@ const dimvault = form({
 
 export default {
   provenance: provenance('content/families/dimnook/brief.ts', 'p03', 2),
-  arts: [dimnook, dimvault],
+  arts: growingStages([dimnook, dimvault], ['dimhollow', 2, 0.931, -11, 0, 'm']),
 } satisfies FormArtModule;

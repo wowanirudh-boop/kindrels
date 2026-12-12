@@ -11,7 +11,7 @@
  *   cap survives a save and reload; a wild form seen for the first time gives 1 EP, once.
  */
 import { describe, expect, it } from 'vitest';
-import type { AreaId, FormId, KindrelUid } from '../../../src/contracts/ids';
+import { type AreaId, type FormId, formId, type KindrelUid } from '../../../src/contracts/ids';
 import { EXPLORATION_EP } from '../../../src/engine/progression/ep/ep';
 import { eligibleEdges } from '../../../src/engine/progression/evolution';
 import { createKindrel } from '../../../src/engine/progression/kindrel';
@@ -39,7 +39,7 @@ function withAxomere(g: SliceGame): KindrelUid {
     },
     g.db,
   );
-  g.setParty([...g.party(), { ...k, ep: 500 }]);
+  g.setParty([...g.party(), { ...k, ep: 560 }]);
   return k.uid;
 }
 
@@ -51,6 +51,9 @@ describe('where the player stands reaches evolution', () => {
     const uid = withAxomere(g);
     const branches = () =>
       eligibleEdges(g.party().find((k) => k.uid === uid) as never, g.db, g.evoContext()).map((e) => e.to);
+    expect(branches()).toEqual(['axowave']);
+    expect(sliceShellModel(g).evolveTo(uid, formId('axowave')).ok).toBe(true);
+    expect(g.party().find((k) => k.uid === uid)).toMatchObject({ formId: 'axowave', ep: 460 });
     expect(branches()).toEqual(['axotarn']);
     g.setPlace(() => ({ climate: 'plains', underground: false, weather: 'clear' }));
     expect(branches()).toContain('axobrawl');
@@ -63,6 +66,7 @@ describe('where the player stands reaches evolution', () => {
   it('gives the shell screens the same place', () => {
     const g = newGame();
     const uid = withAxomere(g);
+    expect(sliceShellModel(g).evolveTo(uid, formId('axowave')).ok).toBe(true);
     g.setPlace(() => ({ climate: 'plains', underground: false, weather: 'fog' }));
     const model = sliceShellModel(g);
     expect(model.evoContext()).toMatchObject({ climate: 'plains', weather: 'fog' });
@@ -131,7 +135,7 @@ describe('exploration EP', () => {
   it('names a Kindrel the gain readies to evolve', () => {
     const g = newGame();
     const uid = withAxomere(g);
-    g.setParty(g.party().map((k) => (k.uid === uid ? { ...k, ep: 158 } : k)));
+    g.setParty(g.party().map((k) => (k.uid === uid ? { ...k, ep: 98 } : k)));
     const { gains, sink } = run(g);
     sink.discover({ kind: 'dig', id: 'd' });
     expect(gains[0]?.readyNow).toContain(uid);

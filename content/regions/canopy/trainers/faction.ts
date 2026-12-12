@@ -162,7 +162,7 @@ export const CANOPY_STORY_TRAINERS: readonly TrainerDef[] = [
     story: 760,
     cls: 'warden',
     ai: 'defensive',
-    team: [m('mournloom')],
+    team: [m('mournloom', { form: 'mournloom' })],
     intro: 'The old thing turns towards the light. It does not seem angry. Only tired.',
     defeat: 'It sinks back into the dark of the loom chamber, and is still.',
   }),

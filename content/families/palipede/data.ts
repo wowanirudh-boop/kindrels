@@ -32,12 +32,12 @@ export const FAMILY = defineFamily(
         name: 'Palipede',
         types: ['ghost', 'bug'],
         base: {
-          hp: 38,
-          atk: 53,
-          def: 41,
-          spa: 64,
-          spd: 50,
-          spe: 47,
+          hp: 40,
+          atk: 39,
+          def: 43,
+          spa: 70,
+          spd: 52,
+          spe: 49,
         },
         anatomy: ['legs', 'jaws', 'tail'],
         captureResistance: 30,
@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'sly-nip',
+            moveId: 'breeze-cut',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mandible-nip',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -212,10 +212,10 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'eerie-whisper',
-          'sly-nip',
+          'breeze-cut',
           'silk-snare',
           'shoulder-bump',
-          'mandible-nip',
+          'cinder-flick',
           'sneer',
           'chitter',
           'wisp-bolt',
@@ -265,12 +265,12 @@ export const FAMILY = defineFamily(
         name: 'Shroudipede',
         types: ['ghost', 'bug'],
         base: {
-          hp: 54,
-          atk: 75,
-          def: 58,
-          spa: 90,
-          spd: 70,
-          spe: 66,
+          hp: 57,
+          atk: 56,
+          def: 61,
+          spa: 97,
+          spd: 73,
+          spe: 69,
         },
         anatomy: ['legs', 'jaws', 'tail'],
         captureResistance: 50,
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'sly-nip',
+            moveId: 'breeze-cut',
           },
           {
             level: 1,
@@ -324,7 +324,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mandible-nip',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -445,10 +445,10 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'eerie-whisper',
-          'sly-nip',
+          'breeze-cut',
           'silk-snare',
           'shoulder-bump',
-          'mandible-nip',
+          'cinder-flick',
           'sneer',
           'chitter',
           'wisp-bolt',
@@ -498,12 +498,12 @@ export const FAMILY = defineFamily(
         name: 'Phantipede',
         types: ['ghost', 'bug'],
         base: {
-          hp: 66,
-          atk: 94,
-          def: 71,
-          spa: 112,
-          spd: 88,
-          spe: 82,
+          hp: 70,
+          atk: 69,
+          def: 75,
+          spa: 121,
+          spd: 92,
+          spe: 86,
         },
         anatomy: ['legs', 'jaws', 'tail'],
         captureResistance: 65,
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'sly-nip',
+            moveId: 'breeze-cut',
           },
           {
             level: 1,
@@ -557,7 +557,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mandible-nip',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -678,10 +678,10 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'eerie-whisper',
-          'sly-nip',
+          'breeze-cut',
           'silk-snare',
           'shoulder-bump',
-          'mandible-nip',
+          'cinder-flick',
           'sneer',
           'chitter',
           'wisp-bolt',

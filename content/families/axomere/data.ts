@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'axomere',
       root: 'axomere',
-      forms: ['axomere', 'axotarn', 'axobrawl', 'axofen', 'axoglow', 'axowraith', 'axodelve'],
+      forms: ['axomere', 'axowave', 'axotarn', 'axobrawl', 'axofen', 'axoglow', 'axowraith', 'axodelve'],
       homeRegion: 'first-wilds',
       branching: true,
     },
@@ -32,12 +32,12 @@ export const FAMILY = defineFamily(
         name: 'Axomere',
         types: ['psychic'],
         base: {
-          hp: 51,
-          atk: 64,
-          def: 52,
+          hp: 50,
+          atk: 48,
+          def: 51,
           spa: 80,
-          spd: 54,
-          spe: 60,
+          spd: 53,
+          spe: 58,
         },
         anatomy: ['legs', 'tail', 'jaws', 'fins'],
         captureResistance: 30,
@@ -127,7 +127,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'bile-spit',
           },
           {
             level: 77,
@@ -224,7 +224,240 @@ export const FAMILY = defineFamily(
           'wisp-bolt',
           'kinetic-shove',
           'calm-focus',
-          'rolling-charge',
+          'bile-spit',
+          'lingering-dread',
+          'gleam-lance',
+          'mind-spike',
+          'mindfield-weave',
+          'echo-burst',
+          'dawn-ray',
+          'soul-siphon',
+          'crushing-hug',
+          'clear-mind',
+          'telekinetic-slam',
+          'phantom-surge',
+          'bracing-stance',
+          'all-in-rush',
+          'mind-tempest',
+          'neural-tide',
+          'wailing-tide',
+          'grand-clamour',
+          'zenith-radiance',
+          'hollowing-gaze',
+          'titan-press',
+        ],
+        teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'interrupt', 'sound', 'terrain'],
+        evolutions: [
+          {
+            to: 'axowave',
+            ep: 100,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+      },
+      {
+        id: 'axowave',
+        index: 1116,
+        familyId: 'axomere',
+        stage: 2,
+        final: false,
+        name: 'Axowave',
+        types: ['psychic'],
+        base: {
+          hp: 64,
+          atk: 63,
+          def: 66,
+          spa: 104,
+          spd: 68,
+          spe: 76,
+        },
+        anatomy: ['legs', 'tail', 'jaws', 'fins'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['mindweaver', 'arcanist', 'marksman'],
+        talentExtras: [
+          {
+            id: 'axomere-family-grit',
+            name: 'Axomere Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spa',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'axomere-family-focus',
+            name: 'Axomere Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'psychic',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'mind-prod',
+          },
+          {
+            level: 1,
+            moveId: 'eerie-whisper',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'dim-thoughts',
+          },
+          {
+            level: 9,
+            moveId: 'glimmer',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'thought-lance',
+          },
+          {
+            level: 23,
+            moveId: 'read-intent',
+          },
+          {
+            level: 29,
+            moveId: 'prism-dart',
+          },
+          {
+            level: 35,
+            moveId: 'quick-step',
+          },
+          {
+            level: 42,
+            moveId: 'wisp-bolt',
+          },
+          {
+            level: 50,
+            moveId: 'kinetic-shove',
+          },
+          {
+            level: 58,
+            moveId: 'calm-focus',
+          },
+          {
+            level: 67,
+            moveId: 'bile-spit',
+          },
+          {
+            level: 77,
+            moveId: 'lingering-dread',
+          },
+          {
+            level: 88,
+            moveId: 'gleam-lance',
+          },
+          {
+            level: 100,
+            moveId: 'mind-spike',
+          },
+          {
+            level: 113,
+            moveId: 'mindfield-weave',
+          },
+          {
+            level: 127,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 142,
+            moveId: 'dawn-ray',
+          },
+          {
+            level: 158,
+            moveId: 'soul-siphon',
+          },
+          {
+            level: 175,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 193,
+            moveId: 'clear-mind',
+          },
+          {
+            level: 212,
+            moveId: 'telekinetic-slam',
+          },
+          {
+            level: 232,
+            moveId: 'phantom-surge',
+          },
+          {
+            level: 253,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 275,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 298,
+            moveId: 'mind-tempest',
+          },
+          {
+            level: 322,
+            moveId: 'neural-tide',
+          },
+          {
+            level: 347,
+            moveId: 'wailing-tide',
+          },
+          {
+            level: 373,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 400,
+            moveId: 'zenith-radiance',
+          },
+          {
+            level: 430,
+            moveId: 'hollowing-gaze',
+          },
+          {
+            level: 460,
+            moveId: 'titan-press',
+          },
+        ],
+        movePlan: [
+          'mind-prod',
+          'eerie-whisper',
+          'shoulder-bump',
+          'dim-thoughts',
+          'glimmer',
+          'stare-down',
+          'thought-lance',
+          'read-intent',
+          'prism-dart',
+          'quick-step',
+          'wisp-bolt',
+          'kinetic-shove',
+          'calm-focus',
+          'bile-spit',
           'lingering-dread',
           'gleam-lance',
           'mind-spike',
@@ -250,12 +483,12 @@ export const FAMILY = defineFamily(
         evolutions: [
           {
             to: 'axotarn',
-            ep: 160,
+            ep: 450,
             conditions: [],
           },
           {
             to: 'axobrawl',
-            ep: 160,
+            ep: 450,
             conditions: [
               {
                 kind: 'habitat',
@@ -265,7 +498,7 @@ export const FAMILY = defineFamily(
           },
           {
             to: 'axofen',
-            ep: 160,
+            ep: 450,
             conditions: [
               {
                 kind: 'weather',
@@ -275,7 +508,7 @@ export const FAMILY = defineFamily(
           },
           {
             to: 'axoglow',
-            ep: 160,
+            ep: 450,
             conditions: [
               {
                 kind: 'weather',
@@ -285,7 +518,7 @@ export const FAMILY = defineFamily(
           },
           {
             to: 'axowraith',
-            ep: 160,
+            ep: 450,
             conditions: [
               {
                 kind: 'expertise',
@@ -296,7 +529,7 @@ export const FAMILY = defineFamily(
           },
           {
             to: 'axodelve',
-            ep: 160,
+            ep: 450,
             conditions: [
               {
                 kind: 'habitat',
@@ -305,23 +538,23 @@ export const FAMILY = defineFamily(
             ],
           },
         ],
-        obtain: ['wild'],
+        obtain: ['evolution'],
       },
       {
         id: 'axotarn',
         index: 441,
         familyId: 'axomere',
-        stage: 2,
+        stage: 3,
         final: true,
         name: 'Axotarn',
         types: ['ice', 'terra'],
         base: {
-          hp: 70,
-          atk: 102,
-          def: 85,
-          spa: 105,
-          spd: 77,
-          spe: 82,
+          hp: 74,
+          atk: 73,
+          def: 90,
+          spa: 115,
+          spd: 82,
+          spe: 87,
         },
         anatomy: ['legs', 'tail', 'jaws', 'fins', 'claws'],
         captureResistance: 65,
@@ -367,7 +600,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'frost-nip',
+            moveId: 'breeze-cut',
           },
           {
             level: 5,
@@ -497,7 +730,7 @@ export const FAMILY = defineFamily(
         movePlan: [
           'mud-fling',
           'battle-cry',
-          'frost-nip',
+          'breeze-cut',
           'stare-down',
           'biting-chill',
           'snap-jab',
@@ -538,17 +771,17 @@ export const FAMILY = defineFamily(
         id: 'axobrawl',
         index: 442,
         familyId: 'axomere',
-        stage: 2,
+        stage: 3,
         final: true,
         name: 'Axobrawl',
         types: ['fighting'],
         base: {
-          hp: 83,
-          atk: 105,
-          def: 74,
-          spa: 100,
-          spd: 78,
-          spe: 81,
+          hp: 87,
+          atk: 113,
+          def: 78,
+          spa: 76,
+          spd: 82,
+          spe: 85,
         },
         anatomy: ['legs', 'tail', 'jaws', 'fins', 'hands'],
         captureResistance: 65,
@@ -666,7 +899,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'frost-lance',
+            moveId: 'crushing-hug',
           },
           {
             level: 175,
@@ -742,7 +975,7 @@ export const FAMILY = defineFamily(
           'guard-breaker',
           'bedrock-pulse',
           'echo-burst',
-          'frost-lance',
+          'crushing-hug',
           'frost-armour',
           'second-wind',
           'mountain-breaker',
@@ -765,17 +998,17 @@ export const FAMILY = defineFamily(
         id: 'axofen',
         index: 443,
         familyId: 'axomere',
-        stage: 2,
+        stage: 3,
         final: true,
         name: 'Axofen',
         types: ['dark', 'grass'],
         base: {
-          hp: 74,
-          atk: 99,
-          def: 74,
-          spa: 100,
-          spd: 83,
-          spe: 91,
+          hp: 78,
+          atk: 76,
+          def: 77,
+          spa: 108,
+          spd: 87,
+          spe: 95,
         },
         anatomy: ['legs', 'tail', 'jaws', 'fins'],
         captureResistance: 65,
@@ -829,7 +1062,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'thorn-flick',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -909,7 +1142,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'eclipse-rend',
+            moveId: 'ancestral-blast',
           },
           {
             level: 253,
@@ -953,7 +1186,7 @@ export const FAMILY = defineFamily(
           'mud-fling',
           'sly-nip',
           'stare-down',
-          'thorn-flick',
+          'breeze-cut',
           'battle-cry',
           'leaf-dart',
           'sap-sip',
@@ -973,7 +1206,7 @@ export const FAMILY = defineFamily(
           'goad',
           'verdant-siphon',
           'jagged-ground',
-          'eclipse-rend',
+          'ancestral-blast',
           'second-wind',
           'dark-scheme',
           'grand-clamour',
@@ -1004,17 +1237,17 @@ export const FAMILY = defineFamily(
         id: 'axoglow',
         index: 444,
         familyId: 'axomere',
-        stage: 2,
+        stage: 3,
         final: true,
         name: 'Axoglow',
         types: ['light', 'psychic'],
         base: {
-          hp: 71,
-          atk: 88,
-          def: 73,
-          spa: 125,
-          spd: 81,
-          spe: 83,
+          hp: 73,
+          atk: 72,
+          def: 75,
+          spa: 131,
+          spd: 84,
+          spe: 86,
         },
         anatomy: ['legs', 'tail', 'jaws', 'fins', 'floating'],
         captureResistance: 65,
@@ -1231,17 +1464,17 @@ export const FAMILY = defineFamily(
         id: 'axowraith',
         index: 445,
         familyId: 'axomere',
-        stage: 2,
+        stage: 3,
         final: true,
         name: 'Axowraith',
         types: ['ghost'],
         base: {
-          hp: 73,
-          atk: 91,
-          def: 75,
-          spa: 113,
-          spd: 84,
-          spe: 85,
+          hp: 75,
+          atk: 74,
+          def: 78,
+          spa: 119,
+          spd: 87,
+          spe: 88,
         },
         anatomy: ['legs', 'tail', 'jaws', 'fins', 'floating'],
         captureResistance: 65,
@@ -1299,7 +1532,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'shoulder-bump',
+            moveId: 'breeze-cut',
           },
           {
             level: 18,
@@ -1327,7 +1560,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'rolling-charge',
+            moveId: 'bile-spit',
           },
           {
             level: 67,
@@ -1379,7 +1612,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'all-in-rush',
+            moveId: 'ancestral-blast',
           },
           {
             level: 275,
@@ -1420,14 +1653,14 @@ export const FAMILY = defineFamily(
           'spectral-tap',
           'stare-down',
           'snap-jab',
-          'shoulder-bump',
+          'breeze-cut',
           'wisp-bolt',
           'fade-out',
           'inner-force',
           'thought-lance',
           'hold-fast',
           'lingering-dread',
-          'rolling-charge',
+          'bile-spit',
           'calm-focus',
           'kinetic-shove',
           'steady-breath',
@@ -1440,7 +1673,7 @@ export const FAMILY = defineFamily(
           'phantom-surge',
           'hollowing-gaze',
           'clear-mind',
-          'all-in-rush',
+          'ancestral-blast',
           'second-wind',
           'wailing-tide',
           'spectre-crash',
@@ -1458,17 +1691,17 @@ export const FAMILY = defineFamily(
         id: 'axodelve',
         index: 446,
         familyId: 'axomere',
-        stage: 2,
+        stage: 3,
         final: true,
         name: 'Axodelve',
         types: ['terra'],
         base: {
-          hp: 72,
-          atk: 108,
-          def: 82,
-          spa: 99,
-          spd: 76,
-          spe: 84,
+          hp: 76,
+          atk: 116,
+          def: 86,
+          spa: 75,
+          spd: 80,
+          spe: 88,
         },
         anatomy: ['legs', 'tail', 'jaws', 'fins', 'claws'],
         captureResistance: 65,
@@ -1695,6 +1928,17 @@ export const FAMILY = defineFamily(
         underground: true,
       },
       {
+        formId: 'axowave',
+        habitats: [
+          'First Wilds tidal estuary pools and the mirror lakes below the origin tree',
+          'Tidewater reed lagoons',
+          'Terrace irrigation ponds',
+          'primordial caverns (Axotarn, Axowraith) and the fossil-cliff mud flats (Axodelve)',
+        ],
+        climates: ['coast', 'plains'],
+        underground: true,
+      },
+      {
         formId: 'axotarn',
         habitats: [
           'First Wilds tidal estuary pools and the mirror lakes below the origin tree',
@@ -1768,6 +2012,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   axomere:
     'A neotenic lake salamander whose feathery gill frills read the moods around it; it metamorphoses to match where it grows up, into one of six adult forms.',
+  axowave: 'A developing crest and the emerging markings of Axotarn.',
   axotarn:
     'Adds frost-crusted hexagon plates along the back and icicles under the belly. Look into a still lake and an Axomere will look back, wearing your mood on its gills.',
   axobrawl:

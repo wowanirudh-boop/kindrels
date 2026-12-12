@@ -4,13 +4,23 @@
  * stream, and never mutate what they are given.
  */
 import { describe, expect, it } from 'vitest';
-import type { BattleAgent, SideView, TurnCommand, TurnRequest } from '../../../src/contracts/battle';
+import type {
+  BattleAgent,
+  BattleEvent,
+  SideView,
+  TurnCommand,
+  TurnRequest,
+} from '../../../src/contracts/battle';
+import { callId, moveId } from '../../../src/contracts/ids';
 import type { Rng } from '../../../src/contracts/rng';
 import type { AiTier } from '../../../src/contracts/trainer';
+import { AgentMemory, PROFILES } from '../../../src/engine/ai';
+import { type Ctx, callVariants, ownOptions } from '../../../src/engine/ai/search';
 import { hashEvents, simulateBattle } from '../../../src/engine/battle/core';
-import { randomAgent } from '../../../src/engine/battle/view';
+import { DEFAULT_EFFECTS } from '../../../src/engine/battle/effects/kinds';
+import { makeForecast, randomAgent } from '../../../src/engine/battle/view';
 import { createRng } from '../../../src/engine/rng';
-import { DATA, ITEM_DEFS, mirrorSetup, tierAgent } from './fixtures';
+import { beliefs, DATA, ITEM_DEFS, ITEMS, kindrelOf, mirrorSetup, spot, tierAgent } from './fixtures';
 
 const TIERS: AiTier[] = [0, 1, 2, 3, 4];
 
@@ -50,6 +60,69 @@ const run = (seed: number, agents: [BattleAgent, BattleAgent], collectOrder: [0 
     collectOrder,
     features: { items: ITEM_DEFS },
   });
+
+it('gives an observer public battle events without revealing the replay seed or exact foe gauges', () => {
+  const seen: BattleEvent[] = [];
+  const replay: BattleEvent[] = [];
+  const seed = 6931;
+  const inner = tierAgent(4, 'p', 1);
+  const game = simulateBattle(
+    mirrorSetup(seed, { size: 2 }),
+    [{ ...inner, observe: (events) => seen.push(...events) }, deviating(null)],
+    DATA,
+    { createRng, features: { items: ITEM_DEFS }, onReplayEvents: (events) => replay.push(...events) },
+  );
+  expect(seen).toContainEqual({ kind: 'battleStart', format: 'singles', battleKind: 'trainer' });
+  expect(seen.some((e) => e.kind === 'move')).toBe(true);
+  for (const event of seen) {
+    for (const field of ['seed', 'hp', 'stamina', 'rosterIndex']) expect(event).not.toHaveProperty(field);
+  }
+  expect(replay).toEqual(game.events);
+  expect(replay[0]).toMatchObject({ kind: 'battleStart', seed });
+  expect(replay.find((e) => e.kind === 'switchIn')).toHaveProperty('hp');
+  expect(replay.find((e) => e.kind === 'damage')).toHaveProperty('hp');
+});
+
+it('uses live item allowance, charged actions and current Call costs', () => {
+  const injured = kindrelOf('user', ['normal'], ['shoulder-bump']);
+  injured.hp = Math.floor(injured.hp / 2);
+  const { view } = spot(
+    tierAgent(1, 'user', 1),
+    [injured],
+    [kindrelOf('foe', ['normal'], ['shoulder-bump'])],
+  );
+  const rally = callId('rally');
+  const ctx: Ctx = {
+    view: {
+      ...view,
+      own: {
+        ...view.own,
+        itemsLeft: {},
+        itemUsesLeft: 0,
+        cp: 2,
+        callIds: [rally],
+        callCosts: [{ callId: rally, cp: 3 }],
+      },
+    },
+    data: DATA,
+    beliefs: beliefs(),
+    forecast: makeForecast(DATA, beliefs().priors),
+    profile: PROFILES.adaptive,
+    memory: new AgentMemory(ITEMS),
+    registry: DEFAULT_EFFECTS,
+    me: 0,
+    foe: 1,
+  };
+  const rules = { switches: true, combos: true, items: true, withdraw: true, statusMoves: true };
+  expect(ownOptions(ctx, 0, rules).every(({ action }) => action.kind !== 'item')).toBe(true);
+  const command: TurnCommand = { actions: [{ kind: 'rest', slot: 0 }] };
+  expect(callVariants(ctx, command)).toEqual([]);
+  const own = ctx.view.own.active[0];
+  if (!own) throw new Error('missing active Kindrel');
+  const charging = { kind: 'move', slot: 0, moveId: moveId('shoulder-bump') } as const;
+  const chargingView = { ...ctx.view, own: { ...ctx.view.own, active: [{ ...own, charging }] } };
+  expect(ownOptions({ ...ctx, view: chargingView }, 0, rules)).toEqual([{ slot: 0, action: charging }]);
+});
 
 /** An engine stream that fails the test if an agent with its own seed ever touches it. */
 const poisoned: Rng = {

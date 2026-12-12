@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   el,
   form,
@@ -170,5 +171,9 @@ const rootbarrow = form({
 
 export default {
   provenance: provenance('content/families/rootbarrow/brief.ts', 'P12', 1),
-  arts: [rootbarrow],
+  arts: growingStages(
+    [rootbarrow],
+    ['moundroot', 14, 0.9915, 3, -1, 'm'],
+    ['rootling', 18, 0.9034, 17, -1, 'xs'],
+  ),
 } satisfies FormArtModule;

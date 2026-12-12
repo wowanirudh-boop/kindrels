@@ -1,4 +1,5 @@
 import type { ArtPiece, FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ca, claws, form, lf, lw, motion, pa, po, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'vowpetal';
@@ -196,5 +197,5 @@ const vowzephyr = form({
 
 export default {
   provenance: provenance('content/families/vowpetal/brief.ts', 'p15', 1),
-  arts: [vowpetal, vowzephyr],
+  arts: growingStages([vowpetal, vowzephyr], ['vowbloom', 0, 1, 6, 0, 'm']),
 } satisfies FormArtModule;

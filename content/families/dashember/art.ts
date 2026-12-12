@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -227,5 +228,5 @@ const dashbrawler = form({
 
 export default {
   provenance: provenance('content/families/dashember/brief.ts', 'p03', 1),
-  arts: [dashember, dashbrawler],
+  arts: growingStages([dashember, dashbrawler], ['dashcoal', 0, 1, 0, 0, 'm']),
 } satisfies FormArtModule;

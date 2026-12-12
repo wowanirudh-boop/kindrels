@@ -20,17 +20,28 @@ import {
   STORY_LEGENDARY_TRAINERS,
 } from '../../../content/endgame/legendaries';
 import { STORY_LEGENDARY_FAMILIES } from '../../../content/endgame/storyLegendaries';
-import type { AreaId, RegionId } from '../../../src/contracts/ids';
-import { STANDARD_REGION_IDS } from '../../../src/contracts/ids';
+import { bandFor } from '../../../src/contracts/bands';
+import type { AreaId, ItemId, RegionId } from '../../../src/contracts/ids';
+import { REGION_IDS, STANDARD_REGION_IDS } from '../../../src/contracts/ids';
 import type { EventCmd } from '../../../src/contracts/story';
+import { evolve } from '../../../src/engine/progression/evolution';
+import { createRng } from '../../../src/engine/rng';
+import { habitatAt, rollEncounter, slotOdds, stepRolls } from '../../../src/engine/world/encounters';
 import { checkReachability } from '../../../src/engine/world/validate';
 import { allHabitats, regionPack } from '../../../src/game/campaign/regions';
-import { createLateSave, GLOBAL_COMPLETE_FLAG, openExpeditionSites } from '../../../src/game/endgame';
-import { createSliceSaveSystem, SliceGame } from '../../../src/game/slice/game';
+import {
+  createLateSave,
+  expeditionsState,
+  GLOBAL_COMPLETE_FLAG,
+  openExpeditionSites,
+  setFlagInPlace,
+} from '../../../src/game/endgame';
+import { createSliceSaveSystem, SLICE_SAVE_SLOT, SliceGame } from '../../../src/game/slice/game';
 import { gameStoryData } from '../../../src/game/story/data';
 import { advanceStory } from '../../../src/game/story/lateSave';
 import { createMemoryStorage } from '../../../src/platform/storage';
 import { permutations } from '../../fixtures/story/fixtureStory';
+import { play, wildRequest } from '../slice/helpers';
 import { allAreas } from '../world/allAreas';
 
 interface PlanFamily {
@@ -69,13 +80,16 @@ describe('the 40 legendary sites', () => {
       const form = db.forms.get(s.formId as never);
       expect(form, s.slot).toBeDefined();
       expect(form?.legendary, s.slot).toBe(true);
-      expect(form?.obtain, s.slot).toEqual(['legendary']);
+      expect(form?.final, s.slot).toBe(true);
+      expect(form?.stage, s.slot).toBe(3);
+      expect(form?.obtain, s.slot).toEqual(['legendary', 'evolution']);
       expect(db.families.get(form?.familyId as never)?.homeRegion, s.slot).toBe(s.regionId);
       expect(seen.has(s.formId as string), s.slot).toBe(false);
       seen.add(s.formId as string);
     }
-    // And every legendary form in the game is one of the sites’.
-    const legendaryForms = [...db.forms.values()].filter((f) => f.legendary).map((f) => f.id as string);
+    const legendaryForms = [...db.forms.values()]
+      .filter((f) => f.legendary && f.final)
+      .map((f) => f.id as string);
     expect(legendaryForms.sort()).toEqual([...seen].sort());
   });
 
@@ -146,10 +160,116 @@ describe('the site areas', () => {
 });
 
 describe('legendary capture rules', () => {
-  it('never puts a legendary in a wild habitat', () => {
-    for (const h of allHabitats(db.forms))
-      for (const x of h.slots)
-        expect(db.forms.get(x.formId)?.legendary, `${h.id} ${x.formId}`).not.toBe(true);
+  it('places each young legendary once, with one family per pool and no final-stage spawns', () => {
+    const placed: string[] = [];
+    const areas = allAreas();
+    for (const region of REGION_IDS) {
+      const pack = regionPack(region);
+      if (!pack) throw new Error(`missing region pack ${region}`);
+      const { reached } = checkReachability(pack.def, areas);
+      const families = new Set<string>();
+      for (const h of pack.habitats) {
+        const pool = new Set<string>();
+        for (const slot of h.slots) {
+          const form = db.forms.get(slot.formId);
+          const at = `${h.id} ${slot.formId}`;
+          if (!form?.legendary) {
+            expect(slot.chancePerMille, at).toBeUndefined();
+            continue;
+          }
+          expect(form.final, at).toBe(false);
+          expect(form.obtain, at).toEqual(form.stage === 1 ? ['wild'] : ['evolution', 'wild']);
+          expect(db.families.get(form.familyId)?.homeRegion, at).toBe(region);
+          const odds = slotOdds(h.slots, 'day', 'clear').find((entry) => entry.slot === slot);
+          expect(odds?.p, at).toBe(form.stage === 1 ? 0.005 : 0.001);
+          placed.push(form.id);
+          pool.add(form.familyId);
+          families.add(form.familyId);
+        }
+        expect(pool.size, h.id).toBeLessThanOrEqual(1);
+        if (pool.size > 0)
+          expect(
+            [...reached].some(([areaId, tiles]) => {
+              const area = areas.get(areaId);
+              return (
+                area &&
+                [...tiles].some((tile) => {
+                  const x = tile % area.width;
+                  const y = Math.floor(tile / area.width);
+                  return habitatAt(area, x, y) === h.id && stepRolls(area, x, y, h.method);
+                })
+              );
+            }),
+            `${h.id} has a reachable encounter tile`,
+          ).toBe(true);
+      }
+      expect(families.size, region).toBe(5);
+    }
+    const young = [...db.forms.values()].filter((f) => f.legendary && !f.final).map((f) => f.id);
+    expect(young).toHaveLength(80);
+    expect(placed.sort()).toEqual(young.sort());
+  });
+
+  it('catches and evolves a young legendary, then reloads without consuming its expedition', async () => {
+    const system = createSliceSaveSystem(createMemoryStorage());
+    const game = createLateSave(system, 812);
+    game.setParty(game.party().slice(0, 1));
+    const summit = 'summit-orb' as ItemId;
+    game.setItems({ ...game.items(), [summit]: 20 });
+    const area = allAreas().get('glasswater-flats' as AreaId);
+    const habitats = new Map(allHabitats().map((h) => [h.id, h]));
+    const habitat = [...habitats.values()].find((h) => h.id === 'glasswater-saltgrass');
+    if (!area || !habitat) throw new Error('missing Glasswater encounter pool');
+    const zone = area.habitats.find((h) => h.habitatId === habitat.id);
+    if (!zone) throw new Error('missing Glasswater encounter zone');
+    const [left, top, width, height] = zone.rect;
+    const tiles = Array.from({ length: width * height }, (_, i) => ({
+      x: left + (i % width),
+      y: top + Math.floor(i / width),
+    }));
+    const grass = tiles.find(
+      ({ x, y }) => habitatAt(area, x, y) === habitat.id && stepRolls(area, x, y, 'walk'),
+    );
+    if (!grass) throw new Error('missing Glasswater encounter tile');
+    const enc = rollEncounter(
+      { area, ...grass, habitats, band: bandFor(0), period: 'day', day: 0, seed: 812 },
+      { ...createRng(812), chance: () => true, int: (lo) => lo },
+    );
+    if (!enc) throw new Error('no wild encounter');
+    expect(game.db.forms.get(enc.formId)).toMatchObject({ familyId: 'bolidray', stage: 1 });
+    const b = game.prepare(wildRequest(enc));
+    const result = play(b, () => ({
+      actions: [{ kind: 'capture', orbId: summit, target: { side: 1, slot: 0 }, slot: 0 }],
+    }));
+    const caught = game.afterBattle(b, result).caught?.kindrel;
+    if (!caught) throw new Error('the Summit Orb did not hold');
+    expect(caught.capture).toMatchObject({ method: 'beam', formId: enc.formId, regionId: 'tidewater' });
+
+    let kindrel = caught;
+    for (const stage of [2, 3]) {
+      const edge = game.db.forms.get(kindrel.formId)?.evolutions[0];
+      if (!edge) throw new Error(`missing evolution to stage ${stage}`);
+      game.gainExplorationEp(edge.ep);
+      expect(game.evolvableNow()).toContain(caught.uid);
+      const before = game.party().find((k) => k.uid === caught.uid);
+      if (!before) throw new Error('the wild catch is absent from the party');
+      kindrel = evolve(before, edge.to, game.db, game.evoContext(), {
+        regionId: enc.regionId,
+        gameDay: game.world.get().gameDay,
+      }).kindrel;
+      game.setParty(game.party().map((k) => (k.uid === caught.uid ? kindrel : k)));
+      expect(game.db.forms.get(kindrel.formId)?.stage).toBe(stage);
+    }
+    await game.saveTo();
+    const loaded = await SliceGame.load(system, SLICE_SAVE_SLOT);
+    if (!loaded) throw new Error('the save did not load');
+    expect(loaded.party().find((k) => k.uid === caught.uid)).toMatchObject({
+      formId: 'bolidray',
+      capture: { formId: enc.formId },
+    });
+    expect(expeditionsState(loaded).sites['tw-leg-02']).toBeUndefined();
+    setFlagInPlace(loaded, GLOBAL_COMPLETE_FLAG, true);
+    expect(openExpeditionSites(loaded).some((site) => site.slot === 'tw-leg-02')).toBe(true);
   });
 
   it('fields legendaries only in the story legendaries’ own battles, one Kindrel each', () => {
@@ -171,6 +291,7 @@ describe('legendary capture rules', () => {
       expect(t?.team.members[0]?.familyId, id).toBe(
         STORY_LEGENDARY_FAMILIES[k as keyof typeof STORY_LEGENDARY_FAMILIES],
       );
+      expect(g.npcLead(id), id).toBe(STORY_LEGENDARY_FAMILIES[k as keyof typeof STORY_LEGENDARY_FAMILIES]);
     }
   });
 

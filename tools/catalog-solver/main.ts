@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { checkPlan, planStats } from './check';
 import { checkNames } from './names';
-import type { CatalogPlan } from './plan';
+import { type CatalogPlan, expandStages } from './plan';
 import { catalogRules, LEGENDARY_COUNT, STAGE_ROLES } from './rules';
 import { solveCatalog } from './solver';
 import { briefNameEntries } from './sources';
@@ -20,6 +20,7 @@ export function solvedPlanJson(previous?: CatalogPlan): string {
   const plan = solveCatalog(catalogRules(LEGENDARY_COUNT), { seed: PLAN_SEED });
   const bound = new Map((previous?.families ?? []).map((f) => [f.slot, f.family]));
   for (const f of plan.families) f.family = bound.get(f.slot) ?? f.family;
+  if (previous) expandStages(plan, previous);
   return `${JSON.stringify(plan, null, 2)}\n`;
 }
 
@@ -33,7 +34,9 @@ const pct = (x: number) => `${(100 * x).toFixed(1)}%`;
 export function report(root: string): { text: string; ok: boolean } {
   const plan = loadPlan(root);
   const rules = catalogRules(plan.legendaryCount);
-  const issues = checkPlan(plan, rules);
+  const issues = checkPlan(solveCatalog(rules, { seed: plan.seed }), rules);
+  if (JSON.stringify(plan) !== JSON.stringify(JSON.parse(solvedPlanJson(plan))))
+    issues.push({ rule: 'expansion', message: 'Regional stage allocation differs from the solved plan' });
   const st = planStats(plan, rules);
   const names = checkNames(briefNameEntries());
   const out = [

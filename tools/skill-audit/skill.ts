@@ -12,6 +12,7 @@ import type { RegionId } from '../../src/contracts/ids';
 import type { Difficulty } from '../../src/contracts/trainer';
 import { combine32, deriveSeed, fnv1a32 } from '../../src/engine/rng';
 import { REGION_BY_K } from '../balance/difficulty';
+import { CATALOG_FORM_IDS } from '../balance/teams';
 import {
   type Ablation,
   type Arm,
@@ -66,7 +67,7 @@ const FAMILIES = [...CONTENT.families.values()].sort((a, b) => (a.id < b.id ? -1
 const usable = (f: (typeof FAMILIES)[number]) =>
   f.forms.every((id) => {
     const x = CONTENT.forms.get(id);
-    return x !== undefined && !x.legendary && x.index <= 800;
+    return x !== undefined && !x.legendary && CATALOG_FORM_IDS.has(id);
   });
 
 /** The player's family pool at k: every family of the regions played so far. */

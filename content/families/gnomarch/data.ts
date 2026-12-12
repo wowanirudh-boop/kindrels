@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'gnomarch',
-      root: 'gnomarch',
-      forms: ['gnomarch'],
+      root: 'gnomlet',
+      forms: ['gnomlet', 'moundlord', 'gnomarch'],
       homeRegion: 'starwell',
       branching: false,
     },
     forms: [
       {
-        id: 'gnomarch',
-        index: 109,
+        id: 'gnomlet',
+        index: 935,
         familyId: 'gnomarch',
         stage: 1,
-        final: true,
-        name: 'Gnomarch',
+        final: false,
+        name: 'Gnomroot',
         types: ['dark'],
         base: {
-          hp: 112,
-          atk: 148,
-          def: 90,
-          spa: 94,
-          spd: 94,
-          spe: 98,
+          hp: 61,
+          atk: 81,
+          def: 48,
+          spa: 47,
+          spd: 50,
+          spe: 53,
         },
         anatomy: ['legs', 'jaws', 'claws', 'tail'],
-        captureResistance: 90,
-        xpYield: 1.5,
+        captureResistance: 30,
+        xpYield: 0.8,
         talentPaths: ['duskstalker', 'bruiser', 'predator'],
         talentExtras: [
           {
             id: 'gnomarch-family-grit',
-            name: 'Gnomarch Grit',
+            name: 'Gnomroot Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'gnomarch-family-focus',
-            name: 'Gnomarch Focus',
+            name: 'Gnomroot Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,475 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'sly-nip',
+          },
+          {
+            level: 1,
+            moveId: 'burnish',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'sneer',
+          },
+          {
+            level: 9,
+            moveId: 'pebble-shot',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 23,
+            moveId: 'shade-swipe',
+          },
+          {
+            level: 29,
+            moveId: 'chime-pulse',
+          },
+          {
+            level: 35,
+            moveId: 'geode-glint',
+          },
+          {
+            level: 42,
+            moveId: 'quick-step',
+          },
+          {
+            level: 50,
+            moveId: 'goad',
+          },
+          {
+            level: 58,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 67,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 77,
+            moveId: 'alloy-lash',
+          },
+          {
+            level: 88,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 100,
+            moveId: 'ambush-maul',
+          },
+          {
+            level: 113,
+            moveId: 'umbral-wave',
+          },
+          {
+            level: 127,
+            moveId: 'crag-crash',
+          },
+          {
+            level: 142,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 158,
+            moveId: 'crystal-ray',
+          },
+          {
+            level: 175,
+            moveId: 'plate-up',
+          },
+          {
+            level: 193,
+            moveId: 'dark-scheme',
+          },
+          {
+            level: 212,
+            moveId: 'eclipse-rend',
+          },
+          {
+            level: 232,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 253,
+            moveId: 'bulwark-plating',
+          },
+          {
+            level: 275,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 298,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 322,
+            moveId: 'midnight-requiem',
+          },
+          {
+            level: 347,
+            moveId: 'anvil-drop',
+          },
+          {
+            level: 373,
+            moveId: 'titan-press',
+          },
+          {
+            level: 400,
+            moveId: 'coilgun-blast',
+          },
+          {
+            level: 430,
+            moveId: 'landslip-barrage',
+          },
+          {
+            level: 460,
+            moveId: 'grand-clamour',
+          },
+        ],
+        movePlan: [
+          'sly-nip',
+          'burnish',
+          'shoulder-bump',
+          'sneer',
+          'pebble-shot',
+          'stare-down',
+          'cheap-shot',
+          'shade-swipe',
+          'chime-pulse',
+          'geode-glint',
+          'quick-step',
+          'goad',
+          'gloom-pulse',
+          'rolling-charge',
+          'alloy-lash',
+          'steady-breath',
+          'ambush-maul',
+          'umbral-wave',
+          'crag-crash',
+          'crushing-hug',
+          'crystal-ray',
+          'plate-up',
+          'dark-scheme',
+          'eclipse-rend',
+          'all-in-rush',
+          'bulwark-plating',
+          'bracing-stance',
+          'grim-reckoning',
+          'midnight-requiem',
+          'anvil-drop',
+          'titan-press',
+          'coilgun-blast',
+          'landslip-barrage',
+          'grand-clamour',
+        ],
+        teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound'],
+        evolutions: [
+          {
+            to: 'moundlord',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'moundlord',
+        index: 936,
+        familyId: 'gnomarch',
+        stage: 2,
+        final: false,
+        name: 'Moundlord',
+        types: ['dark'],
+        base: {
+          hp: 79,
+          atk: 105,
+          def: 63,
+          spa: 62,
+          spd: 65,
+          spe: 69,
+        },
+        anatomy: ['legs', 'jaws', 'claws', 'tail'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['duskstalker', 'bruiser', 'predator'],
+        talentExtras: [
+          {
+            id: 'gnomarch-family-grit',
+            name: 'Gnomroot Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'gnomarch-family-focus',
+            name: 'Gnomroot Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'dark',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'sly-nip',
+          },
+          {
+            level: 1,
+            moveId: 'burnish',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'sneer',
+          },
+          {
+            level: 9,
+            moveId: 'pebble-shot',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 23,
+            moveId: 'shade-swipe',
+          },
+          {
+            level: 29,
+            moveId: 'chime-pulse',
+          },
+          {
+            level: 35,
+            moveId: 'geode-glint',
+          },
+          {
+            level: 42,
+            moveId: 'quick-step',
+          },
+          {
+            level: 50,
+            moveId: 'goad',
+          },
+          {
+            level: 58,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 67,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 77,
+            moveId: 'alloy-lash',
+          },
+          {
+            level: 88,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 100,
+            moveId: 'ambush-maul',
+          },
+          {
+            level: 113,
+            moveId: 'umbral-wave',
+          },
+          {
+            level: 127,
+            moveId: 'crag-crash',
+          },
+          {
+            level: 142,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 158,
+            moveId: 'crystal-ray',
+          },
+          {
+            level: 175,
+            moveId: 'plate-up',
+          },
+          {
+            level: 193,
+            moveId: 'dark-scheme',
+          },
+          {
+            level: 212,
+            moveId: 'eclipse-rend',
+          },
+          {
+            level: 232,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 253,
+            moveId: 'bulwark-plating',
+          },
+          {
+            level: 275,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 298,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 322,
+            moveId: 'midnight-requiem',
+          },
+          {
+            level: 347,
+            moveId: 'anvil-drop',
+          },
+          {
+            level: 373,
+            moveId: 'titan-press',
+          },
+          {
+            level: 400,
+            moveId: 'coilgun-blast',
+          },
+          {
+            level: 430,
+            moveId: 'landslip-barrage',
+          },
+          {
+            level: 460,
+            moveId: 'grand-clamour',
+          },
+        ],
+        movePlan: [
+          'sly-nip',
+          'burnish',
+          'shoulder-bump',
+          'sneer',
+          'pebble-shot',
+          'stare-down',
+          'cheap-shot',
+          'shade-swipe',
+          'chime-pulse',
+          'geode-glint',
+          'quick-step',
+          'goad',
+          'gloom-pulse',
+          'rolling-charge',
+          'alloy-lash',
+          'steady-breath',
+          'ambush-maul',
+          'umbral-wave',
+          'crag-crash',
+          'crushing-hug',
+          'crystal-ray',
+          'plate-up',
+          'dark-scheme',
+          'eclipse-rend',
+          'all-in-rush',
+          'bulwark-plating',
+          'bracing-stance',
+          'grim-reckoning',
+          'midnight-requiem',
+          'anvil-drop',
+          'titan-press',
+          'coilgun-blast',
+          'landslip-barrage',
+          'grand-clamour',
+        ],
+        teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound'],
+        evolutions: [
+          {
+            to: 'gnomarch',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'gnomarch',
+        index: 109,
+        familyId: 'gnomarch',
+        stage: 3,
+        final: true,
+        name: 'Gnomarch',
+        types: ['dark'],
+        base: {
+          hp: 113,
+          atk: 150,
+          def: 90,
+          spa: 89,
+          spd: 95,
+          spe: 99,
+        },
+        anatomy: ['legs', 'jaws', 'claws', 'tail'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['duskstalker', 'bruiser', 'predator'],
+        talentExtras: [
+          {
+            id: 'gnomarch-family-grit',
+            name: 'Gnomroot Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'gnomarch-family-focus',
+            name: 'Gnomroot Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'dark',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -247,11 +716,23 @@ export const FAMILY = defineFamily(
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'interrupt', 'sound'],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'gnomlet',
+        habitats: ['the sun-clock pillars', 'the dune sea at night'],
+        climates: ['arid', 'coast'],
+        underground: false,
+      },
+      {
+        formId: 'moundlord',
+        habitats: ['the sun-clock pillars', 'the dune sea at night'],
+        climates: ['arid', 'coast'],
+        underground: false,
+      },
       {
         formId: 'gnomarch',
         habitats: ['the sun-clock pillars', 'the dune sea at night'],
@@ -264,6 +745,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  gnomarch:
+  gnomlet:
     'The night beast of the sun-clock pillars: a colossal humped hyena-bear whose shoulder hump carries a slanted basalt gnomon; its shadow tells the hours.',
+  moundlord: 'A developing crest and the emerging markings of Gnomarch.',
+  gnomarch:
+    'Single form: legendary. Pilgrims at the sun-clock pillars say the hours never end until Gnomarch lies down.',
 };

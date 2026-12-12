@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -202,5 +203,5 @@ const pangyron = form({
 
 export default {
   provenance: provenance('content/families/pangroll/brief.ts', 'P11', 2),
-  arts: [pangroll, pangyron],
+  arts: growingStages([pangroll, pangyron], ['pangcurl', 4, 0.9662, 4, 0, 'm']),
 } satisfies FormArtModule;

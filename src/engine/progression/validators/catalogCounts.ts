@@ -1,9 +1,4 @@
-/**
- * Catalog membership and counts (design document §4 v0.50; creatures-progression draft §3.1).
- * Each region's catalog has 200 forms, 60 exclusive and 140 shared; globally 800 forms,
- * 480 exclusive and 320 shared, with 1,120 shared entries and no shared form in fewer than
- * two regions. `CatalogRules` scales the same rules down for fixtures.
- */
+/** Catalog membership and counts (design document §4 and §12). */
 import type { ContentDb } from '../../../contracts/content';
 import { type FormId, REGION_IDS, type RegionId } from '../../../contracts/ids';
 import type { CatalogIssue } from './issues';
@@ -11,9 +6,8 @@ import type { CatalogIssue } from './issues';
 export interface CatalogRules {
   /** The regions that must each have a catalog. */
   regions: readonly RegionId[];
-  formsPerRegion: number;
   exclusivePerRegion: number;
-  sharedPerRegion: number;
+  sharedPerRegion: number | Readonly<Record<RegionId, number>>;
   totalForms: number;
   totalExclusive: number;
   totalShared: number;
@@ -21,20 +15,35 @@ export interface CatalogRules {
   sharedEntries: number;
   /** The fewest regions a shared form may appear in. */
   minSharedRegions: number;
+  /** Pre-v0.83 fixtures can request their original progression rules. */
+  threeStageProgression?: boolean;
 }
 
-/** The full game's rules (design document §4 v0.50). */
+/** Regional catalogs after the v0.83 family expansion, excluding the pilot families. */
 export const FULL_CATALOG_RULES: CatalogRules = Object.freeze({
   regions: REGION_IDS,
-  formsPerRegion: 200,
-  exclusivePerRegion: 60,
-  sharedPerRegion: 140,
-  totalForms: 800,
-  totalExclusive: 480,
-  totalShared: 320,
-  sharedEntries: 1120,
+  exclusivePerRegion: 90,
+  sharedPerRegion: {
+    tidewater: 188,
+    terrace: 193,
+    starwell: 187,
+    fjord: 188,
+    canopy: 185,
+    'sky-shelf': 191,
+    'iron-capital': 193,
+    'first-wilds': 187,
+  },
+  totalForms: 1148,
+  totalExclusive: 720,
+  totalShared: 428,
+  sharedEntries: 1512,
   minSharedRegions: 2,
+  threeStageProgression: true,
 });
+
+export function sharedCountFor(rules: CatalogRules, regionId: RegionId): number {
+  return typeof rules.sharedPerRegion === 'number' ? rules.sharedPerRegion : rules.sharedPerRegion[regionId];
+}
 
 export type CatalogView = Pick<ContentDb, 'forms' | 'families' | 'catalogs'>;
 
@@ -127,7 +136,8 @@ export function validateCatalogCounts(
           message: `${r} lists ${id}, a form declared outside the catalog`,
         });
     }
-    count(issues, 'region-size', `${r} catalog size`, seen.size, rules.formsPerRegion, r);
+    const sharedTarget = sharedCountFor(rules, r);
+    count(issues, 'region-size', `${r} catalog size`, seen.size, rules.exclusivePerRegion + sharedTarget, r);
     count(
       issues,
       'exclusive-count',
@@ -136,7 +146,7 @@ export function validateCatalogCounts(
       rules.exclusivePerRegion,
       r,
     );
-    count(issues, 'shared-count', `${r} shared forms`, catalog.shared.length, rules.sharedPerRegion, r);
+    count(issues, 'shared-count', `${r} shared forms`, catalog.shared.length, sharedTarget, r);
   }
 
   const membership = catalogMembership(db);

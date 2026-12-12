@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -258,5 +259,5 @@ const dreysail = form({
 
 export default {
   provenance: provenance('content/families/dreylift/brief.ts', 'p03', 1),
-  arts: [dreylift, dreysail],
+  arts: growingStages([dreylift, dreysail], ['dreyglide', 0, 1, 6, 0, 'm']),
 } satisfies FormArtModule;

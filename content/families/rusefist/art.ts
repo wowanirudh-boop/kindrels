@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -385,5 +386,5 @@ const rusecomet = form({
 
 export default {
   provenance: provenance('content/families/rusefist/brief.ts', 'P12', 1),
-  arts: [rusefist, rusecomet],
+  arts: growingStages([rusefist, rusecomet], ['rusejab', 1, 0.9963, -14, 0, 'm']),
 } satisfies FormArtModule;

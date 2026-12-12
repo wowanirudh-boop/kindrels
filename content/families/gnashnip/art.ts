@@ -1,5 +1,6 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import { aLeg, type XY } from '../../art/plans/arachnid';
+import { growingStages } from '../../art/plans/growth';
 import { claws, el, form, lw, motion, pc, provenance, px, sub, tuft } from '../../art/plans/kit';
 
 const family = 'gnashnip';
@@ -362,5 +363,5 @@ const gnashfang = form({
 
 export default {
   provenance: provenance('content/families/gnashnip/brief.ts', 'T23c', 2),
-  arts: [gnashnip, gnashfang],
+  arts: growingStages([gnashnip, gnashfang], ['gnashbite', 0, 1, -3, 0, 'm']),
 } satisfies FormArtModule;

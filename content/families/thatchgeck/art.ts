@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -157,5 +158,5 @@ const thatchgeck = form({
 
 export default {
   provenance: provenance('content/families/thatchgeck/brief.ts', 'P14', 2),
-  arts: [thatchgeck],
+  arts: growingStages([thatchgeck], ['roofscale', 0, 1, -3, 0, 's'], ['thatchling', 0, 1, -3, -12, 'xs']),
 } satisfies FormArtModule;

@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import type { PieceOpts } from '../../art/plans/kit';
 import {
   claws,
@@ -244,5 +245,5 @@ const prov = provenance('content/families/seedgaze/brief.ts', batch, 2);
 
 export default {
   provenance: prov,
-  arts: [seedgaze, swivelgaze].map((a) => ({ ...a, provenance: prov })),
+  arts: growingStages([seedgaze, swivelgaze], ['seedwatch', 14, 0.9605, -2, 1, 'm']),
 } satisfies FormArtModule;

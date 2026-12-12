@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -297,5 +298,5 @@ const peatbarrow = form({
 
 export default {
   provenance: provenance('content/families/peatsnail/brief.ts', 'P11', 1),
-  arts: [peatsnail, peatbarrow],
+  arts: growingStages([peatsnail, peatbarrow], ['peatshell', 16, 1, -1, 0, 'm']),
 } satisfies FormArtModule;

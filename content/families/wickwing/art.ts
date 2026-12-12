@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   claws,
@@ -329,5 +330,5 @@ const wickflare = drake({
 
 export default {
   provenance: provenance('content/families/wickwing/brief.ts', 'p15', 1),
-  arts: [wickwing, wickflare],
+  arts: growingStages([wickwing, wickflare], ['wickplume', 1, 1, 7, -1, 'm']),
 } satisfies FormArtModule;

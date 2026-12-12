@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ci,
   claws,
@@ -432,5 +433,5 @@ const dazscorch = form({
 
 export default {
   provenance: provenance('content/families/dazfume/brief.ts', 'p03', 1),
-  arts: [dazfume, dazscorch],
+  arts: growingStages([dazfume, dazscorch], ['dazhaze', 0, 1, -2, -1, 'm']),
 } satisfies FormArtModule;

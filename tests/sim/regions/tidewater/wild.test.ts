@@ -9,6 +9,7 @@ import type { FormId } from '../../../../src/contracts/ids';
 import type { FieldWeather } from '../../../../src/contracts/world';
 import { CLIMATE_WEATHER } from '../../../../src/engine/world/encounters';
 import { validateRegion } from '../../../../src/engine/world/validate';
+import { regionPack } from '../../../../src/game/campaign/regions';
 import {
   AREAS,
   CATALOG,
@@ -21,7 +22,12 @@ import {
 } from './fixture';
 
 const slots = TIDEWATER_HABITATS.flatMap((h) => h.slots.map((s) => ({ h, s })));
-const wildForms = new Set(slots.map(({ s }) => s.formId));
+const wildForms = new Set([
+  ...slots.map(({ s }) => s.formId),
+  ...(regionPack('tidewater')?.habitats ?? []).flatMap((h) =>
+    h.slots.filter((s) => s.chancePerMille !== undefined).map((s) => s.formId),
+  ),
+]);
 
 /** Weathers the region can have: its climates' tables and the zone overrides in its areas. */
 function regionWeathers(): Set<FieldWeather> {
@@ -99,9 +105,8 @@ describe('Tidewater wild tables', () => {
       }
     }
     expect(missing).toEqual([]);
-    expect(CATALOG_FORMS.size).toBe(200);
-    // 84 wild, 111 by evolution, 5 legendaries.
-    expect(Object.fromEntries(how)).toEqual({ wild: 84, evolution: 111, legendary: 5 });
+    expect(CATALOG_FORMS.size).toBe(278);
+    expect(Object.fromEntries(how)).toEqual({ wild: 94, evolution: 179, legendary: 5 });
   });
 
   it('keeps rarity sane: strong single-stage forms rare, rare weight at most 30% per habitat', () => {

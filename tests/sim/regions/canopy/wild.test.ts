@@ -67,7 +67,8 @@ describe('Canopy wild tables', () => {
     const report = { wild: 0, evolution: 0, legendary: [] as string[], other: [] as string[] };
     for (const id of CATALOG) {
       const f = form(id);
-      if (f.obtain.includes('wild') && WILD.has(id)) report.wild++;
+      if (f.obtain.includes('legendary')) report.legendary.push(id);
+      else if (f.obtain.includes('wild') && WILD.has(id)) report.wild++;
       else if (f.obtain.includes('evolution')) {
         // An ancestor that spawns wild in Canopy.
         expect(
@@ -75,8 +76,7 @@ describe('Canopy wild tables', () => {
           `${id} evolves from nothing caught in Canopy`,
         ).toBe(true);
         report.evolution++;
-      } else if (f.obtain.includes('legendary')) report.legendary.push(id);
-      else report.other.push(id);
+      } else report.other.push(id);
     }
     expect(report.other).toEqual([]);
     expect(report.wild + report.evolution + report.legendary.length).toBe(CATALOG.size);

@@ -4,9 +4,9 @@
  * clock; nothing runs per frame. Each track has its own gain into the music bus, so a change of
  * track is a crossfade, and a stinger can lead straight into the next track on the beat.
  */
-import type { SongDef } from '../../contracts/audio';
+import type { SongDef, VoiceDef } from '../../contracts/audio';
 import { type CompiledSong, compileSong } from './score';
-import { SongCursor } from './sequencer';
+import { SongCursor, type TimedNote } from './sequencer';
 import { playVoice } from './synth';
 
 export const TICK_MS = 50;
@@ -48,6 +48,28 @@ export interface PlayOptions {
   fade?: number;
   /** Start at this audio-clock time (default: now plus a few milliseconds). */
   at?: number;
+}
+
+/** Use the same articulation, chord level and strum in live play and preview renders. */
+export function playMusicNote(
+  ctx: BaseAudioContext,
+  out: AudioNode,
+  voice: VoiceDef,
+  n: TimedNote,
+  start: number,
+): void {
+  if (n.drum) {
+    playVoice(ctx, out, voice, { drum: n.drum }, start, n.dur);
+  } else {
+    const gate = voice.wave === 'pad' ? n.dur : Math.max(0.035, n.dur * 0.88 - 0.008);
+    const count = n.midi.length;
+    const vel = count > 1 ? 1 / Math.sqrt(count) : 1;
+    for (let i = 0; i < count; i++) {
+      const m = n.midi[i] as number;
+      const strum = count > 1 && voice.wave !== 'pad' ? i * 0.007 : 0;
+      playVoice(ctx, out, voice, { midi: m }, start + strum, Math.max(0.03, gate - strum), vel);
+    }
+  }
 }
 
 export class MusicPlayer {
@@ -161,22 +183,7 @@ export class MusicPlayer {
         const out = t.channels.get(n.channel);
         if (!voice || !out) continue;
         const start = Math.max(n.time, now);
-        if (n.drum) {
-          playVoice(this.ctx, out, voice, { drum: n.drum }, start, n.dur);
-        } else {
-          // Gentle note breathing (slight gate separation on non-pad voices) so phrases articulate
-          // crisply like classic handheld RPG scores instead of droning continuously.
-          const gate = voice.wave === 'pad' ? n.dur : Math.max(0.035, n.dur * 0.88 - 0.008);
-          // Scale chord note velocity by 1/sqrt(count) so 3-note chords never blast 3x louder,
-          // and add a subtle 7ms micro-strum for warm polyphonic shimmer.
-          const count = n.midi.length;
-          const vel = count > 1 ? 1 / Math.sqrt(count) : 1;
-          for (let i = 0; i < count; i++) {
-            const m = n.midi[i] as number;
-            const strum = count > 1 && voice.wave !== 'pad' ? i * 0.007 : 0;
-            playVoice(this.ctx, out, voice, { midi: m }, start + strum, Math.max(0.03, gate - strum), vel);
-          }
-        }
+        playMusicNote(this.ctx, out, voice, n, start);
       }
     }
     const keep: Track[] = [];

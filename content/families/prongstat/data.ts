@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'prongstat',
       root: 'prongstat',
-      forms: ['prongstat', 'prongstorm'],
+      forms: ['prongstat', 'prongcharge', 'prongstorm'],
       homeRegion: 'terrace',
       branching: false,
     },
@@ -32,11 +32,11 @@ export const FAMILY = defineFamily(
         name: 'Prongstat',
         types: ['electric'],
         base: {
-          hp: 48,
-          atk: 62,
-          def: 48,
-          spa: 74,
-          spd: 49,
+          hp: 49,
+          atk: 48,
+          def: 49,
+          spa: 77,
+          spd: 50,
           spe: 67,
         },
         anatomy: ['legs', 'claws'],
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'shoulder-bump',
+            moveId: 'breeze-cut',
           },
           {
             level: 18,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'rolling-charge',
+            moveId: 'bile-spit',
           },
           {
             level: 88,
@@ -167,7 +167,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'surge-ram',
+            moveId: 'ancestral-blast',
           },
           {
             level: 232,
@@ -216,7 +216,7 @@ export const FAMILY = defineFamily(
           'static-nip',
           'stare-down',
           'rivet-tap',
-          'shoulder-bump',
+          'breeze-cut',
           'spark-arc',
           'chime-pulse',
           'jolt-dash',
@@ -225,7 +225,7 @@ export const FAMILY = defineFamily(
           'numbing-pulse',
           'steady-breath',
           'plate-up',
-          'rolling-charge',
+          'bile-spit',
           'radiant-mend',
           'arc-lance',
           'storm-call',
@@ -234,7 +234,240 @@ export const FAMILY = defineFamily(
           'magnetic-lance',
           'crushing-hug',
           'charged-field',
-          'surge-ram',
+          'ancestral-blast',
+          'bulwark-plating',
+          'all-in-rush',
+          'lumen-ward',
+          'tempest-arc',
+          'overload-crash',
+          'grand-clamour',
+          'coilgun-blast',
+          'zenith-radiance',
+          'titan-press',
+          'bracing-stance',
+        ],
+        teachable: ['beam', 'charge', 'contact', 'guard', 'terrain'],
+        evolutions: [
+          {
+            to: 'prongcharge',
+            ep: 100,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+      },
+      {
+        id: 'prongcharge',
+        index: 1231,
+        familyId: 'prongstat',
+        stage: 2,
+        final: false,
+        name: 'Prongcharge',
+        types: ['electric'],
+        base: {
+          hp: 62,
+          atk: 60,
+          def: 62,
+          spa: 96,
+          spd: 63,
+          spe: 85,
+        },
+        anatomy: ['legs', 'claws'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['stormcaller', 'arcanist', 'marksman'],
+        talentExtras: [
+          {
+            id: 'prongstat-family-grit',
+            name: 'Prongstat Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spa',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'prongstat-family-focus',
+            name: 'Prongstat Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'electric',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'static-hum',
+          },
+          {
+            level: 1,
+            moveId: 'glimmer',
+          },
+          {
+            level: 1,
+            moveId: 'static-nip',
+          },
+          {
+            level: 5,
+            moveId: 'stare-down',
+          },
+          {
+            level: 9,
+            moveId: 'rivet-tap',
+          },
+          {
+            level: 13,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 18,
+            moveId: 'spark-arc',
+          },
+          {
+            level: 23,
+            moveId: 'chime-pulse',
+          },
+          {
+            level: 29,
+            moveId: 'jolt-dash',
+          },
+          {
+            level: 35,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 42,
+            moveId: 'prism-dart',
+          },
+          {
+            level: 50,
+            moveId: 'numbing-pulse',
+          },
+          {
+            level: 58,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 67,
+            moveId: 'plate-up',
+          },
+          {
+            level: 77,
+            moveId: 'bile-spit',
+          },
+          {
+            level: 88,
+            moveId: 'radiant-mend',
+          },
+          {
+            level: 100,
+            moveId: 'arc-lance',
+          },
+          {
+            level: 113,
+            moveId: 'storm-call',
+          },
+          {
+            level: 127,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 142,
+            moveId: 'dawn-ray',
+          },
+          {
+            level: 158,
+            moveId: 'magnetic-lance',
+          },
+          {
+            level: 175,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 193,
+            moveId: 'charged-field',
+          },
+          {
+            level: 212,
+            moveId: 'ancestral-blast',
+          },
+          {
+            level: 232,
+            moveId: 'bulwark-plating',
+          },
+          {
+            level: 253,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 275,
+            moveId: 'lumen-ward',
+          },
+          {
+            level: 298,
+            moveId: 'tempest-arc',
+          },
+          {
+            level: 322,
+            moveId: 'overload-crash',
+          },
+          {
+            level: 347,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 373,
+            moveId: 'coilgun-blast',
+          },
+          {
+            level: 400,
+            moveId: 'zenith-radiance',
+          },
+          {
+            level: 430,
+            moveId: 'titan-press',
+          },
+          {
+            level: 460,
+            moveId: 'bracing-stance',
+          },
+        ],
+        movePlan: [
+          'static-hum',
+          'glimmer',
+          'static-nip',
+          'stare-down',
+          'rivet-tap',
+          'breeze-cut',
+          'spark-arc',
+          'chime-pulse',
+          'jolt-dash',
+          'hold-fast',
+          'prism-dart',
+          'numbing-pulse',
+          'steady-breath',
+          'plate-up',
+          'bile-spit',
+          'radiant-mend',
+          'arc-lance',
+          'storm-call',
+          'echo-burst',
+          'dawn-ray',
+          'magnetic-lance',
+          'crushing-hug',
+          'charged-field',
+          'ancestral-blast',
           'bulwark-plating',
           'all-in-rush',
           'lumen-ward',
@@ -250,27 +483,27 @@ export const FAMILY = defineFamily(
         evolutions: [
           {
             to: 'prongstorm',
-            ep: 160,
+            ep: 450,
             conditions: [],
           },
         ],
-        obtain: ['wild'],
+        obtain: ['evolution'],
       },
       {
         id: 'prongstorm',
         index: 834,
         familyId: 'prongstat',
-        stage: 2,
+        stage: 3,
         final: true,
         name: 'Prongstorm',
         types: ['electric'],
         base: {
-          hp: 71,
-          atk: 85,
-          def: 71,
-          spa: 110,
-          spd: 72,
-          spe: 99,
+          hp: 73,
+          atk: 72,
+          def: 73,
+          spa: 115,
+          spd: 74,
+          spe: 101,
         },
         anatomy: ['legs', 'claws'],
         captureResistance: 65,
@@ -328,7 +561,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'shoulder-bump',
+            moveId: 'breeze-cut',
           },
           {
             level: 18,
@@ -364,7 +597,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'rolling-charge',
+            moveId: 'bile-spit',
           },
           {
             level: 88,
@@ -400,7 +633,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'surge-ram',
+            moveId: 'ancestral-blast',
           },
           {
             level: 232,
@@ -449,7 +682,7 @@ export const FAMILY = defineFamily(
           'static-nip',
           'stare-down',
           'rivet-tap',
-          'shoulder-bump',
+          'breeze-cut',
           'spark-arc',
           'chime-pulse',
           'jolt-dash',
@@ -458,7 +691,7 @@ export const FAMILY = defineFamily(
           'numbing-pulse',
           'steady-breath',
           'plate-up',
-          'rolling-charge',
+          'bile-spit',
           'radiant-mend',
           'arc-lance',
           'storm-call',
@@ -467,7 +700,7 @@ export const FAMILY = defineFamily(
           'magnetic-lance',
           'crushing-hug',
           'charged-field',
-          'surge-ram',
+          'ancestral-blast',
           'bulwark-plating',
           'all-in-rush',
           'lumen-ward',
@@ -492,6 +725,12 @@ export const FAMILY = defineFamily(
         underground: false,
       },
       {
+        formId: 'prongcharge',
+        habitats: ['dry terrace grass', 'stone field walls'],
+        climates: ['arid', 'plains'],
+        underground: false,
+      },
+      {
         formId: 'prongstorm',
         habitats: ['dry terrace grass', 'stone field walls'],
         climates: ['arid', 'plains'],
@@ -505,6 +744,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   prongstat:
     'A hedgehog whose spines build up static as it rolls through dry terrace grass; it sleeps curled in a crackling ball and grows into a storm hedgehog that rears up under a crown of spark spines.',
+  prongcharge: 'A developing crest and the emerging markings of Prongstorm.',
   prongstorm:
     'Half uncurls and rears on jointed hind legs, forepaws raised. On dry evenings terrace farmers hear a Prongstat before they see it: the grass ticks as it rolls past.',
 };

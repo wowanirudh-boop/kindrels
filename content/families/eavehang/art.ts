@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -162,5 +163,5 @@ const eavehang = form({
 
 export default {
   provenance: provenance('content/families/eavehang/brief.ts', 'p16', 1),
-  arts: [eavehang],
+  arts: growingStages([eavehang], ['rafterhook', 4, 0.9017, -12, -1, 'm'], ['eaveling', 2, 1, -3, -1, 'xs']),
 } satisfies FormArtModule;

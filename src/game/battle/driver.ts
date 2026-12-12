@@ -199,9 +199,6 @@ export class BattleDriver {
         if (mode === 'probe') return replacementOptions(view).slice(0, req.slots.length);
         throw new Suspend({ kind: 'replace', view, req });
       },
-      observe(events) {
-        seen.push(...events);
-      },
     };
     if (this.o.switchOffer !== false)
       player.chooseSwitchOffer = (view, req) => {
@@ -216,6 +213,7 @@ export class BattleDriver {
         : player;
       const sim = simulateBattle(this.setup, [side0, this.o.foe()], this.data, {
         createRng: this.o.createRng,
+        onReplayEvents: (events) => seen.push(...events),
         ...(this.o.features ? { features: this.o.features } : {}),
       });
       return { events: sim.events, prompt: { kind: 'end', result: sim.result } };

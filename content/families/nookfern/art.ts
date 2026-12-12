@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   earLeaf,
@@ -277,5 +278,5 @@ const nookhart = form({
 
 export default {
   provenance: provenance('content/families/nookfern/brief.ts', 'P10', 1),
-  arts: [nookfern, nookhart],
+  arts: growingStages([nookfern, nookhart], ['nookfrond', 16, 1, 1, 0, 'm']),
 } satisfies FormArtModule;

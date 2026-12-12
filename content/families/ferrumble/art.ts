@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   earLeaf,
@@ -148,5 +149,9 @@ const ferrumble = form({
 
 export default {
   provenance: provenance('content/families/ferrumble/brief.ts', 'p04', 1),
-  arts: [ferrumble],
+  arts: growingStages(
+    [ferrumble],
+    ['quakeiron', 14, 0.9384, -3, -1, 'm'],
+    ['ferchip', 18, 0.9388, 4, -1, 'xs'],
+  ),
 } satisfies FormArtModule;

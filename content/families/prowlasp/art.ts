@@ -1,4 +1,5 @@
 import type { ArtPiece, FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   claws,
@@ -285,5 +286,5 @@ const prowlglider = form({
 
 export default {
   provenance: provenance('content/families/prowlasp/brief.ts', 'P11', 1),
-  arts: [prowlasp, prowlglider],
+  arts: growingStages([prowlasp, prowlglider], ['prowlsting', 0, 1, 2, 1, 'm']),
 } satisfies FormArtModule;

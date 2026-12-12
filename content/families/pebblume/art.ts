@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ci, el, form, lf, limb, lw, motion, pa, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'pebblume';
@@ -325,5 +326,5 @@ const pebbastral = form({
 
 export default {
   provenance: provenance('content/families/pebblume/brief.ts', 'P11', 1),
-  arts: [pebblume, pebbastral],
+  arts: growingStages([pebblume, pebbastral], ['pebpetal', 3, 1, -15, -1, 'm']),
 } satisfies FormArtModule;

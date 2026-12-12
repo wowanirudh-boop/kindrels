@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -205,5 +206,5 @@ const mindquill = form({
 
 export default {
   provenance: provenance('content/families/mindstomp/brief.ts', 'P09', 1),
-  arts: [mindstomp, mindquill],
+  arts: growingStages([mindstomp, mindquill], ['mindstep', 0, 1, -6, -1, 'm']),
 } satisfies FormArtModule;

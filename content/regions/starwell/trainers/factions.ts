@@ -152,7 +152,7 @@ export const STARWELL_FACTION_TRAINERS: readonly TrainerDef[] = [
     story: 610,
     factionId: CLAIM,
     ai: 'aggressor',
-    team: ['gulpuff', 'hexember@hexvolt'],
+    team: ['gulpuff', 'hexember@hexcoal'],
     intro: 'Hot work, digging by the lava. Hot temper too.',
     defeat: 'Too hot to argue.',
   }),

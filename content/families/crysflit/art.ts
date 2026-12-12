@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -402,5 +403,5 @@ const crystatic = moth({
 
 export default {
   provenance: provenance('content/families/crysflit/brief.ts', 'P02', 1),
-  arts: [crysflit, crystatic],
+  arts: growingStages([crysflit, crystatic], ['crysglide', 1, 1, 1, 15, 'm']),
 } satisfies FormArtModule;

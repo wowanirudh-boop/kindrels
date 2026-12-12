@@ -33,9 +33,9 @@ export const FAMILY = defineFamily(
         types: ['electric'],
         base: {
           hp: 45,
-          atk: 44,
-          def: 59,
-          spa: 66,
+          atk: 41,
+          def: 60,
+          spa: 68,
           spd: 42,
           spe: 59,
         },
@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'pebble-shot',
+            moveId: 'breeze-cut',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'shoulder-bump',
+            moveId: 'cinder-flick',
           },
           {
             level: 18,
@@ -123,7 +123,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'coil-lash',
+            moveId: 'bile-spit',
           },
           {
             level: 67,
@@ -167,7 +167,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'surge-ram',
+            moveId: 'ancestral-blast',
           },
           {
             level: 232,
@@ -212,18 +212,18 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'static-hum',
-          'pebble-shot',
+          'breeze-cut',
           'stare-down',
           'static-nip',
           'burnish',
-          'shoulder-bump',
+          'cinder-flick',
           'spark-arc',
           'chime-pulse',
           'jolt-dash',
           'geode-glint',
           'hold-fast',
           'numbing-pulse',
-          'coil-lash',
+          'bile-spit',
           'steady-breath',
           'plate-up',
           'rolling-charge',
@@ -234,7 +234,7 @@ export const FAMILY = defineFamily(
           'magnetic-lance',
           'crag-crash',
           'charged-field',
-          'surge-ram',
+          'ancestral-blast',
           'bracing-stance',
           'bulwark-plating',
           'all-in-rush',
@@ -265,12 +265,12 @@ export const FAMILY = defineFamily(
         name: 'Cablebarb',
         types: ['electric'],
         base: {
-          hp: 62,
-          atk: 61,
-          def: 81,
-          spa: 92,
+          hp: 63,
+          atk: 56,
+          def: 82,
+          spa: 94,
           spd: 57,
-          spe: 82,
+          spe: 83,
         },
         anatomy: ['fins', 'tail', 'noLegs'],
         captureResistance: 50,
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'pebble-shot',
+            moveId: 'breeze-cut',
           },
           {
             level: 1,
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'shoulder-bump',
+            moveId: 'cinder-flick',
           },
           {
             level: 18,
@@ -356,7 +356,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'coil-lash',
+            moveId: 'bile-spit',
           },
           {
             level: 67,
@@ -400,7 +400,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'surge-ram',
+            moveId: 'ancestral-blast',
           },
           {
             level: 232,
@@ -445,18 +445,18 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'static-hum',
-          'pebble-shot',
+          'breeze-cut',
           'stare-down',
           'static-nip',
           'burnish',
-          'shoulder-bump',
+          'cinder-flick',
           'spark-arc',
           'chime-pulse',
           'jolt-dash',
           'geode-glint',
           'hold-fast',
           'numbing-pulse',
-          'coil-lash',
+          'bile-spit',
           'steady-breath',
           'plate-up',
           'rolling-charge',
@@ -467,7 +467,7 @@ export const FAMILY = defineFamily(
           'magnetic-lance',
           'crag-crash',
           'charged-field',
-          'surge-ram',
+          'ancestral-blast',
           'bracing-stance',
           'bulwark-plating',
           'all-in-rush',
@@ -508,12 +508,12 @@ export const FAMILY = defineFamily(
         name: 'Cablemaw',
         types: ['electric'],
         base: {
-          hp: 85,
-          atk: 79,
-          def: 98,
-          spa: 110,
-          spd: 69,
-          spe: 94,
+          hp: 86,
+          atk: 69,
+          def: 100,
+          spa: 114,
+          spd: 70,
+          spe: 96,
         },
         anatomy: ['fins', 'tail', 'noLegs', 'jaws'],
         captureResistance: 65,
@@ -555,7 +555,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'pebble-shot',
+            moveId: 'breeze-cut',
           },
           {
             level: 1,
@@ -571,7 +571,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'shoulder-bump',
+            moveId: 'cinder-flick',
           },
           {
             level: 18,
@@ -599,7 +599,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'coil-lash',
+            moveId: 'bile-spit',
           },
           {
             level: 67,
@@ -643,7 +643,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'surge-ram',
+            moveId: 'ancestral-blast',
           },
           {
             level: 232,
@@ -688,18 +688,18 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'static-hum',
-          'pebble-shot',
+          'breeze-cut',
           'stare-down',
           'static-nip',
           'burnish',
-          'shoulder-bump',
+          'cinder-flick',
           'spark-arc',
           'chime-pulse',
           'jolt-dash',
           'geode-glint',
           'hold-fast',
           'numbing-pulse',
-          'coil-lash',
+          'bile-spit',
           'steady-breath',
           'plate-up',
           'rolling-charge',
@@ -710,7 +710,7 @@ export const FAMILY = defineFamily(
           'magnetic-lance',
           'crag-crash',
           'charged-field',
-          'surge-ram',
+          'ancestral-blast',
           'bracing-stance',
           'bulwark-plating',
           'all-in-rush',
@@ -735,12 +735,12 @@ export const FAMILY = defineFamily(
         name: 'Cablecrag',
         types: ['electric', 'rock'],
         base: {
-          hp: 73,
-          atk: 77,
-          def: 104,
-          spa: 107,
-          spd: 67,
-          spe: 107,
+          hp: 74,
+          atk: 67,
+          def: 106,
+          spa: 111,
+          spd: 68,
+          spe: 109,
         },
         anatomy: ['fins', 'tail', 'noLegs', 'jaws'],
         captureResistance: 65,
@@ -782,7 +782,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'rivet-tap',
+            moveId: 'breeze-cut',
           },
           {
             level: 1,
@@ -794,7 +794,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'pebble-shot',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -834,7 +834,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'boulder-roll',
+            moveId: 'bile-spit',
           },
           {
             level: 88,
@@ -874,7 +874,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 232,
-            moveId: 'surge-ram',
+            moveId: 'ancestral-blast',
           },
           {
             level: 253,
@@ -915,10 +915,10 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'granite-set',
-          'rivet-tap',
+          'breeze-cut',
           'static-hum',
           'shoulder-bump',
-          'pebble-shot',
+          'cinder-flick',
           'burnish',
           'geode-glint',
           'spark-arc',
@@ -928,7 +928,7 @@ export const FAMILY = defineFamily(
           'gloom-pulse',
           'numbing-pulse',
           'steady-breath',
-          'boulder-roll',
+          'bile-spit',
           'shard-scatter',
           'echo-burst',
           'arc-lance',
@@ -938,7 +938,7 @@ export const FAMILY = defineFamily(
           'storm-call',
           'monolith-drop',
           'bracing-stance',
-          'surge-ram',
+          'ancestral-blast',
           'bulwark-plating',
           'charged-field',
           'grand-clamour',
@@ -949,18 +949,7 @@ export const FAMILY = defineFamily(
           'overload-crash',
           'titan-press',
         ],
-        teachable: [
-          'beam',
-          'bite',
-          'contact',
-          'guard',
-          'hazard',
-          'interrupt',
-          'priority',
-          'sound',
-          'terrain',
-          'weather',
-        ],
+        teachable: ['beam', 'bite', 'contact', 'guard', 'hazard', 'sound', 'terrain', 'weather'],
         evolutions: [],
         obtain: ['evolution'],
       },

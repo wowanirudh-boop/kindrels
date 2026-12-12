@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -222,5 +223,5 @@ const orbcrescent = form({
 
 export default {
   provenance: provenance('content/families/orbwade/brief.ts', 'P10', 1),
-  arts: [orbwade, orbcrescent],
+  arts: growingStages([orbwade, orbcrescent], ['orbstride', 0, 0.93, -4, 0, 'm']),
 } satisfies FormArtModule;

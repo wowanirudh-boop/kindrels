@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'pomagrove',
-      root: 'pomagrove',
-      forms: ['pomagrove'],
+      root: 'pomapip',
+      forms: ['pomapip', 'orchardle', 'pomagrove'],
       homeRegion: 'sky-shelf',
       branching: false,
     },
     forms: [
       {
-        id: 'pomagrove',
-        index: 272,
+        id: 'pomapip',
+        index: 1027,
         familyId: 'pomagrove',
         stage: 1,
-        final: true,
-        name: 'Pomagrove',
+        final: false,
+        name: 'Pomapip',
         types: ['grass', 'terra'],
         base: {
-          hp: 118,
-          atk: 144,
-          def: 123,
-          spa: 82,
-          spd: 107,
-          spe: 70,
+          hp: 66,
+          atk: 84,
+          def: 69,
+          spa: 38,
+          spd: 60,
+          spe: 39,
         },
         anatomy: ['legs', 'jaws', 'claws'],
-        captureResistance: 90,
-        xpYield: 1.5,
+        captureResistance: 30,
+        xpYield: 0.8,
         talentPaths: ['wildgrowth', 'stoneguard', 'bruiser'],
         talentExtras: [
           {
             id: 'pomagrove-family-grit',
-            name: 'Pomagrove Grit',
+            name: 'Pomapip Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'pomagrove-family-focus',
-            name: 'Pomagrove Focus',
+            name: 'Pomapip Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,497 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'thorn-flick',
+          },
+          {
+            level: 1,
+            moveId: 'granite-set',
+          },
+          {
+            level: 1,
+            moveId: 'mud-fling',
+          },
+          {
+            level: 5,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 9,
+            moveId: 'dig-in',
+          },
+          {
+            level: 13,
+            moveId: 'pebble-shot',
+          },
+          {
+            level: 18,
+            moveId: 'clod-hurl',
+          },
+          {
+            level: 23,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 29,
+            moveId: 'dust-spiral',
+          },
+          {
+            level: 35,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 42,
+            moveId: 'leaf-dart',
+          },
+          {
+            level: 50,
+            moveId: 'bramble-swipe',
+          },
+          {
+            level: 58,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 67,
+            moveId: 'furrow-charge',
+          },
+          {
+            level: 77,
+            moveId: 'boulder-roll',
+          },
+          {
+            level: 88,
+            moveId: 'drowsy-pollen',
+          },
+          {
+            level: 100,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 113,
+            moveId: 'bedrock-pulse',
+          },
+          {
+            level: 127,
+            moveId: 'ambush-maul',
+          },
+          {
+            level: 142,
+            moveId: 'canopy-beam',
+          },
+          {
+            level: 158,
+            moveId: 'fault-line',
+          },
+          {
+            level: 175,
+            moveId: 'goad',
+          },
+          {
+            level: 193,
+            moveId: 'jagged-ground',
+          },
+          {
+            level: 212,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 232,
+            moveId: 'tremor-stomp',
+          },
+          {
+            level: 253,
+            moveId: 'dark-scheme',
+          },
+          {
+            level: 275,
+            moveId: 'verdant-siphon',
+          },
+          {
+            level: 298,
+            moveId: 'titan-press',
+          },
+          {
+            level: 322,
+            moveId: 'ironbark-ram',
+          },
+          {
+            level: 347,
+            moveId: 'core-eruption',
+          },
+          {
+            level: 373,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 400,
+            moveId: 'wildwood-rite',
+          },
+          {
+            level: 430,
+            moveId: 'landslip-barrage',
+          },
+          {
+            level: 460,
+            moveId: 'tectonic-crush',
+          },
+        ],
+        movePlan: [
+          'thorn-flick',
+          'granite-set',
+          'mud-fling',
+          'shoulder-bump',
+          'dig-in',
+          'pebble-shot',
+          'clod-hurl',
+          'hold-fast',
+          'dust-spiral',
+          'cheap-shot',
+          'leaf-dart',
+          'bramble-swipe',
+          'steady-breath',
+          'furrow-charge',
+          'boulder-roll',
+          'drowsy-pollen',
+          'crushing-hug',
+          'bedrock-pulse',
+          'ambush-maul',
+          'canopy-beam',
+          'fault-line',
+          'goad',
+          'jagged-ground',
+          'all-in-rush',
+          'tremor-stomp',
+          'dark-scheme',
+          'verdant-siphon',
+          'titan-press',
+          'ironbark-ram',
+          'core-eruption',
+          'grim-reckoning',
+          'wildwood-rite',
+          'landslip-barrage',
+          'tectonic-crush',
+        ],
+        teachable: [
+          'bite',
+          'charge',
+          'contact',
+          'drain',
+          'guard',
+          'hazard',
+          'heal',
+          'powder',
+          'sound',
+          'terrain',
+        ],
+        evolutions: [
+          {
+            to: 'orchardle',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'orchardle',
+        index: 1028,
+        familyId: 'pomagrove',
+        stage: 2,
+        final: false,
+        name: 'Orchardle',
+        types: ['grass', 'terra'],
+        base: {
+          hp: 84,
+          atk: 105,
+          def: 88,
+          spa: 49,
+          spd: 76,
+          spe: 50,
+        },
+        anatomy: ['legs', 'jaws', 'claws'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['wildgrowth', 'stoneguard', 'bruiser'],
+        talentExtras: [
+          {
+            id: 'pomagrove-family-grit',
+            name: 'Pomapip Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'pomagrove-family-focus',
+            name: 'Pomapip Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'grass',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'thorn-flick',
+          },
+          {
+            level: 1,
+            moveId: 'granite-set',
+          },
+          {
+            level: 1,
+            moveId: 'mud-fling',
+          },
+          {
+            level: 5,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 9,
+            moveId: 'dig-in',
+          },
+          {
+            level: 13,
+            moveId: 'pebble-shot',
+          },
+          {
+            level: 18,
+            moveId: 'clod-hurl',
+          },
+          {
+            level: 23,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 29,
+            moveId: 'dust-spiral',
+          },
+          {
+            level: 35,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 42,
+            moveId: 'leaf-dart',
+          },
+          {
+            level: 50,
+            moveId: 'bramble-swipe',
+          },
+          {
+            level: 58,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 67,
+            moveId: 'furrow-charge',
+          },
+          {
+            level: 77,
+            moveId: 'boulder-roll',
+          },
+          {
+            level: 88,
+            moveId: 'drowsy-pollen',
+          },
+          {
+            level: 100,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 113,
+            moveId: 'bedrock-pulse',
+          },
+          {
+            level: 127,
+            moveId: 'ambush-maul',
+          },
+          {
+            level: 142,
+            moveId: 'canopy-beam',
+          },
+          {
+            level: 158,
+            moveId: 'fault-line',
+          },
+          {
+            level: 175,
+            moveId: 'goad',
+          },
+          {
+            level: 193,
+            moveId: 'jagged-ground',
+          },
+          {
+            level: 212,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 232,
+            moveId: 'tremor-stomp',
+          },
+          {
+            level: 253,
+            moveId: 'dark-scheme',
+          },
+          {
+            level: 275,
+            moveId: 'verdant-siphon',
+          },
+          {
+            level: 298,
+            moveId: 'titan-press',
+          },
+          {
+            level: 322,
+            moveId: 'ironbark-ram',
+          },
+          {
+            level: 347,
+            moveId: 'core-eruption',
+          },
+          {
+            level: 373,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 400,
+            moveId: 'wildwood-rite',
+          },
+          {
+            level: 430,
+            moveId: 'landslip-barrage',
+          },
+          {
+            level: 460,
+            moveId: 'tectonic-crush',
+          },
+        ],
+        movePlan: [
+          'thorn-flick',
+          'granite-set',
+          'mud-fling',
+          'shoulder-bump',
+          'dig-in',
+          'pebble-shot',
+          'clod-hurl',
+          'hold-fast',
+          'dust-spiral',
+          'cheap-shot',
+          'leaf-dart',
+          'bramble-swipe',
+          'steady-breath',
+          'furrow-charge',
+          'boulder-roll',
+          'drowsy-pollen',
+          'crushing-hug',
+          'bedrock-pulse',
+          'ambush-maul',
+          'canopy-beam',
+          'fault-line',
+          'goad',
+          'jagged-ground',
+          'all-in-rush',
+          'tremor-stomp',
+          'dark-scheme',
+          'verdant-siphon',
+          'titan-press',
+          'ironbark-ram',
+          'core-eruption',
+          'grim-reckoning',
+          'wildwood-rite',
+          'landslip-barrage',
+          'tectonic-crush',
+        ],
+        teachable: [
+          'bite',
+          'charge',
+          'contact',
+          'drain',
+          'guard',
+          'hazard',
+          'heal',
+          'powder',
+          'sound',
+          'terrain',
+        ],
+        evolutions: [
+          {
+            to: 'pomagrove',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'pomagrove',
+        index: 272,
+        familyId: 'pomagrove',
+        stage: 3,
+        final: true,
+        name: 'Pomagrove',
+        types: ['grass', 'terra'],
+        base: {
+          hp: 120,
+          atk: 148,
+          def: 125,
+          spa: 70,
+          spd: 109,
+          spe: 72,
+        },
+        anatomy: ['legs', 'jaws', 'claws'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['wildgrowth', 'stoneguard', 'bruiser'],
+        talentExtras: [
+          {
+            id: 'pomagrove-family-grit',
+            name: 'Pomapip Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'pomagrove-family-focus',
+            name: 'Pomapip Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'grass',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -258,11 +749,23 @@ export const FAMILY = defineFamily(
           'terrain',
         ],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'pomapip',
+        habitats: ['the orchard islands', 'meadow islands in spring'],
+        climates: ['plains'],
+        underground: false,
+      },
+      {
+        formId: 'orchardle',
+        habitats: ['the orchard islands', 'meadow islands in spring'],
+        climates: ['plains'],
+        underground: false,
+      },
       {
         formId: 'pomagrove',
         habitats: ['the orchard islands', 'meadow islands in spring'],
@@ -275,6 +778,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  pomagrove:
+  pomapip:
     'A colossal ground sloth of the orchard islands: moss-furred, with dried clay clods plating its back, long hooked digging claws, and blossoming fruit boughs growing out of its shoulder hump as a mane.',
+  orchardle: 'A developing crest and the emerging markings of Pomagrove.',
+  pomagrove:
+    "Single form: a knuckle-walking ground sloth with a shoulder hump. Orchard islanders leave the first fruit of the year at the edge of the grove; where Pomagrove has slept, the next spring's trees come up in a ring.",
 };

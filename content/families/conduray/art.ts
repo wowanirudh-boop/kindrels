@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ci, form, lf, lw, mk, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'conduray';
@@ -132,5 +133,5 @@ const conduray = form({
 
 export default {
   provenance: provenance('content/families/conduray/brief.ts', 'T23d', 4),
-  arts: [conduray],
+  arts: growingStages([conduray], ['thermaray', 0, 1, -1, 59, 'm'], ['condlet', 0, 1, -1, 52, 'xs']),
 } satisfies FormArtModule;

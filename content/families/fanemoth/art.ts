@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -176,5 +177,5 @@ const fanemoth = form({
 
 export default {
   provenance: provenance('content/families/fanemoth/brief.ts', 'p04', 1),
-  arts: [fanemoth],
+  arts: growingStages([fanemoth], ['shrinewing', 1, 0.9917, 10, 11, 'm'], ['fanepip', 17, 1, 7, 12, 'xs']),
 } satisfies FormArtModule;
