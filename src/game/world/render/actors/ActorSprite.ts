@@ -15,27 +15,12 @@ export const PLAYER_MOTIONS: readonly Motion[] = ['idle', 'walk', 'run'];
 export const NPC_MOTIONS: readonly Motion[] = ['idle'];
 export const NPC_WALK_MOTIONS: readonly Motion[] = ['idle', 'walk'];
 
-const PAINTED_ACTOR_IDS = new Set([
-  'player-a',
-  'player-b',
-  'player-c',
-  'player-d',
-  'cast-ashdown',
-  'cast-cassia',
-  'cast-theo',
-  'cast-nadia',
-  'cast-kasimir',
-  'cast-rafe',
-]);
-
 export class ActorSprite {
   readonly image: Phaser.GameObjects.Image;
   private key: string | null = null;
   private facing: Facing = 'down';
   private motion: Motion = 'idle';
   private index = 0;
-  private paintedKey: string | null = null;
-  private destroyed = false;
   /** Shown once baked (a deferred bake keeps the sprite hidden until then). */
   private wantVisible = true;
 
@@ -63,44 +48,10 @@ export class ActorSprite {
     if (key !== this.key) {
       const first = this.key === null;
       this.key = key;
-      this.paintedKey = null;
-      this.image
-        .setOrigin(0.5, FOOT_ORIGIN_Y)
-        .setScale(1 / BAKE_SCALE)
-        .setFlipX(false)
-        .setAngle(0);
       this.image.setTexture(key, frameName(this.facing, this.motion, this.index));
       if (first) this.image.setVisible(this.wantVisible);
     }
-    if (PAINTED_ACTOR_IDS.has(look.id)) {
-      const paintedKey = `painted-actor:${look.id}`;
-      const apply = (): void => {
-        if (this.destroyed || this.key !== key) return;
-        this.paintedKey = paintedKey;
-        this.image.setTexture(paintedKey).setOrigin(0.5, 1).setDisplaySize(28, 38);
-        this.paintMotion();
-      };
-      if (this.scene.textures.exists(paintedKey)) apply();
-      else {
-        const image = new Image();
-        image.onload = () => {
-          if (this.destroyed || this.key !== key) return;
-          if (!this.scene.textures.exists(paintedKey)) this.scene.textures.addImage(paintedKey, image);
-          apply();
-        };
-        image.src = `${import.meta.env.BASE_URL}art/actors/${look.id}.webp`;
-      }
-    }
     return this;
-  }
-
-  private paintMotion(): void {
-    const walking = this.motion !== 'idle';
-    const step = this.index % 4;
-    this.image
-      .setFlipX(this.facing === 'left')
-      .setOrigin(0.5, walking && step % 2 === 1 ? 1.025 : 1)
-      .setAngle(walking ? [2, 0, -2, 0][step] : 0);
   }
 
   /**
@@ -130,8 +81,7 @@ export class ActorSprite {
       this.facing = facing;
       this.motion = m;
       this.index = i;
-      if (this.paintedKey) this.paintMotion();
-      else if (this.key) this.image.setFrame(frameName(facing, m, i));
+      if (this.key) this.image.setFrame(frameName(facing, m, i));
     }
     return this;
   }
@@ -149,7 +99,6 @@ export class ActorSprite {
   }
 
   destroy(): void {
-    this.destroyed = true;
     this.image.destroy();
   }
 }
