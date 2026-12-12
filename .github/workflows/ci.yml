@@ -30,6 +30,7 @@ jobs:
       - run: npm run purity
       - run: npm run namescan
       - run: npm test
+      - run: npm run test:cloud
 
   build:
     name: build

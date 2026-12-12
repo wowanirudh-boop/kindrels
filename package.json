@@ -21,11 +21,13 @@
     "areas": "node tools/compile-areas/cli.mjs",
     "family:data": "node tools/family-data/run.mjs",
     "family:rename": "node tools/family-rename/rename.mjs",
-    "field-guide": "node tools/field-guide/run.mjs"
+    "field-guide": "node tools/field-guide/run.mjs",
+    "test:cloud": "node cloud/worker.test.mjs"
   },
   "dependencies": {
     "@fontsource/fredoka": "5.3.1",
     "@fontsource/nunito": "5.3.1",
+    "jose": "6.3.1",
     "phaser": "4.2.1"
   },
   "devDependencies": {
@@ -34,9 +36,12 @@
     "@swc/core": "1.16.30",
     "@types/node": "22.20.7",
     "dependency-cruiser": "18.9.0",
+    "esbuild": "0.28.2",
+    "miniflare": "5.20261208.1",
     "typescript": "7.0.2",
     "vite": "8.4.1",
-    "vitest": "5.1.2"
+    "vitest": "5.1.2",
+    "wrangler": "4.173.1"
   },
   "engines": {
     "node": ">=22"
