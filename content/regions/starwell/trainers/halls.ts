@@ -468,10 +468,10 @@ export const STARWELL_MASTER: TrainerDef = applyDifficultyContent(
     },
     team: [
       { family: 'gelmoth', held: 'sight-lens' },
-      'jemscope',
+      'lampip',
       'chasmole@chasmseer',
       'galafin',
-      'lampip',
+      'jemscope',
       'jotquoll',
       'clackpip@clacknova',
       'glimbush',
