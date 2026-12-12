@@ -211,7 +211,7 @@ const UPDRAFT = hall({
       kitted('jetwisp', ['favouring-wind', 'talon-dive', 'quick-step', 'steady-breath'], {
         item: 'air-charm',
       }),
-      kitted('folihop', ['talon-dive', 'eerie-whisper', 'steady-breath', 'hold-fast']),
+      kitted('folihop', ['talon-dive', 'eerie-whisper', 'steady-breath', 'swoop']),
       kitted('nettlepuff', ['gale-slice', 'blight-pulse', 'favouring-wind', 'quick-step']),
       kitted('nimbdip', ['favouring-wind', 'vortex-lance', 'undertow', 'talon-dive']),
       kitted('peachflit', ['vortex-lance', 'talon-dive', 'jolt-dash', 'breeze-cut']),
@@ -545,7 +545,7 @@ const WYRMREST = hall({
       kitted('threnwhelp', ['wraith-raid', 'ancestral-blast', 'horncrest-charge', 'dawn-ray'], {
         item: 'dragon-charm',
       }),
-      kitted('twillow', ['ancestral-blast', 'mind-spike', 'vortex-lance', 'bedrock-pulse'], {
+      kitted('twillow', ['ancestral-blast', 'mind-spike', 'vortex-lance', 'echo-burst'], {
         form: 'twyrmillow',
       }),
       kitted('jaspling', ['skyrend-dive', 'ambush-maul', 'crushing-hug', 'quick-step'], {

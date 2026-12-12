@@ -25,6 +25,8 @@ const underground: EvoCondition[] = [{ kind: 'habitat', underground: true }];
 const catalyst = (itemId: string): EvoCondition[] => [{ kind: 'catalyst', itemId: itemId as ItemId }];
 
 export const FORM_OVERRIDES: Readonly<Record<string, FormOverride>> = {
+  // The grounded, fault-backed dragon can send a tremor through its strong legs.
+  riftcub: { learnAt: [212, 'tremor-stomp'] },
   // v0.85 physical bruiser, keeping its original 507 points.
   xylodrake: { roleStats: { hp: 80, atk: 120, def: 105, spa: 45, spd: 75, spe: 82 } },
   // v0.83: resolve tied attacks from the line's moves, role trees and earlier forms.

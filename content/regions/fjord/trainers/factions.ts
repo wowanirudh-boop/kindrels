@@ -171,11 +171,11 @@ export const FJORD_FACTION_TRAINERS: readonly (PlacedTrainer & { beat: FjordFact
     },
     members: [
       mk('lindhelm', {
-        moves: ['alloy-lash', 'ancestral-blast', 'plate-up', 'crushing-hug'],
+        moves: ['quick-step', 'ancestral-blast', 'plate-up', 'crushing-hug'],
       }),
       mk('leamling', {
         form: 'leamstorm',
-        moves: ['coil-lash', 'ancestral-blast', 'numbing-pulse', 'jolt-dash'],
+        moves: ['coil-lash', 'silver-mist', 'numbing-pulse', 'jolt-dash'],
       }),
       mk('kvalfin', {
         moves: ['breaker-slam', 'permafrost-maul', 'regal-poise', 'hold-fast'],

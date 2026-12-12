@@ -117,7 +117,7 @@ export const CANOPY_CHAMPION: TrainerDef = trainer({
   // moves into a combo; the openers (sleep, paralysis, venom) set up the conditional combos
   // her kit adds from tier 7, which fire on a foe that already has a status.
   team: [
-    m('moxidart', { moves: ['quick-step', 'rolling-charge', 'horncrest-charge', 'rising-knee'] }),
+    m('moxidart', { moves: ['quick-step', 'rolling-charge', 'horncrest-charge', 'tail-sweep'] }),
     m('oakshoot', { moves: ['drowsy-pollen', 'timber-fall', 'forge-hammer', 'steady-breath'] }),
     m('rheokit', {
       form: 'rheostorm',

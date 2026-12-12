@@ -439,9 +439,9 @@ const SPECS: HallSpec[] = [];
       // Stance and Battle Cry and heal with Second Wind, and one boosted sweeper cleans up.
       team: [
         plan('eonfern', ['drowsy-pollen', 'jagged-ground', 'tremor-stomp', 'steady-breath'], 'bark-vest'),
+        plan('rushpip', ['favouring-wind', 'bracing-stance', 'gale-slice', 'vortex-lance'], 'thrift-knot'),
         plan('sedgejab', ['sweep-kick', 'stare-down', 'mountain-breaker', 'steady-breath'], 'calm-pendant'),
         alt(plan('spurbrawl', ['battle-cry', 'mountain-breaker', 'sweep-kick', 'rot-crush'])),
-        plan('rushpip', ['favouring-wind', 'bracing-stance', 'gale-slice', 'vortex-lance'], 'thrift-knot'),
         plan('tuffcub', ['granite-set', 'bracing-stance', 'monolith-drop', 'stare-down'], 'sight-lens'),
         alt(plan('shockbarb', ['battle-cry', 'mountain-breaker', 'coil-lash', 'jolt-dash'])),
         plan('twigjab', ['swarm-signal', 'iron-stance', 'mountain-breaker', 'locust-storm'], 'breath-bead'),

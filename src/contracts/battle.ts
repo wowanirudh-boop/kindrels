@@ -3,7 +3,7 @@
  * the game builds a `BattleSetup` from a `BattleRequest` (src/game/battle/launcher.ts),
  * agents choose from a `SideView`, and the engine returns a `BattleResult`.
  */
-import type { StatKey } from './form';
+import type { Ability, StatKey } from './form';
 import type {
   CallId,
   ClassId,
@@ -167,6 +167,7 @@ export interface ActiveTalent {
 
 /** The battle copy of a Kindrel, derived by `toBattleKindrel` (kindrel.ts). */
 export interface BattleKindrel {
+  ability?: Ability;
   uid: KindrelUid;
   formId: FormId;
   level: number;
@@ -281,6 +282,7 @@ export interface SwitchOfferRequest {
 
 /** What anyone can see of a Kindrel on the field. */
 export interface PublicKindrelView {
+  ability?: Ability;
   uid: KindrelUid;
   formId: FormId;
   level: number;

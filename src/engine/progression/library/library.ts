@@ -14,6 +14,7 @@ import type { Kindrel, Loadout } from '../../../contracts/kindrel';
 import type { EquippedMove, LibraryEntry, MoveDef } from '../../../contracts/move';
 import type { ChampionshipProgress } from '../../../contracts/trainer';
 import type { LockReason, Result } from '../../../contracts/ui';
+import { dragonTerraCompatible } from '../ability';
 import { COMBO_MIN_COMPONENT_RANK, comboPairProblem } from '../combos/rules';
 import { LOADOUT_SLOTS, type LoadoutSlots } from './loadout';
 import { masteryRank, toEquippedMove } from './mastery';
@@ -48,8 +49,14 @@ export function loadoutLock(ctx: LibraryContext): LockReason | null {
 }
 
 /** C21: a form can use a move when it has every anatomy tag the move requires. */
-export function canUse(form: Pick<FormDef, 'anatomy'>, move: Pick<MoveDef, 'requires'>): boolean {
-  return move.requires.every((tag) => form.anatomy.includes(tag));
+export function canUse(
+  form: Pick<FormDef, 'anatomy'> & Partial<Pick<FormDef, 'types' | 'familyId'>>,
+  move: Pick<MoveDef, 'requires'> & Partial<Pick<MoveDef, 'type'>>,
+): boolean {
+  return (
+    !(move.type === 'terra' && !dragonTerraCompatible(form)) &&
+    move.requires.every((tag) => form.anatomy.includes(tag))
+  );
 }
 
 export function libraryEntry(k: Pick<Kindrel, 'library'>, moveId: MoveId): LibraryEntry | undefined {

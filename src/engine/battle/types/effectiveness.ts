@@ -2,6 +2,7 @@
  * Type effectiveness (combat draft §3.5). The chart is content (`content/types`), passed in
  * through `BattleData.typeChart`; nothing here imports content.
  */
+import type { Ability } from '../../../contracts/form';
 import { TYPE_IDS, type TypeId } from '../../../contracts/ids';
 import { matchup, type TypeChart } from '../../../contracts/typechart';
 
@@ -9,7 +10,13 @@ import { matchup, type TypeChart } from '../../../contracts/typechart';
  * The multiplier of an attacking type against a defender's types: the product of the
  * entries, so 0, ¼, ½, 1, 2 or 4 for a dual type. A typeless attack (`null`) is always 1×.
  */
-export function effectiveness(chart: TypeChart, attack: TypeId | null, defender: readonly TypeId[]): number {
+export function effectiveness(
+  chart: TypeChart,
+  attack: TypeId | null,
+  defender: readonly TypeId[],
+  ability?: Ability,
+): number {
+  if (ability === 'Levitate' && attack === 'terra') return 0;
   if (attack === null) return 1;
   let mul = 1;
   for (const t of defender) mul *= matchup(chart, attack, t);

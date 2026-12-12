@@ -150,7 +150,7 @@ export function leadScore(k: BattleKindrel, t: PlayerTendencies, data: BattleDat
   let score = 0;
   for (const [ty, n] of leads) {
     const w = n / total;
-    const taken = effectiveness(data.typeChart, ty, k.types);
+    const taken = effectiveness(data.typeChart, ty, k.types, k.ability);
     let dealt = 0;
     for (const em of k.moves) {
       const m = data.moves.get(em.moveId);

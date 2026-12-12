@@ -298,6 +298,7 @@ export function mountTitle(
     const r = await system.load(SLICE_SAVE_SLOT);
     const g = r.status === 'ok' ? new SliceGame(r.game, system, { now: () => Date.now() }) : null;
     const body = optionsPanel({
+      grouped: true,
       ...(g
         ? {
             difficulty: {
@@ -320,12 +321,10 @@ export function mountTitle(
         onCancel: () => close(),
       });
       d.el.dataset.titleOptions = '';
-      d.el.style.width = 'min(100%, 560px)';
-      // The focus lands on the first enabled control; with no save the difficulty row above it is
-      // disabled, so bring the top of the panel (title and difficulty) back into view (MERGE-NG).
+      // Opening focus may scroll to the first control. Show the start of the settings list.
       requestAnimationFrame(() => {
-        for (const e of [d.el, ...d.el.querySelectorAll<HTMLElement>('*')])
-          if (e.scrollHeight > e.clientHeight + 4) e.scrollTop = 0;
+        const scroll = d.el.querySelector<HTMLElement>('.kr-dialog__body');
+        if (scroll) scroll.scrollTop = 0;
       });
       function close() {
         d.close();

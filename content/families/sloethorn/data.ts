@@ -111,7 +111,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'swoop',
           },
           {
             level: 42,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'vortex-lance',
           },
           {
             level: 142,
@@ -159,23 +159,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'rolling-charge',
           },
           {
             level: 193,
-            moveId: 'hoard-guard',
+            moveId: 'gale-call',
           },
           {
             level: 212,
-            moveId: 'all-in-rush',
-          },
-          {
-            level: 232,
             moveId: 'skyrend-dive',
           },
           {
+            level: 232,
+            moveId: 'hoard-guard',
+          },
+          {
             level: 253,
-            moveId: 'gale-call',
+            moveId: 'skyfall-strike',
           },
           {
             level: 275,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'tectonic-crush',
+            moveId: 'zenith-plunge',
           },
           {
             level: 400,
@@ -203,11 +203,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'zenith-plunge',
+            moveId: 'tyrant-crush',
           },
           {
             level: 460,
-            moveId: 'tyrant-crush',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
@@ -220,7 +220,7 @@ export const FAMILY = defineFamily(
           'tail-sweep',
           'quick-step',
           'leaf-dart',
-          'clod-hurl',
+          'swoop',
           'sap-sip',
           'bramble-swipe',
           'steady-breath',
@@ -229,22 +229,22 @@ export const FAMILY = defineFamily(
           'drowsy-pollen',
           'crushing-hug',
           'horncrest-charge',
-          'bedrock-pulse',
+          'vortex-lance',
           'timber-fall',
           'ancestral-blast',
-          'fault-line',
-          'hoard-guard',
-          'all-in-rush',
-          'skyrend-dive',
+          'rolling-charge',
           'gale-call',
+          'skyrend-dive',
+          'hoard-guard',
+          'skyfall-strike',
           'verdant-siphon',
           'titan-press',
           'ironbark-ram',
           'cataclysm-breath',
-          'tectonic-crush',
-          'wildwood-rite',
           'zenith-plunge',
+          'wildwood-rite',
           'tyrant-crush',
+          'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'heal', 'powder', 'sound', 'terrain'],
         evolutions: [
@@ -344,7 +344,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'swoop',
           },
           {
             level: 42,
@@ -380,7 +380,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'vortex-lance',
           },
           {
             level: 142,
@@ -392,23 +392,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'rolling-charge',
           },
           {
             level: 193,
-            moveId: 'hoard-guard',
+            moveId: 'gale-call',
           },
           {
             level: 212,
-            moveId: 'all-in-rush',
-          },
-          {
-            level: 232,
             moveId: 'skyrend-dive',
           },
           {
+            level: 232,
+            moveId: 'hoard-guard',
+          },
+          {
             level: 253,
-            moveId: 'gale-call',
+            moveId: 'skyfall-strike',
           },
           {
             level: 275,
@@ -428,7 +428,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'tectonic-crush',
+            moveId: 'zenith-plunge',
           },
           {
             level: 400,
@@ -436,11 +436,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'zenith-plunge',
+            moveId: 'tyrant-crush',
           },
           {
             level: 460,
-            moveId: 'tyrant-crush',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
@@ -453,7 +453,7 @@ export const FAMILY = defineFamily(
           'tail-sweep',
           'quick-step',
           'leaf-dart',
-          'clod-hurl',
+          'swoop',
           'sap-sip',
           'bramble-swipe',
           'steady-breath',
@@ -462,22 +462,22 @@ export const FAMILY = defineFamily(
           'drowsy-pollen',
           'crushing-hug',
           'horncrest-charge',
-          'bedrock-pulse',
+          'vortex-lance',
           'timber-fall',
           'ancestral-blast',
-          'fault-line',
-          'hoard-guard',
-          'all-in-rush',
-          'skyrend-dive',
+          'rolling-charge',
           'gale-call',
+          'skyrend-dive',
+          'hoard-guard',
+          'skyfall-strike',
           'verdant-siphon',
           'titan-press',
           'ironbark-ram',
           'cataclysm-breath',
-          'tectonic-crush',
-          'wildwood-rite',
           'zenith-plunge',
+          'wildwood-rite',
           'tyrant-crush',
+          'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'heal', 'powder', 'sound', 'terrain'],
         evolutions: [
@@ -577,7 +577,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'swoop',
           },
           {
             level: 42,
@@ -613,7 +613,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'vortex-lance',
           },
           {
             level: 142,
@@ -625,23 +625,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 175,
-            moveId: 'fault-line',
+            moveId: 'rolling-charge',
           },
           {
             level: 193,
-            moveId: 'hoard-guard',
+            moveId: 'gale-call',
           },
           {
             level: 212,
-            moveId: 'all-in-rush',
-          },
-          {
-            level: 232,
             moveId: 'skyrend-dive',
           },
           {
+            level: 232,
+            moveId: 'hoard-guard',
+          },
+          {
             level: 253,
-            moveId: 'gale-call',
+            moveId: 'skyfall-strike',
           },
           {
             level: 275,
@@ -661,7 +661,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'tectonic-crush',
+            moveId: 'zenith-plunge',
           },
           {
             level: 400,
@@ -669,11 +669,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'zenith-plunge',
+            moveId: 'tyrant-crush',
           },
           {
             level: 460,
-            moveId: 'tyrant-crush',
+            moveId: 'grand-clamour',
           },
         ],
         movePlan: [
@@ -686,7 +686,7 @@ export const FAMILY = defineFamily(
           'tail-sweep',
           'quick-step',
           'leaf-dart',
-          'clod-hurl',
+          'swoop',
           'sap-sip',
           'bramble-swipe',
           'steady-breath',
@@ -695,22 +695,22 @@ export const FAMILY = defineFamily(
           'drowsy-pollen',
           'crushing-hug',
           'horncrest-charge',
-          'bedrock-pulse',
+          'vortex-lance',
           'timber-fall',
           'ancestral-blast',
-          'fault-line',
-          'hoard-guard',
-          'all-in-rush',
-          'skyrend-dive',
+          'rolling-charge',
           'gale-call',
+          'skyrend-dive',
+          'hoard-guard',
+          'skyfall-strike',
           'verdant-siphon',
           'titan-press',
           'ironbark-ram',
           'cataclysm-breath',
-          'tectonic-crush',
-          'wildwood-rite',
           'zenith-plunge',
+          'wildwood-rite',
           'tyrant-crush',
+          'grand-clamour',
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'heal', 'powder', 'sound', 'terrain'],
         evolutions: [],

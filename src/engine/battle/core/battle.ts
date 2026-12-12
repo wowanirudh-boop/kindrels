@@ -29,6 +29,7 @@ import {
 import type { ComboId, MoveId, TypeId } from '../../../contracts/ids';
 import type { EffectSpec, MoveCategory, MoveDef } from '../../../contracts/move';
 import type { CreateRng, Rng } from '../../../contracts/rng';
+import { abilityMultiplier } from '../../progression/ability';
 import { FIELD_TARGETS, GUARD_ALLY_MUL, guardianOf, resolveTargets, SPREAD_MUL } from '../doubles/targeting';
 import type { EffectEvent } from '../effects/events';
 import { DEFAULT_EFFECTS } from '../effects/kinds';
@@ -596,7 +597,7 @@ class CoreBattle {
     const tWho = this.who(target);
     if (!this.notBlocked(user, target, spec.move)) return null;
     if (!spec.sure && !this.accuracyHits(user, target, spec.accuracy, spec.type, spec.move)) return null;
-    const eff = effectiveness(this.data.typeChart, spec.type, target.k.types);
+    const eff = effectiveness(this.data.typeChart, spec.type, target.k.types, target.k.ability);
     if (eff === 0) {
       this.emit({ kind: 'immune', who, target: tWho });
       return null;
@@ -610,7 +611,8 @@ class CoreBattle {
     const mods = this.effects.hitMods(user, target, spec.type, spec.category);
     const defence = physical ? target.k.stats.def : target.k.stats.spd;
     const attack = physical ? user.k.stats.atk : user.k.stats.spa;
-    const featureMul = this.features.damageMul(user, target);
+    const featureMul =
+      this.features.damageMul(user, target) * abilityMultiplier(user.k, target.k, spec.type, physical, eff);
     const damage = computeDamage({
       power: spec.power,
       category: spec.category,

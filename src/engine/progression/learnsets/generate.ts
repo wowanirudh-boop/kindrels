@@ -124,7 +124,7 @@ function feasible(levels: readonly number[], pinned: readonly MoveDef[], free: r
  * be placed in its order.
  */
 export function generatePlan(
-  form: Pick<FormDef, 'id' | 'types' | 'anatomy' | 'base'>,
+  form: Pick<FormDef, 'id' | 'types' | 'anatomy' | 'base'> & Partial<Pick<FormDef, 'familyId'>>,
   catalog: Iterable<MoveDef>,
   opts: GeneratePlanOptions = {},
 ): GeneratedPlan {

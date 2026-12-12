@@ -18,6 +18,7 @@ import type {
 import type { StatKey } from '../../../contracts/form';
 import type { FormId, MoveId, TypeId } from '../../../contracts/ids';
 import type { EquippedMove, MoveDef } from '../../../contracts/move';
+import { abilityMultiplier } from '../../progression/ability';
 import { statsAt } from '../../progression/stats';
 import {
   CRIT_CHANCE,
@@ -201,7 +202,7 @@ function hitBase(
   registry: EffectRegistry,
 ): { base: DamageBase; p: number; c: number } | null {
   if (move.category === 'status' || move.power <= 0) return null;
-  const eff = effectiveness(data.typeChart, move.type, target.types);
+  const eff = effectiveness(data.typeChart, move.type, target.types, target.view.ability);
   const p = hitChance(view, user, target, move, em);
   if (eff === 0 || p === 0) return null;
   const physical = move.category === 'physical';
@@ -231,10 +232,11 @@ function hitBase(
     terrain: terrainDamageMul(
       view.field.terrain,
       move.type,
-      isGrounded(user.types, false),
-      isGrounded(target.types, false),
+      isGrounded(user.types, user.view.ability === 'Levitate'),
+      isGrounded(target.types, target.view.ability === 'Levitate'),
     ),
     screens,
+    hook: abilityMultiplier(user, target, move.type, physical, eff),
   };
   return { base, p, c: cn / cd };
 }

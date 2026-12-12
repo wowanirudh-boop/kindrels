@@ -23,6 +23,8 @@ import { DIFFICULTY_INFO } from './profile';
 export const DIFFICULTY_AT_NEW_GAME = 'Chosen when you start a game';
 
 export interface OptionsPanelOptions {
+  /** Group the settings by purpose on the title. */
+  grouped?: boolean;
   /**
    * The saved game's difficulty and how to change it. Absent: the row shows disabled with
    * "Chosen when you start a game" (the title with no save).
@@ -216,14 +218,12 @@ export function optionsPanel(o: OptionsPanelOptions = {}): HTMLElement {
     },
   );
 
-  return h(
-    'div',
-    { class: 'kr-slice-list kr-options' },
+  const difficulty = [
     diff,
     diffAbout,
     o.difficultyNote ? h('p', { class: 'kr-slice-note' }, o.difficultyNote) : null,
-    speed,
-    textSize,
+  ];
+  const battle = [
     hints,
     h(
       'p',
@@ -241,6 +241,8 @@ export function optionsPanel(o: OptionsPanelOptions = {}): HTMLElement {
     ),
     comboCap,
     h('p', { class: 'kr-slice-note' }, 'The most combos each side may use in one battle.'),
+  ];
+  const exploration = [
     alwaysRun,
     h('p', { class: 'kr-slice-note' }, 'Run without holding Shift. While it is on, hold Shift to walk.'),
     nickname,
@@ -249,7 +251,21 @@ export function optionsPanel(o: OptionsPanelOptions = {}): HTMLElement {
       { class: 'kr-slice-note' },
       'Offer: a Nickname button on the catch summary. Always ask: the name editor opens.',
     ),
-    anim,
-    soundPanel(),
+  ];
+  const sound = soundPanel();
+  const section = (title: string, ...rows: (HTMLElement | null)[]) =>
+    h('section', { class: 'kr-options__section' }, h('h3', {}, title), ...rows);
+
+  return h(
+    'div',
+    { class: 'kr-slice-list kr-options' },
+    ...(o.grouped
+      ? [
+          section('General', ...difficulty, speed, textSize, anim),
+          section('Battle', ...battle),
+          section('Travel & catching', ...exploration),
+          section('Sound', sound),
+        ]
+      : [...difficulty, speed, textSize, ...battle, ...exploration, anim, sound]),
   );
 }

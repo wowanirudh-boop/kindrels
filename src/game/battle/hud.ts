@@ -7,8 +7,10 @@
  * volatile statuses, the expertise bonus) that shows at most `MAX_BADGES` and then "+N".
  * Focusing or tapping a plate opens a details sheet that lists everything.
  */
+
 import type { SideId, SlotRef, StageStat } from '../../contracts/battle';
 import type { MoveId } from '../../contracts/ids';
+import { ABILITY_TEXT } from '../../engine/progression/ability';
 import { bar, pips, stageBadge, statusChip } from '../ui/kit/display';
 import { h } from '../ui/kit/dom';
 import { focusable } from '../ui/kit/focusDom';
@@ -654,6 +656,7 @@ export class BattleHud {
       bar({ kind: 'stamina', value: d.stamina, max: d.staminaMax, numbers: own }),
     ];
     if (d.status) rows.push(h('p', {}, statusChip(d.status)));
+    if (d.ability) rows.push(h('p', {}, h('strong', {}, d.ability), ' · ', ABILITY_TEXT[d.ability]));
     const badges = badgesOf(d);
     if (badges.length)
       rows.push(h('ul', { class: 'kb-detail__badges' }, ...badges.map((b) => h('li', {}, b.text))));

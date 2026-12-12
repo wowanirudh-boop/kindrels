@@ -19,6 +19,7 @@
  * Re-recorded for v0.85 (§12). The owner approved new stat distributions for every form on
  * all difficulties, including the teams built for Casual and Normal.
  *
+ * v0.86 (§12) applies approved Dragon move restrictions to all difficulties, including Casual and Normal.
  * Re-record only when a deliberate Casual or Normal change is approved:
  * `UPDATE_DIFFICULTY_SNAPSHOT=1 npx vitest run tests/sim/difficulty/casual-normal.test.ts`.
  */

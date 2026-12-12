@@ -119,6 +119,7 @@ export const SCREENS_EN = {
   'kindrel.held': 'Held item',
   'kindrel.none': 'None',
   'kindrel.stage': 'Stage',
+  'kindrel.ability': 'Ability',
   'kindrel.stageN': 'Stage {n}',
 
   // Moves and combos

@@ -88,6 +88,7 @@ function publicView(
   const view: PublicKindrelView = {
     uid: ks.k.uid,
     formId: ks.k.formId,
+    ...(ks.k.ability && { ability: ks.k.ability }),
     level: ks.k.level,
     types: [...ks.k.types],
     hpPct: pct(ks.k.hp, maxHp(ks)),

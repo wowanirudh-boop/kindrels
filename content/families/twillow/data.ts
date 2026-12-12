@@ -1136,7 +1136,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 35,
-            moveId: 'dust-spiral',
+            moveId: 'whistling-wind',
           },
           {
             level: 42,
@@ -1172,7 +1172,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'bedrock-pulse',
+            moveId: 'vortex-lance',
           },
           {
             level: 142,
@@ -1180,7 +1180,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'vortex-lance',
+            moveId: 'echo-burst',
           },
           {
             level: 175,
@@ -1188,23 +1188,23 @@ export const FAMILY = defineFamily(
           },
           {
             level: 193,
-            moveId: 'echo-burst',
-          },
-          {
-            level: 212,
-            moveId: 'clear-mind',
-          },
-          {
-            level: 232,
-            moveId: 'skyrend-dive',
-          },
-          {
-            level: 253,
             moveId: 'gale-call',
           },
           {
-            level: 275,
+            level: 212,
             moveId: 'arc-lance',
+          },
+          {
+            level: 232,
+            moveId: 'clear-mind',
+          },
+          {
+            level: 253,
+            moveId: 'skyfall-strike',
+          },
+          {
+            level: 275,
+            moveId: 'hoard-guard',
           },
           {
             level: 298,
@@ -1216,7 +1216,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 347,
-            moveId: 'core-eruption',
+            moveId: 'jetstream-burst',
           },
           {
             level: 373,
@@ -1228,11 +1228,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 430,
-            moveId: 'jetstream-burst',
+            moveId: 'titan-press',
           },
           {
             level: 460,
-            moveId: 'titan-press',
+            moveId: 'tyrant-crush',
           },
         ],
         movePlan: [
@@ -1245,7 +1245,7 @@ export const FAMILY = defineFamily(
           'scaleflare',
           'thought-lance',
           'quick-step',
-          'dust-spiral',
+          'whistling-wind',
           'read-intent',
           'kinetic-shove',
           'gale-slice',
@@ -1254,22 +1254,22 @@ export const FAMILY = defineFamily(
           'rolling-charge',
           'ancestral-blast',
           'mind-spike',
-          'bedrock-pulse',
-          'horncrest-charge',
           'vortex-lance',
-          'mindfield-weave',
+          'horncrest-charge',
           'echo-burst',
-          'clear-mind',
-          'skyrend-dive',
+          'mindfield-weave',
           'gale-call',
           'arc-lance',
+          'clear-mind',
+          'skyfall-strike',
+          'hoard-guard',
           'grand-clamour',
           'cataclysm-breath',
-          'core-eruption',
+          'jetstream-burst',
           'mind-tempest',
           'neural-tide',
-          'jetstream-burst',
           'titan-press',
+          'tyrant-crush',
         ],
         teachable: [
           'beam',

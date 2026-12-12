@@ -4,6 +4,7 @@ import { BRIEF_LOADERS, CONTENT } from '../../content/index';
 import { TYPE_IDS } from '../../src/contracts/ids';
 import type { HabitatSlot } from '../../src/contracts/world';
 import { STAMINA_COST } from '../../src/engine/battle/core/constants';
+import { ABILITY_TEXT, abilityOf } from '../../src/engine/progression/ability';
 import { regionPacks } from '../../src/game/campaign/regions';
 import { TYPE_STYLES } from '../../src/game/ui/types/typeStyle';
 
@@ -101,6 +102,8 @@ export async function buildGuide() {
             ? 'wild'
             : 'evolution',
         obtainMethods: f.obtain,
+        ability: abilityOf(f),
+        abilityText: ABILITY_TEXT[abilityOf(f)],
         captureResistance: f.captureResistance,
         talentPaths: f.talentPaths,
         about: [
@@ -142,7 +145,7 @@ export async function buildGuide() {
   );
   const commit = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim();
   const meta = {
-    version: 'v0.85',
+    version: 'v0.86',
     commit,
     counts: {
       forms: forms.length,

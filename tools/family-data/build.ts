@@ -986,6 +986,7 @@ export function buildFamily(input: BuildInput): BuiltFamily {
 
     const sketch = {
       id: s.formId,
+      familyId: brief.familyId,
       types: s.types,
       anatomy: genStage(s).anatomy,
       base: spreads.get(s.formId) as BaseStats,
