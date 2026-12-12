@@ -423,11 +423,16 @@ function regionView(ctx: ScreenCtx, s: MapState, world: MapWorld, region: Region
   const scroller = h('div', { class: 'kr-map-scroll', dataset: { region: region.id, scroll: '1' } }, grid);
   const stage = h('div', { class: 'kr-map-stage' }, scroller, infoPane);
 
+  let lastW = -1;
+  let lastH = -1;
   const drawLines = () => {
     const w = grid.clientWidth || grid.scrollWidth;
     const hPx = grid.clientHeight || grid.scrollHeight;
-    svg.setAttribute('width', String(w));
-    svg.setAttribute('height', String(hPx));
+    if (w <= 0 || hPx <= 0 || (w === lastW && hPx === lastH)) return;
+    lastW = w;
+    lastH = hPx;
+    svg.setAttribute('viewBox', `0 0 ${w} ${hPx}`);
+    svg.setAttribute('preserveAspectRatio', 'none');
     const casings: SVGElement[] = [];
     const lines: SVGElement[] = [];
     for (const [a, b] of layout.edges) {
@@ -502,7 +507,16 @@ function regionView(ctx: ScreenCtx, s: MapState, world: MapWorld, region: Region
   el.dataset.view = 'region';
 
   const win = doc.defaultView;
-  const ro = win?.ResizeObserver ? new win.ResizeObserver(() => drawLines()) : null;
+  let roRaf = 0;
+  const ro = win?.ResizeObserver
+    ? new win.ResizeObserver(() => {
+        if (roRaf) return;
+        roRaf = win.requestAnimationFrame(() => {
+          roRaf = 0;
+          drawLines();
+        });
+      })
+    : null;
   ro?.observe(grid);
   let raf = 0;
   if (win)
@@ -521,6 +535,7 @@ function regionView(ctx: ScreenCtx, s: MapState, world: MapWorld, region: Region
     ...(initial ? { initial } : {}),
     dispose: () => {
       ro?.disconnect();
+      if (roRaf && win) win.cancelAnimationFrame(roRaf);
       if (raf && win) win.cancelAnimationFrame(raf);
     },
   };

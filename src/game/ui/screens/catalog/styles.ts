@@ -76,8 +76,8 @@ export const T26_CSS = `
 .kr-map-scroll{position:relative;overflow:auto;overscroll-behavior:contain;border:${dp(3)} solid #1F2D3A;border-radius:${dp(14)};
   background-color:#E4EFD6;background-image:radial-gradient(rgba(105,138,78,.14) 1px,transparent 1px);background-size:${dp(20)} ${dp(20)};
   box-shadow:inset 0 ${dp(3)} 0 rgba(255,255,255,.45),0 ${dp(4)} 0 rgba(12,20,28,.4);padding:0;min-height:${dp(360)}}
-.kr-map-grid{position:relative;width:100%;height:100%;min-height:${dp(360)}}
-.kr-map-lines{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.kr-map-grid{position:relative;width:100%;height:100%;min-height:${dp(360)};overflow:hidden}
+.kr-map-lines{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;overflow:hidden}
 .kr-map-road-casing{stroke:#7A6A4A;stroke-width:${dp(8)};stroke-linecap:round;fill:none}
 .kr-map-road-casing[data-known="0"]{stroke:#B5AD99;stroke-width:${dp(6)}}
 .kr-map-lines line{stroke:#F2E3BD;stroke-width:${dp(4)};stroke-linecap:round}
@@ -125,10 +125,10 @@ export const T26_CSS = `
   transform-origin:center;transform:translateX(-50%) rotate(-45deg);pointer-events:none;z-index:4;
   box-shadow:0 ${dp(2)} 0 rgba(15,24,33,.4);animation:kr-pin-bob 1s ease-in-out infinite}
 .kr-map-here::after{content:"";position:absolute;inset:${dp(4)};border-radius:50%;background:#FFFDF8}
-@keyframes kr-pin-bob{0%,100%{margin-bottom:0}50%{margin-bottom:${dp(4)}}}
+@keyframes kr-pin-bob{0%,100%{transform:translateX(-50%) translateY(0) rotate(-45deg)}50%{transform:translateX(-50%) translateY(${dp(-4)}) rotate(-45deg)}}
 @media (prefers-reduced-motion:reduce){.kr-map-here{animation:none}}
 .kr-map-info{display:flex;flex-direction:column;gap:${dp(8)};padding:${dp(12)} ${dp(14)};border:${dp(2.5)} solid #1F2D3A;border-radius:${dp(14)};
-  background-color:#FFFBF2;color:#1F2D3A;box-shadow:inset 0 ${dp(2)} 0 rgba(255,255,255,.55),0 ${dp(4)} 0 rgba(12,20,28,.38)}
+  background-color:#FFFBF2;color:#1F2D3A;box-shadow:inset 0 ${dp(2)} 0 rgba(255,255,255,.55),0 ${dp(4)} 0 rgba(12,20,28,.38);overflow-y:auto}
 .kr-map-info__head{display:flex;align-items:center;justify-content:space-between;gap:${dp(8)};flex-wrap:wrap}
 .kr-map-info__name{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:var(--kr-fs-l);margin:0}
 .kr-map-info__kind{font-size:var(--kr-fs-xs);font-weight:800;padding:${dp(2)} ${dp(8)};border-radius:${dp(999)};background-color:#E6DFD1;color:#1F2D3A}
