@@ -346,7 +346,7 @@ const highboughJuniors = [
       m('noctkit', { moves: ['jolt-dash', 'arc-lance', 'gloom-pulse', 'crushing-hug'] }),
       m('riftspin'),
       m('thrumbit', { difficulties: ['hard'] }),
-      m('tanglewisp', { difficulties: ['hard'] }),
+      m('mizzlet', { difficulties: ['hard'] }),
     ],
     plan: { archetype: 'speedControl', keyMoves: [mv('jolt-dash')], counter: 'Priority strikes first.' },
     intro: 'I count the seconds between flash and boom. Shall we count yours?',
