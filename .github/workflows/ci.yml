@@ -13,8 +13,8 @@ permissions:
   contents: read
 
 jobs:
-  check:
-    name: check (types, lint, layers, purity, tests)
+  static-check:
+    name: static checks and cloud tests
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -29,8 +29,40 @@ jobs:
       - run: npm run layers
       - run: npm run purity
       - run: npm run namescan
-      - run: npm test
       - run: npm run test:cloud
+
+  # Together the two shards run the full unit and simulation suite within the existing job limit.
+  test-shard:
+    name: unit and simulation tests (${{ matrix.shard }}/2)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm test -- --shard=${{ matrix.shard }}/2
+
+  check:
+    name: check (types, lint, layers, purity, tests)
+    needs: [static-check, test-shard]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: All checks passed
+        env:
+          STATIC_RESULT: ${{ needs.static-check.result }}
+          TEST_RESULT: ${{ needs.test-shard.result }}
+        run: |
+          test "$STATIC_RESULT" = "success"
+          test "$TEST_RESULT" = "success"
 
   build:
     name: build
