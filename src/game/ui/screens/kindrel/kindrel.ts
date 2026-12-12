@@ -8,6 +8,7 @@ import { EXPERTISE_MAX_FRACTION, expertiseFraction } from '../../../../contracts
 import { STAT_KEYS } from '../../../../contracts/form';
 import { type KindrelUid, TYPE_IDS, type TypeId } from '../../../../contracts/ids';
 import type { Kindrel } from '../../../../contracts/kindrel';
+import { ABILITY_TEXT, abilityOf } from '../../../../engine/progression/ability';
 import { expertiseBonus } from '../../../../engine/progression/expertise';
 import { formOf } from '../../../../engine/progression/kindrel';
 import { statsAt } from '../../../../engine/progression/stats';
@@ -133,6 +134,7 @@ function overviewTab(ctx: ScreenCtx, k: Kindrel): HTMLElement {
             st('kindrel.held'),
             k.heldItem ? (db.items.get(k.heldItem)?.name ?? k.heldItem) : st('kindrel.none'),
           ],
+          [st('kindrel.ability'), `${abilityOf(form)} · ${ABILITY_TEXT[abilityOf(form)]}`],
           [st('kindrel.stage'), st('kindrel.stageN', { n: form.stage })],
         ]),
       ),

@@ -91,15 +91,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
-          },
-          {
-            level: 13,
             moveId: 'elder-gaze',
           },
           {
+            level: 13,
+            moveId: 'snap-jab',
+          },
+          {
             level: 18,
-            moveId: 'rubble-toss',
+            moveId: 'geode-glint',
           },
           {
             level: 23,
@@ -107,15 +107,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'geode-glint',
+            moveId: 'scaleflare',
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'rubble-toss',
           },
           {
             level: 42,
-            moveId: 'tail-sweep',
+            moveId: 'sweep-kick',
           },
           {
             level: 50,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'rising-knee',
           },
           {
             level: 88,
@@ -147,7 +147,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'guard-breaker',
           },
           {
             level: 142,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'second-wind',
           },
           {
             level: 275,
@@ -195,7 +195,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'tectonic-crush',
+            moveId: 'vanguard-smash',
           },
           {
             level: 400,
@@ -215,33 +215,33 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'scale-swipe',
           'stare-down',
-          'mud-fling',
           'elder-gaze',
-          'rubble-toss',
-          'quick-step',
+          'snap-jab',
           'geode-glint',
-          'clod-hurl',
-          'tail-sweep',
+          'quick-step',
+          'scaleflare',
+          'rubble-toss',
+          'sweep-kick',
           'regal-poise',
           'rolling-charge',
           'shard-scatter',
-          'furrow-charge',
+          'rising-knee',
           'boulder-roll',
           'echo-burst',
           'ancestral-blast',
-          'fault-line',
+          'guard-breaker',
           'crag-crash',
           'crystal-ray',
           'iron-stance',
           'hoard-guard',
           'all-in-rush',
           'monolith-drop',
-          'jagged-ground',
+          'second-wind',
           'skyrend-dive',
           'grand-clamour',
           'landslip-barrage',
           'cataclysm-breath',
-          'tectonic-crush',
+          'vanguard-smash',
           'sand-call',
           'titan-press',
           'obsidian-ram',
@@ -325,15 +325,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
-          },
-          {
-            level: 13,
             moveId: 'elder-gaze',
           },
           {
+            level: 13,
+            moveId: 'snap-jab',
+          },
+          {
             level: 18,
-            moveId: 'rubble-toss',
+            moveId: 'geode-glint',
           },
           {
             level: 23,
@@ -341,15 +341,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'geode-glint',
+            moveId: 'scaleflare',
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'rubble-toss',
           },
           {
             level: 42,
-            moveId: 'tail-sweep',
+            moveId: 'sweep-kick',
           },
           {
             level: 50,
@@ -365,7 +365,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'rising-knee',
           },
           {
             level: 88,
@@ -381,7 +381,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'guard-breaker',
           },
           {
             level: 142,
@@ -409,7 +409,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'second-wind',
           },
           {
             level: 275,
@@ -429,7 +429,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'tectonic-crush',
+            moveId: 'vanguard-smash',
           },
           {
             level: 400,
@@ -449,33 +449,33 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'scale-swipe',
           'stare-down',
-          'mud-fling',
           'elder-gaze',
-          'rubble-toss',
-          'quick-step',
+          'snap-jab',
           'geode-glint',
-          'clod-hurl',
-          'tail-sweep',
+          'quick-step',
+          'scaleflare',
+          'rubble-toss',
+          'sweep-kick',
           'regal-poise',
           'rolling-charge',
           'shard-scatter',
-          'furrow-charge',
+          'rising-knee',
           'boulder-roll',
           'echo-burst',
           'ancestral-blast',
-          'fault-line',
+          'guard-breaker',
           'crag-crash',
           'crystal-ray',
           'iron-stance',
           'hoard-guard',
           'all-in-rush',
           'monolith-drop',
-          'jagged-ground',
+          'second-wind',
           'skyrend-dive',
           'grand-clamour',
           'landslip-barrage',
           'cataclysm-breath',
-          'tectonic-crush',
+          'vanguard-smash',
           'sand-call',
           'titan-press',
           'obsidian-ram',
@@ -559,15 +559,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'mud-fling',
-          },
-          {
-            level: 13,
             moveId: 'elder-gaze',
           },
           {
+            level: 13,
+            moveId: 'snap-jab',
+          },
+          {
             level: 18,
-            moveId: 'rubble-toss',
+            moveId: 'geode-glint',
           },
           {
             level: 23,
@@ -575,15 +575,15 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'geode-glint',
+            moveId: 'scaleflare',
           },
           {
             level: 35,
-            moveId: 'clod-hurl',
+            moveId: 'rubble-toss',
           },
           {
             level: 42,
-            moveId: 'tail-sweep',
+            moveId: 'sweep-kick',
           },
           {
             level: 50,
@@ -599,7 +599,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'rising-knee',
           },
           {
             level: 88,
@@ -615,7 +615,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'fault-line',
+            moveId: 'guard-breaker',
           },
           {
             level: 142,
@@ -643,7 +643,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'jagged-ground',
+            moveId: 'second-wind',
           },
           {
             level: 275,
@@ -663,7 +663,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 373,
-            moveId: 'tectonic-crush',
+            moveId: 'vanguard-smash',
           },
           {
             level: 400,
@@ -683,33 +683,33 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'scale-swipe',
           'stare-down',
-          'mud-fling',
           'elder-gaze',
-          'rubble-toss',
-          'quick-step',
+          'snap-jab',
           'geode-glint',
-          'clod-hurl',
-          'tail-sweep',
+          'quick-step',
+          'scaleflare',
+          'rubble-toss',
+          'sweep-kick',
           'regal-poise',
           'rolling-charge',
           'shard-scatter',
-          'furrow-charge',
+          'rising-knee',
           'boulder-roll',
           'echo-burst',
           'ancestral-blast',
-          'fault-line',
+          'guard-breaker',
           'crag-crash',
           'crystal-ray',
           'iron-stance',
           'hoard-guard',
           'all-in-rush',
           'monolith-drop',
-          'jagged-ground',
+          'second-wind',
           'skyrend-dive',
           'grand-clamour',
           'landslip-barrage',
           'cataclysm-breath',
-          'tectonic-crush',
+          'vanguard-smash',
           'sand-call',
           'titan-press',
           'obsidian-ram',

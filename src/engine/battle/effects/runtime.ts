@@ -167,7 +167,9 @@ export class EffectRuntime implements EffectHost {
   }
 
   isAirborne(ks: KindrelState): boolean {
-    return this.talentHandlers(ks, 'airborne').some(({ spec, fn }) => fn(spec));
+    return (
+      ks.k.ability === 'Levitate' || this.talentHandlers(ks, 'airborne').some(({ spec, fn }) => fn(spec))
+    );
   }
 
   isGrounded(ks: KindrelState): boolean {

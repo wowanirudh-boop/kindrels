@@ -17,6 +17,7 @@ import type { FormId, KindrelUid, MoveId, TypeId } from '../../contracts/ids';
 import type { MajorStatusId, VolatileStatusId } from '../../contracts/statuses';
 
 export interface SlotDisplay {
+  ability?: BattleKindrel['ability'];
   uid: KindrelUid;
   formId: FormId;
   name: string;
@@ -108,6 +109,7 @@ export class BattleDisplay {
     return {
       uid,
       formId: k.formId,
+      ...(k.ability && { ability: k.ability }),
       name: this.roster.name(uid),
       level: k.level,
       types: k.types,

@@ -510,11 +510,12 @@ export class CommandPanel {
   /** "▲ Strong" / "▼ Weak" / "✕ No effect" for an attack type against a target's types. */
   private hint(
     type: TypeId | undefined,
-    def: readonly TypeId[] | undefined,
+    foe: PublicKindrelView | undefined,
   ): { text: string; kind: 'strong' | 'weak' | 'none' | 'even' } | null {
+    const def = foe?.types;
     if (!type || !def || this.d.hints === 'off') return null;
     if (this.d.hints === 'learned' && !this.d.learned.has(matchupKey(type, def))) return null;
-    const m = effectiveness(this.d.data.typeChart, type, def);
+    const m = effectiveness(this.d.data.typeChart, type, def, foe?.ability);
     if (m === 0) return { text: bt('hint.none'), kind: 'none' };
     if (m > 1) return { text: bt('hint.strong'), kind: 'strong' };
     if (m < 1) return { text: bt('hint.weak'), kind: 'weak' };
@@ -534,7 +535,7 @@ export class CommandPanel {
     return move.description ? `${head}: ${move.description}` : head;
   }
 
-  private optionMeta(o: CommandOption, foes: readonly (readonly TypeId[])[] = []): (Node | null)[] {
+  private optionMeta(o: CommandOption, foes: readonly PublicKindrelView[] = []): (Node | null)[] {
     const move = o.moveId ? this.d.data.moves.get(o.moveId) : undefined;
     const damaging = move ? move.category !== 'status' : o.group === 'combo';
     const hint = damaging ? this.cardHint(o.type, foes) : null;
@@ -677,9 +678,9 @@ export class CommandPanel {
 
   /** The foe's types when there is exactly one able foe (for hints before a target is chosen). */
   /** The types of every live foe: one in singles, up to two in doubles. */
-  private liveFoeTypes(): (readonly TypeId[])[] {
+  private liveFoes(): PublicKindrelView[] {
     const foes = this.builder?.view.foe.active ?? [];
-    return foes.filter((f) => f && f.hpPct > 0).map((f) => f?.types ?? []);
+    return foes.filter((f): f is PublicKindrelView => !!f && f.hpPct > 0);
   }
 
   /**
@@ -688,7 +689,7 @@ export class CommandPanel {
    */
   private cardHint(
     type: TypeId | undefined,
-    foes: readonly (readonly TypeId[])[],
+    foes: readonly PublicKindrelView[],
   ): { text: string; kind: HintKind } | null {
     if (foes.length === 1) return this.hint(type, foes[0]);
     const c = combineHints(foes.map((def) => this.hint(type, def)?.kind ?? null));
@@ -795,7 +796,7 @@ export class CommandPanel {
     const b = this.builder as TurnBuilder;
     const options = b.options(m.i, m.group);
     const chosen = b.entry(m.i)?.option.id;
-    const foeTypes = this.liveFoeTypes();
+    const foeTypes = this.liveFoes();
     const slot = b.slotOf(m.i);
     const prompt = this.d.hud.currentPrompt();
     const switchLimit = m.group === 'switch' ? switchLimitReason(b.view, slot, b.ctx) : undefined;
@@ -872,7 +873,7 @@ export class CommandPanel {
   private defaultMove(
     i: number,
     options: readonly CommandOption[],
-    foeTypes: readonly (readonly TypeId[])[],
+    foeTypes: readonly PublicKindrelView[],
   ): string | undefined {
     const me = (this.builder as TurnBuilder).actor(i);
     const last = me ? this.lastMove.get(String(me.uid)) : undefined;
@@ -942,7 +943,7 @@ export class CommandPanel {
     const rows = choices.map((c) => {
       const ref = typeof c.ref === 'number' ? null : c.ref;
       const foe = ref ? (ref.side === b.view.side ? undefined : b.view.foe.active[ref.slot]) : undefined;
-      const hint = damaging && foe ? this.hint(m.option.type, foe.types) : null;
+      const hint = damaging && foe ? this.hint(m.option.type, foe) : null;
       // An item's targets are the player's own: say so, with their HP (speedrun-tidewater: a
       // Kindrel sharing the wild one's name read as healing the foe).
       const own =

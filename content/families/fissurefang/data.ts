@@ -167,7 +167,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'all-in-rush',
+            moveId: 'tremor-stomp',
           },
           {
             level: 232,
@@ -234,7 +234,7 @@ export const FAMILY = defineFamily(
           'crystal-ray',
           'goad',
           'hoard-guard',
-          'all-in-rush',
+          'tremor-stomp',
           'monolith-drop',
           'dark-scheme',
           'skyrend-dive',

@@ -35,6 +35,7 @@ function estimated(ctx: Ctx, f: PublicKindrelView, rosterIndex: number): OwnKind
   const k: BattleKindrel = {
     uid: f.uid,
     formId: f.formId,
+    ...(f.ability && { ability: f.ability }),
     level: f.level,
     types: f.types,
     stats,

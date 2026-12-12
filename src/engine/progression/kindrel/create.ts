@@ -11,9 +11,10 @@ import type { CaptureRecord, Kindrel, SeedNpcExpertise } from '../../../contract
 import type { EquippedMove, MoveDef, PlayerCombo } from '../../../contracts/move';
 import type { TalentNodeDef } from '../../../contracts/talent';
 import { STAMINA_POOL } from '../../battle/core/constants';
+import { abilityOf } from '../ability';
 import { expertiseFractions, seedExpertisePoints } from '../expertise/expertise';
 import { emptyHistory } from '../history/history';
-import { equippedMoves } from '../library/library';
+import { canUse, equippedMoves } from '../library/library';
 import { LOADOUT_SLOTS } from '../library/loadout';
 import { statsAt } from '../stats/stats';
 import { heldItemBattleTalent } from './held';
@@ -43,8 +44,11 @@ export function learnsetUpTo(form: FormDef, level: number, above = 0): MoveId[] 
 }
 
 /** True when a form's anatomy allows a move (C21; empty `requires` = any). */
-export function canUseMove(form: Pick<FormDef, 'anatomy'>, move: Pick<MoveDef, 'requires'>): boolean {
-  return move.requires.every((tag) => form.anatomy.includes(tag));
+export function canUseMove(
+  form: Pick<FormDef, 'anatomy'> & Partial<Pick<FormDef, 'types' | 'familyId'>>,
+  move: Pick<MoveDef, 'requires'> & Partial<Pick<MoveDef, 'type'>>,
+): boolean {
+  return canUse(form, move);
 }
 
 /** Every talent node a form offers: its three archetype paths plus its family nodes. */
@@ -135,6 +139,7 @@ export function toBattleKindrel(k: Kindrel, db: ContentDb): BattleKindrel {
     formId: k.formId,
     level: k.level,
     types: [...form.types],
+    ability: abilityOf(form),
     stats,
     hp: Math.max(0, Math.min(stats.hp, k.hp)),
     status: k.status,

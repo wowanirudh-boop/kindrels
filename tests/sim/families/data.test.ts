@@ -5,6 +5,8 @@
  */
 import { describe, expect, it } from 'vitest';
 import { CONTENT } from '../../../content/index';
+import { teachProblem } from '../../../src/engine/progression/items/use';
+import { canUse } from '../../../src/engine/progression/library/library';
 import {
   validateEvolutionGraph,
   validateLearnsets,
@@ -16,6 +18,25 @@ import { allIndexes, loadBriefs, loadPlan } from '../../../tools/family-data/mai
 const messages = (issues: readonly { message: string }[]) => issues.map((i) => i.message);
 
 describe('family data', () => {
+  it('keeps Terra moves with earth-connected grounded dragons', () => {
+    const stomp = CONTENT.moves.get('tremor-stomp' as never);
+    const riftcub = CONTENT.forms.get('riftcub' as never);
+    const raydrake = CONTENT.forms.get('raydrake' as never);
+    const mossnip = CONTENT.forms.get('mossnip' as never);
+    if (!stomp || !riftcub || !raydrake || !mossnip) throw new Error('missing dragon test content');
+    expect(canUse(riftcub, stomp)).toBe(true);
+    expect(riftcub.learnset.some((e) => e.moveId === stomp.id)).toBe(true);
+    expect(canUse(raydrake, stomp)).toBe(false);
+    expect(canUse(mossnip, stomp)).toBe(false);
+    expect(teachProblem(raydrake, 1000, stomp)?.code).toBe('incompatible');
+    for (const form of CONTENT.forms.values()) {
+      if (!form.types.includes('dragon')) continue;
+      for (const entry of form.learnset) {
+        const move = CONTENT.moves.get(entry.moveId);
+        if (move?.type === 'terra') expect(canUse(form, move), `${form.id}: ${move.id}`).toBe(true);
+      }
+    }
+  });
   it('has the pilot families', () => {
     for (const id of PILOT_FAMILIES) expect(CONTENT.families.has(id as never), id).toBe(true);
   });

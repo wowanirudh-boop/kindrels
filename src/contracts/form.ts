@@ -26,6 +26,19 @@ export type StatKey = (typeof STAT_KEYS)[number];
 /** Base stats; identical for every Kindrel of a form (no per-individual variation, R04). */
 export type BaseStats = Readonly<Record<StatKey, number>>;
 
+export type Ability =
+  | 'Levitate'
+  | 'Shell Lock'
+  | 'Deep Roots'
+  | 'Venom Rush'
+  | 'Undertow Grip'
+  | 'Stonehide'
+  | 'Slipstream'
+  | 'Veil'
+  | 'Last Charge'
+  | 'Cornered'
+  | 'Riposte'
+  | 'Second Wind';
 export type FormStage = 1 | 2 | 3;
 
 export const OBTAIN_METHODS = ['wild', 'evolution', 'gift', 'starter', 'excavation', 'legendary'] as const;

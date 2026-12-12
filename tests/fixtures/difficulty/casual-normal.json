@@ -88,14 +88,14 @@
     }
   },
   "canopy-champion": {
-    "def": "f7c9b9ee",
+    "def": "edcf0ac1",
     "teams": {
       "casual@k0": "98bf18d0",
-      "casual@k4": "f9c40ded",
-      "casual@k8": "fa3942ed",
+      "casual@k4": "f6b619f2",
+      "casual@k8": "d6f79e48",
       "normal@k0": "fc9b974d",
-      "normal@k4": "f361ace2",
-      "normal@k8": "fa3942ed"
+      "normal@k4": "4aba51cb",
+      "normal@k8": "d6f79e48"
     }
   },
   "canopy-council-1": {
@@ -145,12 +145,12 @@
   "canopy-council-warden": {
     "def": "67e5fa46",
     "teams": {
-      "casual@k0": "df6e8b44",
-      "casual@k4": "d5ccec14",
-      "casual@k8": "9801fb93",
-      "normal@k0": "5e0799ea",
-      "normal@k4": "24eff603",
-      "normal@k8": "b6270822"
+      "casual@k0": "25b5fdc7",
+      "casual@k4": "b3bf7aad",
+      "casual@k8": "e5f4f86b",
+      "normal@k0": "168e0b4b",
+      "normal@k4": "5be9e7b7",
+      "normal@k8": "6482a60a"
     }
   },
   "canopy-fernroot-beetle-tracker": {
@@ -497,12 +497,12 @@
   "canopy-hall-rootfall-3": {
     "def": "22adae0b",
     "teams": {
-      "casual@k0": "ab187da3",
-      "casual@k4": "27b6f6ff",
-      "casual@k8": "e98c6981",
-      "normal@k0": "e3b76bc4",
-      "normal@k4": "61172b22",
-      "normal@k8": "09e39c01"
+      "casual@k0": "f4dcc867",
+      "casual@k4": "4f5f79f6",
+      "casual@k8": "3a143f39",
+      "normal@k0": "80d95500",
+      "normal@k4": "a49b6a4b",
+      "normal@k8": "79724639"
     }
   },
   "canopy-hall-rootfall-master": {
@@ -618,12 +618,12 @@
   "canopy-lianaway-vinerunner": {
     "def": "f34486db",
     "teams": {
-      "casual@k0": "5eaadf08",
-      "casual@k4": "c53193eb",
-      "casual@k8": "84213f6e",
-      "normal@k0": "9cc21e79",
-      "normal@k4": "dbcc2aac",
-      "normal@k8": "e481dc3e"
+      "casual@k0": "be11b7e4",
+      "casual@k4": "07870de8",
+      "casual@k8": "3a8415fe",
+      "normal@k0": "a92d0db5",
+      "normal@k4": "b069c52f",
+      "normal@k8": "88773856"
     }
   },
   "canopy-loom-guardian": {
@@ -696,22 +696,22 @@
     "def": "97153ce6",
     "teams": {
       "casual@k0": "76fd398f",
-      "casual@k4": "811c5bac",
-      "casual@k8": "67a97cd4",
+      "casual@k4": "de0986d8",
+      "casual@k8": "183663ff",
       "normal@k0": "1dfbe52c",
-      "normal@k4": "da23166f",
-      "normal@k8": "67a97cd4"
+      "normal@k4": "cfce011b",
+      "normal@k8": "183663ff"
     }
   },
   "canopy-rival-cassia-preChampionship": {
     "def": "1651897b",
     "teams": {
       "casual@k0": "a444143e",
-      "casual@k4": "a88c485b",
-      "casual@k8": "66562042",
+      "casual@k4": "dc9ac137",
+      "casual@k8": "1ae40396",
       "normal@k0": "083afb48",
-      "normal@k4": "77b27f8c",
-      "normal@k8": "66562042"
+      "normal@k4": "6be8af58",
+      "normal@k8": "1ae40396"
     }
   },
   "canopy-rival-kasimir-arrival": {
@@ -2431,14 +2431,14 @@
     }
   },
   "fjord-front-hale": {
-    "def": "bc613864",
+    "def": "398788f7",
     "teams": {
-      "casual@k0": "d3faf8ae",
-      "casual@k3": "82cbfad1",
-      "casual@k8": "6f2850db",
-      "normal@k0": "e0e86970",
-      "normal@k3": "8a08c331",
-      "normal@k8": "6f2850db"
+      "casual@k0": "5fb06878",
+      "casual@k3": "210dcff0",
+      "casual@k8": "1bc00c3a",
+      "normal@k0": "c082798e",
+      "normal@k3": "d82439a6",
+      "normal@k8": "1bc00c3a"
     }
   },
   "fjord-front-hege": {
@@ -3105,22 +3105,22 @@
     "def": "50c9c272",
     "teams": {
       "casual@k0": "346e9cf0",
-      "casual@k3": "21348c53",
-      "casual@k8": "98427586",
+      "casual@k3": "e3947c63",
+      "casual@k8": "72e18191",
       "normal@k0": "21717d01",
-      "normal@k3": "4e034579",
-      "normal@k8": "98427586"
+      "normal@k3": "852ff3c9",
+      "normal@k8": "72e18191"
     }
   },
   "fjord-rival-cassia-preChampionship": {
     "def": "562584af",
     "teams": {
       "casual@k0": "29509afe",
-      "casual@k3": "07ba2529",
-      "casual@k8": "1be08a42",
+      "casual@k3": "a53ab61a",
+      "casual@k8": "21ce2756",
       "normal@k0": "f91e5630",
-      "normal@k3": "624c33a7",
-      "normal@k8": "1be08a42"
+      "normal@k3": "c21105ac",
+      "normal@k8": "21ce2756"
     }
   },
   "fjord-rival-kasimir-arrival": {
@@ -3391,11 +3391,11 @@
     "def": "586561eb",
     "teams": {
       "casual@k0": "08f4419e",
-      "casual@k6": "a75061d0",
-      "casual@k8": "c50a3a06",
+      "casual@k6": "b59cf93f",
+      "casual@k8": "4ea132f1",
       "normal@k0": "e7c0dec7",
-      "normal@k6": "a75061d0",
-      "normal@k8": "c50a3a06"
+      "normal@k6": "b59cf93f",
+      "normal@k8": "4ea132f1"
     }
   },
   "ic-council-lohr": {
@@ -3666,11 +3666,11 @@
     "def": "51461dac",
     "teams": {
       "casual@k0": "0536d00b",
-      "casual@k6": "5d2fba82",
-      "casual@k8": "cc5f735d",
+      "casual@k6": "cf772f6a",
+      "casual@k8": "0a6a12bd",
       "normal@k0": "48e27dd4",
-      "normal@k6": "8452cfdc",
-      "normal@k8": "9751dde9"
+      "normal@k6": "c4f703d2",
+      "normal@k8": "c381fe1b"
     }
   },
   "ic-foundry-ward-milos": {
@@ -3894,14 +3894,14 @@
     }
   },
   "ic-hall-fighting-pflug": {
-    "def": "210a3138",
+    "def": "96d344d6",
     "teams": {
-      "casual@k0": "092b9cec",
-      "casual@k6": "fc31d82b",
-      "casual@k8": "c688ec02",
-      "normal@k0": "17ad443e",
-      "normal@k6": "1eff0c11",
-      "normal@k8": "10ebdae3"
+      "casual@k0": "2b062b34",
+      "casual@k6": "ed9fa4b1",
+      "casual@k8": "4fb58491",
+      "normal@k0": "98a21058",
+      "normal@k6": "6f54e79b",
+      "normal@k8": "082a51c4"
     }
   },
   "ic-hall-fighting-wenzel": {
@@ -4216,11 +4216,11 @@
     "def": "c66e9e90",
     "teams": {
       "casual@k0": "3cf844c8",
-      "casual@k6": "6cd9bd55",
-      "casual@k8": "2890f788",
+      "casual@k6": "73941eba",
+      "casual@k8": "0b8ef84f",
       "normal@k0": "23b0174d",
-      "normal@k6": "a1f92593",
-      "normal@k8": "13dba490"
+      "normal@k6": "6c11a604",
+      "normal@k8": "616bcbfb"
     }
   },
   "ic-sawmill-trail-radek": {
@@ -4601,11 +4601,11 @@
     "def": "864a28b2",
     "teams": {
       "casual@k0": "41e8037e",
-      "casual@k5": "d1399224",
-      "casual@k8": "e596739c",
+      "casual@k5": "ca10e4d0",
+      "casual@k8": "5d6fd787",
       "normal@k0": "21506b2d",
-      "normal@k5": "d5bd597b",
-      "normal@k8": "e596739c"
+      "normal@k5": "575219bb",
+      "normal@k8": "5d6fd787"
     }
   },
   "sky-shelf-champion-aurel": {
@@ -5280,14 +5280,14 @@
     }
   },
   "sky-shelf-master-ilka": {
-    "def": "94a7f359",
+    "def": "95e14b9b",
     "teams": {
       "casual@k0": "9eb6891c",
-      "casual@k5": "e72a2d8f",
-      "casual@k8": "13f7771d",
+      "casual@k5": "fd553c44",
+      "casual@k8": "c8849204",
       "normal@k0": "a7dbb853",
-      "normal@k5": "93e3106b",
-      "normal@k8": "eb1b500c"
+      "normal@k5": "a35f0a04",
+      "normal@k8": "34dd351b"
     }
   },
   "sky-shelf-master-kiln-atoll-wendel": {
@@ -5423,14 +5423,14 @@
     }
   },
   "sky-shelf-master-wyn": {
-    "def": "91ad9bfb",
+    "def": "e42e112b",
     "teams": {
       "casual@k0": "b2d1ad1d",
-      "casual@k5": "95b61965",
-      "casual@k8": "3b33bf2e",
+      "casual@k5": "03db866a",
+      "casual@k8": "c02f44d6",
       "normal@k0": "17e41911",
-      "normal@k5": "ae854c6d",
-      "normal@k8": "e9341331"
+      "normal@k5": "29dccb62",
+      "normal@k8": "9395f0a5"
     }
   },
   "sky-shelf-meadow-aster": {
@@ -6405,22 +6405,22 @@
     "def": "6087f5be",
     "teams": {
       "casual@k0": "7854aaa3",
-      "casual@k2": "366b5713",
-      "casual@k8": "e7d64079",
+      "casual@k2": "347fa442",
+      "casual@k8": "ba1c02f8",
       "normal@k0": "486a3c88",
-      "normal@k2": "9a91543d",
-      "normal@k8": "e7d64079"
+      "normal@k2": "37417fe4",
+      "normal@k8": "ba1c02f8"
     }
   },
   "starwell-rival-cassia-preChampionship": {
     "def": "ba687bdb",
     "teams": {
       "casual@k0": "b92ac7ff",
-      "casual@k2": "ca28ce78",
-      "casual@k8": "8ed439fa",
+      "casual@k2": "40ac8a1e",
+      "casual@k8": "52dd9d62",
       "normal@k0": "bcc1b567",
-      "normal@k2": "f96d05d4",
-      "normal@k8": "8ed439fa"
+      "normal@k2": "5f1c8932",
+      "normal@k8": "52dd9d62"
     }
   },
   "starwell-rival-kasimir-arrival": {
@@ -7560,22 +7560,22 @@
     "def": "6ed62b96",
     "teams": {
       "casual@k0": "b9c93456",
-      "casual@k1": "71d1d905",
-      "casual@k8": "c826e6b2",
+      "casual@k1": "a4377cbd",
+      "casual@k8": "5b96f359",
       "normal@k0": "db8c4e69",
-      "normal@k1": "18ca8427",
-      "normal@k8": "c826e6b2"
+      "normal@k1": "de02b325",
+      "normal@k8": "5b96f359"
     }
   },
   "terrace-rival-cassia-preChampionship": {
     "def": "f92555cb",
     "teams": {
       "casual@k0": "a6ec712b",
-      "casual@k1": "fa004f07",
-      "casual@k8": "f69410e4",
+      "casual@k1": "02654a7e",
+      "casual@k8": "174180c0",
       "normal@k0": "68777c81",
-      "normal@k1": "4877c966",
-      "normal@k8": "f69410e4"
+      "normal@k1": "1a48a06d",
+      "normal@k8": "174180c0"
     }
   },
   "terrace-rival-kasimir-arrival": {
@@ -8326,18 +8326,18 @@
     "def": "dbc59672",
     "teams": {
       "casual@k0": "96fc6a5d",
-      "casual@k8": "3ef5bf4d",
+      "casual@k8": "de740d7e",
       "normal@k0": "c0a64886",
-      "normal@k8": "3ef5bf4d"
+      "normal@k8": "de740d7e"
     }
   },
   "tidewater-rival-cassia-preChampionship": {
     "def": "d5afb037",
     "teams": {
       "casual@k0": "9bad4f91",
-      "casual@k8": "6c0b4a23",
+      "casual@k8": "9c663fbb",
       "normal@k0": "4781433f",
-      "normal@k8": "6c0b4a23"
+      "normal@k8": "9c663fbb"
     }
   },
   "tidewater-rival-kasimir-arrival": {

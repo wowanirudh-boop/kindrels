@@ -117,6 +117,7 @@ function foeKindrel(
   return {
     uid: uid ?? v.uid,
     formId: v.formId,
+    ...(v.ability && { ability: v.ability }),
     level: v.level,
     types: [...v.types],
     stats,

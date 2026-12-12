@@ -44,7 +44,8 @@ function bestAttack(ctx: GateCtx, k: OwnKindrelView, foes: readonly PublicKindre
   for (const { moveId } of k.moveCosts) {
     const m = ctx.data.moves.get(moveId);
     if (!m || m.category === 'status' || m.power <= 0) continue;
-    for (const f of foes) best = Math.max(best, effectiveness(ctx.data.typeChart, m.type, f.types));
+    for (const f of foes)
+      best = Math.max(best, effectiveness(ctx.data.typeChart, m.type, f.types, f.ability));
   }
   return best;
 }
@@ -56,7 +57,7 @@ export function switchThreat(ctx: GateCtx, slot: SlotIndex): { types: TypeId[]; 
   if (!me || foes.length === 0) return null;
   const chart = ctx.data.typeChart;
   const all = [...new Set(foes.flatMap((f) => threatTypes(ctx, f)))];
-  const superEffective = all.filter((t) => effectiveness(chart, t, me.types) > 1);
+  const superEffective = all.filter((t) => effectiveness(chart, t, me.types, me.ability) > 1);
   const walled = bestAttack(ctx, me, foes) < 1;
   if (superEffective.length > 0) return { types: superEffective, walled };
   if (walled) return { types: foes.flatMap((f) => [...f.types]), walled };
@@ -68,6 +69,6 @@ export function aiSwitchJustified(ctx: GateCtx, slot: SlotIndex, incoming: OwnKi
   const threat = switchThreat(ctx, slot);
   if (!threat || incoming.kindrel.hp <= 0) return false;
   const chart = ctx.data.typeChart;
-  if (!threat.types.every((t) => effectiveness(chart, t, incoming.types) < 1)) return false;
+  if (!threat.types.every((t) => effectiveness(chart, t, incoming.types, incoming.ability) < 1)) return false;
   return bestAttack(ctx, incoming, foesOf(ctx)) >= 1;
 }
