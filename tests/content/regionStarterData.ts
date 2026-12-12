@@ -1,5 +1,5 @@
 /**
- * The regional starters (owner direction v0.89; track STARTERS-DATA): every region's
+ * The regional starters (owner direction v0.90; track STARTERS-DATA): every region's
  * `content/regions/<r>/starters.ts`, read by path so the tests need no region-pack wiring.
  */
 import type { FormId, RegionId } from '../../src/contracts/ids';

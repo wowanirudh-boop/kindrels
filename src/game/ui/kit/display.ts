@@ -185,13 +185,7 @@ export function keyHint(kit: Kit, a: InputAction, label: string): HTMLElement {
     el.dataset.device = d;
   };
   render(kit.input.lastDevice());
-  const off = kit.input.onDeviceChange((d) => {
-    if (!el.isConnected && el.dataset.mounted) off();
-    else render(d);
-  });
-  queueMicrotask(() => {
-    el.dataset.mounted = '1';
-  });
+  el.addEventListener('kr-device-change', () => render(kit.input.lastDevice()));
   return el;
 }
 

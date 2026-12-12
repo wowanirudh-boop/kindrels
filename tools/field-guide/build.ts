@@ -146,7 +146,7 @@ export async function buildGuide() {
   );
   const commit = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim();
   const meta = {
-    version: 'v0.89',
+    version: 'v0.90',
     commit,
     counts: {
       forms: forms.length,

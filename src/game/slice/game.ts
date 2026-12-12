@@ -535,7 +535,7 @@ export class SliceGame {
   // ---- Starter -----------------------------------------------------------------------------
 
   /**
-   * The region's first partner (owner direction v0.89: every region offers its own ten). It is recorded as caught in `regionId` (GDD §3), so it may battle in that
+   * The region's first partner (owner direction v0.90: every region offers its own ten). It is recorded as caught in `regionId` (GDD §3), so it may battle in that
    * region's halls. A full party sends it to storage. One per region.
    */
   chooseStarter(formId: FormId, regionId?: RegionId): Kindrel & { to: 'party' | 'storage' } {

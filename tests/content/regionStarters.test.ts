@@ -1,5 +1,5 @@
 /**
- * Regional starters (owner direction v0.89; track STARTERS-DATA). Every region's friendly
+ * Regional starters (owner direction v0.90; track STARTERS-DATA). Every region's friendly
  * first town offers ten starters from `content/regions/<r>/starters.ts`. The rules:
  *
  * - ten distinct, existing species at level 5, each the first stage of an evolving,

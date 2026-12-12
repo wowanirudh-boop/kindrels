@@ -12,7 +12,7 @@
  * - `trainers/index.ts`: `*_TRAINERS` (every `TrainerDef`), `*_PLACEMENTS` (tiles), `*_HALLS`
  *   (`HallDef`s), `*_COUNCIL_IDS`, `*_CHAMPION_ID`, `*_ENTRANT_NAMES`, `*_RETURNING` and the
  *   roster-family function (`<region>RosterFamilies(db)`), all optional;
- * - `starters.ts`: `STARTERS`, the region's own ten first partners (owner direction v0.89,
+ * - `starters.ts`: `STARTERS`, the region's own ten first partners (owner direction v0.90,
  *   track STARTERS-CORE; species by track STARTERS-DATA). Every region must have one.
  */
 
@@ -94,7 +94,7 @@ export interface RegionPack {
 
 /**
  * A region's first partners, as `content/regions/<r>/starters.ts` exports them (`STARTERS`;
- * owner direction v0.89: every region offers its own ten, at level 5).
+ * owner direction v0.90: every region offers its own ten, at level 5).
  */
 export interface RegionStarters {
   regionId: RegionId;
@@ -520,7 +520,7 @@ export function hasRegionTrainers(id: RegionId | string): boolean {
   return (regionPack(id)?.trainers.length ?? 0) > 0;
 }
 
-/** A region's ten first partners (owner direction v0.89). */
+/** A region's ten first partners (owner direction v0.90). */
 export function regionStarters(id: RegionId | string): RegionStarters {
   const pack = regionPack(id);
   if (!pack) throw new Error(`no region pack for "${id}"`);

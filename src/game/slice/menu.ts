@@ -8,24 +8,29 @@
  */
 import { completedRegionCount } from '../../contracts/bands';
 import { TYPE_IDS, type TypeId } from '../../contracts/ids';
+import type { InputAction } from '../../contracts/input';
 import { effectiveness } from '../../engine/battle/types';
 import { getInput } from '../../platform/input';
+import { isPadBinding } from '../../platform/input/bindings';
 import { getViewport } from '../../platform/viewport';
 import { crestRecord, crestRecordText } from '../campaign/hallGrade';
 import { crestCount, crestsOf } from '../campaign/halls';
 import { regionName } from '../campaign/play';
 import { allRegionQuests, regionPack } from '../campaign/regions';
 import {
+  bindingLabel,
   button,
   confirmDialog,
   createKit,
   type DialogHandle,
+  focusable,
   h,
   type Kit,
   keyHint,
   openDialog,
   setSharedTextScale,
   svgIcon,
+  tabs,
   toast,
 } from '../ui/kit';
 import { type TouchControls, touchControls } from '../ui/kit/touch';
@@ -56,6 +61,7 @@ export const MENU_REOPEN_GUARD_MS = 600;
 
 export interface MenuDeps {
   game: SliceGame;
+  nextWorldFrame(draw: (world: HTMLCanvasElement) => void): void;
   /** True while the world is busy (a dialogue, a battle, a script): no menu then. */
   busy(): boolean;
   save(): Promise<void>;
@@ -448,6 +454,65 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
     show('Glossary', body, mainView);
   };
 
+  const controlsView = () => {
+    const row = (label: string, ...keys: string[]) =>
+      focusable(
+        h(
+          'div',
+          {},
+          h('dt', {}, label),
+          h('dd', {}, ...keys.map((key) => h('kbd', { class: 'kr-keyhint__glyph' }, key))),
+        ),
+      );
+    const bindings = (pad: boolean) => {
+      const action = (label: string, id: InputAction) => {
+        const keys = kit.input.bindingsFor(id).filter((b) => isPadBinding(b) === pad);
+        return row(label, ...new Set(keys.map(bindingLabel)));
+      };
+      return h(
+        'dl',
+        { class: 'kr-control-list' },
+        action('Open menu', 'menu'),
+        action('Talk or confirm', 'confirm'),
+        action('Back or close', 'cancel'),
+        action('Hold to run', 'run'),
+        pad ? row('Move', 'Left stick') : null,
+        action('Move up', 'up'),
+        action('Move down', 'down'),
+        action('Move left', 'left'),
+        action('Move right', 'right'),
+        action('Previous tab', 'tabPrev'),
+        action('Next tab', 'tabNext'),
+        action('Page up', 'pageUp'),
+        action('Page down', 'pageDown'),
+      );
+    };
+    const devices = tabs({
+      label: 'Controls',
+      value: touchInUse(kit) ? 'touch' : kit.input.lastDevice(),
+      tabs: [
+        { id: 'keyboard', label: 'Keyboard', render: () => bindings(false) },
+        { id: 'gamepad', label: 'Gamepad', render: () => bindings(true) },
+        {
+          id: 'touch',
+          label: 'Touch',
+          render: () =>
+            h(
+              'dl',
+              { class: 'kr-control-list' },
+              row('Open menu', '☰'),
+              row('Talk or confirm', 'A'),
+              row('Back or cancel', 'B'),
+              row('Move', 'Drag the stick'),
+              row('Switch between walking and running', 'Tap Run'),
+              row('Choose an option', 'Tap it'),
+            ),
+        },
+      ],
+    });
+    show('Controls', devices, mainView);
+  };
+
   /** The type chart (UX1): attack types down the side, defending types across, as symbols. */
   const typeChartView = () => {
     const types = TYPE_IDS;
@@ -633,6 +698,7 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
         '#6b7a8c',
         optionsView,
       ),
+      tile('controls', 'Controls', 'Keyboard, gamepad, touch', MENU_ICONS.controls, '#267477', controlsView),
       ...(deps.extras?.() ?? []).map((x) =>
         tile(x.id, x.label, 'Open', MENU_ICONS.star, '#c2367a', () => {
           close();
@@ -694,7 +760,25 @@ export function createSliceHud(deps: MenuDeps): SliceHud {
       null,
       tiles[0],
     );
-    dialog?.el.classList.add('kr-slice-dialog--menu');
+    if (!dialog) return;
+    dialog.el.classList.add('kr-slice-dialog--menu');
+    // Blur once per opening. A quarter-size frame needs only 1.5px of blur for the same 6px softness.
+    const backdrop = h('canvas', { class: 'kr-slice-backdrop', 'aria-hidden': 'true' });
+    dialog.el.prepend(backdrop);
+    deps.nextWorldFrame((world) => {
+      if (!backdrop.isConnected) return;
+      backdrop.width = Math.ceil(world.width / 4);
+      backdrop.height = Math.ceil(world.height / 4);
+      const ctx = backdrop.getContext('2d');
+      if (!ctx) return;
+      if ('filter' in ctx) ctx.filter = 'blur(1.5px)';
+      else backdrop.style.filter = 'blur(6px)';
+      ctx.drawImage(world, 0, 0, backdrop.width, backdrop.height);
+      // Match the shade behind the dialog, including the kit's high-contrast setting.
+      ctx.filter = 'none';
+      ctx.fillStyle = `rgba(27,23,18,${0.35 * (kit.look().highContrast ? 0.92 : 0.72 * 0.7)})`;
+      ctx.fillRect(0, 0, backdrop.width, backdrop.height);
+    });
   }
 
   /** The Quests tile's summary: how many are under way, or the current step of the first. */
