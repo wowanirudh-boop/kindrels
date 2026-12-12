@@ -548,6 +548,8 @@ export function buildNpcTeam(authoredTrainer: TrainerDef, ctx: ScalingCtx, deps:
   const aiTier = npcAiTierOf(trainer, ctx);
   const kit = kitTierFor(trainer.role, ctx.k, ctx.difficulty);
   const masterPlan = ctx.difficulty === 'master' && trainer.plan !== undefined;
+  const levelMoves = masterPlan ? trainer.plan?.masterLevelMoves : undefined;
+  const keys = levelMoves ?? trainer.plan?.keyMoves ?? [];
   const regionId = trainer.regionId === 'global' ? ctx.regionId : trainer.regionId;
   if (regionId === undefined) throw new NpcTeamError(`trainer "${trainer.id}" needs ctx.regionId`);
   if (trainer.team.members.length === 0) throw new NpcTeamError(`trainer "${trainer.id}" has no team`);
@@ -619,7 +621,6 @@ export function buildNpcTeam(authoredTrainer: TrainerDef, ctx: ScalingCtx, deps:
     );
     const authored = kit >= KIT_UNLOCK.authoredMoves && m.moves !== undefined && m.moves.length > 0;
     const kitMoves = npcMoves(m, form.id, level, kit, moveset, form, db.moves);
-    const keys = trainer.plan?.keyMoves ?? [];
     const win = trainer.plan?.winCondition;
     const isWin = !win || win.length === 0 || win.includes(m.familyId);
     const planned =
@@ -628,7 +629,7 @@ export function buildNpcTeam(authoredTrainer: TrainerDef, ctx: ScalingCtx, deps:
         : planKitMoves(kitMoves, form, level, keys, db.moves, isWin);
     // Owner decision v0.76: Hard and Master train one or two attacks ahead (none on Casual, Normal).
     const ahead =
-      kit >= KIT_UNLOCK.trainedAhead
+      !levelMoves && kit >= KIT_UNLOCK.trainedAhead
         ? trainedAheadKit(planned, form, level, trainedAheadMoves(ctx.difficulty), db.moves, new Set(keys))
         : planned;
     k = equip(k, ahead);

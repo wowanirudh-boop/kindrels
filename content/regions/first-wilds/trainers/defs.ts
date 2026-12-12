@@ -120,6 +120,7 @@ export interface PlanRow {
   lead?: string;
   win?: readonly string[];
   keys?: readonly string[];
+  masterLevelMoves?: readonly string[];
   setup?: number;
   switch?: PlanSwitchRule;
   calls?: readonly string[];
@@ -132,6 +133,7 @@ export function planOf(p: PlanRow): TrainerPlan {
     ...(p.lead !== undefined ? { lead: p.lead as FamilyId } : {}),
     ...(p.win ? { winCondition: p.win.map((f) => f as FamilyId) } : {}),
     ...(p.keys ? { keyMoves: p.keys.map((m) => m as MoveId) } : {}),
+    ...(p.masterLevelMoves ? { masterLevelMoves: p.masterLevelMoves.map((m) => m as MoveId) } : {}),
     ...(p.setup !== undefined ? { setupStages: p.setup } : {}),
     ...(p.switch !== undefined ? { switchRule: p.switch } : {}),
     ...(p.calls ? { keyCalls: p.calls.map((c) => c as CallId) } : {}),

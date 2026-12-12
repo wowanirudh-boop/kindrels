@@ -26,6 +26,37 @@ const build = (def: TrainerDef, difficulty: 'hard' | 'master') =>
   buildNpcTeam(def, { k: 3, band: bandFor(3), difficulty, saveSeed: 4 }, { db: CONTENT });
 
 describe('Master escalates the plan (LEADERS-CORE, fix 4a)', () => {
+  it('Seren keeps her pivot team without forcing four guards on Master', () => {
+    const pack = regionPacks().get('first-wilds');
+    const def = pack?.trainers.find((t) => t.id === pack.championId);
+    if (!def?.plan) throw new Error('missing First Wilds champion');
+    const { masterLevelMoves, ...plan } = def.plan;
+    expect(masterLevelMoves).toEqual(plan.keyMoves?.filter((id) => id !== 'hold-fast'));
+    const team = (trainer: TrainerDef, difficulty: 'casual' | 'normal' | 'hard' | 'master') =>
+      buildNpcTeam(trainer, { k: 7, difficulty, saveSeed: 20261212 }, { db: CONTENT });
+    const original = { ...def, plan };
+    for (const d of ['casual', 'normal', 'hard'] as const) expect(team(def, d)).toEqual(team(original, d));
+    const master = team(def, 'master');
+    const before = team(original, 'master');
+    const roster = (t: typeof master) => t.kindrels.map((k) => [k.formId, k.level, k.heldItem]);
+    expect(roster(master)).toEqual(roster(before));
+    expect(master.kindrels).toHaveLength(8);
+    expect(master.cpBonus).toBeUndefined();
+    expect(master.items).toEqual({});
+    expect(master.callIds).toEqual(npcCallIds(master.kitTier, def.format, CONTENT.calls));
+    const moves = master.kindrels.flatMap((k) => k.loadout.moves);
+    expect(moves).not.toContain('hold-fast');
+    expect(moves).toContain('shard-scatter');
+    expect(moves).toContain('regal-poise');
+    for (const k of master.kindrels) {
+      const learned = CONTENT.forms
+        .get(k.formId)
+        ?.learnset.filter((m) => m.level <= k.level)
+        .map((m) => m.moveId);
+      for (const id of k.loadout.moves) if (id) expect(learned).toContain(id);
+    }
+  });
+
   it('honours authored held items and ordinary CP and Call rules for a planned trainer', () => {
     const def = councillor();
     const master = build(def, 'master');
