@@ -893,6 +893,8 @@ export function startPlay(game: Phaser.Game, g: SliceGame, o: PlayOptions = {}):
       systems = s;
       hud = createSliceHud({
         game: g,
+        // Read the finished frame before WebGL clears its drawing buffer.
+        nextWorldFrame: (draw) => game.events.once('postrender', () => draw(game.canvas)),
         busy: () => s.busy() || inBattle || waking,
         save: () => saveNow(),
         extras: () => storyPlay.menuExtras(),
