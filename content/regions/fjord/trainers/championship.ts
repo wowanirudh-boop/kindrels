@@ -100,7 +100,7 @@ export const FJORD_CHAMPION: TrainerDef = withDifficulties(
     },
     members: [
       mk('kizzgrub', { moves: ['numbing-pulse', 'arc-lance', 'canopy-beam', 'hold-fast'] }),
-      mk('kerafrill', { moves: ['venom-dose', 'blight-pulse', 'corroding-claw', 'steady-breath'] }),
+      mk('kerafrill', { moves: ['venom-dose', 'breaker-slam', 'corroding-claw', 'steady-breath'] }),
       mk('kettoad', { moves: ['searing-brand', 'furnace-breath', 'crystal-ray', 'kindle'] }),
       mk('knotnymph', { moves: ['drowsy-pollen', 'timber-fall', 'husk-breaker', 'swarm-signal'] }),
       mk('kolskink', { moves: ['quicksand-trap', 'fault-line', 'crystal-ray', 'boulder-roll'] }),

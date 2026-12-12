@@ -128,7 +128,7 @@ export const STARWELL_CHAMPION: TrainerDef = applyDifficultyContent(
       archetype: 'callDriven',
       lead: 'jemscope',
       winCondition: ['jemscope', 'rusefist'],
-      keyMoves: ['star-alignment', 'iron-stance', 'radiant-mend', 'calm-focus'],
+      keyMoves: ['star-alignment', 'iron-stance', 'radiant-mend', 'calm-focus', 'thought-lance'],
       keyCalls: ['brace', 'rally', 'focus', 'disrupt'],
       switchRule: 'preserveWinCondition',
       counter:
