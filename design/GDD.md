@@ -1,6 +1,6 @@
 # Creature-Collecting RPG — Living Game Design Document
 
-**Version 0.88 — 12 December 2026 | Form abilities | Living source of truth**
+**Version 0.89 — 13 December 2026 | In-game controls guide | Living source of truth**
 
 This is the authoritative working design record for **Kindrels: Eight Horizons**, a creature-collecting RPG. It is separate from the medieval RTS project. It consolidates the owner's original sixteen ideas and the assistant's design refinements from 6 December 2026. It is not yet an implementation-ready specification. (History: the earlier working names "Lumari" and "Wildbound" are superseded by the title "Kindrels: Eight Horizons"; section 26, v0.52–v0.55.)
 
@@ -385,6 +385,8 @@ Candidate trainer commands using limited separate Command Points: Analyse (revea
 
 ## 19. Trainer progression
 
+**OWNER DECISION — APPROVED (v0.89, 2026-12-13).** Add a Controls section to the in-world menu. Keep the existing bindings, including Esc or M to open the menu and Enter to interact or confirm.
+
 **PROPOSAL:** Progress through accomplishments instead of repetitive creature XP: gyms (competitive mastery), discovery (research), custom combos (combat), raising/evolving (training), championships (reputation), regional expeditions (rank), hidden habitats (exploration), defeating stronger opponents (tactical). Avoid making every accomplishment a distinct grindable currency. OPEN: trainer rank, class mastery, unlock tree, achievements, thresholds and catch-up for new regional creatures.
 
 **REQUIREMENT — APPROVED (v0.37):** Trainer progression is accomplishment-based, rather than conventional repetitive XP-based leveling. Meaningful achievements across gym victories, creature discovery, custom combinations, training and evolution, championships, regional completion, hidden habitat discovery and challenging battles contribute to trainer abilities, class specializations and trainer rank. Avoid separate grindable currencies for each progression area. Exact rank structure, achievement thresholds, unlocks and class mastery mapping remain open.
@@ -659,6 +661,7 @@ Working name Lumari was flagged because a previously announced creature game by 
 | 2026-12-12 | 0.86 | Approved cloud saves for continuing a journey across devices without manual file transfers (§23). |
 | 2026-12-12 | 0.87 | Chose Google sign-in and Cloudflare R2 for the free 100-player cloud save trial (§23). |
 | 2026-12-12 | 0.88 | Approved form abilities and Dragon move compatibility (§12). |
+| 2026-12-13 | 0.89 | Added Controls to the in-world menu and retained existing bindings (§19). |
 | 2026-12-12 | 0.84 | Reaffirmed fair AI at every difficulty (§20) and requested a more melodic, less abrasive original score. |
 | 2026-12-11 | 0.82 | Enforced R09 light-beam capture in battle animations and dialogue: the capture orb remains on the player's side and projects a sustained beam + resonance rings onto the target (drawing a light mote back on catch), removing all orb-throwing animations and "throw" wording (section 22). | Owner decision |
 | 2026-12-11 | 0.81 | Currency renamed from marks to Coins and removed from the pause menu card (section 19); wild escape raised to `>=` speed or `75% + 25%/try` and capture odds softened (`HP_WEIGHT 0.55`, `STAMINA_WEIGHT 0.15`, `LOW_HP_MUL 1.6` at `<=30%`); live battles skip the post-run/post-win `Continue` summary card; Map redesigned in MVP style with WoW-style active quest markers; world Menu button restyled (section 22). | Owner decision |
