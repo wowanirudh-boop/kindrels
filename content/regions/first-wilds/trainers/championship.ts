@@ -73,6 +73,14 @@ export const FIRST_WILDS_COUNCIL: readonly PlacedTrainer[] = [
   }),
 ];
 
+const serenKeys = [
+  'regal-poise',
+  'hold-fast',
+  'purge-draught',
+  'bulwark-plating',
+  'favouring-wind',
+  'shard-scatter',
+];
 export const FIRST_WILDS_CHAMPION: PlacedTrainer = row({
   id: 'seren',
   name: 'Seren Ashgrove',
@@ -90,7 +98,9 @@ export const FIRST_WILDS_CHAMPION: PlacedTrainer = row({
     archetype: 'pivot',
     lead: 'oozeskip',
     win: ['rheokit'],
-    keys: ['regal-poise', 'hold-fast', 'purge-draught', 'bulwark-plating', 'favouring-wind', 'shard-scatter'],
+    keys: serenKeys,
+    // Four repeated guards crowded out the opening hazards and made the pivot team stall on Master.
+    masterLevelMoves: serenKeys.filter((id) => id !== 'hold-fast'),
     switch: 'pivot',
     calls: ['withdraw', 'brace', 'recover'],
     counter: 'Do not chase her switches: lay hazards so every pivot pays, and answer the sweeper early.',

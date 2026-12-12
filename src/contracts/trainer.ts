@@ -145,6 +145,8 @@ export interface TrainerPlan {
    * them in the team's `moves`.
    */
   keyMoves?: MoveId[];
+  /** Master kit built at the member's actual level, with these priorities and no trained-ahead attacks. */
+  masterLevelMoves?: MoveId[];
   /** Stat stages the win condition gathers before it attacks (default 2). */
   setupStages?: number;
   /** When it switches by choice (default 'threatened'). */
