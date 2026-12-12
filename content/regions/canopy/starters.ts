@@ -8,7 +8,7 @@ export const STARTERS = {
     'tuskpup',
     'oakshoot',
     'nebulit',
-    'noxfuzz',
+    'mazemite',
     'nacrab',
     'oozeskip',
     'mittenfold',

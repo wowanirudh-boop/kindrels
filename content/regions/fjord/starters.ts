@@ -9,7 +9,7 @@ export const STARTERS = {
     'kandlit',
     'knotnymph',
     'kvalfin',
-    'kirkskate',
+    'lithgaze',
     'kalfrost',
     'logcub',
     'lockcalf',

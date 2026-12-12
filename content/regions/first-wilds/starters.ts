@@ -12,6 +12,6 @@ export const STARTERS = {
     'arcfledge',
     'wakefoal',
     'ebbpinch',
-    'eeriefoal',
+    'vanacurl',
   ],
 } as const;

@@ -8,10 +8,10 @@ export const STARTERS = {
     'tongpinch',
     'tektibun',
     'sparkflue',
-    'tombfry',
+    'sootflit',
     'shoalgill',
     'tarnewtle',
     'tinsbill',
-    'tanglewisp',
+    'sablepinch',
   ],
 } as const;

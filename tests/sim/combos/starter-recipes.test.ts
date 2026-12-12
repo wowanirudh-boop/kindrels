@@ -42,8 +42,8 @@ describe('early recipes for the regional starters', () => {
     p.starters.choices.map((f) => [p.id, f] as const),
   );
 
-  it('covers all 24 regional starters', () => {
-    expect(starters).toHaveLength(24);
+  it('covers all 80 regional starters', () => {
+    expect(starters).toHaveLength(80);
   });
 
   for (const [region, formId] of starters)
