@@ -59,6 +59,7 @@ type W = { side: SideId; slot: number; uid: KindrelUid };
 
 /** Every event kind the log knows (the coverage test lists the engine's kinds against it). */
 export const DESCRIBED_KINDS = [
+  'ability',
   'battleStart',
   'turnStart',
   'switchIn',
@@ -129,6 +130,8 @@ export function describeEvent(e: BattleEvent, ctx: DescribeContext): string[] {
   const sideWord = (s: SideId) => (s === 0 ? bt('side.you') : bt('side.foe'));
   const sideName = (s: SideId) => (s === 0 ? bt('side.youName') : bt('side.foeName'));
   switch (e.kind) {
+    case 'ability':
+      return [`${name} · ${e.ability}`];
     case 'battleStart':
       return battleOpening(ctx);
     case 'switchIn':

@@ -213,7 +213,7 @@ const UPDRAFT = hall({
       }),
       kitted('folihop', ['talon-dive', 'eerie-whisper', 'steady-breath', 'swoop']),
       kitted('nettlepuff', ['gale-slice', 'blight-pulse', 'favouring-wind', 'quick-step']),
-      kitted('nimbdip', ['favouring-wind', 'vortex-lance', 'undertow', 'talon-dive']),
+      kitted('nimbdip', ['favouring-wind', 'breeze-cut', 'undertow', 'talon-dive']),
       kitted('peachflit', ['vortex-lance', 'talon-dive', 'jolt-dash', 'breeze-cut']),
       kitted('uplume', ['vortex-lance', 'drone-wave', 'quick-step', 'favouring-wind']),
       kitted('plasmeda', ['numbing-pulse', 'arc-lance', 'jolt-dash', 'hold-fast']),

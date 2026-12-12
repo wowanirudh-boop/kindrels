@@ -36,6 +36,8 @@ function estimated(ctx: Ctx, f: PublicKindrelView, rosterIndex: number): OwnKind
     uid: f.uid,
     formId: f.formId,
     ...(f.ability && { ability: f.ability }),
+    ...(f.abilityUsed && { abilityUsed: true }),
+    ...(f.exhausted && { exhausted: true }),
     level: f.level,
     types: f.types,
     stats,

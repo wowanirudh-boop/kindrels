@@ -49,6 +49,7 @@ import { restrictSetup } from '../features/restrictions';
 import { type FeatureEvent, FeatureRuntime, type PlannedTurn } from '../features/runtime';
 import { initField } from '../field/state';
 import { effectiveness } from '../types/effectiveness';
+import { Abilities } from './abilities';
 import {
   BURN_FROSTBITE_MUL,
   CRIT_CHANCE,
@@ -146,6 +147,7 @@ class CoreBattle {
   private readonly commandLog: [TurnCommand, TurnCommand][] = [];
   private readonly replacementLog: ReplacementLogEntry[] = [];
   private readonly streams: { order: Rng; hit: Rng; crit: Rng; roll: Rng; target: Rng };
+  private readonly abilities: Abilities;
   private readonly effects: EffectRuntime;
   private readonly features: FeatureRuntime;
   private readonly registry: EffectRegistry;
@@ -200,6 +202,7 @@ class CoreBattle {
       registry,
       root.fork('effect'),
     );
+    this.abilities = new Abilities(this.state, this.effects, (e) => this.emit(e));
     this.features = new FeatureRuntime(
       {
         state: this.state,
@@ -340,13 +343,17 @@ class CoreBattle {
           );
         ks.guardChain = 0;
         ks.stages = zeroStages();
+        this.abilities.trigger(ks, 'leave');
         this.emit({ kind: 'switchOut', who: this.who(ks) });
         this.effects.onLeave(ks);
         this.state.sides[e.side].switches++;
         this.sendIn(e.side, e.slot, a.rosterIndex, 'switch');
         this.facePairs();
         const incoming = activeAt(this.state, e.side, e.slot);
-        if (incoming && isAble(incoming)) this.features.onSwitchIn(incoming);
+        if (incoming && isAble(incoming)) {
+          this.abilities.trigger(ks, 'relay', incoming);
+          this.features.onSwitchIn(incoming);
+        }
         return;
       }
       case 'rest':
@@ -354,6 +361,7 @@ class CoreBattle {
         ks.restedTurn = this.state.turn;
         this.acted(ks);
         this.emit({ kind: 'rest', who: this.who(ks) });
+        this.abilities.trigger(ks, 'rest');
         return;
       case 'strain': {
         if (!this.effects.canAct(ks)) return;
@@ -488,6 +496,8 @@ class CoreBattle {
       }
     }
     if (effects.length > 0) this.effects.applyMoveEffects(ks, def, effects, landed, plan.side, noKindrel);
+    if (landed.length && def.tags.includes('heal')) this.abilities.trigger(ks, 'healed');
+    if (landed.length && def.id === 'hollowing-gaze') this.abilities.trigger(ks, 'gaze');
     if (coop !== 1) this.features.coopDone(ks, landed[0]?.target ?? null);
   }
 
@@ -567,6 +577,7 @@ class CoreBattle {
   private notBlocked(user: KindrelState, target: KindrelState, move: MoveDef | null): boolean {
     const cause = this.effects.blockOf(user, target, move);
     if (cause === null) return true;
+    if (cause === 'guarding' && user.side !== target.side) this.abilities.trigger(target, 'braced');
     this.emit({ kind: 'blocked', who: this.who(user), target: this.who(target), cause });
     return false;
   }
@@ -588,6 +599,7 @@ class CoreBattle {
     const den = 100 * (n >= 0 ? 3 : 3 - n) * wd;
     if (this.streams.hit.chance(Math.min(num, den), den)) return true;
     this.emit({ kind: 'miss', who: this.who(user), target: this.who(target) });
+    if (user.side !== target.side) this.abilities.trigger(target, 'miss', user);
     return false;
   }
 
@@ -599,6 +611,7 @@ class CoreBattle {
     if (!spec.sure && !this.accuracyHits(user, target, spec.accuracy, spec.type, spec.move)) return null;
     const eff = effectiveness(this.data.typeChart, spec.type, target.k.types, target.k.ability);
     if (eff === 0) {
+      if (target.k.ability === 'Levitate' && spec.type === 'terra') this.abilities.announce(target);
       this.emit({ kind: 'immune', who, target: tWho });
       return null;
     }
@@ -611,8 +624,10 @@ class CoreBattle {
     const mods = this.effects.hitMods(user, target, spec.type, spec.category);
     const defence = physical ? target.k.stats.def : target.k.stats.spd;
     const attack = physical ? user.k.stats.atk : user.k.stats.spa;
-    const featureMul =
-      this.features.damageMul(user, target) * abilityMultiplier(user.k, target.k, spec.type, physical, eff);
+    const passive = abilityMultiplier(user.k, target.k, spec.type, physical, eff, target.exhausted, (side) =>
+      this.abilities.announce(side === 'user' ? user : target),
+    );
+    const featureMul = this.features.damageMul(user, target) * passive * this.abilities.shield(target, eff);
     const damage = computeDamage({
       power: spec.power,
       category: spec.category,
@@ -650,6 +665,7 @@ class CoreBattle {
       effectiveness: eff,
       crit,
     });
+    if (applied > 0) this.abilities.hit(user, target, spec.type, physical, eff, spec.move);
     if (target.k.hp === 0) this.faint(target, user);
     else this.features.onHit(target, spec.move, user);
     // Contact retaliation from the target's talents or held item (track T13b).
@@ -665,6 +681,9 @@ class CoreBattle {
     for (const side of state.sides) {
       for (const ks of side.roster) {
         if (!isAble(ks)) continue;
+        if (side.active.includes(ks.rosterIndex)) {
+          this.abilities.end(ks);
+        }
         // Talents adjust regeneration.
         const base = regenAmount(this.regenCase(side, ks));
         const regen = base > 0 && hasPassives(ks) ? staminaRegenOf(this.registry, ks, base) : base;
@@ -835,11 +854,13 @@ class CoreBattle {
       reason,
     });
     this.effects.onEnter(ks);
+    if (isAble(ks)) this.abilities.enter(ks, reason);
   }
 
   private faint(ks: KindrelState, by: KindrelState | null): void {
     this.emit({ kind: 'faint', who: this.who(ks) });
     if (by && by.side !== ks.side) {
+      this.abilities.trigger(by, 'ko');
       by.kos++;
       by.koUids.push(ks.k.uid);
     }
@@ -952,6 +973,10 @@ class CoreBattle {
 
   private emit(e: OutEvent): void {
     this.events.push(e);
+    if (e.kind === 'exhausted') {
+      const k = activeAt(this.state, e.who.side, e.who.slot);
+      if (k?.k.uid === e.who.uid) this.abilities.trigger(k, 'empty');
+    }
   }
 
   private view(side: SideId): SideView {
@@ -996,6 +1021,7 @@ class CoreBattle {
         case 'battleEnd':
         case 'switchOut':
         case 'faint':
+        case 'ability':
         case 'move':
         case 'combo':
         case 'call':
@@ -1071,7 +1097,7 @@ function initSide(setup: BattleSetup, side: SideId, activePerSide: number): Side
         rosterIndex,
         k,
         stages: zeroStages(),
-        exhausted: k.stamina === 0,
+        exhausted: k.exhausted || k.stamina === 0,
         guardChain: 0,
         healUses: 0,
         revealedMoves: [],

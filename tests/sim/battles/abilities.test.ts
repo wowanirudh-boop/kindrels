@@ -2,7 +2,12 @@ import { expect, it } from 'vitest';
 import { CONTENT } from '../../../content';
 import { formId as form, moveId as move } from '../../../src/contracts/ids';
 import { simulateBattle } from '../../../src/engine/battle/core';
-import { ABILITY_TEXT, abilityMultiplier, abilityOf } from '../../../src/engine/progression/ability';
+import {
+  ABILITY_TEXT,
+  abilityMultiplier,
+  abilityOf,
+  reactionFor,
+} from '../../../src/engine/progression/ability';
 import { encodeKindrel, loadKindrel } from '../../../src/engine/progression/kindrel/codec';
 import { createKindrel, toBattleKindrel } from '../../../src/engine/progression/kindrel/create';
 import { testCapture, uid } from '../../../src/engine/progression/kindrel/lifecycle.fixture';
@@ -18,6 +23,49 @@ it('assigns a documented ability to every form and reserves Levitate for winged 
     expect(ability === 'Levitate', f.id).toBe(f.types.includes('dragon') && f.anatomy.includes('wings'));
   }
   expect(used).toEqual(new Set(Object.keys(ABILITY_TEXT)));
+});
+
+it('gives each grounded legendary final its own signature and every attack trigger a natural move', () => {
+  const forms = [...CONTENT.forms.values()];
+  const missing = [];
+  for (const f of forms) {
+    const ability = abilityOf(f);
+    if (f.legendary && f.final && ability !== 'Levitate')
+      expect(
+        forms.filter((other) => abilityOf(other) === ability),
+        ability,
+      ).toEqual([f]);
+    const when = reactionFor(ability)?.[0];
+    if (!when) continue;
+    const type =
+      when === 'stormHit'
+        ? 'electric'
+        : when === 'galeHit'
+          ? 'water'
+          : when === 'groveHit'
+            ? 'terra'
+            : undefined;
+    if (
+      !type &&
+      !when.startsWith('deal ') &&
+      !when.startsWith('tag ') &&
+      when !== 'physical' &&
+      when !== 'special'
+    )
+      continue;
+    const possible = f.learnset.some(({ moveId }) => {
+      const m = CONTENT.moves.get(moveId);
+      return (
+        m &&
+        m.power > 0 &&
+        (type
+          ? m.type === type
+          : when === m.category || when === `deal ${m.type}` || m.tags.some((t) => when === `tag ${t}`))
+      );
+    });
+    if (!possible) missing.push([f.id, ability, when]);
+  }
+  expect(missing).toEqual([]);
 });
 
 it('keeps a saved Terra move and its mastery in the library but excludes it from a winged battle loadout', () => {
@@ -65,9 +113,9 @@ it('uses only the relevant attack, status, speed, stamina and HP conditions', ()
   expect(abilityMultiplier({ ...a, ability: 'Undertow Grip' }, { ...b, stamina: 0 }, 'fire', true, 1)).toBe(
     1.1,
   );
-  expect(abilityMultiplier({ ...a, ability: 'Second Wind', types: ['fire'] }, b, 'fire', true, 1)).toBe(1.1);
+  expect(abilityMultiplier({ ...a, ability: 'True Colours', types: ['fire'] }, b, 'fire', true, 1)).toBe(1.1);
   expect(abilityMultiplier(a, { ...b, ability: 'Shell Lock' }, 'fire', true, 1)).toBe(0.9);
-  expect(abilityMultiplier(a, { ...b, ability: 'Deep Roots' }, 'fire', false, 1)).toBe(0.9);
+  expect(abilityMultiplier(a, { ...b, ability: 'Root Shelter' }, 'fire', false, 1)).toBe(0.9);
   expect(abilityMultiplier(a, { ...b, ability: 'Veil', status: 'sleep' }, 'fire', false, 1)).toBe(0.9);
   expect(abilityMultiplier(a, { ...b, ability: 'Stonehide' }, 'fire', true, 2)).toBe(0.9);
   expect(abilityMultiplier(a, { ...b, ability: 'Stonehide' }, 'fire', true, 1)).toBe(1);

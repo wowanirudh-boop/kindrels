@@ -207,7 +207,7 @@ export const NIGHTWATCH_MASTER: TrainerDef = applyDifficultyContent(
       archetype: 'stall',
       lead: 'hurlbur',
       winCondition: ['gloamray', 'cloakit'],
-      keyMoves: ['drowsy-pollen', 'lingering-dread', 'fade-out', 'steady-breath'],
+      keyMoves: ['drowsy-pollen', 'lingering-dread', 'wisp-bolt', 'steady-breath'],
       keyCombos: ['sleepers-bramble'],
       switchRule: 'threatened',
       counter:
