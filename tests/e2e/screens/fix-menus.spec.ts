@@ -66,6 +66,67 @@ async function shot(page: Page, info: TestInfo, name: string): Promise<void> {
   });
 }
 
+test('Controls explains menu and confirm without changing either binding', async ({ page }, info) => {
+  const errors = await startGame(page);
+  const touch = info.project.name !== 'desktop';
+  if (touch) await page.locator('.kr-touch__menu').tap();
+  else await key(page, 'Escape');
+  const tile = page.locator('[data-slice="controls"]');
+  if (touch) await tile.tap();
+  else {
+    await tile.focus();
+    await key(page, 'Enter');
+  }
+  const dialog = page.getByRole('dialog', { name: 'Controls' });
+  const tab = (name: string) => dialog.getByRole('tab', { name });
+  const keys = (label: string) => dialog.locator('dt', { hasText: label }).locator('..').locator('kbd');
+  await expect(tab(touch ? 'Touch' : 'Keyboard')).toHaveAttribute('aria-selected', 'true');
+  await shot(page, info, 'controls');
+  if (touch) {
+    await expect(keys('Move')).toHaveText('Drag the stick');
+    await tab('Keyboard').tap();
+  }
+  await expect(keys('Open menu')).toHaveText(['Esc', 'M']);
+  await expect(keys('Talk or confirm')).toHaveText(['Enter', 'Space', 'Z']);
+  await key(page, 'KeyE');
+  await expect(keys('Open menu')).toHaveText('Start');
+  await expect(keys('Talk or confirm')).toHaveText('A');
+  const last = dialog.locator('dt', { hasText: 'Page down' }).locator('..');
+  for (let i = 0; i < 15 && !(await last.evaluate((el) => el === document.activeElement)); i++) {
+    await key(page, 'ArrowDown');
+  }
+  await expect(last).toBeFocused();
+  await expect(last).toBeInViewport({ ratio: 1 });
+  await key(page, 'Escape');
+  await expect(tile).toBeAttached();
+  await key(page, 'Escape');
+  expect(await menuOpen(page)).toBe(false);
+  expect(errors).toEqual([]);
+});
+
+test('closed menus are released without switching input devices', async ({ page }) => {
+  await installPad(page);
+  const errors = await startGame(page);
+  const session = await page.context().newCDPSession(page);
+  const menu = page.locator('.kr-slice-menu');
+  await key(page, 'KeyM');
+  const closed = await menu.evaluateHandle((el) => new WeakRef(el));
+  await key(page, 'Escape');
+  await expect(menu).toHaveCount(0);
+  await session.send('HeapProfiler.collectGarbage');
+  expect(await closed.evaluate((ref) => ref.deref() === undefined)).toBe(true);
+  await session.detach();
+
+  await key(page, 'KeyM');
+  const hint = menu.locator('.kr-keyhint').first();
+  await expect(hint).toHaveAttribute('data-device', 'keyboard');
+  await padPress(page, PAD.right);
+  await expect(hint).toHaveAttribute('data-device', 'gamepad');
+  await key(page, 'ArrowLeft');
+  await expect(hint).toHaveAttribute('data-device', 'keyboard');
+  expect(errors).toEqual([]);
+});
+
 test('1. menu: the focus shows at once; a quick second Escape does not reopen it; M does', async ({
   page,
 }, info) => {

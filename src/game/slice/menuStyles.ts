@@ -18,6 +18,9 @@ export const MENU_ICONS = {
   catalog: stroke('M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6'),
   map: stroke('M3 6l6-2l6 2l6-2v14l-6 2l-6-2l-6 2zM9 4v14M15 6v14'),
   options: stroke('M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4'),
+  controls: stroke(
+    'M7 6h10q3 0 4 6l1 5q0 4-4 1l-3-3H9l-3 3q-4 3-4-1l1-5q1-6 4-6zM6 11h4M8 9v4M15 12h.1M18 10h.1',
+  ),
   save: stroke('M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6'),
   chart: stroke('M4 4h16v16H4zM4 10h16M4 15h16M10 4v16M15 4v16'),
   door: stroke('M6 21V4h10v17M4 21h16M13 12h.01M16 4l3 2v15'),
@@ -34,7 +37,8 @@ export const SLICE_MENU_CSS = `
 .kr-slice-dialog{width:min(94vw,${dp(640)})}
 .kr-slice-dialog--wide{width:min(98vw,${dp(1040)})}
 .kr-slice-dialog--wide .kr-chart__wrap{max-height:min(66vh,${dp(600)})}
-.kr-slice-dialog--menu{width:min(96vw,${dp(940)});background:rgba(244,239,230,.94);backdrop-filter:blur(6px)}
+.kr-slice-dialog--menu{width:min(96vw,${dp(940)});background:#f4efe6;isolation:isolate}
+.kr-slice-backdrop{position:absolute;left:50%;top:50%;width:100vw;height:100vh;object-fit:cover;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;opacity:.06}
 .kr-scrim:has(.kr-slice-dialog--menu) .kr-scrim__shade{background:rgba(27,23,18,.35)}
 .kr-slice-menu__cols{display:grid;gap:${dp(14)};grid-template-columns:minmax(${dp(250)},1fr) 2fr;align-items:start}
 @media (max-width:720px){.kr-slice-menu__cols{grid-template-columns:1fr}}
@@ -85,6 +89,10 @@ export const SLICE_MENU_CSS = `
 .kr-slice-tile__sub{font-size:var(--kr-fs-s);font-weight:600;color:var(--kr-ink-soft)}
 .kr-slice-tile:hover,.kr-slice-tile[data-kr-ring],.kr-slice-tile:focus-visible{background:color-mix(in srgb,var(--tile,#ffd23f) 14%,#fffaf0);transform:translateY(${dp(-2)})}
 .kr-slice-list{display:flex;flex-direction:column;gap:${dp(8)}}
+.kr-control-list{margin:0}
+.kr-control-list>div{display:flex;align-items:center;justify-content:space-between;gap:${dp(8)};padding:${dp(6)} ${dp(4)};border-radius:${dp(6)};scroll-margin-block:${dp(6)}}
+.kr-control-list>div:nth-child(odd){background:var(--kr-paper-deep)}
+.kr-control-list dd{margin:0;display:flex;justify-content:flex-end;flex-wrap:wrap;gap:${dp(5)}}
 .kr-glossary{margin:0;max-height:min(64vh,${dp(560)});overflow:auto;padding-right:${dp(4)}}
 .kr-glossary dt{font-weight:700;margin-top:${dp(8)}}
 .kr-glossary dd{margin:${dp(2)} 0 0 0}

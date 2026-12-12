@@ -58,6 +58,11 @@ export function createKit(root: HTMLElement, input: WindowInput, viewport: Viewp
   };
   apply(viewport.get());
   const unsub: Unsubscribe = viewport.onChange(apply);
+  // Subscribe once per kit so the input service never keeps a closed dialog alive through its hints.
+  const offDevice = input.onDeviceChange(() => {
+    for (const hint of root.querySelectorAll('.kr-keyhint'))
+      hint.dispatchEvent(new Event('kr-device-change'));
+  });
   const onShared = (textScale: KitLook['textScale']) => {
     look = { ...look, textScale };
     apply(viewport.get());
@@ -77,6 +82,7 @@ export function createKit(root: HTMLElement, input: WindowInput, viewport: Viewp
     k: () => viewport.get().k,
     dispose: () => {
       unsub();
+      offDevice();
       liveKits.delete(onShared);
     },
   };
