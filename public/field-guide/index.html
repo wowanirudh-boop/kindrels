@@ -1,14 +1,414 @@
 ﻿<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kindrels Field Guide</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kindrels Field Guide</title>
 <style>
-:root{font-family:system-ui,sans-serif;color:#24383b;background:#f3f0e8}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer}header{background:linear-gradient(120deg,#19363c,#243240);color:#fff;padding:24px max(24px,calc((100% - 1500px)/2)) 0}header a{color:#d5ede7}h1{margin:14px 0 4px;font-size:clamp(2rem,4vw,3rem)}header p{color:#c4d5d4}.pills,.tabs,.filters,.types{display:flex;gap:8px;flex-wrap:wrap}.summary,.chip{display:inline-block;border-radius:99px;padding:5px 10px;font-size:.8rem;font-weight:700}.summary{background:#ffffff1c;margin-bottom:20px}.tabs button{border:0;background:transparent;color:#c4d5d4;padding:15px 20px;border-bottom:3px solid transparent}.tabs button.active{color:white;border-color:#f3ca79}main{max-width:1550px;margin:auto;padding:24px}.filterbox,.panel{background:#fff;border:1px solid #e3dfd5;border-radius:14px;padding:18px;box-shadow:0 2px 10px #22332b0a}.filters input,.filters select{border:1px solid #c8d1cd;border-radius:8px;padding:10px;min-width:155px;background:white}.filters input{flex:1;min-width:230px}.filters button,.plain{border:1px solid #b7c8c2;background:#fff;border-radius:8px;padding:9px 14px}.types{margin-top:14px}.typefilter{border:2px solid transparent;opacity:.65}.typefilter.selected{opacity:1;border-color:#1e3439;box-shadow:0 0 0 2px white inset}.count{margin:18px 2px;color:#56706b}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}.card{padding:0;text-align:left;overflow:hidden;background:white;border:1px solid #dedbd1;border-radius:14px;color:inherit;box-shadow:0 3px 12px #233a3310}.card:hover{transform:translateY(-2px);box-shadow:0 8px 20px #233a3320}.cardtop,.cardfoot{padding:12px;display:flex;justify-content:space-between;gap:4px}.cardtop span,.muted{color:#74817e}.art{background:#f8f2e4;aspect-ratio:1.16;display:grid;place-items:center}.art img{width:90%;height:90%;object-fit:contain}.cardbody{padding:10px 12px 0;min-height:40px}.legend{background:#e8d6a4;color:#654a16}.cardfoot{font-size:.83rem}.chip{margin:2px;text-transform:capitalize}dialog{border:0;border-radius:15px;padding:0;width:min(1000px,96vw);max-height:92vh;color:inherit;background:#f3f0e8;box-shadow:0 20px 80px #0006}dialog::backdrop{background:#102a30b8}.modalhead{position:sticky;top:0;z-index:2;background:#19363c;color:white;padding:14px 20px;display:flex;align-items:center;gap:8px}.modalhead h2{flex:1;margin:0;font-size:1.25rem}.modalhead button{background:#ffffff18;border:1px solid #ffffff55;color:white;border-radius:7px;padding:7px 12px}.modalbody{padding:18px;display:grid;gap:14px}.panel h3{margin:0 0 14px}.overview{display:flex;gap:24px;align-items:center}.overview img{width:min(260px,40%);background:#f8f2e4;border-radius:12px}.facts{display:grid;grid-template-columns:auto 1fr;gap:7px 15px}.facts dt{font-weight:700}.facts dd{margin:0}.stat{display:grid;grid-template-columns:100px 1fr 45px;align-items:center;gap:10px;margin:8px 0}.bar{background:#edf0eb;border-radius:20px;height:12px;overflow:hidden}.bar i{display:block;height:100%;background:#57a691}.evolutions{display:flex;gap:10px;flex-wrap:wrap}.evo{background:#f8f2e4;border:1px solid #e5dfd0;border-radius:10px;padding:10px;max-width:170px}.evo img{width:110px;display:block}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{text-align:left;padding:9px;border-bottom:1px solid #e7e9e4;vertical-align:top}th{color:#506a65}td small{display:block;color:#687c76;margin-top:4px}.matrix{width:auto;text-align:center}.matrix th,.matrix td{text-align:center;min-width:42px;padding:6px}.matrix th{font-size:.68rem}.matrix .strong{background:#c4e8cd}.matrix .weak{background:#f6cccc}.matrix .zero{background:#455358;color:white}.groups{display:flex;flex-wrap:wrap;gap:14px}.groups>div{min-width:130px}.note{font-size:.85rem;color:#6c7d78}@media(max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:650px){main{padding:12px}.grid{grid-template-columns:repeat(2,1fr);gap:8px}.overview{align-items:flex-start}.facts{font-size:.88rem}.modalhead{padding:10px}.modalbody{padding:10px}}@media(max-width:340px){.grid{grid-template-columns:1fr}}
-</style></head><body><header><a href="../">← Play Game</a><h1>Kindrels Field Guide</h1><p id="subtitle">Loading current game data…</p><div id="summary" class="pills"></div><nav class="tabs" aria-label="Guide sections"><button class="active" data-tab="kindrels">Kindrels</button><button data-tab="chart">Type chart</button></nav></header><main><section id="kindrels"><div class="filterbox"><div class="filters"><input id="search" type="search" placeholder="Search name, move or habitat" aria-label="Search name, move or habitat"><select id="region" aria-label="Region"><option value="">All regions</option></select><select id="stage" aria-label="Stage"><option value="">All stages</option><option value="final">Final forms</option><option value="notfinal">Not final</option><option value="1">Stage 1</option><option value="2">Stage 2</option><option value="3">Stage 3</option><option value="legendary">Legendary</option></select><select id="sort" aria-label="Sort"><option value="index">Index</option><option value="name">Name</option><option value="total">Total base stats</option><option value="hp">HP</option><option value="atk">Attack</option><option value="def">Defence</option><option value="spa">Sp. Attack</option><option value="spd">Sp. Defence</option><option value="spe">Speed</option></select><button id="clear">Clear</button></div><div id="typefilters" class="types" aria-label="Filter by type"></div></div><p id="count" class="count"></p><div id="grid" class="grid"></div></section><section id="chart" hidden></section></main><dialog id="dialog" aria-labelledby="dialogtitle"><div class="modalhead"><h2 id="dialogtitle"></h2><button id="prev" aria-label="Previous Kindrel">←</button><button id="next" aria-label="Next Kindrel">→</button><button id="close">Close</button></div><div id="detail" class="modalbody"></div></dialog>
+:root{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1f3236;background:#f3f0e8}
+*{box-sizing:border-box}
+body{margin:0}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{background:#1c3d46;color:#fff;padding:14px max(20px,calc((100% - 1140px)/2)) 0}
+.headtop{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header a{color:#cde7e2;font-size:.82rem;text-decoration:none}
+header a:hover{text-decoration:underline}
+h1{margin:2px 0 3px;font-size:1.55rem;letter-spacing:-.01em}
+header p{margin:0 0 10px;color:#c3d7d6;font-size:.84rem}
+.pills,.tabs,.filters,.types{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.summary{display:inline-block;border-radius:99px;padding:3px 10px;font-size:.74rem;font-weight:700;background:#ffffff1f;color:#eef7f6;margin-bottom:12px}
+.tabs{gap:4px}
+.tabs button{border:0;background:transparent;color:#cde0df;padding:9px 18px;font-size:.88rem;font-weight:600;border-radius:10px 10px 0 0;transition:background 120ms,color 120ms}
+.tabs button:hover{color:#fff;background:#ffffff14}
+.tabs button.active{background:#f3f0e8;color:#1c3d46;font-weight:700}
+main{max-width:1180px;margin:0 auto;padding:16px 20px 36px}
+.filterbox,.panel{background:#fff;border:1px solid #e2ded3;border-radius:12px;padding:14px;box-shadow:0 2px 8px #1e302c0d}
+.filters{gap:8px}
+.filters input,.filters select{border:1px solid #cfd6d3;border-radius:8px;padding:7px 10px;min-width:138px;background:#fff;font-size:.86rem;color:#1f3236}
+.filters input{flex:1;min-width:210px}
+.filters button,.plain{border:1px solid #c5d1cc;background:#fff;border-radius:8px;padding:7px 13px;font-size:.85rem;color:#1f3236}
+.filters button:hover{background:#f4f7f6}
+.types{margin-top:10px;gap:5px}
+.chip{display:inline-block;border-radius:99px;padding:2px 9px;font-size:.73rem;font-weight:700;line-height:1.45;text-transform:capitalize;white-space:nowrap}
+.typefilter{border:2px solid transparent;padding:3px 11px;font-size:.76rem;transition:opacity 120ms,transform 120ms,box-shadow 120ms}
+.typefilter:hover{transform:translateY(-1px)}
+.types.has-filter .typefilter{opacity:.38}
+.types.has-filter .typefilter.selected{opacity:1;border-color:#183036;box-shadow:0 0 0 2px #fff inset}
+.count{margin:12px 2px 10px;color:#5a706c;font-size:.82rem}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.card{padding:10px 11px 11px;text-align:left;background:#fff;border:1px solid #e2ded3;border-radius:12px;color:inherit;box-shadow:0 2px 8px #1e302c0a;display:flex;flex-direction:column;transition:transform 120ms,box-shadow 120ms,border-color 120ms}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 16px #1e302c18;border-color:#c6bfb0}
+.card.active{border-color:#1c3d46;box-shadow:0 0 0 2px #1c3d4633}
+.cardtop{display:flex;justify-content:space-between;align-items:baseline;gap:4px}
+.cardtop strong{font-size:.92rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cardtop span,.muted{color:#788582;font-size:.76rem;font-variant-numeric:tabular-nums;flex:none}
+.art{margin:7px 0 8px;height:108px;background:#f5f2ea;border-radius:9px;display:grid;place-items:center;padding:6px;overflow:hidden}
+.art img{max-width:100%;max-height:96px;width:auto;height:auto;object-fit:contain}
+.cardbody{display:flex;flex-wrap:wrap;gap:4px;min-height:24px;align-items:center}
+.legend{background:#f2e2aa;color:#6d5210}
+.cardfoot{margin-top:auto;padding-top:6px;display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:.76rem;color:#506460}
+.cardfoot strong{font-weight:600;color:#384d49}
+dialog{position:fixed;margin:0 0 0 auto;inset:0 0 0 auto;width:min(560px,100vw);height:100dvh;max-height:100dvh;max-width:100vw;border:0;border-left:1px solid #d5cfc2;border-radius:0;padding:0;color:inherit;background:#f3f0e8;box-shadow:-12px 0 40px #0a1a2048;overflow-y:auto}
+dialog::backdrop{background:#102a3060}
+.modalhead{position:sticky;top:0;z-index:2;background:#1c3d46;color:#fff;padding:12px 16px;display:flex;align-items:center;gap:6px}
+.modalhead h2{flex:1;margin:0;font-size:1.08rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.modalhead button{background:#ffffff1a;border:1px solid #ffffff45;color:#fff;border-radius:7px;padding:5px 10px;font-size:.84rem}
+.modalhead button:hover{background:#ffffff2e}
+.modalbody{padding:14px;display:grid;gap:12px}
+.panel h3{margin:0 0 10px;font-size:.95rem;color:#1c3d46}
+.overview{display:flex;gap:16px;align-items:flex-start}
+.overview img{width:136px;height:136px;flex:none;object-fit:contain;padding:8px;background:#f5f2ea;border-radius:10px}
+.overview-meta{min-width:0;flex:1}
+.overview-meta h2{margin:0 0 6px;font-size:1.2rem}
+.overview-chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:.82rem}
+.facts dt{font-weight:700;color:#4a5e5a}
+.facts dd{margin:0}
+.about{margin:0;font-size:.86rem;line-height:1.5;color:#2c4044}
+.stat{display:grid;grid-template-columns:86px 1fr 38px;align-items:center;gap:8px;margin:6px 0;font-size:.82rem}
+.stat strong{text-align:right;font-variant-numeric:tabular-nums}
+.bar{background:#e9ece7;border-radius:20px;height:10px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:20px}
+.evolutions{display:flex;gap:8px;flex-wrap:wrap}
+.evo{background:#f5f2ea;border:1px solid #e2dccd;border-radius:10px;padding:8px;width:128px;text-align:center;color:inherit;display:flex;flex-direction:column;align-items:center;gap:4px}
+.evo:hover{border-color:#1c3d46;background:#efeadd}
+.evo img{width:76px;height:76px;object-fit:contain;display:block}
+.evo strong{font-size:.82rem}
+.evo small{font-size:.72rem;color:#5a6e6a;line-height:1.3}
+.tablewrap{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:.8rem}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid #e7e9e4;vertical-align:top}
+th{color:#506a65;font-weight:700}
+td small{display:block;color:#687c76;margin-top:2px;font-size:.74rem;line-height:1.35}
+.matrix{width:auto;text-align:center}
+.matrix th,.matrix td{text-align:center;min-width:40px;padding:5px}
+.matrix th{font-size:.68rem}
+.matrix .strong{background:#c4e8cd;font-weight:700}
+.matrix .weak{background:#f6cccc;font-weight:700}
+.matrix .zero{background:#455358;color:#fff;font-weight:700}
+.groups{display:flex;flex-wrap:wrap;gap:12px}
+.groups>div{min-width:110px}
+.groups strong{display:inline-block;margin-bottom:4px;font-size:.82rem}
+.groups .chip{margin:2px 3px 2px 0}
+.note{font-size:.76rem;color:#6c7d78;margin:8px 0 0}
+@media(max-width:980px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:740px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){main{padding:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.overview{flex-direction:column;align-items:center}.overview-meta{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="headtop">
+    <h1>Kindrels Field Guide</h1>
+    <a href="../">← Play Game</a>
+  </div>
+  <p id="subtitle">Loading current game data…</p>
+  <div id="summary" class="pills"></div>
+  <nav class="tabs" aria-label="Guide sections">
+    <button class="active" data-tab="kindrels">Kindrels</button>
+    <button data-tab="chart">Type chart</button>
+  </nav>
+</header>
+<main>
+  <section id="kindrels">
+    <div class="filterbox">
+      <div class="filters">
+        <input id="search" type="search" placeholder="Search name, move or habitat" aria-label="Search name, move or habitat">
+        <select id="region" aria-label="Region"><option value="">All regions</option></select>
+        <select id="stage" aria-label="Stage">
+          <option value="">All stages</option>
+          <option value="final">Final forms</option>
+          <option value="notfinal">Not final</option>
+          <option value="1">Stage 1</option>
+          <option value="2">Stage 2</option>
+          <option value="3">Stage 3</option>
+          <option value="legendary">Legendary</option>
+        </select>
+        <select id="sort" aria-label="Sort">
+          <option value="index">Index</option>
+          <option value="name">Name</option>
+          <option value="total">Total base stats</option>
+          <option value="hp">HP</option>
+          <option value="atk">Attack</option>
+          <option value="def">Defence</option>
+          <option value="spa">Sp. Attack</option>
+          <option value="spd">Sp. Defence</option>
+          <option value="spe">Speed</option>
+        </select>
+        <button id="clear">Clear</button>
+      </div>
+      <div id="typefilters" class="types" aria-label="Filter by type"></div>
+    </div>
+    <p id="count" class="count"></p>
+    <div id="grid" class="grid"></div>
+  </section>
+  <section id="chart" hidden></section>
+</main>
+<dialog id="dialog" aria-labelledby="dialogtitle">
+  <div class="modalhead">
+    <h2 id="dialogtitle"></h2>
+    <button id="prev" aria-label="Previous Kindrel">←</button>
+    <button id="next" aria-label="Next Kindrel">→</button>
+    <button id="close">Close</button>
+  </div>
+  <div id="detail" class="modalbody"></div>
+</dialog>
 <script>
-(async()=>{const $=id=>document.getElementById(id);let data;try{const res=await fetch('./data.json');if(!res.ok)throw Error(res.status);data=await res.json()}catch(e){$('subtitle').textContent='Could not load guide data. Please try again.';return}const {forms,moves,types,typeChart,regions,meta}=data;const byId=Object.fromEntries(forms.map(f=>[f.id,f]));const regionName=id=>regions.find(r=>r.id===id)?.name||id;const cap=s=>s?s[0].toUpperCase()+s.slice(1).replaceAll('-',' '):'';const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const num=n=>String(n).padStart(3,'0');const chip=id=>{const t=types.find(x=>x.id===id);return `<span class="chip" style="background:${t.color};color:${t.ink}">${esc(cap(id))}</span>`};const selected=new Set();let visible=forms,current=null,opener=null;
-$('subtitle').textContent=`Every Kindrel in the current build (main ${meta.commit}, design doc ${meta.version}). Data and cel-shaded art exported from the game.`;$('summary').innerHTML=Object.entries(meta.counts).map(([k,v])=>`<span class="summary">${v} ${esc(cap(k))}</span>`).join('');$('region').innerHTML+=regions.map(r=>`<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('');$('typefilters').innerHTML=types.map(t=>`<button class="chip typefilter" data-type="${t.id}" aria-pressed="false" style="background:${t.color};color:${t.ink}">${cap(t.id)}</button>`).join('');
-function render(){const q=$('search').value.trim().toLowerCase(),region=$('region').value,stage=$('stage').value,sort=$('sort').value;visible=forms.filter(f=>{const text=[f.name,...f.habitats.map(h=>h.habitat),...f.learnset.map(l=>moves[l.moveId]?.name||'')].join(' ').toLowerCase();return text.includes(q)&&(!region||f.catalogRegions.includes(region)||f.homeRegion===region)&&(!stage||(stage==='final'?f.isFinal:stage==='notfinal'?!f.isFinal:stage==='legendary'?f.legendary:f.stage===Number(stage)))&&[...selected].every(t=>f.types.includes(t))});visible.sort((a,b)=>sort==='index'?a.index-b.index:sort==='name'?a.name.localeCompare(b.name):b.stats[sort]-a.stats[sort]||a.index-b.index);$('count').textContent=`${visible.length} of ${forms.length} Kindrels`;$('grid').innerHTML=visible.map(f=>`<button class="card" data-id="${esc(f.id)}"><div class="cardtop"><strong>${esc(f.name)}</strong><span>#${num(f.index)}</span></div><div class="art"><img loading="lazy" src="${esc(f.sprite)}" alt=""></div><div class="cardbody">${f.types.map(chip).join('')}${f.legendary?'<span class="chip legend">Legendary</span>':''}</div><div class="cardfoot"><strong>Total ${f.stats.total}</strong><span>Stage ${f.stage}${f.isFinal?' · Final':''}</span></div></button>`).join('')}
-function table(headers,rows){return `<div class="tablewrap"><table><thead><tr>${headers.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`}function damage(f){return [4,2,.5,.25,0].map(n=>{const ts=types.filter(t=>f.types.reduce((v,d)=>v*typeChart[t.id][d],1)===n);return ts.length?`<div><strong>${n===.5?'½':n===.25?'¼':n}×</strong><br>${ts.map(t=>chip(t.id)).join('')}</div>`:''}).join('')||'No non-neutral matchups.'}
-function show(id){const f=byId[id];if(!f)return;current=id;$('dialogtitle').textContent=`#${num(f.index)} ${f.name}`;const stats=[['HP','hp'],['Attack','atk'],['Defence','def'],['Sp. Attack','spa'],['Sp. Defence','spd'],['Speed','spe'],['Total','total']];const habitats=f.habitats.length?table(['Region','Habitat','Chance','Rarity','Conditions'],f.habitats.map(h=>`<tr><td>${esc(h.region)}</td><td>${esc(h.habitat)}</td><td>${esc(h.chance)}</td><td>${esc(cap(h.rarity))}</td><td>${esc(h.conditions)}</td></tr>`))+'<p class="note">Chance is the share of listed habitat weights; encounter conditions can change the available pool.</p>':`<p>${f.legendary?'Seek this legendary during endgame content.':f.obtainMethods.includes('evolution')?'Obtain through evolution.':`Obtained by: ${f.obtainMethods.map(cap).join(', ')}.`}</p>`;const learn=table(['Lv','Move','Type','Cat.','Pow','Acc'],f.learnset.map(l=>{const m=moves[l.moveId];return m?`<tr><td>${l.lv}</td><td><strong>${esc(m.name)}</strong><small>${esc(m.desc)}</small></td><td>${chip(m.type)}</td><td>${esc(cap(m.category))}</td><td>${m.power||'—'}</td><td>${m.accuracy??'—'}</td></tr>`:''}));$('detail').innerHTML=`<section class="panel"><h3>Overview</h3><div class="overview"><img src="${esc(f.sprite)}" alt="${esc(f.name)}"><div><h2>${esc(f.name)}</h2>${f.types.map(chip).join('')}<dl class="facts"><dt>Stage</dt><dd>${f.stage}${f.isFinal?' · Final':''}</dd><dt>Home region</dt><dd>${esc(regionName(f.homeRegion))}</dd><dt>In catalogs of</dt><dd>${esc(f.catalogRegions.map(regionName).join(', ')||'None')}</dd><dt>Obtained by</dt><dd>${esc(f.obtainMethods.map(cap).join(', '))}</dd><dt>Capture resistance</dt><dd>${f.captureResistance}</dd><dt>Talent paths</dt><dd>${esc(f.talentPaths.map(cap).join(', '))}</dd></dl></div></div></section><section class="panel"><h3>About</h3><p>${esc(f.about||'No description available.')}</p></section><section class="panel"><h3>Base stats</h3>${stats.map(([name,key])=>`<div class="stat"><span>${name}</span><div class="bar"><i style="width:${Math.min(100,f.stats[key]/(key==='total'?800:200)*100)}%;background:${key==='total'?'#d29a46':f.stats[key]>=100?'#4c9b80':f.stats[key]>=70?'#d3ad52':'#dc8067'}"></i></div><strong>${f.stats[key]}</strong></div>`).join('')}</section><section class="panel"><h3>Evolution</h3><div class="evolutions">${f.evolutions.map(e=>`<button class="evo" data-evo="${esc(e.id)}"><img loading="lazy" src="${esc(e.sprite)}" alt=""><strong>${esc(e.name)}</strong><small>${e.fromId?`<br>From ${esc(byId[e.fromId]?.name||e.fromId)}: ${esc(e.condition)}`:''}</small></button>`).join('')}</div></section><section class="panel"><h3>Damage taken by attack type</h3><div class="groups">${damage(f)}</div></section><section class="panel"><h3>Where to find</h3>${habitats}</section><section class="panel"><h3>Moves by level</h3>${learn}</section>`;if(!$('dialog').open){opener=document.activeElement;$('dialog').showModal()}$('dialog').scrollTop=0}
-$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)show(b.dataset.id)});$('detail').addEventListener('click',e=>{const b=e.target.closest('[data-evo]');if(b)show(b.dataset.evo)});function step(n){let i=visible.findIndex(f=>f.id===current);if(i<0)i=forms.findIndex(f=>f.id===current);const list=visible.some(f=>f.id===current)?visible:forms;if(list.length)show(list[(i+n+list.length)%list.length].id)}$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('close').onclick=()=>$('dialog').close();$('dialog').addEventListener('close',()=>opener?.focus());document.addEventListener('keydown',e=>{if(!$('dialog').open)return;if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}});$('typefilters').onclick=e=>{const b=e.target.closest('[data-type]');if(!b)return;selected.has(b.dataset.type)?selected.delete(b.dataset.type):selected.add(b.dataset.type);b.classList.toggle('selected');b.setAttribute('aria-pressed',b.classList.contains('selected'));render()};for(const id of ['search','region','stage','sort'])$(id).addEventListener('input',render);$('clear').onclick=()=>{$('search').value='';$('region').value='';$('stage').value='';$('sort').value='index';selected.clear();document.querySelectorAll('.typefilter').forEach(b=>{b.classList.remove('selected');b.setAttribute('aria-pressed','false')});render()};document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));$('kindrels').hidden=b.dataset.tab!=='kindrels';$('chart').hidden=b.dataset.tab!=='chart'});
-const value=n=>n===2?'2×':n===.5?'½×':n===0?'0×':'';const cls=n=>n===2?'strong':n===.5?'weak':n===0?'zero':'';$('chart').innerHTML=`<div class="panel"><h2>Type chart</h2><p>Rows are attack types; columns are defending types.</p><div class="tablewrap"><table class="matrix"><thead><tr><th>Attack ↓<br>Defence →</th>${types.map(t=>`<th>${esc(cap(t.id))}</th>`).join('')}</tr></thead><tbody>${types.map(a=>`<tr><th>${chip(a.id)}</th>${types.map(d=>`<td class="${cls(typeChart[a.id][d.id])}">${value(typeChart[a.id][d.id])}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div><div class="panel" style="margin-top:16px"><h2>By type</h2>${table(['Type','Hits for 2×','Weak to','Resists','Immune to'],types.map(t=>`<tr><td>${chip(t.id)}</td>${[types.filter(x=>typeChart[t.id][x.id]===2),types.filter(x=>typeChart[x.id][t.id]===2),types.filter(x=>typeChart[x.id][t.id]===.5),types.filter(x=>typeChart[x.id][t.id]===0)].map(list=>`<td>${list.map(x=>chip(x.id)).join('')||'—'}</td>`).join('')}</tr>`))}</div>`;render();})();
-</script></body></html>
+(async () => {
+  const $ = (id) => document.getElementById(id);
+  let data;
+  try {
+    const res = await fetch('./data.json');
+    if (!res.ok) throw Error(res.status);
+    data = await res.json();
+  } catch {
+    $('subtitle').textContent = 'Could not load guide data. Please try again.';
+    return;
+  }
+  const { forms, moves, types, typeChart, regions, meta } = data;
+  const byId = Object.fromEntries(forms.map((f) => [f.id, f]));
+  const regionName = (id) => regions.find((r) => r.id === id)?.name || id;
+  const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1).replaceAll('-', ' ') : '');
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const num = (n) => String(n).padStart(3, '0');
+  const chip = (id) => {
+    const t = types.find((x) => x.id === id);
+    return `<span class="chip" style="background:${t.color};color:${t.ink}">${esc(cap(id))}</span>`;
+  };
+  const stageLabel = (f) => {
+    if (f.legendary && f.stage === 1 && f.isFinal) return '';
+    return f.isFinal ? 'Final' : `Stage ${f.stage}`;
+  };
+  const selected = new Set();
+  let visible = forms;
+  let current = null;
+  let opener = null;
+
+  const summaryLabels = {
+    forms: 'Kindrels',
+    families: 'families',
+    finals: 'final forms',
+    legendaries: 'legendaries',
+    moves: 'level-up moves',
+    types: 'types',
+  };
+  $('subtitle').textContent = `Every Kindrel in the current build (main ${meta.commit}, design doc ${meta.version}). Data and art exported from the game's content.`;
+  $('summary').innerHTML = Object.entries(meta.counts)
+    .map(([k, v]) => `<span class="summary">${v} ${esc(summaryLabels[k] || k)}</span>`)
+    .join('');
+  $('region').innerHTML += regions.map((r) => `<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('');
+  $('typefilters').innerHTML = types
+    .map((t) => `<button class="chip typefilter" data-type="${t.id}" aria-pressed="false" style="background:${t.color};color:${t.ink}">${cap(t.id)}</button>`)
+    .join('');
+
+  function render() {
+    const q = $('search').value.trim().toLowerCase();
+    const region = $('region').value;
+    const stage = $('stage').value;
+    const sort = $('sort').value;
+    $('typefilters').classList.toggle('has-filter', selected.size > 0);
+    visible = forms.filter((f) => {
+      const text = [f.name, ...f.habitats.map((h) => h.habitat), ...f.learnset.map((l) => moves[l.moveId]?.name || '')].join(' ').toLowerCase();
+      return (
+        text.includes(q) &&
+        (!region || f.catalogRegions.includes(region) || f.homeRegion === region) &&
+        (!stage ||
+          (stage === 'final'
+            ? f.isFinal
+            : stage === 'notfinal'
+              ? !f.isFinal
+              : stage === 'legendary'
+                ? f.legendary
+                : f.stage === Number(stage))) &&
+        [...selected].every((t) => f.types.includes(t))
+      );
+    });
+    visible.sort((a, b) => (sort === 'index' ? a.index - b.index : sort === 'name' ? a.name.localeCompare(b.name) : b.stats[sort] - a.stats[sort] || a.index - b.index));
+    $('count').textContent = `${visible.length} of ${forms.length} Kindrels`;
+    $('grid').innerHTML = visible
+      .map((f) => {
+        const st = stageLabel(f);
+        return `<button class="card${f.id === current ? ' active' : ''}" data-id="${esc(f.id)}"><div class="cardtop"><strong>${esc(f.name)}</strong><span>#${num(f.index)}</span></div><div class="art"><img loading="lazy" src="${esc(f.sprite)}" alt=""></div><div class="cardbody">${f.types.map(chip).join('')}${f.legendary ? '<span class="chip legend">Legendary</span>' : ''}</div><div class="cardfoot"><strong>Total ${f.stats.total}</strong>${st ? `<span>${esc(st)}</span>` : ''}</div></button>`;
+      })
+      .join('');
+  }
+
+  function table(headers, rows) {
+    return `<div class="tablewrap"><table><thead><tr>${headers.map((x) => `<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+  }
+
+  function damage(f) {
+    return (
+      [4, 2, 0.5, 0.25, 0]
+        .map((n) => {
+          const ts = types.filter((t) => f.types.reduce((v, d) => v * typeChart[t.id][d], 1) === n);
+          return ts.length ? `<div><strong>${n === 0.5 ? '½' : n === 0.25 ? '¼' : n}×</strong><br>${ts.map((t) => chip(t.id)).join('')}</div>` : '';
+        })
+        .join('') || 'No non-neutral matchups.'
+    );
+  }
+
+  function show(id) {
+    const f = byId[id];
+    if (!f) return;
+    current = id;
+    document.querySelectorAll('.card.active').forEach((el) => el.classList.remove('active'));
+    const activeCard = document.querySelector(`.card[data-id="${CSS.escape(id)}"]`);
+    if (activeCard) activeCard.classList.add('active');
+    $('dialogtitle').textContent = `#${num(f.index)} ${f.name}`;
+    const stats = [
+      ['HP', 'hp'],
+      ['Attack', 'atk'],
+      ['Defence', 'def'],
+      ['Sp. Attack', 'spa'],
+      ['Sp. Defence', 'spd'],
+      ['Speed', 'spe'],
+      ['Total', 'total'],
+    ];
+    const habitats = f.habitats.length
+      ? table(
+          ['Region', 'Habitat', 'Chance', 'Rarity', 'Conditions'],
+          f.habitats.map((h) => `<tr><td>${esc(h.region)}</td><td>${esc(h.habitat)}</td><td>${esc(h.chance)}</td><td>${esc(cap(h.rarity))}</td><td>${esc(h.conditions)}</td></tr>`),
+        ) + '<p class="note">Chance is the share of listed habitat weights; encounter conditions can change the available pool.</p>'
+      : `<p class="about">${f.legendary ? 'Seek this legendary during endgame content.' : f.obtainMethods.includes('evolution') ? 'Obtain through evolution.' : `Obtained by: ${f.obtainMethods.map(cap).join(', ')}.`}</p>`;
+    const learn = table(
+      ['Lv', 'Move', 'Type', 'Cat.', 'Pow', 'Acc'],
+      f.learnset.map((l) => {
+        const m = moves[l.moveId];
+        return m ? `<tr><td>${l.lv}</td><td><strong>${esc(m.name)}</strong><small>${esc(m.desc)}</small></td><td>${chip(m.type)}</td><td>${esc(cap(m.category))}</td><td>${m.power || '—'}</td><td>${m.accuracy ?? '—'}</td></tr>` : '';
+      }),
+    );
+    $('detail').innerHTML = `
+      <section class="panel">
+        <h3>Overview</h3>
+        <div class="overview">
+          <img src="${esc(f.sprite)}" alt="${esc(f.name)}">
+          <div class="overview-meta">
+            <h2>${esc(f.name)}</h2>
+            <div class="overview-chips">${f.types.map(chip).join('')}${f.legendary ? '<span class="chip legend">Legendary</span>' : ''}</div>
+            <dl class="facts">
+              <dt>Stage</dt><dd>${f.stage}${f.isFinal ? ' · Final' : ''}</dd>
+              <dt>Home region</dt><dd>${esc(regionName(f.homeRegion))}</dd>
+              <dt>In catalogs of</dt><dd>${esc(f.catalogRegions.map(regionName).join(', ') || 'None')}</dd>
+              <dt>Obtained by</dt><dd>${esc(f.obtainMethods.map(cap).join(', '))}</dd>
+              <dt>Capture res.</dt><dd>${f.captureResistance}</dd>
+              <dt>Talent paths</dt><dd>${esc(f.talentPaths.map(cap).join(', '))}</dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+      <section class="panel"><h3>About</h3><p class="about">${esc(f.about || 'No description available.')}</p></section>
+      <section class="panel"><h3>Base stats</h3>${stats
+        .map(
+          ([name, key]) =>
+            `<div class="stat"><span>${name}</span><div class="bar"><i style="width:${Math.min(100, (f.stats[key] / (key === 'total' ? 800 : 200)) * 100)}%;background:${key === 'total' ? '#d29a46' : f.stats[key] >= 100 ? '#4c9b80' : f.stats[key] >= 70 ? '#d3ad52' : '#dc8067'}"></i></div><strong>${f.stats[key]}</strong></div>`,
+        )
+        .join('')}</section>
+      <section class="panel"><h3>Evolution</h3><div class="evolutions">${f.evolutions
+        .map(
+          (e) =>
+            `<button class="evo" data-evo="${esc(e.id)}"><img loading="lazy" src="${esc(e.sprite)}" alt=""><strong>${esc(e.name)}</strong>${e.fromId ? `<small>From ${esc(byId[e.fromId]?.name || e.fromId)}: ${esc(e.condition)}</small>` : ''}</button>`,
+        )
+        .join('')}</div></section>
+      <section class="panel"><h3>Damage taken by attack type</h3><div class="groups">${damage(f)}</div></section>
+      <section class="panel"><h3>Where to find</h3>${habitats}</section>
+      <section class="panel"><h3>Moves by level</h3>${learn}</section>`;
+    if (!$('dialog').open) {
+      opener = document.activeElement;
+      $('dialog').showModal();
+    }
+    $('dialog').scrollTop = 0;
+  }
+
+  $('grid').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-id]');
+    if (b) show(b.dataset.id);
+  });
+  $('detail').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-evo]');
+    if (b) show(b.dataset.evo);
+  });
+  $('dialog').addEventListener('click', (e) => {
+    if (e.target === $('dialog')) $('dialog').close();
+  });
+  function step(n) {
+    let i = visible.findIndex((f) => f.id === current);
+    if (i < 0) i = forms.findIndex((f) => f.id === current);
+    const list = visible.some((f) => f.id === current) ? visible : forms;
+    if (list.length) show(list[(i + n + list.length) % list.length].id);
+  }
+  $('prev').onclick = () => step(-1);
+  $('next').onclick = () => step(1);
+  $('close').onclick = () => $('dialog').close();
+  $('dialog').addEventListener('close', () => {
+    current = null;
+    document.querySelectorAll('.card.active').forEach((el) => el.classList.remove('active'));
+    opener?.focus();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (!$('dialog').open) return;
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      step(-1);
+    }
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      step(1);
+    }
+  });
+  $('typefilters').onclick = (e) => {
+    const b = e.target.closest('[data-type]');
+    if (!b) return;
+    selected.has(b.dataset.type) ? selected.delete(b.dataset.type) : selected.add(b.dataset.type);
+    b.classList.toggle('selected');
+    b.setAttribute('aria-pressed', b.classList.contains('selected'));
+    render();
+  };
+  for (const id of ['search', 'region', 'stage', 'sort']) $(id).addEventListener('input', render);
+  $('clear').onclick = () => {
+    $('search').value = '';
+    $('region').value = '';
+    $('stage').value = '';
+    $('sort').value = 'index';
+    selected.clear();
+    document.querySelectorAll('.typefilter').forEach((b) => {
+      b.classList.remove('selected');
+      b.setAttribute('aria-pressed', 'false');
+    });
+    render();
+  };
+  document.querySelectorAll('[data-tab]').forEach(
+    (b) =>
+      (b.onclick = () => {
+        document.querySelectorAll('[data-tab]').forEach((x) => x.classList.toggle('active', x === b));
+        $('kindrels').hidden = b.dataset.tab !== 'kindrels';
+        $('chart').hidden = b.dataset.tab !== 'chart';
+      }),
+  );
+
+  const value = (n) => (n === 2 ? '2×' : n === 0.5 ? '½×' : n === 0 ? '0×' : '');
+  const cls = (n) => (n === 2 ? 'strong' : n === 0.5 ? 'weak' : n === 0 ? 'zero' : '');
+  $('chart').innerHTML = `
+    <div class="panel">
+      <h2>Type chart</h2>
+      <p>Rows are attack types; columns are defending types.</p>
+      <div class="tablewrap">
+        <table class="matrix">
+          <thead><tr><th>Attack ↓<br>Defence →</th>${types.map((t) => `<th>${esc(cap(t.id))}</th>`).join('')}</tr></thead>
+          <tbody>${types.map((a) => `<tr><th>${chip(a.id)}</th>${types.map((d) => `<td class="${cls(typeChart[a.id][d.id])}">${value(typeChart[a.id][d.id])}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:14px">
+      <h2>By type</h2>
+      ${table(
+        ['Type', 'Hits for 2×', 'Weak to', 'Resists', 'Immune to'],
+        types.map((t) => `<tr><td>${chip(t.id)}</td>${[types.filter((x) => typeChart[t.id][x.id] === 2), types.filter((x) => typeChart[x.id][t.id] === 2), types.filter((x) => typeChart[x.id][t.id] === 0.5), types.filter((x) => typeChart[x.id][t.id] === 0)].map((list) => `<td>${list.map((x) => chip(x.id)).join('') || '—'}</td>`).join('')}</tr>`),
+      )}
+    </div>`;
+  render();
+})();
+</script>
+</body>
+</html>
